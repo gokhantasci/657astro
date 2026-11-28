@@ -54,6 +54,52 @@ test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arş
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test('On Parmak odakta tam ekranı sorar ve normal görünümde yazmaya döner', async ({ page }) => {
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
+  const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
+  const onay = page.getByRole('dialog', { name: 'Tam ekrana geçmek ister misiniz?' });
+
+  await expect(onay).toBeHidden();
+  await page.locator('[data-op-hedef]').focus();
+  await page.keyboard.press('Tab');
+  await expect(onay).toBeVisible();
+  await expect(onay.getByRole('button', { name: 'Bu görünümde kal' })).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expect(onay).toBeHidden();
+  await expect(giris).toBeFocused();
+  await page.locator('[data-op-hedef]').focus();
+  await giris.click();
+  await expect(onay).toBeHidden();
+  await giris.press('a');
+  await expect(giris).toHaveValue('a');
+  await expect(page.locator('[data-op-tamekran]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('On Parmak tam ekran onayı tarayıcı engellerse sayfa içi tam ekrana geçer', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
+      value: () => Promise.reject(new DOMException('Test', 'NotAllowedError')),
+    });
+  });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
+  const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
+  const onay = page.getByRole('dialog', { name: 'Tam ekrana geçmek ister misiniz?' });
+
+  await giris.click();
+  await expect(onay).toBeVisible();
+  await onay.getByRole('button', { name: 'Tam ekrana geç' }).click();
+  await expect(onay).toBeHidden();
+  await expect(page.locator('[data-op-sahne]')).toHaveClass(/is-tamekran/);
+  await expect(giris).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-op-tamekran]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(onay).toBeHidden();
+});
+
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));

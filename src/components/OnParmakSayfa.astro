@@ -254,6 +254,14 @@ const jsonLd = [
       <div class="op-kb" data-op-klavye aria-label="Sanal klavye ve on parmak rehberi"></div>
     </section>
 
+    <dialog class="op-tamekran-onay" data-op-tamekran-onay aria-labelledby="op-tamekran-baslik">
+      <h1 id="op-tamekran-baslik">Tam ekrana geçmek ister misiniz?</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn--quiet" value="normal" autofocus>Bu görünümde kal</button>
+        <button type="submit" class="btn" value="tamekran">Tam ekrana geç</button>
+      </form>
+    </dialog>
+
     <!-- Detaylı Resmî Sonuç Tutanağı -->
     <section class="panel op-sonuc" data-op-sonuc hidden data-solid aria-live="polite"></section>
 
@@ -379,6 +387,12 @@ const jsonLd = [
 .op-ayarlar__secenekler{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md);padding-top:var(--space-sm);border-top:1px solid var(--color-rule);font-size:var(--text-sm);}
 .op-chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
 .op-tamekran-btn{margin-left:auto;}
+.op-tamekran-onay{box-sizing:border-box;inline-size:min(28rem,calc(100% - 2rem));max-block-size:calc(100% - 2rem);overflow:auto;margin:auto;padding:var(--space-lg);border:1px solid var(--color-rule);border-radius:var(--radius-lg);background:var(--color-paper);color:var(--color-ink);}
+.op-tamekran-onay:modal{overscroll-behavior:contain;}
+.op-tamekran-onay::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(0,0,0,.55);}
+.op-tamekran-onay h1{max-inline-size:none;margin:0 0 var(--space-md);font-size:var(--text-title);}
+.op-tamekran-onay form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-sm);}
+
 
 /* Sınav Sahnesi */
 .op-sahne{position:relative;overflow:hidden;}

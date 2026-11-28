@@ -209,6 +209,7 @@ if (root) {
   const elGeriSayimRakam = root.querySelector<HTMLElement>('[data-op-perde-rakam]')!;
   const elMetinAlani = root.querySelector<HTMLElement>('[data-op-hedef]')!;
   const elGiris = root.querySelector<HTMLTextAreaElement>('[data-op-giris]')!;
+  const elTamEkranOnay = root.querySelector<HTMLDialogElement>('[data-op-tamekran-onay]');
   const elSanalKlavye = root.querySelector<HTMLElement>('[data-op-klavye]')!;
   const elParmakIpucu = root.querySelector<HTMLElement>('[data-op-parmak-ipucu]')!;
 
@@ -244,6 +245,7 @@ if (root) {
   let sesAcik = false;
   let audioCtx: AudioContext | null = null;
   let fallbackTamEkran = false;
+  let tamEkranTeklifEdildi = false;
 
   try {
     sesAcik = localStorage.getItem(SES_KEY) === '1';
@@ -1240,6 +1242,7 @@ if (root) {
   }
 
   async function tamEkranaGir() {
+    tamEkranTeklifEdildi = true;
     if (elSahne.requestFullscreen) {
       try {
         await elSahne.requestFullscreen();
@@ -1271,6 +1274,19 @@ if (root) {
   elSesBtn?.addEventListener('click', () => {
     sesDurumunuUygula(!sesAcik);
     if (sesAcik) klavyeSesiCal('normal');
+  });
+
+  elGiris.addEventListener('focus', () => {
+    if (tamEkranTeklifEdildi || durum !== 'hazir' || tamEkranAktifMi() || !elTamEkranOnay?.showModal) return;
+    tamEkranTeklifEdildi = true;
+    elTamEkranOnay.showModal();
+  });
+  elTamEkranOnay?.querySelector('form')?.addEventListener('submit', (event) => {
+    if (!(event.submitter instanceof HTMLButtonElement) || event.submitter.value !== 'tamekran') return;
+    event.preventDefault();
+    elTamEkranOnay.close();
+    // Tam ekran isteği onay düğmesinin kullanıcı etkileşimi sırasında yapılır.
+    void tamEkranaGir();
   });
 
   elTamEkranBtn.addEventListener('click', () => {
