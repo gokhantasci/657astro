@@ -16,6 +16,7 @@ export function paylasimHedefi(pathname, yollar) {
   let yol;
   try { yol = decodeURIComponent(pathname.split('?')[0]); } catch { return null; }
   if (/\.[a-z0-9]{1,8}$/i.test(yol)) return null;
+  if (yol.replace(/\/$/, '') === '/emekli-memur-maas-hesaplama/5510') return null;
   for (const kok of yollar) if (yol.startsWith(kok) && yol.length > kok.length) return kok;
   return null;
 }
