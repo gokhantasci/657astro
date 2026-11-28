@@ -46,7 +46,7 @@ const adimlar = [
       ))}
     </div>
     <p>İşaretler bu sayfadaki çalışmanızı takip etmenize yardımcı olur. <a href={kaynak}>Bilirkişilik Daire Başkanlığı kaynak sayfası</a></p>
-    <form>
+    <form data-bk-kontrol>
       {adimlar.map(({ baslik, maddeler }, sira) => (
         <fieldset class="panel" data-solid>
           <legend>{baslik}</legend>
@@ -60,6 +60,14 @@ const adimlar = [
     <p><a href="/bilirkisi-raporu-rehber-ilkeler-ve-standartlar/">Bilirkişi raporu hazırlama rehberi</a> · <a href="/bilirkisi-bolge-kurulu-kararlari/">Bilirkişilik bölge kurulu kararları</a></p>
   </div>
 </Layout>
+<script>
+  import { aracSonucu } from '../../scripts/arac-kullanim';
+
+  const form = document.querySelector<HTMLFormElement>('[data-bk-kontrol]');
+  form?.addEventListener('change', () => {
+    if (form.querySelector('input:checked')) aracSonucu(form);
+  });
+</script>
 <style>
   .indirmeler { display: flex; flex-wrap: wrap; gap: .5rem; }
   fieldset { min-inline-size: 0; margin: 1.25rem 0; padding: .5rem 1rem; }

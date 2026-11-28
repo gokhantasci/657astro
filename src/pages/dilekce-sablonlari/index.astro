@@ -96,6 +96,8 @@ const jsonLd = [
 </Layout>
 
 <script>
+  import { aracKullanildi, aracSonucu } from '../../scripts/arac-kullanim';
+
   const root = document.querySelector<HTMLElement>('[data-ds-root]');
   if (root) {
     const ara = root.querySelector<HTMLInputElement>('#ds-ara')!;
@@ -110,8 +112,14 @@ const jsonLd = [
         const araOk = !q || (k.dataset.arama ?? '').includes(q);
         k.hidden = !(alanOk && araOk);
       }
+      if ((q || aktifAlan) && kartlar.some(k => !k.hidden)) aracSonucu(root, [q, aktifAlan]);
     };
 
+    root.addEventListener('click', event => {
+      if (event.isTrusted && event.target instanceof Element && event.target.closest('[data-ds-kart] a')) {
+        void aracKullanildi();
+      }
+    });
     ara.addEventListener('input', uygula);
     butonlar.forEach((b) => {
       b.addEventListener('click', () => {

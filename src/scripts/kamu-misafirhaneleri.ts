@@ -1,5 +1,7 @@
 export {};
 
+import { aracSonucu } from './arac-kullanim';
+
 interface Tesis {
   ad: string;
   kurum: string;
@@ -84,6 +86,7 @@ if (root) {
       elKartlar.innerHTML = bulunan.length
         ? bulunan.slice(0, 30).map((x) => tesisKartiHtml(x.t, x.il.ad)).join('')
         : '<p class="km-meta">Aramanıza uygun kamu misafirhanesi bulunamadı.</p>';
+      if (bulunan.length) aracSonucu(root!, [q, seciliKurum]);
       return;
     }
 
@@ -92,6 +95,7 @@ if (root) {
     const filtreli = seciliKurum ? il.tesisler.filter((t) => t.kurum === seciliKurum) : il.tesisler;
     elBaslik.textContent = `${il.ad} Kamu Misafirhaneleri (${filtreli.length})`;
     elLink.hidden = false;
+    aracSonucu(root!, [il.plaka, seciliKurum]);
     elLink.href = `/kamu-misafirhaneleri/${il.slug}/`;
     elKartlar.innerHTML = filtreli.length
       ? filtreli.map((t) => tesisKartiHtml(t)).join('')

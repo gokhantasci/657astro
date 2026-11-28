@@ -1,4 +1,5 @@
 import bwipjs from '@bwip-js/browser';
+import { aracSonucu } from './arac-kullanim';
 
 const root = document.querySelector<HTMLElement>('[data-qr-app]');
 if (root) {
@@ -44,6 +45,12 @@ if (root) {
     return 'https://657.com.tr/';
   }
 
+  const zorunluAlanlar: Record<string, string> = {
+    url: 'url', metin: 'metin', wifi: 'wifi-ssid', vcard: 'vc-ad', eposta: 'mail-to', tel: 'tel-no',
+  };
+  const icerikGirildi = () => Boolean(val('[data-qr-in="' + zorunluAlanlar[elTur.value] + '"]'));
+  let onizlemeGecerli = false;
+
   function ciz() {
     const text = icerikOlustur();
     const scale = Math.max(2, Math.min(12, Number(elScale.value) || 6));
@@ -61,10 +68,14 @@ if (root) {
         paddingwidth: 4,
         paddingheight: 4,
       } as Parameters<typeof bwipjs.toCanvas>[1]);
+      onizlemeGecerli = true;
+      if (icerikGirildi()) aracSonucu(root!, [text, scale, fg, bg, ec]);
       elDurum.textContent = `ISO/IEC 18004 QR Kod hazır · ${text.length} karakter · Hata düzeltme: ${ec}`;
     } catch (e) {
+      onizlemeGecerli = false;
       elDurum.textContent = `QR kod oluşturulamadı: ${(e as Error).message}`;
     }
+    elPng.disabled = elSvg.disabled = !onizlemeGecerli;
   }
 
   function alanGoster() {
@@ -79,6 +90,8 @@ if (root) {
   });
 
   elPng.addEventListener('click', () => {
+    if (!onizlemeGecerli) return;
+    ciz();
     const a = document.createElement('a');
     a.href = elCanvas.toDataURL('image/png');
     a.download = '657-qr-kod.png';
@@ -103,6 +116,7 @@ if (root) {
       a.download = '657-qr-kod.svg';
       a.click();
       URL.revokeObjectURL(a.href);
+      ciz();
     } catch {
       /* geç */
     }

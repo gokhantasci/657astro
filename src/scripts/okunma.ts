@@ -18,7 +18,7 @@ export function okunmayiGoster(el:HTMLElement,path:string,taban=0){
  el.dataset.okunmaPath=path;
  taban=Number.isSafeInteger(taban)&&taban>=0?taban:0;
  const bugun=document.createElement('span');bugun.dataset.okunmaBugun='';bugun.textContent='Bugün: —';
- const toplam=document.createElement('span');toplam.dataset.okunmaToplam='';toplam.textContent=`Toplam: ${taban.toLocaleString('tr-TR')} kez okundu`;
+ const toplam=document.createElement('span');toplam.dataset.okunmaToplam='';toplam.textContent=taban > 0 ? `Toplam: ${taban.toLocaleString('tr-TR')} kez okundu` : 'Toplam: —';
  const durum=document.createElement('span');durum.dataset.okunmaYerel='';durum.textContent=' · Canlı sayaç yükleniyor';
  el.replaceChildren(bugun,document.createTextNode(' · '),toplam,durum);
  const api=el.dataset.okunmaApi||API;
@@ -31,7 +31,7 @@ export function okunmayiGoster(el:HTMLElement,path:string,taban=0){
   durum.textContent='';durum.hidden=true;
  }).catch(()=>{
   if(el.dataset.okunmaPath!==path)return;
-  durum.textContent=' · Canlı sayaç okunamadı; toplam arşiv değeridir.';
+  durum.textContent=taban ? ' · Canlı sayaç okunamadı; toplam arşiv değeridir.' : ' · Canlı sayaç okunamadı.';
  });
 }
 for(const el of document.querySelectorAll<HTMLElement>('[data-okunma-path]'))okunmayiGoster(el,el.dataset.okunmaPath!,Number(el.dataset.okunmaTaban||0));

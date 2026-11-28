@@ -57,7 +57,12 @@ const containsType=(t:string)=>jsonLd.some(j=>j['@type']===t||(Array.isArray(j['
 // yürürlük tarihinden gelir (maaşta son katsayı dönemi, harç ve hukukta son harç/vekâlet tarifesi). Teftiş araçları dosya
 // okuyan kontrol araçlarıdır; yürürlük tarihi taşımadıkları için tarih verilmez.
 const arac=araclar.find(a=>a.tasindi&&a.path===path);
-const kullanimSayaci=ARAC_SAYACLARI.find(s=>s.yol===path);
+const sayacYolu = path === '/emekli-memur-maas-hesaplama/5510/'
+  ? '/emekli-memur-maas-hesaplama/'
+  : /^\/hesaplamalar\/(yuzde|kdv|tarih-farki|vki|kelime-sayaci)\/$/.test(path)
+    ? '/hesaplamalar/'
+    : path;
+const kullanimSayaci=ARAC_SAYACLARI.find(s=>s.yol===sayacYolu);
 // "Şunlara da bakabilirsiniz": src/data/ilgili-araclar.json önerileri, yetmezse aynı alandaki araçlar (en çok 6).
 const SAYFA_ADLARI:Record<string,{title:string;description:string}>={'/unvan-maaslari/':{title:'Unvanlara göre memur maaşları',description:'308 unvanın düşük ve yüksek maaş örnekleri, geçmiş yıllar.'},'/memur-maas-katsayilari/':{title:'Memur maaş katsayıları arşivi',description:'2017’den bugüne katsayı dönemleri ve brüt bileşen hesabı.'}};
 // Araç sayfası sık sorulan soruları (src/lib/arac-olgulari.ts); sayfada görünür ve FAQPage olarak yayımlanır.

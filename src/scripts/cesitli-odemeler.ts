@@ -1,3 +1,4 @@
+import { aracSonucu } from './arac-kullanim';
 import {
   katsayiBul,
   hesaplaAileCocuk,
@@ -129,6 +130,7 @@ if (root) {
       topFaiz = 0;
 
     const trs: string[] = [];
+    const gecerliSatirlar: string[][] = [];
 
     satirlar.forEach((row, idx) => {
       const yil = num(row.querySelector('[data-f="yil"]'), veri.varsayilanYil);
@@ -214,7 +216,11 @@ if (root) {
         topNet += r.toplam;
         trs.push(`<tr><td>${idx + 1}</td><td class="num">${r.gun} gün</td><td class="num">%${num(row.querySelector('[data-f="oran"]'))}</td><td class="num">${tl(anapara)}</td><td class="num">${tl(r.faiz)}</td><td class="num"><strong>${tl(r.toplam)}</strong></td></tr>`);
       }
+      if ([...row.querySelectorAll('input')].every(input => input.validity.valid)) {
+        gecerliSatirlar.push([...row.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-f]')].map(input => input.value));
+      }
     });
+    if (gecerliSatirlar.length) aracSonucu(root!, gecerliSatirlar);
 
     tabloEl.innerHTML = trs.join('');
     if (tur === 'alacak-faizi') {

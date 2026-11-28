@@ -1,3 +1,4 @@
+import { aracSonucu } from './arac-kullanim';
 export {};
 // Kelime ve Hukuk Bulmacaları: 5 Harfli Günlük Kelime (Wordle-TR), Hukuk Kelime Tahmini ve 8x8 Kelime Avı
 
@@ -80,6 +81,7 @@ if (root) {
       elWDurum.textContent = 'Lütfen tam 5 harfli bir kelime girin.';
       return;
     }
+    if (!wDenemeler.length) aracSonucu(root!, ["kelime", performance.now()]);
     wDenemeler.push(g);
     elWIn.value = '';
     wCiz();
@@ -151,6 +153,7 @@ if (root) {
       b.textContent = harf;
       b.addEventListener('click', () => {
         if (hHak <= 0) return;
+        if (!elHHarfler.querySelector("button:disabled")) aracSonucu(root!, ["hukuk", performance.now()]);
         b.disabled = true;
         if (hAktif.kelime.includes(harf)) {
           hAcilan.add(harf);
@@ -234,6 +237,7 @@ if (root) {
           else { secili.add(key); btn.classList.add('is-sel'); }
           for (const y of yerlestirilen) {
             if (!y.bulundu && y.hucreler.every((h) => secili.has(h))) {
+              if (bulunanHucre.size === 0) aracSonucu(root!, ["kelime-avi", performance.now()]);
               y.bulundu = true;
               y.hucreler.forEach((h) => {
                 bulunanHucre.add(h);

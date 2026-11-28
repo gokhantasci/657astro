@@ -1,3 +1,4 @@
+import { aracSonucu } from './arac-kullanim';
 export {};
 // Anlayarak Hızlı Okuma: Okuma Hızı + Anlama Testi, RSVP (ORP Odaklı), Schulte Tablosu, Göz Takip & Takistoskop
 
@@ -79,6 +80,7 @@ if (root) {
     elTestBaslat.disabled = true;
     elTestBitir.disabled = false;
     testBaslangic = performance.now();
+    aracSonucu(root, ["okuma", testBaslangic]);
     testTimer = window.setInterval(() => {
       const sn = Math.floor((performance.now() - testBaslangic) / 1000);
       elTestSure.textContent = `${String(Math.floor(sn / 60)).padStart(2, '0')}:${String(sn % 60).padStart(2, '0')}`;
@@ -151,6 +153,7 @@ if (root) {
     const kdd = Number(elRsvpHiz.value) || 300;
     rsvpWords = elRsvpMetin.value.trim().split(/\s+/).filter(Boolean);
     if (!rsvpWords.length) return;
+    aracSonucu(root, ["rsvp", rsvpWords, grup, kdd]);
     rsvpIdx = 0;
     const ms = Math.max(60, Math.round((60000 / kdd) * grup));
     const adim = () => {
@@ -202,7 +205,10 @@ if (root) {
       b.className = 'ho-sch__cell num';
       b.textContent = String(num);
       b.addEventListener('click', () => {
-        if (!schStart) schStart = performance.now();
+        if (!schStart && num === schHedef) {
+          schStart = performance.now();
+          aracSonucu(root!, ["schulte", schStart]);
+        }
         if (num === schHedef) {
           b.classList.add('is-hit');
           schHedef++;
@@ -236,6 +242,7 @@ if (root) {
   let aktifTak = '';
 
   elTakBtn.addEventListener('click', () => {
+    aracSonucu(root, ['takistoskop', performance.now()]);
     aktifTak = TAK_KELIMELER[Math.floor(Math.random() * TAK_KELIMELER.length)];
     elTakCevap.value = '';
     elTakSonuc.textContent = '';

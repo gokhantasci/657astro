@@ -52,7 +52,9 @@ const description = 'Mülakat, hitabet ve diksiyon çalışmaları için A’dan
   </div>
 
   <script>
-    const root = document.querySelector('[data-tekerleme-app]');
+    import { aracSonucu } from '../../scripts/arac-kullanim';
+
+    const root = document.querySelector<HTMLElement>('[data-tekerleme-app]');
     if (root) {
       const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-tk-harf]')];
       const inp = root.querySelector<HTMLInputElement>('[data-tk-ara]')!;
@@ -61,6 +63,7 @@ const description = 'Mülakat, hitabet ve diksiyon çalışmaları için A’dan
 
       function uygula() {
         const q = inp.value.trim().toLocaleLowerCase('tr-TR');
+        let toplam = 0;
         gruplar.forEach((g) => {
           const harfUygun = !seciliHarf || g.dataset.tkGrup === seciliHarf;
           let gorunen = 0;
@@ -70,7 +73,9 @@ const description = 'Mülakat, hitabet ve diksiyon çalışmaları için A’dan
             if (ok) gorunen++;
           });
           g.hidden = gorunen === 0;
+          toplam += gorunen;
         });
+        if (toplam && (q || seciliHarf)) aracSonucu(root!, [seciliHarf, q]);
       }
 
       btns.forEach((b) =>
@@ -90,6 +95,7 @@ const description = 'Mülakat, hitabet ve diksiyon çalışmaları için A’dan
           u.lang = 'tr-TR';
           u.rate = 0.95;
           window.speechSynthesis.speak(u);
+          aracSonucu(root, btn.dataset.tkOku);
         })
       );
     }

@@ -1,4 +1,6 @@
 export {};
+import { aracSorgulandi } from './arac-kullanim';
+
 // Tarihte Bugün: Wikimedia/Wikipedia TR OnThisDay REST API + doğrulanmış Türk hukuk/Cumhuriyet tarihi yedeği
 
 interface Olay {
@@ -45,31 +47,59 @@ if (root) {
 
   function listeCiz(el: HTMLElement, items: Olay[], bosMetin: string) {
     if (!items.length) {
-      el.innerHTML = `<p style="color:var(--color-muted);font-size:var(--text-sm);margin:0;">${bosMetin}</p>`;
+      const mesaj = document.createElement('p');
+      mesaj.className = 'tb-bos';
+      mesaj.textContent = bosMetin;
+      el.replaceChildren(mesaj);
       return;
     }
-    el.innerHTML = `<ul class="tb-liste">${items
-      .map(
-        (x) => `<li><strong class="num">${x.yil}</strong><span>${x.metin}${x.url ? ` <a href="${x.url}" target="_blank" rel="noopener noreferrer">Kaynak ↗</a>` : ''}</span></li>`
-      )
-      .join('')}</ul>`;
+    const liste = document.createElement('ul');
+    liste.className = 'tb-liste';
+    for (const item of items) {
+      const satir = document.createElement('li');
+      const yil = document.createElement('strong');
+      yil.className = 'num';
+      yil.textContent = String(item.yil);
+      const metin = document.createElement('span');
+      metin.textContent = item.metin;
+      if (item.url && /^https:\/\/[a-z-]+\.wikipedia\.org\//i.test(item.url)) {
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Kaynak ↗';
+        metin.append(' ', link);
+      }
+      satir.append(yil, metin);
+      liste.append(satir);
+    }
+    el.replaceChildren(liste);
   }
 
-  async function yukle(ay: number, gun: number) {
+  let istek: AbortController | undefined;
+
+  async function yukle(ay: number, gun: number, kullaniciSecti: boolean) {
+    istek?.abort();
+    const yeniIstek = new AbortController();
+    istek = yeniIstek;
     const mm = String(ay).padStart(2, '0');
     const dd = String(gun).padStart(2, '0');
     if (elBaslik) elBaslik.textContent = `${gun} ${AYLAR[ay - 1]} Tarihte Bugün`;
     elDurum.textContent = 'Doğrulanmış tarih kayıtları yükleniyor…';
 
-    const yerel = YEREL_OLAYLAR[`${mm}-${dd}`] ?? [];
+    const yerel = YEREL_OLAYLAR[mm + '-' + dd] ?? [];
     if (yerel.length) listeCiz(elOlaylar, yerel, '');
+    else elOlaylar.replaceChildren();
+    elDogumlar.replaceChildren();
+    elOlumler.replaceChildren();
 
     try {
-      const r = await fetch(`https://tr.wikipedia.org/api/rest_v1/feed/onthisday/all/${mm}/${dd}`, {
-        signal: AbortSignal.timeout(8000),
+      const r = await fetch('https://tr.wikipedia.org/api/rest_v1/feed/onthisday/all/' + mm + '/' + dd, {
+        signal: AbortSignal.any([yeniIstek.signal, AbortSignal.timeout(8000)]),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
+      if (yeniIstek.signal.aborted) return;
       const mapItems = (arr: any[]): Olay[] =>
         (Array.isArray(arr) ? arr : [])
           .filter((x) => x && typeof x.year === 'number' && typeof x.text === 'string')
@@ -81,29 +111,42 @@ if (root) {
             url: x.pages?.[0]?.content_urls?.desktop?.page,
           }));
       const olaylar = mapItems(data.events);
+      const gununOlaylari = [...yerel, ...(olaylar.length ? olaylar : mapItems(data.selected))];
       const dogumlar = mapItems(data.births);
       const olumler = mapItems(data.deaths);
-      listeCiz(elOlaylar, olaylar.length ? olaylar : yerel, 'Bu gün için kayıt bulunamadı.');
+      listeCiz(elOlaylar, gununOlaylari, 'Bu gün için kayıt bulunamadı.');
       listeCiz(elDogumlar, dogumlar, 'Bu gün için doğum kaydı bulunamadı.');
       listeCiz(elOlumler, olumler, 'Bu gün için vefat kaydı bulunamadı.');
-      elDurum.textContent = `${olaylar.length} olay · ${dogumlar.length} doğum · ${olumler.length} vefat kaydı (Kaynak: Vikipedi TR Arşivi)`;
+      elDurum.textContent = `${gununOlaylari.length} olay · ${dogumlar.length} doğum · ${olumler.length} vefat kaydı (Kaynak: Vikipedi TR Arşivi)`;
+      if (kullaniciSecti && (gununOlaylari.length || dogumlar.length || olumler.length)) aracSorgulandi([ay, gun]);
     } catch {
+      if (yeniIstek.signal.aborted) return;
       listeCiz(elOlaylar, yerel, 'Canlı tarih servisine şu an ulaşılamadı; başka bir gün seçerek yeniden deneyebilirsiniz.');
       listeCiz(elDogumlar, [], 'Çevrimdışı modda doğum kayıtları gösterilemiyor.');
       listeCiz(elOlumler, [], 'Çevrimdışı modda vefat kayıtları gösterilemiyor.');
+      if (kullaniciSecti && yerel.length) aracSorgulandi([ay, gun]);
       elDurum.textContent = yerel.length ? 'Yerel doğrulanmış tarih kayıtları gösteriliyor.' : 'Canlı tarih servisine ulaşılamadı.';
     }
   }
 
-  function buguneGit() {
+  function sorgula(kullaniciSecti: boolean) {
+    const ay = Number(elAy.value);
+    const sonGun = new Date(2024, ay, 0).getDate();
+    const gun = Math.min(Number(elGun.value) || 1, sonGun);
+    for (const option of elGun.options) option.disabled = Number(option.value) > sonGun;
+    elGun.value = String(gun);
+    void yukle(ay, gun, kullaniciSecti);
+  }
+
+  function buguneGit(kullaniciSecti: boolean) {
     const now = new Date();
     elAy.value = String(now.getMonth() + 1);
     elGun.value = String(now.getDate());
-    void yukle(now.getMonth() + 1, now.getDate());
+    sorgula(kullaniciSecti);
   }
 
-  elAy.addEventListener('change', () => void yukle(Number(elAy.value), Number(elGun.value)));
-  elGun.addEventListener('change', () => void yukle(Number(elAy.value), Number(elGun.value)));
-  elBugunBtn.addEventListener('click', buguneGit);
-  buguneGit();
+  elAy.addEventListener('change', event => sorgula(event.isTrusted));
+  elGun.addEventListener('change', event => sorgula(event.isTrusted));
+  elBugunBtn.addEventListener('click', event => buguneGit(event.isTrusted));
+  buguneGit(false);
 }

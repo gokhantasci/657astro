@@ -1,3 +1,4 @@
+import { aracSonucu } from './arac-kullanim';
 import {
   hesaplaDavaZamanasimi,
   KESME_ETIKETLERI,
@@ -174,6 +175,7 @@ if (root) {
     if (!girdi.sucTarihi || !girdi.incelemeTarihi) return;
     const s = hesaplaDavaZamanasimi(girdi);
     sonSonuc = s;
+    if (Number.isFinite(s.ihtiyatli.kalanGun)) aracSonucu(root!, girdi);
 
     // Uyarılar
     if (s.uyarilar.length) {
