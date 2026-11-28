@@ -6,7 +6,7 @@ const hariciYonlendirmeler = new Set(['on-parmak', 'on-parmak-dersler', 'gys-sin
 const otomatik=new Set(["iscilik-alacagi", "brut-net", "arabuluculuk-ucreti", "icra-masrafi", "infaz-yatar", "garameten-paylastirma", "aidat-gecikme", "enflasyon", "maas", "sozlesmeli-maas", "emekli-maas", "gecici-gorev", "surekli-gorev", "asgari-ucret", "yargilama", "hmk-yargilama", "dava-acma", "nispi-vekalet", "istinaf-temyiz-harci", "islah-harci", "tapu-harci", "kesinlesme", "hukuki-sure", "thh-bilirkisi", "ek-ders", "ek-ders-saat", "ilksan", "enflasyon-orani", "muhtar", "hizmet-68b", "lojman", "belediye-baskani", "akademik-ek-ders", "isci-4d", "ucretli-ogretmen", "hukuk-tam-kabul", "hukuk-kismen-kabul", "hukuk-red", "hukuk-husumet", "hukuk-acilmamis", "hukuk-feragat", "hukuk-sulh", "hukuk-davayi-kabul", "hukuk-nafaka-tam", "hukuk-nafaka-kismen", "hukuk-maddi-tazminat", "hukuk-manevi-tazminat", "iflas-idare-ucreti", "hukuk-kasa", "hukuk-paylasim", "yillik-izin", "ikm-boy-kilo", "smm", "faiz", "asker-emekli", "almanya-posta", "kidem-ihbar", "kira-artis", "miras-payi"]);
 const otomatikYol=(path:string)=>registry.some(t=>path.startsWith(t.yol)&&otomatik.has(t.anahtar));
 const ozet=(counts:Record<string,number>={})=>({baslangic:'2026-11-05T17:52:21Z',toplam:Object.values(counts).reduce((a,b)=>a+b,0),sayaclar:Object.fromEntries(registry.map(t=>[t.anahtar,{bugun:counts[t.anahtar]??0,buHafta:counts[t.anahtar]??0,buYil:counts[t.anahtar]??0,toplam:counts[t.anahtar]??0}]))});
-async function mock(page:any, sozlukGoruntulenme = { bugun:0, buHafta:0, buYil:0, toplam:0 }) {
+async function mock(page:any, goruntulenme = { bugun:0, buHafta:0, buYil:0, toplam:0 }) {
  const counts:Record<string,number>={},bodies:any[]=[];
  await page.route((url:URL)=>url.pathname==='/_657-servis/api/hesaplama',async(r:any)=>{
   if(r.request().method()==='POST'){
@@ -17,8 +17,9 @@ async function mock(page:any, sozlukGoruntulenme = { bugun:0, buHafta:0, buYil:0
    counts[body.tur]=(counts[body.tur]??0)+1;
   }
   const data = ozet(counts);
-  const sozluk = new URL(r.request().url()).searchParams.get('kapsam')==='sozluk';
-  await r.fulfill({json:sozluk?{...data,sozlukGoruntulenme:{...sozlukGoruntulenme,baslangic:data.baslangic}}:data});
+  const kapsam = new URL(r.request().url()).searchParams.get('kapsam');
+  const alan = kapsam === 'sozluk' ? 'sozlukGoruntulenme' : kapsam === 'adlicevre' ? 'adliCevreGoruntulenme' : null;
+  await r.fulfill({json:alan?{...data,[alan]:{...goruntulenme,baslangic:data.baslangic}}:data});
  });
  return {counts,bodies};
 }
@@ -144,4 +145,15 @@ test('sözlük sayacı terim görüntülenmelerini ve site içi aramayı aynı r
   await page.locator('[data-sozluk-input]').fill('tebligat');
   await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('44');
   expect(bodies.map(b=>b.tur)).toEqual(['hukuk-sozlugu']);
+});
+
+
+test('Adli Çevre sayacı alt sayfa görüntülenmelerini sorgularla toplar', async ({page}) => {
+  const {bodies} = await mock(page, {bugun:2, buHafta:8, buYil:30, toplam:43});
+  await page.goto('/adlicevre/');
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('43');
+  expect(bodies).toHaveLength(0);
+  await page.locator('#adli-ara').fill('Adana');
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('44');
+  expect(bodies.map(b=>b.tur)).toEqual(['adli-cevre']);
 });

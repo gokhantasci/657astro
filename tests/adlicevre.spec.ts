@@ -28,14 +28,33 @@ test('adliye sayfası ilin idare mahkemesini ve bölge idare mahkemesini göster
  // Ağrı'nın kendi idare mahkemesi var; Artvin Rize İdare Mahkemesi yargı çevresinde, bölge idare mahkemesi Samsun.
  await page.goto('/adlicevre/agri-adliyesi-yargi-cevresi/');
  const agri=page.locator('.adli-olgular');
- await expect(agri.locator('div',{hasText:'İlde idare mahkemesi'}).first()).toContainText('Var');
+ await expect(agri.locator('div',{hasText:'İldeki idare mahkemesinin durumu'}).first()).toContainText('Ağrı İdare Mahkemesi — faal');
  await expect(agri).toContainText('Ağrı İdare Mahkemesi');
  await expect(agri).toContainText('Erzurum Bölge İdare Mahkemesi');
  await page.goto('/adlicevre/artvin-adliyesi-yargi-cevresi/');
  const artvin=page.locator('.adli-olgular');
- await expect(artvin.locator('div',{hasText:'İlde idare mahkemesi'}).first()).toContainText('Yok');
+ await expect(artvin.locator('div',{hasText:'İldeki idare mahkemesinin durumu'}).first()).toContainText('Yok');
  await expect(artvin).toContainText('Rize İdare Mahkemesi yargı çevresinde');
  await expect(artvin).toContainText('Samsun Bölge İdare Mahkemesi');
  const ld=await page.locator('script[type="application/ld+json"]').allTextContents();
  expect(ld.join(' ')).toContain('Artvin ilinde idare mahkemesi var mı?');
+});
+
+
+test('Adliye dizini arşiv ve canlı görüntülenmeleri birlikte sıralar', async ({page}) => {
+ const adana = '/adlicevre/adana-adliyesi-yargi-cevresi/';
+ const agri = '/adlicevre/agri-adliyesi-yargi-cevresi/';
+ await page.route(url => url.pathname.endsWith('/okunma/siralama'), route => {
+  expect(new URL(route.request().url()).searchParams.get('kapsam')).toBe('adlicevre');
+  return route.fulfill({json:{okunmalar:[{path:adana,sayi:5000},{path:agri,sayi:3000}]}});
+ });
+ await page.goto('/adlicevre/');
+ await expect(page.locator('[data-a-siralama]')).toContainText('En çok görüntülenen');
+ const rows = page.locator('#adli-liste li');
+ await expect(rows.first()).toHaveAttribute('data-a-yol', adana);
+ await expect(rows.nth(1)).toHaveAttribute('data-a-yol', agri);
+ const taban = Number(await rows.first().getAttribute('data-a-okunma'));
+ await expect(rows.first().locator('[data-a-okunma-metin]')).toHaveText((taban+5000).toLocaleString('tr-TR')+' görüntülenme');
+ await page.locator('#adli-ara').fill('ağrı');
+ await expect(page.locator('#adli-liste li:visible').first()).toHaveAttribute('data-a-yol', agri);
 });

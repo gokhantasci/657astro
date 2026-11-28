@@ -99,6 +99,24 @@ class OneriTest(unittest.TestCase):
             self.assertEqual(self.client.get('/api/istatistik').json['kullanim'], 1)
             self.assertNotIn('sozlukGoruntulenme', self.client.get('/api/hesaplama').json)
 
+    def test_adli_cevre_summary_and_rankings_include_only_place_pages(self):
+        headers = {'Origin': 'http://127.0.0.1:4322'}
+        for path in ['/adlicevre/', '/adlicevre/adana/', '/adlicevre/ankara/', '/adlicevre/ankara/alt/', '/kelime/terim/']:
+            event = {'path': path, 'istekId': str(uuid.uuid4())}
+            for _ in range(2):
+                self.assertEqual(self.client.post('/api/okunma', json=event, headers=headers).status_code, 200)
+        self.client.post('/api/hesaplama', json={'tur':'adli-cevre', 'istekId': str(uuid.uuid4())}, headers=headers)
+        summary = self.client.get('/api/hesaplama?kapsam=adlicevre').json
+        self.assertEqual(summary['sayaclar']['adli-cevre']['toplam'], 1)
+        self.assertEqual({k: summary['adliCevreGoruntulenme'][k] for k in ('bugun','buHafta','buYil','toplam')},
+                         dict(bugun=2, buHafta=2, buYil=2, toplam=2))
+        self.assertNotIn('sozlukGoruntulenme', summary)
+        for period in ('toplam', 'bugun'):
+            ranking = self.client.get('/api/okunma/siralama?donem='+period+'&kapsam=adlicevre')
+            self.assertEqual(ranking.json['okunmalar'],
+                             [dict(path='/adlicevre/adana/', sayi=1), dict(path='/adlicevre/ankara/', sayi=1)])
+        self.assertEqual(len(self.client.get('/api/okunma/siralama?donem=toplam').json['okunmalar']), 5)
+
     def test_all_tool_counters_are_isolated_and_durable(self):
         from app import ARAC_SAYACLARI
         endpoint='/api/hesaplama'

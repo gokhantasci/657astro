@@ -18,6 +18,20 @@ from functools import wraps
 from contextlib import contextmanager
 from pathlib import Path
 
+OKUNMA_KAPSAMLARI = {
+    'sozluk': ('/kelime/', 'sozlukGoruntulenme'),
+    'adlicevre': ('/adlicevre/', 'adliCevreGoruntulenme'),
+}
+
+
+def okunma_kapsami(kapsam):
+    kayit = OKUNMA_KAPSAMLARI.get(kapsam)
+    if not kayit:
+        return (), None
+    kok, alan = kayit
+    return (kok + '?*/', kok + '*/*/'), alan
+
+
 ARAC_SAYACLARI = tuple(r['anahtar'] for r in json.loads(Path(__file__).with_name('arac-sayaclari.json').read_text(encoding='utf-8')))
 
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for, send_file
@@ -229,10 +243,18 @@ def create_app(overrides=None):
         period = request.args.get('donem', 'bugun')
         if period not in starts and period != 'toplam':
             return jsonify(error='Geçerli bir dönem seçin.'), 400
+        desenler, _ = okunma_kapsami(request.args.get('kapsam'))
+        kapsam_kosulu = ' AND path GLOB ? AND path NOT GLOB ?' if desenler else ''
         with db() as conn:
-            rows = conn.execute('SELECT path,sayi FROM okunma WHERE sayi>0 ORDER BY path').fetchall() if period == 'toplam' else conn.execute('''SELECT path, SUM(sayi) AS sayi FROM okunma_gunluk
-                WHERE gun>=? AND gun<=? GROUP BY path HAVING SUM(sayi)>0 ORDER BY path''',
-                (starts[period].isoformat(), today.isoformat())).fetchall()
+            if period == 'toplam':
+                rows = conn.execute(
+                    'SELECT path,sayi FROM okunma WHERE sayi>0' + kapsam_kosulu + ' ORDER BY path',
+                    desenler).fetchall()
+            else:
+                rows = conn.execute('''SELECT path, SUM(sayi) AS sayi FROM okunma_gunluk
+                    WHERE gun>=? AND gun<=?''' + kapsam_kosulu + '''
+                    GROUP BY path HAVING SUM(sayi)>0 ORDER BY path''',
+                    (starts[period].isoformat(), today.isoformat(), *desenler)).fetchall()
             start = conn.execute("SELECT deger FROM hesaplama_ayar WHERE anahtar='okunma_baslangic'").fetchone()[0]
         # Yalnız herkese açık sayfa sayaçları. Eski toplamlar dönemlere dağıtılmaz.
         # Yayındaki katalog, kategorileri ve başlıkları statik siteden sağlar.
@@ -251,11 +273,12 @@ def create_app(overrides=None):
         return jsonify(goruntulenme=int(total),bugun=int(daily),kullanim=usage['toplam'],
                        okunmaBaslangic=start,kullanimBaslangic=usage['baslangic'],gun=today.isoformat(),saatDilimi='Europe/Istanbul')
 
-    def hesaplama_ozeti(sozluk=False):
+    def hesaplama_ozeti(kapsam=None):
         today = datetime.now(ZoneInfo('Europe/Istanbul')).date()
         hafta = (today - timedelta(days=today.weekday())).isoformat()
         turler = ARAC_SAYACLARI
         sayaclar = {tur:dict(bugun=0,buHafta=0,buYil=0,toplam=0) for tur in turler}
+        desenler, goruntulenme_alani = okunma_kapsami(kapsam)
         with db() as conn:
             rows = conn.execute('''SELECT tur, SUM(sayi) AS toplam,
                 SUM(CASE WHEN gun=? THEN sayi ELSE 0 END) AS bugun,
@@ -265,16 +288,16 @@ def create_app(overrides=None):
                 (today.isoformat(),hafta,f'{today.year}-01-01',today.isoformat())).fetchall()
             baslangic = conn.execute("SELECT deger FROM hesaplama_ayar WHERE anahtar='baslangic'").fetchone()[0]
             baslangiclar = {r['anahtar'].split(':',1)[1]:r['deger'] for r in conn.execute("SELECT anahtar,deger FROM hesaplama_ayar WHERE anahtar LIKE 'baslangic:%'")}
-            if sozluk:
+            if goruntulenme_alani:
                 goruntulenme = dict(conn.execute('''SELECT
                     COALESCE(SUM(CASE WHEN gun=? THEN sayi ELSE 0 END),0) AS bugun,
                     COALESCE(SUM(CASE WHEN gun>=? THEN sayi ELSE 0 END),0) AS buHafta,
                     COALESCE(SUM(sayi),0) AS buYil
                     FROM okunma_gunluk
-                    WHERE path GLOB '/kelime/?*/' AND path NOT GLOB '/kelime/*/*/' AND gun BETWEEN ? AND ?''',
-                    (today.isoformat(), hafta, f'{today.year}-01-01', today.isoformat())).fetchone())
+                    WHERE path GLOB ? AND path NOT GLOB ? AND gun BETWEEN ? AND ?''',
+                    (today.isoformat(), hafta, *desenler, f'{today.year}-01-01', today.isoformat())).fetchone())
                 goruntulenme['toplam'] = conn.execute('''SELECT COALESCE(SUM(sayi),0)
-                    FROM okunma WHERE path GLOB '/kelime/?*/' AND path NOT GLOB '/kelime/*/*/' ''').fetchone()[0]
+                    FROM okunma WHERE path GLOB ? AND path NOT GLOB ?''', desenler).fetchone()[0]
                 goruntulenme['baslangic'] = conn.execute('''SELECT deger FROM hesaplama_ayar
                     WHERE anahtar='okunma_baslangic' ''').fetchone()[0]
         for row in rows:
@@ -282,8 +305,8 @@ def create_app(overrides=None):
                 sayaclar[row['tur']] = {key:int(row[key]) for key in ('bugun','buHafta','buYil','toplam')}
         ozet = dict(sayaclar=sayaclar, toplam=sum(s['toplam'] for s in sayaclar.values()),
                     baslangic=baslangic, baslangiclar=baslangiclar, saatDilimi='Europe/Istanbul')
-        if sozluk:
-            ozet['sozlukGoruntulenme'] = goruntulenme
+        if goruntulenme_alani:
+            ozet[goruntulenme_alani] = goruntulenme
         return jsonify(ozet)
 
     @app.route('/api/hesaplama', methods=['GET','POST','OPTIONS'])
@@ -314,7 +337,7 @@ def create_app(overrides=None):
                     day = datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
                     conn.execute('''INSERT INTO hesaplama_gunluk VALUES (?,?,1)
                         ON CONFLICT(tur,gun) DO UPDATE SET sayi=sayi+1''',(data['tur'],day))
-        return hesaplama_ozeti(sozluk=request.args.get('kapsam') == 'sozluk')
+        return hesaplama_ozeti(kapsam=request.args.get('kapsam'))
 
     @app.route('/api/okunma', methods=['GET', 'POST', 'OPTIONS'])
     def page_view():

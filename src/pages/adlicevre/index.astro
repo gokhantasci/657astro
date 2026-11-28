@@ -2,24 +2,92 @@
 import Layout from '../../layouts/Layout.astro';
 import { adliKayitlar,adliHref } from '../../lib/adlicevre';
 import { normalize } from '../../lib/normalize';
+import { okunma } from '../../lib/okunma';
+
+const dizin = adliKayitlar.map(k => {
+  const yol = adliHref(k);
+  return { baslik: k.baslik, yol, okunma: okunma(yol) };
+}).sort((a, b) => b.okunma - a.okunma || a.baslik.localeCompare(b.baslik, 'tr'));
 const description='Adliyelerin yargı çevresi, ağır ceza merkezi ve bölge adliye mahkemesi bağlantılarını yer adına göre bulun.';
 ---
 <Layout title="Adli çevre ve adliye yargı çevreleri | 657.com.tr" description={description} path="/adlicevre/">
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/">Bütün araçlar</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Adli çevre</h1><p>{adliKayitlar.length.toLocaleString('tr-TR')} adliye kaydı. Yer adını yazarak bağlı yargı çevresini bulun.</p></div></div></div></header>
  <div class="container page">
   
-  <section class="panel" data-solid aria-labelledby="adli-title"><div class="panel__head"><h2 id="adli-title">Adliye dizini</h2><span class="panel__not" data-a-sayac>{adliKayitlar.length} kayıt</span></div>
+  <section class="panel" data-solid aria-labelledby="adli-title"><div class="panel__head"><h2 id="adli-title">Adliye dizini</h2><span class="panel__not" data-a-sayac>{dizin.length.toLocaleString('tr-TR')} kayıt</span></div>
    <div class="sozluk-ara"><label for="adli-ara">Yer veya adliye adı</label><input id="adli-ara" type="search" placeholder="Örneğin Adana, Kadıköy…" autocomplete="off" aria-controls="adli-liste"/></div>
-   <ul id="adli-liste" class="terimler terimler--iki">{adliKayitlar.map(k=><li data-a-aranan={normalize(k.baslik)}><a href={adliHref(k)}>{k.baslik}</a></li>)}</ul>
+   <p class="adli-sira" data-a-siralama role="status">Arşiv görüntülenmelerine göre sıralandı.</p>
+   <ul id="adli-liste" class="terimler terimler--iki">
+    {dizin.map((k, i) => (
+      <li data-a-aranan={normalize(k.baslik)} data-a-yol={k.yol} data-a-okunma={k.okunma}>
+        <a href={k.yol} aria-label={k.baslik} aria-describedby={k.okunma ? "adli-okunma-" + i : undefined}>{k.baslik}<span id={"adli-okunma-" + i} class="num" data-a-okunma-metin hidden={!k.okunma}>{k.okunma.toLocaleString('tr-TR')} görüntülenme</span></a>
+      </li>
+    ))}
+   </ul>
    <p class="ucretler__bos" data-a-bos hidden>Bu adla bir adliye bulunamadı.</p>
   </section>
  </div>
 </Layout>
 <script>
- import {normalize} from '../../lib/normalize';
- import {aracSorgulandi} from '../../scripts/arac-kullanim';
- const input=document.querySelector<HTMLInputElement>('#adli-ara')!;
- const rows=[...document.querySelectorAll<HTMLElement>('[data-a-aranan]')];
- function ara(){const q=normalize(input.value);if(q)aracSorgulandi(q);let n=0;for(const row of rows){row.hidden=!row.dataset.aAranan!.includes(q);if(!row.hidden)n++;}document.querySelector('[data-a-sayac]')!.textContent=`${n} kayıt`;document.querySelector<HTMLElement>('[data-a-bos]')!.hidden=n>0;}
- input.addEventListener('input',ara);
+ import { normalize } from '../../lib/normalize';
+ import { aracSorgulandi } from '../../scripts/arac-kullanim';
+
+ const input = document.querySelector<HTMLInputElement>('#adli-ara')!;
+ const liste = document.querySelector<HTMLUListElement>('#adli-liste')!;
+ const rows = [...liste.querySelectorAll<HTMLLIElement>('[data-a-aranan]')];
+ const durum = document.querySelector<HTMLElement>('[data-a-siralama]')!;
+ const sonuc = document.querySelector<HTMLElement>('[data-a-sayac]')!;
+ const bos = document.querySelector<HTMLElement>('[data-a-bos]')!;
+ const bicim = new Intl.NumberFormat('tr-TR');
+
+ function ara() {
+  const q = normalize(input.value);
+  if (q) aracSorgulandi(q);
+  let adet = 0;
+  for (const row of rows) {
+   row.hidden = !row.dataset.aAranan!.includes(q);
+   if (!row.hidden) adet++;
+  }
+  sonuc.textContent = bicim.format(adet) + ' kayıt';
+  bos.hidden = adet > 0;
+ }
+ input.addEventListener('input', ara);
+
+ async function okumayaGoreSirala() {
+  try {
+   const cevap = await fetch('/_657-servis/api/okunma/siralama?donem=toplam&kapsam=adlicevre', {
+    cache: 'no-store', signal: AbortSignal.timeout(8000),
+   });
+   if (!cevap.ok) throw Error();
+   const { okunmalar } = await cevap.json() as { okunmalar: {path: string; sayi: number}[] };
+   const sayilar = new Map(okunmalar.map(({ path, sayi }) => [path, sayi]));
+   const sirali = rows.map((row, sira) => {
+    const canli = sayilar.get(row.dataset.aYol!) ?? 0;
+    const toplam = Number(row.dataset.aOkunma) + canli;
+    const metin = row.querySelector<HTMLElement>('[data-a-okunma-metin]')!;
+    metin.hidden = toplam === 0;
+    metin.textContent = bicim.format(toplam) + ' görüntülenme';
+    if (toplam > 0) row.querySelector('a')!.setAttribute('aria-describedby', metin.id);
+    return { row, toplam, sira };
+   }).sort((a, b) => b.toplam - a.toplam || a.sira - b.sira);
+   const odak = document.activeElement;
+   sirali.forEach(({ row }, i) => {
+    const yerdeki = liste.children[i];
+    if (yerdeki === row) return;
+    if (typeof liste.moveBefore === 'function') liste.moveBefore(row, yerdeki);
+    else liste.insertBefore(row, yerdeki);
+   });
+   if (odak instanceof HTMLElement && liste.contains(odak) && document.activeElement !== odak) {
+    odak.focus({ preventScroll: true });
+   }
+   durum.textContent = 'En çok görüntülenen adliye sayfaları önce gösteriliyor.';
+  } catch {
+   durum.textContent = 'Canlı görüntülenmeler alınamadı. Arşiv sırası gösteriliyor.';
+  }
+ }
+ void okumayaGoreSirala();
 </script>
+
+<style>
+ .adli-sira { margin: var(--space-sm) var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+</style>
