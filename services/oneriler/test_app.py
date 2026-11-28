@@ -62,6 +62,43 @@ class OneriTest(unittest.TestCase):
                 self.assertEqual(response.headers['Cache-Control'],'no-store')
             self.assertEqual(self.client.get('/api/okunma/siralama?donem=eski').status_code,400)
 
+    def test_dictionary_summary_includes_term_views_and_preserves_usage_counts(self):
+        import sqlite3
+        from contextlib import closing
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return datetime(2026,11,25,12,tzinfo=timezone.utc).astimezone(tz)
+
+        with closing(sqlite3.connect(self.config['DATABASE'])) as conn:
+            conn.execute('INSERT INTO okunma VALUES (?,?)', ('/kelime/eski/', 40))
+            conn.executemany('INSERT INTO okunma_gunluk VALUES (?,?,?)', [
+                ('/kelime/eski/', '2026-01-01', 3),
+                ('/kelime/eski/', '2026-11-23', 2),
+                ('/kelime/eski/', '2026-11-26', 101),
+            ])
+            conn.commit()
+
+        endpoint = '/api/hesaplama?kapsam=sozluk'
+        headers = {'Origin': 'http://127.0.0.1:4322'}
+        with patch('app.datetime', Clock):
+            before = self.client.get(endpoint).json['sozlukGoruntulenme']
+            self.assertEqual((before['bugun'], before['buHafta'], before['buYil'], before['toplam']), (0,2,5,40))
+            for path in ['/kelime/ornek/', '/kelime/baska/', '/hukuk-sozlugu/', '/kelime/sahte/alt/', '/ornek-yazi/']:
+                event = {'path': path, 'istekId': str(uuid.uuid4())}
+                for _ in range(2):
+                    self.assertEqual(self.client.post('/api/okunma', json=event, headers=headers).status_code, 200)
+            event = {'tur': 'hukuk-sozlugu', 'istekId': str(uuid.uuid4())}
+            changed = self.client.post(endpoint, json=event, headers=headers).json
+            self.assertEqual(changed['sayaclar']['hukuk-sozlugu'], dict(bugun=1, buHafta=1, buYil=1, toplam=1))
+            self.assertEqual(changed['sozlukGoruntulenme'], dict(bugun=2, buHafta=4, buYil=7, toplam=42, baslangic=before['baslangic']))
+            self.assertEqual(self.client.get(endpoint).json, changed)
+            self.assertEqual(self.client.get(endpoint).headers['Cache-Control'], 'no-store')
+            self.assertEqual(self.client.get('/api/istatistik').json['kullanim'], 1)
+            self.assertNotIn('sozlukGoruntulenme', self.client.get('/api/hesaplama').json)
+
     def test_all_tool_counters_are_isolated_and_durable(self):
         from app import ARAC_SAYACLARI
         endpoint='/api/hesaplama'

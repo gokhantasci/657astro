@@ -251,7 +251,7 @@ def create_app(overrides=None):
         return jsonify(goruntulenme=int(total),bugun=int(daily),kullanim=usage['toplam'],
                        okunmaBaslangic=start,kullanimBaslangic=usage['baslangic'],gun=today.isoformat(),saatDilimi='Europe/Istanbul')
 
-    def hesaplama_ozeti():
+    def hesaplama_ozeti(sozluk=False):
         today = datetime.now(ZoneInfo('Europe/Istanbul')).date()
         hafta = (today - timedelta(days=today.weekday())).isoformat()
         turler = ARAC_SAYACLARI
@@ -265,11 +265,26 @@ def create_app(overrides=None):
                 (today.isoformat(),hafta,f'{today.year}-01-01',today.isoformat())).fetchall()
             baslangic = conn.execute("SELECT deger FROM hesaplama_ayar WHERE anahtar='baslangic'").fetchone()[0]
             baslangiclar = {r['anahtar'].split(':',1)[1]:r['deger'] for r in conn.execute("SELECT anahtar,deger FROM hesaplama_ayar WHERE anahtar LIKE 'baslangic:%'")}
+            if sozluk:
+                goruntulenme = dict(conn.execute('''SELECT
+                    COALESCE(SUM(CASE WHEN gun=? THEN sayi ELSE 0 END),0) AS bugun,
+                    COALESCE(SUM(CASE WHEN gun>=? THEN sayi ELSE 0 END),0) AS buHafta,
+                    COALESCE(SUM(sayi),0) AS buYil
+                    FROM okunma_gunluk
+                    WHERE path GLOB '/kelime/?*/' AND path NOT GLOB '/kelime/*/*/' AND gun BETWEEN ? AND ?''',
+                    (today.isoformat(), hafta, f'{today.year}-01-01', today.isoformat())).fetchone())
+                goruntulenme['toplam'] = conn.execute('''SELECT COALESCE(SUM(sayi),0)
+                    FROM okunma WHERE path GLOB '/kelime/?*/' AND path NOT GLOB '/kelime/*/*/' ''').fetchone()[0]
+                goruntulenme['baslangic'] = conn.execute('''SELECT deger FROM hesaplama_ayar
+                    WHERE anahtar='okunma_baslangic' ''').fetchone()[0]
         for row in rows:
             if row['tur'] in sayaclar:
                 sayaclar[row['tur']] = {key:int(row[key]) for key in ('bugun','buHafta','buYil','toplam')}
-        return jsonify(sayaclar=sayaclar,toplam=sum(s['toplam'] for s in sayaclar.values()),
-                       baslangic=baslangic,baslangiclar=baslangiclar,saatDilimi='Europe/Istanbul')
+        ozet = dict(sayaclar=sayaclar, toplam=sum(s['toplam'] for s in sayaclar.values()),
+                    baslangic=baslangic, baslangiclar=baslangiclar, saatDilimi='Europe/Istanbul')
+        if sozluk:
+            ozet['sozlukGoruntulenme'] = goruntulenme
+        return jsonify(ozet)
 
     @app.route('/api/hesaplama', methods=['GET','POST','OPTIONS'])
     def calculation_counter():
@@ -299,7 +314,7 @@ def create_app(overrides=None):
                     day = datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
                     conn.execute('''INSERT INTO hesaplama_gunluk VALUES (?,?,1)
                         ON CONFLICT(tur,gun) DO UPDATE SET sayi=sayi+1''',(data['tur'],day))
-        return hesaplama_ozeti()
+        return hesaplama_ozeti(sozluk=request.args.get('kapsam') == 'sozluk')
 
     @app.route('/api/okunma', methods=['GET', 'POST', 'OPTIONS'])
     def page_view():

@@ -6,7 +6,22 @@ const hariciYonlendirmeler = new Set(['on-parmak', 'on-parmak-dersler', 'gys-sin
 const otomatik=new Set(["iscilik-alacagi", "brut-net", "arabuluculuk-ucreti", "icra-masrafi", "infaz-yatar", "garameten-paylastirma", "aidat-gecikme", "enflasyon", "maas", "sozlesmeli-maas", "emekli-maas", "gecici-gorev", "surekli-gorev", "asgari-ucret", "yargilama", "hmk-yargilama", "dava-acma", "nispi-vekalet", "istinaf-temyiz-harci", "islah-harci", "tapu-harci", "kesinlesme", "hukuki-sure", "thh-bilirkisi", "ek-ders", "ek-ders-saat", "ilksan", "enflasyon-orani", "muhtar", "hizmet-68b", "lojman", "belediye-baskani", "akademik-ek-ders", "isci-4d", "ucretli-ogretmen", "hukuk-tam-kabul", "hukuk-kismen-kabul", "hukuk-red", "hukuk-husumet", "hukuk-acilmamis", "hukuk-feragat", "hukuk-sulh", "hukuk-davayi-kabul", "hukuk-nafaka-tam", "hukuk-nafaka-kismen", "hukuk-maddi-tazminat", "hukuk-manevi-tazminat", "iflas-idare-ucreti", "hukuk-kasa", "hukuk-paylasim", "yillik-izin", "ikm-boy-kilo", "smm", "faiz", "asker-emekli", "almanya-posta", "kidem-ihbar", "kira-artis", "miras-payi"]);
 const otomatikYol=(path:string)=>registry.some(t=>path.startsWith(t.yol)&&otomatik.has(t.anahtar));
 const ozet=(counts:Record<string,number>={})=>({baslangic:'2026-11-05T17:52:21Z',toplam:Object.values(counts).reduce((a,b)=>a+b,0),sayaclar:Object.fromEntries(registry.map(t=>[t.anahtar,{bugun:counts[t.anahtar]??0,buHafta:counts[t.anahtar]??0,buYil:counts[t.anahtar]??0,toplam:counts[t.anahtar]??0}]))});
-async function mock(page:any){const counts:Record<string,number>={},bodies:any[]=[];await page.route('**/_657-servis/api/hesaplama',async(r:any)=>{if(r.request().method()==='POST'){const body=r.request().postDataJSON();expect(Object.keys(body).sort()).toEqual(['istekId','tur']);expect(registry.some(t=>t.anahtar===body.tur)).toBe(true);bodies.push(body);counts[body.tur]=(counts[body.tur]??0)+1;}await r.fulfill({json:ozet(counts)});});return {counts,bodies};}
+async function mock(page:any, sozlukGoruntulenme = { bugun:0, buHafta:0, buYil:0, toplam:0 }) {
+ const counts:Record<string,number>={},bodies:any[]=[];
+ await page.route((url:URL)=>url.pathname==='/_657-servis/api/hesaplama',async(r:any)=>{
+  if(r.request().method()==='POST'){
+   const body=r.request().postDataJSON();
+   expect(Object.keys(body).sort()).toEqual(['istekId','tur']);
+   expect(registry.some(t=>t.anahtar===body.tur)).toBe(true);
+   bodies.push(body);
+   counts[body.tur]=(counts[body.tur]??0)+1;
+  }
+  const data = ozet(counts);
+  const sozluk = new URL(r.request().url()).searchParams.get('kapsam')==='sozluk';
+  await r.fulfill({json:sozluk?{...data,sozlukGoruntulenme:{...sozlukGoruntulenme,baslangic:data.baslangic}}:data});
+ });
+ return {counts,bodies};
+}
 test('kayıt her yayımlanmış aracı kapsar ve eski anahtarları korur',()=>{expect(registry.map(r=>r.id).sort()).toEqual(tools.araclar.filter(t=>(t.tasindi&&t.path)||hariciYonlendirmeler.has(t.id)).map(t=>t.id).sort());expect(registry.find(r=>r.id==='memur-maas')?.anahtar).toBe('maas');expect(new Set(registry.map(r=>r.anahtar)).size).toBe(registry.length);});
 test('paylaşılan bağlantıda otomatik maaş ve kesinleşme hesabı sayılır',async({page})=>{const {bodies}=await mock(page);for(const path of ['/memur-maas-hesaplama/?ay=7','/kesinlesme/?teblig=2026-10-01&sure=2&tur=hafta']){await page.goto(path);await expect(page.locator('[data-sayac-toplam]')).toHaveText(otomatikYol(path)?'1':'0');await page.waitForTimeout(700);}expect(bodies).toHaveLength(2);});
 test('kira hesabında isteğe bağlı oran boşken hesaplama ve sayaç çalışır',async({page})=>{await mock(page);await page.goto('/kira-artis-hesaplama/');await expect(page.locator('#sozlesmeOrani')).not.toHaveAttribute('required');await page.locator('#ka-form button[type=submit]').click();await expect(page.locator('[data-sayac-toplam]')).toHaveText('1');});
@@ -114,4 +129,19 @@ test('bulmaca kısa tahmini saymaz ve ilk geçerli tahmini sayar', async ({page}
   await page.locator('[data-bm-w-btn]').click();
   await expect(page.locator('[data-sayac-toplam]')).toHaveText('1');
   expect(bodies.map(b => b.tur)).toEqual(['bulmaca']);
+});
+
+
+test('sözlük sayacı terim görüntülenmelerini ve site içi aramayı aynı rakama katar', async ({page}) => {
+  const {bodies} = await mock(page, {bugun:2, buHafta:8, buYil:30, toplam:43});
+  await page.goto('/hukuk-sozlugu/');
+  const sayac = page.getByRole('complementary', {name:'Sözlük kullanım sayacı'});
+  await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('43');
+  for (const [donem, sayi] of [['bugun','2'],['hafta','8'],['yil','30']]) {
+    await expect(sayac.locator('[data-sayac-'+donem+']')).toHaveText(sayi);
+  }
+  expect(bodies).toHaveLength(0);
+  await page.locator('[data-sozluk-input]').fill('tebligat');
+  await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('44');
+  expect(bodies.map(b=>b.tur)).toEqual(['hukuk-sozlugu']);
 });

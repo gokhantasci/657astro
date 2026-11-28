@@ -2,8 +2,12 @@ import {takvimTarihi} from '../lib/bicim';
 import {ARAC_SAYACLARI,HESAPLAMA_SAYACLARI_AKTIF,type SayacTuru} from '../lib/hesaplama-sayaclari';
 export type {SayacTuru} from '../lib/hesaplama-sayaclari';
 type Sayilar={bugun:number;buHafta:number;buYil:number;toplam:number};
-type Ozet={sayaclar:Record<SayacTuru,Sayilar>;toplam:number;baslangic:string;baslangiclar?:Record<string,string>};
-const API='/_657-servis/api/hesaplama';
+type Ozet={sayaclar:Record<SayacTuru,Sayilar>;toplam:number;baslangic:string;baslangiclar?:Record<string,string>;sozlukGoruntulenme?:Sayilar & {baslangic:string}};
+const SOZLUK='hukuk-sozlugu';
+const sozlukKoku=document.querySelector<HTMLElement>(`[data-hesap-sayaci="${SOZLUK}"]`);
+const donemler=[['bugun','bugun'],['buHafta','hafta'],['buYil','yil'],['toplam','toplam']] as const;
+const gecerliSayilar=(s:Sayilar|undefined)=>!!s&&donemler.every(([key])=>Number.isSafeInteger(s[key])&&s[key]>=0);
+const API='/_657-servis/api/hesaplama'+(sozlukKoku?'?kapsam=sozluk':'');
 const turler=ARAC_SAYACLARI.map(s=>s.anahtar);
 let kullaniciBaslatti=false;
 for(const name of ['input','change','click','submit'])document.addEventListener(name,event=>{if(event.isTrusted&&event.target instanceof Element&&event.target.closest('main'))kullaniciBaslatti=true;},true);
@@ -11,18 +15,34 @@ let dogrulandi=false;
 const durum=(text:string)=>document.querySelectorAll('[data-sayac-durum]').forEach(el=>el.textContent=text);
 function goster(data:Ozet){
  if(!data||!data.sayaclar||!Number.isSafeInteger(data.toplam)||data.toplam<0||!Number.isFinite(Date.parse(data.baslangic)))throw Error('Geçersiz sayaç yanıtı');
- for(const tur of Object.keys(data.sayaclar))for(const key of ['bugun','buHafta','buYil','toplam'] as const)if(!Number.isSafeInteger(data.sayaclar[tur]?.[key])||data.sayaclar[tur][key]<0)throw Error('Geçersiz sayaç değeri');
+ for(const s of Object.values(data.sayaclar))if(!gecerliSayilar(s))throw Error('Geçersiz sayaç değeri');
+ const goruntulenme=data.sozlukGoruntulenme;
+ const sozlukHazir=!!goruntulenme&&gecerliSayilar(goruntulenme)&&Number.isFinite(Date.parse(goruntulenme.baslangic));
  const eksikKokler:HTMLElement[]=[];
  for(const tur of turler){
   const s=data.sayaclar[tur],root=document.querySelector<HTMLElement>(`[data-hesap-sayaci="${tur}"]`);
   if(!s){if(root)eksikKokler.push(root);continue;}
-  for(const [key,attr] of [['bugun','bugun'],['buHafta','hafta'],['buYil','yil'],['toplam','toplam']] as const){const el=root?.querySelector(`[data-sayac-${attr}]`);if(el)el.textContent=s[key].toLocaleString('tr-TR');}
+  for(const [key,attr] of donemler){
+   const el=root?.querySelector(`[data-sayac-${attr}]`);
+   if(!el)continue;
+   if(tur===SOZLUK){
+    if(sozlukHazir)el.textContent=(s[key]+goruntulenme[key]).toLocaleString('tr-TR');
+   }else el.textContent=s[key].toLocaleString('tr-TR');
+  }
   document.querySelectorAll(`[data-hesap-sayi="${tur}"]`).forEach(el=>el.textContent=s.toplam.toLocaleString('tr-TR'));
  }
  document.querySelectorAll('[data-home-toplam-hesaplama]').forEach(el=>el.textContent=data.toplam.toLocaleString('tr-TR'));
  dogrulandi=true;
  durum('Ölçüm başlangıcı: '+takvimTarihi(data.baslangic));
  for(const root of document.querySelectorAll<HTMLElement>('[data-hesap-sayaci]')){const start=data.baslangiclar?.[root.dataset.hesapSayaci!];const status=root.querySelector('[data-sayac-durum]');if(start&&status)status.textContent='Ölçüm başlangıcı: '+takvimTarihi(start);}
+ const sozlukDurum=sozlukKoku?.querySelector<HTMLElement>('[data-sayac-durum]');
+ if(sozlukDurum){
+  if(sozlukHazir){
+   const aramaBaslangic=data.baslangiclar?.[SOZLUK]??data.baslangic;
+   const baslangic=Date.parse(aramaBaslangic)<Date.parse(goruntulenme.baslangic)?aramaBaslangic:goruntulenme.baslangic;
+   sozlukDurum.textContent='Ölçüm başlangıcı: '+takvimTarihi(baslangic);
+  }else sozlukDurum.textContent='Terim görüntülenmeleri alınamadı.';
+ }
  for(const root of eksikKokler){
   for(const attr of ['bugun','hafta','yil','toplam'] as const){const el=root.querySelector(`[data-sayac-${attr}]`);if(el)el.textContent='0';}
   const status=root.querySelector('[data-sayac-durum]');
