@@ -38,6 +38,44 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden test başlatır', async ({ page }) => {
+  await page.route((url) => url.pathname.startsWith('/sinav/') || url.pathname === '/', async (route) => {
+    const url = new URL(route.request().url());
+    url.pathname = '/gys-app' + url.pathname;
+    await route.fulfill({ response: await route.fetch({ url: url.href }) });
+  });
+
+  const sinav = '/sinav/yazi-isleri-muduru/';
+  const tebligat = sinav + 'yim-tebligat/';
+  const uets = tebligat + 'yim-7201-uets/';
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(sinav);
+  const kategoriler = page.getByRole('region', { name: 'Alt kategoriler' });
+  await expect(kategoriler.getByRole('link')).toHaveCount(4);
+  await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
+  await kategoriler.getByRole('link', { name: /7201 Tebligat Kanunu/ }).click();
+  await expect(page).toHaveURL(tebligat);
+  await expect(kategoriler.getByRole('link')).toHaveCount(6);
+  await kategoriler.getByRole('link', { name: /Elektronik Tebligat/ }).click();
+  await expect(page).toHaveURL(uets);
+
+  const sorular = page.getByRole('region', { name: 'Bu kategorinin soruları' });
+  await expect(sorular.getByRole('link')).toHaveCount(5);
+  await expect(sorular.getByRole('link').first()).toHaveAttribute('href', '/soru/t7201-06/');
+  const konum = page.getByRole('navigation', { name: 'Konum' });
+  await expect(konum.getByRole('link', { name: 'Yazı İşleri Müdürü' })).toHaveAttribute('href', sinav);
+  await expect(konum.locator('[aria-current="page"]')).toHaveAttribute('href', uets);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+  await page.goBack();
+  await expect(page).toHaveURL(tebligat);
+  await page.goForward();
+  await expect(page).toHaveURL(uets);
+  await page.getByRole('link', { name: 'Bu kategoriden test çöz' }).click();
+  await expect(page.locator('[data-gys-soru-metin]')).toBeVisible();
+  await expect(page.locator('[data-gys-soru-sayfa]')).toHaveAttribute('href', /\/soru\/t7201-(06|07|08|09|10)\//);
+});
+
 test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arşiv yüklemesi, 90 kelime barajı ve canlı sınav', async ({ page }) => {
   await page.goto('/on-parmak-app/');
   await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'onparmak');

@@ -183,12 +183,21 @@ export function soruSinavlari(s: GysSoru): SinavKaydi[] {
   return gysSinavlar.filter((x) => dugumBolumleri(x.dugum).has(s.bolum));
 }
 
-/** Sınav düğümünün dersleri (alan düğümleri) ve her dersin soru sayısı. */
-export function sinavDersleri(d: GysAgacDugum): { ad: string; sayi: number }[] {
-  return (d.cocuklar ?? [])
-    .filter((c) => c.tur === 'alan' || c.tur === 'unite')
-    .map((c) => ({ ad: c.ad, sayi: dugumSorulari(c, gysSorular).length }));
+export interface SinavSayfasi {
+  kayit: SinavKaydi;
+  kategoriler: GysAgacDugum[];
 }
+
+export const gysSinavSayfalari: SinavSayfasi[] = gysSinavlar.flatMap((kayit) => {
+  const sayfalar: SinavSayfasi[] = [];
+  function ekle(kategoriler: GysAgacDugum[]) {
+    sayfalar.push({ kayit, kategoriler });
+    const dugum = kategoriler.at(-1) ?? kayit.dugum;
+    for (const cocuk of dugum.cocuklar ?? []) ekle([...kategoriler, cocuk]);
+  }
+  ekle([]);
+  return sayfalar;
+});
 
 /** Soru bankası sırası: ders (kanun) sırası mufredattaki gibi, ders içinde veri sırası. */
 export function dersGruplari(): { kanun: string; ad: string; sorular: GysSoru[] }[] {

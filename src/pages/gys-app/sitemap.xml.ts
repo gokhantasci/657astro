@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import mufredat from '../../data/gys-mufredat.json';
-import { gysKonular, gysSinavlar, gysSorular, gysUrl, konuYolu, sinavYolu, soruYolu } from '../../lib/gys-yayin';
+import { gysKonular, gysSinavSayfalari, gysSorular, gysUrl, konuYolu, sinavYolu, soruYolu } from '../../lib/gys-yayin';
 
 // gys.657.com.tr site haritası. Sunucu bu dosyayı alt alan adının /sitemap.xml adresinden verir;
 // Search Console'da gys.657.com.tr mülküne bu adres eklenir. Ana sitenin haritasına girmez.
@@ -11,7 +11,7 @@ export const GET: APIRoute = () => {
   const tarih = String((mufredat as { guncelleme?: string }).guncelleme || '').slice(0, 10);
   const yollar = [
     ...SABIT,
-    ...gysSinavlar.map((s) => sinavYolu(s.dugum.id)),
+    ...gysSinavSayfalari.map(({ kayit, kategoriler }) => sinavYolu([kayit.dugum, ...kategoriler].map((d) => d.id).join('/'))),
     ...gysKonular.map((k) => konuYolu(k.id)),
     ...gysSorular.map((s) => soruYolu(s.id)),
   ];

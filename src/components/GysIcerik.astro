@@ -35,8 +35,7 @@ const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
       {iz.length > 0 && (
         <nav aria-label="Konum">
           <ol class="gys-iz">
-            {izTam.slice(0, -1).map((p) => <li><a href={p.yol}>{p.ad}</a></li>)}
-            <li aria-current="page">{izTam[izTam.length - 1].ad}</li>
+            {izTam.map((p, i) => <li><a href={p.yol} aria-current={i === izTam.length - 1 ? 'page' : undefined}>{p.ad}</a></li>)}
           </ol>
         </nav>
       )}

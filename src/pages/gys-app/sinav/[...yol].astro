@@ -1,0 +1,127 @@
+---
+import GysIcerik from '../../../components/GysIcerik.astro';
+import { dugumBolumleri, dugumSorulari } from '../../../lib/gys-motor';
+import {
+  SEVIYE_AD,
+  gysKonular,
+  gysSinavSayfalari,
+  gysSorular,
+  kanunKisa,
+  kisalt,
+  konuYolu,
+  sadeAd,
+  sinavYolu,
+  soruDayanak,
+  soruYolu,
+  type SinavSayfasi,
+} from '../../../lib/gys-yayin';
+
+export function getStaticPaths() {
+  return gysSinavSayfalari.map(({ kayit, kategoriler }) => ({
+    params: { yol: [kayit.dugum, ...kategoriler].map((d) => d.id).join('/') },
+    props: { kayit, kategoriler },
+  }));
+}
+
+const { kayit, kategoriler } = Astro.props as SinavSayfasi;
+const sinav = kayit.dugum;
+const d = kategoriler.at(-1) ?? sinav;
+const anaSayfa = kategoriler.length === 0;
+const ad = sadeAd(sinav.ad);
+const kurumlar = kayit.yol.slice(1, -1).map((x) => sadeAd(x.ad));
+const tamAd = [kurumlar[0], ad].filter(Boolean).join(' ');
+const h1 = anaSayfa ? tamAd : d.ad;
+const secimler = d.cocuklar ?? [];
+const sorular = anaSayfa ? kayit.sorular : dugumSorulari(d, gysSorular);
+const bolumler = dugumBolumleri(d);
+const konular = secimler.length === 0 ? gysKonular.filter((k) => k.bolumler.some((b) => bolumler.has(b))) : [];
+const sinavYoluKoku = sinavYolu(sinav.id);
+const path = sinavYolu([sinav, ...kategoriler].map((x) => x.id).join('/'));
+const iz = [
+  { ad: 'Sınavlar', yol: '/sinavlar/' },
+  { ad, yol: sinavYoluKoku },
+  ...kategoriler.map((kategori, i) => ({
+    ad: kategori.ad,
+    yol: sinavYolu([sinav, ...kategoriler.slice(0, i + 1)].map((x) => x.id).join('/')),
+  })),
+];
+
+const title = anaSayfa
+  ? tamAd + ' Görevde Yükselme Sınavı Soruları ve Konuları 2026 | gys.657.com.tr'
+  : d.ad + ' · ' + ad + ' | gys.657.com.tr';
+const description = anaSayfa
+  ? tamAd + ' sınavı. ' + sinav.sinavSoruSayisi + ' soru, ' + sinav.sinavSureDk + ' dakika, baraj ' + sinav.gecmePuani + '. ' + sorular.length + ' örnek soru ve ' + secimler.length + ' çalışma kategorisi.'
+  : ad + ' sınavında ' + d.ad + ' kategorisi. ' + sorular.length + ' örnek soru.';
+const jsonLd = anaSayfa ? [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: `${tamAd} görevde yükselme sınavı hazırlığı`,
+    description,
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    provider: { '@type': 'Organization', name: '657.com.tr', url: 'https://657.com.tr/' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${sinav.sinavSureDk}M` },
+  },
+] : [];
+---
+<GysIcerik title={title} description={description} path={path} h1={h1} giris={anaSayfa ? kurumlar.join(' › ') : undefined} iz={iz} jsonLd={jsonLd}>
+  <div class="gys-ikili">
+    <div style="display:grid;gap:var(--space-lg);min-width:0;">
+      {d.aciklama && <p class="gys-ipucu">{d.aciklama}</p>}
+      {secimler.length > 0 ? (
+        <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-kategoriler">
+          <div class="gys-kart__bas"><h2 id="sinav-kategoriler">Alt kategoriler</h2></div>
+          <div class="gys-izgara">
+            {secimler.map((kategori) => (
+              <a class="gys-bag-kart" href={path + kategori.id + '/'}>
+                <strong>{kategori.ad}</strong>
+                <small>{dugumSorulari(kategori, gysSorular).length} soru</small>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-sorular">
+          <div class="gys-kart__bas">
+            <h2 id="sinav-sorular">{anaSayfa ? 'Bu sınavın soruları' : 'Bu kategorinin soruları'}</h2>
+            <p class="num">{sorular.length} soru</p>
+          </div>
+          {sorular.length > 0 ? (
+            <ol class="gys-bag-liste">
+              {sorular.map((s) => (
+                <li>
+                  <a href={soruYolu(s.id)}>{kisalt(s.soru, 170)}</a>
+                  <small>{kanunKisa(s.kanun)} · {soruDayanak(s)} · {SEVIYE_AD[s.seviye] ?? s.seviye}</small>
+                </li>
+              ))}
+            </ol>
+          ) : <p>Bu kategoriye henüz soru eklenmedi.</p>}
+        </section>
+      )}
+      {konular.length > 0 && (
+        <section class="gys-kart gys-kart__ic">
+          <div class="gys-kart__bas"><h2>İlgili konular</h2></div>
+          <ul class="gys-bag-liste">
+            {konular.map((k) => <li><a href={konuYolu(k.id)}>{k.no}. {k.kisa}</a><small>{k.grup === 'ortak' ? 'Ortak konu' : 'Alan konusu'}</small></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+    <aside class="gys-yan">
+      <section class="gys-kart gys-kart__ic">
+        <dl class="gys-olgular">
+          {anaSayfa && <>
+            <div><dt>Gerçek sınav</dt><dd class="num">{sinav.sinavSoruSayisi} soru · {sinav.sinavSureDk} dakika</dd></div>
+            <div><dt>Baraj puanı</dt><dd class="num">{sinav.gecmePuani}</dd></div>
+          </>}
+          <div><dt>Soru havuzu</dt><dd class="num">{sorular.length} soru</dd></div>
+        </dl>
+        {sorular.length > 0 && <div style="display:grid;gap:8px;margin-top:var(--space-md);">
+          <a class="btn" href={`/?secim=${d.id}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>
+          <a class="btn btn--quiet" href={`/?secim=${d.id}`}>{anaSayfa ? 'Sınavım olarak seç' : 'Bu kategoriyle çalış'}</a>
+        </div>}
+      </section>
+    </aside>
+  </div>
+</GysIcerik>
