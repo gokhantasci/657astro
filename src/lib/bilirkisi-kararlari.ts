@@ -188,7 +188,7 @@ export const arsivKararlari = kayitlar.map(k => {
   const dayanaklar = hukum?.bentler?.map(bent => ({ madde: `6754 sayılı Kanun m. 13/1-${bent}`, aciklama: bentAdlari[bent] })) ?? [];
   const arsivGrubu = kararGruplari.find(grup => grup.id === k.category)!;
   const sonuc = sonuclar.length ? sonuclar.join(' ve ') : undefined;
-  const ozet = inceleme?.ozet ?? (sonuc && (hukum?.sure ? `${sonuc} · ${hukum.sure}` : sonuc));
+  const ozet = inceleme?.ozet ?? [sonuc, hukum?.sure, hukum?.yasakSuresi].filter(Boolean).join(' · ');
   return { ...k, arsivGrubu, inceleme, hukum, sonuc, ozet, dayanaklar };
 });
 export const kararYolu = (id: string) => arsivYolu + id + '/';

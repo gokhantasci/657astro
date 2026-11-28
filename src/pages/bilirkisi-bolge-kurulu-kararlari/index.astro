@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import metinler from '../../data/bilirkisi-karar-metinleri.json';
 import { arsivKararlari, arsivYolu, kararGruplari, kararYolu } from '../../lib/bilirkisi-kararlari';
+const konular = metinler as Record<string, { olay?: { konu: string } } | undefined>;
 const title = 'Bilirkişilik Bölge Kurulu Kararları';
 const description = `${arsivKararlari.length} kurul kararının özeti, tam metni, soru-cevabı ve resmî belgesi.`;
 ---
@@ -23,12 +25,16 @@ const description = `${arsivKararlari.length} kurul kararının özeti, tam metn
       <section class="panel karar-grup" data-solid data-karar-grup id={grup.id}>
         <div class="panel__head"><h2>{grup.ad}</h2><a href={grup.kaynak}>Resmî arşiv ↗</a></div>
         <ul class="karar-listesi">
-          {arsivKararlari.filter(k => k.category === grup.id).map(karar => (
-            <li data-karar-satir data-aranan={`${karar.title} ${karar.ozet ?? ''} ${karar.dayanaklar.map(d => d.aciklama).join(' ')}`}>
-              <div><h3><a href={kararYolu(karar.id)}>{karar.title}</a></h3>{karar.ozet && <p>{karar.ozet}</p>}</div>
-              <a class="btn btn--quiet" href={karar.url} aria-label={`${karar.title} · Resmî PDF`}>PDF ↗</a>
-            </li>
-          ))}
+          {arsivKararlari.filter(k => k.category === grup.id).map(karar => {
+            const konu = konular[karar.id]?.olay?.konu;
+            const aciklama = karar.inceleme?.ozet ?? [konu, karar.ozet].filter(Boolean).join(' · ');
+            return (
+              <li data-karar-satir data-aranan={[karar.title, konu, aciklama, ...karar.dayanaklar.map(d => d.aciklama)].join(' ')}>
+                <div><h3><a href={kararYolu(karar.id)}>{karar.title}</a></h3>{aciklama && <p>{aciklama}</p>}</div>
+                <a class="btn btn--quiet" href={karar.url} aria-label={karar.title + ' · Resmî PDF'}>PDF ↗</a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))}
