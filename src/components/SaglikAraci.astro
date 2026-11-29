@@ -1,0 +1,164 @@
+---
+import { hareketDuzeyleri, kanTipleri, kanTipiYaz } from '../lib/saglik-hesaplama';
+import { saglikAraclari, type SaglikAracId } from '../lib/saglik-araclari';
+import { gunlukAracYolu } from '../lib/gunluk-araclar';
+
+interface Props { id: SaglikAracId }
+const { id } = Astro.props;
+
+type Alan = { ad: string; etiket: string } & (
+  | { tip: 'secim'; secenekler: { deger: string | number; ad: string }[] }
+  | { tip: 'date'; min?: string }
+  | { tip: 'number'; min: number; max: number; adim?: number; deger?: number }
+);
+const cinsiyet = { ad: 'cinsiyet', etiket: 'Hesaplamada kullanılan cinsiyet', tip: 'secim', secenekler: [
+  { deger: 'kadin', ad: 'Kadın' }, { deger: 'erkek', ad: 'Erkek' },
+] } as const satisfies Alan;
+const boy = { ad: 'boy', etiket: 'Boy (cm)', tip: 'number', min: 100, max: 250, adim: 0.1 } as const;
+const kilo = { ad: 'kilo', etiket: 'Ağırlık (kg)', tip: 'number', min: 25, max: 350, adim: 0.1 } as const;
+const kanSecenekleri = kanTipleri.map(tip => ({ deger: tip, ad: kanTipiYaz(tip) }));
+const alanlar: Record<SaglikAracId, Alan[]> = {
+  'gebelik-haftasi': [
+    { ad: 'son-adet', etiket: 'Son adetin ilk günü', tip: 'date', min: '1900-01-01' },
+    { ad: 'referans', etiket: 'Hesap tarihi', tip: 'date', min: '1900-01-01' },
+  ],
+  'gunluk-kalori-ihtiyaci': [cinsiyet, boy, kilo,
+    { ad: 'yas', etiket: 'Yaş (19–78)', tip: 'number', min: 19, max: 78 },
+    { ad: 'hareket', etiket: 'Günlük hareket düzeyi', tip: 'secim', secenekler: [...hareketDuzeyleri] },
+  ],
+  'gunluk-su-ihtiyaci': [cinsiyet],
+  'kan-grubu': [
+    { ad: 'anne', etiket: 'Annenin kan grubu', tip: 'secim', secenekler: kanSecenekleri },
+    { ad: 'baba', etiket: 'Babanın kan grubu', tip: 'secim', secenekler: kanSecenekleri },
+  ],
+  'sigara-maliyeti': [
+    { ad: 'gunluk', etiket: 'Günde içilen sigara (adet)', tip: 'number', min: 0, max: 300, adim: 0.1 },
+    { ad: 'paket', etiket: 'Paketteki sigara (adet)', tip: 'number', min: 1, max: 100, deger: 20 },
+    { ad: 'fiyat', etiket: 'Paket fiyatı (TL)', tip: 'number', min: 0, max: 100000, adim: 0.01 },
+    { ad: 'yil', etiket: 'Geçmiş süre (yıl)', tip: 'number', min: 0, max: 100, deger: 0 },
+    { ad: 'ay', etiket: 'Geçmiş süreye ek ay', tip: 'number', min: 0, max: 11, deger: 0 },
+    { ad: 'gun', etiket: 'Geçmiş süreye ek gün', tip: 'number', min: 0, max: 30, deger: 0 },
+  ],
+  'vucut-kan-hacmi': [cinsiyet, boy, kilo],
+};
+const yontemler: Record<SaglikAracId, { yontem: string; ornek: string; sinir: string; kaynaklar?: [string, string][] }> = {
+  'gebelik-haftasi': {
+    yontem: 'Son adetin ilk günü 0 hafta 0 gün kabul edilir. İki tarih arasındaki günler yediye bölünür ve kalan gün ayrı gösterilir. Tahmini doğum tarihi için başlangıca 280 gün eklenir.',
+    ornek: 'Son adetin ilk günü 1 Ocak 2026 ise 12 Mart 2026 tarihinde takvim hesabı 10 hafta 0 gün, tahmini doğum tarihi 8 Ekim 2026 olur.',
+    sinir: 'Takvim hesabı düzenli 28 günlük döngüyü varsayar. İlk üç ayda yapılan ultrason gebelik yaşını belirlemede daha güvenilirdir. Düzensiz döngü, bilinmeyen son adet tarihi ve tüp bebek uygulamasında klinik tarihlemeyi esas alın.',
+    kaynaklar: [['ACOG gebelik tarihleme rehberi', 'https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date']],
+  },
+  'gunluk-kalori-ihtiyaci': {
+    yontem: 'Mifflin–St Jeor dinlenme enerjisi hesabı 10 × kg + 6,25 × cm − 5 × yaş ile başlar. Erkek denklemi 5 ekler, kadın denklemi 161 çıkarır. Günlük harcama tahmini için bu değer seçilen hareket düzeyine göre 1,55, 1,85 veya 2,20 ile çarpılır. Bu çarpanlar FAO/DSÖ/UNU hareket aralıklarını temsil eder.',
+    ornek: '30 yaşında, 165 cm ve 60 kg bir kadın için dinlenme enerjisi yaklaşık 1.320 kcal/gündür. Hafif hareketli düzeyde tahmini toplam yaklaşık 2.046 kcal/gündür.',
+    sinir: 'Yöntem, sağlıklı yetişkinler için yaklaşık enerji harcaması verir. Gebelik ve emzirme için ayrı yöntem gerekir. Sonuç kişisel beslenme veya kilo değişimi hedefi belirlemez.',
+    kaynaklar: [['Mifflin–St Jeor denkleminin yayımlandığı çalışma', 'https://pubmed.ncbi.nlm.nih.gov/2305711/'], ['FAO/DSÖ/UNU hareket düzeyleri', 'https://www.fao.org/4/Y5686e/y5686e07.htm']],
+  },
+  'gunluk-su-ihtiyaci': {
+    yontem: 'EFSA, ılıman çevre koşulları ve orta düzeyde hareket için yeterli toplam su alımını yetişkin kadınlarda günde 2,0 litre, yetişkin erkeklerde 2,5 litre olarak belirler. Buna yiyeceklerdeki su ve tüm içecekler dahildir.',
+    ornek: 'Yetişkin kadın seçeneği, besinler ve içeceklerin birlikte sağladığı 2,0 litre/gün referansını gösterir.',
+    sinir: 'Sıcaklık ve egzersiz sıvı kaybını değiştirebilir. Gebelik, emzirme ve sağlık nedeniyle sıvı kısıtlaması durumlarında bu genel referans kişisel hedef olarak kullanılmaz.',
+    kaynaklar: [['EFSA su alımı bilimsel görüşü', 'https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2010.1459']],
+  },
+  'kan-grubu': {
+    yontem: 'Çocuk ABO sistemi için her ebeveynden bir alel alır. A ve B birlikte olduğunda AB, iki 0 aleli olduğunda 0 grubu ortaya çıkar. Basit RhD modelinde iki Rh negatif ebeveyn için yalnız Rh negatif sonuç gösterilir. Ebeveynlerden biri Rh pozitifse iki Rh sonucu da genotipe bağlı olarak mümkün olabilir.',
+    ornek: 'AB pozitif ve 0 negatif ebeveynlerde standart model A−, A+, B− ve B+ sonuçlarını gösterir.',
+    sinir: 'Kan grubu bilgisi genotipi her zaman göstermez. Bu nedenle araç yüzde olasılık vermez. Nadir kalıtım örüntüleri sonucu değiştirebilir. Kan grubu laboratuvar testiyle belirlenir. Soybağı veya kan nakli kararı bu araçtan çıkarılamaz.',
+    kaynaklar: [['Canadian Blood Services ABO ve Rh kalıtımı', 'https://www.blood.ca/en/blood/donating-blood/what-my-blood-type/o-positive']],
+  },
+  'sigara-maliyeti': {
+    yontem: 'Paket fiyatı paketteki adede bölünür ve günlük tüketimle çarpılır. Haftalık, aylık ve yıllık hesapta sırasıyla 7, 30 ve 365 gün kullanılır. Geçmiş dönem için yıl, ay ve gün toplamı aynı günlük harcamayla çarpılır.',
+    ornek: '20 adetlik paketin fiyatı 100 TL ve tüketim günde 10 adetse günlük 50 TL, 30 günde 1.500 TL ve 365 günde 18.250 TL harcama çıkar.',
+    sinir: 'Hesap boyunca fiyat ve günlük tüketim sabit kabul edilir. Geçmiş dönem hesabı, eski paket fiyatlarını ve tüketim değişikliklerini içermez.',
+  },
+  'vucut-kan-hacmi': {
+    yontem: 'Nadler denklemi boyun metre cinsinden küpünü ve ağırlığı kilogram olarak kullanır. Erkek denklemi 0,3669 × boy³ + 0,03219 × kg + 0,6041, kadın denklemi 0,3561 × boy³ + 0,03308 × kg + 0,1833 biçimindedir. Sonuç litre olarak çıkar.',
+    ornek: '175 cm boyunda ve 70 kg ağırlığındaki yetişkin bir erkekte tahmini kan hacmi 4,82 litredir.',
+    sinir: 'Model sağlıklı yetişkinlerden türetilmiştir. Gebelik, kan kaybı ve vücut kompozisyonundaki belirgin farklılıklar sonucu etkileyebilir. Tahmin tedavi, transfüzyon veya bağış kararı için kullanılmaz.',
+    kaynaklar: [['Nadler, Hidalgo ve Bloch’un yayımladığı çalışma', 'https://www.surgjournal.com/article/0039-6060(62)90166-6/fulltext']],
+  },
+};
+const bilgi = yontemler[id];
+---
+<div class="container page saglik-sayfa" data-saglik-araci={id}>
+  <div class="arac saglik-duzen">
+    <section class="panel saglik-panel" data-solid aria-labelledby="saglik-girdi">
+      <h2 id="saglik-girdi">Hesap bilgileri</h2>
+      <form method="post" aria-labelledby="saglik-girdi" autocomplete="off">
+        <fieldset disabled>
+          <legend class="visually-hidden">Hesap alanları</legend>
+          {id === 'sigara-maliyeti' && <p>Geçmiş dönem hesabı istemiyorsanız süre alanlarını sıfır bırakın.</p>}
+          <div class="saglik-alanlar">
+            {alanlar[id].map(alan => (
+              <div>
+                <label for={`saglik-${alan.ad}`}>{alan.etiket}</label>
+                {alan.tip === 'secim' ? (
+                  <select id={`saglik-${alan.ad}`} name={alan.ad} required>
+                    <option value="" selected disabled>Seçin</option>
+                    {alan.secenekler.map(secenek => <option value={secenek.deger}>{secenek.ad}</option>)}
+                  </select>
+                ) : alan.tip === 'date' ? (
+                  <input id={`saglik-${alan.ad}`} name={alan.ad} type="date" min={alan.min} required />
+                ) : (
+                  <input id={`saglik-${alan.ad}`} name={alan.ad} type="number" min={alan.min} max={alan.max} step={alan.adim ?? 1} value={alan.deger} required />
+                )}
+              </div>
+            ))}
+          </div>
+          <div class="saglik-eylem">
+            <button type="submit" class="btn">Hesapla</button>
+            <button type="reset" class="btn btn--quiet">Sıfırla</button>
+          </div>
+        </fieldset>
+      </form>
+      <p class="saglik-not">Girdiler tarayıcıda işlenir.</p>
+      <noscript>Aracı kullanmak için JavaScript’i etkinleştirin.</noscript>
+    </section>
+    <section class="panel saglik-panel" data-solid aria-labelledby="saglik-sonuc">
+      <h2 id="saglik-sonuc">Sonuç</h2>
+      <div role="status">
+        <p class="saglik-deger" data-saglik-deger></p>
+        <dl class="sonuc__satirlar" data-saglik-dokum></dl>
+        <p data-saglik-durum></p>
+      </div>
+    </section>
+  </div>
+  <section class="panel saglik-panel prose" data-solid aria-labelledby="saglik-yontem">
+    <h2 id="saglik-yontem">Hesaplama yöntemi</h2>
+    <p>{bilgi.yontem}</p>
+    <h3>Örnek hesap</h3>
+    <p>{bilgi.ornek}</p>
+    <h3>Sonuç nasıl yorumlanır?</h3>
+    <p>{bilgi.sinir}</p>
+    {bilgi.kaynaklar && <ul>{bilgi.kaynaklar.map(([etiket, href]) => <li><a href={href}>{etiket}</a></li>)}</ul>}
+  </section>
+  <nav class="panel saglik-panel" data-solid aria-label="Diğer sağlık hesaplamaları">
+    <h2>Diğer sağlık hesaplamaları</h2>
+    <ul class="saglik-baglantilar">
+      <li><a href={gunlukAracYolu('vki')}>Vücut kitle indeksi hesaplama</a></li>
+      {saglikAraclari.filter(arac => arac.id !== id).map(arac => <li><a href={gunlukAracYolu(arac.id)}>{arac.baslik}</a></li>)}
+    </ul>
+  </nav>
+</div>
+<script>import '../scripts/saglik-araclari';</script>
+<style>
+  .saglik-sayfa { display: grid; gap: var(--space-md); }
+  .saglik-duzen { margin-block: 0; }
+  .saglik-panel { min-inline-size: 0; padding: var(--space-md); }
+  .saglik-panel > h2 { font-size: var(--text-lead); margin-block-end: var(--space-sm); }
+  fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  fieldset > p { margin-block-end: var(--space-sm); }
+  .saglik-alanlar { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+  label { display: block; margin-block-end: var(--space-2xs); font-weight: 600; }
+  input, select {
+    inline-size: 100%; min-inline-size: 0; min-block-size: 48px; padding: var(--space-xs);
+    border: 1px solid var(--color-muted); border-radius: var(--radius-sm);
+    color: var(--color-ink); background: var(--color-paper-2); font: inherit; font-size: max(1rem, 1em);
+  }
+  .saglik-eylem { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-start: var(--space-sm); }
+  .saglik-eylem .btn { min-block-size: 48px; }
+  .saglik-not { margin-block-start: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); }
+  .saglik-deger { font-size: var(--text-lead); font-weight: 700; overflow-wrap: anywhere; }
+  .saglik-panel :is(p, dl):empty { display: none; }
+  .saglik-baglantilar { display: grid; gap: var(--space-xs) var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); padding-inline-start: 1.25rem; margin: 0; }
+</style>

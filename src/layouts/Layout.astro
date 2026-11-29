@@ -59,7 +59,7 @@ const containsType=(t:string)=>jsonLd.some(j=>j['@type']===t||(Array.isArray(j['
 const arac=araclar.find(a=>a.tasindi&&a.path===path);
 const sayacYolu = path === '/emekli-memur-maas-hesaplama/5510/'
   ? '/emekli-memur-maas-hesaplama/'
-  : /^\/hesaplamalar\/(yuzde|kdv|tarih-farki|vki|kelime-sayaci)\/$/.test(path)
+  : /^\/hesaplamalar\/(yuzde|kdv|tarih-farki|kelime-sayaci)\/$/.test(path)
     ? '/hesaplamalar/'
     : path;
 const kullanimSayaci=ARAC_SAYACLARI.find(s=>s.yol===sayacYolu);

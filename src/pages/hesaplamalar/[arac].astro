@@ -2,6 +2,8 @@
 import BilgisayarAraci from '../../components/BilgisayarAraci.astro';
 import DigerArac from '../../components/DigerArac.astro';
 import DilAraci from '../../components/DilAraci.astro';
+import SaglikAraci from '../../components/SaglikAraci.astro';
+import { saglikAraciMi, saglikAraclari } from '../../lib/saglik-araclari';
 import Layout from '../../layouts/Layout.astro';
 import { digerAracMi, gunlukAraclar, gunlukAracYolu } from '../../lib/gunluk-araclar';
 export function getStaticPaths() { return gunlukAraclar.map(arac => ({ params: { arac: arac.id }, props: { arac } })); }
@@ -17,6 +19,8 @@ const path = gunlukAracYolu(arac.id);
     <DilAraci id={arac.id} />
   ) : arac.id === 'ip-adresim' || arac.id === 'md5-sha1' || arac.id === 'rastgele-sayi' ? (
     <BilgisayarAraci id={arac.id} />
+  ) : saglikAraciMi(arac.id) ? (
+    <SaglikAraci id={arac.id} />
   ) : digerAracMi(arac.id) ? (
     <DigerArac id={arac.id} />
   ) : <div class="container page" data-gunluk={arac.id}>
@@ -27,13 +31,13 @@ const path = gunlukAracYolu(arac.id);
           {arac.id === 'kdv' && <><label>Tutar (TL)<input type="number" value="1000" min="0" step="0.01" data-alan="tutar"/></label><label>KDV oranı<select data-alan="oran"><option value="1">%1</option><option value="10">%10</option><option value="20" selected>%20</option></select></label><label>Girilen tutar<select data-alan="tur"><option value="haric">KDV hariç</option><option value="dahil">KDV dâhil</option></select></label></>}
           {arac.id === 'tarih-farki' && <><label for="gun-ilk">Başlangıç tarihi</label><input id="gun-ilk" type="date" value="2026-01-01" data-alan="ilk"/><label for="gun-son">Bitiş tarihi</label><input id="gun-son" type="date" value="2026-11-28" data-alan="son"/></>}
           {arac.id === 'tarih-farki' && <section class="panel" data-solid><div class="panel__head"><h2>Tarih farkı nasıl bulunur?</h2></div><div class="prose"><p>Önce erken tarihten başlayarak tamamlanan takvim ayları bulunur, kalan süre gün olarak gösterilir. Karşılık gelen gün ayda yoksa ayın son günü kullanılır. Örneğin 31 Ocak 2024 ile 29 Şubat 2024 arası 1 ay veya toplam 29 gündür. Saat, dakika ve saniye toplamları her günü 24 saat kabul eder.</p></div></section>}
-    {arac.id === 'vki' && <><label>Boy (cm)<input type="number" value="175" min="1" step="0.1" data-alan="boy"/></label><label>Ağırlık (kg)<input type="number" value="72" min="0.1" step="0.1" data-alan="kilo"/></label></>}
+          {arac.id === 'vki' && <><label>Boy (cm)<input type="number" value="175" min="1" step="0.1" data-alan="boy"/></label><label>Ağırlık (kg)<input type="number" value="72" min="0.1" step="0.1" data-alan="kilo"/></label></>}
         </div>
       </section>
       <section class="panel sonuc" data-solid aria-labelledby="gunluk-sonuc"><div class="panel__head"><h2 id="gunluk-sonuc">Sonuç</h2></div><div aria-live="polite"><div class="sonuc__ana"><p class="sonuc__deger" data-gunluk-ana>—</p></div><dl class="sonuc__satirlar" data-gunluk-dokum></dl></div></section>
     </div>
     {arac.id === 'tarih-farki' && <section class="panel" data-solid><div class="panel__head"><h2>Tarih farkı nasıl bulunur?</h2></div><div class="prose"><p>Önce erken tarihten başlayarak tamamlanan takvim ayları bulunur, kalan süre gün olarak gösterilir. Karşılık gelen gün ayda yoksa ayın son günü kullanılır. Örneğin 31 Ocak 2024 ile 29 Şubat 2024 arası 1 ay veya toplam 29 gündür. Saat, dakika ve saniye toplamları her günü 24 saat kabul eder.</p></div></section>}
-    {arac.id === 'vki' && <section class="panel" data-solid><div class="panel__head"><h2>VKİ nasıl yorumlanır?</h2></div><div class="prose"><p>DSÖ yetişkin hesabı kadınlar ve erkekler için aynı formülü kullanır. Kilogram cinsinden ağırlık, metre cinsinden boyun karesine bölünür. Çocuklar için yaşa ve cinsiyete göre büyüme referansları kullanılır.</p><p><a href="https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women">DSÖ kaynağı ↗</a> · <a href="/infaz-ve-koruma-memuru-boy-kilo-hesaplama/">İKM başvurusu için boy-kilo kontrolü</a></p></div></section>}
+    {arac.id === 'vki' && <section class="panel" data-solid><div class="panel__head"><h2>VKİ nasıl yorumlanır?</h2></div><div class="prose"><p>DSÖ yetişkin hesabı kadınlar ve erkekler için aynı formülü kullanır. Kilogram cinsinden ağırlık, metre cinsinden boyun karesine bölünür. Örneğin 72 kg ve 1,75 m için 72 ÷ 1,75² ≈ 23,5 kg/m² bulunur. Yetişkin eşikleri 18,5, 25 ve 30 kg/m²’dir. Çocuklar ve ergenler için yaşa ve cinsiyete göre büyüme referansları kullanılır. VKİ, vücut yağını doğrudan ölçmez.</p><p><a href="https://www.who.int/data/gho/data/themes/topics/GHO/body-mass-index">DSÖ kaynağı ↗</a> · <a href="/infaz-ve-koruma-memuru-boy-kilo-hesaplama/">İKM başvurusu için boy-kilo kontrolü</a></p><h3>Diğer sağlık hesaplamaları</h3><ul>{saglikAraclari.map(a => <li><a href={gunlukAracYolu(a.id)}>{a.baslik}</a></li>)}</ul></div></section>}
   </div>}
 </Layout>
 <script>import '../../scripts/hesaplamalar';</script>

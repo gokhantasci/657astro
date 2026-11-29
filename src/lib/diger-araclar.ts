@@ -1,7 +1,7 @@
 import { rastgeleTamSayilar } from './rastgele.ts';
 
-const GUN_MS = 86400000;
-function tarihOku(metin: string) {
+export const GUN_MS = 86400000;
+export function tarihOku(metin: string) {
   const d = new Date(metin + 'T00:00:00Z');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(metin) || metin.startsWith('0000') ||
       !Number.isFinite(+d) || d.toISOString().slice(0, 10) !== metin) {

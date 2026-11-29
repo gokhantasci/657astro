@@ -1144,6 +1144,69 @@
       "keywords": "şifre parola oluşturma parola üretici"
     },
     {
+      "id": "vki",
+      "title": "Vücut kitle indeksi hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/vki/",
+      "tasindi": true,
+      "description": "Yetişkinler için DSÖ vücut kitle indeksini boy ve kilodan hesaplayın.",
+      "keywords": "vki bmi vücut kitle indeksi endeksi boy ağırlık"
+    },
+    {
+      "id": "gebelik-haftasi",
+      "title": "Gebelik haftası ve tahmini doğum tarihi",
+      "category": "kaynak",
+      "path": "/hesaplamalar/gebelik-haftasi/",
+      "tasindi": true,
+      "description": "Son adet başlangıcına göre gebelik haftasını ve 40. haftanın tamamlanacağı tarihi bulun.",
+      "keywords": "gebelik haftası hamilelik tahmini doğum tarihi son adet"
+    },
+    {
+      "id": "gunluk-kalori-ihtiyaci",
+      "title": "Günlük kalori ihtiyacı hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/gunluk-kalori-ihtiyaci/",
+      "tasindi": true,
+      "description": "Yetişkinlerde dinlenme enerjisini ve hareket düzeyine göre günlük enerji harcamasını tahmin edin.",
+      "keywords": "kalori enerji ihtiyacı mifflin st jeor aktivite"
+    },
+    {
+      "id": "gunluk-su-ihtiyaci",
+      "title": "Günlük su ihtiyacı referansı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/gunluk-su-ihtiyaci/",
+      "tasindi": true,
+      "description": "Yetişkinler için içecekleri ve yiyecekleri kapsayan toplam su alımı referansını görün.",
+      "keywords": "su alımı litre sıvı efsa"
+    },
+    {
+      "id": "kan-grubu",
+      "title": "Bebeğin olası kan gruplarını hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kan-grubu/",
+      "tasindi": true,
+      "description": "Anne ve babanın kan gruplarına göre standart ABO ve Rh kalıtımında olası grupları görün.",
+      "keywords": "kan grubu bebek abo rh kalıtım"
+    },
+    {
+      "id": "sigara-maliyeti",
+      "title": "Sigara maliyeti hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/sigara-maliyeti/",
+      "tasindi": true,
+      "description": "Paket fiyatından günlük, aylık, yıllık ve seçtiğiniz geçmiş dönemin tahmini harcamasını bulun.",
+      "keywords": "sigara maliyeti paket tütün harcama"
+    },
+    {
+      "id": "vucut-kan-hacmi",
+      "title": "Vücut kan hacmi hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/vucut-kan-hacmi/",
+      "tasindi": true,
+      "description": "Yetişkinlerde boy ve ağırlıktan Nadler formülüyle toplam kan hacmini tahmin edin.",
+      "keywords": "vücut kan hacmi nadler kan miktarı"
+    },
+    {
       "id": "qr-kod-olusturma",
       "title": "QR Kod Oluşturucu",
       "category": "kaynak",

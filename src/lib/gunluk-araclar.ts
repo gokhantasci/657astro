@@ -1,3 +1,5 @@
+import { saglikAraclari } from './saglik-araclari';
+
 export const digerAraclar = [
   { id: 'cin-takvimi', baslik: 'Çin takvimiyle geleneksel cinsiyet yorumu', aciklama: 'Doğum ve tahmini gebe kalma tarihinden Çin ay takvimi çizelgesini okuyun. Eğlence amaçlıdır.' },
   { id: 'klima-btu', baslik: 'Klima BTU hesaplama', aciklama: 'Oda alanı, bölge ve kişi sayısından yaklaşık soğutma kapasitesini BTU/h olarak hesaplayın.' },
@@ -21,6 +23,7 @@ export const gunlukAraclar = [
   { id: 'md5-sha1', baslik: 'MD5, SHA-1 ve SHA-2 özet hesaplama', aciklama: 'UTF-8 metnin MD5, SHA-1, SHA-256 ve SHA-512 özetini tarayıcıda hesaplayın.' },
   { id: 'rastgele-sayi', baslik: 'Rastgele sayı üretici', aciklama: 'Seçtiğiniz aralıktan tekrarlı veya tekrarsız tam sayılar üretin.' },
   ...digerAraclar,
+  ...saglikAraclari,
 ] as const;
 
 export const gunlukAracYolu = (id: string) => `/hesaplamalar/${id}/`;
