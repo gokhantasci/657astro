@@ -1081,6 +1081,69 @@
       "keywords": "rastgele sayı üretici random tam sayı sayı seçici"
     },
     {
+      "id": "tarih-farki",
+      "title": "İki tarih arasındaki fark",
+      "category": "kaynak",
+      "path": "/hesaplamalar/tarih-farki/",
+      "tasindi": true,
+      "description": "İki takvim tarihi arasındaki farkı yıl, ay, gün, hafta, saat, dakika ve saniye olarak bulun.",
+      "keywords": "tarih farkı gün hafta ay yıl saat dakika saniye"
+    },
+    {
+      "id": "cin-takvimi",
+      "title": "Çin takvimiyle geleneksel cinsiyet yorumu",
+      "category": "kaynak",
+      "path": "/hesaplamalar/cin-takvimi/",
+      "tasindi": true,
+      "description": "Doğum ve tahmini gebe kalma tarihinden Çin ay takvimi çizelgesini okuyun. Eğlence amaçlıdır.",
+      "keywords": "çin takvimi cinsiyet tahmini ay takvimi"
+    },
+    {
+      "id": "klima-btu",
+      "title": "Klima BTU hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/klima-btu/",
+      "tasindi": true,
+      "description": "Oda alanı, bölge ve kişi sayısından yaklaşık soğutma kapasitesini BTU/h olarak hesaplayın.",
+      "keywords": "klima btu kapasite klima soğutma"
+    },
+    {
+      "id": "roma-rakamlari",
+      "title": "Roma rakamları çevirici",
+      "category": "kaynak",
+      "path": "/hesaplamalar/roma-rakamlari/",
+      "tasindi": true,
+      "description": "Tam sayıları standart Roma rakamlarına, Roma rakamlarını tam sayılara dönüştürün.",
+      "keywords": "roma romen rakamları çevirici"
+    },
+    {
+      "id": "rus-takvimi",
+      "title": "Rus takvimiyle geleneksel cinsiyet yorumu",
+      "category": "kaynak",
+      "path": "/hesaplamalar/rus-takvimi/",
+      "tasindi": true,
+      "description": "Doğum tarihleri ve son adet tarihine dayanan geleneksel yöntemi inceleyin. Eğlence amaçlıdır.",
+      "keywords": "rus takvimi cinsiyet tahmini"
+    },
+    {
+      "id": "cekilis",
+      "title": "Çekiliş aracı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/cekilis/",
+      "tasindi": true,
+      "description": "Katılımcı listenizden asıl ve yedek kazananları tekrarsız olarak seçin.",
+      "keywords": "çekiliş kura asıl yedek kazanan"
+    },
+    {
+      "id": "parola-olusturma",
+      "title": "Parola oluşturucu",
+      "category": "kaynak",
+      "path": "/hesaplamalar/parola-olusturma/",
+      "tasindi": true,
+      "description": "Seçtiğiniz uzunluk ve karakter gruplarıyla tarayıcıda rastgele parola üretin.",
+      "keywords": "şifre parola oluşturma parola üretici"
+    },
+    {
       "id": "qr-kod-olusturma",
       "title": "QR Kod Oluşturucu",
       "category": "kaynak",

@@ -1,3 +1,4 @@
+import { takvimFarki } from '../lib/diger-araclar';
 import { aracSonucu } from './arac-kullanim';
 
 const root = document.querySelector<HTMLElement>('[data-gunluk]');
@@ -42,10 +43,21 @@ if (root) {
       show(tl(vergi), [['KDV hariç tutar', tl(matrah)], ['KDV dâhil tutar', tl(matrah + vergi)]]);
     },
     'tarih-farki'() {
-      const gun = Math.abs((input('son') as HTMLInputElement).valueAsNumber - (input('ilk') as HTMLInputElement).valueAsNumber) / 86_400_000;
-      if (!Number.isFinite(gun)) return show('İki tarih seçin');
-      aracSonucu(root!, [val('ilk'), val('son')]);
-      show(`${fmt(gun)} gün`, [['Hafta ve gün', `${Math.floor(gun / 7)} hafta ${gun % 7} gün`]]);
+      const ilk = val('ilk'), son = val('son');
+      if (!ilk || !son) return show('İki tarih seçin');
+      try {
+        const {yil, ay, gun, toplamGun} = takvimFarki(ilk, son);
+        aracSonucu(root!, [ilk, son]);
+        show(`${fmt(toplamGun)} gün`, [
+          ['Takvim farkı', `${fmt(yil)} yıl ${ay} ay ${gun} gün`],
+          ['Hafta ve gün', `${fmt(Math.floor(toplamGun / 7))} hafta ${toplamGun % 7} gün`],
+          ['Toplam saat', fmt(toplamGun * 24)],
+          ['Toplam dakika', fmt(toplamGun * 1440)],
+          ['Toplam saniye', fmt(toplamGun * 86400)],
+        ]);
+      } catch {
+        show('İki geçerli tarih seçin');
+      }
     },
     vki() {
       const boy = num('boy'), kilo = num('kilo');

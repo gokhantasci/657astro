@@ -1,0 +1,99 @@
+---
+import { klimaBolgeleri, parolaKumeleri } from '../lib/diger-araclar';
+import { digerAraclar, gunlukAracYolu, type DigerAracId } from '../lib/gunluk-araclar';
+interface Props { id: DigerAracId }
+const {id} = Astro.props;
+const cin = id === 'cin-takvimi';
+const rus = id === 'rus-takvimi';
+const takvim = cin || rus;
+const bugun = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+---
+<div class="container page diger-sayfa" data-diger-arac={id}>
+  <div class="diger-duzen">
+    <section class="panel diger-panel" data-solid aria-labelledby="diger-girdi">
+      <h2 id="diger-girdi">{takvim ? 'Geleneksel çizelge bilgileri' : 'Hesap bilgileri'}</h2>
+      {takvim && <p class="diger-not">Eğlence amaçlı geleneksel yorum. Bebeğin cinsiyetini güvenilir biçimde belirlemez.</p>}
+      <form method="post" aria-labelledby="diger-girdi" data-diger-form>
+        <fieldset disabled>
+          <legend class="visually-hidden">Girdi ve seçenekler</legend>
+          {takvim && <div class="diger-alanlar">
+            <div><label for="diger-anne">Annenin doğum tarihi</label><input type="date" id="diger-anne" name="anne" max={bugun} required /></div>
+            {rus && <div><label for="diger-baba">Babanın doğum tarihi</label><input type="date" id="diger-baba" name="baba" max={bugun} required /></div>}
+            <div><label for="diger-referans">{cin ? 'Tahmini gebe kalma tarihi' : 'Son adet tarihinin ilk günü'}</label><input type="date" id="diger-referans" name="referans" max={bugun} required /></div>
+          </div>}
+          {id === 'klima-btu' && <div class="diger-alanlar">
+            <div><label for="diger-bolge">Bölge</label><select id="diger-bolge" name="bolge">{Object.keys(klimaBolgeleri).map(bolge => <option value={bolge} selected={bolge === 'Marmara'}>{bolge}</option>)}</select></div>
+            <label for="diger-alan">Oda alanı (m²)<input type="number" id="diger-alan" name="alan" min="0.01" max="1000" step="0.01" value="22" required /></label>
+            <label for="diger-kisi">Kişi sayısı<input type="number" id="diger-kisi" name="kisi" min="0" max="1000" value="2" required /></label>
+          </div>}
+          {id === 'roma-rakamlari' && <label for="diger-metin">Tam sayı veya Roma rakamı<input type="text" id="diger-metin" name="metin" maxlength="24" spellcheck="false" value="2026" required /></label>}
+          {id === 'cekilis' && <>
+            <label for="diger-metin">Katılımcılar (her satıra bir kişi)<textarea id="diger-metin" name="metin" rows="6" maxlength="150000" required></textarea></label>
+            <div class="diger-alanlar">
+              <label for="diger-asil">Asıl kazanan sayısı<input type="number" id="diger-asil" name="asil" min="1" max="1000" value="1" required /></label>
+              <label for="diger-yedek">Yedek kazanan sayısı<input type="number" id="diger-yedek" name="yedek" min="0" max="999" value="0" required /></label>
+            </div>
+          </>}
+          {id === 'parola-olusturma' && <>
+            <label for="diger-uzunluk">Parola uzunluğu<input type="number" id="diger-uzunluk" name="uzunluk" min="4" max="128" value="20" required /></label>
+            <fieldset class="diger-secimler"><legend>Karakter grupları</legend>{parolaKumeleri.map(k => (
+              <label class="diger-secim"><input type="checkbox" name="grup" value={k.id} checked /> {k.ad}</label>
+            ))}</fieldset>
+          </>}
+          <div class="diger-eylem">
+            <button type="submit" class="btn">{takvim ? 'Geleneksel sonucu göster' : id === 'cekilis' ? 'Çekiliş yap' : id === 'parola-olusturma' ? 'Parola üret' : id === 'roma-rakamlari' ? 'Dönüştür' : 'Hesapla'}</button>
+            <button type="reset" class="btn btn--quiet">Sıfırla</button>
+          </div>
+        </fieldset>
+      </form>
+      <p class="diger-not">Girdiler tarayıcınızda işlenir.</p>
+      <noscript>Aracı kullanmak için JavaScript’i etkinleştirin.</noscript>
+    </section>
+    <section class="panel diger-panel" data-solid aria-labelledby="diger-sonuc-baslik">
+      <h2 id="diger-sonuc-baslik">{takvim ? 'Geleneksel yorum' : 'Sonuç'}</h2>
+      <div data-diger-sonuc></div>
+      <p class="diger-durum" role="status" data-diger-durum></p>
+      {!takvim && <button type="button" class="btn btn--quiet" data-diger-kopyala disabled>Sonucu kopyala</button>}
+    </section>
+  </div>
+  <section class="panel diger-panel prose" data-solid aria-labelledby="diger-yontem">
+    <h2 id="diger-yontem">Nasıl çalışır?</h2>
+    {cin && <p>İki tarih Çin ay takvimine çevrilir. Geleneksel yaş, iki ay takvimi yılı arasındaki farka bir eklenerek bulunur. 18–45 yaş çizelgesinde yaş satırı ve gebe kalma ayı sütunu okunur. Artık ay, taşıdığı ay numarasıyla eşleştirilir. Bir nüfus çalışmasında yöntem yazı turadan daha başarılı çıkmadı. <a href="https://www.hko.gov.hk/en/gts/time/conversion1_text.htm">Takvim dönüşümü</a> · <a href="https://chinesecalendar.in/chinese-calendar-baby-gender-chart/">Çizelge</a> · <a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1365-3016.2010.01129.x">Villamor ve arkadaşları</a></p>}
+    {rus && <p>Halk arasında Rus takvimi olarak anılan yöntemin bir çeşidi, annenin doğumundan itibaren üç, babanın doğumundan itibaren dört yıllık varsayımsal döngüler kullanır. Son adet tarihine kadar son döngü başlangıcından geçen günler karşılaştırılır. Eşitlikte yorum üretilmez. Bu döngüler biyolojik kan yenilenmesi veya tıbbi bir ölçüm ifade etmez. <a href="https://www.cin-takvimi.gen.tr/rus-takvimi">Geleneksel yöntemin açıklaması</a></p>}
+    {id === 'klima-btu' && <p>Oda alanı bölgenin katsayısıyla çarpılır, kişi başına 600 BTU/h eklenir. Örneğin Akdeniz’de 22 m² ve 4 kişi için 22 × 445 + 4 × 600 = 12.190 BTU/h çıkar. Güneş, yalıtım, tavan ve cihaz ısı yükleri yerinde incelemeyle değerlendirilir. <a href="https://www.toshiba-klima.com.tr/klima-kapasite-hesabi-nasil-yapilir">Bölgesel katsayı yöntemi</a></p>}
+    {id === 'roma-rakamlari' && <p>1–3.999 arasındaki tam sayıları ve standart Roma yazımlarını iki yönde dönüştürür. Örneğin 2026, MMXXVI olarak yazılır. Dört için IV, dokuz için IX gibi çıkarma çiftleri kullanılır.</p>}
+    {id === 'cekilis' && <p>Boş satırlar atlanır. Aynı adı taşıyan iki satır ayrı katılımcı sayılır. Asıl ve yedekler aynı listeden eşit şansla seçilir. Bir satır yalnızca bir kez kazanabilir.</p>}
+    {id === 'parola-olusturma' && <p>Tarayıcı Web Crypto ile seçili gruplardan karakter seçer. Her seçili gruptan en az bir karakter eklenir ve konumlar karıştırılır. Varsayılan uzunluk 20 karakterdir. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST parola rehberi</a></p>}
+    <p class="diger-eylem">{digerAraclar.filter(a => a.id !== id).map(a => <a href={gunlukAracYolu(a.id)}>{a.baslik}</a>)}</p>
+  </section>
+</div>
+<script>import '../scripts/diger-araclar';</script>
+<style>
+  /* Hallmark · mevcut 657 portalı · işlem alanı ve karşısında sonuç */
+  .diger-sayfa, .diger-duzen { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+  .diger-duzen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diger-panel { padding: var(--space-md); min-inline-size: 0; }
+  .diger-panel h2 { font-size: var(--text-lead); margin-block-end: var(--space-sm); }
+  .diger-panel p { margin-block: var(--space-xs) var(--space-sm); }
+  fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  label { display: grid; gap: var(--space-2xs); font-weight: 600; min-inline-size: 0; }
+  .diger-alanlar > div > label { margin-block-end: var(--space-2xs); }
+  .diger-alanlar { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+  textarea, input:not([type="checkbox"]), select {
+    inline-size: 100%; min-inline-size: 0; min-block-size: 48px; padding: var(--space-xs);
+    border: 1px solid var(--color-muted); border-radius: var(--radius-sm);
+    color: var(--color-ink); background: var(--color-paper-2); font: inherit; font-size: max(1rem, 1em);
+  }
+  textarea { resize: vertical; }
+  textarea + .diger-alanlar, label + .diger-alanlar, .diger-secimler { margin-block-start: var(--space-sm); }
+  .diger-eylem, .diger-secim { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: center; }
+  .diger-eylem { margin-block-start: var(--space-sm); }
+  .diger-secimler legend { font-weight: 600; }
+  .diger-secim { min-block-size: 48px; }
+  .diger-eylem .btn, .diger-panel > .btn { min-block-size: 48px; }
+  .diger-durum, .diger-not { color: var(--color-ink-2); font-size: var(--text-sm); }
+  .diger-panel .diger-durum:empty { margin: 0; }
+  [data-diger-sonuc] :global(.diger-deger) { font-size: var(--text-lead); font-weight: 700; overflow-wrap: anywhere; }
+  [data-diger-sonuc] :global(li) { overflow-wrap: anywhere; }
+  @media (max-width: 720px) { .diger-duzen { grid-template-columns: minmax(0, 1fr); } }
+</style>
