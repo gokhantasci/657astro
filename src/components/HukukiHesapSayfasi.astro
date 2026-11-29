@@ -15,10 +15,10 @@ const bicim=(n:number,birim?:string)=>birim==='TL'?tl(n):`${n.toLocaleString('tr
  {tur==='infaz'&&<p class="maas-not">Süreli hapis için yaklaşık hesap. Oran ve denetimli serbestlik hakkı dosyadan doğrulanmalıdır. Suç kataloğu ve geçici infaz hükümleri otomatik uygulanmaz; resmî müddetname değildir.</p>}
  <div class="arac">
   <section class="panel" data-solid aria-labelledby="hh-girdi"><div class="panel__head"><h2 id="hh-girdi">Hesap bilgileri</h2><button type="button" class="btn btn--quiet btn--kucuk" data-hh-sifirla>Sıfırla</button></div>
-   <form id="hukuki-form" class="maas-form"><div class="maas-form__grid">
+   <form id="hukuki-form" class="maas-form" aria-labelledby="hh-girdi"><div class="maas-form__grid">
    {alanlar.map(a=><div class="maas-alan" data-hh-alan={a.id}>
     <label for={a.id}>{a.ad}</label>
-    {a.secenekler?<select id={a.id} name={a.id} aria-describedby={a.aciklama?`${a.id}-not`:undefined}>{a.secenekler.map(o=><option value={o.value} selected={String(o.value)===String(a.deger)}>{o.label}</option>)}</select>:<input id={a.id} name={a.id} type={a.tip??'number'} value={a.deger} min={a.min} max={a.max} step={a.adim} required aria-describedby={a.aciklama?`${a.id}-not`:undefined}/>}
+    {a.secenekler?<select id={a.id} name={a.id} aria-describedby={a.aciklama?`${a.id}-not`:undefined}>{a.secenekler.map(o=><option value={o.value} selected={String(o.value)===String(a.deger)}>{o.label}</option>)}</select>:<input id={a.id} name={a.id} type={a.tip??'number'} value={a.deger} min={a.minDate??a.min} max={a.maxDate??a.max} step={a.adim} required aria-describedby={a.aciklama?`${a.id}-not`:undefined}/>}
     {a.aciklama&&<p class="maas-not" id={`${a.id}-not`}>{a.aciklama}</p>}
    </div>)}
    </div><p class="arac__hata" role="alert" data-hh-hata hidden></p><button class="btn" type="submit">Hesapla</button></form>

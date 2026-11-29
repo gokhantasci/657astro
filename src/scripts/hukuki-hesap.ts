@@ -20,7 +20,20 @@ if(form){
   out('notlar').replaceChildren(...r.notlar.map(n=>{const p=document.createElement('p');p.textContent=n;return p;}));
   metin=[`${r.etiket}: ${bicim(r.ana,r.birim)}`,...r.satirlar.map(s=>`${s.ad}: ${typeof s.deger==='number'?bicim(s.deger,s.birim):s.deger}`),'',...r.notlar,'','657.com.tr'].join('\n');out('metin').textContent=metin;
  }
+ function arabuluculukSecenekleriniGuncelle(){
+  const konu=field('konu').value;
+  const zorunlu=field('surec').value==='zorunlu';
+  const sonuc=field('sonuc') as HTMLSelectElement;
+  const matrah=field('matrahTuru') as HTMLSelectElement;
+  const sinirla=(alan:HTMLSelectElement,kullanilabilir:(deger:string)=>boolean)=>{
+   for(const secenek of alan.options)secenek.disabled=!kullanilabilir(secenek.value);
+   if(alan.selectedOptions[0]?.disabled)alan.selectedIndex=0;
+  };
+  sinirla(sonuc,deger=>(deger!=='ucretsiz'||zorunlu)&&(deger!=='parasiz'||!['ticari','ortaklik'].includes(konu)));
+  sinirla(matrah,deger=>deger==='bedel'||(deger==='ise-iade'?konu==='isci':konu==='kira'));
+ }
  function hesapla(){try{
+  if(d.tur==='arabuluculuk')arabuluculukSecenekleriniGuncelle();
   for(const a of d.alanlar){const visible=gorunur(a);field(a.id).disabled=!visible;form!.querySelector<HTMLElement>(`[data-hh-alan="${a.id}"]`)!.hidden=!visible;}
   if(!form!.checkValidity())throw new Error('Alanları boş bırakmayın; sayıların sınırlarını ve tarihleri kontrol edin.');
   const g=Object.fromEntries(d.alanlar.map(a=>[a.id,a.secenekler||a.tip==='date'?field(a.id).value:Number(field(a.id).value)]));

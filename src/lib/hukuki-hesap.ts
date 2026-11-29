@@ -79,30 +79,102 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
    'UBGT için aylık ücretin dışında 1 günlük, hafta tatilinde 1,5 günlük ek ücret hesaplanır. Aynı çalışmayı mesai ve tatil alanlarına iki kez girmeyin. Hakkaniyet indirimi yalnız mesai ve tatil kalemlerine uygulanır.'];
  }else if(tur==='arabuluculuk'){
   const t=k.arabulucu;aralik(s('tarih'),t.baslangic,t.bitis);
-  const konu=sec(g,'konu',Object.keys(t.saatler)),sonuc=sec(g,'sonuc',['anlasma','anlasmama','parasiz','ucretsiz']),zorunlu=sec(g,'surec',['zorunlu','ihtiyari'])==='zorunlu';
-  const taraf=n('taraf',10000,2,true),adet=n('arabulucu',100,1,true),saat=n('saat',10000),seri=n('seri',100000,0,true);
-  let matrah=0,butce=0,toplam=0;
-  if(sonuc==='ucretsiz'){if(!zorunlu)throw new Error('Ücretsiz sehven/mükerrer/elverişsizlik seçeneği dava şartı süreç içindir.');}
-  else if(sonuc==='anlasma'){
+  const konu=sec(g,'konu',Object.keys(t.saatler));
+  const sonuc=sec(g,'sonuc',['anlasma','anlasmama','parasiz','ucretsiz']);
+  const zorunlu=sec(g,'surec',['zorunlu','ihtiyari'])==='zorunlu';
+  const taraf=n('taraf',10000,2,true),adet=n('arabulucu',100,1,true);
+  const anlasma=sonuc==='anlasma'||sonuc==='parasiz';
+  const seri=anlasma?n('seri',100000,0,true):0;
+  const grup=taraf===2?0:taraf<=5?1:taraf<=10?2:3;
+  const saatlik=t.saatler[konu][grup]*(taraf===2?2:1)*adet;
+  const ikiSaat=saatlik*2;
+  const tarifeAltSiniri=['ticari','ortaklik'].includes(konu)?t.ticariAsgari:t.asgari;
+  const altSinir=Math.max(tarifeAltSiniri,zorunlu?ikiSaat:0);
+  let butce=0,toplam=0,paylasimBelirsiz=false;
+  notlar=[
+   'Ücret, faaliyetin sona erdiği tarihte yürürlükteki tarife üzerinden hesaplanır. Dava şartında Yönetmelik m. 26, ihtiyari süreçte Yönetmelik m. 9 ile tarife hükümleri esas alınır.',
+   'Saatlik ücret her arabulucu için ayrı hesaplanır. Nispi hesapta çoklu arabulucu oranı uygulanır ve bulunan toplam arabuluculara eşit bölünür. Taraf payları, aksi kararlaştırılmamışsa eşittir.',
+   'Bu döküm arabulucu ücretine ilişkindir. Avukatlık ücreti, adli yardım, vergisel kesintiler ve dava sonunda giderin kime yükletileceği ayrı değerlendirilir.',
+  ];
+
+  if(sonuc==='ucretsiz'){
+   if(!zorunlu)throw new Error('Bu ücretsiz kapanış türü dava şartı başvuruları için geçerlidir.');
+   satirlar.push(satir('Uygulanan hüküm','Tarife m. 5/2 · Ücret ödenmez'));
+  }else if(seri){
+   if(seri<10)throw new Error('Seri uyuşmazlık için bir tarafın aynı olduğu, bir ay içinde yapılmış en az 10 başvuru gerekir.');
+   const maktu=konu==='ticari'?t.seriTicari:t.seri;
+   const basina=Math.max(maktu,zorunlu?ikiSaat:0);
+   toplam=seri*basina;
+   satirlar.push(satir('Tarife m. 7/4 · Dosya başına maktu ücret',maktu));
+   if(zorunlu)satirlar.push(satir('Yönetmelik m. 26/1 · Dosya başına iki saatlik alt sınır',ikiSaat));
+   satirlar.push(satir('Uygulanan dosya başına ücret',basina));
+   notlar.push('Seri hesabı aynı uyuşmazlık alanı, taraf grubu ve arabulucu sayısına sahip, anlaşmayla kapanan dosyalar içindir.');
+  }else if(sonuc==='anlasma'){
    const ozel=sec(g,'matrahTuru',['bedel','tahliye','kira-tespit','ise-iade']);
-   matrah=ozel==='tahliye'?n('aylikKira')*6:ozel==='kira-tespit'?Math.max(0,n('yeniKira')-n('aylikKira'))*12:ozel==='ise-iade'?n('iseBaslatmama')+n('bostaGecen')+n('digerHak'):n('bedel');
-   if(ozel==='kira-tespit'&&n('yeniKira')<n('aylikKira'))throw new Error('Yeni kira mevcut kiradan az olamaz.');
-   if(seri>0){if(seri<10)throw new Error('Seri uyuşmazlık için aynı tarafla bir ayda en az 10 uyuşmazlık gerekir.');toplam=seri*(konu==='ticari'?t.seriTicari:t.seri);satirlar.push(satir('Her bir seri uyuşmazlık ücreti',toplam/seri));}
-   else {let kalan=matrah;for(const [i,d]of t.dilimler.entries()){const parca=Math.min(kalan,d.miktar??Infinity);if(parca<=0)break;const oran=adet===1?d.tek:d.cok,ucret=parca*oran/100;toplam+=ucret;satirlar.push(satir(`Dilim ${i+1}: ${para(parca).toLocaleString('tr-TR')} TL × %${oran}`,ucret));kalan-=parca;}
-    toplam=Math.max(toplam,['ticari','ortaklik'].includes(konu)?t.ticariAsgari:t.asgari);
+   if((ozel==='tahliye'||ozel==='kira-tespit')&&konu!=='kira')throw new Error('Tahliye ve kira tespiti matrahı yalnız kira uyuşmazlıklarında kullanılır.');
+   if(ozel==='ise-iade'&&konu!=='isci')throw new Error('İşe iade matrahı için işçi–işveren uyuşmazlığını seçin.');
+   const matrah=ozel==='tahliye'?n('aylikKira')*6:
+    ozel==='kira-tespit'?Math.abs(n('yeniKira')-n('aylikKira'))*12:
+    ozel==='ise-iade'?n('iseBaslatmama')+n('bostaGecen')+n('digerHak'):n('bedel');
+   const matrahEtiketi={bedel:'Üzerinde anlaşılan tutar',tahliye:'Tahliye matrahı · yıllık kiranın yarısı','kira-tespit':'Kira tespiti matrahı · yıllık kira farkı','ise-iade':'İşe iade matrahı · tazminat, ücret ve diğer haklar'}[ozel]!;
+   satirlar.push(satir(matrahEtiketi,matrah));
+   let kalan=matrah;
+   for(const [i,d] of t.dilimler.entries()){
+    const parca=Math.min(kalan,d.miktar??Infinity);
+    if(parca<=0)break;
+    const oran=adet===1?d.tek:d.cok,ucret=parca*oran/100;
+    toplam+=ucret;kalan-=parca;
+    satirlar.push(satir('Dilim '+(i+1)+': '+para(parca).toLocaleString('tr-TR')+' TL × %'+oran,ucret));
    }
-   satirlar.unshift(satir('Nispi hesap matrahı',matrah));
+   satirlar.push(satir('Tarife İkinci Kısım · Nispi ücret',toplam));
+   toplam=Math.max(toplam,altSinir);
   }else{
-   if(seri)throw new Error('Seri uyuşmazlık ücreti yalnız anlaşma halinde uygulanır.');
-   const grup=taraf===2?0:taraf<=5?1:taraf<=10?2:3,birimSaat=t.saatler[konu][grup]*(taraf===2?2:1)*adet;
-   toplam=birimSaat*(zorunlu&&sonuc==='anlasmama'?Math.max(2,saat):saat);
-   butce=zorunlu&&sonuc==='anlasmama'?birimSaat*2:0;
-   if(sonuc==='parasiz')toplam=Math.max(toplam,['ticari','ortaklik'].includes(konu)?t.ticariAsgari:t.asgari);
-   satirlar.push(satir('Toplam saatlik ücret (tüm arabulucular)',birimSaat));
+   if(sonuc==='parasiz'&&['ticari','ortaklik'].includes(konu)){
+    throw new Error('Ticari ve ortaklığın giderilmesi anlaşmaları İkinci Kısma göre hesaplanır. Nispi anlaşma seçeneğini kullanın.');
+   }
+   const saat=n('saat',10000)+(g.dakika===undefined?0:n('dakika',59,0,true)/60);
+   satirlar.push(satir('Tarife Birinci Kısım · Saatlik toplam ücret',saatlik));
+   satirlar.push(satir('Girilen görüşme süresi',saat,'saat'));
+   notlar.push('Görüşme ücreti girilen saat ve dakikaya göre orantılanır.');
+   if(sonuc==='anlasmama'&&zorunlu){
+    butce=ikiSaat;
+    toplam=saatlik*Math.max(2,saat);
+    satirlar.push(satir('Yönetmelik m. 26/2 · İlk iki saat',butce),satir('İki saati aşan görüşme ücreti',toplam-butce));
+   }else{
+    toplam=saatlik*saat;
+    if(sonuc==='parasiz')toplam=Math.max(toplam,altSinir);
+   }
   }
-  ana=para(toplam);etiket='Toplam arabuluculuk ücreti';const taraflar=para(ana-butce);
-  satirlar.push(satir('Bakanlık bütçesinden karşılanacak',butce),satir('Tarafların ödeyeceği toplam',taraflar),satir('Taraf başına eşit pay (yuvarlanmış)',taraflar/taraf),satir('Arabulucu başına ücret',ana/adet));
-  notlar=['Faaliyetin sona erdiği tarihteki tarife uygulanır. Anlaşma halinde genel ve özel alt sınırlar korunur. Dava şartı anlaşmamada ilk iki saat Bakanlık bütçesinden, aşan süre taraflardan karşılanır.','Birinci Kısımda her arabulucuya ayrı ücret; İkinci Kısımda birden fazla arabulucu için belirlenen toplam ücret eşit paylaştırılır. Ödeme paylaşımı aksi kararlaştırılmadıkça eşittir. Kuruş yuvarlamasında son payda düzeltme gerekebilir.','Tüketici uyuşmazlığında tüketicinin Bakanlıkça karşılanan payı gibi özel ödeme muafiyetleri bu genel eşit paylaşımda uygulanmaz; ücret ile kimin ödeyeceğini ayrı değerlendirin.'];
+
+  if(anlasma&&!seri){
+   satirlar.push(satir('Tarife m. 7 · Anlaşma alt sınırı',tarifeAltSiniri));
+   if(zorunlu)satirlar.push(satir('Yönetmelik m. 26/1 · İki saatlik alt sınır',ikiSaat));
+  }
+
+  ana=para(toplam);etiket='Asgari arabuluculuk ücreti';
+  if(zorunlu&&konu==='tuketici'&&ana>0){
+   if(anlasma&&taraf===2&&adet===1&&!seri){
+    const pay=para(ana/2);
+    butce=Math.min(pay,para(ikiSaat/2));
+    satirlar.push(satir('6502 m. 73/A · Bakanlıkça karşılanan tüketici payı',butce),
+      satir('Tüketicinin kalan payı',pay-butce),satir('Diğer tarafın payı',ana-pay));
+    notlar.push('Tüketici dökümü bir tüketici ve bir karşı tarafın eşit paylaştığı, tek arabuluculu anlaşmayı esas alır.');
+   }else if(anlasma||ana>butce){
+    paylasimBelirsiz=true;
+    notlar.push('Tüketici dosyasının özel ödeme dağılımı 6502 m. 73/A uyarınca dosyaya göre değerlendirilir. Bu seçenekte yalnız tarife ücreti ve varsa ilk iki saat gösterilir.');
+   }
+  }
+  if(!paylasimBelirsiz){
+   const taraflar=para(ana-butce);
+   satirlar.push(satir('Bakanlık bütçesinden karşılanacak',butce),satir('Tarafların ödeyeceği toplam',taraflar));
+   if(!(zorunlu&&konu==='tuketici'&&anlasma&&ana>0))satirlar.push(satir('Taraf başına eşit pay (yuvarlanmış)',taraflar/taraf));
+   const onOdeme=zorunlu||g.onOdeme===undefined?0:n('onOdeme');
+   if(onOdeme){
+    satirlar.push(satir('Tarife m. 2/3 · Mahsup edilen ön ödeme',Math.min(onOdeme,taraflar)),
+      satir('Tarafların kalan ücret borcu',Math.max(0,taraflar-onOdeme)));
+   }
+  }
+  satirlar.push(satir('Arabulucu başına ücret',ana/adet));
  }else if(tur==='icra'){
   const t=k.icra;aralik(s('tarih'),t.baslangic,t.bitis);tarihOku(s('aautTarih'));
   const v=[...k.vekalet].reverse().find(v=>v.baslangic<=s('aautTarih')&&(!v.bitis||v.bitis>=s('aautTarih')));if(!v)throw new Error('İşlem tarihine ait AAÜT bulunamadı.');

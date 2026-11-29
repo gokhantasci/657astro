@@ -1,8 +1,8 @@
-import vergi from '../data/vergi.json';
-import isci from '../data/isci-kurallari.json';
-import kidem from '../data/kidem-tavanlari.json';
-import arsiv from '../data/tarife-arsivi.json';
-import icra from '../data/icra-kurallari.json';
+import vergi from '../data/vergi.json' with {type:'json'};
+import isci from '../data/isci-kurallari.json' with {type:'json'};
+import kidem from '../data/kidem-tavanlari.json' with {type:'json'};
+import arsiv from '../data/tarife-arsivi.json' with {type:'json'};
+import icra from '../data/icra-kurallari.json' with {type:'json'};
 import {hukukTarifeleri} from './hukuk-veri';
 import {maliKurallar} from './mali-veri';
 import type {HukukiKurallar} from './hukuki-hesap';
@@ -18,7 +18,7 @@ export const hukukiKurallar:HukukiKurallar={vergi,tavanlar:kidem.tavanlar,prim:{
 export const hukukiKaynaklar={
  iscilik:[{ad:'4857 sayılı İş Kanunu',url:'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4857.pdf'},{ad:'ÇSGB çalışma hayatı soruları',url:'https://www.csgb.gov.tr/sikca-sorulan-sorular/calisma-genel-mudurlugu/%C4%B1s-kanunu'},{ad:'Güncel kıdem tavanı: HMB genelgesi',url:kidem.tavanlar.at(-1)!.kaynak}],
  'brut-net':[{ad:'GİB ücret gelirleri tarifesi',url:vergi.kaynak[1]},{ad:'SGK prime esas kazanç ve istisnalar',url:isci.kaynaklar[3]}],
- arabuluculuk:[{ad:'2026 Arabuluculuk Asgari Ücret Tarifesi',url:a.kaynak},{ad:'6325 sayılı Kanun',url:'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6325.pdf'}],
+ arabuluculuk:[{ad:'Arabuluculuk Yönetmeliği · m. 9 ve 26',url:'https://adb.adalet.gov.tr/Home/SayfaDetay/yonetmelik30092020012919'},{ad:'2026 Arabuluculuk Asgari Ücret Tarifesi',url:a.kaynak},{ad:'6325 sayılı Kanun · m. 7 ve 18/A',url:'https://mevzuat.adalet.gov.tr/mevzuat/104320'},{ad:'6502 sayılı Kanun · m. 73/A',url:'https://mevzuat.adalet.gov.tr/mevzuat/103101'}],
  icra:[{ad:'2026 harç tarifesi: GİB',url:icra.kaynaklar[0]},{ad:'Cezaevi harcı: 2548 sayılı Kanun',url:icra.kaynaklar[1]},{ad:'TBB Avukatlık Asgari Ücret Tarifesi',url:hukukTarifeleri.vekalet.at(-1)!.kaynak}],
  infaz:[{ad:'5275 sayılı Kanun: m.105/A, 107, 108 ve geçici hükümler',url:'https://mevzuat.adalet.gov.tr/mevzuat/102944?query=5275'},{ad:'5275 sayılı Kanun: PDF',url:'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5275.pdf'}],
  garameten:[{ad:'İcra ve İflâs Kanunu: sıra cetveli ve garameten dağıtım',url:'https://iidb.adalet.gov.tr/Resimler/SayfaDokuman/2112020101941icra_kanun.pdf'}],
