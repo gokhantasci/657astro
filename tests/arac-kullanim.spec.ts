@@ -18,7 +18,7 @@ async function mock(page:any, goruntulenme = { bugun:0, buHafta:0, buYil:0, topl
   }
   const data = ozet(counts);
   const kapsam = new URL(r.request().url()).searchParams.get('kapsam');
-  const alan = kapsam === 'sozluk' ? 'sozlukGoruntulenme' : kapsam === 'adlicevre' ? 'adliCevreGoruntulenme' : null;
+  const alan = kapsam === 'sozluk' ? 'sozlukGoruntulenme' : kapsam === 'adlicevre' ? 'adliCevreGoruntulenme' : kapsam === 'mulakat' ? 'mulakatGoruntulenme' : null;
   await r.fulfill({json:alan?{...data,[alan]:{...goruntulenme,baslangic:data.baslangic}}:data});
  });
  return {counts,bodies};
@@ -156,4 +156,16 @@ test('Adli Çevre sayacı alt sayfa görüntülenmelerini sorgularla toplar', as
   await page.locator('#adli-ara').fill('Adana');
   await expect(page.locator('[data-sayac-toplam]')).toHaveText('44');
   expect(bodies.map(b=>b.tur)).toEqual(['adli-cevre']);
+});
+
+
+test('Mülakat sayacı soru görüntülenmelerini kart kullanımlarıyla toplar', async ({page}) => {
+  const {bodies} = await mock(page, {bugun:2, buHafta:8, buYil:30, toplam:43});
+  await page.goto('/cikmis-mulakat-sorulari/');
+  const sayac = page.getByRole('complementary', {name:'Mülakat kullanım sayacı'});
+  await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('43');
+  expect(bodies).toHaveLength(0);
+  await page.locator('[data-kart-cevir]').click();
+  await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('44');
+  expect(bodies.map(b=>b.tur)).toEqual(['mulakat']);
 });

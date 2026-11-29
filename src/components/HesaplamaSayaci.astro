@@ -7,24 +7,25 @@ interface Props {
 
 const { tur } = Astro.props;
 const veri = ARAC_SAYACLARI.find(s=>s.anahtar===tur);
-const sozluk = tur === 'hukuk-sozlugu';
-const adliCevre = tur === 'adli-cevre';
-const kapsam = sozluk ? 'sozluk' : adliCevre ? 'adlicevre' : undefined;
-const giris = sozluk ? 'Sözlükte bugün ' : adliCevre ? 'Adli çevrede bugün ' : 'Bu araçla bugün ';
-const sonuc = sozluk ? 'arama veya terim görüntülenmesi gerçekleşti.' : adliCevre ? 'sorgulama veya adliye sayfası görüntülenmesi gerçekleşti.' : 'kullanım gerçekleşti.';
+const birlesik: Record<string, { kapsam: string; yer: string; ifade: string; aciklama: string }> = {
+  'hukuk-sozlugu': { kapsam: 'sozluk', yer: 'Sözlükte', ifade: 'arama veya terim görüntülenmesi', aciklama: 'Site içindeki aramalar ve terim sayfalarının görüntülenmeleri dahildir.' },
+  'adli-cevre': { kapsam: 'adlicevre', yer: 'Adli çevrede', ifade: 'sorgulama veya adliye sayfası görüntülenmesi', aciklama: 'Site içindeki sorgulamalar ve adliye sayfalarının görüntülenmeleri dahildir.' },
+  mulakat: { kapsam: 'mulakat', yer: 'Mülakat bölümünde', ifade: 'kart kullanımı veya soru sayfası görüntülenmesi', aciklama: 'Kart kullanımları ve tekil soru sayfalarının görüntülenmeleri dahildir.' },
+};
+const sayac = birlesik[tur];
+const etiket = tur === 'hukuk-sozlugu' ? 'Sözlük kullanım sayacı' : tur === 'mulakat' ? 'Mülakat kullanım sayacı' : veri?.baslik + ' sayaç bilgisi';
 ---
 
 {HESAPLAMA_SAYACLARI_AKTIF && veri && (
-  <aside class="hesap-sayac-serit" data-hesap-sayaci={tur} data-sayac-kapsam={kapsam} aria-label={sozluk ? 'Sözlük kullanım sayacı' : `${veri.baslik} sayaç bilgisi`}>
+  <aside class="hesap-sayac-serit" data-hesap-sayaci={tur} data-sayac-kapsam={sayac?.kapsam} aria-label={etiket}>
     <span class="hesap-sayac-serit__ikon" aria-hidden="true">📊</span>
     <span class="hesap-sayac-serit__metin">
-      {giris}<strong class="num" data-sayac-bugun>—</strong>,
+      {sayac?.yer ?? 'Bu araçla'} bugün <strong class="num" data-sayac-bugun>—</strong>,
       bu hafta <strong class="num" data-sayac-hafta>—</strong>,
       bu yıl <strong class="num" data-sayac-yil>—</strong>,
-      ölçüm başlangıcından bu yana <strong class="num" data-sayac-toplam>—</strong> {sonuc}
+      ölçüm başlangıcından bu yana <strong class="num" data-sayac-toplam>—</strong> {sayac?.ifade ?? 'kullanım'} gerçekleşti.
     </span>
-    {sozluk && <small>Site içindeki aramalar ve terim sayfalarının görüntülenmeleri dahildir.</small>}
-    {adliCevre && <small>Site içindeki sorgulamalar ve adliye sayfalarının görüntülenmeleri dahildir.</small>}
+    {sayac && <small>{sayac.aciklama}</small>}
     <small data-sayac-durum role="status">Sayaç bilgileri yükleniyor…</small>
   </aside>
 )}

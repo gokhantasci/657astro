@@ -3,7 +3,7 @@ import {ARAC_SAYACLARI,HESAPLAMA_SAYACLARI_AKTIF,type SayacTuru} from '../lib/he
 export type {SayacTuru} from '../lib/hesaplama-sayaclari';
 type Sayilar={bugun:number;buHafta:number;buYil:number;toplam:number};
 type Goruntulenme=Sayilar & {baslangic:string};
-type Ozet={sayaclar:Record<SayacTuru,Sayilar>;toplam:number;baslangic:string;baslangiclar?:Record<string,string>;sozlukGoruntulenme?:Goruntulenme;adliCevreGoruntulenme?:Goruntulenme};
+type Ozet={sayaclar:Record<SayacTuru,Sayilar>;toplam:number;baslangic:string;baslangiclar?:Record<string,string>;sozlukGoruntulenme?:Goruntulenme;adliCevreGoruntulenme?:Goruntulenme;mulakatGoruntulenme?:Goruntulenme};
 const birlesikKok=document.querySelector<HTMLElement>('[data-sayac-kapsam]');
 const kapsam=birlesikKok?.dataset.sayacKapsam;
 const birlesikTur=birlesikKok?.dataset.hesapSayaci;
@@ -18,7 +18,7 @@ const durum=(text:string)=>document.querySelectorAll('[data-sayac-durum]').forEa
 function goster(data:Ozet){
  if(!data||!data.sayaclar||!Number.isSafeInteger(data.toplam)||data.toplam<0||!Number.isFinite(Date.parse(data.baslangic)))throw Error('Geçersiz sayaç yanıtı');
  for(const s of Object.values(data.sayaclar))if(!gecerliSayilar(s))throw Error('Geçersiz sayaç değeri');
- const goruntulenme=kapsam==='sozluk'?data.sozlukGoruntulenme:data.adliCevreGoruntulenme;
+ const goruntulenme=kapsam==='sozluk'?data.sozlukGoruntulenme:kapsam==='mulakat'?data.mulakatGoruntulenme:data.adliCevreGoruntulenme;
  const birlesikHazir=!!goruntulenme&&gecerliSayilar(goruntulenme)&&Number.isFinite(Date.parse(goruntulenme.baslangic));
  const eksikKokler:HTMLElement[]=[];
  for(const tur of turler){

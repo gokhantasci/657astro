@@ -11,12 +11,15 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
+import urllib.parse
+import xml.etree.ElementTree as ET
 import uuid
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from functools import wraps
 from contextlib import contextmanager
 from pathlib import Path
+from threading import Lock
 
 OKUNMA_KAPSAMLARI = {
     'sozluk': ('/kelime/', 'sozlukGoruntulenme'),
@@ -30,6 +33,30 @@ def okunma_kapsami(kapsam):
         return (), None
     kok, alan = kayit
     return (kok + '?*/', kok + '*/*/'), alan
+
+
+MULAKAT_SITE_HARITASI = 'https://657.com.tr/sitemap-mulakat.xml'
+
+
+def mulakat_soru_adresleri():
+    istek = urllib.request.Request(MULAKAT_SITE_HARITASI, headers={
+        'User-Agent': 'Mozilla/5.0 (compatible; 657-Sayac/1.0; +https://657.com.tr/)',
+    })
+    with urllib.request.urlopen(istek, timeout=2) as response:
+        govde = response.read(1_000_001)
+    if len(govde) > 1_000_000:
+        raise ValueError('Mülakat site haritası çok büyük.')
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    yollar = set()
+    for odak in ET.fromstring(govde).findall(ns + 'url/' + ns + 'loc'):
+        url = urllib.parse.urlsplit(odak.text or '')
+        if (url.scheme == 'https' and url.netloc == '657.com.tr' and not url.query and not url.fragment
+                and re.fullmatch(r'/[a-zA-Z0-9_%.-]+/', url.path)
+                and url.path != '/cikmis-mulakat-sorulari/'):
+            yollar.add(url.path)
+    if not yollar:
+        raise ValueError('Mülakat soru adresleri bulunamadı.')
+    return json.dumps(sorted(yollar))
 
 
 ARAC_SAYACLARI = tuple(r['anahtar'] for r in json.loads(Path(__file__).with_name('arac-sayaclari.json').read_text(encoding='utf-8')))
@@ -273,12 +300,34 @@ def create_app(overrides=None):
         return jsonify(goruntulenme=int(total),bugun=int(daily),kullanim=usage['toplam'],
                        okunmaBaslangic=start,kullanimBaslangic=usage['baslangic'],gun=today.isoformat(),saatDilimi='Europe/Istanbul')
 
+    mulakat_adresleri = None
+    mulakat_yenileme = 0.0
+    mulakat_kilidi = Lock()
+
+    def mulakat_kapsami():
+        nonlocal mulakat_adresleri, mulakat_yenileme
+        if time.monotonic() >= mulakat_yenileme:
+            with mulakat_kilidi:
+                if time.monotonic() >= mulakat_yenileme:
+                    try:
+                        mulakat_adresleri = mulakat_soru_adresleri()
+                        mulakat_yenileme = time.monotonic() + 900
+                    except (OSError, ValueError, ET.ParseError):
+                        mulakat_yenileme = time.monotonic() + 60
+        return mulakat_adresleri
+
     def hesaplama_ozeti(kapsam=None):
         today = datetime.now(ZoneInfo('Europe/Istanbul')).date()
         hafta = (today - timedelta(days=today.weekday())).isoformat()
         turler = ARAC_SAYACLARI
         sayaclar = {tur:dict(bugun=0,buHafta=0,buYil=0,toplam=0) for tur in turler}
         desenler, goruntulenme_alani = okunma_kapsami(kapsam)
+        kosul = 'path GLOB ? AND path NOT GLOB ?'
+        if kapsam == 'mulakat':
+            adresler = mulakat_kapsami()
+            if adresler is not None:
+                desenler, goruntulenme_alani = (adresler,), 'mulakatGoruntulenme'
+                kosul = 'path IN (SELECT value FROM json_each(?))'
         with db() as conn:
             rows = conn.execute('''SELECT tur, SUM(sayi) AS toplam,
                 SUM(CASE WHEN gun=? THEN sayi ELSE 0 END) AS bugun,
@@ -294,10 +343,10 @@ def create_app(overrides=None):
                     COALESCE(SUM(CASE WHEN gun>=? THEN sayi ELSE 0 END),0) AS buHafta,
                     COALESCE(SUM(sayi),0) AS buYil
                     FROM okunma_gunluk
-                    WHERE path GLOB ? AND path NOT GLOB ? AND gun BETWEEN ? AND ?''',
+                    WHERE ''' + kosul + ' AND gun BETWEEN ? AND ?',
                     (today.isoformat(), hafta, *desenler, f'{today.year}-01-01', today.isoformat())).fetchone())
                 goruntulenme['toplam'] = conn.execute('''SELECT COALESCE(SUM(sayi),0)
-                    FROM okunma WHERE path GLOB ? AND path NOT GLOB ?''', desenler).fetchone()[0]
+                    FROM okunma WHERE ''' + kosul, desenler).fetchone()[0]
                 goruntulenme['baslangic'] = conn.execute('''SELECT deger FROM hesaplama_ayar
                     WHERE anahtar='okunma_baslangic' ''').fetchone()[0]
         for row in rows:

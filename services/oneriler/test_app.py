@@ -117,6 +117,40 @@ class OneriTest(unittest.TestCase):
                              [dict(path='/adlicevre/adana/', sayi=1), dict(path='/adlicevre/ankara/', sayi=1)])
         self.assertEqual(len(self.client.get('/api/okunma/siralama?donem=toplam').json['okunmalar']), 5)
 
+    def test_interview_summary_matches_only_public_question_paths(self):
+        headers = {'Origin': 'http://127.0.0.1:4322'}
+        for path in ['/ilk-soru/', '/diger-kart/', '/cikmis-mulakat-sorulari/', '/baska-yazi/', '/kelime/terim/']:
+            event = {'path': path, 'istekId': str(uuid.uuid4())}
+            for _ in range(2):
+                self.assertEqual(self.client.post('/api/okunma', json=event, headers=headers).status_code, 200)
+        endpoint = '/api/hesaplama?kapsam=mulakat'
+        with patch('app.mulakat_soru_adresleri', return_value=json.dumps(['/ilk-soru/', '/diger-kart/'])) as catalog:
+            first = self.client.get(endpoint).json
+            activity = {'tur':'mulakat', 'istekId': str(uuid.uuid4())}
+            second = self.client.post(endpoint, json=activity, headers=headers).json
+            self.assertEqual(first['sayaclar']['mulakat']['toplam'], 0)
+            self.assertEqual(second['sayaclar']['mulakat']['toplam'], 1)
+            views = first['mulakatGoruntulenme']
+            self.assertEqual({k: views[k] for k in ('bugun','buHafta','buYil','toplam')},
+                             dict(bugun=2, buHafta=2, buYil=2, toplam=2))
+            self.assertEqual(second['mulakatGoruntulenme'], views)
+            self.assertNotIn('mulakatGoruntulenme', self.client.get('/api/hesaplama').json)
+            catalog.assert_called_once()
+
+    def test_interview_sitemap_addresses_exclude_directories_and_other_origins(self):
+        from io import BytesIO
+        from app import mulakat_soru_adresleri
+        xml = b'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url><loc>https://657.com.tr/ilk-soru/</loc></url>
+        <url><loc>https://657.com.tr/ilk-soru/</loc></url>
+        <url><loc>https://657.com.tr/200%E2%82%BA-sorusu/</loc></url>
+        <url><loc>https://657.com.tr/cikmis-mulakat-sorulari/</loc></url>
+        <url><loc>https://657.com.tr/cikmis-mulakat-sorulari/sayfa/2/</loc></url>
+        <url><loc>https://gys.657.com.tr/ikinci-soru/</loc></url>
+        </urlset>'''
+        with patch('app.urllib.request.urlopen', return_value=BytesIO(xml)):
+            self.assertEqual(json.loads(mulakat_soru_adresleri()), ['/200%E2%82%BA-sorusu/', '/ilk-soru/'])
+
     def test_all_tool_counters_are_isolated_and_durable(self):
         from app import ARAC_SAYACLARI
         endpoint='/api/hesaplama'
