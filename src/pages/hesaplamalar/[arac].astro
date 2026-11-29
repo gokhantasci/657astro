@@ -1,4 +1,6 @@
 ---
+import KatalogHesabi from '../../components/KatalogHesabi.astro';
+import { katalogHesaplari } from '../../lib/katalog-hesaplar';
 import BilgisayarAraci from '../../components/BilgisayarAraci.astro';
 import DigerArac from '../../components/DigerArac.astro';
 import DilAraci from '../../components/DilAraci.astro';
@@ -6,7 +8,7 @@ import SaglikAraci from '../../components/SaglikAraci.astro';
 import { saglikAraciMi, saglikAraclari } from '../../lib/saglik-araclari';
 import Layout from '../../layouts/Layout.astro';
 import { digerAracMi, gunlukAraclar, gunlukAracYolu } from '../../lib/gunluk-araclar';
-export function getStaticPaths() { return gunlukAraclar.map(arac => ({ params: { arac: arac.id }, props: { arac } })); }
+export function getStaticPaths() { return [...gunlukAraclar, ...katalogHesaplari].map(arac => ({ params: { arac: arac.id }, props: { arac } })); }
 const { arac } = Astro.props;
 const path = gunlukAracYolu(arac.id);
 ---
@@ -15,7 +17,9 @@ const path = gunlukAracYolu(arac.id);
     <nav class="crumbs" aria-label="Konum"><a href="/hesaplamalar/">Günlük hesaplamalar</a><span aria-hidden="true">/</span><span aria-current="page">{arac.baslik}</span></nav>
     <div class="dir__head"><h1>{arac.baslik}</h1><p>{arac.aciklama}</p></div>
   </div></header>
-  {arac.id === 'kelime-sayaci' || arac.id === 'kus-dili' || arac.id === 'osmanlica' ? (
+  {'hesapla' in arac ? (
+    <KatalogHesabi arac={arac} />
+  ) : arac.id === 'kelime-sayaci' || arac.id === 'kus-dili' || arac.id === 'osmanlica' ? (
     <DilAraci id={arac.id} />
   ) : arac.id === 'ip-adresim' || arac.id === 'md5-sha1' || arac.id === 'rastgele-sayi' ? (
     <BilgisayarAraci id={arac.id} />

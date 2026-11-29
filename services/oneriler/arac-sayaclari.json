@@ -666,6 +666,264 @@
     "yol": "/hesaplamalar/vucut-kan-hacmi/"
   },
   {
+    "anahtar": "burc",
+    "id": "burc",
+    "baslik": "Burç hesaplama",
+    "yol": "/hesaplamalar/burc/"
+  },
+  {
+    "anahtar": "cin-burcu",
+    "id": "cin-burcu",
+    "baslik": "Çin burcu hesaplama",
+    "yol": "/hesaplamalar/cin-burcu/"
+  },
+  {
+    "anahtar": "doga-burcu",
+    "id": "doga-burcu",
+    "baslik": "Doğa burcu hesaplama",
+    "yol": "/hesaplamalar/doga-burcu/"
+  },
+  {
+    "anahtar": "ders-notu",
+    "id": "ders-notu",
+    "baslik": "Ders notu hesaplama",
+    "yol": "/hesaplamalar/ders-notu/"
+  },
+  {
+    "anahtar": "lise-mezuniyet-puani",
+    "id": "lise-mezuniyet-puani",
+    "baslik": "Lise mezuniyet puanı hesaplama",
+    "yol": "/hesaplamalar/lise-mezuniyet-puani/"
+  },
+  {
+    "anahtar": "obp",
+    "id": "obp",
+    "baslik": "Ortaöğretim başarı puanı (OBP)",
+    "yol": "/hesaplamalar/obp/"
+  },
+  {
+    "anahtar": "takdir-tesekkur",
+    "id": "takdir-tesekkur",
+    "baslik": "Lise takdir ve teşekkür hesaplama",
+    "yol": "/hesaplamalar/takdir-tesekkur/"
+  },
+  {
+    "anahtar": "universite-not-ortalamasi",
+    "id": "universite-not-ortalamasi",
+    "baslik": "Üniversite not ortalaması",
+    "yol": "/hesaplamalar/universite-not-ortalamasi/"
+  },
+  {
+    "anahtar": "ales-puani",
+    "id": "ales-puani",
+    "baslik": "ALES puanı hesaplama",
+    "yol": "/hesaplamalar/ales-puani/"
+  },
+  {
+    "anahtar": "dgs-puani",
+    "id": "dgs-puani",
+    "baslik": "DGS puanı hesaplama",
+    "yol": "/hesaplamalar/dgs-puani/"
+  },
+  {
+    "anahtar": "kpss-puani",
+    "id": "kpss-puani",
+    "baslik": "KPSS Lisans puanı hesaplama",
+    "yol": "/hesaplamalar/kpss-puani/"
+  },
+  {
+    "anahtar": "lys-puani",
+    "id": "lys-puani",
+    "baslik": "LYS puanı hesaplama (arşiv)",
+    "yol": "/hesaplamalar/lys-puani/"
+  },
+  {
+    "anahtar": "teog-puani",
+    "id": "teog-puani",
+    "baslik": "TEOG yerleştirme puanı (arşiv)",
+    "yol": "/hesaplamalar/teog-puani/"
+  },
+  {
+    "anahtar": "yds-puani",
+    "id": "yds-puani",
+    "baslik": "YDS puanı hesaplama",
+    "yol": "/hesaplamalar/yds-puani/"
+  },
+  {
+    "anahtar": "ygs-puani",
+    "id": "ygs-puani",
+    "baslik": "YGS puanı hesaplama (arşiv)",
+    "yol": "/hesaplamalar/ygs-puani/"
+  },
+  {
+    "anahtar": "altin",
+    "id": "altin",
+    "baslik": "Altın değeri hesaplama",
+    "yol": "/hesaplamalar/altin/"
+  },
+  {
+    "anahtar": "basit-faiz",
+    "id": "basit-faiz",
+    "baslik": "Basit faiz hesaplama",
+    "yol": "/hesaplamalar/basit-faiz/"
+  },
+  {
+    "anahtar": "bilesik-faiz",
+    "id": "bilesik-faiz",
+    "baslik": "Bileşik faiz hesaplama",
+    "yol": "/hesaplamalar/bilesik-faiz/"
+  },
+  {
+    "anahtar": "doviz",
+    "id": "doviz",
+    "baslik": "Döviz kuru hesaplama",
+    "yol": "/hesaplamalar/doviz/"
+  },
+  {
+    "anahtar": "kredi-odeme-plani",
+    "id": "kredi-odeme-plani",
+    "baslik": "Kredi ve geri ödeme planı",
+    "yol": "/hesaplamalar/kredi-odeme-plani/"
+  },
+  {
+    "anahtar": "kredi-karti-gecikme-faizi",
+    "id": "kredi-karti-gecikme-faizi",
+    "baslik": "Kredi kartı gecikme faizi",
+    "yol": "/hesaplamalar/kredi-karti-gecikme-faizi/"
+  },
+  {
+    "anahtar": "kredi-refinansman",
+    "id": "kredi-refinansman",
+    "baslik": "Kredi refinansman karşılaştırması",
+    "yol": "/hesaplamalar/kredi-refinansman/"
+  },
+  {
+    "anahtar": "mevduat-faizi",
+    "id": "mevduat-faizi",
+    "baslik": "Mevduat faiz getirisi hesaplama",
+    "yol": "/hesaplamalar/mevduat-faizi/"
+  },
+  {
+    "anahtar": "repo-getirisi",
+    "id": "repo-getirisi",
+    "baslik": "Repo getirisi hesaplama",
+    "yol": "/hesaplamalar/repo-getirisi/"
+  },
+  {
+    "anahtar": "yuzde",
+    "id": "yuzde",
+    "baslik": "Yüzde ve oran hesaplama",
+    "yol": "/hesaplamalar/yuzde/"
+  },
+  {
+    "anahtar": "kdv",
+    "id": "kdv",
+    "baslik": "KDV hesaplama",
+    "yol": "/hesaplamalar/kdv/"
+  },
+  {
+    "anahtar": "altin-oran",
+    "id": "altin-oran",
+    "baslik": "Altın oran hesaplama",
+    "yol": "/hesaplamalar/altin-oran/"
+  },
+  {
+    "anahtar": "desi",
+    "id": "desi",
+    "baslik": "Kargo desi hesaplama",
+    "yol": "/hesaplamalar/desi/"
+  },
+  {
+    "anahtar": "faktoriyel",
+    "id": "faktoriyel",
+    "baslik": "Faktöriyel hesaplama",
+    "yol": "/hesaplamalar/faktoriyel/"
+  },
+  {
+    "anahtar": "inc",
+    "id": "inc",
+    "baslik": "İnç ve santimetre çevirici",
+    "yol": "/hesaplamalar/inc/"
+  },
+  {
+    "anahtar": "indirim",
+    "id": "indirim",
+    "baslik": "İndirim hesaplama",
+    "yol": "/hesaplamalar/indirim/"
+  },
+  {
+    "anahtar": "karekok",
+    "id": "karekok",
+    "baslik": "Karekök hesaplama",
+    "yol": "/hesaplamalar/karekok/"
+  },
+  {
+    "anahtar": "kombinasyon",
+    "id": "kombinasyon",
+    "baslik": "Kombinasyon hesaplama",
+    "yol": "/hesaplamalar/kombinasyon/"
+  },
+  {
+    "anahtar": "logaritma",
+    "id": "logaritma",
+    "baslik": "Logaritma hesaplama",
+    "yol": "/hesaplamalar/logaritma/"
+  },
+  {
+    "anahtar": "mil",
+    "id": "mil",
+    "baslik": "Mil ve kilometre çevirici",
+    "yol": "/hesaplamalar/mil/"
+  },
+  {
+    "anahtar": "obeb",
+    "id": "obeb",
+    "baslik": "OBEB (EBOB) hesaplama",
+    "yol": "/hesaplamalar/obeb/"
+  },
+  {
+    "anahtar": "okek",
+    "id": "okek",
+    "baslik": "OKEK (EKOK) hesaplama",
+    "yol": "/hesaplamalar/okek/"
+  },
+  {
+    "anahtar": "permutasyon",
+    "id": "permutasyon",
+    "baslik": "Permütasyon hesaplama",
+    "yol": "/hesaplamalar/permutasyon/"
+  },
+  {
+    "anahtar": "kare-cevre-alan",
+    "id": "kare-cevre-alan",
+    "baslik": "Karenin çevresi ve alanı",
+    "yol": "/hesaplamalar/kare-cevre-alan/"
+  },
+  {
+    "anahtar": "dikdortgen-cevre-alan",
+    "id": "dikdortgen-cevre-alan",
+    "baslik": "Dikdörtgenin çevresi ve alanı",
+    "yol": "/hesaplamalar/dikdortgen-cevre-alan/"
+  },
+  {
+    "anahtar": "daire-cevre-alan",
+    "id": "daire-cevre-alan",
+    "baslik": "Dairenin çevresi ve alanı",
+    "yol": "/hesaplamalar/daire-cevre-alan/"
+  },
+  {
+    "anahtar": "gelir-vergisi",
+    "id": "gelir-vergisi",
+    "baslik": "Gelir vergisi dilim hesabı",
+    "yol": "/hesaplamalar/gelir-vergisi/"
+  },
+  {
+    "anahtar": "issizlik-odenegi",
+    "id": "issizlik-odenegi",
+    "baslik": "İşsizlik ödeneği hesaplama",
+    "yol": "/hesaplamalar/issizlik-odenegi/"
+  },
+  {
     "anahtar": "klima-btu",
     "id": "klima-btu",
     "baslik": "Klima BTU hesaplama",

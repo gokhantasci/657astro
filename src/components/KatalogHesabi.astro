@@ -1,0 +1,92 @@
+---
+import type { KatalogHesabi } from '../lib/katalog-hesaplar/turler';
+import gundem from '../data/gundem.json';
+
+interface Props { arac: KatalogHesabi }
+const { arac } = Astro.props;
+const kur = arac.id === 'doviz' && gundem.doviz?.alis > 0 ? gundem.doviz : null;
+const sayi = new Intl.NumberFormat('tr-TR',{maximumFractionDigits:4});
+---
+<div class="container page katalog-hesap" data-katalog-hesap={arac.id}>
+  <div class="arac">
+    <section class="panel katalog-panel" data-solid aria-labelledby="katalog-girdiler">
+      <h2 id="katalog-girdiler">Hesap bilgileri</h2>
+      {kur && <p class="katalog-not">TCMB USD/TL, {kur.tarih} · Alış {sayi.format(kur.alis)} · Satış {sayi.format(kur.satis)}. Çeviride kullanmak için ilgili kuru alana girin.</p>}
+      <form method="post" aria-labelledby="katalog-girdiler" autocomplete="off">
+        <fieldset disabled>
+          <legend class="visually-hidden">Hesap alanları</legend>
+          <div class="katalog-alanlar">
+            {arac.alanlar.map(alan=>{
+              const id='katalog-'+alan.id;
+              return <div class:list={['katalog-alan',{'katalog-alan--genis':alan.tip==='textarea'}]}>
+                <label for={id}>{alan.ad}{alan.tip==='number'&&alan.istegeBagli?' (isteğe bağlı)':''}</label>
+                {alan.tip==='secim' ? <select id={id} name={alan.id} required>
+                  <option value="" selected disabled>Seçin</option>
+                  {alan.secenekler.map(([deger,ad])=><option value={deger}>{ad}</option>)}
+                </select> : alan.tip==='textarea' ? <>
+                  <p id={id+'-yardim'} class="katalog-not">{alan.yardim}</p>
+                  <textarea id={id} name={alan.id} rows="4" maxlength="8000" required aria-describedby={id+'-yardim'}></textarea>
+                </> : alan.tip==='date' ?
+                  <input id={id} name={alan.id} type="date" min={alan.min} max={alan.max} required /> :
+                  <input id={id} name={alan.id} type="number" min={alan.min} max={alan.max} step={alan.adim ?? 'any'} value={alan.deger} required={!alan.istegeBagli} />
+                }
+              </div>;
+            })}
+          </div>
+          <div class="katalog-eylem">
+            <button type="submit" class="btn">Hesapla</button>
+            <button type="reset" class="btn btn--quiet">Sıfırla</button>
+          </div>
+        </fieldset>
+      </form>
+      <noscript>Hesaplamak için JavaScript’i etkinleştirin.</noscript>
+    </section>
+    <section class="panel katalog-panel" data-solid aria-labelledby="katalog-sonuc">
+      <h2 id="katalog-sonuc">Sonuç</h2>
+      <div role="status">
+        <p class="katalog-deger" data-katalog-ana hidden></p>
+        <dl class="sonuc__satirlar" data-katalog-satirlar hidden></dl>
+        <p class="katalog-not" data-katalog-durum>Hesapladığınızda sonuç burada gösterilir.</p>
+      </div>
+    </section>
+  </div>
+  <section class="panel katalog-panel katalog-tablo-panel" data-solid data-katalog-tablo hidden></section>
+  <section class="panel katalog-panel prose" data-solid aria-labelledby="katalog-yontem">
+    <h2 id="katalog-yontem">Hesaplama yöntemi</h2>
+    <p>{arac.yontem}</p>
+    <h3>Örnek hesap</h3>
+    <p>{arac.ornek}</p>
+    {arac.sinir&&<p>{arac.sinir}</p>}
+    {arac.kaynaklar&&<ul>{arac.kaynaklar.map(([ad,href])=><li><a href={href}>{ad}</a></li>)}</ul>}
+  </section>
+</div>
+<script>import '../scripts/katalog-hesaplar';</script>
+<style>
+  .katalog-hesap { display:grid; gap:var(--space-md); min-inline-size:0; }
+  .katalog-panel { padding:var(--space-md); min-inline-size:0; }
+  .katalog-panel > h2 { font-size:var(--text-lead); margin-block-end:var(--space-sm); }
+  fieldset { margin:0; padding:0; border:0; min-inline-size:0; }
+  .katalog-alanlar { display:grid; gap:var(--space-sm); grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); }
+  .katalog-alan { min-inline-size:0; }
+  .katalog-alan--genis { grid-column:1/-1; }
+  label { display:block; margin-block-end:var(--space-2xs); font-weight:600; }
+  input, select, textarea {
+    inline-size:100%; min-inline-size:0; min-block-size:48px; padding:var(--space-xs); font:inherit; font-size:max(1rem,1em);
+    border:1px solid var(--color-muted); border-radius:var(--radius-sm); background:var(--color-paper-2); color:var(--color-ink);
+  }
+  .katalog-alan input[type="date"] { max-inline-size:100%; }
+  textarea { resize:vertical; }
+  .katalog-eylem { display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-block-start:var(--space-sm); }
+  .katalog-eylem .btn { min-block-size:48px; }
+  .katalog-not { color:var(--color-ink-2); font-size:var(--text-sm); margin-block-end:var(--space-xs); }
+  .katalog-deger { overflow-wrap:anywhere; font-size:var(--text-lead); font-weight:700; }
+  .katalog-tablo-panel :global(.katalog-tablo-bolgesi) { overflow:auto; max-inline-size:100%; max-block-size:min(32rem,70vh); }
+  .katalog-tablo-panel :global(table) { inline-size:100%; border-collapse:separate; border-spacing:0; }
+  .katalog-tablo-panel :global(caption) { text-align:start; padding:var(--space-xs); font-weight:700; }
+  .katalog-tablo-panel :global(th), .katalog-tablo-panel :global(td) {
+    padding:.55rem .75rem; text-align:end; white-space:nowrap; border-block-end:1px solid var(--color-rule);
+  }
+  .katalog-tablo-panel :global(thead th) { position:sticky; inset-block-start:0; z-index:2; background:var(--color-paper-2); }
+  .katalog-tablo-panel :global(tbody th) { position:sticky; inset-inline-start:0; z-index:1; background:var(--color-paper-2); }
+  .katalog-tablo-panel :global(thead th:first-child) { inset-inline-start:0; z-index:3; }
+</style>

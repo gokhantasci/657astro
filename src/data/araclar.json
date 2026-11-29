@@ -1207,6 +1207,393 @@
       "keywords": "vücut kan hacmi nadler kan miktarı"
     },
     {
+      "id": "burc",
+      "title": "Burç hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/burc/",
+      "tasindi": true,
+      "description": "Doğum tarihinden yaygın Batı astrolojisi tablosundaki güneş burcunu bulun.",
+      "keywords": "Burç hesaplama"
+    },
+    {
+      "id": "cin-burcu",
+      "title": "Çin burcu hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/cin-burcu/",
+      "tasindi": true,
+      "description": "Doğum gününü Çin ay takvimine çevirip 12 hayvanlı döngüdeki karşılığını bulun.",
+      "keywords": "Çin burcu hesaplama"
+    },
+    {
+      "id": "doga-burcu",
+      "title": "Doğa burcu hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/doga-burcu/",
+      "tasindi": true,
+      "description": "Doğum gününün, “Kızılderili burcu” adıyla da yayımlanan popüler hayvan çizelgesindeki karşılığını görün.",
+      "keywords": "Doğa burcu hesaplama"
+    },
+    {
+      "id": "ders-notu",
+      "title": "Ders notu hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/ders-notu/",
+      "tasindi": true,
+      "description": "Yazılı, performans ve proje puanlarından dersin ortalamasını bulun.",
+      "keywords": "Ders notu hesaplama"
+    },
+    {
+      "id": "lise-mezuniyet-puani",
+      "title": "Lise mezuniyet puanı hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/lise-mezuniyet-puani/",
+      "tasindi": true,
+      "description": "9, 10, 11 ve 12. sınıf yıl sonu başarı puanlarının ortalamasını bulun.",
+      "keywords": "Lise mezuniyet puanı hesaplama"
+    },
+    {
+      "id": "obp",
+      "title": "Ortaöğretim başarı puanı (OBP)",
+      "category": "kaynak",
+      "path": "/hesaplamalar/obp/",
+      "tasindi": true,
+      "description": "Diploma notundan OBP’yi ve YKS yerleştirme puanına katkıyı bulun.",
+      "keywords": "Ortaöğretim başarı puanı (OBP)"
+    },
+    {
+      "id": "takdir-tesekkur",
+      "title": "Lise takdir ve teşekkür hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/takdir-tesekkur/",
+      "tasindi": true,
+      "description": "Dönem ağırlıklı ortalaması ile lise takdir ve teşekkür koşullarını kontrol edin.",
+      "keywords": "Lise takdir ve teşekkür hesaplama"
+    },
+    {
+      "id": "universite-not-ortalamasi",
+      "title": "Üniversite not ortalaması",
+      "category": "kaynak",
+      "path": "/hesaplamalar/universite-not-ortalamasi/",
+      "tasindi": true,
+      "description": "Ders notları ve kredilerle dönem ortalamanızı 4’lük veya 100’lük sistemde hesaplayın.",
+      "keywords": "Üniversite not ortalaması"
+    },
+    {
+      "id": "ales-puani",
+      "title": "ALES puanı hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/ales-puani/",
+      "tasindi": true,
+      "description": "Test standart puanları ve oturum istatistikleriyle ALES puanını hesaplayın.",
+      "keywords": "ALES puanı hesaplama"
+    },
+    {
+      "id": "dgs-puani",
+      "title": "DGS puanı hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/dgs-puani/",
+      "tasindi": true,
+      "description": "2026 DGS kılavuzuna göre sayısal, sözel ve eşit ağırlık puanlarını bulun.",
+      "keywords": "DGS puanı hesaplama"
+    },
+    {
+      "id": "kpss-puani",
+      "title": "KPSS Lisans puanı hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kpss-puani/",
+      "tasindi": true,
+      "description": "Test standart puanları ve oturum istatistikleriyle KPSS Lisans puanını hesaplayın.",
+      "keywords": "KPSS Lisans puanı hesaplama"
+    },
+    {
+      "id": "lys-puani",
+      "title": "LYS puanı hesaplama (arşiv)",
+      "category": "kaynak",
+      "path": "/hesaplamalar/lys-puani/",
+      "tasindi": true,
+      "description": "Arşivdeki LYS test ağırlıklarını kullanarak ağırlıklı puanı hesaplayın.",
+      "keywords": "LYS puanı hesaplama (arşiv)"
+    },
+    {
+      "id": "teog-puani",
+      "title": "TEOG yerleştirme puanı (arşiv)",
+      "category": "kaynak",
+      "path": "/hesaplamalar/teog-puani/",
+      "tasindi": true,
+      "description": "Ağırlıklandırılmış ortak sınav puanı ve okul puanlarından eski TEOG yerleştirme puanını hesaplayın.",
+      "keywords": "TEOG yerleştirme puanı (arşiv)"
+    },
+    {
+      "id": "yds-puani",
+      "title": "YDS puanı hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/yds-puani/",
+      "tasindi": true,
+      "description": "80 sorulu YDS’de doğru sayısından yüzlük puanı bulun.",
+      "keywords": "YDS puanı hesaplama"
+    },
+    {
+      "id": "ygs-puani",
+      "title": "YGS puanı hesaplama (arşiv)",
+      "category": "kaynak",
+      "path": "/hesaplamalar/ygs-puani/",
+      "tasindi": true,
+      "description": "Arşivdeki YGS test ağırlıklarını kullanarak ağırlıklı puanı hesaplayın.",
+      "keywords": "YGS puanı hesaplama (arşiv)"
+    },
+    {
+      "id": "altin",
+      "title": "Altın değeri hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/altin/",
+      "tasindi": true,
+      "description": "Gram veya troy ons fiyatıyla altının saflığa göre yaklaşık TL değerini hesaplayın.",
+      "keywords": "Altın değeri hesaplama"
+    },
+    {
+      "id": "basit-faiz",
+      "title": "Basit faiz hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/basit-faiz/",
+      "tasindi": true,
+      "description": "Sabit oranla dönem faizini ve anapara dahil toplamı bulun.",
+      "keywords": "Basit faiz hesaplama"
+    },
+    {
+      "id": "bilesik-faiz",
+      "title": "Bileşik faiz hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/bilesik-faiz/",
+      "tasindi": true,
+      "description": "Faizin belirli sıklıkta anaparaya eklenmesi durumunda toplamı hesaplayın.",
+      "keywords": "Bileşik faiz hesaplama"
+    },
+    {
+      "id": "doviz",
+      "title": "Döviz kuru hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/doviz/",
+      "tasindi": true,
+      "description": "Girilen TL birim kurlarıyla Türk lirası ve yabancı para birimleri arasında çevirin.",
+      "keywords": "Döviz kuru hesaplama"
+    },
+    {
+      "id": "kredi-odeme-plani",
+      "title": "Kredi ve geri ödeme planı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kredi-odeme-plani/",
+      "tasindi": true,
+      "description": "Sabit faizli kredinin aylık taksitini ve anapara, faiz, vergi dökümünü hesaplayın.",
+      "keywords": "Kredi ve geri ödeme planı"
+    },
+    {
+      "id": "kredi-karti-gecikme-faizi",
+      "title": "Kredi kartı gecikme faizi",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kredi-karti-gecikme-faizi/",
+      "tasindi": true,
+      "description": "Bir ekstrede ödenmeyen asgari tutar ile asgariyi aşan bakiyenin faizini ayrı hesaplayın.",
+      "keywords": "Kredi kartı gecikme faizi"
+    },
+    {
+      "id": "kredi-refinansman",
+      "title": "Kredi refinansman karşılaştırması",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kredi-refinansman/",
+      "tasindi": true,
+      "description": "Mevcut taksitler ile yeni kredinin toplam maliyetini masraflarla karşılaştırın.",
+      "keywords": "Kredi refinansman karşılaştırması"
+    },
+    {
+      "id": "mevduat-faizi",
+      "title": "Mevduat faiz getirisi hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/mevduat-faizi/",
+      "tasindi": true,
+      "description": "Anapara, yıllık faiz ve vade gününden brüt ve net getiriyi bulun.",
+      "keywords": "Mevduat faiz getirisi hesaplama"
+    },
+    {
+      "id": "repo-getirisi",
+      "title": "Repo getirisi hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/repo-getirisi/",
+      "tasindi": true,
+      "description": "Anapara, yıllık faiz ve vade gününden brüt ve net getiriyi bulun.",
+      "keywords": "Repo getirisi hesaplama"
+    },
+    {
+      "id": "yuzde",
+      "title": "Yüzde ve oran hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/yuzde/",
+      "tasindi": true,
+      "description": "Yüzde, değişim ve iki sayı arasındaki oranı hesaplayın.",
+      "keywords": "yüzde oran yüzde artış"
+    },
+    {
+      "id": "kdv",
+      "title": "KDV hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kdv/",
+      "tasindi": true,
+      "description": "KDV dâhil veya hariç tutar ile vergi miktarını hesaplayın.",
+      "keywords": "kdv dahil hariç katma değer vergisi"
+    },
+    {
+      "id": "altin-oran",
+      "title": "Altın oran hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/altin-oran/",
+      "tasindi": true,
+      "description": "Toplam uzunluğu altın orana göre iki parçaya bölün.",
+      "keywords": "Altın oran hesaplama"
+    },
+    {
+      "id": "desi",
+      "title": "Kargo desi hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/desi/",
+      "tasindi": true,
+      "description": "Paket ölçülerinden hacimsel ağırlığı ve ücretlendirme ağırlığını bulun.",
+      "keywords": "Kargo desi hesaplama"
+    },
+    {
+      "id": "faktoriyel",
+      "title": "Faktöriyel hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/faktoriyel/",
+      "tasindi": true,
+      "description": "0 ile 1.000 arasındaki tam sayılar için faktöriyeli bulun.",
+      "keywords": "Faktöriyel hesaplama"
+    },
+    {
+      "id": "inc",
+      "title": "İnç ve santimetre çevirici",
+      "category": "kaynak",
+      "path": "/hesaplamalar/inc/",
+      "tasindi": true,
+      "description": "İnç ile santimetre arasında iki yönlü dönüşüm yapın.",
+      "keywords": "İnç ve santimetre çevirici"
+    },
+    {
+      "id": "indirim",
+      "title": "İndirim hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/indirim/",
+      "tasindi": true,
+      "description": "İndirimli fiyatı ve indirim tutarını hesaplayın.",
+      "keywords": "İndirim hesaplama"
+    },
+    {
+      "id": "karekok",
+      "title": "Karekök hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/karekok/",
+      "tasindi": true,
+      "description": "Negatif olmayan bir sayının reel karekökünü bulun.",
+      "keywords": "Karekök hesaplama"
+    },
+    {
+      "id": "kombinasyon",
+      "title": "Kombinasyon hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kombinasyon/",
+      "tasindi": true,
+      "description": "n öğeden sıra önemsizken r öğe seçmenin yollarını sayın.",
+      "keywords": "Kombinasyon hesaplama"
+    },
+    {
+      "id": "logaritma",
+      "title": "Logaritma hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/logaritma/",
+      "tasindi": true,
+      "description": "Bir sayının seçtiğiniz pozitif tabandaki logaritmasını bulun.",
+      "keywords": "Logaritma hesaplama"
+    },
+    {
+      "id": "mil",
+      "title": "Mil ve kilometre çevirici",
+      "category": "kaynak",
+      "path": "/hesaplamalar/mil/",
+      "tasindi": true,
+      "description": "Kara mili ile kilometre arasında iki yönlü dönüşüm yapın.",
+      "keywords": "Mil ve kilometre çevirici"
+    },
+    {
+      "id": "obeb",
+      "title": "OBEB (EBOB) hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/obeb/",
+      "tasindi": true,
+      "description": "İki pozitif tam sayının en büyük ortak bölenini bulun.",
+      "keywords": "OBEB (EBOB) hesaplama"
+    },
+    {
+      "id": "okek",
+      "title": "OKEK (EKOK) hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/okek/",
+      "tasindi": true,
+      "description": "İki pozitif tam sayının en küçük ortak katını bulun.",
+      "keywords": "OKEK (EKOK) hesaplama"
+    },
+    {
+      "id": "permutasyon",
+      "title": "Permütasyon hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/permutasyon/",
+      "tasindi": true,
+      "description": "n öğeden sıra önemliyken r öğe dizmenin yollarını sayın.",
+      "keywords": "Permütasyon hesaplama"
+    },
+    {
+      "id": "kare-cevre-alan",
+      "title": "Karenin çevresi ve alanı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kare-cevre-alan/",
+      "tasindi": true,
+      "description": "Bir kenar uzunluğundan karenin çevresini ve alanını hesaplayın.",
+      "keywords": "Karenin çevresi ve alanı"
+    },
+    {
+      "id": "dikdortgen-cevre-alan",
+      "title": "Dikdörtgenin çevresi ve alanı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/dikdortgen-cevre-alan/",
+      "tasindi": true,
+      "description": "İki kenardan dikdörtgenin çevresini, alanını ve köşegenini bulun.",
+      "keywords": "Dikdörtgenin çevresi ve alanı"
+    },
+    {
+      "id": "daire-cevre-alan",
+      "title": "Dairenin çevresi ve alanı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/daire-cevre-alan/",
+      "tasindi": true,
+      "description": "Yarıçap veya çaptan dairenin alanını ve çemberin uzunluğunu bulun.",
+      "keywords": "Dairenin çevresi ve alanı"
+    },
+    {
+      "id": "gelir-vergisi",
+      "title": "Gelir vergisi dilim hesabı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/gelir-vergisi/",
+      "tasindi": true,
+      "description": "Ücret ve ücret dışı matraha 2026 gelir vergisi tarifesini uygulayın.",
+      "keywords": "Gelir vergisi dilim hesabı"
+    },
+    {
+      "id": "issizlik-odenegi",
+      "title": "İşsizlik ödeneği hesaplama",
+      "category": "kaynak",
+      "path": "/hesaplamalar/issizlik-odenegi/",
+      "tasindi": true,
+      "description": "Prime esas kazanç ve prim günleriyle ödenek tutarını, tavanı ve süreyi hesaplayın.",
+      "keywords": "İşsizlik ödeneği hesaplama"
+    },
+    {
       "id": "qr-kod-olusturma",
       "title": "QR Kod Oluşturucu",
       "category": "kaynak",
