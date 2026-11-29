@@ -246,13 +246,13 @@ if (root) {
     cizelgeEl.innerHTML = s.cizelge
       .map(
         (r) => `
-        <tr class="dz-etki--${r.etkiTuru}">
-          <td class="num"><strong>${formatTrTarih(r.tarih)}</strong></td>
-          <td>${esc(r.islem)}</td>
-          <td><span class="chip">${esc(r.dayanak)}</span></td>
-          <td>${esc(r.etkiMetni)}</td>
-          <td class="num">${esc(r.sayacDurumu)}</td>
-          <td class="num"><strong>${formatTrTarih(r.guncelOlaganSinir)}</strong></td>
+        <tr role="row" class="dz-etki--${r.etkiTuru}">
+          <th role="rowheader" scope="row" class="num"><time datetime="${esc(r.tarih)}">${formatTrTarih(r.tarih)}</time></th>
+          <td role="cell" data-etiket="İşlem"><span>${esc(r.islem)}</span></td>
+          <td role="cell" data-etiket="Dayanak"><span class="dz-dayanak">${esc(r.dayanak)}</span></td>
+          <td role="cell" data-etiket="Etki"><span>${esc(r.etkiMetni)}</span></td>
+          <td role="cell" data-etiket="Sayaç Durumu" class="num"><span>${esc(r.sayacDurumu)}</span></td>
+          <td role="cell" data-etiket="Olağan Sınır" class="num"><strong><time datetime="${esc(r.guncelOlaganSinir)}">${formatTrTarih(r.guncelOlaganSinir)}</time></strong></td>
         </tr>
       `
       )
@@ -262,15 +262,15 @@ if (root) {
     senaryoEl.innerHTML = s.senaryolar
       .map(
         (sc) => `
-        <tr>
-          <td>${esc(sc.ad)}</td>
-          <td class="num">${formatTrTarih(sc.baslangic)}</td>
-          <td class="num"><strong>${formatTrTarih(sc.durmaDahilTarih)}</strong></td>
-          <td class="num">${
+        <tr role="row">
+          <th role="rowheader" scope="row">${esc(sc.ad)}</th>
+          <td role="cell" data-etiket="Esas Başlangıç" class="num"><time datetime="${esc(sc.baslangic)}">${formatTrTarih(sc.baslangic)}</time></td>
+          <td role="cell" data-etiket="Durma Dahil Sınır" class="num"><strong><time datetime="${esc(sc.durmaDahilTarih)}">${formatTrTarih(sc.durmaDahilTarih)}</time></strong></td>
+          <td role="cell" data-etiket="İnceleme Tarihindeki Durum" class="num"><span>${
             sc.gerceklesti
               ? `<span class="dz-rozet dz-rozet--kirmizi">Doldu (${Math.abs(sc.kalanGun).toLocaleString('tr-TR')} gün)</span>`
               : `<span class="dz-rozet dz-rozet--yesil">Dolmadı (${sc.kalanGun.toLocaleString('tr-TR')} gün kaldı)</span>`
-          }</td>
+          }</span></td>
         </tr>
       `
       )

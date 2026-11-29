@@ -154,37 +154,37 @@ const jsonLd = [
           <div class="dz-kartlar" data-dz-kartlar></div>
           <div class="dz-modlar" data-dz-modlar></div>
 
-          <h3 class="dz-alt-baslik">Kronolojik İşlem ve Sayaç Çizelgesi</h3>
-          <div class="maas-tablo">
-            <table class="grid">
-              <thead>
-                <tr>
-                  <th scope="col">Tarih</th>
-                  <th scope="col">İşlem</th>
-                  <th scope="col">Dayanak</th>
-                  <th scope="col">Etki</th>
-                  <th scope="col">Sayaç Durumu</th>
-                  <th scope="col">Olağan Sınır</th>
+          <section class="dz-tablo-bolum" aria-labelledby="dz-cizelge-baslik">
+            <h3 class="dz-alt-baslik" id="dz-cizelge-baslik">Kronolojik İşlem ve Sayaç Çizelgesi</h3>
+            <table class="dz-tablo dz-tablo--cizelge" role="table" aria-labelledby="dz-cizelge-baslik">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Tarih</th>
+                  <th scope="col" role="columnheader">İşlem</th>
+                  <th scope="col" role="columnheader">Dayanak</th>
+                  <th scope="col" role="columnheader">Etki</th>
+                  <th scope="col" role="columnheader">Sayaç Durumu</th>
+                  <th scope="col" role="columnheader">Olağan Sınır</th>
                 </tr>
               </thead>
-              <tbody data-dz-cizelge></tbody>
+              <tbody role="rowgroup" data-dz-cizelge></tbody>
             </table>
-          </div>
+          </section>
 
-          <h3 class="dz-alt-baslik">Karşılaştırma Senaryoları</h3>
-          <div class="maas-tablo">
-            <table class="grid">
-              <thead>
-                <tr>
-                  <th scope="col">Senaryo</th>
-                  <th scope="col">Esas Başlangıç</th>
-                  <th scope="col">Durma Dahil Sınır</th>
-                  <th scope="col">İnceleme Tarihindeki Durum</th>
+          <section class="dz-tablo-bolum" aria-labelledby="dz-senaryolar-baslik">
+            <h3 class="dz-alt-baslik" id="dz-senaryolar-baslik">Karşılaştırma Senaryoları</h3>
+            <table class="dz-tablo dz-tablo--senaryolar" role="table" aria-labelledby="dz-senaryolar-baslik">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Senaryo</th>
+                  <th scope="col" role="columnheader">Esas Başlangıç</th>
+                  <th scope="col" role="columnheader">Durma Dahil Sınır</th>
+                  <th scope="col" role="columnheader">İnceleme Tarihindeki Durum</th>
                 </tr>
               </thead>
-              <tbody data-dz-senaryolar></tbody>
+              <tbody role="rowgroup" data-dz-senaryolar></tbody>
             </table>
-          </div>
+          </section>
 
           <p class="dz-kvkk-not">
             <strong>Gizlilik ve KVKK Notu:</strong> Bu araçtaki tüm hesaplamalar yalnızca tarayıcınızda yapılır; girdiğiniz tarihler sunucuya gönderilmez ve kaydedilmez.
@@ -290,7 +290,71 @@ const jsonLd = [
   .dz-modlar :global(.dz-mod dl > div:last-child) { border-bottom: 0; padding-bottom: 0; }
   .dz-modlar :global(.dz-mod dt) { color: var(--color-muted); }
   .dz-modlar :global(.dz-mod dd) { margin: 0; text-align: right; }
-  .dz-alt-baslik { font-size: var(--text-md); margin: var(--space-sm) 0 0; }
+  .dz-tablo-bolum { container-type: inline-size; min-inline-size: 0; }
+  .dz-alt-baslik { font-size: var(--text-md); margin: var(--space-sm) 0 var(--space-xs); }
+  .dz-tablo {
+    inline-size: 100%;
+    border-collapse: collapse;
+    background: var(--color-paper-2);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+  .dz-tablo :global(th),
+  .dz-tablo :global(td) {
+    padding: var(--space-xs) var(--space-sm);
+    border-block-end: 1px solid var(--color-rule);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .dz-tablo thead th {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .dz-tablo :global(tbody tr:nth-child(even)) { background: var(--color-paper-3); }
+  .dz-tablo :global(tbody th) { color: var(--color-ink); font-weight: 700; }
+  .dz-tablo :global(time) { white-space: nowrap; }
+  .dz-tablo :global(.dz-dayanak) { color: var(--color-ink-2); }
+  .dz-tablo--cizelge thead th:nth-child(2) { inline-size: 31%; }
+  .dz-tablo--cizelge thead th:nth-child(4) { inline-size: 19%; }
+  .dz-tablo--senaryolar thead th:first-child { inline-size: 39%; }
+
+  @container (width < 48rem) {
+    .dz-tablo { display: block; }
+    .dz-tablo thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .dz-tablo :global(tbody) { display: grid; gap: var(--space-sm); }
+    .dz-tablo :global(tbody tr) {
+      display: grid;
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      background: var(--color-paper-2);
+    }
+    .dz-tablo :global(tbody th) {
+      display: block;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background: var(--color-paper-3);
+    }
+    .dz-tablo :global(tbody td) {
+      display: grid;
+      grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+      column-gap: var(--space-xs);
+      padding-block: var(--space-2xs);
+    }
+    .dz-tablo :global(tbody td)::before {
+      content: attr(data-etiket) / "";
+      color: var(--color-ink-2);
+      font-weight: 600;
+    }
+    .dz-tablo :global(tbody td:last-child) { border-block-end: 0; }
+  }
   .dz-icerik :global(.dz-rozet) { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
   .dz-icerik :global(.dz-rozet--yesil) { background: color-mix(in srgb, #10b981 16%, transparent); color: #047857; }
   .dz-icerik :global(.dz-rozet--kirmizi) { background: color-mix(in srgb, #ef4444 16%, transparent); color: #b91c1c; }
