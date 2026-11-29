@@ -141,7 +141,7 @@ function ozelOlgu(arac: Arac): AracOlgusu | null {
         cumle: `${t.yil} CMK ücret tarifesinde müdafi ve vekillere ödenecek ücretler görev türüne göre ${tl(Math.min(...t.tutarlar))} ile ${tl(Math.max(...t.tutarlar))} arasındadır; bu ücret karşı tarafa yükletilen AAÜT vekâlet ücretinden ayrıdır.`,
         kaynak: CMK,
         sss: [{ soru: 'CMK ücreti ile vekâlet ücreti aynı şey mi?', cevap: `Hayır. CMK görevlendirme ücreti, baro tarafından görevlendirilen müdafi ya da vekile ${t.yil} CMK ücret tarifesine göre ödenir; karşı tarafa yükletilen vekâlet ücreti ise avukatlık asgari ücret tarifesine göre belirlenir.` }],
-        adimlar: ['Görevlendirmenin yılını seçin.', 'Görevin türünü (soruşturma evresi ya da mahkeme) bulun.', 'Tablodaki tutar o yıl ve görev için tarifedeki ücrettir; yıllar yan yana karşılaştırılır.'],
+        adimlar: ['İncelediğiniz tarihin denk geldiği tarife dönemini bulun.', 'Soruşturma veya mahkeme türünün karşılığındaki tutarı okuyun.', 'Dönemin uygulama koşullarını Resmî Gazete belgesinden kontrol edin.'],
       };
     }
     case 'lojman': {

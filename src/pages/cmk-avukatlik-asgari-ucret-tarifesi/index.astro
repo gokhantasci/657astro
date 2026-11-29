@@ -1,10 +1,136 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import tarifeler from '../../data/cmk-tarifeleri.json';
-import {tl} from '../../lib/bicim';
+import {cmkDonemleri, cmkKalemAdlari} from '../../lib/cmk-tarifeleri';
+import {donemAraligi, gun, tl} from '../../lib/bicim';
 import {datasetKaydi} from '../../lib/dataset';
-const adlar=['Soruşturma evresi','Sulh ceza hâkimliği','Asliye ceza mahkemesi','Seri muhakeme','Ağır ceza mahkemesi','Çocuk mahkemesi','Çocuk ağır ceza mahkemesi','İcra ceza, fikrî ve sınaî haklar ceza / infaz hâkimliği','Bölge adliye mahkemesinde duruşmalı dava','Yargıtayda duruşmalı dava'];
-const ilkYil=Math.min(...tarifeler.map(t=>t.yil)),sonYil=Math.max(...tarifeler.map(t=>t.yil));
-const dataset=datasetKaydi({ad:'CMK ücret tarifesi tutarları',aciklama:`${ilkYil}–${sonYil} yıllarında CMK görevlendirmelerinde müdafi ve vekillere ödenen ücretler; soruşturma evresi ve mahkeme türüne göre.`,yol:'/cmk-avukatlik-asgari-ucret-tarifesi/',baslangic:`${ilkYil}-01-01`,bitis:`${sonYil}-12-31`,guncelleme:`${sonYil}-01-01`,kaynaklar:tarifeler.map(t=>t.kaynak),degiskenler:adlar,anahtar:['CMK ücret tarifesi','müdafi ücreti','CMK avukatlık ücreti']});
+
+const ilk = cmkDonemleri[0];
+const son = cmkDonemleri.at(-1)!;
+const baslikYillari = `${ilk.baslangic.slice(0, 4)}–${son.baslangic.slice(0, 4)}`;
+const sonUc = cmkDonemleri.slice(-3);
+const donemler = [...cmkDonemleri].reverse();
+const onyillar = [...new Set(donemler.map(d => d.baslangic.slice(0, 3) + '0'))];
+const tutarMetni = (tutar: number, birim: string) =>
+  `${tutar.toLocaleString('tr-TR', {maximumFractionDigits: 2})} ${birim}`;
+const dataset = datasetKaydi({
+  ad: 'CMK ve CMUK görevlendirme ücretleri',
+  aciklama: `${baslikYillari} döneminde soruşturma ve kovuşturma için görevlendirilen müdafi ve vekillere ödenecek tarife tutarları.`,
+  yol: '/cmk-avukatlik-asgari-ucret-tarifesi/',
+  baslangic: ilk.baslangic,
+  bitis: son.bitis,
+  guncelleme: son.yayim,
+  kaynaklar: [...new Set(cmkDonemleri.flatMap(d => [d.kaynak, ...(d.ekKaynak ? [d.ekKaynak.url] : [])]))],
+  degiskenler: [...new Set(cmkDonemleri.flatMap(d => d.kalemler.map(k => k.ad)))],
+  anahtar: ['CMK ücret tarifesi', 'müdafi ücreti', 'CMUK ücret tarifesi'],
+});
 ---
-<Layout title="CMK ücret tarifesi 2026, 2025 ve 2024 | 657.com.tr" description="CMK görevlendirmelerinde müdafi ve vekillere ödenecek ücretler. Yıl ve göreve göre tarife, karşılaştırma ve resmî kaynaklar." path="/cmk-avukatlik-asgari-ucret-tarifesi/" jsonLd={[dataset]}><header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/?alan=yargi">Harç ve yargılama gideri</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>CMK ücret tarifesi</h1><p>CMK görevlendirme ücretleri, karşı tarafa yükletilen AAÜT vekâlet ücretinden ayrıdır. Tutarlar resmî tarife tutarlarıdır; kişisel vergi ve diğer kesintiler sonrası net ödeme değildir.</p></div></div></div></header><div class="container page"><p class="prose"><a href="/tarifeler/cmk-mudafi/">Dönem arşivi ve değişim grafiği</a> · <a href="/bolum/tarifeler/">Bütün tarifeler</a></p><section class="panel"><div class="panel__head"><h2>Yıllara göre karşılaştırma</h2></div><div class="prose"><table data-kullanim-tablo><thead><tr><th scope="col">Görev / iş</th>{tarifeler.map(t=><th scope="col">{t.yil}</th>)}</tr></thead><tbody>{adlar.map((ad,i)=><tr><th scope="row">{ad}</th>{tarifeler.map(t=><td class="num">{tl(t.tutarlar[i])}</td>)}</tr>)}</tbody></table><h3>Resmî kaynaklar</h3><ul>{tarifeler.map(t=><li><a href={t.kaynak}>{t.yil} CMK tarifesi</a> · 01/01/{t.yil} tarihinden itibaren</li>)}</ul><p>Geçmiş yıllar arşivde korunur. Yeni tarifeler yürürlük tarihi ve resmî kaynaklarıyla bu karşılaştırmaya eklenir.</p><a href="/avukatlik-asgari-ucret-tarifesi/">AAÜT ve nispi vekâlet ücretleri</a></div></section></div></Layout>
+<Layout
+  title={`CMK ücret tarifesi ve ${baslikYillari} arşivi | 657.com.tr`}
+  description={`CMK ve CMUK görevlendirme ücretleri, ${baslikYillari} dönemleri, yıl içi değişiklikler ve Resmî Gazete kaynakları.`}
+  path="/cmk-avukatlik-asgari-ucret-tarifesi/"
+  jsonLd={[dataset]}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span aria-hidden="true">/</span>
+        <a href="/araclar/?alan=yargi">Harç ve yargılama gideri</a>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>CMK ücret tarifesi</h1>
+          <p>Müdafi ve vekillere ödenecek tarife tutarları ve {baslikYillari} dönem arşivi.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container page cmk-sayfa">
+    <p class="prose cmk-gecisler">
+      <a href="#gecmis-donemler">Geçmiş dönemler</a>
+      <a href="/tarifeler/cmk-mudafi/">Yıl filtresi ve değişim grafiği</a>
+      <a href="/avukatlik-asgari-ucret-tarifesi/">Avukatlık asgari ücret tarifesi (AAÜT)</a>
+    </p>
+    <section class="panel" data-solid aria-labelledby="cmk-karsilastirma">
+      <div class="panel__head"><h2 id="cmk-karsilastirma">Son üç dönem</h2></div>
+      <div class="cmk-icerik">
+        <div class="cmk-tablo-sar" role="region" tabindex="0" aria-labelledby="cmk-karsilastirma">
+          <table class="cmk-tablo cmk-tablo--karsilastirma">
+            <thead><tr>
+              <th scope="col">Görev / iş</th>
+              {sonUc.map(d => <th scope="col"><a href={`#donem-${d.baslangic}`}>{d.baslangic.slice(0, 4)}</a></th>)}
+            </tr></thead>
+            <tbody>
+              {cmkKalemAdlari.map(ad => <tr>
+                <th scope="row">{ad}</th>
+                {sonUc.map(d => {
+                  const tutar = d.kalemler.find(k => k.ad === ad)?.tutar;
+                  return <td class="num">{tutar == null ? '—' : tl(tutar)}</td>;
+                })}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>Tablodaki tutarlar görevlendirme tarifesinde yayımlanan bedellerdir. Vergi ve kesintiler, dönemin kurallarına göre ayrıca değerlendirilir.</p>
+      </div>
+    </section>
+    <section class="panel" data-solid aria-labelledby="gecmis-donemler">
+      <div class="panel__head"><h2 id="gecmis-donemler">Geçmiş dönemler ve resmî kaynaklar</h2></div>
+      <div class="cmk-icerik">
+        <p>İncelediğiniz tarihin denk geldiği dönemi açarak tutarları ve dayanak belgeyi görebilirsiniz. Baro grubu uygulanan dönemlerde iki grubun ücretleri ayrı gösterilir. Eski Türk lirası (eski TL) ve Yeni Türk lirası (YTL) tutarları kendi birimleriyle yer alır.</p>
+        <nav class="cmk-gecisler" aria-label="On yıllara göre tarife dönemleri">
+          {onyillar.map(yil => <a href={`#cmk-${yil}`}>{yil}’ler</a>)}
+        </nav>
+        {onyillar.map(yil => (
+          <section class="cmk-onyil" aria-labelledby={`cmk-${yil}`}>
+            <h3 id={`cmk-${yil}`}>{yil}’ler</h3>
+            {donemler.filter(d => d.baslangic.startsWith(yil.slice(0, 3))).map(d => (
+              <details class="cmk-donem" id={`donem-${d.baslangic}`} open={sonUc.some(s => s.baslangic === d.baslangic)}>
+                <summary><strong>{d.ad}</strong><span class="num">{donemAraligi(d)}</span></summary>
+                <div class="cmk-donem-icerik">
+                  <p><a href={d.kaynak}>Tarife belgesi</a> · Resmî Gazete <time datetime={d.yayim}>{gun(d.yayim)}</time>, sayı {d.sayi}
+                    {d.ekKaynak && <> · <a href={d.ekKaynak.url}>{d.ekKaynak.ad}</a></>}
+                  </p>
+                  {d.notu && <p>{d.notu}</p>}
+                  <table class="cmk-tablo" aria-label={d.ad}>
+                    <thead><tr><th scope="col">Görev / iş</th><th scope="col">Tarife tutarı</th></tr></thead>
+                    <tbody>{d.kalemler.map(k => <tr><th scope="row">{k.ad}</th><td class="num">{tutarMetni(k.tutar, k.birim)}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              </details>
+            ))}
+          </section>
+        ))}
+        <p><a href="https://www.barobirlik.org.tr/Haberler/cmk-ucret-tarifeleri-11400">Türkiye Barolar Birliğinin CMK tarife arşivi</a></p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .cmk-sayfa { display: grid; gap: var(--space-lg); grid-template-columns: minmax(0, 1fr); }
+  .cmk-gecisler { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; }
+  .cmk-icerik { padding: var(--space-md); min-inline-size: 0; }
+  .cmk-icerik p { margin-block: var(--space-sm); }
+  .cmk-tablo-sar { max-inline-size: 100%; overflow: auto; }
+  .cmk-tablo { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); }
+  .cmk-tablo :is(th, td) { padding: var(--space-xs); border-block-end: 1px solid var(--color-rule); text-align: start; }
+  .cmk-tablo thead th { background: var(--color-paper-3); color: var(--color-ink); }
+  .cmk-tablo tbody th { font-weight: 500; }
+  .cmk-tablo td { text-align: end; white-space: nowrap; }
+  .cmk-tablo--karsilastirma tbody th {
+    position: sticky; inset-inline-start: 0; min-inline-size: 8rem; background: var(--color-paper-2);
+  }
+  .cmk-tablo--karsilastirma thead th:not(:first-child) { text-align: end; }
+  .cmk-onyil { margin-block: var(--space-lg); }
+  .cmk-onyil h3, .cmk-donem { scroll-margin-block-start: var(--space-3xl); }
+  .cmk-onyil h3 { margin-block: 0 var(--space-xs); }
+  .cmk-donem { border-block-start: 1px solid var(--color-rule); }
+  .cmk-donem:last-child { border-block-end: 1px solid var(--color-rule); }
+  .cmk-donem summary { cursor: pointer; padding-block: var(--space-xs); }
+  .cmk-donem summary span { display: inline-block; margin-inline-start: var(--space-xs); color: var(--color-ink-2); }
+  .cmk-donem-icerik { padding: 0 var(--space-xs) var(--space-md); }
+  @media (max-width: 600px) {
+    .cmk-tablo--karsilastirma th { max-inline-size: 9rem; }
+    .cmk-donem summary span { display: block; margin-inline-start: 0; font-size: var(--text-sm); }
+  }
+</style>

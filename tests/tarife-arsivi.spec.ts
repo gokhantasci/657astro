@@ -14,6 +14,20 @@ test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılı
  const iflas=tarifeler.find(t=>t.slug==='iflas-idaresi')!;expect(yilinKayitlari(iflas,2025)[0].baslangic).toBe('2024-01-01');
  expect(kontrolListesi(2027,1).filter(k=>k.id.startsWith('maas-')).every(k=>!k.girildi)).toBe(true);
 });
+test('CMK arşivi geçiş tarihlerini, baro gruplarını ve kesintisiz kapsamı korur',()=>{
+ const cmk=tarifeler.find(t=>t.slug==='cmk-mudafi')!;
+ expect(cmk.kayitlar[0].baslangic).toBe('1993-03-31');
+ for(const [i,kayit] of cmk.kayitlar.slice(1).entries()){
+  expect(Date.parse(kayit.baslangic)-Date.parse(cmk.kayitlar[i].bitis!)).toBe(86_400_000);
+ }
+ expect(yilinKayitlari(cmk,2006).map(k=>k.baslangic)).toEqual(['2005-12-04','2006-01-24','2006-11-28','2006-12-19']);
+ const artis=cmk.kayitlar.find(k=>k.baslangic==='1998-03-31')!;
+ expect(artis.kalemler.find(k=>k.ad==='Ağır ceza mahkemesi · 2. grup')).toMatchObject({tutar:13_500_000,birim:'eski TL'});
+ expect(yilinKayitlari(cmk,2007)[0].kalemler.find(k=>k.ad==='Soruşturma evresi')).toMatchObject({tutar:130,birim:'YTL'});
+ expect(yilinKayitlari(cmk,2019)[0].kalemler.some(k=>k.ad==='Seri muhakeme')).toBe(false);
+ expect(yilinKayitlari(cmk,2020)[0].kalemler.find(k=>k.ad==='Seri muhakeme')?.tutar).toBe(298);
+});
+
 test('harita adli teşkilatın faal kayıtları ve HSK düzeltmeleriyle aynıdır',()=>{
  const d=yargiHaritasiVerisi();expect(Object.keys(d.iller)).toHaveLength(81);
  expect(d.iller['44'].bam).toBe('Malatya BAM');
