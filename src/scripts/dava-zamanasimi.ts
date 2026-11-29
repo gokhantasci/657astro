@@ -152,7 +152,7 @@ if (root) {
     kesmeSatiriEkle({ tur: 'sorgu', tarih: '2017-01-26', aciklama: 'Sanığın mahkeme huzurunda sorgusu' });
     kesmeSatiriEkle({ tur: 'mahkumiyet', tarih: '2025-04-21', aciklama: 'Hükmün açıklanması / mahkûmiyet' });
     durmaSatiriEkle({ tur: 'hagb', baslangic: '2017-02-15', bitis: '2018-08-28', aciklama: 'HAGB kesinleşme → denetimde yeni kasıtlı suç' });
-    etkisizSatiriEkle({ tur: 'seri-muhakeme', tarih: '2025-07-11', bitis: '2025-11-17', aciklama: 'Seri muhakeme durma süreci (mahsup edilmez)' });
+    etkisizSatiriEkle({ tur: 'seri-muhakeme', tarih: '2025-07-11', bitis: '2025-11-17', aciklama: 'Örnekte bilgi amaçlı girilen seri muhakeme süreci' });
     guncelle();
   }
 
@@ -222,7 +222,7 @@ if (root) {
       <div class="dz-kart">
         <span>Toplam Geçerli Durma</span>
         <strong class="num">${s.toplamDurmaGun.toLocaleString('tr-TR')} gün</strong>
-        <small>${esc(ymdMetni(s.toplamDurmaYmd))}${s.seriMuhakemeGun > 0 ? ` · Seri muhakeme: ${s.seriMuhakemeGun} gün (0 gün mahsup)` : ''}</small>
+        <small>${esc(ymdMetni(s.toplamDurmaYmd))}${s.seriMuhakemeGun > 0 ? ` · Seri muhakeme: ${s.seriMuhakemeGun} gün (bilgi satırı)` : ''}</small>
       </div>
     `;
 

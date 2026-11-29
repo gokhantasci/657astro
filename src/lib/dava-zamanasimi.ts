@@ -123,7 +123,7 @@ export const DURMA_ETIKETLERI: Record<DurmaTuru, { ad: string; dayanak: string }
 };
 
 export const ETKISIZ_ETIKETLERI: Record<EtkisizTuru, { ad: string; dayanak: string }> = {
-  'seri-muhakeme': { ad: 'Seri muhakeme durma süreci (mahsup edilmez)', dayanak: 'Yargıtay 12. CD · 0 gün' },
+  'seri-muhakeme': { ad: 'Seri muhakeme süreci (bilgi satırı)', dayanak: 'Hesaba etkisi: 0 gün' },
   'kolluk-ifade': { ad: 'Kollukta ifade alınması (kesmez)', dayanak: 'TCK m. 67/2-a (hariç)' },
   yakalama: { ad: 'Yakalama emri (durdurmaz / kesmez)', dayanak: 'TCK m. 67/1 (hariç)' },
   'yeni-esas': { ad: 'İhbar / yeni esasa kayıt (kesmez)', dayanak: 'Bilgi amaçlı' },
@@ -385,7 +385,7 @@ function hesaplaMod(
     mod,
     baslik:
       mod === 'ihtiyatli'
-        ? 'İhtiyatlı Hesaplama (Sanık Lehine / Mahkûmiyet Hariç)'
+        ? 'İhtiyatlı Hesaplama (Mahkûmiyet Hariç)'
         : 'Standart Hesaplama (Tüm Geçerli Kesilmeler Dahil)',
     esasBaslangic: activeStart,
     esasBaslangicEtiket: activeLabel,
