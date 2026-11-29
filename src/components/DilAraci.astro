@@ -1,0 +1,88 @@
+---
+import { dilKarakterGruplari } from '../lib/dil-araclari';
+import { gunlukAraclar, gunlukAracYolu } from '../lib/gunluk-araclar';
+interface Props { id: 'kelime-sayaci' | 'kus-dili' | 'osmanlica' }
+const {id} = Astro.props;
+const sayac = id === 'kelime-sayaci';
+const osmanlica = id === 'osmanlica';
+const ornek = sayac ? 'İstanbul 2026: Kitap, kalem ve defter.' : osmanlica ? 'Kitap ve mektup.' : 'Merhaba, bugün nasılsın?';
+const metrikler = ['Kelime', 'Karakter (boşluk dâhil)', 'Karakter (boşluk hariç)', '5 vuruşluk kelime eşdeğeri', 'Cümle', 'Tahmini okuma (sn)'];
+const ilgili = gunlukAraclar.filter(a => a.id !== id && ['kelime-sayaci','kus-dili','osmanlica'].includes(a.id));
+---
+<div class="container page dil-sayfa">
+  <form method="post" aria-labelledby="dil-baslik" data-dil-araci={id}>
+    <fieldset disabled>
+      <legend id="dil-baslik" class="visually-hidden">Metin ve sonuç</legend>
+      <div class:list={['dil-calisma', {'dil-calisma--ceviri': !sayac}]}>
+        <section class="panel dil-levha" data-solid aria-labelledby="dil-giris-etiket">
+          <h2 id="dil-giris-etiket"><label for="dil-girdi">Metniniz</label></h2>
+          <textarea id="dil-girdi" name="metin" rows="8" maxlength="20000" aria-describedby="dil-ipucu" dir="auto" data-dil-girdi></textarea>
+          <div class="dil-eylemler">
+            {!sayac && <button type="submit" class="btn">Dönüştür</button>}
+            <button type="button" class="btn btn--quiet" data-dil-ornek={ornek}>Örneği dene</button>
+            <button type="button" class="btn btn--quiet" data-dil-temizle>Temizle</button>
+          </div>
+          <p id="dil-ipucu" class="dil-ipucu">Metin tarayıcınızda işlenir. En fazla 20.000 karakter girebilirsiniz.</p>
+        </section>
+        {sayac ? (
+          <section class="panel dil-levha" data-solid aria-labelledby="dil-sonuc">
+            <h2 id="dil-sonuc">Metin özeti</h2>
+            <dl class="dil-ozet" aria-live="polite">{metrikler.map(label => <div><dt>{label}</dt><dd class="num" data-dil-metrik>0</dd></div>)}</dl>
+          </section>
+        ) : (
+          <section class="panel dil-levha" data-solid aria-labelledby="dil-sonuc">
+            <h2 id="dil-sonuc"><label for="dil-cikti">{osmanlica ? 'Osmanlı harfleriyle metin' : 'Kuş dilinde metin'}</label></h2>
+            <textarea id="dil-cikti" rows="8" readonly dir={osmanlica ? 'rtl' : 'auto'} lang={osmanlica ? 'ota' : 'tr'} data-dil-cikti></textarea>
+            <div class="dil-eylemler"><button type="button" class="btn btn--quiet" disabled data-dil-kopyala>Sonucu kopyala</button></div>
+          </section>
+        )}
+      </div>
+      <p class="dil-durum" role="status" data-dil-durum></p>
+      {sayac && <section class="panel dil-levha" data-solid aria-labelledby="dil-karakter">
+        <h2 id="dil-karakter">Karakter dökümü</h2>
+        <div class="dil-dokum">{dilKarakterGruplari.map(ad => <div><h3>{ad} <span class="num" data-dil-toplam>0</span></h3><dl data-dil-dagilim></dl></div>)}</div>
+      </section>}
+    </fieldset>
+    <noscript>Metni tarayıcıda işlemek için JavaScript’i etkinleştirin.</noscript>
+  </form>
+  <section class="panel dil-levha prose" data-solid aria-labelledby="dil-yontem">
+    <h2 id="dil-yontem">Nasıl çalışır?</h2>
+    {sayac ? (
+      <p>Kelime ve cümle sınırları Türkçe için Unicode metin bölümleme kurallarına göre bulunur. Birleşik emoji tek karakter sayılır. Boşluksuz hesapta boşluk, sekme ve satır sonu çıkarılır. Beş vuruşluk eşdeğer, boşluk dâhil karakter sayısının 5’e bölünmesidir. Okuma tahmini dakikada 200 kelimeye dayanır. Harf dökümünde Türkçe büyük ve küçük harfler birlikte sayılır. <a href="https://unicode.org/reports/tr29/">Unicode metin bölümleme standardı</a></p>
+    ) : osmanlica ? (
+      <p>Araç Latin harfli Türkçe metni sağdan sola okunan Osmanlı harflerine aktarır. Kitap ve mektup gibi örneklerde yerleşik yazımlar kullanılır. Diğer kelimeler ses değerlerine göre yaklaşık aktarılır. Tarihî metinlerde ünlüler ve alıntı kelimeler bağlama göre farklı yazılabilir. <a href="https://avys.omu.edu.tr/storage/app/public/semih.yesilbag/63425/osmanli_turkcesi_I.pdf">Osmanlı Türkçesine Giriş I · ünlüler ve yazım örnekleri</a></p>
+    ) : (
+      <p>Bu dil oyununda her ünlünün ardından <strong>g</strong> ve aynı ünlü gelir. Örneğin <strong>kuş</strong> kelimesi <strong>kuguş</strong> olur. Boşluklar, rakamlar ve noktalama işaretleri korunur.</p>
+    )}
+    <p class="dil-eylemler">{ilgili.map(a => <a href={gunlukAracYolu(a.id)}>{a.baslik}</a>)}</p>
+  </section>
+</div>
+<script>import '../scripts/dil-araclari';</script>
+<style>
+  /* Hallmark · mevcut 657 portal düzeni · metin çalışma alanı ve sonuç */
+  .dil-sayfa, fieldset { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+  fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .dil-calisma { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .dil-calisma--ceviri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dil-levha { padding: var(--space-md); min-inline-size: 0; }
+  .dil-levha h2 { margin-block-end: var(--space-sm); font-size: var(--text-lead); }
+  textarea {
+    display: block; inline-size: 100%; padding: var(--space-sm); resize: vertical;
+    color: var(--color-ink); background: var(--color-paper-2); border: 1px solid var(--color-muted);
+    border-radius: var(--radius-sm); font: inherit; font-size: max(1rem, 1em); line-height: 1.5;
+  }
+  textarea[readonly] { background: var(--color-paper-3); }
+  textarea[dir="rtl"] { font-size: max(1.3rem, 1em); }
+  .dil-eylemler { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: center; margin-block-start: var(--space-sm); }
+  .dil-eylemler button { min-block-size: 48px; }
+  .dil-ipucu, .dil-durum { color: var(--color-ink-2); font-size: var(--text-sm); margin: var(--space-xs) 0 0; }
+  .dil-durum:empty { margin: 0; }
+  .dil-ozet { margin: 0; }
+  .dil-ozet div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-xs); border-block-end: 1px solid var(--color-rule); }
+  .dil-ozet dd, .dil-dokum :global(dd) { margin: 0; font-weight: 700; }
+  .dil-dokum { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+  .dil-dokum h3 { font-size: var(--text-sm); display: flex; justify-content: space-between; gap: var(--space-xs); }
+  .dil-dokum dl { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: var(--space-xs) 0 0; }
+  .dil-dokum :global(dl > div) { display: flex; gap: var(--space-2xs); padding: 0 var(--space-2xs); border: 1px solid var(--color-rule); }
+  @media (max-width: 720px) { .dil-calisma { grid-template-columns: minmax(0, 1fr); } }
+</style>

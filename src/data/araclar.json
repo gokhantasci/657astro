@@ -1027,6 +1027,33 @@
       "keywords": "hesaplamalar yüzde kdv tarih farkı vki boy kilo kelime karakter sayacı"
     },
     {
+      "id": "kelime-sayaci",
+      "title": "Kelime ve karakter sayacı",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kelime-sayaci/",
+      "tasindi": true,
+      "description": "Kelime, karakter ve vuruş sayısını bulun. Harf, rakam, noktalama ve simge sıklığını görün.",
+      "keywords": "kelime sayacı karakter harf vuruş noktalama analiz"
+    },
+    {
+      "id": "kus-dili",
+      "title": "Kuş dili dönüştürücü",
+      "category": "kaynak",
+      "path": "/hesaplamalar/kus-dili/",
+      "tasindi": true,
+      "description": "Türkçe metni kuş dili oyununa dönüştürün.",
+      "keywords": "kuş dili kuşdili dil oyunu"
+    },
+    {
+      "id": "osmanlica",
+      "title": "Osmanlı harflerine aktarma",
+      "category": "kaynak",
+      "path": "/hesaplamalar/osmanlica/",
+      "tasindi": true,
+      "description": "Türkçe metni Osmanlı harflerine yaklaşık olarak aktarın.",
+      "keywords": "osmanlıca osmanlı türkçesi alfabe harf çevirici"
+    },
+    {
       "id": "qr-kod-olusturma",
       "title": "QR Kod Oluşturucu",
       "category": "kaynak",

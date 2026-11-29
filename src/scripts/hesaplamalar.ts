@@ -55,12 +55,6 @@ if (root) {
       const sinif = vki < 18.5 ? 'Düşük ağırlık' : vki < 25 ? 'Normal aralık' : vki < 30 ? 'Fazla kilolu' : 'Obezite aralığı';
       show(`${vki.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg/m²`, [['DSÖ yetişkin sınıflaması', sinif]]);
     },
-    'kelime-sayaci'() {
-      const txt = val('metin');
-      const kelime = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-      if (kelime) aracSonucu(root!, txt);
-      show(`${fmt(kelime)} kelime`, [['Karakter', fmt([...txt].length)], ['Boşluksuz karakter', fmt([...txt.replace(/\s/g, '')].length)], ['Cümle', fmt(txt.split(/[.!?]+/).filter(x => x.trim()).length)], ['Tahmini okuma süresi', `${Math.ceil(kelime * 60 / 200)} sn`]]);
-    },
   };
 
   const calculate = calculations[root.dataset.gunluk as keyof typeof calculations];
