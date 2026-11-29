@@ -33,7 +33,7 @@ test('adliye sayfası ilin idare mahkemesini ve bölge idare mahkemesini göster
  await expect(agri).toContainText('Erzurum Bölge İdare Mahkemesi');
  await page.goto('/adlicevre/artvin-adliyesi-yargi-cevresi/');
  const artvin=page.locator('.adli-olgular');
- await expect(artvin.locator('div',{hasText:'İldeki idare mahkemesinin durumu'}).first()).toContainText('Yok');
+ await expect(artvin.locator('div',{hasText:'İldeki idare mahkemesinin durumu'}).first()).toContainText('İlde kurulu idare mahkemesi rehberde yer almıyor');
  await expect(artvin).toContainText('Rize İdare Mahkemesi yargı çevresinde');
  await expect(artvin).toContainText('Samsun Bölge İdare Mahkemesi');
  const ld=await page.locator('script[type="application/ld+json"]').allTextContents();
