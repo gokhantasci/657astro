@@ -6,6 +6,9 @@ export const gunlukAraclar = [
   { id: 'kelime-sayaci', baslik: 'Kelime ve karakter sayacı', aciklama: 'Kelime, karakter, vuruş ve okuma süresini hesaplayın. Harf, rakam ve noktalama dökümünü inceleyin.' },
   { id: 'kus-dili', baslik: 'Kuş dili dönüştürücü', aciklama: 'Türkçe metni ünlülerin tekrarlanmasına dayanan kuş dili oyununa dönüştürün.' },
   { id: 'osmanlica', baslik: 'Osmanlı harflerine aktarma', aciklama: 'Latin harfli Türkçe metni Osmanlı alfabesiyle yazılmış yaklaşık bir metne dönüştürün.' },
+  { id: 'ip-adresim', baslik: 'IP adresim nedir?', aciklama: '657.com.tr’ye görünen genel IPv4 veya IPv6 adresinizi öğrenin.' },
+  { id: 'md5-sha1', baslik: 'MD5, SHA-1 ve SHA-2 özet hesaplama', aciklama: 'UTF-8 metnin MD5, SHA-1, SHA-256 ve SHA-512 özetini tarayıcıda hesaplayın.' },
+  { id: 'rastgele-sayi', baslik: 'Rastgele sayı üretici', aciklama: 'Seçtiğiniz aralıktan tekrarlı veya tekrarsız tam sayılar üretin.' },
 ] as const;
 
 export const gunlukAracYolu = (id: string) => `/hesaplamalar/${id}/`;

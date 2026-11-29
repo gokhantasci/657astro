@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { gunlukAraclar, gunlukAracYolu } from '../../lib/gunluk-araclar';
 const title = 'Günlük Hesaplamalar';
-const description = 'Yüzde, KDV, tarih farkı, vücut kitle indeksi, metin sayacı, kuş dili ve Osmanlı harfleri araçları.';
+const description = 'Yüzde, KDV, tarih farkı, vücut kitle indeksi, dil ve bilgisayar araçları.';
 const araclar = [...gunlukAraclar.map(a => ({ ...a, yol: gunlukAracYolu(a.id) })), { baslik: 'İKM boy-kilo uygunluğu', aciklama: 'İnfaz ve koruma memuru alımlarındaki boy ve kilo koşullarını kontrol edin.', yol: '/infaz-ve-koruma-memuru-boy-kilo-hesaplama/' }];
 ---
 <Layout title={title} description={description} path="/hesaplamalar/">

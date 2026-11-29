@@ -1,0 +1,86 @@
+---
+import { gunlukAraclar, gunlukAracYolu } from '../lib/gunluk-araclar';
+
+interface Props { id: 'ip-adresim' | 'md5-sha1' | 'rastgele-sayi' }
+const {id} = Astro.props;
+const ip = id === 'ip-adresim';
+const ozet = id === 'md5-sha1';
+const ilgili = gunlukAraclar.filter(a => a.id !== id && ['ip-adresim', 'md5-sha1', 'rastgele-sayi'].includes(a.id));
+---
+<div class="container page bilg-sayfa" data-bilgisayar={id}>
+  <div class="bilg-duzen">
+    <section class="panel bilg-panel" data-solid aria-labelledby="bilg-girdi">
+      <h2 id="bilg-girdi">{ip ? 'Bağlantınızı kontrol edin' : ozet ? 'Özetlenecek metin' : 'Sayı aralığı'}</h2>
+      {ip ? (
+        <><p>Bu araç 657.com.tr’ye ulaşan bağlantının genel IP adresini gösterir.</p>
+        <button type="button" class="btn" data-ip-goster disabled>IP adresimi göster</button></>
+      ) : (
+        <form method="post" aria-labelledby="bilg-girdi" data-bilg-form>
+          <fieldset disabled>
+            <legend class="visually-hidden">{ozet ? 'Metin' : 'Sayı üretme seçenekleri'}</legend>
+            {ozet ? (
+              <><label for="bilg-metin">Metin</label><textarea id="bilg-metin" name="metin" rows="7" maxlength="100000" dir="auto"></textarea>
+              <p>Boşluklar ve satır sonları özeti etkiler. Metin tarayıcıda işlenir.</p></>
+            ) : (
+              <>
+                <div class="bilg-alanlar">
+                  <label for="bilg-alt">En küçük sayı<input id="bilg-alt" name="alt" type="number" step="1" value="1" required /></label>
+                  <label for="bilg-ust">En büyük sayı<input id="bilg-ust" name="ust" type="number" step="1" value="49" required /></label>
+                  <label for="bilg-adet">Üretilecek sayı adedi<input id="bilg-adet" name="adet" type="number" min="1" max="1000" step="1" value="6" required /></label>
+                </div>
+                <div class="bilg-onay"><input id="bilg-tekil" name="tekil" type="checkbox" checked /><label for="bilg-tekil">Sayılar tekrar etmesin</label></div>
+              </>
+            )}
+            <div class="bilg-eylem">
+              <button type="submit" class="btn">{ozet ? 'Özetleri hesapla' : 'Sayı üret'}</button>
+              <button type="reset" class="btn btn--quiet">Sıfırla</button>
+            </div>
+          </fieldset>
+        </form>
+      )}
+      <noscript>Aracı kullanmak için JavaScript’i etkinleştirin.</noscript>
+    </section>
+    <section class="panel bilg-panel" data-solid aria-labelledby="bilg-sonuc-baslik">
+      <h2 id="bilg-sonuc-baslik">Sonuç</h2>
+      <div data-bilg-sonuc></div>
+      <p class="bilg-durum" role="status" data-bilg-durum></p>
+      <button type="button" class="btn btn--quiet" data-bilg-kopyala disabled>Sonucu kopyala</button>
+    </section>
+  </div>
+  <section class="panel bilg-panel prose" data-solid aria-labelledby="bilg-yontem">
+    <h2 id="bilg-yontem">Nasıl çalışır?</h2>
+    {ip ? <p>657.com.tr’nin bağlantı tanı uç noktası isteğin kaynak adresini IPv4 veya IPv6 olarak bildirir. VPN, vekil sunucu veya ortak ağ kullandığınızda o ağın dışarıya görünen adresi görüntülenir.</p>
+      : ozet ? <p>Metin UTF-8 baytlarına dönüştürülür. Her algoritma bu baytlardan sabit uzunlukta onaltılık bir özet üretir. MD5 ve SHA-1 eski sistemlerle karşılaştırma içindir. Yeni bütünlük kontrollerinde SHA-256 veya SHA-512 kullanın. <a href="https://datatracker.ietf.org/doc/html/rfc9155">IETF · MD5 ve SHA-1 güvenlik açıklaması</a></p>
+      : <p>Alt ve üst sınır seçime dâhildir. Tarayıcının rastgele sayı üretecinden alınan değerler aralığa eşit olasılıkla dağıtılır. Tekrarsız seçim işaretliyse bir sayı sonuçta yalnız bir kez görünür. Örneğin 1 ile 49 arasından 6 farklı sayı üretebilirsiniz.</p>}
+    <p class="bilg-eylem">{ilgili.map(a => <a href={gunlukAracYolu(a.id)}>{a.baslik}</a>)}</p>
+  </section>
+</div>
+<script>import '../scripts/bilgisayar-araclari';</script>
+<style>
+  /* Hallmark · mevcut 657 portalı · giriş, karşısında sonuç */
+  .bilg-sayfa { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+  .bilg-duzen { display: grid; gap: var(--space-md); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bilg-panel { padding: var(--space-md); min-inline-size: 0; }
+  .bilg-panel h2 { font-size: var(--text-lead); margin-block-end: var(--space-sm); }
+  .bilg-panel p { margin-block: var(--space-xs) var(--space-sm); }
+  fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  label { display: block; font-weight: 600; }
+  .bilg-alanlar { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+  textarea, input[type="number"] {
+    display: block; inline-size: 100%; min-block-size: 48px; margin-block-start: var(--space-2xs);
+    padding: var(--space-xs); border: 1px solid var(--color-muted); border-radius: var(--radius-sm);
+    color: var(--color-ink); background: var(--color-paper-2); font: inherit; font-size: max(1rem, 1em);
+  }
+  textarea { resize: vertical; }
+  .bilg-onay, .bilg-eylem { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: center; margin-block-start: var(--space-sm); }
+  .bilg-onay { gap: var(--space-xs); }
+  .bilg-onay label { display: flex; align-items: center; min-block-size: 48px; }
+  .bilg-eylem .btn, .bilg-panel > .btn { min-block-size: 48px; }
+  .bilg-durum { color: var(--color-ink-2); }
+  .bilg-panel .bilg-durum:empty { margin: 0; }
+  [data-bilg-sonuc] :global(code), [data-bilg-sonuc] :global(p) { overflow-wrap: anywhere; }
+  [data-bilg-sonuc] :global(dl) { margin: 0; }
+  [data-bilg-sonuc] :global(dl > div) { border-block-end: 1px solid var(--color-rule); padding-block: var(--space-xs); }
+  [data-bilg-sonuc] :global(dd) { margin: 0; }
+  @media (max-width: 720px) { .bilg-duzen { grid-template-columns: minmax(0, 1fr); } }
+</style>
