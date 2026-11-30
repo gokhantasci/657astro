@@ -69,3 +69,30 @@ test('tebliğ tarihi tarayıcı dilinden bağımsız gg.aa.yyyy görünür ve ya
   await expect(gun).toHaveValue('02.09.2026');
   await context.close();
 });
+
+test('son 5 sorgulama tarihi panel__head altında chip olarak gösterilir, tarayıcıda saklanır ve tıklanınca geri yüklenir', async ({ page }) => {
+  await page.goto('/kesinlesme/');
+  const gecmis = page.locator('[data-k-gecmis]');
+  await expect(gecmis).toBeHidden();
+
+  const giris = page.locator('#teblig-gun');
+  const tarihler = ['01052026', '05052026', '10052026', '15052026', '20052026', '25052026'];
+  for (const t of tarihler) {
+    await giris.fill('');
+    await giris.pressSequentially(t);
+  }
+
+  const chipler = page.locator('[data-k-gecmis-liste] .kesin-chip');
+  await expect(gecmis).toBeVisible();
+  await expect(chipler).toHaveText(['25.05.2026', '20.05.2026', '15.05.2026', '10.05.2026', '05.05.2026']);
+  await expect(chipler.first()).toHaveClass(/kesin-chip--aktif/);
+
+  await page.reload();
+  await expect(gecmis).toBeVisible();
+  await expect(chipler).toHaveText(['25.05.2026', '20.05.2026', '15.05.2026', '10.05.2026', '05.05.2026']);
+
+  await chipler.nth(2).click();
+  await expect(page.locator('#teblig')).toHaveValue('2026-05-15');
+  await expect(giris).toHaveValue('15.05.2026');
+  await expect(chipler.first()).toHaveText('15.05.2026');
+});

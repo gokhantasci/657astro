@@ -524,6 +524,14 @@ html:not(.js) .kartlar { display: none; }
 .hukum__giris { padding: var(--space-md) var(--space-lg) 0; font-weight: 500; }
 
 /* Kesinleşme */
+.kesin-gecmis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-lg); border-bottom: 1px solid var(--color-grid); background: color-mix(in oklab, var(--color-paper) 65%, var(--color-paper-2)); }
+.kesin-gecmis[hidden] { display: none; }
+.kesin-gecmis__etiket { font-size: var(--text-xs); font-weight: 600; color: var(--color-muted); white-space: nowrap; }
+.kesin-gecmis__chipler { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+button.kesin-chip { min-height: 30px; padding: 0 var(--space-sm); cursor: pointer; font-family: inherit; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+button.kesin-chip:hover { border-color: var(--color-accent); color: var(--color-ink); }
+button.kesin-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+button.kesin-chip.kesin-chip--aktif { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: 600; }
 .kesin-form { display: grid; gap: var(--space-lg); padding: var(--space-lg); }
 .kesin-form label { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; }
 .kesin-form input, .kesin-form select { width: 100%; min-height: 48px; padding: 0 var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font: 500 var(--text-lg) / 1 var(--font-body); font-variant-numeric: tabular-nums; outline: 2px solid transparent; outline-offset: -1px; }
@@ -632,6 +640,7 @@ html:not(.js) .kartlar { display: none; }
   .tatiller__yil ul { grid-template-columns: minmax(0, 1fr); padding-inline: var(--space-md); }
   .tatiller__yil li { grid-template-columns: 10ch minmax(0, 1fr); }
   .tatiller__yil li span:nth-child(2) { display: none; }
+  .kesin-gecmis { padding-inline: var(--space-md); }
   .kesin-form { padding: var(--space-md); }
   .grid--sayi { table-layout: auto; }
   .grid--sayi th, .grid--sayi td { padding-inline: var(--space-xs); font-size: var(--text-sm); }
