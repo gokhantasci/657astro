@@ -242,4 +242,92 @@ const cmkList = await okuJson('src/data/cmk-tarifeleri.json');
   );
 }
 
-console.log(`${yazilan} yıllık otomatik tarife/vergi/yolluk haberi hazır.`);
+// 5. Avukatlık Asgari Ücret Tarifesi — AAÜT (hukuk-tarifeleri.json -> vekalet)
+{
+  const sirali = [...hukukTarifeleri.vekalet].sort((a, b) => b.baslangic.localeCompare(a.baslangic));
+  const guncel = sirali[0];
+  const onceki = sirali[1];
+  const yil = Number(guncel.baslangic.slice(0, 4));
+  const oncekiMap = new Map((onceki?.mahkemeler ?? []).map((m) => [m.id, m.maktu]));
+
+  const body = [
+    `Türkiye Barolar Birliği tarafından yayımlanan **${yil} Avukatlık Asgari Ücret Tarifesi (AAÜT)** (${guncel.baslangic} yürürlük tarihli) ile mahkemelere göre maktu vekâlet ücretleri ve nispi ücret dilimleri güncellendi.`,
+    '',
+    `## ${yil} AAÜT Maktu Vekâlet Ücretleri Karşılaştırması`,
+    '',
+    `| Mahkeme / İşlem | ${onceki ? onceki.baslangic.slice(0, 4) : 'Önceki Dönem'} | ${yil} Güncel |`,
+    '|---|---:|---:|',
+    ...guncel.mahkemeler.map((m) => {
+      const eskiTutar = oncekiMap.get(m.id);
+      return `| ${m.ad} | ${eskiTutar != null ? tl(eskiTutar) : '—'} | **${tl(m.maktu)}** |`;
+    }),
+    '',
+    `## ${yil} AAÜT Nispi Vekâlet Ücreti Dilimleri`,
+    '',
+    '| Dilim Tutarı | Oran |',
+    '|---|---:|',
+    ...guncel.basamaklar.map((b, i) =>
+      `| ${b.miktar === null ? 'Kalan kısım için' : i === 0 ? `İlk ${sayi(b.miktar)} TL için` : `Sonra gelen ${sayi(b.miktar)} TL için`} | **%${b.oran}** |`
+    ),
+    '',
+    '## İlgili 657.com.tr Hesaplama Araçları',
+    '',
+    '- [Nispi Vekâlet Ücreti Hesaplama](/nispi-vekalet-ucreti-hesaplama/)',
+    '- [Avukatlık Asgari Ücret Tarifesi (Tüm Dönemler)](/avukatlik-asgari-ucret-tarifesi/)',
+    '- [Serbest Meslek Makbuzu Hesaplama](/serbest-meslek-makbuzu-hesaplama/)',
+    '- [CMK Müdafi ve Vekil Ücret Tarifesi](/cmk-avukatlik-asgari-ucret-tarifesi/)',
+  ].join('\n');
+
+  await yaz(
+    `${yil}-avukatlik-asgari-ucret-tarifesi-aaut`,
+    {
+      title: `${yil} Avukatlık Asgari Ücret Tarifesi (AAÜT): Maktu Ücretler ve Nispi Dilimler`,
+      description: `${yil} yılı AAÜT maktu vekâlet ücretleri, nispi dilim oranları ve önceki dönem karşılaştırma tablosu.`,
+      date: guncel.baslangic,
+      kategori: ['Tarifeler', 'Hukuk', 'Haberler'],
+      kaynak: guncel.kaynak,
+      gorsel: './gorseller/kapak-adalet-mevzuat.jpg',
+      gorselAlt: `${yil} yılı Avukatlık Asgari Ücret Tarifesi AAÜT kapak görseli`,
+    },
+    body
+  );
+}
+
+// 6. Tapu Harcı ve TKGM Döner Sermaye Ücreti (tapu-tarifesi.json)
+const tapu = await okuJson('src/data/tapu-tarifesi.json');
+{
+  const sirali = [...tapu.donemler].sort((a, b) => b.yil - a.yil);
+  const guncel = sirali[0];
+  const body = [
+    `Tapu ve Kadastro Genel Müdürlüğü (TKGM) **${guncel.yil} yılı** tarifesi uyarınca gayrimenkul alım-satım işlemlerinde uygulanacak tapu harcı oranı, en az harç tutarı ve döner sermaye gösterge bedelleri yürürlüğe girdi.`,
+    '',
+    `## ${guncel.yil} Yılı Tapu Harcı ve Döner Sermaye Göstergeleri`,
+    '',
+    '| Kalem | Değer |',
+    '|---|---:|',
+    `| Alıcı ve Satıcı Tapu Harcı Oranı (Ayrı Ayrı) | **Binde ${guncel.harc_binde}** (%${(guncel.harc_binde / 10).toLocaleString('tr-TR')}) |`,
+    `| Toplam Tapu Harcı Oranı (Alıcı + Satıcı) | **Binde ${guncel.harc_binde * 2}** (%${((guncel.harc_binde * 2) / 10).toLocaleString('tr-TR')}) |`,
+    `| En Az (Maktu) Tapu Harcı | **${tl(guncel.en_az_harc)}** |`,
+    `| Döner Sermaye Temel Gösterge Tutarı | **${tl(guncel.doner_gosterge)}** |`,
+    `| İlave Taşınmaz Gösterge Tutarı | **${tl(guncel.ilave_gosterge)}** |`,
+    `| Yöresel Katsayı Aralığı | **${guncel.katsayi_min} – ${guncel.katsayi_max}** |`,
+    '',
+    'İlçe bazlı yöresel katsayı ve satış bedeline göre kesin ödenecek tutarı **[Tapu Harcı Hesaplama](/tapu-harci-hesaplama-2/)** aracımızdan anında hesaplayabilirsiniz.',
+  ].join('\n');
+
+  await yaz(
+    `${guncel.yil}-tapu-harci-ve-doner-sermaye-ucreti`,
+    {
+      title: `${guncel.yil} Tapu Harcı Oranları ve TKGM Döner Sermaye Ücretleri`,
+      description: `${guncel.yil} yılı alım-satım tapu harcı oranı (binde ${guncel.harc_binde}), en az harç tutarı ve TKGM döner sermaye gösterge ücretleri.`,
+      date: `${guncel.yil}-01-01`,
+      kategori: ['Tarifeler', 'Ekonomi', 'Haberler'],
+      kaynak: guncel.kaynak,
+      gorsel: './gorseller/kapak-tarifeler.jpg',
+      gorselAlt: `${guncel.yil} yılı tapu harcı ve TKGM döner sermaye ücretlerini temsil eden 657.com.tr kapak görseli`,
+    },
+    body
+  );
+}
+
+console.log(`${yazilan} yıllık otomatik tarife/vergi/yolluk/AAÜT/tapu haberi hazır.`);

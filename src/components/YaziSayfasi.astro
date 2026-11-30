@@ -27,7 +27,19 @@ const site = ayarlar.site.url;
 const path = `/${yazi.id}/`;
 const gun = (t: Date) => t.toISOString().slice(0, 10);
 const tarih = (t: Date) => gorunenGun(t.toISOString());
-const digerleri = (await getCollection('yazilar', y => !y.data.taslak && y.id !== yazi.id)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const tumYazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+const digerleri = tumYazilar.filter(y => y.id !== yazi.id).slice(0, 4);
+const gecerliIdx = tumYazilar.findIndex(y => y.id === yazi.id);
+const sonrakiKuyruk = (() => {
+  if (tumYazilar.length <= 1) return [];
+  const bas = gecerliIdx >= 0 ? gecerliIdx : 0;
+  const liste: { path: string; title: string }[] = [];
+  for (let i = 1; i < tumYazilar.length && liste.length < 20; i++) {
+    const aday = tumYazilar[(bas + i) % tumYazilar.length];
+    if (aday.id !== yazi.id) liste.push({ path: `/${aday.id}/`, title: aday.data.title });
+  }
+  return liste;
+})();
 // Paylaşım ve yapısal veri için 1200 px genişliğinde tek bir görsel üretilir.
 const paylasim = d.gorsel ? await getImage({ src: d.gorsel, width: Math.min(1200, d.gorsel.width), format: 'jpeg' }) : undefined;
 const gorselUrl = paylasim ? new URL(paylasim.src, site).href : undefined;
@@ -56,31 +68,47 @@ const jsonLd = [
 // Aynı başlıklı başka yazı varsa (ör. farklı yılların aylık enflasyon haberi) sayfa başlığı yayın tarihiyle ayrışır.
 // Aynı açıklamayı paylaşan yazılar (ör. aylık enflasyon haberleri) başlıkla ayrışır.
 const kisalt = (s: string, n = 158) => s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s;
-const ayniAciklama = (await getCollection('yazilar', y => !y.data.taslak && y.id !== yazi.id)).some(y => y.data.description === d.description);
+const ayniAciklama = tumYazilar.some(y => y.id !== yazi.id && y.data.description === d.description);
 const aciklama = ayniAciklama ? kisalt(`${d.title}: ${d.description}`) : d.description;
-const ayniBaslik = (await getCollection('yazilar', y => !y.data.taslak)).filter(y => y.data.title.trim().toLocaleLowerCase('tr-TR') === d.title.trim().toLocaleLowerCase('tr-TR')).length > 1;
+const ayniBaslik = tumYazilar.filter(y => y.data.title.trim().toLocaleLowerCase('tr-TR') === d.title.trim().toLocaleLowerCase('tr-TR')).length > 1;
+const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOString())})` : ''} | 657.com.tr`;
 ---
-<Layout title={`${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOString())})` : ''} | 657.com.tr`} description={aciklama} path={path} jsonLd={jsonLd} type="article" image={gorselUrl} sayacIcerikte>
+<Layout title={sayfaBasligi} description={aciklama} path={path} jsonLd={jsonLd} type="article" image={gorselUrl} sayacIcerikte>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/yazilar/">Yazılar</a></nav>
-  <article class="article panel" data-solid>
-   {d.gorsel && (
-    <figure class:list={['article__gorsel', { 'article__gorsel--kucuk': d.gorsel.width < 1000 }]}>
-     <Picture src={d.gorsel} alt={d.gorselAlt!} formats={['avif', 'webp']} widths={[480, 960, 1440].filter(w => w <= d.gorsel!.width).concat(d.gorsel.width < 1440 ? [d.gorsel.width] : [])} sizes="(min-width: 1440px) 1310px, 100vw" loading="eager" fetchpriority="high"/>
-    </figure>
-   )}
-   <header class="article__head">
-    <div class="news__meta"><time datetime={gun(d.date)}>{tarih(d.date)}</time>{d.kategori.map(k => <a class="chip" href={kategoriYolu(k)}>{k}</a>)}</div>
-    <h1>{d.title}</h1>
-    <p class="article__ozet">{d.description}</p>
-    {dilekce && <DilekceBelgesi sablon={dilekce} gorunum="eylemler"/>}
-    <p class="article__yayin">Yayıncı: <a href="/gokhan-tasci-profil/">657.com.tr · Gökhan Taşçı</a>{d.updated&&<> · Son içerik güncellemesi: <time datetime={gun(d.updated)}>{tarih(d.updated)}</time></>} · <a href="/icerik-kaynaklari/">Kaynak ve düzeltme ilkeleri</a></p>
-    <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı"><Okunma path={path}/></div>
-   </header>
-   {icindekiler.length>=3&&<nav class="article__icindekiler" aria-label="Yazının bölümleri"><strong>Bu yazıda</strong><ul>{icindekiler.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
-   <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
-   {kaynaklar.length > 0 && <aside class="yazi-kaynak" aria-labelledby="yazi-kaynak-baslik"><div class="panel__head"><h2 id="yazi-kaynak-baslik">Resmî kaynaklar</h2></div><ul class="yazi-kaynak__liste">{kaynaklar.map(k => <li><a href={k.url} rel="noopener"><span class="yazi-kaynak__metin"><span class="yazi-kaynak__ad">{k.ad}</span><span class="yazi-kaynak__alan">{new URL(k.url).hostname.replace(/^www\./,'')}</span></span><Icon name="external" size={18}/></a></li>)}</ul></aside>}
-  </article>
+  <div class="yazi-akis" data-yazi-akis>
+   <article class="article panel" data-solid data-yazi-yol={path} data-yazi-baslik={sayfaBasligi}>
+    {d.gorsel && (
+     <figure class:list={['article__gorsel', { 'article__gorsel--kucuk': d.gorsel.width < 1000 }]}>
+      <Picture src={d.gorsel} alt={d.gorselAlt!} formats={['avif', 'webp']} widths={[480, 960, 1440].filter(w => w <= d.gorsel!.width).concat(d.gorsel.width < 1440 ? [d.gorsel.width] : [])} sizes="(min-width: 1440px) 1310px, 100vw" loading="eager" fetchpriority="high"/>
+     </figure>
+    )}
+    <header class="article__head">
+     <div class="news__meta"><time datetime={gun(d.date)}>{tarih(d.date)}</time>{d.kategori.map(k => <a class="chip" href={kategoriYolu(k)}>{k}</a>)}</div>
+     <h1>{d.title}</h1>
+     <p class="article__ozet">{d.description}</p>
+     {dilekce && <DilekceBelgesi sablon={dilekce} gorunum="eylemler"/>}
+     <p class="article__yayin">Yayıncı: <a href="/gokhan-tasci-profil/">657.com.tr · Gökhan Taşçı</a>{d.updated&&<> · Son içerik güncellemesi: <time datetime={gun(d.updated)}>{tarih(d.updated)}</time></>} · <a href="/icerik-kaynaklari/">Kaynak ve düzeltme ilkeleri</a></p>
+     <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı"><Okunma path={path}/></div>
+    </header>
+    {icindekiler.length>=3&&<nav class="article__icindekiler" aria-label="Yazının bölümleri"><strong>Bu yazıda</strong><ul>{icindekiler.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+    <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
+    {kaynaklar.length > 0 && <aside class="yazi-kaynak" aria-labelledby="yazi-kaynak-baslik"><div class="panel__head"><h2 id="yazi-kaynak-baslik">Resmî kaynaklar</h2></div><ul class="yazi-kaynak__liste">{kaynaklar.map(k => <li><a href={k.url} rel="noopener"><span class="yazi-kaynak__metin"><span class="yazi-kaynak__ad">{k.ad}</span><span class="yazi-kaynak__alan">{new URL(k.url).hostname.replace(/^www\./,'')}</span></span><Icon name="external" size={18}/></a></li>)}</ul></aside>}
+   </article>
+  </div>
+  {sonrakiKuyruk.length > 0 && (
+   <>
+    <div class="yazi-akis__bekci" data-yazi-akis-bekci aria-hidden="true"></div>
+    <section class="panel yazi-akis__kontrol" data-solid data-yazi-akis-kontrol aria-label="Haber akışı denetimi">
+     <p class="yazi-akis__durum" data-yazi-akis-durum aria-live="polite">Sıradaki haber: {sonrakiKuyruk[0].title}</p>
+     <div class="yazi-akis__eylem">
+      <button type="button" class="btn btn--kucuk" data-yazi-akis-yukle>Sıradaki haberi yükle</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-yazi-akis-oto aria-pressed="true">Otomatik yükleme: Açık</button>
+     </div>
+    </section>
+    <script type="application/json" data-yazi-kuyruk set:html={JSON.stringify(sonrakiKuyruk).replace(/</g, '\\u003c')}/>
+   </>
+  )}
   {digerleri.length > 0 && (
    <aside class="panel" aria-labelledby="diger-title" data-solid>
     <div class="panel__head"><h2 id="diger-title">Diğer yazılar</h2><a href="/yazilar/">Tüm yazılar</a></div>
@@ -89,3 +117,75 @@ const ayniBaslik = (await getCollection('yazilar', y => !y.data.taslak)).filter(
   )}
  </div>
 </Layout>
+
+<script>
+ import '../scripts/yazi-sonsuz-akis';
+</script>
+
+<style>
+ .yazi-akis { display: grid; gap: var(--space-lg); }
+ .yazi-akis :global(.article--akista) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 900px;
+ }
+ .yazi-akis :global(.article__head .article__baslik) {
+  margin: 0;
+  max-width: 42ch;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+ }
+ .yazi-akis :global(.yazi-akis__ayirici) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--color-rule-strong);
+  background: var(--color-paper-3);
+  font-size: var(--text-sm);
+ }
+ .yazi-akis :global(.yazi-akis__ayirici span) {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-text);
+ }
+ .yazi-akis :global(.yazi-akis__ayirici a) {
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  min-width: 0;
+ }
+ .yazi-akis :global(.yazi-akis__ayirici a:hover) { text-decoration: underline; }
+ .yazi-akis__bekci { height: 1px; }
+ .yazi-akis__kontrol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+ }
+ .yazi-akis__durum {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  flex: 1 1 240px;
+  min-width: 0;
+ }
+ .yazi-akis__eylem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+ }
+ @media (max-width: 768px) {
+  .yazi-akis__kontrol { padding: var(--space-md); }
+  .yazi-akis :global(.yazi-akis__ayirici) { padding: var(--space-sm) var(--space-md); }
+ }
+</style>
