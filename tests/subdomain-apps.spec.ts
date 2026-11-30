@@ -195,6 +195,66 @@ test('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve 
   await expect(page.locator('[data-op-sonuc]')).toContainText('Uygulama Sonuç Tutanağı');
 });
 
+test('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bitişte çift sayılmaz', async ({ page }) => {
+  const postlar: { istekId: string; metinId: string }[] = [];
+  let toplam = 0;
+
+  await page.route('**/_657-servis/api/klavye-istatistik*', async (route) => {
+    if (route.request().method() === 'POST') {
+      const govde = route.request().postDataJSON() as { istekId: string; metinId: string };
+      postlar.push({ istekId: govde.istekId, metinId: govde.metinId });
+      toplam += 1;
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ enZorMetinler: [] }) });
+      return;
+    }
+    const metinId = new URL(route.request().url()).searchParams.get('metinId') || 'pgm-2026:1';
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        secili: { metinId, bugun: toplam, buHafta: toplam, buAy: toplam, buYil: toplam, toplam, ortalamaHataOrani: 0, ortalamaNet: 0, basariOrani: 0 },
+        enZorMetinler: [],
+      }),
+    });
+  });
+
+  await page.route('**/_657-servis/api/platform-sayac*', async (route) => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: toplam, buHafta: toplam, buAy: toplam, buYil: toplam, toplam },
+      }),
+    });
+  });
+
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
+  const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
+  const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
+
+  await giris.click();
+  await expect(onay).toBeVisible();
+  await onay.getByRole('button', { name: 'Çalışma Modunda Kal' }).click();
+  await expect(onay).toBeHidden();
+  expect(postlar).toHaveLength(0);
+
+  // Sınav başladığı anda (ilk harfte) sayaç 1 kez artar, bitirmeyi beklemez.
+  await giris.click();
+  await giris.pressSequentially('a');
+  await expect(giris).toHaveValue('a');
+  await expect.poll(() => postlar.length).toBe(1);
+  expect(postlar[0].istekId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+  await expect(page.locator('[data-op-metin-sayac]')).toContainText('Bugün: 1');
+
+  // Duraklat -> Devam et -> Bitir akışında çift sayılmaz.
+  await page.locator('[data-op-duraklat]').click();
+  await page.locator('[data-op-duraklat]').click();
+  await page.locator('[data-op-bitir]').click();
+  await expect(page.locator('[data-op-sonuc]')).toBeVisible();
+  expect(postlar).toHaveLength(1);
+  await expect(page.locator('[data-op-metin-sayac]')).toContainText('Bugün: 1');
+});
+
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));

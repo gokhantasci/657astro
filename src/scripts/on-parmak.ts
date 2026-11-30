@@ -131,6 +131,7 @@ const SINAV_AYAR_KEY = '657:onparmak:sinav-ayarlari';
 const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
 
 interface YerelMetinKaydi {
+  id?: string;
   gun: string; // YYYY-MM-DD
   metinId: string;
   hataOrani: number;
@@ -266,6 +267,19 @@ if (root) {
   let ortamCaliyor = false;
   let fallbackTamEkran = false;
   let tamEkranTeklifEdildi = false;
+  let oturumSayildi = false;
+  let aktifOturumIstekId: string | null = null;
+
+  function yeniIstekId(): string {
+    if (typeof globalThis.crypto?.randomUUID === 'function') {
+      return globalThis.crypto.randomUUID();
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+      const r = Math.floor(Math.random() * 16);
+      const v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
 
   try {
     sesAcik = localStorage.getItem(SES_KEY) === '1';
@@ -649,17 +663,9 @@ if (root) {
     }
   }
 
-  async function metinIstatistikKaydet(sonuc: DegerlendirmeSonucu) {
-    const mid = aktifMetinKimligi();
-    if (!mid) return;
+  function yeniKaydiSaklaVeGonder(istekId: string, mid: string, hataOrani: number, net: number, basarili: boolean) {
     const kayitlar = yerelIstatistikOku();
-    kayitlar.push({
-      gun: istanbulBugun(),
-      metinId: mid,
-      hataOrani: sonuc.hataOrani,
-      net: sonuc.netKelime,
-      basarili: sonuc.basarili,
-    });
+    kayitlar.push({ id: istekId, gun: istanbulBugun(), metinId: mid, hataOrani, net, basarili });
     try {
       localStorage.setItem(STATS_KEY, JSON.stringify(kayitlar.slice(-500)));
     } catch {
@@ -667,31 +673,62 @@ if (root) {
     }
     void metinSayaciniGuncelle();
     enZorMetinleriCiz();
-    try {
-      const istekId = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
-      const r = await fetch(KLAVYE_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          istekId,
-          metinId: mid,
-          hataOrani: sonuc.hataOrani,
-          net: sonuc.netKelime,
-          basarili: sonuc.basarili,
-        }),
-        signal: AbortSignal.timeout(4000),
-      });
-      if (r.ok) {
+    return fetch(KLAVYE_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ istekId, metinId: mid, hataOrani, net, basarili }),
+      signal: AbortSignal.timeout(4000),
+    })
+      .then(async (r) => {
+        if (!r.ok) return;
         const data = await r.json();
         if (Array.isArray(data?.enZorMetinler)) {
           uzakZorMetinler = data.enZorMetinler;
           enZorMetinleriCiz();
         }
         void platformSayacYenile();
+      })
+      .catch(() => {
+        /* çevrimdışıysa yerel veri yeterlidir */
+      });
+  }
+
+  async function metinBaslangicSayaciKaydet() {
+    if (oturumSayildi) return;
+    oturumSayildi = true;
+    const mid = aktifMetinKimligi();
+    if (!mid) return;
+    aktifOturumIstekId = yeniIstekId();
+    await yeniKaydiSaklaVeGonder(aktifOturumIstekId, mid, 0, 0, false);
+  }
+
+  async function metinIstatistikKaydet(sonuc: DegerlendirmeSonucu) {
+    const mid = aktifMetinKimligi();
+    if (!mid) return;
+    if (oturumSayildi) {
+      const kayitlar = yerelIstatistikOku();
+      const idx = aktifOturumIstekId ? kayitlar.findIndex((k) => k.id === aktifOturumIstekId) : -1;
+      if (idx >= 0) {
+        kayitlar[idx] = {
+          ...kayitlar[idx],
+          hataOrani: sonuc.hataOrani,
+          net: sonuc.netKelime,
+          basarili: sonuc.basarili,
+        };
+        try {
+          localStorage.setItem(STATS_KEY, JSON.stringify(kayitlar.slice(-500)));
+        } catch {
+          /* depolama doluysa geç */
+        }
       }
-    } catch {
-      /* çevrimdışıysa yerel veri yeterlidir */
+      enZorMetinleriCiz();
+      void platformSayacYenile();
+      return;
     }
+
+    oturumSayildi = true;
+    aktifOturumIstekId = yeniIstekId();
+    await yeniKaydiSaklaVeGonder(aktifOturumIstekId, mid, sonuc.hataOrani, sonuc.netKelime, sonuc.basarili);
   }
 
   function enZorMetinleriCiz() {
@@ -936,6 +973,9 @@ if (root) {
     if (oturumModu === 'sinav' && sinavOrtamSes) {
       salonSesiBaslat();
     }
+    if (!oturumSayildi) {
+      void metinBaslangicSayaciKaydet();
+    }
     if (zamanlayici) window.clearInterval(zamanlayici);
     zamanlayici = window.setInterval(zamaniGuncelle, 250);
   }
@@ -998,6 +1038,8 @@ if (root) {
     hizGecmisi = [];
     sonHizKayitSn = 0;
     sonSonuc = null;
+    oturumSayildi = false;
+    aktifOturumIstekId = null;
     elGiris.value = '';
     elGiris.disabled = false;
     elSureGoster.textContent = sureBicim(sureSaniye);
