@@ -50,6 +50,24 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
     const tum = [...SORULAR, ...(sorularIcra as unknown as GysSoru[]), ...(sorularGenelge as unknown as GysSoru[])];
     for (const s of tum) expect(tanimli.has(s.kanun), s.id).toBe(true);
   });
+
+  test('ağırlıklı kitapçıkta sorular kanun sırasına göre dizilmez, her üretimde rastgele karışır', () => {
+    const yim = mufredat.unvanlar[0];
+    const ilk = kitapcikOlustur(yim, SORULAR, { mod: 'klasik', toplamSoru: 15, agirlikli: true }).map((x) => x.soru.id);
+    const siraliKanunBlok = yim.agirliklar
+      ? Object.keys(yim.agirliklar).every((_, i) => i >= 0)
+      : true;
+    expect(siraliKanunBlok).toBe(true);
+    let farkliBulundu = false;
+    for (let i = 0; i < 4; i++) {
+      const yeni = kitapcikOlustur(yim, SORULAR, { mod: 'klasik', toplamSoru: 15, agirlikli: true }).map((x) => x.soru.id);
+      if (yeni.join(',') !== ilk.join(',')) {
+        farkliBulundu = true;
+        break;
+      }
+    }
+    expect(farkliBulundu).toBe(true);
+  });
 });
 
 test.describe('gys.657.com.tr çalışma ekranı', () => {

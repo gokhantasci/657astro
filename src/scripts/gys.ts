@@ -685,6 +685,29 @@ if (root) {
     document.title = `${onEk} · ${testAdi} | GYS Sınav Platformu`;
   }
 
+  function rastgeleSecVeSakla(havuz: readonly GysSoru[], adetLimit: number | undefined, anahtar: string): GysSoru[] {
+    const hedef = adetLimit ? Math.min(adetLimit, havuz.length) : havuz.length;
+    if (havuz.length <= 1) return havuz.slice(0, hedef);
+    const storeKey = `657:gys-son-sira:v1:${anahtar}`;
+    let oncekiSira = '';
+    try {
+      oncekiSira = sessionStorage.getItem(storeKey) || '';
+    } catch { /* geç */ }
+    const oncekiIlk = oncekiSira ? oncekiSira.split(',')[0] : '';
+    let secilen = karistir(havuz).slice(0, hedef);
+    for (let deneme = 0; deneme < 6; deneme++) {
+      const imza = secilen.map((s) => s.id).join(',');
+      const ayniSira = Boolean(oncekiSira) && imza === oncekiSira;
+      const ayniIlk = havuz.length >= 3 && Boolean(oncekiIlk) && secilen[0]?.id === oncekiIlk;
+      if (!ayniSira && !ayniIlk) break;
+      secilen = karistir(havuz).slice(0, hedef);
+    }
+    try {
+      sessionStorage.setItem(storeKey, secilen.map((s) => s.id).join(','));
+    } catch { /* geç */ }
+    return secilen;
+  }
+
   function testiBaslat(secenek: TestSecenek = {}) {
     if (!SEKME_PANELLERI.has('sinav') || $('[data-gys-panel="sinav"]')!.hidden) sekmeAc('sinav');
     kronometreyiDurdur();
@@ -701,10 +724,14 @@ if (root) {
     const dugum = aktifDugum();
     if (secenek.ozelSorular) {
       aktifHavuz = secenek.ozelSorular;
-      const limit = secenek.hedefAdet ? Math.min(secenek.hedefAdet, aktifHavuz.length) : aktifHavuz.length;
-      let sirali = karistir(aktifHavuz);
-      if (secenek.ilkSoru) sirali = [secenek.ilkSoru, ...sirali.filter((s) => s.id !== secenek.ilkSoru!.id)];
-      aktifTest = sirali.slice(0, limit).map((s) => soruyuHazirla(s, mod));
+      if (secenek.ilkSoru) {
+        const limit = secenek.hedefAdet ? Math.min(secenek.hedefAdet, aktifHavuz.length) : aktifHavuz.length;
+        const sirali = [secenek.ilkSoru, ...karistir(aktifHavuz).filter((s) => s.id !== secenek.ilkSoru!.id)];
+        aktifTest = sirali.slice(0, limit).map((s) => soruyuHazirla(s, mod));
+      } else {
+        const sirali = rastgeleSecVeSakla(aktifHavuz, secenek.hedefAdet, secenek.ad || 'ozel');
+        aktifTest = sirali.map((s) => soruyuHazirla(s, mod));
+      }
     } else {
       aktifHavuz = filtreliHavuz();
       if (!aktifHavuz.length) {
@@ -724,7 +751,7 @@ if (root) {
             : adet > 0
               ? Math.min(adet, aktifHavuz.length)
               : aktifHavuz.length;
-        aktifTest = karistir(aktifHavuz).slice(0, hedef).map((s) => soruyuHazirla(s, mod));
+        aktifTest = rastgeleSecVeSakla(aktifHavuz, hedef, dugum.id).map((s) => soruyuHazirla(s, mod));
         if (secenek.deneme) kronometreBaslat(dugum.sinavSureDk ?? 90);
       }
     }

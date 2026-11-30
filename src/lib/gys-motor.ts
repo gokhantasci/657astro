@@ -65,7 +65,17 @@ export interface HataKaydi {
 
 const HARFLER = ['A', 'B', 'C', 'D', 'E'];
 
-export function karistir<T>(dizi: readonly T[], rng: () => number = Math.random): T[] {
+/** Web Crypto API ile yansız [0, 1) rastgele sayı üretir; ortamda yoksa Math.random kullanır. */
+export function guvenliRastgele(): number {
+  if (typeof globalThis.crypto?.getRandomValues === 'function') {
+    const buf = new Uint32Array(1);
+    globalThis.crypto.getRandomValues(buf);
+    return buf[0] / 4294967296;
+  }
+  return Math.random();
+}
+
+export function karistir<T>(dizi: readonly T[], rng: () => number = guvenliRastgele): T[] {
   const kopya = [...dizi];
   for (let i = kopya.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
@@ -93,7 +103,7 @@ function kombinasyon(n: number, r: number): number {
 export function soruyuHazirla(
   soru: GysSoru,
   mod: SinavModu = 'klasik',
-  rng: () => number = Math.random
+  rng: () => number = guvenliRastgele
 ): HazirSoru {
   const yanlisAdet = mod === 'ikili' ? 1 : Math.min(4, soru.yanlis.length);
   const secilenDogru = karistir(soru.dogru, rng)[0];
@@ -141,7 +151,7 @@ export function kitapcikOlustur(
     rng?: () => number;
   }
 ): HazirSoru[] {
-  const rng = secenek.rng ?? Math.random;
+  const rng = secenek.rng ?? guvenliRastgele;
   let havuz = unvanSorulari(unvan, tumSorular);
   if (secenek.kanunFiltre) {
     havuz = havuz.filter((s) => s.kanun === secenek.kanunFiltre);
@@ -182,7 +192,7 @@ export function kitapcikOlustur(
         kullanilan.add(k.id);
       }
     }
-    return secilen.map((s) => soruyuHazirla(s, secenek.mod, rng));
+    return karistir(secilen, rng).map((s) => soruyuHazirla(s, secenek.mod, rng));
   }
 
   return karistir(havuz, rng)
@@ -261,7 +271,7 @@ export function sonsuzSonrakiSoru(
   havuz: readonly GysSoru[],
   sonSoruId: string | null,
   mod: SinavModu = 'klasik',
-  rng: () => number = Math.random
+  rng: () => number = guvenliRastgele
 ): HazirSoru | null {
   if (!havuz.length) return null;
   const adaylar = havuz.length > 1 && sonSoruId ? havuz.filter((s) => s.id !== sonSoruId) : havuz;

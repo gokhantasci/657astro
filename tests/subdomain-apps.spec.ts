@@ -68,6 +68,14 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   await elektronikBag.click();
   await expect(page.locator('[data-gys-soru-metin]')).toBeVisible();
   await expect(page.locator('[data-gys-soru-sayfa]')).toHaveAttribute('href', /\/soru\/t7201-(06|07|08|09|10)\//);
+  const ilkSoruHref = await page.locator('[data-gys-soru-sayfa]').getAttribute('href');
+
+  // Aynı son kategori peş peşe açıldığında ilk soru ve sıralama rastgele yenilenir.
+  await page.goto('/?secim=yim-7201-uets&baslat=1');
+  await expect(page.locator('[data-gys-soru-metin]')).toBeVisible();
+  await expect(page.locator('[data-gys-soru-sayfa]')).toHaveAttribute('href', /\/soru\/t7201-(06|07|08|09|10)\//);
+  const ikinciSoruHref = await page.locator('[data-gys-soru-sayfa]').getAttribute('href');
+  expect(ikinciSoruHref).not.toBe(ilkSoruHref);
 
   // Alt kategorisi bulunmayan sınav sayfasında da soru listesi değil doğrudan başlatma kartı görünür.
   await page.goto('/sinav/merkez-sube-muduru/');

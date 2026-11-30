@@ -1,3 +1,5 @@
+import { karistir } from '../lib/gys-motor';
+
 type MulakatKaydi = { id: string; s: string; c: string; m: number };
 
 const STORE_KEY = '657:gys-mulakat-durum:v1';
@@ -72,10 +74,7 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
   function komisyonCek() {
     if (!veriler || !elKartAlan) return;
     const havuz = veriler.filter((x) => x.m === 1);
-    const secim = (havuz.length >= 3 ? havuz : veriler)
-      .slice()
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
+    const secim = karistir(havuz.length >= 3 ? havuz : veriler).slice(0, 3);
 
     elKartAlan.hidden = false;
     elKartAlan.innerHTML = `<div class="mul-komisyon">
