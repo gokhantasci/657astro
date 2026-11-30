@@ -1,4 +1,4 @@
-export {};
+import { platformSayacYenile } from './platform-sayac';
 
 interface Seviye {
   ad: string;
@@ -314,7 +314,10 @@ const PARMAK: Record<number, string> = {
 };
 
 const PROG_KEY = '657:onparmak:ders-ilerleme';
+const STATS_KEY = '657:onparmak:metin-istatistik';
+const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
 interface DersKaydi { yildiz: number; enIyiDks: number; dogruluk: number; }
+interface YerelDersSayacKaydi { id: string; gun: string; metinId: string; }
 
 const root = document.querySelector<HTMLElement>('[data-dersler]');
 if (root) {
@@ -329,6 +332,7 @@ if (root) {
   const elDks = root.querySelector<HTMLElement>('[data-d-dks]')!;
   const elDogruluk = root.querySelector<HTMLElement>('[data-d-dogruluk]')!;
   const elHata = root.querySelector<HTMLElement>('[data-d-hata]')!;
+  const elSayac = root.querySelector<HTMLElement>('[data-d-sayac]');
   const elIpucu = root.querySelector<HTMLElement>('[data-d-ipucu]')!;
   const elKb = root.querySelector<HTMLElement>('[data-d-kb]')!;
   const elSonuc = root.querySelector<HTMLElement>('[data-d-sonuc]')!;
@@ -341,9 +345,103 @@ if (root) {
   let konum = 0;
   let hata = 0;
   let baslangic = 0;
+  let seviyeSayildi = false;
 
   function seviyeAnahtari(d: Ders, sIdx: number): string {
     return `${d.id}:s${sIdx + 1}`;
+  }
+
+  function dersMetinKimligi(): string {
+    return `ders-${aktifDers.id}:${aktifSeviyeIdx + 1}`;
+  }
+
+  function istanbulBugun(): string {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function yeniIstekId(): string {
+    if (typeof globalThis.crypto?.randomUUID === 'function') {
+      return globalThis.crypto.randomUUID();
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+      const r = Math.floor(Math.random() * 16);
+      const v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function yerelSayacOku(): YerelDersSayacKaydi[] {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STATS_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function yerelSayacOzeti(mid: string): { bugun: number; toplam: number } {
+    const bugunStr = istanbulBugun();
+    const liste = yerelSayacOku().filter((k) => k.metinId === mid);
+    return {
+      bugun: liste.filter((k) => k.gun === bugunStr).length,
+      toplam: liste.length,
+    };
+  }
+
+  async function dersSayaciniGuncelle() {
+    if (!elSayac) return;
+    const mid = dersMetinKimligi();
+    const yerel = yerelSayacOzeti(mid);
+    const yaz = (bugun: number, toplam: number) => {
+      elSayac.textContent = `Bu seviye · Bugün: ${bugun.toLocaleString('tr-TR')} · Toplam: ${toplam.toLocaleString('tr-TR')}`;
+    };
+    yaz(yerel.bugun, yerel.toplam);
+    try {
+      const r = await fetch(`${KLAVYE_API}?metinId=${encodeURIComponent(mid)}`, {
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!r.ok) return;
+      const data = await r.json();
+      if (data?.secili && Number(data.secili.toplam) >= yerel.toplam) {
+        yaz(Number(data.secili.bugun) || 0, Number(data.secili.toplam) || 0);
+      }
+      void platformSayacYenile();
+    } catch {
+      /* çevrimdışıysa yerel sayaç gösterilmeye devam eder */
+    }
+  }
+
+  async function dersBaslangicSayaciKaydet() {
+    if (seviyeSayildi) return;
+    seviyeSayildi = true;
+    const mid = dersMetinKimligi();
+    const istekId = yeniIstekId();
+    const kayitlar = yerelSayacOku();
+    kayitlar.push({ id: istekId, gun: istanbulBugun(), metinId: mid });
+    try {
+      localStorage.setItem(STATS_KEY, JSON.stringify(kayitlar.slice(-500)));
+    } catch {
+      /* depolama doluysa geç */
+    }
+    void dersSayaciniGuncelle();
+    try {
+      const r = await fetch(KLAVYE_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ istekId, metinId: mid, hataOrani: 0, net: 0, basarili: false }),
+        signal: AbortSignal.timeout(4000),
+      });
+      if (r.ok) {
+        void dersSayaciniGuncelle();
+        void platformSayacYenile();
+      }
+    } catch {
+      /* çevrimdışıysa yerel kayıt yeterlidir */
+    }
   }
 
   function ilerlemeOku(): Record<string, DersKaydi> {
@@ -458,6 +556,7 @@ if (root) {
     konum = 0;
     hata = 0;
     baslangic = 0;
+    seviyeSayildi = false;
     elBaslik.textContent = `${aktifDers.baslik} — ${sev.ad}`;
     elAciklama.textContent = aktifDers.aciklama;
     elDks.textContent = '0';
@@ -469,6 +568,7 @@ if (root) {
     seviyeleriCiz();
     hedefCiz();
     siradakiVurgula();
+    void dersSayaciniGuncelle();
     elGiris.focus();
   }
 
@@ -482,6 +582,7 @@ if (root) {
   elGiris.addEventListener('input', () => {
     const val = elGiris.value;
     if (!val) return;
+    if (!seviyeSayildi) void dersBaslangicSayaciKaydet();
     const son = val[val.length - 1];
     elGiris.value = '';
     if (!baslangic) baslangic = performance.now();

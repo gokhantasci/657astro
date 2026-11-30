@@ -511,7 +511,7 @@ if (root) {
   }
 
   function aktifMetinKimligi(): string {
-    return ozelHamMetin !== null ? '' : `${aktifGrupId}:${aktifMetinIdx + 1}`;
+    return ozelHamMetin !== null ? 'ozel-calisma:1' : `${aktifGrupId}:${aktifMetinIdx + 1}`;
   }
 
   function istanbulBugun(): string {
@@ -590,13 +590,10 @@ if (root) {
   async function metinSayaciniGuncelle() {
     if (!elMetinSayac) return;
     const mid = aktifMetinKimligi();
-    if (!mid) {
-      elMetinSayac.textContent = 'Özel metin çalışması (yalnız bu cihazda)';
-      return;
-    }
+    const etiket = ozelHamMetin !== null ? 'Özel çalışma' : 'Bu metin';
     const yerel = yerelOzetHesapla(mid);
     const yaz = (o: MetinIstatistikOzeti) => {
-      elMetinSayac.textContent = `Bu metin · Bugün: ${o.bugun} · Hafta: ${o.buHafta} · Ay: ${o.buAy} · Yıl: ${o.buYil} · Toplam: ${o.toplam}`;
+      elMetinSayac.textContent = `${etiket} · Bugün: ${o.bugun} · Hafta: ${o.buHafta} · Ay: ${o.buAy} · Yıl: ${o.buYil} · Toplam: ${o.toplam}`;
     };
     yaz(yerel);
     try {

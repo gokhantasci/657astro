@@ -322,6 +322,63 @@ test('On Parmak sonuç tutanağı çift hesap, grafik, klavye ısı haritası, p
   await expect(sonuc).toBeHidden();
 });
 
+test('On Parmak ders çalışması (/on-parmak-app/dersler/) ilk tuşta sayacı bir kez artırır, sonraki harflerde çift saymaz, yeni seviyede tekrar sayar', async ({ page }) => {
+  const postlar: { istekId: string; metinId: string }[] = [];
+  const seviyeSayaci = new Map<string, number>();
+
+  await page.route('**/_657-servis/api/klavye-istatistik*', async (route) => {
+    if (route.request().method() === 'POST') {
+      const govde = route.request().postDataJSON() as { istekId: string; metinId: string };
+      postlar.push({ istekId: govde.istekId, metinId: govde.metinId });
+      seviyeSayaci.set(govde.metinId, (seviyeSayaci.get(govde.metinId) ?? 0) + 1);
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ enZorMetinler: [] }) });
+      return;
+    }
+    const metinId = new URL(route.request().url()).searchParams.get('metinId') || 'ders-f-1:1';
+    const sayi = seviyeSayaci.get(metinId) ?? 0;
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        secili: { metinId, bugun: sayi, buHafta: sayi, buAy: sayi, buYil: sayi, toplam: sayi, ortalamaHataOrani: 0, ortalamaNet: 0, basariOrani: 0 },
+        enZorMetinler: [],
+      }),
+    });
+  });
+
+  await page.route('**/_657-servis/api/platform-sayac*', async (route) => {
+    const toplam = postlar.length;
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: toplam, buHafta: toplam, buAy: toplam, buYil: toplam, toplam },
+      }),
+    });
+  });
+
+  await page.goto('/on-parmak-app/dersler/');
+  await expect(page.locator('[data-platform-sayac="onparmak"]')).toBeVisible();
+  expect(postlar).toHaveLength(0);
+
+  const giris = page.locator('[data-d-giris]');
+  await giris.click();
+  await giris.pressSequentially('ak ka', { delay: 20 });
+
+  await expect.poll(() => postlar.length).toBe(1);
+  expect(postlar[0].metinId).toBe('ders-f-1:1');
+  expect(postlar[0].istekId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+  await expect(page.locator('[data-d-sayac]')).toContainText('Bugün: 1 · Toplam: 1');
+  await expect(page.locator('[data-platform-sayac="onparmak"] [data-ps-bugun]')).toHaveText('1');
+
+  // Seviye 2'ye geçip ilk harfe basınca yeni deneme olarak tekrar sayılır
+  await page.locator('[data-d-seviyeler] button').nth(1).click();
+  await giris.click();
+  await giris.pressSequentially('em');
+  await expect.poll(() => postlar.length).toBe(2);
+  expect(postlar[1].metinId).toBe('ders-f-1:2');
+  await expect(page.locator('[data-platform-sayac="onparmak"] [data-ps-toplam]')).toHaveText('2');
+});
+
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));
