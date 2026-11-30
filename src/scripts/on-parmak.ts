@@ -6,6 +6,17 @@ import {
   type DegerlendirmeSonucu,
   type YazimModu,
 } from '../lib/klavye-degerlendirme';
+import {
+  KLAVYE_F,
+  KLAVYE_Q,
+  PARMAK_ADLARI,
+  isiRengi,
+  tusAnaliziHesapla,
+  type KlavyeAnalizSonucu,
+  type KlavyeDuzeni,
+  type TusVurusu,
+  type ZamanOrnegi,
+} from '../lib/klavye-analiz';
 import { yerelYol } from '../lib/site-yolu';
 
 interface MetinOge {
@@ -40,76 +51,13 @@ interface GecmisKaydi {
   basarili: boolean;
 }
 
-type KlavyeDuzeni = 'f' | 'q';
 type GorunumModu = 'klasik' | 'akis';
 type OturumModu = 'calisma' | 'sinav';
 
-// Türkçe F ve Q Klavye satır düzeni + parmak sınıfı (1: sol serçe .. 4: sol işaret, 5: başparmak, 6: sağ işaret .. 9: sağ serçe)
-interface TusTanim {
-  ch: string;
-  label?: string;
-  parmak: number;
-  genis?: boolean;
-}
-
-const KLAVYE_F: TusTanim[][] = [
-  [
-    { ch: '1', parmak: 1 }, { ch: '2', parmak: 1 }, { ch: '3', parmak: 2 }, { ch: '4', parmak: 3 },
-    { ch: '5', parmak: 4 }, { ch: '6', parmak: 4 }, { ch: '7', parmak: 6 }, { ch: '8', parmak: 6 },
-    { ch: '9', parmak: 7 }, { ch: '0', parmak: 8 }, { ch: '/', parmak: 9 }, { ch: '-', parmak: 9 },
-  ],
-  [
-    { ch: 'f', parmak: 1 }, { ch: 'g', parmak: 2 }, { ch: 'ğ', parmak: 3 }, { ch: 'ı', parmak: 4 },
-    { ch: 'o', parmak: 4 }, { ch: 'd', parmak: 6 }, { ch: 'r', parmak: 6 }, { ch: 'n', parmak: 7 },
-    { ch: 'h', parmak: 8 }, { ch: 'p', parmak: 9 }, { ch: 'q', parmak: 9 }, { ch: 'w', parmak: 9 },
-  ],
-  [
-    { ch: 'u', parmak: 1 }, { ch: 'i', parmak: 2 }, { ch: 'e', parmak: 3 }, { ch: 'a', parmak: 4 },
-    { ch: 'ü', parmak: 4 }, { ch: 't', parmak: 6 }, { ch: 'k', parmak: 6 }, { ch: 'm', parmak: 7 },
-    { ch: 'l', parmak: 8 }, { ch: 'y', parmak: 9 }, { ch: 'ş', parmak: 9 }, { ch: 'x', parmak: 9 },
-  ],
-  [
-    { ch: 'j', parmak: 1 }, { ch: 'ö', parmak: 2 }, { ch: 'v', parmak: 3 }, { ch: 'c', parmak: 4 },
-    { ch: 'ç', parmak: 4 }, { ch: 'z', parmak: 6 }, { ch: 's', parmak: 6 }, { ch: 'b', parmak: 7 },
-    { ch: '.', parmak: 8 }, { ch: ',', parmak: 9 },
-  ],
-  [{ ch: ' ', label: 'Boşluk (Başparmak)', parmak: 5, genis: true }],
-];
-
-const KLAVYE_Q: TusTanim[][] = [
-  [
-    { ch: '1', parmak: 1 }, { ch: '2', parmak: 1 }, { ch: '3', parmak: 2 }, { ch: '4', parmak: 3 },
-    { ch: '5', parmak: 4 }, { ch: '6', parmak: 4 }, { ch: '7', parmak: 6 }, { ch: '8', parmak: 6 },
-    { ch: '9', parmak: 7 }, { ch: '0', parmak: 8 }, { ch: '*', parmak: 9 }, { ch: '-', parmak: 9 },
-  ],
-  [
-    { ch: 'q', parmak: 1 }, { ch: 'w', parmak: 2 }, { ch: 'e', parmak: 3 }, { ch: 'r', parmak: 4 },
-    { ch: 't', parmak: 4 }, { ch: 'y', parmak: 6 }, { ch: 'u', parmak: 6 }, { ch: 'ı', parmak: 7 },
-    { ch: 'o', parmak: 8 }, { ch: 'p', parmak: 9 }, { ch: 'ğ', parmak: 9 }, { ch: 'ü', parmak: 9 },
-  ],
-  [
-    { ch: 'a', parmak: 1 }, { ch: 's', parmak: 2 }, { ch: 'd', parmak: 3 }, { ch: 'f', parmak: 4 },
-    { ch: 'g', parmak: 4 }, { ch: 'h', parmak: 6 }, { ch: 'j', parmak: 6 }, { ch: 'k', parmak: 7 },
-    { ch: 'l', parmak: 8 }, { ch: 'ş', parmak: 9 }, { ch: 'i', parmak: 9 }, { ch: ',', parmak: 9 },
-  ],
-  [
-    { ch: 'z', parmak: 1 }, { ch: 'x', parmak: 2 }, { ch: 'c', parmak: 3 }, { ch: 'v', parmak: 4 },
-    { ch: 'b', parmak: 4 }, { ch: 'n', parmak: 6 }, { ch: 'm', parmak: 6 }, { ch: 'ö', parmak: 7 },
-    { ch: 'ç', parmak: 8 }, { ch: '.', parmak: 9 },
-  ],
-  [{ ch: ' ', label: 'Boşluk (Başparmak)', parmak: 5, genis: true }],
-];
-
-const PARMAK_ADLARI: Record<number, string> = {
-  1: 'Sol Serçe',
-  2: 'Sol Yüzük',
-  3: 'Sol Orta',
-  4: 'Sol İşaret',
-  5: 'Başparmak',
-  6: 'Sağ İşaret',
-  7: 'Sağ Orta',
-  8: 'Sağ Yüzük',
-  9: 'Sağ Serçe',
+const YAZIM_MODU_ETIKETLERI: Record<YazimModu, string> = {
+  imlasiz: 'İmlasız (Resmî)',
+  'imlasiz-ozel': 'İmlasız (Özel)',
+  imlali: 'İmlalı',
 };
 
 const HATA_ETIKETLERI: Record<string, string> = {
@@ -258,8 +206,11 @@ if (root) {
   let geriSayimId: number | null = null;
   let baslangicZamani = 0;
   let gecenMs = 0;
-  let hizGecmisi: { sn: number; dks: number }[] = [];
+  let hizGecmisi: ZamanOrnegi[] = [];
   let sonHizKayitSn = 0;
+  let sonOrnekHatali = 0;
+  let tusVuruslari: TusVurusu[] = [];
+  let sonVurusZamani = 0;
   let sonSonuc: DegerlendirmeSonucu | null = null;
   let sesAcik = false;
   let audioCtx: AudioContext | null = null;
@@ -490,9 +441,14 @@ if (root) {
       row.className = 'op-kb__row';
       for (const t of satir) {
         const key = document.createElement('span');
-        key.className = `op-kb__key op-kb__p${t.parmak}${t.genis ? ' op-kb__key--space' : ''}`;
+        const genisSinif =
+          t.ch === ' ' ? ' op-kb__key--space' : t.genis ? ' op-kb__key--wide' : '';
+        key.className = `op-kb__key op-kb__p${t.parmak}${genisSinif}`;
         key.dataset.key = t.ch;
-        key.textContent = t.label ?? t.ch.toLocaleUpperCase('tr-TR');
+        key.textContent =
+          t.ch === ' '
+            ? 'Boşluk (Başparmak)'
+            : (t.label ?? t.ch.toLocaleUpperCase('tr-TR'));
         row.append(key);
       }
       elSanalKlavye.append(row);
@@ -948,10 +904,13 @@ if (root) {
     const oran = sureSaniye > 0 ? Math.min(100, (toplamGecenSn / sureSaniye) * 100) : 0;
     elIlerleme.style.width = `${oran}%`;
 
-    if (toplamGecenSn >= sonHizKayitSn + 10 || toplamGecenSn === sureSaniye) {
+    if (toplamGecenSn >= sonHizKayitSn + 5 || toplamGecenSn === sureSaniye) {
       sonHizKayitSn = toplamGecenSn;
       const d = canliMetrikleriGuncelle();
-      hizGecmisi.push({ sn: toplamGecenSn, dks: d.dks });
+      const hamDbk = Math.round((d.toplamYazilan / Math.max(1, toplamGecenSn)) * 60);
+      const yeniHata = Math.max(0, d.hataliKelime - sonOrnekHatali);
+      sonOrnekHatali = d.hataliKelime;
+      hizGecmisi.push({ sn: toplamGecenSn, netDbk: d.dks, hamDbk, hata: yeniHata });
     }
 
     if (kalanSaniye <= 0) {
@@ -961,9 +920,11 @@ if (root) {
 
   function calismayiBaslat() {
     if (durum === 'calisiyor') return;
+    const duraklatmadanDonus = durum === 'duraklatildi';
     if (durum === 'bitti') sifirla(false);
     durum = 'calisiyor';
     baslangicZamani = performance.now();
+    if (duraklatmadanDonus) sonVurusZamani = 0;
     elGiris.disabled = false;
     elGiris.focus();
     elBaslat.disabled = true;
@@ -1018,6 +979,7 @@ if (root) {
       zamanlayici = null;
       salonSesiDurdur();
       durum = 'duraklatildi';
+      sonVurusZamani = 0;
       elGiris.disabled = true;
       elDuraklat.textContent = 'Devam et';
     } else if (durum === 'duraklatildi') {
@@ -1037,6 +999,9 @@ if (root) {
     gecenMs = 0;
     hizGecmisi = [];
     sonHizKayitSn = 0;
+    sonOrnekHatali = 0;
+    tusVuruslari = [];
+    sonVurusZamani = 0;
     sonSonuc = null;
     oturumSayildi = false;
     aktifOturumIstekId = null;
@@ -1062,31 +1027,69 @@ if (root) {
     if (odakla) elGiris.focus();
   }
 
-  function svgHizGrafigi(noktalar: { sn: number; dks: number }[]): string {
+  function svgHizGrafigi(hamNoktalar: ZamanOrnegi[]): string {
+    if (!hamNoktalar.length) return '';
+    const noktalar =
+      hamNoktalar[0].sn > 0
+        ? [{ sn: 0, netDbk: 0, hamDbk: 0, hata: 0 }, ...hamNoktalar]
+        : hamNoktalar;
     if (noktalar.length < 2) return '';
-    const w = 560;
-    const h = 140;
-    const pad = 26;
-    const maxSn = Math.max(...noktalar.map((n) => n.sn), 1);
-    const maxDks = Math.max(...noktalar.map((n) => n.dks), 40);
-    const coords = noktalar.map((n) => {
-      const x = pad + (n.sn / maxSn) * (w - pad * 2);
-      const y = h - pad - (n.dks / maxDks) * (h - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-    return `<svg class="op-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Yazım hızı grafiği">
-      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--color-rule)" />
-      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="var(--color-rule)" />
-      <polyline fill="none" stroke="var(--color-accent)" stroke-width="2.5" points="${coords.join(' ')}" />
-      ${noktalar
-        .map((n) => {
-          const x = pad + (n.sn / maxSn) * (w - pad * 2);
-          const y = h - pad - (n.dks / maxDks) * (h - pad * 2);
-          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--color-accent)"><title>${n.sn}. sn: ${n.dks} DKS</title></circle>`;
-        })
-        .join('')}
-      <text x="${pad}" y="16" font-size="11" fill="var(--color-muted)">En yüksek: ${maxDks} DKS</text>
-      <text x="${w - pad}" y="${h - 6}" text-anchor="end" font-size="11" fill="var(--color-muted)">${maxSn} sn</text>
+
+    const w = 680;
+    const h = 180;
+    const padL = 38;
+    const padR = 20;
+    const padT = 18;
+    const padB = 28;
+    const maxSn = Math.max(...noktalar.map((n) => n.sn), 5);
+    const maxDbk = Math.max(...noktalar.map((n) => Math.max(n.netDbk, n.hamDbk)), 50);
+    const yMax = Math.ceil(maxDbk / 25) * 25;
+
+    const xPos = (sn: number) => padL + (sn / maxSn) * (w - padL - padR);
+    const yPos = (dbk: number) => h - padB - (dbk / yMax) * (h - padT - padB);
+
+    const netCoords = noktalar.map((n) => `${xPos(n.sn).toFixed(1)},${yPos(n.netDbk).toFixed(1)}`);
+    const hamCoords = noktalar.map((n) => `${xPos(n.sn).toFixed(1)},${yPos(n.hamDbk).toFixed(1)}`);
+
+    const yatayCizgiler = [0, 0.5, 1]
+      .map((oran) => {
+        const val = Math.round(yMax * oran);
+        const y = yPos(val).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--color-rule)" stroke-dasharray="${oran === 0 ? '' : '3 3'}" />
+          <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="var(--color-muted)">${val}</text>`;
+      })
+      .join('');
+
+    const dikeyAdim = maxSn <= 30 ? 5 : maxSn <= 90 ? 15 : 30;
+    const xEtiketler: string[] = [];
+    for (let sn = dikeyAdim; sn <= maxSn; sn += dikeyAdim) {
+      const x = xPos(sn).toFixed(1);
+      xEtiketler.push(
+        `<text x="${x}" y="${h - 8}" text-anchor="middle" font-size="10" fill="var(--color-muted)">${sn} sn</text>`
+      );
+    }
+
+    const noktalarSvg = noktalar
+      .filter((n) => n.sn > 0)
+      .map((n) => {
+        const x = xPos(n.sn).toFixed(1);
+        const yNet = yPos(n.netDbk).toFixed(1);
+        const ipucu = `${n.sn}. sn · Net: ${n.netDbk} DBK · Ham: ${n.hamDbk} DBK${n.hata > 0 ? ` · ${n.hata} yeni hata` : ''}`;
+        const hataIsaret =
+          n.hata > 0
+            ? `<text x="${x}" y="${Math.max(padT + 10, Number(yNet) - 9).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626"><title>${ipucu}</title>×</text>`
+            : '';
+        return `${hataIsaret}<circle cx="${x}" cy="${yNet}" r="3.5" fill="var(--color-accent)"><title>${ipucu}</title></circle>`;
+      })
+      .join('');
+
+    return `<svg class="op-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Hız ve hatalar grafiği">
+      ${yatayCizgiler}
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="var(--color-rule)" />
+      <polyline fill="none" stroke="var(--color-muted)" stroke-width="1.8" stroke-dasharray="4 3" points="${hamCoords.join(' ')}" />
+      <polyline fill="none" stroke="var(--color-accent)" stroke-width="2.5" points="${netCoords.join(' ')}" />
+      ${noktalarSvg}
+      ${xEtiketler.join('')}
     </svg>`;
   }
 
@@ -1196,16 +1199,207 @@ if (root) {
     const gecenSn = Math.max(1, Math.min(sureSaniye, Math.round(gecenMs / 1000) || sureSaniye));
     const sonuc = sinavDegerlendir(hedefMetin, elGiris.value, gecenSn, sureSaniye);
     sonSonuc = sonuc;
-    hizGecmisi.push({ sn: gecenSn, dks: sonuc.dks });
+    const sonOrnek = hizGecmisi[hizGecmisi.length - 1];
+    if (!sonOrnek || sonOrnek.sn !== gecenSn) {
+      hizGecmisi.push({
+        sn: gecenSn,
+        netDbk: sonuc.dks,
+        hamDbk: Math.round((sonuc.toplamYazilan / gecenSn) * 60),
+        hata: Math.max(0, sonuc.hataliKelime - sonOrnekHatali),
+      });
+    }
+    const analiz = tusAnaliziHesapla(tusVuruslari, klavyeDuzeni);
 
     canliMetrikleriGuncelle();
     gecmisKaydet(sonuc);
     void metinIstatistikKaydet(sonuc);
-    sonucTutanaginiGoster(sonuc, gecenSn);
+    sonucTutanaginiGoster(sonuc, gecenSn, analiz);
   }
 
-  function sonucTutanaginiGoster(s: DegerlendirmeSonucu, gecenSn: number) {
+  function harflerdenOzelEgzersizBaslat(harfler: string[], baslik: string) {
+    if (!harfler.length) return;
+    const temizHarfler = harfler.map((h) => h.toLocaleLowerCase('tr-TR'));
+    const havuzKelimeler = (veri?.metinler.slice(0, 15).join(' ') ?? hedefMetin)
+      .toLocaleLowerCase('tr-TR')
+      .split(/[^a-zçğıöşü]+/)
+      .filter((w) => w.length >= 4 && temizHarfler.some((h) => w.includes(h)));
+    const benzersiz = [...new Set(havuzKelimeler)];
+    const fallback = hedefKelimeler.filter((w) =>
+      temizHarfler.some((h) => w.toLocaleLowerCase('tr-TR').includes(h))
+    );
+    const kaynak = benzersiz.length > 0 ? benzersiz : fallback;
+    const secilen: string[] = [];
+    for (let i = 0; i < 120 && kaynak.length > 0; i++) {
+      secilen.push(kaynak[(i * 7) % kaynak.length]);
+    }
+    if (!secilen.length) return;
+    ozelHamMetin = secilen.join(' ');
+    ozelBaslik = baslik;
+    metniYukle();
+    root?.querySelector('[data-op-sahne]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    elGiris.focus();
+  }
+
+  function sonucTutanaginiGoster(
+    s: DegerlendirmeSonucu,
+    gecenSn: number,
+    analiz: KlavyeAnalizSonucu
+  ) {
     const hd = s.hataDagilimi;
+    const dbv = Math.round((s.toplamVurus / Math.max(1, gecenSn)) * 60);
+    const vurusKelimeSayisi = Math.round(s.toplamVurus / 5);
+    const vurusHataOrani =
+      s.toplamVurus > 0 ? ((s.yanlisVurus / s.toplamVurus) * 100).toFixed(2) : '0.00';
+
+    const klavyeSatirlari = klavyeDuzeni === 'f' ? KLAVYE_F : KLAVYE_Q;
+    const isiKlavyeHtml = `
+      <div class="op-isi-kb" role="region" aria-label="Vuruş hızı klavye ısı haritası">
+        ${klavyeSatirlari
+          .map(
+            (satir) => `<div class="op-isi-row">${satir
+              .map((t) => {
+                const stat = analiz.tuslar[t.ch];
+                const etiket = t.label ?? t.ch.toLocaleUpperCase('tr-TR');
+                const stil = stat
+                  ? (() => {
+                      const renk = isiRengi(stat.ortMs, analiz.minMs, analiz.maxMs);
+                      return `style="background:${renk.bg};border-color:${renk.border};color:${renk.fg};"`;
+                    })()
+                  : '';
+                const genisSinif =
+                  t.ch === ' '
+                    ? ' op-isi-tus--space'
+                    : t.genis
+                      ? ' op-isi-tus--wide'
+                      : '';
+                const baslik = stat
+                  ? `${stat.etiket}: ${stat.ortMs} ms (${stat.vurus} vuruş)`
+                  : `${etiket}: henüz ölçüm yok`;
+                return `<div class="op-isi-tus${genisSinif}" data-op-isi-tus="${t.ch}" ${stil} title="${baslik}">
+                  <strong>${etiket}</strong>
+                  <small>${stat ? stat.ortMs : '—'}</small>
+                </div>`;
+              })
+              .join('')}</div>`
+          )
+          .join('')}
+      </div>
+      <div class="op-isi-legend">
+        <span>${analiz.minMs > 0 ? `${analiz.minMs} ms` : '0 ms'}</span>
+        <span class="op-isi-legend__bar" aria-hidden="true"></span>
+        <span>${analiz.maxMs > 0 ? `${analiz.maxMs} ms` : '0 ms'}</span>
+      </div>
+      <p class="op-analiz-not">
+        Tuşun altındaki sayı, o tuşa ortalama kaç milisaniyede bastığınızı (önceki vuruştan bu vuruşa) gösterir. Koyu renkli tuşlar en yavaş vuruşlarınızdır; renklerin birbirine yakın olması aynı tempoda yazdığınızı gösterir. Üzerine gelince vuruş sayısı da görünür. Backspace kendi süresiyle gösterilir; büyük harf ve Shift işaretleri ilgili ana tuşta toplanır.
+      </p>
+      ${
+        analiz.enYavasHarfler.length
+          ? `<div class="op-analiz-cta">
+              <button type="button" class="btn btn--kucuk" data-op-hiz-calis>
+                Hız Artırma Çalışması: ${analiz.enYavasHarfler.map((h) => h.etiket).join(', ')}
+              </button>
+              <small>En yavaş yazdığınız ${analiz.enYavasHarfler.length} harfle 120 kelimelik özel çalışma</small>
+            </div>`
+          : ''
+      }`;
+
+    const parmakKutuHtml = (p: (typeof analiz.parmaklar)[number]) => {
+      const stil =
+        p.vurus > 0
+          ? (() => {
+              const aktif = analiz.parmaklar.filter((x) => x.vurus > 0);
+              const minP = Math.min(...aktif.map((x) => x.ortMs));
+              const maxP = Math.max(...aktif.map((x) => x.ortMs));
+              const renk = isiRengi(p.ortMs, minP, maxP);
+              return `style="background:${renk.bg};border-color:${renk.border};color:${renk.fg};"`;
+            })()
+          : '';
+      return `<div class="op-parmak-kutu" data-op-parmak="${p.parmak}" ${stil}>
+        <span class="op-parmak-kutu__ad">${p.kisaAd}</span>
+        <strong class="op-parmak-kutu__ms num">${p.vurus > 0 ? p.ortMs : '—'}</strong>
+        <small class="op-parmak-kutu__vurus">${p.vurus} vuruş</small>
+      </div>`;
+    };
+
+    const solParmaklar = analiz.parmaklar.filter((p) => p.el === 'sol');
+    const basParmak = analiz.parmaklar.find((p) => p.el === 'basparmak');
+    const sagParmaklar = analiz.parmaklar.filter((p) => p.el === 'sag');
+
+    const parmakAnalizHtml = `
+      <div class="op-parmak-wrap">
+        <div class="op-parmak-grup">
+          <span class="op-parmak-grup__baslik">Sol el</span>
+          <div class="op-parmak-satir">${solParmaklar.map(parmakKutuHtml).join('')}</div>
+        </div>
+        ${
+          basParmak
+            ? `<div class="op-parmak-grup op-parmak-grup--basparmak">
+                <span class="op-parmak-grup__baslik">&nbsp;</span>
+                <div class="op-parmak-satir">${parmakKutuHtml(basParmak)}</div>
+              </div>`
+            : ''
+        }
+        <div class="op-parmak-grup">
+          <span class="op-parmak-grup__baslik">Sağ el</span>
+          <div class="op-parmak-satir">${sagParmaklar.map(parmakKutuHtml).join('')}</div>
+        </div>
+      </div>
+      <div class="op-parmak-ozet">
+        <div><span>En Hızlı Parmak</span><strong>${
+          analiz.enHizliParmak
+            ? `${analiz.enHizliParmak.ad} · ${analiz.enHizliParmak.ortMs} ms`
+            : 'Yeterli ölçüm yok'
+        }</strong></div>
+        <div><span>En Yavaş Parmak</span><strong>${
+          analiz.enYavasParmak
+            ? `${analiz.enYavasParmak.ad} · ${analiz.enYavasParmak.ortMs} ms`
+            : 'Yeterli ölçüm yok'
+        }</strong></div>
+      </div>
+      <p class="op-analiz-not">
+        Başparmak boşluk tuşudur. Backspace, Tab ve Enter parmak hızı hesabına katılmaz. En hızlı ve en yavaş parmak, başparmak hariç en az 3 vuruşu olan parmaklar arasından seçilir.
+      </p>
+      ${
+        analiz.enYavasParmak && analiz.enYavasParmak.harfler.length
+          ? `<div class="op-analiz-cta">
+              <button type="button" class="btn btn--quiet btn--kucuk" data-op-parmak-calis>
+                Parmak Çalışması: ${analiz.enYavasParmak.ad} (${analiz.enYavasParmak.harfler
+                  .slice(0, 3)
+                  .map((h) => h.toLocaleUpperCase('tr-TR'))
+                  .join(', ')})
+              </button>
+              <small>En yavaş parmağınızın harfleriyle özel çalışma</small>
+            </div>`
+          : ''
+      }`;
+
+    const ikiliKartHtml = (baslik: string, veriGecis: { adet: number; ortMs: number }) => `
+      <div class="op-ikili-kutu">
+        <span class="op-ikili-kutu__ad">${baslik}</span>
+        <strong class="op-ikili-kutu__ms num">${veriGecis.adet > 0 ? `${veriGecis.ortMs} ms` : '—'}</strong>
+        <small>${veriGecis.adet} geçiş</small>
+      </div>`;
+
+    const ikiliAnalizHtml = `
+      <div class="op-ikili-grid">
+        ${ikiliKartHtml('Aynı parmak', analiz.ikili.ayniParmak)}
+        ${ikiliKartHtml('Aynı el', analiz.ikili.ayniEl)}
+        ${ikiliKartHtml('El değişimi', analiz.ikili.elDegisimi)}
+      </div>
+      ${
+        analiz.ikili.enYavaslar.length
+          ? `<div class="op-zayif" style="margin-top:var(--space-sm);">
+              <h4>En Yavaş Tuş Geçişleri</h4>
+              <div class="op-zayif__liste">${analiz.ikili.enYavaslar
+                .map(
+                  (o) =>
+                    `<span class="op-zayif__chip"><strong>${o.cift}</strong> · ${o.ortMs} ms (${o.adet}×)</span>`
+                )
+                .join('')}</div>
+            </div>`
+          : ''
+      }`;
+
     const hataliHedefKelimeler = [
       ...new Set(
         s.detay
@@ -1270,13 +1464,70 @@ if (root) {
           ${s.basarisizlikNedeni.length ? `<ul>${s.basarisizlikNedeni.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
         </div>
 
-        <div class="op-sonuc-kartlar">
-          <div class="op-sk op-sk--ana"><span>Net Kelime</span><strong class="num">${s.netKelime}</strong><small>3 dk eşdeğeri: ${s.ucDakikaEsdegeri}</small></div>
-          <div class="op-sk"><span>Doğru Kelime</span><strong class="num">${s.dogruKelime}</strong><small>Toplam yazılan: ${s.toplamYazilan}</small></div>
-          <div class="op-sk"><span>Hatalı Kelime</span><strong class="num">${s.hataliKelime}</strong><small>Hata oranı: %${s.hataOrani} (Sınır: %25)</small></div>
-          <div class="op-sk"><span>Atlanan Kelime</span><strong class="num">${s.atlananKelime}</strong><small>Sınır: 22 kelime</small></div>
-          <div class="op-sk"><span>Hız (DKS)</span><strong class="num">${s.dks}</strong><small>Süre: ${sureBicim(gecenSn)}</small></div>
-          <div class="op-sk"><span>Vuruş (Bilgi)</span><strong class="num">${s.toplamVurus}</strong><small>Doğruluk: %${s.dogrulukYuzdesi}</small></div>
+        <div class="op-ozet-ikili">
+          <div class="op-analiz-kart">
+            <h3>BOŞLUK HESABI (KÂTİPLİK)</h3>
+            <table class="grid op-tablo op-tablo--ozet">
+              <tbody>
+                <tr><th>Dakika Başına Kelime (DBK)</th><td class="num"><strong>${s.dks}</strong></td></tr>
+                <tr><th>Toplam Yazılan Kelime</th><td class="num">${s.toplamYazilan}</td></tr>
+                <tr><th>Doğru Yazılan Kelime (Net)</th><td class="num"><strong>${s.netKelime}</strong> <small>(${s.dogruKelime} doğru)</small></td></tr>
+                <tr><th>Yanlış Yazılan Kelime</th><td class="num op-metin-err">${s.hataliKelime}</td></tr>
+                <tr><th>Hata Oranı</th><td class="num">% ${s.hataOrani.toFixed(2)}</td></tr>
+                <tr><th>Atlanan Kelime</th><td class="num">${s.atlananKelime}</td></tr>
+                <tr><th>Sonuç</th><td class="num"><strong class="${s.basarili ? 'op-metin-ok' : 'op-metin-err'}">${s.basarili ? 'Geçerli' : 'Baraj altı'}</strong></td></tr>
+                <tr><th>Tuş Vuruşları</th><td class="num">${s.toplamVurus}</td></tr>
+                <tr><th>Dakika Başına Vuruş (DBV)</th><td class="num">${dbv}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="op-analiz-kart">
+            <h3>VURUŞ HESABI (ŞAMPİYONA)</h3>
+            <table class="grid op-tablo op-tablo--ozet">
+              <tbody>
+                <tr><th>Toplam Tuş Vuruşu</th><td class="num"><strong>${s.toplamVurus}</strong></td></tr>
+                <tr><th>Toplam Kelime Sayısı <small>(vuruş / 5)</small></th><td class="num">${vurusKelimeSayisi}</td></tr>
+                <tr><th>Hata Sayısı</th><td class="num op-metin-err">${s.yanlisVurus} <small>(${s.hataliKelime} kelime)</small></td></tr>
+                <tr><th>Vuruş Hata Oranı</th><td class="num">% ${vurusHataOrani}</td></tr>
+                <tr><th>Sınav Süresi</th><td class="num">${sureBicim(sureSaniye)} <small>(geçen: ${sureBicim(gecenSn)})</small></td></tr>
+                <tr><th>İmla Durumu</th><td class="num">${YAZIM_MODU_ETIKETLERI[yazimModu]}</td></tr>
+                <tr><th>Doğruluk Oranı</th><td class="num">% ${s.dogrulukYuzdesi}</td></tr>
+                <tr><th>3 Dk Resmî Eşdeğeri</th><td class="num">${s.ucDakikaEsdegeri}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="op-analiz-kart">
+          <div class="op-analiz-kart__ust">
+            <h3>HIZ VE HATALAR</h3>
+            <div class="op-grafik-lejant">
+              <span><i class="op-lej-cizgi op-lej-cizgi--net"></i> net DBK</span>
+              <span><i class="op-lej-cizgi op-lej-cizgi--ham"></i> ham DBK</span>
+              <span><b class="op-metin-err">×</b> hata</span>
+              <span class="op-grafik-lejant__ipucu">Üzerine gelin ya da dokunun: o anın değerleri</span>
+            </div>
+          </div>
+          ${svgHizGrafigi(hizGecmisi) || '<p class="op-kisa-not">Hız grafiği için kısa bir yazım örneği gerekir.</p>'}
+        </div>
+
+        <div class="op-analiz-kart">
+          <div class="op-analiz-kart__ust">
+            <h3>VURUŞ HIZI ANALİZİ (ms)</h3>
+            <span class="op-analiz-alt-rozet">${klavyeDuzeni.toLocaleUpperCase('tr-TR')} klavye · ${analiz.toplamOlculenVurus} ölçülen geçiş</span>
+          </div>
+          ${isiKlavyeHtml}
+        </div>
+
+        <div class="op-analiz-kart">
+          <h3>PARMAK HIZI ANALİZİ (ms)</h3>
+          ${parmakAnalizHtml}
+        </div>
+
+        <div class="op-analiz-kart">
+          <h3>İKİLİ VURUŞ ANALİZİ (ms)</h3>
+          ${ikiliAnalizHtml}
         </div>
 
         <div class="op-sonuc-iki">
@@ -1296,9 +1547,8 @@ if (root) {
             </table>
           </div>
           <div>
-            <h3>Yazım Hızı Seyri ve Zayıf Tuşlar</h3>
-            ${svgHizGrafigi(hizGecmisi) || '<p class="op-kisa-not">Hız grafiği için en az 10 saniye çalışma gerekir.</p>'}
-            ${zayifHtml}
+            <h3>Hata Odaklı Çalışma ve Zayıf Tuşlar</h3>
+            ${zayifHtml || '<p class="op-kisa-not">Tebrikler, bu oturumda öne çıkan hatalı tuş tespit edilmedi.</p>'}
           </div>
         </div>
 
@@ -1314,6 +1564,21 @@ if (root) {
 
     elSonuc.querySelector('[data-op-tekrar]')?.addEventListener('click', () => sifirla(true));
     elSonuc.querySelector('[data-op-yazdir]')?.addEventListener('click', () => window.print());
+    elSonuc.querySelector('[data-op-hiz-calis]')?.addEventListener('click', () => {
+      const harfler = analiz.enYavasHarfler.map((h) => h.tus);
+      harflerdenOzelEgzersizBaslat(
+        harfler,
+        `Hız Artırma Çalışması (${analiz.enYavasHarfler.map((h) => h.etiket).join(', ')})`
+      );
+    });
+    elSonuc.querySelector('[data-op-parmak-calis]')?.addEventListener('click', () => {
+      if (!analiz.enYavasParmak) return;
+      const harfler = analiz.enYavasParmak.harfler;
+      harflerdenOzelEgzersizBaslat(
+        harfler,
+        `Parmak Çalışması: ${analiz.enYavasParmak.ad}`
+      );
+    });
     elSonuc.querySelector('[data-op-benzer-calis]')?.addEventListener('click', () => {
       if (!hataliHedefKelimeler.length) return;
       const kokler = hataliHedefKelimeler.map((w) => w.slice(0, Math.min(4, w.length)));
@@ -1339,20 +1604,10 @@ if (root) {
     elSonuc.querySelector('[data-op-zayif-calis]')?.addEventListener('click', () => {
       if (!sonSonuc || !sonSonuc.zayifTuslar.length) return;
       const harfler = sonSonuc.zayifTuslar.map((z) => z.tus);
-      // Tüm metin havuzundan bu harfleri yoğun içeren kelimeleri derle
-      const havuzKelimeler = (veri?.metinler.slice(0, 15).join(' ') ?? hedefMetin)
-        .toLocaleLowerCase('tr-TR')
-        .split(/[^a-zçğıöşü]+/)
-        .filter((w) => w.length >= 4 && harfler.some((h) => w.includes(h)));
-      const benzersiz = [...new Set(havuzKelimeler)];
-      const secilen: string[] = [];
-      for (let i = 0; i < 120 && benzersiz.length > 0; i++) {
-        secilen.push(benzersiz[(i * 7) % benzersiz.length]);
-      }
-      ozelHamMetin = secilen.join(' ');
-      ozelBaslik = `Zayıf Tuş Egzersizi (${harfler.map((h) => h.toLocaleUpperCase('tr-TR')).join(', ')})`;
-      metniYukle();
-      elGiris.focus();
+      harflerdenOzelEgzersizBaslat(
+        harfler,
+        `Zayıf Tuş Egzersizi (${harfler.map((h) => h.toLocaleUpperCase('tr-TR')).join(', ')})`
+      );
     });
   }
 
@@ -1650,6 +1905,20 @@ if (root) {
       if (e.key === ' ') klavyeSesiCal('bosluk');
       else if (e.key === 'Backspace') klavyeSesiCal('sil');
       else if (e.key.length === 1) klavyeSesiCal('normal');
+
+      if (e.key === ' ' || e.key === 'Backspace' || e.key.length === 1) {
+        const simdi = performance.now();
+        if (durum === 'calisiyor' || durum === 'hazir') {
+          if (durum === 'calisiyor' && sonVurusZamani > 0) {
+            const dtMs = simdi - sonVurusZamani;
+            if (dtMs >= 15 && dtMs <= 2000) {
+              const gecenSn = Math.max(0, sureSaniye - kalanSaniye);
+              tusVuruslari.push({ key: e.key, dtMs, sn: gecenSn });
+            }
+          }
+          sonVurusZamani = simdi;
+        }
+      }
     }
     if (!elSanalKlavye.hidden) {
       const k = e.key === ' ' ? ' ' : e.key.toLocaleLowerCase('tr-TR');

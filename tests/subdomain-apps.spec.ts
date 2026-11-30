@@ -255,6 +255,73 @@ test('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bi
   await expect(page.locator('[data-op-metin-sayac]')).toContainText('Bugün: 1');
 });
 
+test('On Parmak sonuç tutanağı çift hesap, grafik, klavye ısı haritası, parmak ve ikili analiz gösterir', async ({ page }) => {
+  await page.route('**/_657-servis/api/onparmak-sayac*', async (route) => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        bugun: 0,
+        buHafta: 0,
+        buAy: 0,
+        buYil: 0,
+        toplam: 0,
+        enZorMetinler: [],
+      }),
+    });
+  });
+
+  await page.route('**/_657-servis/api/platform-sayac*', async (route) => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+      }),
+    });
+  });
+
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
+  const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
+  const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
+
+  await giris.click();
+  await expect(onay).toBeVisible();
+  await onay.getByRole('button', { name: 'Çalışma Modunda Kal' }).click();
+  await expect(onay).toBeHidden();
+
+  await giris.click();
+  await giris.pressSequentially('adalet bakanligi personeli ', { delay: 35 });
+
+  await page.locator('[data-op-bitir]').click();
+  const sonuc = page.locator('[data-op-sonuc]');
+  await expect(sonuc).toBeVisible();
+
+  await expect(sonuc).toContainText('BOŞLUK HESABI (KÂTİPLİK)');
+  await expect(sonuc).toContainText('VURUŞ HESABI (ŞAMPİYONA)');
+  await expect(sonuc).toContainText('HIZ VE HATALAR');
+  await expect(sonuc.locator('svg.op-chart')).toBeVisible();
+  await expect(sonuc).toContainText('VURUŞ HIZI ANALİZİ (ms)');
+  await expect(sonuc.locator('[data-op-isi-tus="a"] small')).toHaveText(/^\d+$/);
+  await expect(sonuc).toContainText('PARMAK HIZI ANALİZİ (ms)');
+  await expect(sonuc).toContainText('En Hızlı Parmak');
+  await expect(sonuc).toContainText('En Yavaş Parmak');
+  await expect(sonuc).toContainText('İKİLİ VURUŞ ANALİZİ (ms)');
+  await expect(sonuc).toContainText('Aynı parmak');
+  await expect(sonuc).toContainText('Aynı el');
+  await expect(sonuc).toContainText('El değişimi');
+
+  const yatayTasma = await page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth
+  );
+  expect(yatayTasma).toBe(true);
+
+  const hizBtn = sonuc.locator('[data-op-hiz-calis]');
+  await expect(hizBtn).toBeVisible();
+  await hizBtn.click();
+  await expect(sonuc).toBeHidden();
+});
+
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));

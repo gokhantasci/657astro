@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { metinHazirla, sinavDegerlendir, hataTuruBelirle } from '../src/lib/klavye-degerlendirme';
+import { tusAnaliziHesapla, isiRengi } from '../src/lib/klavye-analiz';
 
 test.describe('Resmî Adalet Bakanlığı değerlendirme motoru birim testleri', () => {
   test('imlasız, imlasız-özel ve imlalı metin dönüştürme kuralları doğru çalışır', () => {
@@ -52,6 +53,49 @@ test.describe('Resmî Adalet Bakanlığı değerlendirme motoru birim testleri',
     expect(butunluk.hataOrani).toBeGreaterThan(25);
     expect(butunluk.anlamButunlugu).toBe(false);
     expect(butunluk.basarili).toBe(false);
+  });
+
+  test('tuş, parmak ve ikili vuruş hız analizini F klavyeye göre doğru hesaplar', () => {
+    const vuruslar = [
+      // F klavyede: a (4 - sol işaret), d (6 - sağ işaret), e (3 - sol orta), ' ' (5 - başparmak), f (1 - sol serçe), u (1 - sol serçe)
+      { key: 'A', dtMs: 100, sn: 1 }, // Shiftli büyük harf 'a' tuşunda toplanmalı
+      { key: 'd', dtMs: 80, sn: 1 },  // sol işaret -> sağ işaret: el değişimi
+      { key: 'e', dtMs: 120, sn: 2 }, // sağ işaret -> sol orta: el değişimi
+      { key: 'f', dtMs: 160, sn: 2 }, // sol orta -> sol serçe: aynı el
+      { key: 'u', dtMs: 220, sn: 2 }, // sol serçe -> sol serçe: aynı parmak
+      { key: 'u', dtMs: 240, sn: 3 }, // sol serçe -> sol serçe: aynı parmak
+      { key: ' ', dtMs: 90, sn: 3 },  // başparmak
+      { key: 'Backspace', dtMs: 300, sn: 3 }, // parmak hesabına girmez, ısı haritasında görünür
+      { key: 'a', dtMs: 4500, sn: 8 }, // 2000 ms üstü aykırı değer filtrelenir
+    ];
+
+    const sonuc = tusAnaliziHesapla(vuruslar, 'f');
+    expect(sonuc.toplamOlculenVurus).toBe(8);
+    expect(sonuc.tuslar['a'].ortMs).toBe(100);
+    expect(sonuc.tuslar['u'].ortMs).toBe(230);
+    expect(sonuc.tuslar['backspace'].ortMs).toBe(300);
+    expect(sonuc.minMs).toBe(80);
+    expect(sonuc.maxMs).toBe(300);
+
+    // En yavaş harf 'u' (230 ms)
+    expect(sonuc.enYavasHarfler[0].tus).toBe('u');
+
+    // Sol serçe (1): f(160), u(220), u(240) -> ort 207 ms (3 vuruş)
+    const solSerce = sonuc.parmaklar.find((p) => p.parmak === 1)!;
+    expect(solSerce.vurus).toBe(3);
+    expect(solSerce.ortMs).toBe(207);
+
+    // İkili geçiş grupları
+    expect(sonuc.ikili.elDegisimi.adet).toBe(3); // a->d, d->e, u->' '
+    expect(sonuc.ikili.ayniEl.adet).toBe(1);     // e->f
+    expect(sonuc.ikili.ayniParmak.adet).toBe(2); // f->u, u->u
+    expect(sonuc.ikili.ayniParmak.ortMs).toBe(230);
+
+    const hizliRenk = isiRengi(80, 80, 300);
+    const yavasRenk = isiRengi(300, 80, 300);
+    expect(hizliRenk.oran).toBe(0);
+    expect(yavasRenk.oran).toBe(1);
+    expect(hizliRenk.bg).not.toBe(yavasRenk.bg);
   });
 });
 
