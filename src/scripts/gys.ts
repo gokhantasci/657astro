@@ -1452,6 +1452,12 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;padding:16px
   } else if (dersP && kanunMap.has(dersP)) {
     testiBaslat({ ozelSorular: tumSorular.filter((s) => s.kanun === dersP), hedefAdet: 20, ad: kanunKisa(dersP) });
   } else if (secimP && p.get('baslat') === '1') {
+    if (!filtreliHavuz().length && elSeviye.value) {
+      elSeviye.value = '';
+      durum.tercih.seviye = '';
+      durumKaydet();
+      havuzNotuGuncelle();
+    }
     testiBaslat();
   }
   if (secimP || konuP || soruP || dersP) history.replaceState(null, '', location.pathname + location.hash);

@@ -10,7 +10,7 @@ gorselAlt: "UYAP Web Doküman Editörü udf.657.com.tr için hukuk çalışma ma
 
 Adliye personeli, avukatlar, bilirkişiler, hukuk öğrencileri ve vatandaşların `.udf` uzantılı belgeleri herhangi bir Java JRE veya masaüstü programı kurmadan doğrudan tarayıcıda görüntüleyip düzenleyebilmesi için geliştirilen **UYAP Web Doküman Editörü ([udf.657.com.tr](https://udf.657.com.tr/)) — V2.7.0 (UDF 1.8)** yayında.
 
-Sakarya Yazı İşleri Müdürü **Gökhan Taşçı (Sicil No: 139329)** tarafından açık kaynaklı olarak geliştirilen editör; **%100 yerel ve gizli (Zero-Server)** çalışma prensibine dayanır. Açtığınız, oluşturduğunuz veya düzenlediğiniz hiçbir dava dosyası, karar ya da dilekçe sunuculara gönderilmez; tüm işlemler doğrudan kendi bilgisayarınızın tarayıcısında gerçekleşir.
+Sakarya Yazı İşleri Müdürü **Gökhan Taşçı** tarafından açık kaynaklı olarak geliştirilen editör; **%100 yerel ve gizli (Zero-Server)** çalışma prensibine dayanır. Açtığınız, oluşturduğunuz veya düzenlediğiniz hiçbir dava dosyası, karar ya da dilekçe sunuculara gönderilmez; tüm işlemler doğrudan kendi bilgisayarınızın tarayıcısında gerçekleşir.
 
 ## Masaüstü UYAP ile Birebir Sayfalama, Düzenleme ve PDF/Word Çıktısı
 

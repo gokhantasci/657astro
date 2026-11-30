@@ -305,14 +305,18 @@ const jsonLd = [
             <a href="/sinavlar/">Bütün sınavlar</a>
           </div>
           <ul class="gys-izgara" style="list-style:none;margin:0;padding:0;">
-            {gysSinavlar.map((s) => (
-              <li>
-                <a class="gys-bag-kart" href={sinavYolu(s.dugum.id)}>
-                  <strong>{sadeAd(s.dugum.ad)}</strong>
-                  <small>{kisaYol(s.yol) || 'Ortak'} · {s.sorular.length} soru</small>
-                </a>
-              </li>
-            ))}
+            {gysSinavlar.map((s) => {
+              const altVar = (s.dugum.cocuklar?.length ?? 0) > 0;
+              const hedef = altVar ? sinavYolu(s.dugum.id) : s.sorular.length > 0 ? `/?secim=${s.dugum.id}&baslat=1` : `/?secim=${s.dugum.id}`;
+              return (
+                <li>
+                  <a class="gys-bag-kart" href={hedef}>
+                    <strong>{sadeAd(s.dugum.ad)}</strong>
+                    <small>{kisaYol(s.yol) || 'Ortak'} · {s.sorular.length} soru</small>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
         <PlatformSayacSeridi tur="gys" baslik="Platformda çözülen sorular" birim="soru" />

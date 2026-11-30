@@ -191,8 +191,10 @@ export interface SinavSayfasi {
 export const gysSinavSayfalari: SinavSayfasi[] = gysSinavlar.flatMap((kayit) => {
   const sayfalar: SinavSayfasi[] = [];
   function ekle(kategoriler: GysAgacDugum[]) {
-    sayfalar.push({ kayit, kategoriler });
     const dugum = kategoriler.at(-1) ?? kayit.dugum;
+    if (kategoriler.length === 0 || (dugum.cocuklar?.length ?? 0) > 0) {
+      sayfalar.push({ kayit, kategoriler });
+    }
     for (const cocuk of dugum.cocuklar ?? []) ekle([...kategoriler, cocuk]);
   }
   ekle([]);

@@ -2,17 +2,12 @@
 import GysIcerik from '../../../components/GysIcerik.astro';
 import { dugumBolumleri, dugumSorulari } from '../../../lib/gys-motor';
 import {
-  SEVIYE_AD,
   gysKonular,
   gysSinavSayfalari,
   gysSorular,
-  kanunKisa,
-  kisalt,
   konuYolu,
   sadeAd,
   sinavYolu,
-  soruDayanak,
-  soruYolu,
   type SinavSayfasi,
 } from '../../../lib/gys-yayin';
 
@@ -73,30 +68,34 @@ const jsonLd = anaSayfa ? [
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-kategoriler">
           <div class="gys-kart__bas"><h2 id="sinav-kategoriler">Alt kategoriler</h2></div>
           <div class="gys-izgara">
-            {secimler.map((kategori) => (
-              <a class="gys-bag-kart" href={path + kategori.id + '/'}>
-                <strong>{kategori.ad}</strong>
-                <small>{dugumSorulari(kategori, gysSorular).length} soru</small>
-              </a>
-            ))}
+            {secimler.map((kategori) => {
+              const altVar = (kategori.cocuklar?.length ?? 0) > 0;
+              const adet = dugumSorulari(kategori, gysSorular).length;
+              const hedef = altVar ? path + kategori.id + '/' : adet > 0 ? `/?secim=${kategori.id}&baslat=1` : `/?secim=${kategori.id}`;
+              return (
+                <a class="gys-bag-kart" href={hedef}>
+                  <strong>{kategori.ad}</strong>
+                  <small>{altVar ? `${adet} soru` : adet > 0 ? `${adet} soru · Sınavı başlat →` : 'Henüz soru eklenmedi'}</small>
+                </a>
+              );
+            })}
           </div>
         </section>
       ) : (
-        <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-sorular">
+        <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-baslat">
           <div class="gys-kart__bas">
-            <h2 id="sinav-sorular">{anaSayfa ? 'Bu sınavın soruları' : 'Bu kategorinin soruları'}</h2>
+            <h2 id="sinav-baslat">Sınavı başlat</h2>
             <p class="num">{sorular.length} soru</p>
           </div>
           {sorular.length > 0 ? (
-            <ol class="gys-bag-liste">
-              {sorular.map((s) => (
-                <li>
-                  <a href={soruYolu(s.id)}>{kisalt(s.soru, 170)}</a>
-                  <small>{kanunKisa(s.kanun)} · {soruDayanak(s)} · {SEVIYE_AD[s.seviye] ?? s.seviye}</small>
-                </li>
-              ))}
-            </ol>
-          ) : <p>Bu kategoriye henüz soru eklenmedi.</p>}
+            <div style="display:grid;gap:var(--space-sm);">
+              <p>{tamAd} sınav havuzundaki {sorular.length} sorudan doğrudan test çözmeye başlayabilir ya da çalışma ayarlarını düzenleyebilirsiniz.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a class="btn" href={`/?secim=${d.id}&baslat=1`}>Sınavı başlat ({sorular.length} soru)</a>
+                <a class="btn btn--quiet" href={`/?secim=${d.id}`}>Ayarları düzenle</a>
+              </div>
+            </div>
+          ) : <p>Bu sınava henüz soru eklenmedi.</p>}
         </section>
       )}
       {konular.length > 0 && (

@@ -25,11 +25,13 @@ const jsonLd = [
       <ul class="gys-dizin">
         {sinavlar.map((s) => {
           const ara = s.yol.filter((d) => d.id !== gysKok.id && d.id !== b.id && d.id !== s.dugum.id).map((d) => sadeAd(d.ad));
+          const altVar = (s.dugum.cocuklar?.length ?? 0) > 0;
+          const sinavHedef = altVar ? sinavYolu(s.dugum.id) : s.sorular.length > 0 ? `/?secim=${s.dugum.id}&baslat=1` : `/?secim=${s.dugum.id}`;
           return (
             <li>
               <span class="gys-dizin__no" aria-hidden="true">›</span>
               <span class="gys-dizin__ad">
-                <a href={sinavYolu(s.dugum.id)}>{sadeAd(s.dugum.ad)}</a>
+                <a href={sinavHedef}>{sadeAd(s.dugum.ad)}</a>
                 <small>{[...ara, `${s.dugum.sinavSoruSayisi} soru, ${s.dugum.sinavSureDk} dk, baraj ${s.dugum.gecmePuani}`].join(' · ')}</small>
               </span>
               <span class="gys-dizin__sag">
