@@ -622,7 +622,11 @@ if (root) {
   elDuzenBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
       duzen = (btn.dataset.dDuzen as 'f' | 'q') || 'f';
-      elDuzenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      elDuzenBtns.forEach((b) => {
+        const aktif = b === btn;
+        b.setAttribute('aria-pressed', String(aktif));
+        b.classList.toggle('btn--quiet', !aktif);
+      });
       kbCiz();
       dersSec(duzen === 'f' ? F_DERSLER[0] : Q_DERSLER[0]);
     })

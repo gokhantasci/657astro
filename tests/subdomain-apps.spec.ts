@@ -379,6 +379,44 @@ test('On Parmak ders çalışması (/on-parmak-app/dersler/) ilk tuşta sayacı 
   await expect(page.locator('[data-platform-sayac="onparmak"] [data-ps-toplam]')).toHaveText('2');
 });
 
+test('on-parmak-app/dersler F ve Q klavye düzeni butonlarında yalnızca seçili düzen basılı görünür', async ({ page }) => {
+  await page.route('**/_657-servis/api/platform-sayac*', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+      }),
+    })
+  );
+
+  await page.goto('/on-parmak-app/dersler/');
+
+  const btnF = page.locator('[data-d-duzen="f"]');
+  const btnQ = page.locator('[data-d-duzen="q"]');
+
+  await expect(btnF).toHaveAttribute('aria-pressed', 'true');
+  await expect(btnF).not.toHaveClass(/\bbtn--quiet\b/);
+  await expect(btnQ).toHaveAttribute('aria-pressed', 'false');
+  await expect(btnQ).toHaveClass(/\bbtn--quiet\b/);
+
+  await btnQ.click();
+  await expect(btnQ).toHaveAttribute('aria-pressed', 'true');
+  await expect(btnQ).not.toHaveClass(/\bbtn--quiet\b/);
+  await expect(btnF).toHaveAttribute('aria-pressed', 'false');
+  await expect(btnF).toHaveClass(/\bbtn--quiet\b/);
+
+  const fBg = await btnF.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const qBg = await btnQ.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(fBg).not.toBe(qBg);
+
+  await btnF.click();
+  await expect(btnF).toHaveAttribute('aria-pressed', 'true');
+  await expect(btnF).not.toHaveClass(/\bbtn--quiet\b/);
+  await expect(btnQ).toHaveAttribute('aria-pressed', 'false');
+  await expect(btnQ).toHaveClass(/\bbtn--quiet\b/);
+});
+
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));
