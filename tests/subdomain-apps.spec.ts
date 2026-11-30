@@ -502,3 +502,82 @@ test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', a
   await page.goto('/gys/?secim=yazi-isleri-muduru#gys-takvim');
   await expect(page).toHaveURL('https://gys.657.com.tr/?secim=yazi-isleri-muduru#gys-takvim');
 });
+
+test('On Parmak kişiselleştirilmiş paylaşım bağlantısı metin ve tercihlerle birebir açılır ve yeni yöntemler çalışır', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        enZorMetinler: [],
+      }),
+    })
+  );
+
+  await page.goto('/on-parmak-app/?id=zabit-katibi-2022-19&sure=3dk&mod=noktalamasiz&klavye=q');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 10000 });
+  await expect(page.locator('[data-op-grup]')).toHaveValue('pgm-2022');
+  await expect(page.locator('[data-op-metin]')).toHaveValue('18');
+  await expect(page.locator('[data-op-kalan]')).toHaveText('03:00');
+  await expect(page.locator('[data-op-mod="imlasiz"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-op-bilgi]')).toContainText('Paylaşılan bağlantı');
+
+  // Paylaşım kutusunu aç ve link üretimini doğrula
+  await page.locator('[data-op-paylas-ac]').click();
+  await expect(page.locator('[data-op-paylas-kutu]')).toBeVisible();
+  await expect(page.locator('[data-op-paylas-url]')).toHaveValue(/\?id=zabit-katibi-2022-19&sure=180&mod=imlasiz.*klavye=q/);
+
+  // Yeni rakip çalışma yöntemleri: Sık Kelime Akışı, Zayıf Tuşlarım ve Hece & Ritim
+  for (const [yontem, beklenenBilgi] of [
+    ['sik-kelime', 'Sık Kelime Akışı'],
+    ['zayif-tus', 'Zayıf Tuşlarım'],
+    ['hece', 'Hece & Digram Ritmi'],
+  ] as const) {
+    await page.locator(`[data-op-yontem="${yontem}"]`).click();
+    await expect(page.locator('[data-op-bilgi]')).toContainText(beklenenBilgi);
+    await expect(page.locator('[data-op-hedef] .op-w').first()).toBeVisible();
+  }
+});
+
+test('On Parmak 30 Türkçe F/Q dersi (/on-parmak-app/dersler/) ve Türkçe Klavye Oyunları (/on-parmak-app/oyunlar/) eksiksiz çalışır', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+      }),
+    })
+  );
+
+  // 30 Ders müfredatı
+  await page.goto('/on-parmak-app/dersler/');
+  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
+  await expect(page.locator('[data-d-liste]')).toContainText('Ders 25: Türkçe Tekerlemelerle Parmak Esnekliği');
+  await expect(page.locator('[data-d-liste]')).toContainText('Ders 30: Ustalık Sürümü');
+  await page.locator('[data-d-duzen="q"]').click();
+  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
+
+  // Yazma Oyunları: Kelime Yağmuru, Hız Jeti, Parmak Refleks + mobil taşma kontrolü
+  await page.goto('/on-parmak-app/oyunlar/');
+  await page.locator('[data-oyun-sec="jet"]').click();
+  await page.locator('[data-oyun-baslat]').click();
+  const ilkJetKelime = (await page.locator('.oyun-jet-hedef').textContent())?.trim() ?? '';
+  expect(ilkJetKelime.length).toBeGreaterThan(0);
+  await page.locator('[data-oyun-giris]').fill(ilkJetKelime);
+  await expect(page.locator('[data-oyun-puan]')).not.toHaveText('0');
+  await page.locator('[data-oyun-durdur]').click();
+  await expect(page.locator('[data-oyun-sonuc]')).toBeVisible();
+
+  await page.locator('[data-oyun-sec="refleks"]').click();
+  await page.locator('[data-oyun-baslat]').click();
+  const refleksHedef = (await page.locator('[data-oyun-refleks-hedef]').textContent())?.trim() ?? '';
+  expect(refleksHedef.length).toBeGreaterThan(0);
+  await page.locator('[data-oyun-giris]').fill(refleksHedef);
+  await expect(page.locator('[data-oyun-puan]')).not.toHaveText('0');
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

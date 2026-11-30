@@ -205,6 +205,116 @@ const F_DERSLER: Ders[] = [
       { ad: 'Seviye 3: Final Sınav Provası', metin: 'adalet devletin temelidir hukuk devleti insan haklarına saygılı bu hak ve özgürlükleri koruyup güçlendiren her eylem ve işlemi hukuka uygun olan devlettir zabıt katibi duruşma tutanaklarını eksiksiz ve hatasız yazar' },
     ],
   },
+  {
+    id: 'f-20', duzen: 'f', baslik: 'Ders 20: Türkçe Sesli & İkili Harf (Digram) Akışı',
+    aciklama: 'Türkçede en sık art arda gelen harf ikilileri (ar, er, la, le, da, de, ka, ke) ile ritim.',
+    tuslar: 'ar er la le da de ka ke ma me',
+    seviyeler: [
+      { ad: 'Seviye 1: İkili Sesli-Sessiz Akışı', metin: 'ar er ir or ur la le li lo da de di ka ke ki ma me mi na ne ni ra re ri ta te ti ya ye yi' },
+      { ad: 'Seviye 2: Hızlı Kök-Ek Geçişleri', metin: 'kararlar kanunlar belgeler dosyalar hakimler savcılar katipler tanıklar memurlar kurallar duruşmalar' },
+      { ad: 'Seviye 3: Çapraz El Digramları', metin: 'ara karar gereği taraflara tebligat çıkarılarak belgelerin ve ek raporların dosyaya sunulmasına karar verildi' },
+    ],
+  },
+  {
+    id: 'f-21', duzen: 'f', baslik: 'Ders 21: İkiz ve Noktalı Türkçe Harfler',
+    aciklama: 'Yazarken en sık karıştırılan ğ-g, ş-s, ç-c, ö-o, ü-u, ı-i geçişleri.',
+    tuslar: 'ğ g ş s ç c ö o ü u ı i',
+    seviyeler: [
+      { ad: 'Seviye 1: İkiz Harf Kontrastı', metin: 'ağaç ağır dağ bağ sağ çağ yağ şeker şube şart şahit çaba çare seçim çözüm örnek ödev ölçü ücret üye' },
+      { ad: 'Seviye 2: I ve İ Ayrımı', metin: 'sıkı silgi ılık ilik kırık kirik yazılı yazılım kayıtlı kayıp sayı sayılı yıllık yıllar bilgi bildiri' },
+      { ad: 'Seviye 3: Noktalı Harf Akışı', metin: 'öğle saatinde görüşülen şüpheli şahsın şikâyeti üzerine çözüm üretilip güçlükler kısa sürede aşıldı' },
+    ],
+  },
+  {
+    id: 'f-22', duzen: 'f', baslik: 'Ders 22: Türkçe Yapım ve Çekim Ekleri Kampı',
+    aciklama: 'Uzun kelimelerin sonundaki -lık, -madan, -dıkça, -bilmek eklerini tek hamlede yazma.',
+    tuslar: '-lık -lik -madan -dıkça -mektedir',
+    seviyeler: [
+      { ad: 'Seviye 1: Sık Kullanılan Ekler', metin: 'adaletlik başkanlık bakanlık memurluk katiplik yöneticilik sorumluluk zorunluluk tarafsızlık bağımsızlık' },
+      { ad: 'Seviye 2: Fiil Çekim Ekleri', metin: 'beklemeksizin gecikmeden incelendikçe değerlendirilmektedir kararlaştırılmıştır uygulanabilmektedir' },
+      { ad: 'Seviye 3: Ek Zinciri Paragrafı', metin: 'yönetmelikte öngörüldüğü şekilde hazırlanabilecek belgelerin süresinde gönderilmemesi halinde sorumluluk doğar' },
+    ],
+  },
+  {
+    id: 'f-23', duzen: 'f', baslik: 'Ders 23: Yüzük ve Serçe Parmak Güçlendirme',
+    aciklama: 'En zayıf iki parmağın harflerini (ş, ü, y, l, u, p, z, ö, ç) hızlandırma.',
+    tuslar: 'ş ü y l u p ö ç z',
+    seviyeler: [
+      { ad: 'Seviye 1: Temel Güçlendirme', metin: 'şule şükür uyku uşak yulaf yumak pınar paket pazar özet özür çözüm çizelge zabıt zarf zümre şeffaf' },
+      { ad: 'Seviye 2: Çapraz Serçe Geçişi', metin: 'şüpheli şahıs yüzünden yürütülen soruşturma sonucunda yazılım çözümleriyle süreç hızlıca tamamlandı' },
+      { ad: 'Seviye 3: Dayanıklılık Serisi', metin: 'ülkemiz yüksek yargı organları uyum ve özen içinde çalışarak çözüm odaklı uygulamaları yürürlüğe koyar' },
+    ],
+  },
+  {
+    id: 'f-24', duzen: 'f', baslik: 'Ders 24: Uzun ve Birleşik Türkçe Kelimeler',
+    aciklama: '14–24 harfli resmî metin kelimelerini takılmadan bölmeden yazma.',
+    tuslar: 'Uzun Kelime Kondisyonu',
+    seviyeler: [
+      { ad: 'Seviye 1: 12–16 Harfli Kelimeler', metin: 'değerlendirme görevlendirme kesinleştirme sınıflandırma yetkilendirme bilgilendirme belgelendirme' },
+      { ad: 'Seviye 2: 17+ Harfli Ağır Kelimeler', metin: 'soruşturulabilmektedir görevlendirilebilecekleri kararlaştırılmamıştır gerçekleştirilebilecektir' },
+      { ad: 'Seviye 3: Resmî Metin Kondisyonu', metin: 'cumhuriyet başsavcılığınca yürütülen soruşturmalarda delillerin hukuka uygun değerlendirilmesi esastır' },
+    ],
+  },
+  {
+    id: 'f-25', duzen: 'f', baslik: 'Ders 25: Türkçe Tekerlemelerle Parmak Esnekliği',
+    aciklama: 'Benzer ses ve hece tekrarlarıyla el koordinasyonu ve refleks hızı.',
+    tuslar: 'Türkçe Tekerlemeler',
+    seviyeler: [
+      { ad: 'Seviye 1: Klasik Kısa Tekerlemeler', metin: 'şu köşe yaz köşesi şu köşe kış köşesi ortada su şişesi al bu takatukaları takatukacıya götür' },
+      { ad: 'Seviye 2: Sessiz Harf Tekrarları', metin: 'bir berber bir berbere gel beraber bir berber dükkanı açalım demiş kartal kalkar dal sarkar dal sarkar kartal kalkar' },
+      { ad: 'Seviye 3: Hızlı Ritim Tekerlemeleri', metin: 'dal sarkar kartal kalkar kartal kalkar dal sarkar kırk küp kırkının da kulpu kırık küp pınar başında pırasa' },
+    ],
+  },
+  {
+    id: 'f-26', duzen: 'f', baslik: 'Ders 26: Zabıt & İcra Kâtipliği Çekirdek Kalıpları',
+    aciklama: 'Duruşma zaptı, ara karar ve icra takip metinlerinde en sık geçen kalıplar.',
+    tuslar: 'Kâtiplik Kalıpları',
+    seviyeler: [
+      { ad: 'Seviye 1: Duruşma Kalıpları', metin: 'gereği düşünüldü açık duruşmaya son verildi dosya incelendi taraf vekillerinin yüzüne karşı karar verildi' },
+      { ad: 'Seviye 2: İcra Kâtipliği Kalıpları', metin: 'ödeme emri icra emri haciz tutanağı takibin kesinleşmesi itirazın iptali menfi tespit istihkak davası' },
+      { ad: 'Seviye 3: Tam Tutanak Akışı', metin: 'belirli gün ve saatte celse açıldı davacı vekili ile davalı vekili hazır bulundu açık yargılamaya devam olundu' },
+    ],
+  },
+  {
+    id: 'f-27', duzen: 'f', baslik: 'Ders 27: UYAP ve Resmî Yazışma İfadeleri',
+    aciklama: 'Müzekkere, talimat ve elektronik tebligat yazışmalarında hız kazanımı.',
+    tuslar: 'UYAP Resmî Yazışma',
+    seviyeler: [
+      { ad: 'Seviye 1: Müzekkere Başlangıçları', metin: 'ilgi sayılı yazınız gereğince mahkememiz dosyasına gönderilen evrakın sureti ekte sunulmuştur arz ederim' },
+      { ad: 'Seviye 2: Talimat ve Tebligat', metin: 'elektronik tebligat adresi üzerinden yapılan bildirim usulüne uygun olup kesin süre ihtarı açıkça yazılmıştır' },
+      { ad: 'Seviye 3: Yazışma Bütünlüğü', metin: 'istinaf kanun yolu açık olmak üzere verilen gerekçeli kararın taraflara tebliğine ve dosyanın arşivlenmesine' },
+    ],
+  },
+  {
+    id: 'f-28', duzen: 'f', baslik: 'Ders 28: Esas, Karar ve Kanun Numaraları',
+    aciklama: 'E., K., tarih ve kanun madde sayılarını yazarken ritmi kaybetmeme.',
+    tuslar: '0-9 / . - E. K.',
+    seviyeler: [
+      { ad: 'Seviye 1: Esas ve Karar Numaraları', metin: '2026/145 E. 2026/312 K. 2025/1089 E. 2024/774 K. 2023/42 Talimat 2022/19 Müteferrik' },
+      { ad: 'Seviye 2: Kanun Maddeleri', metin: '6100 sayılı HMK 119, 150, 320 maddeleri ile 5271 sayılı CMK 231 ve 2004 sayılı İİK 62 maddesi uyarınca' },
+      { ad: 'Seviye 3: Tarih ve Süre Kayıtları', metin: '01.12.2026 tarihli celsede 14 gün ve 2 hafta kesin süre verilerek duruşmanın 18.01.2027 gününe bırakılmasına' },
+    ],
+  },
+  {
+    id: 'f-29', duzen: 'f', baslik: 'Ders 29: 10FastFingers Tarzı En Sık 200 Türkçe Kelime',
+    aciklama: 'Türkçede en yüksek frekanslı 200 kelimede maksimum WPM/DBK hızı.',
+    tuslar: 'Top-200 Türkçe Kelime',
+    seviyeler: [
+      { ad: 'Seviye 1: İlk 70 Çekirdek Kelime', metin: 've bir bu da de için ile olarak daha çok ne gibi ama ancak veya ise kadar göre sonra önce her tüm kendi yıl gün zaman' },
+      { ad: 'Seviye 2: Günlük & İş Kelimeleri', metin: 'alan bilgi durum düzen evrak genel görev hata hedef hizmet iş karar kayıt kural kurum metin onay oran örnek özet' },
+      { ad: 'Seviye 3: Hız Akışı Sprinti', metin: 'her aday düzenli çalışma ile kısa sürede yüksek hıza ulaşabilir çünkü tekrarlanan doğru vuruşlar kas hafızasını kalıcı kılar' },
+    ],
+  },
+  {
+    id: 'f-30', duzen: 'f', baslik: 'Ders 30: Ustalık Sürümü — 120+ Net Şampiyonluk Provası',
+    aciklama: '3 dakikada 120 net kelime ve %99+ doğruluk hedefleyen kesintisiz sınav provası.',
+    tuslar: 'Tüm Müfredat · 120+ DKS Hedefi',
+    seviyeler: [
+      { ad: 'Seviye 1: Yüksek Tempo Isınma', metin: 'hukukun üstünlüğü ve yargının bağımsızlığı ilkeleri doğrultusunda yürütülen tüm adli hizmetlerde sürat ve doğruluk temel esastır' },
+      { ad: 'Seviye 2: İmlasız Kâtiplik Maratonu', metin: 'cumhuriyet savcısının talimatı doğrultusunda toplanan deliller değerlendirilerek soruşturma evrakı eksiksiz biçimde düzenlenip yetkili mahkemeye tevdi edildi' },
+      { ad: 'Seviye 3: Şampiyonluk Testi', metin: 'adalet teşkilatında görev yapan her zabıt ve icra katibi verilen metni göz ucuyla önceden tarayarak parmaklarını hiç kaldırmadan sabit ve kararlı bir ritimle yüz yirmi net kelimenin üzerine çıkabilir' },
+    ],
+  },
 ];
 
 // Türkçe Q Klavye için aynı 19 ders × 3 seviye müfredatı (ilk 8 ders Q tuş dizilimine göre uyarlanmış)

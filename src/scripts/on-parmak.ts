@@ -19,11 +19,20 @@ import {
 } from '../lib/klavye-analiz';
 import {
   bloklaraBol,
+  heceRitmiUret,
   metinIdCoz,
+  sikKelimeAkisiUret,
   tempoHedefKelimeIdx,
+  zayifTusCalismasiUret,
   zorKelimelerCikar,
   type CalismaYontemi,
 } from '../lib/klavye-calisma-modlari';
+import {
+  paylasimOzeti,
+  paylasimParamsOku,
+  paylasimSorgusuOlustur,
+  type PaylasimAyarlari,
+} from '../lib/klavye-paylasim';
 import { yerelYol } from '../lib/site-yolu';
 
 interface MetinOge {
@@ -81,6 +90,7 @@ const HATA_ETIKETLERI: Record<string, string> = {
 
 const STORAGE_KEY = '657:onparmak:gecmis';
 const STATS_KEY = '657:onparmak:metin-istatistik';
+const ZAYIF_TUS_KEY = '657:onparmak:zayif-tuslar';
 const SES_KEY = '657:onparmak:ses';
 const SINAV_AYAR_KEY = '657:onparmak:sinav-ayarlari';
 const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
@@ -118,6 +128,12 @@ if (root) {
   const elOzelKutu = root.querySelector<HTMLElement>('[data-op-ozel-kutu]')!;
   const elOzelAlan = root.querySelector<HTMLTextAreaElement>('[data-op-ozel-metin]')!;
   const elOzelUygula = root.querySelector<HTMLButtonElement>('[data-op-ozel-uygula]')!;
+  const elPaylasBtn = root.querySelector<HTMLButtonElement>('[data-op-paylas-ac]');
+  const elPaylasKutu = root.querySelector<HTMLElement>('[data-op-paylas-kutu]');
+  const elPaylasUrl = root.querySelector<HTMLInputElement>('[data-op-paylas-url]');
+  const elPaylasOzet = root.querySelector<HTMLElement>('[data-op-paylas-ozet]');
+  const elPaylasKopyala = root.querySelector<HTMLButtonElement>('[data-op-paylas-kopyala]');
+  const elPaylasDurum = root.querySelector<HTMLElement>('[data-op-paylas-durum]');
   const elSureBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-sure]')];
   const elOturumModuBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-oturum-modu]')];
   const elYontemBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-yontem]')];
@@ -250,6 +266,98 @@ if (root) {
   let tamEkranTeklifEdildi = false;
   let oturumSayildi = false;
   let aktifOturumIstekId: string | null = null;
+  let kullaniciAyarDegistirdi = false;
+  let aktifPaylasimNotu = '';
+
+  function zayifTuslariOku(): string[] {
+    try {
+      const veriMap = JSON.parse(localStorage.getItem(ZAYIF_TUS_KEY) || '{}') as Record<string, number>;
+      return Object.entries(veriMap)
+        .sort((a, b) => b[1] - a[1])
+        .map(([tus]) => tus);
+    } catch {
+      return [];
+    }
+  }
+
+  function zayifTuslariKaydet(yeni: { tus: string; hata: number }[]) {
+    if (!yeni.length) return;
+    try {
+      const mevcut = JSON.parse(localStorage.getItem(ZAYIF_TUS_KEY) || '{}') as Record<string, number>;
+      for (const item of yeni) {
+        const key = item.tus.toLocaleLowerCase('tr-TR');
+        if (key.length !== 1) continue;
+        mevcut[key] = (mevcut[key] ?? 0) + item.hata;
+      }
+      localStorage.setItem(ZAYIF_TUS_KEY, JSON.stringify(mevcut));
+    } catch {
+      /* depolama yoksa geç */
+    }
+  }
+
+  function guncelPaylasimAyarlari(): PaylasimAyarlari {
+    return {
+      grupId: aktifGrupId,
+      metinIdx: aktifMetinIdx,
+      sureSaniye,
+      yazimModu,
+      calismaYontemi,
+      ekranModu: gorunumModu,
+      klavyeDuzeni,
+      oturumModu,
+      tempoDbk,
+      silmeKilidi: silmeKilitli,
+    };
+  }
+
+  function guncelPaylasimBilgisi(): { url: string; sorgu: string; ozet: string } {
+    const ayar = guncelPaylasimAyarlari();
+    const sorgu = paylasimSorgusuOlustur(ayar);
+    const taban = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : 'https://onparmak.657.com.tr/';
+    const grup = veri?.gruplar.find((g) => g.id === aktifGrupId);
+    const oge = grup?.ogeler[aktifMetinIdx];
+    const metinAd = oge ? `${grup?.baslik ?? aktifGrupId} · #${aktifMetinIdx + 1}` : aktifGrupId;
+    return {
+      url: `${taban}${sorgu}`,
+      sorgu,
+      ozet: paylasimOzeti(ayar, metinAd),
+    };
+  }
+
+  function paylasimKutusuGuncelle(urlSenkronla = false) {
+    if (!veri) return;
+    const { url, sorgu, ozet } = guncelPaylasimBilgisi();
+    if (elPaylasUrl) elPaylasUrl.value = url;
+    if (elPaylasOzet) elPaylasOzet.textContent = ozet;
+    if (urlSenkronla && typeof window !== 'undefined' && ozelHamMetin === null) {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${sorgu}`);
+      } catch {
+        /* replaceState kısıtlıysa geç */
+      }
+    }
+  }
+
+  async function paylasimBaglantisiniKopyala(durumEl: HTMLElement | null = elPaylasDurum) {
+    const { url, ozet } = guncelPaylasimBilgisi();
+    let basarili = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      basarili = true;
+    } catch {
+      if (elPaylasUrl && elPaylasKutu && !elPaylasKutu.hidden) {
+        elPaylasUrl.focus();
+        elPaylasUrl.select();
+        basarili = document.execCommand?.('copy') ?? false;
+      }
+    }
+    if (durumEl) {
+      durumEl.textContent = basarili
+        ? `Bağlantı kopyalandı ✓ (${ozet})`
+        : 'Bağlantıyı yukarıdaki kutudan seçip kopyalayabilirsiniz.';
+      durumEl.hidden = false;
+    }
+  }
 
   function yeniIstekId(): string {
     if (typeof globalThis.crypto?.randomUUID === 'function') {
@@ -534,10 +642,13 @@ if (root) {
       tamamla: 'Metni Bitirme (Kronometre ↑)',
       blok: `Parça Odak · Blok ${aktifBlokIdx + 1} / ${Math.max(1, bloklar.length)}`,
       zor: 'Zor Kelimeler Kampı (Seçili metinden)',
+      'sik-kelime': 'Sık Kelime Akışı (10FastFingers Tarzı)',
+      'zayif-tus': 'Zayıf Tuşlarım (Adaptif Pratik)',
+      hece: 'Hece & Digram Ritmi',
       hatasiz: 'Hatasız Ritim (Doğru tuş beklenir)',
       dikte: 'Sesli Dikte (Dinleyerek yaz)',
     };
-    const metin = yontemMesaj[calismaYontemi] ?? '';
+    const metin = yontemMesaj[calismaYontemi] ?? (aktifPaylasimNotu || '');
     elBilgi.textContent = metin;
     elBilgi.hidden = !metin;
   }
@@ -588,6 +699,12 @@ if (root) {
       hedefMetin = bloklar[0];
     } else if (oturumModu !== 'sinav' && calismaYontemi === 'zor') {
       hedefMetin = zorKelimelerCikar(tamKaynakMetin, 90);
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'sik-kelime') {
+      hedefMetin = sikKelimeAkisiUret(tamKaynakMetin, 120);
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'zayif-tus') {
+      hedefMetin = zayifTusCalismasiUret(tamKaynakMetin, zayifTuslariOku(), 100);
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'hece') {
+      hedefMetin = heceRitmiUret(tamKaynakMetin, 120);
     } else {
       hedefMetin = tamKaynakMetin;
     }
@@ -595,6 +712,7 @@ if (root) {
     elKaynakBilgi.textContent = bilgi;
     sifirla(false);
     bilgiBadgeGuncelle();
+    paylasimKutusuGuncelle(kullaniciAyarDegistirdi);
     void metinSayaciniGuncelle();
   }
 
@@ -1363,6 +1481,7 @@ if (root) {
 
     canliMetrikleriGuncelle();
     gecmisKaydet(sonuc);
+    zayifTuslariKaydet(sonuc.zayifTuslar);
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
   }
@@ -1605,6 +1724,7 @@ if (root) {
       <div class="panel__head">
         <h2>Uygulama Sonuç Tutanağı</h2>
         <div class="op-sonuc__eylem">
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-sonuc-paylas>Bu Ayarlarla Link Paylaş 🔗</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-yazdir>Tutanağı yazdır</button>
           <button type="button" class="btn btn--kucuk" data-op-tekrar>Aynı metinle tekrar dene</button>
         </div>
@@ -1715,6 +1835,16 @@ if (root) {
 
     elSonuc.querySelector('[data-op-tekrar]')?.addEventListener('click', () => sifirla(true));
     elSonuc.querySelector('[data-op-yazdir]')?.addEventListener('click', () => window.print());
+    elSonuc.querySelector('[data-op-sonuc-paylas]')?.addEventListener('click', (ev) => {
+      const btn = ev.currentTarget as HTMLButtonElement;
+      if (elPaylasKutu) elPaylasKutu.hidden = false;
+      elPaylasBtn?.setAttribute('aria-expanded', 'true');
+      void paylasimBaglantisiniKopyala(elPaylasDurum);
+      btn.textContent = 'Bağlantı Kopyalandı ✓';
+      setTimeout(() => {
+        btn.textContent = 'Bu Ayarlarla Link Paylaş 🔗';
+      }, 2400);
+    });
     elSonuc.querySelector('[data-op-hiz-calis]')?.addEventListener('click', () => {
       const harfler = analiz.enYavasHarfler.map((h) => h.tus);
       harflerdenOzelEgzersizBaslat(
@@ -1764,6 +1894,8 @@ if (root) {
 
   // Event bindings
   elGrup.addEventListener('change', () => {
+    kullaniciAyarDegistirdi = true;
+    aktifPaylasimNotu = '';
     ozelHamMetin = null;
     aktifGrupId = elGrup.value;
     aktifMetinIdx = 0;
@@ -1772,6 +1904,8 @@ if (root) {
   });
 
   elMetin.addEventListener('change', () => {
+    kullaniciAyarDegistirdi = true;
+    aktifPaylasimNotu = '';
     ozelHamMetin = null;
     aktifMetinIdx = Number(elMetin.value) || 0;
     metniYukle();
@@ -1803,11 +1937,47 @@ if (root) {
     if (odakla) elGiris.focus();
   }
 
-  elOncekiMetin?.addEventListener('click', () => metinAdimi(-1));
-  elSonrakiMetin?.addEventListener('click', () => metinAdimi(1));
+  elOncekiMetin?.addEventListener('click', () => {
+    kullaniciAyarDegistirdi = true;
+    aktifPaylasimNotu = '';
+    metinAdimi(-1);
+  });
+  elSonrakiMetin?.addEventListener('click', () => {
+    kullaniciAyarDegistirdi = true;
+    aktifPaylasimNotu = '';
+    metinAdimi(1);
+  });
 
-  elRastgele.addEventListener('click', () => baskaMetinSecVeBasla(false));
-  elBaskaMetin?.addEventListener('click', () => baskaMetinSecVeBasla(true));
+  elRastgele.addEventListener('click', () => {
+    kullaniciAyarDegistirdi = true;
+    aktifPaylasimNotu = '';
+    baskaMetinSecVeBasla(false);
+  });
+  elBaskaMetin?.addEventListener('click', () => {
+    kullaniciAyarDegistirdi = true;
+    aktifPaylasimNotu = '';
+    baskaMetinSecVeBasla(true);
+  });
+
+  elPaylasBtn?.addEventListener('click', () => {
+    if (!elPaylasKutu) return;
+    const acilacak = elPaylasKutu.hidden;
+    elPaylasKutu.hidden = !acilacak;
+    elPaylasBtn.setAttribute('aria-expanded', String(acilacak));
+    if (acilacak) {
+      paylasimKutusuGuncelle(false);
+      elPaylasUrl?.focus();
+      elPaylasUrl?.select();
+    }
+  });
+
+  elPaylasKopyala?.addEventListener('click', () => {
+    void paylasimBaglantisiniKopyala(elPaylasDurum);
+  });
+
+  elPaylasUrl?.addEventListener('click', () => {
+    elPaylasUrl.select();
+  });
 
   elOzelBtn.addEventListener('click', () => {
     elOzelKutu.hidden = !elOzelKutu.hidden;
@@ -1825,14 +1995,17 @@ if (root) {
 
   elSureBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
+      kullaniciAyarDegistirdi = true;
       elSureBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       sureSaniye = Number(btn.dataset.opSure) || 180;
       sifirla(false);
+      paylasimKutusuGuncelle(true);
     })
   );
 
   elModBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
+      kullaniciAyarDegistirdi = true;
       elModBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       yazimModu = (btn.dataset.opMod as YazimModu) || 'imlasiz';
       metniYukle();
@@ -1859,16 +2032,19 @@ if (root) {
   elYontemBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
       if (oturumModu === 'sinav') return;
+      kullaniciAyarDegistirdi = true;
       calismaYontemiUygula((btn.dataset.opYontem as CalismaYontemi) || 'standart');
     })
   );
 
   elGorunumBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
+      kullaniciAyarDegistirdi = true;
       elGorunumBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       gorunumModu = (btn.dataset.opGorunum as GorunumModu) || 'klasik';
       root.dataset.gorunum = gorunumModu;
       hedefEkraniCiz();
+      paylasimKutusuGuncelle(true);
     })
   );
 
@@ -1877,12 +2053,16 @@ if (root) {
   });
 
   elSilmeKilitChk?.addEventListener('change', () => {
+    kullaniciAyarDegistirdi = true;
     silmeKilitli = elSilmeKilitChk.checked;
+    paylasimKutusuGuncelle(true);
   });
 
   elTempoSec?.addEventListener('change', () => {
+    kullaniciAyarDegistirdi = true;
     tempoDbk = Number(elTempoSec.value) || 0;
     hedefEkraniCiz();
+    paylasimKutusuGuncelle(true);
   });
 
   elDikteHizSec?.addEventListener('change', () => {
@@ -1904,9 +2084,11 @@ if (root) {
 
   elKlavyeBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
+      kullaniciAyarDegistirdi = true;
       elKlavyeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       klavyeDuzeni = (btn.dataset.opKlavyeDuzen as KlavyeDuzeni) || 'f';
       klavyeCiz();
+      paylasimKutusuGuncelle(true);
     })
   );
 
@@ -2252,7 +2434,7 @@ if (root) {
         opt.textContent = `${g.baslik} (${g.ogeler.length} metin)`;
         elGrup.append(opt);
       }
-      // URL query parametrelerini uygula (?grup=pgm-2026&metin=3 veya ?id=zabit-katibi-2022-19&yontem=blok&ekran=satirici)
+      // URL query parametrelerini uygula (?id=zabit-katibi-2022-19&sure=180&mod=imlasiz&klavye=f)
       const params = new URLSearchParams(window.location.search);
       const qId = metinIdCoz(params.get('id'), paket.gruplar);
       const qGrup = params.get('grup');
@@ -2271,18 +2453,49 @@ if (root) {
       elGrup.value = aktifGrupId;
       metinListesiniDoldur();
 
-      const qYontem = params.get('yontem') as CalismaYontemi | null;
-      if (qYontem && elYontemBtns.some((b) => b.dataset.opYontem === qYontem)) {
-        calismaYontemi = qYontem;
-        elYontemBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opYontem === qYontem)));
-        if (elDikteKap) elDikteKap.hidden = qYontem !== 'dikte';
-        if (elDikteTekrar) elDikteTekrar.hidden = qYontem !== 'dikte';
+      const paylasilan = paylasimParamsOku(params);
+      if (paylasilan.sure) {
+        sureSaniye = paylasilan.sure;
+        kalanSaniye = paylasilan.sure;
+        elSureBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.opSure) === sureSaniye)));
       }
-      const qEkran = params.get('ekran') as GorunumModu | null;
-      if (qEkran && elGorunumBtns.some((b) => b.dataset.opGorunum === qEkran)) {
-        gorunumModu = qEkran;
-        root.dataset.gorunum = qEkran;
-        elGorunumBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opGorunum === qEkran)));
+      if (paylasilan.mod) {
+        yazimModu = paylasilan.mod;
+        elModBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opMod === yazimModu)));
+      }
+      if (paylasilan.yontem && elYontemBtns.some((b) => b.dataset.opYontem === paylasilan.yontem)) {
+        calismaYontemi = paylasilan.yontem;
+        elYontemBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opYontem === calismaYontemi)));
+        if (elDikteKap) elDikteKap.hidden = calismaYontemi !== 'dikte';
+        if (elDikteTekrar) elDikteTekrar.hidden = calismaYontemi !== 'dikte';
+      }
+      if (paylasilan.ekran && elGorunumBtns.some((b) => b.dataset.opGorunum === paylasilan.ekran)) {
+        gorunumModu = paylasilan.ekran;
+        root.dataset.gorunum = gorunumModu;
+        elGorunumBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opGorunum === gorunumModu)));
+      }
+      if (paylasilan.klavye) {
+        klavyeDuzeni = paylasilan.klavye;
+        elKlavyeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opKlavyeDuzen === klavyeDuzeni)));
+        klavyeCiz();
+      }
+      if (paylasilan.tempo !== null) {
+        tempoDbk = paylasilan.tempo;
+        if (elTempoSec) elTempoSec.value = String(tempoDbk);
+      }
+      if (paylasilan.silme !== null) {
+        silmeKilitli = paylasilan.silme;
+        if (elSilmeKilitChk) elSilmeKilitChk.checked = silmeKilitli;
+      }
+      if (paylasilan.oturum) {
+        oturumModu = paylasilan.oturum;
+        elSahne.dataset.oturumModu = oturumModu;
+        elSahne.dataset.sureGizli = String(oturumModu === 'sinav' && !sinavSureGoster);
+        elOturumModuBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opOturumModu === oturumModu)));
+      }
+
+      if (qId || qGrup || paylasilan.sure || paylasilan.mod || paylasilan.yontem) {
+        aktifPaylasimNotu = `Paylaşılan bağlantı · ${guncelPaylasimBilgisi().ozet}`;
       }
 
       metniYukle();

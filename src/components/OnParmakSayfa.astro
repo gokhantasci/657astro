@@ -19,6 +19,7 @@ const opNav = [
   { href: '/', label: '3 Dk Sınav' },
   { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
   { href: '/dersler/', label: 'F/Q Dersler' },
+  { href: '/oyunlar/', label: 'Yazma Oyunları' },
   { href: '/arsiv/', label: '521 Metin Arşivi' },
   { href: '/kriterler/', label: 'Kriterler' },
 ];
@@ -123,7 +124,21 @@ const jsonLd = [
         <div class="op-alan op-alan--butonlar">
           <button type="button" class="btn btn--quiet" data-op-rastgele>Rastgele metin</button>
           <button type="button" class="btn btn--quiet" data-op-ozel-ac>Özel metin</button>
+          <button type="button" class="btn btn--quiet" data-op-paylas-ac aria-expanded="false">Paylaş 🔗</button>
         </div>
+      </div>
+
+      <div class="op-ozel-kutu op-paylas-kutu" data-op-paylas-kutu hidden>
+        <div class="op-paylas-kutu__ust">
+          <strong>Bu Metni ve Ayarları Başkasıyla Paylaş</strong>
+          <span class="op-paylas-ozet" data-op-paylas-ozet>Seçili metin, süre ve yazım moduyla doğrudan açılan bağlantı</span>
+        </div>
+        <div class="op-paylas-kutu__satir">
+          <label class="visually-hidden" for="op-paylas-url">Paylaşılabilir çalışma bağlantısı</label>
+          <input id="op-paylas-url" type="url" readonly data-op-paylas-url value="https://onparmak.657.com.tr/" />
+          <button type="button" class="btn btn--kucuk" data-op-paylas-kopyala>Bağlantıyı Kopyala</button>
+        </div>
+        <p class="op-paylas-durum" data-op-paylas-durum aria-live="polite" hidden></p>
       </div>
 
       <div class="op-ozel-kutu" data-op-ozel-kutu hidden>
@@ -148,6 +163,9 @@ const jsonLd = [
           <button type="button" class="op-pill" data-op-yontem="tamamla" aria-pressed="false">Metni Bitirme ↑</button>
           <button type="button" class="op-pill" data-op-yontem="blok" aria-pressed="false">Parça Parça (15)</button>
           <button type="button" class="op-pill" data-op-yontem="zor" aria-pressed="false">Zor Kelimeler</button>
+          <button type="button" class="op-pill" data-op-yontem="sik-kelime" aria-pressed="false">Sık Kelime Akışı</button>
+          <button type="button" class="op-pill" data-op-yontem="zayif-tus" aria-pressed="false">Zayıf Tuşlarım</button>
+          <button type="button" class="op-pill" data-op-yontem="hece" aria-pressed="false">Hece &amp; Ritim</button>
           <button type="button" class="op-pill" data-op-yontem="hatasiz" aria-pressed="false">Hatasız Ritim</button>
           <button type="button" class="op-pill" data-op-yontem="dikte" aria-pressed="false">Sesli Dikte</button>
         </div>
@@ -155,6 +173,7 @@ const jsonLd = [
         <div class="op-grup-btn" role="group" aria-label="Sınav süresi">
           <span class="op-etiket">Süre:</span>
           {[
+            { sn: 30, ad: '0:30' },
             { sn: 60, ad: '1:00' },
             { sn: 120, ad: '2:00' },
             { sn: 180, ad: '3:00' },
@@ -494,6 +513,12 @@ const jsonLd = [
 .op-ozel-kutu label{font-size:var(--text-sm);font-weight:600;}
 .op-ozel-kutu textarea{width:100%;padding:var(--space-sm);}
 .op-ozel-kutu__alt{display:flex;justify-content:flex-end;}
+.op-paylas-kutu{border-radius:var(--radius-sm);gap:var(--space-xs);}
+.op-paylas-kutu__ust{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-xs);font-size:var(--text-sm);}
+.op-paylas-ozet{font-size:var(--text-xs);color:var(--color-muted);}
+.op-paylas-kutu__satir{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:stretch;}
+.op-paylas-kutu__satir input{flex:1 1 20rem;min-width:0;min-height:40px;padding-inline:var(--space-sm);border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-paper);color:var(--color-ink);font-size:var(--text-xs);font-family:var(--font-mono,monospace);}
+.op-paylas-durum{margin:0;font-size:var(--text-xs);font-weight:600;color:var(--color-accent-text);}
 .op-ayarlar__serit{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--space-lg);align-items:center;padding-top:var(--space-sm);border-top:1px solid var(--color-rule);}
 .op-grup-btn{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
 .op-etiket{font-size:var(--text-xs);font-weight:600;color:var(--color-muted);margin-right:4px;}

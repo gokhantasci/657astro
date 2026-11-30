@@ -1,4 +1,4 @@
-// On Parmak Klavye Sınavı alternatif metin çalışma yöntemleri için saf yardımcı fonksiyonlar.
+// On Parmak Klavye Sınavı alternatif metin çalışma yöntemleri ve Türkçe kelime havuzları.
 
 export type CalismaYontemi =
   | 'standart'
@@ -6,12 +6,50 @@ export type CalismaYontemi =
   | 'blok'
   | 'zor'
   | 'hatasiz'
-  | 'dikte';
+  | 'dikte'
+  | 'sik-kelime'
+  | 'zayif-tus'
+  | 'hece';
 
 export interface MetinGrupOzet {
   id: string;
   ogeler: { ad: string; t: number; k: number }[];
 }
+
+/** 10FastFingers tarzı en sık kullanılan çekirdek Türkçe ve kâtiplik kelimeleri havuzu. */
+export const EN_SIK_TURKCE_KELIMELER: readonly string[] = [
+  've', 'bir', 'bu', 'da', 'de', 'için', 'ile', 'olarak', 'daha', 'çok',
+  'ama', 'ancak', 'veya', 'ise', 'kadar', 'göre', 'sonra', 'önce', 'her', 'tüm',
+  'karar', 'kanun', 'mahkeme', 'dosya', 'dava', 'taraf', 'hakim', 'savcı', 'katip', 'zabıt',
+  'icra', 'tebligat', 'rapor', 'bilirkişi', 'tanık', 'delil', 'hüküm', 'gerekçe', 'dilekçe', 'duruşma',
+  'tarih', 'sayılı', 'madde', 'fıkra', 'bent', 'uyarınca', 'gereğince', 'nedeniyle', 'kapsamında', 'ilişkin',
+  'adalet', 'bakanlık', 'personel', 'genel', 'müdürlük', 'kurul', 'komisyon', 'atama', 'görev', 'yetki',
+  'başvuru', 'belge', 'bilgi', 'bütçe', 'ceza', 'cevap', 'çaba', 'çalışma', 'çözüm', 'değer',
+  'durum', 'düzen', 'emek', 'evrak', 'faiz', 'fark', 'gecikme', 'geçici', 'gider', 'harç',
+  'hata', 'hedef', 'hizmet', 'hukuk', 'iddia', 'ihbar', 'ilam', 'ilgi', 'ilke', 'imza',
+  'inceleme', 'infaz', 'işlem', 'itiraz', 'izin', 'kabul', 'kalem', 'kayıt', 'kesin', 'kıdem',
+  'kişi', 'konu', 'kural', 'kurum', 'makam', 'mazeret', 'memur', 'metin', 'miktar', 'mübaşir',
+  'müdür', 'müzekkere', 'net', 'nitelik', 'noter', 'olay', 'onay', 'oran', 'örnek', 'özet',
+  'resmi', 'savunma', 'senet', 'sicil', 'sistem', 'sözleşme', 'sonuç', 'soru', 'suç', 'süre',
+  'şart', 'şikayet', 'tahsil', 'talep', 'tanım', 'taslak', 'tazminat', 'tedbir', 'teftiş', 'teklif',
+  'temel', 'temyiz', 'tensip', 'teslim', 'tespit', 'tutanak', 'tutuklu', 'uyap', 'uygulama', 'uzlaşma',
+  'ücret', 'ünvan', 'üye', 'vade', 'vakıf', 'varlık', 'vekil', 'vergi', 'veri', 'yargı',
+  'yasak', 'yasal', 'yazı', 'yer', 'yıl', 'yön', 'yönetim', 'yüksek', 'zaman', 'zarf',
+  'zorunlu', 'zümre', 'açık', 'adli', 'ağır', 'aile', 'akıl', 'alan', 'alt', 'ana',
+  'anlam', 'ara', 'aralık', 'artış', 'asıl', 'aylık', 'ayrı', 'bağlı', 'bakım', 'baraj',
+];
+
+/** Tek ve çift heceli ritmik Türkçe çalışma birimleri. */
+const TURKCE_HECELER: readonly string[] = [
+  'ak', 'ka', 'al', 'la', 'at', 'ta', 'el', 'le', 'em', 'me', 'er', 're', 'et', 'te',
+  'da', 'de', 'di', 'do', 'du', 'ba', 'be', 'bi', 'bo', 'bu', 'ca', 'ce', 'cı', 'ça',
+  'ge', 'gi', 'gö', 'gü', 'ha', 'he', 'hi', 'ho', 'hu', 'ka', 'ke', 'ki', 'ko', 'ku',
+  'ma', 'me', 'mi', 'mo', 'mu', 'na', 'ne', 'ni', 'no', 'nu', 'pa', 'pe', 'pi', 'po',
+  'ra', 're', 'ri', 'ro', 'ru', 'sa', 'se', 'si', 'so', 'su', 'şa', 'şe', 'şi', 'şu',
+  'ta', 'te', 'ti', 'to', 'tu', 'va', 've', 'vi', 'ya', 'ye', 'yi', 'yo', 'yu', 'za',
+  'ar', 'as', 'ay', 'az', 'ek', 'en', 'es', 'ev', 'ik', 'il', 'in', 'is', 'iş', 'iz',
+  'kar', 'kan', 'kat', 'hak', 'hük', 'dav', 'del', 'dur', 'tes', 'tut', 'rap', 'sor',
+];
 
 /** Seçilen ham metni 15 kelimelik odak bloklarına ayırır (Parça Parça Odak modu). */
 export function bloklaraBol(metin: string, blokKelimeSayisi = 15): string[] {
@@ -54,11 +92,106 @@ export function zorKelimelerCikar(metin: string, hedefAdet = 90): string {
   return sonuc.join(' ');
 }
 
+/**
+ * 10FastFingers tarzında, seçili metindeki kelimelerle Türkçe en sık kelimeleri
+ * harmanlayarak akıcı rastgele kelime dizisi üretir.
+ */
+export function sikKelimeAkisiUret(metin: string, hedefAdet = 120, tohum = Date.now()): string {
+  const metinKelimeleri = [
+    ...new Set(
+      metin
+        .toLocaleLowerCase('tr-TR')
+        .replace(/['’‘"“”.,;:!?()[\]{}\-–—/\\…*+]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2)
+    ),
+  ];
+  const havuz = [...new Set([...metinKelimeleri.slice(0, 80), ...EN_SIK_TURKCE_KELIMELER])];
+  let seed = (tohum % 2147483647) || 13791;
+  const sonraki = () => {
+    seed = (seed * 48271) % 2147483647;
+    return seed;
+  };
+  const sonuc: string[] = [];
+  for (let i = 0; i < hedefAdet; i++) {
+    sonuc.push(havuz[sonraki() % havuz.length]);
+  }
+  return sonuc.join(' ');
+}
+
+/**
+ * Kullanıcının en çok hata yaptığı zayıf tuşlara (yoksa Türkçe zor sessiz/sesli grubuna)
+ * ağırlık vererek seçili metin + çekirdek havuzdan adaptif pratik dizisi üretir.
+ */
+export function zayifTusCalismasiUret(
+  metin: string,
+  zayifHarfler: string[],
+  hedefAdet = 100
+): string {
+  const hedefler = (zayifHarfler.length ? zayifHarfler : ['ğ', 'ş', 'ç', 'ö', 'ü', 'ı', 'z', 'j'])
+    .slice(0, 6)
+    .map((h) => h.toLocaleLowerCase('tr-TR'));
+
+  const adaylar = [
+    ...new Set(
+      `${metin} ${EN_SIK_TURKCE_KELIMELER.join(' ')}`
+        .toLocaleLowerCase('tr-TR')
+        .replace(/['’‘"“”.,;:!?()[\]{}\-–—/\\…*+]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2)
+    ),
+  ];
+
+  const puanli = adaylar
+    .map((w) => {
+      let puan = 0;
+      for (let idx = 0; idx < hedefler.length; idx++) {
+        if (w.includes(hedefler[idx])) puan += (hedefler.length - idx) * 3;
+      }
+      return { w, puan };
+    })
+    .filter((x) => x.puan > 0)
+    .sort((a, b) => b.puan - a.puan || a.w.length - b.w.length);
+
+  const havuz = (puanli.length >= 10 ? puanli.map((x) => x.w) : adaylar).slice(0, 36);
+  const sonuc: string[] = [];
+  for (let i = 0; i < hedefAdet; i++) {
+    sonuc.push(havuz[(i * 7) % havuz.length]);
+  }
+  return sonuc.join(' ');
+}
+
+/** Türkçe hece ve digram ritmi çalışması için 2–3 harfli akıcı hece dizisi üretir. */
+export function heceRitmiUret(metin: string, hedefAdet = 120): string {
+  const metinParcalari = metin
+    .toLocaleLowerCase('tr-TR')
+    .replace(/['’‘"“”.,;:!?()[\]{}\-–—/\\…*+]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && w.length <= 5);
+  const havuz = [...new Set([...TURKCE_HECELER, ...metinParcalari.slice(0, 40)])];
+  const sonuc: string[] = [];
+  for (let i = 0; i < hedefAdet; i++) {
+    sonuc.push(havuz[(i * 11) % havuz.length]);
+  }
+  return sonuc.join(' ');
+}
+
 /** Hedef DBK (dakika başına kelime) temposuna göre şu an ulaşılması gereken kelime indeksi. */
 export function tempoHedefKelimeIdx(gecenMs: number, hedefDbk: number, toplamKelime: number): number {
   if (hedefDbk <= 0 || gecenMs <= 0 || toplamKelime <= 0) return -1;
   const idx = Math.floor((gecenMs / 60000) * hedefDbk);
   return Math.min(toplamKelime - 1, Math.max(0, idx));
+}
+
+/**
+ * Grup kimliği ve 0-tabanlı metin indeksinden okunabilir paylaşım ID'si üretir.
+ * Örn: ("pgm-2022", 18) -> "zabit-katibi-2022-19"
+ */
+export function metinIdUret(grupId: string, idx: number): string {
+  const sira = Math.max(1, idx + 1);
+  const pgmM = grupId.match(/^pgm-(\d{4})$/);
+  if (pgmM) return `zabit-katibi-${pgmM[1]}-${sira}`;
+  return `${grupId}-${sira}`;
 }
 
 /**
