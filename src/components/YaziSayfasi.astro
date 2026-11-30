@@ -1,5 +1,6 @@
 ---
-import { okunmaLd } from '../lib/okunma';
+import {okunmaLd} from '../lib/okunma';
+import {tahminiOkumaSuresi} from '../lib/okuma-suresi';
 import Okunma from './Okunma.astro';
 import Icon from './Icon.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -26,6 +27,7 @@ const icindekiler=headings.filter(h=>h.depth===2);
 const d = yazi.data;
 const site = ayarlar.site.url;
 const path = `/${yazi.id}/`;
+const okumaDakika = tahminiOkumaSuresi(yazi.body ?? '');
 const gun = (t: Date) => t.toISOString().slice(0, 10);
 const tarih = (t: Date) => gorunenGun(t.toISOString());
 const tumYazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
@@ -110,7 +112,7 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
      <p class="article__ozet">{d.description}</p>
      {dilekce && <DilekceBelgesi sablon={dilekce} gorunum="eylemler"/>}
      <p class="article__yayin">Yayıncı: <a href="/gokhan-tasci-profil/">657.com.tr · Gökhan Taşçı</a>{d.updated&&<> · Son içerik güncellemesi: <time datetime={gun(d.updated)}>{tarih(d.updated)}</time></>} · <a href="/icerik-kaynaklari/">Kaynak ve düzeltme ilkeleri</a></p>
-     <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı"><Okunma path={path}/></div>
+     <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı"><span>Tahmini okuma süresi: {okumaDakika} dk</span><span aria-hidden="true">·</span><Okunma path={path}/></div>
     </header>
     {icindekiler.length>=3&&<nav class="article__icindekiler" aria-label="Yazının bölümleri"><strong>Bu yazıda</strong><ul>{icindekiler.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>

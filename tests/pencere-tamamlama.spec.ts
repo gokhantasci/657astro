@@ -40,6 +40,35 @@ test('yazılar kategorileri, 50 kayıt sayfalama ve tür filtresi',async({page})
  await expect(page.locator('[data-yazi-kaydi]:visible')).not.toHaveCount(0);
 });
 
+test('yazılar: bugün, bu hafta, bu ay, bu yıl, tüm zamanlar ayrı ayrı; tahmini okuma süresi ve okunma sayıları',async({page})=>{
+ const ornekYol='/ptt-uets-ucret-tarifesi-guncellemesi-yayimladi/';
+ const donemSayilari:Record<string,number>={bugun:17,hafta:84,ay:230,yil:640,toplam:5000};
+ await page.route('**/_657-servis/api/okunma/siralama*',async(route)=>{
+  const donem=new URL(route.request().url()).searchParams.get('donem')||'bugun';
+  await route.fulfill({json:{donem,okunmalar:[{path:ornekYol,sayi:donemSayilari[donem]??0}]}});
+ });
+ await page.route('**/_657-servis/api/okunma',async(route)=>{
+  await route.fulfill({json:{sayi:50,bugun:5,baslangic:'2026-11-05T00:00:00Z'}});
+ });
+ await page.goto('/yazilar/');
+ for(const donem of ['bugun','hafta','ay','yil','toplam']){
+  const kart=page.locator(`[data-yazi-donem="${donem}"]`);
+  await expect(kart).toBeVisible();
+  await expect(kart).toContainText('PTT UETS Ücret Tarifesi');
+ }
+ await expect(page.locator('[data-yazi-donem="bugun"]')).toContainText('17');
+ await expect(page.locator('[data-yazi-donem="hafta"]')).toContainText('84');
+ await expect(page.locator('[data-yazi-donem="ay"]')).toContainText('230');
+ await expect(page.locator('[data-yazi-donem="yil"]')).toContainText('640');
+ await expect(page.locator('[data-yazi-toplam-okunma]')).toContainText('okunma');
+ await expect(page.locator('[data-yazi-kaydi][data-tur="Haber"] .yazi-okuma-sure').first()).toContainText(/\d+ dk okuma/);
+ await expect(page.locator(`[data-yazi-okunma="${ornekYol}"]`)).toContainText('okunma');
+ await page.locator('#yazi-sirala').selectOption('bugun');
+ await expect(page.locator('[data-yazi-kaydi]').first()).toHaveAttribute('data-yol',ornekYol);
+ await page.setViewportSize({width:320,height:800});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
+
 test('enflasyon açıklaması tahminle yenilenir, aylık haber ve önceki altı ay erişilir',async({page})=>{
  await page.goto('/enflasyon-farki-hesaplama-robotu/');
  await expect(page.locator('[data-e-anlatim]')).toContainText('bölme yoluyla');
