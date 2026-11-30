@@ -1009,12 +1009,237 @@
       "keywords": "on parmak dersleri f klavye temel sıra tuşları q klavye kursu ts 2117 parmak rehberi"
     },
     {
+      "id": "okuma-testi",
+      "title": "Okuma hızı ve anlama testi",
+      "category": "kaynak",
+      "path": "/hizli-okuma/okuma-testi/",
+      "tasindi": true,
+      "description": "İki temadaki Türkçe metinlerle dakikadaki kelime sayınızı ve anlama oranınızı ölçün.",
+      "keywords": "okuma testi kelime dakika anlama"
+    },
+    {
+      "id": "okuma-13-nokta",
+      "title": "13 nokta",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/13-nokta/",
+      "tasindi": true,
+      "description": "Merkez dahil 13 ayrı konumda beliren işareti sırayla izleyin.",
+      "keywords": "hızlı okuma 13 nokta"
+    },
+    {
+      "id": "okuma-dairesel-goz-egzersizi",
+      "title": "Dairesel takip",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/dairesel-goz-egzersizi/",
+      "tasindi": true,
+      "description": "Çember üzerinde adım adım ilerleyen işareti takip edin.",
+      "keywords": "hızlı okuma Dairesel takip"
+    },
+    {
+      "id": "okuma-dikey-zikzak",
+      "title": "Dikey zikzak",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/dikey-zikzak/",
+      "tasindi": true,
+      "description": "Yukarıdan aşağıya ilerleyen, sağa ve sola geçen tek işareti izleyin.",
+      "keywords": "hızlı okuma Dikey zikzak"
+    },
+    {
+      "id": "okuma-yatay-zikzak",
+      "title": "Yatay zikzak",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/yatay-zikzak/",
+      "tasindi": true,
+      "description": "Soldan sağa ilerleyen, üst ve alt arasında değişen işareti izleyin.",
+      "keywords": "hızlı okuma Yatay zikzak"
+    },
+    {
+      "id": "okuma-dikey-zikzak-serit",
+      "title": "Dikey zikzak dizisi",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/dikey-zikzak-serit/",
+      "tasindi": true,
+      "description": "Ardışık iki işareti dikey şerit boyunca sırasıyla izleyin.",
+      "keywords": "hızlı okuma Dikey zikzak dizisi"
+    },
+    {
+      "id": "okuma-yatay-zikzak-serit",
+      "title": "Yatay zikzak dizisi",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/yatay-zikzak-serit/",
+      "tasindi": true,
+      "description": "Ardışık iki işareti yatay şerit boyunca sırasıyla izleyin.",
+      "keywords": "hızlı okuma Yatay zikzak dizisi"
+    },
+    {
+      "id": "okuma-kolonlar",
+      "title": "Sütun takibi",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/kolonlar/",
+      "tasindi": true,
+      "description": "Sütunlarda yukarıdan aşağıya ilerleyen işareti takip edin.",
+      "keywords": "hızlı okuma Sütun takibi"
+    },
+    {
+      "id": "okuma-kum-saati",
+      "title": "Kum saati",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/kum-saati/",
+      "tasindi": true,
+      "description": "Merkezin çevresinde kum saati biçiminde açılıp daralan iki harfi gözleyin.",
+      "keywords": "hızlı okuma Kum saati"
+    },
+    {
+      "id": "okuma-acilan-nesneler-dikey",
+      "title": "Açılan nesneler · dikey",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/acilan-nesneler-dikey/",
+      "tasindi": true,
+      "description": "Merkezden yukarı ve aşağı doğru uzaklaşan işaretleri izleyin.",
+      "keywords": "hızlı okuma Açılan nesneler · dikey"
+    },
+    {
+      "id": "okuma-acilan-nesneler-yatay",
+      "title": "Açılan nesneler · yatay",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/acilan-nesneler-yatay/",
+      "tasindi": true,
+      "description": "Merkezden sağa ve sola doğru uzaklaşan işaretleri izleyin.",
+      "keywords": "hızlı okuma Açılan nesneler · yatay"
+    },
+    {
+      "id": "okuma-buyuyen-altigen",
+      "title": "Büyüyen altıgen",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/buyuyen-altigen/",
+      "tasindi": true,
+      "description": "Altıgen merkezde kalırken değişen dış sınırlarını gözleyin.",
+      "keywords": "hızlı okuma Büyüyen altıgen"
+    },
+    {
+      "id": "okuma-buyuyen-daire",
+      "title": "Büyüyen daire",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/buyuyen-daire/",
+      "tasindi": true,
+      "description": "Daire merkezde kalırken değişen dış sınırlarını gözleyin.",
+      "keywords": "hızlı okuma Büyüyen daire"
+    },
+    {
+      "id": "okuma-buyuyen-dikdortgen",
+      "title": "Büyüyen dikdörtgen",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/buyuyen-dikdortgen/",
+      "tasindi": true,
+      "description": "Dikdörtgen merkezde kalırken değişen dış sınırlarını gözleyin.",
+      "keywords": "hızlı okuma Büyüyen dikdörtgen"
+    },
+    {
+      "id": "okuma-buyuyen-elips",
+      "title": "Büyüyen elips",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/buyuyen-elips/",
+      "tasindi": true,
+      "description": "Elips merkezde kalırken değişen dış sınırlarını gözleyin.",
+      "keywords": "hızlı okuma Büyüyen elips"
+    },
+    {
+      "id": "okuma-buyuyen-kare",
+      "title": "Büyüyen kare",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/buyuyen-kare/",
+      "tasindi": true,
+      "description": "Kare merkezde kalırken değişen dış sınırlarını gözleyin.",
+      "keywords": "hızlı okuma Büyüyen kare"
+    },
+    {
+      "id": "okuma-benzer-kelimeler",
+      "title": "Benzer kelimeler",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/benzer-kelimeler/",
+      "tasindi": true,
+      "description": "Birbirine benzeyen kelime çiftlerinden farklı olanları seçin.",
+      "keywords": "hızlı okuma Benzer kelimeler"
+    },
+    {
+      "id": "okuma-kare-gorme-alani",
+      "title": "Kare görme alanı",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/kare-gorme-alani/",
+      "tasindi": true,
+      "description": "Karenin karşılıklı iki köşesindeki harfleri karşılaştırın.",
+      "keywords": "hızlı okuma Kare görme alanı"
+    },
+    {
+      "id": "okuma-kelime-arama",
+      "title": "Kelime arama",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/kelime-arama/",
+      "tasindi": true,
+      "description": "Hedef kelimeyi benzer yazımlara sahip seçenekler arasında bulun.",
+      "keywords": "hızlı okuma Kelime arama"
+    },
+    {
+      "id": "okuma-metin-arama",
+      "title": "Metin arama",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/metin-arama/",
+      "tasindi": true,
+      "description": "Hedef kelimeyi kısa bir paragrafta geçtiği her yerde seçin.",
+      "keywords": "hızlı okuma Metin arama"
+    },
+    {
+      "id": "okuma-tek-mi-cift-mi",
+      "title": "Tek mi, çift mi?",
+      "category": "kaynak",
+      "path": "/hizli-okuma/egzersizler/tek-mi-cift-mi/",
+      "tasindi": true,
+      "description": "Gösterilen tam sayının tek mi çift mi olduğunu belirleyin.",
+      "keywords": "hızlı okuma Tek mi, çift mi?"
+    },
+    {
+      "id": "okuma-blok-okuma",
+      "title": "Blok okuma",
+      "category": "kaynak",
+      "path": "/hizli-okuma/calismalar/blok-okuma/",
+      "tasindi": true,
+      "description": "Kelimeleri seçtiğiniz boyutta gruplara ayırın ve her grubu tek blokta okuyun.",
+      "keywords": "hızlı okuma Blok okuma"
+    },
+    {
+      "id": "okuma-golgeleme",
+      "title": "Gölgeleme",
+      "category": "kaynak",
+      "path": "/hizli-okuma/calismalar/golgeleme/",
+      "tasindi": true,
+      "description": "Metnin tamamı görünürken ilerleyen vurguyu gruptan gruba takip edin.",
+      "keywords": "hızlı okuma Gölgeleme"
+    },
+    {
+      "id": "okuma-gruplama",
+      "title": "Gruplama",
+      "category": "kaynak",
+      "path": "/hizli-okuma/calismalar/gruplama/",
+      "tasindi": true,
+      "description": "Metindeki kelime grupları sırayla açıldıkça okuyun.",
+      "keywords": "hızlı okuma Gruplama"
+    },
+    {
+      "id": "okuma-takistoskop",
+      "title": "Takistoskop",
+      "category": "kaynak",
+      "path": "/hizli-okuma/calismalar/takistoskop/",
+      "tasindi": true,
+      "description": "Kısa süre görünen ifadeyi hatırlayın ve yazarak kontrol edin.",
+      "keywords": "hızlı okuma Takistoskop"
+    },
+    {
       "id": "hizli-okuma",
       "title": "Anlayarak Hızlı Okuma",
       "category": "kaynak",
       "path": "/hizli-okuma/",
       "tasindi": true,
-      "description": "Okuma hızı ve anlama testi, ORP odaklı RSVP okuyucu, 3x3–5x5 Schulte tablosu ve Takistoskop göz egzersizleri.",
+      "description": "Okuma hızı ve anlama testi, RSVP, Schulte tablosu, Türkçe okuma metinleri ve egzersizler.",
       "keywords": "hızlı okuma testi rsvp schulte tablosu takistoskop okuma hızı wpm göz egzersizi"
     },
     {

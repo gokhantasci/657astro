@@ -1,17 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HizliOkumaTesti from '../../components/HizliOkumaTesti.astro';
+import { egzersizler, okumaCalismalari } from '../../lib/hizli-okuma/rehber';
+import { okumaMetinleri } from '../../lib/hizli-okuma/metinler';
 import { ayarlar } from '../../lib/settings';
 
 const site = ayarlar.site.url;
 const path = '/hizli-okuma/';
-const title = 'Anlayarak Hızlı Okuma Testi, RSVP ve Schulte Tablosu | 657.com.tr';
-const description = 'Bilimsel anlayarak hızlı okuma aracı: Okuma hızı ve anlama testi (etkin KDD), ORP odaklı RSVP okuyucu, 5×5 Schulte çevresel görüş tablosu ve takistoskop göz egzersizi.';
+const title = 'Hızlı Okuma Testi ve Egzersizleri';
+const description = 'Türkçe metinlerle okuma hızı ve anlama testi, RSVP, Schulte tablosu, takip ve kelime alıştırmaları.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: '657.com.tr Anlayarak Hızlı Okuma ve Göz Egzersizleri',
+    name: '657.com.tr Hızlı okuma testi ve alıştırmaları',
     description,
     url: new URL(path, site).href,
     applicationCategory: 'EducationalApplication',
@@ -27,43 +30,28 @@ const jsonLd = [
       <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/araclar/">Araçlar</a><span>/</span><span>Hızlı Okuma</span></nav>
       <div class="dir__head">
         <h1>Anlayarak Hızlı Okuma ve Göz Egzersizleri</h1>
-        <p>Okuma hızı ve anlama testi (etkin KDD), ORP odaklı RSVP okuyucu, Schulte çevresel görüş tablosu ve takistoskop göz egzersizleriyle okuma verimliliğinizi bilimsel olarak geliştirin.</p>
+        <p>{description}</p>
       </div>
     </div>
   </header>
 
   <div class="container page ho-sayfa" data-hizli-okuma>
+    <nav class="ho-dizin" aria-label="Hızlı okuma dizini">
+      <a href="/hizli-okuma/okuma-testi/" class="ho-kart panel" data-solid><strong>Okuma testi</strong><span>İki temada {okumaMetinleri.length} Türkçe metin</span></a>
+      <a href="/hizli-okuma/egzersizler/" class="ho-kart panel" data-solid><strong>Egzersizler</strong><span>{egzersizler.length} takip, şekil ve arama alıştırması</span></a>
+      <a href="/hizli-okuma/calismalar/" class="ho-kart panel" data-solid><strong>Okuma çalışmaları</strong><span>{okumaCalismalari.length} metin alıştırması</span></a>
+    </nav>
     <div class="ho-tabs" role="tablist" aria-label="Hızlı okuma modülleri">
-      <button type="button" class="btn btn--kucuk" role="tab" data-ho-tab="test" aria-selected="true">Okuma Hızı &amp; Anlama Testi</button>
-      <button type="button" class="btn btn--quiet btn--kucuk" role="tab" data-ho-tab="rsvp" aria-selected="false">RSVP Okuyucu</button>
-      <button type="button" class="btn btn--quiet btn--kucuk" role="tab" data-ho-tab="schulte" aria-selected="false">Schulte Tablosu</button>
-      <button type="button" class="btn btn--quiet btn--kucuk" role="tab" data-ho-tab="takistoskop" aria-selected="false">Takistoskop (Göz Açma)</button>
+      <button type="button" class="btn btn--kucuk" role="tab" id="ho-sekme-test" aria-controls="ho-panel-test" data-ho-tab="test" aria-selected="true">Okuma Hızı &amp; Anlama Testi</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" role="tab" id="ho-sekme-rsvp" aria-controls="ho-panel-rsvp" tabindex="-1" data-ho-tab="rsvp" aria-selected="false">RSVP Okuyucu</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" role="tab" id="ho-sekme-schulte" aria-controls="ho-panel-schulte" tabindex="-1" data-ho-tab="schulte" aria-selected="false">Schulte Tablosu</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" role="tab" id="ho-sekme-takistoskop" aria-controls="ho-panel-takistoskop" tabindex="-1" data-ho-tab="takistoskop" aria-selected="false">Takistoskop (Göz Açma)</button>
     </div>
 
-    <!-- 1. OKUMA HIZI & ANLAMA TESTİ -->
-    <section class="panel ho-panel" data-ho-panel="test" data-solid>
-      <div class="panel__head">
-        <h2>Okuma Hızı ve Anlama Testi</h2>
-        <span class="num" data-ho-test-sure style="font-weight:700;font-size:1.25rem;">00:00</span>
-      </div>
-      <div class="ho-ic">
-        <div class="ho-bar">
-          <label for="ho-test-sec">Metin seçin:</label>
-          <select id="ho-test-sec" data-ho-test-sec>
-            <option value="0">Hukuk Devleti ve Mahkemelerin Bağımsızlığı</option>
-            <option value="1">Anlayarak Hızlı Okuma ve Göz Hareketleri Bilimi</option>
-          </select>
-          <button type="button" class="btn btn--kucuk" data-ho-test-baslat>Okumaya Başla</button>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-ho-test-bitir disabled>Okumayı Bitirdim</button>
-        </div>
-        <article class="ho-metin" data-ho-test-metin hidden></article>
-        <div class="ho-quiz" data-ho-quiz hidden></div>
-        <div class="ho-sonuc" data-ho-test-sonuc hidden></div>
-      </div>
-    </section>
+    <div class="ho-panel" id="ho-panel-test" data-ho-panel="test" role="tabpanel" aria-labelledby="ho-sekme-test"><HizliOkumaTesti /></div>
 
     <!-- 2. RSVP OKUYUCU -->
-    <section class="panel ho-panel" data-ho-panel="rsvp" data-solid hidden>
+    <section class="panel ho-panel" id="ho-panel-rsvp" data-ho-panel="rsvp" role="tabpanel" aria-labelledby="ho-sekme-rsvp" data-solid hidden>
       <div class="panel__head"><h2>ORP Odaklı RSVP Hızlı Okuyucu</h2></div>
       <div class="ho-ic">
         <div class="ho-bar">
@@ -76,16 +64,17 @@ const jsonLd = [
             <option value="3">3 kelime</option>
           </select>
           <button type="button" class="btn btn--kucuk" data-ho-rsvp-baslat>Başlat</button>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-ho-rsvp-dur>Durdur</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-ho-rsvp-dur disabled>Duraklat</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-ho-rsvp-sifirla>Başa dön</button>
         </div>
         <div class="ho-rsvp-ekran" data-ho-rsvp-ekran>Hazır</div>
         <label for="ho-rsvp-metin">Okunacak metin (kendi metninizi yapıştırabilirsiniz):</label>
-        <textarea id="ho-rsvp-metin" rows="4" data-ho-rsvp-metin></textarea>
+        <textarea id="ho-rsvp-metin" rows="4" maxlength="12000" data-ho-rsvp-metin></textarea>
       </div>
     </section>
 
     <!-- 3. SCHULTE TABLOSU -->
-    <section class="panel ho-panel" data-ho-panel="schulte" data-solid hidden>
+    <section class="panel ho-panel" id="ho-panel-schulte" data-ho-panel="schulte" role="tabpanel" aria-labelledby="ho-sekme-schulte" data-solid hidden>
       <div class="panel__head"><h2>Schulte Tablosu (Çevresel Görüş Egzersizi)</h2></div>
       <div class="ho-ic">
         <div class="ho-bar">
@@ -93,17 +82,17 @@ const jsonLd = [
           <select id="ho-sch-boy" data-ho-sch-boy>
             <option value="3">3×3 (Başlangıç)</option>
             <option value="4">4×4 (Orta)</option>
-            <option value="5" selected>5×5 (Standart Bilimsel)</option>
+            <option value="5" selected>5×5</option>
           </select>
           <button type="button" class="btn btn--kucuk" data-ho-sch-yeni>Yeni Tablo</button>
         </div>
-        <p data-ho-sch-durum style="font-weight:600;margin:0;"></p>
+        <p data-ho-sch-durum role="status" style="font-weight:600;margin:0;"></p>
         <div class="ho-sch" data-ho-sch-grid></div>
       </div>
     </section>
 
     <!-- 4. TAKİSTOSKOP -->
-    <section class="panel ho-panel" data-ho-panel="takistoskop" data-solid hidden>
+    <section class="panel ho-panel" id="ho-panel-takistoskop" data-ho-panel="takistoskop" role="tabpanel" aria-labelledby="ho-sekme-takistoskop" data-solid hidden>
       <div class="panel__head"><h2>Takistoskop (Kısa Süreli Göz Algılama)</h2></div>
       <div class="ho-ic">
         <div class="ho-bar">
@@ -117,10 +106,11 @@ const jsonLd = [
         </div>
         <div class="ho-rsvp-ekran" data-ho-tak-ekran>Hazır</div>
         <div class="ho-bar">
-          <input type="text" data-ho-tak-cevap placeholder="Gördüğünüz ifadeyi yazın..." style="flex:1;" />
+          <label for="ho-tak-cevap">Gördüğünüz ifade</label>
+          <input type="text" id="ho-tak-cevap" data-ho-tak-cevap maxlength="100" autocomplete="off" disabled />
           <button type="button" class="btn btn--kucuk" data-ho-tak-kontrol>Kontrol Et</button>
         </div>
-        <p data-ho-tak-sonuc style="font-weight:600;margin:0;"></p>
+        <p data-ho-tak-sonuc role="status" style="font-weight:600;margin:0;"></p>
       </div>
     </section>
   </div>
@@ -129,19 +119,23 @@ const jsonLd = [
 </Layout>
 
 <style>
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+.ho-dizin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:var(--space-sm)}
+.ho-kart{display:grid;gap:var(--space-2xs);padding:var(--space-md);text-decoration:none;color:var(--color-ink)}
+.ho-kart strong{font-size:var(--text-lead)}
+.ho-kart:hover strong{text-decoration:underline}
+.ho-kart span{color:var(--color-muted)}
+.ho-kart:focus-visible,.ho-tabs button:focus-visible{outline:2px solid var(--color-ink);outline-offset:3px}
 .ho-sayfa{display:grid;gap:var(--space-lg);}
 .ho-tabs{display:flex;flex-wrap:wrap;gap:var(--space-xs);}
 .ho-tabs [aria-selected="true"]{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent);}
 .ho-panel[hidden]{display:none;}
 .ho-ic{padding:var(--space-lg);display:grid;gap:var(--space-md);}
+.ho-ic :is(select,input,textarea){min-inline-size:0;max-inline-size:100%}
+.ho-ic textarea{inline-size:100%}
 .ho-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);}
-.ho-metin{padding:var(--space-lg);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-pill);font-size:1.125rem;line-height:1.85;}
-.ho-quiz{display:grid;gap:var(--space-md);}
-.ho-quiz :global(.ho-q){border:1px solid var(--color-rule);border-radius:var(--radius-pill);padding:var(--space-md);display:grid;gap:6px;}
-.ho-quiz :global(.ho-q legend){font-weight:600;padding:0 6px;}
-.ho-sonuc{padding:var(--space-md) var(--space-lg);background:var(--color-green-soft);color:var(--color-green);border:1px solid var(--color-green);border-radius:var(--radius-pill);}
-.ho-rsvp-ekran{min-height:110px;display:grid;place-items:center;background:var(--color-banner);color:var(--color-on-dark);border-radius:var(--radius-card);font-size:2rem;font-weight:700;letter-spacing:.02em;padding:var(--space-md);text-align:center;}
-.ho-rsvp-ekran :global(.ho-orp){color:#ff6b7a;}
+.ho-rsvp-ekran{min-inline-size:0;overflow-wrap:anywhere;min-height:110px;display:grid;place-items:center;background:var(--color-banner);color:var(--color-on-dark);border-radius:var(--radius-card);font-size:2rem;font-weight:700;letter-spacing:.02em;padding:var(--space-md);text-align:center;}
+.ho-rsvp-ekran :global(.ho-orp){color:var(--color-on-dark);text-decoration:underline;text-decoration-color:var(--color-accent);text-underline-offset:.18em;}
 .ho-sch{display:grid;gap:8px;max-width:420px;width:100%;margin-inline:auto;}
 .ho-sch :global(.ho-sch__cell){aspect-ratio:1;font-size:1.35rem;font-weight:700;border:1px solid var(--color-rule);border-radius:var(--radius-pill);background:var(--color-paper-2);color:var(--color-ink);cursor:pointer;transition:background .12s,transform .1s;}
 .ho-sch :global(.ho-sch__cell:hover){background:var(--color-paper-3);}

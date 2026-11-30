@@ -1,0 +1,35 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import HizliOkumaAntrenman from '../../../components/HizliOkumaAntrenman.astro';
+import { okumaAraclari, okumaKategori, okumaYolu } from '../../../lib/hizli-okuma/rehber';
+export function getStaticPaths(){
+  return okumaAraclari.map(arac=>({params:{kategori:okumaKategori(arac),arac:arac.id},props:{arac}}));
+}
+const { arac }=Astro.props;
+const path=okumaYolu(arac);
+const kat=okumaKategori(arac);
+const baslik=kat==='egzersizler'?'Egzersizler':'Okuma çalışmaları';
+---
+<Layout title={arac.ad+' | Hızlı okuma'} description={arac.aciklama} path={path}>
+  <header class="portal-sayfa-basligi"><div class="container">
+    <nav class="crumbs" aria-label="Konum"><a href="/hizli-okuma/">Hızlı okuma</a><span aria-hidden="true">/</span><a href={'/hizli-okuma/'+kat+'/'}>{baslik}</a></nav>
+    <div class="dir__head"><h1>{arac.ad}</h1><p>{arac.aciklama}</p></div>
+  </div></header>
+  <div class="container page ho-ayri">
+    <HizliOkumaAntrenman arac={arac} />
+    <section class="panel ho-aciklama" data-solid>
+      <h2>Nasıl kullanılır?</h2>
+      {arac.tur==='secim' ? <p>Tur süresini seçip başlayın. Ekrandaki isteme göre seçenekleri işaretleyin. Sonuçta doğru ve yanlış seçimlerin sayısı gösterilir.</p>
+      : arac.tur==='okuma' && arac.kip==='takistoskop' ? <p>Görünme süresini seçin. Gösterilen ifade kaybolunca aklınızda kalan metni yazın ve yanıtı kontrol edin.</p>
+      : arac.tur==='okuma' ? <p>Hazır metinlerden birini seçin veya kendi metninizi yapıştırın. Hız ve grup boyutunu ayarlayarak başlayın. Hız seçeneği metnin sunum temposunu gösterir.</p>
+      : <p>Rahat bir mesafede oturup işaretleri veya şeklin sınırını gözleyin. Hareketi kendi hızınızda izlemek için “Elle ilerlet” seçeneğini kullanabilirsiniz.</p>}
+      <p>Bu sayfadaki çalışma bir alıştırmadır. Okuma hızını ve anlama oranını birlikte görmek için <a href="/hizli-okuma/okuma-testi/">okuma testini açın</a>.</p>
+    </section>
+  </div>
+</Layout>
+<style>
+.ho-ayri{display:grid;gap:var(--space-md)}
+.ho-aciklama{padding:var(--space-md)}
+.ho-aciklama h2{font-size:var(--text-lead)}
+.ho-aciklama p{margin-block-start:var(--space-xs)}
+</style>

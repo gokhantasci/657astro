@@ -1,0 +1,27 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import HizliOkumaTesti from '../../../components/HizliOkumaTesti.astro';
+const title='Okuma hızı ve anlama testi';
+const description='Türkçe okuma metinleriyle dakikadaki kelime sayınızı ve anlama oranınızı ölçün.';
+---
+<Layout title={title} description={description} path="/hizli-okuma/okuma-testi/">
+  <header class="portal-sayfa-basligi"><div class="container">
+    <nav class="crumbs" aria-label="Konum"><a href="/hizli-okuma/">Hızlı okuma</a><span aria-hidden="true">/</span><span aria-current="page">Okuma testi</span></nav>
+    <div class="dir__head"><h1>{title}</h1><p>{description}</p></div>
+  </div></header>
+  <div class="container page ho-test-sayfa">
+    <HizliOkumaTesti />
+    <section class="panel ho-yontem" data-solid>
+      <h2>Sonuç nasıl hesaplanır?</h2>
+      <p>Metindeki kelime sayısı okuma süresine bölünür. Sonuç dakikaya çevrilir. Doğru cevap sayısı toplam soru sayısına bölünerek anlama oranı bulunur. Anlama oranıyla düzeltilmiş hız, ham hız ile bu oranın çarpımıdır.</p>
+      <p>Örneğin 120 kelimeyi 40 saniyede okuyup üç sorunun ikisini doğru yanıtlarsanız ham hız 180, düzeltilmiş hız 120 kelime/dakikadır. Karşılaştırma yaparken uzunluğu ve güçlüğü benzer metinler kullanın.</p>
+      <p><a href="https://doi.org/10.1177/1529100615623267">Okuma hızı ve anlama ilişkisi üzerine araştırma</a></p>
+    </section>
+  </div>
+</Layout>
+<style>
+.ho-test-sayfa{display:grid;gap:var(--space-md)}
+.ho-yontem{padding:var(--space-md)}
+.ho-yontem h2{font-size:var(--text-lead)}
+.ho-yontem p{margin-block-start:var(--space-xs)}
+</style>

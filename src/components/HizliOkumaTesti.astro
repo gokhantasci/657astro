@@ -1,0 +1,47 @@
+---
+import { okumaKutuphanesi } from '../lib/hizli-okuma/metinler';
+---
+<section class="panel okuma-test" data-okuma-test data-solid aria-labelledby="test-baslik">
+  <header class="okuma-test-ust"><h2 id="test-baslik">Okuma hızı ve anlama testi</h2><span data-okuma-sure aria-label="Geçen süre">00:00</span></header>
+  <div class="okuma-test-govde">
+    <div class="okuma-test-alan">
+      <label for="okuma-metin-sec">Okuma metni</label>
+      <select id="okuma-metin-sec" data-okuma-sec disabled>
+        {okumaKutuphanesi.map(g=><optgroup label={g.ad}>{g.metinler.map(m=><option value={m.id}>{m.baslik}</option>)}</optgroup>)}
+      </select>
+    </div>
+    <div class="okuma-test-eylem">
+      <button type="button" class="btn" data-okuma-basla disabled>Başlat</button>
+      <button type="button" class="btn btn--quiet" data-okuma-ara hidden>Duraklat</button>
+      <button type="button" class="btn btn--quiet" data-okuma-bitir hidden>Okumayı bitir</button>
+      <button type="button" class="btn btn--quiet" data-okuma-sifirla hidden>Başa dön</button>
+    </div>
+    <article class="okuma-metni" data-okuma-metin hidden tabindex="-1"></article>
+    <p role="status" data-okuma-bilgi>Metni seçin. Okuma süresi, başlatınca ölçülür.</p>
+    <form class="okuma-sorular" data-okuma-sorular hidden></form>
+    <section class="okuma-test-sonuc" data-okuma-sonuc hidden aria-live="polite"></section>
+    <noscript>Testi kullanmak için JavaScript’i etkinleştirin.</noscript>
+  </div>
+</section>
+<script>import '../scripts/hizli-okuma-testi';</script>
+<style>
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+.okuma-test{min-inline-size:0}
+.okuma-test :is([hidden]){display:none!important}
+.okuma-test-ust{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-sm);padding:var(--space-md);border-block-end:1px solid var(--color-rule)}
+.okuma-test-ust h2{font-size:var(--text-lead);margin:0;overflow-wrap:anywhere;min-inline-size:0}
+.okuma-test-ust span{color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.okuma-test-govde{display:grid;min-inline-size:0;gap:var(--space-sm);padding:var(--space-md)}
+.okuma-test-alan{display:grid;gap:var(--space-2xs);max-inline-size:34rem;min-inline-size:0}
+.okuma-test-alan select{min-block-size:44px;inline-size:100%;min-inline-size:0;font:inherit;border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-paper-2);color:var(--color-ink)}
+.okuma-test-eylem{display:flex;gap:var(--space-xs);flex-wrap:wrap}
+.okuma-test-eylem .btn{min-block-size:44px;white-space:nowrap}
+.okuma-metni{max-inline-size:75ch;padding:var(--space-md);border-inline-start:3px solid var(--color-accent);background:var(--color-paper-2);line-height:1.85;overflow-wrap:anywhere}
+.okuma-sorular{display:grid;gap:var(--space-sm);justify-items:start;min-inline-size:0}
+.okuma-sorular :global(fieldset){inline-size:100%;min-inline-size:0;border:1px solid var(--color-rule);border-radius:var(--radius-sm);padding:var(--space-xs) var(--space-sm)}
+.okuma-sorular :global(legend){font-weight:700}
+.okuma-sorular :global(label){display:flex;align-items:center;min-block-size:44px;gap:var(--space-xs);cursor:pointer}
+.okuma-test-sonuc{max-inline-size:68ch;padding:var(--space-md);border:1px solid var(--color-rule);background:var(--color-paper-2)}
+.okuma-test :is(button,select,article):focus-visible,.okuma-sorular :global(input:focus-visible){outline:2px solid var(--color-ink);outline-offset:3px}
+@media(max-width:480px){.okuma-test-ust{display:grid;gap:var(--space-2xs)}}
+</style>

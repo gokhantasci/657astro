@@ -1,0 +1,35 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { egzersizGruplari, okumaCalismalari, okumaYolu } from '../../../lib/hizli-okuma/rehber';
+
+export function getStaticPaths(){
+  return [{params:{kategori:'egzersizler'}},{params:{kategori:'calismalar'}}];
+}
+const egzersiz=Astro.params.kategori==='egzersizler';
+const baslik=egzersiz?'Hızlı okuma egzersizleri':'Hızlı okuma çalışmaları';
+const aciklama=egzersiz?'İşaret takibi, büyüyen şekiller, kelime arama ve eşleştirme alıştırmalarını açın.':'Türkçe metinlerle blok okuma, gölgeleme, gruplama ve takistoskop alıştırmalarını açın.';
+const gruplar=egzersiz?egzersizGruplari:[{baslik:'Metinle çalışma',araclar:okumaCalismalari}];
+---
+<Layout title={baslik} description={aciklama} path={'/hizli-okuma/'+Astro.params.kategori+'/'}>
+  <header class="portal-sayfa-basligi"><div class="container">
+    <nav class="crumbs" aria-label="Konum"><a href="/hizli-okuma/">Hızlı okuma</a><span aria-hidden="true">/</span><span aria-current="page">{egzersiz?'Egzersizler':'Çalışmalar'}</span></nav>
+    <div class="dir__head"><h1>{baslik}</h1><p>{aciklama}</p></div>
+  </div></header>
+  <div class="container page ho-dizin">
+    {gruplar.map(g=><section class="panel ho-grup" data-solid>
+      <h2>{g.baslik}</h2>
+      <ul>{g.araclar.map(a=><li><a href={okumaYolu(a)}>{a.ad}</a><p>{a.aciklama}</p></li>)}</ul>
+    </section>)}
+  </div>
+</Layout>
+<style>
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+.ho-dizin{display:grid;gap:var(--space-md)}
+.ho-grup{padding:var(--space-md)}
+.ho-grup h2{font-size:var(--text-lead);margin-block-end:var(--space-sm)}
+.ho-grup ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:var(--space-xs) var(--space-md);margin:0;padding:0;list-style:none}
+.ho-grup li{border-block-start:1px solid var(--color-rule);padding-block:var(--space-xs);min-inline-size:0;overflow-wrap:anywhere}
+.ho-grup a{font-weight:700;text-underline-offset:.2em}
+.ho-grup a:focus-visible{outline:2px solid var(--color-ink);outline-offset:3px}
+.ho-grup p{color:var(--color-muted);margin-block-start:var(--space-2xs)}
+</style>

@@ -1,0 +1,96 @@
+---
+import { okumaKutuphanesi } from '../lib/hizli-okuma/metinler';
+import type { OkumaAraci } from '../lib/hizli-okuma/rehber';
+interface Props { arac:OkumaAraci }
+const { arac }=Astro.props;
+const okuma=arac.tur==='okuma';
+const takistoskop=okuma&&arac.kip==='takistoskop';
+const hareket=arac.tur==='takip'||arac.tur==='sekil';
+---
+<section class="panel alistirma" data-solid data-okuma-alistirma={arac.id} aria-labelledby="alistirma-baslik">
+  <h2 id="alistirma-baslik">Alıştırma alanı</h2>
+  <fieldset data-alistirma-ayar disabled>
+    <legend class="visually-hidden">Ayarlar</legend>
+    <div class="alistirma-ayarlar">
+      {okuma&&!takistoskop&&<>
+        <div class="alistirma-tam"><label for="alistirma-metin">Hazır metin</label><select id="alistirma-metin" data-alistirma-metin>
+          {okumaKutuphanesi.map(g=><optgroup label={g.ad}>{g.metinler.map(m=><option value={m.id}>{m.baslik}</option>)}</optgroup>)}
+        </select></div>
+        <div><label for="alistirma-hiz">Sunum hızı</label><select id="alistirma-hiz" data-alistirma-hiz>
+          <option value="120">120 kelime/dakika</option><option value="180" selected>180 kelime/dakika</option><option value="240">240 kelime/dakika</option><option value="320">320 kelime/dakika</option><option value="420">420 kelime/dakika</option>
+        </select></div>
+        <div><label for="alistirma-boyut">Gruptaki kelime</label><select id="alistirma-boyut" data-alistirma-boyut>
+          {[1,2,3,4,5,6].map(n=><option value={n} selected={n===3}>{n}</option>)}
+        </select></div>
+      </>}
+      {!okuma&&<div><label for="alistirma-sure">Tur süresi</label><select id="alistirma-sure" data-alistirma-sure>
+        {[20,45,60,120,180,300].map(n=><option value={n} selected={n===60}>{n} saniye</option>)}
+      </select></div>}
+      {hareket&&<div><label for="alistirma-aralik">Adım aralığı</label><select id="alistirma-aralik" data-alistirma-aralik>
+        <option value="1500">1,5 saniye</option><option value="1000" selected>1 saniye</option><option value="650">0,65 saniye</option><option value="0">Elle ilerlet</option>
+      </select></div>}
+      {takistoskop&&<div><label for="alistirma-gosterim">İfadenin görünme süresi</label><select id="alistirma-gosterim" data-alistirma-gosterim>
+        {[250,500,750,1200,2000].map(n=><option value={n} selected={n===750}>{n} ms</option>)}
+      </select></div>}
+    </div>
+    {okuma&&!takistoskop&&<details><summary>Kendi metnini kullan</summary>
+      <label for="alistirma-ozel">Okunacak metin (isteğe bağlı)</label>
+      <textarea id="alistirma-ozel" data-alistirma-ozel maxlength="12000" rows="4"></textarea>
+      <p class="alistirma-not">Bu alanı doldurursanız hazır metnin yerine kullanılır. Metin tarayıcınızda işlenir.</p>
+    </details>}
+  </fieldset>
+  <div class="alistirma-eylem">
+    <button type="button" class="btn" data-alistirma-basla disabled>{takistoskop?'İfadeyi göster':'Başlat'}</button>
+    <button type="button" class="btn btn--quiet" data-alistirma-ara hidden>Duraklat</button>
+    <button type="button" class="btn btn--quiet" data-alistirma-adim hidden>Sonraki adım</button>
+    <button type="button" class="btn btn--quiet" data-alistirma-dur hidden>Durdur</button>
+  </div>
+  <div class="alistirma-cizelge"><p role="status" data-alistirma-bilgi>Hazır</p><span data-alistirma-saat></span></div>
+  <div class:list={['alistirma-sahne',{'alistirma-sahne--iz':hareket}]} data-alistirma-sahne hidden aria-label="Alıştırma alanı"></div>
+  <div data-alistirma-yanit hidden>
+    <form class="alistirma-yanit">
+      <div><label for="alistirma-cevap">Gördüğünüz ifade</label><input type="text" id="alistirma-cevap" name="cevap" required maxlength="100" autocomplete="off"/></div>
+      <button type="submit" class="btn">Yanıtı kontrol et</button>
+    </form>
+  </div>
+  <noscript>Alıştırmayı kullanmak için JavaScript’i etkinleştirin.</noscript>
+</section>
+<script>import '../scripts/hizli-okuma-alistirma';</script>
+<style>
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+.alistirma{padding:var(--space-md);display:grid;gap:var(--space-md);min-inline-size:0}
+.alistirma h2{font-size:var(--text-lead);margin:0}
+.alistirma [hidden]{display:none!important}
+.alistirma fieldset{margin:0;padding:0;border:0;min-inline-size:0}
+.alistirma-ayarlar{display:grid;gap:var(--space-sm);grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}
+.alistirma-tam{grid-column:1/-1}
+.alistirma label{display:block;font-weight:600;margin-block-end:var(--space-2xs)}
+.alistirma :is(select,textarea,input){min-block-size:44px;min-inline-size:0;inline-size:100%;font:inherit;color:var(--color-ink);background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-sm);padding:var(--space-xs)}
+.alistirma textarea{resize:vertical}
+.alistirma details{margin-block-start:var(--space-sm)}
+.alistirma summary{cursor:pointer;padding-block:var(--space-xs);font-weight:600}
+.alistirma-not{color:var(--color-muted);font-size:var(--text-sm);margin-block-start:var(--space-2xs)}
+.alistirma-eylem,.alistirma-yanit{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:end}
+.alistirma-yanit>div{flex:1 1 18rem;min-inline-size:0}
+.alistirma .btn{min-block-size:44px;white-space:nowrap}
+.alistirma-cizelge{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);font-variant-numeric:tabular-nums}
+.alistirma-cizelge p{margin:0;min-inline-size:0}
+.alistirma-cizelge span{white-space:nowrap;color:var(--color-muted)}
+.alistirma-sahne{position:relative;display:grid;align-content:center;justify-items:center;gap:var(--space-sm);min-height:10rem;min-inline-size:0;padding:var(--space-sm);border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-paper-2);overflow-wrap:anywhere}
+.alistirma-sahne--iz{min-height:clamp(14rem,52vw,27rem);overflow:hidden}
+.alistirma-sahne :global(.okuma-nokta){position:absolute;inset-inline-start:var(--iz-x);inset-block-start:var(--iz-y);translate:-50% -50%;display:grid;place-items:center;min-inline-size:1.3rem;aspect-ratio:1;color:var(--color-ink);background:var(--color-accent);border-radius:100%;font-weight:700}
+.alistirma-sahne :global(.okuma-harf){background:var(--color-paper);color:var(--color-ink);font-size:var(--text-lead)}
+.alistirma-sahne :global(.okuma-sekil){position:absolute;inset-inline-start:50%;inset-block-start:50%;translate:-50% -50%;block-size:var(--iz-boyut);inline-size:auto;aspect-ratio:1;border:3px solid var(--color-accent);max-inline-size:84%}
+.alistirma-sahne :global(.okuma-sekil[data-sekil="daire"]),.alistirma-sahne :global(.okuma-sekil[data-sekil="elips"]){border-radius:50%}
+.alistirma-sahne :global(.okuma-sekil[data-sekil="elips"]),.alistirma-sahne :global(.okuma-sekil[data-sekil="dikdortgen"]){aspect-ratio:1.42}
+.alistirma-sahne :global(.okuma-sekil[data-sekil="altigen"]){background:var(--color-accent);border:0;clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0 50%)}
+.alistirma-sahne :global(.okuma-istem){font-weight:750;font-size:var(--text-lead);margin:0;text-align:center}
+.alistirma-sahne :global(.okuma-secenekler){display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem}
+.alistirma-sahne :global(.okuma-secenekler .btn){max-inline-size:100%;white-space:normal}
+.alistirma-sahne :global(.okuma-secildi){font-weight:700;text-decoration:underline}
+.alistirma-sahne :global(.okuma-harf-kare){display:grid;grid-template-columns:1fr 1fr;align-items:start;min-block-size:8rem;inline-size:min(13rem,95%);font-size:var(--text-lead);border:1px solid var(--color-rule);padding:var(--space-sm)}
+.alistirma-sahne :global(.okuma-harf-kare span:last-child){align-self:end;justify-self:end}
+.alistirma-sahne :global(.okuma-gruplar){display:flex;flex-wrap:wrap;gap:.25rem .5rem;max-inline-size:70ch;line-height:1.85}
+.alistirma-sahne :global(.okuma-etkin){background:var(--color-banner);color:var(--color-on-dark);border-radius:var(--radius-sm);font-weight:750}
+.alistirma :is(button,select,input,textarea,summary):focus-visible,.alistirma-sahne :global(button:focus-visible){outline:2px solid var(--color-ink);outline-offset:3px}
+</style>
