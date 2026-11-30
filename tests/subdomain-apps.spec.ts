@@ -99,17 +99,17 @@ test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arş
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('On Parmak odakta tam ekranı sorar ve normal görünümde yazmaya döner', async ({ page }) => {
+test('On Parmak odakta mod seçimini sorar ve normal görünümde yazmaya döner', async ({ page }) => {
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
-  const onay = page.getByRole('dialog', { name: 'Tam ekrana geçmek ister misiniz?' });
+  const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
 
   await expect(onay).toBeHidden();
   await page.locator('[data-op-hedef]').focus();
   await page.keyboard.press('Tab');
   await expect(onay).toBeVisible();
-  await expect(onay.getByRole('button', { name: 'Bu görünümde kal' })).toBeFocused();
+  await expect(onay.getByRole('button', { name: 'Çalışma Modunda Kal' })).toBeFocused();
   await page.keyboard.press('Enter');
 
   await expect(onay).toBeHidden();
@@ -132,17 +132,67 @@ test('On Parmak tam ekran onayı tarayıcı engellerse sayfa içi tam ekrana ge�
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
-  const onay = page.getByRole('dialog', { name: 'Tam ekrana geçmek ister misiniz?' });
+  const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
 
   await giris.click();
   await expect(onay).toBeVisible();
-  await onay.getByRole('button', { name: 'Tam ekrana geç' }).click();
+  await onay.getByRole('button', { name: 'Çalışma Modu (Tam Ekran)' }).click();
   await expect(onay).toBeHidden();
   await expect(page.locator('[data-op-sahne]')).toHaveClass(/is-tamekran/);
   await expect(giris).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-op-tamekran]')).toHaveAttribute('aria-pressed', 'false');
   await expect(onay).toBeHidden();
+});
+
+test('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve doğru/yanlış bilgisini gizleme', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
+      value: () => Promise.reject(new DOMException('Test', 'NotAllowedError')),
+    });
+  });
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
+
+  const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
+  const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
+  const sahne = page.locator('[data-op-sahne]');
+
+  await giris.click();
+  await expect(onay).toBeVisible();
+  await onay.locator('[data-op-modal-kart="sinav"]').click();
+  await expect(onay.locator('[data-op-sinav-ayarlar-alani]')).toBeVisible();
+  await onay.locator('[data-op-sure-goster-sec]').selectOption('0');
+  await onay.locator('[data-op-ortam-ses-sec]').selectOption('1');
+  await onay.locator('[data-op-sinav-tamekran-sec]').selectOption('1');
+  await onay.getByRole('button', { name: 'Sınav Modunu Başlat' }).click();
+
+  await expect(onay).toBeHidden();
+  await expect(sahne).toHaveAttribute('data-oturum-modu', 'sinav');
+  await expect(sahne).toHaveAttribute('data-sure-gizli', 'true');
+  await expect(page.locator('[data-op-perde]')).toBeVisible();
+  await expect(page.locator('[data-op-perde-mesaj]')).toHaveText('UYGULAMA BAŞLIYOR');
+
+  // 5 saniyelik geri sayım bitince sınav başlar ve salon klavye ortam sesi otomatik çalışır.
+  await expect(page.locator('[data-op-perde]')).toBeHidden({ timeout: 8000 });
+  await expect(sahne).toHaveAttribute('data-op-ortam-caliyor', 'true');
+  await expect(page.locator('.op-uygulama-etiket')).toBeVisible();
+  await expect(page.locator('.op-hud__metrikler')).toBeHidden();
+  await expect(page.locator('.op-hud__sure')).toBeHidden();
+  await expect(page.locator('[data-op-baraj]')).toBeHidden();
+  await expect(page.locator('[data-op-klavye]')).toBeHidden();
+
+  // Sınav sırasında yazarken hedef metinde doğru/yanlış vurgusu yapılmaz.
+  const ilkKelimeler = (await page.locator('[data-op-hedef]').innerText()).trim().split(/\s+/).slice(0, 3);
+  await giris.fill(`${ilkKelimeler[0]} hataliword123 `);
+  await expect(page.locator('[data-op-hedef] .op-w--ok')).toHaveCount(0);
+  await expect(page.locator('[data-op-hedef] .op-w--err')).toHaveCount(0);
+
+  // Sınav bitince salon sesi durur ve Uygulama Sonuç Tutanağı açılır.
+  await page.locator('[data-op-bitir]').click();
+  await expect(sahne).toHaveAttribute('data-op-ortam-caliyor', 'false');
+  await expect(page.locator('[data-op-sonuc]')).toBeVisible();
+  await expect(page.locator('[data-op-sonuc]')).toContainText('Uygulama Sonuç Tutanağı');
 });
 
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {

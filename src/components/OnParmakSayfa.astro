@@ -129,6 +129,13 @@ const jsonLd = [
       </div>
 
       <div class="op-ayarlar__serit">
+        <div class="op-grup-btn" role="group" aria-label="Oturum modu">
+          <span class="op-etiket">Çalışma Şekli:</span>
+          <button type="button" class="op-pill" data-op-oturum-modu="calisma" aria-pressed="true">Çalışma Modu</button>
+          <button type="button" class="op-pill" data-op-oturum-modu="sinav" aria-pressed="false">Sınav Modu (Resmî)</button>
+          <button type="button" class="op-pill op-pill--ayar" data-op-sinav-ayar-ac title="Sınav Modu ve çalışma ayarlarını aç">⚙ Ayarlar</button>
+        </div>
+
         <div class="op-grup-btn" role="group" aria-label="Sınav süresi">
           <span class="op-etiket">Süre:</span>
           {[
@@ -180,7 +187,7 @@ const jsonLd = [
     </section>
 
     <!-- Ana Sınav Sahnesi -->
-    <section class="panel op-sahne" data-op-sahne data-solid aria-label="Klavye sınav alanı">
+    <section class="panel op-sahne" data-op-sahne data-oturum-modu="calisma" data-sure-gizli="false" data-op-ortam-caliyor="false" data-solid aria-label="Klavye sınav alanı">
       <!-- Canlı HUD -->
       <div class="op-hud">
         <div class="op-hud__sure">
@@ -225,28 +232,33 @@ const jsonLd = [
       <!-- 5 Saniye Geri Sayım Perdesi -->
       <div class="op-perde" data-op-perde hidden role="alert">
         <div class="op-perde__kutu">
-          <p>Sınav başlıyor, ellerinizi temel sıraya yerleştirin</p>
+          <p data-op-perde-mesaj>Sınav başlıyor, ellerinizi temel sıraya yerleştirin</p>
           <strong class="num" data-op-perde-rakam>5</strong>
         </div>
       </div>
 
       <!-- Hedef Metin Penceresi (Adalet Bakanlığı Sınav Görünümü) -->
-      <div class="op-hedef" data-op-hedef aria-live="off" tabindex="0"></div>
+      <div class="op-sinav-cerceve">
+        <div class="op-hedef-kap">
+          <div class="op-uygulama-etiket" aria-hidden="true"><span>UYGULAMA METNİ</span></div>
+          <div class="op-hedef" data-op-hedef aria-live="off" tabindex="0"></div>
+        </div>
 
-      <!-- Yazma Alanı -->
-      <div class="op-giris-kap">
-        <label class="visually-hidden" for="op-giris">Sınav yazma alanı</label>
-        <textarea
-          id="op-giris"
-          class="op-giris"
-          data-op-giris
-          rows="5"
-          spellcheck="false"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          placeholder="Yazmaya başladığınızda sınav otomatik başlar (veya üstten 'Başlat' düğmesine tıklayın)..."
-        ></textarea>
+        <!-- Yazma Alanı -->
+        <div class="op-giris-kap">
+          <label class="visually-hidden" for="op-giris">Sınav yazma alanı</label>
+          <textarea
+            id="op-giris"
+            class="op-giris"
+            data-op-giris
+            rows="5"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="Yazmaya başladığınızda sınav otomatik başlar (veya üstten 'Başlat' düğmesine tıklayın)..."
+          ></textarea>
+        </div>
       </div>
 
       <!-- Canlı Sanal Klavye ve On Parmak Rehberi -->
@@ -254,11 +266,67 @@ const jsonLd = [
       <div class="op-kb" data-op-klavye aria-label="Sanal klavye ve on parmak rehberi"></div>
     </section>
 
-    <dialog class="op-tamekran-onay" data-op-tamekran-onay aria-labelledby="op-tamekran-baslik">
-      <h1 id="op-tamekran-baslik">Tam ekrana geçmek ister misiniz?</h1>
-      <form method="dialog">
-        <button type="submit" class="btn btn--quiet" value="normal" autofocus>Bu görünümde kal</button>
-        <button type="submit" class="btn" value="tamekran">Tam ekrana geç</button>
+    <dialog class="op-tamekran-onay op-mod-dialog" data-op-tamekran-onay aria-labelledby="op-tamekran-baslik">
+      <div class="op-mod-dialog__ust">
+        <h2 id="op-tamekran-baslik">Nasıl başlamak istersiniz?</h2>
+        <p class="op-mod-dialog__alt">Sınav modunda doğru/yanlış yazım bilgisi sınav boyunca gizlenir ve salon ortam klavye sesi otomatik başlar.</p>
+      </div>
+
+      <div class="op-mod-secenekler" role="radiogroup" aria-label="Başlangıç modu seçimi">
+        <label class="op-mod-kart" data-op-modal-kart="calisma">
+          <input type="radio" name="opModalMod" value="calisma" checked />
+          <span class="op-mod-kart__govde">
+            <strong>Çalışma Modu</strong>
+            <small>Anlık doğru/hatalı kelime vurgusu, canlı Net/DKS/baraj çubuğu ve sanal klavye rehberi açıktır.</small>
+          </span>
+        </label>
+        <label class="op-mod-kart" data-op-modal-kart="sinav">
+          <input type="radio" name="opModalMod" value="sinav" />
+          <span class="op-mod-kart__govde">
+            <strong>Sınav Modu (Güncel Adalet Bakanlığı Görünümü)</strong>
+            <small>5’ten geri sayım sonrası süre ve otomatik salon klavye sesi başlar; sınav esnasında doğru/yanlış bilgisi verilmez.</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="op-sinav-ayarlar" data-op-sinav-ayarlar-alani hidden>
+        <p class="op-sinav-ayarlar__not">Bu görünüm güncel sınav ekranı örnek alınarak oluşturulmuştur. 5’ten geri sayımdan sonra süre ve salon sesi başlar; tüm sonuçlar yalnızca sınav bitiminde tutanakta gösterilir.</p>
+        <div class="op-sinav-ayarlar__liste">
+          <label class="op-ayar-satir">
+            <span>Süre görünümü</span>
+            <select data-op-sure-goster-sec>
+              <option value="1" selected>Süreyi göster</option>
+              <option value="0">Süreyi gizle</option>
+            </select>
+          </label>
+          <label class="op-ayar-satir">
+            <span>Salon klavye sesleri</span>
+            <select data-op-ortam-ses-sec>
+              <option value="1" selected>Klavye sesleri açık</option>
+              <option value="0">Klavye sesleri kapalı</option>
+            </select>
+          </label>
+          <label class="op-ayar-satir">
+            <span>Metin kaydırma</span>
+            <select data-op-kaydirma-sec>
+              <option value="1" selected>Kaydırmayı optimize et (Önerilen)</option>
+              <option value="0">Elle kaydır</option>
+            </select>
+          </label>
+          <label class="op-ayar-satir">
+            <span>Ekran görünümü</span>
+            <select data-op-sinav-tamekran-sec>
+              <option value="1" selected>Tam ekranda göster</option>
+              <option value="0">Normal ekranda göster</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <form method="dialog" class="op-mod-dialog__alt-btn">
+        <button type="submit" class="btn btn--quiet" value="normal" autofocus>Çalışma Modunda Kal</button>
+        <button type="submit" class="btn btn--quiet" value="tamekran">Çalışma Modu (Tam Ekran)</button>
+        <button type="submit" class="btn op-btn-sinav-baslat" value="sinav">Sınav Modunu Başlat</button>
       </form>
     </dialog>
 
@@ -387,11 +455,28 @@ const jsonLd = [
 .op-ayarlar__secenekler{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md);padding-top:var(--space-sm);border-top:1px solid var(--color-rule);font-size:var(--text-sm);}
 .op-chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
 .op-tamekran-btn{margin-left:auto;}
-.op-tamekran-onay{box-sizing:border-box;inline-size:min(28rem,calc(100% - 2rem));max-block-size:calc(100% - 2rem);overflow:auto;margin:auto;padding:var(--space-lg);border:1px solid var(--color-rule);border-radius:var(--radius-lg);background:var(--color-paper);color:var(--color-ink);}
+.op-tamekran-onay{box-sizing:border-box;inline-size:min(38rem,calc(100% - 2rem));max-block-size:calc(100% - 2rem);overflow:auto;margin:auto;padding:var(--space-lg);border:1px solid var(--color-rule);border-radius:var(--radius-lg);background:var(--color-paper);color:var(--color-ink);}
 .op-tamekran-onay:modal{overscroll-behavior:contain;}
 .op-tamekran-onay::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(0,0,0,.55);}
-.op-tamekran-onay h1{max-inline-size:none;margin:0 0 var(--space-md);font-size:var(--text-title);}
-.op-tamekran-onay form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-sm);}
+.op-tamekran-onay h2{max-inline-size:none;margin:0 0 var(--space-2xs);font-size:var(--text-title);}
+.op-mod-dialog__ust{margin-bottom:var(--space-md);}
+.op-mod-dialog__alt{margin:0;font-size:var(--text-sm);color:var(--color-muted);}
+.op-mod-secenekler{display:grid;gap:var(--space-xs);margin-bottom:var(--space-md);}
+.op-mod-kart{display:flex;gap:var(--space-sm);align-items:flex-start;padding:var(--space-sm) var(--space-md);border:1.5px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-paper-2);cursor:pointer;transition:border-color var(--dur-micro),background var(--dur-micro);}
+.op-mod-kart:has(input:checked){border-color:var(--color-accent);background:var(--color-accent-soft);}
+.op-mod-kart input{margin-top:3px;accent-color:var(--color-accent);}
+.op-mod-kart__govde{display:grid;gap:2px;}
+.op-mod-kart__govde strong{font-size:var(--text-sm);color:var(--color-ink);}
+.op-mod-kart__govde small{font-size:var(--text-xs);color:var(--color-muted);line-height:1.4;}
+.op-sinav-ayarlar{display:grid;gap:var(--space-sm);margin-bottom:var(--space-md);padding:var(--space-md);background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-sm);}
+.op-sinav-ayarlar[hidden]{display:none;}
+.op-sinav-ayarlar__not{margin:0;padding:var(--space-xs) var(--space-sm);border-left:3px solid #d97706;background:color-mix(in srgb,#f59e0b 12%,var(--color-paper));font-size:var(--text-xs);line-height:1.45;color:var(--color-ink);}
+.op-sinav-ayarlar__liste{display:grid;gap:8px;}
+.op-ayar-satir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--space-sm);align-items:center;font-size:var(--text-xs);font-weight:600;color:var(--color-ink-2);}
+.op-ayar-satir select{min-height:38px;font-size:var(--text-xs);padding:4px 8px;}
+.op-tamekran-onay form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-xs);}
+.op-btn-sinav-baslat{background:#1b8a94;border-color:#1b8a94;color:#fff;}
+.op-btn-sinav-baslat:hover{filter:brightness(1.06);}
 
 
 /* Sınav Sahnesi */
@@ -425,6 +510,9 @@ const jsonLd = [
 .op-perde__kutu strong{font-size:5rem;line-height:1;}
 
 /* Hedef Metin & Yazma Alanı */
+.op-sinav-cerceve{display:grid;}
+.op-hedef-kap{position:relative;}
+.op-uygulama-etiket{display:none;}
 .op-hedef{height:210px;overflow-y:auto;padding:var(--space-lg);font-family:var(--font-body);font-size:1.25rem;line-height:1.9;color:var(--color-ink);background:var(--color-paper-2);border-bottom:2px solid var(--color-rule);user-select:none;-webkit-user-select:none;}
 [data-boyut="kucuk"] .op-hedef,[data-boyut="kucuk"] .op-giris{font-size:1.05rem;}
 [data-boyut="buyuk"] .op-hedef,[data-boyut="buyuk"] .op-giris{font-size:1.5rem;}
@@ -439,6 +527,34 @@ const jsonLd = [
 .op-giris-kap{padding:var(--space-md) var(--space-lg);background:var(--color-paper-3);}
 .op-giris{width:100%;min-height:130px;padding:var(--space-md);font-family:var(--font-body);font-size:1.2rem;line-height:1.7;border:2px solid var(--color-rule);border-radius:var(--radius-pill);background:var(--color-paper-2);color:var(--color-ink);resize:vertical;}
 .op-giris:focus{border-color:var(--color-focus);outline:none;box-shadow:var(--shadow-focus);}
+
+/* Güncel Adalet Bakanlığı Sınav Modu Görünümü */
+.op-sahne[data-oturum-modu="sinav"]{background:#edf1f4;}
+:global(html[data-theme="dark"]) .op-sahne[data-oturum-modu="sinav"]{background:#121821;}
+.op-sahne[data-oturum-modu="sinav"] .op-hud__metrikler,
+.op-sahne[data-oturum-modu="sinav"] .op-baraj,
+.op-sahne[data-oturum-modu="sinav"] .op-sahne__meta,
+.op-sahne[data-oturum-modu="sinav"] .op-parmak-ipucu,
+.op-sahne[data-oturum-modu="sinav"] .op-kb{display:none !important;}
+.op-sahne[data-oturum-modu="sinav"][data-sure-gizli="true"] .op-hud__sure{display:none;}
+.op-sahne[data-oturum-modu="sinav"] .op-ilerleme-cubugu{display:none;}
+.op-sahne[data-oturum-modu="sinav"] .op-sinav-cerceve{max-width:1120px;margin:0 auto;padding:var(--space-lg);gap:var(--space-md);}
+.op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{display:grid;grid-template-columns:30px minmax(0,1fr);border:1px solid #d4dde5;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+:global(html[data-theme="dark"]) .op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{background:#19212c;border-color:#2b3646;}
+.op-sahne[data-oturum-modu="sinav"] .op-uygulama-etiket{display:flex;align-items:center;justify-content:center;background:#2b9ea8;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 4px;user-select:none;}
+.op-sahne[data-oturum-modu="sinav"] .op-hedef{height:320px;border-bottom:0;background:transparent;padding:var(--space-md) var(--space-lg);font-size:1.05rem;line-height:1.75;text-align:justify;}
+.op-sahne[data-oturum-modu="sinav"] .op-hedef :global(.op-w){padding:0;margin-right:0;border-radius:0;background:none;outline:none;color:inherit;text-decoration:none;}
+.op-sahne[data-oturum-modu="sinav"] .op-giris-kap{padding:0;background:transparent;}
+.op-sahne[data-oturum-modu="sinav"] .op-giris{min-height:220px;border:2px solid #2b9ea8;border-radius:4px;background:#fff;padding:var(--space-md) var(--space-lg);font-size:1.05rem;line-height:1.7;box-shadow:none;}
+:global(html[data-theme="dark"]) .op-sahne[data-oturum-modu="sinav"] .op-giris{background:#19212c;}
+.op-sahne[data-oturum-modu="sinav"] .op-giris:focus{box-shadow:0 0 0 2px rgba(43,158,168,.22);}
+@media(max-width:768px){
+  .op-ayar-satir{grid-template-columns:minmax(0,1fr);}
+  .op-sahne[data-oturum-modu="sinav"] .op-sinav-cerceve{padding:var(--space-sm);}
+  .op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{grid-template-columns:24px minmax(0,1fr);}
+  .op-sahne[data-oturum-modu="sinav"] .op-hedef{height:240px;padding:var(--space-sm);font-size:1rem;}
+  .op-sahne[data-oturum-modu="sinav"] .op-giris{min-height:160px;font-size:1rem;}
+}
 
 /* Sanal Klavye ve Parmak Renkleri */
 .op-parmak-ipucu{padding:var(--space-xs) var(--space-lg);font-size:var(--text-xs);font-weight:600;color:var(--color-muted);text-align:center;border-top:1px solid var(--color-rule);background:var(--color-paper-2);}

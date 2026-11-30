@@ -42,6 +42,7 @@ interface GecmisKaydi {
 
 type KlavyeDuzeni = 'f' | 'q';
 type GorunumModu = 'klasik' | 'akis';
+type OturumModu = 'calisma' | 'sinav';
 
 // Türkçe F ve Q Klavye satır düzeni + parmak sınıfı (1: sol serçe .. 4: sol işaret, 5: başparmak, 6: sağ işaret .. 9: sağ serçe)
 interface TusTanim {
@@ -126,6 +127,7 @@ const HATA_ETIKETLERI: Record<string, string> = {
 const STORAGE_KEY = '657:onparmak:gecmis';
 const STATS_KEY = '657:onparmak:metin-istatistik';
 const SES_KEY = '657:onparmak:ses';
+const SINAV_AYAR_KEY = '657:onparmak:sinav-ayarlari';
 const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
 
 interface YerelMetinKaydi {
@@ -158,6 +160,8 @@ if (root) {
   const elOzelAlan = root.querySelector<HTMLTextAreaElement>('[data-op-ozel-metin]')!;
   const elOzelUygula = root.querySelector<HTMLButtonElement>('[data-op-ozel-uygula]')!;
   const elSureBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-sure]')];
+  const elOturumModuBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-oturum-modu]')];
+  const elSinavAyarAcBtn = root.querySelector<HTMLButtonElement>('[data-op-sinav-ayar-ac]');
   const elModBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-mod]')];
   const elGorunumBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-gorunum]')];
   const elKlavyeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-klavye-duzen]')];
@@ -206,12 +210,20 @@ if (root) {
   const elKaynakBilgi = root.querySelector<HTMLElement>('[data-op-kaynak-bilgi]')!;
   const elMetinSayac = root.querySelector<HTMLElement>('[data-op-metin-sayac]');
   const elGeriSayimPerde = root.querySelector<HTMLElement>('[data-op-perde]')!;
+  const elGeriSayimMesaj = root.querySelector<HTMLElement>('[data-op-perde-mesaj]');
   const elGeriSayimRakam = root.querySelector<HTMLElement>('[data-op-perde-rakam]')!;
   const elMetinAlani = root.querySelector<HTMLElement>('[data-op-hedef]')!;
   const elGiris = root.querySelector<HTMLTextAreaElement>('[data-op-giris]')!;
   const elTamEkranOnay = root.querySelector<HTMLDialogElement>('[data-op-tamekran-onay]');
+  const elModalModRadios = elTamEkranOnay ? [...elTamEkranOnay.querySelectorAll<HTMLInputElement>('input[name="opModalMod"]')] : [];
+  const elSinavAyarlarAlani = elTamEkranOnay?.querySelector<HTMLElement>('[data-op-sinav-ayarlar-alani]');
+  const elSureGosterSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-sure-goster-sec]');
+  const elOrtamSesSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-ortam-ses-sec]');
+  const elKaydirmaSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-kaydirma-sec]');
+  const elSinavTamEkranSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-sinav-tamekran-sec]');
   const elSanalKlavye = root.querySelector<HTMLElement>('[data-op-klavye]')!;
   const elParmakIpucu = root.querySelector<HTMLElement>('[data-op-parmak-ipucu]')!;
+  const VARSAYILAN_PLACEHOLDER = elGiris.placeholder;
 
   const elSonuc = root.querySelector<HTMLElement>('[data-op-sonuc]')!;
   const elGecmisListe = root.querySelector<HTMLElement>('[data-op-gecmis]')!;
@@ -230,7 +242,13 @@ if (root) {
   let kalanSaniye = 180;
   let yazimModu: YazimModu = 'imlasiz';
   let gorunumModu: GorunumModu = 'klasik';
+  let oturumModu: OturumModu = 'calisma';
   let klavyeDuzeni: KlavyeDuzeni = 'f';
+
+  let sinavSureGoster = true;
+  let sinavOrtamSes = true;
+  let sinavKaydirmaOptimize = true;
+  let sinavTamEkran = true;
 
   let hedefMetin = '';
   let hedefKelimeler: string[] = [];
@@ -244,6 +262,8 @@ if (root) {
   let sonSonuc: DegerlendirmeSonucu | null = null;
   let sesAcik = false;
   let audioCtx: AudioContext | null = null;
+  let ortamTimerId: number | null = null;
+  let ortamCaliyor = false;
   let fallbackTamEkran = false;
   let tamEkranTeklifEdildi = false;
 
@@ -252,18 +272,148 @@ if (root) {
   } catch {
     sesAcik = false;
   }
+  try {
+    const kayitli = JSON.parse(localStorage.getItem(SINAV_AYAR_KEY) || '{}');
+    if (typeof kayitli.sureGoster === 'boolean') sinavSureGoster = kayitli.sureGoster;
+    if (typeof kayitli.ortamSes === 'boolean') sinavOrtamSes = kayitli.ortamSes;
+    if (typeof kayitli.kaydirmaOptimize === 'boolean') sinavKaydirmaOptimize = kayitli.kaydirmaOptimize;
+    if (typeof kayitli.tamEkran === 'boolean') sinavTamEkran = kayitli.tamEkran;
+  } catch {
+    /* varsayılan sınav ayarlarını koru */
+  }
+
+  function sinavAyarlariniKaydet() {
+    try {
+      localStorage.setItem(
+        SINAV_AYAR_KEY,
+        JSON.stringify({
+          sureGoster: sinavSureGoster,
+          ortamSes: sinavOrtamSes,
+          kaydirmaOptimize: sinavKaydirmaOptimize,
+          tamEkran: sinavTamEkran,
+        })
+      );
+    } catch {
+      /* geç */
+    }
+  }
+
+  function sesButonunuGuncelle() {
+    if (!elSesBtn) return;
+    if (oturumModu === 'sinav') {
+      elSesBtn.setAttribute('aria-pressed', String(sinavOrtamSes));
+      elSesBtn.textContent = sinavOrtamSes ? 'Salon Sesi: Açık' : 'Salon Sesi: Kapalı';
+    } else {
+      elSesBtn.setAttribute('aria-pressed', String(sesAcik));
+      elSesBtn.textContent = sesAcik ? 'Ses: Açık' : 'Ses: Kapalı';
+    }
+  }
 
   function sesDurumunuUygula(acik: boolean) {
     sesAcik = acik;
     if (elSesChk) elSesChk.checked = acik;
-    if (elSesBtn) {
-      elSesBtn.setAttribute('aria-pressed', String(acik));
-      elSesBtn.textContent = acik ? 'Ses: Açık' : 'Ses: Kapalı';
-    }
+    sesButonunuGuncelle();
     try {
       localStorage.setItem(SES_KEY, acik ? '1' : '0');
     } catch {
       /* geç */
+    }
+  }
+
+  function sesMotorunuAl(): AudioContext | null {
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') void audioCtx.resume();
+      return audioCtx;
+    } catch {
+      return null;
+    }
+  }
+
+  function salonVurusuCal(ctx: AudioContext) {
+    try {
+      const now = ctx.currentTime;
+      const panVal = Math.random() * 1.6 - 0.8;
+      const dest: AudioNode = typeof ctx.createStereoPanner === 'function'
+        ? (() => {
+            const p = ctx.createStereoPanner();
+            p.pan.value = panVal;
+            p.connect(ctx.destination);
+            return p;
+          })()
+        : ctx.destination;
+
+      // Çoklu aday mekanik klavye tıkırtısı (kısa bant geçişli darbe + hafif gövde sesi)
+      const bufLen = Math.max(1, Math.floor(ctx.sampleRate * 0.018));
+      const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1400 + Math.random() * 2100;
+      filter.Q.value = 1.6;
+      const noiseGain = ctx.createGain();
+      const vol = 0.032 + Math.random() * 0.038;
+      noiseGain.gain.setValueAtTime(vol, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(dest);
+      noise.start(now);
+      noise.stop(now + 0.022);
+
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = 'triangle';
+      const f = 190 + Math.random() * 230;
+      osc.frequency.setValueAtTime(f, now);
+      osc.frequency.exponentialRampToValueAtTime(85, now + 0.018);
+      oscGain.gain.setValueAtTime(vol * 0.55, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+      osc.connect(oscGain);
+      oscGain.connect(dest);
+      osc.start(now);
+      osc.stop(now + 0.022);
+    } catch {
+      /* sessiz devam */
+    }
+  }
+
+  function salonSesiPlanla() {
+    if (!ortamCaliyor) return;
+    const ctx = sesMotorunuAl();
+    if (ctx) {
+      salonVurusuCal(ctx);
+      if (Math.random() < 0.38) {
+        window.setTimeout(() => {
+          if (ortamCaliyor && audioCtx) salonVurusuCal(audioCtx);
+        }, 28 + Math.random() * 42);
+      }
+    }
+    const gecikme = 55 + Math.random() * 115;
+    ortamTimerId = window.setTimeout(salonSesiPlanla, gecikme);
+  }
+
+  function salonSesiBaslat() {
+    if (ortamCaliyor) return;
+    ortamCaliyor = true;
+    elSahne.dataset.opOrtamCaliyor = 'true';
+    sesMotorunuAl();
+    salonSesiPlanla();
+  }
+
+  function salonSesiDurdur() {
+    ortamCaliyor = false;
+    elSahne.dataset.opOrtamCaliyor = 'false';
+    if (ortamTimerId !== null) {
+      window.clearTimeout(ortamTimerId);
+      ortamTimerId = null;
     }
   }
 
@@ -681,7 +831,8 @@ if (root) {
 
   function hedefEkraniCiz() {
     const yazilan = elGiris.value;
-    const hataGoster = elHataGosterChk.checked;
+    const sinavModu = oturumModu === 'sinav';
+    const hataGoster = !sinavModu && elHataGosterChk.checked;
     const sonBosluk = /\s$/.test(yazilan);
     const tokens = yazilan.trim() ? yazilan.trim().split(/\s+/) : [];
     const aktifIdx = sonBosluk ? tokens.length : Math.max(0, tokens.length - 1);
@@ -691,7 +842,10 @@ if (root) {
     hedefKelimeler.forEach((w, idx) => {
       const span = document.createElement('span');
       span.className = 'op-w';
-      if (idx < aktifIdx) {
+      if (sinavModu) {
+        if (idx === aktifIdx) span.dataset.opCur = '1';
+        span.textContent = w;
+      } else if (idx < aktifIdx) {
         const u = tokens[idx] ?? '';
         if (hataGoster) {
           span.classList.add(u === w ? 'op-w--ok' : 'op-w--err');
@@ -720,25 +874,31 @@ if (root) {
     });
     elMetinAlani.replaceChildren(frag);
 
-    // Aktif kelimeyi görünür alanda tut
-    const cur = elMetinAlani.querySelector<HTMLElement>('.op-w--cur');
-    if (cur) {
-      const top = cur.offsetTop - elMetinAlani.offsetTop;
-      const targetScroll = Math.max(0, top - elMetinAlani.clientHeight * 0.32);
-      elMetinAlani.scrollTop = targetScroll;
+    // Aktif kelimeyi görünür alanda tut (Sınav modunda yalnızca kaydırma optimize edilmişse)
+    if (!sinavModu || sinavKaydirmaOptimize) {
+      const cur = sinavModu
+        ? elMetinAlani.querySelector<HTMLElement>('[data-op-cur="1"]')
+        : elMetinAlani.querySelector<HTMLElement>('.op-w--cur');
+      if (cur) {
+        const top = cur.offsetTop - elMetinAlani.offsetTop;
+        const targetScroll = Math.max(0, top - elMetinAlani.clientHeight * 0.32);
+        elMetinAlani.scrollTop = targetScroll;
+      }
     }
   }
 
   function canliMetrikleriGuncelle() {
     const gecenSn = Math.max(1, sureSaniye - kalanSaniye);
     const deger = sinavDegerlendir(hedefMetin, elGiris.value, gecenSn, sureSaniye);
-    elCanliDogru.textContent = String(deger.dogruKelime);
-    elCanliYanlis.textContent = String(deger.hataliKelime);
-    elCanliNet.textContent = String(deger.netKelime);
-    barajGuncelle(deger.netKelime);
-    elCanliDks.textContent = String(deger.dks);
-    elCanliVurus.textContent = String(deger.toplamVurus);
-    elCanliDogruluk.textContent = `%${deger.dogrulukYuzdesi}`;
+    if (oturumModu !== 'sinav' || durum === 'bitti') {
+      elCanliDogru.textContent = String(deger.dogruKelime);
+      elCanliYanlis.textContent = String(deger.hataliKelime);
+      elCanliNet.textContent = String(deger.netKelime);
+      barajGuncelle(deger.netKelime);
+      elCanliDks.textContent = String(deger.dks);
+      elCanliVurus.textContent = String(deger.toplamVurus);
+      elCanliDogruluk.textContent = `%${deger.dogrulukYuzdesi}`;
+    }
     return deger;
   }
 
@@ -773,20 +933,27 @@ if (root) {
     elDuraklat.disabled = false;
     elBitir.disabled = false;
     elDuraklat.textContent = 'Duraklat';
+    if (oturumModu === 'sinav' && sinavOrtamSes) {
+      salonSesiBaslat();
+    }
     if (zamanlayici) window.clearInterval(zamanlayici);
     zamanlayici = window.setInterval(zamaniGuncelle, 250);
   }
 
-  function geriSayimlaBaslat() {
+  function geriSayimlaBaslat(zorla = false) {
     if (durum === 'calisiyor' || durum === 'gerisayim') return;
     if (durum === 'bitti') sifirla(false);
-    if (!elGeriSayimChk.checked) {
+    if (!zorla && oturumModu !== 'sinav' && !elGeriSayimChk.checked) {
       calismayiBaslat();
       return;
     }
     durum = 'gerisayim';
     elGiris.disabled = true;
     elBaslat.disabled = true;
+    if (elGeriSayimMesaj) {
+      elGeriSayimMesaj.textContent =
+        oturumModu === 'sinav' ? 'UYGULAMA BAŞLIYOR' : 'Sınav başlıyor, ellerinizi temel sıraya yerleştirin';
+    }
     let kalan = 5;
     elGeriSayimRakam.textContent = String(kalan);
     elGeriSayimPerde.hidden = false;
@@ -809,6 +976,7 @@ if (root) {
       gecenMs += performance.now() - baslangicZamani;
       if (zamanlayici) window.clearInterval(zamanlayici);
       zamanlayici = null;
+      salonSesiDurdur();
       durum = 'duraklatildi';
       elGiris.disabled = true;
       elDuraklat.textContent = 'Devam et';
@@ -822,6 +990,7 @@ if (root) {
     if (geriSayimId) window.clearInterval(geriSayimId);
     zamanlayici = null;
     geriSayimId = null;
+    salonSesiDurdur();
     elGeriSayimPerde.hidden = true;
     durum = 'hazir';
     kalanSaniye = sureSaniye;
@@ -970,6 +1139,7 @@ if (root) {
     if (geriSayimId) window.clearInterval(geriSayimId);
     zamanlayici = null;
     geriSayimId = null;
+    salonSesiDurdur();
 
     if (durum === 'calisiyor') {
       gecenMs += performance.now() - baslangicZamani;
@@ -979,6 +1149,7 @@ if (root) {
     elBaslat.disabled = false;
     elDuraklat.disabled = true;
     elBitir.disabled = true;
+    if (tamEkranAktifMi()) void tamEkrandanCik();
 
     const gecenSn = Math.max(1, Math.min(sureSaniye, Math.round(gecenMs / 1000) || sureSaniye));
     const sonuc = sinavDegerlendir(hedefMetin, elGiris.value, gecenSn, sureSaniye);
@@ -1270,24 +1441,108 @@ if (root) {
     tamEkranArayuzGuncelle();
   }
 
+  function oturumModunuUygula(mod: OturumModu) {
+    oturumModu = mod;
+    elSahne.dataset.oturumModu = mod;
+    elSahne.dataset.sureGizli = String(mod === 'sinav' && !sinavSureGoster);
+    elOturumModuBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opOturumModu === mod)));
+    elGiris.placeholder = mod === 'sinav' ? 'Yazı alanı' : VARSAYILAN_PLACEHOLDER;
+    sesButonunuGuncelle();
+    if (mod !== 'sinav') salonSesiDurdur();
+    hedefEkraniCiz();
+  }
+
+  function modalAyarlariniSenkronla(tercihMod?: OturumModu) {
+    const hedefMod = tercihMod ?? oturumModu;
+    elModalModRadios.forEach((r) => {
+      r.checked = r.value === hedefMod;
+    });
+    if (elSinavAyarlarAlani) elSinavAyarlarAlani.hidden = hedefMod !== 'sinav';
+    if (elSureGosterSec) elSureGosterSec.value = sinavSureGoster ? '1' : '0';
+    if (elOrtamSesSec) elOrtamSesSec.value = sinavOrtamSes ? '1' : '0';
+    if (elKaydirmaSec) elKaydirmaSec.value = sinavKaydirmaOptimize ? '1' : '0';
+    if (elSinavTamEkranSec) elSinavTamEkranSec.value = sinavTamEkran ? '1' : '0';
+  }
+
+  function modSecimModaliniAc(tercihMod?: OturumModu) {
+    if (!elTamEkranOnay?.showModal) {
+      if (tercihMod) oturumModunuUygula(tercihMod);
+      return;
+    }
+    tamEkranTeklifEdildi = true;
+    modalAyarlariniSenkronla(tercihMod);
+    elTamEkranOnay.showModal();
+  }
+
+  elModalModRadios.forEach((r) =>
+    r.addEventListener('change', () => {
+      if (elSinavAyarlarAlani) elSinavAyarlarAlani.hidden = r.value !== 'sinav';
+    })
+  );
+
+  elOturumModuBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const hedef = (btn.dataset.opOturumModu as OturumModu) || 'calisma';
+      if (hedef === 'sinav') {
+        if (durum === 'calisiyor' || durum === 'gerisayim') return;
+        modSecimModaliniAc('sinav');
+      } else {
+        oturumModunuUygula('calisma');
+      }
+    })
+  );
+
+  elSinavAyarAcBtn?.addEventListener('click', () => {
+    if (durum === 'calisiyor' || durum === 'gerisayim') return;
+    modSecimModaliniAc(oturumModu === 'sinav' ? 'sinav' : 'sinav');
+  });
+
   elSesChk?.addEventListener('change', () => sesDurumunuUygula(elSesChk.checked));
   elSesBtn?.addEventListener('click', () => {
+    if (oturumModu === 'sinav') {
+      sinavOrtamSes = !sinavOrtamSes;
+      sinavAyarlariniKaydet();
+      sesButonunuGuncelle();
+      if (durum === 'calisiyor') {
+        if (sinavOrtamSes) salonSesiBaslat();
+        else salonSesiDurdur();
+      }
+      return;
+    }
     sesDurumunuUygula(!sesAcik);
     if (sesAcik) klavyeSesiCal('normal');
   });
 
   elGiris.addEventListener('focus', () => {
     if (tamEkranTeklifEdildi || durum !== 'hazir' || tamEkranAktifMi() || !elTamEkranOnay?.showModal) return;
-    tamEkranTeklifEdildi = true;
-    elTamEkranOnay.showModal();
+    modSecimModaliniAc(oturumModu);
   });
   elTamEkranOnay?.querySelector('form')?.addEventListener('submit', (event) => {
-    if (!(event.submitter instanceof HTMLButtonElement) || event.submitter.value !== 'tamekran') return;
+    if (!(event.submitter instanceof HTMLButtonElement)) return;
+    const secim = event.submitter.value;
+    if (secim === 'normal') return;
     event.preventDefault();
     elTamEkranOnay.close();
-    // Tam ekran isteği onay düğmesinin kullanıcı etkileşimi sırasında yapılır.
-    void tamEkranaGir();
+    if (secim === 'sinav') {
+      sinavSureGoster = elSureGosterSec?.value !== '0';
+      sinavOrtamSes = elOrtamSesSec?.value !== '0';
+      sinavKaydirmaOptimize = elKaydirmaSec?.value !== '0';
+      sinavTamEkran = elSinavTamEkranSec?.value !== '0';
+      sinavAyarlariniKaydet();
+      oturumModunuUygula('sinav');
+      if (sinavTamEkran) {
+        void tamEkranaGir();
+      }
+      geriSayimlaBaslat(true);
+      return;
+    }
+    if (secim === 'tamekran') {
+      oturumModunuUygula('calisma');
+      // Tam ekran isteği onay düğmesinin kullanıcı etkileşimi sırasında yapılır.
+      void tamEkranaGir();
+    }
   });
+  window.addEventListener('pagehide', () => salonSesiDurdur());
 
   elTamEkranBtn.addEventListener('click', () => {
     if (tamEkranAktifMi()) void tamEkrandanCik();
