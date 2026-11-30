@@ -4,6 +4,8 @@ description: "1. AMACI Dava bilgileri de dâhil olmak üzere, UYAP Adalet, Avuka
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "uyap sms bilgi sistemi"
+etiketler: ["tayin ve atama", "uyap", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/uyap-sms-bilgi-sistemi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

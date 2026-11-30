@@ -4,6 +4,8 @@ description: "Hâkimler ve Savcılar Kurulu Genel Kurulunun Malatya Bölge Adliy
 date: "2026-05-07"
 updated: "2026-05-22"
 kategori: ["Haber"]
+odakAnahtar: "personel alımı"
+etiketler: ["personel alımı", "hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/malatya-bolge-adliye-mahkemesi-01-09-2026-tarihinde-faaliyete-gececek/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

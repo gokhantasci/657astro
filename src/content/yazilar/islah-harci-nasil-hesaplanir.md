@@ -4,6 +4,8 @@ description: "Sitemiz üzerinden Islah Harcı hesaplamak için tıklayınız . I
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Güncellemeler"]
+odakAnahtar: "ıslah harcı nasıl hesaplanır"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/islah-harci-nasil-hesaplanir/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

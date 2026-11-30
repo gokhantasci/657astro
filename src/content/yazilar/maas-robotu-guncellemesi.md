@@ -4,6 +4,8 @@ description: "03/01/2025 tarihinde açıklanan Aralık enflasyonu, memurlar içi
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "maaş robotu güncellemesi"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/maas-robotu-guncellemesi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

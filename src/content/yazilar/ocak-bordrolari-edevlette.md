@@ -4,6 +4,8 @@ description: "2024 yılı bordroları E-Devlet’e yüklenmiştir. Yüklenen bor
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/ocak-bordrolari-edevlette/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

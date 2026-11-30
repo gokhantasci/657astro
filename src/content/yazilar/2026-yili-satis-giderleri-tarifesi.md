@@ -4,6 +4,8 @@ description: "20/12/2025 tarih ve 33113 sayılı Resmi Gazete’de Satış Gider
 date: "2025-12-20"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
+odakAnahtar: "2026 yılı satış giderleri tarifesi"
+etiketler: ["icra katibi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251220-7.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

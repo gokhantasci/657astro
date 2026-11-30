@@ -4,6 +4,8 @@ description: "Bakanlığımız Manisa Denetimli Serbestlik Müdürlüğü Person
 date: "2026-02-04"
 updated: "2026-02-04"
 kategori: ["Programlar"]
+odakAnahtar: "ağır ceza mülhakat sistemi"
+etiketler: ["ceza infaz", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/agir-ceza-mulhakat-sistemi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

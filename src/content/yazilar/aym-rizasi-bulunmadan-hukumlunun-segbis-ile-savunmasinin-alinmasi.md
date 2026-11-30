@@ -4,6 +4,8 @@ description: "02 Ekim 2025 Tarihli ve 33035 Sayılı Resmî Gazete’de yayımla
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı"]
+odakAnahtar: "aym kararları"
+etiketler: ["aym kararları", "uyap"]
 kaynak: "https://657.com.tr/aym-rizasi-bulunmadan-hukumlunun-segbis-ile-savunmasinin-alinmasi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

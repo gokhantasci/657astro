@@ -3,6 +3,8 @@ title: "UYAP’ta Kâğıtsız Ofis Dönemi: 19,5 Milyar Dijital Evrak ile Yeşi
 description: "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü verilerine göre UYAP sunucularında barındırılan yaklaşık 19,5 milyar dijital evrak, yargılama süreçlerinde kâğıt tüketimini en aza indirerek doğanın korunmasına katkı sağlıyor."
 date: "2026-11-28"
 kategori: ["Haberler", "Adalet", "UYAP"]
+odakAnahtar: "uyap’ta kâğıtsız ofis dönemi"
+etiketler: ["tebligat ücretleri", "uyap", "udf editörü", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/k-gitsiz-ofis-ile-yesil-bir-gelecek"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "UYAP kâğıtsız ofis ve dijital evrak dönüşümünü temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "C# Dilinde daha pratik bir hesaplama yapılsın, tatiller işin i�
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Programlar"]
+odakAnahtar: "kesinleşme hesaplama"
+etiketler: ["kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kesinlesme-hesaplama/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

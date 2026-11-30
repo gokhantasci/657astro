@@ -4,6 +4,8 @@ description: "Yeni açıklanan memur aylık katsayısına göre 2024 yılı Ocak
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
+odakAnahtar: "2024 bilirkişi ücret tarifesi"
+etiketler: ["memur maaşı", "bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/thh-bilirkisi-ucret-2024/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

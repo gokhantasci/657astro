@@ -4,6 +4,8 @@ description: "19/09/2024 tarih ve 32667 sayılı Resmi Gazetede yayımlanan Kara
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Mahkeme"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/burdur-ve-karabukte-idare-mahkemeleri-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

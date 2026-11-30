@@ -4,6 +4,8 @@ description: "657.com.tr tarafından hazırlanan interaktif Türkiye Yargı Hari
 date: "2026-11-05"
 updated: "2026-11-05"
 kategori: ["Yargı", "Mevzuat", "Teşkilat", "Duyuru"]
+odakAnahtar: "türkiye yargı haritası yayında"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yargi-haritasi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

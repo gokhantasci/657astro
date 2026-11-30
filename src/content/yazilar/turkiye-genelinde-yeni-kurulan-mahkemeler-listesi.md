@@ -4,6 +4,8 @@ description: "Enflasyon Farkı Hesaplama Robotu için Tıklayınız Adalet Bakan
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "Mahkeme"]
+odakAnahtar: "enflasyon farkı"
+etiketler: ["enflasyon farkı", "hsk kararları", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/turkiye-genelinde-yeni-kurulan-mahkemeler-listesi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "2025 Satış Giderleri Tarifesi yayımlandı; yürürlük tarihi, 
 date: "2024-12-25"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2025 satış giderleri tarifesi yayımlandı"
+etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2024/12/20241225-10.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

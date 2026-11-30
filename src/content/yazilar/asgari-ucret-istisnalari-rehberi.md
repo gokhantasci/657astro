@@ -4,6 +4,8 @@ description: "Asgari Ücret İstisnaları, Maaş İşlemleri bölümünde yer al
 date: "2026-04-05"
 updated: "2026-04-05"
 kategori: ["Tarifeler"]
+odakAnahtar: "asgari ücret istisnaları"
+etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/asgari-ucret-istisnalari-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

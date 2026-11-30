@@ -4,6 +4,8 @@ description: "Tensip Zaman Kontrolü, Teftiş bölümünde yer alan ve kullanıc
 date: "2026-04-24"
 updated: "2026-04-24"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "tensip zaman kontrolü"
+etiketler: ["teftiş", "dilekçe şablonları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tensip-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

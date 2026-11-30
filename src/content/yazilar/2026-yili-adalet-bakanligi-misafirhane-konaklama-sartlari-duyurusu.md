@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Destek Hizmetleri Dairesi Başkanlığı taraf
 date: "2026-01-16"
 updated: "2026-01-16"
 kategori: ["Faydalı", "Haberler"]
+odakAnahtar: "adalet bakanlığı"
+etiketler: ["adalet bakanlığı"]
 kaynak: "https://dhdb.adalet.gov.tr/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

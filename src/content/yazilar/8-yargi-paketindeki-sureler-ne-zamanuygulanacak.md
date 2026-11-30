@@ -4,6 +4,8 @@ description: "8.Yargı Paketi olarak geçen CEZA MUHAKEMESİ KANUNU İLE BAZI KA
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "kesinleşme"
+etiketler: ["kesinleşme", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/8-yargi-paketindeki-sureler-ne-zamanuygulanacak/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Personel Genel Müdürlüğü’nün Instagram
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "mübaşir nedir"
+etiketler: ["görevde yükselme", "mülakat soruları", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/mubasir-nedir-atanma-sartlari-ozluk-haklari-ve-kariyer-imkanlari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Hazine ve Maliye Bakanlığı Kamu Mali Yönetim ve Dönüşüm Ge
 date: "2026-01-06"
 updated: "2026-01-06"
 kategori: ["Haber"]
+odakAnahtar: "enflasyon farkı"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2026-yili-mali-ve-sosyal-haklar-genelgesi-ile-aylik-katsayilar-belirlendi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

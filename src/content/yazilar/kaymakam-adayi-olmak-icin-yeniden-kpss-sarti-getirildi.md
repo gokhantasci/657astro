@@ -4,6 +4,8 @@ description: "15/01/2025 tarih ve 33138 sayılı Resmi Gazete’de Kaymakam Aday
 date: "2026-01-16"
 updated: "2026-01-16"
 kategori: ["Haber"]
+odakAnahtar: "personel alımı"
+etiketler: ["personel alımı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/kaymakam-adayi-olmak-icin-yeniden-kpss-sarti-getirildi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

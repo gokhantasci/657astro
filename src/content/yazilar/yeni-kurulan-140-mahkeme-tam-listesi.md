@@ -4,6 +4,8 @@ description: "2026 yılında yargının etkinliğinin ve verimliliğinin artır�
 date: "2026-06-05"
 updated: "2026-06-05"
 kategori: ["Adalet Bakanlığı"]
+odakAnahtar: "hukuk ve yargı"
+etiketler: ["hukuk ve yargı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yeni-kurulan-140-mahkeme-tam-listesi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

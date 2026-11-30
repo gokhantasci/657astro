@@ -4,6 +4,8 @@ description: "JSON İstatistikçi Robot, Teftiş bölümünde yer alan ve kullan
 date: "2026-04-19"
 updated: "2026-04-19"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "json istatistikçi robot"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/json-istatistikci-robot-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

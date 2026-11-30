@@ -4,6 +4,8 @@ description: "Yargılama Gideri Hesaplama, Hesaplamalar bölümünde yer alan ve
 date: "2026-05-10"
 updated: "2026-05-10"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "yargılama gideri hesaplama"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

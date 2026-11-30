@@ -3,6 +3,8 @@ title: "2026 Harcırah ve Yolluk Gündelikleri (H-Cetveli): Geçici ve Sürekli 
 description: "2026 yılı H-Cetveli memur yurt içi gündelik tutarları, konaklama tavanları ve geçici/sürekli görev yolluğu hesaplama araçları."
 date: "2026-01-01"
 kategori: ["Maaş","Tarifeler","Haberler"]
+odakAnahtar: "2026 harcırah ve yolluk gündelikleri"
+etiketler: ["yargı harçları", "kıdem ve yolluk", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://www.sbb.gov.tr/wp-content/uploads/2025/12/8-H-Cetveli_2026Butcesi.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı harcırah ve yolluk gündelikleri H-Cetveli kapak görseli"

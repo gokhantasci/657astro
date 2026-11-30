@@ -2,7 +2,10 @@
 title: "2019–2026 Tüm Kâtiplik Sınav Metinleri İstatistik Analizi: 521 Kayıt, Tekrar Oranları, En Sık Kelimeler ve F/Q Klavye Dengesi"
 description: "PGM, CTE ve HSK'nın 2019–2026 arasında yayımladığı 425 resmî uygulama sınav metni (246 benzersiz metin, 97.541 kelime, 654.043 harf) üzerinde tekrar örtüşmeleri, yıl bazlı standartlaşma, en zor metinler ve F/Q klavye el dengesi analizi."
 date: "2026-11-30"
+updated: "2026-12-01"
 kategori: ["Haberler", "Sınav", "Araçlar"]
+odakAnahtar: "katiplik metinleri"
+etiketler: ["katiplik metinleri", "zabıt katibi", "icra katibi", "on parmak çalışma", "klavye sınavı"]
 kaynak: "https://onparmak.657.com.tr/arsiv/"
 gorsel: "./gorseller/kapak-katiplik-metin-istatistik.jpg"
 gorselAlt: "2019–2026 kâtiplik sınav metinleri istatistik analizi: 521 kayıt, 246 benzersiz resmî metin, 97.541 kelime ve tekrar oranları özet kapağı"

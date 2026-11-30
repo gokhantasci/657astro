@@ -4,6 +4,8 @@ description: "20 Aralık 2023 tarihli Resmi Gazete’de yayınlanan 6502 SAYILI 
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
+odakAnahtar: "tüketici hakem heyetleri sınırı"
+etiketler: ["yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/tuketici-hakem-heyetleri-siniri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

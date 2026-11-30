@@ -4,6 +4,8 @@ description: "PGM ve CTE tarafından 2015, 2017, 2019, 2023 ve 2025–2026 döne
 date: "2026-11-24"
 updated: "2026-11-24"
 kategori: ["Faydalı", "Duyuru"]
+odakAnahtar: "görevde yükselme"
+etiketler: ["görevde yükselme", "mülakat soruları", "personel alımı", "kesinleşme"]
 kaynak: "https://pgm.adalet.gov.tr/Home/TumHaberler/1"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

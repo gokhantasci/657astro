@@ -3,6 +3,8 @@ title: "Temmuz–Aralık 2026 4/B Sözleşmeli Personel Maaşları: 60 Ünvan En
 description: "Temmuz–Aralık 2026 dönemi katsayılarına göre 60 adet 4/B sözleşmeli personel ünvanının 0 yıl en düşük ve 25 yıl en yüksek net maaş tablosu."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
+odakAnahtar: "2026 memur maaşı hesaplama"
+etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli"

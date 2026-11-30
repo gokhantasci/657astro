@@ -4,6 +4,8 @@ description: "23/01/2024 tarih ve 32438 sayılı Resmi Gazetede yayınlanan İcr
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "icra katibi"
+etiketler: ["icra katibi", "personel alımı"]
 kaynak: "https://657.com.tr/icra-dairelerince-yapilacak-satislarin-ilanlarina-ait-parasal-limitler-guncellendi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

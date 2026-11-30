@@ -4,6 +4,8 @@ description: "15/01/2025 Tarih ve 32783 Sayılı Resmi Gazetede Yayımlanan Değ
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "hukuk ve yargı"
+etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/hukuk-mesleklerine-giris-sinavi-ve-idari-yargi-on-sinavinda-soru-dagilimi-degisti/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

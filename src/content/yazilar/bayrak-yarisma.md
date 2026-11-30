@@ -4,6 +4,8 @@ description: "Bakanlığımızca Türkiye’nin 100.Yılında Türk Bayraklı Ö
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
+odakAnahtar: "adalet bakanlığı"
+etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/bayrak-yarisma/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü’nce UYAP 
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
+odakAnahtar: "uyap dosya tarama nasıl çalışır"
+etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uyap-dosya-tarama-nasil-calisir/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

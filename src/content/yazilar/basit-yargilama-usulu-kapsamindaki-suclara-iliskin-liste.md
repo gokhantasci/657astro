@@ -4,6 +4,8 @@ description: "Basit Yargılama Usulü Nedir? (CMK 251) Basit yargılama usulü ,
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "ceza infaz"
+etiketler: ["ceza infaz", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/basit-yargilama-usulu-kapsamindaki-suclara-iliskin-liste/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

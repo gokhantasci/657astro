@@ -4,6 +4,8 @@ description: "10 Mart 2025 Tarihli ve 32837 Sayılı Resmî Gazete’de yayımla
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haber"]
+odakAnahtar: "aym kararları"
+etiketler: ["aym kararları", "ceza infaz"]
 kaynak: "https://657.com.tr/seri-muhakeme-ve-basit-yargilama-sagir-ve-dilsizlere-de-uygulanacak/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

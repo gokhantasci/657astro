@@ -4,6 +4,8 @@ description: "Gerekçeli Karar Zaman Kontrolü, Teftiş bölümünde yer alan ve
 date: "2026-04-16"
 updated: "2026-04-16"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "gerekçeli karar zaman kontrolü"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/gerekceli-karar-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

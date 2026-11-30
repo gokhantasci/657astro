@@ -4,6 +4,8 @@ description: "Nispi Vekalet Ücreti Hesaplama, Hesaplamalar bölümünde yer ala
 date: "2026-05-06"
 updated: "2026-05-06"
 kategori: ["Tarifeler"]
+odakAnahtar: "nispi vekalet ücreti hesaplama"
+etiketler: ["icra katibi", "avukatlık ücret tarifesi", "aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://657.com.tr/nispi-vekalet-ucreti-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

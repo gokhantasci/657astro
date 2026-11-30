@@ -1,27 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import {yaziListesi,yaziKategorileri} from '../lib/yazi-kategorileri';
+import {arsivEtiketleri,etiketSlug} from '../lib/yazi-etiketleri';
 import {ayarlar} from '../lib/settings';
 import YaziSiralamalari from './YaziSiralamalari.astro';
 import {gun} from '../lib/bicim';
-interface Props {kategori?:string}
-const {kategori}=Astro.props,all=await yaziListesi(),selected=yaziKategorileri.find(k=>k.id===kategori);
-const rows=kategori?all.filter(r=>r.kategoriler.includes(kategori)):all;
-const title=selected?`${selected.ad} yazıları`:'Yazılar',path=kategori?`/yazilar/kategori/${kategori}/`:'/yazilar/';
+interface Props {kategori?:string;etiket?:string}
+const {kategori,etiket}=Astro.props,all=await yaziListesi(),tumArsivEtiketleri=await arsivEtiketleri();
+const selected=yaziKategorileri.find(k=>k.id===kategori);
+const selectedEtiket=tumArsivEtiketleri.find(e=>e.id===etiket);
+const rows=kategori?all.filter(r=>r.kategoriler.includes(kategori)):etiket?all.filter(r=>r.etiketler.some(t=>etiketSlug(t)===etiket)||(r.odakAnahtar&&etiketSlug(r.odakAnahtar)===etiket)):all;
+const title=selected?`${selected.ad} yazıları`:selectedEtiket?`${selectedEtiket.ad} haberleri ve rehberleri`:'Yazılar';
+const path=kategori?`/yazilar/kategori/${kategori}/`:etiket?`/yazilar/etiket/${etiket}/`:'/yazilar/';
+const desc=selected
+ ?`${selected.ad} konusundaki ${rows.length} yazı: en yeniden eskiye sıralı, içerikte aranabilir; geçmiş dönem yazılarına da ulaşın.`
+ :selectedEtiket
+ ?selectedEtiket.aciklama
+ :'Haberler, maaş yazıları ve araçlar: konuya ve etikete göre daraltın, içerikte arayın ve geçmiş dönemlere ulaşın.';
+const oneCikanEtiketler=tumArsivEtiketleri.slice(0,14);
 ---
-<Layout title={`${title} | 657.com.tr`} description={selected?`${selected.ad} konusundaki ${rows.length} yazı: en yeniden eskiye sıralı, içerikte aranabilir; geçmiş dönem yazılarına da ulaşın.`:"Haberler, maaş yazıları ve araçlar: konuya göre daraltın, içerikte arayın ve geçmiş dönemlere ulaşın."} path={path} jsonLd={[{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:new URL(path,ayarlar.site.url).href,mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.baslik,url:new URL(r.yol,ayarlar.site.url).href}))}}]}>
- <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/yazilar/">Yazılar</a>{selected&&<><span>/</span><span>{selected.ad}</span></>}</nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>Haberler, maaş karşılaştırmaları ve hesaplama araçlarını konuya göre inceleyin.</p></div></div></div></header>
+<Layout title={`${title} | 657.com.tr`} description={desc} path={path} jsonLd={[{'@context':'https://schema.org','@type':'CollectionPage',name:title,description:desc,url:new URL(path,ayarlar.site.url).href,mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.baslik,url:new URL(r.yol,ayarlar.site.url).href}))}}]}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/yazilar/">Yazılar</a>{selected&&<><span>/</span><span>{selected.ad}</span></>}{selectedEtiket&&<><span>/</span><a href="/yazilar/etiket/">Etiketler</a><span>/</span><span>{selectedEtiket.ad}</span></>}</nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{selectedEtiket?selectedEtiket.aciklama:'Haberler, maaş karşılaştırmaları ve hesaplama araçlarını konuya ve odak etikete göre inceleyin.'}</p></div></div></div></header>
  <div class="container page" data-yazi-dizini data-yazi-boyu={ayarlar.site.tablo_sayfa_boyu}>
- {!kategori&&<YaziSiralamalari/>}
- <section class="panel" data-solid><div class="panel__head"><h2>Öne çıkan konular</h2><span class="panel__not">{all.length} kayıt</span></div><nav aria-label="Yazı kategorileri" class="kategori-nav"><a href="/yazilar/" aria-current={!kategori?'page':undefined}>Tüm konular</a>{yaziKategorileri.map(k=><a href={`/yazilar/kategori/${k.id}/`} aria-current={kategori===k.id?'page':undefined}>{k.ad} <span class="num">{all.filter(r=>r.kategoriler.includes(k.id)).length}</span></a>)}</nav><nav class="kategori-nav" aria-label="Diğer içerik dizinleri"><a href="/hukuk-sozlugu/">Hukuk sözlüğü</a><a href="/adlicevre/">Adli çevre</a><a href="/cikmis-mulakat-sorulari/">Mülakat</a></nav></section>
- <section class="panel" data-solid><div class="panel__head"><h2>İçerikler</h2><span class="panel__not" data-yazi-sayi>{rows.length} sonuç</span></div><form class="maas-form yazi-filtre" role="search" data-yazi-form><div class="maas-alan"><label for="yazi-ara">Yazılarda ve araçlarda ara</label><input type="search" id="yazi-ara" name="q" placeholder="Başlık veya konu yazın…"/></div><div class="maas-alan"><label for="yazi-tur">İçerik tipi</label><select id="yazi-tur"><option value="">Tümü</option><option>Haber</option><option>Maaş</option><option>Araç</option></select></div></form>
- <ul class="yazi-liste">{rows.map(r=><li data-yazi-kaydi data-tur={r.tur} data-metin={r.baslik+' '+r.aciklama}><article>{r.gorsel&&<a href={r.yol} tabindex="-1" aria-hidden="true"><img src={r.gorsel} alt="" width="600" height="300" loading="lazy"/></a>}<div class="yazi-ozet"><p class="etiket"><span class="chip">{r.tur}</span> {r.kategoriler.map(k=>yaziKategorileri.find(x=>x.id===k)?.ad).join(', ')}</p><h3><a href={r.yol}>{r.baslik}</a></h3><p class="yazi-aciklama">{r.aciklama}</p>{r.tarih&&<p class="etiket"><time datetime={r.tarih}>{gun(r.tarih)}</time> · 657.com.tr</p>}</div></article></li>)}</ul><p class="maas-form" data-yazi-bos hidden>Aramanıza uygun içerik bulunamadı.</p><nav class="kategori-nav" aria-label="İçerik sayfaları"><button type="button" class="btn btn--quiet btn--kucuk" data-yazi-onceki>Önceki</button><span data-yazi-sayfa>1</span><button type="button" class="btn btn--quiet btn--kucuk" data-yazi-sonraki>Sonraki</button></nav>
+ {!kategori&&!etiket&&<YaziSiralamalari/>}
+ <section class="panel" data-solid><div class="panel__head"><h2>Öne çıkan konular</h2><span class="panel__not">{all.length} kayıt</span></div><nav aria-label="Yazı kategorileri" class="kategori-nav"><a href="/yazilar/" aria-current={!kategori&&!etiket?'page':undefined}>Tüm konular</a>{yaziKategorileri.map(k=><a href={`/yazilar/kategori/${k.id}/`} aria-current={kategori===k.id?'page':undefined}>{k.ad} <span class="num">{all.filter(r=>r.kategoriler.includes(k.id)).length}</span></a>)}</nav>{oneCikanEtiketler.length>0&&<nav aria-label="Odak etiketler" class="kategori-nav etiket-nav"><span class="etiket-nav__baslik">Odak etiketler:</span>{oneCikanEtiketler.map(e=><a href={`/yazilar/etiket/${e.id}/`} aria-current={etiket===e.id?'page':undefined}>{e.ad} <span class="num">{e.adet}</span></a>)}<a href="/yazilar/etiket/" class="etiket-nav__tumu">Tüm etiketler ({tumArsivEtiketleri.length}) →</a></nav>}<nav class="kategori-nav" aria-label="Diğer içerik dizinleri"><a href="/hukuk-sozlugu/">Hukuk sözlüğü</a><a href="/adlicevre/">Adli çevre</a><a href="/cikmis-mulakat-sorulari/">Mülakat</a></nav></section>
+ <section class="panel" data-solid><div class="panel__head"><h2>İçerikler</h2><span class="panel__not" data-yazi-sayi>{rows.length} sonuç</span></div><form class="maas-form yazi-filtre" role="search" data-yazi-form><div class="maas-alan"><label for="yazi-ara">Yazılarda, odak anahtar kelimelerde ve araçlarda ara</label><input type="search" id="yazi-ara" name="q" placeholder="Başlık, konu veya etiket yazın…"/></div><div class="maas-alan"><label for="yazi-tur">İçerik tipi</label><select id="yazi-tur"><option value="">Tümü</option><option>Haber</option><option>Maaş</option><option>Araç</option></select></div></form>
+ <ul class="yazi-liste">{rows.map(r=><li data-yazi-kaydi data-tur={r.tur} data-metin={[r.baslik,r.aciklama,r.odakAnahtar??'',...r.etiketler].join(' ')}><article>{r.gorsel&&<a href={r.yol} tabindex="-1" aria-hidden="true"><img src={r.gorsel} alt="" width="600" height="300" loading="lazy"/></a>}<div class="yazi-ozet"><p class="etiket"><span class="chip">{r.tur}</span> {r.kategoriler.map(k=>yaziKategorileri.find(x=>x.id===k)?.ad).join(', ')}</p><h3><a href={r.yol}>{r.baslik}</a></h3><p class="yazi-aciklama">{r.aciklama}</p>{r.tarih&&<p class="etiket"><time datetime={r.tarih}>{gun(r.tarih)}</time> · 657.com.tr</p>}</div></article></li>)}</ul><p class="maas-form" data-yazi-bos hidden>Aramanıza uygun içerik bulunamadı.</p><nav class="kategori-nav" aria-label="İçerik sayfaları"><button type="button" class="btn btn--quiet btn--kucuk" data-yazi-onceki>Önceki</button><span data-yazi-sayfa>1</span><button type="button" class="btn btn--quiet btn--kucuk" data-yazi-sonraki>Sonraki</button></nav>
  </section></div>
 </Layout>
 <script>import '../scripts/yazi-dizini';</script>
 <style>
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 */
 .kategori-nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-md);padding:var(--space-md) var(--space-lg);}
+.etiket-nav{padding-top:0;font-size:var(--text-sm);border-top:1px dashed var(--color-rule);}
+.etiket-nav__baslik{font-size:var(--text-xs);font-weight:700;color:var(--color-muted);padding-top:var(--space-xs);}
+.etiket-nav__tumu{font-weight:600;color:var(--color-accent-text);}
 .kategori-nav a{white-space:nowrap;text-decoration:none;padding-block:var(--space-xs);border-bottom:2px solid transparent;}
 .kategori-nav a:hover,.kategori-nav a[aria-current]{color:var(--color-accent-text);border-bottom-color:var(--color-accent);}
 .kategori-nav a[aria-current]{font-weight:600;}.kategori-nav span{color:var(--color-muted);}

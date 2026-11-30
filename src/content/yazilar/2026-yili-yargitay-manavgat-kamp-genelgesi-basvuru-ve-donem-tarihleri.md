@@ -4,6 +4,8 @@ description: "Yargıtay Birinci Başkanlığının 21 Nisan 2026 tarihli ve E-42
 date: "2026-04-21"
 updated: "2026-04-21"
 kategori: ["Faydalı", "Haberler"]
+odakAnahtar: "uyap"
+etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://www.yargitay.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

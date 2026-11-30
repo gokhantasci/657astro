@@ -4,6 +4,8 @@ description: "Danıştay Başkanlığı 2026 Temmuz dönemi Görevde Yükselme v
 date: "2026-07-13"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "sözleşmeli personel", "görevde yükselme", "mülakat soruları"]
 kaynak: "https://www.danistay.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

@@ -3,6 +3,8 @@ title: "Çeşitli Ödemeler Bordrosu İçin 8 Yeni Mutemetlik ve Maaş Farkı He
 description: "Aile ve çocuk yardımı, 5510/5434/primsiz tazminat ve ek gösterge farkı, engellilik indirimi vergi iadesi, geliştirme ödeneği, emekli yolluğu ve geriye dönük alacak faizi hesaplama araçları 657.com.tr’de ayrı ayrı yayına alındı."
 date: "2026-11-28"
 kategori: ["Araçlar", "Maaş", "Haberler"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "emekli maaşı", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli çeşitli ödemeler bordrosu ve mutemetlik hesaplama araçlarını temsil eden 657.com.tr kapak görseli"
 ---

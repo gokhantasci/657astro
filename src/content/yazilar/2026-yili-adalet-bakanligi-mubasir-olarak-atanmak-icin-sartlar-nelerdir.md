@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı Mübaşir Olarak Atanmak İ
 description: "2026 yılı Adalet Bakanlığı PGM sözleşmeli mübaşir atanma şartları: öğrenim düzeyi, KPSS 70 taban puanı, sözlü sınav çağrı katı (3 katı), mülakat konuları ve nihai başarı hesabı."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "klavye sınavı"
+etiketler: ["klavye sınavı", "sözleşmeli personel", "mülakat soruları", "personel alımı"]
 kaynak: "https://pgm.adalet.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

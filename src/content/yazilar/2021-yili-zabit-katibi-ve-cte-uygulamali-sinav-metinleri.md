@@ -4,6 +4,8 @@ description: "2021 yılı Adalet Bakanlığı PGM 3.605 zabıt kâtibi (70 metin
 date: "2021-04-16"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
+odakAnahtar: "2021 katiplik metinleri"
+etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/3605-sozlesmeli-zabit-k-tibi-uygulama-sinavi-metinleri16042021055946"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

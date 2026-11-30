@@ -4,6 +4,8 @@ description: "Harç Tahsil Kontrol, Teftiş bölümünde yer alan ve kullanıcı
 date: "2026-04-17"
 updated: "2026-04-17"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "harç tahsil kontrol"
+etiketler: ["yargı harçları", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/harc-tahsil-kontrol-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

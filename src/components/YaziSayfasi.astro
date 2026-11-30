@@ -9,6 +9,7 @@ import YaziKarti from './YaziKarti.astro';
 import { ayarlar } from '../lib/settings';
 import {gun as gorunenGun} from '../lib/bicim';
 import {kategoriYolu} from '../lib/yazi-kategorileri';
+import {etiketSlug, etiketYolu} from '../lib/yazi-etiketleri';
 import {resmiKaynaklar} from '../lib/yazi-kaynaklari';
 import {araclar} from '../lib/tools';
 import {aracOlgusu} from '../lib/arac-olgulari';
@@ -28,18 +29,31 @@ const path = `/${yazi.id}/`;
 const gun = (t: Date) => t.toISOString().slice(0, 10);
 const tarih = (t: Date) => gorunenGun(t.toISOString());
 const tumYazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
-const digerleri = tumYazilar.filter(y => y.id !== yazi.id).slice(0, 4);
-const gecerliIdx = tumYazilar.findIndex(y => y.id === yazi.id);
-const sonrakiKuyruk = (() => {
-  if (tumYazilar.length <= 1) return [];
-  const bas = gecerliIdx >= 0 ? gecerliIdx : 0;
-  const liste: { path: string; title: string }[] = [];
-  for (let i = 1; i < tumYazilar.length && liste.length < 20; i++) {
-    const aday = tumYazilar[(bas + i) % tumYazilar.length];
-    if (aday.id !== yazi.id) liste.push({ path: `/${aday.id}/`, title: aday.data.title });
-  }
-  return liste;
-})();
+const buEtiketSluglari = new Set([
+  ...(d.etiketler ?? []).map(etiketSlug),
+  ...(d.odakAnahtar ? [etiketSlug(d.odakAnahtar)] : []),
+].filter(Boolean));
+const yakinlikPuani = (aday: CollectionEntry<'yazilar'>) => {
+  const s = new Set([
+    ...(aday.data.etiketler ?? []).map(etiketSlug),
+    ...(aday.data.odakAnahtar ? [etiketSlug(aday.data.odakAnahtar)] : []),
+  ]);
+  let puan = 0;
+  for (const x of buEtiketSluglari) if (s.has(x)) puan++;
+  return puan;
+};
+const iliskiliSirali = tumYazilar
+  .filter(y => y.id !== yazi.id)
+  .sort((a, b) => yakinlikPuani(b) - yakinlikPuani(a) || +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+const digerleri = iliskiliSirali.slice(0, 4);
+const sonrakiKuyruk = iliskiliSirali.slice(0, 20).map(aday => ({ path: `/${aday.id}/`, title: aday.data.title }));
+const etiketBaglantilari = await Promise.all(
+  [...new Set([...(d.etiketler ?? []), ...(d.odakAnahtar ? [d.odakAnahtar] : [])])].map(async e => ({
+    ad: e,
+    href: await etiketYolu(e),
+    odak: Boolean(d.odakAnahtar && etiketSlug(d.odakAnahtar) === etiketSlug(e)),
+  }))
+);
 // Paylaşım ve yapısal veri için 1200 px genişliğinde tek bir görsel üretilir.
 const paylasim = d.gorsel ? await getImage({ src: d.gorsel, width: Math.min(1200, d.gorsel.width), format: 'jpeg' }) : undefined;
 const gorselUrl = paylasim ? new URL(paylasim.src, site).href : undefined;
@@ -63,7 +77,10 @@ const jsonLd = [
     datePublished: gun(d.date), dateModified: gun(d.updated ?? d.date), inLanguage: 'tr-TR',
     ...(gorselUrl ? { image: [gorselUrl] } : {}),
     mainEntityOfPage: `${site}${path}`, author: { '@id': `${site}/#kurulus` }, publisher: { '@id': `${site}/#kurulus` },
-    articleSection: d.kategori, ...(kaynaklar.length ? { citation: kaynaklar.map(k => ({ '@type': 'CreativeWork', name: k.ad, url: k.url })) } : {}), ...okunmaLd(path) },
+    articleSection: d.kategori,
+    ...(d.odakAnahtar ? { about: { '@type': 'Thing', name: d.odakAnahtar } } : {}),
+    ...((d.odakAnahtar || d.etiketler?.length) ? { keywords: [...new Set([d.odakAnahtar, ...(d.etiketler ?? [])].filter(Boolean))].join(', ') } : {}),
+    ...(kaynaklar.length ? { citation: kaynaklar.map(k => ({ '@type': 'CreativeWork', name: k.ad, url: k.url })) } : {}), ...okunmaLd(path) },
 ];
 // Aynı başlıklı başka yazı varsa (ör. farklı yılların aylık enflasyon haberi) sayfa başlığı yayın tarihiyle ayrışır.
 // Aynı açıklamayı paylaşan yazılar (ör. aylık enflasyon haberleri) başlıkla ayrışır.
@@ -93,6 +110,14 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
     </header>
     {icindekiler.length>=3&&<nav class="article__icindekiler" aria-label="Yazının bölümleri"><strong>Bu yazıda</strong><ul>{icindekiler.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
+    {etiketBaglantilari.length > 0 && (
+     <nav class="article__etiketler" aria-label="Yazı etiketleri">
+      <span class="article__etiketler-baslik">Etiketler:</span>
+      {etiketBaglantilari.map(e => (
+       <a class:list={['chip', 'chip--etiket', { 'chip--odak': e.odak }]} href={e.href}>#{e.ad}</a>
+      ))}
+     </nav>
+    )}
     {kaynaklar.length > 0 && <aside class="yazi-kaynak" aria-labelledby="yazi-kaynak-baslik"><div class="panel__head"><h2 id="yazi-kaynak-baslik">Resmî kaynaklar</h2></div><ul class="yazi-kaynak__liste">{kaynaklar.map(k => <li><a href={k.url} rel="noopener"><span class="yazi-kaynak__metin"><span class="yazi-kaynak__ad">{k.ad}</span><span class="yazi-kaynak__alan">{new URL(k.url).hostname.replace(/^www\./,'')}</span></span><Icon name="external" size={18}/></a></li>)}</ul></aside>}
    </article>
   </div>
@@ -163,6 +188,22 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
   min-width: 0;
  }
  .yazi-akis :global(.yazi-akis__ayirici a:hover) { text-decoration: underline; }
+ .article__etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  border-top: 1px solid var(--color-rule);
+ }
+ .article__etiketler-baslik {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-muted);
+  margin-right: 2px;
+ }
+ .chip--etiket { text-decoration: none; }
+ .chip--odak { font-weight: 700; border-color: var(--color-accent); }
  .yazi-akis__bekci { height: 1px; }
  .yazi-akis__kontrol {
   display: flex;

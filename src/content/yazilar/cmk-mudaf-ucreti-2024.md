@@ -4,6 +4,8 @@ description: "13/01/2024 tarih ve 32428 sayılı Resmi Gaztede 2024 Yılı Tanı
 date: "2025-12-06"
 updated: "2025-12-07"
 kategori: ["Tarifeler"]
+odakAnahtar: "avukatlık ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "ceza infaz"]
 kaynak: "https://657.com.tr/cmk-mudaf-ucreti-2024/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

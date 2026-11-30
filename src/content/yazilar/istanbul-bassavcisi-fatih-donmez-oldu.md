@@ -4,6 +4,8 @@ description: "İstanbul Cumhuriyet Başsavcısı Akın GÜRLEK’in Adalet Bakan
 date: "2026-02-20"
 updated: "2026-02-20"
 kategori: ["Adalet Bakanlığı", "Haber"]
+odakAnahtar: "istanbul başsavcısı fatih dönmez oldu"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/istanbul-bassavcisi-fatih-donmez-oldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

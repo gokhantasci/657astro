@@ -4,6 +4,8 @@ description: "Hâkimler ve Savcılar Kurulu (HSK) 2026 yılı 37 kadrolu (4/A) v
 date: "2026-01-05"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "hsk kararları"]
 kaynak: "https://www.hsk.gov.tr/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

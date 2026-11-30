@@ -4,6 +4,8 @@ description: "27/12/2025 tarih ve 33120 sayılı Resmi Gazetede Hakimler ve Savc
 date: "2025-12-27"
 updated: "2025-12-27"
 kategori: ["Haberler"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/nitelikli-dolandiricilik-dosyalari-esit-tevzi-edilecek/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

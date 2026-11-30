@@ -4,6 +4,8 @@ description: "TÜİK Ekim 2026 Yİ-ÜFE on iki aylık ortalaması %27,83. 2027 h
 date: "2026-11-03"
 updated: "2026-11-24"
 kategori: ["Mevzuat", "Tarifeler", "Harçlar", "Yargı"]
+odakAnahtar: "2027 yeniden değerleme"
+etiketler: ["enflasyon farkı", "personel alımı", "yargı harçları"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58035/metadata"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

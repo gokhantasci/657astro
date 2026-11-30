@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı Tekniker Olarak Atanmak İ�
 description: "2026 yılı Adalet Bakanlığı Sözleşmeli Tekniker atanma şartları: Meslek Yüksekokulu ön lisans mezuniyeti, KPSSP93 en az 70 puan, 3 katı sözlü sınav çağrısı ve teknik mülakat kriterleri."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanlik-merkez-ve-merkez-atamali-tasra-teskilatinda-calistirilmak-uzere-419-sozlesmeli-pe19042023040228"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

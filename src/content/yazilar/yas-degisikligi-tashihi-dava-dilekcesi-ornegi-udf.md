@@ -3,6 +3,8 @@ title: "Yaş Değişikliği (Yaş Tashihi / Büyütme–Küçültme) Dava Dilek�
 description: "Asliye Hukuk Mahkemesinde yaş tashihi (doğum tarihi düzeltme) davası açmak için 5490 sayılı NHK m. 35–36’ya uygun dilekçe örneği, hastane kaydı şartı, Adli Tıp kemik yaşı 25 yaş sınırı ve udf.657.com.tr düzenleme linki."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Kişiler Hukuku"]
+odakAnahtar: "udf editörü"
+etiketler: ["udf editörü", "dilekçe şablonları"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Yaş değişikliği yaş tashihi dava dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"
 ---

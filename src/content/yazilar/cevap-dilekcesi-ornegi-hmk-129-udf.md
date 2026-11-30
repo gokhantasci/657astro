@@ -3,6 +3,8 @@ title: "Hukuk Davası Cevap Dilekçesi Örneği ve Hazırlama Rehberi (HMK m. 12
 description: "6100 sayılı HMK m. 126–131 uyarınca 2 haftalık kesin sürede sunulacak ilk itirazlar, dava şartları, zamanaşımı def’i ve delil eşleştirmeli kapsamlı cevap dilekçesi örneği ile udf.657.com.tr düzenleme linki."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Usul"]
+odakAnahtar: "hukuki süreler"
+etiketler: ["hukuki süreler", "udf editörü", "ceza infaz", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Hukuk davası cevap dilekçesi HMK 129 şablonunu temsil eden 657.com.tr kapak görseli"
 ---

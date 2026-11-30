@@ -4,6 +4,8 @@ description: "T.C.Posta ve Telgraf Teşkilatı tarafından Ulusal Elektronik Teb
 date: "2026-06-15"
 updated: "2026-06-15"
 kategori: ["Tarifeler"]
+odakAnahtar: "tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/ptt-uets-ucret-tarifesi-guncellemesi-yayimladi/"
 gorsel: "./gorseller/ptt-uets-ucret-tarifesi-guncellemesi-yayimladi.gif"
 gorselAlt: "Sarı zemin üzerinde PTT logosu"

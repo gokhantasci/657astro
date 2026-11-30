@@ -3,6 +3,8 @@ title: "2026 Gelir Vergisi Dilimleri, Brüt Asgari Ücret ve Engellilik İndirim
 description: "2026 yılı ücret gelirleri vergi dilimleri, 33.030,00 TL brüt asgari ücret ve 1-2-3. derece engellilik indirimi tablosu."
 date: "2026-01-01"
 kategori: ["Ekonomi","Maaş","Haberler"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://gib.gov.tr/mevzuat/kanun/433/madde/6937"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı gelir vergisi dilimleri ve vergi tarifesi kapak görseli"

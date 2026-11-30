@@ -4,6 +4,8 @@ description: "2023 yılının son 6 ayında gerçekleşen enflasyon sonucu %37,5
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
+odakAnahtar: "ocak ayı enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/ocak-ayi-enflasyon-rakamlari-aciklandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

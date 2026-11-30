@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Ceza ve Tevkifevleri Genel Müdürlüğü web 
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
+odakAnahtar: "ceza infaz"
+etiketler: ["ceza infaz", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uyusturucu-bagimlilari-icin-yeni-tip-cezaevi-calistayi-basladi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

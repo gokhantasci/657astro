@@ -4,6 +4,8 @@ description: "Hukuk Sözlüğü, hukuki kavramları kısa sürede bulmak, anlam�
 date: "2026-05-14"
 updated: "2026-05-14"
 kategori: ["Araç Rehberleri", "Faydalı", "Hukuk", "Hukuk Sözlüğü Rehberleri"]
+odakAnahtar: "hukuk sözlüğü nedir"
+etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/hukuk-sozlugu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı (CTE) Hemşire Olarak Atanm
 description: "2026 yılı CTE 5.766 personel alımı kapsamında Sözleşmeli Hemşire atanma şartları: 6283 sayılı Hemşirelik Kanunu mezuniyet şartı, KPSS 70 puan, bölge hastanesi sağlık raporu ve sözlü sınav."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "ceza infaz"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/5766-sozlesmeli-personel-komisyon-alim-ilani05062026050723"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

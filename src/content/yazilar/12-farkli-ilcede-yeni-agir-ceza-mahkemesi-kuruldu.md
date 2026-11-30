@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Personel Genel Müdürlüğü’nün 02/04/202
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "Mahkeme"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/12-farkli-ilcede-yeni-agir-ceza-mahkemesi-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

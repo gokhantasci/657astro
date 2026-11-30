@@ -10,6 +10,7 @@ import { ayarlar } from './settings';
 import hskIzleme from '../data/hsk-yargi-cevresi-izleme.json';
 import hukukTarifeleri from '../data/hukuk-tarifeleri.json';
 import { yaziKategorileri, kategoriYolu } from './yazi-kategorileri';
+import { arsivEtiketleri } from './yazi-etiketleri';
 import { dpbGorusleri, dpbYol, dpbKopyaMi, dpbTarihSayi } from './dpb';
 import { genelgeler, genelgeYol } from './genelgeler';
 import { bultenGorusleri, bultenGorusYolu } from './dpb-bulten';
@@ -62,9 +63,11 @@ export async function haritaKayitlari(grup: HaritaGrubu): Promise<HaritaKaydi[]>
       const dpb = new Map<string, string | undefined>(dpbGorusleri.map(g => [dpbYol(g.id), dpbTarihi(g.baslik)]));
       for (const g of bultenGorusleri) dpb.set(bultenGorusYolu(g.id), dpbTarihi(g.title));
       const kategori = new Map<string, string | undefined>(yaziKategorileri.map(k => [`/yazilar/kategori/${k.id}/`, enSon(yazilar.filter(y => (y.data.kategori ?? []).some(c => kategoriYolu(c) === `/yazilar/kategori/${k.id}/`)).map(yaziTarihi))]));
+      const etiketList = await arsivEtiketleri();
+      const etiketMap = new Map<string, string | undefined>(etiketList.map(e => [`/yazilar/etiket/${e.id}/`, e.sonTarih]));
       const bolum = (b: string) => enSon(araclar.filter(t => t.tasindi && t.path && (b === 'teftis' ? t.category === 'teftis' : ['maas', 'yargi', 'hukuk'].includes(t.category))).map(t => tarih(t.path!)));
-      return [...new Set<string>([...sabit, ...misafirhaneYollari, ...dilekceDetayYollari, ...haberArsivleri.map(a => a.path), ...bultenGorusleri.map(g => bultenGorusYolu(g.id)), ...yaziKategorileri.map(k => `/yazilar/kategori/${k.id}/`), ...araclar.filter(t => t.tasindi && t.path).map(t => t.path!)])]
-        .map((loc): HaritaKaydi => ({ loc, lastmod: tarih(loc) ?? dpb.get(loc) ?? kategori.get(loc) ?? (loc.startsWith('/kamu-misafirhaneleri/') ? misafirhaneTarihi : loc === '/yazilar/' ? enSon(yazilar.map(yaziTarihi)) : loc.startsWith('/bolum/') ? bolum(loc.split('/')[2]) : undefined) }));
+      return [...new Set<string>([...sabit, ...misafirhaneYollari, ...dilekceDetayYollari, ...haberArsivleri.map(a => a.path), ...bultenGorusleri.map(g => bultenGorusYolu(g.id)), ...yaziKategorileri.map(k => `/yazilar/kategori/${k.id}/`), '/yazilar/etiket/', ...etiketList.map(e => `/yazilar/etiket/${e.id}/`), ...araclar.filter(t => t.tasindi && t.path).map(t => t.path!)])]
+        .map((loc): HaritaKaydi => ({ loc, lastmod: tarih(loc) ?? dpb.get(loc) ?? kategori.get(loc) ?? etiketMap.get(loc) ?? (loc.startsWith('/kamu-misafirhaneleri/') ? misafirhaneTarihi : (loc === '/yazilar/' || loc === '/yazilar/etiket/') ? enSon(yazilar.map(yaziTarihi)) : loc.startsWith('/bolum/') ? bolum(loc.split('/')[2]) : undefined) }));
     }
     case 'yazilar': return (await getCollection('yazilar', y => !y.data.taslak))
       .map(y => ({ loc: `/${y.id}/`, lastmod: (y.data.updated ?? y.data.date).toISOString().slice(0, 10) }));

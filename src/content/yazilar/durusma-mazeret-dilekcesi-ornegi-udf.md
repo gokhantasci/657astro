@@ -3,6 +3,8 @@ title: "Duruşma Mazeret Dilekçesi Örneği: Hukuk (HMK m. 150) ve Ceza (CMK m.
 description: "Sağlık raporu, çakışan duruşma veya mücbir sebep nedeniyle duruşmaya katılamama hâlinde HMK m. 150 (işlemden kaldırma riski) ve CMK m. 196 uyarınca sunulacak belgeli mazeret dilekçesi örneği ve UDF düzenleme linki."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Usul"]
+odakAnahtar: "duruşma mazeret dilekçesi örneği"
+etiketler: ["uyap", "udf editörü", "dilekçe şablonları"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Duruşma mazeret dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"
 ---

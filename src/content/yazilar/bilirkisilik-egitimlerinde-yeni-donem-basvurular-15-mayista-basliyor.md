@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı, bilirkişilik temel ve yenileme eğitimlerine
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Eğitim", "Haber"]
+odakAnahtar: "bilirkişi ücretleri"
+etiketler: ["bilirkişi ücretleri", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/bilirkisilik-egitimlerinde-yeni-donem-basvurular-15-mayista-basliyor/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

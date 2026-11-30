@@ -4,6 +4,8 @@ description: "Hakimler ve Savcılar Kurulu’nda (HSK) görev yapan 13 üyeden 9
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hskda-9-uyenin-gorev-suresi-sona-eriyor-yerlerine-yeni-secim-sureci-basladi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "26/12/2025 tarih ve 33119 sayılı Resmi Gazetede 2026 Yılı Arab
 date: "2025-12-26"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
+odakAnahtar: "2026 tanıklık ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "arabuluculuk", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251226-5.htm"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

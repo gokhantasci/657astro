@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı’nın web sitesinden yapılan duyuru ile, Hiz
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
+odakAnahtar: "40 yeni noterlik kuruldu"
+etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/40-yeni-noterlik-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

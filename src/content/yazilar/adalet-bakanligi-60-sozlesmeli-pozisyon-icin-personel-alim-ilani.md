@@ -4,6 +4,8 @@ description: "İlan Adresi : https://isealimkariyerkapisi.cbiko.gov.tr/sf_IlanDe
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Personel İlanları"]
+odakAnahtar: "adalet bakanlığı"
+etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "ceza infaz"]
 kaynak: "https://657.com.tr/adalet-bakanligi-60-sozlesmeli-pozisyon-icin-personel-alim-ilani/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

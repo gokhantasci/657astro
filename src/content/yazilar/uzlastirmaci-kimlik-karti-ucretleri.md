@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Alternatif Çözümler Daire Başkanlığı’
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "uzlaştırmacı tarifesi"
+etiketler: ["uzlaştırmacı tarifesi", "dilekçe şablonları", "aile ve medeni hukuk", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uzlastirmaci-kimlik-karti-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

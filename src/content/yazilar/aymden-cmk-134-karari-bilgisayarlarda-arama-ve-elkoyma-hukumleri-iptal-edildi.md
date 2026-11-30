@@ -4,6 +4,8 @@ description: "25/05/2026 tarih ve 33264 sayılı Resmi Gazete ile 5271 sayılı 
 date: "2026-05-25"
 updated: "2026-05-25"
 kategori: ["AYM Kararı"]
+odakAnahtar: "aym’den cmk 134 kararı"
+etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aymden-cmk-134-karari-bilgisayarlarda-arama-ve-elkoyma-hukumleri-iptal-edildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

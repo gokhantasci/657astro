@@ -4,6 +4,8 @@ description: "Yürürlük Tarihi: 07/12/2025 Alan Adı: 657.com.tr (“Site”) 
 date: "2024-12-07"
 updated: "2025-12-07"
 kategori: ["Haberler"]
+odakAnahtar: "hizmet şartları ve kullanım koşulları"
+etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hizmet-sartlari-ve-kullanim-kosullari/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

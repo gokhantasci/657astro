@@ -4,6 +4,8 @@ description: "Sözleşmeli Maaş Hesaplama, Maaş İşlemleri bölümünde yer a
 date: "2026-04-10"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
+odakAnahtar: "sözleşmeli maaş hesaplama"
+etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://657.com.tr/sozlesmeli-maas-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

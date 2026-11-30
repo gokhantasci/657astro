@@ -417,6 +417,83 @@ test('on-parmak-app/dersler F ve Q klavye düzeni butonlarında yalnızca seçil
   await expect(btnQ).toHaveClass(/\bbtn--quiet\b/);
 });
 
+test('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Odak, Zen, Parça Odak, Hatasız Ritim ve Silme Kilidi', async ({ page }) => {
+  await page.route('**/_657-servis/api/klavye-istatistik*', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        secili: { metinId: 'pgm-2022:19', bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0, ortalamaHataOrani: 0, ortalamaNet: 0, basariOrani: 0 },
+        enZorMetinler: [],
+      }),
+    })
+  );
+  await page.route('**/_657-servis/api/platform-sayac*', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+      }),
+    })
+  );
+
+  // ?id=zabit-katibi-2022-19 doğrudan 2022 Zabıt Kâtibi Metin 19'u açar
+  await page.goto('/on-parmak-app/?id=zabit-katibi-2022-19');
+  await expect(page.locator('[data-op-grup]')).toHaveValue('pgm-2022');
+  await expect(page.locator('[data-op-metin]')).toHaveValue('18');
+  await expect(page.locator('[data-op-kaynak-bilgi]')).toContainText('19 - ');
+
+  // Önceki / Sonraki metin düğmeleri
+  await page.locator('[data-op-onceki-metin]').click();
+  await expect(page.locator('[data-op-metin]')).toHaveValue('17');
+  await page.locator('[data-op-sonraki-metin]').click();
+  await expect(page.locator('[data-op-metin]')).toHaveValue('18');
+
+  // Satır İçi Odak + Zen Modu
+  await page.locator('[data-op-gorunum="satirici"]').click();
+  await expect(page.locator('[data-onparmak]')).toHaveAttribute('data-gorunum', 'satirici');
+  await page.locator('[data-op-zen]').click();
+  await expect(page.locator('[data-onparmak]')).toHaveAttribute('data-zen', 'true');
+  await expect(page.locator('.op-ayarlar')).toBeHidden();
+  await page.locator('[data-op-zen-cik]').click();
+  await expect(page.locator('[data-onparmak]')).toHaveAttribute('data-zen', 'false');
+
+  // Metni Bitirme (Kronometre ↑)
+  await page.locator('[data-op-yontem="tamamla"]').click();
+  await expect(page.locator('[data-op-kalan]')).toHaveText('00:00 ↑');
+
+  // Parça Parça (15 kelimelik blok) modu blok bitince 2. bloğa geçer
+  await page.locator('[data-op-yontem="blok"]').click();
+  await expect(page.locator('[data-op-bilgi]')).toContainText('Blok 1 /');
+  const ilkBlokKelimeleri = await page.locator('[data-op-hedef] .op-w').allTextContents();
+  expect(ilkBlokKelimeleri.length).toBeLessThanOrEqual(15);
+
+  const giris = page.locator('[data-op-giris]');
+  await page.locator('[data-op-baslat]').evaluate(() => {
+    /* modal tetiklemeden ilk odak bayrağını test etmek için Başlat butonuyla geri sayımı atla */
+  });
+  // İlk odak modalını normal çalışma ile kapatıp devam et
+  await giris.focus();
+  await page.locator('[data-op-tamekran-onay] button[value="normal"]').click();
+  await giris.fill(`${ilkBlokKelimeleri.join(' ')} `);
+  await expect(page.locator('[data-op-bilgi]')).toContainText('Blok 2 /');
+
+  // Hatasız Ritim modu yanlış tuşta ilerlemez
+  await page.locator('[data-op-yontem="hatasiz"]').click();
+  const hedefIlkHarf = (await page.locator('[data-op-hedef] .op-w').first().textContent())?.[0] ?? 'a';
+  const yanlisHarf = hedefIlkHarf === 'z' ? 'x' : 'z';
+  await giris.focus();
+  await giris.pressSequentially(yanlisHarf);
+  await expect(giris).toHaveValue('');
+  await giris.pressSequentially(hedefIlkHarf);
+  await expect(giris).toHaveValue(hedefIlkHarf);
+
+  // Silmeyi kilitle aktifken Backspace silmez
+  await page.locator('[data-op-silme-kilit-chk]').check();
+  await giris.press('Backspace');
+  await expect(giris).toHaveValue(hedefIlkHarf);
+});
+
 test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', async ({ page }) => {
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));

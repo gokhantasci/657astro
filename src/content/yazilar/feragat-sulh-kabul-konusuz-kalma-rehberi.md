@@ -4,6 +4,8 @@ description: "Feragat / Sulh / Kabul / Konusuz Kalma, Hukuk Mahkemeleri bölüm�
 date: "2026-05-18"
 updated: "2026-05-18"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "feragat / sulh / kabul / konusuz kalma"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/feragat-sulh-kabul-konusuz-kalma-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

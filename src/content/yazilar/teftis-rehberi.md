@@ -4,6 +4,8 @@ description: "Teftiş, 657.com.tr içinde Teftiş başlığı altında yer alan 
 date: "2026-04-12"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Hukuk", "Teftiş Rehberleri"]
+odakAnahtar: "teftiş rehberi"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/teftis-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

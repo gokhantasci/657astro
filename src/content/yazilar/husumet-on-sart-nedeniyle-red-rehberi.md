@@ -4,6 +4,8 @@ description: "Husumet / Ön Şart Nedeniyle Red, Hukuk Mahkemeleri bölümünde 
 date: "2026-05-19"
 updated: "2026-05-19"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "husumet / ön şart nedeniyle red"
+etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/husumet-on-sart-nedeniyle-red-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

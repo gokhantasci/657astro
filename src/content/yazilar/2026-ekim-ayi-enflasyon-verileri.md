@@ -3,6 +3,8 @@ title: "Ekim 2026 Enflasyon Rakamları Açıklandı: 4 Aylık Memur Enflasyon Fa
 description: "TÜİK’in açıkladığı Ekim 2026 verilerine göre aylık enflasyon %2,58, 4 aylık bileşik enflasyon %8,29 oldu. İşte memur ve emekli zammı, yeni katsayılar ve bağlı ödemeler."
 date: "2026-11-03"
 kategori: ["Ekonomi","Enflasyon"]
+odakAnahtar: "ekim 2026 enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"

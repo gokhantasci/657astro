@@ -4,6 +4,8 @@ description: "Red (Sübut Bulmadığından), Hukuk Mahkemeleri bölümünde yer 
 date: "2026-05-24"
 updated: "2026-05-24"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "red (sübut bulmadığından)"
+etiketler: ["avukatlık ücret tarifesi", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/red-subut-bulmadigindan-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

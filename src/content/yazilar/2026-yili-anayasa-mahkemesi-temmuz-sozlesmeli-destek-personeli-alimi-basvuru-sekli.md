@@ -4,6 +4,8 @@ description: "Anayasa Mahkemesi Başkanlığı 4 sözleşmeli destek personeli (
 date: "2026-07-23"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "aym kararları"]
 kaynak: "https://www.anayasa.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

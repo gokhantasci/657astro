@@ -4,6 +4,8 @@ description: "TÜİK’in açıkladığı Ağustos 2026 verilerine göre aylık 
 date: "2026-10-29"
 updated: "2026-11-03"
 kategori: ["Ekonomi","Enflasyon"]
+odakAnahtar: "ağustos 2026 enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"

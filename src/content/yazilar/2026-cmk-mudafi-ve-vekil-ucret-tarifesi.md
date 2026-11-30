@@ -3,6 +3,8 @@ title: "2026 CMK Müdafi ve Vekil Ücret Tarifesi: Soruşturma, Asliye ve Ağır
 description: "2026 yılı CMK zorunlu müdafi ve vekil görevlendirme ücretleri ile önceki yıl karşılaştırma tablosu."
 date: "2026-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
+odakAnahtar: "2026 cmk müdafi ücret tarifesi"
+etiketler: ["hsk kararları", "avukatlık ücret tarifesi", "yargı harçları", "ceza infaz"]
 kaynak: "https://d.barobirlik.org.tr/2026/CMKUcretTarifesitarife2026.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "2026 yılı CMK müdafi ve vekil ücret tarifesini temsil eden 657.com.tr kapak görseli"

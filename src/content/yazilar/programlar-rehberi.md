@@ -4,6 +4,8 @@ description: "Programlar sayfası, 657.com.tr içinde aynı tema etrafında topl
 date: "2026-04-03"
 updated: "2026-04-03"
 kategori: ["Araç Rehberleri", "Programlar", "Programlar Rehberleri"]
+odakAnahtar: "programlar sayfası nedir"
+etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/programlar-rehberi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

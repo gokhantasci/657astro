@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Personel Genel Müdürlüğü’nün instagram
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "klavye sınavı", "görevde yükselme", "mülakat soruları"]
 kaynak: "https://657.com.tr/zabit-katibi-ne-is-yapar-gorevleri-nelerdir/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

@@ -3,6 +3,8 @@ title: "UYAP Web Editörde (udf.657.com.tr) Hazır Dilekçe ve Protokol Şablonl
 description: "udf.657.com.tr üzerindeki sihirbazlı şablonlara ek olarak veraset ilamı, anlaşmalı boşanma protokolü, talimatla ifade, mazeret, cevap, isim, yaş ve cinsiyet değişikliği dilekçe şablonları doğrudan UDF editörde düzenlenebilir hâlde yayında."
 date: "2026-11-28"
 kategori: ["Haberler", "Hukuk", "UYAP", "Dilekçe Şablonları"]
+odakAnahtar: "aym kararları"
+etiketler: ["aym kararları", "bilirkişi ücretleri", "uyap", "udf editörü"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "UYAP Web Doküman Editörü udf.657.com.tr üzerinde hazır hukuk dilekçesi ve protokol şablonlarını temsil eden 657.com.tr kapak görseli"
 ---

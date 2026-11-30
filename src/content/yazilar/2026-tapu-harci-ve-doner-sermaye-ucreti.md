@@ -3,6 +3,8 @@ title: "2026 Tapu Harcı Oranları ve TKGM Döner Sermaye Ücretleri"
 description: "2026 yılı alım-satım tapu harcı oranı (binde 20), en az harç tutarı ve TKGM döner sermaye gösterge ücretleri."
 date: "2026-01-01"
 kategori: ["Tarifeler","Ekonomi","Haberler"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://www.tkgm.gov.tr/sites/default/files/2025-12/2026%20tarife%20ctv.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı tapu harcı ve TKGM döner sermaye ücretlerini temsil eden 657.com.tr kapak görseli"

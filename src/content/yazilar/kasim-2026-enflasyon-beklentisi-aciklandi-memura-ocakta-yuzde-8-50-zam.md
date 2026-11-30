@@ -3,6 +3,8 @@ title: "Kasım 2026 Enflasyon Beklentisi Açıklandı: Memura Ocakta Yüzde 8,50
 description: "AA Finans Enflasyon Beklenti Anketi’ne göre Kasım 2026 TÜFE beklentisi %1,13 oldu. TCMB’nin %0,97’lik Aralık tahminiyle birlikte memur ve memur emeklilerinin Ocak 2027 zammı %8,50, SSK ve Bağ-Kur emeklilerinin zammı %10,57 seviyesine ulaşıyor."
 date: "2026-11-27"
 kategori: ["Ekonomi", "Enflasyon", "Maaş"]
+odakAnahtar: "kasım 2026 enflasyon verileri"
+etiketler: ["enflasyon farkı", "emekli maaşı"]
 kaynak: "https://www.aa.com.tr/tr/ekonomi"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve Ocak 2027 memur zam beklentisini temsil eden 657.com.tr kapak görseli"

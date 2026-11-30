@@ -4,6 +4,8 @@ description: "Sosyal Medya Sitelerinin Türkiye Temsilcilikleri ve yazışma adr
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Güncellemeler"]
+odakAnahtar: "sosyal medya sitelerinin türkiye temsilcilikleri"
+etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/sosyal-medya-sitelerinin-turkiye-temsilcilikleri/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

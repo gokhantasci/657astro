@@ -4,6 +4,8 @@ description: "Kesinleşme Hesapla, Hesaplamalar bölümünde yer alan ve kullan�
 date: "2026-05-04"
 updated: "2026-05-04"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "kesinleşme hesapla"
+etiketler: ["kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kesinlesme-hesapla-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

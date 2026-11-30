@@ -4,6 +4,8 @@ description: "Hâkimler ve Savcılar Kurulu Genel Kurulunun, Sandıklı, Serik, 
 date: "2026-05-13"
 updated: "2026-05-22"
 kategori: ["Haber"]
+odakAnahtar: "personel alımı"
+etiketler: ["personel alımı", "hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hsk-yeni-kurulan-agir-ceza-mahkemelerinin-yargi-cevrelerinin-belirlenmesine-iliskin-duyuru-yayimladi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

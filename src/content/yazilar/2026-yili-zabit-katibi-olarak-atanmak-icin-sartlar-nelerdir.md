@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı Zabıt Kâtibi Olarak Atanm
 description: "2026 yılı Adalet Bakanlığı PGM sözleşmeli zabıt kâtibi atanma şartları: KPSS taban puanı (70), öncelikli ve genel mezuniyet kontenjanları, 3 dakikada 90 net kelime klavye sınavı ve sözlü sınav kriterleri."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "klavye sınavı", "sözleşmeli personel", "mülakat soruları"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-zabit-katibi-alimi-ilani30072025051208"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

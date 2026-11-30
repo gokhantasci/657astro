@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı, iflâs idare memurluğu eğitimine ilişkin y
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "bilirkişi ücretleri"
+etiketler: ["bilirkişi ücretleri", "yargı harçları", "dilekçe şablonları", "aile ve medeni hukuk"]
 kaynak: "https://657.com.tr/iflas-idare-memurlugu-egitimine-iliskin-basvuru-sureci-basladi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

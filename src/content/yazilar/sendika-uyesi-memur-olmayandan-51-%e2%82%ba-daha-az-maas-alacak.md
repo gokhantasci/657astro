@@ -4,6 +4,8 @@ description: "05/03/2024 tarihli Resmi Gazetede yayımlanan Anayasa Mahkemesi Ba
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "toplu sözleşme", "aym kararları"]
 kaynak: "https://657.com.tr/sendika-uyesi-memur-olmayandan-51-%e2%82%ba-daha-az-maas-alacak/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

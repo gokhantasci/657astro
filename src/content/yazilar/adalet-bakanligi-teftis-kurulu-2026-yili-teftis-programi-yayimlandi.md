@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Teftiş Kurulu tarafından hazırlanan 2026 Y�
 date: "2026-01-15"
 updated: "2026-01-15"
 kategori: ["Haber"]
+odakAnahtar: "personel alımı"
+etiketler: ["personel alımı", "hsk kararları", "teftiş", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-teftis-kurulu-2026-yili-teftis-programi-yayimlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

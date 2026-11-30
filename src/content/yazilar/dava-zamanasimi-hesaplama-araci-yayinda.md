@@ -4,6 +4,8 @@ description: "657.com.tr Dava Zamanaşımı Hesaplama aracındaki örnek dosya �
 date: "2026-11-30"
 updated: "2026-11-30"
 kategori: ["Haberler", "Hukuk", "Araçlar"]
+odakAnahtar: "ceza davası zamanaşımı nasıl hesaplanır"
+etiketler: ["hukuki süreler", "uygulama rehberi"]
 kaynak: "https://657.com.tr/dava-zamanasimi-hesaplama/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet terazisi ve hukuk kitaplarıyla ceza davası zamanaşımı hesaplama rehberi kapak görseli"

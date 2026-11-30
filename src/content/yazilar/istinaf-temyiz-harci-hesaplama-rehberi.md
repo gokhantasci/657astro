@@ -4,6 +4,8 @@ description: "İstinaf / Temyiz Harcı Hesaplama, Hesaplamalar bölümünde yer 
 date: "2026-05-12"
 updated: "2026-05-12"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "istinaf / temyiz harcı hesaplama"
+etiketler: ["yargı harçları", "kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/istinaf-temyiz-harci-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Cumhurbaşkanı Erdoğan sosyal medya hesabından Ramazan Bayramı
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
+odakAnahtar: "bayram tatili 9 gün olacak"
+etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/bayram-tatili-9-gun-olacak/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü Bilirkişi
 date: "2025-12-06"
 updated: "2026-11-28"
 kategori: ["Faydalı"]
+odakAnahtar: "bilirkişi ücretleri"
+etiketler: ["personel alımı", "bilirkişi ücretleri", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/bilirkisilik-temel-egitimi-ve-yenileme-egitimi-veren-kurumlar-universiteler-listesi-ve-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

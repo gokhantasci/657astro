@@ -3,6 +3,8 @@ title: "2026 Yargı Harçları: Dava Başvuru, Maktu, İstinaf ve Temyiz Harcı 
 description: "2026 yılı 492 sayılı Harçlar Kanunu yargı harçları: Asliye ve Sulh başvuru, maktu karar, istinaf ve temyiz harçları karşılaştırması."
 date: "2026-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
+odakAnahtar: "2026 yargı harçları"
+etiketler: ["yargı harçları", "kesinleşme", "aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2025%2F492_Teblig98.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı yargı harçları ve mahkeme tarifelerini temsil eden 657.com.tr kapak görseli"

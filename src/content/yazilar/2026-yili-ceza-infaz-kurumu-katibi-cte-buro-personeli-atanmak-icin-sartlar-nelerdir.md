@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Ceza İnfaz Kurumu Kâtibi (CTE Büro Personeli
 description: "2026 yılı CTE Büro Personeli (Ceza İnfaz Kurumu Kâtibi) atanma şartları: KPSS 70 puan, 10 katı uygulamalı klavye sınavı, 3 dakikada 90 net kelime kuralı, bölge hastanesi sağlık raporu ve sözlü sınav."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "katiplik metinleri", "klavye sınavı", "sözleşmeli personel"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/5766-sozlesmeli-personel-komisyon-alim-ilani05062026050723"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "İddianame Değerlendirme Zaman Kontrolü, Teftiş bölümünde ye
 date: "2026-04-28"
 updated: "2026-04-28"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "iddianame değerlendirme zaman kontrolü"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/iddianame-degerlendirme-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

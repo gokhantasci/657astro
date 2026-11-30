@@ -4,6 +4,8 @@ description: "Hâkimler ve Savcılar Kurulu Genel Kurulu toplantısı sonucunda 
 date: "2026-03-13"
 updated: "2026-03-13"
 kategori: ["Haber"]
+odakAnahtar: "yargıtay’a 8 yeni üye seçildi"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yargitaya-8-yeni-uye-secildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

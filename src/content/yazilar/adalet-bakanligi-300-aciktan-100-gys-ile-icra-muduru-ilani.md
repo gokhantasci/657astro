@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı İcra İşleri Daire Başkanlığı Resmi Webs
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Personel İlanları"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "görevde yükselme", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-bakanligi-300-aciktan-100-gys-ile-icra-muduru-ilani/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

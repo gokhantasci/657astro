@@ -4,6 +4,8 @@ description: "20 Mayıs 2025 tarihinde Türkiye Büyük Millet Meclisi (TBMM) Ge
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
+odakAnahtar: "hsk’nın son 4 üyesi seçildi."
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hsknin-son-4-uyesi-secildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

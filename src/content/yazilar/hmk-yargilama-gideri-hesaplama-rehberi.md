@@ -4,6 +4,8 @@ description: "HMK Yargılama Gideri Hesaplama, Hesaplamalar bölümünde yer ala
 date: "2026-05-02"
 updated: "2026-05-02"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "hmk yargılama gideri hesaplama"
+etiketler: ["yargı harçları", "hukuki süreler", "uygulama rehberi"]
 kaynak: "https://657.com.tr/hmk-yargilama-gideri-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

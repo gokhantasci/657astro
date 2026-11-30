@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Personel Genel Müdürlüğü’nün 10/09/202
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/sozlesmeli-iken-kadroya-gecen-memurlarin-sureleri-sayilacak/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

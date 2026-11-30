@@ -4,6 +4,8 @@ description: "Duruşma Kaçağı Kontrolü, Teftiş bölümünde yer alan ve kul
 date: "2026-04-15"
 updated: "2026-04-15"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "duruşma kaçağı kontrolü"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/durusma-kacagi-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

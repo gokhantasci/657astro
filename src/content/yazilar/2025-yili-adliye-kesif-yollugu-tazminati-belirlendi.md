@@ -4,6 +4,8 @@ description: "2025 Yılı Ocak Ayı Mali ve Sosyal Haklara İlişkin Güncel Gen
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "memur maaşı", "kıdem ve yolluk", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2025-yili-adliye-kesif-yollugu-tazminati-belirlendi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

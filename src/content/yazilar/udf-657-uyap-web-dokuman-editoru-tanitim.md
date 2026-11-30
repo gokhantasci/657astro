@@ -3,6 +3,8 @@ title: "udf.657.com.tr Tanıtımı: Java Kurmadan Tarayıcıda Ücretsiz UYAP Do
 description: "Java gerektirmeyen, %100 yerel ve ücretsiz UYAP Web Doküman Editörü udf.657.com.tr ile .udf açma, düzenleme, PDF/Word dönüştürme, bilirkişi ve dilekçe şablonları, KVKK maskeleme ve yerel AI Asistan."
 date: "2026-11-30"
 kategori: ["Haberler", "UYAP", "Araçlar", "Hukuk"]
+odakAnahtar: "udf.657.com.tr tanıtımı"
+etiketler: ["görevde yükselme", "bilirkişi ücretleri", "uyap", "udf editörü"]
 kaynak: "https://udf.657.com.tr/"
 gorsel: "./gorseller/kapak-udf-editor.jpg"
 gorselAlt: "UYAP Web Doküman Editörü udf.657.com.tr için hukuk çalışma masası, dizüstü bilgisayar ve dijital belge düzenleme kapak görseli"

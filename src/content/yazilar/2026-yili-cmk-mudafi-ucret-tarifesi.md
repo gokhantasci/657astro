@@ -4,6 +4,8 @@ description: "08/01/2026 tarih ve 33131 sayılı Resmi Gazete’de Ceza Muhakeme
 date: "2026-01-08"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
+odakAnahtar: "2026 cmk müdafi ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://d.barobirlik.org.tr/2026/CMKUcretTarifesitarife2026.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

@@ -1,19 +1,33 @@
 ---
-title: "onparmak.657.com.tr Yayında: 521 Resmî Metinle Ücretsiz F ve Q Klavye Sınavı ve Ders Platformu"
-description: "Adalet Bakanlığı zabıt kâtipliği ve CTE klavye sınavına ücretsiz, reklamsız hazırlık: 521 resmî metin, 3 dakikalık sınav simülatörü, 19 derslik F/Q klavye eğitimi ve canlı sıralama."
+title: "On Parmak Çalışma: Zabıt Katibi, İcra Katibi ve Katiplik Metinleri"
+description: "Zabıt katibi ve icra katibi adayları için ücretsiz on parmak çalışma platformu: 521 katiplik metinleri arşivi, 3 dk sınav simülatörü, satır içi odak, sesli dikte ve 19 F/Q klavye dersi."
 date: "2026-11-30"
+updated: "2026-12-01"
 kategori: ["Haberler", "Sınav", "Araçlar"]
+odakAnahtar: "on parmak çalışma"
+etiketler: ["on parmak çalışma", "zabıt katibi", "icra katibi", "katiplik metinleri", "klavye sınavı"]
 gorsel: "./gorseller/kapak-onparmak-platform.jpg"
-gorselAlt: "On parmak klavye sınavı ve hız çalışması için çalışma masasında mekanik klavye ve dizüstü bilgisayar kapak görseli"
+gorselAlt: "Zabıt katibi ve icra katibi adayları için on parmak çalışma ve katiplik metinleri sınav platformu kapak görseli"
 ---
 
-Adalet Bakanlığı Personel Genel Müdürlüğü (**PGM**), Ceza ve Tevkifevleri Genel Müdürlüğü (**CTE**) ve Hâkimler ve Savcılar Kurulu (**HSK**) uygulamalı klavye sınavlarına hazırlanan adaylar için geliştirilen [**onparmak.657.com.tr**](https://onparmak.657.com.tr/) platformu yayında.
+Adalet Bakanlığı Personel Genel Müdürlüğü (**PGM**), Ceza ve Tevkifevleri Genel Müdürlüğü (**CTE**) ve Hâkimler ve Savcılar Kurulu (**HSK**) sınavlarına hazırlanan **zabıt katibi**, **icra katibi** ve ceza infaz kurumu kâtibi adayları için geliştirilen [**onparmak.657.com.tr**](https://onparmak.657.com.tr/) ücretsiz **on parmak çalışma** ve **katiplik metinleri** platformu yayında.
 
-Tarayıcı üzerinden hiçbir program kurmadan kullanılabilen (ve PWA desteğiyle uygulama gibi kurulabilen) platform; **reklamsız**, **tamamen ücretsiz** ve **gizlilik odaklı** yapısıyla dikkat çekiyor. Kişisel çalışma geçmişiniz ve hata analizleriniz sunucuya gönderilmeden yalnızca kendi cihazınızda saklanır ve dilediğiniz anda **CSV** formatında dışa aktarılabilir.
+Tarayıcı üzerinden hiçbir program kurmadan kullanılabilen (ve PWA desteğiyle uygulama gibi kurulabilen) platform; **reklamsız**, **tamamen ücretsiz** ve **gizlilik odaklı** yapısıyla dikkat çekiyor. Çıkmış **katiplik metinleri** üzerinde yaptığınız hız testleri, kişisel çalışma geçmişiniz ve hata analizleriniz sunucuya gönderilmeden yalnızca kendi cihazınızda saklanır ve dilediğiniz anda **CSV** formatında dışa aktarılabilir.
 
-## Birebir 3 Dakikalık Sınav Simülatörü ve Canlı Baraj Takibi
+## Katiplik Metinleri ile Alternatif On Parmak Çalışma Yöntemleri
 
-[On Parmak Klavye Sınavı](https://onparmak.657.com.tr/) ekranı, Adalet Bakanlığı uygulamalı klavye sınavlarının gerçek arayüzünü ve kurallarını tarayıcınıza taşır:
+Adayların aynı **katiplik metinleri** üzerinde yalnızca klasik 3 dakikalık geri sayım çözmek yerine eksik yönlerine göre pratik yapabilmesi için platforma **6 alternatif on parmak çalışma yöntemi** ve modern odak görünümleri eklendi:
+
+- **Satır İçi Odak ve Zen Modu:** Gözü metin kutusu ile alt yazı kutusu arasında ayırmadan doğrudan metin akışı üzerinde harf bazlı canlı imleçle çalışın; **Zen Odak** ile dikkat dağıtan tüm panelleri gizleyin, `Tab → Enter` kısayoluyla saniyeler içinde başka metne geçin.
+- **Metni Bitirme Yarışı (Kronometre ↑):** Geri sayım baskısı olmadan seçili zabıt katibi veya icra katibi metninin tamamını baştan sona kaç saniyede ve kaç DBK ile yazdığınızı ölçün.
+- **Parça Parça Odak (15 Kelimelik Bloklar):** Uzun **katiplik metinleri**ni 15 kelimelik odak bloklarına böler; blok tamamlandıkça ekran otomatik yenilenir ve satır kaybetme riskini ortadan kaldırır.
+- **Metnin Zor Kelimeleri Kampı:** O an seçili olan sınav metnindeki uzun (8+ harfli) ve özel Türkçe karakterli (`ğ, ç, ş, ö, ü`) kelimeleri ayıklayarak 90 kelimelik hedefli hız alıştırması üretir.
+- **Hatasız Ritim ve Silme (Backspace) Kilidi:** Yanlış harf basıldığında imleci kilitleyerek doğru tuşa yönlendiren **Hatasız Ritim** modu ile "önce sıfır hata, sonra hız" alışkanlığını oturtun; dilerseniz **Silme Kilidi**ni açıp geri almadan yazmayı deneyin.
+- **Tempo Barajı (Hayalet İmleç) ve Sesli Dikte:** `90 Net Barajı (30 DBK)`, `120 Hedef (40 DBK)` veya `150 Hızlı (50 DBK)` hızında ilerleyen canlı tempo işaretçisini takip edin ya da **Sesli Dikte** ile metni Türkçe (`tr-TR`) seslendirmeyle dinleyerek bakmadan yazın.
+
+## Zabıt Katibi ve İcra Katibi İçin 3 Dakikalık Sınav Simülatörü
+
+[On Parmak Klavye Sınavı](https://onparmak.657.com.tr/) ekranı, Adalet Bakanlığı **zabıt katibi** ve **icra katibi** uygulamalı klavye sınavlarının gerçek arayüzünü, salon klavye seslerini ve resmî eleme kurallarını tarayıcınıza taşır:
 
 ![onparmak.657.com.tr 3 dakikalık zabıt kâtipliği sınav simülatörü ve canlı parmak rehberli sanal F klavye ekranı](./gorseller/onparmak-sinav-ekrani.jpg)
 

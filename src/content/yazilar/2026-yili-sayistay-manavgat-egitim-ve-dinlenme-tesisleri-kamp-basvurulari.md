@@ -4,6 +4,8 @@ description: "T.C. Sayıştay Başkanlığı Antalya Manavgat Eğitim ve Dinlenm
 date: "2026-05-25"
 updated: "2026-05-25"
 kategori: ["Faydalı", "Haberler"]
+odakAnahtar: "emekli maaşı"
+etiketler: ["emekli maaşı", "kamu mevzuatı"]
 kaynak: "https://www.sayistay.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

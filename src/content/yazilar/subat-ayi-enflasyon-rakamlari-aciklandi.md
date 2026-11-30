@@ -4,6 +4,8 @@ description: "TÜİK tarafından açıklanan rakamlara göre; Ocak ayında % 5,0
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Haber"]
+odakAnahtar: "enflasyon farkı hesaplama"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/subat-ayi-enflasyon-rakamlari-aciklandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

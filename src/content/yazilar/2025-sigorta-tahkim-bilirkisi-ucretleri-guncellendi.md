@@ -4,6 +4,8 @@ description: "14 Ocak 2025 tarihli Komisyon duyurusuna ilişkin arşiv; 1 Ocak 2
 date: "2025-01-14"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2025 bilirkişi ücret tarifesi"
+etiketler: ["bilirkişi ücretleri", "yargı harçları"]
 kaynak: "https://www.sigortatahkim.org/content/CmsFiles/bilirkisitarifesi2025.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

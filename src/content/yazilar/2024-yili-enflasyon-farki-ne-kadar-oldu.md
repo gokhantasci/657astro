@@ -4,6 +4,8 @@ description: "TÜİK tarafından açıklanan verilere göre; Temmuz ayında %3,2
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Enflasyon", "Haber"]
+odakAnahtar: "2024 enflasyon farkı"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/2024-yili-enflasyon-farki-ne-kadar-oldu/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

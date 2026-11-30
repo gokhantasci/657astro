@@ -4,6 +4,8 @@ description: "20/02/2026 tarih ve 33174 sayılı Resmi Gazetede yayımlanan Cumh
 date: "2026-02-20"
 updated: "2026-02-20"
 kategori: ["Haber"]
+odakAnahtar: "hukuk ve yargı"
+etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/icisleri-bakanliginda-3-bakan-yardimcisi-degisti/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

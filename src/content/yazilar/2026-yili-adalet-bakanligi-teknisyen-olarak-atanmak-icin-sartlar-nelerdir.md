@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı Teknisyen Olarak Atanmak İ
 description: "2026 yılı Adalet Bakanlığı PGM ve CTE Teknisyen (Elektrik, Makine, Sıhhi Tesisat, İklimlendirme, Motor, Gıda, Metal, Tekstil, Ziraat vb.) atanma şartları ve KPSSP94 70 puan kriteri."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "ceza infaz"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/5766-sozlesmeli-personel-komisyon-alim-ilani05062026050723"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

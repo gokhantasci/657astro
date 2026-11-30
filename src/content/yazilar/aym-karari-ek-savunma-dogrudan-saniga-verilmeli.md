@@ -4,6 +4,8 @@ description: "Ceza Mahkemelerinde yapılan yargılama neticesinde suç vasfını
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "İçtihat"]
+odakAnahtar: "aym kararı"
+etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aym-karari-ek-savunma-dogrudan-saniga-verilmeli/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Hesaplamalar, 657.com.tr içinde Hesaplamalar başlığı altında
 date: "2026-04-30"
 updated: "2026-04-30"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "hesaplamalar rehberi"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/hesaplamalar-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

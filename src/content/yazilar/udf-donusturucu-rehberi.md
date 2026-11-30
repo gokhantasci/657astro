@@ -4,6 +4,8 @@ description: "UDF Dönüştürücü, Hesaplamalar bölümünde yer alan ve kulla
 date: "2026-05-09"
 updated: "2026-05-09"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "udf dönüştürücü"
+etiketler: ["udf editörü", "uygulama rehberi"]
 kaynak: "https://657.com.tr/udf-donusturucu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

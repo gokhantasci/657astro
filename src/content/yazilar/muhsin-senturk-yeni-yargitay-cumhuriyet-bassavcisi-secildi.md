@@ -4,6 +4,8 @@ description: "16/05/2024 tarih ve 32548 sayılı Resmi Gazetede’yayımlanan Cu
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
+odakAnahtar: "adalet bakanlığı"
+etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/muhsin-senturk-yeni-yargitay-cumhuriyet-bassavcisi-secildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

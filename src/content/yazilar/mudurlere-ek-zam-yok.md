@@ -4,6 +4,8 @@ description: "Toplu Sözleşmenin 55.maddesi aşağıdaki şekilde yayınlanarak
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi"]
+odakAnahtar: "adliye müdürlerine ilave zam yok"
+etiketler: ["toplu sözleşme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/mudurlere-ek-zam-yok/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

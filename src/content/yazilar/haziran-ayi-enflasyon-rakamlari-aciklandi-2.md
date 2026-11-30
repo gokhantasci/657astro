@@ -4,6 +4,8 @@ description: "TÜİK’in açıkladığı aylık enflasyon oranları, endeks de�
 date: "2026-07-03"
 updated: "2026-11-03"
 kategori: ["Enflasyon"]
+odakAnahtar: "haziran ayı enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/haziran-ayi-enflasyon-rakamlari-aciklandi-2/"
 gorsel: "./gorseller/haziran-ayi-enflasyon-rakamlari-aciklandi-2.jpg"
 gorselAlt: "Gıda ürünlerinin üzerinden yükselen kırmızı ok, fiyat artışını anlatan görsel"

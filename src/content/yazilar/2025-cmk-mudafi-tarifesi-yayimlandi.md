@@ -4,6 +4,8 @@ description: "2025 CMK Müdafii Ücret Tarifesi yayımlandı; yürürlük tarihi
 date: "2025-02-01"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2025 cmk müdafi ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "yargı harçları"]
 kaynak: "https://d.barobirlik.org.tr/2025/CMKUcretTarifesitarife2025.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

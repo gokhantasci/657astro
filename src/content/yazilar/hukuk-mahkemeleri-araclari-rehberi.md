@@ -4,6 +4,8 @@ description: "Hukuk Mahkemeleri Araçları, 657.com.tr içinde Hukuk Mahkemeleri
 date: "2026-05-15"
 updated: "2026-05-15"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "hukuk mahkemeleri araçları rehberi"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/hukuk-mahkemeleri-araclari-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

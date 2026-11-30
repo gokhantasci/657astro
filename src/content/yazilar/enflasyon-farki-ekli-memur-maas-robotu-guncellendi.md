@@ -4,6 +4,8 @@ description: "TÜİK’in 03/04/2024 tarihinde açıklamış olduğu enflasyon v
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Maaş"]
+odakAnahtar: "enflasyon farkı hesaplama"
+etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/enflasyon-farki-ekli-memur-maas-robotu-guncellendi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

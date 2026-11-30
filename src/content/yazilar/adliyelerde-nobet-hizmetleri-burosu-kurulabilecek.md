@@ -4,6 +4,8 @@ description: "HSK’dan Nüfusu 1 Milyon ve Üzeri Olan Cumhuriyet Başsavcılı
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "adliyelerde nöbet hizmetleri bürosu kurulacak"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adliyelerde-nobet-hizmetleri-burosu-kurulabilecek/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

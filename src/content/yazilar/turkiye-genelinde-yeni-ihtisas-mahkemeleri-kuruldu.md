@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Personel Genel Müdürlüğü’nün 29/05/202
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Mahkeme"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/turkiye-genelinde-yeni-ihtisas-mahkemeleri-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

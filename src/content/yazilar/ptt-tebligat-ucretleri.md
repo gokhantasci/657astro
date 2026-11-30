@@ -4,6 +4,8 @@ description: "DİKKAT: 01/06/2024 tarihi itibariyle tebligat ücretleri arttı Y
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
+odakAnahtar: "2024 tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/ptt-tebligat-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

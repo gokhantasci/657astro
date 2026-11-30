@@ -4,6 +4,8 @@ description: "Konsolosluk Sorgulama Aracı Hizmete Açıldı! 🌍 Yurtdışınd
 date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
+odakAnahtar: "konsolosluk sorgulama aracı hizmete açıldı"
+etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/konsolosluk-sorgulama-araci-hizmete-acildi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

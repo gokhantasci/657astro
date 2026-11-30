@@ -4,6 +4,8 @@ description: "AdaletKart, Adalet Bakanlığı’na bağlı merkez ve taşra teş
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "adalet kart nedir"
+etiketler: ["adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-kart-nedir/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

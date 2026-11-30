@@ -3,6 +3,8 @@ title: "Temmuz–Aralık 2026 Kadrolu Memur Maaşları: 308 Ünvan En Düşük v
 description: "Temmuz–Aralık 2026 dönemi HMB katsayılarına göre 308 kadrolu memur ünvanının en düşük ve en yüksek net maaş tablosu ve ünvan sayfaları."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
+odakAnahtar: "2026 memur maaşı hesaplama"
+etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı GYS ve ÜDS sınavları sonucu başarılı ola
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "GYS & UDS"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "görevde yükselme", "mülakat soruları", "tebligat ücretleri"]
 kaynak: "https://657.com.tr/2023-2024-gys-uds-donemi-sona-erdi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

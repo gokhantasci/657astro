@@ -4,6 +4,8 @@ description: "01/05/2024 tarih ve 32533 sayılı Resmi Gazetede yayımlanan İda
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "Mahkeme"]
+odakAnahtar: "hukuk ve yargı"
+etiketler: ["hukuk ve yargı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/6-farkli-ilde-yeni-idare-mahkemeleri-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

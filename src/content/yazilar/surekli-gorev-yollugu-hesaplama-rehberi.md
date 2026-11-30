@@ -4,6 +4,8 @@ description: "Sürekli Görev Yolluğu Hesaplama, Maaş İşlemleri bölümünde
 date: "2026-04-11"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
+odakAnahtar: "sürekli görev yolluğu hesaplama"
+etiketler: ["zabıt katibi", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/surekli-gorev-yollugu-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

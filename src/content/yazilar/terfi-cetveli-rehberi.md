@@ -4,6 +4,8 @@ description: "Terfi Cetveli, Teftiş bölümünde yer alan ve kullanıcıya beli
 date: "2026-04-25"
 updated: "2026-04-25"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "terfi cetveli"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/terfi-cetveli-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

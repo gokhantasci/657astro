@@ -4,6 +4,8 @@ description: "20/12/2024 tarih ve 32758 sayılı 6502 sayılı Tüketicinin Koru
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
+odakAnahtar: "yargı harçları"
+etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/2025-yili-tuketici-hakem-heyeti-parasal-siniri-arttirildi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

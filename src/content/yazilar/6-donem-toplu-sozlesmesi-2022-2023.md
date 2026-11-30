@@ -4,6 +4,8 @@ description: "25 Ağustos 2021 tarihli ve 31579 sayılı Resmî Gazete'de yayım
 date: "2021-08-25"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
+odakAnahtar: "6. dönem toplu sözleşme"
+etiketler: ["enflasyon farkı", "memur maaşı", "sözleşmeli personel", "emekli maaşı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2021/08/20210825.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

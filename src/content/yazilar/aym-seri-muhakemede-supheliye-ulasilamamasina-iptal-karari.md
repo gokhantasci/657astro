@@ -4,6 +4,8 @@ description: "03 Aralık 2025 Tarihli ve 33096 Sayılı Resmî Gazete’de yayı
 date: "2025-12-02"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "aym kararları"
+etiketler: ["aym kararları", "ceza infaz"]
 kaynak: "https://657.com.tr/aym-seri-muhakemede-supheliye-ulasilamamasina-iptal-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

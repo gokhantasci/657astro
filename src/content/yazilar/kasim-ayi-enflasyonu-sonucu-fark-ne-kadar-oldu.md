@@ -4,6 +4,8 @@ description: "TÜİK tarafından açıklanan rakamlara göre; Temmuz ayında %3,
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
+odakAnahtar: "kasım ayı enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kasim-ayi-enflasyonu-sonucu-fark-ne-kadar-oldu/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

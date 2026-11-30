@@ -4,6 +4,8 @@ description: "HSK tarafından yoğun bir teftiş programı gerçekleştirilmekte
 date: "2026-01-27"
 updated: "2026-01-27"
 kategori: ["Programlar"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "uyap", "teftiş", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/ceza-mahkemeleri-teftislerinde-dikkat-edilecek-hususlar/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

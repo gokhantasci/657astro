@@ -3,6 +3,8 @@ title: "UYAP Avukat Portal’a Yeni Özellikler: UDF’den PDF İndirme, Ön İn
 description: "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü tarafından UYAP Avukat Portal’a UDF evrakını PDF indirme, e-imza sahiplerini görme, ön inceleme duruşmaları için e-Duruşma talebi ve icrada EGM araç sorgusu otoparka çekilme bilgileri eklendi."
 date: "2026-11-28"
 kategori: ["Haberler", "Adalet", "UYAP"]
+odakAnahtar: "uyap avukat portal’a yeni özellikler"
+etiketler: ["uyap", "udf editörü", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/uyap-avukat-portal-yeni-ozelliklerle-gelismeye-devam-ediyor"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "UYAP Avukat Portal yeni özellikler ve icra sorgulama güncellemelerini temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Memur Maaş Robotu için Tıklayınız Web sitemizde yer alan Memu
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Bakanlıklar"]
+odakAnahtar: "memur maaşı hesaplama"
+etiketler: ["zabıt katibi", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/memur-maas-hesaplama-robotu/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

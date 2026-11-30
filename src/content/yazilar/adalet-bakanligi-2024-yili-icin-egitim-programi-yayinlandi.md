@@ -4,6 +4,8 @@ description: "https://edb.adalet.gov.tr/Resimler/SayfaDokuman/220120241453182024
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
+odakAnahtar: "görevde yükselme"
+etiketler: ["görevde yükselme", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-bakanligi-2024-yili-icin-egitim-programi-yayinlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

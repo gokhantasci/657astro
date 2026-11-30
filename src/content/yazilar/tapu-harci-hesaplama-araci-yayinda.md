@@ -4,6 +4,8 @@ description: "Tapu Harcı Hesaplama Aracı Yayında! 🏠 Gayrimenkul alım-sat�
 date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
+odakAnahtar: "tapu harcı hesaplama aracı yayında"
+etiketler: ["memur maaşı", "yargı harçları", "aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tapu-harci-hesaplama-araci-yayinda/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

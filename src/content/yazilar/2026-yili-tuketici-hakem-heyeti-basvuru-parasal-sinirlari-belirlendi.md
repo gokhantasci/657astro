@@ -4,6 +4,8 @@ description: "23/12/2025 tarih e 33116 sayılı Resmi Gazete’de 7/11/2013 tari
 date: "2025-12-23"
 updated: "2025-12-23"
 kategori: ["Tarifeler"]
+odakAnahtar: "yargı harçları"
+etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/2026-yili-tuketici-hakem-heyeti-basvuru-parasal-sinirlari-belirlendi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

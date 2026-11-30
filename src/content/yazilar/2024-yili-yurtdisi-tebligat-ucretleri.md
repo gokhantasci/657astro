@@ -4,6 +4,8 @@ description: "26 Aralık 2023 tarih ve 32411 sayılı Resmi Gazetede yayınlanan
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
+odakAnahtar: "2024 tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "uygulama rehberi"]
 kaynak: "https://657.com.tr/2024-yili-yurtdisi-tebligat-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

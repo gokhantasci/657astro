@@ -1,0 +1,119 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { arsivEtiketleri } from '../../../lib/yazi-etiketleri';
+import { ayarlar } from '../../../lib/settings';
+
+const etiketler = await arsivEtiketleri();
+const title = 'Yazı ve Haber Etiketleri';
+const description = `657.com.tr üzerinde yayımlanan tüm haber, duyuru ve uygulama rehberlerinin ${etiketler.length} odak anahtar kelime etiketi dizini.`;
+const path = '/yazilar/etiket/';
+---
+<Layout
+  title={`${title} | 657.com.tr`}
+  description={description}
+  path={path}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: new URL(path, ayarlar.site.url).href,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: etiketler.length,
+        itemListElement: etiketler.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.ad,
+          url: new URL(`/yazilar/etiket/${e.id}/`, ayarlar.site.url).href,
+        })),
+      },
+    },
+  ]}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a>
+        <span>/</span>
+        <a href="/yazilar/">Yazılar</a>
+        <span>/</span>
+        <span>Etiketler</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>{title}</h1>
+          <p>Her haber ve rehberin odaklandığı anahtar kavramlara göre gruplanmış arşiv dizini ({etiketler.length} konu etiketi).</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <section class="panel" data-solid>
+      <div class="panel__head">
+        <h2>Odak Konular ve Etiketler</h2>
+        <span class="panel__not">{etiketler.length} etiket</span>
+      </div>
+      <ul class="etiket-dizin">
+        {etiketler.map((e) => (
+          <li>
+            <a href={`/yazilar/etiket/${e.id}/`} class="etiket-kart">
+              <div class="etiket-kart__ust">
+                <strong>#{e.ad}</strong>
+                <span class="chip num">{e.adet} yazı</span>
+              </div>
+              <p>{e.aciklama}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .etiket-dizin {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-lg);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+  .etiket-kart {
+    display: grid;
+    gap: var(--space-xs);
+    height: 100%;
+    padding: var(--space-md);
+    border: 1px solid var(--color-grid);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--color-paper-2);
+    transition: border-color var(--dur-micro), background var(--dur-micro);
+  }
+  .etiket-kart:hover {
+    border-color: var(--color-accent);
+    background: var(--color-paper-3);
+  }
+  .etiket-kart__ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .etiket-kart p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 1050px) {
+    .etiket-dizin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    .etiket-dizin { grid-template-columns: minmax(0, 1fr); padding: var(--space-md); }
+  }
+</style>

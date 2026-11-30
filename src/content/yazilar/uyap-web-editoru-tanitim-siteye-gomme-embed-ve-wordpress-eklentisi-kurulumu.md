@@ -4,6 +4,8 @@ description: "Java kurmadan tarayıcıda .udf açma, düzenleme, PDF/Word dışa
 date: "2026-11-24"
 updated: "2026-11-24"
 kategori: ["Faydalı", "Haberler"]
+odakAnahtar: "uyap web kelime işlemci"
+etiketler: ["bilirkişi ücretleri", "uyap", "udf editörü", "dilekçe şablonları"]
 kaynak: "https://udf.657.com.tr/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

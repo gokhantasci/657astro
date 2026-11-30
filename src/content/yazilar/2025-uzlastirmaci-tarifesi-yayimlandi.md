@@ -4,6 +4,8 @@ description: "2025 Uzlaştırmacı Ücret Tarifesi yayımlandı; yürürlük tar
 date: "2024-12-31"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2025 uzlaştırmacı ücret tarifesi"
+etiketler: ["uzlaştırmacı tarifesi", "yargı harçları"]
 kaynak: "https://alternatifcozumler.adalet.gov.tr/Resimler/icon/3112202409594320241231.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

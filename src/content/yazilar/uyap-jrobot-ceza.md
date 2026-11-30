@@ -4,6 +4,8 @@ description: "UYAP Web ekranlarının arayüzleri erişime açıldıktan sonra d
 date: "2025-12-06"
 updated: "2026-01-07"
 kategori: ["Haber", "Programlar"]
+odakAnahtar: "uyap"
+etiketler: ["uyap", "teftiş"]
 kaynak: "https://657.com.tr/uyap-jrobot-ceza/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

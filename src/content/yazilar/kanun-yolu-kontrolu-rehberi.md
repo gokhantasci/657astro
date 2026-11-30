@@ -4,6 +4,8 @@ description: "Kanun Yolu Kontrolü, Teftiş bölümünde yer alan ve kullanıcı
 date: "2026-04-20"
 updated: "2026-04-20"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "kanun yolu kontrolü"
+etiketler: ["kesinleşme", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kanun-yolu-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

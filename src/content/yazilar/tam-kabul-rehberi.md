@@ -4,6 +4,8 @@ description: "Tam Kabul, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıy
 date: "2026-05-25"
 updated: "2026-05-25"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "tam kabul"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tam-kabul-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

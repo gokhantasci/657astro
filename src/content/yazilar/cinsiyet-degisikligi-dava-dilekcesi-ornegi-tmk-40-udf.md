@@ -3,6 +3,8 @@ title: "Cinsiyet Değişikliği İzni ve Nüfus Düzeltme Dava Dilekçesi Örne�
 description: "4721 sayılı TMK m. 40 ve AYM’nin 29.11.2017 tarihli E. 2017/130, K. 2017/165 sayılı iptal kararı ışığında iki aşamalı cinsiyet değişikliği dava dilekçesi örneği ve udf.657.com.tr düzenleme linki."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Kişiler Hukuku"]
+odakAnahtar: "aym kararları"
+etiketler: ["aym kararları", "udf editörü"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Cinsiyet değişikliği izni ve nüfus kaydı düzeltme dava dilekçesi TMK 40 şablonunu temsil eden 657.com.tr kapak görseli"
 ---

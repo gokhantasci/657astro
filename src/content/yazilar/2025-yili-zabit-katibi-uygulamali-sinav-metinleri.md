@@ -4,6 +4,8 @@ description: "2025 yılı Adalet Bakanlığı PGM görevde yükselme ve sözleş
 date: "2025-09-10"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
+odakAnahtar: "2025 katiplik metinleri"
+etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-zabit-katibi-uygulama-metinleri-ve-degerlendirme-kriterleri-09092025147852"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

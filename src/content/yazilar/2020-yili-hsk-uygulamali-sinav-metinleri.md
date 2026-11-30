@@ -4,6 +4,8 @@ description: "2020 yılı Hâkimler ve Savcılar Kurulu (HSK) Veri Hazırlama ve
 date: "2020-07-17"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
+odakAnahtar: "2020 katiplik metinleri"
+etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://www.hsk.gov.tr/hsk-veri-hazirlama-ve-kontrol-isletmeni-alimi-uygulama-sinavina-girmeye-hak-kazananlara-iliskin-duyuru"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

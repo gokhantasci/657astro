@@ -3,6 +3,8 @@ title: "Veraset İlamı (Mirasçılık Belgesi) Dava Dilekçesi Örneği ve Huku
 description: "Sulh Hukuk Mahkemesinden veraset ilamı (mirasçılık belgesi) alınması için TMK m. 598 ve HMK m. 382 uyarınca hazırlanmış kapsamlı dava dilekçesi örneği, Yargıtay ilkeleri ve tek tıkla udf.657.com.tr düzenleme bağlantısı."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Miras"]
+odakAnahtar: "udf editörü"
+etiketler: ["udf editörü", "dilekçe şablonları", "aile ve medeni hukuk"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Veraset ilamı mirasçılık belgesi dava dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"
 ---

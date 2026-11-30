@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı Sözleşmeli Bilişim Perso
 description: "2026 yılı Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü Sözleşmeli Bilişim Personeli atanma şartları: 375 sayılı KHK Ek m.6, KPSSP3 %70 + YDS %30 ağırlığı, mesleki tecrübe ve programlama dilleri."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14102025042412"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

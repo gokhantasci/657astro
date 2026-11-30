@@ -4,6 +4,8 @@ description: "Yargıtay 8.Ceza Dairesi’nin 2023/1410 E. 2023/5677 K. sayılı 
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "kesinleşme", "hukuki süreler", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yargitay-karari-hukum-gerekceleri-ile-birlikte-aciklanmamissa-istinaf-suresi-teblig-ile-baslar/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

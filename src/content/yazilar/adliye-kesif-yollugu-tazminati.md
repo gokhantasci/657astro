@@ -4,6 +4,8 @@ description: "3717 sayılı Adli Personel ile Devlet Davalarını Takip Edenlere
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "adliye keşif yolluğu tazminatı"
+etiketler: ["zabıt katibi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adliye-kesif-yollugu-tazminati/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

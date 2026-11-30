@@ -4,6 +4,8 @@ description: "5 Mart 2026 tarih ve 33187 sayılı Resmî Gazete’de yayımlanan
 date: "2026-03-05"
 updated: "2026-03-05"
 kategori: ["Haber"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hskdan-idare-mahkemelerinin-is-bolumune-iliskin-karar/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

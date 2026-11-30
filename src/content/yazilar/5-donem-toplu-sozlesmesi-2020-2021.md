@@ -4,6 +4,8 @@ description: "1 Eylül 2019 tarihli ve 30875 sayılı Resmî Gazete'de yayımlan
 date: "2019-09-01"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
+odakAnahtar: "5. dönem toplu sözleşme"
+etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "toplu sözleşme"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2019/09/20190901.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

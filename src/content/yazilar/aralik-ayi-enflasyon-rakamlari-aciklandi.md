@@ -4,6 +4,8 @@ description: "Enflasyon farkı hesap makinesi için Tıklayınız. . Enflasyon F
 date: "2026-01-06"
 updated: "2026-01-07"
 kategori: ["Haberler"]
+odakAnahtar: "aralık ayı enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/aralik-ayi-enflasyon-rakamlari-aciklandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Dava Açma Masrafları, Hesaplamalar bölümünde yer alan ve kull
 date: "2026-05-01"
 updated: "2026-05-01"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "dava açma masrafları"
+etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/dava-acma-masraflari-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

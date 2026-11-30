@@ -3,6 +3,8 @@ title: "Bilirkişi raporu nasıl hazırlanır? Rehber ilkeler ve rapor standartl
 description: "Bilirkişilik Daire Başkanlığının rehberine göre görevlendirme, teknik inceleme, hesaplama, kusur değerlendirmesi ve rapor teslimi."
 date: "2026-11-28"
 kategori: ["Faydalı"]
+odakAnahtar: "bilirkişi ücretleri"
+etiketler: ["bilirkişi ücretleri", "uyap", "uygulama rehberi"]
 kaynak: "https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/20260406170009026Bilirki%C5%9Filerin%20Uyaca%C4%9F%C4%B1%20Rehber%20%C4%B0lkeler%20ve%20Bilirki%C5%9Fi%20Raporlar%C4%B1nda%20Bulunmas%C4%B1%20Gereken%20Standartlar.pdf"
 gorsel: "./gorseller/kapak-bilirkisi-raporu.jpg"
 gorselAlt: "Dosyalanmış rapor, büyüteç ve çalışma notları"

@@ -4,6 +4,8 @@ description: "Bir çok vatandaş dava açmadan önce açılış masraflarını m
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
+odakAnahtar: "dava açma masrafları 2024 yılı"
+etiketler: ["tanıklık ücretleri", "tebligat ücretleri", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/dava-acma-masraflari-2024-yili/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

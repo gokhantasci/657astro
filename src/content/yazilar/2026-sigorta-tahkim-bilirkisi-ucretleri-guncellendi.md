@@ -4,6 +4,8 @@ description: "Komisyonun 5 Ocak 2026 duyurusu, 1 Ocak 2026’dan itibaren geçer
 date: "2026-01-05"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2026 bilirkişi ücret tarifesi"
+etiketler: ["bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.sigortatahkim.org/manset/25"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "2025 yılı Ocak ayına ait Mali ve Sosyal Haklara ilişkin Genelg
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2025-yili-ocak-ayina-ait-genelge-yayimlandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

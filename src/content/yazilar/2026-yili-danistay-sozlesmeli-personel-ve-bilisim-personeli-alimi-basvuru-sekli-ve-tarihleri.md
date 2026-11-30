@@ -4,6 +4,8 @@ description: "Danıştay Başkanlığı Şubat 2026 sözleşmeli bilişim person
 date: "2026-02-09"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
+odakAnahtar: "klavye sınavı"
+etiketler: ["klavye sınavı", "sözleşmeli personel", "personel alımı"]
 kaynak: "https://www.danistay.gov.tr/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

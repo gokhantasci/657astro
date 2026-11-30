@@ -4,6 +4,8 @@ description: "Merhabalar. Memur ve memur emeklilerini etkileyen 7.Dönem Toplu S
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Haberler"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "memur maaşı", "sözleşmeli personel", "emekli maaşı"]
 kaynak: "https://657.com.tr/7-donem-toplu-sozlesmesi-adliye-personelini-nasil-etkiler/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

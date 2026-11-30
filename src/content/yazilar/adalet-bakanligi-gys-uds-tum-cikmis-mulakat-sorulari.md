@@ -4,6 +4,8 @@ description: "Mülakat soruları yapay zekaya okutulmuş hali Adalet Bakanlığ�
 date: "2025-12-06"
 updated: "2025-12-09"
 kategori: ["Sınavlar"]
+odakAnahtar: "görevde yükselme"
+etiketler: ["görevde yükselme", "mülakat soruları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-gys-uds-tum-cikmis-mulakat-sorulari/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

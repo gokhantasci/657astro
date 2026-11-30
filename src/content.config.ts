@@ -14,6 +14,8 @@ const yazilar = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     kategori: z.array(z.string()).default([]),
+    odakAnahtar: z.string().min(2).optional(),
+    etiketler: z.array(z.string()).default([]),
     kaynak: z.url().optional(),
     gorsel: image().optional(),
     gorselAlt: z.string().optional(),

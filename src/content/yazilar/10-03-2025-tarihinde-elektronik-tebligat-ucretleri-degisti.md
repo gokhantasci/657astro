@@ -4,6 +4,8 @@ description: "Posta ve Telgraf Teşkilatı A.Ş. Pazarlama ve Satış Daire Baş
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Tebligat Ücretleri"]
+odakAnahtar: "2025 tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/10-03-2025-tarihinde-elektronik-tebligat-ucretleri-degisti/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

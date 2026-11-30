@@ -4,6 +4,8 @@ description: "Elektronik Tebligat Yönetmeliği’nde yapılan 29.11.2023 tarihl
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Diğer İlanlar"]
+odakAnahtar: "tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-ulusal-elektronik-tebligat-sistemine-uets-e-devlet-kapisi-uzerinden-basvuruya-iliskin-duyuru/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "TÜİK tarafından açıklanan rakamlara göre; Ocak ayında %6,70
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
+odakAnahtar: "mart ayı enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme"]
 kaynak: "https://657.com.tr/piyasa-katilimcilari-mart-ayi-itibariyle-enflasyon-farki-olusacak/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "02/03/2026 tarihinde TBMM Başkanlığına Aksaray Milletvekili H�
 date: "2026-03-02"
 updated: "2026-03-02"
 kategori: ["Haber"]
+odakAnahtar: "bedelli askerlik ücreti"
+etiketler: ["personel alımı", "bedelli askerlik"]
 kaynak: "https://657.com.tr/torba-kanun-teklifi-ile-bedelli-askerlik-240-000-gostergeden-300-000-gostergeye-cikarilmasina-dair-duzenleme/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

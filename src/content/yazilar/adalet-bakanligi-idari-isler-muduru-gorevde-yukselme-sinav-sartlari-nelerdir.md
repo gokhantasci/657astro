@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı İdari İşler Müdürü görevde yükselme s�
 date: "2026-11-24"
 updated: "2026-11-24"
 kategori: ["Faydalı"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "görevde yükselme", "mülakat soruları", "tebligat ücretleri"]
 kaynak: "https://pgm.adalet.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

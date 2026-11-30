@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı GYS ve UDS sonuçları yayınlanıp, personele
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Sınavlar"]
+odakAnahtar: "gys tercih robotu simülasyonu"
+etiketler: ["görevde yükselme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/gys-tercih-robotu-simulasyonu/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

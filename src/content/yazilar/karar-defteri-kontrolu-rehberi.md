@@ -4,6 +4,8 @@ description: "Karar Defteri Kontrolü, Teftiş bölümünde yer alan ve kullanı
 date: "2026-04-21"
 updated: "2026-04-21"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "karar defteri kontrolü"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/karar-defteri-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

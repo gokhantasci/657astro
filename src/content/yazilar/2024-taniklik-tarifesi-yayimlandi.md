@@ -4,6 +4,8 @@ description: "2024 Tanıklık Ücret Tarifesi yayımlandı; yürürlük tarihi, 
 date: "2023-12-28"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2024 tanıklık ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/12/20231228-3.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

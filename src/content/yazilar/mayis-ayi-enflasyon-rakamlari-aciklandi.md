@@ -4,6 +4,8 @@ description: "Enflasyon farkı hesap makinesi için Tıklayınız. . Enflasyon F
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Haber"]
+odakAnahtar: "mayıs ayı enflasyon verileri"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/mayis-ayi-enflasyon-rakamlari-aciklandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

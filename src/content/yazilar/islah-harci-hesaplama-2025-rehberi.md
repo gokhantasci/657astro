@@ -4,6 +4,8 @@ description: "Islah Harcı Hesaplama 2025, Hesaplamalar bölümünde yer alan ve
 date: "2026-05-03"
 updated: "2026-05-03"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "ıslah harcı hesaplama 2025"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/islah-harci-hesaplama-2025-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "08/01/2026 tarih ve 33131 sayılı Resmi Gazete’de Avukatlık As
 date: "2026-01-08"
 updated: "2026-01-08"
 kategori: ["Tarifeler"]
+odakAnahtar: "2026 avukatlık asgari ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "yargı harçları"]
 kaynak: "https://657.com.tr/2026-yili-avukatlik-asgari-ucret-tarifesinde-guncelleme/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

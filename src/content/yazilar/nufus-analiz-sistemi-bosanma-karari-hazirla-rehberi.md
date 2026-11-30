@@ -4,6 +4,8 @@ description: "Nüfus Analiz Sistemi – Boşanma Kararı Hazırla, Hesaplamalar 
 date: "2026-05-07"
 updated: "2026-05-07"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
+odakAnahtar: "nüfus analiz sistemi – boşanma kararı hazırla"
+etiketler: ["aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://657.com.tr/nufus-analiz-sistemi-bosanma-karari-hazirla-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

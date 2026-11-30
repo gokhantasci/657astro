@@ -4,6 +4,8 @@ description: "2025 Yılında Türkiye Genelinde Yeni Mahkemeler Kuruldu Adalet B
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "2025 yılında kurulan yeni mahkemeler"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2025-yilinda-kurulan-yeni-mahkemeler-il-il-tam-liste/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

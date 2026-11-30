@@ -4,6 +4,8 @@ description: "İstinaf / Islah Harcı, Hukuk Mahkemeleri bölümünde yer alan v
 date: "2026-05-26"
 updated: "2026-05-26"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "istinaf / ıslah harcı"
+etiketler: ["yargı harçları", "kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/istinaf-islah-harci-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

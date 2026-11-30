@@ -4,6 +4,8 @@ description: "HSK Birinci Daire Başkanı Sayın Turan KULOĞLU Kişisel Blog Si
 date: "2026-01-07"
 updated: "2026-01-07"
 kategori: ["Haber"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hsk-birinci-daire-baskani-sifir-gecikmeli-yargi-modelini-yayinladi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Kesinleşme Zamanı Kontrol, Teftiş bölümünde yer alan ve kull
 date: "2026-04-22"
 updated: "2026-04-22"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "kesinleşme zamanı kontrol"
+etiketler: ["kesinleşme", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kesinlesme-zamani-kontrol-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Anayasa Mahkemesi, Danıştay ve HSK mensuplarının 2026 yılınd
 date: "2026-04-08"
 updated: "2026-04-08"
 kategori: ["Faydalı", "Haberler"]
+odakAnahtar: "hsk kararları"
+etiketler: ["hsk kararları", "aym kararları", "uyap", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

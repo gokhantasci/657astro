@@ -4,6 +4,8 @@ description: "Sayın Adalet Bakanı Yılmaz Tunç 09/12/2025 tarihinde TBMM de y
 date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
+odakAnahtar: "adalet bakanı tunç"
+etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/adalet-bakani-tunc-2026-yilinda-15-000-personel-alacagiz/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

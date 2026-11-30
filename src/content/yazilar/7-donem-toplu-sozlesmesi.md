@@ -4,6 +4,8 @@ description: "3 Eylül 2023 tarihli ve 32298 sayılı Resmî Gazete'de yayımlan
 date: "2023-09-03"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat", "Haberler"]
+odakAnahtar: "7. dönem toplu sözleşme"
+etiketler: ["enflasyon farkı", "emekli maaşı", "toplu sözleşme", "uzlaştırmacı tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/09/20230903-18.pdf"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

@@ -1,0 +1,10 @@
+---
+import YaziDizini from '../../../../components/YaziDizini.astro';
+import { arsivEtiketleri } from '../../../../lib/yazi-etiketleri';
+
+export async function getStaticPaths() {
+  const etiketler = await arsivEtiketleri();
+  return etiketler.map((e) => ({ params: { etiket: e.id } }));
+}
+---
+<YaziDizini etiket={Astro.params.etiket} />

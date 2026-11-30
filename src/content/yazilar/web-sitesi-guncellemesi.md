@@ -4,6 +4,8 @@ description: "http://sunucu.657.com.tr/posts/yeni-adresimize-tasiniyoruz/Yukarı
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "web sitesi güncellemesi"
+etiketler: ["memur maaşı", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/web-sitesi-guncellemesi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

@@ -3,6 +3,8 @@ title: "Anlaşmalı Boşanma Dava Dilekçesi Örneği ve Başvuru Rehberi (TMK m
 description: "Aile Mahkemesinde tek celsede anlaşmalı boşanma davası açmak için TMK m. 166/3 ve HMK m. 119’a uygun dava dilekçesi örneği, gerekli şartlar, Yargıtay 2. HD ilkeleri ve udf.657.com.tr düzenleme linki."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Aile"]
+odakAnahtar: "yargı harçları"
+etiketler: ["yargı harçları", "kesinleşme", "udf editörü", "dilekçe şablonları"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Anlaşmalı boşanma dava dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"
 ---

@@ -4,6 +4,8 @@ description: "📈 2025 Temmuz Zammı Şekilleniyor: Enflasyon Farkı %6,94, Kü
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
+odakAnahtar: "2025 bedelli askerlik ücreti"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "bedelli askerlik"]
 kaynak: "https://657.com.tr/2025-temmuz-ayinda-bedelli-askerlik-ne-kadar-olacak/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

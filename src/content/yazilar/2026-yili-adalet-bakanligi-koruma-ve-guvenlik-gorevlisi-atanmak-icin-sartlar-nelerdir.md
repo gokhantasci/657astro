@@ -3,6 +3,8 @@ title: "2026 Yılı İtibarıyla Adalet Bakanlığı Koruma ve Güvenlik Görevl
 description: "2026 yılı Adalet Bakanlığı Koruma ve Güvenlik Görevlisi atanma şartları: Silahlı ÖGG kimlik kartı, 30 yaş sınırı, boy-kilo kuralı, 5188 sayılı Kanun m.10 ve sağlık kurulu raporu detayları."
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
+odakAnahtar: "sözleşmeli personel"
+etiketler: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanlik-merkez-ve-merkez-atamali-tasra-teskilatinda-calistirilmak-uzere-419-sozlesmeli-pe19042023040228"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

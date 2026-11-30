@@ -4,6 +4,8 @@ description: "Açılmamış Sayılmasına, Hukuk Mahkemeleri bölümünde yer al
 date: "2026-05-17"
 updated: "2026-05-17"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "açılmamış sayılmasına"
+etiketler: ["yargı harçları", "hukuki süreler", "uygulama rehberi"]
 kaynak: "https://657.com.tr/acilmamis-sayilmasina-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

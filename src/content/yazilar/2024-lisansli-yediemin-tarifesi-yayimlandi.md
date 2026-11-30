@@ -4,6 +4,8 @@ description: "2024 Lisanslı Yediemin Depoları Yönetmeliği Ücret Tarifesi ya
 date: "2023-12-21"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "yargı harçları"
+etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/12/20231221-5.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

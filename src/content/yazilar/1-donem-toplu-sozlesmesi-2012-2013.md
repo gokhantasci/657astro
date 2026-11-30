@@ -4,6 +4,8 @@ description: "1 Haziran 2012 tarihli ve 28310 sayılı Resmî Gazete'de yayımla
 date: "2012-06-01"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
+odakAnahtar: "1. dönem toplu sözleşme"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uzlaştırmacı tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2012/06/20120601.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

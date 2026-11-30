@@ -4,6 +4,8 @@ description: "2025 yılı Giyim Yardımı İçin Tıklayınız Hangi memurlara G
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haberler"]
+odakAnahtar: "memurlara yapılacak giyecek yardımı 2024"
+etiketler: ["adalet bakanlığı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/memurlara-yapilacak-giyecek-yardimi-2024/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

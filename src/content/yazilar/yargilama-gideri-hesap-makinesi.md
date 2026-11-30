@@ -4,6 +4,8 @@ description: "Web sitemizde yer alan Yargılama Gideri Hesaplama Robotu kullanı
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Programlar"]
+odakAnahtar: "yargılama gideri hesap makinesi"
+etiketler: ["yargı harçları", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-hesap-makinesi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

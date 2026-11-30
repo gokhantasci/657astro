@@ -3,6 +3,8 @@ title: "2026 Yılı Yeniden Değerleme Oranı Resmî Gazete’de Yayımlandı: V
 description: "24 Kasım 2026 tarihli Resmî Gazete'de yayımlanan 599 Sıra No'lu Vergi Usul Kanunu Genel Tebliği ile 2026 yılı yeniden değerleme oranı resmen %27,83 olarak tespit edildi."
 date: "2026-11-24"
 kategori: ["Mevzuat", "Tarifeler", "Harçlar", "Yargı"]
+odakAnahtar: "enflasyon farkı"
+etiketler: ["enflasyon farkı", "personel alımı", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

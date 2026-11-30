@@ -4,6 +4,8 @@ description: "19 Nisan 2024 CUMA günü 32522 sayılı Resmi Gazete’de yayıml
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı"]
+odakAnahtar: "aym iptal kararı"
+etiketler: ["aym kararları", "aile ve medeni hukuk"]
 kaynak: "https://657.com.tr/aym-iptal-karari-bosanma-davasi-reddedilince-3-yil-beklenmez/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

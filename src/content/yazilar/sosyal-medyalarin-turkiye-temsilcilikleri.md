@@ -4,6 +4,8 @@ description: "Facebook, Youtube, Tiktok, Instagram gibi şirketlerin Türkiye Te
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "sosyal medyaların türkiye temsilcilikleri"
+etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/sosyal-medyalarin-turkiye-temsilcilikleri/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

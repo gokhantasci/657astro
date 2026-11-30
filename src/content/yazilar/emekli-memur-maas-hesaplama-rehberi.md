@@ -4,6 +4,8 @@ description: "Emekli Memur Maaş Hesaplama, Maaş İşlemleri bölümünde yer a
 date: "2026-04-06"
 updated: "2026-04-06"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri", "Programlar"]
+odakAnahtar: "memur maaşı hesaplama"
+etiketler: ["zabıt katibi", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/emekli-memur-maas-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

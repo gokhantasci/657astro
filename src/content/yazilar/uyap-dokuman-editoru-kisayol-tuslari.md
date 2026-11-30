@@ -4,6 +4,8 @@ description: "UYAP Döküman Editöründe kullanılabilir kısayol tuşları aş
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
+odakAnahtar: "uyap döküman editörü kısayol tuşları"
+etiketler: ["uyap", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/uyap-dokuman-editoru-kisayol-tuslari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

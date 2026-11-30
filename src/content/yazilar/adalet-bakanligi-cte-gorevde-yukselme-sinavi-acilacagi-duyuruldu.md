@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Ceza ve Tevkifevleri Genel Müdürlüğü’n�
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["GYS & UDS"]
+odakAnahtar: "memur maaşı"
+etiketler: ["memur maaşı", "görevde yükselme", "mülakat soruları", "ceza infaz"]
 kaynak: "https://657.com.tr/adalet-bakanligi-cte-gorevde-yukselme-sinavi-acilacagi-duyuruldu/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

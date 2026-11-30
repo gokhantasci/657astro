@@ -4,6 +4,8 @@ description: "Hangi memurlara Giyecek yardımı verileceği, 1991 yılında yür
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi"]
+odakAnahtar: "memurlara yapılacak giyecek yardımı 2025"
+etiketler: ["adalet bakanlığı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/memurlara-yapilacak-giyecek-yardimi-2025/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

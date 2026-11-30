@@ -3,6 +3,8 @@ title: "İfadenin Adrese En Yakın Adliyede (Talimat / SEGBİS) Alınması Taleb
 description: "Başka ildeki ceza davasında veya soruşturmada ifadenin yerleşim yerine en yakın adliyede talimat (istinabe) veya SEGBİS ile alınması için CMK m. 196 ve Yargıtay CGK ilkelerine uygun dilekçe örneği ve UDF düzenleme linki."
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Ceza"]
+odakAnahtar: "uyap"
+etiketler: ["uyap", "udf editörü", "dilekçe şablonları", "adalet bakanlığı"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Talimatla veya SEGBİS ile ifade verilmesi talebi dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"
 ---

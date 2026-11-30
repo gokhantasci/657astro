@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı Personel Genel Müdürlüğü’nün resmi sit
 date: "2026-06-06"
 updated: "2026-06-06"
 kategori: ["Adalet Bakanlığı", "Personel İlanları"]
+odakAnahtar: "zabıt katibi"
+etiketler: ["zabıt katibi", "icra katibi", "sözleşmeli personel", "personel alımı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-15-000-personel-ilani-tek-liste/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

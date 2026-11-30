@@ -4,6 +4,8 @@ description: "Paylaşım Hesabı, Hukuk Mahkemeleri bölümünde yer alan ve kul
 date: "2026-05-22"
 updated: "2026-05-22"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "paylaşım hesabı"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/paylasim-hesabi-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

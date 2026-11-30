@@ -4,6 +4,8 @@ description: "Medyada 8.Yargı Paketi olarak geçen CEZA MUHAKEMESİ KANUNU İLE
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
+odakAnahtar: "hukuk ve yargı"
+etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/8-yargi-paketi-ne-zaman-yururluge-girecek/"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

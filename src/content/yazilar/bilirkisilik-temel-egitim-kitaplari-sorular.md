@@ -3,6 +3,8 @@ title: "Bilirkişilik temel eğitim kitapları ve örnek çalışma soruları"
 description: "Bilirkişilik temel eğitimi, konkordato komiserliği ve iflâs idare memurluğu için resmî kitaplar ile gerekçeli örnek sorular."
 date: "2026-11-28"
 kategori: ["Faydalı"]
+odakAnahtar: "bilirkişi ücretleri"
+etiketler: ["bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/temel-egitim-kitaplari03072020022152"
 gorsel: "./gorseller/kapak-bilirkisilik-egitim.jpg"
 gorselAlt: "Eğitim kitapları, ayrıntılı notlar ve ayraçlar"

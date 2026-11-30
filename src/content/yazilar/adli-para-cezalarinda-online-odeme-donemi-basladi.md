@@ -3,6 +3,8 @@ title: "Adli Para Cezalarında Online Ödeme Dönemi Başladı: Dijital Vergi Da
 description: "Adalet Bakanlığı ile Gelir İdaresi Başkanlığı entegrasyonu sayesinde adli para cezaları adliyeye veya vergi dairesine gitmeden Dijital Vergi Dairesi (dijital.gib.gov.tr) üzerinden çevrimiçi ödenebilecek."
 date: "2026-11-28"
 kategori: ["Haberler", "Adalet", "UYAP"]
+odakAnahtar: "uyap"
+etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/adli-para-cezalarinda-online-odeme-donemi"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı UYAP ve Dijital Vergi Dairesi üzerinden adli para cezası çevrimiçi ödeme dönemini temsil eden 657.com.tr kapak görseli"

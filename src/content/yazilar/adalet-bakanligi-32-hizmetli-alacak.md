@@ -4,6 +4,8 @@ description: "31/12/2024 tarihinde Adalet Bakanlığı Personel Genel Müdürlü
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Personel İlanları"]
+odakAnahtar: "adalet bakanlığı 32 hizmetli alacak"
+etiketler: ["personel alımı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-32-hizmetli-alacak/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

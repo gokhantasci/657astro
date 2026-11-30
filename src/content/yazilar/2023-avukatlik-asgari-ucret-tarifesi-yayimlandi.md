@@ -4,6 +4,8 @@ description: "2023 Avukatlık Asgari Ücret Tarifesi yayımlandı; yürürlük t
 date: "2023-09-21"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "2023 avukatlık asgari ücret tarifesi"
+etiketler: ["avukatlık ücret tarifesi", "yargı harçları"]
 kaynak: "https://www.barobirlik.org.tr/dosyalar/belgeler/AvUcretTarifesi/tbb2023.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.com.tr kapak görseli"

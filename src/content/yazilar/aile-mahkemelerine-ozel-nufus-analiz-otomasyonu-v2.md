@@ -4,6 +4,8 @@ description: "Aile Mahkemelerinde anlaşmalı ve çekişmeli boşanma davaları 
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler", "Programlar"]
+odakAnahtar: "enflasyon farkı"
+etiketler: ["enflasyon farkı", "uyap", "aile ve medeni hukuk"]
 kaynak: "https://657.com.tr/aile-mahkemelerine-ozel-nufus-analiz-otomasyonu-v2/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

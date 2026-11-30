@@ -4,6 +4,8 @@ description: "Temyiz harcı hesaplamak için tıklayınız . Temyiz başvurusu i
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Güncellemeler"]
+odakAnahtar: "temyiz harcı nedir"
+etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/temyiz-harci-nedir/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

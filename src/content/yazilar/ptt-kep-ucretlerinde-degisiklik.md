@@ -4,6 +4,8 @@ description: "Posta ve Telgraf Teşkilatı A.Ş.’nin E-44733330-123.02.02-1191
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
+odakAnahtar: "tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "yargı harçları"]
 kaynak: "https://657.com.tr/ptt-kep-ucretlerinde-degisiklik/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

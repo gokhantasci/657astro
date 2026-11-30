@@ -4,6 +4,8 @@ description: "25 Ağustos 2017 tarihli ve 30165 sayılı Resmî Gazete'de yayım
 date: "2017-08-25"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
+odakAnahtar: "4. dönem toplu sözleşme"
+etiketler: ["enflasyon farkı", "memur maaşı", "sözleşmeli personel", "toplu sözleşme"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2017/08/20170825.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

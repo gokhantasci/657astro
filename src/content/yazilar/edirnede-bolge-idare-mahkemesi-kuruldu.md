@@ -4,6 +4,8 @@ description: "11/06/2026 tarih ve 33277 sayılı Resmi Gazetede Adalet Bakanlı�
 date: "2026-06-11"
 updated: "2026-06-11"
 kategori: ["Faydalı"]
+odakAnahtar: "edirne’de bölge idare mahkemesi kuruldu"
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/edirnede-bolge-idare-mahkemesi-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

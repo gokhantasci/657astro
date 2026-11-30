@@ -4,6 +4,8 @@ description: "14 Ağustos 2013 tarihli ve 28735 sayılı Resmî Gazete'de yayım
 date: "2013-08-14"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
+odakAnahtar: "2. dönem toplu sözleşme"
+etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uzlaştırmacı tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2013/08/20130814.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

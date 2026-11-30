@@ -4,6 +4,8 @@ description: "Adalet Bakanlığı tarafından geliştirilen UYAP Birbilen Soru C
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
+odakAnahtar: "uyap birbilen soru cevap platformu"
+etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uyap-birbilen-soru-cevap-platformu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

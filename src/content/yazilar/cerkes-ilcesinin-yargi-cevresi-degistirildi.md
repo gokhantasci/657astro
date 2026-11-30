@@ -4,6 +4,8 @@ description: "Hâkimler ve Savcılar Kurulu Genel Kurulunun Malatya Bölge Adliy
 date: "2026-05-07"
 updated: "2026-05-22"
 kategori: ["Haberler"]
+odakAnahtar: "çerkeş ilçesinin yargı çevresi değiştirildi"
+etiketler: ["personel alımı", "hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/cerkes-ilcesinin-yargi-cevresi-degistirildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

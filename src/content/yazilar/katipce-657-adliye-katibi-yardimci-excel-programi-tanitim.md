@@ -3,6 +3,8 @@ title: "KATİP-CE (katipce.657.com.tr) Yayında: Adliye Kâtipleri İçin Ücret
 description: "Adalet Bakanlığı personeline özel KATİP-CE (V3.1.1) yardımcı Excel programı: alacak davası harç, vekâlet ücreti ve yargılama gideri hesabı, kesinleşme, tebligat, AAÜT ve dosya takip özellikleri ile kurulum rehberi."
 date: "2026-11-30"
 kategori: ["Haberler", "Araçlar", "Adalet"]
+odakAnahtar: "katip-ce yayında"
+etiketler: ["zabıt katibi", "avukatlık ücret tarifesi", "tebligat ücretleri", "yargı harçları"]
 kaynak: "https://katipce.657.com.tr/"
 gorsel: "./gorseller/kapak-katipce-programi.jpg"
 gorselAlt: "KATİP-CE adliye kâtibi yardımcı Excel programı için çalışma masası, dizüstü bilgisayar ve adalet terazisi kapak görseli"

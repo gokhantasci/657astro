@@ -3,6 +3,8 @@ title: "gys.657.com.tr Yayında: Adalet Bakanlığı ve 6 Bakanlık İçin Ücre
 description: "Adalet Bakanlığı, CTE, ÖSYM İcra, MEB, Sağlık, İçişleri ve Maliye Görevde Yükselme sınavlarına ücretsiz hazırlık: 15 ünvan çalışma ağacı, süreli deneme, 35 konu özeti, baskı kitapçığı, mülakat simülasyonu ve canlı sınav."
 date: "2026-11-30"
 kategori: ["Haberler", "Sınav", "Araçlar"]
+odakAnahtar: "gys.657.com.tr yayında"
+etiketler: ["memur maaşı", "görevde yükselme", "mülakat soruları", "ceza infaz"]
 kaynak: "https://gys.657.com.tr/"
 gorsel: "./gorseller/kapak-gys-platform.jpg"
 gorselAlt: "GYS ve Ünvan Değişikliği Sınavı hazırlık platformu gys.657.com.tr çalışma ekranı ve aktif soru çözümü vitrin kapağı"

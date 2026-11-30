@@ -4,6 +4,8 @@ description: "Yıl Birim Ücret 2024 Hukuk Mahkemeleri Genel (İcra Hukuk Hariç
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı", "Tarifeler"]
+odakAnahtar: "yargı harçları"
+etiketler: ["yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2024-yilinda-mahkemelerde-uygulanacak-parasal-sinirlar/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

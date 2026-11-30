@@ -4,6 +4,8 @@ description: "Blog, 657.com.tr içinde Blog başlığı altında yer alan araçl
 date: "2026-05-27"
 updated: "2026-05-27"
 kategori: ["Araç Rehberleri", "Blog Rehberleri", "Programlar"]
+odakAnahtar: "blog rehberi"
+etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/blog-rehberi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"
 gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil eden kapak görseli"

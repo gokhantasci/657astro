@@ -4,6 +4,8 @@ description: "Mülakat Hatırlatma Kartları için tıklayınız Bilindiği üze
 date: "2026-02-18"
 updated: "2026-02-18"
 kategori: ["Sınavlar"]
+odakAnahtar: "görevde yükselme"
+etiketler: ["görevde yükselme", "mülakat soruları"]
 kaynak: "https://657.com.tr/gys-uds-mulakat-sorulari-2023/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"

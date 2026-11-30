@@ -4,6 +4,8 @@ description: "2024 Yılı mahkemelerde uygulanacak parasal sınırlar sisteme ek
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler", "Tarifeler"]
+odakAnahtar: "yargı harçları"
+etiketler: ["yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2024-yili-mahkemelerde-uygulanacak-parasal-sinirlar/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

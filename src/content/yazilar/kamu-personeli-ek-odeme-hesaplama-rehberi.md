@@ -3,6 +3,8 @@ title: "Kamu personeli hesaplama araçları: Ek ders, bordro, ödenek ve hizmet"
 description: "Ek ders, ücretli öğretmen, 4/D işçi, İLKSAN, muhtar ve belediye ödeneği araçlarında hangi girdilerin sonucu değiştirdiğini örneklerle görün."
 date: "2026-11-28"
 kategori: ["Araçlar", "Maaş"]
+odakAnahtar: "kamu personeli hesaplama araçları"
+etiketler: ["memur maaşı", "kıdem ve yolluk", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-kamu-ek-odeme.jpg"
 gorselAlt: "Bordro çizelgesi, hesap makinesi ve madeni paralar"
 ---

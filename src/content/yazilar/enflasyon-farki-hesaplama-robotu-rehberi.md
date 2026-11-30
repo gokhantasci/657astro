@@ -4,6 +4,8 @@ description: "Enflasyon Farkı Hesaplama Robotu, Maaş İşlemleri bölümünde 
 date: "2026-04-07"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
+odakAnahtar: "enflasyon farkı hesaplama"
+etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/enflasyon-farki-hesaplama-robotu-rehberi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr kapak görseli"

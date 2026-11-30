@@ -4,6 +4,8 @@ description: "29/05/2025 tarihli Resmi Gazetede yayımlanan Anayasa Mahkemesi Ba
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haber"]
+odakAnahtar: "aym iptal kararı"
+etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aym-iptal-karari-hakaret-sucunun-tumu-on-odeme-kapsaminda-olmamasi-esitlik-ilkesine-aykiridir/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

@@ -4,6 +4,8 @@ description: "Kesinleştirme ve İnfaza Verme Kontrolü, Teftiş bölümünde ye
 date: "2026-04-23"
 updated: "2026-04-23"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "kesinleştirme ve infaza verme kontrolü"
+etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kesinlestirme-ve-infaza-verme-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

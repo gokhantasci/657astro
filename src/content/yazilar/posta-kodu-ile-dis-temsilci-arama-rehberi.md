@@ -4,6 +4,8 @@ description: "Posta Kodu ile Dış Temsilci Arama, Hukuk Mahkemeleri bölümünd
 date: "2026-05-23"
 updated: "2026-05-23"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
+odakAnahtar: "posta kodu ile dış temsilci arama"
+etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/posta-kodu-ile-dis-temsilci-arama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

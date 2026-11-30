@@ -4,6 +4,8 @@ description: "18 Ekim 2023 tarihli Resmi Gazete’de yayınlanan Anayasa Mahkeme
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haberler"]
+odakAnahtar: "aym kararları"
+etiketler: ["aym kararları", "uzlaştırmacı tarifesi"]
 kaynak: "https://657.com.tr/aym-uzlasmanin-kabulu-halinde-tazminat-davasi-acilamaz/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

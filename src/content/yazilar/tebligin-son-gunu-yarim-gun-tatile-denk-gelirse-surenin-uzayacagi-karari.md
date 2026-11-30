@@ -4,6 +4,8 @@ description: "Yargıtay CGK 2020/255 E., 2022/365 K.: kanun yolu süresinin son 
 date: "2025-12-06"
 updated: "2026-10-29"
 kategori: ["Mevzuat"]
+odakAnahtar: "tebligat ücretleri"
+etiketler: ["tebligat ücretleri", "kesinleşme"]
 kaynak: "https://657.com.tr/tebligin-son-gunu-yarim-gun-tatile-denk-gelirse-surenin-uzayacagi-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

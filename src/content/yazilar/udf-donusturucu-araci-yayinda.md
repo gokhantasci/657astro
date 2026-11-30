@@ -4,6 +4,8 @@ description: "UDF Dönüştürücü Aracı Yayında! 📄 Word, Excel, PDF ve me
 date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
+odakAnahtar: "udf dönüştürücü aracı yayında"
+etiketler: ["uyap", "udf editörü", "uygulama rehberi"]
 kaynak: "https://657.com.tr/udf-donusturucu-araci-yayinda/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

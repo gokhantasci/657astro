@@ -4,6 +4,8 @@ description: "Yargılama Gideri Kontrolü, Teftiş bölümünde yer alan ve kull
 date: "2026-04-26"
 updated: "2026-04-26"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
+odakAnahtar: "yargılama gideri kontrolü"
+etiketler: ["yargı harçları", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini temsil eden 657.com.tr kapak görseli"

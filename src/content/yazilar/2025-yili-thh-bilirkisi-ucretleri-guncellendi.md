@@ -4,6 +4,8 @@ description: "2025 Yılı Ocak Ayı Mali ve Sosyal Haklara İlişkin Genelge Yay
 date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
+odakAnahtar: "2025 bilirkişi ücret tarifesi"
+etiketler: ["memur maaşı", "bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2025-yili-thh-bilirkisi-ucretleri-guncellendi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil eden 657.com.tr kapak görseli"

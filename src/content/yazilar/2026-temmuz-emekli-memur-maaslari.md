@@ -3,6 +3,8 @@ title: "Temmuz–Aralık 2026 Emekli Memur Maaşları ve İkramiyeleri: 308 Ünv
 description: "Temmuz–Aralık 2026 dönemi katsayılarına göre 308 memur ünvanının 25 yıl ve 30 yıl emekli aylığı ile emekli ikramiyesi tablosu."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
+odakAnahtar: "2026 memur maaşı hesaplama"
+etiketler: ["memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli"
