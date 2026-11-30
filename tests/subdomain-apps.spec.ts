@@ -193,6 +193,24 @@ test('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve 
   await expect(sahne).toHaveAttribute('data-op-ortam-caliyor', 'false');
   await expect(page.locator('[data-op-sonuc]')).toBeVisible();
   await expect(page.locator('[data-op-sonuc]')).toContainText('Uygulama Sonuç Tutanağı');
+
+  // M5 #sg4 görünüm kuralları: Süre göster seçiliyken siyah "Süre: 180", sola yaslı paragraf girintisi ve mercan X kapatma
+  await page.locator('[data-op-oturum-modu="sinav"]').click();
+  await expect(onay).toBeVisible();
+  await onay.locator('[data-op-sure-goster-sec]').selectOption('1');
+  await onay.locator('[data-op-kaydirma-sec]').selectOption('minimum');
+  await onay.getByRole('button', { name: 'Sınav Modunu Başlat' }).click();
+  await expect(page.locator('.op-hud__sure')).toBeVisible();
+  await expect(page.locator('[data-op-sure-etiket]')).toHaveText('Süre:');
+  await expect(page.locator('[data-op-kalan]')).toHaveText(/^\d+$/);
+  await expect(page.locator('.op-hizli-bar')).toBeHidden();
+  const stil = await page.locator('[data-op-hedef]').evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { textAlign: cs.textAlign, textIndent: cs.textIndent };
+  });
+  expect(stil).toEqual({ textAlign: 'left', textIndent: '20px' });
+  await page.locator('[data-op-sinav-kapat]').click();
+  await expect(sahne).toHaveAttribute('data-oturum-modu', 'calisma');
 });
 
 test('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bitişte çift sayılmaz', async ({ page }) => {

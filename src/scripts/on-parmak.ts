@@ -69,6 +69,7 @@ interface GecmisKaydi {
 
 type GorunumModu = 'klasik' | 'akis' | 'satirici';
 type OturumModu = 'calisma' | 'sinav';
+type KaydirmaModu = 'optimize' | 'minimum' | 'yok';
 
 const YAZIM_MODU_ETIKETLERI: Record<YazimModu, string> = {
   imlasiz: 'İmlasız (Resmî)',
@@ -156,6 +157,7 @@ if (root) {
   const elSesBtn = root.querySelector<HTMLButtonElement>('[data-op-ses-btn]');
   const elTamEkranBtn = root.querySelector<HTMLButtonElement>('[data-op-tamekran]')!;
   const elTamEkranCikBtn = root.querySelector<HTMLButtonElement>('[data-op-tamekran-cik]');
+  const elSinavKapatBtn = root.querySelector<HTMLButtonElement>('[data-op-sinav-kapat]');
   const elSahne = root.querySelector<HTMLElement>('[data-op-sahne]')!;
 
   const elBaslat = root.querySelector<HTMLButtonElement>('[data-op-baslat]')!;
@@ -237,7 +239,7 @@ if (root) {
 
   let sinavSureGoster = true;
   let sinavOrtamSes = true;
-  let sinavKaydirmaOptimize = true;
+  let sinavKaydirmaModu: KaydirmaModu = 'optimize';
   let sinavTamEkran = true;
 
   let tamKaynakMetin = '';
@@ -379,7 +381,11 @@ if (root) {
     const kayitli = JSON.parse(localStorage.getItem(SINAV_AYAR_KEY) || '{}');
     if (typeof kayitli.sureGoster === 'boolean') sinavSureGoster = kayitli.sureGoster;
     if (typeof kayitli.ortamSes === 'boolean') sinavOrtamSes = kayitli.ortamSes;
-    if (typeof kayitli.kaydirmaOptimize === 'boolean') sinavKaydirmaOptimize = kayitli.kaydirmaOptimize;
+    if (kayitli.kaydirmaModu === 'optimize' || kayitli.kaydirmaModu === 'minimum' || kayitli.kaydirmaModu === 'yok') {
+      sinavKaydirmaModu = kayitli.kaydirmaModu;
+    } else if (typeof kayitli.kaydirmaOptimize === 'boolean') {
+      sinavKaydirmaModu = kayitli.kaydirmaOptimize ? 'optimize' : 'yok';
+    }
     if (typeof kayitli.tamEkran === 'boolean') sinavTamEkran = kayitli.tamEkran;
   } catch {
     /* varsayılan sınav ayarlarını koru */
@@ -392,7 +398,7 @@ if (root) {
         JSON.stringify({
           sureGoster: sinavSureGoster,
           ortamSes: sinavOrtamSes,
-          kaydirmaOptimize: sinavKaydirmaOptimize,
+          kaydirmaModu: sinavKaydirmaModu,
           tamEkran: sinavTamEkran,
         })
       );
@@ -1089,15 +1095,28 @@ if (root) {
     });
     elMetinAlani.replaceChildren(frag);
 
-    // Aktif kelimeyi görünür alanda tut (Sınav modunda yalnızca kaydırma optimize edilmişse)
-    if (!sinavModu || sinavKaydirmaOptimize) {
-      const cur = sinavModu
-        ? elMetinAlani.querySelector<HTMLElement>('[data-op-cur="1"]')
-        : elMetinAlani.querySelector<HTMLElement>('.op-w--cur');
+    // Aktif kelimeyi görünür alanda tut (Sınav modunda M5 #sg4 kaydırma kuralı uygulanır)
+    if (!sinavModu) {
+      const cur = elMetinAlani.querySelector<HTMLElement>('.op-w--cur');
       if (cur) {
         const top = cur.offsetTop - elMetinAlani.offsetTop;
-        const targetScroll = Math.max(0, top - elMetinAlani.clientHeight * 0.32);
-        elMetinAlani.scrollTop = targetScroll;
+        elMetinAlani.scrollTop = Math.max(0, top - elMetinAlani.clientHeight * 0.32);
+      }
+    } else if (sinavKaydirmaModu !== 'yok') {
+      const cur = elMetinAlani.querySelector<HTMLElement>('[data-op-cur="1"]');
+      if (cur) {
+        const top = cur.offsetTop - elMetinAlani.offsetTop;
+        const viewTop = elMetinAlani.scrollTop;
+        const viewH = elMetinAlani.clientHeight;
+        if (sinavKaydirmaModu === 'minimum') {
+          if (top + cur.offsetHeight > viewTop + viewH - 14) {
+            elMetinAlani.scrollTop = top + cur.offsetHeight - viewH + 14;
+          } else if (top < viewTop) {
+            elMetinAlani.scrollTop = Math.max(0, top - 12);
+          }
+        } else if (top > viewTop + viewH * 0.78 || top < viewTop) {
+          elMetinAlani.scrollTop = Math.max(0, top - viewH * 0.22);
+        }
       }
     }
   }
@@ -1129,21 +1148,34 @@ if (root) {
     return deger;
   }
 
+  function sureGorunumunuGuncelle(gosterSn: number) {
+    if (oturumModu === 'sinav') {
+      if (elSureEtiket) elSureEtiket.textContent = 'Süre:';
+      elSureGoster.textContent = String(gosterSn);
+      return;
+    }
+    if (elSureEtiket) {
+      elSureEtiket.textContent = calismaYontemi === 'tamamla' ? 'Geçen Süre' : 'Kalan Süre';
+    }
+    elSureGoster.textContent =
+      calismaYontemi === 'tamamla' ? `${sureBicim(gosterSn)} ↑` : sureBicim(gosterSn);
+  }
+
   function zamaniGuncelle() {
     const simdi = performance.now();
     const toplamGecenMs = gecenMs + (simdi - baslangicZamani);
     const toplamGecenSn = Math.floor(toplamGecenMs / 1000);
 
-    if (calismaYontemi === 'tamamla') {
+    if (calismaYontemi === 'tamamla' && oturumModu !== 'sinav') {
       kalanSaniye = toplamGecenSn;
-      elSureGoster.textContent = `${sureBicim(toplamGecenSn)} ↑`;
+      sureGorunumunuGuncelle(toplamGecenSn);
       elSureGoster.classList.remove('is-urgent');
       const yazilanAdet = elGiris.value.trim() ? elGiris.value.trim().split(/\s+/).length : 0;
       const oran = hedefKelimeler.length > 0 ? Math.min(100, (yazilanAdet / hedefKelimeler.length) * 100) : 0;
       elIlerleme.style.width = `${oran}%`;
     } else {
       kalanSaniye = Math.max(0, sureSaniye - toplamGecenSn);
-      elSureGoster.textContent = sureBicim(kalanSaniye);
+      sureGorunumunuGuncelle(kalanSaniye);
       elSureGoster.classList.toggle('is-urgent', kalanSaniye <= 15 && kalanSaniye > 0);
       const oran = sureSaniye > 0 ? Math.min(100, (toplamGecenSn / sureSaniye) * 100) : 0;
       elIlerleme.style.width = `${oran}%`;
@@ -1267,10 +1299,7 @@ if (root) {
     aktifOturumIstekId = null;
     elGiris.value = '';
     elGiris.disabled = false;
-    if (elSureEtiket) {
-      elSureEtiket.textContent = calismaYontemi === 'tamamla' ? 'Geçen Süre' : 'Kalan Süre';
-    }
-    elSureGoster.textContent = calismaYontemi === 'tamamla' ? '00:00 ↑' : sureBicim(sureSaniye);
+    sureGorunumunuGuncelle(calismaYontemi === 'tamamla' && oturumModu !== 'sinav' ? 0 : sureSaniye);
     elSureGoster.classList.remove('is-urgent');
     elIlerleme.style.width = '0%';
     elCanliDogru.textContent = '0';
@@ -2177,7 +2206,14 @@ if (root) {
       salonSesiDurdur();
     }
     bilgiBadgeGuncelle();
+    sureGorunumunuGuncelle(durum === 'calisiyor' || durum === 'duraklatildi' ? kalanSaniye : sureSaniye);
     hedefEkraniCiz();
+  }
+
+  function sinavModundanCik() {
+    if (tamEkranAktifMi()) void tamEkrandanCik();
+    oturumModunuUygula('calisma');
+    sifirla(false);
   }
 
   function modalAyarlariniSenkronla(tercihMod?: OturumModu) {
@@ -2188,7 +2224,7 @@ if (root) {
     if (elSinavAyarlarAlani) elSinavAyarlarAlani.hidden = hedefMod !== 'sinav';
     if (elSureGosterSec) elSureGosterSec.value = sinavSureGoster ? '1' : '0';
     if (elOrtamSesSec) elOrtamSesSec.value = sinavOrtamSes ? '1' : '0';
-    if (elKaydirmaSec) elKaydirmaSec.value = sinavKaydirmaOptimize ? '1' : '0';
+    if (elKaydirmaSec) elKaydirmaSec.value = sinavKaydirmaModu;
     if (elSinavTamEkranSec) elSinavTamEkranSec.value = sinavTamEkran ? '1' : '0';
   }
 
@@ -2254,7 +2290,9 @@ if (root) {
     if (secim === 'sinav') {
       sinavSureGoster = elSureGosterSec?.value !== '0';
       sinavOrtamSes = elOrtamSesSec?.value !== '0';
-      sinavKaydirmaOptimize = elKaydirmaSec?.value !== '0';
+      const secilenKaydirma = elKaydirmaSec?.value;
+      sinavKaydirmaModu =
+        secilenKaydirma === 'minimum' || secilenKaydirma === 'yok' ? secilenKaydirma : 'optimize';
       sinavTamEkran = elSinavTamEkranSec?.value !== '0';
       sinavAyarlariniKaydet();
       oturumModunuUygula('sinav');
@@ -2281,12 +2319,17 @@ if (root) {
   });
 
   elTamEkranCikBtn?.addEventListener('click', () => void tamEkrandanCik());
+  elSinavKapatBtn?.addEventListener('click', () => sinavModundanCik());
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement) fallbackTamEkran = false;
     tamEkranArayuzGuncelle();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (oturumModu === 'sinav') {
+        sinavModundanCik();
+        return;
+      }
       if (tamEkranAktifMi()) void tamEkrandanCik();
       if (zenModu) zenModunuUygula(false);
     }
