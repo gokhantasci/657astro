@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "dava açma masrafları 2024 yılı"
+hedefAnahtarlar: ["dava açma masrafları 2024 yılı", "tanıklık ücretleri", "tebligat ücretleri"]
 etiketler: ["tanıklık ücretleri", "tebligat ücretleri", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/dava-acma-masraflari-2024-yili/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

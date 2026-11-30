@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "uygulama rehberi"]
 etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/ocak-bordrolari-edevlette/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

@@ -4,6 +4,7 @@ description: "2026 yılı Adalet Bakanlığı Koruma ve Güvenlik Görevlisi ata
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "sözleşmeli personel"
+hedefAnahtarlar: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 etiketler: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanlik-merkez-ve-merkez-atamali-tasra-teskilatinda-calistirilmak-uzere-419-sozlesmeli-pe19042023040228"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

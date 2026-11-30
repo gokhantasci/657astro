@@ -5,6 +5,7 @@ date: "2026-01-15"
 updated: "2026-01-15"
 kategori: ["Haber"]
 odakAnahtar: "ceza infaz"
+hedefAnahtarlar: ["ceza infaz", "adalet bakanlığı"]
 etiketler: ["ceza infaz", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/ceza-ve-tevkifevleri-genel-mudurlugu-personeli-2026-yili-egitim-plani-yayinlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

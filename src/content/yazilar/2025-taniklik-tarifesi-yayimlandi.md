@@ -5,6 +5,7 @@ date: "2024-12-28"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2025 tanıklık ücret tarifesi"
+hedefAnahtarlar: ["2025 tanıklık ücret tarifesi", "avukatlık ücret tarifesi", "tanıklık ücretleri"]
 etiketler: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "yargı harçları"]
 kaynak: "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/301220241611022025%20Y%C4%B1l%C4%B1%20Tan%C4%B1kl%C4%B1k%20%C3%9Ccret%20Tarifesi.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
 odakAnahtar: "adalet bakanı tunç"
+hedefAnahtarlar: ["adalet bakanı tunç", "kamu mevzuatı"]
 etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/adalet-bakani-tunc-2026-yilinda-15-000-personel-alacagiz/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-20"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "2026 yılı satış giderleri tarifesi"
+hedefAnahtarlar: ["2026 yılı satış giderleri tarifesi", "icra katibi", "yargı harçları"]
 etiketler: ["icra katibi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251220-7.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

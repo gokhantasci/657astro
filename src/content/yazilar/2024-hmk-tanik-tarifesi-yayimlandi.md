@@ -5,6 +5,7 @@ date: "2024-10-23"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2024 tanıklık ücret tarifesi"
+hedefAnahtarlar: ["2024 tanıklık ücret tarifesi", "tanıklık ücretleri", "yargı harçları"]
 etiketler: ["tanıklık ücretleri", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2024/10/20241023-6.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

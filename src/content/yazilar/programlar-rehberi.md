@@ -5,6 +5,7 @@ date: "2026-04-03"
 updated: "2026-04-03"
 kategori: ["Araç Rehberleri", "Programlar", "Programlar Rehberleri"]
 odakAnahtar: "programlar sayfası nedir"
+hedefAnahtarlar: ["programlar sayfası nedir", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/programlar-rehberi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

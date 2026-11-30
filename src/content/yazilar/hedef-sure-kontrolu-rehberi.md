@@ -5,6 +5,7 @@ date: "2026-04-18"
 updated: "2026-04-18"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "hedef süre kontrolü"
+hedefAnahtarlar: ["hedef süre kontrolü", "hukuki süreler", "teftiş"]
 etiketler: ["hukuki süreler", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/hedef-sure-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -4,6 +4,7 @@ description: "2026 yılı CMK zorunlu müdafi ve vekil görevlendirme ücretleri
 date: "2026-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
 odakAnahtar: "2026 cmk müdafi ücret tarifesi"
+hedefAnahtarlar: ["2026 cmk müdafi ücret tarifesi", "hsk kararları", "avukatlık ücret tarifesi"]
 etiketler: ["hsk kararları", "avukatlık ücret tarifesi", "yargı harçları", "ceza infaz"]
 kaynak: "https://d.barobirlik.org.tr/2026/CMKUcretTarifesitarife2026.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

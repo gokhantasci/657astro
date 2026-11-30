@@ -5,6 +5,7 @@ date: "2026-05-11"
 updated: "2026-05-11"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "yargılama gideri – paylaşım hesabı dökümü"
+hedefAnahtarlar: ["yargılama gideri – paylaşım hesabı dökümü", "avukatlık ücret tarifesi", "yargı harçları"]
 etiketler: ["avukatlık ücret tarifesi", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-paylasim-hesabi-dokumu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

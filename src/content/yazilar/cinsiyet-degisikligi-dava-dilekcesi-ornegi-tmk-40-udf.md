@@ -4,6 +4,7 @@ description: "4721 sayılı TMK m. 40 ve AYM’nin 29.11.2017 tarihli E. 2017/13
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Kişiler Hukuku"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "udf editörü"]
 etiketler: ["aym kararları", "udf editörü"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Cinsiyet değişikliği izni ve nüfus kaydı düzeltme dava dilekçesi TMK 40 şablonunu temsil eden 657.com.tr kapak görseli"

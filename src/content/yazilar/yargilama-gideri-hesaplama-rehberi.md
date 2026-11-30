@@ -5,6 +5,7 @@ date: "2026-05-10"
 updated: "2026-05-10"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "yargılama gideri hesaplama"
+hedefAnahtarlar: ["yargılama gideri hesaplama", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

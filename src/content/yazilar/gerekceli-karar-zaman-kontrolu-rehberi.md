@@ -5,6 +5,7 @@ date: "2026-04-16"
 updated: "2026-04-16"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "gerekçeli karar zaman kontrolü"
+hedefAnahtarlar: ["gerekçeli karar zaman kontrolü", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/gerekceli-karar-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

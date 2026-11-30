@@ -5,6 +5,7 @@ date: "2024-12-31"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2025 uzlaştırmacı ücret tarifesi"
+hedefAnahtarlar: ["2025 uzlaştırmacı ücret tarifesi", "uzlaştırmacı tarifesi", "yargı harçları"]
 etiketler: ["uzlaştırmacı tarifesi", "yargı harçları"]
 kaynak: "https://alternatifcozumler.adalet.gov.tr/Resimler/icon/3112202409594320241231.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2026-02-17"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
 odakAnahtar: "sözleşmeli personel"
+hedefAnahtarlar: ["sözleşmeli personel", "mülakat soruları", "aym kararları"]
 etiketler: ["sözleşmeli personel", "mülakat soruları", "aym kararları"]
 kaynak: "https://www.anayasa.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

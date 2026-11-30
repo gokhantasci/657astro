@@ -5,6 +5,7 @@ date: "2026-07-03"
 updated: "2026-11-03"
 kategori: ["Ekonomi","Enflasyon"]
 odakAnahtar: "mart 2026 enflasyon verileri"
+hedefAnahtarlar: ["mart 2026 enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

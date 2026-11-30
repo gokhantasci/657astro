@@ -4,6 +4,7 @@ description: "2026 yılı Adalet Bakanlığı PGM sözleşmeli zabıt kâtibi at
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "klavye sınavı", "sözleşmeli personel"]
 etiketler: ["zabıt katibi", "klavye sınavı", "sözleşmeli personel", "mülakat soruları"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-zabit-katibi-alimi-ilani30072025051208"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

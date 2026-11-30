@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Programlar"]
 odakAnahtar: "emekli maaşı"
+hedefAnahtarlar: ["emekli maaşı", "hsk kararları", "bedelli askerlik"]
 etiketler: ["emekli maaşı", "hsk kararları", "bedelli askerlik", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adli-yargi-hakimlerin-is-cetvellerinin-duzenlenmesine-iliskin-usul-ve-esaslar/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

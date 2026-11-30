@@ -5,6 +5,7 @@ date: "2026-05-27"
 updated: "2026-05-27"
 kategori: ["Araç Rehberleri", "Blog Rehberleri", "Programlar"]
 odakAnahtar: "blog rehberi"
+hedefAnahtarlar: ["blog rehberi", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/blog-rehberi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

@@ -5,6 +5,7 @@ date: "2026-01-16"
 updated: "2026-01-16"
 kategori: ["Faydalı", "Haberler"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı"]
 etiketler: ["adalet bakanlığı"]
 kaynak: "https://dhdb.adalet.gov.tr/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

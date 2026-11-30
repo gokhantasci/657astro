@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
 odakAnahtar: "2024 tebligat ücretleri"
+hedefAnahtarlar: ["2024 tebligat ücretleri", "tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/ptt-tebligat-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

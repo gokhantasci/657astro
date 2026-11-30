@@ -5,6 +5,7 @@ date: "2026-04-08"
 updated: "2026-04-08"
 kategori: ["Faydalı", "Haberler"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "aym kararları", "uyap"]
 etiketler: ["hsk kararları", "aym kararları", "uyap", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

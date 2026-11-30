@@ -5,6 +5,7 @@ date: "2026-03-14"
 updated: "2026-03-14"
 kategori: ["Programlar"]
 odakAnahtar: "teftiş"
+hedefAnahtarlar: ["teftiş", "adalet bakanlığı", "uygulama rehberi"]
 etiketler: ["teftiş", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adliye-dosya-takip-programi-mudurun-dolabi-mini/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

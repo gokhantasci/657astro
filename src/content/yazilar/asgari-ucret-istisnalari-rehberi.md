@@ -5,6 +5,7 @@ date: "2026-04-05"
 updated: "2026-04-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "asgari ücret istisnaları"
+hedefAnahtarlar: ["asgari ücret istisnaları", "memur maaşı", "uygulama rehberi"]
 etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/asgari-ucret-istisnalari-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

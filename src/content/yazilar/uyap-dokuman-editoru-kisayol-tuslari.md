@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "uyap döküman editörü kısayol tuşları"
+hedefAnahtarlar: ["uyap döküman editörü kısayol tuşları", "uyap", "kamu mevzuatı"]
 etiketler: ["uyap", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/uyap-dokuman-editoru-kisayol-tuslari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

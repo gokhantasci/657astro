@@ -5,6 +5,7 @@ date: "2026-05-20"
 updated: "2026-05-20"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "kasa hesabı"
+hedefAnahtarlar: ["kasa hesabı", "uygulama rehberi", "adalet bakanlığı"]
 etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/kasa-hesabi-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

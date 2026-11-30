@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "görevde yükselme"
+hedefAnahtarlar: ["görevde yükselme", "adalet bakanlığı", "uygulama rehberi"]
 etiketler: ["görevde yükselme", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-bakanligi-2024-yili-icin-egitim-programi-yayinlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

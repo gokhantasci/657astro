@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Maaş"]
 odakAnahtar: "enflasyon farkı"
+hedefAnahtarlar: ["enflasyon farkı", "memur maaşı", "emekli maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "toplu sözleşme"]
 kaynak: "https://657.com.tr/memur-sendika-aidati-2024/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

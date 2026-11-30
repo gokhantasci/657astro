@@ -4,6 +4,7 @@ description: "Excel dosya toplamını denetleyin, tamamlanan hizmete göre işç
 date: "2026-11-28"
 kategori: ["Araçlar", "Faydalı"]
 odakAnahtar: "personel alımı"
+hedefAnahtarlar: ["personel alımı", "teftiş", "ceza infaz"]
 etiketler: ["personel alımı", "teftiş", "ceza infaz", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-derdest-izin-ikm.jpg"
 gorselAlt: "Klasörler, takvim ve çalışma çizelgesi"

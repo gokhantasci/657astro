@@ -5,6 +5,7 @@ date: "2025-12-12"
 updated: "2025-12-12"
 kategori: ["Mahkeme"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yeni-acilan-idare-ve-vergi-mahkemelerinin-yargi-cevreleri-belirlendi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

@@ -5,6 +5,7 @@ date: "2025-11-29"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "bilecik ilinde idare mahkemesi kuruldu"
+hedefAnahtarlar: ["bilecik ilinde idare mahkemesi kuruldu", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/bilecik-ilinde-idare-mahkemesi-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -12,6 +12,7 @@ import klavyeOzet from '../data/klavye-ozet.json';
 import gysAna from '../data/gys-sorular.json';
 import gysIcra from '../data/gys-sorular-icra.json';
 import gysGenelge from '../data/gys-sorular-genelgeler.json';
+import { seoStrateji } from '../lib/seo-strateji';
 
 // Yanıt motorları ve dil modelleri için sitenin düz metin özeti (llmstxt.org biçimi).
 export const GET: APIRoute = ({ site }) => {
@@ -55,6 +56,9 @@ export const GET: APIRoute = ({ site }) => {
     `- Taban aylık katsayısı: ${katsayi(d.taban_aylik_katsayi)}`,
     `- Yan ödeme katsayısı: ${katsayi(d.yan_odeme_katsayi)}`, '',
     ...bolumler, '',
+    '## Odak konu kümeleri ve temel anahtar alanlar', '',
+    `- Site geneli ana hedefler: ${seoStrateji.siteGeneli.anaHedefler.join(', ')}`,
+    ...seoStrateji.dikeyler.map(d => `- ${d.ad}: ${d.hedefAnahtarlar.join(', ')}`), '',
     '## Site', '',
     `- [İletişim](${mutlak('/iletisim/')}): ${ayarlar.site.eposta}`,
     `- [Terim ve soru önerin](${mutlak('/oneri/')})`,

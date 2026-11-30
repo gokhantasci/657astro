@@ -1,6 +1,9 @@
 ---
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from '../../../components/PlatformSayacSeridi.astro';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const dersAnahtarlari = hizmetAnahtarKelimeleri('onparmak-dersler');
 
 const title = 'On Parmak F ve Q Klavye Dersleri (Temel Sıra, Üst ve Alt Sıra) | onparmak.657.com.tr';
 const description = 'TS 2117 Türk F Klavye standardına ve Q klavyeye göre sıfırdan interaktif on parmak klavye dersleri. Temel sıra, üst sıra, alt sıra, büyük harf ve parmak rehberi.';
@@ -35,6 +38,7 @@ const jsonLd = [
   manifest="/onparmak-manifest.webmanifest"
   nav={opNav}
   jsonLd={jsonLd}
+  keywords={dersAnahtarlari}
 >
   <header class="portal-sayfa-basligi">
     <div class="container">

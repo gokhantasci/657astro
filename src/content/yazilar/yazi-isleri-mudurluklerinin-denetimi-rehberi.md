@@ -5,6 +5,7 @@ date: "2026-04-27"
 updated: "2026-04-27"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "yazı işleri müdürlüklerinin denetimi"
+hedefAnahtarlar: ["yazı işleri müdürlüklerinin denetimi", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yazi-isleri-mudurluklerinin-denetimi-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

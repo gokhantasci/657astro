@@ -4,6 +4,7 @@ description: "Posta koduyla görev bölgesi sorgulayın, QR kod üretin ve okuma
 date: "2026-11-28"
 kategori: ["Araçlar", "Faydalı"]
 odakAnahtar: "uygulama rehberi"
+hedefAnahtarlar: ["uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 gorsel: "./gorseller/kapak-posta-qr-kelime.jpg"
 gorselAlt: "QR işaretli zarf, akıllı telefon ve not defteri"

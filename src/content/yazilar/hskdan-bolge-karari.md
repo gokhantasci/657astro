@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
 odakAnahtar: "hsk’dan bölge kararı"
+hedefAnahtarlar: ["hsk’dan bölge kararı", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hskdan-bolge-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

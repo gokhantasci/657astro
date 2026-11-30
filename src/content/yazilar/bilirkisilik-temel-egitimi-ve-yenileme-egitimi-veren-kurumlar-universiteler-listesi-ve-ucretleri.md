@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2026-11-28"
 kategori: ["Faydalı"]
 odakAnahtar: "bilirkişi ücretleri"
+hedefAnahtarlar: ["bilirkişi ücretleri", "personel alımı", "adalet bakanlığı"]
 etiketler: ["personel alımı", "bilirkişi ücretleri", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/bilirkisilik-temel-egitimi-ve-yenileme-egitimi-veren-kurumlar-universiteler-listesi-ve-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

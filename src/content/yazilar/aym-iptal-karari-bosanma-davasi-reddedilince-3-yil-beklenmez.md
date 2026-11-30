@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı"]
 odakAnahtar: "aym iptal kararı"
+hedefAnahtarlar: ["aym iptal kararı", "aym kararları", "aile ve medeni hukuk"]
 etiketler: ["aym kararları", "aile ve medeni hukuk"]
 kaynak: "https://657.com.tr/aym-iptal-karari-bosanma-davasi-reddedilince-3-yil-beklenmez/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

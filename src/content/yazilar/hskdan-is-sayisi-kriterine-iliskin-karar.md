@@ -5,6 +5,7 @@ date: "2026-02-16"
 updated: "2026-02-16"
 kategori: ["Haber"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hskdan-is-sayisi-kriterine-iliskin-karar/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2026-05-22"
 updated: "2026-05-22"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "paylaşım hesabı"
+hedefAnahtarlar: ["paylaşım hesabı", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/paylasim-hesabi-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

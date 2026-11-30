@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Bakanlıklar"]
 odakAnahtar: "memur maaşı hesaplama"
+hedefAnahtarlar: ["memur maaşı hesaplama", "zabıt katibi", "memur maaşı"]
 etiketler: ["zabıt katibi", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/memur-maas-hesaplama-robotu/"
 gorsel: "./gorseller/kapak-maas.jpg"

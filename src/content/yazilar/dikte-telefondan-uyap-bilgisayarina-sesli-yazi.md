@@ -5,6 +5,7 @@ date: "2026-03-23"
 updated: "2026-03-23"
 kategori: ["Faydalı"]
 odakAnahtar: "uyap"
+hedefAnahtarlar: ["uyap", "kamu mevzuatı"]
 etiketler: ["uyap", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/dikte-telefondan-uyap-bilgisayarina-sesli-yazi/"
 gorsel: "./gorseller/kapak-maas.jpg"

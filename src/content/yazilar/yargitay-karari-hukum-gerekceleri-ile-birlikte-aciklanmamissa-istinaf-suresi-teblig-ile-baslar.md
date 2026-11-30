@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "kesinleşme", "hukuki süreler"]
 etiketler: ["hsk kararları", "kesinleşme", "hukuki süreler", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yargitay-karari-hukum-gerekceleri-ile-birlikte-aciklanmamissa-istinaf-suresi-teblig-ile-baslar/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi"]
 odakAnahtar: "adliye müdürlerine ilave zam yok"
+hedefAnahtarlar: ["adliye müdürlerine ilave zam yok", "toplu sözleşme", "adalet bakanlığı"]
 etiketler: ["toplu sözleşme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/mudurlere-ek-zam-yok/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

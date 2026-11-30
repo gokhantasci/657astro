@@ -5,6 +5,7 @@ date: "2025-08-27"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
 odakAnahtar: "8. dönem toplu sözleşme"
+hedefAnahtarlar: ["8. dönem toplu sözleşme", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "toplu sözleşme"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/08/20250827.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-02"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "ceza infaz"]
 etiketler: ["aym kararları", "ceza infaz"]
 kaynak: "https://657.com.tr/aym-seri-muhakemede-supheliye-ulasilamamasina-iptal-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

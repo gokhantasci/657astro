@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı"]
 etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/adli-yardimlasma-evrakinin-tercume-ettirilecegi-diller/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

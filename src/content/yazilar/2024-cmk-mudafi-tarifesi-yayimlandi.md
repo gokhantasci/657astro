@@ -5,6 +5,7 @@ date: "2024-01-13"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2024 cmk müdafi ücret tarifesi"
+hedefAnahtarlar: ["2024 cmk müdafi ücret tarifesi", "avukatlık ücret tarifesi", "yargı harçları"]
 etiketler: ["avukatlık ücret tarifesi", "yargı harçları"]
 kaynak: "https://www.barobirlik.org.tr/dosyalar/belgeler/CMKUcretTarifesi/tarife2024.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

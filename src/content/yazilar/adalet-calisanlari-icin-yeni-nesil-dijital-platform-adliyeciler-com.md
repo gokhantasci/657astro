@@ -5,6 +5,7 @@ date: "2026-01-06"
 updated: "2026-01-07"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı"]
 etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-calisanlari-icin-yeni-nesil-dijital-platform-adliyeciler-com/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -4,6 +4,9 @@ import { resolve } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import veri from '../../data/kamu-misafirhaneleri.json';
 import { ayarlar } from '../../lib/settings';
+import { hizmetAnahtarKelimeleri } from '../../lib/seo-strateji';
+
+const misafirhaneAnahtarlari = hizmetAnahtarKelimeleri('kamu-misafirhaneleri');
 
 const site = ayarlar.site.url;
 const path = '/kamu-misafirhaneleri/';
@@ -40,7 +43,7 @@ const jsonLd = [
   },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} keywords={misafirhaneAnahtarlari}>
   <header class="portal-sayfa-basligi">
     <div class="container">
       <nav class="crumbs" aria-label="Konum">

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
 odakAnahtar: "2025 bedelli askerlik ücreti"
+hedefAnahtarlar: ["2025 bedelli askerlik ücreti", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "bedelli askerlik"]
 kaynak: "https://657.com.tr/2025-yilinda-bedelli-askerlik-ne-kadar-olacak/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

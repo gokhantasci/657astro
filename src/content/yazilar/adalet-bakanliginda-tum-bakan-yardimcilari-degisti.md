@@ -5,6 +5,7 @@ date: "2026-02-20"
 updated: "2026-02-20"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı"]
 etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanliginda-tum-bakan-yardimcilari-degisti/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

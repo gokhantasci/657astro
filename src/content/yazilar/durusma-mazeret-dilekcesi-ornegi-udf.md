@@ -4,6 +4,7 @@ description: "Sağlık raporu, çakışan duruşma veya mücbir sebep nedeniyle 
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Usul"]
 odakAnahtar: "duruşma mazeret dilekçesi örneği"
+hedefAnahtarlar: ["duruşma mazeret dilekçesi örneği", "uyap", "udf editörü"]
 etiketler: ["uyap", "udf editörü", "dilekçe şablonları"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Duruşma mazeret dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"

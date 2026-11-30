@@ -4,6 +4,7 @@ description: "2026 yılı alım-satım tapu harcı oranı (binde 20), en az har�
 date: "2026-01-01"
 kategori: ["Tarifeler","Ekonomi","Haberler"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "yargı harçları", "uygulama rehberi"]
 etiketler: ["memur maaşı", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://www.tkgm.gov.tr/sites/default/files/2025-12/2026%20tarife%20ctv.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2026-01-28"
 updated: "2026-01-28"
 kategori: ["Haber"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/mersin-ilinde-yeni-idare-mahkemeleri-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

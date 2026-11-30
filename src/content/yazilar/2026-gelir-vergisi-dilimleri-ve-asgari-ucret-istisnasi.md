@@ -4,6 +4,7 @@ description: "2026 yılı ücret gelirleri vergi dilimleri, 33.030,00 TL brüt a
 date: "2026-01-01"
 kategori: ["Ekonomi","Maaş","Haberler"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://gib.gov.tr/mevzuat/kanun/433/madde/6937"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

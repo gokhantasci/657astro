@@ -5,6 +5,7 @@ date: "2026-05-23"
 updated: "2026-05-23"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "posta kodu ile dış temsilci arama"
+hedefAnahtarlar: ["posta kodu ile dış temsilci arama", "uygulama rehberi", "adalet bakanlığı"]
 etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/posta-kodu-ile-dis-temsilci-arama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

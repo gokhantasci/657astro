@@ -4,6 +4,7 @@ description: "Adalet Bakanlığı, CTE, ÖSYM İcra, MEB, Sağlık, İçişleri 
 date: "2026-11-30"
 kategori: ["Haberler", "Sınav", "Araçlar"]
 odakAnahtar: "gys.657.com.tr yayında"
+hedefAnahtarlar: ["gys.657.com.tr yayında", "memur maaşı", "görevde yükselme"]
 etiketler: ["memur maaşı", "görevde yükselme", "mülakat soruları", "ceza infaz"]
 kaynak: "https://gys.657.com.tr/"
 gorsel: "./gorseller/kapak-gys-platform.jpg"

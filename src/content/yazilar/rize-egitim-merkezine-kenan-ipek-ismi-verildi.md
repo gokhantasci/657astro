@@ -5,6 +5,7 @@ date: "2026-06-19"
 updated: "2026-06-19"
 kategori: ["Duyuru"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "adalet bakanlığı", "uygulama rehberi"]
 etiketler: ["zabıt katibi", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/rize-egitim-merkezine-kenan-ipek-ismi-verildi/"
 gorsel: "./gorseller/rize-egitim-merkezine-kenan-ipek-ismi-verildi.jpg"

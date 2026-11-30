@@ -5,6 +5,7 @@ date: "2026-05-07"
 updated: "2026-05-22"
 kategori: ["Haberler"]
 odakAnahtar: "çerkeş ilçesinin yargı çevresi değiştirildi"
+hedefAnahtarlar: ["çerkeş ilçesinin yargı çevresi değiştirildi", "personel alımı", "hsk kararları"]
 etiketler: ["personel alımı", "hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/cerkes-ilcesinin-yargi-cevresi-degistirildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

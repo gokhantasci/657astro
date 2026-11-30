@@ -5,6 +5,7 @@ date: "2026-05-14"
 updated: "2026-05-14"
 kategori: ["Araç Rehberleri", "Faydalı", "Hukuk", "Hukuk Sözlüğü Rehberleri"]
 odakAnahtar: "hukuk sözlüğü nedir"
+hedefAnahtarlar: ["hukuk sözlüğü nedir", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/hukuk-sozlugu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

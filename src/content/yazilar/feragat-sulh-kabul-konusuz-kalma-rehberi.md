@@ -5,6 +5,7 @@ date: "2026-05-18"
 updated: "2026-05-18"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "feragat / sulh / kabul / konusuz kalma"
+hedefAnahtarlar: ["feragat / sulh / kabul / konusuz kalma", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/feragat-sulh-kabul-konusuz-kalma-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

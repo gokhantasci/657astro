@@ -4,6 +4,7 @@ description: "Aile ve çocuk yardımı, 5510/5434/primsiz tazminat ve ek göster
 date: "2026-11-28"
 kategori: ["Araçlar", "Maaş", "Haberler"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "emekli maaşı", "uygulama rehberi"]
 etiketler: ["memur maaşı", "emekli maaşı", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli çeşitli ödemeler bordrosu ve mutemetlik hesaplama araçlarını temsil eden 657.com.tr kapak görseli"

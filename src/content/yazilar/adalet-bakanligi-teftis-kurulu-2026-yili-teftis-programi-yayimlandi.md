@@ -5,6 +5,7 @@ date: "2026-01-15"
 updated: "2026-01-15"
 kategori: ["Haber"]
 odakAnahtar: "personel alımı"
+hedefAnahtarlar: ["personel alımı", "hsk kararları", "teftiş"]
 etiketler: ["personel alımı", "hsk kararları", "teftiş", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-teftis-kurulu-2026-yili-teftis-programi-yayimlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

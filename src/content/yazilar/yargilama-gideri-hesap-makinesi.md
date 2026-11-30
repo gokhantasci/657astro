@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Programlar"]
 odakAnahtar: "yargılama gideri hesap makinesi"
+hedefAnahtarlar: ["yargılama gideri hesap makinesi", "yargı harçları", "adalet bakanlığı"]
 etiketler: ["yargı harçları", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-hesap-makinesi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

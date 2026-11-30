@@ -4,6 +4,7 @@ description: "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü verilerine 
 date: "2026-11-28"
 kategori: ["Haberler", "Adalet", "UYAP"]
 odakAnahtar: "uyap’ta kâğıtsız ofis dönemi"
+hedefAnahtarlar: ["uyap’ta kâğıtsız ofis dönemi", "tebligat ücretleri", "uyap"]
 etiketler: ["tebligat ücretleri", "uyap", "udf editörü", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/k-gitsiz-ofis-ile-yesil-bir-gelecek"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

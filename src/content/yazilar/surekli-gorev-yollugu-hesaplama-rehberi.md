@@ -5,6 +5,7 @@ date: "2026-04-11"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
 odakAnahtar: "sürekli görev yolluğu hesaplama"
+hedefAnahtarlar: ["sürekli görev yolluğu hesaplama", "zabıt katibi", "memur maaşı"]
 etiketler: ["zabıt katibi", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/surekli-gorev-yollugu-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

@@ -5,6 +5,7 @@ date: "2023-12-29"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "arabuluculuk ücretleri"
+hedefAnahtarlar: ["arabuluculuk ücretleri", "arabuluculuk", "yargı harçları"]
 etiketler: ["arabuluculuk", "yargı harçları"]
 kaynak: "https://adb.adalet.gov.tr/Resimler/SayfaDokuman/29122023144417Arabuluculuk Ücret Tarifesi.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

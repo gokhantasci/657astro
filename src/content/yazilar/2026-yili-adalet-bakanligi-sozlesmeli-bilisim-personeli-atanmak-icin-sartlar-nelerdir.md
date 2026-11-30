@@ -4,6 +4,7 @@ description: "2026 yılı Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "sözleşmeli personel"
+hedefAnahtarlar: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 etiketler: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14102025042412"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

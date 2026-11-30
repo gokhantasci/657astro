@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Tebligat Ücretleri"]
 odakAnahtar: "2025 tebligat ücretleri"
+hedefAnahtarlar: ["2025 tebligat ücretleri", "tebligat ücretleri", "kamu mevzuatı"]
 etiketler: ["tebligat ücretleri", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/10-03-2025-tarihinde-elektronik-tebligat-ucretleri-degisti/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

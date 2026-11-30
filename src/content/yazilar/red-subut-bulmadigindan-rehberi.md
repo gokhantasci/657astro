@@ -5,6 +5,7 @@ date: "2026-05-24"
 updated: "2026-05-24"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "red (sübut bulmadığından)"
+hedefAnahtarlar: ["red (sübut bulmadığından)", "avukatlık ücret tarifesi", "yargı harçları"]
 etiketler: ["avukatlık ücret tarifesi", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/red-subut-bulmadigindan-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

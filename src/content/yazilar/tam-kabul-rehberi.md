@@ -5,6 +5,7 @@ date: "2026-05-25"
 updated: "2026-05-25"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "tam kabul"
+hedefAnahtarlar: ["tam kabul", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tam-kabul-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

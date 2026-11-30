@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "GYS & UDS"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "görevde yükselme", "mülakat soruları"]
 etiketler: ["memur maaşı", "görevde yükselme", "mülakat soruları", "tebligat ücretleri"]
 kaynak: "https://657.com.tr/2023-2024-gys-uds-donemi-sona-erdi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

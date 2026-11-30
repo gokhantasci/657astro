@@ -5,6 +5,7 @@ date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
 odakAnahtar: "konsolosluk sorgulama aracı hizmete açıldı"
+hedefAnahtarlar: ["konsolosluk sorgulama aracı hizmete açıldı", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/konsolosluk-sorgulama-araci-hizmete-acildi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

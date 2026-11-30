@@ -4,6 +4,7 @@ description: "Temmuz–Aralık 2026 dönemi katsayılarına göre 60 adet 4/B s�
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
 odakAnahtar: "2026 memur maaşı hesaplama"
+hedefAnahtarlar: ["2026 memur maaşı hesaplama", "memur maaşı", "sözleşmeli personel"]
 etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

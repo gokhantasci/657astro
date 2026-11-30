@@ -4,6 +4,7 @@ description: "6100 sayılı HMK m. 126–131 uyarınca 2 haftalık kesin sürede
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Usul"]
 odakAnahtar: "hukuki süreler"
+hedefAnahtarlar: ["hukuki süreler", "udf editörü", "ceza infaz"]
 etiketler: ["hukuki süreler", "udf editörü", "ceza infaz", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Hukuk davası cevap dilekçesi HMK 129 şablonunu temsil eden 657.com.tr kapak görseli"

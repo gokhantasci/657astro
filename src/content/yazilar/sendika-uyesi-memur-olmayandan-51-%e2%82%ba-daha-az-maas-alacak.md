@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "toplu sözleşme", "aym kararları"]
 etiketler: ["memur maaşı", "toplu sözleşme", "aym kararları"]
 kaynak: "https://657.com.tr/sendika-uyesi-memur-olmayandan-51-%e2%82%ba-daha-az-maas-alacak/"
 gorsel: "./gorseller/kapak-maas.jpg"

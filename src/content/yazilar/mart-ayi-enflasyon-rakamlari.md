@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
 odakAnahtar: "mart ayı enflasyon verileri"
+hedefAnahtarlar: ["mart ayı enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/mart-ayi-enflasyon-rakamlari/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

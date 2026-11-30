@@ -5,6 +5,7 @@ date: "2026-05-12"
 updated: "2026-05-12"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "istinaf / temyiz harcı hesaplama"
+hedefAnahtarlar: ["istinaf / temyiz harcı hesaplama", "yargı harçları", "kesinleşme"]
 etiketler: ["yargı harçları", "kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/istinaf-temyiz-harci-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

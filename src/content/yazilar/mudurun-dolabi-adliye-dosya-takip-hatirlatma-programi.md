@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-25"
 kategori: ["Programlar"]
 odakAnahtar: "müdürün dolabı"
+hedefAnahtarlar: ["müdürün dolabı", "uyap", "teftiş"]
 etiketler: ["uyap", "teftiş", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/mudurun-dolabi-adliye-dosya-takip-hatirlatma-programi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

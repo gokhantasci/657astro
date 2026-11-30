@@ -5,6 +5,7 @@ date: "2026-10-06"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "sözleşmeli personel", "personel alımı"]
 etiketler: ["zabıt katibi", "sözleşmeli personel", "personel alımı"]
 kaynak: "https://www.yargitay.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

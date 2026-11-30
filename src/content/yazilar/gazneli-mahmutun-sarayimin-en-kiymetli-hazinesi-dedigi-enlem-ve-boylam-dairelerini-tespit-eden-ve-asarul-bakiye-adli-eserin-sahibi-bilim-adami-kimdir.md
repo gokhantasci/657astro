@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "kamu mevzuatı"
+hedefAnahtarlar: ["kamu mevzuatı"]
 etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/gazneli-mahmutun-sarayimin-en-kiymetli-hazinesi-dedigi-enlem-ve-boylam-dairelerini-tespit-eden-ve-asarul-bakiye-adli-eserin-sahibi-bilim-adami-kimdir/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

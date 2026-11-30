@@ -5,6 +5,7 @@ date: "2026-04-17"
 updated: "2026-04-17"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "harç tahsil kontrol"
+hedefAnahtarlar: ["harç tahsil kontrol", "yargı harçları", "teftiş"]
 etiketler: ["yargı harçları", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/harc-tahsil-kontrol-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://657.com.tr/8077-tl-seyyanen-zam-2025-yilinda-ne-kadar-oldu/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

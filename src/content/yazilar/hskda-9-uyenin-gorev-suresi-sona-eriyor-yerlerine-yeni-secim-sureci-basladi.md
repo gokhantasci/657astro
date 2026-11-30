@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hskda-9-uyenin-gorev-suresi-sona-eriyor-yerlerine-yeni-secim-sureci-basladi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

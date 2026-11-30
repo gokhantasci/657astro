@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
 odakAnahtar: "mayıs ayı enflasyon verileri"
+hedefAnahtarlar: ["mayıs ayı enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/mayis-ayi-enflasyon-rakamlari/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

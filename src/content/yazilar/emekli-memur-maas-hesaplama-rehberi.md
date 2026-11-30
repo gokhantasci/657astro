@@ -5,6 +5,7 @@ date: "2026-04-06"
 updated: "2026-04-06"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri", "Programlar"]
 odakAnahtar: "memur maaşı hesaplama"
+hedefAnahtarlar: ["memur maaşı hesaplama", "zabıt katibi", "memur maaşı"]
 etiketler: ["zabıt katibi", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/emekli-memur-maas-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

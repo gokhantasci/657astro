@@ -5,6 +5,7 @@ date: "2023-12-21"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2024 satış giderleri tarifesi yayımlandı"
+hedefAnahtarlar: ["2024 satış giderleri tarifesi yayımlandı", "yargı harçları", "kamu mevzuatı"]
 etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/12/20231221-6.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

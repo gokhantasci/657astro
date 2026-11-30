@@ -4,6 +4,7 @@ description: "2026 yılı 492 sayılı Harçlar Kanunu yargı harçları: Asliye
 date: "2026-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
 odakAnahtar: "2026 yargı harçları"
+hedefAnahtarlar: ["2026 yargı harçları", "yargı harçları", "kesinleşme"]
 etiketler: ["yargı harçları", "kesinleşme", "aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2025%2F492_Teblig98.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

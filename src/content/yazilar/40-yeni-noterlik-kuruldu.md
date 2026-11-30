@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "40 yeni noterlik kuruldu"
+hedefAnahtarlar: ["40 yeni noterlik kuruldu", "adalet bakanlığı"]
 etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/40-yeni-noterlik-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

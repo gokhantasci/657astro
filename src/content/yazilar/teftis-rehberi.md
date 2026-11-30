@@ -5,6 +5,7 @@ date: "2026-04-12"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Hukuk", "Teftiş Rehberleri"]
 odakAnahtar: "teftiş rehberi"
+hedefAnahtarlar: ["teftiş rehberi", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/teftis-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

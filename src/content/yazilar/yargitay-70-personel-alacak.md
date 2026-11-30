@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Personel İlanları"]
 odakAnahtar: "yargıtay 70 personel alacak"
+hedefAnahtarlar: ["yargıtay 70 personel alacak", "zabıt katibi", "sözleşmeli personel"]
 etiketler: ["zabıt katibi", "sözleşmeli personel", "personel alımı"]
 kaynak: "https://657.com.tr/yargitay-70-personel-alacak/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

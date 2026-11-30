@@ -5,6 +5,7 @@ date: "2025-01-14"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2025 bilirkişi ücret tarifesi"
+hedefAnahtarlar: ["2025 bilirkişi ücret tarifesi", "bilirkişi ücretleri", "yargı harçları"]
 etiketler: ["bilirkişi ücretleri", "yargı harçları"]
 kaynak: "https://www.sigortatahkim.org/content/CmsFiles/bilirkisitarifesi2025.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

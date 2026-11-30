@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2026-04-13"
 kategori: ["Faydalı"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "adalet bakanlığı"]
 etiketler: ["zabıt katibi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/katip-ce/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

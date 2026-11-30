@@ -5,6 +5,7 @@ date: "2026-02-20"
 updated: "2026-02-20"
 kategori: ["HSK"]
 odakAnahtar: "istanbul’da ticaret mahkemeleri birleştirildi"
+hedefAnahtarlar: ["istanbul’da ticaret mahkemeleri birleştirildi", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/istanbulda-ticaret-mahkemeleri-birlestirildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

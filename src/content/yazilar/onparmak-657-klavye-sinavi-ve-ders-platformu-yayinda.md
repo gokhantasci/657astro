@@ -5,6 +5,7 @@ date: "2026-11-30"
 updated: "2026-12-01"
 kategori: ["Haberler", "Sınav", "Araçlar"]
 odakAnahtar: "on parmak çalışma"
+hedefAnahtarlar: ["zabıt katibi", "icra katibi", "katiplik metinleri"]
 etiketler: ["on parmak çalışma", "zabıt katibi", "icra katibi", "katiplik metinleri", "klavye sınavı"]
 gorsel: "./gorseller/kapak-onparmak-platform.jpg"
 gorselAlt: "Zabıt katibi ve icra katibi adayları için on parmak çalışma ve katiplik metinleri sınav platformu kapak görseli"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "yeni adresimize taşınıyoruz"
+hedefAnahtarlar: ["yeni adresimize taşınıyoruz", "adalet bakanlığı", "kamu mevzuatı"]
 etiketler: ["adalet bakanlığı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/yeni-adresimize-tasiniyoruz/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

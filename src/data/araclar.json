@@ -46,7 +46,12 @@
       "tasindi": true,
       "featured": true,
       "description": "Toplu sözleşme zammı ile gerçekleşen enflasyon arasındaki farkı hesaplar.",
-      "keywords": "tüfe zam memur farkı robot"
+      "keywords": "enflasyon farkı hesaplama, memur enflasyon farkı, 6 aylık enflasyon farkı, tüfe zam memur farkı robot",
+      "hedefAnahtarlar": [
+        "enflasyon farkı hesaplama",
+        "memur enflasyon farkı",
+        "6 aylık enflasyon farkı"
+      ]
     },
     {
       "id": "memur-maas",
@@ -56,7 +61,12 @@
       "tasindi": true,
       "featured": true,
       "description": "Derece, kademe ve ek göstergeye göre aylık maaşı hesaplar.",
-      "keywords": "bordro aylık net maaş derece kademe"
+      "keywords": "memur maaş hesaplama, kadrolu memur maaşı, 2026 memur maaşı, bordro aylık net maaş derece kademe",
+      "hedefAnahtarlar": [
+        "memur maaş hesaplama",
+        "kadrolu memur maaşı",
+        "2026 memur maaşı"
+      ]
     },
     {
       "id": "sozlesmeli-maas",
@@ -65,7 +75,12 @@
       "path": "/sozlesmeli-memur-maas-hesaplama/",
       "tasindi": true,
       "description": "Sözleşmeli personelin aylık ücretini hesaplar.",
-      "keywords": "4b sözleşmeli ücret"
+      "keywords": "sözleşmeli memur maaş hesaplama, 4/b sözleşmeli maaş, kamu sözleşmeli maaşı, 4b sözleşmeli ücret",
+      "hedefAnahtarlar": [
+        "sözleşmeli memur maaş hesaplama",
+        "4/b sözleşmeli maaş",
+        "kamu sözleşmeli maaşı"
+      ]
     },
     {
       "id": "emekli-maas",
@@ -74,7 +89,12 @@
       "path": "/emekli-memur-maas-hesaplama/",
       "tasindi": true,
       "description": "Emekli memur aylığını hesaplar.",
-      "keywords": "emekli aylık zam"
+      "keywords": "emekli memur maaşı hesaplama, 5434 emekli maaşı, memur emekli ikramiyesi, emekli aylık zam",
+      "hedefAnahtarlar": [
+        "emekli memur maaşı hesaplama",
+        "5434 emekli maaşı",
+        "memur emekli ikramiyesi"
+      ]
     },
     {
       "id": "gecici-gorev",
@@ -83,8 +103,13 @@
       "path": "/gecici-gorev-yollugu-hesaplama/",
       "featured": true,
       "description": "Görevlendirme süresine göre gündelik ve yol giderini hesaplar.",
-      "keywords": "harcırah gündelik seyahat görevlendirme",
-      "tasindi": true
+      "keywords": "geçici görev yolluğu hesaplama, harcırah hesaplama, yevmiye ve konaklama, harcırah gündelik seyahat görevlendirme",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "geçici görev yolluğu hesaplama",
+        "harcırah hesaplama",
+        "yevmiye ve konaklama"
+      ]
     },
     {
       "id": "surekli-gorev",
@@ -92,8 +117,13 @@
       "category": "maas",
       "path": "/surekli-gorev-yollugu/",
       "description": "Atama ve nakillerde ödenen yolluğu hesaplar.",
-      "keywords": "harcırah atama nakil tayin",
-      "tasindi": true
+      "keywords": "sürekli görev yolluğu hesaplama, tayin harcırahı hesaplama, atama yolluğu, harcırah atama nakil tayin",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "sürekli görev yolluğu hesaplama",
+        "tayin harcırahı hesaplama",
+        "atama yolluğu"
+      ]
     },
     {
       "id": "asgari-ucret",
@@ -101,8 +131,13 @@
       "category": "maas",
       "path": "/asgari-ucret-istisna-oranlari/",
       "description": "Gelir ve damga vergisi istisna tutarlarını aylara göre gösterir.",
-      "keywords": "vergi istisna gelir damga",
-      "tasindi": true
+      "keywords": "asgari ücret vergi istisnası, gelir vergisi istisnası, damga vergisi istisnası, vergi istisna gelir damga",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "asgari ücret vergi istisnası",
+        "gelir vergisi istisnası",
+        "damga vergisi istisnası"
+      ]
     },
     {
       "id": "yargilama-gideri",
@@ -112,7 +147,12 @@
       "tasindi": true,
       "featured": true,
       "description": "Tebligat, keşif, bilirkişi ve tanık giderlerini dosya için toplar.",
-      "keywords": "masraf tebligat keşif bilirkişi tanık"
+      "keywords": "yargılama gideri hesaplama, mahkeme masrafı hesaplama, hukuk davası giderleri, masraf tebligat keşif bilirkişi tanık",
+      "hedefAnahtarlar": [
+        "yargılama gideri hesaplama",
+        "mahkeme masrafı hesaplama",
+        "hukuk davası giderleri"
+      ]
     },
     {
       "id": "hmk-yargilama",
@@ -120,8 +160,13 @@
       "category": "yargi",
       "path": "/hmk-yargilama/",
       "description": "Hukuk davalarında yargılama giderini hesaplar.",
-      "keywords": "hukuk muhakemeleri masraf",
-      "tasindi": true
+      "keywords": "hmk yargılama gideri hesaplama, davacı davalı gider hesabı, gider avansı iadesi, hukuk muhakemeleri masraf",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "hmk yargılama gideri hesaplama",
+        "davacı davalı gider hesabı",
+        "gider avansı iadesi"
+      ]
     },
     {
       "id": "gider-paylasim",
@@ -130,7 +175,12 @@
       "path": "/yargilama-gideri-paylasim-hesabi/",
       "tasindi": true,
       "description": "Kısmi kabulde giderin taraflar arasındaki paylaşımını döker.",
-      "keywords": "kısmi kabul oran paylaşım döküm"
+      "keywords": "yargılama gideri paylaşımı, kabul red oranına göre gider, hüküm yargılama gideri, kısmi kabul oran paylaşım döküm",
+      "hedefAnahtarlar": [
+        "yargılama gideri paylaşımı",
+        "kabul red oranına göre gider",
+        "hüküm yargılama gideri"
+      ]
     },
     {
       "id": "dava-acma",
@@ -139,7 +189,12 @@
       "category": "yargi",
       "path": "/dava-acma-masraflari/",
       "description": "Dava açarken yatırılacak harç ve avansları listeler.",
-      "keywords": "başvuru harcı peşin harç gider avansı"
+      "keywords": "dava açma masrafları hesaplama, başvuru ve peşin harç, gider avansı 2026, başvuru harcı peşin harç gider avansı",
+      "hedefAnahtarlar": [
+        "dava açma masrafları hesaplama",
+        "başvuru ve peşin harç",
+        "gider avansı 2026"
+      ]
     },
     {
       "id": "nispi-vekalet",
@@ -147,8 +202,13 @@
       "category": "yargi",
       "path": "/nispi-vekalet-ucreti-hesaplama/",
       "description": "AAÜT basamakları, mahkeme alt/üst sınırları ve alacak sınırı.",
-      "keywords": "avukatlık asgari ücret tarifesi",
-      "tasindi": true
+      "keywords": "nispi vekalet ücreti hesaplama, avukatlık asgari ücret hesaplama, aaut vekalet ücreti, avukatlık asgari ücret tarifesi",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "nispi vekalet ücreti hesaplama",
+        "avukatlık asgari ücret hesaplama",
+        "aaut vekalet ücreti"
+      ]
     },
     {
       "id": "istinaf-temyiz-harci",
@@ -157,8 +217,13 @@
       "path": "/istinaf-temyiz-harci-hesaplama/",
       "featured": true,
       "description": "İstinaf başvuru harcı ve maktu/nispi karar harcını ayrı gösterir.",
-      "keywords": "kanun yolu başvuru harcı karar ilam",
-      "tasindi": true
+      "keywords": "istinaf harcı hesaplama, temyiz harcı hesaplama, kanun yolu başvurma harcı, kanun yolu başvuru harcı karar ilam",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "istinaf harcı hesaplama",
+        "temyiz harcı hesaplama",
+        "kanun yolu başvurma harcı"
+      ]
     },
     {
       "id": "islah-harci",
@@ -166,8 +231,13 @@
       "category": "yargi",
       "path": "/islah-harci-hesaplama/",
       "description": "Artırılan dava değerine göre peşin ıslah harcı.",
-      "keywords": "ıslah tamamlama harç",
-      "tasindi": true
+      "keywords": "ıslah harcı hesaplama, dava değeri artırma harcı, tamamlama harcı hesabı, ıslah tamamlama harç",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "ıslah harcı hesaplama",
+        "dava değeri artırma harcı",
+        "tamamlama harcı hesabı"
+      ]
     },
     {
       "id": "tapu-harci",
@@ -175,8 +245,13 @@
       "category": "yargi",
       "path": "/tapu-harci-hesaplama-2/",
       "description": "Satış bedeli, emlak vergi değeri ve yöresel katsayıyla tapu harcı ve döner sermaye ücreti.",
-      "keywords": "tapu satış alım",
-      "tasindi": true
+      "keywords": "tapu harcı hesaplama, alıcı satıcı tapu harcı, tapu döner sermaye bedeli, tapu satış alım",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "tapu harcı hesaplama",
+        "alıcı satıcı tapu harcı",
+        "tapu döner sermaye bedeli"
+      ]
     },
     {
       "id": "kesinlesme",
@@ -186,7 +261,12 @@
       "tasindi": true,
       "featured": true,
       "description": "Tebliğ tarihlerinden kararın kesinleşme tarihini bulur.",
-      "keywords": "kesinleşme şerhi tebliğ süre"
+      "keywords": "kesinleşme hesabı, istinaf temyiz süre hesaplama, karar kesinleşme tarihi, kesinleşme şerhi tebliğ süre",
+      "hedefAnahtarlar": [
+        "kesinleşme hesabı",
+        "istinaf temyiz süre hesaplama",
+        "karar kesinleşme tarihi"
+      ]
     },
     {
       "id": "hukuki-sure",
@@ -196,7 +276,12 @@
       "tasindi": true,
       "featured": false,
       "description": "Dava açma, istinaf, temyiz, itiraz ve cayma sürelerinin son gününü adli tatil ve resmî tatillere göre bulur.",
-      "keywords": "hukuki süre hesaplama tebliğ adli tatil HMK istinaf temyiz itiraz e-tebligat"
+      "keywords": "hukuki süre hesaplama, adli tatil süre hesabı, hmk itiraz ve cevap süresi, hukuki süre hesaplama tebliğ adli tatil HMK istinaf temyiz itiraz e-tebligat",
+      "hedefAnahtarlar": [
+        "hukuki süre hesaplama",
+        "adli tatil süre hesabı",
+        "hmk itiraz ve cevap süresi"
+      ]
     },
     {
       "id": "thh-bilirkisi",
@@ -205,7 +290,12 @@
       "path": "/tuketici-hakem-heyeti-bilirkisi-ucret-hesaplama/",
       "tasindi": true,
       "description": "Ürün grubunun göstergesi ve güncel katsayıyla bilirkişi ücretinin brüt, vergi ve net tutarı.",
-      "keywords": "tüketici hakem heyeti bilirkişi ücret tarifesi katsayı"
+      "keywords": "tüketici hakem heyeti bilirkişi ücreti, thh bilirkişi tarifesi, tüketici bilirkişi ücreti, tüketici hakem heyeti bilirkişi ücret tarifesi katsayı",
+      "hedefAnahtarlar": [
+        "tüketici hakem heyeti bilirkişi ücreti",
+        "thh bilirkişi tarifesi",
+        "tüketici bilirkişi ücreti"
+      ]
     },
     {
       "id": "terfi-cetveli",
@@ -213,8 +303,13 @@
       "category": "teftis",
       "path": "/terficetveli/",
       "description": "Personelin derece ve kademe ilerlemesini cetvel olarak çıkarır.",
-      "keywords": "derece kademe terfi",
-      "tasindi": true
+      "keywords": "adliye terfi cetveli kontrolü, hsk terfi cetveli denetimi, hakim savcı terfi listesi, derece kademe terfi",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "adliye terfi cetveli kontrolü",
+        "hsk terfi cetveli denetimi",
+        "hakim savcı terfi listesi"
+      ]
     },
     {
       "id": "karar-defteri",
@@ -222,8 +317,13 @@
       "category": "teftis",
       "path": "/karar/",
       "description": "Karar defteri kayıtlarını teftiş ölçütlerine göre denetler.",
-      "keywords": "defter karar denetim",
-      "tasindi": true
+      "keywords": "karar defteri kontrolü, uyap karar defteri denetimi, teftiş karar sırası kontrolü, defter karar denetim",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "karar defteri kontrolü",
+        "uyap karar defteri denetimi",
+        "teftiş karar sırası kontrolü"
+      ]
     },
     {
       "id": "istinaf-defteri",
@@ -231,8 +331,13 @@
       "category": "teftis",
       "path": "/istinaf/",
       "description": "İstinaf defteri kayıtlarını süre ve eksik yönünden kontrol eder.",
-      "keywords": "istinaf defter",
-      "tasindi": true
+      "keywords": "istinaf defteri kontrolü, istinafa giden dosya takibi, kanun yolu defteri denetimi, istinaf defter",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "istinaf defteri kontrolü",
+        "istinafa giden dosya takibi",
+        "kanun yolu defteri denetimi"
+      ]
     },
     {
       "id": "iddianame",
@@ -240,8 +345,13 @@
       "category": "teftis",
       "path": "/iddianame/",
       "description": "İddianamenin süresinde değerlendirilip değerlendirilmediğini kontrol eder.",
-      "keywords": "iddianame kabul iade süre",
-      "tasindi": true
+      "keywords": "iddianame değerlendirme süresi, cmk 174 15 günlük süre, cumhuriyet başsavcılığı iddianame kontrol, iddianame kabul iade süre",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "iddianame değerlendirme süresi",
+        "cmk 174 15 günlük süre",
+        "cumhuriyet başsavcılığı iddianame kontrol"
+      ]
     },
     {
       "id": "tensip",
@@ -249,8 +359,13 @@
       "category": "teftis",
       "path": "/tensip/",
       "description": "Tensip zaptının süresinde düzenlenip düzenlenmediğini kontrol eder.",
-      "keywords": "tensip zaptı süre",
-      "tasindi": true
+      "keywords": "tensip süresi kontrolü, dava açılış tensip zaptı denetimi, teftiş tensip gecikme analizi, tensip zaptı süre",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "tensip süresi kontrolü",
+        "dava açılış tensip zaptı denetimi",
+        "teftiş tensip gecikme analizi"
+      ]
     },
     {
       "id": "durusma-kacagi",
@@ -258,8 +373,13 @@
       "category": "teftis",
       "path": "/durusmakacagi/",
       "description": "Duruşma günü verilmeden bekleyen dosyaları bulur.",
-      "keywords": "duruşma gün bekleyen dosya",
-      "tasindi": true
+      "keywords": "duruşma kaçağı kontrolü, duruşma aralığı ve celse denetimi, uyap açık celse takibi, duruşma gün bekleyen dosya",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "duruşma kaçağı kontrolü",
+        "duruşma aralığı ve celse denetimi",
+        "uyap açık celse takibi"
+      ]
     },
     {
       "id": "byu",
@@ -267,8 +387,13 @@
       "category": "teftis",
       "path": "/byu/",
       "description": "Basit yargılama usulündeki işlemlerin sürelerini kontrol eder.",
-      "keywords": "byu basit yargılama usulü",
-      "tasindi": true
+      "keywords": "basit yargılama usulü süresi, byu tebliğ ve itiraz kontrolü, ceza basit yargılama denetimi, byu basit yargılama usulü",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "basit yargılama usulü süresi",
+        "byu tebliğ ve itiraz kontrolü",
+        "ceza basit yargılama denetimi"
+      ]
     },
     {
       "id": "byu-dosyalar",
@@ -276,8 +401,13 @@
       "category": "teftis",
       "path": "/byu-uygulanan-dosyalar/",
       "description": "Basit yargılama usulü uygulanan dosyaları listeler.",
-      "keywords": "byu basit yargılama liste",
-      "tasindi": true
+      "keywords": "byu uygulanan dosyalar kontrolü, basit yargılama karar listesi, uyap byu dosya süzgeci, byu basit yargılama liste",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "byu uygulanan dosyalar kontrolü",
+        "basit yargılama karar listesi",
+        "uyap byu dosya süzgeci"
+      ]
     },
     {
       "id": "gerekceli-karar",
@@ -285,8 +415,13 @@
       "category": "teftis",
       "path": "/gerekcelikarar/",
       "description": "Gerekçeli kararın süresinde yazılıp yazılmadığını kontrol eder.",
-      "keywords": "gerekçeli karar yazım süre",
-      "tasindi": true
+      "keywords": "gerekçeli karar yazım süresi, hmk cmk gerekçeli karar denetimi, teftiş karar yazım kontrolü, gerekçeli karar yazım süre",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "gerekçeli karar yazım süresi",
+        "hmk cmk gerekçeli karar denetimi",
+        "teftiş karar yazım kontrolü"
+      ]
     },
     {
       "id": "kanun-yolu",
@@ -294,8 +429,13 @@
       "category": "teftis",
       "path": "/kanunyolu/",
       "description": "Kanun yolu dosyalarının gönderilme sürelerini kontrol eder.",
-      "keywords": "istinaf temyiz gönderme",
-      "tasindi": true
+      "keywords": "kanun yolu gönderme kontrolü, istinaf ve yargıtay dosya takibi, uyap kanun yolu denetimi, istinaf temyiz gönderme",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "kanun yolu gönderme kontrolü",
+        "istinaf ve yargıtay dosya takibi",
+        "uyap kanun yolu denetimi"
+      ]
     },
     {
       "id": "kesinlestirme",
@@ -303,8 +443,13 @@
       "category": "teftis",
       "path": "/kesinlestirme/",
       "description": "Kesinleşen kararların infaza verilme sürelerini kontrol eder.",
-      "keywords": "infaz kesinleştirme ilam",
-      "tasindi": true
+      "keywords": "kesinleştirme ve infaz kontrolü, ceza kesinleşme şerhi denetimi, ilamat bürosu gönderim kontrolü, infaz kesinleştirme ilam",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "kesinleştirme ve infaz kontrolü",
+        "ceza kesinleşme şerhi denetimi",
+        "ilamat bürosu gönderim kontrolü"
+      ]
     },
     {
       "id": "gider-kontrolu",
@@ -312,8 +457,13 @@
       "category": "teftis",
       "path": "/yargilama-gideri-kontrolu/",
       "description": "Tahsilat, gider, iade ve bildirilen bakiyeyi dosya bazında karşılaştırır; Excel okur ve Word dökümü hazırlar.",
-      "keywords": "gider avansı iade denetim",
-      "tasindi": true
+      "keywords": "yargılama gideri kontrolü, vezne avans ve harç mutabakatı, kalem gider cetveli denetimi, gider avansı iade denetim",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "yargılama gideri kontrolü",
+        "vezne avans ve harç mutabakatı",
+        "kalem gider cetveli denetimi"
+      ]
     },
     {
       "id": "hedef-sure",
@@ -321,8 +471,13 @@
       "category": "teftis",
       "path": "/hedef-sure-kontrolu/",
       "description": "Dosyaların hedef süreyi aşıp aşmadığını gösterir.",
-      "keywords": "hedef süre aşım",
-      "tasindi": true
+      "keywords": "hedef süre kontrolü, adalet bakanlığı hedef süre takibi, soruşturma ve kovuşturma hedef süre, hedef süre aşım",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "hedef süre kontrolü",
+        "adalet bakanlığı hedef süre takibi",
+        "soruşturma ve kovuşturma hedef süre"
+      ]
     },
     {
       "id": "kalem-denetimi",
@@ -330,8 +485,13 @@
       "category": "teftis",
       "path": "/kalem-denetimi/",
       "description": "Yazı işleri müdürlüklerinin denetimine yardım eder.",
-      "keywords": "kalem yazı işleri müdürlüğü denetim",
-      "tasindi": true
+      "keywords": "yazı işleri kalem denetimi, müdürün dolabı teftiş kontrolü, adliye kalem iç denetim, kalem yazı işleri müdürlüğü denetim",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "yazı işleri kalem denetimi",
+        "müdürün dolabı teftiş kontrolü",
+        "adliye kalem iç denetim"
+      ]
     },
     {
       "id": "harc-tahsil",
@@ -339,8 +499,13 @@
       "category": "teftis",
       "path": "/harctahsilkontrol/",
       "description": "Alınması gereken harçların tahsil edilip edilmediğini kontrol eder.",
-      "keywords": "harç tahsilat eksik",
-      "tasindi": true
+      "keywords": "harç tahsil müzekkeresi kontrolü, harctahsilkontrol, vergi dairesi harç bildirimi denetimi, harç tahsilat eksik",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "harç tahsil müzekkeresi kontrolü",
+        "harctahsilkontrol",
+        "vergi dairesi harç bildirimi denetimi"
+      ]
     },
     {
       "id": "kesinlesme-zamani",
@@ -348,8 +513,13 @@
       "category": "teftis",
       "path": "/kesinlesmek/",
       "description": "Kesinleşme işlemlerinin zamanında yapılıp yapılmadığını kontrol eder.",
-      "keywords": "kesinleşme şerh zaman",
-      "tasindi": true
+      "keywords": "kesinleşme zamanı kontrolü, kesinleşmeyen karar analizi, teftiş kesinleşme gecikme aracı, kesinleşme şerh zaman",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "kesinleşme zamanı kontrolü",
+        "kesinleşmeyen karar analizi",
+        "teftiş kesinleşme gecikme aracı"
+      ]
     },
     {
       "id": "json-robot",
@@ -357,8 +527,13 @@
       "category": "teftis",
       "path": "/jrobot/",
       "description": "JSON dosyalarından teftiş istatistiği çıkarır.",
-      "keywords": "json istatistik robot",
-      "tasindi": true
+      "keywords": "jrobot uyap istatistik robotu, uyap json teftiş analizi, yıllık adliye istatistik karşılaştırma, json istatistik robot",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "jrobot uyap istatistik robotu",
+        "uyap json teftiş analizi",
+        "yıllık adliye istatistik karşılaştırma"
+      ]
     },
     {
       "id": "hukuk-mahkemeleri",
@@ -366,8 +541,13 @@
       "category": "hukuk",
       "path": "/hukuk-mahkemeleri/",
       "description": "Hukuk kalemleri için araçların toplu listesi.",
-      "keywords": "hukuk mahkemesi kalem",
-      "tasindi": true
+      "keywords": "hukuk mahkemeleri hesaplama araçları, mahkeme harç ve vekalet, yazı işleri karar hesabı, hukuk mahkemesi kalem",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "hukuk mahkemeleri hesaplama araçları",
+        "mahkeme harç ve vekalet",
+        "yazı işleri karar hesabı"
+      ]
     },
     {
       "id": "bosanma-karari",
@@ -375,8 +555,13 @@
       "category": "hukuk",
       "path": "/nufus-analiz-sistemi-bosanma-karari-hazirla/",
       "description": "HTML nüfus kayıt örneğinden kişi, eş ve çocuk bilgilerini özetler; hüküm metni üretmez.",
-      "keywords": "nüfus analiz boşanma karar",
-      "tasindi": true
+      "keywords": "boşanma kararı nüfus analizi, kadının soyadı ve velayet, uyap nüfus kayıt çözücü, nüfus analiz boşanma karar",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "boşanma kararı nüfus analizi",
+        "kadının soyadı ve velayet",
+        "uyap nüfus kayıt çözücü"
+      ]
     },
     {
       "id": "konsolosluk",
@@ -384,8 +569,13 @@
       "category": "hukuk",
       "path": "/konsolosluk-sorgulama-2/",
       "description": "Kaynak arşivindeki ülkeleri, posta kodlarını ve temsilcilik görev bölgesi kayıtlarını arar.",
-      "keywords": "yurt dışı tebligat konsolosluk",
-      "tasindi": true
+      "keywords": "yurtdışı tebligat konsolosluk sorgulama, türk konsoloslukları adresi, istişare ve tebligat birimi, yurt dışı tebligat konsolosluk",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "yurtdışı tebligat konsolosluk sorgulama",
+        "türk konsoloslukları adresi",
+        "istişare ve tebligat birimi"
+      ]
     },
     {
       "id": "udf",
@@ -393,8 +583,13 @@
       "category": "hukuk",
       "path": "/udf-donusturucu/",
       "description": "UDF yalın metnini okuyun; TXT ve Word metni indirin, yeni metin UDF hazırlayın. Biçim ve imza aktarılmaz.",
-      "keywords": "uyap udf pdf belge",
-      "tasindi": true
+      "keywords": "udf metin dönüştürücü, udf pdf ve docx çevirici, uyap belgesi dönüştürme, uyap udf pdf belge",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "udf metin dönüştürücü",
+        "udf pdf ve docx çevirici",
+        "uyap belgesi dönüştürme"
+      ]
     },
     {
       "id": "mulakat",
@@ -403,7 +598,12 @@
       "path": "/cikmis-mulakat-sorulari/",
       "tasindi": true,
       "description": "Geçmiş sınavlarda sorulan mülakat soruları.",
-      "keywords": "sınav mülakat soru"
+      "keywords": "çıkmış mülakat soruları, zabıt katibi mülakat soruları, ikm ve gys sözlü sınav, sınav mülakat soru",
+      "hedefAnahtarlar": [
+        "çıkmış mülakat soruları",
+        "zabıt katibi mülakat soruları",
+        "ikm ve gys sözlü sınav"
+      ]
     },
     {
       "id": "hukuk-sozlugu",
@@ -412,7 +612,12 @@
       "path": "/hukuk-sozlugu/",
       "tasindi": true,
       "description": "Hukuk terimlerinin kısa açıklamaları.",
-      "keywords": "terim sözlük kelime"
+      "keywords": "hukuk sözlüğü, hukuki terimler ve anlamları, latince hukuk kavramları, terim sözlük kelime",
+      "hedefAnahtarlar": [
+        "hukuk sözlüğü",
+        "hukuki terimler ve anlamları",
+        "latince hukuk kavramları"
+      ]
     },
     {
       "id": "adli-cevre",
@@ -421,7 +626,12 @@
       "path": "/adlicevre/",
       "tasindi": true,
       "description": "Adliyelerin yargı çevresini ve bağlı mahkemelerini bulun.",
-      "keywords": "adliye yargı çevresi ağır ceza bölge"
+      "keywords": "adli çevre sorgulama, hangi adliyeye bağlı, türkiye yargı çevresi listesi, adliye yargı çevresi ağır ceza bölge",
+      "hedefAnahtarlar": [
+        "adli çevre sorgulama",
+        "hangi adliyeye bağlı",
+        "türkiye yargı çevresi listesi"
+      ]
     },
     {
       "id": "dikte",
@@ -429,7 +639,12 @@
       "category": "uygulama",
       "url": "https://dikte.657.com.tr/",
       "description": "Zabıt kâtipliği sınavı için dikte ve klavye pratiği.",
-      "keywords": "zabıt katip klavye hız sınav"
+      "keywords": "zabıt katibi dikte çalışması, sesli klavye hız testi, on parmak dikte platformu, zabıt katip klavye hız sınav",
+      "hedefAnahtarlar": [
+        "zabıt katibi dikte çalışması",
+        "sesli klavye hız testi",
+        "on parmak dikte platformu"
+      ]
     },
     {
       "id": "barkod",
@@ -437,7 +652,12 @@
       "category": "uygulama",
       "url": "https://barkod.657.com.tr/",
       "description": "Barkod okuma uygulaması.",
-      "keywords": "barkod okuma okuyucu"
+      "keywords": "adliye barkod okuyucu, uyap evrak barkod doğrulama, qr ve barkod okuma, barkod okuma okuyucu",
+      "hedefAnahtarlar": [
+        "adliye barkod okuyucu",
+        "uyap evrak barkod doğrulama",
+        "qr ve barkod okuma"
+      ]
     },
     {
       "id": "ek-ders",
@@ -445,8 +665,13 @@
       "category": "maas",
       "path": "/ogretmen-ek-ders-hesaplama/",
       "description": "Kadrolu öğretmenin gündüz, gece ve artırımlı ek ders ödemesini vergi dilimine göre hesaplayın.",
-      "keywords": "Öğretmen ek ders ücreti",
-      "tasindi": true
+      "keywords": "öğretmen ek ders ücreti hesaplama, ek ders ücreti 2026, nöbet ve kurs ek ders, Öğretmen ek ders ücreti",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "öğretmen ek ders ücreti hesaplama",
+        "ek ders ücreti 2026",
+        "nöbet ve kurs ek ders"
+      ]
     },
     {
       "id": "ek-ders-saat",
@@ -454,8 +679,13 @@
       "category": "maas",
       "path": "/ek-ders-ucretinden-saat-hesaplama/",
       "description": "Tek bir ek ders türü için ödenen net tutarın yaklaşık kaç saate karşılık geldiğini bulun.",
-      "keywords": "Ek ders ücretinden saat hesabı",
-      "tasindi": true
+      "keywords": "ek ders saat hesaplama, ek ders ücretinden saat bulma, öğretmen ek ders saati, Ek ders ücretinden saat hesabı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "ek ders saat hesaplama",
+        "ek ders ücretinden saat bulma",
+        "öğretmen ek ders saati"
+      ]
     },
     {
       "id": "ilksan",
@@ -463,8 +693,13 @@
       "category": "maas",
       "path": "/ilksan-emekli-yardimi-hesaplama/",
       "description": "Aidat toplamı, son aidat ve üyelik süresine göre emeklilik yardımının üç kalemini hesaplayın.",
-      "keywords": "İLKSAN emekli yardımı",
-      "tasindi": true
+      "keywords": "ilksan emekli yardımı hesaplama, ilksan ikramiyesi, ilksan aidat hesabı, İLKSAN emekli yardımı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "ilksan emekli yardımı hesaplama",
+        "ilksan ikramiyesi",
+        "ilksan aidat hesabı"
+      ]
     },
     {
       "id": "enflasyon-orani",
@@ -472,8 +707,13 @@
       "category": "maas",
       "path": "/enflasyon-orani-hesaplama/",
       "description": "Altı aylık değişim oranlarını bileşik hesaplayın; oranların toplamıyla farkını görün.",
-      "keywords": "Enflasyon oranı hesabı",
-      "tasindi": true
+      "keywords": "enflasyon oranı hesaplama, tüfe değişim oranı, kümülatif enflasyon hesabı, Enflasyon oranı hesabı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "enflasyon oranı hesaplama",
+        "tüfe değişim oranı",
+        "kümülatif enflasyon hesabı"
+      ]
     },
     {
       "id": "muhtar",
@@ -481,8 +721,13 @@
       "category": "maas",
       "path": "/muhtar-maasi-hesaplama/",
       "description": "14.750 gösterge, damga vergisi ve net asgari ücrete tamamlama ile muhtar ödeneğini hesaplayın.",
-      "keywords": "Muhtar ödeneği hesabı",
-      "tasindi": true
+      "keywords": "muhtar maaşı hesaplama, muhtar ödeneği 2026, köy ve mahalle muhtarı maaşı, Muhtar ödeneği hesabı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "muhtar maaşı hesaplama",
+        "muhtar ödeneği 2026",
+        "köy ve mahalle muhtarı maaşı"
+      ]
     },
     {
       "id": "hizmet-68b",
@@ -490,8 +735,13 @@
       "category": "maas",
       "path": "/68-b-hizmet-hesaplama/",
       "description": "Kamu, askerlik ve mezuniyet sonrası özel sektör hizmetlerini 360 gün üzerinden değerlendirin.",
-      "keywords": "68/B hizmet süresi hesabı",
-      "tasindi": true
+      "keywords": "68/b hizmet süresi hesaplama, torba kadro hizmet hesabı, 657 68b derece hesabı, 68/B hizmet süresi hesabı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "68/b hizmet süresi hesaplama",
+        "torba kadro hizmet hesabı",
+        "657 68b derece hesabı"
+      ]
     },
     {
       "id": "lojman",
@@ -499,8 +749,13 @@
       "category": "maas",
       "path": "/lojman-puani-hesaplama/",
       "description": "Kamu konutları sıra tahsisli konut cetvelinin temel kalemlerini ayrı ayrı puanlayın.",
-      "keywords": "Lojman puanı hesabı",
-      "tasindi": true
+      "keywords": "kamu lojman puanı hesaplama, sıra tahsisli lojman puanı, kamu konutları puan hesabı, Lojman puanı hesabı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "kamu lojman puanı hesaplama",
+        "sıra tahsisli lojman puanı",
+        "kamu konutları puan hesabı"
+      ]
     },
     {
       "id": "belediye-baskani",
@@ -508,8 +763,13 @@
       "category": "maas",
       "path": "/belediye-baskani-maasi-hesaplama/",
       "description": "Nüfus cetveline göre brüt ödeneği; bildirdiğiniz prim ve vergi bilgileriyle yaklaşık netini hesaplayın.",
-      "keywords": "Belediye başkanı ödeneği",
-      "tasindi": true
+      "keywords": "belediye başkanı maaşı hesaplama, belediye başkanı ödeneği, nüfusa göre başkan maaşı",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "belediye başkanı maaşı hesaplama",
+        "belediye başkanı ödeneği",
+        "nüfusa göre başkan maaşı"
+      ]
     },
     {
       "id": "akademik-ek-ders",
@@ -517,8 +777,13 @@
       "category": "maas",
       "path": "/akademik-ek-ders-hesaplama/",
       "description": "Normal öğretimde unvan göstergesi, gece artırımı ve tek dersin final sınav ücretini hesaplayın.",
-      "keywords": "Akademik personel ek ders ücreti",
-      "tasindi": true
+      "keywords": "akademik ek ders ücreti hesaplama, öğretim üyesi ek ders, üniversite ek ders hesabı, Akademik personel ek ders ücreti",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "akademik ek ders ücreti hesaplama",
+        "öğretim üyesi ek ders",
+        "üniversite ek ders hesabı"
+      ]
     },
     {
       "id": "isci-4d",
@@ -526,8 +791,13 @@
       "category": "maas",
       "path": "/4d-isci-maas-hesaplama/",
       "description": "2026 işçi ücreti, yardım, tediye ve ikramiyenin net bordrosu. Sağlık Bakanlığı örnek ücretleriyle başlayın.",
-      "keywords": "4d işçi sürekli işçi sağlık toplu iş sözleşmesi tediye ikramiye",
-      "tasindi": true
+      "keywords": "4/d kamu işçisi maaş hesaplama, kamu işçisi net maaş, tediye ve ikramiye hesabı, 4d işçi sürekli işçi sağlık toplu iş sözleşmesi tediye ikramiye",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "4/d kamu işçisi maaş hesaplama",
+        "kamu işçisi net maaş",
+        "tediye ve ikramiye hesabı"
+      ]
     },
     {
       "id": "ucretli-ogretmen",
@@ -535,8 +805,13 @@
       "category": "maas",
       "path": "/ucretli-ogretmen-maas-hesaplama/",
       "description": "Gündüz, gece, destek saati, SGK günü ve net ücret hesabı.",
-      "keywords": "ücretli öğretmen ek ders destek SGK",
-      "tasindi": true
+      "keywords": "ücretli öğretmen maaşı hesaplama, ders saatine göre öğretmen ücreti, ücretli öğretmen ek ders, ücretli öğretmen ek ders destek SGK",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "ücretli öğretmen maaşı hesaplama",
+        "ders saatine göre öğretmen ücreti",
+        "ücretli öğretmen ek ders"
+      ]
     },
     {
       "id": "aile-cocuk-yardimi",
@@ -544,8 +819,13 @@
       "category": "maas",
       "path": "/aile-ve-cocuk-yardimi-hesaplama/",
       "description": "Güncel ve geçmiş dönem katsayılarıyla çoklu ay aile ve çocuk yardımı bordrosu.",
-      "keywords": "aile yardımı çocuk yardımı 2273 500 250 geriye dönük bordro",
-      "tasindi": true
+      "keywords": "aile yardımı hesaplama, memur çocuk yardımı 2026, eş ve çocuk ödeneği, aile yardımı çocuk yardımı 2273 500 250 geriye dönük bordro",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "aile yardımı hesaplama",
+        "memur çocuk yardımı 2026",
+        "eş ve çocuk ödeneği"
+      ]
     },
     {
       "id": "tazminat-farki-5510",
@@ -553,8 +833,13 @@
       "category": "maas",
       "path": "/tazminat-ek-gosterge-farki-5510-hesaplama/",
       "description": "5510 sonrası memurlar için SGK primli eksik tazminat, ek gösterge ve yan ödeme farkı.",
-      "keywords": "tazminat farkı ek gösterge 5510 primli çeşitli ödemeler bordrosu",
-      "tasindi": true
+      "keywords": "tazminat ek gösterge farkı 5510, 5510 sgk prim kesintisi, emekli keseneği farkı, tazminat farkı ek gösterge 5510 primli çeşitli ödemeler bordrosu",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "tazminat ek gösterge farkı 5510",
+        "5510 sgk prim kesintisi",
+        "emekli keseneği farkı"
+      ]
     },
     {
       "id": "tazminat-farki-primsiz",
@@ -562,8 +847,13 @@
       "category": "maas",
       "path": "/tazminat-ek-gosterge-farki-primsiz-hesaplama/",
       "description": "SGK primi kesilmeden damga ve gelir vergisiyle eksik tazminat ve ek gösterge farkı.",
-      "keywords": "tazminat farkı primsiz ek gösterge özel hizmet yan ödeme",
-      "tasindi": true
+      "keywords": "primsiz tazminat farkı hesaplama, görevde yükselme maaş farkı, ek gösterge farkı hesabı, tazminat farkı primsiz ek gösterge özel hizmet yan ödeme",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "primsiz tazminat farkı hesaplama",
+        "görevde yükselme maaş farkı",
+        "ek gösterge farkı hesabı"
+      ]
     },
     {
       "id": "tazminat-farki-5434",
@@ -571,8 +861,13 @@
       "category": "maas",
       "path": "/tazminat-ek-gosterge-farki-5434-hesaplama/",
       "description": "5434 öncesi memurlar için %16/%20 kesenek ve %12 GSS ile eksik tazminat farkı.",
-      "keywords": "tazminat farkı 5434 öncesi kesenek ek gösterge bordro",
-      "tasindi": true
+      "keywords": "tazminat ek gösterge farkı 5434, 5434 emekli keseneği farkı, devlet memuru terfi farkı, tazminat farkı 5434 öncesi kesenek ek gösterge bordro",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "tazminat ek gösterge farkı 5434",
+        "5434 emekli keseneği farkı",
+        "devlet memuru terfi farkı"
+      ]
     },
     {
       "id": "engellilik-vergi-iadesi",
@@ -580,8 +875,13 @@
       "category": "maas",
       "path": "/engellilik-indirimi-vergi-iadesi-hesaplama/",
       "description": "1., 2. ve 3. derece engellilik indirimi ve vergi dilimine göre çoklu ay vergi iadesi.",
-      "keywords": "engellilik indirimi vergi iadesi gvk 31 geriye dönük",
-      "tasindi": true
+      "keywords": "engellilik indirimi vergi iadesi, vergi indirimi maaş farkı, engel derecesi vergi indirimi, engellilik indirimi vergi iadesi gvk 31 geriye dönük",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "engellilik indirimi vergi iadesi",
+        "vergi indirimi maaş farkı",
+        "engel derecesi vergi indirimi"
+      ]
     },
     {
       "id": "gelistirme-odenegi",
@@ -589,8 +889,13 @@
       "category": "maas",
       "path": "/gelistirme-odenegi-hesaplama/",
       "description": "Akademik personel ek gösterge, ödeme aylığı göstergesi ve oranına göre geliştirme ödeneği.",
-      "keywords": "geliştirme ödeneği akademik 2914 bordro damga vergisi",
-      "tasindi": true
+      "keywords": "geliştirme ödeneği hesaplama, akademisyen geliştirme ödeneği, üniversite tazminat hesabı, geliştirme ödeneği akademik 2914 bordro damga vergisi",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "geliştirme ödeneği hesaplama",
+        "akademisyen geliştirme ödeneği",
+        "üniversite tazminat hesabı"
+      ]
     },
     {
       "id": "emekli-yollugu",
@@ -598,8 +903,13 @@
       "category": "maas",
       "path": "/emekli-yollugu-tazminati-hesaplama/",
       "description": "375 sayılı KHK m. 1/D uyarınca 13.558 gösterge emeklilik tazminatı brüt ve net hesabı.",
-      "keywords": "emekli yolluğu emeklilik tazminatı 13558 375 khk",
-      "tasindi": true
+      "keywords": "emekli yolluğu hesaplama, emekli tazminatı 13558 gösterge, memur emekli yol harcırahı, emekli yolluğu emeklilik tazminatı 13558 375 khk",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "emekli yolluğu hesaplama",
+        "emekli tazminatı 13558 gösterge",
+        "memur emekli yol harcırahı"
+      ]
     },
     {
       "id": "geriye-donuk-faiz",
@@ -607,8 +917,13 @@
       "category": "maas",
       "path": "/geriye-donuk-alacak-faizi-hesaplama/",
       "description": "Çoklu dönem maaş/tazminat alacakları için gün, oran ve anapara bazlı toplu faiz bordrosu.",
-      "keywords": "geriye dönük alacak faizi bordro faiz tablosu mutemet",
-      "tasindi": true
+      "keywords": "geriye dönük maaş faizi hesaplama, kamu alacağı yasal faiz, maaş farkı faiz tablosu, geriye dönük alacak faizi bordro faiz tablosu mutemet",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "geriye dönük maaş faizi hesaplama",
+        "kamu alacağı yasal faiz",
+        "maaş farkı faiz tablosu"
+      ]
     },
     {
       "id": "derdest",
@@ -617,7 +932,12 @@
       "path": "/derdest-dosya-listesi/",
       "tasindi": true,
       "description": "Derdest dosya Excel’ini yıl/numara listesine çevirin; toplamları kontrol edip TXT veya CSV indirin.",
-      "keywords": "derdest esas dosya excel xls xlsx liste tekrar toplam"
+      "keywords": "derdest dosya listesi analizi, uyap açık dosya filtreleme, kalem dosya tarama aracı, derdest esas dosya excel xls xlsx liste tekrar toplam",
+      "hedefAnahtarlar": [
+        "derdest dosya listesi analizi",
+        "uyap açık dosya filtreleme",
+        "kalem dosya tarama aracı"
+      ]
     },
     {
       "id": "hukuk-tam-kabul",
@@ -626,7 +946,12 @@
       "path": "/tam-kabul-hesaplama/",
       "tasindi": true,
       "description": "Tam kabulde karar harcı, vekâlet ücreti ve yargılama gideri.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "tam kabul harç ve vekalet, dava kabul bakiye harç, hüküm vekalet hesabı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "tam kabul harç ve vekalet",
+        "dava kabul bakiye harç",
+        "hüküm vekalet hesabı"
+      ]
     },
     {
       "id": "hukuk-kismen-kabul",
@@ -635,7 +960,12 @@
       "path": "/kismen-kabul-hesaplama/",
       "tasindi": true,
       "description": "Kabul ve ret tutarlarından ayrı vekâlet hesabı ve gider dağılımı.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "kısmen kabul kısmen red hesabı, karşılıklı vekalet ücreti, oranlı harç ve gider, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "kısmen kabul kısmen red hesabı",
+        "karşılıklı vekalet ücreti",
+        "oranlı harç ve gider"
+      ]
     },
     {
       "id": "hukuk-red",
@@ -644,7 +974,12 @@
       "path": "/davanin-reddi-hesaplama/",
       "tasindi": true,
       "description": "Esastan ret, maktu karar harcı ve davalı lehine vekâlet ücreti.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "davanın reddi harç ve vekalet, maktu red harcı, red halinde vekalet ücreti, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "davanın reddi harç ve vekalet",
+        "maktu red harcı",
+        "red halinde vekalet ücreti"
+      ]
     },
     {
       "id": "hukuk-husumet",
@@ -653,7 +988,12 @@
       "path": "/husumet-dava-sarti-hesaplama/",
       "tasindi": true,
       "description": "AAÜT 7/2 kapsamında maktu üst sınırla vekâlet ücreti.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "husumet ve dava şartı ret, usulden ret vekalet ücreti, görevsizlik ve yetkisizlik hesabı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "husumet ve dava şartı ret",
+        "usulden ret vekalet ücreti",
+        "görevsizlik ve yetkisizlik hesabı"
+      ]
     },
     {
       "id": "hukuk-acilmamis",
@@ -662,7 +1002,12 @@
       "path": "/acilmamis-sayilma-hesaplama/",
       "tasindi": true,
       "description": "Ön inceleme aşamasına göre ücret ve harç mahsubu.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "davanın açılmamış sayılması hesabı, hmk 150 açılmamış sayılma, takipsizlik harç ve vekalet, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "davanın açılmamış sayılması hesabı",
+        "hmk 150 açılmamış sayılma",
+        "takipsizlik harç ve vekalet"
+      ]
     },
     {
       "id": "hukuk-feragat",
@@ -671,7 +1016,12 @@
       "path": "/feragat-hesaplama/",
       "tasindi": true,
       "description": "İlk celse ve ön inceleme aşamalarını ayrı değerlendiren hesap.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "davadan feragat harç hesabı, feragat halinde vekalet ücreti, harçlar kanunu 22 indirim, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "davadan feragat harç hesabı",
+        "feragat halinde vekalet ücreti",
+        "harçlar kanunu 22 indirim"
+      ]
     },
     {
       "id": "hukuk-sulh",
@@ -680,7 +1030,12 @@
       "path": "/sulh-hesaplama/",
       "tasindi": true,
       "description": "Sulhte indirimli harç ve anlaşmaya göre gider dağılımı.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "sulh halinde harç ve gider, sulh anlaşması harç indirimi, arabuluculuk sulh hesabı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "sulh halinde harç ve gider",
+        "sulh anlaşması harç indirimi",
+        "arabuluculuk sulh hesabı"
+      ]
     },
     {
       "id": "hukuk-davayi-kabul",
@@ -689,7 +1044,12 @@
       "path": "/davayi-kabul-hesaplama/",
       "tasindi": true,
       "description": "Davalının kabulünde Harçlar Kanunu 22 ve AAÜT 6 hesabı.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "davayı kabul harç ve vekalet, davalının kabulü indirimli harç, tek celsede kabul hesabı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "davayı kabul harç ve vekalet",
+        "davalının kabulü indirimli harç",
+        "tek celsede kabul hesabı"
+      ]
     },
     {
       "id": "hukuk-nafaka-tam",
@@ -698,7 +1058,12 @@
       "path": "/nafaka-tam-kabul-hesaplama/",
       "tasindi": true,
       "description": "Hükmedilen aylık nafakanın yıllık karşılığından harç ve ücret.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "nafaka davası tam kabul hesabı, yıllık nafaka üzerinden vekalet, iştirak yoksulluk nafakası harcı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "nafaka davası tam kabul hesabı",
+        "yıllık nafaka üzerinden vekalet",
+        "iştirak yoksulluk nafakası harcı"
+      ]
     },
     {
       "id": "hukuk-nafaka-kismen",
@@ -707,7 +1072,12 @@
       "path": "/nafaka-kismen-kabul-hesaplama/",
       "tasindi": true,
       "description": "Kabul edilen nafaka için ücret; reddedilen kısımda ücret yok.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "nafaka kısmen kabul hesabı, nafaka davası vekalet ücreti, kabul red nafaka harcı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "nafaka kısmen kabul hesabı",
+        "nafaka davası vekalet ücreti",
+        "kabul red nafaka harcı"
+      ]
     },
     {
       "id": "hukuk-maddi-tazminat",
@@ -716,7 +1086,12 @@
       "path": "/maddi-tazminat-vekalet-hesaplama/",
       "tasindi": true,
       "description": "Kısmi ret üst sınırı ve tam ret maktu ücret kuralı.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "maddi tazminat vekalet ücreti, tazminat davası nispi harç, belirsiz alacak vekalet hesabı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "maddi tazminat vekalet ücreti",
+        "tazminat davası nispi harç",
+        "belirsiz alacak vekalet hesabı"
+      ]
     },
     {
       "id": "hukuk-manevi-tazminat",
@@ -725,7 +1100,12 @@
       "path": "/manevi-tazminat-vekalet-hesaplama/",
       "tasindi": true,
       "description": "08-01-2026 değişikliğiyle manevi tazminat kabul/ret hesabı.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "manevi tazminat vekalet ücreti, manevi tazminat kısmen kabul, aaut madde 10 hesabı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "manevi tazminat vekalet ücreti",
+        "manevi tazminat kısmen kabul",
+        "aaut madde 10 hesabı"
+      ]
     },
     {
       "id": "iflas-idare-ucreti",
@@ -734,7 +1114,12 @@
       "path": "/iflas-idare-ucreti-hesaplama/",
       "tasindi": true,
       "description": "Adalet Bakanlığı tarifesinin dilimleriyle iflas idaresi ücreti, rehinli ek ücret ve mahkeme takdir sınırı.",
-      "keywords": "iflas idaresi ücret tarifesi İİK 223 pay cetveli tasfiye"
+      "keywords": "iflas idare ücreti hesaplama, iflas masası memur ücreti, iflas idare memuru tarifesi, iflas idaresi ücret tarifesi İİK 223 pay cetveli tasfiye",
+      "hedefAnahtarlar": [
+        "iflas idare ücreti hesaplama",
+        "iflas masası memur ücreti",
+        "iflas idare memuru tarifesi"
+      ]
     },
     {
       "id": "hukuk-kasa",
@@ -743,7 +1128,12 @@
       "path": "/adliye-kasa-hesabi/",
       "tasindi": true,
       "description": "Banka ve fiziki kasayı, yükümlülüklerle karşılaştırır.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "adliye kasa hesabı, kalem tahsilat ve harç, vezne harç kontrolü, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "adliye kasa hesabı",
+        "kalem tahsilat ve harç",
+        "vezne harç kontrolü"
+      ]
     },
     {
       "id": "hukuk-paylasim",
@@ -752,7 +1142,12 @@
       "path": "/davalilara-paylasim-hesaplama/",
       "tasindi": true,
       "description": "Vekâlet, harç ve giderleri yüzde veya tutara göre kuruşu korunarak dağıtır.",
-      "keywords": "adliyeci harç vekalet hukuk"
+      "keywords": "davalılara tutar paylaşımı, müşterek borçlu payı, icra borç paylaşımı, adliyeci harç vekalet hukuk",
+      "hedefAnahtarlar": [
+        "davalılara tutar paylaşımı",
+        "müşterek borçlu payı",
+        "icra borç paylaşımı"
+      ]
     },
     {
       "id": "yillik-izin",
@@ -761,7 +1156,12 @@
       "path": "/yillik-izin-hesaplama/",
       "tasindi": true,
       "description": "4857 kapsamında dönemlik asgari izin, kullanılan ve kayıtlı devreden günler.",
-      "keywords": "işçi yıllık izin hizmet yaş yer altı"
+      "keywords": "yıllık izin süresi hesaplama, işçi yıllık izin günü, kıdeme göre izin hakkı, işçi yıllık izin hizmet yaş yer altı",
+      "hedefAnahtarlar": [
+        "yıllık izin süresi hesaplama",
+        "işçi yıllık izin günü",
+        "kıdeme göre izin hakkı"
+      ]
     },
     {
       "id": "ikm-boy-kilo",
@@ -770,7 +1170,12 @@
       "path": "/infaz-ve-koruma-memuru-boy-kilo-hesaplama/",
       "tasindi": true,
       "description": "CTE ilanındaki boy ve kilo aralığının matematik kontrolü.",
-      "keywords": "infaz koruma memuru ikm boy kilo"
+      "keywords": "ikm boy kilo hesaplama, infaz koruma memuru boy şartı, katiplik ve ikm vki hesabı, infaz koruma memuru ikm boy kilo",
+      "hedefAnahtarlar": [
+        "ikm boy kilo hesaplama",
+        "infaz koruma memuru boy şartı",
+        "katiplik ve ikm vki hesabı"
+      ]
     },
     {
       "id": "smm",
@@ -779,7 +1184,12 @@
       "path": "/serbest-meslek-makbuzu-hesaplama/",
       "tasindi": true,
       "description": "Brüt, net, tahsilat ve makbuz toplamından KDV, stopaj ve tevkifat hesabı.",
-      "keywords": "smm avukat stopaj kdv tevkifat"
+      "keywords": "serbest meslek makbuzu hesaplama, avukat smm kdv stopaj, brütten nete makbuz hesabı, smm avukat stopaj kdv tevkifat",
+      "hedefAnahtarlar": [
+        "serbest meslek makbuzu hesaplama",
+        "avukat smm kdv stopaj",
+        "brütten nete makbuz hesabı"
+      ]
     },
     {
       "id": "faiz",
@@ -788,7 +1198,12 @@
       "path": "/faiz-hesaplama/",
       "tasindi": true,
       "description": "Tarihli kanuni, ticari temerrüt, avans ve TTK 1530 oranları; dönem dökümü ve elle oran.",
-      "keywords": "faiz kanuni yasal ticari avans ttk 1530 reeskont"
+      "keywords": "yasal faiz hesaplama, ticari temerrüt faizi, avans faizi hesaplama, faiz kanuni yasal ticari avans ttk 1530 reeskont",
+      "hedefAnahtarlar": [
+        "yasal faiz hesaplama",
+        "ticari temerrüt faizi",
+        "avans faizi hesaplama"
+      ]
     },
     {
       "id": "asker-emekli",
@@ -797,7 +1212,12 @@
       "path": "/asker-emekli-maasi-hesaplama/",
       "tasindi": true,
       "description": "5434 kapsamındaki subayların rütbe, hizmet ve hak kazanılan tazminatlarına göre aylık ve ikramiye.",
-      "keywords": "asker emekli subay albay general makam kadrosuzluk"
+      "keywords": "asker emekli maaşı hesaplama, tsk emekli ikramiyesi, subay astsubay emekli maaşı, asker emekli subay albay general makam kadrosuzluk",
+      "hedefAnahtarlar": [
+        "asker emekli maaşı hesaplama",
+        "tsk emekli ikramiyesi",
+        "subay astsubay emekli maaşı"
+      ]
     },
     {
       "id": "almanya-posta",
@@ -806,7 +1226,12 @@
       "path": "/almanya-posta-kodu-konsolosluk/",
       "tasindi": true,
       "description": "Almanya posta kodundan görev bölgesi cetveli eşleşmesi.",
-      "keywords": "adliyeci konsolosluk almanya posta"
+      "keywords": "almanya posta kodu konsolosluk, almanya başkonsolosluk görev bölgesi, almanya tebligat konsolosluğu, adliyeci konsolosluk almanya posta",
+      "hedefAnahtarlar": [
+        "almanya posta kodu konsolosluk",
+        "almanya başkonsolosluk görev bölgesi",
+        "almanya tebligat konsolosluğu"
+      ]
     },
     {
       "id": "kidem-ihbar",
@@ -815,7 +1240,12 @@
       "path": "/kidem-ihbar-tazminati-hesaplama/",
       "tasindi": true,
       "description": "Çalışma süresi, tavan, damga ve gelir vergisiyle net kıdem ve ihbar tazminatı.",
-      "keywords": "kıdem ihbar tazminat tavan işçi fesih"
+      "keywords": "kıdem ve ihbar tazminatı hesaplama, kıdem tazminatı tavanı 2026, brütten nete kıdem hesabı, kıdem ihbar tazminat tavan işçi fesih",
+      "hedefAnahtarlar": [
+        "kıdem ve ihbar tazminatı hesaplama",
+        "kıdem tazminatı tavanı 2026",
+        "brütten nete kıdem hesabı"
+      ]
     },
     {
       "id": "kira-artis",
@@ -824,7 +1254,12 @@
       "path": "/kira-artis-hesaplama/",
       "tasindi": true,
       "description": "TÜFE on iki aylık ortalamasıyla yasal kira artış sınırı ve yeni kira.",
-      "keywords": "kira zammı tüfe artış oranı tbk 344"
+      "keywords": "kira artış oranı hesaplama, tüfe 12 aylık ortalamaya göre kira, konut ve işyeri kira zammı, kira zammı tüfe artış oranı tbk 344",
+      "hedefAnahtarlar": [
+        "kira artış oranı hesaplama",
+        "tüfe 12 aylık ortalamaya göre kira",
+        "konut ve işyeri kira zammı"
+      ]
     },
     {
       "id": "miras-payi",
@@ -833,7 +1268,12 @@
       "path": "/miras-payi-hesaplama/",
       "tasindi": true,
       "description": "Eş, çocuk, torun, anne-baba ve kardeşlere göre TMK zümre sistemiyle yasal miras payları.",
-      "keywords": "miras pay mirasçı zümre eş çocuk tmk"
+      "keywords": "miras payı hesaplama, yasal mirasçılık oranları, saklı pay ve zümre hesabı, miras pay mirasçı zümre eş çocuk tmk",
+      "hedefAnahtarlar": [
+        "miras payı hesaplama",
+        "yasal mirasçılık oranları",
+        "saklı pay ve zümre hesabı"
+      ]
     },
     {
       "id": "udf-goruntuleyici",
@@ -841,8 +1281,13 @@
       "path": "/udf-goruntuleyici/",
       "category": "hukuk",
       "description": "UDF/TXT yalın metnini cihazınızda işleyin. Biçim, görsel ve elektronik imza aktarılmaz.",
-      "keywords": "uyap belge metin udf",
-      "tasindi": true
+      "keywords": "udf dosya görüntüleyici, uyap udf açma, tarayıcıda udf okuma, uyap belge metin udf",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "udf dosya görüntüleyici",
+        "uyap udf açma",
+        "tarayıcıda udf okuma"
+      ]
     },
     {
       "id": "udf-editor",
@@ -850,8 +1295,13 @@
       "path": "/udf-editor/",
       "category": "hukuk",
       "description": "UDF/TXT yalın metnini cihazınızda işleyin. Biçim, görsel ve elektronik imza aktarılmaz.",
-      "keywords": "uyap belge metin udf",
-      "tasindi": true
+      "keywords": "udf editörü, online udf düzenleme, uyap belge yazma, uyap belge metin udf",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "udf editörü",
+        "online udf düzenleme",
+        "uyap belge yazma"
+      ]
     },
     {
       "id": "udf-birlestirme",
@@ -859,8 +1309,13 @@
       "path": "/udf-birlestirme/",
       "category": "hukuk",
       "description": "UDF/TXT yalın metnini cihazınızda işleyin. Biçim, görsel ve elektronik imza aktarılmaz.",
-      "keywords": "uyap belge metin udf",
-      "tasindi": true
+      "keywords": "udf birleştirme aracı, çoklu uyap belgesi birleştir, udf dosya ekleme, uyap belge metin udf",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "udf birleştirme aracı",
+        "çoklu uyap belgesi birleştir",
+        "udf dosya ekleme"
+      ]
     },
     {
       "id": "aaut-tarife",
@@ -868,8 +1323,13 @@
       "path": "/avukatlik-asgari-ucret-tarifesi/",
       "category": "yargi",
       "description": "Güncel AAÜT, geçmiş dönemlerin maktu ücretleri ve nispi dilimleri.",
-      "keywords": "aaut avukat vekalet 2024 2025 2026 2027 tarife",
-      "tasindi": true
+      "keywords": "avukatlık asgari ücret tarifesi, aaüt 2026 maktu vekalet, mahkeme vekalet ücretleri, aaut avukat vekalet 2024 2025 2026 2027 tarife",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "avukatlık asgari ücret tarifesi",
+        "aaüt 2026 maktu vekalet",
+        "mahkeme vekalet ücretleri"
+      ]
     },
     {
       "id": "cmk-tarife",
@@ -877,8 +1337,13 @@
       "path": "/cmk-avukatlik-asgari-ucret-tarifesi/",
       "category": "yargi",
       "description": "2024, 2025 ve 2026 CMK görevlendirme ücretlerinin karşılaştırması ve resmî kaynakları.",
-      "keywords": "cmk avukat mudafi vekil gorevlendirme tarife ucret",
-      "tasindi": true
+      "keywords": "cmk müdafi ücret tarifesi, cmk vekil ücreti 2026, zorunlu müdafilik tarifesi, cmk avukat mudafi vekil gorevlendirme tarife ucret",
+      "tasindi": true,
+      "hedefAnahtarlar": [
+        "cmk müdafi ücret tarifesi",
+        "cmk vekil ücreti 2026",
+        "zorunlu müdafilik tarifesi"
+      ]
     },
     {
       "id": "yargi-haritasi",
@@ -888,7 +1353,12 @@
       "tasindi": true,
       "featured": true,
       "description": "BAM ve BİM yargı çevreleri, il ve ilçe adliyeleri, Ağır Ceza Mahkemeleri ve idare mahkemelerini gösteren etkileşimli Türkiye yargı haritası.",
-      "keywords": "yargı haritası bölge adliye mahkemesi bam bölge idare mahkemesi bim adliye ağır ceza idare mahkemesi teşkilat"
+      "keywords": "türkiye yargı haritası, bam ve bim yetki çevresi, ağır ceza merkezleri haritası, yargı haritası bölge adliye mahkemesi bam bölge idare mahkemesi bim adliye ağır ceza idare mahkemesi teşkilat",
+      "hedefAnahtarlar": [
+        "türkiye yargı haritası",
+        "bam ve bim yetki çevresi",
+        "ağır ceza merkezleri haritası"
+      ]
     },
     {
       "id": "hukuki-hesaplamalar",
@@ -897,7 +1367,12 @@
       "path": "/hukuki-hesaplamalar/",
       "tasindi": true,
       "description": "İşçilik, arabuluculuk, icra, infaz, faiz, vekâlet, makbuz ve kira hesapları.",
-      "keywords": "hukuki hesaplama hukuk araçları"
+      "keywords": "hukuki hesaplama araçları, tazminat faiz ve icra, avukatlık hesaplama merkezi, hukuki hesaplama hukuk araçları",
+      "hedefAnahtarlar": [
+        "hukuki hesaplama araçları",
+        "tazminat faiz ve icra",
+        "avukatlık hesaplama merkezi"
+      ]
     },
     {
       "id": "iscilik-alacagi",
@@ -906,7 +1381,12 @@
       "path": "/iscilik-alacagi-hesaplama/",
       "tasindi": true,
       "description": "Kıdem, ihbar, fazla çalışma, UBGT, hafta tatili ve yıllık izin brüt alacak dökümü.",
-      "keywords": "işçilik alacak kıdem ihbar fazla mesai tatil izin"
+      "keywords": "işçilik alacağı hesaplama, fazla mesai ve ubgt hesabı, iş davası alacak kalemleri, işçilik alacak kıdem ihbar fazla mesai tatil izin",
+      "hedefAnahtarlar": [
+        "işçilik alacağı hesaplama",
+        "fazla mesai ve ubgt hesabı",
+        "iş davası alacak kalemleri"
+      ]
     },
     {
       "id": "brut-net",
@@ -915,7 +1395,12 @@
       "path": "/brutten-nete-hesaplama/",
       "tasindi": true,
       "description": "Ücret, ihbar ve yasal kıdem tutarını 2026 vergi ve prim kurallarıyla dönüştürür.",
-      "keywords": "brüt net maaş işçilik alacak sgk vergi"
+      "keywords": "brütten nete maaş hesaplama, netten brüte hesaplama, sgk ve gelir vergisi bordrosu, brüt net maaş işçilik alacak sgk vergi",
+      "hedefAnahtarlar": [
+        "brütten nete maaş hesaplama",
+        "netten brüte hesaplama",
+        "sgk ve gelir vergisi bordrosu"
+      ]
     },
     {
       "id": "arabuluculuk-ucreti",
@@ -924,7 +1409,12 @@
       "path": "/arabuluculuk-ucreti-hesaplama/",
       "tasindi": true,
       "description": "Saatlik ve nispi arabuluculuk ücreti, anlaşma alt sınırı ve ödeme payları.",
-      "keywords": "arabulucu arabuluculuk ücret tarife 2026"
+      "keywords": "arabuluculuk ücreti hesaplama, arabuluculuk tarifesi 2026, anlaşma sağlanan arabuluculuk, arabulucu arabuluculuk ücret tarife 2026",
+      "hedefAnahtarlar": [
+        "arabuluculuk ücreti hesaplama",
+        "arabuluculuk tarifesi 2026",
+        "anlaşma sağlanan arabuluculuk"
+      ]
     },
     {
       "id": "icra-masrafi",
@@ -933,7 +1423,12 @@
       "path": "/icra-masrafi-hesaplama/",
       "tasindi": true,
       "description": "Para takibi açılış avansı, borçlu kapak hesabı ve alacaklı net tahsilatı.",
-      "keywords": "icra harç takip peşin tahsil kapak cezaevi vekalet"
+      "keywords": "icra masrafı hesaplama, icra kapak hesabı, icra takip açılış harcı, icra harç takip peşin tahsil kapak cezaevi vekalet",
+      "hedefAnahtarlar": [
+        "icra masrafı hesaplama",
+        "icra kapak hesabı",
+        "icra takip açılış harcı"
+      ]
     },
     {
       "id": "infaz-yatar",
@@ -942,7 +1437,12 @@
       "path": "/infaz-yatar-hesaplama/",
       "tasindi": true,
       "description": "Süreli hapis için oran, mahsup ve denetimli serbestlikle yaklaşık infaz süresi.",
-      "keywords": "ceza infaz yatar koşullu salıverilme denetimli serbestlik"
+      "keywords": "infaz ve yatar hesaplama, koşullu salıverme tarihi, denetimli serbestlik hesabı, ceza infaz yatar koşullu salıverilme denetimli serbestlik",
+      "hedefAnahtarlar": [
+        "infaz ve yatar hesaplama",
+        "koşullu salıverme tarihi",
+        "denetimli serbestlik hesabı"
+      ]
     },
     {
       "id": "dava-zamanasimi",
@@ -952,7 +1452,12 @@
       "tasindi": true,
       "featured": true,
       "description": "TCK m. 66–67 ve CMK m. 231/8 (HAGB) uyarınca olağan, uzamış, kesilme ve durma sürelerinin kronolojik çizelgesi.",
-      "keywords": "dava zamanaşımı hesaplama tck 66 tck 67 hagb cmk 231 kesilme durma uzamış seri muhakeme"
+      "keywords": "dava zamanaşımı hesaplama, tck 66 olağan zamanaşımı, kesintili dava zamanaşımı, dava zamanaşımı hesaplama tck 66 tck 67 hagb cmk 231 kesilme durma uzamış seri muhakeme",
+      "hedefAnahtarlar": [
+        "dava zamanaşımı hesaplama",
+        "tck 66 olağan zamanaşımı",
+        "kesintili dava zamanaşımı"
+      ]
     },
     {
       "id": "bilirkisi-kontrol-listesi",
@@ -961,7 +1466,12 @@
       "path": "/bilirkisi-kontrol-listesi/",
       "tasindi": true,
       "description": "Görevlendirme, teknik inceleme ve rapor teslimini kontrol edin. Resmî PDF, Word ve Excel dosyalarını indirin.",
-      "keywords": "bilirkişi raporu adalet bakanlığı kontrol listesi"
+      "keywords": "bilirkişi raporu kontrol listesi, hmk bilirkişi inceleme rehberi, usule uygun rapor denetimi, bilirkişi raporu adalet bakanlığı kontrol listesi",
+      "hedefAnahtarlar": [
+        "bilirkişi raporu kontrol listesi",
+        "hmk bilirkişi inceleme rehberi",
+        "usule uygun rapor denetimi"
+      ]
     },
     {
       "id": "dilekce-sablonlari",
@@ -971,7 +1481,12 @@
       "tasindi": true,
       "featured": true,
       "description": "En çok aranan 22 hukuk, ceza, aile, miras, icra ve kira dilekçesini tek tıkla udf.657.com.tr editörde düzenleyin.",
-      "keywords": "dilekçe örnekleri şablon udf anlaşmalı boşanma protokolü veraset ilamı cevap mazeret suç duyurusu icra itiraz kira tespit reddi miras"
+      "keywords": "udf dilekçe şablonları, hazır mahkeme dilekçe örneği, docx dava dilekçesi indir, dilekçe örnekleri şablon udf anlaşmalı boşanma protokolü veraset ilamı cevap mazeret suç duyurusu icra itiraz kira tespit reddi miras",
+      "hedefAnahtarlar": [
+        "udf dilekçe şablonları",
+        "hazır mahkeme dilekçe örneği",
+        "docx dava dilekçesi indir"
+      ]
     },
     {
       "id": "garameten-paylastirma",
@@ -980,7 +1495,12 @@
       "path": "/garameten-paylastirma-hesaplama/",
       "tasindi": true,
       "description": "Aynı sıradaki alacakların dağıtılabilir tutara göre orantılı paylaşımı.",
-      "keywords": "icra garameten sıra cetveli alacak dağıtım paylaşım"
+      "keywords": "garameten paylaştırma hesaplama, icra sıra cetveli paylaşımı, haciz alacak dağılımı, icra garameten sıra cetveli alacak dağıtım paylaşım",
+      "hedefAnahtarlar": [
+        "garameten paylaştırma hesaplama",
+        "icra sıra cetveli paylaşımı",
+        "haciz alacak dağılımı"
+      ]
     },
     {
       "id": "aidat-gecikme",
@@ -989,7 +1509,12 @@
       "path": "/aidat-gecikme-tazminati-hesaplama/",
       "tasindi": true,
       "description": "Kat Mülkiyeti Kanunu m.20 uyarınca aidat gecikme tazminatı hesabı.",
-      "keywords": "aidat apartman site kat mülkiyeti gecikme tazminatı"
+      "keywords": "aidat gecikme tazminatı hesaplama, apartman site aidat gecikme zammı, kmk aylık yüzde 5 hesabı, aidat apartman site kat mülkiyeti gecikme tazminatı",
+      "hedefAnahtarlar": [
+        "aidat gecikme tazminatı hesaplama",
+        "apartman site aidat gecikme zammı",
+        "kmk aylık yüzde 5 hesabı"
+      ]
     },
     {
       "id": "on-parmak",
@@ -998,7 +1523,12 @@
       "url": "https://onparmak.657.com.tr/",
       "featured": true,
       "description": "PGM, CTE ve HSK resmî sınav metinleri, Daktilografi dersleri ve F/Q sanal klavye ile 3 dakikalık zabıt kâtipliği sınav simülatörü.",
-      "keywords": "on parmak klavye sınavı zabıt katibi cte hsk f klavye q klavye daktilografi 90 kelime hız testi"
+      "keywords": "on parmak klavye sınavı, zabıt katibi klavye sınavı, katiplik metinleri, on parmak klavye sınavı zabıt katibi cte hsk f klavye q klavye daktilografi 90 kelime hız testi",
+      "hedefAnahtarlar": [
+        "on parmak klavye sınavı",
+        "zabıt katibi klavye sınavı",
+        "katiplik metinleri"
+      ]
     },
     {
       "id": "on-parmak-dersler",
@@ -1006,7 +1536,12 @@
       "category": "kaynak",
       "url": "https://onparmak.657.com.tr/dersler/",
       "description": "TS 2117 F klavye (12 ders) ve Q klavye (10 ders) için renkli parmak rehberi ve yıldızlı ilerleme takibiyle adım adım on parmak kursu.",
-      "keywords": "on parmak dersleri f klavye temel sıra tuşları q klavye kursu ts 2117 parmak rehberi"
+      "keywords": "on parmak çalışma, f klavye dersleri, q klavye dersleri, on parmak dersleri f klavye temel sıra tuşları q klavye kursu ts 2117 parmak rehberi",
+      "hedefAnahtarlar": [
+        "on parmak çalışma",
+        "f klavye dersleri",
+        "q klavye dersleri"
+      ]
     },
     {
       "id": "okuma-testi",
@@ -1015,7 +1550,12 @@
       "path": "/hizli-okuma/okuma-testi/",
       "tasindi": true,
       "description": "İki temadaki Türkçe metinlerle dakikadaki kelime sayınızı ve anlama oranınızı ölçün.",
-      "keywords": "okuma testi kelime dakika anlama"
+      "keywords": "okuma hızı testi, kpm anlama hızı ölçme, anlayarak hızlı okuma testi, okuma testi kelime dakika anlama",
+      "hedefAnahtarlar": [
+        "okuma hızı testi",
+        "kpm anlama hızı ölçme",
+        "anlayarak hızlı okuma testi"
+      ]
     },
     {
       "id": "okuma-13-nokta",
@@ -1024,7 +1564,12 @@
       "path": "/hizli-okuma/egzersizler/13-nokta/",
       "tasindi": true,
       "description": "Merkez dahil 13 ayrı konumda beliren işareti sırayla izleyin.",
-      "keywords": "hızlı okuma 13 nokta"
+      "keywords": "13 nokta hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma 13 nokta",
+      "hedefAnahtarlar": [
+        "13 nokta hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-dairesel-goz-egzersizi",
@@ -1033,7 +1578,12 @@
       "path": "/hizli-okuma/egzersizler/dairesel-goz-egzersizi/",
       "tasindi": true,
       "description": "Çember üzerinde adım adım ilerleyen işareti takip edin.",
-      "keywords": "hızlı okuma Dairesel takip"
+      "keywords": "dairesel takip hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Dairesel takip",
+      "hedefAnahtarlar": [
+        "dairesel takip hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-dikey-zikzak",
@@ -1042,7 +1592,12 @@
       "path": "/hizli-okuma/egzersizler/dikey-zikzak/",
       "tasindi": true,
       "description": "Yukarıdan aşağıya ilerleyen, sağa ve sola geçen tek işareti izleyin.",
-      "keywords": "hızlı okuma Dikey zikzak"
+      "keywords": "dikey zikzak hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Dikey zikzak",
+      "hedefAnahtarlar": [
+        "dikey zikzak hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-yatay-zikzak",
@@ -1051,7 +1606,12 @@
       "path": "/hizli-okuma/egzersizler/yatay-zikzak/",
       "tasindi": true,
       "description": "Soldan sağa ilerleyen, üst ve alt arasında değişen işareti izleyin.",
-      "keywords": "hızlı okuma Yatay zikzak"
+      "keywords": "yatay zikzak hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Yatay zikzak",
+      "hedefAnahtarlar": [
+        "yatay zikzak hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-dikey-zikzak-serit",
@@ -1060,7 +1620,12 @@
       "path": "/hizli-okuma/egzersizler/dikey-zikzak-serit/",
       "tasindi": true,
       "description": "Ardışık iki işareti dikey şerit boyunca sırasıyla izleyin.",
-      "keywords": "hızlı okuma Dikey zikzak dizisi"
+      "keywords": "dikey zikzak dizisi hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Dikey zikzak dizisi",
+      "hedefAnahtarlar": [
+        "dikey zikzak dizisi hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-yatay-zikzak-serit",
@@ -1069,7 +1634,12 @@
       "path": "/hizli-okuma/egzersizler/yatay-zikzak-serit/",
       "tasindi": true,
       "description": "Ardışık iki işareti yatay şerit boyunca sırasıyla izleyin.",
-      "keywords": "hızlı okuma Yatay zikzak dizisi"
+      "keywords": "yatay zikzak dizisi hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Yatay zikzak dizisi",
+      "hedefAnahtarlar": [
+        "yatay zikzak dizisi hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-kolonlar",
@@ -1078,7 +1648,12 @@
       "path": "/hizli-okuma/egzersizler/kolonlar/",
       "tasindi": true,
       "description": "Sütunlarda yukarıdan aşağıya ilerleyen işareti takip edin.",
-      "keywords": "hızlı okuma Sütun takibi"
+      "keywords": "sütun takibi hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Sütun takibi",
+      "hedefAnahtarlar": [
+        "sütun takibi hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-kum-saati",
@@ -1087,7 +1662,12 @@
       "path": "/hizli-okuma/egzersizler/kum-saati/",
       "tasindi": true,
       "description": "Merkezin çevresinde kum saati biçiminde açılıp daralan iki harfi gözleyin.",
-      "keywords": "hızlı okuma Kum saati"
+      "keywords": "kum saati hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Kum saati",
+      "hedefAnahtarlar": [
+        "kum saati hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-acilan-nesneler-dikey",
@@ -1096,7 +1676,12 @@
       "path": "/hizli-okuma/egzersizler/acilan-nesneler-dikey/",
       "tasindi": true,
       "description": "Merkezden yukarı ve aşağı doğru uzaklaşan işaretleri izleyin.",
-      "keywords": "hızlı okuma Açılan nesneler · dikey"
+      "keywords": "açılan nesneler · dikey hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Açılan nesneler · dikey",
+      "hedefAnahtarlar": [
+        "açılan nesneler · dikey hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-acilan-nesneler-yatay",
@@ -1105,7 +1690,12 @@
       "path": "/hizli-okuma/egzersizler/acilan-nesneler-yatay/",
       "tasindi": true,
       "description": "Merkezden sağa ve sola doğru uzaklaşan işaretleri izleyin.",
-      "keywords": "hızlı okuma Açılan nesneler · yatay"
+      "keywords": "açılan nesneler · yatay hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Açılan nesneler · yatay",
+      "hedefAnahtarlar": [
+        "açılan nesneler · yatay hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-buyuyen-altigen",
@@ -1114,7 +1704,12 @@
       "path": "/hizli-okuma/egzersizler/buyuyen-altigen/",
       "tasindi": true,
       "description": "Altıgen merkezde kalırken değişen dış sınırlarını gözleyin.",
-      "keywords": "hızlı okuma Büyüyen altıgen"
+      "keywords": "büyüyen altıgen hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Büyüyen altıgen",
+      "hedefAnahtarlar": [
+        "büyüyen altıgen hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-buyuyen-daire",
@@ -1123,7 +1718,12 @@
       "path": "/hizli-okuma/egzersizler/buyuyen-daire/",
       "tasindi": true,
       "description": "Daire merkezde kalırken değişen dış sınırlarını gözleyin.",
-      "keywords": "hızlı okuma Büyüyen daire"
+      "keywords": "büyüyen daire hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Büyüyen daire",
+      "hedefAnahtarlar": [
+        "büyüyen daire hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-buyuyen-dikdortgen",
@@ -1132,7 +1732,12 @@
       "path": "/hizli-okuma/egzersizler/buyuyen-dikdortgen/",
       "tasindi": true,
       "description": "Dikdörtgen merkezde kalırken değişen dış sınırlarını gözleyin.",
-      "keywords": "hızlı okuma Büyüyen dikdörtgen"
+      "keywords": "büyüyen dikdörtgen hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Büyüyen dikdörtgen",
+      "hedefAnahtarlar": [
+        "büyüyen dikdörtgen hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-buyuyen-elips",
@@ -1141,7 +1746,12 @@
       "path": "/hizli-okuma/egzersizler/buyuyen-elips/",
       "tasindi": true,
       "description": "Elips merkezde kalırken değişen dış sınırlarını gözleyin.",
-      "keywords": "hızlı okuma Büyüyen elips"
+      "keywords": "büyüyen elips hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Büyüyen elips",
+      "hedefAnahtarlar": [
+        "büyüyen elips hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-buyuyen-kare",
@@ -1150,7 +1760,12 @@
       "path": "/hizli-okuma/egzersizler/buyuyen-kare/",
       "tasindi": true,
       "description": "Kare merkezde kalırken değişen dış sınırlarını gözleyin.",
-      "keywords": "hızlı okuma Büyüyen kare"
+      "keywords": "büyüyen kare hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Büyüyen kare",
+      "hedefAnahtarlar": [
+        "büyüyen kare hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-benzer-kelimeler",
@@ -1159,7 +1774,12 @@
       "path": "/hizli-okuma/egzersizler/benzer-kelimeler/",
       "tasindi": true,
       "description": "Birbirine benzeyen kelime çiftlerinden farklı olanları seçin.",
-      "keywords": "hızlı okuma Benzer kelimeler"
+      "keywords": "benzer kelimeler hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Benzer kelimeler",
+      "hedefAnahtarlar": [
+        "benzer kelimeler hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-kare-gorme-alani",
@@ -1168,7 +1788,12 @@
       "path": "/hizli-okuma/egzersizler/kare-gorme-alani/",
       "tasindi": true,
       "description": "Karenin karşılıklı iki köşesindeki harfleri karşılaştırın.",
-      "keywords": "hızlı okuma Kare görme alanı"
+      "keywords": "kare görme alanı hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Kare görme alanı",
+      "hedefAnahtarlar": [
+        "kare görme alanı hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-kelime-arama",
@@ -1177,7 +1802,12 @@
       "path": "/hizli-okuma/egzersizler/kelime-arama/",
       "tasindi": true,
       "description": "Hedef kelimeyi benzer yazımlara sahip seçenekler arasında bulun.",
-      "keywords": "hızlı okuma Kelime arama"
+      "keywords": "kelime arama hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Kelime arama",
+      "hedefAnahtarlar": [
+        "kelime arama hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-metin-arama",
@@ -1186,7 +1816,12 @@
       "path": "/hizli-okuma/egzersizler/metin-arama/",
       "tasindi": true,
       "description": "Hedef kelimeyi kısa bir paragrafta geçtiği her yerde seçin.",
-      "keywords": "hızlı okuma Metin arama"
+      "keywords": "metin arama hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Metin arama",
+      "hedefAnahtarlar": [
+        "metin arama hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-tek-mi-cift-mi",
@@ -1195,7 +1830,12 @@
       "path": "/hizli-okuma/egzersizler/tek-mi-cift-mi/",
       "tasindi": true,
       "description": "Gösterilen tam sayının tek mi çift mi olduğunu belirleyin.",
-      "keywords": "hızlı okuma Tek mi, çift mi?"
+      "keywords": "tek mi, çift mi? hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Tek mi, çift mi?",
+      "hedefAnahtarlar": [
+        "tek mi, çift mi? hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-blok-okuma",
@@ -1204,7 +1844,12 @@
       "path": "/hizli-okuma/calismalar/blok-okuma/",
       "tasindi": true,
       "description": "Kelimeleri seçtiğiniz boyutta gruplara ayırın ve her grubu tek blokta okuyun.",
-      "keywords": "hızlı okuma Blok okuma"
+      "keywords": "blok okuma hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Blok okuma",
+      "hedefAnahtarlar": [
+        "blok okuma hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-golgeleme",
@@ -1213,7 +1858,12 @@
       "path": "/hizli-okuma/calismalar/golgeleme/",
       "tasindi": true,
       "description": "Metnin tamamı görünürken ilerleyen vurguyu gruptan gruba takip edin.",
-      "keywords": "hızlı okuma Gölgeleme"
+      "keywords": "gölgeleme hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Gölgeleme",
+      "hedefAnahtarlar": [
+        "gölgeleme hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-gruplama",
@@ -1222,7 +1872,12 @@
       "path": "/hizli-okuma/calismalar/gruplama/",
       "tasindi": true,
       "description": "Metindeki kelime grupları sırayla açıldıkça okuyun.",
-      "keywords": "hızlı okuma Gruplama"
+      "keywords": "gruplama hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Gruplama",
+      "hedefAnahtarlar": [
+        "gruplama hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "okuma-takistoskop",
@@ -1231,7 +1886,12 @@
       "path": "/hizli-okuma/calismalar/takistoskop/",
       "tasindi": true,
       "description": "Kısa süre görünen ifadeyi hatırlayın ve yazarak kontrol edin.",
-      "keywords": "hızlı okuma Takistoskop"
+      "keywords": "takistoskop hızlı okuma egzersizi, göz kasları ve görme alanı, anlayarak hızlı okuma, hızlı okuma Takistoskop",
+      "hedefAnahtarlar": [
+        "takistoskop hızlı okuma egzersizi",
+        "göz kasları ve görme alanı",
+        "anlayarak hızlı okuma"
+      ]
     },
     {
       "id": "hizli-okuma",
@@ -1240,7 +1900,12 @@
       "path": "/hizli-okuma/",
       "tasindi": true,
       "description": "Okuma hızı ve anlama testi, RSVP, Schulte tablosu, Türkçe okuma metinleri ve egzersizler.",
-      "keywords": "hızlı okuma testi rsvp schulte tablosu takistoskop okuma hızı wpm göz egzersizi"
+      "keywords": "anlayarak hızlı okuma, hızlı okuma egzersizleri, okuma hızı testi, hızlı okuma testi rsvp schulte tablosu takistoskop okuma hızı wpm göz egzersizi",
+      "hedefAnahtarlar": [
+        "anlayarak hızlı okuma",
+        "hızlı okuma egzersizleri",
+        "okuma hızı testi"
+      ]
     },
     {
       "id": "gunluk-hesaplamalar",
@@ -1249,7 +1914,12 @@
       "path": "/hesaplamalar/",
       "tasindi": true,
       "description": "Yüzde/oran, %1-%10-%20 KDV, iki tarih arası fark, DSÖ VKİ + İKM boy-kilo ve kelime/karakter sayacı.",
-      "keywords": "hesaplamalar yüzde kdv tarih farkı vki boy kilo kelime karakter sayacı"
+      "keywords": "online hesaplama araçları, finans ve sınav hesaplama, kdv faiz ve tarih araçları, hesaplamalar yüzde kdv tarih farkı vki boy kilo kelime karakter sayacı",
+      "hedefAnahtarlar": [
+        "online hesaplama araçları",
+        "finans ve sınav hesaplama",
+        "kdv faiz ve tarih araçları"
+      ]
     },
     {
       "id": "kelime-sayaci",
@@ -1258,7 +1928,12 @@
       "path": "/hesaplamalar/kelime-sayaci/",
       "tasindi": true,
       "description": "Kelime, karakter ve vuruş sayısını bulun. Harf, rakam, noktalama ve simge sıklığını görün.",
-      "keywords": "kelime sayacı karakter harf vuruş noktalama analiz"
+      "keywords": "kelime ve karakter sayacı, metin kelime sayısı hesaplama, boşluksuz karakter sayma, kelime sayacı karakter harf vuruş noktalama analiz",
+      "hedefAnahtarlar": [
+        "kelime ve karakter sayacı",
+        "metin kelime sayısı hesaplama",
+        "boşluksuz karakter sayma"
+      ]
     },
     {
       "id": "kus-dili",
@@ -1267,7 +1942,12 @@
       "path": "/hesaplamalar/kus-dili/",
       "tasindi": true,
       "description": "Türkçe metni kuş dili oyununa dönüştürün.",
-      "keywords": "kuş dili kuşdili dil oyunu"
+      "keywords": "kuş dili çevirici, kuş dili dönüştürücü, eğlenceli metin çeviri, kuş dili kuşdili dil oyunu",
+      "hedefAnahtarlar": [
+        "kuş dili çevirici",
+        "kuş dili dönüştürücü",
+        "eğlenceli metin çeviri"
+      ]
     },
     {
       "id": "osmanlica",
@@ -1276,7 +1956,12 @@
       "path": "/hesaplamalar/osmanlica/",
       "tasindi": true,
       "description": "Türkçe metni Osmanlı harflerine yaklaşık olarak aktarın.",
-      "keywords": "osmanlıca osmanlı türkçesi alfabe harf çevirici"
+      "keywords": "osmanlıca harf dönüştürücü, latinceden osmanlıcaya çeviri, osmanlı türkçesi klavye, osmanlıca osmanlı türkçesi alfabe harf çevirici",
+      "hedefAnahtarlar": [
+        "osmanlıca harf dönüştürücü",
+        "latinceden osmanlıcaya çeviri",
+        "osmanlı türkçesi klavye"
+      ]
     },
     {
       "id": "ip-adresim",
@@ -1285,7 +1970,12 @@
       "path": "/hesaplamalar/ip-adresim/",
       "tasindi": true,
       "description": "657.com.tr’ye görünen genel IPv4 veya IPv6 adresinizi öğrenin.",
-      "keywords": "ip adresim ipv4 ipv6 internet genel ip"
+      "keywords": "ip adresim nedir, genel ip adresi sorgulama, ipv4 ve ipv6 öğrenme, ip adresim ipv4 ipv6 internet genel ip",
+      "hedefAnahtarlar": [
+        "ip adresim nedir",
+        "genel ip adresi sorgulama",
+        "ipv4 ve ipv6 öğrenme"
+      ]
     },
     {
       "id": "md5-sha1",
@@ -1294,7 +1984,12 @@
       "path": "/hesaplamalar/md5-sha1/",
       "tasindi": true,
       "description": "UTF-8 metnin MD5, SHA-1, SHA-256 ve SHA-512 özetini tarayıcıda hesaplayın.",
-      "keywords": "md5 sha1 sha-1 sha256 sha-256 sha512 sha-512 özet hash"
+      "keywords": "md5 sha1 sha256 hesaplama, metin hash özeti üretme, kriptografik doğrulama aracı, md5 sha1 sha-1 sha256 sha-256 sha512 sha-512 özet hash",
+      "hedefAnahtarlar": [
+        "md5 sha1 sha256 hesaplama",
+        "metin hash özeti üretme",
+        "kriptografik doğrulama aracı"
+      ]
     },
     {
       "id": "rastgele-sayi",
@@ -1303,7 +1998,12 @@
       "path": "/hesaplamalar/rastgele-sayi/",
       "tasindi": true,
       "description": "Seçtiğiniz aralıktan tekrarlı veya tekrarsız tam sayılar üretin.",
-      "keywords": "rastgele sayı üretici random tam sayı sayı seçici"
+      "keywords": "rastgele sayı üretici, kura ve çekiliş sayısı, aralık içi random sayı, rastgele sayı üretici random tam sayı sayı seçici",
+      "hedefAnahtarlar": [
+        "rastgele sayı üretici",
+        "kura ve çekiliş sayısı",
+        "aralık içi random sayı"
+      ]
     },
     {
       "id": "tarih-farki",
@@ -1312,7 +2012,12 @@
       "path": "/hesaplamalar/tarih-farki/",
       "tasindi": true,
       "description": "İki takvim tarihi arasındaki farkı yıl, ay, gün, hafta, saat, dakika ve saniye olarak bulun.",
-      "keywords": "tarih farkı gün hafta ay yıl saat dakika saniye"
+      "keywords": "iki tarih arası gün hesaplama, tarih farkı hesaplama, yaş ve süre günü bulma, tarih farkı gün hafta ay yıl saat dakika saniye",
+      "hedefAnahtarlar": [
+        "iki tarih arası gün hesaplama",
+        "tarih farkı hesaplama",
+        "yaş ve süre günü bulma"
+      ]
     },
     {
       "id": "cin-takvimi",
@@ -1321,7 +2026,12 @@
       "path": "/hesaplamalar/cin-takvimi/",
       "tasindi": true,
       "description": "Doğum ve tahmini gebe kalma tarihinden Çin ay takvimi çizelgesini okuyun. Eğlence amaçlıdır.",
-      "keywords": "çin takvimi cinsiyet tahmini ay takvimi"
+      "keywords": "çin takvimi cinsiyet hesaplama, çin takvimine göre bebek cinsiyeti, anne yaşı gebelik ayı, çin takvimi cinsiyet tahmini ay takvimi",
+      "hedefAnahtarlar": [
+        "çin takvimi cinsiyet hesaplama",
+        "çin takvimine göre bebek cinsiyeti",
+        "anne yaşı gebelik ayı"
+      ]
     },
     {
       "id": "klima-btu",
@@ -1330,7 +2040,12 @@
       "path": "/hesaplamalar/klima-btu/",
       "tasindi": true,
       "description": "Oda alanı, bölge ve kişi sayısından yaklaşık soğutma kapasitesini BTU/h olarak hesaplayın.",
-      "keywords": "klima btu kapasite klima soğutma"
+      "keywords": "klima btu hesaplama, oda metrekaresine göre klima, ideal klima kapasitesi hesabı, klima btu kapasite klima soğutma",
+      "hedefAnahtarlar": [
+        "klima btu hesaplama",
+        "oda metrekaresine göre klima",
+        "ideal klima kapasitesi hesabı"
+      ]
     },
     {
       "id": "roma-rakamlari",
@@ -1339,7 +2054,12 @@
       "path": "/hesaplamalar/roma-rakamlari/",
       "tasindi": true,
       "description": "Tam sayıları standart Roma rakamlarına, Roma rakamlarını tam sayılara dönüştürün.",
-      "keywords": "roma romen rakamları çevirici"
+      "keywords": "roma rakamları çevirici, sayıyı roma rakamına çevirme, latin rakamları hesaplama, roma romen rakamları çevirici",
+      "hedefAnahtarlar": [
+        "roma rakamları çevirici",
+        "sayıyı roma rakamına çevirme",
+        "latin rakamları hesaplama"
+      ]
     },
     {
       "id": "rus-takvimi",
@@ -1348,7 +2068,12 @@
       "path": "/hesaplamalar/rus-takvimi/",
       "tasindi": true,
       "description": "Doğum tarihleri ve son adet tarihine dayanan geleneksel yöntemi inceleyin. Eğlence amaçlıdır.",
-      "keywords": "rus takvimi cinsiyet tahmini"
+      "keywords": "rus takvimi cinsiyet hesaplama, rus takvimiyle bebek tahmini, geleneksel takvim hesabı, rus takvimi cinsiyet tahmini",
+      "hedefAnahtarlar": [
+        "rus takvimi cinsiyet hesaplama",
+        "rus takvimiyle bebek tahmini",
+        "geleneksel takvim hesabı"
+      ]
     },
     {
       "id": "cekilis",
@@ -1357,7 +2082,12 @@
       "path": "/hesaplamalar/cekilis/",
       "tasindi": true,
       "description": "Katılımcı listenizden asıl ve yedek kazananları tekrarsız olarak seçin.",
-      "keywords": "çekiliş kura asıl yedek kazanan"
+      "keywords": "online çekiliş aracı, isim listesinden kura çekme, adil kazanan belirleme, çekiliş kura asıl yedek kazanan",
+      "hedefAnahtarlar": [
+        "online çekiliş aracı",
+        "isim listesinden kura çekme",
+        "adil kazanan belirleme"
+      ]
     },
     {
       "id": "parola-olusturma",
@@ -1366,7 +2096,12 @@
       "path": "/hesaplamalar/parola-olusturma/",
       "tasindi": true,
       "description": "Seçtiğiniz uzunluk ve karakter gruplarıyla tarayıcıda rastgele parola üretin.",
-      "keywords": "şifre parola oluşturma parola üretici"
+      "keywords": "güçlü parola oluşturucu, rastgele şifre üretici, güvenli şifre oluşturma, şifre parola oluşturma parola üretici",
+      "hedefAnahtarlar": [
+        "güçlü parola oluşturucu",
+        "rastgele şifre üretici",
+        "güvenli şifre oluşturma"
+      ]
     },
     {
       "id": "vki",
@@ -1375,7 +2110,12 @@
       "path": "/hesaplamalar/vki/",
       "tasindi": true,
       "description": "Yetişkinler için DSÖ vücut kitle indeksini boy ve kilodan hesaplayın.",
-      "keywords": "vki bmi vücut kitle indeksi endeksi boy ağırlık"
+      "keywords": "vücut kitle indeksi hesaplama, boy kilo endeksi bki, ideal kilo hesaplama, vki bmi vücut kitle indeksi endeksi boy ağırlık",
+      "hedefAnahtarlar": [
+        "vücut kitle indeksi hesaplama",
+        "boy kilo endeksi bki",
+        "ideal kilo hesaplama"
+      ]
     },
     {
       "id": "gebelik-haftasi",
@@ -1384,7 +2124,12 @@
       "path": "/hesaplamalar/gebelik-haftasi/",
       "tasindi": true,
       "description": "Son adet başlangıcına göre gebelik haftasını ve 40. haftanın tamamlanacağı tarihi bulun.",
-      "keywords": "gebelik haftası hamilelik tahmini doğum tarihi son adet"
+      "keywords": "gebelik haftası hesaplama, tahmini doğum tarihi hesabı, son adet tarihine göre gebelik, gebelik haftası hamilelik tahmini doğum tarihi son adet",
+      "hedefAnahtarlar": [
+        "gebelik haftası hesaplama",
+        "tahmini doğum tarihi hesabı",
+        "son adet tarihine göre gebelik"
+      ]
     },
     {
       "id": "gunluk-kalori-ihtiyaci",
@@ -1393,7 +2138,12 @@
       "path": "/hesaplamalar/gunluk-kalori-ihtiyaci/",
       "tasindi": true,
       "description": "Yetişkinlerde dinlenme enerjisini ve hareket düzeyine göre günlük enerji harcamasını tahmin edin.",
-      "keywords": "kalori enerji ihtiyacı mifflin st jeor aktivite"
+      "keywords": "günlük kalori ihtiyacı hesaplama, bazal metabolizma hızı, kilo alma verme kalorisi, kalori enerji ihtiyacı mifflin st jeor aktivite",
+      "hedefAnahtarlar": [
+        "günlük kalori ihtiyacı hesaplama",
+        "bazal metabolizma hızı",
+        "kilo alma verme kalorisi"
+      ]
     },
     {
       "id": "gunluk-su-ihtiyaci",
@@ -1402,7 +2152,12 @@
       "path": "/hesaplamalar/gunluk-su-ihtiyaci/",
       "tasindi": true,
       "description": "Yetişkinler için içecekleri ve yiyecekleri kapsayan toplam su alımı referansını görün.",
-      "keywords": "su alımı litre sıvı efsa"
+      "keywords": "günlük su ihtiyacı hesaplama, kiloya göre günlük su, sağlıklı sıvı tüketimi, su alımı litre sıvı efsa",
+      "hedefAnahtarlar": [
+        "günlük su ihtiyacı hesaplama",
+        "kiloya göre günlük su",
+        "sağlıklı sıvı tüketimi"
+      ]
     },
     {
       "id": "kan-grubu",
@@ -1411,7 +2166,12 @@
       "path": "/hesaplamalar/kan-grubu/",
       "tasindi": true,
       "description": "Anne ve babanın kan gruplarına göre standart ABO ve Rh kalıtımında olası grupları görün.",
-      "keywords": "kan grubu bebek abo rh kalıtım"
+      "keywords": "bebek kan grubu hesaplama, anne baba kan grubu uyumu, olası kan grubu tahmini, kan grubu bebek abo rh kalıtım",
+      "hedefAnahtarlar": [
+        "bebek kan grubu hesaplama",
+        "anne baba kan grubu uyumu",
+        "olası kan grubu tahmini"
+      ]
     },
     {
       "id": "sigara-maliyeti",
@@ -1420,7 +2180,12 @@
       "path": "/hesaplamalar/sigara-maliyeti/",
       "tasindi": true,
       "description": "Paket fiyatından günlük, aylık, yıllık ve seçtiğiniz geçmiş dönemin tahmini harcamasını bulun.",
-      "keywords": "sigara maliyeti paket tütün harcama"
+      "keywords": "sigara maliyeti hesaplama, bırakılan sigara tasarrufu, yıllık sigara masrafı, sigara maliyeti paket tütün harcama",
+      "hedefAnahtarlar": [
+        "sigara maliyeti hesaplama",
+        "bırakılan sigara tasarrufu",
+        "yıllık sigara masrafı"
+      ]
     },
     {
       "id": "vucut-kan-hacmi",
@@ -1429,7 +2194,12 @@
       "path": "/hesaplamalar/vucut-kan-hacmi/",
       "tasindi": true,
       "description": "Yetişkinlerde boy ve ağırlıktan Nadler formülüyle toplam kan hacmini tahmin edin.",
-      "keywords": "vücut kan hacmi nadler kan miktarı"
+      "keywords": "vücut kan hacmi hesaplama, nadler formülü kan miktarı, boy kiloya göre kan hacmi, vücut kan hacmi nadler kan miktarı",
+      "hedefAnahtarlar": [
+        "vücut kan hacmi hesaplama",
+        "nadler formülü kan miktarı",
+        "boy kiloya göre kan hacmi"
+      ]
     },
     {
       "id": "burc",
@@ -1438,7 +2208,12 @@
       "path": "/hesaplamalar/burc/",
       "tasindi": true,
       "description": "Doğum tarihinden yaygın Batı astrolojisi tablosundaki güneş burcunu bulun.",
-      "keywords": "Burç hesaplama"
+      "keywords": "doğum tarihine göre burç, burç hesaplama ve yükselen, güneş burcu bulma, Burç hesaplama",
+      "hedefAnahtarlar": [
+        "doğum tarihine göre burç",
+        "burç hesaplama ve yükselen",
+        "güneş burcu bulma"
+      ]
     },
     {
       "id": "cin-burcu",
@@ -1447,7 +2222,12 @@
       "path": "/hesaplamalar/cin-burcu/",
       "tasindi": true,
       "description": "Doğum gününü Çin ay takvimine çevirip 12 hayvanlı döngüdeki karşılığını bulun.",
-      "keywords": "Çin burcu hesaplama"
+      "keywords": "çin burcu hesaplama, doğum yılına göre çin burcu, 12 hayvanlı çin takvimi",
+      "hedefAnahtarlar": [
+        "çin burcu hesaplama",
+        "doğum yılına göre çin burcu",
+        "12 hayvanlı çin takvimi"
+      ]
     },
     {
       "id": "doga-burcu",
@@ -1456,7 +2236,12 @@
       "path": "/hesaplamalar/doga-burcu/",
       "tasindi": true,
       "description": "Doğum gününün, “Kızılderili burcu” adıyla da yayımlanan popüler hayvan çizelgesindeki karşılığını görün.",
-      "keywords": "Doğa burcu hesaplama"
+      "keywords": "doğa burcu hesaplama, ağaç ve doğa burçları, alternatif burç analizi",
+      "hedefAnahtarlar": [
+        "doğa burcu hesaplama",
+        "ağaç ve doğa burçları",
+        "alternatif burç analizi"
+      ]
     },
     {
       "id": "ders-notu",
@@ -1465,7 +2250,12 @@
       "path": "/hesaplamalar/ders-notu/",
       "tasindi": true,
       "description": "Yazılı, performans ve proje puanlarından dersin ortalamasını bulun.",
-      "keywords": "Ders notu hesaplama"
+      "keywords": "ders notu ortalaması hesaplama, vize final geçme notu, yüzlük sistem ders notu, Ders notu hesaplama",
+      "hedefAnahtarlar": [
+        "ders notu ortalaması hesaplama",
+        "vize final geçme notu",
+        "yüzlük sistem ders notu"
+      ]
     },
     {
       "id": "lise-mezuniyet-puani",
@@ -1474,7 +2264,12 @@
       "path": "/hesaplamalar/lise-mezuniyet-puani/",
       "tasindi": true,
       "description": "9, 10, 11 ve 12. sınıf yıl sonu başarı puanlarının ortalamasını bulun.",
-      "keywords": "Lise mezuniyet puanı hesaplama"
+      "keywords": "lise mezuniyet puanı hesaplama, diploma notu hesaplama, lise ortalama puan hesabı",
+      "hedefAnahtarlar": [
+        "lise mezuniyet puanı hesaplama",
+        "diploma notu hesaplama",
+        "lise ortalama puan hesabı"
+      ]
     },
     {
       "id": "obp",
@@ -1483,7 +2278,12 @@
       "path": "/hesaplamalar/obp/",
       "tasindi": true,
       "description": "Diploma notundan OBP’yi ve YKS yerleştirme puanına katkıyı bulun.",
-      "keywords": "Ortaöğretim başarı puanı (OBP)"
+      "keywords": "obp hesaplama, ortaöğretim başarı puanı, yks diploma ek puanı, Ortaöğretim başarı puanı (OBP)",
+      "hedefAnahtarlar": [
+        "obp hesaplama",
+        "ortaöğretim başarı puanı",
+        "yks diploma ek puanı"
+      ]
     },
     {
       "id": "takdir-tesekkur",
@@ -1492,7 +2292,12 @@
       "path": "/hesaplamalar/takdir-tesekkur/",
       "tasindi": true,
       "description": "Dönem ağırlıklı ortalaması ile lise takdir ve teşekkür koşullarını kontrol edin.",
-      "keywords": "Lise takdir ve teşekkür hesaplama"
+      "keywords": "takdir teşekkür hesaplama, karne ortalaması belgesi, e-okul takdir hesabı, Lise takdir ve teşekkür hesaplama",
+      "hedefAnahtarlar": [
+        "takdir teşekkür hesaplama",
+        "karne ortalaması belgesi",
+        "e-okul takdir hesabı"
+      ]
     },
     {
       "id": "universite-not-ortalamasi",
@@ -1501,7 +2306,12 @@
       "path": "/hesaplamalar/universite-not-ortalamasi/",
       "tasindi": true,
       "description": "Ders notları ve kredilerle dönem ortalamanızı 4’lük veya 100’lük sistemde hesaplayın.",
-      "keywords": "Üniversite not ortalaması"
+      "keywords": "üniversite gano agno hesaplama, kredili not ortalaması, dönemlik gpa hesaplama, Üniversite not ortalaması",
+      "hedefAnahtarlar": [
+        "üniversite gano agno hesaplama",
+        "kredili not ortalaması",
+        "dönemlik gpa hesaplama"
+      ]
     },
     {
       "id": "ales-puani",
@@ -1510,7 +2320,12 @@
       "path": "/hesaplamalar/ales-puani/",
       "tasindi": true,
       "description": "Test standart puanları ve oturum istatistikleriyle ALES puanını hesaplayın.",
-      "keywords": "ALES puanı hesaplama"
+      "keywords": "ales puan hesaplama, ösym ales net ve puan, sözel sayısal eşit ağırlık ales, ALES puanı hesaplama",
+      "hedefAnahtarlar": [
+        "ales puan hesaplama",
+        "ösym ales net ve puan",
+        "sözel sayısal eşit ağırlık ales"
+      ]
     },
     {
       "id": "dgs-puani",
@@ -1519,7 +2334,12 @@
       "path": "/hesaplamalar/dgs-puani/",
       "tasindi": true,
       "description": "2026 DGS kılavuzuna göre sayısal, sözel ve eşit ağırlık puanlarını bulun.",
-      "keywords": "DGS puanı hesaplama"
+      "keywords": "dgs puan hesaplama, dikey geçiş net ve obp, önlisans tamamlama puanı, DGS puanı hesaplama",
+      "hedefAnahtarlar": [
+        "dgs puan hesaplama",
+        "dikey geçiş net ve obp",
+        "önlisans tamamlama puanı"
+      ]
     },
     {
       "id": "kpss-puani",
@@ -1528,7 +2348,12 @@
       "path": "/hesaplamalar/kpss-puani/",
       "tasindi": true,
       "description": "Test standart puanları ve oturum istatistikleriyle KPSS Lisans puanını hesaplayın.",
-      "keywords": "KPSS Lisans puanı hesaplama"
+      "keywords": "kpss puan hesaplama, kpss lisans p3 p1 p2, gy gk netiyle kpss puanı, KPSS Lisans puanı hesaplama",
+      "hedefAnahtarlar": [
+        "kpss puan hesaplama",
+        "kpss lisans p3 p1 p2",
+        "gy gk netiyle kpss puanı"
+      ]
     },
     {
       "id": "lys-puani",
@@ -1537,7 +2362,12 @@
       "path": "/hesaplamalar/lys-puani/",
       "tasindi": true,
       "description": "Arşivdeki LYS test ağırlıklarını kullanarak ağırlıklı puanı hesaplayın.",
-      "keywords": "LYS puanı hesaplama (arşiv)"
+      "keywords": "lys puan hesaplama, arşiv lys mf tm ts, eski ösym yerleştirme hesabı, LYS puanı hesaplama (arşiv)",
+      "hedefAnahtarlar": [
+        "lys puan hesaplama",
+        "arşiv lys mf tm ts",
+        "eski ösym yerleştirme hesabı"
+      ]
     },
     {
       "id": "teog-puani",
@@ -1546,7 +2376,12 @@
       "path": "/hesaplamalar/teog-puani/",
       "tasindi": true,
       "description": "Ağırlıklandırılmış ortak sınav puanı ve okul puanlarından eski TEOG yerleştirme puanını hesaplayın.",
-      "keywords": "TEOG yerleştirme puanı (arşiv)"
+      "keywords": "teog puan hesaplama, arşiv teog yep puanı, merkezi sınav lise puanı, TEOG yerleştirme puanı (arşiv)",
+      "hedefAnahtarlar": [
+        "teog puan hesaplama",
+        "arşiv teog yep puanı",
+        "merkezi sınav lise puanı"
+      ]
     },
     {
       "id": "yds-puani",
@@ -1555,7 +2390,12 @@
       "path": "/hesaplamalar/yds-puani/",
       "tasindi": true,
       "description": "80 sorulu YDS’de doğru sayısından yüzlük puanı bulun.",
-      "keywords": "YDS puanı hesaplama"
+      "keywords": "yds puan hesaplama, yökdil ve yds net hesabı, dil tazminatı düzey puanı, YDS puanı hesaplama",
+      "hedefAnahtarlar": [
+        "yds puan hesaplama",
+        "yökdil ve yds net hesabı",
+        "dil tazminatı düzey puanı"
+      ]
     },
     {
       "id": "ygs-puani",
@@ -1564,7 +2404,12 @@
       "path": "/hesaplamalar/ygs-puani/",
       "tasindi": true,
       "description": "Arşivdeki YGS test ağırlıklarını kullanarak ağırlıklı puanı hesaplayın.",
-      "keywords": "YGS puanı hesaplama (arşiv)"
+      "keywords": "ygs puan hesaplama, arşiv ygs 1-6 puanları, eski temel yeterlilik hesabı, YGS puanı hesaplama (arşiv)",
+      "hedefAnahtarlar": [
+        "ygs puan hesaplama",
+        "arşiv ygs 1-6 puanları",
+        "eski temel yeterlilik hesabı"
+      ]
     },
     {
       "id": "altin",
@@ -1573,7 +2418,12 @@
       "path": "/hesaplamalar/altin/",
       "tasindi": true,
       "description": "Gram veya troy ons fiyatıyla altının saflığa göre yaklaşık TL değerini hesaplayın.",
-      "keywords": "Altın değeri hesaplama"
+      "keywords": "altın hesaplama, gram çeyrek yarım altın tutarı, anlık altın değeri hesaplama, Altın değeri hesaplama",
+      "hedefAnahtarlar": [
+        "altın hesaplama",
+        "gram çeyrek yarım altın tutarı",
+        "anlık altın değeri hesaplama"
+      ]
     },
     {
       "id": "basit-faiz",
@@ -1582,7 +2432,12 @@
       "path": "/hesaplamalar/basit-faiz/",
       "tasindi": true,
       "description": "Sabit oranla dönem faizini ve anapara dahil toplamı bulun.",
-      "keywords": "Basit faiz hesaplama"
+      "keywords": "basit faiz hesaplama, günlük aylık yıllık basit faiz, anapara getiri hesabı",
+      "hedefAnahtarlar": [
+        "basit faiz hesaplama",
+        "günlük aylık yıllık basit faiz",
+        "anapara getiri hesabı"
+      ]
     },
     {
       "id": "bilesik-faiz",
@@ -1591,7 +2446,12 @@
       "path": "/hesaplamalar/bilesik-faiz/",
       "tasindi": true,
       "description": "Faizin belirli sıklıkta anaparaya eklenmesi durumunda toplamı hesaplayın.",
-      "keywords": "Bileşik faiz hesaplama"
+      "keywords": "bileşik faiz hesaplama, bileşik getiri ve birikim, faiz üstüne faiz hesabı",
+      "hedefAnahtarlar": [
+        "bileşik faiz hesaplama",
+        "bileşik getiri ve birikim",
+        "faiz üstüne faiz hesabı"
+      ]
     },
     {
       "id": "doviz",
@@ -1600,7 +2460,12 @@
       "path": "/hesaplamalar/doviz/",
       "tasindi": true,
       "description": "Girilen TL birim kurlarıyla Türk lirası ve yabancı para birimleri arasında çevirin.",
-      "keywords": "Döviz kuru hesaplama"
+      "keywords": "döviz hesaplama, dolar euro tl çevirici, kur çarpımı hesaplama, Döviz kuru hesaplama",
+      "hedefAnahtarlar": [
+        "döviz hesaplama",
+        "dolar euro tl çevirici",
+        "kur çarpımı hesaplama"
+      ]
     },
     {
       "id": "kredi-odeme-plani",
@@ -1609,7 +2474,12 @@
       "path": "/hesaplamalar/kredi-odeme-plani/",
       "tasindi": true,
       "description": "Sabit faizli kredinin aylık taksitini ve anapara, faiz, vergi dökümünü hesaplayın.",
-      "keywords": "Kredi ve geri ödeme planı"
+      "keywords": "kredi hesaplama ve ödeme planı, aylık taksit ve toplam faiz, kkdf bsmv dahil kredi, Kredi ve geri ödeme planı",
+      "hedefAnahtarlar": [
+        "kredi hesaplama ve ödeme planı",
+        "aylık taksit ve toplam faiz",
+        "kkdf bsmv dahil kredi"
+      ]
     },
     {
       "id": "kredi-karti-gecikme-faizi",
@@ -1618,7 +2488,12 @@
       "path": "/hesaplamalar/kredi-karti-gecikme-faizi/",
       "tasindi": true,
       "description": "Bir ekstrede ödenmeyen asgari tutar ile asgariyi aşan bakiyenin faizini ayrı hesaplayın.",
-      "keywords": "Kredi kartı gecikme faizi"
+      "keywords": "kredi kartı gecikme faizi hesaplama, asgari ödeme gecikme tutarı, akdi ve temerrüt kart faizi, Kredi kartı gecikme faizi",
+      "hedefAnahtarlar": [
+        "kredi kartı gecikme faizi hesaplama",
+        "asgari ödeme gecikme tutarı",
+        "akdi ve temerrüt kart faizi"
+      ]
     },
     {
       "id": "kredi-refinansman",
@@ -1627,7 +2502,12 @@
       "path": "/hesaplamalar/kredi-refinansman/",
       "tasindi": true,
       "description": "Mevcut taksitler ile yeni kredinin toplam maliyetini masraflarla karşılaştırın.",
-      "keywords": "Kredi refinansman karşılaştırması"
+      "keywords": "kredi refinansman hesaplama, kredi yapılandırma karlılık, erken kapama karşılaştırması, Kredi refinansman karşılaştırması",
+      "hedefAnahtarlar": [
+        "kredi refinansman hesaplama",
+        "kredi yapılandırma karlılık",
+        "erken kapama karşılaştırması"
+      ]
     },
     {
       "id": "mevduat-faizi",
@@ -1636,7 +2516,12 @@
       "path": "/hesaplamalar/mevduat-faizi/",
       "tasindi": true,
       "description": "Anapara, yıllık faiz ve vade gününden brüt ve net getiriyi bulun.",
-      "keywords": "Mevduat faiz getirisi hesaplama"
+      "keywords": "mevduat faizi hesaplama, vadeli mevduat net getiri, stopaj sonrası mevduat kazancı, Mevduat faiz getirisi hesaplama",
+      "hedefAnahtarlar": [
+        "mevduat faizi hesaplama",
+        "vadeli mevduat net getiri",
+        "stopaj sonrası mevduat kazancı"
+      ]
     },
     {
       "id": "repo-getirisi",
@@ -1645,7 +2530,12 @@
       "path": "/hesaplamalar/repo-getirisi/",
       "tasindi": true,
       "description": "Anapara, yıllık faiz ve vade gününden brüt ve net getiriyi bulun.",
-      "keywords": "Repo getirisi hesaplama"
+      "keywords": "repo getirisi hesaplama, gecelik repo net kazancı, stopajlı repo faizi hesabı",
+      "hedefAnahtarlar": [
+        "repo getirisi hesaplama",
+        "gecelik repo net kazancı",
+        "stopajlı repo faizi hesabı"
+      ]
     },
     {
       "id": "yuzde",
@@ -1654,7 +2544,12 @@
       "path": "/hesaplamalar/yuzde/",
       "tasindi": true,
       "description": "Yüzde, değişim ve iki sayı arasındaki oranı hesaplayın.",
-      "keywords": "yüzde oran yüzde artış"
+      "keywords": "yüzde hesaplama, oran ve artış azalış yüzdesi, bir sayının yüzdesini bulma, yüzde oran yüzde artış",
+      "hedefAnahtarlar": [
+        "yüzde hesaplama",
+        "oran ve artış azalış yüzdesi",
+        "bir sayının yüzdesini bulma"
+      ]
     },
     {
       "id": "kdv",
@@ -1663,7 +2558,12 @@
       "path": "/hesaplamalar/kdv/",
       "tasindi": true,
       "description": "KDV dâhil veya hariç tutar ile vergi miktarını hesaplayın.",
-      "keywords": "kdv dahil hariç katma değer vergisi"
+      "keywords": "kdv hesaplama, kdv dahil ve hariç tutar, yüzde 1 10 20 kdv hesabı, kdv dahil hariç katma değer vergisi",
+      "hedefAnahtarlar": [
+        "kdv hesaplama",
+        "kdv dahil ve hariç tutar",
+        "yüzde 1 10 20 kdv hesabı"
+      ]
     },
     {
       "id": "altin-oran",
@@ -1672,7 +2572,12 @@
       "path": "/hesaplamalar/altin-oran/",
       "tasindi": true,
       "description": "Toplam uzunluğu altın orana göre iki parçaya bölün.",
-      "keywords": "Altın oran hesaplama"
+      "keywords": "altın oran hesaplama, 1.618 phi oranı hesabı, uzun kısa kenar altın oran",
+      "hedefAnahtarlar": [
+        "altın oran hesaplama",
+        "1.618 phi oranı hesabı",
+        "uzun kısa kenar altın oran"
+      ]
     },
     {
       "id": "desi",
@@ -1681,7 +2586,12 @@
       "path": "/hesaplamalar/desi/",
       "tasindi": true,
       "description": "Paket ölçülerinden hacimsel ağırlığı ve ücretlendirme ağırlığını bulun.",
-      "keywords": "Kargo desi hesaplama"
+      "keywords": "kargo desi hesaplama, en boy yükseklik desi formülü, kargo hacim ağırlığı",
+      "hedefAnahtarlar": [
+        "kargo desi hesaplama",
+        "en boy yükseklik desi formülü",
+        "kargo hacim ağırlığı"
+      ]
     },
     {
       "id": "faktoriyel",
@@ -1690,7 +2600,12 @@
       "path": "/hesaplamalar/faktoriyel/",
       "tasindi": true,
       "description": "0 ile 1.000 arasındaki tam sayılar için faktöriyeli bulun.",
-      "keywords": "Faktöriyel hesaplama"
+      "keywords": "faktöriyel hesaplama, n! değer hesabı, matematik faktöriyel aracı",
+      "hedefAnahtarlar": [
+        "faktöriyel hesaplama",
+        "n! değer hesabı",
+        "matematik faktöriyel aracı"
+      ]
     },
     {
       "id": "inc",
@@ -1699,7 +2614,12 @@
       "path": "/hesaplamalar/inc/",
       "tasindi": true,
       "description": "İnç ile santimetre arasında iki yönlü dönüşüm yapın.",
-      "keywords": "İnç ve santimetre çevirici"
+      "keywords": "inç santimetre çevirici, ekran boyutu inç cm hesabı, inch to cm dönüştürücü, İnç ve santimetre çevirici",
+      "hedefAnahtarlar": [
+        "inç santimetre çevirici",
+        "ekran boyutu inç cm hesabı",
+        "inch to cm dönüştürücü"
+      ]
     },
     {
       "id": "indirim",
@@ -1708,7 +2628,12 @@
       "path": "/hesaplamalar/indirim/",
       "tasindi": true,
       "description": "İndirimli fiyatı ve indirim tutarını hesaplayın.",
-      "keywords": "İndirim hesaplama"
+      "keywords": "indirim hesaplama, yüzde indirimli fiyat bulma, iskonto ve tasarruf tutarı",
+      "hedefAnahtarlar": [
+        "indirim hesaplama",
+        "yüzde indirimli fiyat bulma",
+        "iskonto ve tasarruf tutarı"
+      ]
     },
     {
       "id": "karekok",
@@ -1717,7 +2642,12 @@
       "path": "/hesaplamalar/karekok/",
       "tasindi": true,
       "description": "Negatif olmayan bir sayının reel karekökünü bulun.",
-      "keywords": "Karekök hesaplama"
+      "keywords": "karekök hesaplama, tam kare ve yaklaşık kök, matematik karekök aracı",
+      "hedefAnahtarlar": [
+        "karekök hesaplama",
+        "tam kare ve yaklaşık kök",
+        "matematik karekök aracı"
+      ]
     },
     {
       "id": "kombinasyon",
@@ -1726,7 +2656,12 @@
       "path": "/hesaplamalar/kombinasyon/",
       "tasindi": true,
       "description": "n öğeden sıra önemsizken r öğe seçmenin yollarını sayın.",
-      "keywords": "Kombinasyon hesaplama"
+      "keywords": "kombinasyon hesaplama, c(n,r) alt küme sayısı, olasılık kombinasyon hesabı",
+      "hedefAnahtarlar": [
+        "kombinasyon hesaplama",
+        "c(n,r) alt küme sayısı",
+        "olasılık kombinasyon hesabı"
+      ]
     },
     {
       "id": "logaritma",
@@ -1735,7 +2670,12 @@
       "path": "/hesaplamalar/logaritma/",
       "tasindi": true,
       "description": "Bir sayının seçtiğiniz pozitif tabandaki logaritmasını bulun.",
-      "keywords": "Logaritma hesaplama"
+      "keywords": "logaritma hesaplama, taban ve doğal logaritma ln, log10 matematik hesabı",
+      "hedefAnahtarlar": [
+        "logaritma hesaplama",
+        "taban ve doğal logaritma ln",
+        "log10 matematik hesabı"
+      ]
     },
     {
       "id": "mil",
@@ -1744,7 +2684,12 @@
       "path": "/hesaplamalar/mil/",
       "tasindi": true,
       "description": "Kara mili ile kilometre arasında iki yönlü dönüşüm yapın.",
-      "keywords": "Mil ve kilometre çevirici"
+      "keywords": "mil kilometre çevirici, kara mili ve km dönüşümü, hız ve mesafe çevirici, Mil ve kilometre çevirici",
+      "hedefAnahtarlar": [
+        "mil kilometre çevirici",
+        "kara mili ve km dönüşümü",
+        "hız ve mesafe çevirici"
+      ]
     },
     {
       "id": "obeb",
@@ -1753,7 +2698,12 @@
       "path": "/hesaplamalar/obeb/",
       "tasindi": true,
       "description": "İki pozitif tam sayının en büyük ortak bölenini bulun.",
-      "keywords": "OBEB (EBOB) hesaplama"
+      "keywords": "ebob obeb hesaplama, en büyük ortak bölen bulma, iki sayının ebobu, OBEB (EBOB) hesaplama",
+      "hedefAnahtarlar": [
+        "ebob obeb hesaplama",
+        "en büyük ortak bölen bulma",
+        "iki sayının ebobu"
+      ]
     },
     {
       "id": "okek",
@@ -1762,7 +2712,12 @@
       "path": "/hesaplamalar/okek/",
       "tasindi": true,
       "description": "İki pozitif tam sayının en küçük ortak katını bulun.",
-      "keywords": "OKEK (EKOK) hesaplama"
+      "keywords": "ekok okek hesaplama, en küçük ortak kat bulma, iki sayının ekoku, OKEK (EKOK) hesaplama",
+      "hedefAnahtarlar": [
+        "ekok okek hesaplama",
+        "en küçük ortak kat bulma",
+        "iki sayının ekoku"
+      ]
     },
     {
       "id": "permutasyon",
@@ -1771,7 +2726,12 @@
       "path": "/hesaplamalar/permutasyon/",
       "tasindi": true,
       "description": "n öğeden sıra önemliyken r öğe dizmenin yollarını sayın.",
-      "keywords": "Permütasyon hesaplama"
+      "keywords": "permütasyon hesaplama, p(n,r) sıralama sayısı, faktöriyel permütasyon aracı",
+      "hedefAnahtarlar": [
+        "permütasyon hesaplama",
+        "p(n,r) sıralama sayısı",
+        "faktöriyel permütasyon aracı"
+      ]
     },
     {
       "id": "kare-cevre-alan",
@@ -1780,7 +2740,12 @@
       "path": "/hesaplamalar/kare-cevre-alan/",
       "tasindi": true,
       "description": "Bir kenar uzunluğundan karenin çevresini ve alanını hesaplayın.",
-      "keywords": "Karenin çevresi ve alanı"
+      "keywords": "kare alan ve çevre hesaplama, kenar uzunluğundan kare hesabı, geometri alan hesabı, Karenin çevresi ve alanı",
+      "hedefAnahtarlar": [
+        "kare alan ve çevre hesaplama",
+        "kenar uzunluğundan kare hesabı",
+        "geometri alan hesabı"
+      ]
     },
     {
       "id": "dikdortgen-cevre-alan",
@@ -1789,7 +2754,12 @@
       "path": "/hesaplamalar/dikdortgen-cevre-alan/",
       "tasindi": true,
       "description": "İki kenardan dikdörtgenin çevresini, alanını ve köşegenini bulun.",
-      "keywords": "Dikdörtgenin çevresi ve alanı"
+      "keywords": "dikdörtgen alan ve çevre hesaplama, iki kenardan alan bulma, dikdörtgen köşegen hesabı, Dikdörtgenin çevresi ve alanı",
+      "hedefAnahtarlar": [
+        "dikdörtgen alan ve çevre hesaplama",
+        "iki kenardan alan bulma",
+        "dikdörtgen köşegen hesabı"
+      ]
     },
     {
       "id": "daire-cevre-alan",
@@ -1798,7 +2768,12 @@
       "path": "/hesaplamalar/daire-cevre-alan/",
       "tasindi": true,
       "description": "Yarıçap veya çaptan dairenin alanını ve çemberin uzunluğunu bulun.",
-      "keywords": "Dairenin çevresi ve alanı"
+      "keywords": "daire alan ve çevre hesaplama, yarıçaptan daire alanı, pi formülü çember çevresi, Dairenin çevresi ve alanı",
+      "hedefAnahtarlar": [
+        "daire alan ve çevre hesaplama",
+        "yarıçaptan daire alanı",
+        "pi formülü çember çevresi"
+      ]
     },
     {
       "id": "gelir-vergisi",
@@ -1807,7 +2782,12 @@
       "path": "/hesaplamalar/gelir-vergisi/",
       "tasindi": true,
       "description": "Ücret ve ücret dışı matraha 2026 gelir vergisi tarifesini uygulayın.",
-      "keywords": "Gelir vergisi dilim hesabı"
+      "keywords": "gelir vergisi dilimi hesaplama, 2026 vergi tarifesi hesabı, ücret dışı ve ücret vergi dilimi, Gelir vergisi dilim hesabı",
+      "hedefAnahtarlar": [
+        "gelir vergisi dilimi hesaplama",
+        "2026 vergi tarifesi hesabı",
+        "ücret dışı ve ücret vergi dilimi"
+      ]
     },
     {
       "id": "issizlik-odenegi",
@@ -1816,7 +2796,12 @@
       "path": "/hesaplamalar/issizlik-odenegi/",
       "tasindi": true,
       "description": "Prime esas kazanç ve prim günleriyle ödenek tutarını, tavanı ve süreyi hesaplayın.",
-      "keywords": "İşsizlik ödeneği hesaplama"
+      "keywords": "işsizlik ödeneği hesaplama, işkur işsizlik maaşı tutarı, prim gününe göre ödenek süresi",
+      "hedefAnahtarlar": [
+        "işsizlik ödeneği hesaplama",
+        "işkur işsizlik maaşı tutarı",
+        "prim gününe göre ödenek süresi"
+      ]
     },
     {
       "id": "qr-kod-olusturma",
@@ -1825,7 +2810,12 @@
       "path": "/qr-kod-olusturma/",
       "tasindi": true,
       "description": "ISO/IEC 18004 standardında URL, metin, Wi-Fi, vCard, e-posta ve telefon için yüksek çözünürlüklü PNG ve SVG QR kod oluşturucu.",
-      "keywords": "qr kod oluşturucu wifi qr vcard png svg iso 18004 karekod"
+      "keywords": "qr kod oluşturucu, ücretsiz karekod yapma, metin ve bağlantı qr kodu, qr kod oluşturucu wifi qr vcard png svg iso 18004 karekod",
+      "hedefAnahtarlar": [
+        "qr kod oluşturucu",
+        "ücretsiz karekod yapma",
+        "metin ve bağlantı qr kodu"
+      ]
     },
     {
       "id": "bulmaca",
@@ -1834,7 +2824,12 @@
       "path": "/bulmaca/",
       "tasindi": true,
       "description": "5 harfli Türkçe kelime tahmini (Wordle-TR), hukuk terimi bulmacası ve 8x8 kelime avı.",
-      "keywords": "bulmaca wordle türkçe kelime oyunu hukuk terimleri kelime avı"
+      "keywords": "hukuk kelime bulmacası, mevzuat kavram bulmacası, eğitici hukuk oyunları, bulmaca wordle türkçe kelime oyunu hukuk terimleri kelime avı",
+      "hedefAnahtarlar": [
+        "hukuk kelime bulmacası",
+        "mevzuat kavram bulmacası",
+        "eğitici hukuk oyunları"
+      ]
     },
     {
       "id": "tarihte-bugun",
@@ -1843,7 +2838,12 @@
       "path": "/tarihte-bugun/",
       "tasindi": true,
       "description": "Yılın 366 günü için tarihî olaylar, doğumlar, ölümler ve Cumhuriyet/hukuk kronolojisi.",
-      "keywords": "tarihte bugün olaylar kronoloji tarih doğumlar ölümler"
+      "keywords": "tarihte bugün yaşanan olaylar, hukuk ve tarih takvimi, günün tarihi gelişmeleri, tarihte bugün olaylar kronoloji tarih doğumlar ölümler",
+      "hedefAnahtarlar": [
+        "tarihte bugün yaşanan olaylar",
+        "hukuk ve tarih takvimi",
+        "günün tarihi gelişmeleri"
+      ]
     },
     {
       "id": "tekerlemeler",
@@ -1852,7 +2852,12 @@
       "path": "/tekerlemeler/",
       "tasindi": true,
       "description": "A'dan Z'ye 29 harf için diksiyon, telaffuz ve nefes çalışmasına uygun tekerlemeler ve sesli okuma desteği.",
-      "keywords": "tekerlemeler diksiyon telaffuz mülakat konuşma türkçe harfler"
+      "keywords": "türkçe tekerlemeler, diksiyon ve nefes egzersizi, a dan z ye tekerlemeler, tekerlemeler diksiyon telaffuz mülakat konuşma türkçe harfler",
+      "hedefAnahtarlar": [
+        "türkçe tekerlemeler",
+        "diksiyon ve nefes egzersizi",
+        "a dan z ye tekerlemeler"
+      ]
     },
     {
       "id": "kamu-misafirhaneleri",
@@ -1862,7 +2867,12 @@
       "tasindi": true,
       "featured": true,
       "description": "81 il için etkileşimli Türkiye haritasında Polisevi, Öğretmenevi, Hakimevi, DSİ ve Orman misafirhaneleri; 2026 örnek fiyatları, resmî web adresleri ve Google Maps puanları.",
-      "keywords": "kamu misafirhaneleri polisevi öğretmenevi hakimevi dsi orman konukevi 2026 fiyat sakarya ankara istanbul harita"
+      "keywords": "kamu misafirhaneleri haritası, hakimevi ve öğretmenevi listesi, adliye misafirhaneleri, kamu misafirhaneleri polisevi öğretmenevi hakimevi dsi orman konukevi 2026 fiyat sakarya ankara istanbul harita",
+      "hedefAnahtarlar": [
+        "kamu misafirhaneleri haritası",
+        "hakimevi ve öğretmenevi listesi",
+        "adliye misafirhaneleri"
+      ]
     },
     {
       "id": "gys-sinav",
@@ -1871,7 +2881,12 @@
       "url": "https://gys.657.com.tr/",
       "featured": true,
       "description": "Adalet Bakanlığı (PGM) ve CTE ünvanlarına özel ortak havuzlu soru bankası, 7201 Tebligat Kanunu derin soruları, 5 ve 2 şıklı modlar, hatalı soru tekrar döngüsü ve indirilebilir 657.com.tr test kitapçığı.",
-      "keywords": "gys görevde yükselme sınavı yazı işleri müdürü idari işler müdürü şef cte 7201 tebligat kanunu deneme kitapçık"
+      "keywords": "görevde yükselme sınavı, gys çıkmış sorular, ünvan değişikliği sınavı, gys görevde yükselme sınavı yazı işleri müdürü idari işler müdürü şef cte 7201 tebligat kanunu deneme kitapçık",
+      "hedefAnahtarlar": [
+        "görevde yükselme sınavı",
+        "gys çıkmış sorular",
+        "ünvan değişikliği sınavı"
+      ]
     }
   ]
 }

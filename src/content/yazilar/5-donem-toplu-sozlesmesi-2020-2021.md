@@ -5,6 +5,7 @@ date: "2019-09-01"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
 odakAnahtar: "5. dönem toplu sözleşme"
+hedefAnahtarlar: ["5. dönem toplu sözleşme", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "toplu sözleşme"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2019/09/20190901.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

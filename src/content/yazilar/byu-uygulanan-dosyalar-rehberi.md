@@ -5,6 +5,7 @@ date: "2026-04-14"
 updated: "2026-04-14"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "byu uygulanan dosyalar"
+hedefAnahtarlar: ["byu uygulanan dosyalar", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/byu-uygulanan-dosyalar-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

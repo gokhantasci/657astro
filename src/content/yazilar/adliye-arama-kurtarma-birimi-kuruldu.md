@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "adliye arama kurtarma birimi kuruldu"
+hedefAnahtarlar: ["adliye arama kurtarma birimi kuruldu", "dilekçe şablonları", "adalet bakanlığı"]
 etiketler: ["dilekçe şablonları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adliye-arama-kurtarma-birimi-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

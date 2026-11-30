@@ -5,6 +5,7 @@ date: "2026-04-19"
 updated: "2026-04-19"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "json istatistikçi robot"
+hedefAnahtarlar: ["json istatistikçi robot", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/json-istatistikci-robot-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

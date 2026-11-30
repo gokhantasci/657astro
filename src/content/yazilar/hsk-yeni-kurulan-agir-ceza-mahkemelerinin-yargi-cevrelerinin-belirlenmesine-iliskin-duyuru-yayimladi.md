@@ -5,6 +5,7 @@ date: "2026-05-13"
 updated: "2026-05-22"
 kategori: ["Haber"]
 odakAnahtar: "personel alımı"
+hedefAnahtarlar: ["personel alımı", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["personel alımı", "hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hsk-yeni-kurulan-agir-ceza-mahkemelerinin-yargi-cevrelerinin-belirlenmesine-iliskin-duyuru-yayimladi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2026-05-21"
 updated: "2026-05-21"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "kısmen kabul kısmen red"
+hedefAnahtarlar: ["kısmen kabul kısmen red", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kismen-kabul-kismen-red-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

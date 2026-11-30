@@ -5,6 +5,7 @@ date: "2026-05-05"
 updated: "2026-05-05"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "konsolosluk sorgulama"
+hedefAnahtarlar: ["konsolosluk sorgulama", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/konsolosluk-sorgulama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

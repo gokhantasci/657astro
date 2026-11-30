@@ -5,6 +5,7 @@ date: "2026-03-13"
 updated: "2026-03-13"
 kategori: ["Haber"]
 odakAnahtar: "yargıtay’a 8 yeni üye seçildi"
+hedefAnahtarlar: ["yargıtay’a 8 yeni üye seçildi", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yargitaya-8-yeni-uye-secildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

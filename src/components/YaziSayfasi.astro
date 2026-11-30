@@ -67,6 +67,10 @@ const rehberKaynagi = (() => {
 })();
 const kaynaklar = [...metinKaynaklari, ...rehberKaynagi];
 
+const yaziHedefleri = (d.hedefAnahtarlar?.length
+  ? d.hedefAnahtarlar
+  : [...new Set([d.odakAnahtar, ...(d.etiketler ?? [])].filter((x): x is string => Boolean(x)))]
+).slice(0, 3);
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
@@ -79,7 +83,7 @@ const jsonLd = [
     mainEntityOfPage: `${site}${path}`, author: { '@id': `${site}/#kurulus` }, publisher: { '@id': `${site}/#kurulus` },
     articleSection: d.kategori,
     ...(d.odakAnahtar ? { about: { '@type': 'Thing', name: d.odakAnahtar } } : {}),
-    ...((d.odakAnahtar || d.etiketler?.length) ? { keywords: [...new Set([d.odakAnahtar, ...(d.etiketler ?? [])].filter(Boolean))].join(', ') } : {}),
+    ...(yaziHedefleri.length ? { keywords: yaziHedefleri.join(', ') } : {}),
     ...(kaynaklar.length ? { citation: kaynaklar.map(k => ({ '@type': 'CreativeWork', name: k.ad, url: k.url })) } : {}), ...okunmaLd(path) },
 ];
 // Aynı başlıklı başka yazı varsa (ör. farklı yılların aylık enflasyon haberi) sayfa başlığı yayın tarihiyle ayrışır.
@@ -90,7 +94,7 @@ const aciklama = ayniAciklama ? kisalt(`${d.title}: ${d.description}`) : d.descr
 const ayniBaslik = tumYazilar.filter(y => y.data.title.trim().toLocaleLowerCase('tr-TR') === d.title.trim().toLocaleLowerCase('tr-TR')).length > 1;
 const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOString())})` : ''} | 657.com.tr`;
 ---
-<Layout title={sayfaBasligi} description={aciklama} path={path} jsonLd={jsonLd} type="article" image={gorselUrl} sayacIcerikte>
+<Layout title={sayfaBasligi} description={aciklama} path={path} jsonLd={jsonLd} type="article" image={gorselUrl} keywords={yaziHedefleri} sayacIcerikte>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/yazilar/">Yazılar</a></nav>
   <div class="yazi-akis" data-yazi-akis>

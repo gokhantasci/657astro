@@ -5,6 +5,7 @@ date: "2026-02-20"
 updated: "2026-02-20"
 kategori: ["Haber"]
 odakAnahtar: "5 valinin görev yeri değişti"
+hedefAnahtarlar: ["5 valinin görev yeri değişti", "hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/5-valinin-gorev-yeri-degisti/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

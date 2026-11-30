@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "klavye sınavı", "görevde yükselme"]
 etiketler: ["zabıt katibi", "klavye sınavı", "görevde yükselme", "mülakat soruları"]
 kaynak: "https://657.com.tr/zabit-katibi-ne-is-yapar-gorevleri-nelerdir/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

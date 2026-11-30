@@ -5,20 +5,21 @@ import {araclar,aracHref,kategoriler} from '../../../lib/tools';
 import {aracIkonu,kategoriIkonu} from '../../../lib/arac-ikon';
 import {kullanimSirasi,kullanimSayilari,siralamaTarihi} from '../../../lib/arac-kullanim-sirasi';
 import {tarihSaat} from '../../../lib/bicim';
+import {hizmetAnahtarKelimeleri} from '../../../lib/seo-strateji';
 export function getStaticPaths(){return ['maas','harc','teftis','hesaplamalar'].map(bolum=>({params:{bolum}}));}
 const {bolum}=Astro.params;
 const config={
- maas:{title:'Maaş ve yolluk araçları',description:'Maaş, enflasyon farkı ve görev yolluğu hesaplamaları.',alanlar:['maas']},
- harc:{title:'Harç ve yargılama gideri araçları',description:'Harç, dava masrafı, vekâlet ücreti ve kesinleşme hesaplamaları.',alanlar:['yargi']},
- teftis:{title:'Teftiş araçları',description:'UYAP raporları, defterler, süreler ve kalem denetimi için tarayıcıda çalışan araçlar.',alanlar:['teftis']},
- hesaplamalar:{title:'Hesaplama araçları',description:'Maaş, yolluk, harç, avukatlık ücreti ve yargılama gideri hesaplamalarını bir arada bulun.',alanlar:['maas','yargi','hukuk']},
+ maas:{title:'Maaş ve yolluk araçları',description:'Maaş, enflasyon farkı ve görev yolluğu hesaplamaları.',alanlar:['maas'],anahtarlar:hizmetAnahtarKelimeleri('memur-maas')},
+ harc:{title:'Harç ve yargılama gideri araçları',description:'Harç, dava masrafı, vekâlet ücreti ve kesinleşme hesaplamaları.',alanlar:['yargi'],anahtarlar:hizmetAnahtarKelimeleri('yargilama-ve-harclar')},
+ teftis:{title:'Teftiş araçları',description:'UYAP raporları, defterler, süreler ve kalem denetimi için tarayıcıda çalışan araçlar.',alanlar:['teftis'],anahtarlar:hizmetAnahtarKelimeleri('teftis')},
+ hesaplamalar:{title:'Hesaplama araçları',description:'Maaş, yolluk, harç, avukatlık ücreti ve yargılama gideri hesaplamalarını bir arada bulun.',alanlar:['maas','yargi','hukuk'],anahtarlar:hizmetAnahtarKelimeleri('araclar')},
 }[bolum as 'maas'|'harc'|'teftis'|'hesaplamalar'];
-const {title,description,alanlar}=config;
+const {title,description,alanlar,anahtarlar}=config;
 const liste=kullanimSirasi(araclar.filter(a=>alanlar.includes(a.category)));
 const path=`/bolum/${bolum}/`;
 const jsonLd=[{'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:new URL(path,Astro.site).href,mainEntity:{'@type':'ItemList',itemListElement:liste.filter(a=>aracHref(a)).map((a,i)=>({'@type':'ListItem',position:i+1,name:a.title,url:new URL(aracHref(a)!,Astro.site).href}))}}];
 ---
-<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={anahtarlar}>
  <header class="portal-sayfa-basligi"><div class="container">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/">Bütün araçlar</a></nav>
   <div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{description}</p></div><div class="portal-sayfa-basligi__eylem"><span class="chip num">{liste.length} araç</span><a class="btn btn--quiet btn--kucuk" href="/araclar/">Bütün araçlarda ara</a></div></div>

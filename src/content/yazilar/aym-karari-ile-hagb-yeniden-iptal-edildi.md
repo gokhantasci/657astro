@@ -5,6 +5,7 @@ date: "2026-01-06"
 updated: "2026-01-07"
 kategori: ["AYM Kararı"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "adalet bakanlığı"]
 etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aym-karari-ile-hagb-yeniden-iptal-edildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

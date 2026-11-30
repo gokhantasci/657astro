@@ -5,6 +5,7 @@ date: "2026-04-22"
 updated: "2026-04-22"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "kesinleşme zamanı kontrol"
+hedefAnahtarlar: ["kesinleşme zamanı kontrol", "kesinleşme", "teftiş"]
 etiketler: ["kesinleşme", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kesinlesme-zamani-kontrol-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

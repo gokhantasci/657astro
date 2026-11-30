@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Enflasyon"]
 odakAnahtar: "enflasyon farkı"
+hedefAnahtarlar: ["enflasyon farkı", "memur maaşı", "adalet bakanlığı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/seyyanen-zam-8-077-tl-den-12-055-92-tl-ye-yukseldi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

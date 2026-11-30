@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Personel İlanları"]
 odakAnahtar: "adalet bakanlığı 32 hizmetli alacak"
+hedefAnahtarlar: ["adalet bakanlığı 32 hizmetli alacak", "personel alımı", "adalet bakanlığı"]
 etiketler: ["personel alımı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-32-hizmetli-alacak/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

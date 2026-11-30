@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "haziran ayı piyasa katılımcıları anketi"
+hedefAnahtarlar: ["haziran ayı piyasa katılımcıları anketi", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme"]
 kaynak: "https://657.com.tr/haziran-ayi-piyasa-katilimcilari-anketi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

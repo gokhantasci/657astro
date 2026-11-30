@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2025 uzlaştırmacı ücret tarifesi"
+hedefAnahtarlar: ["2025 uzlaştırmacı ücret tarifesi", "uzlaştırmacı tarifesi", "kamu mevzuatı"]
 etiketler: ["uzlaştırmacı tarifesi", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231-5.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

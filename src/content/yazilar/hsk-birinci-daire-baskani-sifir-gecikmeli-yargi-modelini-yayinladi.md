@@ -5,6 +5,7 @@ date: "2026-01-07"
 updated: "2026-01-07"
 kategori: ["Haber"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hsk-birinci-daire-baskani-sifir-gecikmeli-yargi-modelini-yayinladi/"
 gorsel: "./gorseller/kapak-maas.jpg"

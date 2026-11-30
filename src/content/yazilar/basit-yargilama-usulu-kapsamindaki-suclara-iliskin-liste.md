@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "ceza infaz"
+hedefAnahtarlar: ["ceza infaz", "adalet bakanlığı", "uygulama rehberi"]
 etiketler: ["ceza infaz", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/basit-yargilama-usulu-kapsamindaki-suclara-iliskin-liste/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

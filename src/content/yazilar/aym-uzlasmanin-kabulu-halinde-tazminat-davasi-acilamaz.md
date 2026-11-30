@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haberler"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "uzlaştırmacı tarifesi"]
 etiketler: ["aym kararları", "uzlaştırmacı tarifesi"]
 kaynak: "https://657.com.tr/aym-uzlasmanin-kabulu-halinde-tazminat-davasi-acilamaz/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

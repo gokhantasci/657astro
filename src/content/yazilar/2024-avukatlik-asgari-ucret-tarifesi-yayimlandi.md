@@ -5,6 +5,7 @@ date: "2024-10-03"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2024 avukatlık asgari ücret tarifesi"
+hedefAnahtarlar: ["2024 avukatlık asgari ücret tarifesi", "avukatlık ücret tarifesi", "yargı harçları"]
 etiketler: ["avukatlık ücret tarifesi", "yargı harçları"]
 kaynak: "https://www.barobirlik.org.tr/dosyalar/belgeler/AvUcretTarifesi/tbb2024.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

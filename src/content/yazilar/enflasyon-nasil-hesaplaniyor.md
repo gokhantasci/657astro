@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-10"
 kategori: ["Maaş"]
 odakAnahtar: "enflasyon farkı hesaplama"
+hedefAnahtarlar: ["enflasyon farkı hesaplama", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/enflasyon-nasil-hesaplaniyor/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

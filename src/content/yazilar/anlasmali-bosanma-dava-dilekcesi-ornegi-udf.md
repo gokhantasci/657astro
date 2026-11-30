@@ -4,6 +4,7 @@ description: "Aile Mahkemesinde tek celsede anlaşmalı boşanma davası açmak 
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Aile"]
 odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "kesinleşme", "udf editörü"]
 etiketler: ["yargı harçları", "kesinleşme", "udf editörü", "dilekçe şablonları"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Anlaşmalı boşanma dava dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"

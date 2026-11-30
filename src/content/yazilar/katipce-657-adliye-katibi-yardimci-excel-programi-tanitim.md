@@ -4,6 +4,7 @@ description: "Adalet Bakanlığı personeline özel KATİP-CE (V3.1.1) yardımc�
 date: "2026-11-30"
 kategori: ["Haberler", "Araçlar", "Adalet"]
 odakAnahtar: "katip-ce yayında"
+hedefAnahtarlar: ["katip-ce yayında", "zabıt katibi", "avukatlık ücret tarifesi"]
 etiketler: ["zabıt katibi", "avukatlık ücret tarifesi", "tebligat ücretleri", "yargı harçları"]
 kaynak: "https://katipce.657.com.tr/"
 gorsel: "./gorseller/kapak-katipce-programi.jpg"

@@ -5,6 +5,7 @@ date: "2025-10-28"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/10/20251028-2.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

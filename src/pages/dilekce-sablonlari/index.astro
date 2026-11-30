@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { dilekceSablonlari, dilekceAlanlari, udfEditordeAc, sablonDetayYolu } from '../../lib/dilekce-sablonlari';
+import { hizmetAnahtarKelimeleri } from '../../lib/seo-strateji';
+
+const dilekceAnahtarlari = hizmetAnahtarKelimeleri('dilekce-sablonlari');
 
 const path = '/dilekce-sablonlari/';
 const title = `Dilekçe Şablonları Kütüphanesi (${dilekceSablonlari.length} Hazır UDF Şablon) | 657.com.tr`;
@@ -28,7 +31,7 @@ const jsonLd = [
   },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} keywords={dilekceAnahtarlari}>
   <header class="portal-sayfa-basligi">
     <div class="container">
       <nav class="crumbs" aria-label="Konum">

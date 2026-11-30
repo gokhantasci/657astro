@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Programlar"]
 odakAnahtar: "kesinleşme hesaplama"
+hedefAnahtarlar: ["kesinleşme hesaplama", "kesinleşme", "uygulama rehberi"]
 etiketler: ["kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kesinlesme-hesaplama/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

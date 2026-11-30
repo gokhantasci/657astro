@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "sözleşmeli personel"
+hedefAnahtarlar: ["sözleşmeli personel", "adalet bakanlığı"]
 etiketler: ["sözleşmeli personel", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/sozlesmeli-iken-kadroya-gecen-memurlarin-sureleri-sayilacak/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

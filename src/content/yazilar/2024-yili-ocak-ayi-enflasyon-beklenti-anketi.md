@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
 odakAnahtar: "ocak 2024 enflasyon verileri"
+hedefAnahtarlar: ["ocak 2024 enflasyon verileri", "enflasyon farkı", "uygulama rehberi"]
 etiketler: ["enflasyon farkı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/2024-yili-ocak-ayi-enflasyon-beklenti-anketi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

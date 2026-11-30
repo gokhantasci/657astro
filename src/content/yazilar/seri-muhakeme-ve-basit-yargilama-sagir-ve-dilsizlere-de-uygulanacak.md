@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haber"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "ceza infaz"]
 etiketler: ["aym kararları", "ceza infaz"]
 kaynak: "https://657.com.tr/seri-muhakeme-ve-basit-yargilama-sagir-ve-dilsizlere-de-uygulanacak/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

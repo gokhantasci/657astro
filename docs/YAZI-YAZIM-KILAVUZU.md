@@ -12,15 +12,19 @@ Bu kılavuz, 657.com.tr üzerinde yayımlanan tüm haber, duyuru ve rehberlerin 
 1. **Frontmatter:**
    - `title`: Net, yıl ve konu içeren başlık (50–68 karakter).
    - `description`: 90–160 karakter arası, özetleyici ve tıklanabilir açıklama.
+   - `odakAnahtar`: Yazının birincil odak anahtar kelimesi (örn. `"memur maaşı hesaplama"`).
+   - `hedefAnahtarlar`: En fazla **3** adet (`1..3`) arama terimi dizisi (örn. `["memur maaş hesaplama", "2026 memur maaşı", "enflasyon farkı"]`). `Article` ve `WebPage` JSON-LD `keywords` alanı buradan beslenir (`3`'ten fazla olamaz).
+   - `etiketler`: İlişkili arşiv kümeleri (`/yazilar/etiket/<etiket>/`).
    - `date` (ve varsa `updated`), `kategori`, `kaynak`.
 2. **İçerik İskeleti (En az 300 kelime, en az 2 adet `##` alt başlık):**
-   - **Giriş (Spot):** Ne oldu, kimleri ilgilendiriyor, yürürlük tarihi nedir?
+   - **Giriş (Spot):** Ne oldu, kimleri ilgilendiriyor, yürürlük tarihi nedir? Odak anahtar kelime ilk paragrafta doğal biçimde geçer.
    - **`##` Rakamlar / Şartlar / Tablo:** Taranabilir Markdown tablo veya madde listesi.
    - **`##` Uygulamada Ne Değişiyor? / Nasıl Hesaplanır?:** Memur ve emeklinin günlük hayatına etkisi + ilgili 657.com.tr araç bağlantıları.
    - **`##` Resmî Kaynak:** Dayanak genelge / kanun bağlantısı.
 
-## 3. Otomatik Kalite Denetimi
-Yeni yazı ekledikten sonra tüm arşivi skorlamak için:
+## 3. Otomatik Kalite ve Strateji Denetimi
+Site geneli strateji belgesi [rakip-analizi-ve-seo-anahtar-kelimeler.md](./rakip-analizi-ve-seo-anahtar-kelimeler.md) ve [`src/data/seo-strateji.json`](../src/data/seo-strateji.json) içinde tutulur. Yeni yazı ekledikten sonra eksik etiket/hedef kelimeleri tamamlamak ve tüm arşivi + araçları doğrulamak için:
 ```bash
+node scripts/yazi-etiket-ata.mjs --eksikleri
 node scripts/yazi-skorla.mjs
 ```

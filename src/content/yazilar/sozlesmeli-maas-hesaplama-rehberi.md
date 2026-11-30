@@ -5,6 +5,7 @@ date: "2026-04-10"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
 odakAnahtar: "sözleşmeli maaş hesaplama"
+hedefAnahtarlar: ["sözleşmeli maaş hesaplama", "memur maaşı", "sözleşmeli personel"]
 etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://657.com.tr/sozlesmeli-maas-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

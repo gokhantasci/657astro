@@ -5,6 +5,7 @@ date: "2026-04-08"
 updated: "2026-04-08"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri", "Programlar"]
 odakAnahtar: "geçici görev yolluğu hesaplama"
+hedefAnahtarlar: ["geçici görev yolluğu hesaplama", "memur maaşı", "uygulama rehberi"]
 etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/gecici-gorev-yollugu-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

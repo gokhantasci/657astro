@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "icra katibi"
+hedefAnahtarlar: ["icra katibi", "personel alımı"]
 etiketler: ["icra katibi", "personel alımı"]
 kaynak: "https://657.com.tr/icra-dairelerince-yapilacak-satislarin-ilanlarina-ait-parasal-limitler-guncellendi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

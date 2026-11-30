@@ -5,6 +5,7 @@ date: "2026-05-19"
 updated: "2026-05-19"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "husumet / ön şart nedeniyle red"
+hedefAnahtarlar: ["husumet / ön şart nedeniyle red", "uygulama rehberi", "adalet bakanlığı"]
 etiketler: ["uygulama rehberi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/husumet-on-sart-nedeniyle-red-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -4,6 +4,7 @@ description: "2026 yılı Adalet Bakanlığı Destek Personeli (Hizmetli) atanma
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "klavye sınavı"
+hedefAnahtarlar: ["klavye sınavı", "sözleşmeli personel", "mülakat soruları"]
 etiketler: ["klavye sınavı", "sözleşmeli personel", "mülakat soruları", "personel alımı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanlik-merkez-ve-merkez-atamali-tasra-teskilatinda-calistirilmak-uzere-419-sozlesmeli-pe19042023040228"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

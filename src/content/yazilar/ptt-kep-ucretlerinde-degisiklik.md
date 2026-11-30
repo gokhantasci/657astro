@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları"]
 kaynak: "https://657.com.tr/ptt-kep-ucretlerinde-degisiklik/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

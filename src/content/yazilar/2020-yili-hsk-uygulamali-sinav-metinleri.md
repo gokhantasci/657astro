@@ -5,6 +5,7 @@ date: "2020-07-17"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
 odakAnahtar: "2020 katiplik metinleri"
+hedefAnahtarlar: ["2020 katiplik metinleri", "on parmak çalışma", "zabıt katibi"]
 etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://www.hsk.gov.tr/hsk-veri-hazirlama-ve-kontrol-isletmeni-alimi-uygulama-sinavina-girmeye-hak-kazananlara-iliskin-duyuru"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

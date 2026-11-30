@@ -5,6 +5,7 @@ date: "2026-02-03"
 updated: "2026-02-03"
 kategori: ["Tarifeler"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "yargı harçları", "uygulama rehberi"]
 etiketler: ["tebligat ücretleri", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/4-subat-2026-tarihinden-itibaren-ptt-ucretleri-degisti/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

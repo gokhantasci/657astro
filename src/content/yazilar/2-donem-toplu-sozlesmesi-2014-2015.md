@@ -5,6 +5,7 @@ date: "2013-08-14"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
 odakAnahtar: "2. dönem toplu sözleşme"
+hedefAnahtarlar: ["2. dönem toplu sözleşme", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uzlaştırmacı tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2013/08/20130814.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

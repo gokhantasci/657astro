@@ -4,6 +4,7 @@ description: "Tam kabul, kısmi kabul, ret, sulh, feragat, nafaka ve tazminat ar
 date: "2026-11-28"
 kategori: ["Araçlar", "Faydalı"]
 odakAnahtar: "avukatlık ücret tarifesi"
+hedefAnahtarlar: ["avukatlık ücret tarifesi", "bilirkişi ücretleri", "yargı harçları"]
 etiketler: ["avukatlık ücret tarifesi", "bilirkişi ücretleri", "yargı harçları", "hukuki süreler"]
 gorsel: "./gorseller/kapak-hukuk-karar-hesap.jpg"
 gorselAlt: "Adliye çalışma masasında dava dosyaları, hesap makinesi ve takvim"

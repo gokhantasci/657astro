@@ -5,6 +5,7 @@ date: "2026-10-20"
 updated: "2026-10-20"
 kategori: ["Adalet Bakanlığı", "Mevzuat", "Rehber", "Etik"]
 odakAnahtar: "adliye personeli etik ilkeleri"
+hedefAnahtarlar: ["adliye personeli etik ilkeleri", "icra katibi", "adalet bakanlığı"]
 etiketler: ["icra katibi", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/20102026123241Adliye%20Personeli%20Etik%20%C4%B0lkeleri.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

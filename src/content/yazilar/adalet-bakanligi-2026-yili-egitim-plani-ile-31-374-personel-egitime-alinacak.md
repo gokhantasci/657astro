@@ -5,6 +5,7 @@ date: "2026-01-06"
 updated: "2026-01-07"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı", "uygulama rehberi"]
 etiketler: ["adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-bakanligi-2026-yili-egitim-plani-ile-31-374-personel-egitime-alinacak/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

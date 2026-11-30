@@ -5,6 +5,7 @@ date: "2025-12-20"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "adalet bakanlığı"]
 etiketler: ["yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251220-5.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

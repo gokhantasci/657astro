@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi"]
 odakAnahtar: "bedelli askerlik ücreti"
+hedefAnahtarlar: ["bedelli askerlik ücreti", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "bedelli askerlik", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/temmuz-zammi-ile-bedelli-askerlik-200-00-tlyi-asacak/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

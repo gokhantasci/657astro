@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
 odakAnahtar: "kasım ayı enflasyon verileri"
+hedefAnahtarlar: ["kasım ayı enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/kasim-ayi-enflasyonu-sonucu-fark-ne-kadar-oldu/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

@@ -5,6 +5,7 @@ date: "2026-11-30"
 updated: "2026-11-30"
 kategori: ["Haberler", "Hukuk", "Araçlar"]
 odakAnahtar: "ceza davası zamanaşımı nasıl hesaplanır"
+hedefAnahtarlar: ["ceza davası zamanaşımı nasıl hesaplanır", "hukuki süreler", "uygulama rehberi"]
 etiketler: ["hukuki süreler", "uygulama rehberi"]
 kaynak: "https://657.com.tr/dava-zamanasimi-hesaplama/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

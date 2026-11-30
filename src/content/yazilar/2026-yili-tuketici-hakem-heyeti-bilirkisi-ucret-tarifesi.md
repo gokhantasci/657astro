@@ -5,6 +5,7 @@ date: "2026-01-06"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "2026 bilirkişi ücret tarifesi"
+hedefAnahtarlar: ["2026 bilirkişi ücret tarifesi", "memur maaşı", "bilirkişi ücretleri"]
 etiketler: ["memur maaşı", "bilirkişi ücretleri", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://tuketici.ticaret.gov.tr/data/5e819a8e13b876a1b04c7a4a/T%C3%9CKET%C4%B0C%C4%B0%20HAKEM%20HEYETLER%C4%B0%20B%C4%B0L%C4%B0RK%C4%B0%C5%9E%C4%B0L%C4%B0K%20%C3%9CCRET%20TAR%C4%B0FES%C4%B0.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

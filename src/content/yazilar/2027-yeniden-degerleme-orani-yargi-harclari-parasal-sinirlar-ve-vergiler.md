@@ -5,6 +5,7 @@ date: "2026-11-03"
 updated: "2026-11-24"
 kategori: ["Mevzuat", "Tarifeler", "Harçlar", "Yargı"]
 odakAnahtar: "2027 yeniden değerleme"
+hedefAnahtarlar: ["2027 yeniden değerleme", "enflasyon farkı", "personel alımı"]
 etiketler: ["enflasyon farkı", "personel alımı", "yargı harçları"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58035/metadata"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

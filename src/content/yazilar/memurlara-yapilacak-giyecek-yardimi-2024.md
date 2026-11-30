@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haberler"]
 odakAnahtar: "memurlara yapılacak giyecek yardımı 2024"
+hedefAnahtarlar: ["memurlara yapılacak giyecek yardımı 2024", "adalet bakanlığı", "kamu mevzuatı"]
 etiketler: ["adalet bakanlığı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/memurlara-yapilacak-giyecek-yardimi-2024/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

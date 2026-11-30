@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "ceza infaz"
+hedefAnahtarlar: ["ceza infaz", "adalet bakanlığı"]
 etiketler: ["ceza infaz", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uyusturucu-bagimlilari-icin-yeni-tip-cezaevi-calistayi-basladi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

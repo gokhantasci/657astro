@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "adliye keşif yolluğu tazminatı"
+hedefAnahtarlar: ["adliye keşif yolluğu tazminatı", "zabıt katibi", "yargı harçları"]
 etiketler: ["zabıt katibi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adliye-kesif-yollugu-tazminati/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

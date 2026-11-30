@@ -5,6 +5,7 @@ date: "2026-03-14"
 updated: "2026-03-14"
 kategori: ["Programlar"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları"]
 kaynak: "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

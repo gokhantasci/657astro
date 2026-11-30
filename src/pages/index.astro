@@ -14,10 +14,12 @@ import { ayarlar, guncelKatsayilar } from '../lib/settings';
 import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
 import { kategoriIkonu, yolIkonu } from '../lib/arac-ikon';
 import { donemAraligi, katsayi } from '../lib/bicim';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 
 const site = ayarlar.site.url;
-const title = '657.com.tr: Memur maaşı, harç, kesinleşme ve teftiş araçları';
-const description = `Kamu personeli ve adliye çalışanları için ${araclar.length} hesaplama ve kontrol aracı, Adalet Bakanlığı, HSK ve bağlı birimlerin haberleri, duyurular.`;
+const anasayfaAnahtarlari = hizmetAnahtarKelimeleri('anasayfa');
+const title = '657.com.tr: Memur Maaş Hesaplama, Yargı Harcı ve Teftiş Araçları';
+const description = `Memur maaş hesaplama, enflasyon farkı, yargı harcı, vekâlet ücreti, kesinleşme ve adliye teftiş kontrolü için ${araclar.length} reklamsız araç ile güncel mevzuat haberleri.`;
 const tarih = (v: string | Date) => gun(new Date(v).toISOString());
 // Kaynaklar aynı haberi iki kez yayımlayabiliyor; başlığa göre tekilleştirilir.
 const siraliHaberler=kurumHaberleri;
@@ -47,13 +49,15 @@ const jsonLd = [
  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:portalSorulari.map(q=>({'@type':'Question',name:q.soru,acceptedAnswer:{'@type':'Answer',text:q.cevap}}))},
   {
     '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#site`, name: ayarlar.site.name, url: `${site}/`, inLanguage: 'tr-TR',
+    keywords: anasayfaAnahtarlari.join(', '),
+    about: anasayfaAnahtarlari.map(name => ({ '@type': 'Thing', name })),
     publisher: { '@id': `${site}/#kurulus` },
     potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${site}/araclar/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
   },
   { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'tr-TR', mainEntity: sss.map(x => ({ '@type': 'Question', name: x.soru, acceptedAnswer: { '@type': 'Answer', text: x.cevap } })) },
 ];
 ---
-<Layout title={title} description={description} path="/" jsonLd={jsonLd}>
+<Layout title={title} description={description} path="/" jsonLd={jsonLd} keywords={anasayfaAnahtarlari}>
  <section class="portal-baslangic" aria-labelledby="portal-baslik"><div class="container portal-baslangic__ic"><div>
  <div class="home-guven-bandi">
   <span class="home-guven-nokta" aria-hidden="true"></span>
@@ -63,24 +67,27 @@ const jsonLd = [
   <span class="home-guven-ayrac">·</span>
   <span>Gizlilik Odaklı & Güvenli</span>
  </div>
- <h1 id="portal-baslik">Maaş, harç ve adliye araçları</h1><p class="portal-baslangic__aciklama">Kamu personeli ve adliye çalışanları için {araclar.length} hesaplama ve kontrol aracı: maaş, harç, kesinleşme, teftiş.</p>
+ <h1 id="portal-baslik">Memur maaş hesaplama, yargı harcı ve adliye araçları</h1><p class="portal-baslangic__aciklama">Kamu personeli ve adliye çalışanları için {araclar.length} hesaplama ve teftiş kontrol aracı: memur maaşı, enflasyon farkı, yargı harçları, kesinleşme ve on parmak klavye sınavı.</p>
  <form class="portal-arama" action="/araclar/" role="search" data-home-arama-form>
   <label class="visually-hidden" for="portal-ara">Araçlarda ve yazılarda ara</label>
   <Icon name="search" size={22}/>
-  <input id="portal-ara" type="search" name="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="portal-ara-liste" placeholder="Araç ya da konu ara: maaş, harç, istinaf…"/>
+  <input id="portal-ara" type="search" name="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="portal-ara-liste" placeholder="Araç ara: memur maaş, enflasyon farkı, yargı harcı, vekâlet, UDF…"/>
   <kbd aria-hidden="true">/</kbd>
   <button class="btn" type="submit">Ara</button>
   <div id="portal-ara-liste" class="portal-oneri" role="listbox" aria-label="Arama önerileri" data-home-arama-liste hidden></div>
  </form>
  <div class="home-hizli-aramalar" aria-label="Popüler aramalar">
   <span class="home-hizli-etiket">Hızlı erişim:</span>
-  <a href="/memur-maas-hesaplama/">Maaş Hesaplama</a>
+  <a href="/memur-maas-hesaplama/">Memur Maaş Hesaplama</a>
   <a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Farkı</a>
-  <a href="/kesinlesme/">Kesinleşme</a>
-  <a href="/yargi-haritasi/">Yargı Haritası</a>
-  <a href="https://onparmak.657.com.tr/" target="_blank" rel="noopener">On Parmak ↗</a>
+  <a href="/kesinlesme/">Kesinleşme Hesabı</a>
+  <a href="/nispi-vekalet-ucreti-hesaplama/">Vekâlet Ücreti</a>
+  <a href="/udf-editor/">UDF Editörü</a>
+  <a href="https://onparmak.657.com.tr/" target="_blank" rel="noopener">On Parmak Klavye ↗</a>
   <a href="https://gys.657.com.tr/" target="_blank" rel="noopener">GYS Sınav ↗</a>
-  <a href="/devlet-personel-baskanligi-mutalaalari/">DPB Görüşleri</a>
+  <a href="/hukuk-sozlugu/">Hukuk Sözlüğü</a>
+  <a href="/kamu-misafirhaneleri/">Kamu Misafirhaneleri</a>
+  <a href="/dilekce-sablonlari/">Dilekçe Şablonları</a>
  </div>
  <nav class="home-kisayollar" aria-label="Araç ve program bağlantıları">{digerBaglantilar.map(b=>{const dis=/^https?:/.test(b.yol);return <a class="btn btn--quiet" href={b.yol} {...(dis?{target:'_blank',rel:'noopener'}:{})}><span>{b.ad==='Programlar ve dosyalar'?'Programlar':b.ad}</span>{b.yeni&&<span class="home-badge-yeni">YENİ</span>}</a>;})}</nav>
  <nav class="portal-alanlar" aria-label="Sık kullanılan araçlar">{anasayfa.hizliAraclar.map(b=>{const dis=/^https?:/.test(b.yol);const ik=yolIkonu(b.yol);return <a href={b.yol} aria-label={b.ad} {...(dis?{target:'_blank',rel:'noopener'}:{})}>

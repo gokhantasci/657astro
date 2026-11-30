@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "hukuk ve yargı"
+hedefAnahtarlar: ["hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/8-yargi-paketi-ne-zaman-yururluge-girecek/"
 gorsel: "./gorseller/kapak-maas.jpg"

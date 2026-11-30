@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "personel alımı"
+hedefAnahtarlar: ["personel alımı", "hsk kararları", "teftiş"]
 etiketler: ["personel alımı", "hsk kararları", "teftiş", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-2024-yili-teftis-programi-yayinlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

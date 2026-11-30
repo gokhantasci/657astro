@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haberler"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "ceza infaz"]
 etiketler: ["aym kararları", "ceza infaz"]
 kaynak: "https://657.com.tr/basit-yargilama-usulune-iliskin-anayasa-mahkemesinin-iptal-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

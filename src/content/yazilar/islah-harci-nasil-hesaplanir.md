@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Güncellemeler"]
 odakAnahtar: "ıslah harcı nasıl hesaplanır"
+hedefAnahtarlar: ["ıslah harcı nasıl hesaplanır", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/islah-harci-nasil-hesaplanir/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Maaş"]
 odakAnahtar: "memur maaşı hesaplama"
+hedefAnahtarlar: ["memur maaşı hesaplama", "memur maaşı", "aym kararları"]
 etiketler: ["memur maaşı", "aym kararları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/memur-maas-robotu-guncellemesi/"
 gorsel: "./gorseller/kapak-maas.jpg"

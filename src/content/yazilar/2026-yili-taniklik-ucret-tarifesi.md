@@ -5,6 +5,7 @@ date: "2025-12-26"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "2026 tanıklık ücret tarifesi"
+hedefAnahtarlar: ["2026 tanıklık ücret tarifesi", "avukatlık ücret tarifesi", "tanıklık ücretleri"]
 etiketler: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "arabuluculuk", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251226-5.htm"
 gorsel: "./gorseller/kapak-maas.jpg"

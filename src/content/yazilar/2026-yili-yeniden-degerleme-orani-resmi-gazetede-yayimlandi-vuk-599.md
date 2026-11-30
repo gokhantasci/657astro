@@ -4,6 +4,7 @@ description: "24 Kasım 2026 tarihli Resmî Gazete'de yayımlanan 599 Sıra No'l
 date: "2026-11-24"
 kategori: ["Mevzuat", "Tarifeler", "Harçlar", "Yargı"]
 odakAnahtar: "enflasyon farkı"
+hedefAnahtarlar: ["enflasyon farkı", "personel alımı", "yargı harçları"]
 etiketler: ["enflasyon farkı", "personel alımı", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

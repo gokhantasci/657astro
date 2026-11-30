@@ -4,6 +4,7 @@ description: "AA Finans Enflasyon Beklenti Anketi’ne göre Kasım 2026 TÜFE b
 date: "2026-11-27"
 kategori: ["Ekonomi", "Enflasyon", "Maaş"]
 odakAnahtar: "kasım 2026 enflasyon verileri"
+hedefAnahtarlar: ["kasım 2026 enflasyon verileri", "enflasyon farkı", "emekli maaşı"]
 etiketler: ["enflasyon farkı", "emekli maaşı"]
 kaynak: "https://www.aa.com.tr/tr/ekonomi"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

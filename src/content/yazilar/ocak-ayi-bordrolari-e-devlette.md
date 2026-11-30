@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
 odakAnahtar: "ocak ayı bordroları e-devlet’te"
+hedefAnahtarlar: ["ocak ayı bordroları e-devlet’te", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/ocak-ayi-bordrolari-e-devlette/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

@@ -4,6 +4,7 @@ description: "TÜİK’in açıkladığı Ekim 2026 verilerine göre aylık enfl
 date: "2026-11-03"
 kategori: ["Ekonomi","Enflasyon"]
 odakAnahtar: "ekim 2026 enflasyon verileri"
+hedefAnahtarlar: ["ekim 2026 enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "dilekçe şablonları"
+hedefAnahtarlar: ["dilekçe şablonları", "adalet bakanlığı"]
 etiketler: ["dilekçe şablonları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hakim-ve-savci-yonetmeligi-yayimlandi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

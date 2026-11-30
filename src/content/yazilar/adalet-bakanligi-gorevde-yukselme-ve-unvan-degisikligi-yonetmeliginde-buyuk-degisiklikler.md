@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["GYS & UDS", "Haber"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "görevde yükselme", "adalet bakanlığı"]
 etiketler: ["zabıt katibi", "görevde yükselme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-yonetmeliginde-buyuk-degisiklikler/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

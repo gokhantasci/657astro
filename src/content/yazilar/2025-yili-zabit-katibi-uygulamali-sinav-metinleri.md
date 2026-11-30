@@ -5,6 +5,7 @@ date: "2025-09-10"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
 odakAnahtar: "2025 katiplik metinleri"
+hedefAnahtarlar: ["2025 katiplik metinleri", "on parmak çalışma", "zabıt katibi"]
 etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-zabit-katibi-uygulama-metinleri-ve-degerlendirme-kriterleri-09092025147852"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

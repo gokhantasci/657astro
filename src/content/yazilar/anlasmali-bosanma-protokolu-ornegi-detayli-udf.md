@@ -4,6 +4,7 @@ description: "Velayet, kişisel ilişki, TÜFE artışlı iştirak ve yoksulluk 
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Aile"]
 odakAnahtar: "anlaşmalı boşanma protokolü örneği"
+hedefAnahtarlar: ["anlaşmalı boşanma protokolü örneği", "enflasyon farkı", "udf editörü"]
 etiketler: ["enflasyon farkı", "udf editörü", "aile ve medeni hukuk"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Anlaşmalı boşanma protokolü 14 maddelik kapsamlı şablon ve UDF düzenleme aracını temsil eden 657.com.tr kapak görseli"

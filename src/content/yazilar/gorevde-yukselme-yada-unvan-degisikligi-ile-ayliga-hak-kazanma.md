@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "toplu sözleşme", "görevde yükselme"]
 etiketler: ["memur maaşı", "toplu sözleşme", "görevde yükselme", "tayin ve atama"]
 kaynak: "https://657.com.tr/gorevde-yukselme-yada-unvan-degisikligi-ile-ayliga-hak-kazanma/"
 gorsel: "./gorseller/kapak-maas.jpg"

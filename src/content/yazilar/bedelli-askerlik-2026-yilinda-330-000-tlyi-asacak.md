@@ -5,6 +5,7 @@ date: "2026-01-06"
 updated: "2026-01-07"
 kategori: ["Haber"]
 odakAnahtar: "2026 bedelli askerlik ücreti"
+hedefAnahtarlar: ["2026 bedelli askerlik ücreti", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "bedelli askerlik"]
 kaynak: "https://657.com.tr/bedelli-askerlik-2026-yilinda-330-000-tlyi-asacak/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

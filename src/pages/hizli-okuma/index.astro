@@ -4,8 +4,10 @@ import HizliOkumaTesti from '../../components/HizliOkumaTesti.astro';
 import { egzersizler, okumaCalismalari } from '../../lib/hizli-okuma/rehber';
 import { okumaMetinleri } from '../../lib/hizli-okuma/metinler';
 import { ayarlar } from '../../lib/settings';
+import { hizmetAnahtarKelimeleri } from '../../lib/seo-strateji';
 
 const site = ayarlar.site.url;
+const hizliOkumaAnahtarlari = hizmetAnahtarKelimeleri('hizli-okuma');
 const path = '/hizli-okuma/';
 const title = 'Hızlı Okuma Testi ve Egzersizleri';
 const description = 'Türkçe metinlerle okuma hızı ve anlama testi, RSVP, Schulte tablosu, takip ve kelime alıştırmaları.';
@@ -24,7 +26,7 @@ const jsonLd = [
   },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} keywords={hizliOkumaAnahtarlari}>
   <header class="portal-sayfa-basligi">
     <div class="container">
       <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/araclar/">Araçlar</a><span>/</span><span>Hızlı Okuma</span></nav>

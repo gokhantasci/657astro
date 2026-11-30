@@ -5,6 +5,7 @@ date: "2026-01-07"
 updated: "2026-01-07"
 kategori: ["Faydalı"]
 odakAnahtar: "maaş robotu güncellemesi"
+hedefAnahtarlar: ["maaş robotu güncellemesi", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/maas-robotu-guncellemesi-2/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

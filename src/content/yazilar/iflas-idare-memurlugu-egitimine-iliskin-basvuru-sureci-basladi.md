@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "bilirkişi ücretleri"
+hedefAnahtarlar: ["bilirkişi ücretleri", "yargı harçları", "dilekçe şablonları"]
 etiketler: ["bilirkişi ücretleri", "yargı harçları", "dilekçe şablonları", "aile ve medeni hukuk"]
 kaynak: "https://657.com.tr/iflas-idare-memurlugu-egitimine-iliskin-basvuru-sureci-basladi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

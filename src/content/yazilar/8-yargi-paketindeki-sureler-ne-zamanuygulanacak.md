@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "kesinleşme"
+hedefAnahtarlar: ["kesinleşme", "kamu mevzuatı"]
 etiketler: ["kesinleşme", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/8-yargi-paketindeki-sureler-ne-zamanuygulanacak/"
 gorsel: "./gorseller/kapak-maas.jpg"

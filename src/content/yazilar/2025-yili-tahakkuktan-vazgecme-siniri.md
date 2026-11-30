@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Tarifeler"]
 odakAnahtar: "2025 yılı tahakkuktan vazgeçme sınırı"
+hedefAnahtarlar: ["2025 yılı tahakkuktan vazgeçme sınırı", "hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/2025-yili-tahakkuktan-vazgecme-siniri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

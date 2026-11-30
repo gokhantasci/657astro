@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "Mahkeme"]
 odakAnahtar: "hukuk ve yargı"
+hedefAnahtarlar: ["hukuk ve yargı", "adalet bakanlığı"]
 etiketler: ["hukuk ve yargı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/6-farkli-ilde-yeni-idare-mahkemeleri-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

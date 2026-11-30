@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "sosyal medyaların türkiye temsilcilikleri"
+hedefAnahtarlar: ["sosyal medyaların türkiye temsilcilikleri", "kamu mevzuatı"]
 etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/sosyal-medyalarin-turkiye-temsilcilikleri/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

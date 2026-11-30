@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-07"
 kategori: ["Tarifeler"]
 odakAnahtar: "avukatlık ücret tarifesi"
+hedefAnahtarlar: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "ceza infaz"]
 etiketler: ["avukatlık ücret tarifesi", "tanıklık ücretleri", "ceza infaz"]
 kaynak: "https://657.com.tr/cmk-mudaf-ucreti-2024/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

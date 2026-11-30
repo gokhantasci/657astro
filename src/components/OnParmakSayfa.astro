@@ -4,14 +4,16 @@ import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
 import { ayarlar } from '../lib/settings';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 
 interface Props { standalone?: boolean; odak?: 'sinav' | 'canli' | 'arsiv' | 'kriterler'; activeHref?: string; }
 const { standalone = false, odak = 'sinav', activeHref = '/' } = Astro.props;
 
 const site = ayarlar.site.url;
 const path = '/on-parmak/';
+const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
 const title = 'On Parmak Klavye Sınavı ve Çalışma (F ve Q Klavye) | onparmak.657.com.tr';
-const description = `Adalet Bakanlığı zabıt kâtipliği ve CTE uygulamalı klavye sınavı simülatörü. 2019–2026 tüm PGM ve CTE resmî metinleri (${klavyeOzet.toplamMetin} metin), Daktilografi Kitabı dersleri, F/Q sanal klavye ve resmî değerlendirme tutanağı.`;
+const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q on parmak çalışma dersleri ve değerlendirme tutanağı.`;
 
 const opNav = [
   { href: '/', label: '3 Dk Sınav' },
@@ -22,8 +24,8 @@ const opNav = [
 ];
 const Kabuk: any = standalone ? SubdomainLayout : Layout;
 const kabukProps = standalone
-  ? { title, description, canonical: `https://onparmak.657.com.tr${activeHref}`, brand: 'On Parmak Klavye', brandTag: 'KLAVYE · 657', themeVariant: 'onparmak' as const, manifest: '/onparmak-manifest.webmanifest', nav: opNav }
-  : { title, description, path };
+  ? { title, description, canonical: `https://onparmak.657.com.tr${activeHref}`, brand: 'On Parmak Klavye', brandTag: 'KLAVYE · 657', themeVariant: 'onparmak' as const, manifest: '/onparmak-manifest.webmanifest', nav: opNav, keywords: onparmakAnahtarlari }
+  : { title, description, path, keywords: onparmakAnahtarlari };
 
 const yilArsivleri = [
   { yil: '2026', ad: '2026 PGM & CTE Sınav Metinleri (60 Metin)', yol: '/2026-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },

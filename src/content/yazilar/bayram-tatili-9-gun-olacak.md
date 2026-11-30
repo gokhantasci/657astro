@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "bayram tatili 9 gün olacak"
+hedefAnahtarlar: ["bayram tatili 9 gün olacak", "hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/bayram-tatili-9-gun-olacak/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

@@ -5,6 +5,7 @@ date: "2026-11-05"
 updated: "2026-11-05"
 kategori: ["Yargı", "Mevzuat", "Teşkilat", "Duyuru"]
 odakAnahtar: "türkiye yargı haritası yayında"
+hedefAnahtarlar: ["türkiye yargı haritası yayında", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yargi-haritasi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

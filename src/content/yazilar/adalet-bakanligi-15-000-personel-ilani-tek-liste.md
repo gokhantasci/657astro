@@ -5,6 +5,7 @@ date: "2026-06-06"
 updated: "2026-06-06"
 kategori: ["Adalet Bakanlığı", "Personel İlanları"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "icra katibi", "sözleşmeli personel"]
 etiketler: ["zabıt katibi", "icra katibi", "sözleşmeli personel", "personel alımı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-15-000-personel-ilani-tek-liste/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

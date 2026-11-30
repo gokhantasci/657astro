@@ -5,6 +5,7 @@ date: "2026-04-13"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Hukuk", "Teftiş Rehberleri"]
 odakAnahtar: "basit yargılama usulü zaman kontrolü"
+hedefAnahtarlar: ["basit yargılama usulü zaman kontrolü", "teftiş", "ceza infaz"]
 etiketler: ["teftiş", "ceza infaz", "uygulama rehberi"]
 kaynak: "https://657.com.tr/basit-yargilama-usulu-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

@@ -5,6 +5,7 @@ date: "2021-08-25"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
 odakAnahtar: "6. dönem toplu sözleşme"
+hedefAnahtarlar: ["6. dönem toplu sözleşme", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "sözleşmeli personel", "emekli maaşı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2021/08/20210825.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

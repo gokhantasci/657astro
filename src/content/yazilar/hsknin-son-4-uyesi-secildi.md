@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
 odakAnahtar: "hsk’nın son 4 üyesi seçildi."
+hedefAnahtarlar: ["hsk’nın son 4 üyesi seçildi.", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hsknin-son-4-uyesi-secildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

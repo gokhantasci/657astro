@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
 odakAnahtar: "gümüşhane ilinde idare mahkemesi kuruldu"
+hedefAnahtarlar: ["gümüşhane ilinde idare mahkemesi kuruldu", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/gumushane-ilinde-idare-mahkemesi-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

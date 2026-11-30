@@ -5,6 +5,7 @@ date: "2026-02-09"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
 odakAnahtar: "klavye sınavı"
+hedefAnahtarlar: ["klavye sınavı", "sözleşmeli personel", "personel alımı"]
 etiketler: ["klavye sınavı", "sözleşmeli personel", "personel alımı"]
 kaynak: "https://www.danistay.gov.tr/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

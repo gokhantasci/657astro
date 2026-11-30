@@ -4,6 +4,7 @@ description: "Sulh Hukuk Mahkemesinden veraset ilamı (mirasçılık belgesi) al
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Miras"]
 odakAnahtar: "udf editörü"
+hedefAnahtarlar: ["udf editörü", "dilekçe şablonları", "aile ve medeni hukuk"]
 etiketler: ["udf editörü", "dilekçe şablonları", "aile ve medeni hukuk"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Veraset ilamı mirasçılık belgesi dava dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"

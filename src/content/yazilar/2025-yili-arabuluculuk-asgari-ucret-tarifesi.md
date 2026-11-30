@@ -5,6 +5,7 @@ date: "2024-12-25"
 updated: "2026-11-05"
 kategori: ["Haber", "Tarifeler"]
 odakAnahtar: "2025 arabuluculuk ücret tarifesi"
+hedefAnahtarlar: ["2025 arabuluculuk ücret tarifesi", "arabuluculuk", "yargı harçları"]
 etiketler: ["arabuluculuk", "yargı harçları"]
 kaynak: "https://adb.adalet.gov.tr/Resimler/SayfaDokuman/251220241628282024.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

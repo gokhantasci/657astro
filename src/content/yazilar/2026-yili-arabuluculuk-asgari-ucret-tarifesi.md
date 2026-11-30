@@ -5,6 +5,7 @@ date: "2025-12-26"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "2026 arabuluculuk ücret tarifesi"
+hedefAnahtarlar: ["2026 arabuluculuk ücret tarifesi", "arabuluculuk", "yargı harçları"]
 etiketler: ["arabuluculuk", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://adb.adalet.gov.tr/Resimler/SayfaDokuman/202512261346231902026 Yılı Arabuluculuk Asgari Ücret Tarifesi.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

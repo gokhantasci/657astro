@@ -5,6 +5,7 @@ date: "2026-06-11"
 updated: "2026-06-11"
 kategori: ["Faydalı"]
 odakAnahtar: "edirne’de bölge idare mahkemesi kuruldu"
+hedefAnahtarlar: ["edirne’de bölge idare mahkemesi kuruldu", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/edirnede-bolge-idare-mahkemesi-kuruldu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

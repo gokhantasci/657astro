@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "uyap birbilen soru cevap platformu"
+hedefAnahtarlar: ["uyap birbilen soru cevap platformu", "uyap", "adalet bakanlığı"]
 etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uyap-birbilen-soru-cevap-platformu/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

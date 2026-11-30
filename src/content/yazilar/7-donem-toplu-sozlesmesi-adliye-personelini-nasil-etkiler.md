@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Haberler"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "memur maaşı", "sözleşmeli personel"]
 etiketler: ["zabıt katibi", "memur maaşı", "sözleşmeli personel", "emekli maaşı"]
 kaynak: "https://657.com.tr/7-donem-toplu-sozlesmesi-adliye-personelini-nasil-etkiler/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

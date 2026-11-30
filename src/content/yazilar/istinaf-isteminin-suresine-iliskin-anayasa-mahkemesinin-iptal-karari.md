@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haberler"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "hsk kararları", "aym kararları"]
 etiketler: ["zabıt katibi", "hsk kararları", "aym kararları", "kesinleşme"]
 kaynak: "https://657.com.tr/istinaf-isteminin-suresine-iliskin-anayasa-mahkemesinin-iptal-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

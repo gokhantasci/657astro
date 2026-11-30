@@ -5,6 +5,7 @@ date: "2026-03-02"
 updated: "2026-03-02"
 kategori: ["Haber"]
 odakAnahtar: "bedelli askerlik ücreti"
+hedefAnahtarlar: ["bedelli askerlik ücreti", "personel alımı", "bedelli askerlik"]
 etiketler: ["personel alımı", "bedelli askerlik"]
 kaynak: "https://657.com.tr/torba-kanun-teklifi-ile-bedelli-askerlik-240-000-gostergeden-300-000-gostergeye-cikarilmasina-dair-duzenleme/"
 gorsel: "./gorseller/kapak-maas.jpg"

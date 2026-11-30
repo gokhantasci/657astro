@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "uyap"]
 etiketler: ["aym kararları", "uyap"]
 kaynak: "https://657.com.tr/aym-rizasi-bulunmadan-hukumlunun-segbis-ile-savunmasinin-alinmasi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

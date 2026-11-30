@@ -5,6 +5,7 @@ date: "2023-12-21"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "kamu mevzuatı"]
 etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/12/20231221-5.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

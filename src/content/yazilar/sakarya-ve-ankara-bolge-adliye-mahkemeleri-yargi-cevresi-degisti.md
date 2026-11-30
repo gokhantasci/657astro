@@ -5,6 +5,7 @@ date: "2025-04-19"
 updated: "2026-11-05"
 kategori: ["Haber", "HSK"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://www.hsk.gov.tr/Eklentiler/21042025101617042025-785pdf.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

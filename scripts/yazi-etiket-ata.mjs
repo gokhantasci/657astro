@@ -36,6 +36,20 @@ const norm = (s) =>
     .replace(/[\u0300-\u036f]/g, '');
 
 // Tüm regex'ler normalize edilmiş ASCII Türkçe metin üzerinde çalışır.
+function hedefAnahtarUret(odakAnahtar, etiketler) {
+  const adaylar = [odakAnahtar, ...etiketler].map((s) => String(s || '').trim()).filter((s) => s.length >= 2);
+  const goruldu = new Set();
+  const sonuc = [];
+  for (const a of adaylar) {
+    const k = a.toLocaleLowerCase('tr-TR');
+    if (goruldu.has(k)) continue;
+    goruldu.add(k);
+    sonuc.push(a);
+    if (sonuc.length === 3) break;
+  }
+  return sonuc;
+}
+
 const KURALLAR = [
   { tag: 'on parmak çalışma', re: /\bon ?parmak\b|klavye.*calisma|daktilografi|hizli yazma/ },
   { tag: 'zabıt katibi', re: /zabit katib|sozlesmeli zabit|katipce|\bkatibi\b/ },
@@ -155,12 +169,16 @@ for (const file of files) {
   const desc = (fm.match(/^description:\s*"?([^"\r\n]+)"?/m)?.[1] ?? '').trim();
 
   const mevcutOdak = fm.match(/^odakAnahtar:\s*"?([^"\r\n]+)"?/m)?.[1]?.trim();
+  const mevcutHedefMatch = fm.match(/^hedefAnahtarlar:\s*\[([^\]]*)\]/m);
+  const mevcutHedefSayisi = mevcutHedefMatch
+    ? mevcutHedefMatch[1].split(',').map((x) => x.replace(/["']/g, '').trim()).filter(Boolean).length
+    : 0;
   const mevcutEtiketMatch = fm.match(/^etiketler:\s*\[([^\]]*)\]/m);
   const mevcutEtiketSayisi = mevcutEtiketMatch
     ? mevcutEtiketMatch[1].split(',').map((x) => x.replace(/["']/g, '').trim()).filter(Boolean).length
     : 0;
 
-  if (PRESERVE_FILES.has(file) || (eksikleriModu && mevcutOdak && mevcutEtiketSayisi > 0)) {
+  if (PRESERVE_FILES.has(file) || (eksikleriModu && mevcutOdak && mevcutHedefSayisi >= 1 && mevcutHedefSayisi <= 3 && mevcutEtiketSayisi > 0)) {
     if (mevcutEtiketMatch) {
       mevcutEtiketMatch[1]
         .split(',')
@@ -172,19 +190,23 @@ for (const file of files) {
     continue;
   }
 
-  const etiketler = etiketleriBul(file, title, desc, body);
-  const odakAnahtar = odakBelirle(file, title, etiketler);
+  const etiketler = (eksikleriModu && mevcutEtiketSayisi > 0)
+    ? mevcutEtiketMatch[1].split(',').map((x) => x.replace(/["']/g, '').trim()).filter(Boolean)
+    : etiketleriBul(file, title, desc, body);
+  const odakAnahtar = (eksikleriModu && mevcutOdak) ? mevcutOdak : odakBelirle(file, title, etiketler);
+  const hedefAnahtarlar = hedefAnahtarUret(odakAnahtar, etiketler);
 
   for (const e of etiketler) {
     tumEtiketSayaclari.set(e, (tumEtiketSayaclari.get(e) ?? 0) + 1);
   }
 
-  const lines = fm.split(/\r?\n/).filter((l) => !/^odakAnahtar:/.test(l) && !/^etiketler:/.test(l));
+  const lines = fm.split(/\r?\n/).filter((l) => !/^odakAnahtar:/.test(l) && !/^hedefAnahtarlar:/.test(l) && !/^etiketler:/.test(l));
   const katIdx = lines.findIndex((l) => /^kategori:/.test(l));
   const insertAt = katIdx >= 0 ? katIdx + 1 : lines.length;
   const odakEsc = odakAnahtar.replace(/"/g, '\\"');
+  const hedeflerLiteral = hedefAnahtarlar.map((t) => `"${t.replace(/"/g, '\\"')}"`).join(', ');
   const tagsLiteral = etiketler.map((t) => `"${t.replace(/"/g, '\\"')}"`).join(', ');
-  lines.splice(insertAt, 0, `odakAnahtar: "${odakEsc}"`, `etiketler: [${tagsLiteral}]`);
+  lines.splice(insertAt, 0, `odakAnahtar: "${odakEsc}"`, `hedefAnahtarlar: [${hedeflerLiteral}]`, `etiketler: [${tagsLiteral}]`);
 
   const yeniTxt = `---${eol}${lines.join(eol)}${eol}---${body}`;
   writeFileSync(file, yeniTxt, 'utf8');

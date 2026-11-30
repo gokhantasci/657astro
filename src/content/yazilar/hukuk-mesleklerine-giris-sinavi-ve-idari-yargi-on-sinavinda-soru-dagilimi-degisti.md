@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "hukuk ve yargı"
+hedefAnahtarlar: ["hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/hukuk-mesleklerine-giris-sinavi-ve-idari-yargi-on-sinavinda-soru-dagilimi-degisti/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

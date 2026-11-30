@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "2025 yılında kurulan yeni mahkemeler"
+hedefAnahtarlar: ["2025 yılında kurulan yeni mahkemeler", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2025-yilinda-kurulan-yeni-mahkemeler-il-il-tam-liste/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

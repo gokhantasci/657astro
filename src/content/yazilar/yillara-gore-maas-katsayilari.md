@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "yıllara göre maaş katsayıları"
+hedefAnahtarlar: ["yıllara göre maaş katsayıları", "memur maaşı", "uygulama rehberi"]
 etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yillara-gore-maas-katsayilari/"
 gorsel: "./gorseller/kapak-maas.jpg"

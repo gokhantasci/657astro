@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "adliyelerde nöbet hizmetleri bürosu kurulacak"
+hedefAnahtarlar: ["adliyelerde nöbet hizmetleri bürosu kurulacak", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adliyelerde-nobet-hizmetleri-burosu-kurulabilecek/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

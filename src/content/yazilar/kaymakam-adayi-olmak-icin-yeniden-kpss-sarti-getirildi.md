@@ -5,6 +5,7 @@ date: "2026-01-16"
 updated: "2026-01-16"
 kategori: ["Haber"]
 odakAnahtar: "personel alımı"
+hedefAnahtarlar: ["personel alımı", "kamu mevzuatı"]
 etiketler: ["personel alımı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/kaymakam-adayi-olmak-icin-yeniden-kpss-sarti-getirildi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

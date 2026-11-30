@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Tebligat Ücretleri"]
 odakAnahtar: "2024 tebligat ücretleri"
+hedefAnahtarlar: ["2024 tebligat ücretleri", "tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/1-haziran-2024-tarihinde-tebligat-ucretleri-artti/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

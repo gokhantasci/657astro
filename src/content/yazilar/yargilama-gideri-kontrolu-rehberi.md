@@ -5,6 +5,7 @@ date: "2026-04-26"
 updated: "2026-04-26"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "yargılama gideri kontrolü"
+hedefAnahtarlar: ["yargılama gideri kontrolü", "yargı harçları", "teftiş"]
 etiketler: ["yargı harçları", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/yargilama-gideri-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

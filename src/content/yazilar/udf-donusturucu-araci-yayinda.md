@@ -5,6 +5,7 @@ date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
 odakAnahtar: "udf dönüştürücü aracı yayında"
+hedefAnahtarlar: ["udf dönüştürücü aracı yayında", "uyap", "udf editörü"]
 etiketler: ["uyap", "udf editörü", "uygulama rehberi"]
 kaynak: "https://657.com.tr/udf-donusturucu-araci-yayinda/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

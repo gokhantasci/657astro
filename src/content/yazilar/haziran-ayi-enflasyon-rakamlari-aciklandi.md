@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon", "Haber"]
 odakAnahtar: "haziran ayı enflasyon verileri"
+hedefAnahtarlar: ["haziran ayı enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/haziran-ayi-enflasyon-rakamlari-aciklandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

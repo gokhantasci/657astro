@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
 odakAnahtar: "2024 bilirkişi ücret tarifesi"
+hedefAnahtarlar: ["2024 bilirkişi ücret tarifesi", "memur maaşı", "bilirkişi ücretleri"]
 etiketler: ["memur maaşı", "bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/thh-bilirkisi-ucret-2024/"
 gorsel: "./gorseller/kapak-maas.jpg"

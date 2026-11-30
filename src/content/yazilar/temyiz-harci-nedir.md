@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Güncellemeler"]
 odakAnahtar: "temyiz harcı nedir"
+hedefAnahtarlar: ["temyiz harcı nedir", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/temyiz-harci-nedir/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

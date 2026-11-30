@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "web sitesi güncellemesi"
+hedefAnahtarlar: ["web sitesi güncellemesi", "memur maaşı", "adalet bakanlığı"]
 etiketler: ["memur maaşı", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/web-sitesi-guncellemesi/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

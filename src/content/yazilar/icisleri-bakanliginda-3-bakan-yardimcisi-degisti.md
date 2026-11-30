@@ -5,6 +5,7 @@ date: "2026-02-20"
 updated: "2026-02-20"
 kategori: ["Haber"]
 odakAnahtar: "hukuk ve yargı"
+hedefAnahtarlar: ["hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/icisleri-bakanliginda-3-bakan-yardimcisi-degisti/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

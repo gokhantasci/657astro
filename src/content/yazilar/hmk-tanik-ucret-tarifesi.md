@@ -5,6 +5,7 @@ date: "2025-10-28"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2025 tanıklık ücret tarifesi"
+hedefAnahtarlar: ["2025 tanıklık ücret tarifesi", "tanıklık ücretleri", "yargı harçları"]
 etiketler: ["tanıklık ücretleri", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/10/20251028-4.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

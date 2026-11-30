@@ -4,6 +4,7 @@ description: "Faiz dönemlerini, işçilik kalemlerini, kira artışını, aidat
 date: "2026-11-28"
 kategori: ["Araçlar", "Faydalı"]
 odakAnahtar: "emekli maaşı"
+hedefAnahtarlar: ["emekli maaşı", "kıdem ve yolluk", "kira artışı"]
 etiketler: ["emekli maaşı", "kıdem ve yolluk", "kira artışı", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-alacak-faiz-kira.jpg"
 gorselAlt: "Hesap makinesi, hesap çizelgesi, anahtar ve madeni paralar"

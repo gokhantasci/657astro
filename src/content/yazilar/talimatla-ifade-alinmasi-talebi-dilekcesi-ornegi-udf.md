@@ -4,6 +4,7 @@ description: "Başka ildeki ceza davasında veya soruşturmada ifadenin yerleşi
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Ceza"]
 odakAnahtar: "uyap"
+hedefAnahtarlar: ["uyap", "udf editörü", "dilekçe şablonları"]
 etiketler: ["uyap", "udf editörü", "dilekçe şablonları", "adalet bakanlığı"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Talimatla veya SEGBİS ile ifade verilmesi talebi dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"

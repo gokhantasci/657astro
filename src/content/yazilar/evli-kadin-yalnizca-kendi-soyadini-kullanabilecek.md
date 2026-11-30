@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haberler"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "aile ve medeni hukuk"]
 etiketler: ["aym kararları", "aile ve medeni hukuk"]
 kaynak: "https://657.com.tr/evli-kadin-yalnizca-kendi-soyadini-kullanabilecek/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

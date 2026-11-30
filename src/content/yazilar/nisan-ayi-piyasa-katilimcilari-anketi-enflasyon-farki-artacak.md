@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
 odakAnahtar: "nisan ayı enflasyon verileri"
+hedefAnahtarlar: ["nisan ayı enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme"]
 kaynak: "https://657.com.tr/nisan-ayi-piyasa-katilimcilari-anketi-enflasyon-farki-artacak/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

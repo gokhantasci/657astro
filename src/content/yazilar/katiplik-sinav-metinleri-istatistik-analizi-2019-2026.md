@@ -5,6 +5,7 @@ date: "2026-11-30"
 updated: "2026-12-01"
 kategori: ["Haberler", "Sınav", "Araçlar"]
 odakAnahtar: "katiplik metinleri"
+hedefAnahtarlar: ["katiplik metinleri", "zabıt katibi", "on parmak çalışma"]
 etiketler: ["katiplik metinleri", "zabıt katibi", "icra katibi", "on parmak çalışma", "klavye sınavı"]
 kaynak: "https://onparmak.657.com.tr/arsiv/"
 gorsel: "./gorseller/kapak-katiplik-metin-istatistik.jpg"

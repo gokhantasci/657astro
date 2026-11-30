@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Haber"]
 odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "kamu mevzuatı"]
 etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/2025-yili-tuketici-hakem-heyeti-parasal-siniri-arttirildi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

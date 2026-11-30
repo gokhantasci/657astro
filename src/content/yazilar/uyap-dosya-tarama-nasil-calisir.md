@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler"]
 odakAnahtar: "uyap dosya tarama nasıl çalışır"
+hedefAnahtarlar: ["uyap dosya tarama nasıl çalışır", "uyap", "adalet bakanlığı"]
 etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uyap-dosya-tarama-nasil-calisir/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

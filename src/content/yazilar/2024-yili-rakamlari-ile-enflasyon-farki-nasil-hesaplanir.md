@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Enflasyon"]
 odakAnahtar: "2024 enflasyon farkı"
+hedefAnahtarlar: ["2024 enflasyon farkı", "enflasyon farkı", "uygulama rehberi"]
 etiketler: ["enflasyon farkı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/2024-yili-rakamlari-ile-enflasyon-farki-nasil-hesaplanir/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

@@ -4,6 +4,7 @@ description: "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü tarafından
 date: "2026-11-28"
 kategori: ["Haberler", "Adalet", "UYAP"]
 odakAnahtar: "uyap avukat portal’a yeni özellikler"
+hedefAnahtarlar: ["uyap avukat portal’a yeni özellikler", "uyap", "udf editörü"]
 etiketler: ["uyap", "udf editörü", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/uyap-avukat-portal-yeni-ozelliklerle-gelismeye-devam-ediyor"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

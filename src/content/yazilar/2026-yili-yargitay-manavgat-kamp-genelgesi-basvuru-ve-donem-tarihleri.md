@@ -5,6 +5,7 @@ date: "2026-04-21"
 updated: "2026-04-21"
 kategori: ["Faydalı", "Haberler"]
 odakAnahtar: "uyap"
+hedefAnahtarlar: ["uyap", "adalet bakanlığı"]
 etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://www.yargitay.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

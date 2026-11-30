@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "adalet bakanlığı"]
 etiketler: ["yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2024-yili-mahkemelerde-uygulanacak-parasal-sinirlar/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

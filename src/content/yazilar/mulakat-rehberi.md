@@ -5,6 +5,7 @@ date: "2026-05-13"
 updated: "2026-05-13"
 kategori: ["Sınavlar"]
 odakAnahtar: "mülakat nedir"
+hedefAnahtarlar: ["mülakat nedir", "mülakat soruları", "uygulama rehberi"]
 etiketler: ["mülakat soruları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/mulakat-rehberi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

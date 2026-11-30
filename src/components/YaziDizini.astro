@@ -5,6 +5,7 @@ import {arsivEtiketleri,etiketSlug} from '../lib/yazi-etiketleri';
 import {ayarlar} from '../lib/settings';
 import YaziSiralamalari from './YaziSiralamalari.astro';
 import {gun} from '../lib/bicim';
+import {hizmetAnahtarKelimeleri} from '../lib/seo-strateji';
 interface Props {kategori?:string;etiket?:string}
 const {kategori,etiket}=Astro.props,all=await yaziListesi(),tumArsivEtiketleri=await arsivEtiketleri();
 const selected=yaziKategorileri.find(k=>k.id===kategori);
@@ -18,8 +19,9 @@ const desc=selected
  ?selectedEtiket.aciklama
  :'Haberler, maaş yazıları ve araçlar: konuya ve etikete göre daraltın, içerikte arayın ve geçmiş dönemlere ulaşın.';
 const oneCikanEtiketler=tumArsivEtiketleri.slice(0,14);
+const dizinAnahtarlari=selectedEtiket?[selectedEtiket.ad,'memur ve adalet haberleri','mevzuat rehberleri'].slice(0,3):selected?[selected.ad,'memur ve adalet haberleri','mevzuat rehberleri'].slice(0,3):hizmetAnahtarKelimeleri('yazilar');
 ---
-<Layout title={`${title} | 657.com.tr`} description={desc} path={path} jsonLd={[{'@context':'https://schema.org','@type':'CollectionPage',name:title,description:desc,url:new URL(path,ayarlar.site.url).href,mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.baslik,url:new URL(r.yol,ayarlar.site.url).href}))}}]}>
+<Layout title={`${title} | 657.com.tr`} description={desc} path={path} keywords={dizinAnahtarlari} jsonLd={[{'@context':'https://schema.org','@type':'CollectionPage',name:title,description:desc,url:new URL(path,ayarlar.site.url).href,mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.baslik,url:new URL(r.yol,ayarlar.site.url).href}))}}]}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/yazilar/">Yazılar</a>{selected&&<><span>/</span><span>{selected.ad}</span></>}{selectedEtiket&&<><span>/</span><a href="/yazilar/etiket/">Etiketler</a><span>/</span><span>{selectedEtiket.ad}</span></>}</nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{selectedEtiket?selectedEtiket.aciklama:'Haberler, maaş karşılaştırmaları ve hesaplama araçlarını konuya ve odak etikete göre inceleyin.'}</p></div></div></div></header>
  <div class="container page" data-yazi-dizini data-yazi-boyu={ayarlar.site.tablo_sayfa_boyu}>
  {!kategori&&!etiket&&<YaziSiralamalari/>}

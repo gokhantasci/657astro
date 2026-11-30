@@ -4,6 +4,7 @@ description: "Sıra tahsisli kamu konutu başvuruları için hizmet, bekleme, ai
 date: "2026-11-28"
 kategori: ["Araçlar", "Faydalı"]
 odakAnahtar: "lojman puanı nasıl hesaplanır"
+hedefAnahtarlar: ["lojman puanı nasıl hesaplanır", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://rayp.adalet.gov.tr/resimler/107/dosya/lojman-puan-sira-cetveli-202230-06-20229-21-am.pdf"
 gorsel: "./gorseller/kapak-lojman-puani.jpg"

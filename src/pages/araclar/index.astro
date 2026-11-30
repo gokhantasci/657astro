@@ -8,10 +8,12 @@ import { araclar, kategoriler, kategoriAraclari, aracHref, kategori, normalize }
 import { aracIkonu, kategoriIkonu } from '../../lib/arac-ikon';
 import {kullanimSirasi,kullanimSayilari,siralamaTarihi} from '../../lib/arac-kullanim-sirasi';
 import {tarihSaat} from '../../lib/bicim';
+import { hizmetAnahtarKelimeleri } from '../../lib/seo-strateji';
 
 const site = ayarlar.site.url;
-const title = `Bütün araçlar: ${araclar.length} hesaplama ve kontrol aracı | 657.com.tr`;
-const description = 'Memur maaşı, yolluk, yargılama gideri, harç, kesinleşme, teftiş kontrolleri ve hukuk mahkemesi araçlarının tam listesi.';
+const araclarAnahtarlari = hizmetAnahtarKelimeleri('araclar');
+const title = `Bütün araçlar: ${araclar.length} kamu, hukuk ve teftiş aracı | 657.com.tr`;
+const description = 'Kamu hesaplama araçları, memur maaşı, yolluk, yargılama gideri, yargı harcı, kesinleşme, adliye teftiş kontrolleri ve hukuk mahkemesi araçlarının tam listesi.';
 const adres = (t: (typeof araclar)[number]) => t.path ?? new URL(t.url!).host;
 const aranan = (t: (typeof araclar)[number]) => normalize(`${t.title} ${t.keywords} ${t.description} ${kategori(t.category).title}`);
 const siraliAraclar=kategoriler.flatMap(k=>kullanimSirasi(kategoriAraclari(k.id)));
@@ -28,7 +30,7 @@ const jsonLd = [
     })) } },
 ];
 ---
-<Layout title={title} description={description} path="/araclar/" jsonLd={jsonLd}>
+<Layout title={title} description={description} path="/araclar/" jsonLd={jsonLd} keywords={araclarAnahtarlari}>
  <header class="portal-sayfa-basligi">
   <div class="container">
    <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">Bütün araçlar</span></nav>

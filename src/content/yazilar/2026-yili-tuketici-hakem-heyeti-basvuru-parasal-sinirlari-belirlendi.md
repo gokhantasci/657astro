@@ -5,6 +5,7 @@ date: "2025-12-23"
 updated: "2025-12-23"
 kategori: ["Tarifeler"]
 odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "kamu mevzuatı"]
 etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/2026-yili-tuketici-hakem-heyeti-basvuru-parasal-sinirlari-belirlendi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-10"
 updated: "2025-12-10"
 kategori: ["Haberler"]
 odakAnahtar: "tapu harcı hesaplama aracı yayında"
+hedefAnahtarlar: ["tapu harcı hesaplama aracı yayında", "memur maaşı", "yargı harçları"]
 etiketler: ["memur maaşı", "yargı harçları", "aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tapu-harci-hesaplama-araci-yayinda/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

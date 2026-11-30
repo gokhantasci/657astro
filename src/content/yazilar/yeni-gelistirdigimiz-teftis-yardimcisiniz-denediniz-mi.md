@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "teftiş"
+hedefAnahtarlar: ["teftiş", "adalet bakanlığı"]
 etiketler: ["teftiş", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yeni-gelistirdigimiz-teftis-yardimcisiniz-denediniz-mi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "Haber"]
 odakAnahtar: "aym iptal kararı"
+hedefAnahtarlar: ["aym iptal kararı", "aym kararları", "adalet bakanlığı"]
 etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aym-iptal-karari-hakaret-sucunun-tumu-on-odeme-kapsaminda-olmamasi-esitlik-ilkesine-aykiridir/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2025-04-01"
 updated: "2025-04-01"
 kategori: ["Haberler"]
 odakAnahtar: "kamu mevzuatı"
+hedefAnahtarlar: ["kamu mevzuatı"]
 etiketler: ["kamu mevzuatı"]
 kaynak: "https://657.com.tr/olaganustu-halde-memur-goreve-gelmezse-ne-olur/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

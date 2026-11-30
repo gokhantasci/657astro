@@ -4,6 +4,7 @@ description: "Bilirkişilik temel eğitimi, konkordato komiserliği ve iflâs id
 date: "2026-11-28"
 kategori: ["Faydalı"]
 odakAnahtar: "bilirkişi ücretleri"
+hedefAnahtarlar: ["bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 etiketler: ["bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/temel-egitim-kitaplari03072020022152"
 gorsel: "./gorseller/kapak-bilirkisilik-egitim.jpg"

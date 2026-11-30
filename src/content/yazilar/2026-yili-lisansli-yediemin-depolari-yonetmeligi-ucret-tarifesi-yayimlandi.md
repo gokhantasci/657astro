@@ -5,6 +5,7 @@ date: "2025-12-20"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "icra katibi"
+hedefAnahtarlar: ["icra katibi", "yargı harçları", "adalet bakanlığı"]
 etiketler: ["icra katibi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251220-6.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

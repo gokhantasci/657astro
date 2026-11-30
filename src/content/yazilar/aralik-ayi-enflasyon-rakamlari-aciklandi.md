@@ -5,6 +5,7 @@ date: "2026-01-06"
 updated: "2026-01-07"
 kategori: ["Haberler"]
 odakAnahtar: "aralık ayı enflasyon verileri"
+hedefAnahtarlar: ["aralık ayı enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/aralik-ayi-enflasyon-rakamlari-aciklandi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

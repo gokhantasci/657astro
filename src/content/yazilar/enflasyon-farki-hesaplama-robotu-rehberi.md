@@ -5,6 +5,7 @@ date: "2026-04-07"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
 odakAnahtar: "enflasyon farkı hesaplama"
+hedefAnahtarlar: ["enflasyon farkı hesaplama", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/enflasyon-farki-hesaplama-robotu-rehberi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

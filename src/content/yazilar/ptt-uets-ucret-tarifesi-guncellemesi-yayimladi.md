@@ -5,6 +5,7 @@ date: "2026-06-15"
 updated: "2026-06-15"
 kategori: ["Tarifeler"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "kamu mevzuatı"]
 etiketler: ["tebligat ücretleri", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/ptt-uets-ucret-tarifesi-guncellemesi-yayimladi/"
 gorsel: "./gorseller/ptt-uets-ucret-tarifesi-guncellemesi-yayimladi.gif"

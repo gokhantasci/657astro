@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Diğer İlanlar", "Personel İlanları"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı", "görevde yükselme", "mülakat soruları"]
 etiketler: ["görevde yükselme", "mülakat soruları", "ceza infaz", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-idare-memurlugu-ve-sef-gorevde-yukselme-sozlu-sinav-sonuclari/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

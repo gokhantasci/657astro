@@ -5,6 +5,7 @@ date: "2026-04-29"
 updated: "2026-04-29"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "istinaf defteri"
+hedefAnahtarlar: ["istinaf defteri", "kesinleşme", "teftiş"]
 etiketler: ["kesinleşme", "teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/istinaf-defteri-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

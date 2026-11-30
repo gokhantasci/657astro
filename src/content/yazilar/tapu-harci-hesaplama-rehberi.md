@@ -5,6 +5,7 @@ date: "2026-05-08"
 updated: "2026-05-08"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "tapu harcı hesaplama"
+hedefAnahtarlar: ["tapu harcı hesaplama", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tapu-harci-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-09"
 kategori: ["Sınavlar"]
 odakAnahtar: "görevde yükselme"
+hedefAnahtarlar: ["görevde yükselme", "mülakat soruları", "adalet bakanlığı"]
 etiketler: ["görevde yükselme", "mülakat soruları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-gys-uds-tum-cikmis-mulakat-sorulari/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

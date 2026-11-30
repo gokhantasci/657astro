@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Enflasyon", "Haber"]
 odakAnahtar: "2024 enflasyon farkı"
+hedefAnahtarlar: ["2024 enflasyon farkı", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/2024-yili-enflasyon-farki-ne-kadar-oldu/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

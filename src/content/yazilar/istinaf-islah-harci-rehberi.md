@@ -5,6 +5,7 @@ date: "2026-05-26"
 updated: "2026-05-26"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "istinaf / ıslah harcı"
+hedefAnahtarlar: ["istinaf / ıslah harcı", "yargı harçları", "kesinleşme"]
 etiketler: ["yargı harçları", "kesinleşme", "uygulama rehberi"]
 kaynak: "https://657.com.tr/istinaf-islah-harci-rehberi/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

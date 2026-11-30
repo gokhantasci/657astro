@@ -5,6 +5,7 @@ date: "2025-03-23"
 updated: "2025-03-23"
 kategori: ["Haberler"]
 odakAnahtar: "debi nedir"
+hedefAnahtarlar: ["debi nedir", "uygulama rehberi", "kamu mevzuatı"]
 etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/debi-nedir/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

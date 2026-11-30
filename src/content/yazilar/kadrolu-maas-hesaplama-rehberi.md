@@ -5,6 +5,7 @@ date: "2026-04-09"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
 odakAnahtar: "kadrolu maaş hesaplama"
+hedefAnahtarlar: ["kadrolu maaş hesaplama", "zabıt katibi", "icra katibi"]
 etiketler: ["zabıt katibi", "icra katibi", "memur maaşı", "ceza infaz"]
 kaynak: "https://657.com.tr/kadrolu-maas-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

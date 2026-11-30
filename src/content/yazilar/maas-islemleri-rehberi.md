@@ -5,6 +5,7 @@ date: "2026-04-04"
 updated: "2026-06-15"
 kategori: ["Araç Rehberleri", "Maaş", "Maaş İşlemleri Rehberleri"]
 odakAnahtar: "maaş işlemleri rehberi"
+hedefAnahtarlar: ["maaş işlemleri rehberi", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "kıdem ve yolluk", "uygulama rehberi"]
 kaynak: "https://657.com.tr/maas-islemleri-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

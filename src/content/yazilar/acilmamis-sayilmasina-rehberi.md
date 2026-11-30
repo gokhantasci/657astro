@@ -5,6 +5,7 @@ date: "2026-05-17"
 updated: "2026-05-17"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "açılmamış sayılmasına"
+hedefAnahtarlar: ["açılmamış sayılmasına", "yargı harçları", "hukuki süreler"]
 etiketler: ["yargı harçları", "hukuki süreler", "uygulama rehberi"]
 kaynak: "https://657.com.tr/acilmamis-sayilmasina-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

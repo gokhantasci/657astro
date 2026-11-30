@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "bilirkişi ücretleri"
+hedefAnahtarlar: ["bilirkişi ücretleri", "kamu mevzuatı"]
 etiketler: ["bilirkişi ücretleri", "kamu mevzuatı"]
 kaynak: "https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/202512261409476202026 Yılı Bilirkişilik Asgari Ücret Tarifesi.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

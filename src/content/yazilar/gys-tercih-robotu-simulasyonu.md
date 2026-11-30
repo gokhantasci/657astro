@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Sınavlar"]
 odakAnahtar: "gys tercih robotu simülasyonu"
+hedefAnahtarlar: ["gys tercih robotu simülasyonu", "görevde yükselme", "adalet bakanlığı"]
 etiketler: ["görevde yükselme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/gys-tercih-robotu-simulasyonu/"
 gorsel: "./gorseller/kapak-maas.jpg"

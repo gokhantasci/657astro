@@ -5,6 +5,7 @@ date: "2026-07-13"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
 odakAnahtar: "2026 katiplik metinleri"
+hedefAnahtarlar: ["2026 katiplik metinleri", "on parmak çalışma", "zabıt katibi"]
 etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-zabit-katibi-uygulamali-sinav-metinleri-ve-degerlendirme-kriterleri13072026120135"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

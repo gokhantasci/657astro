@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Tarifeler"]
 odakAnahtar: "tüketici hakem heyetleri sınırı"
+hedefAnahtarlar: ["tüketici hakem heyetleri sınırı", "yargı harçları", "adalet bakanlığı"]
 etiketler: ["yargı harçları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/tuketici-hakem-heyetleri-siniri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

@@ -5,6 +5,7 @@ date: "2022-04-29"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
 odakAnahtar: "2022 katiplik metinleri"
+hedefAnahtarlar: ["2022 katiplik metinleri", "on parmak çalışma", "zabıt katibi"]
 etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/3618-sozlesmeli-zabit-katibi-uygulama-sinav-metinleri-ve-degerlendirme-kriterleri29042022120225"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

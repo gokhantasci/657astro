@@ -5,6 +5,7 @@ date: "2025-12-31"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "2026 uzlaştırmacı ücret tarifesi"
+hedefAnahtarlar: ["2026 uzlaştırmacı ücret tarifesi", "uzlaştırmacı tarifesi", "yargı harçları"]
 etiketler: ["uzlaştırmacı tarifesi", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231-5.htm"
 gorsel: "./gorseller/kapak-maas.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-27"
 updated: "2025-12-27"
 kategori: ["Haberler"]
 odakAnahtar: "hsk kararları"
+hedefAnahtarlar: ["hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/nitelikli-dolandiricilik-dosyalari-esit-tevzi-edilecek/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -4,6 +4,7 @@ description: "Asliye Hukuk Mahkemesinde yaş tashihi (doğum tarihi düzeltme) d
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Kişiler Hukuku"]
 odakAnahtar: "udf editörü"
+hedefAnahtarlar: ["udf editörü", "dilekçe şablonları"]
 etiketler: ["udf editörü", "dilekçe şablonları"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Yaş değişikliği yaş tashihi dava dilekçesi ve UDF şablonunu temsil eden 657.com.tr kapak görseli"

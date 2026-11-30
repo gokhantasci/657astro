@@ -4,6 +4,7 @@ description: "Adalet Bakanlığı ile Gelir İdaresi Başkanlığı entegrasyonu
 date: "2026-11-28"
 kategori: ["Haberler", "Adalet", "UYAP"]
 odakAnahtar: "uyap"
+hedefAnahtarlar: ["uyap", "adalet bakanlığı"]
 etiketler: ["uyap", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/adli-para-cezalarinda-online-odeme-donemi"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

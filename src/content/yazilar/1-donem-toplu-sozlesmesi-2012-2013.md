@@ -5,6 +5,7 @@ date: "2012-06-01"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat"]
 odakAnahtar: "1. dönem toplu sözleşme"
+hedefAnahtarlar: ["1. dönem toplu sözleşme", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "toplu sözleşme", "uzlaştırmacı tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2012/06/20120601.htm"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

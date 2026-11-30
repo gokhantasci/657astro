@@ -20,6 +20,7 @@ const aracSchema = z.object({
   featured: z.boolean().optional(),
   tasindi: z.boolean().optional(),
   description: z.string().min(1),
+  hedefAnahtarlar: z.array(z.string().min(2)).min(1).max(3),
   keywords: z.string().default(''),
 }).refine(t => Boolean(t.path) !== Boolean(t.url), 'Her araçta ya path ya url bulunur.');
 

@@ -5,6 +5,7 @@ date: "2026-04-15"
 updated: "2026-04-15"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "duruşma kaçağı kontrolü"
+hedefAnahtarlar: ["duruşma kaçağı kontrolü", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/durusma-kacagi-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

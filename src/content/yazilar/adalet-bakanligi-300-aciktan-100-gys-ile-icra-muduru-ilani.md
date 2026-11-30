@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Personel İlanları"]
 odakAnahtar: "memur maaşı"
+hedefAnahtarlar: ["memur maaşı", "görevde yükselme", "adalet bakanlığı"]
 etiketler: ["memur maaşı", "görevde yükselme", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-bakanligi-300-aciktan-100-gys-ile-icra-muduru-ilani/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

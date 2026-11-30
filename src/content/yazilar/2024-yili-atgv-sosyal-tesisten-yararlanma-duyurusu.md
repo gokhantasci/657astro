@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı"]
 etiketler: ["adalet bakanlığı"]
 kaynak: "https://657.com.tr/2024-yili-atgv-sosyal-tesisten-yararlanma-duyurusu/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

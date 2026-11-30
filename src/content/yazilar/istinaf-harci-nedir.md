@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Güncellemeler"]
 odakAnahtar: "istinaf harcı nedir"
+hedefAnahtarlar: ["istinaf harcı nedir", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/istinaf-harci-nedir/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

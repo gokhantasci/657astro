@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Kararnameler"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı", "zabıt katibi", "personel alımı"]
 etiketler: ["zabıt katibi", "personel alımı", "hsk kararları", "tayin ve atama"]
 kaynak: "https://657.com.tr/adalet-bakanligi-kadrolu-personelin-istege-bagli-nakil-calismasi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

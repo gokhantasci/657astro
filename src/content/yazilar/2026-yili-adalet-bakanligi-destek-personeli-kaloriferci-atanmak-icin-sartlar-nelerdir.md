@@ -4,6 +4,7 @@ description: "2026 yılı Adalet Bakanlığı PGM ve CTE Destek Personeli (Kalor
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "sözleşmeli personel"
+hedefAnahtarlar: ["sözleşmeli personel", "mülakat soruları", "personel alımı"]
 etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "ceza infaz"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/5766-sozlesmeli-personel-komisyon-alim-ilani05062026050723"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

@@ -5,6 +5,7 @@ date: "2026-05-25"
 updated: "2026-05-25"
 kategori: ["Faydalı", "Haberler"]
 odakAnahtar: "emekli maaşı"
+hedefAnahtarlar: ["emekli maaşı", "kamu mevzuatı"]
 etiketler: ["emekli maaşı", "kamu mevzuatı"]
 kaynak: "https://www.sayistay.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

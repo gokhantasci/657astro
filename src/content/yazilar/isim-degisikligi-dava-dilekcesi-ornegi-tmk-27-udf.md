@@ -4,6 +4,7 @@ description: "Asliye Hukuk Mahkemesinde haklı sebeple ad veya soyadı değişik
 date: "2026-11-28"
 kategori: ["Hukuk", "Dilekçe Şablonları", "Kişiler Hukuku"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "udf editörü", "dilekçe şablonları"]
 etiketler: ["aym kararları", "udf editörü", "dilekçe şablonları", "aile ve medeni hukuk"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "İsim ve soyadı değişikliği dava dilekçesi TMK 27 şablonunu temsil eden 657.com.tr kapak görseli"

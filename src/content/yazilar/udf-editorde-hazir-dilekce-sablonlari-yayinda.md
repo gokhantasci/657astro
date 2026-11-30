@@ -4,6 +4,7 @@ description: "udf.657.com.tr üzerindeki sihirbazlı şablonlara ek olarak veras
 date: "2026-11-28"
 kategori: ["Haberler", "Hukuk", "UYAP", "Dilekçe Şablonları"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "bilirkişi ücretleri", "uyap"]
 etiketler: ["aym kararları", "bilirkişi ücretleri", "uyap", "udf editörü"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "UYAP Web Doküman Editörü udf.657.com.tr üzerinde hazır hukuk dilekçesi ve protokol şablonlarını temsil eden 657.com.tr kapak görseli"

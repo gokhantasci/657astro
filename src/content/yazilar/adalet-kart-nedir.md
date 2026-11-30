@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "adalet kart nedir"
+hedefAnahtarlar: ["adalet kart nedir", "adalet bakanlığı", "uygulama rehberi"]
 etiketler: ["adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/adalet-kart-nedir/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2026-06-04"
 updated: "2026-06-04"
 kategori: ["Sınavlar"]
 odakAnahtar: "görevde yükselme"
+hedefAnahtarlar: ["görevde yükselme", "adalet bakanlığı"]
 etiketler: ["görevde yükselme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-gys-ve-uds-sonuclari-yayimlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

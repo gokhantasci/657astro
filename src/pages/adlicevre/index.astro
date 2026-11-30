@@ -3,6 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import { adliKayitlar,adliHref } from '../../lib/adlicevre';
 import { normalize } from '../../lib/normalize';
 import { okunma } from '../../lib/okunma';
+import { hizmetAnahtarKelimeleri } from '../../lib/seo-strateji';
+
+const adliAnahtarlari = hizmetAnahtarKelimeleri('adlicevre');
 
 const dizin = adliKayitlar.map(k => {
   const yol = adliHref(k);
@@ -10,7 +13,7 @@ const dizin = adliKayitlar.map(k => {
 }).sort((a, b) => b.okunma - a.okunma || a.baslik.localeCompare(b.baslik, 'tr'));
 const description='Adliyelerin yargı çevresi, ağır ceza merkezi ve bölge adliye mahkemesi bağlantılarını yer adına göre bulun.';
 ---
-<Layout title="Adli çevre ve adliye yargı çevreleri | 657.com.tr" description={description} path="/adlicevre/">
+<Layout title="Adli çevre ve adliye yargı çevreleri | 657.com.tr" description={description} path="/adlicevre/" keywords={adliAnahtarlari}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/">Bütün araçlar</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Adli çevre</h1><p>{adliKayitlar.length.toLocaleString('tr-TR')} adliye kaydı. Yer adını yazarak bağlı yargı çevresini bulun.</p></div></div></div></header>
  <div class="container page">
   

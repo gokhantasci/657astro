@@ -5,6 +5,7 @@ date: "2026-01-27"
 updated: "2026-01-27"
 kategori: ["GYS & UDS", "Haber"]
 odakAnahtar: "görevde yükselme"
+hedefAnahtarlar: ["görevde yükselme", "mülakat soruları", "personel alımı"]
 etiketler: ["görevde yükselme", "mülakat soruları", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sozlu-sinavina-gireceklerin-tarihleri-belirlendi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

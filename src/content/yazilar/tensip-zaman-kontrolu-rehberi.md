@@ -5,6 +5,7 @@ date: "2026-04-24"
 updated: "2026-04-24"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "tensip zaman kontrolü"
+hedefAnahtarlar: ["tensip zaman kontrolü", "teftiş", "dilekçe şablonları"]
 etiketler: ["teftiş", "dilekçe şablonları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/tensip-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"

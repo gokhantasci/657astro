@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "HSK"]
 odakAnahtar: "aym kararları"
+hedefAnahtarlar: ["aym kararları", "adalet bakanlığı"]
 etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/anayasa-mahkemesi-uyeligine-metin-kiratli-secildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

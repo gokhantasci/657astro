@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "mübaşir nedir"
+hedefAnahtarlar: ["mübaşir nedir", "görevde yükselme", "mülakat soruları"]
 etiketler: ["görevde yükselme", "mülakat soruları", "personel alımı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/mubasir-nedir-atanma-sartlari-ozluk-haklari-ve-kariyer-imkanlari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

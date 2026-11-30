@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["AYM Kararı", "İçtihat"]
 odakAnahtar: "aym kararı"
+hedefAnahtarlar: ["aym kararı", "aym kararları", "adalet bakanlığı"]
 etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aym-karari-ek-savunma-dogrudan-saniga-verilmeli/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

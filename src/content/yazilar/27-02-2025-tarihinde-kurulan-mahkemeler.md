@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Mahkeme"]
 odakAnahtar: "27/02/2025 tarihinde kurulan mahkemeler"
+hedefAnahtarlar: ["27/02/2025 tarihinde kurulan mahkemeler", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/27-02-2025-tarihinde-kurulan-mahkemeler/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

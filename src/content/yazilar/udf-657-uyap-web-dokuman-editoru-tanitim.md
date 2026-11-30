@@ -4,6 +4,7 @@ description: "Java gerektirmeyen, %100 yerel ve ücretsiz UYAP Web Doküman Edit
 date: "2026-11-30"
 kategori: ["Haberler", "UYAP", "Araçlar", "Hukuk"]
 odakAnahtar: "udf.657.com.tr tanıtımı"
+hedefAnahtarlar: ["udf.657.com.tr tanıtımı", "görevde yükselme", "bilirkişi ücretleri"]
 etiketler: ["görevde yükselme", "bilirkişi ücretleri", "uyap", "udf editörü"]
 kaynak: "https://udf.657.com.tr/"
 gorsel: "./gorseller/kapak-udf-editor.jpg"

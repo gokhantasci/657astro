@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Faydalı"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "memur maaşı", "kıdem ve yolluk"]
 etiketler: ["zabıt katibi", "memur maaşı", "kıdem ve yolluk", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2025-yili-adliye-kesif-yollugu-tazminati-belirlendi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -4,6 +4,7 @@ description: "Ek ders, ücretli öğretmen, 4/D işçi, İLKSAN, muhtar ve beled
 date: "2026-11-28"
 kategori: ["Araçlar", "Maaş"]
 odakAnahtar: "kamu personeli hesaplama araçları"
+hedefAnahtarlar: ["kamu personeli hesaplama araçları", "memur maaşı", "kıdem ve yolluk"]
 etiketler: ["memur maaşı", "kıdem ve yolluk", "uygulama rehberi"]
 gorsel: "./gorseller/kapak-kamu-ek-odeme.jpg"
 gorselAlt: "Bordro çizelgesi, hesap makinesi ve madeni paralar"

@@ -5,6 +5,7 @@ date: "2025-12-26"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2026 bilirkişi ücret tarifesi"
+hedefAnahtarlar: ["2026 bilirkişi ücret tarifesi", "bilirkişi ücretleri", "yargı harçları"]
 etiketler: ["bilirkişi ücretleri", "yargı harçları"]
 kaynak: "https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/202512261409476202026 Yılı Bilirkişilik Asgari Ücret Tarifesi.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"

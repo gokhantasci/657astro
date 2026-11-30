@@ -4,6 +4,7 @@ description: "2026 yılı AAÜT maktu vekâlet ücretleri, nispi dilim oranları
 date: "2026-11-03"
 kategori: ["Tarifeler","Hukuk","Haberler"]
 odakAnahtar: "2026 avukatlık asgari ücret tarifesi"
+hedefAnahtarlar: ["2026 avukatlık asgari ücret tarifesi", "icra katibi", "avukatlık ücret tarifesi"]
 etiketler: ["icra katibi", "avukatlık ücret tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261103-3-1.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2026-05-16"
 updated: "2026-05-16"
 kategori: ["Araç Rehberleri", "Hukuk", "Hukuk Mahkemeleri Rehberleri", "Mahkeme", "Programlar"]
 odakAnahtar: "ayarlar"
+hedefAnahtarlar: ["ayarlar", "yargı harçları", "uygulama rehberi"]
 etiketler: ["yargı harçları", "uygulama rehberi"]
 kaynak: "https://657.com.tr/ayarlar-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2023-09-03"
 updated: "2026-11-24"
 kategori: ["Toplu Sözleşme", "Mevzuat", "Haberler"]
 odakAnahtar: "7. dönem toplu sözleşme"
+hedefAnahtarlar: ["7. dönem toplu sözleşme", "enflasyon farkı", "emekli maaşı"]
 etiketler: ["enflasyon farkı", "emekli maaşı", "toplu sözleşme", "uzlaştırmacı tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/09/20230903-18.pdf"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

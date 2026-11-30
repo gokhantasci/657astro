@@ -5,6 +5,7 @@ date: "2025-12-08"
 updated: "2025-12-08"
 kategori: ["Tarifeler"]
 odakAnahtar: "2025 tebligat ücretleri"
+hedefAnahtarlar: ["2025 tebligat ücretleri", "tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları"]
 kaynak: "https://657.com.tr/15-12-2025-tarihin-gecerli-olmak-uzere-kep-ucretleri-degisecek/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

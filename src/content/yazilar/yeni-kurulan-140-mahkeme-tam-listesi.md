@@ -5,6 +5,7 @@ date: "2026-06-05"
 updated: "2026-06-05"
 kategori: ["Adalet Bakanlığı"]
 odakAnahtar: "hukuk ve yargı"
+hedefAnahtarlar: ["hukuk ve yargı", "adalet bakanlığı"]
 etiketler: ["hukuk ve yargı", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/yeni-kurulan-140-mahkeme-tam-listesi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

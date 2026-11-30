@@ -1,0 +1,561 @@
+{
+  "surum": "2026-12-01",
+  "kural": "Site geneli, her dikey, her hizmet, her araç ve her haber/rehber yazısı için en fazla 3 (1..3) hedef anahtar kelime tanımlanır.",
+  "siteGeneli": {
+    "anaHedefler": [
+      "memur maaş hesaplama",
+      "yargı harcı hesaplama",
+      "on parmak klavye sınavı"
+    ],
+    "konuKümeleri": [
+      "Memur maaşı, zam ve 6 aylık enflasyon farkı hesaplama",
+      "Yargı harçları, nispi vekâlet ücreti, kesinleşme ve hukuki süre hesabı",
+      "Zabıt katibi ve CTE 3 dakikalık F/Q klavye sınavı, dikte ve 521 resmî metin",
+      "Adliye teftiş kontrolü, karar defteri ve UYAP JSON denetim araçları",
+      "Kurulumsuz tarayıcı UDF editörü, birleştirici ve dönüştürücü",
+      "Görevde yükselme sınavı (GYS) ve adliye mülakat hazırlık platformu",
+      "Türkiye yargı çevresi, kamu misafirhaneleri, hukuk sözlüğü ve UDF dilekçe şablonları"
+    ]
+  },
+  "dikeyler": [
+    {
+      "id": "maas-enflasyon",
+      "ad": "Memur Maaşı, Enflasyon Farkı ve Özlük Hesaplamaları",
+      "hedefAnahtarlar": [
+        "memur maaş hesaplama",
+        "enflasyon farkı hesaplama",
+        "emekli memur maaşı"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "Memurlar.net Maaş Robotu",
+          "alanAdi": "memurlar.net",
+          "gucluYon": "Yüksek marka otoritesi, güncel haber akışı ve hızlı dönemsel zam tabloları",
+          "zayifYon": "Tek ekranlı uzun formlar, 5434/5510 ayrımı ve TCMB senaryo simülasyonu sınırlı"
+        },
+        {
+          "ad": "Özkansoft / ENOHEP & Mutemet Araçları",
+          "alanAdi": "ozkansoft.com",
+          "gucluYon": "Saymanlık ve mutemetlerin aşina olduğu bordro kırılımı",
+          "zayifYon": "Eski arayüz, mobil uyumsuzluğu ve masaüstü/Excel bağımlılığı"
+        },
+        {
+          "ad": "MemuRobotu & MemurPedia",
+          "alanAdi": "memurobotu.com",
+          "gucluYon": "Sade başlangıç formu ve temel unvan kapsamı",
+          "zayifYon": "14 günlük katsayı farkı, 68/B, lojman ve tazminat farkı gibi niş araçlardan yoksun"
+        }
+      ],
+      "farkimiz": [
+        "308+ ünvanlı kadrolu, 4/B sözleşmeli ve 5434/5510 emekli maaşının tek standart motorla hesaplanması",
+        "TCMB beklenti anketi destekli canlı enflasyon farkı ve 14 günlük maaş farkı simülasyonu",
+        "Sunucusuz tarayıcı içi hesaplama ile mutlak veri gizliliği"
+      ],
+      "seoOncelikleri": [
+        "Başlık ve H1 içinde yıl + 'memur maaş hesaplama' / 'enflasyon farkı hesaplama' netliği",
+        "Unvan dizini (/memur-maas-hesaplama/<unvan>/) ve aylık TÜİK haberlerinden araçlara çift yönlü iç link",
+        "WebApplication + FAQPage JSON-LD ile derece, kademe, ek gösterge sorularını yakalama"
+      ]
+    },
+    {
+      "id": "onparmak-katiplik",
+      "ad": "On Parmak Klavye Sınavı, Dersler ve Kâtiplik Metinleri",
+      "hedefAnahtarlar": [
+        "on parmak klavye sınavı",
+        "zabıt katibi klavye sınavı",
+        "katiplik metinleri"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "M5 Bilişim",
+          "alanAdi": "m5bilisim.com",
+          "gucluYon": "Türkiye'de köklü klavye sınavı markası, ms tuş/parmak/ikili vuruş ısı haritası ve ikili analiz",
+          "zayifYon": "Reklam yoğunluğu, eski sayfa tasarımı ve 2025-2026 güncel CTE/PGM anlam bütünlüğü kuralı eksikliği"
+        },
+        {
+          "ad": "Hızlı Parmak",
+          "alanAdi": "hizliparmak.com",
+          "gucluYon": "Satır içi yazma, zen modu, kelime tamamlama, kelime bloğu ve tek kelime gibi zengin alıştırma modları",
+          "zayifYon": "Sınav sonuç tutanağı ve 19 derslik yapılandırılmış F/Q Daktilografi müfredatı dar"
+        },
+        {
+          "ad": "Katip Online",
+          "alanAdi": "katiponline.com",
+          "gucluYon": "Kâtiplik odaklı forum ve topluluk trafiği",
+          "zayifYon": "Sesli dikte, canlı oda rekabeti ve kurumsal arşiv birliği yok"
+        }
+      ],
+      "farkimiz": [
+        "2019–2026 yıllarına ait 521 resmî PGM, CTE ve HSK metninin eksiksiz arşivi",
+        "Resmî 2025-2026 Adalet Bakanlığı %25 anlam bütünlüğü + 22 atlanan kelime denetimi ve salon sesi simülasyonu",
+        "6 çalışma modu (Satır içi, Zen, Kelime Tamamlama, Kelime Bloğu, Zor Mod, Hatasız Mod), ms klavye/parmak ısı haritası ve 19 F/Q ders müfredatı"
+      ],
+      "seoOncelikleri": [
+        "onparmak.657.com.tr ve /on-parmak/ sayfasında 'on parmak çalışma', 'zabıt katibi', 'icra katibi', 'katiplik metinleri' öbeklerini taşıma",
+        "Metin arşivi yazılarından ?id=<metin> ile doğrudan ilgili metni sınava yükleyen derin linkler",
+        "PlatformSayacSeridi sosyal kanıtı ve WebApplication JSON-LD 'about/keywords' etiketlemesi"
+      ]
+    },
+    {
+      "id": "udf-belge",
+      "ad": "UDF Editörü, Dönüştürücü ve Hazır Dilekçe Şablonları",
+      "hedefAnahtarlar": [
+        "udf editörü",
+        "uyap udf açma",
+        "udf dilekçe şablonları"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "Adalet Bakanlığı UYAP Doküman Editörü",
+          "alanAdi": "uyap.gov.tr",
+          "gucluYon": "Resmî masaüstü e-imza destekli düzenleyici",
+          "zayifYon": "Java kurulum zorunluluğu, mobilde ve macOS/Linux'ta açılış sorunları"
+        },
+        {
+          "ad": "udf.web.tr / udf.org.tr / Talha Yayla",
+          "alanAdi": "udf.web.tr",
+          "gucluYon": "Hızlı tarayıcı içi UDF görüntüleme ve PDF çeviri",
+          "zayifYon": "Çoklu UDF birleştirme, düzenleme, koyu tema, WordPress eklentisi ve hazır dilekçe kütüphanesi eksikliği"
+        }
+      ],
+      "farkimiz": [
+        "Java kurmadan tarayıcıda UDF açma, zengin metin düzenleme, birleştirme ve DOCX/PDF/HTML dönüştürme",
+        "22 düzenlenebilir hukuk/icra dilekçe şablonunun anında UDF veya DOCX indirilmesi",
+        "Harici sunucuya dosya yüklemeden yerel ZIP/XML işleme"
+      ],
+      "seoOncelikleri": [
+        "udf.657.com.tr ve /udf-editor/, /udf-goruntuleyici/, /udf-donusturucu/, /udf-birlestirme/ URL'lerinde temiz niyet ayrımı",
+        "Dilekçe haber yazıları ile /dilekce-sablonlari/ arasında güçlü iç link ağı"
+      ]
+    },
+    {
+      "id": "yargi-harclar",
+      "ad": "Yargı Harçları, Vekâlet Ücreti, Kesinleşme ve Hukuki Süreler",
+      "hedefAnahtarlar": [
+        "yargı harcı hesaplama",
+        "nispi vekalet ücreti",
+        "kesinleşme hesabı"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "Türkiye Barolar Birliği (TBB) & HukukSoft",
+          "alanAdi": "barobirlik.org.tr",
+          "gucluYon": "Avukatlar arasında yüksek güvenilirlik ve tarife duyuruları",
+          "zayifYon": "Adli tatil/resmî tatil otomatik öteleme, 13 dava sonucu senaryosu ve paylaşılabilir URL yok"
+        },
+        {
+          "ad": "Av. Emre Arslan / İmer Hukuk / Hansoft",
+          "alanAdi": "imer.av.tr",
+          "gucluYon": "Tekil makale + küçük hesaplayıcılar",
+          "zayifYon": "Güncel Harçlar Kanunu + AAÜT + CMK + Bilirkişi + Tanık + Uzlaştırma tarife arşivinin tümünü aynı çatı altında sunamıyor"
+        }
+      ],
+      "farkimiz": [
+        "Adli tatil (20 Temmuz – 31 Ağustos) ve resmî tatilleri otomatik kaydıran kesinleşme/süre motoru",
+        "1993–2026 tarihli tüm AAÜT, CMK, harç ve gider tarifelerine dayalı şeffaf kalem kalem döküm",
+        "Tam kabul, kısmen kabul, red, feragat, sulh ve nafaka gibi 13 farklı hüküm senaryosunun hazır hesabı"
+      ],
+      "seoOncelikleri": [
+        "Her harç ve tarife yazısından ilgili hesaplayıcıya bağlamsal CTA",
+        "Dava zamanaşımı (TCK 66-67) ve infaz/yatar araçları için güncel yüksek hacimli aramaları yakalama"
+      ]
+    },
+    {
+      "id": "teftis-kalem",
+      "ad": "Adliye Teftiş Kontrolü ve Yazı İşleri Denetim Araçları",
+      "hedefAnahtarlar": [
+        "adliye teftiş kontrolü",
+        "uyap teftiş araçları",
+        "yazı işleri denetimi"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "İç Kurum Excel Makroları ve Forum Paylaşımları",
+          "alanAdi": "uyap-topluluklari",
+          "gucluYon": "Kalem personeli arasında geleneksel VBA tabloları",
+          "zayifYon": "Sürüm bozulması, gizlilik riski, UYAP JSON/UDF uyumu ve karar defteri otomasyonunun olmaması"
+        }
+      ],
+      "farkimiz": [
+        "657.com.tr Türkiye'de benzersiz olarak 17 adet adliye kalem/teftiş denetim aracını (Karar Defteri, İstinaf Defteri, İddianame, Tensip, BYU, Harç Tahsil, JRobot) tek portalda ücretsiz sunar",
+        "Verilerin tarayıcı belleği dışına çıkmadan UYAP export tablolarını denetlemesi"
+      ],
+      "seoOncelikleri": [
+        "'jrobot', 'harctahsilkontrol', 'karar defteri kontrolü', 'adliye teftiş' niş aramalarında %100 otorite koruması",
+        "Teftiş kategorisinden /teftis/ ve ilgili kontrol listelerine yönlendirme"
+      ]
+    },
+    {
+      "id": "gys-mulakat",
+      "ad": "Görevde Yükselme Sınavı (GYS) ve Mülakat Hazırlık",
+      "hedefAnahtarlar": [
+        "görevde yükselme sınavı",
+        "gys çıkmış sorular",
+        "zabıt katibi mülakat soruları"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "KamuSınav / TerfiGYS / GYS Adalet",
+          "alanAdi": "kamusinav.com",
+          "gucluYon": "Ücretli soru bankaları ve deneme paketleri",
+          "zayifYon": "Paywall (üyelik/ücret duvarı), eski mevzuat soruları ve sesli kart eksikliği"
+        },
+        {
+          "ad": "Memurlar.net Sınav",
+          "alanAdi": "sinav.memurlar.net",
+          "gucluYon": "Geniş genel kültür arşivi",
+          "zayifYon": "Adalet Bakanlığı, Yazı İşleri Müdürlüğü ve unvan bazlı mevzuat ayrımı zayıf"
+        }
+      ],
+      "farkimiz": [
+        "Tamamen ücretsiz, üyelik gerektirmeyen bakanlık/unvan ağacı ve mevzuat odaklı soru-cevaplar",
+        "Anlık canlı deneme, yazdırılabilir PDF kitapçık ve sesli kart modu",
+        "Çıkmış mülakat soruları arşiviyle sözlü sınav desteği"
+      ],
+      "seoOncelikleri": [
+        "gys.657.com.tr ve /cikmis-mulakat-sorulari/ üzerinde unvan/kurum niyetli uzun kuyruk sorular",
+        "Duyuru haberlerinden ilgili GYS başlığına ve mülakat havuzuna iç link"
+      ]
+    },
+    {
+      "id": "kamu-kaynak",
+      "ad": "Hukuk Sözlüğü, Adli Çevre ve Kamu Misafirhaneleri",
+      "hedefAnahtarlar": [
+        "kamu misafirhaneleri",
+        "adli çevre sorgulama",
+        "hukuk sözlüğü"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "Misafirhane Rehber Siteleri & SGK/MEB Listeleri",
+          "alanAdi": "kamumisafirhaneleri.org",
+          "gucluYon": "İl bazlı listeler",
+          "zayifYon": "Güncel olmayan telefonlar, interaktif Türkiye haritası eksikliği ve hakimevi/adliye sosyal tesis ayrımının zayıflığı"
+        },
+        {
+          "ad": "Genel Sözlük ve Yargı Çevresi PDF'leri",
+          "alanAdi": "hsk.gov.tr",
+          "gucluYon": "Resmî PDF/karar kaynağı",
+          "zayifYon": "İlçe veya mahalle adından doğrudan hangi ağır ceza/adli yargı çevresine bağlı olduğunu anında göstermez"
+        }
+      ],
+      "farkimiz": [
+        "İnteraktif haritalı Türkiye Kamu Misafirhaneleri dizini (hakimevleri, polisevleri, öğretmenevleri)",
+        "HSK kararlarına göre anlık ilçe-mahkeme yargı çevresi sorgulama (/adlicevre/ + /yargi-haritasi/)",
+        "Aranabilir Latince & Türkçe Hukuk Sözlüğü"
+      ],
+      "seoOncelikleri": [
+        "Yargı çevresi HSK haberlerinden /adlicevre/ ve /yargi-haritasi/ sayfalarına doğrudan link",
+        "Hakimevi / misafirhane haberlerinden harita aracına yönlendirme"
+      ]
+    },
+    {
+      "id": "hizli-okuma-ai",
+      "ad": "Anlayarak Hızlı Okuma ve Yerel Yapay Zeka Asistanı",
+      "hedefAnahtarlar": [
+        "anlayarak hızlı okuma",
+        "okuma hızı testi",
+        "tarayıcı yapay zeka asistanı"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "M5 Bilişim Hızlı Okuma & AnlayarakHızlıOku",
+          "alanAdi": "m5bilisim.com",
+          "gucluYon": "Bilinirlik ve temel göz egzersizleri",
+          "zayifYon": "24 egzersizi ve anlama testini modern dikkati dağıtmayan bir arayüzde ücretsiz sunamama"
+        }
+      ],
+      "farkimiz": [
+        "24 göz, görme alanı ve blok okuma egzersizi + KPM okuma hızı & anlama testi tamamen ücretsiz",
+        "WebGPU/ONNX destekli kurulumsuz ve gizlilik odaklı tarayıcı içi hukuk/asistan sohbeti (/asistan/)"
+      ],
+      "seoOncelikleri": [
+        "Egzersiz sayfalarının kategori indeksiyle kümelenmesi ve schema.org WebApplication etiketleri"
+      ]
+    },
+    {
+      "id": "gunluk-hesaplamalar",
+      "ad": "Günlük Finans, Sınav, Matematik ve Tarih Hesaplamaları",
+      "hedefAnahtarlar": [
+        "kpss puan hesaplama",
+        "kredi hesaplama",
+        "kdv ve yüzde hesaplama"
+      ],
+      "anaRakipler": [
+        {
+          "ad": "Hesaplama.NET",
+          "alanAdi": "hesaplama.net",
+          "gucluYon": "Çok yüksek arama hacmi, köklü domain otoritesi ve sade kategoriler",
+          "zayifYon": "Yoğun görüntülü reklam ve kamu/hukuk uzmanlık alanıyla bağ kopukluğu"
+        },
+        {
+          "ad": "Hesapkurdu / Hangikredi",
+          "alanAdi": "hesapkurdu.com",
+          "gucluYon": "Finansal ürün karşılaştırması",
+          "zayifYon": "Banka teklif odaklı yönlendirme, reklam ve genel kamu/sınav araçlarının yokluğu"
+        }
+      ],
+      "farkimiz": [
+        "Reklamsız, tek tuşla paylaşılabilir URL üreten 60+ hızlı tarayıcı aracı",
+        "KPSS/ALES/YDS/OBP ve KDV/faiz/tarih farkı araçlarının kamu adaylarının tek durağı olan 657.com.tr içinde yer alması"
+      ],
+      "seoOncelikleri": [
+        "Her /hesaplamalar/<arac>/ sayfasında hedef 3 anahtar kelime, formül özeti ve ilgili kamu araçlarına çapraz link"
+      ]
+    }
+  ],
+  "hizmetler": [
+    {
+      "id": "anasayfa",
+      "ad": "657.com.tr Anasayfa",
+      "yol": "/",
+      "anahtarKelimeler": [
+        "memur maaş hesaplama",
+        "yargı harcı hesaplama",
+        "adliye teftiş araçları"
+      ],
+      "rakipler": ["memurlar.net", "hesaplama.net", "m5bilisim.com"],
+      "farkimiz": "Kamu, hukuk, teftiş ve on parmak araçlarını tek reklamsız portalda birleştirir."
+    },
+    {
+      "id": "araclar",
+      "ad": "Tüm Hesaplama ve Denetim Araçları Kataloğu",
+      "yol": "/araclar/",
+      "anahtarKelimeler": [
+        "kamu hesaplama araçları",
+        "hukuk hesaplama araçları",
+        "adliye teftiş araçları"
+      ],
+      "rakipler": ["hesaplama.net", "barobirlik.org.tr", "memurlar.net"],
+      "farkimiz": "203 aracın tamamını kategori filtresi ve anlık arama ile tarayıcıda sunar."
+    },
+    {
+      "id": "memur-maas",
+      "ad": "Memur Maaş Hesaplama Robotu",
+      "yol": "/memur-maas-hesaplama/",
+      "anahtarKelimeler": [
+        "memur maaş hesaplama",
+        "kadrolu memur maaşı",
+        "2026 memur maaşı"
+      ],
+      "rakipler": ["memurlar.net", "ozkansoft.com", "memurobotu.com"],
+      "farkimiz": "308+ ünvan, derece-kademe, vergi dilimi ve aile yardımı kırılımı ile şeffaf bordro."
+    },
+    {
+      "id": "enflasyon-farki",
+      "ad": "Enflasyon Farkı Hesaplama Robotu",
+      "yol": "/enflasyon-farki-hesaplama-robotu/",
+      "anahtarKelimeler": [
+        "enflasyon farkı hesaplama",
+        "memur enflasyon farkı",
+        "6 aylık enflasyon farkı"
+      ],
+      "rakipler": ["memurlar.net", "memurpedia.com", "uzmanmutemet.com"],
+      "farkimiz": "TÜİK verileriyle TCMB piyasa katılımcıları anketi senaryo karşılaştırması."
+    },
+    {
+      "id": "onparmak",
+      "ad": "On Parmak Klavye Sınavı Platformu",
+      "yol": "https://onparmak.657.com.tr/",
+      "anahtarKelimeler": [
+        "on parmak klavye sınavı",
+        "zabıt katibi klavye sınavı",
+        "katiplik metinleri"
+      ],
+      "rakipler": ["m5bilisim.com", "hizliparmak.com", "katiponline.com"],
+      "farkimiz": "521 resmî PGM/CTE metni, %25 anlam bütünlüğü kontrolü ve 6 çalışma modu."
+    },
+    {
+      "id": "onparmak-dersler",
+      "ad": "On Parmak F ve Q Klavye Dersleri",
+      "yol": "https://onparmak.657.com.tr/dersler/",
+      "anahtarKelimeler": [
+        "on parmak çalışma",
+        "f klavye dersleri",
+        "q klavye dersleri"
+      ],
+      "rakipler": ["m5bilisim.com", "hizliparmak.com", "typingclub.com"],
+      "farkimiz": "TS 2117 F Klavye Daktilografi müfredatı ve Q klavye için 19 interaktif ders."
+    },
+    {
+      "id": "gys",
+      "ad": "Görevde Yükselme Sınavı (GYS) Platformu",
+      "yol": "https://gys.657.com.tr/",
+      "anahtarKelimeler": [
+        "görevde yükselme sınavı",
+        "gys çıkmış sorular",
+        "ünvan değişikliği sınavı"
+      ],
+      "rakipler": ["kamusinav.com", "terfigys.com", "sinav.memurlar.net"],
+      "farkimiz": "Üyelik gerektirmeden bakanlık/unvan bazlı mevzuat testleri ve sesli kartlar."
+    },
+    {
+      "id": "udf",
+      "ad": "UDF Editör, Görüntüleyici ve Dönüştürücü",
+      "yol": "https://udf.657.com.tr/",
+      "anahtarKelimeler": [
+        "udf editörü",
+        "uyap udf açma",
+        "udf dönüştürücü"
+      ],
+      "rakipler": ["udf.web.tr", "udf.org.tr", "talhayayla.av.tr"],
+      "farkimiz": "Kurulumsuz ve koyu tema destekli tam düzenleme, birleştirme ve PDF/DOCX dışa aktarım."
+    },
+    {
+      "id": "dikte",
+      "ad": "Zabıt Kâtipliği Dikte Platformu",
+      "yol": "https://dikte.657.com.tr/",
+      "anahtarKelimeler": [
+        "zabıt katibi dikte",
+        "sesli klavye çalışma",
+        "on parmak dikte"
+      ],
+      "rakipler": ["m5bilisim.com", "katiponline.com"],
+      "farkimiz": "Kelime hızına uyarlanan Türkçe sesli dikte ve anlık doğruluk analizi."
+    },
+    {
+      "id": "barkod",
+      "ad": "UYAP ve Adliye Barkod Okuyucu",
+      "yol": "https://barkod.657.com.tr/",
+      "anahtarKelimeler": [
+        "adliye barkod okuyucu",
+        "uyap evrak barkod",
+        "qr kod okuyucu"
+      ],
+      "rakipler": ["turkiye.gov.tr", "barkod okuyucu uygulamaları"],
+      "farkimiz": "UYAP evrak ve tebligat barkodlarını kurulumsuz kamera/dosya ile okuma."
+    },
+    {
+      "id": "hukuk-sozlugu",
+      "ad": "Hukuk ve Mevzuat Sözlüğü",
+      "yol": "/hukuk-sozlugu/",
+      "anahtarKelimeler": [
+        "hukuk sözlüğü",
+        "hukuki terimler",
+        "latince hukuk terimleri"
+      ],
+      "rakipler": ["sozluk.gov.tr", "hukukihaber.net", "barobirlik.org.tr"],
+      "farkimiz": "Anında filtrelenen güncel Türkçe ve Latince yargı/teftiş kavramları arşivi."
+    },
+    {
+      "id": "mulakat",
+      "ad": "Çıkmış Mülakat Soruları Havuzu",
+      "yol": "/cikmis-mulakat-sorulari/",
+      "anahtarKelimeler": [
+        "zabıt katibi mülakat soruları",
+        "ikm mülakat soruları",
+        "gys mülakat soruları"
+      ],
+      "rakipler": ["memurlar.net", "kamupersoneli.net", "gysadalet.com"],
+      "farkimiz": "Kurum ve unvan filtresiyle geçmiş komisyon mülakat sorularına tek tık erişim."
+    },
+    {
+      "id": "adlicevre",
+      "ad": "Adli Çevre ve Yargı Yetkisi Sorgulama",
+      "yol": "/adlicevre/",
+      "anahtarKelimeler": [
+        "adli çevre sorgulama",
+        "hangi adliyeye bağlı",
+        "türkiye yargı çevresi"
+      ],
+      "rakipler": ["hsk.gov.tr", "adalet.gov.tr"],
+      "farkimiz": "İl ve ilçe bazında ağır ceza merkezi, BAM ve BİM bağlılığını saniyeler içinde gösterir."
+    },
+    {
+      "id": "kamu-misafirhaneleri",
+      "ad": "Türkiye Kamu Misafirhaneleri Haritası",
+      "yol": "/kamu-misafirhaneleri/",
+      "anahtarKelimeler": [
+        "kamu misafirhaneleri",
+        "hakimevi ve adliye misafirhanesi",
+        "öğretmenevi haritası"
+      ],
+      "rakipler": ["kamumisafirhaneleri.org", "ogretmenevi listeleri"],
+      "farkimiz": "İl ve kurum türüne göre filtrelenen interaktif Türkiye sosyal tesis haritası."
+    },
+    {
+      "id": "dilekce-sablonlari",
+      "ad": "Hazır Dilekçe Şablonları (UDF / DOCX)",
+      "yol": "/dilekce-sablonlari/",
+      "anahtarKelimeler": [
+        "udf dilekçe şablonları",
+        "mahkeme dilekçe örneği",
+        "hazır dava dilekçesi"
+      ],
+      "rakipler": ["barobirlik.org.tr", "hukukihaber.net", "dilekceornegi.net"],
+      "farkimiz": "22 güncel mahkeme/icra dilekçesini doğrudan düzenlenebilir UDF veya DOCX üretir."
+    },
+    {
+      "id": "hizli-okuma",
+      "ad": "Anlayarak Hızlı Okuma Platformu",
+      "yol": "/hizli-okuma/",
+      "anahtarKelimeler": [
+        "anlayarak hızlı okuma",
+        "hızlı okuma egzersizleri",
+        "okuma hızı testi"
+      ],
+      "rakipler": ["m5bilisim.com", "anlayarakhizlioku.com"],
+      "farkimiz": "24 bilimsel göz egzersizi ve KPM anlama testini üyelik olmadan ücretsiz sunar."
+    },
+    {
+      "id": "asistan",
+      "ad": "Yerel Yapay Zeka ve Hukuk Asistanı",
+      "yol": "/asistan/",
+      "anahtarKelimeler": [
+        "tarayıcı yapay zeka asistanı",
+        "ücretsiz ai sohbet",
+        "offline yapay zeka"
+      ],
+      "rakipler": ["chatgpt.com", "hukuk ai araçları"],
+      "farkimiz": "WebGPU ile tamamen kullanıcının cihazında çalışan veri sızıntısız model."
+    },
+    {
+      "id": "hesaplamalar",
+      "ad": "Günlük Hesaplama Araçları",
+      "yol": "/hesaplamalar/",
+      "anahtarKelimeler": [
+        "online hesaplama araçları",
+        "kpss puan hesaplama",
+        "kredi ve faiz hesaplama"
+      ],
+      "rakipler": ["hesaplama.net", "hesapkurdu.com"],
+      "farkimiz": "KPSS, ALES, faiz, KDV ve tarih hesaplamalarını reklamsız tek hızda sunar."
+    },
+    {
+      "id": "yargilama-ve-harclar",
+      "ad": "Yargı Harçları ve Hukuk Hesaplamaları",
+      "yol": "/bolum/yargi/",
+      "anahtarKelimeler": [
+        "yargı harcı hesaplama",
+        "nispi vekalet ücreti",
+        "kesinleşme hesabı"
+      ],
+      "rakipler": ["barobirlik.org.tr", "imer.av.tr", "hukuksoft.com"],
+      "farkimiz": "Adli tatil, resmî tatil ve AAÜT/Harçlar Kanunu geçmiş tarifelerini yerleşik işler."
+    },
+    {
+      "id": "teftis",
+      "ad": "Adliye Teftiş ve Denetim Araçları",
+      "yol": "/bolum/teftis/",
+      "anahtarKelimeler": [
+        "adliye teftiş kontrolü",
+        "uyap teftiş araçları",
+        "yazı işleri denetimi"
+      ],
+      "rakipler": ["kurumsal excel makroları"],
+      "farkimiz": "UYAP veri dökümlerini tarayıcı dışına çıkarmadan anında teftişten geçirir."
+    },
+    {
+      "id": "yazilar",
+      "ad": "Haberler, Mevzuat ve Uygulama Rehberleri",
+      "yol": "/yazilar/",
+      "anahtarKelimeler": [
+        "memur ve adalet haberleri",
+        "mevzuat rehberleri",
+        "enflasyon ve maaş haberleri"
+      ],
+      "rakipler": ["memurlar.net", "hukukihaber.net", "adaletbiz.com"],
+      "farkimiz": "Her haberi hesaplama aracına, resmî kaynağa ve en fazla 3 odak etikete bağlar."
+    }
+  ]
+}

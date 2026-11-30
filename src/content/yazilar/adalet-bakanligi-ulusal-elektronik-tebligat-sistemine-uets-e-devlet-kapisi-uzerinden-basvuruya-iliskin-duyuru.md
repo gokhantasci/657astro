@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Diğer İlanlar"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "adalet bakanlığı"]
 etiketler: ["tebligat ücretleri", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-ulusal-elektronik-tebligat-sistemine-uets-e-devlet-kapisi-uzerinden-basvuruya-iliskin-duyuru/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

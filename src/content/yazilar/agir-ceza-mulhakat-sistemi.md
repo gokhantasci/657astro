@@ -5,6 +5,7 @@ date: "2026-02-04"
 updated: "2026-02-04"
 kategori: ["Programlar"]
 odakAnahtar: "ağır ceza mülhakat sistemi"
+hedefAnahtarlar: ["ağır ceza mülhakat sistemi", "ceza infaz", "adalet bakanlığı"]
 etiketler: ["ceza infaz", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/agir-ceza-mulhakat-sistemi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2026-05-09"
 updated: "2026-05-09"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "udf dönüştürücü"
+hedefAnahtarlar: ["udf dönüştürücü", "udf editörü", "uygulama rehberi"]
 etiketler: ["udf editörü", "uygulama rehberi"]
 kaynak: "https://657.com.tr/udf-donusturucu-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

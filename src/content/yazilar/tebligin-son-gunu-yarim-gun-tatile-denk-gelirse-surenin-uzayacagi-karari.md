@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2026-10-29"
 kategori: ["Mevzuat"]
 odakAnahtar: "tebligat ücretleri"
+hedefAnahtarlar: ["tebligat ücretleri", "kesinleşme"]
 etiketler: ["tebligat ücretleri", "kesinleşme"]
 kaynak: "https://657.com.tr/tebligin-son-gunu-yarim-gun-tatile-denk-gelirse-surenin-uzayacagi-karari/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

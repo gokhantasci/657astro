@@ -5,6 +5,7 @@ date: "2026-11-24"
 updated: "2026-11-24"
 kategori: ["Faydalı", "Duyuru"]
 odakAnahtar: "görevde yükselme"
+hedefAnahtarlar: ["görevde yükselme", "mülakat soruları", "personel alımı"]
 etiketler: ["görevde yükselme", "mülakat soruları", "personel alımı", "kesinleşme"]
 kaynak: "https://pgm.adalet.gov.tr/Home/TumHaberler/1"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

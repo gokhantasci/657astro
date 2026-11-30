@@ -5,6 +5,7 @@ date: "2026-11-24"
 updated: "2026-11-24"
 kategori: ["Faydalı"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "görevde yükselme", "mülakat soruları"]
 etiketler: ["zabıt katibi", "görevde yükselme", "mülakat soruları", "adalet bakanlığı"]
 kaynak: "https://pgm.adalet.gov.tr/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

@@ -5,6 +5,7 @@ date: "2026-01-08"
 updated: "2026-01-08"
 kategori: ["Tarifeler"]
 odakAnahtar: "2026 avukatlık asgari ücret tarifesi"
+hedefAnahtarlar: ["2026 avukatlık asgari ücret tarifesi", "avukatlık ücret tarifesi", "yargı harçları"]
 etiketler: ["avukatlık ücret tarifesi", "yargı harçları"]
 kaynak: "https://657.com.tr/2026-yili-avukatlik-asgari-ucret-tarifesinde-guncelleme/"
 gorsel: "./gorseller/kapak-maas.jpg"

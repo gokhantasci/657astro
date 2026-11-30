@@ -5,6 +5,7 @@ date: "2026-05-25"
 updated: "2026-05-25"
 kategori: ["AYM Kararı"]
 odakAnahtar: "aym’den cmk 134 kararı"
+hedefAnahtarlar: ["aym’den cmk 134 kararı", "aym kararları", "adalet bakanlığı"]
 etiketler: ["aym kararları", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/aymden-cmk-134-karari-bilgisayarlarda-arama-ve-elkoyma-hukumleri-iptal-edildi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

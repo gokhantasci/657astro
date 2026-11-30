@@ -28,6 +28,7 @@ interface Props {
   manifest: string;
   nav: SubdomainNavItem[];
   jsonLd?: Record<string, unknown>[];
+  keywords?: string[];
 }
 
 const {
@@ -40,7 +41,37 @@ const {
   manifest,
   nav,
   jsonLd = [],
+  keywords = [],
 } = Astro.props;
+
+const hedefKelimeler = keywords.map(k => k.trim()).filter(Boolean).slice(0, 3);
+const zenginLd = hedefKelimeler.length
+  ? [
+      ...jsonLd.map(j =>
+        j['@type'] === 'WebApplication'
+          ? {
+              ...j,
+              keywords: j.keywords ?? hedefKelimeler.join(', '),
+              about: j.about ?? hedefKelimeler.map(name => ({ '@type': 'Thing', name })),
+            }
+          : j,
+      ),
+      ...(jsonLd.some(j => j['@type'] === 'WebPage')
+        ? []
+        : [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'WebPage',
+              url: canonical,
+              name: title,
+              description,
+              inLanguage: 'tr-TR',
+              keywords: hedefKelimeler.join(', '),
+              about: hedefKelimeler.map(name => ({ '@type': 'Thing', name })),
+            },
+          ]),
+    ]
+  : jsonLd;
 
 const analitik = ayarlar.site.analitik;
 const aktifYol = new URL(canonical).pathname;
@@ -69,7 +100,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   <meta name="twitter:title" content={title}/>
   <meta name="twitter:description" content={description}/>
   <meta name="twitter:image" content={socialImage}/>
-  {jsonLd.map(j => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, '\\u003c')}/>)}
+  {zenginLd.map(j => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, '\\u003c')}/>)}
   <script is:inline>
    (function(){
     document.documentElement.classList.add('js');

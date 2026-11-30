@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber"]
 odakAnahtar: "uzlaştırmacı tarifesi"
+hedefAnahtarlar: ["uzlaştırmacı tarifesi", "dilekçe şablonları", "aile ve medeni hukuk"]
 etiketler: ["uzlaştırmacı tarifesi", "dilekçe şablonları", "aile ve medeni hukuk", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/uzlastirmaci-kimlik-karti-ucretleri/"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

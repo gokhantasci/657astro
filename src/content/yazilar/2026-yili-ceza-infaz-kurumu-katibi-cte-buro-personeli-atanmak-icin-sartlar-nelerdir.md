@@ -4,6 +4,7 @@ description: "2026 yılı CTE Büro Personeli (Ceza İnfaz Kurumu Kâtibi) atanm
 date: "2026-11-24"
 kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 etiketler: ["zabıt katibi", "katiplik metinleri", "klavye sınavı", "sözleşmeli personel"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/5766-sozlesmeli-personel-komisyon-alim-ilani05062026050723"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

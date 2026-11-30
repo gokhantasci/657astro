@@ -5,6 +5,7 @@ date: "2026-05-02"
 updated: "2026-05-02"
 kategori: ["Araç Rehberleri", "Hesaplamalar Rehberleri", "Hukuk", "Programlar"]
 odakAnahtar: "hmk yargılama gideri hesaplama"
+hedefAnahtarlar: ["hmk yargılama gideri hesaplama", "yargı harçları", "hukuki süreler"]
 etiketler: ["yargı harçları", "hukuki süreler", "uygulama rehberi"]
 kaynak: "https://657.com.tr/hmk-yargilama-gideri-hesaplama-rehberi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2023-12-26"
 updated: "2026-11-05"
 kategori: ["Tarifeler"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı", "tebligat ücretleri", "yargı harçları"]
 etiketler: ["tebligat ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2023/12/20231226-10.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

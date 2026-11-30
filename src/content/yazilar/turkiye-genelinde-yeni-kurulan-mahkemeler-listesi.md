@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Adalet Bakanlığı", "Mahkeme"]
 odakAnahtar: "enflasyon farkı"
+hedefAnahtarlar: ["enflasyon farkı", "hsk kararları", "adalet bakanlığı"]
 etiketler: ["enflasyon farkı", "hsk kararları", "adalet bakanlığı", "uygulama rehberi"]
 kaynak: "https://657.com.tr/turkiye-genelinde-yeni-kurulan-mahkemeler-listesi/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

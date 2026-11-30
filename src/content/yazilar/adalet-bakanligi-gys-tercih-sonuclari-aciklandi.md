@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Sınavlar"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı", "görevde yükselme"]
 etiketler: ["görevde yükselme", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-gys-tercih-sonuclari-aciklandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

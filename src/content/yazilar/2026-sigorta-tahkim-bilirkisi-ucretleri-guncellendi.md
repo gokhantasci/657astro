@@ -5,6 +5,7 @@ date: "2026-01-05"
 updated: "2026-11-05"
 kategori: ["Haberler", "Tarifeler"]
 odakAnahtar: "2026 bilirkişi ücret tarifesi"
+hedefAnahtarlar: ["2026 bilirkişi ücret tarifesi", "bilirkişi ücretleri", "yargı harçları"]
 etiketler: ["bilirkişi ücretleri", "yargı harçları", "adalet bakanlığı"]
 kaynak: "https://www.sigortatahkim.org/manset/25"
 gorsel: "./gorseller/kapak-tarifeler.jpg"

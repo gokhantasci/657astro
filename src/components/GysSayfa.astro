@@ -18,6 +18,9 @@ import {
   kisaYol,
 } from '../lib/gys-yayin';
 import '../styles/gys.css';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+
+const gysAnahtarlari = hizmetAnahtarKelimeleri('gys');
 
 type Panel = 'sinav' | 'mulakat' | 'canli' | 'performans' | 'hatalar' | 'kitapcik' | 'pdf' | 'ekle' | 'takvim';
 interface Props {
@@ -112,6 +115,7 @@ const jsonLd = [
   manifest="/gys-manifest.webmanifest"
   nav={gysNav}
   jsonLd={jsonLd}
+  keywords={gysAnahtarlari}
 >
   <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={initialTab}>
     <script id="gys-mufredat-veri" type="application/json" set:html={JSON.stringify(mufredat)}></script>

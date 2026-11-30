@@ -5,6 +5,7 @@ date: "2025-03-20"
 updated: "2025-03-20"
 kategori: ["Haberler"]
 odakAnahtar: "hukuk ve yargı"
+hedefAnahtarlar: ["hukuk ve yargı", "kamu mevzuatı"]
 etiketler: ["hukuk ve yargı", "kamu mevzuatı"]
 kaynak: "https://657.com.tr/tbmm-nin-toplanti-ve-karar-yeter-sayisi-kactir/"
 gorsel: "./gorseller/kapak-rehber-kamu.jpg"

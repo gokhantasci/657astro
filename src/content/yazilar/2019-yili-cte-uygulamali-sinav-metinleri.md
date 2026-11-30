@@ -5,6 +5,7 @@ date: "2019-08-03"
 updated: "2026-11-24"
 kategori: ["Sınav", "Zabıt Katipliği", "Klavye Metinleri"]
 odakAnahtar: "2019 katiplik metinleri"
+hedefAnahtarlar: ["2019 katiplik metinleri", "on parmak çalışma", "zabıt katibi"]
 etiketler: ["on parmak çalışma", "zabıt katibi", "katiplik metinleri", "klavye sınavı"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/ceza-infaz-kurumu-k-tipligi-uygulama-sinavi-metinlerine-iliskin-duyuru"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Haber", "Mahkeme"]
 odakAnahtar: "hakkari’ye yeni adliye binası"
+hedefAnahtarlar: ["hakkari’ye yeni adliye binası", "icra katibi", "ceza infaz"]
 etiketler: ["icra katibi", "ceza infaz", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/hakkariye-yeni-adliye-binasi/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

@@ -5,6 +5,7 @@ date: "2026-01-05"
 updated: "2026-11-24"
 kategori: ["Duyuru"]
 odakAnahtar: "sözleşmeli personel"
+hedefAnahtarlar: ["sözleşmeli personel", "mülakat soruları", "personel alımı"]
 etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "hsk kararları"]
 kaynak: "https://www.hsk.gov.tr/"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"

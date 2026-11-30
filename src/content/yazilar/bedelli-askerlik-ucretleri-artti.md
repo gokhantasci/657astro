@@ -5,6 +5,7 @@ date: "2026-04-03"
 updated: "2026-04-07"
 kategori: ["Tarifeler"]
 odakAnahtar: "bedelli askerlik ücreti"
+hedefAnahtarlar: ["bedelli askerlik ücreti", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "bedelli askerlik", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/bedelli-askerlik-ucretleri-artti/"
 gorsel: "./gorseller/kapak-maas.jpg"

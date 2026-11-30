@@ -5,6 +5,7 @@ date: "2026-01-28"
 updated: "2026-01-28"
 kategori: ["Kararnameler"]
 odakAnahtar: "zabıt katibi"
+hedefAnahtarlar: ["zabıt katibi", "adalet bakanlığı"]
 etiketler: ["zabıt katibi", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/adalet-bakanligi-2026-yili-istege-bagli-nakil-calisma-takvimi-yayinlandi/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

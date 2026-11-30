@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Ekonomi", "Enflasyon"]
 odakAnahtar: "2024 bedelli askerlik ücreti"
+hedefAnahtarlar: ["2024 bedelli askerlik ücreti", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "bedelli askerlik", "adalet bakanlığı"]
 kaynak: "https://657.com.tr/2024-yili-bedelli-askerlik-182-609-tl/"
 gorsel: "./gorseller/kapak-enflasyon.jpg"

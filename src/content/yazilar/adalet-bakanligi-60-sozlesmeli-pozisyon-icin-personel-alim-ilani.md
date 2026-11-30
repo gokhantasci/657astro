@@ -5,6 +5,7 @@ date: "2025-12-06"
 updated: "2025-12-06"
 kategori: ["Personel İlanları"]
 odakAnahtar: "adalet bakanlığı"
+hedefAnahtarlar: ["adalet bakanlığı", "sözleşmeli personel", "mülakat soruları"]
 etiketler: ["sözleşmeli personel", "mülakat soruları", "personel alımı", "ceza infaz"]
 kaynak: "https://657.com.tr/adalet-bakanligi-60-sozlesmeli-pozisyon-icin-personel-alim-ilani/"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"

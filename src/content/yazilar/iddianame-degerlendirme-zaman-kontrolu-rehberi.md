@@ -5,6 +5,7 @@ date: "2026-04-28"
 updated: "2026-04-28"
 kategori: ["Araç Rehberleri", "Hukuk", "Programlar", "Teftiş Rehberleri"]
 odakAnahtar: "iddianame değerlendirme zaman kontrolü"
+hedefAnahtarlar: ["iddianame değerlendirme zaman kontrolü", "teftiş", "uygulama rehberi"]
 etiketler: ["teftiş", "uygulama rehberi"]
 kaynak: "https://657.com.tr/iddianame-degerlendirme-zaman-kontrolu-rehberi/"
 gorsel: "./gorseller/kapak-maas.jpg"
