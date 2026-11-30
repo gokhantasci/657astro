@@ -19,6 +19,9 @@ const KATEGORI_IKON: Record<string, AracIkonBilgi> = {
 const ARAC_IKON: Record<string, string> = {
   // Maaş ve yolluk
   'enflasyon-farki': 'trending',
+  'ydo-hesaplama': 'percent',
+  'alim-gucu-hesaplama': 'trending',
+  'endeksleme-hesaplama': 'trending',
   'memur-maas': 'wallet',
   'sozlesmeli-maas': 'briefcase',
   'emekli-maas': 'award',

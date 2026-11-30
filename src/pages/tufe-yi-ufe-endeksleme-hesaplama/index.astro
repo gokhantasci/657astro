@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Alan from '../../components/MaasAlan.astro';
+import { ayarlar } from '../../lib/settings';
+import tuikEndeks from '../../data/tuik-endeks.json';
+import yufeEndeks from '../../data/yi-ufe-endeks.json';
+import { endekslemeHesapla, ayEtiketi, ayAnahtari } from '../../lib/tuik-endeksler';
+import { tl, yuzde, ondalik } from '../../lib/bicim';
+
+const site = ayarlar.site.url;
+const path = '/tufe-yi-ufe-endeksleme-hesaplama/';
+const tSon = tuikEndeks.aylar[tuikEndeks.aylar.length - 1];
+const ySon = yufeEndeks.aylar[yufeEndeks.aylar.length - 1];
+const basYil = tSon.yil - 1;
+const basAy = tSon.ay;
+const tBas = tuikEndeks.aylar.find(a => a.yil === basYil && a.ay === basAy) ?? tuikEndeks.aylar[0];
+const yBas = yufeEndeks.aylar.find(a => a.yil === basYil && a.ay === basAy) ?? yufeEndeks.aylar[0];
+const basAnahtar = ayAnahtari(tBas.yil, tBas.ay);
+const sonAnahtar = ayAnahtari(tSon.yil, tSon.ay);
+
+const r = endekslemeHesapla(100000, tBas.endeks, tSon.endeks, yBas.endeks, ySon.endeks, 50);
+const secenekler = [...tuikEndeks.aylar].reverse().map(a => ({ value: ayAnahtari(a.yil, a.ay), label: ayEtiketi(a.yil, a.ay) }));
+
+const title = `TÜFE ve Yİ-ÜFE Sözleşme Fiyat Farkı Endeksleme Hesaplama (${ayEtiketi(tSon.yil, tSon.ay)})`;
+const description = `%50 TÜFE + %50 Yİ-ÜFE, %100 Yİ-ÜFE, %100 TÜFE veya özel ağırlık oranlarıyla sözleşme, hak ediş ve ticari bedel endeksleme hesaplama aracı.`;
+const istemci = {
+  tufe: tuikEndeks.aylar.map(a => ({ yil: a.yil, ay: a.ay, endeks: a.endeks, degisim: a.degisim })),
+  yufe: yufeEndeks.aylar.map(a => ({ yil: a.yil, ay: a.ay, endeks: a.endeks, degisim: a.degisim })),
+};
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Enflasyon Robotu', item: `${site}/enflasyon-farki-hesaplama-robotu/` },
+    { '@type': 'ListItem', position: 3, name: 'TÜFE / Yİ-ÜFE Endeksleme', item: `${site}${path}` },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'TÜFE / Yİ-ÜFE Sözleşme Endeksleme Hesaplama', url: `${site}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true, description },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Robotu</a><span aria-hidden="true">/</span><span aria-current="page">Sözleşme Endeksleme</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>TÜFE / Yİ-ÜFE Sözleşme Fiyat Farkı Hesaplama</h1><p>Ticari sözleşmeler, hizmet bedelleri ve fiyat farkı maddeleri için TÜFE ve Yİ-ÜFE ağırlıklı endeks artışı hesaplayın.</p></div></div></div></header>
+ <div class="container page" data-endeksleme>
+  <div class="arac">
+   <section class="panel" aria-labelledby="en-girdi" data-solid>
+    <div class="panel__head"><h2 id="en-girdi">Sözleşme ve Ağırlık Bilgileri</h2><button class="btn btn--quiet btn--kucuk" type="button" data-en-sifirla>Sıfırla</button></div>
+    <form class="maas-form" data-en-form>
+     <div class="maas-form__grid">
+      <Alan id="enTutar" label="Sözleşme / Baz tutar (TL)" type="text" value="100.000"/>
+      <Alan id="enSablon" label="Ağırlık formülü" value="karma" options={[
+        { value: 'karma', label: '%50 TÜFE + %50 Yİ-ÜFE (Karma)' },
+        { value: 'yufe', label: '%100 Yİ-ÜFE (Üretici Endeksi)' },
+        { value: 'tufe', label: '%100 TÜFE (Tüketici Endeksi)' },
+        { value: 'ozel', label: 'Özel ağırlık oranı gir' },
+      ]}/>
+      <Alan id="enTufeAgirlik" label="TÜFE ağırlığı (%)" value={50} min={0} max={100}/>
+      <div class="maas-alan"><span class="maas-alan__etiket">Yİ-ÜFE ağırlığı</span><p class="num" style="margin:.45rem 0 0;font-weight:700" data-en-yufe-agirlik>%50</p></div>
+      <Alan id="enBas" label="Başlangıç ayı" value={basAnahtar} options={secenekler}/>
+      <Alan id="enBit" label="Bitiş ayı" value={sonAnahtar} options={secenekler}/>
+     </div>
+     <p class="arac__hata" role="alert" data-en-hata hidden></p>
+     <button class="btn" type="submit">Hesapla</button>
+    </form>
+   </section>
+
+   <section class="panel sonuc" aria-labelledby="en-sonuc" data-solid>
+    <div class="panel__head"><h2 id="en-sonuc">Sonuç</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <p class="sonuc__etiket">Güncellenmiş sözleşme bedeli</p>
+     <p class="sonuc__deger num" data-en-cikti="yeniTutar">{tl(r.yeniTutar)}</p>
+     <p class="sonuc__aciklama" data-en-cikti="aciklama">{ayEtiketi(tBas.yil, tBas.ay)} → {ayEtiketi(tSon.yil, tSon.ay)} (%50 TÜFE + %50 Yİ-ÜFE)</p>
+    </div>
+    <dl class="sonuc__satirlar">
+     <div><dt>Karma artış oranı</dt><dd class="num" data-en-cikti="karmaOran">{yuzde(r.karmaOran)}</dd></div>
+     <div><dt>Fiyat farkı tutarı</dt><dd class="num" data-en-cikti="artis">{tl(r.artisTutari)}</dd></div>
+     <div><dt>TÜFE değişimi (2025=100)</dt><dd class="num" data-en-cikti="tufeOran">{yuzde(r.tufeOran)} ({ondalik(tBas.endeks)} → {ondalik(tSon.endeks)})</dd></div>
+     <div><dt>Yİ-ÜFE değişimi (2003=100)</dt><dd class="num" data-en-cikti="yufeOran">{yuzde(r.yufeOran)} ({ondalik(yBas.endeks)} → {ondalik(ySon.endeks)})</dd></div>
+    </dl>
+   </section>
+  </div>
+
+  <section class="panel" data-solid><div class="panel__head"><h2>Kullanım alanları ve ilgili araçlar</h2></div><div class="prose prose--kisa">
+   <p>Üretim ve ticaret sözleşmelerinde yaygın olarak <strong>(%50 TÜFE + %50 Yİ-ÜFE) ÷ 2</strong> karma endeks formülü ya da doğrudan <strong>Yİ-ÜFE</strong> esas alınır. TBK m. 344 kapsamındaki konut ve işyeri kira yenilemelerinde ise üst sınır <strong>TÜFE 12 aylık ortalamasıdır</strong>.</p>
+   <p><a href="/kira-artis-hesaplama/">Kira Artış Hesaplama</a> · <a href="/yeniden-degerleme-orani-hesaplama/">Yeniden Değerleme Oranı Hesaplama</a> · <a href="/gecmis-enflasyon-alim-gucu-hesaplama/">Geçmiş Enflasyon ve Alım Gücü</a> · <a href="/enflasyon-farki-hesaplama-robotu/">Memur Enflasyon Farkı Robotu</a></p>
+  </div></section>
+ </div>
+ <script type="application/json" id="endeks-veri" set:html={JSON.stringify(istemci)}/>
+</Layout>
+<script>import '../../scripts/endeksleme';</script>

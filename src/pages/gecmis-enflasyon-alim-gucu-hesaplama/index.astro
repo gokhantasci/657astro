@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Alan from '../../components/MaasAlan.astro';
+import { ayarlar } from '../../lib/settings';
+import tuikEndeks from '../../data/tuik-endeks.json';
+import yufeEndeks from '../../data/yi-ufe-endeks.json';
+import { alimGucuHesapla, ayEtiketi, ayAnahtari } from '../../lib/tuik-endeksler';
+import { tl, yuzde, ondalik } from '../../lib/bicim';
+
+const site = ayarlar.site.url;
+const path = '/gecmis-enflasyon-alim-gucu-hesaplama/';
+const sonAy = tuikEndeks.aylar[tuikEndeks.aylar.length - 1];
+const sonAnahtar = ayAnahtari(sonAy.yil, sonAy.ay);
+const basVarsayilan = tuikEndeks.aylar.find(a => a.yil === 2020 && a.ay === 1) ?? tuikEndeks.aylar[0];
+const basAnahtar = ayAnahtari(basVarsayilan.yil, basVarsayilan.ay);
+const yBas = yufeEndeks.aylar.find(a => a.yil === basVarsayilan.yil && a.ay === basVarsayilan.ay) ?? yufeEndeks.aylar[0];
+const ySon = yufeEndeks.aylar[yufeEndeks.aylar.length - 1];
+
+const rTufe = alimGucuHesapla(100000, basVarsayilan.endeks, sonAy.endeks);
+const rYufe = alimGucuHesapla(100000, yBas.endeks, ySon.endeks);
+const secenekler = [...tuikEndeks.aylar].reverse().map(a => ({ value: ayAnahtari(a.yil, a.ay), label: ayEtiketi(a.yil, a.ay) }));
+
+const title = `Geçmiş Enflasyon ve Paranın Alım Gücü Hesaplama (2005–${sonAy.yil})`;
+const description = `2005'ten ${ayEtiketi(sonAy.yil, sonAy.ay)} ayına TÜİK TÜFE (2025=100) ve Yİ-ÜFE (2003=100) resmî endeksleriyle paranın bugünkü değeri, birikimli enflasyon oranı ve alım gücü kaybı hesabı.`;
+const istemci = {
+  tufe: tuikEndeks.aylar.map(a => ({ yil: a.yil, ay: a.ay, endeks: a.endeks, degisim: a.degisim })),
+  yufe: yufeEndeks.aylar.map(a => ({ yil: a.yil, ay: a.ay, endeks: a.endeks, degisim: a.degisim })),
+};
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Enflasyon Robotu', item: `${site}/enflasyon-farki-hesaplama-robotu/` },
+    { '@type': 'ListItem', position: 3, name: 'Geçmiş Enflasyon ve Alım Gücü', item: `${site}${path}` },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Geçmiş Enflasyon ve Alım Gücü Hesaplama', url: `${site}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true, description },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Robotu</a><span aria-hidden="true">/</span><span aria-current="page">Alım Gücü</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Geçmiş Enflasyon ve Alım Gücü Hesaplama</h1><p>2005 yılından {ayEtiketi(sonAy.yil, sonAy.ay)} ayına kadar resmî TÜİK TÜFE ve Yİ-ÜFE endeksleriyle paranın bugünkü karşılığını hesaplayın.</p></div></div></div></header>
+ <div class="container page" data-alim-gucu>
+  <div class="arac">
+   <section class="panel" aria-labelledby="ag-girdi" data-solid>
+    <div class="panel__head"><h2 id="ag-girdi">Tutar ve Dönem Seçimi</h2><button class="btn btn--quiet btn--kucuk" type="button" data-ag-sifirla>Sıfırla</button></div>
+    <form class="maas-form" data-ag-form>
+     <div class="maas-form__grid">
+      <Alan id="agTutar" label="Başlangıç tutarı (TL)" type="text" value="100.000"/>
+      <Alan id="agTur" label="Ana endeks seçimi" value="tufe" options={[
+        { value: 'tufe', label: 'TÜFE (Tüketici Fiyat Endeksi 2025=100)' },
+        { value: 'yufe', label: 'Yİ-ÜFE (Yurt İçi Üretici Fiyat Endeksi 2003=100)' },
+      ]}/>
+      <Alan id="agBas" label="Başlangıç ayı" value={basAnahtar} options={secenekler}/>
+      <Alan id="agBit" label="Bitiş ayı" value={sonAnahtar} options={secenekler}/>
+     </div>
+     <p class="arac__hata" role="alert" data-ag-hata hidden></p>
+     <button class="btn" type="submit">Hesapla</button>
+    </form>
+   </section>
+
+   <section class="panel sonuc" aria-labelledby="ag-sonuc" data-solid>
+    <div class="panel__head"><h2 id="ag-sonuc">Sonuç</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <p class="sonuc__etiket">Bitiş dönemindeki eşdeğer tutar</p>
+     <p class="sonuc__deger num" data-ag-cikti="yeniTutar">{tl(rTufe.yeniTutar)}</p>
+     <p class="sonuc__aciklama" data-ag-cikti="aciklama">{ayEtiketi(basVarsayilan.yil, basVarsayilan.ay)} → {ayEtiketi(sonAy.yil, sonAy.ay)} (TÜFE 2025=100)</p>
+    </div>
+    <dl class="sonuc__satirlar">
+     <div><dt>Birikimli enflasyon</dt><dd class="num" data-ag-cikti="enflasyon">{yuzde(rTufe.enflasyonOrani)}</dd></div>
+     <div><dt>Değer farkı</dt><dd class="num" data-ag-cikti="fark">{tl(rTufe.farkTutari)}</dd></div>
+     <div><dt>Artış çarpanı</dt><dd class="num" data-ag-cikti="carpan">{ondalik(rTufe.carpan)} kat</dd></div>
+     <div><dt>Alım gücü kaybı</dt><dd class="num" data-ag-cikti="kayip">%{ondalik(rTufe.alimGucuKaybi)} (reel karşılığı {tl(rTufe.reelDeger)})</dd></div>
+    </dl>
+   </section>
+  </div>
+
+  <section class="panel" data-solid><div class="panel__head"><h2>TÜFE ve Yİ-ÜFE Karşılaştırması (Aynı Tarih Aralığı)</h2></div>
+   <table class="grid grid--sayi">
+    <thead><tr><th scope="col">Endeks</th><th scope="col">Birikimli Artış</th><th scope="col">Eşdeğer Tutar</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">TÜFE (Tüketici Fiyat Endeksi 2025=100)</th><td class="num" data-ag-cikti="tufeOran">{yuzde(rTufe.enflasyonOrani)}</td><td class="num" data-ag-cikti="tufeSonuc"><strong>{tl(rTufe.yeniTutar)}</strong></td></tr>
+     <tr><th scope="row">Yİ-ÜFE (Üretici Fiyat Endeksi 2003=100)</th><td class="num" data-ag-cikti="yufeOran">{yuzde(rYufe.enflasyonOrani)}</td><td class="num" data-ag-cikti="yufeSonuc"><strong>{tl(rYufe.yeniTutar)}</strong></td></tr>
+    </tbody>
+   </table>
+   <div class="prose prose--kisa">
+    <p>Hesaplama doğrudan TÜİK resmî aylık endekslerinin oranlanmasıyla (`Bitiş Endeksi ÷ Başlangıç Endeksi × Tutar`) yapılır. <a href="/yeniden-degerleme-orani-hesaplama/">Yeniden Değerleme Oranı Hesaplama</a> · <a href="/tufe-yi-ufe-endeksleme-hesaplama/">TÜFE + Yİ-ÜFE Sözleşme Endeksleme</a> · <a href="/enflasyon-farki-hesaplama-robotu/">Memur Enflasyon Farkı</a></p>
+   </div>
+  </section>
+ </div>
+ <script type="application/json" id="ag-veri" set:html={JSON.stringify(istemci)}/>
+</Layout>
+<script>import '../../scripts/alim-gucu';</script>

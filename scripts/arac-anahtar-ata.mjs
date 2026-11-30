@@ -128,6 +128,9 @@ const OZEL_HEDEFLER = {
   'tarihte-bugun': ['tarihte bugün yaşanan olaylar', 'hukuk ve tarih takvimi', 'günün tarihi gelişmeleri'],
   'tekerlemeler': ['türkçe tekerlemeler', 'diksiyon ve nefes egzersizi', 'a dan z ye tekerlemeler'],
   'kamu-misafirhaneleri': ['kamu misafirhaneleri haritası', 'hakimevi ve öğretmenevi listesi', 'adliye misafirhaneleri'],
+  'ydo-hesaplama': ['yeniden değerleme oranı hesaplama', '2026 ydo oranı', 'ekim yi-üfe 12 aylık ortalama'],
+  'alim-gucu-hesaplama': ['paranın alım gücü hesaplama', 'geçmiş enflasyon hesaplama', 'tüfe ile para değeri'],
+  'endeksleme-hesaplama': ['tüfe üfe endeksleme hesaplama', 'sözleşme fiyat farkı hesabı', 'karma enflasyon oranı'],
 };
 
 function otomatikHedefUret(t) {

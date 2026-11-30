@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Alan from '../../components/MaasAlan.astro';
+import { ayarlar } from '../../lib/settings';
+import yufeEndeks from '../../data/yi-ufe-endeks.json';
+import tuikEndeks from '../../data/tuik-endeks.json';
+import { ydoProjeksiyon, ydoTutarGuncelle, ayEtiketi, ayAnahtari } from '../../lib/tuik-endeksler';
+import { tl, yuzde, ondalik } from '../../lib/bicim';
+
+const site = ayarlar.site.url;
+const path = '/yeniden-degerleme-orani-hesaplama/';
+const ydoListe = [...yufeEndeks.ydoTarihsel].sort((a, b) => b.yil - a.yil);
+const sonYdo = ydoListe[0];
+const gelecekYil = sonYdo.yil + 1;
+const varsayilan = ydoTutarGuncelle(10000, sonYdo.ekimOnIkiAyOrtalama);
+const proj = ydoProjeksiyon(yufeEndeks.aylar, gelecekYil);
+const ekimTufe = tuikEndeks.aylar.find(a => a.yil === sonYdo.yil && a.ay === 10);
+
+const title = `Yeniden Değerleme Oranı (YDO) Hesaplama: ${sonYdo.yil} Oranı ${yuzde(sonYdo.ekimOnIkiAyOrtalama)}`;
+const description = `${sonYdo.yil} yılı yeniden değerleme oranı (${yuzde(sonYdo.ekimOnIkiAyOrtalama)} - Ekim Yİ-ÜFE 12 aylık ortalama) ile vergi, harç ve ceza tutarı hesaplama; ${gelecekYil} YDO ön projeksiyonu ve tarihsel arşiv.`;
+const istemci = {
+  ydoTarihsel: yufeEndeks.ydoTarihsel,
+  yufeAylar: yufeEndeks.aylar.slice(-36),
+  gelecekYil,
+};
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Enflasyon farkı ve endeksler', item: `${site}/enflasyon-farki-hesaplama-robotu/` },
+    { '@type': 'ListItem', position: 3, name: 'Yeniden Değerleme Oranı Hesaplama', item: `${site}${path}` },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Yeniden Değerleme Oranı (YDO) Hesaplama', url: `${site}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true, description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'tr-TR', mainEntity: [
+    { '@type': 'Question', name: 'Yeniden değerleme oranı nasıl hesaplanır?', acceptedAnswer: { '@type': 'Answer', text: `213 sayılı VUK mükerrer 298/B maddesine göre yeniden değerleme oranı, ilgili yılın Ekim ayı dâhil TÜİK Yİ-ÜFE on iki aylık ortalamalara göre yüzde değişim oranıdır. ${sonYdo.yil} yılı Ekim Yİ-ÜFE 12 aylık ortalaması ${yuzde(sonYdo.ekimOnIkiAyOrtalama)} olarak gerçekleşmiştir.` } },
+    { '@type': 'Question', name: `${sonYdo.yil} yeniden değerleme oranı kaç oldu?`, acceptedAnswer: { '@type': 'Answer', text: `Ekim ${sonYdo.yil} TÜİK Yİ-ÜFE bültenine göre 12 aylık ortalama artış ${yuzde(sonYdo.ekimOnIkiAyOrtalama)} olarak tespit edilmiştir.` } },
+  ] },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Robotu</a><span aria-hidden="true">/</span><span aria-current="page">Yeniden Değerleme Oranı</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Yeniden Değerleme Oranı (YDO) Hesaplama</h1><p>Ekim ayı Yİ-ÜFE 12 aylık ortalamasına (VUK m. 298/B) göre tutar güncelleyin veya {gelecekYil} YDO tahmininizi oluşturun.</p></div></div></div></header>
+ <div class="container page" data-ydo>
+  <div class="arac">
+   <section class="panel" aria-labelledby="ydo-girdi" data-solid>
+    <div class="panel__head"><h2 id="ydo-girdi">Tutar ve Yıl Seçimi</h2><button class="btn btn--quiet btn--kucuk" type="button" data-ydo-sifirla>Sıfırla</button></div>
+    <form class="maas-form" data-ydo-form>
+     <div class="maas-form__grid">
+      <Alan id="ydoTutar" label="Baz tutar (TL — harç, ceza, istisna vb.)" type="text" value="10.000"/>
+      <Alan id="ydoYil" label="Dönem / Yeniden Değerleme Oranı" value={String(sonYdo.yil)} options={[
+        { value: 'projeksiyon', label: `${gelecekYil} Ön Projeksiyon (Aylık Yİ-ÜFE Tahmini)` },
+        ...ydoListe.map(x => ({ value: String(x.yil), label: `${x.yil} YDO (${yuzde(x.ekimOnIkiAyOrtalama)})` })),
+      ]}/>
+     </div>
+     <div class="aylar" data-ydo-proj-kutu hidden>
+      {proj.son12.map((a, i) => (
+       <div class:list={['ay-alan', { 'ay-alan--resmi': a.resmi }]}>
+        <label for={`ydo-ay-${i}`}>{ayEtiketi(a.yil, a.ay)}</label>
+        <div class="ay-alan__kutu">
+         <span aria-hidden="true">%</span>
+         <input id={`ydo-ay-${i}`} type="text" inputmode="decimal" autocomplete="off" value={a.resmi ? ondalik(a.degisim) : '1,50'} readonly={a.resmi} data-ydo-ay={ayAnahtari(a.yil, a.ay)}/>
+        </div>
+        <small>{a.resmi ? 'Resmî Yİ-ÜFE,' : 'Tahmin,'} endeks <span class="num" data-ydo-endeks={i}>{ondalik(a.endeks)}</span></small>
+       </div>
+      ))}
+     </div>
+     <p class="arac__hata" role="alert" data-ydo-hata hidden></p>
+     <button class="btn" type="submit">Hesapla</button>
+    </form>
+   </section>
+
+   <section class="panel sonuc" aria-labelledby="ydo-sonuc" data-solid>
+    <div class="panel__head"><h2 id="ydo-sonuc">Sonuç</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <p class="sonuc__etiket">Güncellenmiş tutar</p>
+     <p class="sonuc__deger num" data-ydo-cikti="yeniTutar">{tl(varsayilan.yeniTutar)}</p>
+     <p class="sonuc__aciklama" data-ydo-cikti="aciklama">{sonYdo.yil} yılı resmî Ekim Yİ-ÜFE 12 aylık ortalaması</p>
+    </div>
+    <dl class="sonuc__satirlar">
+     <div><dt>Yeniden değerleme oranı (Yİ-ÜFE 12 ay ort.)</dt><dd class="num" data-ydo-cikti="oran">{yuzde(varsayilan.oran)}</dd></div>
+     <div><dt>Artış tutarı</dt><dd class="num" data-ydo-cikti="artis">{tl(varsayilan.artisTutari)}</dd></div>
+     <div><dt>Aynı dönem Ekim Yİ-ÜFE yıllık değişim</dt><dd class="num" data-ydo-cikti="yillik">{sonYdo.ekimYillik !== null ? yuzde(sonYdo.ekimYillik) : '—'}</dd></div>
+     <div><dt>Karşılaştırma: Ekim {sonYdo.yil} TÜFE 12 ay ort.</dt><dd class="num">{ekimTufe?.onIkiAyOrtalama !== undefined ? yuzde(ekimTufe.onIkiAyOrtalama) : '—'}</dd></div>
+    </dl>
+   </section>
+  </div>
+
+  <section class="panel" data-solid><div class="panel__head"><h2>Yıllara göre resmî Yeniden Değerleme Oranları (2005–{sonYdo.yil})</h2></div>
+   <div class="maas-tablo">
+    <table class="grid grid--sayi" data-tablo>
+     <thead><tr><th scope="col">Yıl</th><th scope="col">YDO (Ekim Yİ-ÜFE 12 ay ort.)</th><th scope="col">Ekim Yİ-ÜFE yıllık</th><th scope="col">10.000 TL karşılığı</th></tr></thead>
+     <tbody>
+      {ydoListe.map(x => {
+        const g = ydoTutarGuncelle(10000, x.ekimOnIkiAyOrtalama);
+        return <tr><th scope="row">{x.yil}</th><td class="num"><strong>{yuzde(x.ekimOnIkiAyOrtalama)}</strong></td><td class="num">{x.ekimYillik !== null ? yuzde(x.ekimYillik) : '—'}</td><td class="num">{tl(g.yeniTutar)}</td></tr>;
+      })}
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <section class="panel" data-solid><div class="panel__head"><h2>Yöntem ve ilgili araçlar</h2></div><div class="prose prose--kisa">
+   <p>213 sayılı Vergi Usul Kanunu mükerrer 298/B maddesi gereğince yeniden değerleme oranı, ilgili yılın Ekim ayı dâhil 12 aylık ortalama Yİ-ÜFE endeksinin önceki 12 aylık ortalamaya göre artış oranıdır. Kanunla farklı bir yuvarlama veya Cumhurbaşkanı Kararı öngörülmeyen maktu vergi, harç ve idari para cezaları ertesi yıl başında bu orana göre güncellenir.</p>
+   <p><a href="/enflasyon-farki-hesaplama-robotu/">Memur Enflasyon Farkı Robotu</a> · <a href="/gecmis-enflasyon-alim-gucu-hesaplama/">Geçmiş Enflasyon ve Alım Gücü</a> · <a href="/tufe-yi-ufe-endeksleme-hesaplama/">TÜFE + Yİ-ÜFE Sözleşme Endeksleme</a> · <a href={yufeEndeks.kaynak} target="_blank" rel="noopener noreferrer">TÜİK Yİ-ÜFE Bülteni ↗</a></p>
+  </div></section>
+ </div>
+ <script type="application/json" id="ydo-veri" set:html={JSON.stringify(istemci)}/>
+</Layout>
+<script>import '../../scripts/ydo-hesaplama';</script>

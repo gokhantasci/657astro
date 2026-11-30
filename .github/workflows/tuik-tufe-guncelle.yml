@@ -1,0 +1,55 @@
+name: TÜİK TÜFE ve Yİ-ÜFE otomatik veri alımı
+
+on:
+  schedule:
+    # Her ayın 1-7'si arasında İstanbul 10:01 itibarıyla art arda kontrol (yayın gecikmelerine karşı)
+    - cron: '1 7 1-7 * *'
+    - cron: '25 7 1-7 * *'
+    - cron: '55 7 1-7 * *'
+    - cron: '30 8 1-7 * *'
+    - cron: '0 10 1-7 * *'
+    # Tatil veya takvim kaymalarına karşı günlük güvence kontrolü (11:15 İstanbul)
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Mevcut veriler aynıysa da yeniden işle'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tuik-tufe-guncelle
+  cancel-in-progress: false
+
+jobs:
+  tuik-veri-al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TÜİK TÜFE ve Yİ-ÜFE verilerini çek (yayın gününde bitene kadar dene)
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            node scripts/tuik-veri-guncelle.mjs --force
+          else
+            node scripts/tuik-veri-guncelle.mjs --bekle --max-bekleme-dk=25
+          fi
+      - name: Aylık enflasyon yazılarını, geri sayımı ve etiketleri güncelle
+        run: |
+          node scripts/enflasyon-yayin.mjs
+          node scripts/tuik-takvim-guncelle.mjs
+          node scripts/yazi-etiket-ata.mjs --eksikleri
+      - name: Değişiklik varsa depoya işle (canlı yayını tetikler)
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/tuik-endeks.json src/data/yi-ufe-endeks.json src/data/tufe-12-ay-ortalama.json src/data/enflasyon.json src/data/enflasyon-arsivi.json src/data/tuik-takvim.json src/data/sayaclar.json src/content/yazilar/
+          git diff --cached --quiet || (git commit -m "Veri güncellemesi: TÜİK TÜFE ve Yİ-ÜFE aylık bülteni" && git push)

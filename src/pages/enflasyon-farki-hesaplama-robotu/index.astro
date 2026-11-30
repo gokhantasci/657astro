@@ -6,6 +6,9 @@ import {enflasyonAnlatimi} from '../../lib/enflasyon-anlatimi';
 import {aylikBeklenti,beklentiler} from '../../lib/enflasyon-beklentileri';
 import { enflasyonFarki } from '../../lib/enflasyon';
 import tuikTakvim from '../../data/tuik-takvim.json';
+import tuikEndeks from '../../data/tuik-endeks.json';
+import yufeEndeks from '../../data/yi-ufe-endeks.json';
+import { ydoProjeksiyon } from '../../lib/tuik-endeksler';
 import { yuzde, tl, katsayi, ondalik, tarihSaat, donemAraligi } from '../../lib/bicim';
 
 const site = ayarlar.site.url;
@@ -21,8 +24,11 @@ const girdi = {
 const r = enflasyonFarki(girdi, k, s);
 const resmiSayisi = e.aylar.filter(a => a.endeks).length;
 const sonrakiAy = ayAdi(e.sonraki_zam);
-const title = `Enflasyon farkı hesaplama: ${e.kisa} memur zammı | 657.com.tr`;
-const description = `${e.baslik} için memur enflasyon farkı, ${sonrakiAy} kümülatif zam ve yeni katsayılar. Resmî TÜİK verisiyle hesaplanır, kalan aylara kendi tahmininizi girebilirsiniz.`;
+const ydoSon = yufeEndeks.ydoTarihsel[yufeEndeks.ydoTarihsel.length - 1];
+const ekimTufe = tuikEndeks.aylar.find(a => a.yil === ydoSon.yil && a.ay === 10);
+const ydoGelecekTahmin = ydoProjeksiyon(yufeEndeks.aylar, ydoSon.yil + 1);
+const title = `Enflasyon farkı hesaplama: ${e.kisa} memur zammı ve YDO | 657.com.tr`;
+const description = `${e.baslik} için memur enflasyon farkı, ${sonrakiAy} kümülatif zam, yeni katsayılar ve Ekim Yİ-ÜFE 12 aylık ortalamasına göre Yeniden Değerleme Oranı (${yuzde(ydoSon.ekimOnIkiAyOrtalama)}).`;
 const istemci = { donem: e.kisa, sonrakiAy,tamam:resmiSayisi===6,girdi, katsayi: { memur_maas_aylik_katsayi: k.memur_maas_aylik_katsayi, taban_aylik_katsayi: k.taban_aylik_katsayi, yan_odeme_katsayi: k.yan_odeme_katsayi, asgari_ucret: k.asgari_ucret,damga_orani_binde:k.damga_orani_binde }, sabitler: s };
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -96,6 +102,28 @@ const jsonLd = [
      <tr><th scope="row">Asgari ücret</th><td class="num">{tl(k.asgari_ucret)}</td><td class="num">{tl(k.asgari_ucret)}</td></tr>
     </tbody>
    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="ydo-ozet-title" data-solid>
+   <div class="panel__head">
+    <h2 id="ydo-ozet-title">Yeniden Değerleme Oranı (Ekim 12 Aylık Ortalama) ve Endeksler</h2>
+    <a href="/yeniden-degerleme-orani-hesaplama/">YDO Hesaplayıcıyı Aç →</a>
+   </div>
+   <div class="prose prose--kisa">
+    <p>213 sayılı VUK mükerrer 298/B maddesine göre <strong>Yeniden Değerleme Oranı (YDO)</strong>, her yılın <strong>Ekim ayı</strong> itibarıyla TÜİK Yurt İçi Üretici Fiyat Endeksi’nin (Yİ-ÜFE) <strong>on iki aylık ortalamalara göre değişim oranıdır</strong>. Aynı dönem için Ekim {ydoSon.yil} TÜFE on iki aylık ortalaması ise {ekimTufe?.onIkiAyOrtalama !== undefined ? yuzde(ekimTufe.onIkiAyOrtalama) : '—'} seviyesindedir.</p>
+   </div>
+   <table class="grid grid--sayi">
+    <thead><tr><th scope="col">Gösterge</th><th scope="col">Ekim {ydoSon.yil} Resmî</th><th scope="col">Açıklama / Kullanım Alanı</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Yeniden Değerleme Oranı (Yİ-ÜFE 12 ay ort.)</th><td class="num"><strong>{yuzde(ydoSon.ekimOnIkiAyOrtalama)}</strong></td><td>Vergi dilimleri, maktu harçlar ve cezalar (VUK 298/B)</td></tr>
+     <tr><th scope="row">Ekim Yİ-ÜFE yıllık değişim</th><td class="num">{ydoSon.ekimYillik !== null ? yuzde(ydoSon.ekimYillik) : '—'}</td><td>Üretici maliyet endeksi yıllık artışı (Ekim {ydoSon.yil})</td></tr>
+     <tr><th scope="row">Ekim TÜFE 12 aylık ortalama</th><td class="num">{ekimTufe?.onIkiAyOrtalama !== undefined ? yuzde(ekimTufe.onIkiAyOrtalama) : '—'}</td><td>Kasım kira artış üst sınırı (TBK m.344)</td></tr>
+     <tr><th scope="row">{ydoGelecekTahmin.hedefYil} YDO ön projeksiyon (varsayılan %1,5/ay)</th><td class="num">{yuzde(ydoGelecekTahmin.ydoOrani)}</td><td><a href="/yeniden-degerleme-orani-hesaplama/">Kendi aylık Yİ-ÜFE tahmininizle hesaplayın →</a></td></tr>
+    </tbody>
+   </table>
+   <div class="prose prose--kisa">
+    <p><strong>Son yıllar YDO ({yufeEndeks.ydoTarihsel.slice(-5).map(x => `${x.yil}: ${yuzde(x.ekimOnIkiAyOrtalama)}`).join(' · ')})</strong> · <a href="/gecmis-enflasyon-alim-gucu-hesaplama/">Geçmiş enflasyon ve alım gücü →</a> · <a href="/tufe-yi-ufe-endeksleme-hesaplama/">TÜFE + Yİ-ÜFE sözleşme endeksleme →</a></p>
+   </div>
   </section>
 
   <section class="panel" data-solid><div class="panel__head"><h2>Hesabın açıklaması</h2></div><div class="prose prose--kisa" data-e-anlatim>{enflasyonAnlatimi(girdi,r,sonrakiAy,resmiSayisi===6).map(p=><p>{p}</p>)}</div></section>
