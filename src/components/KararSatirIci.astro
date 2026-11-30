@@ -1,0 +1,17 @@
+---
+import type { SatirIciParca } from '../lib/bilirkisi-metin-bicim';
+
+interface Props {
+  parcalar: SatirIciParca[];
+}
+
+const { parcalar } = Astro.props;
+---
+{parcalar.map(p => {
+  if (p.tur === 'kanun') return <mark class="karar-kanun">{p.metin}</mark>;
+  if (p.tur === 'yaptirim') return <strong class="karar-yaptirim">{p.metin}</strong>;
+  if (p.tur === 'sure') return <strong class="karar-sure">{p.metin}</strong>;
+  if (p.tur === 'maske') return <span class="karar-maske" title="Resmî belgede anonimleştirilmiş alan" aria-label="Anonimleştirilmiş bilgi">{p.metin}</span>;
+  if (p.tur === 'alinti') return <q class="karar-satir-alinti">{p.metin.replace(/^["“]|["”]$/g, '')}</q>;
+  return p.metin;
+})}
