@@ -475,7 +475,10 @@ test('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Od
   await expect(page.locator('[data-op-metin]')).toHaveValue('18');
 
   // Satır İçi Odak + Zen Modu
+  await page.locator('[data-op-ayar-modal-ac]').click();
+  await page.locator('[data-op-ayar-tab="diger"]').click();
   await page.locator('[data-op-gorunum="satirici"]').click();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await expect(page.locator('[data-onparmak]')).toHaveAttribute('data-gorunum', 'satirici');
   await page.locator('[data-op-zen]').click();
   await expect(page.locator('[data-onparmak]')).toHaveAttribute('data-zen', 'true');
@@ -484,11 +487,15 @@ test('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Od
   await expect(page.locator('[data-onparmak]')).toHaveAttribute('data-zen', 'false');
 
   // Metni Bitirme (Kronometre ↑)
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="tamamla"]').click();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await expect(page.locator('[data-op-kalan]')).toHaveText('00:00 ↑');
 
   // Parça Parça (15 kelimelik blok) modu blok bitince 2. bloğa geçer
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="blok"]').click();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await expect(page.locator('[data-op-bilgi]')).toContainText('Blok 1 /');
   const ilkBlokKelimeleri = await page.locator('[data-op-hedef] .op-w').allTextContents();
   expect(ilkBlokKelimeleri.length).toBeLessThanOrEqual(15);
@@ -504,7 +511,9 @@ test('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Od
   await expect(page.locator('[data-op-bilgi]')).toContainText('Blok 2 /');
 
   // Hatasız Ritim modu yanlış tuşta ilerlemez
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="hatasiz"]').click();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   const hedefIlkHarf = (await page.locator('[data-op-hedef] .op-w').first().textContent())?.[0] ?? 'a';
   const yanlisHarf = hedefIlkHarf === 'z' ? 'x' : 'z';
   await giris.focus();
@@ -514,7 +523,10 @@ test('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Od
   await expect(giris).toHaveValue(hedefIlkHarf);
 
   // Silmeyi kilitle aktifken Backspace silmez
+  await page.locator('[data-op-ayar-modal-ac]').click();
+  await page.locator('[data-op-ayar-tab="diger"]').click();
   await page.locator('[data-op-silme-kilit-chk]').check();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await giris.press('Backspace');
   await expect(giris).toHaveValue(hedefIlkHarf);
 });
@@ -545,6 +557,8 @@ test('On Parmak kişiselleştirilmiş paylaşım bağlantısı metin ve tercihle
   await expect(page.locator('[data-op-grup]')).toHaveValue('pgm-2022');
   await expect(page.locator('[data-op-metin]')).toHaveValue('18');
   await expect(page.locator('[data-op-kalan]')).toHaveText('03:00');
+  await expect(page.locator('[data-op-ozet-mod]')).toHaveText('İmlasız');
+  await expect(page.locator('[data-op-ozet-klavye]')).toHaveText('Türkçe Q');
   await expect(page.locator('[data-op-mod="imlasiz"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-op-bilgi]')).toContainText('Paylaşılan bağlantı');
@@ -555,6 +569,7 @@ test('On Parmak kişiselleştirilmiş paylaşım bağlantısı metin ve tercihle
   await expect(page.locator('[data-op-paylas-url]')).toHaveValue(/\?id=zabit-katibi-2022-19&sure=180&mod=imlasiz.*klavye=q/);
 
   // Yeni rakip çalışma yöntemleri: Sık Kelime Akışı, Zayıf Tuşlarım ve Hece & Ritim
+  await page.locator('[data-op-ayar-modal-ac]').click();
   for (const [yontem, beklenenBilgi] of [
     ['sik-kelime', 'Sık Kelime Akışı'],
     ['zayif-tus', 'Zayıf Tuşlarım'],

@@ -156,7 +156,22 @@ if (root) {
   const elSureBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-sure]')];
   const elOturumModuBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-oturum-modu]')];
   const elYontemBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-yontem]')];
-  const elSinavAyarAcBtn = root.querySelector<HTMLButtonElement>('[data-op-sinav-ayar-ac]');
+  const elAyarModal = root.querySelector<HTMLDialogElement>('[data-op-ayar-modal]');
+  const elAyarAcBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-ayar-ac]')];
+  const elAyarTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-op-ayar-tab]')];
+  const elAyarPanels = [...root.querySelectorAll<HTMLElement>('[data-op-ayar-panel]')];
+  const elAyarSifirlaBtn = root.querySelector<HTMLButtonElement>('[data-op-ayar-sifirla]');
+  const elAyarSinavBaslatBtn = root.querySelector<HTMLButtonElement>('[data-op-ayar-sinav-baslat]');
+  const elModalSureGoster = root.querySelector<HTMLSelectElement>('[data-op-modal-sure-goster]');
+  const elModalOrtamSes = root.querySelector<HTMLSelectElement>('[data-op-modal-ortam-ses]');
+  const elModalKaydirma = root.querySelector<HTMLSelectElement>('[data-op-modal-kaydirma]');
+  const elModalSinavTamEkran = root.querySelector<HTMLSelectElement>('[data-op-modal-sinav-tamekran]');
+  const elOzetYontem = root.querySelector<HTMLElement>('[data-op-ozet-yontem]');
+  const elOzetSure = root.querySelector<HTMLElement>('[data-op-ozet-sure]');
+  const elOzetMod = root.querySelector<HTMLElement>('[data-op-ozet-mod]');
+  const elOzetKlavye = root.querySelector<HTMLElement>('[data-op-ozet-klavye]');
+  const elOzetEkran = root.querySelector<HTMLElement>('[data-op-ozet-ekran]');
+  const elOzetEk = root.querySelector<HTMLElement>('[data-op-ozet-ek]');
   const elModBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-mod]')];
   const elGorunumBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-gorunum]')];
   const elKlavyeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-op-klavye-duzen]')];
@@ -457,10 +472,63 @@ if (root) {
     }
   }
 
+  function ozetCipGuncelle() {
+    const yAd: Record<string, string> = {
+      standart: 'Süreli Deneme',
+      tamamla: 'Metni Bitirme ↑',
+      blok: 'Parça Parça (15)',
+      zor: 'Zor Kelimeler',
+      'sik-kelime': 'Sık Kelime Akışı',
+      'zayif-tus': 'Zayıf Tuşlarım',
+      hece: 'Hece & Ritim',
+      hatasiz: 'Hatasız Ritim',
+      dikte: 'Sesli Dikte',
+      'en-sik-200': 'En Sık 200',
+      'en-zor-karma': 'En Zor Karma',
+      'hatali-kelimeler': 'Hatalı Kelimelerim',
+    };
+    const mAd: Record<string, string> = {
+      imlasiz: 'İmlasız',
+      'imlasiz-ozel': 'İmlasız (Özel)',
+      imlali: 'İmlalı',
+    };
+    const gAd: Record<string, string> = {
+      klasik: 'Sınav Ekranı',
+      akis: 'Canlı Harf',
+      satirici: 'Satır İçi',
+    };
+    if (elOzetYontem) elOzetYontem.textContent = yAd[calismaYontemi] ?? calismaYontemi;
+    if (elOzetSure) {
+      if (calismaYontemi === 'tamamla') {
+        elOzetSure.textContent = 'Kronometre ↑';
+      } else {
+        const dk = Math.floor(sureSaniye / 60);
+        const sn = String(sureSaniye % 60).padStart(2, '0');
+        elOzetSure.textContent = `${dk}:${sn}`;
+      }
+    }
+    if (elOzetMod) elOzetMod.textContent = mAd[yazimModu] ?? yazimModu;
+    if (elOzetKlavye) elOzetKlavye.textContent = klavyeDuzeni === 'q' ? 'Türkçe Q' : 'Türkçe F';
+    if (elOzetEkran) elOzetEkran.textContent = gAd[gorunumModu] ?? gorunumModu;
+    if (elOzetEk) {
+      const ekler: string[] = [];
+      if (tempoDbk > 0) ekler.push(`${tempoDbk * 3} Baraj`);
+      if (silmeKilitli) ekler.push('Silme Kilitli');
+      if (sesAcik) ekler.push('Ses Açık');
+      if (ekler.length > 0) {
+        elOzetEk.textContent = ekler.join(' · ');
+        elOzetEk.hidden = false;
+      } else {
+        elOzetEk.hidden = true;
+      }
+    }
+  }
+
   function sesDurumunuUygula(acik: boolean) {
     sesAcik = acik;
     if (elSesChk) elSesChk.checked = acik;
     sesButonunuGuncelle();
+    ozetCipGuncelle();
     try {
       localStorage.setItem(SES_KEY, acik ? '1' : '0');
     } catch {
@@ -2264,6 +2332,7 @@ if (root) {
       sureSaniye = Number(btn.dataset.opSure) || 180;
       sifirla(false);
       paylasimKutusuGuncelle(true);
+      ozetCipGuncelle();
     })
   );
 
@@ -2273,6 +2342,7 @@ if (root) {
       elModBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       yazimModu = (btn.dataset.opMod as YazimModu) || 'imlasiz';
       metniYukle();
+      ozetCipGuncelle();
     })
   );
 
@@ -2291,6 +2361,7 @@ if (root) {
     if (elDikteKap) elDikteKap.hidden = yeniYontem !== 'dikte';
     if (elDikteTekrar) elDikteTekrar.hidden = yeniYontem !== 'dikte';
     metniYukle();
+    ozetCipGuncelle();
   }
 
   elYontemBtns.forEach((btn) =>
@@ -2309,6 +2380,7 @@ if (root) {
       root.dataset.gorunum = gorunumModu;
       hedefEkraniCiz();
       paylasimKutusuGuncelle(true);
+      ozetCipGuncelle();
     })
   );
 
@@ -2320,6 +2392,7 @@ if (root) {
     kullaniciAyarDegistirdi = true;
     silmeKilitli = elSilmeKilitChk.checked;
     paylasimKutusuGuncelle(true);
+    ozetCipGuncelle();
   });
 
   elTempoSec?.addEventListener('change', () => {
@@ -2327,6 +2400,7 @@ if (root) {
     tempoDbk = Number(elTempoSec.value) || 0;
     hedefEkraniCiz();
     paylasimKutusuGuncelle(true);
+    ozetCipGuncelle();
   });
 
   elDikteHizSec?.addEventListener('change', () => {
@@ -2378,6 +2452,7 @@ if (root) {
       klavyeDuzeni = (btn.dataset.opKlavyeDuzen as KlavyeDuzeni) || 'f';
       klavyeCiz();
       paylasimKutusuGuncelle(true);
+      ozetCipGuncelle();
     })
   );
 
@@ -2468,6 +2543,7 @@ if (root) {
     bilgiBadgeGuncelle();
     sureGorunumunuGuncelle(durum === 'calisiyor' || durum === 'duraklatildi' ? kalanSaniye : sureSaniye);
     hedefEkraniCiz();
+    ozetCipGuncelle();
   }
 
   function sinavModundanCik() {
@@ -2475,6 +2551,130 @@ if (root) {
     oturumModunuUygula('calisma');
     sifirla(false);
   }
+
+  type AyarSekmeId = 'calisma' | 'sinav' | 'diger';
+
+  function ayarSekmesiSec(tabId: AyarSekmeId, odakla = false) {
+    elAyarTabs.forEach((t) => {
+      const aktif = t.dataset.opAyarTab === tabId;
+      t.setAttribute('aria-selected', String(aktif));
+      t.tabIndex = aktif ? 0 : -1;
+      if (aktif && odakla) t.focus();
+    });
+    elAyarPanels.forEach((p) => {
+      const aktif = p.dataset.opAyarPanel === tabId;
+      p.hidden = !aktif;
+      if (aktif) p.setAttribute('tabindex', '0');
+      else p.removeAttribute('tabindex');
+    });
+  }
+
+  function ayarModalSenkronla() {
+    if (elModalSureGoster) elModalSureGoster.value = sinavSureGoster ? '1' : '0';
+    if (elModalOrtamSes) elModalOrtamSes.value = sinavOrtamSes ? '1' : '0';
+    if (elModalKaydirma) elModalKaydirma.value = sinavKaydirmaModu;
+    if (elModalSinavTamEkran) elModalSinavTamEkran.value = sinavTamEkran ? '1' : '0';
+  }
+
+  function ayarModaliniAc(tabId: AyarSekmeId = 'calisma') {
+    if (!elAyarModal?.showModal) return;
+    ayarModalSenkronla();
+    ayarSekmesiSec(tabId);
+    elAyarModal.showModal();
+  }
+
+  elAyarAcBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (durum === 'gerisayim' || (durum === 'calisiyor' && oturumModu === 'sinav')) return;
+      if (durum === 'calisiyor') duraklatVeyaDevam();
+      const sekme = (btn.dataset.opAyarAc as AyarSekmeId) || 'calisma';
+      ayarModaliniAc(sekme);
+    })
+  );
+
+  elAyarTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      ayarSekmesiSec((tab.dataset.opAyarTab as AyarSekmeId) || 'calisma');
+    });
+    tab.addEventListener('keydown', (e) => {
+      let hedefIdx = idx;
+      if (e.key === 'ArrowRight') hedefIdx = (idx + 1) % elAyarTabs.length;
+      else if (e.key === 'ArrowLeft') hedefIdx = (idx - 1 + elAyarTabs.length) % elAyarTabs.length;
+      else if (e.key === 'Home') hedefIdx = 0;
+      else if (e.key === 'End') hedefIdx = elAyarTabs.length - 1;
+      else return;
+      e.preventDefault();
+      const hedefTab = elAyarTabs[hedefIdx];
+      ayarSekmesiSec((hedefTab?.dataset.opAyarTab as AyarSekmeId) || 'calisma', true);
+    });
+  });
+
+  if (elAyarModal) {
+    let pressedOutside = false;
+    const isOutside = (e: PointerEvent) => {
+      const r = elAyarModal.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    elAyarModal.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e);
+    });
+    elAyarModal.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e) && elAyarModal.open) elAyarModal.close();
+      pressedOutside = false;
+    });
+  }
+
+  elAyarSifirlaBtn?.addEventListener('click', () => {
+    kullaniciAyarDegistirdi = false;
+    sureSaniye = 180;
+    yazimModu = 'imlasiz';
+    klavyeDuzeni = 'f';
+    gorunumModu = 'klasik';
+    root!.dataset.gorunum = 'klasik';
+    root!.dataset.boyut = 'orta';
+    tempoDbk = 0;
+    if (elTempoSec) elTempoSec.value = '0';
+    silmeKilitli = false;
+    if (elSilmeKilitChk) elSilmeKilitChk.checked = false;
+    elGeriSayimChk.checked = true;
+    elHataGosterChk.checked = true;
+    elSanalKlavyeChk.checked = true;
+    elSanalKlavye.hidden = false;
+    elParmakIpucu.hidden = false;
+    sesDurumunuUygula(false);
+    elSureBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.opSure) === 180)));
+    elModBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opMod === 'imlasiz')));
+    elKlavyeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opKlavyeDuzen === 'f')));
+    elGorunumBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opGorunum === 'klasik')));
+    elBoyutBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opBoyut === 'orta')));
+    sinavSureGoster = true;
+    sinavOrtamSes = true;
+    sinavKaydirmaModu = 'optimize';
+    sinavTamEkran = true;
+    sinavAyarlariniKaydet();
+    ayarModalSenkronla();
+    oturumModunuUygula('calisma');
+    calismaYontemiUygula('standart');
+    klavyeCiz();
+    paylasimKutusuGuncelle(true);
+    ozetCipGuncelle();
+  });
+
+  elAyarSinavBaslatBtn?.addEventListener('click', () => {
+    sinavSureGoster = elModalSureGoster?.value !== '0';
+    sinavOrtamSes = elModalOrtamSes?.value !== '0';
+    const k = elModalKaydirma?.value;
+    sinavKaydirmaModu = k === 'minimum' || k === 'yok' ? k : 'optimize';
+    sinavTamEkran = elModalSinavTamEkran?.value !== '0';
+    sinavAyarlariniKaydet();
+    elAyarModal?.close();
+    tamEkranTeklifEdildi = true;
+    oturumModunuUygula('sinav');
+    if (sinavTamEkran) {
+      void tamEkranaGir();
+    }
+    geriSayimlaBaslat(true);
+  });
 
   function modalAyarlariniSenkronla(tercihMod?: OturumModu) {
     const hedefMod = tercihMod ?? oturumModu;
@@ -2515,11 +2715,6 @@ if (root) {
       }
     })
   );
-
-  elSinavAyarAcBtn?.addEventListener('click', () => {
-    if (durum === 'calisiyor' || durum === 'gerisayim') return;
-    modSecimModaliniAc(oturumModu === 'sinav' ? 'sinav' : 'sinav');
-  });
 
   elSesChk?.addEventListener('change', () => sesDurumunuUygula(elSesChk.checked));
   elSesBtn?.addEventListener('click', () => {
@@ -2815,6 +3010,7 @@ if (root) {
       metniYukle();
       enZorMetinleriCiz();
       hataliPaneliGuncelle();
+      ozetCipGuncelle();
       elYukleniyor.hidden = true;
     })
     .catch(() => {

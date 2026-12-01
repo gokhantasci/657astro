@@ -73,7 +73,11 @@ test('onparmak tarayıcıda hatalı kelime paneli, En Sık 200 ve En Zor Karma m
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-op-hatali-panel]')).toBeVisible();
   await expect(page.locator('[data-op-hatali-liste]')).toContainText('sakarya');
+  await expect(page.locator('[data-op-ayar-modal]')).toBeHidden();
+
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await expect(page.locator('[data-op-yontem="hatali-kelimeler"]')).toBeVisible();
+  await page.locator('[data-op-ayar-modal] button[value="kapat"]').click();
 
   await page.locator('[data-op-hatali-calis]').click();
   const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
@@ -83,11 +87,15 @@ test('onparmak tarayıcıda hatalı kelime paneli, En Sık 200 ve En Zor Karma m
   await expect(page.locator('[data-op-bilgi]')).toContainText('Hatalı Kelimelerim');
   await expect(page.locator('[data-op-hedef]')).toContainText('sakarya');
 
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="en-sik-200"]').click();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await expect(page.locator('[data-op-bilgi]')).toContainText('En Sık 200');
   await expect(page.locator('[data-op-hedef] .op-w')).toHaveCount(200);
 
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="en-zor-karma"]').click();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await expect(page.locator('[data-op-bilgi]')).toContainText('En Zor Karma');
   await expect(page.locator('[data-op-hedef] .op-w')).toHaveCount(300);
 });
@@ -191,6 +199,7 @@ test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı 
 
   await page.goto('/on-parmak-app/arsiv/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="dikte"]').click();
   await expect(page.locator('[data-op-dikte-kap]')).toBeVisible();
   await expect(page.locator('[data-op-dikte-hiz]')).toHaveValue('otomatik');
@@ -200,7 +209,9 @@ test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı 
   const hedefKelimeler = await page.locator('[data-op-hedef] .op-w').allTextContents();
   expect(hedefKelimeler.length).toBeGreaterThan(10);
 
+  await page.locator('[data-op-ayar-tab="diger"]').click();
   await page.locator('[data-op-gerisayim-chk]').uncheck();
+  await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
   await page.locator('[data-op-baslat]').click();
   await page.waitForTimeout(150);
 
@@ -216,10 +227,75 @@ test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı 
   expect(ikinciOkunanlar.length).toBeGreaterThanOrEqual(2);
 
   // Sabit yavaş tempo seçimi ve ses hızı yenilemeden sonra hatırlanır
+  await page.locator('[data-op-ayar-modal-ac]').click();
+  await page.locator('[data-op-ayar-tab="calisma"]').click();
   await page.locator('[data-op-dikte-hiz]').selectOption('20');
   await page.locator('[data-op-dikte-ses-hiz]').selectOption('0.65');
   await page.reload();
+  await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="dikte"]').click();
   await expect(page.locator('[data-op-dikte-hiz]')).toHaveValue('20');
   await expect(page.locator('[data-op-dikte-ses-hiz]')).toHaveValue('0.65');
+});
+
+test('onparmak kompakt ayar çubuğu, 3 sekmeli M5 tarzı Ayarlar modalı ve sıfırlama eksiksiz çalışır', async ({ page }) => {
+  await mockOnParmakApi(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 10000 });
+
+  // Varsayılan görünüm: kompakt özet çubuğu görünür, ayar modalı kapalıdır
+  await expect(page.locator('[data-op-kompakt-bar]')).toBeVisible();
+  await expect(page.locator('[data-op-ayar-modal]')).toBeHidden();
+  await expect(page.locator('[data-op-ozet-yontem]')).toHaveText('Süreli Deneme');
+  await expect(page.locator('[data-op-ozet-sure]')).toHaveText('3:00');
+  await expect(page.locator('[data-op-ozet-klavye]')).toHaveText('Türkçe F');
+
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const shotDir = 'C:/Users/gokha/.gemini/antigravity/brain/473cb977-c0c2-4e2e-91fc-7b0e14124226/scratch/onparmak-screenshots';
+  fs.mkdirSync(shotDir, { recursive: true });
+  await page.screenshot({ path: path.join(shotDir, 'desk-compact-default.png') });
+
+  // Özet çipinden doğrudan Görünüm & Diğer sekmesine açılış
+  await page.locator('[data-op-ozet-klavye]').click();
+  const modal = page.locator('[data-op-ayar-modal]');
+  await expect(modal).toBeVisible();
+  await expect(page.locator('[data-op-ayar-tab="diger"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-op-ayar-panel="diger"]')).toBeVisible();
+
+  // Klavye ok tuşuyla sekmeler arası geçiş (ArrowLeft -> sinav)
+  await page.locator('[data-op-ayar-tab="diger"]').press('ArrowLeft');
+  await expect(page.locator('[data-op-ayar-tab="sinav"]')).toHaveAttribute('aria-selected', 'true');
+  await page.screenshot({ path: path.join(shotDir, 'desk-modal-sinav-tab.png') });
+
+  await page.locator('[data-op-ayar-tab="calisma"]').click();
+  await page.locator('[data-op-sure="240"]').click();
+  await page.locator('[data-op-mod="imlali"]').click();
+  await page.locator('[data-op-tempo]').selectOption('40');
+  await page.screenshot({ path: path.join(shotDir, 'desk-modal-calisma-tab.png') });
+  await modal.locator('button[value="tamam"]').click();
+  await expect(modal).toBeHidden();
+
+  // Özet çipleri güncellenmiş olmalı
+  await expect(page.locator('[data-op-ozet-sure]')).toHaveText('4:00');
+  await expect(page.locator('[data-op-ozet-mod]')).toHaveText('İmlalı');
+  await expect(page.locator('[data-op-ozet-ek]')).toContainText('120 Baraj');
+
+  // Varsayılana Dön
+  await page.locator('[data-op-ayar-modal-ac]').click();
+  await page.locator('[data-op-ayar-sifirla]').click();
+  await modal.locator('button[value="tamam"]').click();
+  await expect(page.locator('[data-op-ozet-sure]')).toHaveText('3:00');
+  await expect(page.locator('[data-op-ozet-mod]')).toHaveText('İmlasız');
+  await expect(page.locator('[data-op-ozet-ek]')).toBeHidden();
+
+  // Mobil (390x844) taşma kontrolü ve ekran görüntüsü
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: path.join(shotDir, 'mob-compact-default.png') });
+  await page.locator('[data-op-ayar-modal-ac]').click();
+  await expect(modal).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: path.join(shotDir, 'mob-modal-calisma.png') });
 });

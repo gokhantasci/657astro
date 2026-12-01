@@ -101,7 +101,7 @@ test.describe('Resmî Adalet Bakanlığı değerlendirme motoru birim testleri',
 
 test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
   test('sayfa yüklenir, metin arşivi gelir, F/Q klavye ve sınav akışı eksiksiz çalışır', async ({ page }) => {
-    await page.goto('/on-parmak/');
+    await page.goto('/on-parmak-app/');
     await expect(page.locator('h1')).toContainText('On Parmak');
     await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
 
@@ -114,15 +114,31 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
     expect(ilkSecenek).toMatch(/^1 - .+… \(\d+ kelime\)$/);
     expect(ilkSecenek).not.toMatch(/^Metin 1 /);
 
-    // Klavye sesi aç/kapat senkronizasyonu
-    const sesChk = page.locator('[data-op-ses-chk]');
+    // Klavye sesi aç/kapat senkronizasyonu (HUD butonu + Ayarlar modalı Görünüm & Diğer sekmesi)
     const sesBtn = page.locator('[data-op-ses-btn]');
     await expect(sesBtn).toHaveText('Ses: Kapalı');
     await sesBtn.click();
     await expect(sesBtn).toHaveText('Ses: Açık');
+
+    await page.locator('[data-op-ayar-modal-ac]').click();
+    await page.locator('[data-op-ayar-tab="diger"]').click();
+    const sesChk = page.locator('[data-op-ses-chk]');
     await expect(sesChk).toBeChecked();
     await sesChk.uncheck();
     await expect(sesBtn).toHaveText('Ses: Kapalı');
+
+    // Sanal klavye F -> Q geçişi
+    await expect(page.locator('[data-op-klavye-duzen="f"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-op-klavye-duzen="q"]').click();
+    await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
+
+    // Süre değiştirme (1:00) -> Çalışma & Yöntem sekmesi
+    await page.locator('[data-op-ayar-tab="calisma"]').click();
+    await page.locator('[data-op-sure="60"]').click();
+    await page.locator('[data-op-ayar-modal] button[value="tamam"]').click();
+    await expect(page.locator('[data-op-kalan]')).toHaveText('01:00');
+    await expect(page.locator('[data-op-ozet-sure]')).toHaveText('1:00');
+    await expect(page.locator('[data-op-ozet-klavye]')).toHaveText('Türkçe Q');
 
     // Tam ekrana giriş ve çıkış düğmesi
     await page.locator('[data-op-tamekran]').click();
@@ -134,14 +150,8 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
     const hedef = await page.locator('[data-op-hedef]').innerText();
     expect(hedef.trim().split(/\s+/).length).toBeGreaterThan(50);
 
-    // Sanal klavye F -> Q geçişi
-    await expect(page.locator('[data-op-klavye] .op-kb__key[data-key="f"]')).toBeVisible();
-    await page.locator('[data-op-klavye-duzen="q"]').click();
-    await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
-
-    // Süre değiştirme (1:00)
-    await page.locator('[data-op-sure="60"]').click();
-    await expect(page.locator('[data-op-kalan]')).toHaveText('01:00');
+    // Sanal klavyede Q düzeni uygulanmış olmalı
+    await expect(page.locator('[data-op-klavye] .op-kb__key[data-key="q"]')).toBeVisible();
 
     // Yazmaya başlayınca otomatik başlama ve canlı metrikler (1 kasıtlı hata ile)
     const ilkKelimeler = hedef.trim().split(/\s+/).slice(0, 5);
@@ -173,7 +183,7 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
   });
 
   test('URL parametreleriyle doğrudan yıl ve metin açılır; yıllık arşiv haberleri yayındadır', async ({ page }) => {
-    await page.goto('/on-parmak/?grup=cte-2026&metin=2');
+    await page.goto('/on-parmak-app/?grup=cte-2026&metin=2');
     await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
     await expect(page.locator('[data-op-grup]')).toHaveValue('cte-2026');
     await expect(page.locator('[data-op-metin]')).toHaveValue('1');
@@ -192,7 +202,7 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
           localStorage.setItem('657:tema', t);
           localStorage.setItem('657:cerez', 'ret');
         }, theme);
-        await page.goto('/on-parmak/');
+        await page.goto('/on-parmak-app/');
         await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
         expect(await page.locator('main').evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
       });
