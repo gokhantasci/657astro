@@ -199,7 +199,19 @@ html[data-sub-tema="onparmak"][data-theme="dark"] {
   --sub-accent: #2dd4bf;
   --sub-accent-soft: #0f2f2c;
 }
+html[data-sub-tema] body {
+  min-block-size: 100vh;
+  min-block-size: 100dvb;
+  display: flex;
+  flex-direction: column;
+}
+html[data-sub-tema] main#icerik {
+  flex: 1 0 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
 .sub-bar {
+  flex-shrink: 0;
   border-bottom: 3px solid var(--sub-accent, var(--color-accent));
 }
 .sub-bar__inner {
@@ -257,8 +269,11 @@ html[data-sub-tema="onparmak"][data-theme="dark"] {
   align-items: center;
 }
 .sub-footer {
+  flex-shrink: 0;
   padding-block: var(--space-xl);
-  margin-top: var(--space-xl);
+  margin-block-start: var(--space-xl);
+  content-visibility: visible;
+  contain-intrinsic-size: auto none;
 }
 .sub-footer__ic {
   display: flex;

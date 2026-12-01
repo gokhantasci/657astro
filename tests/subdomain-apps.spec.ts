@@ -606,3 +606,48 @@ test('On Parmak 30 Türkçe F/Q dersi (/on-parmak-app/dersler/) ve Türkçe Klav
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('GYS kısa sınav sayfalarında footer ekran altına sabitlenir, uzun sayfalarda içerikle çakışmaz', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1200 });
+  for (const yol of [
+    '/gys-app/sinav/yazi-isleri-muduru/',
+    '/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/',
+  ]) {
+    await page.goto(yol);
+    await page.evaluate(() => document.fonts.ready);
+    const olcum = await page.evaluate(() => {
+      const mainEl = document.querySelector<HTMLElement>('main#icerik')!;
+      const footerEl = document.querySelector<HTMLElement>('footer.sub-footer')!;
+      const mr = mainEl.getBoundingClientRect();
+      const fr = footerEl.getBoundingClientRect();
+      return {
+        innerHeight: window.innerHeight,
+        scrollHeight: document.documentElement.scrollHeight,
+        mainBottom: mr.bottom,
+        footerTop: fr.top,
+        footerBottom: fr.bottom,
+      };
+    });
+    expect(olcum.footerTop, `${yol} footer main ile cakismamali`).toBeGreaterThanOrEqual(olcum.mainBottom - 1);
+    expect(olcum.footerBottom, `${yol} footer ekran altindan yukarida kalmamali`).toBeGreaterThanOrEqual(olcum.innerHeight - 1.5);
+    expect(
+      Math.abs(olcum.footerBottom - Math.max(olcum.innerHeight, olcum.scrollHeight)),
+      `${yol} footer sayfa tabanina oturmali`
+    ).toBeLessThanOrEqual(2);
+  }
+
+  await page.goto('/gys-app/sinavlar/');
+  await page.evaluate(() => document.fonts.ready);
+  const uzunOlcum = await page.evaluate(() => {
+    const mainEl = document.querySelector<HTMLElement>('main#icerik')!;
+    const footerEl = document.querySelector<HTMLElement>('footer.sub-footer')!;
+    return {
+      mainBottom: mainEl.getBoundingClientRect().bottom,
+      footerTop: footerEl.getBoundingClientRect().top,
+    };
+  });
+  expect(uzunOlcum.footerTop).toBeGreaterThanOrEqual(uzunOlcum.mainBottom - 1);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
