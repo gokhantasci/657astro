@@ -96,14 +96,7 @@ const GYS_OYLA_API = '/_657-servis/api/gys/oyla';
 const GYS_BILDIR_API = '/_657-servis/api/gys/bildir';
 const VARSAYILAN_TERCIH: Tercihler = { adet: '20', mod: 'klasik', seviye: '' };
 
-// mufredat.unvanlar kimlikleri ağaçtaki düğümlerden biraz farklıdır; ağırlıklı kitapçık için eşlenir.
-const UNVAN_ESLEME: Record<string, string> = {
-  'idari-isler-muduru': 'idari-isleri-muduru',
-  'sef-tasra': 'sef',
-  'merkez-sef': 'sef',
-  'zabit-katibi-gys': 'zabit-katibi',
-  'cte-idare-basmemur': 'cte-idare-memuru',
-};
+const UNVAN_ESLEME: Record<string, string> = {};
 
 function bugunIstanbul(): string {
   try {
@@ -259,7 +252,7 @@ if (root) {
         sonKanun: String(ham.sonKanun || ''),
         tercih: {
           adet: ['10', '20', '40', '0'].includes(t.adet) ? t.adet : VARSAYILAN_TERCIH.adet,
-          mod: t.mod === 'ikili' ? 'ikili' : 'klasik',
+          mod: t.mod === 'ikili' ? 'ikili' : t.mod === 'coklu' ? 'coklu' : 'klasik',
           seviye: typeof t.seviye === 'string' ? t.seviye : '',
         },
         toplamCozulen: Number(ham.toplamCozulen) || 0,
@@ -314,7 +307,7 @@ if (root) {
   const cevaplar = new Map<number, string>();
 
   const aktifDugum = (): GysAgacDugum => dugumBul(agacKok, durum.seciliDugumId) ?? agacKok;
-  const secimAdi = (d: GysAgacDugum) => (d.id === agacKok.id ? 'Bütün bakanlıklar' : sadeAd(d.ad));
+  const secimAdi = (d: GysAgacDugum) => (d.id === agacKok.id ? 'Adalet Bakanlığı 2025 PGM' : sadeAd(d.ad));
 
   function aktifUnvan(): GysUnvan {
     const yol = dugumYolu(agacKok, durum.seciliDugumId).reverse();
@@ -421,6 +414,7 @@ if (root) {
     durumKaydet();
     ustBilgileriGuncelle();
     if (!elSecici.hidden) seciciCiz();
+    root?.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: id, sinavAcik: !elSahne.hidden } }));
   }
 
   // Arama: bütün seçilebilir düğümler yollarıyla birlikte aranır.
@@ -770,11 +764,12 @@ if (root) {
       .filter((x) => x.id !== agacKok.id && x.id !== dugum.id)
       .map((x) => sadeAd(x.ad))
       .join(' › ');
-    elDugumYol.textContent = secenek.ozelSorular || sonsuzMod ? `${sonsuzMod ? 'Sınırsız' : aktifTest.length} soru` : `${ustYol || 'Bütün bakanlıklar'}${kanunFiltre} · ${aktifTest.length} soru`;
-    elAktifMod.textContent = yarisModu ? 'Yarış · +10 / −3' : mod === 'ikili' ? '2 şık' : '5 şık';
+    elDugumYol.textContent = secenek.ozelSorular || sonsuzMod ? `${sonsuzMod ? 'Sınırsız' : aktifTest.length} soru` : `${ustYol || 'Adalet Bakanlığı 2025 PGM'}${kanunFiltre} · ${aktifTest.length} soru`;
+    elAktifMod.textContent = yarisModu ? 'Yarış · +10 / −3' : mod === 'ikili' ? '2 şık' : mod === 'coklu' ? 'Çoklu seçim' : '5 şık';
     elSonuc.hidden = true;
     elSahne.hidden = false;
     root!.classList.add('is-odak');
+    root!.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: dugum.id, sinavAcik: true } }));
     skorRayGuncelle();
     soruyuCiz();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -817,10 +812,36 @@ if (root) {
     elSoruMetin.textContent = item.soru.soru;
     elAciklama.hidden = true;
     elSonraki.hidden = true;
-    elSiklar.innerHTML = item.siklar
-      .map((s) => `<button type="button" class="gys-sik" data-gys-sik="${s.harf}"><strong>${s.harf}</strong><span>${esc(s.metin)}</span></button>`)
-      .join('');
-    elSiklar.querySelectorAll<HTMLButtonElement>('[data-gys-sik]').forEach((btn) => btn.addEventListener('click', () => cevabiIsle(btn.dataset.gysSik!)));
+    if (item.cokluSecim) {
+      elSiklar.innerHTML =
+        `<p class="gys-ipucu" style="margin:0 0 6px;">Birden fazla doğru yanıtı işaretleyin (${item.dogruHarfler.length} doğru şık).</p>` +
+        item.siklar
+          .map((s) => `<button type="button" class="gys-sik" data-gys-sik="${s.harf}" aria-pressed="false"><strong>${s.harf}</strong><span>${esc(s.metin)}</span></button>`)
+          .join('') +
+        `<div style="margin-top:8px;"><button type="button" class="btn btn--kucuk" data-gys-coklu-onay disabled>Cevabı kontrol et</button></div>`;
+      const onayBtn = elSiklar.querySelector<HTMLButtonElement>('[data-gys-coklu-onay]')!;
+      elSiklar.querySelectorAll<HTMLButtonElement>('[data-gys-sik]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const basili = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!basili));
+          btn.classList.toggle('is-selected', !basili);
+          const secilenAdet = elSiklar.querySelectorAll('[data-gys-sik][aria-pressed="true"]').length;
+          onayBtn.disabled = secilenAdet === 0;
+        })
+      );
+      onayBtn.addEventListener('click', () => {
+        const secilen = [...elSiklar.querySelectorAll<HTMLButtonElement>('[data-gys-sik][aria-pressed="true"]')]
+          .map((b) => b.dataset.gysSik!)
+          .sort()
+          .join(',');
+        cevabiIsle(secilen);
+      });
+    } else {
+      elSiklar.innerHTML = item.siklar
+        .map((s) => `<button type="button" class="gys-sik" data-gys-sik="${s.harf}"><strong>${s.harf}</strong><span>${esc(s.metin)}</span></button>`)
+        .join('');
+      elSiklar.querySelectorAll<HTMLButtonElement>('[data-gys-sik]').forEach((btn) => btn.addEventListener('click', () => cevabiIsle(btn.dataset.gysSik!)));
+    }
 
     // Geri dönülen soruda önceki cevap gösterilir, yeniden sayılmaz.
     const onceki = cevaplar.get(aktifIdx);
@@ -845,21 +866,43 @@ if (root) {
     }
   }
 
+  function cevapDogruMu(item: HazirSoru, secilenStr: string): boolean {
+    if (item.cokluSecim) {
+      const secilen = [...new Set(secilenStr.split(',').filter(Boolean))].sort().join(',');
+      const beklenen = [...item.dogruHarfler].sort().join(',');
+      return secilen.length > 0 && secilen === beklenen;
+    }
+    return secilenStr === item.dogruHarf;
+  }
+
   function cevabiGoster(item: HazirSoru, secilenHarf: string) {
+    const secilenSet = new Set(secilenHarf.split(',').filter(Boolean));
+    const dogruSet = new Set(item.dogruHarfler);
+    elSiklar.querySelector<HTMLButtonElement>('[data-gys-coklu-onay]')?.setAttribute('disabled', 'true');
     elSiklar.querySelectorAll<HTMLButtonElement>('[data-gys-sik]').forEach((b) => {
       b.disabled = true;
       const h = b.dataset.gysSik!;
-      if (h === item.dogruHarf) b.classList.add('gys-sik--dogru');
-      else if (h === secilenHarf) b.classList.add('gys-sik--yanlis');
+      if (dogruSet.has(h)) b.classList.add('gys-sik--dogru');
+      else if (secilenSet.has(h)) b.classList.add('gys-sik--yanlis');
     });
-    const dogruMu = secilenHarf === item.dogruHarf;
+    const dogruMu = cevapDogruMu(item, secilenHarf);
+    const beklenenMetin = item.cokluSecim ? item.dogruHarfler.join(', ') : item.dogruHarf;
     const mevzuatUrl = item.soru.mevzuatUrl || (/^https?:\/\//.test(item.soru.kaynak) ? item.soru.kaynak : kanunMap.get(item.soru.kanun)?.kaynak) || 'https://www.mevzuat.gov.tr/';
     const dayanak = item.soru.madde || item.soru.kaynak.replace(/https?:\/\/\S+/gi, '').trim();
+    const alintiHtml = item.soru.mevzuatAlinti ? `<blockquote class="gys-alinti">${esc(item.soru.mevzuatAlinti)}</blockquote>` : '';
+    const yanlisGerekceHtml = item.soru.yanlisGerekceler
+      ? `<ul class="gys-gerekce-liste">${item.siklar
+          .filter((s) => !s.dogru && item.soru.yanlisGerekceler?.[s.metin])
+          .map((s) => `<li><strong>${s.harf} (yanlış):</strong> ${esc(item.soru.yanlisGerekceler![s.metin])}</li>`)
+          .join('')}</ul>`
+      : '';
     elAciklama.className = `gys-aciklama ${dogruMu ? 'gys-aciklama--dogru' : 'gys-aciklama--yanlis'}`;
     elAciklama.innerHTML = `
-      <strong>${dogruMu ? 'Doğru.' : secilenHarf ? `Yanlış. Doğru cevap ${item.dogruHarf}.` : `Süre doldu. Doğru cevap ${item.dogruHarf}.`}</strong>
+      <strong>${dogruMu ? 'Doğru.' : secilenHarf ? `Yanlış. Doğru cevap ${beklenenMetin}.` : `Süre doldu. Doğru cevap ${beklenenMetin}.`}</strong>
+      ${alintiHtml}
       <p>${esc(item.soru.aciklama)}</p>
-      <small>${dayanak ? `Dayanak: ${esc(dayanak)} · ` : ''}<a href="${esc(mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Mevzuat metni ↗</a></small>
+      ${yanlisGerekceHtml}
+      <small>${dayanak ? `Dayanak: ${esc(dayanak)} · ` : ''}${item.soru.surum ? `Sürüm: ${esc(item.soru.surum)} · ` : ''}<a href="${esc(mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Mevzuat metni ↗</a></small>
     `;
     elAciklama.hidden = false;
     const tSoru = item.soru as ToplulukSorusu;
@@ -875,7 +918,7 @@ if (root) {
     if (cevaplar.has(aktifIdx)) return;
     const item = aktifTest[aktifIdx];
     cevaplar.set(aktifIdx, secilenHarf);
-    const dogruMu = secilenHarf === item.dogruHarf;
+    const dogruMu = cevapDogruMu(item, secilenHarf);
     durum.toplamCozulen++;
     testCozulen++;
 
@@ -915,16 +958,34 @@ if (root) {
     otoTemizle();
     root!.classList.remove('is-odak');
     elSahne.hidden = true;
-    const toplam = Math.max(1, testCozulen);
-    const puan = Math.round((testDogru / toplam) * 100);
-    const baraj = aktifDugum().gecmePuani ?? 60;
+    root!.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: durum.seciliDugumId, sinavAcik: false } }));
+    const toplamCozulen = Math.max(1, testCozulen);
+    const puan = Math.round((testDogru / toplamCozulen) * 100);
+    const dugum = aktifDugum();
+    const resmiAdet = dugum.sinavSoruSayisi ?? 80;
+    const baraj = dugum.gecmePuani ?? 60;
+    const eksikTamamlanma = !sonsuzMod && testCozulen < aktifTest.length;
+    const kismiHavuz = !dugum.sinavSoruSayisi || aktifTest.length < resmiAdet;
     document.title = `Sonuç ${testDogru}/${testCozulen} · ${testAdi} | GYS Sınav Platformu`;
     const yanlisBtn = testYanlislar.length
       ? `<button type="button" class="btn" data-gys-yanlis-tekrar>Yanlış yaptığın ${testYanlislar.length} soruyu tekrar çöz</button>`
       : '';
+    let durumNotu = '';
+    if (testCozulen === 0) {
+      durumNotu = 'Hiç soru cevaplanmadı.';
+    } else if (eksikTamamlanma) {
+      durumNotu = `Alıştırma doğruluğu: ${testDogru} doğru / ${testCozulen} cevaplanan / ${aktifTest.length} soruluk test (%${puan}). Test tamamlanmadığı için resmî baraj değerlendirmesi yapılmadı.`;
+    } else if (kismiHavuz) {
+      durumNotu = `Alıştırma sonucu: ${testDogru} / ${testCozulen} (%${puan}). Bu sınavın resmî soru sayısı ${resmiAdet} olduğundan kısmi pratikte baraj hesabı uygulanmaz.`;
+    } else {
+      durumNotu =
+        puan >= baraj
+          ? `Resmî baraj puanı ${baraj}; ${resmiAdet} soruluk tam denemede %${puan} ile barajın üzerindesin.`
+          : `Resmî baraj puanı ${baraj} (${puan} puan). Yanlışlarını hemen tekrar etmek kalıcı öğrenmeye yardımcı olur.`;
+    }
     elSonuc.innerHTML = `
-      <h3>${testDogru} / ${testCozulen} doğru · ${puan} puan</h3>
-      <p>${testCozulen === 0 ? 'Hiç soru cevaplanmadı.' : puan >= baraj ? `Baraj puanı ${baraj}; bu testte barajın üzerindesin.` : `Baraj puanı ${baraj}. Yanlışlarını hemen tekrar etmek kalıcı öğrenmeye yardımcı olur.`}</p>
+      <h3>${testDogru} / ${testCozulen} doğru · %${testCozulen === 0 ? 0 : puan}</h3>
+      <p>${durumNotu}</p>
       <div class="gys-sonuc__eylem">
         ${yanlisBtn}
         <button type="button" class="btn ${testYanlislar.length ? 'btn--quiet' : ''}" data-gys-yeniden>Yeni test</button>
@@ -939,6 +1000,7 @@ if (root) {
     elSonuc.querySelector('[data-gys-ayarlara]')?.addEventListener('click', () => {
       elSonuc.hidden = true;
       document.title = ilkBaslik;
+      root!.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: durum.seciliDugumId, sinavAcik: false } }));
       elBaslat.focus();
     });
     elSonuc.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1488,6 +1550,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;padding:16px
     testiBaslat();
   }
   if (secimP || konuP || soruP || dersP) history.replaceState(null, '', location.pathname + location.hash);
+  root?.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: durum.seciliDugumId, sinavAcik: !elSahne.hidden } }));
 
   void genelIstatistikleriYukle();
   void toplulukSorulariniYukle();

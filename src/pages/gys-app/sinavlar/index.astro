@@ -7,8 +7,8 @@ const bakanliklar = (gysKok.cocuklar ?? []).map((b) => ({
   sinavlar: gysSinavlar.filter((s) => s.yol.some((d) => d.id === b.id)),
 }));
 
-const title = 'Bakanlık ve Ünvanlara Göre Görevde Yükselme Sınavları (GYS 2026) | gys.657.com.tr';
-const description = `Adalet, Millî Eğitim, Sağlık, İçişleri, Hazine ve Maliye ile diğer bakanlıkların ${gysSinavlar.length} görevde yükselme ve ünvan değişikliği sınavı: soru sayısı, süre, baraj ve çalışılacak dersler.`;
+const title = 'Adalet Bakanlığı 2025 PGM Görevde Yükselme ve Ünvan Değişikliği Sınavları | gys.657.com.tr';
+const description = `20.08.2025 Adalet Bakanlığı PGM Görevde Yükselme (10 grup · 80 soru) ve Ünvan Değişikliği (12 grup · 60 soru) kapsamında ${gysSinavlar.length} sınav grubu: konu dağılımları, soru kotaları ve yazdırılabilir mevzuat/süre/ceza belgeleri.`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',

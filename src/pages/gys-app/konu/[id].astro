@@ -1,5 +1,6 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
+import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
 import {
   SEVIYE_AD,
   bolumAd,
@@ -82,6 +83,14 @@ const jsonLd = [
           </ol>
         </section>
       )}
+      <GysKategoriAraclari
+        dugumId={konu.id}
+        ad={konu.kisa}
+        yol={`Konular › ${konu.kisa}`}
+        bolumler={konu.bolumler}
+        genelKonu={Boolean(konu.genelKonu)}
+        sorular={dogrudan}
+      />
       <nav class="gys-onceki-sonraki" aria-label="Diğer konular">
         {onceki ? <a href={konuYolu(onceki.id)}>← {onceki.no}. {onceki.kisa}</a> : <span></span>}
         {sonraki && <a href={konuYolu(sonraki.id)}>{sonraki.no}. {sonraki.kisa} →</a>}

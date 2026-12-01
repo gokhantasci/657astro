@@ -1,146 +1,1523 @@
 {
-  "guncelleme": "2026-11-24",
+  "guncelleme": "2026-12-01",
+  "ilanSurumu": "2025-08-20",
   "kanunlar": [
     {
-      "id": "7201",
-      "ad": "7201 Sayılı Tebligat Kanunu ve Yönetmelikleri",
-      "kisa": "Tebligat Kanunu (7201)",
-      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-      "bolumler": [
-        { "id": "7201:genel", "ad": "Genel Esaslar, Merciler ve Adres (m.1–10)" },
-        { "id": "7201:usul", "ad": "Vekil, Tüzel Kişi, Aile Fertleri ve m.21 İmkânsızlık (m.11–21)" },
-        { "id": "7201:ozel", "ad": "Yaş/Ehliyet, Yurt Dışı, İlanen ve Usulsüz Tebliğ (m.22–34)" },
-        { "id": "7201:kaza-idari-mali", "ad": "m.35 Adres Değiştirme, Kazai, İdari ve Mali Tebligat (m.35–51)" },
-        { "id": "7201:cezai", "ad": "Cezai Hükümler ve Müteferrik Hükümler (m.52–62)" },
-        { "id": "7201:elektronik", "ad": "Elektronik Tebligat (m.7/a ve UETS Yönetmeliği)" }
-      ]
-    },
-    {
-      "id": "657",
-      "ad": "657 Sayılı Devlet Memurları Kanunu",
-      "kisa": "657 DMK",
-      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-      "bolumler": [
-        { "id": "657:temel", "ad": "Temel İlkeler, Adaylık, Atama ve İzinler" },
-        { "id": "657:disiplin", "ad": "Disiplin Cezaları, Zamanaşımı ve Görevden Uzaklaştırma" }
-      ]
-    },
-    {
       "id": "anayasa",
-      "ad": "2709 Sayılı Türkiye Cumhuriyeti Anayasası",
-      "kisa": "T.C. Anayasası",
+      "ad": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+      "kisa": "Anayasa",
       "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
       "bolumler": [
-        { "id": "anayasa:temel", "ad": "Cumhuriyetin Nitelikleri, Temel Haklar, Yasama-Yürütme-Yargı" }
-      ]
-    },
-    {
-      "id": "6100",
-      "ad": "HMK, CMK, Harçlar ve Yazı İşleri Mevzuatı",
-      "kisa": "Yargı Usulü & Yazı İşleri",
-      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-      "bolumler": [
-        { "id": "6100:usul", "ad": "Süreler, Adli Tatil, Harçlar ve Yazı İşleri Yönetmeliği" }
-      ]
-    },
-    {
-      "id": "5275",
-      "ad": "5275 Sayılı CGTİHK ve CTE İnfaz Mevzuatı",
-      "kisa": "CTE İnfaz Mevzuatı (5275)",
-      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-      "bolumler": [
-        { "id": "5275:infaz", "ad": "İnfaz Esasları, Disiplin, İzinler ve 4675 İnfaz Hâkimliği" }
-      ]
-    },
-    {
-      "id": "5018",
-      "ad": "5018 KMYKK, 4734 Kamu İhale ve 6245 Harcırah",
-      "kisa": "Mali & İhale Mevzuatı",
-      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-      "bolumler": [
-        { "id": "5018:mali", "ad": "Bütçe, Harcama Yetkilisi, İhale Usulleri ve Harcırah" }
+        {
+          "id": "anayasa:genel-esaslar",
+          "ad": "Genel Esaslar (m.1–11)"
+        },
+        {
+          "id": "anayasa:organlar",
+          "ad": "Cumhuriyetin Temel Organları ve Yargı"
+        },
+        {
+          "id": "anayasa:temel",
+          "ad": "Temel Hak ve Ödevler"
+        }
       ]
     },
     {
       "id": "ortak",
-      "ad": "Ortak Konular (Resmî Yazışma, Etik, Türkçe, İnkılap)",
-      "kisa": "Ortak Konular",
+      "ad": "Ortak Konular (5302 · 5393 · 5442 · 1 CBK Devlet · İnkılâp · Türkçe · Etik · Resmî Yazışma · Halkla İlişkiler)",
+      "kisa": "Ortak Mevzuat",
       "kaynak": "https://www.mevzuat.gov.tr/",
       "bolumler": [
-        { "id": "ortak:yazisma", "ad": "Resmî Yazışma Kuralları, Kamu Etiği, Türkçe ve Atatürk İlkeleri" }
+        {
+          "id": "ortak:5302-il-ozel",
+          "ad": "5302 sayılı İl Özel İdaresi Kanunu"
+        },
+        {
+          "id": "ortak:5393-belediye",
+          "ad": "5393 sayılı Belediye Kanunu"
+        },
+        {
+          "id": "ortak:5442-il-idaresi",
+          "ad": "5442 sayılı İl İdaresi Kanunu"
+        },
+        {
+          "id": "ortak:etik",
+          "ad": "Etik Davranış İlkeleri (5176 & Yön.)"
+        },
+        {
+          "id": "ortak:halkla-iliskiler",
+          "ad": "Halkla İlişkiler"
+        },
+        {
+          "id": "ortak:inkilap-guvenlik",
+          "ad": "Atatürk İlkeleri, İnkılâp Tarihi ve Ulusal Güvenlik"
+        },
+        {
+          "id": "ortak:turkce-yazisma",
+          "ad": "Türkçe Dil Bilgisi ve Yazışma"
+        },
+        {
+          "id": "ortak:yazisma",
+          "ad": "Resmî Yazışma Yönetmeliği ve Kılavuzu"
+        }
       ]
     },
     {
-      "id": "icra",
-      "ad": "İcra Müdür ve Müdür Yardımcılığı Mevzuatı (İİK, Harçlar, Vergi, TBK, TTK)",
-      "kisa": "İcra Mevzuatı",
-      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
+      "id": "1cbk",
+      "ad": "1 sayılı Cumhurbaşkanlığı Kararnamesi (Adalet Bakanlığı Merkez Teşkilatı m. 38–56)",
+      "kisa": "1 CBK Merkez",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
       "bolumler": [
-        { "id": "icra:iik", "ad": "2004 sayılı İcra ve İflas Kanunu" },
-        { "id": "icra:vergi-harc", "ad": "Harçlar, KDV ve Damga Vergisi" },
-        { "id": "icra:ttk-tbk", "ad": "Türk Borçlar Kanunu ve Türk Ticaret Kanunu" }
+        {
+          "id": "1cbk:adalet-merkez",
+          "ad": "1 sayılı CBK Adalet Merkez Teşkilatı (m.38–56)"
+        },
+        {
+          "id": "ortak:1-cbk-devlet",
+          "ad": "1 sayılı CBK Devlet Teşkilatı"
+        }
+      ]
+    },
+    {
+      "id": "657",
+      "ad": "657 sayılı Devlet Memurları Kanunu",
+      "kisa": "657 DMK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "657:disiplin",
+          "ad": "657 DMK Disiplin Rejimi"
+        },
+        {
+          "id": "657:temel",
+          "ad": "657 DMK Temel İlkeler, Adaylık ve İzinler"
+        }
+      ]
+    },
+    {
+      "id": "5235",
+      "ad": "5235 sayılı Adli Yargı Kuruluş Kanunu",
+      "kisa": "5235 Adli Yargı",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5235:adli-yargi",
+          "ad": "5235 Adli Yargı Kuruluş Kanunu"
+        },
+        {
+          "id": "yargi:komisyon-orgut",
+          "ad": "Adalet Komisyonları ve Yargı Örgütü"
+        }
+      ]
+    },
+    {
+      "id": "2576",
+      "ad": "2576 sayılı BİM, İdare ve Vergi Mahkemeleri Kuruluş Kanunu",
+      "kisa": "2576 İdari Yargı",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "2576:bim-idare-vergi",
+          "ad": "2576 BİM, İdare ve Vergi Mahkemeleri"
+        }
+      ]
+    },
+    {
+      "id": "uyap",
+      "ad": "UYAP Mevzuatı (HMK m.445, CMK m.38/A, Yazı İşleri Yön. m.5)",
+      "kisa": "UYAP",
+      "kaynak": "https://www.mevzuat.gov.tr/",
+      "bolumler": [
+        {
+          "id": "uyap:ortak",
+          "ad": "UYAP (HMK 445, CMK 38/A, Yazı İşleri Yön. m.5)"
+        }
+      ]
+    },
+    {
+      "id": "5070",
+      "ad": "5070 sayılı Elektronik İmza Kanunu",
+      "kisa": "5070 E-İmza",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5070:e-imza",
+          "ad": "5070 sayılı Elektronik İmza Kanunu"
+        }
+      ]
+    },
+    {
+      "id": "segbis",
+      "ad": "Ceza ve Hukuk Muhakemelerinde SEGBİS Yönetmelikleri",
+      "kisa": "SEGBİS Yön.",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15294&MevzuatTur=7&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "segbis:ceza",
+          "ad": "Ceza Muhakemesinde SEGBİS Yönetmeliği"
+        },
+        {
+          "id": "segbis:hukuk",
+          "ad": "Hukuk Muhakemelerinde SEGBİS Yönetmeliği"
+        }
+      ]
+    },
+    {
+      "id": "7201",
+      "ad": "7201 sayılı Tebligat Kanunu, Uyg. Yönetmeliği ve Elektronik Tebligat (UETS)",
+      "kisa": "7201 Tebligat",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+      "bolumler": [
+        {
+          "id": "7201:cezai",
+          "ad": "7201 Cezai Hükümler (m.52–57)"
+        },
+        {
+          "id": "7201:elektronik",
+          "ad": "Elektronik Tebligat Yönetmeliği (UETS)"
+        },
+        {
+          "id": "7201:genel",
+          "ad": "7201 Genel Hükümler ve Vasıtalar"
+        },
+        {
+          "id": "7201:kaza-idari-mali",
+          "ad": "m.35 Adres Bildirme ve Kazai/İdari/Mali Tebligat"
+        },
+        {
+          "id": "7201:ozel",
+          "ad": "Yurt Dışı, İlanen, Usulsüz Tebliğ ve Tatil"
+        },
+        {
+          "id": "7201:usul",
+          "ad": "Tebliğ Usulü (Vekil, Konut, m.21)"
+        }
+      ]
+    },
+    {
+      "id": "4982",
+      "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu",
+      "kisa": "4982 Bilgi Edinme",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "4982:bilgi-edinme",
+          "ad": "4982 Bilgi Edinme Hakkı Kanunu"
+        }
+      ]
+    },
+    {
+      "id": "3071",
+      "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
+      "kisa": "3071 Dilekçe",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "3071:dilekce",
+          "ad": "3071 Dilekçe Hakkı Kanunu"
+        }
+      ]
+    },
+    {
+      "id": "adalet-personel",
+      "ad": "Adalet Bakanlığı Disiplin, GYS ve Memur Sınav-Atama-Nakil Yönetmelikleri",
+      "kisa": "Adalet Personel Yön.",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39073&MevzuatTur=7&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "adalet:disiplin-yonetmeligi",
+          "ad": "Adalet Bakanlığı Disiplin Yönetmeliği"
+        },
+        {
+          "id": "adalet:gys-yonetmeligi",
+          "ad": "Adalet GYS ve Ünvan Değişikliği Yönetmeliği"
+        },
+        {
+          "id": "adalet:sinav-atama-nakil",
+          "ad": "Adalet Memur Sınav, Atama ve Nakil Yönetmeliği"
+        }
+      ]
+    },
+    {
+      "id": "492",
+      "ad": "492 sayılı Harçlar Kanunu (1. ve 3. Kısım)",
+      "kisa": "492 Harçlar",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "492:harclar",
+          "ad": "492 sayılı Harçlar Kanunu (1. ve 3. Kısım)"
+        }
+      ]
+    },
+    {
+      "id": "yazi-isleri",
+      "ad": "Adli ve İdari Yargı Yazı İşleri Hizmetleri Yönetmelikleri",
+      "kisa": "Yazı İşleri Yön.",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20956&MevzuatTur=7&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "adli:yazi-isleri-yonetmeligi",
+          "ad": "Adli Yargı Yazı İşleri Hizmetleri Yönetmeliği"
+        },
+        {
+          "id": "idari:yazi-isleri-yonetmeligi",
+          "ad": "İdari Yargı Yazı İşleri Hizmetleri Yönetmeliği"
+        }
+      ]
+    },
+    {
+      "id": "6100",
+      "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu (HMK)",
+      "kisa": "6100 HMK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "6100:usul",
+          "ad": "6100 sayılı HMK"
+        }
+      ]
+    },
+    {
+      "id": "5271",
+      "ad": "5271 sayılı Ceza Muhakemesi Kanunu (CMK)",
+      "kisa": "5271 CMK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5271:koruma-arama",
+          "ad": "5271 CMK Koruma Tedbirleri ve Arama"
+        },
+        {
+          "id": "5271:yazi-isleri-kapsam",
+          "ad": "5271 CMK Süreler, İtiraz ve İstinaf"
+        }
+      ]
+    },
+    {
+      "id": "2577",
+      "ad": "2577 sayılı İdari Yargılama Usulü Kanunu (İYUK)",
+      "kisa": "2577 İYUK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "2577:birinci-bolum",
+          "ad": "2577 İYUK Birinci Bölüm"
+        },
+        {
+          "id": "2577:ikinci-ucuncu-bolum",
+          "ad": "2577 İYUK İkinci ve Üçüncü Bölüm"
+        }
+      ]
+    },
+    {
+      "id": "5275",
+      "ad": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+      "kisa": "5275 CGTİHK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5275:infaz",
+          "ad": "5275 sayılı CGTİHK"
+        }
+      ]
+    },
+    {
+      "id": "5018",
+      "ad": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+      "kisa": "5018 KMYKK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5018:mali",
+          "ad": "5018 Kamu Malî Yönetimi ve Kontrol Kanunu"
+        }
+      ]
+    },
+    {
+      "id": "4734",
+      "ad": "4734 ve 4735 sayılı Kamu İhale Mevzuatı & 6245 sayılı Harcırah Kanunu",
+      "kisa": "4734 / 4735 / 6245",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "4734:kamu-ihale",
+          "ad": "4734 Kamu İhale Kanunu"
+        },
+        {
+          "id": "4735:ihale-sozlesme",
+          "ad": "4735 Kamu İhale Sözleşmeleri Kanunu"
+        },
+        {
+          "id": "6245:harcirah",
+          "ad": "6245 Harcırah Kanunu"
+        }
+      ]
+    },
+    {
+      "id": "magdur-cocuk-aile",
+      "ad": "Adli Destek, 63 CBK, 5395 Çocuk Koruma, 4787 Aile Mahk. & 6284 Mevzuatı",
+      "kisa": "5395 · 6284 · 63 CBK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "4787:aile-mahkemeleri",
+          "ad": "4787 Aile Mahkemeleri Kanunu"
+        },
+        {
+          "id": "5395:cocuk-koruma",
+          "ad": "5395 Çocuk Koruma Kanunu ve Yönetmelikleri"
+        },
+        {
+          "id": "6284:kadina-siddet",
+          "ad": "6284 Ailenin Korunması Mevzuatı"
+        },
+        {
+          "id": "63cbk:suctan-magdurlar",
+          "ad": "63 sayılı Suç Mağdurları CBK"
+        },
+        {
+          "id": "adli-destek:yonetmelik",
+          "ad": "Adli Destek ve Mağdur Hizmetleri Yönetmeliği"
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "ad": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli-Önleme Aramaları Yönetmeliği",
+      "kisa": "7126 · 5188 · Arama",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5188:ozel-guvenlik",
+          "ad": "5188 Özel Güvenlik Kanunu ve Yönetmeliği"
+        },
+        {
+          "id": "7126:sivil-savunma",
+          "ad": "7126 Sivil Savunma Kanunu ve Tüzüğü"
+        },
+        {
+          "id": "adli:onleme-aramalari",
+          "ad": "Adli ve Önleme Aramaları Yönetmeliği"
+        }
       ]
     },
     {
       "id": "genelge",
-      "ad": "Adalet Bakanlığı Genelgeleri",
-      "kisa": "Bakanlık Genelgeleri",
+      "ad": "Adalet Bakanlığı ve BİGM Genelgeleri (123, 124/1, 125, 145, 150 vd.)",
+      "kisa": "Genelgeler",
       "kaynak": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
       "bolumler": [
-        { "id": "genelge:disiplin-personel", "ad": "Disiplin ve personel genelgeleri" },
-        { "id": "genelge:ceza-sorusturma", "ad": "Ceza ve soruşturma genelgeleri" },
-        { "id": "genelge:hukuk-uyap", "ad": "Hukuk ve UYAP genelgeleri" }
+        {
+          "id": "bigm:genelgeler",
+          "ad": "BİGM Genelgeleri (123, 124/1, 125, 145, 150)"
+        },
+        {
+          "id": "genelge:arsiv",
+          "ad": "Adalet Bakanlığı Arşiv Genelgeleri"
+        }
+      ]
+    },
+    {
+      "id": "uds",
+      "ad": "Ünvan Değişikliği Teknik, Psikoloji, Sosyal Hizmet, Mimarlık, İSG & Matematik",
+      "kisa": "ÜDS Alan",
+      "kaynak": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+      "bolumler": [
+        {
+          "id": "uds:gelisim-sosyal-psikoloji",
+          "ad": "Gelişim ve Sosyal Psikoloji"
+        },
+        {
+          "id": "uds:insaat-ortak",
+          "ad": "İnşaat Ortak Teknik Konular"
+        },
+        {
+          "id": "uds:isg",
+          "ad": "6331 İş Sağlığı ve Güvenliği Kanunu"
+        },
+        {
+          "id": "uds:makine-ortak",
+          "ad": "Makine Ortak Teknik Konular"
+        },
+        {
+          "id": "uds:matematik",
+          "ad": "ÜDS Matematik"
+        },
+        {
+          "id": "uds:mimar",
+          "ad": "Mimar Alanı"
+        },
+        {
+          "id": "uds:muh-ee",
+          "ad": "Mühendis Elektrik-Elektronik Alanı"
+        },
+        {
+          "id": "uds:muh-gida",
+          "ad": "Mühendis Gıda Alanı"
+        },
+        {
+          "id": "uds:muh-insaat",
+          "ad": "Mühendis İnşaat Alanı"
+        },
+        {
+          "id": "uds:muh-makine",
+          "ad": "Mühendis Makine Alanı"
+        },
+        {
+          "id": "uds:pedagog",
+          "ad": "Pedagog Alanı"
+        },
+        {
+          "id": "uds:psikolog",
+          "ad": "Psikolog Alanı"
+        },
+        {
+          "id": "uds:sosyal-calismaci",
+          "ad": "Sosyal Çalışmacı Alanı"
+        },
+        {
+          "id": "uds:tek-bilgisayar",
+          "ad": "Tekniker Bilgisayar Alanı"
+        },
+        {
+          "id": "uds:tek-ee",
+          "ad": "Tekniker Elektrik-Elektronik Alanı"
+        }
+      ]
+    },
+    {
+      "id": "icra",
+      "ad": "2004 İİK · 6102 TTK · 6098 TBK (Arşiv İcra Havuzu)",
+      "kisa": "İcra Arşivi",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
+      "bolumler": [
+        {
+          "id": "icra:iik",
+          "ad": "2004 İİK ve 7155 (Arşiv)"
+        },
+        {
+          "id": "icra:ttk-tbk",
+          "ad": "6102 TTK ve 6098 TBK (Arşiv)"
+        },
+        {
+          "id": "icra:vergi-harc",
+          "ad": "Harçlar, Damga ve KDV (Arşiv)"
+        }
       ]
     }
   ],
   "unvanlar": [
     {
+      "id": "sube-muduru-merkez",
+      "ad": "Ek-2/A · Şube Müdürü (Merkez Teşkilat)",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "4734:kamu-ihale",
+        "4735:ihale-sozlesme",
+        "6245:harcirah",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
+    },
+    {
+      "id": "bilgi-islem-muduru-tasra",
+      "ad": "Ek-2/B · Bilgi İşlem Müdürü (Taşra)",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "segbis:ceza",
+        "segbis:hukuk",
+        "bigm:genelgeler",
+        "genelge:hukuk-uyap",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
+    },
+    {
+      "id": "adli-destek-muduru",
+      "ad": "Ek-2/C · Adli Destek ve Mağdur Hizmetleri Müdürü",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "adli-destek:yonetmelik",
+        "63cbk:suctan-magdurlar",
+        "5395:cocuk-koruma",
+        "4787:aile-mahkemeleri",
+        "6284:kadina-siddet",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
+    },
+    {
       "id": "yazi-isleri-muduru",
-      "ad": "Yazı İşleri Müdürü (PGM)",
+      "ad": "Ek-2/D · Yazı İşleri Müdürü",
       "toplamSoru": 80,
-      "sureDk": 90,
-      "bolumler": ["7201:genel", "7201:usul", "7201:ozel", "7201:kaza-idari-mali", "7201:cezai", "7201:elektronik", "657:temel", "657:disiplin", "anayasa:temel", "6100:usul", "5018:mali", "ortak:yazisma"],
-      "agirliklar": { "7201": 16, "6100": 18, "657": 12, "anayasa": 8, "5018": 6, "ortak": 20 }
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "segbis:ceza",
+        "segbis:hukuk",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "492:harclar",
+        "adli:yazi-isleri-yonetmeligi",
+        "idari:yazi-isleri-yonetmeligi",
+        "5271:koruma-arama",
+        "5271:yazi-isleri-kapsam",
+        "6100:usul",
+        "2577:birinci-bolum",
+        "2577:ikinci-ucuncu-bolum",
+        "5275:infaz"
+      ],
+      "agirliklar": {
+        "anayasa": 7,
+        "ortak": 16,
+        "657": 6,
+        "7201": 5,
+        "yazi-isleri": 9,
+        "adalet-personel": 7,
+        "5070": 3,
+        "5235": 2,
+        "2576": 2,
+        "6100": 3,
+        "5271": 3,
+        "2577": 2,
+        "5275": 2,
+        "5018": 1,
+        "uyap": 1
+      }
     },
     {
-      "id": "idari-isleri-muduru",
-      "ad": "İdari İşler Müdürü (PGM)",
+      "id": "adli-destek-mudur-yardimcisi",
+      "ad": "Ek-2/E · Adli Destek ve Mağdur Hizmetleri Müdür Yardımcısı",
       "toplamSoru": 80,
-      "sureDk": 90,
-      "bolumler": ["7201:genel", "7201:usul", "7201:ozel", "7201:kaza-idari-mali", "7201:cezai", "7201:elektronik", "657:temel", "657:disiplin", "anayasa:temel", "5018:mali", "ortak:yazisma"],
-      "agirliklar": { "7201": 12, "5018": 22, "657": 16, "anayasa": 8, "ortak": 22 }
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "adli-destek:yonetmelik",
+        "63cbk:suctan-magdurlar",
+        "5395:cocuk-koruma",
+        "4787:aile-mahkemeleri",
+        "6284:kadina-siddet",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
     },
     {
-      "id": "sef",
-      "ad": "Şef (Adalet Bakanlığı Merkez/Taşra)",
-      "toplamSoru": 100,
-      "sureDk": 110,
-      "bolumler": ["7201:genel", "7201:usul", "7201:kaza-idari-mali", "7201:elektronik", "657:temel", "657:disiplin", "anayasa:temel", "5018:mali", "ortak:yazisma"],
-      "agirliklar": { "7201": 14, "657": 24, "5018": 22, "anayasa": 10, "ortak": 30 }
+      "id": "sef-bilgi-islem-tasra",
+      "ad": "Ek-2/F · Şef (Bilgi İşlem) (Taşra)",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "segbis:ceza",
+        "segbis:hukuk",
+        "bigm:genelgeler",
+        "genelge:hukuk-uyap",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
+    },
+    {
+      "id": "koruma-guvenlik-sefi-merkez",
+      "ad": "Ek-2/G · Koruma ve Güvenlik Şefi (Merkez Teşkilat)",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "2577:birinci-bolum",
+        "7126:sivil-savunma",
+        "5188:ozel-guvenlik",
+        "adli:onleme-aramalari",
+        "5271:koruma-arama"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
     },
     {
       "id": "zabit-katibi",
-      "ad": "Zabıt Kâtibi / Görevde Yükselme",
+      "ad": "Ek-2/H · Zabıt Kâtibi",
       "toplamSoru": 80,
-      "sureDk": 90,
-      "bolumler": ["7201:genel", "7201:usul", "7201:elektronik", "657:temel", "anayasa:temel", "6100:usul", "ortak:yazisma"],
-      "agirliklar": { "7201": 18, "6100": 18, "657": 14, "anayasa": 8, "ortak": 22 }
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "segbis:ceza",
+        "segbis:hukuk",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "492:harclar",
+        "adli:yazi-isleri-yonetmeligi",
+        "idari:yazi-isleri-yonetmeligi",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
     },
     {
-      "id": "cte-ikinci-mudur",
-      "ad": "CTE Kurum İkinci Müdürü",
-      "toplamSoru": 100,
-      "sureDk": 110,
-      "bolumler": ["7201:genel", "7201:usul", "7201:ozel", "7201:kaza-idari-mali", "7201:cezai", "7201:elektronik", "5275:infaz", "657:temel", "657:disiplin", "anayasa:temel", "5018:mali", "ortak:yazisma"],
-      "agirliklar": { "5275": 30, "7201": 10, "657": 16, "5018": 14, "anayasa": 6, "ortak": 24 }
+      "id": "mubasir",
+      "ad": "Ek-2/I · Mübaşir",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "segbis:ceza",
+        "segbis:hukuk",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "492:harclar",
+        "adli:yazi-isleri-yonetmeligi",
+        "idari:yazi-isleri-yonetmeligi",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
     },
     {
-      "id": "cte-idare-memuru",
-      "ad": "CTE İdare Memuru / İnfaz Koruma Başmemuru",
-      "toplamSoru": 100,
-      "sureDk": 110,
-      "bolumler": ["7201:genel", "7201:ozel", "7201:elektronik", "5275:infaz", "657:temel", "657:disiplin", "anayasa:temel", "ortak:yazisma"],
-      "agirliklar": { "5275": 36, "7201": 10, "657": 20, "anayasa": 6, "ortak": 28 }
+      "id": "memur-merkez",
+      "ad": "Ek-2/K · Memur (Merkez Teşkilat)",
+      "toplamSoru": 80,
+      "sureDk": 100,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "5070:e-imza",
+        "ortak:yazisma",
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai",
+        "7201:elektronik",
+        "4982:bilgi-edinme",
+        "3071:dilekce",
+        "adalet:disiplin-yonetmeligi",
+        "adalet:gys-yonetmeligi",
+        "adalet:sinav-atama-nakil",
+        "4734:kamu-ihale",
+        "4735:ihale-sozlesme",
+        "6245:harcirah",
+        "2577:birinci-bolum"
+      ],
+      "agirliklar": {
+        "ortak": 20,
+        "657": 6,
+        "7201": 5,
+        "adalet-personel": 10,
+        "anayasa": 7,
+        "5018": 5
+      }
+    },
+    {
+      "id": "uds-muhendis-elektrik-elektronik",
+      "ad": "Ek-2/A · Mühendis (Elektrik-Elektronik)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:muh-ee",
+        "uds:isg",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-muhendis-insaat",
+      "ad": "Ek-2/B · Mühendis (İnşaat) (Merkez)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:insaat-ortak",
+        "uds:muh-insaat",
+        "uds:isg",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-muhendis-makine",
+      "ad": "Ek-2/C · Mühendis (Makine) (Merkez)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:muh-makine",
+        "uds:makine-ortak",
+        "uds:isg",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-muhendis-gida",
+      "ad": "Ek-2/D · Mühendis (Gıda) (Merkez)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:muh-gida"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-mimar",
+      "ad": "Ek-2/E · Mimar (Merkez)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:mimar"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-sosyal-calismaci",
+      "ad": "Ek-2/F · Sosyal Çalışmacı (Taşra)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:sosyal-calismaci",
+        "adli-destek:yonetmelik",
+        "63cbk:suctan-magdurlar",
+        "5395:cocuk-koruma",
+        "4787:aile-mahkemeleri",
+        "6284:kadina-siddet"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-psikolog",
+      "ad": "Ek-2/G · Psikolog (Taşra)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:psikolog",
+        "uds:gelisim-sosyal-psikoloji",
+        "adli-destek:yonetmelik",
+        "63cbk:suctan-magdurlar",
+        "5395:cocuk-koruma",
+        "4787:aile-mahkemeleri",
+        "6284:kadina-siddet"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-pedagog",
+      "ad": "Ek-2/H · Pedagog (Taşra)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:gelisim-sosyal-psikoloji",
+        "uds:pedagog",
+        "adli-destek:yonetmelik",
+        "63cbk:suctan-magdurlar",
+        "5395:cocuk-koruma",
+        "4787:aile-mahkemeleri",
+        "6284:kadina-siddet"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-tekniker-elektrik-elektronik",
+      "ad": "Ek-2/I · Tekniker (Elektrik-Elektronik) (Taşra)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:tek-ee",
+        "uds:isg",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-tekniker-insaat",
+      "ad": "Ek-2/K · Tekniker (İnşaat) (Merkez)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:insaat-ortak",
+        "uds:isg",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-tekniker-makine",
+      "ad": "Ek-2/L · Tekniker (Makine) (Taşra)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:makine-ortak",
+        "uds:isg",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
+    },
+    {
+      "id": "uds-tekniker-bilgisayar",
+      "ad": "Ek-2/M · Tekniker (Bilgisayar) (Taşra)",
+      "toplamSoru": 60,
+      "sureDk": 75,
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar",
+        "ortak:inkilap-guvenlik",
+        "ortak:5302-il-ozel",
+        "ortak:5393-belediye",
+        "ortak:5442-il-idaresi",
+        "ortak:1-cbk-devlet",
+        "657:temel",
+        "657:disiplin",
+        "ortak:turkce-yazisma",
+        "ortak:halkla-iliskiler",
+        "ortak:etik",
+        "1cbk:adalet-merkez",
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi",
+        "2576:bim-idare-vergi",
+        "uyap:ortak",
+        "5018:mali",
+        "uds:tek-bilgisayar",
+        "uds:matematik"
+      ],
+      "agirliklar": {
+        "uds": 44,
+        "ortak": 6,
+        "657": 1,
+        "anayasa": 1,
+        "5018": 1,
+        "magdur-cocuk-aile": 7
+      }
     }
   ],
   "kitapciklar": [
@@ -168,7 +1545,7 @@
         },
         {
           "baslik": "5. Yurt Dışı Tebligat, İlanen Tebligat ve Usulsüz Tebliğ (m.25–33)",
-          "ozet": "Yabancı ülkede Türk vatandaşına siyasi memur/konsolosluk aracılığıyla tebligat yapılabilir; bildirimin yapıldığı tarihten itibaren 30 GÜN içinde başvurulmazsa 30. günün sonunda tebliğ edilmiş sayılır (m.25/a). İlanen tebligat (m.28–31): Son ilan tarihinden itibaren 7 GÜN sonra yapılmış sayılır (merci gerekirse en fazla 15 gün daha uzun süre tayin edebilir). Usulsüz tebligat (m.32): Tebliğ usulüne aykırı yapılmış olsa bile muhatap tebliğe muttali olmuşsa muteber sayılır; muhatabın BEYAN ETTİĞİ TARİH tebliğ tarihi sayılır. Resmî ve adli tatil günlerinde de tebligat yapılabilir (m.33)."
+          "ozet": "Yabancı ülkede Türk vatandaşına siyasi memur/konsolosluk aracılığıyla tebligat yapılabilir; bildirimin yapıldığı tarihten itibaren 30 GÜN içinde başvurulmazsa 30. günün sonunda tebliğ edilmiş sayılır (m.25/a). İlanen tebligat (m.28–31): Son ilan tarihinden itibaren 7 GÜN sonra yapılmış sayılır (merci daha uzun süre tayin ederse bu süre toplam 15 günü geçemez). Usulsüz tebligat (m.32): Tebliğ usulüne aykırı yapılmış olsa bile muhatap tebliğe muttali olmuşsa muteber sayılır; muhatabın BEYAN ETTİĞİ TARİH tebliğ tarihi sayılır. Resmî ve adli tatil günlerinde de tebligat yapılabilir (m.33)."
         },
         {
           "baslik": "6. Adres Değiştirmeyi Bildirme (m.35) ve Cezai Hükümler (m.52–57)",

@@ -15,13 +15,14 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   await page.locator('[data-sub-tema-btn]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  // Çoklu bakanlık seçici: ilk ziyarette açık, bakanlık seçilince birimler görünür
+  // Adalet 2025 PGM seçici: ilk ziyarette açık, sınav türleri görünür
   const secici = page.locator('[data-gys-secici]');
   await expect(secici).toBeVisible();
-  await expect(secici).toContainText('Millî Eğitim Bakanlığı');
+  await expect(secici).toContainText('Adalet Bakanlığı');
+  await expect(secici).not.toContainText('Millî Eğitim Bakanlığı');
   await secici.locator('[data-gys-dugum-sec="adalet-bakanligi"]').click();
-  await expect(secici).toContainText('Taşra Teşkilatı');
-  await expect(secici).toContainText('Merkez Teşkilatı');
+  await expect(secici).toContainText('Görevde Yükselme Sınavı');
+  await expect(secici).toContainText('Ünvan Değişikliği Sınavı');
 
   // Hash bağlantıları ilgili sekmeyi anında açar
   await page.goto('/gys-app/#gys-studyo');
@@ -46,11 +47,17 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   });
 
   const sinav = '/sinav/yazi-isleri-muduru/';
-  const tebligat = sinav + 'yim-tebligat/';
+  const alan = sinav + 'yazi-isleri-muduru-alan/';
+  const tebligat = alan + 'yim-tebligat/';
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(sinav);
   const kategoriler = page.getByRole('region', { name: 'Alt kategoriler' });
-  await expect(kategoriler.getByRole('link')).toHaveCount(4);
+  await expect(kategoriler.getByRole('link')).toHaveCount(2);
+  await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
+
+  await kategoriler.getByRole('link', { name: /Görevin Niteliğiyle İlgili Konular/ }).click();
+  await expect(page).toHaveURL(alan);
+  await expect(kategoriler.getByRole('link')).toHaveCount(12);
   await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
 
   await kategoriler.getByRole('link', { name: /7201 Tebligat Kanunu/ }).click();
@@ -59,7 +66,7 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
 
   const konum = page.getByRole('navigation', { name: 'Konum' });
-  await expect(konum.getByRole('link', { name: 'Yazı İşleri Müdürü' })).toHaveAttribute('href', sinav);
+  await expect(konum.getByRole('link', { name: /Yazı İşleri Müdürü/ })).toHaveAttribute('href', sinav);
   await expect(konum.locator('[aria-current="page"]')).toHaveAttribute('href', tebligat);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 
@@ -77,10 +84,10 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   const ikinciSoruHref = await page.locator('[data-gys-soru-sayfa]').getAttribute('href');
   expect(ikinciSoruHref).not.toBe(ilkSoruHref);
 
-  // Alt kategorisi bulunmayan sınav sayfasında da soru listesi değil doğrudan başlatma kartı görünür.
-  await page.goto('/sinav/merkez-sube-muduru/');
+  // Başka bir ünvan sayfasında da soru listesi değil alt kategoriler ve başlatma kartı görünür.
+  await page.goto('/sinav/sube-muduru-merkez/');
   await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
-  await expect(page.locator('main a[href="/?secim=merkez-sube-muduru&baslat=1"]').first()).toBeVisible();
+  await expect(page.locator('aside a[href="/?secim=sube-muduru-merkez&baslat=1"]').first()).toBeVisible();
 });
 
 test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arşiv yüklemesi, 90 kelime barajı ve canlı sınav', async ({ page }) => {

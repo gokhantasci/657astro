@@ -3,6 +3,7 @@
 // adreslerinde farklı başlangıç paneliyle derlenir. Konu, soru ve sınav dizinleri ayrı statik sayfalardır.
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
+import GysKategoriAraclari from './GysKategoriAraclari.astro';
 import mufredat from '../data/gys-mufredat.json';
 import agac from '../data/gys-agac.json';
 import konular from '../data/gys-konular.json';
@@ -32,10 +33,10 @@ const { initialTab = 'sinav', activeHref = '/' } = Astro.props;
 
 const sayfa: Record<string, { title: string; description: string; h1: string; alt: string }> = {
   sinav: {
-    title: 'GYS Soru Çöz: Adalet Bakanlığı, CTE ve İcra Görevde Yükselme Sınavı 2026 | gys.657.com.tr',
-    description: `Bakanlığını, birimini ve ünvanını seç, görevde yükselme ve ünvan değişikliği sınavına ücretsiz çalış. ${gysSorular.length} soruluk havuz, ${konular.length} resmî konu, süreli deneme ve hatalı soru tekrarı.`,
-    h1: 'Görevde yükselme sınavına çalış',
-    alt: 'Sınavını bir kez seç; seçimin ve ayarların bu tarayıcıda hatırlanır.',
+    title: 'GYS Soru Çöz: Adalet Bakanlığı 2025 PGM Görevde Yükselme & Ünvan Değişikliği | gys.657.com.tr',
+    description: `Adalet Bakanlığı 2025 PGM Görevde Yükselme (10 grup · 80 soru) ve Ünvan Değişikliği (12 grup · 60 soru) sınavlarına ücretsiz çalış. ${gysSorular.length} soruluk havuz, ${konular.length} konu, süreli deneme ve yazdırılabilir PDF kitapçıklar.`,
+    h1: 'Adalet Bakanlığı 2025 PGM GYS & ÜDS Platformu',
+    alt: '20.08.2025 PGM ilanı kapsamındaki sınavını seç; süreler, cezalar, hatırlatma kartları ve rastgele soru PDF araçlarıyla çalış.',
   },
   mulakat: {
     title: 'Sözlü Mülakat Soruları ve Komisyon Simülasyonu | GYS Sınav Platformu',
@@ -144,15 +145,15 @@ const jsonLd = [
           <div class="gys-secim-ozet">
             <div class="gys-secim-ozet__metin">
               <span class="gys-secim-ozet__etiket" id="gys-secim-baslik">Hazırlandığın sınav</span>
-              <strong class="gys-secim-ozet__ad" data-gys-secim-ad>Bütün bakanlıklar</strong>
-              <span class="gys-secim-ozet__yol" data-gys-secim-yol>{gysSorular.length} soru · istersen bakanlık, birim ve ünvan seç</span>
+              <strong class="gys-secim-ozet__ad" data-gys-secim-ad>Adalet Bakanlığı 2025 PGM (GYS & ÜDS)</strong>
+              <span class="gys-secim-ozet__yol" data-gys-secim-yol>{gysSorular.length} soru · sınav türü (GYS/ÜDS) ve kadro grubunu seç</span>
             </div>
             <button type="button" class="btn btn--quiet" data-gys-secim-ac aria-expanded="false" aria-controls="gys-secici">Sınavı değiştir</button>
           </div>
           <div class="gys-secici" id="gys-secici" data-gys-secici hidden>
             <div class="gys-secici__ara">
-              <label for="gys-secici-ara">Bakanlık, birim ya da ünvan ara</label>
-              <input id="gys-secici-ara" type="search" autocomplete="off" placeholder="Örn. yazı işleri, CTE, şef, icra" data-gys-secici-ara role="combobox" aria-expanded="false" aria-controls="gys-secici-sonuc" aria-autocomplete="list" />
+              <label for="gys-secici-ara">Sınav türü veya kadro ünvanı ara</label>
+              <input id="gys-secici-ara" type="search" autocomplete="off" placeholder="Örn. yazı işleri, mübaşir, şube müdürü, mühendis" data-gys-secici-ara role="combobox" aria-expanded="false" aria-controls="gys-secici-sonuc" aria-autocomplete="list" />
               <ul class="gys-secici__sonuc" id="gys-secici-sonuc" role="listbox" data-gys-secici-sonuc hidden></ul>
             </div>
             <div class="gys-secici__satirlar" data-gys-secici-satirlar></div>
@@ -197,6 +198,7 @@ const jsonLd = [
               <div class="gys-segment" data-gys-mod>
                 <label><input type="radio" name="gys-mod" value="klasik" checked /><span>5 şık</span></label>
                 <label><input type="radio" name="gys-mod" value="ikili" /><span>2 şık (hızlı)</span></label>
+                <label><input type="radio" name="gys-mod" value="coklu" /><span>Çoklu seçim</span></label>
               </div>
             </fieldset>
           </div>
@@ -226,6 +228,13 @@ const jsonLd = [
           <div><span>Tamamlanan konu</span><strong class="num" data-gys-ust-konu>0 / {konular.length}</strong></div>
         </section>
         <div class="gys-zayif-bar" data-gys-zayif hidden></div>
+        <GysKategoriAraclari
+          dugumId="tumu"
+          ad="Adalet Bakanlığı 2025 PGM (GYS & ÜDS)"
+          yol="Adalet Bakanlığı 2025 PGM (GYS & ÜDS)"
+          bolumler={[]}
+          genelKonu={false}
+        />
       </div>
 
       <section class="gys-kart gys-kart__ic gys-sahne" data-gys-sahne hidden aria-live="polite">

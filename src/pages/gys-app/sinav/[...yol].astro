@@ -1,5 +1,6 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
+import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
 import { dugumBolumleri, dugumSorulari } from '../../../lib/gys-motor';
 import {
   gysKonular,
@@ -106,6 +107,14 @@ const jsonLd = anaSayfa ? [
           </ul>
         </section>
       )}
+      <GysKategoriAraclari
+        dugumId={d.id}
+        ad={sadeAd(d.ad)}
+        yol={iz.slice(1).map((x) => x.ad).join(' › ')}
+        bolumler={[...bolumler]}
+        genelKonu={Boolean((d as { genelKonu?: boolean }).genelKonu)}
+        sorular={sorular}
+      />
     </div>
     <aside class="gys-yan">
       <section class="gys-kart gys-kart__ic">

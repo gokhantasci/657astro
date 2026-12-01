@@ -5,7 +5,7 @@
 // - Zorunlu öğrenme (hatalı sorular doğru yapılana kadar döngü) ve günlük/haftalık/aylık/en çok hatalı filtreler
 
 export type Zorluk = 'kolay' | 'orta' | 'zor' | 'akademik' | 'dip';
-export type SinavModu = 'klasik' | 'ikili';
+export type SinavModu = 'klasik' | 'ikili' | 'coklu';
 
 export interface GysSoru {
   id: string;
@@ -14,12 +14,16 @@ export interface GysSoru {
   seviye: Zorluk;
   tur?: string;
   madde?: string;
+  surum?: string;
   kaynak: string;
   mevzuatUrl?: string;
+  mevzuatAlinti?: string;
   soru: string;
   dogru: string[];
   yanlis: string[];
   aciklama: string;
+  dogruGerekce?: string;
+  yanlisGerekceler?: Record<string, string>;
 }
 
 export interface GysAgacDugum {
@@ -27,6 +31,13 @@ export interface GysAgacDugum {
   ad: string;
   tur: string;
   aciklama?: string;
+  genelKonu?: boolean;
+  ekKodu?: string;
+  ilanSurumu?: string;
+  resmiEk2Url?: string;
+  ortakKota?: number;
+  alanKota?: number;
+  soruKotasi?: number;
   sinavSoruSayisi?: number;
   sinavSureDk?: number;
   gecmePuani?: number;
@@ -53,6 +64,8 @@ export interface HazirSoru {
   soru: GysSoru;
   siklar: { harf: string; metin: string; dogru: boolean }[];
   dogruHarf: string;
+  dogruHarfler: string[];
+  cokluSecim: boolean;
   varyasyonSayisi: number;
 }
 
@@ -105,13 +118,19 @@ export function soruyuHazirla(
   mod: SinavModu = 'klasik',
   rng: () => number = guvenliRastgele
 ): HazirSoru {
-  const yanlisAdet = mod === 'ikili' ? 1 : Math.min(4, soru.yanlis.length);
-  const secilenDogru = karistir(soru.dogru, rng)[0];
+  const dogruAdet = mod === 'coklu' && soru.dogru.length >= 2 ? Math.min(soru.dogru.length, 3) : 1;
+  const yanlisAdet =
+    mod === 'ikili'
+      ? Math.min(1, soru.yanlis.length)
+      : mod === 'coklu' && dogruAdet > 1
+        ? Math.min(soru.yanlis.length, Math.max(1, 5 - dogruAdet))
+        : Math.min(4, soru.yanlis.length);
+  const secilenDogrular = karistir(soru.dogru, rng).slice(0, dogruAdet);
   const secilenYanlislar = karistir(soru.yanlis, rng).slice(0, yanlisAdet);
 
   const ham = karistir(
     [
-      { metin: secilenDogru, dogru: true },
+      ...secilenDogrular.map((m) => ({ metin: m, dogru: true })),
       ...secilenYanlislar.map((m) => ({ metin: m, dogru: false })),
     ],
     rng
@@ -123,10 +142,14 @@ export function soruyuHazirla(
     dogru: item.dogru,
   }));
 
-  const dogruHarf = siklar.find((s) => s.dogru)?.harf ?? 'A';
-  const varyasyonSayisi = Math.max(1, soru.dogru.length * kombinasyon(soru.yanlis.length, yanlisAdet));
+  const dogruHarfler = siklar.filter((s) => s.dogru).map((s) => s.harf);
+  const dogruHarf = dogruHarfler[0] ?? 'A';
+  const varyasyonSayisi = Math.max(
+    1,
+    kombinasyon(soru.dogru.length, dogruAdet) * kombinasyon(soru.yanlis.length, yanlisAdet)
+  );
 
-  return { soru, siklar, dogruHarf, varyasyonSayisi };
+  return { soru, siklar, dogruHarf, dogruHarfler, cokluSecim: dogruAdet > 1, varyasyonSayisi };
 }
 
 /** Ünvanın sorumlu olduğu bölümlere göre tek soru havuzundan soruları süzer. */
@@ -283,14 +306,8 @@ export function sonsuzSonrakiSoru(
  * Konunun soruları. `anahtarlar` varsa yalnız bu sözcükleri (soru, kaynak, açıklama, ders, bölüm içinde) taşıyan sorular;
  * yoksa konunun bölümlerindeki sorular. Başka dersten tamamlama yapılmaz.
  */
+/** Konunun yalnız tanımlı çalışma bölümlerine ait soruları döndürür; konu dışı sızıntıyı önler. */
 export function konuSorulariniBul(k: { bolumler: string[]; anahtarlar?: string[] }, tumSorular: readonly GysSoru[]): GysSoru[] {
-  if (k.anahtarlar && k.anahtarlar.length) {
-    const anahtarlar = k.anahtarlar.map((x) => x.toLocaleLowerCase('tr-TR'));
-    return tumSorular.filter((s) => {
-      const metin = `${s.soru} ${s.kaynak} ${s.aciklama} ${s.kanun} ${s.bolum}`.toLocaleLowerCase('tr-TR');
-      return anahtarlar.some((a) => metin.includes(a));
-    });
-  }
   const bolumSet = new Set(k.bolumler);
   return tumSorular.filter((s) => bolumSet.has(s.bolum));
 }

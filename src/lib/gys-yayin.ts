@@ -3,9 +3,11 @@
 import agacVeri from '../data/gys-agac.json';
 import konularVeri from '../data/gys-konular.json';
 import mufredat from '../data/gys-mufredat.json';
-import sorularTemel from '../data/gys-sorular.json';
-import sorularIcra from '../data/gys-sorular-icra.json';
-import sorularGenelge from '../data/gys-sorular-genelgeler.json';
+
+const soruPaketleri = import.meta.glob<GysSoru[]>('../data/gys-sorular*.json', {
+  eager: true,
+  import: 'default',
+});
 import {
   dugumBolumleri,
   dugumSorulari,
@@ -28,6 +30,7 @@ export interface GysKonuKaydi {
   kisa: string;
   kanun: string;
   bolumler: string[];
+  genelKonu?: boolean;
   anahtarlar?: string[];
   mevzuatUrl: string;
 }
@@ -43,7 +46,9 @@ export interface KanunKaydi {
 export const gysKok = (agacVeri as { kok: GysAgacDugum }).kok;
 export const gysKonular = konularVeri as GysKonuKaydi[];
 export const gysKanunlar = (mufredat as { kanunlar: KanunKaydi[] }).kanunlar;
-export const gysSorular = [...sorularTemel, ...sorularIcra, ...sorularGenelge] as GysSoru[];
+export const gysSorular: GysSoru[] = Object.keys(soruPaketleri)
+  .sort()
+  .flatMap((k) => soruPaketleri[k] ?? []);
 
 /** Üst menü: her GYS sayfası aynı listeyi kullanır. */
 export const gysNav = [

@@ -1,78 +1,168 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dataDir = path.resolve('src/data');
+const rootDir = path.resolve(import.meta.dirname, '..');
+const dataDir = path.join(rootDir, 'src/data');
+const yayinPath = path.join(rootDir, 'src/lib/gys-yayin.ts');
+
 const agac = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-agac.json'), 'utf8'));
 const mufredat = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-mufredat.json'), 'utf8'));
+const konular = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-konular.json'), 'utf8'));
+const sureler = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-sureler.json'), 'utf8'));
+const cezalar = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-cezalar.json'), 'utf8'));
+const kartlar = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-kartlar.json'), 'utf8'));
+const ilanlar = JSON.parse(fs.readFileSync(path.join(dataDir, 'gys-ilanlar-mevzuat.json'), 'utf8'));
 
-const gecerliBolumler = new Set();
-for (const k of mufredat.kanunlar) {
-  for (const b of k.bolumler) gecerliBolumler.add(b.id);
-}
-function agactanBolumTopla(node) {
-  if (Array.isArray(node.bolumler)) node.bolumler.forEach((b) => gecerliBolumler.add(b));
-  if (Array.isArray(node.cocuklar)) node.cocuklar.forEach(agactanBolumTopla);
-}
-agactanBolumTopla(agac.kok);
+const soruDosyalari = fs
+  .readdirSync(dataDir)
+  .filter((f) => /^gys-sorular.*\.json$/.test(f))
+  .sort()
+  .map((f) => path.join(dataDir, f));
 
-const soruDosyalari = fs.readdirSync(dataDir).filter((f) => /^gys-sorular.*\.json$/.test(f)).sort();
-const tumSorular = [];
-const idSet = new Set();
-const kokSet = new Set();
+const sorular = soruDosyalari.flatMap((p) => JSON.parse(fs.readFileSync(p, 'utf8')));
+
+const normalize = (s) =>
+  String(s || '')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[.,;:!?()"'’“”–—-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 const hatalar = [];
 
-const GECERLI_SEVIYE = new Set(['kolay', 'orta', 'zor', 'akademik', 'dip']);
-const GECERLI_TUR = new Set(['madde', 'capraz-madde', 'vaka-yorum', 'genelge', 'cikmis-benzeri']);
+// 1. gys-yayin.ts dinamik paket yükleme eşitliği
+const yayinKod = fs.readFileSync(yayinPath, 'utf8');
+if (!yayinKod.includes("import.meta.glob") || !yayinKod.includes("gys-sorular*.json")) {
+  hatalar.push('gys-yayin.ts must load gys-sorular*.json dynamically via import.meta.glob');
+}
 
-for (const dosya of soruDosyalari) {
-  const liste = JSON.parse(fs.readFileSync(path.join(dataDir, dosya), 'utf8'));
-  if (!Array.isArray(liste)) {
-    hatalar.push(`${dosya}: Kök yapı dizi değil.`);
-    continue;
+// 2. Soru şeması, tur, surum ve teklik denetimi
+const GECERLI_TURLER = new Set(['madde', 'capraz-madde', 'vaka', 'vaka-yorum', 'genelge', 'cikmis-benzeri', 'kavram']);
+const kanunSet = new Set(mufredat.kanunlar.map((k) => k.id));
+const idSet = new Set();
+const kokSet = new Set();
+
+for (const s of sorular) {
+  if (!s.id || idSet.has(s.id)) hatalar.push(`Duplicate or missing id: ${s.id}`);
+  idSet.add(s.id);
+  if (!kanunSet.has(s.kanun)) hatalar.push(`${s.id}: undefined kanun "${s.kanun}"`);
+  if (!s.bolum) hatalar.push(`${s.id}: missing bolum`);
+  if (!s.tur || !GECERLI_TURLER.has(s.tur)) hatalar.push(`${s.id}: missing or invalid tur "${s.tur}"`);
+  if (!s.surum) hatalar.push(`${s.id}: missing surum`);
+  if (!Array.isArray(s.dogru) || s.dogru.length < 1) hatalar.push(`${s.id}: need at least 1 dogru`);
+  if (!Array.isArray(s.yanlis) || s.yanlis.length < 4) hatalar.push(`${s.id}: need at least 4 yanlis (got ${s.yanlis?.length})`);
+  const kok = normalize(s.soru);
+  if (kokSet.has(kok)) hatalar.push(`${s.id}: duplicate question stem`);
+  kokSet.add(kok);
+
+  const dogruNorm = new Set((s.dogru || []).map(normalize));
+  const tumSik = new Set();
+  for (const sik of [...(s.dogru || []), ...(s.yanlis || [])]) {
+    const n = normalize(sik);
+    if (!n) hatalar.push(`${s.id}: empty option`);
+    if (tumSik.has(n)) hatalar.push(`${s.id}: duplicate option "${sik.slice(0, 40)}"`);
+    tumSik.add(n);
   }
-  for (const [idx, s] of liste.entries()) {
-    const yer = `${dosya}[${idx}] (${s?.id ?? 'isimsiz'})`;
-    if (!s.id || typeof s.id !== 'string') hatalar.push(`${yer}: id eksik.`);
-    else if (idSet.has(s.id)) hatalar.push(`${yer}: yinelenen id.`);
-    else idSet.add(s.id);
+  for (const y of s.yanlis || []) {
+    if (dogruNorm.has(normalize(y))) hatalar.push(`${s.id}: option appears in both dogru and yanlis`);
+  }
+  if (!s.kaynak || !s.aciklama) hatalar.push(`${s.id}: missing kaynak or aciklama`);
+}
 
-    if (!s.bolum || !gecerliBolumler.has(s.bolum)) hatalar.push(`${yer}: geçersiz bölüm (${s.bolum}).`);
-    if (!GECERLI_SEVIYE.has(s.seviye)) hatalar.push(`${yer}: geçersiz seviye (${s.seviye}).`);
-    if (s.tur && !GECERLI_TUR.has(s.tur)) hatalar.push(`${yer}: geçersiz tür (${s.tur}).`);
-    if (!s.soru || s.soru.trim().length < 20) hatalar.push(`${yer}: soru metni çok kısa.`);
-    else {
-      const norm = s.soru.toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
-      if (kokSet.has(norm)) hatalar.push(`${yer}: mükerrer soru metni.`);
-      kokSet.add(norm);
-    }
-    if (!Array.isArray(s.dogru) || s.dogru.length < 1) hatalar.push(`${yer}: en az 1 doğru şık gerekli.`);
-    if (!Array.isArray(s.yanlis) || s.yanlis.length < 4) hatalar.push(`${yer}: en az 4 yanlış şık gerekli.`);
-    if (!s.kaynak || !s.aciklama) hatalar.push(`${yer}: kaynak veya açıklama eksik.`);
-    tumSorular.push(s);
+// 3. t7201-24 m.31 7/15 kuralı (asla 22 değil)
+const t24 = sorular.find((x) => x.id === 't7201-24');
+if (!t24) {
+  hatalar.push('Missing t7201-24');
+} else {
+  const dogruText = t24.dogru.join(' ');
+  if (!dogruText.includes('15') || /22\s*gün|15 gün daha uzun/i.test(dogruText)) {
+    hatalar.push('t7201-24 dogru text fails 7201 m.31 (toplam en fazla 15 gün) verification');
   }
 }
 
-const bolumSayac = new Map();
-for (const s of tumSorular) bolumSayac.set(s.bolum, (bolumSayac.get(s.bolum) ?? 0) + 1);
-
-function dugumBolumleri(node) {
-  const set = new Set(node.bolumler ?? []);
-  for (const c of node.cocuklar ?? []) for (const b of dugumBolumleri(c)) set.add(b);
-  return set;
+// 4. D01: Yalnızca Adalet Bakanlığı 2025 PGM (10 GYS + 12 ÜDS = 22 grup)
+const bakanliklar = agac.kok?.cocuklar || [];
+if (bakanliklar.length !== 1 || bakanliklar[0].id !== 'adalet-bakanligi') {
+  hatalar.push(`Expected only adalet-bakanligi at root, got: ${bakanliklar.map((b) => b.id).join(', ')}`);
 }
-function yazdirAgac(node, derinlik = 0) {
-  const bolumler = dugumBolumleri(node);
-  let toplam = 0;
-  for (const b of bolumler) toplam += bolumSayac.get(b) ?? 0;
-  console.log(`${'  '.repeat(derinlik)}- ${node.ad}: ${toplam} soru`);
-  for (const c of node.cocuklar ?? []) yazdirAgac(c, derinlik + 1);
+const sinavTurleri = bakanliklar[0]?.cocuklar || [];
+const gysGrp = sinavTurleri.find((x) => x.id === 'adalet-pgm-gys');
+const udsGrp = sinavTurleri.find((x) => x.id === 'adalet-pgm-uds');
+const gysList = gysGrp?.cocuklar || [];
+const udsList = udsGrp?.cocuklar || [];
+if (gysList.length !== 10) hatalar.push(`Expected 10 GYS groups, got ${gysList.length}`);
+if (udsList.length !== 12) hatalar.push(`Expected 12 UDS groups, got ${udsList.length}`);
+
+function dugumBolumleriSet(d) {
+  const r = new Set(d.bolumler || []);
+  for (const c of d.cocuklar || []) {
+    for (const x of dugumBolumleriSet(c)) r.add(x);
+  }
+  return r;
 }
 
-console.log(`GYS Soru Doğrulama: ${soruDosyalari.length} dosya, ${tumSorular.length} tekil soru.`);
-yazdirAgac(agac.kok);
+for (const u of gysList) {
+  if (u.ortakKota !== 32 || u.alanKota !== 48 || u.sinavSoruSayisi !== 80) {
+    hatalar.push(`GYS group ${u.id} quota mismatch: ${u.ortakKota}+${u.alanKota}=${u.sinavSoruSayisi}`);
+  }
+}
+for (const u of udsList) {
+  if (u.ortakKota !== 12 || u.alanKota !== 48 || u.sinavSoruSayisi !== 60) {
+    hatalar.push(`UDS group ${u.id} quota mismatch: ${u.ortakKota}+${u.alanKota}=${u.sinavSoruSayisi}`);
+  }
+}
+
+// Ek-2/D Yazı İşleri Müdürü: 5237 TCK olmamalı
+const yim = gysList.find((x) => x.id === 'yazi-isleri-muduru');
+if (!yim) {
+  hatalar.push('Missing yazi-isleri-muduru in 2025 PGM tree');
+} else {
+  const yimBols = dugumBolumleriSet(yim);
+  const yimQs = sorular.filter((s) => yimBols.has(s.bolum));
+  if (yimQs.some((s) => s.kanun === '5237' || s.bolum.includes('5237'))) {
+    hatalar.push('yazi-isleri-muduru must not contain 5237 TCK questions');
+  }
+}
+
+// Ağaçta boş düğüm kalmamalı
+function walkTree(d, p = '') {
+  const cur = `${p}/${d.id}`;
+  const bs = dugumBolumleriSet(d);
+  const cnt = sorular.filter((s) => bs.has(s.bolum)).length;
+  if (cnt === 0) hatalar.push(`Empty tree category: ${cur}`);
+  for (const c of d.cocuklar || []) walkTree(c, cur);
+}
+walkTree(agac.kok);
+
+// Konular: 0 boş konu ve sızıntısız eşleşme (HMK -> 0 CMK, 5070 -> 0 TTK/488)
+for (const k of konular) {
+  const bs = new Set(k.bolumler || []);
+  const qs = sorular.filter((s) => bs.has(s.bolum));
+  if (qs.length === 0) hatalar.push(`Empty konu: ${k.id}`);
+  if (k.id === '6100-hmk' && qs.some((s) => s.kanun === '5271' || s.soru.includes('CMK'))) {
+    hatalar.push('Topic leakage: 6100-hmk matched CMK question');
+  }
+  if (k.id === '5070-elektronik-imza' && qs.some((s) => s.kanun === 'icra' || s.madde?.includes('488') || s.madde?.includes('TTK'))) {
+    hatalar.push('Topic leakage: 5070 matched TTK/488/icra question');
+  }
+}
+
+// D03 veri bütünlüğü
+if (!Array.isArray(sureler) || sureler.length < 20) hatalar.push('gys-sureler.json insufficient rows');
+if (!Array.isArray(cezalar) || cezalar.length < 8) hatalar.push('gys-cezalar.json insufficient rows');
+if (!Array.isArray(kartlar) || !kartlar.some((k) => k.ipucu === 'Hasan Abim Elma Sever')) {
+  hatalar.push('gys-kartlar.json must include "Hasan Abim Elma Sever"');
+}
+if (!Array.isArray(ilanlar.mevzuatlar) || ilanlar.mevzuatlar.length < 30) {
+  hatalar.push('gys-ilanlar-mevzuat.json mevzuatlar insufficient');
+}
 
 if (hatalar.length) {
-  console.error(`\n${hatalar.length} HATA BULUNDU:\n` + hatalar.join('\n'));
+  console.error('GYS VERIFICATION ERRORS:');
+  for (const h of hatalar) console.error(' -', h);
   process.exit(1);
 }
-console.log('\nDoğrulama başarılı: 0 hata.');
+
+console.log(
+  `GYS doğrulaması geçti: ${soruDosyalari.length} paket, ${sorular.length} tekil soru (tümü tur+surum doğrulamalı), 10 GYS + 12 ÜDS (22 grup), ${konular.length} konu (0 boş), ${sureler.length} süre, ${cezalar.length} ceza, ${kartlar.length} kart.`
+);

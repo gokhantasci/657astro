@@ -1,0 +1,121 @@
+import { test, expect } from '@playwright/test';
+import agac from '../src/data/gys-agac.json' with { type: 'json' };
+import konular from '../src/data/gys-konular.json' with { type: 'json' };
+import { dugumBolumleri, dugumSorulari, konuSorulariniBul, soruyuHazirla, type GysSoru } from '../src/lib/gys-motor';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const dataDir = path.resolve(import.meta.dirname, '../src/data');
+const TUM_SORULAR: GysSoru[] = fs
+  .readdirSync(dataDir)
+  .filter((f) => /^gys-sorular.*\.json$/.test(f))
+  .sort()
+  .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8')));
+
+test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
+  test('D01: yalnız Adalet 2025 PGM (10 GYS + 12 ÜDS) bulunur, Ek-2/D TCK içermez ve ortak soru ID paylaşılır', async ({ page }) => {
+    await page.goto('/gys-app/sinavlar/');
+    await expect(page.locator('h1')).toBeVisible();
+    const html = await page.locator('main').textContent();
+    expect(html).not.toContain('Millî Eğitim Bakanlığı');
+    expect(html).not.toContain('Sağlık Bakanlığı');
+    expect(html).not.toContain('İçişleri Bakanlığı');
+    expect(html).toContain('Ek-2/D · Yazı İşleri Müdürü');
+    expect(html).toContain('Ek-2/A · Mühendis (Elektrik-Elektronik)');
+
+    const gysGrp = agac.kok.cocuklar[0].cocuklar.find((x) => x.id === 'adalet-pgm-gys')!;
+    const udsGrp = agac.kok.cocuklar[0].cocuklar.find((x) => x.id === 'adalet-pgm-uds')!;
+    expect(gysGrp.cocuklar).toHaveLength(10);
+    expect(udsGrp.cocuklar).toHaveLength(12);
+
+    const yim = gysGrp.cocuklar.find((x) => x.id === 'yazi-isleri-muduru')!;
+    const yimQs = dugumSorulari(yim, TUM_SORULAR);
+    expect(yimQs.some((s) => s.kanun === '5237')).toBe(false);
+
+    // Ortak bir soru (örn. gen-uyap-001) hem GYS hem ÜDS profilinde aynı ID ile yer alır
+    const udsMuh = udsGrp.cocuklar[0];
+    const udsQs = dugumSorulari(udsMuh, TUM_SORULAR);
+    expect(yimQs.some((s) => s.id === 'gen-uyap-001')).toBe(true);
+    expect(udsQs.some((s) => s.id === 'gen-uyap-001')).toBe(true);
+  });
+
+  test('D02: HMK sızıntısı yok, 5070 sızıntısı yok, 7201 m.31 düzeltildi ve çoklu seçim / erken bitir baraj kuralı çalışır', async ({ page }) => {
+    const hmkKonu = konular.find((k) => k.id === '6100-hmk')!;
+    const hmkQs = konuSorulariniBul(hmkKonu, TUM_SORULAR);
+    expect(hmkQs.length).toBeGreaterThan(0);
+    expect(hmkQs.some((s) => s.kanun === '5271')).toBe(false);
+
+    const eimzaKonu = konular.find((k) => k.id === '5070-elektronik-imza')!;
+    const eimzaQs = konuSorulariniBul(eimzaKonu, TUM_SORULAR);
+    expect(eimzaQs.length).toBeGreaterThan(0);
+    expect(eimzaQs.some((s) => s.kanun === 'icra')).toBe(false);
+
+    const t24 = TUM_SORULAR.find((s) => s.id === 't7201-24')!;
+    expect(t24.dogru[0]).toContain('15');
+    expect(t24.dogru[0]).not.toContain('22');
+
+    // Çoklu seçim birim testi
+    const cokluSoru = TUM_SORULAR.find((s) => s.id === 'ana-hak-02')!;
+    const hazir = soruyuHazirla(cokluSoru, 'coklu');
+    expect(hazir.cokluSecim).toBe(true);
+    expect(hazir.dogruHarfler.length).toBeGreaterThanOrEqual(2);
+
+    // Çoklu seçim UI ve erken bitirmede baraj iddiası verilmemesi
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru');
+    await page.locator('[data-gys-mod] label', { hasText: 'Çoklu seçim' }).click();
+    await page.locator('[data-gys-adet] label', { hasText: '10' }).click();
+    await page.locator('[data-gys-baslat]').click();
+    await expect(page.locator('[data-gys-sahne]')).toBeVisible();
+    // Aktif sınav çözülürken hatırlatma kartları / belge araçları gizli kalır
+    await expect(page.locator('[data-gys-araclar]')).toBeHidden();
+
+    await page.locator('[data-gys-siklar] .gys-sik').first().click();
+    await page.locator('[data-gys-bitir]').click();
+    await expect(page.locator('[data-gys-sonuc]')).toContainText('Alıştırma doğruluğu');
+    await expect(page.locator('[data-gys-sonuc]')).not.toContainText('barajın üzerindesin');
+  });
+
+  test('D03: 5 indirilebilir A4 aracı, genelKonu gizleme, Hasan Abim Elma Sever kartı ve rastgele X (1 / havuz / X>havuz)', async ({ page }) => {
+    // Genel konuda Tüm sınav mevzuatını indir butonu görünmez ve Hasan Abim Elma Sever kartı açılır
+    await page.goto('/gys-app/konu/ataturk-inkilap-ulusal-guvenlik/');
+    await expect(page.locator('[data-gys-belge="mevzuat"]')).toBeHidden();
+    await page.locator('[data-gys-belge="kartlar"]').click();
+    await expect(page.locator('[data-gys-kart-liste]')).toContainText('Hasan Abim Elma Sever');
+    await expect(page.locator('[data-gys-kart-liste]')).toContainText('H: Havza Genelgesi → A: Amasya Genelgesi → E: Erzurum Kongresi → S: Sivas Kongresi');
+
+    // X > havuz durumunda açık sınır uyarısı ve tekrar olmaksızın benzersiz sorular üretilir
+    const havuzMetin = (await page.locator('[data-gys-arac-havuz]').textContent()) || '';
+    const havuzSayi = Number(havuzMetin.match(/\d+/)?.[0] || '4');
+    await page.locator('[data-gys-rastgele-x]').fill('50');
+    await page.locator('[data-gys-belge="sorular"]').click();
+    await expect(page.locator('[data-gys-belge-sonuc]')).toBeVisible();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText(`benzersiz ${havuzSayi}`);
+
+    // Yazı İşleri Müdürü kategorisinde Tüm sınav mevzuatını indir görünür ve A4 belgede gys.657.com.tr yer alır
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
+    await expect(page.locator('[data-gys-belge="mevzuat"]')).toBeVisible();
+    await page.locator('[data-gys-belge="mevzuat"]').click();
+    const mevSrcdoc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
+    expect(mevSrcdoc).toContain('https://gys.657.com.tr/');
+    expect(mevSrcdoc).toContain('20.08.2025');
+
+    // Süreler ve Cezalar tabloları üretilir
+    await page.locator('[data-gys-belge="sureler"]').click();
+    const sureSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
+    expect(sureSrc).toContain('Başlangıç Anı');
+    await page.locator('[data-gys-belge="cezalar"]').click();
+    const cezaSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
+    expect(cezaSrc).toContain('Yaptırım Türü');
+
+    // X = 1
+    await page.locator('[data-gys-rastgele-x]').fill('1');
+    await page.locator('[data-gys-belge="sorular"]').click();
+    const birSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
+    expect(birSrc).toContain('Rastgele 1 Soru Kitapçığı');
+    expect(birSrc).toContain('Cevap Anahtarı (1 Tekil Soru)');
+
+    // 390px mobil taşma olmamalı
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+});

@@ -26,8 +26,8 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
     const zk = mufredat.unvanlar.find((u) => u.id === 'zabit-katibi')!;
     const yimSorular = unvanSorulari(yim, SORULAR);
     const zkSorular = unvanSorulari(zk, SORULAR);
-    expect(yimSorular.some((s) => s.bolum === '7201:cezai')).toBe(true);
-    expect(zkSorular.some((s) => s.bolum === '7201:cezai')).toBe(false);
+    expect(yimSorular.some((s) => s.bolum === '5275:infaz')).toBe(true);
+    expect(zkSorular.some((s) => s.bolum === '5275:infaz')).toBe(false);
     expect(yimSorular.some((s) => s.id === 't7201-07')).toBe(true);
     expect(zkSorular.some((s) => s.id === 't7201-07')).toBe(true);
   });
@@ -74,19 +74,19 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
   test('sınav seçimi ve ayarlar hatırlanır, test başlayınca sekme başlığı değişir', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/gys-app/');
-    await expect(page.locator('h1')).toContainText('Görevde yükselme');
+    await expect(page.locator('h1')).toContainText('Adalet Bakanlığı 2025 PGM');
     const ilkBaslik = await page.title();
 
-    // Bakanlık → birim → sınav türü → ünvan
+    // Kurum → sınav türü → ünvan
     const secici = page.locator('[data-gys-secici]');
-    for (const id of ['adalet-bakanligi', 'adalet-tasra', 'adalet-tasra-gys', 'yazi-isleri-muduru']) {
+    for (const id of ['adalet-bakanligi', 'adalet-pgm-gys', 'yazi-isleri-muduru']) {
       await secici.locator(`[data-gys-dugum-sec="${id}"]`).click();
     }
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
+    await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
 
     // Arama ile başka bir ünvana geç ve geri dön
-    await page.locator('[data-gys-secici-ara]').fill('cte idare');
-    await expect(page.locator('[data-gys-ara-sec]').first()).toContainText('İdare Memuru');
+    await page.locator('[data-gys-secici-ara]').fill('bilgi işlem');
+    await expect(page.locator('[data-gys-ara-sec]').first()).toContainText('Bilgi İşlem');
     await page.locator('[data-gys-secici-ara]').press('Escape');
     await page.locator('[data-gys-secim-tamam]').click();
     await expect(secici).toBeHidden();
@@ -97,14 +97,14 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     // Yenilemeden sonra seçim kapalı özet olarak, ayarlar seçili gelir
     await page.reload();
     await expect(secici).toBeHidden();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
+    await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
     await expect(page.locator('input[name="gys-adet"][value="10"]')).toBeChecked();
     await expect(page.locator('input[name="gys-mod"][value="ikili"]')).toBeChecked();
 
     await page.locator('[data-gys-baslat]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(2);
-    await expect(page).toHaveTitle(/^Soru 1 \/ 10 · Yazı İşleri Müdürü testi/);
+    await expect(page).toHaveTitle(/^Soru 1 \/ 10 · .*Yazı İşleri Müdürü testi/);
 
     await page.locator('[data-gys-siklar] .gys-sik').first().click();
     await expect(page.locator('[data-gys-aciklama]')).toBeVisible();
@@ -132,7 +132,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
 
     await page.goto('/gys-app/?konu=657-dmk');
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
-    await expect(page).toHaveTitle(/657 Devlet Memurları Kanunu/);
+    await expect(page).toHaveTitle(/657 Devlet Memurları/);
     await expect(page).toHaveURL(/\/gys-app\/$/);
 
     await page.setViewportSize({ width: 375, height: 812 });
@@ -161,12 +161,12 @@ test.describe('gys.657.com.tr dizin sayfaları ve site haritası', () => {
 
     await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
     await expect(page.locator('h1')).toContainText('Yazı İşleri Müdürü');
-    await expect(page.locator('a[href="/?secim=yazi-isleri-muduru&baslat=1"]')).toBeVisible();
+    await expect(page.locator('aside a[href="/?secim=yazi-isleri-muduru&baslat=1"]')).toBeVisible();
 
     const harita = await (await request.get('/gys-app/sitemap.xml')).text();
     expect(harita).toContain('<loc>https://gys.657.com.tr/soru/t7201-01/</loc>');
     expect(harita).toContain('<loc>https://gys.657.com.tr/konu/657-dmk/</loc>');
-    expect(harita).toContain('<loc>https://gys.657.com.tr/sinav/cte-ikinci-mudur/</loc>');
+    expect(harita).toContain('<loc>https://gys.657.com.tr/sinav/uds-muhendis-elektrik-elektronik/</loc>');
     expect(harita).not.toContain('/gys-app/');
     const robots = await (await request.get('/gys-app/robots.txt')).text();
     expect(robots).toContain('Sitemap: https://gys.657.com.tr/sitemap.xml');
