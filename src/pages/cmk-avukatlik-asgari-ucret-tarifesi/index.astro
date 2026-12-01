@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
 import {cmkDonemleri, cmkKalemAdlari} from '../../lib/cmk-tarifeleri';
 import {donemAraligi, gun, tl} from '../../lib/bicim';
 import {datasetKaydi} from '../../lib/dataset';
@@ -29,6 +30,7 @@ const dataset = datasetKaydi({
   description={`CMK ve CMUK görevlendirme ücretleri, ${baslikYillari} dönemleri, yıl içi değişiklikler ve Resmî Gazete kaynakları.`}
   path="/cmk-avukatlik-asgari-ucret-tarifesi/"
   jsonLd={[dataset]}
+  sayacIcerikte
 >
   <header class="portal-sayfa-basligi">
     <div class="container">
@@ -40,6 +42,7 @@ const dataset = datasetKaydi({
         <div class="dir__head">
           <h1>CMK ücret tarifesi</h1>
           <p>Müdafi ve vekillere ödenecek tarife tutarları ve {baslikYillari} dönem arşivi.</p>
+          <SayfaOkunmaRozeti path="/cmk-avukatlik-asgari-ucret-tarifesi/" icerde/>
         </div>
       </div>
     </div>

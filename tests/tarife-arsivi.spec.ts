@@ -62,3 +62,21 @@ test('portal sayfaları mobil genişliklerde taşmaz ve iki temada okunur',async
   await page.setViewportSize({width:1440,height:1000});await page.goto(path);await page.screenshot({path:'artifacts/tarife-qa/'+path.split('/').filter(Boolean).join('-')+'-light.png',fullPage:false});await page.evaluate(()=>document.documentElement.dataset.theme='dark');await page.screenshot({path:'artifacts/tarife-qa/'+path.split('/').filter(Boolean).join('-')+'-dark.png',fullPage:false});
  }
 });
+test('tarife sayfaları başlık içinde, diğer portal sayfaları üst rozette okunma sayısını gösterir',async({page})=>{
+ await page.route('**/_657-servis/api/okunma',r=>r.fulfill({json:{sayi:68,bugun:2,baslangic:'2026-11-05T22:34:49Z'}}));
+ await page.route('**/_657-servis/api/okunma/siralama?donem=toplam',r=>r.fulfill({json:{okunmalar:[{path:'/tarifeler/avukatlik-asgari-ucret/',sayi:68},{path:'/tarifeler/cmk-mudafi/',sayi:19}]}}));
+ for(const w of [375,1440]){
+  await page.setViewportSize({width:w,height:900});
+  await page.goto('/tarifeler/avukatlik-asgari-ucret/?yil=hepsi');
+  const rozet=page.locator('.portal-sayfa-basligi [data-sayfa-okunma] .sayfa-okunma__rozet');
+  await expect(rozet).toBeVisible();
+  await expect(rozet).toContainText('Bugün: 2');
+  await expect(rozet).toContainText('Toplam: 68 kez okundu');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+ }
+ await page.goto('/bolum/tarifeler/');
+ await expect(page.locator('.portal-sayfa-basligi [data-sayfa-okunma]')).toBeVisible();
+ await expect(page.locator('[data-belge-sayac-yol="/tarifeler/avukatlik-asgari-ucret/"]')).toHaveText('68');
+ await page.goto('/kesinlesme/');
+ await expect(page.locator('.sayfa-okunma-bandi [data-sayfa-okunma] .sayfa-okunma__rozet')).toBeVisible();
+});

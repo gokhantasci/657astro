@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import Okunma from './Okunma.astro';
+
+interface Props {
+  path: string;
+  icerde?: boolean;
+  etiket?: string;
+}
+
+const { path, icerde = false, etiket = 'Sayfa görüntülenmesi' } = Astro.props;
+---
+<div class:list={['sayfa-okunma', { 'sayfa-okunma--baslikta': icerde, container: !icerde }]} data-sayfa-okunma aria-label="Sayfa görüntülenme sayacı">
+ <span class="sayfa-okunma__rozet">
+  <Icon name="eye" size={14}/>
+  <span class="sayfa-okunma__etiket">{etiket}</span>
+  <Okunma path={path}/>
+ </span>
+</div>

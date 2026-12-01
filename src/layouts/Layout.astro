@@ -17,7 +17,7 @@ import '../styles/portal.css';
 import '../styles/dosya-birak.css';
 import '../styles/arayuz.css';
 import Icon from '../components/Icon.astro';
-import Okunma from '../components/Okunma.astro';
+import SayfaOkunmaRozeti from '../components/SayfaOkunmaRozeti.astro';
 import {metaBaslik} from '../lib/seo-baslik';
 import HesaplamaSayaci from '../components/HesaplamaSayaci.astro';
 import {ARAC_SAYACLARI} from '../lib/hesaplama-sayaclari';
@@ -240,7 +240,7 @@ const ld = [
   )}
 
   <main id="main" data-paylas-kok={paylasimKoku&&yerelYol(paylasimKoku)}>
-   {!sayacIcerikte&&<div class="container sayfa-okunma" data-sayfa-okunma aria-label="Sayfa görüntülenme sayacı"><span>Sayfa görüntülenmesi</span><Okunma path={path}/></div>}
+   {!sayacIcerikte&&<div class="sayfa-okunma-bandi"><SayfaOkunmaRozeti path={path}/></div>}
    {kullanimSayaci&&<div class="container"><HesaplamaSayaci tur={kullanimSayaci.anahtar}/></div>}
    <slot/>
    {veriTarihi&&arac&&<p class="container veri-tarihi">{arac.category==='maas'?'Hesapta kullanılan son katsayı dönemi':'Hesapta kullanılan son harç ve vekâlet tarifesi'} <time datetime={veriTarihi}>{gun(veriTarihi)}</time> tarihinden itibaren geçerlidir.</p>}
