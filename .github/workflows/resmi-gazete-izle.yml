@@ -1,0 +1,28 @@
+# Her sabah 08:30 (Europe/Istanbul = 05:30 UTC) Resmî Gazete fihristini tarar;
+# 657.com.tr araçlarını ilgilendiren tarife, harç, katsayı ve HSK kararlarını kaydeder.
+name: Resmî Gazete tarife ve mevzuat izleyici
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resmî Gazete fihristini tara
+        run: node scripts/resmi-gazete-izle.mjs
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/resmi-gazete-izleme.json
+          git diff --cached --quiet || (git commit -m "Resmî Gazete tarife/mevzuat izleme güncellemesi [skip ci]" && git push)
