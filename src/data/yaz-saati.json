@@ -1,0 +1,36 @@
+{
+  "kaynak": "https://giris.uyap.gov.tr/zaman",
+  "aciklama": "Türkiye'de 1990-2015 yılları arasında uygulanan yaz saati başlangıç ve bitiş tarihleri.",
+  "kurallar": [
+    "Başlangıç tarihinde saat 03.00'ten itibaren bir saat ileri, bitiş tarihinde saat 04.00'ten itibaren bir saat geri alınır.",
+    "2016 yılından itibaren Türkiye'de sürekli UTC+3 saat dilimi uygulaması esas alınır."
+  ],
+  "donemler": [
+    { "yil": 1990, "baslangic": "1990-03-25", "bitis": "1990-09-30" },
+    { "yil": 1991, "baslangic": "1991-03-31", "bitis": "1991-09-29" },
+    { "yil": 1992, "baslangic": "1992-03-29", "bitis": "1992-09-27" },
+    { "yil": 1993, "baslangic": "1993-03-28", "bitis": "1993-09-26" },
+    { "yil": 1994, "baslangic": "1994-03-20", "bitis": "1994-09-25" },
+    { "yil": 1995, "baslangic": "1995-03-26", "bitis": "1995-09-24" },
+    { "yil": 1996, "baslangic": "1996-03-31", "bitis": "1996-10-27" },
+    { "yil": 1997, "baslangic": "1997-03-30", "bitis": "1997-10-26" },
+    { "yil": 1998, "baslangic": "1998-03-29", "bitis": "1998-10-25" },
+    { "yil": 1999, "baslangic": "1999-03-28", "bitis": "1999-10-31" },
+    { "yil": 2000, "baslangic": "2000-03-26", "bitis": "2000-10-29" },
+    { "yil": 2001, "baslangic": "2001-03-25", "bitis": "2001-10-28" },
+    { "yil": 2002, "baslangic": "2002-03-31", "bitis": "2002-10-27" },
+    { "yil": 2003, "baslangic": "2003-03-30", "bitis": "2003-10-26" },
+    { "yil": 2004, "baslangic": "2004-03-28", "bitis": "2004-10-31" },
+    { "yil": 2005, "baslangic": "2005-03-27", "bitis": "2005-10-30" },
+    { "yil": 2006, "baslangic": "2006-03-26", "bitis": "2006-10-29" },
+    { "yil": 2007, "baslangic": "2007-03-25", "bitis": "2007-10-28" },
+    { "yil": 2008, "baslangic": "2008-03-30", "bitis": "2008-10-26" },
+    { "yil": 2009, "baslangic": "2009-03-29", "bitis": "2009-10-25" },
+    { "yil": 2010, "baslangic": "2010-03-28", "bitis": "2010-10-31" },
+    { "yil": 2011, "baslangic": "2011-03-28", "bitis": "2011-10-30" },
+    { "yil": 2012, "baslangic": "2012-03-25", "bitis": "2012-10-28" },
+    { "yil": 2013, "baslangic": "2013-03-31", "bitis": "2013-10-27" },
+    { "yil": 2014, "baslangic": "2014-03-31", "bitis": "2014-10-26" },
+    { "yil": 2015, "baslangic": "2015-03-29", "bitis": "2015-10-25" }
+  ]
+}

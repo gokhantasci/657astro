@@ -201,6 +201,25 @@ function ozelOlgu(arac: Arac): AracOlgusu | null {
         sss: [{ soru: 'Aylık enflasyon oranları neden toplanmaz?', cevap: 'Her ayın artışı bir önceki ayın artmış fiyatı üzerine gelir. Bu yüzden dönem oranı aylık oranların toplamıyla değil, (1 + oran) çarpanlarının çarpımıyla bulunur; toplama yöntemi gerçek artışın altında kalır.' }],
         adimlar: ['Aylık değişim oranlarını girin.', 'Her ay için (1 + oran) çarpanı hesaplanır.', 'Çarpanlar çarpılıp 1 çıkarılarak dönem oranı bulunur; toplamayla arasındaki fark gösterilir.'],
       };
+    case 'gunes-dogus-batis':
+      return {
+        cumle: 'Güneş doğuş ve batış saatleri seçilen il/ilçe koordinatı, atmosferik kırılma (-0,833°) ve Türkiye yaz saati tarihleriyle hesaplanır; 2016’dan itibaren sürekli UTC+3 uygulanır, 1990–2015 arasındaki yaz saati tarihleri ayrıca dikkate alınır.',
+        kaynak: { ad: 'UYAP Ortak Giriş — Güneş Doğuş Batış Zamanı', url: 'https://giris.uyap.gov.tr/zaman' },
+        sss: [
+          { soru: 'Ceza hukukunda gece vakti nasıl hesaplanır?', cevap: '5237 sayılı TCK m. 6/1-e uyarınca gece vakti, güneşin batmasından bir saat sonra başlar ve doğmasından bir saat evveline kadar devam eder.' },
+          { soru: '1990–2015 yılları arasında yaz saati nasıl uygulanır?', cevap: 'Başlangıç tarihinde saat 03.00’ten itibaren bir saat ileri (UTC+3), bitiş tarihinde saat 04.00’ten itibaren bir saat geri (UTC+2) alınır; 2016 yılından itibaren sürekli UTC+3 uygulanır.' },
+        ],
+        adimlar: ['İl ve varsa ilçe seçin (ilçe boş bırakılırsa il merkezi esas alınır).', 'Sorgulamak istediğiniz tarihi veya aylık tablo dönemini belirleyin.', 'Doğuş/batış saati, saat dilimi ve TCK m. 6/1-e gece vakti sınırları anında tarayıcınızda hesaplanır.'],
+      };
+    case 'mini-mevzuat':
+      return {
+        cumle: 'Mini Mevzuat okuyucusu 18 temel ceza ve infaz kanununun güncel metinlerini mevzuat.gov.tr üzerinden alır; maddeler üzerinde seri muhakeme (CMK m. 250), basit yargılama (CMK m. 251), uzlaşma (CMK m. 253) ve önödeme (TCK m. 75) işaretlerini gösterir.',
+        kaynak: { ad: 'Cumhurbaşkanlığı Mevzuat Bilgi Sistemi', url: 'https://www.mevzuat.gov.tr/' },
+        sss: [
+          { soru: 'Tek dosya çevrimdışı sürüm adliye bilgisayarlarında ek kurulum ister mi?', cevap: 'Hayır. 657-ceza-mevzuati.html tek bir HTML5 dosyasıdır; Windows 7 ve üzeri tüm bilgisayarlarda Python, yönetici yetkisi veya CHM "Engellemeyi Kaldır" işlemi olmadan doğrudan tarayıcıda açılır ve dahili güncelleme denetimi sunar.' },
+        ],
+        adimlar: ['Üst sekmeden incelemek istediğiniz kanunu (ör. 5237 TCK, 5271 CMK, 5275 CGTİK) seçin.', 'Metin araması yapın, madde numarasıyla atlayın veya seri muhakeme/basit yargılama/uzlaşma rozetlerine göre süzün.', 'İnternetsiz ortamlar için Tek Dosya İndir (.html) bağlantısıyla tüm arşivi bilgisayarınıza kaydedin.'],
+      };
   }
   return null;
 }

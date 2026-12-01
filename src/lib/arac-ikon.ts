@@ -70,6 +70,7 @@ const ARAC_IKON: Record<string, string> = {
   'aaut-tarife': 'scale',
   'cmk-tarife': 'scale',
   'yargi-haritasi': 'map',
+  'gunes-dogus-batis': 'sun',
   'icra-masrafi': 'gavel',
   'garameten-paylastirma': 'percent',
 
@@ -139,6 +140,7 @@ const ARAC_IKON: Record<string, string> = {
   'tarihte-bugun': 'calendar',
   'tekerlemeler': 'mic',
   'kamu-misafirhaneleri': 'home',
+  'mini-mevzuat': 'book',
   'gys-sinav': 'award',
 
   // Uygulamalar

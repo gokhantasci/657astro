@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MevzuatOkuyucu from '../../components/MevzuatOkuyucu.astro';
+import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
+import { ayarlar } from '../../lib/settings';
+import { kanunGetir, mevzuatKatalogu } from '../../lib/mevzuat';
+
+const site = ayarlar.site.url;
+const path = '/mevzuat/';
+const varsayilanKanun = kanunGetir('5237') ?? kanunGetir(mevzuatKatalogu.kanunlar[0].no)!;
+const toplamMadde = mevzuatKatalogu.kanunlar.reduce((s, k) => s + k.maddeSayisi, 0);
+
+const title = 'Ceza Mevzuatı (Mini Mevzuat · Seri, Basit, Uzlaşma İkonlu Güncel Kanunlar)';
+const description = `${mevzuatKatalogu.kanunlar.length} temel ceza kanunu (${toplamMadde.toLocaleString('tr-TR')} madde) mevzuat.gov.tr güncel metinleriyle: seri muhakeme, basit yargılama ve uzlaşma ikonlu ağaç okuyucu ile çevrimdışı tek dosya indir.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Mini Mevzuat', item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '657.com.tr Mini Ceza Mevzuatı',
+    description,
+    url: `${site}${path}`,
+    inLanguage: 'tr-TR',
+  },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={['ceza kanunları mevzuat', 'seri muhakeme basit yargılama uzlaşma', 'çevrimdışı ceza mevzuatı']} sayacIcerikte>
+ <header class="portal-sayfa-basligi">
+  <div class="container">
+   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#kaynak">Sınav ve kaynak</a><span aria-hidden="true">/</span><span aria-current="page">Mini Mevzuat</span></nav>
+   <div class="portal-sayfa-basligi__satir">
+    <div class="dir__head">
+     <h1>Ceza Mevzuatı Okuyucu</h1>
+     <p>Klasik CezaKanunlari.chm düzeninde güncellenmiş <strong>{mevzuatKatalogu.kanunlar.length} temel kanun</strong> ({toplamMadde.toLocaleString('tr-TR')} madde): seri muhakeme (⚡), basit yargılama (⚖), uzlaşma (🤝) ve önödeme (💳) işaretleriyle.</p>
+     <SayfaOkunmaRozeti path={path} icerde/>
+    </div>
+   </div>
+  </div>
+ </header>
+ <div class="container page">
+  <MevzuatOkuyucu kanun={varsayilanKanun}/>
+ </div>
+</Layout>

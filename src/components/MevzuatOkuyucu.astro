@@ -1,0 +1,305 @@
+---
+import Icon from './Icon.astro';
+import {
+  ISARET_META,
+  mevzuatKatalogu,
+  type IsaretTuru,
+  type MevzuatKanun,
+} from '../lib/mevzuat';
+
+interface Props {
+  kanun: MevzuatKanun;
+  kokYol?: string;
+}
+
+const { kanun, kokYol = `/mevzuat/${kanun.no}/` } = Astro.props;
+const turler: IsaretTuru[] = ['seri', 'basit', 'uzlasma', 'onodeme', 'sikayet'];
+const guncellemeTr = new Date(mevzuatKatalogu.guncellemeTarihi).toLocaleDateString('tr-TR', {
+  timeZone: 'Europe/Istanbul',
+});
+
+const sikKullanilanlar = [
+  { baslik: 'Haksız Tahrik', yol: '/mevzuat/5237/#m29', rozet: 'TCK 29' },
+  { baslik: 'Yaş Küçüklüğü', yol: '/mevzuat/5237/#m31', rozet: 'TCK 31' },
+  { baslik: 'Erteleme', yol: '/mevzuat/5237/#m51', rozet: 'TCK 51' },
+  { baslik: 'Tekerrür', yol: '/mevzuat/5237/#m58', rozet: 'TCK 58' },
+  { baslik: 'Şikâyete Bağlı Suçlar', yol: '/mevzuat/5237/#m73', rozet: 'TCK 73' },
+  { baslik: 'Önödeme', yol: '/mevzuat/5237/#m75', rozet: 'TCK 75' },
+  { baslik: 'Kasten Yaralama', yol: '/mevzuat/5237/#m86', rozet: 'TCK 86' },
+  { baslik: 'Tehdit', yol: '/mevzuat/5237/#m106', rozet: 'TCK 106' },
+  { baslik: 'Hakaret', yol: '/mevzuat/5237/#m125', rozet: 'TCK 125' },
+  { baslik: 'Hırsızlık', yol: '/mevzuat/5237/#m141', rozet: 'TCK 141' },
+  { baslik: 'Seri Muhakeme Usulü', yol: '/mevzuat/5271/#m250', rozet: 'CMK 250' },
+  { baslik: 'Basit Yargılama Usulü', yol: '/mevzuat/5271/#m251', rozet: 'CMK 251' },
+  { baslik: 'Uzlaştırma', yol: '/mevzuat/5271/#m253', rozet: 'CMK 253' },
+  { baslik: 'HAGB', yol: '/mevzuat/5271/#m231', rozet: 'CMK 231' },
+  { baslik: 'Koşullu Salıverilme', yol: '/mevzuat/5275/#m107', rozet: 'CGTİK 107' },
+];
+---
+
+<div class="mev-kapsam" data-mevzuat data-kanun-no={kanun.no}>
+ <section class="panel mev-ust-kutu" data-solid aria-label="Mevzuat kontrolleri ve çevrimdışı indirme">
+  <div class="mev-kanun-bar" role="navigation" aria-label="Kanunlar">
+   {mevzuatKatalogu.kanunlar.map((k) => {
+    const aktif = k.no === kanun.no;
+    return (
+     <a
+      href={`/mevzuat/${k.no}/`}
+      class:list={['mev-kanun-tab', { 'is-active': aktif }]}
+      aria-current={aktif ? 'page' : undefined}
+      title={k.ad}
+     >
+      <strong>{k.no}</strong>
+      <span>{k.kisaAd}</span>
+     </a>
+    );
+   })}
+  </div>
+
+  <div class="mev-arac-cubugu">
+   <div class="mev-arama-grup">
+    <label class="visually-hidden" for="mev-ara">Madde içinde ara</label>
+    <div class="mev-input-kap">
+     <Icon name="search" size={16}/>
+     <input id="mev-ara" type="search" data-mev-ara placeholder={`${kanun.kisaAd} içinde ara (ör. kasten yaralama, erteleme)`}/>
+    </div>
+    <form class="mev-atla-form" data-mev-atla-form>
+     <label class="visually-hidden" for="mev-madde-no">Madde numarasına git</label>
+     <input id="mev-madde-no" type="text" inputmode="search" data-mev-madde-input placeholder="Md. atla (ör. 86)" autocomplete="off"/>
+     <button type="submit" class="btn btn--quiet btn--kucuk">Git</button>
+    </form>
+   </div>
+
+   <div class="mev-filtreler" role="group" aria-label="Usul işaretine göre süz">
+    <button type="button" class="chip mev-filtre is-active" data-mev-filtre="hepsi" aria-pressed="true">Tümü <span class="num">({kanun.maddeSayisi})</span></button>
+    {turler.map((tur) => {
+     const adet = kanun.maddeler.filter((m) => m.isaretler.some((x) => x.tur === tur)).length;
+     if (adet === 0) return null;
+     return (
+      <button type="button" class={`chip mev-filtre mev-filtre--${tur}`} data-mev-filtre={tur} aria-pressed="false" title={ISARET_META[tur].aciklama}>
+       <span aria-hidden="true">{ISARET_META[tur].ikon}</span>
+       <span>{ISARET_META[tur].ad}</span>
+       <span class="num">({adet})</span>
+      </button>
+     );
+    })}
+   </div>
+  </div>
+
+  <div class="mev-offline-serit">
+   <div class="mev-offline-serit__metin">
+    <strong>CezaKanunlari Çevrimdışı Tek Dosya (.html)</strong>
+    <span>Kurulum veya “Engeli Kaldır” gerektirmez; Windows 7/10/11 adliye bilgisayarlarında doğrudan açılır, dahili güncelleme denetimi içerir. Güncelleme: <time datetime={mevzuatKatalogu.guncellemeTarihi}>{guncellemeTr}</time></span>
+   </div>
+   <div class="mev-offline-serit__eylem">
+    <a class="btn btn--kucuk" href="/dosyalar/657-ceza-mevzuati.html" download="657-ceza-mevzuati.html">
+     <Icon name="download" size={16}/>
+     <span>Tek Dosya İndir (18 Kanun)</span>
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <p class="mev-durum" data-mev-durum role="status">
+  <span>{kanun.no} s. {kanun.ad} · <strong>{kanun.maddeSayisi}</strong> madde görüntüleniyor.</span>
+ </p>
+
+ <div class="mev-duzen">
+  <aside class="mev-sol" aria-label="Kanun içindekiler ağacı">
+   <details class="panel mev-agac-kutu" data-solid open data-mev-agac-kutu>
+    <summary class="panel__head mev-agac-baslik">
+     <span>İçindekiler ve Hızlı Yer İmleri</span>
+     <span class="num">{kanun.bolumler.length || kanun.maddeSayisi}</span>
+    </summary>
+    <div class="mev-agac-ic">
+     <details class="mev-yerim-grup" open>
+      <summary>Sık Kullanılan Hükümler</summary>
+      <ul class="mev-yerimler">
+       {sikKullanilanlar.map((y) => (
+        <li><a href={y.yol}><span>{y.baslik}</span><kbd>{y.rozet}</kbd></a></li>
+       ))}
+      </ul>
+     </details>
+
+     {kanun.bolumler.length > 0 && (
+      <details class="mev-yerim-grup" open>
+       <summary>{kanun.kisaAd} Bölümleri</summary>
+       <ul class="mev-bolumler">
+        {kanun.bolumler.map((b) => (
+         <li class={`mev-bolum mev-bolum--${b.duzey.toLowerCase()}`}>
+          <a href={`#${b.hedefId}`}>
+           <strong>{b.ad}</strong>
+           {b.alt && <span>{b.alt}</span>}
+          </a>
+         </li>
+        ))}
+       </ul>
+      </details>
+     )}
+
+     <details class="mev-yerim-grup" open={kanun.bolumler.length === 0}>
+      <summary>Madde Dizini ({kanun.maddeSayisi})</summary>
+      <ul class="mev-madde-agac" data-mev-dizin>
+       {kanun.maddeler.map((m) => (
+        <li data-mev-dizin-id={m.id}>
+         <a href={`#${m.id}`}>
+          <span class="num mev-dizin-no">{m.no}</span>
+          <span class="mev-dizin-ad">{m.baslik}</span>
+          {m.isaretler.length > 0 && (
+           <span class="mev-dizin-ikonlar" aria-hidden="true">
+            {m.isaretler.map((x) => <span title={x.ad}>{ISARET_META[x.tur].ikon}</span>)}
+           </span>
+          )}
+         </a>
+        </li>
+       ))}
+      </ul>
+     </details>
+    </div>
+   </details>
+  </aside>
+
+  <div class="mev-icerik">
+   <section class="panel mev-kunye" data-solid>
+    <div class="panel__head">
+     <h2>{kanun.no} sayılı {kanun.ad}</h2>
+     <a href={kanun.mevzuatUrl} target="_blank" rel="noopener noreferrer">mevzuat.gov.tr Resmî Metin ↗</a>
+    </div>
+    <div class="mev-kunye__ic">
+     <span><strong>Kabul:</strong> {kanun.kabulTarihi || '—'}</span>
+     <span><strong>Resmî Gazete:</strong> {kanun.rgTarih ? `${kanun.rgTarih} · Sayı ${kanun.rgSayi}` : '—'}</span>
+     <span><strong>Sürüm Kodu:</strong> <code class="num">{kanun.surumHash}</code></span>
+    </div>
+    <div class="mev-lejant">
+     {turler.map((tur) => (
+      <span class={`mev-rozet mev-rozet--${tur}`} title={ISARET_META[tur].aciklama}>
+       <span aria-hidden="true">{ISARET_META[tur].ikon}</span>
+       <span>{ISARET_META[tur].ad}</span>
+      </span>
+     ))}
+    </div>
+   </section>
+
+   <div class="mev-maddeler" data-mev-liste>
+    {kanun.maddeler.map((m) => {
+     const isaretTurleri = m.isaretler.map((x) => x.tur).join(',');
+     const aramaMetni = `${m.no} ${m.baslik} ${m.kapsam} ${m.fikralar.join(' ')}`.toLocaleLowerCase('tr-TR');
+     return (
+      <article
+       class="panel mev-madde"
+       id={m.id}
+       data-solid
+       data-mev-madde
+       data-mev-id={m.id}
+       data-mev-no={m.no.toLocaleLowerCase('tr-TR')}
+       data-mev-isaretler={isaretTurleri}
+       data-mev-arama={aramaMetni}
+      >
+       <header class="mev-madde__baslik">
+        <div class="mev-madde__ust">
+         {m.kapsam && <p class="mev-madde__kapsam">{m.kapsam}</p>}
+         <h3><span class="mev-madde__no">Madde {m.no}</span>{m.baslik !== `Madde ${m.no}` && <> · {m.baslik}</>}</h3>
+        </div>
+        <div class="mev-madde__eylem">
+         <button type="button" class="btn btn--quiet btn--kucuk" data-mev-kopyala={m.id} title="Madde metnini panoya kopyala">Kopyala</button>
+         <a class="btn btn--quiet btn--kucuk" href={`${kokYol}#${m.id}`} title="Madde kalıcı bağlantısı">#</a>
+        </div>
+       </header>
+
+       {m.isaretler.length > 0 && (
+        <ul class="mev-isaret-listesi" aria-label="Usul işaretleri">
+         {m.isaretler.map((x) => (
+          <li class={`mev-rozet mev-rozet--${x.tur}`}>
+           <span aria-hidden="true">{ISARET_META[x.tur].ikon}</span>
+           <strong>{x.ad}:</strong>
+           <span>{x.not}</span>
+          </li>
+         ))}
+        </ul>
+       )}
+
+       <div class="mev-madde__govde">
+        {m.fikralar.map((f) => <p>{f}</p>)}
+       </div>
+      </article>
+     );
+    })}
+   </div>
+
+   <p class="panel mev-bos" data-solid data-mev-bos hidden>Seçili arama veya usul filtresine uyan madde bulunamadı.</p>
+  </div>
+ </div>
+</div>
+
+<script>import '../scripts/mevzuat';</script>
+
+<style>
+ .mev-kapsam { display: grid; gap: var(--space-md); }
+ .mev-ust-kutu { overflow: hidden; }
+ .mev-kanun-bar { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border-bottom: 1px solid var(--color-rule); }
+ .mev-kanun-tab { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 10px; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-xs); text-decoration: none; white-space: nowrap; flex: none; }
+ .mev-kanun-tab:hover { border-color: var(--color-muted); color: var(--color-ink); }
+ .mev-kanun-tab.is-active { background: var(--color-banner); border-color: var(--color-banner); color: var(--color-on-dark); }
+ .mev-arac-cubugu { display: grid; gap: var(--space-sm); padding: var(--space-md); }
+ .mev-arama-grup { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; }
+ .mev-input-kap { display: flex; align-items: center; gap: 8px; padding-inline: 12px; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); min-height: 42px; }
+ .mev-input-kap input { width: 100%; border: 0; background: transparent; color: var(--color-ink); font: inherit; outline: none; min-height: 38px; padding: 0; }
+ .mev-atla-form { display: flex; align-items: center; gap: 6px; }
+ .mev-atla-form input { width: 132px; min-height: 42px; }
+ .mev-filtreler { display: flex; flex-wrap: wrap; gap: 6px; }
+ .mev-filtre { cursor: pointer; min-height: 34px; padding-inline: 10px; }
+ .mev-filtre.is-active { background: var(--color-ink); color: var(--color-paper-2); border-color: var(--color-ink); }
+ .mev-offline-serit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); }
+ .mev-offline-serit__metin { display: grid; gap: 2px; color: var(--color-ink-2); }
+ .mev-offline-serit__metin strong { color: var(--color-ink); font-size: var(--text-sm); }
+ .mev-durum { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+ .mev-duzen { display: grid; grid-template-columns: minmax(270px, 320px) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+ .mev-sol { position: sticky; top: 80px; max-height: calc(100vh - 96px); min-width: 0; }
+ .mev-agac-kutu { overflow: hidden; }
+ .mev-agac-baslik { cursor: pointer; list-style: none; font-weight: 600; font-size: var(--text-sm); }
+ .mev-agac-baslik::-webkit-details-marker { display: none; }
+ .mev-agac-ic { max-height: calc(100vh - 170px); overflow-y: auto; padding: var(--space-sm); display: grid; gap: var(--space-sm); }
+ .mev-yerim-grup summary { cursor: pointer; font-weight: 600; font-size: var(--text-xs); color: var(--color-ink-2); padding: 6px 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+ .mev-yerimler, .mev-bolumler, .mev-madde-agac { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+ .mev-yerimler a, .mev-madde-agac a { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 6px; font-size: var(--text-xs); color: var(--color-ink-2); text-decoration: none; }
+ .mev-yerimler a:hover, .mev-bolumler a:hover, .mev-madde-agac a:hover { background: var(--color-paper-3); color: var(--color-ink); }
+ .mev-bolum a { display: grid; gap: 1px; padding: 5px 8px; border-radius: 6px; font-size: var(--text-xs); color: var(--color-ink-2); text-decoration: none; }
+ .mev-bolum--kisim { padding-left: 8px; }
+ .mev-bolum--bölüm { padding-left: 16px; }
+ .mev-dizin-no { font-weight: 600; color: var(--color-accent-text); flex: none; min-width: 28px; }
+ .mev-dizin-ad { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .mev-dizin-ikonlar { display: inline-flex; gap: 2px; flex: none; }
+
+ .mev-icerik { display: grid; gap: var(--space-md); min-width: 0; }
+ .mev-kunye__ic { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); padding: var(--space-sm) var(--space-md); font-size: var(--text-xs); color: var(--color-ink-2); }
+ .mev-lejant { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--space-md) var(--space-md); }
+ .mev-maddeler { display: grid; gap: var(--space-md); }
+ .mev-madde { padding: var(--space-md) var(--space-lg); display: grid; gap: var(--space-sm); scroll-margin-top: 84px; }
+ .mev-madde:target { border-color: var(--color-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+ .mev-madde__baslik { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--space-xs); border-bottom: 1px solid var(--color-grid); padding-bottom: var(--space-xs); }
+ .mev-madde__kapsam { margin: 0 0 4px; font-size: var(--text-xs); color: var(--color-muted); }
+ .mev-madde__ust h3 { margin: 0; font-size: var(--text-lg); color: var(--color-ink); }
+ .mev-madde__no { color: var(--color-accent-text); }
+ .mev-madde__eylem { display: inline-flex; gap: 6px; flex: none; }
+ .mev-isaret-listesi { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+ .mev-rozet { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; font-size: var(--text-xs); line-height: 1.4; border: 1px solid var(--color-rule); background: var(--color-paper-3); color: var(--color-ink-2); }
+ .mev-rozet--seri { background: var(--color-info-soft); color: var(--color-info); border-color: color-mix(in srgb, var(--color-info) 35%, transparent); }
+ .mev-rozet--basit { background: var(--color-warning-soft); color: var(--color-warning); border-color: color-mix(in srgb, var(--color-warning) 35%, transparent); }
+ .mev-rozet--uzlasma { background: var(--color-green-soft); color: var(--color-green); border-color: color-mix(in srgb, var(--color-green) 35%, transparent); }
+ .mev-rozet--onodeme { background: var(--color-accent-soft); color: var(--color-accent-text); border-color: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+ .mev-madde__govde { display: grid; gap: var(--space-xs); font-size: 0.96875rem; line-height: 1.65; color: var(--color-ink); }
+ .mev-madde__govde p { margin: 0; }
+ .mev-bos { padding: var(--space-xl); text-align: center; color: var(--color-muted); }
+
+ @media (max-width: 960px) {
+  .mev-duzen { grid-template-columns: minmax(0, 1fr); }
+  .mev-sol { position: static; max-height: none; }
+  .mev-agac-ic { max-height: 340px; }
+ }
+ @media (max-width: 600px) {
+  .mev-arama-grup { grid-template-columns: minmax(0, 1fr); }
+  .mev-atla-form input { width: 100%; flex: 1; }
+  .mev-madde { padding: var(--space-md); }
+ }
+</style>

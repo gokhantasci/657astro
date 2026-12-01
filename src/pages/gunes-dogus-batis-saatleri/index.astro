@@ -1,0 +1,235 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
+import { ayarlar } from '../../lib/settings';
+import { gunesAyHesapla, gunesGunHesapla, ilKoordinatlari, yazSaatiVerisi } from '../../lib/gunes-saatleri';
+import { araclar } from '../../lib/tools';
+
+const site = ayarlar.site.url;
+const path = '/gunes-dogus-batis-saatleri/';
+const arac = araclar.find((a) => a.path === path);
+const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const yillar = Array.from({ length: 2028 - 1990 + 1 }, (_, i) => 2028 - i);
+const varsayilanIl = ilKoordinatlari.find((il) => il.slug === 'ankara') ?? ilKoordinatlari[0];
+const varsayilanTarih = { yil: 2026, ay: 12, gun: 1 };
+const ilkSonuc = gunesGunHesapla(varsayilanIl.latitude, varsayilanIl.longitude, varsayilanTarih.yil, varsayilanTarih.ay, varsayilanTarih.gun);
+const ilkAyListe = gunesAyHesapla(varsayilanIl.latitude, varsayilanIl.longitude, varsayilanTarih.yil, varsayilanTarih.ay);
+
+const title = 'Güneş Doğuş ve Batış Saatleri · Yaz Saati ve Gece Vakti (81 İl / 973 İlçe)';
+const description = 'Tarih, il ve ilçe seçerek güneşin doğuş ve batış saatlerini, 1990–2015 tarihsel yaz saati uygulamalarını ve TCK m. 6/1-e gece vakti aralığını anında tespit edin.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Harç ve yargılama gideri', item: `${site}/bolum/harc/` },
+      { '@type': 'ListItem', position: 3, name: 'Güneş doğuş ve batış saatleri', item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Güneş Doğuş ve Batış Saatleri',
+    url: `${site}${path}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    description,
+    citation: yazSaatiVerisi.kaynak,
+  },
+];
+const noktaTarih = (iso: string) => iso.split('-').reverse().join('.');
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={arac?.hedefAnahtarlar} sayacIcerikte>
+ <header class="portal-sayfa-basligi">
+  <div class="container">
+   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/bolum/harc/">Harç ve yargı araçları</a><span aria-hidden="true">/</span><span aria-current="page">Güneş doğuş ve batış saatleri</span></nav>
+   <div class="portal-sayfa-basligi__satir">
+    <div class="dir__head">
+     <h1>Güneş doğuş ve batış saatleri</h1>
+     <p>81 il ve 973 ilçe için tarih, il ve ilçe seçerek güneşin doğuş/batış saatini, TCK m. 6/1-e gece vakti sınırlarını ve 1990–2015 yaz saati geçişlerini hesaplayın.</p>
+     <SayfaOkunmaRozeti path={path} icerde/>
+    </div>
+    <div class="portal-sayfa-basligi__eylem">
+     <button type="button" class="btn btn--quiet btn--kucuk" data-gb-dst-ac>Yaz saati uygulama tarihlerini görüntüle</button>
+    </div>
+   </div>
+  </div>
+ </header>
+
+ <div class="container page gb-sayfa" data-gunes>
+  <div class="arac">
+   <section class="panel" aria-labelledby="gb-girdi-baslik" data-solid>
+    <div class="panel__head">
+     <h2 id="gb-girdi-baslik">Konum ve Tarih Seçimi</h2>
+     <button class="btn btn--quiet btn--kucuk" type="button" data-gb-sifirla>Sıfırla</button>
+    </div>
+    <form class="maas-form" data-gb-form data-paylas-disi>
+     <div class="maas-form__grid">
+      <div class="maas-alan">
+       <label for="gb-il">İl (81 il)</label>
+       <select id="gb-il" name="il">
+        {ilKoordinatlari.map((il) => <option value={il.slug} selected={il.slug === varsayilanIl.slug}>{il.name}</option>)}
+       </select>
+      </div>
+      <div class="maas-alan">
+       <label for="gb-ilce">İlçe (isteğe bağlı)</label>
+       <select id="gb-ilce" name="ilce">
+        <option value="">İl merkezi</option>
+        {varsayilanIl.towns.map((t) => <option value={t.slug}>{t.name}</option>)}
+       </select>
+      </div>
+      <div class="maas-alan">
+       <label for="gb-tarih">Tarih (Gün / Ay / Yıl)</label>
+       <input id="gb-tarih" name="tarih" type="date" min="1900-01-01" max="2099-12-31" value={ilkSonuc.iso}/>
+      </div>
+      <div class="maas-alan gb-ay-yil">
+       <label for="gb-ay">Aylık tablo dönemi</label>
+       <div class="gb-ay-yil__satir">
+        <select id="gb-ay" aria-label="Ay seçiniz">
+         {aylar.map((ad, idx) => <option value={idx + 1} selected={idx + 1 === varsayilanTarih.ay}>{ad}</option>)}
+        </select>
+        <select id="gb-yil" aria-label="Yıl seçiniz">
+         {yillar.map((y) => <option value={y} selected={y === varsayilanTarih.yil}>{y}</option>)}
+        </select>
+       </div>
+      </div>
+     </div>
+     <p class="maas-not" data-gb-dst-not>2016 yılından itibaren Türkiye genelinde sürekli UTC+3 saat dilimi uygulanır.</p>
+     <div class="gb-eylemler">
+      <button type="button" class="btn btn--quiet btn--kucuk" data-gb-csv-ay><Icon name="download" size={16}/><span>Seçili ayı Excel'e aktar (CSV)</span></button>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-gb-csv-il><Icon name="table" size={16}/><span>İlin tüm ilçelerini aktar (CSV)</span></button>
+     </div>
+     <p class="arac__hata" role="alert" data-gb-hata hidden></p>
+    </form>
+   </section>
+
+   <section class="panel sonuc" aria-labelledby="gb-sonuc-baslik" data-solid>
+    <div class="panel__head"><h2 id="gb-sonuc-baslik" data-gb-konum-baslik>{varsayilanIl.name} (İl merkezi) · {ilkSonuc.tarihTr}</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <div class="gb-cift">
+      <div>
+       <span class="sonuc__etiket">Güneş doğuş</span>
+       <p class="sonuc__deger num" data-gb-dogus>{ilkSonuc.dogus}</p>
+      </div>
+      <div>
+       <span class="sonuc__etiket">Güneş batış</span>
+       <p class="sonuc__deger num" data-gb-batis>{ilkSonuc.batis}</p>
+      </div>
+     </div>
+     <p class="sonuc__aciklama">UYAP Güneş Doğuş/Batış yöntemiyle (-0,833° ufuk kırılması) hesaplanır.</p>
+    </div>
+    <dl class="sonuc__satirlar">
+     <div><dt>Saat dilimi / yaz saati</dt><dd data-gb-saat-dilimi>{ilkSonuc.yazSaati.etiket}</dd></div>
+     <div><dt>Gündüz süresi</dt><dd class="num" data-gb-gun-suresi>{ilkSonuc.gunSuresi}</dd></div>
+     <div><dt>TCK m. 6/1-e gece vakti</dt><dd class="num" data-gb-gece>{ilkSonuc.geceBaslangic} – {ilkSonuc.geceBitis}</dd></div>
+     <div><dt>Konum koordinatı</dt><dd class="num" data-gb-koordinat>{varsayilanIl.latitude.toFixed(4)}° K, {varsayilanIl.longitude.toFixed(4)}° D</dd></div>
+    </dl>
+   </section>
+  </div>
+
+  <section class="panel" aria-labelledby="gb-tablo-baslik" data-solid>
+   <div class="panel__head">
+    <h2 id="gb-tablo-baslik" data-gb-tablo-baslik>{varsayilanIl.name} · {aylar[varsayilanTarih.ay - 1]} {varsayilanTarih.yil} Güneş Doğuş ve Batış Saatleri</h2>
+    <span class="num">{ilkAyListe.length} gün</span>
+   </div>
+   <div class="gb-tablo-kap">
+    <table class="grid gb-tablo">
+     <thead>
+      <tr>
+       <th scope="col">Tarih</th>
+       <th scope="col">Güneş Doğuş</th>
+       <th scope="col">Güneş Batış</th>
+       <th scope="col">Gece Vakti (TCK m. 6)</th>
+       <th scope="col">Gün Süresi</th>
+       <th scope="col">Saat Dilimi</th>
+      </tr>
+     </thead>
+     <tbody data-gb-tablo>
+      {ilkAyListe.map((r) => (
+       <tr class={r.iso === ilkSonuc.iso ? 'gb-satir-secili' : ''} aria-current={r.iso === ilkSonuc.iso ? 'date' : undefined}>
+        <th scope="row" class="num">{r.tarihTr}</th>
+        <td class="num"><strong>{r.dogus}</strong></td>
+        <td class="num"><strong>{r.batis}</strong></td>
+        <td class="num">{r.geceBaslangic} – {r.geceBitis}</td>
+        <td class="num">{r.gunSuresi}</td>
+        <td>{r.yazSaati.saatDilimi}</td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <section class="panel" aria-labelledby="gb-dst-ozet" data-solid>
+   <div class="panel__head">
+    <h2 id="gb-dst-ozet">Türkiye Yaz Saati Uygulama Tarihleri (1990–2015) ve Gece Vakti Kuralı</h2>
+    <a href={yazSaatiVerisi.kaynak} target="_blank" rel="noopener noreferrer">UYAP Zaman ↗</a>
+   </div>
+   <div class="prose">
+    <p>{yazSaatiVerisi.aciklama} Bu tarihler seçildiğinde saatler otomatik olarak <strong>UTC+3</strong> veya <strong>UTC+2</strong> dilimine göre hesaplanır:</p>
+    <ul>
+     {yazSaatiVerisi.kurallar.map((k) => <li>{k}</li>)}
+     <li><strong>TCK m. 6/1-e (Gece vakti):</strong> Güneşin batmasından bir saat sonra başlar ve doğmasından bir saat evveline kadar devam eder.</li>
+    </ul>
+   </div>
+  </section>
+
+  <dialog class="panel gb-dialog" data-gb-dst-dialog aria-labelledby="gb-dst-modal-baslik">
+   <div class="panel__head">
+    <h2 id="gb-dst-modal-baslik">Yaz Saati Uygulama Tarihleri (1990–2015)</h2>
+    <button type="button" class="btn btn--quiet btn--kucuk" data-gb-dst-kapat aria-label="Pencereyi kapat">Kapat</button>
+   </div>
+   <div class="gb-dialog__ic">
+    <p class="prose">{yazSaatiVerisi.aciklama}</p>
+    <div class="gb-tablo-kap">
+     <table class="grid">
+      <thead>
+       <tr>
+        <th scope="col">Yıl</th>
+        <th scope="col">Başlangıç Tarihi (03:00 +1 sa)</th>
+        <th scope="col">Bitiş Tarihi (04:00 -1 sa)</th>
+       </tr>
+      </thead>
+      <tbody>
+       {yazSaatiVerisi.donemler.map((d) => (
+        <tr>
+         <th scope="row" class="num">{d.yil}</th>
+         <td class="num">{noktaTarih(d.baslangic)}</td>
+         <td class="num">{noktaTarih(d.bitis)}</td>
+        </tr>
+       ))}
+      </tbody>
+     </table>
+    </div>
+    <ul class="gb-dialog__kurallar">
+     {yazSaatiVerisi.kurallar.map((k) => <li>{k}</li>)}
+    </ul>
+   </div>
+  </dialog>
+ </div>
+</Layout>
+<script>import '../../scripts/gunes-saatleri';</script>
+<style>
+ .gb-sayfa { display: grid; gap: var(--space-lg); }
+ .gb-ay-yil__satir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+ .gb-eylemler { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+ .gb-cift { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+ .gb-cift .sonuc__deger { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+ .gb-tablo-kap { overflow-x: auto; max-width: 100%; }
+ .gb-tablo { width: 100%; min-width: 600px; }
+ :global(.gb-satir-secili) { background: var(--color-accent-soft) !important; }
+ :global(.gb-satir-secili th), :global(.gb-satir-secili td) { font-weight: 600; color: var(--color-ink); }
+ :global(.gb-gecis-etiket) { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--color-warning-soft); color: var(--color-warning); font-size: var(--text-xs); font-weight: 600; }
+ .gb-dialog { width: min(720px, calc(100vw - 24px)); max-height: 86vh; margin: auto; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); box-shadow: var(--shadow-lift); }
+ .gb-dialog::backdrop { background: rgba(10, 16, 27, 0.65); }
+ .gb-dialog__ic { padding: var(--space-md) var(--space-lg); display: grid; gap: var(--space-md); max-height: calc(86vh - 64px); overflow-y: auto; }
+ .gb-dialog__kurallar { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+ @media (max-width: 600px) {
+  .gb-ay-yil__satir, .gb-cift { grid-template-columns: minmax(0, 1fr); }
+  .gb-dialog__ic { padding: var(--space-sm) var(--space-md); }
+ }
+</style>

@@ -21,6 +21,7 @@ import kamuMisafirhaneleri from '../data/kamu-misafirhaneleri.json';
 import { dilekceSablonlari } from './dilekce-sablonlari';
 import { arsivKararlari, arsivYolu, kararYolu } from './bilirkisi-kararlari';
 import { gunlukAraclar, gunlukAracYolu } from './gunluk-araclar';
+import { mevzuatKatalogu } from './mevzuat';
 const guncelStatuTarihi = statuDonemi.baslangic;
 const misafirhaneTarihi = typeof kamuMisafirhaneleri.guncellemeTarihi === 'string' ? kamuMisafirhaneleri.guncellemeTarihi.slice(0, 10) : undefined;
 const misafirhaneYollari = kamuMisafirhaneleri.iller.map(il => `/kamu-misafirhaneleri/${il.slug}/`);
@@ -30,7 +31,7 @@ const dilekceDetayYollari = dilekceSablonlari.filter(s => !s.yaziSlug).map(s => 
 // Yalnızca bu sitede üretilen ve dizine eklenecek sayfalar girer; yönlendirme (noindex) sayfaları girmez.
 export interface HaritaKaydi { loc: string; lastmod?: string }
 const sabit = ['/bolum/maas/', '/bolum/harc/', '/rakamlarla-657/', '/adalet-bakanligi-genelgeleri/', ...genelgeler.map(genelgeYol), '/bolum/tarifeler/', ...tarifeler.map(t => tarifeYol(t.slug)), '/', '/araclar/', '/gokhan-tasci-profil/', '/bolum/teftis/', '/bolum/hesaplamalar/', '/yazilar/', '/asistan/', '/dosyalar/', '/ozel-gunler/', '/cmk-avukatlik-asgari-ucret-tarifesi/', '/avukatlik-asgari-ucret-tarifesi/', '/devlet-personel-baskanligi-mutalaalari/', ...dpbGorusleri.filter(g => !dpbKopyaMi(g)).map(g => dpbYol(g.id)), '/unvan-maaslari/', '/memur-maas-katsayilari/', '/hukuk-sozlugu/', '/cikmis-mulakat-sorulari/', '/adlicevre/',
-  arsivYolu, ...arsivKararlari.map(k => kararYolu(k.id)), ...gunlukAraclar.map(a => gunlukAracYolu(a.id)), '/dis-hesaplama-araclari/', '/hizli-okuma/egzersizler/', '/hizli-okuma/calismalar/', '/emekli-memur-maas-hesaplama/5510/',
+  arsivYolu, ...arsivKararlari.map(k => kararYolu(k.id)), ...gunlukAraclar.map(a => gunlukAracYolu(a.id)), ...mevzuatKatalogu.kanunlar.map(k => `/mevzuat/${k.no}/`), '/dis-hesaplama-araclari/', '/hizli-okuma/egzersizler/', '/hizli-okuma/calismalar/', '/emekli-memur-maas-hesaplama/5510/',
   '/oneri/', '/iletisim/', '/icerik-kaynaklari/', '/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/', '/hizmet-sartlari-ve-kullanim-kosullari-2/'];
 
 // lastmod yalnız içerikte gerçekten bulunan bir tarihten gelir; derleme tarihi kullanılmaz.

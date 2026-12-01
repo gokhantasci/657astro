@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MevzuatOkuyucu from '../../components/MevzuatOkuyucu.astro';
+import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
+import { ayarlar } from '../../lib/settings';
+import { kanunGetir, mevzuatKatalogu, type MevzuatKanun } from '../../lib/mevzuat';
+
+export function getStaticPaths() {
+  return mevzuatKatalogu.kanunlar.map((k) => ({
+    params: { no: k.no },
+    props: { kanun: kanunGetir(k.no)! },
+  }));
+}
+
+const { kanun } = Astro.props as { kanun: MevzuatKanun };
+const site = ayarlar.site.url;
+const path = `/mevzuat/${kanun.no}/`;
+const title = `${kanun.no} s. ${kanun.ad} (${kanun.kisaAd} · Güncel Metin)`;
+const description = `${kanun.no} sayılı ${kanun.ad} güncel maddeleri (${kanun.maddeSayisi} madde); seri muhakeme, basit yargılama, uzlaşma ikonları ve çevrimdışı tek dosya indir.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Mini Mevzuat', item: `${site}/mevzuat/` },
+      { '@type': 'ListItem', position: 3, name: `${kanun.no} ${kanun.kisaAd}`, item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Legislation',
+    name: `${kanun.no} sayılı ${kanun.ad}`,
+    legislationIdentifier: kanun.no,
+    url: `${site}${path}`,
+    sameAs: kanun.mevzuatUrl,
+    inLanguage: 'tr-TR',
+  },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={[`${kanun.no} ${kanun.kisaAd.toLocaleLowerCase('tr-TR')}`, 'güncel ceza mevzuatı', 'basit yargılama seri muhakeme']} sayacIcerikte>
+ <header class="portal-sayfa-basligi">
+  <div class="container">
+   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/mevzuat/">Mini Mevzuat</a><span aria-hidden="true">/</span><span aria-current="page">{kanun.no} · {kanun.kisaAd}</span></nav>
+   <div class="portal-sayfa-basligi__satir">
+    <div class="dir__head">
+     <h1>{kanun.no} sayılı {kanun.ad}</h1>
+     <p>mevzuat.gov.tr güncel metninden yapılandırılmıştır. Hızlı madde atlama, metin arama ve usul ikonlarıyla (⚡ ⚖ 🤝 💳) inceleyin.</p>
+     <SayfaOkunmaRozeti path={path} icerde/>
+    </div>
+   </div>
+  </div>
+ </header>
+ <div class="container page">
+  <MevzuatOkuyucu kanun={kanun} kokYol={path}/>
+ </div>
+</Layout>

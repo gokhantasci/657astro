@@ -1,0 +1,49 @@
+import { test, expect } from '@playwright/test';
+import { gunesGunHesapla } from '../src/lib/gunes-saatleri';
+
+test('güneş saatleri motoru UYAP yaz saati geçişleriyle eşleşir', () => {
+  const mart28 = gunesGunHesapla(40.1309, 33.0865, 2015, 3, 28);
+  const mart29 = gunesGunHesapla(40.1309, 33.0865, 2015, 3, 29);
+  expect(mart28.dogus).toBe('05:38');
+  expect(mart28.batis).toBe('18:07');
+  expect(mart28.yazSaati.saatDilimi).toBe('UTC+2');
+  expect(mart28.geceBaslangic).toBe('19:07');
+  expect(mart28.geceBitis).toBe('04:38');
+
+  expect(mart29.dogus).toBe('06:37');
+  expect(mart29.batis).toBe('19:08');
+  expect(mart29.yazSaati.saatDilimi).toBe('UTC+3');
+  expect(mart29.geceBaslangic).toBe('20:08');
+  expect(mart29.geceBitis).toBe('05:37');
+
+  const ekim25 = gunesGunHesapla(40.1309, 33.0865, 2015, 10, 25);
+  expect(ekim25.yazSaati.saatDilimi).toBe('UTC+2');
+
+  const guncel = gunesGunHesapla(37.0029, 35.3194, 2026, 12, 1);
+  expect(guncel.yazSaati.surekliUtc3).toBe(true);
+});
+
+test('güneş doğuş-batış arayüzü il, ilçe, tarih ve yaz saati penceresiyle çalışır', async ({ page }) => {
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/gunes-dogus-batis-saatleri/');
+    await page.locator('#gb-il').selectOption('ankara');
+    await page.locator('#gb-ilce').selectOption('akyurt');
+    await page.locator('#gb-tarih').fill('2015-03-29');
+
+    await expect(page.locator('[data-gb-dogus]')).toHaveText('06:37');
+    await expect(page.locator('[data-gb-batis]')).toHaveText('19:08');
+    await expect(page.locator('[data-gb-gece]')).toHaveText('20:08 – 05:37');
+    await expect(page.locator('[data-gb-saat-dilimi]')).toContainText('UTC+3');
+    await expect(page.locator('.gb-satir-secili')).toContainText('29.03.2015');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+
+  await page.locator('[data-gb-dst-ac]').click();
+  const dialog = page.locator('[data-gb-dst-dialog]');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('25.03.1990');
+  await expect(dialog).toContainText('29.03.2015');
+  await page.locator('[data-gb-dst-kapat]').click();
+  await expect(dialog).toBeHidden();
+});
