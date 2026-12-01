@@ -4,6 +4,7 @@ export function GET() {
   const payload = {
     surumTarihi: mevzuatKatalogu.guncellemeTarihi,
     kaynak: mevzuatKatalogu.kaynak,
+    indirmeUrl: 'https://657.com.tr/dosyalar/657-ceza-mevzuati.html',
     indirmeYolu: 'https://657.com.tr/dosyalar/657-ceza-mevzuati.html',
     sayfaYolu: 'https://657.com.tr/mevzuat/',
     kanunlar: mevzuatKatalogu.kanunlar.map((k) => ({

@@ -454,5 +454,21 @@ class OneriTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):git_publish(dict(record,baslik='Farklı içerik'),config)
         self.assertEqual(git(remote,'rev-parse','refs/heads/main'),after)
 
+    def test_mevzuat_cek_validates_params_and_fetches_official_iframe(self):
+        self.assertEqual(self.client.get('/api/mevzuat/cek?no=abc').status_code, 400)
+        self.assertEqual(self.client.get('/api/mevzuat/cek?no=5237&tur=9').status_code, 400)
+        class FakeResp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return '<p>Madde 1- (1) Test hükmü.</p>'.encode('utf-8')
+        with patch('app.urllib.request.urlopen', return_value=FakeResp()) as mocked:
+            resp = self.client.get('/api/mevzuat/cek?no=5237&tur=1&tertip=5')
+            self.assertEqual(resp.status_code, 200)
+            self.assertEqual(resp.headers['Access-Control-Allow-Origin'], '*')
+            self.assertEqual(resp.json['no'], '5237')
+            self.assertIn('Madde 1-', resp.json['html'])
+            req_url = mocked.call_args[0][0].full_url
+            self.assertEqual(req_url, 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5237&MevzuatTertip=5')
+
 
 if __name__=='__main__':unittest.main()

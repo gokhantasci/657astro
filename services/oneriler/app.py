@@ -235,7 +235,7 @@ def create_app(overrides=None):
             response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
         # İndirme sayısı herkese açık bilgidir; yerel önizleme de okuyabilir.
         # Yazma ve öneri/yönetim uçlarının origin kontrolü değişmez.
-        if request.path in ('/api/indirme', '/api/hesaplama', '/api/okunma') and request.method == 'GET':
+        if request.path in ('/api/indirme', '/api/hesaplama', '/api/okunma', '/api/mevzuat/cek') and request.method in ('GET', 'OPTIONS'):
             response.headers['Access-Control-Allow-Origin'] = '*'
         response.headers.update({'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
                                  'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
@@ -452,6 +452,26 @@ def create_app(overrides=None):
                 conn.execute('INSERT INTO indirme(id,sayi) VALUES (?,1) ON CONFLICT(id) DO UPDATE SET sayi=sayi+1', (key,))
             row = conn.execute('SELECT sayi FROM indirme WHERE id=?', (key,)).fetchone()
         return jsonify(sayi=row[0] if row else 0)
+
+    @app.route('/api/mevzuat/cek', methods=['GET', 'OPTIONS'])
+    def mevzuat_cek():
+        if request.method == 'OPTIONS':
+            return '', 204
+        no = (request.args.get('no') or '').strip()
+        tur = (request.args.get('tur') or '1').strip()
+        tertip = (request.args.get('tertip') or '5').strip()
+        if not re.fullmatch(r'\d{1,6}', no) or tur not in ('1', '2', '3', '4', '5') or tertip not in ('1', '2', '3', '4', '5'):
+            return jsonify(error='Geçersiz mevzuat numarası, türü veya tertibi.'), 400
+        limited('mevzuat', 20, 60)
+        url = f'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur={tur}&MevzuatNo={no}&MevzuatTertip={tertip}'
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        try:
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                raw = resp.read()
+            html_text = raw.decode('utf-8', errors='replace')
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            return jsonify(error='mevzuat.gov.tr üzerinden metin şu an alınamadı; bağlantıyı tarayıcıda açıp metni yapıştırabilirsiniz.'), 502
+        return jsonify(no=no, tur=int(tur), tertip=int(tertip), url=url, html=html_text)
 
     @app.route('/api/oneriler', methods=['POST', 'OPTIONS'])
     def submit():

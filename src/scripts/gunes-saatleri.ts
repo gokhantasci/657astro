@@ -278,5 +278,6 @@ if (root) {
   ilSec.value = basIl.slug;
   ilceleriDoldur(basIl, pIlce);
   tarihGiris.value = gecerliParcala(pTarih) ? pTarih : bugunIso();
-  guncelle(Boolean(pIl || pIlce || pTarih));
+  const urlIleAcildi = Boolean(pIl || pIlce || pTarih);
+  guncelle(urlIleAcildi, urlIleAcildi);
 }

@@ -160,15 +160,35 @@ TURKCE_SAYI = {
     "onsekiz": 18, "yirmi": 20, "otuz": 30,
 }
 
+GEREKCELER_YOL = OUT_DIR / "gerekceler.json"
+GEREKCELER: dict[str, dict[str, str]] = (
+    json.loads(GEREKCELER_YOL.read_text(encoding="utf-8"))
+    if GEREKCELER_YOL.exists()
+    else {}
+)
 
-def turkce_ceza_tavanlari(fikralar: list[str]) -> list[tuple[int, str]]:
-    """Suç maddesindeki her cümlede hapis üst sınırı (ay) veya yalnız adlî para cezasını tespit eder."""
-    sonuclar: list[tuple[int, str]] = []
+
+def fikra_etiketi(para: str) -> str:
+    """Paragraftan '(1)', '(2)' veya 'Madde' etiketini çıkarır."""
+    stripped = para.strip()
+    m_mad = re.match(r"^(?:Madde|Ek Madde|Geçici Madde|Mükerrer Madde)\s+[^–—:-]+[–—:-]\s*\((\d+)\)", stripped, re.I)
+    if m_mad:
+        return f"({m_mad.group(1)})"
+    m_fk = re.match(r"^\((\d+)\)", stripped)
+    if m_fk:
+        return f"({m_fk.group(1)})"
+    return "Madde metni"
+
+
+def turkce_ceza_tavanlari(fikralar: list[str]) -> list[tuple[str, int, str]]:
+    """Suç maddesindeki her cümlede hapis üst sınırı (ay) veya yalnız adlî para cezasını fıkra etiketiyle tespit eder."""
+    sonuclar: list[tuple[str, int, str]] = []
     num_pat = r"(?:bir buçuk|iki buçuk|on\s*iki|on\s*bir|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|\d+)"
     for para in fikralar:
         # Mülga fıkrayı atla
         if re.match(r"^(?:\(\d+\)\s*)?\(Mülga\b", para.strip(), re.I):
             continue
+        etiket = fikra_etiketi(para)
         for cumle in re.split(r"(?<=[.])\s+", para):
             low = cumle.lower()
             if not re.search(r"cezalandırılır|hükmolunur|ceza verilir", low):
@@ -193,7 +213,7 @@ def turkce_ceza_tavanlari(fikralar: list[str]) -> list[tuple[int, str]]:
                         ek_tok = re.sub(r"\s+", "", m.group(2).lower())
                         ek = TURKCE_SAYI.get(ek_tok, int(ek_tok) if ek_tok.isdigit() else 99)
                     ay = yil * 12 + ek
-                sonuclar.append((ay, m.group(0)))
+                sonuclar.append((etiket, ay, m.group(0)))
                 bulundu = True
 
             # 2) "... aya kadar hapis" (yıl eki yok)
@@ -203,7 +223,7 @@ def turkce_ceza_tavanlari(fikralar: list[str]) -> list[tuple[int, str]]:
                     continue
                 tok = re.sub(r"\s+", "", m.group(1).lower())
                 ay = TURKCE_SAYI.get(tok, int(tok) if tok.isdigit() else 99)
-                sonuclar.append((ay, m.group(0)))
+                sonuclar.append((etiket, ay, m.group(0)))
                 bulundu = True
 
             # 3) Yalnız adli para cezası (aynı cümlede hapis, ayrıca/birlikte veya ceza artırımı öngörmüyor)
@@ -212,14 +232,13 @@ def turkce_ceza_tavanlari(fikralar: list[str]) -> list[tuple[int, str]]:
                 and re.search(r"adl[îi]\s+para\s+ceza", low)
                 and not re.search(r"hapis|ayrıca|birlikte|artırılır|arttırılır", low)
             ):
-                sonuclar.append((0, cumle.strip()[:90]))
+                sonuclar.append((etiket, 0, cumle.strip()[:90]))
     return sonuclar
 
 
-def temiz_paragraflar(raw_html: str) -> list[dict]:
-    """Mevzuat.gov.tr HTML'inden işlenemeyen hükümler / dipnotlara kadar temiz <p> listesi üretir."""
+def temiz_paragraflar(raw_html: str) -> tuple[list[dict], dict[int, str]]:
+    """Mevzuat.gov.tr HTML'inden gövde <p> listesini ve [N] dipnot haritasını çıkarır."""
     raw_html = re.sub(r"<style[^>]*>.*?</style>|<script[^>]*>.*?</script>", "", raw_html, flags=re.S | re.I)
-    # Word dipnot bölümü ve kanunlara işlenemeyen ek hükümler öncesi
     for marker in ("mso-element:footnote-list", "KANUNLARA İŞLENEMEYEN"):
         idx = raw_html.find(marker)
         if idx != -1 and idx > len(raw_html) * 0.45:
@@ -227,8 +246,16 @@ def temiz_paragraflar(raw_html: str) -> list[dict]:
             break
 
     out: list[dict] = []
+    dipnotlar: dict[int, str] = {}
+    dipnot_modu = False
+
     for attrs, inner in re.findall(r"<p\b([^>]*)>(.*?)</p>", raw_html, flags=re.S | re.I):
-        # Word dipnot referanslarını başlıktan ve metinden arındır
+        ftn_refs = [int(x) for x in re.findall(r'href=["\']?#_ftn(\d+)', inner, flags=re.I)]
+        for x in re.findall(r"\[(\d+)\]", inner):
+            xi = int(x)
+            if xi not in ftn_refs:
+                ftn_refs.append(xi)
+
         cleaned_inner = re.sub(r'<a[^>]+href=["\']?#_ftn\d+[^>]*>.*?</a>', "", inner, flags=re.S | re.I)
         cleaned_inner = re.sub(r'<span[^>]+MsoFootnoteReference[^>]*>.*?</span>', "", cleaned_inner, flags=re.S | re.I)
         cleaned_inner = re.sub(r"\[\d+\]", "", cleaned_inner)
@@ -236,18 +263,61 @@ def temiz_paragraflar(raw_html: str) -> list[dict]:
         txt = re.sub(r"\s+", " ", txt).strip()
         if not txt:
             continue
-        if re.match(r"^\[\d+\]\s+", txt):
-            break
+
+        raw_txt = html_lib.unescape(re.sub(r"<[^>]+>", "", inner)).replace("\xa0", " ")
+        raw_txt = re.sub(r"\s+", " ", raw_txt).strip()
+        m_ftn = re.match(r"^\[(\d+)\]\s+(.*)$", raw_txt)
+        if m_ftn:
+            dipnot_modu = True
+            dipnotlar[int(m_ftn.group(1))] = m_ftn.group(2).strip()
+            continue
+        if dipnot_modu:
+            continue
+
         is_center = "center" in attrs.lower() or "text-align:center" in attrs.lower().replace(" ", "")
-        # Temizlenmiş inner üzerinden tüm metnin bold olup olmadığını kontrol et
         stripped_for_bold = re.sub(r"<span\b[^>]*>|</span>|<u>|</u>|<i>|</i>", "", cleaned_inner, flags=re.I).strip()
         is_bold = bool(re.match(r"^<b>.*</b>$", stripped_for_bold, re.I | re.S))
-        out.append({"txt": txt, "center": is_center, "bold": is_bold})
-    return out
+        out.append({"txt": txt, "center": is_center, "bold": is_bold, "ftns": ftn_refs})
+    return out, dipnotlar
+
+
+def onceki_halini_cikar(fikralar: list[str], dipnotlar: list[dict]) -> tuple[list[str] | None, str]:
+    """Dipnotlardaki 'eski' -> 'yeni' ibare değişikliklerini tersine uygulayarak önceki madde metnini üretir."""
+    if not dipnotlar:
+        return None, ""
+    eski_fikralar = list(fikralar)
+    degisti = False
+    uygulanan_ozet: list[str] = []
+
+    pair_re = re.compile(
+        r'[“"]([^“”"]{2,220})[”"]\s*(?:ibaresi(?:nin|nden)?|cümlesi(?:nin)?|bendi(?:nin)?)\s*(?:,?\s*)[“"]([^“”"]{2,220})[”"]\s*(?:şeklinde|olarak|\bve\b)',
+        re.I,
+    )
+
+    for dn in sorted(dipnotlar, key=lambda d: d["no"], reverse=True):
+        metin = dn["metin"]
+        if "değiştirilmiştir" not in metin.lower():
+            continue
+        ciftler = pair_re.findall(metin)
+        if not ciftler:
+            continue
+        bu_not_degisti = False
+        for eski, yeni in ciftler:
+            for idx, fk in enumerate(eski_fikralar):
+                if yeni in fk:
+                    eski_fikralar[idx] = fk.replace(yeni, eski, 1)
+                    degisti = True
+                    bu_not_degisti = True
+        if bu_not_degisti:
+            uygulanan_ozet.append(f"[{dn['no']}] {metin}")
+
+    if not degisti or eski_fikralar == fikralar:
+        return None, ""
+    return eski_fikralar, " · ".join(uygulanan_ozet[:2])
 
 
 def kanun_cozumle(meta: dict, raw_html: str) -> dict:
-    ps = temiz_paragraflar(raw_html)
+    ps, dipnot_haritasi = temiz_paragraflar(raw_html)
     kabul = ""
     rg_tarih = ""
     rg_sayi = ""
@@ -265,6 +335,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
 
     pending_section_kind: str | None = None
     pending_title: str | None = None
+    pending_ftns: list[int] = []
     current: dict | None = None
 
     def make_id(prefix: str, no_str: str) -> str:
@@ -284,6 +355,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
 
     for p in ps:
         txt = p["txt"]
+        ftns = p.get("ftns", [])
         if not kabul and txt.startswith("Kabul Tarihi"):
             kabul = txt.split(":", 1)[-1].strip()
             continue
@@ -309,6 +381,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
                 bolum = txt
             bolumler.append({"duzey": kind, "ad": txt, "alt": "", "hedefId": None})
             pending_title = None
+            pending_ftns = []
             continue
 
         if pending_section_kind and p["center"]:
@@ -322,6 +395,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
                 bolum = f"{bolum}: {txt}"
             pending_section_kind = None
             pending_title = None
+            pending_ftns = []
             continue
         pending_section_kind = None
 
@@ -345,6 +419,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
             else:
                 ek_etiket = m_no
 
+            birlesik_ftn = list(dict.fromkeys([*pending_ftns, *ftns]))
             current = {
                 "id": m_id,
                 "no": ek_etiket,
@@ -353,6 +428,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
                 "baslik": pending_title or f"Madde {ek_etiket}",
                 "kapsam": kapsam_metni(),
                 "fikralar": [f"Madde {ek_etiket} – {rest}"] if rest else [],
+                "_ftnRefs": birlesik_ftn,
             }
             maddeler.append(current)
             for b in reversed(bolumler):
@@ -361,19 +437,26 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
                 else:
                     break
             pending_title = None
+            pending_ftns = []
             continue
 
         if not p["center"] and len(txt) <= 130 and not re.match(r"^\(\d+\)", txt) and p["bold"] and not re.match(r"^(Kanun|Kabul|Yayımlandığı|[A-ZÇĞİÖŞÜ\s]+KANUNU)$", txt):
             pending_title = txt
+            pending_ftns = list(ftns)
             continue
 
         if current is not None:
             current["fikralar"].append(txt)
+            for fno in ftns:
+                if fno not in current["_ftnRefs"]:
+                    current["_ftnRefs"].append(fno)
             pending_title = None
+            pending_ftns = []
 
     kanun_no = meta["no"]
     seri_map = SERI_MUHAKEME.get(kanun_no, {})
     konu_map = HIZLI_KONULAR.get(kanun_no, {})
+    gerekce_map = GEREKCELER.get(kanun_no, {})
 
     for m in maddeler:
         ham = m["hamNo"]
@@ -395,24 +478,36 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
             if kanun_no == "5237" and ham not in UZLASMA_KATALOG_5237 and ham not in UZLASMA_YASAK_5237:
                 isaretler.append({"tur": "uzlasma", "ad": "Uzlaşma", "not": "Şikâyete bağlı suç kapsamında uzlaşmaya tabi (CMK m. 253/1-a)"})
 
+        if re.search(r"arabuluculu[ğg]a\s+tabi|arabulucuya\s+başvurulmuş\s+olması\s+dava\s+şartıdır", govde, re.I):
+            isaretler.append({"tur": "arabuluculuk", "ad": "Arabuluculuk", "not": "Madde metninde arabuluculuk süreci düzenlenmektedir (6325 s. Kanun kapsamı)."})
+
         if is_main and kanun_no == "5237" and ham in ONODEME_KATALOG_5237:
             isaretler.append({"tur": "onodeme", "ad": "Önödeme", "not": ONODEME_KATALOG_5237[ham]})
 
         if is_suc_maddesi and not re.search(r"\(Mülga\b", govde[:90], re.I):
             cezalar = turkce_ceza_tavanlari(m["fikralar"])
-            basit_uygun = [c for c in cezalar if c[0] <= 24]
+            basit_uygun = [c for c in cezalar if c[1] <= 24]
+            basit_disi = [c for c in cezalar if c[1] > 24]
             if basit_uygun and not (kanun_no == "5237" and ham in BASIT_YARGILAMA_HARIC_5237):
-                ornek = "; ".join(dict.fromkeys(c[1] for c in basit_uygun[:2]))
-                isaretler.append({
-                    "tur": "basit",
-                    "ad": "Basit Yargılama",
-                    "not": f"İlgili fıkrada üst sınırı 2 yıl veya daha az hapis ya da adlî para cezası öngörülmüştür ({ornek} — CMK m. 251; yaş küçüklüğü/akıl hastalığı/izin hariç).",
-                })
+                uygun_etiketler = list(dict.fromkeys(c[0] for c in basit_uygun))
+                disi_etiketler = list(dict.fromkeys(c[0] for c in basit_disi if c[0] not in uygun_etiketler))
+                ornek = "; ".join(dict.fromkeys(f"{c[0]}: {c[2]}" for c in basit_uygun[:2]))
+                if disi_etiketler:
+                    basit_not = (
+                        f"Yalnızca {', '.join(uygun_etiketler)} numaralı fıkra yönünden uygulanabilir "
+                        f"({ornek} — üst sınır ≤ 2 yıl; {', '.join(disi_etiketler)} numaralı fıkra üst sınırı 2 yılı aştığından kapsam dışıdır · CMK m. 251; yaş küçüklüğü/akıl hastalığı/izin hariç)."
+                    )
+                else:
+                    basit_not = (
+                        f"Madde kapsamındaki ceza üst sınırı 2 yıl veya altında / adlî para cezası olduğundan uygulanabilir "
+                        f"({ornek} · CMK m. 251; yaş küçüklüğü/akıl hastalığı/izin hariç)."
+                    )
+                isaretler.append({"tur": "basit", "ad": "Basit Yargılama", "not": basit_not})
             if (
                 kanun_no == "5237"
                 and ham not in ONODEME_KATALOG_5237
                 and not any(x["tur"] == "uzlasma" for x in isaretler)
-                and any(c[0] <= 6 for c in cezalar)
+                and any(c[1] <= 6 for c in cezalar)
             ):
                 isaretler.append({
                     "tur": "onodeme",
@@ -423,6 +518,18 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
         m["isaretler"] = isaretler
         if m["id"] in konu_map:
             m["etiketler"] = konu_map[m["id"]]
+        if m["id"] in gerekce_map:
+            m["gerekce"] = gerekce_map[m["id"]]
+
+        md_dipnotlar = [{"no": n, "metin": dipnot_haritasi[n]} for n in m["_ftnRefs"] if n in dipnot_haritasi]
+        if md_dipnotlar:
+            m["dipnotlar"] = md_dipnotlar
+            onceki_fk, deg_ozet = onceki_halini_cikar(m["fikralar"], md_dipnotlar)
+            if onceki_fk:
+                m["oncekiFikralar"] = onceki_fk
+                m["degisiklikOzeti"] = deg_ozet
+
+        del m["_ftnRefs"]
         del m["hamNo"]
         del m["numNo"]
 

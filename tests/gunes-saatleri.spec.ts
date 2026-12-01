@@ -98,3 +98,42 @@ test('sakarya adapazarı sorgu tablosu masaüstü ve mobilde düzgün hizalanır
   expect(mobilOlcum.kapTasma).toBeLessThanOrEqual(1);
   expect(mobilOlcum.sayfaTasma).toBeLessThanOrEqual(1);
 });
+
+test('sakarya adapazarı sorgusunda ve seçim değişiminde kullanım sayacı POST ile artar', async ({ page }) => {
+  let kullanimSayisi = 10;
+  const gonderilenTurler: string[] = [];
+
+  await page.route('**/_657-servis/api/hesaplama*', async (route) => {
+    const req = route.request();
+    if (req.method() === 'POST') {
+      const body = req.postDataJSON() as { tur?: string };
+      if (body.tur) gonderilenTurler.push(body.tur);
+      kullanimSayisi += 1;
+    }
+    const base = {
+      bugun: kullanimSayisi,
+      buHafta: kullanimSayisi,
+      buYil: kullanimSayisi,
+      toplam: kullanimSayisi,
+    };
+    const yanit = {
+      baslangic: '2026-11-05T00:00:00Z',
+      toplam: kullanimSayisi,
+      sayaclar: Object.fromEntries(
+        ['maas', 'enflasyon', 'kesinlesme', 'yargilama', 'gunes-dogus-batis'].map((k) => [k, base]),
+      ),
+    };
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(yanit) });
+  });
+
+  await page.goto('/gunes-dogus-batis-saatleri/?il=sakarya&tarih=2026-12-01&ilce=adapazari');
+  const sayac = page.locator('[data-hesap-sayaci="gunes-dogus-batis"]');
+  await expect(sayac).toBeVisible();
+  await expect.poll(() => gonderilenTurler.length).toBe(1);
+  expect(gonderilenTurler[0]).toBe('gunes-dogus-batis');
+  await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('11');
+
+  await page.locator('#gb-tarih').fill('2026-12-15');
+  await expect.poll(() => gonderilenTurler.length).toBe(2);
+  await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('12');
+});

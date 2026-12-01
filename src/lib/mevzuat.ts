@@ -1,11 +1,16 @@
 import katalogRaw from '../data/mevzuat/katalog.json' with { type: 'json' };
 
-export type IsaretTuru = 'seri' | 'basit' | 'uzlasma' | 'onodeme' | 'sikayet';
+export type IsaretTuru = 'seri' | 'basit' | 'uzlasma' | 'arabuluculuk' | 'onodeme' | 'sikayet';
 
 export interface MaddeIsareti {
   tur: IsaretTuru;
   ad: string;
   not: string;
+}
+
+export interface MaddeDipnotu {
+  no: number;
+  metin: string;
 }
 
 export interface MevzuatMadde {
@@ -16,6 +21,10 @@ export interface MevzuatMadde {
   fikralar: string[];
   isaretler: MaddeIsareti[];
   etiketler?: string[];
+  gerekce?: string;
+  dipnotlar?: MaddeDipnotu[];
+  oncekiFikralar?: string[];
+  degisiklikOzeti?: string;
 }
 
 export interface MevzuatBolum {
@@ -88,6 +97,11 @@ export const ISARET_META: Record<IsaretTuru, { ad: string; ikon: string; aciklam
     ad: 'Uzlaşma',
     ikon: '🤝',
     aciklama: 'CMK m. 253 uyarınca şikâyete bağlı veya katalog kapsamındaki suçlarda uzlaştırma girişiminde bulunulur.',
+  },
+  arabuluculuk: {
+    ad: 'Arabuluculuk',
+    ikon: '🤲',
+    aciklama: '6325 s. Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu veya ilgili özel düzenleme kapsamında dava şartı / ihtiyari arabuluculuk içerir.',
   },
   onodeme: {
     ad: 'Önödeme',
