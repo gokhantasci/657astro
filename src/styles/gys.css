@@ -351,6 +351,7 @@ a.gys-metin-btn[hidden] { display: none; }
 a.gys-bag-kart:hover { border-color: var(--color-ink-2); }
 .gys-bag-kart strong { font-size: var(--text-sm); line-height: 1.4; }
 .gys-bag-kart small { font-size: var(--text-xs); color: var(--color-muted); }
+.gys-alt-ist { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--color-ink-2); font-variant-numeric: tabular-nums; padding-top: 4px; border-top: 1px dashed var(--color-rule); }
 .gys-bag-kart p { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.5; }
 .gys-ek-link { font-size: var(--text-sm); color: var(--color-ink-2); }
 .gys-tablo-sar { overflow-x: auto; }

@@ -4,7 +4,7 @@ import sorular from '../src/data/gys-sorular.json' with { type: 'json' };
 import konular from '../src/data/gys-konular.json' with { type: 'json' };
 import sorularIcra from '../src/data/gys-sorular-icra.json' with { type: 'json' };
 import sorularGenelge from '../src/data/gys-sorular-genelgeler.json' with { type: 'json' };
-import { soruyuHazirla, unvanSorulari, kitapcikOlustur, hataliSorulariGetir, type GysSoru } from '../src/lib/gys-motor';
+import { soruyuHazirla, soruMuhtemelSayisi, havuzMuhtemelSoruSayisi, unvanSorulari, kitapcikOlustur, hataliSorulariGetir, type GysSoru } from '../src/lib/gys-motor';
 
 const SORULAR = sorular as unknown as GysSoru[];
 
@@ -15,10 +15,14 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
     expect(klasik.siklar).toHaveLength(5);
     expect(klasik.siklar.filter((x) => x.dogru)).toHaveLength(1);
     expect(klasik.varyasyonSayisi).toBeGreaterThan(100);
+    expect(soruMuhtemelSayisi(havuzSorusu, 'klasik')).toBe(klasik.varyasyonSayisi);
 
     const ikili = soruyuHazirla(havuzSorusu, 'ikili');
     expect(ikili.siklar).toHaveLength(2);
     expect(ikili.siklar.filter((x) => x.dogru)).toHaveLength(1);
+    expect(soruMuhtemelSayisi(havuzSorusu, 'ikili')).toBe(ikili.varyasyonSayisi);
+    expect(havuzMuhtemelSoruSayisi([havuzSorusu], 'klasik')).toBe(klasik.varyasyonSayisi);
+    expect(havuzMuhtemelSoruSayisi(SORULAR, 'klasik')).toBeGreaterThan(SORULAR.length * 10);
   });
 
   test('tek soru havuzu farklı ünvanlarda sorumlu olunan bölümlere göre paylaşılır', () => {

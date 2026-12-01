@@ -109,6 +109,30 @@ function kombinasyon(n: number, r: number): number {
   return Math.round(ust / alt);
 }
 
+function sikAdetleri(soru: GysSoru, mod: SinavModu): { dogruAdet: number; yanlisAdet: number } {
+  const dogruAdet = mod === 'coklu' && soru.dogru.length >= 2 ? Math.min(soru.dogru.length, 3) : 1;
+  const yanlisAdet =
+    mod === 'ikili'
+      ? Math.min(1, soru.yanlis.length)
+      : mod === 'coklu' && dogruAdet > 1
+        ? Math.min(soru.yanlis.length, Math.max(1, 5 - dogruAdet))
+        : Math.min(4, soru.yanlis.length);
+  return { dogruAdet, yanlisAdet };
+}
+
+/** Bir sorunun secilen moddaki olasi benzersiz sik kombinasyonu sayisini hesaplar. */
+export function soruMuhtemelSayisi(soru: GysSoru, mod: SinavModu = 'klasik'): number {
+  const { dogruAdet, yanlisAdet } = sikAdetleri(soru, mod);
+  return Math.max(1, kombinasyon(soru.dogru.length, dogruAdet) * kombinasyon(soru.yanlis.length, yanlisAdet));
+}
+
+/** Bir soru havuzundaki toplam muhtemel benzersiz sik kombinasyonu sayisini dondurur. */
+export function havuzMuhtemelSoruSayisi(sorular: readonly GysSoru[], mod: SinavModu = 'klasik'): number {
+  let toplam = 0;
+  for (const s of sorular) toplam += soruMuhtemelSayisi(s, mod);
+  return toplam;
+}
+
 /**
  * Bir sorudan seçilen moda göre (klasik: 1 doğru + 4 yanlış, ikili: 1 doğru + 1 yanlış)
  * rastgele şık kombinasyonu üretir.
@@ -118,13 +142,7 @@ export function soruyuHazirla(
   mod: SinavModu = 'klasik',
   rng: () => number = guvenliRastgele
 ): HazirSoru {
-  const dogruAdet = mod === 'coklu' && soru.dogru.length >= 2 ? Math.min(soru.dogru.length, 3) : 1;
-  const yanlisAdet =
-    mod === 'ikili'
-      ? Math.min(1, soru.yanlis.length)
-      : mod === 'coklu' && dogruAdet > 1
-        ? Math.min(soru.yanlis.length, Math.max(1, 5 - dogruAdet))
-        : Math.min(4, soru.yanlis.length);
+  const { dogruAdet, yanlisAdet } = sikAdetleri(soru, mod);
   const secilenDogrular = karistir(soru.dogru, rng).slice(0, dogruAdet);
   const secilenYanlislar = karistir(soru.yanlis, rng).slice(0, yanlisAdet);
 
@@ -144,10 +162,7 @@ export function soruyuHazirla(
 
   const dogruHarfler = siklar.filter((s) => s.dogru).map((s) => s.harf);
   const dogruHarf = dogruHarfler[0] ?? 'A';
-  const varyasyonSayisi = Math.max(
-    1,
-    kombinasyon(soru.dogru.length, dogruAdet) * kombinasyon(soru.yanlis.length, yanlisAdet)
-  );
+  const varyasyonSayisi = soruMuhtemelSayisi(soru, mod);
 
   return { soru, siklar, dogruHarf, dogruHarfler, cokluSecim: dogruAdet > 1, varyasyonSayisi };
 }

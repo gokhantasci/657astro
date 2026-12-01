@@ -651,3 +651,84 @@ test('GYS kısa sınav sayfalarında footer ekran altına sabitlenir, uzun sayfa
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('GYS kategori sayfalarında toplam soru, muhtemel soru, tarayıcı ve yıllık topluluk istatistikleri alt kategorilerle birlikte güncellenir', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      '657:gys:durum',
+      JSON.stringify({
+        unvanId: 'yazi-isleri-muduru',
+        seciliDugumId: 'yazi-isleri-muduru',
+        secimOnayli: true,
+        toplamCozulen: 6,
+        toplamDogru: 4,
+        hatalar: {
+          't7201-08': { soruId: 't7201-08', tarih: '2026-12-01', hataSayisi: 1, sonDogru: false },
+        },
+        soruGecmisi: {
+          't7201-07': { cozum: 4, dogru: 3, yanlis: 1 },
+          't7201-08': { cozum: 2, dogru: 1, yanlis: 1 },
+        },
+      })
+    );
+  });
+
+  await page.route('**/_657-servis/api/platform-sayac*', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 45, buHafta: 310, buAy: 1240, buYil: 18500, toplam: 94000 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+      }),
+    })
+  );
+
+  await page.route('**/_657-servis/api/gys/soru*', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        sorular: {
+          't7201-07': { cozum: 120, dogru: 90, yanlis: 30, oran: 75 },
+          't7201-08': { cozum: 80, dogru: 50, yanlis: 30, oran: 63 },
+        },
+      }),
+    })
+  );
+
+  const yimYol = '/gys-app/sinav/yazi-isleri-muduru/';
+  const alanYol = yimYol + 'yazi-isleri-muduru-alan/';
+  const tebligatYol = alanYol + 'yim-tebligat/';
+
+  const seviyeVerileri: Array<{ yol: string; toplam: number; muhtemel: number }> = [];
+  for (const yol of [yimYol, alanYol, tebligatYol]) {
+    await page.goto(yol);
+    const panel = page.locator('[data-gys-kat-ist]');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-gki-k-cozum]')).toHaveText('6 çözüm');
+    await expect(panel.locator('[data-gki-k-oran]')).toHaveText('%67 başarı');
+    await expect(panel.locator('[data-gki-k-detay]')).toContainText('4D / 2Y');
+    await expect(panel.locator('[data-gki-k-detay]')).toContainText('1 bekleyen hata');
+    await expect(panel.locator('[data-gki-t-yil]')).toContainText('18.500 bu yıl');
+    await expect(panel.locator('[data-gki-t-kategori]')).toContainText('200 çözüm · %70 doğru');
+
+    const sayilar = await panel.locator('.gys-kat-ist__deger').allTextContents();
+    const parseTr = (s: string) => Number(s.replace(/\./g, '').replace(/\D+/g, ''));
+    const toplam = parseTr(sayilar[0]);
+    const muhtemel = parseTr(sayilar[1]);
+    expect(toplam).toBeGreaterThan(0);
+    expect(muhtemel).toBeGreaterThan(toplam);
+    seviyeVerileri.push({ yol, toplam, muhtemel });
+
+    await expect(page.locator('.gys-bag-kart small').first()).toContainText('muhtemel soru');
+    await expect(page.locator('.gys-alt-ist:visible').first()).toContainText('Sen: 6 çözüm · %67');
+    await expect(page.locator('.gys-alt-ist:visible').first()).toContainText('Topluluk: 200 çözüm · %70');
+  }
+
+  expect(seviyeVerileri[0].toplam).toBeGreaterThan(seviyeVerileri[1].toplam);
+  expect(seviyeVerileri[1].toplam).toBeGreaterThan(seviyeVerileri[2].toplam);
+  expect(seviyeVerileri[0].muhtemel).toBeGreaterThan(seviyeVerileri[1].muhtemel);
+  expect(seviyeVerileri[1].muhtemel).toBeGreaterThan(seviyeVerileri[2].muhtemel);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

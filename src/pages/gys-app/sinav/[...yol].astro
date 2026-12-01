@@ -1,7 +1,8 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
 import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
-import { dugumBolumleri, dugumSorulari } from '../../../lib/gys-motor';
+import GysKategoriIstatistik from '../../../components/GysKategoriIstatistik.astro';
+import { dugumBolumleri, dugumSorulari, havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
 import {
   gysKonular,
   gysSinavSayfalari,
@@ -30,6 +31,9 @@ const h1 = anaSayfa ? tamAd : d.ad;
 const secimler = d.cocuklar ?? [];
 const sorular = anaSayfa ? kayit.sorular : dugumSorulari(d, gysSorular);
 const bolumler = dugumBolumleri(d);
+const toplamMuhtemel = havuzMuhtemelSoruSayisi(sorular, 'klasik');
+const ikiliMuhtemel = havuzMuhtemelSoruSayisi(sorular, 'ikili');
+const soruIds = sorular.map((s) => s.id);
 const konular = secimler.length === 0 ? gysKonular.filter((k) => k.bolumler.some((b) => bolumler.has(b))) : [];
 const sinavYoluKoku = sinavYolu(sinav.id);
 const path = sinavYolu([sinav, ...kategoriler].map((x) => x.id).join('/'));
@@ -65,18 +69,38 @@ const jsonLd = anaSayfa ? [
   <div class="gys-ikili">
     <div style="display:grid;gap:var(--space-lg);min-width:0;">
       {d.aciklama && <p class="gys-ipucu">{d.aciklama}</p>}
+      <GysKategoriIstatistik
+        dugumId={d.id}
+        ad={sadeAd(d.ad)}
+        toplamSoru={sorular.length}
+        toplamMuhtemel={toplamMuhtemel}
+        ikiliMuhtemel={ikiliMuhtemel}
+        soruIds={soruIds}
+        sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : undefined}
+        sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
+        soruKotasi={anaSayfa ? undefined : d.soruKotasi}
+      />
       {secimler.length > 0 ? (
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-kategoriler">
           <div class="gys-kart__bas"><h2 id="sinav-kategoriler">Alt kategoriler</h2></div>
           <div class="gys-izgara">
             {secimler.map((kategori) => {
               const altVar = (kategori.cocuklar?.length ?? 0) > 0;
-              const adet = dugumSorulari(kategori, gysSorular).length;
+              const altSorular = dugumSorulari(kategori, gysSorular);
+              const adet = altSorular.length;
+              const altMuhtemel = havuzMuhtemelSoruSayisi(altSorular, 'klasik');
               const hedef = altVar ? path + kategori.id + '/' : adet > 0 ? `/?secim=${kategori.id}&baslat=1` : `/?secim=${kategori.id}`;
               return (
                 <a class="gys-bag-kart" href={hedef}>
                   <strong>{kategori.ad}</strong>
-                  <small>{altVar ? `${adet} soru` : adet > 0 ? `${adet} soru · Sınavı başlat →` : 'Henüz soru eklenmedi'}</small>
+                  <small>
+                    {adet > 0
+                      ? altVar
+                        ? `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru`
+                        : `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru · Sınavı başlat →`
+                      : 'Henüz soru eklenmedi'}
+                  </small>
+                  {adet > 0 && <span class="gys-alt-ist" data-gys-alt-ids={JSON.stringify(altSorular.map((s) => s.id))} hidden></span>}
                 </a>
               );
             })}
@@ -123,7 +147,8 @@ const jsonLd = anaSayfa ? [
             <div><dt>Gerçek sınav</dt><dd class="num">{sinav.sinavSoruSayisi} soru · {sinav.sinavSureDk} dakika</dd></div>
             <div><dt>Baraj puanı</dt><dd class="num">{sinav.gecmePuani}</dd></div>
           </>}
-          <div><dt>Soru havuzu</dt><dd class="num">{sorular.length} soru</dd></div>
+          <div><dt>Soru havuzu</dt><dd class="num">{sorular.length.toLocaleString('tr-TR')} soru</dd></div>
+          <div><dt>Muhtemel soru</dt><dd class="num">{toplamMuhtemel.toLocaleString('tr-TR')}</dd></div>
         </dl>
         {sorular.length > 0 && <div style="display:grid;gap:8px;margin-top:var(--space-md);">
           <a class="btn" href={`/?secim=${d.id}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>
