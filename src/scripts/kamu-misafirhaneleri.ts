@@ -49,15 +49,25 @@ if (root) {
   let seciliPlaka = '54'; // Varsayılan: Sakarya (veya ?il= parametresi)
   let seciliKurum = '';
 
+  function alanAdi(url: string): string {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return '';
+    }
+  }
+
   function tesisKartiHtml(t: Tesis, ilAd?: string): string {
     const telHtml = t.telefon
       ? `<p class="km-meta"><strong>Telefon:</strong> <a href="tel:${t.telefon.split('/')[0].replace(/[^+\d]/g, '')}">${t.telefon}</a></p>`
       : '';
     const konumPrefix = t.ilce ? `${t.ilce} · ` : '';
+    const webHost = t.web ? alanAdi(t.web) : '';
+    const kurumHost = t.kurumWeb ? alanAdi(t.kurumWeb) : '';
     const webHtml = t.web
-      ? `<a href="${t.web}" target="_blank" rel="noopener noreferrer">Tesis Web Sitesi ↗</a>`
+      ? `<a href="${t.web}" target="_blank" rel="noopener noreferrer" title="${t.web}">Tesis Web Sitesi (${webHost}) ↗</a>`
       : t.kurumWeb
-        ? `<a href="${t.kurumWeb}" target="_blank" rel="noopener noreferrer">Bağlı Kurum Portalı ↗</a>`
+        ? `<a href="${t.kurumWeb}" target="_blank" rel="noopener noreferrer" title="${t.kurumWeb}">Kurum Portalı (${kurumHost}) ↗</a>`
         : '';
     const gmLabel = t.haritaDogrulandi ? 'Google Maps Konumu ↗' : "Google Maps'te Ara ↗";
     const ymLabel = t.haritaDogrulandi ? 'Yandex Harita Konumu ↗' : "Yandex'te Ara ↗";

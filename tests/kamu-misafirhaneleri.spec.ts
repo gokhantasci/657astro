@@ -1,21 +1,57 @@
 import { test, expect } from '@playwright/test';
 import veri from '../src/data/kamu-misafirhaneleri.json' with { type: 'json' };
 
+const SPAM_DOMAIN_RE = /(firmasec\.com|tikla\.com\.tr|polisevi\.net|ogretmenevine\.com|business\.site|eatbu\.com|tr\.gg|karasoft\.gen\.tr)/i;
+const GECERLI_CID_RE = /1s0x[1-9a-f][0-9a-f]*:0x[1-9a-f]/i;
+
+const normAd = (s: string) =>
+  s
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'ı')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 test.describe('Türkiye Kamu Misafirhaneleri Haritası, İl Sayfaları ve Veri Doğrulaması', () => {
-  test('tüm 81 il verisinde sıfır bozuk non-ASCII URL, yanlış il veya ilçe çarpışması vardır', () => {
+  test('tüm 81 il verisinde sıfır bozuk Google Maps/non-ASCII URL, sıfır spam web, sıfır mükerrer ve >=%95 kurumsal link vardır', () => {
     let toplamWeb = 0;
+    let toplamWebVeyaKurum = 0;
     let toplamHarita = 0;
     let toplamYandex = 0;
     const hataliUrller: string[] = [];
+    const bozukHaritaUrlleri: string[] = [];
+    const spamWebler: string[] = [];
+    const mukerrerler: string[] = [];
 
     for (const il of veri.iller) {
+      const gorulenAdlar = new Set<string>();
       for (const t of il.tesisler as any[]) {
         if (t.web) toplamWeb++;
+        if (t.web || t.kurumWeb) toplamWebVeyaKurum++;
         if (t.haritaDogrulandi) toplamHarita++;
         if (t.yandexMaps) toplamYandex++;
         expect(t.googleMaps).toMatch(/^https:\/\/(?:www\.)?google\.com\/maps\//);
         expect(t.yandexMaps).toMatch(/^https:\/\/yandex\.com\.tr\/maps\//);
         expect(t.ad.startsWith('ve ')).toBe(false);
+        expect(t.ad).not.toMatch(/^(Adresi|Telefonu?|Tel):/i);
+
+        const gm = String(t.googleMaps || '');
+        if (/\/maps\/place\/@/.test(gm)) {
+          bozukHaritaUrlleri.push(`${il.ad} / ${t.ad}: ${gm}`);
+        }
+        if (gm.includes('/maps/place/') && (!gm.includes('data=') || gm.includes('0x0:0x0') || !GECERLI_CID_RE.test(gm))) {
+          bozukHaritaUrlleri.push(`${il.ad} / ${t.ad} [Place eksik CID]: ${gm}`);
+        }
+
+        if (t.web && SPAM_DOMAIN_RE.test(String(t.web))) {
+          spamWebler.push(`${il.ad} / ${t.ad}: ${t.web}`);
+        }
+
+        const anahtar = normAd(t.ad);
+        if (gorulenAdlar.has(anahtar)) {
+          mukerrerler.push(`${il.ad} / ${t.ad}`);
+        }
+        gorulenAdlar.add(anahtar);
 
         for (const field of ['web', 'kurumWeb', 'googleMaps', 'yandexMaps', 'sosyal']) {
           const val = String(t[field] || '');
@@ -31,13 +67,25 @@ test.describe('Türkiye Kamu Misafirhaneleri Haritası, İl Sayfaları ve Veri D
     }
 
     expect(hataliUrller).toEqual([]);
+    expect(bozukHaritaUrlleri).toEqual([]);
+    expect(spamWebler).toEqual([]);
+    expect(mukerrerler).toEqual([]);
     expect(toplamYandex).toBe(veri.toplamTesis);
     expect(toplamWeb).toBeGreaterThanOrEqual(750);
     expect(toplamHarita).toBeGreaterThanOrEqual(1100);
+    expect(toplamWebVeyaKurum / veri.toplamTesis).toBeGreaterThanOrEqual(0.95);
 
     // Ağrı altında Aksaray kaydı kalmamalı
     const agri = veri.iller.find((x) => x.plaka === '04')!;
     expect(agri.tesisler.some((t) => t.ad.includes('Aksaray'))).toBe(false);
+
+    // Sakarya özel kontrolleri
+    const sakarya = veri.iller.find((x) => x.plaka === '54')!;
+    const sakOrman = sakarya.tesisler.find((t) => t.ad.includes('Sakarya Orman'));
+    expect(sakOrman?.web).toContain('ogm.gov.tr/sakaryaobm');
+    const sakPolis = sakarya.tesisler.find((t) => t.ad.includes('Sakarya Polisevi'));
+    expect(sakPolis?.googleMaps).toContain('query=');
+    expect(sakarya.tesisler.filter((t) => t.ad.includes('Sakarya Büyükşehir Öğretmenevi'))).toHaveLength(1);
 
     // İl merkezi polisevleri başka ilçeye bağlanmamış olmalı
     const konya = veri.iller.find((x) => x.plaka === '42')!;
@@ -49,16 +97,17 @@ test.describe('Türkiye Kamu Misafirhaneleri Haritası, İl Sayfaları ve Veri D
     expect(tekirdagPolis?.googleMaps ?? '').not.toContain('%C3%87erkezk%C3%B6y');
   });
 
-  test('ana harita sayfası 81 il, gerçek web, Google + Yandex Maps linkleri ve sıfır taşma ile çalışır', async ({ page }) => {
+  test('ana harita sayfası 81 il, görünür gerçek web domaini, Google + Yandex Maps linkleri ve sıfır taşma ile çalışır', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/kamu-misafirhaneleri/');
     await expect(page.locator('h1')).toContainText('Kamu Misafirhaneleri');
     await expect(page.locator('.km-il-chip')).toHaveCount(81);
 
-    // Varsayılan Sakarya seçili olmalı ve gerçek Google + Yandex Maps + tesis web linkleri bulunmalı
+    // Varsayılan Sakarya seçili olmalı ve gerçek alan adı + Google + Yandex Maps linkleri görünmeli
     await expect(page.locator('[data-km-il-baslik]')).toContainText('Sakarya');
     await expect(page.locator('[data-km-kartlar]')).toContainText('Sakarya Polisevi');
-    await expect(page.locator('[data-km-kartlar]')).toContainText('Tesis Web Sitesi');
+    await expect(page.locator('[data-km-kartlar]')).toContainText('Tesis Web Sitesi (sakarya.pol.tr)');
+    await expect(page.locator('[data-km-kartlar]')).toContainText('ogm.gov.tr');
     await expect(page.locator('[data-km-kartlar]')).toContainText('Google Maps Konumu');
     await expect(page.locator('[data-km-kartlar]')).toContainText('Yandex Harita Konumu');
 

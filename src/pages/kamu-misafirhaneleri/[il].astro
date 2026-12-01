@@ -68,6 +68,13 @@ const jsonLd = [
 const sira = veri.iller.findIndex((x) => x.slug === il.slug);
 const onceki = veri.iller[(sira - 1 + veri.iller.length) % veri.iller.length];
 const sonraki = veri.iller[(sira + 1) % veri.iller.length];
+const alanAdi = (u: string) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+};
 ---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd}>
   <header class="portal-sayfa-basligi">
@@ -101,6 +108,16 @@ const sonraki = veri.iller[(sira + 1) % veri.iller.length];
                 </div>
               )}
               <div><dt>2026 Örnek Fiyat / Tarife</dt><dd>{t.fiyat}</dd></div>
+              {(t.web || t.kurumWeb) && (
+                <div>
+                  <dt>{t.web ? 'Resmî Web Adresi' : 'Kurum Portalı'}</dt>
+                  <dd>
+                    <a href={t.web || t.kurumWeb} target="_blank" rel="noopener noreferrer">
+                      {alanAdi(t.web || t.kurumWeb)} ↗
+                    </a>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Konum &amp; Puan</dt>
                 <dd>{t.haritaDogrulandi && t.puan.includes('Google Maps canlı') ? 'Doğrulanmış harita konumu (canlı puanı haritada gör)' : t.puan}</dd>
@@ -108,9 +125,15 @@ const sonraki = veri.iller[(sira + 1) % veri.iller.length];
             </dl>
             <div class="kmi-eylem">
               {t.web ? (
-                <a class="btn btn--kucuk" href={t.web} target="_blank" rel="noopener noreferrer">Tesis Web Sitesi ↗</a>
+                <a class="btn btn--kucuk" href={t.web} target="_blank" rel="noopener noreferrer" title={t.web}>
+                  Tesis Web Sitesi ({alanAdi(t.web)}) ↗
+                </a>
               ) : (
-                t.kurumWeb && <a class="btn btn--quiet btn--kucuk" href={t.kurumWeb} target="_blank" rel="noopener noreferrer">Bağlı Kurum Portalı ↗</a>
+                t.kurumWeb && (
+                  <a class="btn btn--quiet btn--kucuk" href={t.kurumWeb} target="_blank" rel="noopener noreferrer" title={t.kurumWeb}>
+                    Kurum Portalı ({alanAdi(t.kurumWeb)}) ↗
+                  </a>
+                )
               )}
               {t.sosyal && <a class="btn btn--quiet btn--kucuk" href={t.sosyal} target="_blank" rel="noopener noreferrer">Sosyal / Duyuru ↗</a>}
               <a class="btn btn--quiet btn--kucuk" href={t.googleMaps} target="_blank" rel="noopener noreferrer">
