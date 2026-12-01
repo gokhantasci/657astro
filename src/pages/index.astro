@@ -8,6 +8,7 @@ import EnCokOkunanlar from '../components/EnCokOkunanlar.astro';
 import Icon from '../components/Icon.astro';
 import YaziKarti from '../components/YaziKarti.astro';
 import {kurumHaberleri,haberArsivYolu} from '../lib/kurum-haberleri';
+import { kaynakSinifi, PERSONEL_ETIKETLERI } from '../lib/personel-etiket';
 import haberAkisi from '../data/haber-akisi.json';
 import { HESAPLAMA_SAYACLARI, HESAPLAMA_SAYACLARI_AKTIF } from '../lib/hesaplama-sayaclari';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
@@ -30,7 +31,6 @@ const digerBaglantilar=anasayfa.baglantilar.filter(a=>!hizliYollar.has(a.yol));
 const ILK = 5;
 const kaynaklar = [...new Set([...siraliHaberler.map(h => h.source),'Personel'])];
 const personelDurumlari=haberAkisi.kaynaklar.filter(k=>k.kaynak==='Personel');
-const kaynakSinifi = (k: string) => k.toLocaleLowerCase('tr-TR').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]/g, '');
 const yazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 10);
 
 const kat = guncelKatsayilar();
@@ -166,13 +166,17 @@ const jsonLd = [
     <Icon name="search" size={16}/>
     <input id="news-search" type="search" data-news-search placeholder="Haberlerde ara (atama, sınav, sonuç, adliye...)" autocomplete="off"/>
    </div>
+   <div class="home-personel-etiketler" role="group" aria-label="Personel etiketleri" data-news-tags>
+    <span class="home-personel-etiketler__baslik">Personel etiketleri:</span>
+    {PERSONEL_ETIKETLERI.map((etiket) => <button type="button" class="news-tag-btn" data-news-tag={etiket} aria-pressed="false">{etiket}</button>)}
+   </div>
    <p class="home-haber-kontrol"><span data-news-kontrol role="status">Son kaynak kontrolü: {tarihSaat(haberAkisi.kontrolTarihi)}</span> <button type="button" class="btn btn--quiet btn--kucuk" data-news-yenile>Yenile</button></p>
    <p class="home-haber-kontrol" data-news-personel-bilgi hidden>{personelDurumlari.length} kurum izleniyor · {personelDurumlari.filter(k=>k.basarili).length} kaynağa ulaşıldı{personelDurumlari.some(k=>!k.basarili)&&` · ${personelDurumlari.filter(k=>!k.basarili).length} kaynak yeniden denenecek`}. Sınav, mülakat, sözlü, sonuç ve aday duyuruları.</p>
    <ul class="news">
     {ilkHaberler.map((h, i) => (
-     <li data-kaynak={h.source} data-fazla={i >= ILK ? '' : undefined}>
+     <li data-kaynak={h.source} data-personel={h.personel ? '1' : undefined} data-tags={h.tags.length ? h.tags.join('|') : undefined} data-fazla={i >= ILK ? '' : undefined}>
       <a href={h.url} target="_blank" rel="noopener noreferrer">
-       <span class="news__meta"><span class={`chip chip--${kaynakSinifi(h.source)}`}>{h.source}</span>{'institution' in h&&<span data-news-kurum>{h.institution}</span>}<time datetime={h.date}>{tarih(h.date)}</time></span>
+       <span class="news__meta"><span class={`chip chip--${kaynakSinifi(h.source)}`}>{h.source}</span>{'institution' in h&&h.institution&&<span data-news-kurum>{h.institution}</span>}<time datetime={h.date}>{tarih(h.date)}</time>{h.tags.map((t) => <span class="news-tag">{t}</span>)}</span>
        <span class="news__title">{h.title}</span>
        <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>
       </a>

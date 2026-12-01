@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import haberlerVeri from '../src/data/haberler.json' with { type: 'json' };
 
 type Haber={source:string;date:string;title:string;url:string;institution?:string};
 const akis=(sira=0)=>({kontrolTarihi:new Date(Date.now()+60000+sira*1000).toISOString(),kaynaklar:[{basarili:true}],haberler:Array.from({length:8},(_,i):Haber=>({source:i<5?'Bakanlık':'PGM',date:'2026-11-05',title:`Güncel kurum haberi ${sira}-${i}`,url:`https://adalet.gov.tr/haber-${sira}-${i}`}))});
@@ -76,4 +77,32 @@ test('haber arama kutusu başlığa ve kuruma göre anlık süzer',async({page})
  await expect(page.locator('.news li')).toContainText('Aramanıza uygun haber bulunamadı');
  await search.fill('');
  await expect(page.locator('.news li')).toHaveCount(5);
+});
+
+test('adalet.gov.tr/birimler kaynakları ve personel etiketleri birlikte çalışır',async({page})=>{
+ const kaynaklar = new Set(haberlerVeri.map((h) => h.source));
+ for (const zorunlu of ['Teftiş', 'CİGM', 'HİGM', 'SGB', 'ADB', 'ATK', 'TAA', 'Basın', 'İYDB', 'Alternatif Çözümler']) {
+  expect(kaynaklar.has(zorunlu), zorunlu).toBe(true);
+ }
+
+ const data = akis();
+ data.haberler.push(
+  { source: 'ATK', date: '2026-11-20', title: 'Adli Tıp Kurumu 2026-2 Sözleşmeli Personel Alım İlanı', url: 'https://www.atk.gov.tr/haber20.11.26.html' },
+  { source: 'TAA', date: '2026-11-10', title: '28. Dönem Adli Yargı Hâkim Adayları sözlü sınav sonuçları', url: 'https://www.taa.gov.tr/duyuru/28-donem-sonuc' },
+ );
+ await page.route('https://raw.githubusercontent.com/**/haber-akisi.json*', r => r.fulfill({ json: data }));
+ await page.goto('/');
+
+ const tagBtn = page.locator('[data-news-tag="Personel Alımı"]');
+ await expect(tagBtn).toBeVisible();
+ await tagBtn.click();
+ await expect(tagBtn).toHaveAttribute('aria-pressed', 'true');
+ await expect(page.locator('.news li')).toHaveCount(1);
+ await expect(page.locator('.news li')).toContainText('Adli Tıp Kurumu 2026-2 Sözleşmeli Personel Alım İlanı');
+ await expect(page.locator('.news li .news-tag').first()).toHaveText('Personel Alımı');
+
+ await page.locator('[data-news-tag="Sonuç & İlan"]').click();
+ await expect(page.locator('.news li')).toContainText('Hâkim Adayları sözlü sınav sonuçları');
+ await page.locator('[data-news-tag="Sonuç & İlan"]').click();
+ await expect(tagBtn).toHaveAttribute('aria-pressed', 'false');
 });

@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parse, ELEMENT_NODE, TEXT_NODE } from 'ultrahtml';
 import { querySelectorAll, querySelector } from 'ultrahtml/selector';
 import {personelHaberleriniTara} from './personel-haberleri.mjs';
+import { personelEtiketle } from '../src/lib/personel-etiket.ts';
 
 const HEDEF = new URL('../src/data/haberler.json', import.meta.url);
 const AKIS = new URL('../src/data/haber-akisi.json', import.meta.url);
@@ -29,6 +30,25 @@ export const KAYNAKLAR = [
   { ad: 'BİGM', url: 'https://bigm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
   { ad: 'UYAP', url: 'https://uyap.gov.tr/Arsiv/yazi', ayristirici: 'hsk' },
   { ad: 'Alternatif Çözümler', url: 'https://alternatifcozumler.adalet.gov.tr/Home/Duyurular/2', ayristirici: 'duyuru-tablo' },
+  { ad: 'Teftiş', url: 'https://teftis.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'CİGM', url: 'https://cigm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'HİGM', url: 'https://higm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'MGM', url: 'https://mgm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'Adli Sicil', url: 'https://adlisicil.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'DİABGM', url: 'https://diabgm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'HHGM', url: 'https://hhgm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'SGB', url: 'https://sgb.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'İNHAK', url: 'https://inhak.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'DHDB', url: 'https://dhdb.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'Mağdur', url: 'https://magdur.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'ADSP', url: 'https://adsp.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'İç Denetim', url: 'https://icdenetim.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'İYDB', url: 'https://iydb.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'İYDB', url: 'https://iydb.adalet.gov.tr/Home/TumHaberler/3', ayristirici: 'tablo' },
+  { ad: 'Basın', url: 'https://basin.adalet.gov.tr/Arsiv/tumu', ayristirici: 'hsk' },
+  { ad: 'ADB', url: 'https://adb.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  { ad: 'ATK', url: 'https://www.atk.gov.tr/', ayristirici: 'atk' },
+  { ad: 'TAA', url: 'https://www.taa.gov.tr/', ayristirici: 'taa' },
 ];
 
 const varlik = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -43,7 +63,7 @@ const metin = n => {
 const temiz = s => coz(metin(typeof s === 'string' ? { type: TEXT_NODE, value: s } : s)).replace(/\s+/g, ' ').trim();
 
 // Tamamı büyük harfli başlıkları Türkçe kurala göre kelime başı büyük yazar; kısaltmalar korunur.
-const KORU = new Set(['AB', 'ABD', 'AÇDB', 'AİHM', 'AYM', 'BİGM', 'CMK', 'CTE', 'EDB', 'FETÖ', 'HSK', 'İİDB', 'PGM', 'SSÇ', 'TBMM', 'TCK', 'UYAP']);
+const KORU = new Set(['AB', 'ABD', 'AÇDB', 'ADB', 'ADSP', 'AİHM', 'ATK', 'AYM', 'BİGM', 'CİGM', 'CMK', 'CTE', 'DHDB', 'DİABGM', 'EDB', 'FETÖ', 'HHGM', 'HİGM', 'HSK', 'İİDB', 'İNHAK', 'İYDB', 'MGM', 'PGM', 'SGB', 'SSÇ', 'TAA', 'TBMM', 'TCK', 'TUS', 'UYAP']);
 const kucuk = s => s.replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr-TR');
 const kelime = w => {
   if (!w || KORU.has(w)) return w;
@@ -54,9 +74,28 @@ const kelime = w => {
 };
 export const baslikDuzelt = t => /[a-zçğıöşü]/u.test(t) ? t : t.replace(/[^\s\-–—,:;.!?()[\]{}"“”]+/gu, kelime);
 
-// "27.10.2026", "27/10/2026", "27-10-2026" → "2026-10-27"
+// "27.10.2026", "27/10/2026", "27-10-2026", "2026-10-27" → "2026-10-27"
+const AYLAR_TR = { ocak: 1, subat: 2, mart: 3, nisan: 4, mayis: 5, haziran: 6, temmuz: 7, agustos: 8, eylul: 9, ekim: 10, kasim: 11, aralik: 12 };
+const normAy = s => temiz(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+const turkceGunAyTarihi = (gunStr, ayStr, ipucu = '') => {
+  const ip = temiz(ipucu);
+  const kisa = ip.match(/(\d{1,2})\.(\d{1,2})\.(\d{2})(?!\d)/);
+  if (kisa) return `20${kisa[3]}-${kisa[2].padStart(2, '0')}-${kisa[1].padStart(2, '0')}`;
+  const gMatch = temiz(gunStr).match(/\d{1,2}/);
+  const ay = AYLAR_TR[normAy(ayStr)];
+  if (!gMatch || !ay) return '';
+  const simdi = new Date();
+  const buYil = simdi.getUTCFullYear();
+  const buAy = simdi.getUTCMonth() + 1;
+  const yilEs = ip.match(/\b(202[3-9])\b/);
+  const yil = yilEs ? Number(yilEs[1]) : (ay > buAy + 1 ? buYil - 1 : buYil);
+  return `${yil}-${String(ay).padStart(2, '0')}-${gMatch[0].padStart(2, '0')}`;
+};
 export const tarihOku = s => {
-  const m = temiz(s).match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+  const t = temiz(s);
+  const iso = t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  if (iso) return iso[0];
+  const m = t.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
   if (!m) return null;
   const [, g, a, y] = m;
   return `${y}-${a.padStart(2, '0')}-${g.padStart(2, '0')}`;
@@ -93,6 +132,24 @@ export function ayristir(html, kaynak, sinir=KAYNAK_BASINA) {
       const hucreler = (tr.children ?? []).filter(c => c.type === ELEMENT_NODE && c.name === 'td');
       const a = hucreler[2] && querySelectorAll(hucreler[2], 'a').find(x => x.attributes.href);
       if (a) out.push(kayit(a, a.attributes.href, hucreler[1] ?? '', kaynak));
+    }
+  } else if (kaynak.ayristirici === 'atk') {
+    for (const a of querySelectorAll(doc, '.duyurukutu a')) {
+      const yuvarlak = querySelector(a, '.yuvarlak');
+      const gunNode = (yuvarlak?.children ?? []).find(c => c.type === TEXT_NODE);
+      const ayNode = yuvarlak && querySelector(yuvarlak, 'span');
+      const metinEl = querySelector(a, '.duyurumetin');
+      const baslik = metinEl ? (metinEl.children ?? []).filter(c => !sinif(c, 'altbilgi')).map(metin).join(' ') : '';
+      const iso = turkceGunAyTarihi(gunNode ?? '', ayNode ?? '', `${a.attributes.href ?? ''} ${baslik}`);
+      out.push(kayit(baslik, a.attributes.href, iso, kaynak));
+    }
+  } else if (kaynak.ayristirici === 'taa') {
+    for (const a of querySelectorAll(doc, '.duyuru-liste a')) {
+      const gunEl = querySelector(a, '.duyuru-tarih-gun');
+      const ayEl = querySelector(a, '.duyuru-tarih-ay');
+      const baslik = querySelector(a, '.duyuru-baslik') ?? a.attributes.title ?? '';
+      const iso = turkceGunAyTarihi(gunEl ?? '', ayEl ?? '', `${a.attributes.href ?? ''} ${temiz(baslik)}`);
+      out.push(kayit(baslik, a.attributes.href, iso, kaynak));
     }
   } else {
     for (const tr of querySelectorAll(doc, 'tr')) {
@@ -153,7 +210,12 @@ async function main() {
   if (!basarili) { console.error('Hiçbir kaynak okunamadı; haberler.json değiştirilmedi.'); process.exitCode = 1; return; }
   const sirali = [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih).sort((a, b) => b.date.localeCompare(a.date) || (a.institution??a.source).localeCompare(b.institution??b.source, 'tr')||a.url.localeCompare(b.url));
   const sayac = new Map();
-  const liste = sirali.filter(h => {if(h.source==='Personel')return true;const n = (sayac.get(h.source) ?? 0) + 1; sayac.set(h.source, n); return n <= SAKLA_KAYNAK_BASINA; });
+  const liste = sirali
+    .filter(h => { if (h.source === 'Personel') return true; const n = (sayac.get(h.source) ?? 0) + 1; sayac.set(h.source, n); return n <= SAKLA_KAYNAK_BASINA; })
+    .map(h => {
+      const { personel, tags } = personelEtiketle(h.title, h.source);
+      return { ...h, ...(personel ? { personel: true } : {}), ...(tags.length ? { tags } : {}) };
+    });
   await writeFile(HEDEF, JSON.stringify(liste, null, 1) + '\n');
   await writeFile(AKIS, JSON.stringify({kontrolTarihi:new Date().toISOString(),kaynaklar:durumlar,haberler:liste},null,1)+'\n');
   console.log(`${liste.length} haber yazıldı.`);
