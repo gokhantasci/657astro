@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import tuikEndeks from '../src/data/tuik-endeks.json' with { type: 'json' };
 import tufe12Ay from '../src/data/tufe-12-ay-ortalama.json' with { type: 'json' };
 import tuikDetay from '../src/data/tuik-tufe-detay.json' with { type: 'json' };
+import registry from '../services/oneriler/arac-sayaclari.json' with { type: 'json' };
 
 test.describe('TÜİK TÜFE/Yİ-ÜFE otomasyonu, YDO ve yeni hesaplama araçları', () => {
   test('press/58291 tarihsel serileri: 2005-2026 12 aylık ortalamalar, 13 COICOP grubu, çekirdek ve mevsimsel diziler eksiksizdir', () => {
@@ -111,5 +112,44 @@ test.describe('TÜİK TÜFE/Yİ-ÜFE otomasyonu, YDO ve yeni hesaplama araçlar�
     const baslikGenislikleri = await page.locator('.veri-tablo thead th').evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
     expect(baslikGenislikleri.length).toBe(12);
     for (const w of baslikGenislikleri) expect(w).toBeGreaterThanOrEqual(70);
+  });
+
+  test('yeni TÜİK araçlarında açılış hesabı ve yeni seçim sayacı artırır', async ({ page }) => {
+    const counts: Record<string, number> = {};
+    const posts: string[] = [];
+    await page.addInitScript(() => localStorage.setItem('657:cerez', 'ret'));
+    await page.route('**/_657-servis/api/hesaplama', async (route) => {
+      if (route.request().method() === 'POST') {
+        const body = route.request().postDataJSON();
+        posts.push(body.tur);
+        counts[body.tur] = (counts[body.tur] ?? 0) + 1;
+      }
+      await route.fulfill({
+        json: {
+          baslangic: '2026-11-05T17:52:21Z',
+          toplam: Object.values(counts).reduce((a, b) => a + b, 0),
+          sayaclar: Object.fromEntries(
+            registry.map((t) => [t.anahtar, { bugun: counts[t.anahtar] ?? 0, buHafta: counts[t.anahtar] ?? 0, buYil: counts[t.anahtar] ?? 0, toplam: counts[t.anahtar] ?? 0 }]),
+          ),
+        },
+      });
+    });
+
+    for (const [yol, tur, selectId] of [
+      ['/gecmis-enflasyon-alim-gucu-hesaplama/', 'alim-gucu-hesaplama', 'agTur'],
+      ['/yeniden-degerleme-orani-hesaplama/', 'ydo-hesaplama', 'ydoYil'],
+      ['/tufe-yi-ufe-endeksleme-hesaplama/', 'endeksleme-hesaplama', 'enSablon'],
+    ] as const) {
+      await page.goto(yol);
+      await expect(page.locator(`[data-hesap-sayaci="${tur}"] [data-sayac-toplam]`)).toHaveText('1');
+      const optionText = await page.locator(`#${selectId} option`).evaluateAll((opts) => {
+        const alt = opts.find((o) => !(o as HTMLOptionElement).selected && !(o as HTMLOptionElement).disabled);
+        return alt?.textContent ?? '';
+      });
+      await page.locator(`#${selectId}-ara`).click();
+      await page.locator(`#${selectId}-liste`).getByRole('option', { name: optionText, exact: true }).click();
+      await expect(page.locator(`[data-hesap-sayaci="${tur}"] [data-sayac-toplam]`)).toHaveText('2');
+      expect(posts.filter((p) => p === tur)).toHaveLength(2);
+    }
   });
 });
