@@ -63,6 +63,31 @@ test('yazılar: bugün, bu hafta, bu ay, bu yıl, tüm zamanlar ayrı ayrı; tah
  await expect(page.locator('[data-yazi-toplam-okunma]')).toContainText('okunma');
  await expect(page.locator('[data-yazi-kaydi][data-tur="Haber"] .yazi-okuma-sure').first()).toContainText(/\d+ dk okuma/);
  await expect(page.locator(`[data-yazi-okunma="${ornekYol}"]`)).toContainText('okunma');
+ for(const width of [1280,900]){
+  await page.setViewportSize({width,height:900});
+  await page.evaluate(()=>document.fonts.ready);
+  const satirlar=await page.evaluate(()=>{
+   const kartlar=Array.from(document.querySelectorAll<HTMLElement>('[data-yazi-kaydi]:not([hidden])')).slice(0,12);
+   const gruplar:Array<{kartTop:number;altlar:Array<{top:number;bottom:number}>}>=[];
+   for(const kart of kartlar){
+    const meta=kart.querySelector<HTMLElement>('.yazi-alt-meta');
+    if(!meta) continue;
+    const kr=kart.getBoundingClientRect();
+    const mr=meta.getBoundingClientRect();
+    let grup=gruplar.find(g=>Math.abs(g.kartTop-kr.top)<=2);
+    if(!grup){grup={kartTop:kr.top,altlar:[]};gruplar.push(grup);}
+    grup.altlar.push({top:mr.top,bottom:mr.bottom});
+   }
+   return gruplar.filter(g=>g.altlar.length>=2);
+  });
+  expect(satirlar.length,`width=${width} coklu satir`).toBeGreaterThanOrEqual(2);
+  for(const satir of satirlar){
+   const tops=satir.altlar.map(a=>a.top);
+   const bottoms=satir.altlar.map(a=>a.bottom);
+   expect(Math.max(...bottoms)-Math.min(...bottoms),`width=${width} bottom hizasi`).toBeLessThanOrEqual(1.5);
+   expect(Math.max(...tops)-Math.min(...tops),`width=${width} top cizgi hizasi`).toBeLessThanOrEqual(1.5);
+  }
+ }
  await page.locator('#yazi-sirala').selectOption('bugun');
  await expect(page.locator('[data-yazi-kaydi]').first()).toHaveAttribute('data-yol',ornekYol);
  await page.setViewportSize({width:320,height:800});
