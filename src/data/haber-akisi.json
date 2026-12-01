@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-01T10:43:50.740Z",
+ "kontrolTarihi": "2026-12-01T12:21:15.534Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -318,7 +318,7 @@
    "tur": "acm",
    "url": "https://amasya.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 11,
+   "adet": 12,
    "taranan": 69,
    "sayfa": 2
   },
@@ -418,7 +418,7 @@
    "tur": "acm",
    "url": "https://artvin.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 16,
+   "adet": 17,
    "taranan": 88,
    "sayfa": 2
   },
@@ -429,7 +429,7 @@
    "url": "https://aydin.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 22,
-   "taranan": 194,
+   "taranan": 195,
    "sayfa": 4
   },
   {
@@ -569,7 +569,7 @@
    "url": "https://bismil.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 4,
-   "taranan": 31,
+   "taranan": 32,
    "sayfa": 1
   },
   {
@@ -999,7 +999,7 @@
    "url": "https://erzurumbim.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 3,
-   "taranan": 77,
+   "taranan": 74,
    "sayfa": 2
   },
   {
@@ -2234,6 +2234,31 @@
   }
  ],
  "haberler": [
+  {
+   "source": "Personel",
+   "institution": "AMASYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-01",
+   "title": "2027 Yılı Tercümanlık Başvuru Sonuçları",
+   "url": "https://amasya.adalet.gov.tr/2027-yili-tercumanlik-basvuru-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "ARTVİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-01",
+   "title": "2027 Yılı Tercüman Bilirkişi Başvuru Sonuçlarına İlişkin İlan",
+   "url": "https://artvin.adalet.gov.tr/2027-yili-tercuman-bilirkisi-basvuru-sonuclarina-iliskin-ilan_150612",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
   {
    "source": "Personel",
    "institution": "AYDIN ADLİYESİ",
