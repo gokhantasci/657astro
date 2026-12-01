@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import {
   AYLIK_GOSTERGE_TABLOSU,
   hesaplaDereceKademe,
+  hesaplaYukseltmeOnerileri,
   unvanAsamaMaasFarklari,
 } from '../src/lib/derece-kademe';
 import { dereceler, donem, maasKatsayilari, parametreler, secenekler } from '../src/lib/maas-veri';
@@ -101,35 +102,54 @@ test('657 DMK derece-kademe motoru kullanıcı örneği, emsale takılma, m.37 v
   expect(sonrakiDer.aylikFark!).toBeGreaterThan(0);
 });
 
-test('/derece-kademe-hesaplama/ arayüzü emsale takılma, ünvan maaş farkı ve mobil düzenle çalışır', async ({ page }) => {
+test('/derece-kademe-hesaplama/ arayüzü standart/gelişmiş akışı, 4/B geçişi, emsal, öneriler ve mobil düzenle çalışır', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', err => errors.push(err.message));
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/derece-kademe-hesaplama/');
 
-  // Açılışta kullanıcının varsayılan senaryosu dolu ve 3/1 + 1020 göstermeli
-  await expect(page.locator('[data-dk-derece]')).toHaveText('3 / 1');
-  await expect(page.locator('[data-dk-gosterge]')).toHaveText('1020');
-  await expect(page.locator('[data-dk-emsal-rozet]')).toContainText('Emsale takılmadınız');
-  await expect(page.locator('[data-dk-cetvel-tbody] td.is-secili')).toHaveAttribute('data-dk-hucre', '3/1');
+  // Açılışta sade standart profil: Bölüm 1 açık, Bölüm 2 ve 3 kapalı (6/1, gösterge 760)
+  await expect(page.locator('[data-dk-bolum="1"]')).toHaveAttribute('open', '');
+  await expect(page.locator('[data-dk-bolum="2"]')).not.toHaveAttribute('open', '');
+  await expect(page.locator('[data-dk-bolum="3"]')).not.toHaveAttribute('open', '');
+  await expect(page.locator('[data-dk-derece]')).toHaveText('6 / 1');
+  await expect(page.locator('[data-dk-gosterge]')).toHaveText('760');
+  await expect(page.locator('[data-dk-gecis-panel]')).toBeHidden();
+  await expect(page.locator('[data-dk-cetvel-tbody] td.is-secili')).toHaveAttribute('data-dk-hucre', '6/1');
 
-  // Ünvan değiştir: Mühendis (+ ek gösterge & farklı maaş tablosu) -> önce Zabıt Katibi seç
+  // Kariyer & üst öğrenim önerileri paneli aylık ve yıllık TL katkılarıyla görünmeli
+  await expect(page.locator('[data-dk-oneri-panel]')).toBeVisible();
+  await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('Doktora');
+  await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('/ay');
+  await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('/yıl');
+
+  // 4/B → Kadro Örneği butonuna tıkla (7433 ön lisans Zabıt Kâtibi -> geçiş 8/3, güncel 6/1)
+  await page.locator('[data-dk-ornek="sozlesmeli"]').click();
+  await expect(page.locator('[data-dk-gecis-panel]')).toBeVisible();
+  await expect(page.locator('[data-dk-gecis-derece]')).toHaveText('8 / 3');
+  await expect(page.locator('[data-dk-gecis-sure]')).toContainText('6 yıl');
+  await expect(page.locator('[data-dk-gecis-7537]')).toContainText('8 yıl kademesine sayıldı');
+  await expect(page.locator('[data-dk-derece]')).toHaveText('6 / 1');
+  await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('Lisans');
+
+  // Sıfırla ve Zabıt Katibi seçip maaş farkı kontrol et
+  await page.locator('[data-dk-sifirla]').click();
   const zkOption = await page.locator('#dk-unvan option', { hasText: 'Zabıt Katibi' }).getAttribute('value');
   await page.locator('#dk-unvan').selectOption(zkOption!);
   await expect(page.locator('[data-dk-maas-baslik]')).toContainText('Zabıt Katibi');
-  await expect(page.locator('[data-dk-ek-gosterge]')).toHaveText('1700');
   await expect(page.locator('[data-dk-maas-tbody] tr')).toHaveCount(5);
   await expect(page.locator('[data-dk-maas-panel]')).not.toContainText('NaN');
 
-  // Emsale takılma örneğini yükle
+  // Emsale takılma örneğini yükle -> Bölüm 2 otomatik açılmalı
   await page.locator('[data-dk-ornek="emsal"]').click();
+  await expect(page.locator('[data-dk-bolum="2"]')).toHaveAttribute('open', '');
   await expect(page.locator('[data-dk-emsal-panel]')).toBeVisible();
   await expect(page.locator('[data-dk-emsal-rozet]')).toContainText('Emsale takıldı');
   await expect(page.locator('[data-dk-emsal-askerlik]')).toBeVisible();
   await expect(page.locator('[data-dk-derece]')).toHaveText('4 / 2');
 
-  // Gelecek terfi filtresi ve CSV butonu çalışmalı
+  // Gelecek terfi filtresi
   await page.locator('[data-dk-takvim-sekme="gelecek"]').click();
   await expect(page.locator('[data-dk-takvim-tbody] tr').first()).toContainText('Gelecek');
 
@@ -141,7 +161,108 @@ test('/derece-kademe-hesaplama/ arayüzü emsale takılma, ünvan maaş farkı v
   expect(errors).toEqual([]);
 });
 
-test('derece-kademe tanıtım haberi görselle açılır ve /derece-kademe-hesaplama/ bağlantısını taşır', async ({ page }) => {
+test('4/B geçişi, ilave 1 derece tek seferlik şartı, 7537 Geçici m. 52 ve öneri motoru doğru çalışır', () => {
+  // 1. İlave 1 derece mükerrer yasağı: 1990-01-01 başlayan yalnızca 458 KHK (1991-09-22) alır; once-aldi hiç almaz
+  const eski = hesaplaDereceKademe({
+    ogrenim: 'yuksek-4',
+    baslamaTarihi: '1990-01-01',
+    hesapTarihi: '2026-12-01',
+    birDerece: 'otomatik',
+  });
+  expect(eski.birDereceTarihi).toBe('1991-09-22');
+  expect(eski.ilaveDereceKanunu?.kod).toBe('458');
+
+  const mukerrer = hesaplaDereceKademe({
+    ogrenim: 'yuksek-4',
+    baslamaTarihi: '1990-01-01',
+    hesapTarihi: '2026-12-01',
+    birDerece: 'once-aldi',
+  });
+  expect(mukerrer.birDereceTarihi).toBeNull();
+
+  // 2. 2014 4/B -> 2023 7433 kadro: 15.01.2016 kapsam dışı, 7537 Geçici m. 52 (8 yıl) uygulanır
+  const gecis7433 = hesaplaDereceKademe({
+    calismaTuru: 'sozlesmeli-kadro',
+    sozlesmeliBaslamaTarihi: '2014-06-01',
+    baslamaTarihi: '2023-03-01',
+    hesapTarihi: '2026-12-01',
+    kadroyaGecisDayanagi: '7433',
+    ogrenim: 'yuksek-4',
+  });
+  expect(gecis7433.hata).toBeNull();
+  expect(gecis7433.birDereceTarihi).toBeNull();
+  expect(gecis7433.kadroyaGecisOzeti?.ilaveDereceDurumu).toBe('sozlesmeli-kapsam-disi');
+  expect(gecis7433.kadroyaGecisOzeti?.gecici52Uygulandi).toBe(true);
+  expect(gecis7433.disiplinKademesi).toBe(1);
+
+  // 3. 2012 4/B -> 2013 6495 kadro -> 15.01.2016 TİS ilave 1 derece alır
+  const gecis6495 = hesaplaDereceKademe({
+    calismaTuru: 'sozlesmeli-kadro',
+    sozlesmeliBaslamaTarihi: '2012-06-01',
+    baslamaTarihi: '2013-09-01',
+    hesapTarihi: '2026-12-01',
+    kadroyaGecisDayanagi: '6495',
+    ogrenim: 'yuksek-4',
+  });
+  expect(gecis6495.birDereceTarihi).toBe('2016-01-15');
+  expect(gecis6495.kadroyaGecisOzeti?.ilaveDereceDurumu).toBe('uygulandi');
+  expect(gecis6495.derece).toBe(3);
+  expect(gecis6495.kademe).toBe(1);
+
+  // 4. Öneriler motoru: Lise mezunu ve Öğretmen önerileri aylık/yıllık katkıyla döner
+  const k = maasKatsayilari(donem, 'maas');
+  const zk = secenekler.unvanlar.find(u => u.ad === 'Zabıt Katibi')!;
+  const ogretmenUnvan = secenekler.unvanlar.find(u => u.ad === 'Öğretmen')!;
+
+  const liseGirdi = {
+    calismaTuru: 'kadrolu' as const,
+    ogrenim: 'lise',
+    baslamaTarihi: '2016-09-01',
+    hesapTarihi: '2026-12-01',
+  };
+  const liseSonuc = hesaplaDereceKademe(liseGirdi);
+  const liseOneri = hesaplaYukseltmeOnerileri(liseGirdi, liseSonuc, {
+    donemBaslangic: donem.baslangic,
+    unvanKod: zk.kod,
+    unvanAd: zk.ad,
+    mezuniyet: 2,
+    kanun: 5510,
+    gorevYeri: 'buyuksehir',
+    k,
+    p: parametreler,
+    dereceler,
+  });
+  const lisansAdim = liseOneri.find(o => o.id === 'lisans')!;
+  expect(lisansAdim).toBeTruthy();
+  expect(lisansAdim.yeniTavan).toBe(1);
+  expect(lisansAdim.aylikKatki!).toBeGreaterThan(0);
+  expect(lisansAdim.yillikKatki).toBe(Math.round(lisansAdim.aylikKatki! * 12 * 100) / 100);
+
+  const ogrGirdi = {
+    calismaTuru: 'kadrolu' as const,
+    ogrenim: 'yuksek-4',
+    meslek: 'ogretmen',
+    ogretmenKariyer: 'yok' as const,
+    baslamaTarihi: '2015-09-01',
+    hesapTarihi: '2026-12-01',
+  };
+  const ogrSonuc = hesaplaDereceKademe(ogrGirdi);
+  const ogrOneri = hesaplaYukseltmeOnerileri(ogrGirdi, ogrSonuc, {
+    donemBaslangic: donem.baslangic,
+    unvanKod: ogretmenUnvan.kod,
+    unvanAd: ogretmenUnvan.ad,
+    mezuniyet: 1,
+    kanun: 5510,
+    gorevYeri: 'buyuksehir',
+    k,
+    p: parametreler,
+    dereceler,
+  });
+  expect(ogrOneri.some(o => o.id === 'uzman-ogretmen' && (o.aylikKatki ?? 0) > 0)).toBe(true);
+  expect(ogrOneri.some(o => o.id === 'bas-ogretmen' && (o.aylikKatki ?? 0) > 0)).toBe(true);
+});
+
+test('derece-kademe tanıtım ve sözleşmeliden kadroya geçiş haberleri görselle ve hesap linkiyle açılır', async ({ page }) => {
   await page.goto('/derece-kademe-hesaplama-araci-emsale-takilma-ve-maas-farki-yayinda/');
   await expect(page.locator('article.article h1')).toContainText('Derece ve Kademe Hesaplama Aracı Yayında');
   const img = page.locator('article.article .article__gorsel img');
@@ -149,4 +270,11 @@ test('derece-kademe tanıtım haberi görselle açılır ve /derece-kademe-hesap
   const w = await img.evaluate((el: HTMLImageElement) => el.naturalWidth);
   expect(w).toBeGreaterThan(0);
   await expect(page.locator('article.article a[href="/derece-kademe-hesaplama/"]').first()).toBeVisible();
+
+  await page.goto('/sozlesmeliden-kadroya-gecis-derece-kademe-hesaplama-ornegi/');
+  await expect(page.locator('article.article h1')).toContainText('Sözleşmeliden Kadroya Geçişte Derece ve Kademe Hesabı');
+  const img2 = page.locator('article.article .article__gorsel img');
+  await expect(img2).toBeVisible();
+  expect(await img2.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('article.article a[href^="/derece-kademe-hesaplama/"]').first()).toBeVisible();
 });

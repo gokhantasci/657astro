@@ -4,11 +4,14 @@ import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
 import {
   AYLIK_GOSTERGE_TABLOSU,
   GOREV_GRUPLARI,
+  ILAVE_DERECE_KANUNLARI,
+  KADROYA_GECIS_DAYANAKLARI,
   LISANSUSTU_SECENEKLERI,
   OGRETMEN_KARIYER_SECENEKLERI,
   OGRENIM_DURUMLARI,
   ONCEKI_HIZMET_TURLERI,
   hesaplaDereceKademe,
+  hesaplaYukseltmeOnerileri,
   tarihTr,
   sureMetni,
   unvanAsamaMaasFarklari,
@@ -28,27 +31,32 @@ const olgu = arac ? aracOlgusu(arac) : null;
 const katsayilar = maasKatsayilari(donem, 'maas');
 const donemAdi = donemAraligi(donem);
 
-// Sayfa açılışında dolu gelen varsayılan örnek (memurken ön lisans + 15 ay askerlik + 2016 ilave derece)
+// Sayfa açılışında sade, kafa karıştırmayan standart kadrolu memur profili
 const varsayilanGirdi: DereceKademeGirdisi = {
-  ogrenim: 'yuksek-2',
-  ustOgrenimMemuriyette: true,
+  calismaTuru: 'kadrolu',
+  sozlesmeliBaslamaTarihi: '2017-03-01',
+  kadroyaGecisDayanagi: '7433',
+  sozlesmeliBosluk: { ay: 0, gun: 0 },
+  ogrenim: 'yuksek-4',
+  ustOgrenimMemuriyette: false,
   ilkOgrenim: 'lise',
-  ustBitirmeTarihi: '2016-01-01',
-  altMezuniyetYili: 2003,
+  ustBitirmeTarihi: '2022-07-01',
+  altMezuniyetYili: 2012,
   lisansustu: 'yok',
   meslek: 'yok',
   ogretmenKariyer: 'yok',
   yeterlik: false,
   hafiz: false,
-  baslamaTarihi: '2011-05-03',
+  baslamaTarihi: '2018-09-01',
   hesapTarihi: '2026-12-01',
-  askerlik: { ay: 15, gun: 0 },
+  askerlik: { ay: 0, gun: 0 },
   oncekiHizmetler: [],
   ayliksizIzin: { ay: 0, gun: 0 },
   durdurmaYili: 0,
   sonCezaTarihi: '',
   birDerece: 'otomatik',
   disiplinKademesi: true,
+  disiplinKademesiModu: 'tumu',
   ilkDonemYili: 8,
   oncelikliYoreYili: 0,
   fazlaOgrenimYili: 0,
@@ -77,6 +85,18 @@ const ilkFarklar = unvanAsamaMaasFarklari({
   dereceler,
 });
 const ilkMevcutSatir = ilkFarklar.find(f => f.anahtar === 'mevcut');
+const ilkOneriler = hesaplaYukseltmeOnerileri(varsayilanGirdi, ilkSonuc, {
+  donemBaslangic: donem.baslangic,
+  unvanKod: varsayilanUnvan.kod,
+  unvanAd: varsayilanUnvan.ad,
+  mezuniyet: 1,
+  kanun: 5510,
+  gorevYeri: 'buyuksehir',
+  evliAile: false,
+  k: katsayilar,
+  p: parametreler,
+  dereceler,
+});
 
 const farkYaz = (n: number | null) => {
   if (n === null) return '—';
@@ -84,9 +104,15 @@ const farkYaz = (n: number | null) => {
   return `${n > 0 ? '+' : '−'}${tl(Math.abs(n))}`;
 };
 
-const title = 'Derece ve Kademe Hesaplama (Emsale Takılma, Ek Gösterge ve Maaş Farkı)';
+const katkiYaz = (n: number | null, ek = '') => {
+  if (n === null) return '—';
+  if (n === 0) return '0,00 TL';
+  return `${n > 0 ? '+' : '−'}${tl(Math.abs(n))}${ek}`;
+};
+
+const title = 'Derece ve Kademe Hesaplama (Kadrolu, 4/B Geçişi, Emsal ve Maaş Farkı)';
 const description =
-  '657 sayılı Kanun m. 36, 43, 64 ve 84’e göre memur derece ve kademe hesaplama, m. 36/A-12-d emsale takılma analizi, 308 ünvan için ek gösterge ve önceki/sonraki derece maaş farkı.';
+  '657 sayılı Kanun m. 36, 43, 64, 84, 7433 Geçici m. 48 ve 7537 Geçici m. 52’ye göre kadrolu ve sözleşmeliden kadroya geçen memurlar için derece-kademe, ilave 1 derece ve üst öğrenim maaş katkısı hesabı.';
 
 const jsonLd = [
   {
@@ -165,159 +191,126 @@ const veri = {
         <div class="panel__head">
           <h2 id="dk-form-baslik">Hizmet ve Öğrenim Bilgileri</h2>
           <div class="dk-hizli-butonlar">
+            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-ornek="sozlesmeli">
+              4/B → Kadro Örneği
+            </button>
             <button type="button" class="btn btn--quiet btn--kucuk" data-dk-ornek="emsal">
-              Emsale takılma örneği
+              Emsale Takılma Örneği
             </button>
             <button type="button" class="btn btn--quiet btn--kucuk" data-dk-sifirla>Sıfırla</button>
           </div>
         </div>
 
-        <form id="dk-form" class="maas-form dk-form" novalidate data-paylas-disi>
-          <fieldset class="dk-bolum">
-            <legend>
-              <span class="dk-bolum__no" aria-hidden="true">1</span>
-              <span>Öğrenim durumu</span>
-            </legend>
-
-            <div class="maas-alan">
-              <label for="dk-ogrenim">En son bitirdiğiniz öğrenim *</label>
-              <select id="dk-ogrenim" name="ogrenim" aria-describedby="dk-ogrenim-not">
-                {OGRENIM_DURUMLARI.map((o) => (
-                  <option value={o.id} selected={o.id === varsayilanGirdi.ogrenim}>
-                    {o.ad} ({o.giris[0]}/{o.giris[1]} → {o.tavan})
-                  </option>
-                ))}
-              </select>
-              <p id="dk-ogrenim-not" class="maas-not" data-dk-ogrenim-not>
-                Giriş 10. derecenin 2. kademesi · yükselebilecek derece 1. derecenin son kademesi (657 s.K. m. 36/A)
-              </p>
-            </div>
-
-            <div class="dk-alt-kutu">
-              <span class="dk-alt-baslik">Bu öğrenimi ne zaman bitirdiniz?</span>
-              <div class="dk-radio-grup" role="radiogroup" aria-label="Öğrenim bitirme zamanı">
-                <label class="dk-radio-kart">
-                  <input
-                    type="radio"
-                    name="zaman"
-                    value="once"
-                    checked={!varsayilanGirdi.ustOgrenimMemuriyette}
-                  />
-                  <span>
-                    <strong>Memuriyete girmeden önce</strong>
-                    <small>Açıktan ilk atama</small>
-                  </span>
-                </label>
-                <label class="dk-radio-kart">
-                  <input
-                    type="radio"
-                    name="zaman"
-                    value="memurken"
-                    checked={Boolean(varsayilanGirdi.ustOgrenimMemuriyette)}
-                  />
-                  <span>
-                    <strong>Memurken bitirdim</strong>
-                    <small>Açıköğretim, lisans tamamlama vb. (m. 36/A-12-d emsal)</small>
-                  </span>
-                </label>
+        <form id="dk-form" class="maas-form maas-form--bolumlu dk-form" novalidate data-paylas-disi>
+          <details class="maas-bolum" data-dk-bolum="1" open>
+            <summary>
+              <span class="maas-bolum__no" aria-hidden="true">1</span>
+              <span>
+                <strong>Temel Bilgiler (Standart Hesap)</strong>
+                <small data-dk-bolum-ozet="1">
+                  Kadrolu memur · 4 yıl lisans · {varsayilanUnvan.ad} · Başlama {tarihTr(varsayilanGirdi.baslamaTarihi)}
+                </small>
+              </span>
+            </summary>
+            <div class="maas-bolum__icerik">
+              <div class="dk-alt-kutu">
+                <span class="dk-alt-baslik">Çalışma şekli / Atama türü</span>
+                <div class="dk-radio-grup" role="radiogroup" aria-label="Çalışma şekli">
+                  <label class="dk-radio-kart">
+                    <input
+                      type="radio"
+                      name="calismaTuru"
+                      value="kadrolu"
+                      checked={varsayilanGirdi.calismaTuru !== 'sozlesmeli-kadro'}
+                    />
+                    <span>
+                      <strong>Kadrolu memur (4/A)</strong>
+                      <small>Doğrudan 657 m. 4/A ile başlayanlar</small>
+                    </span>
+                  </label>
+                  <label class="dk-radio-kart">
+                    <input
+                      type="radio"
+                      name="calismaTuru"
+                      value="sozlesmeli-kadro"
+                      checked={varsayilanGirdi.calismaTuru === 'sozlesmeli-kadro'}
+                    />
+                    <span>
+                      <strong>Sözleşmeliden (4/B) kadroya geçiş</strong>
+                      <small>7433 s.K., 3+1, 6495 veya 632 ile kadroya geçenler</small>
+                    </span>
+                  </label>
+                </div>
               </div>
-            </div>
 
-            <div class="dk-ust-alan" data-dk-ust-alan hidden={!varsayilanGirdi.ustOgrenimMemuriyette}>
+              <div class="dk-ust-alan" data-dk-sozlesmeli-alan hidden={varsayilanGirdi.calismaTuru !== 'sozlesmeli-kadro'}>
+                <div class="maas-bes-satir">
+                  <div class="maas-alan">
+                    <label for="dk-sozlesmeli-baslama">Sözleşmeli (4/B) başlama tarihi *</label>
+                    <input
+                      id="dk-sozlesmeli-baslama"
+                      name="sozlesmeliBaslamaTarihi"
+                      type="date"
+                      value={varsayilanGirdi.sozlesmeliBaslamaTarihi}
+                    />
+                  </div>
+                  <div class="maas-alan">
+                    <label for="dk-gecis-dayanagi">Kadroya geçiş dayanağı</label>
+                    <select id="dk-gecis-dayanagi" name="kadroyaGecisDayanagi">
+                      {KADROYA_GECIS_DAYANAKLARI.map((d) => (
+                        <option value={d.id} selected={d.id === varsayilanGirdi.kadroyaGecisDayanagi}>
+                          {d.ad}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div class="maas-bes-satir">
+                  <div class="maas-alan">
+                    <label for="dk-sozlesmeli-bosluk-ay">4/B dönemi ücretsiz izin / boşluk (ay)</label>
+                    <input
+                      id="dk-sozlesmeli-bosluk-ay"
+                      name="sozlesmeliBoslukAy"
+                      type="number"
+                      min="0"
+                      max="120"
+                      value={varsayilanGirdi.sozlesmeliBosluk?.ay ?? 0}
+                    />
+                  </div>
+                  <div class="maas-alan">
+                    <label for="dk-sozlesmeli-bosluk-gun">4/B boşluk (artık gün)</label>
+                    <input
+                      id="dk-sozlesmeli-bosluk-gun"
+                      name="sozlesmeliBoslukGun"
+                      type="number"
+                      min="0"
+                      max="29"
+                      value={varsayilanGirdi.sozlesmeliBosluk?.gun ?? 0}
+                    />
+                  </div>
+                </div>
+                <p class="maas-not">
+                  7433 s.K. (Geçici m. 48), 3+1, 6495 ve 632 ile kadroya geçenlerin fiilî 4/B hizmetleri 1/1 oranında
+                  kazanılmış hak aylığına eklenir; 7537 s.K. Geçici m. 52 (27.12.2024) ile 8 yıl disiplin kademesinde de dikkate alınır.
+                </p>
+              </div>
+
               <div class="maas-alan">
-                <label for="dk-ilk-ogrenim">Memuriyete girerken öğrenim durumunuz *</label>
-                <select id="dk-ilk-ogrenim" name="ilkOgrenim">
+                <label for="dk-ogrenim">En son bitirdiğiniz öğrenim *</label>
+                <select id="dk-ogrenim" name="ogrenim" aria-describedby="dk-ogrenim-not">
                   {OGRENIM_DURUMLARI.map((o) => (
-                    <option value={o.id} selected={o.id === varsayilanGirdi.ilkOgrenim}>
-                      {o.ad} ({o.giris[0]}/{o.giris[1]})
+                    <option value={o.id} selected={o.id === varsayilanGirdi.ogrenim}>
+                      {o.ad} ({o.giris[0]}/{o.giris[1]} → {o.tavan})
                     </option>
                   ))}
                 </select>
+                <p id="dk-ogrenim-not" class="maas-not" data-dk-ogrenim-not>
+                  Giriş 9. derecenin 1. kademesi · yükselebilecek derece 1. derecenin 4. kademesi (657 s.K. m. 36/A)
+                </p>
               </div>
 
-              <div class="maas-bes-satir">
-                <div class="maas-alan">
-                  <label for="dk-ust-bitirme">Üst öğrenimi bitirdiğiniz tarih *</label>
-                  <input
-                    id="dk-ust-bitirme"
-                    name="ustBitirmeTarihi"
-                    type="date"
-                    value={varsayilanGirdi.ustBitirmeTarihi}
-                  />
-                </div>
-                <div class="maas-alan">
-                  <label for="dk-alt-yil">Bir alt öğrenimi (ör. liseyi) bitirdiğiniz yıl *</label>
-                  <input
-                    id="dk-alt-yil"
-                    name="altMezuniyetYili"
-                    type="number"
-                    min="1950"
-                    max="2040"
-                    value={varsayilanGirdi.altMezuniyetYili}
-                  />
-                </div>
-              </div>
-              <p class="maas-not">
-                657 m. 36/A-12-d ve 142 Seri No’lu Genel Tebliğ’e göre, aynı öğrenimi ara vermeden normal süresinde bitirip
-                yükseköğrenimde 31 Temmuz (ortaöğrenimde 30 Haziran) itibarıyla memuriyete giren emsalinizin ulaştığı derece
-                ve kademe aşılamaz.
-              </p>
-            </div>
-
-            <div class="maas-alan" data-dk-lisansustu-kap>
-              <label for="dk-lisansustu">Lisansüstü eğitim (4+ yıl yükseköğrenim üzerine)</label>
-              <select id="dk-lisansustu" name="lisansustu">
-                {LISANSUSTU_SECENEKLERI.map((x) => (
-                  <option value={x.id} selected={x.id === varsayilanGirdi.lisansustu}>
-                    {x.ad}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </fieldset>
-
-          <fieldset class="dk-bolum">
-            <legend>
-              <span class="dk-bolum__no" aria-hidden="true">2</span>
-              <span>Göreviniz ve Ünvan (Ek Gösterge &amp; Maaş Farkı)</span>
-            </legend>
-
-            <div class="maas-alan">
-              <label for="dk-meslek">657 m. 36/A görev grubunuz</label>
-              <select id="dk-meslek" name="meslek">
-                {GOREV_GRUPLARI.map((m) => (
-                  <option value={m.id} selected={m.id === varsayilanGirdi.meslek}>
-                    {m.ad}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div class="maas-alan" data-dk-ogretmen-kap hidden>
-              <label for="dk-ogretmen-kariyer">Öğretmenlik kariyer basamağı (7528 s.K. m. 20/6)</label>
-              <select id="dk-ogretmen-kariyer" name="ogretmenKariyer">
-                {OGRETMEN_KARIYER_SECENEKLERI.map((x) => (
-                  <option value={x.id} selected={x.id === varsayilanGirdi.ogretmenKariyer}>
-                    {x.ad}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div class="dk-onaylar" data-dk-ek-onaylar>
-              <label class="dk-checkbox" data-dk-yeterlik-kap>
-                <input type="checkbox" id="dk-yeterlik" name="yeterlik" checked={Boolean(varsayilanGirdi.yeterlik)} />
-                <span>Özel yarışma sınavıyla yeterlik (müfettiş, uzman, kaymakam, denetçi — m. 36/A-11)</span>
-              </label>
-              <label class="dk-checkbox" data-dk-hafiz-kap>
-                <input type="checkbox" id="dk-hafiz" name="hafiz" checked={Boolean(varsayilanGirdi.hafiz)} />
-                <span>Diyanet İşleri Başkanlığı personeliyim ve hafızlığım tespit edildi (m. 36/A-7-b)</span>
-              </label>
-            </div>
-
-            <div class="dk-unvan-kutu">
               <div class="maas-alan">
-                <label for="dk-unvan">Ünvan (ek gösterge ve derece maaş farkı için — 308 ünvan)</label>
+                <label for="dk-unvan">Ünvan (ek gösterge ve maaş farkı için — 308 ünvan)</label>
                 <select id="dk-unvan" name="unvan">
                   <option value="">Ünvan seçmeden devam et (yalnız genel aylık gösterge)</option>
                   {secenekler.unvanlar.map((u) => (
@@ -337,131 +330,249 @@ const veri = {
 
               <div class="maas-bes-satir">
                 <div class="maas-alan">
-                  <label for="dk-kanun">Tabi olunan kanun</label>
-                  <select id="dk-kanun" name="kanun">
-                    <option value="5510" selected>5510 (01.10.2008 sonrası)</option>
-                    <option value="5434">5434 (01.10.2008 öncesi)</option>
+                  <label for="dk-baslama" data-dk-baslama-etiket>Memuriyete başlama tarihi *</label>
+                  <input id="dk-baslama" name="baslamaTarihi" type="date" value={varsayilanGirdi.baslamaTarihi} required />
+                  <p class="maas-not" data-dk-baslama-not>Aday memur başlangıcı (4/B geçişinde kadroya geçiş tarihi).</p>
+                </div>
+                <div class="maas-alan">
+                  <label for="dk-hesap">Hesap tarihi *</label>
+                  <input id="dk-hesap" name="hesapTarihi" type="date" value={varsayilanGirdi.hesapTarihi} required />
+                  <p class="maas-not">Bugünkü durumunuz veya ileri bir terfi tarihi.</p>
+                </div>
+              </div>
+
+              <div class="maas-bes-satir">
+                <div class="maas-alan">
+                  <label for="dk-asker-ay">Memuriyetten önce askerlik (ay)</label>
+                  <input id="dk-asker-ay" name="askerAy" type="number" min="0" max="48" value={varsayilanGirdi.askerlik?.ay ?? 0} />
+                </div>
+                <div class="maas-alan">
+                  <label for="dk-asker-gun">Askerlik (artık gün)</label>
+                  <input id="dk-asker-gun" name="askerGun" type="number" min="0" max="29" value={varsayilanGirdi.askerlik?.gun ?? 0} />
+                </div>
+              </div>
+              <p class="maas-not">Terhis belgesindeki fiilî süre (657 m. 84; borçlanma şartı aranmaz).</p>
+            </div>
+          </details>
+
+          <details class="maas-bolum maas-gelismis" data-dk-bolum="2">
+            <summary>
+              <span class="maas-bolum__no" aria-hidden="true">2</span>
+              <span>
+                <strong>Gelişmiş: Üst Öğrenim (Emsal), Lisansüstü ve Görev Hakları</strong>
+                <small data-dk-bolum-ozet="2">Göreve başlamadan önce · Lisansüstü yok · Standart görev grubu</small>
+              </span>
+            </summary>
+            <div class="maas-bolum__icerik">
+              <div class="dk-alt-kutu">
+                <span class="dk-alt-baslik">Seçili öğrenimi ne zaman bitirdiniz?</span>
+                <div class="dk-radio-grup" role="radiogroup" aria-label="Öğrenim bitirme zamanı">
+                  <label class="dk-radio-kart">
+                    <input
+                      type="radio"
+                      name="zaman"
+                      value="once"
+                      checked={!varsayilanGirdi.ustOgrenimMemuriyette}
+                    />
+                    <span>
+                      <strong>Memuriyete girmeden önce</strong>
+                      <small>Açıktan veya bu öğrenimle atama</small>
+                    </span>
+                  </label>
+                  <label class="dk-radio-kart">
+                    <input
+                      type="radio"
+                      name="zaman"
+                      value="memurken"
+                      checked={Boolean(varsayilanGirdi.ustOgrenimMemuriyette)}
+                    />
+                    <span>
+                      <strong>Memurken / sözleşmeliyken bitirdim</strong>
+                      <small>Açıköğretim, lisans tamamlama vb. (m. 36/A-12-d emsal)</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="dk-ust-alan" data-dk-ust-alan hidden={!varsayilanGirdi.ustOgrenimMemuriyette}>
+                <div class="maas-alan">
+                  <label for="dk-ilk-ogrenim">Göreve girerken sahip olduğunuz öğrenim *</label>
+                  <select id="dk-ilk-ogrenim" name="ilkOgrenim">
+                    {OGRENIM_DURUMLARI.map((o) => (
+                      <option value={o.id} selected={o.id === varsayilanGirdi.ilkOgrenim}>
+                        {o.ad} ({o.giris[0]}/{o.giris[1]})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div class="maas-bes-satir">
+                  <div class="maas-alan">
+                    <label for="dk-ust-bitirme">Üst öğrenimi bitirdiğiniz tarih *</label>
+                    <input
+                      id="dk-ust-bitirme"
+                      name="ustBitirmeTarihi"
+                      type="date"
+                      value={varsayilanGirdi.ustBitirmeTarihi}
+                    />
+                  </div>
+                  <div class="maas-alan">
+                    <label for="dk-alt-yil">Bir alt öğrenimi (ör. liseyi) bitirdiğiniz yıl *</label>
+                    <input
+                      id="dk-alt-yil"
+                      name="altMezuniyetYili"
+                      type="number"
+                      min="1950"
+                      max="2040"
+                      value={varsayilanGirdi.altMezuniyetYili}
+                    />
+                  </div>
+                </div>
+                <p class="maas-not">
+                  657 m. 36/A-12-d ve 142 Seri No’lu Genel Tebliğ’e göre, aynı öğrenimi ara vermeden normal süresinde bitirip
+                  yükseköğrenimde 31 Temmuz (ortaöğrenimde 30 Haziran) itibarıyla memuriyete giren emsalinizin ulaştığı derece
+                  ve kademe aşılamaz.
+                </p>
+              </div>
+
+              <div class="maas-alan" data-dk-lisansustu-kap>
+                <label for="dk-lisansustu">Lisansüstü eğitim (4+ yıl yükseköğrenim üzerine)</label>
+                <select id="dk-lisansustu" name="lisansustu">
+                  {LISANSUSTU_SECENEKLERI.map((x) => (
+                    <option value={x.id} selected={x.id === varsayilanGirdi.lisansustu}>
+                      {x.ad}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="maas-alan">
+                <label for="dk-meslek">657 m. 36/A görev grubunuz</label>
+                <select id="dk-meslek" name="meslek">
+                  {GOREV_GRUPLARI.map((m) => (
+                    <option value={m.id} selected={m.id === varsayilanGirdi.meslek}>
+                      {m.ad}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="maas-alan" data-dk-ogretmen-kap hidden>
+                <label for="dk-ogretmen-kariyer">Öğretmenlik kariyer basamağı (7528 s.K. m. 20/6)</label>
+                <select id="dk-ogretmen-kariyer" name="ogretmenKariyer">
+                  {OGRETMEN_KARIYER_SECENEKLERI.map((x) => (
+                    <option value={x.id} selected={x.id === varsayilanGirdi.ogretmenKariyer}>
+                      {x.ad}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="dk-onaylar" data-dk-ek-onaylar>
+                <label class="dk-checkbox" data-dk-yeterlik-kap>
+                  <input type="checkbox" id="dk-yeterlik" name="yeterlik" checked={Boolean(varsayilanGirdi.yeterlik)} />
+                  <span>Özel yarışma sınavıyla yeterlik (müfettiş, uzman, kaymakam, denetçi — m. 36/A-11)</span>
+                </label>
+                <label class="dk-checkbox" data-dk-hafiz-kap>
+                  <input type="checkbox" id="dk-hafiz" name="hafiz" checked={Boolean(varsayilanGirdi.hafiz)} />
+                  <span>Diyanet İşleri Başkanlığı personeliyim ve hafızlığım tespit edildi (m. 36/A-7-b)</span>
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <details class="maas-bolum maas-gelismis" data-dk-bolum="3">
+            <summary>
+              <span class="maas-bolum__no" aria-hidden="true">3</span>
+              <span>
+                <strong>Gelişmiş: Önceki Hizmetler, Disiplin, İlave Derece ve Maaş Ayarları</strong>
+                <small data-dk-bolum-ozet="3">5510 · İlave 1 derece otomatik · 8 yıl disiplin otomatik</small>
+              </span>
+            </summary>
+            <div class="maas-bolum__icerik">
+              <div class="dk-hizmetler">
+                <div class="dk-hizmetler__baslik">
+                  <span>Diğer sayılan önceki hizmetler (özel sektör, ek 4/B vb.)</span>
+                  <button type="button" class="btn btn--quiet btn--kucuk" data-dk-hizmet-ekle>+ Hizmet ekle</button>
+                </div>
+                <div class="dk-hizmetler__liste" data-dk-hizmet-liste></div>
+                <p class="maas-not">
+                  Özel sektörde mesleki sürelerin 3/4’ü (en fazla 12 yıl), kamuda önceki sözleşmeli sürelerin tamamı sayılır (657 m. 36/C).
+                </p>
+              </div>
+
+              <div class="maas-bes-satir">
+                <div class="maas-alan">
+                  <label for="dk-izin-ay">Aylıksız izin (ay)</label>
+                  <input id="dk-izin-ay" name="izinAy" type="number" min="0" max="240" value="0" />
+                </div>
+                <div class="maas-alan">
+                  <label for="dk-izin-gun">Aylıksız izin (gün)</label>
+                  <input id="dk-izin-gun" name="izinGun" type="number" min="0" max="29" value="0" />
+                </div>
+              </div>
+              <p class="maas-not">
+                Doğum veya evlat edinme nedeniyle 10.02.2018 sonrası kullanılan aylıksız izinler sayıldığından buraya yazmayın (657 m. 36/C-8).
+              </p>
+
+              <div class="maas-bes-satir">
+                <div class="maas-alan">
+                  <label for="dk-son-ceza">Son disiplin cezası tarihi</label>
+                  <input id="dk-son-ceza" name="sonCezaTarihi" type="date" value="" />
+                </div>
+                <div class="maas-alan">
+                  <label for="dk-durdurma">Kademe durdurma cezası (yıl)</label>
+                  <input id="dk-durdurma" name="durdurmaYili" type="number" min="0" max="9" value="0" />
+                </div>
+              </div>
+
+              <div class="maas-bes-satir">
+                <div class="maas-alan">
+                  <label for="dk-bir-derece">İlave 1 derece (2182 / 458 KHK / 5289 / 2016 TİS)</label>
+                  <select id="dk-bir-derece" name="birDerece">
+                    <option value="otomatik" selected>Tarihe göre otomatik uygula (en fazla 1 kez)</option>
+                    <option value="once-aldi">Daha önce yararlandım (mükerrer uygulanmaz)</option>
+                    <option value="yok">Uygulama (hesaba katma)</option>
                   </select>
                 </div>
                 <div class="maas-alan">
-                  <label for="dk-gorev-yeri">Görev yeri (Adliye/ölçüt)</label>
-                  <select id="dk-gorev-yeri" name="gorevYeri">
-                    <option value="istanbul">İstanbul / Ankara / İzmir</option>
-                    <option value="buyuksehir" selected>Diğer büyükşehirler</option>
-                    <option value="diger">Diğer iller</option>
+                  <label for="dk-disiplin-kademe">8 yılda 1 kademe (m. 64/4 &amp; Geçici m. 52)</label>
+                  <select id="dk-disiplin-kademe" name="disiplinKademesi">
+                    <option value="tumu" selected>Evet, tüm cezasız dönemler dahil (7537 Geçici m. 52 dahil)</option>
+                    <option value="yalniz-kadrolu">Yalnız kadrolu (4/A) süreden say</option>
+                    <option value="kapali">Uygulama (hesaba katma)</option>
                   </select>
                 </div>
               </div>
 
-              <div class="maas-alan">
-                <label for="dk-maas-profil">Maaş farkı karşılaştırma profili</label>
-                <select id="dk-maas-profil" name="maasProfil">
-                  <option value="bekar" selected>Bekâr, çocuksuz, sendika/BES yok (standart taban)</option>
-                  <option value="evli">Evli (eş çalışmıyor), 2 çocuk, sendikalı</option>
-                </select>
-              </div>
-            </div>
-          </fieldset>
+              <div class="dk-unvan-kutu">
+                <div class="maas-bes-satir">
+                  <div class="maas-alan">
+                    <label for="dk-kanun">Tabi olunan sosyal güvenlik kanunu</label>
+                    <select id="dk-kanun" name="kanun">
+                      <option value="5510" selected>5510 (01.10.2008 sonrası)</option>
+                      <option value="5434">5434 (01.10.2008 öncesi)</option>
+                    </select>
+                  </div>
+                  <div class="maas-alan">
+                    <label for="dk-gorev-yeri">Görev yeri (Adliye/ölçüt)</label>
+                    <select id="dk-gorev-yeri" name="gorevYeri">
+                      <option value="istanbul">İstanbul / Ankara / İzmir</option>
+                      <option value="buyuksehir" selected>Diğer büyükşehirler</option>
+                      <option value="diger">Diğer iller</option>
+                    </select>
+                  </div>
+                </div>
 
-          <fieldset class="dk-bolum">
-            <legend>
-              <span class="dk-bolum__no" aria-hidden="true">3</span>
-              <span>Tarihler</span>
-            </legend>
-            <div class="maas-bes-satir">
-              <div class="maas-alan">
-                <label for="dk-baslama">Memuriyete başlama tarihi *</label>
-                <input id="dk-baslama" name="baslamaTarihi" type="date" value={varsayilanGirdi.baslamaTarihi} required />
-                <p class="maas-not">Aday memur başlangıcı veya sözleşmeliden kadroya geçiş tarihi.</p>
+                <div class="maas-alan">
+                  <label for="dk-maas-profil">Maaş farkı karşılaştırma profili</label>
+                  <select id="dk-maas-profil" name="maasProfil">
+                    <option value="bekar" selected>Bekâr, çocuksuz, sendika/BES yok (standart taban)</option>
+                    <option value="evli">Evli (eş çalışmıyor), 2 çocuk, sendikalı</option>
+                  </select>
+                </div>
               </div>
-              <div class="maas-alan">
-                <label for="dk-hesap">Hesap tarihi *</label>
-                <input id="dk-hesap" name="hesapTarihi" type="date" value={varsayilanGirdi.hesapTarihi} required />
-                <p class="maas-not">Bugünkü durumunuz veya ileri bir terfi tarihi.</p>
-              </div>
-            </div>
-          </fieldset>
 
-          <fieldset class="dk-bolum">
-            <legend>
-              <span class="dk-bolum__no" aria-hidden="true">4</span>
-              <span>Memuriyetten önceki süreler</span>
-            </legend>
-            <div class="maas-bes-satir">
-              <div class="maas-alan">
-                <label for="dk-asker-ay">Memuriyetten önce askerlik (ay)</label>
-                <input id="dk-asker-ay" name="askerAy" type="number" min="0" max="48" value={varsayilanGirdi.askerlik?.ay ?? 0} />
-              </div>
-              <div class="maas-alan">
-                <label for="dk-asker-gun">Askerlik (artık gün)</label>
-                <input id="dk-asker-gun" name="askerGun" type="number" min="0" max="29" value={varsayilanGirdi.askerlik?.gun ?? 0} />
-              </div>
-            </div>
-            <p class="maas-not">Terhis belgesindeki fiilî süre (657 m. 84; borçlanma şartı aranmaz).</p>
-
-            <div class="dk-hizmetler">
-              <div class="dk-hizmetler__baslik">
-                <span>Sayılan önceki hizmetler (4/B sözleşmeli, özel sektör vb.)</span>
-                <button type="button" class="btn btn--quiet btn--kucuk" data-dk-hizmet-ekle>+ Hizmet ekle</button>
-              </div>
-              <div class="dk-hizmetler__liste" data-dk-hizmet-liste></div>
-              <p class="maas-not">
-                Kamuda sözleşmeli hizmetin tamamı (1/1), özel sektörde mesleki sürelerin 3/4’ü (en fazla 12 yıl) sayılır (657 m. 36/C).
-              </p>
-            </div>
-          </fieldset>
-
-          <fieldset class="dk-bolum">
-            <legend>
-              <span class="dk-bolum__no" aria-hidden="true">5</span>
-              <span>Sayılmayan süreler ve disiplin (m. 64/4 &amp; m. 125/D)</span>
-            </legend>
-            <div class="maas-bes-satir">
-              <div class="maas-alan">
-                <label for="dk-izin-ay">Aylıksız izin (ay)</label>
-                <input id="dk-izin-ay" name="izinAy" type="number" min="0" max="240" value="0" />
-              </div>
-              <div class="maas-alan">
-                <label for="dk-izin-gun">Aylıksız izin (gün)</label>
-                <input id="dk-izin-gun" name="izinGun" type="number" min="0" max="29" value="0" />
-              </div>
-            </div>
-            <p class="maas-not">
-              Doğum veya evlat edinme nedeniyle 10.02.2018 sonrası kullanılan aylıksız izinler sayıldığından buraya yazmayın (657 m. 36/C-8).
-            </p>
-
-            <div class="maas-bes-satir">
-              <div class="maas-alan">
-                <label for="dk-son-ceza">Son disiplin cezası tarihi</label>
-                <input id="dk-son-ceza" name="sonCezaTarihi" type="date" value="" />
-              </div>
-              <div class="maas-alan">
-                <label for="dk-durdurma">Kademe durdurma cezası (yıl)</label>
-                <input id="dk-durdurma" name="durdurmaYili" type="number" min="0" max="9" value="0" />
-              </div>
-            </div>
-
-            <div class="maas-bes-satir">
-              <div class="maas-alan">
-                <label for="dk-bir-derece">2005 / 2016 ilave 1 derece hakkı</label>
-                <select id="dk-bir-derece" name="birDerece">
-                  <option value="otomatik" selected>Tarihe göre otomatik uygula (5289 / 2016 TİS)</option>
-                  <option value="yok">Uygulama (hesaba katma)</option>
-                </select>
-              </div>
-              <div class="maas-alan">
-                <label for="dk-disiplin-kademe">8 yılda 1 kademe (m. 64/4)</label>
-                <select id="dk-disiplin-kademe" name="disiplinKademesi">
-                  <option value="evet" selected>Evet, ceza yoksa otomatik ekle</option>
-                  <option value="hayir">Hayır, hesaba katma</option>
-                </select>
-              </div>
-            </div>
-          </fieldset>
-
-          <details class="dk-ek-detay">
-            <summary>Diğer özel durumlar (kalkınmada öncelikli yöre, hazırlık sınıfı, 2011 öncesi ilk dönem)</summary>
-            <div class="dk-ek-detay__ic">
               <div class="maas-bes-satir">
                 <div class="maas-alan">
                   <label for="dk-yore">Kalkınmada öncelikli yöre zorunlu hizmet (tam yıl)</label>
@@ -552,6 +663,52 @@ const veri = {
           <ul class="dk-notlar" data-dk-notlar>
             {ilkSonuc.notlar.map((n) => <li>{n}</li>)}
           </ul>
+        </section>
+
+        <section
+          class="panel"
+          aria-labelledby="dk-gecis-baslik"
+          data-dk-gecis-panel
+          data-solid
+          hidden={!ilkSonuc.kadroyaGecisOzeti}
+        >
+          <div class="panel__head">
+            <h2 id="dk-gecis-baslik">Sözleşmeliden (4/B) Kadroya Geçiş İntibakı</h2>
+            <span class="chip dk-rozet--tamam" data-dk-gecis-dayanak>
+              {ilkSonuc.kadroyaGecisOzeti?.dayanakEtiketi ?? '7433 s.K. (Geçici m. 48)'}
+            </span>
+          </div>
+          <div class="sonuc__ana">
+            <span class="sonuc__etiket">Kadroya geçiş tarihindeki başlangıç derece ve kademesi</span>
+            <p class="sonuc__deger num" data-dk-gecis-derece>
+              {ilkSonuc.kadroyaGecisOzeti
+                ? `${ilkSonuc.kadroyaGecisOzeti.gecisDerece} / ${ilkSonuc.kadroyaGecisOzeti.gecisKademe}`
+                : '—'}
+            </p>
+            <p class="dk-ozet-metin" data-dk-gecis-ilave>
+              {ilkSonuc.kadroyaGecisOzeti?.ilaveDereceAciklama ?? ''}
+            </p>
+          </div>
+          <dl class="sonuc__satirlar">
+            <div>
+              <dt>Sayılan 4/B hizmet süresi</dt>
+              <dd class="num" data-dk-gecis-sure>
+                {ilkSonuc.kadroyaGecisOzeti ? sureMetni(ilkSonuc.kadroyaGecisOzeti.sozlesmeliSure) : '—'}
+              </dd>
+            </div>
+            <div>
+              <dt>Geçiş anı aylık göstergesi</dt>
+              <dd class="num" data-dk-gecis-gosterge>
+                {ilkSonuc.kadroyaGecisOzeti?.gecisGosterge ?? '—'}
+              </dd>
+            </div>
+            <div>
+              <dt>7537 s.K. Geçici m. 52 (8 yıl)</dt>
+              <dd data-dk-gecis-7537>
+                {ilkSonuc.kadroyaGecisOzeti?.gecici52Uygulandi ? '4/B süresi 8 yıl kademesine sayıldı' : '—'}
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <section
@@ -685,6 +842,61 @@ const veri = {
                 </td>
                 <td class="num" data-etiket="Mevcuta göre aylık fark">{farkYaz(s.aylikFark)}</td>
                 <td class="num" data-etiket="Yıllık etki">{farkYaz(s.yillikFark)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Kariyer ve Üst Öğrenim Yükseltme Önerileri (Aylık & Yıllık Maaş Katkısı) -->
+    <section
+      class="panel"
+      aria-labelledby="dk-oneri-baslik"
+      data-dk-oneri-panel
+      data-solid
+      hidden={ilkOneriler.length === 0}
+    >
+      <div class="panel__head">
+        <div>
+          <h2 id="dk-oneri-baslik">Kariyer ve Üst Öğrenim Yükseltme Önerileri</h2>
+          <p class="panel__not" data-dk-oneri-alt>
+            Mevcut öğrenim ve görev durumunuza göre kanunda ilave derece, tavan açılışı ve maaş artışı sağlayan adımlar
+          </p>
+        </div>
+        <span class="chip num" data-dk-oneri-sayac>{ilkOneriler.length} öneri</span>
+      </div>
+      <div class="maas-tablo" role="region" tabindex="0" aria-labelledby="dk-oneri-baslik">
+        <table class="grid grid--sayi veri-tablo veri-tablo--metin">
+          <thead>
+            <tr>
+              <th scope="col">Öneri / Yükseltme</th>
+              <th scope="col">Kazanım &amp; Dayanak</th>
+              <th scope="col">Yeni Derece / Gösterge</th>
+              <th scope="col">Aylık net katkı</th>
+              <th scope="col">Yıllık net katkı</th>
+              <th scope="col">Açıklama</th>
+            </tr>
+          </thead>
+          <tbody data-dk-oneri-tbody>
+            {ilkOneriler.map((o) => (
+              <tr>
+                <th scope="row">{o.baslik}</th>
+                <td data-etiket="Kazanım & Dayanak">
+                  <strong>{o.kazanim}</strong> ({o.dayanak})
+                </td>
+                <td class="num" data-etiket="Yeni Derece / Gösterge">
+                  {o.yeniDereceKademe} (Göst. {o.yeniGosterge}{o.yeniEkGosterge !== null ? ` · Ek ${o.yeniEkGosterge}` : ''})
+                </td>
+                <td class="num" data-etiket="Aylık net katkı">
+                  <strong>{katkiYaz(o.aylikKatki, '/ay')}</strong>
+                </td>
+                <td class="num" data-etiket="Yıllık net katkı">
+                  <strong>{katkiYaz(o.yillikKatki, '/yıl')}</strong>
+                </td>
+                <td data-etiket="Açıklama">
+                  {o.aciklama}{o.uyari ? ` Not: ${o.uyari}` : ''}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -845,6 +1057,26 @@ const veri = {
           </li>
         </ul>
 
+        <h3>Sözleşmeliden Kadroya Geçiş (7433 Geçici m. 48 &amp; 7537 Geçici m. 52) ve İlave 1 Derece Kuralı</h3>
+        <ul>
+          <li>
+            <strong>4/B sürelerinin sayılması:</strong> 7433 sayılı Kanun (Geçici m. 48), 657 m. 4/B (3+1), 6495 sayılı Kanun
+            (Geçici m. 41) ve 632 sayılı KHK (Geçici m. 37) kapsamında kadroya geçenlerin sözleşmeli hizmet sürelerinin tamamı
+            1/1 oranında kazanılmış hak aylık derece/kademesinde değerlendirilir.
+          </li>
+          <li>
+            <strong>8 yıl disiplin kademesi (7537 Geçici m. 52):</strong> 27.12.2024 tarihli 7537 sayılı Kanun ile 657’ye
+            eklenen Geçici 52. madde uyarınca, kadroya geçişten önceki sözleşmeli süreler 657 m. 64/4 kapsamındaki 8 yıllık
+            cezasız hizmet hesabında da dikkate alınır.
+          </li>
+          <li>
+            <strong>İlave 1 derece (bir defaya mahsus):</strong>{' '}
+            {ILAVE_DERECE_KANUNLARI.map(k => k.ad).join(', ')} düzenlemelerinden <strong>en fazla bir kez</strong>{' '}
+            yararlanılabilir. Daha önce 458 KHK veya 5289 s.K.’dan yararlananlar 2016 TİS m. 28’den yararlanamaz; 15.01.2016
+            tarihinde 4/B sözleşmeli statüde olanlara ise Danıştay İDDK içtihatları uyarınca ilave 1 derece uygulanmaz.
+          </li>
+        </ul>
+
         <h3>657 s.K. m. 36/A Öğrenim Durumuna Göre Giriş ve Tavan Tablosu</h3>
       </div>
 
@@ -888,6 +1120,10 @@ const veri = {
             </a>
           </li>
           <li>
+            <a href="/sozlesmeliden-kadroya-gecis-derece-kademe-hesaplama-ornegi/">
+              Sözleşmeliden Kadroya Geçişte Derece ve Kademe Hesabı (7433 &amp; 7537 Örnekli Rehber)
+            </a>{' '}
+            ·{' '}
             <a href="/derece-kademe-hesaplama-araci-emsale-takilma-ve-maas-farki-yayinda/">
               Derece ve Kademe Hesaplama Rehberi &amp; Tanıtım Haberi
             </a>{' '}

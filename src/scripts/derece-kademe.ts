@@ -3,11 +3,13 @@ import {
   OGRENIM_DURUMLARI,
   dereceSonKademe,
   hesaplaDereceKademe,
+  hesaplaYukseltmeOnerileri,
   sureMetni,
   tarihTr,
   unvanAsamaMaasFarklari,
   type DereceKademeGirdisi,
   type DereceKademeSonucu,
+  type KadroyaGecisDayanakKodu,
   type OncekiHizmetTanimi,
 } from '../lib/derece-kademe';
 import { tl } from '../lib/bicim';
@@ -34,6 +36,14 @@ function init(kok: HTMLElement) {
   const form = kok.querySelector<HTMLFormElement>('#dk-form')!;
 
   const el = <T extends HTMLElement>(sel: string) => kok.querySelector<T>(sel)!;
+  const sozlesmeliAlan = el<HTMLElement>('[data-dk-sozlesmeli-alan]');
+  const sozBaslamaInput = el<HTMLInputElement>('#dk-sozlesmeli-baslama');
+  const gecisDayanakSelect = el<HTMLSelectElement>('#dk-gecis-dayanagi');
+  const sozBoslukAyInput = el<HTMLInputElement>('#dk-sozlesmeli-bosluk-ay');
+  const sozBoslukGunInput = el<HTMLInputElement>('#dk-sozlesmeli-bosluk-gun');
+  const baslamaEtiketEl = el<HTMLElement>('[data-dk-baslama-etiket]');
+  const baslamaNotEl = el<HTMLElement>('[data-dk-baslama-not]');
+
   const ogrenimSelect = el<HTMLSelectElement>('#dk-ogrenim');
   const ogrenimNot = el<HTMLElement>('[data-dk-ogrenim-not]');
   const ustAlan = el<HTMLElement>('[data-dk-ust-alan]');
@@ -42,6 +52,13 @@ function init(kok: HTMLElement) {
   const altYilInput = el<HTMLInputElement>('#dk-alt-yil');
   const lisansustuKap = el<HTMLElement>('[data-dk-lisansustu-kap]');
   const lisansustuSelect = el<HTMLSelectElement>('#dk-lisansustu');
+
+  const bolum1 = el<HTMLDetailsElement>('[data-dk-bolum="1"]');
+  const bolum2 = el<HTMLDetailsElement>('[data-dk-bolum="2"]');
+  const bolum3 = el<HTMLDetailsElement>('[data-dk-bolum="3"]');
+  const bolumOzet1 = el<HTMLElement>('[data-dk-bolum-ozet="1"]');
+  const bolumOzet2 = el<HTMLElement>('[data-dk-bolum-ozet="2"]');
+  const bolumOzet3 = el<HTMLElement>('[data-dk-bolum-ozet="3"]');
 
   const meslekSelect = el<HTMLSelectElement>('#dk-meslek');
   const ogretmenKap = el<HTMLElement>('[data-dk-ogretmen-kap]');
@@ -96,11 +113,23 @@ function init(kok: HTMLElement) {
   const emsalTbody = el<HTMLTableSectionElement>('[data-dk-emsal-tbody]');
   const emsalAskerlikEl = el<HTMLElement>('[data-dk-emsal-askerlik]');
 
+  const gecisPanel = el<HTMLElement>('[data-dk-gecis-panel]');
+  const gecisDayanakEl = el<HTMLElement>('[data-dk-gecis-dayanak]');
+  const gecisDereceEl = el<HTMLElement>('[data-dk-gecis-derece]');
+  const gecisIlaveEl = el<HTMLElement>('[data-dk-gecis-ilave]');
+  const gecisSureEl = el<HTMLElement>('[data-dk-gecis-sure]');
+  const gecisGostergeEl = el<HTMLElement>('[data-dk-gecis-gosterge]');
+  const gecis7537El = el<HTMLElement>('[data-dk-gecis-7537]');
+
   const maasPanel = el<HTMLElement>('[data-dk-maas-panel]');
   const maasBaslikEl = el<HTMLElement>('[data-dk-maas-baslik]');
   const maasAltEl = el<HTMLElement>('[data-dk-maas-alt]');
   const bordroLinkEl = el<HTMLAnchorElement>('[data-dk-bordro-link]');
   const maasTbody = el<HTMLTableSectionElement>('[data-dk-maas-tbody]');
+
+  const oneriPanel = el<HTMLElement>('[data-dk-oneri-panel]');
+  const oneriSayacEl = el<HTMLElement>('[data-dk-oneri-sayac]');
+  const oneriTbody = el<HTMLTableSectionElement>('[data-dk-oneri-tbody]');
 
   const adimlarTbody = el<HTMLTableSectionElement>('[data-dk-adimlar-tbody]');
   const takvimSayacEl = el<HTMLElement>('[data-dk-takvim-sayac]');
@@ -111,13 +140,18 @@ function init(kok: HTMLElement) {
   const paylasBtn = el<HTMLButtonElement>('[data-dk-paylas]');
   const csvBtn = el<HTMLButtonElement>('[data-dk-csv]');
   const sifirlaBtn = el<HTMLButtonElement>('[data-dk-sifirla]');
-  const ornekBtn = el<HTMLButtonElement>('[data-dk-ornek="emsal"]');
+  const emsalOrnekBtn = el<HTMLButtonElement>('[data-dk-ornek="emsal"]');
+  const sozOrnekBtn = el<HTMLButtonElement>('[data-dk-ornek="sozlesmeli"]');
 
   let takvimFiltre: 'hepsi' | 'gelecek' | 'gecmis' = 'hepsi';
   let sonSonuc: DereceKademeSonucu | null = null;
 
   const zamanSecili = () =>
     form.querySelector<HTMLInputElement>('input[name="zaman"]:checked')?.value === 'memurken';
+  const calismaTuruSecili = (): 'kadrolu' | 'sozlesmeli-kadro' =>
+    form.querySelector<HTMLInputElement>('input[name="calismaTuru"]:checked')?.value === 'sozlesmeli-kadro'
+      ? 'sozlesmeli-kadro'
+      : 'kadrolu';
 
   const sayi = (v: string, max = 999) => {
     const n = Math.floor(Number(String(v || '').trim()));
@@ -130,6 +164,12 @@ function init(kok: HTMLElement) {
     return `${n > 0 ? '+' : '−'}${tl(Math.abs(n))}`;
   }
 
+  function katkiYaz(n: number | null, ek = ''): string {
+    if (n === null) return '—';
+    if (n === 0) return '0,00 TL';
+    return `${n > 0 ? '+' : '−'}${tl(Math.abs(n))}${ek}`;
+  }
+
   function hucreOlustur(tag: 'th' | 'td', text: string, opts?: { className?: string; etiket?: string; scope?: string }) {
     const c = document.createElement(tag);
     if (opts?.scope) c.setAttribute('scope', opts.scope);
@@ -140,6 +180,13 @@ function init(kok: HTMLElement) {
   }
 
   function kosulluAlanlariGuncelle() {
+    const sozlesmeli = calismaTuruSecili() === 'sozlesmeli-kadro';
+    sozlesmeliAlan.hidden = !sozlesmeli;
+    baslamaEtiketEl.textContent = sozlesmeli ? 'Kadroya (4/A) geçiş tarihi *' : 'Memuriyete başlama tarihi *';
+    baslamaNotEl.textContent = sozlesmeli
+      ? 'Sözleşmeli (4/B) pozisyondan kadroya atandığınız tarih.'
+      : 'Aday memur olarak ilk kadrolu göreve başlama tarihiniz.';
+
     const ogr = OGRENIM_DURUMLARI.find(o => o.id === ogrenimSelect.value);
     if (ogr) {
       ogrenimNot.textContent = `Giriş ${ogr.giris[0]}. derecenin ${ogr.giris[1]}. kademesi · yükselebilecek derece ${ogr.tavan}. derecenin ${dereceSonKademe(ogr.tavan)}. kademesi (657 s.K. m. 36/A)`;
@@ -152,7 +199,26 @@ function init(kok: HTMLElement) {
     ogretmenKap.hidden = !gorev.kariyer;
     yeterlikKap.hidden = !(gorev.yeterlik && dortYil);
     hafizKap.hidden = !gorev.hafiz;
-    ilkDonemKap.hidden = !(baslamaInput.value && baslamaInput.value < '2011-02-25');
+    const ilkRefTarih = sozlesmeli ? sozBaslamaInput.value || baslamaInput.value : baslamaInput.value;
+    ilkDonemKap.hidden = !(ilkRefTarih && ilkRefTarih < '2011-02-25');
+  }
+
+  function bolumOzetleriniGuncelle(g: DereceKademeGirdisi) {
+    const ogrAd = ogrenimSelect.selectedOptions[0]?.textContent?.split('(')[0]?.trim() ?? g.ogrenim;
+    const unvanAd = unvanSelect.value ? unvanSelect.selectedOptions[0]?.textContent ?? 'Ünvanlı' : 'Ünvan seçilmedi';
+    if (g.calismaTuru === 'sozlesmeli-kadro') {
+      bolumOzet1.textContent = `4/B → Kadro (${tarihTr(g.sozlesmeliBaslamaTarihi)} → ${tarihTr(g.baslamaTarihi)}) · ${ogrAd} · ${unvanAd}`;
+    } else {
+      bolumOzet1.textContent = `Kadrolu memur · ${ogrAd} · ${unvanAd} · Başlama ${tarihTr(g.baslamaTarihi)}`;
+    }
+
+    const luAd = lisansustuSelect.selectedOptions[0]?.textContent?.split('(')[0]?.trim() ?? 'Yok';
+    const gorevAd = meslekSelect.value === 'yok' ? 'Standart görev grubu' : meslekSelect.selectedOptions[0]?.textContent?.split('(')[0]?.trim() ?? '';
+    bolumOzet2.textContent = `${g.ustOgrenimMemuriyette ? 'Memurken üst öğrenim (emsal)' : 'Göreve başlamadan önce'} · Lisansüstü: ${luAd} · ${gorevAd}`;
+
+    const birDerAd = g.birDerece === 'once-aldi' ? 'Mükerrer yok' : g.birDerece === 'yok' ? 'Kapalı' : 'Otomatik';
+    const disAd = g.disiplinKademesiModu === 'kapali' ? 'Kapalı' : g.disiplinKademesiModu === 'yalniz-kadrolu' ? 'Yalnız kadrolu' : 'Otomatik';
+    bolumOzet3.textContent = `${kanunSelect.value} · İlave 1 der.: ${birDerAd} · 8 yıl disiplin: ${disAd}${g.oncekiHizmetler?.length ? ` · +${g.oncekiHizmetler.length} ek hizmet` : ''}`;
   }
 
   function unvanKosullariniGuncelle(koru?: string) {
@@ -233,8 +299,16 @@ function init(kok: HTMLElement) {
       ay: sayi(sat.querySelector<HTMLInputElement>('[data-dk-hizmet-ay]')!.value, 11),
       gun: sayi(sat.querySelector<HTMLInputElement>('[data-dk-hizmet-gun]')!.value, 29),
     }));
+    const disVal = disiplinSelect.value as 'tumu' | 'yalniz-kadrolu' | 'kapali';
 
     return {
+      calismaTuru: calismaTuruSecili(),
+      sozlesmeliBaslamaTarihi: sozBaslamaInput.value,
+      kadroyaGecisDayanagi: gecisDayanakSelect.value as KadroyaGecisDayanakKodu,
+      sozlesmeliBosluk: {
+        ay: sayi(sozBoslukAyInput.value, 120),
+        gun: sayi(sozBoslukGunInput.value, 29),
+      },
       ogrenim: ogrenimSelect.value,
       baslamaTarihi: baslamaInput.value,
       hesapTarihi: hesapInput.value,
@@ -252,8 +326,9 @@ function init(kok: HTMLElement) {
       ayliksizIzin: { ay: sayi(izinAyInput.value, 240), gun: sayi(izinGunInput.value, 29) },
       durdurmaYili: sayi(durdurmaInput.value, 9),
       sonCezaTarihi: sonCezaInput.value || undefined,
-      birDerece: birDereceSelect.value as 'otomatik' | 'yok',
-      disiplinKademesi: disiplinSelect.value !== 'hayir',
+      birDerece: birDereceSelect.value as 'otomatik' | 'once-aldi' | 'yok',
+      disiplinKademesi: disVal !== 'kapali',
+      disiplinKademesiModu: disVal,
       ilkDonemYili: sayi(ilkDonemInput.value, 8),
       oncelikliYoreYili: sayi(yoreInput.value, 40),
       fazlaOgrenimYili: sayi(fazlaYilInput.value, 3),
@@ -299,6 +374,7 @@ function init(kok: HTMLElement) {
   function hesapla(kullaniciEtkilesimi = false) {
     kosulluAlanlariGuncelle();
     const g = girdiOku();
+    bolumOzetleriniGuncelle(g);
     const r = hesaplaDereceKademe(g);
 
     if (r.hata) {
@@ -329,6 +405,24 @@ function init(kok: HTMLElement) {
         return li;
       }),
     );
+
+    // Sözleşmeliden kadroya geçiş özeti paneli
+    if (r.kadroyaGecisOzeti) {
+      const kgo = r.kadroyaGecisOzeti;
+      gecisPanel.hidden = false;
+      gecisDayanakEl.textContent = kgo.dayanakEtiketi;
+      gecisDereceEl.textContent = `${kgo.gecisDerece} / ${kgo.gecisKademe}`;
+      gecisIlaveEl.textContent = kgo.ilaveDereceAciklama;
+      gecisSureEl.textContent = sureMetni(kgo.sozlesmeliSure);
+      gecisGostergeEl.textContent = String(kgo.gecisGosterge);
+      gecis7537El.textContent = kgo.gecici52Uygulandi
+        ? '4/B süresi 8 yıl kademesine sayıldı'
+        : kgo.dayanakKodu === 'diger'
+          ? 'Açıktan atamada genel 8 yıl kuralı uygulanır'
+          : 'Yalnız kadrolu süreden veya kapalı';
+    } else {
+      gecisPanel.hidden = true;
+    }
 
     // Emsal analizi paneli
     if (r.emsalAnalizi) {
@@ -387,17 +481,18 @@ function init(kok: HTMLElement) {
       }),
     );
 
-    // Ünvan bazlı maaş farkı paneli
+    // Ünvan bazlı maaş farkı paneli & Kariyer/öğrenim yükseltme önerileri
     const unvanKod = Number(unvanSelect.value);
     const unvan = Number.isFinite(unvanKod) && unvanKod > 0 ? veri.unvanlar.find((u) => u.kod === unvanKod) : null;
+    const ogr = OGRENIM_DURUMLARI.find((o) => o.id === g.ogrenim);
+    const mezuniyet: 1 | 2 = ogr?.duzey === 'yuksek' ? 1 : 2;
+    const kanun = kanunSelect.value === '5434' ? 5434 : 5510;
+    const gorevYeri = (gorevYeriSelect.value || 'buyuksehir') as 'istanbul' | 'buyuksehir' | 'diger';
+    const evliAile = maasProfilSelect.value === 'evli';
+    const unvanKosulu = unvanKosulKap.hidden ? undefined : unvanKosulSelect.value || undefined;
+
     if (unvan) {
       maasPanel.hidden = false;
-      const ogr = OGRENIM_DURUMLARI.find((o) => o.id === g.ogrenim);
-      const mezuniyet: 1 | 2 = ogr?.duzey === 'yuksek' ? 1 : 2;
-      const kanun = kanunSelect.value === '5434' ? 5434 : 5510;
-      const gorevYeri = (gorevYeriSelect.value || 'buyuksehir') as 'istanbul' | 'buyuksehir' | 'diger';
-      const evliAile = maasProfilSelect.value === 'evli';
-      const unvanKosulu = unvanKosulKap.hidden ? undefined : unvanKosulSelect.value || undefined;
 
       const farklar = unvanAsamaMaasFarklari({
         donemBaslangic: veri.donem,
@@ -463,6 +558,66 @@ function init(kok: HTMLElement) {
       ekGostergeEl.textContent = '—';
     }
 
+    const oneriler = hesaplaYukseltmeOnerileri(
+      g,
+      r,
+      unvan
+        ? {
+            donemBaslangic: veri.donem,
+            unvanKod: unvan.kod,
+            unvanAd: unvan.ad,
+            unvanKosulu,
+            mezuniyet,
+            kanun,
+            gorevYeri,
+            evliAile,
+            k: veri.k,
+            p: veri.parametreler,
+            dereceler: veri.dereceler,
+          }
+        : null,
+    );
+    oneriPanel.hidden = oneriler.length === 0;
+    oneriSayacEl.textContent = `${oneriler.length} öneri`;
+    oneriTbody.replaceChildren(
+      ...oneriler.map((o) => {
+        const tr = document.createElement('tr');
+        const kazanimTd = document.createElement('td');
+        kazanimTd.dataset.etiket = 'Kazanım & Dayanak';
+        const kazanimB = document.createElement('strong');
+        kazanimB.textContent = o.kazanim;
+        kazanimTd.append(kazanimB, ` (${o.dayanak})`);
+
+        const aylikTd = document.createElement('td');
+        aylikTd.className = 'num';
+        aylikTd.dataset.etiket = 'Aylık net katkı';
+        const aylikB = document.createElement('strong');
+        aylikB.textContent = katkiYaz(o.aylikKatki, '/ay');
+        aylikTd.append(aylikB);
+
+        const yillikTd = document.createElement('td');
+        yillikTd.className = 'num';
+        yillikTd.dataset.etiket = 'Yıllık net katkı';
+        const yillikB = document.createElement('strong');
+        yillikB.textContent = katkiYaz(o.yillikKatki, '/yıl');
+        yillikTd.append(yillikB);
+
+        tr.append(
+          hucreOlustur('th', o.baslik, { scope: 'row' }),
+          kazanimTd,
+          hucreOlustur(
+            'td',
+            `${o.yeniDereceKademe} (Göst. ${o.yeniGosterge}${o.yeniEkGosterge !== null ? ` · Ek ${o.yeniEkGosterge}` : ''})`,
+            { className: 'num', etiket: 'Yeni Derece / Gösterge' },
+          ),
+          aylikTd,
+          yillikTd,
+          hucreOlustur('td', `${o.aciklama}${o.uyari ? ` Not: ${o.uyari}` : ''}`, { etiket: 'Açıklama' }),
+        );
+        return tr;
+      }),
+    );
+
     takvimCiz(r);
 
     // 657 m. 43 gösterge matrisinde aktif derece/kademe hücresini vurgula
@@ -474,9 +629,10 @@ function init(kok: HTMLElement) {
     if (kullaniciEtkilesimi) aracSonucu(form);
   }
 
-  function ornekYukle(tur: 'emsal' | 'varsayilan') {
+  function ornekYukle(tur: 'emsal' | 'sozlesmeli' | 'varsayilan') {
     hizmetListe.replaceChildren();
     if (tur === 'emsal') {
+      form.querySelector<HTMLInputElement>('input[name="calismaTuru"][value="kadrolu"]')!.checked = true;
       ogrenimSelect.value = 'yuksek-4';
       form.querySelector<HTMLInputElement>('input[name="zaman"][value="memurken"]')!.checked = true;
       ilkOgrenimSelect.value = 'lise';
@@ -496,12 +652,48 @@ function init(kok: HTMLElement) {
       durdurmaInput.value = '0';
       sonCezaInput.value = '';
       birDereceSelect.value = 'otomatik';
-      disiplinSelect.value = 'evet';
+      disiplinSelect.value = 'tumu';
       yoreInput.value = '0';
       fazlaYilInput.value = '0';
       digerKademeInput.value = '0';
+      bolum1.open = true;
+      bolum2.open = true;
+      bolum3.open = false;
+    } else if (tur === 'sozlesmeli') {
+      form.querySelector<HTMLInputElement>('input[name="calismaTuru"][value="sozlesmeli-kadro"]')!.checked = true;
+      sozBaslamaInput.value = '2017-03-01';
+      gecisDayanakSelect.value = '7433';
+      sozBoslukAyInput.value = '0';
+      sozBoslukGunInput.value = '0';
+      ogrenimSelect.value = 'yuksek-2';
+      form.querySelector<HTMLInputElement>('input[name="zaman"][value="once"]')!.checked = true;
+      baslamaInput.value = '2023-03-01';
+      hesapInput.value = '2026-12-01';
+      askerAyInput.value = '12';
+      askerGunInput.value = '0';
+      izinAyInput.value = '0';
+      izinGunInput.value = '0';
+      durdurmaInput.value = '0';
+      sonCezaInput.value = '';
+      meslekSelect.value = 'yok';
+      lisansustuSelect.value = 'yok';
+      birDereceSelect.value = 'otomatik';
+      disiplinSelect.value = 'tumu';
+      const zk = veri.unvanlar.find((u) => u.ad === 'Zabıt Katibi');
+      unvanSelect.value = String(zk?.kod ?? veri.varsayilanUnvanKod);
+      unvanKosullariniGuncelle();
+      bolum1.open = true;
+      bolum2.open = false;
+      bolum3.open = false;
     } else {
       const d = veri.varsayilanGirdi;
+      form.querySelector<HTMLInputElement>(
+        `input[name="calismaTuru"][value="${d.calismaTuru === 'sozlesmeli-kadro' ? 'sozlesmeli-kadro' : 'kadrolu'}"]`,
+      )!.checked = true;
+      sozBaslamaInput.value = d.sozlesmeliBaslamaTarihi ?? '2017-03-01';
+      gecisDayanakSelect.value = d.kadroyaGecisDayanagi ?? '7433';
+      sozBoslukAyInput.value = String(d.sozlesmeliBosluk?.ay ?? 0);
+      sozBoslukGunInput.value = String(d.sozlesmeliBosluk?.gun ?? 0);
       ogrenimSelect.value = d.ogrenim;
       form.querySelector<HTMLInputElement>(`input[name="zaman"][value="${d.ustOgrenimMemuriyette ? 'memurken' : 'once'}"]`)!.checked = true;
       ilkOgrenimSelect.value = d.ilkOgrenim ?? 'lise';
@@ -511,9 +703,19 @@ function init(kok: HTMLElement) {
       hesapInput.value = d.hesapTarihi;
       askerAyInput.value = String(d.askerlik?.ay ?? 0);
       askerGunInput.value = String(d.askerlik?.gun ?? 0);
+      izinAyInput.value = '0';
+      izinGunInput.value = '0';
+      durdurmaInput.value = '0';
+      sonCezaInput.value = '';
       meslekSelect.value = d.meslek ?? 'yok';
+      lisansustuSelect.value = d.lisansustu ?? 'yok';
+      birDereceSelect.value = 'otomatik';
+      disiplinSelect.value = 'tumu';
       unvanSelect.value = String(veri.varsayilanUnvanKod);
       unvanKosullariniGuncelle();
+      bolum1.open = true;
+      bolum2.open = false;
+      bolum3.open = false;
     }
     hesapla(true);
   }
@@ -525,10 +727,19 @@ function init(kok: HTMLElement) {
       const v = q.get(key);
       if (v !== null) el.value = v;
     };
+    const statu = q.get('statu');
+    if (statu === 'kadrolu' || statu === 'sozlesmeli-kadro') {
+      form.querySelector<HTMLInputElement>(`input[name="calismaTuru"][value="${statu}"]`)!.checked = true;
+    }
+    setVal(sozBaslamaInput, 'sozBaslama');
+    setVal(gecisDayanakSelect, 'dayanak');
+    setVal(sozBoslukAyInput, 'sozBoslukAy');
+    setVal(sozBoslukGunInput, 'sozBoslukGun');
     setVal(ogrenimSelect, 'ogrenim');
     const z = q.get('zaman');
     if (z === 'once' || z === 'memurken') {
       form.querySelector<HTMLInputElement>(`input[name="zaman"][value="${z}"]`)!.checked = true;
+      if (z === 'memurken') bolum2.open = true;
     }
     setVal(ilkOgrenimSelect, 'ilkOgrenim');
     setVal(ustBitirmeInput, 'ustBitirme');
@@ -547,18 +758,42 @@ function init(kok: HTMLElement) {
     setVal(sonCezaInput, 'sonCeza');
     setVal(durdurmaInput, 'durdurma');
     setVal(birDereceSelect, 'birDerece');
-    setVal(disiplinSelect, 'disiplin');
+    const dis = q.get('disiplin');
+    if (dis === 'evet') disiplinSelect.value = 'tumu';
+    else if (dis === 'hayir') disiplinSelect.value = 'kapali';
+    else if (dis === 'tumu' || dis === 'yalniz-kadrolu' || dis === 'kapali') disiplinSelect.value = dis;
     if (q.has('unvan')) unvanSelect.value = q.get('unvan')!;
     unvanKosullariniGuncelle(q.get('unvanKosulu') ?? undefined);
     setVal(kanunSelect, 'kanun');
     setVal(gorevYeriSelect, 'gorevYeri');
     setVal(maasProfilSelect, 'profil');
+    if (q.has('lisansustu') || q.has('meslek') || q.has('kariyer') || q.has('yeterlik') || q.has('hafiz')) {
+      bolum2.open = true;
+    }
+    if (q.has('izinAy') || q.has('durdurma') || q.has('birDerece') || q.has('disiplin') || q.has('sonCeza')) {
+      bolum3.open = true;
+    }
     return true;
   }
 
   function paylasimAdresi(): string {
     const u = new URL(location.href);
     const p = u.searchParams;
+    const tur = calismaTuruSecili();
+    p.set('statu', tur);
+    if (tur === 'sozlesmeli-kadro') {
+      p.set('sozBaslama', sozBaslamaInput.value);
+      p.set('dayanak', gecisDayanakSelect.value);
+      if (sayi(sozBoslukAyInput.value, 120) > 0) p.set('sozBoslukAy', sozBoslukAyInput.value);
+      else p.delete('sozBoslukAy');
+      if (sayi(sozBoslukGunInput.value, 29) > 0) p.set('sozBoslukGun', sozBoslukGunInput.value);
+      else p.delete('sozBoslukGun');
+    } else {
+      p.delete('sozBaslama');
+      p.delete('dayanak');
+      p.delete('sozBoslukAy');
+      p.delete('sozBoslukGun');
+    }
     p.set('ogrenim', ogrenimSelect.value);
     p.set('zaman', zamanSecili() ? 'memurken' : 'once');
     if (zamanSecili()) {
@@ -596,6 +831,15 @@ function init(kok: HTMLElement) {
     if (e.target === unvanSelect) return;
     hesapla(true);
   });
+  form.addEventListener(
+    'invalid',
+    (e) => {
+      const target = e.target as HTMLElement;
+      const d = target.closest<HTMLDetailsElement>('details');
+      if (d) d.open = true;
+    },
+    true,
+  );
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     hesapla(true);
@@ -605,11 +849,13 @@ function init(kok: HTMLElement) {
   });
 
   hizmetEkleBtn.addEventListener('click', () => {
+    bolum3.open = true;
     hizmetSatiriEkle();
     hesapla(true);
   });
 
-  ornekBtn.addEventListener('click', () => ornekYukle('emsal'));
+  sozOrnekBtn.addEventListener('click', () => ornekYukle('sozlesmeli'));
+  emsalOrnekBtn.addEventListener('click', () => ornekYukle('emsal'));
   sifirlaBtn.addEventListener('click', () => ornekYukle('varsayilan'));
 
   for (const btn of takvimSekmeler) {

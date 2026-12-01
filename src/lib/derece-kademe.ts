@@ -49,7 +49,61 @@ export interface SureParcasi {
   gun: number;
 }
 
+export interface IlaveDereceKanunu {
+  tarih: string;
+  kod: '2182' | '458' | '5289' | '2016-tis';
+  kisaAd: string;
+  ad: string;
+  dayanak: string;
+}
+
+export type KadroyaGecisDayanakKodu = '7433' | '3arti1' | '6495' | '632' | 'diger';
+
+export interface KadroyaGecisDayanagi {
+  id: KadroyaGecisDayanakKodu;
+  ad: string;
+  kisaAd: string;
+  dayanak: string;
+}
+
+export interface KadroyaGecisOzeti {
+  sozlesmeliBaslamaTarihi: string;
+  kadroyaGecisTarihi: string;
+  dayanakKodu: KadroyaGecisDayanakKodu;
+  dayanakEtiketi: string;
+  sozlesmeliSure: SureParcasi;
+  gecisDerece: number;
+  gecisKademe: number;
+  gecisGosterge: number;
+  ilaveDereceDurumu: 'uygulandi' | 'sozlesmeli-kapsam-disi' | 'mukerrer-engellendi' | 'tarih-sonrasi';
+  ilaveDereceAciklama: string;
+  gecici52Uygulandi: boolean;
+}
+
+export interface YukseltmeOnerisi {
+  id: string;
+  baslik: string;
+  dayanak: string;
+  kazanim: string;
+  mevcutDereceKademe: string;
+  yeniDereceKademe: string;
+  mevcutGosterge: number;
+  yeniGosterge: number;
+  mevcutEkGosterge: number | null;
+  yeniEkGosterge: number | null;
+  mevcutTavan: number;
+  yeniTavan: number;
+  aylikKatki: number | null;
+  yillikKatki: number | null;
+  aciklama: string;
+  uyari?: string;
+}
+
 export interface DereceKademeGirdisi {
+  calismaTuru?: 'kadrolu' | 'sozlesmeli-kadro';
+  sozlesmeliBaslamaTarihi?: string;
+  kadroyaGecisDayanagi?: KadroyaGecisDayanakKodu;
+  sozlesmeliBosluk?: { ay: number; gun: number };
   ogrenim: string;
   baslamaTarihi: string;
   hesapTarihi: string;
@@ -67,8 +121,9 @@ export interface DereceKademeGirdisi {
   ayliksizIzin?: { ay: number; gun: number };
   durdurmaYili?: number;
   sonCezaTarihi?: string;
-  birDerece?: 'otomatik' | 'yok';
+  birDerece?: 'otomatik' | 'once-aldi' | 'yok' | 'hayir';
   disiplinKademesi?: boolean;
+  disiplinKademesiModu?: 'tumu' | 'yalniz-kadrolu' | 'kapali';
   ilkDonemYili?: number;
   oncelikliYoreYili?: number;
   fazlaOgrenimYili?: number;
@@ -136,6 +191,8 @@ export interface DereceKademeSonucu {
   tavandaMi: boolean;
   ekler: { ad: string; pozisyon: number; dayanak: string | null }[];
   birDereceTarihi: string | null;
+  ilaveDereceKanunu: IlaveDereceKanunu | null;
+  kadroyaGecisOzeti: KadroyaGecisOzeti | null;
   disiplinKademesi: number;
   m37: boolean;
   esasTarih: string;
@@ -252,8 +309,23 @@ export const ONCEKI_HIZMET_TURLERI: readonly OncekiHizmetTanimi[] = [
   { id: 'kooperatif', ad: 'Tarım kredi veya tarım satış kooperatifi', oran: 1, azamiYil: 12, dayanak: '657 m. 36/C-7' },
 ];
 
+export const KADROYA_GECIS_DAYANAKLARI: readonly KadroyaGecisDayanagi[] = [
+  { id: '7433', ad: '7433 sayılı Kanun (657 Geçici m. 48 · 2023 kadro düzenlemesi)', kisaAd: '7433 s.K. (Geçici m. 48)', dayanak: '657 Geçici m. 48' },
+  { id: '3arti1', ad: '657 m. 4/B (3+1 yıl sonunda memur kadrosuna atanma)', kisaAd: '657 m. 4/B (3+1)', dayanak: '657 m. 4/B' },
+  { id: '6495', ad: '6495 sayılı Kanun (657 Geçici m. 41 · 2013 kadro düzenlemesi)', kisaAd: '6495 s.K. (Geçici m. 41)', dayanak: '657 Geçici m. 41' },
+  { id: '632', ad: '632 sayılı KHK (657 Geçici m. 37 · 2011 kadro düzenlemesi)', kisaAd: '632 s. KHK (Geçici m. 37)', dayanak: '657 Geçici m. 37' },
+  { id: 'diger', ad: 'Diğer / Açıktan KPSS ile kadroya atanma (657 m. 36/C-6)', kisaAd: 'Açıktan atama (m. 36/C-6)', dayanak: '657 m. 36/C-6' },
+];
+
+export const ILAVE_DERECE_KANUNLARI: readonly IlaveDereceKanunu[] = [
+  { tarih: '1979-03-01', kod: '2182', kisaAd: '2182 s.K.', ad: '2182 sayılı Kanun (1979)', dayanak: '2182 sayılı Kanun m. 1' },
+  { tarih: '1991-09-22', kod: '458', kisaAd: '458 s. KHK', ad: '458 sayılı KHK (22.09.1991)', dayanak: '458 sayılı KHK' },
+  { tarih: '2005-01-15', kod: '5289', kisaAd: '5289 s.K.', ad: '5289 sayılı Kanun (15.01.2005)', dayanak: '5289 sayılı Kanun m. 1' },
+  { tarih: '2016-01-15', kod: '2016-tis', kisaAd: '3. Dönem TİS m. 28', ad: '3. Dönem Toplu Sözleşme m. 28 (15.01.2016)', dayanak: '3. Dönem Toplu Sözleşme m. 28' },
+];
+
 const DISIPLIN_BASLANGIC = '2011-02-25';
-const BIR_DERECE_TARIHLERI = ['2005-01-15', '2016-01-15'] as const;
+const GECICI_52_TARIHI = '2024-12-27';
 
 function tarihParcala(s: string | undefined): { y: number; a: number; g: number } | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
@@ -395,6 +467,8 @@ function bosHataSonucu(hatalar: string[]): DereceKademeSonucu {
     tavandaMi: false,
     ekler: [],
     birDereceTarihi: null,
+    ilaveDereceKanunu: null,
+    kadroyaGecisOzeti: null,
     disiplinKademesi: 0,
     m37: false,
     esasTarih: '',
@@ -424,23 +498,42 @@ function bosHataSonucu(hatalar: string[]): DereceKademeSonucu {
   };
 }
 
-/** 657 sayılı Devlet Memurları Kanunu'na göre derece, kademe, emsal intibakı ve terfi takvimi hesaplar. */
+/** 657 sayılı Devlet Memurları Kanunu'na göre derece, kademe, 4/B → 4/A geçişi, emsal intibakı ve terfi takvimi hesaplar. */
 export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSonucu {
   const hatalar: string[] = [];
+  const sozlesmeliGecis = girdi.calismaTuru === 'sozlesmeli-kadro';
+  const gecisDayanagi = KADROYA_GECIS_DAYANAKLARI.find(d => d.id === girdi.kadroyaGecisDayanagi) ?? KADROYA_GECIS_DAYANAKLARI[0];
   const ogrenim = OGRENIM_DURUMLARI.find(o => o.id === girdi.ogrenim);
   if (!ogrenim) hatalar.push('Öğrenim durumunu seçin.');
-  if (!tarihParcala(girdi.baslamaTarihi)) hatalar.push('Memuriyete başlama tarihini girin.');
+  if (!tarihParcala(girdi.baslamaTarihi)) {
+    hatalar.push(sozlesmeliGecis ? 'Kadroya (4/A) geçiş tarihini girin.' : 'Memuriyete başlama tarihini girin.');
+  }
   if (!tarihParcala(girdi.hesapTarihi)) hatalar.push('Hesap tarihini girin.');
   if (!hatalar.length && girdi.hesapTarihi < girdi.baslamaTarihi) {
-    hatalar.push('Hesap tarihi, memuriyete başlama tarihinden önce olamaz.');
+    hatalar.push(
+      sozlesmeliGecis
+        ? 'Hesap tarihi, kadroya geçiş tarihinden önce olamaz.'
+        : 'Hesap tarihi, memuriyete başlama tarihinden önce olamaz.',
+    );
   }
   if (!hatalar.length && girdi.baslamaTarihi < '1950-01-01') {
     hatalar.push('Memuriyete başlama tarihi 1950 yılından önce olamaz.');
   }
 
+  if (sozlesmeliGecis) {
+    if (!tarihParcala(girdi.sozlesmeliBaslamaTarihi)) {
+      hatalar.push('Sözleşmeli (4/B) göreve başlama tarihini girin.');
+    } else if (girdi.sozlesmeliBaslamaTarihi! < '1950-01-01') {
+      hatalar.push('Sözleşmeli başlama tarihi 1950 yılından önce olamaz.');
+    } else if (tarihParcala(girdi.baslamaTarihi) && girdi.sozlesmeliBaslamaTarihi! > girdi.baslamaTarihi) {
+      hatalar.push('Sözleşmeli başlama tarihi, kadroya geçiş tarihinden sonra olamaz.');
+    }
+  }
+
   const ustVar = Boolean(girdi.ustOgrenimMemuriyette);
   const ilkOgrenim = ustVar ? OGRENIM_DURUMLARI.find(o => o.id === girdi.ilkOgrenim) ?? null : null;
   let emsalTarihi: string | null = null;
+  const referansIlkBaslama = sozlesmeliGecis ? girdi.sozlesmeliBaslamaTarihi! : girdi.baslamaTarihi;
 
   if (ustVar && !hatalar.length && ogrenim) {
     if (!ilkOgrenim) {
@@ -450,8 +543,8 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
     }
     if (!tarihParcala(girdi.ustBitirmeTarihi)) {
       hatalar.push('Üst öğrenimi bitirdiğiniz tarihi girin.');
-    } else if (girdi.ustBitirmeTarihi! < girdi.baslamaTarihi) {
-      hatalar.push('Üst öğrenimi memuriyete başlamadan önce bitirdiyseniz "Memuriyete girmeden önce" seçeneğini seçin.');
+    } else if (girdi.ustBitirmeTarihi! < referansIlkBaslama) {
+      hatalar.push('Üst öğrenimi göreve başlamadan önce bitirdiyseniz "Memuriyete girmeden önce" seçeneğini seçin.');
     }
     emsalTarihi = emsalBitirmeTarihi(ogrenim, girdi.altMezuniyetYili ?? 0);
     if (!emsalTarihi) {
@@ -461,11 +554,31 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
 
   if (hatalar.length || !ogrenim) return bosHataSonucu(hatalar);
 
-  // Önceki hizmetler, askerlik, aylıksız izin ve durdurma cezası
+  // Önceki hizmetler (4/B geçiş + manuel kalemler), askerlik, aylıksız izin ve durdurma cezası
   const kalemler: DereceKademeSonucu['sureDuzeltmeleri']['kalemler'] = [];
-  let sayilanGun = 0;
+  let digerSayilanGun = 0;
   let ozelKalanGun = 4320; // 12 yıl (657 m. 36/C özel sektör sınırı)
   let ozelSiniraTakildi = false;
+
+  let netBaslangic4b = girdi.baslamaTarihi;
+  let sozlesmeliSure: SureParcasi = { yil: 0, ay: 0, gun: 0 };
+  if (sozlesmeliGecis) {
+    const sozBas = girdi.sozlesmeliBaslamaTarihi!;
+    const boslukAy = Math.max(0, Math.floor(Number(girdi.sozlesmeliBosluk?.ay) || 0));
+    const boslukGun = Math.max(0, Math.floor(Number(girdi.sozlesmeliBosluk?.gun) || 0));
+    const rawNet4b = tarihEkle(sozBas, { ay: boslukAy, gun: boslukGun });
+    netBaslangic4b = rawNet4b < girdi.baslamaTarihi ? rawNet4b : girdi.baslamaTarihi;
+    const brut4b = sureFarki(sozBas, girdi.baslamaTarihi);
+    sozlesmeliSure = netBaslangic4b < girdi.baslamaTarihi ? sureFarki(netBaslangic4b, girdi.baslamaTarihi) : { yil: 0, ay: 0, gun: 0 };
+    if (gunSay(brut4b) > 0) {
+      kalemler.push({
+        ad: `Sözleşmeli (4/B) hizmet süresi (${gecisDayanagi.kisaAd})`,
+        girilen: brut4b,
+        sayilan: sozlesmeliSure,
+        dayanak: gecisDayanagi.dayanak,
+      });
+    }
+  }
 
   for (const h of girdi.oncekiHizmetler ?? []) {
     const tanim = ONCEKI_HIZMET_TURLERI.find(t => t.id === h.tur);
@@ -481,13 +594,13 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
       esas = Math.min(esas, 360 * tanim.azamiYil);
     }
     const eklenen = Math.floor(esas * tanim.oran);
-    sayilanGun += eklenen;
+    digerSayilanGun += eklenen;
     kalemler.push({ ad: tanim.ad, girilen: gunToSure(g), sayilan: gunToSure(eklenen), dayanak: tanim.dayanak });
   }
 
   const askerlikGun = gunSay(girdi.askerlik);
   if (askerlikGun > 0) {
-    sayilanGun += askerlikGun;
+    digerSayilanGun += askerlikGun;
     kalemler.push({
       ad: 'Memuriyetten önce yapılan askerlik',
       girilen: gunToSure(askerlikGun),
@@ -498,44 +611,70 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
 
   const izinGun = gunSay(girdi.ayliksizIzin);
   const durdurmaGun = 360 * Math.max(0, Math.floor(Number(girdi.durdurmaYili) || 0));
+  const digerSayilanSure = gunToSure(digerSayilanGun);
+  const toplamSayilanSure = gunToSure(gunSay(sozlesmeliSure) + digerSayilanGun);
   const sureDuzeltmeleri = {
     kalemler,
-    sayilan: gunToSure(sayilanGun),
+    sayilan: toplamSayilanSure,
     sayilmayan: gunToSure(izinGun + durdurmaGun),
     ayliksizIzin: gunToSure(izinGun),
     durdurma: gunToSure(durdurmaGun),
     ozelSiniraTakildi,
   };
 
-  let kendiEsasTarih = tarihEkle(girdi.baslamaTarihi, {
-    yil: -sureDuzeltmeleri.sayilan.yil,
-    ay: -sureDuzeltmeleri.sayilan.ay,
+  const esasBazTarih = sozlesmeliGecis ? netBaslangic4b : girdi.baslamaTarihi;
+  let kendiEsasTarih = tarihEkle(esasBazTarih, {
+    yil: -digerSayilanSure.yil,
+    ay: -digerSayilanSure.ay,
   });
-  kendiEsasTarih = tarihEkle(kendiEsasTarih, { gun: -sureDuzeltmeleri.sayilan.gun });
+  kendiEsasTarih = tarihEkle(kendiEsasTarih, { gun: -digerSayilanSure.gun });
   kendiEsasTarih = tarihEkle(kendiEsasTarih, {
     yil: sureDuzeltmeleri.sayilmayan.yil,
     ay: sureDuzeltmeleri.sayilmayan.ay,
   });
   kendiEsasTarih = tarihEkle(kendiEsasTarih, { gun: sureDuzeltmeleri.sayilmayan.gun });
 
-  const birDereceTarihi = girdi.birDerece === 'yok' ? null : BIR_DERECE_TARIHLERI.find(t => girdi.baslamaTarihi <= t) ?? null;
+  const birDereceDevreDisi =
+    girdi.birDerece === 'yok' || girdi.birDerece === 'once-aldi' || girdi.birDerece === 'hayir';
+  const ilaveDereceKanunu = birDereceDevreDisi
+    ? null
+    : ILAVE_DERECE_KANUNLARI.find(k => girdi.baslamaTarihi <= k.tarih) ?? null;
+  const birDereceTarihi = ilaveDereceKanunu?.tarih ?? null;
+
+  const disiplinModu: 'tumu' | 'yalniz-kadrolu' | 'kapali' =
+    girdi.disiplinKademesi === false || girdi.disiplinKademesiModu === 'kapali'
+      ? 'kapali'
+      : girdi.disiplinKademesiModu === 'yalniz-kadrolu'
+        ? 'yalniz-kadrolu'
+        : 'tumu';
+  const gecici52Etkin = sozlesmeliGecis && disiplinModu === 'tumu' && gecisDayanagi.id !== 'diger';
 
   const disiplinTarihleri = (hedefTarih: string): string[] => {
-    if (girdi.disiplinKademesi === false) return [];
-    const bas = girdi.baslamaTarihi > DISIPLIN_BASLANGIC ? girdi.baslamaTarihi : DISIPLIN_BASLANGIC;
+    if (disiplinModu === 'kapali') return [];
+    const hamBas = gecici52Etkin ? netBaslangic4b : girdi.baslamaTarihi;
+    const bas = hamBas > DISIPLIN_BASLANGIC ? hamBas : DISIPLIN_BASLANGIC;
     const ilkDonem = Number(girdi.ilkDonemYili);
-    const adim1 = girdi.baslamaTarihi < DISIPLIN_BASLANGIC && ilkDonem >= 3 && ilkDonem <= 7 ? ilkDonem : 8;
+    const adim1 = hamBas < DISIPLIN_BASLANGIC && ilkDonem >= 3 && ilkDonem <= 7 ? ilkDonem : 8;
     const sonCeza = tarihParcala(girdi.sonCezaTarihi) && girdi.sonCezaTarihi! > bas ? girdi.sonCezaTarihi! : null;
+    const kadroSekiz = tarihEkle(girdi.baslamaTarihi, { yil: 8 });
+    const geciciSinir = girdi.baslamaTarihi > GECICI_52_TARIHI ? girdi.baslamaTarihi : GECICI_52_TARIHI;
+
     const sonuc: string[] = [];
+    const tarihEkleDisiplin = (hamTarih: string) => {
+      const etkili =
+        gecici52Etkin && hamTarih < kadroSekiz && hamTarih < geciciSinir ? geciciSinir : hamTarih;
+      if (etkili <= hedefTarih) sonuc.push(etkili);
+    };
+
     let t = tarihEkle(bas, { yil: adim1 });
     while (t <= hedefTarih && (!sonCeza || t <= sonCeza)) {
-      sonuc.push(t);
+      tarihEkleDisiplin(t);
       t = tarihEkle(t, { yil: 8 });
     }
     if (sonCeza) {
       t = tarihEkle(sonCeza, { yil: 8 });
       while (t <= hedefTarih) {
-        sonuc.push(t);
+        tarihEkleDisiplin(t);
         t = tarihEkle(t, { yil: 8 });
       }
     }
@@ -597,15 +736,15 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
 
   const yolDegerlendir = (yol: YolTanimi, tarih: string) => {
     const bd = birDereceTarihi && tarih >= birDereceTarihi ? 1 : 0;
-    const disiplin = disiplinTarihleri(tarih).length;
+    const dTarihler = disiplinTarihleri(tarih);
+    const disiplin = dTarihler.length;
     const yil = tamYil(yol.esas, tarih);
     const ham = yol.taban + yil + 3 * bd + disiplin;
     let tavan = yol.ogrenim.tavan;
-    const m37 =
-      !bd &&
-      tavan > 1 &&
-      ham >= pozisyonHesapla(tavan, 4) &&
-      !(tarih < tarihEkle(girdi.baslamaTarihi, { yil: 8 }) || (tarihParcala(girdi.sonCezaTarihi) && tarih < tarihEkle(girdi.sonCezaTarihi!, { yil: 8 })));
+    const cezasizSekizYil = gecici52Etkin
+      ? dTarihler.length > 0 && !(tarihParcala(girdi.sonCezaTarihi) && tarih < tarihEkle(girdi.sonCezaTarihi!, { yil: 8 }))
+      : !(tarih < tarihEkle(girdi.baslamaTarihi, { yil: 8 }) || (tarihParcala(girdi.sonCezaTarihi) && tarih < tarihEkle(girdi.sonCezaTarihi!, { yil: 8 })));
+    const m37 = !bd && tavan > 1 && ham >= pozisyonHesapla(tavan, 4) && cezasizSekizYil;
     if (bd || m37) tavan = Math.max(1, tavan - 1);
     const pData = pozisyondanDerece(ham, tavan);
     return { ...pData, ham, tavan, yil, bd, disiplin, m37, yol };
@@ -650,14 +789,25 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
   }
   if (birDereceTarihi) olayEkle(birDereceTarihi, 'bir-derece');
   for (const t of disiplinTarihleri(ufuk)) olayEkle(t, 'disiplin');
-  for (const b of [girdi.baslamaTarihi, tarihParcala(girdi.sonCezaTarihi) ? girdi.sonCezaTarihi! : null]) {
-    if (b) olayEkle(tarihEkle(b, { yil: 8 }), 'm37');
+  const m37BasReferans = gecici52Etkin
+    ? netBaslangic4b > DISIPLIN_BASLANGIC
+      ? netBaslangic4b
+      : DISIPLIN_BASLANGIC
+    : girdi.baslamaTarihi;
+  for (const b of [m37BasReferans, tarihParcala(girdi.sonCezaTarihi) ? girdi.sonCezaTarihi! : null]) {
+    if (b) {
+      const m37Tarihi = tarihEkle(b, { yil: 8 });
+      const sinir = gecici52Etkin ? (girdi.baslamaTarihi > GECICI_52_TARIHI ? girdi.baslamaTarihi : GECICI_52_TARIHI) : girdi.baslamaTarihi;
+      olayEkle(m37Tarihi < sinir ? sinir : m37Tarihi, 'm37');
+    }
   }
 
   const etiketAdlari: Record<string, string> = {
     'ust-ogrenim': 'Üst öğrenim intibakı (657 m. 36/A-12-d)',
-    'bir-derece': 'İlave 1 derece verilmesi',
-    disiplin: '8 yıl disiplin cezası almama kademesi (657 m. 64/4)',
+    'bir-derece': ilaveDereceKanunu ? `İlave 1 derece (${ilaveDereceKanunu.kisaAd})` : 'İlave 1 derece verilmesi',
+    disiplin: gecici52Etkin
+      ? '8 yıl disiplin cezası almama kademesi (657 m. 64/4 · 7537 Geçici m. 52)'
+      : '8 yıl disiplin cezası almama kademesi (657 m. 64/4)',
   };
 
   const takvim: TerfiSatiri[] = [];
@@ -668,7 +818,7 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
     const turler = olaylar.get(t)!;
     let aciklama: string;
     if (!onceki) {
-      aciklama = 'Göreve başlama';
+      aciklama = sozlesmeliGecis ? `Kadroya geçiş (${gecisDayanagi.kisaAd}, 4/B süreleri dahil)` : 'Göreve başlama';
     } else {
       const ozel = turler.map(x => etiketAdlari[x]).filter(Boolean);
       const m37Yeni = simdi.m37 && !onceki.m37;
@@ -702,6 +852,48 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
   const tavanSonuRef = takvim[takvim.length - 1];
   const tavandaMi = gelecek.length === 0;
   const aktifYol = mevcut.yol;
+
+  let kadroyaGecisOzeti: KadroyaGecisOzeti | null = null;
+  if (sozlesmeliGecis) {
+    const kacirilanKanun = ILAVE_DERECE_KANUNLARI.find(
+      k => girdi.sozlesmeliBaslamaTarihi! <= k.tarih && girdi.baslamaTarihi > k.tarih,
+    );
+    let ilaveDereceDurumu: KadroyaGecisOzeti['ilaveDereceDurumu'];
+    let ilaveDereceAciklama: string;
+    if (girdi.birDerece === 'once-aldi') {
+      ilaveDereceDurumu = 'mukerrer-engellendi';
+      ilaveDereceAciklama = 'Daha önce başka bir kanun/KHK ilave derecesinden yararlanıldığı için mükerrer uygulanmadı.';
+    } else if (ilaveDereceKanunu && mevcut.bd) {
+      ilaveDereceDurumu = 'uygulandi';
+      ilaveDereceAciklama = `${tarihTr(ilaveDereceKanunu.tarih)} tarihinde kadrolu statüde olunduğundan ${ilaveDereceKanunu.ad} bir defaya mahsus uygulandı.`;
+    } else if (ilaveDereceKanunu) {
+      ilaveDereceDurumu = 'tarih-sonrasi';
+      ilaveDereceAciklama = `${ilaveDereceKanunu.ad} ilave derecesi ${tarihTr(ilaveDereceKanunu.tarih)} tarihindeki geçişle uygulanır.`;
+    } else if (kacirilanKanun) {
+      ilaveDereceDurumu = 'sozlesmeli-kapsam-disi';
+      ilaveDereceAciklama = `${tarihTr(kacirilanKanun.tarih)} tarihinde 4/B sözleşmeli statüde bulunduğunuzdan ${kacirilanKanun.ad} uygulanmadı (Danıştay İDDK içtihadı).`;
+    } else {
+      ilaveDereceDurumu = 'tarih-sonrasi';
+      ilaveDereceAciklama = '15.01.2016 sonrası kadroya geçişlerde yürürlükte genel ilave 1 derece düzenlemesi yoktur.';
+    }
+    const kadroSekizTarihi = tarihEkle(girdi.baslamaTarihi, { yil: 8 });
+    const dTarihList = disiplinTarihleri(girdi.hesapTarihi);
+    const gecici52Uygulandi = gecici52Etkin && (dTarihList.length > 0 || girdi.hesapTarihi >= GECICI_52_TARIHI);
+
+    kadroyaGecisOzeti = {
+      sozlesmeliBaslamaTarihi: girdi.sozlesmeliBaslamaTarihi!,
+      kadroyaGecisTarihi: girdi.baslamaTarihi,
+      dayanakKodu: gecisDayanagi.id,
+      dayanakEtiketi: gecisDayanagi.ad,
+      sozlesmeliSure,
+      gecisDerece: baslangicDurum.derece,
+      gecisKademe: baslangicDurum.kademe,
+      gecisGosterge: baslangicDurum.gosterge,
+      ilaveDereceDurumu,
+      ilaveDereceAciklama,
+      gecici52Uygulandi: gecici52Uygulandi && (girdi.hesapTarihi < kadroSekizTarihi || dTarihList.length > 0),
+    };
+  }
 
   // Emsale takılma analizi
   let emsalAnalizi: EmsalAnalizi | null = null;
@@ -782,11 +974,21 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
         ]
       : []),
     {
-      baslik: 'Fiilî memuriyet süresi',
+      baslik: sozlesmeliGecis ? 'Kadroya geçiş sonrası fiilî memuriyet' : 'Fiilî memuriyet süresi',
       deger: sureMetni(sureFarki(girdi.baslamaTarihi, girdi.hesapTarihi)),
-      dayanak: 'Başlama → Hesap',
+      dayanak: sozlesmeliGecis ? 'Kadroya geçiş → Hesap' : 'Başlama → Hesap',
       aciklama: `${tarihTr(girdi.baslamaTarihi)} – ${tarihTr(girdi.hesapTarihi)}`,
     },
+    ...(kadroyaGecisOzeti
+      ? [
+          {
+            baslik: 'Kadroya geçiş anındaki başlangıç intibakı',
+            deger: `${kadroyaGecisOzeti.gecisDerece}/${kadroyaGecisOzeti.gecisKademe} · Gösterge ${kadroyaGecisOzeti.gecisGosterge}`,
+            dayanak: gecisDayanagi.dayanak,
+            aciklama: `${tarihTr(kadroyaGecisOzeti.kadroyaGecisTarihi)} geçiş tarihinde ${sureMetni(kadroyaGecisOzeti.sozlesmeliSure)} 4/B süresi sayılarak.`,
+          },
+        ]
+      : []),
     ...(sureDuzeltmeleri.kalemler.length
       ? [
           {
@@ -823,13 +1025,23 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
       dayanak: '657 m. 64 & 68',
       aciklama: `Esas tarihten (${tarihTr(aktifYol.esas)}) hesap tarihine tam yıl ilerlemesi`,
     },
-    ...(mevcut.bd
+    ...(mevcut.bd && ilaveDereceKanunu
       ? [
           {
-            baslik: 'İlave 1 derece uygulaması',
+            baslik: 'İlave 1 derece uygulaması (bir defaya mahsus)',
             deger: '+1 derece (+3 kademe)',
-            dayanak: birDereceTarihi === '2005-01-15' ? '5289 sayılı Kanun' : '3. Dönem Toplu Sözleşme m. 28',
-            aciklama: `${tarihTr(birDereceTarihi!)} tarihinde görevde olduğunuz için (tavan da 1 derece açılır).`,
+            dayanak: ilaveDereceKanunu.dayanak,
+            aciklama: `${tarihTr(ilaveDereceKanunu.tarih)} tarihinde görevde olduğunuz için bir kez uygulandı (tavan da 1 derece açılır).`,
+          },
+        ]
+      : []),
+    ...(girdi.birDerece === 'once-aldi'
+      ? [
+          {
+            baslik: 'İlave 1 derece (mükerrer yararlanma yasağı)',
+            deger: 'Uygulanmadı',
+            dayanak: '5289 s.K. / 2016 TİS m. 28',
+            aciklama: 'Daha önce benzer düzenlemeden bir kez yararlanıldığı için mükerrer ilave derece verilmez.',
           },
         ]
       : []),
@@ -838,8 +1050,10 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
           {
             baslik: '8 yıl disiplin cezası almama hakkı',
             deger: `+${mevcut.disiplin} kademe`,
-            dayanak: '657 m. 64/4',
-            aciklama: 'Son 8 yıllık dönemlerde disiplin cezası alınmaması nedeniyle.',
+            dayanak: gecici52Etkin ? '657 m. 64/4 · 7537 Geçici m. 52' : '657 m. 64/4',
+            aciklama: gecici52Etkin
+              ? '4/B sözleşmeli ve kadrolu toplam 8 yıllık cezasız hizmet üzerinden (27.12.2024 Geçici m. 52 dahil).'
+              : 'Son 8 yıllık dönemlerde disiplin cezası alınmaması nedeniyle.',
           },
         ]
       : []),
@@ -869,13 +1083,32 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
       'Danıştay İdari Dava Daireleri Kurulu ve 12. Daire içtihatlarında, memuriyetten önce yapılan askerlik süresinin 657 m. 84 uyarınca emsal intibak hesabında da dikkate alınması gerektiği yönünde kararlar bulunmaktadır; idare emsal tarihini askerliksiz hesaplayıp kesinti yaptıysa yargısal değerlendirme konusu olabilir.',
     );
   }
-  if (mevcut.bd && birDereceTarihi) {
+  if (kadroyaGecisOzeti) {
     notlar.push(
-      `${tarihTr(birDereceTarihi)} tarihinde görevde olduğunuz için 1 derece eklendi (${birDereceTarihi === '2005-01-15' ? '5289 sayılı Kanun' : '2016-2017 dönemi Toplu Sözleşmesi m. 28'}). Bu derece öğrenim tavanını da 1 derece yukarı taşır.`,
+      `Sözleşmeli (4/B) dönemdeki ${sureMetni(kadroyaGecisOzeti.sozlesmeliSure)} hizmetiniz ${gecisDayanagi.kisaAd} uyarınca 1/1 oranında sayılarak kadroya geçiş (${tarihTr(kadroyaGecisOzeti.kadroyaGecisTarihi)}) başlangıcınız ${kadroyaGecisOzeti.gecisDerece}/${kadroyaGecisOzeti.gecisKademe} olarak hesaplandı.`,
+    );
+    if (kadroyaGecisOzeti.ilaveDereceDurumu === 'sozlesmeli-kapsam-disi') {
+      notlar.push(kadroyaGecisOzeti.ilaveDereceAciklama);
+    }
+    if (disiplinModu === 'yalniz-kadrolu' || gecisDayanagi.id === 'diger') {
+      notlar.push(
+        '8 yıl disiplin kademesinde yalnız kadrolu süre seçildi (veya açıktan atama seçildi). 7537 sayılı Kanun Geçici m. 52 (27.12.2024) ile 657 geçici maddeleri kapsamında kadroya geçenlerin 4/B süreleri de 8 yıl hesabına dâhil edilmiştir.',
+      );
+    }
+  }
+  if (girdi.birDerece === 'once-aldi') {
+    notlar.push('Daha önce 2182 s.K., 458 KHK veya 5289 s.K. ilave 1 dereceden yararlanıldığı seçildiği için mükerrer yararlanma yasağı gereğince yeniden ilave derece uygulanmadı.');
+  } else if (mevcut.bd && ilaveDereceKanunu) {
+    notlar.push(
+      `${tarihTr(ilaveDereceKanunu.tarih)} tarihinde kadrolu görevde olduğunuz için 1 derece eklendi (${ilaveDereceKanunu.ad}; bir defaya mahsus). Bu derece öğrenim tavanını da 1 derece yukarı taşır.`,
     );
   }
   if (mevcut.disiplin) {
-    notlar.push(`Son 8 yılda disiplin cezası almama koşuluyla ${mevcut.disiplin} kademe eklendi (657 m. 64/4). Kurumunuz henüz işlemediyse sonuç ${mevcut.disiplin} kademe düşük görünebilir.`);
+    notlar.push(
+      gecici52Etkin
+        ? `7537 sayılı Kanun Geçici m. 52 ve 657 m. 64/4 kapsamında (4/B + 4/A toplam) cezasız 8 yıl nedeniyle ${mevcut.disiplin} kademe eklendi.`
+        : `Son 8 yılda disiplin cezası almama koşuluyla ${mevcut.disiplin} kademe eklendi (657 m. 64/4). Kurumunuz henüz işlemediyse sonuç ${mevcut.disiplin} kademe düşük görünebilir.`,
+    );
   }
   if (mevcut.m37) {
     notlar.push('Yükselinebilecek derecenin 4. kademesine ulaştığınız ve son 8 yılda disiplin cezası almadığınız için kazanılmış hak aylığınız kadro şartı aranmaksızın 1 üst dereceye yükseltildi (657 m. 37).');
@@ -904,7 +1137,9 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
   const gelecekDerece = gelecek.find(x => x.derece < mevcut.derece) ?? null;
   const asamaMatrisi = oncekiVeSonrakiAsamalar(mevcut.derece, mevcut.kademe, mevcut.tavan);
 
-  const ozetMetin = `${tarihTr(girdi.baslamaTarihi)} tarihinde göreve başlayan ${aktifYol.ogrenim.ad.toLocaleLowerCase('tr-TR')} mezunu bir memur, ${tarihTr(girdi.hesapTarihi)} itibarıyla ${mevcut.yil} tam hizmet yılı üzerinden ${mevcut.derece}. derece ${mevcut.kademe}. kademeye (aylık gösterge ${mevcut.gosterge}) ulaşır.${gelecekIlk ? ` Bir sonraki terfi tarihi ${tarihTr(gelecekIlk.tarih)} (${gelecekIlk.derece}/${gelecekIlk.kademe}).` : ' Öğrenim tavanına ulaşılmıştır.'}`;
+  const ozetMetin = kadroyaGecisOzeti
+    ? `${tarihTr(kadroyaGecisOzeti.sozlesmeliBaslamaTarihi)} tarihinde 4/B sözleşmeli olarak başlayıp ${tarihTr(kadroyaGecisOzeti.kadroyaGecisTarihi)} tarihinde ${gecisDayanagi.kisaAd} ile kadroya (${kadroyaGecisOzeti.gecisDerece}/${kadroyaGecisOzeti.gecisKademe}) geçen ${aktifYol.ogrenim.ad.toLocaleLowerCase('tr-TR')} mezunu personel, ${tarihTr(girdi.hesapTarihi)} itibarıyla ${mevcut.yil} tam hizmet yılı üzerinden ${mevcut.derece}. derece ${mevcut.kademe}. kademeye (aylık gösterge ${mevcut.gosterge}) ulaşır.${gelecekIlk ? ` Bir sonraki terfi tarihi ${tarihTr(gelecekIlk.tarih)} (${gelecekIlk.derece}/${gelecekIlk.kademe}).` : ' Öğrenim tavanına ulaşılmıştır.'}`
+    : `${tarihTr(girdi.baslamaTarihi)} tarihinde göreve başlayan ${aktifYol.ogrenim.ad.toLocaleLowerCase('tr-TR')} mezunu bir memur, ${tarihTr(girdi.hesapTarihi)} itibarıyla ${mevcut.yil} tam hizmet yılı üzerinden ${mevcut.derece}. derece ${mevcut.kademe}. kademeye (aylık gösterge ${mevcut.gosterge}) ulaşır.${gelecekIlk ? ` Bir sonraki terfi tarihi ${tarihTr(gelecekIlk.tarih)} (${gelecekIlk.derece}/${gelecekIlk.kademe}).` : ' Öğrenim tavanına ulaşılmıştır.'}`;
 
   return {
     hata: null,
@@ -920,6 +1155,8 @@ export function hesaplaDereceKademe(girdi: DereceKademeGirdisi): DereceKademeSon
     tavandaMi,
     ekler: aktifYol.ek.kalemler,
     birDereceTarihi: mevcut.bd ? birDereceTarihi : null,
+    ilaveDereceKanunu: mevcut.bd ? ilaveDereceKanunu : null,
+    kadroyaGecisOzeti,
     disiplinKademesi: mevcut.disiplin,
     m37: mevcut.m37,
     esasTarih: aktifYol.esas,
@@ -954,87 +1191,97 @@ export interface UnvanFarkSecenekleri {
   derece: number;
   kademe: number;
   tavanDerece: number;
+  ogretmenKariyer?: 1 | 2 | 3;
   k: MaasKatsayilari;
   p: MaasParametreleri;
   dereceler: DereceSatiri[];
 }
 
-/** Seçili ünvan için önceki/mevcut/sonraki derece ve kademeler arası net maaş, gösterge ve ek gösterge farklarını hesaplar. */
-export function unvanAsamaMaasFarklari(opt: UnvanFarkSecenekleri): UnvanMaasFarkSatiri[] {
-  const asamalar = oncekiVeSonrakiAsamalar(opt.derece, opt.kademe, opt.tavanDerece);
+function tekDurumMaas(
+  opt: Pick<UnvanFarkSecenekleri, 'donemBaslangic' | 'unvanKod' | 'unvanKosulu' | 'mezuniyet' | 'kanun' | 'gorevYeri' | 'evliAile' | 'hizmetYili' | 'k' | 'p' | 'dereceler'> & {
+    dereceKademe: string;
+    ogretmenKariyer?: 1 | 2 | 3;
+  },
+) {
   const aile = opt.evliAile
     ? { esCalismiyor: true, cocuk: { kucuk: 1, buyuk: 1, engelliKucuk: 0, engelliBuyuk: 0 }, sendika: true }
     : { esCalismiyor: false, cocuk: { kucuk: 0, buyuk: 0, engelliKucuk: 0, engelliBuyuk: 0 }, sendika: false };
 
-  const sonuclar = asamalar.map(a => {
-    const g: MaasGirdi = {
-      kip: 'maas',
-      ay: 7,
-      unvan: opt.unvanKod,
-      unvanKosulu: opt.unvanKosulu || undefined,
-      derece: a.dereceKademe,
-      hizmetYili: opt.hizmetYili,
-      mezuniyet: opt.mezuniyet,
-      ...aile,
-      polsan: false,
-      ilksan: false,
-      tasinirYetkili: false,
-      bes: false,
-      gorevYeri: opt.gorevYeri,
-      yabanciDil: '',
-      kanun: opt.kanun,
-      haciz: 0,
-      oncekiMatrah: 0,
-      kullanilanGvIstisna: 0,
-      kullanilanDvIstisna: 0,
-      ogretmen: { kariyer: 1, belletici: false, altGorev: 0, alan: 0 },
+  const g: MaasGirdi = {
+    kip: 'maas',
+    ay: 7,
+    unvan: opt.unvanKod,
+    unvanKosulu: opt.unvanKosulu || undefined,
+    derece: opt.dereceKademe,
+    hizmetYili: opt.hizmetYili,
+    mezuniyet: opt.mezuniyet,
+    ...aile,
+    polsan: false,
+    ilksan: false,
+    tasinirYetkili: false,
+    bes: false,
+    gorevYeri: opt.gorevYeri,
+    yabanciDil: '',
+    kanun: opt.kanun,
+    haciz: 0,
+    oncekiMatrah: 0,
+    kullanilanGvIstisna: 0,
+    kullanilanDvIstisna: 0,
+    ogretmen: { kariyer: opt.ogretmenKariyer ?? 1, belletici: false, altGorev: 0, alan: 0 },
+  };
+
+  const ekGosterge = unvanEkGostergesi(g, opt.p, opt.dereceler);
+  const r = memurMaas(g, opt.k, opt.p, opt.dereceler);
+  const q = new URLSearchParams({
+    donem: opt.donemBaslangic,
+    unvan: String(opt.unvanKod),
+    derece: opt.dereceKademe,
+    hizmetYili: String(opt.hizmetYili),
+    mezuniyet: String(opt.mezuniyet),
+    kanun: String(opt.kanun),
+    esCalismiyor: aile.esCalismiyor ? '1' : '0',
+    kucuk: String(aile.cocuk.kucuk),
+    buyuk: String(aile.cocuk.buyuk),
+    sendika: aile.sendika ? '1' : '0',
+    bes: '0',
+  });
+  if (opt.unvanKosulu) q.set('unvanKosulu', opt.unvanKosulu);
+
+  if (r.eksik) {
+    return {
+      ekGosterge,
+      ozelHizmetOrani: null,
+      ekOdemeOrani: null,
+      netMaas: null,
+      eksikNedeni: r.eksikNedeni,
+      hesapHref: `/memur-maas-hesaplama/?${q.toString()}`,
     };
+  }
 
-    const ekGosterge = unvanEkGostergesi(g, opt.p, opt.dereceler);
-    const r = memurMaas(g, opt.k, opt.p, opt.dereceler);
-    const q = new URLSearchParams({
-      donem: opt.donemBaslangic,
-      unvan: String(opt.unvanKod),
-      derece: a.dereceKademe,
-      hizmetYili: String(opt.hizmetYili),
-      mezuniyet: String(opt.mezuniyet),
-      kanun: String(opt.kanun),
-      esCalismiyor: aile.esCalismiyor ? '1' : '0',
-      kucuk: String(aile.cocuk.kucuk),
-      buyuk: String(aile.cocuk.buyuk),
-      sendika: aile.sendika ? '1' : '0',
-      bes: '0',
-    });
-    if (opt.unvanKosulu) q.set('unvanKosulu', opt.unvanKosulu);
+  const ozSatir = r.gelirler.find(s => s.ad.includes('Özel hizmet'));
+  const ekSatir = r.gelirler.find(s => s.ad.includes('Ek ödeme'));
 
-    if (r.eksik) {
-      return {
-        anahtar: a.anahtar,
-        etiket: a.etiket,
-        dereceKademe: a.dereceKademe,
-        gosterge: a.gosterge,
-        ekGosterge,
-        ozelHizmetOrani: null,
-        ekOdemeOrani: null,
-        netMaas: null,
-        eksikNedeni: r.eksikNedeni,
-        hesapHref: `/memur-maas-hesaplama/?${q.toString()}`,
-      };
-    }
+  return {
+    ekGosterge,
+    ozelHizmetOrani: ozSatir?.oran ?? null,
+    ekOdemeOrani: ekSatir?.oran ?? null,
+    netMaas: Math.round(r.net * 100) / 100,
+    eksikNedeni: undefined,
+    hesapHref: `/memur-maas-hesaplama/?${q.toString()}`,
+  };
+}
 
-    const ozSatir = r.gelirler.find(s => s.ad.includes('Özel hizmet'));
-    const ekSatir = r.gelirler.find(s => s.ad.includes('Ek ödeme'));
-
+/** Seçili ünvan için önceki/mevcut/sonraki derece ve kademeler arası net maaş, gösterge ve ek gösterge farklarını hesaplar. */
+export function unvanAsamaMaasFarklari(opt: UnvanFarkSecenekleri): UnvanMaasFarkSatiri[] {
+  const asamalar = oncekiVeSonrakiAsamalar(opt.derece, opt.kademe, opt.tavanDerece);
+  const sonuclar = asamalar.map(a => {
+    const m = tekDurumMaas({ ...opt, dereceKademe: a.dereceKademe });
     return {
       anahtar: a.anahtar,
       etiket: a.etiket,
       dereceKademe: a.dereceKademe,
       gosterge: a.gosterge,
-      ekGosterge,
-      ozelHizmetOrani: ozSatir?.oran ?? null,
-      ekOdemeOrani: ekSatir?.oran ?? null,
-      netMaas: Math.round(r.net * 100) / 100,
-      hesapHref: `/memur-maas-hesaplama/?${q.toString()}`,
+      ...m,
     };
   });
 
@@ -1043,5 +1290,280 @@ export function unvanAsamaMaasFarklari(opt: UnvanFarkSecenekleri): UnvanMaasFark
     const aylikFark = s.netMaas !== null && mevcutNet !== null ? Math.round((s.netMaas - mevcutNet) * 100) / 100 : null;
     const yillikFark = aylikFark !== null ? Math.round(aylikFark * 12 * 100) / 100 : null;
     return { ...s, aylikFark, yillikFark };
+  });
+}
+
+export type OneriMaasSecenekleri =
+  | (Omit<UnvanFarkSecenekleri, 'derece' | 'kademe' | 'tavanDerece' | 'hizmetYili'> & { unvanAd?: string })
+  | null;
+
+/** Kişinin mevcut durumuna göre üst öğrenim, lisansüstü, görev ve kariyer yükseltme önerilerini yıllık/aylık maaş katkısıyla hesaplar. */
+export function hesaplaYukseltmeOnerileri(
+  girdi: DereceKademeGirdisi,
+  mevcutSonuc: DereceKademeSonucu,
+  maasOpt: OneriMaasSecenekleri,
+): YukseltmeOnerisi[] {
+  if (mevcutSonuc.hata) return [];
+  const aktifOgr = OGRENIM_DURUMLARI.find(o => o.id === girdi.ogrenim);
+  if (!aktifOgr) return [];
+
+  const mevcutKariyer: 1 | 2 | 3 =
+    girdi.meslek === 'ogretmen'
+      ? girdi.ogretmenKariyer === 'bas'
+        ? 3
+        : girdi.ogretmenKariyer === 'uzman'
+          ? 2
+          : 1
+      : 1;
+  const mevcutMaas = maasOpt
+    ? tekDurumMaas({
+        ...maasOpt,
+        hizmetYili: mevcutSonuc.sayilanYil,
+        dereceKademe: `${mevcutSonuc.derece}/${mevcutSonuc.kademe}`,
+        ogretmenKariyer: maasOpt.ogretmenKariyer ?? mevcutKariyer,
+      })
+    : null;
+
+  const oneriler: YukseltmeOnerisi[] = [];
+  const dortYil = aktifOgr.duzey === 'yuksek' && (aktifOgr.sure ?? 0) >= 4;
+  const mevcutPoz = pozisyonHesapla(mevcutSonuc.derece, mevcutSonuc.kademe);
+  const gorev = GOREV_GRUPLARI.find(m => m.id === girdi.meslek) ?? GOREV_GRUPLARI[0];
+
+  const adayEkle = (opt: {
+    id: string;
+    baslik: string;
+    dayanak: string;
+    adayGirdi: DereceKademeGirdisi;
+    adayOgretmenKariyer?: 1 | 2 | 3;
+    aciklama: string;
+    uyari?: string;
+    sadecePozisyonFarkiZorunlu?: boolean;
+  }) => {
+    const r = hesaplaDereceKademe(opt.adayGirdi);
+    if (r.hata) return;
+    const yeniPoz = pozisyonHesapla(r.derece, r.kademe);
+    const kademeKazanci = yeniPoz - mevcutPoz;
+    const tavanKazanci = mevcutSonuc.tavan.derece - r.tavan.derece;
+    const adayOgr = OGRENIM_DURUMLARI.find(o => o.id === opt.adayGirdi.ogrenim);
+    const yeniMezuniyet: 1 | 2 = adayOgr?.duzey === 'yuksek' ? 1 : 2;
+
+    const adayMaas = maasOpt
+      ? tekDurumMaas({
+          ...maasOpt,
+          mezuniyet: yeniMezuniyet,
+          hizmetYili: r.sayilanYil,
+          dereceKademe: `${r.derece}/${r.kademe}`,
+          ogretmenKariyer: opt.adayOgretmenKariyer ?? mevcutKariyer,
+        })
+      : null;
+
+    const aylikKatki =
+      adayMaas?.netMaas !== null && adayMaas?.netMaas !== undefined && mevcutMaas?.netMaas !== null && mevcutMaas?.netMaas !== undefined
+        ? Math.round((adayMaas.netMaas - mevcutMaas.netMaas) * 100) / 100
+        : null;
+    const yillikKatki = aylikKatki !== null ? Math.round(aylikKatki * 12 * 100) / 100 : null;
+    const ekGostergeFark =
+      adayMaas?.ekGosterge !== null && adayMaas?.ekGosterge !== undefined && mevcutMaas?.ekGosterge !== null && mevcutMaas?.ekGosterge !== undefined
+        ? adayMaas.ekGosterge - mevcutMaas.ekGosterge
+        : 0;
+
+    if (kademeKazanci <= 0 && tavanKazanci <= 0 && (aylikKatki ?? 0) <= 0 && ekGostergeFark <= 0) return;
+    if (opt.sadecePozisyonFarkiZorunlu && kademeKazanci <= 0 && (aylikKatki ?? 0) <= 0) return;
+
+    const parcalar: string[] = [];
+    if (kademeKazanci > 0) {
+      const der = Math.floor(kademeKazanci / 3);
+      const kad = kademeKazanci % 3;
+      const netEtki = [der ? `+${der} derece` : '', kad ? `+${kad} kademe` : ''].filter(Boolean).join(' ');
+      if (netEtki) parcalar.push(netEtki);
+    }
+    if (tavanKazanci > 0) parcalar.push(`tavan ${r.tavan.derece}. dereceye çıkar`);
+    if (ekGostergeFark > 0) parcalar.push(`+${ekGostergeFark} ek gösterge`);
+    if (!parcalar.length && (aylikKatki ?? 0) > 0) parcalar.push('ek tazminat artışı');
+
+    oneriler.push({
+      id: opt.id,
+      baslik: opt.baslik,
+      dayanak: opt.dayanak,
+      kazanim: parcalar.join(' · '),
+      mevcutDereceKademe: `${mevcutSonuc.derece}/${mevcutSonuc.kademe}`,
+      yeniDereceKademe: `${r.derece}/${r.kademe}`,
+      mevcutGosterge: mevcutSonuc.gosterge,
+      yeniGosterge: r.gosterge,
+      mevcutEkGosterge: mevcutMaas?.ekGosterge ?? null,
+      yeniEkGosterge: adayMaas?.ekGosterge ?? null,
+      mevcutTavan: mevcutSonuc.tavan.derece,
+      yeniTavan: r.tavan.derece,
+      aylikKatki,
+      yillikKatki,
+      aciklama: opt.aciklama,
+      uyari: opt.uyari,
+    });
+  };
+
+  // 1. Ön lisans / Lisans tamamlama önerileri
+  if (aktifOgr.duzey !== 'yuksek') {
+    adayEkle({
+      id: 'on-lisans',
+      baslik: '2 yıllık yükseköğrenim (Ön Lisans) bitirme',
+      dayanak: '657 m. 36/A & m. 36/A-12-d',
+      adayGirdi: { ...girdi, ogrenim: 'yuksek-2', ustOgrenimMemuriyette: false },
+      aciklama: `Giriş derecenizi ${aktifOgr.giris[0]}/${aktifOgr.giris[1]} yerine 10/2 seviyesine çeker; yükselinebilecek tavanı 1. dereceye açar.`,
+      uyari: 'Memurken bitirirseniz 657 m. 36/A-12-d emsal sınırı ayrıca kontrol edilir.',
+    });
+  }
+  if (aktifOgr.duzey !== 'yuksek' || (aktifOgr.sure ?? 0) < 4) {
+    adayEkle({
+      id: 'lisans',
+      baslik: aktifOgr.duzey === 'yuksek' ? '4 yıllık lisans (Lisans Tamamlama) bitirme' : '4 yıllık yükseköğrenim (Lisans) bitirme',
+      dayanak: '657 m. 36/A & m. 36/A-12-d',
+      adayGirdi: { ...girdi, ogrenim: 'yuksek-4', ustOgrenimMemuriyette: false },
+      aciklama: `Giriş seviyenizi 9/1'e ve yükselinebilecek tavanı 1. dereceye taşır; ileride yüksek lisans (+1 kademe) ve doktora (+1 derece) hakkı açar.`,
+      uyari: 'Memurken bitirirseniz 142 Seri No’lu Tebliğ gereği emsal (31 Temmuz) sınırı uygulanır.',
+    });
+  }
+
+  // 2. Lisansüstü eğitim (4+ yıl yükseköğrenim için)
+  if (dortYil && !girdi.hafiz && girdi.lisansustu !== 'yuksek-lisans' && girdi.lisansustu !== 'doktora') {
+    adayEkle({
+      id: 'yuksek-lisans',
+      baslik: 'Tezli / Tezsiz Yüksek Lisans tamamlama',
+      dayanak: '657 m. 36/A-9',
+      adayGirdi: { ...girdi, lisansustu: 'yuksek-lisans' },
+      aciklama: 'Mesleğinizle ilgili veya genel yüksek lisans diploması ibraz edildiğinde kazanılmış hak aylığınıza +1 kademe eklenir.',
+    });
+  }
+  if (dortYil && !girdi.hafiz && girdi.lisansustu !== 'doktora') {
+    adayEkle({
+      id: 'doktora',
+      baslik: 'Doktora veya tıpta uzmanlık tamamlama',
+      dayanak: '657 m. 36/A-9',
+      adayGirdi: { ...girdi, lisansustu: 'doktora' },
+      aciklama:
+        girdi.lisansustu === 'yuksek-lisans'
+          ? 'Yüksek lisans için alınan +1 kademe üzerine toplam 1 dereceye tamamlanacak şekilde +2 kademe daha eklenir.'
+          : 'Kazanılmış hak aylığınıza öğrenim tavanı içinde +1 derece (+3 kademe) eklenir.',
+    });
+  }
+
+  // 3. Yarışma sınavıyla yeterlik (m. 36/A-11)
+  if (dortYil && !girdi.yeterlik && gorev.yeterlik) {
+    adayEkle({
+      id: 'yeterlik',
+      baslik: 'Özel yarışma sınavıyla yeterlik (Uzman / Müfettiş / Denetçi)',
+      dayanak: '657 m. 36/A-11',
+      adayGirdi: { ...girdi, yeterlik: true },
+      aciklama: 'Sayılan merkez/taşra kariyer mesleklerinde yardımcılık sonrası yeterlik sınavını geçerek atananlara bir defaya mahsus +1 derece verilir.',
+    });
+  }
+
+  const meslekId = girdi.meslek ?? 'yok';
+
+  // 4. Teknik Hizmetler / Mühendislik sınıfı geçişi (m. 36/A-2, A-4)
+  if (meslekId === 'yok') {
+    if (dortYil) {
+      adayEkle({
+        id: 'muhendis-sinif',
+        baslik: 'Mühendislik / Mimarlık veya Sağlık Lisansiyeri unvanına atanma',
+        dayanak: '657 m. 36/A-2, A-5',
+        adayGirdi: { ...girdi, meslek: 'muhendis' },
+        aciklama: '4+ yıllık teknik veya sağlık yükseköğrenimi bitirilip ilgili sınıfta kadroya atandığınızda girişe +1 derece eklenir.',
+        uyari: 'Yalnız mezuniyet yeterli değildir; ilgili kadroya (THS/SHS) atanma şartı aranır.',
+      });
+    } else if (aktifOgr.duzey !== 'yuksek' || (aktifOgr.sure ?? 0) === 2) {
+      adayEkle({
+        id: 'teknik-hizmetler',
+        baslik: '2 yıllık Teknikerlik bitirip Teknik Hizmetler kadrosuna atanma',
+        dayanak: '657 m. 36/A-4',
+        adayGirdi: { ...girdi, ogrenim: 'yuksek-2', ustOgrenimMemuriyette: false, meslek: 'teknik' },
+        aciklama: 'Teknik Hizmetler sınıfı kadroya atandığınızda 10/2 üzerine +1 derece ilave edilir (9/2).',
+        uyari: 'Teknik Hizmetler Sınıfı kadrosunda görev yapma şartı vardır.',
+      });
+    }
+  }
+
+  // 5. Öğretmenlik kariyer basamakları (7528 s.K. m. 20/6)
+  const ogretmenMi = girdi.meslek === 'ogretmen' || Boolean(maasOpt?.unvanAd?.toLocaleLowerCase('tr-TR').includes('öğretmen'));
+  if (ogretmenMi) {
+    if (girdi.ogretmenKariyer !== 'uzman' && girdi.ogretmenKariyer !== 'bas') {
+      adayEkle({
+        id: 'uzman-ogretmen',
+        baslik: 'Uzman Öğretmen unvanı alma',
+        dayanak: '7528 s.K. m. 20/6',
+        adayGirdi: { ...girdi, meslek: 'ogretmen', ogretmenKariyer: 'uzman' },
+        adayOgretmenKariyer: 2,
+        aciklama: '10 yıl öğretmenlik hizmeti ve şartların tamamlanmasıyla +1 derece ile uzman öğretmen eğitim-öğretim tazminatı sağlar.',
+      });
+    }
+    if (girdi.ogretmenKariyer !== 'bas') {
+      adayEkle({
+        id: 'bas-ogretmen',
+        baslik: 'Başöğretmen unvanı alma',
+        dayanak: '7528 s.K. m. 20/6',
+        adayGirdi: { ...girdi, meslek: 'ogretmen', ogretmenKariyer: 'bas' },
+        adayOgretmenKariyer: 3,
+        aciklama: 'Toplam 2 derece ilerleme (uzmanlıkta 10 yıl dahil) ve başöğretmen eğitim-öğretim tazminatı artışı sağlar.',
+      });
+    }
+  }
+
+  // 6. Avukatlık stajı (m. 36/A-1)
+  if (meslekId === 'yok' && maasOpt?.unvanAd?.toLocaleLowerCase('tr-TR').includes('avukat')) {
+    adayEkle({
+      id: 'avukat-staj',
+      baslik: 'Avukatlık ruhsatı / stajı saydırma',
+      dayanak: '657 m. 36/A-1',
+      adayGirdi: { ...girdi, ogrenim: dortYil ? girdi.ogrenim : 'yuksek-4', ustOgrenimMemuriyette: false, meslek: 'avukat-memuriyette' },
+      aciklama: 'Avukatlık stajının memurken yapılması hâlinde +1 kademe, memuriyetten önce yapılması hâlinde +2 kademe eklenir.',
+    });
+  }
+
+  // 7. Yaklaşan sonraki kademe / derece adımının bugünkü katkısı
+  const sonrakiAdim = mevcutSonuc.gelecek[0];
+  if (sonrakiAdim && !mevcutSonuc.tavandaMi) {
+    const stepPozFark = pozisyonHesapla(sonrakiAdim.derece, sonrakiAdim.kademe) - mevcutPoz;
+    const stepMaas = maasOpt
+      ? tekDurumMaas({
+          ...maasOpt,
+          hizmetYili: mevcutSonuc.sayilanYil,
+          dereceKademe: `${sonrakiAdim.derece}/${sonrakiAdim.kademe}`,
+          ogretmenKariyer: maasOpt.ogretmenKariyer ?? mevcutKariyer,
+        })
+      : null;
+    const aylik =
+      stepMaas?.netMaas !== null && stepMaas?.netMaas !== undefined && mevcutMaas?.netMaas !== null && mevcutMaas?.netMaas !== undefined
+        ? Math.round((stepMaas.netMaas - mevcutMaas.netMaas) * 100) / 100
+        : null;
+    const yillik = aylik !== null ? Math.round(aylik * 12 * 100) / 100 : null;
+    const ekFark =
+      stepMaas?.ekGosterge !== null && stepMaas?.ekGosterge !== undefined && mevcutMaas?.ekGosterge !== null && mevcutMaas?.ekGosterge !== undefined
+        ? stepMaas.ekGosterge - mevcutMaas.ekGosterge
+        : 0;
+    if (stepPozFark > 0 || (aylik ?? 0) > 0 || ekFark > 0) {
+      oneriler.push({
+        id: 'yaklasan-terfi',
+        baslik: `Sıradaki olağan terfi (${tarihTr(sonrakiAdim.tarih)})`,
+        dayanak: '657 m. 64 & 68',
+        kazanim: `+${stepPozFark} kademe${ekFark > 0 ? ` · +${ekFark} ek gösterge` : ''}`,
+        mevcutDereceKademe: `${mevcutSonuc.derece}/${mevcutSonuc.kademe}`,
+        yeniDereceKademe: `${sonrakiAdim.derece}/${sonrakiAdim.kademe}`,
+        mevcutGosterge: mevcutSonuc.gosterge,
+        yeniGosterge: sonrakiAdim.gosterge,
+        mevcutEkGosterge: mevcutMaas?.ekGosterge ?? null,
+        yeniEkGosterge: stepMaas?.ekGosterge ?? null,
+        mevcutTavan: mevcutSonuc.tavan.derece,
+        yeniTavan: mevcutSonuc.tavan.derece,
+        aylikKatki: aylik,
+        yillikKatki: yillik,
+        aciklama: `${tarihTr(sonrakiAdim.tarih)} tarihinde "${sonrakiAdim.aciklama}" ile bugünkü katsayılar üzerinden maaşa beklenen etkisi.`,
+      });
+    }
+  }
+
+  return oneriler.sort((a, b) => {
+    const af = a.yillikKatki ?? -1;
+    const bf = b.yillikKatki ?? -1;
+    if (bf !== af) return bf - af;
+    return a.yeniTavan - b.yeniTavan;
   });
 }
