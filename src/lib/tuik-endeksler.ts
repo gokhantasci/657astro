@@ -156,3 +156,65 @@ export function endekslemeHesapla(
     yeniTutar,
   };
 }
+
+export interface YariyilTufeKaydi {
+  yil: number;
+  yariyil: 1 | 2;
+  etiket: string;
+  bazEtiket: string;
+  bazEndeks: number;
+  sonEndeks: number;
+  altiAylikOran: number;
+  yillikOran: number | null;
+  onIkiAylikOrtalama: number | null;
+}
+
+/**
+ * TÜFE 2025=100 serisinden tamamlanmış tüm 6 aylık (Ocak-Haziran, Temmuz-Aralık)
+ * memur enflasyon farkı referans dönemlerini (yeniden eskiye) üretir.
+ */
+export function yariyilTufeArsivi(tufeAylar: TuikAylikVeri[]): YariyilTufeKaydi[] {
+  const harita = new Map(tufeAylar.map((x) => [ayAnahtari(x.yil, x.ay), x]));
+  const yillar = [...new Set(tufeAylar.map((x) => x.yil))].sort((a, b) => a - b);
+  const kayitlar: YariyilTufeKaydi[] = [];
+
+  for (const yil of yillar) {
+    for (const yariyil of [1, 2] as const) {
+      const bazYil = yariyil === 1 ? yil - 1 : yil;
+      const bazAy = yariyil === 1 ? 12 : 6;
+      const sonAy = yariyil === 1 ? 6 : 12;
+      const baz = harita.get(ayAnahtari(bazYil, bazAy));
+      const son = harita.get(ayAnahtari(yil, sonAy));
+      if (!baz || !son) continue;
+      let tam = true;
+      for (let ay = yariyil === 1 ? 1 : 7; ay <= sonAy; ay++) {
+        if (!harita.has(ayAnahtari(yil, ay))) {
+          tam = false;
+          break;
+        }
+      }
+      if (!tam) continue;
+      const altiAylikOran = Number((((son.endeks / baz.endeks) - 1) * 100).toFixed(2));
+      kayitlar.push({
+        yil,
+        yariyil,
+        etiket: `${yil} ${yariyil === 1 ? 'Ocak–Haziran' : 'Temmuz–Aralık'}`,
+        bazEtiket: ayEtiketi(bazYil, bazAy),
+        bazEndeks: baz.endeks,
+        sonEndeks: son.endeks,
+        altiAylikOran,
+        yillikOran: son.yillik ?? null,
+        onIkiAylikOrtalama: son.onIkiAyOrtalama ?? null,
+      });
+    }
+  }
+
+  return kayitlar.reverse();
+}
+
+export function seriOranOzeti(endeksler: number[], basIdx: number, bitIdx: number, tutar: number) {
+  const bas = endeksler[basIdx];
+  const bit = endeksler[bitIdx];
+  if (!(bas > 0) || !(bit > 0)) return null;
+  return alimGucuHesapla(tutar, bas, bit);
+}

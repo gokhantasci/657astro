@@ -59,13 +59,13 @@ const jsonLd = [
     </dl>
    </section>
   </div>
-  <section class="panel" data-solid><div class="panel__head"><h2>Aylara göre yasal kira artış sınırı</h2></div>
+  <section class="panel" data-solid><div class="panel__head"><h2>Aylara göre yasal kira artış sınırı (2005–{son.slice(0, 4)})</h2></div>
    <table class="grid grid--sayi" data-tablo><thead><tr><th scope="col">Yenileme ayı</th><th scope="col">TÜFE ayı</th><th scope="col">Üst sınır</th></tr></thead>
     <tbody>{yenilemeler.map(y => <tr><th scope="row">{ayAdi(y)}</th><td>{ayAdi(oncekiAy(y))}</td><td class="num">{yuzde(veri.aylar[oncekiAy(y) as keyof typeof veri.aylar])}</td></tr>)}</tbody></table>
   </section>
   <section class="panel" data-solid><div class="panel__head"><h2>Hesap hakkında</h2></div><div class="prose prose--kisa">
    <p>Türk Borçlar Kanunu m.344'e göre yenilenen kira yılında kira bedeli, bir önceki kira yılının TÜFE on iki aylık ortalamalara göre değişim oranını aşamaz. Sözleşmede daha düşük bir oran kararlaştırıldıysa o oran uygulanır. Konut kiralarında 11.06.2022–01.07.2024 arasında uygulanan %25 sınırı sona ermiştir.</p>
-   <p>Beş yılı dolduran kira ilişkilerinde hâkim, hakkaniyete uygun yeni bedeli emsal kiralara göre belirleyebilir (kira tespiti); bu durum hesaba dahil değildir. Oranlar <a href={veri.kaynak}>TÜİK TÜFE bültenlerinden</a> alınmıştır.</p>
+   <p>Tabloda ve hesaplama listesinde 2005'ten günümüze tüm resmî TÜİK TÜFE on iki aylık ortalama oranları yer alır. Beş yılı dolduran kira ilişkilerinde hâkim, hakkaniyete uygun yeni bedeli emsal kiralara göre belirleyebilir (kira tespiti); bu durum hesaba dahil değildir. Oranlar <a href={veri.kaynak}>TÜİK TÜFE bültenlerinden</a> alınmıştır.</p>
   </div></section>
  </div>
  <script type="application/json" id="ka-veri" set:html={JSON.stringify(veri.aylar)}/>

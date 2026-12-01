@@ -2,7 +2,8 @@ import { yuvarla } from './vergi';
 
 // Kira artışı (TBK m.344): yenilenen kira yılındaki artış, bir önceki kira yılının TÜFE on iki aylık ortalama
 // değişimini geçemez. Yenileme ayından önceki ayın oranı kullanılır. Sözleşmede daha düşük oran varsa o uygulanır.
-// Konutta 11.06.2022–01.07.2024 arasındaki %25 sınırı sona erdiği için veri 2025 ve sonraki yenilemeleri kapsar.
+// 2005–güncel TÜİK TÜFE 12 aylık ortalama serisiyle tarihsel yıllar da hesaplanabilir; konut kiralarında 11.06.2022–01.07.2024
+// arasında uygulanan %25 sınırı sona ermiştir.
 export const oncekiAy = (yenileme: string) => {
   const [y, a] = yenileme.split('-').map(Number);
   return a === 1 ? `${y - 1}-12` : `${y}-${String(a - 1).padStart(2, '0')}`;

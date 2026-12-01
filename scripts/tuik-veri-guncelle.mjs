@@ -14,7 +14,34 @@ const dkArg = process.argv.find((a) => a.startsWith('--max-bekleme-dk='));
 const MAX_BEKLEME_DK = dkArg ? Math.max(1, Number(dkArg.split('=')[1]) || 25) : 25;
 
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const AYLAR_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const norm = (s) => String(s || '').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+const normAscii = (s) =>
+  norm(s)
+    .replace(/ı/g, 'i')
+    .replace(/İ/g, 'i')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split('\n')[0]
+    .trim();
+const AYLAR_ASCII = AYLAR.map(normAscii);
+const ayIndeksBul = (ad) => {
+  const n = normAscii(ad).replace(/\s*\([^)]*\)/g, '').replace(/[*]+/g, '').trim();
+  if (!n) return 0;
+  let i = AYLAR_ASCII.indexOf(n);
+  if (i >= 0) return i + 1;
+  i = AYLAR_EN.indexOf(n);
+  return i >= 0 ? i + 1 : 0;
+};
+const sayiOku = (v) => {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v !== 'string') return NaN;
+  const temiz = v.replace(/\s+/g, '').replace(',', '.');
+  if (!temiz || temiz === '-' || temiz === '...') return NaN;
+  const n = Number(temiz);
+  return Number.isFinite(n) ? n : NaN;
+};
+const ilkSatirTr = (s) => String(s ?? '').split(/\r?\n/)[0].replace(/\s+/g, ' ').trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const TOPLU_SOZLESME_ZAM = {
@@ -165,6 +192,173 @@ function yufeTabloCoz(buf) {
   return tum;
 }
 
+function harcamaGruplariCoz(buf, hedefAylar) {
+  const wb = XLSX.read(buf, { type: 'buffer' });
+  const sn = wb.SheetNames.find((s) => /Düzey\s*2/i.test(s)) ?? wb.SheetNames[0];
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1 });
+  const kodSatiri = rows.find((r) => r.includes('01') && r.includes('13'));
+  if (!kodSatiri) throw new Error('Harcama grupları (Düzey 2) kod satırı bulunamadı.');
+  const kodIdx = rows.indexOf(kodSatiri);
+  const adSatiri = rows[kodIdx + 1] ?? [];
+  const sutunlar = [];
+  for (let c = 0; c < kodSatiri.length; c++) {
+    const kod = String(kodSatiri[c] ?? '').trim();
+    if (/^\d{2}$/.test(kod)) {
+      sutunlar.push({ col: c, kod, ad: ilkSatirTr(adSatiri[c]) || `Grup ${kod}` });
+    }
+  }
+  if (sutunlar.length !== 13) throw new Error(`Beklenen 13 COICOP grubu yerine ${sutunlar.length} bulundu.`);
+
+  const seriler = new Map(sutunlar.map((s) => [s.kod, new Map()]));
+  let aktifYil = 0;
+  for (let i = kodIdx + 2; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || !r.length) continue;
+    const yHam = sayiOku(r[0]);
+    if (Number.isInteger(yHam) && yHam >= 2000 && yHam <= 2100) aktifYil = yHam;
+    const ay = ayIndeksBul(r[1]);
+    if (!aktifYil || !ay) continue;
+    const key = `${aktifYil}-${String(ay).padStart(2, '0')}`;
+    for (const s of sutunlar) {
+      const val = sayiOku(r[s.col]);
+      if (Number.isFinite(val)) seriler.get(s.kod).set(key, val);
+    }
+  }
+
+  return sutunlar.map((s) => {
+    const m = seriler.get(s.kod);
+    const endeksler = hedefAylar.map((k) => {
+      const v = m.get(k);
+      if (!Number.isFinite(v)) throw new Error(`COICOP ${s.kod} için ${k} endeksi eksik.`);
+      return v;
+    });
+    return { kod: s.kod, ad: s.ad, endeksler };
+  });
+}
+
+function yatayEndeksTablosuCoz(buf, sheetRe, hedefKodlar, hedefAylar, etiket) {
+  const wb = XLSX.read(buf, { type: 'buffer' });
+  const sn = wb.SheetNames.find((s) => sheetRe.test(s)) ?? wb.SheetNames[0];
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1 });
+
+  const yilIdx = rows.findIndex((r) => r.filter((c) => Number(c) === 2005).length >= 1 && r.some((c) => Number(c) >= 2025));
+  if (yilIdx < 0) throw new Error(`${etiket} yıl başlık satırı bulunamadı.`);
+  const yilSatiri = rows[yilIdx];
+  const aySatiriTr = rows[yilIdx + 1] ?? [];
+  const aySatiriEn = rows[yilIdx + 2] ?? [];
+  const ilkVeriBaslangici = yilIdx + 3;
+  const sonrakiBolumIdx = rows.findIndex((r, idx) => idx > yilIdx + 3 && /değişim|rate of change|monthly/i.test(String(r[0] ?? r[1] ?? '')));
+  const bitisIdx = sonrakiBolumIdx > 0 ? sonrakiBolumIdx : rows.length;
+
+  const sutunlar = [];
+  let sonYil = 0;
+  for (let c = 3; c < Math.max(yilSatiri.length, aySatiriTr.length); c++) {
+    const yHam = sayiOku(yilSatiri[c]);
+    if (Number.isInteger(yHam) && yHam >= 2000 && yHam <= 2100) sonYil = yHam;
+    const ay = ayIndeksBul(aySatiriTr[c]) || ayIndeksBul(aySatiriEn[c]);
+    if (sonYil && ay) {
+      sutunlar.push({ col: c, key: `${sonYil}-${String(ay).padStart(2, '0')}` });
+    }
+  }
+
+  const harita = new Map();
+  for (let i = ilkVeriBaslangici; i < bitisIdx; i++) {
+    const r = rows[i];
+    if (!r || !r.length) continue;
+    const hamKod = ilkSatirTr(r[0]);
+    const kod = /^1\.\s*Genel/i.test(hamKod) ? 'GENEL' : hamKod;
+    if (!hedefKodlar.includes(kod)) continue;
+    const ad = kod === 'GENEL' ? 'Mevsim etkisinden arındırılmış Genel TÜFE' : ilkSatirTr(r[1]) || kod;
+    const degerMap = new Map();
+    for (const s of sutunlar) {
+      const val = sayiOku(r[s.col]);
+      if (Number.isFinite(val)) degerMap.set(s.key, val);
+    }
+    const endeksler = hedefAylar.map((k) => {
+      const v = degerMap.get(k);
+      if (!Number.isFinite(v)) throw new Error(`${etiket} (${kod}) için ${k} endeksi eksik.`);
+      return v;
+    });
+    harita.set(kod, { kod, ad, endeksler });
+  }
+
+  return hedefKodlar.map((k) => {
+    const item = harita.get(k);
+    if (!item) throw new Error(`${etiket}: '${k}' satırı bulunamadı.`);
+    return item;
+  });
+}
+
+function anaGrupAgirliklariCoz(buf, gruplar) {
+  const wb = XLSX.read(buf, { type: 'buffer' });
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+  const yilIdx = rows.findIndex((r) => r.some((c) => Number(c) === 2016) && r.some((c) => Number(c) === 2026));
+  if (yilIdx < 0) throw new Error('Ana grup ağırlıkları yıl satırı bulunamadı.');
+  const yilSatiri = rows[yilIdx];
+  const yilCols = [];
+  for (let c = 1; c < yilSatiri.length; c++) {
+    const y = sayiOku(yilSatiri[c]);
+    if (Number.isInteger(y) && y >= 2005 && y <= 2100) yilCols.push({ col: c, yil: y });
+  }
+
+  const grupKodByAd = new Map(gruplar.map((g) => [normAscii(g.ad), g.kod]));
+  const sonuc = [];
+  for (let i = yilIdx + 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || r.length < 2) continue;
+    const ad = ilkSatirTr(r[0]);
+    if (!ad || /^\(\*\)|TÜİK|TurkStat|Ana harcama/i.test(ad)) break;
+    const kod = grupKodByAd.get(normAscii(ad)) ?? gruplar[sonuc.length]?.kod;
+    if (!kod) continue;
+    const yillar = {};
+    for (const yc of yilCols) {
+      const v = sayiOku(r[yc.col]);
+      if (Number.isFinite(v)) yillar[String(yc.yil)] = Number(v.toFixed(4));
+    }
+    if (Object.keys(yillar).length) {
+      sonuc.push({ kod, ad, yillar });
+    }
+    if (sonuc.length === 13) break;
+  }
+  if (sonuc.length !== 13) throw new Error(`Beklenen 13 ağırlık grubu yerine ${sonuc.length} bulundu.`);
+  return { agirlikYillari: yilCols.map((x) => x.yil), grupAgirliklari: sonuc };
+}
+
+function katkiTablosuCoz(buf, gruplar) {
+  const wb = XLSX.read(buf, { type: 'buffer' });
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+  const grupKodByAd = new Map(gruplar.map((g) => [normAscii(g.ad), g.kod]));
+  const tufeIdx = rows.findIndex((r) => /^TÜFE$/i.test(ilkSatirTr(r[0])));
+  if (tufeIdx < 0) throw new Error('Katkı tablosunda TÜFE satırı bulunamadı.');
+  const sonuc = [];
+  for (let i = tufeIdx + 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || r.length < 6) continue;
+    const ad = ilkSatirTr(r[0]);
+    if (!ad || /^TÜİK|TurkStat|\(\*\)/i.test(ad)) break;
+    const kod = grupKodByAd.get(normAscii(ad)) ?? gruplar[sonuc.length]?.kod;
+    const agirlik = sayiOku(r[1]);
+    const aylikDegisim = sayiOku(r[2]);
+    const aylikKatki = sayiOku(r[3]);
+    const yillikDegisim = sayiOku(r[4]);
+    const yillikKatki = sayiOku(r[5]);
+    if (kod && [agirlik, aylikDegisim, aylikKatki, yillikDegisim, yillikKatki].every(Number.isFinite)) {
+      sonuc.push({
+        kod,
+        ad,
+        agirlik: Number(agirlik.toFixed(4)),
+        aylikDegisim: Number(aylikDegisim.toFixed(2)),
+        aylikKatki: Number(aylikKatki.toFixed(4)),
+        yillikDegisim: Number(yillikDegisim.toFixed(2)),
+        yillikKatki: Number(yillikKatki.toFixed(4)),
+      });
+    }
+    if (sonuc.length === 13) break;
+  }
+  if (sonuc.length !== 13) throw new Error(`Beklenen 13 katkı satırı yerine ${sonuc.length} bulundu.`);
+  return sonuc;
+}
+
 function mevcutSonAy() {
   if (!existsSync('src/data/tuik-endeks.json')) return null;
   try {
@@ -222,24 +416,50 @@ async function main() {
   }
 
   const yufeDosyaYok = !existsSync('src/data/yi-ufe-endeks.json');
+  const detayDosyaYok = !existsSync('src/data/tuik-tufe-detay.json');
   const ortalamaEksik = await (async () => {
     try {
       const k = JSON.parse(await readFile('src/data/tufe-12-ay-ortalama.json', 'utf8')).aylar;
-      return !bilgi.tufeDonem || k[bilgi.tufeDonem.anahtar] === undefined;
+      return !bilgi.tufeDonem || k[bilgi.tufeDonem.anahtar] === undefined || Object.keys(k).length < 100;
     } catch {
       return true;
     }
   })();
 
-  if (!zorlaModu && oncekiSon === bilgi.tufeDonem?.anahtar && !yufeDosyaYok && !ortalamaEksik) {
+  if (!zorlaModu && oncekiSon === bilgi.tufeDonem?.anahtar && !yufeDosyaYok && !detayDosyaYok && !ortalamaEksik) {
     console.log(`TÜİK verileri zaten güncel (${oncekiSon}). Güncelleme gerekmedi.`);
     return;
   }
 
-  const tufeTable = bilgi.tufeBulten.tables.find((t) => /Tüketici fiyat endeksi ve değişim oranları/i.test(t.title));
+  const tufeTabloBul = (re) => bilgi.tufeBulten.tables.find((t) => re.test(t.title));
+  const tufeTable = tufeTabloBul(/Tüketici fiyat endeksi ve değişim oranları/i);
   if (!tufeTable) throw new Error('TÜFE tablosu bulunamadı.');
   const tufeBuf = await tabloIndir(tufeTable.url, bilgi.tufeId);
   const tufeAylar = tufeTabloCoz(tufeBuf);
+
+  const tarihselAylar = tufeAylar.map((a) => `${a.yil}-${String(a.ay).padStart(2, '0')}`);
+
+  const indirVeBekle = async (re, etiket) => {
+    await sleep(6500);
+    const t = tufeTabloBul(re);
+    if (!t) throw new Error(`TÜFE bülteninde tablo bulunamadı: ${etiket}`);
+    return tabloIndir(t.url, bilgi.tufeId);
+  };
+
+  const grupEndeksBuf = await indirVeBekle(/Harcama gruplarına göre endeks sonuçları/i, 'Harcama grupları');
+  const gruplar = harcamaGruplariCoz(grupEndeksBuf, tarihselAylar);
+
+  const cekirdekBuf = await indirVeBekle(/Özel Kapsamlı TÜFE Göstergeleri/i, 'Özel kapsamlı TÜFE');
+  const cekirdek = yatayEndeksTablosuCoz(cekirdekBuf, /Tablo\s*3/i, ['A', 'B', 'C', 'D', 'E', 'F'], tarihselAylar, 'Özel kapsamlı TÜFE');
+
+  const mevsimBuf = await indirVeBekle(/Mevsim etkisinden arındırılmış TÜFE/i, 'Mevsim etkisinden arındırılmış TÜFE');
+  const mevsimsel = yatayEndeksTablosuCoz(mevsimBuf, /mevsim/i, ['GENEL', 'B', 'C'], tarihselAylar, 'Mevsimsel TÜFE');
+
+  const agirlikBuf = await indirVeBekle(/Ana grup ağırlıkları ve ilgili sayısal/i, 'Ana grup ağırlıkları');
+  const { agirlikYillari, grupAgirliklari } = anaGrupAgirliklariCoz(agirlikBuf, gruplar);
+
+  const katkiBuf = await indirVeBekle(/ana harcama gruplarının yıllık ve aylık değişim oranları/i, 'Harcama grubu katkıları');
+  const guncelKatkilar = katkiTablosuCoz(katkiBuf, gruplar);
 
   // Ardışık dosya indirmede TÜİK'in 5 saniyelik kuralına uy.
   await sleep(6500);
@@ -265,6 +485,30 @@ async function main() {
         dosya: 'docs/Tüketici fiyat endeksi ve değişim oranları.xls',
         sha256: createHash('sha256').update(tufeBuf).digest('hex'),
         aylar: tufeAylar,
+      },
+      null,
+      1,
+    ) + '\n',
+    'utf8',
+  );
+
+  // 1b. src/data/tuik-tufe-detay.json (COICOP-2018 13 ana grup, çekirdek A-F, mevsimsel, ağırlık ve katkılar)
+  await writeFile(
+    'src/data/tuik-tufe-detay.json',
+    JSON.stringify(
+      {
+        taban: '2025=100',
+        siniflama: 'COICOP-2018',
+        kaynak: tufeUrl,
+        bultenTarihi: bilgi.tufeBulten.date?.slice(0, 10) ?? simdi.tarih,
+        donem: bilgi.tufeBulten.period,
+        aylar: tarihselAylar,
+        gruplar,
+        cekirdek,
+        mevsimsel,
+        agirlikYillari,
+        grupAgirliklari,
+        guncelKatkilar,
       },
       null,
       1,
@@ -300,10 +544,10 @@ async function main() {
     'utf8',
   );
 
-  // 3. src/data/tufe-12-ay-ortalama.json (Kira artışı dahil tüm 12 aylık TÜFE ortalamaları, 2024-12'den itibaren)
+  // 3. src/data/tufe-12-ay-ortalama.json (2005'ten bugüne tüm 12 aylık TÜFE ortalamaları)
   const kiraObj = {};
   for (const a of tufeAylar) {
-    if ((a.yil > 2024 || (a.yil === 2024 && a.ay >= 12)) && a.onIkiAyOrtalama !== undefined) {
+    if (a.onIkiAyOrtalama !== undefined) {
       kiraObj[`${a.yil}-${String(a.ay).padStart(2, '0')}`] = a.onIkiAyOrtalama;
     }
   }

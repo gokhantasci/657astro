@@ -4,7 +4,8 @@ import Alan from '../../components/MaasAlan.astro';
 import { ayarlar } from '../../lib/settings';
 import tuikEndeks from '../../data/tuik-endeks.json';
 import yufeEndeks from '../../data/yi-ufe-endeks.json';
-import { alimGucuHesapla, ayEtiketi, ayAnahtari } from '../../lib/tuik-endeksler';
+import tuikDetay from '../../data/tuik-tufe-detay.json';
+import { alimGucuHesapla, ayEtiketi, ayAnahtari, seriOranOzeti } from '../../lib/tuik-endeksler';
 import { tl, yuzde, ondalik } from '../../lib/bicim';
 
 const site = ayarlar.site.url;
@@ -20,11 +21,49 @@ const rTufe = alimGucuHesapla(100000, basVarsayilan.endeks, sonAy.endeks);
 const rYufe = alimGucuHesapla(100000, yBas.endeks, ySon.endeks);
 const secenekler = [...tuikEndeks.aylar].reverse().map(a => ({ value: ayAnahtari(a.yil, a.ay), label: ayEtiketi(a.yil, a.ay) }));
 
+const basIdx = tuikDetay.aylar.indexOf(basAnahtar);
+const sonIdx = tuikDetay.aylar.indexOf(sonAnahtar);
+const katkiHaritasi = new Map(tuikDetay.guncelKatkilar.map(k => [k.kod, k]));
+const cekirdekSecenek = tuikDetay.cekirdek.filter(c => c.kod === 'B' || c.kod === 'C');
+const mevsimSecenek = tuikDetay.mevsimsel.filter(m => m.kod === 'GENEL');
+
+const karsilastirmaSerileri = [
+  ...cekirdekSecenek.map(c => ({
+    anahtar: `cekirdek:${c.kod}`,
+    ad: `Çekirdek TÜFE (${c.kod}) · ${c.ad}`,
+    agirlik: null as number | null,
+    endeksler: c.endeksler,
+  })),
+  ...mevsimSecenek.map(m => ({
+    anahtar: `mevsimsel:${m.kod}`,
+    ad: m.ad,
+    agirlik: null as number | null,
+    endeksler: m.endeksler,
+  })),
+  ...tuikDetay.gruplar.map(g => ({
+    anahtar: `grup:${g.kod}`,
+    ad: `${g.kod} · ${g.ad}`,
+    agirlik: katkiHaritasi.get(g.kod)?.agirlik ?? null,
+    endeksler: g.endeksler,
+  })),
+];
+
+const turSecenekleri = [
+  { value: 'tufe', label: 'TÜFE (Genel Tüketici Fiyat Endeksi 2025=100)' },
+  { value: 'yufe', label: 'Yİ-ÜFE (Yurt İçi Üretici Fiyat Endeksi 2003=100)' },
+  { value: 'cekirdek:B', label: 'Çekirdek TÜFE (B) · İşlenmemiş gıda, enerji, alkol-tütün, altın hariç' },
+  { value: 'cekirdek:C', label: 'Çekirdek TÜFE (C) · Enerji, gıda, alkol-tütün, altın hariç' },
+  { value: 'mevsimsel:GENEL', label: 'Mevsim etkisinden arındırılmış Genel TÜFE' },
+  ...tuikDetay.gruplar.map(g => ({ value: `grup:${g.kod}`, label: `${g.kod} · ${g.ad}` })),
+];
+
 const title = `Geçmiş Enflasyon ve Paranın Alım Gücü Hesaplama (2005–${sonAy.yil})`;
-const description = `2005'ten ${ayEtiketi(sonAy.yil, sonAy.ay)} ayına TÜİK TÜFE (2025=100) ve Yİ-ÜFE (2003=100) resmî endeksleriyle paranın bugünkü değeri, birikimli enflasyon oranı ve alım gücü kaybı hesabı.`;
+const description = `2005'ten ${ayEtiketi(sonAy.yil, sonAy.ay)} ayına TÜİK TÜFE (2025=100), COICOP-2018 ana harcama grupları, çekirdek B/C ve Yİ-ÜFE (2003=100) resmî endeksleriyle alım gücü hesabı.`;
 const istemci = {
   tufe: tuikEndeks.aylar.map(a => ({ yil: a.yil, ay: a.ay, endeks: a.endeks, degisim: a.degisim })),
   yufe: yufeEndeks.aylar.map(a => ({ yil: a.yil, ay: a.ay, endeks: a.endeks, degisim: a.degisim })),
+  detayAylar: tuikDetay.aylar,
+  seriler: karsilastirmaSerileri.map(s => ({ anahtar: s.anahtar, ad: s.ad, endeksler: s.endeksler })),
 };
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -44,10 +83,7 @@ const jsonLd = [
     <form class="maas-form" data-ag-form>
      <div class="maas-form__grid">
       <Alan id="agTutar" label="Başlangıç tutarı (TL)" type="text" value="100.000"/>
-      <Alan id="agTur" label="Ana endeks seçimi" value="tufe" options={[
-        { value: 'tufe', label: 'TÜFE (Tüketici Fiyat Endeksi 2025=100)' },
-        { value: 'yufe', label: 'Yİ-ÜFE (Yurt İçi Üretici Fiyat Endeksi 2003=100)' },
-      ]}/>
+      <Alan id="agTur" label="Ana endeks / harcama grubu seçimi" value="tufe" options={turSecenekleri}/>
       <Alan id="agBas" label="Başlangıç ayı" value={basAnahtar} options={secenekler}/>
       <Alan id="agBit" label="Bitiş ayı" value={sonAnahtar} options={secenekler}/>
      </div>
@@ -82,6 +118,27 @@ const jsonLd = [
    </table>
    <div class="prose prose--kisa">
     <p>Hesaplama doğrudan TÜİK resmî aylık endekslerinin oranlanmasıyla (`Bitiş Endeksi ÷ Başlangıç Endeksi × Tutar`) yapılır. <a href="/yeniden-degerleme-orani-hesaplama/">Yeniden Değerleme Oranı Hesaplama</a> · <a href="/tufe-yi-ufe-endeksleme-hesaplama/">TÜFE + Yİ-ÜFE Sözleşme Endeksleme</a> · <a href="/enflasyon-farki-hesaplama-robotu/">Memur Enflasyon Farkı</a></p>
+   </div>
+  </section>
+
+  <section class="panel" data-solid><div class="panel__head"><h2>COICOP-2018 Ana Harcama Grupları ve Çekirdek TÜFE Karşılaştırması</h2><span class="panel__not">Seçili tarih aralığına göre</span></div>
+   <div class="maas-tablo">
+    <table class="grid grid--sayi">
+     <thead><tr><th scope="col">Harcama Grubu / Gösterge</th><th scope="col">2026 Ağırlık</th><th scope="col">Birikimli Artış</th><th scope="col">Eşdeğer Tutar</th></tr></thead>
+     <tbody>
+      {karsilastirmaSerileri.map(s => {
+        const ozet = seriOranOzeti(s.endeksler, basIdx, sonIdx, 100000);
+        return (
+          <tr data-ag-grup-satir={s.anahtar}>
+           <th scope="row">{s.ad}</th>
+           <td class="num">{s.agirlik !== null ? `%${ondalik(s.agirlik)}` : '—'}</td>
+           <td class="num" data-ag-g-oran>{ozet ? yuzde(ozet.enflasyonOrani) : '—'}</td>
+           <td class="num" data-ag-g-sonuc><strong>{ozet ? tl(ozet.yeniTutar) : '—'}</strong></td>
+          </tr>
+        );
+      })}
+     </tbody>
+    </table>
    </div>
   </section>
  </div>
