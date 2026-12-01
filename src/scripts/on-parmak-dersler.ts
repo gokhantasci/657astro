@@ -426,13 +426,23 @@ const PARMAK: Record<number, string> = {
 const PROG_KEY = '657:onparmak:ders-ilerleme';
 const STATS_KEY = '657:onparmak:metin-istatistik';
 const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
-interface DersKaydi { yildiz: number; enIyiDks: number; dogruluk: number; }
+interface DersKaydi { yildiz: number; enIyiDks: number; dogruluk: number; deneme?: number; sonTarih?: string; }
 interface YerelDersSayacKaydi { id: string; gun: string; metinId: string; }
 
 const root = document.querySelector<HTMLElement>('[data-dersler]');
 if (root) {
   const elDuzenBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-d-duzen]')];
   const elListe = root.querySelector<HTMLElement>('[data-d-liste]')!;
+  const elFiltreBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-d-filtre]')];
+  const elOzetTamamDers = root.querySelector<HTMLElement>('[data-d-tamam-ders]');
+  const elOzetTamamSeviye = root.querySelector<HTMLElement>('[data-d-tamam-seviye]');
+  const elOzetOrtDks = root.querySelector<HTMLElement>('[data-d-ort-dks]');
+  const elOzetOrtDogruluk = root.querySelector<HTMLElement>('[data-d-ort-dogruluk]');
+  const elOzetToplamYildiz = root.querySelector<HTMLElement>('[data-d-toplam-yildiz]');
+  const elDuzeyEtiket = root.querySelector<HTMLElement>('[data-d-duzey-etiket]');
+  const elOneriNeden = root.querySelector<HTMLElement>('[data-d-oneri-neden]');
+  const elSiradakiEksikBtn = root.querySelector<HTMLButtonElement>('[data-d-siradaki-eksik]');
+  const elZayifTekrarBtn = root.querySelector<HTMLButtonElement>('[data-d-zayif-tekrar]');
   const elBaslik = root.querySelector<HTMLElement>('[data-d-baslik]')!;
   const elAciklama = root.querySelector<HTMLElement>('[data-d-aciklama]')!;
   const elSeviyeler = root.querySelector<HTMLElement>('[data-d-seviyeler]')!;
@@ -449,6 +459,7 @@ if (root) {
   const elSifirla = root.querySelector<HTMLButtonElement>('[data-d-sifirla]')!;
 
   let duzen: 'f' | 'q' = 'f';
+  let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = F_DERSLER[0];
   let aktifSeviyeIdx = 0;
   let aktifMetin = aktifDers.seviyeler[0].metin;
@@ -570,6 +581,8 @@ if (root) {
       yildiz: Math.max(eski?.yildiz ?? 0, yildiz),
       enIyiDks: Math.max(eski?.enIyiDks ?? 0, dks),
       dogruluk: Math.max(eski?.dogruluk ?? 0, dogruluk),
+      deneme: (eski?.deneme ?? 0) + 1,
+      sonTarih: new Date().toISOString().slice(0, 10),
     };
     try {
       localStorage.setItem(PROG_KEY, JSON.stringify(tum));
@@ -626,6 +639,67 @@ if (root) {
     elIlerleme.style.width = `${oran}%`;
   }
 
+  function dersOzetiHesapla(d: Ders, prog: Record<string, DersKaydi>) {
+    const kayitlar = d.seviyeler.map((_, idx) => prog[seviyeAnahtari(d, idx)]).filter(Boolean) as DersKaydi[];
+    const tamam = kayitlar.length;
+    const toplamYildiz = kayitlar.reduce((s, k) => s + (k.yildiz || 0), 0);
+    const ortDks = tamam ? Math.round(kayitlar.reduce((s, k) => s + (k.enIyiDks || 0), 0) / tamam) : 0;
+    const ortDogruluk = tamam ? Math.round(kayitlar.reduce((s, k) => s + (k.dogruluk || 0), 0) / tamam) : 0;
+    const tamBitti = tamam === d.seviyeler.length;
+    const zayif = kayitlar.some((k) => k.dogruluk < 95 || k.yildiz < 3);
+    const durum: 'tamam' | 'zayif' | 'devam' | 'yeni' =
+      tamBitti && !zayif ? 'tamam' : tamBitti && zayif ? 'zayif' : tamam > 0 ? 'devam' : 'yeni';
+    return { tamam, toplamYildiz, ortDks, ortDogruluk, tamBitti, zayif, durum };
+  }
+
+  function seviyeOnerisiUret(liste: Ders[], prog: Record<string, DersKaydi>) {
+    const kayitliSeviyeler = liste.flatMap((d) =>
+      d.seviyeler.map((_, idx) => ({ d, idx, k: prog[seviyeAnahtari(d, idx)] }))
+    );
+    const tamamSeviye = kayitliSeviyeler.filter((x) => Boolean(x.k));
+    const tamamDers = liste.filter((d) => d.seviyeler.every((_, idx) => Boolean(prog[seviyeAnahtari(d, idx)]))).length;
+    const toplamYildiz = tamamSeviye.reduce((s, x) => s + (x.k?.yildiz ?? 0), 0);
+    const ortDks = tamamSeviye.length
+      ? Math.round(tamamSeviye.reduce((s, x) => s + (x.k?.enIyiDks ?? 0), 0) / tamamSeviye.length)
+      : 0;
+    const ortDogruluk = tamamSeviye.length
+      ? Math.round(tamamSeviye.reduce((s, x) => s + (x.k?.dogruluk ?? 0), 0) / tamamSeviye.length)
+      : 0;
+
+    let duzey = 'Başlangıç · Ders 1 Önerilir';
+    let neden = 'Henüz tamamlanmış seviye yok; Ders 1 (Temel Sıra Tuşları) ile başlamanız önerilir.';
+    if (tamamDers >= 25 && ortDks >= 45 && ortDogruluk >= 95) {
+      duzey = 'Sınav Hazır · 3 Dk Resmî Prova';
+      neden = `${tamamDers}/${liste.length} ders, ortalama ${ortDks} DKS ve %${ortDogruluk} doğrulukla 3 dakikalık resmî sınav moduna hazırsınız.`;
+    } else if (tamamDers >= 18 && ortDogruluk >= 92) {
+      duzey = 'İleri Düzey · Hız & Kâtiplik Kalıpları';
+      neden = `Ortalama ${ortDks} DKS (%${ortDogruluk} doğruluk). Ders 19–30 arası kâtiplik kalıpları ve dayanıklılık derslerine odaklanın.`;
+    } else if (tamamDers >= 10) {
+      duzey = 'Orta Düzey · Büyük Harf & Noktalama';
+      neden = `${tamamDers} ders tamamlandı (ort. ${ortDks} DKS, %${ortDogruluk}). Ders 12–18 arasındaki büyük harf, noktalama ve sık kelimeler önerilir.`;
+    } else if (tamamSeviye.length > 0 && ortDogruluk < 93) {
+      duzey = 'Doğruluk Odaklı Tekrar';
+      neden = `Ortalama doğruluk %${ortDogruluk}; hızdan önce doğruluğu %95 üzerine çıkarmak için zayıf seviyeleri tekrar etmeniz önerilir.`;
+    } else if (tamamSeviye.length > 0) {
+      duzey = 'Temel Gelişim · Üst ve Alt Sıra Geçişi';
+      neden = `${tamamSeviye.length}/${liste.length * 3} seviye tamamlandı (ort. ${ortDks} DKS, %${ortDogruluk}). Eksik derslerle devam edebilirsiniz.`;
+    }
+
+    if (elOzetTamamDers) elOzetTamamDers.textContent = `${tamamDers} / ${liste.length}`;
+    if (elOzetTamamSeviye) elOzetTamamSeviye.textContent = `${tamamSeviye.length} / ${liste.length * 3}`;
+    if (elOzetOrtDks) elOzetOrtDks.textContent = tamamSeviye.length ? `${ortDks} DKS` : '—';
+    if (elOzetOrtDogruluk) elOzetOrtDogruluk.textContent = tamamSeviye.length ? `%${ortDogruluk}` : '—';
+    if (elOzetToplamYildiz) elOzetToplamYildiz.textContent = `${toplamYildiz} / ${liste.length * 9} ★`;
+    if (elDuzeyEtiket) elDuzeyEtiket.textContent = duzey;
+    if (elOneriNeden) elOneriNeden.textContent = neden;
+
+    const zayifHedef = kayitliSeviyeler.find((x) => !x.k || x.k.dogruluk < 95 || x.k.yildiz < 3);
+    if (elZayifTekrarBtn) {
+      elZayifTekrarBtn.hidden = !tamamSeviye.some((x) => (x.k?.dogruluk ?? 100) < 95 || (x.k?.yildiz ?? 3) < 3) && tamamDers === liste.length;
+      elZayifTekrarBtn.hidden = !zayifHedef || tamamSeviye.length === 0;
+    }
+  }
+
   function seviyeleriCiz() {
     const prog = ilerlemeOku();
     elSeviyeler.innerHTML = '';
@@ -633,10 +707,11 @@ if (root) {
       const k = prog[seviyeAnahtari(aktifDers, idx)];
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'dr-sev';
+      const tekrar = Boolean(k && (k.dogruluk < 95 || k.yildiz < 3));
+      btn.className = `dr-sev${k ? (tekrar ? ' is-retry' : ' is-done') : ''}`;
       btn.setAttribute('aria-pressed', String(idx === aktifSeviyeIdx));
-      const yildiz = k ? ` ${'★'.repeat(k.yildiz)}` : '';
-      btn.textContent = `${s.ad}${yildiz}`;
+      const basari = k ? ` ✓ ${'★'.repeat(k.yildiz)} · ${k.enIyiDks} DKS · %${k.dogruluk}` : '';
+      btn.textContent = `${s.ad}${basari}`;
       btn.addEventListener('click', () => {
         aktifSeviyeIdx = idx;
         seviyeYukle();
@@ -648,15 +723,34 @@ if (root) {
   function listeCiz() {
     const liste = duzen === 'f' ? F_DERSLER : Q_DERSLER;
     const prog = ilerlemeOku();
+    seviyeOnerisiUret(liste, prog);
     elListe.innerHTML = '';
     for (const d of liste) {
-      const tamam = d.seviyeler.filter((_, idx) => Boolean(prog[seviyeAnahtari(d, idx)])).length;
+      const oz = dersOzetiHesapla(d, prog);
+      if (aktifFiltre === 'tamam' && !oz.tamBitti) continue;
+      if (aktifFiltre === 'eksik' && oz.durum === 'tamam') continue;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `dr-item${d.id === aktifDers.id ? ' is-active' : ''}`;
-      btn.innerHTML = `<strong>${d.baslik}</strong><span>Tuşlar: ${d.tuslar}</span><small>${tamam}/${d.seviyeler.length} seviye tamamlandı</small>`;
+      const sinifDurum = oz.durum === 'tamam' ? ' is-done' : oz.durum === 'zayif' ? ' is-weak' : '';
+      btn.className = `dr-item${sinifDurum}${d.id === aktifDers.id ? ' is-active' : ''}`;
+      const rozet =
+        oz.durum === 'tamam'
+          ? '<span class="dr-durum-rozet dr-durum-rozet--ok">✓ Tamamlandı</span>'
+          : oz.durum === 'zayif'
+            ? '<span class="dr-durum-rozet dr-durum-rozet--tekrar">Tekrar Önerilir</span>'
+            : oz.durum === 'devam'
+              ? `<span class="dr-durum-rozet dr-durum-rozet--devam">${oz.tamam}/${d.seviyeler.length} Devam</span>`
+              : '<span class="dr-durum-rozet dr-durum-rozet--yeni">Başlanmadı</span>';
+      const basariSatir =
+        oz.tamam > 0
+          ? `<small class="dr-basari">Başarı: ${oz.ortDks} DKS · %${oz.ortDogruluk} · ★ ${oz.toplamYildiz}/${d.seviyeler.length * 3}</small>`
+          : `<small>${oz.tamam}/${d.seviyeler.length} seviye tamamlandı</small>`;
+      btn.innerHTML = `<div class="dr-item__ust"><strong>${d.baslik}</strong>${rozet}</div><span>Tuşlar: ${d.tuslar}</span>${basariSatir}`;
       btn.addEventListener('click', () => dersSec(d));
       elListe.append(btn);
+    }
+    if (!elListe.children.length) {
+      elListe.innerHTML = '<p class="dr-aciklama" style="padding:var(--space-md);">Bu filtrede listelenecek ders bulunmuyor.</p>';
     }
   }
 
@@ -743,6 +837,35 @@ if (root) {
   );
 
   elSifirla.addEventListener('click', () => seviyeYukle());
+
+  elFiltreBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      aktifFiltre = (btn.dataset.dFiltre as 'tumu' | 'tamam' | 'eksik') || 'tumu';
+      elFiltreBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      listeCiz();
+    })
+  );
+
+  function eksikDerseGit(yalnizZayif = false) {
+    const liste = duzen === 'f' ? F_DERSLER : Q_DERSLER;
+    const prog = ilerlemeOku();
+    for (const d of liste) {
+      for (let sIdx = 0; sIdx < d.seviyeler.length; sIdx++) {
+        const k = prog[seviyeAnahtari(d, sIdx)];
+        const uygun = yalnizZayif ? Boolean(k && (k.dogruluk < 95 || k.yildiz < 3)) || !k : !k;
+        if (uygun) {
+          aktifDers = d;
+          aktifSeviyeIdx = sIdx;
+          listeCiz();
+          seviyeYukle();
+          return;
+        }
+      }
+    }
+  }
+
+  elSiradakiEksikBtn?.addEventListener('click', () => eksikDerseGit(false));
+  elZayifTekrarBtn?.addEventListener('click', () => eksikDerseGit(true));
 
   kbCiz();
   dersSec(F_DERSLER[0]);

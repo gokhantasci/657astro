@@ -104,7 +104,13 @@ Ortalama kelime uzunluğu, 10+ harfli uzun kelime oranı ve zor Türkçe harf (`
 3. **Uzun ve birleşik hukuk terimlerini bütün olarak çalışın:** 2026 serisinin en zor metinlerinde (`Metin 5`, `Metin 7`, `Metin 27`, `Metin 25`, `Metin 11`) uzun kelime oranı %20'ye yaklaşıyor.
 4. **Sınav Modu ile kendinizi test edin:** [onparmak.657.com.tr](https://onparmak.657.com.tr/) üzerinde doğru/yanlış vurgusunun gizlendiği ve salon klavye sesinin çaldığı **Sınav Modu** ile 90 net ve %25 anlam bütünlüğü barajını gerçek sınav koşullarında deneyin.
 
+## İstatistiklerden Doğrudan Etkileşimli Çalışmaya Geçin
+
+- **[En Sık 200 Kâtiplik Kelimesiyle Çalış](https://onparmak.657.com.tr/?yontem=en-sik-200):** 2019–2026 resmî sınav metinlerinde en yüksek frekansa sahip ilk 200 Türkçe kelimeyle yüksek DKS hız egzersizi.
+- **[246 Resmî Metin Zorluk Sıralaması](https://onparmak.657.com.tr/zorluk-siralamasi/):** Yukarıdan aşağıya zorluk puanına göre sıralanan resmî metin listesi, ölçüt ağırlıkları ve doğrudan tek tıkla çalışma bağlantıları.
+- **[En Zor 5 Karma Metin Kampı](https://onparmak.657.com.tr/?yontem=en-zor-karma&zorNo=1):** Arşivdeki tüm metinlerin en zor cümlelerinden ve 10+ harfli özel kelimelerinden derlenen 300 kelimelik özel dayanıklılık metinleri.
+
 ## Tüm Yıllık Resmî Metin Arşivi ve Platform Bağlantıları
 
-- **Canlı Sınav & İstatistik Platformu:** [On Parmak Klavye (onparmak.657.com.tr)](https://onparmak.657.com.tr/) · [521 Metin Arşivi](https://onparmak.657.com.tr/arsiv/) · [F/Q Klavye Dersleri](https://onparmak.657.com.tr/dersler/)
+- **Canlı Sınav & İstatistik Platformu:** [On Parmak Klavye (onparmak.657.com.tr)](https://onparmak.657.com.tr/) · [521 Metin Arşivi](https://onparmak.657.com.tr/arsiv/) · [Zorluk Sıralaması & En Sık 200 Kelime](https://onparmak.657.com.tr/zorluk-siralamasi/) · [F/Q Klavye Dersleri](https://onparmak.657.com.tr/dersler/)
 - **Yıllara Göre Resmî Sınav Metinleri:** [2026 PGM & CTE](/2026-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/) · [2025 PGM GYS](/2025-yili-zabit-katibi-uygulamali-sinav-metinleri/) · [2023 PGM & CTE](/2023-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/) · [2022 PGM, CTE & HSK](/2022-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/) · [2021 PGM & CTE](/2021-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/) · [2020 HSK VHKİ](/2020-yili-hsk-uygulamali-sinav-metinleri/) · [2019 CTE](/2019-yili-cte-uygulamali-sinav-metinleri/)

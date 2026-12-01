@@ -1,0 +1,17 @@
+---
+const hedef = 'https://onparmak.657.com.tr/zorluk-siralamasi/';
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href={hedef} />
+  <meta http-equiv="refresh" content={`0;url=${hedef}`} />
+  <title>Yönlendiriliyor — Metin Zorluk Sıralaması</title>
+  <script is:inline define:vars={{ hedef }}>location.replace(hedef + location.search + location.hash);</script>
+</head>
+<body>
+  <p>On Parmak Zorluk Sıralamasına yönlendiriliyorsunuz: <a href={hedef}>{hedef}</a></p>
+</body>
+</html>

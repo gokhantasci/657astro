@@ -19,6 +19,7 @@ import {
 } from '../lib/klavye-analiz';
 import {
   bloklaraBol,
+  enSik200AkisiUret,
   heceRitmiUret,
   metinIdCoz,
   sikKelimeAkisiUret,
@@ -27,6 +28,14 @@ import {
   zorKelimelerCikar,
   type CalismaYontemi,
 } from '../lib/klavye-calisma-modlari';
+import {
+  benzerKelimeleriBul,
+  hataliKelimeCalismasiUret,
+  hataliKelimeDepoOku,
+  hataliKelimeDepoYaz,
+  hataliKelimeGuncelle,
+  type HataliKelimeDepo,
+} from '../lib/klavye-hatali-kelimeler';
 import {
   paylasimOzeti,
   paylasimParamsOku,
@@ -218,8 +227,21 @@ if (root) {
   const elGecmisTemizle = root.querySelector<HTMLButtonElement>('[data-op-gecmis-temizle]')!;
   const elZorListe = root.querySelector<HTMLElement>('[data-op-zor]');
   const elYukleniyor = root.querySelector<HTMLElement>('[data-op-yukleniyor]')!;
+  const elHataliPanel = root.querySelector<HTMLElement>('[data-op-hatali-panel]');
+  const elHataliOzet = root.querySelector<HTMLElement>('[data-op-hatali-ozet]');
+  const elHataliListe = root.querySelector<HTMLElement>('[data-op-hatali-liste]');
+  const elHataliCalis = root.querySelector<HTMLButtonElement>('[data-op-hatali-calis]');
+  const elHataliTemizle = root.querySelector<HTMLButtonElement>('[data-op-hatali-temizle]');
+
+  interface ZorlukPaketi {
+    enSik200: { sira: number; kelime: string; sayi: number }[];
+    enZorKarmaMetinler: { id: string; baslik: string; aciklama: string; puan: number; kelimeSayisi: number; metin: string }[];
+  }
 
   let veri: VeriPaketi | null = null;
+  let zorlukVerisi: ZorlukPaketi | null = null;
+  let aktifZorNo = 1;
+  let yeniUstalasilanKelimeler: string[] = [];
   let aktifGrupId = 'pgm-2026';
   let aktifMetinIdx = 0;
   let ozelHamMetin: string | null = null;
@@ -653,6 +675,9 @@ if (root) {
       hece: 'Hece & Digram Ritmi',
       hatasiz: 'Hatasız Ritim (Doğru tuş beklenir)',
       dikte: 'Sesli Dikte (Dinleyerek yaz)',
+      'hatali-kelimeler': 'Hatalı Kelimelerim (%60+ Benzer Tekrar)',
+      'en-sik-200': 'En Sık 200 Kâtiplik Kelimesi',
+      'en-zor-karma': `En Zor Karma #${aktifZorNo} (300 Kelime)`,
     };
     const metin = yontemMesaj[calismaYontemi] ?? (aktifPaylasimNotu || '');
     elBilgi.textContent = metin;
@@ -681,6 +706,70 @@ if (root) {
     window.speechSynthesis.speak(utt);
   }
 
+  function arsivKelimeSozluguAl(): string[] {
+    if (!veri) return [];
+    const parca = veri.metinler.slice(0, 60).join(' ');
+    return [
+      ...new Set(
+        parca
+          .toLocaleLowerCase('tr-TR')
+          .replace(/[^a-zçğıöşü\s]/g, ' ')
+          .split(/\s+/)
+          .filter((w) => w.length >= 3)
+      ),
+    ];
+  }
+
+  function hataliPaneliGuncelle(depo: HataliKelimeDepo = hataliKelimeDepoOku(localStorage)) {
+    const aktifler = Object.values(depo.aktif).sort(
+      (a, b) => b.hataSayisi - a.hataSayisi || a.tekrarDogru - b.tekrarDogru
+    );
+    const yontemBtn = elYontemBtns.find((b) => b.dataset.opYontem === 'hatali-kelimeler');
+    if (yontemBtn) {
+      yontemBtn.hidden = aktifler.length === 0;
+      yontemBtn.textContent = aktifler.length
+        ? `Hatalı Kelimelerim (${aktifler.length})`
+        : 'Hatalı Kelimelerim';
+    }
+    if (!elHataliPanel || !elHataliListe) return;
+    if (!aktifler.length && !depo.ustalasilanlar.length) {
+      elHataliPanel.hidden = true;
+      return;
+    }
+    elHataliPanel.hidden = false;
+    if (elHataliCalis) elHataliCalis.hidden = aktifler.length === 0;
+    if (elHataliOzet) {
+      elHataliOzet.textContent = aktifler.length
+        ? `${aktifler.length} aktif hatalı kelimeniz ve %60+ benzer Türkçe komşuları çalışma için hazır. Tekrarlarda %95 üzeri (en az 5 tekrar) başarıya ulaşan kelimeler otomatik olarak çıkarılır.`
+        : 'Tüm hatalı kelimelerinizde %95 üzeri başarıya ulaşıp ustalaştınız!';
+    }
+    const sozluk = arsivKelimeSozluguAl();
+    const kartlarHtml = aktifler.length
+      ? `<div class="op-hk-grid">${aktifler
+          .slice(0, 12)
+          .map((k) => {
+            const oran =
+              k.tekrarToplam > 0 ? Math.round((k.tekrarDogru / k.tekrarToplam) * 100) : 0;
+            const benzer = benzerKelimeleriBul(k.kelime, sozluk, 0.6, 5);
+            return `<div class="op-hk-kart">
+              <div class="op-hk-kart__ust">
+                <strong>${k.kelime}</strong>
+                <span class="op-hk-oran">${k.hataSayisi} hata · Tekrar: ${k.tekrarDogru}/${k.tekrarToplam} (%${oran})</span>
+              </div>
+              <div class="op-hk-benzer">Benzer (≥%60): ${benzer.length ? benzer.join(', ') : 'ekleniyor'}</div>
+            </div>`;
+          })
+          .join('')}</div>`
+      : '';
+    const ustaHtml = depo.ustalasilanlar.length
+      ? `<div class="op-hk-usta"><strong>✓ %95+ Başarıyla Çıkarılanlar (${depo.ustalasilanlar.length}):</strong> ${depo.ustalasilanlar
+          .slice(0, 12)
+          .map((u) => `${u.kelime} (%${u.oran})`)
+          .join(', ')}</div>`
+      : '';
+    elHataliListe.innerHTML = kartlarHtml + ustaHtml;
+  }
+
   function metniYukle() {
     let ham = '';
     let bilgi = '';
@@ -701,7 +790,33 @@ if (root) {
     aktifBlokIdx = 0;
     blokGecmisiYazilan = [];
 
-    if (oturumModu !== 'sinav' && calismaYontemi === 'blok' && bloklar.length > 0) {
+    if (oturumModu !== 'sinav' && calismaYontemi === 'hatali-kelimeler') {
+      const depo = hataliKelimeDepoOku(localStorage);
+      const uretilen = hataliKelimeCalismasiUret(
+        Object.values(depo.aktif),
+        arsivKelimeSozluguAl(),
+        90
+      );
+      if (uretilen.metin) {
+        hedefMetin = uretilen.metin;
+        bilgi = `Hatalı Kelime Hafızası (${Object.keys(depo.aktif).length} kelime + %60+ benzerleri)`;
+      } else {
+        hedefMetin = tamKaynakMetin;
+      }
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'en-sik-200') {
+      const havuz200 = zorlukVerisi?.enSik200.map((x) => x.kelime) ?? [];
+      hedefMetin = enSik200AkisiUret(havuz200, 200);
+      bilgi = 'En Sık 200 Resmî Kâtiplik Kelimesi';
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'en-zor-karma') {
+      const liste = zorlukVerisi?.enZorKarmaMetinler ?? [];
+      const secilenKarma = liste[Math.max(0, Math.min(liste.length - 1, aktifZorNo - 1))];
+      if (secilenKarma) {
+        hedefMetin = metinHazirla(secilenKarma.metin, yazimModu);
+        bilgi = `${secilenKarma.baslik} (Zorluk: ${secilenKarma.puan})`;
+      } else {
+        hedefMetin = zorKelimelerCikar(tamKaynakMetin, 120);
+      }
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'blok' && bloklar.length > 0) {
       hedefMetin = bloklar[0];
     } else if (oturumModu !== 'sinav' && calismaYontemi === 'zor') {
       hedefMetin = zorKelimelerCikar(tamKaynakMetin, 90);
@@ -1511,6 +1626,11 @@ if (root) {
     canliMetrikleriGuncelle();
     gecmisKaydet(sonuc);
     zayifTuslariKaydet(sonuc.zayifTuslar);
+    const oncekiKelimeDepo = hataliKelimeDepoOku(localStorage);
+    const guncelKelimeSonuc = hataliKelimeGuncelle(oncekiKelimeDepo, sonuc.detay);
+    yeniUstalasilanKelimeler = guncelKelimeSonuc.yeniUstalasilanlar;
+    hataliKelimeDepoYaz(localStorage, guncelKelimeSonuc.depo);
+    hataliPaneliGuncelle(guncelKelimeSonuc.depo);
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
   }
@@ -1762,6 +1882,11 @@ if (root) {
         <div class="op-durum-bant ${s.basarili ? 'op-durum-bant--ok' : 'op-durum-bant--err'}">
           <strong>${s.basarili ? 'BAŞARILI · Resmî baraj ve anlam bütünlüğü sağlandı' : 'BAŞARISIZ · Resmî kriterler sağlanamadı'}</strong>
           ${s.basarisizlikNedeni.length ? `<ul>${s.basarisizlikNedeni.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
+          ${
+            yeniUstalasilanKelimeler.length
+              ? `<p style="margin:6px 0 0;"><strong>✓ Hatalı Kelime Hafızasından Çıkarıldı (%95+ Başarı):</strong> ${yeniUstalasilanKelimeler.join(', ')}</p>`
+              : ''
+          }
         </div>
 
         <div class="op-ozet-ikili">
@@ -1891,24 +2016,20 @@ if (root) {
     });
     elSonuc.querySelector('[data-op-benzer-calis]')?.addEventListener('click', () => {
       if (!hataliHedefKelimeler.length) return;
-      const kokler = hataliHedefKelimeler.map((w) => w.slice(0, Math.min(4, w.length)));
-      const havuz = (veri?.metinler.slice(0, 30).join(' ') ?? hedefMetin)
-        .toLocaleLowerCase('tr-TR')
-        .split(/[^a-zçğıöşü]+/)
-        .filter((w) => w.length >= 4);
-      const benzer = [
-        ...new Set([
-          ...hataliHedefKelimeler,
-          ...havuz.filter((w) => kokler.some((k) => w.startsWith(k) || w.includes(k))),
-        ]),
-      ];
-      const secilen: string[] = [];
-      for (let i = 0; i < 120 && benzer.length > 0; i++) {
-        secilen.push(benzer[(i * 3) % benzer.length]);
-      }
-      ozelHamMetin = secilen.join(' ');
-      ozelBaslik = `Benzer Kelime Egzersizi (${hataliHedefKelimeler.slice(0, 4).join(', ')}...)`;
-      metniYukle();
+      const depo = hataliKelimeDepoOku(localStorage);
+      const hedefler = hataliHedefKelimeler.map((w) => depo.aktif[w] ?? {
+        kelime: w,
+        hataSayisi: 1,
+        tekrarDogru: 0,
+        tekrarToplam: 0,
+        sonHata: new Date().toISOString(),
+      });
+      const uretilen = hataliKelimeCalismasiUret(hedefler, arsivKelimeSozluguAl(), 90);
+      if (!uretilen.metin) return;
+      ozelHamMetin = uretilen.metin;
+      ozelBaslik = `Benzer Kelime Egzersizi (≥%60 · ${hataliHedefKelimeler.slice(0, 3).join(', ')})`;
+      calismaYontemiUygula('standart');
+      root?.querySelector('[data-op-sahne]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       elGiris.focus();
     });
     elSonuc.querySelector('[data-op-zayif-calis]')?.addEventListener('click', () => {
@@ -2110,6 +2231,21 @@ if (root) {
   });
 
   elZenCikBtn?.addEventListener('click', () => zenModunuUygula(false));
+
+  elHataliCalis?.addEventListener('click', () => {
+    if (oturumModu === 'sinav') return;
+    ozelHamMetin = null;
+    kullaniciAyarDegistirdi = true;
+    calismaYontemiUygula('hatali-kelimeler');
+    root?.querySelector('[data-op-sahne]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    elGiris.focus();
+  });
+
+  elHataliTemizle?.addEventListener('click', () => {
+    hataliKelimeDepoYaz(localStorage, { aktif: {}, ustalasilanlar: [] });
+    hataliPaneliGuncelle({ aktif: {}, ustalasilanlar: [] });
+    if (calismaYontemi === 'hatali-kelimeler') calismaYontemiUygula('standart');
+  });
 
   elKlavyeBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -2462,14 +2598,24 @@ if (root) {
   tamEkranArayuzGuncelle();
   klavyeCiz();
   gecmisiCiz();
+  hataliPaneliGuncelle();
 
-  fetch(yerelYol('/veri/klavye-metinleri.json'))
-    .then((r) => {
+  Promise.all([
+    fetch(yerelYol('/veri/klavye-metinleri.json')).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
-    })
-    .then((paket: VeriPaketi) => {
+    }),
+    fetch(yerelYol('/veri/klavye-zorluk-ve-sik-200.json'))
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ])
+    .then(([paket, zorlukPaket]: [VeriPaketi, ZorlukPaketi | null]) => {
       veri = paket;
+      zorlukVerisi = zorlukPaket;
+      const zorParam = Number(new URLSearchParams(window.location.search).get('zorNo'));
+      if (Number.isInteger(zorParam) && zorParam >= 1 && zorParam <= 5) {
+        aktifZorNo = zorParam;
+      }
       elGrup.innerHTML = '';
       for (const g of paket.gruplar) {
         const opt = document.createElement('option');
@@ -2543,6 +2689,7 @@ if (root) {
 
       metniYukle();
       enZorMetinleriCiz();
+      hataliPaneliGuncelle();
       elYukleniyor.hidden = true;
     })
     .catch(() => {

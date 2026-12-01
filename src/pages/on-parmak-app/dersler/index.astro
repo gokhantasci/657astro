@@ -13,6 +13,7 @@ const opNav = [
   { href: '/dersler/', label: 'F/Q Dersler' },
   { href: '/oyunlar/', label: 'Yazma Oyunları' },
   { href: '/arsiv/', label: '521 Metin Arşivi' },
+  { href: '/zorluk-siralamasi/', label: 'Zorluk Sıralaması' },
   { href: '/kriterler/', label: 'Kriterler' },
 ];
 const jsonLd = [
@@ -61,9 +62,37 @@ const jsonLd = [
       <a class="btn btn--quiet btn--kucuk" href="/">3 Dakikalık Resmî Sınav Ekranına Geç →</a>
     </div>
 
+    <section class="panel dr-ozet" data-d-ozet data-solid aria-labelledby="dr-ozet-baslik">
+      <div class="panel__head">
+        <div>
+          <h2 id="dr-ozet-baslik">Çalışma Düzeyiniz ve Ders Başarıları</h2>
+          <p class="dr-aciklama" data-d-oneri-neden>İlerlemeniz bu tarayıcıda saklanır; tamamladığınız derslerin hız, doğruluk ve yıldız başarıları aşağıda özetlenir.</p>
+        </div>
+        <span class="dr-duzey-rozet" data-d-duzey-etiket>Başlangıç Düzeyi</span>
+      </div>
+      <div class="dr-ozet__govde">
+        <div class="dr-ozet__metrikler">
+          <div><span>Tamamlanan Ders</span><strong class="num" data-d-tamam-ders>0 / 30</strong></div>
+          <div><span>Tamamlanan Seviye</span><strong class="num" data-d-tamam-seviye>0 / 90</strong></div>
+          <div><span>Ortalama Hız</span><strong class="num" data-d-ort-dks>—</strong></div>
+          <div><span>Ortalama Doğruluk</span><strong class="num" data-d-ort-dogruluk>—</strong></div>
+          <div><span>Toplam Yıldız</span><strong class="num" data-d-toplam-yildiz>0 / 270 ★</strong></div>
+        </div>
+        <div class="dr-ozet__eylem">
+          <button type="button" class="btn btn--kucuk" data-d-siradaki-eksik>Sıradaki Eksik Derse Devam Et →</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-d-zayif-tekrar hidden>Eksik / Zayıf Dersleri Tekrar Çalış →</button>
+        </div>
+      </div>
+    </section>
+
     <div class="dr-grid">
       <aside class="panel dr-menu" data-solid aria-label="Ders listesi">
         <div class="panel__head"><h2>Ders Müfredatı</h2></div>
+        <div class="dr-filtre" role="group" aria-label="Ders durumu filtresi">
+          <button type="button" class="dr-filtre-btn" data-d-filtre="tumu" aria-pressed="true">Tümü</button>
+          <button type="button" class="dr-filtre-btn" data-d-filtre="tamam" aria-pressed="false">Tamamlananlar</button>
+          <button type="button" class="dr-filtre-btn" data-d-filtre="eksik" aria-pressed="false">Eksik / Tekrar</button>
+        </div>
         <div class="dr-liste" data-d-liste></div>
       </aside>
 
@@ -119,6 +148,27 @@ const jsonLd = [
 .dr-liste :global(.dr-item){display:grid;gap:2px;text-align:left;padding:var(--space-sm) var(--space-md);background:transparent;border:0;border-bottom:1px solid var(--color-rule);color:var(--color-ink);cursor:pointer;}
 .dr-liste :global(.dr-item:hover){background:var(--color-paper-3);}
 .dr-liste :global(.dr-item.is-active){background:var(--color-accent-soft);border-left:3px solid var(--color-accent);}
+.dr-liste :global(.dr-item.is-done){background:color-mix(in srgb,var(--color-green-soft) 55%,transparent);}
+.dr-liste :global(.dr-item.is-weak){background:color-mix(in srgb,var(--color-warning-soft) 55%,transparent);}
+.dr-liste :global(.dr-item__ust){display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
+.dr-liste :global(.dr-durum-rozet){font-size:11px;font-weight:700;padding:1px 7px;border-radius:var(--radius-filter);white-space:nowrap;}
+.dr-liste :global(.dr-durum-rozet--ok){background:var(--color-green-soft);color:var(--color-green);}
+.dr-liste :global(.dr-durum-rozet--tekrar){background:var(--color-warning-soft);color:var(--color-warning);}
+.dr-liste :global(.dr-durum-rozet--devam){background:var(--color-info-soft);color:var(--color-info);}
+.dr-liste :global(.dr-durum-rozet--yeni){background:var(--color-paper-3);color:var(--color-muted);}
+.dr-liste :global(.dr-basari){color:var(--color-ink-2);font-weight:500;}
+.dr-ozet__govde{padding:var(--space-md) var(--space-lg);display:grid;gap:var(--space-md);}
+.dr-ozet__metrikler{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--space-sm);}
+.dr-ozet__metrikler>div{display:grid;gap:2px;padding:var(--space-xs) var(--space-sm);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-sm);}
+.dr-ozet__metrikler span{font-size:var(--text-xs);color:var(--color-muted);}
+.dr-ozet__metrikler strong{font-size:var(--text-md);}
+.dr-ozet__eylem{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;}
+.dr-duzey-rozet{display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent-text);font-size:var(--text-xs);font-weight:700;white-space:nowrap;}
+.dr-filtre{display:flex;flex-wrap:wrap;gap:4px;padding:var(--space-xs) var(--space-sm);border-bottom:1px solid var(--color-rule);background:var(--color-paper-2);}
+.dr-filtre-btn{flex:1 1 auto;min-height:30px;padding:2px 8px;border:1px solid var(--color-rule);border-radius:var(--radius-filter);background:var(--color-paper-3);color:var(--color-ink);font-size:var(--text-xs);cursor:pointer;}
+.dr-filtre-btn[aria-pressed="true"]{background:var(--color-ink);color:var(--color-paper-2);border-color:var(--color-ink);}
+.dr-seviyeler :global(.dr-sev.is-done){border-color:var(--color-green);}
+.dr-seviyeler :global(.dr-sev.is-retry){border-color:var(--color-warning);}
 .dr-liste :global(.dr-item strong){font-size:var(--text-sm);}
 .dr-liste :global(.dr-item span),.dr-liste :global(.dr-item small){font-size:var(--text-xs);color:var(--color-muted);}
 .dr-aciklama{margin:4px 0 0;font-size:var(--text-xs);color:var(--color-muted);}

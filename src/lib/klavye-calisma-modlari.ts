@@ -9,7 +9,10 @@ export type CalismaYontemi =
   | 'dikte'
   | 'sik-kelime'
   | 'zayif-tus'
-  | 'hece';
+  | 'hece'
+  | 'hatali-kelimeler'
+  | 'en-sik-200'
+  | 'en-zor-karma';
 
 export interface MetinGrupOzet {
   id: string;
@@ -172,6 +175,23 @@ export function heceRitmiUret(metin: string, hedefAdet = 120): string {
   const sonuc: string[] = [];
   for (let i = 0; i < hedefAdet; i++) {
     sonuc.push(havuz[(i * 11) % havuz.length]);
+  }
+  return sonuc.join(' ');
+}
+
+/** En sık 200 resmî kâtiplik kelimesini deterministik veya karıştırılmış akışla sunar. */
+export function enSik200AkisiUret(kelimeler: readonly string[], hedefAdet = 200, tohum = Date.now()): string {
+  const havuz = (kelimeler.length ? kelimeler : EN_SIK_TURKCE_KELIMELER).slice(0, 200);
+  const kopya = [...havuz];
+  let seed = (tohum % 2147483647) || 29173;
+  for (let i = kopya.length - 1; i > 0; i--) {
+    seed = (seed * 48271) % 2147483647;
+    const j = seed % (i + 1);
+    [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
+  }
+  const sonuc: string[] = [];
+  for (let i = 0; i < hedefAdet; i++) {
+    sonuc.push(kopya[i % kopya.length]);
   }
   return sonuc.join(' ');
 }

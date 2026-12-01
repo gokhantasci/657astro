@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubdomainLayout from '../layouts/SubdomainLayout.astro';
+import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
+import veri from '../data/klavye-zorluk-ve-sik-200.json';
+import { ZORLUK_KRITERLERI } from '../lib/klavye-zorluk';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+
+interface Props {
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+
+const anahtarlar = hizmetAnahtarKelimeleri('onparmak');
+const title = 'Kâtiplik Metin Zorluk Sıralaması, En Sık 200 Kelime ve En Zor Karma Metinler | onparmak.657.com.tr';
+const description = `${veri.resmiMetinSayisi} benzersiz resmî kâtiplik metninin yukarıdan aşağıya zorluk sıralaması, en sık 200 kelime çalışması ve arşivden üretilen en zor 5 karma metin.`;
+const path = '/on-parmak/zorluk-siralamasi/';
+
+const opNav = [
+  { href: '/', label: '3 Dk Sınav' },
+  { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
+  { href: '/dersler/', label: 'F/Q Dersler' },
+  { href: '/oyunlar/', label: 'Yazma Oyunları' },
+  { href: '/arsiv/', label: '521 Metin Arşivi' },
+  { href: '/zorluk-siralamasi/', label: 'Zorluk Sıralaması' },
+  { href: '/kriterler/', label: 'Kriterler' },
+];
+
+const Kabuk: any = standalone ? SubdomainLayout : Layout;
+const calismaKok = standalone ? '/' : 'https://onparmak.657.com.tr/';
+const kabukProps = standalone
+  ? {
+      title,
+      description,
+      canonical: 'https://onparmak.657.com.tr/zorluk-siralamasi/',
+      brand: 'On Parmak Klavye',
+      brandTag: 'KLAVYE · 657',
+      themeVariant: 'onparmak' as const,
+      manifest: '/onparmak-manifest.webmanifest',
+      nav: opNav,
+      keywords: anahtarlar,
+    }
+  : { title, description, path, keywords: anahtarlar };
+
+const yillar = [...new Set(veri.siraliMetinler.map((m) => String(m.yil)))].sort((a, b) => Number(b) - Number(a));
+const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
+---
+<Kabuk {...kabukProps}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="dir__head">
+        <h1>Metin Zorluk Sıralaması ve En Sık 200 Kelime</h1>
+        <p>2019–2026 PGM, CTE ve HSK resmî kâtiplik sınavlarından derlenen <strong>{veri.resmiMetinSayisi} benzersiz resmî metnin</strong> yukarıdan aşağıya zorluk puanı, en sık 200 kelime havuzu ve en zor 5 karma metin.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page zr-sayfa" data-zorluk-sayfa>
+    <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Zorluk & Hız Çalışmaları" birim="çalışma" />
+
+    <!-- En Sık 200 Kelime + En Zor 5 Karma Metin -->
+    <div class="zr-ikili">
+      <section class="panel" data-solid aria-labelledby="zr-200-baslik">
+        <div class="panel__head">
+          <div>
+            <h2 id="zr-200-baslik">En Sık 200 Kâtiplik Kelimesi</h2>
+            <p class="zr-alt">246 benzersiz resmî metindeki 97.541 kelime içinden sıklıkla seçilen ilk 200 Türkçe kelime</p>
+          </div>
+          <a class="btn btn--kucuk" href={`${calismaKok}?yontem=en-sik-200`}>En Sık 200 Kelimeyle Çalış →</a>
+        </div>
+        <div class="zr-200-kutu">
+          <div class="zr-kelime-bulut">
+            {veri.enSik200.slice(0, 60).map((item) => (
+              <span class="zr-chip" title={`${item.sira}. sıra · ${item.sayi} kez geçti`}>
+                <strong>{item.kelime}</strong>
+                <small class="num">{item.sayi}</small>
+              </span>
+            ))}
+          </div>
+          <details class="zr-tum-200">
+            <summary>İlk 200 kelimenin tamamını göster (61–200)</summary>
+            <div class="zr-kelime-bulut" style="margin-top:var(--space-sm);">
+              {veri.enSik200.slice(60).map((item) => (
+                <span class="zr-chip">
+                  <strong>{item.kelime}</strong>
+                  <small class="num">{item.sayi}</small>
+                </span>
+              ))}
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel" data-solid aria-labelledby="zr-karma-baslik">
+        <div class="panel__head">
+          <div>
+            <h2 id="zr-karma-baslik">Tüm Metinlerden En Zor 5 Karma Metin</h2>
+            <p class="zr-alt">Arşivdeki en uzun kelimeler, özel Türkçe harfler ve yüksek zorluklu cümlelerden derlenen 300 kelimelik özel parkurlar</p>
+          </div>
+        </div>
+        <div class="zr-karma-liste">
+          {veri.enZorKarmaMetinler.map((k, idx) => (
+            <article class="zr-karma-kart">
+              <div class="zr-karma-kart__ust">
+                <strong>{k.baslik}</strong>
+                <span class="zr-rozet zr-rozet--cok-zor num">{k.puan} puan · {k.kelimeSayisi} kelime</span>
+              </div>
+              <p>{k.aciklama}</p>
+              <div class="zr-karma-kart__alt">
+                <a class="btn btn--kucuk" href={`${calismaKok}?yontem=en-zor-karma&zorNo=${idx + 1}`}>Bu Karma Metinle Çalış →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Zorluk Kriterleri -->
+    <section class="panel" data-solid aria-labelledby="zr-kriter-baslik">
+      <div class="panel__head">
+        <h2 id="zr-kriter-baslik">Metin Zorluk Seviyesi Hesaplama Kriterleri (0–100 Endeks)</h2>
+      </div>
+      <div class="zr-kriter-grid">
+        {ZORLUK_KRITERLERI.map((k) => (
+          <div class="zr-kriter-kart">
+            <div class="zr-kriter-kart__ust">
+              <strong>{k.ad}</strong>
+              <span class="zr-rozet num">{k.agirlik}</span>
+            </div>
+            <p>{k.aciklama}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Yukarıdan Aşağıya 246 Resmî Metin Sıralaması -->
+    <section class="panel" data-solid aria-labelledby="zr-liste-baslik">
+      <div class="panel__head">
+        <div>
+          <h2 id="zr-liste-baslik">Yukarıdan Aşağıya Metin Zorluk Sıralaması ({veri.siraliMetinler.length} Resmî Metin)</h2>
+          <p class="zr-alt" data-zr-durum>{veri.siraliMetinler.length} metin en zordan en kolaya sıralı gösteriliyor.</p>
+        </div>
+      </div>
+
+      <div class="zr-filtre">
+        <label class="zr-filtre__alan">
+          <span>Metin veya önizleme ara</span>
+          <input type="search" placeholder="Örn: Kanun yararına, 2026, infaz..." data-zr-ara />
+        </label>
+        <label class="zr-filtre__alan">
+          <span>Zorluk seviyesi</span>
+          <select data-zr-seviye>
+            <option value="">Tümü</option>
+            <option value="Çok Zor">Çok Zor (75+)</option>
+            <option value="Zor">Zor (60–74)</option>
+            <option value="Orta">Orta (45–59)</option>
+            <option value="Kolay">Kolay (&lt;45)</option>
+          </select>
+        </label>
+        <label class="zr-filtre__alan">
+          <span>Kurum</span>
+          <select data-zr-kurum>
+            <option value="">Tümü</option>
+            {kurumlar.map((k) => <option value={k}>{k}</option>)}
+          </select>
+        </label>
+        <label class="zr-filtre__alan">
+          <span>Yıl</span>
+          <select data-zr-yil>
+            <option value="">Tümü</option>
+            {yillar.map((y) => <option value={y}>{y}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div class="op-tablo-kap" style="padding:0 var(--space-md) var(--space-md);overflow-x:auto;">
+        <table class="grid zr-tablo" data-zr-tablo>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Metin / Dönem</th>
+              <th>Zorluk</th>
+              <th>Puan</th>
+              <th>Ort. Harf</th>
+              <th>10+ Harf</th>
+              <th>Özel Harf</th>
+              <th>Kelime</th>
+              <th>Çalış</th>
+            </tr>
+          </thead>
+          <tbody>
+            {veri.siraliMetinler.map((m, idx) => (
+              <tr
+                data-zr-satir
+                data-seviye={m.seviye}
+                data-kurum={m.kurum}
+                data-yil={String(m.yil)}
+                data-arama={`${m.ad} ${m.grupBaslik} ${m.onizleme}`.toLocaleLowerCase('tr-TR')}
+              >
+                <td class="num">{idx + 1}</td>
+                <td>
+                  <strong>{m.ad}</strong>
+                  <small class="zr-alt" style="display:block;">{m.grupBaslik}</small>
+                </td>
+                <td>
+                  <span class={`zr-rozet zr-rozet--${m.seviye === 'Çok Zor' ? 'cok-zor' : m.seviye === 'Zor' ? 'zor' : m.seviye === 'Orta' ? 'orta' : 'kolay'}`}>{m.seviye}</span>
+                </td>
+                <td class="num"><strong>{m.puan}</strong></td>
+                <td class="num">{m.ortUzunluk}</td>
+                <td class="num">%{m.uzunOran}</td>
+                <td class="num">%{m.ozelHarfOran}</td>
+                <td class="num">{m.kelimeSayisi}</td>
+                <td><a class="btn btn--quiet btn--kucuk" href={`${calismaKok}?id=${encodeURIComponent(m.metinId)}`}>Çalış →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Kabuk>
+
+<script>
+  const kok = document.querySelector<HTMLElement>('[data-zorluk-sayfa]');
+  if (kok) {
+    const ara = kok.querySelector<HTMLInputElement>('[data-zr-ara]')!;
+    const sev = kok.querySelector<HTMLSelectElement>('[data-zr-seviye]')!;
+    const kurum = kok.querySelector<HTMLSelectElement>('[data-zr-kurum]')!;
+    const yil = kok.querySelector<HTMLSelectElement>('[data-zr-yil]')!;
+    const durum = kok.querySelector<HTMLElement>('[data-zr-durum]')!;
+    const satirlar = [...kok.querySelectorAll<HTMLTableRowElement>('[data-zr-satir]')];
+
+    const uygula = () => {
+      const q = ara.value.trim().toLocaleLowerCase('tr-TR');
+      const sVal = sev.value;
+      const kVal = kurum.value;
+      const yVal = yil.value;
+      let gorunen = 0;
+      for (const tr of satirlar) {
+        const uy =
+          (!sVal || tr.dataset.seviye === sVal) &&
+          (!kVal || tr.dataset.kurum === kVal) &&
+          (!yVal || tr.dataset.yil === yVal) &&
+          (!q || (tr.dataset.arama ?? '').includes(q));
+        tr.hidden = !uy;
+        if (uy) gorunen++;
+      }
+      durum.textContent = `${gorunen} / ${satirlar.length} metin en zordan en kolaya sıralı gösteriliyor.`;
+    };
+
+    ara.addEventListener('input', uygula);
+    sev.addEventListener('change', uygula);
+    kurum.addEventListener('change', uygula);
+    yil.addEventListener('change', uygula);
+  }
+</script>
+
+<style>
+.zr-sayfa{display:grid;gap:var(--space-lg);}
+.zr-alt{margin:2px 0 0;font-size:var(--text-xs);color:var(--color-muted);}
+.zr-ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg);align-items:start;}
+.zr-200-kutu,.zr-karma-liste{padding:var(--space-md) var(--space-lg);display:grid;gap:var(--space-sm);}
+.zr-kelime-bulut{display:flex;flex-wrap:wrap;gap:6px;}
+.zr-chip{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:var(--radius-filter);background:var(--color-paper-3);border:1px solid var(--color-rule);font-size:var(--text-xs);}
+.zr-chip small{color:var(--color-muted);font-size:11px;}
+.zr-tum-200 summary{cursor:pointer;font-size:var(--text-xs);font-weight:600;color:var(--color-accent-text);}
+.zr-karma-kart{display:grid;gap:6px;padding:var(--space-sm) var(--space-md);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-sm);}
+.zr-karma-kart__ust{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--text-sm);}
+.zr-karma-kart p{margin:0;font-size:var(--text-xs);color:var(--color-muted);}
+.zr-kriter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--space-sm);padding:var(--space-md) var(--space-lg);}
+.zr-kriter-kart{display:grid;gap:4px;padding:var(--space-sm) var(--space-md);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-sm);}
+.zr-kriter-kart__ust{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:var(--text-xs);}
+.zr-kriter-kart p{margin:0;font-size:var(--text-xs);color:var(--color-muted);line-height:1.45;}
+.zr-filtre{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-sm);padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--color-rule);background:var(--color-paper-2);}
+.zr-filtre__alan{display:grid;gap:4px;font-size:var(--text-xs);}
+.zr-filtre__alan span{font-weight:600;color:var(--color-muted);}
+.zr-filtre__alan input,.zr-filtre__alan select{min-height:38px;}
+.zr-rozet{display:inline-block;padding:2px 8px;border-radius:var(--radius-filter);font-size:11px;font-weight:700;background:var(--color-paper-3);color:var(--color-ink);white-space:nowrap;}
+.zr-rozet--cok-zor{background:var(--color-accent-soft);color:var(--color-accent-text);}
+.zr-rozet--zor{background:var(--color-warning-soft);color:var(--color-warning);}
+.zr-rozet--orta{background:var(--color-info-soft);color:var(--color-info);}
+.zr-rozet--kolay{background:var(--color-green-soft);color:var(--color-green);}
+@media(max-width:960px){.zr-ikili{grid-template-columns:minmax(0,1fr);}}
+</style>
