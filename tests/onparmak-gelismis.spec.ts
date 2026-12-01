@@ -6,6 +6,11 @@ import {
   TURKCE_BENZERLIK_SOZLUGU,
   turkceKelimeBenzerligi,
 } from '../src/lib/klavye-hatali-kelimeler';
+import {
+  dikteIlerleyebilirMi,
+  dikteSonrakiParca,
+  hesaplaDikteTempo,
+} from '../src/lib/klavye-dikte';
 
 async function mockOnParmakApi(page: any) {
   await page.route('**/_657-servis/api/**', (route: any) =>
@@ -140,4 +145,81 @@ test('onparmak zorluk sıralaması ve /arsiv/ Zen Odak tam genişlik', async ({ 
 
   await page.setViewportSize({ width: 375, height: 850 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+});
+
+test('dikte tempo birimi parça bölme ve kişiye uyarlı bekleme kurallarını uygular', () => {
+  const kelimeler = ['mahkeme', 'kararı,', 'taraflara', 'usulüne', 'uygun', 'tebliğ', 'edildi'];
+  const p1 = dikteSonrakiParca(kelimeler, 0, 28);
+  expect(p1).toEqual({ metin: 'mahkeme kararı,', sonrakiIdx: 2, kelimeAdedi: 2 });
+
+  const p2 = dikteSonrakiParca(kelimeler, p1.sonrakiIdx, 45);
+  expect(p2).toEqual({ metin: 'taraflara usulüne uygun', sonrakiIdx: 5, kelimeAdedi: 3 });
+
+  expect(dikteIlerleyebilirMi(0, 2, 'otomatik')).toBe(false);
+  expect(dikteIlerleyebilirMi(1, 2, 'otomatik')).toBe(true);
+  expect(dikteIlerleyebilirMi(0, 5, '30')).toBe(false);
+
+  const yavas = hesaplaDikteTempo({ tempo: 'otomatik', sesHizi: 0.85 }, 20);
+  const hizli = hesaplaDikteTempo({ tempo: 'otomatik', sesHizi: 0.85 }, 60);
+  expect(hizli.hedefDbk).toBeGreaterThan(yavas.hedefDbk);
+  expect(yavas.parcaArasiMs(2)).toBeGreaterThan(hizli.parcaArasiMs(2));
+});
+
+test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı bekler ve tempo ayarını korur', async ({ page }) => {
+  await mockOnParmakApi(page);
+  await page.addInitScript(() => {
+    const okunanlar: Array<{ text: string; rate: number }> = [];
+    (window as any).__dikteOkunanlar = okunanlar;
+    (window as any).SpeechSynthesisUtterance = function (this: any, text: string) {
+      this.text = text;
+      this.rate = 1;
+      this.lang = 'tr-TR';
+      this.onend = null;
+      this.onerror = null;
+    };
+    const fakeSynth = {
+      cancel: () => {},
+      speak: (utt: any) => {
+        okunanlar.push({ text: utt.text, rate: utt.rate });
+        setTimeout(() => {
+          if (typeof utt.onend === 'function') utt.onend();
+        }, 20);
+      },
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: fakeSynth, configurable: true });
+  });
+
+  await page.goto('/on-parmak-app/arsiv/');
+  await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
+  await page.locator('[data-op-yontem="dikte"]').click();
+  await expect(page.locator('[data-op-dikte-kap]')).toBeVisible();
+  await expect(page.locator('[data-op-dikte-hiz]')).toHaveValue('otomatik');
+  await expect(page.locator('[data-op-dikte-ses-hiz]')).toHaveValue('0.85');
+
+  const giris = page.locator('[data-op-giris]');
+  const hedefKelimeler = await page.locator('[data-op-hedef] .op-w').allTextContents();
+  expect(hedefKelimeler.length).toBeGreaterThan(10);
+
+  await page.locator('[data-op-gerisayim-chk]').uncheck();
+  await page.locator('[data-op-baslat]').click();
+  await page.waitForTimeout(150);
+
+  // Tüm metni tek seferde okumaz; yalnızca ilk 2-3 kelimelik parçayı okur ve kullanıcıyı bekler
+  const ilkOkunanlar = await page.evaluate(() => (window as any).__dikteOkunanlar);
+  expect(ilkOkunanlar.length).toBe(1);
+  expect(ilkOkunanlar[0].text.split(/\s+/).length).toBeLessThanOrEqual(3);
+
+  // Kullanıcı ilk iki kelimeyi yazınca sonraki parçayı otomatik okur
+  await giris.type(`${hedefKelimeler[0]} ${hedefKelimeler[1]} `);
+  await page.waitForTimeout(400);
+  const ikinciOkunanlar = await page.evaluate(() => (window as any).__dikteOkunanlar);
+  expect(ikinciOkunanlar.length).toBeGreaterThanOrEqual(2);
+
+  // Sabit yavaş tempo seçimi ve ses hızı yenilemeden sonra hatırlanır
+  await page.locator('[data-op-dikte-hiz]').selectOption('20');
+  await page.locator('[data-op-dikte-ses-hiz]').selectOption('0.65');
+  await page.reload();
+  await page.locator('[data-op-yontem="dikte"]').click();
+  await expect(page.locator('[data-op-dikte-hiz]')).toHaveValue('20');
+  await expect(page.locator('[data-op-dikte-ses-hiz]')).toHaveValue('0.65');
 });

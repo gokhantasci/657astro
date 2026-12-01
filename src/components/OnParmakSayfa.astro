@@ -233,11 +233,22 @@ const jsonLd = [
           </select>
         </div>
         <div class="op-tempo-alan" data-op-dikte-kap hidden>
-          <label for="op-dikte-hiz">Dikte Hızı</label>
+          <label for="op-dikte-hiz">Dikte Temposu</label>
           <select id="op-dikte-hiz" data-op-dikte-hiz>
+            <option value="otomatik" selected>Kişiye Uyarlı (Yazma hızını bekler)</option>
+            <option value="20">20 DBK · Çok Yavaş (Başlangıç)</option>
+            <option value="30">30 DBK · Yavaş (90 Barajı)</option>
+            <option value="40">40 DBK · Orta (120 Hedef)</option>
+            <option value="55">55 DBK · Hızlı (165 Hedef)</option>
+            <option value="70">70 DBK · Çok Hızlı (210+)</option>
+          </select>
+          <label for="op-dikte-ses-hiz">Ses Okuma Hızı</label>
+          <select id="op-dikte-ses-hiz" data-op-dikte-ses-hiz>
+            <option value="0.65">0.65× Çok Yavaş</option>
             <option value="0.75">0.75× Yavaş</option>
-            <option value="1" selected>1.0× Normal</option>
-            <option value="1.25">1.25× Hızlı</option>
+            <option value="0.85" selected>0.85× Dengeli</option>
+            <option value="1">1.0× Normal</option>
+            <option value="1.15">1.15× Hızlı</option>
           </select>
         </div>
         <div class="op-tamekran-grup">
@@ -340,7 +351,7 @@ const jsonLd = [
           <div class="op-hizli-bar">
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-baska-metin>Başka metinle yeniden başla</button>
             <span class="op-kisayol-ipucu"><kbd>Tab</kbd> → <kbd>Enter</kbd> hızlı yeni metin</span>
-            <button type="button" class="btn btn--quiet btn--kucuk" data-op-dikte-tekrar hidden>🔊 Sesli Oku / Tekrarla</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-op-dikte-tekrar hidden>🔊 Bulunduğum Yeri Tekrar Oku</button>
           </div>
         </div>
       </div>

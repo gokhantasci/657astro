@@ -42,6 +42,15 @@ import {
   paylasimSorgusuOlustur,
   type PaylasimAyarlari,
 } from '../lib/klavye-paylasim';
+import {
+  dikteAyarKaydet,
+  dikteAyarOku,
+  dikteIlerleyebilirMi,
+  dikteSonrakiParca,
+  hesaplaDikteTempo,
+  type DikteAyar,
+  type DikteTempoModu,
+} from '../lib/klavye-dikte';
 import { yerelYol } from '../lib/site-yolu';
 
 interface MetinOge {
@@ -160,6 +169,7 @@ if (root) {
   const elTempoSec = root.querySelector<HTMLSelectElement>('[data-op-tempo]');
   const elDikteKap = root.querySelector<HTMLElement>('[data-op-dikte-kap]');
   const elDikteHizSec = root.querySelector<HTMLSelectElement>('[data-op-dikte-hiz]');
+  const elDikteSesHizSec = root.querySelector<HTMLSelectElement>('[data-op-dikte-ses-hiz]');
   const elDikteTekrar = root.querySelector<HTMLButtonElement>('[data-op-dikte-tekrar]');
   const elZenBtn = root.querySelector<HTMLButtonElement>('[data-op-zen]');
   const elZenCikBtn = root.querySelector<HTMLButtonElement>('[data-op-zen-cik]');
@@ -257,7 +267,14 @@ if (root) {
   let zenModu = false;
   let tempoDbk = 0;
   let silmeKilitli = false;
-  let dikteHiz = 1;
+  let dikteAyar: DikteAyar = dikteAyarOku(typeof localStorage !== 'undefined' ? localStorage : null);
+  let dikteOkunanIdx = 0;
+  let dikteSonParcaBaslangic = 0;
+  let dikteBeklemeId: number | null = null;
+  let dikteKonusuyor = false;
+  let dikteOturumNo = 0;
+  if (elDikteHizSec) elDikteHizSec.value = dikteAyar.tempo;
+  if (elDikteSesHizSec) elDikteSesHizSec.value = String(dikteAyar.sesHizi);
 
   let sinavSureGoster = true;
   let sinavOrtamSes = true;
@@ -674,7 +691,10 @@ if (root) {
       'zayif-tus': 'Zayıf Tuşlarım (Adaptif Pratik)',
       hece: 'Hece & Digram Ritmi',
       hatasiz: 'Hatasız Ritim (Doğru tuş beklenir)',
-      dikte: 'Sesli Dikte (Dinleyerek yaz)',
+      dikte:
+        dikteAyar.tempo === 'otomatik'
+          ? `Sesli Dikte · Kişiye Uyarlı (${dikteAyar.sesHizi}×)`
+          : `Sesli Dikte · ${dikteAyar.tempo} DBK (${dikteAyar.sesHizi}×)`,
       'hatali-kelimeler': 'Hatalı Kelimelerim (%60+ Benzer Tekrar)',
       'en-sik-200': 'En Sık 200 Kâtiplik Kelimesi',
       'en-zor-karma': `En Zor Karma #${aktifZorNo} (300 Kelime)`,
@@ -684,7 +704,22 @@ if (root) {
     elBilgi.hidden = !metin;
   }
 
-  function dikteDurdur() {
+  function yazilanKelimeSayisiAl(): number {
+    const t = elGiris.value.trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function dikteDurdur(konumSifirla = false) {
+    dikteOturumNo++;
+    dikteKonusuyor = false;
+    if (dikteBeklemeId !== null) {
+      window.clearTimeout(dikteBeklemeId);
+      dikteBeklemeId = null;
+    }
+    if (konumSifirla) {
+      dikteOkunanIdx = 0;
+      dikteSonParcaBaslangic = 0;
+    }
     try {
       window.speechSynthesis?.cancel();
     } catch {
@@ -692,18 +727,97 @@ if (root) {
     }
   }
 
-  function dikteBaslat(metinIcerik?: string) {
+  function dikteSonrakiParcaOku(baslangicIdx?: number) {
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       bilgiBadgeGuncelle('Tarayıcı sesli okuma desteklemiyor');
       return;
     }
-    dikteDurdur();
-    const okunacak = (metinIcerik ?? hedefMetin).trim();
-    if (!okunacak) return;
-    const utt = new SpeechSynthesisUtterance(okunacak);
+    if (!hedefKelimeler.length) return;
+    if (dikteBeklemeId !== null) {
+      window.clearTimeout(dikteBeklemeId);
+      dikteBeklemeId = null;
+    }
+    const hedefBaslangic = baslangicIdx !== undefined ? Math.max(0, baslangicIdx) : dikteOkunanIdx;
+    if (hedefBaslangic >= hedefKelimeler.length) return;
+
+    const canliDks = durum === 'calisiyor' ? canliMetrikleriGuncelle().dks : 0;
+    const tempo = hesaplaDikteTempo(dikteAyar, canliDks);
+    const parca = dikteSonrakiParca(hedefKelimeler, hedefBaslangic, tempo.hedefDbk);
+    if (!parca.metin) return;
+
+    dikteOturumNo++;
+    const gecerliOturum = dikteOturumNo;
+    dikteSonParcaBaslangic = hedefBaslangic;
+    dikteOkunanIdx = parca.sonrakiIdx;
+    dikteKonusuyor = true;
+
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      /* geç */
+    }
+    const utt = new SpeechSynthesisUtterance(parca.metin);
     utt.lang = 'tr-TR';
-    utt.rate = dikteHiz;
+    utt.rate = tempo.sesHizi;
+    utt.onend = () => {
+      if (gecerliOturum !== dikteOturumNo) return;
+      dikteKonusuyor = false;
+      if (durum !== 'calisiyor' || calismaYontemi !== 'dikte' || oturumModu === 'sinav') return;
+      if (dikteOkunanIdx >= hedefKelimeler.length) {
+        bilgiBadgeGuncelle('Sesli Dikte · Tüm metin okundu');
+        return;
+      }
+      if (dikteAyar.tempo === 'otomatik') {
+        if (dikteIlerleyebilirMi(yazilanKelimeSayisiAl(), dikteOkunanIdx, 'otomatik')) {
+          dikteBeklemeId = window.setTimeout(() => dikteSonrakiParcaOku(), 250);
+        } else {
+          bilgiBadgeGuncelle('Sesli Dikte · Sizi bekliyor (yazdıkça devam eder)');
+        }
+      } else if (dikteIlerleyebilirMi(yazilanKelimeSayisiAl(), dikteOkunanIdx, dikteAyar.tempo)) {
+        const guncelDks = canliMetrikleriGuncelle().dks;
+        const bek = hesaplaDikteTempo(dikteAyar, guncelDks).parcaArasiMs(parca.kelimeAdedi);
+        dikteBeklemeId = window.setTimeout(() => dikteSonrakiParcaOku(), bek);
+      } else {
+        bilgiBadgeGuncelle(`Sesli Dikte · ${dikteAyar.tempo} DBK (yetişmeniz bekleniyor)`);
+      }
+    };
+    utt.onerror = () => {
+      if (gecerliOturum !== dikteOturumNo) return;
+      dikteKonusuyor = false;
+    };
+    bilgiBadgeGuncelle(
+      dikteAyar.tempo === 'otomatik'
+        ? `Sesli Dikte · Kişiye Uyarlı (${tempo.hedefDbk} DBK)`
+        : `Sesli Dikte · ${dikteAyar.tempo} DBK (${tempo.sesHizi}×)`
+    );
     window.speechSynthesis.speak(utt);
+  }
+
+  function dikteIlerlemeyiKontrolEt() {
+    if (calismaYontemi !== 'dikte' || oturumModu === 'sinav' || durum !== 'calisiyor') return;
+    if (dikteKonusuyor || dikteBeklemeId !== null || dikteOkunanIdx >= hedefKelimeler.length) return;
+    if (dikteIlerleyebilirMi(yazilanKelimeSayisiAl(), dikteOkunanIdx, dikteAyar.tempo)) {
+      dikteSonrakiParcaOku();
+    }
+  }
+
+  function dikteBaslat(metinIcerik?: string) {
+    if (metinIcerik !== undefined) {
+      const okunacak = metinIcerik.trim();
+      if (!okunacak) return;
+      const geciciKelimeler = okunacak.split(/\s+/).slice(0, 6).join(' ');
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        dikteDurdur(false);
+        const utt = new SpeechSynthesisUtterance(geciciKelimeler);
+        utt.lang = 'tr-TR';
+        utt.rate = dikteAyar.sesHizi;
+        window.speechSynthesis.speak(utt);
+      }
+      return;
+    }
+    const mevcutKelime = yazilanKelimeSayisiAl();
+    const baslangic = Math.max(mevcutKelime, dikteSonParcaBaslangic);
+    dikteSonrakiParcaOku(baslangic < hedefKelimeler.length ? baslangic : mevcutKelime);
   }
 
   function arsivKelimeSozluguAl(): string[] {
@@ -1392,7 +1506,7 @@ if (root) {
     zamanlayici = null;
     geriSayimId = null;
     salonSesiDurdur();
-    dikteDurdur();
+    dikteDurdur(true);
     elGeriSayimPerde.hidden = true;
     durum = 'hazir';
     kalanSaniye = calismaYontemi === 'tamamla' ? 0 : sureSaniye;
@@ -1592,7 +1706,7 @@ if (root) {
     zamanlayici = null;
     geriSayimId = null;
     salonSesiDurdur();
-    dikteDurdur();
+    dikteDurdur(true);
 
     if (durum === 'calisiyor') {
       gecenMs += performance.now() - baslangicZamani;
@@ -2216,12 +2330,22 @@ if (root) {
   });
 
   elDikteHizSec?.addEventListener('change', () => {
-    dikteHiz = Number(elDikteHizSec.value) || 1;
-    if (calismaYontemi === 'dikte' && durum === 'calisiyor') dikteBaslat();
+    dikteAyar = { ...dikteAyar, tempo: (elDikteHizSec.value as DikteTempoModu) || 'otomatik' };
+    dikteAyarKaydet(localStorage, dikteAyar);
+    bilgiBadgeGuncelle();
+    if (calismaYontemi === 'dikte' && durum === 'calisiyor') dikteSonrakiParcaOku(dikteSonParcaBaslangic);
+  });
+
+  elDikteSesHizSec?.addEventListener('change', () => {
+    dikteAyar = { ...dikteAyar, sesHizi: Number(elDikteSesHizSec.value) || 0.85 };
+    dikteAyarKaydet(localStorage, dikteAyar);
+    bilgiBadgeGuncelle();
+    if (calismaYontemi === 'dikte' && durum === 'calisiyor') dikteSonrakiParcaOku(dikteSonParcaBaslangic);
   });
 
   elDikteTekrar?.addEventListener('click', () => {
-    dikteBaslat();
+    const baslangic = Math.max(0, yazilanKelimeSayisiAl());
+    dikteSonrakiParcaOku(baslangic);
     elGiris.focus();
   });
 
@@ -2525,6 +2649,7 @@ if (root) {
       hedefEkraniCiz();
       canliMetrikleriGuncelle();
       siradakiTusuVurgula();
+      if (calismaYontemi === 'dikte' && oturumModu !== 'sinav') dikteIlerlemeyiKontrolEt();
 
       const yazilanSayisi = elGiris.value.trim().split(/\s+/).filter(Boolean).length;
       const blokBitti =
