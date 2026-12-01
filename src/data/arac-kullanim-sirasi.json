@@ -1,34 +1,34 @@
 {
   "kaynaklar": {
     "dikte": {
-      "tarih": "2026-12-01T04:32:41.321Z",
+      "tarih": "2026-12-01T04:52:40.420Z",
       "sayilar": {
         "dikte": 241
       }
     },
     "barkod": {
-      "tarih": "2026-12-01T04:32:41.309Z",
+      "tarih": "2026-12-01T04:52:40.557Z",
       "sayilar": {
         "barkod": 1129
       }
     },
     "ana": {
-      "tarih": "2026-11-30T22:26:09.259Z",
+      "tarih": "2026-12-01T04:52:40.442Z",
       "sayilar": {
-        "enflasyon-farki": 834,
+        "enflasyon-farki": 837,
         "memur-maas": 894,
-        "sozlesmeli-maas": 765,
-        "emekli-maas": 967,
+        "sozlesmeli-maas": 767,
+        "emekli-maas": 970,
         "gecici-gorev": 68,
-        "surekli-gorev": 72,
+        "surekli-gorev": 73,
         "asgari-ucret": 4,
-        "yargilama-gideri": 3595,
+        "yargilama-gideri": 3596,
         "hmk-yargilama": 120,
         "gider-paylasim": 46,
-        "dava-acma": 108,
+        "dava-acma": 109,
         "nispi-vekalet": 94,
-        "istinaf-temyiz-harci": 55,
-        "islah-harci": 85,
+        "istinaf-temyiz-harci": 56,
+        "islah-harci": 86,
         "tapu-harci": 4,
         "kesinlesme": 3012,
         "hukuki-sure": 5,
@@ -83,20 +83,20 @@
         "hukuk-manevi-tazminat": 11,
         "iflas-idare-ucreti": 11,
         "hukuk-kasa": 4,
-        "hukuk-paylasim": 9,
+        "hukuk-paylasim": 10,
         "yillik-izin": 3,
         "ikm-boy-kilo": 11,
         "smm": 2,
         "faiz": 3,
-        "asker-emekli": 39,
-        "almanya-posta": 5,
+        "asker-emekli": 40,
+        "almanya-posta": 6,
         "kidem-ihbar": 5,
         "kira-artis": 4,
         "miras-payi": 4,
         "udf-goruntuleyici": 5,
-        "udf-editor": 21,
+        "udf-editor": 22,
         "udf-birlestirme": 1,
-        "aaut-tarife": 0,
+        "aaut-tarife": 1,
         "cmk-tarife": 0,
         "yargi-haritasi": 39,
         "hukuki-hesaplamalar": 0,
@@ -147,7 +147,7 @@
         "vki": 0,
         "gebelik-haftasi": 0,
         "gunluk-kalori-ihtiyaci": 0,
-        "gunluk-su-ihtiyaci": 0,
+        "gunluk-su-ihtiyaci": 1,
         "kan-grubu": 0,
         "sigara-maliyeti": 0,
         "vucut-kan-hacmi": 0,
@@ -203,10 +203,10 @@
         "bulmaca": 0,
         "tarihte-bugun": 0,
         "tekerlemeler": 0,
-        "kamu-misafirhaneleri": 0,
+        "kamu-misafirhaneleri": 2,
         "bilirkisi-kontrol-listesi": 0,
         "gys-sinav": 0,
-        "dilekce-sablonlari": 1,
+        "dilekce-sablonlari": 3,
         "dava-zamanasimi": 1,
         "aile-cocuk-yardimi": 0,
         "tazminat-farki-5510": 0,
@@ -215,7 +215,12 @@
         "engellilik-vergi-iadesi": 0,
         "gelistirme-odenegi": 0,
         "emekli-yollugu": 0,
-        "geriye-donuk-faiz": 0
+        "geriye-donuk-faiz": 0,
+        "ydo-hesaplama": 0,
+        "alim-gucu-hesaplama": 2,
+        "endeksleme-hesaplama": 0,
+        "gunes-dogus-batis": 0,
+        "mini-mevzuat": 0
       }
     }
   }
