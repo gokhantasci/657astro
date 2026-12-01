@@ -83,14 +83,14 @@ const jsonLd = [
    </section>
   </div>
 
-  <section class="panel" data-solid><div class="panel__head"><h2>Yıllara göre resmî Yeniden Değerleme Oranları (2005–{sonYdo.yil})</h2></div>
-   <div class="maas-tablo">
-    <table class="grid grid--sayi" data-tablo>
+  <section class="panel" data-solid><div class="panel__head"><h2 id="ydo-tablo-baslik">Yıllara göre resmî Yeniden Değerleme Oranları (2005–{sonYdo.yil})</h2></div>
+   <div class="maas-tablo" tabindex="0" role="region" aria-labelledby="ydo-tablo-baslik">
+    <table class="grid grid--sayi veri-tablo" data-tablo>
      <thead><tr><th scope="col">Yıl</th><th scope="col">YDO (Ekim Yİ-ÜFE 12 ay ort.)</th><th scope="col">Ekim Yİ-ÜFE yıllık</th><th scope="col">10.000 TL karşılığı</th></tr></thead>
      <tbody>
       {ydoListe.map(x => {
         const g = ydoTutarGuncelle(10000, x.ekimOnIkiAyOrtalama);
-        return <tr><th scope="row">{x.yil}</th><td class="num"><strong>{yuzde(x.ekimOnIkiAyOrtalama)}</strong></td><td class="num">{x.ekimYillik !== null ? yuzde(x.ekimYillik) : '—'}</td><td class="num">{tl(g.yeniTutar)}</td></tr>;
+        return <tr><th scope="row">{x.yil}</th><td class="num" data-etiket="YDO (Ekim Yİ-ÜFE 12 ay ort.)"><strong>{yuzde(x.ekimOnIkiAyOrtalama)}</strong></td><td class="num" data-etiket="Ekim Yİ-ÜFE yıllık">{x.ekimYillik !== null ? yuzde(x.ekimYillik) : '—'}</td><td class="num" data-etiket="10.000 TL karşılığı">{tl(g.yeniTutar)}</td></tr>;
       })}
      </tbody>
     </table>

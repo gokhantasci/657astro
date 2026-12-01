@@ -77,4 +77,39 @@ test.describe('TÜİK TÜFE/Yİ-ÜFE otomasyonu, YDO ve yeni hesaplama araçlar�
     await expect(page.locator('h1')).toContainText('TÜİK TÜFE ve Yİ-ÜFE');
     await expect(page.locator('article.article img')).toBeVisible();
   });
+
+  test('YDO ve enflasyon tabloları masaüstü ve mobilde okunabilir sütunlarla ve yatay taşma olmadan açılır', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/yeniden-degerleme-orani-hesaplama/');
+
+    const baslikKutu = await page.locator('#ydo-tablo-baslik').boundingBox();
+    expect(baslikKutu?.height ?? 999).toBeLessThanOrEqual(48);
+
+    const ilkYil = await page.locator('.veri-tablo tbody tr:first-child th').boundingBox();
+    expect(ilkYil?.width ?? 999).toBeLessThan(260);
+
+    const karsilikHucre = await page.locator('.veri-tablo tbody tr:first-child td').nth(2).boundingBox();
+    expect(karsilikHucre?.width ?? 0).toBeGreaterThanOrEqual(120);
+    expect(karsilikHucre?.height ?? 999).toBeLessThanOrEqual(48);
+
+    const bolgeIcindekiArama = await page.locator('.maas-tablo[role="region"] .tablo-arac').count();
+    expect(bolgeIcindekiArama).toBe(0);
+    await expect(page.locator('.tablo-arac input[type="search"]')).toBeVisible();
+
+    const masaustuTasma = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    expect(masaustuTasma).toBe(true);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const theadDisplay = await page.locator('.veri-tablo thead').evaluate(el => getComputedStyle(el).display);
+    expect(theadDisplay).toBe('none');
+    await expect(page.locator('.veri-tablo tbody td[data-etiket]').first()).toBeVisible();
+    const mobilTasma = await page.evaluate(() => document.documentElement.scrollWidth <= 391);
+    expect(mobilTasma).toBe(true);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/enflasyon-farki-hesaplama-robotu/');
+    const baslikGenislikleri = await page.locator('.veri-tablo thead th').evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
+    expect(baslikGenislikleri.length).toBe(12);
+    for (const w of baslikGenislikleri) expect(w).toBeGreaterThanOrEqual(70);
+  });
 });

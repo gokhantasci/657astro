@@ -138,7 +138,7 @@ const jsonLd = [
     <p>213 sayılı VUK mükerrer 298/B maddesine göre <strong>Yeniden Değerleme Oranı (YDO)</strong>, her yılın <strong>Ekim ayı</strong> itibarıyla TÜİK Yurt İçi Üretici Fiyat Endeksi’nin (Yİ-ÜFE) <strong>on iki aylık ortalamalara göre değişim oranıdır</strong>. Aynı dönem için Ekim {ydoSon.yil} TÜFE on iki aylık ortalaması ise {ekimTufe?.onIkiAyOrtalama !== undefined ? yuzde(ekimTufe.onIkiAyOrtalama) : '—'} seviyesindedir.</p>
    </div>
    <table class="grid grid--sayi">
-    <thead><tr><th scope="col">Gösterge</th><th scope="col">Ekim {ydoSon.yil} Resmî</th><th scope="col">Açıklama / Kullanım Alanı</th></tr></thead>
+    <thead><tr><th scope="col">Gösterge</th><th scope="col">Ekim {ydoSon.yil} Resmî</th><th scope="col" class="metin">Açıklama / Kullanım Alanı</th></tr></thead>
     <tbody>
      <tr><th scope="row">Yeniden Değerleme Oranı (Yİ-ÜFE 12 ay ort.)</th><td class="num"><strong>{yuzde(ydoSon.ekimOnIkiAyOrtalama)}</strong></td><td>Vergi dilimleri, maktu harçlar ve cezalar (VUK 298/B)</td></tr>
      <tr><th scope="row">Ekim Yİ-ÜFE yıllık değişim</th><td class="num">{ydoSon.ekimYillik !== null ? yuzde(ydoSon.ekimYillik) : '—'}</td><td>Üretici maliyet endeksi yıllık artışı (Ekim {ydoSon.yil})</td></tr>
@@ -159,18 +159,18 @@ const jsonLd = [
    <div class="prose prose--kisa">
     <p><strong>Çekirdek ve mevsimsel göstergeler ({tuikDetay.donem}):</strong> {ozelGostergeOzeti.map(g => `${g.ad}: aylık ${g.aylik !== null ? yuzde(g.aylik) : '—'}, yıllık ${g.yillik !== null ? yuzde(g.yillik) : '—'}`).join(' · ')}</p>
    </div>
-   <div class="maas-tablo">
-    <table class="grid grid--sayi">
+   <div class="maas-tablo" tabindex="0" role="region" aria-labelledby="coicop-title">
+    <table class="grid grid--sayi veri-tablo veri-tablo--metin">
      <thead><tr><th scope="col">COICOP-2018 Ana Grubu</th><th scope="col">2026 Ağırlık</th><th scope="col">Aylık</th><th scope="col">Aylık Katkı</th><th scope="col">Yıllık</th><th scope="col">Yıllık Katkı</th></tr></thead>
      <tbody>
       {tuikDetay.guncelKatkilar.map(g => (
        <tr>
         <th scope="row">{g.kod} · {g.ad}</th>
-        <td class="num">%{ondalik(g.agirlik)}</td>
-        <td class="num">{yuzde(g.aylikDegisim)}</td>
-        <td class="num">{ondalik(g.aylikKatki)} puan</td>
-        <td class="num"><strong>{yuzde(g.yillikDegisim)}</strong></td>
-        <td class="num">{ondalik(g.yillikKatki)} puan</td>
+        <td class="num" data-etiket="2026 Ağırlık">%{ondalik(g.agirlik)}</td>
+        <td class="num" data-etiket="Aylık">{yuzde(g.aylikDegisim)}</td>
+        <td class="num" data-etiket="Aylık Katkı">{ondalik(g.aylikKatki)} puan</td>
+        <td class="num" data-etiket="Yıllık"><strong>{yuzde(g.yillikDegisim)}</strong></td>
+        <td class="num" data-etiket="Yıllık Katkı">{ondalik(g.yillikKatki)} puan</td>
        </tr>
       ))}
      </tbody>
@@ -183,18 +183,18 @@ const jsonLd = [
     <h2 id="tarihsel-yariyil-title">Geçmiş Yarıyıllık (6 Aylık) Resmî TÜFE Arşivi (2005–2026)</h2>
     <span class="panel__not">2025=100 bazlı resmî seri</span>
    </div>
-   <div class="maas-tablo">
-    <table class="grid grid--sayi" data-tablo>
+   <div class="maas-tablo" tabindex="0" role="region" aria-labelledby="tarihsel-yariyil-title">
+    <table class="grid grid--sayi veri-tablo" data-tablo>
      <thead><tr><th scope="col">Dönem</th><th scope="col">Baz Endeks</th><th scope="col">Dönem Sonu Endeks</th><th scope="col">6 Aylık TÜFE</th><th scope="col">Yıllık TÜFE</th><th scope="col">12 Aylık Ort.</th></tr></thead>
      <tbody>
       {yariyilArsivi.map(y => (
        <tr>
         <th scope="row">{y.etiket}</th>
-        <td class="num">{ondalik(y.bazEndeks)} <span class="grid__not">({y.bazEtiket})</span></td>
-        <td class="num">{ondalik(y.sonEndeks)}</td>
-        <td class="num"><strong>{yuzde(y.altiAylikOran)}</strong></td>
-        <td class="num">{y.yillikOran !== null ? yuzde(y.yillikOran) : '—'}</td>
-        <td class="num">{y.onIkiAylikOrtalama !== null ? yuzde(y.onIkiAylikOrtalama) : '—'}</td>
+        <td class="num" data-etiket="Baz Endeks">{ondalik(y.bazEndeks)} <span class="grid__not">({y.bazEtiket})</span></td>
+        <td class="num" data-etiket="Dönem Sonu Endeks">{ondalik(y.sonEndeks)}</td>
+        <td class="num" data-etiket="6 Aylık TÜFE"><strong>{yuzde(y.altiAylikOran)}</strong></td>
+        <td class="num" data-etiket="Yıllık TÜFE">{y.yillikOran !== null ? yuzde(y.yillikOran) : '—'}</td>
+        <td class="num" data-etiket="12 Aylık Ort.">{y.onIkiAylikOrtalama !== null ? yuzde(y.onIkiAylikOrtalama) : '—'}</td>
        </tr>
       ))}
      </tbody>

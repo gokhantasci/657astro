@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 import { memurMaas, type MaasGirdi } from '../src/lib/memur-maas';
 import { maasKatsayilari, donem, parametreler, dereceler } from '../src/lib/maas-veri';
 import { baslangicGirdi, formGirdisi, buAy } from '../src/lib/maas-veri';
-import { tl } from '../src/lib/bicim';
+import { tl, ondalik } from '../src/lib/bicim';
+import { beklenenArtis } from '../src/lib/beklenen-artis';
 import { bordroOlustur } from '../src/lib/maas-bordro';
 
 test('BES oranı iki kanunda değişir; kuruş atılır ve yalnız net kesintiyi etkiler',()=>{
@@ -129,7 +130,7 @@ test('tahmini Ocak 2027 dönemi: uyarı kutusu, tahmini rozetleri ve senaryo ora
 
  // Senaryo zam oranını canlı değiştir
  const senaryoInput=page.locator('[data-m-senaryo-zam]');
- await expect(senaryoInput).toHaveValue(/8[,.]5[67]/);
+ await expect(senaryoInput).toHaveValue(ondalik(beklenenArtis.kumulatifZam));
  await senaryoInput.fill('12');
  const zamliNet=await page.locator('[data-m-net]').textContent();
  expect(zamliNet).not.toBe(tahminiNet);

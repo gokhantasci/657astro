@@ -25,7 +25,7 @@ function kur(tablo: HTMLTableElement) {
   const id = `tablo-${++sayac}`;
   tablo.id ||= id;
   const metin = satirlar.map(r => normalize(r.textContent ?? ''));
-  const kapsayici = tablo.parentElement?.matches('.cmk-tablo-sar, .tarife-tablo') ? tablo.parentElement : tablo;
+  const kapsayici = tablo.parentElement?.matches('.cmk-tablo-sar, .tarife-tablo, .maas-tablo') ? tablo.parentElement : tablo;
 
   const arac = document.createElement('div');
   arac.className = 'tablo-arac';

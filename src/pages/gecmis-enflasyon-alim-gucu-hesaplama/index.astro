@@ -121,9 +121,9 @@ const jsonLd = [
    </div>
   </section>
 
-  <section class="panel" data-solid><div class="panel__head"><h2>COICOP-2018 Ana Harcama Grupları ve Çekirdek TÜFE Karşılaştırması</h2><span class="panel__not">Seçili tarih aralığına göre</span></div>
-   <div class="maas-tablo">
-    <table class="grid grid--sayi">
+  <section class="panel" data-solid><div class="panel__head"><h2 id="ag-grup-baslik">COICOP-2018 Ana Harcama Grupları ve Çekirdek TÜFE Karşılaştırması</h2><span class="panel__not">Seçili tarih aralığına göre</span></div>
+   <div class="maas-tablo" tabindex="0" role="region" aria-labelledby="ag-grup-baslik">
+    <table class="grid grid--sayi veri-tablo veri-tablo--metin">
      <thead><tr><th scope="col">Harcama Grubu / Gösterge</th><th scope="col">2026 Ağırlık</th><th scope="col">Birikimli Artış</th><th scope="col">Eşdeğer Tutar</th></tr></thead>
      <tbody>
       {karsilastirmaSerileri.map(s => {
@@ -131,9 +131,9 @@ const jsonLd = [
         return (
           <tr data-ag-grup-satir={s.anahtar}>
            <th scope="row">{s.ad}</th>
-           <td class="num">{s.agirlik !== null ? `%${ondalik(s.agirlik)}` : '—'}</td>
-           <td class="num" data-ag-g-oran>{ozet ? yuzde(ozet.enflasyonOrani) : '—'}</td>
-           <td class="num" data-ag-g-sonuc><strong>{ozet ? tl(ozet.yeniTutar) : '—'}</strong></td>
+           <td class="num" data-etiket="2026 Ağırlık">{s.agirlik !== null ? `%${ondalik(s.agirlik)}` : '—'}</td>
+           <td class="num" data-ag-g-oran data-etiket="Birikimli Artış">{ozet ? yuzde(ozet.enflasyonOrani) : '—'}</td>
+           <td class="num" data-ag-g-sonuc data-etiket="Eşdeğer Tutar"><strong>{ozet ? tl(ozet.yeniTutar) : '—'}</strong></td>
           </tr>
         );
       })}
