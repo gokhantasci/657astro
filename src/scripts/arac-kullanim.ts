@@ -43,7 +43,7 @@ export {aracKullanildi};
 document.addEventListener('click',async event=>{
  const key=tur(),a=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
  if(!a||!key||!document.querySelector('main .page')?.contains(a))return;
- if(['durusma-kacagi','kanun-yolu'].includes(key)&&a.hasAttribute('download')){
-  event.preventDefault();try{const r=await fetch(a.href);if(!r.ok)return;const blob=await r.blob();const {dosyaIndir}=await import('../lib/belge-indir');dosyaIndir(blob,a.download||'denetim.docx');void aracKullanildi(key);}catch{/* Başarısız indirme sayılmaz; bağlantı tekrar denenebilir. */}
+ if(['durusma-kacagi','kanun-yolu','aaut-tarife','mini-mevzuat'].includes(key)&&a.hasAttribute('download')){
+  event.preventDefault();try{const r=await fetch(a.href);if(!r.ok)return;const blob=await r.blob();const {dosyaIndir}=await import('../lib/belge-indir');dosyaIndir(blob,a.download||a.href.split('/').pop()||'denetim.docx');void aracKullanildi(key);}catch{/* Başarısız indirme sayılmaz; bağlantı tekrar denenebilir. */}
  }else if(['hukuk-mahkemeleri','hukuki-hesaplamalar'].includes(key)&&a.closest('.terimler'))void aracKullanildi(key);
 });

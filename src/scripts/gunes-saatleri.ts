@@ -5,6 +5,7 @@ import {
   yazSaatiVerisi,
   type IlKoordinat,
 } from '../lib/gunes-saatleri';
+import { aracKullanildi, aracSorgulandi } from './arac-kullanim';
 
 const AYLAR = [
   'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
@@ -94,7 +95,7 @@ if (root) {
     return { yil, ay, gun };
   }
 
-  function guncelle(adresYaz = true) {
+  function guncelle(adresYaz = true, kullanici = false) {
     const parca = gecerliParcala(tarihGiris.value);
     if (!parca) {
       hataEl.textContent = 'Geçerli bir tarih seçin (1900–2099 arası).';
@@ -165,6 +166,9 @@ if (root) {
       url.searchParams.set('tarih', gunSonuc.iso);
       history.replaceState(null, '', url);
     }
+    if (kullanici) {
+      aracSorgulandi([konum.il.slug, konum.ilce?.slug ?? '', gunSonuc.iso]);
+    }
   }
 
   function csvIndir(ad: string, satirlar: string[][]) {
@@ -181,20 +185,20 @@ if (root) {
   ilSec.addEventListener('change', () => {
     const il = ilBySlug.get(ilSec.value) ?? ilKoordinatlari[0];
     ilceleriDoldur(il);
-    guncelle();
+    guncelle(true, true);
   });
 
-  ilceSec.addEventListener('change', () => guncelle());
-  tarihGiris.addEventListener('change', () => guncelle());
+  ilceSec.addEventListener('change', () => guncelle(true, true));
+  tarihGiris.addEventListener('change', () => guncelle(true, true));
   tarihGiris.addEventListener('input', () => {
-    if (gecerliParcala(tarihGiris.value)) guncelle();
+    if (gecerliParcala(tarihGiris.value)) guncelle(true, true);
   });
 
   const ayYilDegisti = () => {
     const parca = gecerliParcala(tarihGiris.value);
     const eskiGun = parca?.gun ?? 1;
     tarihGiris.value = ayTarihineUyarla(Number(yilSec.value), Number(aySec.value), eskiGun);
-    guncelle();
+    guncelle(true, true);
   };
   aySec.addEventListener('change', ayYilDegisti);
   yilSec.addEventListener('change', ayYilDegisti);
@@ -204,7 +208,7 @@ if (root) {
     ilSec.value = ankara.slug;
     ilceleriDoldur(ankara);
     tarihGiris.value = bugunIso();
-    guncelle();
+    guncelle(true, true);
   });
 
   csvAyBtn.addEventListener('click', () => {
@@ -225,6 +229,7 @@ if (root) {
       r.yazSaati.etiket,
     ]);
     csvIndir(`gunes-saatleri-${konum.il.slug}-${konum.ilce?.slug ?? 'merkez'}-${parca.yil}-${String(parca.ay).padStart(2, '0')}.csv`, [baslik, ...satirlar]);
+    void aracKullanildi('gunes-dogus-batis');
   });
 
   csvIlBtn.addEventListener('click', () => {
@@ -243,6 +248,7 @@ if (root) {
       }
     }
     csvIndir(`gunes-saatleri-${konum.il.slug}-tum-ilceler-${parca.yil}-${String(parca.ay).padStart(2, '0')}.csv`, [baslik, ...satirlar]);
+    void aracKullanildi('gunes-dogus-batis');
   });
 
   dstAcBtns.forEach((btn) =>

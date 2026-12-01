@@ -184,3 +184,16 @@ test('CMK ücret tarifesi: dönem açma ve on yıl bağlantısı sayacı artır�
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   }
 });
+
+test('AAÜT: PDF indirme sayacı artırır ve sayfa taşması olmaz', async ({page}) => {
+  const {bodies} = await mock(page);
+  await page.goto('/avukatlik-asgari-ucret-tarifesi/');
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('0');
+  await page.locator('a[download]').click();
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('1');
+  expect(bodies.map(b=>b.tur)).toEqual(['aaut-tarife']);
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
+});

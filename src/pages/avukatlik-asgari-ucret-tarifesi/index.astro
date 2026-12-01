@@ -14,3 +14,12 @@ const dataset=datasetKaydi({ad:'Avukatlık asgari ücret tarifesi tutarları',ac
  {records.map((v,i)=><section class="panel" data-solid><div class="panel__head"><h2>{i===0?'Güncel tarife':'Önceki tarife'} · {gun(v.baslangic)} – {v.bitis?gun(v.bitis):'Halen'}</h2></div><div class="prose"><p><a href={v.kaynak}>Resmî kaynak</a>{v.baslangic==='2026-11-03'&&<> · <a href="/dosyalar/tarifeler/2026-2027-aaut.pdf" download>Tarife cetvelini PDF indir</a></>}</p><table data-tablo data-kullanim-tablo><thead><tr><th scope="col">Mahkeme / iş</th><th scope="col">Maktu ücret</th></tr></thead><tbody>{v.mahkemeler.map(m=><tr><td>{m.ad}</td><td class="num">{tl(m.maktu)}</td></tr>)}</tbody></table><h3>Nispi ücret dilimleri</h3><table data-kullanim-tablo><thead><tr><th scope="col">Sıra</th><th scope="col">Dilim tutarı</th><th scope="col">Oran</th></tr></thead><tbody>{v.basamaklar.map((b,j)=><tr><td>{j+1}</td><td>{b.miktar===null?'Sonraki kısım':tl(b.miktar)}</td><td>%{b.oran}</td></tr>)}</tbody></table><p>Nispi dilimler kademeli uygulanır. Maktu alt/üst sınırlar ve özel iş kuralları hesaplama aracında ayrıca dikkate alınır. Bu kayıtlar 492 sayılı Kanun harç tarifesinden ayrıdır.</p></div></section>)}
  </div>
 </Layout>
+<script>
+  import { aracKullanildi } from '../../scripts/arac-kullanim';
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.portal-sayfa-basligi a.btn, main .page a[href]:not([download])')) {
+    link.addEventListener('click', () => {
+      void aracKullanildi('aaut-tarife');
+    });
+  }
+</script>

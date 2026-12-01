@@ -60,7 +60,7 @@ function kur(tablo: HTMLTableElement) {
       b.type = 'button'; b.textContent = etiket; b.disabled = pasif;
       if (aktif) b.setAttribute('aria-current', 'page');
       b.setAttribute('aria-label', etiket === '‹' ? 'Önceki sayfa' : etiket === '›' ? 'Sonraki sayfa' : `${hedef}. sayfa`);
-      b.addEventListener('click', () => { sayfa = hedef; goster(); tablo.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      b.addEventListener('click', () => { sayfa = hedef; goster(); if (tablo.hasAttribute('data-kullanim-tablo')) aracSorgulandi([tablo.id, 'sayfa', sayfa]); tablo.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
       return b;
     };
     sayfaNav.append(dugme('‹', sayfa - 1, false, sayfa === 1));

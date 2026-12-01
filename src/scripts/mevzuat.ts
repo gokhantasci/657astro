@@ -1,4 +1,4 @@
-export {};
+import { aracKullanildi, aracSorgulandi } from './arac-kullanim';
 const mevzuatKok = document.querySelector<HTMLElement>('[data-mevzuat]');
 if (mevzuatKok) {
   const root = mevzuatKok;
@@ -41,7 +41,11 @@ if (mevzuatKok) {
   let timer = 0;
   arama.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = window.setTimeout(uygula, 120);
+    timer = window.setTimeout(() => {
+      uygula();
+      const q = arama.value.trim();
+      if (q) aracSorgulandi(['ara', q]);
+    }, 120);
   });
 
   filtreler.forEach((btn) =>
@@ -53,6 +57,7 @@ if (mevzuatKok) {
         b.setAttribute('aria-pressed', String(on));
       });
       uygula();
+      aracSorgulandi(['filtre', aktifFiltre]);
     }),
   );
 
@@ -76,6 +81,7 @@ if (mevzuatKok) {
       }
       history.replaceState(null, '', `#${bulunan.id}`);
       bulunan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      aracSorgulandi(['madde', bulunan.id]);
     }
   });
 
@@ -88,6 +94,7 @@ if (mevzuatKok) {
     const govde = [...card.querySelectorAll('.mev-madde__govde p')].map((p) => p.textContent?.trim()).join('\n');
     try {
       await navigator.clipboard.writeText(`${baslik}\n${govde}`);
+      void aracKullanildi('mini-mevzuat');
       const eski = btn.textContent;
       btn.textContent = 'Kopyalandı';
       setTimeout(() => { btn.textContent = eski; }, 1400);
