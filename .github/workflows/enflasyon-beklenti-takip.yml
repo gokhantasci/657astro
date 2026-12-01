@@ -1,0 +1,51 @@
+name: TCMB ve AA Finans enflasyon beklenti takibi
+
+on:
+  schedule:
+    # TCMB Piyasa Katılımcıları Anketi penceresi (ayın 10-22'si arası, İstanbul 10:10 / 11:10 / 14:10 / 17:10)
+    - cron: '10 7,8,11,14 10-22 * *'
+    # AA Finans Enflasyon Beklenti Anketi penceresi (ayın 24-31'i arası, İstanbul 10:30 / 13:30 / 16:30 / 18:30)
+    - cron: '30 7,10,13,15 24-31 * *'
+    # Ayın her günü güvence kontrolü (İstanbul 12:15)
+    - cron: '15 9 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Beklenti verisi değişmese de haber ve JSON dosyalarını yeniden üret'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enflasyon-beklenti-takip
+  cancel-in-progress: false
+
+jobs:
+  beklenti-guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Poppler (pdftotext) kur
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm ci
+      - name: TCMB PKA ve AA Finans anketlerini çek ve beklenti haberini güncelle
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            node scripts/enflasyon-beklenti-guncelle.mjs --force
+          else
+            node scripts/enflasyon-beklenti-guncelle.mjs
+          fi
+          node scripts/yazi-etiket-ata.mjs --eksikleri
+      - name: Değişiklik varsa depoya işle (canlı yayını tetikler)
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/enflasyon-beklentileri.json src/data/enflasyon-anketleri.json src/content/yazilar/
+          git diff --cached --quiet || (git commit -m "Veri güncellemesi: TCMB PKA ve AA Finans enflasyon beklentisi" && git push)

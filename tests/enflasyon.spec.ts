@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { enflasyonFarki, yukariYuvarla } from '../src/lib/enflasyon';
+import { beklenenArtis } from '../src/lib/beklenen-artis';
 
 const k = { memur_maas_aylik_katsayi: 1.575511, taban_aylik_katsayi: 25.794915, yan_odeme_katsayi: 0.499648, asgari_ucret: 28075.5 };
 const s = { bedelli_askerlik_gosterge: 240000, yeni_bedelli_askerlik_gosterge: 300000, muhtar_gosterge: 14750, seyyanen_zam_gosterge: 15965 };
@@ -35,9 +36,10 @@ test('negatif TÜFE endeksi azaltır; yüzde yüz kayıp ve geçersiz sayı redd
 });
 
 test('sayfa: resmî aylar kilitli, tahmin girilince sonuç yenilenir', async ({ page }) => {
+ const beklenenDeger = `%${beklenenArtis.fark.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
  await page.goto('/enflasyon-farki-hesaplama-robotu/');
  await expect(page.locator('#ay-0')).toHaveAttribute('readonly', '');
- await expect(page.locator('[data-e-deger]')).toHaveText('%3,40');
+ await expect(page.locator('[data-e-deger]')).toHaveText(beklenenDeger);
  await page.locator('#ay-4').fill('1,5');
   await page.locator('#ay-5').fill('1,2');
  await expect(page.locator('[data-e-baslik]')).toHaveText('Beklenen enflasyon farkı');
@@ -46,5 +48,5 @@ test('sayfa: resmî aylar kilitli, tahmin girilince sonuç yenilenir', async ({ 
  await page.locator('#ay-4').fill('-100');
  await expect(page.locator('[data-e-hata]')).toBeVisible();
  await page.getByRole('button', { name: 'Tahminleri sıfırla' }).click();
- await expect(page.locator('[data-e-deger]')).toHaveText('%3,40');
+ await expect(page.locator('[data-e-deger]')).toHaveText(beklenenDeger);
 });

@@ -4,6 +4,7 @@ import { ayarlar, getKatsayilar } from '../../lib/settings';
 import { enflasyon, enflasyonDonemleri, ayAdi, donemBaslangici } from '../../lib/enflasyon-veri';
 import {enflasyonAnlatimi} from '../../lib/enflasyon-anlatimi';
 import {aylikBeklenti,beklentiler} from '../../lib/enflasyon-beklentileri';
+import enflasyonAnketleri from '../../data/enflasyon-anketleri.json';
 import { enflasyonFarki } from '../../lib/enflasyon';
 import tuikTakvim from '../../data/tuik-takvim.json';
 import tuikEndeks from '../../data/tuik-endeks.json';
@@ -68,7 +69,7 @@ const jsonLd = [
    <h1>Enflasyon farkı hesaplama</h1>
    <p>{e.baslik}: {resmiSayisi} ayın resmî TÜİK verisi girildi. Kalan aylara tahmininizi yazın; sonuç siz yazdıkça yenilenir.</p>
    <p>Sıradaki resmî TÜİK açıklaması: <strong>{tuikTakvim.siradaki.baslik}</strong> — <time datetime={`${tuikTakvim.siradaki.tarih}:00+03:00`}>{tarihSaat(`${tuikTakvim.siradaki.tarih}:00+03:00`)}</time> (<a href={tuikTakvim.kaynak} target="_blank" rel="noopener noreferrer">TÜİK Veri Takvimi ↗</a>).</p>
-   {beklentiler.kaynak&&<p>Ortak beklenti kaynağı: <a href={beklentiler.kaynak}>{beklentiler.tarih?.split('-').reverse().join('.')} tarihli beklenti kaydı</a>. Tahminler resmî TÜFE olarak sunulmaz.</p>}
+   {beklentiler.kaynak&&<p>Otomatik beklenti kaynakları ({beklentiler.tarih?.split('-').reverse().join('.')}): {enflasyonAnketleri.aa&&<><a href={enflasyonAnketleri.aa.kaynakUrl} target="_blank" rel="noopener noreferrer">AA Finans ({enflasyonAnketleri.aa.donemEtiket}: {yuzde(enflasyonAnketleri.aa.aylikOrtalama)}) ↗</a> · </>}{enflasyonAnketleri.tcmb&&<><a href={enflasyonAnketleri.tcmb.kaynakUrl} target="_blank" rel="noopener noreferrer">TCMB Piyasa Katılımcıları Anketi ({enflasyonAnketleri.tcmb.donemEtiket}) ↗</a> · </>}<a href={`/${enflasyonAnketleri.aktifHaberSlug}/`}>Beklenti haberi ve analiz →</a></p>}
   </div></div></div></header>
  <div class="container page" data-enflasyon>
   <div class="arac">

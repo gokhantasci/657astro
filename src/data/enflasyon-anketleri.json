@@ -1,0 +1,92 @@
+{
+ "guncellemeTarihi": "2026-12-01",
+ "aktifHaberSlug": "kasim-2026-enflasyon-beklentisi-aciklandi-memura-ocakta-yuzde-8-50-zam",
+ "tcmb": {
+  "kaynak": "tcmb-pka",
+  "yil": 2026,
+  "ay": 11,
+  "donemEtiket": "Kasım 2026",
+  "yayinTarihi": "2026-11-15",
+  "anketTarihleri": "09–11 Kasım 2026",
+  "katilimci": 70,
+  "kaynakUrl": "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-085d78c0-9809-4b33-a6b6-21e0a22a6405-q7jJcTe",
+  "pdfSha256": "5057e85ab0e03bbf0d100e352bfca9c45a83eadfbec33a682c02cab92d4727ac",
+  "cariAy": 1.09,
+  "birAySonra": 0.84,
+  "ikiAySonra": 3.58,
+  "cariYilSonu": 30.04,
+  "onIkiAySonra": 24.04,
+  "gelecekYilSonu": 23.57,
+  "yirmiDortAySonra": 18.02,
+  "besYilSonra": 12.15,
+  "dolarCariAy": 50.7323,
+  "dolarYilSonu": 51.6146,
+  "dolar12Ay": 60.7654,
+  "repoFaizi": 35.91,
+  "politikaFaizi": 35,
+  "buyumeCariYil": 2.9,
+  "buyumeGelecekYil": 3.9
+ },
+ "aa": {
+  "kaynak": "aa-finans",
+  "yil": 2026,
+  "ay": 11,
+  "donemEtiket": "Kasım 2026",
+  "yayinTarihi": "2026-11-27",
+  "haberBasligi": "AA Finans'ın kasım ayı Enflasyon Beklenti Anketi sonuçlandı",
+  "kaynakUrl": "https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463",
+  "katilimci": 20,
+  "aylikOrtalama": 1.13,
+  "aylikMin": 0.8,
+  "aylikMax": 1.8,
+  "yillikBeklenti": 30.1,
+  "yilSonuOrtalama": 29.94
+ },
+ "gecmis": {
+  "tcmb": [
+   {
+    "kaynak": "tcmb-pka",
+    "yil": 2026,
+    "ay": 11,
+    "donemEtiket": "Kasım 2026",
+    "yayinTarihi": "2026-11-15",
+    "anketTarihleri": "09–11 Kasım 2026",
+    "katilimci": 70,
+    "kaynakUrl": "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-085d78c0-9809-4b33-a6b6-21e0a22a6405-q7jJcTe",
+    "pdfSha256": "5057e85ab0e03bbf0d100e352bfca9c45a83eadfbec33a682c02cab92d4727ac",
+    "cariAy": 1.09,
+    "birAySonra": 0.84,
+    "ikiAySonra": 3.58,
+    "cariYilSonu": 30.04,
+    "onIkiAySonra": 24.04,
+    "gelecekYilSonu": 23.57,
+    "yirmiDortAySonra": 18.02,
+    "besYilSonra": 12.15,
+    "dolarCariAy": 50.7323,
+    "dolarYilSonu": 51.6146,
+    "dolar12Ay": 60.7654,
+    "repoFaizi": 35.91,
+    "politikaFaizi": 35,
+    "buyumeCariYil": 2.9,
+    "buyumeGelecekYil": 3.9
+   }
+  ],
+  "aa": [
+   {
+    "kaynak": "aa-finans",
+    "yil": 2026,
+    "ay": 11,
+    "donemEtiket": "Kasım 2026",
+    "yayinTarihi": "2026-11-27",
+    "haberBasligi": "AA Finans'ın kasım ayı Enflasyon Beklenti Anketi sonuçlandı",
+    "kaynakUrl": "https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463",
+    "katilimci": 20,
+    "aylikOrtalama": 1.13,
+    "aylikMin": 0.8,
+    "aylikMax": 1.8,
+    "yillikBeklenti": 30.1,
+    "yilSonuOrtalama": 29.94
+   }
+  ]
+ }
+}

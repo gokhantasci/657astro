@@ -4,9 +4,11 @@ import {maasTahminVerisi,varsayilanMaasTahmini as t} from '../src/lib/maas-tahmi
 import {memurMaas} from '../src/lib/memur-maas';
 import {formGirdisi,maasKatsayilari,donem,parametreler,dereceler} from '../src/lib/maas-veri';
 
+import {beklenenArtis} from '../src/lib/beklenen-artis';
+
 test('ortak enflasyon verisi: resmî ay değiştirilemez; senaryo pozitif farkı bileşik ekler',()=>{
- expect(t.kumulatifZam).toBe(8.57);expect(t.resmiAy).toBe(4);
- expect(maasTahmini(maasTahminVerisi,{'ay-0':'100'}).kumulatifZam).toBe(8.57);
+ expect(t.kumulatifZam).toBe(beklenenArtis.kumulatifZam);expect(t.resmiAy).toBe(beklenenArtis.resmiAy);
+ expect(maasTahmini(maasTahminVerisi,{'ay-0':'100'}).kumulatifZam).toBe(beklenenArtis.kumulatifZam);
  const yeni=maasTahmini(maasTahminVerisi,{'ay-3':'2','ay-4':'2','ay-5':'2'});
  expect(yeni.fark).toBeGreaterThan(0);expect(yeni.kumulatifZam).toBeGreaterThan(5);
  expect(yeni.kumulatifZam).not.toBeCloseTo(yeni.fark+5,2);

@@ -42,8 +42,9 @@ jobs:
           else
             node scripts/tuik-veri-guncelle.mjs --bekle --max-bekleme-dk=25
           fi
-      - name: Aylık enflasyon yazılarını, geri sayımı ve etiketleri güncelle
+      - name: Aylık enflasyon yazılarını, beklentileri, geri sayımı ve etiketleri güncelle
         run: |
+          node scripts/enflasyon-beklenti-guncelle.mjs --yalniz-yayin
           node scripts/enflasyon-yayin.mjs
           node scripts/tuik-takvim-guncelle.mjs
           node scripts/yazi-etiket-ata.mjs --eksikleri
@@ -51,5 +52,5 @@ jobs:
         run: |
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
-          git add src/data/tuik-endeks.json src/data/yi-ufe-endeks.json src/data/tufe-12-ay-ortalama.json src/data/enflasyon.json src/data/enflasyon-arsivi.json src/data/tuik-takvim.json src/data/sayaclar.json src/content/yazilar/
+          git add src/data/tuik-endeks.json src/data/tuik-tufe-detay.json src/data/yi-ufe-endeks.json src/data/tufe-12-ay-ortalama.json src/data/enflasyon.json src/data/enflasyon-arsivi.json src/data/enflasyon-beklentileri.json src/data/enflasyon-anketleri.json src/data/tuik-takvim.json src/data/sayaclar.json src/content/yazilar/
           git diff --cached --quiet || (git commit -m "Veri güncellemesi: TÜİK TÜFE ve Yİ-ÜFE aylık bülteni" && git push)
