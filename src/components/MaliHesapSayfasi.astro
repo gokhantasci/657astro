@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Alan from './MaasAlan.astro';
 import {maliKurallar} from '../lib/mali-veri';
+import mevduatVeri from '../data/mevduat-faizi.json' with {type:'json'};
 import {smmHesap,faizHesap,faizOrani} from '../lib/mali-hesap';
 import {tl,gun} from '../lib/bicim';
 interface Props{tur:'smm'|'faiz'}
@@ -19,7 +20,8 @@ const alanlar=smm?[
  {id:'tevkifat',ad:'KDV tevkifatı',deger:0,secenekler:[{value:0,label:'Yok'},...[20,30,40,50,70,90,100].map(n=>({value:n,label:`${n/10}/10`}))]},
 ]:[
  {id:'anapara',ad:'Anapara (TL)',deger:fg.anapara},
- {id:'tur',ad:'Faiz türü',deger:'kanuni',secenekler:[{value:'kanuni',label:'Kanuni faiz (dönemsel)'},{value:'ticari',label:'3095/2 ticari temerrüt faizi (yarıyıl kuralı)'},{value:'avans',label:'TCMB kısa vadeli avans oranı (değişim tarihlerine göre)'},{value:'ttk',label:'TTK 1530 mal/hizmet tedarikinde geç ödeme'},{value:'elle',label:'Yıllık oranı elle gir'}]},
+ {id:'tur',ad:'Faiz türü',deger:'kanuni',secenekler:[{value:'kanuni',label:'Kanuni faiz (dönemsel)'},{value:'ticari',label:'3095/2 ticari temerrüt faizi (yarıyıl kuralı)'},{value:'avans',label:'TCMB kısa vadeli avans oranı (değişim tarihlerine göre)'},{value:'ttk',label:'TTK 1530 mal/hizmet tedarikinde geç ödeme'},{value:'mevduat',label:'En yüksek mevduat faizi (4857 m. 34 / kıdem ve iş)'},{value:'elle',label:'Yıllık oranı elle gir'}]},
+ {id:'vade',ad:'Mevduat vadesi (yalnız mevduat faizinde)',deger:'uzun',secenekler:[{value:'uzun',label:'1 yıl ve daha uzun vadeli (Yargıtay yerleşik uygulaması)'},{value:'kisa',label:'1 yıla kadar vadeli'}]},
  {id:'oran',ad:'Elle girilen yıllık oran (%)',deger:fg.oran},
  {id:'yilEsasi',ad:'Yıl esası',deger:365,secenekler:[{value:365,label:'365 gün'},{value:360,label:'360 gün'}]},
 ];
@@ -37,5 +39,5 @@ const smmSatirlar=[['brut','Brüt ücret'],['stopaj','Gelir vergisi stopajı'],[
  <section class="panel" data-solid><div class="panel__head"><h2>Hesap hakkında</h2></div><div class="prose prose--kisa">
  {smm?<><p>Brüt ücret KDV hariç ve stopaj öncesi hizmet bedelidir. Net ücret = brüt − stopaj; tahsilat = net ücret + hesaplanan KDV − KDV tevkifatı. Makbuz toplamı brüt + KDV'dir. Oranları işleminize göre seçin; araç stopaj veya tevkifat yükümlülüğünü kendiliğinden belirlemez. KDV'siz veya stopajsız işlemde ilgili oranı 0 yapın.</p><p>GİB'in <a href={maliKurallar.smm.kaynak}>e-SMM hesaplama açıklaması</a> esas alınır. Saffet Çelik ve AdaletPortal ile aynı girdiler karşılaştırılmıştır. Tutarlar kuruşa yuvarlanır; ters hesapta girilen tahsilatla 1 kuruş fark oluşursa ayrıca gösterilir. Bu araç makbuz düzenlemez veya GİB'e belge göndermez.</p></>:<><p>Basit faiz, anapara × yıllık oran × gün / (yıl esası × 100) formülüyle hesaplanır. Otomatik türlerde oran değişen tarihler ayrı satırlara bölünür. Bileşik faiz, ara ödeme, kur farkı ve farklı anapara hareketleri dahil değildir. Mahsup ve faiz başlangıcını dosyanızdaki belgeye göre girin.</p><p>Kanuni faiz, 01-06-2024 değişikliği ve <a href={maliKurallar.faiz.kaynaklar[1]}>7589 sayılı Kanunun 10 ve 26. maddeleri</a> dikkate alınarak hesaplanır. 31-07-2026'dan itibaren önceki 31 Aralık reeskontunun %80'i, yarıyılda en az 5 puan fark varsa 30 Haziran reeskontunun %80'i kullanılır. Ticari temerrütte 3095/2 uyarınca ilgili avans oranı ve kanuni faiz alt sınırı esas alınır.</p><p><a href={maliKurallar.faiz.kaynaklar[0]}>TCMB oranları</a> ortak tarihli veriden alınır; örneğin 2026'daki yeni kanuni oran %31, ticari temerrüt oranı %39,75'tir. TCMB avans seçeneği oran değişikliklerini doğrudan izler; 3095/2 seçeneği yıl/yarıyıl kuralını uygular. TTK 1530 oranı 2026 için %43 olup asgari giderim tutarı faiz toplamına eklenmez. Doğrulanmış veri dışındaki dönem için otomatik oran üretilmez. Sözleşme veya özel kanunla belirlenmiş faiz için elle oranı seçin; uygulanacak faiz türünü araç belirlemez.</p></>}
  </div></section></div>
- <script type="application/json" id="mali-veri" set:html={JSON.stringify({tur,kurallar:maliKurallar,smmSatirlar}).replace(/</g,'\\u003c')}/>
+ <script type="application/json" id="mali-veri" set:html={JSON.stringify({tur,kurallar:maliKurallar,mevduat:mevduatVeri,smmSatirlar}).replace(/</g,'\\u003c')}/>
 </Layout><script>import '../scripts/mali-hesap';</script>

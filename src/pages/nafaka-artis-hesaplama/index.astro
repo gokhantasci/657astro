@@ -1,0 +1,399 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ayarlar } from '../../lib/settings';
+import { gun, tl, yuzde } from '../../lib/bicim';
+import tuikEndeks from '../../data/tuik-endeks.json';
+import yufeEndeks from '../../data/yi-ufe-endeks.json';
+import {
+  ayAdi,
+  nafakaArtisHesapla,
+  tuikOranHaritasi,
+} from '../../lib/nafaka-artisi';
+
+const site = ayarlar.site.url;
+const path = '/nafaka-artis-hesaplama/';
+const title = 'Nafaka Artış ve Güncel Tutar Hesaplama (ÜFE / TÜFE)';
+const description =
+  'İştirak, yoksulluk ve tedbir nafakasında TÜİK Yİ-ÜFE, TÜFE ve ÜFE–TÜFE ortalamasıyla yıllara göre artış dökümü ve güncel aylık nafaka hesabı.';
+
+const oranlar = tuikOranHaritasi(tuikEndeks.aylar, yufeEndeks.aylar);
+const varsayilan = {
+  tur: 'istirak' as const,
+  baslangicTarihi: '2022-03-15',
+  tutar: 3000,
+  olcut: 'ufe' as const,
+  oranTuru: 'yillik' as const,
+  esasAy: 'artisAyi' as const,
+  artisZamani: 'yildonumu' as const,
+  hesapTarihi: '2026-11-01',
+};
+
+const ilk = nafakaArtisHesapla({
+  ...varsayilan,
+  oranlar,
+});
+
+const durumMetni = (d: (typeof ilk.donemler)[number]) => {
+  if (d.durum === 'ilk') return 'Başlangıç';
+  if (d.durum === 'kademe') return 'Ara karar değişikliği';
+  if (d.durum === 'eksiOran') return `Eksi oran (${yuzde(d.oran ?? 0)}) → düşürülmedi`;
+  return d.oranAyi ? `${ayAdi(d.oranAyi)} (${yuzde(d.uygulananOran ?? 0)})` : yuzde(d.uygulananOran ?? 0);
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Hukuki hesaplamalar', item: `${site}/hukuki-hesaplamalar/` },
+      { '@type': 'ListItem', position: 3, name: 'Nafaka artış hesaplama', item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Nafaka Artış ve Güncel Tutar Hesaplama',
+    url: `${site}${path}`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    description,
+    citation: 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4721.pdf',
+  },
+];
+---
+
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/hukuki-hesaplamalar/">Hukuki hesaplamalar</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Nafaka artışı</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>Nafaka artış ve güncel tutar hesaplama</h1>
+          <p>{description}</p>
+        </div>
+        <div class="portal-sayfa-basligi__eylem">
+          <span class="chip">TÜİK serisi: 2005-01 – {tuikEndeks.donem}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <div class="arac">
+      <section class="panel" data-solid aria-labelledby="nf-girdi">
+        <div class="panel__head">
+          <h2 id="nf-girdi">Karar ve artış bilgileri</h2>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-nf-sifirla>Sıfırla</button>
+        </div>
+
+        <form id="nf-form" class="maas-form">
+          <fieldset class="nf-grup">
+            <legend>1. Nafaka türü</legend>
+            <div class="nf-radio-grid nf-radio-grid--uc" role="radiogroup" aria-label="Nafaka türü">
+              <label class="nf-radio-kart">
+                <input type="radio" name="tur" value="istirak" checked />
+                <span>İştirak (Çocuk)</span>
+              </label>
+              <label class="nf-radio-kart">
+                <input type="radio" name="tur" value="yoksulluk" />
+                <span>Yoksulluk (Eş)</span>
+              </label>
+              <label class="nf-radio-kart">
+                <input type="radio" name="tur" value="tedbir" />
+                <span>Tedbir (Dava içi)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="nf-grup" data-nf-tekli>
+            <legend>2. Tutar ve tarih</legend>
+            <div class="maas-form__grid">
+              <div class="maas-alan">
+                <label for="baslangicTarihi">Başlangıç / karar tarihi</label>
+                <input id="baslangicTarihi" name="baslangicTarihi" type="date" value={varsayilan.baslangicTarihi} required />
+              </div>
+              <div class="maas-alan">
+                <label for="tutar">Karardaki aylık nafaka (TL)</label>
+                <input id="tutar" name="tutar" type="text" inputmode="decimal" value="3.000" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="nf-grup" data-nf-tedbir hidden>
+            <legend>2. Tedbir nafakası ara karar kademeleri</legend>
+            <div class="nf-kademeler" data-nf-kademeler>
+              <div class="nf-kademe-satir">
+                <div class="maas-alan">
+                  <label>Tarih</label>
+                  <input type="date" data-nf-k-tarih value="2023-06-01" />
+                </div>
+                <div class="maas-alan">
+                  <label>Aylık tutar (TL)</label>
+                  <input type="text" inputmode="decimal" data-nf-k-tutar value="4.000" />
+                </div>
+                <button type="button" class="btn btn--quiet btn--kucuk" data-nf-k-sil aria-label="Kademeyi kaldır">Sil</button>
+              </div>
+            </div>
+            <div class="nf-kademe-eylem">
+              <button type="button" class="btn btn--quiet btn--kucuk" data-nf-k-ekle>+ Ara karar değişikliği ekle</button>
+            </div>
+            <div class="maas-alan">
+              <label for="bitisTarihi">Bitiş / kesinleşme tarihi (varsa)</label>
+              <input id="bitisTarihi" name="bitisTarihi" type="date" value="" />
+            </div>
+          </fieldset>
+
+          <fieldset class="nf-grup">
+            <legend>3. Artış ölçütü</legend>
+            <div class="nf-radio-grid" role="radiogroup" aria-label="Artış ölçütü">
+              <label class="nf-radio-kart">
+                <input type="radio" name="olcut" value="ufe" checked />
+                <span>Yİ-ÜFE (ÜFE)</span>
+              </label>
+              <label class="nf-radio-kart">
+                <input type="radio" name="olcut" value="tufe" />
+                <span>TÜFE</span>
+              </label>
+              <label class="nf-radio-kart">
+                <input type="radio" name="olcut" value="ortalama" />
+                <span>ÜFE–TÜFE ortalaması</span>
+              </label>
+              <label class="nf-radio-kart">
+                <input type="radio" name="olcut" value="elle" />
+                <span>Sabit oran (elle)</span>
+              </label>
+              <label class="nf-radio-kart">
+                <input type="radio" name="olcut" value="yok" />
+                <span>Artış hükmü yok</span>
+              </label>
+            </div>
+
+            <div class="maas-form__grid" data-nf-tuik-secenekler>
+              <div class="maas-alan">
+                <label for="oranTuru">Endeks oranı türü</label>
+                <select id="oranTuru" name="oranTuru">
+                  <option value="yillik" selected>Yıllık değişim (aynı aya göre)</option>
+                  <option value="onikiAy">On iki aylık ortalamalara göre</option>
+                </select>
+              </div>
+              <div class="maas-alan">
+                <label for="esasAy">Oranın alınacağı ay</label>
+                <select id="esasAy" name="esasAy">
+                  <option value="artisAyi" selected>Artış ayı endeksi</option>
+                  <option value="oncekiAy">Bir önceki ayın endeksi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="maas-alan" data-nf-elle-alani hidden>
+              <label for="elleOran">Yıllık artış oranı (%)</label>
+              <input id="elleOran" name="elleOran" type="text" inputmode="decimal" value="25" />
+            </div>
+          </fieldset>
+
+          <fieldset class="nf-grup" data-nf-zaman-grup>
+            <legend>4. Artış zamanı ve hesap tarihi</legend>
+            <div class="maas-form__grid">
+              <div class="maas-alan">
+                <label for="artisZamani">Artış dönemi</label>
+                <select id="artisZamani" name="artisZamani">
+                  <option value="yildonumu" selected>Başlangıç yıldönümlerinde</option>
+                  <option value="ocak">Her yıl 1 Ocak</option>
+                  <option value="ozel">Özel ilk artış tarihi</option>
+                </select>
+              </div>
+              <div class="maas-alan" data-nf-ozel-alani hidden>
+                <label for="ilkArtisTarihi">İlk artış tarihi</label>
+                <input id="ilkArtisTarihi" name="ilkArtisTarihi" type="date" value="" />
+              </div>
+              <div class="maas-alan">
+                <label for="hesapTarihi">Hesap tarihi</label>
+                <input id="hesapTarihi" name="hesapTarihi" type="date" value={varsayilan.hesapTarihi} required />
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="arac__hata" role="alert" data-nf-hata hidden></p>
+          <button type="submit" class="btn">Nafakayı hesapla</button>
+        </form>
+      </section>
+
+      <section class="panel sonuc" data-solid aria-labelledby="nf-sonuc">
+        <div class="panel__head">
+          <h2 id="nf-sonuc">Güncel nafaka özeti</h2>
+        </div>
+        <div class="sonuc__ana" role="status" aria-live="polite">
+          <p class="sonuc__etiket">Güncel aylık nafaka tutarı</p>
+          <p class="sonuc__deger num" data-nf="guncel">{tl(ilk.guncelTutar)}</p>
+          <p class="sonuc__aciklama" data-nf="aciklama">
+            İlk tutar {tl(varsayilan.tutar)} · {ilk.donemler.length - 1} yıllık artış uygulandı
+          </p>
+        </div>
+
+        <dl class="sonuc__satirlar" data-nf="satirlar">
+          <div><dt>Başlangıç tutarı</dt><dd class="num">{tl(ilk.donemler[0].tutar)}</dd></div>
+          <div><dt>Toplam artış tutarı</dt><dd class="num">{tl(ilk.guncelTutar - ilk.donemler[0].tutar)}</dd></div>
+          <div><dt>İlk artış tarihi</dt><dd class="num">{ilk.ilkArtis ? gun(ilk.ilkArtis) : '—'}</dd></div>
+        </dl>
+
+        <div class="nf-uyarilar" data-nf="uyarilar"></div>
+      </section>
+    </div>
+
+    <section class="panel" data-solid aria-labelledby="nf-tablo-baslik">
+      <div class="panel__head">
+        <h2 id="nf-tablo-baslik">Yıllara göre nafaka artış tablosu</h2>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-nf-kopyala>Özeti kopyala</button>
+      </div>
+      <div class="maas-tablo" role="region" tabindex="0" aria-label="Nafaka artış dönemleri">
+        <table class="grid grid--sayi veri-tablo">
+          <thead>
+            <tr>
+              <th scope="col">Dönem</th>
+              <th scope="col">Dayanak / oran</th>
+              <th scope="col">Önceki tutar</th>
+              <th scope="col">Yeni aylık nafaka</th>
+            </tr>
+          </thead>
+          <tbody data-nf="tablo">
+            {ilk.donemler.map((d) => (
+              <tr>
+                <td data-etiket="Dönem">
+                  {gun(d.baslangic)} – {d.bitis ? gun(d.bitis) : 'Güncel'}
+                </td>
+                <td data-etiket="Dayanak / oran">{durumMetni(d)}</td>
+                <td class="num" data-etiket="Önceki tutar">{d.oncekiTutar !== undefined ? tl(d.oncekiTutar) : '—'}</td>
+                <td class="num" data-etiket="Yeni aylık nafaka"><strong>{tl(d.tutar)}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="maas-not" role="status" data-nf-kopya-durum></p>
+    </section>
+
+    <section class="panel" data-solid>
+      <div class="panel__head"><h2>Yasal dayanak ve ilgili araçlar</h2></div>
+      <div class="prose prose--kisa">
+        <ul>
+          <li>
+            <strong>TMK m. 169, 175, 182 ve 330:</strong> <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4721.pdf">4721 sayılı Türk Medeni Kanunu</a> uyarınca iştirak ve yoksulluk nafakasının gelecek yıllarda TÜİK Yİ-ÜFE, TÜFE veya ortalama endeks oranında artırılmasına karar verilebilir.
+          </li>
+          <li>
+            <strong>Eksi oran koruması:</strong> İlgili dönem endeksi negatif açıklanırsa nafaka düşürülmez, mevcut tutar korunur.
+          </li>
+          <li>
+            <strong>Dava harcı ve vekâlet ücreti araçları:</strong> <a href="/nafaka-tam-kabul-hesaplama/">Nafaka davası tam kabul</a> · <a href="/nafaka-kismen-kabul-hesaplama/">Nafaka davası kısmen kabul</a> · <a href="/kira-artis-hesaplama/">Kira artış hesaplama</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="nf-veri" set:html={JSON.stringify({ oranlar }).replace(/</g, '\\u003c')} />
+</Layout>
+
+<script>import '../../scripts/nafaka-artisi';</script>
+
+<style>
+  .nf-grup {
+    border: 1px solid var(--color-grid);
+    border-radius: var(--radius-card);
+    padding: var(--space-md);
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+  .nf-grup legend {
+    padding-inline: var(--space-xs);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .nf-radio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+  .nf-radio-grid--uc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nf-radio-kart {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-grid);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    cursor: pointer;
+    font-size: max(1rem, 0.92em);
+  }
+  .nf-radio-kart:has(input:checked) {
+    border-color: var(--color-ink);
+    background: var(--color-accent-soft);
+    font-weight: 600;
+  }
+  .nf-radio-kart input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+  }
+  .maas-alan input,
+  .maas-alan select {
+    font-size: max(1rem, 1em);
+  }
+  .nf-kademeler {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .nf-kademe-satir {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: var(--space-xs);
+    align-items: end;
+  }
+  .nf-uyarilar {
+    padding: 0 var(--space-lg) var(--space-lg);
+    display: grid;
+    gap: var(--space-xs);
+  }
+  @media (max-width: 40rem) {
+    .nf-radio-grid,
+    .nf-radio-grid--uc,
+    .nf-kademe-satir {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .veri-tablo thead {
+      display: none;
+    }
+    .veri-tablo tr {
+      display: grid;
+      gap: 2px;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--color-grid);
+    }
+    .veri-tablo td {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 0;
+      padding: 2px 0;
+    }
+    .veri-tablo td::before {
+      content: attr(data-etiket);
+      color: var(--color-muted);
+      font-weight: 500;
+    }
+  }
+</style>

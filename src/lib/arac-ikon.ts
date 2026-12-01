@@ -128,6 +128,8 @@ const ARAC_IKON: Record<string, string> = {
   'kira-artis': 'home',
   'miras-payi': 'users',
   'aidat-gecikme': 'home',
+  'is-kazasi-tazminat': 'shield',
+  'nafaka-artis': 'scale',
 
   // Sınav ve kaynak
   'mulakat': 'message',

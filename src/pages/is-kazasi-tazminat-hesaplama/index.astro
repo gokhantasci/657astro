@@ -1,0 +1,401 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ayarlar } from '../../lib/settings';
+import { gun, ondalik, tl, yuzde } from '../../lib/bicim';
+import {
+  ASGARI_UCRET_TARIHCE,
+  asgariNetAylik,
+  isKazasiTazminatHesapla,
+  type IsKazasiBolum,
+  type IsKazasiGirdi,
+} from '../../lib/is-kazasi-tazminat';
+
+const site = ayarlar.site.url;
+const path = '/is-kazasi-tazminat-hesaplama/';
+const title = 'İş Kazası Tazminat Hesaplama (TRH 2010 ve Progresif Rant)';
+const description =
+  'TRH 2010 yaşam tablosu ve progresif rant yöntemiyle geçici ve sürekli iş göremezlik maddi tazminatı, SGK peşin sermaye değeri tenzili ve pasif dönem analizi.';
+
+const varsayilan: IsKazasiGirdi = {
+  dogumTarihi: '1990-05-15',
+  kazaTarihi: '2024-03-01',
+  cinsiyet: 'erkek',
+  calisirTarihi: '2024-06-01',
+  maluliyetOrani: 20,
+  kusurOrani: 80,
+  ucretTuru: 'asgari',
+  geciciOdenek: 0,
+  pesinSermayeDegeri: 0,
+};
+
+const ilk = isKazasiTazminatHesapla(varsayilan);
+const sonBilinen = ilk.bilinenSon;
+const ilkAsgariNet = asgariNetAylik(varsayilan.kazaTarihi);
+
+const bolumTablo = (ad: string, b: IsKazasiBolum, iskontolu: boolean) => ({ ad, b, iskontolu });
+const ilkBolumler = [
+  bolumTablo('Geçici iş göremezlik dönemi (%100)', ilk.bolumler.gecici, false),
+  bolumTablo('İşlemiş (bilinen) aktif dönem', ilk.bolumler.islemis, false),
+  bolumTablo('İşleyecek aktif dönem (60 yaşına kadar)', ilk.bolumler.aktif, true),
+  bolumTablo('Pasif dönem (60 yaş sonrası – bakiye ömür sonu)', ilk.bolumler.pasif, true),
+].filter((x) => x.b.satirlar.length > 0);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Hukuki hesaplamalar', item: `${site}/hukuki-hesaplamalar/` },
+      { '@type': 'ListItem', position: 3, name: 'İş kazası tazminat hesaplama', item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'İş Kazası Tazminat Hesaplama',
+    url: `${site}${path}`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    description,
+    citation: 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf',
+  },
+];
+---
+
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/hukuki-hesaplamalar/">Hukuki hesaplamalar</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">İş kazası tazminat</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>İş kazası tazminat hesaplama</h1>
+          <p>{description}</p>
+        </div>
+        <div class="portal-sayfa-basligi__eylem">
+          <span class="chip">TRH-2010 · Bilinen dönem sonu: {gun(sonBilinen)}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <div class="arac">
+      <section class="panel" data-solid aria-labelledby="ik-girdi">
+        <div class="panel__head">
+          <h2 id="ik-girdi">Kaza ve işçi bilgileri</h2>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-ik-sifirla>Sıfırla</button>
+        </div>
+
+        <form id="ik-form" class="maas-form">
+          <fieldset class="ik-grup">
+            <legend>1. İşçi bilgileri</legend>
+            <div class="maas-form__grid">
+              <div class="maas-alan">
+                <label for="dogumTarihi">Doğum tarihi</label>
+                <input id="dogumTarihi" name="dogumTarihi" type="date" value={varsayilan.dogumTarihi} required />
+              </div>
+              <div class="maas-alan">
+                <span class="ik-label" id="ik-cinsiyet-etiket">Cinsiyet (TRH-2010)</span>
+                <div class="ik-radio-satir" role="radiogroup" aria-labelledby="ik-cinsiyet-etiket">
+                  <label class="ik-radio-kart">
+                    <input type="radio" name="cinsiyet" value="erkek" checked />
+                    <span>Erkek</span>
+                  </label>
+                  <label class="ik-radio-kart">
+                    <input type="radio" name="cinsiyet" value="kadin" />
+                    <span>Kadın</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ik-grup">
+            <legend>2. Kaza, maluliyet ve kusur</legend>
+            <div class="maas-form__grid">
+              <div class="maas-alan">
+                <label for="kazaTarihi">Kaza tarihi</label>
+                <input
+                  id="kazaTarihi"
+                  name="kazaTarihi"
+                  type="date"
+                  min={ASGARI_UCRET_TARIHCE[0].bas}
+                  max={sonBilinen}
+                  value={varsayilan.kazaTarihi}
+                  required
+                />
+                <p class="maas-not" data-ik-asgari-bilgi>
+                  {ilkAsgariNet ? `Kaza tarihindeki net asgari ücret: ${tl(ilkAsgariNet)}` : ''}
+                </p>
+              </div>
+              <div class="maas-alan">
+                <label for="calisirTarihi">Çalışır (iyileşme) tarihi</label>
+                <input id="calisirTarihi" name="calisirTarihi" type="date" value={varsayilan.calisirTarihi} />
+                <p class="maas-not">Geçici iş göremezlik dönemi yoksa boş bırakın.</p>
+              </div>
+              <div class="maas-alan">
+                <label for="maluliyetOrani">Meslekte kazanma gücü kayıp oranı (%)</label>
+                <input id="maluliyetOrani" name="maluliyetOrani" type="text" inputmode="decimal" value="20" required />
+              </div>
+              <div class="maas-alan">
+                <label for="kusurOrani">İşveren kusur oranı (%)</label>
+                <input id="kusurOrani" name="kusurOrani" type="text" inputmode="decimal" value="80" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ik-grup">
+            <legend>3. Kaza tarihindeki ücret</legend>
+            <div class="ik-radio-grid" role="radiogroup" aria-label="Ücret türü">
+              <label class="ik-radio-kart">
+                <input type="radio" name="ucretTuru" value="asgari" checked />
+                <span>Asgari ücret</span>
+              </label>
+              <label class="ik-radio-kart">
+                <input type="radio" name="ucretTuru" value="net" />
+                <span>Aylık net (TL)</span>
+              </label>
+              <label class="ik-radio-kart">
+                <input type="radio" name="ucretTuru" value="brut" />
+                <span>Aylık brüt (TL)</span>
+              </label>
+              <label class="ik-radio-kart">
+                <input type="radio" name="ucretTuru" value="kat" />
+                <span>Asgari ücret katı</span>
+              </label>
+            </div>
+            <div class="maas-alan" data-ik-ucret-alani hidden>
+              <label for="ucret" data-ik-ucret-etiket>Kaza tarihindeki ücret (TL)</label>
+              <input id="ucret" name="ucret" type="text" inputmode="decimal" value="" placeholder="Örn. 25.000" />
+            </div>
+          </fieldset>
+
+          <fieldset class="ik-grup">
+            <legend>4. SGK ödemeleri (varsa tenzil edilir)</legend>
+            <div class="maas-form__grid">
+              <div class="maas-alan">
+                <label for="geciciOdenek">SGK geçici iş göremezlik ödeneği (TL)</label>
+                <input id="geciciOdenek" name="geciciOdenek" type="text" inputmode="decimal" value="0" />
+              </div>
+              <div class="maas-alan" data-ik-psd-alani>
+                <label for="pesinSermayeDegeri">SGK ilk peşin sermaye değeri — PSD (TL)</label>
+                <input id="pesinSermayeDegeri" name="pesinSermayeDegeri" type="text" inputmode="decimal" value="0" />
+                <p class="maas-not">%10 ve üzeri sürekli iş göremezlikte bağlanan gelirin PSD tutarı düşülür.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="arac__hata" role="alert" data-ik-hata hidden></p>
+          <button type="submit" class="btn">Tazminatı hesapla</button>
+        </form>
+      </section>
+
+      <section class="panel sonuc" data-solid aria-labelledby="ik-sonuc">
+        <div class="panel__head">
+          <h2 id="ik-sonuc">Tazminat özeti</h2>
+        </div>
+        <div class="sonuc__ana" role="status" aria-live="polite">
+          <p class="sonuc__etiket">Tahmini net maddi tazminat</p>
+          <p class="sonuc__deger num" data-ik="toplam">{tl(ilk.toplam)}</p>
+          <p class="sonuc__aciklama" data-ik="ozetNot">
+            Kaza yaşı {ilk.yas} · TRH-2010 bakiye ömür {ondalik(ilk.bakiyeOmur)} yıl · Aktif son {gun(ilk.aktifSon)}
+          </p>
+        </div>
+
+        <dl class="sonuc__satirlar" data-ik="satirlar">
+          <div><dt>Geçici iş göremezlik zararı (%100)</dt><dd class="num">{tl(ilk.gecici.gelir)}</dd></div>
+          <div><dt>Geçici zarar × kusur ({yuzde(ilk.kusurOrani)})</dt><dd class="num">{tl(ilk.gecici.kusurSonrasi)}</dd></div>
+          <div><dt>SGK geçici ödenek tenzili (kusur payı)</dt><dd class="num">{tl(ilk.gecici.tenzil)}</dd></div>
+          <div><dt>Net geçici iş göremezlik tazminatı</dt><dd class="num"><strong>{tl(ilk.gecici.net)}</strong></dd></div>
+          <div><dt>Sürekli dönem toplam geliri (işlemiş+aktif+pasif)</dt><dd class="num">{tl(ilk.surekli.gelir)}</dd></div>
+          <div><dt>Sürekli zarar × kusur × maluliyet ({yuzde(ilk.maluliyetOrani)})</dt><dd class="num">{tl(ilk.surekli.maluliyetSonrasi)}</dd></div>
+          <div><dt>SGK PSD tenzili (kusur payı)</dt><dd class="num">{tl(ilk.surekli.tenzil)}</dd></div>
+          <div><dt>Net sürekli iş göremezlik tazminatı</dt><dd class="num"><strong>{tl(ilk.surekli.net)}</strong></dd></div>
+          <div><dt>Bakiye ömür sonu / Pasif döneme geçiş</dt><dd class="num">{gun(ilk.omurSonu)}</dd></div>
+        </dl>
+
+        <div class="ik-uyarilar" data-ik="uyarilar">
+          {ilk.pasifIstisna && (
+            <p class="maas-not">
+              Pasif dönem (60 yaş sonrası) günlük {tl(ilk.pasifIstisna.gunluk)} net asgari ücret üzerinden hesaplandı.
+              Vergi istisnası düşülseydi ({tl(ilk.pasifIstisna.istisnasizGunluk)}/gün) tazminat {tl(ilk.pasifIstisna.tazminatFarki)} daha düşük çıkardı
+              (Yargıtay 4. HD 27.01.2025, 2023/2514 E., 2025/1018 K.).
+            </p>
+          )}
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" data-solid aria-labelledby="ik-dokum-baslik">
+      <div class="panel__head">
+        <h2 id="ik-dokum-baslik">Dönem bazlı gelir dökümü</h2>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-ik-kopyala>Özeti kopyala</button>
+      </div>
+      <div class="ik-bolumler" data-ik="bolumler">
+        {ilkBolumler.map(({ ad, b, iskontolu }) => (
+          <div class="ik-bolum">
+            <h3>{ad} ({b.gun.toLocaleString('tr-TR')} gün · {tl(b.toplam)})</h3>
+            <div class="maas-tablo" role="region" tabindex="0" aria-label={ad}>
+              <table class="grid grid--sayi veri-tablo">
+                <thead>
+                  <tr>
+                    <th scope="col">Dönem</th>
+                    <th scope="col">Gün</th>
+                    <th scope="col">Günlük net</th>
+                    {iskontolu && <th scope="col">Artış × iskonto</th>}
+                    <th scope="col">Dönem geliri</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.satirlar.map((s) => (
+                    <tr>
+                      <td data-etiket="Dönem">{gun(s.bas)} – {gun(s.bit)}</td>
+                      <td class="num" data-etiket="Gün">{s.gun}</td>
+                      <td class="num" data-etiket="Günlük net">{tl(s.gunluk)}</td>
+                      {iskontolu && (
+                        <td class="num" data-etiket="Artış × iskonto">
+                          {s.artis ? `${ondalik(s.artis)} × ${ondalik(s.iskonto!)}` : '—'}
+                        </td>
+                      )}
+                      <td class="num" data-etiket="Dönem geliri">{tl(s.gelir)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="maas-not" role="status" data-ik-kopya-durum></p>
+    </section>
+
+    <section class="panel" data-solid>
+      <div class="panel__head"><h2>Hesaplama yöntemi ve mevzuat dayanakları</h2></div>
+      <div class="prose prose--kisa">
+        <ul>
+          <li>
+            <strong>Progresif rant (%5 artış / %5 iskonto):</strong> İşleyecek aktif (60 yaşına kadar) ve pasif (60 yaş – bakiye ömür sonu) dönemlerde yıllık %5 reel artış ve %5 teknik faiz iskontosu uygulanır; iki katsayı birbirini götürdüğü için bilinen son yıl kazancı doğrudan kalan günle çarpılır.
+          </li>
+          <li>
+            <strong>Yaşam tablosu:</strong> Kaza tarihindeki tam yaşa göre <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf">TBK m. 54–55</a> uygulamasında esas alınan <strong>TRH 2010</strong> kadın/erkek bakiye ömür cetveli kullanılır.
+          </li>
+          <li>
+            <strong>SGK rücu ve PSD tenzili:</strong> <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5510.pdf">5510 sayılı Kanun m. 19 ve 21</a> uyarınca SGK tarafından bağlanan gelirin ilk peşin sermaye değeri ile ödenen geçici iş göremezlik ödeneği işverenin kusuru oranında zarar toplamından düşülür.
+          </li>
+          <li>
+            <strong>İlgili araçlar:</strong> <a href="/iscilik-alacagi-hesaplama/">İşçilik alacağı hesaplama</a> · <a href="/faiz-hesaplama/">Yasal ve ticari faiz hesaplama</a> · <a href="/maddi-tazminat-vekalet-hesaplama/">Maddi tazminat vekâlet hesabı</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="ik-veri" set:html={JSON.stringify({ asgari: ASGARI_UCRET_TARIHCE }).replace(/</g, '\\u003c')} />
+</Layout>
+
+<script>import '../../scripts/is-kazasi-tazminat';</script>
+
+<style>
+  .ik-grup {
+    border: 1px solid var(--color-grid);
+    border-radius: var(--radius-card);
+    padding: var(--space-md);
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+  .ik-grup legend {
+    padding-inline: var(--space-xs);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
+  .ik-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    display: block;
+  }
+  .ik-radio-satir,
+  .ik-radio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+  .ik-radio-kart {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-grid);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    cursor: pointer;
+    font-size: max(1rem, 0.92em);
+  }
+  .ik-radio-kart:has(input:checked) {
+    border-color: var(--color-ink);
+    background: var(--color-accent-soft);
+    font-weight: 600;
+  }
+  .ik-radio-kart input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+  }
+  .maas-alan input,
+  .maas-alan select {
+    font-size: max(1rem, 1em);
+  }
+  .ik-uyarilar {
+    padding: 0 var(--space-lg) var(--space-lg);
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .ik-bolumler {
+    padding: 0 var(--space-lg) var(--space-lg);
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .ik-bolum h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--text-base);
+  }
+  @media (max-width: 40rem) {
+    .ik-radio-satir,
+    .ik-radio-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .veri-tablo thead {
+      display: none;
+    }
+    .veri-tablo tr {
+      display: grid;
+      gap: 2px;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--color-grid);
+    }
+    .veri-tablo td {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 0;
+      padding: 2px 0;
+    }
+    .veri-tablo td::before {
+      content: attr(data-etiket);
+      color: var(--color-muted);
+      font-weight: 500;
+    }
+  }
+</style>

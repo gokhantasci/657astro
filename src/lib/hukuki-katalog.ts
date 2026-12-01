@@ -13,7 +13,9 @@ export const hukukiBaglantilar=[...hukukiAraclar.map(a=>({ad:a.ad,path:`/${a.slu
  {ad:'Vekâlet ücreti',path:'/nispi-vekalet-ucreti-hesaplama/',aciklama:'Dava ve icra takibi; maktu ve nispi AAÜT hesabı.'},
  {ad:'Faiz hesabı',path:'/faiz-hesaplama/',aciklama:'Dönemsel oranlar veya elle oran; 360/365 gün esası.'},
  {ad:'Serbest meslek makbuzu',path:'/serbest-meslek-makbuzu-hesaplama/',aciklama:'Brüt, net, tahsilat; KDV, stopaj ve tevkifat.'},
- {ad:'Kira artışı',path:'/kira-artis-hesaplama/',aciklama:'TÜFE on iki aylık ortalaması ve yeni kira.'}];
+ {ad:'Kira artışı',path:'/kira-artis-hesaplama/',aciklama:'TÜFE on iki aylık ortalaması ve yeni kira.'},
+ {ad:'İş kazası tazminatı',path:'/is-kazasi-tazminat-hesaplama/',aciklama:'TRH-2010 bakiye ömür, progresif rant ve SGK PSD tenzili.'},
+ {ad:'Nafaka artışı',path:'/nafaka-artis-hesaplama/',aciklama:'Yİ-ÜFE, TÜFE ve ortalama endeksle güncel nafaka.'}];
 const yn=[{value:1,label:'Evet'},{value:0,label:'Hayır'}];
 const a=(id:string,ad:string,deger:number,min=0,max=1e12,adim=0.01):HukukiAlan=>({id,ad,deger,tip:'number',min,max,adim});
 const sec=(id:string,ad:string,deger:string|number,secenekler:{value:string|number;label:string}[]):HukukiAlan=>({id,ad,deger,secenekler});

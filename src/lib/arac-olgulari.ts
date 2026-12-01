@@ -230,6 +230,38 @@ function ozelOlgu(arac: Arac): AracOlgusu | null {
         ],
         adimlar: ['Üst sekmeden incelemek istediğiniz kanunu (ör. 5237 TCK, 5271 CMK, 5275 CGTİK) seçin.', 'Metin araması yapın, madde numarasıyla atlayın veya seri muhakeme/basit yargılama/uzlaşma rozetlerine göre süzün.', 'İnternetsiz ortamlar için Tek Dosya İndir (.html) bağlantısıyla tüm arşivi bilgisayarınıza kaydedin.'],
       };
+    case 'is-kazasi-tazminat':
+      return {
+        cumle: 'İş kazası ve meslek hastalığı maddi tazminatı TBK m. 54–55, TRH 2010 Ulusal Mortalite Tablosu, progresif rant (%5 artış / %5 iskonto) ve 5510 sayılı Kanun m. 19–21 kapsamında SGK peşin sermaye değeri ile geçici ödenek tenzili uygulanarak hesaplanır.',
+        kaynak: MEVZUAT('6098', '6098 sayılı Türk Borçlar Kanunu'),
+        sss: [
+          { soru: 'Pasif dönemde hangi ücret esas alınır?', cevap: '60 yaş sonrası pasif dönemde net asgari ücret esas alınır; Yargıtay 4. HD 27.01.2025 (2023/2514 E.) ve 10. HD 06.04.2026 (2025/13802 E.) kararları doğrultusunda asgari ücret vergi istisnası düşülmeden hesaplanır ve karşılaştırma farkı ayrıca gösterilir.' },
+          { soru: 'Progresif rant yöntemi nedir?', cevap: 'Bilinen son dönemden bakiye ömür sonuna kadar her yıl gelirlerin %5 artırılıp %5 teknik faizle iskonto edilmesidir; oranlar eşit olduğu için bilinen son yıl kazancı doğrudan kalan süreye yansır.' },
+          { soru: 'SGK ödemeleri tazminattan düşülür mü?', cevap: 'Evet. SGK tarafından ödenen geçici iş göremezlik ödeneği ve bağlanan gelirin ilk peşin sermaye değeri (PSD), işveren kusur oranı nispetinde tazminattan tenzil edilir.' },
+        ],
+        adimlar: [
+          'İşçinin doğum tarihini, cinsiyetini, kaza tarihini ve varsa çalışır (iyileşme) tarihini girin.',
+          'Maluliyet (%) ile işveren kusur (%) oranlarını ve kaza tarihindeki ücreti seçin.',
+          'Varsa SGK geçici iş göremezlik ödeneği ve peşin sermaye değerini ekleyin.',
+          'Araç TRH 2010 bakiye ömrünü bulup geçici, işlemiş, işleyecek aktif ve pasif dönem dökümlerini üretir.',
+        ],
+      };
+    case 'nafaka-artis':
+      return {
+        cumle: 'İştirak, yoksulluk ve kademeli tedbir nafakalarında yıllık artışlar 4721 sayılı TMK m. 169, 175, 182 ve 330 çerçevesinde TÜİK Yİ-ÜFE, TÜFE veya ikisinin ortalaması kullanılarak hesaplanır; eksi enflasyon çıkan yıllarda nafaka tutarı düşürülmez.',
+        kaynak: MEVZUAT('4721', '4721 sayılı Türk Medeni Kanunu'),
+        sss: [
+          { soru: 'TEFE-TÜFE ortalaması yazan kararlar nasıl hesaplanır?', cevap: 'TEFE yerine 2003 bazlı Yİ-ÜFE (ÜFE) serisi geçtiğinden, ÜFE–TÜFE ortalaması seçeneği ilgili ayın Yİ-ÜFE ve TÜFE oranlarının aritmetik ortalamasını uygular.' },
+          { soru: 'Enflasyon negatif çıkarsa nafaka düşer mi?', cevap: 'Hayır. Araç eksi oran çıkan dönemlerde oranı %0 uygulayarak bir önceki dönem nafaka tutarını korur.' },
+          { soru: 'Tedbir nafakasında ara kararla tutar değiştiyse ne yapılır?', cevap: 'Tedbir nafakası seçeneğinde tarihli yeni ara karar kademeleri eklenebilir ve son kademeden itibaren artış hükmü varsa işletilebilir.' },
+        ],
+        adimlar: [
+          'İştirak, yoksulluk veya kademeli tedbir nafakasından birini seçin.',
+          'Karar tarihini, nafaka tutarını ve artış ölçütünü (Yİ-ÜFE, TÜFE, ortalama, elle veya artış yok) belirleyin.',
+          'Yıllık değişim / 12 aylık ortalama, esas ay ve artış zamanını (yıldönümü, 1 Ocak veya özel tarih) seçin.',
+          'Dönem bazlı artış tablosu ile güncel aylık nafaka tutarı anında hesaplanır.',
+        ],
+      };
   }
   return null;
 }

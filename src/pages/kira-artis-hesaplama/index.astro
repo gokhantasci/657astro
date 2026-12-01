@@ -2,40 +2,85 @@
 import Layout from '../../layouts/Layout.astro';
 import Alan from '../../components/MaasAlan.astro';
 import { ayarlar } from '../../lib/settings';
-import { kiraArtisi, oncekiAy } from '../../lib/kira-artisi';
-import { tl, yuzde } from '../../lib/bicim';
+import { kiraArtisi, kiraArtisiYillaraGore, oncekiAy } from '../../lib/kira-artisi';
+import { gun, tl, yuzde } from '../../lib/bicim';
 import veri from '../../data/tufe-12-ay-ortalama.json' with { type: 'json' };
+import yufeEndeks from '../../data/yi-ufe-endeks.json' with { type: 'json' };
 
 const site = ayarlar.site.url;
 const path = '/kira-artis-hesaplama/';
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const ayAdi = (ym: string) => `${AY[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
-const sonraki = (ym: string) => { const [y, a] = ym.split('-').map(Number); return a === 12 ? `${y + 1}-01` : `${y}-${String(a + 1).padStart(2, '0')}`; };
+const sonraki = (ym: string) => {
+  const [y, a] = ym.split('-').map(Number);
+  return a === 12 ? `${y + 1}-01` : `${y}-${String(a + 1).padStart(2, '0')}`;
+};
+
+const ufeAylar = Object.fromEntries(
+  yufeEndeks.aylar
+    .filter((x) => typeof x.onIkiAyOrtalama === 'number')
+    .map((x) => [`${x.yil}-${String(x.ay).padStart(2, '0')}`, x.onIkiAyOrtalama!]),
+);
+
 // Yenileme ayları: verisi açıklanmış her ayın bir sonrası.
 const yenilemeler = Object.keys(veri.aylar).map(sonraki).reverse();
 const son = yenilemeler[0];
-const r = kiraArtisi({ kira: 20000, yenileme: son }, veri.aylar);
+const r = kiraArtisi({ kira: 20000, yenileme: son, tur: 'konut' }, veri.aylar);
+const yilOrnek = kiraArtisiYillaraGore(
+  { ilkKira: 5000, baslangicTarihi: '2021-10-01', tur: 'konut', hesapTarihi: '2026-11-01' },
+  { tufe: veri.aylar, ufe: ufeAylar },
+);
+
 const title = `Kira artış hesaplama: ${ayAdi(son)} oranı ${yuzde(r.tufe)}`;
-const description = `${ayAdi(son)} yenilemelerinde yasal kira artış sınırı ${yuzde(r.tufe)} (TÜİK ${ayAdi(oncekiAy(son))} TÜFE on iki aylık ortalaması). Mevcut kiranızı girin, yeni kirayı hesaplayın.`;
+const description = `${ayAdi(son)} yenilemelerinde yasal kira artış sınırı ${yuzde(r.tufe)} (TÜİK ${ayAdi(oncekiAy(son))} TÜFE on iki aylık ortalaması). Mevcut kiranızı ve sözleşme yılınızı girip güncel ve yıllara göre kirayı hesaplayın.`;
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
-    { '@type': 'ListItem', position: 2, name: 'Kira artış hesaplama', item: `${site}${path}` },
-  ] },
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Kira artış hesaplama', url: `${site}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true, description },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-    { '@type': 'Question', name: `${ayAdi(son)} kira artış oranı ne kadar?`, acceptedAnswer: { '@type': 'Answer', text: `${yuzde(r.tufe)}. TBK m.344'e göre kira artışı, yenileme ayından önceki ayın TÜFE on iki aylık ortalama değişimini geçemez.` } },
-  ] },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Kira artış hesaplama', item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Kira artış hesaplama',
+    url: `${site}${path}`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `${ayAdi(son)} kira artış oranı ne kadar?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${yuzde(r.tufe)}. TBK m.344'e göre kira artışı, yenileme ayından önceki ayın TÜFE on iki aylık ortalama değişimini geçemez.`,
+        },
+      },
+    ],
+  },
 ];
 ---
 <Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#hukuk">Hukuk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Kira artış hesaplama</h1><p>{description}</p></div></div></div></header>
  <div class="container page">
-  
+
   <div class="arac">
    <section class="panel" aria-labelledby="ka-girdi" data-solid>
-    <div class="panel__head"><h2 id="ka-girdi">Kira bilgileri</h2><button class="btn btn--quiet btn--kucuk" type="button" data-ka-sifirla>Sıfırla</button></div>
+    <div class="panel__head"><h2 id="ka-girdi">Tek dönem kira artış hesabı</h2><button class="btn btn--quiet btn--kucuk" type="button" data-ka-sifirla>Sıfırla</button></div>
     <form class="maas-form" id="ka-form">
+     <div class="ka-radio-satir" role="radiogroup" aria-label="Kiralanan türü">
+      <label class="ka-radio-kart"><input type="radio" name="tur" value="konut" checked /><span>Konut (TBK m.344)</span></label>
+      <label class="ka-radio-kart"><input type="radio" name="tur" value="isyeri" /><span>İşyeri</span></label>
+     </div>
      <div class="maas-form__grid">
       <Alan id="kira" label="Mevcut aylık kira (TL)" type="text" value="20.000"/>
       <Alan id="yenileme" label="Sözleşmenin yenilendiği ay" value={son} options={yenilemeler.map(y => ({ value: y, label: ayAdi(y) }))}/>
@@ -55,19 +100,128 @@ const jsonLd = [
     <dl class="sonuc__satirlar">
      <div><dt>Uygulanan oran</dt><dd class="num" data-ka="oran">{yuzde(r.oran)}</dd></div>
      <div><dt>Artış tutarı</dt><dd class="num" data-ka="artis">{tl(r.artis)}</dd></div>
-     <div><dt>Yasal üst sınır</dt><dd class="num" data-ka="tufe">{yuzde(r.tufe)}</dd></div>
+     <div><dt>Yasal üst sınır</dt><dd class="num" data-ka="tufe">{yuzde(r.yasalSinir)}</dd></div>
     </dl>
    </section>
   </div>
+
+  <div class="arac ka-yillar-arac">
+   <section class="panel" aria-labelledby="ka-yil-girdi" data-solid>
+    <div class="panel__head"><h2 id="ka-yil-girdi">Yıllara göre kira artış hesabı (çoklu yıl)</h2></div>
+    <form class="maas-form" id="ka-yil-form">
+     <div class="ka-radio-satir" role="radiogroup" aria-label="Çoklu yıl kiralanan türü">
+      <label class="ka-radio-kart"><input type="radio" name="yilTur" value="konut" checked /><span>Konut (%25 dönem sınırı dâhil)</span></label>
+      <label class="ka-radio-kart"><input type="radio" name="yilTur" value="isyeri" /><span>İşyeri</span></label>
+     </div>
+     <div class="maas-form__grid">
+      <div class="maas-alan"><label for="ilkKira">Sözleşme başındaki kira (TL)</label><input id="ilkKira" name="ilkKira" type="text" inputmode="decimal" value="5.000" required/></div>
+      <div class="maas-alan"><label for="baslangicTarihi">Sözleşme başlangıç tarihi</label><input id="baslangicTarihi" name="baslangicTarihi" type="date" min="2012-07-01" value="2021-10-01" required/></div>
+      <div class="maas-alan"><label for="hesapTarihi">Hesap tarihi</label><input id="hesapTarihi" name="hesapTarihi" type="date" value="2026-11-01" required/></div>
+     </div>
+     <p class="arac__hata" role="alert" data-ka-yil-hata hidden></p>
+     <button class="btn" type="submit">Yıllara göre hesapla</button>
+    </form>
+   </section>
+   <section class="panel sonuc" aria-labelledby="ka-yil-sonuc" data-solid>
+    <div class="panel__head"><h2 id="ka-yil-sonuc">Yıllık projeksiyon özeti</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <p class="sonuc__etiket">Yasal üst sınıra göre güncel kira</p>
+     <p class="sonuc__deger num" data-ka-yil="sonKira">{tl(yilOrnek.sonKira)}</p>
+     <p class="sonuc__aciklama" data-ka-yil="aciklama">Toplam kümülatif artış: {yuzde(yilOrnek.toplamArtisOrani)}</p>
+    </div>
+    <div class="maas-tablo" role="region" tabindex="0" aria-label="Yıllara göre kira tablosu">
+     <table class="grid grid--sayi veri-tablo">
+      <thead><tr><th scope="col">Yenileme tarihi</th><th scope="col">Uygulanan oran</th><th scope="col">Aylık kira</th></tr></thead>
+      <tbody data-ka-yil="tablo">
+       {yilOrnek.donemler.map(d => (
+        <tr>
+         <td data-etiket="Tarih">{gun(d.tarih)}</td>
+         <td data-etiket="Oran">
+          {d.durum === 'ilk' ? 'Başlangıç' : `${yuzde(d.oran!)} (${d.sinir25 ? `%25 sınırı · TÜFE ${yuzde(d.endeksOrani!)}` : `${ayAdi(d.esasAy!)} ${d.seri === 'ufe' ? 'ÜFE' : 'TÜFE'}`})${d.tespit ? ' · 5. yıl kira tespiti (TBK 344/3)' : ''}`}
+         </td>
+         <td class="num" data-etiket="Aylık kira"><strong>{tl(d.kira)}</strong></td>
+        </tr>
+       ))}
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </div>
+
   <section class="panel" data-solid><div class="panel__head"><h2>Aylara göre yasal kira artış sınırı (2005–{son.slice(0, 4)})</h2></div>
-   <table class="grid grid--sayi" data-tablo><thead><tr><th scope="col">Yenileme ayı</th><th scope="col">TÜFE ayı</th><th scope="col">Üst sınır</th></tr></thead>
-    <tbody>{yenilemeler.map(y => <tr><th scope="row">{ayAdi(y)}</th><td>{ayAdi(oncekiAy(y))}</td><td class="num">{yuzde(veri.aylar[oncekiAy(y) as keyof typeof veri.aylar])}</td></tr>)}</tbody></table>
+   <div class="maas-tablo" role="region" tabindex="0" aria-label="TÜFE 12 aylık ortalama kira artış tablosu">
+    <table class="grid grid--sayi" data-tablo><thead><tr><th scope="col">Yenileme ayı</th><th scope="col">TÜFE ayı</th><th scope="col">Üst sınır</th></tr></thead>
+     <tbody>{yenilemeler.map(y => <tr><th scope="row">{ayAdi(y)}</th><td>{ayAdi(oncekiAy(y))}</td><td class="num">{yuzde(veri.aylar[oncekiAy(y) as keyof typeof veri.aylar])}</td></tr>)}</tbody></table>
+   </div>
   </section>
   <section class="panel" data-solid><div class="panel__head"><h2>Hesap hakkında</h2></div><div class="prose prose--kisa">
    <p>Türk Borçlar Kanunu m.344'e göre yenilenen kira yılında kira bedeli, bir önceki kira yılının TÜFE on iki aylık ortalamalara göre değişim oranını aşamaz. Sözleşmede daha düşük bir oran kararlaştırıldıysa o oran uygulanır. Konut kiralarında 11.06.2022–01.07.2024 arasında uygulanan %25 sınırı sona ermiştir.</p>
-   <p>Tabloda ve hesaplama listesinde 2005'ten günümüze tüm resmî TÜİK TÜFE on iki aylık ortalama oranları yer alır. Beş yılı dolduran kira ilişkilerinde hâkim, hakkaniyete uygun yeni bedeli emsal kiralara göre belirleyebilir (kira tespiti); bu durum hesaba dahil değildir. Oranlar <a href={veri.kaynak}>TÜİK TÜFE bültenlerinden</a> alınmıştır.</p>
+   <p>Tabloda ve hesaplama listesinde 2005'ten günümüze tüm resmî TÜİK TÜFE on iki aylık ortalama oranları yer alır. Beş yılı dolduran kira ilişkilerinde hâkim, hakkaniyete uygun yeni bedeli emsal kiralara göre belirleyebilir (<a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf">TBK m.344/3</a>); araç çoklu yıl tablosunda 5. yılda bu hakkı işaretler. Oranlar <a href={veri.kaynak}>TÜİK TÜFE bültenlerinden</a> alınmıştır.</p>
   </div></section>
  </div>
- <script type="application/json" id="ka-veri" set:html={JSON.stringify(veri.aylar)}/>
+ <script type="application/json" id="ka-veri" set:html={JSON.stringify({ tufe: veri.aylar, ufe: ufeAylar }).replace(/</g, '\\u003c')}/>
 </Layout>
 <script>import '../../scripts/kira-artisi';</script>
+
+<style>
+  .ka-yillar-arac {
+    margin-top: var(--space-lg);
+  }
+  .ka-radio-satir {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+  .ka-radio-kart {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-grid);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    cursor: pointer;
+    font-size: max(1rem, 0.92em);
+  }
+  .ka-radio-kart:has(input:checked) {
+    border-color: var(--color-ink);
+    background: var(--color-accent-soft);
+    font-weight: 600;
+  }
+  .ka-radio-kart input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+  }
+  .maas-alan input,
+  .maas-alan select {
+    font-size: max(1rem, 1em);
+  }
+  @media (max-width: 40rem) {
+    .ka-radio-satir {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .veri-tablo thead {
+      display: none;
+    }
+    .veri-tablo tr {
+      display: grid;
+      gap: 2px;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--color-grid);
+    }
+    .veri-tablo td {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 0;
+      padding: 2px 0;
+    }
+    .veri-tablo td::before {
+      content: attr(data-etiket);
+      color: var(--color-muted);
+      font-weight: 500;
+    }
+  }
+</style>

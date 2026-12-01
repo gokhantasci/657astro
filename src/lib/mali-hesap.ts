@@ -47,3 +47,66 @@ export function faizHesap(g:FaizGirdi,v:FaizVeri){
  }
  const faiz=para(ham);return {gun:(son-ilk)/GUN,faiz,toplam:para(g.anapara+faiz),satirlar};
 }
+
+export interface MevduatFaizVeri {
+ kaynak: string;
+ sonAy: string;
+ aylar: Record<string, readonly number[]>;
+}
+
+export interface MevduatFaizGirdi {
+ anapara: number;
+ baslangic: string;
+ bitis: string;
+ vade?: 'uzun' | 'kisa';
+}
+
+function yilEkleIso(s: string, yilFark: number) {
+ const [y, a, g] = s.split('-').map(Number);
+ const hedef = y + yilFark;
+ const sonGun = new Date(Date.UTC(hedef, a, 0)).getUTCDate();
+ return `${hedef}-${String(a).padStart(2, '0')}-${String(Math.min(g, sonGun)).padStart(2, '0')}`;
+}
+
+/**
+ * 1475 sayılı Kanun m. 14 ve 4857 sayılı İş Kanunu m. 34 uyarınca,
+ * bankalarca mevduata fiilen uygulanan en yüksek faizi yıllık yıldönümü dilimleriyle hesaplar.
+ */
+export function mevduatFaiziHesapla(g: MevduatFaizGirdi, veri: MevduatFaizVeri) {
+ sinir(g.anapara);
+ const ilk = tarih(g.baslangic);
+ const son = tarih(g.bitis);
+ if (son < ilk) throw new Error('Bitiş başlangıçtan önce olamaz.');
+ if ((son - ilk) / GUN > 36525) throw new Error('En fazla 100 yıllık aralık hesaplanabilir.');
+ const ilkAy = Object.keys(veri.aylar).sort()[0] || '2011-12';
+ if (g.baslangic.slice(0, 7) < ilkAy) throw new Error(`En yüksek mevduat faizi ${ilkAy} döneminden itibaren hesaplanabilir.`);
+ if (son === ilk) return { gun: 0, faiz: 0, toplam: para(g.anapara), satirlar: [], tahmini: false };
+
+ const sira = g.vade === 'kisa' ? 0 : 1;
+ const satirlar: { baslangic: string; bitis: string; gun: number; oran: number; oranAyi: string; tahmini: boolean; faiz: number }[] = [];
+ let ham = 0;
+ let tahminiVar = false;
+
+ for (let i = 0; i < 100; i++) {
+  const m = yilEkleIso(g.baslangic, i);
+  if (m >= g.bitis) break;
+  const h = yilEkleIso(g.baslangic, i + 1);
+  const tamYil = h <= g.bitis;
+  const b = tamYil ? h : g.bitis;
+  const ayKey = m.slice(0, 7);
+  const kayit = veri.aylar[ayKey];
+  const tahmini = !kayit && ayKey > veri.sonAy;
+  const oranAyi = kayit ? ayKey : veri.sonAy;
+  const secilen = kayit ?? veri.aylar[veri.sonAy];
+  if (!secilen) throw new Error(`${ayKey} ayı için TCMB mevduat faizi verisi bulunamadı.`);
+  const oran = secilen[sira];
+  const dGun = (tarih(b) - tarih(m)) / GUN;
+  const hamParca = tamYil ? (g.anapara * oran) / 100 : (g.anapara * dGun * oran) / 36500;
+  ham += hamParca;
+  if (tahmini) tahminiVar = true;
+  satirlar.push({ baslangic: m, bitis: b, gun: dGun, oran, oranAyi, tahmini, faiz: para(hamParca) });
+ }
+
+ const faiz = para(ham);
+ return { gun: (son - ilk) / GUN, faiz, toplam: para(g.anapara + faiz), satirlar, tahmini: tahminiVar };
+}

@@ -1197,7 +1197,7 @@
       "category": "yargi",
       "path": "/faiz-hesaplama/",
       "tasindi": true,
-      "description": "Tarihli kanuni, ticari temerrüt, avans ve TTK 1530 oranları; dönem dökümü ve elle oran.",
+      "description": "Tarihli kanuni, ticari temerrüt, TCMB avans, TTK 1530, en yüksek mevduat faizi (4857 m.34) ve elle oran; dönem dökümü.",
       "keywords": "yasal faiz hesaplama, ticari temerrüt faizi, avans faizi hesaplama, faiz kanuni yasal ticari avans ttk 1530 reeskont",
       "hedefAnahtarlar": [
         "yasal faiz hesaplama",
@@ -1253,7 +1253,7 @@
       "category": "hukuk",
       "path": "/kira-artis-hesaplama/",
       "tasindi": true,
-      "description": "TÜFE on iki aylık ortalamasıyla yasal kira artış sınırı ve yeni kira.",
+      "description": "Konut ve işyeri için TÜFE on iki aylık ortalaması, %25 dönem sınırı ve yıllara göre çoklu yıl kira artış hesabı.",
       "keywords": "kira artış oranı hesaplama, tüfe 12 aylık ortalamaya göre kira, konut ve işyeri kira zammı, kira zammı tüfe artış oranı tbk 344",
       "hedefAnahtarlar": [
         "kira artış oranı hesaplama",
@@ -1380,7 +1380,7 @@
       "category": "hukuk",
       "path": "/iscilik-alacagi-hesaplama/",
       "tasindi": true,
-      "description": "Kıdem, ihbar, fazla çalışma, UBGT, hafta tatili ve yıllık izin brüt alacak dökümü.",
+      "description": "Fesih nedenine göre kıdem, ihbar, yıllık izin, fazla mesai, UBGT ve hafta tatili brüt/net dökümü, hakkaniyet indirimi ve faiz.",
       "keywords": "işçilik alacağı hesaplama, fazla mesai ve ubgt hesabı, iş davası alacak kalemleri, işçilik alacak kıdem ihbar fazla mesai tatil izin",
       "hedefAnahtarlar": [
         "işçilik alacağı hesaplama",
@@ -1436,7 +1436,7 @@
       "category": "hukuk",
       "path": "/infaz-yatar-hesaplama/",
       "tasindi": true,
-      "description": "Süreli hapis için oran, mahsup ve denetimli serbestlikle yaklaşık infaz süresi.",
+      "description": "5275 CGTİK suç türü kataloğu, tekerrür, Geçici m. 6 / m. 10, açık kurum geçişi ve 1/10 şartıyla koşullu salıverilme ve denetimli serbestlik.",
       "keywords": "infaz ve yatar hesaplama, koşullu salıverme tarihi, denetimli serbestlik hesabı, ceza infaz yatar koşullu salıverilme denetimli serbestlik",
       "hedefAnahtarlar": [
         "infaz ve yatar hesaplama",
@@ -2990,6 +2990,34 @@
         "derece kademe hesaplama",
         "emsal intibak hesaplama",
         "memur gösterge ek gösterge"
+      ]
+    },
+    {
+      "id": "is-kazasi-tazminat",
+      "title": "İş kazası tazminat hesaplama",
+      "category": "hukuk",
+      "path": "/is-kazasi-tazminat-hesaplama/",
+      "tasindi": true,
+      "description": "TRH 2010 yaşam tablosu ve progresif rant yöntemiyle geçici/sürekli iş göremezlik maddi tazminatı ve SGK PSD tenzili.",
+      "keywords": "iş kazası tazminat hesaplama, sürekli iş göremezlik tazminatı, trh 2010 bakiye ömür, sgk peşin sermaye değeri tenzili, aktif pasif dönem",
+      "hedefAnahtarlar": [
+        "iş kazası tazminat hesaplama",
+        "maluliyet tazminatı hesaplama",
+        "trh 2010 iş göremezlik hesabı"
+      ]
+    },
+    {
+      "id": "nafaka-artis",
+      "title": "Nafaka artış ve güncel tutar hesaplama",
+      "category": "hukuk",
+      "path": "/nafaka-artis-hesaplama/",
+      "tasindi": true,
+      "description": "İştirak, yoksulluk ve kademeli tedbir nafakasında TÜİK Yİ-ÜFE, TÜFE ve ortalama endeks oranlarıyla güncel nafaka tutarı.",
+      "keywords": "nafaka artış hesaplama, üfe tüfe nafaka artışı, iştirak yoksulluk tedbir nafakası, tefe tüfe nafaka güncelleme, tmk 330",
+      "hedefAnahtarlar": [
+        "nafaka artış hesaplama",
+        "üfe tüfe nafaka hesabı",
+        "güncel nafaka tutarı hesaplama"
       ]
     }
   ]
