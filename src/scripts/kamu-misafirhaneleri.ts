@@ -9,10 +9,15 @@ interface Tesis {
   adres: string;
   telefon: string;
   web: string;
+  kurumWeb?: string;
   sosyal: string;
   fiyat: string;
   puan: string;
   googleMaps: string;
+  yandexMaps?: string;
+  haritaDogrulandi?: boolean;
+  lat?: number;
+  lng?: number;
   kaynak: string;
   dogrulama: string;
 }
@@ -48,19 +53,33 @@ if (root) {
     const telHtml = t.telefon
       ? `<p class="km-meta"><strong>Telefon:</strong> <a href="tel:${t.telefon.split('/')[0].replace(/[^+\d]/g, '')}">${t.telefon}</a></p>`
       : '';
+    const konumPrefix = t.ilce ? `${t.ilce} · ` : '';
+    const webHtml = t.web
+      ? `<a href="${t.web}" target="_blank" rel="noopener noreferrer">Tesis Web Sitesi ↗</a>`
+      : t.kurumWeb
+        ? `<a href="${t.kurumWeb}" target="_blank" rel="noopener noreferrer">Bağlı Kurum Portalı ↗</a>`
+        : '';
+    const gmLabel = t.haritaDogrulandi ? 'Google Maps Konumu ↗' : "Google Maps'te Ara ↗";
+    const ymLabel = t.haritaDogrulandi ? 'Yandex Harita Konumu ↗' : "Yandex'te Ara ↗";
+    const puanMetni =
+      t.haritaDogrulandi && t.puan.includes('Google Maps canlı')
+        ? 'Doğrulanmış harita konumu (canlı puanı haritada gör)'
+        : t.puan;
+
     return `<article class="km-kart">
       <div class="km-kart__ust">
         <h3>${t.ad}${ilAd ? ` (${ilAd})` : ''}</h3>
         <span class="km-rozet">${t.kurum}</span>
       </div>
-      <p class="km-meta">${t.ilce ? `${t.ilce} · ` : ''}${t.adres}</p>
+      <p class="km-meta">${konumPrefix}${t.adres}</p>
       ${telHtml}
       <p class="km-fiyat"><strong>2026 Örnek Fiyat:</strong> ${t.fiyat}</p>
-      <p class="km-meta"><strong>Google Maps:</strong> ${t.puan}</p>
+      <p class="km-meta"><strong>Konum &amp; Puan:</strong> ${puanMetni}</p>
       <div class="km-linkler">
-        ${t.web ? `<a href="${t.web}" target="_blank" rel="noopener noreferrer">Resmî Web ↗</a>` : ''}
+        ${webHtml}
         ${t.sosyal ? `<a href="${t.sosyal}" target="_blank" rel="noopener noreferrer">Sosyal / Duyuru ↗</a>` : ''}
-        <a href="${t.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps &amp; Puanlar ↗</a>
+        <a href="${t.googleMaps}" target="_blank" rel="noopener noreferrer">${gmLabel}</a>
+        ${t.yandexMaps ? `<a href="${t.yandexMaps}" target="_blank" rel="noopener noreferrer">${ymLabel}</a>` : ''}
       </div>
     </article>`;
   }

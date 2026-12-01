@@ -46,11 +46,11 @@ const jsonLd = [
     '@type': 'ItemList',
     name: `${il.ad} Kamu Misafirhaneleri`,
     numberOfItems: il.tesisler.length,
-    itemListElement: il.tesisler.map((t, idx) => ({
+    itemListElement: il.tesisler.map((t: any, idx: number) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: t.ad,
-      url: t.web || new URL(path, site).href,
+      url: t.web || t.kurumWeb || new URL(path, site).href,
     })),
   },
   {
@@ -85,7 +85,7 @@ const sonraki = veri.iller[(sira + 1) % veri.iller.length];
 
   <div class="container page kmi-sayfa">
     <section class="kmi-liste" aria-label={`${il.ad} kamu misafirhaneleri listesi`}>
-      {il.tesisler.map((t) => (
+      {il.tesisler.map((t: any) => (
         <article class="panel kmi-kart" data-solid>
           <div class="panel__head">
             <h2>{t.ad}</h2>
@@ -93,7 +93,7 @@ const sonraki = veri.iller[(sira + 1) % veri.iller.length];
           </div>
           <div class="kmi-ic">
             <dl class="kmi-dl">
-              <div><dt>İlçe / Adres</dt><dd>{t.ilce} · {t.adres}</dd></div>
+              <div><dt>İlçe / Adres</dt><dd>{t.ilce ? `${t.ilce} · ` : ''}{t.adres}</dd></div>
               {t.telefon && (
                 <div>
                   <dt>Telefon</dt>
@@ -101,12 +101,26 @@ const sonraki = veri.iller[(sira + 1) % veri.iller.length];
                 </div>
               )}
               <div><dt>2026 Örnek Fiyat / Tarife</dt><dd>{t.fiyat}</dd></div>
-              <div><dt>Google Maps Puanı</dt><dd>{t.puan}</dd></div>
+              <div>
+                <dt>Konum &amp; Puan</dt>
+                <dd>{t.haritaDogrulandi && t.puan.includes('Google Maps canlı') ? 'Doğrulanmış harita konumu (canlı puanı haritada gör)' : t.puan}</dd>
+              </div>
             </dl>
             <div class="kmi-eylem">
-              {t.web && <a class="btn btn--kucuk" href={t.web} target="_blank" rel="noopener noreferrer">Resmî Web Sitesi ↗</a>}
-              {t.sosyal && <a class="btn btn--quiet btn--kucuk" href={t.sosyal} target="_blank" rel="noopener noreferrer">Sosyal / Duyuru Kanalı ↗</a>}
-              <a class="btn btn--quiet btn--kucuk" href={t.googleMaps} target="_blank" rel="noopener noreferrer">Google Maps &amp; Canlı Puanlar ↗</a>
+              {t.web ? (
+                <a class="btn btn--kucuk" href={t.web} target="_blank" rel="noopener noreferrer">Tesis Web Sitesi ↗</a>
+              ) : (
+                t.kurumWeb && <a class="btn btn--quiet btn--kucuk" href={t.kurumWeb} target="_blank" rel="noopener noreferrer">Bağlı Kurum Portalı ↗</a>
+              )}
+              {t.sosyal && <a class="btn btn--quiet btn--kucuk" href={t.sosyal} target="_blank" rel="noopener noreferrer">Sosyal / Duyuru ↗</a>}
+              <a class="btn btn--quiet btn--kucuk" href={t.googleMaps} target="_blank" rel="noopener noreferrer">
+                {t.haritaDogrulandi ? 'Google Maps Konumu ↗' : "Google Maps'te Ara ↗"}
+              </a>
+              {t.yandexMaps && (
+                <a class="btn btn--quiet btn--kucuk" href={t.yandexMaps} target="_blank" rel="noopener noreferrer">
+                  {t.haritaDogrulandi ? 'Yandex Harita Konumu ↗' : "Yandex'te Ara ↗"}
+                </a>
+              )}
               {t.kaynak && <a class="kmi-kaynak" href={t.kaynak} target="_blank" rel="noopener noreferrer">Kaynak ↗</a>}
             </div>
           </div>

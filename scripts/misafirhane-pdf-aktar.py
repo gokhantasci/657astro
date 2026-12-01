@@ -211,14 +211,15 @@ def kurum_belirle(ad: str) -> str:
 
 
 def resmi_web_ve_fiyat(kurum: str, slug: str) -> tuple[str, str]:
+    s = slug.translate(str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosucgiosu")).lower()
     if kurum == "Öğretmenevi":
         return (
-            f"https://{slug}.meb.gov.tr/",
+            f"https://{s}.meb.gov.tr/",
             "HMB Tebliğ 2026-1 tabanı 120 TL · 2026 uygulama bandı: MEB/Kamu ~600–1.200 TL",
         )
     if kurum == "Polisevi":
         return (
-            f"https://{slug}.pol.tr/",
+            f"https://{s}.pol.tr/",
             "EGM 2026 genel tarifesi: Kamu tek yatak ~735–850 TL · Onaylı misafir ~1.470+ TL",
         )
     if kurum == "Hakimevi":
@@ -233,7 +234,7 @@ def resmi_web_ve_fiyat(kurum: str, slug: str) -> tuple[str, str]:
         )
     if kurum == "Orman / Tarım":
         return (
-            f"https://{slug}.tarimorman.gov.tr/",
+            f"https://{s}.tarimorman.gov.tr/",
             "HMB Tebliğ 2026-1 tabanı 120 TL · Kurum personeli ~600–850 TL bandı",
         )
     if kurum == "Ulaştırma / KGM":
@@ -242,7 +243,7 @@ def resmi_web_ve_fiyat(kurum: str, slug: str) -> tuple[str, str]:
             "HMB Tebliğ 2026-1 tabanı 120 TL · Kurum 2026 uygulama tarifesi (telefonla teyit)",
         )
     return (
-        f"https://www.{slug}.gov.tr/",
+        "",
         "HMB Tebliğ 2026-1 asgari 120 TL taban · Kurum 2026 tarifesi (telefonla teyit önerilir)",
     )
 

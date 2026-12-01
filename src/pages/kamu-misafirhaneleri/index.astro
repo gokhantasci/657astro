@@ -122,7 +122,9 @@ const jsonLd = [
     <section class="panel" data-solid aria-labelledby="km-dizin-baslik">
       <div class="panel__head">
         <h2 id="km-dizin-baslik">81 İl Kamu Misafirhaneleri Dizini (A–Z)</h2>
-        <span style="font-size:var(--text-xs);color:var(--color-muted);">{veri.toplamIl} il · {veri.toplamTesis} tesis</span>
+        <span style="font-size:var(--text-xs);color:var(--color-muted);">
+          {veri.toplamIl} il · {veri.toplamTesis} tesis · {veri.toplamWeb ?? 0} tesis web · {veri.toplamHarita ?? 0} doğrulanmış harita
+        </span>
       </div>
       <div class="km-dizin">
         {[...veri.iller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr-TR')).map((il) => (
