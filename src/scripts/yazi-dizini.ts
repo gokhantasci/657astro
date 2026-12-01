@@ -139,6 +139,7 @@ if (root) {
       const link = document.createElement('a');
       link.href = item.yol;
       link.textContent = item.ad;
+      link.title = item.ad;
       const meta = document.createElement('small');
       meta.textContent = `${item.dk} dk okuma`;
       adSpan.append(link, meta);

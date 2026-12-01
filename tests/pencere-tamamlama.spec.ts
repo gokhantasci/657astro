@@ -88,6 +88,48 @@ test('yazılar: bugün, bu hafta, bu ay, bu yıl, tüm zamanlar ayrı ayrı; tah
    expect(Math.max(...tops)-Math.min(...tops),`width=${width} top cizgi hizasi`).toBeLessThanOrEqual(1.5);
   }
  }
+ await page.setViewportSize({width:1280,height:900});
+ await page.evaluate(()=>document.fonts.ready);
+ const donemHiza=await page.evaluate(()=>{
+  const kartRect=(id:string)=>{
+   const kart=document.querySelector<HTMLElement>(`[data-yazi-donem="${id}"]`);
+   if(!kart) return null;
+   const ust=kart.querySelector<HTMLElement>('.donem-kart__ust');
+   const ilk=kart.querySelector<HTMLElement>('.donem-liste li:first-child');
+   const kr=kart.getBoundingClientRect();
+   const ur=ust?.getBoundingClientRect();
+   const ir=ilk?.getBoundingClientRect();
+   return {
+    top:kr.top,
+    right:kr.right,
+    ustBottom:ur?.bottom??0,
+    ilkTop:ir?.top??0,
+    ilkBottom:ir?.bottom??0,
+   };
+  };
+  const baslikAsimi=Array.from(document.querySelectorAll<HTMLElement>('.donem-liste li a')).filter(a=>{
+   const lh=parseFloat(getComputedStyle(a).lineHeight)||20;
+   return a.getBoundingClientRect().height>lh*2+4;
+  }).length;
+  return {
+   ust:[kartRect('bugun'),kartRect('hafta'),kartRect('ay')],
+   alt:[kartRect('yil'),kartRect('toplam')],
+   baslikAsimi,
+  };
+ });
+ expect(donemHiza.baslikAsimi,'donem liste basliklari en fazla 2 satir').toBe(0);
+ const [bugunR,haftaR,ayR]=donemHiza.ust;
+ const [yilR,toplamR]=donemHiza.alt;
+ expect(bugunR&&haftaR&&ayR&&yilR&&toplamR).toBeTruthy();
+ expect(Math.max(bugunR!.top,haftaR!.top,ayR!.top)-Math.min(bugunR!.top,haftaR!.top,ayR!.top)).toBeLessThanOrEqual(1.5);
+ expect(Math.max(bugunR!.ustBottom,haftaR!.ustBottom,ayR!.ustBottom)-Math.min(bugunR!.ustBottom,haftaR!.ustBottom,ayR!.ustBottom)).toBeLessThanOrEqual(1.5);
+ expect(Math.max(bugunR!.ilkTop,haftaR!.ilkTop,ayR!.ilkTop)-Math.min(bugunR!.ilkTop,haftaR!.ilkTop,ayR!.ilkTop)).toBeLessThanOrEqual(1.5);
+ expect(Math.max(bugunR!.ilkBottom,haftaR!.ilkBottom,ayR!.ilkBottom)-Math.min(bugunR!.ilkBottom,haftaR!.ilkBottom,ayR!.ilkBottom)).toBeLessThanOrEqual(1.5);
+ expect(Math.abs(yilR!.top-toplamR!.top)).toBeLessThanOrEqual(1.5);
+ expect(Math.abs(yilR!.ustBottom-toplamR!.ustBottom)).toBeLessThanOrEqual(1.5);
+ expect(Math.abs(yilR!.ilkTop-toplamR!.ilkTop)).toBeLessThanOrEqual(1.5);
+ expect(Math.abs(yilR!.ilkBottom-toplamR!.ilkBottom)).toBeLessThanOrEqual(1.5);
+ expect(Math.abs(toplamR!.right-ayR!.right)).toBeLessThanOrEqual(2);
  await page.locator('#yazi-sirala').selectOption('bugun');
  await expect(page.locator('[data-yazi-kaydi]').first()).toHaveAttribute('data-yol',ornekYol);
  await page.setViewportSize({width:320,height:800});
