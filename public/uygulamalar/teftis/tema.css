@@ -89,4 +89,7 @@ a:hover{color:var(--color-accent-text);text-decoration-thickness:2px;}
 .active>.page-link{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink);}
 .disabled>.page-link{background:var(--color-paper-3);border-color:var(--color-rule);color:var(--color-muted);}
 .spinner-border{color:var(--color-accent-text);}
+.karar-ayarlar-izgara>.col{display:flex;flex-direction:column;justify-content:space-between;}
+.karar-ayarlar-izgara .form-label{line-height:1.25;overflow-wrap:anywhere;}
+.karar-ayarlar-izgara .form-control{min-height:40px;padding-inline:12px;}
 @media(prefers-reduced-motion:reduce){.btn{transition:none;}}

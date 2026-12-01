@@ -51,6 +51,34 @@ test('karar defteri: dosya ve hâkim sayıları gerçek Excel girdisinden gelir'
  for(let i=1;i<=3;i++){const r:unknown[]=[];r[1]='2026/'+i;r[2]='2026/'+i;r[4]='01/10/2026';r[8]=i===3?'Kurgu B':'Kurgu A';r[9]='Kurgu B';r[11]='Kurgu Savcı';data.push(r);}
  await f.locator('#excelInput').setInputFiles(workbook(data));await f.locator('#run').click();await expect(f.locator('#kpiTotal')).toHaveText('3');await expect(f.locator('#kpiHakim')).toHaveText('2');
 });
+test('karar defteri: ayarlar kutuları iki sütunda aynı taban çizgisinde hizalanır',async({page})=>{
+ const pairs:[string,string][]=[['col_i','col_j'],['col_k','col_l'],['col_o','col_p'],['col_t','col_m'],['col_q','col_z']];
+ for(const tema of ['light','dark'] as const){
+  await page.addInitScript(t=>{try{localStorage.setItem('657:tema',t);}catch{}},tema);
+  await page.goto('/karar/');
+  for(const vp of [{width:1440,height:900},{width:375,height:850}]){
+   await page.setViewportSize(vp);
+   await expect(page.locator('[data-teftis-modul]')).toBeVisible();
+   const f=page.frameLocator('[data-teftis-modul]');
+   await expect(f.locator('.karar-ayarlar-izgara')).toBeVisible();
+   const boxes=await f.locator('.karar-ayarlar-izgara').evaluate((grid,pairList)=>{
+    return {
+     overflow:document.documentElement.scrollWidth>innerWidth,
+     rows:pairList.map(([a,b])=>{
+      const elA=grid.querySelector(`#${a}`)?.getBoundingClientRect();
+      const elB=grid.querySelector(`#${b}`)?.getBoundingClientRect();
+      return {a,b,topDiff:elA&&elB?Math.abs(elA.top-elB.top):999,hDiff:elA&&elB?Math.abs(elA.height-elB.height):999,wDiff:elA&&elB?Math.abs(elA.width-elB.width):999};
+     })
+    };
+   },pairs);
+   expect(boxes.overflow).toBe(false);
+   for(const row of boxes.rows){expect(row.topDiff).toBeLessThanOrEqual(1);expect(row.hDiff).toBeLessThanOrEqual(1);expect(row.wDiff).toBeLessThanOrEqual(2);}
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
+  }
+  const fTema=page.frameLocator('[data-teftis-modul]');
+  await expect(fTema.locator('#saveBtn')).toBeVisible();
+ }
+});
 test('istinaf: gönderilmeyen, incelemedeki ve kesin karardan reddedilen dosyalar ayrılır',async({page})=>{
  await page.goto('/istinaf/');const f=page.frameLocator('[data-teftis-modul]'),rows:unknown[][]=[[]];
  for(let i=1;i<=3;i++){const r:unknown[]=[];r[3]='2026/'+i;r[4]='01/10/2026';r[5]='2026/'+i;r[9]='10/10/2026';r[14]=i===1?'Kabul':i===2?"Kabul - Sakarya Bölge Adliye Mahkemesi 1. Ceza Dairesi'ne Gönderilmiştir.":'Red - Kesin Kararın İstinafının Reddi';r[16]='Kurgu A';rows.push(r);}
