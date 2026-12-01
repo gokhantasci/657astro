@@ -169,3 +169,18 @@ test('Mülakat sayacı soru görüntülenmelerini kart kullanımlarıyla toplar'
   await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('44');
   expect(bodies.map(b=>b.tur)).toEqual(['mulakat']);
 });
+
+test('CMK ücret tarifesi: dönem açma ve on yıl bağlantısı sayacı artırır, taşma olmaz', async ({page}) => {
+  const {bodies} = await mock(page);
+  await page.goto('/cmk-avukatlik-asgari-ucret-tarifesi/');
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('0');
+  await page.locator('details.cmk-donem:not([open]) summary').first().click();
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('1');
+  await page.locator('.cmk-gecisler a[href="#cmk-2010"]').click();
+  await expect(page.locator('[data-sayac-toplam]')).toHaveText('2');
+  expect(bodies.map(b=>b.tur)).toEqual(['cmk-tarife', 'cmk-tarife']);
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
+});

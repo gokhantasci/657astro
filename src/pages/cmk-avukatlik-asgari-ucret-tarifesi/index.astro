@@ -57,7 +57,7 @@ const dataset = datasetKaydi({
       <div class="panel__head"><h2 id="cmk-karsilastirma">Son üç dönem</h2></div>
       <div class="cmk-icerik">
         <div class="cmk-tablo-sar" role="region" tabindex="0" aria-labelledby="cmk-karsilastirma">
-          <table class="cmk-tablo cmk-tablo--karsilastirma">
+          <table class="cmk-tablo cmk-tablo--karsilastirma" data-tablo data-kullanim-tablo>
             <thead><tr>
               <th scope="col">Görev / iş</th>
               {sonUc.map(d => <th scope="col"><a href={`#donem-${d.baslangic}`}>{d.baslangic.slice(0, 4)}</a></th>)}
@@ -109,11 +109,41 @@ const dataset = datasetKaydi({
   </div>
 </Layout>
 
+<script>
+  import {aracSorgulandi} from '../../scripts/arac-kullanim';
+
+  const acikDurum = new WeakMap<HTMLDetailsElement, boolean>();
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('.cmk-donem')) {
+    acikDurum.set(d, d.open);
+    d.addEventListener('toggle', () => {
+      const onceki = acikDurum.get(d) ?? false;
+      acikDurum.set(d, d.open);
+      if (d.open && !onceki) aracSorgulandi(['donem', d.id]);
+    });
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.cmk-sayfa a[href^="#cmk-"], .cmk-sayfa a[href^="#donem-"], .cmk-sayfa a[href="#gecmis-donemler"]')) {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      if (href.startsWith('#donem-')) {
+        const hedef = document.getElementById(href.slice(1));
+        if (hedef instanceof HTMLDetailsElement && !hedef.open) {
+          hedef.open = true;
+          acikDurum.set(hedef, true);
+        }
+      }
+      aracSorgulandi(['secim', href]);
+    });
+  }
+</script>
+
 <style>
   .cmk-sayfa { display: grid; gap: var(--space-lg); grid-template-columns: minmax(0, 1fr); }
   .cmk-gecisler { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; }
   .cmk-icerik { padding: var(--space-md); min-inline-size: 0; }
   .cmk-icerik p { margin-block: var(--space-sm); }
+  .cmk-icerik > :global(.tablo-arac) { margin-block: 0 var(--space-sm); padding: 0; }
+  .cmk-icerik > :global(.tablo-sayfa) { margin-block: var(--space-sm) 0; padding: 0; }
   .cmk-tablo-sar { max-inline-size: 100%; overflow: auto; }
   .cmk-tablo { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); }
   .cmk-tablo :is(th, td) { padding: var(--space-xs); border-block-end: 1px solid var(--color-rule); text-align: start; }

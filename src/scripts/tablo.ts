@@ -25,6 +25,7 @@ function kur(tablo: HTMLTableElement) {
   const id = `tablo-${++sayac}`;
   tablo.id ||= id;
   const metin = satirlar.map(r => normalize(r.textContent ?? ''));
+  const kapsayici = tablo.parentElement?.matches('.cmk-tablo-sar, .tarife-tablo') ? tablo.parentElement : tablo;
 
   const arac = document.createElement('div');
   arac.className = 'tablo-arac';
@@ -36,8 +37,8 @@ function kur(tablo: HTMLTableElement) {
   const sayfaNav = document.createElement('nav');
   sayfaNav.className = 'tablo-sayfa';
   sayfaNav.setAttribute('aria-label', 'Tablo sayfaları');
-  tablo.before(arac);
-  tablo.after(sayfaNav);
+  kapsayici.before(arac);
+  kapsayici.after(sayfaNav);
 
   let sayfa = 1;
   const goster = () => {
