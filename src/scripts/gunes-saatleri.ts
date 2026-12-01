@@ -30,6 +30,7 @@ if (root) {
   const koortEl = root.querySelector<HTMLElement>('[data-gb-koordinat]')!;
   const dstNotEl = root.querySelector<HTMLElement>('[data-gb-dst-not]')!;
   const tabloBaslikEl = root.querySelector<HTMLElement>('[data-gb-tablo-baslik]')!;
+  const gunSayisiEl = root.querySelector<HTMLElement>('[data-gb-gun-sayisi]');
   const tabloGovdeEl = root.querySelector<HTMLElement>('[data-gb-tablo]')!;
   const csvAyBtn = root.querySelector<HTMLButtonElement>('[data-gb-csv-ay]')!;
   const csvIlBtn = root.querySelector<HTMLButtonElement>('[data-gb-csv-il]')!;
@@ -139,6 +140,7 @@ if (root) {
     }
 
     tabloBaslikEl.textContent = `${konum.kisaAd} · ${AYLAR[ay - 1]} ${yil} Güneş Doğuş ve Batış Saatleri`;
+    if (gunSayisiEl) gunSayisiEl.textContent = `${aySonuclari.length} gün`;
     tabloGovdeEl.innerHTML = aySonuclari
       .map((r) => {
         const secili = r.iso === gunSonuc.iso;
@@ -149,11 +151,11 @@ if (root) {
             : '';
         return `<tr class="${secili ? 'gb-satir-secili' : ''}"${secili ? ' aria-current="date"' : ''}>
           <th scope="row" class="num">${r.tarihTr}${gecisNotu}</th>
-          <td class="num"><strong>${r.dogus}</strong></td>
-          <td class="num"><strong>${r.batis}</strong></td>
-          <td class="num">${r.geceBaslangic} – ${r.geceBitis}</td>
-          <td class="num">${r.gunSuresi}</td>
-          <td>${r.yazSaati.saatDilimi}</td>
+          <td class="num" data-etiket="Güneş Doğuş"><strong>${r.dogus}</strong></td>
+          <td class="num" data-etiket="Güneş Batış"><strong>${r.batis}</strong></td>
+          <td class="num" data-etiket="Gece Vakti (TCK m. 6)">${r.geceBaslangic} – ${r.geceBitis}</td>
+          <td class="num" data-etiket="Gün Süresi">${r.gunSuresi}</td>
+          <td class="num" data-etiket="Saat Dilimi">${r.yazSaati.saatDilimi}</td>
         </tr>`;
       })
       .join('');

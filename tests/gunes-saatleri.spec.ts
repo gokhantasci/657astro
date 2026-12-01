@@ -47,3 +47,54 @@ test('güneş doğuş-batış arayüzü il, ilçe, tarih ve yaz saati penceresiy
   await page.locator('[data-gb-dst-kapat]').click();
   await expect(dialog).toBeHidden();
 });
+
+test('sakarya adapazarı sorgu tablosu masaüstü ve mobilde düzgün hizalanır, 4. sütun sıkışmaz', async ({ page }) => {
+  const url = '/gunes-dogus-batis-saatleri/?il=sakarya&tarih=2026-12-01&ilce=adapazari';
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(url);
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page.locator('[data-gb-konum-baslik]')).toContainText('Sakarya / Adapazarı');
+  await expect(page.locator('[data-gb-konum-baslik]')).toContainText('01.12.2026');
+  await expect(page.locator('[data-gb-gun-sayisi]')).toHaveText('31 gün');
+  await expect(page.locator('.gb-satir-secili')).toContainText('01.12.2026');
+
+  const masaOlcum = await page.evaluate(() => {
+    const kap = document.querySelector<HTMLElement>('.gb-tablo-kap')!;
+    const sutunGenislikleri = Array.from(document.querySelectorAll<HTMLElement>('.gb-tablo thead th')).map(
+      (th) => th.getBoundingClientRect().width,
+    );
+    return {
+      kapScroll: kap.scrollWidth,
+      kapClient: kap.clientWidth,
+      sutunGenislikleri,
+    };
+  });
+  expect(masaOlcum.kapScroll).toBeLessThanOrEqual(masaOlcum.kapClient + 1);
+  expect(masaOlcum.sutunGenislikleri).toHaveLength(6);
+  for (const w of masaOlcum.sutunGenislikleri) {
+    expect(w, `masaüstü sütun genişlikleri=${masaOlcum.sutunGenislikleri.join(',')}`).toBeGreaterThanOrEqual(85);
+  }
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(url);
+  await page.evaluate(() => document.fonts.ready);
+  const mobilOlcum = await page.evaluate(() => {
+    const kap = document.querySelector<HTMLElement>('.gb-tablo-kap')!;
+    const thead = document.querySelector<HTMLElement>('.gb-tablo thead')!;
+    const tds = Array.from(document.querySelectorAll<HTMLElement>('.gb-tablo tbody tr:first-child td'));
+    return {
+      theadDisplay: getComputedStyle(thead).display,
+      etiketsizSayisi: tds.filter((td) => !td.getAttribute('data-etiket')).length,
+      tdSayisi: tds.length,
+      kapTasma: kap.scrollWidth - kap.clientWidth,
+      sayfaTasma: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  });
+  expect(mobilOlcum.theadDisplay).toBe('none');
+  expect(mobilOlcum.tdSayisi).toBe(5);
+  expect(mobilOlcum.etiketsizSayisi).toBe(0);
+  expect(mobilOlcum.kapTasma).toBeLessThanOrEqual(1);
+  expect(mobilOlcum.sayfaTasma).toBeLessThanOrEqual(1);
+});
