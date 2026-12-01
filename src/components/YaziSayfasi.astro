@@ -16,14 +16,22 @@ import {araclar} from '../lib/tools';
 import {aracOlgusu} from '../lib/arac-olgulari';
 import DilekceBelgesi from './DilekceBelgesi.astro';
 import { dilekceSablonlari } from '../lib/dilekce-sablonlari';
+import YaziUnvanMaasOzeti from './YaziUnvanMaasOzeti.astro';
+import { yaziUnvanMaasOzeti } from '../lib/yazi-unvan-maas';
 import wpYonlendirme from '../data/wp-yonlendirmeler.json';
 const eskiYeni = new Map(wpYonlendirme.kurallar.map(k => [k.eski, k.yeni]));
 
 interface Props { yazi: CollectionEntry<'yazilar'> }
 const { yazi } = Astro.props;
 const dilekce = dilekceSablonlari.find(s => s.yaziSlug === yazi.id);
+const unvanMaasOzeti = yaziUnvanMaasOzeti(yazi.id);
 const { Content,headings } = await render(yazi);
-const icindekiler=headings.filter(h=>h.depth===2);
+const icindekiler = [
+  ...headings.filter(h => h.depth === 2),
+  ...(unvanMaasOzeti
+    ? [{ depth: 2, slug: 'guncel-maas-ve-hesaplama', text: `${unvanMaasOzeti.donemEtiketi} Kadrolu, Sözleşmeli ve Emekli Maaşları` }]
+    : []),
+];
 const d = yazi.data;
 const site = ayarlar.site.url;
 const path = `/${yazi.id}/`;
@@ -116,6 +124,7 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
     </header>
     {icindekiler.length>=3&&<nav class="article__icindekiler" aria-label="Yazının bölümleri"><strong>Bu yazıda</strong><ul>{icindekiler.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
+    {unvanMaasOzeti && <YaziUnvanMaasOzeti ozet={unvanMaasOzeti}/>}
     {etiketBaglantilari.length > 0 && (
      <nav class="article__etiketler" aria-label="Yazı etiketleri">
       <span class="article__etiketler-baslik">Etiketler:</span>

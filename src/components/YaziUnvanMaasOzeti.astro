@@ -1,0 +1,271 @@
+---
+import type { YaziUnvanMaasOzetiVeri } from '../lib/yazi-unvan-maas';
+import { tl } from '../lib/bicim';
+
+interface Props {
+  ozet: YaziUnvanMaasOzetiVeri;
+}
+
+const { ozet } = Astro.props;
+const ana = ozet.satirlar[0];
+const coklu = ozet.satirlar.length > 1;
+---
+
+<section
+  id="guncel-maas-ve-hesaplama"
+  class="yazi-maas-ozet"
+  aria-labelledby="yazi-maas-baslik"
+  data-yazi-maas-ozet
+>
+  <header class="yazi-maas-ozet__baslik">
+    <h2 id="yazi-maas-baslik">{ozet.donemEtiketi} Kadrolu, Sözleşmeli ve Emekli Maaşları</h2>
+    <p class="yazi-maas-ozet__aciklama">
+      Aşağıdaki tutarlar <a href={ozet.kaynakUrl} rel="noopener">{ozet.donemAraligi} katsayı dönemi</a> verileriyle
+      canlı hesaplanır; derece/kademe, hizmet yılı, medeni durum, çocuk yardımı, BES, sendika ve kümülatif vergi
+      matrahına göre kişiden kişiye değişir.
+    </p>
+    {ozet.ekNot && <p class="yazi-maas-ozet__eknot">{ozet.ekNot}</p>}
+  </header>
+
+  {ozet.satirlar.map((satir) => (
+    <div class="yazi-maas-ozet__grup" data-yazi-maas-unvan={satir.kadroluId}>
+      {coklu && <h3 class="yazi-maas-ozet__altbaslik">{satir.etiket}</h3>}
+      <div
+        class="maas-tablo yazi-maas-ozet__tablokap"
+        role="region"
+        tabindex="0"
+        aria-label={`${satir.etiket} ${ozet.donemEtiketi} maaş özeti`}
+      >
+        <table class="grid grid--sayi veri-tablo veri-tablo--metin yazi-maas-ozet__tablo">
+          <thead>
+            <tr>
+              <th scope="col">Statü</th>
+              <th scope="col">En düşük</th>
+              <th scope="col">En yüksek</th>
+              <th scope="col">Varsayım / Not</th>
+              <th scope="col">Hesapla &amp; Detay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Kadrolu (4/A)</th>
+              <td class="num" data-etiket="En düşük">
+                {satir.kadrolu.dusuk !== null ? tl(satir.kadrolu.dusuk) : '—'}
+              </td>
+              <td class="num" data-etiket="En yüksek">
+                {satir.kadrolu.yuksek !== null ? tl(satir.kadrolu.yuksek) : '—'}
+              </td>
+              <td data-etiket="Varsayım / Not">
+                {satir.kadrolu.dusukProfil} — {satir.kadrolu.yuksekProfil}
+              </td>
+              <td data-etiket="Hesapla & Detay">
+                <span class="yazi-maas-ozet__linkler">
+                  <a href={satir.kadrolu.hesapHref}>Kadrolu hesapla</a>
+                  <a href={satir.kadrolu.detayHref}>Detay</a>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Sözleşmeli (4/B)</th>
+              <td class="num" data-etiket="En düşük">
+                {satir.sozlesmeli.mevcut && satir.sozlesmeli.dusuk != null ? tl(satir.sozlesmeli.dusuk) : '—'}
+              </td>
+              <td class="num" data-etiket="En yüksek">
+                {satir.sozlesmeli.mevcut && satir.sozlesmeli.yuksek != null ? tl(satir.sozlesmeli.yuksek) : '—'}
+              </td>
+              <td data-etiket="Varsayım / Not">
+                {satir.sozlesmeli.mevcut ? (
+                  <>
+                    {satir.sozlesmeli.cetvelAd} cetveli · 0–25 yıl
+                    {satir.sozlesmeli.not ? ` · ${satir.sozlesmeli.not}` : ''}
+                  </>
+                ) : (
+                  satir.sozlesmeli.not ?? '4/B sözleşmeli cetvelinde ayrı unvan yer almaz.'
+                )}
+              </td>
+              <td data-etiket="Hesapla & Detay">
+                <span class="yazi-maas-ozet__linkler">
+                  <a href={satir.sozlesmeli.hesapHref}>
+                    {satir.sozlesmeli.mevcut ? 'Sözleşmeli hesapla' : 'Sözleşmeli aracı'}
+                  </a>
+                  {satir.sozlesmeli.detayHref && <a href={satir.sozlesmeli.detayHref}>Detay</a>}
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Emekli (5434)</th>
+              <td class="num" data-etiket="En düşük (25 yıl)">
+                {satir.emekli.mevcut && satir.emekli.aylik25 != null ? tl(satir.emekli.aylik25) : '—'}
+              </td>
+              <td class="num" data-etiket="En yüksek (30 yıl)">
+                {satir.emekli.mevcut && satir.emekli.aylik30 != null ? tl(satir.emekli.aylik30) : '—'}
+              </td>
+              <td data-etiket="Varsayım / Not">
+                {satir.emekli.mevcut ? (
+                  <>
+                    Derece {satir.emekli.derece} · 25–30 yıl aylığı
+                    {satir.emekli.ikramiye25 != null && satir.emekli.ikramiye30 != null
+                      ? ` · İkramiye: ${tl(satir.emekli.ikramiye25)} – ${tl(satir.emekli.ikramiye30)}`
+                      : ''}
+                  </>
+                ) : (
+                  'Doğrulanmış derece profili tamamlanmadı; kişisel bilgilerinizle hesaplayabilirsiniz.'
+                )}
+              </td>
+              <td data-etiket="Hesapla & Detay">
+                <span class="yazi-maas-ozet__linkler">
+                  <a href={satir.emekli.hesapHref}>Emekli hesapla</a>
+                  {satir.emekli.detayHref && <a href={satir.emekli.detayHref}>Detay</a>}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  ))}
+
+  {ana && (
+    <div class="yazi-maas-ozet__eylem" aria-label="Maaş hesaplama bağlantıları">
+      <a class="btn" href={ana.kadrolu.hesapHref}>
+        Kadrolu Maaşını Hesapla
+      </a>
+      <a class="btn btn--quiet" href={ana.sozlesmeli.hesapHref}>
+        Sözleşmeli (4/B) Hesapla
+      </a>
+      <a class="btn btn--quiet" href={ana.emekli.hesapHref}>
+        Emekli Maaşı ve İkramiye Hesapla
+      </a>
+      <a class="btn btn--quiet" href="/unvan-maaslari/">
+        Tüm Unvan Maaşları
+      </a>
+    </div>
+  )}
+
+  <div class="yazi-maas-ozet__rehber">
+    <h3>Kendi Şartlarınıza Göre Nasıl Hesaplarsınız?</h3>
+    <ul>
+      <li>
+        <strong>Kadrolu (4/A):</strong> Yukarıdaki bağlantı ilgili unvan seçili açılır; kendi derece/kademenizi,
+        öğrenim düzeyinizi, hizmet yılınızı, 5510/5434 kanun durumunuzu, görev yerinizi, eş ve çocuk durumunuzu,
+        sendika ve BES kesintilerinizi seçerek kişisel net bordronuzu hesaplayabilirsiniz.
+      </li>
+      <li>
+        <strong>Sözleşmeli (4/B):</strong> Bağlantı ilgili 4/B pozisyon grubu seçili açılır; öğrenim/kurum koşulunuzu,
+        hizmet yılı diliminizi, medeni durum ve kümülatif gelir vergisi matrahınızı girerek net sözleşme ücretinizi
+        görebilirsiniz.
+      </li>
+      <li>
+        <strong>Emekli (5434 / 5510):</strong> Bağlantı unvanınız seçili açılır; emekliliğe esas derece/kademe ve
+        hizmet/ikramiye sürenizi değiştirerek 5434 kapsamındaki emekli aylığı ile ikramiye tutarını
+        hesaplayabilirsiniz (5510 sonrası prim esaslı aylıkta SGK kayıtları esas alınır).
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .yazi-maas-ozet {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-xl);
+    border-top: 1px solid var(--color-rule);
+    background: color-mix(in oklab, var(--color-paper-3) 35%, var(--color-paper-2));
+  }
+  .yazi-maas-ozet__baslik {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .yazi-maas-ozet__baslik h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .yazi-maas-ozet__aciklama,
+  .yazi-maas-ozet__eknot {
+    margin: 0;
+    max-width: 90ch;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+  .yazi-maas-ozet__eknot {
+    padding: var(--space-xs) var(--space-sm);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-paper-2);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+  .yazi-maas-ozet__grup {
+    display: grid;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+  .yazi-maas-ozet__altbaslik {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--text-md);
+    color: var(--color-ink);
+  }
+  .yazi-maas-ozet__tablokap {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+  }
+  .yazi-maas-ozet__tablo {
+    width: 100%;
+    font-size: var(--text-sm);
+  }
+  .yazi-maas-ozet__tablo :is(th, td) {
+    white-space: normal;
+  }
+  .yazi-maas-ozet__tablo td.num,
+  .yazi-maas-ozet__tablo thead th:nth-child(2),
+  .yazi-maas-ozet__tablo thead th:nth-child(3) {
+    white-space: nowrap;
+  }
+  .yazi-maas-ozet__linkler {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+  }
+  .yazi-maas-ozet__linkler a,
+  .yazi-maas-ozet__aciklama a {
+    color: var(--color-accent-text);
+    font-weight: 500;
+  }
+  .yazi-maas-ozet__eylem {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding-top: var(--space-2xs);
+  }
+  .yazi-maas-ozet__rehber {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+  .yazi-maas-ozet__rehber h3 {
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--color-ink);
+  }
+  .yazi-maas-ozet__rehber ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  @media (max-width: 768px) {
+    .yazi-maas-ozet {
+      padding: var(--space-md);
+    }
+    .yazi-maas-ozet__eylem .btn {
+      flex: 1 1 220px;
+    }
+  }
+</style>
