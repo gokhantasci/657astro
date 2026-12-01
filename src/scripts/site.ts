@@ -11,6 +11,7 @@ import './yazi-arama';
 import './ozel-gunler';
 import './indirme';
 import './dosya-sayaclari';
+import { hatirlatmaSistemiBaslat } from './hatirlatma-ui';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
@@ -317,3 +318,5 @@ for (const grup of document.querySelectorAll<HTMLElement>('.maas-ozet-grubu')) {
   window.addEventListener('resize', olc, { passive: true });
   olc();
 }
+
+hatirlatmaSistemiBaslat();

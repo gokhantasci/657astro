@@ -1,4 +1,5 @@
 import { kesinlesme, gunFarki, noktali, gunAdi, iso, isoOku, gunEkle, type Tatil, type SureTuru } from '../lib/kesinlesme';
+import { depoOku } from '../lib/hatirlatma';
 import {yerelYol} from '../lib/site-yolu';
 import {aracSonucu,otomatikHesapla} from './arac-kullanim';
 
@@ -41,6 +42,18 @@ if (kok && veriEl) {
   };
 
   let sonSorgular = gecmisOku();
+  let sonHesap: { teblig: string; sure: number; tur: SureTuru; kesin: string } | null = null;
+
+  const hatirlatmaEkleBtn = kok.querySelector<HTMLButtonElement>('[data-k-hatirlat-ekle]');
+  const hatirlatmaElleBtn = kok.querySelector<HTMLButtonElement>('[data-k-hatirlat-elle]');
+  const hatirlatmaListeBtn = kok.querySelector<HTMLButtonElement>('[data-k-hatirlat-liste]');
+  const hatirlatmaSayiEl = kok.querySelector<HTMLElement>('[data-k-hatirlat-sayi]');
+
+  const hatirlatmaSayisiniYenile = () => {
+    const toplam = depoOku().hatirlatmalar.length;
+    if (hatirlatmaSayiEl) hatirlatmaSayiEl.textContent = String(toplam);
+    if (hatirlatmaListeBtn) hatirlatmaListeBtn.hidden = toplam === 0;
+  };
 
   const gecmisiCiz = () => {
     if (!gecmisKutu || !gecmisListe) return;
@@ -79,6 +92,7 @@ if (kok && veriEl) {
   const hesapla = (kaydet = false) => {
     const n = Math.floor(Number(sayi.value));
     if (!teblig.value || !(n >= 1)) {
+      sonHesap = null;
       $('[data-k-tarih]').textContent = 'Tarih seçin';
       $('[data-k-gun]').textContent = '';
       $('[data-k-durum]').hidden = true;
@@ -86,6 +100,8 @@ if (kok && veriEl) {
       return;
     }
     const r = kesinlesme(teblig.value, n, tur.value as SureTuru, tatiller);
+    const kesinIso = iso(r.kesin);
+    sonHesap = { teblig: teblig.value, sure: n, tur: tur.value as SureTuru, kesin: kesinIso };
     const yil = r.son.getUTCFullYear();
     const tebligYil = isoOku(teblig.value).getUTCFullYear();
     uyari.hidden = yil >= aralik.ilk && yil <= aralik.son && tebligYil >= aralik.ilk;
@@ -134,5 +150,38 @@ if (kok && veriEl) {
   if (q.get('sure')) sayi.value = q.get('sure')!;
   if (['gun', 'hafta', 'ay'].includes(q.get('tur') ?? '')) tur.value = q.get('tur')!;
   gecmisiCiz();
+  hatirlatmaSayisiniYenile();
+  window.addEventListener('657:hatirlatma-degisti', hatirlatmaSayisiniYenile);
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key.startsWith('657:hatirlatma')) hatirlatmaSayisiniYenile();
+  });
+  hatirlatmaEkleBtn?.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('657:hatirlatma-ac', {
+        detail: {
+          sekme: 'ekle',
+          kaynak: 'kesinlesme',
+          tarih: sonHesap?.kesin || bugunIso(),
+          hesapBilgisi: sonHesap
+            ? { teblig: sonHesap.teblig, sure: sonHesap.sure, tur: sonHesap.tur }
+            : undefined,
+        },
+      }),
+    );
+  });
+  hatirlatmaElleBtn?.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('657:hatirlatma-ac', {
+        detail: { sekme: 'ekle', kaynak: 'elle' },
+      }),
+    );
+  });
+  hatirlatmaListeBtn?.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('657:hatirlatma-ac', {
+        detail: { sekme: 'liste' },
+      }),
+    );
+  });
   otomatikHesapla(kok, () => hesapla(urlTarihGecerli));
 }

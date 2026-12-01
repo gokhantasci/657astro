@@ -163,7 +163,14 @@ function baslat(main: HTMLElement) {
   // Düğme sonuç kartının altına ayrı satır olarak eklenir; sonuç kartı yoksa ilk kart başlığına.
   const sonuc = main.querySelector<HTMLElement>('.sonuc');
   let yer: Element | null = null;
-  if (sonuc) { const satir = document.createElement('div'); satir.className = 'sonuc__paylas'; sonuc.append(satir); yer = satir; }
+  if (sonuc) {
+    const satir = document.createElement('div');
+    satir.className = 'sonuc__paylas';
+    const alt = sonuc.querySelector('[data-sonuc-alt]');
+    if (alt) alt.before(satir);
+    else sonuc.append(satir);
+    yer = satir;
+  }
   else yer = main.querySelector('.panel__head');
   if (yer && navigator.clipboard) {
     const b = document.createElement('button');
