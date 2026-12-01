@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DATA_DIR = path.join(ROOT, 'src', 'data');
+const OUT_FILE = path.join(ROOT, 'public', 'dosyalar', 'gys-sorular-havuz.json');
+
+const soruDosyalari = fs
+  .readdirSync(DATA_DIR)
+  .filter((f) => /^gys-sorular.*\.json$/.test(f))
+  .sort();
+
+const sorular = soruDosyalari.flatMap((f) =>
+  JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8')),
+);
+
+fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+fs.writeFileSync(OUT_FILE, JSON.stringify(sorular), 'utf8');
+const kb = (fs.statSync(OUT_FILE).size / 1024).toFixed(1);
+console.log(`[gys-paketle] ${soruDosyalari.length} paket, ${sorular.length} soru -> ${OUT_FILE} (${kb} KB)`);

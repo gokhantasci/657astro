@@ -171,7 +171,7 @@ GEREKCELER: dict[str, dict[str, str]] = (
 def fikra_etiketi(para: str) -> str:
     """Paragraftan '(1)', '(2)' veya 'Madde' etiketini çıkarır."""
     stripped = para.strip()
-    m_mad = re.match(r"^(?:Madde|Ek Madde|Geçici Madde|Mükerrer Madde)\s+[^–—:-]+[–—:-]\s*\((\d+)\)", stripped, re.I)
+    m_mad = re.match(r"^(?:Madde|Ek Madde|Geçici Madde|Mükerrer Madde)\s+[^-\u2010-\u2015\u2212:]+[-\u2010-\u2015\u2212:]\s*\((\d+)\)", stripped, re.I)
     if m_mad:
         return f"({m_mad.group(1)})"
     m_fk = re.match(r"^\((\d+)\)", stripped)
@@ -329,7 +329,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
     maddeler: list[dict] = []
 
     madde_re = re.compile(
-        r"^(Ek\s+Madde|Geçici\s+Madde|Mükerrer\s+Madde|Madde|MADDE|EK\s+MADDE|GEÇİCİ\s+MADDE)\s+(\d+(?:/[A-Za-zÇĞİÖŞÜçğıöşü]+)?)\s*[-–—:]\s*(.*)$"
+        r"^(Ek\s+Madde|Geçici\s+Madde|Mükerrer\s+Madde|Madde|MADDE|EK\s+MADDE|GEÇİCİ\s+MADDE)\s+(\d+(?:/[A-Za-zÇĞİÖŞÜçğıöşü]+)?)\s*[-\u2010-\u2015\u2212:]\s*(.*)$"
     )
     baslik_re = re.compile(r"^(.*\b(KİTAP|KISIM|BÖLÜM)\b)$")
 

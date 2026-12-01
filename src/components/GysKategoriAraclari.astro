@@ -16,8 +16,16 @@ interface Props {
 }
 
 const { dugumId, ad, yol = ad, bolumler, genelKonu = false, gomuluVeri = true, sorular } = Astro.props;
+const bolSet = new Set(bolumler);
+const suz = <T extends { bolumler: string[] }>(liste: readonly T[]) =>
+  bolSet.size > 0 ? liste.filter((x) => x.bolumler.some((b) => bolSet.has(b))) : liste;
 const paketVerisi = gomuluVeri
-  ? { sureler, cezalar, kartlar, mevzuatlar: ilanlarMevzuat.mevzuatlar, ...(sorular ? { sorular } : {}) }
+  ? {
+      sureler: suz(sureler),
+      cezalar: suz(cezalar),
+      kartlar: suz(kartlar),
+      mevzuatlar: suz(ilanlarMevzuat.mevzuatlar),
+    }
   : null;
 ---
 
@@ -31,6 +39,7 @@ const paketVerisi = gomuluVeri
   data-gys-yol={yol}
   data-gys-bolumler={JSON.stringify(bolumler)}
   data-gys-genel={genelKonu ? 'true' : 'false'}
+  data-gys-havuz-sayi={sorular?.length ?? 0}
   aria-labelledby={`araclar-${dugumId}`}
 >
   <div class="gys-kart__bas">
@@ -75,6 +84,8 @@ const paketVerisi = gomuluVeri
     <div class="gys-hatirlatma-grid" data-gys-kart-liste></div>
   </div>
 
+  <p class="gys-belge-durum" role="status" data-gys-belge-durum hidden></p>
+
   <div class="gys-belge-sonuc" data-gys-belge-sonuc hidden>
     <div class="gys-belge-sonuc__ust">
       <strong data-gys-belge-bilgi></strong>
@@ -100,6 +111,8 @@ const paketVerisi = gomuluVeri
   .gys-rastgele-girdi { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); font-weight: 600; }
   .gys-rastgele-girdi input { width: 78px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
   .gys-kart-kutu { border-top: 1px solid var(--border); padding-top: var(--space-sm); }
+  .gys-belge-durum { margin: 0; font-size: var(--text-xs); color: var(--muted); font-weight: 600; }
+  .gys-belge-durum[hidden] { display: none !important; }
   .gys-kart-kutu h3 { margin: 0 0 8px; font-size: var(--text-md); }
   .gys-hatirlatma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
   .gys-hatirlatma-grid :global(.gys-hatirlatma-kart) { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 5px; align-content: start; }

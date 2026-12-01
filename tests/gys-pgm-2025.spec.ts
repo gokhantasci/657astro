@@ -85,22 +85,28 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
 
     // X > havuz durumunda açık sınır uyarısı ve tekrar olmaksızın benzersiz sorular üretilir
     const havuzMetin = (await page.locator('[data-gys-arac-havuz]').textContent()) || '';
-    const havuzSayi = Number(havuzMetin.match(/\d+/)?.[0] || '4');
-    await page.locator('[data-gys-rastgele-x]').fill('50');
+    const havuzSayi = Number(havuzMetin.replace(/\./g, '').match(/\d+/)?.[0] || '4');
+    await page.locator('[data-gys-rastgele-x]').fill('500');
     await page.locator('[data-gys-belge="sorular"]').click();
     await expect(page.locator('[data-gys-belge-sonuc]')).toBeVisible();
-    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText(`benzersiz ${havuzSayi}`);
+    if (havuzSayi < 500) {
+      await expect(page.locator('[data-gys-belge-bilgi]')).toContainText(`benzersiz ${havuzSayi}`);
+    } else {
+      await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('500 rastgele tekil soru');
+    }
 
-    // Yazı İşleri Müdürü kategorisinde Tüm sınav mevzuatını indir görünür ve A4 belgede gys.657.com.tr yer alır
+    // Yazı İşleri Müdürü kategorisinde Tüm sınav mevzuatını indir görünür ve A4 tam metin kitapçıkta gys.657.com.tr + kanun maddeleri yer alır
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
     await expect(page.locator('[data-gys-belge="mevzuat"]')).toBeVisible();
     await page.locator('[data-gys-belge="mevzuat"]').click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('madde tam metni');
     const mevSrcdoc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
     expect(mevSrcdoc).toContain('https://gys.657.com.tr/');
+    expect(mevSrcdoc).toContain('Madde 1');
     expect(mevSrcdoc).toContain('20.08.2025');
 
-    // Süreler ve Cezalar tabloları üretilir
+    // Süreler ve Cezalar tabloları zenginleştirilmiş kapsamla üretilir
     await page.locator('[data-gys-belge="sureler"]').click();
     const sureSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
     expect(sureSrc).toContain('Başlangıç Anı');
@@ -111,6 +117,7 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     // X = 1
     await page.locator('[data-gys-rastgele-x]').fill('1');
     await page.locator('[data-gys-belge="sorular"]').click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('1 rastgele tekil soru');
     const birSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
     expect(birSrc).toContain('Rastgele 1 Soru Kitapçığı');
     expect(birSrc).toContain('Cevap Anahtarı (1 Tekil Soru)');

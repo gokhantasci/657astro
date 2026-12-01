@@ -1,0 +1,468 @@
+{
+  "guncelleme": "2026-12-01T19:05:54+03:00",
+  "toplamMevzuat": 44,
+  "toplamMadde": 4762,
+  "mevzuatlar": [
+    {
+      "kod": "bigm",
+      "ad": "Bilgi İşlem Genel Müdürlüğü Genelgeleri (123, 124/1, 125, 145, 150)",
+      "maddeSayisi": 3,
+      "bolumler": [
+        "bigm:genelgeler",
+        "genelge:hukuk-uyap"
+      ]
+    },
+    {
+      "kod": "2709",
+      "ad": "2709 sayılı Türkiye Cumhuriyeti Anayasası (Genel Esaslar, Temel Haklar, Organlar)",
+      "grup": "Ortak",
+      "bolumler": [
+        "anayasa:genel-esaslar",
+        "anayasa:temel",
+        "anayasa:organlar"
+      ],
+      "maddeSayisi": 204,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "5302",
+      "ad": "5302 sayılı İl Özel İdaresi Kanunu",
+      "grup": "Ortak · Devlet Teşkilatı",
+      "bolumler": [
+        "ortak:5302-il-ozel"
+      ],
+      "maddeSayisi": 78,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "5393",
+      "ad": "5393 sayılı Belediye Kanunu",
+      "grup": "Ortak · Devlet Teşkilatı",
+      "bolumler": [
+        "ortak:5393-belediye"
+      ],
+      "maddeSayisi": 102,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "5442",
+      "ad": "5442 sayılı İl İdaresi Kanunu",
+      "grup": "Ortak · Devlet Teşkilatı",
+      "bolumler": [
+        "ortak:5442-il-idaresi"
+      ],
+      "maddeSayisi": 77,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3"
+    },
+    {
+      "kod": "1-cbk",
+      "ad": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK (Genel & Bakanlık Merkez m. 38–56)",
+      "grup": "Ortak & Alan · Teşkilat",
+      "bolumler": [
+        "ortak:1-cbk-devlet",
+        "1cbk:adalet-merkez"
+      ],
+      "maddeSayisi": 672,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5"
+    },
+    {
+      "kod": "657",
+      "ad": "657 sayılı Devlet Memurları Kanunu",
+      "grup": "Ortak",
+      "bolumler": [
+        "657:temel",
+        "657:disiplin"
+      ],
+      "maddeSayisi": 374,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "5176",
+      "ad": "5176 sayılı Kanun ve Kamu Görevlileri Etik Davranış İlkeleri Hakkında Yönetmelik",
+      "grup": "Ortak · Etik",
+      "bolumler": [
+        "ortak:etik"
+      ],
+      "maddeSayisi": 44,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "5235",
+      "ad": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, Görev ve Yetkileri H.K.",
+      "grup": "Ortak & Alan · Yargı Örgütü",
+      "bolumler": [
+        "yargi:komisyon-orgut",
+        "5235:adli-yargi"
+      ],
+      "maddeSayisi": 65,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "2576",
+      "ad": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve Görevleri H.K.",
+      "grup": "Ortak & Alan · Yargı Örgütü",
+      "bolumler": [
+        "yargi:komisyon-orgut",
+        "2576:bim-idare-vergi"
+      ],
+      "maddeSayisi": 48,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "uyap-hukuk-ceza",
+      "ad": "UYAP Hükümleri: HMK m.445, CMK m.38/A, Adli & İdari Yazı İşleri Yön. m.5",
+      "grup": "Ortak · UYAP",
+      "bolumler": [
+        "uyap:ortak"
+      ],
+      "maddeSayisi": 265,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "5018",
+      "ad": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+      "grup": "Ortak & Alan · Mali",
+      "bolumler": [
+        "5018:mali"
+      ],
+      "maddeSayisi": 117,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "5070",
+      "ad": "5070 sayılı Elektronik İmza Kanunu",
+      "grup": "Alan · Bilişim",
+      "bolumler": [
+        "5070:e-imza"
+      ],
+      "maddeSayisi": 28,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "segbis-ceza",
+      "ad": "Ceza Muhakemesinde Ses ve Görüntü Bilişim Sisteminin Kullanılması Hakkında Yönetmelik",
+      "grup": "Alan · SEGBİS",
+      "bolumler": [
+        "segbis:ceza"
+      ],
+      "maddeSayisi": 25,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "segbis-hukuk",
+      "ad": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+      "grup": "Alan · SEGBİS",
+      "bolumler": [
+        "segbis:hukuk"
+      ],
+      "maddeSayisi": 20,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "resmi-yazisma",
+      "ad": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik ve Kılavuzu",
+      "grup": "Alan · Yazışma",
+      "bolumler": [
+        "ortak:yazisma"
+      ],
+      "maddeSayisi": 40,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5"
+    },
+    {
+      "kod": "7201",
+      "ad": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+      "grup": "Alan · Tebligat",
+      "bolumler": [
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali",
+        "7201:cezai"
+      ],
+      "maddeSayisi": 71,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3"
+    },
+    {
+      "kod": "uets-yon",
+      "ad": "Elektronik Tebligat Yönetmeliği (UETS)",
+      "grup": "Alan · Tebligat",
+      "bolumler": [
+        "7201:elektronik"
+      ],
+      "maddeSayisi": 34,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "4982",
+      "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu",
+      "grup": "Alan · Memur/Vatandaş",
+      "bolumler": [
+        "4982:bilgi-edinme"
+      ],
+      "maddeSayisi": 33,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "3071",
+      "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
+      "grup": "Alan · Memur/Vatandaş",
+      "bolumler": [
+        "3071:dilekce"
+      ],
+      "maddeSayisi": 12,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "adalet-disiplin",
+      "ad": "Adalet Bakanlığı Disiplin Yönetmeliği",
+      "grup": "Alan · Bakanlık Personeli",
+      "bolumler": [
+        "adalet:disiplin-yonetmeligi"
+      ],
+      "maddeSayisi": 42,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23479&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "adalet-gys",
+      "ad": "Adalet Bakanlığı Personeli Görevde Yükselme ve Ünvan Değişikliği Yönetmeliği",
+      "grup": "Alan · Bakanlık Personeli",
+      "bolumler": [
+        "adalet:gys-yonetmeligi"
+      ],
+      "maddeSayisi": 36,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9468&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "adalet-atama",
+      "ad": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+      "grup": "Alan · Bakanlık Personeli",
+      "bolumler": [
+        "adalet:sinav-atama-nakil"
+      ],
+      "maddeSayisi": 66,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "492",
+      "ad": "492 sayılı Harçlar Kanunu (Birinci ve Üçüncü Kısım)",
+      "grup": "Alan · Yazı İşleri & Harç",
+      "bolumler": [
+        "492:harclar"
+      ],
+      "maddeSayisi": 160,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "adli-yazi",
+      "ad": "Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri ile C.B. İdari ve Yazı İşleri Yönetmeliği",
+      "grup": "Alan · Yazı İşleri",
+      "bolumler": [
+        "adli:yazi-isleri-yonetmeligi",
+        "yargi:komisyon-orgut"
+      ],
+      "maddeSayisi": 265,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "idari-yazi",
+      "ad": "Bölge İdare, İdare ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Yönetmeliği",
+      "grup": "Alan · Yazı İşleri",
+      "bolumler": [
+        "idari:yazi-isleri-yonetmeligi",
+        "yargi:komisyon-orgut"
+      ],
+      "maddeSayisi": 101,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "5271",
+      "ad": "5271 sayılı Ceza Muhakemesi Kanunu (Ek-2/D ve Ek-2/G kapsamındaki kısım/bölümler)",
+      "grup": "Alan · Usul",
+      "bolumler": [
+        "5271:koruma-arama",
+        "5271:yazi-isleri-kapsam"
+      ],
+      "maddeSayisi": 357,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "6100",
+      "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu (Ek-2/D kapsamındaki kısım/bölümler)",
+      "grup": "Alan · Usul",
+      "bolumler": [
+        "6100:usul"
+      ],
+      "maddeSayisi": 449,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "2577",
+      "ad": "2577 sayılı İdari Yargılama Usulü Kanunu (1. Bölüm; Ek-2/D için 1–3. Bölümler)",
+      "grup": "Alan · İdari Yargı",
+      "bolumler": [
+        "2577:birinci-bolum",
+        "2577:ikinci-ucuncu-bolum"
+      ],
+      "maddeSayisi": 84,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "5275",
+      "ad": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. (Ek-2/D kapsamı)",
+      "grup": "Alan · İnfaz",
+      "bolumler": [
+        "5275:infaz"
+      ],
+      "maddeSayisi": 138,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "4734",
+      "ad": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+      "grup": "Alan · Mali & İhale",
+      "bolumler": [
+        "4734:kamu-ihale",
+        "4735:ihale-sozlesme"
+      ],
+      "maddeSayisi": 107,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "6245",
+      "ad": "6245 sayılı Harcırah Kanunu",
+      "grup": "Alan · Mali",
+      "bolumler": [
+        "6245:harcirah"
+      ],
+      "maddeSayisi": 73,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3"
+    },
+    {
+      "kod": "adli-destek",
+      "ad": "Adli Destek ve Mağdur Hizmetleri Yönetmeliği & 63 sayılı CBK",
+      "grup": "Alan · Mağdur Hizmetleri",
+      "bolumler": [
+        "adli-destek:yonetmelik",
+        "63cbk:suctan-magdurlar"
+      ],
+      "maddeSayisi": 21,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5"
+    },
+    {
+      "kod": "5395",
+      "ad": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetmelikleri",
+      "grup": "Alan · Çocuk Hukuku",
+      "bolumler": [
+        "5395:cocuk-koruma"
+      ],
+      "maddeSayisi": 63,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "4787-6284",
+      "ad": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖNİM/Takip Yönetmelikleri",
+      "grup": "Alan · Aile & Kadın",
+      "bolumler": [
+        "4787:aile-mahkemeleri",
+        "6284:kadina-siddet"
+      ],
+      "maddeSayisi": 26,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "7126-5188",
+      "ad": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramaları Yönetmeliği",
+      "grup": "Alan · Koruma & Güvenlik",
+      "bolumler": [
+        "7126:sivil-savunma",
+        "5188:ozel-guvenlik",
+        "adli:onleme-aramalari"
+      ],
+      "maddeSayisi": 32,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "6331",
+      "ad": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu",
+      "grup": "ÜDS · Teknik İSG",
+      "bolumler": [
+        "uds:isg"
+      ],
+      "maddeSayisi": 52,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "4735",
+      "ad": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+      "grup": "Alan · Mali & İhale",
+      "bolumler": [
+        "4735:ihale-sozlesme"
+      ],
+      "maddeSayisi": 51,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "4787",
+      "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
+      "grup": "Alan · Aile & Kadın",
+      "bolumler": [
+        "4787:aile-mahkemeleri"
+      ],
+      "maddeSayisi": 13,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "7126",
+      "ad": "7126 sayılı Sivil Savunma Kanunu",
+      "grup": "Alan · Koruma & Güvenlik",
+      "bolumler": [
+        "7126:sivil-savunma"
+      ],
+      "maddeSayisi": 79,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7126&MevzuatTur=1&MevzuatTertip=3"
+    },
+    {
+      "kod": "5176-kanun",
+      "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun",
+      "grup": "Ortak · Etik",
+      "bolumler": [
+        "ortak:etik"
+      ],
+      "maddeSayisi": 11,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "tebligat-yon",
+      "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+      "grup": "Alan · Tebligat",
+      "bolumler": [
+        "7201:genel",
+        "7201:usul",
+        "7201:ozel",
+        "7201:kaza-idari-mali"
+      ],
+      "maddeSayisi": 82,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15828&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "onleme-arama-yon",
+      "ad": "Adlî ve Önleme Aramaları Yönetmeliği",
+      "grup": "Alan · Koruma & Güvenlik",
+      "bolumler": [
+        "adli:onleme-aramalari"
+      ],
+      "maddeSayisi": 35,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8203&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "adli-destek-yon",
+      "ad": "Adlî Destek ve Mağdur Hizmetleri Yönetmeliği",
+      "grup": "Alan · Mağdur Hizmetleri",
+      "bolumler": [
+        "adli-destek:yonetmelik"
+      ],
+      "maddeSayisi": 107,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38565&MevzuatTur=7&MevzuatTertip=5"
+    }
+  ]
+}

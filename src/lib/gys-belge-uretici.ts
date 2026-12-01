@@ -41,6 +41,14 @@ export interface KartKaydi {
   surum: string;
 }
 
+export interface MevzuatMaddeKaydi {
+  id: string;
+  no: string;
+  baslik: string;
+  kapsam?: string;
+  fikralar: string[];
+}
+
 export interface MevzuatKaydi {
   kod: string;
   ad: string;
@@ -48,6 +56,9 @@ export interface MevzuatKaydi {
   bolumler: string[];
   surum: string;
   url: string;
+  mevzuatUrl?: string;
+  maddeSayisi?: number;
+  maddeler?: MevzuatMaddeKaydi[];
 }
 
 export interface BelgeBaglam {
@@ -98,6 +109,14 @@ tbody tr:nth-child(even){background:#f8fafc;}
 .haplar{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:12px;}
 .hap{border:1px solid #334155;padding:3px 6px;display:flex;justify-content:space-between;font-size:8.5pt;border-radius:3px;}
 .gerekce{break-inside:avoid;border:1px solid #94a3b8;border-left:3px solid #0f172a;padding:6px 8px;margin-bottom:7px;font-size:8.6pt;}
+.mev-bolum{page-break-before:always;padding-top:4px;}
+.mev-bolum__bas{border:1.5px solid #0f172a;border-left:5px solid #991b1b;background:#f8fafc;padding:9px 12px;border-radius:4px;margin-bottom:10px;}
+.mev-bolum__bas h2{margin:0 0 3px;font-size:11.5pt;color:#0f172a;}
+.mev-bolum__bas p{margin:0;font-size:8.3pt;color:#334155;}
+.mev-madde{margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid #e2e8f0;break-inside:avoid-page;}
+.mev-madde__baslik{margin:0 0 3px;font-size:9.6pt;font-weight:700;color:#0f172a;}
+.mev-madde__kapsam{margin:0 0 2px;font-size:7.8pt;color:#64748b;}
+.mev-madde p{margin:0 0 3px;font-size:9pt;line-height:1.45;text-align:justify;}
 .alt{margin-top:16px;padding-top:8px;border-top:1px solid #64748b;display:flex;justify-content:space-between;font-size:8pt;color:#475569;flex-wrap:wrap;gap:8px;}
 @media print{body{padding:0;}.ust,.uyari,th,.kart__ipucu{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
 @media (max-width:640px){.sutunlar{column-count:1;}.kartlar{grid-template-columns:1fr;}.haplar{grid-template-columns:repeat(4,1fr);}}
@@ -136,6 +155,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
   if (!mevzuatlar.length) {
     return kabuk(`${baglam.kategoriAd} — Sınav Mevzuatı`, baglam, `<div class="uyari">Bu genel konu/kategori için doğrudan tanımlı mevzuat metni bulunmamaktadır.</div>`);
   }
+  const toplamMadde = mevzuatlar.reduce((t, m) => t + (m.maddeler?.length ?? m.maddeSayisi ?? 0), 0);
   const rows = mevzuatlar
     .map(
       (m, i) => `<tr>
@@ -143,18 +163,44 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
         <td><strong>${esc(m.kod)}</strong></td>
         <td>${esc(m.ad)}</td>
         <td>${esc(m.grup)}</td>
-        <td>${esc(m.surum)}</td>
-        <td><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.url)}</a></td>
+        <td>${m.maddeler?.length ? `${m.maddeler.length} madde` : esc(m.surum)}</td>
+        <td><a href="${esc(m.mevzuatUrl || m.url)}" target="_blank" rel="noopener">${esc(m.mevzuatUrl || m.url)}</a></td>
       </tr>`
     )
     .join('');
+
+  const tamMetinler = mevzuatlar
+    .filter((m) => Array.isArray(m.maddeler) && m.maddeler.length > 0)
+    .map((m) => {
+      const maddeHtml = (m.maddeler ?? [])
+        .map((mad) => {
+          const bas = mad.baslik && mad.baslik !== `Madde ${mad.no}` ? `Madde ${mad.no} · ${mad.baslik}` : `Madde ${mad.no}`;
+          const fks = (mad.fikralar ?? []).map((f) => `<p>${esc(f)}</p>`).join('');
+          return `<article class="mev-madde">
+            ${mad.kapsam ? `<p class="mev-madde__kapsam">${esc(mad.kapsam)}</p>` : ''}
+            <h3 class="mev-madde__baslik">${esc(bas)}</h3>
+            ${fks}
+          </article>`;
+        })
+        .join('');
+      return `<section class="mev-bolum" data-mev-kod="${esc(m.kod)}">
+        <div class="mev-bolum__bas">
+          <h2>${esc(m.kod)} · ${esc(m.ad)}</h2>
+          <p><strong>${m.maddeler?.length ?? 0} madde</strong> · Kaynak: <a href="${esc(m.mevzuatUrl || m.url)}" target="_blank" rel="noopener">${esc(m.mevzuatUrl || m.url)}</a> · Hazırlayan: <a href="https://gys.657.com.tr/">gys.657.com.tr</a></p>
+        </div>
+        ${maddeHtml}
+      </section>`;
+    })
+    .join('');
+
   const icerik = `
-    <div class="uyari"><strong>Kapsam Notu:</strong> Bu liste 20.08.2025 Adalet Bakanlığı PGM ilanı esas alınarak kategorinize göre süzülmüştür (${mevzuatlar.length} mevzuat). Yürürlükteki güncel değişiklikler için her satırdaki resmî mevzuat.gov.tr bağlantısını açabilirsiniz.</div>
+    <div class="uyari"><strong>Baskıya Hazır Tam Metin Kitapçık:</strong> Bu kitapçık 20.08.2025 Adalet Bakanlığı PGM ilanı esas alınarak <strong>${esc(baglam.kategoriAd)}</strong> kategorisine göre süzülmüş <strong>${mevzuatlar.length} mevzuat</strong>${toplamMadde > 0 ? ` ve <strong>${toplamMadde.toLocaleString('tr-TR')} madde</strong> tam metnini` : ''} içerir. A4 yazıcı çıktısı almaya uygundur (<a href="https://657.com.tr/">657.com.tr</a> · <a href="https://gys.657.com.tr/">gys.657.com.tr</a>).</div>
     <table>
-      <thead><tr><th>#</th><th>Kod</th><th>Mevzuat Adı</th><th>Grup</th><th>İlan Sürümü</th><th>Resmî Mevzuat Bağlantısı</th></tr></thead>
+      <thead><tr><th>#</th><th>Kod</th><th>Mevzuat Adı</th><th>Grup</th><th>Kapsam</th><th>Resmî Mevzuat Bağlantısı</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>`;
-  return kabuk(`${baglam.kategoriAd} — Tüm Sınav Mevzuatı`, baglam, icerik);
+    </table>
+    ${tamMetinler}`;
+  return kabuk(`${baglam.kategoriAd} — Tüm Sınav Mevzuatı Kitapçığı`, baglam, icerik);
 }
 
 export function surelerTablosuHtml(sureler: SureKaydi[], baglam: BelgeBaglam): string {
