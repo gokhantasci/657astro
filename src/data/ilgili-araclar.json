@@ -30,6 +30,7 @@
   "kira-artis": ["enflasyon-orani", "faiz"],
   "faiz": ["kira-artis", "kidem-ihbar", "enflasyon-orani"],
   "konsolosluk": ["almanya-posta", "bosanma-karari"],
-  "almanya-posta": ["konsolosluk"]
+  "almanya-posta": ["konsolosluk"],
+  "alternatif-cozum-suclari": ["byu", "mini-mevzuat", "kesinlesme", "cmk-tarife", "hukuki-sure"]
  }
 }

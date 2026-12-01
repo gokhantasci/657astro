@@ -30,7 +30,7 @@ const digerBaglantilar=anasayfa.baglantilar.filter(a=>!hizliYollar.has(a.yol));
 const ILK = 5;
 const kaynaklar = [...new Set([...siraliHaberler.map(h => h.source),'Personel'])];
 const personelDurumlari=haberAkisi.kaynaklar.filter(k=>k.kaynak==='Personel');
-const kaynakSinifi = (k: string) => k.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/[^a-z0-9]/g, '');
+const kaynakSinifi = (k: string) => k.toLocaleLowerCase('tr-TR').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]/g, '');
 const yazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 10);
 
 const kat = guncelKatsayilar();

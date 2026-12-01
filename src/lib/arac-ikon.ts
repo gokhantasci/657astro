@@ -70,6 +70,7 @@ const ARAC_IKON: Record<string, string> = {
   'aaut-tarife': 'scale',
   'cmk-tarife': 'scale',
   'yargi-haritasi': 'map',
+  'alternatif-cozum-suclari': 'scale',
   'gunes-dogus-batis': 'sun',
   'icra-masrafi': 'gavel',
   'garameten-paylastirma': 'percent',

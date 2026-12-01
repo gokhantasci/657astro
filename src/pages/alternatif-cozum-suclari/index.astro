@@ -1,0 +1,339 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ayarlar } from '../../lib/settings';
+import veri from '../../data/alternatif-cozum-suclari.json';
+
+const site = ayarlar.site.url;
+const path = '/alternatif-cozum-suclari/';
+const suclar = veri.suclar;
+const ozet = veri.ozet;
+const ilkEllisi = suclar.slice(0, 50);
+
+const kanunHaritasi = new Map<string, { no: string; ad: string; adet: number }>();
+for (const s of suclar) {
+  const prev = kanunHaritasi.get(s.kanunNo);
+  if (prev) prev.adet++;
+  else kanunHaritasi.set(s.kanunNo, { no: s.kanunNo, ad: s.kanunAd, adet: 1 });
+}
+const kanunListesi = [...kanunHaritasi.values()].sort((a, b) => {
+  if (a.no === '5237') return -1;
+  if (b.no === '5237') return 1;
+  return Number(a.no) - Number(b.no);
+});
+
+const keywords = ['uzlaştırma kapsamındaki suçlar', 'seri muhakeme suçları', 'basit yargılama suçları'];
+const title = 'Basit Yargılama, Seri Muhakeme ve Uzlaştırma Suçları (Tek Tablo 2026)';
+const description = `Adalet Bakanlığı Alternatif Çözümler Daire Başkanlığı resmî listelerinden birleştirilen ${ozet.toplamSatir} suç kaydı (${ozet.basitSayisi} basit yargılama, ${ozet.seriSayisi} seri muhakeme, ${ozet.uzlasmaToplam} uzlaştırma): tek bakışta usul karşılaştırması ve anlık arama.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Basit Yargılama, Seri Muhakeme ve Uzlaştırma Suçları', item: `${site}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Basit Yargılama, Seri Muhakeme ve Uzlaştırma Suç Listesi',
+    url: `${site}${path}`,
+    applicationCategory: 'ReferenceApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    description,
+    keywords: keywords.join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'tr-TR',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Bir suçun basit yargılama, seri muhakeme veya uzlaştırma kapsamında olduğu tek tabloda nasıl görülür?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Bu sayfada Adalet Bakanlığı Alternatif Çözümler Daire Başkanlığı tarafından yayımlanan Basit Yargılama (${ozet.basitSayisi} kayıt), Seri Muhakeme (${ozet.seriSayisi} kayıt) ve Uzlaştırma (${ozet.uzlasmaYetiskinSsc} yetişkin+SSÇ, ${ozet.uzlasmaSadeceSsc} ek sadece SSÇ) tabloları kanun ve madde bazında birleştirilmiştir. Suç adı, kanun numarası veya madde numarası yazarak tek satırda tüm usulleri görebilirsiniz.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Aynı suç hem uzlaştırma hem basit yargılama kapsamında olabilir mi?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Evet. Örneğin TCK m. 86/2 (kasten yaralamanın basit hâli) ve m. 89/1 (taksirle yaralama) gibi ${ozet.cokluUsul} suç kaydı resmî listelere göre birden fazla alternatif/özel yargılama usulü sütununda yer almaktadır. Tabloda "Birden Fazla Usul" filtresiyle bunları ayrı listeleyebilirsiniz.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Yetişkin+SSÇ uzlaştırması ile Sadece SSÇ uzlaştırması arasındaki fark nedir?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `CMK m. 253/1 kapsamındaki suçlarda hem yetişkin şüpheliler hem suça sürüklenen çocuklar (SSÇ) hakkında uzlaştırma uygulanabilir (${ozet.uzlasmaYetiskinSsc} madde/fıkra). Üst sınırı 3 yılı geçmeyen diğer suçlar ise yalnızca suça sürüklenen çocuklar bakımından uzlaştırma kapsamındadır (${ozet.uzlasmaSadeceSsc} ek madde/fıkra).`,
+        },
+      },
+    ],
+  },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={keywords}>
+ <header class="portal-sayfa-basligi">
+  <div class="container">
+   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#yargi">Yargı ve süreler</a><span aria-hidden="true">/</span><span aria-current="page">Alternatif Çözüm Suçları</span></nav>
+   <div class="portal-sayfa-basligi__satir">
+    <div class="dir__head">
+     <h1>Basit Yargılama, Seri Muhakeme ve Uzlaştırma Suçları</h1>
+     <p>Adalet Bakanlığı Alternatif Çözümler Daire Başkanlığı resmî listelerinden birleştirilen {ozet.toplamSatir} suç/fıkra kaydı: tek satırda usul karşılaştırması veya ayrı filtreleme.</p>
+    </div>
+   </div>
+  </div>
+ </header>
+
+ <div class="container page" data-alternatif-suclar>
+  <section class="ac-ozet" aria-label="Usul özet sayıları">
+   <button type="button" class="ac-kart" data-ac-kart="hepsi" aria-pressed="true">
+    <span class="ac-kart__etiket">Tüm Suç Kayıtları</span>
+    <strong class="num ac-kart__sayi">{ozet.toplamSatir}</strong>
+    <small>{ozet.kanunSayisi} kanun · tek tablo</small>
+   </button>
+   <button type="button" class="ac-kart ac-kart--basit" data-ac-kart="basit" aria-pressed="false">
+    <span class="ac-kart__etiket">Basit Yargılama</span>
+    <strong class="num ac-kart__sayi">{ozet.basitSayisi}</strong>
+    <small>CMK m. 251 · adli para / ≤ 2 yıl</small>
+   </button>
+   <button type="button" class="ac-kart ac-kart--seri" data-ac-kart="seri" aria-pressed="false">
+    <span class="ac-kart__etiket">Seri Muhakeme</span>
+    <strong class="num ac-kart__sayi">{ozet.seriSayisi}</strong>
+    <small>CMK m. 250 · katalog 5 kanun</small>
+   </button>
+   <button type="button" class="ac-kart ac-kart--uzlasma" data-ac-kart="yetiskin_ve_ssc" aria-pressed="false">
+    <span class="ac-kart__etiket">Uzlaştırma (Yetişkin+SSÇ)</span>
+    <strong class="num ac-kart__sayi">{ozet.uzlasmaYetiskinSsc}</strong>
+    <small>CMK m. 253/1 kapsamı</small>
+   </button>
+   <button type="button" class="ac-kart ac-kart--ssc" data-ac-kart="sadece_ssc" aria-pressed="false">
+    <span class="ac-kart__etiket">Uzlaştırma (Sadece SSÇ)</span>
+    <strong class="num ac-kart__sayi">{ozet.uzlasmaSadeceSsc}</strong>
+    <small>CMK m. 253/3-son · çocuklara özgü</small>
+   </button>
+   <button type="button" class="ac-kart ac-kart--coklu" data-ac-kart="coklu" aria-pressed="false">
+    <span class="ac-kart__etiket">Birden Fazla Usul</span>
+    <strong class="num ac-kart__sayi">{ozet.cokluUsul}</strong>
+    <small>Ortak kapsama giren suçlar</small>
+   </button>
+  </section>
+
+  <section class="panel" aria-labelledby="ac-filtre-baslik" data-solid>
+   <div class="panel__head">
+    <h2 id="ac-filtre-baslik">Suç ve Usul Filtreleme</h2>
+    <button class="btn btn--quiet btn--kucuk" type="button" data-ac-sifirla>Sıfırla</button>
+   </div>
+   <div class="ac-filtre">
+    <div class="ac-arama-kutu">
+     <label for="acAra">Suç adı, kanun numarası, madde veya ceza ara</label>
+     <input id="acAra" type="search" placeholder="Örn: 86/2, tehdit, hırsızlık, 6136, trafiği..." autocomplete="off" spellcheck="false"/>
+    </div>
+    <div class="ac-seg" role="group" aria-label="Usul türü filtresi">
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="hepsi" aria-pressed="true">Tümü ({ozet.toplamSatir})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="basit" aria-pressed="false">Basit Yargılama ({ozet.basitSayisi})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="seri" aria-pressed="false">Seri Muhakeme ({ozet.seriSayisi})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="uzlasma" aria-pressed="false">Uzlaştırma Tümü ({ozet.uzlasmaToplam})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="yetiskin_ve_ssc" aria-pressed="false">Yetişkin + SSÇ ({ozet.uzlasmaYetiskinSsc})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="sadece_ssc" aria-pressed="false">Sadece SSÇ ({ozet.uzlasmaSadeceSsc})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-usul="coklu" aria-pressed="false">Birden Fazla Usul ({ozet.cokluUsul})</button>
+    </div>
+    <div class="maas-form__grid">
+     <div class="maas-alan">
+      <label for="acKanun">Kanun</label>
+      <select id="acKanun" name="acKanun">
+       <option value="">Tüm kanunlar ({kanunListesi.length} kanun)</option>
+       {kanunListesi.map((k) => <option value={k.no}>{k.ad} ({k.adet})</option>)}
+      </select>
+     </div>
+     <div class="maas-alan">
+      <label for="acSikayet">Şikâyet durumu (uzlaştırma tablosundan)</label>
+      <select id="acSikayet" name="acSikayet">
+       <option value="hepsi">Tümü</option>
+       <option value="evet">Şikâyete tabi (Evet / Koşullu)</option>
+       <option value="hayir">Resen soruşturulan (Hayır)</option>
+      </select>
+     </div>
+    </div>
+    <p class="ac-durum" role="status" data-ac-durum>{ozet.toplamSatir} suçtan 1–{ilkEllisi.length} arası gösteriliyor.</p>
+   </div>
+  </section>
+
+  <section class="panel" aria-labelledby="ac-tablo-baslik" data-solid>
+   <div class="panel__head">
+    <h2 id="ac-tablo-baslik">Birleşik Usul Karşılaştırma Tablosu</h2>
+    <a href="/basit-yargilama-seri-muhakeme-ve-uzlastirma-suclari-tek-tabloda/">İlgili duyuru ve rehber →</a>
+   </div>
+   <div class="maas-tablo" tabindex="0" role="region" aria-labelledby="ac-tablo-baslik">
+    <table class="grid grid--sayi veri-tablo veri-tablo--metin ac-tablo">
+     <thead>
+      <tr>
+       <th scope="col">Kanun / Madde</th>
+       <th scope="col" class="metin">Suçun Adı</th>
+       <th scope="col">Basit Yargılama</th>
+       <th scope="col">Seri Muhakeme</th>
+       <th scope="col">Uzlaştırma</th>
+       <th scope="col">Şikâyet</th>
+       <th scope="col" class="metin">Kanunda Öngörülen Ceza</th>
+      </tr>
+     </thead>
+     <tbody data-ac-rows>
+      {ilkEllisi.map((s) => (
+       <tr>
+        <th scope="row">
+         <strong class="num">{s.kanunNo} m. {s.madde}</strong>
+         <small class="ac-kanun-alt">{s.kanunAd.replace(/^\d+\s+sayılı\s+/i, '')}</small>
+        </th>
+        <td data-etiket="Suçun Adı"><span class="ac-suc-ad">{s.sucAdi}</span></td>
+        <td class="ac-usl" data-etiket="Basit Yargılama">
+         <span class={`ac-rozet ${s.basit ? 'ac-rozet--basit' : 'ac-rozet--yok'}`}>{s.basit ? 'Tabi (CMK 251)' : '—'}</span>
+        </td>
+        <td class="ac-usl" data-etiket="Seri Muhakeme">
+         <span class={`ac-rozet ${s.seri ? 'ac-rozet--seri' : 'ac-rozet--yok'}`}>{s.seri ? 'Tabi (CMK 250)' : '—'}</span>
+        </td>
+        <td class="ac-usl" data-etiket="Uzlaştırma">
+         <span class={`ac-rozet ${s.uzlasma === 'yetiskin_ve_ssc' ? 'ac-rozet--uzlasma' : s.uzlasma === 'sadece_ssc' ? 'ac-rozet--ssc' : 'ac-rozet--yok'}`}>
+          {s.uzlasma === 'yetiskin_ve_ssc' ? 'Yetişkin + SSÇ' : s.uzlasma === 'sadece_ssc' ? 'Sadece SSÇ' : '—'}
+         </span>
+        </td>
+        <td class="ac-sikayet" data-etiket="Şikâyet">{s.sikayet ?? '—'}</td>
+        <td class="ac-ceza" data-etiket="Kanunda Öngörülen Ceza">{s.ceza ?? '—'}</td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+   </div>
+   <nav class="teftis-pager" aria-label="Suç listesi sayfaları" data-ac-pager>
+    <button type="button" class="btn btn--quiet btn--kucuk" data-ac-onceki disabled>Önceki</button>
+    <span class="num" data-ac-sayfa>1 / {Math.ceil(ozet.toplamSatir / 50)} · {ozet.toplamSatir} kayıt</span>
+    <div class="ac-pager-sag">
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-tumunu>Tümünü göster ({ozet.toplamSatir})</button>
+     <button type="button" class="btn btn--quiet btn--kucuk" data-ac-sonraki>Sonraki</button>
+    </div>
+   </nav>
+  </section>
+
+  <section class="panel" data-solid>
+   <div class="panel__head">
+    <h2>Resmî Kaynaklar ve İlgili Araçlar</h2>
+    <a href="/kurum-haberleri/alternatif-cozumler/">Alternatif Çözümler duyuruları →</a>
+   </div>
+   <div class="prose prose--kisa">
+    <ul>
+     {veri.kaynaklar.map((k) => (
+      <li>
+       <strong>{k.ad}</strong> ({k.kayitSayisi} resmî satır):
+       <a href={k.sayfaUrl} target="_blank" rel="noopener noreferrer">Resmî sayfa ↗</a> ·
+       <a href={k.pdfUrl} target="_blank" rel="noopener noreferrer">Resmî PDF ↗</a>
+      </li>
+     ))}
+    </ul>
+    <p><strong>İlgili 657.com.tr araçları:</strong> <a href="/mevzuat/">Mini Ceza Mevzuatı (Seri, Basit, Uzlaşma İkonlu Kanun Okuyucu)</a> · <a href="/byu/">Basit Yargılama Usulü Süre Kontrolü</a> · <a href="/kesinlesme/">Kesinleşme Tarihi Hesabı</a> · <a href="/kurum-haberleri/alternatif-cozumler/">Alternatif Çözümler Duyuru Arşivi</a></p>
+    <p><small>Not: Tablo Adalet Bakanlığı Ceza İşleri Genel Müdürlüğü Alternatif Çözümler Daire Başkanlığı resmî PDF dokümanlarından derlenmiştir; bireysel olaylarda güncel kanun değişikliği (özellikle CMK m. 250, 251, 253 ve nitelikli hâl fıkraları) esas alınır.</small></p>
+   </div>
+  </section>
+ </div>
+
+ <script type="application/json" id="ac-veri" set:html={JSON.stringify(suclar).replace(/</g, '\\u003c')}/>
+</Layout>
+<script>import '../../scripts/alternatif-cozum-suclari';</script>
+
+<style>
+ .ac-ozet {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+   gap: var(--space-sm);
+ }
+ .ac-kart {
+   display: grid;
+   gap: 4px;
+   text-align: left;
+   padding: var(--space-md);
+   border: 1px solid var(--color-grid-strong);
+   border-radius: var(--radius-card);
+   background: var(--color-paper-2);
+   color: var(--color-ink);
+   cursor: pointer;
+   transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+ }
+ .ac-kart:hover {
+   border-color: var(--color-accent);
+   background: var(--color-paper-3);
+ }
+ .ac-kart[aria-pressed="true"] {
+   border-color: var(--color-accent);
+   box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 30%, transparent);
+   background: var(--color-paper-3);
+ }
+ .ac-kart__etiket { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2); }
+ .ac-kart__sayi { font: 700 var(--text-2xl)/1.1 var(--font-display); }
+ .ac-kart small { font-size: var(--text-xs); color: var(--color-muted); }
+
+ .ac-filtre { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+ .ac-arama-kutu { display: grid; gap: var(--space-2xs); }
+ .ac-arama-kutu label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
+ .ac-arama-kutu input {
+   width: 100%;
+   min-height: 46px;
+   padding: var(--space-xs) var(--space-md);
+   border: 1px solid var(--color-rule);
+   border-radius: var(--radius-pill);
+   background: var(--color-paper-2);
+   color: var(--color-ink);
+   font: inherit;
+ }
+ .ac-seg { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+ .ac-seg button[aria-pressed="true"] {
+   background: var(--color-ink);
+   border-color: var(--color-ink);
+   color: var(--color-paper-2);
+ }
+ .ac-durum { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+ .grid--sayi.ac-tablo thead th,
+ .grid--sayi.ac-tablo tbody td { text-align: left; }
+ .grid--sayi.ac-tablo thead th:nth-child(3),
+ .grid--sayi.ac-tablo thead th:nth-child(4),
+ .grid--sayi.ac-tablo thead th:nth-child(5),
+ .grid--sayi.ac-tablo td.ac-usl { text-align: center; }
+ .grid--sayi.ac-tablo tbody th { min-width: 10.5rem; white-space: normal; }
+ .ac-kanun-alt { display: block; margin-top: 2px; font-size: var(--text-xs); font-weight: 400; color: var(--color-muted); line-height: 1.3; }
+ .ac-suc-ad { font-weight: 500; color: var(--color-ink); }
+ .ac-ceza { font-size: var(--text-xs); color: var(--color-ink-2); min-width: 14rem; }
+ .ac-sikayet { font-size: var(--text-xs); white-space: nowrap; }
+ .ac-bos { text-align: center !important; padding: var(--space-xl) !important; color: var(--color-muted); }
+
+ .ac-rozet {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   padding: 2px 8px;
+   border-radius: var(--radius-filter);
+   font-size: var(--text-xs);
+   font-weight: 600;
+   white-space: nowrap;
+   border: 1px solid transparent;
+ }
+ .ac-rozet--basit { background: color-mix(in oklab, var(--color-green) 14%, var(--color-paper-2)); color: var(--color-green); border-color: color-mix(in oklab, var(--color-green) 35%, transparent); }
+ .ac-rozet--seri { background: color-mix(in oklab, oklch(0.62 0.16 55) 15%, var(--color-paper-2)); color: oklch(0.45 0.14 45); border-color: color-mix(in oklab, oklch(0.62 0.16 55) 35%, transparent); }
+ .ac-rozet--uzlasma { background: color-mix(in oklab, oklch(0.55 0.15 250) 14%, var(--color-paper-2)); color: oklch(0.42 0.14 250); border-color: color-mix(in oklab, oklch(0.55 0.15 250) 35%, transparent); }
+ .ac-rozet--ssc { background: color-mix(in oklab, oklch(0.55 0.16 320) 14%, var(--color-paper-2)); color: oklch(0.42 0.15 320); border-color: color-mix(in oklab, oklch(0.55 0.16 320) 35%, transparent); }
+ .ac-rozet--yok { color: var(--color-muted); font-weight: 400; }
+ :global(html[data-theme="dark"]) .ac-rozet--seri { color: oklch(0.82 0.12 65); }
+ :global(html[data-theme="dark"]) .ac-rozet--uzlasma { color: oklch(0.82 0.12 245); }
+ :global(html[data-theme="dark"]) .ac-rozet--ssc { color: oklch(0.82 0.12 320); }
+
+ .ac-pager-sag { display: flex; gap: var(--space-xs); align-items: center; }
+
+ @media (max-width: 40rem) {
+   .ac-filtre { padding: var(--space-md); }
+   .teftis-pager { flex-wrap: wrap; }
+ }
+</style>

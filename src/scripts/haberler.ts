@@ -19,7 +19,7 @@ if(panel){
   if(!h||typeof h!=='object')return false;const x=h as Haber;
   if(typeof x.title!=='string'||!x.title.trim()||!radios.some(r=>r.value===x.source)||typeof x.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||typeof x.url!=='string'||(x.source!=='Personel'&&yayinDisi(x.title)))return false;
   if(x.source==='Personel'&&(typeof x.institution!=='string'||!x.institution.trim()))return false;
-  try{const u=new URL(x.url);return u.protocol==='https:'&&['adalet.gov.tr','hsk.gov.tr','uyap.gov.tr'].some(host=>u.hostname===host||u.hostname.endsWith('.'+host));}catch{return false;}
+  try{const u=new URL(x.url);return u.protocol==='https:'&&['adalet.gov.tr','hsk.gov.tr','uyap.gov.tr','resmigazete.gov.tr'].some(host=>u.hostname===host||u.hostname.endsWith('.'+host));}catch{return false;}
  };
  const satir=(h:Haber)=>{
   const li=document.createElement('li');li.dataset.kaynak=h.source;

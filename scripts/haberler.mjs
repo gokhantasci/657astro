@@ -28,6 +28,7 @@ export const KAYNAKLAR = [
   { ad: 'Bilirkişilik', url: 'https://bilirkisilik.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
   { ad: 'BİGM', url: 'https://bigm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
   { ad: 'UYAP', url: 'https://uyap.gov.tr/Arsiv/yazi', ayristirici: 'hsk' },
+  { ad: 'Alternatif Çözümler', url: 'https://alternatifcozumler.adalet.gov.tr/Home/Duyurular/2', ayristirici: 'duyuru-tablo' },
 ];
 
 const varlik = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -42,7 +43,7 @@ const metin = n => {
 const temiz = s => coz(metin(typeof s === 'string' ? { type: TEXT_NODE, value: s } : s)).replace(/\s+/g, ' ').trim();
 
 // Tamamı büyük harfli başlıkları Türkçe kurala göre kelime başı büyük yazar; kısaltmalar korunur.
-const KORU = new Set(['AB', 'ABD', 'AİHM', 'AYM', 'BİGM', 'CTE', 'EDB', 'FETÖ', 'HSK', 'İİDB', 'PGM', 'TBMM', 'TCK', 'UYAP']);
+const KORU = new Set(['AB', 'ABD', 'AÇDB', 'AİHM', 'AYM', 'BİGM', 'CMK', 'CTE', 'EDB', 'FETÖ', 'HSK', 'İİDB', 'PGM', 'SSÇ', 'TBMM', 'TCK', 'UYAP']);
 const kucuk = s => s.replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr-TR');
 const kelime = w => {
   if (!w || KORU.has(w)) return w;
@@ -86,6 +87,12 @@ export function ayristir(html, kaynak, sinir=KAYNAK_BASINA) {
   } else if (kaynak.ayristirici === 'hsk') {
     for (const a of querySelectorAll(doc, 'div.arsivlist > a')) {
       out.push(kayit(querySelector(a, 'div.baslik') ?? '', a.attributes.href, querySelector(a, 'span') ?? '', kaynak));
+    }
+  } else if (kaynak.ayristirici === 'duyuru-tablo') {
+    for (const tr of querySelectorAll(doc, 'tr')) {
+      const hucreler = (tr.children ?? []).filter(c => c.type === ELEMENT_NODE && c.name === 'td');
+      const a = hucreler[2] && querySelectorAll(hucreler[2], 'a').find(x => x.attributes.href);
+      if (a) out.push(kayit(a, a.attributes.href, hucreler[1] ?? '', kaynak));
     }
   } else {
     for (const tr of querySelectorAll(doc, 'tr')) {
