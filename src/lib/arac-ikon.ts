@@ -49,6 +49,7 @@ const ARAC_IKON: Record<string, string> = {
   'gelistirme-odenegi': 'graduation',
   'emekli-yollugu': 'award',
   'geriye-donuk-faiz': 'trending',
+  'derece-kademe': 'award',
 
   // Harç ve yargılama gideri
   'yargilama-gideri': 'receipt',

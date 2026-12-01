@@ -211,6 +211,16 @@ function ozelOlgu(arac: Arac): AracOlgusu | null {
         ],
         adimlar: ['İl ve varsa ilçe seçin (ilçe boş bırakılırsa il merkezi esas alınır).', 'Sorgulamak istediğiniz tarihi veya aylık tablo dönemini belirleyin.', 'Doğuş/batış saati, saat dilimi ve TCK m. 6/1-e gece vakti sınırları anında tarayıcınızda hesaplanır.'],
       };
+    case 'derece-kademe':
+      return {
+        cumle: 'Memurun kazanılmış hak aylığı 657 sayılı Kanunun 36/A giriş ve tavan dereceleri, m. 43 I Numaralı Gösterge Cetveli, m. 64 yıllık ve 8 yıllık cezasızlık kademesi, m. 68 derece yükselmesi ve m. 84 askerlik hükümleri esas alınarak hesaplanır; memurken üst öğrenim bitirildiğinde m. 36/A-12-d emsal sınırı (142 Seri No’lu Tebliğ: yükseköğrenimde 31 Temmuz, ortaöğrenimde 30 Haziran) uygulanır.',
+        kaynak: MEVZUAT('657', '657 sayılı Devlet Memurları Kanunu'),
+        sss: [
+          { soru: 'Emsale takılma nedir ve ne zaman oluşur?', cevap: '657 sayılı Kanunun 36/A-12-d maddesi uyarınca memuriyette iken üst öğrenimi bitiren personel, aynı üst öğrenimi ara vermeden normal süresinde bitirip memuriyete giren emsalinin ulaştığı derece ve kademeyi aşamaz. Önceki öğrenim esas başlangıcınız emsalinizin mezuniyet/giriş tarihinden (yükseköğrenimde 31 Temmuz) daha eski ise aradaki süre intibakta kısıtlanır.' },
+          { soru: 'Derece veya kademe ilerlemesinin maaşa etkisi nasıl hesaplanır?', cevap: 'Ünvan seçildiğinde m. 43 aylık gösterge, ünvanın kadro derecesine bağlı ek gösterge, özel hizmet tazminatı ve ek ödeme oranları yürürlükteki katsayılarla hesaplanarak önceki ve sonraki dereceler arasındaki net TL farkı gösterilir.' },
+        ],
+        adimlar: ['Öğrenim durumunuzu, memuriyet başlangıcınızı ve varsa memurken bitirilen üst öğrenim bilgilerinizi seçin.', 'Askerlik, önceki hizmetler, aylıksız izin, disiplin cezası ve görev grubu haklarını ekleyin.', 'Ünvanınızı seçerek hem emsale takılma analizini hem de önceki/sonraki dereceler arasındaki canlı net maaş farkını inceleyin.'],
+      };
     case 'mini-mevzuat':
       return {
         cumle: 'Mini Mevzuat okuyucusu 18 temel ceza ve infaz kanununun güncel metinlerini mevzuat.gov.tr üzerinden alır; maddeler üzerinde seri muhakeme (CMK m. 250), basit yargılama (CMK m. 251), uzlaşma (CMK m. 253) ve önödeme (TCK m. 75) işaretlerini gösterir.',
