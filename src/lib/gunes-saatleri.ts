@@ -136,20 +136,31 @@ export interface YazSaatiBilgisi {
   donem?: YazSaatiDonemi;
 }
 
-/** UYAP Zaman tablosuna göre tarihin Türkiye saat dilimini ve yaz saati durumunu belirler. */
+export const SUREKLI_UTC3_BASLANGIC = '2016-03-27';
+
+/** UYAP Zaman ve Bakanlar Kurulu Kararlarına göre tarihin Türkiye saat dilimini ve yaz saati durumunu belirler. */
 export function yazSaatiDurumu(yil: number, ay: number, gun: number): YazSaatiBilgisi {
-  if (yil >= 2016) {
+  const iso = `${String(yil).padStart(4, '0')}-${String(ay).padStart(2, '0')}-${String(gun).padStart(2, '0')}`;
+  if (iso >= SUREKLI_UTC3_BASLANGIC) {
     return {
       saatDilimiFarki: 3,
       saatDilimi: 'UTC+3',
       yazSaati: true,
       surekliUtc3: true,
-      etiket: 'Sürekli UTC+3 (2016+)',
+      etiket: 'Sürekli UTC+3 (27.03.2016+)',
+    };
+  }
+  if (yil === 2016) {
+    return {
+      saatDilimiFarki: 2,
+      saatDilimi: 'UTC+2',
+      yazSaati: false,
+      surekliUtc3: false,
+      etiket: 'Kış saati (UTC+2)',
     };
   }
   const donem = yazSaatiHarita.get(yil);
   if (donem) {
-    const iso = `${String(yil).padStart(4, '0')}-${String(ay).padStart(2, '0')}-${String(gun).padStart(2, '0')}`;
     const yaz = iso >= donem.baslangic && iso < donem.bitis;
     return {
       saatDilimiFarki: yaz ? 3 : 2,
@@ -183,11 +194,22 @@ function turkiyeDakika(utcDate: Date, saatFarki: 2 | 3): number {
   return d.getUTCHours() * 60 + d.getUTCMinutes();
 }
 
+function turkiyeDakikaUsno(utcDate: Date, saatFarki: 2 | 3): number {
+  const shiftedMs = utcDate.getTime() + saatFarki * 3_600_000;
+  // USNO/NOAA gibi saniyeyi en yakın dakikaya yuvarlar
+  const d = new Date(Math.round(shiftedMs / 60_000) * 60_000);
+  return d.getUTCHours() * 60 + d.getUTCMinutes();
+}
+
 export interface GunesGunSonucu {
   iso: string;
   tarihTr: string;
   dogus: string;
   batis: string;
+  dogusUsno: string;
+  batisUsno: string;
+  dogusUsnoFarkli: boolean;
+  batisUsnoFarkli: boolean;
   geceBaslangic: string;
   geceBitis: string;
   gunSuresi: string;
@@ -208,13 +230,21 @@ export function gunesGunHesapla(latitude: number, longitude: number, yil: number
 
   const dogusDk = turkiyeDakika(sunriseDate, dst.saatDilimiFarki);
   const batisDk = turkiyeDakika(sunsetDate, dst.saatDilimiFarki);
+  const dogus = dakikaBicim(dogusDk);
+  const batis = dakikaBicim(batisDk);
+  const dogusUsno = dakikaBicim(turkiyeDakikaUsno(sunriseDate, dst.saatDilimiFarki));
+  const batisUsno = dakikaBicim(turkiyeDakikaUsno(sunsetDate, dst.saatDilimiFarki));
   const farkDk = ((batisDk - dogusDk) % 1440 + 1440) % 1440;
 
   return {
     iso: `${String(yil).padStart(4, '0')}-${String(ay).padStart(2, '0')}-${String(gun).padStart(2, '0')}`,
     tarihTr: `${String(gun).padStart(2, '0')}.${String(ay).padStart(2, '0')}.${yil}`,
-    dogus: dakikaBicim(dogusDk),
-    batis: dakikaBicim(batisDk),
+    dogus,
+    batis,
+    dogusUsno,
+    batisUsno,
+    dogusUsnoFarkli: dogusUsno !== dogus,
+    batisUsnoFarkli: batisUsno !== batis,
     geceBaslangic: dakikaBicim(batisDk + 60),
     geceBitis: dakikaBicim(dogusDk - 60),
     gunSuresi: `${Math.floor(farkDk / 60)} sa ${String(farkDk % 60).padStart(2, '0')} dk`,

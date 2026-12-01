@@ -24,6 +24,8 @@ if (root) {
   const konumBaslikEl = root.querySelector<HTMLElement>('[data-gb-konum-baslik]')!;
   const dogusEl = root.querySelector<HTMLElement>('[data-gb-dogus]')!;
   const batisEl = root.querySelector<HTMLElement>('[data-gb-batis]')!;
+  const dogusUsnoEl = root.querySelector<HTMLElement>('[data-gb-dogus-usno]');
+  const batisUsnoEl = root.querySelector<HTMLElement>('[data-gb-batis-usno]');
   const saatDilimiEl = root.querySelector<HTMLElement>('[data-gb-saat-dilimi]')!;
   const gunSuresiEl = root.querySelector<HTMLElement>('[data-gb-gun-suresi]')!;
   const geceEl = root.querySelector<HTMLElement>('[data-gb-gece]')!;
@@ -123,6 +125,14 @@ if (root) {
     konumBaslikEl.textContent = `${konum.ad} · ${gunSonuc.tarihTr}`;
     dogusEl.textContent = gunSonuc.dogus;
     batisEl.textContent = gunSonuc.batis;
+    if (dogusUsnoEl) {
+      dogusUsnoEl.textContent = `USNO/NOAA: ${gunSonuc.dogusUsno}`;
+      dogusUsnoEl.hidden = !gunSonuc.dogusUsnoFarkli;
+    }
+    if (batisUsnoEl) {
+      batisUsnoEl.textContent = `USNO/NOAA: ${gunSonuc.batisUsno}`;
+      batisUsnoEl.hidden = !gunSonuc.batisUsnoFarkli;
+    }
     saatDilimiEl.textContent = gunSonuc.yazSaati.etiket;
     gunSuresiEl.textContent = gunSonuc.gunSuresi;
     geceEl.textContent = `${gunSonuc.geceBaslangic} – ${gunSonuc.geceBitis}`;
@@ -133,8 +143,10 @@ if (root) {
       const bTr = d.baslangic.split('-').reverse().join('.');
       const sTr = d.bitis.split('-').reverse().join('.');
       dstNotEl.textContent = `${yil} yaz saati dönemi: ${bTr} (03:00 ileri) – ${sTr} (04:00 geri).`;
-    } else if (yil >= 2016) {
-      dstNotEl.textContent = '2016 yılından itibaren Türkiye genelinde sürekli UTC+3 saat dilimi uygulanır.';
+    } else if (gunSonuc.yazSaati.surekliUtc3) {
+      dstNotEl.textContent = '27.03.2016 tarihinden itibaren Türkiye genelinde sürekli UTC+3 saat dilimi uygulanır (2016/9154 BKK).';
+    } else if (yil === 2016) {
+      dstNotEl.textContent = '01.01.2016 – 26.03.2016 arasında kış saati (UTC+2) uygulanmış; 27.03.2016 itibarıyla sürekli UTC+3 dilimine geçilmiştir.';
     } else {
       dstNotEl.textContent = '1990 öncesi için standart UTC+2 saat dilimi esas alınmıştır.';
     }
@@ -144,15 +156,17 @@ if (root) {
     tabloGovdeEl.innerHTML = aySonuclari
       .map((r) => {
         const secili = r.iso === gunSonuc.iso;
-        const gecisNotu = dstBaslangiclar.has(r.iso)
+        const gecisNotu = dstBaslangiclar.has(r.iso) || r.iso === '2016-03-27'
           ? ' <span class="gb-gecis-etiket">Yaz saati (+1 sa)</span>'
           : dstBitisler.has(r.iso)
             ? ' <span class="gb-gecis-etiket">Kış saati (-1 sa)</span>'
             : '';
+        const dogusUsnoNot = r.dogusUsnoFarkli ? `<small class="gb-usno-satir">USNO ${r.dogusUsno}</small>` : '';
+        const batisUsnoNot = r.batisUsnoFarkli ? `<small class="gb-usno-satir">USNO ${r.batisUsno}</small>` : '';
         return `<tr class="${secili ? 'gb-satir-secili' : ''}"${secili ? ' aria-current="date"' : ''}>
           <th scope="row" class="num">${r.tarihTr}${gecisNotu}</th>
-          <td class="num" data-etiket="Güneş Doğuş"><strong>${r.dogus}</strong></td>
-          <td class="num" data-etiket="Güneş Batış"><strong>${r.batis}</strong></td>
+          <td class="num" data-etiket="Güneş Doğuş"><span class="gb-saat-hucre"><strong>${r.dogus}</strong>${dogusUsnoNot}</span></td>
+          <td class="num" data-etiket="Güneş Batış"><span class="gb-saat-hucre"><strong>${r.batis}</strong>${batisUsnoNot}</span></td>
           <td class="num" data-etiket="Gece Vakti (TCK m. 6)">${r.geceBaslangic} – ${r.geceBitis}</td>
           <td class="num" data-etiket="Gün Süresi">${r.gunSuresi}</td>
           <td class="num" data-etiket="Saat Dilimi">${r.yazSaati.saatDilimi}</td>
@@ -218,13 +232,27 @@ if (root) {
     if (!parca) return;
     const konum = aktifKoordinat();
     const list = gunesAyHesapla(konum.lat, konum.lon, parca.yil, parca.ay);
-    const baslik = ['İl', 'İlçe', 'Tarih', 'Güneş Doğuş', 'Güneş Batış', 'Gece Başlangıcı (TCK m.6)', 'Gece Bitişi (TCK m.6)', 'Gün Süresi', 'Saat Dilimi'];
+    const baslik = [
+      'İl',
+      'İlçe',
+      'Tarih',
+      'Güneş Doğuş',
+      'Güneş Doğuş (USNO farkı)',
+      'Güneş Batış',
+      'Güneş Batış (USNO farkı)',
+      'Gece Başlangıcı (TCK m.6)',
+      'Gece Bitişi (TCK m.6)',
+      'Gün Süresi',
+      'Saat Dilimi',
+    ];
     const satirlar = list.map((r) => [
       konum.il.name,
       konum.ilce?.name ?? 'İl merkezi',
       r.tarihTr,
       r.dogus,
+      r.dogusUsnoFarkli ? r.dogusUsno : '',
       r.batis,
+      r.batisUsnoFarkli ? r.batisUsno : '',
       r.geceBaslangic,
       r.geceBitis,
       r.gunSuresi,

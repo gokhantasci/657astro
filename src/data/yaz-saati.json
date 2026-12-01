@@ -1,9 +1,10 @@
 {
   "kaynak": "https://giris.uyap.gov.tr/zaman",
-  "aciklama": "Türkiye'de 1990-2015 yılları arasında uygulanan yaz saati başlangıç ve bitiş tarihleri.",
+  "aciklama": "Türkiye'de 1990-2016 yılları arasında uygulanan yaz saati başlangıç ve bitiş tarihleri (27.03.2016 itibarıyla sürekli UTC+3).",
   "kurallar": [
     "Başlangıç tarihinde saat 03.00'ten itibaren bir saat ileri, bitiş tarihinde saat 04.00'ten itibaren bir saat geri alınır.",
-    "2016 yılından itibaren Türkiye'de sürekli UTC+3 saat dilimi uygulaması esas alınır."
+    "2015 yılında 1 Kasım genel seçimi nedeniyle kış saatine geçiş 2015/8159 sayılı Bakanlar Kurulu Kararı ile 8 Kasım 2015'e ertelenmiştir.",
+    "2016 yılında 1 Ocak – 26 Mart arası kış saati (UTC+2) uygulanmış; 27 Mart 2016'da başlayan yaz saati 2016/9154 sayılı Bakanlar Kurulu Kararı ile kalıcı (sürekli UTC+3) hâle getirilmiştir."
   ],
   "donemler": [
     { "yil": 1990, "baslangic": "1990-03-25", "bitis": "1990-09-30" },
@@ -31,6 +32,6 @@
     { "yil": 2012, "baslangic": "2012-03-25", "bitis": "2012-10-28" },
     { "yil": 2013, "baslangic": "2013-03-31", "bitis": "2013-10-27" },
     { "yil": 2014, "baslangic": "2014-03-31", "bitis": "2014-10-26" },
-    { "yil": 2015, "baslangic": "2015-03-29", "bitis": "2015-10-25" }
+    { "yil": 2015, "baslangic": "2015-03-29", "bitis": "2015-11-08" }
   ]
 }

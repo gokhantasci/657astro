@@ -98,7 +98,7 @@ const noktaTarih = (iso: string) => iso.split('-').reverse().join('.');
        </div>
       </div>
      </div>
-     <p class="maas-not" data-gb-dst-not>2016 yılından itibaren Türkiye genelinde sürekli UTC+3 saat dilimi uygulanır.</p>
+     <p class="maas-not" data-gb-dst-not>27.03.2016 tarihinden itibaren Türkiye genelinde sürekli UTC+3 saat dilimi uygulanır (2016/9154 BKK).</p>
      <div class="gb-eylemler">
       <button type="button" class="btn btn--quiet btn--kucuk" data-gb-csv-ay><Icon name="download" size={16}/><span>Seçili ayı Excel'e aktar (CSV)</span></button>
       <button type="button" class="btn btn--quiet btn--kucuk" data-gb-csv-il><Icon name="table" size={16}/><span>İlin tüm ilçelerini aktar (CSV)</span></button>
@@ -114,13 +114,15 @@ const noktaTarih = (iso: string) => iso.split('-').reverse().join('.');
       <div>
        <span class="sonuc__etiket">Güneş doğuş</span>
        <p class="sonuc__deger num" data-gb-dogus>{ilkSonuc.dogus}</p>
+       <p class="gb-usno-not num" data-gb-dogus-usno hidden={!ilkSonuc.dogusUsnoFarkli}>USNO/NOAA: {ilkSonuc.dogusUsno}</p>
       </div>
       <div>
        <span class="sonuc__etiket">Güneş batış</span>
        <p class="sonuc__deger num" data-gb-batis>{ilkSonuc.batis}</p>
+       <p class="gb-usno-not num" data-gb-batis-usno hidden={!ilkSonuc.batisUsnoFarkli}>USNO/NOAA: {ilkSonuc.batisUsno}</p>
       </div>
      </div>
-     <p class="sonuc__aciklama">UYAP Güneş Doğuş/Batış yöntemiyle (-0,833° ufuk kırılması) hesaplanır.</p>
+     <p class="sonuc__aciklama">UYAP Güneş Doğuş/Batış yöntemiyle (-0,833° ufuk kırılması, saniye aşağı kesilerek) hesaplanır. En yakın dakikaya yuvarlanan USNO/NOAA değeri 1 dk farklıysa ayrıca belirtilir.</p>
     </div>
     <dl class="sonuc__satirlar">
      <div><dt>Saat dilimi / yaz saati</dt><dd data-gb-saat-dilimi>{ilkSonuc.yazSaati.etiket}</dd></div>
@@ -152,8 +154,8 @@ const noktaTarih = (iso: string) => iso.split('-').reverse().join('.');
       {ilkAyListe.map((r) => (
        <tr class={r.iso === ilkSonuc.iso ? 'gb-satir-secili' : ''} aria-current={r.iso === ilkSonuc.iso ? 'date' : undefined}>
         <th scope="row" class="num">{r.tarihTr}</th>
-        <td class="num" data-etiket="Güneş Doğuş"><strong>{r.dogus}</strong></td>
-        <td class="num" data-etiket="Güneş Batış"><strong>{r.batis}</strong></td>
+        <td class="num" data-etiket="Güneş Doğuş"><span class="gb-saat-hucre"><strong>{r.dogus}</strong>{r.dogusUsnoFarkli && <small class="gb-usno-satir">USNO {r.dogusUsno}</small>}</span></td>
+        <td class="num" data-etiket="Güneş Batış"><span class="gb-saat-hucre"><strong>{r.batis}</strong>{r.batisUsnoFarkli && <small class="gb-usno-satir">USNO {r.batisUsno}</small>}</span></td>
         <td class="num" data-etiket="Gece Vakti (TCK m. 6)">{r.geceBaslangic} – {r.geceBitis}</td>
         <td class="num" data-etiket="Gün Süresi">{r.gunSuresi}</td>
         <td class="num" data-etiket="Saat Dilimi">{r.yazSaati.saatDilimi}</td>
@@ -219,6 +221,9 @@ const noktaTarih = (iso: string) => iso.split('-').reverse().join('.');
  .gb-eylemler { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
  .gb-cift { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
  .gb-cift .sonuc__deger { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+ .gb-usno-not { margin: 2px 0 0; font-size: var(--text-xs); color: var(--color-muted); font-weight: 500; }
+ :global(.gb-saat-hucre) { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 6px; }
+ :global(.gb-usno-satir) { font-size: 0.72rem; font-weight: 500; color: var(--color-muted); white-space: nowrap; }
  .gb-tablo-kap { overflow-x: auto; max-width: 100%; }
  .gb-tablo { width: 100%; }
  :global(.gb-satir-secili) { background: var(--color-accent-soft) !important; }

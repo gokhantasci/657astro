@@ -1,7 +1,25 @@
 import { test, expect } from '@playwright/test';
-import { gunesGunHesapla } from '../src/lib/gunes-saatleri';
+import { gunesGunHesapla, ilKoordinatlari, yazSaatiDurumu } from '../src/lib/gunes-saatleri';
 
-test('güneş saatleri motoru UYAP yaz saati geçişleriyle eşleşir', () => {
+const trOffsetFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Europe/Istanbul',
+  timeZoneName: 'shortOffset',
+});
+
+function intlSaatDilimiFarki(yil: number, ay: number, gun: number): 2 | 3 {
+  const parts = trOffsetFmt.formatToParts(new Date(Date.UTC(yil, ay - 1, gun, 12, 0, 0)));
+  const tz = parts.find((p) => p.type === 'timeZoneName')?.value ?? '';
+  if (tz === 'GMT+3' || tz === 'UTC+3') return 3;
+  if (tz === 'GMT+2' || tz === 'UTC+2') return 2;
+  throw new Error(`Beklenmeyen Europe/Istanbul offset (${yil}-${ay}-${gun}): ${tz}`);
+}
+
+function dakikaCoz(hhmm: string): number {
+  const [ss, dd] = hhmm.split(':').map(Number);
+  return ss * 60 + dd;
+}
+
+test('güneş saatleri motoru UYAP yaz saati geçişleriyle ve 2015–2016 BKK kurallarıyla eşleşir', () => {
   const mart28 = gunesGunHesapla(40.1309, 33.0865, 2015, 3, 28);
   const mart29 = gunesGunHesapla(40.1309, 33.0865, 2015, 3, 29);
   expect(mart28.dogus).toBe('05:38');
@@ -16,11 +34,115 @@ test('güneş saatleri motoru UYAP yaz saati geçişleriyle eşleşir', () => {
   expect(mart29.geceBaslangic).toBe('20:08');
   expect(mart29.geceBitis).toBe('05:37');
 
+  // 2015/8159 BKK: 25 Ekim – 7 Kasım 2015 arası yaz saati (UTC+3), 8 Kasım 2015'te UTC+2
   const ekim25 = gunesGunHesapla(40.1309, 33.0865, 2015, 10, 25);
-  expect(ekim25.yazSaati.saatDilimi).toBe('UTC+2');
+  expect(ekim25.yazSaati.saatDilimi).toBe('UTC+3');
+
+  const antalya = ilKoordinatlari.find((il) => il.slug === 'antalya')!;
+  const finike = antalya.towns.find((t) => t.slug === 'finike')!;
+  const ekim29Finike = gunesGunHesapla(finike.latitude, finike.longitude, 2015, 10, 29);
+  expect(ekim29Finike.yazSaati.saatDilimi).toBe('UTC+3');
+  expect(ekim29Finike.dogus).toBe('07:18');
+  expect(ekim29Finike.batis).toBe('18:06');
+
+  const kasim7 = yazSaatiDurumu(2015, 11, 7);
+  const kasim8 = yazSaatiDurumu(2015, 11, 8);
+  expect(kasim7.saatDilimi).toBe('UTC+3');
+  expect(kasim8.saatDilimi).toBe('UTC+2');
+
+  // 2016: 1 Ocak – 26 Mart UTC+2, 27 Mart 2016+ sürekli UTC+3 (2016/9154 BKK)
+  const ankara = ilKoordinatlari.find((il) => il.slug === 'ankara')!;
+  const ocak1 = yazSaatiDurumu(2016, 1, 1);
+  expect(ocak1.saatDilimi).toBe('UTC+2');
+  expect(ocak1.surekliUtc3).toBe(false);
+
+  const subat15Ankara = gunesGunHesapla(ankara.latitude, ankara.longitude, 2016, 2, 15);
+  expect(subat15Ankara.yazSaati.saatDilimi).toBe('UTC+2');
+  expect(subat15Ankara.yazSaati.surekliUtc3).toBe(false);
+  expect(subat15Ankara.dogus).toBe('06:42');
+  expect(subat15Ankara.batis).toBe('17:23');
+
+  const mart26 = yazSaatiDurumu(2016, 3, 26);
+  const mart27 = yazSaatiDurumu(2016, 3, 27);
+  expect(mart26.saatDilimi).toBe('UTC+2');
+  expect(mart26.surekliUtc3).toBe(false);
+  expect(mart27.saatDilimi).toBe('UTC+3');
+  expect(mart27.surekliUtc3).toBe(true);
 
   const guncel = gunesGunHesapla(37.0029, 35.3194, 2026, 12, 1);
   expect(guncel.yazSaati.surekliUtc3).toBe(true);
+});
+
+test('1990–2028 arası tüm 14.245 gün Europe/Istanbul saat dilimiyle 0 sapma verir', () => {
+  const baslangic = Date.UTC(1990, 0, 1);
+  const bitis = Date.UTC(2028, 11, 31);
+  let taranan = 0;
+  for (let ts = baslangic; ts <= bitis; ts += 86_400_000) {
+    const d = new Date(ts);
+    const yil = d.getUTCFullYear();
+    const ay = d.getUTCMonth() + 1;
+    const gun = d.getUTCDate();
+    const motor = yazSaatiDurumu(yil, ay, gun).saatDilimiFarki;
+    const gercek = intlSaatDilimiFarki(yil, ay, gun);
+    expect(motor, `${yil}-${String(ay).padStart(2, '0')}-${String(gun).padStart(2, '0')} saat dilimi`).toBe(gercek);
+    taranan += 1;
+  }
+  expect(taranan).toBe(14_245);
+});
+
+test('81 il ve 973 ilçe × 10 rastgele tarih (10.540 vaka) regresyon ve USNO yuvarlama doğrulaması', () => {
+  expect(ilKoordinatlari).toHaveLength(81);
+  const konumlar = [
+    ...ilKoordinatlari.map((il) => ({ ad: il.name, lat: il.latitude, lon: il.longitude })),
+    ...ilKoordinatlari.flatMap((il) => il.towns.map((t) => ({ ad: `${il.name}/${t.name}`, lat: t.latitude, lon: t.longitude }))),
+  ];
+  expect(konumlar).toHaveLength(1054);
+
+  const baslangic = Date.UTC(1990, 0, 1);
+  const gunSayisi = Math.round((Date.UTC(2028, 11, 31) - baslangic) / 86_400_000) + 1;
+  let tohum = 20261201;
+  const sonraki = () => {
+    tohum = (Math.imul(tohum, 1664525) + 1013904223) >>> 0;
+    return tohum;
+  };
+
+  let vaka = 0;
+  let dogusFarkSayisi = 0;
+  let batisFarkSayisi = 0;
+
+  for (const konum of konumlar) {
+    for (let i = 0; i < 10; i++) {
+      const gunOfset = sonraki() % gunSayisi;
+      const d = new Date(baslangic + gunOfset * 86_400_000);
+      const yil = d.getUTCFullYear();
+      const ay = d.getUTCMonth() + 1;
+      const gun = d.getUTCDate();
+
+      const s = gunesGunHesapla(konum.lat, konum.lon, yil, ay, gun);
+      expect(s.dogus).toMatch(/^\d{2}:\d{2}$/);
+      expect(s.batis).toMatch(/^\d{2}:\d{2}$/);
+      expect(s.dogusUsno).toMatch(/^\d{2}:\d{2}$/);
+      expect(s.batisUsno).toMatch(/^\d{2}:\d{2}$/);
+      expect(s.yazSaati.saatDilimiFarki).toBe(intlSaatDilimiFarki(yil, ay, gun));
+      expect(s.dogusUsnoFarkli).toBe(s.dogusUsno !== s.dogus);
+      expect(s.batisUsnoFarkli).toBe(s.batisUsno !== s.batis);
+
+      const dogusFark = ((dakikaCoz(s.dogusUsno) - dakikaCoz(s.dogus)) + 1440) % 1440;
+      const batisFark = ((dakikaCoz(s.batisUsno) - dakikaCoz(s.batis)) + 1440) % 1440;
+      expect([0, 1]).toContain(dogusFark);
+      expect([0, 1]).toContain(batisFark);
+
+      if (s.dogusUsnoFarkli) dogusFarkSayisi += 1;
+      if (s.batisUsnoFarkli) batisFarkSayisi += 1;
+      vaka += 1;
+    }
+  }
+
+  expect(vaka).toBe(10_540);
+  expect(dogusFarkSayisi).toBeGreaterThan(1000);
+  expect(dogusFarkSayisi).toBeLessThan(vaka - 1000);
+  expect(batisFarkSayisi).toBeGreaterThan(1000);
+  expect(batisFarkSayisi).toBeLessThan(vaka - 1000);
 });
 
 test('güneş doğuş-batış arayüzü il, ilçe, tarih ve yaz saati penceresiyle çalışır', async ({ page }) => {
@@ -136,4 +258,44 @@ test('sakarya adapazarı sorgusunda ve seçim değişiminde kullanım sayacı PO
   await page.locator('#gb-tarih').fill('2026-12-15');
   await expect.poll(() => gonderilenTurler.length).toBe(2);
   await expect(sayac.locator('[data-sayac-toplam]')).toHaveText('12');
+});
+
+test('arayüz USNO farkını yalnızca 1 dk yuvarlama farkı olduğunda gösterir ve 2015–2016 geçişlerini doğru yansıtır', async ({ page }) => {
+  const sakarya = ilKoordinatlari.find((il) => il.slug === 'sakarya')!;
+  const adapazari = sakarya.towns.find((t) => t.slug === 'adapazari')!;
+  const aralikGunleri = Array.from({ length: 31 }, (_, i) => gunesGunHesapla(adapazari.latitude, adapazari.longitude, 2026, 12, i + 1));
+  const dogusFarkli = aralikGunleri.find((g) => g.dogusUsnoFarkli)!;
+  const dogusAyni = aralikGunleri.find((g) => !g.dogusUsnoFarkli)!;
+  const batisFarkli = aralikGunleri.find((g) => g.batisUsnoFarkli)!;
+  const batisAyni = aralikGunleri.find((g) => !g.batisUsnoFarkli)!;
+
+  await page.goto(`/gunes-dogus-batis-saatleri/?il=sakarya&ilce=adapazari&tarih=${dogusFarkli.iso}`);
+  await expect(page.locator('[data-gb-dogus]')).toHaveText(dogusFarkli.dogus);
+  await expect(page.locator('[data-gb-dogus-usno]')).toBeVisible();
+  await expect(page.locator('[data-gb-dogus-usno]')).toContainText(dogusFarkli.dogusUsno);
+  await expect(page.locator('.gb-satir-secili .gb-usno-satir').first()).toBeVisible();
+
+  await page.locator('#gb-tarih').fill(dogusAyni.iso);
+  await expect(page.locator('[data-gb-dogus]')).toHaveText(dogusAyni.dogus);
+  await expect(page.locator('[data-gb-dogus-usno]')).toBeHidden();
+
+  await page.locator('#gb-tarih').fill(batisFarkli.iso);
+  await expect(page.locator('[data-gb-batis-usno]')).toBeVisible();
+  await expect(page.locator('[data-gb-batis-usno]')).toContainText(batisFarkli.batisUsno);
+
+  await page.locator('#gb-tarih').fill(batisAyni.iso);
+  await expect(page.locator('[data-gb-batis-usno]')).toBeHidden();
+
+  // 2016-02-15 Ankara (UTC+2 kış saati)
+  await page.goto('/gunes-dogus-batis-saatleri/?il=ankara&tarih=2016-02-15');
+  await expect(page.locator('[data-gb-dogus]')).toHaveText('06:42');
+  await expect(page.locator('[data-gb-batis]')).toHaveText('17:23');
+  await expect(page.locator('[data-gb-saat-dilimi]')).toContainText('UTC+2');
+  await expect(page.locator('[data-gb-dst-not]')).toContainText('01.01.2016');
+
+  // 2015-10-29 Antalya/Finike (2015/8159 BKK -> UTC+3)
+  await page.goto('/gunes-dogus-batis-saatleri/?il=antalya&ilce=finike&tarih=2015-10-29');
+  await expect(page.locator('[data-gb-dogus]')).toHaveText('07:18');
+  await expect(page.locator('[data-gb-batis]')).toHaveText('18:06');
+  await expect(page.locator('[data-gb-saat-dilimi]')).toContainText('UTC+3');
 });
