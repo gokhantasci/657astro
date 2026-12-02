@@ -1,0 +1,13 @@
+---
+import { gysSinavSayfalari } from '../../lib/gys-yayin';
+
+// Alt alan adı kökten yayınlanır. Yerel Astro sunucusunda bu yollar /gys-app altında bulunur.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return gysSinavSayfalari.map(({ kayit, kategoriler }) => ({
+    params: { yol: [kayit.dugum, ...kategoriler].map((dugum) => dugum.id).join('/') },
+  }));
+}
+
+return Astro.redirect(`/gys-app/sinav/${Astro.params.yol}/`);
+---

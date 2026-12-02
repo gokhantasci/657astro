@@ -303,6 +303,51 @@ class OneriTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_gys_daily_question_counts_use_istanbul_day_and_deduplicate(self):
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            instant = datetime(2026, 12, 1, 20, 59, tzinfo=timezone.utc)
+
+            @classmethod
+            def now(cls, tz):
+                return cls.instant.astimezone(tz)
+
+        endpoint = '/api/gys/soru'
+        headers = {'Origin': 'http://127.0.0.1:4321'}
+        body = dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=True)
+        with patch('gys_metrics.datetime', Clock):
+            for _ in range(2):
+                result = self.client.post(endpoint, json=body, headers=headers).json
+                self.assertEqual((result['gun'], result['bugun']), ('2026-12-01', {'t7201-01': 1}))
+
+            Clock.instant = datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc)
+            next_day = self.client.get(endpoint).json
+            self.assertEqual((next_day['gun'], next_day['bugun'], next_day['toplamCozum']),
+                             ('2026-12-02', {}, 1))
+            other = dict(body, istekId=str(uuid.uuid4()), soruId='t7201-02')
+            result = self.client.post(endpoint, json=other, headers=headers).json
+            self.assertEqual((result['bugun'], result['toplamCozum']), ({'t7201-02': 1}, 2))
+
+    def test_gys_option_stats_count_first_answers_by_option_text(self):
+        endpoint='/api/gys/sik';headers={'Origin':'http://127.0.0.1:4321'}
+        empty=self.client.get(endpoint,query_string={'soruId':'t7201-01'}).json
+        self.assertEqual((empty['ilkCevap'],empty['dogru'],empty['siklar']),(0,0,{}))
+        body=dict(istekId=str(uuid.uuid4()),soruId='t7201-01',gosterilen=['0000000a','0000000b','0000000c'],secilen=['0000000b'],dogru=True)
+        first=self.client.post(endpoint,json=body,headers=headers).json
+        self.assertEqual((first['ilkCevap'],first['dogru']),(1,1))
+        self.assertEqual(first['siklar']['0000000b'],{'gosterim':1,'secim':1})
+        self.assertEqual(first['siklar']['0000000a'],{'gosterim':1,'secim':0})
+        # Aynı istek kimliği ikinci kez sayılmaz.
+        self.assertEqual(self.client.post(endpoint,json=body,headers=headers).json['ilkCevap'],1)
+        other=dict(body,istekId=str(uuid.uuid4()),gosterilen=['0000000a','0000000d'],secilen=['0000000a'],dogru=False)
+        res=self.client.post(endpoint,json=other,headers=headers).json
+        self.assertEqual((res['ilkCevap'],res['dogru']),(2,1))
+        self.assertEqual(res['siklar']['0000000a'],{'gosterim':2,'secim':1})
+        for bad in (dict(body,secilen=['ffffffff']),dict(body,gosterilen=['xyz']),dict(body,soruId='../x'),{**body,'fazla':1}):
+            self.assertEqual(self.client.post(endpoint,json=dict(bad,istekId=str(uuid.uuid4())),headers=headers).status_code,400)
+        self.assertEqual(self.client.post(endpoint,json=dict(body,istekId=str(uuid.uuid4())),headers={'Origin':'https://kotu.example'}).status_code,403)
+
     def test_download_counter(self):
         key='kesinlesme-hesaplama'
         self.assertEqual(self.client.get('/api/indirme?id='+key).json['sayi'],0)

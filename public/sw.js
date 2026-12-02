@@ -1,5 +1,9 @@
-const CACHE_NAME = '657-pwa-v1';
-const CORE_URLS = ['/', '/gys/', '/on-parmak/', '/on-parmak/dersler/', '/manifest.webmanifest'];
+// v2 (02.12.2026): GYS V6 için veri dosyaları da çevrimdışı kopyalanır. Eski önbellek etkinleşmede silinir.
+const CACHE_NAME = '657-pwa-v2';
+const CORE_URLS = ['/', '/on-parmak/', '/on-parmak/dersler/', '/manifest.webmanifest'];
+// Ağ öncelikli: çevrim içiyken her zaman güncel sürüm alınır; kopya yalnız bağlantı yokken kullanılır.
+// Uygulama çevrimdışıyken mevzuatın güncel olmayabileceğini ayrıca bildirir (gys.ts → data-gys-cevrimdisi).
+const KOPYALANAN = (yol) => yol.startsWith('/_astro/') || yol.startsWith('/veri/gys-') || yol.startsWith('/dosyalar/gys-') || /\/(gys-ikon-\d+\.png|favicon\.svg|gys-manifest\.webmanifest)$/.test(yol);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -30,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && (req.mode === 'navigate' || url.pathname.startsWith('/_astro/'))) {
+        if (res.ok && (req.mode === 'navigate' || KOPYALANAN(url.pathname))) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
         }

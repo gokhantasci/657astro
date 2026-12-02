@@ -3,12 +3,15 @@ import json
 import re
 import time
 import uuid
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from flask import request, jsonify, abort
 
 SORU_ID_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{2,64}$')
 KANUN_RE = re.compile(r'^[a-z0-9-]{2,32}$')
 BOLUM_RE = re.compile(r'^[a-z0-9-]{2,32}:[a-z0-9-]{2,48}$')
 SEVIYELER = {'kolay', 'orta', 'zor', 'akademik', 'dip'}
+SIK_RE = re.compile(r'^[0-9a-f]{8}$')
 
 
 def register_gys_metrics(app, db, limited):
@@ -21,6 +24,12 @@ def register_gys_metrics(app, db, limited):
                 yanlis INTEGER NOT NULL DEFAULT 0
             );
             CREATE TABLE IF NOT EXISTS gys_soru_events(id TEXT PRIMARY KEY, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS gys_soru_gunluk(
+                gun TEXT NOT NULL,
+                soru_id TEXT NOT NULL,
+                cozum INTEGER NOT NULL,
+                PRIMARY KEY (gun, soru_id)
+            );
             CREATE TABLE IF NOT EXISTS gys_community_questions(
                 id TEXT PRIMARY KEY,
                 kanun TEXT NOT NULL,
@@ -37,6 +46,19 @@ def register_gys_metrics(app, db, limited):
                 created REAL NOT NULL
             );
             CREATE TABLE IF NOT EXISTS gys_vote_events(id TEXT PRIMARY KEY, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS gys_sik_stats(
+                soru_id TEXT NOT NULL,
+                sik TEXT NOT NULL,
+                gosterim INTEGER NOT NULL DEFAULT 0,
+                secim INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (soru_id, sik)
+            );
+            CREATE TABLE IF NOT EXISTS gys_ilk_cevap(
+                soru_id TEXT PRIMARY KEY,
+                cevap INTEGER NOT NULL DEFAULT 0,
+                dogru INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE IF NOT EXISTS gys_sik_events(id TEXT PRIMARY KEY, created REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS gys_reports(
                 id TEXT PRIMARY KEY,
                 soru_id TEXT NOT NULL,
@@ -52,6 +74,8 @@ def register_gys_metrics(app, db, limited):
             abort(403)
         if request.method == 'OPTIONS':
             return '', 204
+        bugun = datetime.now(ZoneInfo('Europe/Istanbul')).date()
+        gun = bugun.isoformat()
         if request.method == 'POST':
             if not request.is_json:
                 abort(415)
@@ -82,6 +106,13 @@ def register_gys_metrics(app, db, limited):
                              yanlis = yanlis + excluded.yanlis""",
                         (soru_id, 1 if dogru else 0, 0 if dogru else 1),
                     )
+                    conn.execute(
+                        """INSERT INTO gys_soru_gunluk VALUES (?, ?, 1)
+                           ON CONFLICT(gun, soru_id) DO UPDATE SET cozum = cozum + 1""",
+                        (gun, soru_id),
+                    )
+                    conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
+                                 ((bugun - timedelta(days=1)).isoformat(),))
 
         req_id = request.args.get('soruId', '')
         with db() as conn:
@@ -101,7 +132,69 @@ def register_gys_metrics(app, db, limited):
                 }
                 for r in rows
             }
-            return jsonify(sorular=sorular, toplamCozum=sum(r['cozum'] for r in rows))
+            gunluk = conn.execute('SELECT soru_id, cozum FROM gys_soru_gunluk WHERE gun = ?', (gun,))
+            return jsonify(sorular=sorular, toplamCozum=sum(r['cozum'] for r in rows),
+                           gun=gun, bugun={r['soru_id']: r['cozum'] for r in gunluk})
+
+    # Şık bazlı topluluk dağılımı. Şıklar her gösterimde havuzdan yeniden üretildiği için harf değil şık metninin
+    # kimliği (istemcide FNV-1a) sayılır. İstemci her soru için yalnız bu tarayıcıdan verilen ilk cevabı gönderir;
+    # sayılar kişi değil "ilk cevap" sayısıdır. Eski gys_soru_stats (bütün cevaplar) değişmeden kalır.
+    @app.route('/api/gys/sik', methods=['GET', 'POST', 'OPTIONS'])
+    def gys_sik_stats():
+        if request.method != 'GET' and request.headers.get('Origin') not in app.config['ORIGINS']:
+            abort(403)
+        if request.method == 'OPTIONS':
+            return '', 204
+        if request.method == 'POST':
+            if not request.is_json:
+                abort(415)
+            data = request.get_json()
+            if not isinstance(data, dict) or set(data) != {'istekId', 'soruId', 'gosterilen', 'secilen', 'dogru'}:
+                abort(400)
+            try:
+                event_id = str(uuid.UUID(data['istekId']))
+            except (ValueError, TypeError, AttributeError):
+                abort(400)
+            soru_id = data['soruId']
+            gosterilen = data['gosterilen']
+            secilen = data['secilen']
+            if not isinstance(soru_id, str) or not SORU_ID_RE.match(soru_id):
+                abort(400)
+            if (not isinstance(gosterilen, list) or not 2 <= len(gosterilen) <= 5 or len(set(gosterilen)) != len(gosterilen)
+                    or not all(isinstance(x, str) and SIK_RE.match(x) for x in gosterilen)):
+                abort(400)
+            if not isinstance(secilen, list) or len(secilen) > 5 or not set(secilen).issubset(set(gosterilen)):
+                abort(400)
+            dogru = bool(data['dogru'])
+            limited('gys-sik', 240, 60)
+            with db() as conn:
+                conn.execute('BEGIN IMMEDIATE')
+                conn.execute('DELETE FROM gys_sik_events WHERE created < ?', (time.time() - 172800,))
+                if conn.execute('INSERT OR IGNORE INTO gys_sik_events VALUES (?, ?)', (event_id, time.time())).rowcount:
+                    conn.execute(
+                        """INSERT INTO gys_ilk_cevap VALUES (?, 1, ?)
+                           ON CONFLICT(soru_id) DO UPDATE SET cevap = cevap + 1, dogru = dogru + excluded.dogru""",
+                        (soru_id, 1 if dogru else 0),
+                    )
+                    for sik in gosterilen:
+                        conn.execute(
+                            """INSERT INTO gys_sik_stats VALUES (?, ?, 1, ?)
+                               ON CONFLICT(soru_id, sik) DO UPDATE SET gosterim = gosterim + 1, secim = secim + excluded.secim""",
+                            (soru_id, sik, 1 if sik in secilen else 0),
+                        )
+
+        req_id = request.args.get('soruId', '') if request.method == 'GET' else data['soruId']
+        if not SORU_ID_RE.match(req_id or ''):
+            abort(400)
+        with db() as conn:
+            ilk = conn.execute('SELECT cevap, dogru FROM gys_ilk_cevap WHERE soru_id = ?', (req_id,)).fetchone()
+            rows = conn.execute('SELECT sik, gosterim, secim FROM gys_sik_stats WHERE soru_id = ?', (req_id,)).fetchall()
+        return jsonify(
+            soruId=req_id,
+            ilkCevap=ilk['cevap'] if ilk else 0,
+            dogru=ilk['dogru'] if ilk else 0,
+            siklar={r['sik']: {'gosterim': r['gosterim'], 'secim': r['secim']} for r in rows},
+        )
 
     @app.route('/api/gys/onerilen', methods=['GET', 'POST', 'OPTIONS'])
     def gys_onerilen():

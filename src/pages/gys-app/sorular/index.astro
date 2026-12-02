@@ -3,7 +3,7 @@ import GysIcerik from '../../../components/GysIcerik.astro';
 import { SEVIYE_AD, dersGruplari, gysSorular, kisalt, soruDayanak, soruYolu } from '../../../lib/gys-yayin';
 
 const gruplar = dersGruplari();
-const title = `GYS Soru Bankası: ${gysSorular.length} Açıklamalı Görevde Yükselme Sorusu | gys.657.com.tr`;
+const title = `GYS Soru Bankası: ${gysSorular.length} Açıklamalı Görevde Yükselme Sorusu | 657.com.tr | GYS`;
 const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DMK, Anayasa, HMK/CMK, infaz, mali mevzuat, icra ve Bakanlık genelgelerinden ${gysSorular.length} açıklamalı soru. Her sorunun cevabı, dayanağı ve resmî mevzuat bağlantısı.`;
 ---
 <GysIcerik title={title} description={description} path="/sorular/" h1={`Soru bankası (${gysSorular.length} soru)`} giris="Derslere göre bütün sorular. Her soru sayfasında şıklar, cevap, açıklama ve mevzuat bağlantısı bulunur." iz={[{ ad: 'Soru bankası', yol: '/sorular/' }]}>

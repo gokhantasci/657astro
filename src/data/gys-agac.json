@@ -1354,13 +1354,50 @@
                       },
                       {
                         "id": "yazi-isleri-muduru-ortak-komisyon",
-                        "ad": "9. Adalet Komisyonları ve Yargı Örgütü (2 Soru)",
+                        "ad": "9. Adli ve idari yargı adalet komisyonlarının yapısı ve görevleri ile yargı örgütü (2 Soru)",
                         "tur": "unite",
                         "soruKotasi": 2,
-                        "bolumler": [
-                          "yargi:komisyon-orgut",
-                          "5235:adli-yargi",
-                          "2576:bim-idare-vergi"
+                        "aciklama": "Ek-2/D’de ortak konuların 9. başlığıdır. Yargı bölümü Anayasa konusuyla; 5235 ve 2576 sayılı kanunlar Yargı Örgütü konusuyla; yönetmeliklerin belirtilen bölümleri göreve özel Adalet Komisyonları konusuyla örtüşür.",
+                        "cocuklar": [
+                          {
+                            "id": "yim-ortak-komisyon-anayasa",
+                            "ad": "a) Türkiye Cumhuriyeti Anayasası · Üçüncü Kısım, Üçüncü Bölüm: Yargı",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "2709", "maddeAraliklari": [[138, 160]] },
+                            "soruKimlikleri": [
+                              "co-077", "co-078", "co-079", "md-0177", "md-0178", "md-0179", "md-0180",
+                              "md-0181", "md-0182", "md-0183", "md-0184", "md-0185", "md-0186", "md-0187",
+                              "ana-org-03", "anayasa-01", "anayasa-02", "anayasa-03"
+                            ]
+                          },
+                          {
+                            "id": "yim-ortak-komisyon-5235",
+                            "ad": "b) 5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile Bölge Adliye Mahkemelerinin Kuruluş, Görev ve Yetkileri Hakkında Kanun",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "5235" },
+                            "bolumler": ["5235:adli-yargi"]
+                          },
+                          {
+                            "id": "yim-ortak-komisyon-2576",
+                            "ad": "c) 2576 sayılı Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin Kuruluşu ve Görevleri Hakkında Kanun",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "2576" },
+                            "bolumler": ["2576:bim-idare-vergi"]
+                          },
+                          {
+                            "id": "yim-ortak-komisyon-adli-yazi",
+                            "ad": "ç) Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik · İkinci Kısım Altıncı Bölüm ve Beşinci Kısım Birinci Bölüm",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "adli-yazi", "maddeAraliklari": [[70, 88], [221, 228]] },
+                            "soruKimlikleri": ["yrg-kom-01", "md-1114", "md-1115", "md-1116", "md-1117", "md-1149", "md-1150", "md-1151", "md-1152", "md-1153"]
+                          },
+                          {
+                            "id": "yim-ortak-komisyon-idari-yazi",
+                            "ad": "d) Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik · Üçüncü Kısım Birinci Bölüm",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "idari-yazi", "maddeAraliklari": [[15, 20]] },
+                            "soruKimlikleri": ["md-1162", "md-1163"]
+                          }
                         ]
                       },
                       {
@@ -1403,8 +1440,22 @@
                         "ad": "2. Adli ve İdari Yargı Adalet Komisyonlarının Yapısı ve Görevleri (1 Soru)",
                         "tur": "unite",
                         "soruKotasi": 1,
-                        "bolumler": [
-                          "yargi:komisyon-orgut"
+                        "aciklama": "Ek-2/D’de göreve özel konuların 2. başlığıdır. Yalnız ilan edilen iki yönetmelik kapsamındadır. Anayasa, 5235 ve 2576 sayılı kanunlar bu başlığın kapsamı dışındadır.",
+                        "cocuklar": [
+                          {
+                            "id": "yim-alan-komisyon-adli-yazi",
+                            "ad": "a) Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik · İkinci Kısım Altıncı Bölüm ve Beşinci Kısım Birinci Bölüm",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "adli-yazi", "maddeAraliklari": [[70, 88], [221, 228]] },
+                            "soruKimlikleri": ["yrg-kom-01", "md-1114", "md-1115", "md-1116", "md-1117", "md-1149", "md-1150", "md-1151", "md-1152", "md-1153"]
+                          },
+                          {
+                            "id": "yim-alan-komisyon-idari-yazi",
+                            "ad": "b) Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik · Üçüncü Kısım Birinci Bölüm",
+                            "tur": "unite",
+                            "mevzuatKapsami": { "kod": "idari-yazi", "maddeAraliklari": [[15, 20]] },
+                            "soruKimlikleri": ["md-1162", "md-1163"]
+                          }
                         ]
                       },
                       {

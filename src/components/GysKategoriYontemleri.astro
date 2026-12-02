@@ -1,0 +1,102 @@
+---
+interface Props {
+  calismaYolu: string;
+  soruVar: boolean;
+  /** Seçili sınavın depo anahtarı (yolAnahtari); hatalar ve kayıtlı sorular bu anahtarda tutulur. */
+  depoAnahtari: string;
+}
+
+const { calismaYolu, soruVar, depoAnahtari } = Astro.props;
+// "Zayıf dersim" kaldırıldı; "Hatalarımı çöz" ve "Kaydettiklerim" yalnız bu kategoride bekleyen hata ya da
+// kayıtlı soru varsa görünür (kullanıcı kararı 02.12.2026). Durum tarayıcıdaki kayıttan okunur.
+const kosullu = new Set(['hata', 'kayitli']);
+const yontemler = [
+  { id: 'hizli', ikon: '10', ton: 'konu', ad: 'Hızlı 10 soru', aciklama: 'Karışık tekrar' },
+  { id: 'deneme', ikon: '◷', ton: 'deneme', ad: 'Süreli deneme', aciklama: 'Kategoriye özel' },
+  { id: 'sonsuz', ikon: '∞', ton: 'konu', ad: 'Sınırsız soru', aciklama: 'Kendi hızında' },
+  { id: 'hata', ikon: '↻', ton: 'hata', ad: 'Hatalarımı çöz', aciklama: 'Yanlışların' },
+  { id: 'kayitli', ikon: '▤', ton: 'deneme', ad: 'Kaydettiklerim', aciklama: 'Kayıtlı sorular' },
+  { id: 'yaris', ikon: '60', ton: 'kritik', ad: '60 saniye yarışı', aciklama: 'Soru başına 60 sn' },
+];
+const okuma = [
+  { id: 'oku-kart', ikon: '▤', ton: 'konu', ad: 'Hatırlatma kartları' },
+  { id: 'oku-not', ikon: '≡', ton: 'deneme', ad: 'Kısa notlar' },
+  { id: 'oku-sifre', ikon: 'Aa', ton: 'kritik', ad: 'Şifreler' },
+];
+---
+<div class="gys-kategori-yontemler">
+<section class="gys-kart gys-kategori-yontem" aria-labelledby="gys-yontem-baslik">
+  <h2 id="gys-yontem-baslik">Çalışma yöntemleri</h2>
+  {soruVar ? (
+    <div class="gys-karolar" data-gys-yontem-depo={depoAnahtari}>
+      {yontemler.map(({ id, ikon, ton, ad, aciklama }) => (
+        <a class="gys-karo" href={`${calismaYolu}&yontem=${id}`} data-gys-kategori-yontem={id} hidden={kosullu.has(id)}>
+          <span class={`gys-ikon gys-ikon--${ton}`} aria-hidden="true">{ikon}</span>
+          <span><b>{ad}</b><small>{aciklama}</small></span>
+        </a>
+      ))}
+    </div>
+  ) : <p class="gys-ipucu">Bu kategoriye henüz soru eklenmedi.</p>}
+</section>
+<section class="gys-kart gys-kategori-yontem" aria-labelledby="gys-kategori-okuma-baslik">
+  <h2 id="gys-kategori-okuma-baslik">Okuma ve tekrar</h2>
+  <div class="gys-karolar">
+    {okuma.map(({ id, ikon, ton, ad }) => (
+      <a class="gys-karo" href={`${calismaYolu}&yontem=${id}`}>
+        <span class={`gys-ikon gys-ikon--${ton}`} aria-hidden="true">{ikon}</span>
+        <b>{ad}</b>
+      </a>
+    ))}
+  </div>
+</section>
+</div>
+
+<script>
+  // Bekleyen hata ve kayıtlı soru sayısı: anahtar ve soru kimlikleri sayfadan, durum localStorage'dan okunur.
+  const yontemleriGuncelle = () => {
+    const kutu = document.querySelector<HTMLElement>('[data-gys-yontem-depo]');
+    if (!kutu) return;
+    try {
+      const ids = new Set<string>(JSON.parse(document.querySelector('[data-gys-kat-veri]')?.textContent || '{}').soruIds ?? []);
+      // Anahtar scripts/gys-depo.ts → DEPO_KEY ile aynıdır (modül büyük olduğu için içe aktarılmaz).
+      const depo = JSON.parse(localStorage.getItem('657:gys:v2') || 'null');
+      const v = depo?.sinavlar?.[kutu.dataset.gysYontemDepo || ''];
+      const hata = Object.values((v?.hatalar ?? {}) as Record<string, { soruId: string; hataSayisi: number; sonDogru: boolean }>)
+        .filter((h) => h.hataSayisi > 0 && !h.sonDogru && ids.has(h.soruId)).length;
+      const kayitli = ((v?.kayitli ?? []) as string[]).filter((id) => ids.has(id)).length;
+      const goster = (id: string, n: number) => {
+        const a = kutu.querySelector<HTMLElement>(`[data-gys-kategori-yontem="${id}"]`);
+        if (a) a.hidden = n === 0;
+      };
+      goster('hata', hata);
+      goster('kayitli', kayitli);
+    } catch {
+      /* kayıt okunamazsa düğmeler gizli kalır */
+    }
+  };
+  yontemleriGuncelle();
+  window.addEventListener('pageshow', yontemleriGuncelle);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') yontemleriGuncelle();
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === '657:gys:v2' || e.key === null) yontemleriGuncelle();
+  });
+</script>
+
+<style>
+  .gys-kategori-yontem .gys-karo[hidden] { display: none; }
+  .gys-kategori-yontemler { display: grid; gap: var(--space-md); min-inline-size: 0; }
+  .gys-kategori-yontem { padding: 12px; min-inline-size: 0; }
+  .gys-kategori-yontem h2 { margin: 0 0 10px; padding-inline: 2px; font-size: var(--text-lg); }
+  .gys-kategori-yontem .gys-karo {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    min-inline-size: 0;
+    min-block-size: 76px;
+    overflow-wrap: anywhere;
+  }
+  .gys-kategori-yontem .gys-ikon { width: 24px; height: 24px; font-size: var(--text-xs); }
+</style>

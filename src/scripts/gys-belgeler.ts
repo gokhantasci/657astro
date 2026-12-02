@@ -1,8 +1,8 @@
 import {
   cezalarTablosuHtml,
+  denemeKitapcigiHtml,
   kartlarKitapcikHtml,
   mevzuatKitapcikHtml,
-  rastgeleSoruKitapcikHtml,
   surelerTablosuHtml,
   type BelgeBaglam,
   type CezaKaydi,
@@ -10,15 +10,17 @@ import {
   type MevzuatKaydi,
   type SureKaydi,
 } from '../lib/gys-belge-uretici';
-import { dugumBolumleri, dugumYolu, type GysAgacDugum, type GysSoru } from '../lib/gys-motor';
+import { karistir, kitapcikOlustur, soruyuHazirla, type GysMevzuatKapsami, type GysSoru, type GysUnvan } from '../lib/gys-motor';
 
 interface BelgeVeriPaketi {
   sureler: SureKaydi[];
   cezalar: CezaKaydi[];
   kartlar: KartKaydi[];
   mevzuatlar: MevzuatKaydi[];
-  sorular?: GysSoru[];
-  agacKok?: GysAgacDugum;
+  unvan?: GysUnvan;
+  sinavSoruSayisi?: number;
+  sinavSureDk?: number;
+  dersler: { kanun: string; ad: string }[];
 }
 
 const esc = (s: string) =>
@@ -36,6 +38,17 @@ function htmlIndir(html: string, dosyaAd: string) {
   a.download = dosyaAd;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function htmlYazdir(html: string) {
+  if (!html) return;
+  const w = window.open('', '_blank', 'width=960,height=800');
+  if (!w) return;
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  w.focus();
+  setTimeout(() => w.print(), 250);
 }
 
 function bugunTarih(): string {
@@ -78,8 +91,7 @@ async function mevzuatTamMetinGetir(kod: string): Promise<MevzuatKaydi | null> {
   }
 }
 
-async function soruHavuzuGetir(inlineSorular: GysSoru[]): Promise<GysSoru[]> {
-  if (inlineSorular.length > 0) return inlineSorular;
+async function soruHavuzuGetir(): Promise<GysSoru[]> {
   if (!havuzIndirme) {
     havuzIndirme = fetch(`${veriTabaniKoku()}gys-sorular-havuz.json`)
       .then((r) => (r.ok ? (r.json() as Promise<GysSoru[]>) : []))
@@ -95,25 +107,23 @@ export function kategoriAraclariniBagla() {
   if (!veriEl) return;
   const paket: BelgeVeriPaketi = JSON.parse(veriEl.textContent || '{}');
 
-  const inlineSorular: GysSoru[] =
-    paket.sorular ?? JSON.parse(document.getElementById('gys-sorular-veri')?.textContent || '[]');
-  const agacKok: GysAgacDugum | undefined =
-    paket.agacKok ?? JSON.parse(document.getElementById('gys-agac-veri')?.textContent || '{}').kok;
-
   document.querySelectorAll<HTMLElement>('[data-gys-araclar]').forEach((kutu) => {
-    let aktifBolumler = new Set<string>(JSON.parse(kutu.dataset.gysBolumler || '[]'));
-    let aktifAd = kutu.dataset.gysAd || 'Adalet Bakanlığı 2025 PGM';
-    let aktifYol = kutu.dataset.gysYol || aktifAd;
-    let aktifId = kutu.dataset.gysDugumId || 'tumu';
-    let genelKonu = kutu.dataset.gysGenel === 'true';
+    const aktifBolumler = new Set<string>(JSON.parse(kutu.dataset.gysBolumler || '[]'));
+    const aktifAd = kutu.dataset.gysAd || 'Adalet Bakanlığı 2025 PGM';
+    const aktifYol = kutu.dataset.gysYol || aktifAd;
+    const aktifId = kutu.dataset.gysDugumId || 'tumu';
+    const soruKimlikleri = new Set<string>(JSON.parse(kutu.dataset.gysSoruKimlikleri || '[]'));
+    const mevzuatKapsami: GysMevzuatKapsami[] | undefined = kutu.dataset.gysMevzuatKapsami
+      ? JSON.parse(kutu.dataset.gysMevzuatKapsami)
+      : undefined;
 
     const btnMevzuat = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="mevzuat"]');
     const btnSureler = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="sureler"]');
     const btnCezalar = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="cezalar"]');
     const btnKartAc = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="kartlar"]');
     const btnKartIndir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="kartlar-indir"]');
-    const btnRastgele = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="sorular"]');
-    const inputX = kutu.querySelector<HTMLInputElement>('[data-gys-rastgele-x]');
+    const btnDenemeAc = kutu.querySelector<HTMLButtonElement>('[data-gys-deneme-ac]');
+    const denemeForm = kutu.querySelector<HTMLFormElement>('[data-gys-deneme-form]');
     const elKartKutu = kutu.querySelector<HTMLElement>('[data-gys-kart-kutu]');
     const elKartListe = kutu.querySelector<HTMLElement>('[data-gys-kart-liste]');
     const elDurum = kutu.querySelector<HTMLElement>('[data-gys-belge-durum]');
@@ -122,16 +132,11 @@ export function kategoriAraclariniBagla() {
     const btnYazdir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge-yazdir]');
     const btnIndir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge-indir]');
     const elOnizleme = kutu.querySelector<HTMLIFrameElement>('[data-gys-belge-onizleme]');
-    const elHavuzSayi = kutu.querySelector<HTMLElement>('[data-gys-arac-havuz]');
-
     let sonHtml = '';
     let sonDosyaAd = '657-gys-belge.html';
 
-    const suzgec = <T extends { bolumler: string[] }>(liste: T[]) =>
-      aktifBolumler.size ? liste.filter((x) => x.bolumler.some((b) => aktifBolumler.has(b))) : liste;
-
-    const kategoriSorulari = (kaynak: GysSoru[]) =>
-      aktifBolumler.size ? kaynak.filter((s) => aktifBolumler.has(s.bolum)) : kaynak;
+    const kategoriSorulari = async () =>
+      (await soruHavuzuGetir()).filter((s) => soruKimlikleri.has(s.id));
 
     function durumGoster(metin: string | null) {
       if (!elDurum) return;
@@ -150,7 +155,7 @@ export function kategoriAraclariniBagla() {
 
     function kartlariCiz() {
       if (!elKartListe) return;
-      const kartListe = suzgec(paket.kartlar || []);
+      const kartListe = paket.kartlar;
       if (!kartListe.length) {
         elKartListe.innerHTML = '<p class="gys-ipucu">Bu kategori için kayıtlı hatırlatma kartı yok.</p>';
         return;
@@ -172,23 +177,14 @@ export function kategoriAraclariniBagla() {
       sonDosyaAd = dosyaAd;
       if (elSonucBilgi) elSonucBilgi.textContent = bilgiMetni;
       if (elOnizleme) elOnizleme.srcdoc = html;
-      if (elSonucKutu) elSonucKutu.hidden = false;
-    }
-
-    function durumYenile() {
-      if (btnMevzuat) btnMevzuat.hidden = genelKonu;
-      if (elHavuzSayi) {
-        const sayi = inlineSorular.length
-          ? kategoriSorulari(inlineSorular).length
-          : Number(kutu.dataset.gysHavuzSayi || 0);
-        elHavuzSayi.textContent = `${sayi.toLocaleString('tr-TR')} soru`;
+      if (elSonucKutu) {
+        elSonucKutu.hidden = false;
+        elSonucKutu.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      if (elKartKutu && !elKartKutu.hidden) kartlariCiz();
     }
 
     btnMevzuat?.addEventListener('click', async () => {
-      if (genelKonu) return;
-      const liste = suzgec(paket.mevzuatlar || []);
+      const liste = paket.mevzuatlar;
       if (!liste.length) {
         belgeGoster(mevzuatKitapcikHtml([], baglam()), `657-gys-mevzuat-${aktifId}.html`, `${aktifAd}: 0 mevzuat`);
         return;
@@ -201,7 +197,7 @@ export function kategoriAraclariniBagla() {
           gorulenKod.add(m.kod);
           kodlar.push(m.kod);
         }
-        for (const ek of BILESIK_EKLER[m.kod] || []) {
+        for (const ek of mevzuatKapsami ? [] : BILESIK_EKLER[m.kod] || []) {
           if ((aktifBolumler.size === 0 || aktifBolumler.has(ek.bolum) || m.kod === '7201') && !gorulenKod.has(ek.kod)) {
             gorulenKod.add(ek.kod);
             kodlar.push(ek.kod);
@@ -228,6 +224,13 @@ export function kategoriAraclariniBagla() {
       for (const kod of kodlar) {
         const taban = liste.find((x) => x.kod === kod);
         const tam = tamHarita.get(kod);
+        const araliklar = mevzuatKapsami?.find((k) => k.kod === kod)?.maddeAraliklari;
+        const maddeler = araliklar
+          ? tam?.maddeler?.filter((madde) => {
+              const eslesme = /^\s*(\d+)(?:\/[A-Z])?\s*$/i.exec(madde.no);
+              return eslesme && araliklar.some(([ilk, son]) => Number(eslesme[1]) >= ilk && Number(eslesme[1]) <= son);
+            })
+          : tam?.maddeler;
         const kayit: MevzuatKaydi = tam
           ? {
               kod: tam.kod,
@@ -237,8 +240,8 @@ export function kategoriAraclariniBagla() {
               surum: taban?.surum || tam.surum,
               url: tam.mevzuatUrl || taban?.url || '',
               mevzuatUrl: tam.mevzuatUrl || taban?.url,
-              maddeSayisi: tam.maddeSayisi,
-              maddeler: tam.maddeler,
+              maddeSayisi: maddeler?.length ?? tam.maddeSayisi,
+              maddeler,
             }
           : taban!;
         if (!kayit) continue;
@@ -252,14 +255,14 @@ export function kategoriAraclariniBagla() {
       belgeGoster(
         mevzuatKitapcikHtml(tamListe, baglam()),
         `657-gys-mevzuat-${aktifId}.html`,
-        `${aktifAd}: ${tamListe.length} mevzuat · ${toplamMadde.toLocaleString('tr-TR')} madde tam metni (A4 baskıya hazır)`
+        `${aktifAd}: ${tamListe.length} mevzuat · ${toplamMadde.toLocaleString('tr-TR')} ${mevzuatKapsami ? 'kapsam içi madde' : 'madde tam metni'} (A4 baskıya hazır)`
       );
       durumGoster(null);
       btnMevzuat.disabled = false;
     });
 
     btnSureler?.addEventListener('click', () => {
-      const liste = suzgec(paket.sureler || []);
+      const liste = paket.sureler;
       belgeGoster(
         surelerTablosuHtml(liste, baglam()),
         `657-gys-sureler-${aktifId}.html`,
@@ -268,7 +271,7 @@ export function kategoriAraclariniBagla() {
     });
 
     btnCezalar?.addEventListener('click', () => {
-      const liste = suzgec(paket.cezalar || []);
+      const liste = paket.cezalar;
       belgeGoster(
         cezalarTablosuHtml(liste, baglam()),
         `657-gys-cezalar-${aktifId}.html`,
@@ -285,7 +288,7 @@ export function kategoriAraclariniBagla() {
     });
 
     btnKartIndir?.addEventListener('click', () => {
-      const liste = suzgec(paket.kartlar || []);
+      const liste = paket.kartlar;
       belgeGoster(
         kartlarKitapcikHtml(liste, baglam()),
         `657-gys-hatirlatma-kartlari-${aktifId}.html`,
@@ -293,62 +296,80 @@ export function kategoriAraclariniBagla() {
       );
     });
 
-    btnRastgele?.addEventListener('click', async () => {
-      const istenen = Math.max(1, Math.min(500, Math.floor(Number(inputX?.value) || 20)));
-      btnRastgele.disabled = true;
-      durumGoster(inlineSorular.length ? null : 'Soru havuzu yükleniyor…');
-      const tumSorular = await soruHavuzuGetir(inlineSorular);
-      const havuz = kategoriSorulari(tumSorular);
-      const sonuc = rastgeleSoruKitapcikHtml(havuz, istenen, baglam());
-      const mesaj = sonuc.sinirUyarisi
-        ? sonuc.sinirUyarisi
-        : `${aktifAd}: ${sonuc.uretilenSayi} rastgele tekil soru + ayrı cevap anahtarı`;
-      belgeGoster(sonuc.html, `657-gys-soru-pdf-${aktifId}-${sonuc.uretilenSayi}.html`, mesaj);
+    // Deneme kitapçığı: önce soru sayısı sorulur; resmî ağırlığı olan sınavlarda dağılım ağırlıklara göre yapılır.
+    btnDenemeAc?.addEventListener('click', () => {
+      if (!denemeForm) return;
+      const ac = denemeForm.hidden;
+      denemeForm.hidden = !ac;
+      btnDenemeAc.setAttribute('aria-expanded', String(ac));
+      if (ac) denemeForm.querySelector<HTMLInputElement>('input:checked')?.focus();
+    });
+    denemeForm?.querySelector('[data-gys-deneme-vazgec]')?.addEventListener('click', () => {
+      denemeForm.hidden = true;
+      btnDenemeAc?.setAttribute('aria-expanded', 'false');
+      btnDenemeAc?.focus();
+    });
+    denemeForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const gonder = denemeForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      if (gonder.disabled) return;
+      const istenen = Number(denemeForm.querySelector<HTMLInputElement>('input:checked')?.value) || 20;
+      gonder.disabled = true;
+      durumGoster('Soru havuzu yükleniyor…');
+      const havuz = await kategoriSorulari();
+      gonder.disabled = false;
+      if (!havuz.length) {
+        durumGoster('Bu kategorinin soru havuzu yüklenemedi. Bağlantını kontrol edip yeniden dene.');
+        return;
+      }
+      const adet = Math.min(istenen, havuz.length);
+      const unvan = paket.unvan;
+      const sorular = unvan
+        ? kitapcikOlustur({ ...unvan, bolumler: [...new Set(havuz.map((s) => s.bolum))] }, havuz, { mod: 'klasik', toplamSoru: adet, agirlikli: true })
+        : karistir(havuz).slice(0, adet).map((s) => soruyuHazirla(s, 'klasik'));
+      // Süre: resmî sınavla aynı sayıda soruda resmî süre; aksi hâlde resmî oran (80 soru / 100 dk = 1,25 dk).
+      const sureDk = paket.sinavSureDk && paket.sinavSoruSayisi && sorular.length === paket.sinavSoruSayisi
+        ? paket.sinavSureDk
+        : Math.max(5, Math.ceil(sorular.length * 1.25));
+      const html = denemeKitapcigiHtml(sorular, {
+        baslik: aktifAd,
+        yol: aktifYol,
+        tarih: bugunTarih(),
+        sureDk,
+        dersler: paket.dersler,
+      });
+      denemeForm.hidden = true;
+      btnDenemeAc?.setAttribute('aria-expanded', 'false');
       durumGoster(null);
-      btnRastgele.disabled = false;
+      belgeGoster(
+        html,
+        `657-gys-deneme-kitapcigi-${aktifId}-${sorular.length}.html`,
+        `${aktifAd}: ${sorular.length} soruluk deneme kitapçığı · ${sureDk} dakika${istenen > havuz.length ? ` (kategoride ${havuz.length} soru var)` : ''}`
+      );
     });
 
-    btnYazdir?.addEventListener('click', () => {
-      if (!sonHtml) return;
-      const w = window.open('', '_blank', 'width=960,height=800');
-      if (!w) return;
-      w.document.open();
-      w.document.write(sonHtml);
-      w.document.close();
-      w.focus();
-      setTimeout(() => w.print(), 250);
-    });
+    btnYazdir?.addEventListener('click', () => htmlYazdir(sonHtml));
 
     btnIndir?.addEventListener('click', () => {
       if (sonHtml) htmlIndir(sonHtml, sonDosyaAd);
     });
 
-    kutu.querySelector('[data-gys-belge-kapat]')?.addEventListener('click', () => {
-      if (elSonucKutu) elSonucKutu.hidden = true;
+
+    // Modal: sayfadaki "Kaynakları aç" düğmesi açar; Esc, × ve arka plana tıklama kapatır.
+    const modal = kutu as HTMLDialogElement;
+    const acDugme = modal.closest('[data-gys-kategori-belgeleri]')?.querySelector<HTMLButtonElement>('[data-gys-kaynak-ac]');
+    acDugme?.addEventListener('click', () => {
+      modal.showModal();
+      document.documentElement.classList.add('gys-modal-acik');
     });
-
-    const appRoot = kutu.closest<HTMLElement>('[data-gys-app]');
-    appRoot?.addEventListener('gys:durum-guncel', ((e: CustomEvent<{ dugumId?: string; sinavAcik?: boolean }>) => {
-      const dId = e.detail?.dugumId;
-      if (dId && agacKok) {
-        const yol = dugumYolu(agacKok, dId);
-        const hedef = yol.at(-1);
-        if (hedef) {
-          aktifId = hedef.id;
-          aktifAd = hedef.ad;
-          aktifYol = yol.filter((x) => x.id !== agacKok.id).map((x) => x.ad).join(' › ') || hedef.ad;
-          aktifBolumler = dugumBolumleri(hedef);
-          genelKonu = Boolean(hedef.genelKonu);
-        }
-      }
-      if (typeof e.detail?.sinavAcik === 'boolean') {
-        kutu.hidden = e.detail.sinavAcik;
-        if (e.detail.sinavAcik && elKartKutu) elKartKutu.hidden = true;
-      }
-      durumYenile();
-    }) as EventListener);
-
-    durumYenile();
+    modal.querySelector('[data-gys-kaynak-kapat]')?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => {
+      document.documentElement.classList.remove('gys-modal-acik');
+      acDugme?.focus();
+    });
   });
 }
 

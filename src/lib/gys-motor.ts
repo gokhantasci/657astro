@@ -26,6 +26,11 @@ export interface GysSoru {
   yanlisGerekceler?: Record<string, string>;
 }
 
+export interface GysMevzuatKapsami {
+  kod: string;
+  maddeAraliklari?: [ilk: number, son: number][];
+}
+
 export interface GysAgacDugum {
   id: string;
   ad: string;
@@ -42,6 +47,8 @@ export interface GysAgacDugum {
   sinavSureDk?: number;
   gecmePuani?: number;
   bolumler?: string[];
+  soruKimlikleri?: string[];
+  mevzuatKapsami?: GysMevzuatKapsami;
   cocuklar?: GysAgacDugum[];
 }
 
@@ -279,8 +286,15 @@ export function dugumBolumleri(dugum: GysAgacDugum): Set<string> {
 
 /** Bir düğümün (ve alt düğümlerinin) tek soru havuzundaki benzersiz sorularını döndürür. */
 export function dugumSorulari(dugum: GysAgacDugum, tumSorular: readonly GysSoru[]): GysSoru[] {
-  const bolumler = dugumBolumleri(dugum);
-  return tumSorular.filter((s) => bolumler.has(s.bolum));
+  const bolumler = new Set<string>();
+  const kimlikler = new Set<string>();
+  function kapsamiTopla(d: GysAgacDugum) {
+    d.bolumler?.forEach((bolum) => bolumler.add(bolum));
+    d.soruKimlikleri?.forEach((id) => kimlikler.add(id));
+    d.cocuklar?.forEach(kapsamiTopla);
+  }
+  kapsamiTopla(dugum);
+  return tumSorular.filter((s) => bolumler.has(s.bolum) || kimlikler.has(s.id));
 }
 
 export function dugumBul(kok: GysAgacDugum, id: string): GysAgacDugum | undefined {

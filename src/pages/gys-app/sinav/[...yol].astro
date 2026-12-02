@@ -2,8 +2,11 @@
 import GysIcerik from '../../../components/GysIcerik.astro';
 import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
 import GysKategoriIstatistik from '../../../components/GysKategoriIstatistik.astro';
-import { dugumBolumleri, dugumSorulari, havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
+import GysKategoriYontemleri from '../../../components/GysKategoriYontemleri.astro';
+import { dugumBolumleri, dugumSorulari, dugumYolu, havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
+import { yolAnahtari } from '../../../lib/gys-kategori';
 import {
+  gysKok,
   gysKonular,
   gysSinavSayfalari,
   gysSorular,
@@ -27,16 +30,34 @@ const anaSayfa = kategoriler.length === 0;
 const ad = sadeAd(sinav.ad);
 const kurumlar = kayit.yol.slice(1, -1).map((x) => sadeAd(x.ad));
 const tamAd = [kurumlar[0], ad].filter(Boolean).join(' ');
-const h1 = anaSayfa ? tamAd : d.ad;
+const konuAdi = (baslik: string) => baslik.replace(/^(?:\d+\.|[a-zçğıöşü]\))\s*/i, '').replace(/\s*\(\d+\s+soru\)\s*$/i, '');
+const h1 = anaSayfa ? ad : konuAdi(d.ad);
+const aciklama = anaSayfa && sinav.ekKodu
+  ? d.aciklama?.replace(` (${sinav.ekKodu})`, '')
+  : d.aciklama;
 const secimler = d.cocuklar ?? [];
+// Uygulama bu kategoriden açılan çalışmayı üst unvanın kaydına yazar; hata ve kayıtlı sorular o anahtardadır.
+const yolDugumleri = dugumYolu(gysKok, d.id);
+const unvanDugumu = [...yolDugumleri].reverse().find((x) => x.tur === 'unvan');
+const depoAnahtari = yolAnahtari(gysKok, unvanDugumu?.id ?? d.id);
+const calismaKoku = import.meta.env.DEV ? '/gys-app/' : '/';
+const calismaYolu = `${calismaKoku}?secim=${encodeURIComponent(d.id)}`;
 const sorular = anaSayfa ? kayit.sorular : dugumSorulari(d, gysSorular);
 const bolumler = dugumBolumleri(d);
 const toplamMuhtemel = havuzMuhtemelSoruSayisi(sorular, 'klasik');
 const ikiliMuhtemel = havuzMuhtemelSoruSayisi(sorular, 'ikili');
 const soruIds = sorular.map((s) => s.id);
+const mevzuatKapsami = d.mevzuatKapsami
+  ? [d.mevzuatKapsami]
+  : secimler.length && secimler.every((konu) => konu.mevzuatKapsami)
+    ? secimler.flatMap((konu) => konu.mevzuatKapsami ?? [])
+    : undefined;
 const konular = secimler.length === 0 ? gysKonular.filter((k) => k.bolumler.some((b) => bolumler.has(b))) : [];
 const sinavYoluKoku = sinavYolu(sinav.id);
 const path = sinavYolu([sinav, ...kategoriler].map((x) => x.id).join('/'));
+// Sayfası üretilen kategoriler kendi sayfasını açar; sayfası olmayan son kategori doğrudan testini başlatır
+// (AvenoxBeyin 657astro kuralı, 02.12.2026). Böylece hiçbir alt kategori bağlantısı 404'e gitmez.
+const sayfaYollari = new Set(gysSinavSayfalari.map((x) => sinavYolu([x.kayit.dugum, ...x.kategoriler].map((y) => y.id).join('/'))));
 const iz = [
   { ad: 'Sınavlar', yol: '/sinavlar/' },
   { ad, yol: sinavYoluKoku },
@@ -47,8 +68,8 @@ const iz = [
 ];
 
 const title = anaSayfa
-  ? tamAd + ' Görevde Yükselme Sınavı Soruları ve Konuları 2026 | gys.657.com.tr'
-  : d.ad + ' · ' + ad + ' | gys.657.com.tr';
+  ? ad + ' Sınav Soruları ve Konuları 2026 | 657.com.tr | GYS'
+  : d.ad + ' · ' + ad + ' | 657.com.tr | GYS';
 const description = anaSayfa
   ? tamAd + ' sınavı. ' + sinav.sinavSoruSayisi + ' soru, ' + sinav.sinavSureDk + ' dakika, baraj ' + sinav.gecmePuani + '. ' + sorular.length + ' örnek soru ve ' + secimler.length + ' çalışma kategorisi.'
   : ad + ' sınavında ' + d.ad + ' kategorisi. ' + sorular.length + ' örnek soru.';
@@ -67,46 +88,44 @@ const jsonLd = anaSayfa ? [
 ---
 <GysIcerik title={title} description={description} path={path} h1={h1} giris={anaSayfa ? kurumlar.join(' › ') : undefined} iz={iz} jsonLd={jsonLd}>
   <div class="gys-ikili">
-    <div style="display:grid;gap:var(--space-lg);min-width:0;">
-      {d.aciklama && <p class="gys-ipucu">{d.aciklama}</p>}
-      <GysKategoriIstatistik
-        dugumId={d.id}
-        ad={sadeAd(d.ad)}
-        toplamSoru={sorular.length}
-        toplamMuhtemel={toplamMuhtemel}
-        ikiliMuhtemel={ikiliMuhtemel}
-        soruIds={soruIds}
-        sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : undefined}
-        sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
-        soruKotasi={anaSayfa ? undefined : d.soruKotasi}
-      />
-      {secimler.length > 0 ? (
-        <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-kategoriler">
-          <div class="gys-kart__bas"><h2 id="sinav-kategoriler">Alt kategoriler</h2></div>
-          <div class="gys-izgara">
-            {secimler.map((kategori) => {
-              const altVar = (kategori.cocuklar?.length ?? 0) > 0;
-              const altSorular = dugumSorulari(kategori, gysSorular);
-              const adet = altSorular.length;
-              const altMuhtemel = havuzMuhtemelSoruSayisi(altSorular, 'klasik');
-              const hedef = altVar ? path + kategori.id + '/' : adet > 0 ? `/?secim=${kategori.id}&baslat=1` : `/?secim=${kategori.id}`;
-              return (
-                <a class="gys-bag-kart" href={hedef}>
-                  <strong>{kategori.ad}</strong>
-                  <small>
-                    {adet > 0
-                      ? altVar
-                        ? `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru`
-                        : `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru · Sınavı başlat →`
-                      : 'Henüz soru eklenmedi'}
-                  </small>
+    <div class="gys-kategori-icerik">
+    {secimler.length > 0 && (
+      <section class="gys-kategori-dizini" aria-labelledby="sinav-kategoriler">
+        <div class="gys-kategori-dizini__bas">
+          <h2 id="sinav-kategoriler">Alt kategoriler</h2>
+          <span>{secimler.length.toLocaleString('tr-TR')} bölüm</span>
+        </div>
+        <div class="gys-kategori-dizini__izgara">
+          {secimler.map((kategori) => {
+            const altVar = (kategori.cocuklar?.length ?? 0) > 0;
+            const altSorular = dugumSorulari(kategori, gysSorular);
+            const adet = altSorular.length;
+            const altMuhtemel = havuzMuhtemelSoruSayisi(altSorular, 'klasik');
+            const sayfaVar = sayfaYollari.has(path + kategori.id + '/');
+            const hedef = sayfaVar ? path + kategori.id + '/' : `${calismaKoku}?secim=${encodeURIComponent(kategori.id)}&baslat=1`;
+            return (
+              <a class="gys-bag-kart gys-kategori-bag" href={hedef}>
+                <div class="gys-kategori-bag__metin">
+                  <strong>{konuAdi(kategori.ad)}</strong>
+                  <small>{adet > 0
+                    ? `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru`
+                    : 'Henüz soru eklenmedi'}</small>
                   {adet > 0 && <span class="gys-alt-ist" data-gys-alt-ids={JSON.stringify(altSorular.map((s) => s.id))} hidden></span>}
-                </a>
-              );
-            })}
-          </div>
-        </section>
-      ) : (
+                </div>
+                <div class="gys-kategori-bag__yan">
+                  {kategori.soruKotasi !== undefined && (
+                    <span class="gys-kategori-bag__kota num">Sınavda {kategori.soruKotasi} soru</span>
+                  )}
+                  <span class="gys-kategori-bag__eylem">{altVar ? 'Bölümleri aç ' : sayfaVar ? '' : 'Teste başla '}<span aria-hidden="true">→</span></span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+      {aciklama && <p class="gys-ipucu">{aciklama}</p>}
+      {secimler.length === 0 && (
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-baslat">
           <div class="gys-kart__bas">
             <h2 id="sinav-baslat">Sınavı başlat</h2>
@@ -114,15 +133,25 @@ const jsonLd = anaSayfa ? [
           </div>
           {sorular.length > 0 ? (
             <div style="display:grid;gap:var(--space-sm);">
-              <p>{tamAd} sınav havuzundaki {sorular.length} sorudan doğrudan test çözmeye başlayabilir ya da çalışma ayarlarını düzenleyebilirsiniz.</p>
+              <p>{tamAd} sınav havuzundaki {sorular.length} sorudan doğrudan test çözmeye başlayabilirsiniz.</p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <a class="btn" href={`/?secim=${d.id}&baslat=1`}>Sınavı başlat ({sorular.length} soru)</a>
-                <a class="btn btn--quiet" href={`/?secim=${d.id}`}>Ayarları düzenle</a>
+                <a class="btn" href={`${calismaYolu}&baslat=1`}>Sınavı başlat ({sorular.length} soru)</a>
               </div>
             </div>
           ) : <p>Bu sınava henüz soru eklenmedi.</p>}
         </section>
       )}
+      <GysKategoriIstatistik
+        dugumId={d.id}
+        toplamSoru={sorular.length}
+        toplamMuhtemel={toplamMuhtemel}
+        ikiliMuhtemel={ikiliMuhtemel}
+        soruIds={soruIds}
+        depoAnahtari={depoAnahtari}
+        sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : undefined}
+        sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
+        soruKotasi={anaSayfa ? undefined : d.soruKotasi}
+      />
       {konular.length > 0 && (
         <section class="gys-kart gys-kart__ic">
           <div class="gys-kart__bas"><h2>İlgili konular</h2></div>
@@ -131,30 +160,97 @@ const jsonLd = anaSayfa ? [
           </ul>
         </section>
       )}
-      <GysKategoriAraclari
-        dugumId={d.id}
-        ad={sadeAd(d.ad)}
-        yol={iz.slice(1).map((x) => x.ad).join(' › ')}
-        bolumler={[...bolumler]}
-        genelKonu={Boolean((d as { genelKonu?: boolean }).genelKonu)}
-        sorular={sorular}
-      />
     </div>
-    <aside class="gys-yan">
-      <section class="gys-kart gys-kart__ic">
+    <aside class="gys-yan gys-kategori-yan">
+      <section class="gys-kart gys-kart__ic gys-kategori-ozet" aria-labelledby="gys-kategori-ozet-baslik">
+        <h2 id="gys-kategori-ozet-baslik">{anaSayfa ? 'Sınava hazırlan' : 'Bu kategoriyi çalış'}</h2>
         <dl class="gys-olgular">
           {anaSayfa && <>
             <div><dt>Gerçek sınav</dt><dd class="num">{sinav.sinavSoruSayisi} soru · {sinav.sinavSureDk} dakika</dd></div>
             <div><dt>Baraj puanı</dt><dd class="num">{sinav.gecmePuani}</dd></div>
           </>}
-          <div><dt>Soru havuzu</dt><dd class="num">{sorular.length.toLocaleString('tr-TR')} soru</dd></div>
-          <div><dt>Muhtemel soru</dt><dd class="num">{toplamMuhtemel.toLocaleString('tr-TR')}</dd></div>
+          {!anaSayfa && d.soruKotasi !== undefined && (
+            <div class="gys-kategori-ozet__kota"><dt>Resmî sınav kotası</dt><dd class="num">{d.soruKotasi.toLocaleString('tr-TR')} soru</dd></div>
+          )}
         </dl>
         {sorular.length > 0 && <div style="display:grid;gap:8px;margin-top:var(--space-md);">
-          <a class="btn" href={`/?secim=${d.id}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>
-          <a class="btn btn--quiet" href={`/?secim=${d.id}`}>{anaSayfa ? 'Sınavım olarak seç' : 'Bu kategoriyle çalış'}</a>
+          <a class="btn" href={`${calismaYolu}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>
         </div>}
       </section>
+      <GysKategoriYontemleri calismaYolu={calismaYolu} soruVar={sorular.length > 0} depoAnahtari={depoAnahtari} />
+      <GysKategoriAraclari
+        dugumId={d.id}
+        ad={h1}
+        yol={iz.slice(1).map((x) => konuAdi(x.ad)).join(' › ')}
+        bolumler={[...bolumler]}
+        genelKonu={Boolean((d as { genelKonu?: boolean }).genelKonu)}
+        sorular={sorular}
+        mevzuatKapsami={mevzuatKapsami}
+        sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : d.soruKotasi}
+        sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
+      />
     </aside>
   </div>
 </GysIcerik>
+
+<style>
+  /* Hallmark · component: kategori dizini · theme: GYS · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+  .gys-kategori-icerik { display: grid; gap: var(--space-lg); min-inline-size: 0; }
+  .gys-kategori-yan { position: static; min-inline-size: 0; }
+  .gys-kategori-dizini__bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-block-end: var(--space-sm);
+  }
+  .gys-kategori-dizini__bas h2 { margin: 0; font-size: var(--text-xl); }
+  .gys-kategori-dizini__bas > span { color: var(--color-muted); font-size: var(--text-sm); }
+  .gys-kategori-dizini__izgara { display: grid; gap: var(--space-sm); }
+  .gys-kategori-bag {
+    --kategori-renk: var(--color-accent-text);
+    --kategori-zemin: var(--color-accent-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-inline-size: 0;
+    min-block-size: 76px;
+    padding: 12px 16px;
+    border-inline-start: 4px solid var(--kategori-renk);
+  }
+  .gys-kategori-bag:nth-child(3n + 2) {
+    --kategori-renk: var(--gys-konu);
+    --kategori-zemin: var(--gys-konu-soft);
+  }
+  .gys-kategori-bag:nth-child(3n + 3) {
+    --kategori-renk: var(--gys-deneme);
+    --kategori-zemin: var(--gys-deneme-soft);
+  }
+  .gys-kategori-bag__metin { display: grid; flex: 1 1 12rem; gap: 4px; min-inline-size: 0; }
+  .gys-kategori-bag__metin strong { font-size: var(--text-md); overflow-wrap: anywhere; }
+  .gys-kategori-bag__yan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .gys-kategori-bag__kota {
+    padding: 4px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--kategori-zemin);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .gys-kategori-bag__eylem { color: var(--color-accent-text); font-size: var(--text-xs); font-weight: 650; }
+  .gys-kategori-bag:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .gys-kategori-bag:active { background: var(--kategori-zemin); }
+  @media (hover: hover) {
+    .gys-kategori-bag:hover { background: var(--kategori-zemin); border-color: var(--kategori-renk); }
+  }
+  .gys-kategori-ozet {
+    border-block-start: 4px solid var(--color-accent-text);
+    background: var(--gys-yuzey-mavi);
+    color: var(--color-ink);
+  }
+  .gys-kategori-ozet h2 { margin: 0 0 8px; font-size: var(--text-lg); }
+  .gys-kategori-ozet__kota dd { font-size: var(--text-xl); font-weight: 750; }
+</style>

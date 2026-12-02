@@ -78,43 +78,41 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
   test('sınav seçimi ve ayarlar hatırlanır, test başlayınca sekme başlığı değişir', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/gys-app/');
-    await expect(page.locator('h1')).toContainText('Adalet Bakanlığı 2025 PGM');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await expect(page.locator('h1')).toHaveText('Çalışma alanım');
+    await expect(page.locator('[data-gys-secim-yol]')).toContainText('Adalet Bakanlığı 2025 PGM');
     const ilkBaslik = await page.title();
 
-    // Kurum → sınav türü → ünvan
-    const secici = page.locator('[data-gys-secici]');
+    // Kurum → sınav türü → ünvan (sihirbaz)
+    const secici = page.locator('[data-gys-sihirbaz]');
     for (const id of ['adalet-bakanligi', 'adalet-pgm-gys', 'yazi-isleri-muduru']) {
-      await secici.locator(`[data-gys-dugum-sec="${id}"]`).click();
+      await secici.locator(`[data-sh-sec="${id}"]`).click();
+      await secici.locator('[data-sh-devam]').click();
     }
+    await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
 
-    // Arama ile başka bir ünvana geç ve geri dön
-    await page.locator('[data-gys-secici-ara]').fill('bilgi işlem');
-    await expect(page.locator('[data-gys-ara-sec]').first()).toContainText('Bilgi İşlem');
-    await page.locator('[data-gys-secici-ara]').press('Escape');
-    await page.locator('[data-gys-secim-tamam]').click();
+    // Bütün katalogda arama
+    await page.locator('[data-gys-secim-ac]').click();
+    await secici.locator('[data-sh-ara]').fill('bilgi işlem');
+    await expect(secici.locator('[data-sh-git], [data-sh-sec]').first()).toContainText('Bilgi İşlem');
+    await page.keyboard.press('Escape');
     await expect(secici).toBeHidden();
 
-    await page.locator('[data-gys-adet] label', { hasText: '10' }).click();
-    await page.locator('[data-gys-mod] label', { hasText: '2 şık' }).click();
-
-    // Yenilemeden sonra seçim kapalı özet olarak, ayarlar seçili gelir
+    // Yenilemeden sonra seçim hatırlanır; "Soru çöz" ayar ekranı kaldırıldı, test ana sayfadan başlar.
     await page.reload();
     await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
-    await expect(page.locator('input[name="gys-adet"][value="10"]')).toBeChecked();
-    await expect(page.locator('input[name="gys-mod"][value="ikili"]')).toBeChecked();
-
-    await page.locator('[data-gys-baslat]').click();
+    await page.locator('[data-gys-bar-calisma]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
-    await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(2);
-    await expect(page).toHaveTitle(/^Soru 1 \/ 10 · .*Yazı İşleri Müdürü testi/);
+    await expect(page).toHaveTitle(/^Soru 1 \/ \d+ · .*Yazı İşleri Müdürü testi/);
 
     await page.locator('[data-gys-siklar] .gys-sik').first().click();
     await expect(page.locator('[data-gys-aciklama]')).toBeVisible();
     await expect(page.locator('[data-gys-aciklama]')).toContainText('Mevzuat metni');
     await page.locator('[data-gys-sonraki]').click();
-    await expect(page).toHaveTitle(/^Soru 2 \/ 10/);
+    await expect(page).toHaveTitle(/^Soru 2 \//);
 
     // Geri dönülen soru yeniden sayılmaz
     await page.locator('[data-gys-onceki]').click();
@@ -125,19 +123,24 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await expect(page).toHaveTitle(/^Sonuç [01]\/1 · /);
     await page.locator('[data-gys-ayarlara]').click();
     await expect(page).toHaveTitle(ilkBaslik);
+    await expect(page).toHaveURL(/\/gys-app\/$/);
   });
 
-  test('baskı kitapçığı ve adres parametresiyle konu testi', async ({ page }) => {
-    await page.goto('/gys-app/');
-    await page.locator('[data-gys-tab="pdf"]').click();
-    await page.locator('[data-gys-pdf-uret]').click();
-    await expect(page.locator('[data-gys-pdf-onizleme]')).toContainText('657.com.tr');
-    await expect(page.locator('[data-gys-pdf-onizleme]')).toContainText('Cevap Anahtarı');
+  test('deneme kitapçığı ve adres parametresiyle konu testi', async ({ page }) => {
+    await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
+    await page.locator('[data-gys-kaynak-ac]').click();
+    await page.locator('[data-gys-deneme-ac]').click();
+    // Sınav sayfasında resmî soru sayısı (80) varsayılandır.
+    await expect(page.locator('[data-gys-deneme-form] input:checked')).toHaveValue('80');
+    await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('80 soruluk deneme kitapçığı · 100 dakika');
+    expect(await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')).toContain('657.com.tr | GYS');
 
     await page.goto('/gys-app/?konu=657-dmk');
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await expect(page).toHaveTitle(/657 Devlet Memurları/);
-    await expect(page).toHaveURL(/\/gys-app\/$/);
+    // Parametre adresten silinir; odak ekranı #soru ile geçmişe eklenir (geri tuşu çalışma alanına döner).
+    await expect(page).toHaveURL(/\/gys-app\/#soru$/);
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/gys-app/');

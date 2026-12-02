@@ -20,7 +20,7 @@ import {
 } from './gys-motor';
 
 export const GYS_KOK = 'https://gys.657.com.tr';
-export const GYS_MARKA = 'GYS Sınav Platformu';
+export const GYS_MARKA = '657.com.tr | GYS';
 
 export interface GysKonuKaydi {
   no: string;
@@ -51,15 +51,17 @@ export const gysSorular: GysSoru[] = Object.keys(soruPaketleri)
   .flatMap((k) => soruPaketleri[k] ?? []);
 
 /** Üst menü: her GYS sayfası aynı listeyi kullanır. */
+// V6 menüsü. Karma adresli görünümler (#…) çalışma ekranının içindedir; diğer yollar ayrı sayfadır.
 export const gysNav = [
-  { href: '/', label: 'Çalış' },
-  { href: '/sinavlar/', label: 'Sınavlar' },
-  { href: '/konular/', label: 'Konular' },
-  { href: '/sorular/', label: 'Soru bankası' },
-  { href: '/mulakat/', label: 'Mülakat' },
-  { href: '/canli-sinav/', label: 'Canlı sınav' },
-  { href: '/ilanlar/', label: 'İlanlar ve mevzuat' },
+  { href: '/', label: 'Çalış', ikon: '⌂' },
+  { href: '/#denemeler', label: 'Denemeler', ikon: '◷' },
+  { href: '/#tekrar', label: 'Tekrar', ikon: '↻' },
+  // Mülakat ayrı bir ana kategoridir: tıklayınca bütün unvanlarda ortak 2 şıklı test başlar.
+  { href: '/mulakat/', label: 'Mülakat', ikon: '◎' },
+  { href: '/performans/', label: 'Gelişim', ikon: '▧' },
 ];
+/** Mobil alt menü: en sık kullanılan beş görünüm. */
+export const gysAltNav = gysNav.filter((n) => ['/', '/#denemeler', '/#tekrar', '/performans/'].includes(n.href));
 
 export const gysUrl = (yol: string) => `${GYS_KOK}${yol}`;
 export const konuYolu = (id: string) => `/konu/${id}/`;
@@ -181,8 +183,11 @@ export const kisaYol = (yol: GysAgacDugum[]) =>
     .map((d) => d.ad.replace(/\s*\([^)]*\)\s*$/, ''))
     .join(' › ');
 
-/** Sınav adındaki "(80 Soru: …)" gibi açıklamaları atar. */
-export const sadeAd = (ad: string) => ad.replace(/\s*\([^)]*\d[^)]*\)\s*$/, '').trim();
+/** Görünen sınav adında ek kodu ve soru sayısı gibi kaynak açıklamalarını göstermez. */
+export const sadeAd = (ad: string) => ad
+  .replace(/^\s*Ek-\d+(?:\/[A-Za-z0-9]+)?\s*[·:\-–—]\s*/i, '')
+  .replace(/\s*\([^)]*\d[^)]*\)\s*$/, '')
+  .trim();
 
 export function soruSinavlari(s: GysSoru): SinavKaydi[] {
   return gysSinavlar.filter((x) => dugumBolumleri(x.dugum).has(s.bolum));
@@ -197,7 +202,9 @@ export const gysSinavSayfalari: SinavSayfasi[] = gysSinavlar.flatMap((kayit) => 
   const sayfalar: SinavSayfasi[] = [];
   function ekle(kategoriler: GysAgacDugum[]) {
     const dugum = kategoriler.at(-1) ?? kayit.dugum;
-    if (kategoriler.length === 0 || (dugum.cocuklar?.length ?? 0) > 0) {
+    // Ana ekran kuponları, alan grubunun doğrudan konularıdır. Alt bölümü olmasa da bir konu sayfası açarlar.
+    const anaEkranKonusu = kategoriler.length === 2 && kategoriler[0].tur === 'alan';
+    if (kategoriler.length === 0 || anaEkranKonusu || (dugum.cocuklar?.length ?? 0) > 0) {
       sayfalar.push({ kayit, kategoriler });
     }
     for (const cocuk of dugum.cocuklar ?? []) ekle([...kategoriler, cocuk]);

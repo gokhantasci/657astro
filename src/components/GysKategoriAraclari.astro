@@ -1,9 +1,13 @@
 ---
+// Kategoriye özel kaynaklar ve PDF araçları. Sayfada yalnız kısa bir açma kartı durur; araçlar modalda açılır
+// (kullanıcı kararı 02.12.2026). Kaydı olmayan belge düğmesi derlemede gizlenir; boş tablo üretilmez.
 import sureler from '../data/gys-sureler.json';
 import cezalar from '../data/gys-cezalar.json';
 import kartlar from '../data/gys-kartlar.json';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
-import type { GysSoru } from '../lib/gys-motor';
+import mufredat from '../data/gys-mufredat.json';
+import { gysKanunlar, kanunKisa } from '../lib/gys-yayin';
+import type { GysMevzuatKapsami, GysSoru } from '../lib/gys-motor';
 
 interface Props {
   dugumId: string;
@@ -11,115 +15,272 @@ interface Props {
   yol?: string;
   bolumler: string[];
   genelKonu?: boolean;
-  gomuluVeri?: boolean;
-  sorular?: GysSoru[];
+  sorular: GysSoru[];
+  mevzuatKapsami?: GysMevzuatKapsami[];
+  /** Resmî sınav süresi ve soru sayısı (sınav düğümünde); kitapçık kapağında kullanılır. */
+  sinavSoruSayisi?: number;
+  sinavSureDk?: number;
 }
 
-const { dugumId, ad, yol = ad, bolumler, genelKonu = false, gomuluVeri = true, sorular } = Astro.props;
+const { dugumId, ad, yol = ad, bolumler, genelKonu = false, sorular, mevzuatKapsami, sinavSoruSayisi, sinavSureDk } = Astro.props;
 const bolSet = new Set(bolumler);
+// Kitapçıkta sorular müfredattaki ders sırasıyla gruplanır.
+const mevcutKanunlar = new Set(sorular.map((s) => s.kanun));
+const dersler = [
+  ...gysKanunlar.map((k) => k.id).filter((k) => mevcutKanunlar.has(k)),
+  ...[...mevcutKanunlar].filter((k) => !gysKanunlar.some((x) => x.id === k)),
+].map((kanun) => ({ kanun, ad: kanunKisa(kanun) }));
 const suz = <T extends { bolumler: string[] }>(liste: readonly T[]) =>
-  bolSet.size > 0 ? liste.filter((x) => x.bolumler.some((b) => bolSet.has(b))) : liste;
-const paketVerisi = gomuluVeri
-  ? {
-      sureler: suz(sureler),
-      cezalar: suz(cezalar),
-      kartlar: suz(kartlar),
-      mevzuatlar: suz(ilanlarMevzuat.mevzuatlar),
-    }
-  : null;
+  liste.filter((x) => x.bolumler.some((b) => bolSet.has(b)));
+const paketVerisi = {
+  sureler: suz(sureler),
+  cezalar: suz(cezalar),
+  kartlar: suz(kartlar),
+  mevzuatlar: mevzuatKapsami
+    ? ilanlarMevzuat.mevzuatlar.filter((m) => mevzuatKapsami.some((k) => k.kod === m.kod))
+    : suz(ilanlarMevzuat.mevzuatlar),
+  unvan: mufredat.unvanlar.find((u) => u.id === dugumId),
+  sinavSoruSayisi,
+  sinavSureDk,
+  dersler,
+};
+const n = sorular.length;
+// Resmî soru sayısı (sınavda ya da kategoride) seçeneklere eklenir ve varsayılan olur.
+const resmiAdet = sinavSoruSayisi && sinavSoruSayisi < n ? sinavSoruSayisi : undefined;
+const adetSecenekleri = [...new Set([...(resmiAdet ? [resmiAdet] : []), 10, 20, 40, 80])].filter((x) => x < n).sort((a, b) => a - b);
+const varsayilanAdet = resmiAdet ?? (n > 20 ? 20 : n);
+const belgeler = [
+  { id: 'mevzuat', ad: 'Kapsamdaki mevzuat', ek: `${paketVerisi.mevzuatlar.length} mevzuat`, var: !genelKonu && paketVerisi.mevzuatlar.length > 0 },
+  { id: 'sureler', ad: 'Süreler tablosu', ek: `${paketVerisi.sureler.length} kayıt`, var: paketVerisi.sureler.length > 0 },
+  { id: 'cezalar', ad: 'Cezalar tablosu', ek: `${paketVerisi.cezalar.length} kayıt`, var: paketVerisi.cezalar.length > 0 },
+  { id: 'kartlar-indir', ad: 'Hatırlatma kartları', ek: `${paketVerisi.kartlar.length} kart`, var: paketVerisi.kartlar.length > 0 },
+].filter((b) => b.var);
+const kartVar = paketVerisi.kartlar.length > 0;
+const ozet = [n > 0 && 'deneme kitapçığı', ...belgeler.map((b) => b.ad.toLocaleLowerCase('tr-TR'))].filter(Boolean) as string[];
+const baslikId = `araclar-${dugumId}`;
 ---
 
-{paketVerisi && <script id="gys-belge-veri" type="application/json" set:html={JSON.stringify(paketVerisi)}></script>}
+<script id="gys-belge-veri" type="application/json" set:html={JSON.stringify(paketVerisi).replace(/</g, '\\u003c')}></script>
 
-<section
-  class="gys-kart gys-kart__ic gys-arac-kutu"
-  data-gys-araclar
-  data-gys-dugum-id={dugumId}
-  data-gys-ad={ad}
-  data-gys-yol={yol}
-  data-gys-bolumler={JSON.stringify(bolumler)}
-  data-gys-genel={genelKonu ? 'true' : 'false'}
-  data-gys-havuz-sayi={sorular?.length ?? 0}
-  aria-labelledby={`araclar-${dugumId}`}
->
-  <div class="gys-kart__bas">
-    <div>
-      <h2 id={`araclar-${dugumId}`}>Kategoriye Özel İndirilebilir Kaynaklar ve PDF Araçları</h2>
-      <p style="margin:2px 0 0;font-size:var(--text-xs);color:var(--muted);">
-        A4 renkli ve siyah-beyaz baskıya hazır · <span data-gys-arac-havuz></span> · 20.08.2025 PGM sürüm notlu
-      </p>
-    </div>
-  </div>
+{ozet.length > 0 && (
+<div class="gys-kategori-belgeleri" data-gys-kategori-belgeleri>
+  <section class="gys-kart gys-kart__ic gys-kaynak-ac" aria-labelledby={`${baslikId}-kart`}>
+    <h2 id={`${baslikId}-kart`}>Kaynaklar ve PDF araçları</h2>
+    <p>{ozet.join(', ').replace(/^./, (h) => h.toLocaleUpperCase('tr-TR'))}. A4 baskıya hazır.</p>
+    <button type="button" class="btn" data-gys-kaynak-ac aria-haspopup="dialog">Kaynakları aç</button>
+  </section>
 
-  <div class="gys-arac-dugmeler">
-    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="mevzuat" hidden={genelKonu}>
-      Tüm sınav mevzuatını indir
-    </button>
-    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="sureler">
-      Tüm süreler tablosunu indir
-    </button>
-    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="cezalar">
-      Tüm cezalar tablosunu indir
-    </button>
-    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="kartlar" aria-expanded="false">
-      Hatırlatma kartlarını görüntüle
-    </button>
-    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="kartlar-indir">
-      Hatırlatma kartlarını indir
-    </button>
-  </div>
+  <dialog
+    class="gys-kaynak-modal"
+    data-gys-kaynak-modal
+    data-gys-araclar
+    data-gys-dugum-id={dugumId}
+    data-gys-ad={ad}
+    data-gys-yol={yol}
+    data-gys-bolumler={JSON.stringify(bolumler)}
+    data-gys-soru-kimlikleri={JSON.stringify(sorular.map((s) => s.id))}
+    data-gys-mevzuat-kapsami={mevzuatKapsami ? JSON.stringify(mevzuatKapsami) : undefined}
+    aria-labelledby={baslikId}
+  >
+    <header class="gys-kaynak-modal__ust">
+      <div>
+        <h2 id={baslikId}>Kategoriye Özel İndirilebilir Kaynaklar ve PDF Araçları</h2>
+        <p>{yol} · <span class="num">{n.toLocaleString('tr-TR')}</span> soru · 20.08.2025 PGM sürümü</p>
+      </div>
+      <button type="button" class="gys-kaynak-modal__kapat" data-gys-kaynak-kapat aria-label="Kapat">×</button>
+    </header>
 
-  <div class="gys-rastgele-satir">
-    <label class="gys-rastgele-girdi">
-      <span>Rastgele soru adedi (X):</span>
-      <input type="number" min="1" max="200" value="20" data-gys-rastgele-x />
-    </label>
-    <button type="button" class="btn btn--kucuk" data-gys-belge="sorular">
-      Bu kategoriden rastgele X soru PDF'i oluştur
-    </button>
-  </div>
+    <div class="gys-kaynak-modal__govde">
+      {n > 0 && (
+        <section class="gys-kaynak-blok" aria-labelledby={`${baslikId}-deneme`}>
+          <h3 id={`${baslikId}-deneme`}>Deneme kitapçığı</h3>
+          <p class="gys-kaynak-blok__not">Sınav kitapçığı düzeninde kapak, iki sütunlu sorular ve son sayfada cevap anahtarı.</p>
+          <button type="button" class="btn" data-gys-deneme-ac aria-expanded="false">Bu kategoriden deneme kitapçığı oluştur</button>
+          <form class="gys-adet-sor" data-gys-deneme-form hidden>
+            <fieldset>
+              <legend>Kaç soruluk kitapçık olsun?</legend>
+              <div class="gys-adet-sor__secenek">
+                {adetSecenekleri.map((x) => (
+                  <label><input type="radio" name={`deneme-adet-${dugumId}`} value={x} checked={x === varsayilanAdet} /><span><span class="num">{x}</span>{x === resmiAdet && ' · sınavdaki gibi'}</span></label>
+                ))}
+                <label><input type="radio" name={`deneme-adet-${dugumId}`} value={n} checked={varsayilanAdet === n} /><span>Tümü (<span class="num">{n}</span>)</span></label>
+              </div>
+            </fieldset>
+            <div class="gys-adet-sor__eylem">
+              <button type="submit" class="btn">Kitapçığı oluştur</button>
+              <button type="button" class="gys-metin-btn" data-gys-deneme-vazgec>Vazgeç</button>
+            </div>
+          </form>
+        </section>
+      )}
 
-  <div class="gys-kart-kutu" data-gys-kart-kutu hidden>
-    <h3>Hatırlatma Kartları</h3>
-    <div class="gys-hatirlatma-grid" data-gys-kart-liste></div>
-  </div>
+      {(belgeler.length > 0 || kartVar) && (
+        <section class="gys-kaynak-blok" aria-labelledby={`${baslikId}-indir`}>
+          <h3 id={`${baslikId}-indir`}>İndirilebilir kaynaklar</h3>
+          <div class="gys-kaynak-liste">
+            {belgeler.map((b) => (
+              <button type="button" class="gys-kaynak-dugme" data-gys-belge={b.id}>
+                <b>{b.ad}</b><small>{b.ek}</small>
+              </button>
+            ))}
+            {kartVar && (
+              <button type="button" class="gys-kaynak-dugme" data-gys-belge="kartlar" aria-expanded="false">
+                <b>Kartları ekranda gör</b><small>{paketVerisi.kartlar.length} kart</small>
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
-  <p class="gys-belge-durum" role="status" data-gys-belge-durum hidden></p>
+      <div class="gys-kart-kutu" data-gys-kart-kutu hidden>
+        <h3>Hatırlatma kartları</h3>
+        <div class="gys-hatirlatma-grid" data-gys-kart-liste></div>
+      </div>
 
-  <div class="gys-belge-sonuc" data-gys-belge-sonuc hidden>
-    <div class="gys-belge-sonuc__ust">
-      <strong data-gys-belge-bilgi></strong>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn--kucuk" data-gys-belge-yazdir>Yazdır / PDF kaydet</button>
-        <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge-indir>HTML olarak indir</button>
-        <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge-kapat>Kapat</button>
+      <p class="gys-belge-durum" role="status" data-gys-belge-durum hidden></p>
+
+      <div class="gys-belge-sonuc" data-gys-belge-sonuc hidden>
+        <div class="gys-belge-sonuc__ust">
+          <strong data-gys-belge-bilgi></strong>
+          <div class="gys-belge-sonuc__eylem">
+            <button type="button" class="btn btn--kucuk" data-gys-belge-yazdir>Yazdır / PDF kaydet</button>
+            <button type="button" class="gys-metin-btn" data-gys-belge-indir>HTML olarak indir</button>
+          </div>
+        </div>
+        <iframe class="gys-belge-onizleme" data-gys-belge-onizleme title="Yazdırılabilir belge önizlemesi"></iframe>
       </div>
     </div>
-    <iframe class="gys-belge-onizleme" data-gys-belge-onizleme title="Yazdırılabilir belge önizlemesi"></iframe>
-  </div>
-</section>
+  </dialog>
+</div>
+)}
 
 <script>
   import '../scripts/gys-belgeler.ts';
 </script>
 
 <style>
-  .gys-arac-kutu { display: grid; gap: var(--space-sm); }
-  .gys-arac-kutu[hidden], .gys-kart-kutu[hidden], .gys-belge-sonuc[hidden], [data-gys-belge][hidden] { display: none !important; }
-  .gys-arac-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
-  .gys-rastgele-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 4px; border-top: 1px dashed var(--border); }
-  .gys-rastgele-girdi { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); font-weight: 600; }
-  .gys-rastgele-girdi input { width: 78px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
-  .gys-kart-kutu { border-top: 1px solid var(--border); padding-top: var(--space-sm); }
-  .gys-belge-durum { margin: 0; font-size: var(--text-xs); color: var(--muted); font-weight: 600; }
-  .gys-belge-durum[hidden] { display: none !important; }
-  .gys-kart-kutu h3 { margin: 0 0 8px; font-size: var(--text-md); }
-  .gys-hatirlatma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-  .gys-hatirlatma-grid :global(.gys-hatirlatma-kart) { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 5px; align-content: start; }
-  .gys-hatirlatma-grid :global(.gys-hatirlatma-ipucu) { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--text-xs); font-weight: 700; border: 1px solid var(--border); width: fit-content; }
+  .gys-kategori-belgeleri { min-inline-size: 0; }
+  .gys-kaynak-ac { display: grid; gap: var(--space-sm); min-inline-size: 0; }
+  .gys-kaynak-ac h2 { margin: 0; font-size: var(--text-lg); }
+  .gys-kaynak-ac p { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+
+  .gys-kaynak-modal {
+    inline-size: min(1040px, calc(100vw - 32px));
+    max-block-size: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    overflow: hidden;
+  }
+  .gys-kaynak-modal[open] { display: flex; flex-direction: column; }
+  .gys-kaynak-modal::backdrop { background: color-mix(in srgb, var(--color-banner) 60%, transparent); }
+  .gys-kaynak-modal__ust {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-block-end: 1px solid var(--color-rule);
+  }
+  .gys-kaynak-modal__ust h2 { margin: 0; font-size: var(--text-lg); }
+  .gys-kaynak-modal__ust p { margin: 4px 0 0; color: var(--color-muted); font-size: var(--text-sm); }
+  .gys-kaynak-modal__kapat {
+    flex: none;
+    inline-size: 40px;
+    block-size: 40px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-entry);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .gys-kaynak-modal__kapat:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .gys-kaynak-modal__govde {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: var(--space-md);
+    align-content: start;
+    padding: var(--space-lg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .gys-kaynak-blok {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-md);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+  }
+  .gys-kaynak-blok h3, .gys-kart-kutu h3 { margin: 0; font-size: var(--text-md); }
+  .gys-kaynak-blok__not { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+  .gys-kaynak-blok > .btn { justify-self: start; }
+  .gys-adet-sor { display: grid; gap: var(--space-sm); padding-block-start: var(--space-sm); border-block-start: 1px solid var(--color-rule); }
+  .gys-adet-sor[hidden] { display: none; }
+  .gys-adet-sor fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .gys-adet-sor legend { margin-block-end: 8px; padding: 0; font-weight: 650; font-size: var(--text-sm); }
+  .gys-adet-sor__secenek { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gys-adet-sor__secenek label { position: relative; }
+  .gys-adet-sor__secenek input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .gys-adet-sor__secenek label > span {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    min-inline-size: 48px;
+    justify-content: center;
+    padding: 0 14px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    font-weight: 650;
+  }
+  .gys-adet-sor__secenek input:checked + span { border-color: var(--color-accent-text); background: var(--color-accent-soft); color: var(--color-ink); }
+  .gys-adet-sor__secenek input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .gys-adet-sor__eylem { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+
+  .gys-kaynak-liste { display: grid; gap: 8px; }
+  .gys-kaynak-dugme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-entry);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .gys-kaynak-dugme small { color: var(--color-muted); font-size: var(--text-xs); white-space: nowrap; }
+  .gys-kaynak-dugme:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .gys-kaynak-dugme:disabled { opacity: .6; cursor: progress; }
+  @media (hover: hover) { .gys-kaynak-dugme:hover { border-color: var(--color-accent-text); } }
+
+  .gys-kart-kutu, .gys-belge-durum, .gys-belge-sonuc { grid-column: 1 / -1; }
+  .gys-kart-kutu { display: grid; gap: 8px; }
+  .gys-kart-kutu[hidden], .gys-belge-sonuc[hidden], .gys-belge-durum[hidden] { display: none; }
+  .gys-belge-durum { margin: 0; font-size: var(--text-sm); color: var(--color-muted); font-weight: 600; }
+  .gys-hatirlatma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; }
+  .gys-hatirlatma-grid :global(.gys-hatirlatma-kart) { border: 1px solid var(--color-rule); border-radius: var(--radius-entry); padding: 10px 12px; background: var(--color-paper); display: grid; gap: 5px; align-content: start; }
+  .gys-hatirlatma-grid :global(.gys-hatirlatma-ipucu) { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 700; border: 1px solid var(--color-rule); inline-size: fit-content; }
   .gys-hatirlatma-grid :global(.gys-hatirlatma-kart p) { margin: 0; font-size: var(--text-xs); line-height: 1.45; }
-  .gys-hatirlatma-grid :global(.gys-hatirlatma-kart small) { font-size: 11px; color: var(--muted); }
-  .gys-belge-sonuc { border-top: 2px solid var(--border); padding-top: var(--space-sm); display: grid; gap: 8px; }
+  .gys-hatirlatma-grid :global(.gys-hatirlatma-kart small) { font-size: var(--text-xs); color: var(--color-muted); }
+  .gys-belge-sonuc { display: grid; gap: 8px; padding-block-start: var(--space-sm); border-block-start: 1px solid var(--color-rule); }
   .gys-belge-sonuc__ust { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .gys-belge-onizleme { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+  .gys-belge-sonuc__eylem { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+  .gys-belge-onizleme { inline-size: 100%; block-size: min(70dvh, 760px); border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: #fff; }
+
+  @media (max-width: 640px) {
+    .gys-kaynak-modal { inline-size: 100vw; max-inline-size: 100vw; block-size: 100dvh; max-block-size: 100dvh; border-radius: 0; border: 0; }
+    .gys-kaynak-modal__ust, .gys-kaynak-modal__govde { padding: var(--space-md); }
+  }
 </style>

@@ -16,6 +16,8 @@ import { ayarlar } from '../lib/settings';
 export interface SubdomainNavItem {
   href: string;
   label: string;
+  /** Mobil alt menüde kullanılan kısa simge (GYS). */
+  ikon?: string;
 }
 
 interface Props {
@@ -27,6 +29,8 @@ interface Props {
   themeVariant: 'gys' | 'onparmak';
   manifest: string;
   nav: SubdomainNavItem[];
+  /** Mobil alt menü (GYS); odak ekranlarında gizlenir. */
+  altNav?: SubdomainNavItem[];
   jsonLd?: Record<string, unknown>[];
   keywords?: string[];
 }
@@ -40,6 +44,7 @@ const {
   themeVariant,
   manifest,
   nav,
+  altNav = [],
   jsonLd = [],
   keywords = [],
 } = Astro.props;
@@ -75,6 +80,13 @@ const zenginLd = hedefKelimeler.length
 
 const analitik = ayarlar.site.analitik;
 const aktifYol = new URL(canonical).pathname;
+const navAktif = (href: string) =>
+  href === aktifYol ||
+  (href !== '/' && !href.startsWith('/#') && aktifYol.startsWith(href)) ||
+  (href === '/konular/' && aktifYol.startsWith('/konu/')) ||
+  (href === '/sorular/' && aktifYol.startsWith('/soru/')) ||
+  (href === '/sinavlar/' && aktifYol.startsWith('/sinav/')) ||
+  (href === '/#konular' && aktifYol.startsWith('/konu'));
 const socialImage = 'https://657.com.tr/paylasim.png';
 ---
 <!doctype html>
@@ -128,24 +140,57 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   <a class="skip" href="#icerik">İçeriğe geç</a>
   <header class="bar sub-bar">
    <div class="container bar__inner sub-bar__inner">
-    <a class="wordmark sub-brand" href="/">
-     <span class="sub-brand__badge" aria-hidden="true">{brandTag}</span>
-     <span>{brand}</span>
+    <a class="wordmark sub-brand" href="/" aria-label={brand}>
+     {themeVariant === 'gys' ? (
+      <span class="gys-marka" aria-hidden="true">657<b>.</b>com.tr<small>GYS</small></span>
+     ) : (
+      <>
+       <span class="sub-brand__badge" aria-hidden="true">{brandTag}</span>
+       <span>{brand}</span>
+      </>
+     )}
     </a>
-    <nav class="bar__nav sub-nav" aria-label="Uygulama menüsü">
-     {nav.map(item => <a href={item.href} aria-current={item.href === aktifYol || (item.href !== '/' && aktifYol.startsWith(item.href)) || (item.href === '/konular/' && aktifYol.startsWith('/konu/')) || (item.href === '/sorular/' && aktifYol.startsWith('/soru/')) || (item.href === '/sinavlar/' && aktifYol.startsWith('/sinav/')) ? 'page' : undefined}>{item.label}</a>)}
-    </nav>
+    {themeVariant !== 'gys' && (
+     <nav class="bar__nav sub-nav" aria-label="Uygulama menüsü">
+      {nav.map(item => <a href={item.href} aria-current={navAktif(item.href) ? 'page' : undefined}>{item.label}</a>)}
+     </nav>
+    )}
     <div class="sub-bar__eylem">
+     <slot name="bar-eylem"/>
      <a class="pill sub-ana-link" href="https://657.com.tr/" rel="noopener">657.com.tr ↗</a>
-     <button class="tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Açık / koyu tema">◐</button>
+     {themeVariant !== 'gys' && <button class="tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Açık / koyu tema">◐</button>}
     </div>
    </div>
   </header>
+
+  {themeVariant === 'gys' && (
+   <div class="gys-ustnav">
+    <nav class="container gys-ustnav__ic" aria-label="Uygulama menüsü">
+     {nav.map(item => <a href={item.href} data-gys-nav={item.href} aria-current={navAktif(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    </nav>
+   </div>
+  )}
 
   <main id="icerik" tabindex="-1">
    <slot/>
   </main>
 
+  {altNav.length > 0 && (
+   <nav class="gys-altnav" aria-label="Hızlı menü">
+    {altNav.map(item => (
+     <a href={item.href} data-gys-nav={item.href} aria-current={navAktif(item.href) ? 'page' : undefined}><b aria-hidden="true">{item.ikon}</b>{item.label}</a>
+    ))}
+   </nav>
+  )}
+
+  {themeVariant === 'gys' ? (
+   <footer class="gys-altbilgi">
+    <div class="container">
+     <p>657.com.tr · GYS &amp; ÜDS</p>
+     <p>Çalışma verilerin yalnız bu tarayıcıda saklanır. <a href="https://657.com.tr/" rel="noopener">657.com.tr</a> · <a href="https://657.com.tr/iletisim/">İletişim</a> · <button class="tema gys-tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Açık / koyu tema">◐</button></p>
+    </div>
+   </footer>
+  ) : (
   <footer class="footer sub-footer">
    <div class="container sub-footer__ic">
     <div>
@@ -154,13 +199,14 @@ const socialImage = 'https://657.com.tr/paylasim.png';
     </div>
     <nav class="sub-footer__links" aria-label="Diğer 657 uygulamaları">
      <a href="https://657.com.tr/">657.com.tr Anasayfa</a>
-     <a href="https://gys.657.com.tr/">GYS Sınav Platformu</a>
+     <a href="https://gys.657.com.tr/">657.com.tr | GYS</a>
      <a href="https://onparmak.657.com.tr/">On Parmak Klavye</a>
      <a href="https://udf.657.com.tr/">UYAP Web Editör</a>
      <a href="https://657.com.tr/iletisim/">İletişim</a>
     </nav>
    </div>
   </footer>
+  )}
 
   <script is:inline>
    (function(){
