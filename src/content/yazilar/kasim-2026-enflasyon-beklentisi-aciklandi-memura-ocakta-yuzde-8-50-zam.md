@@ -55,8 +55,10 @@ Açıklanan ilk **4 ay** resmî TÜİK verisi ile kalan aylara ait güncel piyas
 | Cari yıl sonu TÜFE beklentisi | %30,04 |
 | 12 ay sonrası TÜFE beklentisi | %24,04 |
 | 24 ay sonrası TÜFE beklentisi | %18,02 |
+| Cari yıl sonu ABD Doları/TL | 51,61 TL |
+| 12 ay sonrası ABD Doları/TL | 60,77 TL |
 | TCMB politika faizi beklentisi (ilk toplantı) | %35,00 |
-| Cari yıl GSYH büyüme beklentisi | %-46,10 |
+| Cari yıl GSYH büyüme beklentisi | %2,90 |
 
 ## Kendi Senaryonuzu ve Net Maaşınızı Hesaplayın
 
