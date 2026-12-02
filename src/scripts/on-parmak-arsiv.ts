@@ -32,8 +32,9 @@ if (root) {
   }
 
   if (window.location.pathname.startsWith('/on-parmak-app')) {
-    root.querySelectorAll<HTMLAnchorElement>('a[href^="/sinav/"]').forEach((a) => {
-      a.href = a.getAttribute('href')!.replace(/^\/sinav\//, '/on-parmak-app/sinav/');
+    root.querySelectorAll<HTMLAnchorElement>('a[href^="/sinav/"], a[href^="/metin-yazdir/"]').forEach((a) => {
+      const href = a.getAttribute('href')!;
+      a.href = `/on-parmak-app${href}`;
     });
   }
 

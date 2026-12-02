@@ -33,6 +33,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
       '/on-parmak-app/dersler/q-klavye/',
       '/on-parmak-app/dersler/e-klavye/',
       '/on-parmak-app/arsiv/',
+      '/on-parmak-app/metin-yazdir/',
       '/on-parmak-app/oyunlar/',
       '/on-parmak-app/zorluk-siralamasi/',
       '/on-parmak-app/kriterler/',
@@ -172,5 +173,67 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
         expect(check.kbOk).toBe(true);
       }
     }
+  });
+
+  test('Metin Seç ve Yazdır sayfasında punto, rastgele metin, köşe site adresi, özel metin ve baskı çağrısı çalışır', async ({ page }) => {
+    await mockApi(page);
+    await page.addInitScript(() => {
+      (window as unknown as { __yazdirSayisi: number; print: () => void }).__yazdirSayisi = 0;
+      window.print = () => {
+        (window as unknown as { __yazdirSayisi: number }).__yazdirSayisi += 1;
+      };
+    });
+
+    await page.goto('/on-parmak-app/metin-yazdir/');
+    await expect(page.locator('[data-my-site-adres]')).toHaveText('onparmak.657.com.tr');
+    const govde = page.locator('[data-my-kagit-govde]');
+    await expect(govde).not.toBeEmpty({ timeout: 15000 });
+    await expect(govde).toContainText('suç toplumda');
+
+    // Punto artır / azalt + yenilemede kalıcılık
+    await expect(page.locator('[data-my-punto-deger]')).toHaveText('13 pt');
+    await page.locator('[data-my-punto-artir]').click();
+    await page.locator('[data-my-punto-artir]').click();
+    await expect(page.locator('[data-my-punto-deger]')).toHaveText('15 pt');
+    expect(await govde.evaluate((el) => el.style.fontSize)).toBe('15pt');
+
+    await page.locator('[data-my-punto-azalt]').click();
+    await expect(page.locator('[data-my-punto-deger]')).toHaveText('14 pt');
+    expect(await govde.evaluate((el) => el.style.fontSize)).toBe('14pt');
+
+    await page.reload();
+    await expect(page.locator('[data-my-punto-deger]')).toHaveText('14 pt');
+    await expect(govde).not.toBeEmpty({ timeout: 15000 });
+
+    // Rastgele metin getir (mevcuttan farklı metin gelir)
+    const ilkBaslik = await page.locator('[data-my-kagit-baslik]').innerText();
+    await page.locator('[data-my-rastgele]').click();
+    await expect(page.locator('[data-my-kagit-baslik]')).not.toHaveText(ilkBaslik);
+
+    // Tüm arşivden rastgele
+    await page.locator('[data-my-rastgele-tumu]').click();
+    await expect(page.locator('[data-my-grup]')).toHaveValue('tumu');
+    await expect(govde).not.toBeEmpty();
+
+    // Kendi metnim modu
+    await page.locator('[data-my-mod="ozel"]').click();
+    await page.locator('[data-my-ozel-baslik]').fill('Deneme Tutanağı');
+    await page.locator('[data-my-ozel-metin]').fill('Mahkeme kaleminde yazılan örnek çalışma metnidir.');
+    await expect(page.locator('[data-my-kagit-baslik]')).toHaveText('Deneme Tutanağı');
+    await expect(govde).toContainText('Mahkeme kaleminde yazılan örnek çalışma metnidir.');
+
+    // Başlık gizlense bile köşedeki site adresi görünür kalır
+    await page.locator('[data-my-baslik-goster]').uncheck();
+    await expect(page.locator('[data-my-kagit-meta]')).toBeHidden();
+    await expect(page.locator('[data-my-site-adres]')).toBeVisible();
+
+    // Yazdır butonu window.print() tetikler
+    await page.locator('[data-my-yazdir]').click();
+    expect(await page.evaluate(() => (window as unknown as { __yazdirSayisi: number }).__yazdirSayisi)).toBe(1);
+
+    // 390px mobilde yatay taşma yok
+    await page.setViewportSize({ width: 390, height: 844 });
+    const tasma = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(tasma).toBeLessThanOrEqual(1);
   });
 });

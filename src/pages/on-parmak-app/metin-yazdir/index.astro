@@ -1,0 +1,305 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import klavyeOzet from '../../../data/klavye-ozet.json';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Metin Seç ve Yazdır (A4 Punto Ayarlı Kâtiplik Metinleri) | onparmak.657.com.tr';
+const description = `Adalet Bakanlığı PGM, CTE ve HSK’ya ait ${klavyeOzet.toplamMetin} resmî kâtiplik metnini veya kendi metnini seç, rastgele metin getir, yazı puntosunu büyüt/küçült ve A4 kağıda temiz şekilde yazdır.`;
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/metin-yazdir/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Metin Yazdır</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">A4 KAĞIT ÇALIŞMA SAYFASI</div>
+          <h1>Metin seç ve yazdır</h1>
+          <p>{klavyeOzet.gruplar.length} grup ve {klavyeOzet.toplamMetin} resmî sınav metninden seç veya rastgele getir; puntoyu kendine göre ayarla ve A4 kağıda yazdır.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page my-sayfa" data-my-root>
+    <section class="panel my-kontroller" data-solid aria-label="Yazdırma ve metin ayarları">
+      <div class="op-ph">
+        <span>Metin ve sayfa ayarları</span>
+        <small data-my-durum>Metinler yükleniyor…</small>
+      </div>
+
+      <div class="my-kontroller__ic">
+        <div class="my-kaynak-satir">
+          <div class="my-mod-anahtar" role="group" aria-label="Metin kaynağı">
+            <button type="button" class="my-mod-btn" data-my-mod="arsiv" aria-pressed="true">Arşivden Seç</button>
+            <button type="button" class="my-mod-btn" data-my-mod="ozel" aria-pressed="false">Kendi Metnim</button>
+          </div>
+          <div class="my-eylem-sag">
+            <button type="button" class="op-kb-btn my-btn-kucuk" data-my-rastgele>Rastgele Metin</button>
+            <button type="button" class="op-kb-btn my-btn-kucuk" data-my-rastgele-tumu>Tüm Arşivden Rastgele</button>
+            <button type="button" class="op-btn-primary my-btn-kucuk" data-my-yazdir>Yazdır / PDF Kaydet</button>
+          </div>
+        </div>
+
+        <div class="my-arsiv-alan" data-my-arsiv-alan>
+          <div class="my-secim-izgara">
+            <div class="op-alan">
+              <label for="my-grup">Metin grubu</label>
+              <select id="my-grup" data-my-grup>
+                <option value="tumu">Tüm Gruplar ({klavyeOzet.toplamMetin} metin)</option>
+                {klavyeOzet.gruplar.map((g) => (
+                  <option value={g.id} selected={g.id === 'pgm-2026'}>
+                    {g.baslik} ({g.adet})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div class="op-alan">
+              <label for="my-ara">Metin ara (başlık veya kelime)</label>
+              <input id="my-ara" type="search" data-my-ara placeholder="Örn: suç, dilekçe, zabıt…" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="my-metin-sec-satir">
+            <div class="op-alan my-metin-sec-alan">
+              <label for="my-metin">Çalışma metni</label>
+              <select id="my-metin" data-my-metin></select>
+            </div>
+            <div class="my-gezinme-btns">
+              <button type="button" class="op-kb-btn my-btn-kucuk" data-my-onceki>← Önceki</button>
+              <button type="button" class="op-kb-btn my-btn-kucuk" data-my-sonraki>Sonraki →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="my-ozel-alan" data-my-ozel-alan hidden>
+          <div class="op-alan">
+            <label for="my-ozel-baslik">Sayfa başlığı</label>
+            <input id="my-ozel-baslik" type="text" data-my-ozel-baslik value="Özel Çalışma Metni" placeholder="Yazdırılacak başlık…" />
+          </div>
+          <div class="op-alan">
+            <label for="my-ozel-metin">Metin içeriği</label>
+            <textarea id="my-ozel-metin" rows="5" data-my-ozel-metin placeholder="Yazdırmak istediğiniz metni buraya yapıştırın…"></textarea>
+          </div>
+        </div>
+
+        <div class="op-sep"></div>
+
+        <div class="my-bicim-satir">
+          <div class="my-punto-kutu" role="group" aria-label="Yazı boyutu (punto)">
+            <span class="my-bicim-etiket">Punto</span>
+            <button type="button" class="op-kb-btn my-punto-btn" data-my-punto-azalt aria-label="Puntoyu azalt">A−</button>
+            <input
+              type="range"
+              min="9"
+              max="24"
+              step="1"
+              value="13"
+              class="my-punto-slider"
+              data-my-punto-slider
+              aria-label="Yazı boyutu (punto)"
+            />
+            <output class="my-punto-deger num" data-my-punto-deger>13 pt</output>
+            <button type="button" class="op-kb-btn my-punto-btn" data-my-punto-artir aria-label="Puntoyu artır">A+</button>
+            <button type="button" class="op-kb-btn my-btn-kucuk" data-my-punto-sifirla>Sıfırla</button>
+          </div>
+
+          <div class="my-secenekler">
+            <label class="my-mini-alan">
+              <span>Satır aralığı</span>
+              <select data-my-satir>
+                <option value="1.45">Sıkı (1.45)</option>
+                <option value="1.7" selected>Normal (1.7)</option>
+                <option value="2">Geniş (2.0)</option>
+              </select>
+            </label>
+            <label class="my-mini-alan">
+              <span>Yazı tipi</span>
+              <select data-my-font>
+                <option value="sans" selected>Sans-serif</option>
+                <option value="serif">Serif (Times)</option>
+                <option value="mono">Monospace</option>
+              </select>
+            </label>
+            <label class="my-mini-alan">
+              <span>Biçim</span>
+              <select data-my-imla>
+                <option value="ozgun" selected>Özgün (İmlalı)</option>
+                <option value="imlasiz">İmlasız</option>
+              </select>
+            </label>
+            <label class="my-chk">
+              <input type="checkbox" data-my-baslik-goster checked />
+              <span>Metin başlığını göster</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="my-onizleme-kap">
+      <article class="my-kagit" data-my-kagit aria-label="A4 baskı önizlemesi">
+        <header class="my-kagit__ust">
+          <div class="my-kagit__meta" data-my-kagit-meta>
+            <h2 data-my-kagit-baslik>Metin yükleniyor…</h2>
+            <small data-my-kagit-sayac></small>
+          </div>
+          <div class="my-kagit__adres" data-my-site-adres>onparmak.657.com.tr</div>
+        </header>
+
+        <div class="my-kagit__govde" data-my-kagit-govde style="font-size: 13pt; line-height: 1.7;"></div>
+
+        <footer class="my-kagit__alt">
+          <span data-my-kagit-alt-bilgi>A4 Çalışma Sayfası</span>
+          <span>https://onparmak.657.com.tr</span>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <script>import '../../../scripts/on-parmak-yazdir';</script>
+</SubdomainLayout>
+
+<style is:global>
+.my-sayfa { display: grid; gap: 18px; }
+.my-kontroller__ic { display: grid; gap: 14px; padding: 16px; }
+.my-kaynak-satir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.my-mod-anahtar { display: inline-flex; padding: 3px; border: 1px solid var(--op-line); border-radius: 7px; background: var(--op-bg); gap: 4px; }
+.my-mod-btn { min-height: 34px; padding: 4px 12px; border: 0; border-radius: 5px; background: transparent; color: var(--op-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.my-mod-btn[aria-pressed="true"] { background: var(--op-panel); color: var(--op-accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.my-eylem-sag { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.my-btn-kucuk { padding: 7px 12px !important; font-size: 13px !important; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.my-arsiv-alan, .my-ozel-alan { display: grid; gap: 12px; }
+.my-arsiv-alan[hidden], .my-ozel-alan[hidden] { display: none; }
+.my-secim-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.my-metin-sec-satir { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.my-metin-sec-alan { flex: 1 1 320px; min-width: 0; }
+.my-gezinme-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.my-bicim-satir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
+.my-punto-kutu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.my-bicim-etiket { font-size: 12.5px; font-weight: 650; color: var(--op-muted); }
+.my-punto-btn { min-width: 40px; min-height: 36px; padding: 4px 10px !important; font-weight: 700 !important; font-size: 13.5px !important; }
+.my-punto-slider { width: 120px; accent-color: var(--op-accent); cursor: pointer; }
+.my-punto-deger { min-width: 46px; text-align: center; font-size: 13px; font-weight: 700; color: var(--op-heading); padding: 4px 8px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); }
+.my-secenekler { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.my-mini-alan { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--op-muted); }
+.my-mini-alan select { min-height: 34px; padding: 4px 8px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-fg); font: inherit; font-size: 12.5px; }
+.my-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--op-fg); cursor: pointer; min-height: 34px; }
+.my-chk input { width: 16px; height: 16px; accent-color: var(--op-accent); }
+
+/* Canlı A4 önizleme kağıdı (her temada beyaz kağıt + siyah mürekkep) */
+.my-onizleme-kap { display: flex; justify-content: center; min-width: 0; }
+.my-kagit {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 240mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 4vw, 44px) clamp(16px, 4.5vw, 48px);
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, .08);
+}
+.my-kagit__ust {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.my-kagit__meta { min-width: 0; flex: 1 1 auto; display: grid; gap: 3px; }
+.my-kagit__meta[hidden] { display: none; }
+.my-kagit__meta h2 { margin: 0; font-size: 14px; font-weight: 700; color: #111827; line-height: 1.35; }
+.my-kagit__meta small { font-size: 11.5px; color: #4b5563; }
+.my-kagit__adres {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  padding: 3px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.my-kagit__govde {
+  flex: 1 1 auto;
+  color: #111827;
+  text-align: justify;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.my-kagit__govde.is-serif { font-family: Georgia, 'Times New Roman', serif; }
+.my-kagit__govde.is-mono { font-family: ui-monospace, 'Cascadia Mono', 'Courier New', monospace; text-align: left; }
+.my-kagit__alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 10.5px;
+  color: #6b7280;
+}
+
+@media (max-width: 700px) {
+  .my-secim-izgara { grid-template-columns: 1fr; }
+  .my-punto-slider { width: 100px; }
+  .my-kagit { min-height: auto; }
+  .my-kagit__ust { flex-wrap: wrap; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm 16mm; }
+  html, body.my-baski-sayfasi { background: #ffffff !important; color: #111111 !important; margin: 0 !important; padding: 0 !important; }
+  body.my-baski-sayfasi .sub-bar,
+  body.my-baski-sayfasi .op-tabnav,
+  body.my-baski-sayfasi .portal-sayfa-basligi,
+  body.my-baski-sayfasi .sub-footer,
+  body.my-baski-sayfasi .my-kontroller,
+  body.my-baski-sayfasi dialog,
+  body.my-baski-sayfasi .op-more-menu { display: none !important; }
+  body.my-baski-sayfasi main,
+  body.my-baski-sayfasi .container,
+  body.my-baski-sayfasi .page,
+  body.my-baski-sayfasi .my-sayfa,
+  body.my-baski-sayfasi .my-onizleme-kap {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  body.my-baski-sayfasi .my-kagit {
+    max-width: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>

@@ -16,6 +16,7 @@ const YOLLAR: Array<{ yol: string; oncelik: string; siklik: string }> = [
   { yol: '/egzersizler/', oncelik: '0.8', siklik: 'weekly' },
   { yol: '/oyunlar/', oncelik: '0.8', siklik: 'weekly' },
   { yol: '/arsiv/', oncelik: '0.9', siklik: 'monthly' },
+  { yol: '/metin-yazdir/', oncelik: '0.8', siklik: 'monthly' },
   { yol: '/zorluk-siralamasi/', oncelik: '0.8', siklik: 'monthly' },
   { yol: '/canli-sinav/', oncelik: '0.8', siklik: 'daily' },
   { yol: '/kriterler/', oncelik: '0.8', siklik: 'monthly' },
