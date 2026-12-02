@@ -1,4 +1,40 @@
-import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { test, expect, type Page } from '@playwright/test';
+
+async function metinVurgusuKaplandi(page: Page, maddeId: string, ifade: string) {
+  return page.evaluate(
+    ({ maddeId, ifade }) => {
+      const kok = document.querySelector(maddeId);
+      if (!kok) return { bulundu: false, eksik: [] as string[] };
+      const yuruyucu = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
+      let metin = '';
+      const araliklar: Array<[number, number]> = [];
+      let dugum: Node | null;
+      while ((dugum = yuruyucu.nextNode())) {
+        const parca = dugum.textContent ?? '';
+        const bas = metin.length;
+        metin += parca;
+        let ust: Node | null = dugum.parentNode;
+        while (ust && ust !== kok) {
+          if (ust.nodeName === 'MARK') {
+            araliklar.push([bas, bas + parca.length]);
+            break;
+          }
+          ust = ust.parentNode;
+        }
+      }
+      const baslangic = metin.indexOf(ifade);
+      if (baslangic < 0) return { bulundu: false, eksik: [] as string[] };
+      const eksik: string[] = [];
+      for (let i = baslangic; i < baslangic + ifade.length; i++) {
+        if (/\s/.test(metin[i])) continue;
+        if (!araliklar.some(([a, b]) => i >= a && i < b)) eksik.push(metin[i]);
+      }
+      return { bulundu: true, eksik };
+    },
+    { maddeId, ifade },
+  );
+}
 
 test('mini mevzuat okuyucu, pratik seçici, vurgular, hover kartı, favoriler, gerekçe/kıyaslama ve çevrimdışı sürüm çalışır', async ({ page }) => {
   await page.goto('/mevzuat/');
@@ -42,7 +78,19 @@ test('mini mevzuat okuyucu, pratik seçici, vurgular, hover kartı, favoriler, g
   await page.locator('[data-mev-filtre="favori"]').click();
   await expect(page.locator('[data-mev-madde]:visible')).toHaveCount(1);
   await expect(m86).toBeVisible();
+
+  // Usul süzgeci seçilince resmî tam listeye götüren bağlantı görünür
+  const basitTamListe = page.locator('[data-mev-tam-liste="basit"]');
+  await expect(basitTamListe).toBeHidden();
+  await page.locator('[data-mev-filtre="basit"]').click();
+  await expect(basitTamListe).toBeVisible();
+  await expect(basitTamListe.locator('a')).toHaveAttribute('href', '/alternatif-cozum-suclari/?usul=basit');
+  await expect(basitTamListe).toContainText('527 kayıt');
+  await page.locator('[data-mev-filtre="uzlasma"]').click();
+  await expect(basitTamListe).toBeHidden();
+  await expect(page.locator('[data-mev-tam-liste="uzlasma"]')).toBeVisible();
   await page.locator('[data-mev-filtre="hepsi"]').click();
+  await expect(page.locator('[data-mev-tam-liste]:visible')).toHaveCount(0);
 
   // Gerekçe ve eski metinle kelime kıyaslaması açılır
   const tarihceBtn = m86.locator('.mev-ek-detay summary');
@@ -82,6 +130,10 @@ test('mini mevzuat okuyucu, pratik seçici, vurgular, hover kartı, favoriler, g
   await page.locator('[data-mev-filtre="seri"]').click();
   await expect(page.locator('[data-mev-madde]:visible')).toHaveCount(9);
   await expect(page.locator('#m179')).toContainText('Seri Muhakeme');
+  const seriTamListe = page.locator('[data-mev-tam-liste="seri"]');
+  await expect(seriTamListe).toBeVisible();
+  await expect(seriTamListe.locator('a')).toHaveAttribute('href', '/alternatif-cozum-suclari/?usul=seri');
+  await expect(seriTamListe).toContainText('20 kayıt');
 
   // CMK 5271 sayfası ve surum.json uç noktası çalışır
   const surumYaniti = await page.request.get('/mevzuat/surum.json');
@@ -97,6 +149,12 @@ test('mini mevzuat okuyucu, pratik seçici, vurgular, hover kartı, favoriler, g
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto('/mevzuat/5271/');
   await expect(page.locator('#m250')).toContainText('Seri muhakeme');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+
+  // Mobilde tam liste bağlantısı taşmadan görünür
+  await page.goto('/mevzuat/5237/');
+  await page.locator('[data-mev-filtre="basit"]').click();
+  await expect(page.locator('[data-mev-tam-liste="basit"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 
   // Çevrimdışı tek dosya HTML sürümü: dizin araması, filtreler, vurgu/hover, güncelleme durumu ve imza
@@ -127,4 +185,333 @@ test('mini mevzuat okuyucu, pratik seçici, vurgular, hover kartı, favoriler, g
   await page.locator('#btn-guncelle').click();
   await expect(page.locator('#update-banner')).toBeVisible();
   await expect(page.locator('#update-banner')).toContainText('Güncelsiniz');
+});
+
+test('vurgular varsayılan açık, anında kapanır; m.188 ceza ifadeleri işaretlenir', async ({ page }) => {
+  await page.goto('/mevzuat/5237/#m188');
+  const okuyucu = page.locator('[data-mevzuat]');
+  const vurguBtn = page.locator('[data-mev-vurgular]');
+  const m188 = page.locator('#m188');
+  const ilkMark = m188.locator('mark').first();
+
+  await expect(okuyucu).toHaveAttribute('data-vurgu', 'acik');
+  await expect(vurguBtn).toContainText('Açık');
+  await expect(m188.locator('.mev-madde__govde')).toContainText(
+    'on yıldan az olmamak üzere hapis ve bin günden yirmibin güne kadar',
+  );
+
+  // İstenen üç uzun ifade, bağlaç ve noktalama dışında mark içinde kalır.
+  for (const ifade of [
+    'on yıldan az olmamak üzere hapis ve bin günden yirmibin güne kadar',
+    'yarısına kadar indirilebilir.',
+    'sekiz yıldan az olmamak üzere hapis ve bin günden yirmibin güne kadar',
+  ]) {
+    const kaplama = await metinVurgusuKaplandi(page, '#m188', ifade);
+    expect(kaplama.bulundu).toBe(true);
+    expect(kaplama.eksik.join('')).not.toMatch(/[\p{L}\p{N}]/u);
+  }
+  const markMetinleri = await m188.locator('mark').allTextContents();
+  expect(markMetinleri.some((t) => t.includes('on yıldan az olmamak üzere hapis'))).toBe(true);
+  expect(markMetinleri.some((t) => t.includes('bin günden yirmibin güne kadar'))).toBe(true);
+  expect(markMetinleri.some((t) => t.includes('yarısına kadar indirilebilir'))).toBe(true);
+  expect(markMetinleri.some((t) => t.includes('sekiz yıldan az olmamak üzere hapis'))).toBe(true);
+
+  // Vurgu, sayfa yenilenmeden kapanır ve tercih kalıcıdır.
+  const acikArka = await ilkMark.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(acikArka).not.toBe('rgba(0, 0, 0, 0)');
+  await vurguBtn.click();
+  await expect(okuyucu).toHaveAttribute('data-vurgu', 'kapali');
+  await expect(vurguBtn).toContainText('Kapalı');
+  await expect
+    .poll(async () => ilkMark.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toBe('rgba(0, 0, 0, 0)');
+  await expect
+    .poll(async () => ilkMark.evaluate((el) => getComputedStyle(el).borderBottomWidth))
+    .toBe('0px');
+
+  await page.reload();
+  await expect(okuyucu).toHaveAttribute('data-vurgu', 'kapali');
+  await expect(vurguBtn).toContainText('Kapalı');
+  await vurguBtn.click();
+  await expect(okuyucu).toHaveAttribute('data-vurgu', 'acik');
+  await expect
+    .poll(async () => ilkMark.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe('rgba(0, 0, 0, 0)');
+});
+
+test('süre, oran ve para ifadeleri otomatik vurgulanır; indirim eylemi tam boyanır', async ({ page }) => {
+  await page.goto('/mevzuat/5237/#m191');
+
+  const kaplama = async (maddeId: string, ifade: string) => {
+    const sonuc = await metinVurgusuKaplandi(page, maddeId, ifade);
+    expect(sonuc.bulundu, `${maddeId} içinde bulunamadı: ${ifade}`).toBe(true);
+    // Kelimenin bir parçası (ör. "indirilir" içindeki "ir") mark dışında kalmamalı.
+    expect(sonuc.eksik.join('')).not.toMatch(/[\p{L}\p{N}]/u);
+  };
+
+  // m.191: sıklık ve süre yazımları
+  for (const ifade of ['altışar aylık sürelerle', 'en fazla iki yıl', 'yılda en az iki defa']) {
+    await kaplama('#m191', ifade);
+  }
+  // m.62: süre + hapis cezası ve kesirli indirim
+  for (const ifade of ['yirmibeş yıl hapis cezası', 'altıda birine kadarı']) {
+    await kaplama('#m62', ifade);
+  }
+  // m.51: süre eşikleri ve dağıtım eki ("üçer aylık")
+  for (const ifade of [
+    'iki yıl',
+    'üç yıldır',
+    'üç aydan fazla hapis cezasına',
+    'bir yıldan az, üç yıldan fazla',
+    'üçer aylık sürelerle',
+  ]) {
+    await kaplama('#m51', ifade);
+  }
+  // m.93: kesir aralığı ve cezasızlık
+  for (const ifade of ['dörtte birden yarısına kadarı indirilir', 'cezaya hükmolunmaz']) {
+    await kaplama('#m93', ifade);
+  }
+  // m.211: "yarısı oranında indirilir" ifadesinin tamamı indirim renginde.
+  await kaplama('#m211', 'yarısı oranında indirilir');
+
+  // Yeni vurgu türleri gerçekten renkli ve efsanede görünür.
+  const ilkSure = page.locator('#m191 .mev-v--sure').filter({ hasText: 'iki yıl' }).first();
+  const ilkOran = page.locator('#m188 .mev-v--oran').filter({ hasText: 'yarı oranında' }).first();
+  await expect(ilkSure).toBeVisible();
+  await expect(ilkOran).toBeVisible();
+  const sureArka = await ilkSure.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const oranArka = await ilkOran.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(sureArka).not.toBe('rgba(0, 0, 0, 0)');
+  expect(oranArka).not.toBe('rgba(0, 0, 0, 0)');
+  await expect(page.locator('.mev-v-ornek')).toHaveCount(7);
+  await expect(page.locator('.mev-v-ornek.mev-v--sure')).toContainText('Süre');
+  await expect(page.locator('.mev-v-ornek.mev-v--oran')).toContainText('Oran');
+});
+
+test('madde başlığı tam genişlikte, hızlı eylemler kanun sekmeleriyle aynı yükseklikte', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mevzuat/5237/');
+
+  const baslik = page.locator('#m188 h3');
+  const baslikOlcu = await baslik.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const kutu = el.getBoundingClientRect();
+    return { maxWidth: cs.maxWidth, yuksek: kutu.height, genislik: kutu.width };
+  });
+  expect(baslikOlcu.maxWidth).toBe('none');
+  expect(baslikOlcu.yuksek).toBeLessThan(30);
+  expect(baslikOlcu.genislik).toBeGreaterThan(700);
+  await expect(baslik).toContainText('Uyuşturucu veya uyarıcı madde imal ve ticareti');
+
+  const olcu = async (secici: string) => {
+    const kutu = await page.locator(secici).first().boundingBox();
+    return kutu?.height ?? 0;
+  };
+  const sekmeYuksekligi = await olcu('.mev-kanun-tab');
+  expect(sekmeYuksekligi).toBeGreaterThan(20);
+  expect(Math.abs((await olcu('[data-mev-ekle-ac]')) - sekmeYuksekligi)).toBeLessThanOrEqual(1);
+  expect(Math.abs((await olcu('[data-mev-vurgular]')) - sekmeYuksekligi)).toBeLessThanOrEqual(1);
+});
+
+test('mevzuat.gov.tr HTML yapıştırması başlıkları, fıkraları ve bentleri doğru ayrıştırır', async ({ page }) => {
+  await page.goto('/mevzuat/');
+  await page.locator('[data-mev-ekle-ac]').click();
+  const dialog = page.locator('[data-mev-ekle-dialog]');
+  await expect(dialog).toBeVisible();
+  await page.locator('[data-mev-cek-no]').fill('6100');
+  await page.locator('[data-mev-cek-ad]').fill('Hukuk Muhakemeleri Kanunu');
+  await page.locator('.mev-yapistir-detay summary').click();
+  await page.locator('[data-mev-yapistir-metin]').fill(`
+    <div id="section-to-print">
+      <p class="MsoNormal" align="center"><b><span>BİRİNCİ BÖLÜM</span></b></p>
+      <p class="MsoNormal" align="center"><b><span>Görev, Yetki ve Yargı Yeri Belirlenmesi</span></b></p>
+      <p class="MsoNormal"><b><span>Görevin belirlenmesi ve niteliği</span></b></p>
+      <p class="MsoNormal"><b><span>MADDE 1- </span></b><span>(1) Mahkemelerin görevi, ancak kanunla düzenlenir. Göreve ilişkin kurallar, kamu düzenindendir.</span></p>
+      <p class="MsoNormal"><span>(2) İkinci fıkra metni burada yer alır.</span></p>
+      <p class="MsoNormal"><b><span>Asliye hukuk mahkemelerinin görevi</span></b></p>
+      <p class="MsoNormal"><b><span>MADDE 2- </span></b><span>(1) Dava konusunun değer ve miktarına bakılmaksızın asliye hukuk mahkemesi görevlidir.</span></p>
+    </div>
+  `);
+  await page.locator('[data-mev-yapistir-uygula]').click();
+  await expect(dialog).toBeHidden();
+
+  await expect(page.locator('.mev-kunye h2')).toHaveText('6100 sayılı Hukuk Muhakemeleri Kanunu');
+  await expect(page.locator('.mev-kunye h2')).not.toContainText('6100 sayılı 6100 sayılı');
+  await expect(page.locator('#m1 h3')).toContainText('Madde 1 · Görevin belirlenmesi ve niteliği');
+  await expect(page.locator('#m2 h3')).toContainText('Madde 2 · Asliye hukuk mahkemelerinin görevi');
+  const m1Fikralar = await page.locator('#m1 .mev-madde__govde p').allTextContents();
+  expect(m1Fikralar).toHaveLength(2);
+  expect(m1Fikralar[0]).toContain('(1) Mahkemelerin görevi');
+  expect(m1Fikralar[1]).toContain('(2) İkinci fıkra metni');
+  await expect(page.locator('[data-mev-durum]')).toContainText('2 madde');
+
+  // Tek dosya indirme, tarayıcıya eklenen kanunu da içerecek şekilde güncel paket üretir.
+  const paketBekle = page.waitForEvent('download');
+  await page.locator('[data-mev-offline-indir]').click();
+  const paketIndirme = await paketBekle;
+  expect(paketIndirme.suggestedFilename()).toBe('657-ceza-mevzuati.html');
+  const paketYolu = await paketIndirme.path();
+  const paketHtml = readFileSync(paketYolu!, 'utf8');
+  expect(paketHtml).toContain('<!DOCTYPE html>');
+  const veriEslesme = /<script[^>]*id="mev-data"[^>]*>([\s\S]*?)<\/script>/.exec(paketHtml);
+  expect(veriEslesme).toBeTruthy();
+  const paket = JSON.parse(veriEslesme![1]) as {
+    kanunlar: Array<{ no: string; maddeler: Array<{ id: string; baslik: string }> }>;
+  };
+  const eklenen = paket.kanunlar.find((k) => k.no === '6100');
+  expect(eklenen).toBeTruthy();
+  expect(eklenen!.maddeler).toHaveLength(2);
+  expect(eklenen!.maddeler[0].baslik).toContain('Görevin belirlenmesi');
+  expect(paket.kanunlar.length).toBe(19);
+  await expect(page.locator('[data-mev-toast]')).toContainText('tek dosya olarak indirildi');
+});
+
+test('yüzen panel küçültülür, taşınır; madde araması fıkra ve bendi hedefler; görsel indirme çalışır', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'ClipboardItem', { value: undefined, configurable: true });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mevzuat/5237/');
+
+  // 188/3 fıkrasını, ardından 235/3-a bendini geçici olarak vurgulayıp kaydırır.
+  const atlaInput = page.locator('[data-mev-madde-input]');
+  await atlaInput.fill('188/3');
+  await page.locator('[data-mev-atla-form] button[type="submit"]').click();
+  const hedefFikra = page.locator('#m188 .mev-madde__govde p.mev-atla-hedef');
+  await expect(hedefFikra).toHaveCount(1);
+  await expect(hedefFikra).toContainText('(3) Uyuşturucu veya uyarıcı maddeleri');
+  expect(page.url()).toContain('#m188');
+
+  await atlaInput.fill('235/3-a');
+  await page.locator('[data-mev-atla-form] button[type="submit"]').click();
+  const hedefBent = page.locator('#m235 .mev-madde__govde p.mev-atla-hedef');
+  await expect(hedefBent).toHaveCount(1);
+  await expect(hedefBent).toContainText(/^a\) Cebir veya tehdit/);
+  expect(page.url()).toContain('#m235');
+
+  // Madde görseli PNG olarak iner (pano kapalıyken indirme yedeği).
+  const m235 = page.locator('#m235');
+  const fotoBtn = m235.locator('[data-mev-foto]');
+  const indirmeBekle = page.waitForEvent('download');
+  await fotoBtn.click();
+  const indirme = await indirmeBekle;
+  expect(indirme.suggestedFilename()).toBe('657-mevzuat-5237-m235.png');
+  const dosyaYolu = await indirme.path();
+  expect(dosyaYolu).toBeTruthy();
+  const png = readFileSync(dosyaYolu!);
+  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  expect(png.readUInt32BE(16)).toBeGreaterThanOrEqual(1600);
+  expect(png.length).toBeGreaterThan(20_000);
+  await expect(page.locator('[data-mev-durum]')).toContainText('PNG olarak indirildi');
+  await expect(page.locator('[data-mev-toast]')).toBeVisible();
+  await expect(page.locator('[data-mev-toast]')).toContainText('PNG olarak indirildi');
+
+  // Aşağı kaydırınca panel sağ kenarda yüzer; tutamaç görünür.
+  await page.goto('/mevzuat/5237/');
+  const ustKutu = page.locator('.mev-ust-kutu');
+  await page.evaluate(() => window.scrollTo(0, 2400));
+  await expect(ustKutu).toHaveClass(/mev-ust-kutu--yuzen/);
+  const tutamac = page.locator('[data-mev-yuzen-tutamac]');
+  await expect(tutamac).toBeVisible();
+  const kucultBtn = page.locator('[data-mev-yuzen-kucult]');
+  await expect(kucultBtn).toHaveText('−');
+  const yuzenKutu = (await ustKutu.boundingBox())!;
+  expect(yuzenKutu.x).toBeGreaterThan(900);
+  expect(yuzenKutu.height).toBeGreaterThan(200);
+
+  // Küçült / büyüt.
+  await kucultBtn.click();
+  await expect(ustKutu).toHaveClass(/mev-ust-kutu--kucuk/);
+  await expect(kucultBtn).toHaveText('+');
+  await expect(page.locator('.mev-arac-cubugu')).toBeHidden();
+  const kucukKutu = (await ustKutu.boundingBox())!;
+  expect(kucukKutu.height).toBeLessThan(60);
+  await kucultBtn.click();
+  await expect(ustKutu).not.toHaveClass(/mev-ust-kutu--kucuk/);
+  await expect(kucultBtn).toHaveText('−');
+  await expect(page.locator('.mev-arac-cubugu')).toBeVisible();
+  expect((await ustKutu.boundingBox())!.height).toBeGreaterThan(200);
+
+  // Tutamaçtan sürükle.
+  const once = (await ustKutu.boundingBox())!;
+  const tutamacKutu = (await tutamac.boundingBox())!;
+  await page.mouse.move(tutamacKutu.x + tutamacKutu.width / 2, tutamacKutu.y + tutamacKutu.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    tutamacKutu.x + tutamacKutu.width / 2 - 260,
+    tutamacKutu.y + tutamacKutu.height / 2 + 150,
+    { steps: 6 },
+  );
+  await page.mouse.up();
+  const sonra = (await ustKutu.boundingBox())!;
+  expect(Math.abs(sonra.x - (once.x - 260))).toBeLessThanOrEqual(2);
+  expect(Math.abs(sonra.y - (once.y + 150))).toBeLessThanOrEqual(2);
+  const stil = await ustKutu.evaluate((el) => ({
+    left: el.style.left,
+    top: el.style.top,
+    right: el.style.right,
+    konum: getComputedStyle(el).position,
+  }));
+  expect(stil.konum).toBe('fixed');
+  expect(stil.right).toBe('auto');
+
+  // Yukarı dönünce panel yerine oturur, sürükleme konumu sıfırlanır.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(ustKutu).not.toHaveClass(/mev-ust-kutu--yuzen/);
+  const sifir = await ustKutu.evaluate((el) => ({ left: el.style.left, top: el.style.top, right: el.style.right }));
+  expect(sifir).toEqual({ left: '', top: '', right: '' });
+
+  // Tekrar aşağı inince sürüklenen konum hatırlanır.
+  await page.evaluate(() => window.scrollTo(0, 2600));
+  await expect(ustKutu).toHaveClass(/mev-ust-kutu--yuzen/);
+  await expect
+    .poll(async () => {
+      const b = await ustKutu.boundingBox();
+      return { x: Math.round(b?.x ?? 0), y: Math.round(b?.y ?? 0) };
+    })
+    .toEqual({ x: Math.round(sonra.x), y: Math.round(sonra.y) });
+
+  // Yenilemeden sonra da son konum korunur.
+  await page.reload();
+  await page.evaluate(() => window.scrollTo(0, 2600));
+  await expect(ustKutu).toHaveClass(/mev-ust-kutu--yuzen/);
+  await expect
+    .poll(async () => {
+      const b = await ustKutu.boundingBox();
+      return { x: Math.round(b?.x ?? 0), y: Math.round(b?.y ?? 0) };
+    })
+    .toEqual({ x: Math.round(sonra.x), y: Math.round(sonra.y) });
+
+  // Mobilde yüzen panel devreye girmez.
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.evaluate(() => window.scrollTo(0, 2400));
+  await expect(ustKutu).not.toHaveClass(/mev-ust-kutu--yuzen/);
+});
+
+test('görsel kopyalanınca ve indirilince görünür bildirim çıkar', async ({ page }) => {
+  await page.addInitScript(() => {
+    class SahteClipboardItem {
+      constructor(public parcalar: Record<string, Blob>) {}
+    }
+    Object.defineProperty(window, 'ClipboardItem', { value: SahteClipboardItem, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { write: async () => {}, writeText: async () => {} },
+      configurable: true,
+    });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mevzuat/5237/#m188');
+  const m188 = page.locator('#m188');
+  const toast = page.locator('[data-mev-toast]');
+
+  await m188.locator('[data-mev-foto]').click();
+  await expect(toast).toBeVisible();
+  await expect(toast).toContainText('panoya kopyalandı');
+  await expect(toast).toContainText('↓');
+
+  const indirmeBekle = page.waitForEvent('download');
+  await m188.locator('[data-mev-foto-indir]').click();
+  const indirme = await indirmeBekle;
+  expect(indirme.suggestedFilename()).toBe('657-mevzuat-5237-m188.png');
+  await expect(toast).toContainText('PNG olarak indirildi');
 });

@@ -24,6 +24,7 @@ interface AtifKartVeri {
 const FAV_KEY = '657:mevzuat:favoriler';
 const OZEL_KEY = '657:mevzuat:ozel';
 const VURGU_KEY = '657:mevzuat:vurgu';
+const PANEL_KONUM_KEY = '657:mevzuat:panel-konum';
 const CEK_API = '/_657-servis/api/mevzuat/cek';
 
 const mevzuatKok = document.querySelector<HTMLElement>('[data-mevzuat]');
@@ -39,6 +40,7 @@ if (mevzuatKok) {
   const atlaForm = root.querySelector<HTMLFormElement>('[data-mev-atla-form]')!;
   const atlaInput = root.querySelector<HTMLInputElement>('[data-mev-madde-input]')!;
   const filtreler = [...root.querySelectorAll<HTMLButtonElement>('[data-mev-filtre]')];
+  const tamListeUyarilari = [...root.querySelectorAll<HTMLElement>('[data-mev-tam-liste]')];
   const listeEl = root.querySelector<HTMLElement>('[data-mev-liste]')!;
   const dizinUl = root.querySelector<HTMLElement>('[data-mev-dizin]')!;
   const durum = root.querySelector<HTMLElement>('[data-mev-durum]')!;
@@ -278,6 +280,7 @@ if (mevzuatKok) {
         ? 'Tüm maddeler'
         : filtreler.find((b) => b.dataset.mevFiltre === aktifFiltre)?.textContent?.trim() ?? aktifFiltre;
     durum.textContent = `${gosterilen} / ${maddeler.length} madde gösteriliyor${q ? ` · Arama: "${arama.value.trim()}"` : ''} · Süzgeç: ${etiket}`;
+    for (const uyari of tamListeUyarilari) uyari.hidden = uyari.dataset.mevTamListe !== aktifFiltre;
   }
 
   function diziniSuz() {
@@ -293,6 +296,7 @@ if (mevzuatKok) {
 
   function vurguDurumuUygula(acik: boolean) {
     root.classList.toggle('mev-vurgusuz', !acik);
+    root.dataset.vurgu = acik ? 'acik' : 'kapali';
     vurgularBtn.setAttribute('aria-pressed', String(acik));
     vurgularBtn.textContent = acik ? '🎨 Vurgular: Açık' : '🎨 Vurgular: Kapalı';
     try {
@@ -313,6 +317,171 @@ if (mevzuatKok) {
 
   vurgularBtn.addEventListener('click', () => {
     vurguDurumuUygula(vurgularBtn.getAttribute('aria-pressed') !== 'true');
+  });
+
+  // ---- Masaüstünde aşağı kaydırınca üst paneli sağ kenarda yüzdür ----
+  const ustYer = root.querySelector<HTMLElement>('[data-mev-ust-yer]');
+  const ustKutu = root.querySelector<HTMLElement>('.mev-ust-kutu');
+  const yuzenTutamac = root.querySelector<HTMLElement>('[data-mev-yuzen-tutamac]');
+  const yuzenKucultBtn = root.querySelector<HTMLButtonElement>('[data-mev-yuzen-kucult]');
+  let ustKutuUst = 0;
+  let ustKutuYuksek = 0;
+  let yuzen = false;
+
+  function ustKutuOlc() {
+    if (!ustKutu || yuzen) return;
+    const r = ustKutu.getBoundingClientRect();
+    ustKutuUst = r.top + window.scrollY;
+    ustKutuYuksek = r.height;
+  }
+
+  function yuzenKucultDugmesiniSifirla() {
+    if (!yuzenKucultBtn) return;
+    yuzenKucultBtn.textContent = '−';
+    yuzenKucultBtn.setAttribute('aria-expanded', 'true');
+    yuzenKucultBtn.setAttribute('aria-label', 'Paneli küçült');
+    yuzenKucultBtn.title = 'Paneli küçült';
+  }
+
+  function yuzmeyiGuncelle() {
+    if (!ustKutu || !ustYer) return;
+    const masaustu = window.matchMedia('(min-width: 961px)').matches;
+    const esik = ustKutuUst + ustKutuYuksek + 8;
+    const olmali = masaustu && window.scrollY > esik;
+    if (olmali === yuzen) return;
+    yuzen = olmali;
+    if (olmali) {
+      ustYer.style.height = `${Math.round(ustKutuYuksek)}px`;
+      ustKutu.classList.add('mev-ust-kutu--yuzen');
+      const konum = panelKonumOku();
+      if (konum) {
+        ustKutu.style.right = 'auto';
+        ustKutu.style.left = `${konum.sol}px`;
+        ustKutu.style.top = `${konum.ust}px`;
+        window.setTimeout(() => {
+          suruklemeSinirla();
+          panelKonumYaz();
+        }, 0);
+      }
+    } else {
+      ustKutu.classList.remove('mev-ust-kutu--yuzen', 'mev-ust-kutu--kucuk');
+      ustKutu.style.left = '';
+      ustKutu.style.top = '';
+      ustKutu.style.right = '';
+      yuzenKucultDugmesiniSifirla();
+      ustYer.style.height = '';
+      window.setTimeout(ustKutuOlc, 0);
+    }
+  }
+
+  // Sürükleme ve küçültme/büyütme yalnızca yüzen panelde çalışır.
+  let surukleme: { x: number; y: number; sol: number; ust: number } | null = null;
+
+  function suruklemeSinirla() {
+    if (!ustKutu || !ustKutu.style.left) return;
+    const gen = ustKutu.offsetWidth;
+    const yuk = Math.min(ustKutu.offsetHeight, window.innerHeight - 16);
+    const sol = Math.min(Math.max(8, Number.parseFloat(ustKutu.style.left) || 8), Math.max(8, window.innerWidth - gen - 8));
+    const ust = Math.min(Math.max(8, Number.parseFloat(ustKutu.style.top) || 8), Math.max(8, window.innerHeight - yuk - 8));
+    ustKutu.style.left = `${Math.round(sol)}px`;
+    ustKutu.style.top = `${Math.round(ust)}px`;
+  }
+
+  function panelKonumOku(): { sol: number; ust: number } | null {
+    try {
+      const ham = localStorage.getItem(PANEL_KONUM_KEY);
+      if (!ham) return null;
+      const veri = JSON.parse(ham) as { sol?: unknown; ust?: unknown };
+      if (typeof veri.sol !== 'number' || typeof veri.ust !== 'number') return null;
+      if (!Number.isFinite(veri.sol) || !Number.isFinite(veri.ust)) return null;
+      return { sol: veri.sol, ust: veri.ust };
+    } catch {
+      return null;
+    }
+  }
+
+  function panelKonumYaz() {
+    if (!ustKutu || !ustKutu.style.left) return;
+    const sol = Number.parseFloat(ustKutu.style.left);
+    const ust = Number.parseFloat(ustKutu.style.top);
+    if (!Number.isFinite(sol) || !Number.isFinite(ust)) return;
+    try {
+      localStorage.setItem(PANEL_KONUM_KEY, JSON.stringify({ sol: Math.round(sol), ust: Math.round(ust) }));
+    } catch {
+      /* depolama kapalı */
+    }
+  }
+
+  yuzenTutamac?.addEventListener('pointerdown', (e) => {
+    if (!yuzen || !ustKutu || (e.target as Element).closest('button')) return;
+    const r = ustKutu.getBoundingClientRect();
+    surukleme = { x: e.clientX, y: e.clientY, sol: r.left, ust: r.top };
+    ustKutu.style.left = `${Math.round(r.left)}px`;
+    ustKutu.style.top = `${Math.round(r.top)}px`;
+    ustKutu.style.right = 'auto';
+    e.preventDefault();
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!surukleme || !ustKutu) return;
+    const gen = ustKutu.offsetWidth;
+    const yuk = Math.min(ustKutu.offsetHeight, window.innerHeight - 16);
+    const sol = Math.min(Math.max(8, surukleme.sol + e.clientX - surukleme.x), Math.max(8, window.innerWidth - gen - 8));
+    const ust = Math.min(Math.max(8, surukleme.ust + e.clientY - surukleme.y), Math.max(8, window.innerHeight - yuk - 8));
+    ustKutu.style.left = `${Math.round(sol)}px`;
+    ustKutu.style.top = `${Math.round(ust)}px`;
+  });
+  window.addEventListener('pointerup', () => {
+    if (surukleme) panelKonumYaz();
+    surukleme = null;
+  });
+  window.addEventListener('pointercancel', () => {
+    if (surukleme) panelKonumYaz();
+    surukleme = null;
+  });
+
+  yuzenKucultBtn?.addEventListener('click', () => {
+    if (!ustKutu || !yuzen) return;
+    const kucuk = ustKutu.classList.toggle('mev-ust-kutu--kucuk');
+    yuzenKucultBtn.textContent = kucuk ? '+' : '−';
+    yuzenKucultBtn.setAttribute('aria-expanded', String(!kucuk));
+    yuzenKucultBtn.setAttribute('aria-label', kucuk ? 'Paneli büyüt' : 'Paneli küçült');
+    yuzenKucultBtn.title = kucuk ? 'Paneli büyüt' : 'Paneli küçült';
+  });
+
+  let kaydirmaBekliyor = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      // rAF arka plandaki sekmelerde çalışmayabildiği için doğrudan güncelle.
+      if (kaydirmaBekliyor) return;
+      kaydirmaBekliyor = true;
+      window.setTimeout(() => {
+        kaydirmaBekliyor = false;
+        yuzmeyiGuncelle();
+      }, 60);
+    },
+    { passive: true },
+  );
+  window.addEventListener('resize', () => {
+    if (!yuzen) ustKutuOlc();
+    yuzmeyiGuncelle();
+    if (yuzen) {
+      suruklemeSinirla();
+      panelKonumYaz();
+    }
+  });
+  if (ustKutu && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (!yuzen) ustKutuOlc();
+    }).observe(ustKutu);
+  }
+  window.setTimeout(() => {
+    ustKutuOlc();
+    yuzmeyiGuncelle();
+  }, 0);
+  window.addEventListener('load', () => {
+    ustKutuOlc();
+    yuzmeyiGuncelle();
   });
 
   // ---- Kanun seçici & özel kanun çizimi ----
@@ -343,6 +512,7 @@ if (mevzuatKok) {
             <div class="mev-madde__eylem">
               <button type="button" class="btn btn--quiet btn--kucuk mev-fav-btn" data-mev-favori="${htmlKacis(`${k.no}:${m.id}`)}" data-mev-favori-ad="${htmlKacis(`${k.kisaAd} m. ${m.no}`)}" aria-pressed="false" title="Sık kullanılanlara ekle">☆</button>
               <button type="button" class="btn btn--quiet btn--kucuk" data-mev-kopyala="${htmlKacis(m.id)}">Kopyala</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-mev-foto="${htmlKacis(m.id)}" aria-label="Maddeyi fotoğraf olarak kopyala" title="Maddeyi görsel (PNG) olarak kopyala veya indir">📷</button>
               <a class="btn btn--quiet btn--kucuk" href="#${htmlKacis(m.id)}" data-mev-baglanti="${htmlKacis(m.id)}" title="Madde kalıcı bağlantısını kopyala">#</a>
               <button type="button" class="btn btn--quiet btn--kucuk" data-mev-duzenle="${htmlKacis(m.id)}" title="Maddeyi düzenle">✎</button>
             </div>
@@ -399,34 +569,315 @@ if (mevzuatKok) {
     }),
   );
 
+  function atlaHedefiVurgula(el: HTMLElement) {
+    for (const eski of root.querySelectorAll('.mev-atla-hedef')) eski.classList.remove('mev-atla-hedef');
+    el.classList.add('mev-atla-hedef');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => el.classList.remove('mev-atla-hedef'), 4200);
+  }
+
   atlaForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const hedef = atlaInput.value.trim().toLocaleLowerCase('tr-TR').replace(/^madde\s+/i, '').replace(/^m/, '');
-    if (!hedef) return;
+    const ham = atlaInput.value.trim().toLocaleLowerCase('tr-TR').replace(/^madde\s+/i, '').replace(/^m(?=\d)/, '');
+    if (!ham) return;
+
+    // 188/3, 235/3-a, 1/A gibi girişleri çöz.
+    let kalan = ham;
+    let bent = '';
+    const bentEsle = /[-–—]\s*([a-zçğıöşü])\s*$/.exec(kalan);
+    if (bentEsle) {
+      bent = bentEsle[1];
+      kalan = kalan.slice(0, bentEsle.index).trim();
+    }
+    let fikra = '';
+    let maddeNo = kalan;
+    const fikraEsle = /^(\d{1,4})\s*\/\s*(\d{1,3})$/.exec(kalan);
+    const ekMaddeEsle = /^(\d{1,4})\s*\/\s*([a-zçğıöşü]+)$/.exec(kalan);
+    if (fikraEsle) {
+      maddeNo = fikraEsle[1];
+      fikra = fikraEsle[2];
+    } else if (ekMaddeEsle) {
+      maddeNo = `${ekMaddeEsle[1]}/${ekMaddeEsle[2]}`;
+    }
+
     const maddeler = maddeElemanlari();
     const bulunan =
-      maddeler.find((el) => el.dataset.mevNo === hedef) ??
-      maddeler.find((el) => el.dataset.mevId === `m${hedef}` || el.dataset.mevId === hedef || el.dataset.mevNo?.includes(hedef));
-    if (bulunan) {
-      if (bulunan.hidden) {
-        arama.value = '';
-        aktifFiltre = 'hepsi';
-        filtreler.forEach((b) => {
-          const on = b.dataset.mevFiltre === 'hepsi';
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        uygula();
-      }
-      history.replaceState(null, '', `#${bulunan.id}`);
-      bulunan.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      aracSorgulandi(['madde', bulunan.id]);
+      maddeler.find((el) => el.dataset.mevNo === maddeNo) ??
+      maddeler.find((el) => el.dataset.mevId === `m${maddeNo}` || el.dataset.mevId === maddeNo || el.dataset.mevNo?.includes(maddeNo));
+    if (!bulunan) return;
+
+    if (bulunan.hidden) {
+      arama.value = '';
+      aktifFiltre = 'hepsi';
+      filtreler.forEach((b) => {
+        const on = b.dataset.mevFiltre === 'hepsi';
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      uygula();
     }
+    history.replaceState(null, '', `#${bulunan.id}`);
+
+    const paragraflar = [...bulunan.querySelectorAll<HTMLElement>('.mev-madde__govde p')];
+    const fikraBaslar = (metin: string, no: string) => new RegExp(`^\\(\\s*${no}\\s*\\)`).test(metin);
+    let fikraIndeksi = -1;
+    if (fikra) {
+      fikraIndeksi = paragraflar.findIndex((p) => fikraBaslar(p.textContent?.trim() ?? '', fikra));
+    }
+
+    let hedefP: HTMLElement | undefined;
+    if (bent) {
+      const basla = fikraIndeksi >= 0 ? fikraIndeksi : 0;
+      for (let i = basla; i < paragraflar.length; i++) {
+        const metin = paragraflar[i].textContent?.trim() ?? '';
+        if (i > basla && /^\(\d+\)/.test(metin)) break;
+        if (new RegExp(`^${bent}\\)`, 'i').test(metin)) {
+          hedefP = paragraflar[i];
+          break;
+        }
+      }
+    }
+    if (!hedefP && fikraIndeksi >= 0) hedefP = paragraflar[fikraIndeksi];
+
+    if (hedefP) atlaHedefiVurgula(hedefP);
+    else bulunan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    aracSorgulandi(['madde', bulunan.id]);
   });
+
+  // ---- Maddeyi görsel (PNG) olarak dışa aktarma ----
+  let gorselKutuphanesi: Promise<typeof import('html2canvas-pro')> | null = null;
+
+  async function maddeGorseliOlustur(card: HTMLElement): Promise<Blob | null> {
+    const { default: html2canvas } = await (gorselKutuphanesi ??= import('html2canvas-pro'));
+    const genislik = Math.min(1100, Math.max(680, Math.round(card.getBoundingClientRect().width)));
+
+    // Kopya, sayfanın gerçek kart görünümünü korur; yalnızca filigran için alt boşluk eklenir.
+    const sahne = document.createElement('div');
+    sahne.className = 'mev-foto-sahne';
+    sahne.setAttribute('aria-hidden', 'true');
+    sahne.style.width = `${genislik}px`;
+
+    const klon = card.cloneNode(true) as HTMLElement;
+    klon.removeAttribute('id');
+    klon.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    // Paylaşım görselinde yalnızca madde metni ve rozetler yer alır.
+    klon.querySelectorAll('.mev-ek-detay').forEach((el) => el.remove());
+    klon.querySelectorAll('button').forEach((btn) => {
+      btn.disabled = false;
+      if (btn.hasAttribute('data-mev-foto')) btn.textContent = 'PNG';
+      if (btn.hasAttribute('data-mev-foto-indir')) btn.textContent = '↓';
+    });
+    klon.style.width = `${genislik}px`;
+    klon.style.margin = '0';
+    klon.style.paddingBottom = '46px';
+    klon.style.boxShadow = 'none';
+    klon.style.scrollMarginTop = '0';
+    sahne.appendChild(klon);
+    document.body.appendChild(sahne);
+
+    try {
+      // html2canvas, satır sonuna taşan inline vurguların arka planını tek parça
+      // çizdiği için her satır parçasını ayrı katman olarak yerleştir.
+      const klonKutu = klon.getBoundingClientRect();
+      const vurguKatmani = document.createElement('div');
+      vurguKatmani.className = 'mev-foto-vurgu-katmani';
+      vurguKatmani.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;';
+      klon.style.position = 'relative';
+      klon.style.zIndex = '0';
+      for (const mark of klon.querySelectorAll<HTMLElement>('mark.mev-v')) {
+        const stil = getComputedStyle(mark);
+        const arka = stil.backgroundColor;
+        const cizgi = `${Number.parseFloat(stil.borderBottomWidth) || 0}px solid ${stil.borderBottomColor}`;
+        const aralik = document.createRange();
+        aralik.selectNodeContents(mark);
+        for (const parca of Array.from(aralik.getClientRects())) {
+          if (parca.width < 1 || parca.height < 1) continue;
+          const kat = document.createElement('span');
+          kat.style.cssText = `position:absolute;left:${parca.left - klonKutu.left - 3}px;top:${parca.top - klonKutu.top}px;width:${parca.width + 6}px;height:${parca.height}px;border-radius:4px;background:${arka};border-bottom:${cizgi};`;
+          vurguKatmani.appendChild(kat);
+        }
+        mark.style.backgroundColor = 'transparent';
+        mark.style.borderBottomColor = 'transparent';
+      }
+      klon.insertBefore(vurguKatmani, klon.firstChild);
+
+      await document.fonts.ready;
+      const kartArka = getComputedStyle(card).backgroundColor;
+      const sahneYuksek = Math.ceil(sahne.getBoundingClientRect().height);
+      const canvas = await html2canvas(sahne, {
+        scale: 2,
+        backgroundColor: kartArka && kartArka !== 'rgba(0, 0, 0, 0)' ? kartArka : '#fffdf8',
+        useCORS: true,
+        logging: false,
+        width: genislik,
+        height: sahneYuksek,
+        windowWidth: Math.max(1280, genislik + 160),
+        windowHeight: Math.max(1200, sahneYuksek + 160),
+        scrollX: 0,
+        scrollY: 0,
+      });
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+
+      const olcek = canvas.width / genislik;
+      const koyu = (() => {
+        const m = /rgba?\(([^)]+)\)/.exec(kartArka || '');
+        if (!m) return false;
+        const [r, g, b] = m[1].split(',').map((x) => Number.parseFloat(x));
+        return (r * 299 + g * 587 + b * 114) / 1000 < 128;
+      })();
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.font = `700 ${Math.max(11, Math.round(12 * olcek))}px ${getComputedStyle(card).fontFamily}`;
+      ctx.fillStyle = koyu ? 'rgba(255,255,255,.55)' : 'rgba(30,41,59,.55)';
+      ctx.textAlign = 'right';
+      ctx.fillText('657.com.tr/mevzuat', canvas.width - 24 * olcek, canvas.height - 15 * olcek);
+      ctx.restore();
+
+      return await new Promise<Blob | null>((coz) => canvas.toBlob(coz, 'image/png'));
+    } finally {
+      sahne.remove();
+    }
+  }
+
+  const toast = root.querySelector<HTMLElement>('[data-mev-toast]');
+  let toastZaman: number | undefined;
+
+  function bildir(mesaj: string) {
+    durum.textContent = mesaj;
+    if (!toast) return;
+    toast.textContent = mesaj;
+    toast.hidden = false;
+    requestAnimationFrame(() => {
+      toast.dataset.gorunur = '1';
+    });
+    if (toastZaman) window.clearTimeout(toastZaman);
+    toastZaman = window.setTimeout(() => {
+      delete toast.dataset.gorunur;
+      window.setTimeout(() => {
+        toast.hidden = true;
+      }, 220);
+    }, 2800);
+  }
+
+  async function gorselKopyala(blob: Blob): Promise<boolean> {
+    try {
+      if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+        await navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]);
+        return true;
+      }
+    } catch {
+      /* pano görseli desteklenmiyor */
+    }
+    return false;
+  }
+
+  function dosyaIndir(blob: Blob, dosyaAdi: string) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = dosyaAdi;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  async function guncelOfflinePaketiIndir() {
+    const yanit = await fetch('/dosyalar/657-ceza-mevzuati.html', { cache: 'no-store' });
+    if (!yanit.ok) throw new Error('Çevrimdışı şablon alınamadı.');
+    const sablon = await yanit.text();
+    const doc = new DOMParser().parseFromString(sablon, 'text/html');
+    const veriEl = doc.getElementById('mev-data');
+    if (!veriEl) throw new Error('Çevrimdışı paket verisi bulunamadı.');
+
+    const paket = JSON.parse(veriEl.textContent || '{}') as { kanunlar?: MevzuatKanun[] } & Record<string, unknown>;
+    const harita = new Map<string, MevzuatKanun>((paket.kanunlar ?? []).map((k) => [k.no, k]));
+
+    // Tarayıcıda eklenen/değiştirilen kanunları ve maddeleri pakete işle.
+    for (const k of Object.values(ozelDepo.kanunlar ?? {})) harita.set(k.no, k);
+    for (const [anahtar, duz] of Object.entries(ozelDepo.duzenlemeler ?? {})) {
+      const [no, id] = anahtar.split(':');
+      const madde = harita.get(no)?.maddeler.find((m) => m.id === id);
+      if (!madde) continue;
+      if (duz.baslik) madde.baslik = duz.baslik;
+      if (duz.fikralar) madde.fikralar = duz.fikralar;
+      if (duz.gerekce !== undefined) madde.gerekce = duz.gerekce;
+      if (duz.isaretler) madde.isaretler = duz.isaretler;
+    }
+    paket.kanunlar = [...harita.values()];
+    paket.surumTarihi = new Date().toISOString();
+    veriEl.textContent = JSON.stringify(paket).replace(/</g, '\\u003c');
+
+    const html = `<!DOCTYPE html>\n${doc.documentElement.outerHTML}`;
+    dosyaIndir(new Blob([html], { type: 'text/html;charset=utf-8' }), '657-ceza-mevzuati.html');
+  }
 
   // ---- Madde eylemleri: Kopyala, Kalıcı Bağlantı (#), Favori (☆/★), Düzenle (✎) ----
   root.addEventListener('click', async (e) => {
     const target = e.target as Element;
+
+    const offlineBtn = target.closest<HTMLAnchorElement>('[data-mev-offline-indir]');
+    if (offlineBtn) {
+      e.preventDefault();
+      if (offlineBtn.dataset.mevHazirlaniyor === '1') return;
+      offlineBtn.dataset.mevHazirlaniyor = '1';
+      bildir('Güncel tek dosya hazırlanıyor…');
+      try {
+        await guncelOfflinePaketiIndir();
+        bildir('Güncel mevzuat tek dosya olarak indirildi.');
+      } catch {
+        bildir('Tek dosya hazırlanamadı; önbellekteki sürüm indiriliyor.');
+        const a = document.createElement('a');
+        a.href = offlineBtn.href;
+        a.download = '657-ceza-mevzuati.html';
+        a.click();
+      } finally {
+        delete offlineBtn.dataset.mevHazirlaniyor;
+      }
+      return;
+    }
+
+    const fotoIndirBtn = target.closest<HTMLButtonElement>('[data-mev-foto-indir]');
+    const fotoBtn = target.closest<HTMLButtonElement>('[data-mev-foto]');
+    if (fotoBtn || fotoIndirBtn) {
+      const btn = (fotoBtn ?? fotoIndirBtn)!;
+      const maddeId = fotoBtn?.dataset.mevFoto ?? fotoIndirBtn?.dataset.mevFotoIndir;
+      const card = maddeId ? root.querySelector<HTMLElement>(`#${CSS.escape(maddeId)}`) : null;
+      if (!card) return;
+      const eski = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '…';
+      try {
+        const blob = await maddeGorseliOlustur(card);
+        if (!blob) throw new Error('Görsel oluşturulamadı.');
+        const no = (card.dataset.mevNo || 'madde').replace(/[^0-9a-zçğıöşü]+/gi, '-');
+        const dosyaAdi = `657-mevzuat-${aktifKanunNo}-m${no}.png`;
+        if (fotoIndirBtn) {
+          dosyaIndir(blob, dosyaAdi);
+          btn.textContent = '✓';
+          bildir('Madde görseli PNG olarak indirildi.');
+        } else if (await gorselKopyala(blob)) {
+          btn.textContent = '✓';
+          bildir('Madde görseli panoya kopyalandı. İndirmek için ↓ düğmesini kullanabilirsiniz.');
+        } else {
+          dosyaIndir(blob, dosyaAdi);
+          btn.textContent = '↓';
+          bildir('Pano desteklenmedi; madde görseli PNG olarak indirildi.');
+        }
+        void aracKullanildi('mini-mevzuat');
+      } catch {
+        btn.textContent = '✕';
+        bildir('Görsel oluşturulamadı; tarayıcı bu özelliği desteklemiyor olabilir.');
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => {
+          btn.textContent = eski;
+        }, 1600);
+      }
+      return;
+    }
 
     const kopyalaBtn = target.closest<HTMLButtonElement>('[data-mev-kopyala]');
     if (kopyalaBtn) {
@@ -437,11 +888,12 @@ if (mevzuatKok) {
       try {
         await navigator.clipboard.writeText(`${baslik}\n${govde}`);
         void aracKullanildi('mini-mevzuat');
+        bildir('Madde metni panoya kopyalandı.');
         const eski = kopyalaBtn.textContent;
         kopyalaBtn.textContent = 'Kopyalandı';
         setTimeout(() => { kopyalaBtn.textContent = eski; }, 1400);
       } catch {
-        /* pano erişimi kapalı */
+        bildir('Metin kopyalanamadı; tarayıcı pano erişimine izin vermiyor.');
       }
       return;
     }
@@ -651,43 +1103,101 @@ if (mevzuatKok) {
   cekTertipEl.addEventListener('change', resmiBaglantiGuncelle);
 
   function ozelMetinAyristir(no: string, kisaAd: string, tur: number, tertip: number, hamHtmlVeyaMetin: string): MevzuatKanun {
-    const htmlMi = /<p\b|<div\b|<br\b/i.test(hamHtmlVeyaMetin);
-    let satirlar: string[] = [];
+    const temizle = (s: string) =>
+      s
+        .replace(/\u00a0/g, ' ')
+        .replace(/\[\d{1,3}\]/g, '')
+        .replace(/[\u200b-\u200d\ufeff]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const maddeRe =
+      /^(Ek\s+Madde|Geçici\s+Madde|Mükerrer\s+Madde|MADDE|Madde)\s*(\d+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü]+)?)\s*[-–—:.)]?\s*(.*)$/i;
+    const satirIciMaddeRe =
+      /\b(?:Ek\s+|Geçici\s+|Mükerrer\s+)?(?:MADDE|Madde)\s*\d+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü]+)?\s*[-–—:.)]/i;
+
+    const kalinMi = (el: Element): boolean => {
+      const toplam = temizle(el.textContent ?? '');
+      if (!toplam) return false;
+      let kalin = '';
+      for (const b of el.querySelectorAll('b, strong')) kalin += ` ${b.textContent ?? ''}`;
+      kalin = temizle(kalin);
+      return kalin.length >= Math.max(3, Math.floor(toplam.length * 0.85));
+    };
+
+    const baslikAdayi = (metin: string): boolean => {
+      if (metin.length < 3 || metin.length > 200) return false;
+      if (/[.:;]$/.test(metin)) return false;
+      if (/^[\(\[]/.test(metin)) return false;
+      if (/^[a-zçğıöşü]\)/i.test(metin)) return false;
+      if (!/[a-zçğıöşü]/.test(metin)) return false; // tamamı büyük harf: bölüm başlığı
+      return true;
+    };
+
+    const bloklar: Array<{ metin: string; kalin: boolean }> = [];
+    const htmlMi = /<p\b|<div\b|<br\b|<h[1-6]\b/i.test(hamHtmlVeyaMetin);
     if (htmlMi) {
       const doc = new DOMParser().parseFromString(hamHtmlVeyaMetin, 'text/html');
-      satirlar = [...doc.querySelectorAll('p, li')]
-        .map((p) => p.textContent?.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim() || '')
-        .filter(Boolean);
+      for (const el of doc.querySelectorAll('script, style, noscript')) el.remove();
+      const kapsam = doc.querySelector('#section-to-print') ?? doc.body;
+      let parcalar = [...kapsam.querySelectorAll('p, h1, h2, h3, h4, h5, h6')];
+      if (!parcalar.length) parcalar = [...kapsam.querySelectorAll('li, div')];
+      for (const el of parcalar) {
+        const metin = temizle(el.textContent ?? '');
+        if (metin) bloklar.push({ metin, kalin: kalinMi(el) });
+      }
     }
-    if (!satirlar.length) {
-      satirlar = hamHtmlVeyaMetin
-        .split(/\r?\n+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
+    if (!bloklar.length) {
+      for (const s of hamHtmlVeyaMetin.split(/\r?\n+/)) {
+        const metin = temizle(s);
+        if (metin) bloklar.push({ metin, kalin: false });
+      }
     }
 
     const maddeler: MevzuatMadde[] = [];
-    const maddeRe = /^(Ek\s+Madde|Geçici\s+Madde|Mükerrer\s+Madde|Madde|MADDE)\s+(\d+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü]+)?)\s*[-–—:]?\s*(.*)$/;
     let cur: MevzuatMadde | null = null;
+    let bekleyenBaslik = '';
 
-    for (const s of satirlar) {
-      const mm = maddeRe.exec(s);
+    for (let i = 0; i < bloklar.length; i++) {
+      const blok = bloklar[i];
+      let metin = blok.metin;
+
+      // Bazı kaynaklarda başlık ile "MADDE 1-" aynı paragrafta gelir.
+      if (!maddeRe.test(metin)) {
+        const yer = metin.search(satirIciMaddeRe);
+        if (yer > 0) {
+          const onek = metin.slice(0, yer).trim();
+          metin = metin.slice(yer).trim();
+          if (baslikAdayi(onek)) bekleyenBaslik = onek;
+          else if (cur) cur.fikralar.push(onek);
+        }
+      }
+
+      const mm = maddeRe.exec(metin);
       if (mm) {
         const prefix = mm[1];
         const mNo = mm[2];
         const rest = mm[3].trim();
-        const id = (/ek/i.test(prefix) ? 'ek' : /geçici|gecici/i.test(prefix) ? 'gecici' : 'm') + mNo.toLowerCase().replace('/', '');
+        const ekMi = /ek|geçici|mükerrer/i.test(prefix);
+        const id = (ekMi ? (/geçici/i.test(prefix) ? 'gecici' : 'ek') : 'm') + mNo.toLowerCase().replace(/\//g, '');
         cur = {
           id,
-          no: /ek|geçici/i.test(prefix) ? `${prefix} ${mNo}` : mNo,
-          baslik: `Madde ${mNo}`,
+          no: ekMi ? `${prefix.replace(/\s+Madde$/i, '').trim()} Madde ${mNo}` : mNo,
+          baslik: bekleyenBaslik || `Madde ${mNo}`,
           kapsam: '',
           fikralar: rest ? [`Madde ${mNo} – ${rest}`] : [],
           isaretler: [],
         };
         maddeler.push(cur);
+        bekleyenBaslik = '';
+        continue;
+      }
+
+      const sonrakiMadde = i + 1 < bloklar.length && maddeRe.test(bloklar[i + 1].metin);
+      if ((blok.kalin || sonrakiMadde) && baslikAdayi(metin)) {
+        bekleyenBaslik = metin;
       } else if (cur) {
-        cur.fikralar.push(s);
+        cur.fikralar.push(metin);
       }
     }
 
@@ -707,10 +1217,13 @@ if (mevzuatKok) {
       }
     }
 
+    const hamAd = temizle(kisaAd);
+    const temizAd = hamAd.replace(new RegExp(`^${no}\\s*sayılı\\s*`, 'i'), '').trim();
+
     return {
       no,
-      kisaAd: kisaAd || `${no} SK`,
-      ad: `${no} sayılı Mevzuat (mevzuat.gov.tr)`,
+      kisaAd: temizAd || `${no} SK`,
+      ad: temizAd || 'Mevzuat',
       tur,
       tertip,
       kabulTarihi: '',
