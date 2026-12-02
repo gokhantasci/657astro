@@ -57,7 +57,7 @@
     "dogru": [
       "x = 1"
     ],
-      "yanlis": [
+    "yanlis": [
       "x = 0",
       "x = 2",
       "x = 3",
@@ -85,7 +85,37 @@
       "İş güvenliği eğitimlerini işçilerin hafta sonu izninde kendi bütçeleriyle almasını istemek",
       "Tehlikeli işlerde 15 yaş altı çalışanlara öncelik vermek"
     ],
-    "aciklama": "6331 m.4 gereği işveren her türlü tedbiri alma, risk değerlendirmesi yapma ve maliyetini çalışanlara yansıtmama yükümlülüğü altındadır."
+    "aciklama": "6331 m.4 gereği işveren her türlü tedbiri alma, risk değerlendirmesi yapma ve maliyetini çalışanlara yansıtmama yükümlülüğü altındadır.",
+    "maddeler": [
+      {
+        "kanun": "uds",
+        "madde": "4"
+      },
+      {
+        "kanun": "uds",
+        "madde": "5"
+      },
+      {
+        "kanun": "uds",
+        "madde": "6"
+      },
+      {
+        "kanun": "uds",
+        "madde": "7"
+      },
+      {
+        "kanun": "uds",
+        "madde": "8"
+      },
+      {
+        "kanun": "uds",
+        "madde": "9"
+      },
+      {
+        "kanun": "uds",
+        "madde": "10"
+      }
+    ]
   },
   {
     "id": "uds-isg-02",
@@ -107,7 +137,13 @@
       "7 iş günü",
       "15 iş günü"
     ],
-    "aciklama": "6331 m.14/2: İşveren iş kazalarını kazadan sonraki 3 iş günü içinde, sağlık hizmeti sunucuları ise kendilerine intikal eden iş kazalarını en geç 10 gün içinde SGK'ya bildirir."
+    "aciklama": "6331 m.14/2: İşveren iş kazalarını kazadan sonraki 3 iş günü içinde, sağlık hizmeti sunucuları ise kendilerine intikal eden iş kazalarını en geç 10 gün içinde SGK'ya bildirir.",
+    "maddeler": [
+      {
+        "kanun": "uds",
+        "madde": "14"
+      }
+    ]
   },
   {
     "id": "uds-mee-01",

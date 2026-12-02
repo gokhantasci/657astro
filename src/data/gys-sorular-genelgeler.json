@@ -18,7 +18,13 @@
     "kaynak": "Adalet Bakanlığı 17/1 No'lu Genelge; 657 sayılı DMK m. 130",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "657 sayılı DMK m. 130 ve 17/1 No'lu Genelge uyarınca devlet memuru hakkında savunması alınmadan disiplin cezası verilemez; soruşturmayı yapanın veya yetkili disiplin kurulunun 7 günden az olmamak üzere verdiği süre içinde savunma yapmayan memur savunma hakkından vazgeçmiş sayılır.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "maddeler": [
+      {
+        "kanun": "genelge",
+        "madde": "130"
+      }
+    ]
   },
   {
     "id": "gen-016-001",
@@ -39,7 +45,13 @@
     "kaynak": "Adalet Bakanlığı 16/1 No'lu Genelge; 5271 sayılı CMK m. 309",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "CMK m. 309 ve 16/1 No'lu Genelge gereğince hâkim veya mahkeme tarafından verilen ve istinaf veya temyiz incelemesinden geçmeksizin kesinleşen karar veya hükümlerde hukuka aykırılık bulunduğunu öğrenen Adalet Bakanlığı, Yargıtay Cumhuriyet Başsavcılığına yazılı emir verebilir.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "maddeler": [
+      {
+        "kanun": "genelge",
+        "madde": "309"
+      }
+    ]
   },
   {
     "id": "gen-011-001",
@@ -81,7 +93,13 @@
     "kaynak": "Adalet Bakanlığı 013 No'lu Genelge; 1136 sayılı Avukatlık Kanunu m. 58",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "1136 sayılı Kanun m. 58 ve 013 No'lu Genelge uyarınca avukatların görevden doğan veya görev sırasında işledikleri suçlardan dolayı haklarında soruşturma, Adalet Bakanlığının vereceği izin üzerine suçun işlendiği yer Cumhuriyet savcısı tarafından yapılır.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "maddeler": [
+      {
+        "kanun": "genelge",
+        "madde": "58"
+      }
+    ]
   },
   {
     "id": "gen-014-001",
@@ -102,7 +120,13 @@
     "kaynak": "Adalet Bakanlığı 014 No'lu Genelge; 1512 sayılı Noterlik Kanunu m. 153",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "Noterlik Kanunu m. 153 ve 014 No'lu Genelge uyarınca noterlerin görevleri sebebiyle veya görevleri sırasında işledikleri suçlarda soruşturma ve kovuşturma izni Adalet Bakanlığına aittir.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "maddeler": [
+      {
+        "kanun": "genelge",
+        "madde": "153"
+      }
+    ]
   },
   {
     "id": "gen-019-001",
@@ -123,7 +147,14 @@
     "kaynak": "Adalet Bakanlığı 019 No'lu Genelge; 5271 sayılı CMK m. 19/2",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "CMK m. 19/2 ve 019 No'lu Genelge gereğince kovuşturmanın görevli ve yetkili mahkemenin bulunduğu yerde yapılması kamu güvenliği için tehlikeli olursa, davanın naklini Adalet Bakanı Yargıtaydan ister.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "maddeler": [
+      {
+        "kanun": "genelge",
+        "madde": "19",
+        "fikra": "2"
+      }
+    ]
   },
   {
     "id": "gen-uyap-001",
@@ -144,7 +175,17 @@
     "kaynak": "HMK m. 445; CMK m. 38/A; Adalet Bakanlığı UYAP Genelgeleri",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "HMK m. 445 ve CMK m. 38/A uyarınca UYAP'ta güvenli elektronik imza ile düzenlenen veriler ayrıca fiziki olarak düzenlenmez; fiziki örnek gerektiğinde aslıyla aynı olduğu şerhi düşülerek yetkili makamca (hâkim veya görevlendirdiği yazı işleri müdürü) onaylanır.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "maddeler": [
+      {
+        "kanun": "uyap",
+        "madde": "445"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "38/a"
+      }
+    ]
   },
   {
     "id": "gen-uyap-002",
@@ -167,6 +208,13 @@
     "aciklama": "Hem HMK m.445/4 hem CMK m.38/A-9 elektronik işlemlerin sürenin son günü gün sonunda (23.59) biteceğini düzenler. (Eski kayıttaki sistem arızasında otomatik ertesi iş günü uzaması ve CMK m.38/A-4 atfı düzeltilmiştir.)",
     "surum": "2025-08-20",
     "madde": "6100 s. HMK m.445/4; 5271 s. CMK m.38/A-9",
-    "mevzuatAlinti": "5271 s.K. CMK m.38/A-9: Elektronik ortamda yapılan işlemlerde süre gün sonunda biter. HMK m.445/4 de elektronik ortamdaki sürenin gün sonunda biteceğini düzenler; CMK m.38/A-4 ise e-imzalı belgelerin elektronik gönderimine ilişkindir."
+    "mevzuatAlinti": "5271 s.K. CMK m.38/A-9: Elektronik ortamda yapılan işlemlerde süre gün sonunda biter. HMK m.445/4 de elektronik ortamdaki sürenin gün sonunda biteceğini düzenler; CMK m.38/A-4 ise e-imzalı belgelerin elektronik gönderimine ilişkindir.",
+    "maddeler": [
+      {
+        "kanun": "uyap",
+        "madde": "445",
+        "fikra": "4"
+      }
+    ]
   }
 ]

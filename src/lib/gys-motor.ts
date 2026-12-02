@@ -7,6 +7,12 @@
 export type Zorluk = 'kolay' | 'orta' | 'zor' | 'akademik' | 'dip';
 export type SinavModu = 'klasik' | 'ikili' | 'uclu' | 'dortlu' | 'coklu';
 
+export interface MaddeRef {
+  kanun: string;
+  madde: string;
+  fikra?: string;
+}
+
 export interface GysSoru {
   id: string;
   kanun: string;
@@ -14,6 +20,7 @@ export interface GysSoru {
   seviye: Zorluk;
   tur?: string;
   madde?: string;
+  maddeler?: MaddeRef[];
   surum?: string;
   kaynak: string;
   mevzuatUrl?: string;

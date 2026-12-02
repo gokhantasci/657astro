@@ -21,7 +21,17 @@
       "Zabıta vasıtasıyla tebligat yalnızca Cumhuriyet başsavcılığının yazılı izni olmaksızın mübaşir tarafından icra edilebilir.",
       "Tehirinde zarar umulan işlerde dahi memur vasıtasıyla tebligat için önce PTT aracılığıyla iki kez deneme yapılması şarttır."
     ],
-    "aciklama": "7201 m.2/1 uyarınca özel kanun hükmü varsa, tehirinde zarar umulan işlerde veya aynı yerdeki 1. maddede yazılı daire ve müesseseler arasında/personeline memur ya da mülki amir emriyle zabıta vasıtasıyla tebligat yapılabilir; m.2/2 gereği zor kullanma veya soruşturma evresinde zabıta vasıtasıyla tebligat mümkündür."
+    "aciklama": "7201 m.2/1 uyarınca özel kanun hükmü varsa, tehirinde zarar umulan işlerde veya aynı yerdeki 1. maddede yazılı daire ve müesseseler arasında/personeline memur ya da mülki amir emriyle zabıta vasıtasıyla tebligat yapılabilir; m.2/2 gereği zor kullanma veya soruşturma evresinde zabıta vasıtasıyla tebligat mümkündür.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "2"
+      },
+      {
+        "kanun": "7201",
+        "madde": "4"
+      }
+    ]
   },
   {
     "id": "yd-002",
@@ -44,7 +54,17 @@
       "Mahkeme mehil vermeksizin doğrudan PTT'ye borç yazısı göndererek tebligatı yaptırmak zorundadır.",
       "Resen çıkarılan tebligatlarda dahi masrafı davacı peşin yatırmazsa mahkeme resen işlem yapamaz."
     ],
-    "aciklama": "7201 m.5 gereğince tayin edilen mehil içinde tebliğ masrafını vermeyen talebinden vazgeçmiş sayılır; adli yardımdan yararlananlar ile resen çıkarılan tebligatların gideri ileride haksız çıkandan alınmak üzere ilgili ödenekten karşılanır."
+    "aciklama": "7201 m.5 gereğince tayin edilen mehil içinde tebliğ masrafını vermeyen talebinden vazgeçmiş sayılır; adli yardımdan yararlananlar ile resen çıkarılan tebligatların gideri ileride haksız çıkandan alınmak üzere ilgili ödenekten karşılanır.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "5"
+      },
+      {
+        "kanun": "7201",
+        "madde": "34"
+      }
+    ]
   },
   {
     "id": "yd-003",
@@ -67,7 +87,19 @@
       "MERNİS adresi sözleşmede yazılı adresten farklıysa tebligat memuru adresi kaleme sormadan kendiliğinden düzeltip komşuya bırakır.",
       "Bilinen en son adres kavramı yalnızca nüfus müdürlüğüne yazılı dilekçeyle bildirilen adresi ifade eder, sözleşmedeki adres dikkate alınmaz."
     ],
-    "aciklama": "7201 m.10/1-2 ve Yargıtay içtihatları uyarınca önce bilinen en son adrese tebligat çıkarılmalı, bu adresin tebligata elverişli olmadığı anlaşılır veya tebligat yapılamazsa MERNİS adresi bilinen en son adres sayılmalıdır; doğrudan ilk seferde m.21/2 şerhiyle tebligat çıkarılması usulsüzdür."
+    "aciklama": "7201 m.10/1-2 ve Yargıtay içtihatları uyarınca önce bilinen en son adrese tebligat çıkarılmalı, bu adresin tebligata elverişli olmadığı anlaşılır veya tebligat yapılamazsa MERNİS adresi bilinen en son adres sayılmalıdır; doğrudan ilk seferde m.21/2 şerhiyle tebligat çıkarılması usulsüzdür.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "10",
+        "fikra": "1"
+      },
+      {
+        "kanun": "7201",
+        "madde": "10",
+        "fikra": "2"
+      }
+    ]
   },
   {
     "id": "yd-004",
@@ -91,7 +123,19 @@
       "m.21/2 uygulamasında muhatabın adresten taşındığı komşudan öğrenilirse evrak muhtara bırakılmayıp iade edilmelidir.",
       "Her iki fıkrada da tebliğ tarihi evrakın muhtara teslim edildiği gün değil, muhtarın muhataba haber verdiği gündür."
     ],
-    "aciklama": "7201 m.21/1'de komşu/yönetici/kapıcıya mümkün oldukça haber verme ve adreste bulunmama sebebinin araştırılması zorunlu iken, m.21/2'de muhatap hiç oturmamış veya sürekli ayrılmış olsa dahi muhtar/zabıta teslimi ve kapıya ihbarname yapıştırılmasıyla tebligat tamamlanır; her ikisinde de tebliğ tarihi yapıştırma tarihidir."
+    "aciklama": "7201 m.21/1'de komşu/yönetici/kapıcıya mümkün oldukça haber verme ve adreste bulunmama sebebinin araştırılması zorunlu iken, m.21/2'de muhatap hiç oturmamış veya sürekli ayrılmış olsa dahi muhtar/zabıta teslimi ve kapıya ihbarname yapıştırılmasıyla tebligat tamamlanır; her ikisinde de tebliğ tarihi yapıştırma tarihidir.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "21",
+        "fikra": "1"
+      },
+      {
+        "kanun": "7201",
+        "madde": "21",
+        "fikra": "2"
+      }
+    ]
   },
   {
     "id": "yd-005",
@@ -113,7 +157,13 @@
       "Birden fazla vekile ayrı tarihlerde tebligat yapılmışsa her iki tarihin ortalaması esas alınır.",
       "Vekile tebligat yapılabilmesi için vekilin ayrıca kaleme gelerek yazılı tebliğ kabul beyanı imzalaması zorunludur."
     ],
-    "aciklama": "7201 m.11/1 uyarınca vekil vasıtasıyla takip edilen işlerde tebligat vekile yapılır; vekil birden çok ise bunlardan birine yapılması yeterlidir ve birden fazlasına yapılmışsa ilkine yapılan tebliğ tarihi asıl tebliğ tarihi sayılır."
+    "aciklama": "7201 m.11/1 uyarınca vekil vasıtasıyla takip edilen işlerde tebligat vekile yapılır; vekil birden çok ise bunlardan birine yapılması yeterlidir ve birden fazlasına yapılmışsa ilkine yapılan tebliğ tarihi asıl tebliğ tarihi sayılır.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "11"
+      }
+    ]
   },
   {
     "id": "yd-006",
@@ -136,7 +186,17 @@
       "Tüzel kişinin temsilcisi bulunamadığında tebligat doğrudan şirket çalışanının ev adresine götürülür.",
       "Şirketlerde çalışan müstahdeme tebligat yapılabilmesi için o çalışanın ticaret sicilinde imza sirkülerinin bulunması şarttır."
     ],
-    "aciklama": "7201 m.12-13 gereğince tüzel kişi temsilcileri mutat iş saatlerinde işyerinde bulunmaz veya bizzat alamayacak durumda olursa tebligat orada hazır bulunan memur veya müstahdemlerinden birine yapılır."
+    "aciklama": "7201 m.12-13 gereğince tüzel kişi temsilcileri mutat iş saatlerinde işyerinde bulunmaz veya bizzat alamayacak durumda olursa tebligat orada hazır bulunan memur veya müstahdemlerinden birine yapılır.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "12"
+      },
+      {
+        "kanun": "7201",
+        "madde": "13"
+      }
+    ]
   },
   {
     "id": "yd-007",
@@ -158,7 +218,21 @@
       "Bu durumda memur aile bireyine tebligat yapmayıp doğrudan m.21/1 uyarınca evrakı mahalle muhtarına bırakmalıdır.",
       "Aynı konutta oturan kişiye tebligat yapılabilmesi için o kişinin ayrıca muhatabın noter onaylı vekâletnamesini taşıması gerekir."
     ],
-    "aciklama": "7201 m.17/2 uyarınca meslek veya sanatını evinde icra edenlerin memur/müstahdemi yoksa m.16 gereği aynı konutta oturan kişilere veya hizmetçilere tebligat yapılır; m.22 gereği bu kişi görünüşte 18 yaşından aşağı olmamalı ve bariz ehliyetsiz bulunmamalıdır."
+    "aciklama": "7201 m.17/2 uyarınca meslek veya sanatını evinde icra edenlerin memur/müstahdemi yoksa m.16 gereği aynı konutta oturan kişilere veya hizmetçilere tebligat yapılır; m.22 gereği bu kişi görünüşte 18 yaşından aşağı olmamalı ve bariz ehliyetsiz bulunmamalıdır.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "16"
+      },
+      {
+        "kanun": "7201",
+        "madde": "17"
+      },
+      {
+        "kanun": "7201",
+        "madde": "22"
+      }
+    ]
   },
   {
     "id": "yd-008",
@@ -182,7 +256,17 @@
       "Subaylara kışlada yapılacak tebligatta nöbetçi subayı muhatabı çağırmadan evrakı doğrudan kışla kapısına yapıştırır.",
       "Hükümlülere tebligat yalnızca infaz hâkiminin duruşma salonuna getirtmesiyle yapılabilir."
     ],
-    "aciklama": "7201 m.14 uyarınca astsubaylar hariç erbaş ve erlere en yakın üste, diğer askerî şahıslara nöbetçi amiri/subayı aracılığıyla (bulundurulamaz/imtina ederse nöbetçi amir/subayına); m.19 uyarınca tutuklu ve hükümlülere ise bulundukları müessese müdür veya memuru vasıtasıyla tebligat yapılır."
+    "aciklama": "7201 m.14 uyarınca astsubaylar hariç erbaş ve erlere en yakın üste, diğer askerî şahıslara nöbetçi amiri/subayı aracılığıyla (bulundurulamaz/imtina ederse nöbetçi amir/subayına); m.19 uyarınca tutuklu ve hükümlülere ise bulundukları müessese müdür veya memuru vasıtasıyla tebligat yapılır.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "14"
+      },
+      {
+        "kanun": "7201",
+        "madde": "19"
+      }
+    ]
   },
   {
     "id": "yd-009",
@@ -205,7 +289,17 @@
       "m.18 yerlerinde muhatabın geçici olarak başka yere gitmiş olması hâlinde tebligat amire değil, muhatabın eski muhtarına bırakılır.",
       "Öğrenci yurtlarında tebligat yurt müdürüne değil her zaman doğrudan yurt binasındaki diğer bir öğrenciye verilir."
     ],
-    "aciklama": "7201 m.18 içine serbestçe girilemeyen yerlerde tebliğin o yeri idare eden veya kısmın amirince temin edilmesini, aksi halde bunlara yapılmasını; m.20 ise m.13, 14, 16, 17, 18 kapsamındaki kişilerin geçici olarak başka yere gitmesi halinde de (belirtilen istisna dışında) tebliğin bu maddelerde yazılı kişilere yapılmasını öngörür."
+    "aciklama": "7201 m.18 içine serbestçe girilemeyen yerlerde tebliğin o yeri idare eden veya kısmın amirince temin edilmesini, aksi halde bunlara yapılmasını; m.20 ise m.13, 14, 16, 17, 18 kapsamındaki kişilerin geçici olarak başka yere gitmesi halinde de (belirtilen istisna dışında) tebliğin bu maddelerde yazılı kişilere yapılmasını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "18"
+      },
+      {
+        "kanun": "7201",
+        "madde": "20"
+      }
+    ]
   },
   {
     "id": "yd-010",
@@ -228,7 +322,19 @@
       "m.35 uyarınca kapıya asılan tebligat, asılma tarihinden itibaren 7 gün sonra tebliğ edilmiş sayılır.",
       "Gerçek kişi yeni adresini bildirmediğinde MERNİS adresi mevcut olsa bile MERNİS'e bakılmadan doğrudan eski kapıya m.35 asımı yapılır."
     ],
-    "aciklama": "7201 m.35/2'ye göre gerçek kişilerde önceki usulüne uygun tebligata rağmen yeni adres bildirilmez ve MERNİS'te yerleşim yeri adresi tespit edilemezse m.35 uygulanır; m.35/4'e göre ise tüzel kişilerde daha önce tebligat yapılmamış olsa bile resmî kayıtlardaki adres esas alınarak m.35 uygulanır."
+    "aciklama": "7201 m.35/2'ye göre gerçek kişilerde önceki usulüne uygun tebligata rağmen yeni adres bildirilmez ve MERNİS'te yerleşim yeri adresi tespit edilemezse m.35 uygulanır; m.35/4'e göre ise tüzel kişilerde daha önce tebligat yapılmamış olsa bile resmî kayıtlardaki adres esas alınarak m.35 uygulanır.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "35",
+        "fikra": "1"
+      },
+      {
+        "kanun": "7201",
+        "madde": "35",
+        "fikra": "4"
+      }
+    ]
   },
   {
     "id": "yd-011",
@@ -252,7 +358,21 @@
       "Avukat stajyerlerine celse sırasında müteakip duruşma gününün bildirilmesi avukatı bağlamaz.",
       "Kalemde imza karşılığı tebligat yapılabilmesi için muhatabın mutlaka tebligat pulu da ibraz etmesi gerekir."
     ],
-    "aciklama": "7201 m.36 celse/kalemde doğrudan tebliği, m.37 celsede sıfatı tespit edilen avukat kâtip ve stajyerlerine bildirimi, m.38 ise vekillerin makbuz karşılığı birbirine doğrudan tebligat yapabilmesini düzenler."
+    "aciklama": "7201 m.36 celse/kalemde doğrudan tebliği, m.37 celsede sıfatı tespit edilen avukat kâtip ve stajyerlerine bildirimi, m.38 ise vekillerin makbuz karşılığı birbirine doğrudan tebligat yapabilmesini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "36"
+      },
+      {
+        "kanun": "7201",
+        "madde": "37"
+      },
+      {
+        "kanun": "7201",
+        "madde": "38"
+      }
+    ]
   },
   {
     "id": "yd-012",
@@ -274,7 +394,21 @@
       "Mübaşirler sadece duruşma salonu kapısında bekler; aynı binadaki kurumlara tebligat götürmeleri kanunen yasaktır.",
       "Adli yargıdaki tebligatlarla idari yargıdaki tebligatlar tamamen farklı kanunlara tabi olup 7201 ikincisine uygulanmaz."
     ],
-    "aciklama": "7201 m.41 uyarınca adli ve idari kaza mercileri, uygun gördükleri veya tehirinde zarar umulan hallerde kendi memurları veya mahalli mülkiye amiri emriyle zabıta vasıtasıyla tebligat yaptırabilir."
+    "aciklama": "7201 m.41 uyarınca adli ve idari kaza mercileri, uygun gördükleri veya tehirinde zarar umulan hallerde kendi memurları veya mahalli mülkiye amiri emriyle zabıta vasıtasıyla tebligat yaptırabilir.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "39"
+      },
+      {
+        "kanun": "7201",
+        "madde": "40"
+      },
+      {
+        "kanun": "7201",
+        "madde": "41"
+      }
+    ]
   },
   {
     "id": "yd-013",
@@ -296,7 +430,37 @@
       "İdari tebligatlar hiçbir şekilde PTT aracılığıyla gönderilemez.",
       "Mali tebligatlarda elektronik tebligat uygulanması 7201 sayılı Kanunla yasaklanmıştır."
     ],
-    "aciklama": "7201 m.50 Sayıştay tebligatlarını, m.51 ise mali tebliğlerin kendi kanunlarında sarahat olmayan hallerde bu Kanunun umumi hükümlerine tabi olduğunu düzenler."
+    "aciklama": "7201 m.50 Sayıştay tebligatlarını, m.51 ise mali tebliğlerin kendi kanunlarında sarahat olmayan hallerde bu Kanunun umumi hükümlerine tabi olduğunu düzenler.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "45"
+      },
+      {
+        "kanun": "7201",
+        "madde": "46"
+      },
+      {
+        "kanun": "7201",
+        "madde": "47"
+      },
+      {
+        "kanun": "7201",
+        "madde": "48"
+      },
+      {
+        "kanun": "7201",
+        "madde": "49"
+      },
+      {
+        "kanun": "7201",
+        "madde": "50"
+      },
+      {
+        "kanun": "7201",
+        "madde": "51"
+      }
+    ]
   },
   {
     "id": "yd-014",
@@ -320,7 +484,13 @@
       "Tebliğ evrakının matbaa baskı tarihi ve PTT şube müdürünün şahsi kimlik numarası.",
       "Muhatabın eğitim durumu ile medeni hâl bilgisi."
     ],
-    "aciklama": "7201 m.23 tebliğ mazbatasında merci adı, isteyen ve muhatap bilgileri, konu, tebliğin kime/nerede/ne zaman yapıldığı, başkasına yapıldıysa m.22 ehliyet kaydı, m.21 muameleleri ile sebep ve imzaların yer almasını zorunlu kılar."
+    "aciklama": "7201 m.23 tebliğ mazbatasında merci adı, isteyen ve muhatap bilgileri, konu, tebliğin kime/nerede/ne zaman yapıldığı, başkasına yapıldıysa m.22 ehliyet kaydı, m.21 muameleleri ile sebep ve imzaların yer almasını zorunlu kılar.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "23"
+      }
+    ]
   },
   {
     "id": "yd-015",
@@ -342,7 +512,13 @@
       "İmza yerine daima sağ elin işaret parmağı bastırılır, sol el başparmağı hiçbir hâlde kullanılamaz.",
       "İki eli de alçıda olan muhataba tebligat yapılması için noterden imza sirküleri getirmesi beklenir."
     ],
-    "aciklama": "7201 m.24 imza edecek kadar yazı bilmeyen veya imza edemeyecek durumda bulunanlarda komşulardan biri huzurunda önce sol el başparmağı, yoksa sağ el başparmağı/diğer parmak bastırılmasını; bu da mümkün değilse evrakın verilip keyfiyetin mazbataya yazılarak hazır bulunan şahsa imza ettirilmesini emreder."
+    "aciklama": "7201 m.24 imza edecek kadar yazı bilmeyen veya imza edemeyecek durumda bulunanlarda komşulardan biri huzurunda önce sol el başparmağı, yoksa sağ el başparmağı/diğer parmak bastırılmasını; bu da mümkün değilse evrakın verilip keyfiyetin mazbataya yazılarak hazır bulunan şahsa imza ettirilmesini emreder.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "24"
+      }
+    ]
   },
   {
     "id": "yd-016",
@@ -366,7 +542,25 @@
       "İlanen tebligatta sadece mahkeme kalemi panosuna asmak yeterlidir, gazete ve elektronik ilan mecburiyeti yoktur.",
       "Adresi bilinen ancak kapıyı açmayan her borçlu hakkında araştırmasız doğrudan ilanen tebligat yapılabilir."
     ],
-    "aciklama": "7201 m.29 iki ilan arası en az 1 hafta şartını; m.31 ise son ilan tarihinden itibaren 7 gün sonra tebliğin yapılmış sayılacağını ve merci daha uzun süre tayin etse bile toplam sürenin 15 günü geçemeyeceğini açıkça düzenler."
+    "aciklama": "7201 m.29 iki ilan arası en az 1 hafta şartını; m.31 ise son ilan tarihinden itibaren 7 gün sonra tebliğin yapılmış sayılacağını ve merci daha uzun süre tayin etse bile toplam sürenin 15 günü geçemeyeceğini açıkça düzenler.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "28"
+      },
+      {
+        "kanun": "7201",
+        "madde": "29"
+      },
+      {
+        "kanun": "7201",
+        "madde": "30"
+      },
+      {
+        "kanun": "7201",
+        "madde": "31"
+      }
+    ]
   },
   {
     "id": "yd-017",
@@ -388,7 +582,13 @@
       "Usulsüz tebligatta muhatabın dilekçeyi verdiği tarih (18 Ekim) değil her zaman ilk usulsüz tebliğ tarihi (1 Ekim) esas alınır.",
       "Usulsüz tebligat yalnızca Cumhuriyet savcısının yazılı onayıyla geçerli hâle getirilebilir."
     ],
-    "aciklama": "7201 m.32 uyarınca usulsüz tebliğe muhatap muttali olmuşsa geçerli sayılır ve muhatabın beyan ettiği tarih tebliğ tarihi kabul edilir; yerleşik içtihat uyarınca muhatabın bildirdiği ıttıla tarihinin aksi iddia ve ispat edilemez."
+    "aciklama": "7201 m.32 uyarınca usulsüz tebliğe muhatap muttali olmuşsa geçerli sayılır ve muhatabın beyan ettiği tarih tebliğ tarihi kabul edilir; yerleşik içtihat uyarınca muhatabın bildirdiği ıttıla tarihinin aksi iddia ve ispat edilemez.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "32"
+      }
+    ]
   },
   {
     "id": "yd-018",
@@ -411,7 +611,17 @@
       "Yurt dışındaki Türk vatandaşına tebligat sadece Dışişleri Bakanlığı değil doğrudan mahkeme mübaşirinin yurt dışına gönderilmesiyle yapılır.",
       "Adli tatilde yapılan tebligatta kanuni süreler adli tatilin bitimine kadar hiç işlemeye başlamaz."
     ],
-    "aciklama": "7201 m.25/a yabancı ülkedeki Türk vatandaşlarına temsilcilik aracılığıyla yapılan bildirimden itibaren 30 gün içinde başvurulmazsa tebliğin yapılmış sayılacağını; m.33 ise resmî ve adli tatil günlerinde de tebligat yapılabileceğini düzenler."
+    "aciklama": "7201 m.25/a yabancı ülkedeki Türk vatandaşlarına temsilcilik aracılığıyla yapılan bildirimden itibaren 30 gün içinde başvurulmazsa tebliğin yapılmış sayılacağını; m.33 ise resmî ve adli tatil günlerinde de tebligat yapılabileceğini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "25/a"
+      },
+      {
+        "kanun": "7201",
+        "madde": "33"
+      }
+    ]
   },
   {
     "id": "yd-019",
@@ -435,7 +645,33 @@
       "Tebliğ memuru görevini savsadığında 7201 sayılı Kanuna göre hiçbir ceza uygulanmaz, sadece PTT'den kınama alır.",
       "Yanlış adres bildiren tarafa yalnızca davanın yargılama giderleri yüklenir, başka yaptırım uygulanmaz."
     ],
-    "aciklama": "7201 m.52-57 memur suçları, yanlış adres bildirme (m.53), tebligatı kabulden kaçınma veya alıp teslim etmeme (m.54), yalan beyan (m.55) ve kapıya asılan evrak/ihbarnameyi koparma-imha (m.56) fiillerini cezai yaptırıma bağlar."
+    "aciklama": "7201 m.52-57 memur suçları, yanlış adres bildirme (m.53), tebligatı kabulden kaçınma veya alıp teslim etmeme (m.54), yalan beyan (m.55) ve kapıya asılan evrak/ihbarnameyi koparma-imha (m.56) fiillerini cezai yaptırıma bağlar.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "52"
+      },
+      {
+        "kanun": "7201",
+        "madde": "53"
+      },
+      {
+        "kanun": "7201",
+        "madde": "54"
+      },
+      {
+        "kanun": "7201",
+        "madde": "55"
+      },
+      {
+        "kanun": "7201",
+        "madde": "56"
+      },
+      {
+        "kanun": "7201",
+        "madde": "57"
+      }
+    ]
   },
   {
     "id": "yd-020",
@@ -457,7 +693,17 @@
       "Tebligat 4 Haziran Salı günü ulaştığı anda derhâl yapılmış sayılır, 5 günlük süre yalnızca kamu kurumları için geçerlidir.",
       "UETS'ye düşen tebligatta 5 iş günü sayıldığı için hafta sonları 5 günlük süre hesabına katılmaz."
     ],
-    "aciklama": "7201 m.7/a-4 ve UETS Yön. m.9/6 uyarınca elektronik tebligat, muhatabın hesabına ulaştığı tarihi izleyen 5. günün sonunda yapılmış sayılır; 5 gün iş günü değil takvim günüdür ve açılıp okunmasa da 5. gün sonunda tebliğ gerçekleşir."
+    "aciklama": "7201 m.7/a-4 ve UETS Yön. m.9/6 uyarınca elektronik tebligat, muhatabın hesabına ulaştığı tarihi izleyen 5. günün sonunda yapılmış sayılır; 5 gün iş günü değil takvim günüdür ve açılıp okunmasa da 5. gün sonunda tebliğ gerçekleşir.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "7/a"
+      },
+      {
+        "kanun": "7201",
+        "madde": "9"
+      }
+    ]
   },
   {
     "id": "yd-021",
@@ -481,7 +727,13 @@
       "Bilirkişiler ve arabulucular yalnızca kendi talepleriyle isteğe bağlı kapsamdadır, zorunlu değildir.",
       "Köy hükmi şahsiyetleri dışında kalan tüm dernek ve vakıflar zorunlu e-tebligat kapsamından muaftır."
     ],
-    "aciklama": "7201 m.7/a-1 kamu idareleri, mahalli idareler, KİT'ler, barolar, noterler, avukatlar, arabulucular, bilirkişiler ve özel hukuk tüzel kişilerine elektronik tebligatı zorunlu kılar."
+    "aciklama": "7201 m.7/a-1 kamu idareleri, mahalli idareler, KİT'ler, barolar, noterler, avukatlar, arabulucular, bilirkişiler ve özel hukuk tüzel kişilerine elektronik tebligatı zorunlu kılar.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "5"
+      }
+    ]
   },
   {
     "id": "yd-022",
@@ -505,7 +757,17 @@
       "Zorunlu e-tebligat kapsamındaki bir anonim şirket, dilekçe vererek UETS adresini isteğe bağlı olarak tamamen kapattırabilir.",
       "Ölen gerçek kişinin UETS hesabı varislerin talebi olmasa bile miras paylaşımına kadar 10 yıl açık kalır."
     ],
-    "aciklama": "UETS Yön. m.15'e göre işlem ve erişim kayıtları 10 yıl, delil kayıtları 30 yıl saklanır; m.16 kapanma hallerini, 7201 m.7/a-3 ise zorunlu sebeple yapılamama halinde diğer tebliğ usullerine geçilmesini düzenler."
+    "aciklama": "UETS Yön. m.15'e göre işlem ve erişim kayıtları 10 yıl, delil kayıtları 30 yıl saklanır; m.16 kapanma hallerini, 7201 m.7/a-3 ise zorunlu sebeple yapılamama halinde diğer tebliğ usullerine geçilmesini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "15"
+      },
+      {
+        "kanun": "7201",
+        "madde": "16"
+      }
+    ]
   },
   {
     "id": "yd-023",
@@ -529,7 +791,17 @@
       "Kolluk Gözaltı Takip Defteri ve Adli Sicil Arşiv Silme Kartonu.",
       "Hukuk mahkemelerinde kayıt ve kartonların UYAP ortamında tutulması yasak olup yalnız ciltli kâğıt defter tutulur."
     ],
-    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği hukuk mahkemelerinde Esas, Değişik İşler, İstinabe, Karar, İstinaf/Temyiz, Harç/Gider Avansı ve Muhabere-Zimmet kayıtlarının UYAP'ta tutulmasını ve Karar, Değişik İşler, İş Cetvelleri, Denetim kartonlarının saklanmasını öngörür."
+    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği hukuk mahkemelerinde Esas, Değişik İşler, İstinabe, Karar, İstinaf/Temyiz, Harç/Gider Avansı ve Muhabere-Zimmet kayıtlarının UYAP'ta tutulmasını ve Karar, Değişik İşler, İş Cetvelleri, Denetim kartonlarının saklanmasını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "175"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "176"
+      }
+    ]
   },
   {
     "id": "yd-024",
@@ -553,7 +825,29 @@
       "Yakalama ve tutuklama müzekkereleri hiçbir kayda işlenmeden doğrudan mübaşire verilir.",
       "Ceza mahkemelerinde harç ve yargılama gideri kaydı tutulması Yönetmelikle yasaklanmıştır."
     ],
-    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği ceza mahkemelerinde Esas, Değişik işler, İstinabe, Karar, Kanun yolu, Muhabere-zimmet ve yargılama gideri kayıtlarını ve ilgili kartonları düzenler; soruşturma kayıtları ise C.Başsavcılığı kalemine aittir."
+    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği ceza mahkemelerinde Esas, Değişik işler, İstinabe, Karar, Kanun yolu, Muhabere-zimmet ve yargılama gideri kayıtlarını ve ilgili kartonları düzenler; soruşturma kayıtları ise C.Başsavcılığı kalemine aittir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "122"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "123"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "124"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "125"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "126"
+      }
+    ]
   },
   {
     "id": "yd-025",
@@ -577,7 +871,33 @@
       "Vergi Mahkemesi İtiraz ve Temyiz Kaydı.",
       "Tapu İptali ve Tescil İlamları Kartonu."
     ],
-    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği uyarınca C.Başsavcılığı kalemlerinde Soruşturma, Yakalama, İnfaz/İlâmat, Suç Eşyası (Emanet), Önödeme, Uzlaştırma ve İstinabe gibi kayıtlar tutulur."
+    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği uyarınca C.Başsavcılığı kalemlerinde Soruşturma, Yakalama, İnfaz/İlâmat, Suç Eşyası (Emanet), Önödeme, Uzlaştırma ve İstinabe gibi kayıtlar tutulur.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "80"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "81"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "82"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "83"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "84"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "85"
+      }
+    ]
   },
   {
     "id": "yd-026",
@@ -599,7 +919,21 @@
       "Dosya inceleme yetkisi yalnızca davanın taraflarına ait olup vekâletnameli avukat dahi kalemde dosya inceleyemez.",
       "Dosya inceleme sırasında avukatın dosyayı kalem dışına, adliye kafeteryasına çıkarıp incelemesine yazı işleri müdürü izin verebilir."
     ],
-    "aciklama": "Yönetmelik ve Avukatlık Kanunu m.46 uyarınca avukatlar vekâletname olmaksızın da dosya inceleyebilirler; ancak örnek/suret alabilmek için vekâletname sunmaları zorunludur ve inceleme görevli personel gözetiminde yapılır."
+    "aciklama": "Yönetmelik ve Avukatlık Kanunu m.46 uyarınca avukatlar vekâletname olmaksızın da dosya inceleyebilirler; ancak örnek/suret alabilmek için vekâletname sunmaları zorunludur ve inceleme görevli personel gözetiminde yapılır.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "120"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "173"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "203"
+      }
+    ]
   },
   {
     "id": "yd-027",
@@ -623,7 +957,17 @@
       "Dosyadaki uyuşmazlığın esasına ilişkin ara karar ve nihai hükümleri hâkim yerine kendi takdirine göre vermek.",
       "Adliye binasının dış güvenliğini ve araç giriş çıkışını sağlamak."
     ],
-    "aciklama": "Zabıt kâtibi duruşma/keşif tutanaklarını tutmak, karar ve müzekkereleri yazmak, UYAP veri girişlerini ve dosya/karton düzenini sağlamakla görevlidir."
+    "aciklama": "Zabıt kâtibi duruşma/keşif tutanaklarını tutmak, karar ve müzekkereleri yazmak, UYAP veri girişlerini ve dosya/karton düzenini sağlamakla görevlidir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "123"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "173"
+      }
+    ]
   },
   {
     "id": "yd-028",
@@ -647,7 +991,17 @@
       "UYAP'ta verilen kararları güvenli elektronik imzayla onaylayıp kesinleştirme şerhi vermek.",
       "Adliye personelinin yıllık izin ve disiplin cezalarını onaylamak."
     ],
-    "aciklama": "Mübaşir duruşma salonu hazırlığı, tarafları/tanıkları çağırma, duruşma listesi asma, mahkeme inzibatına dair kararların icrası ve dosya/evrakın zimmetle taşınması ile görevlidir."
+    "aciklama": "Mübaşir duruşma salonu hazırlığı, tarafları/tanıkları çağırma, duruşma listesi asma, mahkeme inzibatına dair kararların icrası ve dosya/evrakın zimmetle taşınması ile görevlidir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "124"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "174"
+      }
+    ]
   },
   {
     "id": "yd-029",
@@ -669,7 +1023,29 @@
       "Harç eksikliği ön büro personelinin kendi maaşından tamamlanarak sonradan davacıdan tahsil edilir.",
       "Eksik gider avansı nedeniyle dava dilekçesi Cumhuriyet başsavcılığına gönderilir."
     ],
-    "aciklama": "Yazı işleri müdürlüğü gelen dilekçeyi kaydedip tevzisini sağlar; harç ve gider avansı eksikliğini saptayarak kesin süre ve ikmal ara kararı verilmesi için hâkime arz eder."
+    "aciklama": "Yazı işleri müdürlüğü gelen dilekçeyi kaydedip tevzisini sağlar; harç ve gider avansı eksikliğini saptayarak kesin süre ve ikmal ara kararı verilmesi için hâkime arz eder.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "181"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "182"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "183"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "184"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "185"
+      }
+    ]
   },
   {
     "id": "yd-030",
@@ -693,7 +1069,17 @@
       "Güvenli e-imzalı belge ile ıslak imzalı belge çeliştiğinde daima ıslak imzalı kâğıt belge üstün tutulur.",
       "Fiziki örnek verilmesi gereken hâllerde yalnızca Adalet Komisyonu Başkanı 'aslı gibidir' onayı yapabilir."
     ],
-    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği m.5 gereğince fiziken sunulan belgeler taranıp UYAP'a aktarılır ve asılları dosyada saklanır; e-imzalı belgelerden fiziki örnek çıkarılması gerektiğinde 'Elektronik imzalı aslı ile aynıdır' şerhiyle onaylanır; çelişkide UYAP'taki güvenli e-imzalı belge esas alınır."
+    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği m.5 gereğince fiziken sunulan belgeler taranıp UYAP'a aktarılır ve asılları dosyada saklanır; e-imzalı belgelerden fiziki örnek çıkarılması gerektiğinde 'Elektronik imzalı aslı ile aynıdır' şerhiyle onaylanır; çelişkide UYAP'taki güvenli e-imzalı belge esas alınır.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "5"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "162"
+      }
+    ]
   },
   {
     "id": "yd-031",
@@ -716,7 +1102,21 @@
       "BAM kararlarına karşı temyiz yolu bulunmadığından temyiz kaydı yoktur.",
       "BAM yazı işleri müdürleri doğrudan ilk derece mahkemesi hâkimlerine disiplin cezası verebilir."
     ],
-    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği BAM dairelerinde de Esas, Karar, Değişik İş, Temyiz ve Muhabere kayıtlarının UYAP'ta tutulmasını ve tevzinin UYAP üzerinden yapılmasını düzenler."
+    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği BAM dairelerinde de Esas, Karar, Değişik İş, Temyiz ve Muhabere kayıtlarının UYAP'ta tutulmasını ve tevzinin UYAP üzerinden yapılmasını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "55"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "56"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "57"
+      }
+    ]
   },
   {
     "id": "yd-032",
@@ -738,7 +1138,41 @@
       "Suç eşyası için emanet makbuzu kesilmesi yasak olup sadece sözlü tutanak tutulur.",
       "Bankaya yatırılan emanet paraların takibi yalnızca zabıt kâtibinin şahsi ajandasından yapılır, UYAP'a girilmez."
     ],
-    "aciklama": "Suç eşyası ve emanet paralar derhâl UYAP emanet kaydına işlenir, makbuzu düzenlenir; paralar emanet banka hesabına yatırılır ve kıymetli eşyalar güvenli kasada muhafaza edilir."
+    "aciklama": "Suç eşyası ve emanet paralar derhâl UYAP emanet kaydına işlenir, makbuzu düzenlenir; paralar emanet banka hesabına yatırılır ve kıymetli eşyalar güvenli kasada muhafaza edilir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "95"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "96"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "97"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "98"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "99"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "100"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "101"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "102"
+      }
+    ]
   },
   {
     "id": "yd-033",
@@ -761,7 +1195,53 @@
       "Hafta sonu nöbetinde gelen yakalama evrakı pazartesi mesai başlangıcına kadar bekletilmek zorundadır.",
       "Ön büro personeli, gelen dilekçeleri UYAP'a kaydetmeden biriktirip ay sonunda topluca işler."
     ],
-    "aciklama": "Yönetmelik uyarınca ön büro vatandaş/avukatların başvuru, dosya inceleme ve belge teslim işlemlerini yürütür; nöbetçi kalem personeli ise tatil ve mesai dışı acil yargısal işlemleri kesintisiz yerine getirir."
+    "aciklama": "Yönetmelik uyarınca ön büro vatandaş/avukatların başvuru, dosya inceleme ve belge teslim işlemlerini yürütür; nöbetçi kalem personeli ise tatil ve mesai dışı acil yargısal işlemleri kesintisiz yerine getirir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "147"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "148"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "149"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "150"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "151"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "152"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "204"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "205"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "206"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "207"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "208"
+      }
+    ]
   },
   {
     "id": "yd-034",
@@ -785,7 +1265,33 @@
       "Dosya BAM'a gönderildikten sonra mahkemenin esas kaydındaki dosya numarası silinir ve yok edilir.",
       "İstinaf gönderiminde yalnızca kararın son sayfasının gönderilmesi yeterlidir, dosya ekleri gönderilmez."
     ],
-    "aciklama": "Kanun yoluna gönderilecek dosyalarda dilekçenin tebliği ve cevap süresinin beklenmesi, harç/masraf kontrolü, UYAP tarama ve fizikî dosya uyumunun sağlanması yazı işleri müdürlüğünün temel sorumluluklarındandır."
+    "aciklama": "Kanun yoluna gönderilecek dosyalarda dilekçenin tebliği ve cevap süresinin beklenmesi, harç/masraf kontrolü, UYAP tarama ve fizikî dosya uyumunun sağlanması yazı işleri müdürlüğünün temel sorumluluklarındandır.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "160"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "161"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "162"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "163"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "164"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "165"
+      }
+    ]
   },
   {
     "id": "yd-035",
@@ -807,7 +1313,33 @@
       "Kesinleşen kararlar hiçbir durumda UYAP'ta kesinleşti olarak işaretlenmez, sadece sarı kâğıda not düşülür.",
       "İstinaf başvurusu reddedilen dosyada kesinleşme şerhi düzenlenmesi kanunen yasaktır."
     ],
-    "aciklama": "Kesinleşme şerhi, kararın tebliği ve kanun yolu süreçlerinin tamamlanmasının ardından UYAP kaydı güncellenerek usulüne uygun şekilde düzenlenip onaylanır."
+    "aciklama": "Kesinleşme şerhi, kararın tebliği ve kanun yolu süreçlerinin tamamlanmasının ardından UYAP kaydı güncellenerek usulüne uygun şekilde düzenlenip onaylanır.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "110"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "111"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "112"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "113"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "114"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "115"
+      }
+    ]
   },
   {
     "id": "yd-036",
@@ -830,7 +1362,41 @@
       "Yazı işleri müdürü mahkemenin tüm ihale ve satın alma komisyonlarının tek başına doğal başkanı ve mutemedidir.",
       "İdari işler müdürü vergi davalarında esas hakkında tek hâkim sıfatıyla karar verebilir."
     ],
-    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği uyarınca İdari İşler Müdürü mali, ayniyat, tahakkuk, bina ve genel idari işlerden; Yazı İşleri Müdürü ise mahkeme/daire kalemindeki yargısal yazı işleri süreçlerinden sorumludur."
+    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği uyarınca İdari İşler Müdürü mali, ayniyat, tahakkuk, bina ve genel idari işlerden; Yazı İşleri Müdürü ise mahkeme/daire kalemindeki yargısal yazı işleri süreçlerinden sorumludur.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "11"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "12"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "13"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "14"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "15"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "16"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "17"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "18"
+      }
+    ]
   },
   {
     "id": "yd-037",
@@ -854,7 +1420,17 @@
       "İcra Takip Esas Defteri ve İflas Masası Kartonu.",
       "İdari yargıda yürütmenin durdurulması kararları ayrı kaydedilmez ve kartonlanmaz."
     ],
-    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği Esas, Karar, Yürütmenin Durdurulması, Değişik İşler, Kanun Yolu, Harç/Posta ve Muhabere kayıtları ile bunlara karşılık gelen kartonların tutulmasını öngörür."
+    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği Esas, Karar, Yürütmenin Durdurulması, Değişik İşler, Kanun Yolu, Harç/Posta ve Muhabere kayıtları ile bunlara karşılık gelen kartonların tutulmasını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "33"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "34"
+      }
+    ]
   },
   {
     "id": "yd-038",
@@ -877,7 +1453,33 @@
       "Fiziki dilekçe tarandıktan sonra imha edilir, Ankara İdare Mahkemesine aslı gönderilmez.",
       "Harç tahsilatı ilçede yapılamaz, dilekçe harçsız gönderilip 6 ay sonra harç istenir."
     ],
-    "aciklama": "İYUK m.4 ve İdari Yargı Yazı İşleri Yönetmeliği gereğince idare/vergi mahkemesi bulunmayan yerlerde asliye hukuk hâkimliklerine verilen dilekçeler kayda alınıp harç/posta gideri tahsil edilerek UYAP ve posta yoluyla en geç 3 gün/ertesi iş günü içinde ilgili mahkemeye gönderilir."
+    "aciklama": "İYUK m.4 ve İdari Yargı Yazı İşleri Yönetmeliği gereğince idare/vergi mahkemesi bulunmayan yerlerde asliye hukuk hâkimliklerine verilen dilekçeler kayda alınıp harç/posta gideri tahsil edilerek UYAP ve posta yoluyla en geç 3 gün/ertesi iş günü içinde ilgili mahkemeye gönderilir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "38"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "39"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "40"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "41"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "42"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "4"
+      }
+    ]
   },
   {
     "id": "yd-039",
@@ -900,7 +1502,37 @@
       "Zabıt kâtibi, Bölge İdare Mahkemesi Başkanlar Kurulunun oy hakkına sahip asıl üyesidir.",
       "İdari yargıda kararların yazılıp imzalanması tamamen mübaşirin görevidir."
     ],
-    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği zabıt kâtibini kayıt, UYAP girişi, tutanak/karar yazımı ve dosya düzeninden; mübaşiri ise duruşma ilanı, çağrı, salon düzeni ve evrak/dosya sevkinden sorumlu kılar."
+    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği zabıt kâtibini kayıt, UYAP girişi, tutanak/karar yazımı ve dosya düzeninden; mübaşiri ise duruşma ilanı, çağrı, salon düzeni ve evrak/dosya sevkinden sorumlu kılar.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "19"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "20"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "21"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "22"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "23"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "24"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "25"
+      }
+    ]
   },
   {
     "id": "yd-040",
@@ -922,7 +1554,17 @@
       "İdari yargıda eksik harç ve posta ücreti için HMK'daki gibi tek seferde 1 haftalık kesin süre uygulanır, tekrar bildirim yapılmaz.",
       "Eksik posta ücretini idari işler müdürü kendi bütçesinden hibe olarak kapatmak zorundadır."
     ],
-    "aciklama": "İYUK m.6/5 uyarınca harç veya posta ücreti eksikliğinde 30 gün içinde tamamlama bildirimi yapılır; yerine getirilmezse bildirim aynı şekilde tekrarlanır ve yine 30 gün içinde tamamlanmazsa davanın açılmamış sayılmasına karar verilir."
+    "aciklama": "İYUK m.6/5 uyarınca harç veya posta ücreti eksikliğinde 30 gün içinde tamamlama bildirimi yapılır; yerine getirilmezse bildirim aynı şekilde tekrarlanır ve yine 30 gün içinde tamamlanmazsa davanın açılmamış sayılmasına karar verilir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "45"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "6"
+      }
+    ]
   },
   {
     "id": "yd-041",
@@ -946,7 +1588,37 @@
       "Duruşmada zabıt kâtibi bulunmaz, tutanak tutulması yasaktır.",
       "Duruşma yapıldıktan sonra kararın yazılması için asgari 6 ay beklenmesi kanuni şarttır."
     ],
-    "aciklama": "İYUK m.17-19 ve İdari Yargı Yazı İşleri Yönetmeliği gereğince duruşma davetiyeleri en az 30 gün önce gönderilir, duruşma listesi asılır, tutanak düzenlenir ve duruşmadan sonra en geç 15 gün içinde karar verilir."
+    "aciklama": "İYUK m.17-19 ve İdari Yargı Yazı İşleri Yönetmeliği gereğince duruşma davetiyeleri en az 30 gün önce gönderilir, duruşma listesi asılır, tutanak düzenlenir ve duruşmadan sonra en geç 15 gün içinde karar verilir.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "52"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "53"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "54"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "55"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "56"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "57"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "58"
+      }
+    ]
   },
   {
     "id": "yd-042",
@@ -968,7 +1640,33 @@
       "Kesinleşen tüm idari yargı dosyaları karar gününden 1 ay sonra imha edilir.",
       "Dosya inceleme talepleri mutlaka Danıştay Başkanlığının yazılı onayına tabidir."
     ],
-    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği kesinleşip tüm işlemleri tamamlanan dosyaların arşive kaldırılmasını ve taraf/vekil/avukatların görevli memur gözetiminde dosya inceleme esaslarını düzenler."
+    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği kesinleşip tüm işlemleri tamamlanan dosyaların arşive kaldırılmasını ve taraf/vekil/avukatların görevli memur gözetiminde dosya inceleme esaslarını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "60"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "61"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "62"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "63"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "64"
+      },
+      {
+        "kanun": "yazi-isleri",
+        "madde": "65"
+      }
+    ]
   },
   {
     "id": "yd-043",
@@ -990,7 +1688,13 @@
       "İki haftalık süre kararın kesinleşmesinden değil, kalemin göndereceği ikinci ihtar tebligatından itibaren başlar.",
       "Süre içinde başvurulmazsa dava reddedilir ve bir daha kesin hüküm nedeniyle hiç açılamaz."
     ],
-    "aciklama": "HMK m.20 gereğince görevsizlik veya yetkisizlik kararının kesinleşmesinden itibaren iki hafta içinde kararı veren mahkemeye başvurularak dosyanın görevli/yetkili mahkemeye gönderilmesi istenmezse dava açılmamış sayılır."
+    "aciklama": "HMK m.20 gereğince görevsizlik veya yetkisizlik kararının kesinleşmesinden itibaren iki hafta içinde kararı veren mahkemeye başvurularak dosyanın görevli/yetkili mahkemeye gönderilmesi istenmezse dava açılmamış sayılır.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "20"
+      }
+    ]
   },
   {
     "id": "yd-044",
@@ -1013,7 +1717,17 @@
       "Kesin süre içinde yapılmayan işlem için taraf üçüncü kez ek süre isteme hakkına sahiptir.",
       "Kesin sürenin sonuç doğurması için ayrıca noterden ihtarname çekilmesi şarttır."
     ],
-    "aciklama": "HMK m.90 kanuni sürelerin hâkimce değiştirilemeyeceğini; m.94 ise hâkimin tayin ettiği sürenin kesin olmadığını (ancak kesin olduğuna karar verilebileceğini), kesin olmayan ilk süre kaçırılınca verilen ikinci sürenin kesin olduğunu düzenler."
+    "aciklama": "HMK m.90 kanuni sürelerin hâkimce değiştirilemeyeceğini; m.94 ise hâkimin tayin ettiği sürenin kesin olmadığını (ancak kesin olduğuna karar verilebileceğini), kesin olmayan ilk süre kaçırılınca verilen ikinci sürenin kesin olduğunu düzenler.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "90"
+      },
+      {
+        "kanun": "6100",
+        "madde": "94"
+      }
+    ]
   },
   {
     "id": "yd-045",
@@ -1037,7 +1751,17 @@
       "Resmî bayram günleri süre hesabından tamamen çıkarılır ve süre her tatil günü kadar otomatik uzar.",
       "Süre gün olarak belirlenmişse tebliğ edildiği gün de birinci gün sayılarak hesaba katılır."
     ],
-    "aciklama": "HMK m.92 gün olarak verilen sürelerde ilk günün sayılmamasını, hafta/ay/yılda son hafta/ay/yılda karşılık gelen günde (yoksa ayın son gününde) bitmesini; m.93 ise tatil günlerinin süreye dahil olup son günün tatile rastlaması halinde ilk iş günü çalışma saati sonunda bitmesini düzenler."
+    "aciklama": "HMK m.92 gün olarak verilen sürelerde ilk günün sayılmamasını, hafta/ay/yılda son hafta/ay/yılda karşılık gelen günde (yoksa ayın son gününde) bitmesini; m.93 ise tatil günlerinin süreye dahil olup son günün tatile rastlaması halinde ilk iş günü çalışma saati sonunda bitmesini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "92"
+      },
+      {
+        "kanun": "6100",
+        "madde": "93"
+      }
+    ]
   },
   {
     "id": "yd-046",
@@ -1061,7 +1785,33 @@
       "Eski hâle getirme başvurusu yapıldığı anda yerel mahkeme kararının icrası teminatsız ve otomatik olarak durur.",
       "İstinaf süresi kaçırılmışsa eski hâle getirme talebi yalnızca ilk derece mahkemesine yapılabilir, Bölge Adliye Mahkemesine yapılamaz."
     ],
-    "aciklama": "HMK m.96 eski hâle getirme süresini engelin kalkmasından itibaren 2 hafta olarak belirler; m.97 taleple birlikte yapılamayan işlemin de yapılmasını, m.100 ise icranın kendiliğinden durmayıp teminatla durdurulabileceğini öngörür."
+    "aciklama": "HMK m.96 eski hâle getirme süresini engelin kalkmasından itibaren 2 hafta olarak belirler; m.97 taleple birlikte yapılamayan işlemin de yapılmasını, m.100 ise icranın kendiliğinden durmayıp teminatla durdurulabileceğini öngörür.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "95"
+      },
+      {
+        "kanun": "6100",
+        "madde": "96"
+      },
+      {
+        "kanun": "6100",
+        "madde": "97"
+      },
+      {
+        "kanun": "6100",
+        "madde": "98"
+      },
+      {
+        "kanun": "6100",
+        "madde": "99"
+      },
+      {
+        "kanun": "6100",
+        "madde": "100"
+      }
+    ]
   },
   {
     "id": "yd-047",
@@ -1085,7 +1835,21 @@
       "Adli tatile tabi olmayan işlerde de kanuni süreler 1 Eylül'e kadar kendiliğinden durur.",
       "Adli tatilde taraf vekilleri anlaşsa dahi hiçbir duruşma ve keşif yapılamaz."
     ],
-    "aciklama": "HMK m.103 adli tatilde görülecek dava ve işleri (geçici hukuki korumalar, nafaka/velayet/vesayet, işçi davaları, çekişmesiz yargı vb.) sayar; m.104 ise adli tatile tabi işlerde tatil zamanına rastlayan sürelerin tatil bitiminden itibaren 1 hafta uzayacağını düzenler."
+    "aciklama": "HMK m.103 adli tatilde görülecek dava ve işleri (geçici hukuki korumalar, nafaka/velayet/vesayet, işçi davaları, çekişmesiz yargı vb.) sayar; m.104 ise adli tatile tabi işlerde tatil zamanına rastlayan sürelerin tatil bitiminden itibaren 1 hafta uzayacağını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "102"
+      },
+      {
+        "kanun": "6100",
+        "madde": "103"
+      },
+      {
+        "kanun": "6100",
+        "madde": "104"
+      }
+    ]
   },
   {
     "id": "yd-048",
@@ -1108,7 +1872,53 @@
       "Mahkeme dava dilekçesi davalıya tebliğ edilmeden hemen aynı gün ön inceleme duruşması açıp tahkikata geçebilir.",
       "Yazılı yargılama usulünde davalının cevap dilekçesi üzerine ek süre talep etme imkânı tamamen kaldırılmıştır."
     ],
-    "aciklama": "HMK m.136 yazılı yargılama usulünde cevaba cevap ve ikinci cevap sürelerini 2'şer hafta olarak belirler; m.137 gereğince dilekçeler karşılıklı verildikten sonra ön incelemeye geçilir."
+    "aciklama": "HMK m.136 yazılı yargılama usulünde cevaba cevap ve ikinci cevap sürelerini 2'şer hafta olarak belirler; m.137 gereğince dilekçeler karşılıklı verildikten sonra ön incelemeye geçilir.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "126"
+      },
+      {
+        "kanun": "6100",
+        "madde": "127"
+      },
+      {
+        "kanun": "6100",
+        "madde": "128"
+      },
+      {
+        "kanun": "6100",
+        "madde": "129"
+      },
+      {
+        "kanun": "6100",
+        "madde": "130"
+      },
+      {
+        "kanun": "6100",
+        "madde": "131"
+      },
+      {
+        "kanun": "6100",
+        "madde": "132"
+      },
+      {
+        "kanun": "6100",
+        "madde": "133"
+      },
+      {
+        "kanun": "6100",
+        "madde": "134"
+      },
+      {
+        "kanun": "6100",
+        "madde": "135"
+      },
+      {
+        "kanun": "6100",
+        "madde": "136"
+      }
+    ]
   },
   {
     "id": "yd-049",
@@ -1131,7 +1941,21 @@
       "İddia ve savunmanın genişletilmesi yasağı ancak karar kesinleştikten sonra başlar.",
       "Davalı duruşmaya gelmiş olsa dahi davacının yokluğunda savunmasını hiçbir şekilde genişletemez."
     ],
-    "aciklama": "HMK m.139 ön inceleme davetiyesinde geçerli özrü olmadan gelmeyen tarafın yokluğunda yapılan işlemlere itiraz edemeyeceği ve diğer tarafın muvafakat aramaksızın iddia/savunmayı genişletip değiştirebileceği ihtarını; m.141 ise genişletme/değiştirme yasağının sınırlarını düzenler."
+    "aciklama": "HMK m.139 ön inceleme davetiyesinde geçerli özrü olmadan gelmeyen tarafın yokluğunda yapılan işlemlere itiraz edemeyeceği ve diğer tarafın muvafakat aramaksızın iddia/savunmayı genişletip değiştirebileceği ihtarını; m.141 ise genişletme/değiştirme yasağının sınırlarını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "139"
+      },
+      {
+        "kanun": "6100",
+        "madde": "140"
+      },
+      {
+        "kanun": "6100",
+        "madde": "141"
+      }
+    ]
   },
   {
     "id": "yd-050",
@@ -1154,7 +1978,13 @@
       "Dosya ikinci kez takipsiz bırakılsa bile üçüncü bir kez daha işlemden kaldırılıp 3 ay beklenir.",
       "İşlemden kaldırılan dosya bir ay içinde yenilenmezse dosya kendiliğinden kesin hükümle reddedilmiş sayılır."
     ],
-    "aciklama": "HMK m.150'ye göre işlemden kaldırmadan itibaren 1 ay içinde harçsız, 1 aydan sonra 3 ay içinde ise yeniden harç alınarak yenilenebilir; 3 ay içinde yenilenmeyen veya yenilendikten sonra tekrar takipsiz bırakılan davanın açılmamış sayılmasına karar verilir."
+    "aciklama": "HMK m.150'ye göre işlemden kaldırmadan itibaren 1 ay içinde harçsız, 1 aydan sonra 3 ay içinde ise yeniden harç alınarak yenilenebilir; 3 ay içinde yenilenmeyen veya yenilendikten sonra tekrar takipsiz bırakılan davanın açılmamış sayılmasına karar verilir.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "150"
+      }
+    ]
   },
   {
     "id": "yd-051",
@@ -1178,7 +2008,37 @@
       "Basit yargılama usulünde delillerin hiç gösterilmesine gerek yoktur, duruşma sonunda her zaman sunulabilir.",
       "Basit yargılama usulünde mahkeme doğrudan istinaf mahkemesi sıfatıyla karar verir."
     ],
-    "aciklama": "HMK m.316 sulh hukuk, iş, nafaka, velayet, çekişmesiz yargı ve geçici koruma işlerini basit yargılamaya tabi tutar; m.317 cevap süresini 2 hafta olarak belirleyip replik/düplik dilekçelerini kaldırır; m.320 ise duruşma sınırlarını düzenler."
+    "aciklama": "HMK m.316 sulh hukuk, iş, nafaka, velayet, çekişmesiz yargı ve geçici koruma işlerini basit yargılamaya tabi tutar; m.317 cevap süresini 2 hafta olarak belirleyip replik/düplik dilekçelerini kaldırır; m.320 ise duruşma sınırlarını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "316"
+      },
+      {
+        "kanun": "6100",
+        "madde": "317"
+      },
+      {
+        "kanun": "6100",
+        "madde": "318"
+      },
+      {
+        "kanun": "6100",
+        "madde": "319"
+      },
+      {
+        "kanun": "6100",
+        "madde": "320"
+      },
+      {
+        "kanun": "6100",
+        "madde": "321"
+      },
+      {
+        "kanun": "6100",
+        "madde": "322"
+      }
+    ]
   },
   {
     "id": "yd-052",
@@ -1202,7 +2062,25 @@
       "Islah yapıldığında daha önce alınmış ikrar ve tanık beyanları ile keşif tutanakları da kendiliğinden yok sayılır.",
       "Bozma veya kaldırma kararı sonrası tahkikat işlemi yapılsa dahi ıslah yapılması kesinlikle yasaktır."
     ],
-    "aciklama": "HMK m.176 bir kez ıslah hakkını; m.177 tahkikat bitimine kadar ve bozma/kaldırma sonrası tahkikat işlemi yapılması halinde ıslah imkânını; m.179 ise ikrar, tanık, bilirkişi ve keşif işlemlerinin ıslahla geçersiz kılınamayacağını hükme bağlar."
+    "aciklama": "HMK m.176 bir kez ıslah hakkını; m.177 tahkikat bitimine kadar ve bozma/kaldırma sonrası tahkikat işlemi yapılması halinde ıslah imkânını; m.179 ise ikrar, tanık, bilirkişi ve keşif işlemlerinin ıslahla geçersiz kılınamayacağını hükme bağlar.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "176"
+      },
+      {
+        "kanun": "6100",
+        "madde": "177"
+      },
+      {
+        "kanun": "6100",
+        "madde": "178"
+      },
+      {
+        "kanun": "6100",
+        "madde": "179"
+      }
+    ]
   },
   {
     "id": "yd-053",
@@ -1224,7 +2102,21 @@
       "İstinaf harcı eksik olsa bile karar kendiliğinden bozulur ve harç hazineden ödenir.",
       "Bir haftalık kesin sürede harç tamamlanmazsa dosya yine de Bölge Adliye Mahkemesine gönderilir, ilk derece mahkemesi karar veremez."
     ],
-    "aciklama": "HMK m.344 uyarınca istinaf harç ve giderleri hiç ödenmemiş veya eksik ödenmişse kararı veren mahkemece verilecek 1 haftalık kesin süre içinde tamamlanmazsa başvurunun yapılmamış sayılmasına karar verilir; bu karara karşı da 2 hafta içinde istinaf yoluna başvurulabilir."
+    "aciklama": "HMK m.344 uyarınca istinaf harç ve giderleri hiç ödenmemiş veya eksik ödenmişse kararı veren mahkemece verilecek 1 haftalık kesin süre içinde tamamlanmazsa başvurunun yapılmamış sayılmasına karar verilir; bu karara karşı da 2 hafta içinde istinaf yoluna başvurulabilir.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "344"
+      },
+      {
+        "kanun": "6100",
+        "madde": "345"
+      },
+      {
+        "kanun": "6100",
+        "madde": "347"
+      }
+    ]
   },
   {
     "id": "yd-054",
@@ -1246,7 +2138,21 @@
       "Zabıt kâtibinin kayınbiraderinin davacı olması yalnızca disiplin cezası sebebidir, duruşmaya katılmasına engel değildir.",
       "Zabıt kâtibinin reddi hâlinde hâkim de zorunlu olarak görevden çekilir."
     ],
-    "aciklama": "HMK m.45 uyarınca hâkimin yasaklılığı ve reddine ilişkin sebepler zabıt kâtibi hakkında da geçerlidir; ret talebi görev yaptığı mahkemece karara bağlanır ve bu karar kesindir."
+    "aciklama": "HMK m.45 uyarınca hâkimin yasaklılığı ve reddine ilişkin sebepler zabıt kâtibi hakkında da geçerlidir; ret talebi görev yaptığı mahkemece karara bağlanır ve bu karar kesindir.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "34"
+      },
+      {
+        "kanun": "6100",
+        "madde": "36"
+      },
+      {
+        "kanun": "6100",
+        "madde": "45"
+      }
+    ]
   },
   {
     "id": "yd-055",
@@ -1268,7 +2174,17 @@
       "Asıl istinaf başvurusu feragat nedeniyle reddedilse bile katılma yoluyla yapılan istinaf her zaman tek başına incelenmeye devam eder.",
       "Katılma yoluyla istinaf başvurusu yalnızca Yargıtay aşamasında geçerlidir, BAM'da uygulanmaz."
     ],
-    "aciklama": "HMK m.348'e göre istinaf dilekçesi tebliğ edilen taraf, süresi geçmiş olsa dahi cevap dilekçesi verme süresi olan 2 hafta içinde katılma yoluyla istinaf başvurusunda bulunabilir; asıl başvuran feragat eder veya talebi esasa girilmeden reddedilirse katılma talebi de reddedilir."
+    "aciklama": "HMK m.348'e göre istinaf dilekçesi tebliğ edilen taraf, süresi geçmiş olsa dahi cevap dilekçesi verme süresi olan 2 hafta içinde katılma yoluyla istinaf başvurusunda bulunabilir; asıl başvuran feragat eder veya talebi esasa girilmeden reddedilirse katılma talebi de reddedilir.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "348"
+      },
+      {
+        "kanun": "6100",
+        "madde": "361"
+      }
+    ]
   },
   {
     "id": "yd-056",
@@ -1290,7 +2206,21 @@
       "Eksik gider avansı yatırılmazsa mahkeme davacının malvarlığına doğrudan haciz koyarak kendisi tahsil eder.",
       "Avansın eksik olması hâlinde mahkeme derhâl süre vermeksizin ilk celsede davanın esastan reddine karar verir."
     ],
-    "aciklama": "HMK m.114/1-g gereğince gider avansı yatırılması dava şartıdır; m.120/2 uyarınca dava sırasında avansın yetmediği anlaşılırsa 2 haftalık kesin süre verilir, tamamlanmazsa m.115/2 gereği usulden ret kararı verilir."
+    "aciklama": "HMK m.114/1-g gereğince gider avansı yatırılması dava şartıdır; m.120/2 uyarınca dava sırasında avansın yetmediği anlaşılırsa 2 haftalık kesin süre verilir, tamamlanmazsa m.115/2 gereği usulden ret kararı verilir.",
+    "maddeler": [
+      {
+        "kanun": "6100",
+        "madde": "114"
+      },
+      {
+        "kanun": "6100",
+        "madde": "115"
+      },
+      {
+        "kanun": "6100",
+        "madde": "120"
+      }
+    ]
   },
   {
     "id": "yd-057",
@@ -1314,7 +2244,21 @@
       "Eski hâle getirme dilekçesi verilirken kaçırılan işlemin aynı sürede yapılması şartı ceza muhakemesinde aranmaz.",
       "Tebligattan kendi kusuru dışındaki nedenle haberdar olamayan sanık hiçbir şekilde eski hâle getirme isteyemez."
     ],
-    "aciklama": "7499 sayılı Kanun değişikliğinden sonra dahi CMK m.41'deki eski hâle getirme süresi engelin kalkmasından itibaren 7 gündür (HMK'daki 2 haftadan farklıdır!). Başvuruyla birlikte kaçırılan işlem de yapılır; kabul kararı kesin, ret kararına karşı itiraz yolu açıktır."
+    "aciklama": "7499 sayılı Kanun değişikliğinden sonra dahi CMK m.41'deki eski hâle getirme süresi engelin kalkmasından itibaren 7 gündür (HMK'daki 2 haftadan farklıdır!). Başvuruyla birlikte kaçırılan işlem de yapılır; kabul kararı kesin, ret kararına karşı itiraz yolu açıktır.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "40"
+      },
+      {
+        "kanun": "5271",
+        "madde": "41"
+      },
+      {
+        "kanun": "5271",
+        "madde": "42"
+      }
+    ]
   },
   {
     "id": "yd-058",
@@ -1338,7 +2282,25 @@
       "İstinaf süresi otuz gün, temyiz süresi ise yedi gündür.",
       "Sanığın yokluğunda verilen hükümde istinaf süresi tebliğden değil daima hüküm tarihinden itibaren başlar."
     ],
-    "aciklama": "7499 sayılı Kanun ile 1/6/2024 tarihinden itibaren CMK m.173 (KYOK itiraz), m.268 (itiraz), m.273 (istinaf) ve m.291 (temyiz) sürelerinin tamamı 'iki hafta' olarak birleştirilmiştir."
+    "aciklama": "7499 sayılı Kanun ile 1/6/2024 tarihinden itibaren CMK m.173 (KYOK itiraz), m.268 (itiraz), m.273 (istinaf) ve m.291 (temyiz) sürelerinin tamamı 'iki hafta' olarak birleştirilmiştir.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "173"
+      },
+      {
+        "kanun": "5271",
+        "madde": "268"
+      },
+      {
+        "kanun": "5271",
+        "madde": "273"
+      },
+      {
+        "kanun": "5271",
+        "madde": "291"
+      }
+    ]
   },
   {
     "id": "yd-059",
@@ -1362,7 +2324,13 @@
       "HAGB denetim süresi yetişkin sanıklar için bir yıl, çocuklar için altı aydır.",
       "HAGB kararı verilebilecek ceza sınırı en fazla altı ay hapis cezasıdır."
     ],
-    "aciklama": "7499 sayılı Kanun ile CMK m.231'de sanığın kabulü şartı kaldırılmış ve HAGB kararlarına karşı itiraz yerine istinaf (ilk derecede bölge adliye/Yargıtay ise temyiz) kanun yolu getirilmiştir; denetim süresi yetişkinlerde 5, çocuklarda 3 yıldır."
+    "aciklama": "7499 sayılı Kanun ile CMK m.231'de sanığın kabulü şartı kaldırılmış ve HAGB kararlarına karşı itiraz yerine istinaf (ilk derecede bölge adliye/Yargıtay ise temyiz) kanun yolu getirilmiştir; denetim süresi yetişkinlerde 5, çocuklarda 3 yıldır.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "231"
+      }
+    ]
   },
   {
     "id": "yd-060",
@@ -1385,7 +2353,13 @@
       "Adli tatil ceza mahkemelerinde 1 Ağustos – 15 Eylül tarihleri arasında uygulanır.",
       "Adli tatilde savcılık nöbetçi birimleri tamamen kapatılır ve yakalama işlemleri ertelenir."
     ],
-    "aciklama": "CMK m.331 gereğince ceza yargısında adli tatil 20 Temmuz-31 Ağustos arasıdır; tutuklu ve ivedi işler HSK esaslarına göre görülür, adli tatile rastlayan süreler işlemez ve tatil bitiminden itibaren 3 gün uzar."
+    "aciklama": "CMK m.331 gereğince ceza yargısında adli tatil 20 Temmuz-31 Ağustos arasıdır; tutuklu ve ivedi işler HSK esaslarına göre görülür, adli tatile rastlayan süreler işlemez ve tatil bitiminden itibaren 3 gün uzar.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "331"
+      }
+    ]
   },
   {
     "id": "yd-061",
@@ -1409,7 +2383,17 @@
       "Hükme itiraz edildiğinde dosyaya başka bir ağır ceza mahkemesi bakar, kararı veren asliye ceza mahkemesi duruşma açamaz.",
       "Basit yargılama usulü ağır ceza mahkemesinin görevine giren tüm suçlarda da zorunlu olarak uygulanır."
     ],
-    "aciklama": "CMK m.251-252 uyarınca basit yargılama adli para cezası ve/veya üst sınırı 2 yıl veya daha az hapis cezalarında asliye ceza mahkemesince uygulanır; 15 gün yazılı beyan süresi verilir, sonuç ceza 1/4 indirilir ve itiraz üzerine aynı mahkemece duruşma açılır."
+    "aciklama": "CMK m.251-252 uyarınca basit yargılama adli para cezası ve/veya üst sınırı 2 yıl veya daha az hapis cezalarında asliye ceza mahkemesince uygulanır; 15 gün yazılı beyan süresi verilir, sonuç ceza 1/4 indirilir ve itiraz üzerine aynı mahkemece duruşma açılır.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "251"
+      },
+      {
+        "kanun": "5271",
+        "madde": "252"
+      }
+    ]
   },
   {
     "id": "yd-062",
@@ -1433,7 +2417,13 @@
       "Seri muhakeme talepnamesi reddedilirse şüphelinin teklif sırasında verdiği ikrar kesin delil olarak kullanılır.",
       "Seri muhakeme usulünde belirlenen yaptırım miktarında indirim yapılmaz."
     ],
-    "aciklama": "CMK m.250 uyarınca seri muhakeme teklifi müdafi huzurunda kabul edilmelidir; mahkeme talepnamedeki yaptırıma hükmeder ya da şartlar yoksa talebi reddedip savcılığa iade eder; usul gerçekleşmezse beyan ve belgeler delil olarak kullanılamaz."
+    "aciklama": "CMK m.250 uyarınca seri muhakeme teklifi müdafi huzurunda kabul edilmelidir; mahkeme talepnamedeki yaptırıma hükmeder ya da şartlar yoksa talebi reddedip savcılığa iade eder; usul gerçekleşmezse beyan ve belgeler delil olarak kullanılamaz.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "250"
+      }
+    ]
   },
   {
     "id": "yd-063",
@@ -1455,7 +2445,17 @@
       "Teknik araçlarla kaydedilen duruşmaların yazılı tutanağa dönüştürülmesi yasaktır.",
       "Mahkeme başkanının mazereti varsa tutanağı mahkeme mübaşiri imzalar."
     ],
-    "aciklama": "CMK m.219 duruşma tutanağının başkan/hâkim ile zabıt kâtibince (başkan mazeretliyse kıdemli üyece) imzalanacağını; m.232 ise gerekçeli kararın en geç 15 gün içinde dosyaya konulacağını düzenler."
+    "aciklama": "CMK m.219 duruşma tutanağının başkan/hâkim ile zabıt kâtibince (başkan mazeretliyse kıdemli üyece) imzalanacağını; m.232 ise gerekçeli kararın en geç 15 gün içinde dosyaya konulacağını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "219"
+      },
+      {
+        "kanun": "5271",
+        "madde": "232"
+      }
+    ]
   },
   {
     "id": "yd-064",
@@ -1478,7 +2478,17 @@
       "Sürenin son günü resmî tatil gününe rastlasa dahi süre o tatil gününde biter ve uzamaz.",
       "Soruşturma aşamasında savcılıkta görev yapan zabıt kâtibi hiçbir hâlde reddedilemez."
     ],
-    "aciklama": "CMK m.32 hâkimin yasaklılık ve ret sebeplerinin zabıt kâtiplerine de uygulanacağını (karar mercii yanında çalıştıkları başkan/hâkim veya savcı/sulh ceza hâkimi); m.39 ise hafta/ay/tatil günlerinde süre hesabını düzenler."
+    "aciklama": "CMK m.32 hâkimin yasaklılık ve ret sebeplerinin zabıt kâtiplerine de uygulanacağını (karar mercii yanında çalıştıkları başkan/hâkim veya savcı/sulh ceza hâkimi); m.39 ise hafta/ay/tatil günlerinde süre hesabını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "32"
+      },
+      {
+        "kanun": "5271",
+        "madde": "39"
+      }
+    ]
   },
   {
     "id": "yd-065",
@@ -1501,7 +2511,13 @@
       "Gözaltı süresinin uzatılmasına karşı sulh ceza hâkimine başvuru yolu kapalıdır, ancak ağır ceza mahkemesine itiraz edilir.",
       "Bireysel suçlarda da savcı yazılı emirle gözaltı süresini dört güne kadar uzatabilir."
     ],
-    "aciklama": "CMK m.91/3 uyarınca toplu suçlarda Cumhuriyet savcısı her defasında 1 günü geçmemek üzere en fazla 3 gün uzatma (toplam 4 gün) yazılı emri verebilir; m.91/5 gereği gözaltı/uzatma işlemine karşı sulh ceza hâkimine başvurulabilir."
+    "aciklama": "CMK m.91/3 uyarınca toplu suçlarda Cumhuriyet savcısı her defasında 1 günü geçmemek üzere en fazla 3 gün uzatma (toplam 4 gün) yazılı emri verebilir; m.91/5 gereği gözaltı/uzatma işlemine karşı sulh ceza hâkimine başvurulabilir.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "91"
+      }
+    ]
   },
   {
     "id": "yd-066",
@@ -1525,7 +2541,17 @@
       "Ağır ceza mahkemesinin görevine giren işlerde hiçbir istisna olmaksızın tutukluluk toplam bir yılı geçemez.",
       "Tutukluluk süreleri çocuk şüpheliler hakkında yetişkinlerle tamamen aynıdır, yarı oranında indirilmez."
     ],
-    "aciklama": "CMK m.102 asliye ceza işlerinde 1 yıl (+6 ay), ağır ceza işlerinde 2 yıl (+kural olarak toplam 3 yıl, belli katalog/TMK suçlarında 5 yıl) üst sınır öngörür; m.108 ise soruşturma evresinde en geç 30'ar günlük incelemeyi zorunlu kılar."
+    "aciklama": "CMK m.102 asliye ceza işlerinde 1 yıl (+6 ay), ağır ceza işlerinde 2 yıl (+kural olarak toplam 3 yıl, belli katalog/TMK suçlarında 5 yıl) üst sınır öngörür; m.108 ise soruşturma evresinde en geç 30'ar günlük incelemeyi zorunlu kılar.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "102"
+      },
+      {
+        "kanun": "5271",
+        "madde": "108"
+      }
+    ]
   },
   {
     "id": "yd-067",
@@ -1549,7 +2575,21 @@
       "Adli kontrol yükümlülüklerine uymayan sanık hakkında ceza sınırı nedeniyle asla tutuklama kararı verilemez.",
       "Adli kontrol tedbirine yalnızca kovuşturma aşamasında ağır ceza mahkemesi karar verebilir, soruşturmada uygulanmaz."
     ],
-    "aciklama": "CMK m.110/A adli kontrol azami sürelerini (asliye 2+1 yıl, ağır ceza 3+3 yıl; belli suçlarda +4 yıl); m.112 ise adli kontrol yükümlülüklerini isteyerek yerine getirmeyenler hakkında tutuklama verilebileceğini düzenler."
+    "aciklama": "CMK m.110/A adli kontrol azami sürelerini (asliye 2+1 yıl, ağır ceza 3+3 yıl; belli suçlarda +4 yıl); m.112 ise adli kontrol yükümlülüklerini isteyerek yerine getirmeyenler hakkında tutuklama verilebileceğini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "109"
+      },
+      {
+        "kanun": "5271",
+        "madde": "110/a"
+      },
+      {
+        "kanun": "5271",
+        "madde": "112"
+      }
+    ]
   },
   {
     "id": "yd-068",
@@ -1572,7 +2612,21 @@
       "Askerî mahallerde yapılacak arama yalnızca kolluk memuru tarafından hâkim kararı olmadan yapılır.",
       "Arama sonucunda suç unsuruna rastlanmazsa talep edilse bile ilgiliye belge verilmez."
     ],
-    "aciklama": "CMK m.118 gece vakti arama yasağını ve istisnalarını (suçüstü, gecikmede sakınca, firari yakalama); m.119/4 ise savcı hazır değilse konut/işyeri/kapalı yerde ihtiyar heyetinden veya komşulardan 2 kişi bulundurulmasını öngörür."
+    "aciklama": "CMK m.118 gece vakti arama yasağını ve istisnalarını (suçüstü, gecikmede sakınca, firari yakalama); m.119/4 ise savcı hazır değilse konut/işyeri/kapalı yerde ihtiyar heyetinden veya komşulardan 2 kişi bulundurulmasını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "5271",
+        "madde": "118"
+      },
+      {
+        "kanun": "5271",
+        "madde": "120"
+      },
+      {
+        "kanun": "5271",
+        "madde": "121"
+      }
+    ]
   },
   {
     "id": "yd-069",
@@ -1596,7 +2650,17 @@
       "m.10'da idare kesin olmayan cevap verirse ilgilinin bekleme süresi başvuru tarihinden itibaren 12 aydır.",
       "İdari yargıda üst makama başvuru dava açma süresini durdurmaz, her hâlde süre işlemeye devam eder."
     ],
-    "aciklama": "7331 sayılı Kanunla İYUK m.10 ve m.11'deki zımni ret süresi 30 güne, m.10'daki kesin olmayan cevapta bekleme üst sınırı 4 aya indirilmiştir; m.10'da 30 gün sonunda tam dava açma süresi başlarken m.11'de başvuru mevcut süreyi durdurur ve retle kalan süre işler."
+    "aciklama": "7331 sayılı Kanunla İYUK m.10 ve m.11'deki zımni ret süresi 30 güne, m.10'daki kesin olmayan cevapta bekleme üst sınırı 4 aya indirilmiştir; m.10'da 30 gün sonunda tam dava açma süresi başlarken m.11'de başvuru mevcut süreyi durdurur ve retle kalan süre işler.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "10"
+      },
+      {
+        "kanun": "2577",
+        "madde": "11"
+      }
+    ]
   },
   {
     "id": "yd-070",
@@ -1619,7 +2683,17 @@
       "İdari merci tecavüzü tespit edilirse dava kesin olarak esastan reddedilir, dilekçe görevli makama tevdi edilmez.",
       "Dilekçenin reddi kararı üzerine 30 gün içinde yenilenen dilekçede aynı hata tekrarlanırsa mahkeme sınırsız kez tekrar süre verir."
     ],
-    "aciklama": "İYUK m.14 ilk inceleme sırasını (görev/yetki -> merci tecavüzü -> ehliyet -> kesin/yürütülmesi gereken işlem -> süre aşımı -> husumet -> m.3/m.5 uygunluğu) belirler; m.15'e göre m.3 veya m.5 aykırılığında 30 gün içinde yeniden düzenlenmek üzere dilekçe reddedilir, aynı yanlışlık yinelenirse dava reddedilir."
+    "aciklama": "İYUK m.14 ilk inceleme sırasını (görev/yetki -> merci tecavüzü -> ehliyet -> kesin/yürütülmesi gereken işlem -> süre aşımı -> husumet -> m.3/m.5 uygunluğu) belirler; m.15'e göre m.3 veya m.5 aykırılığında 30 gün içinde yeniden düzenlenmek üzere dilekçe reddedilir, aynı yanlışlık yinelenirse dava reddedilir.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "14"
+      },
+      {
+        "kanun": "2577",
+        "madde": "15"
+      }
+    ]
   },
   {
     "id": "yd-071",
@@ -1641,7 +2715,13 @@
       "Asliye hukuk mahkemesi dosyayı kendiliğinden idare mahkemesine devreder, davacının yeniden dilekçe vermesine gerek yoktur.",
       "Otuz günlük ek süre yalnızca vergi davaları için geçerlidir, tam yargı ve iptal davalarında uygulanmaz."
     ],
-    "aciklama": "İYUK m.9/1 uyarınca çözümlenmesi idari yargıya ait bir dava adli yargıda açılıp görev yönünden reddedilirse, bu kararın kesinleşmesinden itibaren 30 gün içinde görevli idari yargı merciinde dava açılabilir ve ilk başvuru tarihi esas alınır."
+    "aciklama": "İYUK m.9/1 uyarınca çözümlenmesi idari yargıya ait bir dava adli yargıda açılıp görev yönünden reddedilirse, bu kararın kesinleşmesinden itibaren 30 gün içinde görevli idari yargı merciinde dava açılabilir ve ilk başvuru tarihi esas alınır.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "9"
+      }
+    ]
   },
   {
     "id": "yd-072",
@@ -1664,7 +2744,17 @@
       "Birden fazla şahsın müşterek dilekçeyle dava açabilmesi için aynı şehirde ikamet etmeleri tek başına yeterlidir.",
       "Önce iptal davası açılmışsa iptal kararı kesinleşse dahi bir daha tazminat (tam yargı) davası açılamaz."
     ],
-    "aciklama": "İYUK m.5 bağlılık veya sebep-sonuç ilişkisi varsa birden fazla işleme karşı tek dilekçeyle dava açılabilmesini; m.12 ise iptal ve tam yargı davalarının birlikte veya ardışık açılabilmesini düzenler."
+    "aciklama": "İYUK m.5 bağlılık veya sebep-sonuç ilişkisi varsa birden fazla işleme karşı tek dilekçeyle dava açılabilmesini; m.12 ise iptal ve tam yargı davalarının birlikte veya ardışık açılabilmesini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "5"
+      },
+      {
+        "kanun": "2577",
+        "madde": "12"
+      }
+    ]
   },
   {
     "id": "yd-073",
@@ -1688,7 +2778,13 @@
       "Dava dilekçesi verilmesi tek başına dava konusu idari işlemin yürütülmesini kendiliğinden durdurur.",
       "YD kararlarında mahkemenin gerekçe göstermesi kanunen zorunlu değildir."
     ],
-    "aciklama": "İYUK m.27/2 yürütmenin durdurulması için telafisi güç/imkânsız zarar + açık hukuka aykırılık şartlarının birlikte gerçekleşmesini; m.27/7 ise YD kararlarına tebliği izleyen günden itibaren 7 gün içinde bir kez itiraz edilebileceğini ve itiraz mercii kararının kesin olduğunu düzenler."
+    "aciklama": "İYUK m.27/2 yürütmenin durdurulması için telafisi güç/imkânsız zarar + açık hukuka aykırılık şartlarının birlikte gerçekleşmesini; m.27/7 ise YD kararlarına tebliği izleyen günden itibaren 7 gün içinde bir kez itiraz edilebileceğini ve itiraz mercii kararının kesin olduğunu düzenler.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "27"
+      }
+    ]
   },
   {
     "id": "yd-074",
@@ -1712,7 +2808,17 @@
       "İvedi yargılama usulünde (m.20/A) verilen nihai kararlara karşı otuz gün içinde istinaf yoluna başvurulur.",
       "İvedi yargılama usulünde üst makama başvuru yapılması dava açma süresini durdurur."
     ],
-    "aciklama": "İYUK m.20/A'da dava açma 30 gün, savunma 15 gün, temyiz 15 gün; m.20/B'de dava açma 10 gün, savunma 3 gün, temyiz 5 gündür; her ikisinde de m.11 uygulanmaz ve YD kararına itiraz yolu kapalıdır."
+    "aciklama": "İYUK m.20/A'da dava açma 30 gün, savunma 15 gün, temyiz 15 gün; m.20/B'de dava açma 10 gün, savunma 3 gün, temyiz 5 gündür; her ikisinde de m.11 uygulanmaz ve YD kararına itiraz yolu kapalıdır.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "20/a"
+      },
+      {
+        "kanun": "2577",
+        "madde": "20/b"
+      }
+    ]
   },
   {
     "id": "yd-075",
@@ -1736,7 +2842,26 @@
       "İdari yargıda çalışmaya ara verme dönemi 1 Ağustos – 5 Eylül tarihleri arasındadır.",
       "İdare mahkemesi kararlarının tamamı Bölge İdare Mahkemesine gitmeksizin doğrudan Danıştay'a temyiz edilir."
     ],
-    "aciklama": "İYUK m.45 ve m.46 genel istinaf ve temyiz süresini 30 gün olarak öngörür; m.61 çalışmaya ara vermeyi 20 Temmuz–31 Ağustos arasında belirler ve m.8/3 gereği bu döneme rastlayan süreler bitiminden itibaren 7 gün uzar."
+    "aciklama": "İYUK m.45 ve m.46 genel istinaf ve temyiz süresini 30 gün olarak öngörür; m.61 çalışmaya ara vermeyi 20 Temmuz–31 Ağustos arasında belirler ve m.8/3 gereği bu döneme rastlayan süreler bitiminden itibaren 7 gün uzar.",
+    "maddeler": [
+      {
+        "kanun": "2577",
+        "madde": "8",
+        "fikra": "3"
+      },
+      {
+        "kanun": "2577",
+        "madde": "45"
+      },
+      {
+        "kanun": "2577",
+        "madde": "46"
+      },
+      {
+        "kanun": "2577",
+        "madde": "61"
+      }
+    ]
   },
   {
     "id": "yd-076",
@@ -1760,7 +2885,13 @@
       "İdare ve vergi mahkemelerinde parasal değerine bakılmaksızın tüm davalar mutlaka beş hâkimli heyetle görülür.",
       "Bölge idare mahkemelerinin kurulmasına ve kaldırılmasına valiliklerin ortak kararıyla karar verilir."
     ],
-    "aciklama": "2576 m.3/A-3/D BİM'in organlarını, en az bir idare ve bir vergi dairesi bulunmasını ve heyetin 1 başkan + 2 üyeden oluşmasını; m.7 ise parasal sınır altındaki ve sayılan işlerin tek hâkimle görülmesini düzenler."
+    "aciklama": "2576 m.3/A-3/D BİM'in organlarını, en az bir idare ve bir vergi dairesi bulunmasını ve heyetin 1 başkan + 2 üyeden oluşmasını; m.7 ise parasal sınır altındaki ve sayılan işlerin tek hâkimle görülmesini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "2576",
+        "madde": "7"
+      }
+    ]
   },
   {
     "id": "yd-077",
@@ -1783,7 +2914,17 @@
       "Vergi mahkemeleri yalnızca merkezi yönetim genel bütçe vergilerine bakar, belediye harçlarına bakamaz.",
       "İdare mahkemeleri Danıştay'ın ilk derece görevine giren yönetmelik iptali davalarına da ilk derece olarak bakar."
     ],
-    "aciklama": "2576 m.5 idare mahkemelerinin genel idari yargı görevini, m.6 ise vergi mahkemelerinin vergi, resim, harç, mali yüküm, zam/ceza ve 6183 sayılı Kanunun uygulanmasına ilişkin görevini düzenler."
+    "aciklama": "2576 m.5 idare mahkemelerinin genel idari yargı görevini, m.6 ise vergi mahkemelerinin vergi, resim, harç, mali yüküm, zam/ceza ve 6183 sayılı Kanunun uygulanmasına ilişkin görevini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "2576",
+        "madde": "5"
+      },
+      {
+        "kanun": "2576",
+        "madde": "6"
+      }
+    ]
   },
   {
     "id": "yd-078",
@@ -1805,7 +2946,17 @@
       "İlk derece mahkemesi BİM'in kaldırma kararına karşı direnme kararı vererek dosyayı yeniden kendisi karara bağlayabilir.",
       "BİM daireleri arasındaki kesin karar aykırılıklarının giderilmesi için dosya Adalet Bakanlığı Yazı İşleri Dairesine gönderilir."
     ],
-    "aciklama": "2577 m.45/4 ve 2576 m.3/C uyarınca BİM ilk incelemeye ilişkin istisnalar dışında kararı kaldırdığında işin esası hakkında kendisi yeniden karar verir; BİM kararlarına karşı ilk derece mahkemesinin direnme hakkı yoktur."
+    "aciklama": "2577 m.45/4 ve 2576 m.3/C uyarınca BİM ilk incelemeye ilişkin istisnalar dışında kararı kaldırdığında işin esası hakkında kendisi yeniden karar verir; BİM kararlarına karşı ilk derece mahkemesinin direnme hakkı yoktur.",
+    "maddeler": [
+      {
+        "kanun": "2576",
+        "madde": "3/c"
+      },
+      {
+        "kanun": "2576",
+        "madde": "45"
+      }
+    ]
   },
   {
     "id": "yd-079",
@@ -1828,7 +2979,13 @@
       "Taksirle işlenen suçlarda çağrı kâğıdı sınırı üç yıl, kasten işlenen suçlarda ise beş yıldır.",
       "Hükümlü çağrı kâğıdına uymazsa yakalama emrini infaz yazı işleri müdürü tek başına düzenler."
     ],
-    "aciklama": "5275 m.19 gereğince kasıtlı suçlarda 3 yılı, taksirli suçlarda 5 yılı aşmayan hapislerde önce çağrı kâğıdı çıkarılır ve tebliğden itibaren 10 gün içinde gelmezse (veya kaçma şüphesi varsa) yakalama emri düzenlenir; bu sınırları aşan cezada doğrudan yakalama emri çıkarılır."
+    "aciklama": "5275 m.19 gereğince kasıtlı suçlarda 3 yılı, taksirli suçlarda 5 yılı aşmayan hapislerde önce çağrı kâğıdı çıkarılır ve tebliğden itibaren 10 gün içinde gelmezse (veya kaçma şüphesi varsa) yakalama emri düzenlenir; bu sınırları aşan cezada doğrudan yakalama emri çıkarılır.",
+    "maddeler": [
+      {
+        "kanun": "5275",
+        "madde": "19"
+      }
+    ]
   },
   {
     "id": "yd-080",
@@ -1851,7 +3008,17 @@
       "Terör suçları ile cinsel dokunulmazlığa karşı suçlarda da hükümlünün istemiyle iki yıl erteleme zorunludur.",
       "Hükümlünün istemiyle erteleme kararına mutlaka Adalet Bakanı bizzat imza atar, başsavcılık karar veremez."
     ],
-    "aciklama": "5275 m.17 kasıtlı suçlarda 3 yıl ve altı (taksirli 5 yıl ve altı) hapislerde çağrı üzerine gelen hükümlünün istemiyle her biri 1 yılı aşmamak üzere en fazla 2 kez ertelemeyi (belirli suçlar hariç); m.16/4 ise gebe veya doğumundan 1 yıl 6 ay geçmemiş kadınlarda infazın geri bırakılmasını düzenler."
+    "aciklama": "5275 m.17 kasıtlı suçlarda 3 yıl ve altı (taksirli 5 yıl ve altı) hapislerde çağrı üzerine gelen hükümlünün istemiyle her biri 1 yılı aşmamak üzere en fazla 2 kez ertelemeyi (belirli suçlar hariç); m.16/4 ise gebe veya doğumundan 1 yıl 6 ay geçmemiş kadınlarda infazın geri bırakılmasını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5275",
+        "madde": "16"
+      },
+      {
+        "kanun": "5275",
+        "madde": "17"
+      }
+    ]
   },
   {
     "id": "yd-081",
@@ -1874,7 +3041,41 @@
       "Disiplin cezalarına karşı infaz hâkimliğine şikâyet süresi kırk sekiz saattir.",
       "Ziyaretçi kabulünden yoksun bırakma cezası hiçbir hâlde yetişkin hükümlülere uygulanamaz."
     ],
-    "aciklama": "5275 m.38 yetişkin hükümlülerdeki beş disiplin cezasını (kınama, etkinliklerden alıkoyma, ücretli işten yoksun bırakma, haberleşme/ziyaretçi kısıtlama, hücreye koyma) sayar; 4675 m.5 şikâyet süresini öğrenmeden itibaren 15 gün (her halde 30 gün) olarak belirler."
+    "aciklama": "5275 m.38 yetişkin hükümlülerdeki beş disiplin cezasını (kınama, etkinliklerden alıkoyma, ücretli işten yoksun bırakma, haberleşme/ziyaretçi kısıtlama, hücreye koyma) sayar; 4675 m.5 şikâyet süresini öğrenmeden itibaren 15 gün (her halde 30 gün) olarak belirler.",
+    "maddeler": [
+      {
+        "kanun": "5275",
+        "madde": "38"
+      },
+      {
+        "kanun": "5275",
+        "madde": "39"
+      },
+      {
+        "kanun": "5275",
+        "madde": "40"
+      },
+      {
+        "kanun": "5275",
+        "madde": "41"
+      },
+      {
+        "kanun": "5275",
+        "madde": "42"
+      },
+      {
+        "kanun": "5275",
+        "madde": "43"
+      },
+      {
+        "kanun": "5275",
+        "madde": "44"
+      },
+      {
+        "kanun": "5275",
+        "madde": "5"
+      }
+    ]
   },
   {
     "id": "yd-082",
@@ -1897,7 +3098,17 @@
       "İdare ve gözlem kurulu iyi hâl incelemesi yapmaksızın müebbet hapis hükümlülerini ilk gün doğrudan denetimli serbestliğe çıkarır.",
       "Denetimli serbestlik kararını yalnızca hükümlünün kendi seçeceği muhtar verir."
     ],
-    "aciklama": "5275 m.14 açık kuruma ayrılma esaslarını, m.105/A ise iyi hâlli ve açık kuruma ayrılma koşullarını sağlayan hükümlülerin koşullu salıverilme öncesi kalan cezalarının denetimli serbestlikle infaz edilmesini düzenler."
+    "aciklama": "5275 m.14 açık kuruma ayrılma esaslarını, m.105/A ise iyi hâlli ve açık kuruma ayrılma koşullarını sağlayan hükümlülerin koşullu salıverilme öncesi kalan cezalarının denetimli serbestlikle infaz edilmesini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5275",
+        "madde": "14"
+      },
+      {
+        "kanun": "5275",
+        "madde": "105/a"
+      }
+    ]
   },
   {
     "id": "yd-083",
@@ -1920,7 +3131,21 @@
       "Birden fazla hükmün toplanması kararı yalnızca Yargıtay Ceza Genel Kurulunca verilir.",
       "Hükümlünün akıl hastalığı dışındaki hiçbir bedensel hastalığında cezaevinden hastaneye sevki mümkün değildir."
     ],
-    "aciklama": "5275 m.98-101 infazda duraksama/mahsup/içtima konularında hükmü veren mahkemeden (birden fazla hükümde en ağır cezayı veren veya aynı derecedeyse son hükmü veren mahkemeden) karar alınacağını; m.18 ise akıl hastalığında infazın ertelenip tedavi kurumunda geçen sürenin cezadan mahsup edileceğini düzenler."
+    "aciklama": "5275 m.98-101 infazda duraksama/mahsup/içtima konularında hükmü veren mahkemeden (birden fazla hükümde en ağır cezayı veren veya aynı derecedeyse son hükmü veren mahkemeden) karar alınacağını; m.18 ise akıl hastalığında infazın ertelenip tedavi kurumunda geçen sürenin cezadan mahsup edileceğini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5275",
+        "madde": "18"
+      },
+      {
+        "kanun": "5275",
+        "madde": "20"
+      },
+      {
+        "kanun": "5275",
+        "madde": "98"
+      }
+    ]
   },
   {
     "id": "yd-084",
@@ -1943,7 +3168,21 @@
       "Bakiye karar ve ilam harcı ödenmeden kararın taraflara tebliğe çıkarılması dahi Kanunla yasaklanmıştır (BİM/Yargıtay için değil, tebliğ için de).",
       "Davacı eksik kalan harcı karşı taraf yerine yatırırsa bir daha hükümde geri alamaz."
     ],
-    "aciklama": "492 m.28 nispi karar/ilam harcının kalan 3/4'ünün tebliğden itibaren 1 ay içinde ödenmesini (bakiye harç ödenmese dahi karar tebliğe çıkarılır, ödeme süresi tebliğden başlar); m.32 ise yargı harçları ödenmedikçe müteakip işlemlerin yapılmayacağını, diğer taraf öderse hükümde gözetileceğini düzenler."
+    "aciklama": "492 m.28 nispi karar/ilam harcının kalan 3/4'ünün tebliğden itibaren 1 ay içinde ödenmesini (bakiye harç ödenmese dahi karar tebliğe çıkarılır, ödeme süresi tebliğden başlar); m.32 ise yargı harçları ödenmedikçe müteakip işlemlerin yapılmayacağını, diğer taraf öderse hükümde gözetileceğini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "492",
+        "madde": "27"
+      },
+      {
+        "kanun": "492",
+        "madde": "28"
+      },
+      {
+        "kanun": "492",
+        "madde": "32"
+      }
+    ]
   },
   {
     "id": "yd-085",
@@ -1965,7 +3204,17 @@
       "İlk celsede sulh olursa harcın beşte biri, daha sonra olursa dörtte üçü alınır.",
       "Sulh ve feragatte harç indirimi yalnızca idari yargıdaki vergi davalarına özgüdür."
     ],
-    "aciklama": "492 m.22 uyarınca feragat, kabul veya sulh muhakemenin ilk celsesinde gerçekleşirse karar ve ilam harcının 1/3'ü, daha sonraki aşamada gerçekleşirse 2/3'ü alınır."
+    "aciklama": "492 m.22 uyarınca feragat, kabul veya sulh muhakemenin ilk celsesinde gerçekleşirse karar ve ilam harcının 1/3'ü, daha sonraki aşamada gerçekleşirse 2/3'ü alınır.",
+    "maddeler": [
+      {
+        "kanun": "492",
+        "madde": "13"
+      },
+      {
+        "kanun": "492",
+        "madde": "22"
+      }
+    ]
   },
   {
     "id": "yd-086",
@@ -1988,7 +3237,33 @@
       "Islah yoluyla dava değerini artıran tarafın artan miktar üzerinden ayrıca tamamlama harcı yatırmasına gerek yoktur.",
       "Vergi Yargısı Harçları yalnızca Hazineye değil barolara gelir kaydedilir."
     ],
-    "aciklama": "492 sayılı Harçlar Kanunu'nun 1. Kısmı Yargı Harçlarını (m.29/son harç mahsubu dâhil), 2. Kısmı Noter Harçlarını, 3. Kısmı ise Vergi Yargısı Harçlarını (m.52–56) düzenler."
+    "aciklama": "492 sayılı Harçlar Kanunu'nun 1. Kısmı Yargı Harçlarını (m.29/son harç mahsubu dâhil), 2. Kısmı Noter Harçlarını, 3. Kısmı ise Vergi Yargısı Harçlarını (m.52–56) düzenler.",
+    "maddeler": [
+      {
+        "kanun": "492",
+        "madde": "29"
+      },
+      {
+        "kanun": "492",
+        "madde": "52"
+      },
+      {
+        "kanun": "492",
+        "madde": "53"
+      },
+      {
+        "kanun": "492",
+        "madde": "54"
+      },
+      {
+        "kanun": "492",
+        "madde": "55"
+      },
+      {
+        "kanun": "492",
+        "madde": "56"
+      }
+    ]
   },
   {
     "id": "yd-087",
@@ -2010,7 +3285,17 @@
       "Harç tahsil müzekkeresi vergi dairesine değil Türkiye Noterler Birliğine gönderilir.",
       "Ödenmeyen harcın tahsil sorumluluğu davacı avukatının barosuna devredilir."
     ],
-    "aciklama": "492 m.130 uyarınca süresinde ödenmeyen harçların tahsili için ilgili mahkeme kalemi tarafından harç tahsil müzekkeresi düzenlenip vergi dairesine gönderilir ve 6183 sayılı Kanuna göre takip yapılır."
+    "aciklama": "492 m.130 uyarınca süresinde ödenmeyen harçların tahsili için ilgili mahkeme kalemi tarafından harç tahsil müzekkeresi düzenlenip vergi dairesine gönderilir ve 6183 sayılı Kanuna göre takip yapılır.",
+    "maddeler": [
+      {
+        "kanun": "492",
+        "madde": "13"
+      },
+      {
+        "kanun": "492",
+        "madde": "130"
+      }
+    ]
   },
   {
     "id": "yd-088",
@@ -2034,7 +3319,41 @@
       "Sulh hukuk mahkemelerinin kurulmasına ve yargı çevresine Belediye Meclisi karar verir.",
       "Asliye ticaret mahkemelerinde tüm davalara istisnasız tek hâkimle bakılır, heyet oluşumu yoktur."
     ],
-    "aciklama": "5235 m.5-12 ilk derece mahkemelerinin kuruluşunu, tek/heyet oluşumunu ve ağır ceza mahkemesinin ağırlaştırılmış müebbet, müebbet ve 10 yıldan fazla hapis cezalarını gerektiren suçlardaki görevini düzenler."
+    "aciklama": "5235 m.5-12 ilk derece mahkemelerinin kuruluşunu, tek/heyet oluşumunu ve ağır ceza mahkemesinin ağırlaştırılmış müebbet, müebbet ve 10 yıldan fazla hapis cezalarını gerektiren suçlardaki görevini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5235",
+        "madde": "5"
+      },
+      {
+        "kanun": "5235",
+        "madde": "6"
+      },
+      {
+        "kanun": "5235",
+        "madde": "7"
+      },
+      {
+        "kanun": "5235",
+        "madde": "8"
+      },
+      {
+        "kanun": "5235",
+        "madde": "9"
+      },
+      {
+        "kanun": "5235",
+        "madde": "10"
+      },
+      {
+        "kanun": "5235",
+        "madde": "11"
+      },
+      {
+        "kanun": "5235",
+        "madde": "12"
+      }
+    ]
   },
   {
     "id": "yd-089",
@@ -2058,7 +3377,33 @@
       "BAM daireleri bir başkan ve dört üyeden oluşan beş kişilik heyetle karar verir.",
       "BAM'ların kurulmasına HSK görüşü alınmaksızın tek başına valilikler karar verir."
     ],
-    "aciklama": "5235 m.25-30 BAM'ın HSK olumlu görüşüyle Adalet Bakanlığınca kurulmasını, altı organını (Başkanlık, Başkanlar Kurulu, Daireler, C.Başsavcılığı, Adalet Komisyonu, Müdürlükler), en az 3 hukuk ve 2 ceza dairesi ile 1 başkan + 2 üye heyet yapısını düzenler."
+    "aciklama": "5235 m.25-30 BAM'ın HSK olumlu görüşüyle Adalet Bakanlığınca kurulmasını, altı organını (Başkanlık, Başkanlar Kurulu, Daireler, C.Başsavcılığı, Adalet Komisyonu, Müdürlükler), en az 3 hukuk ve 2 ceza dairesi ile 1 başkan + 2 üye heyet yapısını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "5235",
+        "madde": "25"
+      },
+      {
+        "kanun": "5235",
+        "madde": "26"
+      },
+      {
+        "kanun": "5235",
+        "madde": "27"
+      },
+      {
+        "kanun": "5235",
+        "madde": "28"
+      },
+      {
+        "kanun": "5235",
+        "madde": "29"
+      },
+      {
+        "kanun": "5235",
+        "madde": "30"
+      }
+    ]
   },
   {
     "id": "yd-090",
@@ -2081,7 +3426,17 @@
       "BAM Başkanlar Kurulu yalnızca yıl sonu yemek ve tören organizasyonlarını düzenler, yargısal işbölümü yapamaz.",
       "BAM ceza daireleri arasındaki karar aykırılıklarını gidermeye ilk derece ağır ceza mahkemesi yetkilidir."
     ],
-    "aciklama": "5235 m.35 uyarınca BAM Başkanlar Kurulu daireler arasındaki işbölümünü belirler, uyuşmazlıkları çözer ve benzer olaylarda kesin kararlar arasındaki uyuşmazlığın giderilmesi için gerekçeli görüşüyle Yargıtay ilgili dairesinden istemde bulunur."
+    "aciklama": "5235 m.35 uyarınca BAM Başkanlar Kurulu daireler arasındaki işbölümünü belirler, uyuşmazlıkları çözer ve benzer olaylarda kesin kararlar arasındaki uyuşmazlığın giderilmesi için gerekçeli görüşüyle Yargıtay ilgili dairesinden istemde bulunur.",
+    "maddeler": [
+      {
+        "kanun": "5235",
+        "madde": "34"
+      },
+      {
+        "kanun": "5235",
+        "madde": "35"
+      }
+    ]
   },
   {
     "id": "yd-091",
@@ -2105,7 +3460,17 @@
       "Yazı işleri müdürleri ile zabıt kâtiplerinin yargı çevresi içi görev yeri değişiklikleri yalnızca İçişleri Bakanlığınca yapılır.",
       "Adalet komisyonu ilk derece mahkemelerinin verdiği hukuk ve ceza hükümlerini temyizen bozabilir."
     ],
-    "aciklama": "Adli Yargı İlk Derece Mahkemesi Adalet Komisyonu HSK'ca belirlenen başkan, C.Başsavcısı ve HSK'ca belirlenen asıl hâkim üyeden (3 kişi) oluşur; adli yargı memurlarının sınav, atama teklifi, yer değiştirme ve idari işlerini yürütür."
+    "aciklama": "Adli Yargı İlk Derece Mahkemesi Adalet Komisyonu HSK'ca belirlenen başkan, C.Başsavcısı ve HSK'ca belirlenen asıl hâkim üyeden (3 kişi) oluşur; adli yargı memurlarının sınav, atama teklifi, yer değiştirme ve idari işlerini yürütür.",
+    "maddeler": [
+      {
+        "kanun": "5235",
+        "madde": "42"
+      },
+      {
+        "kanun": "5235",
+        "madde": "43"
+      }
+    ]
   },
   {
     "id": "yd-092",
@@ -2127,7 +3492,17 @@
       "BAM'da çalışan yazı işleri personeli hakkındaki işlemler ilk derece ağır ceza adalet komisyonunca yürütülür.",
       "BAM Adalet Komisyonu yalnızca temizlik ihalelerini onaylar, personel görevlendirmesi yapamaz."
     ],
-    "aciklama": "5235 m.42-43'e göre BAM Adalet Komisyonu BAM Başkanı ile HSK'ca daire başkanları arasından belirlenen 2 üyeden (toplam 3 kişi) oluşur ve BAM personelinin atama teklifi ile idari işlerini yürütür."
+    "aciklama": "5235 m.42-43'e göre BAM Adalet Komisyonu BAM Başkanı ile HSK'ca daire başkanları arasından belirlenen 2 üyeden (toplam 3 kişi) oluşur ve BAM personelinin atama teklifi ile idari işlerini yürütür.",
+    "maddeler": [
+      {
+        "kanun": "5235",
+        "madde": "42"
+      },
+      {
+        "kanun": "5235",
+        "madde": "43"
+      }
+    ]
   },
   {
     "id": "yd-093",
@@ -2151,7 +3526,37 @@
       "Sayı alanında idare kimlik kodu ile standart dosya planı kodu arasına eğik çizgi (/) veya noktalı virgül (;) konulur.",
       "T.C. kısaltması başlıktan kaldırılmış olup yalnızca üstbilgi sağ köşeye yazılır."
     ],
-    "aciklama": "Resmî Yazışma Yönetmeliği m.7-10 başlık hiyerarşisini (T.C. -> BÜYÜK İDARE ADI -> Baş Harfleri Büyük Birim Adı), sayı bileşenlerini (DETSİS-SDP-Kayıt No) ve e-imzalı yazılarda zaman damgası tarihini düzenler."
+    "aciklama": "Resmî Yazışma Yönetmeliği m.7-10 başlık hiyerarşisini (T.C. -> BÜYÜK İDARE ADI -> Baş Harfleri Büyük Birim Adı), sayı bileşenlerini (DETSİS-SDP-Kayıt No) ve e-imzalı yazılarda zaman damgası tarihini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "ortak",
+        "madde": "6"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "7"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "8"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "9"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "10"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "11"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "12"
+      }
+    ]
   },
   {
     "id": "yd-094",
@@ -2174,7 +3579,17 @@
       "Aynı düzeydeki kurumlar arasındaki yazışmalarda daima 'Emirlerinize arz ederim.' kalıbı kullanılır.",
       "Dağıtımlı yazılarda muhatap bölümüne tüm alıcı kurumların adresleri tek tek metnin başına dizilir, 'DAĞITIM YERLERİNE' kullanılmaz."
     ],
-    "aciklama": "Resmî Yazışma Yönetmeliği m.14 dağıtımlı yazılarda 'DAĞITIM YERLERİNE' ifadesini; m.17 ise alt makama 'Rica ederim.', üst/aynı düzey makama 'Arz ederim.', üst+alt dağıtımlıya 'Arz ve rica ederim.' kalıbını öngörür."
+    "aciklama": "Resmî Yazışma Yönetmeliği m.14 dağıtımlı yazılarda 'DAĞITIM YERLERİNE' ifadesini; m.17 ise alt makama 'Rica ederim.', üst/aynı düzey makama 'Arz ederim.', üst+alt dağıtımlıya 'Arz ve rica ederim.' kalıbını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "ortak",
+        "madde": "14"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "17"
+      }
+    ]
   },
   {
     "id": "yd-095",
@@ -2198,7 +3613,45 @@
       "Resmî yazılarda 'Bilgi:' ve 'Gereği:' ayrımı kaldırılmıştır, tüm alıcılar tek listede yazılır.",
       "Gizlilik derecesi yalnızca 'GİZLİ' kelimesinden ibarettir, 'HİZMETE ÖZEL' diye bir derece yoktur."
     ],
-    "aciklama": "Yönetmelik m.19 Olur düzenini, m.22 Gereği/Bilgi dağıtım ayrımını, m.25-26 ise gizlilik derecelerinin ve ACELE/GÜNLÜDÜR ibarelerinin konum ve renk kurallarını düzenler."
+    "aciklama": "Yönetmelik m.19 Olur düzenini, m.22 Gereği/Bilgi dağıtım ayrımını, m.25-26 ise gizlilik derecelerinin ve ACELE/GÜNLÜDÜR ibarelerinin konum ve renk kurallarını düzenler.",
+    "maddeler": [
+      {
+        "kanun": "ortak",
+        "madde": "18"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "19"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "20"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "21"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "22"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "23"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "24"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "25"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "26"
+      }
+    ]
   },
   {
     "id": "yd-096",
@@ -2220,7 +3673,29 @@
       "Fiziki örneğin üzerine yalnız postacının adının yazılması yeterlidir, birim yetkilisinin onayı gerekmez.",
       "Elektronik imzalı belgelerin hiçbir koşulda çıktısı alınamaz ve fiziken gönderilemez."
     ],
-    "aciklama": "Resmî Yazışma Yönetmeliği güvenli e-imzalı belgelerin elektronik gönderilemediği istisnai durumlarda doğrulama kodu/onay şerhi ve yetkili imzasıyla fiziksel örnek olarak çıkarılıp gönderilmesine imkân tanır."
+    "aciklama": "Resmî Yazışma Yönetmeliği güvenli e-imzalı belgelerin elektronik gönderilemediği istisnai durumlarda doğrulama kodu/onay şerhi ve yetkili imzasıyla fiziksel örnek olarak çıkarılıp gönderilmesine imkân tanır.",
+    "maddeler": [
+      {
+        "kanun": "ortak",
+        "madde": "27"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "28"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "29"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "30"
+      },
+      {
+        "kanun": "ortak",
+        "madde": "31"
+      }
+    ]
   },
   {
     "id": "yd-097",
@@ -2243,7 +3718,18 @@
       "Saat 17.30'dan sonra UYAP'a yüklenen dilekçeler bir sonraki iş günü verilmiş sayılır.",
       "UYAP'tan gönderilen dilekçenin geçerli olması için avukatın ertesi sabah kaleme gelip ıslak imza atması şarttır."
     ],
-    "aciklama": "HMK m.445/4-5 ve CMK m.38/A-5,9 elektronik işlemlerde sürenin gün sonunda (23.59) biteceğini ve e-imzalı belge ile ıslak imzalı belge çeliştiğinde UYAP'ta kayıtlı e-imzalı belgenin geçerli olacağını hükme bağlar."
+    "aciklama": "HMK m.445/4-5 ve CMK m.38/A-5,9 elektronik işlemlerde sürenin gün sonunda (23.59) biteceğini ve e-imzalı belge ile ıslak imzalı belge çeliştiğinde UYAP'ta kayıtlı e-imzalı belgenin geçerli olacağını hükme bağlar.",
+    "maddeler": [
+      {
+        "kanun": "uyap",
+        "madde": "445",
+        "fikra": "4"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "9"
+      }
+    ]
   },
   {
     "id": "yd-098",
@@ -2266,7 +3752,14 @@
       "Elektronik ortamda açılan davalarda karşı taraf sayısı kadar kâğıt suret verilmesi şartı devam etmektedir.",
       "Fiziken sunulan delil belgeleri tarandıktan hemen sonra taraflara iade edilmek zorundadır, mahkemede tutulmaz."
     ],
-    "aciklama": "HMK m.445/6 ve CMK m.38/A-6 güvenli e-imzalı belgelerde mühürleme ve çoklu nüsha zorunluluğunu kaldırır; fiziken verilen belgeler taranarak UYAP'a aktarılır ve asılları dosyada saklanır."
+    "aciklama": "HMK m.445/6 ve CMK m.38/A-6 güvenli e-imzalı belgelerde mühürleme ve çoklu nüsha zorunluluğunu kaldırır; fiziken verilen belgeler taranarak UYAP'a aktarılır ve asılları dosyada saklanır.",
+    "maddeler": [
+      {
+        "kanun": "uyap",
+        "madde": "445",
+        "fikra": "6"
+      }
+    ]
   },
   {
     "id": "yd-099",
@@ -2288,7 +3781,13 @@
       "Ağ kesintisinde acil işlemleri yapma yetkisi teknik destek personeline devredilir.",
       "Fiziki yapılan acil işlem, UYAP açıldığında yeniden aynı kişiler çağrılarak sıfırdan tekrarlanır."
     ],
-    "aciklama": "Yazı İşleri Yönetmelikleri m.5 ve 124/1 s. Genelge UYAP üzerinden yapılmasına imkân bulunmayan zorunlu hâllerde işlemlerin fiziki yapılıp ardından derhâl taranarak UYAP'a aktarılmasını öngörür."
+    "aciklama": "Yazı İşleri Yönetmelikleri m.5 ve 124/1 s. Genelge UYAP üzerinden yapılmasına imkân bulunmayan zorunlu hâllerde işlemlerin fiziki yapılıp ardından derhâl taranarak UYAP'a aktarılmasını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "uyap",
+        "madde": "5"
+      }
+    ]
   },
   {
     "id": "yd-100",
@@ -2312,7 +3811,53 @@
       "Tayini çıkan yazı işleri müdürü UYAP iş listesini temizlemeden yeni görev yerine başlayabilir, eski işler otomatik silinir.",
       "Bilirkişilik işlemleri UYAP Bilirkişi Bilgi Sistemi dışında yalnızca elden defterle yürütülür."
     ],
-    "aciklama": "124/1 No'lu Genelge m.7, 15, 16, 17, 19 uyarınca UYAP entegrasyonundan gelen bilgiler için fiziki yazışma yapılmaz, e-imza/şifre paylaşılmaz, iş listeleri biriktirilmez ve ayrılmadan önce temizlenir."
+    "aciklama": "124/1 No'lu Genelge m.7, 15, 16, 17, 19 uyarınca UYAP entegrasyonundan gelen bilgiler için fiziki yazışma yapılmaz, e-imza/şifre paylaşılmaz, iş listeleri biriktirilmez ve ayrılmadan önce temizlenir.",
+    "maddeler": [
+      {
+        "kanun": "uyap",
+        "madde": "7"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "8"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "9"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "10"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "11"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "12"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "13"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "14"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "15"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "16"
+      },
+      {
+        "kanun": "uyap",
+        "madde": "17"
+      }
+    ]
   },
   {
     "id": "yd-101",
@@ -2334,7 +3879,13 @@
       "Yakalanan kişinin başka yerden SEGBİS'le dinlenebilmesi için mutlaka bizzat Yargıtay Ceza Dairesinden izin alınmalıdır.",
       "Yakalama yerinde SEGBİS yoksa şüpheli/sanık serbest bırakılır ve sadece telefonla ifadesi alınır."
     ],
-    "aciklama": "Ceza SEGBİS Yön. m.17 ve 150 No'lu Genelge yol tutuklamasını önlemek amacıyla yakalanan kişinin hazır SEGBİS bulunan en yakın adliyeye götürülerek 24 saat içinde SEGBİS'le dinlenmesini, mümkün olmazsa en yakın sulh ceza hâkimine çıkarılmasını öngörür."
+    "aciklama": "Ceza SEGBİS Yön. m.17 ve 150 No'lu Genelge yol tutuklamasını önlemek amacıyla yakalanan kişinin hazır SEGBİS bulunan en yakın adliyeye götürülerek 24 saat içinde SEGBİS'le dinlenmesini, mümkün olmazsa en yakın sulh ceza hâkimine çıkarılmasını öngörür.",
+    "maddeler": [
+      {
+        "kanun": "segbis",
+        "madde": "17"
+      }
+    ]
   },
   {
     "id": "yd-102",
@@ -2357,7 +3908,13 @@
       "SEGBİS tutanaklarında dinlemenin başlangıç ve bitiş zamanı ile süresinin yazılması kesinlikle yasaktır.",
       "Fiziki imzalatılan tutanak taranmadan yalnızca kargo ile 1 ay sonra gönderilir."
     ],
-    "aciklama": "Ceza SEGBİS Yön. m.18 ve 150 No'lu Genelge madde 6-7 uyarınca kimlik tespitinde bir kamu görevlisi (tedavi kurumunda kolluk, cezaevinde infaz görevlisi, adliyede yazı işleri müdürü/görevli personel) hazır bulunur ve imza gereken tutanak UYAP üzerinden çıktılanıp imzalanarak tekrar taranıp iletilir."
+    "aciklama": "Ceza SEGBİS Yön. m.18 ve 150 No'lu Genelge madde 6-7 uyarınca kimlik tespitinde bir kamu görevlisi (tedavi kurumunda kolluk, cezaevinde infaz görevlisi, adliyede yazı işleri müdürü/görevli personel) hazır bulunur ve imza gereken tutanak UYAP üzerinden çıktılanıp imzalanarak tekrar taranıp iletilir.",
+    "maddeler": [
+      {
+        "kanun": "segbis",
+        "madde": "18"
+      }
+    ]
   },
   {
     "id": "yd-103",
@@ -2380,7 +3937,21 @@
       "Vekilin e-duruşma talebini değerlendirip kabul etme yetkisi hâkime değil mübaşire aittir.",
       "E-duruşma yalnızca tanıklar içindir, taraf vekilleri hiçbir hâlde e-duruşmaya katılamaz."
     ],
-    "aciklama": "Hukuk SEGBİS Yönetmeliği m.5 gereğince taraf vekilleri duruşma gününden en az 2 iş günü önce gerekçeli e-duruşma talebinde bulunabilir ve talep en az 1 iş günü önce hâkim tarafından karara bağlanır."
+    "aciklama": "Hukuk SEGBİS Yönetmeliği m.5 gereğince taraf vekilleri duruşma gününden en az 2 iş günü önce gerekçeli e-duruşma talebinde bulunabilir ve talep en az 1 iş günü önce hâkim tarafından karara bağlanır.",
+    "maddeler": [
+      {
+        "kanun": "segbis",
+        "madde": "5"
+      },
+      {
+        "kanun": "segbis",
+        "madde": "6"
+      },
+      {
+        "kanun": "segbis",
+        "madde": "7"
+      }
+    ]
   },
   {
     "id": "yd-104",
@@ -2404,7 +3975,29 @@
       "E-duruşmaya vekilin evinde veya gürültülü bir kafede arka planda üçüncü kişiler varken katılması tamamen serbesttir.",
       "Tanığın e-duruşma yoluyla dinlenmesi sırasında kimlik tespiti yapılmaz."
     ],
-    "aciklama": "Hukuk SEGBİS Yönetmeliği e-duruşmada izinsiz ses/görüntü kaydını yasaklar, düzen ihlalinde hâkimin bağlantıyı kesebileceğini, teknik aksaklığın tutanağa bağlanacağını ve başka adliyeden dinlemede kimlik/düzen gözetimini düzenler."
+    "aciklama": "Hukuk SEGBİS Yönetmeliği e-duruşmada izinsiz ses/görüntü kaydını yasaklar, düzen ihlalinde hâkimin bağlantıyı kesebileceğini, teknik aksaklığın tutanağa bağlanacağını ve başka adliyeden dinlemede kimlik/düzen gözetimini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "segbis",
+        "madde": "10"
+      },
+      {
+        "kanun": "segbis",
+        "madde": "11"
+      },
+      {
+        "kanun": "segbis",
+        "madde": "12"
+      },
+      {
+        "kanun": "segbis",
+        "madde": "13"
+      },
+      {
+        "kanun": "segbis",
+        "madde": "14"
+      }
+    ]
   },
   {
     "id": "yd-105",
@@ -2427,7 +4020,85 @@
       "Tapu ve Kadastro Genel Müdürlüğü 1 sayılı CBK'da Adalet Bakanlığı merkez hizmet birimleri arasında düzenlenmiştir.",
       "Adalet Bakanlığında Teftiş Kurulu Başkanlığı ve Özel Kalem Müdürlüğü bulunmaz."
     ],
-    "aciklama": "1 sayılı CBK m.40 ve devamı Adalet Bakanlığı merkez hizmet birimlerini (CİGM, HİGM, Mevzuat GM, CTE GM, Adli Sicil GM, Personel GM, BİGM, Teftiş Kurulu, Strateji Geliştirme vb.) ve BİGM'in UYAP/bilişim/güvenlik görevlerini düzenler."
+    "aciklama": "1 sayılı CBK m.40 ve devamı Adalet Bakanlığı merkez hizmet birimlerini (CİGM, HİGM, Mevzuat GM, CTE GM, Adli Sicil GM, Personel GM, BİGM, Teftiş Kurulu, Strateji Geliştirme vb.) ve BİGM'in UYAP/bilişim/güvenlik görevlerini düzenler.",
+    "maddeler": [
+      {
+        "kanun": "1cbk",
+        "madde": "38"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "39"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "40"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "41"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "42"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "43"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "44"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "45"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "46"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "47"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "48"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "49"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "50"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "51"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "52"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "53"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "54"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "55"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "56"
+      }
+    ]
   },
   {
     "id": "yd-106",
@@ -2450,7 +4121,61 @@
       "Ceza ve Tevkifevleri Genel Müdürlüğü yalnızca hukuk mahkemeleri arasındaki işbölümünü düzenler.",
       "Adli sicil bilgilerinin toplanması ve arşivlenmesi doğrudan Özel Kalem Müdürlüğünün görevidir."
     ],
-    "aciklama": "1 sayılı CBK uyarınca Personel Genel Müdürlüğü adli/idari yargı yazı işleri ve destek personelinin özlük/atama süreçlerini; Ceza ve Tevkifevleri Genel Müdürlüğü ise infaz kurumları ve denetimli serbestlik hizmetlerini yürütür."
+    "aciklama": "1 sayılı CBK uyarınca Personel Genel Müdürlüğü adli/idari yargı yazı işleri ve destek personelinin özlük/atama süreçlerini; Ceza ve Tevkifevleri Genel Müdürlüğü ise infaz kurumları ve denetimli serbestlik hizmetlerini yürütür.",
+    "maddeler": [
+      {
+        "kanun": "1cbk",
+        "madde": "40"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "41"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "42"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "43"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "44"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "45"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "46"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "47"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "48"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "49"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "50"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "51"
+      },
+      {
+        "kanun": "1cbk",
+        "madde": "52"
+      }
+    ]
   },
   {
     "id": "yd-107",
@@ -2544,6 +4269,16 @@
       "Çocuklar hakkında duruşmada karışıklık çıkardıkları gerekçesiyle doğrudan dört güne kadar disiplin hapsi uygulanır.",
       "Duruşma salonunun düzeni ve disiplini yalnızca belediye zabıtası tarafından sağlanır, mahkeme başkanının yetkisi yoktur."
     ],
-    "aciklama": "027 No'lu Genelge ve atıf yaptığı CMK m.183 & m.203 uyarınca (m.180/5 ve m.196/4 istisnaları dışında) adliye ve duruşmalarda ses/görüntü kayıt cihazı kullanılamaz; düzeni bozan dışarı çıkarılır, direnirse avukatlar ve çocuklar hariç 4 güne kadar disiplin hapsi uygulanabilir."
+    "aciklama": "027 No'lu Genelge ve atıf yaptığı CMK m.183 & m.203 uyarınca (m.180/5 ve m.196/4 istisnaları dışında) adliye ve duruşmalarda ses/görüntü kayıt cihazı kullanılamaz; düzeni bozan dışarı çıkarılır, direnirse avukatlar ve çocuklar hariç 4 güne kadar disiplin hapsi uygulanabilir.",
+    "maddeler": [
+      {
+        "kanun": "genelge",
+        "madde": "183"
+      },
+      {
+        "kanun": "genelge",
+        "madde": "203"
+      }
+    ]
   }
 ]
