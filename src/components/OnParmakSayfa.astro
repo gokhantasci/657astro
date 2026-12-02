@@ -5,6 +5,7 @@ import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
 
 interface Props { standalone?: boolean; odak?: 'sinav' | 'canli' | 'arsiv' | 'kriterler'; activeHref?: string; }
 const { standalone = false, odak = 'sinav', activeHref = '/' } = Astro.props;
@@ -12,21 +13,12 @@ const { standalone = false, odak = 'sinav', activeHref = '/' } = Astro.props;
 const site = ayarlar.site.url;
 const path = '/on-parmak/';
 const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
-const title = 'On Parmak Klavye Sınavı ve Çalışma (F ve Q Klavye) | onparmak.657.com.tr';
-const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q on parmak çalışma dersleri ve değerlendirme tutanağı.`;
+const title = 'On Parmak Klavye Sınavı ve Çalışma (F, Q ve E Klavye) | onparmak.657.com.tr';
+const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q/E on parmak çalışma dersleri ve değerlendirme tutanağı.`;
 
-const opNav = [
-  { href: '/', label: '3 Dk Sınav' },
-  { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
-  { href: '/dersler/', label: 'F/Q Dersler' },
-  { href: '/oyunlar/', label: 'Yazma Oyunları' },
-  { href: '/arsiv/', label: '521 Metin Arşivi' },
-  { href: '/zorluk-siralamasi/', label: 'Zorluk Sıralaması' },
-  { href: '/kriterler/', label: 'Kriterler' },
-];
 const Kabuk: any = standalone ? SubdomainLayout : Layout;
 const kabukProps = standalone
-  ? { title, description, canonical: `https://onparmak.657.com.tr${activeHref}`, brand: 'On Parmak Klavye', brandTag: 'KLAVYE · 657', themeVariant: 'onparmak' as const, manifest: '/onparmak-manifest.webmanifest', nav: opNav, keywords: onparmakAnahtarlari }
+  ? { title, description, canonical: `https://onparmak.657.com.tr${activeHref}`, brand: 'On Parmak Klavye', brandTag: 'KLAVYE · 657', themeVariant: 'onparmak' as const, manifest: '/onparmak-manifest.webmanifest', nav: ONPARMAK_NAV, moreNav: ONPARMAK_MORE_NAV, keywords: onparmakAnahtarlari }
   : { title, description, path, keywords: onparmakAnahtarlari };
 
 const yilArsivleri = [
@@ -87,25 +79,36 @@ const jsonLd = [
 <Kabuk {...kabukProps} jsonLd={jsonLd}>
   <header class="portal-sayfa-basligi">
     <div class="container">
-      {!standalone && <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/araclar/">Araçlar</a><span>/</span><span>On Parmak</span></nav>}
-      <div class="dir__head">
-        <h1>On Parmak Klavye Sınavı ve Çalışma</h1>
-        <p>Adalet Bakanlığı PGM ve CTE’nin 2019–2026 yılları arasında yayımladığı <strong>{klavyeOzet.toplamMetin} resmî metin</strong> ve Daktilografi Kitabı dersleriyle birebir sınav ekranında F ve Q klavye çalışın.</p>
-        <p style="margin-top:.75rem">
-          <a href="/dersler/" class="btn btn--quiet">F ve Q Klavye Dersleri (Sıfırdan Öğren) →</a>
-        </p>
+      {standalone ? (
+        <div class="op-crumb"><a href="/">657 / On Parmak</a> / {odak === 'arsiv' ? 'Metin Arşivi' : odak === 'canli' ? 'Canlı Sınav' : odak === 'kriterler' ? 'Kâtiplik Kriterleri' : 'Klavye Sınavı'}</div>
+      ) : (
+        <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/araclar/">Araçlar</a><span>/</span><span>On Parmak</span></nav>
+      )}
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">KLAVYE UYGULAMA SINAVI VE ÇALIŞMA</div>
+          <h1>{odak === 'arsiv' ? 'Resmî sınav metinleri arşivi' : odak === 'canli' ? 'Canlı sınav ve sıralama' : odak === 'kriterler' ? 'Kâtiplik değerlendirme kriterleri' : 'Klavye uygulama sınavı'}</h1>
+          <p>Adalet Bakanlığı PGM ve CTE kriterlerine göre 3 dakika, 90 net kelime barajıyla çalışın.</p>
+        </div>
+        {standalone && (
+          <a class="op-link-accent" href="/">← Ana sayfaya dön</a>
+        )}
       </div>
     </div>
   </header>
 
   <div class="container page op-sayfa" id="op-sinav" data-onparmak data-op-odak={odak} data-gorunum="klasik" data-boyut="orta" data-zen="false">
-    <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Çözülen Sınav & Metin İstatistikleri" birim="sınav" />
-
-    <!-- Üst Kontrol Paneli (M5 Bilişim + Hızlı Parmak tarzı çalışma ayarları) -->
+    <div>
+    <!-- Üst Kontrol Paneli (Kişisel çalışma & Ayarlar modalı) -->
     <section class="panel op-ayarlar" aria-label="Sınav ve çalışma ayarları" data-solid>
+      <div class="op-ph">
+        <span>⌨ Kişisel çalışma</span>
+        <small>{klavyeOzet.toplamMetin} resmî metin</small>
+      </div>
+      <div class="op-card-body">
       <div class="op-ayarlar__satir">
         <div class="op-alan">
-          <label for="op-grup">Metin Arşivi / Ders</label>
+          <label for="op-grup">Metin grubu</label>
           <select id="op-grup" data-op-grup aria-label="Metin grubu">
             {klavyeOzet.gruplar.map((g) => (
               <option value={g.id}>{g.baslik} ({g.adet} metin)</option>
@@ -113,19 +116,64 @@ const jsonLd = [
           </select>
         </div>
         <div class="op-alan">
-          <label for="op-metin">Sınav Metni</label>
+          <label for="op-metin-ara">Çalışma metni</label>
           <div class="op-metin-secici">
             <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-op-onceki-metin aria-label="Önceki metin" title="Önceki metin">◀</button>
-            <select id="op-metin" data-op-metin aria-label="Sınav metni">
-              <option value="0">Metin 1</option>
-            </select>
+            <div class="op-metin-ara-kap" data-op-metin-ara-kap>
+              <input
+                id="op-metin-ara"
+                type="search"
+                class="op-metin-ara"
+                data-op-metin-ara
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="op-metin-liste"
+                aria-label="Çalışma metni ara veya seç"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Metin ara (no veya kelime)..."
+              />
+              <ul id="op-metin-liste" class="op-metin-liste" role="listbox" data-op-metin-liste hidden></ul>
+              <select id="op-metin" data-op-metin aria-hidden="true" tabindex="-1" hidden>
+                <option value="0">Metin 1</option>
+              </select>
+            </div>
             <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-op-sonraki-metin aria-label="Sonraki metin" title="Sonraki metin">▶</button>
+            <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-op-rastgele aria-label="Rastgele metin" title="Rastgele metin">↻</button>
           </div>
         </div>
-        <div class="op-alan op-alan--butonlar">
-          <button type="button" class="btn btn--quiet" data-op-rastgele>Rastgele metin</button>
-          <button type="button" class="btn btn--quiet" data-op-ozel-ac>Özel metin</button>
-          <button type="button" class="btn btn--quiet" data-op-paylas-ac aria-expanded="false">Paylaş 🔗</button>
+      </div>
+
+      <div class="op-two">
+        <div class="op-alan">
+          <label for="op-hizli-sure">Süre</label>
+          <select id="op-hizli-sure" data-op-hizli-sure aria-label="Çalışma süresi">
+            <option value="30">30 saniye</option>
+            <option value="60">1 dakika</option>
+            <option value="120">2 dakika</option>
+            <option value="180" selected>3 dakika (Resmî)</option>
+            <option value="240">4 dakika</option>
+            <option value="300">5 dakika</option>
+            <option value="600">10 dakika</option>
+          </select>
+        </div>
+        <div class="op-alan">
+          <label for="op-hizli-mod">Yazım biçimi</label>
+          <select id="op-hizli-mod" data-op-hizli-mod aria-label="Yazım biçimi">
+            <option value="imlasiz" selected>İmlasız (Resmî)</option>
+            <option value="imlasiz-ozel">İmlasız (Özel)</option>
+            <option value="imlali">İmlalı (Yargıtay / Danıştay / HSK)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="op-alan">
+        <label>Klavye düzeni</label>
+        <div class="op-kb-row" role="group" aria-label="Hızlı klavye düzeni seçimi">
+          <button type="button" class="op-kb-btn" data-op-hizli-klavye="f" aria-pressed="true">F Klavye</button>
+          <button type="button" class="op-kb-btn" data-op-hizli-klavye="q" aria-pressed="false">Q Klavye</button>
+          <button type="button" class="op-kb-btn" data-op-hizli-klavye="e" aria-pressed="false">E Klavye</button>
         </div>
       </div>
 
@@ -166,10 +214,20 @@ const jsonLd = [
         </div>
 
         <div class="op-tamekran-grup">
-          <button type="button" class="btn btn--kucuk op-ayar-ac-btn" data-op-ayar-modal-ac data-op-ayar-ac="calisma" title="Tüm çalışma ve sınav ayarlarını aç">⚙ Ayarlar</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-ozel-ac>Özel metin</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-paylas-ac aria-expanded="false">Paylaş</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-zen aria-pressed="false">Zen Odak</button>
           <button type="button" class="btn btn--quiet btn--kucuk op-tamekran-btn" data-op-tamekran aria-pressed="false">Tam ekran</button>
         </div>
+      </div>
+
+      <div class="op-sep"></div>
+      <div class="op-card-foot">
+        <div class="op-card-foot__sol">
+          <button type="button" class="btn btn--quiet btn--kucuk op-ayar-ac-btn" data-op-ayar-modal-ac data-op-ayar-ac="calisma" title="Tüm çalışma ve sınav ayarlarını aç">⚙ Gelişmiş seçenekler</button>
+        </div>
+        <button type="button" class="op-btn-primary" data-op-hizli-baslat>Çalışmayı başlat →</button>
+      </div>
       </div>
 
       <!-- M5 Bilişim Tarzı 3 Sekmeli Ayarlar Modalı -->
@@ -232,7 +290,7 @@ const jsonLd = [
                   <div class="op-grup-btn" role="group" aria-label="Yazım modu">
                     <button type="button" class="op-pill" data-op-mod="imlasiz" aria-pressed="true">İmlasız (Resmî)</button>
                     <button type="button" class="op-pill" data-op-mod="imlasiz-ozel" aria-pressed="false">İmlasız (Özel)</button>
-                    <button type="button" class="op-pill" data-op-mod="imlali" aria-pressed="false">İmlalı</button>
+                    <button type="button" class="op-pill" data-op-mod="imlali" aria-pressed="false">İmlalı (Yargıtay / Danıştay / HSK)</button>
                   </div>
                 </div>
 
@@ -327,6 +385,7 @@ const jsonLd = [
                   <div class="op-grup-btn" role="group" aria-label="Klavye düzeni">
                     <button type="button" class="op-pill" data-op-klavye-duzen="f" aria-pressed="true">Türkçe F</button>
                     <button type="button" class="op-pill" data-op-klavye-duzen="q" aria-pressed="false">Türkçe Q</button>
+                    <button type="button" class="op-pill" data-op-klavye-duzen="e" aria-pressed="false">Türkçe E</button>
                   </div>
                 </div>
 
@@ -341,11 +400,36 @@ const jsonLd = [
               </div>
 
               <div class="op-modal-blok">
-                <span class="op-modal-etiket">Ekran Görünümü</span>
+                <span class="op-modal-etiket">Yazma Stili (657 Klasik varsayılandır)</span>
                 <div class="op-grup-btn" role="group" aria-label="Görünüm modu">
-                  <button type="button" class="op-pill" data-op-gorunum="klasik" aria-pressed="true">Sınav Ekranı</button>
+                  <button type="button" class="op-pill" data-op-gorunum="klasik" aria-pressed="true">Sınav Ekranı (657 Klasik)</button>
                   <button type="button" class="op-pill" data-op-gorunum="akis" aria-pressed="false">Canlı Harf Takibi</button>
                   <button type="button" class="op-pill" data-op-gorunum="satirici" aria-pressed="false">Satır İçi Odak</button>
+                  <button type="button" class="op-pill" data-op-gorunum="tek-kelime" aria-pressed="false">Tek Kelime</button>
+                  <button type="button" class="op-pill" data-op-gorunum="kayan-satir" aria-pressed="false">Kayan Satır</button>
+                  <button type="button" class="op-pill" data-op-gorunum="rehberli" aria-pressed="false">Rehberli Yazma</button>
+                  <button type="button" class="op-pill" data-op-gorunum="kor" aria-pressed="false">Kör Yazma</button>
+                  <button type="button" class="op-pill" data-op-gorunum="zen" aria-pressed="false">Zen (Serbest)</button>
+                </div>
+              </div>
+
+              <div class="op-modal-ikili">
+                <div class="op-modal-blok">
+                  <span class="op-modal-etiket">Tema</span>
+                  <div class="op-grup-btn" role="group" aria-label="Tema seçimi">
+                    <button type="button" class="op-pill" data-op-tema="light" aria-pressed="true">657 Açık</button>
+                    <button type="button" class="op-pill" data-op-tema="dark" aria-pressed="false">Koyu</button>
+                    <button type="button" class="op-pill" data-op-tema="nord" aria-pressed="false">Nord</button>
+                  </div>
+                </div>
+                <div class="op-modal-blok">
+                  <span class="op-modal-etiket">Yazı Tipi &amp; İmleç</span>
+                  <div class="op-grup-btn" role="group" aria-label="Yazı tipi ve imleç">
+                    <button type="button" class="op-pill" data-op-yazi-tipi="sans" aria-pressed="true">Sistem Sans</button>
+                    <button type="button" class="op-pill" data-op-yazi-tipi="mono" aria-pressed="false">Monospace</button>
+                    <button type="button" class="op-pill" data-op-imlec="line" aria-pressed="true">Çizgi</button>
+                    <button type="button" class="op-pill" data-op-imlec="block" aria-pressed="false">Blok</button>
+                  </div>
                 </div>
               </div>
 
@@ -356,6 +440,7 @@ const jsonLd = [
                   <label class="op-chk"><input type="checkbox" data-op-hatagoster-chk checked /> <span>Yazarken hata vurgula</span></label>
                   <label class="op-chk"><input type="checkbox" data-op-sanalklavye-chk checked /> <span>Sanal klavye ve parmak rehberi</span></label>
                   <label class="op-chk"><input type="checkbox" data-op-ses-chk /> <span>Klavye sesi</span></label>
+            <label class="op-chk"><input type="checkbox" data-op-saat-ses-chk checked /> <span>Kronometre saati sesi</span></label>
                   <label class="op-chk"><input type="checkbox" data-op-silme-kilit-chk /> <span>Silmeyi (Backspace) kilitle</span></label>
                 </div>
               </div>
@@ -371,6 +456,7 @@ const jsonLd = [
         </div>
       </dialog>
     </section>
+    </div>
 
     <!-- Hatalı Kelime Hafızası ve %60+ Benzer Kelime Çalışması -->
     <section class="panel op-hatali-panel" data-op-hatali-panel data-solid hidden aria-labelledby="op-hatali-baslik">
@@ -409,6 +495,8 @@ const jsonLd = [
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-bitir disabled>Bitir</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-sifirla>Sıfırla</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-ses-btn aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-saat-ses-btn aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-zen-cik hidden>Zen’den Çık (Esc)</button>
           <button type="button" class="btn btn--kucuk op-tamekran-cik" data-op-tamekran-cik hidden title="Tam ekrandan çık (Esc)">✕ Tam Ekrandan Çık (Esc)</button>
           <button type="button" class="op-sg4-kapat" data-op-sinav-kapat aria-label="Sınav Modunu Kapat (Esc)" title="Kapat (Esc)">✕</button>
@@ -475,6 +563,8 @@ const jsonLd = [
       <div class="op-kb" data-op-klavye aria-label="Sanal klavye ve on parmak rehberi"></div>
     </section>
 
+    <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Çözülen Sınav & Metin İstatistikleri" birim="sınav" />
+
     <dialog class="op-tamekran-onay op-mod-dialog" data-op-tamekran-onay aria-labelledby="op-tamekran-baslik">
       <div class="op-mod-dialog__ust">
         <h2 id="op-tamekran-baslik">Nasıl başlamak istersiniz?</h2>
@@ -495,6 +585,17 @@ const jsonLd = [
             <strong>Sınav Modu (Güncel Adalet Bakanlığı Görünümü)</strong>
             <small>5’ten geri sayım sonrası süre ve otomatik salon klavye sesi başlar; sınav esnasında doğru/yanlış bilgisi verilmez.</small>
           </span>
+        </label>
+      </div>
+
+      <div class="op-calisma-ayarlar" data-op-calisma-ayarlar-alani>
+        <label class="op-mod-opt">
+          <input type="checkbox" data-op-modal-klavye checked />
+          <span>Sanal klavyeyi göster <small>(Kısayol: Alt+V)</small></span>
+        </label>
+        <label class="op-mod-opt">
+          <input type="checkbox" data-op-calisma-tamekran-chk />
+          <span>Çalışma modunu tam ekranda aç</span>
         </label>
       </div>
 
@@ -534,9 +635,9 @@ const jsonLd = [
       </div>
 
       <form method="dialog" class="op-mod-dialog__alt-btn">
-        <button type="submit" class="btn btn--quiet" value="normal" autofocus>Çalışma Modunda Kal</button>
-        <button type="submit" class="btn btn--quiet" value="tamekran">Çalışma Modu (Tam Ekran)</button>
-        <button type="submit" class="btn op-btn-sinav-baslat" value="sinav">Sınav Modunu Başlat</button>
+        <button type="submit" class="btn btn--quiet" value="vazgec">Vazgeç</button>
+        <button type="submit" class="btn" value="calisma" data-op-modal-calisma-btn autofocus>Çalışma Modunda Kal</button>
+        <button type="submit" class="btn op-btn-sinav-baslat" value="sinav" data-op-modal-sinav-btn hidden>Sınav Modunu Başlat</button>
       </form>
     </dialog>
 
@@ -626,7 +727,12 @@ const jsonLd = [
           <li><strong>Anlam Bütünlüğü:</strong> Yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranı <strong>%25’ten fazla</strong> ise anlam bütünlüğü şartı sağlanmamış sayılır.</li>
           <li><strong>Atlanan Kelime Sınırı:</strong> Ayrı ayrı veya peş peşe toplamda <strong>22 ve üzeri kelime</strong> atlanması halinde yazılan kelime sayısına bakılmaksızın sınav başarısız sayılır.</li>
           <li><strong>Hata Türleri:</strong> Fazla vuruş, eksik vuruş, harf yer değiştirme, karakter hatası, kelime bölme, kelime birleştirme, fazla boşluk ve karışık hata ayrı ayrı tespit edilir.</li>
+          <li><strong>Yargıtay, Danıştay ve HSK (İmlalı Sınav):</strong> Yargıtay, Danıştay ve HSK Personeli Sınav, Atama ve Nakil Yönetmelikleri gereği uygulama sınavlarında <strong>imla kurallarına ve noktalama işaretlerine uyulmak suretiyle (İmlalı)</strong> 3 dakikada yanlışsız en az <strong>90 doğru kelime</strong> şartı aranabilir. Sistemimiz <strong>İmlalı</strong> modda büyük-küçük harf ve tüm noktalama işaretlerini birebir denetler.</li>
         </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <a class="btn btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=danistay-idari' : '/on-parmak/?mod=imlali&sure=180&grup=danistay-idari'}>İmlalı Sınav Başlat (Yargıtay / Danıştay) →</a>
+          <a class="btn btn--quiet btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=hsk-2022' : '/on-parmak/?mod=imlali&sure=180&grup=hsk-2022'}>HSK VHKİ (İmlalı) →</a>
+        </div>
       </div>
     </section>
 
@@ -648,6 +754,7 @@ const jsonLd = [
 .op-sayfa{display:grid;gap:var(--space-lg);}
 .op-ayarlar{padding:var(--space-md) var(--space-lg);display:grid;gap:var(--space-md);}
 .op-ayarlar__satir{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:var(--space-md);align-items:end;}
+.op-iki-sutun .op-ayarlar__satir{grid-template-columns:minmax(0,1fr);}
 .op-alan{display:grid;gap:var(--space-2xs);min-width:0;}
 .op-alan label{font-size:var(--text-xs);font-weight:600;color:var(--color-muted);}
 .op-alan select{width:100%;min-height:44px;}
@@ -685,7 +792,7 @@ const jsonLd = [
 dialog.op-ayar-modal{box-sizing:border-box;inline-size:min(40rem,calc(100% - 1.5rem));max-block-size:min(88svh,720px);margin:auto;padding:0;border:1px solid var(--color-rule);border-radius:var(--radius-lg);background:var(--color-paper);color:var(--color-ink);overflow:hidden;}
 dialog.op-ayar-modal[open]{display:flex;flex-direction:column;}
 dialog.op-ayar-modal:modal{overscroll-behavior:contain;}
-dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(15,23,42,.54);}
+dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(0,0,0,.62);}
 .op-ayar-modal__ust{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--color-rule);flex-shrink:0;}
 .op-ayar-modal__ust h2{margin:0;font-size:var(--text-md);font-weight:700;max-inline-size:none;}
 .op-ayar-modal__kapat{display:inline-grid;place-items:center;min-width:34px;min-height:34px;border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-paper-2);color:var(--color-ink-2);font-size:15px;cursor:pointer;}
@@ -768,7 +875,7 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-sinav-cerceve{display:grid;}
 .op-hedef-kap{position:relative;}
 .op-uygulama-etiket{display:none;}
-.op-hedef{height:210px;overflow-y:auto;padding:var(--space-lg);font-family:var(--font-body);font-size:1.25rem;line-height:1.9;color:var(--color-ink);background:var(--color-paper-2);border-bottom:2px solid var(--color-rule);user-select:none;-webkit-user-select:none;}
+.op-hedef{height:210px;overflow-y:auto;padding:var(--space-lg);font-family:var(--op-type-font,var(--font-body));font-size:1.25rem;line-height:1.9;color:var(--color-ink);background:var(--color-paper-2);border-bottom:2px solid var(--color-rule);user-select:none;-webkit-user-select:none;}
 [data-boyut="kucuk"] .op-hedef,[data-boyut="kucuk"] .op-giris{font-size:1.05rem;}
 [data-boyut="buyuk"] .op-hedef,[data-boyut="buyuk"] .op-giris{font-size:1.5rem;}
 .op-hedef :global(.op-w){display:inline-block;padding:1px 4px;border-radius:4px;margin-right:2px;}
@@ -791,9 +898,16 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-kisayol-ipucu{display:inline-flex;align-items:center;gap:4px;}
 .op-kisayol-ipucu kbd{padding:1px 6px;border:1px solid var(--color-rule-strong);border-radius:4px;background:var(--color-paper-2);font-family:var(--font-outlier);font-size:11px;color:var(--color-ink);}
 
-/* Satır İçi Odak (Hızlı Parmak tarzı metin üzeri yazım) */
+/* Satır İçi Odak & Alternatif Stiller */
 [data-gorunum="satirici"] .op-sahne:not([data-oturum-modu="sinav"]) .op-hedef{height:240px;font-size:1.45rem;line-height:2.05;cursor:text;}
 [data-gorunum="satirici"] .op-sahne:not([data-oturum-modu="sinav"]) .op-giris{min-height:52px;height:52px;resize:none;padding:10px var(--space-md);font-size:var(--text-sm);}
+[data-gorunum="tek-kelime"] .op-sahne:not([data-oturum-modu="sinav"]) .op-hedef{height:auto;min-height:130px;display:grid;place-content:center;text-align:center;gap:6px;}
+.op-hedef :global(.op-tek-kelime){font-size:2.1rem;font-weight:750;color:var(--op-heading,var(--color-ink));}
+.op-hedef :global(.op-tek-sonraki){font-size:.95rem;color:var(--color-muted);}
+[data-gorunum="kayan-satir"] .op-sahne:not([data-oturum-modu="sinav"]) .op-hedef{height:auto;min-height:92px;white-space:nowrap;overflow:hidden;font-family:var(--font-mono,monospace);font-size:1.45rem;line-height:2.2;}
+[data-gorunum="kor"] .op-sahne:not([data-oturum-modu="sinav"]) .op-giris{-webkit-text-security:disc;}
+[data-gorunum="zen"] .op-sahne:not([data-oturum-modu="sinav"]) .op-hedef-kap,
+[data-gorunum="zen"] .op-sahne:not([data-oturum-modu="sinav"]) .op-baraj{display:none;}
 
 /* Zen Odak Modu */
 [data-zen="true"] .op-ayarlar,
@@ -856,7 +970,7 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-sahne[data-oturum-modu="sinav"] .op-sinav-cerceve{width:min(1120px,calc(100% - 96px));max-width:none;margin:0 auto;padding:6px 0 var(--space-lg) 38px;gap:20px;flex:1;}
 .op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{position:relative;display:block;border:2px solid #e4e7eb;border-radius:2px;overflow:visible;background:#fff;box-shadow:none;}
 :global(html[data-theme="dark"]) .op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{background:#19212c;border-color:#2b3646;}
-.op-sahne[data-oturum-modu="sinav"] .op-uygulama-etiket{position:absolute;inset-block-start:-2px;inset-inline-start:-38px;width:38px;height:min(238px,calc(100% + 4px));display:flex;align-items:center;justify-content:center;background:#2fb1c0;color:#fff;border-radius:0 4px 4px 0;font-family:"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 0;user-select:none;}
+.op-sahne[data-oturum-modu="sinav"] .op-uygulama-etiket{position:absolute;top:-2px;left:-38px;right:auto;width:38px;height:min(238px,calc(100% + 4px));display:flex;align-items:center;justify-content:center;background:#2fb1c0;color:#fff;border-radius:4px 0 0 4px;font-family:"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 0;user-select:none;}
 .op-sahne[data-oturum-modu="sinav"] .op-hedef{height:clamp(240px,36vh,420px);overflow:hidden;border-bottom:0;background:transparent;padding:12px 20px;font-family:Arial,Helvetica,sans-serif;font-size:16.5px;line-height:25px;color:#333;text-align:left;text-indent:20px;scrollbar-gutter:stable;}
 :global(html[data-theme="dark"]) .op-sahne[data-oturum-modu="sinav"] .op-hedef{color:#e2e8f0;}
 .op-sahne[data-oturum-modu="sinav"] .op-hedef :global(.op-w){display:inline;padding:0;margin-right:0;border-radius:0;background:none;outline:none;color:inherit;text-decoration:none;}
@@ -868,7 +982,7 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 @media(max-width:768px){
   .op-ayar-satir{grid-template-columns:minmax(0,1fr);}
   .op-sahne[data-oturum-modu="sinav"] .op-sinav-cerceve{width:calc(100% - 16px);padding:4px 6px var(--space-sm) 30px;gap:14px;}
-  .op-sahne[data-oturum-modu="sinav"] .op-uygulama-etiket{inset-inline-start:-28px;width:28px;font-size:12px;height:min(180px,calc(100% + 4px));}
+  .op-sahne[data-oturum-modu="sinav"] .op-uygulama-etiket{left:-28px;right:auto;width:28px;font-size:12px;height:min(180px,calc(100% + 4px));}
   .op-sahne[data-oturum-modu="sinav"] .op-hedef{height:210px;padding:10px 14px;font-size:15.5px;line-height:24px;}
   .op-sahne[data-oturum-modu="sinav"] .op-giris{min-height:175px;padding:10px 14px;font-size:15.5px;line-height:24px;}
   .op-sahne[data-oturum-modu="sinav"] .op-hud__etiket,.op-sahne[data-oturum-modu="sinav"] .op-hud__deger{font-size:17px;}

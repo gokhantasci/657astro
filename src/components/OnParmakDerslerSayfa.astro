@@ -1,0 +1,245 @@
+---
+import SubdomainLayout from '../layouts/SubdomainLayout.astro';
+import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+
+interface Props {
+  baslangicDuzen?: 'f' | 'q' | 'e';
+  canonical?: string;
+}
+
+const {
+  baslangicDuzen = 'f',
+  canonical = 'https://onparmak.657.com.tr/dersler/',
+} = Astro.props;
+
+const dersAnahtarlari = hizmetAnahtarKelimeleri('onparmak-dersler');
+
+const baslikHarita = {
+  f: 'On Parmak F Klavye Dersleri (TS 2117 · 30 Ders)',
+  q: 'On Parmak Q Klavye Dersleri (Türkçe Q · 30 Ders)',
+  e: 'On Parmak E Klavye Dersleri (TSE TS 13771)',
+};
+
+const title =
+  baslangicDuzen === 'f' && canonical === 'https://onparmak.657.com.tr/dersler/'
+    ? 'On Parmak F, Q ve E Klavye Dersleri (Temel Sıra, Üst ve Alt Sıra) | onparmak.657.com.tr'
+    : `${baslikHarita[baslangicDuzen]} | onparmak.657.com.tr`;
+
+const description =
+  'TS 2117 Türk F Klavye, Türkçe Q Klavye ve TS 13771 E Klavye için sıfırdan interaktif on parmak klavye dersleri. Temel sıra, üst sıra, alt sıra, büyük harf ve parmak rehberi.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: title,
+    description,
+    url: canonical,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+  },
+];
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  jsonLd={jsonLd}
+  keywords={dersAnahtarlari}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Dersler</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">ON PARMAK EĞİTİMİ</div>
+          <h1>Klavye dersleri</h1>
+          <p>Doğru teknikle, adım adım on parmak öğren.</p>
+        </div>
+        <div class="dr-duzen" role="group" aria-label="Klavye düzeni seçimi">
+          <button type="button" class={`op-kb-btn ${baslangicDuzen === 'f' ? '' : 'btn--quiet'}`} data-d-duzen="f" aria-pressed={baslangicDuzen === 'f' ? 'true' : 'false'}>F Klavye</button>
+          <button type="button" class={`op-kb-btn ${baslangicDuzen === 'q' ? '' : 'btn--quiet'}`} data-d-duzen="q" aria-pressed={baslangicDuzen === 'q' ? 'true' : 'false'}>Q Klavye</button>
+          <button type="button" class={`op-kb-btn ${baslangicDuzen === 'e' ? '' : 'btn--quiet'}`} data-d-duzen="e" aria-pressed={baslangicDuzen === 'e' ? 'true' : 'false'}>E Klavye</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page dr-sayfa" data-dersler data-baslangic-duzen={baslangicDuzen}>
+    <div class="dr-grid">
+      <!-- Sol sütun: İlerleme + Sade Ders Listesi -->
+      <aside class="dr-sol" aria-label="Eğitim ilerlemesi ve ders listesi">
+        <section class="panel dr-ozet" data-d-ozet data-solid>
+          <div class={`op-ph op-ph--${baslangicDuzen}`} data-d-menu-head>
+            <span>Eğitim ilerlemesi</span>
+            <small data-d-duzey-etiket>Başlangıç Düzeyi</small>
+          </div>
+          <div class="dr-ozet__ic">
+            <div class="dr-ozet__sayilar">
+              <span><strong class="num" data-d-tamam-ders>0 / 30</strong> ders</span>
+              <span class="dr-ozet__ara">·</span>
+              <span><strong class="num" data-d-tamam-seviye>0 / 90</strong> seviye</span>
+            </div>
+            <div class="dr-ozet__meta">
+              <span>Hız: <strong class="num" data-d-ort-dks>—</strong></span>
+              <span>Doğruluk: <strong class="num" data-d-ort-dogruluk>—</strong></span>
+              <span data-d-toplam-yildiz>0 / 270 ★</span>
+            </div>
+            <p class="visually-hidden" data-d-oneri-neden>İlerlemeniz bu tarayıcıda saklanır.</p>
+            <div class="dr-ozet__eylem">
+              <button type="button" class="op-btn-primary dr-devam-btn" data-d-siradaki-eksik>Devam Et →</button>
+              <button type="button" class="op-kb-btn dr-tekrar-btn" data-d-zayif-tekrar hidden>Zayıf Dersler</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel dr-menu" data-solid>
+          <div class="dr-ara-kap">
+            <label class="visually-hidden" for="dr-ara">Ders veya tuş ara</label>
+            <input id="dr-ara" type="search" class="dr-ara" data-d-ara placeholder="Ders veya tuş ara..." autocomplete="off" />
+          </div>
+          <div class="dr-filtre" role="group" aria-label="Ders durumu filtresi">
+            <button type="button" class="dr-filtre-btn" data-d-filtre="tumu" aria-pressed="true">Tümü</button>
+            <button type="button" class="dr-filtre-btn" data-d-filtre="tamam" aria-pressed="false">Tamamlanan</button>
+            <button type="button" class="dr-filtre-btn" data-d-filtre="eksik" aria-pressed="false">Eksik</button>
+          </div>
+          <div class="dr-liste" data-d-liste></div>
+        </section>
+      </aside>
+
+      <!-- Sağ sütun: Odaklı İnteraktif Ders Alanı -->
+      <section class="panel dr-sahne" data-solid aria-label="İnteraktif ders alanı">
+        <div class="dr-sahne__ust">
+          <div class="dr-sahne__baslik">
+            <h2 data-d-baslik>Ders 1: Temel Sıra Tuşları</h2>
+            <p class="dr-aciklama" data-d-aciklama></p>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="op-kb-btn" data-d-ses-toggle aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
+            <button type="button" class="op-kb-btn" data-d-saat-toggle aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
+            <button type="button" class="op-kb-btn" data-d-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
+            <button type="button" class="op-kb-btn dr-sifirla-btn" data-d-sifirla>Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="dr-kontroller">
+          <div class="dr-seviyeler" data-d-seviyeler role="group" aria-label="Ders seviyeleri"></div>
+          <div class="dr-metrik">
+            <span><strong class="num" data-d-dks>0</strong> DKS</span>
+            <span><strong class="num" data-d-dogruluk>%100</strong></span>
+            <span><strong class="num" data-d-hata>0</strong> hata</span>
+            <span class="dr-metrik__sayac" data-d-sayac>Bu seviye · Bugün: 0 · Toplam: 0</span>
+          </div>
+        </div>
+        <div class="dr-bar"><div class="dr-bar__ic" data-d-ilerleme></div></div>
+
+        <div class="dr-hedef" data-d-hedef></div>
+        <div class="dr-giris-kap">
+          <label class="visually-hidden" for="dr-giris">Tuş girişi</label>
+          <input id="dr-giris" class="dr-giris" data-d-giris type="text" autocomplete="off" spellcheck="false" placeholder="Buraya tıklayıp ekrandaki harflere sırayla basın..." />
+        </div>
+
+        <div class="dr-sonuc" data-d-sonuc hidden></div>
+
+        <div class="dr-ipucu" data-d-ipucu></div>
+        <div class="op-kb" data-d-kb aria-label="Parmak rehberli sanal klavye"></div>
+      </section>
+    </div>
+
+    <details class="panel dr-bilgi">
+      <summary>Bilimsel Dayanak: TS 2117 F Klavye &amp; TS 13771 E Klavye</summary>
+      <div class="dr-bilgi__ic">
+        <p><strong>Türkçe F Klavye (TS 2117)</strong>, 1955 yılında İhsan Sıtkı Yener başkanlığındaki komisyon tarafından Türk Dil Kurumu sözlüğündeki 29.934 kelimenin harf ve ikili harf sıklıkları hesaplanarak oluşturulmuştur. <strong>Türkçe E Klavye (TS 13771)</strong> ise Boğaziçi Üniversitesi’nden Prof. Dr. Mahmut Ekşioğlu liderliğinde geliştirilmiş, tüm sesli harflerin sol elde ve <code>E, A, İ, I</code> harflerinin ana orta sıra sol başında toplandığı bilimsel Türkçe standarttır.</p>
+      </div>
+    </details>
+
+    <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Çözülen Sınav & Ders Çalışması" birim="çalışma" />
+  </div>
+
+  <script>import '../scripts/on-parmak-dersler';</script>
+</SubdomainLayout>
+
+<style>
+.dr-sayfa{display:grid;gap:18px;}
+.dr-duzen{display:flex;gap:8px;flex-wrap:wrap;}
+.dr-grid{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:18px;align-items:start;}
+.dr-grid>*{min-width:0;}
+.dr-sol{display:grid;gap:14px;}
+
+.dr-ozet__ic{padding:14px 16px;display:grid;gap:10px;}
+.dr-ozet__sayilar{display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--op-muted);}
+.dr-ozet__sayilar strong{color:var(--op-heading);font-size:15px;}
+.dr-ozet__meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--op-muted);}
+.dr-ozet__meta strong{color:var(--op-fg);}
+.dr-ozet__eylem{display:flex;gap:8px;flex-wrap:wrap;}
+.dr-devam-btn{flex:1;padding:8px 12px !important;font-size:13px !important;}
+.dr-tekrar-btn{padding:7px 10px;font-size:12.5px;}
+
+.dr-ara-kap{padding:10px;border-bottom:1px solid var(--op-line);}
+.dr-ara{width:100%;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);color:var(--op-fg);padding:7px 10px;font-size:13px;}
+.dr-ara:focus{outline:2px solid var(--op-accent);outline-offset:1px;border-color:var(--op-accent);background:var(--op-panel);}
+
+.dr-filtre{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--op-line);}
+.dr-filtre-btn{flex:1 1 0;min-height:28px;padding:2px 6px;border:1px solid var(--op-line);border-radius:5px;background:var(--op-panel);color:var(--op-muted);font-size:12px;cursor:pointer;}
+.dr-filtre-btn[aria-pressed="true"]{background:var(--op-tint);color:var(--op-accent);border-color:var(--op-accent);font-weight:650;}
+
+.dr-liste{display:grid;grid-template-columns:minmax(0,1fr);max-height:420px;overflow-y:auto;overflow-x:hidden;}
+.dr-liste :global(.dr-item){display:flex;align-items:center;gap:8px;width:100%;min-width:0;max-width:100%;text-align:left;padding:10px 12px;background:transparent;border:0;border-bottom:1px solid var(--op-line);color:var(--op-fg);cursor:pointer;}
+.dr-liste :global(.dr-item:last-child){border-bottom:0;}
+.dr-liste :global(.dr-item:hover){background:var(--op-bg);}
+.dr-liste :global(.dr-item.is-active){background:var(--op-tint);color:var(--op-accent);}
+.dr-liste :global(.dr-item__no){font-size:11.5px;color:var(--op-muted);font-variant-numeric:tabular-nums;min-width:20px;}
+.dr-liste :global(.dr-item__ad){flex:1;min-width:0;font-size:13px;font-weight:550;color:var(--op-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dr-liste :global(.dr-item.is-active .dr-item__ad){color:var(--op-accent);font-weight:650;}
+.dr-liste :global(.dr-item__durum){font-size:12px;flex-shrink:0;color:var(--op-muted);}
+.dr-liste :global(.dr-item.is-done .dr-item__durum){color:var(--op-good);font-weight:700;}
+.dr-liste :global(.dr-item.is-weak .dr-item__durum){color:var(--op-ex-fg);font-weight:700;}
+
+.dr-sahne__ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px;border-bottom:1px solid var(--op-line);}
+.dr-sahne__baslik h2{margin:0;font-size:18px;color:var(--op-heading);line-height:1.3;}
+.dr-aciklama{margin:4px 0 0;font-size:13px;color:var(--op-muted);}
+.dr-sifirla-btn{padding:6px 12px;font-size:13px;flex-shrink:0;}
+
+.dr-kontroller{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--op-line);background:var(--op-bg);}
+.dr-seviyeler{display:flex;flex-wrap:wrap;gap:6px;}
+.dr-seviyeler :global(.dr-sev){min-height:30px;padding:4px 11px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);font-size:12.5px;font-weight:550;cursor:pointer;}
+.dr-seviyeler :global(.dr-sev[aria-pressed="true"]){background:var(--op-tint);color:var(--op-accent);border-color:var(--op-accent);font-weight:650;}
+.dr-seviyeler :global(.dr-sev.is-done){border-color:var(--op-good);}
+.dr-seviyeler :global(.dr-sev.is-retry){border-color:var(--op-ex-fg);}
+
+.dr-metrik{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;color:var(--op-muted);}
+.dr-metrik strong{color:var(--op-heading);font-weight:650;}
+.dr-metrik__sayac{font-size:11.5px;color:var(--op-muted);font-variant-numeric:tabular-nums;}
+
+.dr-bar{height:4px;background:var(--op-line);}
+.dr-bar__ic{height:100%;width:0%;background:var(--op-good);transition:width .15s;}
+
+.dr-hedef{padding:26px 22px;font-family:var(--op-type-font,var(--font-body));font-size:1.45rem;line-height:2;letter-spacing:.02em;user-select:none;color:var(--op-heading);}
+.dr-hedef.is-shake{background:color-mix(in srgb,var(--op-bad) 10%,transparent);}
+.dr-hedef :global(.dr-ch--ok){color:var(--op-good);}
+.dr-hedef :global(.dr-ch--cur){background:var(--op-accent);color:#fff;border-radius:3px;padding:0 2px;}
+
+.dr-giris-kap{padding:0 22px 18px;}
+.dr-giris{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);color:var(--op-fg);font-size:15px;}
+.dr-giris:focus{outline:2px solid var(--op-accent);outline-offset:1px;border-color:var(--op-accent);background:var(--op-panel);}
+
+.dr-sonuc{margin:0 22px 16px;padding:12px 14px;background:var(--op-f-bg);color:var(--op-f-fg);border:1px solid var(--op-good);border-radius:6px;font-size:13.5px;}
+.dr-ipucu{padding:8px 20px;text-align:center;font-size:12px;font-weight:550;color:var(--op-muted);border-top:1px solid var(--op-line);}
+
+.dr-bilgi summary{cursor:pointer;padding:12px 18px;font-size:13px;font-weight:600;color:var(--op-accent);}
+.dr-bilgi__ic{padding:0 18px 14px;font-size:13.5px;color:var(--op-muted);line-height:1.6;}
+.dr-bilgi__ic p{margin:0;}
+
+@media(max-width:960px){.dr-grid{grid-template-columns:minmax(0,1fr);}.dr-liste{max-height:220px;}}
+@media(max-width:640px){.dr-hedef{font-size:1.15rem;padding:16px 14px;}.dr-giris-kap{padding:0 14px 12px;}.dr-kontroller{padding:10px 14px;}}
+</style>

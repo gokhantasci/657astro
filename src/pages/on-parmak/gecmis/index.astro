@@ -1,0 +1,17 @@
+---
+const hedef = 'https://onparmak.657.com.tr/gecmis/';
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href={hedef} />
+  <meta http-equiv="refresh" content={`0;url=${hedef}`} />
+  <title>Yönlendiriliyor — On Parmak Çalışma Geçmişi</title>
+  <script is:inline define:vars={{ hedef }}>location.replace(hedef + location.search + location.hash);</script>
+</head>
+<body>
+  <p>On Parmak Çalışma Geçmişine yönlendiriliyorsunuz: <a href={hedef}>{hedef}</a></p>
+</body>
+</html>

@@ -2,7 +2,15 @@ import type { CalismaYontemi } from './klavye-calisma-modlari';
 import { metinIdUret } from './klavye-calisma-modlari';
 import type { YazimModu } from './klavye-degerlendirme';
 
-export type PaylasilanEkranModu = 'klasik' | 'akis' | 'satirici';
+export type PaylasilanEkranModu =
+  | 'klasik'
+  | 'akis'
+  | 'satirici'
+  | 'tek-kelime'
+  | 'kayan-satir'
+  | 'rehberli'
+  | 'kor'
+  | 'zen';
 export type PaylasilanOturumModu = 'calisma' | 'sinav';
 
 export interface PaylasimAyarlari {
@@ -12,7 +20,7 @@ export interface PaylasimAyarlari {
   yazimModu: YazimModu;
   calismaYontemi: CalismaYontemi;
   ekranModu: PaylasilanEkranModu;
-  klavyeDuzeni: 'f' | 'q';
+  klavyeDuzeni: 'f' | 'q' | 'e';
   oturumModu: PaylasilanOturumModu;
   tempoDbk: number;
   silmeKilidi: boolean;
@@ -34,7 +42,16 @@ const YONTEM_GECERLI = new Set<CalismaYontemi>([
   'en-sik-200',
   'en-zor-karma',
 ]);
-const EKRAN_GECERLI = new Set<PaylasilanEkranModu>(['klasik', 'akis', 'satirici']);
+const EKRAN_GECERLI = new Set<PaylasilanEkranModu>([
+  'klasik',
+  'akis',
+  'satirici',
+  'tek-kelime',
+  'kayan-satir',
+  'rehberli',
+  'kor',
+  'zen',
+]);
 
 const YAZIM_KISA_AD: Record<YazimModu, string> = {
   imlasiz: 'İmlasız / Noktalamasız',
@@ -107,7 +124,7 @@ export function paylasimOzeti(ayar: PaylasimAyarlari, metinBaslik: string): stri
     sureStr,
     YAZIM_KISA_AD[ayar.yazimModu],
     ayar.calismaYontemi !== 'standart' ? YONTEM_KISA_AD[ayar.calismaYontemi] : '',
-    ayar.klavyeDuzeni === 'q' ? 'Q Klavye' : 'F Klavye',
+    ayar.klavyeDuzeni === 'q' ? 'Q Klavye' : ayar.klavyeDuzeni === 'e' ? 'E Klavye' : 'F Klavye',
     ayar.oturumModu === 'sinav' ? 'Sınav Modu' : '',
     ayar.silmeKilidi ? 'Silme Kilitli' : '',
   ]
@@ -124,7 +141,10 @@ export function paylasimParamsOku(params: URLSearchParams) {
   const rawEkran = params.get('ekran') as PaylasilanEkranModu | null;
   const ekran = rawEkran && EKRAN_GECERLI.has(rawEkran) ? rawEkran : null;
   const rawKlavye = params.get('klavye')?.toLocaleLowerCase('tr-TR');
-  const klavye = rawKlavye === 'f' || rawKlavye === 'q' ? (rawKlavye as 'f' | 'q') : null;
+  const klavye =
+    rawKlavye === 'f' || rawKlavye === 'q' || rawKlavye === 'e'
+      ? (rawKlavye as 'f' | 'q' | 'e')
+      : null;
   const rawOturum = params.get('oturum')?.toLocaleLowerCase('tr-TR');
   const oturum = rawOturum === 'calisma' || rawOturum === 'sinav' ? (rawOturum as PaylasilanOturumModu) : null;
   const rawTempo = Number(params.get('tempo'));

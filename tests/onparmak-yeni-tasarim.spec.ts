@@ -1,0 +1,176 @@
+import { test, expect } from '@playwright/test';
+
+async function mockApi(page: any) {
+  await page.route('**/_657-servis/api/**', (route: any) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        gys: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        onparmak: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+        secili: { bugun: 0, buHafta: 0, buAy: 0, buYil: 0, toplam: 0 },
+      }),
+    })
+  );
+}
+
+test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', () => {
+  test('Tüm yeni rotalar hatasız yüklenir ve Açık/Koyu/Nord temaları çalışır', async ({ page }) => {
+    await mockApi(page);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
+
+    const rotalar = [
+      '/on-parmak-app/',
+      '/on-parmak-app/sinav/',
+      '/on-parmak-app/hiz-testi/',
+      '/on-parmak-app/egzersizler/',
+      '/on-parmak-app/gecmis/',
+      '/on-parmak-app/dersler/',
+      '/on-parmak-app/dersler/f-klavye/',
+      '/on-parmak-app/dersler/q-klavye/',
+      '/on-parmak-app/dersler/e-klavye/',
+      '/on-parmak-app/arsiv/',
+      '/on-parmak-app/oyunlar/',
+      '/on-parmak-app/zorluk-siralamasi/',
+      '/on-parmak-app/kriterler/',
+    ];
+
+    for (const r of rotalar) {
+      await page.goto(r);
+      await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'onparmak');
+      await expect(page.locator('h1').first()).toBeVisible();
+    }
+
+    // Ana Sayfa'da altta yazma sahnesi görünmemeli; Diğer ▾ menüsü butonun hemen altında açılmalı
+    await page.goto('/on-parmak-app/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://onparmak.657.com.tr/');
+    await expect(page.locator('[data-op-sahne]')).toHaveCount(0);
+
+    const moreBtn = page.locator('.op-tabnav__more-btn');
+    await moreBtn.click();
+    const moreMenu = page.locator('#op-more-menu');
+    await expect(moreMenu).toBeVisible();
+    const [br, mr] = await Promise.all([moreBtn.boundingBox(), moreMenu.boundingBox()]);
+    expect(br && mr).toBeTruthy();
+    expect(Math.abs(mr!.x - br!.x)).toBeLessThan(80);
+    expect(mr!.y).toBeGreaterThanOrEqual(br!.y + br!.height);
+    expect(mr!.y).toBeLessThanOrEqual(br!.y + br!.height + 24);
+    await moreBtn.click();
+
+    // Açık -> Koyu -> Nord tema geçişi
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.locator('[data-sub-tema-btn]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.locator('[data-sub-tema-btn]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'nord');
+    await page.locator('[data-sub-tema-btn]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    // Ana Sayfa searchable metin seçici + Çalışmayı başlat -> /on-parmak-app/sinav/
+    const anaAra = page.locator('[data-ana-metin-ara]');
+    await expect(anaAra).toHaveValue(/^1 - /, { timeout: 15000 });
+    await anaAra.click();
+    await anaAra.fill('15 -');
+    const anaEslesen = page.locator('[data-ana-metin-liste] .op-metin-liste__item').first();
+    await expect(anaEslesen).toContainText('15 -');
+    await anaEslesen.dispatchEvent('mousedown');
+    await page.locator('[data-ana-sure]').selectOption('60');
+    await page.locator('[data-ana-kb="q"]').click();
+    await page.locator('[data-ana-baslat]').click();
+
+    await expect(page).toHaveURL(/\/on-parmak-app\/sinav\/\?/);
+    await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
+    await expect(page.locator('[data-op-metin]')).toHaveValue('14');
+    await expect(page.locator('[data-op-kalan]')).toHaveText('01:00');
+    await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
+
+    // Ana sayfadan Çalışmayı başlat -> sınavdaki Çalışmayı başlat gibi başlangıç modalını açmalı
+    const baslangicModal = page.locator('[data-op-tamekran-onay]');
+    await expect(baslangicModal).toBeVisible();
+    await baslangicModal.getByRole('button', { name: 'Çalışma Modunda Kal' }).click();
+    await expect(baslangicModal).toBeHidden();
+
+    // Sınav sayfasında da searchable metin combobox'ı çalışmalı
+    const metinAra = page.locator('[data-op-metin-ara]');
+    await metinAra.click();
+    await metinAra.fill('3 -');
+    const eslesen = page.locator('[data-op-metin-liste] .op-metin-liste__item').first();
+    await expect(eslesen).toContainText('3 -');
+    await eslesen.dispatchEvent('mousedown');
+    await expect(page.locator('[data-op-metin]')).toHaveValue('2');
+    await expect(page.locator('[data-op-metin-liste]')).toBeHidden();
+
+    // Arşiv sayfasında metin içi kelime araması vurgulu sonuçlar ve doğrudan sınav bağlantısı göstermeli
+    await page.goto('/on-parmak-app/arsiv/');
+    await expect(page.locator('[data-op-sahne]')).toHaveCount(0);
+    await page.locator('[data-ar-ara]').fill('adalet');
+    await expect(page.locator('[data-ar-sonuc-panel]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('[data-ar-sonuc-liste] .ar-sonuc-item').first()).toBeVisible();
+    await expect(page.locator('[data-ar-sonuc-liste] mark').first()).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
+
+  test('Hız Testi (/on-parmak-app/hiz-testi/) satır içi ve Zen modlarında çalışır, geçmişe kaydeder', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/on-parmak-app/hiz-testi/');
+    await expect(page.locator('#htMode')).toBeVisible();
+
+    // Satır üzerinde (Monkeytype) modunda başlat
+    await page.locator('[data-ht-style="satirici"]').click();
+    await page.locator('[data-ht-start]').click();
+    await expect(page.locator('#htInlineStage')).toBeVisible();
+    await page.locator('#htInlineStage').click();
+    await page.keyboard.type('adalet karar ');
+    await page.locator('[data-ht-finish]').click();
+    await expect(page.locator('[data-ht-res-acc]')).toContainText('%');
+
+    // Zen modu: doğruluk '—' olmalı
+    await page.locator('[data-ht-back]').click();
+    await page.locator('#htMode').selectOption('free');
+    await page.locator('[data-ht-start]').click();
+    await page.locator('#htInput').fill('serbest deneme metni');
+    await page.locator('[data-ht-finish]').click();
+    await expect(page.locator('[data-ht-res-acc]')).toHaveText('—');
+
+    // Geçmiş sayfasında kayıt görünmeli
+    await page.goto('/on-parmak-app/gecmis/');
+    await expect(page.locator('[data-g-tablo]')).toContainText('Serbest Yazma (Zen)');
+  });
+
+  test('E Klavye (TS 13771) gerçek parmak rehberli klavyeyi gösterir ve F/Q/E sanal klavyesi hiçbir ekranda taşmaz', async ({ page }) => {
+    await mockApi(page);
+
+    // E Klavye dersler sayfası: gerçek TS 13771 tuş haritası
+    await page.goto('/on-parmak-app/dersler/e-klavye/');
+    await expect(page.locator('[data-d-duzen="e"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.op-kb .op-kb__key[data-key="e"]')).toBeVisible();
+    await expect(page.locator('.op-kb .op-kb__key[data-key="ğ"]')).toBeVisible();
+    await expect(page.locator('.op-kb .op-kb__key[data-key="l"]')).toBeVisible();
+    await expect(page.locator('.op-kb .op-kb__key[data-key="p"]')).toBeVisible();
+
+    // F ve E dersler responsive + taşmasız klavye
+    for (const vp of [
+      { width: 1440, height: 900 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(vp);
+      for (const rota of ['/on-parmak-app/dersler/f-klavye/', '/on-parmak-app/dersler/e-klavye/']) {
+        await page.goto(rota);
+        const check = await page.evaluate(() => {
+          const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+          const kb = document.querySelector('.op-kb')?.getBoundingClientRect();
+          const parent = document.querySelector('.op-kb')?.parentElement?.getBoundingClientRect();
+          const kbOk = !kb || !parent || (kb.left >= parent.left - 1 && kb.right <= parent.right + 1);
+          return { docOverflow, kbOk };
+        });
+        expect(check.docOverflow).toBeLessThanOrEqual(1);
+        expect(check.kbOk).toBe(true);
+      }
+    }
+  });
+});

@@ -1,0 +1,39 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Klavye Hız Testi (WPM, Raw WPM, Zen ve F/Q/E) | onparmak.657.com.tr';
+const description =
+  'Türkçe süreli hız testi, kelime sayısı çalışması, alıntılar, özel metin ve Zen serbest yazma modu. F, Q ve E klavye desteği ile saniye bazlı hız ve tutarlılık analizi.';
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/hiz-testi/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Hız Testi</div>
+      <div class="dir__head">
+        <div class="op-eyebrow">HIZ VE DOĞRULUK ÖLÇÜMÜ</div>
+        <h1>Klavye hız testi</h1>
+        <p>Kendi çalışma biçimini seç.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page" data-op-hiz-root>
+    <p>Hız testi yükleniyor…</p>
+  </div>
+
+  <script>import '../../../scripts/on-parmak-hiz-testi';</script>
+</SubdomainLayout>

@@ -38,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     `Unvanlara göre örnek maaşlar (${sayi(unvanlar.length)} kadrolu, ${sayi(sozlesmeliYazilari.length)} 4/B sözleşmeli, ${sayi(emekliYazilari.length)} emekli ünvanı): ${mutlak('/unvan-maaslari/')}`,
     `Türkiye Kamu Misafirhaneleri Haritası (81 il, ${sayi(misafirhaneSayisi)} tesis): ${mutlak('/kamu-misafirhaneleri/')}`,
     `GYS & İcra Sınav Platformu (${sayi(gysSayisi)} doğrulanmış soru, 35 konu takibi, canlı ortak sınav, baskıya hazır kitapçık): https://gys.657.com.tr/`,
-    `On Parmak Klavye Sınavı Platformu (${sayi(klavyeOzet.toplamMetin)} PGM/CTE/HSK uygulama sınavı ve çalışma metni): https://onparmak.657.com.tr/`,
+    `On Parmak Klavye Sınavı Platformu (${sayi(klavyeOzet.toplamMetin)} PGM/CTE/HSK/MEB metni, F/Q/E TS 13771 30'ar ders, hız testi, 5 oyun, imlalı/imlasız sınav): https://onparmak.657.com.tr/`,
     `UYAP Web Editör (tarayıcıda UDF açma, düzenleme ve yazdırma): https://udf.657.com.tr/`, '',
     `2017–2026 katsayı arşivi ve brüt bileşen hesabı (geçmiş net bordro değildir): ${mutlak('/memur-maas-katsayilari/')}`,
     `Kategorilere göre yazılar: ${mutlak('/yazilar/')}`,

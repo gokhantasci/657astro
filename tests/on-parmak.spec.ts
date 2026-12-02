@@ -101,8 +101,8 @@ test.describe('Resmî Adalet Bakanlığı değerlendirme motoru birim testleri',
 
 test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
   test('sayfa yüklenir, metin arşivi gelir, F/Q klavye ve sınav akışı eksiksiz çalışır', async ({ page }) => {
-    await page.goto('/on-parmak-app/');
-    await expect(page.locator('h1')).toContainText('On Parmak');
+    await page.goto('/on-parmak-app/sinav/');
+    await expect(page.locator('h1')).toContainText('Klavye');
     await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
 
     // 14 grup yüklenmiş olmalı (PGM, CTE, HSK, Daktilografi)
@@ -202,8 +202,10 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
           localStorage.setItem('657:tema', t);
           localStorage.setItem('657:cerez', 'ret');
         }, theme);
-        await page.goto('/on-parmak-app/');
+        await page.goto('/on-parmak-app/sinav/');
         await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
+        expect(await page.locator('main').evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+        await page.goto('/on-parmak-app/');
         expect(await page.locator('main').evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
       });
     }

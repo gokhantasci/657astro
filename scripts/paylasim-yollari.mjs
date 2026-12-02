@@ -22,6 +22,7 @@ export function paylasimHedefi(pathname, yollar) {
 }
 
 const FEED_PATTERN = /^\/(?:feed|rss|comments\/feed|feed\/atom|feed\/rss2|(?:category|tag)\/[^/]+\/feed)\/?$/i;
+const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|oyunlar|canli-sinav|zorluk-siralamasi|kriterler)(?:\/.*)?$/;
 
 export function devMiddlewareKur(server) {
   const yollar = paylasimYollari();
@@ -96,6 +97,27 @@ export function devMiddlewareKur(server) {
           const toplam = Object.values(veri.sayaclar || {}).reduce((acc, s) => acc + (s.toplam || 0), 0);
           res.statusCode = 200;
           res.end(JSON.stringify({ basarili: true, toplam, sayaclar: veri.sayaclar }));
+          return;
+        }
+
+        // 1.5. On Parmak yerel alt-alan adı önizlemesi (onparmak.localhost -> /on-parmak-app/..., /on-parmak-app/ referer'lı alt linkler)
+        const host = String(req.headers.host || '').toLowerCase();
+        const referer = String(req.headers.referer || '');
+        const isStaticOrInternal = yol.startsWith('/@') || yol.startsWith('/__') || yol.startsWith('/src/') || yol.startsWith('/node_modules/') || yol.startsWith('/_astro/') || yol.startsWith('/dosyalar/') || yol.startsWith('/api/') || yol.startsWith('/_657-servis/') || /\.[a-z0-9]{1,8}$/i.test(yol);
+        if (host.startsWith('onparmak.') && !isStaticOrInternal && !yol.startsWith('/on-parmak-app')) {
+          if (!yol.endsWith('/')) {
+            res.statusCode = 301;
+            res.setHeader('Location', yol + '/' + (sorgu ? '?' + sorgu : ''));
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end();
+            return;
+          }
+          req.url = '/on-parmak-app' + yol + (sorgu ? '?' + sorgu : '');
+        } else if (referer.includes('/on-parmak-app/') && !isStaticOrInternal && (yol === '/' || ONPARMAK_ALT_YOLLAR.test(yol))) {
+          res.statusCode = 302;
+          res.setHeader('Location', '/on-parmak-app' + (yol.endsWith('/') ? yol : yol + '/') + (sorgu ? '?' + sorgu : ''));
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+          res.end();
           return;
         }
 

@@ -70,7 +70,7 @@ test('onparmak tarayıcıda hatalı kelime paneli, En Sık 200 ve En Zor Karma m
     );
   });
 
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-hatali-panel]')).toBeVisible();
   await expect(page.locator('[data-op-hatali-liste]')).toContainText('sakarya');
   await expect(page.locator('[data-op-ayar-modal]')).toBeHidden();
@@ -142,9 +142,9 @@ test('onparmak zorluk sıralaması ve /arsiv/ Zen Odak tam genişlik', async ({ 
   const sonPuan = Number(await page.locator('[data-zr-satir]').last().locator('td').nth(3).textContent());
   expect(ilkPuan).toBeGreaterThan(sonPuan);
 
-  // /arsiv/ Zen Odak modunda sayfa daralmamalı
+  // /sinav/ Zen Odak modunda sayfa daralmamalı
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/on-parmak-app/arsiv/');
+  await page.goto('/on-parmak-app/sinav/');
   const normalWidth = await page.locator('[data-op-sahne]').evaluate((el) => el.getBoundingClientRect().width);
   await page.locator('[data-op-zen]').click();
   const zenWidth = await page.locator('[data-op-sahne]').evaluate((el) => el.getBoundingClientRect().width);
@@ -197,7 +197,7 @@ test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı 
     Object.defineProperty(window, 'speechSynthesis', { value: fakeSynth, configurable: true });
   });
 
-  await page.goto('/on-parmak-app/arsiv/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
   await page.locator('[data-op-ayar-modal-ac]').click();
   await page.locator('[data-op-yontem="dikte"]').click();
@@ -241,7 +241,7 @@ test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı 
 test('onparmak kompakt ayar çubuğu, 3 sekmeli M5 tarzı Ayarlar modalı ve sıfırlama eksiksiz çalışır', async ({ page }) => {
   await mockOnParmakApi(page);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 10000 });
 
   // Varsayılan görünüm: kompakt özet çubuğu görünür, ayar modalı kapalıdır

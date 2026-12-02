@@ -90,12 +90,12 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   await expect(page.locator('aside a[href="/?secim=sube-muduru-merkez&baslat=1"]').first()).toBeVisible();
 });
 
-test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arşiv yüklemesi, 90 kelime barajı ve canlı sınav', async ({ page }) => {
-  await page.goto('/on-parmak-app/');
+test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/sinav/): light tema, arşiv yüklemesi, 90 kelime barajı ve canlı sınav', async ({ page }) => {
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'onparmak');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.sub-brand__badge')).toHaveText('KLAVYE · 657');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://onparmak.657.com.tr/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://onparmak.657.com.tr/sinav/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/onparmak-manifest.webmanifest');
   await expect(page.locator('[data-op-baraj-metin]')).toContainText('90');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 10000 });
@@ -107,7 +107,7 @@ test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arş
 });
 
 test('On Parmak odakta mod seçimini sorar ve normal görünümde yazmaya döner', async ({ page }) => {
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
   const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
@@ -136,7 +136,7 @@ test('On Parmak tam ekran onayı tarayıcı engellerse sayfa içi tam ekrana ge�
     });
   });
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
   const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
@@ -158,7 +158,7 @@ test('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve 
       value: () => Promise.reject(new DOMException('Test', 'NotAllowedError')),
     });
   });
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
 
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
@@ -252,7 +252,7 @@ test('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bi
     });
   });
 
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
   const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });
@@ -305,7 +305,7 @@ test('On Parmak sonuç tutanağı çift hesap, grafik, klavye ısı haritası, p
     });
   });
 
-  await page.goto('/on-parmak-app/');
+  await page.goto('/on-parmak-app/sinav/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
   const onay = page.getByRole('dialog', { name: 'Nasıl başlamak istersiniz?' });

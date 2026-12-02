@@ -56,7 +56,7 @@ VHKİ adayları için **09 Ocak 2027** tarihinde yapılacak uygulamalı klavye s
 
 ## Adaylar İçin Hazırlık Araçları (657.com.tr)
 
-- HSK VHKİ imlalı klavye sınavına hazırlanmak ve geçmiş HSK metinlerini **İmlalı (noktalamalı/büyük harfli)** modda denemek için [**On Parmak Klavye Sınavı (onparmak.657.com.tr)**](https://onparmak.657.com.tr/) platformunu ve [**2020 HSK Uygulamalı Sınav Metinleri**](/2020-yili-hsk-uygulamali-sinav-metinleri/) arşivini kullanabilirsiniz.
+- HSK VHKİ imlalı klavye sınavına hazırlanmak ve geçmiş HSK metinlerini **İmlalı (noktalamalı/büyük harfli)** modda denemek için [**On Parmak Klavye Sınavı — İmlalı Mod (onparmak.657.com.tr)**](https://onparmak.657.com.tr/sinav/?mod=imlali) platformunu ve [**2020 HSK Uygulamalı Sınav Metinleri**](/2020-yili-hsk-uygulamali-sinav-metinleri/) arşivini kullanabilirsiniz.
 - Sözlü mülakat aşamasına hazırlanmak için [**Çıkmış Mülakat Soruları**](/cikmis-mulakat-sorulari/) havuzundan Atatürk İlkeleri, genel kültür ve hukuk kartlarını tekrar edebilirsiniz.
 - Atanacağınız 9’uncu derece **VHKİ** veya **İstatistikçi** kadrosunun güncel net maaşını hesaplamak için [**Kadrolu Memur Maaş Hesaplama**](/memur-maas-hesaplama/) aracını ve önceki [**HSK 2026 yılı 37 kadrolu ve sözleşmeli personel alımı**](/2026-yili-hsk-37-kadrolu-ve-sozlesmeli-personel-alimi-basvuru-tarihleri-ve-sekli/) duyurumuzu inceleyebilirsiniz.
 

@@ -1,4 +1,136 @@
 ---
-import OnParmakSayfa from '../../../components/OnParmakSayfa.astro';
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import klavyeOzet from '../../../data/klavye-ozet.json';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · 521 Metin) | onparmak.657.com.tr';
+const description = `Adalet Bakanlığı PGM, CTE ve HSK’nın 2019–2026 yılları arasında yayımladığı ${klavyeOzet.toplamMetin} resmî zabıt kâtipliği sınav metni ve çalışma paketleri.`;
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+
+const yilSayfalari = [
+  { yil: '2026', ad: '2026 PGM & CTE Sınav Metinleri (60 Metin)', yol: 'https://657.com.tr/2026-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
+  { yil: '2025', ad: '2025 PGM Görevde Yükselme Metinleri', yol: 'https://657.com.tr/2025-yili-zabit-katibi-uygulamali-sinav-metinleri/' },
+  { yil: '2023', ad: '2023 PGM & CTE Sınav Metinleri (60 Metin)', yol: 'https://657.com.tr/2023-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
+  { yil: '2022', ad: '2022 PGM, CTE & HSK Sınav Metinleri (70 Metin)', yol: 'https://657.com.tr/2022-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
+  { yil: '2021', ad: '2021 PGM & CTE Sınav Metinleri (190 Metin)', yol: 'https://657.com.tr/2021-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
+  { yil: '2020', ad: '2020 HSK VHKİ Sınav Metinleri (10 Metin)', yol: 'https://657.com.tr/2020-yili-hsk-uygulamali-sinav-metinleri/' },
+  { yil: '2019', ad: '2019 CTE Sınav Metinleri (30 Metin)', yol: 'https://657.com.tr/2019-yili-cte-uygulamali-sinav-metinleri/' },
+];
 ---
-<OnParmakSayfa standalone={true} odak="arsiv" activeHref="/arsiv/"/>
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/arsiv/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Metin Arşivi</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">RESMÎ SINAV METİNLERİ</div>
+          <h1>Metin arşivi</h1>
+          <p>2019–2026 yıllarına ait {klavyeOzet.toplamMetin} resmî PGM, CTE, HSK ve özel çalışma metni.</p>
+        </div>
+        <div class="ar-ara-kap">
+          <label class="visually-hidden" for="ar-ara">Arşivde metin veya kelime ara</label>
+          <input id="ar-ara" type="search" class="ar-ara" data-ar-ara placeholder="Metin içi kelime veya grup ara..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page ar-sayfa" data-op-arsiv-root>
+    <section class="panel" data-ar-sonuc-panel data-solid hidden>
+      <div class="op-ph">
+        <span>Metin içi arama sonuçları</span>
+        <small data-ar-sonuc-sayac></small>
+      </div>
+      <div class="ar-sonuc-liste" data-ar-sonuc-liste></div>
+    </section>
+    <section class="panel" data-solid>
+      <div class="op-ph">
+        <span>Metin koleksiyonları</span>
+        <small>{klavyeOzet.gruplar.length} grup · {klavyeOzet.toplamMetin} metin</small>
+      </div>
+      <div class="op-ogrenme-liste" data-ar-gruplar>
+        {klavyeOzet.gruplar.map((g) => (
+          <div class="ar-grup" data-ar-grup-id={g.id} data-ar-grup-ad={g.baslik}>
+            <div class="ar-grup__satir">
+              <span class="op-ogrenme-ico op-ogrenme-ico--exm" aria-hidden="true">▤</span>
+              <div class="op-ogrenme-item__metin">
+                <strong>{g.baslik}</strong>
+                <small>{g.adet} çalışma metni</small>
+              </div>
+              <div class="ar-grup__eylem">
+                <button type="button" class="op-kb-btn ar-btn-kucuk" data-ar-ac={g.id} aria-expanded="false">Metinleri gör</button>
+                <a class="op-btn-primary ar-btn-kucuk" href={`/sinav/?grup=${g.id}`}>Çalış →</a>
+              </div>
+            </div>
+            <div class="ar-grup__ic" data-ar-ic={g.id} hidden></div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel" data-solid>
+      <div class="op-ph">
+        <span>Yıllara göre resmî arşiv yazıları</span>
+        <small>657.com.tr</small>
+      </div>
+      <div class="op-ogrenme-liste">
+        {yilSayfalari.map((y) => (
+          <a class="op-ogrenme-item" href={y.yol} target="_blank" rel="noopener">
+            <span class="op-ogrenme-ico op-ogrenme-ico--exm">{y.yil.slice(2)}</span>
+            <span class="op-ogrenme-item__metin">
+              <strong>{y.ad}</strong>
+              <small>Tam metin inceleme ve PDF / indirme bağlantıları</small>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>import '../../../scripts/on-parmak-arsiv';</script>
+</SubdomainLayout>
+
+<style>
+.ar-sayfa{display:grid;gap:18px;}
+.ar-ara-kap{min-width:240px;max-width:320px;width:100%;}
+.ar-ara{width:100%;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);padding:9px 12px;font-size:14px;}
+.ar-ara:focus{outline:2px solid var(--op-accent);outline-offset:1px;border-color:var(--op-accent);}
+.ar-grup{border-bottom:1px solid var(--op-line);}
+.ar-grup:last-child{border-bottom:0;}
+.ar-grup__satir{display:flex;align-items:center;gap:13px;padding:13px 16px;background:var(--op-panel);}
+.ar-grup__eylem{display:flex;gap:8px;align-items:center;flex-shrink:0;flex-wrap:wrap;}
+.ar-btn-kucuk{padding:6px 12px !important;font-size:13px !important;text-decoration:none;display:inline-flex;align-items:center;}
+.ar-grup__ic{padding:10px 16px 14px;background:var(--op-bg);border-top:1px solid var(--op-line);display:grid;gap:8px;}
+.ar-grup__ic :global(.ar-metin-grid){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;}
+.ar-grup__ic :global(.ar-metin-link){display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);text-decoration:none;font-size:13px;}
+.ar-grup__ic :global(.ar-metin-link:hover){border-color:var(--op-accent);background:var(--op-tint);color:var(--op-accent);}
+.ar-grup__ic :global(.ar-metin-link small){color:var(--op-muted);font-size:11.5px;flex-shrink:0;}
+.ar-grup__ic :global(.ar-indir-satir){display:flex;justify-content:flex-end;}
+.ar-sonuc-liste{display:grid;}
+.ar-sonuc-liste :global(.ar-sonuc-item){display:grid;gap:4px;padding:12px 16px;border-bottom:1px solid var(--op-line);text-decoration:none;color:var(--op-fg);background:var(--op-panel);}
+.ar-sonuc-liste :global(.ar-sonuc-item:last-child){border-bottom:0;}
+.ar-sonuc-liste :global(.ar-sonuc-item:hover){background:var(--op-tint);}
+.ar-sonuc-liste :global(.ar-sonuc-ust){display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.ar-sonuc-liste :global(.ar-sonuc-ust strong){font-size:13.5px;color:var(--op-heading);}
+.ar-sonuc-liste :global(.ar-sonuc-ust small){font-size:12px;color:var(--op-muted);}
+.ar-sonuc-liste :global(.ar-sonuc-ozet){font-size:13px;color:var(--op-muted);line-height:1.5;}
+.ar-sonuc-liste :global(mark){background:var(--op-ex-bg);color:var(--op-heading);padding:0 3px;border-radius:3px;font-weight:600;}
+@media(max-width:700px){
+  .ar-ara-kap{max-width:none;}
+  .ar-grup__satir{flex-wrap:wrap;}
+  .ar-grup__eylem{width:100%;justify-content:flex-end;}
+}
+</style>

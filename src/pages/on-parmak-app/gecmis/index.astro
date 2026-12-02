@@ -1,0 +1,116 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Çalışma Geçmişi ve Kişisel Rekorlar (F, Q ve E) | onparmak.657.com.tr';
+const description =
+  'Tarayıcınızda güvenle saklanan F, Q ve E klavye sınavı ve hız testi geçmişiniz, çalışma detayları, zayıf tuş analizi ve CSV dışa aktarma.';
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/gecmis/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Geçmiş</div>
+      <div class="dir__head">
+        <div class="op-eyebrow">YEREL İSTATİSTİK · F / Q / E BAĞIMSIZ TAKİP</div>
+        <h1>Çalışma geçmişi</h1>
+        <p>Bu tarayıcıda saklanan kişisel denemeler, hız gelişimi ve satır bazlı çalışma detayları.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page" style="display:grid;gap:18px" data-op-gecmis-root>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <div class="op-kb-row" role="group" aria-label="Klavye düzeni" style="margin:0">
+          <button type="button" class="op-kb-btn" data-g-kb="all" aria-pressed="false">Tümü</button>
+          <button type="button" class="op-kb-btn" data-g-kb="f" aria-pressed="true">F Klavye</button>
+          <button type="button" class="op-kb-btn" data-g-kb="q" aria-pressed="false">Q Klavye</button>
+          <button type="button" class="op-kb-btn" data-g-kb="e" aria-pressed="false">E Klavye</button>
+        </div>
+        <select aria-label="Çalışma türü filtresi" data-g-tur style="border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);padding:7px 10px;font-size:13.5px">
+          <option value="all">Tüm türler</option>
+          <option value="sinav">Sınav</option>
+          <option value="calisma">Çalışma</option>
+          <option value="hiz">Hız Testi</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn--quiet btn--kucuk" data-g-csv>CSV İndir</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-g-temizle>Geçmişi Temizle</button>
+      </div>
+    </div>
+
+    <div class="op-g-ozet" data-g-ozet></div>
+
+    <section class="panel" data-solid>
+      <div class="op-ph"><span>Hız gelişimi</span><small data-g-grafik-not>Son 20 çalışma</small></div>
+      <div style="padding:16px 18px" data-g-grafik></div>
+    </section>
+
+    <section class="panel" data-solid data-g-zayif-kart hidden>
+      <div class="op-ph">
+        <span>En çok hata yapılan tuşlar</span>
+        <a href="/egzersizler/" style="font-size:12.5px;color:var(--op-accent);text-decoration:none;font-weight:600">Zayıf tuş çalış →</a>
+      </div>
+      <div style="padding:14px 18px" data-g-zayif></div>
+    </section>
+
+    <section class="panel" data-solid>
+      <div class="op-ph">
+        <span>Kayıtlı çalışmalar</span>
+        <small>Ayrıntı için bir satıra tıklayın</small>
+      </div>
+      <div style="padding:14px 18px" data-g-tablo></div>
+    </section>
+  </div>
+
+  <script>import '../../../scripts/on-parmak-gecmis';</script>
+</SubdomainLayout>
+
+<style>
+.op-g-ozet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.op-g-ozet :global(.op-g-stat){padding:14px 12px;border:1px solid var(--op-line);border-radius:8px;background:var(--op-panel);text-align:center;}
+.op-g-ozet :global(.op-g-stat small){display:block;font-size:12px;color:var(--op-muted);}
+.op-g-ozet :global(.op-g-stat strong){display:block;font-size:24px;color:var(--op-heading);margin-top:4px;font-variant-numeric:tabular-nums;}
+.op-g-ozet :global(.op-g-stat span){display:block;font-size:11.5px;color:var(--op-muted);margin-top:2px;}
+
+:global(.op-g-row){cursor:pointer;transition:background .12s;}
+:global(.op-g-row:hover){background:var(--op-bg);}
+:global(.op-g-row.is-open){background:var(--op-tint);}
+:global(.op-g-detay-row td){padding:0 !important;border-bottom:1px solid var(--op-line);background:var(--op-bg);}
+:global(.op-g-detay){padding:14px 16px;display:grid;gap:12px;}
+:global(.op-g-meta){display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12.5px;}
+:global(.op-g-chip){display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--op-line);background:var(--op-panel);color:var(--op-fg);font-size:12px;}
+:global(.op-g-chip--ok){border-color:rgba(22,163,74,.35);color:var(--op-good);}
+:global(.op-g-chip--bad){border-color:rgba(220,38,38,.35);color:var(--op-bad);}
+:global(.op-g-grid){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+:global(.op-g-mini){padding:9px 10px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);text-align:center;}
+:global(.op-g-mini small){display:block;font-size:11.5px;color:var(--op-muted);}
+:global(.op-g-mini strong){display:block;font-size:16px;color:var(--op-heading);margin-top:2px;font-variant-numeric:tabular-nums;}
+:global(.op-g-hatalar){display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+:global(.op-g-hata){font-size:12.5px;padding:3px 8px;border-radius:5px;border:1px solid var(--op-line);background:var(--op-panel);color:var(--op-fg);}
+:global(.op-g-hata del){color:var(--op-bad);text-decoration:line-through;margin-right:4px;}
+:global(.op-g-hata ins){color:var(--op-good);text-decoration:none;font-weight:600;}
+:global(.op-g-tus-list){display:flex;flex-wrap:wrap;gap:8px;}
+:global(.op-g-tus){display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);font-size:13px;}
+:global(.op-g-tus kbd){font-family:var(--font-mono,monospace);font-weight:700;color:var(--op-heading);}
+:global(.op-g-tus span){font-size:11.5px;color:var(--op-muted);}
+:global(.op-g-aksiyon){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px solid var(--op-line);}
+
+@media(max-width:768px){
+  .op-g-ozet,:global(.op-g-grid){grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+</style>

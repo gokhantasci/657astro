@@ -1,0 +1,371 @@
+---
+import SubdomainLayout from '../layouts/SubdomainLayout.astro';
+import klavyeOzet from '../data/klavye-ozet.json';
+import { ayarlar } from '../lib/settings';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
+
+const site = ayarlar.site.url;
+const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
+const title = 'On Parmak Klavye Sınavı ve Çalışma (F, Q ve E Klavye) | onparmak.657.com.tr';
+const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q/E on parmak çalışma dersleri ve hız testi.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '657.com.tr On Parmak Klavye Sınavı ve Çalışma',
+    description,
+    url: 'https://onparmak.657.com.tr/',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    author: { '@id': `${site}/#kurucu` },
+    publisher: { '@id': `${site}/#kurulus` },
+  },
+];
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={onparmakAnahtarlari}
+  jsonLd={jsonLd}
+>
+  <script is:inline>
+    (function(){
+      var q=location.search;
+      if(q&&/[?&](?:id|grup|yontem|ekran|sure|mod|calis)=/.test(q)){
+        var base=location.pathname.indexOf('/on-parmak-app')===0?'/on-parmak-app/sinav/':'/sinav/';
+        location.replace(base+q+location.hash);
+      }
+    })();
+  </script>
+
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb">657 / On Parmak</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">ÜCRETSİZ KLAVYE EĞİTİMİ</div>
+          <h1>On Parmak Klavye</h1>
+          <p>Öğren. Çalış. Hızlan.</p>
+        </div>
+        <div class="op-hero__tiles" aria-label="Klavye dersleri hızlı erişim">
+          <a class="op-ogrenme-ico op-ogrenme-ico--f" href="/dersler/f-klavye/" title="F Klavye Dersleri">F</a>
+          <a class="op-ogrenme-ico op-ogrenme-ico--q" href="/dersler/q-klavye/" title="Q Klavye Dersleri">Q</a>
+          <a class="op-ogrenme-ico op-ogrenme-ico--e" href="/dersler/e-klavye/" title="E Klavye Dersleri">E</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page" data-op-ana>
+    <section class="op-ana-sayac" data-platform-sayac="onparmak" aria-label="Yazılan metin istatistikleri">
+      <div class="op-ana-sayac__kart">
+        <span class="op-ana-sayac__etiket">Bugün</span>
+        <strong class="op-ana-sayac__deger num" data-ps-bugun>0</strong>
+        <small>yazılan metin</small>
+      </div>
+      <div class="op-ana-sayac__kart">
+        <span class="op-ana-sayac__etiket">Bu Hafta</span>
+        <strong class="op-ana-sayac__deger num" data-ps-hafta>0</strong>
+        <small>yazılan metin</small>
+      </div>
+      <div class="op-ana-sayac__kart">
+        <span class="op-ana-sayac__etiket">Bu Ay</span>
+        <strong class="op-ana-sayac__deger num" data-ps-ay>0</strong>
+        <small>yazılan metin</small>
+      </div>
+      <div class="op-ana-sayac__kart">
+        <span class="op-ana-sayac__etiket">Bu Yıl</span>
+        <strong class="op-ana-sayac__deger num" data-ps-yil>0</strong>
+        <small>yazılan metin</small>
+      </div>
+      <div class="op-ana-sayac__kart op-ana-sayac__kart--toplam">
+        <span class="op-ana-sayac__etiket">Tüm Zamanlar</span>
+        <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
+        <small>toplam metin</small>
+      </div>
+    </section>
+
+    <div class="op-iki-sutun">
+      <!-- Sol Sütun: Kişisel çalışma -->
+      <section class="panel op-ayarlar" aria-label="Kişisel çalışma ayarları" data-solid>
+        <div class="op-ph">
+          <span>⌨ Kişisel çalışma</span>
+          <small>{klavyeOzet.toplamMetin} resmî metin</small>
+        </div>
+        <div class="op-card-body">
+          <div class="op-alan">
+            <label for="op-ana-grup">Metin grubu</label>
+            <select id="op-ana-grup" data-ana-grup aria-label="Metin grubu">
+              {klavyeOzet.gruplar.map((g) => (
+                <option value={g.id}>{g.baslik} ({g.adet} metin)</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="op-alan">
+            <label for="op-ana-metin-ara">Çalışma metni</label>
+            <div class="op-metin-secici">
+              <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-ana-onceki aria-label="Önceki metin" title="Önceki metin">◀</button>
+              <div class="op-metin-ara-kap">
+                <input
+                  id="op-ana-metin-ara"
+                  type="search"
+                  class="op-metin-ara"
+                  data-ana-metin-ara
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="op-ana-metin-liste"
+                  aria-label="Çalışma metni ara veya seç"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Metin ara (no veya kelime)..."
+                />
+                <ul id="op-ana-metin-liste" class="op-metin-liste" role="listbox" data-ana-metin-liste hidden></ul>
+              </div>
+              <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-ana-sonraki aria-label="Sonraki metin" title="Sonraki metin">▶</button>
+              <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-ana-rastgele aria-label="Rastgele metin" title="Rastgele metin">↻</button>
+            </div>
+          </div>
+
+          <div class="op-two">
+            <div class="op-alan">
+              <label for="op-ana-sure">Süre</label>
+              <select id="op-ana-sure" data-ana-sure aria-label="Süre">
+                <option value="30">30 saniye</option>
+                <option value="60">1 dakika</option>
+                <option value="120">2 dakika</option>
+                <option value="180" selected>3 dakika (Resmî)</option>
+                <option value="240">4 dakika</option>
+                <option value="300">5 dakika</option>
+                <option value="600">10 dakika</option>
+              </select>
+            </div>
+            <div class="op-alan">
+              <label for="op-ana-mod">Yazım biçimi</label>
+              <select id="op-ana-mod" data-ana-mod aria-label="Yazım biçimi">
+                <option value="imlasiz" selected>İmlasız (Resmî)</option>
+                <option value="imlasiz-ozel">İmlasız (Özel)</option>
+                <option value="imlali">İmlalı (Yargıtay / Danıştay / HSK)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="op-alan">
+            <label>Klavye düzeni</label>
+            <div class="op-kb-row" role="group" aria-label="Klavye düzeni">
+              <button type="button" class="op-kb-btn" data-ana-kb="f" aria-pressed="true">F Klavye</button>
+              <button type="button" class="op-kb-btn" data-ana-kb="q" aria-pressed="false">Q Klavye</button>
+              <button type="button" class="op-kb-btn" data-ana-kb="e" aria-pressed="false">E Klavye</button>
+            </div>
+          </div>
+
+          <details class="op-ana-gelismis">
+            <summary data-ana-gelismis-ozet>Gelişmiş seçenekler · 657 Klasik (varsayılan)</summary>
+            <div class="op-ana-gelismis__ic">
+              <div class="op-two">
+                <div class="op-alan">
+                  <label for="op-ana-ekran">Yazma stili</label>
+                  <select id="op-ana-ekran" data-ana-ekran>
+                    <option value="klasik" selected>657 Klasik (varsayılan)</option>
+                    <option value="akis">Canlı Harf Takibi</option>
+                    <option value="satirici">Satır İçi Odak</option>
+                    <option value="tek-kelime">Tek Kelime</option>
+                    <option value="kayan-satir">Kayan Satır</option>
+                    <option value="rehberli">Rehberli Yazma</option>
+                    <option value="kor">Kör Yazma</option>
+                    <option value="zen">Zen (Serbest)</option>
+                  </select>
+                </div>
+                <div class="op-alan">
+                  <label for="op-ana-yontem">Çalışma yöntemi</label>
+                  <select id="op-ana-yontem" data-ana-yontem>
+                    <option value="standart" selected>Süreli Deneme</option>
+                    <option value="tamamla">Metni Bitirme ↑</option>
+                    <option value="blok">Parça Parça (15)</option>
+                    <option value="zor">Zor Kelimeler</option>
+                    <option value="sik-kelime">Sık Kelime Akışı</option>
+                    <option value="zayif-tus">Zayıf Tuşlarım</option>
+                    <option value="hece">Hece &amp; Ritim</option>
+                    <option value="hatasiz">Hatasız Ritim</option>
+                    <option value="dikte">Sesli Dikte</option>
+                    <option value="en-sik-200">En Sık 200 Kelime</option>
+                    <option value="en-zor-karma">En Zor Karma</option>
+                  </select>
+                </div>
+              </div>
+              <label class="op-ana-chk">
+                <input type="checkbox" data-ana-sinav />
+                <span>Sınav simülasyonu (resmî klasik görünüm, 5 sn geri sayım)</span>
+              </label>
+              <label class="op-ana-chk">
+                <input type="checkbox" data-ana-sanal-klavye checked />
+                <span>Sanal klavye rehberini göster (Kısayol: Alt+V)</span>
+              </label>
+              <div class="op-alan">
+                <label for="op-ana-ozel">Özel metin (isteğe bağlı)</label>
+                <textarea id="op-ana-ozel" rows="3" data-ana-ozel placeholder="Kendi çalışma metninizle başlamak için buraya yapıştırın (en az 5 kelime)..."></textarea>
+              </div>
+            </div>
+          </details>
+
+          <div class="op-sep"></div>
+          <div class="op-card-foot">
+            <small class="op-ana-not">Ücretsiz · Tarayıcıda saklanır</small>
+            <button type="button" class="op-btn-primary" data-ana-baslat>Çalışmayı başlat →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sağ Sütun: Öğrenme ve gelişim + Resmî sınav metinleri -->
+      <div class="op-sag-sutun">
+        <aside class="panel" aria-label="Öğrenme ve gelişim">
+          <div class="op-ph op-ph--f">
+            <span>Öğrenme ve gelişim</span>
+          </div>
+          <div class="op-ogrenme-liste">
+            <a class="op-ogrenme-item" href="/dersler/f-klavye/">
+              <span class="op-ogrenme-ico op-ogrenme-ico--f">F</span>
+              <span class="op-ogrenme-item__metin"><strong>F Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 30 ders</small></span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <a class="op-ogrenme-item" href="/dersler/q-klavye/">
+              <span class="op-ogrenme-ico op-ogrenme-ico--q">Q</span>
+              <span class="op-ogrenme-item__metin"><strong>Q Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 30 ders</small></span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <a class="op-ogrenme-item" href="/dersler/e-klavye/">
+              <span class="op-ogrenme-ico op-ogrenme-ico--e">E</span>
+              <span class="op-ogrenme-item__metin"><strong>E Klavye dersleri</strong><small>TS 13771 bilimsel düzen · Eşit ve bağımsız</small></span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <a class="op-ogrenme-item" href="/hiz-testi/">
+              <span class="op-ogrenme-ico op-ogrenme-ico--exm">◷</span>
+              <span class="op-ogrenme-item__metin"><strong>Klavye hız testi</strong><small>Yazma hızını ve doğruluğunu ölç</small></span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <a class="op-ogrenme-item" href="/egzersizler/">
+              <span class="op-ogrenme-ico op-ogrenme-ico--ex">↗</span>
+              <span class="op-ogrenme-item__metin"><strong>Egzersizler</strong><small>Harf, zayıf tuş ve kelime çalışmaları</small></span>
+              <span aria-hidden="true">›</span>
+            </a>
+          </div>
+        </aside>
+
+        <section class="panel" aria-label="Resmî sınav metinleri arşivi">
+          <div class="op-ph">
+            <span>Resmî sınav metinleri</span>
+            <small>2019–2026</small>
+          </div>
+          <div class="op-arsiv-card__body">
+            <p>Adalet Bakanlığı PGM, CTE ve HSK’nın yayımladığı {klavyeOzet.toplamMetin} resmî sınav metni.</p>
+            <div class="op-arsiv-card__links">
+              <a class="op-link-accent" href="/arsiv/">Arşivi incele →</a>
+              <a class="op-link-accent" href="/gecmis/">Çalışma geçmişi →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>import '../scripts/on-parmak-ana';</script>
+  <script>import '../scripts/platform-sayac';</script>
+</SubdomainLayout>
+
+<style>
+.op-ana-sayac {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.op-ana-sayac__kart {
+  background: var(--op-panel);
+  border: 1px solid var(--op-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 3px;
+}
+.op-ana-sayac__kart--toplam {
+  border-color: color-mix(in srgb, var(--op-accent) 40%, var(--op-line));
+  background: var(--op-tint);
+}
+.op-ana-sayac__etiket {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--op-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.op-ana-sayac__deger {
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.2;
+  color: var(--op-heading);
+  font-variant-numeric: tabular-nums;
+}
+.op-ana-sayac__kart--toplam .op-ana-sayac__deger {
+  color: var(--op-accent);
+}
+.op-ana-sayac__kart small {
+  font-size: 11.5px;
+  color: var(--op-muted);
+}
+@media (max-width: 900px) {
+  .op-ana-sayac {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .op-ana-sayac__kart--toplam {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 560px) {
+  .op-ana-sayac {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .op-ana-sayac__kart--toplam {
+    grid-column: span 2;
+  }
+}
+.op-ana-gelismis summary {
+  cursor: pointer;
+  color: var(--op-accent);
+  font-size: 13px;
+  font-weight: 550;
+  list-style: disclosure-closed;
+}
+.op-ana-gelismis[open] summary {
+  list-style: disclosure-open;
+  margin-bottom: 12px;
+}
+.op-ana-gelismis__ic {
+  display: grid;
+  gap: 12px;
+  padding-top: 2px;
+}
+.op-ana-chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--op-fg);
+  cursor: pointer;
+}
+.op-ana-not {
+  font-size: 12.5px;
+  color: var(--op-muted);
+}
+</style>

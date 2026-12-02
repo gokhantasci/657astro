@@ -1,0 +1,93 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Hatalı Kelime Hafızası ve Benzer Kelime Tekrarı | onparmak.657.com.tr';
+const description =
+  'Yanlış yazdığınız kelimelerin tamamı, tekrar başarı oranları, %60+ benzer Türkçe komşuları ve %95 üzeri ustalaşma takibi.';
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/hatali-kelimeler/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Hatalı Kelimelerim</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">KİŞİSEL HATA HAFIZASI · %60+ BENZER KELİME TEKRARI</div>
+          <h1>Hatalı kelime hafızası</h1>
+          <p>Yanlış yazdığınız tüm kelimeler, tekrar başarı oranları ve benzer Türkçe komşular. Tekrarlarda %95 üzeri (en az 5 tekrar) başarıya ulaşan kelimeler otomatik olarak ustalaşılanlara geçer.</p>
+        </div>
+        <a class="op-link-accent" href="/sinav/">← Klavye sınavına dön</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page" style="display:grid;gap:18px" data-op-hk-root>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="search" data-hk-ara placeholder="Kelime ara..." aria-label="Hatalı kelime ara" style="min-width:220px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);padding:8px 11px;font-size:13.5px" />
+        <select data-hk-sira aria-label="Sıralama" style="border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);padding:8px 11px;font-size:13.5px">
+          <option value="hata">En çok hata</option>
+          <option value="oran">En düşük başarı</option>
+          <option value="alfabetik">Alfabetik (A–Z)</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="op-btn-primary" style="text-decoration:none" data-hk-calis href="/sinav/?yontem=hatali-kelimeler">Hatalı Kelimelerle Çalış →</a>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-hk-temizle>Hafızayı Temizle</button>
+      </div>
+    </div>
+
+    <div class="hk-ozet" data-hk-ozet></div>
+
+    <section class="panel" data-solid>
+      <div class="op-ph">
+        <span>Aktif hatalı kelimeler</span>
+        <small data-hk-aktif-adet>0 kelime</small>
+      </div>
+      <div style="padding:16px 18px" data-hk-aktif-liste></div>
+    </section>
+
+    <section class="panel" data-solid data-hk-usta-kart hidden>
+      <div class="op-ph">
+        <span>✓ %95+ Başarıyla Ustalaşılanlar</span>
+        <small data-hk-usta-adet>0 kelime</small>
+      </div>
+      <div style="padding:16px 18px" data-hk-usta-liste></div>
+    </section>
+  </div>
+
+  <script>import '../../../scripts/on-parmak-hatali-kelimeler';</script>
+</SubdomainLayout>
+
+<style>
+.hk-ozet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.hk-ozet :global(.hk-stat){padding:14px 12px;border:1px solid var(--op-line);border-radius:8px;background:var(--op-panel);text-align:center;}
+.hk-ozet :global(.hk-stat small){display:block;font-size:12px;color:var(--op-muted);}
+.hk-ozet :global(.hk-stat strong){display:block;font-size:24px;color:var(--op-heading);margin-top:4px;font-variant-numeric:tabular-nums;}
+:global(.hk-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+:global(.hk-kart){padding:13px 15px;border:1px solid var(--op-line);border-radius:8px;background:var(--op-bg);display:grid;gap:8px;}
+:global(.hk-kart__ust){display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;}
+:global(.hk-kart__ust strong){font-size:16px;color:var(--op-heading);}
+:global(.hk-kart__meta){font-size:12px;color:var(--op-muted);}
+:global(.hk-kart__benzer){font-size:12.5px;color:var(--op-fg);line-height:1.5;}
+:global(.hk-kart__alt){display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--op-line);font-size:12px;color:var(--op-muted);}
+:global(.hk-usta-list){display:flex;flex-wrap:wrap;gap:8px;}
+:global(.hk-usta-chip){padding:5px 10px;border-radius:6px;border:1px solid rgba(22,163,74,.35);background:var(--op-bg);color:var(--op-good);font-size:13px;font-weight:600;}
+@media(max-width:768px){
+  .hk-ozet{grid-template-columns:minmax(0,1fr);}
+  :global(.hk-grid){grid-template-columns:minmax(0,1fr);}
+}
+</style>

@@ -1,8 +1,8 @@
 ---
 title: "On Parmak Çalışma: Zabıt Katibi, İcra Katibi ve Katiplik Metinleri"
-description: "Zabıt katibi ve icra katibi adayları için ücretsiz on parmak çalışma platformu: 521 katiplik metinleri arşivi, 3 dk sınav simülatörü, satır içi odak, sesli dikte ve 19 F/Q klavye dersi."
+description: "Zabıt katibi ve icra katibi adayları için ücretsiz on parmak çalışma platformu: 636 katiplik metinleri arşivi, 3 dk sınav simülatörü, hız testi, 5 oyun ve 30'ar derslik F/Q/E klavye kursu."
 date: "2026-11-30"
-updated: "2026-12-01"
+updated: "2026-12-02"
 kategori: ["Haberler", "Sınav", "Araçlar"]
 odakAnahtar: "on parmak çalışma"
 hedefAnahtarlar: ["zabıt katibi", "icra katibi", "katiplik metinleri"]
@@ -28,7 +28,7 @@ Adayların aynı **katiplik metinleri** üzerinde yalnızca klasik 3 dakikalık 
 
 ## Zabıt Katibi ve İcra Katibi İçin 3 Dakikalık Sınav Simülatörü
 
-[On Parmak Klavye Sınavı](https://onparmak.657.com.tr/) ekranı, Adalet Bakanlığı **zabıt katibi** ve **icra katibi** uygulamalı klavye sınavlarının gerçek arayüzünü, salon klavye seslerini ve resmî eleme kurallarını tarayıcınıza taşır:
+[On Parmak Klavye Sınavı](https://onparmak.657.com.tr/sinav/) ekranı, Adalet Bakanlığı **zabıt katibi** ve **icra katibi** uygulamalı klavye sınavlarının gerçek arayüzünü, salon klavye seslerini ve resmî eleme kurallarını tarayıcınıza taşır:
 
 ![onparmak.657.com.tr 3 dakikalık zabıt kâtipliği sınav simülatörü ve canlı parmak rehberli sanal F klavye ekranı](./gorseller/onparmak-sinav-ekrani.jpg)
 
@@ -38,13 +38,13 @@ Adayların aynı **katiplik metinleri** üzerinde yalnızca klasik 3 dakikalık 
 - **Gerçek sınav disiplini:** İlk harfe bastığınızda süre başlar (isteğe bağlı **5 sn geri sayım** perdesi açılabilir), kopyala-yapıştır kapalıdır ve çalışma sırasında **A- / A / A+** yazı boyutu, **Tam ekran** modu, opsiyonel **klavye sesi**, hata vurgulama ile **Koyu / Açık tema** desteği sunar.
 - **Rastgele ve özel metin:** Tek tıkla rastgele sınav metni getirebilir veya kendi kopyaladığınız çalışma metnini yapıştırarak pratik yapabilirsiniz.
 
-## Sıfırdan İleri Düzeye F ve Q Klavye Dersleri (19 Ders · 57 Seviye)
+## Sıfırdan İleri Düzeye F, Q ve E (TS 13771) Klavye Dersleri (30'ar Ders)
 
-Klavyeye yeni başlayanlar veya bakmadan yazma alışkanlığını oturtmak isteyenler için [**F ve Q Klavye Dersleri**](https://onparmak.657.com.tr/dersler/) bölümü hazırlandı:
+Klavyeye yeni başlayanlar veya bakmadan yazma alışkanlığını oturtmak isteyenler için [**F, Q ve E Klavye Dersleri**](https://onparmak.657.com.tr/dersler/) bölümü hazırlandı:
 
 ![Türkçe F ve Q klavye için 19 ders ve 57 seviyeden oluşan interaktif on parmak ders ekranı](./gorseller/onparmak-fq-dersler.jpg)
 
-- **TS 2117 Türk F Klavye** (İhsan Sıtkı Yener’in TDK harf sıklığı araştırmasına dayalı bilimsel düzen) ve **Türkçe Q Klavye** için ayrı ayrı **19 ders ve 57 seviye** bulunur.
+- **TS 2117 Türk F Klavye** (İhsan Sıtkı Yener’in TDK harf sıklığı araştırmasına dayalı bilimsel düzen), **Türkçe Q Klavye** ve **TSE TS 13771 E Klavye** için ayrı ayrı **30 derslik** yapılandırılmış müfredat bulunur ([F Klavye](https://onparmak.657.com.tr/dersler/f-klavye/) · [Q Klavye](https://onparmak.657.com.tr/dersler/q-klavye/) · [E Klavye](https://onparmak.657.com.tr/dersler/e-klavye/)).
 - **Kademeli müfredat:** Temel sıra işaret parmaklarından başlayarak orta/yüzük/serçe parmaklara, ardından üst sıra, alt sıra, özel harfler, noktalama ve büyük harf alıştırmalarına uzanır.
 - **Renkli parmak rehberli sanal klavye:** Sıradaki tuş ekrandaki sanal klavyede renkli olarak vurgulanır ve o tuşa hangi parmakla basmanız gerektiği (`Sol İşaret`, `Sağ İşaret`, `Başparmak` vb.) canlı gösterilir. Her seviyede hız (**DKS**), **Doğruluk** ve **Hata** sayısı kaydedilir.
 
@@ -56,9 +56,9 @@ Tek başına çalışmanın ötesine geçip diğer adaylarla hızınızı kıyas
 
 Belirli tarih aralığında açılan resmî barajlı canlı sınavlarda adaylar aynı koşullarda yarışır; elde ettikleri net kelime ve doğruluk skorlarını sıralamaya göndererek Türkiye genelindeki yerlerini görebilir. Ayrıca platform üzerindeki **En Zor Sınav Metinleri** listesiyle hata oranı yüksek metinlere özel ağırlık verebilirsiniz.
 
-## 2019–2026 Resmî PGM, CTE ve HSK Metin Arşivi (521 Metin)
+## 2019–2026 Resmî PGM, CTE, HSK ve MEB Daktilografi Metin Arşivi (636 Metin)
 
-Platformdaki [**521 Metin Arşivi**](https://onparmak.657.com.tr/arsiv/), 2019’dan 2026’ya yayımlanan resmî sınav metinleriyle özel çalışma gruplarını tek merkezde toplar (toplam **521 metin**, **331 benzersiz metin**):
+Platformdaki [**636 Metin Arşivi**](https://onparmak.657.com.tr/arsiv/), 2019’dan 2026’ya yayımlanan resmî sınav metinleriyle MEB Daktilografi Kitabı (115 metin) ve özel çalışma gruplarını tek merkezde toplar (toplam **21 grup · 636 metin**, **446 benzersiz metin**):
 
 | Sınav / Çalışma Grubu | Kurum / Kategori | Metin Sayısı |
 | :--- | :--- | ---: |
@@ -89,8 +89,11 @@ Sınav süresi tamamlandığında sistem yalnızca net kelimeyi değil, Adalet B
 
 ## Hemen Başlayın
 
-- **Sınav Simülatörü:** [onparmak.657.com.tr](https://onparmak.657.com.tr/)
-- **F ve Q Klavye Dersleri:** [onparmak.657.com.tr/dersler/](https://onparmak.657.com.tr/dersler/)
+- **Platform Ana Sayfa:** [onparmak.657.com.tr](https://onparmak.657.com.tr/)
+- **3 Dakikalık Sınav Simülatörü (İmlasız & İmlalı):** [onparmak.657.com.tr/sinav/](https://onparmak.657.com.tr/sinav/)
+- **Hız Testi (WPM/DKS · Sudden Death · Hedef Tempo):** [onparmak.657.com.tr/hiz-testi/](https://onparmak.657.com.tr/hiz-testi/)
+- **F, Q ve E Klavye Dersleri (30'ar Ders):** [onparmak.657.com.tr/dersler/](https://onparmak.657.com.tr/dersler/)
+- **Egzersizler & Klavye Oyunları (5 Oyun):** [Egzersizler](https://onparmak.657.com.tr/egzersizler/) · [Klavye Oyunları](https://onparmak.657.com.tr/oyunlar/)
 - **Canlı Sınav & Sıralama:** [onparmak.657.com.tr/canli-sinav/](https://onparmak.657.com.tr/canli-sinav/)
-- **521 Metin Arşivi ve Kriterler:** [521 Metin Arşivi](https://onparmak.657.com.tr/arsiv/) · [Değerlendirme Kriterleri](https://onparmak.657.com.tr/kriterler/)
+- **636 Metin Arşivi, Geçmiş & Kriterler:** [636 Metin Arşivi](https://onparmak.657.com.tr/arsiv/) · [Çalışma Geçmişi](https://onparmak.657.com.tr/gecmis/) · [Hatalı Kelimeler](https://onparmak.657.com.tr/hatali-kelimeler/) · [Değerlendirme Kriterleri](https://onparmak.657.com.tr/kriterler/)
 - **Diğer Hazırlık Araçları:** [GYS Hazırlık Platformu](https://gys.657.com.tr/) · [Hızlı Okuma Egzersizleri](/hizli-okuma/) · [Çıkmış Mülakat Soruları](/cikmis-mulakat-sorulari/)

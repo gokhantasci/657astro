@@ -1,9 +1,18 @@
 import { EN_SIK_TURKCE_KELIMELER } from '../lib/klavye-calisma-modlari';
-import { KLAVYE_F, KLAVYE_Q, PARMAK_ADLARI, type KlavyeDuzeni } from '../lib/klavye-analiz';
+import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, PARMAK_ADLARI, type KlavyeDuzeni } from '../lib/klavye-analiz';
+import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
 import { platformSayacYenile } from './platform-sayac';
+import { yazmaBaslangicKaydet } from '../lib/onparmak-istatistik';
 
-type OyunTuru = 'yagmur' | 'jet' | 'refleks';
+type OyunTuru = 'yagmur' | 'jet' | 'refleks' | 'yaris' | 'ngram';
 type HavuzTuru = 'katiplik' | 'sik-turkce' | 'zor-turkce';
+
+const TURKCE_NGRAMLAR: readonly string[] = [
+  'lar', 'ler', 'lık', 'lik', 'mek', 'mak', 'yor', 'dan', 'den', 'tir', 'dır', 'miş',
+  'cak', 'cek', 'ile', 'bir', 'ara', 'kar', 'hak', 'kan', 'mah', 'dev', 'let', 'yür',
+  'çöz', 'öğr', 'şef', 'ağır', 'tar', 'ver', 'kal', 'gel', 'son', 'işl', 'hük', 'dav',
+  'karar', 'kanun', 'belge', 'dava', 'süre', 'madde', 'yargı', 'kurul', 'yetki', 'görev',
+];
 
 const REKOR_KEY = '657:onparmak:oyun-rekor';
 const ZAYIF_TUS_KEY = '657:onparmak:zayif-tuslar';
@@ -50,8 +59,13 @@ if (root) {
 
   let aktifOyun: OyunTuru = 'yagmur';
   let aktifHavuz: HavuzTuru = 'katiplik';
-  let duzen: KlavyeDuzeni = 'f';
+  let duzen: KlavyeDuzeni = tercihOku().klavye;
   let calisiyor = false;
+  elDuzenBtns.forEach((b) => {
+    const secili = b.dataset.oyunDuzen === duzen;
+    b.setAttribute('aria-pressed', String(secili));
+    b.classList.toggle('btn--quiet', !secili);
+  });
 
   let puan = 0;
   let kombo = 0;
@@ -77,25 +91,35 @@ if (root) {
   let yagmurListesi: YagmurKelime[] = [];
   let sonrakiKelimeId = 1;
 
-  // Jet / Refleks durumları
+  // Jet / Refleks / Yarış / N-Gram durumları
   let jetSira: string[] = [];
   let jetIndeks = 0;
   let refleksHedef = 'a';
   let refleksTepkiToplam = 0;
   let refleksBaslangic = 0;
+  let yarisKelimeler: string[] = [];
+  let yarisIdx = 0;
+  let yarisBaslangic = 0;
+  let yarisBotlar = [
+    { ad: 'Baraj Botu (90 Net)', wpm: 30, pct: 0 },
+    { ad: 'Hızlı Kâtip (120 Net)', wpm: 40, pct: 0 },
+    { ad: 'Şampiyon Bot (156 Net)', wpm: 52, pct: 0 },
+  ];
 
   const ACIKLAMALAR: Record<OyunTuru, string> = {
     yagmur: 'Yukarıdan inen Türkçe ve kâtiplik kelimelerini tabana ulaşmadan yazın. Hızlı yazarak kombo çarpanını artırın.',
     jet: 'M5 Yaz-Jet tarzı 60 saniyelik kelime yarışı: kısa kelimelerden uzun terimlere doğru hızlanın, jetinizi bitişe ulaştırın.',
-    refleks: 'F/Q klavye parmak rehberiyle tek harf ve kısa Türkçe hece hedeflerine gecikmeden basın (Enter veya Boşluk gerekmez).',
+    refleks: 'F/Q/E klavye parmak rehberiyle tek harf ve kısa Türkçe hece hedeflerine gecikmeden basın (Enter veya Boşluk gerekmez).',
+    yaris: 'TypeRacer & Kâtip Düellosu tarzı: 30 kelimelik Türkçe parkurda 3 farklı hızdaki rakip kâtip botuna karşı canlı yarışın.',
+    ngram: 'Ngram Type tarzı: Türkçenin en sık ikili/üçlü harf ve ek kalıplarını arka arkaya yüksek ritimle yazarak parmak geçişlerini hızlandırın.',
   };
 
   function rekorlariOku(): Record<OyunTuru, number> {
     try {
       const r = JSON.parse(localStorage.getItem(REKOR_KEY) || '{}') as Partial<Record<OyunTuru, number>>;
-      return { yagmur: r.yagmur ?? 0, jet: r.jet ?? 0, refleks: r.refleks ?? 0 };
+      return { yagmur: r.yagmur ?? 0, jet: r.jet ?? 0, refleks: r.refleks ?? 0, yaris: r.yaris ?? 0, ngram: r.ngram ?? 0 };
     } catch {
-      return { yagmur: 0, jet: 0, refleks: 0 };
+      return { yagmur: 0, jet: 0, refleks: 0, yaris: 0, ngram: 0 };
     }
   }
 
@@ -127,7 +151,7 @@ if (root) {
 
   function parmakBilgisiBul(harf: string): { parmakAd: string; parmakNo: number } | null {
     const h = harf.toLocaleLowerCase('tr-TR');
-    const satirlar = duzen === 'f' ? KLAVYE_F : KLAVYE_Q;
+    const satirlar = duzen === 'q' ? KLAVYE_Q : duzen === 'e' ? KLAVYE_E : KLAVYE_F;
     for (const s of satirlar) {
       const tus = s.find((t) => t.ch === h);
       if (tus) return { parmakAd: PARMAK_ADLARI[tus.parmak] ?? '', parmakNo: tus.parmak };
@@ -206,6 +230,38 @@ if (root) {
     elSahne.innerHTML = `<div class="oyun-yagmur-alan" data-oyun-tur="yagmur">${html || '<p class="oyun-bos-mesaj">Kelimeler geliyor…</p>'}<div class="oyun-taban-cizgi" aria-hidden="true"></div></div>`;
   }
 
+  function yarisCiz() {
+    const benimPct = Math.min(100, Math.round((yarisIdx / Math.max(1, yarisKelimeler.length)) * 100));
+    const aktif = yarisKelimeler[yarisIdx] ?? '';
+    const sonraki = yarisKelimeler.slice(yarisIdx + 1, yarisIdx + 7);
+    const seritler = [
+      { ad: 'Sen', pct: benimPct, ben: true },
+      ...yarisBotlar.map((b) => ({ ad: b.ad, pct: Math.min(100, Math.round(b.pct)), ben: false })),
+    ];
+    elSahne.innerHTML = `
+      <div style="display:grid;gap:14px;padding:14px 16px">
+        <div style="display:grid;gap:8px">
+          ${seritler
+            .map(
+              (s) => `
+            <div style="display:grid;gap:4px">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;color:${s.ben ? 'var(--op-accent)' : 'var(--op-muted)'};font-weight:${s.ben ? '700' : '500'}">
+                <span>${s.ben ? '▸ ' : ''}${s.ad}</span><span>%${s.pct}</span>
+              </div>
+              <div style="height:10px;border-radius:999px;background:var(--op-bg);border:1px solid var(--op-line);overflow:hidden">
+                <div style="height:100%;width:${s.pct}%;background:${s.ben ? 'var(--op-accent)' : 'var(--op-muted)'};transition:width .18s ease"></div>
+              </div>
+            </div>`
+            )
+            .join('')}
+        </div>
+        <div style="padding:12px 14px;border:1px solid var(--op-line);border-radius:8px;background:var(--op-bg);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline">
+          <strong style="font-size:1.35rem;color:var(--op-accent);padding:2px 8px;border-radius:5px;background:var(--op-tint)">${aktif || '✓ Bitiş!'}</strong>
+          ${sonraki.map((w) => `<span style="font-size:1.05rem;color:var(--op-muted)">${w}</span>`).join('')}
+        </div>
+      </div>`;
+  }
+
   function jetCiz() {
     const aktif = jetSira[jetIndeks] ?? 'tamam';
     const sonraki = jetSira.slice(jetIndeks + 1, jetIndeks + 6);
@@ -268,6 +324,8 @@ if (root) {
       yagmur: 'Kelime Yağmuru',
       jet: 'Hız Jeti (60 Sn Yarış)',
       refleks: 'Parmak Refleks Oyunu',
+      yaris: 'Kâtip Yarışı (Bot Düellosu)',
+      ngram: 'N-Gram Akış (Bigram & Trigram)',
     };
     elSahne.innerHTML = `
       <div class="oyun-bekleme">
@@ -324,6 +382,7 @@ if (root) {
   function oyunuBaslat() {
     donguyuDurdur();
     calisiyor = true;
+    yazmaBaslangicKaydet(`oyun-${aktifOyun}:${duzen}`);
     puan = 0;
     kombo = 0;
     enYuksekKombo = 0;
@@ -358,7 +417,39 @@ if (root) {
       return;
     }
 
-    if (aktifOyun === 'jet') {
+    if (aktifOyun === 'yaris') {
+      yarisKelimeler = karistir(havuzKelimeleri()).slice(0, 30);
+      yarisIdx = 0;
+      yarisBaslangic = performance.now();
+      yarisBotlar = [
+        { ad: 'Baraj Botu (90 Net)', wpm: 30, pct: 0 },
+        { ad: 'Hızlı Kâtip (120 Net)', wpm: 40, pct: 0 },
+        { ad: 'Şampiyon Bot (156 Net)', wpm: 52, pct: 0 },
+      ];
+      kalanSn = 90;
+      yarisCiz();
+      hudGuncelle();
+      timerId = window.setInterval(() => {
+        if (!calisiyor) return;
+        const gecenSn = (performance.now() - yarisBaslangic) / 1000;
+        kalanSn = Math.max(0, 90 - Math.floor(gecenSn));
+        yarisBotlar.forEach((b) => {
+          const yazdigiKelime = (b.wpm / 60) * gecenSn;
+          b.pct = Math.min(100, (yazdigiKelime / yarisKelimeler.length) * 100);
+        });
+        yarisCiz();
+        hudGuncelle();
+        if (kalanSn <= 0) oyunuBitir('Yarış Süresi Doldu!');
+      }, 250);
+      return;
+    }
+
+    if (aktifOyun === 'ngram') {
+      jetSira = [...karistir([...TURKCE_NGRAMLAR]), ...karistir([...TURKCE_NGRAMLAR])];
+      jetIndeks = 0;
+      kalanSn = 60;
+      jetCiz();
+    } else if (aktifOyun === 'jet') {
       // M5 Yaz-Jet tarzı: kısa kelimelerden uzun kelimelere sıralı karışım
       const kisa = karistir(havuzKelimeleri().filter((k) => k.length <= 5));
       const orta = karistir(havuzKelimeleri().filter((k) => k.length >= 6 && k.length <= 8));
@@ -403,7 +494,34 @@ if (root) {
       return;
     }
 
-    if (aktifOyun === 'jet') {
+    if (aktifOyun === 'yaris') {
+      const aktif = yarisKelimeler[yarisIdx] ?? '';
+      if (temiz === aktif || (ham.endsWith(' ') && temiz === aktif)) {
+        elGiris.value = '';
+        dogruAdet++;
+        kombo++;
+        if (kombo > enYuksekKombo) enYuksekKombo = kombo;
+        puan += aktif.length * 4 + kombo * 2;
+        yarisIdx++;
+        if (yarisIdx >= yarisKelimeler.length) {
+          const gecenDk = Math.max((performance.now() - yarisBaslangic) / 60000, 1 / 60);
+          const benimDks = Math.round(yarisKelimeler.length / gecenDk);
+          const sira = 1 + yarisBotlar.filter((b) => b.pct >= 100).length;
+          yarisCiz();
+          oyunuBitir(`Yarış Tamamlandı — ${sira}. Sıradasın! (${benimDks} DKS)`);
+          return;
+        }
+      } else if (ham.endsWith(' ') && temiz.length > 0) {
+        yanlisAdet++;
+        kombo = 0;
+        elGiris.value = '';
+      }
+      yarisCiz();
+      hudGuncelle();
+      return;
+    }
+
+    if (aktifOyun === 'jet' || aktifOyun === 'ngram') {
       const aktif = jetSira[jetIndeks] ?? '';
       if (temiz === aktif || (ham.endsWith(' ') && temiz === aktif)) {
         elGiris.value = '';
@@ -463,6 +581,7 @@ if (root) {
   elDuzenBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
       duzen = (btn.dataset.oyunDuzen as KlavyeDuzeni) || 'f';
+      tercihKaydet({ klavye: duzen });
       elDuzenBtns.forEach((b) => {
         const secili = b === btn;
         b.setAttribute('aria-pressed', String(secili));
@@ -471,6 +590,13 @@ if (root) {
       if (calisiyor && aktifOyun === 'refleks') refleksCiz();
     })
   );
+
+  // URL parametresi ile doğrudan oyun seçimi (?oyun=yaris | ?oyun=ngram)
+  const qOyun = new URLSearchParams(window.location.search).get('oyun') as OyunTuru | null;
+  if (qOyun && ['yagmur', 'jet', 'refleks', 'yaris', 'ngram'].includes(qOyun)) {
+    aktifOyun = qOyun;
+    elOyunBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.oyunSec === aktifOyun)));
+  }
 
   elBaslatBtn.addEventListener('click', oyunuBaslat);
   elDurdurBtn.addEventListener('click', () => {

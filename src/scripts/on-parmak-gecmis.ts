@@ -1,0 +1,377 @@
+import type { KlavyeDuzeni } from '../lib/klavye-analiz';
+import { tercihKaydet, tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo';
+
+interface GecmisKayit {
+  tarih: string;
+  grup: string;
+  grupId?: string;
+  metinIdx?: number;
+  metin: string;
+  sure: number;
+  net: number;
+  dogru: number;
+  hatali: number;
+  atlanan: number;
+  dks: number;
+  dogruluk: number;
+  hataOrani?: number;
+  basarili: boolean;
+  klavye?: KlavyeDuzeni;
+  stil?: string;
+  tur?: string;
+  imla?: string;
+  yontem?: string;
+  hataliKelimeler?: { beklenen: string; yazilan: string }[];
+  rawWpm?: number;
+  cpm?: number;
+  dogruKrk?: number;
+  hataliKrk?: number;
+  geriSilme?: number;
+  tutarlilik?: number | null;
+}
+
+const STORAGE_KEY = '657:onparmak:gecmis';
+const root = document.querySelector<HTMLElement>('[data-op-gecmis-root]');
+
+const STIL_AD: Record<string, string> = {
+  klasik: '657 Klasik',
+  satirici: 'Satır Üzerinde',
+  akis: 'Kelime Akışı',
+  'kayan-satir': 'Kayan Satır',
+  'tek-kelime': 'Tek Kelime',
+  rehberli: 'Rehberli',
+  kor: 'Kör Yazma',
+  zen: 'Zen (Serbest)',
+};
+
+const IMLA_AD: Record<string, string> = {
+  imlasiz: 'İmlasız (Resmî)',
+  'imlasiz-ozel': 'İmlasız (Özel)',
+  imlali: 'İmlalı (Yargıtay / Danıştay / HSK)',
+};
+
+if (root) {
+  let duzen: KlavyeDuzeni | 'all' = tercihOku().klavye;
+  let turFiltre = 'all';
+  let acikIdx: number | null = null;
+  let siraAlan: 'tarih' | 'metin' | 'tur' | 'dks' | 'net' | 'dogruluk' | 'sure' = 'tarih';
+  let siraYon: 'asc' | 'desc' = 'desc';
+
+  const elTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-g-kb]')];
+  const elTur = root.querySelector<HTMLSelectElement>('[data-g-tur]');
+  const elOzet = root.querySelector<HTMLElement>('[data-g-ozet]')!;
+  const elGrafik = root.querySelector<HTMLElement>('[data-g-grafik]')!;
+  const elGrafikNot = root.querySelector<HTMLElement>('[data-g-grafik-not]');
+  const elZayifKart = root.querySelector<HTMLElement>('[data-g-zayif-kart]');
+  const elZayif = root.querySelector<HTMLElement>('[data-g-zayif]');
+  const elTablo = root.querySelector<HTMLElement>('[data-g-tablo]')!;
+  const elCsv = root.querySelector<HTMLButtonElement>('[data-g-csv]');
+  const elTemizle = root.querySelector<HTMLButtonElement>('[data-g-temizle]');
+
+  function oku(): GecmisKayit[] {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function kaydet(liste: GecmisKayit[]) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(liste));
+    } catch {}
+  }
+
+  function esc(v: unknown) {
+    return String(v ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c)
+    );
+  }
+
+  function turEtiketi(tur?: string) {
+    return tur === 'hiz' ? 'Hız Testi' : tur === 'sinav' ? 'Sınav' : 'Çalışma';
+  }
+
+  function fmtSure(sn: number) {
+    if (!sn) return '0 sn';
+    const dk = Math.floor(sn / 60);
+    const k = sn % 60;
+    return dk ? (k ? `${dk} dk ${k} sn` : `${dk} dk`) : `${k} sn`;
+  }
+
+  function detayHTML(r: GecmisKayit, origIdx: number) {
+    const kb = (r.klavye || 'f').toUpperCase();
+    const stil = r.stil ? STIL_AD[r.stil] || r.stil : '657 Klasik';
+    const imla = r.imla ? IMLA_AD[r.imla] || r.imla : '';
+    const isHiz = r.tur === 'hiz';
+    const durumRozet =
+      r.tur === 'sinav'
+        ? r.basarili
+          ? '<span class="op-g-chip op-g-chip--ok">✓ Barajı Geçti</span>'
+          : '<span class="op-g-chip op-g-chip--bad">✕ Baraj Altı</span>'
+        : '<span class="op-g-chip">Tamamlandı</span>';
+
+    const metrikler = isHiz
+      ? `
+        <div class="op-g-mini"><small>WPM</small><strong>${r.dks}</strong></div>
+        <div class="op-g-mini"><small>Raw WPM</small><strong>${r.rawWpm ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>CPM</small><strong>${r.cpm ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Doğruluk</small><strong>${r.dogruluk ? `%${r.dogruluk}` : '—'}</strong></div>
+        <div class="op-g-mini"><small>Doğru Krk.</small><strong>${r.dogruKrk ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Hatalı Krk.</small><strong>${r.hataliKrk ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Geri Silme</small><strong>${r.geriSilme ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Tutarlılık</small><strong>${r.tutarlilik != null ? `%${r.tutarlilik}` : '—'}</strong></div>`
+      : `
+        <div class="op-g-mini"><small>Net Kelime</small><strong>${r.net}</strong></div>
+        <div class="op-g-mini"><small>Hız (DKS)</small><strong>${r.dks}</strong></div>
+        <div class="op-g-mini"><small>Doğru Kelime</small><strong>${r.dogru}</strong></div>
+        <div class="op-g-mini"><small>Hatalı Kelime</small><strong>${r.hatali}</strong></div>
+        <div class="op-g-mini"><small>Atlanan Kelime</small><strong>${r.atlanan}</strong></div>
+        <div class="op-g-mini"><small>Doğruluk</small><strong>${r.dogruluk ? `%${r.dogruluk}` : '—'}</strong></div>
+        <div class="op-g-mini"><small>Hata Oranı</small><strong>${r.hataOrani != null ? `%${r.hataOrani}` : '—'}</strong></div>
+        <div class="op-g-mini"><small>Süre</small><strong>${fmtSure(r.sure)}</strong></div>`;
+
+    const hataBolumu =
+      r.hataliKelimeler && r.hataliKelimeler.length
+        ? `<div>
+            <small style="display:block;font-size:12px;color:var(--op-muted);margin-bottom:6px">Hatalı yazılan kelimeler (ilk ${r.hataliKelimeler.length})</small>
+            <div class="op-g-hatalar">${r.hataliKelimeler
+              .map(
+                (h) =>
+                  `<span class="op-g-hata">${h.yazilan ? `<del>${esc(h.yazilan)}</del>` : ''}<ins>${esc(h.beklenen)}</ins></span>`
+              )
+              .join('')}</div>
+          </div>`
+        : '';
+
+    const tekrarHref =
+      r.tur === 'hiz'
+        ? '/hiz-testi/'
+        : r.grupId && r.metinIdx != null
+          ? `/sinav/?grup=${encodeURIComponent(r.grupId)}&metin=${r.metinIdx}`
+          : '/sinav/';
+
+    return `
+      <tr class="op-g-detay-row" data-g-detay-row>
+        <td colspan="8">
+          <div class="op-g-detay">
+            <div class="op-g-meta">
+              ${durumRozet}
+              <span class="op-g-chip">${kb} Klavye</span>
+              <span class="op-g-chip">${esc(stil)}</span>
+              ${imla ? `<span class="op-g-chip">${esc(imla)}</span>` : ''}
+              ${r.grup ? `<span class="op-g-chip">Grup: ${esc(r.grup)}</span>` : ''}
+            </div>
+            <div class="op-g-grid">${metrikler}</div>
+            ${hataBolumu}
+            <div class="op-g-aksiyon">
+              <a class="op-kb-btn" style="text-decoration:none" href="${tekrarHref}">Bu çalışmayı tekrarla →</a>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-g-sil="${origIdx}">Kaydı sil</button>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function ciz() {
+    const tum = oku();
+
+    // Sekme sayıları
+    const counts: Record<string, number> = {
+      all: tum.length,
+      f: tum.filter((k) => (k.klavye || 'f') === 'f').length,
+      q: tum.filter((k) => k.klavye === 'q').length,
+      e: tum.filter((k) => k.klavye === 'e').length,
+    };
+    const tabLabels: Record<string, string> = { all: 'Tümü', f: 'F Klavye', q: 'Q Klavye', e: 'E Klavye' };
+    elTabs.forEach((b) => {
+      const k = b.dataset.gKb || 'f';
+      const a = k === duzen;
+      b.setAttribute('aria-pressed', String(a));
+      b.textContent = counts[k] ? `${tabLabels[k]} (${counts[k]})` : tabLabels[k];
+    });
+
+    const eslesen = tum
+      .map((r, origIdx) => ({ r, origIdx }))
+      .filter(({ r }) => (duzen === 'all' ? true : (r.klavye || 'f') === duzen))
+      .filter(({ r }) => (turFiltre === 'all' ? true : (r.tur || 'calisma') === turFiltre));
+
+    const liste = eslesen.map((x) => x.r);
+    const bestDks = liste.reduce((m, r) => Math.max(m, r.dks || 0), 0);
+    const avgDks = liste.length ? Math.round(liste.reduce((a, b) => a + (b.dks || 0), 0) / liste.length) : 0;
+    const bestNet = liste.reduce((m, r) => Math.max(m, r.net || 0), 0);
+    const barajGecen = liste.filter((r) => r.tur === 'sinav' && r.basarili).length;
+    const topSure = liste.reduce((m, r) => m + (r.sure || 0), 0);
+    const validAcc = liste.filter((r) => Number.isFinite(r.dogruluk) && r.dogruluk > 0);
+    const avgAcc = validAcc.length
+      ? (validAcc.reduce((a, b) => a + b.dogruluk, 0) / validAcc.length).toFixed(1)
+      : '—';
+
+    const kbEtiket = duzen === 'all' ? 'Tümü' : duzen.toUpperCase();
+    elOzet.innerHTML = `
+      <div class="op-g-stat"><small>En Yüksek Hız (${kbEtiket})</small><strong>${bestDks || '—'}</strong><span>${avgDks ? `Ort. ${avgDks} DKS/WPM` : 'Henüz veri yok'}</span></div>
+      <div class="op-g-stat"><small>En Yüksek Net</small><strong>${bestNet || '—'}</strong><span>${barajGecen ? `${barajGecen} sınav barajı geçti` : `${liste.length} kayıtlı deneme`}</span></div>
+      <div class="op-g-stat"><small>Ortalama Doğruluk</small><strong>${avgAcc === '—' ? '—' : `%${avgAcc}`}</strong><span>${validAcc.length} ölçümlü çalışma</span></div>
+      <div class="op-g-stat"><small>Toplam Süre</small><strong>${topSure ? `${Math.max(1, Math.round(topSure / 60))} dk` : '0 dk'}</strong><span>${topSure ? `${topSure} saniye` : '—'}</span></div>`;
+
+    // Gelişmiş SVG grafik
+    const son = liste.slice(0, 20).reverse();
+    if (elGrafikNot) elGrafikNot.textContent = son.length ? `Son ${son.length} çalışma` : 'Henüz veri yok';
+    if (son.length) {
+      const maxY = Math.max(100, ...son.map((r) => r.dks || 0));
+      const w = 540;
+      const h = 115;
+      const padL = 32;
+      const pts = son.map((r, i) => {
+        const x = son.length > 1 ? padL + (i / (son.length - 1)) * (w - padL) : padL + (w - padL) / 2;
+        const y = h - ((r.dks || 0) / maxY) * (h - 14);
+        return { x, y, r };
+      });
+      const yMid = h - 0.5 * (h - 14);
+      elGrafik.innerHTML = `
+        <svg viewBox="0 0 560 135" style="width:100%;height:135px;display:block;overflow:visible" role="img" aria-label="Hız gelişimi grafiği">
+          <line x1="${padL}" y1="${h}" x2="${w}" y2="${h}" stroke="var(--op-line)" stroke-width="1"/>
+          <line x1="${padL}" y1="${yMid}" x2="${w}" y2="${yMid}" stroke="var(--op-line)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="14" x2="${w}" y2="14" stroke="var(--op-line)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="0" y="${h + 4}" font-size="10" fill="var(--op-muted)">0</text>
+          <text x="0" y="${yMid + 4}" font-size="10" fill="var(--op-muted)">${Math.round(maxY / 2)}</text>
+          <text x="0" y="18" font-size="10" fill="var(--op-muted)">${maxY}</text>
+          ${pts.length > 1 ? `<polyline fill="none" stroke="var(--op-accent)" stroke-width="2.5" points="${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>` : ''}
+          ${pts
+            .map(
+              (p) =>
+                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--op-accent)"><title>${esc(p.r.tarih)} · ${p.r.dks} hız · ${p.r.net} net · %${p.r.dogruluk || 0}</title></circle>`
+            )
+            .join('')}
+        </svg>`;
+    } else {
+      elGrafik.innerHTML = `<p style="margin:0;color:var(--op-muted);font-size:13.5px">${kbEtiket} filtresi için henüz tamamlanmış çalışma yok.</p>`;
+    }
+
+    // Zayıf tuşlar özeti
+    if (elZayifKart && elZayif) {
+      const hedefKb: KlavyeDuzeni = duzen === 'all' ? 'f' : duzen;
+      const zayif = typeof localStorage !== 'undefined' ? zayifTuslarV2Oku(localStorage, hedefKb) : {};
+      const entries = Object.entries(zayif).slice(0, 12);
+      if (entries.length) {
+        elZayifKart.hidden = false;
+        elZayif.innerHTML = `<div class="op-g-tus-list">${entries
+          .map(([tus, sayi]) => `<span class="op-g-tus"><kbd>${esc(tus === ' ' ? 'Boşluk' : tus.toLocaleUpperCase('tr-TR'))}</kbd><span>${sayi} hata</span></span>`)
+          .join('')}</div>`;
+      } else {
+        elZayifKart.hidden = true;
+      }
+    }
+
+    // Tablo + sıralama + genişleyen detay satırı
+    if (eslesen.length) {
+      const carpan = siraYon === 'asc' ? 1 : -1;
+      const sirali = [...eslesen].sort((a, b) => {
+        if (siraAlan === 'tarih') return (b.origIdx - a.origIdx) * carpan; // origIdx 0 = en yeni
+        if (siraAlan === 'metin') return a.r.metin.localeCompare(b.r.metin, 'tr-TR') * carpan;
+        if (siraAlan === 'tur') return turEtiketi(a.r.tur).localeCompare(turEtiketi(b.r.tur), 'tr-TR') * carpan;
+        return ((a.r[siraAlan] || 0) - (b.r[siraAlan] || 0)) * carpan;
+      });
+      const thBtn = (alan: typeof siraAlan, etiket: string) => {
+        const aktif = siraAlan === alan;
+        const ico = aktif ? (siraYon === 'asc' ? '▲' : '▼') : '⇅';
+        const aria = aktif ? (siraYon === 'asc' ? 'ascending' : 'descending') : 'none';
+        return `<th aria-sort="${aria}"><button type="button" class="op-sort-btn" data-g-sira="${alan}" data-active="${aktif}">${etiket}<span class="op-sort-ico" aria-hidden="true">${ico}</span></button></th>`;
+      };
+      elTablo.innerHTML = `<div style="overflow-x:auto"><table class="grid" style="width:100%;border-collapse:collapse;font-size:13.5px">
+        <thead><tr>${thBtn('tarih', 'Tarih')}${thBtn('metin', 'Metin')}${thBtn('tur', 'Tür')}${thBtn('dks', 'Hız')}${thBtn('net', 'Net')}${thBtn('dogruluk', 'Doğruluk')}${thBtn('sure', 'Süre')}<th style="text-align:right">Detay</th></tr></thead>
+        <tbody>${sirali
+          .map(({ r, origIdx }) => {
+            const open = acikIdx === origIdx;
+            return `<tr class="op-g-row ${open ? 'is-open' : ''}" data-g-row="${origIdx}">
+              <td>${esc(r.tarih)}</td>
+              <td><strong>${esc(r.metin)}</strong>${r.grup && r.grup !== 'Hız Testi' ? `<div style="font-size:11.5px;color:var(--op-muted)">${esc(r.grup)}</div>` : ''}</td>
+              <td>${turEtiketi(r.tur)}</td>
+              <td><strong>${r.dks}</strong></td>
+              <td>${r.net}</td>
+              <td>${r.dogruluk ? `%${r.dogruluk}` : '—'}</td>
+              <td>${fmtSure(r.sure)}</td>
+              <td style="text-align:right"><button type="button" class="btn btn--quiet btn--kucuk" data-g-toggle="${origIdx}" aria-expanded="${open}">${open ? 'Gizle ▴' : 'Detay ▾'}</button></td>
+            </tr>${open ? detayHTML(r, origIdx) : ''}`;
+          })
+          .join('')}</tbody>
+      </table></div>`;
+    } else {
+      elTablo.innerHTML = '<p style="margin:0;color:var(--op-muted);font-size:13.5px">Bu filtrede henüz kayıt bulunmuyor.</p>';
+    }
+  }
+
+  elTabs.forEach((b) =>
+    b.addEventListener('click', () => {
+      duzen = (b.dataset.gKb as KlavyeDuzeni | 'all') || 'f';
+      if (duzen !== 'all') tercihKaydet({ klavye: duzen });
+      acikIdx = null;
+      ciz();
+    })
+  );
+
+  elTur?.addEventListener('change', () => {
+    turFiltre = elTur.value || 'all';
+    acikIdx = null;
+    ciz();
+  });
+
+  elTablo.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const siraBtn = target.closest<HTMLButtonElement>('[data-g-sira]');
+    if (siraBtn) {
+      const alan = (siraBtn.dataset.gSira as typeof siraAlan) || 'tarih';
+      if (siraAlan === alan) {
+        siraYon = siraYon === 'desc' ? 'asc' : 'desc';
+      } else {
+        siraAlan = alan;
+        siraYon = alan === 'metin' || alan === 'tur' ? 'asc' : 'desc';
+      }
+      ciz();
+      return;
+    }
+    const silBtn = target.closest<HTMLButtonElement>('[data-g-sil]');
+    if (silBtn) {
+      const idx = Number(silBtn.dataset.gSil);
+      const tum = oku();
+      tum.splice(idx, 1);
+      kaydet(tum);
+      acikIdx = null;
+      ciz();
+      return;
+    }
+    if (target.closest('a')) return;
+    const toggleBtn = target.closest<HTMLButtonElement>('[data-g-toggle]');
+    const row = target.closest<HTMLTableRowElement>('[data-g-row]');
+    const idxStr = toggleBtn?.dataset.gToggle ?? row?.dataset.gRow;
+    if (idxStr != null) {
+      const idx = Number(idxStr);
+      acikIdx = acikIdx === idx ? null : idx;
+      ciz();
+    }
+  });
+
+  elCsv?.addEventListener('click', () => {
+    const liste = oku();
+    const rows = ['Tarih,Klavye,Grup,Metin,Tur,Stil,Hiz,Net,Dogru,Hatali,Atlanan,Dogruluk,Sure'];
+    liste.forEach((r) =>
+      rows.push(
+        `"${r.tarih}",${r.klavye || 'f'},"${r.grup || ''}","${r.metin}",${r.tur || 'calisma'},${r.stil || 'klasik'},${r.dks},${r.net},${r.dogru},${r.hatali},${r.atlanan},${r.dogruluk},${r.sure}`
+      )
+    );
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = '657-onparmak-gecmis.csv';
+    a.click();
+  });
+
+  elTemizle?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+    acikIdx = null;
+    ciz();
+  });
+
+  ciz();
+}

@@ -1,5 +1,6 @@
 ---
 const hedef = 'https://onparmak.657.com.tr/';
+const sinavHedef = 'https://onparmak.657.com.tr/sinav/';
 ---
 <!doctype html>
 <html lang="tr">
@@ -9,7 +10,10 @@ const hedef = 'https://onparmak.657.com.tr/';
   <link rel="canonical" href={hedef} />
   <meta http-equiv="refresh" content={`0;url=${hedef}`} />
   <title>Yönlendiriliyor — On Parmak Klavye Platformu</title>
-  <script is:inline define:vars={{ hedef }}>location.replace(hedef + location.search + location.hash);</script>
+  <script is:inline define:vars={{ hedef, sinavHedef }}>
+    var kok = location.search && /[?&](grup|metin|yontem|zorNo|dikte|mod|sure|baslat)=/i.test(location.search) ? sinavHedef : hedef;
+    location.replace(kok + location.search + location.hash);
+  </script>
 </head>
 <body>
   <p>On Parmak Klavye Platformuna yönlendiriliyorsunuz: <a href={hedef}>{hedef}</a></p>

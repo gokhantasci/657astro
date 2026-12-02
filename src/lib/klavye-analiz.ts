@@ -1,4 +1,10 @@
-export type KlavyeDuzeni = 'f' | 'q';
+export type KlavyeDuzeni = 'f' | 'q' | 'e';
+
+export const E_KLAVYE_BILGI = {
+  standart: 'TSE TS 13771 (E Klavye)',
+  ozet: 'Boğaziçi Üni. Prof. Dr. Mahmut Ekşioğlu liderliğinde geliştirilen, 2017’de TSE TS 13771 koduyla tescillenen bilimsel Türkçe klavyedir. Tüm sesli harfler sol elde (orta sıra: E, A, İ, I), en sık kullanılan sessiz harfler sağ el orta sıradadır (Ğ, L, N, R, D, V).',
+  uyari: 'Resmî TSE TS 13771 düzeni (Üst: Q J Ü O F C T M K B S P · Orta: E A İ I G Ğ L N R D V · Alt: X W Ö U H Z Ç Y Ş).',
+} as const;
 
 export interface TusTanim {
   ch: string;
@@ -250,11 +256,68 @@ function tusEtiketi(tus: string): string {
   return tus.toLocaleUpperCase('tr-TR');
 }
 
+export const KLAVYE_E: TusTanim[][] = [
+  [
+    { ch: '1', parmak: 1 },
+    { ch: '2', parmak: 2 },
+    { ch: '3', parmak: 3 },
+    { ch: '4', parmak: 4 },
+    { ch: '5', parmak: 4 },
+    { ch: '6', parmak: 6 },
+    { ch: '7', parmak: 6 },
+    { ch: '8', parmak: 7 },
+    { ch: '9', parmak: 8 },
+    { ch: '0', parmak: 9 },
+    { ch: 'backspace', label: 'Backspace', parmak: 9, genis: true },
+  ],
+  [
+    { ch: 'q', parmak: 1 },
+    { ch: 'j', parmak: 2 },
+    { ch: 'ü', parmak: 3 },
+    { ch: 'o', parmak: 4 },
+    { ch: 'f', parmak: 4 },
+    { ch: 'c', parmak: 6 },
+    { ch: 't', parmak: 6 },
+    { ch: 'm', parmak: 7 },
+    { ch: 'k', parmak: 8 },
+    { ch: 'b', parmak: 9 },
+    { ch: 's', parmak: 9 },
+    { ch: 'p', parmak: 9 },
+  ],
+  [
+    { ch: 'e', parmak: 1 },
+    { ch: 'a', parmak: 2 },
+    { ch: 'i', label: 'İ', parmak: 3 },
+    { ch: 'ı', label: 'I', parmak: 4 },
+    { ch: 'g', parmak: 4 },
+    { ch: 'ğ', parmak: 6 },
+    { ch: 'l', parmak: 6 },
+    { ch: 'n', parmak: 7 },
+    { ch: 'r', parmak: 8 },
+    { ch: 'd', parmak: 9 },
+    { ch: 'v', parmak: 9 },
+    { ch: ',', parmak: 9 },
+  ],
+  [
+    { ch: 'x', parmak: 1 },
+    { ch: 'w', parmak: 2 },
+    { ch: 'ö', parmak: 3 },
+    { ch: 'u', parmak: 4 },
+    { ch: 'h', parmak: 4 },
+    { ch: 'z', parmak: 6 },
+    { ch: 'ç', parmak: 6 },
+    { ch: 'y', parmak: 7 },
+    { ch: 'ş', parmak: 8 },
+    { ch: '.', parmak: 9 },
+  ],
+  [{ ch: ' ', label: 'Boşluk', parmak: 5, genis: true }],
+];
+
 function parmakHaritasiniKur(duzen: KlavyeDuzeni): {
   parmakByTus: Map<string, number>;
   harflerByParmak: Map<number, string[]>;
 } {
-  const satirlar = duzen === 'f' ? KLAVYE_F : KLAVYE_Q;
+  const satirlar = duzen === 'q' ? KLAVYE_Q : duzen === 'e' ? KLAVYE_E : KLAVYE_F;
   const parmakByTus = new Map<string, number>();
   const harflerByParmak = new Map<number, string[]>();
   for (let p = 1; p <= 9; p++) harflerByParmak.set(p, []);

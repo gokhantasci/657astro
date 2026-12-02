@@ -1520,10 +1520,10 @@
       "id": "on-parmak",
       "title": "On Parmak Klavye Sınavı",
       "category": "kaynak",
-      "url": "https://onparmak.657.com.tr/",
+      "url": "https://onparmak.657.com.tr/sinav/",
       "featured": true,
-      "description": "PGM, CTE ve HSK resmî sınav metinleri, Daktilografi dersleri ve F/Q sanal klavye ile 3 dakikalık zabıt kâtipliği sınav simülatörü.",
-      "keywords": "on parmak klavye sınavı, zabıt katibi klavye sınavı, katiplik metinleri, on parmak klavye sınavı zabıt katibi cte hsk f klavye q klavye daktilografi 90 kelime hız testi",
+      "description": "636 PGM, CTE, HSK, Yargıtay, Danıştay ve MEB Daktilografi metni; F/Q/E (TS 13771) sanal klavye, 8 yazma stili ve 3 dakikalık zabıt kâtipliği sınav simülatörü.",
+      "keywords": "on parmak klavye sınavı, zabıt katibi klavye sınavı, katiplik metinleri, on parmak klavye sınavı zabıt katibi cte hsk yargıtay danıştay f klavye q klavye e klavye daktilografi 90 kelime hız testi",
       "hedefAnahtarlar": [
         "on parmak klavye sınavı",
         "zabıt katibi klavye sınavı",
@@ -1532,15 +1532,41 @@
     },
     {
       "id": "on-parmak-dersler",
-      "title": "On Parmak F ve Q Klavye Dersleri",
+      "title": "On Parmak F, Q ve E Klavye Dersleri",
       "category": "kaynak",
       "url": "https://onparmak.657.com.tr/dersler/",
-      "description": "TS 2117 F klavye (12 ders) ve Q klavye (10 ders) için renkli parmak rehberi ve yıldızlı ilerleme takibiyle adım adım on parmak kursu.",
-      "keywords": "on parmak çalışma, f klavye dersleri, q klavye dersleri, on parmak dersleri f klavye temel sıra tuşları q klavye kursu ts 2117 parmak rehberi",
+      "description": "TS 2117 F klavye, Türkçe Q ve TSE TS 13771 E klavye için her biri 30 derslik, renkli parmak rehberli ve ilerleme takipli adım adım on parmak kursu.",
+      "keywords": "on parmak çalışma, f klavye dersleri, q klavye dersleri, e klavye dersleri ts 13771 ts 2117 parmak rehberi temel sıra tuşları",
       "hedefAnahtarlar": [
         "on parmak çalışma",
         "f klavye dersleri",
         "q klavye dersleri"
+      ]
+    },
+    {
+      "id": "on-parmak-hiz-testi",
+      "title": "On Parmak Klavye Hız Testi",
+      "category": "kaynak",
+      "url": "https://onparmak.657.com.tr/hiz-testi/",
+      "description": "15 saniyeden 10 dakikaya veya süresiz modda DKS/WPM ölçümü, Sudden Death/Master hata kuralları ve hedef tempo (pace) ile Türkçe klavye hız testi.",
+      "keywords": "klavye hız testi, wpm testi, dks ölçme, türkçe hız testi, on parmak hız testi",
+      "hedefAnahtarlar": [
+        "klavye hız testi",
+        "wpm testi",
+        "türkçe hız testi"
+      ]
+    },
+    {
+      "id": "on-parmak-oyunlar",
+      "title": "On Parmak Klavye Oyunları",
+      "category": "kaynak",
+      "url": "https://onparmak.657.com.tr/oyunlar/",
+      "description": "Kelime Yağmuru, Hız Jeti, Parmak Refleks, Kâtip Yarışı (bot düellosu) ve N-Gram Akış oyunlarıyla F, Q ve E klavyede hız ve refleks geliştirme.",
+      "keywords": "klavye oyunları, on parmak oyunları, kelime yağmuru, kâtip yarışı, hız yazma oyunu",
+      "hedefAnahtarlar": [
+        "klavye oyunları",
+        "on parmak oyunları",
+        "hız yazma oyunu"
       ]
     },
     {

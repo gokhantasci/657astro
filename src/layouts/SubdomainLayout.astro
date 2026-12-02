@@ -11,6 +11,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/global.css';
 import '../styles/portal.css';
+import '../styles/onparmak-tasarim.css';
 import { ayarlar } from '../lib/settings';
 
 export interface SubdomainNavItem {
@@ -27,6 +28,7 @@ interface Props {
   themeVariant: 'gys' | 'onparmak';
   manifest: string;
   nav: SubdomainNavItem[];
+  moreNav?: SubdomainNavItem[];
   jsonLd?: Record<string, unknown>[];
   keywords?: string[];
 }
@@ -40,6 +42,7 @@ const {
   themeVariant,
   manifest,
   nav,
+  moreNav = [],
   jsonLd = [],
   keywords = [],
 } = Astro.props;
@@ -82,6 +85,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
  <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <title>{title}</title>
   <meta name="description" content={description}/>
   <link rel="canonical" href={canonical}/>
@@ -105,8 +109,12 @@ const socialImage = 'https://657.com.tr/paylasim.png';
    (function(){
     document.documentElement.classList.add('js');
     try{
+     var v=document.documentElement.dataset.subTema;
      var t=localStorage.getItem('657:sub-tema');
-     document.documentElement.dataset.theme=(t==='dark')?'dark':'light';
+     var resolved=(t==='dark')?'dark':(t==='nord'&&v==='onparmak'?'nord':'light');
+     document.documentElement.dataset.theme=resolved;
+     var mc=document.querySelector('meta[name="color-scheme"]');
+     if(mc&&t)mc.content=resolved==='light'?'light':'dark';
     }catch(e){document.documentElement.dataset.theme='light';}
    })();
   </script>
@@ -129,18 +137,63 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   <header class="bar sub-bar">
    <div class="container bar__inner sub-bar__inner">
     <a class="wordmark sub-brand" href="/">
-     <span class="sub-brand__badge" aria-hidden="true">{brandTag}</span>
-     <span>{brand}</span>
+     {themeVariant === 'onparmak' ? (
+      <>
+       <span class="sub-brand__badge visually-hidden" aria-hidden="true">{brandTag}</span>
+       <span class="op-brand-mark">657<span class="op-brand-dot">.com.tr</span><small>onparmak</small></span>
+      </>
+     ) : (
+      <>
+       <span class="sub-brand__badge" aria-hidden="true">{brandTag}</span>
+       <span>{brand}</span>
+      </>
+     )}
     </a>
-    <nav class="bar__nav sub-nav" aria-label="Uygulama menüsü">
-     {nav.map(item => <a href={item.href} aria-current={item.href === aktifYol || (item.href !== '/' && aktifYol.startsWith(item.href)) || (item.href === '/konular/' && aktifYol.startsWith('/konu/')) || (item.href === '/sorular/' && aktifYol.startsWith('/soru/')) || (item.href === '/sinavlar/' && aktifYol.startsWith('/sinav/')) ? 'page' : undefined}>{item.label}</a>)}
-    </nav>
+    {themeVariant !== 'onparmak' && (
+     <nav class="bar__nav sub-nav" aria-label="Uygulama menüsü">
+      {nav.map(item => <a href={item.href} aria-current={item.href === aktifYol || (item.href !== '/' && aktifYol.startsWith(item.href)) || (item.href === '/konular/' && aktifYol.startsWith('/konu/')) || (item.href === '/sorular/' && aktifYol.startsWith('/soru/')) || (item.href === '/sinavlar/' && aktifYol.startsWith('/sinav/')) ? 'page' : undefined}>{item.label}</a>)}
+     </nav>
+    )}
     <div class="sub-bar__eylem">
      <a class="pill sub-ana-link" href="https://657.com.tr/" rel="noopener">657.com.tr ↗</a>
-     <button class="tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Açık / koyu tema">◐</button>
+     {themeVariant === 'onparmak' && (
+      <button class="tema op-kisayol-btn" type="button" data-op-kisayol-btn aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)">⌨</button>
+     )}
+     <button class="tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Tema değiştir (Alt+T)">◐</button>
     </div>
    </div>
   </header>
+
+  {themeVariant === 'onparmak' && (
+   <div class="op-tabnav">
+    <div class="container">
+     <nav class="op-tabnav__wrap" aria-label="Uygulama menüsü">
+      {nav.map(item => (
+       <a
+        href={item.href}
+        aria-current={item.href === aktifYol || (item.href !== '/' && aktifYol.startsWith(item.href)) ? 'page' : undefined}
+       >{item.label}</a>
+      ))}
+      {moreNav.length > 0 && (
+       <>
+        <button
+         type="button"
+         class="op-tabnav__more-btn"
+         popovertarget="op-more-menu"
+         aria-haspopup="menu"
+         data-active={moreNav.some(m => aktifYol.startsWith(m.href)) ? 'true' : undefined}
+        >Diğer ▾</button>
+        <ul id="op-more-menu" class="op-more-menu" popover>
+         {moreNav.map(item => (
+          <li><a href={item.href} aria-current={aktifYol.startsWith(item.href) ? 'page' : undefined}><span>{item.label}</span><small>›</small></a></li>
+         ))}
+        </ul>
+       </>
+      )}
+     </nav>
+    </div>
+   </div>
+  )}
 
   <main id="icerik" tabindex="-1">
    <slot/>
@@ -148,10 +201,18 @@ const socialImage = 'https://657.com.tr/paylasim.png';
 
   <footer class="footer sub-footer">
    <div class="container sub-footer__ic">
-    <div>
-     <strong class="wordmark">{brand}</strong>
-     <p class="sub-footer__not">657.com.tr bağımsız kamu personeli platformunun ücretsiz uygulamasıdır. Verileriniz tarayıcınızda saklanır.</p>
-    </div>
+    {themeVariant === 'onparmak' ? (
+     <div class="sub-footer__ust">
+      <strong class="wordmark">{brand}</strong>
+      <span class="sub-footer__sep" aria-hidden="true">|</span>
+      <p class="sub-footer__not">657.com.tr bağımsız kamu personeli platformunun ücretsiz uygulamasıdır. Verileriniz tarayıcınızda saklanır.</p>
+     </div>
+    ) : (
+     <div>
+      <strong class="wordmark">{brand}</strong>
+      <p class="sub-footer__not">657.com.tr bağımsız kamu personeli platformunun ücretsiz uygulamasıdır. Verileriniz tarayıcınızda saklanır.</p>
+     </div>
+    )}
     <nav class="sub-footer__links" aria-label="Diğer 657 uygulamaları">
      <a href="https://657.com.tr/">657.com.tr Anasayfa</a>
      <a href="https://gys.657.com.tr/">GYS Sınav Platformu</a>
@@ -162,20 +223,83 @@ const socialImage = 'https://657.com.tr/paylasim.png';
    </div>
   </footer>
 
+  {themeVariant === 'onparmak' && (
+   <>
+    <dialog id="op-kisayol-modal" class="op-kisayol-modal" aria-labelledby="op-kisayol-baslik">
+     <div class="op-kisayol-modal__ust">
+      <div>
+       <h2 id="op-kisayol-baslik">Klavye Kısayolları</h2>
+       <p>Elinizi klavyeden kaldırmadan tüm sayfalarda hızlıca gezinin ve çalışın.</p>
+      </div>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-op-kisayol-kapat aria-label="Kapat">✕</button>
+     </div>
+     <div class="op-kisayol-modal__grid">
+      <div class="op-kisayol-grup">
+       <h3>Çalışma &amp; Sınav</h3>
+       <dl>
+        <div><dt><kbd>Tab</kbd> → <kbd>Enter</kbd></dt><dd>Hızlı yeniden başlat / yeni metin</dd></div>
+        <div><dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>Çalışmayı veya testi bitir</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>R</kbd></dt><dd>Mevcut çalışmayı sıfırla</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>N</kbd> / <kbd>Alt</kbd> + <kbd>P</kbd></dt><dd>Sonraki / Önceki metin</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>S</kbd></dt><dd>Yazma alanına odaklan / Başlat</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Modal, tam ekran veya Zen'den çık</dd></div>
+       </dl>
+      </div>
+      <div class="op-kisayol-grup">
+       <h3>Site Geneli &amp; Tercihler</h3>
+       <dl>
+        <div><dt><kbd>Alt</kbd> + <kbd>K</kbd></dt><dd>Klavye düzeni değiştir (F → Q → E)</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>V</kbd></dt><dd>Sanal klavyeyi göster / gizle</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>T</kbd></dt><dd>Tema değiştir (Açık → Koyu → Nord)</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>1</kbd> … <kbd>7</kbd></dt><dd>Ana Sayfa, Sınav, Hız Testi, Dersler, Egzersizler, Arşiv, Geçmiş</dd></div>
+        <div><dt><kbd>?</kbd> veya <kbd>Alt</kbd> + <kbd>H</kbd></dt><dd>Bu kısayol rehberini aç / kapat</dd></div>
+       </dl>
+      </div>
+     </div>
+    </dialog>
+    <script>import '../scripts/on-parmak-kisayollar';</script>
+   </>
+  )}
+
   <script is:inline>
    (function(){
     var btn=document.querySelector('[data-sub-tema-btn]');
+    var isOp=document.documentElement.dataset.subTema==='onparmak';
+    var order=isOp?['light','dark','nord']:['light','dark'];
     function guncelle(){
-     var d=document.documentElement.dataset.theme==='dark';
-     if(btn){btn.textContent=d?'☀ Açık':'☾ Koyu';btn.setAttribute('aria-pressed',String(d));}
+     var t=document.documentElement.dataset.theme||'light';
+     var lbl=t==='nord'?'❄ Nord':(t==='dark'?'☀ Koyu':(isOp?'◐ Açık':'☾ Koyu'));
+     if(btn){btn.textContent=lbl;btn.setAttribute('aria-pressed',String(t!=='light'));}
+     var mc=document.querySelector('meta[name="color-scheme"]');
+     if(mc)mc.content=t==='light'?'light':'dark';
     }
     guncelle();
     btn?.addEventListener('click',function(){
-     var cur=document.documentElement.dataset.theme==='dark'?'light':'dark';
-     document.documentElement.dataset.theme=cur;
-     try{localStorage.setItem('657:sub-tema',cur);}catch(e){}
+     var cur=document.documentElement.dataset.theme||'light';
+     var next=order[(order.indexOf(cur)+1)%order.length];
+     document.documentElement.dataset.theme=next;
+     try{localStorage.setItem('657:sub-tema',next);}catch(e){}
      guncelle();
     });
+    window.addEventListener('storage',function(e){
+     if(e.key==='657:sub-tema'&&e.newValue){
+      document.documentElement.dataset.theme=e.newValue;
+      guncelle();
+     }
+    });
+    var moreBtn=document.querySelector('.op-tabnav__more-btn');
+    var moreMenu=document.getElementById('op-more-menu');
+    if(moreBtn&&moreMenu){
+     function konumla(){
+      var r=moreBtn.getBoundingClientRect();
+      var w=moreMenu.offsetWidth||230;
+      var left=Math.max(12,Math.min(r.left,window.innerWidth-w-12));
+      moreMenu.style.top=Math.round(r.bottom+6)+'px';
+      moreMenu.style.left=Math.round(left)+'px';
+     }
+     moreMenu.addEventListener('toggle',function(ev){if(ev.newState==='open')konumla();});
+     window.addEventListener('resize',function(){if(moreMenu.matches(':popover-open'))konumla();});
+    }
    })();
   </script>
  </body>
@@ -192,12 +316,12 @@ html[data-sub-tema="gys"][data-theme="dark"] {
   --sub-accent-soft: #3b2a10;
 }
 html[data-sub-tema="onparmak"] {
-  --sub-accent: #0f766e;
-  --sub-accent-soft: #ccfbf1;
+  --sub-accent: #3564C5;
+  --sub-accent-soft: #E7EDFC;
 }
 html[data-sub-tema="onparmak"][data-theme="dark"] {
-  --sub-accent: #2dd4bf;
-  --sub-accent-soft: #0f2f2c;
+  --sub-accent: #93B4F5;
+  --sub-accent-soft: #293952;
 }
 html[data-sub-tema] body {
   min-block-size: 100vh;
@@ -213,6 +337,9 @@ html[data-sub-tema] main#icerik {
 .sub-bar {
   flex-shrink: 0;
   border-bottom: 3px solid var(--sub-accent, var(--color-accent));
+}
+html[data-sub-tema="onparmak"] .sub-bar {
+  border-bottom: 0;
 }
 .sub-bar__inner {
   display: flex;

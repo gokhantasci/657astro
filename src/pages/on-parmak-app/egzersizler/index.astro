@@ -1,0 +1,88 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Akıllı Klavye Egzersizleri (Zayıf Tuşlar & Hatalı Kelimeler) | onparmak.657.com.tr';
+const description =
+  'En çok hata yapılan tuşlara, yavaş basılan harflere, sık 200 kelimeye, zor kelimelere ve hece ritmine göre kişiselleştirilmiş F, Q ve E klavye egzersizleri.';
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+
+const egzersizler = [
+  { ad: 'Zayıf Tuşlarım', aciklama: 'En çok hata yapılan tuşlara göre adaptif pratik', href: '/sinav/?yontem=zayif-tus' },
+  { ad: 'Hatalı Kelimelerim', aciklama: 'Yanlış yazılan kelimeler ve benzerleriyle tekrar', href: '/sinav/?yontem=hatali-kelimeler' },
+  { ad: 'En Sık 200 Kelime', aciklama: 'Türkçe ve kâtiplik metinlerindeki en sık kelimeler', href: '/sinav/?yontem=en-sik-200' },
+  { ad: 'Zor Kelimeler', aciklama: 'Uzun ekli ve Türkçe özel karakterli (ğ, ş, ç, ö, ü) kelimeler', href: '/sinav/?yontem=zor' },
+  { ad: 'Sayılar ve Kanun Maddeleri', aciklama: 'Rakam sırası, tarih ve madde numarası çalışması', href: '/sinav/?grup=rakam-sayi' },
+  { ad: 'Hece ve Ritim', aciklama: 'Eşit süreli vuruş ritmi için iki ve üç harfli heceler', href: '/sinav/?yontem=hece' },
+  { ad: 'Sesli Dikte', aciklama: 'Duyduğunu yazma pratiği (kişiye uyarlı tempo)', href: '/sinav/?yontem=dikte' },
+  { ad: 'En Zor Karma Paket', aciklama: 'Arşivdeki en zorlu cümlelerden 300 kelimelik parkur', href: '/sinav/?yontem=en-zor-karma' },
+  { ad: 'N-Gram Akış (Bigram & Trigram)', aciklama: 'Ngram Type tarzı sık Türkçe ikili/üçlü harf ve ek geçiş antrenmanı', href: '/oyunlar/?oyun=ngram' },
+  { ad: 'Kâtip Yarışı (Bot Düellosu)', aciklama: 'TypeRacer & KatipOnline tarzı 90 / 120 / 156 net botlarla canlı hız yarışı', href: '/oyunlar/?oyun=yaris' },
+];
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/egzersizler/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Egzersizler</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">KİŞİSELLEŞTİRİLMİŞ EGZERSİZ</div>
+          <h1>Klavye egzersizleri</h1>
+          <p>Geliştirmek istediğin beceriyi seç.</p>
+        </div>
+        <div class="op-kb-row" role="group" aria-label="Klavye düzeni">
+          <button type="button" class="op-kb-btn" data-ex-kb="f" aria-pressed="true">F Klavye</button>
+          <button type="button" class="op-kb-btn" data-ex-kb="q" aria-pressed="false">Q Klavye</button>
+          <button type="button" class="op-kb-btn" data-ex-kb="e" aria-pressed="false">E Klavye</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page" style="display:grid;gap:16px" data-op-egzersiz-root>
+    <section class="panel" data-ex-analiz-panel data-solid hidden>
+      <div class="op-ph">
+        <span>Kişisel odak</span>
+        <small>Tarayıcı verisi</small>
+      </div>
+      <div style="padding:14px 18px" data-ex-analiz></div>
+    </section>
+
+    <section class="panel" data-solid>
+      <div class="op-ph op-ph--ex">
+        <span>Çalışma yöntemleri</span>
+        <small>{egzersizler.length} egzersiz</small>
+      </div>
+      <div class="op-ogrenme-liste">
+        {egzersizler.map((e) => (
+          <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href}>
+            <span class="op-ogrenme-ico op-ogrenme-ico--ex">↗</span>
+            <span class="op-ogrenme-item__metin">
+              <strong>{e.ad}</strong>
+              <small>{e.aciklama}</small>
+            </span>
+            <span aria-hidden="true">›</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>import '../../../scripts/on-parmak-egzersizler';</script>
+</SubdomainLayout>
+
+<style>
+:global(.op-egz-rozet){display:inline-flex;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--op-tint);color:var(--op-accent);border:1px solid var(--op-line);}
+</style>

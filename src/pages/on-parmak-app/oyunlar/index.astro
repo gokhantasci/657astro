@@ -1,20 +1,12 @@
 ---
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from '../../../components/PlatformSayacSeridi.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
 
 const anahtarlar = hizmetAnahtarKelimeleri('onparmak-dersler');
 const title = 'Türkçe Klavye Oyunları (Kelime Yağmuru, Hız Jeti, Parmak Refleks) | onparmak.657.com.tr';
 const description = 'F ve Q klavye hızınızı ve reflekslerinizi geliştiren yalnızca Türkçe mini klavye oyunları: Kelime Yağmuru, Hız Jeti ve Parmak Refleks.';
-const opNav = [
-  { href: '/', label: '3 Dk Sınav' },
-  { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
-  { href: '/dersler/', label: 'F/Q Dersler' },
-  { href: '/oyunlar/', label: 'Yazma Oyunları' },
-  { href: '/arsiv/', label: '521 Metin Arşivi' },
-  { href: '/zorluk-siralamasi/', label: 'Zorluk Sıralaması' },
-  { href: '/kriterler/', label: 'Kriterler' },
-];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -37,7 +29,8 @@ const jsonLd = [
   brandTag="KLAVYE · 657"
   themeVariant="onparmak"
   manifest="/onparmak-manifest.webmanifest"
-  nav={opNav}
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
   jsonLd={jsonLd}
   keywords={anahtarlar}
 >
@@ -58,6 +51,8 @@ const jsonLd = [
         <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="yagmur" aria-pressed="true">Kelime Yağmuru</button>
         <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="jet" aria-pressed="false">Hız Jeti (60 Sn)</button>
         <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="refleks" aria-pressed="false">Parmak Refleks</button>
+        <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="yaris" aria-pressed="false">Kâtip Yarışı (Düello)</button>
+        <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="ngram" aria-pressed="false">N-Gram Akış</button>
       </div>
 
       <div class="oyun-ayar-satir">
@@ -71,8 +66,9 @@ const jsonLd = [
         </label>
 
         <div class="oyun-duzen-alan" role="group" aria-label="Klavye düzeni">
-          <button type="button" class="btn btn--kucuk" data-oyun-duzen="f" aria-pressed="true">Türkçe F Klavye</button>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-oyun-duzen="q" aria-pressed="false">Türkçe Q Klavye</button>
+          <button type="button" class="btn btn--kucuk" data-oyun-duzen="f" aria-pressed="true">F Klavye</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-oyun-duzen="q" aria-pressed="false">Q Klavye</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-oyun-duzen="e" aria-pressed="false">E Klavye</button>
         </div>
 
         <div class="oyun-aksiyon">
