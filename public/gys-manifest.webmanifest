@@ -1,24 +1,24 @@
 {
-  "id": "https://gys.657.com.tr/",
-  "name": "657.com.tr | GYS — Görevde Yükselme & Ünvan Değişikliği Platformu",
-  "short_name": "657 GYS",
-  "description": "Adalet Bakanlığı 2025 PGM Görevde Yükselme (GYS) ve Ünvan Değişikliği (ÜDS) sınavları, 2.239 mülakat kart destesi, konu özetleri ve baskı kitapçıkları.",
+  "name": "657.com.tr | GYS",
+  "short_name": "GYS 657",
+  "description": "Adalet Bakanlığı 2025 PGM Görevde Yükselme ve Unvan Değişikliği sınavlarına ücretsiz çalışma: soru çözme, deneme, tekrar merkezi, hatırlatma kartları ve mülakat.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#F6F8FC",
-  "theme_color": "#172D4B",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#172d4b",
   "lang": "tr",
   "categories": ["education"],
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "https://657.com.tr/gys-ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "https://657.com.tr/gys-ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
   "shortcuts": [
-    { "name": "Test Çöz", "short_name": "Çalış", "url": "/" },
-    { "name": "Mülakat Kart Destesi", "short_name": "Mülakat", "url": "/mulakat/" },
-    { "name": "Konular Dizini", "short_name": "Konular", "url": "/konular/" },
-    { "name": "Canlı Deneme Sınavı", "short_name": "Canlı Sınav", "url": "/canli-sinav/" }
+    { "name": "Hatalı sorularım", "url": "/#tekrar" },
+    { "name": "Deneme sınavı", "url": "/#denemeler" },
+    { "name": "Mülakat", "url": "/mulakat/" }
   ]
 }

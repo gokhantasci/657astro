@@ -7,6 +7,7 @@ import {
   dugumBul,
   dugumSorulari,
   dugumYolu,
+  havuzMuhtemelSoruSayisi,
   type GysAgacDugum,
   type GysSoru,
   type SoruKisiselIstatistik,
@@ -56,7 +57,7 @@ export function dugumIstatistikHesapla(
   }
   const toplamCevap = dogru + yanlis;
   return {
-    toplamSoru: sorular.length,
+    toplamSoru: havuzMuhtemelSoruSayisi(sorular, 'klasik'),
     cozulen,
     dogru,
     yanlis,
@@ -73,7 +74,7 @@ function altOzetUret(
   const st = dugumIstatistikHesapla(sorular, gecmis);
   return {
     dugum,
-    soruSayisi: sorular.length,
+    soruSayisi: havuzMuhtemelSoruSayisi(sorular, 'klasik'),
     cozulen: st.cozulen,
     dogru: st.dogru,
     isabet: st.isabet,

@@ -253,6 +253,169 @@ export function cezalarTablosuHtml(cezalar: CezaKaydi[], baglam: BelgeBaglam): s
   return kabuk(`${baglam.kategoriAd} — Tüm Cezalar Tablosu`, baglam, icerik);
 }
 
+export function kartlarKitapcikHtml(kartlar: KartKaydi[], baglam: BelgeBaglam): string {
+  if (!kartlar.length) {
+    return kabuk(`${baglam.kategoriAd} — Hatırlatma Kartları`, baglam, `<div class="uyari">Bu kategoriye atanmış hatırlatma kartı bulunmamaktadır.</div>`);
+  }
+  const items = kartlar
+    .map(
+      (k) => `<article class="kart">
+        <h3>${esc(k.baslik)}</h3>
+        <div class="kart__ipucu">${esc(k.ipucu)}</div>
+        <p class="kart__acilim"><strong>Açılım:</strong> ${esc(k.acilim)}</p>
+        <p class="kart__sinir"><strong>Kapsam / Sınır:</strong> ${esc(k.sinir)}</p>
+        <p class="kart__kaynak">Dayanak: ${esc(k.kaynak)} · <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener">Mevzuat ↗</a></p>
+      </article>`
+    )
+    .join('');
+  return kabuk(`${baglam.kategoriAd} — Hatırlatma Kartları`, baglam, `<div class="kartlar">${items}</div>`);
+}
+
+// ---------------------------------------------------------------------------
+// Resmî test kitapçığı düzeni (kullanıcı isteği 02.12.2026): merkezî sınav kitapçıklarındaki genel kurallar
+// esas alınır; kurum adı, logo ya da resmî belge taklidi kullanılmaz. İki sütun, ince sütun çizgisi, "1." biçiminde
+// numara, "A)" biçiminde şık, iki yana yaslı metin, siyah-beyaz baskıya uygun; cevap anahtarı ayrı sayfada.
+// ---------------------------------------------------------------------------
+export interface ResmiKitapcikAyar {
+  baslik: string;
+  altBaslik?: string;
+  tarih: string;
+  sureDk?: number;
+  /** Kitapçığın başındaki uyarı (havuz sınırı gibi). */
+  not?: string;
+  /** Cevap anahtarı başlığı; eski sürümle aynı metin korunur. */
+  anahtarBaslik?: string;
+  kaynak?: string;
+}
+
+const RESMI_CSS = `
+@page{size:A4;margin:14mm 13mm 16mm 13mm;}
+*{box-sizing:border-box;}
+body{margin:0;padding:0;color:#000;background:#fff;font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:10.5pt;line-height:1.38;}
+.rk-ust{text-align:center;border-bottom:1.5pt solid #000;padding-bottom:5pt;margin-bottom:8pt;}
+.rk-ust h1{margin:0;font-size:13pt;font-weight:700;letter-spacing:.3pt;text-transform:uppercase;}
+.rk-ust p{margin:2pt 0 0;font-size:10pt;}
+.rk-bilgi{width:100%;border-collapse:collapse;margin:0 0 8pt;font-size:9.5pt;}
+.rk-bilgi td{border:.75pt solid #000;padding:3pt 5pt;}
+.rk-bilgi td:nth-child(odd){font-weight:700;width:18%;}
+.rk-aciklama{border:.75pt solid #000;padding:5pt 7pt;margin:0 0 10pt;font-size:9.5pt;text-align:justify;}
+.rk-aciklama strong{display:block;text-align:center;margin-bottom:2pt;letter-spacing:.5pt;}
+.rk-aciklama ol{margin:0;padding-left:14pt;}
+.rk-not{border:.75pt dashed #000;padding:4pt 6pt;margin:0 0 8pt;font-size:9.5pt;}
+.rk-sutun{column-count:2;column-gap:9mm;column-rule:.75pt solid #000;column-fill:balance;}
+.rk-soru{break-inside:avoid;page-break-inside:avoid;margin:0 0 9pt;}
+.rk-kok{display:grid;grid-template-columns:auto 1fr;gap:4pt;margin:0 0 3pt;}
+.rk-no{font-weight:700;}
+.rk-metin{margin:0;text-align:justify;hyphens:auto;}
+.rk-siklar{list-style:none;margin:0;padding:0 0 0 16pt;}
+.rk-siklar li{display:grid;grid-template-columns:16pt 1fr;margin:1pt 0;text-align:justify;hyphens:auto;}
+.rk-siklar b{font-weight:700;}
+.rk-anahtar{break-before:page;page-break-before:always;}
+.rk-anahtar h2{margin:0 0 6pt;font-size:12pt;text-align:center;text-transform:uppercase;border-bottom:1.5pt solid #000;padding-bottom:4pt;}
+.rk-anahtar h3{margin:10pt 0 5pt;font-size:11pt;}
+.rk-cizelge{width:100%;border-collapse:collapse;font-size:9.5pt;text-align:center;}
+.rk-cizelge td{border:.75pt solid #000;padding:2pt 0;width:10%;}
+.rk-cizelge .n{font-weight:400;}
+.rk-cizelge .h{font-weight:700;}
+.rk-gerekce{column-count:2;column-gap:9mm;column-rule:.75pt solid #000;font-size:9.5pt;}
+.rk-gerekce p{margin:0 0 5pt;text-align:justify;hyphens:auto;break-inside:avoid;}
+.rk-alt{position:fixed;bottom:5mm;left:0;right:0;text-align:center;font-size:8pt;}
+@media screen{body{max-width:210mm;margin:0 auto;padding:12mm;}.rk-alt{position:static;margin-top:10pt;}}
+`;
+
+export function resmiTestKitapcigiHtml(sorular: HazirSoru[], a: ResmiKitapcikAyar): string {
+  const n = sorular.length;
+  const bloklar = sorular
+    .map(
+      (item, i) => `<div class="rk-soru">
+  <div class="rk-kok"><span class="rk-no">${i + 1}.</span><p class="rk-metin">${esc(item.soru.soru)}</p></div>
+  <ul class="rk-siklar">${item.siklar.map((s) => `<li><b>${s.harf})</b><span>${esc(s.metin)}</span></li>`).join('')}</ul>
+</div>`
+    )
+    .join('\n');
+  const satirlar: string[] = [];
+  for (let i = 0; i < n; i += 10) {
+    const dilim = sorular.slice(i, i + 10);
+    satirlar.push(
+      `<tr>${dilim.map((_, j) => `<td class="n">${i + j + 1}</td>`).join('')}</tr><tr>${dilim.map((x) => `<td class="h">${x.dogruHarfler.join(',')}</td>`).join('')}</tr>`
+    );
+  }
+  const gerekceler = sorular
+    .map((item, i) => {
+      const dayanak = (item.soru.madde || item.soru.kaynak || '').replace(/https?:\/\/\S+/gi, '').replace(/\s{2,}/g, ' ').trim();
+      return `<p><b>${i + 1}. ${item.dogruHarfler.join(',')}</b>${dayanak ? ` (${esc(dayanak)})` : ''} ${esc((item.soru.aciklama || '').trim())}</p>`;
+    })
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(a.baslik)} | 657.com.tr | GYS</title>
+<style>${RESMI_CSS}</style>
+</head>
+<body>
+<header class="rk-ust"><h1>${esc(a.baslik)}</h1>${a.altBaslik ? `<p>${esc(a.altBaslik)}</p>` : ''}</header>
+<table class="rk-bilgi"><tr><td>Soru sayısı</td><td>${n}</td><td>Süre</td><td>${a.sureDk ? `${a.sureDk} dakika` : 'Serbest'}</td><td>Tarih</td><td>${esc(a.tarih)}</td></tr></table>
+<div class="rk-aciklama"><strong>AÇIKLAMA</strong><ol>
+<li>Bu kitapçıkta ${n} soru vardır. Soruların ${sorular.some((x) => x.cokluSecim) ? 'bazılarında birden fazla' : 'her birinin yalnız bir'} doğru cevabı vardır.</li>
+<li>Cevaplarınızı ayrı bir kâğıda soru numarasıyla birlikte işaretleyiniz.</li>
+<li>Cevap anahtarı ve dayanaklar kitapçığın sonundadır. Mevzuatın güncelliği mevzuat.gov.tr üzerinden kontrol edilmelidir.</li>
+</ol></div>
+${a.not ? `<div class="rk-not" data-rastgele-sinir-not>${esc(a.not)}</div>` : ''}
+<main class="rk-sutun">
+${bloklar}
+</main>
+<section class="rk-anahtar">
+<h2>${esc(a.anahtarBaslik || 'Cevap Anahtarı')}</h2>
+<table class="rk-cizelge">${satirlar.join('')}</table>
+<h3>Dayanak ve açıklamalar</h3>
+<div class="rk-gerekce">${gerekceler}</div>
+</section>
+<div class="rk-alt">${esc(a.kaynak || '657.com.tr | GYS · gys.657.com.tr')}</div>
+</body>
+</html>`;
+}
+
+export function rastgeleSoruKitapcikHtml(
+  havuz: readonly GysSoru[],
+  istenenX: number,
+  baglam: BelgeBaglam,
+  rng?: () => number
+): { html: string; uretilenSayi: number; havuzBoyutu: number; sinirUyarisi: string } {
+  const guvenliX = Math.max(1, Math.floor(Number(istenenX) || 1));
+  if (!havuz.length) {
+    return {
+      html: kabuk(`${baglam.kategoriAd} — Test Kitapçığı`, baglam, `<div class="uyari">Bu kategoride henüz soru bulunmadığı için kitapçık üretilemedi.</div>`),
+      uretilenSayi: 0,
+      havuzBoyutu: 0,
+      sinirUyarisi: 'Bu kategoride henüz soru bulunmamaktadır.',
+    };
+  }
+  const adet = Math.min(guvenliX, havuz.length);
+  const sinirUyarisi =
+    guvenliX > havuz.length
+      ? `Havuz sınırı: İstediğiniz ${guvenliX} soru yerine bu kategorideki tüm benzersiz ${havuz.length} soru seçildi; aynı soru tekrarlanmadı.`
+      : '';
+  const secilenler: HazirSoru[] = karistir(havuz, rng)
+    .slice(0, adet)
+    .map((s) => soruyuHazirla(s, 'klasik', rng));
+
+  return {
+    html: resmiTestKitapcigiHtml(secilenler, {
+      baslik: `${baglam.kategoriAd}: Rastgele ${adet} Soru Kitapçığı`,
+      altBaslik: baglam.kategoriYol && baglam.kategoriYol !== baglam.kategoriAd ? baglam.kategoriYol : undefined,
+      tarih: baglam.tarih || new Date().toISOString().slice(0, 10),
+      not: sinirUyarisi || undefined,
+      anahtarBaslik: `Cevap Anahtarı (${adet} Tekil Soru)`,
+    }),
+    uretilenSayi: adet,
+    havuzBoyutu: havuz.length,
+    sinirUyarisi,
+  };
+}
+
+
 export interface KitapcikKaydi {
   kanun: string;
   baslik: string;
@@ -320,83 +483,4 @@ export function calismaNotlariHtml(
        </ul></section>`
     : '';
   return kabuk(`${baglam.kategoriAd} — Kısa Çalışma Notları`, baglam, `${notlar}${sifreler}`);
-}
-
-export function kartlarKitapcikHtml(kartlar: KartKaydi[], baglam: BelgeBaglam): string {
-  if (!kartlar.length) {
-    return kabuk(`${baglam.kategoriAd} — Hatırlatma Kartları`, baglam, `<div class="uyari">Bu kategoriye atanmış hatırlatma kartı bulunmamaktadır.</div>`);
-  }
-  const items = kartlar
-    .map(
-      (k) => `<article class="kart">
-        <h3>${esc(k.baslik)}</h3>
-        <div class="kart__ipucu">${esc(k.ipucu)}</div>
-        <p class="kart__acilim"><strong>Açılım:</strong> ${esc(k.acilim)}</p>
-        <p class="kart__sinir"><strong>Kapsam / Sınır:</strong> ${esc(k.sinir)}</p>
-        <p class="kart__kaynak">Dayanak: ${esc(k.kaynak)} · <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener">Mevzuat ↗</a></p>
-      </article>`
-    )
-    .join('');
-  return kabuk(`${baglam.kategoriAd} — Hatırlatma Kartları`, baglam, `<div class="kartlar">${items}</div>`);
-}
-
-export function rastgeleSoruKitapcikHtml(
-  havuz: readonly GysSoru[],
-  istenenX: number,
-  baglam: BelgeBaglam,
-  rng?: () => number
-): { html: string; uretilenSayi: number; havuzBoyutu: number; sinirUyarisi: string } {
-  const guvenliX = Math.max(1, Math.floor(Number(istenenX) || 1));
-  if (!havuz.length) {
-    return {
-      html: kabuk(`${baglam.kategoriAd} — Test Kitapçığı`, baglam, `<div class="uyari">Bu kategoride henüz soru bulunmadığı için kitapçık üretilemedi.</div>`),
-      uretilenSayi: 0,
-      havuzBoyutu: 0,
-      sinirUyarisi: 'Bu kategoride henüz soru bulunmamaktadır.',
-    };
-  }
-  const adet = Math.min(guvenliX, havuz.length);
-  const sinirUyarisi =
-    guvenliX > havuz.length
-      ? `Havuz sınırı: İstediğiniz ${guvenliX} soru yerine bu kategorideki tüm benzersiz ${havuz.length} soru seçildi; aynı soru tekrarlanmadı.`
-      : '';
-  const secilenler: HazirSoru[] = karistir(havuz, rng)
-    .slice(0, adet)
-    .map((s) => soruyuHazirla(s, 'klasik', rng));
-
-  const soruBloklari = secilenler
-    .map(
-      (item, idx) => `<div class="soru">
-        <div class="soru__ust"><span>Soru ${idx + 1}</span><span>${esc(item.soru.madde || item.soru.kanun)}</span></div>
-        <p class="soru__metin">${esc(item.soru.soru)}</p>
-        <ul>${item.siklar.map((s) => `<li><span class="opt">${s.harf}</span><span>${esc(s.metin)}</span></li>`).join('')}</ul>
-      </div>`
-    )
-    .join('');
-
-  const haplar = secilenler.map((item, idx) => `<div class="hap"><span>${idx + 1}</span><strong>${item.dogruHarf}</strong></div>`).join('');
-  const gerekceler = secilenler
-    .map(
-      (item, idx) => `<div class="gerekce">
-        <strong>${idx + 1}. Doğru Cevap: ${item.dogruHarf}</strong> · <small>${esc(item.soru.madde || item.soru.kaynak)}</small>
-        <p style="margin:3px 0 0;">${esc(item.soru.aciklama)}</p>
-      </div>`
-    )
-    .join('');
-
-  const icerik = `
-    ${sinirUyarisi ? `<div class="uyari" data-rastgele-sinir-not>${esc(sinirUyarisi)}</div>` : ''}
-    <div class="sutunlar">${soruBloklari}</div>
-    <section class="cevaplar">
-      <h2>Cevap Anahtarı (${adet} Tekil Soru)</h2>
-      <div class="haplar">${haplar}</div>
-      <h3>Dayanak ve Açıklamalar</h3>
-      ${gerekceler}
-    </section>`;
-  return {
-    html: kabuk(`${baglam.kategoriAd} — Rastgele ${adet} Soru Kitapçığı`, baglam, icerik),
-    uretilenSayi: adet,
-    havuzBoyutu: havuz.length,
-    sinirUyarisi,
-  };
 }

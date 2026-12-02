@@ -39,7 +39,7 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     expect(udsQs.some((s) => s.id === 'gen-uyap-001')).toBe(true);
   });
 
-  test('D02: HMK sızıntısı yok, 5070 sızıntısı yok, 7201 m.31 düzeltildi ve çoklu seçim / erken bitir baraj kuralı çalışır', async ({ page }) => {
+  test('D02: HMK sızıntısı yok, 5070 sızıntısı yok, 7201 m.31 düzeltildi ve 2-5 şık / erken bitir baraj kuralı çalışır', async ({ page }) => {
     const hmkKonu = konular.find((k) => k.id === '6100-hmk')!;
     const hmkQs = konuSorulariniBul(hmkKonu, TUM_SORULAR);
     expect(hmkQs.length).toBeGreaterThan(0);
@@ -54,18 +54,16 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     expect(t24.dogru[0]).toContain('15');
     expect(t24.dogru[0]).not.toContain('22');
 
-    // Çoklu seçim birim testi
-    const cokluSoru = TUM_SORULAR.find((s) => s.id === 'ana-hak-02')!;
-    const hazir = soruyuHazirla(cokluSoru, 'coklu');
-    expect(hazir.cokluSecim).toBe(true);
-    expect(hazir.dogruHarfler.length).toBeGreaterThanOrEqual(2);
+    // Şık seçenekleri yalnızca 2-5 olmalı, başka seçenek bulunmamalı
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru#soru-coz');
+    const modEtiketleri = await page.locator('[data-gys-mod] label span').allTextContents();
+    expect(modEtiketleri).toEqual(['2 şık', '3 şık', '4 şık', '5 şık']);
 
-    // Çoklu seçim UI ve erken bitirmede baraj iddiası verilmemesi
-    await page.goto('/gys-app/?secim=yazi-isleri-muduru');
-    await page.locator('[data-gys-mod] label', { hasText: 'Çoklu seçim' }).click();
+    await page.locator('[data-gys-mod] label', { hasText: '4 şık' }).click();
     await page.locator('[data-gys-adet] label', { hasText: /^10$/ }).click();
     await page.locator('[data-gys-baslat]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
+    await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(4);
     // Aktif sınav çözülürken hatırlatma kartları / belge araçları gizli kalır
     await expect(page.locator('[data-gys-araclar]')).toBeHidden();
 

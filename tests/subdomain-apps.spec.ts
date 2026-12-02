@@ -4,27 +4,31 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   await page.goto('/gys-app/');
   await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'gys');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('.sub-brand__badge')).toHaveText('657.com.tr | GYS');
+  await expect(page.locator('.sub-brand')).toHaveAttribute('aria-label', '657.com.tr | GYS');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://gys.657.com.tr/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/gys-manifest.webmanifest');
   await expect(page.locator('.bar__nav a', { hasText: 'Teftiş' })).toHaveCount(0);
 
-  // Tema geçişi: light -> dark -> nord -> light
-  await page.locator('[data-sub-tema-btn]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.locator('[data-sub-tema-btn]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nord');
-  await page.locator('[data-sub-tema-btn]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-
-  // Adalet 2025 PGM seçici: ilk ziyarette açık, sınav türleri görünür
-  const secici = page.locator('[data-gys-secici]');
+  // Adalet 2025 PGM sihirbazı: ilk ziyarette açık, sınav türleri bir sonraki adımda
+  const secici = page.locator('[data-gys-sihirbaz]');
   await expect(secici).toBeVisible();
   await expect(secici).toContainText('Adalet Bakanlığı');
   await expect(secici).not.toContainText('Millî Eğitim Bakanlığı');
-  await secici.locator('[data-gys-dugum-sec="adalet-bakanligi"]').click();
+  await secici.locator('[data-sh-sec="adalet-bakanligi"]').click();
+  await secici.locator('[data-sh-devam]').click();
   await expect(secici).toContainText('Görevde Yükselme Sınavı');
   await expect(secici).toContainText('Ünvan Değişikliği Sınavı');
+  await secici.locator('[data-sh-sec="adalet-pgm-gys"]').click();
+  await secici.locator('[data-sh-devam]').click();
+  await secici.locator('[data-sh-sec="zabit-katibi"]').click();
+  await secici.locator('[data-sh-devam]').click();
+  await expect(secici).toBeHidden();
+
+  // Tema geçişi: light -> dark -> light
+  await page.locator('[data-sub-tema-btn]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('[data-sub-tema-btn]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
   // Hash bağlantıları ilgili sekmeyi anında açar
   await page.goto('/gys-app/#gys-studyo');

@@ -5,7 +5,7 @@
 // - Zorunlu öğrenme (hatalı sorular doğru yapılana kadar döngü) ve günlük/haftalık/aylık/en çok hatalı filtreler
 
 export type Zorluk = 'kolay' | 'orta' | 'zor' | 'akademik' | 'dip';
-export type SinavModu = 'klasik' | 'ikili' | 'uclu' | 'dortlu' | 'coklu';
+export type SinavModu = 'ikili' | 'uclu' | 'dortlu' | 'klasik';
 
 export interface MaddeRef {
   kanun: string;
@@ -117,7 +117,7 @@ function kombinasyon(n: number, r: number): number {
 }
 
 function sikAdetleri(soru: GysSoru, mod: SinavModu): { dogruAdet: number; yanlisAdet: number } {
-  const dogruAdet = mod === 'coklu' && soru.dogru.length >= 2 ? Math.min(soru.dogru.length, 3) : 1;
+  const dogruAdet = 1;
   const yanlisAdet =
     mod === 'ikili'
       ? Math.min(1, soru.yanlis.length)
@@ -125,9 +125,7 @@ function sikAdetleri(soru: GysSoru, mod: SinavModu): { dogruAdet: number; yanlis
         ? Math.min(2, soru.yanlis.length)
         : mod === 'dortlu'
           ? Math.min(3, soru.yanlis.length)
-          : mod === 'coklu' && dogruAdet > 1
-            ? Math.min(soru.yanlis.length, Math.max(1, 5 - dogruAdet))
-            : Math.min(4, soru.yanlis.length);
+          : Math.min(4, soru.yanlis.length);
   return { dogruAdet, yanlisAdet };
 }
 

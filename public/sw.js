@@ -55,8 +55,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2) Veri dosyaları (/veri/*.json): Stale-While-Revalidate (anında açılır, arka planda güncellenir)
-  if (url.pathname.startsWith('/veri/')) {
+  // 2) Veri dosyaları (/veri/*.json, /dosyalar/gys-*): Stale-While-Revalidate (anında açılır, arka planda güncellenir)
+  if (url.pathname.startsWith('/veri/') || url.pathname.startsWith('/dosyalar/gys-')) {
     event.respondWith(
       caches.match(req).then((cached) => {
         const ag = fetch(req)

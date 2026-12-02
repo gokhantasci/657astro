@@ -26,6 +26,21 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
     expect(soruMuhtemelSayisi(havuzSorusu, 'ikili')).toBe(ikili.varyasyonSayisi);
     expect(havuzMuhtemelSoruSayisi([havuzSorusu], 'klasik')).toBe(klasik.varyasyonSayisi);
     expect(havuzMuhtemelSoruSayisi(SORULAR, 'klasik')).toBeGreaterThan(SORULAR.length * 10);
+
+    // 1 doğru + 4 yanlış kombinasyonu: 2 doğru + 4 yanlış = 2 farklı soru; 2 doğru + 5 yanlış = 10 farklı soru
+    const ornek2d4y: GysSoru = {
+      id: 'ornek-2d4y',
+      kanun: 'test',
+      bolum: 'test',
+      seviye: 'orta',
+      kaynak: 'Test',
+      soru: 'Örnek?',
+      dogru: ['D1', 'D2'],
+      yanlis: ['Y1', 'Y2', 'Y3', 'Y4'],
+      aciklama: 'Test',
+    };
+    expect(soruMuhtemelSayisi(ornek2d4y, 'klasik')).toBe(2);
+    expect(soruMuhtemelSayisi({ ...ornek2d4y, yanlis: ['Y1', 'Y2', 'Y3', 'Y4', 'Y5'] }, 'klasik')).toBe(10);
   });
 
   test('gys-agac.json yapay "Tümü" alt kategorisi barındırmaz ve sorular yapısal madde dizini taşır', () => {
@@ -112,27 +127,33 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
   test('sınav seçimi ve ayarlar hatırlanır, test başlayınca sekme başlığı değişir', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/gys-app/');
-    await expect(page.locator('h1')).toContainText('Adalet Bakanlığı 2025 PGM');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await expect(page.locator('h1')).toHaveText('Çalışma alanım');
+    await expect(page.locator('[data-gys-secim-yol]')).toContainText('Adalet Bakanlığı 2025 PGM');
     const ilkBaslik = await page.title();
 
-    // Kurum → sınav türü → ünvan
-    const secici = page.locator('[data-gys-secici]');
+    // Kurum → sınav türü → ünvan (sihirbaz)
+    const secici = page.locator('[data-gys-sihirbaz]');
     for (const id of ['adalet-bakanligi', 'adalet-pgm-gys', 'yazi-isleri-muduru']) {
-      await secici.locator(`[data-gys-dugum-sec="${id}"]`).click();
+      await secici.locator(`[data-sh-sec="${id}"]`).click();
+      await secici.locator('[data-sh-devam]').click();
     }
+    await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
 
-    // Arama ile başka bir ünvana geç ve geri dön
-    await page.locator('[data-gys-secici-ara]').fill('bilgi işlem');
-    await expect(page.locator('[data-gys-ara-sec]').first()).toContainText('Bilgi İşlem');
-    await page.locator('[data-gys-secici-ara]').press('Escape');
-    await page.locator('[data-gys-secim-tamam]').click();
+    // Bütün katalogda arama
+    await page.locator('[data-gys-secim-ac]').click();
+    await secici.locator('[data-sh-ara]').fill('bilgi işlem');
+    await expect(secici.locator('[data-sh-git], [data-sh-sec]').first()).toContainText('Bilgi İşlem');
+    await page.keyboard.press('Escape');
     await expect(secici).toBeHidden();
 
+    await page.locator('[data-gys-nav="/#soru-coz"]').first().click();
     await page.locator('[data-gys-adet] label', { hasText: /^10$/ }).click();
     await page.locator('[data-gys-mod] label', { hasText: '2 şık' }).click();
 
-    // Yenilemeden sonra seçim kapalı özet olarak, ayarlar seçili gelir
+    // Yenilemeden sonra seçim ve ayarlar hatırlanır
     await page.reload();
     await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
@@ -162,8 +183,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
   });
 
   test('baskı kitapçığı ve adres parametresiyle konu testi', async ({ page }) => {
-    await page.goto('/gys-app/');
-    await page.locator('[data-gys-tab="pdf"]').click();
+    await page.goto('/gys-app/#kaynaklar');
     await page.locator('[data-gys-pdf-uret]').click();
     await expect(page.locator('[data-gys-pdf-onizleme]')).toContainText('657.com.tr');
     await expect(page.locator('[data-gys-pdf-onizleme]')).toContainText('Cevap Anahtarı');
@@ -171,7 +191,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await page.goto('/gys-app/?konu=657-dmk');
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await expect(page).toHaveTitle(/657 Devlet Memurları/);
-    await expect(page).toHaveURL(/\/gys-app\/$/);
+    await expect(page).toHaveURL(/\/gys-app\/(#soru)?$/);
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/gys-app/');

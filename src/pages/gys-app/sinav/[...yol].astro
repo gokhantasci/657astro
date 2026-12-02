@@ -96,8 +96,8 @@ const jsonLd = anaSayfa ? [
                   <small>
                     {adet > 0
                       ? altVar
-                        ? `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru`
-                        : `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru · Sınavı başlat →`
+                        ? `${altMuhtemel.toLocaleString('tr-TR')} soru`
+                        : `${altMuhtemel.toLocaleString('tr-TR')} soru · Sınavı başlat →`
                       : 'Henüz soru eklenmedi'}
                   </small>
                   {adet > 0 && <span class="gys-alt-ist" data-gys-alt-ids={JSON.stringify(altSorular.map((s) => s.id))} hidden></span>}
@@ -110,13 +110,13 @@ const jsonLd = anaSayfa ? [
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-baslat">
           <div class="gys-kart__bas">
             <h2 id="sinav-baslat">Sınavı başlat</h2>
-            <p class="num">{sorular.length} soru</p>
+            <p class="num">{toplamMuhtemel.toLocaleString('tr-TR')} soru</p>
           </div>
           {sorular.length > 0 ? (
             <div style="display:grid;gap:var(--space-sm);">
-              <p>{tamAd} sınav havuzundaki {sorular.length} sorudan doğrudan test çözmeye başlayabilir ya da çalışma ayarlarını düzenleyebilirsiniz.</p>
+              <p>{tamAd} sınav havuzundaki {toplamMuhtemel.toLocaleString('tr-TR')} sorudan doğrudan test çözmeye başlayabilir ya da çalışma ayarlarını düzenleyebilirsiniz.</p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <a class="btn" href={`/?secim=${d.id}&baslat=1`}>Sınavı başlat ({sorular.length} soru)</a>
+                <a class="btn" href={`/?secim=${d.id}&baslat=1`}>Sınavı başlat ({toplamMuhtemel.toLocaleString('tr-TR')} soru)</a>
                 <a class="btn btn--quiet" href={`/?secim=${d.id}`}>Ayarları düzenle</a>
               </div>
             </div>
@@ -147,8 +147,7 @@ const jsonLd = anaSayfa ? [
             <div><dt>Gerçek sınav</dt><dd class="num">{sinav.sinavSoruSayisi} soru · {sinav.sinavSureDk} dakika</dd></div>
             <div><dt>Baraj puanı</dt><dd class="num">{sinav.gecmePuani}</dd></div>
           </>}
-          <div><dt>Soru havuzu</dt><dd class="num">{sorular.length.toLocaleString('tr-TR')} soru</dd></div>
-          <div><dt>Muhtemel soru</dt><dd class="num">{toplamMuhtemel.toLocaleString('tr-TR')}</dd></div>
+          <div><dt>Soru havuzu</dt><dd class="num">{toplamMuhtemel.toLocaleString('tr-TR')} soru</dd></div>
         </dl>
         {sorular.length > 0 && <div style="display:grid;gap:8px;margin-top:var(--space-md);">
           <a class="btn" href={`/?secim=${d.id}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>

@@ -1,12 +1,13 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
+import { havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
 import { gysKonular, gysUrl, kanunKisa, konuSorulari, konuYolu } from '../../../lib/gys-yayin';
 
 const gruplar = [
   { id: 'ortak', ad: 'Ortak konular', konular: gysKonular.filter((k) => k.grup === 'ortak') },
   { id: 'alan', ad: 'Alan konuları', konular: gysKonular.filter((k) => k.grup === 'alan') },
 ];
-const sayilar = new Map(gysKonular.map((k) => [k.id, konuSorulari(k).dogrudan.length]));
+const sayilar = new Map(gysKonular.map((k) => [k.id, havuzMuhtemelSoruSayisi(konuSorulari(k).dogrudan, 'klasik')]));
 
 const title = `GYS 2026 Konuları: ${gysKonular.length} Resmî Mevzuat Başlığı ve Soruları | gys.657.com.tr`;
 const description = `Adalet Bakanlığı görevde yükselme sınavının ${gysKonular.length} konusu: 657 DMK, 7201 Tebligat, Anayasa, CMK, HMK, yazı işleri yönetmelikleri ve diğerleri. Her konunun soruları ve resmî mevzuat bağlantısı.`;
@@ -40,7 +41,7 @@ const jsonLd = [
             <span class="gys-dizin__no num">{k.no}</span>
             <span class="gys-dizin__ad">
               <a href={konuYolu(k.id)}>{k.ad}</a>
-              <small>{k.kisa} · {sayilar.get(k.id) ? `${sayilar.get(k.id)} soru` : 'konuya özel soru henüz yok'}</small>
+              <small>{k.kisa} · {sayilar.get(k.id) ? `${sayilar.get(k.id)!.toLocaleString('tr-TR')} soru` : 'konuya özel soru henüz yok'}</small>
             </span>
             <span class="gys-dizin__sag">
               <label class="gys-tamam-cek"><input type="checkbox" data-gys-konu-tamam={k.id} /> Bitirdim</label>

@@ -50,21 +50,22 @@ export const gysSorular: GysSoru[] = Object.keys(soruPaketleri)
   .sort()
   .flatMap((k) => soruPaketleri[k] ?? []);
 
-/** Üst menü: On Parmak ile aynı yatay sekme + Diğer ▾ popover ritmi. */
+/** Üst menü: her GYS sayfası aynı listeyi kullanır. */
+// V6 menüsü. Karma adresli görünümler (#…) çalışma ekranının içindedir; diğer yollar ayrı sayfadır.
+// Sınavlar, soru bankası, mülakat, canlı sınav ve ilanlar Kaynaklar görünümünden ve alt bilgiden açılır.
 export const gysNav = [
-  { href: '/', label: 'Çalış' },
-  { href: '/sinavlar/', label: 'Sınavlar' },
-  { href: '/konular/', label: 'Konular' },
-  { href: '/mulakat/', label: 'Mülakat' },
-  { href: '/performans/', label: 'Performans' },
-  { href: '/studyo/', label: 'Stüdyo' },
+  { href: '/', label: 'Çalış', ikon: '⌂' },
+  { href: '/#soru-coz', label: 'Soru çöz', ikon: '▤' },
+  { href: '/#konular', label: 'Konular', ikon: '▥' },
+  { href: '/#denemeler', label: 'Denemeler', ikon: '◷' },
+  { href: '/#tekrar', label: 'Tekrar', ikon: '↻' },
+  // Mülakat ayrı bir ana kategoridir: tıklayınca bütün unvanlarda ortak 2 şıklı test başlar.
+  { href: '/mulakat/', label: 'Mülakat', ikon: '◎' },
+  { href: '/performans/', label: 'Gelişim', ikon: '▧' },
+  { href: '/#kaynaklar', label: 'Kaynaklar', ikon: '≡' },
 ];
-
-export const gysMoreNav = [
-  { href: '/sorular/', label: 'Soru Bankası' },
-  { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
-  { href: '/ilanlar/', label: 'İlanlar & Mevzuat' },
-];
+/** Mobil alt menü: en sık kullanılan beş görünüm. */
+export const gysAltNav = gysNav.filter((n) => ['/', '/#soru-coz', '/#konular', '/#tekrar', '/performans/'].includes(n.href));
 
 export const gysUrl = (yol: string) => `${GYS_KOK}${yol}`;
 export const konuYolu = (id: string) => `/konu/${id}/`;

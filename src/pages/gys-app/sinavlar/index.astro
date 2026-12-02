@@ -1,5 +1,6 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
+import { havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
 import { gysKok, gysSinavlar, gysUrl, sadeAd, sinavYolu } from '../../../lib/gys-yayin';
 
 const bakanliklar = (gysKok.cocuklar ?? []).map((b) => ({
@@ -35,7 +36,7 @@ const jsonLd = [
                 <small>{[...ara, `${s.dugum.sinavSoruSayisi} soru, ${s.dugum.sinavSureDk} dk, baraj ${s.dugum.gecmePuani}`].join(' · ')}</small>
               </span>
               <span class="gys-dizin__sag">
-                <span class="gys-sayac num">{s.sorular.length} soru</span>
+                <span class="gys-sayac num">{havuzMuhtemelSoruSayisi(s.sorular, 'klasik').toLocaleString('tr-TR')} soru</span>
                 <a class="btn btn--quiet btn--kucuk" href={`/?secim=${s.dugum.id}`}>Bu sınavla çalış</a>
               </span>
             </li>
