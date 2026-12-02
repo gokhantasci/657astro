@@ -567,4 +567,34 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(canli.locator('.cs-tablo')).toHaveCount(0);
     await expect(canli.locator('input[name="rumuz"]')).toHaveCount(0);
   });
+
+  test('çoklu ders seçimi, özel deneme, konular arama/bitirme ve gelişim önerileri çalışır', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru#soru-coz');
+    const cipler = page.locator('[data-gys-coklu-ders]');
+    expect(await cipler.count()).toBeGreaterThan(2);
+    await cipler.nth(0).click();
+    await cipler.nth(1).click();
+    await expect(cipler.nth(0)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-gys-coklu-ders-temizle]')).toBeVisible();
+    await page.locator('[data-gys-coklu-ders-temizle]').click();
+    await expect(cipler.nth(0)).toHaveAttribute('aria-pressed', 'false');
+
+    await page.locator('[data-gys-nav="/#konular"]').first().click();
+    const ilkBitir = page.locator('[data-gys-konu-satir]:visible [data-gys-konu-bitir]').first();
+    await ilkBitir.click();
+    await expect(ilkBitir).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-gys-konu-filtre="biten"]').click();
+    await expect(page.locator('[data-gys-konu-satir]:visible')).toHaveCount(1);
+    await page.locator('[data-gys-konu-filtre="tumu"]').click();
+
+    await page.locator('[data-gys-nav="/#denemeler"]').first().click();
+    await page.locator('[data-gys-ozel-deneme-adet]').selectOption('20');
+    await page.locator('[data-gys-ozel-deneme-baslat]').click();
+    await expect(page.locator('[data-gys-deneme-sahne]')).toBeVisible();
+    await expect(page.locator('[data-gys-deneme-sahne] .gys-sik').first()).toBeVisible();
+
+    await page.goto('/gys-app/performans/');
+    await expect(page.locator('[data-gys-perf-oneriler] .gys-oneri-kart').first()).toBeVisible();
+  });
 });

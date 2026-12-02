@@ -514,3 +514,27 @@ html[data-sub-tema="gys"][data-theme="dark"] .gys-ustnav, html[data-sub-tema="gy
   .gys-fkart { transition: none; }
   .gys-fkart__arka { animation: none; }
 }
+
+
+/* Çoklu ders seçimi, Konular arama/bitirme ve Gelişim öneri kartları (V6) */
+.gys-coklu-ders-kutu { display: grid; gap: 8px; padding-top: 4px; border-top: 1px solid var(--color-rule); }
+.gys-coklu-ders-kutu__ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--color-ink); }
+.gys-coklu-ders-kutu__ust small { font-weight: 400; color: var(--color-muted); }
+.gys-coklu-ders-liste { display: flex; flex-wrap: wrap; gap: 6px; }
+.gys-ders-cip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--color-rule); border-radius: 999px; background: var(--color-paper-2); color: var(--color-ink-2); font-size: 12.5px; cursor: pointer; }
+.gys-ders-cip:hover { border-color: var(--color-accent); color: var(--color-ink); }
+.gys-ders-cip[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent-text); font-weight: 650; }
+.gys-ders-cip small { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.gys-konu-arac { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.gys-konu-ara { flex: 1 1 220px; min-width: 0; padding: 9px 12px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper-2); color: var(--color-ink); font-size: 14px; }
+.gys-konu-no { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--color-paper-3); color: var(--color-accent-text); font-size: 12px; font-weight: 700; }
+.gys-konu-bitir { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--color-rule); background: transparent; cursor: pointer; display: inline-grid; place-items: center; padding: 0; color: #fff; font-size: 13px; font-weight: 700; }
+.gys-konu-bitir:hover { border-color: var(--gys-dogru); }
+.gys-konu-bitir[aria-pressed="true"] { background: var(--gys-dogru); border-color: var(--gys-dogru); }
+.gys-konu-bitir[aria-pressed="true"]::after { content: "✓"; }
+.gys-konu-satir.is-biten .gys-konu-satir__ad strong { color: var(--color-muted); text-decoration: line-through; }
+.gys-oneri-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.gys-oneri-kart { display: grid; gap: 6px; align-content: space-between; padding: 14px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper); }
+.gys-oneri-kart strong { font-size: 14px; color: var(--color-ink); }
+.gys-oneri-kart p { margin: 0; font-size: 12.5px; color: var(--color-muted); line-height: 1.5; }
+.gys-oneri-kart button { justify-self: start; margin-top: 4px; }

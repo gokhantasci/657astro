@@ -280,6 +280,13 @@ const jsonLd = [
             </select>
           </label>
         </div>
+        <div class="gys-coklu-ders-kutu">
+          <div class="gys-coklu-ders-kutu__ust">
+            <span>Çoklu ders seçimi <small>(isteğe bağlı · boş bırakırsan tüm derslerden karışık gelir)</small></span>
+            <button type="button" class="gys-metin-btn" data-gys-coklu-ders-temizle hidden>Seçimi temizle</button>
+          </div>
+          <div class="gys-coklu-ders-liste" data-gys-coklu-dersler role="group" aria-label="Birden fazla ders seç"></div>
+        </div>
         <div class="gys-baslat">
           <button type="button" class="btn gys-baslat__ana" data-gys-baslat>Testi başlat</button>
           <button type="button" class="btn btn--quiet" data-gys-sonsuz>Sınırsız soru</button>
@@ -291,20 +298,31 @@ const jsonLd = [
     <!-- KONULAR VE KONU ÖZETLERİ -->
     <div class="gys-panel" data-gys-panel="konular" hidden>
       <header class="gys-bas"><div><h2 class="gys-gorunum-baslik">Konular</h2><p class="gys-bas__yol" data-gys-konu-yol>Seçili sınavın konuları · özet, kart ve sorular</p></div><a href="/konular/">Bütün konular ({konular.length})</a></header>
-      <p class="gys-ipucu" data-gys-ust-konu-not>Tamamlanan konu: <span class="num" data-gys-ust-konu>0 / {konular.length}</span></p>
+      <p class="gys-ipucu" data-gys-ust-konu-not>Tamamlanan konu: <span class="num" data-gys-ust-konu>0 / {konular.length}</span> · Bitirdiğin konuları sağdaki yuvarlağa tıklayarak işaretleyebilirsin.</p>
       <section class="gys-kutu">
+        <div class="gys-konu-arac">
+          <input type="search" class="gys-konu-ara" placeholder="Konular içinde ara…" aria-label="Konular içinde ara" data-gys-konu-ara />
+          <div class="gys-filtreler" role="group" aria-label="Konu durumu">
+            <button type="button" class="gys-filtre" data-gys-konu-filtre="tumu" aria-pressed="true">Tümü <span class="num" data-gys-kf-tumu>0</span></button>
+            <button type="button" class="gys-filtre" data-gys-konu-filtre="kalan" aria-pressed="false">Kalan <span class="num" data-gys-kf-kalan>0</span></button>
+            <button type="button" class="gys-filtre" data-gys-konu-filtre="biten" aria-pressed="false">Bitirilen <span class="num" data-gys-kf-biten>0</span></button>
+          </div>
+        </div>
         <ul class="gys-konu-liste" data-gys-konu-liste>
-          {konular.map((k) => (
-            <li class="gys-konu-satir" data-gys-konu-satir={k.id} data-kanun={k.kanun} data-bolumler={JSON.stringify(k.bolumler)}>
+          {konular.map((k, idx) => (
+            <li class="gys-konu-satir" data-gys-konu-satir={k.id} data-kanun={k.kanun} data-ad={k.ad.toLocaleLowerCase('tr')} data-bolumler={JSON.stringify(k.bolumler)}>
+              <span class="gys-konu-no num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
               <div class="gys-konu-satir__ad">
                 <a href={`/konu/${k.id}/`}><strong>{k.ad}</strong></a>
                 <small data-gys-konu-bilgi>{k.grup === 'ortak' ? 'Ortak konu' : 'Alan konusu'}</small>
               </div>
               <div class="gys-konu-satir__eylem">
                 <button type="button" class="btn btn--kucuk" data-gys-konu-coz={k.id}>Soru çöz</button>
+                <button type="button" class="btn btn--quiet btn--kucuk" data-gys-konu-zor={k.id} hidden>Zor sorular</button>
                 {kitapKanunlari.has(k.kanun) && <button type="button" class="btn btn--quiet btn--kucuk" data-gys-ozet-oku={mufredat.kitapciklar.find((x) => x.kanun === k.kanun)!.id}>Özeti oku</button>}
                 <button type="button" class="btn btn--quiet btn--kucuk" data-gys-oku="kart" data-kanun={k.kanun}>Kartlar</button>
                 <a class="gys-metin-btn" href={k.mevzuatUrl} target="_blank" rel="noopener">Mevzuat ↗</a>
+                <button type="button" class="gys-konu-bitir" data-gys-konu-bitir={k.id} aria-pressed="false" aria-label={`${k.ad} konusunu bitirdim olarak işaretle`} title="Bitirdim olarak işaretle"></button>
               </div>
             </li>
           ))}
@@ -346,6 +364,31 @@ const jsonLd = [
         <div data-gys-deneme-bilgi></div>
         <button type="button" class="btn" data-gys-deneme>Denemeyi başlat</button>
         <p class="gys-ipucu">Deneme gerçek sınav düzenindedir: doğru ve yanlış, açıklamalar ve topluluk verisi sınav bitince gösterilir. Cevabını değiştirebilir, soruları işaretleyebilirsin. Süre sayfa kapansa da işlemeye devam eder.</p>
+      </section>
+      <section class="gys-kutu" aria-labelledby="gys-ozel-deneme-baslik">
+        <div class="gys-kutu__bas"><h2 id="gys-ozel-deneme-baslik">Özel deneme oluştur</h2><p data-gys-ozel-deneme-not>İstediğin derslerden kendi süreli denemeni kur</p></div>
+        <div class="gys-coklu-ders-liste" data-gys-ozel-deneme-dersler role="group" aria-label="Özel deneme dersleri"></div>
+        <div class="gys-ayarlar">
+          <label class="gys-alan">
+            <span>Soru sayısı</span>
+            <select data-gys-ozel-deneme-adet>
+              <option value="20">20 soru</option>
+              <option value="40" selected>40 soru</option>
+              <option value="60">60 soru</option>
+              <option value="80">80 soru</option>
+            </select>
+          </label>
+          <label class="gys-alan">
+            <span>Süre</span>
+            <select data-gys-ozel-deneme-sure>
+              <option value="25">25 dakika</option>
+              <option value="50" selected>50 dakika</option>
+              <option value="75">75 dakika</option>
+              <option value="90">90 dakika</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn btn--quiet" data-gys-ozel-deneme-baslat>Özel denemeyi başlat</button>
       </section>
       <section class="gys-kutu" aria-labelledby="gys-deneme-gecmis-baslik">
         <div class="gys-kutu__bas"><h2 id="gys-deneme-gecmis-baslik">Geçmiş denemelerin</h2></div>
@@ -391,6 +434,10 @@ const jsonLd = [
     <div class="gys-panel" id="gys-performans" data-gys-panel="performans" hidden={baslangic !== 'performans'}>
       <header class="gys-bas"><div>{baslangic === 'performans' ? <h1>{sayfa.performans.h1}</h1> : <h2 class="gys-gorunum-baslik">Gelişimim</h2>}<p class="gys-bas__yol" data-gys-perf-yol>Veriler yalnız bu tarayıcıda, seçili sınav için tutulur.</p></div></header>
       <div data-gys-perf-ozet></div>
+      <section class="gys-kutu" aria-labelledby="gys-perf-oneri-baslik">
+        <div class="gys-kutu__bas"><h2 id="gys-perf-oneri-baslik">Sana özel öneriler</h2><p>Verilerine göre bir sonraki çalışma adımın</p></div>
+        <div class="gys-oneri-izgara" data-gys-perf-oneriler></div>
+      </section>
       <section class="gys-kutu" aria-labelledby="gys-perf-grafik-baslik">
         <div class="gys-kutu__bas"><h2 id="gys-perf-grafik-baslik">Son 14 gün</h2></div>
         <div data-gys-perf-grafik></div>

@@ -3,7 +3,7 @@
 import { canliSinavBagla } from './canli-sinav';
 import { platformSayacYenile } from './platform-sayac';
 import { mulakatPaneliniBagla } from './gys-mulakat';
-import { konuHavuzu, tamamlananKonularOku, type GysKonu } from './gys-ux';
+import { konuHavuzu, tamamlananKonularKaydet, tamamlananKonularOku, type GysKonu } from './gys-ux';
 import {
   dugumBolumleri,
   dugumBul,
@@ -460,12 +460,16 @@ if (root) {
     // Sıfır günler de gerçek veridir; prototipteki gibi her gün gösterilir.
     // Prototipteki gibi her gün için sayı, çubuk ve gün adı.
     const gunAdi = (t: string) => new Date(`${t}T12:00:00`).toLocaleDateString('tr-TR', { weekday: 'short', day: gun > 7 ? 'numeric' : undefined });
+    const enVerimli = [...seri].filter((x) => x.cozum > 0).sort((a, b) => b.cozum - a.cozum)[0];
+    const verimliNot = enVerimli
+      ? ` · En verimli günün: ${new Date(`${enVerimli.tarih}T12:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })} (${enVerimli.cozum} soru, %${oran(enVerimli.dogru, enVerimli.cozum)} doğruluk)`
+      : '';
     return `<div class="gys-grafik" role="img" aria-label="Son ${gun} günde çözülen soru sayıları">${seri
       .map(
         (x) =>
           `<div title="${esc(x.tarih)}: ${x.cozum} soru, ${x.dogru} doğru"><span class="num">${x.cozum}</span><i style="height:${Math.max(3, (x.cozum / Math.max(1, enCok)) * 60)}px"></i><small>${esc(gunAdi(x.tarih))}</small></div>`
       )
-      .join('')}</div><p class="gys-dipnot">Yalnızca bu tarayıcıdaki çalışma verileri.</p>`;
+      .join('')}</div><p class="gys-dipnot">Yalnızca bu tarayıcıdaki çalışma verileri${esc(verimliNot)}.</p>`;
   }
 
   /** Seçili sınavın konuları (havuzda sorusu olanlar), soru sayısı ve kişisel durumla. */
@@ -499,6 +503,10 @@ if (root) {
   const elModRadyo = $$<HTMLInputElement>('input[name="gys-mod"]');
   const elBaslat = $<HTMLButtonElement>('[data-gys-baslat]')!;
   const elPdfKanun = $<HTMLSelectElement>('[data-gys-pdf-kanun]')!;
+  const elCokluDersler = $('[data-gys-coklu-dersler]');
+  const elCokluTemizle = $<HTMLButtonElement>('[data-gys-coklu-ders-temizle]');
+  const seciliDersler = new Set<string>();
+  const ozelDenemeDersler = new Set<string>();
   const seciliMod = (): SinavModu => {
     const v = elModRadyo.find((r) => r.checked)?.value;
     return v === 'ikili' || v === 'uclu' || v === 'dortlu' ? v : 'klasik';
@@ -525,7 +533,16 @@ if (root) {
   }
   [...elAdetRadyo, ...elModRadyo].forEach((r) => r.addEventListener('change', tercihleriKaydet));
   elSeviye.addEventListener('change', tercihleriKaydet);
-  elKanun.addEventListener('change', tercihleriKaydet);
+  elKanun.addEventListener('change', () => {
+    if (elKanun.value) seciliDersler.clear();
+    cokluDersCiz();
+    tercihleriKaydet();
+  });
+  elCokluTemizle?.addEventListener('click', () => {
+    seciliDersler.clear();
+    cokluDersCiz();
+    havuzNotuGuncelle();
+  });
   $$<HTMLSelectElement>('[data-gys-gecis], [data-gys-gecis-odak]').forEach((s) =>
     s.addEventListener('change', () => {
       depo.otomatikGecis = s.value === 'otomatik';
@@ -537,9 +554,34 @@ if (root) {
 
   function filtreliHavuz(): GysSoru[] {
     let h = havuz();
-    if (elKanun.value) h = h.filter((s) => s.kanun === elKanun.value);
+    if (seciliDersler.size > 0) h = h.filter((s) => seciliDersler.has(s.kanun));
+    else if (elKanun.value) h = h.filter((s) => s.kanun === elKanun.value);
     if (elSeviye.value) h = h.filter((s) => s.seviye === (elSeviye.value as Zorluk));
     return h;
+  }
+  function cokluDersCiz() {
+    if (!elCokluDersler) return;
+    const h = havuz();
+    const sayac = new Map<string, number>();
+    for (const s of h) sayac.set(s.kanun, (sayac.get(s.kanun) ?? 0) + soruMuhtemelSayisi(s, 'klasik'));
+    for (const k of [...seciliDersler]) if (!sayac.has(k)) seciliDersler.delete(k);
+    elCokluDersler.innerHTML = [...sayac.entries()]
+      .map(
+        ([k, n]) =>
+          `<button type="button" class="gys-ders-cip" data-gys-coklu-ders="${esc(k)}" aria-pressed="${seciliDersler.has(k)}">${esc(kanunKisa(k))} <small>${sayiTr(n)}</small></button>`
+      )
+      .join('');
+    elCokluDersler.querySelectorAll<HTMLButtonElement>('[data-gys-coklu-ders]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.gysCokluDers!;
+        if (seciliDersler.has(k)) seciliDersler.delete(k);
+        else seciliDersler.add(k);
+        if (seciliDersler.size > 0) elKanun.value = '';
+        cokluDersCiz();
+        havuzNotuGuncelle();
+      });
+    });
+    if (elCokluTemizle) elCokluTemizle.hidden = seciliDersler.size === 0;
   }
   function havuzNotuGuncelle() {
     const h = filtreliHavuz();
@@ -556,6 +598,7 @@ if (root) {
     elKanun.innerHTML = html;
     elPdfKanun.innerHTML = html;
     if (depo.tercih.kanun && sayac.has(depo.tercih.kanun)) elKanun.value = depo.tercih.kanun;
+    cokluDersCiz();
   }
   function cozCiz() {
     dersSecenekleriCiz();
@@ -1172,22 +1215,26 @@ if (root) {
     aciklamaHtml: (h) => `<div class="gys-aciklama">${aciklamaIcerik(h)}</div>`,
   });
 
-  function denemeBaslat() {
+  function denemeBaslat(ozel?: { kanunlar?: string[]; adet?: number; sureDk?: number; ad?: string }) {
     const k = kapsam();
-    const h = havuz(k);
+    let h = havuz(k);
+    if (ozel?.kanunlar?.length) {
+      const sec = new Set(ozel.kanunlar);
+      h = h.filter((s) => sec.has(s.kanun));
+    }
     if (!h.length) {
-      bilgiGoster('Bu sınav için soru bulunamadı.');
+      bilgiGoster('Bu seçim için soru bulunamadı.');
       return;
     }
-    const resmi = k.sinavSoruSayisi ?? 80;
-    const sureDk = k.sinavSureDk ?? 90;
+    const resmi = ozel?.adet ?? k.sinavSoruSayisi ?? 80;
+    const sureDk = ozel?.sureDk ?? k.sinavSureDk ?? 90;
     const adet = Math.min(resmi, h.length);
     const mod: SinavModu = depo.tercih.mod === 'ikili' || depo.tercih.mod === 'uclu' || depo.tercih.mod === 'dortlu' ? depo.tercih.mod : 'klasik';
     const liste = rastgeleSecVeSakla(h, adet, `deneme-${k.id}`).map((s) => soruyuHazirla(s, mod));
     const yeni: Oturum = {
       motor: 'deneme',
       tur: 'deneme',
-      ad: `${secimAdi(k)} denemesi`,
+      ad: ozel?.ad ?? `${secimAdi(k)} denemesi`,
       anahtar: aktifAnahtar(),
       dugumId: k.id,
       mod,
@@ -1202,7 +1249,7 @@ if (root) {
       bitis: Date.now() + sureDk * 60_000,
       sureDk,
       isaretli: [],
-      resmiAdet: k.sinavSoruSayisi,
+      resmiAdet: ozel ? undefined : k.sinavSoruSayisi,
       baraj: k.gecmePuani ?? 60,
       baslangic: Date.now(),
       guncelleme: Date.now(),
@@ -1266,25 +1313,136 @@ if (root) {
   // ===================================================================
   // Konular, denemeler, tekrar merkezi, gelişim
   // ===================================================================
+  let konuFiltre: 'tumu' | 'kalan' | 'biten' = 'tumu';
+  let konuArama = '';
+
   function konularCiz() {
     const k = kapsam();
     const bolumler = k.id === agacKok.id ? null : dugumBolumleri(k);
     const ilgili = new Map(sinavKonulari().map((x) => [x.konu.id, x]));
+    const tamam = tamamlananKonularOku();
+    const aranan = konuArama.trim().toLocaleLowerCase('tr');
+    const hSet = new Set(havuz().map((s) => s.id));
+    let tumuSayi = 0;
+    let bitenSayi = 0;
+    let kalanSayi = 0;
     let gorunen = 0;
     $$('[data-gys-konu-satir]').forEach((li) => {
       const id = li.dataset.gysKonuSatir!;
       const bol: string[] = JSON.parse(li.dataset.bolumler || '[]');
       const x = ilgili.get(id);
       const uygun = !bolumler || bol.some((b) => bolumler.has(b)) || Boolean(x);
-      li.hidden = !uygun;
-      if (uygun) gorunen++;
+      const bitti = tamam.has(id);
+      if (uygun) {
+        tumuSayi++;
+        if (bitti) bitenSayi++;
+        else kalanSayi++;
+      }
+      const ad = li.dataset.ad || '';
+      const filtreUygun =
+        uygun &&
+        (!aranan || ad.includes(aranan)) &&
+        (konuFiltre === 'tumu' || (konuFiltre === 'biten' ? bitti : !bitti));
+      li.hidden = !filtreUygun;
+      li.classList.toggle('is-biten', bitti);
+      if (filtreUygun) gorunen++;
+      const bitirBtn = li.querySelector<HTMLButtonElement>('[data-gys-konu-bitir]');
+      if (bitirBtn) bitirBtn.setAttribute('aria-pressed', String(bitti));
       const bilgi = li.querySelector('[data-gys-konu-bilgi]');
       if (bilgi && x) bilgi.textContent = `${sayiTr(x.sayi)} soru${x.cozum ? ` · ${x.cozum} cevap, doğruluk %${oran(x.dogru, x.cozum)}` : ''}`;
+      const zorBtn = li.querySelector<HTMLButtonElement>('[data-gys-konu-zor]');
+      if (zorBtn) {
+        const konuObj = konularVeri.find((c) => c.id === id);
+        const zorSorular = konuObj ? konuHavuzu(konuObj, tumSorular).filter((s) => hSet.has(s.id) && (s.seviye === 'zor' || s.seviye === 'dip')) : [];
+        zorBtn.hidden = zorSorular.length === 0;
+        if (zorSorular.length) zorBtn.textContent = `Zor sorular (${sayiTr(havuzMuhtemelSoruSayisi(zorSorular, 'klasik'))})`;
+      }
     });
-    if (!gorunen) $$('[data-gys-konu-satir]').forEach((li) => (li.hidden = false));
+    const yazKonu = (sel: string, txt: string) => {
+      const el = $(sel);
+      if (el) el.textContent = txt;
+    };
+    yazKonu('[data-gys-kf-tumu]', String(tumuSayi));
+    yazKonu('[data-gys-kf-kalan]', String(kalanSayi));
+    yazKonu('[data-gys-kf-biten]', String(bitenSayi));
+    yazKonu('[data-gys-ust-konu]', `${bitenSayi} / ${tumuSayi || konularVeri.length}`);
+    if (!gorunen && !aranan && konuFiltre === 'tumu') $$('[data-gys-konu-satir]').forEach((li) => (li.hidden = false));
   }
 
+  $<HTMLInputElement>('[data-gys-konu-ara]')?.addEventListener('input', (e) => {
+    konuArama = (e.currentTarget as HTMLInputElement).value;
+    konularCiz();
+  });
+  $$<HTMLButtonElement>('[data-gys-konu-filtre]').forEach((b) =>
+    b.addEventListener('click', () => {
+      konuFiltre = b.dataset.gysKonuFiltre as 'tumu' | 'kalan' | 'biten';
+      $$<HTMLButtonElement>('[data-gys-konu-filtre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      konularCiz();
+    })
+  );
+  $$<HTMLButtonElement>('[data-gys-konu-bitir]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const id = b.dataset.gysKonuBitir!;
+      const tamam = tamamlananKonularOku();
+      if (tamam.has(id)) tamam.delete(id);
+      else tamam.add(id);
+      tamamlananKonularKaydet(tamam);
+      konularCiz();
+    })
+  );
+  $$<HTMLButtonElement>('[data-gys-konu-zor]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const konuObj = konularVeri.find((c) => c.id === b.dataset.gysKonuZor);
+      if (!konuObj) return;
+      const hSet = new Set(havuz().map((s) => s.id));
+      const liste = konuHavuzu(konuObj, tumSorular).filter((s) => hSet.has(s.id) && (s.seviye === 'zor' || s.seviye === 'dip'));
+      if (liste.length) testiBaslat({ ozelSorular: liste, ad: `${konuObj.ad} · Zor sorular`, tur: 'konu' });
+    })
+  );
+
+  function ozelDenemeDersCiz() {
+    const kutu = $('[data-gys-ozel-deneme-dersler]');
+    if (!kutu) return;
+    const h = havuz(kapsam());
+    const sayac = new Map<string, number>();
+    for (const s of h) sayac.set(s.kanun, (sayac.get(s.kanun) ?? 0) + soruMuhtemelSayisi(s, 'klasik'));
+    for (const k of [...ozelDenemeDersler]) if (!sayac.has(k)) ozelDenemeDersler.delete(k);
+    kutu.innerHTML = [...sayac.entries()]
+      .map(
+        ([k, n]) =>
+          `<button type="button" class="gys-ders-cip" data-gys-od-ders="${esc(k)}" aria-pressed="${ozelDenemeDersler.has(k)}">${esc(kanunKisa(k))} <small>${sayiTr(n)}</small></button>`
+      )
+      .join('');
+    kutu.querySelectorAll<HTMLButtonElement>('[data-gys-od-ders]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.gysOdDers!;
+        if (ozelDenemeDersler.has(k)) ozelDenemeDersler.delete(k);
+        else ozelDenemeDersler.add(k);
+        ozelDenemeDersCiz();
+      });
+    });
+    const notEl = $('[data-gys-ozel-deneme-not]');
+    if (notEl) {
+      notEl.textContent = ozelDenemeDersler.size
+        ? `${ozelDenemeDersler.size} ders seçildi`
+        : 'Ders seçmezsen tüm sınav konularından karışık kurulur';
+    }
+  }
+
+  $('[data-gys-ozel-deneme-baslat]')?.addEventListener('click', () => {
+    const adet = Number($<HTMLSelectElement>('[data-gys-ozel-deneme-adet]')?.value || 40);
+    const sureDk = Number($<HTMLSelectElement>('[data-gys-ozel-deneme-sure]')?.value || 50);
+    const secilen = [...ozelDenemeDersler];
+    denemeBaslat({
+      kanunlar: secilen.length ? secilen : undefined,
+      adet,
+      sureDk,
+      ad: secilen.length ? `Özel deneme (${secilen.length} ders · ${adet} soru)` : `Özel deneme (${adet} soru)`,
+    });
+  });
+
   function denemelerCiz() {
+    ozelDenemeDersCiz();
     const k = kapsam();
     const h = havuz(k).length;
     const resmi = k.sinavSoruSayisi;
@@ -1436,6 +1594,37 @@ if (root) {
     $('[data-gys-perf-ozet]')!.innerHTML = `<section class="gys-kutu"><div class="gys-tablo-sar"><table class="gys-tablo gys-tablo--sayi"><thead><tr><th>Dönem</th><th>Çözülen</th><th>Doğru</th><th>Yanlış</th><th>Doğruluk</th></tr></thead><tbody>
       ${satir('Bugün', bugun)}${satir('Son 7 gün', hafta)}${satir('Son 30 gün', ay)}${satir('Toplam', { cozum: v.cozum, dogru: v.dogru })}</tbody></table></div>
       <p class="gys-ipucu">Tekrar bekleyen hatalı soru: <b class="num">${bekleyen}</b> · Kaydedilen soru: <b class="num">${v.kayitli.filter((id) => soruMap.has(id)).length}</b> · Günlük hedef: <b class="num">${depo.gunlukHedef}</b>${depo.goc?.anahtar === aktifAnahtar() ? ' · Eski sürümdeki (sınav ayrımı olmayan) çalışmaların bu sınava aktarıldı.' : ''}</p></section>`;
+    const oneriEl = $('[data-gys-perf-oneriler]');
+    if (oneriEl) {
+      const konularim = sinavKonulari();
+      const baslanmayanlar = konularim.filter((x) => x.cozum === 0);
+      const kartlarOneri: string[] = [];
+      if (bugun.cozum === 0) {
+        kartlarOneri.push(`<article class="gys-oneri-kart"><strong>Bugün henüz soru çözmedin</strong><p>Kısa bir test bile çalışma düzenini korur. Günlük hedefin ${depo.gunlukHedef} soru.</p><button type="button" class="btn btn--kucuk" data-gys-oneri-git="coz">Test seç →</button></article>`);
+      }
+      if (bekleyen > 0) {
+        kartlarOneri.push(`<article class="gys-oneri-kart"><strong>${bekleyen} yanlışın seni bekliyor</strong><p>Yanlış yaptığın soruları yeniden çözmek doğru oranını en hızlı artırır.</p><button type="button" class="btn btn--kucuk" data-gys-oneri-git="tekrar">Yanlışlarımı çöz →</button></article>`);
+      }
+      if (baslanmayanlar.length > 0) {
+        const ilk = baslanmayanlar[0];
+        kartlarOneri.push(`<article class="gys-oneri-kart"><strong>Başlamadığın ${baslanmayanlar.length} konu var</strong><p>Örneğin: ${esc(ilk.konu.ad)} (${sayiTr(ilk.sayi)} soru).</p><button type="button" class="btn btn--quiet btn--kucuk" data-gys-oneri-konu="${esc(ilk.konu.id)}">Konuya başla →</button></article>`);
+      }
+      if (!kartlarOneri.length) {
+        kartlarOneri.push(`<article class="gys-oneri-kart"><strong>Çalışma düzenin dengeli</strong><p>Bekleyen hatalı sorun yok ve bugün aktif çalışmanı tamamladın.</p><button type="button" class="btn btn--quiet btn--kucuk" data-gys-oneri-git="denemeler">Deneme yap →</button></article>`);
+      }
+      oneriEl.innerHTML = kartlarOneri.join('');
+      oneriEl.querySelectorAll<HTMLButtonElement>('[data-gys-oneri-git]').forEach((btn) =>
+        btn.addEventListener('click', () => gorunumAc(btn.dataset.gysOneriGit!, 'it'))
+      );
+      oneriEl.querySelectorAll<HTMLButtonElement>('[data-gys-oneri-konu]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const konuObj = konularVeri.find((c) => c.id === btn.dataset.gysOneriKonu);
+          if (!konuObj) return;
+          const liste = konuHavuzu(konuObj, tumSorular);
+          if (liste.length) testiBaslat({ ozelSorular: liste, ad: konuObj.ad, tur: 'konu' });
+        })
+      );
+    }
     $('[data-gys-perf-grafik]')!.innerHTML = grafikHtml(v, 14);
     const dersler = dersDurumlari(v, soruKonusu).filter((d) => d.cozum > 0).sort((a, b2) => b2.cozum - a.cozum);
     $('[data-gys-perf-liste]')!.innerHTML = dersler.length
