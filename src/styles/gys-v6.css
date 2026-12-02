@@ -553,3 +553,38 @@ html[data-sub-tema="gys"][data-theme="dark"] .gys-ustnav, html[data-sub-tema="gy
 .gys-ozel-adet input { width: 96px; min-height: 36px; padding: 5px 9px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: 13px; }
 .gys-sure-filtre { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--color-ink); cursor: pointer; min-height: 38px; }
 .gys-sure-filtre input { width: 17px; height: 17px; accent-color: var(--color-accent); }
+
+/* Açık açıklama başlığı ve Sonuç ekranı soru + bölüm tavsiyeleri */
+.gys-aciklama__baslik { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--color-ink); }
+.gys-sonuc-tavsiyeler { display: grid; gap: 10px; margin-top: var(--space-sm); padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.gys-sonuc-tavsiyeler__bas { display: grid; gap: 4px; }
+.gys-sonuc-tavsiyeler__bas h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--color-ink); }
+.gys-sonuc-tavsiyeler__bas p { margin: 0; font-size: 13.5px; color: var(--color-ink-2); line-height: 1.55; }
+.gys-tavsiye-liste { display: grid; gap: 10px; }
+.gys-tavsiye-kart { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--color-rule); border-left: 3px solid var(--gys-hata); border-radius: var(--radius-entry); background: var(--color-paper); }
+.gys-tavsiye-kart__ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.gys-tavsiye-kart__ust strong { font-size: 14px; color: var(--color-ink); }
+.gys-tavsiye-kart__madde { font-size: 12px; font-weight: 600; color: var(--color-accent-text); }
+.gys-tavsiye-kart p { margin: 0; font-size: 13.5px; color: var(--color-ink-2); line-height: 1.55; }
+.gys-tavsiye-kart__eylem { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.gys-sonuc-guclu { margin: 0; font-size: 13px; color: var(--color-muted); line-height: 1.5; }
+.gys-sonuc-inceleme { display: grid; gap: 10px; margin-top: var(--space-sm); }
+.gys-sonuc-bolum-baslik { margin: 0; font-size: 15px; font-weight: 700; color: var(--color-ink); }
+.gys-sonuc-liste { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gys-sonuc-kart { display: grid; gap: 8px; min-width: 0; padding: 14px; border: 1px solid var(--color-rule); border-left: 3px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.gys-sonuc-kart[hidden] { display: none; }
+.gys-sonuc-kart.is-dogru { border-left-color: var(--gys-dogru); }
+.gys-sonuc-kart.is-yanlis { border-left-color: var(--gys-hata); }
+.gys-sonuc-kart.is-bos { border-left-color: var(--gys-kritik); }
+.gys-sonuc-kart__ust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; }
+.gys-sonuc-durum { font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.gys-sonuc-durum.is-dogru { background: var(--gys-dogru-soft); color: var(--gys-dogru); }
+.gys-sonuc-durum.is-yanlis { background: var(--gys-hata-soft); color: var(--gys-hata); }
+.gys-sonuc-durum.is-bos { background: var(--gys-kritik-soft); color: var(--gys-kritik); }
+.gys-sonuc-kart__konu { color: var(--color-muted); min-width: 0; overflow-wrap: anywhere; }
+.gys-sonuc-kart__soru { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--color-ink) !important; line-height: 1.5; }
+.gys-sonuc-kart__cevaplar { display: grid; gap: 6px; }
+.gys-sonuc-kart__cevap { margin: 0; padding: 8px 10px; border-radius: var(--radius-entry); font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.gys-sonuc-kart__cevap.is-yanlis { background: var(--gys-hata-soft); color: var(--color-ink); border-left: 3px solid var(--gys-hata); }
+.gys-sonuc-kart__cevap.is-dogru { background: var(--gys-dogru-soft); color: var(--color-ink); border-left: 3px solid var(--gys-dogru); }
+.gys-sonuc-kart .gys-aciklama { margin: 0; padding: 10px 12px; background: var(--color-paper); }

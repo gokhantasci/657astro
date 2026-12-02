@@ -18,6 +18,8 @@ export interface DenemeAyar {
   yeniDeneme: () => void;
   toplulukHtml: (hazir: HazirSoru) => Promise<string>;
   aciklamaHtml: (hazir: HazirSoru, cevap: string) => string;
+  tavsiyeHtml?: (hazir: HazirSoru[], cevaplar: Record<string, string>) => string;
+  tavsiyeBagla?: (kapsayici: HTMLElement) => void;
 }
 
 const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -167,7 +169,7 @@ export function denemeKur(a: DenemeAyar) {
             .map((x) => `${x}) ${esc(h.siklar.find((y) => y.harf === x)?.metin ?? '')}`)
             .join('; ');
         return `<li class="gys-dsonuc__soru is-${durum}${isaretli.has(i) ? ' is-isaretli' : ''}" data-durum="${durum}" data-isaretli="${isaretli.has(i)}">
-          <details data-gys-dsonuc-ayrinti="${i}">
+          <details data-gys-dsonuc-ayrinti="${i}"${durum === 'yanlis' ? ' open' : ''}>
             <summary><span class="gys-dsonuc__isaret" aria-hidden="true">${isaret}</span><span><b class="num">${i + 1}.</b> ${esc(h.soru.soru.length > 150 ? `${h.soru.soru.slice(0, 150)}…` : h.soru.soru)}</span></summary>
             <div class="gys-dsonuc__icerik">
               <p class="gys-soru-metin">${esc(h.soru.soru)}</p>
@@ -191,6 +193,7 @@ export function denemeKur(a: DenemeAyar) {
           <div><span>Süre</span><strong class="num">${sureMetni(s.sureSn)}</strong></div>
         </div>
         <p>${esc(degerlendirme)}</p>
+        ${a.tavsiyeHtml?.(hazir, biten.cevaplar) ?? ''}
         <div class="gys-filtreler" role="group" aria-label="Sonuç süzgeci">
           <button type="button" class="gys-filtre" data-gys-dsonuc-suz="tumu" aria-pressed="true">Tümü (${s.toplam})</button>
           <button type="button" class="gys-filtre" data-gys-dsonuc-suz="yanlis" aria-pressed="false">Yanlışlar (${s.yanlis})</button>
@@ -205,6 +208,7 @@ export function denemeKur(a: DenemeAyar) {
       </div>`;
     a.odakAc(sonucEl, '#deneme-sonuc');
     a.baslik(`Deneme sonucu ${s.dogru}/${s.toplam}`);
+    a.tavsiyeBagla?.(sonucEl);
     sonucEl.querySelectorAll<HTMLDetailsElement>('[data-gys-dsonuc-ayrinti]').forEach((d) =>
       d.addEventListener(
         'toggle',

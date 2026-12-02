@@ -7,6 +7,7 @@ import sorular from '../src/data/gys-sorular.json' with { type: 'json' };
 import type { GysAgacDugum, GysSoru, HazirSoru } from '../src/lib/gys-motor';
 import { adimEtiketi, agaciDogrula, kapsamDugumu, secilebilirCocuklar, sihirbazYolu, yolAnahtari } from '../src/lib/gys-kategori';
 import { mulakatCeldiricileriUret, mulakatKategorisi } from '../src/lib/gys-mulakat-celdirici';
+import { sonucAnalizEt } from '../src/lib/gys-sonuc-analiz';
 import {
   bekleyenHatalar,
   bosSinavVerisi,
@@ -705,5 +706,129 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     expect(ciktilar[13]).not.toContain('Lizbon');
     expect(ciktilar[13]).not.toContain(uzunYasama);
     expect(ciktilar[13].some((s) => s.includes('aylıktan kesme'))).toBe(true);
+  });
+
+  test('sonucAnalizEt konu/bölüm bazlı hata yoğunluğunu ve madde tavsiyelerini üretir', () => {
+    const s1: HazirSoru = {
+      soru: {
+        id: 'a1',
+        kanun: 'cmk',
+        bolum: 'cmk:sorusturma',
+        seviye: 'orta',
+        madde: 'CMK m.91',
+        kaynak: 'CMK',
+        soru: 'Gözaltı süresi kaç saattir?',
+        dogru: ['24 saat'],
+        yanlis: ['48 saat'],
+        aciklama: 'CMK m.91 uyarınca gözaltı süresi yakalama anından itibaren 24 saati geçemez.',
+      },
+      siklar: [
+        { harf: 'A', metin: '24 saat', dogru: true },
+        { harf: 'B', metin: '48 saat', dogru: false },
+      ],
+      dogruHarf: 'A',
+      dogruHarfler: ['A'],
+      cokluSecim: false,
+      varyasyonSayisi: 1,
+    };
+    const s2: HazirSoru = {
+      ...s1,
+      soru: { ...s1.soru, id: 'a2', madde: 'CMK m.102', soru: 'Tutukluluk süresi üst sınırı nedir?' },
+    };
+    const s3: HazirSoru = {
+      soru: {
+        id: 'b1',
+        kanun: 'hmk',
+        bolum: 'hmk:yargilama',
+        seviye: 'orta',
+        madde: 'HMK m.345',
+        kaynak: 'HMK',
+        soru: 'İstinaf başvuru süresi kaç haftadır?',
+        dogru: ['İki hafta'],
+        yanlis: ['Bir hafta'],
+        aciklama: 'HMK m.345 gereğince istinaf başvuru süresi iki haftadır.',
+      },
+      siklar: [
+        { harf: 'A', metin: 'İki hafta', dogru: true },
+        { harf: 'B', metin: 'Bir hafta', dogru: false },
+      ],
+      dogruHarf: 'A',
+      dogruHarfler: ['A'],
+      cokluSecim: false,
+      varyasyonSayisi: 1,
+    };
+
+    const analiz = sonucAnalizEt([s1, s2, s3], { '0': 'B', '1': 'B', '2': 'A' }, {
+      yalnizCevaplanan: true,
+      kanunAd: (k) => (k === 'cmk' ? 'CMK' : 'HMK'),
+      bolumAd: (_k, b) => (b === 'cmk:sorusturma' ? 'Soruşturma İşlemleri' : 'Yargılama Usulü'),
+    });
+
+    expect(analiz.dogruSayisi).toBe(1);
+    expect(analiz.yanlisSayisi).toBe(2);
+    expect(analiz.tavsiyeler).toHaveLength(1);
+    expect(analiz.tavsiyeler[0].bolumId).toBe('cmk:sorusturma');
+    expect(analiz.tavsiyeler[0].maddeler).toEqual(['CMK m.91', 'CMK m.102']);
+    expect(analiz.tavsiyeler[0].mesaj).toContain('Soruşturma İşlemleri');
+    expect(analiz.tavsiyeler[0].mesaj).toContain('CMK m.91, CMK m.102');
+    expect(analiz.gucluKonular).toHaveLength(1);
+    expect(analiz.gucluKonular[0].bolumAd).toBe('Yargılama Usulü');
+
+    const tamDogru = sonucAnalizEt([s3], { '0': 'A' }, {
+      yalnizCevaplanan: true,
+      kanunAd: () => 'HMK',
+      bolumAd: () => 'Yargılama Usulü',
+    });
+    expect(tamDogru.tavsiyeler).toHaveLength(0);
+    for (const yasak of ['tebrik', 'harika', 'mükemmel', 'süper', 'bravo']) {
+      expect(tamDogru.genelTavsiye.toLocaleLowerCase('tr')).not.toContain(yasak);
+    }
+  });
+
+  test('doğru cevapta açıklama tıklamasız açık gelir; sonuç ekranı soru, cevap, açıklama ve bölüm tavsiyesi gösterir', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru');
+    await page.locator('[data-gys-hizli-10]').click();
+    await expect(page).toHaveURL(/#soru$/);
+
+    // 1. soru: Doğru cevap -> Açıklama <details> olmadan anında açık.
+    await page.keyboard.press(await dogruHarf(page));
+    await expect(page.locator('[data-gys-aciklama]')).toBeVisible();
+    await expect(page.locator('[data-gys-aciklama] details')).toHaveCount(0);
+    await expect(page.locator('[data-gys-aciklama]')).toContainText('Mevzuat metni');
+    await page.locator('[data-gys-sonraki]').click();
+
+    // 2. soru: Yanlış cevap + Testi bitir.
+    await page.keyboard.press(await yanlisHarf(page));
+    await expect(page.locator('[data-gys-aciklama]')).toContainText('Doğru cevap');
+    await page.locator('[data-gys-bitir]').click();
+
+    const sonuc = page.locator('[data-gys-sonuc]');
+    await expect(sonuc).toBeVisible();
+    await expect(sonuc.locator('[data-gys-sonuc-tavsiyeler]')).toBeVisible();
+    await expect(sonuc.locator('.gys-tavsiye-kart')).toHaveCount(1);
+    await expect(sonuc.locator('[data-gys-sonuc-liste] .gys-sonuc-kart')).toHaveCount(2);
+    await expect(sonuc.locator('.gys-sonuc-kart.is-dogru')).toContainText('Doğru cevabın:');
+    await expect(sonuc.locator('.gys-sonuc-kart.is-yanlis')).toContainText('Senin cevabın:');
+    await expect(sonuc.locator('.gys-sonuc-kart.is-yanlis')).toContainText('Doğru cevap:');
+    // Sonuç kartlarındaki açıklamalar da tıklamadan açıktır.
+    await expect(sonuc.locator('[data-gys-sonuc-liste] details')).toHaveCount(0);
+    await expect(sonuc.locator('[data-gys-sonuc-liste] .gys-aciklama a', { hasText: 'Mevzuat metni' }).first()).toBeVisible();
+
+    // Süzgeç kontrolü
+    await sonuc.locator('[data-gys-sonuc-suz="yanlis"]').click();
+    await expect(sonuc.locator('.gys-sonuc-kart:visible')).toHaveCount(1);
+    await sonuc.locator('[data-gys-sonuc-suz="dogru"]').click();
+    await expect(sonuc.locator('.gys-sonuc-kart:visible')).toHaveCount(1);
+    await sonuc.locator('[data-gys-sonuc-suz="tumu"]').click();
+    await expect(sonuc.locator('.gys-sonuc-kart:visible')).toHaveCount(2);
+
+    // 390px mobilde yatay taşma yok
+    const tasma = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(tasma).toBeLessThanOrEqual(1);
+
+    // Tavsiye kartından doğrudan o bölümü çalışmaya geçilir
+    await sonuc.locator('[data-gys-tavsiye-bolum]').first().click();
+    await expect(page.locator('[data-gys-sahne]')).toBeVisible();
   });
 });

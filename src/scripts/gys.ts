@@ -4,6 +4,7 @@ import { canliSinavBagla } from './canli-sinav';
 import { platformSayacYenile } from './platform-sayac';
 import { mulakatPaneliniBagla } from './gys-mulakat';
 import { mulakatCeldiricileriUret, type HamMulakat } from '../lib/gys-mulakat-celdirici';
+import { sonucAnalizEt, type SonucAnalizi } from '../lib/gys-sonuc-analiz';
 import { konuHavuzu, tamamlananKonularKaydet, tamamlananKonularOku, type GysKonu } from './gys-ux';
 import {
   dugumBolumleri,
@@ -63,6 +64,7 @@ interface KanunTanim {
   ad: string;
   kisa: string;
   kaynak: string;
+  bolumler?: { id: string; ad: string }[];
 }
 interface MufredatVeri {
   kanunlar: KanunTanim[];
@@ -132,8 +134,20 @@ if (root) {
   const belgeVeri: { kartlar: KartKaydi[]; sureler: SureKaydi[] } = JSON.parse(document.getElementById('gys-belge-veri')?.textContent || '{"kartlar":[],"sureler":[]}');
   const soruMap = new Map(tumSorular.map((s) => [s.id, s]));
   const kanunMap = new Map(mufredat.kanunlar.map((k) => [k.id, k]));
+  const bolumAdMap = new Map<string, string>();
+  for (const k of mufredat.kanunlar) {
+    for (const b of k.bolumler ?? []) bolumAdMap.set(b.id, b.ad);
+  }
   const kanunKisa = (id: string) => (id === 'mulakat' ? 'Mülakat' : kanunMap.get(id)?.kisa ?? id);
   const kanunAd = (id: string) => (id === 'mulakat' ? 'Sözlü mülakat soruları' : kanunMap.get(id)?.ad ?? kanunKisa(id));
+  function bolumAd(kanun: string, bolumId: string): string {
+    if (bolumId === 'mulakat:genel') return 'Genel Kültür ve Mesleki Mülakat';
+    const kayit = bolumAdMap.get(bolumId);
+    if (kayit) return kayit;
+    const parca = (bolumId.split(':')[1] ?? bolumId).replace(/[-_]+/g, ' ').trim();
+    if (!parca) return kanunKisa(kanun);
+    return parca.charAt(0).toLocaleUpperCase('tr') + parca.slice(1);
+  }
   const soruBul = (id: string) => soruMap.get(id);
   const soruKonusu = (id: string) => soruMap.get(id)?.kanun;
   const ilkBaslik = document.title;
@@ -723,6 +737,7 @@ if (root) {
   let o: Oturum | null = null;
   let hazir: HazirSoru[] = [];
   let sonsuzHavuz: GysSoru[] = [];
+  let sonsuzGecmis: { hazir: HazirSoru; secilen: string }[] = [];
   let otoZamanlayici: number | null = null;
   let otoSayac: number | null = null;
   let soruZamanlayici: number | null = null;
@@ -777,6 +792,7 @@ if (root) {
 
   function testiBaslat(secenek: TestSecenek = {}) {
     zamanlayicilariTemizle();
+    sonsuzGecmis = [];
     const mod = secenek.mod ?? (secenek.yaris ? 'klasik' : seciliMod());
     const dugum = secenek.dugum ?? aktifDugum();
     let liste: HazirSoru[] = [];
@@ -849,6 +865,7 @@ if (root) {
     }
     o = kayit;
     hazir = liste;
+    sonsuzGecmis = [];
     o.idx = Math.min(o.idx, hazir.length - 1);
     if (o.tur === 'sonsuz') sonsuzHavuz = (o.havuz ?? []).map(soruBul).filter((s): s is GysSoru => Boolean(s));
     $('[data-gys-dugum-yol]')!.textContent = o.tur === 'sonsuz' ? 'Sınırsız' : `${hazir.length} soru`;
@@ -985,9 +1002,9 @@ if (root) {
     const dogruMu = cevapDogruMu(item, secilen);
     const beklenen = item.cokluSecim ? item.dogruHarfler.join(', ') : `${item.dogruHarf}) ${item.siklar.find((s) => s.dogru)?.metin ?? ''}`;
     elAciklama.className = `gys-aciklama ${dogruMu ? 'gys-aciklama--dogru' : 'gys-aciklama--yanlis'}`;
-    // Doğru cevapta kutlama yok: açıklama kapalı bir ayrıntı olarak durur. Yanlışta doğru cevap ve gerekçe açık gösterilir.
+    // Doğru ve yanlış cevaplarda açıklama ve dayanak ek tıklama gerektirmeden doğrudan açık gösterilir.
     elAciklama.innerHTML = dogruMu
-      ? `<details><summary>Açıklama ve dayanak</summary>${aciklamaIcerik(item)}</details>`
+      ? `<h3 class="gys-aciklama__baslik">Açıklama ve dayanak</h3>${aciklamaIcerik(item)}`
       : `<h3>${secilen ? 'Doğru cevap' : 'Süre doldu. Doğru cevap'}: ${esc(beklenen)}</h3>${aciklamaIcerik(item)}`;
     elAciklama.hidden = false;
     const tSoru = item.soru as ToplulukSorusu;
@@ -1026,6 +1043,7 @@ if (root) {
     if (!o || o.cevaplar[String(o.idx)] !== undefined) return;
     const item = hazir[o.idx];
     o.cevaplar[String(o.idx)] = secilen;
+    if (o.tur === 'sonsuz') sonsuzGecmis.push({ hazir: item, secilen });
     const dogruMu = cevapDogruMu(item, secilen);
     const v = veri(o.anahtar);
     cevapKaydet(v, item.soru.id, dogruMu, bugunIstanbul());
@@ -1092,11 +1110,137 @@ if (root) {
     soruyuCiz();
   }
 
+  const ozetKanunSet = new Set((mufredat.kitapciklar ?? []).map((k) => k.kanun));
+
+  function tavsiyeBlokuHtml(analiz: SonucAnalizi): string {
+    if (!analiz.sorular.length) return '';
+    const gucluMetin = analiz.gucluKonular.length
+      ? `<p class="gys-sonuc-guclu"><strong>Tam isabet sağlanan bölümler:</strong> ${analiz.gucluKonular
+          .slice(0, 4)
+          .map((g) => `${esc(g.kanunAd)} (${esc(g.bolumAd)} · ${g.dogru}/${g.toplam})`)
+          .join(', ')}</p>`
+      : '';
+    const kartlarHtml = analiz.tavsiyeler
+      .map((t) => {
+        const ozetButon =
+          t.kanun !== 'mulakat' && ozetKanunSet.has(t.kanun)
+            ? `<button type="button" class="btn btn--quiet btn--kucuk" data-gys-tavsiye-ozet="${esc(t.kanun)}">Konu özeti</button>`
+            : '';
+        const maddeEtiket = t.maddeler.length
+          ? `<span class="gys-tavsiye-kart__madde">Dayanak: ${esc(t.maddeler.slice(0, 4).join(', '))}</span>`
+          : '';
+        const durumEtiket = [
+          t.yanlis ? `${t.yanlis} yanlış` : '',
+          t.bos ? `${t.bos} boş` : '',
+        ]
+          .filter(Boolean)
+          .join(', ');
+        return `
+          <article class="gys-tavsiye-kart" data-gys-tavsiye-kart="${esc(t.bolumId)}">
+            <div class="gys-tavsiye-kart__ust">
+              <strong>${esc(t.kanunAd)} · ${esc(t.bolumAd)}</strong>
+              <span class="gys-etiket num">${esc(durumEtiket)} / ${t.toplam} soru</span>
+            </div>
+            ${maddeEtiket}
+            <p>${esc(t.mesaj)}</p>
+            <div class="gys-tavsiye-kart__eylem">
+              <button type="button" class="btn btn--kucuk" data-gys-tavsiye-bolum="${esc(t.bolumId)}" data-gys-tavsiye-kanun="${esc(t.kanun)}" data-gys-tavsiye-ad="${esc(`${t.kanunAd} · ${t.bolumAd}`)}" data-gys-tavsiye-oncelik="${esc(t.soruIds.join(','))}">Bu bölümü çalış</button>
+              ${ozetButon}
+            </div>
+          </article>`;
+      })
+      .join('');
+    return `
+      <section class="gys-sonuc-tavsiyeler" data-gys-sonuc-tavsiyeler aria-label="Çalışma ve tekrar tavsiyeleri">
+        <div class="gys-sonuc-tavsiyeler__bas">
+          <h4>Çalışma ve tekrar tavsiyeleri</h4>
+          <p>${esc(analiz.genelTavsiye)}</p>
+        </div>
+        ${kartlarHtml ? `<div class="gys-tavsiye-liste">${kartlarHtml}</div>` : ''}
+        ${gucluMetin}
+      </section>`;
+  }
+
+  function bolumTekrarBaslat(bolumId: string, kanun: string, ad: string, oncelikIds: string[] = []) {
+    const kaynak = (havuz().length ? havuz() : tumSorular).filter(
+      (s) => s.bolum === bolumId || (!s.bolum && s.kanun === kanun)
+    );
+    const havuzListe = kaynak.length ? kaynak : tumSorular.filter((s) => s.kanun === kanun);
+    if (!havuzListe.length) {
+      bilgiGoster('Bu bölüm için ek soru bulunamadı.');
+      return;
+    }
+    const oncelikSet = new Set(oncelikIds);
+    const oncelikliler = havuzListe.filter((s) => oncelikSet.has(s.id));
+    const digerleri = karistir(havuzListe.filter((s) => !oncelikSet.has(s.id)));
+    const sirali = [...oncelikliler, ...digerleri];
+    testiBaslat({ ozelSorular: sirali, hedefAdet: Math.min(20, sirali.length), ad: `${ad} tekrarı`, tur: 'konu' });
+  }
+
+  function tavsiyeDinleyiciBagla(kapsayici: HTMLElement) {
+    kapsayici.querySelectorAll<HTMLButtonElement>('[data-gys-tavsiye-bolum]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const bolumId = b.dataset.gysTavsiyeBolum || '';
+        const kanun = b.dataset.gysTavsiyeKanun || '';
+        const ad = b.dataset.gysTavsiyeAd || kanunKisa(kanun);
+        const oncelik = (b.dataset.gysTavsiyeOncelik || '').split(',').filter(Boolean);
+        bolumTekrarBaslat(bolumId, kanun, ad, oncelik);
+      })
+    );
+    kapsayici.querySelectorAll<HTMLButtonElement>('[data-gys-tavsiye-ozet]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const kanun = b.dataset.gysTavsiyeOzet || '';
+        if (kanun) okuma.ac('ozet', { kanun });
+      })
+    );
+  }
+
+  function sonucSorulariHtml(analiz: SonucAnalizi): string {
+    if (!analiz.sorular.length) return '';
+    const filtreler = `
+      <div class="gys-filtreler" role="group" aria-label="Soru sonucu süzgeci">
+        <button type="button" class="gys-filtre" data-gys-sonuc-suz="tumu" aria-pressed="true">Tümü (${analiz.sorular.length})</button>
+        <button type="button" class="gys-filtre" data-gys-sonuc-suz="yanlis" aria-pressed="false">Yanlışlar (${analiz.yanlisSayisi})</button>
+        <button type="button" class="gys-filtre" data-gys-sonuc-suz="dogru" aria-pressed="false">Doğrular (${analiz.dogruSayisi})</button>
+        ${analiz.bosSayisi ? `<button type="button" class="gys-filtre" data-gys-sonuc-suz="bos" aria-pressed="false">Süre dolan / Boş (${analiz.bosSayisi})</button>` : ''}
+      </div>`;
+    const kartlarHtml = analiz.sorular
+      .map((s) => {
+        const durumYazi = s.durum === 'dogru' ? '✓ Doğru' : s.durum === 'yanlis' ? '× Yanlış' : '– Süre doldu';
+        const cevapBloku =
+          s.durum === 'dogru'
+            ? `<p class="gys-sonuc-kart__cevap is-dogru"><strong>Doğru cevabın:</strong> ${esc(s.cevapMetni)}</p>`
+            : `<p class="gys-sonuc-kart__cevap is-yanlis"><strong>Senin cevabın:</strong> ${esc(s.cevapMetni)}</p>
+               <p class="gys-sonuc-kart__cevap is-dogru"><strong>Doğru cevap:</strong> ${esc(s.dogruMetni)}</p>`;
+        const ilkMadde = s.maddeler[0] ? ` · ${esc(s.maddeler[0])}` : '';
+        return `
+          <li class="gys-sonuc-kart is-${s.durum}" data-durum="${s.durum}">
+            <div class="gys-sonuc-kart__ust">
+              <span class="gys-sonuc-durum is-${s.durum}">${durumYazi}</span>
+              <span class="gys-sonuc-kart__konu">Soru ${s.sira} · ${esc(s.kanunAd)} · ${esc(s.bolumAd)}${ilkMadde}</span>
+            </div>
+            <p class="gys-sonuc-kart__soru">${esc(s.hazir.soru.soru)}</p>
+            <div class="gys-sonuc-kart__cevaplar">${cevapBloku}</div>
+            <div class="gys-aciklama gys-aciklama--${s.durum === 'dogru' ? 'dogru' : 'yanlis'}">
+              ${aciklamaIcerik(s.hazir)}
+            </div>
+          </li>`;
+      })
+      .join('');
+    return `
+      <section class="gys-sonuc-inceleme" aria-label="Soru ve cevap incelemesi">
+        <h4 class="gys-sonuc-bolum-baslik">Soru ve cevap incelemesi</h4>
+        ${filtreler}
+        <ol class="gys-sonuc-liste" data-gys-sonuc-liste>${kartlarHtml}</ol>
+      </section>`;
+  }
+
   function sonucuGoster() {
     if (!o) return;
     zamanlayicilariTemizle();
     const biten = o;
     const biteHazir = hazir;
+    const sonsuzKayit = biten.tur === 'sonsuz' ? sonsuzGecmis.slice() : [];
     o = null;
     depo.oturum = null;
     kaydet();
@@ -1116,6 +1260,14 @@ if (root) {
     const v = veri(biten.anahtar);
     const kalanHata = biten.tur === 'hata' ? biteHazir.map((h) => h.soru.id).filter((id) => v.hatalar[id] && !v.hatalar[id].sonDogru) : [];
     const yanlislar = [...new Set(biten.yanlislar)].map(soruBul).filter((s): s is GysSoru => Boolean(s));
+    const analiz =
+      biten.tur === 'sonsuz'
+        ? sonucAnalizEt(
+            sonsuzKayit.map((k) => k.hazir),
+            Object.fromEntries(sonsuzKayit.map((k, i) => [String(i), k.secilen])),
+            { yalnizCevaplanan: true, kanunAd: kanunKisa, bolumAd }
+          )
+        : sonucAnalizEt(biteHazir, biten.cevaplar, { yalnizCevaplanan: true, kanunAd: kanunKisa, bolumAd });
     elSonuc.innerHTML = `
       <div class="gys-odak__ust"><button type="button" class="gys-odak__cik" data-gys-ayarlara>← Çalışma alanı</button><div class="gys-odak__baslik"><strong>Sonuç</strong><span>${esc(biten.ad)}</span></div></div>
       <div class="gys-odak__govde">
@@ -1128,6 +1280,8 @@ if (root) {
         <h3>${biten.dogru} / ${biten.cozulen} doğru · %${biten.cozulen ? puan : 0}</h3>
         <p>${esc(not)}</p>
         ${biten.tur === 'hata' ? `<p class="gys-ipucu">${kalanHata.length ? `Bu tekrarda ${kalanHata.length} soru hâlâ hatalı.` : 'Bu tekrardaki bütün sorular doğru cevaplandı ve tekrar listesinden çıktı.'}</p>` : ''}
+        ${tavsiyeBlokuHtml(analiz)}
+        ${sonucSorulariHtml(analiz)}
       </div>
       <div class="gys-odak__alt">
         ${kalanHata.length ? `<button type="button" class="btn" data-gys-kalan-hata>Kalan ${kalanHata.length} hatalı soruyu tekrar çöz</button>` : ''}
@@ -1135,6 +1289,16 @@ if (root) {
         <button type="button" class="btn btn--quiet" data-gys-yeniden>Yeni test</button>
       </div>`;
     odakAc(elSonuc, '#sonuc');
+    tavsiyeDinleyiciBagla(elSonuc);
+    elSonuc.querySelectorAll<HTMLButtonElement>('[data-gys-sonuc-suz]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = b.dataset.gysSonucSuz!;
+        elSonuc.querySelectorAll('[data-gys-sonuc-suz]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        elSonuc.querySelectorAll<HTMLElement>('.gys-sonuc-kart').forEach((li) => {
+          li.hidden = f !== 'tumu' && li.dataset.durum !== f;
+        });
+      })
+    );
     elSonuc.querySelector('[data-gys-yanlis-tekrar]')?.addEventListener('click', () => testiBaslat({ ozelSorular: yanlislar, ad: 'Yanlışlarım', tur: 'hata' }));
     elSonuc.querySelector('[data-gys-kalan-hata]')?.addEventListener('click', () =>
       testiBaslat({ ozelSorular: kalanHata.map(soruBul).filter((s): s is GysSoru => Boolean(s)), ad: 'Hatalı sorular: kalanlar', tur: 'hata' })
@@ -1307,6 +1471,9 @@ if (root) {
     yeniDeneme: () => denemeBaslat(),
     toplulukHtml: async (h) => toplulukHtml(h.siklar, await dagilimGetir(h.soru.id), genelIstatistikler[h.soru.id], undefined),
     aciklamaHtml: (h) => `<div class="gys-aciklama">${aciklamaIcerik(h)}</div>`,
+    tavsiyeHtml: (liste, cevaplar) =>
+      tavsiyeBlokuHtml(sonucAnalizEt(liste, cevaplar, { yalnizCevaplanan: false, kanunAd: kanunKisa, bolumAd })),
+    tavsiyeBagla: tavsiyeDinleyiciBagla,
   });
 
   function denemeBaslat(ozel?: { kanunlar?: string[]; adet?: number; sureDk?: number; ad?: string }) {
