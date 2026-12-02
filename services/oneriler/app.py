@@ -460,7 +460,7 @@ def create_app(overrides=None):
         no = (request.args.get('no') or '').strip()
         tur = (request.args.get('tur') or '1').strip()
         tertip = (request.args.get('tertip') or '5').strip()
-        if not re.fullmatch(r'\d{1,6}', no) or tur not in ('1', '2', '3', '4', '5') or tertip not in ('1', '2', '3', '4', '5'):
+        if not re.fullmatch(r'\d{1,6}', no) or tur not in ('1', '2', '3', '4', '5', '7', '19') or tertip not in ('1', '2', '3', '4', '5'):
             return jsonify(error='Geçersiz mevzuat numarası, türü veya tertibi.'), 400
         limited('mevzuat', 20, 60)
         url = f'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur={tur}&MevzuatNo={no}&MevzuatTertip={tertip}'

@@ -20,6 +20,13 @@ const SINIR_BELIRTEC_RE =
 
 const BOSLUK_RE = /-\s+-\s+-\s+-/g;
 
+function boslukluSoruyuDuzenle(metin: string): string {
+  // Eski üretilen sorularda kök, boşluklu öncülden önce geliyordu.
+  const legacy = metin.match(/^([^\n]+\?)\s*\n(“[^\n]*\[_+\][^\n]*”)\s*$/u);
+  const sirali = legacy ? `${legacy[2]}\n\n${legacy[1].replace(/\başağıdaki\b/u, 'yukarıdaki')}` : metin;
+  return sirali.replace(/\[_+\]/g, '- - - -');
+}
+
 function duzParcaBicimle(hamParca: string, kokSatiriMi: boolean): string {
   let out = esc(hamParca);
   out = out.replace(BOSLUK_RE, '<span class="gys-bosluk" aria-label="boşluk">- - - -</span>');
@@ -30,7 +37,7 @@ function duzParcaBicimle(hamParca: string, kokSatiriMi: boolean): string {
   const parcalar = out.split(/(“[^”\n]{2,120}”)/g);
   return parcalar
     .map((p, i) => {
-      if (i % 2 === 1) return `<span class="gys-alinti">${p}</span>`;
+      if (i % 2 === 1) return `<span class="gys-soru-alinti">${p}</span>`;
       return p
         .replace(OLUMSUZ_SON_RE, '<u class="gys-vurgu">$1$2</u>')
         .replace(SINIR_BELIRTEC_RE, '<u class="gys-vurgu">$1</u>');
@@ -72,7 +79,7 @@ function satirBicimle(satir: string, kokSatiriMi: boolean): string {
 
 /** Arama dizini, sayfa başlığı ve kısa önizlemeler için biçim işaretlerini temizler. */
 export function soruDuzMetin(metin: string): string {
-  return String(metin || '')
+  return boslukluSoruyuDuzenle(String(metin || '').replace(/\r\n?/g, '\n'))
     .replace(/\*\*([^*\n]+?)\*\*/g, '$1')
     .replace(/__([^_\n]+?)__/g, '$1')
     .replace(/[ \t]{2,}/g, ' ')
@@ -81,8 +88,7 @@ export function soruDuzMetin(metin: string): string {
 
 /** Resmî ÖDSGM kitapçığı tipografisiyle XSS-güvenli HTML soru metni üretir. */
 export function soruMetniHtml(metin: string): string {
-  const satirlar = String(metin || '')
-    .replace(/\r\n?/g, '\n')
+  const satirlar = boslukluSoruyuDuzenle(String(metin || '').replace(/\r\n?/g, '\n'))
     .split('\n')
     .map((s) => s.trim())
     .filter(Boolean);

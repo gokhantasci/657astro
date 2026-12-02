@@ -1,0 +1,57 @@
+---
+import MevzuatOkuyucu from '../../components/MevzuatOkuyucu.astro';
+import { kanunGetir, mevzuatKatalogu } from '../../lib/mevzuat';
+import '../../styles/global.css';
+import '../../styles/portal.css';
+
+const kanunlar = mevzuatKatalogu.kanunlar.map(({ no }) => {
+  const kanun = kanunGetir(no);
+  if (!kanun) throw new Error(`Çevrimdışı paket için kanun bulunamadı: ${no}`);
+  return kanun;
+});
+const veri = JSON.stringify({
+  kaynak: mevzuatKatalogu.kaynak,
+  surumTarihi: mevzuatKatalogu.guncellemeTarihi,
+  kanunlar: kanunlar.map(({ no, surumHash }) => ({ no, surumHash })),
+}).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="tr" data-mev-tek-dosya>
+ <head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>657.com.tr | Çevrimdışı Ceza Mevzuatı</title>
+ </head>
+ <body>
+  <main class="container page">
+   <header>
+    <h1>Ceza Mevzuatı Okuyucu</h1>
+    <p>Çevrimdışı tek dosya · {kanunlar.length} kanun</p>
+    <button class="btn btn--quiet" type="button" data-mev-tek-guncelle>Güncellemeleri Kontrol Et</button>
+    <button class="btn btn--quiet" type="button" data-mev-tek-tema>Tema değiştir</button>
+    <p role="status" data-mev-tek-durum hidden></p>
+    <details>
+     <summary id="mev-tek-ara-baslik">Paketteki tüm kanunlarda ara</summary>
+     <search aria-labelledby="mev-tek-ara-baslik">
+      <form data-mev-tek-ara>
+       <label for="mev-tek-sorgu">Madde numarası, başlık veya metin</label>
+       <input id="mev-tek-sorgu" name="q" type="search" required/>
+       <button class="btn btn--quiet" type="submit">Ara</button>
+      </form>
+      <p role="status" data-mev-tek-ara-durum></p>
+      <ul data-mev-tek-ara-sonuc></ul>
+     </search>
+    </details>
+   </header>
+   <noscript>Mevzuat okuyucusunu çalıştırmak için JavaScript’i etkinleştirin.</noscript>
+   <div data-mev-tek-yer></div>
+  </main>
+  <footer class="container offline-imza"><a href="https://657.com.tr/mevzuat/">657.com.tr</a> · Gökhan TAŞÇI - Sakarya Yazı İşleri Müdürü</footer>
+  {kanunlar.map((kanun) => (
+    <template data-mev-tek-kanun={kanun.no}>
+      <MevzuatOkuyucu kanun={kanun}/>
+    </template>
+  ))}
+  <script is:inline type="application/json" id="mev-data" set:html={veri}></script>
+ </body>
+</html>

@@ -1243,18 +1243,24 @@ const veri = {
     gap: var(--space-xs);
   }
   .dk-checkbox {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    align-content: center;
     gap: var(--space-xs);
     padding: var(--space-xs) var(--space-sm);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
     font-size: var(--text-sm);
     cursor: pointer;
-    min-height: 44px;
+    min-block-size: 48px;
   }
   .dk-checkbox input {
-    margin-top: 3px;
+    font: inherit;
+    inline-size: 1em;
+    block-size: 1em;
+    margin: 0;
+    margin-block-start: calc((1lh - 1em) / 2);
     accent-color: var(--color-accent);
   }
   .dk-unvan-kutu {
@@ -1336,7 +1342,7 @@ const veri = {
     margin: var(--space-xs) 0 0;
     font-size: var(--text-sm);
     line-height: 1.5;
-    color: var(--color-ink-2);
+    color: inherit;
   }
   .dk-notlar {
     margin: 0;
@@ -1388,7 +1394,7 @@ const veri = {
     color: var(--color-accent-ink);
     font-weight: 700;
   }
-  [data-dk-sayfa] :is(input, select) {
+  [data-dk-sayfa] :is(input:not([type="checkbox"]), select) {
     font-size: max(1rem, 1em);
     min-height: 44px;
   }

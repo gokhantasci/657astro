@@ -311,7 +311,7 @@ body{margin:0;padding:0;color:#000;background:#fff;font-family:"Times New Roman"
 .gys-vurgu{font-weight:700;text-decoration:underline;text-underline-offset:2pt;text-decoration-thickness:1pt;}
 .gys-oncul{display:block;font-weight:400;margin-bottom:3pt;}
 .gys-kok-satir{display:block;font-weight:700;margin-top:3pt;}
-.gys-alinti{font-weight:400;}
+.gys-soru-alinti{font-weight:400;}
 .gys-bosluk{white-space:nowrap;font-weight:700;letter-spacing:.5pt;}
 .rk-siklar{list-style:none;margin:0;padding:0 0 0 16pt;}
 .rk-siklar li{display:grid;grid-template-columns:16pt 1fr;margin:1pt 0;text-align:justify;hyphens:auto;}

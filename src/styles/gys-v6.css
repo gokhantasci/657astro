@@ -72,7 +72,7 @@ html.gys-modal-acik { overflow: hidden; }
 .gys-vurgu { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; text-decoration-skip-ink: auto; }
 .gys-oncul { display: block; font-weight: 400; margin-bottom: 6px; }
 .gys-kok-satir { display: block; font-weight: 700; margin-top: 8px; }
-.gys-alinti { font-weight: 400; }
+.gys-soru-metin .gys-oncul { font-size: inherit; line-height: 1.5; }
 .gys-bosluk { white-space: nowrap; font-weight: 700; letter-spacing: 0.08em; }
 .gys-sik { min-height: 56px; border-radius: 10px; background: var(--color-paper-2); font-size: var(--text-md); align-items: center; }
 .gys-sik > span:not(.gys-sik__isaret) { flex: 1; }
@@ -418,6 +418,9 @@ html[data-theme="dark"] .gys-sik strong { background: var(--color-paper-3); }
   max-width: none; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto;
 }
 .gys-aciklama { width: 100%; }
+/* base.css'teki p:not([class]) 65ch sınırı hiçbir yerde açıklama ve dayanak kutusunu daraltmasın. */
+.gys-aciklama details, .gys-aciklama details > * { max-width: none; width: 100%; }
+.gys-aciklama p:not([class]), .gys-aciklama small { max-width: none; }
 .gys-aciklama h3 { font-size: 16px; line-height: 1.45; }
 .gys-aciklama p { font-size: 15px; line-height: 1.65; }
 .gys-alinti { font-size: 13px; }

@@ -43,6 +43,7 @@
 1. **Öncül / Kanun Alıntısı / Roman Rakamlı Satırlar (Normal ağırlık — `400`):**
    - Çok satırlı sorularda soru kökünden önceki tüm satırlar (kanun alıntısı, olay özeti veya `I. / II. / III. / IV.` maddeleri) **normal yazı ağırlığında** gösterilir; altı gereksiz çizilmez.
    - Boşluk doldurma sorularında boşluk işareti resmî ÖDSGM biçimi olan **`- - - -`** (aralıklı 4 kısa çizgi) ile yazılır; `...` veya `_____` kullanılmaz.
+   - Madde numarası dayanağı belirtir. Adayın hükmü bağlamına oturtabilmesi için öncülde veya soru kökünde maddenin konusu ve sorulan işlemin ne olduğu yazılır. “Bu karar” gibi ifadeler kullanıldığında hangi karardan söz edildiği öncülde açıkça belirtilir. Konu açıklaması ölçülen cevabı ele vermez.
 2. **Soru Kökü (Koyu — `**...**` veya son satır otomatik koyu):**
    - Soruyu soran son cümle koyu (`700`) gösterilir (ör. `**657 sayılı Devlet Memurları Kanunu’na göre, ...**`).
    - Soru kökü içinde kanunun bölüm/konu başlığı tırnak içinde anılıyorsa (`“milletlerarası antlaşmaları uygun bulma”`), bu alıntı öbeği resmî kitapçıktaki gibi normal ağırlıkta bırakılabilir.

@@ -1,3 +1,5 @@
+import type { MaddeIsareti } from './mevzuat';
+
 const HTML_KACIS: Record<string, string> = {
   '&': '&amp;',
   '<': '&lt;',
@@ -43,6 +45,12 @@ export function atiflariLinkle(metin: string): string {
   return out;
 }
 
+export function usulIsaretleriHtml(isaretler: MaddeIsareti[]): string {
+  return isaretler.map(({ tur, ad, not }) =>
+    `<li><details class="mev-rozet mev-rozet--${htmlKacis(tur)} mev-usul-rozet"><summary>${htmlKacis(ad)}</summary><div class="mev-usul-rozet__not">${atiflariLinkle(not)}</div></details></li>`,
+  ).join('');
+}
+
 const SAYI_BIRIM =
   'bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin|milyon';
 // "yirmibin", "onsekiz", "on beş" gibi bitişik veya ayrık yazılmış tüm sayı
@@ -72,6 +80,7 @@ const SURE_EK_IC = [
   't[ıiuü]r',
   '[ıiuü]nd[ae]n',
   '[ıiuü]nd[ae]',
+  '[ıiuü]n[ıiuü]n',
   'n[ıiuü]n',
   '[ıiuü]d[ıiuü]r',
   '[ıiuü]n[ıiuü]?',
@@ -87,7 +96,9 @@ const SURE_EK_IC = [
 const SURE_EK = `(?:${SURE_EK_IC})?`;
 const SURE_SON = `(?:\\s+(?:veya\\s+)?daha\\s+(?:az|fazla)|\\s+(?:az|fazla))?(?:\\s+süre[a-zçğıöşü]*)?`;
 const SURE_TEK = `(?<![a-zçğıöşü0-9])(?:en\\s+(?:az|fazla)\\s+|asgari\\s+|azami\\s+)?(?:${SAYI_DAGITIM}\\s+${SURE_BIRIM}${SURE_EK}|${SAYI_SURE}\\s+${SURE_BIRIM}${SURE_EK}|${SURE_BIRIM}(?:${SURE_EK_IC})?)(?![a-zçğıöşü])`;
-const SURE = `${SURE_TEK}${SURE_SON}`;
+const SURE_ARALIK = `${SURE_TEK}(?:\\s*(?:[-–—]|ile)\\s*|\\s+)${SURE_TEK}\\s+kadar`;
+const IS_GUNU = `(?<![a-zçğıöşü0-9])(?:ilk|${SAYI_SURE})\\s+iş\\s*gün${SURE_EK}(?![a-zçğıöşü])`;
+const SURE = `(?:${SURE_ARALIK}|${IS_GUNU}|${SURE_TEK}${SURE_SON})`;
 // "yılda en az iki defa", "ayda iki kez" gibi sıklık ifadeleri.
 const FREKANS = `${SURE_BIRIM}(?:${SURE_EK_IC})\\s+(?:en\\s+(?:az|fazla)\\s+)?${SAYI_KELIME}\\s+(?:defa|kez)(?![a-zçğıöşü])`;
 // Mesafe ifadeleri: "iki yüz metreden yakın mesafe", "elli metre".
@@ -101,10 +112,15 @@ const CEZA = `(?:${SURE_TEK}(?:\\s+${SURE_TEK})?(?:\\s+kadar)?${SURE_SON}\\s+(?:
 // ---- Para cezaları --------------------------------------------------------
 // "beşyüz Türk lirası", "5.000 TL", "bin günden yirmibin güne kadar adlî para
 // cezası", "iki bin Türk lirasından elli bin Türk lirasına kadar" yazımları.
-const PARA_TUTAR = `(?<![a-zçğıöşü0-9])${SAYI_KELIME}\\s+(?:Türk\\s+lirası|TL|lira)(?:ndan|nden|na|ne|n[ıi]|s[ıi]|ya|ye|y[ıi]|dan|den|dır|dir|lık|lik)?(?![a-zçğıöşü])`;
+const PARA_BIRIM = `(?:Türk\\s+lirası|TL|lira|₺)(?:[’']?(?:n[ıi]n|ndan|nden|na|ne|n[ıi]|s[ıi]|ya|ye|y[ıi]|dan|den|dır|dir|lık|lik))?(?![a-zçğıöşü])`;
+const PARA_SAYI = `(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?|${SAYI_KELIME})`;
+const PARA_TUTAR = `(?<![a-zçğıöşü0-9])(?:(?:en\\s+az\\s+${PARA_SAYI}\\s+(?:ve\\s+)?en\\s+fazla\\s+|en\\s+(?:az|fazla)\\s+)?)${PARA_SAYI}\\s*${PARA_BIRIM}`;
 const GUN_ARALIK = `(?<![a-zçğıöşü0-9])(?:${SAYI_KELIME}\\s+)?günden\\s+(?:${SAYI_KELIME}\\s+)?güne\\s+kadar`;
-const PARA_CEZASI = `(?:adl[îi]|idar[îi])\\s+para\\s+cezas[a-zçğıöşü]*`;
-const PARA = `(?:${GUN_ARALIK}\\s+)?(?:${PARA_TUTAR}(?:\\s+${PARA_TUTAR})?(?:\\s+kadar)?(?:\\s+(?:daha\\s+)?${PARA_CEZASI})?|${PARA_CEZASI})`;
+const GUN_SINIRI = `(?<![a-zçğıöşü0-9])(?:en\\s+(?:az|fazla)\\s+)?${SAYI_KELIME}\\s+(?:güne\\s+kadar|gün)`;
+const PARA_CEZASI = `(?:adl[îi]|idar[îi])\\s+para\\s+ceza(?:s|lar)[a-zçğıöşü]*`;
+const PARA = `(?:(?:${GUN_ARALIK}|${GUN_SINIRI})\\s+${PARA_CEZASI}|${PARA_TUTAR}(?:\\s+${PARA_TUTAR})?(?:\\s+kadar)?(?:\\s+(?:daha\\s+)?${PARA_CEZASI})?|${PARA_CEZASI})`;
+const PARA_GUN_ESASI = /\b(?:(?:bir|her)\s+gün\s+(?:karşılığı|için)|tam\s+gün\s+sayısı(?:n[ıiuü]n|n[ıiuü])?)(?![a-zçğıöşü])/gi;
+const PARA_BAGLAMI = new RegExp(`${PARA_CEZASI}|${PARA_TUTAR}`, 'i');
 
 // ---- Oran / kesir ---------------------------------------------------------
 // "üçte biri", "dörtte üçüne", "altıda birinden", "onda birini",
@@ -113,13 +129,14 @@ const KESIR_EK = `(?:s[ıiuü]n[ıiuü]n|s[ıiuü]n[ıiuü]|s[ıiuü]nd[ae]n|s[�
 const KESIR_ALT = '(?:bir|iki|üç|dört|dörd|beş|altı|yedi|sekiz|dokuz)';
 const KESIR = `(?:(?<![a-zçğıöşü])yarı${KESIR_EK}|(?<![a-zçğıöşü])(?:üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda|yüzde)\\s+(?:${SAYI_KELIME}|${KESIR_ALT})${KESIR_EK})(?![a-zçğıöşü])`;
 const KAT = `(?<![a-zçğıöşü])${SAYI_SURE}\\s+kat(?:[ıiuü](?:n[ıiuü]n|n[ıiuü]|nd[ae]n|nd[ae]|n[ae])?|lar[ıiuü]?)?(?![a-zçğıöşü])`;
-const ORAN_TEK = `(?:${KESIR}|${KAT})`;
+const SAYISAL_ORAN = `(?:%\\s*\\d+(?:[,.]\\d+)?|(?<![0-9/])\\d{1,3}\\s*/\\s*\\d{1,3}(?![0-9]|\\s*/)(?=\\s*(?:oran|kadar|art[ıi]r|indir)))`;
+const ORAN_TEK = `(?:${KESIR}|${KAT}|${SAYISAL_ORAN})`;
 const ORAN = `${ORAN_TEK}(?:\\s*(?:-|–|ile|veya)?\\s*${ORAN_TEK})?(?:\\s+(?:kadar[ıiuü]?|oran[ıi](?:nda|na|n[ıi])?))?`;
 // Oranın ardından gelen eylem, araya giren kısa açıklamalarla birlikte yakalanır
 // ("yarı oranında, ... bir katına kadar artırılarak hükmolunur" gibi).
 const ORAN_EYLEM_ARASI = '[^.;:]{0,60}?';
 const ARTIRIM = `${ORAN}${ORAN_EYLEM_ARASI}(?:artırıl|arttırıl|artırım)[a-zçğıöşü]*`;
-const INDIRIM = `${ORAN}${ORAN_EYLEM_ARASI}(?:indiril|azaltıl|tahsil)[a-zçğıöşü]*|ceza(?:ya|sına|sından|dan|da)?\\s+(?:hükmolunmaz|verilmez)|cezadan\\s+[^.;:]{0,30}?\\s+indirim`;
+const INDIRIM = `(?:cezadan\\s+)?${ORAN}${ORAN_EYLEM_ARASI}(?:indiril[a-zçğıöşü]*|azaltıl[a-zçğıöşü]*|eksiltil[a-zçğıöşü]*|eksik\\s+ödenir|indirim\\s+(?:yapıl|uygula)[a-zçğıöşü]*)|ceza(?:ya|sına|sından|dan|da)?\\s+(?:hükmolunmaz|verilmez)|cezadan\\s+indirim\\s+yapıl[a-zçğıöşü]*`;
 
 const TOKENS: Array<{ tip: string; re: RegExp }> = [
   {
@@ -163,8 +180,13 @@ interface Eslesme {
   metin: string;
 }
 
-export function maddeMetniBicimle(fikra: string): string {
+export function maddeMetniBicimle(fikra: string, atifOlustur = atifEtiketiHtml): string {
   const eslesmeler: Eslesme[] = [];
+  if (PARA_BAGLAMI.test(fikra)) {
+    for (const m of fikra.matchAll(PARA_GUN_ESASI)) {
+      eslesmeler.push({ start: m.index, end: m.index + m[0].length, tip: 'para', metin: m[0] });
+    }
+  }
   for (const { tip, re } of TOKENS) {
     const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`;
     const gre = new RegExp(re.source, flags);
@@ -199,7 +221,7 @@ export function maddeMetniBicimle(fikra: string): string {
       out += `<span class="mev-degisiklik-not">${htmlKacis(e.metin)}</span>`;
     } else if (e.tip === 'atif') {
       const mAtif = /^(TCK|CMK|CGTİK|CGTİHK|ÇKK|Kabahatler)\s*(?:m\.|md\.|madde)\s*(\d+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü]+)?)/i.exec(e.metin);
-      out += mAtif ? atifEtiketiHtml(e.metin, mAtif[1], mAtif[2]) : htmlKacis(e.metin);
+      out += mAtif ? atifOlustur(e.metin, mAtif[1], mAtif[2]) : htmlKacis(e.metin);
     } else {
       out += `<mark class="mev-v mev-v--${e.tip}">${htmlKacis(e.metin)}</mark>`;
     }

@@ -36,6 +36,31 @@ export function devMiddlewareKur(server) {
         const rawUrl = req.url || '/';
         const [yol, sorgu] = rawUrl.split('?');
 
+        if (yol === '/_657-servis/api/mevzuat/cek' && req.method === 'GET') {
+          const p = new URLSearchParams(sorgu);
+          const no = p.get('no') || '';
+          const tur = p.get('tur') || '1';
+          const tertip = p.get('tertip') || '5';
+          const json = (status, veri) => {
+            res.statusCode = status;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify(veri));
+          };
+          if (!/^\d{1,6}$/.test(no) || !/^(?:[1-5]|7|19)$/.test(tur) || !/^[1-5]$/.test(tertip)) {
+            json(400, { error: 'Geçersiz mevzuat numarası, türü veya tertibi.' });
+            return;
+          }
+          const url = new URL('https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe');
+          url.search = new URLSearchParams({ MevzuatTur: tur, MevzuatNo: no, MevzuatTertip: tertip }).toString();
+          fetch(url, { signal: AbortSignal.timeout(7000), headers: { 'User-Agent': 'Mozilla/5.0' } })
+            .then(async (yanit) => {
+              if (!yanit.ok) throw new Error('Resmî metin alınamadı.');
+              json(200, { no, tur: Number(tur), tertip: Number(tertip), url: url.href, html: await yanit.text() });
+            })
+            .catch(() => json(502, { error: 'mevzuat.gov.tr bağlantısı yanıt vermedi.' }));
+          return;
+        }
+
         // 1. RSS Feed yönlendirmeleri (/feed -> /feed.xml)
         if (FEED_PATTERN.test(yol)) {
           res.statusCode = 301;

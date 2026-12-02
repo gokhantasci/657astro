@@ -14,7 +14,7 @@ export default defineConfig({
  devToolbar: { enabled: false },
  // Dosya araçlarının gecikmeli importları sonradan yeniden optimizasyon başlatmasın.
  // Böylece açık geliştirme sekmesinde XLSX/UDF/Word yüklemesi eski hash ile 504 almaz.
- vite: { server: { watch: { ignored: ['**/.claude/**', '**/.git/**', '**/dist/**', '**/test-results/**', '**/playwright-report/**'] } }, optimizeDeps: { include: ['xlsx','fflate','docx','@mlc-ai/web-llm','@bwip-js/browser','pdfmake/build/pdfmake'] }, plugins: [paylasimPlugin()] },
+ vite: { cacheDir: fileURLToPath(new URL('./.astro/vite-cache', import.meta.url)), server: { watch: { ignored: ['**/.claude/**', '**/.git/**', '**/dist/**', '**/test-results/**', '**/playwright-report/**'] } }, optimizeDeps: { include: ['xlsx','fflate','docx','@mlc-ai/web-llm','@bwip-js/browser','pdfmake/build/pdfmake','html2canvas-pro'] }, plugins: [paylasimPlugin()] },
  integrations: [{name:'657-maas-arsivi',hooks:{
   'astro:server:setup': ({server}) => devMiddlewareKur(server),
   'astro:build:done':async({dir})=>{await archiveSalaryBuild(dir);await hataSayfalariniHazirla(dir);

@@ -437,8 +437,8 @@ def main() -> None:
                 continue
             dogru_tok = f"{say_tok} {birim_tok}"
             yanlislar = yanlis_sureler(say_tok, birim_tok)
-            bosluklu = c[:sm.start()] + "[___]" + c[sm.end():]
-            soru_metni = f"{madde_goster} hükmüne göre aşağıdaki ifadede boş bırakılan yere hangisi gelmelidir?\n“{bosluklu}”"
+            bosluklu = c[:sm.start()] + "- - - -" + c[sm.end():]
+            soru_metni = f"“{bosluklu}”\n\n{madde_goster} hükmüne göre, yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?"
             if sure_eklenen < 2:
                 if soru_ekle({
                     "kanun": kanun,
@@ -550,7 +550,7 @@ def main() -> None:
             mc = bulunan_merciler[0]
             if not re.search(r"tarafından|yetkilidir|atanır|onaylar|verilir|incelenir|karar\s+verir|yürütür|denetler|belirler", c, re.I):
                 continue
-            bosluklu = re.sub(rf"\b{re.escape(mc)}\b", "[___]", c, count=1)
+            bosluklu = re.sub(rf"\b{re.escape(mc)}\b", "- - - -", c, count=1)
             diger = [x for x in MERCI_LIST if x != mc and norm(x) not in norm(c)]
             rng.shuffle(diger)
             if soru_ekle({
@@ -563,7 +563,7 @@ def main() -> None:
                 "kaynak": f"{madde_etiket} ({url})",
                 "mevzuatUrl": url,
                 "mevzuatAlinti": c,
-                "soru": f"{madde_goster} uyarınca aşağıdaki cümlede [___] ile gösterilen merci/makam hangisidir?\n“{bosluklu}”",
+                "soru": f"“{bosluklu}”\n\n{madde_goster} uyarınca, yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
                 "dogru": [mc],
                 "yanlis": diger[:4],
                 "aciklama": f"{madde_etiket} hükmüne göre ilgili görev/yetki {mc} tarafından yerine getirilir: {c}",
@@ -603,7 +603,7 @@ def main() -> None:
                 if "Disiplin" in madde_goster or "657" in madde_etiket or "ceza" in c.lower():
                     diger_y = [x for x in tum_yapt if norm(x) != norm(y_clean)]
                     rng.shuffle(diger_y)
-                    bosluk_c = c[:cm.start()] + "[___]" + c[cm.end():]
+                    bosluk_c = c[:cm.start()] + "- - - -" + c[cm.end():]
                     soru_ekle({
                         "kanun": kanun,
                         "bolum": bolum,
@@ -614,7 +614,7 @@ def main() -> None:
                         "kaynak": f"{madde_etiket} ({url})",
                         "mevzuatUrl": url,
                         "mevzuatAlinti": c,
-                        "soru": f"{madde_goster} hükmüne göre aşağıdaki yaptırım kuralında boş bırakılan yere hangisi getirilmelidir?\n“{bosluk_c}”",
+                        "soru": f"“{bosluk_c}”\n\n{madde_goster} hükmüne göre, yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
                         "dogru": [cm.group(0)],
                         "yanlis": diger_y[:4],
                         "aciklama": f"{madde_etiket} uyarınca öngörülen yaptırım: {c}",

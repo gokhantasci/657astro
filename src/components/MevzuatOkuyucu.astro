@@ -7,7 +7,7 @@ import {
   type IsaretTuru,
   type MevzuatKanun,
 } from '../lib/mevzuat';
-import { atiflariLinkle, kelimeKiyaslaHtml, maddeMetniBicimle } from '../lib/mevzuat-bicim';
+import { kelimeKiyaslaHtml, maddeMetniBicimle, usulIsaretleriHtml } from '../lib/mevzuat-bicim';
 import alternatifVeri from '../data/alternatif-cozum-suclari.json';
 
 interface Props {
@@ -17,6 +17,15 @@ interface Props {
 
 const { kanun, kokYol = `/mevzuat/${kanun.no}/` } = Astro.props;
 const turler: IsaretTuru[] = ['seri', 'basit', 'uzlasma', 'arabuluculuk', 'onodeme', 'sikayet'];
+const vurguTurleri = [
+  ['ceza', 'Hapis / alt-üst sınır'],
+  ['para', 'Adlî / idarî para cezası'],
+  ['artirim', 'Artırım'],
+  ['indirim', 'İndirim / cezasızlık'],
+  ['sure', 'Süre / mesafe'],
+  ['oran', 'Oran / kesir'],
+  ['sikayet', 'Şikâyet şartı'],
+] as const;
 
 // Okuyucu yalnızca 18 kanunu kapsar; resmî tam liste Adalet Bakanlığı tablosundadır.
 // Süzgeç seçildiğinde ilgili tam listeye götüren bağlantı gösterilir.
@@ -139,9 +148,8 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
     <button type="button" class="chip mev-filtre mev-filtre--favori" data-mev-filtre="favori" aria-pressed="false" title="Yalnızca bu kanunda yıldızladığınız sık kullanılan maddeler">★ Sık Kullanılanlarım <span class="num" data-mev-fav-sayi>(0)</span></button>
     {turler.map((tur) => {
      const adet = kanun.maddeler.filter((m) => m.isaretler.some((x) => x.tur === tur)).length;
-     if (adet === 0) return null;
      return (
-      <button type="button" class={`chip mev-filtre mev-filtre--${tur}`} data-mev-filtre={tur} aria-pressed="false" title={ISARET_META[tur].aciklama}>
+      <button type="button" class={`chip mev-filtre mev-filtre--${tur}`} data-mev-filtre={tur} hidden={adet === 0} aria-pressed="false" title={ISARET_META[tur].aciklama}>
        <span aria-hidden="true">{ISARET_META[tur].ikon}</span>
        <span>{ISARET_META[tur].ad}</span>
        <span class="num">({adet})</span>
@@ -165,20 +173,35 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
    ))}
 
    <div class="mev-vurgu-aciklama" aria-label="Metin vurgu renkleri">
-    <span class="mev-v-ornek mev-v--ceza">Hapis / alt-üst sınır</span>
-    <span class="mev-v-ornek mev-v--para">Adlî / idarî para cezası</span>
-    <span class="mev-v-ornek mev-v--artirim">Artırım</span>
-    <span class="mev-v-ornek mev-v--indirim">İndirim / cezasızlık</span>
-    <span class="mev-v-ornek mev-v--sure">Süre / mesafe</span>
-    <span class="mev-v-ornek mev-v--oran">Oran / kesir</span>
-    <span class="mev-v-ornek mev-v--sikayet">Şikâyet şartı</span>
+    {vurguTurleri.map(([tur, ad]) => <span class={`mev-v-ornek mev-v--${tur}`}>{ad}</span>)}
    </div>
+   <details class="mev-vurgu-ayar" data-mev-vurgu-ayar>
+    <summary>Vurgu ayarları</summary>
+    <div class="mev-vurgu-ayar-ic">
+     <label for="mev-vurgu-bicim">Vurgu biçimi</label>
+     <select id="mev-vurgu-bicim" data-mev-vurgu-bicim-sec>
+      <option value="dolgu">Hafif arka plan</option>
+      <option value="cizgi">Alt çizgi</option>
+      <option value="ikisi">Hafif arka plan ve alt çizgi</option>
+     </select>
+     <fieldset>
+      <legend>Türlere göre renk ve görünürlük</legend>
+      {vurguTurleri.map(([tur, ad]) => (
+       <div class="mev-vurgu-satir">
+        <label><input type="checkbox" checked data-mev-vurgu-etkin={tur}/> {ad}</label>
+        <input type="color" aria-label={`${ad} rengi`} data-mev-vurgu-renk={tur}/>
+       </div>
+      ))}
+     </fieldset>
+     <button class="btn btn--quiet btn--kucuk" type="button" data-mev-vurgu-sifirla>Varsayılanları geri yükle</button>
+    </div>
+   </details>
   </div>
 
   <div class="mev-offline-serit">
    <div class="mev-offline-serit__metin">
     <strong>CezaKanunlari Çevrimdışı Tek Dosya (.html)</strong>
-    <span>Kurulum veya “Engeli Kaldır” gerektirmez; sitedeki tüm vurgulama, atıf önizleme, sık kullanılanlar ve arama özelliklerini içerir. Güncelleme: <time datetime={mevzuatKatalogu.guncellemeTarihi}>{guncellemeTr}</time></span>
+    <span>Sitedeki okuyucuyla aynı arama, vurgulama, atıf önizleme, sık kullanılanlar ve PNG işlemlerini içerir. Yeni mevzuat çekmek ve güncellemeleri kontrol etmek için internet gerekir. Mevzuat tarihi: <time datetime={mevzuatKatalogu.guncellemeTarihi}>{guncellemeTr}</time></span>
    </div>
    <div class="mev-offline-serit__eylem">
     <a class="btn btn--kucuk" href="/dosyalar/657-ceza-mevzuati.html" download="657-ceza-mevzuati.html" data-mev-offline-indir>
@@ -266,9 +289,9 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
      <a href={kanun.mevzuatUrl} target="_blank" rel="noopener noreferrer">mevzuat.gov.tr Resmî Metin ↗</a>
     </div>
     <div class="mev-kunye__ic">
-     <span><strong>Kabul:</strong> {kanun.kabulTarihi || '—'}</span>
-     <span><strong>Resmî Gazete:</strong> {kanun.rgTarih ? `${kanun.rgTarih} · Sayı ${kanun.rgSayi}` : '—'}</span>
-     <span><strong>Sürüm Kodu:</strong> <code class="num">{kanun.surumHash}</code></span>
+     <span><strong>Kabul:</strong> <span data-mev-kunye-kabul>{kanun.kabulTarihi || '—'}</span></span>
+     <span><strong>Resmî Gazete:</strong> <span data-mev-kunye-rg>{kanun.rgTarih ? `${kanun.rgTarih} · Sayı ${kanun.rgSayi}` : '—'}</span></span>
+     <span><strong>Sürüm:</strong> <code class="num" data-mev-kunye-surum>{kanun.surumHash}</code></span>
     </div>
     <div class="mev-lejant">
      {turler.map((tur) => (
@@ -316,15 +339,7 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
        </header>
 
        {m.isaretler.length > 0 && (
-        <ul class="mev-isaret-listesi" aria-label="Usul işaretleri">
-         {m.isaretler.map((x) => (
-          <li class={`mev-rozet mev-rozet--${x.tur}`}>
-           <span aria-hidden="true">{ISARET_META[x.tur].ikon}</span>
-           <strong>{x.ad}:</strong>
-           <span set:html={atiflariLinkle(x.not)}></span>
-          </li>
-         ))}
-        </ul>
+        <ul class="mev-isaret-listesi" aria-label="Usul işaretleri" set:html={usulIsaretleriHtml(m.isaretler)}></ul>
        )}
 
        <div class="mev-madde__govde">
@@ -428,7 +443,9 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
     <details class="mev-yapistir-detay">
      <summary>İsterseniz HTML veya metni yapıştırarak da ayrıştırabilirsiniz</summary>
      <div class="mev-yapistir-alan">
-      <textarea rows="5" data-mev-yapistir-metin placeholder="Madde 1 – (1) ..."></textarea>
+      <label>Resmî mevzuat metni
+       <textarea rows="5" data-mev-yapistir-metin placeholder="Kanun adı, künyesi ve maddeleriyle birlikte yapıştırın."></textarea>
+      </label>
       <button type="button" class="btn btn--quiet btn--kucuk" data-mev-yapistir-uygula>Yapıştırılan Metni Ayrıştır ve Aç</button>
      </div>
     </details>
@@ -472,7 +489,7 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
 
 <script>import '../scripts/mevzuat';</script>
 
-<style>
+<style is:global>
  .mev-kapsam { display: grid; gap: var(--space-md); }
  .mev-ust-yer { min-width: 0; }
  .mev-ust-kutu { overflow: hidden; }
@@ -507,6 +524,7 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-atla-form input { width: 132px; min-height: 42px; }
  .mev-filtreler { display: flex; flex-wrap: wrap; gap: 6px; }
  .mev-filtre { cursor: pointer; min-height: 34px; padding-inline: 10px; }
+ .mev-filtre[hidden], .mev-bolumler[hidden] { display: none; }
  .mev-filtre.is-active { background: var(--color-ink); color: var(--color-paper-2); border-color: var(--color-ink); }
  .mev-tam-liste { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--color-warning) 32%, transparent); border-radius: var(--radius-entry); background: var(--color-warning-soft); font-size: var(--text-xs); color: var(--color-ink-2); }
  .mev-tam-liste[hidden] { display: none; }
@@ -516,6 +534,13 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-tam-liste__adet { font-weight: 600; font-size: 11px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--color-paper-2); border: 1px solid var(--color-rule); color: var(--color-ink-2); }
  .mev-vurgu-aciklama { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
  .mev-v-ornek { padding: 2px 8px; border-radius: 4px; color: var(--color-ink); }
+ .mev-vurgu-ayar { border: 1px solid var(--color-rule); border-radius: var(--radius-entry); padding: 0 var(--space-sm); }
+ .mev-vurgu-ayar summary { cursor: pointer; min-block-size: 44px; align-content: center; font-weight: 600; }
+ .mev-vurgu-ayar-ic { display: grid; gap: var(--space-xs); padding-block-end: var(--space-sm); }
+ .mev-vurgu-ayar-ic fieldset { border: 1px solid var(--color-rule); border-radius: var(--radius-entry); padding: var(--space-xs) var(--space-sm); min-inline-size: 0; }
+ .mev-vurgu-satir { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); }
+ .mev-vurgu-satir label { display: flex; align-items: center; gap: 6px; min-block-size: 44px; }
+ .mev-vurgu-satir input[type='color'] { inline-size: 44px; block-size: 40px; padding: 4px; cursor: pointer; }
  .mev-offline-serit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); }
  .mev-offline-serit__metin { display: grid; gap: 2px; color: var(--color-ink-2); }
  .mev-offline-serit__metin strong { color: var(--color-ink); font-size: var(--text-sm); }
@@ -559,7 +584,7 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-madde__no { color: var(--color-accent-text); }
  .mev-madde__eylem { display: inline-flex; flex-wrap: wrap; gap: 6px; flex: none; }
  .mev-fav-btn.is-fav { background: var(--color-warning-soft); color: var(--color-warning); border-color: color-mix(in srgb, var(--color-warning) 40%, transparent); }
- .mev-isaret-listesi { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+ .mev-isaret-listesi { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
  .mev-rozet { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; font-size: var(--text-xs); line-height: 1.4; border: 1px solid var(--color-rule); background: var(--color-paper-3); color: var(--color-ink-2); }
  .mev-rozet--seri { background: var(--color-info-soft); color: var(--color-info); border-color: color-mix(in srgb, var(--color-info) 35%, transparent); }
  .mev-rozet--basit { background: var(--color-warning-soft); color: var(--color-warning); border-color: color-mix(in srgb, var(--color-warning) 35%, transparent); }
@@ -567,22 +592,51 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-rozet--arabuluculuk { background: color-mix(in oklab, var(--color-info-soft) 60%, var(--color-green-soft)); color: var(--color-ink); border-color: var(--color-rule); }
  .mev-rozet--onodeme { background: var(--color-accent-soft); color: var(--color-accent-text); border-color: color-mix(in srgb, var(--color-accent) 30%, transparent); }
  .mev-rozet--degisik { padding: 2px 8px; font-size: 11px; }
+ .mev-usul-rozet { display: block; padding: 0; }
+ .mev-usul-rozet > summary { list-style: none; padding: 3px 8px; cursor: pointer; font-weight: 700; }
+ .mev-usul-rozet > summary::-webkit-details-marker { display: none; }
+ .mev-usul-rozet__not { position: absolute; inset-inline: 0; z-index: 3; padding: 8px 10px; border: 1px solid; border-color: inherit; border-radius: var(--radius-entry); background: inherit; box-shadow: var(--shadow-lift); overflow-wrap: anywhere; }
+ .mev-usul-rozet:is(:hover, :focus-within) .mev-usul-rozet__not { z-index: 4; }
+ .mev-foto-sahne .mev-isaret-listesi { display: grid; }
+ .mev-foto-sahne .mev-usul-rozet__not { position: static; padding-block-start: 2px; border: 0; box-shadow: none; }
 
  .mev-madde__govde { display: grid; gap: var(--space-xs); font-size: 0.96875rem; line-height: 1.68; color: var(--color-ink); }
  .mev-madde__govde p, .mev-p { margin: 0; max-width: none; width: 100%; text-align: justify; text-justify: inter-word; hyphens: auto; }
- :global(.mev-numara) { font-weight: 700; color: var(--color-ink); }
- :global(.mev-degisiklik-not) { color: var(--color-muted); font-size: 0.88em; }
- :global(.mev-atif) { color: var(--color-accent-text); font-weight: 600; text-decoration: underline dotted; text-underline-offset: 3px; }
- :global(.mev-v) { padding: 1px 4px; border-radius: 4px; color: inherit; font-weight: 600; }
- :global(.mev-v--ceza) { background: color-mix(in oklab, #f59e0b 24%, transparent); border-bottom: 1.5px solid #d97706; }
- :global(.mev-v--para) { background: color-mix(in oklab, #0284c7 20%, transparent); border-bottom: 1.5px solid #0369a1; }
- :global(.mev-v--artirim) { background: color-mix(in oklab, #dc2626 18%, transparent); border-bottom: 1.5px solid #b91c1c; }
- :global(.mev-v--indirim) { background: color-mix(in oklab, #16a34a 20%, transparent); border-bottom: 1.5px solid #15803d; }
- :global(.mev-v--sure) { background: color-mix(in oklab, #0d9488 20%, transparent); border-bottom: 1.5px solid #0f766e; }
- :global(.mev-v--oran) { background: color-mix(in oklab, #6366f1 16%, transparent); border-bottom: 1.5px solid #4338ca; }
- :global(.mev-v--sikayet) { background: color-mix(in oklab, #7c3aed 18%, transparent); border-bottom: 1.5px solid #6d28d9; }
- .mev-kapsam.mev-vurgusuz :global(.mev-v), .mev-kapsam[data-vurgu='kapali'] :global(.mev-v) { background: transparent; border-bottom: 0; font-weight: inherit; padding: 0; }
- :global(.mev-atla-hedef) { animation: mev-atla-parla 4s ease-out; border-radius: 4px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-warning) 45%, transparent); }
+ .mev-numara { font-weight: 700; color: var(--color-ink); }
+ .mev-degisiklik-not { color: var(--color-muted); font-size: 0.88em; }
+ .mev-atif { color: var(--color-accent-text); font-weight: 600; text-decoration: underline dotted; text-underline-offset: 3px; }
+ :where(.mev-kapsam, .mev-foto-sahne) {
+  --mev-v-renk-ceza: #f59e0b;
+  --mev-v-renk-para: #0284c7;
+  --mev-v-renk-artirim: #dc2626;
+  --mev-v-renk-indirim: #16a34a;
+  --mev-v-renk-sure: #0d9488;
+  --mev-v-renk-oran: #6366f1;
+  --mev-v-renk-sikayet: #7c3aed;
+ }
+ .mev-v { padding: 1px 2px; border-radius: 3px; color: inherit; }
+ .mev-v, .mev-v-ornek {
+  background: color-mix(in oklab, var(--mev-v-renk, currentColor) var(--mev-v-dolgu, 10%), transparent);
+  border-bottom: var(--mev-v-cizgi, 0) solid color-mix(in oklab, var(--mev-v-renk, currentColor) 62%, transparent);
+ }
+ [data-vurgu-bicim='cizgi'] { --mev-v-dolgu: 0%; --mev-v-cizgi: 1px; }
+ [data-vurgu-bicim='ikisi'] { --mev-v-cizgi: 1px; }
+ .mev-v--ceza { --mev-v-renk: var(--mev-v-renk-ceza); }
+ .mev-v--para { --mev-v-renk: var(--mev-v-renk-para); }
+ .mev-v--artirim { --mev-v-renk: var(--mev-v-renk-artirim); }
+ .mev-v--indirim { --mev-v-renk: var(--mev-v-renk-indirim); }
+ .mev-v--sure { --mev-v-renk: var(--mev-v-renk-sure); }
+ .mev-v--oran { --mev-v-renk: var(--mev-v-renk-oran); }
+ .mev-v--sikayet { --mev-v-renk: var(--mev-v-renk-sikayet); }
+ [data-vurgu='kapali'] .mev-v,
+ [data-vurgu-devre-disi~='ceza'] .mev-v.mev-v--ceza,
+ [data-vurgu-devre-disi~='para'] .mev-v.mev-v--para,
+ [data-vurgu-devre-disi~='artirim'] .mev-v.mev-v--artirim,
+ [data-vurgu-devre-disi~='indirim'] .mev-v.mev-v--indirim,
+ [data-vurgu-devre-disi~='sure'] .mev-v.mev-v--sure,
+ [data-vurgu-devre-disi~='oran'] .mev-v.mev-v--oran,
+ [data-vurgu-devre-disi~='sikayet'] .mev-v.mev-v--sikayet { background: transparent; border-bottom: 0; padding: 0; }
+ .mev-atla-hedef { animation: mev-atla-parla 4s ease-out; border-radius: 4px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-warning) 45%, transparent); }
  @keyframes mev-atla-parla { 0% { background: color-mix(in oklab, var(--color-warning) 38%, transparent); } 70% { background: color-mix(in oklab, var(--color-warning) 22%, transparent); } 100% { background: transparent; } }
 
  .mev-ek-detay { border-top: 1px dashed var(--color-rule); padding-top: var(--space-xs); }
@@ -591,8 +645,8 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-gerekce-kutu, .mev-kiyas-kutu, .mev-dipnotlar { padding: 10px 12px; border-radius: 8px; background: var(--color-paper-3); border: 1px solid var(--color-rule); display: grid; gap: 6px; }
  .mev-kiyas-ust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: var(--text-xs); }
  .mev-kiyas-diff { font-size: var(--text-sm); line-height: 1.6; }
- :global(.mev-diff-sil) { background: color-mix(in oklab, #dc2626 20%, transparent); text-decoration: line-through; padding: 0 3px; border-radius: 3px; }
- :global(.mev-diff-ekle) { background: color-mix(in oklab, #16a34a 22%, transparent); text-decoration: none; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+ .mev-diff-sil { background: color-mix(in oklab, #dc2626 20%, transparent); text-decoration: line-through; padding: 0 3px; border-radius: 3px; }
+ .mev-diff-ekle { background: color-mix(in oklab, #16a34a 22%, transparent); text-decoration: none; padding: 0 3px; border-radius: 3px; font-weight: 600; }
  .mev-kiyas-sutunlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); padding-top: 6px; border-top: 1px solid var(--color-rule); font-size: var(--text-xs); }
  .mev-kiyas-etiket { display: inline-block; font-weight: 700; color: var(--color-muted); margin-bottom: 4px; }
  .mev-dipnotlar ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: var(--text-xs); }
