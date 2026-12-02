@@ -6,6 +6,7 @@ export interface HamMulakat {
   s: string;
   c: string;
   m?: number;
+  y?: string[];
 }
 
 export type MulakatKategori =
@@ -162,6 +163,20 @@ export function mulakatCeldiricileriUret(
       secilenNorm.add(adayNorm);
       secilen.push(adayC);
     };
+
+    // Soruya özgü önceden üretilmiş çeldiriciler varsa başka soru cevaplarını karıştırmadan doğrudan onları kullan.
+    const ozgun = liste[i].y;
+    if (Array.isArray(ozgun) && ozgun.length) {
+      for (const aday of ozgun) {
+        const temiz = String(aday ?? '').replace(/\s+/g, ' ').trim();
+        if (!temiz || temiz.endsWith(':')) continue;
+        ekle(temiz, normalize(temiz));
+      }
+      if (secilen.length >= 4) {
+        sonuc[i] = secilen;
+        continue;
+      }
+    }
 
     const katAdaylar = kategoriHavuzu.get(hedef.kat) ?? [];
 

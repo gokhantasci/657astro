@@ -2021,7 +2021,7 @@ if (root) {
     const r = await fetch('/veri/gys-mulakat.json', { cache: 'force-cache', signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const ham = (await r.json()) as HamMulakat[];
-    const gecerli = ham.filter((x) => x && x.s && x.c && x.c.trim().length >= 2 && !/:$/.test(x.c.trim()));
+    const gecerli = ham.filter((x) => x && x.s && x.c && x.c.trim().length >= 1 && !/:$/.test(x.c.trim()));
     const celdiriciler = mulakatCeldiricileriUret(gecerli, 8);
     mulakatHavuz = gecerli.map((x, i) => {
       const dogruCevap = x.c.replace(/\s+/g, ' ').trim();

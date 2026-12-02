@@ -3,6 +3,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import agacVeri from '../src/data/gys-agac.json' with { type: 'json' };
 import kartlarVeri from '../src/data/gys-kartlar.json' with { type: 'json' };
+import mulakatVeri from '../src/data/mulakat.json' with { type: 'json' };
+import mulakatCeldiricilerVeri from '../src/data/mulakat-celdiriciler.json' with { type: 'json' };
 import sorular from '../src/data/gys-sorular.json' with { type: 'json' };
 import type { GysAgacDugum, GysSoru, HazirSoru } from '../src/lib/gys-motor';
 import { adimEtiketi, agaciDogrula, kapsamDugumu, secilebilirCocuklar, sihirbazYolu, yolAnahtari } from '../src/lib/gys-kategori';
@@ -830,5 +832,54 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     // Tavsiye kartından doğrudan o bölümü çalışmaya geçilir
     await sonuc.locator('[data-gys-tavsiye-bolum]').first().click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
+  });
+
+  test('2.239 mülakat sorusunun tamamı için soruya özgü 4-5 temiz çeldirici bulunur ve motor başkasından karıştırmaz', () => {
+    const sorularListe = mulakatVeri as { slug: string; soru: string; cevap: string; mulakat: boolean }[];
+    const harita = mulakatCeldiricilerVeri as Record<string, string[]>;
+    const norm = (s: string) =>
+      s
+        .toLocaleLowerCase('tr-TR')
+        .replace(/ı/g, 'i')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    expect(Object.keys(harita).length).toBeGreaterThanOrEqual(sorularListe.length);
+    for (const s of sorularListe) {
+      const c = s.cevap.trim();
+      expect(c).not.toMatch(/:$/);
+      const y = harita[s.slug];
+      expect(Array.isArray(y), `Eksik çeldirici: ${s.slug}`).toBe(true);
+      expect(y.length).toBeGreaterThanOrEqual(4);
+      expect(y.length).toBeLessThanOrEqual(5);
+      const dogruN = norm(c);
+      const seen = new Set<string>();
+      for (const secenek of y) {
+        const t = secenek.trim();
+        expect(t.length).toBeGreaterThan(0);
+        expect(t).not.toMatch(/:$/);
+        expect(t.toLocaleLowerCase('tr-TR')).not.toMatch(/^(hepsi|hiçbiri|yukarıdakilerin hepsi)$/);
+        const tn = norm(t);
+        expect(tn).not.toBe(dogruN);
+        expect(seen.has(tn)).toBe(false);
+        seen.add(tn);
+      }
+    }
+
+    // BM genel merkezi & kan grubu kontrolleri
+    const bm = harita['bmnin-genel-merkezi-nerededir'];
+    expect(bm.length).toBeGreaterThanOrEqual(4);
+    expect(bm.join(' ')).not.toContain('Kademe ilerlemesinin durdurulması');
+    expect(harita['genel-verici-kan-grubu-hangisidir']).toEqual(expect.arrayContaining(['A', 'B', 'AB']));
+
+    // Motor, y alanı verildiğinde başka sorulardan cevap çekmeden doğrudan soruya özgü y alternatiflerini kullanır
+    const uretilen = mulakatCeldiricileriUret([
+      { id: 'bmnin-genel-merkezi-nerededir', s: 'BM’nin genel merkezi nerededir?', c: 'BM’nin genel merkezi New York’tadır.', m: 0, y: bm },
+      { id: 'alakasiz', s: 'Disiplin cezaları?', c: 'Kademe ilerlemesinin durdurulması', m: 1, y: ['Uyarma', 'Kınama', 'Aylıktan kesme', 'Memurluktan çıkarma'] },
+    ]);
+    expect(uretilen[0]).toEqual(bm);
+    expect(uretilen[0]).not.toContain('Kademe ilerlemesinin durdurulması');
   });
 });
