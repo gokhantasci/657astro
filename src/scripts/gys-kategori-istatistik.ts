@@ -1,12 +1,23 @@
 import type { HataKaydi, SoruKisiselIstatistik } from '../lib/gys-motor';
 
-const STORE_KEY = '657:gys:durum';
+const DEPO_KEY = '657:gys:v2';
+const V1_STORE_KEY = '657:gys:durum';
 const GYS_SORU_API = '/_657-servis/api/gys/soru';
 const PLATFORM_SAYAC_API = '/_657-servis/api/platform-sayac';
 
 interface YerelDurum {
   hatalar?: Record<string, HataKaydi>;
   soruGecmisi?: Record<string, SoruKisiselIstatistik>;
+}
+
+interface V2SinavVerisi {
+  hatalar?: Record<string, HataKaydi>;
+  gecmis?: Record<string, SoruKisiselIstatistik>;
+}
+
+interface V2Depo {
+  surum?: number;
+  sinavlar?: Record<string, V2SinavVerisi>;
 }
 
 interface ToplulukSoruVeri {
@@ -26,13 +37,61 @@ interface PlatformGysSayac {
 
 const fmt = (n: number) => (Number.isFinite(n) ? n.toLocaleString('tr-TR') : '0');
 
-function yerelDurumOku(): YerelDurum {
+function jsonOku(key: string): unknown {
   try {
-    const ham = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-    return ham && typeof ham === 'object' ? (ham as YerelDurum) : {};
+    return JSON.parse(localStorage.getItem(key) || 'null');
   } catch {
-    return {};
+    return null;
   }
+}
+
+function v2SinavlariBirlestir(sinavlar: Record<string, V2SinavVerisi>): YerelDurum {
+  const soruGecmisi: Record<string, SoruKisiselIstatistik> = {};
+  const hatalar: Record<string, HataKaydi> = {};
+
+  for (const s of Object.values(sinavlar)) {
+    if (!s || typeof s !== 'object') continue;
+    for (const [id, g] of Object.entries(s.gecmis ?? {})) {
+      if (!g || typeof g !== 'object') continue;
+      const mevcut = soruGecmisi[id] ?? { cozum: 0, dogru: 0, yanlis: 0 };
+      mevcut.cozum += Number(g.cozum) || 0;
+      mevcut.dogru += Number(g.dogru) || 0;
+      mevcut.yanlis += Number(g.yanlis) || 0;
+      soruGecmisi[id] = mevcut;
+    }
+    for (const [id, h] of Object.entries(s.hatalar ?? {})) {
+      if (!h || typeof h !== 'object') continue;
+      const mevcut = hatalar[id];
+      const hataSayisi = (mevcut?.hataSayisi ?? 0) + (Number(h.hataSayisi) || 0);
+      const yeniTarih = typeof h.tarih === 'string' ? h.tarih : '';
+      const guncelDahaYeni = !mevcut || yeniTarih >= mevcut.tarih;
+      hatalar[id] = {
+        soruId: id,
+        tarih: guncelDahaYeni ? yeniTarih : mevcut.tarih,
+        hataSayisi,
+        sonDogru: guncelDahaYeni ? Boolean(h.sonDogru) : mevcut.sonDogru,
+      };
+    }
+  }
+
+  return { soruGecmisi, hatalar };
+}
+
+function yerelDurumOku(depoAnahtari?: string): YerelDurum {
+  const v2 = jsonOku(DEPO_KEY) as V2Depo | null;
+  if (v2 && typeof v2 === 'object' && v2.surum === 2 && v2.sinavlar && typeof v2.sinavlar === 'object') {
+    if (typeof depoAnahtari === 'string' && depoAnahtari.trim().length > 0) {
+      const s = v2.sinavlar[depoAnahtari];
+      return {
+        soruGecmisi: s?.gecmis ?? {},
+        hatalar: s?.hatalar ?? {},
+      };
+    }
+    return v2SinavlariBirlestir(v2.sinavlar);
+  }
+
+  const v1 = jsonOku(V1_STORE_KEY);
+  return v1 && typeof v1 === 'object' ? (v1 as YerelDurum) : {};
 }
 
 function kategoriOzetiHesapla(
@@ -139,22 +198,37 @@ function altKartlariCiz(durum: YerelDurum, genelSorular?: Record<string, Toplulu
   });
 }
 
+function kategoriVerisiOku(kok: HTMLElement): { soruIds: string[]; depoAnahtari?: string } {
+  const veriEl = kok.querySelector<HTMLScriptElement>('[data-gys-kat-veri]');
+  try {
+    const veri = JSON.parse(veriEl?.textContent || '{}') as { soruIds?: unknown; depoAnahtari?: unknown };
+    const soruIds = Array.isArray(veri.soruIds) ? veri.soruIds.map(String) : [];
+    const depoAnahtari = typeof veri.depoAnahtari === 'string' && veri.depoAnahtari ? veri.depoAnahtari : undefined;
+    return { soruIds, depoAnahtari };
+  } catch {
+    return { soruIds: [] };
+  }
+}
+
+let sonGenelSorular: Record<string, ToplulukSoruVeri> | undefined;
+
+function kisiselVeriyiGuncelle() {
+  const kok = document.querySelector<HTMLElement>('[data-gys-kat-ist]');
+  if (!kok) return;
+  const { soruIds, depoAnahtari } = kategoriVerisiOku(kok);
+  const durum = yerelDurumOku(depoAnahtari);
+  kisiselCiz(kok, soruIds, durum);
+  altKartlariCiz(durum, sonGenelSorular);
+}
+
 async function kategoriIstatistikleriniYukle() {
   const kok = document.querySelector<HTMLElement>('[data-gys-kat-ist]');
   if (!kok) return;
 
-  const veriEl = kok.querySelector<HTMLScriptElement>('[data-gys-kat-veri]');
-  let soruIds: string[] = [];
-  try {
-    const veri = JSON.parse(veriEl?.textContent || '{}') as { soruIds?: string[] };
-    if (Array.isArray(veri.soruIds)) soruIds = veri.soruIds.map(String);
-  } catch {
-    soruIds = [];
-  }
-
-  const durum = yerelDurumOku();
+  const { soruIds, depoAnahtari } = kategoriVerisiOku(kok);
+  const durum = yerelDurumOku(depoAnahtari);
   kisiselCiz(kok, soruIds, durum);
-  altKartlariCiz(durum);
+  altKartlariCiz(durum, sonGenelSorular);
 
   const [sayacSonuc, soruSonuc] = await Promise.allSettled([
     fetch(PLATFORM_SAYAC_API, { cache: 'no-store', signal: AbortSignal.timeout(6000) }).then(async (r) => {
@@ -183,18 +257,18 @@ async function kategoriIstatistikleriniYukle() {
     elYil.textContent = 'Canlı veri alınamadı';
   }
 
-  let genelSorular: Record<string, ToplulukSoruVeri> | undefined;
   if (soruSonuc.status === 'fulfilled' && soruSonuc.value?.sorular && typeof soruSonuc.value.sorular === 'object') {
     herhangiBasarili = true;
-    genelSorular = soruSonuc.value.sorular;
-    const ozet = kategoriOzetiHesapla(soruIds, durum, genelSorular);
+    sonGenelSorular = soruSonuc.value.sorular;
+    const guncelDurum = yerelDurumOku(depoAnahtari);
+    const ozet = kategoriOzetiHesapla(soruIds, guncelDurum, sonGenelSorular);
     if (elKategori) {
       elKategori.textContent =
         ozet.tCozum > 0
           ? `Bu kategoride ${fmt(ozet.tCozum)} çözüm · %${ozet.tOran} doğru`
           : 'Bu kategoride henüz topluluk verisi yok';
     }
-    altKartlariCiz(durum, genelSorular);
+    altKartlariCiz(guncelDurum, sonGenelSorular);
   } else if (elKategori) {
     elKategori.textContent = herhangiBasarili
       ? 'Kategori bazlı topluluk verisi alınamadı'
@@ -210,6 +284,15 @@ if (typeof window !== 'undefined' && document.querySelector('[data-gys-kat-ist]'
     calistir();
   }
   window.addEventListener('pageshow', (e) => {
+    kisiselVeriyiGuncelle();
     if (e.persisted) calistir();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') kisiselVeriyiGuncelle();
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === DEPO_KEY || e.key === V1_STORE_KEY || e.key === null) {
+      kisiselVeriyiGuncelle();
+    }
   });
 }

@@ -907,4 +907,28 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.goto('/cikmis-mulakat-sorulari/');
     await expect(page.locator('header.portal-sayfa-basligi')).toContainText('2.287');
   });
+
+  test('kategori sayfasından soru çözülünce kategori ve üst kategori istatistikleri v2 depodan güncellenir', async ({ page }) => {
+    const anayasaYol = '/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-ortak/yazi-isleri-muduru-ortak-anayasa/';
+    const ortakYol = '/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-ortak/';
+
+    await page.goto(anayasaYol);
+    await expect(page.locator('[data-gki-k-cozum]')).toHaveText('Henüz çözülmedi');
+    await expect(page.locator('[data-gki-k-oran]')).toHaveText(/^0 \//);
+
+    await page.locator('a[href*="secim=yazi-isleri-muduru-ortak-anayasa"][href*="baslat=1"]').first().click();
+    await expect(page.locator('[data-gys-siklar] .gys-sik').first()).toBeVisible();
+    await page.locator('[data-gys-siklar] .gys-sik').first().click();
+    await expect(page.locator('[data-gys-test-sayac]')).toContainText(/1 doğru|1 yanlış/);
+
+    await page.goto(anayasaYol);
+    await expect(page.locator('[data-gki-k-cozum]')).toHaveText('1 çözüm');
+    await expect(page.locator('[data-gki-k-oran]')).toHaveText(/^%(100|0) başarı$/);
+    await expect(page.locator('[data-gki-k-detay]')).toContainText(/^1 \//);
+    await expect(page.locator('[data-gki-k-detay]')).not.toContainText('Henüz çözülmedi');
+
+    await page.goto(ortakYol);
+    await expect(page.locator('[data-gki-k-cozum]')).toHaveText('1 çözüm');
+    await expect(page.locator('a[href*="yazi-isleri-muduru-ortak-anayasa"] [data-gys-alt-ids]')).toContainText('Sen: 1 çözüm');
+  });
 });

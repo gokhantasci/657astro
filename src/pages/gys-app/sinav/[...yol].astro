@@ -3,7 +3,9 @@ import GysIcerik from '../../../components/GysIcerik.astro';
 import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
 import GysKategoriIstatistik from '../../../components/GysKategoriIstatistik.astro';
 import { dugumBolumleri, dugumSorulari, havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
+import { yolAnahtari } from '../../../lib/gys-kategori';
 import {
+  gysKok,
   gysKonular,
   gysSinavSayfalari,
   gysSorular,
@@ -35,6 +37,8 @@ const toplamMuhtemel = havuzMuhtemelSoruSayisi(sorular, 'klasik');
 const ikiliMuhtemel = havuzMuhtemelSoruSayisi(sorular, 'ikili');
 const soruIds = sorular.map((s) => s.id);
 const konular = secimler.length === 0 ? gysKonular.filter((k) => k.bolumler.some((b) => bolumler.has(b))) : [];
+const depoAnahtari = yolAnahtari(gysKok, d.id);
+const calismaKoku = import.meta.env.DEV ? '/gys-app/' : '/';
 const sinavYoluKoku = sinavYolu(sinav.id);
 const path = sinavYolu([sinav, ...kategoriler].map((x) => x.id).join('/'));
 const iz = [
@@ -76,6 +80,7 @@ const jsonLd = anaSayfa ? [
         toplamMuhtemel={toplamMuhtemel}
         ikiliMuhtemel={ikiliMuhtemel}
         soruIds={soruIds}
+        depoAnahtari={depoAnahtari}
         sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : undefined}
         sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
         soruKotasi={anaSayfa ? undefined : d.soruKotasi}
@@ -89,7 +94,7 @@ const jsonLd = anaSayfa ? [
               const altSorular = dugumSorulari(kategori, gysSorular);
               const adet = altSorular.length;
               const altMuhtemel = havuzMuhtemelSoruSayisi(altSorular, 'klasik');
-              const hedef = altVar ? path + kategori.id + '/' : adet > 0 ? `/?secim=${kategori.id}&baslat=1` : `/?secim=${kategori.id}`;
+              const hedef = altVar ? path + kategori.id + '/' : adet > 0 ? `${calismaKoku}?secim=${kategori.id}&baslat=1` : `${calismaKoku}?secim=${kategori.id}`;
               return (
                 <a class="gys-bag-kart" href={hedef}>
                   <strong>{kategori.ad}</strong>
@@ -116,8 +121,8 @@ const jsonLd = anaSayfa ? [
             <div style="display:grid;gap:var(--space-sm);">
               <p>{tamAd} sınav havuzundaki {toplamMuhtemel.toLocaleString('tr-TR')} sorudan doğrudan test çözmeye başlayabilir ya da çalışma ayarlarını düzenleyebilirsiniz.</p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <a class="btn" href={`/?secim=${d.id}&baslat=1`}>Sınavı başlat ({toplamMuhtemel.toLocaleString('tr-TR')} soru)</a>
-                <a class="btn btn--quiet" href={`/?secim=${d.id}`}>Ayarları düzenle</a>
+                <a class="btn" href={`${calismaKoku}?secim=${d.id}&baslat=1`}>Sınavı başlat ({toplamMuhtemel.toLocaleString('tr-TR')} soru)</a>
+                <a class="btn btn--quiet" href={`${calismaKoku}?secim=${d.id}`}>Ayarları düzenle</a>
               </div>
             </div>
           ) : <p>Bu sınava henüz soru eklenmedi.</p>}
@@ -150,8 +155,8 @@ const jsonLd = anaSayfa ? [
           <div><dt>Soru havuzu</dt><dd class="num">{toplamMuhtemel.toLocaleString('tr-TR')} soru</dd></div>
         </dl>
         {sorular.length > 0 && <div style="display:grid;gap:8px;margin-top:var(--space-md);">
-          <a class="btn" href={`/?secim=${d.id}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>
-          <a class="btn btn--quiet" href={`/?secim=${d.id}`}>{anaSayfa ? 'Sınavım olarak seç' : 'Bu kategoriyle çalış'}</a>
+          <a class="btn" href={`${calismaKoku}?secim=${d.id}&baslat=1`}>{anaSayfa ? 'Bu sınavdan test çöz' : 'Bu kategoriden test çöz'}</a>
+          <a class="btn btn--quiet" href={`${calismaKoku}?secim=${d.id}`}>{anaSayfa ? 'Sınavım olarak seç' : 'Bu kategoriyle çalış'}</a>
         </div>}
       </section>
     </aside>
