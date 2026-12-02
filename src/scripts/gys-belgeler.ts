@@ -11,6 +11,7 @@ import {
   type SureKaydi,
 } from '../lib/gys-belge-uretici';
 import { dugumBolumleri, dugumYolu, type GysAgacDugum, type GysSoru } from '../lib/gys-motor';
+import { kartDestesiKur } from './gys-kart-destesi';
 
 interface BelgeVeriPaketi {
   sureler: SureKaydi[];
@@ -116,6 +117,9 @@ export function kategoriAraclariniBagla() {
     const inputX = kutu.querySelector<HTMLInputElement>('[data-gys-rastgele-x]');
     const elKartKutu = kutu.querySelector<HTMLElement>('[data-gys-kart-kutu]');
     const elKartListe = kutu.querySelector<HTMLElement>('[data-gys-kart-liste]');
+    const elKartDeste = kutu.querySelector<HTMLElement>('[data-gys-kart-deste]');
+    const btnKartDesteAc = kutu.querySelector<HTMLButtonElement>('[data-gys-kart-deste-ac]');
+    let aktifKartDeste: { yokEt: () => void } | null = null;
     const elDurum = kutu.querySelector<HTMLElement>('[data-gys-belge-durum]');
     const elSonucKutu = kutu.querySelector<HTMLElement>('[data-gys-belge-sonuc]');
     const elSonucBilgi = kutu.querySelector<HTMLElement>('[data-gys-belge-bilgi]');
@@ -166,6 +170,43 @@ export function kategoriAraclariniBagla() {
         )
         .join('');
     }
+
+    btnKartDesteAc?.addEventListener('click', () => {
+      if (!elKartDeste) return;
+      const acik = !elKartDeste.hidden;
+      if (acik) {
+        aktifKartDeste?.yokEt();
+        aktifKartDeste = null;
+        elKartDeste.hidden = true;
+        btnKartDesteAc.setAttribute('aria-pressed', 'false');
+        btnKartDesteAc.textContent = '🃏 Kart Destesi (Sağa/Sola At)';
+        return;
+      }
+      const kartListe = suzgec(paket.kartlar || []);
+      if (!kartListe.length) return;
+      aktifKartDeste?.yokEt();
+      elKartDeste.hidden = false;
+      btnKartDesteAc.setAttribute('aria-pressed', 'true');
+      btnKartDesteAc.textContent = '✕ Desteyi Kapat';
+      aktifKartDeste = kartDestesiKur({
+        kapsayici: elKartDeste,
+        baslik: `${aktifAd} — Hatırlatma Kart Destesi`,
+        kartlar: kartListe.map((k, i) => ({
+          id: `hk:${aktifId}:${i}:${k.baslik.slice(0, 24)}`,
+          etiket: k.sinir || 'Hatırlatma Şifresi',
+          on: `${k.baslik}\n\n${k.ipucu}`,
+          arka: k.acilim,
+          dayanak: k.kaynak,
+        })),
+        onKapat: () => {
+          aktifKartDeste?.yokEt();
+          aktifKartDeste = null;
+          elKartDeste.hidden = true;
+          btnKartDesteAc.setAttribute('aria-pressed', 'false');
+          btnKartDesteAc.textContent = '🃏 Kart Destesi (Sağa/Sola At)';
+        },
+      });
+    });
 
     function belgeGoster(html: string, dosyaAd: string, bilgiMetni: string) {
       sonHtml = html;

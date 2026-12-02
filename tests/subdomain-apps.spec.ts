@@ -4,14 +4,16 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   await page.goto('/gys-app/');
   await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'gys');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('.sub-brand__badge')).toHaveText('GYS · 657');
+  await expect(page.locator('.sub-brand__badge')).toHaveText('657.com.tr | GYS');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://gys.657.com.tr/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/gys-manifest.webmanifest');
   await expect(page.locator('.bar__nav a', { hasText: 'Teftiş' })).toHaveCount(0);
 
-  // Tema geçişi: light -> dark
+  // Tema geçişi: light -> dark -> nord -> light
   await page.locator('[data-sub-tema-btn]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('[data-sub-tema-btn]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nord');
   await page.locator('[data-sub-tema-btn]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
@@ -535,7 +537,7 @@ test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', a
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));
   await page.goto('/on-parmak/?grup=cte-2026&metin=2');
-  await expect(page).toHaveURL('https://onparmak.657.com.tr/?grup=cte-2026&metin=2');
+  await expect(page).toHaveURL('https://onparmak.657.com.tr/sinav/?grup=cte-2026&metin=2');
   await page.goto('/gys/?secim=yazi-isleri-muduru#gys-takvim');
   await expect(page).toHaveURL('https://gys.657.com.tr/?secim=yazi-isleri-muduru#gys-takvim');
 });

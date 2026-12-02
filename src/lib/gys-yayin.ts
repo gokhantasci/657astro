@@ -20,7 +20,7 @@ import {
 } from './gys-motor';
 
 export const GYS_KOK = 'https://gys.657.com.tr';
-export const GYS_MARKA = 'GYS Sınav Platformu';
+export const GYS_MARKA = '657.com.tr | GYS';
 
 export interface GysKonuKaydi {
   no: string;
@@ -50,15 +50,20 @@ export const gysSorular: GysSoru[] = Object.keys(soruPaketleri)
   .sort()
   .flatMap((k) => soruPaketleri[k] ?? []);
 
-/** Üst menü: her GYS sayfası aynı listeyi kullanır. */
+/** Üst menü: On Parmak ile aynı yatay sekme + Diğer ▾ popover ritmi. */
 export const gysNav = [
   { href: '/', label: 'Çalış' },
   { href: '/sinavlar/', label: 'Sınavlar' },
   { href: '/konular/', label: 'Konular' },
-  { href: '/sorular/', label: 'Soru bankası' },
   { href: '/mulakat/', label: 'Mülakat' },
-  { href: '/canli-sinav/', label: 'Canlı sınav' },
-  { href: '/ilanlar/', label: 'İlanlar ve mevzuat' },
+  { href: '/performans/', label: 'Performans' },
+  { href: '/studyo/', label: 'Stüdyo' },
+];
+
+export const gysMoreNav = [
+  { href: '/sorular/', label: 'Soru Bankası' },
+  { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
+  { href: '/ilanlar/', label: 'İlanlar & Mevzuat' },
 ];
 
 export const gysUrl = (yol: string) => `${GYS_KOK}${yol}`;

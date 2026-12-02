@@ -1,7 +1,7 @@
 ---
 // gys.657.com.tr statik içerik sayfalarının (sınav, konu, soru dizinleri) ortak kabuğu.
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
-import { GYS_MARKA, breadcrumbLd, gysNav, gysUrl } from '../lib/gys-yayin';
+import { GYS_MARKA, breadcrumbLd, gysMoreNav, gysNav, gysUrl } from '../lib/gys-yayin';
 import '../styles/gys.css';
 
 interface Props {
@@ -24,10 +24,11 @@ const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
   description={description}
   canonical={gysUrl(path)}
   brand={GYS_MARKA}
-  brandTag="GYS · 657"
+  brandTag={GYS_MARKA}
   themeVariant="gys"
   manifest="/gys-manifest.webmanifest"
   nav={gysNav}
+  moreNav={gysMoreNav}
   jsonLd={ld}
 >
   <div class="gys-sayfa">

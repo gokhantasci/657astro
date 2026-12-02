@@ -23,6 +23,7 @@ export function paylasimHedefi(pathname, yollar) {
 
 const FEED_PATTERN = /^\/(?:feed|rss|comments\/feed|feed\/atom|feed\/rss2|(?:category|tag)\/[^/]+\/feed)\/?$/i;
 const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|oyunlar|canli-sinav|zorluk-siralamasi|kriterler)(?:\/.*)?$/;
+const GYS_ALT_YOLLAR = /^\/(?:sinavlar|sinav|konular|konu|sorular|soru|mulakat|canli-sinav|performans|studyo|ilanlar)(?:\/.*)?$/;
 
 export function devMiddlewareKur(server) {
   const yollar = paylasimYollari();
@@ -116,6 +117,21 @@ export function devMiddlewareKur(server) {
         } else if (referer.includes('/on-parmak-app/') && !isStaticOrInternal && (yol === '/' || ONPARMAK_ALT_YOLLAR.test(yol))) {
           res.statusCode = 302;
           res.setHeader('Location', '/on-parmak-app' + (yol.endsWith('/') ? yol : yol + '/') + (sorgu ? '?' + sorgu : ''));
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+          res.end();
+          return;
+        } else if (host.startsWith('gys.') && !isStaticOrInternal && !yol.startsWith('/gys-app')) {
+          if (!yol.endsWith('/')) {
+            res.statusCode = 301;
+            res.setHeader('Location', yol + '/' + (sorgu ? '?' + sorgu : ''));
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end();
+            return;
+          }
+          req.url = '/gys-app' + yol + (sorgu ? '?' + sorgu : '');
+        } else if (referer.includes('/gys-app/') && !isStaticOrInternal && (yol === '/' || GYS_ALT_YOLLAR.test(yol))) {
+          res.statusCode = 302;
+          res.setHeader('Location', '/gys-app' + (yol.endsWith('/') ? yol : yol + '/') + (sorgu ? '?' + sorgu : ''));
           res.setHeader('Content-Type', 'text/plain; charset=utf-8');
           res.end();
           return;

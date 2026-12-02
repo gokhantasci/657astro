@@ -101,9 +101,66 @@ function uygula(veri: PlatformSayacYaniti) {
   }
 }
 
+function yerelGysDonem(): Donem {
+  const bugunStr = istanbulBugun();
+  const bugunDate = new Date(`${bugunStr}T00:00:00Z`);
+  const haftaGunu = (bugunDate.getUTCDay() + 6) % 7;
+  const haftaBasi = new Date(bugunDate);
+  haftaBasi.setUTCDate(bugunDate.getUTCDate() - haftaGunu);
+  const haftaStr = haftaBasi.toISOString().slice(0, 10);
+  const ayStr = bugunStr.slice(0, 8) + '01';
+  const yilStr = bugunStr.slice(0, 5) + '01-01';
+
+  let bugun = 0;
+  let buHafta = 0;
+  let buAy = 0;
+  let buYil = 0;
+  let toplam = 0;
+
+  try {
+    const gunluk = JSON.parse(localStorage.getItem('657:gys:gunluk') || '{}') as Record<string, number>;
+    for (const [gun, adet] of Object.entries(gunluk)) {
+      const n = Number(adet) || 0;
+      if (n <= 0) continue;
+      toplam += n;
+      if (gun === bugunStr) bugun += n;
+      if (gun >= haftaStr) buHafta += n;
+      if (gun >= ayStr) buAy += n;
+      if (gun >= yilStr) buYil += n;
+    }
+  } catch {
+    /* geç */
+  }
+  if (toplam === 0) {
+    try {
+      const durum = JSON.parse(localStorage.getItem('657:gys:durum') || '{}') as { toplamCozulen?: number };
+      toplam = Number(durum?.toplamCozulen) || 0;
+      if (toplam > 0 && bugun === 0) {
+        const ux = JSON.parse(localStorage.getItem('657:gys-ux:v1') || '{}') as { gun?: string; bugun?: number };
+        if (ux?.gun === bugunStr && Number(ux?.bugun) > 0) {
+          bugun = Number(ux.bugun);
+          buHafta = Math.max(buHafta, bugun);
+          buAy = Math.max(buAy, bugun);
+          buYil = Math.max(buYil, bugun);
+        } else {
+          buHafta = Math.max(buHafta, toplam);
+          buAy = Math.max(buAy, toplam);
+          buYil = Math.max(buYil, toplam);
+        }
+      }
+    } catch {
+      /* geç */
+    }
+  }
+  return { bugun, buHafta, buAy, buYil, toplam };
+}
+
 function yerelYedekUygula() {
   if (document.querySelector('[data-platform-sayac="onparmak"]')) {
     turUygula('onparmak', yerelOnparmakDonem());
+  }
+  if (document.querySelector('[data-platform-sayac="gys"]')) {
+    turUygula('gys', yerelGysDonem());
   }
 }
 

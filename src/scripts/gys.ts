@@ -1,5 +1,6 @@
 import { canliSinavBagla } from './canli-sinav';
 import { platformSayacYenile } from './platform-sayac';
+import { sesliDurdur, sesliOku } from './gys-kart-destesi';
 import { mulakatPaneliniBagla } from './gys-mulakat';
 import { normalize } from '../lib/normalize';
 import {
@@ -636,7 +637,7 @@ if (root) {
 
   function soruIstatistikCiz(soruId: string) {
     const k = durum.soruGecmisi[soruId];
-    const kMetin = k && k.cozum ? `Sen: ${k.dogru} doğru, ${k.yanlis} yanlış` : 'Bu soruyu ilk kez çözüyorsun';
+    const kMetin = k && k.cozum ? `Bu sorudaki geçmişin: ${k.dogru} doğru, ${k.yanlis} yanlış` : 'Bu soruyu ilk kez çözüyorsun';
     const g = genelIstatistikler[soruId];
     const gMetin = g && g.cozum > 0 ? `Çözenlerin %${g.oran ?? Math.round((g.dogru / g.cozum) * 100)} kadarı doğru yaptı (${g.cozum.toLocaleString('tr-TR')} çözüm)` : '';
     elSoruIstatistik.innerHTML = `<span class="gys-ist-pill">${kMetin}</span>${gMetin ? `<span class="gys-ist-pill">${gMetin}</span>` : ''}`;
@@ -779,6 +780,7 @@ if (root) {
     elSahne.hidden = true;
     elSonuc.innerHTML = `<p>${html}</p>`;
     elSonuc.hidden = false;
+    requestAnimationFrame(() => elSonuc.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
   function soruyuCiz() {
@@ -993,6 +995,7 @@ if (root) {
       </div>
     `;
     elSonuc.hidden = false;
+    requestAnimationFrame(() => elSonuc.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     elSonuc.querySelector('[data-gys-yanlis-tekrar]')?.addEventListener('click', () =>
       testiBaslat({ ozelSorular: [...testYanlislar], ad: 'Yanlışlarım' })
     );
@@ -1267,6 +1270,12 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;padding:16px
     if (aktifIdx + 1 < aktifTest.length) {
       aktifIdx++;
       soruyuCiz();
+      requestAnimationFrame(() => {
+        const rect = elSahne.getBoundingClientRect();
+        if (rect.top < 12 || rect.top > window.innerHeight * 0.4) {
+          elSahne.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     } else {
       sonucuGoster();
     }
@@ -1323,6 +1332,36 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;padding:16px
     b.addEventListener('click', () => {
       const k = b.dataset.gysKitapCoz!;
       testiBaslat({ ozelSorular: tumSorular.filter((s) => s.kanun === k), hedefAdet: 20, ad: `${kanunKisa(k)} çalışması` });
+    })
+  );
+
+  let aktifDinleBtn: HTMLButtonElement | null = null;
+  $$<HTMLButtonElement>('[data-gys-kitap-dinle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (aktifDinleBtn === b) {
+        sesliDurdur();
+        b.textContent = '🔊 Sesli Dinle';
+        aktifDinleBtn = null;
+        return;
+      }
+      if (aktifDinleBtn) aktifDinleBtn.textContent = '🔊 Sesli Dinle';
+      const kart = b.closest<HTMLElement>('.gys-ders-kitap');
+      const baslik = kart?.querySelector('h3')?.textContent || '';
+      const maddeler = Array.from(kart?.querySelectorAll('details') || [])
+        .map((d) => `${d.querySelector('summary')?.textContent || ''}. ${d.querySelector('p')?.textContent || ''}`)
+        .join(' ');
+      const metin = `${baslik}. ${maddeler}`.trim();
+      if (!metin) return;
+      aktifDinleBtn = b;
+      b.textContent = '⏹ Durdur';
+      const ok = sesliOku(metin, 1.05, () => {
+        if (aktifDinleBtn === b) aktifDinleBtn = null;
+        b.textContent = '🔊 Sesli Dinle';
+      });
+      if (!ok) {
+        aktifDinleBtn = null;
+        b.textContent = '🔊 Sesli Dinle';
+      }
     })
   );
 

@@ -1,4 +1,5 @@
 import { karistir } from '../lib/gys-motor';
+import { kartDestesiKur, type DesteKarti } from './gys-kart-destesi';
 
 type MulakatKaydi = { id: string; s: string; c: string; m: number };
 
@@ -35,6 +36,7 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
   const elSayi = panel.querySelector<HTMLElement>('[data-mul-sayi]');
   const elDaha = panel.querySelector<HTMLButtonElement>('[data-mul-daha]');
   const elCekBtn = panel.querySelector<HTMLButtonElement>('[data-mul-cek]');
+  const elDesteBtn = panel.querySelector<HTMLButtonElement>('[data-mul-deste]');
   const elKartAlan = panel.querySelector<HTMLElement>('[data-mul-kart-alan]');
   const elBildimSayi = panel.querySelector<HTMLElement>('[data-mul-bildim-sayi]');
   const elTekrarSayi = panel.querySelector<HTMLElement>('[data-mul-tekrar-sayi]');
@@ -42,8 +44,10 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
 
   let veriler: MulakatKaydi[] | null = null;
   let yukleniyor = false;
-  let filtre: 'tumu' | 'mulakat' | 'tekrar' | 'bildim' = 'tumu';
+  let filtre: 'tumu' | 'mevzuat' | 'mulakat' | 'tekrar' | 'bildim' = 'tumu';
   let limit = 25;
+  let aktifDeste: { yokEt: () => void } | null = null;
+  const MEVZUAT_RE = /kanun|madde|anayasa|hsk|cmk|hmk|tck|tebligat|icra|iflas|657|mahkeme|savcı|hâkim|hakim|adalet|bakanlı|yönetmelik|disiplin|memur|uyap|kalem|infaz|ceza|dava|itiraz|temyiz|istinaf|harç|vesayet|miras|velayet|kamu|idare|danıştay|yargıtay|sayıştay|türkiye büyük millet/i;
   const durum = durumOku();
   const bildimSet = new Set(durum.bildim);
   const tekrarSet = new Set(durum.tekrar);
@@ -71,8 +75,64 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
     }
   }
 
+  function desteBaslat() {
+    if (!veriler || !elKartAlan) return;
+    aktifDeste?.yokEt();
+    aktifDeste = null;
+
+    const q = (elAra?.value || '').trim().toLocaleLowerCase('tr-TR');
+    const eslesen = veriler.filter((x) => {
+      if (filtre === 'mevzuat' && !MEVZUAT_RE.test(x.s + ' ' + x.c)) return false;
+      if (filtre === 'mulakat' && x.m !== 1) return false;
+      if (filtre === 'tekrar' && !tekrarSet.has(x.id)) return false;
+      if (filtre === 'bildim' && !bildimSet.has(x.id)) return false;
+      if (q && !(x.s + ' ' + x.c).toLocaleLowerCase('tr-TR').includes(q)) return false;
+      return true;
+    });
+
+    const kartlar: DesteKarti[] = karistir(eslesen).slice(0, 40).map((x) => ({
+      id: `mul:${x.id}`,
+      etiket: x.m === 1 ? 'Mülakatta Çıkan Soru' : 'Sözlü Mülakat',
+      on: x.s,
+      arka: x.c,
+    }));
+
+    elKartAlan.hidden = false;
+    aktifDeste = kartDestesiKur({
+      kapsayici: elKartAlan,
+      kartlar,
+      baslik: 'Mülakat Kart Destesi (Sağa: Bildim · Sola: Tekrar)',
+      onKarar: (kart, bildim) => {
+        const hamId = kart.id.replace(/^mul:/, '');
+        if (bildim) {
+          bildimSet.add(hamId);
+          tekrarSet.delete(hamId);
+        } else {
+          tekrarSet.add(hamId);
+          bildimSet.delete(hamId);
+        }
+        kaydet();
+        ciz();
+      },
+      onGeriAl: (kart, oncekiBildim) => {
+        const hamId = kart.id.replace(/^mul:/, '');
+        if (oncekiBildim) bildimSet.delete(hamId);
+        else tekrarSet.delete(hamId);
+        kaydet();
+        ciz();
+      },
+      onKapat: () => {
+        aktifDeste?.yokEt();
+        aktifDeste = null;
+        elKartAlan.hidden = true;
+      },
+    });
+  }
+
   function komisyonCek() {
     if (!veriler || !elKartAlan) return;
+    aktifDeste?.yokEt();
+    aktifDeste = null;
     const havuz = veriler.filter((x) => x.m === 1);
     const secim = karistir(havuz.length >= 3 ? havuz : veriler).slice(0, 3);
 
@@ -124,6 +184,7 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
     if (!veriler || !elListe) return;
     const q = (elAra?.value || '').trim().toLocaleLowerCase('tr-TR');
     const eslesen = veriler.filter((x) => {
+      if (filtre === 'mevzuat' && !MEVZUAT_RE.test(x.s + ' ' + x.c)) return false;
       if (filtre === 'mulakat' && x.m !== 1) return false;
       if (filtre === 'tekrar' && !tekrarSet.has(x.id)) return false;
       if (filtre === 'bildim' && !bildimSet.has(x.id)) return false;
@@ -189,6 +250,10 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
   elCekBtn?.addEventListener('click', async () => {
     await yukle();
     komisyonCek();
+  });
+  elDesteBtn?.addEventListener('click', async () => {
+    await yukle();
+    desteBaslat();
   });
   filtreler.forEach((b) => {
     b.addEventListener('click', () => {

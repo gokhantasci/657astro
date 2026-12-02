@@ -10,6 +10,7 @@ import konular from '../data/gys-konular.json';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import {
   GYS_MARKA,
+  gysMoreNav,
   gysNav,
   gysSinavlar,
   gysSorular,
@@ -111,10 +112,11 @@ const jsonLd = [
   description={meta.description}
   canonical={gysUrl(activeHref)}
   brand={GYS_MARKA}
-  brandTag="GYS · 657"
+  brandTag={GYS_MARKA}
   themeVariant="gys"
   manifest="/gys-manifest.webmanifest"
   nav={gysNav}
+  moreNav={gysMoreNav}
   jsonLd={jsonLd}
   keywords={gysAnahtarlari}
 >
@@ -141,6 +143,34 @@ const jsonLd = [
     <!-- TEST ÇÖZ -->
     <div class="gys-panel" data-gys-panel="sinav" hidden={initialTab !== 'sinav'}>
       <div class="gys-calis-ust" style="display:grid;gap:var(--space-md);">
+        <section class="op-ana-sayac" data-platform-sayac="gys" aria-label="Çözülen soru istatistikleri">
+          <div class="op-ana-sayac__kart">
+            <span class="op-ana-sayac__etiket">Bugün</span>
+            <strong class="op-ana-sayac__deger num" data-ps-bugun>0</strong>
+            <small>çözülen soru</small>
+          </div>
+          <div class="op-ana-sayac__kart">
+            <span class="op-ana-sayac__etiket">Bu Hafta</span>
+            <strong class="op-ana-sayac__deger num" data-ps-hafta>0</strong>
+            <small>çözülen soru</small>
+          </div>
+          <div class="op-ana-sayac__kart">
+            <span class="op-ana-sayac__etiket">Bu Ay</span>
+            <strong class="op-ana-sayac__deger num" data-ps-ay>0</strong>
+            <small>çözülen soru</small>
+          </div>
+          <div class="op-ana-sayac__kart">
+            <span class="op-ana-sayac__etiket">Bu Yıl</span>
+            <strong class="op-ana-sayac__deger num" data-ps-yil>0</strong>
+            <small>çözülen soru</small>
+          </div>
+          <div class="op-ana-sayac__kart op-ana-sayac__kart--toplam">
+            <span class="op-ana-sayac__etiket">Tüm Zamanlar</span>
+            <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
+            <small>toplam soru</small>
+          </div>
+        </section>
+
         <section class="gys-kart" aria-labelledby="gys-secim-baslik">
           <div class="gys-secim-ozet">
             <div class="gys-secim-ozet__metin">
@@ -356,17 +386,31 @@ const jsonLd = [
     <!-- KONU ÖZETLERİ -->
     <section class="gys-kart gys-kart__ic" data-gys-panel="kitapcik" hidden={initialTab !== 'kitapcik'}>
       <div class="gys-kart__bas">
-        <h2>Konu özetleri</h2>
+        <div>
+          <h2>Konu özetleri &amp; Zihin Haritası</h2>
+          <p>Ders dalına tıklayarak özetlere atlayın veya 🔊 Sesli Dinle ile yürürken dinleyin.</p>
+        </div>
         <a href="/konular/">Bütün konular ({konular.length})</a>
       </div>
+      <nav class="gys-zihin" aria-label="Ders zihin haritası">
+        {mufredat.kitapciklar.map((k) => (
+          <a class="gys-zihin__dal" href={`#kitap-${k.kanun}`}>
+            <strong>{k.baslik}</strong>
+            <small>{k.maddeler.length} özet başlık</small>
+          </a>
+        ))}
+      </nav>
       {mufredat.kitapciklar.map((k) => (
-        <article class="gys-ders-kitap">
+        <article class="gys-ders-kitap" id={`kitap-${k.kanun}`}>
           <div class="gys-ders-kitap__ust">
             <div>
               <h3>{k.baslik}</h3>
               <p>{k.altBaslik}</p>
             </div>
-            <button type="button" class="btn btn--kucuk" data-gys-kitap-coz={k.kanun}>Bu dersten soru çöz</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--quiet btn--kucuk" data-gys-kitap-dinle={k.kanun}>🔊 Sesli Dinle</button>
+              <button type="button" class="btn btn--kucuk" data-gys-kitap-coz={k.kanun}>Bu dersten soru çöz</button>
+            </div>
           </div>
           <div class="gys-ders-maddeler">
             {k.maddeler.map((m) => (
@@ -501,7 +545,8 @@ const jsonLd = [
         </div>
       </div>
       <div class="gys-eylem-bar">
-        <button type="button" class="btn btn--kucuk" data-mul-cek>Üç soruluk mülakat çek</button>
+        <button type="button" class="btn btn--kucuk" data-mul-deste>🃏 Kart Destesi (Sağa/Sola At)</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-mul-cek>🎲 Üç soruluk mülakat çek</button>
         <span class="gys-toplam-rozet num" data-mul-sayi>2.239 soru</span>
       </div>
       <div data-mul-kart-alan hidden style="margin-bottom:16px;"></div>
@@ -509,6 +554,7 @@ const jsonLd = [
         <input type="search" class="gys-konu-ara" data-mul-ara aria-label="Mülakat sorularında ara" placeholder="Mülakat sorularında ara (ör. 7499, CMK, tebligat, HSK, disiplin)" />
         <div class="gys-konu-haplar" role="group" aria-label="Mülakat filtresi">
           <button type="button" class="btn btn--kucuk" data-mul-filtre="tumu" aria-pressed="true">Tümü</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-mul-filtre="mevzuat" aria-pressed="false">Adalet / Mevzuat</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-mul-filtre="mulakat" aria-pressed="false">Mülakatta çıkanlar</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-mul-filtre="tekrar" aria-pressed="false">Tekrar listem</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-mul-filtre="bildim" aria-pressed="false">Bildiklerim</button>
