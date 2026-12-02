@@ -1,4 +1,5 @@
 import { karistir, soruyuHazirla, type GysSoru, type HazirSoru } from './gys-motor';
+import { soruMetniHtml } from './gys-soru-bicim';
 
 export interface SureKaydi {
   id: string;
@@ -307,6 +308,11 @@ body{margin:0;padding:0;color:#000;background:#fff;font-family:"Times New Roman"
 .rk-kok{display:grid;grid-template-columns:auto 1fr;gap:4pt;margin:0 0 3pt;}
 .rk-no{font-weight:700;}
 .rk-metin{margin:0;text-align:justify;hyphens:auto;}
+.gys-vurgu{font-weight:700;text-decoration:underline;text-underline-offset:2pt;text-decoration-thickness:1pt;}
+.gys-oncul{display:block;font-weight:400;margin-bottom:3pt;}
+.gys-kok-satir{display:block;font-weight:700;margin-top:3pt;}
+.gys-alinti{font-weight:400;}
+.gys-bosluk{white-space:nowrap;font-weight:700;letter-spacing:.5pt;}
 .rk-siklar{list-style:none;margin:0;padding:0 0 0 16pt;}
 .rk-siklar li{display:grid;grid-template-columns:16pt 1fr;margin:1pt 0;text-align:justify;hyphens:auto;}
 .rk-siklar b{font-weight:700;}
@@ -328,7 +334,7 @@ export function resmiTestKitapcigiHtml(sorular: HazirSoru[], a: ResmiKitapcikAya
   const bloklar = sorular
     .map(
       (item, i) => `<div class="rk-soru">
-  <div class="rk-kok"><span class="rk-no">${i + 1}.</span><p class="rk-metin">${esc(item.soru.soru)}</p></div>
+  <div class="rk-kok"><span class="rk-no">${i + 1}.</span><p class="rk-metin">${soruMetniHtml(item.soru.soru)}</p></div>
   <ul class="rk-siklar">${item.siklar.map((s) => `<li><b>${s.harf})</b><span>${esc(s.metin)}</span></li>`).join('')}</ul>
 </div>`
     )

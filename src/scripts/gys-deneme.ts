@@ -2,6 +2,7 @@
 // gösterilmez; cevap değiştirilebilir, soru işaretlenebilir, süre gerçek saatle işler (sayfa yenilense de durmaz).
 import type { GysSoru, HazirSoru } from '../lib/gys-motor';
 import { cevapDogruMu, denemeDegerlendir, paketAc, sureMetni, type DenemeOzeti, type Oturum } from '../lib/gys-calisma';
+import { soruDuzMetin, soruMetniHtml } from '../lib/gys-soru-bicim';
 
 export interface DenemeAyar {
   sahne: HTMLElement;
@@ -67,7 +68,7 @@ export function denemeKur(a: DenemeAyar) {
     const isaret = q<HTMLButtonElement>('[data-gys-deneme-isaret]');
     isaret.setAttribute('aria-pressed', String(isaretli.has(o.idx)));
     isaret.textContent = isaretli.has(o.idx) ? 'İşaretli · Kaldır' : 'Soruyu işaretle';
-    q('[data-gys-deneme-metin]').textContent = h.soru.soru;
+    q('[data-gys-deneme-metin]').innerHTML = soruMetniHtml(h.soru.soru);
     q('[data-gys-deneme-siklar]').innerHTML =
       (h.cokluSecim ? `<p class="gys-ipucu">Birden fazla doğru şıkkı işaretle (${h.dogruHarfler.length} doğru şık).</p>` : '') +
       h.siklar
@@ -168,11 +169,12 @@ export function denemeKur(a: DenemeAyar) {
             .filter(Boolean)
             .map((x) => `${x}) ${esc(h.siklar.find((y) => y.harf === x)?.metin ?? '')}`)
             .join('; ');
+        const duzSoru = soruDuzMetin(h.soru.soru);
         return `<li class="gys-dsonuc__soru is-${durum}${isaretli.has(i) ? ' is-isaretli' : ''}" data-durum="${durum}" data-isaretli="${isaretli.has(i)}">
           <details data-gys-dsonuc-ayrinti="${i}"${durum === 'yanlis' ? ' open' : ''}>
-            <summary><span class="gys-dsonuc__isaret" aria-hidden="true">${isaret}</span><span><b class="num">${i + 1}.</b> ${esc(h.soru.soru.length > 150 ? `${h.soru.soru.slice(0, 150)}…` : h.soru.soru)}</span></summary>
+            <summary><span class="gys-dsonuc__isaret" aria-hidden="true">${isaret}</span><span><b class="num">${i + 1}.</b> ${esc(duzSoru.length > 150 ? `${duzSoru.slice(0, 150)}…` : duzSoru)}</span></summary>
             <div class="gys-dsonuc__icerik">
-              <p class="gys-soru-metin">${esc(h.soru.soru)}</p>
+              <p class="gys-soru-metin">${soruMetniHtml(h.soru.soru)}</p>
               <p><strong>Cevabın:</strong> ${c ? metin(c) : 'Boş bırakıldı'}</p>
               <p><strong>Doğru cevap:</strong> ${metin(h.dogruHarfler.join(','))}</p>
               ${a.aciklamaHtml(h, c)}

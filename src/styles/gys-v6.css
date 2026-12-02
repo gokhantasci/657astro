@@ -69,6 +69,11 @@ html.gys-modal-acik { overflow: hidden; }
 .gys-soru-ust__sayac { color: var(--color-muted); font-size: var(--text-xs); }
 .gys-soru-ust__kaydet { margin-left: auto; }
 .gys-soru-metin { margin: 0; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.5; font-weight: 600; color: var(--color-ink); white-space: pre-line; }
+.gys-vurgu { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; text-decoration-skip-ink: auto; }
+.gys-oncul { display: block; font-weight: 400; margin-bottom: 6px; }
+.gys-kok-satir { display: block; font-weight: 700; margin-top: 8px; }
+.gys-alinti { font-weight: 400; }
+.gys-bosluk { white-space: nowrap; font-weight: 700; letter-spacing: 0.08em; }
 .gys-sik { min-height: 56px; border-radius: 10px; background: var(--color-paper-2); font-size: var(--text-md); align-items: center; }
 .gys-sik > span:not(.gys-sik__isaret) { flex: 1; }
 .gys-sik strong { background: var(--color-paper-3); border-color: transparent; }

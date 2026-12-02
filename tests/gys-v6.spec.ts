@@ -10,6 +10,7 @@ import type { GysAgacDugum, GysSoru, HazirSoru } from '../src/lib/gys-motor';
 import { adimEtiketi, agaciDogrula, kapsamDugumu, secilebilirCocuklar, sihirbazYolu, yolAnahtari } from '../src/lib/gys-kategori';
 import { mulakatCeldiricileriUret, mulakatKategorisi } from '../src/lib/gys-mulakat-celdirici';
 import { sonucAnalizEt } from '../src/lib/gys-sonuc-analiz';
+import { soruDuzMetin, soruMetniHtml } from '../src/lib/gys-soru-bicim';
 import {
   bekleyenHatalar,
   bosSinavVerisi,
@@ -930,5 +931,34 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.goto(ortakYol);
     await expect(page.locator('[data-gki-k-cozum]')).toHaveText('1 çözüm');
     await expect(page.locator('a[href*="yazi-isleri-muduru-ortak-anayasa"] [data-gys-alt-ids]')).toContainText('Sen: 1 çözüm');
+  });
+
+  test('soruMetniHtml ve soruDuzMetin ÖDSGM resmî tipografisini XSS-güvenli uygular', () => {
+    const ham =
+      'I. İlk öncül\n' +
+      'Tebligat - - - - günün sonunda - - - - sayılır.\n' +
+      '**657 sayılı Kanun’a göre aşağıdakilerden hangisi __yanlıştır__ veya <script>alert(1)</script> en az kaçtır?**';
+    const html = soruMetniHtml(ham);
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).toContain('<span class="gys-oncul">I. İlk öncül</span>');
+    expect(html).toContain('<span class="gys-bosluk" aria-label="boşluk">- - - -</span>');
+    expect(html).toContain('<span class="gys-kok-satir"><strong>');
+    expect(html).toContain('<u class="gys-vurgu">yanlıştır</u>');
+    expect(html).toContain('<u class="gys-vurgu">en az</u>');
+
+    const tekSatir = soruMetniHtml('657 sayılı Kanun’a göre hangisi sayılmamıştır?');
+    expect(tekSatir).toContain('<u class="gys-vurgu">sayılmamıştır?</u>');
+    expect(tekSatir).not.toContain('<span class="gys-oncul">');
+
+    expect(soruDuzMetin('**Soru __metni__** - - - -')).toBe('Soru metni - - - -');
+  });
+
+  test('soru sahnesi canlı ekranda resmî ÖDSGM altı çizili vurguları gösterir', async ({ page }) => {
+    await page.goto('/gys-app/?soru=dmk657-01');
+    await expect(page.locator('[data-gys-sahne]')).toBeVisible();
+    await expect(page.locator('[data-gys-soru-metin] u.gys-vurgu')).toHaveCount(2);
+    await expect(page.locator('[data-gys-soru-metin] u.gys-vurgu').first()).toHaveText('en az');
+    await expect(page.locator('[data-gys-soru-metin] u.gys-vurgu').nth(1)).toHaveText('en çok');
   });
 });

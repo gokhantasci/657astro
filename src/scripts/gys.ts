@@ -56,6 +56,7 @@ import { sihirbazKur } from './gys-sihirbaz';
 import { denemeKur } from './gys-deneme';
 import { okumaKur, type KartKaydi, type Kitapcik, type SureKaydi } from './gys-okuma';
 import { resmiTestKitapcigiHtml } from '../lib/gys-belge-uretici';
+import { soruDuzMetin, soruMetniHtml } from '../lib/gys-soru-bicim';
 import { kartlarKur } from './gys-kartlar';
 import { dagilimGetir, ilkCevapGonder, ilkCevapGonderildiMi, toplulukHtml } from './gys-topluluk';
 
@@ -169,7 +170,7 @@ if (root) {
 
   function sureSayisalMi(s: GysSoru): boolean {
     return /\b\d+\s*(gün|hafta|ay|yıl|saat|dakika|dk|tl|%|yüzde|kat|derece|yaş|bölüm|fıkra)\b/i.test(
-      `${s.soru} ${s.dogru.join(' ')}`
+      `${soruDuzMetin(s.soru)} ${s.dogru.join(' ')}`
     );
   }
   function sinavTarihiOku(): string {
@@ -912,7 +913,7 @@ if (root) {
     sayfa.hidden = item.soru.id.startsWith('ozel-') || item.soru.id.startsWith('mul-') || Boolean(tSoru.kullaniciEkledi);
     sayfa.href = `/soru/${encodeURIComponent(item.soru.id)}/`;
     kaydetButonGuncelle();
-    elSoruMetin.textContent = item.soru.soru;
+    elSoruMetin.innerHTML = soruMetniHtml(item.soru.soru);
     elAciklama.hidden = true;
     elSonraki.disabled = true;
     elSonraki.textContent = 'Sonraki soru →';
@@ -1219,7 +1220,7 @@ if (root) {
               <span class="gys-sonuc-durum is-${s.durum}">${durumYazi}</span>
               <span class="gys-sonuc-kart__konu">Soru ${s.sira} · ${esc(s.kanunAd)} · ${esc(s.bolumAd)}${ilkMadde}</span>
             </div>
-            <p class="gys-sonuc-kart__soru">${esc(s.hazir.soru.soru)}</p>
+            <p class="gys-sonuc-kart__soru">${soruMetniHtml(s.hazir.soru.soru)}</p>
             <div class="gys-sonuc-kart__cevaplar">${cevapBloku}</div>
             <div class="gys-aciklama gys-aciklama--${s.durum === 'dogru' ? 'dogru' : 'yanlis'}">
               ${aciklamaIcerik(s.hazir)}
@@ -1740,7 +1741,8 @@ if (root) {
     const elCoz = $<HTMLButtonElement>('[data-gys-hata-coz]')!;
     const soruSatiri = (id: string, ek: string) => {
       const s = soruMap.get(id)!;
-      return `<li><a href="/soru/${encodeURIComponent(id)}/">${esc(s.soru.length > 140 ? `${s.soru.slice(0, 140)}…` : s.soru)}</a><small>${ek}</small></li>`;
+      const duz = soruDuzMetin(s.soru);
+      return `<li><a href="/soru/${encodeURIComponent(id)}/">${esc(duz.length > 140 ? `${duz.slice(0, 140)}…` : duz)}</a><small>${ek}</small></li>`;
     };
     if (hataDonem === 'encok') {
       const enCok = enCokYanlis(v, var_);
@@ -1779,7 +1781,7 @@ if (root) {
             (g) => `<li class="gys-grup">
               <div class="gys-grup__ust"><span class="gys-grup__ad">${esc(kanunAd(g.konu))}</span><strong class="gys-grup__sayi num">${g.ids.length} soru</strong><button type="button" class="btn btn--kucuk btn--quiet" data-gys-grup-coz="${esc(g.ids.join(','))}" data-ad="${esc(kanunKisa(g.konu))} kayıtlıları" data-tur="kayitli">Çöz →</button></div>
               <details><summary>Soruları göster</summary><ul class="gys-bag-liste">${g.ids
-                .map((id) => `<li><a href="/soru/${encodeURIComponent(id)}/">${esc((soruMap.get(id)?.soru ?? '').slice(0, 140))}</a><button type="button" class="gys-metin-btn" data-gys-kayit-kaldir="${esc(id)}">Kaldır</button></li>`)
+                .map((id) => `<li><a href="/soru/${encodeURIComponent(id)}/">${esc(soruDuzMetin(soruMap.get(id)?.soru ?? '').slice(0, 140))}</a><button type="button" class="gys-metin-btn" data-gys-kayit-kaldir="${esc(id)}">Kaldır</button></li>`)
                 .join('')}</ul></details>
             </li>`
           )
@@ -2193,7 +2195,7 @@ if (root) {
   function ozelListeyiCiz() {
     elOzelIndir.hidden = ozelSorular.length === 0;
     elOzelListe.innerHTML = ozelSorular.length
-      ? `<h3>Kendi listen (${ozelSorular.length})</h3><ul class="gys-bag-liste">${ozelSorular.map((s) => `<li>${esc(s.soru.slice(0, 140))}<small>${esc(kanunKisa(s.kanun))}</small></li>`).join('')}</ul>`
+      ? `<h3>Kendi listen (${ozelSorular.length})</h3><ul class="gys-bag-liste">${ozelSorular.map((s) => `<li>${esc(soruDuzMetin(s.soru).slice(0, 140))}<small>${esc(kanunKisa(s.kanun))}</small></li>`).join('')}</ul>`
       : '';
   }
   function ekleBolumleriniSuz() {

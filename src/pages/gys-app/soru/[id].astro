@@ -1,6 +1,7 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
 import type { GysSoru } from '../../../lib/gys-motor';
+import { soruDuzMetin } from '../../../lib/gys-soru-bicim';
 import {
   SEVIYE_AD,
   bolumAd,
@@ -42,10 +43,11 @@ const konular = soruKonulari(soru);
 const dayanak = soruDayanak(soru);
 const mevzuatUrl = soruMevzuatUrl(soru);
 const ders = kanunKisa(soru.kanun);
-const kisaBaslik = kisalt(soru.soru, 64);
+const duzSoru = soruDuzMetin(soru.soru);
+const kisaBaslik = kisalt(duzSoru, 64);
 
 const title = `${kisaBaslik} | ${ders} GYS Sorusu`;
-const description = kisalt(`${soru.soru} Cevap: ${dogruSik.metin}. ${soru.aciklama}`, 158);
+const description = kisalt(`${duzSoru} Cevap: ${dogruSik.metin}. ${soru.aciklama}`, 158);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -59,7 +61,7 @@ const jsonLd = [
         '@type': 'Question',
         eduQuestionType: 'Multiple choice',
         learningResourceType: 'Practice problem',
-        text: soru.soru,
+        text: duzSoru,
         encodingFormat: 'text/plain',
         suggestedAnswer: hazir.siklar.filter((s) => !s.dogru).map((s, i) => ({ '@type': 'Answer', position: i, text: s.metin })),
         acceptedAnswer: { '@type': 'Answer', position: 0, text: dogruSik.metin, answerExplanation: { '@type': 'Comment', text: soru.aciklama } },
@@ -68,7 +70,7 @@ const jsonLd = [
   },
 ];
 ---
-<GysIcerik title={title} description={description} path={soruYolu(soru.id)} h1={soru.soru} uzunBaslik giris={`${ders} · ${sira}. soru · ${SEVIYE_AD[soru.seviye] ?? soru.seviye}`} iz={[{ ad: 'Soru bankası', yol: '/sorular/' }, { ad: `${ders} ${sira}`, yol: soruYolu(soru.id) }]} jsonLd={jsonLd}>
+<GysIcerik title={title} description={description} path={soruYolu(soru.id)} h1={duzSoru} uzunBaslik giris={`${ders} · ${sira}. soru · ${SEVIYE_AD[soru.seviye] ?? soru.seviye}`} iz={[{ ad: 'Soru bankası', yol: '/sorular/' }, { ad: `${ders} ${sira}`, yol: soruYolu(soru.id) }]} jsonLd={jsonLd}>
   <div class="gys-ikili">
     <div style="display:grid;gap:var(--space-lg);min-width:0;">
       <article class="gys-kart gys-kart__ic">
@@ -95,8 +97,8 @@ const jsonLd = [
         </div>
       </article>
       <nav class="gys-onceki-sonraki" aria-label="Aynı dersteki diğer sorular">
-        {onceki ? <a href={soruYolu(onceki.id)}>← {kisalt(onceki.soru, 70)}</a> : <span></span>}
-        {sonraki && <a href={soruYolu(sonraki.id)}>{kisalt(sonraki.soru, 70)} →</a>}
+        {onceki ? <a href={soruYolu(onceki.id)}>← {kisalt(soruDuzMetin(onceki.soru), 70)}</a> : <span></span>}
+        {sonraki && <a href={soruYolu(sonraki.id)}>{kisalt(soruDuzMetin(sonraki.soru), 70)} →</a>}
       </nav>
     </div>
     <aside class="gys-yan">
