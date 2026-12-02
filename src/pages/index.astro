@@ -16,8 +16,11 @@ import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
 import { kategoriIkonu, yolIkonu } from '../lib/arac-ikon';
 import { donemAraligi, katsayi } from '../lib/bicim';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+import { kisaCevap, soruHref, sorular as mulakatSorulari } from '../lib/mulakat';
 
 const site = ayarlar.site.url;
+const guncelMulakatlar = mulakatSorulari.slice(0, 6);
+const mulakatSayiTr = new Intl.NumberFormat('tr-TR').format(mulakatSorulari.length);
 const anasayfaAnahtarlari = hizmetAnahtarKelimeleri('anasayfa');
 const title = '657.com.tr: Memur Maaş Hesaplama, Yargı Harcı ve Teftiş Araçları';
 const description = `Memur maaş hesaplama, enflasyon farkı, yargı harcı, vekâlet ücreti, kesinleşme ve adliye teftiş kontrolü için ${araclar.length} reklamsız araç ile güncel mevzuat haberleri.`;
@@ -192,6 +195,25 @@ const jsonLd = [
   </section>
  </div>
  <section class="portal-yazilar" aria-labelledby="son-yazilar"><div class="portal-bolum-basligi"><h2 id="son-yazilar">Yazılar</h2><a href="/yazilar/">Tüm yazılar</a></div><ul>{yazilar.slice(0,4).map(y=><YaziKarti yazi={y}/>)}</ul></section>
+ <section class="panel home-mulakat" aria-labelledby="home-mulakat-baslik" data-solid>
+  <div class="panel__head">
+   <h2 id="home-mulakat-baslik">Güncel mülakat soruları</h2>
+   <div class="home-mulakat__baglar">
+    <a href="/cikmis-mulakat-sorulari/">Tüm sorular ({mulakatSayiTr}) →</a>
+    <a href="https://gys.657.com.tr/mulakat/" target="_blank" rel="noopener">Test olarak çöz ↗</a>
+   </div>
+  </div>
+  <ul class="home-mulakat__grid">
+   {guncelMulakatlar.map(q => (
+    <li>
+     <a class="home-mulakat__kart" href={soruHref(q)}>
+      <strong>{q.soru}</strong>
+      <span>{kisaCevap(q.cevap, 95)}</span>
+     </a>
+    </li>
+   ))}
+  </ul>
+ </section>
  <EnCokOkunanlar/>
  <section class="panel home-sss" aria-labelledby="home-sss-baslik" data-solid><div class="panel__head"><h2 id="home-sss-baslik">Sık sorulan sorular</h2></div><div class="sss__liste">{sss.map(x=><details class="sss__madde"><summary>{x.soru}</summary><p>{x.cevap}</p></details>)}</div></section>
 
@@ -258,9 +280,16 @@ const jsonLd = [
 .home-platform-kart__donemler div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-sm);}
 .home-platform-kart__donemler span{font-size:11px;color:var(--color-muted);font-weight:500;}
 .home-platform-kart__donemler strong{font-size:var(--text-md);font-weight:700;font-variant-numeric:tabular-nums;}
+.home-mulakat__baglar{display:flex;flex-wrap:wrap;gap:var(--space-sm);font-size:var(--text-sm);}
+.home-mulakat__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);list-style:none;margin:0;padding:var(--space-md);}
+.home-mulakat__grid li{min-width:0;}
+.home-mulakat__kart{display:grid;gap:6px;align-content:start;height:100%;box-sizing:border-box;padding:14px;border:1px solid var(--color-rule);border-radius:var(--radius-entry);background:var(--color-paper-3);text-decoration:none;color:var(--color-ink);overflow-wrap:anywhere;transition:border-color var(--dur-micro) var(--ease-out),background var(--dur-micro) var(--ease-out);}
+.home-mulakat__kart:hover{border-color:var(--color-accent);background:var(--color-paper-2);}
+.home-mulakat__kart strong{font-size:var(--text-sm);line-height:1.4;color:var(--color-ink);}
+.home-mulakat__kart span{font-size:var(--text-xs);line-height:1.5;color:var(--color-muted);}
 /* Dar ekran kuralları temel kurallardan sonra gelmeli; önce yazıldıklarında aynı özgüllükteki temel kural onları eziyordu. */
-@media(max-width:900px){.home-alanlar ul{grid-template-columns:repeat(2,minmax(0,1fr));}.home-platform-grid{grid-template-columns:minmax(0,1fr);}}
-@media(max-width:520px){.home-alanlar ul{grid-template-columns:minmax(0,1fr);}.home-platform-kart__donemler{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:900px){.home-alanlar ul{grid-template-columns:repeat(2,minmax(0,1fr));}.home-platform-grid{grid-template-columns:minmax(0,1fr);}.home-mulakat__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.home-alanlar ul{grid-template-columns:minmax(0,1fr);}.home-platform-kart__donemler{grid-template-columns:repeat(2,minmax(0,1fr));}.home-mulakat__grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 
 <script>

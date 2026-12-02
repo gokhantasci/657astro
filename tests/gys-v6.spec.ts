@@ -834,7 +834,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
   });
 
-  test('2.239 mülakat sorusunun tamamı için soruya özgü 4-5 temiz çeldirici bulunur ve motor başkasından karıştırmaz', () => {
+  test('2.287 mülakat sorusu TDK ve 2026 günceldir, her soruda 4-5 temiz çeldirici bulunur ve motor başkasından karıştırmaz', () => {
     const sorularListe = mulakatVeri as { slug: string; soru: string; cevap: string; mulakat: boolean }[];
     const harita = mulakatCeldiricilerVeri as Record<string, string[]>;
     const norm = (s: string) =>
@@ -846,10 +846,12 @@ test.describe('GYS V6 · çalışma ekranı', () => {
         .replace(/\s+/g, ' ')
         .trim();
 
+    expect(sorularListe.length).toBeGreaterThanOrEqual(2287);
     expect(Object.keys(harita).length).toBeGreaterThanOrEqual(sorularListe.length);
     for (const s of sorularListe) {
       const c = s.cevap.trim();
       expect(c).not.toMatch(/:$/);
+      expect(s.soru + ' ' + c).not.toMatch(/aDalet|bağımsızmıdır|kaymakam a|parçalanabileceğin!/);
       const y = harita[s.slug];
       expect(Array.isArray(y), `Eksik çeldirici: ${s.slug}`).toBe(true);
       expect(y.length).toBeGreaterThanOrEqual(4);
@@ -868,6 +870,14 @@ test.describe('GYS V6 · çalışma ekranı', () => {
       }
     }
 
+    // 2026 güncelliği & düzeltme kontrolleri
+    const bySlug = new Map(sorularListe.map((x) => [x.slug, x]));
+    expect(bySlug.get('adalet-bakani-kimdir')?.cevap).toContain('Akın Gürlek');
+    expect(bySlug.get('bm-uye-sayisi')?.cevap).toBe('193');
+    expect(bySlug.get('turk-isbirligi-ve-koordinasyon-ajansi-baskanligi-ne-zaman-kurulmus-ve-kim-su-anda-baskanligini-yapmaktadir')?.cevap).toContain('Abdullah Eren');
+    expect(bySlug.get('turk-isbirligi-ve-koordinasyon-ajansi-baskanligi-ne-zaman-kurulmus-ve-kim-su-anda-baskanligini-yapmaktadir')?.cevap).not.toContain('Serkan Kayalar');
+    expect(bySlug.get('yonetmelikler-nasil-duzenlenir')?.cevap).not.toMatch(/tüzüklerin/i);
+
     // BM genel merkezi & kan grubu kontrolleri
     const bm = harita['bmnin-genel-merkezi-nerededir'];
     expect(bm.length).toBeGreaterThanOrEqual(4);
@@ -881,5 +891,20 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     ]);
     expect(uretilen[0]).toEqual(bm);
     expect(uretilen[0]).not.toContain('Kademe ilerlemesinin durdurulması');
+  });
+
+  test('anasayfa, güncel tekil mülakat sorusu (/adalet-bakani-kimdir/) ve çıkmış mülakatlar güncel veriyi gösterir', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.goto('/');
+    await expect(page.locator('.home-mulakat')).toBeVisible();
+    await expect(page.locator('.home-mulakat')).toContainText('Adalet Bakanı kimdir?');
+    await expect(page.locator('.home-mulakat')).toContainText('Akın Gürlek');
+
+    await page.goto('/adalet-bakani-kimdir/');
+    await expect(page.locator('h1')).toContainText('Adalet Bakanı kimdir?');
+    await expect(page.locator('main')).toContainText('Akın Gürlek');
+
+    await page.goto('/cikmis-mulakat-sorulari/');
+    await expect(page.locator('header.portal-sayfa-basligi')).toContainText('2.287');
   });
 });
