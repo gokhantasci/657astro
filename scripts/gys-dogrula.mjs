@@ -37,7 +37,7 @@ if (!yayinKod.includes("import.meta.glob") || !yayinKod.includes("gys-sorular*.j
 }
 
 // 2. Soru şeması, tur, surum ve teklik denetimi
-const GECERLI_TURLER = new Set(['madde', 'capraz-madde', 'vaka', 'vaka-yorum', 'genelge', 'cikmis-benzeri', 'kavram']);
+const GECERLI_TURLER = new Set(['madde', 'capraz-madde', 'vaka', 'vaka-yorum', 'genelge', 'cikmis-benzeri', 'cikmis', 'kavram']); // cikmis: resmî yayımlanmış sınav sorusu (docs/gys-cikmis-sorular.md)
 const kanunSet = new Set(mufredat.kanunlar.map((k) => k.id));
 const idSet = new Set();
 const kokSet = new Set();

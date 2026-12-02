@@ -252,7 +252,7 @@ fieldset.gys-alan { margin: 0; padding: 0; border: 0; min-width: 0; }
 .gys-vurgu { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; text-decoration-skip-ink: auto; }
 .gys-oncul { display: block; font-weight: 400; margin-bottom: 6px; }
 .gys-kok-satir { display: block; font-weight: 700; margin-top: 8px; }
-.gys-soru-alinti { font-weight: 400; }
+.gys-alinti, .gys-soru-alinti { font-weight: 400; }
 .gys-bosluk { white-space: nowrap; font-weight: 700; letter-spacing: 0.08em; }
 .gys-siklar { display: grid; gap: 8px; }
 .gys-sik {

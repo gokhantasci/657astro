@@ -1,0 +1,8 @@
+---
+// Alt alan adı kökten yayınlanır; yerel Astro sunucusunda dizin /gys-app altındadır.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { yol: undefined } }] : [];
+}
+
+return Astro.redirect('/gys-app/sinavlar/');
+---

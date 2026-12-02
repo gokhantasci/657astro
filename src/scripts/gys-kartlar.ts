@@ -9,6 +9,7 @@ export interface KartlarAyar {
   kartlar: () => KartKaydi[];
   kanunKisa: (id: string) => string;
   bolumler: () => Set<string>;
+  kategoriyeOzel: () => boolean;
   tekrar: () => Set<string>;
   gizli: () => Set<string>;
   ayar: KartAyar;
@@ -114,7 +115,7 @@ export function kartlarKur(a: KartlarAyar) {
       <div class="gys-odak__govde gys-okuma__govde" aria-live="polite">${
         k
           ? kartHtml(k)
-          : `<p class="gys-ipucu">${gizlileriGoster ? 'Gizlenen kart yok.' : yalnizTekrar ? 'Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.' : 'Bu süzgeçle kart bulunamadı.'}</p>`
+          : `<p class="gys-ipucu">${gizlileriGoster ? 'Gizlenen kart yok.' : yalnizTekrar ? 'Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.' : a.kategoriyeOzel() && !a.kartlar().length ? 'Bu kategoriye henüz uygun kart eklenmedi.' : 'Bu süzgeçle kart bulunamadı.'}</p>`
       }</div>
       <div class="gys-odak__alt">
         <button type="button" class="btn btn--quiet" data-kt-onceki ${idx === 0 ? 'disabled' : ''}>← Önceki</button>

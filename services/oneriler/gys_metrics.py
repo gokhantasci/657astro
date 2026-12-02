@@ -3,6 +3,8 @@ import json
 import re
 import time
 import uuid
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from flask import request, jsonify, abort
 
 SORU_ID_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{2,64}$')
@@ -22,6 +24,12 @@ def register_gys_metrics(app, db, limited):
                 yanlis INTEGER NOT NULL DEFAULT 0
             );
             CREATE TABLE IF NOT EXISTS gys_soru_events(id TEXT PRIMARY KEY, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS gys_soru_gunluk(
+                gun TEXT NOT NULL,
+                soru_id TEXT NOT NULL,
+                cozum INTEGER NOT NULL,
+                PRIMARY KEY (gun, soru_id)
+            );
             CREATE TABLE IF NOT EXISTS gys_community_questions(
                 id TEXT PRIMARY KEY,
                 kanun TEXT NOT NULL,
@@ -66,6 +74,8 @@ def register_gys_metrics(app, db, limited):
             abort(403)
         if request.method == 'OPTIONS':
             return '', 204
+        bugun = datetime.now(ZoneInfo('Europe/Istanbul')).date()
+        gun = bugun.isoformat()
         if request.method == 'POST':
             if not request.is_json:
                 abort(415)
@@ -96,6 +106,13 @@ def register_gys_metrics(app, db, limited):
                              yanlis = yanlis + excluded.yanlis""",
                         (soru_id, 1 if dogru else 0, 0 if dogru else 1),
                     )
+                    conn.execute(
+                        """INSERT INTO gys_soru_gunluk VALUES (?, ?, 1)
+                           ON CONFLICT(gun, soru_id) DO UPDATE SET cozum = cozum + 1""",
+                        (gun, soru_id),
+                    )
+                    conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
+                                 ((bugun - timedelta(days=1)).isoformat(),))
 
         req_id = request.args.get('soruId', '')
         with db() as conn:
@@ -115,7 +132,9 @@ def register_gys_metrics(app, db, limited):
                 }
                 for r in rows
             }
-            return jsonify(sorular=sorular, toplamCozum=sum(r['cozum'] for r in rows))
+            gunluk = conn.execute('SELECT soru_id, cozum FROM gys_soru_gunluk WHERE gun = ?', (gun,))
+            return jsonify(sorular=sorular, toplamCozum=sum(r['cozum'] for r in rows),
+                           gun=gun, bugun={r['soru_id']: r['cozum'] for r in gunluk})
 
     # Şık bazlı topluluk dağılımı. Şıklar her gösterimde havuzdan yeniden üretildiği için harf değil şık metninin
     # kimliği (istemcide FNV-1a) sayılır. İstemci her soru için yalnız bu tarayıcıdan verilen ilk cevabı gönderir;

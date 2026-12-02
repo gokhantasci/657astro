@@ -16,11 +16,9 @@ export interface DenemeAyar {
   odakKapat: () => void;
   baslik: (metin: string | null) => void;
   calis: (sorular: GysSoru[], ad: string) => void;
-  yeniDeneme: () => void;
+  yeniDeneme: (dugumId: string) => void;
   toplulukHtml: (hazir: HazirSoru) => Promise<string>;
   aciklamaHtml: (hazir: HazirSoru, cevap: string) => string;
-  tavsiyeHtml?: (hazir: HazirSoru[], cevaplar: Record<string, string>) => string;
-  tavsiyeBagla?: (kapsayici: HTMLElement) => void;
 }
 
 const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -157,7 +155,9 @@ export function denemeKur(a: DenemeAyar) {
     const baraj = biten.baraj ?? 60;
     const degerlendirme = s.tam
       ? `Resmî baraj puanı ${baraj}. Bu denemede ${s.puan} puan: ${s.puan >= baraj ? 'barajın üzerinde' : 'barajın altında'}.`
-      : `Deneme resmî soru sayısından (${biten.resmiAdet ?? '—'}) az soruyla yapıldığı için baraj değerlendirmesi yapılmadı.`;
+      : biten.resmiAdet
+        ? `Deneme resmî soru sayısından (${biten.resmiAdet}) az soruyla yapıldığı için baraj değerlendirmesi yapılmadı.`
+        : 'Bu çalışma için resmî baraj değerlendirmesi yapılmadı.';
     const satirlar = hazir
       .map((h, i) => {
         const c = biten.cevaplar[String(i)] ?? '';
@@ -171,7 +171,7 @@ export function denemeKur(a: DenemeAyar) {
             .join('; ');
         const duzSoru = soruDuzMetin(h.soru.soru);
         return `<li class="gys-dsonuc__soru is-${durum}${isaretli.has(i) ? ' is-isaretli' : ''}" data-durum="${durum}" data-isaretli="${isaretli.has(i)}">
-          <details data-gys-dsonuc-ayrinti="${i}"${durum === 'yanlis' ? ' open' : ''}>
+          <details data-gys-dsonuc-ayrinti="${i}">
             <summary><span class="gys-dsonuc__isaret" aria-hidden="true">${isaret}</span><span><b class="num">${i + 1}.</b> ${esc(duzSoru.length > 150 ? `${duzSoru.slice(0, 150)}…` : duzSoru)}</span></summary>
             <div class="gys-dsonuc__icerik">
               <p class="gys-soru-metin">${soruMetniHtml(h.soru.soru)}</p>
@@ -195,7 +195,6 @@ export function denemeKur(a: DenemeAyar) {
           <div><span>Süre</span><strong class="num">${sureMetni(s.sureSn)}</strong></div>
         </div>
         <p>${esc(degerlendirme)}</p>
-        ${a.tavsiyeHtml?.(hazir, biten.cevaplar) ?? ''}
         <div class="gys-filtreler" role="group" aria-label="Sonuç süzgeci">
           <button type="button" class="gys-filtre" data-gys-dsonuc-suz="tumu" aria-pressed="true">Tümü (${s.toplam})</button>
           <button type="button" class="gys-filtre" data-gys-dsonuc-suz="yanlis" aria-pressed="false">Yanlışlar (${s.yanlis})</button>
@@ -210,7 +209,6 @@ export function denemeKur(a: DenemeAyar) {
       </div>`;
     a.odakAc(sonucEl, '#deneme-sonuc');
     a.baslik(`Deneme sonucu ${s.dogru}/${s.toplam}`);
-    a.tavsiyeBagla?.(sonucEl);
     sonucEl.querySelectorAll<HTMLDetailsElement>('[data-gys-dsonuc-ayrinti]').forEach((d) =>
       d.addEventListener(
         'toggle',
@@ -226,7 +224,7 @@ export function denemeKur(a: DenemeAyar) {
       )
     );
     sonucEl.querySelector('[data-gys-dsonuc-cik]')?.addEventListener('click', () => a.odakKapat());
-    sonucEl.querySelector('[data-gys-dsonuc-yeni]')?.addEventListener('click', () => a.yeniDeneme());
+    sonucEl.querySelector('[data-gys-dsonuc-yeni]')?.addEventListener('click', () => a.yeniDeneme(biten.dugumId));
     sonucEl.querySelector('[data-gys-dsonuc-calis]')?.addEventListener('click', () => {
       const liste = hazir.filter((h, i) => !cevapDogruMu(h, biten.cevaplar[String(i)] ?? '')).map((h) => h.soru);
       a.calis(liste, 'Deneme yanlış ve boşları');

@@ -303,6 +303,32 @@ class OneriTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_gys_daily_question_counts_use_istanbul_day_and_deduplicate(self):
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            instant = datetime(2026, 12, 1, 20, 59, tzinfo=timezone.utc)
+
+            @classmethod
+            def now(cls, tz):
+                return cls.instant.astimezone(tz)
+
+        endpoint = '/api/gys/soru'
+        headers = {'Origin': 'http://127.0.0.1:4321'}
+        body = dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=True)
+        with patch('gys_metrics.datetime', Clock):
+            for _ in range(2):
+                result = self.client.post(endpoint, json=body, headers=headers).json
+                self.assertEqual((result['gun'], result['bugun']), ('2026-12-01', {'t7201-01': 1}))
+
+            Clock.instant = datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc)
+            next_day = self.client.get(endpoint).json
+            self.assertEqual((next_day['gun'], next_day['bugun'], next_day['toplamCozum']),
+                             ('2026-12-02', {}, 1))
+            other = dict(body, istekId=str(uuid.uuid4()), soruId='t7201-02')
+            result = self.client.post(endpoint, json=other, headers=headers).json
+            self.assertEqual((result['bugun'], result['toplamCozum']), ({'t7201-02': 1}, 2))
+
     def test_gys_option_stats_count_first_answers_by_option_text(self):
         endpoint='/api/gys/sik';headers={'Origin':'http://127.0.0.1:4321'}
         empty=self.client.get(endpoint,query_string={'soruId':'t7201-01'}).json

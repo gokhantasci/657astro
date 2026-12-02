@@ -39,7 +39,7 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     expect(udsQs.some((s) => s.id === 'gen-uyap-001')).toBe(true);
   });
 
-  test('D02: HMK sızıntısı yok, 5070 sızıntısı yok, 7201 m.31 düzeltildi ve 2-5 şık / erken bitir baraj kuralı çalışır', async ({ page }) => {
+  test('D02: HMK sızıntısı yok, 5070 sızıntısı yok, 7201 m.31 düzeltildi ve çoklu seçim / erken bitir baraj kuralı çalışır', async ({ page }) => {
     const hmkKonu = konular.find((k) => k.id === '6100-hmk')!;
     const hmkQs = konuSorulariniBul(hmkKonu, TUM_SORULAR);
     expect(hmkQs.length).toBeGreaterThan(0);
@@ -54,48 +54,49 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     expect(t24.dogru[0]).toContain('15');
     expect(t24.dogru[0]).not.toContain('22');
 
-    // Şık seçenekleri yalnızca 2-5 olmalı, başka seçenek bulunmamalı
-    await page.goto('/gys-app/?secim=yazi-isleri-muduru#soru-coz');
-    const modEtiketleri = await page.locator('[data-gys-mod] label span').allTextContents();
-    expect(modEtiketleri).toEqual(['2 şık', '3 şık', '4 şık', '5 şık']);
+    // Çoklu seçim birim testi
+    const cokluSoru = TUM_SORULAR.find((s) => s.id === 'ana-hak-02')!;
+    const hazir = soruyuHazirla(cokluSoru, 'coklu');
+    expect(hazir.cokluSecim).toBe(true);
+    expect(hazir.dogruHarfler.length).toBeGreaterThanOrEqual(2);
 
-    await page.locator('[data-gys-mod] label', { hasText: '4 şık' }).click();
-    await page.locator('[data-gys-adet] label', { hasText: /^10$/ }).click();
-    await page.locator('[data-gys-baslat]').click();
+    // Erken bitirmede baraj iddiası verilmez ("Soru çöz" ayar ekranı kaldırıldı; test adresle başlar).
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru&baslat=1');
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
-    await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(4);
-    // Aktif sınav çözülürken hatırlatma kartları / belge araçları gizli kalır
-    await expect(page.locator('[data-gys-araclar]')).toBeHidden();
+    // Belge araçları yalnız kategori sayfalarındadır; çalışma ekranında yoktur.
+    await expect(page.locator('[data-gys-araclar]')).toHaveCount(0);
 
     await page.locator('[data-gys-siklar] .gys-sik').first().click();
+    const onay = page.locator('[data-gys-coklu-onay]');
+    if (await onay.count()) await onay.click();
     await page.locator('[data-gys-bitir]').click();
     await expect(page.locator('[data-gys-sonuc]')).toContainText('Alıştırma doğruluğu');
     await expect(page.locator('[data-gys-sonuc]')).not.toContainText('barajın üzerindesin');
   });
 
-  test('D03: 5 indirilebilir A4 aracı, genelKonu gizleme, Hasan Abim Elma Sever kartı ve rastgele X (1 / havuz / X>havuz)', async ({ page }) => {
-    // Genel konuda Tüm sınav mevzuatını indir butonu görünmez ve Hasan Abim Elma Sever kartı açılır
+  test('D03: kaynaklar modalı, genelKonu gizleme, Hasan Abim Elma Sever kartı ve deneme kitapçığı soru sayısı', async ({ page }) => {
+    // Genel konuda mevzuat düğmesi yoktur; Hasan Abim Elma Sever kartı açılır
     await page.goto('/gys-app/konu/ataturk-inkilap-ulusal-guvenlik/');
-    await expect(page.locator('[data-gys-belge="mevzuat"]')).toBeHidden();
+    await page.locator('[data-gys-kaynak-ac]').click();
+    await expect(page.locator('[data-gys-belge="mevzuat"]')).toHaveCount(0);
     await page.locator('[data-gys-belge="kartlar"]').click();
     await expect(page.locator('[data-gys-kart-liste]')).toContainText('Hasan Abim Elma Sever');
     await expect(page.locator('[data-gys-kart-liste]')).toContainText('H: Havza Genelgesi → A: Amasya Genelgesi → E: Erzurum Kongresi → S: Sivas Kongresi');
 
-    // X > havuz durumunda açık sınır uyarısı ve tekrar olmaksızın benzersiz sorular üretilir
-    const havuzMetin = (await page.locator('[data-gys-arac-havuz]').textContent()) || '';
-    const havuzSayi = Number(havuzMetin.replace(/\./g, '').match(/\d+/)?.[0] || '4');
-    await page.locator('[data-gys-rastgele-x]').fill('500');
-    await page.locator('[data-gys-belge="sorular"]').click();
-    await expect(page.locator('[data-gys-belge-sonuc]')).toBeVisible();
-    if (havuzSayi < 500) {
-      await expect(page.locator('[data-gys-belge-bilgi]')).toContainText(`benzersiz ${havuzSayi}`);
-    } else {
-      await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('500 rastgele tekil soru');
-    }
+    // "Tümü" seçilince kategorideki bütün sorular bir kez kullanılır
+    const havuzSayi = (JSON.parse((await page.locator('[data-gys-araclar]').getAttribute('data-gys-soru-kimlikleri')) ?? '[]') as string[]).length;
+    await page.locator('[data-gys-deneme-ac]').click();
+    await page.locator('[data-gys-deneme-form] label', { hasText: 'Tümü' }).click();
+    await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText(`${havuzSayi} soruluk deneme kitapçığı`);
+    const tumuSrc = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
+    expect((tumuSrc.match(/class="dk-soru"/g) ?? []).length).toBe(havuzSayi);
+    await page.keyboard.press('Escape');
 
-    // Yazı İşleri Müdürü kategorisinde Tüm sınav mevzuatını indir görünür ve A4 tam metin kitapçıkta gys.657.com.tr + kanun maddeleri yer alır
+    // Yazı İşleri Müdürü kategorisinde mevzuat düğmesi görünür ve A4 tam metin kitapçıkta gys.657.com.tr + kanun maddeleri yer alır
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
+    await page.locator('[data-gys-kaynak-ac]').click();
     await expect(page.locator('[data-gys-belge="mevzuat"]')).toBeVisible();
     await page.locator('[data-gys-belge="mevzuat"]').click();
     await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('madde tam metni');
@@ -112,13 +113,14 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     const cezaSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
     expect(cezaSrc).toContain('Yaptırım Türü');
 
-    // X = 1
-    await page.locator('[data-gys-rastgele-x]').fill('1');
-    await page.locator('[data-gys-belge="sorular"]').click();
-    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('1 rastgele tekil soru');
-    const birSrc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
-    expect(birSrc).toContain('Rastgele 1 Soru Kitapçığı');
-    expect(birSrc).toContain('Cevap Anahtarı (1 Tekil Soru)');
+    // 10 soruluk deneme kitapçığı: ders sırasıyla gruplanır, son sayfada cevap anahtarı
+    await page.locator('[data-gys-deneme-ac]').click();
+    await page.locator('[data-gys-deneme-form] input[value="10"]').check();
+    await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('10 soruluk deneme kitapçığı');
+    const onSrc = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
+    expect((onSrc.match(/class="dk-soru"/g) ?? []).length).toBe(10);
+    expect(onSrc).toContain('A SORU KİTAPÇIĞI CEVAP ANAHTARI');
 
     // 390px mobil taşma olmamalı
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);

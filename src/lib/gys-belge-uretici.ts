@@ -311,7 +311,7 @@ body{margin:0;padding:0;color:#000;background:#fff;font-family:"Times New Roman"
 .gys-vurgu{font-weight:700;text-decoration:underline;text-underline-offset:2pt;text-decoration-thickness:1pt;}
 .gys-oncul{display:block;font-weight:400;margin-bottom:3pt;}
 .gys-kok-satir{display:block;font-weight:700;margin-top:3pt;}
-.gys-soru-alinti{font-weight:400;}
+.gys-alinti,.gys-soru-alinti{font-weight:400;}
 .gys-bosluk{white-space:nowrap;font-weight:700;letter-spacing:.5pt;}
 .rk-siklar{list-style:none;margin:0;padding:0 0 0 16pt;}
 .rk-siklar li{display:grid;grid-template-columns:16pt 1fr;margin:1pt 0;text-align:justify;hyphens:auto;}
@@ -421,72 +421,193 @@ export function rastgeleSoruKitapcikHtml(
   };
 }
 
-
-export interface KitapcikKaydi {
-  kanun: string;
+// ---------------------------------------------------------------------------
+// Deneme kitapçığı (kullanıcı isteği 02.12.2026): ÖDSGM'nin 30.11.2025 Adalet Bakanlığı GYS kitapçıklarındaki
+// düzen örnek alınır: kapakta kitapçık türü, grup kutusu, aday bilgisi, konular çizelgesi ve iki açıklama kutusu;
+// iç sayfalarda üstte ortalı başlık ve sağda kitapçık harfi, açık mavi çizgiyle ayrılmış iki sütun, kalın soru
+// kökü, "A)" şıklar ve altta sayfa numarası; son sayfada "1. E" biçiminde cevap anahtarı. Kurum logosu, mühür
+// ve resmî kurum adları kullanılmaz; kapakta belgenin resmî olmadığı yazılır. Her sayfanın altında site adresi
+// (gys.657.com.tr) yazar (kullanıcı isteği 02.12.2026); ekran önizlemesinde aynı bilgi belge sonunda görünür.
+// ---------------------------------------------------------------------------
+export interface DenemeKitapcikAyar {
+  /** Kapaktaki sağ kutu ve iç sayfa başlığı, ör. "Yazı İşleri Müdürü" ya da "Türkiye Cumhuriyeti Anayasası". */
   baslik: string;
-  altBaslik: string;
-  maddeler: { baslik: string; ozet: string }[];
+  /** Kapakta mavi başlığın altındaki yol, ör. "Yazı İşleri Müdürü › Ortak Sınav Konuları". */
+  yol?: string;
+  /** YYYY-AA-GG */
+  tarih: string;
+  sureDk: number;
+  /** Ders sırası ve kısa adları; sorular bu sırayla gruplanır. */
+  dersler: { kanun: string; ad: string }[];
 }
 
-export function calismaKitabiHtml(
-  kitapciklar: KitapcikKaydi[],
-  kartlar: KartKaydi[],
-  sureler: SureKaydi[],
-  baglam: BelgeBaglam
-): string {
-  if (!kitapciklar.length && !kartlar.length && !sureler.length) {
-    return kabuk(`${baglam.kategoriAd} — Çalışma Kitabı`, baglam, `<div class="uyari">Bu kategori için henüz derlenmiş çalışma kitabı içeriği bulunmamaktadır.</div>`);
-  }
-  const icindekiler = kitapciklar.length
-    ? `<div class="uyari"><strong>İçindekiler (${kitapciklar.length} ders · ${kartlar.length} hatırlatma kartı · ${sureler.length} süre):</strong> ${kitapciklar.map((k, i) => `${i + 1}. ${esc(k.baslik)}`).join(' · ')}</div>`
-    : '';
-  const bolumlerHtml = kitapciklar
-    .map(
-      (k, i) => `<section style="margin-bottom:18px;break-inside:avoid;">
-        <h2 style="font-size:15px;border-bottom:1.5px solid #172D4B;padding-bottom:4px;margin:14px 0 8px;">${i + 1}. ${esc(k.baslik)}</h2>
-        <p style="font-size:12px;color:#475569;margin:0 0 8px;">${esc(k.altBaslik)}</p>
-        ${k.maddeler
-          .map(
-            (m) => `<div style="margin:0 0 8px;padding:8px 10px;border:1px solid #dbe2ec;border-radius:6px;">
-              <strong style="font-size:12.5px;display:block;margin-bottom:3px;">${esc(m.baslik)}</strong>
-              <p style="margin:0;font-size:12px;line-height:1.55;text-align:justify;">${esc(m.ozet)}</p>
-            </div>`
-          )
-          .join('')}
-      </section>`
-    )
-    .join('');
-  const kartlarEk = kartlar.length
-    ? `<h2 style="font-size:15px;border-bottom:1.5px solid #172D4B;padding-bottom:4px;margin:18px 0 8px;">Kritik Hatırlatma Kartları (${kartlar.length})</h2>
-       <div class="kartlar">${kartlar.map((k) => `<article class="kart"><h3>${esc(k.baslik)}</h3><div class="kart__ipucu">${esc(k.ipucu)}</div><p class="kart__acilim">${esc(k.acilim)}</p><p class="kart__kaynak">${esc(k.kaynak)}</p></article>`).join('')}</div>`
-    : '';
-  return kabuk(`${baglam.kategoriAd} — Çalışma Kitabı`, baglam, `${icindekiler}${bolumlerHtml}${kartlarEk}`);
+const DENEME_CSS = `
+@page{size:A4;margin:16mm 14mm 16mm 14mm;
+  @top-center{font:700 11pt Arial,Helvetica,sans-serif;color:#1d8fd1;}
+  @top-right{content:"A";font:700 18pt Arial,Helvetica,sans-serif;color:#1d8fd1;}
+  @bottom-center{content:counter(page);font:700 10pt Arial,Helvetica,sans-serif;color:#000;}
+  @bottom-left{content:"gys.657.com.tr";font:700 8.5pt Arial,Helvetica,sans-serif;color:#1d8fd1;}
+  @bottom-right{content:"657.com.tr | GYS";font:400 8.5pt Arial,Helvetica,sans-serif;color:#444;}}
+@page:first{@top-center{content:none;}@top-right{content:none;}@bottom-center{content:none;}}
+*{box-sizing:border-box;}
+body{margin:0;color:#000;background:#fff;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-size:10pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.dk-kapak{break-after:page;page-break-after:always;position:relative;min-height:262mm;padding-top:6mm;display:flex;flex-direction:column;}
+.dk-kapak::before{content:"";position:absolute;inset:-16mm -14mm auto;height:58mm;background:#e3f2fb;border-bottom-left-radius:50% 22mm;border-bottom-right-radius:50% 22mm;z-index:-1;}
+.dk-ust{display:grid;grid-template-columns:38mm 1fr 38mm;align-items:center;gap:6mm;}
+.dk-tur,.dk-grup{border:1pt solid #1d8fd1;border-radius:50%;aspect-ratio:1.35;display:grid;place-content:center;text-align:center;color:#1d8fd1;font-weight:700;background:#fff;padding:2mm;}
+.dk-tur small{font-size:8.5pt;letter-spacing:.3pt;}
+.dk-tur b{font-size:34pt;line-height:1;}
+.dk-grup{font-size:10pt;line-height:1.3;}
+.dk-marka{text-align:center;font-weight:700;font-size:10pt;line-height:1.35;}
+.dk-marka b{display:block;font-size:13pt;color:#c8102e;}
+.dk-ad{text-align:center;color:#1d8fd1;font-weight:700;margin:9mm 0 6mm;}
+.dk-ad p{margin:0;font-size:11pt;text-transform:uppercase;}
+.dk-ad .dk-tarih{font-size:14pt;margin-top:1mm;}
+.dk-aday{display:grid;grid-template-columns:52mm 1fr;row-gap:4mm;font-size:9pt;font-weight:700;margin:0 6mm 5mm;}
+.dk-aday span:nth-child(even){border-bottom:1pt dotted #000;}
+.dk-tablo{width:100%;border-collapse:collapse;font-size:9pt;margin:0 0 5mm;}
+.dk-tablo th,.dk-tablo td{border:.8pt solid #555;padding:1.6mm 2mm;}
+.dk-tablo th{background:#e3f2fb;font-weight:700;text-align:center;}
+.dk-tablo td{font-weight:700;}
+.dk-tablo td.o{text-align:center;}
+.dk-kutu{border:.8pt solid #555;background:#f1f8fd;margin:0 0 4mm;padding:2.5mm 4mm;font-size:8.6pt;}
+.dk-kutu h2{margin:0 0 1.5mm;font-size:9pt;text-align:center;}
+.dk-kutu ol{margin:0;padding-left:5mm;}
+.dk-kutu li{margin:0 0 .6mm;text-align:justify;}
+.dk-alt{margin-top:auto;text-align:center;font-size:9pt;font-weight:700;}
+.dk-alt small{display:block;margin-top:1.5mm;font-weight:400;font-size:7.5pt;color:#444;}
+.dk-site{display:none;}
+.dk-sorular{column-count:2;column-gap:12mm;column-rule:1.6pt solid #7cc4ec;}
+.dk-ders{column-span:all;margin:0 0 3mm;padding:1.2mm 0;border-bottom:.8pt solid #1d8fd1;color:#1d8fd1;font-size:9.5pt;font-weight:700;text-transform:uppercase;}
+.dk-ders:not(:first-child){margin-top:4mm;}
+.dk-soru{break-inside:avoid;page-break-inside:avoid;margin:0 0 7mm;}
+.dk-kok{display:grid;grid-template-columns:7mm 1fr;margin:0 0 2.5mm;font-weight:700;}
+.dk-kok p{margin:0;text-align:left;}
+.gys-vurgu{font-weight:700;text-decoration:underline;text-underline-offset:2pt;text-decoration-thickness:1pt;}
+.gys-oncul{display:block;font-weight:400;margin-bottom:2pt;}
+.gys-kok-satir{display:block;font-weight:700;margin-top:2pt;}
+.gys-alinti,.gys-soru-alinti{font-weight:400;}
+.gys-bosluk{white-space:nowrap;font-weight:700;letter-spacing:.5pt;}
+.dk-siklar{list-style:none;margin:0;padding:0 0 0 7mm;}
+.dk-siklar li{display:grid;grid-template-columns:6mm 1fr;margin:0 0 .8mm;}
+.dk-anahtar{break-before:page;page-break-before:always;}
+.dk-anahtar h2{margin:0 0 6mm;text-align:center;font-size:10.5pt;line-height:1.45;}
+.dk-anahtar ol{column-count:5;column-gap:6mm;margin:0;padding:0;list-style:none;font-size:10pt;font-weight:700;}
+.dk-anahtar li{break-inside:avoid;margin:0 0 1.2mm;}
+.dk-aciklama{break-before:page;page-break-before:always;}
+.dk-aciklama h2{margin:0 0 4mm;font-size:10.5pt;text-align:center;}
+.dk-aciklama div{column-count:2;column-gap:10mm;column-rule:.8pt solid #7cc4ec;font-size:8.8pt;}
+.dk-aciklama p{margin:0 0 2.5mm;text-align:justify;break-inside:avoid;}
+@media screen{.dk-site{display:flex;justify-content:space-between;margin-top:8mm;padding-top:2mm;border-top:.8pt solid #7cc4ec;font-size:8.5pt;color:#1d8fd1;font-weight:700;}body{max-width:210mm;margin:0 auto;padding:10mm 12mm;}.dk-kapak{min-height:auto;}.dk-kapak::before{inset:-10mm -12mm auto;}.dk-sorular{margin-top:8mm;}}
+@media screen and (max-width:640px){.dk-sorular,.dk-aciklama div{column-count:1;}.dk-ust{grid-template-columns:1fr 1fr;}.dk-marka{grid-column:1/-1;order:-1;}.dk-anahtar ol{column-count:3;}}
+`;
+
+/** CSS dizgesi içinde güvenli metin (sayfa kenar kutusu başlığı). */
+const cssMetin = (s: string) => s.replace(/[\\"]/g, (h) => `\\${h}`).replace(/[\n\r<>]/g, ' ');
+
+const tarihTr = (iso: string) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+};
+
+/** Seçilen soruları ders sırasına göre gruplar; kitapçıkta numara bu sıraya göre verilir. */
+export function denemeSorulariniSirala(sorular: HazirSoru[], dersler: { kanun: string }[]): HazirSoru[] {
+  const sira = new Map(dersler.map((d, i) => [d.kanun, i]));
+  return sorular
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => (sira.get(a.s.soru.kanun) ?? 999) - (sira.get(b.s.soru.kanun) ?? 999) || a.i - b.i)
+    .map((x) => x.s);
 }
 
-export function calismaNotlariHtml(
-  kitapciklar: KitapcikKaydi[],
-  kartlar: KartKaydi[],
-  baglam: BelgeBaglam
-): string {
-  if (!kitapciklar.length && !kartlar.length) {
-    return kabuk(`${baglam.kategoriAd} — Kısa Çalışma Notları`, baglam, `<div class="uyari">Bu kategori için henüz derlenmiş kısa çalışma notu bulunmamaktadır.</div>`);
+export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): string {
+  const sorular = denemeSorulariniSirala(girdi, a.dersler);
+  const n = sorular.length;
+  const dersAd = new Map(a.dersler.map((d) => [d.kanun, d.ad]));
+  const gruplar: { kanun: string; ad: string; adet: number }[] = [];
+  for (const s of sorular) {
+    const son = gruplar.at(-1);
+    if (son && son.kanun === s.soru.kanun) son.adet++;
+    else gruplar.push({ kanun: s.soru.kanun, ad: dersAd.get(s.soru.kanun) ?? s.soru.kanun, adet: 1 });
   }
-  const notlar = kitapciklar
+  const tabloSatirlari = gruplar
     .map(
-      (k) => `<section style="margin-bottom:14px;">
-        <h2 style="font-size:14px;margin:10px 0 6px;color:#172D4B;">▪ ${esc(k.baslik)}</h2>
-        <ul style="margin:0;padding-left:18px;font-size:11.5px;line-height:1.55;">
-          ${k.maddeler.map((m) => `<li style="margin-bottom:4px;"><strong>${esc(m.baslik)}:</strong> ${esc(m.ozet)}</li>`).join('')}
-        </ul>
-      </section>`
+      (g, i) =>
+        `<tr><td>${esc(g.ad)}</td><td class="o">${g.adet}</td>${
+          i === 0 ? `<td class="o" rowspan="${gruplar.length}">${n}</td><td class="o" rowspan="${gruplar.length}">${a.sureDk}</td>` : ''
+        }</tr>`
     )
     .join('');
-  const sifreler = kartlar.length
-    ? `<section style="margin-top:14px;"><h2 style="font-size:14px;margin:10px 0 6px;color:#172D4B;">▪ Hızlı Hafıza Kodları &amp; Şifreler (${kartlar.length})</h2>
-       <ul style="margin:0;padding-left:18px;font-size:11.5px;line-height:1.5;">
-         ${kartlar.map((k) => `<li style="margin-bottom:4px;"><strong>${esc(k.baslik)} (${esc(k.ipucu)}):</strong> ${esc(k.acilim)} <em>[${esc(k.kaynak)}]</em></li>`).join('')}
-       </ul></section>`
-    : '';
-  return kabuk(`${baglam.kategoriAd} — Kısa Çalışma Notları`, baglam, `${notlar}${sifreler}`);
+  let no = 0;
+  const govde = gruplar
+    .map((g) => {
+      const bloklar = sorular
+        .filter((s) => s.soru.kanun === g.kanun)
+        .map((item) => {
+          no++;
+          return `<div class="dk-soru"><div class="dk-kok"><span>${no}.</span><p>${soruMetniHtml(item.soru.soru)}</p></div><ul class="dk-siklar">${item.siklar
+            .map((s) => `<li><span>${s.harf})</span><span>${esc(s.metin)}</span></li>`)
+            .join('')}</ul></div>`;
+        })
+        .join('');
+      return `${gruplar.length > 1 ? `<h2 class="dk-ders">${esc(g.ad)}</h2>` : ''}${bloklar}`;
+    })
+    .join('\n');
+  const anahtar = sorular.map((s, i) => `<li>${i + 1}.&nbsp; ${s.dogruHarfler.join(',')}</li>`).join('');
+  const aciklamalar = sorular
+    .map((item, i) => {
+      const dayanak = (item.soru.madde || '').replace(/https?:\/\/\S+/gi, '').replace(/\s{2,}/g, ' ').trim();
+      return `<p><b>${i + 1}. ${item.dogruHarfler.join(',')}</b>${dayanak ? ` (${esc(dayanak)})` : ''} ${esc((item.soru.aciklama || '').trim())}</p>`;
+    })
+    .join('');
+  const ust = (a.yol || a.baslik).toLocaleUpperCase('tr-TR');
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(a.baslik)} Deneme Kitapçığı | 657.com.tr | GYS</title>
+<style>${DENEME_CSS}@page{@top-center{content:"${cssMetin(a.baslik.toLocaleUpperCase('tr-TR'))}";}}@page:first{@top-center{content:none;}}</style>
+</head>
+<body>
+<section class="dk-kapak">
+  <div class="dk-ust">
+    <div class="dk-tur"><small>KİTAPÇIK TÜRÜ</small><b>A</b></div>
+    <div class="dk-marka"><b>657.com.tr | GYS</b>GÖREVDE YÜKSELME VE<br>UNVAN DEĞİŞİKLİĞİ ÇALIŞMA PLATFORMU</div>
+    <div class="dk-grup">${esc(a.baslik.toLocaleUpperCase('tr-TR'))}</div>
+  </div>
+  <div class="dk-ad">
+    <p>${esc(ust)}</p>
+    <p>DENEME SINAVI SORU KİTAPÇIĞI</p>
+    <p class="dk-tarih">${esc(tarihTr(a.tarih))}</p>
+  </div>
+  <div class="dk-aday"><span>Adayın Adı ve Soyadı</span><span>:</span><span>Aday Numarası</span><span>:</span></div>
+  <table class="dk-tablo"><thead><tr><th>KONULAR</th><th>SORU SAYISI</th><th>TOPLAM SORU SAYISI</th><th>SINAV SÜRESİ (DAKİKA)</th></tr></thead><tbody>${tabloSatirlari}</tbody></table>
+  <div class="dk-kutu"><h2>ADAYLARIN DİKKATİNE!</h2><ol>
+    <li>Bu deneme <b>${n}</b> sorudan oluşur ve süresi <b>${a.sureDk}</b> dakikadır. Süreyi başlamadan önce bir saatle tutunuz.</li>
+    <li>Gerçek sınav koşullarına alışmak için deneme süresince telefon, not ve kaynak kullanmayınız.</li>
+    <li>Süre bittiğinde kalemi bırakınız; cevaplarınızı son sayfadaki cevap anahtarıyla karşılaştırınız.</li>
+  </ol></div>
+  <div class="dk-kutu"><h2>CEVAP KÂĞIDI VE SORU KİTAPÇIĞI İLE İLGİLİ AÇIKLAMALAR</h2><ol>
+    <li>Her sorunun <b>BEŞ</b> seçeneğinden sadece biri doğrudur.</li>
+    <li>Cevaplarınızı ayrı bir kâğıda, soru numarasını dikkate alarak işaretleyiniz.</li>
+    <li><b>Yanlış cevaplar dikkate alınmadan yalnızca doğru cevaplar üzerinden puanlama yapılır.</b></li>
+    <li>Cevap anahtarı kitapçığın son sayfasındadır; dayanak ve açıklamalar cevap anahtarından sonra yer alır.</li>
+    <li>Sorular 20.08.2025 PGM ilanındaki mevzuat sürümüne göre hazırlanmıştır. Mevzuatın güncelliğini mevzuat.gov.tr üzerinden kontrol ediniz.</li>
+  </ol></div>
+  <p class="dk-alt">BAŞLAYINIZ DENMEDEN SORU KİTAPÇIĞINI AÇMAYINIZ.<small>Bu kitapçık gys.657.com.tr soru havuzundan çalışma amacıyla üretilmiştir; resmî sınav belgesi değildir.</small></p>
+</section>
+<main class="dk-sorular">
+${govde}
+</main>
+<section class="dk-anahtar">
+<h2>657.com.tr | GYS DENEME SINAVI<br>${esc(ust)}<br>A SORU KİTAPÇIĞI CEVAP ANAHTARI</h2>
+<ol>${anahtar}</ol>
+</section>
+<section class="dk-aciklama">
+<h2>DAYANAK VE AÇIKLAMALAR</h2>
+<div>${aciklamalar}</div>
+</section>
+<footer class="dk-site"><span>gys.657.com.tr</span><span>657.com.tr | GYS</span></footer>
+</body>
+</html>`;
 }

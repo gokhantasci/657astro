@@ -105,6 +105,7 @@ export function sihirbazKur(a: SihirbazAyar) {
       ${ozet ? `<div class="gys-sihirbaz__ozet" role="status">${esc(ozet)}</div>` : ''}
       <div class="gys-sihirbaz__alt">
         <button type="button" class="btn btn--quiet" data-sh-onceki ${adim === 0 ? 'disabled' : ''}>← Geri</button>
+        ${adim > 0 ? '<button type="button" class="gys-metin-btn" data-sh-sifirla>Seçimi sıfırla</button>' : ''}
         <button type="button" class="btn" data-sh-devam ${yol[adim] ? '' : 'disabled'}>${yaprak || tamamiSecili ? 'Seçimi tamamla' : 'Devam →'}</button>
       </div>`;
 
@@ -150,7 +151,13 @@ export function sihirbazKur(a: SihirbazAyar) {
     const t = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!t) return;
     if (t.dataset.shSec !== undefined) sec(t.dataset.shSec);
-    else if (t.dataset.shGeri !== undefined) {
+    else if (t.hasAttribute('data-sh-sifirla')) {
+      yol = [];
+      adim = 0;
+      sorgu = '';
+      ciz();
+      ic.querySelector<HTMLElement>('[data-sh-sec]')?.focus();
+    } else if (t.dataset.shGeri !== undefined) {
       adim = Number(t.dataset.shGeri);
       sorgu = '';
       ciz();

@@ -34,7 +34,7 @@ const sinavlar = gysSinavlar.filter((s) => {
 });
 const bolumler = [...new Set(konu.bolumler.map(bolumAd))];
 
-const title = `${konu.kisa} GYS Soruları ve Konu Özeti (${konu.no}. Konu) | gys.657.com.tr`;
+const title = `${konu.kisa} GYS Soruları ve Konu Özeti (${konu.no}. Konu) | 657.com.tr | GYS`;
 const description = dogrudan.length
   ? `${konu.ad}: görevde yükselme sınavı için ${dogrudan.length} soru, açıklamalı cevaplar ve mevzuat.gov.tr bağlantısı.`
   : `${konu.ad}: görevde yükselme sınavında ${konu.grup === 'ortak' ? 'ortak' : 'alan'} konusu; hangi sınavlarda sorulduğu, çalışma bölümü ve resmî mevzuat bağlantısı.`;

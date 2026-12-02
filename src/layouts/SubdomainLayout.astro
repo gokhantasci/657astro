@@ -89,8 +89,7 @@ const navAktif = (href: string) =>
   (href === '/konular/' && aktifYol.startsWith('/konu/')) ||
   (href === '/sorular/' && aktifYol.startsWith('/soru/')) ||
   (href === '/sinavlar/' && aktifYol.startsWith('/sinav/')) ||
-  (href === '/#konular' && aktifYol.startsWith('/konu')) ||
-  (href === '/#kaynaklar' && /^\/(soru|sorular|sinav|sinavlar|mulakat|canli-sinav|studyo|ilanlar)\//.test(aktifYol));
+  (href === '/#konular' && aktifYol.startsWith('/konu'));
 const socialImage = 'https://657.com.tr/paylasim.png';
 ---
 <!doctype html>

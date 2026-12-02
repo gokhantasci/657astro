@@ -43,6 +43,7 @@ export interface OkumaAyar {
   kanunKisa: (id: string) => string;
   /** Seçili sınavın bölümleri; boşsa bütün içerik. */
   bolumler: () => Set<string>;
+  kapsamId: () => string | undefined;
   konum: Record<string, number>;
   kartTekrar: () => Set<string>;
   notKayitli: () => Set<string>;
@@ -96,7 +97,10 @@ export function okumaKur(a: OkumaAyar) {
     );
   }
 
-  const konumAnahtari = () => (tur === 'ozet' ? `ozet:${kitapId}` : `${tur}:${kanun || 'tumu'}`);
+  const konumAnahtari = () => {
+    const id = a.kapsamId();
+    return tur === 'ozet' ? `ozet:${kitapId}` : `${id ? `${id}:` : ''}${tur}:${kanun || 'tumu'}`;
+  };
 
   function kanunlar(): string[] {
     const v = a.veri();
@@ -113,7 +117,10 @@ export function okumaKur(a: OkumaAyar) {
     if (!liste.length) {
       if (tur === 'kart' && yalnizListem) return '<p class="gys-ipucu">Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.</p>';
       if (tur === 'not' && yalnizListem) return '<p class="gys-ipucu">Kaydettiğin not yok.</p>';
-      return '<p class="gys-ipucu">Bu süzgeçle içerik bulunamadı.</p>';
+      const mesaj = a.kapsamId() && !sorgu && !kanun
+        ? 'Bu kategoriye henüz uygun içerik eklenmedi.'
+        : 'Bu süzgeçle içerik bulunamadı.';
+      return `<p class="gys-ipucu">${mesaj}</p>`;
     }
     const o = liste[idx];
     if (tur === 'ozet') {
