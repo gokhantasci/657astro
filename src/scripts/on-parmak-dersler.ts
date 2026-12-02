@@ -1,5 +1,5 @@
 import { platformSayacYenile } from './platform-sayac';
-import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
+import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
 import { kronometreSesiCal } from '../lib/onparmak-ses';
 
 interface Seviye {
@@ -533,10 +533,48 @@ const PARMAK: Record<number, string> = {
 };
 
 const PROG_KEY = '657:onparmak:ders-ilerleme';
+const ANALIZ_KEY = '657:onparmak:ders-analiz:v1';
 const STATS_KEY = '657:onparmak:metin-istatistik';
 const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
 interface DersKaydi { yildiz: number; enIyiDks: number; dogruluk: number; deneme?: number; sonTarih?: string; }
 interface YerelDersSayacKaydi { id: string; gun: string; metinId: string; }
+interface TusIstatistik { dogru: number; hata: number; toplamMs: number; msAdet: number; }
+interface DuzenAnaliz {
+  toplamVurus: number;
+  toplamHata: number;
+  toplamMs: number;
+  msAdet: number;
+  enYuksekDks: number;
+  oturumSayisi: number;
+  tuslar: Record<string, TusIstatistik>;
+  parmaklar: Record<string, TusIstatistik>;
+}
+type AnalizDepo = Record<'f' | 'q' | 'e', DuzenAnaliz>;
+
+function bosDuzenAnaliz(): DuzenAnaliz {
+  return { toplamVurus: 0, toplamHata: 0, toplamMs: 0, msAdet: 0, enYuksekDks: 0, oturumSayisi: 0, tuslar: {}, parmaklar: {} };
+}
+
+function analizOku(): AnalizDepo {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ANALIZ_KEY) || '{}') as Partial<AnalizDepo>;
+    return {
+      f: { ...bosDuzenAnaliz(), ...(raw.f || {}), tuslar: { ...(raw.f?.tuslar || {}) }, parmaklar: { ...(raw.f?.parmaklar || {}) } },
+      q: { ...bosDuzenAnaliz(), ...(raw.q || {}), tuslar: { ...(raw.q?.tuslar || {}) }, parmaklar: { ...(raw.q?.parmaklar || {}) } },
+      e: { ...bosDuzenAnaliz(), ...(raw.e || {}), tuslar: { ...(raw.e?.tuslar || {}) }, parmaklar: { ...(raw.e?.parmaklar || {}) } },
+    };
+  } catch {
+    return { f: bosDuzenAnaliz(), q: bosDuzenAnaliz(), e: bosDuzenAnaliz() };
+  }
+}
+
+function analizYaz(depo: AnalizDepo) {
+  try {
+    localStorage.setItem(ANALIZ_KEY, JSON.stringify(depo));
+  } catch {
+    /* geç */
+  }
+}
 
 const root = document.querySelector<HTMLElement>('[data-dersler]');
 if (root) {
@@ -568,6 +606,13 @@ if (root) {
   const elKb = root.querySelector<HTMLElement>('[data-d-kb]')!;
   const elSonuc = root.querySelector<HTMLElement>('[data-d-sonuc]')!;
   const elSifirla = root.querySelector<HTMLButtonElement>('[data-d-sifirla]')!;
+  const elBastanBasla = root.querySelector<HTMLButtonElement>('[data-d-bastan-basla]');
+  const elAnalizDuzen = root.querySelector<HTMLElement>('[data-d-analiz-duzen]');
+  const elAnalizOzet = root.querySelector<HTMLElement>('[data-d-analiz-ozet]');
+  const elAnalizYorum = root.querySelector<HTMLElement>('[data-d-analiz-yorum]');
+  const elParmakListe = root.querySelector<HTMLElement>('[data-d-parmak-liste]');
+  const elTusListe = root.querySelector<HTMLElement>('[data-d-tus-liste]');
+  const elZayifPratikBtn = root.querySelector<HTMLButtonElement>('[data-d-zayif-pratik]');
   const elKbToggle = root.querySelector<HTMLButtonElement>('[data-d-kb-toggle]');
   const elSesToggle = root.querySelector<HTMLButtonElement>('[data-d-ses-toggle]');
   const elSaatToggle = root.querySelector<HTMLButtonElement>('[data-d-saat-toggle]');
@@ -681,7 +726,149 @@ if (root) {
   let konum = 0;
   let hata = 0;
   let baslangic = 0;
+  let sonVurusMs = 0;
   let seviyeSayildi = false;
+
+  function parmakBul(harf: string): number {
+    const kucuk = harf === ' ' ? ' ' : harf.toLocaleLowerCase('tr-TR');
+    const kb = duzen === 'q' ? KB_Q : duzen === 'e' ? KB_E : KB_F;
+    for (const row of kb) {
+      for (const tus of row) {
+        if (tus.ch === kucuk) return tus.p;
+      }
+    }
+    return 0;
+  }
+
+  function vurusAnalizKaydet(hedefHarf: string, dogruMu: boolean, gecikmeMs: number) {
+    const kucuk = hedefHarf === ' ' ? ' ' : hedefHarf.toLocaleLowerCase('tr-TR');
+    const depo = analizOku();
+    const a = depo[duzen];
+    a.toplamVurus += 1;
+    if (!dogruMu) a.toplamHata += 1;
+    const gecerliMs = dogruMu && gecikmeMs >= 40 && gecikmeMs <= 2500;
+    if (gecerliMs) {
+      a.toplamMs += gecikmeMs;
+      a.msAdet += 1;
+    }
+
+    if (kucuk !== ' ') {
+      const tk = a.tuslar[kucuk] || { dogru: 0, hata: 0, toplamMs: 0, msAdet: 0 };
+      if (dogruMu) tk.dogru += 1;
+      else tk.hata += 1;
+      if (gecerliMs) {
+        tk.toplamMs += gecikmeMs;
+        tk.msAdet += 1;
+      }
+      a.tuslar[kucuk] = tk;
+      if (!dogruMu) zayifTuslarV2Kaydet(localStorage, duzen, [{ tus: kucuk, hata: 1 }]);
+    }
+
+    const p = parmakBul(kucuk);
+    if (p > 0) {
+      const pk = a.parmaklar[String(p)] || { dogru: 0, hata: 0, toplamMs: 0, msAdet: 0 };
+      if (dogruMu) pk.dogru += 1;
+      else pk.hata += 1;
+      if (gecerliMs) {
+        pk.toplamMs += gecikmeMs;
+        pk.msAdet += 1;
+      }
+      a.parmaklar[String(p)] = pk;
+    }
+
+    analizYaz(depo);
+  }
+
+  function analizCiz() {
+    if (!elAnalizOzet || !elParmakListe || !elTusListe || !elAnalizYorum) return;
+    const a = analizOku()[duzen];
+    const duzenAd = duzen === 'q' ? 'Türkçe Q Klavye' : duzen === 'e' ? 'TSE TS 13771 E Klavye' : 'TS 2117 F Klavye';
+    if (elAnalizDuzen) elAnalizDuzen.textContent = duzenAd;
+
+    const dogruVurus = Math.max(0, a.toplamVurus - a.toplamHata);
+    const isabet = a.toplamVurus > 0 ? Math.round((dogruVurus / a.toplamVurus) * 100) : 100;
+    const ortMs = a.msAdet > 0 ? Math.round(a.toplamMs / a.msAdet) : 0;
+
+    elAnalizOzet.innerHTML = `
+      <div class="dr-analiz__kpi"><span>Birikmiş Vuruş</span><strong>${a.toplamVurus.toLocaleString('tr-TR')}</strong><small>${a.oturumSayisi} tamamlanan seviye</small></div>
+      <div class="dr-analiz__kpi"><span>Ort. Tepki Süresi</span><strong>${ortMs ? `${ortMs} ms` : '—'}</strong><small>${ortMs ? (ortMs <= 210 ? 'Akıcı tempo' : ortMs <= 320 ? 'Gelişiyor' : 'Hızlanabilir') : 'Veri bekleniyor'}</small></div>
+      <div class="dr-analiz__kpi"><span>En Yüksek Hız</span><strong>${a.enYuksekDks ? `${a.enYuksekDks} DKS` : '—'}</strong><small>${duzenAd}</small></div>
+      <div class="dr-analiz__kpi"><span>Genel Doğruluk</span><strong>%${isabet}</strong><small>${a.toplamHata.toLocaleString('tr-TR')} toplam hata</small></div>
+    `;
+
+    if (a.toplamVurus < 5) {
+      elAnalizYorum.textContent =
+        'Derslerde yazmaya başladıkça her parmağınızın ortalama tepki süresi (ms) ve hata yaptığınız tuşlar burada otomatik birikir.';
+      elParmakListe.innerHTML = '<p class="dr-analiz__bos">Henüz yeterli parmak verisi yok. Yukarıdaki dersten birkaç satır yazın.</p>';
+      elTusListe.innerHTML = '<p class="dr-analiz__bos">Hatalı veya yavaş bastığınız tuşlar burada listelenecek.</p>';
+      if (elZayifPratikBtn) elZayifPratikBtn.hidden = true;
+      return;
+    }
+
+    const parmakSatirlari = Object.entries(PARMAK)
+      .map(([no, ad]) => {
+        const s = a.parmaklar[no];
+        const toplam = s ? s.dogru + s.hata : 0;
+        const ms = s && s.msAdet > 0 ? Math.round(s.toplamMs / s.msAdet) : 0;
+        const dog = toplam > 0 ? Math.round((s.dogru / toplam) * 100) : 100;
+        return { no: Number(no), ad, toplam, ms, dog, hata: s?.hata || 0 };
+      })
+      .filter((x) => x.toplam > 0)
+      .sort((x, y) => y.ms - x.ms || x.dog - y.dog);
+
+    const maxMs = Math.max(400, ...parmakSatirlari.map((x) => x.ms));
+    elParmakListe.innerHTML = parmakSatirlari
+      .map((p) => {
+        const yuzde = Math.min(100, Math.max(12, Math.round((p.ms / maxMs) * 100)));
+        const sinif = p.dog < 90 || p.ms > 340 ? 'yavas' : p.ms > 230 || p.dog < 96 ? 'orta' : 'iyi';
+        return `<div class="dr-parmak-satir">
+          <span class="dr-parmak-ad">${p.ad}</span>
+          <div class="dr-parmak-ray" title="${p.ad}: ${p.ms} ms, %${p.dog} doğruluk"><div class="dr-parmak-dolgu dr-parmak-dolgu--${sinif}" style="width:${yuzde}%"></div></div>
+          <span class="dr-parmak-veri"><strong>${p.ms || '—'} ms</strong> · %${p.dog}</span>
+        </div>`;
+      })
+      .join('');
+
+    const tusSatirlari = Object.entries(a.tuslar)
+      .map(([ch, s]) => {
+        const toplam = s.dogru + s.hata;
+        const ms = s.msAdet > 0 ? Math.round(s.toplamMs / s.msAdet) : 0;
+        const hataOrani = toplam > 0 ? s.hata / toplam : 0;
+        const skor = s.hata * 120 + hataOrani * 400 + ms * 0.5;
+        return { ch, hata: s.hata, toplam, ms, dog: Math.round((s.dogru / Math.max(1, toplam)) * 100), pAd: PARMAK[parmakBul(ch)] || '', skor };
+      })
+      .filter((x) => x.toplam >= 2 && (x.hata > 0 || x.ms > 260))
+      .sort((x, y) => y.skor - x.skor)
+      .slice(0, 8);
+
+    if (tusSatirlari.length > 0) {
+      elTusListe.innerHTML = tusSatirlari
+        .map(
+          (t) => `<div class="dr-tus-kart">
+            <div class="dr-tus-kart__ust">
+              <span class="dr-tus-kart__harf">${t.ch.toLocaleUpperCase('tr-TR')}</span>
+              <span class="dr-tus-kart__rozet">${t.hata > 0 ? `${t.hata} hata` : `${t.ms} ms`}</span>
+            </div>
+            <div class="dr-tus-kart__meta">%${t.dog} · ${t.ms ? `${t.ms} ms` : '—'}</div>
+            <div class="dr-tus-kart__meta">${t.pAd}</div>
+          </div>`
+        )
+        .join('');
+      if (elZayifPratikBtn) elZayifPratikBtn.hidden = false;
+    } else {
+      elTusListe.innerHTML = '<p class="dr-analiz__bos">Harika! Şu ana kadar belirgin hatalı veya yavaş tuşunuz yok.</p>';
+      if (elZayifPratikBtn) elZayifPratikBtn.hidden = true;
+    }
+
+    const enYavasParmak = parmakSatirlari[0];
+    const enZayifTuslar = tusSatirlari.slice(0, 3).map((t) => t.ch.toLocaleUpperCase('tr-TR')).join(', ');
+    elAnalizYorum.innerHTML =
+      enYavasParmak && enZayifTuslar
+        ? `<strong>Gelişim Önerisi:</strong> En yavaş çalışan parmağınız <strong>${enYavasParmak.ad}</strong> (${enYavasParmak.ms} ms · %${enYavasParmak.dog}). Özellikle <strong>${enZayifTuslar}</strong> tuşlarına odaklanmak genel hızınızı en hızlı şekilde artıracaktır.`
+        : enYavasParmak
+          ? `<strong>Gelişim Önerisi:</strong> <strong>${enYavasParmak.ad}</strong> parmağınız ortalama ${enYavasParmak.ms} ms ile diğer parmaklarınıza göre daha yavaş; bu parmağın tuşlarında düzenli tekrar yapın.`
+          : 'Dengeli bir parmak ritminiz var; bir sonraki derse geçerek hızınızı artırabilirsiniz.';
+  }
 
   function seviyeAnahtari(d: Ders, sIdx: number): string {
     return `${d.id}:s${sIdx + 1}`;
@@ -975,6 +1162,7 @@ if (root) {
     konum = 0;
     hata = 0;
     baslangic = 0;
+    sonVurusMs = 0;
     seviyeSayildi = false;
     elBaslik.textContent = `${aktifDers.baslik} — ${sev.ad}`;
     elAciklama.textContent = aktifDers.aciklama;
@@ -1011,15 +1199,21 @@ if (root) {
       basilanTus.classList.add('is-pressed');
       window.setTimeout(() => basilanTus.classList.remove('is-pressed'), 130);
     }
+    const simdiMs = performance.now();
     if (!baslangic) {
-      baslangic = performance.now();
+      baslangic = simdiMs;
       dersSaatBaslat();
     }
+    const gecikmeMs = sonVurusMs ? Math.round(simdiMs - sonVurusMs) : 0;
+    sonVurusMs = simdiMs;
 
-    if (son === aktifMetin[konum]) {
+    const beklenen = aktifMetin[konum];
+    if (son === beklenen) {
+      vurusAnalizKaydet(beklenen, true, gecikmeMs);
       konum++;
       dersTusSesiCal(true);
     } else {
+      vurusAnalizKaydet(beklenen, false, gecikmeMs);
       hata++;
       dersTusSesiCal(false);
       elHedef.classList.add('is-shake');
@@ -1033,11 +1227,17 @@ if (root) {
     elHata.textContent = String(hata);
     hedefCiz();
     siradakiVurgula();
+    if (konum % 5 === 0 || son !== beklenen) analizCiz();
 
     if (konum >= aktifMetin.length) {
       dersSaatDurdur();
       elGiris.disabled = true;
       ilerlemeKaydet(seviyeAnahtari(aktifDers, aktifSeviyeIdx), dks, dogruluk);
+      const aDepo = analizOku();
+      aDepo[duzen].oturumSayisi += 1;
+      aDepo[duzen].enYuksekDks = Math.max(aDepo[duzen].enYuksekDks, dks);
+      analizYaz(aDepo);
+      analizCiz();
       const yildiz = dogruluk >= 96 && dks >= 25 ? 3 : dogruluk >= 90 ? 2 : 1;
       const sonrakiVar = aktifSeviyeIdx + 1 < aktifDers.seviyeler.length;
       elSonuc.innerHTML = `<strong>Seviye Tamamlandı! ${'★'.repeat(yildiz)}${'☆'.repeat(3 - yildiz)}</strong> · Hız: ${dks} DKS · Doğruluk: %${dogruluk} · Hata: ${hata}${sonrakiVar ? ' <button type="button" class="btn btn--kucuk" data-d-sonraki style="margin-left:8px;">Sonraki Seviye →</button>' : ''}`;
@@ -1062,10 +1262,68 @@ if (root) {
       });
       kbCiz();
       dersSec(dersListesiAl(duzen)[0]);
+      analizCiz();
     })
   );
 
   elSifirla.addEventListener('click', () => seviyeYukle());
+  elBastanBasla?.addEventListener('click', () => {
+    const duzenAd = duzen === 'q' ? 'Q Klavye' : duzen === 'e' ? 'E Klavye' : 'F Klavye';
+    if (!window.confirm(`${duzenAd} için tüm ders ilerlemeniz, yıldızlarınız ve birikmiş tuş/parmak istatistikleriniz sıfırlanıp Ders 1'den başlansın mı?`)) {
+      return;
+    }
+    const prog = ilerlemeOku();
+    for (const key of Object.keys(prog)) {
+      if (key.startsWith(`${duzen}-`)) delete prog[key];
+    }
+    try {
+      localStorage.setItem(PROG_KEY, JSON.stringify(prog));
+    } catch {
+      /* geç */
+    }
+    const aDepo = analizOku();
+    aDepo[duzen] = bosDuzenAnaliz();
+    analizYaz(aDepo);
+    dersSec(dersListesiAl(duzen)[0]);
+    analizCiz();
+  });
+
+  elZayifPratikBtn?.addEventListener('click', () => {
+    const a = analizOku()[duzen];
+    const zayiflar = Object.entries(a.tuslar)
+      .filter(([, s]) => s.hata > 0 || (s.msAdet > 0 && s.toplamMs / s.msAdet > 260))
+      .sort(([, x], [, y]) => y.hata * 120 + (y.msAdet ? y.toplamMs / y.msAdet : 0) - (x.hata * 120 + (x.msAdet ? x.toplamMs / x.msAdet : 0)))
+      .slice(0, 6)
+      .map(([ch]) => ch);
+    if (!zayiflar.length) return;
+    const bloklar: string[] = [];
+    for (let i = 0; i < 18; i++) {
+      let k = '';
+      for (let j = 0; j < 4; j++) {
+        k += zayiflar[(i + j * 2) % zayiflar.length];
+      }
+      bloklar.push(k);
+    }
+    dersSaatDurdur();
+    aktifMetin = bloklar.join(' ');
+    konum = 0;
+    hata = 0;
+    baslangic = 0;
+    sonVurusMs = 0;
+    seviyeSayildi = false;
+    elBaslik.textContent = `Özel Zayıf Tuş Pratiği (${zayiflar.map((c) => c.toLocaleUpperCase('tr-TR')).join(', ')})`;
+    elAciklama.textContent = 'En çok hata yaptığınız veya en yavaş bastığınız tuşlardan otomatik üretilen özel hız alıştırması.';
+    elDks.textContent = '0';
+    elDogruluk.textContent = '%100';
+    elHata.textContent = '0';
+    elSonuc.hidden = true;
+    elGiris.value = '';
+    elGiris.disabled = false;
+    hedefCiz();
+    siradakiVurgula();
+    elGiris.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    elGiris.focus();
+  });
   elDersAra?.addEventListener('input', () => listeCiz());
 
   elFiltreBtns.forEach((btn) =>
@@ -1099,4 +1357,5 @@ if (root) {
 
   kbCiz();
   dersSec(dersListesiAl(duzen)[0]);
+  analizCiz();
 }
