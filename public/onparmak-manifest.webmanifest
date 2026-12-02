@@ -1,16 +1,24 @@
 {
-  "name": "On Parmak · 657 — F & Q Klavye Uygulamalı Sınav Platformu",
-  "short_name": "On Parmak 657",
-  "description": "Adalet Bakanlığı zabıt kâtipliği, CTE ve HSK uygulamalı klavye sınavı simülatörü. 2019–2026 tüm resmî metinler ve F/Q dersler.",
+  "id": "https://onparmak.657.com.tr/",
+  "name": "657.com.tr | On Parmak — F, Q ve E Klavye Sınav Platformu",
+  "short_name": "657 On Parmak",
+  "description": "636 PGM, CTE, HSK, Yargıtay, Danıştay ve MEB Daktilografi metni; F, Q ve E (TS 13771) 30'ar ders, hız testi ve 5 klavye oyunu.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "landscape-primary",
-  "background_color": "#f3f5f8",
-  "theme_color": "#132036",
+  "orientation": "any",
+  "background_color": "#F6F8FC",
+  "theme_color": "#172D4B",
   "lang": "tr",
+  "categories": ["education", "productivity"],
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
-    { "src": "/logo.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Klavye Sınavı (3 dk)", "short_name": "Sınav", "url": "/sinav/" },
+    { "name": "Hız Testi (WPM/DKS)", "short_name": "Hız Testi", "url": "/hiz-testi/" },
+    { "name": "F / Q / E Dersleri", "short_name": "Dersler", "url": "/dersler/" },
+    { "name": "Klavye Oyunları", "short_name": "Oyunlar", "url": "/oyunlar/" }
   ]
 }

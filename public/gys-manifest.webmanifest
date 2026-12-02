@@ -1,16 +1,24 @@
 {
-  "name": "GYS · 657 — Görevde Yükselme ve İcra MY Sınav Platformu",
-  "short_name": "GYS 657",
-  "description": "Adalet Bakanlığı (PGM), CTE Görevde Yükselme, Ünvan Değişikliği ve İcra Müdür Yardımcılığı ücretsiz sınav platformu.",
+  "id": "https://gys.657.com.tr/",
+  "name": "657.com.tr | GYS — Görevde Yükselme & Ünvan Değişikliği Platformu",
+  "short_name": "657 GYS",
+  "description": "Adalet Bakanlığı 2025 PGM Görevde Yükselme (GYS) ve Ünvan Değişikliği (ÜDS) sınavları, 2.239 mülakat kart destesi, konu özetleri ve baskı kitapçıkları.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#f3f5f8",
-  "theme_color": "#132036",
+  "orientation": "any",
+  "background_color": "#F6F8FC",
+  "theme_color": "#172D4B",
   "lang": "tr",
+  "categories": ["education"],
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
-    { "src": "/logo.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Test Çöz", "short_name": "Çalış", "url": "/" },
+    { "name": "Mülakat Kart Destesi", "short_name": "Mülakat", "url": "/mulakat/" },
+    { "name": "Konular Dizini", "short_name": "Konular", "url": "/konular/" },
+    { "name": "Canlı Deneme Sınavı", "short_name": "Canlı Sınav", "url": "/canli-sinav/" }
   ]
 }

@@ -1,11 +1,21 @@
-const CACHE_NAME = '657-pwa-v1';
-const CORE_URLS = ['/', '/gys/', '/on-parmak/', '/on-parmak/dersler/', '/manifest.webmanifest'];
+const CACHE_NAME = '657-pwa-v2';
+
+function coreUrlsForHost(host) {
+  if (host.startsWith('onparmak.')) {
+    return ['/', '/sinav/', '/hiz-testi/', '/dersler/', '/onparmak-manifest.webmanifest'];
+  }
+  if (host.startsWith('gys.')) {
+    return ['/', '/sinavlar/', '/konular/', '/mulakat/', '/gys-manifest.webmanifest'];
+  }
+  return ['/', '/manifest.webmanifest'];
+}
 
 self.addEventListener('install', (event) => {
+  const urls = coreUrlsForHost(self.location.hostname || '');
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_URLS).catch(() => {}))
+      .then((cache) => cache.addAll(urls).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -27,10 +37,48 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/_657-servis/') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/modeller/')) {
     return;
   }
+
+  // 1) Değişmez derleme dosyaları (/_astro/ CSS, JS, WOFF2 fontlar): Cache-First (en hızlı tekrar açılış)
+  if (url.pathname.startsWith('/_astro/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // 2) Veri dosyaları (/veri/*.json): Stale-While-Revalidate (anında açılır, arka planda güncellenir)
+  if (url.pathname.startsWith('/veri/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        const ag = fetch(req)
+          .then((res) => {
+            if (res.ok) {
+              const clone = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || ag;
+      })
+    );
+    return;
+  }
+
+  // 3) HTML sayfaları ve diğer istekler: Network-First + çevrimdışı önbellek yedeği
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && (req.mode === 'navigate' || url.pathname.startsWith('/_astro/'))) {
+        if (res.ok && req.mode === 'navigate') {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
         }
