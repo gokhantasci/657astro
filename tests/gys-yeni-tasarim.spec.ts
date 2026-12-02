@@ -117,4 +117,36 @@ test.describe('657.com.tr | GYS — On Parmak Tasarım İkizi & Etkileşimli Öz
     await page.keyboard.press('Escape');
     await expect(page.locator('#gys-kisayol-modal')).toBeHidden();
   });
+
+  test('Merkezi Kapsam Motoru, Konu Merkezli Ana Ekran, 3/4 şık, Çalışma Kitabı/Notları ve Kaldığın Yerden Devam Et çalışır', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru');
+
+    // Konu Merkezli Ana Ekran: GENEL DERSLER ve MESLEĞE ÖZEL DERSLER görünür
+    await expect(page.locator('[data-gys-konu-merkezi]')).toContainText('GENEL DERSLER');
+    await expect(page.locator('[data-gys-konu-merkezi]')).toContainText('MESLEĞE ÖZEL DERSLER');
+
+    // Alt kategoriye gir ve geri dön (sınırsız derinlik + merkezi kapsam)
+    await page.locator('.gys-konu-kart[data-gys-kapsam-git]').first().click();
+    await expect(page.locator('[data-gys-kapsam-geri]')).toBeVisible();
+    await page.locator('[data-gys-kapsam-geri]').click();
+
+    // Çalışma Kitabı & Çalışma Notları PDF üretimi
+    await page.locator('[data-gys-belge="calisma-kitabi"]').click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('Çalışma Kitabı');
+    await page.locator('[data-gys-belge="calisma-notlari"]').click();
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('Kısa Çalışma Notları');
+
+    // 3 şıklı test başlat, yenile ve Kaldığın Yerden Devam Et'i doğrula
+    await page.locator('[data-gys-mod] label', { hasText: '3 şık' }).click();
+    await page.locator('[data-gys-adet] label', { hasText: /^10$/ }).click();
+    await page.locator('[data-gys-baslat]').click();
+    await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(3);
+
+    await page.reload();
+    await expect(page.locator('[data-gys-secici]')).toBeHidden();
+    await expect(page.locator('[data-gys-devam-kart]')).toBeVisible();
+    await page.locator('[data-gys-devam-btn]').click();
+    await expect(page.locator('[data-gys-sahne]')).toBeVisible();
+  });
 });

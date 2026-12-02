@@ -3,6 +3,7 @@ import sureler from '../data/gys-sureler.json';
 import cezalar from '../data/gys-cezalar.json';
 import kartlar from '../data/gys-kartlar.json';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
+import mufredat from '../data/gys-mufredat.json';
 import type { GysSoru } from '../lib/gys-motor';
 
 interface Props {
@@ -25,6 +26,7 @@ const paketVerisi = gomuluVeri
       cezalar: suz(cezalar),
       kartlar: suz(kartlar),
       mevzuatlar: suz(ilanlarMevzuat.mevzuatlar),
+      kitapciklar: mufredat.kitapciklar,
     }
   : null;
 ---
@@ -52,6 +54,12 @@ const paketVerisi = gomuluVeri
   </div>
 
   <div class="gys-arac-dugmeler">
+    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="calisma-kitabi">
+      Çalışma kitabını indir
+    </button>
+    <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="calisma-notlari">
+      Çalışma notlarını indir
+    </button>
     <button type="button" class="btn btn--quiet btn--kucuk" data-gys-belge="mevzuat" hidden={genelKonu}>
       Tüm sınav mevzuatını indir
     </button>

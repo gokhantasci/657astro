@@ -174,13 +174,18 @@ const jsonLd = [
         <section class="gys-kart" aria-labelledby="gys-secim-baslik">
           <div class="gys-secim-ozet">
             <div class="gys-secim-ozet__metin">
-              <span class="gys-secim-ozet__etiket" id="gys-secim-baslik">Hazırlandığın sınav</span>
+              <span class="gys-secim-ozet__etiket" id="gys-secim-baslik">Hazırlandığın sınav ve ünvan</span>
               <strong class="gys-secim-ozet__ad" data-gys-secim-ad>Adalet Bakanlığı 2025 PGM (GYS & ÜDS)</strong>
               <span class="gys-secim-ozet__yol" data-gys-secim-yol>{gysSorular.length} soru · sınav türü (GYS/ÜDS) ve kadro grubunu seç</span>
             </div>
-            <button type="button" class="btn btn--quiet" data-gys-secim-ac aria-expanded="false" aria-controls="gys-secici">Sınavı değiştir</button>
+            <button type="button" class="btn btn--quiet" data-gys-secim-ac aria-expanded="false" aria-controls="gys-secici">Ünvanı değiştir</button>
           </div>
           <div class="gys-secici" id="gys-secici" data-gys-secici hidden>
+            <ol class="gys-sihirbaz-adim" aria-label="Kurulum adımları">
+              <li><span>1</span> Adalet Bakanlığı</li>
+              <li><span>2</span> Sınav Türü (GYS / ÜDS)</li>
+              <li><span>3</span> Ünvan</li>
+            </ol>
             <div class="gys-secici__ara">
               <label for="gys-secici-ara">Sınav türü veya kadro ünvanı ara</label>
               <input id="gys-secici-ara" type="search" autocomplete="off" placeholder="Örn. yazı işleri, mübaşir, şube müdürü, mühendis" data-gys-secici-ara role="combobox" aria-expanded="false" aria-controls="gys-secici-sonuc" aria-autocomplete="list" />
@@ -188,10 +193,41 @@ const jsonLd = [
             </div>
             <div class="gys-secici__satirlar" data-gys-secici-satirlar></div>
             <div class="gys-secici__alt">
-              <button type="button" class="btn" data-gys-secim-tamam>Bu sınavla devam et</button>
+              <button type="button" class="btn" data-gys-secim-tamam>Bu ünvanla devam et</button>
               <span class="gys-havuz-not" data-gys-secici-not></span>
             </div>
           </div>
+        </section>
+
+        <!-- Kaldığın Yerden Devam Et (yarım kalan oturum varsa görünür) -->
+        <section class="gys-kart gys-devam-kart" data-gys-devam-kart hidden aria-label="Kaldığın yerden devam et">
+          <div class="gys-devam-kart__ic">
+            <div>
+              <span class="gys-secim-ozet__etiket">Kaldığın Yerden Devam Et</span>
+              <strong data-gys-devam-baslik>Yarım kalan testin hazır</strong>
+              <span class="gys-secim-ozet__yol" data-gys-devam-detay></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--kucuk" data-gys-devam-btn>Devam Et →</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-gys-devam-sil>Vazgeç</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Konu Merkezli Ana Ekran (Merkezi Kapsam Motoru) -->
+        <section class="gys-kart gys-kart__ic gys-konu-merkezi" data-gys-konu-merkezi aria-labelledby="gys-konu-merkezi-baslik">
+          <div class="gys-kart__bas">
+            <div>
+              <h2 id="gys-konu-merkezi-baslik" data-gys-kapsam-baslik>Dersler ve Konular</h2>
+              <p data-gys-kapsam-yol>Bir ders veya alt kategori seçin; soru çözme, istatistik ve indirilebilir belgeler otomatik olarak bu kapsama göre filtrelenir.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn--quiet btn--kucuk" data-gys-kapsam-geri hidden>← Üst Kategoriye Dön</button>
+              <button type="button" class="btn btn--kucuk" data-gys-kapsam-coz>Bu Kapsamdan Soru Çöz →</button>
+            </div>
+          </div>
+          <nav class="gys-kapsam-iz" data-gys-kapsam-iz aria-label="Kategori konumu"></nav>
+          <div class="gys-kapsam-icerik" data-gys-kapsam-icerik></div>
         </section>
 
         <section class="gys-kart gys-kart__ic" aria-labelledby="gys-ayar-baslik">
@@ -218,16 +254,22 @@ const jsonLd = [
             <fieldset class="gys-alan">
               <legend>Soru sayısı</legend>
               <div class="gys-segment" data-gys-adet>
-                {[['10', '10'], ['20', '20'], ['40', '40'], ['0', 'Tümü']].map(([v, ad]) => (
+                {[['10', '10'], ['20', '20'], ['50', '50'], ['100', '100'], ['0', 'Tümü']].map(([v, ad]) => (
                   <label><input type="radio" name="gys-adet" value={v} checked={v === '20'} /><span>{ad}</span></label>
                 ))}
               </div>
+              <label class="gys-ozel-adet-satir">
+                <span>Özel sayı:</span>
+                <input type="number" min="1" max="500" placeholder="Örn. 35" data-gys-ozel-adet />
+              </label>
             </fieldset>
             <fieldset class="gys-alan">
               <legend>Şıklar</legend>
               <div class="gys-segment" data-gys-mod>
+                <label><input type="radio" name="gys-mod" value="ikili" /><span>2 şık</span></label>
+                <label><input type="radio" name="gys-mod" value="uclu" /><span>3 şık</span></label>
+                <label><input type="radio" name="gys-mod" value="dortlu" /><span>4 şık</span></label>
                 <label><input type="radio" name="gys-mod" value="klasik" checked /><span>5 şık</span></label>
-                <label><input type="radio" name="gys-mod" value="ikili" /><span>2 şık (hızlı)</span></label>
                 <label><input type="radio" name="gys-mod" value="coklu" /><span>Çoklu seçim</span></label>
               </div>
             </fieldset>

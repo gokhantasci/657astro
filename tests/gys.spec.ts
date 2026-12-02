@@ -95,7 +95,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await page.locator('[data-gys-secim-tamam]').click();
     await expect(secici).toBeHidden();
 
-    await page.locator('[data-gys-adet] label', { hasText: '10' }).click();
+    await page.locator('[data-gys-adet] label', { hasText: /^10$/ }).click();
     await page.locator('[data-gys-mod] label', { hasText: '2 şık' }).click();
 
     // Yenilemeden sonra seçim kapalı özet olarak, ayarlar seçili gelir

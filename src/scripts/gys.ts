@@ -1,6 +1,7 @@
 import { canliSinavBagla } from './canli-sinav';
 import { platformSayacYenile } from './platform-sayac';
 import { sesliDurdur, sesliOku } from './gys-kart-destesi';
+import { kapsamHesapla, type AltKategoriOzet } from '../lib/gys-kapsam';
 import { mulakatPaneliniBagla } from './gys-mulakat';
 import { normalize } from '../lib/normalize';
 import {
@@ -91,6 +92,7 @@ interface TestSecenek {
 
 const STORE_KEY = '657:gys:durum';
 const OZEL_STORE_KEY = '657:gys:ozel-sorular';
+const YARIM_OTURUM_KEY = '657:gys:yarim-oturum:v1';
 const GYS_API = '/_657-servis/api/gys/soru';
 const GYS_ONERILEN_API = '/_657-servis/api/gys/onerilen';
 const GYS_OYLA_API = '/_657-servis/api/gys/oyla';
@@ -156,6 +158,18 @@ if (root) {
   const elSeviye = $<HTMLSelectElement>('[data-gys-seviye]')!;
   const elAdetRadyo = $$<HTMLInputElement>('input[name="gys-adet"]');
   const elModRadyo = $$<HTMLInputElement>('input[name="gys-mod"]');
+  const elOzelAdet = $<HTMLInputElement>('[data-gys-ozel-adet]');
+  const elDevamKart = $('[data-gys-devam-kart]');
+  const elDevamBaslik = $('[data-gys-devam-baslik]');
+  const elDevamDetay = $('[data-gys-devam-detay]');
+  const elDevamBtn = $<HTMLButtonElement>('[data-gys-devam-btn]');
+  const elDevamSil = $<HTMLButtonElement>('[data-gys-devam-sil]');
+  const elKapsamBaslik = $('[data-gys-kapsam-baslik]');
+  const elKapsamYol = $('[data-gys-kapsam-yol]');
+  const elKapsamIz = $('[data-gys-kapsam-iz]');
+  const elKapsamIcerik = $('[data-gys-kapsam-icerik]');
+  const elKapsamGeri = $<HTMLButtonElement>('[data-gys-kapsam-geri]');
+  const elKapsamCoz = $<HTMLButtonElement>('[data-gys-kapsam-coz]');
   const elHavuzNot = $('[data-gys-havuz-not]')!;
   const elDenemeNot = $('[data-gys-deneme-not]');
   const elBaslat = $<HTMLButtonElement>('[data-gys-baslat]')!;
@@ -252,8 +266,8 @@ if (root) {
         secimOnayli: Boolean(ham.secimOnayli) || secili !== agacKok.id,
         sonKanun: String(ham.sonKanun || ''),
         tercih: {
-          adet: ['10', '20', '40', '0'].includes(t.adet) ? t.adet : VARSAYILAN_TERCIH.adet,
-          mod: t.mod === 'ikili' ? 'ikili' : t.mod === 'coklu' ? 'coklu' : 'klasik',
+          adet: ['10', '20', '40', '50', '100', '0'].includes(t.adet) ? t.adet : VARSAYILAN_TERCIH.adet,
+          mod: (['ikili', 'uclu', 'dortlu', 'klasik', 'coklu'] as const).includes(t.mod) ? t.mod : 'klasik',
           seviye: typeof t.seviye === 'string' ? t.seviye : '',
         },
         toplamCozulen: Number(ham.toplamCozulen) || 0,
@@ -403,9 +417,71 @@ if (root) {
   function seciciAc(ac: boolean) {
     elSecici.hidden = !ac;
     elSecimAc.setAttribute('aria-expanded', String(ac));
-    elSecimAc.textContent = ac ? 'Kapat' : 'Sınavı değiştir';
+    elSecimAc.textContent = ac ? 'Kapat' : 'Ünvanı değiştir';
     if (ac) seciciCiz();
   }
+
+  function konuKartiHtml(item: AltKategoriOzet): string {
+    const ad = sadeAd(item.dugum.ad);
+    const isabetMetin = item.isabet !== null ? ` · %${item.isabet} isabet` : '';
+    const altMetin = item.altSayisi > 0 ? `${item.altSayisi} alt başlık · ` : '';
+    return `<button type="button" class="gys-konu-kart" data-gys-kapsam-git="${esc(item.dugum.id)}">
+      <div class="gys-konu-kart__ust">
+        <strong>${esc(ad)}</strong>
+        <span class="gys-konu-kart__ok" aria-hidden="true">→</span>
+      </div>
+      <div class="gys-konu-kart__meta">${altMetin}<span class="num">${item.soruSayisi}</span> soru${isabetMetin}</div>
+    </button>`;
+  }
+
+  function konuMerkeziCiz() {
+    if (!elKapsamIcerik) return;
+    const k = kapsamHesapla(agacKok, durum.seciliDugumId, tumSorular, durum.soruGecmisi);
+    if (elKapsamBaslik) elKapsamBaslik.textContent = sadeAd(k.dugum.ad);
+    if (elKapsamYol) {
+      const isabetNot = k.istatistik.isabet !== null ? ` · İsabet: %${k.istatistik.isabet}` : '';
+      elKapsamYol.textContent = `${k.istatistik.toplamSoru} soru · ${k.istatistik.cozulen} çözüldü${isabetNot} · Tüm çalışma araçları ve PDF belgeleri bu kapsama göre filtrelenir.`;
+    }
+    if (elKapsamGeri) {
+      const geriVar = Boolean(k.ustDugum && k.ustDugum.id !== agacKok.id);
+      elKapsamGeri.hidden = !geriVar;
+      elKapsamGeri.dataset.hedefId = k.ustDugum?.id || '';
+    }
+    if (elKapsamIz) {
+      const gorunenYol = k.yol.filter((d) => d.id !== agacKok.id);
+      elKapsamIz.innerHTML = gorunenYol
+        .map((d, i) =>
+          i === gorunenYol.length - 1
+            ? `<span aria-current="page">${esc(sadeAd(d.ad))}</span>`
+            : `<button type="button" class="gys-kapsam-iz__btn" data-gys-kapsam-git="${esc(d.id)}">${esc(sadeAd(d.ad))}</button><span aria-hidden="true">›</span>`
+        )
+        .join('');
+    }
+
+    if (k.genelDersler.length || k.meslekiDersler.length) {
+      elKapsamIcerik.innerHTML = `
+        ${k.genelDersler.length ? `<div class="gys-kapsam-grup"><h3>GENEL DERSLER</h3><div class="gys-konu-grid">${k.genelDersler.map(konuKartiHtml).join('')}</div></div>` : ''}
+        ${k.meslekiDersler.length ? `<div class="gys-kapsam-grup"><h3>MESLEĞE ÖZEL DERSLER</h3><div class="gys-konu-grid">${k.meslekiDersler.map(konuKartiHtml).join('')}</div></div>` : ''}
+      `;
+    } else if (k.altKategoriler.length) {
+      elKapsamIcerik.innerHTML = `<div class="gys-kapsam-grup"><h3>ALT KATEGORİLER (${k.altKategoriler.length})</h3><div class="gys-konu-grid">${k.altKategoriler.map(konuKartiHtml).join('')}</div></div>`;
+    } else {
+      elKapsamIcerik.innerHTML = `<p class="gys-ipucu">Bu alt konuda <strong>${k.istatistik.toplamSoru} soru</strong> var. Yukarıdaki <strong>Bu Kapsamdan Soru Çöz →</strong> düğmesiyle doğrudan bu konudan test başlatabilir veya aşağıdaki çalışma araçlarını bu konu için indirebilirsin.</p>`;
+    }
+
+    elKapsamIcerik.querySelectorAll<HTMLButtonElement>('[data-gys-kapsam-git]').forEach((btn) => {
+      btn.addEventListener('click', () => dugumSec(btn.dataset.gysKapsamGit!));
+    });
+    elKapsamIz?.querySelectorAll<HTMLButtonElement>('[data-gys-kapsam-git]').forEach((btn) => {
+      btn.addEventListener('click', () => dugumSec(btn.dataset.gysKapsamGit!));
+    });
+  }
+
+  elKapsamGeri?.addEventListener('click', () => {
+    const hedef = elKapsamGeri.dataset.hedefId;
+    if (hedef) dugumSec(hedef);
+  });
+  elKapsamCoz?.addEventListener('click', () => testiBaslat());
 
   function dugumSec(id: string) {
     if (!dugumBul(agacKok, id)) return;
@@ -414,6 +490,7 @@ if (root) {
     durum.sonKanun = '';
     durumKaydet();
     ustBilgileriGuncelle();
+    konuMerkeziCiz();
     if (!elSecici.hidden) seciciCiz();
     root?.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: id, sinavAcik: !elSahne.hidden } }));
   }
@@ -493,8 +570,16 @@ if (root) {
   });
 
   // ---- Ayarlar (hatırlanır) ----
-  const seciliAdet = () => elAdetRadyo.find((r) => r.checked)?.value ?? '20';
-  const seciliMod = (): SinavModu => (elModRadyo.find((r) => r.checked)?.value === 'ikili' ? 'ikili' : 'klasik');
+  const seciliAdet = () => {
+    const ozel = Number(elOzelAdet?.value || 0);
+    if (Number.isFinite(ozel) && ozel >= 1) return String(Math.min(500, Math.floor(ozel)));
+    return elAdetRadyo.find((r) => r.checked)?.value ?? '20';
+  };
+  const seciliMod = (): SinavModu => {
+    const v = elModRadyo.find((r) => r.checked)?.value;
+    if (v === 'ikili' || v === 'uclu' || v === 'dortlu' || v === 'coklu') return v;
+    return 'klasik';
+  };
   function tercihleriUygula() {
     elAdetRadyo.forEach((r) => (r.checked = r.value === durum.tercih.adet));
     elModRadyo.forEach((r) => (r.checked = r.value === durum.tercih.mod));
@@ -787,6 +872,7 @@ if (root) {
     otoTemizle();
     const item = aktifTest[aktifIdx];
     if (!item) return;
+    yarimOturumKaydet();
     const tSoru = item.soru as ToplulukSorusu;
     elToplulukUyari.hidden = !(tSoru.kullaniciEkledi && tSoru.durum !== 'onayli');
     elOylaBar.hidden = true;
@@ -956,6 +1042,8 @@ if (root) {
   }
 
   function sonucuGoster() {
+    yarimOturumTemizle();
+    konuMerkeziCiz();
     kronometreyiDurdur();
     otoTemizle();
     root!.classList.remove('is-odak');
@@ -1549,11 +1637,90 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;padding:16px
   }
   window.addEventListener('hashchange', hashUygula);
 
+  // ---- Yarım kalan oturumu sakla / geri yükle (657:gys:yarim-oturum:v1) ----
+  interface YarimOturum {
+    dugumId: string;
+    ad: string;
+    mod: SinavModu;
+    soruIdleri: string[];
+    aktifIdx: number;
+    cevapSayisi: number;
+    dogruSayisi: number;
+  }
+
+  function yarimOturumOku(): YarimOturum | null {
+    try {
+      const ham = JSON.parse(localStorage.getItem(YARIM_OTURUM_KEY) || 'null') as YarimOturum | null;
+      if (!ham || !Array.isArray(ham.soruIdleri) || !ham.soruIdleri.length) return null;
+      return ham;
+    } catch {
+      return null;
+    }
+  }
+
+  function yarimOturumKaydet() {
+    if (sonsuzMod || yarisModu || !aktifTest.length) return;
+    try {
+      const veri: YarimOturum = {
+        dugumId: durum.seciliDugumId,
+        ad: elDugumBaslik.textContent || sadeAd(aktifDugum().ad),
+        mod: seciliMod(),
+        soruIdleri: aktifTest.map((x) => x.soru.id),
+        aktifIdx,
+        cevapSayisi: cevaplar.size,
+        dogruSayisi: [...cevaplar.entries()].filter(([i, h]) => aktifTest[i]?.dogruHarf === h).length,
+      };
+      localStorage.setItem(YARIM_OTURUM_KEY, JSON.stringify(veri));
+    } catch {
+      /* geç */
+    }
+  }
+
+  function yarimOturumTemizle() {
+    try {
+      localStorage.removeItem(YARIM_OTURUM_KEY);
+    } catch {
+      /* geç */
+    }
+    if (elDevamKart) elDevamKart.hidden = true;
+  }
+
+  function yarimOturumGoster() {
+    if (!elDevamKart) return;
+    const y = yarimOturumOku();
+    if (!y || !elSahne.hidden) {
+      elDevamKart.hidden = true;
+      return;
+    }
+    if (elDevamBaslik) elDevamBaslik.textContent = y.ad;
+    if (elDevamDetay) {
+      elDevamDetay.textContent = `Soru ${Math.min(y.aktifIdx + 1, y.soruIdleri.length)} / ${y.soruIdleri.length} · ${y.cevapSayisi} cevaplandı (${y.dogruSayisi} doğru)`;
+    }
+    elDevamKart.hidden = false;
+  }
+
+  elDevamSil?.addEventListener('click', yarimOturumTemizle);
+  elDevamBtn?.addEventListener('click', () => {
+    const y = yarimOturumOku();
+    if (!y) return;
+    const idMap = new Map(tumSorular.map((s) => [s.id, s]));
+    const kalanIdler = y.soruIdleri.slice(y.aktifIdx);
+    const sorular = kalanIdler.map((id) => idMap.get(id)).filter((s): s is GysSoru => Boolean(s));
+    if (!sorular.length) {
+      yarimOturumTemizle();
+      return;
+    }
+    elDevamKart!.hidden = true;
+    testiBaslat({ ozelSorular: sorular, hedefAdet: sorular.length, ad: `${y.ad} (Devam)` });
+  });
+
   tercihleriUygula();
   ozelListeyiCiz();
   ustBilgileriGuncelle();
+  konuMerkeziCiz();
   skorRayGuncelle();
   seciciAc(!durum.secimOnayli);
+  yarimOturumGoster();
 
   const baslangic = root.dataset.gysInitialTab || 'sinav';
   sekmeAc(baslangic);

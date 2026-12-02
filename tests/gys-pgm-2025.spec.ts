@@ -63,7 +63,7 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     // Çoklu seçim UI ve erken bitirmede baraj iddiası verilmemesi
     await page.goto('/gys-app/?secim=yazi-isleri-muduru');
     await page.locator('[data-gys-mod] label', { hasText: 'Çoklu seçim' }).click();
-    await page.locator('[data-gys-adet] label', { hasText: '10' }).click();
+    await page.locator('[data-gys-adet] label', { hasText: /^10$/ }).click();
     await page.locator('[data-gys-baslat]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     // Aktif sınav çözülürken hatırlatma kartları / belge araçları gizli kalır

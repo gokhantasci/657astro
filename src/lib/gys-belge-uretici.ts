@@ -253,6 +253,75 @@ export function cezalarTablosuHtml(cezalar: CezaKaydi[], baglam: BelgeBaglam): s
   return kabuk(`${baglam.kategoriAd} — Tüm Cezalar Tablosu`, baglam, icerik);
 }
 
+export interface KitapcikKaydi {
+  kanun: string;
+  baslik: string;
+  altBaslik: string;
+  maddeler: { baslik: string; ozet: string }[];
+}
+
+export function calismaKitabiHtml(
+  kitapciklar: KitapcikKaydi[],
+  kartlar: KartKaydi[],
+  sureler: SureKaydi[],
+  baglam: BelgeBaglam
+): string {
+  if (!kitapciklar.length && !kartlar.length && !sureler.length) {
+    return kabuk(`${baglam.kategoriAd} — Çalışma Kitabı`, baglam, `<div class="uyari">Bu kategori için henüz derlenmiş çalışma kitabı içeriği bulunmamaktadır.</div>`);
+  }
+  const icindekiler = kitapciklar.length
+    ? `<div class="uyari"><strong>İçindekiler (${kitapciklar.length} ders · ${kartlar.length} hatırlatma kartı · ${sureler.length} süre):</strong> ${kitapciklar.map((k, i) => `${i + 1}. ${esc(k.baslik)}`).join(' · ')}</div>`
+    : '';
+  const bolumlerHtml = kitapciklar
+    .map(
+      (k, i) => `<section style="margin-bottom:18px;break-inside:avoid;">
+        <h2 style="font-size:15px;border-bottom:1.5px solid #172D4B;padding-bottom:4px;margin:14px 0 8px;">${i + 1}. ${esc(k.baslik)}</h2>
+        <p style="font-size:12px;color:#475569;margin:0 0 8px;">${esc(k.altBaslik)}</p>
+        ${k.maddeler
+          .map(
+            (m) => `<div style="margin:0 0 8px;padding:8px 10px;border:1px solid #dbe2ec;border-radius:6px;">
+              <strong style="font-size:12.5px;display:block;margin-bottom:3px;">${esc(m.baslik)}</strong>
+              <p style="margin:0;font-size:12px;line-height:1.55;text-align:justify;">${esc(m.ozet)}</p>
+            </div>`
+          )
+          .join('')}
+      </section>`
+    )
+    .join('');
+  const kartlarEk = kartlar.length
+    ? `<h2 style="font-size:15px;border-bottom:1.5px solid #172D4B;padding-bottom:4px;margin:18px 0 8px;">Kritik Hatırlatma Kartları (${kartlar.length})</h2>
+       <div class="kartlar">${kartlar.map((k) => `<article class="kart"><h3>${esc(k.baslik)}</h3><div class="kart__ipucu">${esc(k.ipucu)}</div><p class="kart__acilim">${esc(k.acilim)}</p><p class="kart__kaynak">${esc(k.kaynak)}</p></article>`).join('')}</div>`
+    : '';
+  return kabuk(`${baglam.kategoriAd} — Çalışma Kitabı`, baglam, `${icindekiler}${bolumlerHtml}${kartlarEk}`);
+}
+
+export function calismaNotlariHtml(
+  kitapciklar: KitapcikKaydi[],
+  kartlar: KartKaydi[],
+  baglam: BelgeBaglam
+): string {
+  if (!kitapciklar.length && !kartlar.length) {
+    return kabuk(`${baglam.kategoriAd} — Kısa Çalışma Notları`, baglam, `<div class="uyari">Bu kategori için henüz derlenmiş kısa çalışma notu bulunmamaktadır.</div>`);
+  }
+  const notlar = kitapciklar
+    .map(
+      (k) => `<section style="margin-bottom:14px;">
+        <h2 style="font-size:14px;margin:10px 0 6px;color:#172D4B;">▪ ${esc(k.baslik)}</h2>
+        <ul style="margin:0;padding-left:18px;font-size:11.5px;line-height:1.55;">
+          ${k.maddeler.map((m) => `<li style="margin-bottom:4px;"><strong>${esc(m.baslik)}:</strong> ${esc(m.ozet)}</li>`).join('')}
+        </ul>
+      </section>`
+    )
+    .join('');
+  const sifreler = kartlar.length
+    ? `<section style="margin-top:14px;"><h2 style="font-size:14px;margin:10px 0 6px;color:#172D4B;">▪ Hızlı Hafıza Kodları &amp; Şifreler (${kartlar.length})</h2>
+       <ul style="margin:0;padding-left:18px;font-size:11.5px;line-height:1.5;">
+         ${kartlar.map((k) => `<li style="margin-bottom:4px;"><strong>${esc(k.baslik)} (${esc(k.ipucu)}):</strong> ${esc(k.acilim)} <em>[${esc(k.kaynak)}]</em></li>`).join('')}
+       </ul></section>`
+    : '';
+  return kabuk(`${baglam.kategoriAd} — Kısa Çalışma Notları`, baglam, `${notlar}${sifreler}`);
+}
+
 export function kartlarKitapcikHtml(kartlar: KartKaydi[], baglam: BelgeBaglam): string {
   if (!kartlar.length) {
     return kabuk(`${baglam.kategoriAd} — Hatırlatma Kartları`, baglam, `<div class="uyari">Bu kategoriye atanmış hatırlatma kartı bulunmamaktadır.</div>`);

@@ -1,4 +1,6 @@
 import {
+  calismaKitabiHtml,
+  calismaNotlariHtml,
   cezalarTablosuHtml,
   kartlarKitapcikHtml,
   mevzuatKitapcikHtml,
@@ -7,6 +9,7 @@ import {
   type BelgeBaglam,
   type CezaKaydi,
   type KartKaydi,
+  type KitapcikKaydi,
   type MevzuatKaydi,
   type SureKaydi,
 } from '../lib/gys-belge-uretici';
@@ -18,6 +21,7 @@ interface BelgeVeriPaketi {
   cezalar: CezaKaydi[];
   kartlar: KartKaydi[];
   mevzuatlar: MevzuatKaydi[];
+  kitapciklar?: KitapcikKaydi[];
   sorular?: GysSoru[];
   agacKok?: GysAgacDugum;
 }
@@ -108,6 +112,8 @@ export function kategoriAraclariniBagla() {
     let aktifId = kutu.dataset.gysDugumId || 'tumu';
     let genelKonu = kutu.dataset.gysGenel === 'true';
 
+    const btnKitap = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="calisma-kitabi"]');
+    const btnNotlar = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="calisma-notlari"]');
     const btnMevzuat = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="mevzuat"]');
     const btnSureler = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="sureler"]');
     const btnCezalar = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="cezalar"]');
@@ -297,6 +303,35 @@ export function kategoriAraclariniBagla() {
       );
       durumGoster(null);
       btnMevzuat.disabled = false;
+    });
+
+    function kitapcikSuz(): KitapcikKaydi[] {
+      const tum = paket.kitapciklar || [];
+      if (!aktifBolumler.size) return tum;
+      const kanunlar = new Set([...aktifBolumler].map((b) => b.split(':')[0]));
+      const eslesen = tum.filter((k) => kanunlar.has(k.kanun));
+      return eslesen.length ? eslesen : tum;
+    }
+
+    btnKitap?.addEventListener('click', () => {
+      const kListe = kitapcikSuz();
+      const kartListe = suzgec(paket.kartlar || []);
+      const sureListe = suzgec(paket.sureler || []);
+      belgeGoster(
+        calismaKitabiHtml(kListe, kartListe, sureListe, baglam()),
+        `657-gys-calisma-kitabi-${aktifId}.html`,
+        `${aktifAd}: ${kListe.length} ders özeti · ${kartListe.length} kart · ${sureListe.length} süre (A4 Çalışma Kitabı)`
+      );
+    });
+
+    btnNotlar?.addEventListener('click', () => {
+      const kListe = kitapcikSuz();
+      const kartListe = suzgec(paket.kartlar || []);
+      belgeGoster(
+        calismaNotlariHtml(kListe, kartListe, baglam()),
+        `657-gys-calisma-notlari-${aktifId}.html`,
+        `${aktifAd}: ${kListe.length} ders · ${kartListe.length} hafıza kodu (A4 Kısa Çalışma Notları)`
+      );
     });
 
     btnSureler?.addEventListener('click', () => {

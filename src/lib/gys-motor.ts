@@ -5,7 +5,7 @@
 // - Zorunlu öğrenme (hatalı sorular doğru yapılana kadar döngü) ve günlük/haftalık/aylık/en çok hatalı filtreler
 
 export type Zorluk = 'kolay' | 'orta' | 'zor' | 'akademik' | 'dip';
-export type SinavModu = 'klasik' | 'ikili' | 'coklu';
+export type SinavModu = 'klasik' | 'ikili' | 'uclu' | 'dortlu' | 'coklu';
 
 export interface GysSoru {
   id: string;
@@ -76,7 +76,7 @@ export interface HataKaydi {
   sonDogru: boolean;
 }
 
-const HARFLER = ['A', 'B', 'C', 'D', 'E'];
+const HARFLER = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 /** Web Crypto API ile yansız [0, 1) rastgele sayı üretir; ortamda yoksa Math.random kullanır. */
 export function guvenliRastgele(): number {
@@ -114,9 +114,13 @@ function sikAdetleri(soru: GysSoru, mod: SinavModu): { dogruAdet: number; yanlis
   const yanlisAdet =
     mod === 'ikili'
       ? Math.min(1, soru.yanlis.length)
-      : mod === 'coklu' && dogruAdet > 1
-        ? Math.min(soru.yanlis.length, Math.max(1, 5 - dogruAdet))
-        : Math.min(4, soru.yanlis.length);
+      : mod === 'uclu'
+        ? Math.min(2, soru.yanlis.length)
+        : mod === 'dortlu'
+          ? Math.min(3, soru.yanlis.length)
+          : mod === 'coklu' && dogruAdet > 1
+            ? Math.min(soru.yanlis.length, Math.max(1, 5 - dogruAdet))
+            : Math.min(4, soru.yanlis.length);
   return { dogruAdet, yanlisAdet };
 }
 
