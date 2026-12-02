@@ -95,7 +95,7 @@ html.gys-modal-acik { overflow: hidden; }
 .gys-oto-durum { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
 .gys-oto-durum[hidden] { display: none; }
 .gys-arac-satir { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: var(--space-xs); border-top: 1px solid var(--color-rule); }
-.gys-metin-btn { min-height: 32px; }
+.gys-metin-btn { min-height: 40px; padding-inline: 8px; display: inline-flex; align-items: center; }
 .gys-metin-btn[hidden] { display: none; }
 @media (max-width: 700px) { .gys-kisayol-not { display: none; } }
 
@@ -453,7 +453,7 @@ html[data-sub-tema="gys"] .gys-ipucu { line-height: 1.55; }
 .gys-devam h2 { margin: 6px 0 0; }
 .gys-devam .gys-cubuk { margin: 10px 0; }
 .gys-iz-simdi { padding: 11px; border-left: 3px solid var(--color-accent); background: var(--gys-yuzey-mavi); color: var(--color-accent-strong); font-weight: 650; border-radius: 0 6px 6px 0; }
-.gys-satirlar button.gys-metin-btn { border: 0; background: none; padding: 4px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.gys-satirlar button.gys-metin-btn { border: 0; background: none; min-height: 40px; padding: 6px 8px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; }
 .gys-altbilgi .container { display: block; }
 .gys-altbilgi p { max-width: none; }
 /* Prototipte header sayfayla birlikte kayar. */
@@ -491,7 +491,7 @@ html[data-sub-tema="gys"][data-theme="dark"] .gys-ustnav, html[data-sub-tema="gy
 }
 .gys-fkart-deste::after { left: 28px; right: 28px; bottom: -15px; opacity: .6; z-index: -1; }
 .gys-fkart {
-  position: relative; z-index: 1; display: grid; align-content: start; gap: 14px; min-height: 320px; padding: 26px 24px;
+  position: relative; z-index: 1; display: grid; align-content: start; gap: 14px; min-height: 220px; max-height: 62dvh; overflow-y: auto; padding: 20px 20px;
   border: 1px solid var(--color-rule); border-top: 4px solid var(--gys-kart); border-radius: 16px; background: var(--color-paper-2);
   box-shadow: 0 6px 22px color-mix(in srgb, var(--gys-marka) 10%, transparent); cursor: pointer; touch-action: pan-y; user-select: none;
   transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
@@ -501,14 +501,15 @@ html[data-sub-tema="gys"][data-theme="dark"] .gys-ustnav, html[data-sub-tema="gy
 .gys-fkart.is-cikis-sol { transform: translateX(-120%) rotate(-8deg); opacity: 0; }
 .gys-fkart.is-cikis-sag { transform: translateX(120%) rotate(8deg); opacity: 0; }
 .gys-fkart__on { display: grid; gap: 10px; justify-items: start; }
-.gys-fkart__on h1 { max-width: none; margin: 0; font-size: 22px; line-height: 1.35; }
+.gys-fkart__on h1 { max-width: none; margin: 0; font-size: clamp(17px, 4.3vw, 21px); line-height: 1.35; overflow-wrap: break-word; }
 .gys-fkart__ipucu-yazi { margin: 6px 0 0; font-size: 13px; color: var(--color-muted); }
 .gys-fkart__arka { display: grid; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--color-rule); animation: gys-kart-ac var(--dur-long) var(--ease-out); }
-.gys-fkart__arka p { margin: 0; font-size: 16px; line-height: 1.6; text-align: justify; hyphens: auto; }
-.gys-fkart__ipucu { padding: 10px 12px; border-radius: 8px; background: var(--gys-kart-soft); font-weight: 650; }
-.gys-fkart__sinir { padding: 10px 12px; border-left: 3px solid var(--gys-kritik); border-radius: 0 8px 8px 0; background: var(--gys-kritik-soft); }
+.gys-fkart__arka p { margin: 0; font-size: 15px; line-height: 1.55; text-align: left; overflow-wrap: break-word; }
+.gys-fkart__ipucu { padding: 9px 11px; border-radius: 8px; background: var(--gys-kart-soft); font-weight: 650; font-size: 14.5px; }
+.gys-fkart__sinir { padding: 9px 11px; border-left: 3px solid var(--gys-kritik); border-radius: 0 8px 8px 0; background: var(--gys-kritik-soft); font-size: 14.5px; }
 .gys-fkart__kaynak { font-size: 13px !important; color: var(--color-muted); }
 .gys-fkart__eylem { display: flex; justify-content: center; gap: 18px; margin-top: 22px; }
+@media (max-width: 700px) { .gys-fkart { padding: 18px 16px; } }
 @keyframes gys-kart-ac { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .gys-fkart { transition: none; }
@@ -538,3 +539,17 @@ html[data-sub-tema="gys"][data-theme="dark"] .gys-ustnav, html[data-sub-tema="gy
 .gys-oneri-kart strong { font-size: 14px; color: var(--color-ink); }
 .gys-oneri-kart p { margin: 0; font-size: 12.5px; color: var(--color-muted); line-height: 1.5; }
 .gys-oneri-kart button { justify-self: start; margin-top: 4px; }
+
+/* Ana Sayfa Konular/Hazır Testler, Sınava Kalan Gün ve Özel Soru Sayısı (02.12.2026) */
+.gys-ana-sekme { display: inline-flex; gap: 4px; padding: 3px; border-radius: 8px; background: var(--color-paper); border: 1px solid var(--color-rule); }
+.gys-ana-sekme button { min-height: 34px; padding: 4px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.gys-ana-sekme button[aria-selected="true"] { background: var(--color-paper-2); color: var(--color-accent-text); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.gys-ders-grup-baslik { margin: 10px 0 4px; font-size: 11px; font-weight: 750; letter-spacing: .8px; color: var(--color-muted); text-transform: uppercase; }
+.gys-ders-grup-baslik:first-child { margin-top: 0; }
+.gys-sinav-geri { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--color-rule); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.gys-sinav-geri__form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.gys-sinav-geri__form input[type="date"] { padding: 6px 10px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: 13px; min-height: 36px; }
+.gys-ozel-adet { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--color-muted); }
+.gys-ozel-adet input { width: 96px; min-height: 36px; padding: 5px 9px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: 13px; }
+.gys-sure-filtre { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--color-ink); cursor: pointer; min-height: 38px; }
+.gys-sure-filtre input { width: 17px; height: 17px; accent-color: var(--color-accent); }

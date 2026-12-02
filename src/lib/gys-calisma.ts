@@ -10,7 +10,7 @@ export const VARSAYILAN_HEDEF = 50;
 export const ZAYIF_ESIK_COZUM = 10;
 export const ZAYIF_ESIK_ORAN = 80;
 
-export type Adet = '10' | '20' | '40' | '0';
+export type Adet = string;
 export interface Tercihler {
   adet: Adet;
   mod: SinavModu;
@@ -169,7 +169,10 @@ const metinler = (v: unknown) => (Array.isArray(v) ? [...new Set(v.filter((x): x
 export function tercihTemizle(v: unknown): Tercihler {
   const t = nesne(v);
   return {
-    adet: (['10', '20', '40', '0'] as const).includes(t.adet) ? t.adet : VARSAYILAN_TERCIH.adet,
+    adet:
+      typeof t.adet === 'string' && /^\d+$/.test(t.adet) && Number(t.adet) >= 0 && Number(t.adet) <= 500
+        ? t.adet
+        : VARSAYILAN_TERCIH.adet,
     mod: t.mod === 'ikili' || t.mod === 'uclu' || t.mod === 'dortlu' ? t.mod : 'klasik',
     seviye: typeof t.seviye === 'string' ? t.seviye : '',
     kanun: typeof t.kanun === 'string' ? t.kanun : '',

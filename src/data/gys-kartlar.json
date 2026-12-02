@@ -8,8 +8,8 @@
     "baslik": "Millî Mücadele Genelge & Kongre Sırası: H-A-E-S",
     "ipucu": "Hasan Abim Elma Sever",
     "acilim": "H: Havza Genelgesi → A: Amasya Genelgesi → E: Erzurum Kongresi → S: Sivas Kongresi",
-    "sinir": "Yalnızca bu dört olayın (Mayıs–Eylül 1919) kendi aralarındaki bağıl sırasını verir; İzmir'in işgali, TBMM açılışı gibi tüm kronolojiyi kapsamaz.",
-    "kaynak": "Atatürk İlkeleri ve İnkılâp Tarihi · Millî Mücadele Hazırlık Dönemi",
+    "sinir": "Yalnızca Mayıs–Eylül 1919 arasındaki bu dört olayın bağıl sırasını verir.",
+    "kaynak": "Atatürk İlkeleri ve İnkılâp Tarihi · Millî Mücadele",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
     "surum": "2025-08-20"
   },
@@ -21,8 +21,8 @@
     "kanun": "7201",
     "baslik": "İlanen Tebligat (7201 m.31): 7 Gün + Toplam 15 Tavan",
     "ipucu": "7 gün kural, merci uzatırsa tavan 15 gün (asla 7+15=22 değil!)",
-    "acilim": "Son ilan tarihinden itibaren 7 gün sonra tebliğ yapılmış sayılır. Merci daha uzun süre belirleyebilir ama toplam süre 15 günü geçemez.",
-    "sinir": "m.29'daki iki ilan arası en az 1 hafta şartıyla m.31 süre sınırını karıştırma.",
+    "acilim": "Son ilan tarihinden 7 gün sonra tebliğ yapılmış sayılır. Merci daha uzun süre belirleyebilir ama toplam süre 15 günü geçemez.",
+    "sinir": "m.29 iki ilan arası en az 1 hafta şartıyla m.31 toplam süresini karıştırma.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.31",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20"
@@ -35,9 +35,9 @@
     "kanun": "7201",
     "baslik": "UETS Sayıları: 5. Gün · 10 Yıl · 30 Yıl",
     "ipucu": "5-10-30 UETS Merdiveni",
-    "acilim": "5. gün sonunda tebliğ edilmiş sayılır (m.7/a) · 10 yıl işlem/erişim kayıtları (Yön. m.15/1-c) · 30 yıl delil kayıtları (Yön. m.15/1-ç).",
-    "sinir": "İşlem/erişim kaydıyla delil kaydının süreleri farklıdır.",
-    "kaynak": "7201 m.7/a ve Elektronik Tebligat Yönetmeliği m.15",
+    "acilim": "Muhatabın hesabına ulaştığı günü izleyen 5. gün sonunda tebliğ edilmiş sayılır (m.7/a). İşlem kayıtları 10 yıl, delil kayıtları 30 yıl saklanır.",
+    "sinir": "İşlem/erişim kaydı (10 yıl) ile delil kaydının (30 yıl) saklama süreleri farklıdır.",
+    "kaynak": "7201 m.7/a ve Elektronik Tebligat Yön. m.15",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
@@ -49,9 +49,9 @@
     "kanun": "657",
     "baslik": "657 İzin Rakamları: 20-30 · 8+8 · 10 · 7",
     "ipucu": "Yıllık 20/30 · Analık 8+8 (+2 çoğul) · Babalık 10 · Evlilik/Ölüm 7",
-    "acilim": "1–10 yıl (dahil): 20 gün; 10 yıl üstü: 30 gün (+2+2 yol). Doğum öncesi 8 + sonrası 8 hafta. Babalık 10 gün; evlilik/ölüm 7 gün; refakat 3+3 ay.",
+    "acilim": "1–10 yıl (dahil): 20 gün; 10 yıl üstü: 30 gün. Doğum öncesi 8 + sonrası 8 hafta analık. Babalık 10 gün, evlilik/ölüm 7 gün, refakat 3+3 ay.",
     "sinir": "Mazeret izni m.104/C yılda 10 gün (+10 gün yıllık izinden düşülür).",
-    "kaynak": "657 DMK m.102–105",
+    "kaynak": "657 sayılı DMK m.102–105",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
@@ -64,9 +64,9 @@
     "kanun": "657",
     "baslik": "Disiplin Zamanaşımı ve Savunma: 7 · 1-6 · 2",
     "ipucu": "7 gün savunma/itiraz · 1 ay / 6 ay soruşturma · 2 yıl tavan",
-    "acilim": "Savunma en az 7 gün (m.130) · İtiraz 7 gün (m.135). Soruşturma zamanaşımı: Uyarma/Kınama/Kesme/Kademe 1 ay, Çıkarma 6 ay; ceza verme zamanaşımı her hâlde 2 yıl.",
-    "sinir": "Süreler öğrenmeden başlar; 2 yıllık ceza verme sınırı fiilin işlendiği tarihten başlar.",
-    "kaynak": "657 DMK m.127, m.130, m.135",
+    "acilim": "Savunma en az 7 gün (m.130), itiraz 7 gündür (m.135). Soruşturma zamanaşımı kademe durdurmaya kadar 1 ay, çıkarmada 6 aydır.",
+    "sinir": "Soruşturma öğrenmeden başlar; 2 yıllık ceza verme sınırı fiilin işlendiği tarihten işler.",
+    "kaynak": "657 sayılı DMK m.127, m.130, m.135",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
@@ -78,10 +78,10 @@
     ],
     "kanun": "5271",
     "baslik": "7499 s.K. Sonrası 2 Hafta Birliği (CMK & HMK)",
-    "ipucu": "CMK İtiraz · İstinaf · KYOK İtiraz = Hepsi 2 HAFTA",
-    "acilim": "7499 sayılı Kanun değişikliğiyle CMK m.173 (KYOK), m.268 (itiraz), m.273 (istinaf) ve m.291 (temyiz) 2 hafta oldu; HMK cevap ve istinaf da 2 haftadır.",
-    "sinir": "İYUK farklıdır: İdare 60 gün, Vergi 30 gün, YD itiraz 7 gün, İstinaf 30 gün!",
-    "kaynak": "5271 CMK & 6100 HMK",
+    "ipucu": "CMK İtiraz · İstinaf · Temyiz · KYOK İtiraz = Hepsi 2 HAFTA",
+    "acilim": "7499 s.K. ile CMK m.173 (KYOK), m.268 (itiraz), m.273 (istinaf) ve m.291 (temyiz) 2 hafta oldu; HMK cevap ve istinaf da 2 haftadır.",
+    "sinir": "İYUK farklıdır: İdare 60 gün, Vergi 30 gün, YD itiraz 7 gün, İstinaf 30 gün.",
+    "kaynak": "5271 sayılı CMK & 6100 sayılı HMK",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
@@ -94,8 +94,8 @@
     "kanun": "2577",
     "baslik": "İYUK Süre Şifresi: 60 - 30 - 7 - 30",
     "ipucu": "İdare 60 · Vergi 30 · YD İtiraz 7 · İstinaf/Temyiz 30 gün",
-    "acilim": "Özel süre yoksa Danıştay & İdare 60 gün, Vergi 30 gün; Yürütmenin Durdurulması itirazı 7 gün; İstinaf ve Temyiz 30 gün (ivedide farklıdır).",
-    "sinir": "İvedi yargılama (m.20/A) ve MEB/ÖSYM merkezi sınavlar (m.20/B) özel kısa sürelere tabidir.",
+    "acilim": "Özel süre yoksa Danıştay/idare 60 gün, vergi 30 gündür. Yürütmenin durdurulması itirazı 7 gün; istinaf ve temyiz 30 gündür.",
+    "sinir": "İvedi yargılamada (m.20/A) dava 30 gün, temyiz 15 gün; MEB/ÖSYM işlerinde (m.20/B) 10 gündür.",
     "kaynak": "2577 sayılı İYUK m.7, m.27, m.45, m.46",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
@@ -108,8 +108,8 @@
     "kanun": "uyap",
     "baslik": "UYAP Gün Sonu ve E-İmza Önceliği",
     "ipucu": "Süre 23.59'da biter · Çelişkide E-İmzalı UYAP Belgesi Geçerli",
-    "acilim": "HMK m.445/4 & CMK m.38/A-9: Elektronik işlemlerde süre gün sonunda (23.59) biter. Güvenli e-imzalı belge ıslak imzalıyla çelişirse UYAP belgesi geçerlidir.",
-    "sinir": "Mühürleme ve çoklu nüsha kuralı güvenli e-imzada uygulanmaz.",
+    "acilim": "Elektronik işlemlerde süre gün sonunda (23.59) biter. Güvenli e-imzalı belge ıslak imzalıyla çelişirse UYAP belgesi esas alınır.",
+    "sinir": "Elektronik belgelerde ayrıca mühürleme ve çoklu nüsha zorunluluğu uygulanmaz.",
     "kaynak": "HMK m.445 & CMK m.38/A",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
@@ -122,9 +122,9 @@
     "kanun": "6284",
     "baslik": "6284 Koruma Sayıları: 6 Ay · 2 Hafta · 3–10 / 15–30",
     "ipucu": "İlk Tedbir En Çok 6 Ay · İtiraz 2 Hafta · Zorlama Hapsi 3–10 / 15–30",
-    "acilim": "Tedbir kararı ilk defasında max 6 ay verilir; itiraz 2 hafta içinde aile mahkemesine yapılır; ihlalde ilk kez 3–10, tekrarda 15–30 gün zorlama hapsi uygulanır.",
-    "sinir": "Zorlama hapsi toplamda 6 ayı geçemez.",
-    "kaynak": "6284 s.K. m.8, m.9, m.13",
+    "acilim": "Tedbir kararı ilk defasında max 6 ay verilir; itiraz 2 hafta içinde aile mahkemesine yapılır. İhlalde ilk 3–10, tekrarda 15–30 gün zorlama hapsi uygulanır.",
+    "sinir": "Zorlama hapsinin toplam süresi hiçbir hâlde 6 ayı geçemez.",
+    "kaynak": "6284 sayılı Kanun m.8, m.9, m.13",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
@@ -136,8 +136,8 @@
     "kanun": "ortak",
     "baslik": "Resmî Yazışma Bitiş ve Yazı Tipi Kuralı",
     "ipucu": "Üst/Aynı = Arz · Alt = Rica · Karma = Arz ve rica",
-    "acilim": "Times New Roman 12 pt veya Arial 11 pt; bitiş ifadesi muhatap hiyerarşisine göre yalnızca üç kalıptan biri seçilir.",
-    "sinir": "Birden fazla makama karma dağıtımlı yazılarda 'Arz ve rica ederim.' kullanılır.",
+    "acilim": "Times New Roman 12 pt veya Arial 11 pt yazı tipi kullanılır. Üst ve aynı düzey makama \"Arz ederim.\", alt makama \"Rica ederim.\" yazılır.",
+    "sinir": "Üst ve alt makama birlikte gönderilen karma dağıtımlı yazılarda \"Arz ve rica ederim.\" kullanılır.",
     "kaynak": "Resmî Yazışma Yönetmeliği m.16",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
     "surum": "2025-08-20"
@@ -151,9 +151,9 @@
     "kanun": "4982",
     "baslik": "4982 Bilgi Edinme vs 3071 Dilekçe Süreleri",
     "ipucu": "4982: 15 (veya 30) İŞ GÜNÜ · 3071: 30 GÜN",
-    "acilim": "4982 bilgi edinmede süre 15 İŞ GÜNÜ (görüşlü 30 iş günü, BEDK itiraz 15 gün); 3071 dilekçede idareye cevap 30 GÜN, TBMM komisyonu 60 GÜNdür.",
-    "sinir": "4982 iş günü esaslı iken 3071 takvim günü esaslıdır!",
-    "kaynak": "4982 s.K. m.11 & 3071 s.K. m.7–8",
+    "acilim": "Bilgi edinmede kurum 15 iş günü (görüşlü 30 iş günü), BEDK itirazı 15 gündür. Dilekçede idareye cevap 30 gün, TBMM komisyonu 60 gündür.",
+    "sinir": "4982 süreleri iş günü, 3071 dilekçe süreleri takvim günü esaslıdır.",
+    "kaynak": "4982 s.K. m.11, m.13 & 3071 s.K. m.7–8",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
@@ -165,2516 +165,1423 @@
     "kanun": "5395",
     "baslik": "5395 Koruyucu Tedbirler (DEB-SB) & Çocuk Teslimi",
     "ipucu": "Danışmanlık · Eğitim · Bakım · Sağlık · Barınma + Teslim ADM'de",
-    "acilim": "5395 m.5 beş tedbiri sayar (DEB-SB). m.41/A (7343 s.K.) çocuk teslimi ve kişisel ilişki kararlarını icradan alıp Adli Destek ve Mağdur Hizmetleri Müdürlüğüne vermiştir.",
-    "sinir": "Acil korunma: Kurum en geç 5 günde başvurur, hâkim 3 günde karar verir.",
-    "kaynak": "5395 s.K. m.5, m.9, m.41/A",
+    "acilim": "5395 m.5 beş koruyucu ve destekleyici tedbir sayar (DEB-SB). m.41/A çocuk teslimi ve kişisel ilişki kararlarını icradan alıp ADM'ye vermiştir.",
+    "sinir": "Acil korunma: Kurum en geç 5 günde başvurur, çocuk hâkimi 3 günde karar verir.",
+    "kaynak": "5395 sayılı Kanun m.5, m.9, m.41/A",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-1-cbk-m1",
-    "bolumler": [
-      "ortak:1-cbk-devlet"
-    ],
-    "kanun": "ortak",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.1 · Cumhurbaşkanı",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Cumhurbaşkanı, Devlet başkanı sıfatıyla Türkiye Cumhuriyetini ve Türk Milletinin birliğini temsil eder; Anayasanın uygulanmasını, Devlet organlarının düzenli ve uyumlu çalışmasını temin eder.",
-    "sinir": "Cumhurbaşkanı",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m2",
-    "bolumler": [
-      "ortak:1-cbk-devlet"
-    ],
-    "kanun": "ortak",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.2 · Cumhurbaşkanı Özel Kalem Müdürlüğü",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Cumhurbaşkanı Özel Kalem Müdürlüğünün görevleri şunlardır:",
-    "sinir": "Cumhurbaşkanı Özel Kalem Müdürlüğü",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m3",
-    "bolumler": [
-      "ortak:1-cbk-devlet"
-    ],
-    "kanun": "ortak",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.3 · Cumhurbaşkanı Başdanışmanı ve Danışmanı",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Cumhurbaşkanı, kendisine danışmanlık ve verdiği diğer görevleri yapmak üzere Cumhurbaşkanı Başdanışmanı ve Cumhurbaşkanı Danışmanı atayabilir.",
-    "sinir": "Cumhurbaşkanı Başdanışmanı ve Danışmanı",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m4",
-    "bolumler": [
-      "ortak:1-cbk-devlet"
-    ],
-    "kanun": "ortak",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.4 · Özel temsilci",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Cumhurbaşkanı, özel bilgi ve uzmanlık gerektiren konularda, dış ülkelerde veya uluslararası kuruluşlar nezdinde özel bir görevi ifa etmek üzere özel temsilci görevlendirebilir.",
-    "sinir": "Özel temsilci",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m4a",
-    "bolumler": [
-      "ortak:1-cbk-devlet"
-    ],
-    "kanun": "ortak",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.4/A · Cumhurbaşkanlığı Yüksek İstişare Kurulu",
-    "ipucu": "m.4/A Temel Hüküm",
-    "acilim": "Millete ve devlete hizmeti geçmiş, bilgi ve birikim sahibi kişilerin bu kazanımlarından istifade edilebilmesi amacıyla Cumhurbaşkanlığı Yüksek İstişare Kurulu oluşturulmuştur.",
-    "sinir": "Cumhurbaşkanlığı Yüksek İstişare Kurulu",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.4/A",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m39",
-    "bolumler": [
-      "1cbk:adalet-merkez"
-    ],
-    "kanun": "1cbk",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.39 · Teşkilat",
-    "ipucu": "m.39 Temel Hüküm",
-    "acilim": "Adalet Bakanlığı; merkez, taşra ve yurtdışı teşkilatından oluşur.",
-    "sinir": "Teşkilat",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.39",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m41",
-    "bolumler": [
-      "1cbk:adalet-merkez"
-    ],
-    "kanun": "1cbk",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.41 · Ceza İşleri Genel Müdürlüğü",
-    "ipucu": "m.41 Temel Hüküm",
-    "acilim": "Ceza İşleri Genel Müdürlüğünün görev ve yetkileri şunlardır:",
-    "sinir": "Ceza İşleri Genel Müdürlüğü",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.41",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m41a",
-    "bolumler": [
-      "1cbk:adalet-merkez"
-    ],
-    "kanun": "1cbk",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.41/A · Hukuk İşleri Genel Müdürlüğü",
-    "ipucu": "m.41/A Temel Hüküm",
-    "acilim": "Hukuk İşleri Genel Müdürlüğünün görev ve yetkileri şunlardır:",
-    "sinir": "Hukuk İşleri Genel Müdürlüğü",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.41/A",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m42",
-    "bolumler": [
-      "1cbk:adalet-merkez"
-    ],
-    "kanun": "1cbk",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.42 · Mevzuat Genel Müdürlüğü",
-    "ipucu": "m.42 Temel Hüküm",
-    "acilim": "(Başlığı ile birlikte değişik:RG-10/1/2019-30651-CK-27/10 md.)",
-    "sinir": "Mevzuat Genel Müdürlüğü",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.42",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-1-cbk-m43",
-    "bolumler": [
-      "1cbk:adalet-merkez"
-    ],
-    "kanun": "1cbk",
-    "baslik": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.43 · Ceza ve Tevkifevleri Genel Müdürlüğü",
-    "ipucu": "m.43 Temel Hüküm",
-    "acilim": "Ceza ve Tevkifevleri Genel Müdürlüğünün görev ve yetkileri şunlardır:",
-    "sinir": "Ceza ve Tevkifevleri Genel Müdürlüğü",
-    "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK m.43",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2576-m1",
-    "bolumler": [
-      "2576:bim-idare-vergi"
-    ],
-    "kanun": "2576",
-    "baslik": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.1 · Tanım:",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemeleri bu Kanunla verilen görevleri yerine getirmek üzere kurulmuş genel görevli bağımsız mahkemelerdir.",
-    "sinir": "Tanım:",
-    "kaynak": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2576-m2",
-    "bolumler": [
-      "2576:bim-idare-vergi"
-    ],
-    "kanun": "2576",
-    "baslik": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.2 · Kuruluş:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemeleri, bölgelerin coğrafi durumları ve iş hacmi gözönünde tutularak Adalet Bakanlığınca kurulur ve yargı çevreleri tespit olunur.",
-    "sinir": "Kuruluş:",
-    "kaynak": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2576-m3",
-    "bolumler": [
-      "2576:bim-idare-vergi"
-    ],
-    "kanun": "2576",
-    "baslik": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.3 · Bölge İdare Mahkemelerinin oluşumu:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Bölge idare mahkemeleri, başkanlık, başkanlar kurulu, daireler, bölge idare mahkemesi adalet komisyonu ve müdürlüklerden oluşur.",
-    "sinir": "Bölge İdare Mahkemelerinin oluşumu:",
-    "kaynak": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2576-m3a",
-    "bolumler": [
-      "2576:bim-idare-vergi"
-    ],
-    "kanun": "2576",
-    "baslik": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.3/A · Bölge idare mahkemelerinin görevleri:",
-    "ipucu": "m.3/A Temel Hüküm",
-    "acilim": "Bölge idare mahkemesi başkanı, daire başkanları ve üyelerinin görevleri:",
-    "sinir": "Bölge idare mahkemelerinin görevleri:",
-    "kaynak": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.3/A",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2576-m3c",
-    "bolumler": [
-      "2576:bim-idare-vergi"
-    ],
-    "kanun": "2576",
-    "baslik": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.3/C · Bölge idare mahkemesi başkanlar kurulu:",
-    "ipucu": "m.3/C Temel Hüküm",
-    "acilim": "Bölge idare mahkemesi başkanlar kurulu, bölge idare mahkemesi başkanı ile daire başkanlarından oluşur.",
-    "sinir": "Bölge idare mahkemesi başkanlar kurulu:",
-    "kaynak": "2576 sayılı Bölge İdare, İdare ve Vergi Mahkemeleri Kuruluşu ve  m.3/C",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m1",
-    "bolumler": [
-      "2577:birinci-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.1 · Kapsam ve nitelik:",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Danıştay, bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemelerinin görevine giren uyuşmazlıkların çözümü, bu Kanunda gösterilen usullere tabidir.",
-    "sinir": "Kapsam ve nitelik:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m2",
-    "bolumler": [
-      "2577:birinci-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.2 · İdari dava türleri ve idari yargı yetkisinin sınırı:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "İdari yargı yetkisi, idari eylem ve işlemlerin hukuka uygunluğunun denetimi ile sınırlıdır.",
-    "sinir": "İdari dava türleri ve idari yargı yetkisinin sınırı:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m3",
-    "bolumler": [
-      "2577:birinci-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.3 · İdari davaların açılması:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "İdari davalar, Danıştay, idare mahkemesi ve vergi mahkemesi başkanlıklarına hitaben yazılmış imzalı dilekçelerle açılır.",
-    "sinir": "İdari davaların açılması:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m5",
-    "bolumler": [
-      "2577:birinci-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.5 · Aynı dilekçe ile dava açılabilecek haller:",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Birden fazla şahsın müşterek dilekçe ile dava açabilmesi için davacıların hak veya menfaatlerinde iştirak bulunması ve davaya yol açan maddi olay veya hukuki sebeplerin aynı olması gerekir.",
-    "sinir": "Aynı dilekçe ile dava açılabilecek haller:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m6",
-    "bolumler": [
-      "2577:birinci-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.6 · Dilekçe üzerine uygulanacak işlem:",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Danıştay, idare mahkemesi ve vergi mahkemesi başkanlıklarına veya 4 ncü maddede yazılı yerlere verilen dilekçelerin harç ve posta ücretleri alındıktan sonra deftere derhal kayıtları yapılarak kayıt tarih ve say…",
-    "sinir": "Dilekçe üzerine uygulanacak işlem:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m32",
-    "bolumler": [
-      "2577:ikinci-ucuncu-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.32 · İdari davalarda genel yetki:",
-    "ipucu": "m.32 Temel Hüküm",
-    "acilim": "Göreve ilişkin hükümler saklı kalmak şartıyla bu Kanunda veya özel kanunlarda yetkili idare mahkemesinin gösterilmemiş olması halinde, yetkili idare mahkemesi, dava konusu olan idari işlemi veya idari sözleşmey…",
-    "sinir": "İdari davalarda genel yetki:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.32",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m33",
-    "bolumler": [
-      "2577:ikinci-ucuncu-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.33 · Kamu görevlileri ile ilgili davalarda yetki:",
-    "ipucu": "m.33 Temel Hüküm",
-    "acilim": "Kamu görevlilerinin atanması ve nakilleri ile ilgili davalarda yetkili mahkeme, kamu görevlilerinin yeni veya eski görev yeri idare mahkemesidir.",
-    "sinir": "Kamu görevlileri ile ilgili davalarda yetki:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.33",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m34",
-    "bolumler": [
-      "2577:ikinci-ucuncu-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.34 · Taşınmaz mallara ilişkin davalarda yetki:",
-    "ipucu": "m.34 Temel Hüküm",
-    "acilim": "İmar, kamulaştırma, yıkım, işgal, tahsis, ruhsat ve iskan gibi taşınmaz mallarla ilgili mevzuatın uygulanmasında veya bunlara bağlı her türlü haklara veya kamu mallarına ilişkin idari davalarda yetkili mahkeme …",
-    "sinir": "Taşınmaz mallara ilişkin davalarda yetki:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.34",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m35",
-    "bolumler": [
-      "2577:ikinci-ucuncu-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.35 · Taşınır mallara ilişkin davalarda yetki:",
-    "ipucu": "m.35 Temel Hüküm",
-    "acilim": "Taşınır mallara ilişkin davalarda yetkili mahkeme, taşınır malın bulunduğu yer idare mahkemesidir.",
-    "sinir": "Taşınır mallara ilişkin davalarda yetki:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.35",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2577-m36",
-    "bolumler": [
-      "2577:ikinci-ucuncu-bolum"
-    ],
-    "kanun": "2577",
-    "baslik": "2577 sayılı İdari Yargılama Usulü Kanunu m.36 · Tam yargı davalarında yetki:",
-    "ipucu": "m.36 Temel Hüküm",
-    "acilim": "İdari sözleşmelerden doğanlar dışında kalan tam yargı davalarında yetkili mahkeme, sırasıyla:",
-    "sinir": "Tam yargı davalarında yetki:",
-    "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu m.36",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2709-m4_2",
+    "id": "krt-ana-degismez",
     "bolumler": [
       "anayasa:genel-esaslar"
     ],
     "kanun": "anayasa",
-    "baslik": "2709 sayılı Türkiye Cumhuriyeti Anayasası m.4 · 2– 13/8/1999 tarihli ve 4446 sayılı Kanunun hükmüdür.",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Bu Kanun yayımı tarihinde yürürlüğe girer ve halk oylamasına sunulması halinde 1 inci maddesi ayrı, 2 ve 3 üncü maddeleri birlikte ayrı oylanır.",
-    "sinir": "2– 13/8/1999 tarihli ve 4446 sayılı Kanunun hükmüdür.",
-    "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası m.4",
+    "baslik": "Anayasa İlk 4 Madde ve Değiştirilemez Hükümler",
+    "ipucu": "m.1 Cumhuriyet · m.2 Nitelikler · m.3 Bütünlük/Dil/Bayrak · m.4 Kilit",
+    "acilim": "m.1 Cumhuriyet, m.2 demokratik-laik-sosyal hukuk devleti, m.3 devletin bütünlüğü, dili Türkçe, bayrak ve başkent Ankara. m.4 değişimini teklifi yasaklar.",
+    "sinir": "m.11 Anayasanın bağlayıcılığı ve üstünlüğü ilkesidir; kanunlar Anayasaya aykırı olamaz.",
+    "kaynak": "2709 sayılı Anayasa m.1–4, m.11",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-2709-gecici1_2",
-    "bolumler": [
-      "anayasa:organlar"
-    ],
-    "kanun": "anayasa",
-    "baslik": "2709 sayılı Türkiye Cumhuriyeti Anayasası m.Geçici Madde 1 · 4– 27/12/2002 tarihli ve 4777 sayılı Kanunun hükmüdür.",
-    "ipucu": "m.Geçici Madde 1 Temel Hüküm",
-    "acilim": "Madde Geçici Madde 1 – Türkiye Cumhuriyeti Anayasasının 67 nci maddesinin son fıkrası, Türkiye Büyük Millet Meclisinin 22 nci dönemi içinde yapılacak ilk ara seçimde uygulanmaz..",
-    "sinir": "4– 27/12/2002 tarihli ve 4777 sayılı Kanunun hükmüdür.",
-    "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası m.Geçici Madde 1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-2709-m18_2",
+    "id": "krt-ana-temel-hak",
     "bolumler": [
       "anayasa:temel"
     ],
     "kanun": "anayasa",
-    "baslik": "2709 sayılı Türkiye Cumhuriyeti Anayasası m.18 · 5– 21/1/2017 tarihli ve 6771 sayılı Kanunun hükmüdür.",
-    "ipucu": "m.18 Temel Hüküm",
-    "acilim": "yürürlüğe girer ve halkoyuna sunulması halinde tümüyle oylanır.",
-    "sinir": "5– 21/1/2017 tarihli ve 6771 sayılı Kanunun hükmüdür.",
-    "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası m.18",
+    "baslik": "Temel Hakların Sınırlandırılması ve Çekirdek Haklar",
+    "ipucu": "Yalnızca KANUNLA · Öze dokunmadan · Ölçülü (m.13) · Çekirdek alan (m.15)",
+    "acilim": "Temel haklar özlerine dokunulmaksızın yalnızca Anayasada belirtilen sebeplerle ve ancak kanunla sınırlanabilir. OHAL'de dahi yaşam hakkına dokunulamaz.",
+    "sinir": "Suç ve cezalar geçmişe yürütülemez; suçluluğu hükmen sabit oluncaya dek kimse suçlu sayılmaz.",
+    "kaynak": "2709 sayılı Anayasa m.13, m.15, m.38",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-3071-m1",
+    "id": "krt-ana-tbmm-nisap",
     "bolumler": [
-      "3071:dilekce"
+      "anayasa:organlar"
     ],
-    "kanun": "3071",
-    "baslik": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.1 · Amaç:",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, Türk vatandaşlarının ve Türkiye’de ikamet eden yabancıların kendileriyle veya kamu ile ilgili dilek ve şikâyetleri hakkında, Türkiye Büyük Millet Meclisine ve yetkili makamlara yazı ile başvur…",
-    "sinir": "Amaç:",
-    "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "anayasa",
+    "baslik": "TBMM Toplantı, Karar ve Seçim Yenileme Nisapları",
+    "ipucu": "600 mv · Toplanma 200 (1/3) · Karar min 151 · Seçim yenileme 360 (3/5)",
+    "acilim": "TBMM 600 milletvekilinden oluşur; 200 üye ile toplanır ve katılanların salt çoğunluğuyla (en az 151 oy) karar alır.",
+    "sinir": "TBMM seçiminin yenilenmesi 360 oyla olur; Anayasa değişikliği 360 (halkoyu) veya 400 oy ister.",
+    "kaynak": "2709 sayılı Anayasa m.75, m.96, m.116, m.175",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-3071-m2",
+    "id": "krt-ana-aym-cb",
     "bolumler": [
-      "3071:dilekce"
+      "anayasa:organlar"
     ],
-    "kanun": "3071",
-    "baslik": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.2 · Kapsam:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun, Türk vatandaşları ve Türkiye’de ikamet eden yabancılar tarafından Türkiye Büyük Millet Meclisi ile idarî makamlara yapılan dilek ve şikâyetler hakkındaki başvuruları kapsar.",
-    "sinir": "Kapsam:",
-    "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "anayasa",
+    "baslik": "Anayasa Mahkemesi & Cumhurbaşkanı Temel Sayıları",
+    "ipucu": "AYM 15 üye (12 CB + 3 TBMM) · 12 yıl · 1 kez seçilir",
+    "acilim": "AYM 15 üyeden oluşur (3 TBMM, 12 CB seçer). Üyeler 12 yıl için seçilir ve bir kimse iki defa seçilemez; 65 yaşında emekliye ayrılır.",
+    "sinir": "CB seçilme yaşı 40, yükseköğrenim şartı ve görev süresi 5 yıldır (en fazla 2 dönem).",
+    "kaynak": "2709 sayılı Anayasa m.101, m.146–147",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-3071-m3",
+    "id": "krt-ana-hsk",
     "bolumler": [
-      "3071:dilekce"
+      "anayasa:organlar"
     ],
-    "kanun": "3071",
-    "baslik": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.3 · Dilekçe hakkı:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Türk vatandaşları kendileriyle veya kamu ile ilgili dilek ve şikayetleri hakkında, Türkiye Büyük Millet Meclisine ve yetkili makamlara yazı ile başvurma hakkına sahiptirler.",
-    "sinir": "Dilekçe hakkı:",
-    "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "anayasa",
+    "baslik": "Hâkimler ve Savcılar Kurulu (HSK) Yapısı",
+    "ipucu": "13 üye · 2 daire · Başkan Adalet Bakanı · 4 yıl görev",
+    "acilim": "HSK 13 üyeden oluşur ve 2 daire hâlinde çalışır. Adalet Bakanı Kurulun başkanı, Adalet Bakan Yardımcısı tabii üyesidir; üyeler 4 yıl seçilir.",
+    "sinir": "HSK meslekten çıkarma cezası dışındaki kararlarına karşı yargı yolu kapalıdır.",
+    "kaynak": "2709 sayılı Anayasa m.159",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-3071-m4",
+    "id": "krt-ana-cbk-kanun",
     "bolumler": [
-      "3071:dilekce"
+      "anayasa:organlar"
     ],
-    "kanun": "3071",
-    "baslik": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.4 · Dilekçede bulunması zorunlu şartlar:",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Türkiye Büyük Millet Meclisine veya yetkili makamlara verilen veya gönderilen dilekçelerde, dilekçe sahibinin adı-soyadı ve imzası ile iş veya ikametgâh adresinin bulunması gerekir.",
-    "sinir": "Dilekçede bulunması zorunlu şartlar:",
-    "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "anayasa",
+    "baslik": "Cumhurbaşkanlığı Kararnamesi (CBK) Sınırları",
+    "ipucu": "Temel haklar & Kanunla düzenlenen konuda CBK ÇIKAMAZ · Çatışmada KANUN",
+    "acilim": "Sosyal-ekonomik haklar hariç temel haklarda CBK çıkarılamaz. Kanunda açık hüküm bulunan konuda CBK çıkarılamaz; çatışmada kanun uygulanır.",
+    "sinir": "OHAL CBK'leri temel hakları düzenleyebilir; aynı gün TBMM'ye sunulur, 3 ayda görüşülür.",
+    "kaynak": "2709 sayılı Anayasa m.104, m.119",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-3071-m5",
+    "id": "krt-ana-secim-yasi",
     "bolumler": [
-      "3071:dilekce"
+      "anayasa:temel",
+      "anayasa:organlar"
     ],
-    "kanun": "3071",
-    "baslik": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.5 · Gönderilen makamda hata:",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Dilekçe, konusuyla ilgili olmayan bir idari makama verilmesi durumunda, bu makam tarafından yetkili idari makama gönderilir ve ayrıca dilekçe sahibine de bilgi verilir.",
-    "sinir": "Gönderilen makamda hata:",
-    "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "anayasa",
+    "baslik": "Seçme, Seçilme ve Siyasi Parti Yaş/Üye Sınırları",
+    "ipucu": "Seçmen & Milletvekili = 18 yaş · Yurt dışı örgüt YASAK · AYM kapatır",
+    "acilim": "18 yaşını dolduran Türk vatandaşı seçme ve milletvekili seçilme hakkına sahiptir. Milletvekilliği için en az ilkokul mezunu olmak şarttır.",
+    "sinir": "Siyasi parti kapatma davasını Yargıtay Cumhuriyet Başsavcısı açar, kararı AYM verir.",
+    "kaynak": "2709 sayılı Anayasa m.67, m.68–69, m.76",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-4734-m1",
+    "id": "krt-ana-yargitay-danistay",
     "bolumler": [
-      "4734:kamu-ihale"
+      "anayasa:organlar"
     ],
-    "kanun": "4734",
-    "baslik": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, kamu hukukuna tâbi olan veya kamunun denetimi altında bulunan veyahut kamu kaynağı kullanan kamu kurum ve kuruluşlarının yapacakları ihalelerde uygulanacak esas ve usulleri belirlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "anayasa",
+    "baslik": "Yüksek Mahkemeler: Yargıtay, Danıştay ve Uyuşmazlık",
+    "ipucu": "Yargıtay üyelerini HSK · Danıştay 3/4 HSK, 1/4 CB · Başkanlık 4 yıl",
+    "acilim": "Yargıtay adli yargı, Danıştay idari yargı son inceleme merciidir. Uyuşmazlık Mahkemesi adli-idari yargı mercileri arasındaki görev-hüküm uyuşmazlıklarını çözer.",
+    "sinir": "Uyuşmazlık Mahkemesine AYM'ce kendi üyeleri arasından görevlendirilen üye başkanlık eder.",
+    "kaynak": "2709 sayılı Anayasa m.154–158",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-4734-m2",
+    "id": "krt-ortak-tbmm-lozan",
     "bolumler": [
-      "4734:kamu-ihale"
-    ],
-    "kanun": "4734",
-    "baslik": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Aşağıda belirtilen idarelerin kullanımında bulunan her türlü kaynaktan karşılanan mal veya hizmet alımları ile yapım işlerinin ihaleleri bu Kanun hükümlerine göre yürütülür:",
-    "sinir": "Kapsam",
-    "kaynak": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4734-m3",
-    "bolumler": [
-      "4734:kamu-ihale"
-    ],
-    "kanun": "4734",
-    "baslik": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.3 · İstisnalar",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Ceza ve ihalelerden yasaklama hükümleri hariç bu Kanuna tâbi değildir.",
-    "sinir": "İstisnalar",
-    "kaynak": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4734-m4",
-    "bolumler": [
-      "4734:kamu-ihale"
-    ],
-    "kanun": "4734",
-    "baslik": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.4 · Tanımlar",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Mal : Satın alınan her türlü ihtiyaç maddeleri ile taşınır ve taşınmaz mal ve hakları,",
-    "sinir": "Tanımlar",
-    "kaynak": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4734-m5",
-    "bolumler": [
-      "4734:kamu-ihale"
-    ],
-    "kanun": "4734",
-    "baslik": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.5 · Temel ilkeler",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "İdareler, bu Kanuna göre yapılacak ihalelerde; saydamlığı, rekabeti, eşit muameleyi, güvenirliği, gizliliği, kamuoyu denetimini, ihtiyaçların uygun şartlarla ve zamanında karşılanmasını ve kaynakların verimli k…",
-    "sinir": "Temel ilkeler",
-    "kaynak": "4734 sayılı Kamu İhale Kanunu ve 4735 sayılı Kamu İhale Sözleşme m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4735-m1",
-    "bolumler": [
-      "4735:ihale-sozlesme"
-    ],
-    "kanun": "4734",
-    "baslik": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, Kamu İhale Kanununa göre yapılan ihalelere ilişkin sözleşmelerin düzenlenmesi ve uygulanması ile ilgili esas ve usulleri belirlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4735-m2",
-    "bolumler": [
-      "4735:ihale-sozlesme"
-    ],
-    "kanun": "4734",
-    "baslik": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun, Kamu İhale Kanununa tabi kurum ve kuruluşlar tarafından söz konusu Kanun hükümlerine göre yapılan ihaleler sonucunda düzenlenen sözleşmeleri kapsar.",
-    "sinir": "Kapsam",
-    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4735-m3",
-    "bolumler": [
-      "4735:ihale-sozlesme"
-    ],
-    "kanun": "4734",
-    "baslik": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.3 · Tanımlar",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Bu Kanunun uygulanmasında Kamu İhale Kanununda yer alan tanımlar geçerlidir.",
-    "sinir": "Tanımlar",
-    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4735-m4",
-    "bolumler": [
-      "4735:ihale-sozlesme"
-    ],
-    "kanun": "4734",
-    "baslik": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.4 · İlkeler",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Bu Kanuna göre düzenlenecek sözleşmelerde, ihale dokümanında yer alan şartlara aykırı hükümlere yer verilemez.",
-    "sinir": "İlkeler",
-    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4735-m5",
-    "bolumler": [
-      "4735:ihale-sozlesme"
-    ],
-    "kanun": "4734",
-    "baslik": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.5 · Tip sözleşmeler",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Bu Kanunun uygulanmasında uygulama birliğini sağlamak üzere mal veya hizmet alımları ile yapım işlerine ilişkin Tip Sözleşmeler Resmi Gazetede yayımlanır.",
-    "sinir": "Tip sözleşmeler",
-    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-6284-m1",
-    "bolumler": [
-      "6284:kadina-siddet"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.1 · Amaç, kapsam ve temel ilkeler",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun uygulanmasında ve gereken hizmetlerin sunulmasında aşağıdaki temel ilkelere uyulur:",
-    "sinir": "Amaç, kapsam ve temel ilkeler",
-    "kaynak": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-6284-m3",
-    "bolumler": [
-      "6284:kadina-siddet"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.3 · Mülkî amir tarafından verilecek koruyucu tedbir kararla",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Bu Kanun kapsamında korunan kişilerle ilgili olarak aşağıdaki tedbirlerden birine, birkaçına veya uygun görülecek benzer tedbirlere mülkî amir tarafından karar verilebilir:",
-    "sinir": "Mülkî amir tarafından verilecek koruyucu tedbir kararları",
-    "kaynak": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-6284-m4",
-    "bolumler": [
-      "6284:kadina-siddet"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.4 · Hâkim tarafından verilecek koruyucu tedbir kararları",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Bu Kanun kapsamında korunan kişilerle ilgili olarak aşağıdaki koruyucu tedbirlerden birine, birkaçına veya uygun görülecek benzer tedbirlere hâkim tarafından karar verilebilir:",
-    "sinir": "Hâkim tarafından verilecek koruyucu tedbir kararları",
-    "kaynak": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-6284-m5",
-    "bolumler": [
-      "6284:kadina-siddet"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.5 · Hâkim tarafından verilecek önleyici tedbir kararları",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Şiddet uygulayanlarla ilgili olarak aşağıdaki önleyici tedbirlerden birine, birkaçına veya uygun görülecek benzer tedbirlere hâkim tarafından karar verilebilir:",
-    "sinir": "Hâkim tarafından verilecek önleyici tedbir kararları",
-    "kaynak": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-6284-m6",
-    "bolumler": [
-      "6284:kadina-siddet"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.6 · Suçlara ilişkin saklı tutulan hükümler",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Kişinin silah bulundurması, uyuşturucu veya uyarıcı madde kullanmasının suç oluşturması dolayısıyla ya da fiilinin başka bir suç oluşturması nedeniyle;",
-    "sinir": "Suçlara ilişkin saklı tutulan hükümler",
-    "kaynak": "4787 sayılı Aile Mahkemeleri Kanunu ve 6284 sayılı Kanun ile ŞÖN m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-m1",
-    "bolumler": [
-      "4787:aile-mahkemeleri"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.1 · Amaç ve kapsam",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, aile mahkemelerinin kuruluş, görev ve yargılama usullerini düzenlemektir.",
-    "sinir": "Amaç ve kapsam",
-    "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-m2",
-    "bolumler": [
-      "4787:aile-mahkemeleri"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.2 · Aile mahkemelerinin kuruluşu",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Aile mahkemeleri, Adalet Bakanlığınca Hâkimler ve Savcılar Yüksek Kurulunun olumlu görüşü alınarak her ilde ve merkez nüfusu yüzbinin üzerindeki her ilçede, tek hâkimli ve asliye mahkemesi derecesinde olmak üze…",
-    "sinir": "Aile mahkemelerinin kuruluşu",
-    "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-m4",
-    "bolumler": [
-      "4787:aile-mahkemeleri"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.4 · Aile mahkemelerinin görevleri",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "22.11.2001 tarihli ve 4721 sayılı Türk Medenî Kanununun Üçüncü Kısım hariç olmak üzere İkinci Kitabı ile 3.12.2001 tarihli ve 4722 sayılı Türk Medenî Kanununun Yürürlüğü ve Uygulama Şekli Hakkında Kanuna göre a…",
-    "sinir": "Aile mahkemelerinin görevleri",
-    "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-m5",
-    "bolumler": [
-      "4787:aile-mahkemeleri"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.5 · Uzmanlardan yararlanma",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "(Değişik birinci fıkra:17/10/2019-7188/14 md.) Aile mahkemeleri,",
-    "sinir": "Uzmanlardan yararlanma",
-    "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4787-m6",
-    "bolumler": [
-      "4787:aile-mahkemeleri"
-    ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.6 · Koruyucu, eğitici ve sosyal önlemler",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Aile mahkemesi, diğer kanunlardaki hükümler saklı kalmak üzere görev alanına giren konularda:",
-    "sinir": "Koruyucu, eğitici ve sosyal önlemler",
-    "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usul m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-492-m1",
-    "bolumler": [
-      "492:harclar"
-    ],
-    "kanun": "492",
-    "baslik": "492 sayılı Harçlar Kanunu m.1 · Kanunun şümulü:",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu kanuna göre alınacak harçlar aşağıda gösterilmiştir:",
-    "sinir": "Kanunun şümulü:",
-    "kaynak": "492 sayılı Harçlar Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-492-m2",
-    "bolumler": [
-      "492:harclar"
-    ],
-    "kanun": "492",
-    "baslik": "492 sayılı Harçlar Kanunu m.2 · Mevzuu:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Yargı işlemlerinden bu kanuna bağlı (1) sayılı tarifede yazılı olanları, yargı harçlarına tabidir.",
-    "sinir": "Mevzuu:",
-    "kaynak": "492 sayılı Harçlar Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-492-m3",
-    "bolumler": [
-      "492:harclar"
-    ],
-    "kanun": "492",
-    "baslik": "492 sayılı Harçlar Kanunu m.3 · Hakem kararları:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Hakem kararlarının infazı lazım geldiğine dair mahkeme başkanı veya hakim tarafından verilen şerhlerden, hakem kararının mahiyetine göre, karar ve ilam harcı alınır.",
-    "sinir": "Hakem kararları:",
-    "kaynak": "492 sayılı Harçlar Kanunu m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-492-m4",
-    "bolumler": [
-      "492:harclar"
-    ],
-    "kanun": "492",
-    "baslik": "492 sayılı Harçlar Kanunu m.4 · Yabancı mahkeme ilamları:",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Yabancı bir mahkeme tarafından verilen ilamların tenfizi için açılacak davalardan, bu ilamlarda hükmolunmuş şeyin değeri, nevi ve mahiyetine göre (1) sayılı tarife gereğince harç alınır.",
-    "sinir": "Yabancı mahkeme ilamları:",
-    "kaynak": "492 sayılı Harçlar Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-492-m5",
-    "bolumler": [
-      "492:harclar"
-    ],
-    "kanun": "492",
-    "baslik": "492 sayılı Harçlar Kanunu m.5 · Bölge idare mahkemeleri ile Danıştay işlemleri:",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Bölge İdare Mahkemeleri ile Danıştay'da açılacak davalardan (1) sayılı tarife gereğince harç alınır.",
-    "sinir": "Bölge idare mahkemeleri ile Danıştay işlemleri:",
-    "kaynak": "492 sayılı Harçlar Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4982-m1",
-    "bolumler": [
-      "4982:bilgi-edinme"
-    ],
-    "kanun": "4982",
-    "baslik": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı; demokratik ve şeffaf yönetimin gereği olan eşitlik, tarafsızlık ve açıklık ilkelerine uygun olarak kişilerin bilgi edinme hakkını kullanmalarına ilişkin esas ve usulleri düzenlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4982-m2",
-    "bolumler": [
-      "4982:bilgi-edinme"
-    ],
-    "kanun": "4982",
-    "baslik": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun; kamu kurum ve kuruluşları ile kamu kurumu niteliğindeki meslek kuruluşlarının faaliyetlerinde uygulanır.",
-    "sinir": "Kapsam",
-    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4982-m4",
-    "bolumler": [
-      "4982:bilgi-edinme"
-    ],
-    "kanun": "4982",
-    "baslik": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.4 · Bilgi edinme hakkı",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Türkiye'de ikamet eden yabancılar ile Türkiye'de faaliyette bulunan yabancı tüzel kişiler, isteyecekleri bilgi kendileriyle veya faaliyet alanlarıyla ilgili olmak kaydıyla ve karşılıklılık ilkesi çerçevesinde, …",
-    "sinir": "Bilgi edinme hakkı",
-    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4982-m5",
-    "bolumler": [
-      "4982:bilgi-edinme"
-    ],
-    "kanun": "4982",
-    "baslik": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.5 · Bilgi verme yükümlülüğü",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Kurum ve kuruluşlar, bu Kanunda yer alan istisnalar dışındaki her türlü bilgi veya belgeyi başvuranların yararlanmasına sunmak ve bilgi edinme başvurularını etkin, süratli ve doğru sonuçlandırmak üzere, gerekli…",
-    "sinir": "Bilgi verme yükümlülüğü",
-    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-4982-m6",
-    "bolumler": [
-      "4982:bilgi-edinme"
-    ],
-    "kanun": "4982",
-    "baslik": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.6 · Başvuru usulü",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Bu başvuru, kişinin kimliğinin ve imzasının veya yazının kimden neşet ettiğinin tespitine yarayacak başka bilgilerin yasal olarak belirlenebilir olması kaydıyla elektronik ortamda veya diğer iletişim araçlarıyl…",
-    "sinir": "Başvuru usulü",
-    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5018-m4",
-    "bolumler": [
-      "5018:mali"
-    ],
-    "kanun": "5018",
-    "baslik": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.4 · Kamu maliyesi",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Kamu maliyesi; gelirlerin toplanması, harcamaların yapılması, açıkların finansmanı, kamunun varlık ve borçları ile diğer yükümlülüklerinin yönetimini kapsar.",
-    "sinir": "Kamu maliyesi",
-    "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5018-m5",
-    "bolumler": [
-      "5018:mali"
-    ],
-    "kanun": "5018",
-    "baslik": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.5 · Kamu maliyesinin temel ilkeleri",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "İlgili kanunlardaki hükümler saklı kalmak kaydıyla, kamu maliyesi ilkelerinin uygulanmasına ilişkin usul ve esaslar Cumhurbaşkanı tarafından belirlenir ve izlenir.",
-    "sinir": "Kamu maliyesinin temel ilkeleri",
-    "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5018-m6",
-    "bolumler": [
-      "5018:mali"
-    ],
-    "kanun": "5018",
-    "baslik": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.6 · Hazine birliği",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Merkezî yönetim kapsamındaki kamu idarelerinin gelir, gider, tahsilat, ödeme, nakit planlaması ve borç yönetimi Hazine birliğini sağlayacak şekilde yürütülür.",
-    "sinir": "Hazine birliği",
-    "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5018-m7",
-    "bolumler": [
-      "5018:mali"
-    ],
-    "kanun": "5018",
-    "baslik": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.7 · Malî saydamlık",
-    "ipucu": "m.7 Temel Hüküm",
-    "acilim": "Her türlü kamu kaynağının elde edilmesi ve kullanılmasında denetimin sağlanması amacıyla kamuoyu zamanında bilgilendirilir.",
-    "sinir": "Malî saydamlık",
-    "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5018-m9",
-    "bolumler": [
-      "5018:mali"
-    ],
-    "kanun": "5018",
-    "baslik": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.9 · Stratejik planlama ve performans esaslı program bütçe",
-    "ipucu": "m.9 Temel Hüküm",
-    "acilim": "Kamu idareleri, kamu hizmetlerinin istenilen düzeyde ve kalitede sunulabilmesi için bütçeleri ile program ve proje bazında kaynak tahsislerini; stratejik planlarına, yıllık amaç ve hedefleri ile performans göst…",
-    "sinir": "Stratejik planlama ve performans esaslı program bütçe",
-    "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m.9",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5070-m1",
-    "bolumler": [
-      "5070:e-imza"
-    ],
-    "kanun": "5070",
-    "baslik": "5070 sayılı Elektronik İmza Kanunu m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, elektronik imzanın hukukî ve teknik yönleri ile kullanımına ilişkin esasları düzenlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5070-m2",
-    "bolumler": [
-      "5070:e-imza"
-    ],
-    "kanun": "5070",
-    "baslik": "5070 sayılı Elektronik İmza Kanunu m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun, elektronik imzanın hukukî yapısını, elektronik sertifika hizmet sağlayıcılarının faaliyetlerini ve her alanda elektronik imzanın kullanımına ilişkin işlemleri kapsar.",
-    "sinir": "Kapsam",
-    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5070-m5",
-    "bolumler": [
-      "5070:e-imza"
-    ],
-    "kanun": "5070",
-    "baslik": "5070 sayılı Elektronik İmza Kanunu m.5 · Güvenli elektronik imzanın hukukî sonucu ve uygulama al",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Güvenli elektronik imza, elle atılan imza ile aynı hukukî sonucu doğurur.",
-    "sinir": "Güvenli elektronik imzanın hukukî sonucu ve uygulama alanı",
-    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5070-m8",
-    "bolumler": [
-      "5070:e-imza"
-    ],
-    "kanun": "5070",
-    "baslik": "5070 sayılı Elektronik İmza Kanunu m.8 · Elektronik sertifika hizmet sağlayıcısı",
-    "ipucu": "m.8 Temel Hüküm",
-    "acilim": "Elektronik sertifika hizmet sağlayıcısı, elektronik sertifika, zaman damgası ve elektronik imzalarla ilgili hizmetleri sağlayan kamu kurum ve kuruluşları ile gerçek veya özel hukuk tüzel kişilerdir.",
-    "sinir": "Elektronik sertifika hizmet sağlayıcısı",
-    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.8",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5070-m10",
-    "bolumler": [
-      "5070:e-imza"
-    ],
-    "kanun": "5070",
-    "baslik": "5070 sayılı Elektronik İmza Kanunu m.10 · Elektronik sertifika hizmet sağlayıcısının yükümlülükle",
-    "ipucu": "m.10 Temel Hüküm",
-    "acilim": "Elektronik sertifika hizmet sağlayıcısı üretilen imza oluşturma verisinin bir kopyasını alamaz veya bu veriyi saklayamaz.",
-    "sinir": "Elektronik sertifika hizmet sağlayıcısının yükümlülükleri",
-    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.10",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5176-kanun-m1",
-    "bolumler": [
-      "ortak:etik"
+      "ortak:inkilap-guvenlik"
     ],
     "kanun": "ortak",
-    "baslik": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.1 · Amaç ve kapsam",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Cumhurbaşkanı, Türkiye Büyük Millet Meclisi üyeleri, Cumhurbaşkanı Yardımcıları ve Bakanlar, Türk Silahlı Kuvvetleri ve yargı mensupları ve üniversiteler hakkında bu Kanun hükümleri uygulanmaz.",
-    "sinir": "Amaç ve kapsam",
-    "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
+    "baslik": "Millî Egemenlik ve Cumhuriyet Kronolojisi (1920–1924)",
+    "ipucu": "23 Nisan 20 TBMM · 24 Tem 23 Lozan · 13 Eki 23 Başkent · 29 Eki 23 Cumhuriyet",
+    "acilim": "1 Kasım 1922 Saltanat kaldırıldı → 24 Temmuz 1923 Lozan → 13 Ekim 1923 Ankara başkent → 29 Ekim 1923 Cumhuriyet → 3 Mart 1924 Halifelik kaldırıldı.",
+    "sinir": "\"Egemenlik kayıtsız şartsız milletindir\" ilkesi Cumhuriyetçilik ve Halkçılığın temelidir.",
+    "kaynak": "Atatürk İlkeleri ve İnkılâp Tarihi",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5176-kanun-m4",
+    "id": "krt-ortak-ilkeler",
     "bolumler": [
-      "ortak:etik"
+      "ortak:inkilap-guvenlik"
     ],
     "kanun": "ortak",
-    "baslik": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.4 · Kurula veya yetkili disiplin kurullarına başvuru",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Bu Kanun kapsamındaki kamu kurum ve kuruluşlarında etik davranış ilkelerine aykırı uygulamalar bulunduğu iddiasıyla, en az genel müdür veya eşiti seviyedeki kamu görevlileri hakkında Kurula başvurulabilir.",
-    "sinir": "Kurula veya yetkili disiplin kurullarına başvuru",
-    "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
+    "baslik": "Atatürk'ün 6 İlkesi & Anahtar Kavram Eşlemesi",
+    "ipucu": "Cumhuriyetçilik · Milliyetçilik · Halkçılık · Devletçilik · Laiklik · İnkılâpçılık",
+    "acilim": "Halkçılık: Eşitlik, sınıf imtiyazının reddi. Laiklik: Din-devlet ayrılığı ve vicdan hürriyeti. İnkılâpçılık: Çağdaşlaşma ve dinamizm.",
+    "sinir": "Devletçilik özellikle 1929 bunalımı sonrası karma ekonomi ve planlı kalkınma ihtiyacından doğdu.",
+    "kaynak": "Atatürk İlkeleri ve İnkılâp Tarihi",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5176-kanun-m5",
-    "bolumler": [
-      "ortak:etik"
-    ],
-    "kanun": "ortak",
-    "baslik": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.5 · İnceleme ve araştırma",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Kurul, başvurular hakkındaki inceleme ve araştırmasını etik davranış ilkelerinin ihlâl edilip edilmediği çerçevesinde yürütür.",
-    "sinir": "İnceleme ve araştırma",
-    "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5176-kanun-m6",
-    "bolumler": [
-      "ortak:etik"
-    ],
-    "kanun": "ortak",
-    "baslik": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.6 · Bilgi ve belge istenmesi",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Bakanlıklar ve diğer kamu kurum ve kuruluşları, Kurulun başvuru konusu ile ilgili olarak istediği bilgi ve belgeleri vermek zorundadırlar.",
-    "sinir": "Bilgi ve belge istenmesi",
-    "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5176-kanun-m7",
-    "bolumler": [
-      "ortak:etik"
-    ],
-    "kanun": "ortak",
-    "baslik": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.7 · Yönetmelik",
-    "ipucu": "m.7 Temel Hüküm",
-    "acilim": "Bu Kanunun uygulanmasına ilişkin hususlar, Kurulca hazırlanacak yönetmeliklerle belirlenir.",
-    "sinir": "Yönetmelik",
-    "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanu m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m1",
-    "bolumler": [
-      "5235:adli-yargi"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.1 · Amaç ve kapsam",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanun, adlî yargı ilk derece mahkemeleri ile bölge adliye mahkemelerinin kuruluş, görev ve yetkilerini düzenler.",
-    "sinir": "Amaç ve kapsam",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m2",
-    "bolumler": [
-      "5235:adli-yargi"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.2 · İlk derece mahkemeleri",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Adlî yargı ilk derece mahkemeleri, hukuk ve ceza mahkemeleridir.",
-    "sinir": "İlk derece mahkemeleri",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m3",
-    "bolumler": [
-      "5235:adli-yargi"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.3 · Bölge adliye mahkemeleri",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Adlî yargı ikinci derece mahkemeleri, bölge adliye mahkemeleridir.",
-    "sinir": "Bölge adliye mahkemeleri",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m4",
-    "bolumler": [
-      "5235:adli-yargi"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.4 · Hukuk mahkemeleri",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Hukuk mahkemeleri, sulh hukuk ve asliye hukuk mahkemeleri ile özel kanunlarla kurulan diğer hukuk mahkemeleridir.",
-    "sinir": "Hukuk mahkemeleri",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m5",
-    "bolumler": [
-      "5235:adli-yargi"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.5 · Hukuk mahkemelerinin kuruluşu",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Hukuk mahkemeleri, her il merkezi ile bölgelerin coğrafî durumları ve iş yoğunluğu göz önünde tutularak belirlenen ilçelerde Hâkimler ve Savcılar Yüksek Kurulunun olumlu görüşü alınarak Adalet Bakanlığınca kuru…",
-    "sinir": "Hukuk mahkemelerinin kuruluşu",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m10",
-    "bolumler": [
-      "yargi:komisyon-orgut"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.10 · Sulh ceza hâkimliği",
-    "ipucu": "m.10 Temel Hüküm",
-    "acilim": "Kanunların ayrıca görevli kıldığı hâller saklı kalmak üzere, yürütülen soruşturmalarda hâkim tarafından verilmesi gerekli kararları almak, işleri yapmak ve bunlara karşı yapılan itirazları incelemek amacıyla su…",
-    "sinir": "Sulh ceza hâkimliği",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.10",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m23",
-    "bolumler": [
-      "yargi:komisyon-orgut"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.23 · Adlî yargı ilk derece mahkemesi adalet komisyonu",
-    "ipucu": "m.23 Temel Hüküm",
-    "acilim": "Ağır ceza mahkemelerinin bulunduğu yargı çevresinde görev yapmak üzere bir adlî yargı ilk derece mahkemesi adalet komisyonu kurulur.",
-    "sinir": "Adlî yargı ilk derece mahkemesi adalet komisyonu",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.23",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m26",
-    "bolumler": [
-      "yargi:komisyon-orgut"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.26 · Bölge adliye mahkemelerinin oluşumu",
-    "ipucu": "m.26 Temel Hüküm",
-    "acilim": "Bölge adliye mahkemeleri, başkanlık, ceza daireleri başkanlar kurulu, hukuk daireleri başkanlar kurulu, daireler, bölge adliye mahkemesi Cumhuriyet başsavcılığı, bölge adliye mahkemesi adalet komisyonu ve müdür…",
-    "sinir": "Bölge adliye mahkemelerinin oluşumu",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.26",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m31",
-    "bolumler": [
-      "yargi:komisyon-orgut"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.31 · Bölge adliye mahkemesi adalet komisyonu",
-    "ipucu": "m.31 Temel Hüküm",
-    "acilim": "Her bölge adliye mahkemesinde bir bölge adliye mahkemesi adalet komisyonu bulunur.",
-    "sinir": "Bölge adliye mahkemesi adalet komisyonu",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.31",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5235-m32",
-    "bolumler": [
-      "yargi:komisyon-orgut"
-    ],
-    "kanun": "5235",
-    "baslik": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.32 · Müdürlükler",
-    "ipucu": "m.32 Temel Hüküm",
-    "acilim": "Bölge adliye mahkemesi başkanlığında, dairelerinde, Cumhuriyet başsavcılığında ve adalet komisyonunda birer yazı işleri müdürlüğü, Cumhuriyet başsavcılığında ayrıca bir idarî işler müdürlüğü ile ihtiyaç duyulan…",
-    "sinir": "Müdürlükler",
-    "kaynak": "5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile BAM Kuruluş, G m.32",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m38",
-    "bolumler": [
-      "5271:yazi-isleri-kapsam"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.38 · Cumhuriyet Başsavcılığına yapılan tebligat",
-    "ipucu": "m.38 Temel Hüküm",
-    "acilim": "Cumhuriyet Başsavcılığına yapılan tebligat, tebliği gereken evrakın aslının verilmesi suretiyle olur.",
-    "sinir": "Cumhuriyet Başsavcılığına yapılan tebligat",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.38",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m38a",
-    "bolumler": [
-      "5271:yazi-isleri-kapsam"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.38/A · Elektronik işlemler",
-    "ipucu": "m.38/A Temel Hüküm",
-    "acilim": "Her türlü ceza muhakemesi işlemlerinde Ulusal Yargı Ağı Bilişim Sistemi (UYAP) kullanılır.",
-    "sinir": "Elektronik işlemler",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.38/A",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m39",
-    "bolumler": [
-      "5271:yazi-isleri-kapsam"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.39 · Sürelerin hesaplanması",
-    "ipucu": "m.39 Temel Hüküm",
-    "acilim": "Gün ile belirlenen süreler, tebligatın yapıldığının ertesi günü işlemeye başlar.",
-    "sinir": "Sürelerin hesaplanması",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.39",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m40",
-    "bolumler": [
-      "5271:yazi-isleri-kapsam"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.40 · Eski hâle getirme",
-    "ipucu": "m.40 Temel Hüküm",
-    "acilim": "Kusuru olmaksızın bir süreyi geçirmiş olan kişi, eski hale getirme isteminde bulunabilir.",
-    "sinir": "Eski hâle getirme",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.40",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m41",
-    "bolumler": [
-      "5271:yazi-isleri-kapsam"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.41 · Eski hâle getirme dilekçesi",
-    "ipucu": "iki hafta",
-    "acilim": "Eski hâle getirme dilekçesi, engelin kalkmasından itibaren iki hafta içinde, süreye uyulduğunda usule ilişkin işlemleri yapacak olan mahkemeye verilir.",
-    "sinir": "Eski hâle getirme dilekçesi",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.41",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m90",
-    "bolumler": [
-      "5271:koruma-arama"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.90 · Yakalama ve yakalanan kişi hakkında yapılacak işlemler",
-    "ipucu": "m.90 Temel Hüküm",
-    "acilim": "Aşağıda belirtilen hâllerde, herkes tarafından geçici olarak yakalama yapılabilir:",
-    "sinir": "Yakalama ve yakalanan kişi hakkında yapılacak işlemler",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.90",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m91",
-    "bolumler": [
-      "5271:koruma-arama"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.91 · Gözaltı",
-    "ipucu": "m.91 Temel Hüküm",
-    "acilim": "Gözaltına alma, bu tedbirin soruşturma yönünden zorunlu olmasına ve kişinin bir suçu işlediği şüphesini gösteren somut delillerin varlığına bağlıdır.",
-    "sinir": "Gözaltı",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.91",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m93",
-    "bolumler": [
-      "5271:koruma-arama"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.93 · Yakalanan veya tutuklanan kişilerin nakli",
-    "ipucu": "m.93 Temel Hüküm",
-    "acilim": "Yakalanan veya tutuklanarak bir yerden diğer bir yere nakledilen kişilere, kaçacaklarına ya da kendisi veya başkalarının hayat ve beden bütünlükleri bakımından tehlike arz ettiğine ilişkin belirtilerin varlığı …",
-    "sinir": "Yakalanan veya tutuklanan kişilerin nakli",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.93",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m94",
-    "bolumler": [
-      "5271:koruma-arama"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.94 · Yakalanan kişinin mahkemeye götürülmesi",
-    "ipucu": "yirmi dört saat",
-    "acilim": "Hâkim veya mahkeme tarafından verilen yakalama emri üzerine soruşturma veya kovuşturma evresinde yakalanan kişi, en geç yirmi dört saat içinde yetkili hâkim veya mahkeme önüne çıkarılır.",
-    "sinir": "Yakalanan kişinin mahkemeye götürülmesi",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.94",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5271-m95",
-    "bolumler": [
-      "5271:koruma-arama"
-    ],
-    "kanun": "5271",
-    "baslik": "5271 sayılı Ceza Muhakemesi Kanunu m.95 · Yakalanan veya gözaltına alınanın durumunun yakınlarına",
-    "ipucu": "m.95 Temel Hüküm",
-    "acilim": "Şüpheli veya sanık yakalandığında, gözaltına alındığında veya gözaltı süresi uzatıldığında, Cumhuriyet savcısının emriyle bir yakınına veya belirlediği bir kişiye gecikmeksizin haber verilir.",
-    "sinir": "Yakalanan veya gözaltına alınanın durumunun yakınlarına bildirilmesi",
-    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu m.95",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5275-m1",
-    "bolumler": [
-      "5275:infaz"
-    ],
-    "kanun": "5275",
-    "baslik": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, ceza ve güvenlik tedbirlerinin infazına ilişkin usûl ve esasları düzenlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5275-m2",
-    "bolumler": [
-      "5275:infaz"
-    ],
-    "kanun": "5275",
-    "baslik": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.2 · İnfazda temel ilke",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Ceza ve güvenlik tedbirlerinin infazında zalimane, insanlık dışı, aşağılayıcı ve onur kırıcı davranışlarda bulunulamaz.",
-    "sinir": "İnfazda temel ilke",
-    "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5275-m5",
-    "bolumler": [
-      "5275:infaz"
-    ],
-    "kanun": "5275",
-    "baslik": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.5 · İnfazın dayanakları ve kimin tarafından izleneceği",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Mahkeme, kesinleşen ve yerine getirilmesini onayladığı cezaya ilişkin hükmü Cumhuriyet Başsavcılığına gönderir.",
-    "sinir": "İnfazın dayanakları ve kimin tarafından izleneceği",
-    "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5275-m7",
-    "bolumler": [
-      "5275:infaz"
-    ],
-    "kanun": "5275",
-    "baslik": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.7 · İyileştirmede başarı ölçütü",
-    "ipucu": "m.7 Temel Hüküm",
-    "acilim": "Hapis cezalarının infazında hükümlülerin iyileştirilmeleri amacını güden programların başarısı, elde ettikleri yeni tutum ve becerilerle orantılı olarak ölçülür.",
-    "sinir": "İyileştirmede başarı ölçütü",
-    "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5275-m9",
-    "bolumler": [
-      "5275:infaz"
-    ],
-    "kanun": "5275",
-    "baslik": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.9 · Yüksek güvenlikli kapalı ceza infaz kurumları",
-    "ipucu": "m.9 Temel Hüküm",
-    "acilim": "Bu kurumlarda bireysel veya grup hâlinde iyileştirme yöntemleri uygulanır.",
-    "sinir": "Yüksek güvenlikli kapalı ceza infaz kurumları",
-    "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı H.K. m.9",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5302-m1",
+    "id": "krt-ortak-5302-ilozel",
     "bolumler": [
       "ortak:5302-il-ozel"
     ],
     "kanun": "ortak",
-    "baslik": "5302 sayılı İl Özel İdaresi Kanunu m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı; il özel idaresinin kuruluşunu, organlarını, yönetimini, görev, yetki ve sorumlulukları ile çalışma usul ve esaslarını düzenlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.1",
+    "baslik": "5302 İl Özel İdaresi Organları & Seçim Süreleri",
+    "ipucu": "Organlar: İl Genel Meclisi · İl Encümeni · Vali",
+    "acilim": "İl özel idaresinin yürütme organı ve temsilcisi validir. İl genel meclisi başkanı ilk 2 yıl, sonraki dönem için kalan süreyle seçilir.",
+    "sinir": "Büyükşehir belediyesi bulunan 30 ilde il özel idarelerinin tüzel kişiliği kaldırılmıştır.",
+    "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.9, m.11, m.29",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5302-m6",
-    "bolumler": [
-      "ortak:5302-il-ozel"
-    ],
-    "kanun": "ortak",
-    "baslik": "5302 sayılı İl Özel İdaresi Kanunu m.6 · İl özel idaresinin görev ve sorumlulukları",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "İl özel idaresi mahallî müşterek nitelikte olmak şartıyla;",
-    "sinir": "İl özel idaresinin görev ve sorumlulukları",
-    "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5302-m7",
-    "bolumler": [
-      "ortak:5302-il-ozel"
-    ],
-    "kanun": "ortak",
-    "baslik": "5302 sayılı İl Özel İdaresi Kanunu m.7 · İl özel idaresinin yetkileri ve imtiyazları",
-    "ipucu": "m.7 Temel Hüküm",
-    "acilim": "İl özel idaresi, hizmetleri ile ilgili olarak, halkın görüş ve düşüncelerini belirlemek amacıyla kamuoyu yoklaması ve araştırması yapabilir.",
-    "sinir": "İl özel idaresinin yetkileri ve imtiyazları",
-    "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5302-m9",
-    "bolumler": [
-      "ortak:5302-il-ozel"
-    ],
-    "kanun": "ortak",
-    "baslik": "5302 sayılı İl Özel İdaresi Kanunu m.9 · İl genel meclisi",
-    "ipucu": "m.9 Temel Hüküm",
-    "acilim": "İl genel meclisi, il özel idaresinin karar organıdır ve ilgili kanunda gösterilen esas ve usullere göre ildeki seçmenler tarafından seçilmiş üyelerden oluşur.",
-    "sinir": "İl genel meclisi",
-    "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.9",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5302-m11",
-    "bolumler": [
-      "ortak:5302-il-ozel"
-    ],
-    "kanun": "ortak",
-    "baslik": "5302 sayılı İl Özel İdaresi Kanunu m.11 · Meclis başkanlık divanı",
-    "ipucu": "m.11 Temel Hüküm",
-    "acilim": "İl genel meclisi, seçim sonuçlarının ilânını izleyen beşinci gün kendiliğinden toplanır.",
-    "sinir": "Meclis başkanlık divanı",
-    "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.11",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-5393-m1",
+    "id": "krt-ortak-5393-belediye",
     "bolumler": [
       "ortak:5393-belediye"
     ],
     "kanun": "ortak",
-    "baslik": "5393 sayılı Belediye Kanunu m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, belediyenin kuruluşunu, organlarını, yönetimini, görev, yetki ve sorumlulukları ile çalışma usûl ve esaslarını düzenlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "5393 sayılı Belediye Kanunu m.1",
+    "baslik": "5393 Belediye Kuruluş Nüfusu ve Organları",
+    "ipucu": "5.000+ nüfus = Belediye · 750.000+ il = Büyükşehir · Meclis/Encümen/Başkan",
+    "acilim": "Nüfusu 5.000 ve üstü yerleşimlerde belediye kurulabilir; il ve ilçe merkezlerinde nüfusa bakılmaksızın belediye kurulması zorunludur.",
+    "sinir": "Belediye organları: Belediye Meclisi (karar), Belediye Encümeni (karma) ve Başkan (yürütme).",
+    "kaynak": "5393 sayılı Belediye Kanunu m.3–4",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5393-m4",
+    "id": "krt-ortak-5442-ilidare",
     "bolumler": [
-      "ortak:5393-belediye"
+      "ortak:5442-il-idaresi"
     ],
     "kanun": "ortak",
-    "baslik": "5393 sayılı Belediye Kanunu m.4 · Kuruluş",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Nüfusu 5.000 ve üzerinde olan yerleşim birimlerinde belediye kurulabilir.",
-    "sinir": "Kuruluş",
-    "kaynak": "5393 sayılı Belediye Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+    "baslik": "5442 İl İdaresi: Yetki Genişliği ve Vali / Kaymakam Farkı",
+    "ipucu": "Vali: Devlet + Hükümet (CB) temsilcisi · Kaymakam: İdari yürütme başı",
+    "acilim": "İllerin idaresi yetki genişliği esasına dayanır (Anayasa m.126). Vali genel emir çıkarabilir; kaymakam yalnız ilçe idari yürütmesinin başıdır.",
+    "sinir": "Vali istisnai memurluktur; kaymakam güvenceli meslek memurudur ve genel emir çıkaramaz.",
+    "kaynak": "5442 sayılı İl İdaresi Kanunu m.1, m.9, m.27",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5393-m5",
+    "id": "krt-ortak-turkce-yazim",
     "bolumler": [
-      "ortak:5393-belediye"
+      "ortak:turkce-yazisma"
     ],
     "kanun": "ortak",
-    "baslik": "5393 sayılı Belediye Kanunu m.5 · Sınırların tespiti",
-    "ipucu": "altı ay",
-    "acilim": "Yeni kurulan bir belediyenin sınırları, kuruluşu izleyen altı ay içinde aşağıdaki şekilde tespit edilir:",
-    "sinir": "Sınırların tespiti",
-    "kaynak": "5393 sayılı Belediye Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+    "baslik": "Resmî Metinlerde Kritik Türkçe Yazım Kuralları",
+    "ipucu": "Bağlaç \"de/ki\" ayrı · Ek \"-de/-ki\" bitişik · \"şey\" daima ayrı",
+    "acilim": "Kurum ve kurul adlarına gelen ekler kesmeyle ayrılmaz (Adalet Bakanlığına); kısaltmalara ayrılır (TBMM'ye). \"Her şey, hiçbir, birkaç, pek çok\" ayrıma dikkat.",
+    "sinir": "Deyimler ayrı yazılır; belirli tarih bildiren ay ve gün adları büyük harfle başlar.",
+    "kaynak": "TDK Yazım Kılavuzu",
+    "mevzuatUrl": "https://sozluk.gov.tr/",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5393-m6",
+    "id": "krt-ortak-anlatim",
     "bolumler": [
-      "ortak:5393-belediye"
+      "ortak:turkce-yazisma"
     ],
     "kanun": "ortak",
-    "baslik": "5393 sayılı Belediye Kanunu m.6 · Sınırların kesinleşmesi",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Belediye sınırları, belediye meclisinin kararı ve kaymakamın görüşü üzerine valinin onayı ile kesinleşir.",
-    "sinir": "Sınırların kesinleşmesi",
-    "kaynak": "5393 sayılı Belediye Kanunu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+    "baslik": "Anlatım Bozukluğu ve Noktalama Kontrol Listesi",
+    "ipucu": "Öznesiz edilgen çatı · Gereksiz eş anlamlı · Noktalı virgül (;) ögeleri ayırır",
+    "acilim": "Cümlede yüklemle öznenin kişi/sayı uyumu, tamlama ortaklığı hatası ve gereksiz yardımcı fiil (\"ilgi göstermek\" yerine \"ilgilenmek\") sık sorulur.",
+    "sinir": "Ünvan ve kısaltma noktaları hariç tarihlerde rakamlar arasına nokta veya eğik çizgi konur.",
+    "kaynak": "TDK Yazım & Noktalama Kuralları",
+    "mevzuatUrl": "https://sozluk.gov.tr/",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5393-m7",
+    "id": "krt-ortak-halkla-iliskiler",
     "bolumler": [
-      "ortak:5393-belediye"
+      "ortak:halkla-iliskiler"
     ],
     "kanun": "ortak",
-    "baslik": "5393 sayılı Belediye Kanunu m.7 · Sınır uyuşmazlıklarının çözümü",
-    "ipucu": "otuz gün",
-    "acilim": "Bir il dâhilindeki beldeler veya köyler arasında sınır uyuşmazlığı çıkması hâlinde ilgili belediye meclisi ve köy ihtiyar meclisi ile kaymakamın görüşleri otuz gün süre verilerek istenir.",
-    "sinir": "Sınır uyuşmazlıklarının çözümü",
-    "kaynak": "5393 sayılı Belediye Kanunu m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+    "baslik": "Halkla İlişkiler 4 Adım Modeli (RACE) ve Temel Amaç",
+    "ipucu": "Araştırma → Planlama → İletişim (Uygulama) → Değerlendirme",
+    "acilim": "Kamuda halkla ilişkiler idare ile vatandaş arasında çift yönlü iletişimle güven ve şeffaflık kurar; propaganda ise tek yönlü iknadır.",
+    "sinir": "Dilekçe, bilgi edinme ve CİMER geri bildirimleri iki yönlü simetrik iletişimin aracıdır.",
+    "kaynak": "Halkla İlişkiler ve İletişim Becerileri",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5395-m1",
+    "id": "krt-ortak-etik-ilkeler",
     "bolumler": [
-      "5395:cocuk-koruma"
+      "ortak:etik"
     ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, korunma ihtiyacı olan veya adli süreçteki çocukların korunmasına, haklarının ve esenliklerinin güvence altına alınmasına ilişkin usûl ve esasları düzenlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "ortak",
+    "baslik": "Kamu Görevlileri Etik Davranış İlkeleri & Hediye Yasağı",
+    "ipucu": "Göreve başlarken Etik Sözleşme imzalanır · Görevle ilgili hediye YASAK",
+    "acilim": "Kamu görevlileri göreve başladıklarında Etik Sözleşmesi imzalar ve özlük dosyasında saklanır. Görevle bağlantılı doğrudan ya da dolaylı hediye alınamaz.",
+    "sinir": "Etik Kurulu kararları disiplin cezası vermez, etik ilke ihlali tespiti yapar.",
+    "kaynak": "Kamu Görevlileri Etik Davranış İlkeleri Yön.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5395-m2",
+    "id": "krt-ortak-yazisma-ek",
     "bolumler": [
-      "5395:cocuk-koruma"
+      "ortak:yazisma"
     ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun, korunma ihtiyacı olan çocuklar hakkında alınacak tedbirler ile adli süreçteki çocuklar hakkında uygulanacak güvenlik tedbirlerinin usûl ve esaslarına, çocuk mahkemelerinin kuruluş, görev ve yetkilerin…",
-    "sinir": "Kapsam",
-    "kaynak": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "ortak",
+    "baslik": "Resmî Yazışmada Paraf, Olur ve Gizlilik Dereceleri",
+    "ipucu": "Max 5 paraf · Üst onay \"OLUR\" · Gizlilik: Çok Gizli/Gizli/Özel/Hizmete Özel",
+    "acilim": "Makam onayında \"Uygundur\" yerine yalnızca \"OLUR\" yazılır. Paraf bölümünde hazırlayandan sıralı amirlere kadar en fazla 5 ünvana yer verilir.",
+    "sinir": "\"Gizli\" ve \"Çok Gizli\" ibareleri belgenin üst ve alt ortasına kırmızı büyük harfle yazılır.",
+    "kaynak": "Resmî Yazışma Yönetmeliği m.17–19, m.25",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5395-m3",
+    "id": "krt-1cbk-adalet-merkez",
     "bolumler": [
-      "5395:cocuk-koruma"
+      "1cbk:adalet-merkez",
+      "ortak:1-cbk-devlet"
     ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.3 · Tanımlar",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Korunma ihtiyacı olan çocuk: Bedensel, zihinsel, ahlaki, sosyal ve duygusal gelişimi ile kişisel güvenliği tehlikede olan, ihmal veya istismar edilen ya da suç mağduru çocuğu,",
-    "sinir": "Tanımlar",
-    "kaynak": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "1cbk",
+    "baslik": "1 Sayılı CBK: Adalet Bakanlığı Ana Hizmet Birimleri",
+    "ipucu": "Ceza İşleri · Hukuk İşleri · Mevzuat · CTE · PGM · BİGM · Dış İlişkiler",
+    "acilim": "1 s. CBK m.38–60 arasında Adalet Bakanlığının birimleri düzenlenir. Bilgi İşlem Genel Müdürlüğü (BİGM) UYAP ve SEGBİS sistemlerini yürütür.",
+    "sinir": "Bakan yardımcıları doğrudan bakana bağlıdır; teftiş kurulu başkanlığı denetim birimidir.",
+    "kaynak": "1 sayılı CBK m.38–60",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5395-m4",
+    "id": "krt-1cbk-kurullar",
     "bolumler": [
-      "5395:cocuk-koruma"
+      "ortak:1-cbk-devlet"
     ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.4 · Temel ilkeler",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Bu Kanunun uygulanmasında, çocuğun haklarının korunması amacıyla;",
-    "sinir": "Temel ilkeler",
-    "kaynak": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "1cbk",
+    "baslik": "1 Sayılı CBK: Cumhurbaşkanlığı Ofisleri & DDK",
+    "ipucu": "Politika Kurulları danışma organı · DDK yargı hariç her kurumu denetler",
+    "acilim": "Devlet Denetleme Kurulu (DDK) Cumhurbaşkanlığına bağlıdır; yargı organları hariç tüm kamu kurum ve kuruluşlarında denetim ve inceleme yapar.",
+    "sinir": "Yargı organları Devlet Denetleme Kurulunun (DDK) görev alanı dışındadır.",
+    "kaynak": "1 sayılı CBK & Anayasa m.108",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-5395-m5",
+    "id": "krt-1cbk-pgm-cte",
     "bolumler": [
-      "5395:cocuk-koruma"
+      "1cbk:adalet-merkez"
     ],
-    "kanun": "magdur-cocuk-aile",
-    "baslik": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.5 · Koruyucu ve destekleyici tedbirler",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Koruyucu ve destekleyici tedbirler, çocuğun öncelikle kendi aile ortamında korunmasını sağlamaya yönelik danışmanlık, eğitim, bakım, sağlık ve barınma konularında alınacak tedbirlerdir.",
-    "sinir": "Koruyucu ve destekleyici tedbirler",
-    "kaynak": "5395 sayılı Çocuk Koruma Kanunu ve Çocuk Koruma / Teslim Yönetme m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "1cbk",
+    "baslik": "1 Sayılı CBK: PGM ve CTE Temel Görev Ayrımı",
+    "ipucu": "PGM: Merkez & taşra personel atama/terfi/sınav · CTE: Cezaevi & denetimli",
+    "acilim": "Personel Genel Müdürlüğü adli-idari yargı teşkilatı personelinin atama, nakil, GYS/ÜDS ve özlük işlerini; CTE ceza infaz ve denetimli serbestliği yürütür.",
+    "sinir": "Hâkim ve savcıların atama/terfi yetkisi Bakanlık PGM'de değil, Anayasa m.159 gereği HSK'dadır.",
+    "kaynak": "1 sayılı CBK m.44, m.48",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-6100-m2",
-    "bolumler": [
-      "6100:usul"
-    ],
-    "kanun": "6100",
-    "baslik": "6100 sayılı Hukuk Muhakemeleri Kanunu m.2 · Asliye hukuk mahkemelerinin görevi",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Dava konusunun değer ve miktarına bakılmaksızın malvarlığı haklarına ilişkin davalarla, şahıs varlığına ilişkin davalarda görevli mahkeme, aksine bir düzenleme bulunmadıkça asliye hukuk mahkemesidir.",
-    "sinir": "Asliye hukuk mahkemelerinin görevi",
-    "kaynak": "6100 sayılı Hukuk Muhakemeleri Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6100-m4",
-    "bolumler": [
-      "6100:usul"
-    ],
-    "kanun": "6100",
-    "baslik": "6100 sayılı Hukuk Muhakemeleri Kanunu m.4 · Sulh hukuk mahkemelerinin görevi",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Sulh hukuk mahkemeleri, dava konusunun değer veya tutarına bakılmaksızın;",
-    "sinir": "Sulh hukuk mahkemelerinin görevi",
-    "kaynak": "6100 sayılı Hukuk Muhakemeleri Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6100-m5",
-    "bolumler": [
-      "6100:usul"
-    ],
-    "kanun": "6100",
-    "baslik": "6100 sayılı Hukuk Muhakemeleri Kanunu m.5 · Genel kural",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Mahkemelerin yetkisi, diğer kanunlarda yer alan yetkiye ilişkin hükümler saklı kalmak üzere, bu Kanundaki hükümlere tabidir.",
-    "sinir": "Genel kural",
-    "kaynak": "6100 sayılı Hukuk Muhakemeleri Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6100-m6",
-    "bolumler": [
-      "6100:usul"
-    ],
-    "kanun": "6100",
-    "baslik": "6100 sayılı Hukuk Muhakemeleri Kanunu m.6 · Genel yetkili mahkeme",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Genel yetkili mahkeme, davalı gerçek veya tüzel kişinin davanın açıldığı tarihteki yerleşim yeri mahkemesidir.",
-    "sinir": "Genel yetkili mahkeme",
-    "kaynak": "6100 sayılı Hukuk Muhakemeleri Kanunu m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6100-m7",
-    "bolumler": [
-      "6100:usul"
-    ],
-    "kanun": "6100",
-    "baslik": "6100 sayılı Hukuk Muhakemeleri Kanunu m.7 · Davalının birden fazla olması hâlinde yetki",
-    "ipucu": "m.7 Temel Hüküm",
-    "acilim": "Davalı birden fazla ise dava, bunlardan birinin yerleşim yeri mahkemesinde açılabilir.",
-    "sinir": "Davalının birden fazla olması hâlinde yetki",
-    "kaynak": "6100 sayılı Hukuk Muhakemeleri Kanunu m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6245-m1",
-    "bolumler": [
-      "6245:harcirah"
-    ],
-    "kanun": "4734",
-    "baslik": "6245 sayılı Harcırah Kanunu m.1 · Kanunun şümulü:",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "a) Umumi Muvazeneye dâhil dairelerle mülhak ve hususi bütçeli idareler (Köy bütçeleri hariç) ve bunlara bağlı sabit ve mütedavil sermayeli müesseseler;",
-    "sinir": "Kanunun şümulü:",
-    "kaynak": "6245 sayılı Harcırah Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6245-m2",
-    "bolumler": [
-      "6245:harcirah"
-    ],
-    "kanun": "4734",
-    "baslik": "6245 sayılı Harcırah Kanunu m.2 · Reisicumhurun seyahat masrafları:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Reisicumhurun memleket iç ve dışındaki seyahatleri dolayısiyle vâkı bilcümle masrafları bu kanun hükümlerine tabi tutulmaksızın ödenir.",
-    "sinir": "Reisicumhurun seyahat masrafları:",
-    "kaynak": "6245 sayılı Harcırah Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6245-m3",
-    "bolumler": [
-      "6245:harcirah"
-    ],
-    "kanun": "4734",
-    "baslik": "6245 sayılı Harcırah Kanunu m.3 · Tarifler:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Harcırah: Bu Kanuna göre ödenmesi gereken yol masrafı, gündelik, aile masrafı ve yer değiştirme masrafından birini, birkaçını veya tamamını;",
-    "sinir": "Tarifler:",
-    "kaynak": "6245 sayılı Harcırah Kanunu m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6245-m4",
-    "bolumler": [
-      "6245:harcirah"
-    ],
-    "kanun": "4734",
-    "baslik": "6245 sayılı Harcırah Kanunu m.4 · Harcırah verilecek kimseler:",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Bu Kanun kapsamına giren kurumlarda çalışan memur ve hizmetliler ile aile fertlerine ve aynı kurumlarda fahri olarak çalışanlara;",
-    "sinir": "Harcırah verilecek kimseler:",
-    "kaynak": "6245 sayılı Harcırah Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6245-m5",
-    "bolumler": [
-      "6245:harcirah"
-    ],
-    "kanun": "4734",
-    "baslik": "6245 sayılı Harcırah Kanunu m.5 · Harcırahın unsurları:",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Harcırah; yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafını ihtiva eder.",
-    "sinir": "Harcırahın unsurları:",
-    "kaynak": "6245 sayılı Harcırah Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6331-m1",
-    "bolumler": [
-      "uds:isg"
-    ],
-    "kanun": "uds",
-    "baslik": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı; işyerlerinde iş sağlığı ve güvenliğinin sağlanması ve mevcut sağlık ve güvenlik şartlarının iyileştirilmesi için işveren ve çalışanların görev, yetki, sorumluluk, hak ve yükümlülüklerini düzen…",
-    "sinir": "Amaç",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6331-m2",
-    "bolumler": [
-      "uds:isg"
-    ],
-    "kanun": "uds",
-    "baslik": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.2 · Kapsam ve istisnalar",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun; kamu ve özel sektöre ait bütün işlere ve işyerlerine, bu işyerlerinin işverenleri ile işveren vekillerine, çırak ve stajyerler de dâhil olmak üzere tüm çalışanlarına faaliyet konularına bakılmaksızın …",
-    "sinir": "Kapsam ve istisnalar",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6331-m3",
-    "bolumler": [
-      "uds:isg"
-    ],
-    "kanun": "uds",
-    "baslik": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.3 · Tanımlar",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "1) Meslek hastalığı: Mesleki risklere maruziyet sonucu ortaya çıkan hastalığı,",
-    "sinir": "Tanımlar",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6331-m4",
-    "bolumler": [
-      "uds:isg"
-    ],
-    "kanun": "uds",
-    "baslik": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.4 · İşverenin genel yükümlülüğü",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "İşveren, çalışanların işle ilgili sağlık ve güvenliğini sağlamakla yükümlü olup bu çerçevede;",
-    "sinir": "İşverenin genel yükümlülüğü",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-6331-m5",
-    "bolumler": [
-      "uds:isg"
-    ],
-    "kanun": "uds",
-    "baslik": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.5 · Risklerden korunma ilkeleri",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "İşverenin yükümlülüklerinin yerine getirilmesinde aşağıdaki ilkeler göz önünde bulundurulur:",
-    "sinir": "Risklerden korunma ilkeleri",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-657-m1",
+    "id": "krt-657-sinif-kadro",
     "bolumler": [
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.1 · Kapsam:",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Sözleşmeli ve geçici personel hakkında bu Kanunda belirtilen özel hükümler uygulanır.",
-    "sinir": "Kapsam:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.1",
+    "baslik": "657 m.4 İstihdam Şekilleri & Adaylık Süresi",
+    "ipucu": "4/A Memur · 4/B Sözleşmeli · 4/D İşçi · Adaylık 1–2 yıl",
+    "acilim": "657 m.4'te üç ana istihdam biçimi bulunur: 4/A memur, 4/B sözleşmeli ve 4/D işçi. Adaylık süresi 1 yıldan az, 2 yıldan çok olamaz.",
+    "sinir": "Aday memura adaylık süresi içinde kademe ilerlemesi uygulanmaz (m.159).",
+    "kaynak": "657 sayılı DMK m.4, m.36, m.54",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m2",
+    "id": "krt-657-disiplin-ceza",
+    "bolumler": [
+      "657:disiplin",
+      "adalet:disiplin-yonetmeligi"
+    ],
+    "kanun": "657",
+    "baslik": "657 m.125 Beş Disiplin Cezası ve Kesinti Oranları",
+    "ipucu": "Uyarma · Kınama · Aylıktan Kesme (1/30–1/8) · Kademe (1–3 yıl) · Çıkarma",
+    "acilim": "Aylıktan kesme brüt aylıktan 1/30–1/8 kesintidir. Kademe ilerlemesinin durdurulması 1–3 yıl uygulanır; çıkarma Yüksek Disiplin Kurulu kararıyla verilir.",
+    "sinir": "1–2 gün özürsüz gelmemek kesme, 3–9 gün kademe durdurma, yılda 20 gün çıkarma sebebidir.",
+    "kaynak": "657 sayılı DMK m.125–126",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-657-disiplin-silinme",
+    "bolumler": [
+      "657:disiplin"
+    ],
+    "kanun": "657",
+    "baslik": "Disiplin Cezalarının Özlük Dosyasından Silinmesi",
+    "ipucu": "Uyarma & Kınama = 5 yıl · Aylıktan Kesme & Kademe = 10 yıl",
+    "acilim": "Uyarma ve kınama 5 yıl, aylıktan kesme ve kademe ilerlemesinin durdurulması 10 yıl sonra atamaya yetkili amire başvurularak silinebilir.",
+    "sinir": "Devlet memurluğundan çıkarma cezasının özlük dosyasından silinmesi mümkün değildir.",
+    "kaynak": "657 sayılı DMK m.133",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-657-gorevden-uzak",
+    "bolumler": [
+      "657:disiplin"
+    ],
+    "kanun": "657",
+    "baslik": "Görevden Uzaklaştırma Süre ve Aylık Kuralı (m.137–145)",
+    "ipucu": "Aylığın 2/3 ödenir · Disiplin soruşturmasında süre EN ÇOK 3 AY",
+    "acilim": "Görevden uzaklaştırma disiplin cezası değil ihtiyati tedbirdir; bu sürede aylığın 2/3'ü ödenir. Disiplin soruşturmasında süre en çok 3 aydır.",
+    "sinir": "Ceza kovuşturması nedeniyle uzaklaştırmada amir her 2 ayda bir durumu gözden geçirir.",
+    "kaynak": "657 sayılı DMK m.141, m.145",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-657-istifa-donus",
     "bolumler": [
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.2 · Amaç:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun, Devlet memurlarının hizmet şartlarını, niteliklerini, atanma ve yetiştirilmelerini, ilerleme ve yükselmelerini, ödev, hak, yüküm ve sorumluluklarını, aylıklarını ve ödeneklerini ve diğer özlük işlerin…",
-    "sinir": "Amaç:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.2",
+    "baslik": "657 m.94–97 İstifa (Çekilme) Sonrası Dönüş Yasakları",
+    "ipucu": "Usulüne uygun: 6 ay · Usulsüz: 1 yıl · Devirsiz: 3 yıl · OHAL: Dönemez",
+    "acilim": "Yerine atanan gelmeden veya 1 ay beklemeden ayrılan usulsüz çekilmiş sayılır (1 yıl bekler). Devir-teslim yapmadan ayrılan 3 yıl, OHAL'de ayrılan dönemez.",
+    "sinir": "İzinsiz kesintisiz 10 gün göreve gelmeyen yazılı müracaat şartı aranmadan çekilmiş sayılır.",
+    "kaynak": "657 sayılı DMK m.94, m.97",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m3",
+    "id": "krt-657-maas-katsayi",
     "bolumler": [
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.3 · Temel ilkeler:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "A) Devlet kamu hizmetleri görevlerini ve bu görevlerde çalışan Devlet memurlarını görevlerin gerektirdiği niteliklere ve mesleklere göre sınıflara ayırmaktır.",
-    "sinir": "Temel ilkeler:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.3",
+    "baslik": "657 Derece-Kademe İlerleme Şartları & 8 Yıl Ödülü",
+    "ipucu": "Her yıl 1 kademe · Her 3 kademe = 1 derece · 8 yıl cezasız +1 kademe",
+    "acilim": "Kademe ilerlemesi için o kademede en az 1 yıl çalışmış ve derecede ilerlenecek kademe kalmış olmalıdır. Son 8 yılda disiplin cezası almayana +1 kademe verilir.",
+    "sinir": "8 yıllık disiplin cezasız süre hesabında adaylıkta geçen süre dikkate alınmaz.",
+    "kaynak": "657 sayılı DMK m.64–68",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m4",
+    "id": "krt-657-ayliksiz-izin",
     "bolumler": [
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.4 · İstihdam şekilleri:",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Kamu hizmetleri; memurlar, sözleşmeli personel, geçici personel ve işçiler eliyle gördürülür.",
-    "sinir": "İstihdam şekilleri:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.4",
+    "baslik": "657 m.108 Aylıksız İzin Süreleri (Doğum · Yurt Dışı · 5 Yıl)",
+    "ipucu": "Doğum sonrası 24 aya kadar · 5 yıl hizmette toplam 1 yıl (en fazla 2 defa)",
+    "acilim": "Doğum yapan veya eşi doğum yapan memura isteği üzerine 24 aya kadar aylıksız izin verilir. 5 hizmet yılını dolduran memur memuriyeti boyunca toplam 1 yıl alabilir.",
+    "sinir": "Aylıksız izin bitiminden önce mazeret kalkarsa memur 10 gün içinde görevine dönmek zorundadır.",
+    "kaynak": "657 sayılı DMK m.108",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m5",
+    "id": "krt-adalet-disiplin-kurul",
     "bolumler": [
-      "657:temel"
+      "adalet:disiplin-yonetmeligi"
     ],
-    "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.5 · Dört istihdam şekli dışında personel çalıştırılamıyacağ",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Bu Kanuna tabi kurumlar, dördüncü maddede yazılı dört istihdam şekli dışında personel çalıştıramazlar.",
-    "sinir": "Dört istihdam şekli dışında personel çalıştırılamıyacağı:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "adalet-personel",
+    "baslik": "Adalet Bakanlığı Disiplin Kurulları ve İtiraz Süreci",
+    "ipucu": "Uyarma/Kınama/Kesme: Amir → İtiraz Kurula · Kademe: Disiplin Kurulu",
+    "acilim": "Adalet komisyonu başkanının verdiği cezalara itiraz taşra veya Bakanlık disiplin kuruluna yapılır. İtiraz mercileri dosyayı 30 gün içinde karara bağlar.",
+    "sinir": "Ceza vermeye yetkili amir veya kurul üyesi, itiraz incelemesinde karar oyuna katılamaz.",
+    "kaynak": "Adalet Bakanlığı Disiplin Yönetmeliği",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23479&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m124",
+    "id": "krt-adalet-gys-baraj",
     "bolumler": [
-      "657:disiplin"
+      "adalet:gys-yonetmeligi"
     ],
-    "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.124 · Disiplin amiri ve disiplin cezaları:",
-    "ipucu": "m.124 Temel Hüküm",
-    "acilim": "(Değişik birinci fıkra: 29/11/1984 – KHK-243/25 md.) Disiplin amirleri; kurumların kuruluş ve görev özellikleri dikkate alınarak Devlet Personel Başkanlığı'nın görüşüne dayanılarak özel yönetmeliklerinde tayin …",
-    "sinir": "Disiplin amiri ve disiplin cezaları:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.124",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "adalet-personel",
+    "baslik": "Adalet Bakanlığı GYS & ÜDS Yazılı ve Sözlü Baraj Kuralı",
+    "ipucu": "Yazılı baraj 60 · Sözlü (mülakat) baraj 70 · ÜDS'de sözlü YOK",
+    "acilim": "Görevde yükselme yazılı sınavında 100 üzerinden en az 60 alan başarılı sayılır; sözlü sınav barajı 70 puandır. Ünvan değişikliğinde sözlü yapılmaz.",
+    "sinir": "GYS nihai başarı puanı yazılı ve sözlü puanların aritmetik ortalamasıyla hesaplanır.",
+    "kaynak": "Adalet Bakanlığı Personeli GYS ve ÜDS Yönetmeliği",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9468&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m125",
+    "id": "krt-adalet-atama-nakil",
     "bolumler": [
-      "657:disiplin"
+      "adalet:sinav-atama-nakil"
     ],
-    "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.125 · Disiplin cezalarının çeşitleri ile ceza uygulanacak fii",
-    "ipucu": "m.125 Temel Hüküm",
-    "acilim": "Devlet memurlarına verilecek disiplin cezaları ile her bir disiplin cezasını gerektiren fiil ve haller şunlardır:",
-    "sinir": "Disiplin cezalarının çeşitleri ile ceza uygulanacak fiil ve haller:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.125",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "adalet-personel",
+    "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Şartları",
+    "ipucu": "Zabıt kâtibi klavye: 3 dk en az 90 net kelime · Mazeret nakilleri",
+    "acilim": "Zabıt kâtibi alımında uygulamalı sınavda 3 dakikada yanlışsız en az 90 kelime şartı aranır. Naklen atamalarda hizmet bölgesi ve eş/sağlık mazereti gözetilir.",
+    "sinir": "Zorunlu hizmet süresi dolmadan isteğe bağlı yer değiştirme yalnızca mazeret hâlinde yapılır.",
+    "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yön.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m126",
+    "id": "krt-adalet-nobet-mesai",
     "bolumler": [
-      "657:disiplin"
+      "adli:yazi-isleri-yonetmeligi",
+      "adalet:sinav-atama-nakil"
     ],
-    "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.126 · Disiplin cezası vermeye yetkili amir ve kurullar:",
-    "ipucu": "Devlet memurluğundan çıkarma",
-    "acilim": "Devlet memurluğundan çıkarma cezası amirlerin bu yoldaki isteği üzerine, memurun bağlı bulunduğu kurumun yüksek disiplin kurulu kararı ile verilir.",
-    "sinir": "Disiplin cezası vermeye yetkili amir ve kurullar:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.126",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "adalet-personel",
+    "baslik": "Adliyelerde Nöbet, Mesai Dışı İşlem ve Tutanak İmzası",
+    "ipucu": "Nöbeti Başsavcılık & Komisyon düzenler · Tutanakta hâkim + kâtip imzası",
+    "acilim": "Tutuklu işler, yakalama ve keşif-otopsi gibi gecikmesinde sakınca bulunan nöbet hizmetleri mesai dışında yürütülür; ifade tutanaklarında tarih ve saat yazılır.",
+    "sinir": "UYAP dışından düzenlenen nöbet tutanakları ilk iş günü mesai başlangıcında sisteme taranır.",
+    "kaynak": "Adlî Yargı Yazı İşleri Yön. & Savcılık Hizmetleri",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m127",
+    "id": "krt-5235-mahkemeler",
     "bolumler": [
-      "657:disiplin"
+      "5235:adli-yargi",
+      "yargi:komisyon-orgut"
     ],
-    "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.127 · Zamanaşımı:",
-    "ipucu": "m.127 Temel Hüküm",
-    "acilim": "Bu Kanunun 125 inci maddesinde sayılan fiil ve halleri işleyenler hakkında, bu fiil ve hallerin işlendiğinin öğrenildiği tarihten itibaren;",
-    "sinir": "Zamanaşımı:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.127",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "5235",
+    "baslik": "5235 İlk Derece & BAM: Tek Hâkim vs Heyet Ayrımı",
+    "ipucu": "Sulh/Asliye Hukuk & Asliye Ceza = TEK hâkim · Ağır Ceza & BAM = HEYET",
+    "acilim": "Sulh hukuk, asliye hukuk, asliye ceza ve sulh ceza hâkimlikleri tek hâkimlidir. Ağır ceza mahkemeleri ve BAM daireleri bir başkan ve iki üyeyle toplanır.",
+    "sinir": "Ağır ceza mahkemesi kanunda ayrıca sayılanlarla birlikte 10 yıldan fazla hapis suçlarına bakar.",
+    "kaynak": "5235 sayılı Kanun m.5, m.9, m.12, m.33",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-657-m128",
+    "id": "krt-5235-komisyon",
     "bolumler": [
-      "657:disiplin"
+      "yargi:komisyon-orgut",
+      "5235:adli-yargi"
     ],
-    "kanun": "657",
-    "baslik": "657 sayılı Devlet Memurları Kanunu m.128 · Karar süresi:",
-    "ipucu": "15 gün",
-    "acilim": "Disiplin amirleri uyarma, kınama ve aylıktan kesme cezalarını soruşturmanın tamamlandığı günden itibaren 15 gün içinde vermek zorundadırlar.",
-    "sinir": "Karar süresi:",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.128",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kanun": "5235",
+    "baslik": "Adlî Yargı İlk Derece Mahkemesi Adalet Komisyonu Üyeleri",
+    "ipucu": "3 üye: Komisyon başkanı + Cumhuriyet başsavcısı + HSK'nın seçtiği hâkim",
+    "acilim": "Adli yargı adalet komisyonu; başkan, Cumhuriyet başsavcısı ve HSK tarafından seçilen bir asıl üyeden oluşur. Yardımcı yargı personelinin atama ve disiplin işlerini yürütür.",
+    "sinir": "Komisyon kararlarını oy çokluğuyla alır; toplantılarda çekimser oy kullanılamaz.",
+    "kaynak": "5235 sayılı Kanun & 2802 sayılı Kanun m.113–114",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7126-5188-m1",
+    "id": "krt-2576-idare-bim",
     "bolumler": [
-      "5188:ozel-guvenlik"
+      "2576:bim-idare-vergi",
+      "yargi:komisyon-orgut"
+    ],
+    "kanun": "2576",
+    "baslik": "2576 Bölge İdare, İdare ve Vergi Mahkemeleri Yapısı",
+    "ipucu": "BİM = Daima HEYET (1 başkan + 2 üye) · İdare/Vergi = Sınır altı TEK hâkim",
+    "acilim": "Bölge İdare Mahkemesi heyet hâlinde çalışır ve kararlarına karşı sayılan davalarda Danıştay'a temyiz açılır. İdare ve vergide belirli tutar altı tek hâkimlidir.",
+    "sinir": "2576'daki parasal tek hâkim ve istinaf sınırları her yıl yeniden değerleme oranıyla artırılır.",
+    "kaynak": "2576 sayılı Bölge İdare Mahkemeleri K. m.3–7",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5235-ticaret",
+    "bolumler": [
+      "5235:adli-yargi"
+    ],
+    "kanun": "5235",
+    "baslik": "5235: Asliye Ticaret, İcra ve Sulh Hukuk Yetkileri",
+    "ipucu": "Asliye Ticaret: Sınır üstü & iflasta HEYET · İcra & Aile: TEK hâkim",
+    "acilim": "Asliye ticaret mahkemelerinde 5235 m.5'teki parasal sınırı aşan uyuşmazlıklar ile iflas-konkordato davalarına heyet hâlinde, diğerlerine tek hâkimle bakılır.",
+    "sinir": "Sulh hukuk mahkemeleri kira, kat mülkiyeti, ortaklığın giderilmesi ve çekişmesiz yargıya bakar.",
+    "kaynak": "5235 sayılı Kanun m.5–6 & HMK m.4",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-usul-ayni-konut",
+    "bolumler": [
+      "7201:usul",
+      "7201:genel"
+    ],
+    "kanun": "7201",
+    "baslik": "7201 m.16 & m.17: Aynı Konut ve İşyeri Tebliği",
+    "ipucu": "Konutta: Aynı çatı altında oturan/hizmetçi · İşyerinde: Daimi memur",
+    "acilim": "Muhatap adresinde bulunmazsa tebliğ aynı konutta oturan kişiye veya hizmetçiye yapılır (m.16). İşyerindeyse yerine daimi memur veya müstahdeme verilir (m.17).",
+    "sinir": "m.22 gereği muhatap yerine tebliğ alacak kişi görünüşüne göre 18 yaşından büyük olmalıdır.",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.16, m.17, m.22",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-m21",
+    "bolumler": [
+      "7201:usul"
+    ],
+    "kanun": "7201",
+    "baslik": "7201 m.21/1 vs m.21/2 (MERNİS Kapıya Yapıştırma Farkı)",
+    "ipucu": "m.21/1: Adreste yok/imtina → Komşuya sor · m.21/2: MERNİS → Doğrudan yapıştır",
+    "acilim": "m.21/1'de muhtar ve kapıya yapıştırma sonrası haber verme gerekir; yapıştırma tarihi tebliğ sayılır. m.21/2'de MERNİS şerhli tebliğ doğrudan kapıya asılıp muhtara verilir.",
+    "sinir": "m.21/2'de komşuya bildirim şartı aranmaz; kapıya yapıştırma anında tebligat yapılmış sayılır.",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.21",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-tuzel-vekil",
+    "bolumler": [
+      "7201:genel",
+      "7201:usul"
+    ],
+    "kanun": "7201",
+    "baslik": "7201 Tüzel Kişi & Vekile Tebligat Zorunluluğu",
+    "ipucu": "Vekil varsa TEBLİGAT VEKİLE (m.11) · Asile tebliğ GEÇERSİZ",
+    "acilim": "Vekil vasıtasıyla takip edilen işlerde tebligat mutlak surette vekile yapılır (m.11). Tüzel kişilerde yetkili temsilciye, yoksa oradaki memur veya müstahdeme yapılır.",
+    "sinir": "Birden çok vekil varsa bunlardan yalnız birine tebligat yapılması yeterlidir.",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.11, m.12, m.13",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-resmi-gun-ceza",
+    "bolumler": [
+      "7201:ozel",
+      "7201:kaza-idari-mali",
+      "7201:cezai"
+    ],
+    "kanun": "7201",
+    "baslik": "Resmî Tatilde Tebligat, Celse İçi Tebliğ & Ceza Hükümleri",
+    "ipucu": "Resmî/adli tatilde tebligat YAPILIR (m.33) · Duruşmada evrak vermek TEBLİĞ",
+    "acilim": "Resmî ve adli tatil günlerinde de tebligat yapılabilir (m.33). Celse sırasında taraflara tutanağa geçirilerek evrak verilmesi tebliğ hükmündedir (m.36).",
+    "sinir": "Tutuklu ve hükümlülere tebligat bulundukları kurum müdürü veya memuru vasıtasıyla yapılır (m.19).",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.19, m.33, m.36",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-uets-zorunlu",
+    "bolumler": [
+      "7201:elektronik"
+    ],
+    "kanun": "7201",
+    "baslik": "7201 m.7/a: Kimlere Elektronik Tebligat (UETS) Zorunludur?",
+    "ipucu": "Kamu kurumları · KİT · Şirketler · Avukatlar · Noterler · Bilirkişiler",
+    "acilim": "m.7/a kapsamındaki tüm kurum, şirket, avukat, noter, bilirkişi ve arabuluculara tebligat elektronik yolla yapılır; yalnızca teknik imkânsızlıkta fizikî yol kullanılır.",
+    "sinir": "İsteğe bağlı gerçek kişiler de PTT'den UETS adresi alıp elektronik tebligat talep edebilir.",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.7/a",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-mazbata",
+    "bolumler": [
+      "7201:genel",
+      "7201:usul"
+    ],
+    "kanun": "7201",
+    "baslik": "7201 m.23: Tebliğ Mazbatası & Çelişkili Tarih Kuralı",
+    "ipucu": "Mazbata memurun resmî tutanağıdır · Farklı tarihlerde muhatap lehine yorum",
+    "acilim": "Mazbata çıkaran merci, muhatap adres, tebliğ tarih-saati, verildiği kişi ve imzaları taşır. Tebliğ edilen evrakta iki farklı tarih varsa muhatabın lehine olan geçerlidir.",
+    "sinir": "Okuma yazma bilmeyen veya imza atamayan muhataba sol elin başparmağı bastırılır (m.24).",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.23–25",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-cmk-tutuklama-sure",
+    "bolumler": [
+      "5271:koruma-arama",
+      "5271:yazi-isleri-kapsam"
+    ],
+    "kanun": "5271",
+    "baslik": "CMK Gözaltı ve Tutukluluk Azami Süreleri",
+    "ipucu": "Gözaltı: 24 sa (+12 yol; toplu 4 gün) · Asliye 1 yıl · Ağır Ceza 2 yıl (+3 uzatma)",
+    "acilim": "Gözaltı yakalamadan itibaren 24 saati geçemez (yol hariç max 12 sa). Asliye cezada tutukluluk en çok 1 yıl (+6 ay); ağır cezada 2 yıl (+3 yıl, terörde toplam 7 yıl).",
+    "sinir": "Tutukluluğun incelenmesi soruşturma evresinde en geç 30 günde bir yapılır (m.108).",
+    "kaynak": "5271 sayılı CMK m.91, m.102, m.108",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-cmk-arama-elkoyma",
+    "bolumler": [
+      "5271:koruma-arama"
+    ],
+    "kanun": "5271",
+    "baslik": "CMK Arama ve Elkoymada Hâkim / Savcı / Kolluk Yetkisi",
+    "ipucu": "Asıl yetki HÂKİM · Gecikmede SAVCI · Kolluk amiri konutta arama VEREMEZ",
+    "acilim": "Arama kararı kural olarak hâkimden alınır; gecikmede savcı verir. Konut, işyeri ve kamuya açık olmayan kapalı alanlarda kolluk amiri arama emri veremez.",
+    "sinir": "Hâkim kararı olmadan elkoyma 24 saatte hâkim onayına sunulur; hâkim 48 saatte karar verir.",
+    "kaynak": "5271 sayılı CMK m.119, m.127",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-cmk-eski-hale",
+    "bolumler": [
+      "5271:yazi-isleri-kapsam"
+    ],
+    "kanun": "5271",
+    "baslik": "CMK Eski Hâle Getirme, İade ve Basit Yargılama",
+    "ipucu": "Eski hâle getirme: 2 hafta (7499 ile!) · İddianame iade: 15 gün",
+    "acilim": "Kusuru olmadan süreyi geçiren engel kalkınca 2 hafta içinde eski hâle getirme isteyebilir. Mahkeme iddianameyi tevdi tarihinden 15 gün içinde iade edebilir.",
+    "sinir": "Basit yargılama üst sınırı 2 yıl veya adlî para cezasıdır; itiraz üzerine duruşmalı görülür.",
+    "kaynak": "5271 sayılı CMK m.40, m.174, m.251–252",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-cmk-uzlastirma",
+    "bolumler": [
+      "5271:yazi-isleri-kapsam"
+    ],
+    "kanun": "5271",
+    "baslik": "CMK m.253 Uzlaştırma Kapsamı ve İstisna Suçlar",
+    "ipucu": "Şikâyete bağlı + katalog suçlar · Cinsel dokunulmazlıkta ASLA uygulanmaz",
+    "acilim": "Şikâyete bağlı suçlarla katalog suçlarda uzlaştırma uygulanır. Etkin pişmanlık hükümleri bulunan suçlar ve cinsel dokunulmazlığa karşı suçlarda uygulanmaz.",
+    "sinir": "Uzlaşma sağlanırsa kamu davası açılmaz (KYOK) veya açılmışsa düşme kararı verilir.",
+    "kaynak": "5271 sayılı CMK m.253–254",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-hmk-yetki-kesin",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "baslik": "HMK Görev vs Kesin Yetki Farkı",
+    "ipucu": "Görev & Kesin Yetki = DAVA ŞARTI (re'sen) · Kesin Olmayan Yetki = İLK İTİRAZ",
+    "acilim": "Görev kamu düzenindendir ve her aşamada re'sen gözetilir. Taşınmazın aynına ilişkin davalar kesin yetkiye tabidir; diğer yetki itirazları yalnız cevap dilekçesinde ileri sürülür.",
+    "sinir": "Yetki sözleşmesini yalnızca tacirler veya kamu tüzel kişileri aralarında yapabilir (m.17).",
+    "kaynak": "6100 sayılı HMK m.1, m.12, m.17, m.114, m.116",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-hmk-yazili-basit",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "baslik": "HMK Yazılı vs Basit Yargılama Dilekçe Aşamaları",
+    "ipucu": "Yazılı: 4 dilekçe (Dava/Cevap/Cevaba Cevap/2.Cevap) · Basit: 2 dilekçe",
+    "acilim": "Yazılı yargılamada taraflar ikişer dilekçe verir. Basit yargılamada cevaba cevap yoktur; cevap süresi her iki usulde de tebliğden itibaren 2 haftadır.",
+    "sinir": "Cevap dilekçesine ek süre yazılıda en fazla 1 ay, basit yargılamada en fazla 2 haftadır.",
+    "kaynak": "6100 sayılı HMK m.127, m.136, m.317",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-hmk-adli-tatil",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "baslik": "HMK Adlî Tatil (20 Temmuz – 31 Ağustos) & +3 Gün Kuralı",
+    "ipucu": "Adlî tatil: 20 Tem – 31 Ağu · Tatilde biten süreler +3 GÜN uzar",
+    "acilim": "Adli tatil 20 Temmuz'da başlar, 31 Ağustos'ta biter; yeni adli yıl 1 Eylül'dür. Adli tatile tabi işlerde tatil içinde biten süreler bitimden 3 gün uzamış sayılır.",
+    "sinir": "İhtiyati tedbir, nafaka, iş davaları ve çekişmesiz yargı adli tatilde de görülür (m.103).",
+    "kaynak": "6100 sayılı HMK m.102–104",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-hmk-istinaf-temyiz",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "baslik": "HMK İstinaf ve Temyiz Süreleri (2 Hafta Kuralı)",
+    "ipucu": "HMK İstinaf = 2 HAFTA · HMK Temyiz = 2 HAFTA · Karar düzeltme YOK",
+    "acilim": "İlk derece hukuk mahkemesi kararlarına karşı tebliğden itibaren 2 hafta içinde BAM'a istinaf, BAM kararlarına karşı da 2 hafta içinde Yargıtay'a temyiz açılır.",
+    "sinir": "Parasal kesinlik sınırları her yıl güncellenir; manevi tazminat davaları miktar sınırına tabi değildir.",
+    "kaynak": "6100 sayılı HMK m.341, m.345, m.361",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-iyuk-sessiz-ret",
+    "bolumler": [
+      "2577:birinci-bolum"
+    ],
+    "kanun": "2577",
+    "baslik": "İYUK m.10 & m.11: Zımni Ret (30 Gün!) ve Üst Makama Başvuru",
+    "ipucu": "7343 sonrası zımni ret = 30 GÜN · Bekleme toplamı 4 AY",
+    "acilim": "İdare 30 gün içinde cevap vermezse istek reddedilmiş sayılır (m.10). Kesinleşmemiş işleme karşı m.11 üst makama başvuru dava süresini durdurur.",
+    "sinir": "Tam yargı davası öncesi idari eylemlerde öğrenmeden 1 yıl, eylemden 5 yıl içinde başvuru şarttır.",
+    "kaynak": "2577 sayılı İYUK m.10, m.11, m.13",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-iyuk-ilk-inceleme",
+    "bolumler": [
+      "2577:ikinci-ucuncu-bolum",
+      "2577:birinci-bolum"
+    ],
+    "kanun": "2577",
+    "baslik": "İYUK m.14 İlk İnceleme Sırası ve Yenileme Süresi",
+    "ipucu": "İlk inceleme 15 günde · Dilekçe reddinde 30 gün içinde yenileme",
+    "acilim": "Sırayla görev-yetki, merci tecavüzü, ehliyet, kesin işlem, süre, husumet ve m.3–5 şekli incelenir. Dilekçe reddinde karar tebliğinden 30 gün içinde yenilenebilir.",
+    "sinir": "Husumet yanlışlığında mahkeme dilekçeyi doğru hasma kendiliğinden tebliğ eder.",
+    "kaynak": "2577 sayılı İYUK m.14–15",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-iyuk-yd-kosullar",
+    "bolumler": [
+      "2577:ikinci-ucuncu-bolum"
+    ],
+    "kanun": "2577",
+    "baslik": "İYUK m.27 Yürütmenin Durdurulması (YD) İki Zorunlu Şartı",
+    "ipucu": "1) Telafisi güç/imkânsız zarar VE 2) Açıkça hukuka aykırılık (İKİSİ BİRLİKTE!)",
+    "acilim": "İdari işlemin uygulanması hâlinde telafisi güç/imkânsız zarar doğması VE açıkça hukuka aykırı olması şartları birlikte gerçekleşirse YD verilebilir.",
+    "sinir": "YD isteminin reddine karşı tebliğden itibaren 7 gün içinde bir defaya mahsus itiraz edilebilir.",
+    "kaynak": "2577 sayılı İYUK m.27",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-yi-adli-kasa-emanet",
+    "bolumler": [
+      "adli:yazi-isleri-yonetmeligi"
+    ],
+    "kanun": "yazi-isleri",
+    "baslik": "Adlî Yargı Yazı İşleri: Tevzi, Emanet ve Dizi Pusulası",
+    "ipucu": "Tüm defterler UYAP'ta · Zaptı hâkim + kâtip e-imzalar · Dizi pusulası",
+    "acilim": "Adli yargıda defter ve kayıtlar UYAP'ta tutulur. Duruşma zaptı hâkim ve zabıt kâtibi tarafından e-imzalanır; dosya dizi pusulasıyla eksiksiz sıralanır.",
+    "sinir": "Suç eşyası ve emanet paralar emanet memurluğu defterine kaydedilir ve müdürce denetlenir.",
+    "kaynak": "Adlî Yargı Yazı İşleri Hizmetleri Yönetmeliği",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-yi-idari-eski-hukum",
+    "bolumler": [
+      "idari:yazi-isleri-yonetmeligi"
+    ],
+    "kanun": "yazi-isleri",
+    "baslik": "İdarî Yargı Yazı İşleri: Dava Kaydı ve Eksik Harç Süresi",
+    "ipucu": "UYAP üzerinden tevzi · Eksik harç/avansı tamamlama süresi 30 gün",
+    "acilim": "İdari yargı yazı işlerinde harç ve posta avansı UYAP üzerinden tahakkuk ettirilir; noksansa başkanlık/hâkim 30 gün süre vererek tamamlatır.",
+    "sinir": "Yürütmenin durdurulması istemli dosyalar havaleden itibaren öncelikle incelemeye alınır.",
+    "kaynak": "İdarî Yargı Yazı İşleri Hizmetleri Yönetmeliği",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-uyap-yetki-log",
+    "bolumler": [
+      "uyap:ortak"
+    ],
+    "kanun": "uyap",
+    "baslik": "UYAP Erişim Yetkisi, Log Kaydı ve Portal Hizmetleri",
+    "ipucu": "Her işlem kimlik-saat loglanır · Yetkisiz sorgu disiplin & TCK suçu",
+    "acilim": "UYAP üzerindeki tüm sorgulamalar kimlik ve tarih damgasıyla loglanır; personelin yalnız görevli olduğu dosyaları görme yetkisi vardır.",
+    "sinir": "Görev dışı MERNİS/Nüfus veya dosya sorgusu Adalet Disiplin Yön. gereği ağır yaptırıma tabidir.",
+    "kaynak": "Adalet Bakanlığı UYAP Usul ve Esasları",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-bigm-genelge",
+    "bolumler": [
+      "bigm:genelgeler",
+      "genelge:hukuk-uyap"
+    ],
+    "kanun": "genelge",
+    "baslik": "BİGM ve Hukuk İşleri Genelgeleri: UYAP Evrak Doğrulama",
+    "ipucu": "Her belgede doğrulama kodu · Fizikî evrak derhâl UYAP'a taranır",
+    "acilim": "UYAP dışından gelen fizikî evrak gecikmeksizin taranarak dosyasına aktarılır; e-imzalı belgelerin altındaki doğrulama kodu resmî geçerlilik sağlar.",
+    "sinir": "Gizlilik veya kısıtlama kararı bulunan belgeler taraf portal erişimine kapalı tutulur.",
+    "kaynak": "Adalet Bakanlığı BİGM ve Hukuk İşleri Genelgeleri",
+    "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-segbis-esaslar",
+    "bolumler": [
+      "segbis:ceza",
+      "segbis:hukuk"
+    ],
+    "kanun": "segbis",
+    "baslik": "SEGBİS Yönetmeliği: Kayıt & Tutanak Şerhi",
+    "ipucu": "Kayıtlar UYAP'ta · Ceza + Hukuk (HMK m.149) · Özet tutanak imzalanır",
+    "acilim": "SEGBİS ile alınan ifade ve beyanlar sesli-görüntülü kaydedilir ve özet tutanağa geçirilip imzalanır. Hukukta taraf rızası veya tanık/bilirkişi için kullanılır.",
+    "sinir": "SEGBİS kayıtları taraflarca izinsiz çoğaltılamaz ve hiçbir mecrada yayımlanamaz.",
+    "kaynak": "SEGBİS Yönetmeliği",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-492-harc",
+    "bolumler": [
+      "492:harclar"
+    ],
+    "kanun": "492",
+    "baslik": "492 Harçlar Kanunu: 1/4 Peşin Kuralı ve Bakiye Ödemesi",
+    "ipucu": "Nispi karar harcının 1/4'ü PEŞİN · Kalanı tebliğden 1 ay içinde ödenir",
+    "acilim": "Nispi karar ve ilam harcının dörtte biri peşin, kalanı kararın tebliğinden itibaren 1 ay içinde ödenir (m.28). Harç ödenmeden işlem yapılamaz (m.32).",
+    "sinir": "İlk celseden önce feragat/sulh/kabulde karar harcının 1/3'ü, sonra 2/3'ü alınır (m.22).",
+    "kaynak": "492 sayılı Harçlar Kanunu m.22, m.27–28, m.32",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-492-muafiyet",
+    "bolumler": [
+      "492:harclar"
+    ],
+    "kanun": "492",
+    "baslik": "492 m.13 Harçtan Müstesna İşlemler & Adlî Yardım Farkı",
+    "ipucu": "Cumhuriyet savcısının davaları & er/erbaş + kamu menfaati işleri muaf",
+    "acilim": "Cumhuriyet savcıları tarafından açılan ceza ve hukuk davaları ile kanunlarla açıkça muaf tutulan kurum işlemleri harçtan istisnadır (m.13).",
+    "sinir": "Adli yardımdan yararlanan kişide harç muaf değil, yargılama sonuna ertelenmiş durumdadır.",
+    "kaynak": "492 sayılı Harçlar Kanunu m.13 & HMK m.334",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5018-gorevler",
+    "bolumler": [
+      "5018:mali"
+    ],
+    "kanun": "5018",
+    "baslik": "5018 KMYKK: Üst Yönetici · Harcama Yetkilisi · Muhasebe",
+    "ipucu": "Bakanlıklarda Üst Yönetici = Bakan · Harcama yetkilisi ≠ Muhasebe yetkilisi",
+    "acilim": "5018 m.11 gereği bakanlıklarda üst yönetici Bakandır; bütçeyle ödenek verilen birimin en üst yöneticisi harcama yetkilisidir. Muhasebe ile birleşemez.",
+    "sinir": "Kamu zararının tazmini 10 yıllık zamanaşımına tabidir (m.74).",
+    "kaynak": "5018 sayılı KMYKK m.11, m.31–33, m.61, m.74",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5018-butce-kesinhesap",
+    "bolumler": [
+      "5018:mali"
+    ],
+    "kanun": "5018",
+    "baslik": "5018 Merkezi Yönetim Bütçesi & Sayıştay Takvimi",
+    "ipucu": "Bütçe yılbaşından min 75 gün önce TBMM'ye · Kesin hesap max 6 ayda",
+    "acilim": "Merkezi yönetim bütçe kanunu teklifi mali yılbaşından en az 75 gün önce Cumhurbaşkanınca TBMM'ye sunulur (17 Ekim). Kesin hesap mali yıl bitiminden 6 ayda verilir.",
+    "sinir": "Sayıştay genel uygunluk bildirimini kesin hesap teklifinden en geç 75 gün içinde sunar.",
+    "kaynak": "5018 sayılı KMYKK m.18, m.42 & Anayasa m.161",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-4734-ihale-usulleri",
+    "bolumler": [
+      "4734:kamu-ihale",
+      "4735:ihale-sozlesme"
+    ],
+    "kanun": "4734",
+    "baslik": "4734 Kamu İhale Temel Usulleri & 4735 Kesin Teminat",
+    "ipucu": "3 temel usul: Açık · Belli İstekliler · Pazarlık (Doğrudan temin usul DEĞİL)",
+    "acilim": "4734 m.18'e göre açık ihale ve belli istekliler arasında ihale temel usullerdir; pazarlık özel hâllerde uygulanır. Kesin teminat sözleşme bedelinin %6'sıdır.",
+    "sinir": "Doğrudan temin ihale usulü olmayıp parasal/nitelik sınırında ilansız alım yöntemidir.",
+    "kaynak": "4734 s.K. m.18–22 & 4735 s.K. m.10, m.15",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-6245-harcirah",
+    "bolumler": [
+      "6245:harcirah"
+    ],
+    "kanun": "4734",
+    "baslik": "6245 Harcırah Unsurları & Geçici Görev 90 Gün Sınırı",
+    "ipucu": "Yol masrafı + Yevmiye + Aile masrafı + Yer değiştirme masrafı (YYAY)",
+    "acilim": "Memuriyet mahalli dışı geçici görevde yol masrafı ile gündelik verilir. Yurt içi geçici görev gündeliği aynı yerde kesintisiz ilk 90 gün tam, sonraki 90 gün 2/3 ödenir.",
+    "sinir": "İlk defa devlet memurluğuna atananlara harcırah verilmez.",
+    "kaynak": "6245 sayılı Harcırah Kanunu m.5, m.10, m.42",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5275-denetimli-kosullu",
+    "bolumler": [
+      "5275:infaz"
+    ],
+    "kanun": "5275",
+    "baslik": "5275 Koşullu Salıverilme Temel Oranı & İtiraz Süresi",
+    "ipucu": "Genel oran = 1/2 · Ağırlaştırılmış müebbet = 30 yıl · Müebbet = 24 yıl",
+    "acilim": "7242 s.K. sonrası süreli hapislerde genel koşullu salıverilme oranı 1/2'dir (istisnalar 2/3 veya 3/4). İyi hâlli açık cezaevi hükümlüsü denetimli serbestlikten yararlanır.",
+    "sinir": "İnfaz hâkimliği kararlarına karşı tebliğden itibaren 2 hafta içinde itiraz edilebilir.",
+    "kaynak": "5275 sayılı CGTİHK m.105/A, m.107",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5275-disiplin-hucre",
+    "bolumler": [
+      "5275:infaz"
+    ],
+    "kanun": "5275",
+    "baslik": "5275 Ceza İnfaz Kurumu Hükümlü Disiplin Cezaları",
+    "ipucu": "Kınama → İletişim kesme → Çalıştırmama → Ziyaret yasağı → Hücre (1–20 gün)",
+    "acilim": "Hükümlülere verilen en ağır disiplin cezası hücreye koyma cezasıdır (1–10 veya 11–20 gün). Ziyaretçi ve iletişim araçlarından yoksun bırakma en çok 3 ay uygulanır.",
+    "sinir": "Hücreye koyma cezası infaz hâkiminin onayı olmadan infaz edilemez (m.48/3).",
+    "kaynak": "5275 sayılı CGTİHK m.38–48",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5275-nakil-ziyaret",
+    "bolumler": [
+      "5275:infaz"
+    ],
+    "kanun": "5275",
+    "baslik": "5275 Hükümlü Açık Kuruma Ayrılma & İyi Hâl İncelemesi",
+    "ipucu": "İdare ve Gözlem Kurulu · En geç 6 ayda bir değerlendirme",
+    "acilim": "Hükümlünün iyi hâlli olup olmadığı idare ve gözlem kurulunca 6 ayda bir değerlendirilir; disiplin cezası infaz edilmemiş hükümlü açık cezaevine ayrılamaz.",
+    "sinir": "Hükümlü nakilleri kendi isteği, güvenlik, disiplin veya hastalık sebebiyle yapılabilir.",
+    "kaynak": "5275 sayılı CGTİHK m.14, m.53–58, m.89",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5070-eimza",
+    "bolumler": [
+      "5070:e-imza"
+    ],
+    "kanun": "5070",
+    "baslik": "5070 Güvenli E-İmza: Islak İmza Eşitliği ve İstisnaları",
+    "ipucu": "Güvenli e-imza = Islak imza · İSTİSNA: Resmî şekil & Teminat sözleşmesi",
+    "acilim": "Güvenli e-imza elle atılan imza ile aynı hukuki sonucu doğurur (m.5). Ancak kanunların resmî şekle tabi tuttuğu işlemler ve teminat sözleşmeleri e-imzayla yapılamaz.",
+    "sinir": "Banka teminat mektupları bu istisnanın istisnasıdır; e-imzayla düzenlenebilir.",
+    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.4, m.5",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-4982-istisnalar",
+    "bolumler": [
+      "4982:bilgi-edinme"
+    ],
+    "kanun": "4982",
+    "baslik": "4982 Bilgi Edinme Hakkının İstisnaları (Hangi Bilgi Verilmez?)",
+    "ipucu": "Devlet sırrı · Ekonomik çıkar · Özel hayat · Adlî/idarî soruşturma gizliliği",
+    "acilim": "Yargı denetimi dışındaki idari işlemler, devlet sırrı, ülke ekonomisi zararı, ticari sır, özel hayat gizliliği ve soruşturma gizliliği kapsam dışındadır.",
+    "sinir": "Kurum içi görüş, bilgi notu ve tavsiye kararları da bilgi edinme kapsamı dışındadır.",
+    "kaynak": "4982 sayılı Bilgi Edinme Hakkı K. m.15–28",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-3071-sartlar",
+    "bolumler": [
+      "3071:dilekce"
+    ],
+    "kanun": "3071",
+    "baslik": "3071 Dilekçede Zorunlu Unsurlar & İncelenmeyecekler",
+    "ipucu": "Zorunlu: Ad-soyad + İmza + Adres · Yargı işleri ve isimsizler incelenmez",
+    "acilim": "Dilekçede ad-soyad, imza ve iş/ikametgâh adresi bulunmalıdır. Belli konu içermeyen, ad-imza-adresi eksik olan ve yargı mercilerinin görevine giren dilekçeler incelenmez.",
+    "sinir": "Yabancılar karşılıklılık şartıyla ve Türkçe yazmak koşuluyla dilekçe hakkından yararlanır.",
+    "kaynak": "3071 sayılı Dilekçe Hakkı K. m.3–6",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-63cbk-adm",
+    "bolumler": [
+      "adli-destek:yonetmelik",
+      "63cbk:suctan-magdurlar"
+    ],
+    "kanun": "magdur-cocuk-aile",
+    "baslik": "63 Sayılı CBK: Adlî Destek ve Mağdur Hizmetleri (ADM)",
+    "ipucu": "AGO (Adlî Görüşme Odaları) · Çocuk teslimi · Sosyal inceleme raporu (SİR)",
+    "acilim": "ADM müdürlükleri kırılgan gruplara (çocuk, engelli, aile içi şiddet mağduru) rehberlik eder, AGO'da ifade sürecini destekler ve aile mahkemelerine SİR hazırlar.",
+    "sinir": "AGO'da görüşme hâkim/savcı gözetiminde adli destek görevlisi eşliğinde kayda alınır.",
+    "kaynak": "63 sayılı Suç Mağdurlarının Desteklenmesi CBK",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-4787-aile",
+    "bolumler": [
+      "4787:aile-mahkemeleri"
+    ],
+    "kanun": "magdur-cocuk-aile",
+    "baslik": "4787 Aile Mahkemeleri: Tek Hâkim + Uzman Desteği (PP-S)",
+    "ipucu": "Aile mahkemesi TEK hâkimlidir · Psikolog, Pedagog ve Sosyal Çalışmacı atanır",
+    "acilim": "Aile mahkemeleri her ilde ve merkez nüfusu 100.000'i geçen her ilçede Bakanlıkça HSK olumlu görüşüyle kurulur; TMK Aile Hukuku uyuşmazlıklarına bakar.",
+    "sinir": "Aile mahkemesi olmayan yerlerde bu davalara Asliye Hukuk Aile Mahkemesi sıfatıyla bakar.",
+    "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluşu K. m.2–5",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-5188-ozel-guvenlik",
+    "bolumler": [
+      "5188:ozel-guvenlik",
+      "adli:onleme-aramalari"
     ],
     "kanun": "guvenlik",
-    "baslik": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Kanunun amacı, kamu güvenliğini tamamlayıcı mahiyetteki özel güvenlik hizmetlerinin yerine getirilmesine ilişkin esas ve usulleri belirlemektir.",
-    "sinir": "Amaç",
-    "kaynak": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.1",
+    "baslik": "5188 Özel Güvenlik Yetkileri & 5 Yıllık Kimlik Yenileme",
+    "ipucu": "Silahsız 100 sa · Silahlı 120 sa · Yenileme 5 yılda 60 sa · El ile arama YOK",
+    "acilim": "Özel güvenlik görev alanında kimlik sorma, X-ray/detektörle kontrol, CMK m.90 yakalama ve emanete alma yetkisi kullanır; konutta arama ve el ile üst arama yapamaz.",
+    "sinir": "Özel güvenlik görevlileri grev yasağına tabidir ve kimlik kartı 5 yılda bir yenilenir.",
+    "kaynak": "5188 sayılı Özel Güvenlik K. m.7–11",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7126-5188-m2",
-    "bolumler": [
-      "5188:ozel-guvenlik"
-    ],
-    "kanun": "guvenlik",
-    "baslik": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Bu Kanun, özel güvenlik izninin verilmesine, bu hizmeti yerine getirecek kişi ve kuruluşların ruhsatlandırılmasına ve denetlenmesine ilişkin hususları kapsar.",
-    "sinir": "Kapsam",
-    "kaynak": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7126-5188-m3",
-    "bolumler": [
-      "5188:ozel-guvenlik"
-    ],
-    "kanun": "guvenlik",
-    "baslik": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.3 · Özel güvenlik izni",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Kişilerin silahlı personel tarafından korunması, kurum ve kuruluşlar bünyesinde özel güvenlik birimi kurulması veya güvenlik hizmetinin şirketlere gördürülmesi özel güvenlik komisyonunun kararı üzerine valinin …",
-    "sinir": "Özel güvenlik izni",
-    "kaynak": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7126-5188-m4",
-    "bolumler": [
-      "5188:ozel-guvenlik"
-    ],
-    "kanun": "guvenlik",
-    "baslik": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.4 · Özel güvenlik komisyonu",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Özel güvenlik komisyonu, bu Kanunda belirtilen özel güvenlikle ilgili kararları almak üzere valinin görevlendireceği bir vali yardımcısının başkanlığında, il emniyet müdürlüğü, il jandarma komutanlığı, ticaret …",
-    "sinir": "Özel güvenlik komisyonu",
-    "kaynak": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7126-5188-m5",
-    "bolumler": [
-      "5188:ozel-guvenlik"
-    ],
-    "kanun": "guvenlik",
-    "baslik": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.5 · Faaliyet izni",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Şirketlerin özel güvenlik alanında faaliyette bulunması İçişleri Bakanlığının iznine tâbidir.",
-    "sinir": "Faaliyet izni",
-    "kaynak": "7126 Sivil Savunma, 5188 Özel Güvenlik & Adli ve Önleme Aramalar m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7126-m20",
+    "id": "krt-7126-sivil-savunma",
     "bolumler": [
       "7126:sivil-savunma"
     ],
     "kanun": "guvenlik",
-    "baslik": "7126 sayılı Sivil Savunma Kanunu m.20 · I - Planlama",
-    "ipucu": "m.20 Temel Hüküm",
-    "acilim": "Sivil Savunma bakımından yurdun muhtelif bölgelere ayrılması Milli Savunma Bakanlığı ile işbirliği yapılmak suretiyle İçişleri Bakanlığı tarafından sağlanır.",
-    "sinir": "I - Planlama",
-    "kaynak": "7126 sayılı Sivil Savunma Kanunu m.20",
+    "baslik": "7126 Sivil Savunma: Afet ve Acil Durum Planlaması",
+    "ipucu": "Kurtarma · İlk yardım · İtfaiye · Sosyal yardım ekipleri · Sığınak & tahliye",
+    "acilim": "Sivil savunma teşkilatları savaş ve afetlerde can-mal kaybını azaltmak, hayati tesisleri korumak ve kurtarma-tahliye ekiplerini örgütlemekle yükümlüdür.",
+    "sinir": "Kamu binalarında sivil savunma planı ve tahliye tatbikatı yılda en az 1 kez uygulanır.",
+    "kaynak": "7126 sayılı Sivil Savunma Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7126&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7126-m24",
+    "id": "krt-uds-6331-tehlike",
     "bolumler": [
-      "7126:sivil-savunma"
+      "uds:isg"
     ],
-    "kanun": "guvenlik",
-    "baslik": "7126 sayılı Sivil Savunma Kanunu m.24 · III - Haber alma ve yayma, ikaz ve alarm",
-    "ipucu": "m.24 Temel Hüküm",
-    "acilim": "İkaz ve alarm sisteminin kaynağını, Milli Savunma Bakanlığının aktif hava savunmasiyle vazifeli kumandanlığının kurduğu Hava Kontrol Merkezlerinin yapacağı yayınlarla, bu maksatlarla kurulacak özel ikaz ve alar…",
-    "sinir": "III - Haber alma ve yayma, ikaz ve alarm",
-    "kaynak": "7126 sayılı Sivil Savunma Kanunu m.24",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7126&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "uds",
+    "baslik": "6331 İSG: Tehlike Sınıfları, Eğitim & Muayene Süreleri",
+    "ipucu": "Az Tehlikeli (3/6/5) · Tehlikeli (2/4/3) · Çok Tehlikeli (1/2/1 yıl)",
+    "acilim": "Eğitim yenileme: Az 3, Tehlikeli 2, Çok 1 yıl. Risk değerlendirmesi: 6, 4 ve 2 yıl. Sağlık muayenesi: 5, 3 ve 1 yıl. (Az = en uzun aralık!)",
+    "sinir": "Ciddi ve yakın tehlikede çalışanın İSG kuruluna başvurup çalışmaktan kaçınma hakkı vardır.",
+    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.10–17",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m2",
+    "id": "krt-uds-6331-kurul",
     "bolumler": [
-      "7201:genel"
+      "uds:isg"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.2 · Tebligatın memur vasıtasiyle yapılması:",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Zor kullanılmasını gerektiren veya hazırlık tahkikatına taallük eden vazifelerini zabıta tarafından yapılacağına dair olan hükümlerle bu kanunun ikinci babında yazılı hususi hükümler mahfuzdur.",
-    "sinir": "Tebligatın memur vasıtasiyle yapılması:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "uds",
+    "baslik": "6331 İş Kazası Bildirim Süreleri & İSG Kurulu Şartı",
+    "ipucu": "İş kazası SGK'ya 3 İŞ GÜNÜ · 50+ çalışan & 6+ ay işlerde İSG Kurulu ZORUNLU",
+    "acilim": "İşveren iş kazasını kazadan sonraki 3 iş günü içinde SGK'ya bildirir; sağlık sunucuları da en geç 10 gün içinde bildirir. 50 ve üzeri çalışanlı işyerinde kurul kurulur.",
+    "sinir": "Meslek hastalığında 3 iş günü öğrenmeden itibaren işler.",
+    "kaynak": "6331 sayılı İSG Kanunu m.14, m.22",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m3",
+    "id": "krt-uds-matematik",
     "bolumler": [
-      "7201:genel"
+      "uds:matematik"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.3 · Ücret tarifesi:",
-    "ipucu": "m.3 Temel Hüküm",
-    "acilim": "Posta ve Telgraf Teşkilatı Genel Müdürlüğünin bu Kanuna göre yapacağı işlerden dolayı alacağı ücretler, bu işletme tarafından ayrı bir tarife ile tespit ve tayin edilir.",
-    "sinir": "Ücret tarifesi:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "uds",
+    "baslik": "ÜDS Matematik: Hızlı Kontrol Edilecek Temel Bağıntılar",
+    "ipucu": "Ardışık yüzde tabanı değişir · İşçi-havuz: 1/t₁ + 1/t₂ = 1/T · C(n,r) = C(n,n−r)",
+    "acilim": "Yüzde %20 zam + %20 indirim başlangıca dönmez (0,96 katı olur!). Kombinasyonda sıra önemsiz, permütasyonda sıra önemlidir.",
+    "sinir": "Ön incelemede EBOB × EKOK = a × b yalnızca iki pozitif tam sayı için geçerlidir.",
+    "kaynak": "2025 PGM ÜDS Matematik Müfredatı",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m4",
+    "id": "krt-uds-matematik-oran",
     "bolumler": [
-      "7201:genel"
+      "uds:matematik"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.4 · Memur vasıtasiyle tebliğlerde zaruri masraflar:",
-    "ipucu": "m.4 Temel Hüküm",
-    "acilim": "Yukarıki fıkraya göre kendilerine zaruri masraf verilen memurlara yaptıkları tebliğ dolayısiyle 6245 sayılı kanun mucibince ayrıca harcırah verilmez.",
-    "sinir": "Memur vasıtasiyle tebliğlerde zaruri masraflar:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.4",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "uds",
+    "baslik": "ÜDS Matematik: Hız, Karışım & Olasılık Pratik Kuralları",
+    "ipucu": "Ortalama Hız = Toplam Yol / Toplam Süre (aritmetik ortalama DEĞİL!)",
+    "acilim": "Aynı yolu gidişte V₁, dönüşte V₂ ile alan aracın ortalama hızı 2·V₁·V₂ / (V₁ + V₂) harmonik ortalamasıdır. Olasılık daima 0 ≤ P(A) ≤ 1 arasındadır.",
+    "sinir": "Aritmetik ortalamada terimler toplamı = terim sayısı × ortalamadır.",
+    "kaynak": "2025 PGM ÜDS Matematik Müfredatı",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m5",
+    "id": "krt-uds-muhendis-teknik",
     "bolumler": [
-      "7201:genel"
+      "uds:muh-ee",
+      "uds:tek-ee",
+      "uds:insaat-ortak",
+      "uds:muh-insaat",
+      "uds:muh-makine",
+      "uds:makine-ortak",
+      "uds:muh-gida",
+      "uds:mimar",
+      "uds:tek-bilgisayar"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.5 · Ücret ve masrafın peşin ödenmesi:",
-    "ipucu": "m.5 Temel Hüküm",
-    "acilim": "Tarifede yazılı PTT ücretlerini veya dördüncü madde mucibince verilecek zaruri masrafları, hilafına bir hüküm bulunmadıkça tebliğin yapılmasını istiyen peşin olarak öder.",
-    "sinir": "Ücret ve masrafın peşin ödenmesi:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "uds",
+    "baslik": "ÜDS Mühendislik & Teknik: Şartname, TS/EN ve Kabul",
+    "ipucu": "4734 m.12 marka göstermez (\"veya dengi\") · Geçici ve Kesin Kabul tutanakla",
+    "acilim": "Kamu yapım ve donanım işlerinde teknik şartnameler belirli marka/model dayatamaz. Geçici ve kesin kabul komisyonca tutanağa bağlanır; teminat süresi genelde 12 aydır.",
+    "sinir": "Elektrik, mekanik, gıda ve bilişimde yürürlükteki TS/EN ve Yangın Yönetmeliği esastır.",
+    "kaynak": "2025 PGM ÜDS Teknik Alan & 4734 m.12",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m6",
+    "id": "krt-uds-ee-koruma",
     "bolumler": [
-      "7201:genel"
+      "uds:muh-ee",
+      "uds:tek-ee"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.6 · Tebliğ evrakının zıyaı halinde masraflar:",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "PTT İşletmesi (...) mücbir haller dışında her hangi bir sebeple zıyaa uğrıyan tebliğ evrakının yeniden tanzim ve tebliği için gerekli masraflar, Posta Kanununun taahhütlü müraselata mütaallik hükümlerine göre ö…",
-    "sinir": "Tebliğ evrakının zıyaı halinde masraflar:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "uds",
+    "baslik": "ÜDS Elektrik-Elektronik: Topraklama, Kaçak Akım & Faz Gücü",
+    "ipucu": "Hayat koruma RCD = 30 mA · Yangın koruma = 300 mA · 3 Faz: P = √3·U·I·cosφ",
+    "acilim": "İnsan hayatını korumak için artık akım anahtarı eşiği 30 mA, yangın koruma eşiği 300 mA'dir. Üç fazlı sistemde aktif güç √3·U_hat·I_hat·cosφ ile hesaplanır.",
+    "sinir": "TT, TN-S ve TN-C-S topraklama şebekelerinde PE ve N iletken ayrımı güvenlik esasıdır.",
+    "kaynak": "2025 PGM ÜDS Elektrik-Elektronik Alanı",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m10",
+    "id": "krt-uds-insaat-mimar",
     "bolumler": [
+      "uds:insaat-ortak",
+      "uds:muh-insaat",
+      "uds:mimar"
+    ],
+    "kanun": "uds",
+    "baslik": "ÜDS İnşaat & Mimarlık: Yapım, Beton, Yangın & Erişilebilirlik",
+    "ipucu": "TBDY 2018: Deprem tasarımı · Yangın kaçış mesafesi · Rampa max %8 (1/12)",
+    "acilim": "Binaların Yangından Korunması Yönetmeliğine göre kaçış yolları daima açık tutulur; erişilebilirlikte engelli rampası eğimi %8'i aşmamalıdır.",
+    "sinir": "Beton dayanım kontrolünde numune kür süresi standardı 7 ve 28 günlük basınç deneyidir.",
+    "kaynak": "2025 PGM ÜDS İnşaat & Mimarlık Alanı",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-uds-makine-gida-bilg",
+    "bolumler": [
+      "uds:muh-makine",
+      "uds:makine-ortak",
+      "uds:muh-gida",
+      "uds:tek-bilgisayar"
+    ],
+    "kanun": "uds",
+    "baslik": "ÜDS Makine · Gıda · Bilgisayar: Periyodik Kontrol & Bilgi Güvenliği",
+    "ipucu": "Kaldırma/Basınçlı kap yılda 1 · HACCP 7 ilke · KVKK & ISO 27001",
+    "acilim": "6331 Ek-III gereği kazan, basınçlı kap ve kaldırma araçları standartta süre yoksa yılda 1 kez kontrol edilir. Gıdada kritik kontrol noktaları HACCP ile yönetilir.",
+    "sinir": "Bilgi sistemlerinde CIA üçlüsü: Gizlilik (Confidentiality), Bütünlük (Integrity), Erişilebilirlik.",
+    "kaynak": "2025 PGM ÜDS Makine/Gıda/Bilgisayar Alanı",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-uds-sosyal-psikoloji",
+    "bolumler": [
+      "uds:sosyal-calismaci",
+      "uds:psikolog",
+      "uds:pedagog",
+      "uds:gelisim-sosyal-psikoloji"
+    ],
+    "kanun": "uds",
+    "baslik": "ÜDS Sosyal Çalışma · Psikolog · Pedagog: Görüşme ve Gelişim",
+    "ipucu": "Çocuğun yüksek yararı · Açık uçlu nötr sorular · İkincil travmayı önleme",
+    "acilim": "Mağdur veya suça sürüklenen çocukla görüşmede yaşa uygun nötr sorular sorulur, tekrarlayan ifade alımı önlenir ve sosyal inceleme raporu nesnel kanıtlara dayandırılır.",
+    "sinir": "Çocuk istismarı ve aile içi şiddet şüphesinde bildirim yükümlülüğü meslek sırrının önündedir.",
+    "kaynak": "2025 PGM ÜDS Sosyal Çalışma/Psikoloji/Pedagoji",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-uds-gelisim-kuram",
+    "bolumler": [
+      "uds:gelisim-sosyal-psikoloji",
+      "uds:psikolog",
+      "uds:pedagog"
+    ],
+    "kanun": "uds",
+    "baslik": "ÜDS Gelişim & Sosyal Psikoloji: Piaget, Erikson & Bağlanma",
+    "ipucu": "Piaget: Duyusal → İşlem Öncesi → Somut → Soyut · Erikson: 8 Psikososyal Evre",
+    "acilim": "Piaget bilişsel gelişimi 4 dönemde, Kohlberg ahlak gelişimini 3 düzey (6 evre) hâlinde inceler. Bowlby ve Ainsworth güvenli bağlanmayı erken çocukluğun temeli sayar.",
+    "sinir": "Sosyal psikolojide temel atıf hatası: Başkasının davranışını kişiliğe, kendininkini duruma bağlamak.",
+    "kaynak": "2025 PGM ÜDS Psikoloji & Gelişim Müfredatı",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-cmk-uzlasma-etki",
+    "bolumler": [
+      "5271:yazi-isleri-kapsam"
+    ],
+    "kanun": "5271",
+    "baslik": "CMK Şikâyetten Vazgeçme vs Uzlaşma Farkı",
+    "ipucu": "Şikâyet süresi öğrenmeden 6 AY · Vazgeçme tüm sanıklara sirayet eder",
+    "acilim": "Şikâyet hakkı fiilin ve failin öğrenilmesinden itibaren 6 aydır (TCK m.73); uzlaştırma süresi görevlendirmeden 30 gün (+en çok 20+20 gün) sürer.",
+    "sinir": "Şikâyetten vazgeçme aynı suçta iştirak eden diğer sanıkları da kapsar; kabul etmeyen hariç.",
+    "kaynak": "5271 s.K. m.253 & 5237 s.K. m.73",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-cmk-tutuklama-sartlari",
+    "bolumler": [
+      "5271:koruma-arama"
+    ],
+    "kanun": "5271",
+    "baslik": "CMK m.100 Tutuklama Yasağı ve Şartları",
+    "ipucu": "Kuvvetli şüphe + Tutuklama nedeni · Sadece adlî para & max 2 yıl hapiste YASAK",
+    "acilim": "Sadece adlî para cezasını gerektiren veya vücut dokunulmazlığına karşı kasten işlenenler hariç üst sınırı 2 yıldan fazla olmayan suçlarda tutuklama verilemez.",
+    "sinir": "Ölçülülük gereği adli kontrolün yetersiz kalacağı hâllerde tutuklama uygulanabilir.",
+    "kaynak": "5271 sayılı CMK m.100–101",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-hmk-ispat-delil",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "baslik": "HMK m.200 Senetle İspat Sınırı & Kesin Deliller",
+    "ipucu": "İkrar · Kesin hüküm · Senet · Yemin = KESİN DELİL · Tanık & Keşif = TAKDİRÎ",
+    "acilim": "HMK'da ikrar, kesin hüküm, senet ve yemin hâkimi bağlayan kesin delillerdir; tanık, bilirkişi ve keşif takdirî delillerdir. Senet sınırı her yıl yeniden değerleme ile artar.",
+    "sinir": "Yakın akrabalar (altsoy-üstsoy, eş, kardeş vb.) arasındaki işlemlerde tanık dinlenebilir (m.203).",
+    "kaynak": "6100 sayılı HMK m.188–203",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-hmk-oninceleme",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "baslik": "HMK Ön İnceleme Duruşması & Davayı Genişletme Yasağı",
+    "ipucu": "Dilekçeler teatisi bitince İDDİA & SAVUNMA GENİŞLETİLEMEZ (İstisna: Rıza / Islah)",
+    "acilim": "Taraflar ikinci cevap dilekçelerinden sonra iddia ve savunmalarını ancak karşı tarafın açık muvafakati veya ıslah yoluyla değiştirebilir (m.141).",
+    "sinir": "Islah aynı davada yalnızca bir kez ve tahkikat bitinceye kadar yapılabilir (m.176–177).",
+    "kaynak": "6100 sayılı HMK m.137–141, m.176",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-iyuk-karar-duzeltme",
+    "bolumler": [
+      "2577:ikinci-ucuncu-bolum"
+    ],
+    "kanun": "2577",
+    "baslik": "İYUK İstinaf vs Temyiz Merci & Süreleri (30 Gün)",
+    "ipucu": "BİM = İstinaf (30 gün) · Danıştay = Temyiz (30 gün) · Karar düzeltme KALKTI",
+    "acilim": "İdare ve vergi mahkemesi kararlarına karşı BİM'e istinaf 30 gün, BİM'in temyize tabi kararlarına karşı Danıştay'a temyiz 30 gündür. Kanun yararına temyiz vardır.",
+    "sinir": "İYUK m.45 uyarınca parasal sınır altındaki idare/vergi mahkemesi kararları kesindir.",
+    "kaynak": "2577 sayılı İYUK m.45–46, m.51",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20"
+  },
+  {
+    "id": "krt-7201-yurtdisi-asker",
+    "bolumler": [
+      "7201:ozel",
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.10 · Bilinen adreste tebligat:",
-    "ipucu": "m.10 Temel Hüküm",
-    "acilim": "Tebligat, tebliğ yapılacak şahsa bilinen en son adresinde yapılır.",
-    "sinir": "Bilinen adreste tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.10",
+    "baslik": "7201 Yurt Dışı, Asker ve Memur Tebliğ Özellikleri",
+    "ipucu": "Yurt dışına Bakanlık/Dışişleri · Türk vatandaşına Elçilik/Konsolosluk",
+    "acilim": "Yabancı ülkedeki Türk vatandaşına elçilik/konsolosluk kanalıyla tebligat yapılır; bildirimin alındığı tarihten 30 gün sonra cevap yoksa tebliğ yapılmış sayılır (m.25/a).",
+    "sinir": "Er ve erbaşlara yapılacak tebligat kıta komutanı veya müessese amiri gibi en yakın üste yapılır.",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.14, m.25, m.25/a",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m11",
+    "id": "krt-657-ek-gosterge-hak",
     "bolumler": [
-      "7201:usul"
+      "657:temel"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.11 · Vekile ve kanuni mümesile tebligat:",
-    "ipucu": "m.11 Temel Hüküm",
-    "acilim": "(Değişik birinci fıkra: 6/6/1985 - 3220/5 md.) Vekil vasıtasıyla takip edilen işlerde tebligat vekile yapılır.",
-    "sinir": "Vekile ve kanuni mümesile tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.11",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "657",
+    "baslik": "657 Memurun Ödevleri ve Yasakları: Ticaret, Grev & Siyaset",
+    "ipucu": "Partiye üyelik, ticaret ve grev YASAK · Sendika kurma/üyelik SERBEST",
+    "acilim": "Memurlar siyasi partiye üye olamaz, tacir/esnaf sayılacak faaliyet yapamaz ve greve katılamaz. Ancak mesleki haklarını korumak için sendikalara üye olabilirler.",
+    "sinir": "Anonim ve limited şirketlerde yönetim/denetim görev almamak şartıyla ortak olabilirler.",
+    "kaynak": "657 sayılı DMK m.7, m.22, m.27–28",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m12",
+    "id": "krt-657-sicil-basari",
     "bolumler": [
-      "7201:usul"
+      "657:temel",
+      "657:disiplin"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.12 · Hükmi şahıslara ve ticarethanelere tebligat:",
-    "ipucu": "m.12 Temel Hüküm",
-    "acilim": "Hükmi şahıslara tebliğ, salahiyetli mümessillerine, bunlar birden ziyade ise, yalnız birine yapılır.",
-    "sinir": "Hükmi şahıslara ve ticarethanelere tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.12",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "657",
+    "baslik": "657 Başarı, Üstün Başarı Belgesi & Ödül Sırası",
+    "ipucu": "3 Başarı Belgesi → Üstün Başarı Belgesi → %200'e kadar Aylıkla Ödül",
+    "acilim": "Olağanüstü gayret gösteren memura başarı belgesi verilir. Üç başarı belgesi alanlara üstün başarı belgesi, bunlara da en yüksek memur aylığının %200'üne kadar ödül verilebilir.",
+    "sinir": "Ödül bir mali yılda kurum kadro sayısının binde onunu (istisna kurumlar hariç) geçemez.",
+    "kaynak": "657 sayılı DMK m.122",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m13",
+    "id": "krt-4734-teminat-ilan",
     "bolumler": [
-      "7201:usul"
+      "4734:kamu-ihale"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.13 · Hükmi şahısların memur ve müstahdemlerine tebligat:",
-    "ipucu": "m.13 Temel Hüküm",
-    "acilim": "Hükmi şahıslar namına kendilerine tebliğ yapılacak kimseler her hangi bir sebeple mütat iş saatlerinde iş yerinde bulunmadıkları veya o sırada evrakı bizzat alamıyacak bir halde oldukları takdirde tebliğ, orada…",
-    "sinir": "Hükmi şahısların memur ve müstahdemlerine tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.13",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "4734",
+    "baslik": "4734 Geçici Teminat & İhale İlan Süreleri",
+    "ipucu": "Geçici teminat en az %3 · Kesin teminat %6 · Eşik üstü açık ihale ilanı 40 gün",
+    "acilim": "4734 m.33'e göre teklif edilen bedelin %3'ünden az olmamak üzere geçici teminat alınır. Eşik değerin üzerindeki açık ihalelerde ilan süresi en az 40 gündür.",
+    "sinir": "İhale dokümanında değişiklik zeyilname ile yapılır; son teklif tarihinden en az 10 gün önce.",
+    "kaynak": "4734 sayılı Kamu İhale Kanunu m.13, m.29, m.33",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m14",
+    "id": "krt-4735-teslim-fesih",
     "bolumler": [
-      "7201:usul"
+      "4735:ihale-sozlesme"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.14 · Askeri şahıslara tebligat:",
-    "ipucu": "m.14 Temel Hüküm",
-    "acilim": "Astsubaylar hariç olmak üzere erata yapılacak tebliğler, kıta kumandanı ve müessese amiri gibi en yakın üste yapılır.",
-    "sinir": "Askeri şahıslara tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.14",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "4735",
+    "baslik": "4735 Sözleşmede Mücbir Sebep & Yüklenici Yasaklama",
+    "ipucu": "Doğal afet/Salgın = Mücbir sebep (olaydan 20 gün içinde yazılı bildirim!)",
+    "acilim": "Mücbir sebebin ortaya çıktığı tarihi izleyen 20 gün içinde yüklenicinin idareye yazılı bildirimde bulunması zorunludur (m.10). Yüklenici sözleşmeyi izinsiz devredemez.",
+    "sinir": "Sözleşmeden yasaklama kararı Resmî Gazete'de yayımlanır ve fiile göre 1–2 yıl uygulanır.",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri K. m.10, m.25–26",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m25",
+    "id": "krt-ortak-etik-kurul",
     "bolumler": [
-      "7201:ozel"
+      "ortak:etik"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.25 · Yabancı memlekette tebligat usulü:",
-    "ipucu": "m.25 Temel Hüküm",
-    "acilim": "Yabancı memlekette tebliğ o memleketin salahiyetli makamı vasıtasiyle yapılır.",
-    "sinir": "Yabancı memlekette tebligat usulü:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.25",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "ortak",
+    "baslik": "5176 Kamu Görevlileri Etik Kurulu Kapsamı ve Başvuru",
+    "ipucu": "Kurul min genel müdür/eşiti ihlallere bakar (diğerleri yetkili amirde)",
+    "acilim": "Cumhurbaşkanı, TBMM üyeleri, TSK, yargı mensupları ve üniversiteler 5176 kapsamı dışındadır. En az genel müdür düzeyine ilişkin başvuruları Etik Kurulu inceler.",
+    "sinir": "Başvurularda gerçeğe aykırı beyan ve kimliği belirsiz ihbarlar işleme konulmaz.",
+    "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu K. m.1–4",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m25a",
+    "id": "krt-ortak-yazisma-ek2",
     "bolumler": [
-      "7201:ozel"
+      "ortak:yazisma"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.25/a · Siyasî temsilcilik aracılığıyla yabancı ülkedeki Türk v",
-    "ipucu": "m.25/a Temel Hüküm",
-    "acilim": "Yabancı ülkede kendisine tebliğ yapılacak kimse Türk vatandaşı olduğu takdirde tebliğ o yerdeki Türkiye Büyükelçiliği veya Konsolosluğu aracılığıyla da yapılabilir.",
-    "sinir": "Siyasî temsilcilik aracılığıyla yabancı ülkedeki Türk vatandaşlarına tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.25/a",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "ortak",
+    "baslik": "Resmî Yazışmada Tarih, Sayı ve İvedilik (Günlü/Acele)",
+    "ipucu": "DETSİS kodu + KEP/EBYS · Tarih: DD.MM.YYYY · \"ACELE\" / \"GÜNLÜDÜR\" kırmızı",
+    "acilim": "Resmî yazılar elektronik ortamda hazırlanır ve e-imzalanır; sayı bölümünde DETSİS idare kimlik kodu yer alır. \"ACELE\" yazı derhâl işleme alınır.",
+    "sinir": "\"GÜNLÜDÜR\" ibaresi taşıyan yazıya belirlenen son güne kadar mutlaka cevap verilmelidir.",
+    "kaynak": "Resmî Yazışma Yönetmeliği m.9–11, m.24",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m26",
+    "id": "krt-5018-ic-kontrol",
     "bolumler": [
-      "7201:ozel"
+      "5018:mali"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.26 · Türkiye'deki elçilik veya konsolosluklardan tevdi oluna",
-    "ipucu": "m.26 Temel Hüküm",
-    "acilim": "Kuzey Kıbrıs Türk Cumhuriyeti’nde konuşlu askeri birlik, karargâh ve kurumlardan Türkiye Cumhuriyeti’nde bulunan kişi veya kurumlara yapılacak tebligat usulü:",
-    "sinir": "Türkiye'deki elçilik veya konsolosluklardan tevdi olunan tebligat evrakı:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.26",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kanun": "5018",
+    "baslik": "5018 İç Denetim, Ön Malî Kontrol & Stratejik Plan",
+    "ipucu": "Ön malî kontrol: Mali Hizmetler + Harcama Birimi · İç denetçi üst yöneticiye bağlı",
+    "acilim": "İç denetim kurum faaliyetlerinin mevzuata uygunluğunu ve risk yönetimini güvenceye alır; iç denetçiler üst yöneticiye bağlı olup idari/mali işlem yapamaz.",
+    "sinir": "Stratejik plan ve performans programı 5018 m.9'a göre kamu idarelerince hazırlanır.",
+    "kaynak": "5018 sayılı KMYKK m.9, m.55–65",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20"
   },
   {
-    "id": "krt-oto-7201-m27",
+    "id": "krt-yi-kalem-arsiv",
     "bolumler": [
-      "7201:ozel"
+      "adli:yazi-isleri-yonetmeligi",
+      "idari:yazi-isleri-yonetmeligi"
     ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.27 · Yabancı memlekette Türk memurlarına ve askeri şahısları",
-    "ipucu": "m.27 Temel Hüküm",
-    "acilim": "Yabancı bir memlekette resmi bir vazife ile bulunan Türk memurlarına tebligat, Dışişleri Bakanlığı vasıtasiyle yapılır.",
-    "sinir": "Yabancı memlekette Türk memurlarına ve askeri şahıslarına tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.27",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m28",
-    "bolumler": [
-      "7201:ozel"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.28 · İlanen tebligat:",
-    "ipucu": "m.28 Temel Hüküm",
-    "acilim": "Yukarıki maddeler mucibince tebligat yapılamıyan ve ikametgahı, meskeni veya iş yeri de bulunamıyan kimsenin adresi meçhul sayılır.",
-    "sinir": "İlanen tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.28",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m35",
-    "bolumler": [
-      "7201:kaza-idari-mali"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.35 · Adres değiştirmenin bildirilmesi mecburiyeti:",
-    "ipucu": "m.35 Temel Hüküm",
-    "acilim": "Kendisine veya adresine kanunun gösterdiği usullere göre tebliğ yapılmış olan kimse, adresini değiştirirse, yenisini hemen tebliği yaptırmış olan kaza merciine bildirmeye mecburdur.",
-    "sinir": "Adres değiştirmenin bildirilmesi mecburiyeti:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.35",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m36",
-    "bolumler": [
-      "7201:kaza-idari-mali"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.36 · Celse esnasında veya kalemde tebligat:",
-    "ipucu": "m.36 Temel Hüküm",
-    "acilim": "Celse esnasında veya kalemde, soruşturmaya, davaya ya da takibe ait evrakın, taraflara, ilgili üçüncü kişilere, katılana veya vekillerine tutanağa geçirilmek suretiyle veya imza karşılığında, tebliğ konusu beli…",
-    "sinir": "Celse esnasında veya kalemde tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.36",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m37",
-    "bolumler": [
-      "7201:kaza-idari-mali"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.37 · Avukat katiplerine ve stajyerlerine tebligat:",
-    "ipucu": "m.37 Temel Hüküm",
-    "acilim": "Celse esnasında kazai merci tarafından sıfatları tesbit edilen avukat katiplerine ve stajyerlerine mütaakip celse gün ve saatinin bildirilmesi avukata tebliğ hükmündedir.",
-    "sinir": "Avukat katiplerine ve stajyerlerine tebligat:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.37",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m38",
-    "bolumler": [
-      "7201:kaza-idari-mali"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.38 · Vekillerin yekdiğerine tebligat yapması:",
-    "ipucu": "m.38 Temel Hüküm",
-    "acilim": "Vekil vasıtasiyle takibedilen davalarda, vekiller makbuz mukabilinde yekdiğerine tebligat yapabilirler.",
-    "sinir": "Vekillerin yekdiğerine tebligat yapması:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.38",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m39",
-    "bolumler": [
-      "7201:kaza-idari-mali"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.39 · Tebellüğ edecek şahsın hasım olması:",
-    "ipucu": "m.39 Temel Hüküm",
-    "acilim": "Bu kanun hükümlerine göre kendilerine tebliğ yapılması caiz olan kimselerin o davada hasım olarak alakaları varsa muhatap namına kendilerine tebliğ yapılamaz.",
-    "sinir": "Tebellüğ edecek şahsın hasım olması:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.39",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m52",
-    "bolumler": [
-      "7201:cezai"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.52 · Kanunu tatbik ile mükellef olanların işliyecekleri suçl",
-    "ipucu": "m.52 Temel Hüküm",
-    "acilim": "Yukardaki fıkra hükmüne göre yapılacak takibat inzıbati ceza tatbikına mani değildir.",
-    "sinir": "Kanunu tatbik ile mükellef olanların işliyecekleri suçlar:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.52",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m53",
-    "bolumler": [
-      "7201:cezai"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.53 · Yanlış adres bildirmek:",
-    "ipucu": "m.53 Temel Hüküm",
-    "acilim": "Bu Kanun mucibince tebligat yapılması gereken hallerde bir kimse kendisine veya başkasına ait isim veya adresi yanlış olarak bildirir ise fail hakkında altı aydan iki yıla kadar hapis cezasına hükmolunur.",
-    "sinir": "Yanlış adres bildirmek:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.53",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m54",
-    "bolumler": [
-      "7201:cezai"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.54 · Tebliğ evrakının muhatabına verilmemesi ve tebligatı ka",
-    "ipucu": "m.54 Temel Hüküm",
-    "acilim": "(Değişik birinci fıkra: 23/1/2008-5728/253 md.) Muhatap namına kendilerine tebligat yapılan kimseler tebliğ evrakını muhataplarına en kısa zamanda vermedikleri ve bundan gecikme veya zarar vukua geldiği takdird…",
-    "sinir": "Tebliğ evrakının muhatabına verilmemesi ve tebligatı kabulden kaçınma:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.54",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-7201-m55",
-    "bolumler": [
-      "7201:cezai"
-    ],
-    "kanun": "7201",
-    "baslik": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.55 · Yalan beyan:",
-    "ipucu": "m.55 Temel Hüküm",
-    "acilim": "(Değişik birinci fıkra: 23/1/2008-5728/254 md.) Daha ağır bir cezayı gerektirmediği takdirde;",
-    "sinir": "Yalan beyan:",
-    "kaynak": "7201 sayılı Tebligat Kanunu ve Tebligat Kanununun Uygulanmasına  m.55",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-adalet-atama-m1",
-    "bolumler": [
-      "adalet:sinav-atama-nakil"
-    ],
-    "kanun": "adalet-personel",
-    "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.1 · Amaç",
-    "ipucu": "m.1 Temel Hüküm",
-    "acilim": "Bu Yönetmeliğin amacı, Adalet Bakanlığı merkez ve taşra teşkilâtı ile bağlı kuruluşlarında görev yapan memurların naklen atanmalarına ve ilk defa Devlet memuru olarak atanacakların seçimine ilişkin usul ve esas…",
-    "sinir": "Amaç",
-    "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.1",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-adalet-atama-m2",
-    "bolumler": [
-      "adalet:sinav-atama-nakil"
-    ],
-    "kanun": "adalet-personel",
-    "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.2 · Kapsam",
-    "ipucu": "m.2 Temel Hüküm",
-    "acilim": "Haklarında özel düzenlemeler bulunan personele ilişkin hükümler saklıdır.",
-    "sinir": "Kapsam",
-    "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.2",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-adalet-atama-m6",
-    "bolumler": [
-      "adalet:sinav-atama-nakil"
-    ],
-    "kanun": "adalet-personel",
-    "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.6 · Özel Şartlar",
-    "ipucu": "m.6 Temel Hüküm",
-    "acilim": "Genel şartların yanında, atama yapılacak kadroların niteliğine göre aşağıdaki şartlar aranır:",
-    "sinir": "Özel Şartlar",
-    "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.6",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-adalet-atama-m7",
-    "bolumler": [
-      "adalet:sinav-atama-nakil"
-    ],
-    "kanun": "adalet-personel",
-    "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.7 · Genel Esaslar",
-    "ipucu": "m.7 Temel Hüküm",
-    "acilim": "Atama yapılacak kadroların yeri, sınıfı, unvanı, derecesi ve sayısı ilgisine göre Bakanlıkça veya bağlı kuruluşça belirlenir.",
-    "sinir": "Genel Esaslar",
-    "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.7",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
-    "surum": "2025-08-20"
-  },
-  {
-    "id": "krt-oto-adalet-atama-m8",
-    "bolumler": [
-      "adalet:sinav-atama-nakil"
-    ],
-    "kanun": "adalet-personel",
-    "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.8 · Sınav kurulunun oluşumu",
-    "ipucu": "m.8 Temel Hüküm",
-    "acilim": "Bakanlık merkezinde, ilgili birimin Genel Müdür Yardımcılarından birinin başkanlığında, Teftiş Kurulu Başkanlığı, Ceza ve Tevkifevleri Genel Müdürlüğü, Hukuk İşleri Genel Müdürlüğü ve Personel Genel Müdürlüğünd…",
-    "sinir": "Sınav kurulunun oluşumu",
-    "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.8",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+    "kanun": "yazi-isleri",
+    "baslik": "Yazı İşleri Müdürlüğü: Kalem Hizmetleri & Arşiv Görevi",
+    "ipucu": "Kalem şefi/müdürü dosya düzeni, tebligat kontrolü ve harç takibinden sorumlu",
+    "acilim": "Yazı işleri müdürü mahkeme kaleminde memurların iş bölümünü yapar, UYAP süre/duruşma listelerini kontrol eder ve arşive kaldırılacak dosyaları yönetir.",
+    "sinir": "Dosya fotokopisi ve vekâlet ibrazıyla suret verme işlemleri UYAP kaydına işlenir.",
+    "kaynak": "Adlî & İdarî Yargı Yazı İşleri Hizmetleri Yön.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20"
   }
 ]

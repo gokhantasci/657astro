@@ -2,6 +2,7 @@
 // Kabul ölçütleri: docs/gys-v6-faz0-analiz.md ve kullanıcı spesifikasyonu (02.12.2026).
 import { test, expect, type Page } from '@playwright/test';
 import agacVeri from '../src/data/gys-agac.json' with { type: 'json' };
+import kartlarVeri from '../src/data/gys-kartlar.json' with { type: 'json' };
 import sorular from '../src/data/gys-sorular.json' with { type: 'json' };
 import type { GysAgacDugum, GysSoru, HazirSoru } from '../src/lib/gys-motor';
 import { adimEtiketi, agaciDogrula, kapsamDugumu, secilebilirCocuklar, sihirbazYolu, yolAnahtari } from '../src/lib/gys-kategori';
@@ -596,5 +597,70 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
     await page.goto('/gys-app/performans/');
     await expect(page.locator('[data-gys-perf-oneriler] .gys-oneri-kart').first()).toBeVisible();
+  });
+
+  test('hatırlatma kartları hap bilgi standardındadır ve 390px mobilde ekrandan taşmaz', async ({ page }) => {
+    expect(kartlarVeri.length).toBeGreaterThanOrEqual(80);
+    expect(kartlarVeri.some((x) => x.id === 'krt-haes')).toBe(true);
+    for (const k of kartlarVeri) {
+      expect(k.id).not.toMatch(/^krt-oto-/);
+      expect(k.ipucu).not.toMatch(/Temel Hüküm/);
+      expect(k.acilim).not.toMatch(/şunlardır:$|\.\.\.$|…$/);
+      expect(k.baslik.length).toBeLessThanOrEqual(75);
+      expect(k.ipucu.length).toBeLessThanOrEqual(90);
+      expect(k.acilim.length).toBeLessThanOrEqual(185);
+      expect(k.sinir.length).toBeLessThanOrEqual(125);
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru');
+    await page.locator('[data-gys-oku="kart"]').first().click();
+    await expect(page.locator('[data-kt-kart]')).toBeVisible();
+    for (let i = 0; i < 10; i++) {
+      const btn = page.locator('[data-kt-cevir]');
+      if (await btn.isVisible()) await btn.click();
+      const olcum = await page.evaluate(() => {
+        const kart = document.querySelector<HTMLElement>('[data-kt-kart]')!;
+        const r = kart.getBoundingClientRect();
+        return {
+          yatayTasma: document.documentElement.scrollWidth > window.innerWidth,
+          kartTasma: kart.scrollWidth > kart.clientWidth,
+          yukseklikUygun: r.height <= window.innerHeight * 0.65,
+        };
+      });
+      expect(olcum.yatayTasma).toBe(false);
+      expect(olcum.kartTasma).toBe(false);
+      expect(olcum.yukseklikUygun).toBe(true);
+      await page.locator('[data-kt-sonraki]').click();
+    }
+  });
+
+  test('ana sayfada Genel/Mesleğe Özel dersler, Hazır Testler, Sınava Kalan Gün ve özel soru sayısı çalışır', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/gys-app/?secim=yazi-isleri-muduru');
+    const anaKonular = page.locator('[data-gys-ana-konular]');
+    await expect(anaKonular).toContainText(/Genel Dersler/i);
+    await expect(anaKonular).toContainText(/Mesleğe Özel Dersler/i);
+
+    await page.locator('[data-gys-ana-sekme="testler"]').click();
+    await expect(anaKonular).toContainText('Süre, Tarih ve Sayısal Bilgiler');
+    await expect(anaKonular).toContainText('Zor ve İstisna Sorular');
+
+    await page.locator('[data-gys-sinav-tarih-ac]').click();
+    await page.locator('[data-gys-sinav-tarih-girdi]').fill('2027-03-15');
+    await page.locator('[data-gys-sinav-tarih-form] button[type="submit"]').click();
+    await expect(page.locator('[data-gys-sinav-geri]')).toContainText('Sınava');
+
+    await page.locator('[data-gys-nav="/#soru-coz"]').first().click();
+    await expect(page.locator('[data-gys-adet] label', { hasText: /^50$/ })).toBeVisible();
+    await expect(page.locator('[data-gys-adet] label', { hasText: /^100$/ })).toBeVisible();
+    const tumuSayiMetin = await page.locator('[data-gys-havuz-not]').textContent();
+    await page.locator('[data-gys-sure-filtre]').check();
+    await expect(page.locator('[data-gys-havuz-not]')).not.toHaveText(tumuSayiMetin || '');
+    await page.locator('[data-gys-sure-filtre]').uncheck();
+
+    await page.locator('[data-gys-ozel-adet]').fill('12');
+    await page.locator('[data-gys-baslat]').click();
+    await expect(page.locator('[data-gys-dugum-yol]')).toContainText('12 soru');
   });
 });

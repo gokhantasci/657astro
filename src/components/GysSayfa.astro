@@ -193,7 +193,13 @@ const jsonLd = [
           </section>
 
           <section class="gys-kutu gys-kutu--yesil" aria-labelledby="gys-ana-konu-baslik">
-            <div class="gys-kutu__bas"><h2 id="gys-ana-konu-baslik">Konu çalışmaların</h2></div>
+            <div class="gys-kutu__bas">
+              <h2 id="gys-ana-konu-baslik">Konu çalışmaların</h2>
+              <div class="gys-ana-sekme" role="tablist" aria-label="Konular veya hazır testler">
+                <button type="button" role="tab" data-gys-ana-sekme="konular" aria-selected="true">Konular</button>
+                <button type="button" role="tab" data-gys-ana-sekme="testler" aria-selected="false">Hazır Testler</button>
+              </div>
+            </div>
             <div data-gys-ana-konular><p class="gys-ipucu">Sınavını seçtiğinde konuların burada listelenir.</p></div>
             <a class="gys-metin-btn gys-alt-baglanti" href="/#konular" data-gys-git="konular">Tüm konular →</a>
           </section>
@@ -228,8 +234,10 @@ const jsonLd = [
           <section class="gys-kutu gys-kutu--mor" aria-labelledby="gys-ana-kaynak-baslik">
             <div class="gys-kutu__bas"><h2 id="gys-ana-kaynak-baslik">Sınav ve kaynaklar</h2></div>
             <ul class="gys-satirlar">
+              <li><span>Çalışma Kitabı ve Kısa Notlar</span><a class="gys-metin-btn" href="/#kaynaklar" data-gys-git="kaynaklar">İndir ›</a></li>
+              <li><span>Mevzuat, Süreler ve Cezalar PDF</span><a class="gys-metin-btn" href="/#kaynaklar" data-gys-git="kaynaklar">İndir ›</a></li>
+              <li><span>Hatırlatma Kartları PDF</span><a class="gys-metin-btn" href="/#kaynaklar" data-gys-git="kaynaklar">İndir ›</a></li>
               <li><span>Mülakat hazırlığı</span><button type="button" class="gys-metin-btn" data-gys-mulakat-baslat>Aç ›</button></li>
-              <li><span>Mevzuat ve kritik süreler</span><a class="gys-metin-btn" href="/#kaynaklar" data-gys-git="kaynaklar">Aç ›</a></li>
               <li><span>Güncel ilanlar</span><a class="gys-metin-btn" href="/ilanlar/" data-gys-git="takvim">Aç ›</a></li>
             </ul>
           </section>
@@ -258,10 +266,14 @@ const jsonLd = [
           <fieldset class="gys-alan">
             <legend>Soru sayısı</legend>
             <div class="gys-segment" data-gys-adet>
-              {[['10', '10'], ['20', '20'], ['40', '40'], ['0', 'Tümü']].map(([v, ad]) => (
+              {[['10', '10'], ['20', '20'], ['50', '50'], ['100', '100'], ['0', 'Tümü']].map(([v, ad]) => (
                 <label><input type="radio" name="gys-adet" value={v} checked={v === '20'} /><span>{ad}</span></label>
               ))}
             </div>
+            <label class="gys-ozel-adet">
+              <span>Özel sayı</span>
+              <input type="number" min="1" max="500" placeholder="Örn. 35" data-gys-ozel-adet />
+            </label>
           </fieldset>
           <fieldset class="gys-alan">
             <legend>Şıklar</legend>
@@ -280,6 +292,10 @@ const jsonLd = [
             </select>
           </label>
         </div>
+        <label class="gys-sure-filtre">
+          <input type="checkbox" data-gys-sure-filtre />
+          <span>Yalnız süre, tarih ve sayısal bilgi soruları</span>
+        </label>
         <div class="gys-coklu-ders-kutu">
           <div class="gys-coklu-ders-kutu__ust">
             <span>Çoklu ders seçimi <small>(isteğe bağlı · boş bırakırsan tüm derslerden karışık gelir)</small></span>
