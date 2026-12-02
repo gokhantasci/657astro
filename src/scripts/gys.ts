@@ -3,6 +3,7 @@
 import { canliSinavBagla } from './canli-sinav';
 import { platformSayacYenile } from './platform-sayac';
 import { mulakatPaneliniBagla } from './gys-mulakat';
+import { mulakatCeldiricileriUret, type HamMulakat } from '../lib/gys-mulakat-celdirici';
 import { konuHavuzu, tamamlananKonularKaydet, tamamlananKonularOku, type GysKonu } from './gys-ux';
 import {
   dugumBolumleri,
@@ -1852,16 +1853,11 @@ if (root) {
     if (mulakatHavuz) return mulakatHavuz;
     const r = await fetch('/veri/gys-mulakat.json', { cache: 'force-cache', signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const ham = (await r.json()) as { id: string; s: string; c: string; m?: number }[];
-    const gecerli = ham.filter((x) => x && x.s && x.c);
-    const cevaplar = gecerli.map((x) => x.c.trim());
+    const ham = (await r.json()) as HamMulakat[];
+    const gecerli = ham.filter((x) => x && x.s && x.c && x.c.trim().length >= 2 && !/:$/.test(x.c.trim()));
+    const celdiriciler = mulakatCeldiricileriUret(gecerli, 8);
     mulakatHavuz = gecerli.map((x, i) => {
-      // Her soru için havuzdan 6 farklı yanlış cevap; şık üretimi her gösterimde birini seçer.
-      const yanlis = new Set<string>();
-      for (let d = 0; yanlis.size < 6 && d < 40; d++) {
-        const c = cevaplar[Math.floor(Math.random() * cevaplar.length)];
-        if (c && c !== cevaplar[i] && c.length > 3) yanlis.add(c);
-      }
+      const dogruCevap = x.c.replace(/\s+/g, ' ').trim();
       // Kimlik kısa ve tekil kalır: kısaltılmış ad + özgün kimliğin özeti (sunucu en çok 65 karakter kabul eder).
       const id = `mul-${String(x.id).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 46)}-${sikKimligi(String(x.id))}`;
       return {
@@ -1871,10 +1867,10 @@ if (root) {
         seviye: 'orta' as Zorluk,
         tur: 'mulakat',
         soru: x.s.trim(),
-        dogru: [cevaplar[i]],
-        yanlis: [...yanlis],
+        dogru: [dogruCevap],
+        yanlis: celdiriciler[i],
         kaynak: 'Sözlü mülakat soruları',
-        aciklama: cevaplar[i],
+        aciklama: dogruCevap,
       };
     });
     return mulakatHavuz;

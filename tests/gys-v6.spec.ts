@@ -6,6 +6,7 @@ import kartlarVeri from '../src/data/gys-kartlar.json' with { type: 'json' };
 import sorular from '../src/data/gys-sorular.json' with { type: 'json' };
 import type { GysAgacDugum, GysSoru, HazirSoru } from '../src/lib/gys-motor';
 import { adimEtiketi, agaciDogrula, kapsamDugumu, secilebilirCocuklar, sihirbazYolu, yolAnahtari } from '../src/lib/gys-kategori';
+import { mulakatCeldiricileriUret, mulakatKategorisi } from '../src/lib/gys-mulakat-celdirici';
 import {
   bekleyenHatalar,
   bosSinavVerisi,
@@ -662,5 +663,47 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.locator('[data-gys-ozel-adet]').fill('12');
     await page.locator('[data-gys-baslat]').click();
     await expect(page.locator('[data-gys-dugum-yol]')).toContainText('12 soru');
+  });
+
+  test('mülakat akıllı çeldirici motoru başkent, yıl ve hukuk sorularında tür/uzunluk/konu uyumlu yanlış şıklar üretir', () => {
+    const uzunYasama =
+      'Bir yasama dönemi içinde verilen bir yasa tasarısı veya yasa taslağının ya da bir önerinin yine o yasama dönemi içinde yasalaşamaması durumunda o yasa tasarısı yada teklifinin artık görüşülme olanağının kalmadığını açıklayan terimdir :';
+    const ornek = [
+      { id: '1', s: 'Portekizin başkenti?', c: 'Lizbon', m: 0 },
+      { id: '2', s: 'İspanyanın başkenti?', c: 'Madrid', m: 0 },
+      { id: '3', s: 'İtalyanın başkenti?', c: 'Roma', m: 0 },
+      { id: '4', s: 'Japonya başkenti?', c: 'Tokyo', m: 0 },
+      { id: '5', s: 'Yunanistanın başkenti?', c: 'Atina', m: 0 },
+      { id: '6', s: 'Polonyanın başkenti?', c: 'Varşova', m: 0 },
+      { id: '7', s: 'Yasama dönemi kadük tanımı', c: uzunYasama, m: 1 },
+      { id: '8', s: 'Cumhuriyet hangi yılda ilan edildi?', c: '1923', m: 0 },
+      { id: '9', s: 'Ankara hangi yılda başkent oldu?', c: '1923 yılının Ekim ayı', m: 0 },
+      { id: '10', s: 'TBMM hangi yılda açıldı?', c: '1920', m: 0 },
+      { id: '10b', s: 'Teşkilatı Esasiye Kanunu hangi yılda kabul edildi?', c: '1921', m: 0 },
+      { id: '11', s: 'Saltanat hangi yılda kaldırıldı?', c: '1922', m: 0 },
+      { id: '12', s: 'Halifelik hangi yılda kaldırıldı?', c: '1924', m: 0 },
+      { id: '13', s: '657 DMK disiplin soruşturmasında uyarma savunma süresi ve zamanaşımı ilkeleri nelerdir?', c: '657 sayılı Kanuna göre savunma süresi en az yedi gün olup uyarma ve kınamada soruşturmaya bir ay içinde başlanmalıdır; aksi hâlde ceza verme yetkisi zamanaşımına uğrar.', m: 1 },
+      { id: '14', s: '657 DMK aylıktan kesme ve kademe durdurma disiplin cezaları nasıl uygulanır?', c: '657 sayılı Kanuna göre aylıktan kesme brüt aylıktan otuzda bir ila sekizde bir arasında kesinti yapılarak uygulanır; kademe ilerlemesinin durdurulması ise bir ila üç yıl sürer.', m: 1 },
+    ];
+    expect(mulakatKategorisi(ornek[0])).toBe('baskent');
+    expect(mulakatKategorisi(ornek[7])).toBe('yil');
+    const ciktilar = mulakatCeldiricileriUret(ornek, 4, () => 0.1);
+
+    // "Portekizin başkenti?" için gelen tüm çeldiriciler yalnızca diğer başkentler olur; uzun/bozuk tanım ASLA gelmez.
+    expect(ciktilar[0]).toHaveLength(4);
+    for (const s of ciktilar[0]) {
+      expect(s.length).toBeLessThanOrEqual(32);
+      expect(s).not.toMatch(/:$/);
+      expect(['Madrid', 'Roma', 'Tokyo', 'Atina', 'Varşova']).toContain(s);
+    }
+
+    // Yıl sorusuna başkent veya uzun tanım gelmez; yalnızca yıl kategorisindeki diğer yanıtlar gelir.
+    expect(ciktilar[7]).toHaveLength(4);
+    expect(ciktilar[7].every((s) => /\b(1920|1921|1922|1924)\b/.test(s))).toBe(true);
+
+    // Uzun hukuk sorusuna kısa başkent veya ':' bozuk kayıt gelmez; uyumlu uzunlukta hukuk cevabı gelir.
+    expect(ciktilar[13]).not.toContain('Lizbon');
+    expect(ciktilar[13]).not.toContain(uzunYasama);
+    expect(ciktilar[13].some((s) => s.includes('aylıktan kesme'))).toBe(true);
   });
 });
