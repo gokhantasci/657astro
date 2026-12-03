@@ -4576,5 +4576,101 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
     "guven": 100
+  },
+  {
+    "id": "sur-oz-uyap-445",
+    "bolumler": [
+      "uyap:ortak"
+    ],
+    "kanun": "uyap",
+    "madde": "HMK m.445/4, CMK m.38/A/9",
+    "konu": "UYAP üzerinden elektronik ortamda yapılan işlemlerde sürenin sona ermesi",
+    "sure": "gün sonu (00:00)",
+    "birim": "Gün sonu",
+    "baslangic": "İşlemin elektronik ortamda yapıldığı günün sonunda biter; ertesi güne sarkmaması için işlemler saat 00:00’a kadar yapılmalıdır",
+    "istisna": "Fiziki ortamda yapılan işlemlerde süre mesai saati sonunda biter.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "sur-oz-uyap-fiziki",
+    "bolumler": [
+      "uyap:ortak"
+    ],
+    "kanun": "uyap",
+    "madde": "Adli ve İdari Yazı İşleri Yön. m.5",
+    "konu": "UYAP kapsamı dışında fiziki ortamda yapılan işlemlerde sürenin sona ermesi",
+    "sure": "mesai saati sonu",
+    "birim": "Mesai saati",
+    "baslangic": "İşlemin fiziki ortamda yapıldığı günün mesai saati sonunda biter",
+    "istisna": "Elektronik ortamda yapılan işlemlerde süre gün sonunda biter.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "sur-oz-segbis-c-17",
+    "bolumler": [
+      "segbis:ceza"
+    ],
+    "kanun": "segbis",
+    "madde": "SEGBİS Ceza Yön. m.17",
+    "konu": "Yakalama emri üzerine yakalanan kişinin SEGBİS veya yetkili hâkim önüne çıkarılma işlemlerinin yapılamaması hâlinde en yakın sulh ceza hâkimi önüne çıkarılması",
+    "sure": "en geç yirmi dört",
+    "birim": "Saat",
+    "baslangic": "Yakalama anından itibaren",
+    "istisna": "Serbest bırakılmadığı takdirde yetkili hâkim veya mahkemeye en kısa zamanda gönderilmek üzere tutuklanır.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "sur-oz-segbis-h-8",
+    "bolumler": [
+      "segbis:hukuk"
+    ],
+    "kanun": "segbis",
+    "madde": "e-Duruşma Yön. m.8",
+    "konu": "e-Duruşma talebinin duruşma gününden önce mahkemeye yapılması",
+    "sure": "en az iki",
+    "birim": "İş Günü",
+    "baslangic": "Duruşma gününden önce",
+    "istisna": "Talep UYAP mobil uygulamaları, avukat veya vatandaş portalı üzerinden mahkemesinden yapılır.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "sur-oz-segbis-h-9",
+    "bolumler": [
+      "segbis:hukuk"
+    ],
+    "kanun": "segbis",
+    "madde": "e-Duruşma Yön. m.9",
+    "konu": "e-Duruşma talebi hakkında hâkimin kabul veya ret kararı vermesi",
+    "sure": "en az bir",
+    "birim": "İş Günü",
+    "baslangic": "Duruşma gününden önce",
+    "istisna": "Bu karar kesindir.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "sur-oz-segbis-h-15",
+    "bolumler": [
+      "segbis:hukuk"
+    ],
+    "kanun": "segbis",
+    "madde": "e-Duruşma Yön. m.15",
+    "konu": "e-Duruşma Sistemi ile elde edilen kayıtların Merkezi Kayıt Sisteminde muhafaza edilmesi",
+    "sure": "iki",
+    "birim": "Hafta",
+    "baslangic": "Kaydın Merkezi Kayıt Sistemine aktarılmasından itibaren",
+    "istisna": "Süre sonunda veriler geri döndürülemeyecek şekilde silinir.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
   }
 ]

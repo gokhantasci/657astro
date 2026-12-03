@@ -1958,5 +1958,95 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
     "guven": 100
+  },
+  {
+    "id": "krt-oz-uyap-sure",
+    "bolumler": [
+      "uyap:ortak"
+    ],
+    "kanun": "uyap",
+    "baslik": "UYAP Süre ve Geçerlilik Şifresi",
+    "ipucu": "Elektronik süre gün sonunda (00:00) · Fiziki süre mesai sonu · E-imzalı belge geçerli",
+    "acilim": "Elektronik ortamda yapılan işlemlerde süre gün sonunda biter; ertesi güne sarkmaması için işlem saat 00:00’a kadar yapılmalıdır. Fiziki ortamda yapılan işlemlerde süre mesai saati sonunda biter. Güvenli elektronik imzalı belge elle atılan imzalı belgeyle çelişirse UYAP’ta kayıtlı güvenli elektronik imzalı belge geçerlidir.",
+    "sinir": "Sınavda elektronik süre (gün sonu) ile fiziki süre (mesai saati sonu) karıştırılır. Güvenli elektronik imza ile imzalanan belge ve kararlarda mühürleme ve birden fazla nüsha düzenlenmesi hükümleri uygulanmaz.",
+    "kaynak": "HMK m.445, CMK m.38/A, Adli ve İdari Yargı Adalet Komisyonları Yazı İşleri Yön. m.5",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-uyap-isleyis",
+    "bolumler": [
+      "uyap:ortak"
+    ],
+    "kanun": "uyap",
+    "baslik": "UYAP İşleyiş Kuralları",
+    "ipucu": "İş listesi günlük · Fiziki evrak UYAP’a aktarılır · Şifre ve e-imza paylaşılmaz",
+    "acilim": "UYAP kullanıcıları iş listesini günlük olarak kontrol eder ve işlemlerin gereğini yerine getirir. Fiziki olarak gelen ve gönderilen her evrak elektronik ortama aktarılıp UYAP’a kaydedilir. Tutanak, belge ve kararlar elektronik ortamda düzenlenir ve güvenli elektronik imza ile imzalanır; ayrıca fiziki olarak gönderilmez.",
+    "sinir": "Kullanıcı kendi kullanıcı adıyla yapılan tüm işlemlerden sorumludur; kullanıcı adı, şifre, parola ve elektronik imza cihazını başkalarıyla paylaşamaz. Nüfus, tapu, adli sicil gibi dış sistemlerden UYAP ile temin edilen belgeler zorunlu olmadıkça ayrıca fiziki istenmez.",
+    "kaynak": "Adli ve İdari Yargı Adalet Komisyonları Yazı İşleri Yön. m.5, CMK m.38/A",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-segbis-c-kayit",
+    "bolumler": [
+      "segbis:ceza"
+    ],
+    "kanun": "segbis",
+    "baslik": "SEGBİS Ceza Muhakemesi Kayıt Kuralları",
+    "ipucu": "Kayıt e-imzalı saklanır · Tutanağa çevirme: soruşturmada savcı/hâkim, kovuşturmada mahkeme",
+    "acilim": "SEGBİS kayıtları nitelikli elektronik imza ile imzalanarak talep eden makamca saklanır. Kayıtlar UYAP’ta yazılı tutanağa dönüştürülür; bunu soruşturmada Cumhuriyet başsavcılığı veya hâkim, kovuşturmada esas mahkemesi yapar. Mağdur çocukların ve duruşmaya getirilmesi mümkün olmayan zorunlu tanıkların tanıklığında kayıt zorunludur.",
+    "sinir": "Ses ve görüntü kayıtları taraflara verilmez; yalnızca yazılı tutanağa dönüştürülenler kanundaki şartlarla verilebilir. Talep hâlinde ya da itirazda kayıtlar soruşturma veya kovuşturma makamı gözetiminde ilgilisine izletilebilir.",
+    "kaynak": "SEGBİS Ceza Yön. m.6, m.7, m.8, m.9",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-segbis-c-dinleme",
+    "bolumler": [
+      "segbis:ceza"
+    ],
+    "kanun": "segbis",
+    "baslik": "SEGBİS ile Dinlenebilecek Kişiler ve Hazır Edenler",
+    "ipucu": "Mazeretli kişi: kolluk · İnfaz kurumundaki: infaz görevlisi · 24 saat: sulh ceza hâkimi",
+    "acilim": "Mazereti kabul edilen kişi, ceza infaz kurumundaki kişi ve tedavi kurumundaki kişi SEGBİS ile dinlenebilir. Dinlenecek kişiyi mazeretliler için ilgili kolluk görevlisi, ceza infaz kurumundakiler için ceza infaz kurumu görevlisi hazır eder. Kimliği saklı tanık SEGBİS ile dinlenirken tanığın bulunduğu yerde Cumhuriyet savcısı veya hâkim hazır bulunur.",
+    "sinir": "Yakalama emri üzerine yakalanan kişi için işlemler en geç yirmi dört saatte yapılamıyorsa aynı sürede en yakın sulh ceza hâkimi önüne çıkarılır. Dinleme sırasında Cumhuriyet savcısı veya hâkimin hazır bulunması talep eden makamın isteğine bağlıdır.",
+    "kaynak": "SEGBİS Ceza Yön. m.10, m.13, m.14, m.15, m.17, m.18",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-segbis-h-sure",
+    "bolumler": [
+      "segbis:hukuk"
+    ],
+    "kanun": "segbis",
+    "baslik": "e-Duruşma Şifresi: 2 – 1 – 2",
+    "ipucu": "Talep 2 iş günü önce · Karar 1 iş günü önce · Kayıt 2 hafta saklanır",
+    "acilim": "e-Duruşma talebi duruşma gününden en az iki iş günü önce mahkemesinden yapılır. Hâkim duruşma gününden en az bir iş günü önce kabul veya ret kararı verir ve bu karar kesindir. e-Duruşma kayıtları Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir, süre sonunda geri döndürülemeyecek şekilde silinir.",
+    "sinir": "Sınavda talep süresi (iki iş günü) ile karar süresi (bir iş günü) ve kayıt saklama süresi (iki hafta) karıştırılır. e-Duruşma sırasında fotoğraf çekilemez, kayıt yapılamaz; yargılamanın zorunlu kıldığı hâllerde mahkemece kayıt yapılabilir.",
+    "kaynak": "e-Duruşma Yön. m.8, m.9, m.14, m.15",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-segbis-h-genel",
+    "bolumler": [
+      "segbis:hukuk"
+    ],
+    "kanun": "segbis",
+    "baslik": "e-Duruşma Genel Kuralları",
+    "ipucu": "Aynı hukuki sonuç · Hastalık/yaşlılık/engel önceliği · Birden çok vekilde yalnız talep eden",
+    "acilim": "e-Duruşma, mahkeme huzurunda yapılan duruşma ile aynı hukuki sonuçları doğurur. Hastalığı, yaşlılığı veya engelliliği nedeniyle mahkemeye gelmekte zorlanacak kişilerin talebinde öncelikle e-Duruşma yoluyla dinlenmelerine karar verilir. Mahkemenin bulunduğu il dışında oturan ve bizzat gelemeyen taraf öncelikle e-Duruşma ile isticvap olunur veya yemin ettirilir.",
+    "sinir": "Birden fazla vekille takip edilen dosyalarda yalnızca talepte bulunan ve talebi kabul edilen vekiller katılır. Davaya son veren feragat, kabul ve sulh beyanlarında mahkemece yeni duruşma günü verilir ve işlem mahkeme huzurunda yenilenir. Talebin reddi sebepleri: süresinde yapılmaması, hakkın kötüye kullanılması, hukuki, fiili veya teknik engel.",
+    "kaynak": "e-Duruşma Yön. m.9, m.10, m.13",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
   }
 ]
