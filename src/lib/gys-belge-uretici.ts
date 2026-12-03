@@ -780,6 +780,9 @@ export interface DenemeKitapcikAyar {
   sureDk: number;
   /** Ders sırası ve kısa adları; sorular bu sırayla gruplanır. */
   dersler: { kanun: string; ad: string }[];
+  /** Kapakta gösterilen soru çözme barkodu (SVG) ve adresi; yoksa kapakta barkod yer almaz. */
+  qrSvg?: string;
+  testUrl?: string;
 }
 
 const DENEME_CSS = `
@@ -817,6 +820,10 @@ body{margin:0;color:#000;background:#fff;font-family:Arial,Helvetica,"Liberation
 .dk-kutu li{margin:0 0 .6mm;text-align:justify;}
 .dk-alt{margin-top:auto;text-align:center;font-size:9pt;font-weight:700;}
 .dk-alt small{display:block;margin-top:1.5mm;font-weight:400;font-size:7.5pt;color:#444;}
+.dk-qr{margin:5mm auto 0;display:flex;align-items:center;gap:5mm;border:.8pt solid #1d8fd1;border-radius:2mm;padding:3mm 5mm;background:#fff;break-inside:avoid;}
+.dk-qr svg{width:30mm;height:30mm;flex:none;}
+.dk-qr p{margin:0;font-size:10pt;font-weight:700;color:#1d8fd1;line-height:1.4;}
+.dk-qr small{display:block;margin-top:1.5mm;font-weight:400;font-size:7.5pt;color:#444;}
 .dk-site{display:none;}
 .dk-sorular{column-count:2;column-gap:12mm;column-rule:1.6pt solid #7cc4ec;}
 .dk-ders{column-span:all;margin:0 0 3mm;padding:1.2mm 0;border-bottom:.8pt solid #1d8fd1;color:#1d8fd1;font-size:9.5pt;font-weight:700;text-transform:uppercase;}
@@ -944,6 +951,7 @@ export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): 
     <li>Cevap anahtarı kitapçığın son sayfasındadır; dayanak ve açıklamalar cevap anahtarından sonra yer alır.</li>
     <li>Sorular 20.08.2025 PGM ilanındaki mevzuat sürümüne göre hazırlanmıştır. Mevzuatın güncelliğini mevzuat.gov.tr üzerinden kontrol ediniz.</li>
   </ol></div>
+  ${a.qrSvg ? `<div class="dk-qr">${a.qrSvg}<p>Bu konulardan test çözmek için karekodu taratınız<small>${a.testUrl ? esc(a.testUrl.replace(/^https?:\/\//, '')) : ""}</small></p></div>` : ""}
   <p class="dk-alt">BAŞLAYINIZ DENMEDEN SORU KİTAPÇIĞINI AÇMAYINIZ.<small>Bu kitapçık gys.657.com.tr soru havuzundan çalışma amacıyla üretilmiştir; resmî sınav belgesi değildir.</small></p>
 </section>
 <main class="dk-sorular">

@@ -88,6 +88,10 @@ test('deneme kitapçığı: ders başlığı ilk sorunun içinde durur, soru sü
   const icte = (html.match(/<div class="dk-soru"><h2 class="dk-ders">/g) ?? []).length;
   expect(ayri - icte).toBe(1);
   expect(icte).toBeGreaterThan(0);
+  // Kapakta soru çözme karekodu ve yönlendirme metni.
+  expect(html).toMatch(/<div class="dk-qr"><svg/);
+  expect(html).toContain('Bu konulardan test çözmek için karekodu taratınız');
+  expect(html).toContain('gys.657.com.tr/?secim=');
 
   // Yazdırma sayfasını taklit eden sabit yükseklikli iki sütunlu akışta hiçbir soru parçalanmaz.
   const sayfa = await browser.newPage({ viewport: { width: 900, height: 1100 } });

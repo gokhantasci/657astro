@@ -444,6 +444,8 @@ export function kategoriAraclariniBagla() {
         tarih: bugunTarih(),
         sureDk,
         dersler: paket.dersler,
+        qrSvg: await qrSvgUret(paket.kapak?.testUrl),
+        testUrl: paket.kapak?.testUrl,
       });
       denemeForm.hidden = true;
       btnDenemeAc?.setAttribute('aria-expanded', 'false');
