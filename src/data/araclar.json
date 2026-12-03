@@ -3059,6 +3059,20 @@
         "üfe tüfe nafaka hesabı",
         "güncel nafaka tutarı hesaplama"
       ]
+    },
+    {
+      "id": "sgk-hizmet",
+      "title": "SGK hizmet dökümü analizi",
+      "category": "maas",
+      "path": "/sgk-hizmet-dokumu-analizi/",
+      "tasindi": true,
+      "description": "SGK hizmet dökümünü (e-Devlet barkodlu PDF veya XML) tarayıcıda analiz edin: işyeri, meslek kodu, yıllık gün, kesinti ve 30 günü aşan aylar.",
+      "keywords": "sgk hizmet dökümü analizi, sgk uzun vade hizmet dökümü xml, hizmet dökümü gün hesaplama, 7200 gün hizmet analizi, meslek kodu sorgulama, sigortalı gün hesaplama",
+      "hedefAnahtarlar": [
+        "sgk hizmet dökümü analizi",
+        "sgk uzun vade hizmet dökümü",
+        "hizmet dökümü gün hesaplama"
+      ]
     }
   ]
 }

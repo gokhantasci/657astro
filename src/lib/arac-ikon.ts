@@ -105,6 +105,7 @@ const ARAC_IKON: Record<string, string> = {
   'udf-editor': 'document',
   'udf-birlestirme': 'layers',
   'derdest': 'table',
+  'sgk-hizmet': 'table',
   'hukuk-tam-kabul': 'check',
   'hukuk-kismen-kabul': 'percent',
   'hukuk-red': 'scale',

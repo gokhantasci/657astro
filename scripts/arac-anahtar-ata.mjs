@@ -62,6 +62,7 @@ const OZEL_HEDEFLER = {
   'konsolosluk': ['yurtdışı tebligat konsolosluk sorgulama', 'türk konsoloslukları adresi', 'istişare ve tebligat birimi'],
   'udf': ['udf metin dönüştürücü', 'udf pdf ve docx çevirici', 'uyap belgesi dönüştürme'],
   'derdest': ['derdest dosya listesi analizi', 'uyap açık dosya filtreleme', 'kalem dosya tarama aracı'],
+  'sgk-hizmet': ['sgk hizmet dökümü analizi', 'sgk uzun vade hizmet dökümü', 'hizmet dökümü gün hesaplama'],
   'hukuk-tam-kabul': ['tam kabul harç ve vekalet', 'dava kabul bakiye harç', 'hüküm vekalet hesabı'],
   'hukuk-kismen-kabul': ['kısmen kabul kısmen red hesabı', 'karşılıklı vekalet ücreti', 'oranlı harç ve gider'],
   'hukuk-red': ['davanın reddi harç ve vekalet', 'maktu red harcı', 'red halinde vekalet ücreti'],

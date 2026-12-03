@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const path = '/sgk-hizmet-dokumu-analizi/';
+const title = 'SGK hizmet dökümü analizi';
+const description = 'e-Devlet SGK hizmet dökümü PDF’inizi veya XML dosyanızı yükleyin; işyeri, meslek kodu, yıllık gün, sigorta kolu, kesinti ve 30 günü aşan ayları tarayıcınızda analiz edin.';
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={[{'@context':'https://schema.org','@type':'WebApplication',name:title,url:new URL(path,Astro.site).href,applicationCategory:'BusinessApplication',operatingSystem:'Tarayıcı',inLanguage:'tr-TR',isAccessibleForFree:true,description}]}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#maas">Maaş ve yolluk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>SGK hizmet dökümünüzün XML dosyasını veya e-Devlet’ten indirdiğiniz barkodlu PDF’i seçin. Gün, işyeri, meslek ve kesinti analizi cihazınızda hazırlanır.</p></div></div></div></header>
+ <div class="container page" data-sgk>
+  <section class="panel" data-solid aria-labelledby="sgk-girdi">
+   <div class="panel__head"><h2 id="sgk-girdi">Hizmet dökümü dosyası</h2><button class="btn btn--quiet btn--kucuk" type="button" data-sgk-temizle>Temizle</button></div>
+   <label class="birak" data-sgk-birak><input type="file" class="visually-hidden" accept=".pdf,.xml,application/pdf,text/xml,application/xml" multiple aria-label="SGK hizmet dökümü PDF veya XML dosyaları" data-sgk-dosya/><strong>PDF veya XML dosyalarını buraya bırakın ya da seçin</strong><span>Bir veya birden fazla dosya · Her biri en fazla 25 MB</span><span>Dosyalar tarayıcınızda işlenir; sunucuya yüklenmez ve hiçbir yere kaydedilmez.</span></label>
+   <p class="birak__durum" role="status" data-sgk-durum>Henüz dosya seçilmedi.</p>
+   <p class="birak__durum birak__durum--hata" role="alert" data-sgk-hata hidden></p>
+   <noscript><p class="birak__durum">Dosyayı işlemek için JavaScript’i etkinleştirin.</p></noscript>
+  </section>
+  <div data-sgk-sonuclar></div>
+  <section class="panel" data-solid aria-labelledby="sgk-meslek">
+   <div class="panel__head"><h2 id="sgk-meslek">Meslek kodu sözlüğü</h2><span class="panel__not num" data-sgk-meslek-sayi></span></div>
+   <div class="sgk-ara"><label class="visually-hidden" for="sgk-meslek-ara">Meslek kodu veya adı</label><input id="sgk-meslek-ara" class="sgk-ara__giris" type="search" placeholder="Kod veya meslek adı yazın, örnek: 2619 ya da zabıt" autocomplete="off" data-sgk-meslek-ara/></div>
+   <p class="panel__not sgk-ara__bilgi" role="status" data-sgk-meslek-bilgi>Aramak için yazmaya başlayın. Liste ISCO-08 temelli SGK meslek kodlarını içerir.</p>
+   <div class="maas-tablo"><table class="grid sgk-tablo"><caption class="visually-hidden">Meslek kodları</caption><thead><tr><th scope="col">Kod</th><th scope="col">Meslek</th></tr></thead><tbody data-sgk-meslek-liste></tbody></table></div>
+  </section>
+  <section class="panel" data-solid aria-labelledby="sgk-nasil">
+   <div class="panel__head"><h2 id="sgk-nasil">Nasıl kullanılır?</h2></div>
+   <div class="prose prose--kisa">
+    <ol>
+     <li>e-Devlet’e giriş yapın ve <strong>SGK Tescil ve Hizmet Dökümü / İşyeri Ünvan Listesi</strong> hizmetini aratıp açın.</li>
+     <li><strong>Tüm SGK Hizmet Dökümü</strong> seçeneğini seçin ve <strong>Barkodlu Belge Oluştur</strong> düğmesine basın. İnen PDF dosyasını kaydedin.</li>
+     <li>Dosyayı yukarıdaki alana bırakın. İşyeri Ünvan Listesi PDF’in son sayfasında yer aldığı için işyeri unvanları da otomatik okunur. SGK’nın rapor XML’i de aynı şekilde yüklenebilir. Birden fazla dosya seçilebilir; her biri ayrı bir sonuç kartı olur.</li>
+     <li>Sekmelerden işyeri, meslek kodu, yıllık gün, sigorta kolu ve satır satır detayı inceleyin. Aynı ayda birden fazla işyeri varsa <strong>360 gün modunu</strong> açarak her ayı en çok 30 gün sayabilirsiniz.</li>
+     <li>İsterseniz tabloyu <strong>CSV</strong> olarak indirin veya sayfayı yazdırın.</li>
+    </ol>
+    <p><strong>Gizlilik.</strong> Dosyanın içeriği (T.C. kimlik numarası dahil) yalnızca tarayıcınızın belleğinde tutulur. Sayfayı kapattığınızda veya Temizle düğmesine bastığınızda silinir.</p>
+    <p><strong>Not.</strong> 7.200 gün göstergesi bilgilendirme amaçlıdır; emeklilik şartları sigorta başlangıç tarihi, yaş ve prim gününe göre değişir. Kesin hak için SGK veya kurumunuzdan bilgi alın.</p>
+   </div>
+  </section>
+ </div>
+</Layout>
+<script>import '../../scripts/sgk-hizmet';</script>
