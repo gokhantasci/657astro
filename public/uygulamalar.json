@@ -13,6 +13,12 @@
       "releaseDate": "2026-03-31",
       "releaseNotes": "Çeşitli hata düzeltmeleri ve performans iyileştirmeleri yapıldı. Duruşma modu yeniden tasarlandı, bağlantı kodu küçük harfle de girilebilir hale geldi."
     },
+    "terficetveli": {
+      "currentVersion": "1.1.0.0",
+      "downloadUrl": "https://657.com.tr/terfi-cetveli-sihirbazi-masaustu-uygulamasi/",
+      "releaseDate": "2026-12-04",
+      "releaseNotes": "Excel çıktısı resmî şablonla birebir hazırlanır. 2. ve 3. adımdaki bilgiler ve dönem tarihleri hatırlanır. Uygulama simgesi eklendi."
+    },
     "kesinlesme": {
       "currentVersion": "2.0.0",
       "downloadUrl": "https://657.com.tr/kesinlesme-hesaplama-uygulamasi-guncellendi/",
@@ -21,6 +27,14 @@
     }
   },
   "announcements": [
+    {
+      "id": "ann-2026-005",
+      "title": "Terfi Cetveli Sihirbazı v1.1.0 yayınlandı",
+      "body": "<p>Excel çıktısı resmî şablonla birebir, dolu ve biçimli hazırlanıyor. 2. ve 3. adımdaki bilgiler bir sonraki açılışta hazır geliyor.</p>",
+      "linkUrl": "https://657.com.tr/terfi-cetveli-sihirbazi-masaustu-uygulamasi/",
+      "date": "2026-12-04",
+      "apps": ["terficetveli", "all"]
+    },
         {
       "id": "ann-2026-004",
       "title": "Kesinleşme Hesapla v2.0.0 yayınlandı",
