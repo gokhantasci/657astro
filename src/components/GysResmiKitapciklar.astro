@@ -11,22 +11,25 @@ interface KitapcikGrubu {
   tur: string;
   grup?: number;
   kategori?: string;
-  dosyalar: Partial<Record<'A' | 'B' | 'ZIP', string>>;
+  kategoriler?: string[];
+  dosyalar: Partial<Record<'A' | 'B' | 'ZIP' | 'RAR', string>>;
 }
 
 const { kategori } = Astro.props;
-const yayinlar: { tarih: string; kurum: string; duyuru: string; gruplar: KitapcikGrubu[] }[] = veri;
+const yayinlar: { tarih: string; kurum: string; duyuru?: string; gruplar: KitapcikGrubu[] }[] = veri;
 const oturumlar = yayinlar.map((oturum) => ({
   ...oturum,
-  gruplar: kategori ? oturum.gruplar.filter((grup) => grup.kategori === kategori) : oturum.gruplar,
+  gruplar: kategori ? oturum.gruplar.filter((grup) => grup.kategori === kategori || grup.kategoriler?.includes(kategori)) : oturum.gruplar,
 })).filter((oturum) => oturum.gruplar.length > 0);
 const arsivYolu = import.meta.env.DEV ? '/gys-app/sorular/' : '/sorular/';
 const tarihYaz = (tarih: string) => tarih.split('-').reverse().join('.');
 const turler = {
   GYS: 'Görevde yükselme',
   ÜDS: 'Unvan değişikliği',
+  'GYS ve ÜDS': 'Görevde yükselme ve unvan değişikliği',
   İcra: 'İcra müdürlüğü',
 };
+const dosyaAdi = (bicim: string) => bicim === 'A' || bicim === 'B' ? `${bicim} kitapçığı (PDF)` : `Kitapçık arşivini indir (${bicim})`;
 ---
 
 {oturumlar.length > 0 && (
@@ -47,8 +50,8 @@ const turler = {
                     <span>{grup.grup && `${grup.grup}. Grup · `}{grup.ad}</span>
                     <div class="gys-kitapcik-baglar">
                       {Object.entries(grup.dosyalar).map(([bicim, url]) => (
-                        <a href={url} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad} · ${bicim === 'ZIP' ? 'Kitapçıkları indir (ZIP)' : `${bicim} kitapçığı (PDF)`}`}>
-                          {bicim === 'ZIP' ? 'Kitapçıkları indir (ZIP)' : `${bicim} kitapçığı (PDF)`}
+                        <a href={url} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad} · ${dosyaAdi(bicim)}`}>
+                          {dosyaAdi(bicim)}
                         </a>
                       ))}
                       {!kategori && grup.kategori && <a href={`${import.meta.env.DEV ? '/gys-app' : ''}${sinavYolu(grup.kategori)}#resmi-kitapciklar`}>Kategoriye git</a>}
@@ -59,7 +62,7 @@ const turler = {
             </div>
           );
         })}
-        <p><a href={oturum.duyuru}>Resmî duyuruyu aç</a></p>
+        {oturum.duyuru && <p><a href={oturum.duyuru}>Resmî duyuruyu aç</a></p>}
       </details>
     ))}
     {kategori && <p><a href={`${arsivYolu}#resmi-kitapciklar`}>Tüm resmî kitapçıkları gör</a></p>}
