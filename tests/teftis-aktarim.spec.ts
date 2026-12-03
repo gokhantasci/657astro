@@ -124,6 +124,33 @@ test('terfi: başkan ve hâkim verileri Excel şablonuna yerelde yazılır',asyn
  });
  expect(result).toMatchObject({name:'Kurgu Hâkim',total:22,percent:'%50.00 (Siliniz)',note:'Kurgu izahat',lead:'Başkan - KURGU'});
 });
+test('terfi: çıktı şablonun biçimini korur, esas + değişik iş + talimat toplanır, dönem etiketi ve imza alanları dolar',async({page})=>{
+ await page.goto('/terficetveli/');const f=page.frameLocator('[data-teftis-modul]');
+ const j=await f.locator('body').evaluate(async()=>{
+  const r=await fetch('/api/generate-cetvel.php',{method:'POST',body:JSON.stringify({unvanType:'hakim',
+   step2:{leadName:'Ahmet Yılmaz',leadSicil:'11111',clerkChiefName:'Ayşe Demir',clerkChiefSicil:'22222',scribeName:'Mehmet Kaya',scribeSicil:'33333'},
+   step3:{judgeRegistry:'45678',judgeName:'Fatma Şahin',dutyPlace:'Sakarya',courtName:'1. Asliye Ceza Mahkemesi',periodText:'01.12.2025 - 31.03.2026'},
+   step4:{devreden:15,gelenSum:48,toplamBakilan:63,cikanSum:30},disCounts:{devreden:0,gelen:10,cikan:5},talCounts:{devreden:2,gelen:3,cikan:2},
+   izahat:'1- Birinci madde.\n2- İkinci madde.'})});return r.json();
+ });
+ expect(j.filename).toBe('terfi-cetveli.xlsx');
+ const dosya=Buffer.from(j.base64,'base64');
+ const dizin=process.env.TERFI_CIKTI;if(dizin)(await import('node:fs')).writeFileSync(dizin,dosya);
+ const zip=unzipSync(new Uint8Array(dosya));const xml=strFromU8(zip['xl/worksheets/sheet1.xml']);
+ const hucre=(ref:string)=>new RegExp('<c r="'+ref+'"([^>]*?)(?:/>|>([^]*?)</c>)').exec(xml);
+ // biçim (s) şablondaki gibi kalır
+ expect(hucre('B10')![1]).toContain('s="23"');expect(hucre('K10')![1]).toContain('s="25"');expect(hucre('B14')![1]).toContain('s="41"');
+ expect(xml).toContain('<mergeCell ref="B14:K14"/>');
+ const metin=(ref:string)=>(hucre(ref)?.[2]??'').replace(/<[^>]+>/g,'');
+ expect(metin('B10')).toBe('45678');expect(metin('C10')).toBe('Fatma Şahin');expect(metin('D10')).toBe('Sakarya');expect(metin('E10')).toBe('1. Asliye Ceza Mahkemesi');
+ expect(metin('F10')).toBe('01.12.2025 - 31.03.2026');expect(metin('C6')).toBe('( MART DÖNEMİ)');
+ // esas 15+48 / 30; değişik 0+10 / 5; talimat 2+3 / 2
+ expect(metin('G10')).toBe('17');expect(metin('H10')).toBe('61');expect(metin('I10')).toBe('78');expect(metin('J10')).toBe('37');
+ expect(metin('K10')).toBe('%47.44 (Siliniz)');
+ expect(metin('B14')).toBe('1- Birinci madde.\n2- İkinci madde.');
+ expect(metin('B16')).toBe('Hâkim - 11111');expect(metin('B17')).toBe('Ahmet Yılmaz');expect(metin('E17')).toBe('Ayşe Demir');expect(metin('I17')).toBe('Mehmet Kaya');
+ expect(metin('C17')).toBe('');
+});
 test('kalem denetimi: şablon satırları çoğaltılır, kişisel değerler XML olarak kaçışlanır',async({page})=>{
  await page.goto('/kalem-denetimi/');const f=page.frameLocator('[data-teftis-modul]');
  const bytes=await f.locator('body').evaluate(async()=>{const r=await fetch('/api/yimdenetim_writer.php',{method:'POST',body:JSON.stringify({birimAdi:'Kurgu birim',rows:[{yil:'2025',denetimYapildiMi:'Yapıldı',raporDuzenlendiMi:'Düzenlendi',raporTarih:'03/11/2026',hakim:'Kurgu <A>',sicil:'TEST'},{yil:'2026',denetimYapildiMi:'Yapılmadı',hakim:'Kurgu B'}]})});return Array.from(new Uint8Array(await r.arrayBuffer()));});

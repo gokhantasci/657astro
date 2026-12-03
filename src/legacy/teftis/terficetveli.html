@@ -861,7 +861,8 @@ document.addEventListener('DOMContentLoaded', function () {
     step10Iscetveli: { files: [], hakimCounts: {} },
     step11Birim: { files: [], hakimCounts: {} },
     step11Iscetveli: { files: [], hakimCounts: {} },
-    disCounts: { gelen: 0, cikan: 0 },
+    disCounts: { devreden: 0, gelen: 0, cikan: 0 },
+    talCounts: { devreden: 0, gelen: 0, cikan: 0 },
   };
   let yakEntries = [];
 
@@ -884,7 +885,8 @@ document.addEventListener('DOMContentLoaded', function () {
     updateIscetveliTable11();
     step5Counts.gelen = 0;
     step5Counts.cikan = 0;
-    wizardState.disCounts = { gelen: 0, cikan: 0 };
+    wizardState.disCounts = { devreden: 0, gelen: 0, cikan: 0 };
+    wizardState.talCounts = { devreden: 0, gelen: 0, cikan: 0 };
   }
 
   // window.teftisStorage helpers
@@ -1464,6 +1466,7 @@ document.addEventListener('DOMContentLoaded', function () {
         disCikan.textContent = cikanTop;
         step5Counts.gelen = gelenTop;
         step5Counts.cikan = cikanTop;
+        wizardState.disCounts = { devreden: devred, gelen: gelenTop, cikan: cikanTop };
 
         // Metin
         let metin = `İlgili Hâkimin terfi dönemi aralığında gelen toplam ${gelenTop} adet Değişik Dosyasının `;
@@ -1549,6 +1552,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let metin = `İlgili Hâkimin terfi dönemi aralığında ${devred} adet talimat dosyasını devraldığı, ${gelenTop} adet Talimat Dosyası gelerek, toplam ${toplam} adet talimat dosyasından ${cikanTop} adetini karara çıkartarak ${kalanDisplay} adetinin derdest olduğu anlaşılmıştır.`;
         talText.textContent = metin;
         wizardState.talText = metin;
+        wizardState.talCounts = { devreden: devred, gelen: gelenTop, cikan: cikanTop };
         const isOk = Number.isFinite(expectedKalan) && computedKalan === expectedKalan;
         if (isOk) {
         setTalResult("Kontrol tamamlandi.", "success");
@@ -1984,6 +1988,7 @@ document.addEventListener('DOMContentLoaded', function () {
       step11Birim: wizardState.step11Birim,
       step11Iscetveli: wizardState.step11Iscetveli,
       disCounts: wizardState.disCounts || { gelen: step5Counts.gelen, cikan: step5Counts.cikan },
+      talCounts: wizardState.talCounts || { devreden: 0, gelen: 0, cikan: 0 },
       izahat: iz.text || ""
     };
     if (excelStatus) excelStatus.textContent = "Hazırlanıyor...";
@@ -1996,10 +2001,10 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!res.ok) throw new Error(`Sunucu hatası (${res.status})`);
       const data = await res.json();
       if (!data.ok) throw new Error(data.message || "Beklenmeyen yanıt");
-      const filename = data.filename || "terfi-cetveli.xls";
+      const filename = data.filename || "terfi-cetveli.xlsx";
       if (data.base64) {
         const blob = Uint8Array.from(atob(data.base64), c => c.charCodeAt(0));
-        const url = URL.createObjectURL(new Blob([blob], { type: "application/vnd.ms-excel" }));
+        const url = URL.createObjectURL(new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
         const link = document.createElement("a");
         link.href = url;
         link.download = filename;
@@ -2458,7 +2463,7 @@ document.addEventListener('DOMContentLoaded', function () {
     step5Counts.cikan = Number.isFinite(completedVal) ? completedVal : step5Counts.cikan;
     if (disText) disText.textContent = metin;
     wizardState.disText = metin;
-    wizardState.disCounts = { gelen: step5Counts.gelen, cikan: step5Counts.cikan };
+    wizardState.disCounts = { devreden: (wizardState.disCounts && wizardState.disCounts.devreden) || 0, gelen: step5Counts.gelen, cikan: step5Counts.cikan };
     mismatchContext = null;
     mismatchData = null;
     saveWizardData();

@@ -25,7 +25,7 @@ if(frame){
   try{
    if(d.path==='/api/generate-cetvel.php'){
     const bytes=new Uint8Array(await teftisCetvel(d.payload));let raw='';for(const b of bytes)raw+=String.fromCharCode(b);
-    reply({json:{ok:true,filled:true,base64:btoa(raw),filename:'terfi-cetveli.xls'}});
+    reply({json:{ok:true,filled:true,base64:btoa(raw),filename:'terfi-cetveli.xlsx'}});
     void aracKullanildi();
    }else if(['/api/byu_writer.php','/api/yimdenetim_writer.php'].includes(d.path)){
     const bytes=await teftisWord(d.path.includes('byu')?'byu':'yimdenetim',d.payload);reply({buffer:bytes});
