@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: tuik-tufe-guncelle
@@ -60,5 +61,11 @@ jobs:
           git push
           # GITHUB_TOKEN ile yapılan push yayın iş akışını tetiklemez; derlemeyi elle başlat.
           gh workflow run yayin.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Başarısızsa kayıt aç (sessiz kalmasın)
+        if: failure()
+        run: |
+          gh issue create --title "TÜİK otomatik veri alımı başarısız ($(date -u +%F))" --body "İş akışı hata verdi: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. TÜİK tablo yapısı değişmiş olabilir; scripts/tuik-veri-guncelle.mjs ile yerelde çalıştırıp düzeltin." || true
         env:
           GH_TOKEN: ${{ github.token }}

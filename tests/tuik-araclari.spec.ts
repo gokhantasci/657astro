@@ -41,15 +41,32 @@ test.describe('TÜİK TÜFE/Yİ-ÜFE otomasyonu, YDO ve yeni hesaplama araçlar�
     await expect(page.locator('[data-ka="yeniKira"]')).toContainText('TL');
   });
 
-  test('Yeniden Değerleme Oranı aracı resmî YDO ve canlı 2027 projeksiyonunu hesaplar', async ({ page }) => {
-    await page.goto('/yeniden-degerleme-orani-hesaplama/');
+  test('Yeniden Değerleme Oranı aracı Ekim esaslı 2027 tahminini sıfırdan başlatır; boş alan %0, sıfırla %0 yapar; resmî YDO seçilebilir', async ({ page }) => {
+    await page.goto('/yeniden-degerleme-orani-hesaplama/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#ydoYil')).toHaveValue('projeksiyon');
+    await expect(page.locator('[data-ydo-proj-kutu]')).toBeVisible();
+    const tahminler = page.locator('[data-ydo-ay]:not([readonly])');
+    expect(await tahminler.count()).toBeGreaterThan(0);
+    for (const v of await tahminler.evaluateAll((l) => l.map((i) => (i as HTMLInputElement).value))) expect(v).toBe('0');
+    const sifirOran = await page.locator('[data-ydo-cikti="oran"]').textContent();
+    expect(sifirOran).toMatch(/^%\d+/);
+
+    await tahminler.first().fill('3');
+    await expect(page.locator('[data-ydo-cikti="oran"]')).not.toHaveText(sifirOran!);
+    // Boşaltmak %0 yazmakla aynıdır.
+    await tahminler.first().fill('');
+    await tahminler.first().blur();
+    await expect(tahminler.first()).toHaveValue('0');
+    await expect(page.locator('[data-ydo-cikti="oran"]')).toHaveText(sifirOran!);
+    await tahminler.first().fill('3');
+    await page.locator('[data-ydo-sifirla]').click();
+    await expect(tahminler.first()).toHaveValue('0');
+    await expect(page.locator('[data-ydo-cikti="oran"]')).toHaveText(sifirOran!);
+
+    // Geçmiş resmî YDO seçilebilir.
+    await page.locator('#ydoYil').selectOption('2026');
     await expect(page.locator('[data-ydo-cikti="oran"]')).toHaveText('%27,83');
     await expect(page.locator('[data-ydo-cikti="yeniTutar"]')).toContainText('12.783,00');
-
-    await page.locator('#ydoYil').selectOption('projeksiyon');
-    await expect(page.locator('[data-ydo-proj-kutu]')).toBeVisible();
-    const oran = await page.locator('[data-ydo-cikti="oran"]').textContent();
-    expect(oran).toMatch(/^%\d+/);
   });
 
   test('Geçmiş Enflasyon ve Alım Gücü aracı TÜFE, Yİ-ÜFE, 13 COICOP grubu ve çekirdek B/C hesaplar', async ({ page }) => {

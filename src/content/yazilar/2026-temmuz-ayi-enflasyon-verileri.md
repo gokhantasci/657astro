@@ -52,6 +52,21 @@ Oluşan artış oranı maaş katsayılarına uygulandığında ortaya çıkan me
 
 Bedelli askerlik ücreti, yürürlükteki **300.000** gösterge rakamının memur aylık katsayısıyla çarpılmasıyla belirleniyor (17/04/2026 tarihli 7577 sayılı Kanun ile 240.000’den 300.000’e çıkarılmıştır). Muhtar aylığı ise damga vergisi sonrası mevcut asgari ücretin altında kaldığında asgari ücret düzeyine tamamlanıyor.
 
+## Temmuz 2026 Yıllık Enflasyon, Kira ve Nafaka Artışı
+
+TÜİK verilerine göre **Temmuz 2026** itibarıyla yıllık TÜFE (bir önceki yılın aynı ayına göre) **%31,75**, on iki aylık ortalamalara göre TÜFE değişimi **%31,90** oldu. Yİ-ÜFE yıllık değişimi **%27,83**, on iki aylık ortalaması **%27,54** düzeyinde.
+
+| Gösterge | Temmuz 2026 |
+|---|---:|
+| Yıllık TÜFE | %31,75 |
+| TÜFE 12 aylık ortalama | %31,90 |
+| Yİ-ÜFE yıllık | %27,83 |
+| Yİ-ÜFE 12 aylık ortalama | %27,54 |
+
+**Kira artışı:** Türk Borçlar Kanunu m. 344 uyarınca kira yenilenirken artış, bir önceki ayın TÜFE on iki aylık ortalama değişimini aşamaz. Yenileme ayı **Ağustos 2026** olan kira sözleşmelerinde bu ay açıklanan **%31,90** üst sınırdır. Örneğin 10.000 TL kira en fazla **13.190,00 TL** olabilir (sözleşmedeki oran daha düşükse o uygulanır). Kendi sözleşmeniz için [Kira Artış Oranı Hesaplama](/kira-artis-hesaplama/) aracını kullanabilirsiniz.
+
+**Nafaka artışı:** Nafaka kararında artış ölçütü (TÜFE, Yİ-ÜFE, yıllık ya da on iki aylık ortalama) mahkeme kararında yazılıdır; en çok uygulanan ölçüt TÜFE on iki aylık ortalamadır. Bu ölçüt esas alındığında 10.000 TL nafaka **13.190,00 TL** olur (artış **%31,90**). Yıllık TÜFE esas alınırsa artış %31,75 olur. Kararınızdaki ölçütle hesap için [Nafaka Artış Hesaplama](/nafaka-artis-hesaplama/) aracına bakın.
+
 ## Kendi Maaşınızı Nasıl Hesaplarsınız?
 
 Katsayı artışı bordrodaki tüm kalemlere aynı oranda yansımaz; gelir vergisi dilimi, aile yardımı, sendika, hizmet yılı ve tabi olunan sosyal güvenlik kanunu (5434/5510) net maaşı doğrudan etkiler. Kişisel bordronuzu [Kadrolu Memur Maaş Hesaplama](/memur-maas-hesaplama/), [4/B Sözleşmeli Maaş Hesaplama](/sozlesmeli-memur-maas-hesaplama/) veya [Emekli Memur Maaş Hesaplama](/emekli-memur-maas-hesaplama/) araçlarından hemen görebilirsiniz.

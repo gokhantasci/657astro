@@ -40,7 +40,8 @@ function oncekiAylar(yil: number, ay: number, adet: number): { yil: number; ay: 
  * 213 sayılı VUK Mükerrer m. 298/B'ye göre Yeniden Değerleme Oranı:
  * İlgili yılın Ekim ayı dâhil son 12 aylık ortalama Yİ-ÜFE endeksinin,
  * bir önceki 12 aylık ortalama Yİ-ÜFE endeksine göre yüzde değişim oranı.
- * Bilinmeyen gelecek aylar kullanıcı tahmini aylık % artış oranlarıyla tamamlanır.
+ * Bilinmeyen gelecek aylar kullanıcı tahmini aylık % artış oranlarıyla tamamlanır; tahmin girilmeyen ay %0 sayılır
+ * (enflasyon farkı robotuyla aynı: yeni dönemde tahminler sıfırdan başlar, yalnız resmî veriler hesaba girer).
  */
 export function ydoProjeksiyon(
   yufeAylar: TuikAylikVeri[],
@@ -62,7 +63,7 @@ export function ydoProjeksiyon(
       guncelEndeks = kayit.endeks;
       cozulmus.push({ yil: p.yil, ay: p.ay, key, endeks: kayit.endeks, degisim: kayit.degisim, resmi: true });
     } else {
-      const oran = aylikTahminler[key] ?? 1.5;
+      const oran = aylikTahminler[key] ?? 0;
       if (!Number.isFinite(oran) || oran <= -100) throw new Error('Geçersiz aylık Yİ-ÜFE tahmin oranı.');
       guncelEndeks = guncelEndeks * (1 + oran / 100);
       cozulmus.push({ yil: p.yil, ay: p.ay, key, endeks: guncelEndeks, degisim: oran, resmi: false });

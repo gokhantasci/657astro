@@ -279,7 +279,11 @@ function yatayEndeksTablosuCoz(buf, sheetRe, hedefKodlar, hedefAylar, etiket, so
     const endeksler = hedefAylar.map((k, i) => {
       const v = degerMap.get(k);
       if (!Number.isFinite(v)) {
-        if (sonAyEksikOlabilir && i === hedefAylar.length - 1) return null;
+        if (sonAyEksikOlabilir && i === hedefAylar.length - 1) {
+          // Yalnız son ay boş olabilir; önceki bütün aylar dolu olmak zorundadır (yukarıdaki throw). Durum görünür kalsın diye uyarı basılır.
+          console.warn(`UYARI: ${etiket} (${kod}) için ${k} henüz yayımlanmamış, boş bırakıldı.`);
+          return null;
+        }
         throw new Error(`${etiket} (${kod}) için ${k} endeksi eksik.`);
       }
       return v;

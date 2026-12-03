@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: enflasyon-beklenti-takip
@@ -48,4 +49,11 @@ jobs:
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
           git add src/data/enflasyon-beklentileri.json src/data/enflasyon-anketleri.json src/content/yazilar/
-          git diff --cached --quiet || (git commit -m "Veri güncellemesi: TCMB PKA ve AA Finans enflasyon beklentisi" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Veri güncellemesi: TCMB PKA ve AA Finans enflasyon beklentisi"
+          git pull --rebase origin main
+          git push
+          # GITHUB_TOKEN push'u yayın iş akışını tetiklemez; beklenti haberini hemen yayına al.
+          gh workflow run yayin.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

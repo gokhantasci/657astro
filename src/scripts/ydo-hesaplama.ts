@@ -41,7 +41,7 @@ if (kok && veriEl) {
       const tahminler: Record<string, number> = {};
       for (const inp of projGirisler) {
         const ham = inp.value.trim();
-        const v = ham === '' ? 1.5 : sayiOku(ham);
+        const v = ham === '' ? 0 : sayiOku(ham);
         if (!Number.isFinite(v) || v <= -100) {
           inp.setAttribute('aria-invalid', 'true');
           hataEl.hidden = false;
@@ -77,17 +77,30 @@ if (kok && veriEl) {
     aracSonucu(kok, [tutarInp.value, secim, ...(projModu ? projGirisler.map((i) => i.value) : [])]);
   };
 
+  // Tahminler bu tarayıcıda hatırlanır; resmî aylar her zaman veri dosyasından gelir.
+  const KAYIT = `657:ydo-tahmin:${veri.gelecekYil}`;
+  const tahminler = () => projGirisler.filter((i) => !i.readOnly);
+  try {
+    const kayit = JSON.parse(localStorage.getItem(KAYIT) ?? '{}');
+    tahminler().forEach((i) => { const k = kayit[i.dataset.ydoAy!]; if (typeof k === 'string') i.value = k.trim() === '' ? '0' : k; });
+  } catch { /* kayıt okunamadı */ }
+  const kaydet = () => {
+    try { localStorage.setItem(KAYIT, JSON.stringify(Object.fromEntries(tahminler().map((i) => [i.dataset.ydoAy!, i.value])))); } catch { /* gizli pencere */ }
+  };
+  tahminler().forEach((i) => i.addEventListener('change', () => { if (i.value.trim() === '') { i.value = '0'; hesapla(); kaydet(); } }));
+
   tutarInp.addEventListener('input', hesapla);
   yilSel.addEventListener('change', hesapla);
-  projGirisler.forEach((i) => i.addEventListener('input', hesapla));
+  projGirisler.forEach((i) => i.addEventListener('input', () => { hesapla(); kaydet(); }));
   kok.querySelector('[data-ydo-form]')?.addEventListener('submit', (e) => {
     e.preventDefault();
     hesapla();
   });
   kok.querySelector('[data-ydo-sifirla]')?.addEventListener('click', () => {
     tutarInp.value = '10.000';
-    yilSel.value = String(veri.ydoTarihsel[veri.ydoTarihsel.length - 1].yil);
-    projGirisler.filter((i) => !i.readOnly).forEach((i) => { i.value = '1,50'; });
+    yilSel.value = 'projeksiyon';
+    projGirisler.filter((i) => !i.readOnly).forEach((i) => { i.value = '0'; });
+    kaydet();
     hesapla();
   });
   otomatikHesapla(kok, hesapla);

@@ -4,10 +4,15 @@ import {enflasyonFarki} from '../src/lib/enflasyon.ts';
 import {enflasyonDonemleri} from '../src/lib/enflasyon-veri.ts';
 import {enflasyonAnlatimi} from '../src/lib/enflasyon-anlatimi.ts';
 import {parasalGostergeler} from '../src/lib/parasal-gostergeler.ts';
+import {nafakaArtir} from '../src/lib/nafaka-artisi.ts';
+import {yuvarla} from '../src/lib/vergi.ts';
 const root=new URL('../',import.meta.url);
 // Yeni döneme geçilmeden önceki her başarılı derleme, o günkü ortak kaydı arşivler.
 // Temmuzdan sonra Ocak–Haziran kaydı yeniden güncel katsayılarla uydurulmaz.
 await writeFile(new URL('src/data/enflasyon-arsivi.json',root),JSON.stringify(enflasyonDonemleri,null,1)+'\n');
+const tufeSeri=JSON.parse(await readFile(new URL('src/data/tuik-endeks.json',root),'utf8')).aylar;
+const ufeSeri=JSON.parse(await readFile(new URL('src/data/yi-ufe-endeks.json',root),'utf8')).aylar;
+const ayVerisi=(seri,yil,ay)=>seri.find(x=>x.yil===yil&&x.ay===ay);
 const ayarlar=JSON.parse(await readFile(new URL('src/data/ayarlar.json',root),'utf8'));
 const adlar=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const sluglar=['ocak','subat','mart','nisan','mayis','haziran','temmuz','agustos','eylul','ekim','kasim','aralik'];
@@ -21,6 +26,25 @@ async function yaz(slug,title,description,date,body,kaynak){
  const front={title,description,date:originalDate,...(originalDate!==date?{updated:date}:{}),kategori:['Ekonomi','Enflasyon'],kaynak,gorsel:'./gorseller/kapak-enflasyon.jpg',gorselAlt:'Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli'};
  const text='---\n'+Object.entries(front).map(([k,v])=>k+': '+JSON.stringify(v)).join('\n')+'\n---\n<!-- 657:enflasyon-otomatik -->\n\n'+body.trimEnd()+'\n';
  if(eski!==text)await writeFile(url,text);count++;
+}
+// İkinci altı aylık dönemde (Temmuz–Aralık) yıllık enflasyon, kira ve nafaka artışı. Kaynak: TÜİK TÜFE/Yİ-ÜFE serisi (aynı ay).
+function kiraNafakaBolumu(a){
+ const t=ayVerisi(tufeSeri,a.yil,a.ay),u=ayVerisi(ufeSeri,a.yil,a.ay);
+ if(!t||!Number.isFinite(t.yillik)||!Number.isFinite(t.onIkiAyOrtalama))return [];
+ const sonraki=a.ay===12?`Ocak ${a.yil+1}`:`${adlar[a.ay]} ${a.yil}`;
+ const ornek=10000,yeni=nafakaArtir(ornek,t.onIkiAyOrtalama);
+ return [
+  `## ${adlar[a.ay-1]} ${a.yil} Yıllık Enflasyon, Kira ve Nafaka Artışı`,
+  `TÜİK verilerine göre **${adlar[a.ay-1]} ${a.yil}** itibarıyla yıllık TÜFE (bir önceki yılın aynı ayına göre) **%${fmt(t.yillik)}**, on iki aylık ortalamalara göre TÜFE değişimi **%${fmt(t.onIkiAyOrtalama)}** oldu.${u&&Number.isFinite(u.yillik)?` Yİ-ÜFE yıllık değişimi **%${fmt(u.yillik)}**, on iki aylık ortalaması **%${fmt(u.onIkiAyOrtalama)}** düzeyinde.`:''}`,
+  `| Gösterge | ${adlar[a.ay-1]} ${a.yil} |
+|---|---:|
+| Yıllık TÜFE | %${fmt(t.yillik)} |
+| TÜFE 12 aylık ortalama | %${fmt(t.onIkiAyOrtalama)} |${u&&Number.isFinite(u.yillik)?`
+| Yİ-ÜFE yıllık | %${fmt(u.yillik)} |
+| Yİ-ÜFE 12 aylık ortalama | %${fmt(u.onIkiAyOrtalama)} |`:''}`,
+  `**Kira artışı:** Türk Borçlar Kanunu m. 344 uyarınca kira yenilenirken artış, bir önceki ayın TÜFE on iki aylık ortalama değişimini aşamaz. Yenileme ayı **${sonraki}** olan kira sözleşmelerinde bu ay açıklanan **%${fmt(t.onIkiAyOrtalama)}** üst sınırdır. Örneğin 10.000 TL kira en fazla **${fmt(yuvarla(ornek*(1+t.onIkiAyOrtalama/100)))} TL** olabilir (sözleşmedeki oran daha düşükse o uygulanır). Kendi sözleşmeniz için [Kira Artış Oranı Hesaplama](/kira-artis-hesaplama/) aracını kullanabilirsiniz.`,
+  `**Nafaka artışı:** Nafaka kararında artış ölçütü (TÜFE, Yİ-ÜFE, yıllık ya da on iki aylık ortalama) mahkeme kararında yazılıdır; en çok uygulanan ölçüt TÜFE on iki aylık ortalamadır. Bu ölçüt esas alındığında 10.000 TL nafaka **${fmt(yeni)} TL** olur (artış **%${fmt(t.onIkiAyOrtalama)}**). Yıllık TÜFE esas alınırsa artış %${fmt(t.yillik)} olur. Kararınızdaki ölçütle hesap için [Nafaka Artış Hesaplama](/nafaka-artis-hesaplama/) aracına bakın.`,
+ ];
 }
 for(const d of enflasyonDonemleri){
  const ilk=d.aylar[0],tarih=`${ilk.yil}-${String(ilk.ay).padStart(2,'0')}-01`;
@@ -52,6 +76,7 @@ for(const d of enflasyonDonemleri){
    `Oluşan artış oranı maaş katsayılarına uygulandığında ortaya çıkan mevcut ve beklenen tutarlar aşağıda özetlenmiştir:`,
    `| Kalem | Mevcut Dönem | Beklenen (${sonrakiAd}) |\n|---|---:|---:|\n| Memur aylık katsayısı | ${k.memur_maas_aylik_katsayi.toFixed(6)} | ${r.yeni.aylik.toFixed(6)} |\n| Taban aylık katsayısı | ${k.taban_aylik_katsayi.toFixed(6)} | ${r.yeni.taban.toFixed(6)} |\n| Yan ödeme katsayısı | ${k.yan_odeme_katsayi.toFixed(6)} | ${r.yeni.yanOdeme.toFixed(6)} |\n| Bedelli askerlik (${sg.bedelli_askerlik_gosterge.toLocaleString('tr-TR')} gösterge) | ${fmt(r.mevcut.bedelli)} TL | ${fmt(r.yeni.bedelli)} TL |\n| Seyyanen ilave ödeme (brüt) | ${fmt(r.mevcut.seyyanen)} TL | ${fmt(r.yeni.seyyanen)} TL |\n| Muhtar aylığı | ${fmt(r.mevcut.muhtar)} TL | ${fmt(r.yeni.muhtar)} TL |`,
    `Bedelli askerlik ücreti, yürürlükteki **${sg.bedelli_askerlik_gosterge.toLocaleString('tr-TR')}** gösterge rakamının memur aylık katsayısıyla çarpılmasıyla belirleniyor (17/04/2026 tarihli 7577 sayılı Kanun ile 240.000’den 300.000’e çıkarılmıştır). Muhtar aylığı ise damga vergisi sonrası mevcut asgari ücretin altında kaldığında asgari ücret düzeyine tamamlanıyor.`,
+   ...(ilk.ay===7?kiraNafakaBolumu(a):[]),
    `## Kendi Maaşınızı Nasıl Hesaplarsınız?`,
    `Katsayı artışı bordrodaki tüm kalemlere aynı oranda yansımaz; gelir vergisi dilimi, aile yardımı, sendika, hizmet yılı ve tabi olunan sosyal güvenlik kanunu (5434/5510) net maaşı doğrudan etkiler. Kişisel bordronuzu [Kadrolu Memur Maaş Hesaplama](/memur-maas-hesaplama/), [4/B Sözleşmeli Maaş Hesaplama](/sozlesmeli-memur-maas-hesaplama/) veya [Emekli Memur Maaş Hesaplama](/emekli-memur-maas-hesaplama/) araçlarından hemen görebilirsiniz.`,
    `## Hesaplama Notu ve Kaynak`,
