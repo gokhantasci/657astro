@@ -98,6 +98,8 @@ export interface Oturum {
 export interface KartAyar {
   /** Cevap baştan açık mı (false: dokununca açılır). */
   cevapAcik: boolean;
+  /** Eski varsayılanı kullanıcının açıkça yaptığı seçimden ayırır. */
+  cevapSecildi?: true;
   /** Kartlar her açılışta rastgele sırayla gelir. */
   rastgele: boolean;
   /** Otomatik oynatmada bir yüzün ekranda kalma süresi (sn). */
@@ -106,7 +108,7 @@ export interface KartAyar {
   ses: boolean;
 }
 
-export const VARSAYILAN_KART_AYAR: KartAyar = { cevapAcik: false, rastgele: true, sure: 6, ses: false };
+export const VARSAYILAN_KART_AYAR: KartAyar = { cevapAcik: true, rastgele: true, sure: 6, ses: false };
 
 export interface OkumaDurumu {
   /** Okuma türü + süzgeç → son konum. */
@@ -154,8 +156,10 @@ export function bosDepo(kokId: string): Depo {
 export function kartAyarTemizle(v: unknown): KartAyar {
   const k = nesne(v);
   const sure = Number(k.sure);
+  const cevapSecildi = k.cevapSecildi === true;
   return {
-    cevapAcik: Boolean(k.cevapAcik),
+    cevapAcik: cevapSecildi && typeof k.cevapAcik === 'boolean' ? k.cevapAcik : VARSAYILAN_KART_AYAR.cevapAcik,
+    ...(cevapSecildi ? { cevapSecildi: true } : {}),
     rastgele: k.rastgele === undefined ? VARSAYILAN_KART_AYAR.rastgele : Boolean(k.rastgele),
     sure: [4, 6, 8, 12].includes(sure) ? sure : VARSAYILAN_KART_AYAR.sure,
     ses: Boolean(k.ses),

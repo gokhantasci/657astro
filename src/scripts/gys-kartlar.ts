@@ -119,10 +119,10 @@ export function kartlarKur(a: KartlarAyar) {
       }</div>
       <div class="gys-odak__alt">
         <button type="button" class="btn btn--quiet" data-kt-onceki ${idx === 0 ? 'disabled' : ''}>← Önceki</button>
-        <button type="button" class="btn btn--quiet" data-kt-cevir ${k ? '' : 'disabled'}>${k && cevapGorunur(k) && !a.ayar.cevapAcik ? 'Cevabı gizle' : 'Cevabı göster'}</button>
+        ${a.ayar.cevapAcik ? '' : `<button type="button" class="btn btn--quiet" data-kt-cevir ${k ? '' : 'disabled'}>${k && cevapGorunur(k) ? 'Cevabı gizle' : 'Cevabı göster'}</button>`}
         <button type="button" class="btn" data-kt-sonraki ${n ? '' : 'disabled'}>${idx >= n - 1 ? 'Başa dön' : 'Sonraki →'}</button>
       </div>
-      <p class="gys-kisayol-not">Kısayollar: <kbd>←</kbd> <kbd>→</kbd> kart · <kbd>Boşluk</kbd> çevir · <kbd>P</kbd> oynat/durdur · <kbd>H</kbd> gizle. Telefonda kartı sağa ya da sola kaydır.</p>`;
+      <p class="gys-kisayol-not">Kısayollar: <kbd>←</kbd> <kbd>→</kbd> kart · ${a.ayar.cevapAcik ? '' : '<kbd>Boşluk</kbd> çevir · '}<kbd>P</kbd> oynat/durdur · <kbd>H</kbd> gizle. Telefonda kartı sağa ya da sola kaydır.</p>`;
     kaydirmaBagla();
   }
 
@@ -289,6 +289,7 @@ export function kartlarKur(a: KartlarAyar) {
       idx = 0;
     } else if (t.matches('[data-kt-cevap]')) {
       a.ayar.cevapAcik = t.value === 'acik';
+      a.ayar.cevapSecildi = true;
       a.degisti();
     } else if (t.matches('[data-kt-sure]')) {
       a.ayar.sure = Number(t.value) || 6;
@@ -322,7 +323,7 @@ export function kartlarKur(a: KartlarAyar) {
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       gec(-1, 'sag');
-    } else if (e.key === ' ') {
+    } else if (e.key === ' ' && !a.ayar.cevapAcik) {
       e.preventDefault();
       cevir();
     } else if (k === 'p') oynuyor ? durdur() : oynat();

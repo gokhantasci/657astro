@@ -622,7 +622,9 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     const ok = page.locator('[data-gys-okuma]');
     await expect(ok).toBeVisible();
     await expect(page.locator('.gys-ustnav')).toBeHidden();
-    // Kart: dokununca çevrilir, tekrar listesine eklenir, ok tuşuyla geçilir.
+    // Cevap varsayılan olarak görünür; dokununca açma isteğe bağlıdır.
+    await expect(ok.locator('.gys-fkart__arka')).toBeVisible();
+    await ok.locator('[data-kt-cevap]').selectOption('dokun');
     await expect(ok.locator('.gys-fkart__arka')).toHaveCount(0);
     await ok.locator('[data-kt-kart]').click();
     await expect(ok.locator('.gys-fkart__arka')).toBeVisible();

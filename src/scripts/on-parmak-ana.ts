@@ -287,7 +287,7 @@ if (root) {
     });
   })();
 
-  fetch('/veri/klavye-metinleri.json')
+  fetch('/veri/klavye-metin-onizlemeleri.json')
     .then((r) => (r.ok ? r.json() : null))
     .then((paket: VeriPaketi | null) => {
       if (!paket) return;

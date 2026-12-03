@@ -117,15 +117,13 @@ function indir(icerik: string, tur: string, dosyaAdi: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-const root = document.querySelector<HTMLElement>('[data-gys-app]');
-if (root) {
+function gysKur(root: HTMLElement, tumSorular: GysSoru[]) {
   const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel);
   const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
   const herYerde = <T extends HTMLElement = HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
 
   const mufredat: MufredatVeri = JSON.parse($('#gys-mufredat-veri')?.textContent || '{}');
   const agacKok: GysAgacDugum = JSON.parse($('#gys-agac-veri')?.textContent || '{}').kok;
-  const tumSorular: GysSoru[] = JSON.parse($('#gys-sorular-veri')?.textContent || '[]');
   const konularVeri: GysKonu[] = JSON.parse($('#gys-konular-veri')?.textContent || '[]');
   const yolMeta: Record<string, { yol: string; title: string }> = JSON.parse($('#gys-yol-meta')?.textContent || '{}');
   const belgeVeri: { kartlar: KartKaydi[]; sureler: SureKaydi[] } = JSON.parse(document.getElementById('gys-belge-veri')?.textContent || '{"kartlar":[],"sureler":[]}');
@@ -918,7 +916,7 @@ if (root) {
           .map((x) => `<li><strong>${x.harf} (yanlış):</strong> ${esc(s.yanlisGerekceler![x.metin])}</li>`)
           .join('')}</ul>`
       : '';
-    return `${alinti}<p>${esc(s.aciklama)}</p>${gerekce}<small>${dayanak ? `Dayanak: ${esc(dayanak)} · ` : ''}${s.surum ? `Sürüm: ${esc(s.surum)} · ` : ''}<a href="${esc(mevzuatBaglantisi(s))}" target="_blank" rel="noopener noreferrer">Mevzuat metni ↗</a></small>`;
+    return `${alinti}<p class="gys-aciklama__metin">${esc(s.aciklama)}</p>${gerekce}<small>${dayanak ? `Dayanak: ${esc(dayanak)} · ` : ''}${s.surum ? `Sürüm: ${esc(s.surum)} · ` : ''}<a href="${esc(mevzuatBaglantisi(s))}" target="_blank" rel="noopener noreferrer">Mevzuat metni ↗</a></small>`;
   }
 
   function cevabiGoster(item: HazirSoru, secilen: string, yeni: boolean) {
@@ -2009,4 +2007,22 @@ if (root) {
   root.dispatchEvent(new CustomEvent('gys:durum-guncel', { detail: { dugumId: depo.seciliDugumId, sinavAcik: basladi } }));
   void genelIstatistikleriYukle();
   void toplulukSorulariniYukle();
+}
+
+const root = document.querySelector<HTMLElement>('[data-gys-app]');
+if (root?.dataset.gysSorularUrl) {
+  const sorular: Promise<GysSoru[]> = fetch(root.dataset.gysSorularUrl).then((yanit) => {
+    if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+    return yanit.json();
+  });
+  void sorular.then(
+    (gysSorular) => gysKur(root, gysSorular),
+    () => {
+      const hata = root.querySelector<HTMLElement>('[data-gys-soru-yukleme-hatasi]');
+      if (hata) {
+        hata.querySelector('a')?.setAttribute('href', location.href);
+        hata.hidden = false;
+      }
+    }
+  );
 }
