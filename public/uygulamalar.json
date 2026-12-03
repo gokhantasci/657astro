@@ -2,10 +2,10 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "2.0.3",
-      "downloadUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/",
-      "releaseDate": "2026-04-04",
-      "releaseNotes": "Mini ve Midi görünüm iyileştirmeleri, saydamlık ve otomatik tarih sorgulama eklendi."
+      "currentVersion": "2.0.4.0",
+      "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
+      "releaseDate": "2026-12-04",
+      "releaseNotes": "Güncel tebligat, elektronik tebligat, e yazışma ve KEP ücretleri ile 1 Ekim 2026 posta ücreti (300 TL) yenilendi. Görünüm ve kararlılık iyileştirmeleri yapıldı."
     },
     "dikte": {
       "currentVersion": "1.0.1",
@@ -27,6 +27,14 @@
     }
   },
   "announcements": [
+    {
+      "id": "ann-2026-006",
+      "title": "Yargılama Gideri v2.0.4 yayınlandı",
+      "body": "<p>Güncel tebligat, elektronik tebligat, e yazışma ve KEP ücretleri ile 1 Ekim 2026 posta ücreti (300 TL) yenilendi. Uygulama açılışta yeni sürümü size bildirir.</p>",
+      "linkUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/",
+      "date": "2026-12-04",
+      "apps": ["yargilamagideri", "all"]
+    },
     {
       "id": "ann-2026-005",
       "title": "Terfi Cetveli Sihirbazı v1.1.0 yayınlandı",
