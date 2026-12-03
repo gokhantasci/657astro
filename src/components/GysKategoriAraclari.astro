@@ -20,9 +20,11 @@ interface Props {
   /** Resmî sınav süresi ve soru sayısı (sınav düğümünde); kitapçık kapağında kullanılır. */
   sinavSoruSayisi?: number;
   sinavSureDk?: number;
+  /** Mevzuat kitabı kapağı: sınavın toplam soru sayısı ve bu kategoriden çıkacak soru ile soru çözme adresi. */
+  kapak?: { soruKotasi?: number; toplamSoru?: number; tamPuan?: number; testUrl?: string };
 }
 
-const { dugumId, ad, yol = ad, bolumler, genelKonu = false, sorular, mevzuatKapsami, sinavSoruSayisi, sinavSureDk } = Astro.props;
+const { dugumId, ad, yol = ad, bolumler, genelKonu = false, sorular, mevzuatKapsami, sinavSoruSayisi, sinavSureDk, kapak } = Astro.props;
 const bolSet = new Set(bolumler);
 // Kitapçıkta sorular müfredattaki ders sırasıyla gruplanır.
 const mevcutKanunlar = new Set(sorular.map((s) => s.kanun));
@@ -42,6 +44,7 @@ const paketVerisi = {
   unvan: mufredat.unvanlar.find((u) => u.id === dugumId),
   sinavSoruSayisi,
   sinavSureDk,
+  kapak,
   dersler,
 };
 const n = sorular.length;

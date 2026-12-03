@@ -190,6 +190,12 @@ const jsonLd = anaSayfa ? [
         mevzuatKapsami={mevzuatKapsami}
         sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : d.soruKotasi}
         sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
+        kapak={{
+          soruKotasi: anaSayfa ? sinav.sinavSoruSayisi : d.soruKotasi,
+          toplamSoru: sinav.sinavSoruSayisi,
+          tamPuan: 100,
+          testUrl: `https://gys.657.com.tr/?secim=${encodeURIComponent(d.id)}&baslat=1`,
+        }}
       />
     </aside>
   </div>

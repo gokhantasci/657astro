@@ -21,7 +21,25 @@ interface BelgeVeriPaketi {
   unvan?: GysUnvan;
   sinavSoruSayisi?: number;
   sinavSureDk?: number;
+  /** Kitap kapağı: kategoriden çıkacak soru, genel sınav soru sayısı ve soru çözme adresi. */
+  kapak?: { soruKotasi?: number; toplamSoru?: number; tamPuan?: number; testUrl?: string };
   dersler: { kanun: string; ad: string }[];
+}
+
+/** Soru çözme adresini QR koda çevirir (bwip-js yalnız kitap açılırken yüklenir; adres yoksa ya da üretilemezse kapakta barkod yer almaz). */
+const qrOnbellek = new Map<string, string>();
+async function qrSvgUret(adres?: string): Promise<string | undefined> {
+  if (!adres) return undefined;
+  const var_ = qrOnbellek.get(adres);
+  if (var_) return var_;
+  try {
+    const bwipjs = (await import('@bwip-js/browser')).default;
+    const svg = bwipjs.toSVG({ bcid: 'qrcode', text: adres, scale: 4, eclevel: 'M', paddingwidth: 2, paddingheight: 2 } as Parameters<typeof bwipjs.toSVG>[0]);
+    qrOnbellek.set(adres, svg);
+    return svg;
+  } catch {
+    return undefined;
+  }
 }
 
 const esc = (s: string) =>
@@ -160,17 +178,26 @@ export function kategoriAraclariniBagla() {
       }
     }
 
-    function baglam(): BelgeBaglam {
-      return { kategoriAd: aktifAd, kategoriYol: aktifYol, tarih: bugunTarih(), yaziBoyutuPt: kitapBoyutPt };
+    function baglam(qrSvg?: string): BelgeBaglam {
+      return {
+        kategoriAd: aktifAd,
+        kategoriYol: aktifYol,
+        tarih: bugunTarih(),
+        yaziBoyutuPt: kitapBoyutPt,
+        ek: { sureler: paket.sureler ?? [], cezalar: paket.cezalar ?? [], kartlar: paket.kartlar ?? [] },
+        kapak: paket.kapak ? { ...paket.kapak, qrSvg } : undefined,
+      };
     }
 
-    function kitapYenile() {
+    async function kitapYenile() {
+      if (!kitapTamListe) return;
+      const qrSvg = await qrSvgUret(paket.kapak?.testUrl);
       if (!kitapTamListe) return;
       const suzulen = kitapTamListe.filter((x) => seciliKodlar.has(x.kod));
       const toplamMadde = suzulen.reduce((t, x) => t + (x.maddeler?.length ?? 0), 0);
       if (elBoyutEtiket) elBoyutEtiket.textContent = `${kitapBoyutPt} pt`;
       belgeGoster(
-        mevzuatKitapcikHtml(suzulen, baglam()),
+        mevzuatKitapcikHtml(suzulen, baglam(qrSvg)),
         `657-gys-mevzuat-${aktifId}.html`,
         `${aktifAd}: ${suzulen.length} mevzuat · ${toplamMadde.toLocaleString('tr-TR')} ${mevzuatKapsami ? 'kapsam içi madde' : 'madde tam metni'} · ${kitapBoyutPt} pt`,
         true

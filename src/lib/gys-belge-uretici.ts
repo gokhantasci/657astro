@@ -72,6 +72,17 @@ export interface BelgeBaglam {
   surumNotu?: string;
   /** Sınav Mevzuat Kitabı gövde yazı boyutu (punto, 7.5–13, varsayılan 9). */
   yaziBoyutuPt?: number;
+  /** Kitapta her mevzuatın sonuna eklenecek kısa not, süre, ceza ve şifre kayıtları (kategoriye göre süzülmüş). */
+  ek?: { sureler: SureKaydi[]; cezalar: CezaKaydi[]; kartlar: KartKaydi[] };
+  /** Kapakta gösterilen sınav bilgisi: bu kategoriden çıkacak soru, genel sınava oranı, doğru başına puan ve soru çözme barkodu. */
+  kapak?: {
+    soruKotasi?: number;
+    toplamSoru?: number;
+    /** Sınav puanı (ilanda 100 üzerinden). */
+    tamPuan?: number;
+    testUrl?: string;
+    qrSvg?: string;
+  };
 }
 
 const esc = (s: string) =>
@@ -229,6 +240,36 @@ a{color:inherit;text-decoration:none;}
 .icindekiler li{counter-increment:bol;display:grid;grid-template-columns:8mm 1fr auto;gap:3mm;padding:1.6mm 0;border-bottom:.5pt dotted #94a3b8;}
 .icindekiler li::before{content:counter(bol);font-weight:700;color:#991b1b;}
 .icindekiler li span{color:#475569;white-space:nowrap;}
+.icindekiler li{align-items:baseline;}
+.icindekiler .toc-aralik{grid-column:2 / -1;list-style:none;margin:1mm 0 0;padding:0;display:flex;flex-wrap:wrap;gap:1mm 2.5mm;font:8.2pt/1.4 'Segoe UI',Arial,sans-serif;}
+.icindekiler .toc-aralik li{display:inline-block;border:0;padding:0;margin:0;counter-increment:none;}
+.icindekiler .toc-aralik li::before{content:none;}
+.icindekiler .toc-aralik a{display:inline-block;padding:.4mm 1.8mm;border:.5pt solid #94a3b8;border-radius:1mm;color:#0f172a;background:#f8fafc;}
+.icindekiler .toc-aralik a.toc-ek{border-color:#991b1b;color:#991b1b;font-weight:700;}
+.mev-ek{page-break-before:always;break-before:page;font-family:'Segoe UI',Arial,sans-serif;}
+.mev-ek__bas{border-top:2pt solid #991b1b;border-bottom:.75pt solid #14213d;padding:2.5mm 0 2mm;margin:0 0 4mm;}
+.mev-ek__bas h3{font:700 12pt/1.25 Georgia,'Times New Roman',serif;margin:0 0 1mm;color:#0f172a;}
+.mev-ek__bas p{margin:0;font:7.8pt/1.45 'Segoe UI',Arial,sans-serif;color:#475569;}
+.mev-ek h4{font:700 8.8pt 'Segoe UI',Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#991b1b;margin:4mm 0 1.6mm;break-after:avoid;}
+.mev-ek table{width:100%;border-collapse:collapse;margin:0 0 3mm;font:8pt/1.35 'Segoe UI',Arial,sans-serif;}
+.mev-ek th,.mev-ek td{border:.5pt solid #64748b;padding:1.2mm 1.8mm;text-align:left;vertical-align:top;}
+.mev-ek th{background:#e2e8f0;font-weight:700;}
+.mev-ek tr{break-inside:avoid;}
+.mev-ek__kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm;}
+.mev-ek__kart{border:.9pt solid #14213d;border-radius:1.2mm;padding:2mm 2.6mm;break-inside:avoid;}
+.mev-ek__kart strong{display:block;font:700 8.8pt 'Segoe UI',Arial,sans-serif;margin-bottom:.8mm;}
+.mev-ek__kart em{display:block;font:700 8pt 'Segoe UI',Arial,sans-serif;font-style:normal;color:#991b1b;margin-bottom:.8mm;}
+.mev-ek__kart p{margin:0 0 .8mm;font:7.8pt/1.4 'Segoe UI',Arial,sans-serif;}
+.mev-ek__kart small{color:#64748b;font:7pt 'Segoe UI',Arial,sans-serif;}
+.kapak__sinav{display:grid;grid-template-columns:1fr auto;gap:8mm;align-items:center;margin:0 0 8mm;padding:4mm 5mm;border:.9pt solid #14213d;border-radius:1.5mm;font:9.5pt/1.5 'Segoe UI',Arial,sans-serif;}
+.kapak__sinav h2{margin:0 0 2mm;}
+.kapak__sinav dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1mm 5mm;}
+.kapak__sinav dt{color:#475569;}
+.kapak__sinav dd{margin:0;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;}
+.kapak__qr{text-align:center;font:8pt/1.4 'Segoe UI',Arial,sans-serif;color:#334155;max-width:42mm;}
+.kapak__qr svg{display:block;width:36mm;height:36mm;margin:0 auto 1.5mm;}
+.kapak__qr strong{display:block;color:#991b1b;font-size:8.5pt;}
+.kapak__qr span{word-break:break-all;color:#64748b;font-size:6.5pt;}
 .isaret-aciklama{font:8pt/1.6 'Segoe UI',Arial,sans-serif;color:#334155;display:flex;flex-wrap:wrap;gap:2mm 4mm;}
 .kitap-bolum{page-break-before:always;break-before:page;}
 .kitap-bolum:first-of-type{page-break-before:auto;break-before:auto;}
@@ -278,6 +319,104 @@ function maddeHtmlUret(mad: MevzuatMaddeKaydi): string {
   return `${ust}<article class="mev-madde${toplam < 900 ? ' mev-madde--kisa' : ''}" id="m-${esc(mad.id)}">${etiket}${govde}</article>`;
 }
 
+const maddeSayisiOku = (no: string): number => Number(`${no ?? ''}`.match(/(\d+)/)?.[1] ?? 0);
+
+/** İçindekiler için bir mevzuatın madde aralıklarını (1–10, 11–20 …) ve her aralığın ilk maddesine bağlantıyı üretir. Ek ve Geçici maddeler ayrı gruplanır. */
+function maddeAraliklari(m: MevzuatKaydi): { ad: string; hedef: string; adet: number }[] {
+  interface Grup { sira: number; hedef: string; adet: number; ilk: number; son: number; ad: string }
+  const gruplar = new Map<string, Grup>();
+  for (const mad of m.maddeler ?? []) {
+    const metin = `${mad.no ?? ''}`;
+    const n = maddeSayisiOku(metin);
+    let anahtar: string;
+    let sira: number;
+    let ad = '';
+    if (/^\s*Ek\b/i.test(metin)) { anahtar = 'ek'; sira = 100000; ad = 'Ek maddeler'; }
+    else if (/^\s*Geçici\b/i.test(metin)) { anahtar = 'gecici'; sira = 100001; ad = 'Geçici maddeler'; }
+    else if (!n) { anahtar = 'diger'; sira = 100002; ad = 'Diğer'; }
+    else { sira = Math.floor((n - 1) / 10) * 10 + 1; anahtar = `a${sira}`; }
+    const g = gruplar.get(anahtar);
+    if (!g) gruplar.set(anahtar, { sira, hedef: `m-${mad.id}`, adet: 1, ilk: n, son: n, ad });
+    else { g.adet += 1; g.ilk = Math.min(g.ilk, n); g.son = Math.max(g.son, n); }
+  }
+  return [...gruplar.values()]
+    .sort((a, b) => a.sira - b.sira)
+    .map((g) => ({
+      // Aralığın gerçek ilk ve son madde numarası gösterilir (ör. m. 1–10, m. 21–22).
+      ad: g.ad || (g.ilk === g.son ? `m. ${g.ilk}` : `m. ${g.ilk}–${g.son}`),
+      hedef: g.hedef,
+      adet: g.adet,
+    }));
+}
+
+const kodNormal = (s: string) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Bir kaydın bu mevzuata ait olup olmadığı: çalışma bölümü kümeleri kesişir ya da kanun kodu aynıdır. */
+function mevzuataAitMi(m: MevzuatKaydi, bolumler: string[], kanun: string): boolean {
+  const kume = new Set(m.bolumler ?? []);
+  return bolumler.some((b) => kume.has(b)) || kodNormal(kanun) === kodNormal(m.kod);
+}
+
+/** Bir mevzuatın sonuna eklenen şifre, süre, ceza ve kısa not bölümü. Kayıt yoksa boş döner. */
+function mevzuatEkHtml(m: MevzuatKaydi, no: number, ek: NonNullable<BelgeBaglam['ek']>, kullanilan: Set<string>): string {
+  const al = <T extends { id: string; bolumler: string[]; kanun: string }>(liste: T[]) =>
+    liste.filter((x) => !kullanilan.has(x.id) && mevzuataAitMi(m, x.bolumler ?? [], x.kanun));
+  const sureler = al(ek.sureler);
+  const cezalar = al(ek.cezalar);
+  const kartlar = al(ek.kartlar);
+  [...sureler, ...cezalar, ...kartlar].forEach((x) => kullanilan.add(x.id));
+  if (!sureler.length && !cezalar.length && !kartlar.length) return '';
+  return ekBolumHtml(`bolum-${no}-ek`, m.ad, sureler, cezalar, kartlar);
+}
+
+function ekBolumHtml(id: string, ad: string, sureler: SureKaydi[], cezalar: CezaKaydi[], kartlar: KartKaydi[]): string {
+  if (!sureler.length && !cezalar.length && !kartlar.length) return '';
+  const parcalar: string[] = [];
+  if (kartlar.length) {
+    parcalar.push(`<h4>Şifreler ve hatırlatma kartları</h4><div class="mev-ek__kartlar">${kartlar
+      .map((k) => `<article class="mev-ek__kart"><strong>${esc(k.baslik)}</strong><em>${esc(k.ipucu)}</em><p>${esc(k.acilim)}</p><p><b>Sınır:</b> ${esc(k.sinir)}</p><small>${esc(k.kaynak)}</small></article>`)
+      .join('')}</div>`);
+  }
+  if (sureler.length) {
+    parcalar.push(`<h4>Süreler ve kısa notlar</h4><table><thead><tr><th>Madde</th><th>Konu</th><th>Süre</th><th>Başlangıç</th><th>İstisna</th></tr></thead><tbody>${sureler
+      .map((s) => `<tr><td>${esc(s.madde)}</td><td>${esc(s.konu)}</td><td><strong>${esc(s.sure)} ${esc(s.birim)}</strong></td><td>${esc(s.baslangic)}</td><td>${esc(s.istisna)}</td></tr>`)
+      .join('')}</tbody></table>`);
+  }
+  if (cezalar.length) {
+    parcalar.push(`<h4>Cezalar ve yaptırımlar</h4><table><thead><tr><th>Madde</th><th>Fiil</th><th>Koşul</th><th>Yaptırım</th><th>Alt / üst sınır</th></tr></thead><tbody>${cezalar
+      .map((c) => `<tr><td>${esc(c.madde)}</td><td>${esc(c.fiil)}</td><td>${esc(c.kosul)}</td><td>${esc(c.yaptirimTuru)}</td><td><strong>${esc(c.altUstSinir)}</strong></td></tr>`)
+      .join('')}</tbody></table>`);
+  }
+  const adet = sureler.length + cezalar.length + kartlar.length;
+  return `<section class="mev-ek" id="${esc(id)}"><header class="mev-ek__bas"><h3>${esc(ad)}: şifreler, süreler, cezalar ve kısa notlar</h3><p>${kartlar.length} şifre ve kart · ${sureler.length} süre · ${cezalar.length} ceza (${adet} kayıt) · Bu sınav kapsamına göre seçilmiştir.</p></header>${parcalar.join('')}</section>`;
+}
+
+const trSayi = (n: number, ondalik = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: ondalik });
+
+/** Kapaktaki sınav bilgisi ve soru çözme barkodu; veri yoksa boş döner. */
+function kapakSinavHtml(k: BelgeBaglam['kapak']): string {
+  if (!k) return '';
+  const { soruKotasi, toplamSoru, qrSvg, testUrl } = k;
+  const tam = k.tamPuan ?? 100;
+  const satirlar: string[] = [];
+  if (soruKotasi && soruKotasi > 0) {
+    satirlar.push(`<dt>Sınavda bu kategoriden</dt><dd>${trSayi(soruKotasi, 0)} soru çıkar</dd>`);
+    if (toplamSoru && toplamSoru > 0) {
+      satirlar.push(`<dt>Genel sınava oranı</dt><dd>%${trSayi((soruKotasi / toplamSoru) * 100, 1)} (${trSayi(toplamSoru, 0)} sorunun ${trSayi(soruKotasi, 0)} tanesi)</dd>`);
+    }
+  }
+  if (toplamSoru && toplamSoru > 0) {
+    const puan = tam / toplamSoru;
+    satirlar.push(`<dt>Her doğru cevap</dt><dd>${trSayi(puan, 2)} puan (ilanda ${trSayi(tam, 0)} tam puan üzerinden)</dd>`);
+    if (soruKotasi && soruKotasi > 0) satirlar.push(`<dt>Bu kategorinin puan değeri</dt><dd>${trSayi(puan * soruKotasi, 2)} puan</dd>`);
+  }
+  if (!satirlar.length && !qrSvg) return '';
+  const qr = qrSvg
+    ? `<div class="kapak__qr">${qrSvg}<strong>Bu kategorideki soruları çözmek için barkodu taratınız</strong>${testUrl ? `<span>${esc(testUrl.replace(/^https?:\/\//, ''))}</span>` : ''}</div>`
+    : '';
+  return `<div class="kapak__sinav"><div><h2>Sınav bilgisi</h2>${satirlar.length ? `<dl>${satirlar.join('')}</dl>` : ''}</div>${qr}</div>`;
+}
+
 export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBaglam): string {
   const tarih = baglam.tarih || new Date().toISOString().slice(0, 10);
   const gTarih = tarih.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1');
@@ -292,9 +431,31 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
   const kapakListe = mevzuatlar
     .map((m) => `<li><strong>${esc(m.ad)}</strong><span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'bağlantı'}</span></li>`)
     .join('');
-  const tocListe = mevzuatlar
-    .map((m, i) => `<li><a href="#bolum-${i + 1}">${esc(m.ad)}</a><span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'yalnız bağlantı'}</span></li>`)
-    .join('');
+  // Her mevzuatın sonuna sınav kapsamındaki şifre, süre, ceza ve kısa notlar eklenir; hangi mevzuata ait olduğu
+  // belli olmayanlar kitabın sonunda "Genel" bölümünde toplanır.
+  const ek = baglam.ek;
+  const kullanilan = new Set<string>();
+  const ekBolumler = new Map<string, string>();
+  if (ek) metinli.forEach((m) => ekBolumler.set(m.kod, mevzuatEkHtml(m, mevzuatlar.indexOf(m) + 1, ek, kullanilan)));
+  const artanHtml = ek
+    ? ekBolumHtml(
+        'bolum-genel-ek',
+        'Genel',
+        ek.sureler.filter((x) => !kullanilan.has(x.id)),
+        ek.cezalar.filter((x) => !kullanilan.has(x.id)),
+        ek.kartlar.filter((x) => !kullanilan.has(x.id))
+      )
+    : '';
+  const tocListe =
+    mevzuatlar
+      .map((m, i) => {
+        const aralik = maddeAraliklari(m)
+          .map((a) => `<li><a href="#${esc(a.hedef)}" title="${a.adet} madde">${esc(a.ad)}</a></li>`)
+          .join('');
+        const ekLink = ekBolumler.get(m.kod) ? `<li><a class="toc-ek" href="#bolum-${i + 1}-ek">Şifreler, süreler, cezalar, kısa notlar</a></li>` : '';
+        return `<li><a href="#bolum-${i + 1}">${esc(m.ad)}</a><span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'yalnız bağlantı'}</span>${aralik || ekLink ? `<ul class="toc-aralik">${aralik}${ekLink}</ul>` : ''}</li>`;
+      })
+      .join('') + (artanHtml ? `<li><a href="#bolum-genel-ek">Genel şifreler, süreler, cezalar, kısa notlar</a><span>ek</span></li>` : '');
 
   const bolumler = metinli
     .map((m, i) => {
@@ -313,7 +474,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
           <p>${m.maddeler?.length ?? 0} madde · Kaynak: ${esc(m.mevzuatUrl || m.url)}</p>
         </header>
         <div class="kitap-metin">${maddeler}</div>
-      </section>`;
+      </section>${ekBolumler.get(m.kod) ?? ''}`;
     })
     .join('');
 
@@ -342,6 +503,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
   <div class="kapak__govde">
     <h2>Kitapta yer alan mevzuat</h2>
     <ul class="kapak__liste">${kapakListe}</ul>
+    ${kapakSinavHtml(baglam.kapak)}
     <p class="kapak__not">Bu kitap ${esc(surum)} esas alınarak kategoriye göre hazırlanmıştır${toplamMadde > 0 ? `; ${mevzuatlar.length} mevzuat ve ${toplamMadde.toLocaleString('tr-TR')} madde içerir` : ''}. Hükümlerin güncelliğini sınav öncesinde mevzuat.gov.tr üzerinden kontrol ediniz.</p>
     <p class="kapak__imza"><strong>${esc(HAZIRLAYAN.ad)}</strong><span>${esc(HAZIRLAYAN.unvan)}</span><em>${esc(HAZIRLAYAN.dilek)}</em></p>
   </div>
@@ -357,7 +519,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
   <div class="isaret-aciklama"><strong>Renkli işaretler:</strong>
     <mark class="mev-v mev-v--sure">süre</mark><mark class="mev-v mev-v--ceza">hapis</mark><mark class="mev-v mev-v--para">para cezası</mark><mark class="mev-v mev-v--artirim">artırım</mark><mark class="mev-v mev-v--indirim">indirim</mark><mark class="mev-v mev-v--oran">oran</mark><mark class="mev-v mev-v--sikayet">şikâyet</mark></div>
 </section>
-${bolumler}
+${bolumler}${artanHtml}
 </main>
 </body>
 </html>`;
