@@ -61,3 +61,10 @@ done
 3. Birkaç örnek adres (`/sorular/`, `/konular/`, bir `/soru/...`) URL denetimiyle dizine eklenmeye istenir.
 
 Site haritası yalnız sunucu kuralından sonra 200 döner; önce kural, sonra Search Console.
+
+## Yerel ve uzak eşleşme
+
+- Botlar (haberler, TÜİK, Resmî Gazete) `main`'e veri yazar; çalışmaya başlamadan ve push'tan önce `git pull`.
+- GYS soru, kart, süre ve ceza dosyalarında çakışma olursa: `node scripts/gys-kayit-birlestir.mjs <dosya>...` (kayıt ve alan düzeyinde üç yönlü birleştirir), ardından `node scripts/gys-paketle.mjs`, `git add`, commit.
+- Konu sınırı denetimi depoda: `node scripts/gys-kapsam-denetim.mjs` (ihlal varsa 1 ile çıkar). `local-inceleme/` git dışıdır, kural motoru bu dosyayı oradan içe aktarır.
+- Yayından sonra: `node scripts/canli-esitle.mjs` canlı sitedeki paket ve dizin dosyalarının yerelle aynı olduğunu doğrular.
