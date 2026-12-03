@@ -83,3 +83,54 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
     expect(s23.some((s) => /ÜDS 1\. Grup Avukat S\.9 \(/.test(s.kaynak))).toBe(false);
   });
 });
+
+test('kitapçık araması yılı, unvanı ve sınav türünü birlikte süzer', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('/gys-app/sorular/#resmi-kitapciklar');
+
+  const arsiv = page.locator('#resmi-kitapciklar');
+  const ara = arsiv.getByRole('searchbox', { name: 'Kitapçıklarda ara' });
+  const ilkOturum = arsiv.locator('details').filter({ hasText: '30.11.2025' });
+  await ilkOturum.locator('summary').click();
+
+  await ara.fill('2020 uds bilgisayar teknikeri');
+  await expect(arsiv.getByRole('status')).toHaveText('2 arşiv kaydı');
+  await expect(arsiv.locator('details:visible[open]')).toHaveCount(2);
+  await expect(arsiv.getByRole('link', { name: /09\.12\.2020.*RAR/ })).toBeVisible();
+  await expect(ilkOturum).toBeHidden();
+  await expect(page.getByRole('searchbox', { name: 'Sorularda ara' })).toHaveValue('');
+
+  await ara.fill('2025 yazi isleri muduru');
+  await expect(arsiv.getByRole('status')).toHaveText('1 arşiv kaydı');
+  await expect(ilkOturum.getByRole('link', { name: /Yazı İşleri Müdürü · A kitapçığı/ })).toBeVisible();
+  await expect(ilkOturum.getByRole('link', { name: /Şube Müdürü · A kitapçığı/ })).toBeHidden();
+
+  await ara.fill('eşleşmeyen unvan');
+  await expect(arsiv.getByRole('status')).toHaveText('Aramanıza uygun kitapçık bulunamadı.');
+  await ara.clear();
+  await expect(arsiv.locator('details:visible[open]')).toHaveCount(1);
+  await expect(ilkOturum).toHaveAttribute('open', '');
+});
+
+test('soru stüdyosu yazım kalıbını ve gerçek soru görünümünü gösterir', async ({ page }) => {
+  await page.goto('/gys-app/studyo/');
+  const rehber = page.getByRole('region', { name: 'Soru yazım rehberi' });
+  await rehber.getByText('ÖDSGM soru kalıpları ve örnekler').click();
+  await expect(rehber.getByText(/967 soru incelendi/)).toBeVisible();
+  await expect(rehber.getByText(/aşağıdakilerden hangisi Personel ve Prensipler Genel Müdürlüğünün görevleri arasında/)).toBeVisible();
+
+  const soru = page.locator('[data-gys-ekle-soru]');
+  await soru.fill('1 sayılı Kararname m.8 (Birim) hükmüne göre, “Birimin görevleri şunlardır” arasında hangisi yer alır?');
+  await page.locator('[data-gys-ekle-dogru]').fill('Birinci işlem');
+  await page.locator('[data-gys-ekle-yanlis]').fill('İkinci işlem\nÜçüncü işlem\nDördüncü işlem\nBeşinci işlem');
+  await rehber.getByRole('button', { name: 'Önizle ve biçimi denetle' }).click();
+  await expect(rehber.getByText(/Başlığı parantezde veya tırnakta tekrarlamak/)).toBeVisible();
+
+  await soru.fill('Aşağıdakilerden hangisi **Personel ve Prensipler Genel Müdürlüğünün görevleri** arasında yer almaz?');
+  await rehber.getByRole('button', { name: 'Önizle ve biçimi denetle' }).click();
+  const onizleme = rehber.locator('#gys-soru-onizleme');
+  await expect(onizleme.getByRole('status')).toHaveText('Olumsuz kök');
+  await expect(onizleme.locator('strong')).toHaveText('Personel ve Prensipler Genel Müdürlüğünün görevleri');
+  await expect(onizleme.locator('u')).toHaveText('yer almaz?');
+  await expect(onizleme.locator('ol li')).toHaveCount(5);
+});

@@ -54,6 +54,7 @@ import { okumaKur, type KartKaydi, type Kitapcik, type SureKaydi } from './gys-o
 import { kartlarKur } from './gys-kartlar';
 import { mulakatCeldiricileriUret, type HamMulakat } from '../lib/gys-mulakat-celdirici';
 import { soruDuzMetin, soruMetniHtml } from '../lib/gys-soru-bicim';
+import { tekrarliSikVar } from '../lib/gys-soru-kaliplari.mjs';
 import { dagilimGetir, ilkCevapGonder, ilkCevapGonderildiMi, toplulukHtml } from './gys-topluluk';
 
 interface KanunTanim {
@@ -1773,6 +1774,10 @@ if (root) {
     const aciklama = deger('[data-gys-ekle-aciklama]');
     if (soru.length < 20 || dogru.length < 1 || yanlis.length < 4 || kaynak.length < 3 || aciklama.length < 10) {
       elEkleDurum.textContent = 'En az 20 karakterlik soru, 1 doğru, 4 yanlış şık, dayanak ve açıklama gerekli.';
+      return null;
+    }
+    if (tekrarliSikVar([...dogru, ...yanlis])) {
+      elEkleDurum.textContent = 'Aynı seçenek birden fazla yazılmış. Doğru ve yanlış şıkları kontrol edin.';
       return null;
     }
     return { id: `ozel-${Date.now().toString(36)}`, kanun: elEkleKanun.value, bolum: elEkleBolum.value, seviye: deger('[data-gys-ekle-seviye]') as Zorluk, tur: 'madde', soru, dogru, yanlis, kaynak, aciklama };

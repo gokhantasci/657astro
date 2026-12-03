@@ -1,0 +1,93 @@
+---
+import sorular2023 from '../data/gys-sorular-cikmis-2023.json';
+import sorular2025 from '../data/gys-sorular-cikmis-2025.json';
+import { soruKaliplari, soruKaliplariniBelirle } from '../lib/gys-soru-kaliplari.mjs';
+
+const cikmisSorular = [...sorular2023, ...sorular2025];
+const sayilar = new Map<string, number>();
+for (const { soru } of cikmisSorular) {
+  for (const kalip of soruKaliplariniBelirle(soru)) sayilar.set(kalip, (sayilar.get(kalip) ?? 0) + 1);
+}
+---
+
+<section class="gys-kart gys-kart__ic gys-soru-rehberi" data-gys-soru-rehberi aria-labelledby="gys-yazim-baslik">
+  <h3 id="gys-yazim-baslik">Soru yazım rehberi</h3>
+  <details>
+    <summary>ÖDSGM soru kalıpları ve örnekler</summary>
+    <p class="gys-ipucu">2023 ve 2025’ten sistemde kayıtlı {cikmisSorular.length} soru incelendi. Bir soru birden fazla kalıba girebilir.</p>
+    <label for="gys-yazim-kalip">Kalıp seç</label>
+    <select id="gys-yazim-kalip">
+      {soruKaliplari.map(({ id, ad }) => <option value={id}>{ad} · {sayilar.get(id) ?? 0} soru</option>)}
+    </select>
+    {soruKaliplari.map(({ id, ipucu, ornek }) => (
+      <div class="gys-rehber-ornek" data-gys-ornek={id} hidden={id !== 'dogrudan'}>
+        <p>{ipucu}</p>
+        <p class="gys-rehber-kok">{ornek.replace(/\*\*|__/g, '')}</p>
+      </div>
+    ))}
+  </details>
+  <button class="btn btn--quiet btn--kucuk" type="button" aria-controls="gys-soru-onizleme" data-gys-onizle>Önizle ve biçimi denetle</button>
+  <div id="gys-soru-onizleme" hidden>
+    <p data-gys-onizle-kalip role="status"></p>
+    <div class="gys-rehber-kok" data-gys-onizle-kok></div>
+    <ol type="A" data-gys-onizle-siklar></ol>
+    <ul data-gys-onizle-notlar></ul>
+  </div>
+</section>
+
+<script>
+  import { soruKaliplari, soruKaliplariniBelirle, soruYazimNotlari } from '../lib/gys-soru-kaliplari.mjs';
+  import { soruMetniHtml } from '../lib/gys-soru-bicim';
+
+  const panel = document.querySelector<HTMLElement>('[data-gys-soru-rehberi]');
+  const form = panel?.closest('form');
+  if (panel && form) {
+    const kalip = panel.querySelector<HTMLSelectElement>('select')!;
+    const ornekler = [...panel.querySelectorAll<HTMLElement>('[data-gys-ornek]')];
+    const dugme = panel.querySelector<HTMLButtonElement>('[data-gys-onizle]')!;
+    const onizleme = panel.querySelector<HTMLElement>('#gys-soru-onizleme')!;
+    const etiket = panel.querySelector<HTMLElement>('[data-gys-onizle-kalip]')!;
+    const kok = panel.querySelector<HTMLElement>('[data-gys-onizle-kok]')!;
+    const siklar = panel.querySelector<HTMLOListElement>('[data-gys-onizle-siklar]')!;
+    const notlar = panel.querySelector<HTMLElement>('[data-gys-onizle-notlar]')!;
+    const soru = form.querySelector<HTMLTextAreaElement>('[data-gys-ekle-soru]')!;
+    const dogru = form.querySelector<HTMLTextAreaElement>('[data-gys-ekle-dogru]')!;
+    const yanlis = form.querySelector<HTMLTextAreaElement>('[data-gys-ekle-yanlis]')!;
+    const metinSatirlari = (value: string) => value.split('\n').map((satir) => satir.trim()).filter(Boolean);
+    const liste = (kutu: HTMLElement, satirlar: string[]) => kutu.replaceChildren(...satirlar.map((metin) => {
+      const li = document.createElement('li');
+      li.textContent = metin;
+      return li;
+    }));
+    const ornekGoster = () => ornekler.forEach((ornek) => { ornek.hidden = ornek.dataset.gysOrnek !== kalip.value; });
+    kalip.addEventListener('change', ornekGoster);
+    dugme.addEventListener('click', () => {
+      const d = metinSatirlari(dogru.value);
+      const y = metinSatirlari(yanlis.value);
+      const secenekler = y.slice(0, 4);
+      if (d[0]) secenekler.splice(2, 0, d[0]);
+      const turler = soruKaliplariniBelirle(soru.value);
+      etiket.textContent = soru.value.trim()
+        ? soruKaliplari.filter(({ id }) => turler.includes(id)).map(({ ad }) => ad).join(' · ')
+        : 'Önizlemek için soru metnini yazın.';
+      kok.innerHTML = soruMetniHtml(soru.value);
+      liste(siklar, secenekler);
+      liste(notlar, soruYazimNotlari(soru.value, d, y));
+      onizleme.hidden = false;
+    });
+    form.addEventListener('reset', () => {
+      onizleme.hidden = true;
+      queueMicrotask(ornekGoster);
+    });
+  }
+</script>
+
+<style>
+  .gys-soru-rehberi { display: grid; gap: var(--space-sm); }
+  h3, p { margin-block: 0; }
+  summary { cursor: pointer; font-weight: 650; }
+  details > :not(summary) { margin-block-start: var(--space-sm); }
+  .gys-soru-rehberi > button { justify-self: start; }
+  .gys-rehber-ornek p + p { margin-block-start: var(--space-xs); }
+  .gys-rehber-kok { white-space: pre-line; overflow-wrap: anywhere; }
+</style>

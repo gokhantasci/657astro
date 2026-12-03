@@ -4,6 +4,16 @@
 
 ---
 
+## Soru kökü ve seçenekler
+
+Dayanağı bir kez yazın. Kurumu, işlemi veya ölçülen koşulu soru cümlesinin içine yerleştirin. Madde başlığını parantezde tekrarlamayın ve listeyi açan “görevleri şunlardır” gibi ifadeleri tırnak içinde köke taşımayın.
+
+> 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m.8 hükmüne göre, aşağıdakilerden hangisi **Personel ve Prensipler Genel Müdürlüğünün görevleri** arasında yer alır?
+
+Olumsuz kökte aynı seçenek türünü koruyun ve “yer almaz” ifadesini görünür kılın. Önermeli sorularda açıklamayı öncül öncül yazın. Süre sorularında süreyi başlatan olayı, boşluklu sorularda eksik ifadenin bağlamını verin.
+
+Soru Stüdyosu, depodaki 2023 ve 2025 çıkmış sorularından otomatik olarak saptanan kök kalıplarının sayılarını ve özgün yazım örneklerini gösterir. Kalıplar örtüşebilir. Kamuya açık stüdyoda taslak, testteki soru biçiminde önizlenebilir. Yerel inceleme ekranı aynı yazım denetimlerini kullanır.
+
 ## 1. Mutlak Kaynak Kuralı: Yalnızca `mevzuat.gov.tr`
 
 1. **Tek geçerli mevzuat kaynağı:** Kanun, Cumhurbaşkanlığı Kararnamesi, Tüzük ve Yönetmeliklere dayanan her soru, şık, açıklama ve alıntıda **yalnızca `https://www.mevzuat.gov.tr/`** üzerindeki yürürlükteki resmî metin esas alınır. *(Yalnız Adalet Bakanlığı genelgeleri gibi mevzuat.gov.tr'de yer almayan idari düzenlemelerde resmî `*.adalet.gov.tr` metinleri kullanılır.)*

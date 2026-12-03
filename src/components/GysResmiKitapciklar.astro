@@ -1,6 +1,6 @@
 ---
 import veri from '../data/gys-resmi-kitapciklar.json';
-import { sinavYolu } from '../lib/gys-yayin';
+import { gysSinavlar, sadeAd, sinavYolu } from '../lib/gys-yayin';
 
 interface Props {
   kategori?: string;
@@ -30,23 +30,36 @@ const turler = {
   İcra: 'İcra müdürlüğü',
 };
 const dosyaAdi = (bicim: string) => bicim === 'A' || bicim === 'B' ? `${bicim} kitapçığı (PDF)` : `Kitapçık arşivini indir (${bicim})`;
+const unvanAdlari = new Map(gysSinavlar.map(({ dugum }) => [dugum.id, sadeAd(dugum.ad)]));
 ---
 
 {oturumlar.length > 0 && (
   <section class="gys-kart gys-kart__ic" id="resmi-kitapciklar" aria-labelledby="gys-kitapcik-baslik">
     <div class="gys-kart__bas"><h2 id="gys-kitapcik-baslik">Resmî çıkmış sınav kitapçıkları</h2></div>
     <p>ÖDSGM ve MEB tarafından yayımlanan soru kitapçıkları ve cevap anahtarları.</p>
+    {!kategori && (
+      <search class="gys-dizin-ara" data-gys-kitapcik-arama aria-labelledby="gys-kitapcik-ara-etiket" hidden>
+        <label id="gys-kitapcik-ara-etiket" for="gys-kitapcik-ara">Kitapçıklarda ara</label>
+        <input id="gys-kitapcik-ara" type="search" autocomplete="off" spellcheck="false" placeholder="Örn. 2025 yazı işleri, 2020 ÜDS, CTE" />
+        <small role="status" data-gys-kitapcik-sonuc></small>
+      </search>
+    )}
     {oturumlar.map((oturum) => (
-      <details class="gys-kitapcik-oturum" open={Boolean(kategori)}>
+      <details class="gys-kitapcik-oturum" open={Boolean(kategori)} data-gys-kitapcik-oturum>
         <summary><time datetime={oturum.tarih}>{tarihYaz(oturum.tarih)}</time> · {oturum.kurum}</summary>
         {Object.entries(turler).map(([tur, baslik]) => {
           const gruplar = oturum.gruplar.filter((grup) => grup.tur === tur);
           return gruplar.length > 0 && (
-            <div class="gys-kitapcik-tur">
+            <div class="gys-kitapcik-tur" data-gys-kitapcik-tur>
               <h3>{baslik}</h3>
               <ul class="gys-kitapcik-gruplar">
                 {gruplar.map((grup) => (
-                  <li>
+                  <li data-gys-kitapcik-satir={!kategori ? [
+                    tarihYaz(oturum.tarih), oturum.tarih, oturum.kurum,
+                    oturum.kurum.startsWith('Ceza ve Tevkifevleri') ? 'CTE' : '',
+                    tur, baslik, grup.grup ? `${grup.grup}. grup` : '', grup.ad,
+                    ...(grup.kategoriler ?? []).map((id) => unvanAdlari.get(id) ?? ''),
+                  ].join(' ') : undefined}>
                     <span>{grup.grup && `${grup.grup}. Grup · `}{grup.ad}</span>
                     <div class="gys-kitapcik-baglar">
                       {Object.entries(grup.dosyalar).map(([bicim, url]) => (
@@ -69,7 +82,71 @@ const dosyaAdi = (bicim: string) => bicim === 'A' || bicim === 'B' ? `${bicim} k
   </section>
 )}
 
+<script>
+  import { normalize } from '../lib/normalize';
+
+  const aramaMetni = (metin: string) => normalize(metin)
+    .replace(/\b(tekniker|teknisyen|muhendis)i\b/g, '$1')
+    .replace(/\bmudur(?:u|lugu)\b/g, 'mudur');
+
+  const arama = document.querySelector<HTMLElement>('[data-gys-kitapcik-arama]');
+  const arsiv = arama?.closest('section');
+  const girdi = arama?.querySelector('input');
+  const sonuc = arama?.querySelector<HTMLElement>('[data-gys-kitapcik-sonuc]');
+  if (arama && arsiv && girdi && sonuc) {
+    const oturumlar = [...arsiv.querySelectorAll<HTMLDetailsElement>('[data-gys-kitapcik-oturum]')].map((oturum) => ({
+      oturum,
+      acikti: oturum.open,
+      turler: [...oturum.querySelectorAll<HTMLElement>('[data-gys-kitapcik-tur]')].map((tur) => ({
+        tur,
+        satirlar: [...tur.querySelectorAll<HTMLElement>('[data-gys-kitapcik-satir]')].map((satir) => ({
+          satir,
+          metin: aramaMetni(satir.dataset.gysKitapcikSatir ?? ''),
+        })),
+      })),
+    }));
+    let araniyor = false;
+    const filtrele = () => {
+      const kelimeler = aramaMetni(girdi.value).trim().split(/\s+/).filter(Boolean);
+      const etkin = kelimeler.length > 0;
+      let toplam = 0;
+      for (const kayit of oturumlar) {
+        const { oturum, turler } = kayit;
+        if (etkin && !araniyor) {
+          // Arama bitince kullanıcının açtığı oturumları geri yükle.
+          kayit.acikti = oturum.open;
+        }
+        let oturumAdedi = 0;
+        for (const { tur, satirlar } of turler) {
+          let turAdedi = 0;
+          for (const { satir, metin } of satirlar) {
+            satir.hidden = !kelimeler.every((kelime) => metin.includes(kelime));
+            if (!satir.hidden) turAdedi++;
+          }
+          tur.hidden = turAdedi === 0;
+          oturumAdedi += turAdedi;
+        }
+        oturum.hidden = oturumAdedi === 0;
+        if (etkin) oturum.open = oturumAdedi > 0;
+        else if (araniyor) oturum.open = kayit.acikti;
+        toplam += oturumAdedi;
+      }
+      sonuc.textContent = toplam === 0 ? 'Aramanıza uygun kitapçık bulunamadı.' : `${toplam} arşiv kaydı`;
+      araniyor = etkin;
+    };
+    girdi.addEventListener('input', filtrele);
+    filtrele();
+    arama.hidden = false;
+  }
+</script>
+
 <style>
+  .gys-dizin-ara {
+    margin-block: var(--space-md);
+  }
+  .gys-dizin-ara[hidden] {
+    display: none;
+  }
   .gys-kitapcik-oturum {
     border-block-start: 1px solid var(--color-rule);
     padding-block: var(--space-sm);

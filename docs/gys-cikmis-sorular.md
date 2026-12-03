@@ -6,6 +6,8 @@ karıştırdığı için kitapçıktaki harf (A–E) yalnız `kaynak` alanında,
 
 ## Dosyalar
 
+3 Aralık 2026 denetiminde 43 A kitapçığından 967 sorunun doğru şıkkı ve bu sorulara ilişkin 2.747 grup/soru/harf eşleşmesi doğrulandı. 104 kayda mevzuat açıklaması ve madde bağlantısı işlendi. Bunların 91’i yeniden etkinleştirildi. Güncel kapsamın dışında kalan, yinelenen, kökü yanıltıcı bulunan veya cevabı mevzuat değişikliğiyle farklılaşan kayıtlar inceleme durumunda kaldı.
+
 | Dosya | Sınav | Kayıt | Açıklama türü |
 | --- | --- | --- | --- |
 | `src/data/gys-sorular-cikmis-2025.json` | 30.11.2025 GYS (10 grup) + ÜDS (12 grup) | 529 (GYS 158, ÜDS 371) | 186 kayıtta mevzuat dayanaklı açıklama (+ çoğunda `mevzuatAlinti`); 343 ÜDS alan sorusunda yalnız resmî cevap |

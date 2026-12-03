@@ -327,6 +327,21 @@ def bent_gruplarini_cikar(madde: dict) -> list[tuple[str, list[str]]]:
     return gruplar
 
 
+def bent_soru_koku(madde_etiket: str, giris: str, *, olumsuz: bool = False) -> str | None:
+    """Yüklem içeren liste girişini alıntılamadan konuyu soru cümlesine taşır."""
+    konu = re.fullmatch(
+        r"([\w\s’'-]+\b(?:görevleri|yetkileri|yükümlülükleri|şartları|sebepleri|unsurları|esasları))"
+        r"\s+(?:şunlardır|aşağıda (?:sayılmıştır|belirtilmiştir|gösterilmiştir))",
+        giris.strip().rstrip(":; "),
+        re.I,
+    )
+    if not konu:
+        return None
+    dayanak = madde_etiket.replace("Cumhurbaşkanlığı Teşkilatı Hakkında CBK", "Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi")
+    son = "yer almaz" if olumsuz else "yer alır"
+    return f"{dayanak} hükmüne göre, aşağıdakilerden hangisi **{konu[1]}** arasında {son}?"
+
+
 def main() -> None:
     rng = random.Random(SEED)
 
@@ -350,7 +365,7 @@ def main() -> None:
     yeni_kartlar: list[dict] = []
 
     kanun_cumle_havuzu: dict[str, list[tuple[str, str]]] = {}  # kanun -> [(madde_no, cumle)]
-    kanun_bent_havuzu: dict[str, list[tuple[str, str]]] = {}    # kanun -> [(madde_no, bent_metni)]
+    mevzuat_bent_havuzu: dict[str, list[tuple[str, str]]] = {}
     kanun_sure_havuzu: dict[str, list[tuple[str, str, str, str]]] = {}  # kanun -> [(bolum, madde, konu, sure_tok)]
 
     # İlk geçiş: bent havuzunu ve cümleleri topla
@@ -374,7 +389,7 @@ def main() -> None:
 
             for _, items in bent_gruplarini_cikar(m):
                 for it in items:
-                    kanun_bent_havuzu.setdefault(kanun, []).append((m["no"], it))
+                    mevzuat_bent_havuzu.setdefault(data["kod"], []).append((m["no"], it))
 
     idx_q = 0
 
@@ -485,8 +500,12 @@ def main() -> None:
 
         # 2) Bent-sayma (Çoklu Doğru + Olumsuz) soruları
         for gi, (head, items) in enumerate(bent_gruplarini_cikar(m)):
+            olumlu_kok = bent_soru_koku(madde_etiket, head)
+            olumsuz_kok = bent_soru_koku(madde_etiket, head, olumsuz=True)
+            if olumlu_kok is None or olumsuz_kok is None:
+                continue
             cel_adaylar = [
-                it for mno, it in kanun_bent_havuzu.get(kanun, [])
+                it for mno, it in mevzuat_bent_havuzu.get(data["kod"], [])
                 if mno != m["no"] and norm(it) not in govde_norm and 18 <= len(it) <= 125
             ]
             # Eşsiz çeldirici seç
@@ -515,7 +534,7 @@ def main() -> None:
                     "kaynak": f"{madde_etiket} ({url})",
                     "mevzuatUrl": url,
                     "mevzuatAlinti": f"{temiz_head}: " + " / ".join(dogru_list),
-                    "soru": f"{madde_goster} hükmüne göre, “{temiz_head}” kapsamında aşağıdakilerden hangisi yer alır?",
+                    "soru": olumlu_kok,
                     "dogru": dogru_list,
                     "yanlis": cel[:4],
                     "aciklama": f"{madde_etiket} bendinde sayılan unsurlar şunlardır: " + "; ".join(dogru_list) + ".",
@@ -533,10 +552,10 @@ def main() -> None:
                     "kaynak": f"{madde_etiket} ({url})",
                     "mevzuatUrl": url,
                     "mevzuatAlinti": f"{temiz_head}: " + " / ".join(items[:5]),
-                    "soru": f"{madde_goster} hükmüne göre, “{temiz_head}” arasında aşağıdakilerden hangisi YER ALMAZ?",
+                    "soru": olumsuz_kok,
                     "dogru": cel[:min(len(cel), 2)],
                     "yanlis": items[:4],
-                    "aciklama": f"{madde_etiket} hükmünde {', '.join(items[:4])} yer alırken; '{cel[0]}' bu bent kapsamında değildir.",
+                    "aciklama": f"{madde_etiket} hükmünde {', '.join(items[:4])} yer alır. Listede bulunmayan işlemler: " + "; ".join(cel[:2]) + ".",
                 })
 
         # 3) Makam / Merci / Yetki soruları

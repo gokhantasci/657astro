@@ -5,6 +5,7 @@
 // Odak ekranları (soru, deneme, okuma, sonuç) menüyü ve alt bilgiyi gizler. Eski özelliklerin tamamı korunur:
 // envanter docs/gys-v6-faz0-analiz.md.
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
+import GysSoruHazirlamaRehberi from './GysSoruHazirlamaRehberi.astro';
 import kartlar from '../data/gys-kartlar.json';
 import sureler from '../data/gys-sureler.json';
 import mufredat from '../data/gys-mufredat.json';
@@ -306,17 +307,18 @@ const jsonLd = [
             </select>
           </label>
         </div>
-        <label><span>Soru metni (en az 20 karakter)</span><textarea rows="3" required minlength="20" data-gys-ekle-soru placeholder="Örn. 7201 sayılı Tebligat Kanunu m. 7/a uyarınca…"></textarea></label>
+        <label><span>Soru metni (en az 20 karakter)</span><textarea rows="3" required minlength="20" maxlength="1200" data-gys-ekle-soru placeholder="Mevzuatı bir kez belirtin ve sorulan işlemi ya da kurumu cümlede adlandırın."></textarea></label>
         <label><span>Doğru cevaplar (her satıra bir tane)</span><textarea rows="2" required data-gys-ekle-dogru></textarea></label>
         <label><span>Yanlış şıklar (her satıra bir tane, en az 4)</span><textarea rows="4" required data-gys-ekle-yanlis></textarea></label>
         <div class="gys-form__satir">
-          <label><span>Dayanak (madde, genelge)</span><input type="text" required minlength="3" data-gys-ekle-kaynak placeholder="Örn. 7201 sayılı Kanun m. 21/2" /></label>
-          <label><span>Açıklama</span><input type="text" required minlength="10" data-gys-ekle-aciklama placeholder="Doğru cevabın gerekçesi" /></label>
+          <label><span>Dayanak (madde, genelge)</span><input type="text" required minlength="3" maxlength="240" data-gys-ekle-kaynak placeholder="Örn. 7201 sayılı Kanun m. 21/2" /></label>
+          <label><span>Açıklama</span><textarea rows="3" required minlength="10" maxlength="1500" data-gys-ekle-aciklama placeholder="Doğru cevabı dayandığı hükümle açıklayın. Varsa istisnayı belirtin."></textarea></label>
         </div>
+        <GysSoruHazirlamaRehberi />
         <div class="gys-form__eylem">
           <button type="button" class="btn btn--quiet" data-gys-ekle-yerel>Kendi listeme ekle</button>
           <button type="submit" class="btn">Onaya gönder</button>
-          <span class="gys-durum" data-gys-ekle-durum></span>
+          <span class="gys-durum" data-gys-ekle-durum role="status"></span>
         </div>
       </form>
       <div data-gys-ozel-liste></div>
