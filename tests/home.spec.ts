@@ -209,3 +209,23 @@ test('anasayfa araması: araç önerileri ilk odakta ayrı uçtan yüklenir ve l
   await expect(liste.locator('.portal-oneri__oge').first()).toContainText('Enflasyon');
   expect(istekler).toHaveLength(1);
 });
+
+test('kurum haberleri: arama tüm arşivde süzer, temizlenince sayfalı liste döner', async ({ page }) => {
+ const errors: string[] = [];
+ page.on('pageerror', e => errors.push(e.message));
+ await page.goto('/kurum-haberleri/');
+ const sayfaListe = page.locator('[data-haber-liste] .news li');
+ const ilk = await sayfaListe.count();
+ expect(ilk).toBeGreaterThan(0);
+ const kutu = page.getByRole('searchbox', { name: 'Haberlerde ara' });
+ await kutu.fill('mülakat');
+ await expect(page.locator('[data-haber-sonuc]')).toBeVisible();
+ await expect(page.locator('[data-haber-sonuc] li').first()).toContainText(/mülakat/i);
+ await expect(page.locator('[data-haber-durum]')).toContainText('sonuç');
+ await kutu.fill('zzzqqq-yok');
+ await expect(page.locator('[data-haber-durum]')).toContainText('Eşleşen haber bulunamadı');
+ await kutu.fill('');
+ await expect(page.locator('[data-haber-sonuc]')).toBeHidden();
+ await expect(sayfaListe.first()).toBeVisible();
+ expect(errors).toEqual([]);
+});
