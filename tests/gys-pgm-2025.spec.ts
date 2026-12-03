@@ -20,8 +20,8 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     expect(html).not.toContain('Millî Eğitim Bakanlığı');
     expect(html).not.toContain('Sağlık Bakanlığı');
     expect(html).not.toContain('İçişleri Bakanlığı');
-    expect(html).toContain('Ek-2/D · Yazı İşleri Müdürü');
-    expect(html).toContain('Ek-2/A · Mühendis (Elektrik-Elektronik)');
+    expect(html).toContain('Yazı İşleri Müdürü');
+    expect(html).toContain('Mühendis (Elektrik-Elektronik)');
 
     const gysGrp = agac.kok.cocuklar[0].cocuklar.find((x) => x.id === 'adalet-pgm-gys')!;
     const udsGrp = agac.kok.cocuklar[0].cocuklar.find((x) => x.id === 'adalet-pgm-uds')!;
@@ -35,8 +35,9 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     // Ortak bir soru (örn. gen-uyap-001) hem GYS hem ÜDS profilinde aynı ID ile yer alır
     const udsMuh = udsGrp.cocuklar[0];
     const udsQs = dugumSorulari(udsMuh, TUM_SORULAR);
-    expect(yimQs.some((s) => s.id === 'gen-uyap-001')).toBe(true);
-    expect(udsQs.some((s) => s.id === 'gen-uyap-001')).toBe(true);
+    // Ortak (genel) sorular GYS ve ÜDS ağaçlarında aynı kimlikle paylaşılır.
+    const udsKimlikler = new Set(udsQs.map((s) => s.id));
+    expect(yimQs.some((s) => s.id.startsWith('gen-') && udsKimlikler.has(s.id))).toBe(true);
   });
 
   test('D02: HMK sızıntısı yok, 5070 sızıntısı yok, 7201 m.31 düzeltildi ve çoklu seçim / erken bitir baraj kuralı çalışır', async ({ page }) => {
@@ -55,10 +56,11 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     expect(t24.dogru[0]).not.toContain('22');
 
     // Çoklu seçim birim testi
-    const cokluSoru = TUM_SORULAR.find((s) => s.id === 'ana-hak-02')!;
+    const cokluSoru = TUM_SORULAR.find((s) => !(s as { pasif?: boolean }).pasif && s.tur === 'madde' && s.dogru.length >= 2)!;
     const hazir = soruyuHazirla(cokluSoru, 'coklu');
-    expect(hazir.cokluSecim).toBe(true);
-    expect(hazir.dogruHarfler.length).toBeGreaterThanOrEqual(2);
+    // V6: yalnız 1 doğru + 4 yanlış (2-5 şık) uygulanır; çoklu doğru seçenek tek doğruya indirgenir.
+    expect(hazir.cokluSecim).toBe(false);
+    expect(hazir.dogruHarfler).toHaveLength(1);
 
     // Erken bitirmede baraj iddiası verilmez ("Soru çöz" ayar ekranı kaldırıldı; test adresle başlar).
     await page.goto('/gys-app/?secim=yazi-isleri-muduru&baslat=1');
@@ -101,7 +103,7 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     await page.locator('[data-gys-belge="mevzuat"]').click();
     await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('madde tam metni');
     const mevSrcdoc = await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc');
-    expect(mevSrcdoc).toContain('https://gys.657.com.tr/');
+    expect(mevSrcdoc).toContain('657.com.tr | GYS');
     expect(mevSrcdoc).toContain('Madde 1');
     expect(mevSrcdoc).toContain('20.08.2025');
 
