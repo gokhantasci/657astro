@@ -1,6 +1,6 @@
 ---
-title: "Yargılama Gideri Hesap Makinesi: Tebligat Ücretlerini Kendi Güncelleyen Uygulama"
-description: "Yargılama Gideri uygulaması tebligat, e yazışma, KEP ve posta ücretlerini hesaplar, tarife değişince ücretleri internetten kendiliğinden yeniler. Tek exe, kurulum gerekmez."
+title: "Yargılama Gideri Hesap Makinesi: Ücretleri Kendi Güncelleyen Program"
+description: "Yargılama Gideri uygulaması tebligat, e yazışma, KEP ve posta ücretlerini hesaplar, tarife değişince ücretleri kendiliğinden yeniler. Tek exe, kurulum yok."
 date: "2026-03-14"
 updated: "2026-12-04"
 kategori: ["Programlar"]
