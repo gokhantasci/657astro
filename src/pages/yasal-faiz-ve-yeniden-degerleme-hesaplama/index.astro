@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Alan from '../../components/MaasAlan.astro';
+import { ayarlar } from '../../lib/settings';
+import yufeEndeks from '../../data/yi-ufe-endeks.json';
+import { maliKurallar } from '../../lib/mali-veri';
+import { faizYdoHesapla } from '../../lib/faiz-ydo';
+import { tl, yuzde, gun } from '../../lib/bicim';
+
+const site = ayarlar.site.url;
+const path = '/yasal-faiz-ve-yeniden-degerleme-hesaplama/';
+const faizVeri = maliKurallar.faiz;
+const ydoListe = [...yufeEndeks.ydoTarihsel].sort((a, b) => b.yil - a.yil);
+const sonYdo = ydoListe[0];
+// Varsayılan örnek: faiz verisinin başladığı günden verinin bittiği güne.
+const varsayilan = faizYdoHesapla({ tutar: 100000, baslangic: faizVeri.baslangic, bitis: faizVeri.veriSonu }, faizVeri, yufeEndeks.ydoTarihsel);
+const title = 'Yasal Faiz ve Yeniden Değerleme Oranı ile Kümülatif Hesaplama';
+const description = `Bir tutarı tarih aralığına göre yasal (kanuni) faiz ve yıllık yeniden değerleme oranı (YDO, ${sonYdo.yil}: ${yuzde(sonYdo.ekimOnIkiAyOrtalama)}) ile ayrı ayrı büyütün; kümülatif tabloyla karşılaştırın.`;
+const istemci = { faizVeri, ydoTarihsel: yufeEndeks.ydoTarihsel };
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Yasal faiz ve yeniden değerleme', item: `${site}${path}` },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Yasal Faiz ve Yeniden Değerleme Oranı Hesaplama', url: `${site}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true, description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'tr-TR', mainEntity: [
+    { '@type': 'Question', name: 'Yasal faiz ile yeniden değerleme oranı arasındaki fark nedir?', acceptedAnswer: { '@type': 'Answer', text: 'Yasal faiz, tutara günlük olarak işleyen basit faizdir (3095 sayılı Kanun). Yeniden değerleme oranı (VUK mükerrer 298/B) ise Ekim ayı Yİ-ÜFE 12 aylık ortalamasına göre her yıl başında tutarı bir kez büyüten orandır; yıllar içinde bileşik işler.' } },
+    { '@type': 'Question', name: 'Yeniden değerleme oranı hangi tarihte uygulanır?', acceptedAnswer: { '@type': 'Answer', text: 'Bir yılın Ekim ayında belirlenen oran, izleyen yılın 1 Ocak tarihinde uygulanır. Örneğin 2025 yılı oranı 1 Ocak 2026 tarihinde uygulanır.' } },
+  ] },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">Yasal faiz ve yeniden değerleme</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Yasal Faiz ve Yeniden Değerleme ile Kümülatif Hesaplama</h1><p>Tutarı ve tarih aralığını girin; aynı tutarın yasal faizle ve yıllık yeniden değerleme oranıyla ne olacağını yan yana görün.</p></div></div></div></header>
+ <div class="container page" data-fy>
+  <div class="arac">
+   <section class="panel" aria-labelledby="fy-girdi" data-solid>
+    <div class="panel__head"><h2 id="fy-girdi">Tutar ve tarihler</h2><button class="btn btn--quiet btn--kucuk" type="button" data-fy-sifirla>Sıfırla</button></div>
+    <form class="maas-form" data-fy-form novalidate>
+     <div class="maas-form__grid">
+      <Alan id="fyTutar" label="Tutar (TL)" type="text" value="100.000"/>
+      <div class="maas-alan"><label for="fyBaslangic">Başlangıç tarihi (dahil)</label><input id="fyBaslangic" name="baslangic" type="date" value={faizVeri.baslangic} required/></div>
+      <div class="maas-alan"><label for="fyBitis">Bitiş tarihi</label><input id="fyBitis" name="bitis" type="date" value={faizVeri.veriSonu} required/></div>
+     </div>
+     <p class="arac__not">Yasal faiz otomatik verisi {gun(faizVeri.baslangic)} – {gun(faizVeri.veriSonu)} arasındadır. Yeniden değerleme oranı 2005'ten itibaren hesaplanır ve her yıl 1 Ocak'ta uygulanır. Her iki hesap da bileşik değildir: faiz basit, yeniden değerleme yıl başlarında zincirleme işler.</p>
+     <p class="arac__hata" role="alert" data-fy-hata hidden></p>
+     <button class="btn" type="submit">Hesapla</button>
+    </form>
+   </section>
+
+   <section class="panel sonuc" aria-labelledby="fy-sonuc" data-solid>
+    <div class="panel__head"><h2 id="fy-sonuc">Sonuç</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <p class="sonuc__etiket">Yeniden değerleme ile tutar</p>
+     <p class="sonuc__deger num" data-fy-cikti="ydoToplam">{tl(varsayilan.ydo.toplam)}</p>
+     <p class="sonuc__aciklama" data-fy-cikti="aciklama">{varsayilan.gun} gün · {varsayilan.ydo.adimlar.length} yıl başında YDO uygulandı</p>
+    </div>
+    <dl class="sonuc__satirlar">
+     <div><dt>Yasal faiz tutarı</dt><dd class="num" data-fy-cikti="faiz">{varsayilan.faiz ? tl(varsayilan.faiz.faiz) : '—'}</dd></div>
+     <div><dt>Anapara + yasal faiz</dt><dd class="num" data-fy-cikti="faizToplam">{varsayilan.faiz ? tl(varsayilan.faiz.toplam) : '—'}</dd></div>
+     <div><dt>Yeniden değerleme artışı</dt><dd class="num" data-fy-cikti="ydoArtis">{tl(varsayilan.ydo.artis)}</dd></div>
+     <div><dt>Toplam yeniden değerleme oranı</dt><dd class="num" data-fy-cikti="ydoOran">{yuzde(varsayilan.ydo.artisOrani)}</dd></div>
+     <div><dt>Fark (yeniden değerleme − yasal faiz)</dt><dd class="num" data-fy-cikti="fark">{varsayilan.fark !== null ? tl(varsayilan.fark) : '—'}</dd></div>
+    </dl>
+   </section>
+  </div>
+
+  <section class="panel" data-solid><div class="panel__head"><h2 id="fy-tablo-baslik">Kümülatif tablo</h2></div>
+   <div class="maas-tablo" tabindex="0" role="region" aria-labelledby="fy-tablo-baslik">
+    <table class="grid grid--sayi veri-tablo">
+     <thead><tr><th scope="col">Tarih</th><th scope="col">Olay</th><th scope="col">Yasal faiz birikimi</th><th scope="col">Anapara + faiz</th><th scope="col">YDO oranı</th><th scope="col">YDO ile tutar</th></tr></thead>
+     <tbody data-fy-tablo>
+      {varsayilan.kumulatif.map(s => <tr><th scope="row">{gun(s.tarih)}</th><td data-etiket="Olay">{s.etiket}</td><td class="num" data-etiket="Yasal faiz birikimi">{s.faiz !== null ? tl(s.faiz) : '—'}</td><td class="num" data-etiket="Anapara + faiz">{s.faizliTutar !== null ? tl(s.faizliTutar) : '—'}</td><td class="num" data-etiket="YDO oranı">{s.ydoOrani !== undefined ? yuzde(s.ydoOrani) : '—'}</td><td class="num" data-etiket="YDO ile tutar">{tl(s.ydoTutari)}</td></tr>)}
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <section class="panel" data-solid><div class="panel__head"><h2>Yöntem</h2></div><div class="prose prose--kisa">
+   <p>Yasal faiz, 3095 sayılı Kanun'a göre anapara × yıllık oran × gün sayısı / (365 × 100) formülüyle hesaplanır; oran değişen tarihlerde dönem ayrı satıra bölünür (başlangıç dahil, bitiş hariç). Ayrıntılı döküm, ticari ve avans faizi için <a href="/faiz-hesaplama/">Yasal ve ticari faiz hesaplama</a> aracına bakın.</p>
+   <p>Yeniden değerleme oranı, 213 sayılı VUK mükerrer 298/B uyarınca ilgili yılın Ekim ayı Yİ-ÜFE 12 aylık ortalamasıdır ve izleyen yılın 1 Ocak'ında uygulanır. Örneğin 2025 oranı ({yuzde(ydoListe.find(x => x.yil === 2025)?.ekimOnIkiAyOrtalama ?? 0)}) 01.01.2026'da tutara işlenir. Başlangıç 1 Ocak ise o günkü oran uygulanmaz; bitiş günü 1 Ocak ise uygulanır. Açıklanmamış oranlar tahmin edilmez. Sonuç bilgilendirme amaçlıdır; dosyanızda uygulanacak faiz ve güncelleme yöntemini ilgili mevzuat ve karar belirler. Tüm YDO oranları için <a href="/yeniden-degerleme-orani-hesaplama/">Yeniden Değerleme Oranı Hesaplama</a>, <a href={yufeEndeks.kaynak} target="_blank" rel="noopener noreferrer">TÜİK Yİ-ÜFE bülteni ↗</a>.</p>
+  </div></section>
+ </div>
+ <script type="application/json" id="fy-veri" set:html={JSON.stringify(istemci)}/>
+</Layout>
+<script>import '../../scripts/faiz-ydo';</script>

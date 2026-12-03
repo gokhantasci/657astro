@@ -362,6 +362,9 @@ html:not(.js) [data-dir-filter], html:not(.js) .dir__search kbd { display: none;
 .kart__ic { display: grid; height: clamp(260px, 40vh, 400px); transform-style: preserve-3d; transition: transform var(--dur-long) var(--ease-out); }
 .kart.is-cevrik .kart__ic { transform: rotateY(180deg); }
 .kart__yuz { grid-area: 1 / 1; display: grid; align-content: safe center; overflow-y: auto; overscroll-behavior: contain; justify-items: center; gap: var(--space-md); padding: var(--space-2xl) var(--space-xl); border: 1px solid var(--color-grid-strong); border-radius: var(--radius-entry); text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Soru ve cevap birlikte: kart çevrilmez, iki yüz alt alta görünür. */
+.kart.is-birlikte .kart__ic { height: auto; display: grid; gap: var(--space-md); transform: none; }
+.kart.is-birlikte .kart__yuz { grid-area: auto; transform: none; backface-visibility: visible; -webkit-backface-visibility: visible; }
 .kart__on { background: var(--color-paper-2); box-shadow: var(--shadow-card); }
 .kart__arka { transform: rotateY(180deg); background: var(--color-lead); border-color: var(--color-lead); color: var(--color-on-dark); }
 .kart__etiket { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }

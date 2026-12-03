@@ -25,6 +25,7 @@ if (kok) {
   const sayfaLink = $<HTMLAnchorElement>('[data-kart-sayfa]');
   const okunmaEl = $('[data-kart-okunma]');
   const tamEkranBtn = $<HTMLButtonElement>('[data-kart-tamekran]');
+  const birlikte = $<HTMLInputElement>('[data-kart-birlikte]');
   const filtreler = [...kok.querySelectorAll<HTMLInputElement>('[data-kart-filtre] input')];
 
   // Tercihler ve okunan kartlar yalnızca bu tarayıcıda tutulur.
@@ -36,6 +37,23 @@ if (kok) {
   otoCevir.checked = oku('657:kart-otocevir') === '1';
   ses.checked = oku('657:kart-ses') === '1';
   aralik.value = oku('657:kart-aralik') ?? aralik.value;
+  // Soru ve cevabı aynı anda gösterme (çevirmeden okuma).
+  birlikte.checked = oku('657:kart-birlikte') === '1';
+  const birlikteUygula = () => {
+    kart.classList.toggle('is-birlikte', birlikte.checked);
+    cevirBtn.hidden = birlikte.checked;
+    arka.removeAttribute('aria-hidden');
+    if (birlikte.checked) { on.removeAttribute('aria-hidden'); }
+    else if (!cevrik) arka.setAttribute('aria-hidden', 'true');
+  };
+  birlikte.addEventListener('change', () => {
+    yaz('657:kart-birlikte', birlikte.checked ? '1' : '0');
+    if (birlikte.checked && cevrik) cevir(true);
+    birlikteUygula();
+    const k = deste[sira];
+    if (birlikte.checked && k && !okunan.has(k[0])) { okunan.add(k[0]); yaz('657:kart-okunan', JSON.stringify([...okunan])); okunanEl.textContent = sayi.format(okunan.size); }
+    zamanlayicilar();
+  });
 
   let hepsi: Kart[] = [];
   let deste: Kart[] = [];
@@ -85,24 +103,29 @@ if (kok) {
     cevapEl.textContent = k[2];
     cevrik = false;
     kart.classList.remove('is-cevrik');
-    arka.setAttribute('aria-hidden', 'true');
+    arka.toggleAttribute('aria-hidden', !birlikte.checked);
+    if (!birlikte.checked) arka.setAttribute('aria-hidden', 'true');
     on.removeAttribute('aria-hidden');
     cevirBtn.setAttribute('aria-pressed', 'false');
+    if (birlikte.checked && !okunan.has(k[0])) { okunan.add(k[0]); yaz('657:kart-okunan', JSON.stringify([...okunan])); okunanEl.textContent = sayi.format(okunan.size); }
     geriBtn.disabled = sira === 0;
     ileriBtn.disabled = sira >= deste.length - 1;
     sayfaLink.href = yerelYol(`/${k[0]}/`);
     if (okunmaEl) okunmayiGoster(okunmaEl,`/${k[0]}/`,k[4]);
     duyuru.textContent = `Kart ${sayi.format(sira + 1)} / ${sayi.format(deste.length)}: ${k[1]}`;
-    const url = new URL(location.href);
-    url.searchParams.set('kart', k[0]);
-    history.replaceState(null, '', url);
+    // Adres çubuğuna kart yazılmaz: sayfa her açılışta ve yenilemede rastgele karttan başlar.
+    if (new URL(location.href).searchParams.has('kart')) {
+      const url = new URL(location.href);
+      url.searchParams.delete('kart');
+      history.replaceState(null, '', url);
+    }
     zamanlayicilar();
     document.dispatchEvent(new Event('kart-degisti'));
   };
 
   function cevir(otomatik = false) {
     const k = deste[sira];
-    if (!k) return;
+    if (!k || (birlikte.checked && !cevrik)) return;
     cevrik = !cevrik;
     kart.classList.toggle('is-cevrik', cevrik);
     arka.toggleAttribute('aria-hidden', !cevrik);
@@ -178,13 +201,15 @@ if (kok) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(cevirZamani); clearTimeout(oynatZamani); } else zamanlayicilar(); });
 
   okunanEl.textContent = sayi.format(okunan.size);
+  birlikteUygula();
   boyutUygula();
   fetch(yerelYol('/cikmis-mulakat-sorulari/kartlar.json'))
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then((d: Kart[]) => {
       hepsi = d;
       [geriBtn, cevirBtn, ileriBtn].forEach(b => { b.disabled = false; });
-      desteKur(new URLSearchParams(location.search).get('kart') ?? kok.dataset.kartIlk);
+      // Yalnız ?kart= ile gelinen bağlantıda belirli kart öne alınır; aksi hâlde deste rastgele başlar.
+      desteKur(new URLSearchParams(location.search).get('kart'));
     })
     .catch(() => { soruEl.textContent = 'Kartlar yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin; aşağıdaki listeden de sorulara ulaşabilirsiniz.'; });
 }

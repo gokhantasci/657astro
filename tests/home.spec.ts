@@ -2,12 +2,12 @@ import { tumSiteHaritasi } from './site-haritasi';
 import { test, expect } from '@playwright/test';
 import {araclar} from '../src/lib/tools';
 
-test('anasayfa: dört duyuru, solda yazı sliderı ve sağda bakanlık haberleri', async ({ page }) => {
+test('anasayfa: beş duyuru, solda yazı sliderı ve sağda bakanlık haberleri', async ({ page }) => {
  const errors: string[] = [];
  page.on('pageerror', error => errors.push(error.message));
  await page.goto('/');
  await expect(page.locator('.apps .app')).toHaveCount(0);
- await expect(page.locator('#duyurular .home-duyuru')).toHaveCount(4);
+ await expect(page.locator('#duyurular .home-duyuru')).toHaveCount(5);
  const left = await page.locator('[data-slider]').boundingBox();
  const right = await page.locator('.home__right').boundingBox();
  expect(left!.x).toBeLessThan(right!.x);
@@ -159,6 +159,28 @@ test('mülakat kartları: yükleme, çevirme, klavye, süzgeç ve okunan sayıs�
  // Sayfada ayrıca 'çok okunanlar' listesi var; yalnız sayfalı soru listesi sayılır.
  await expect(page.locator('.terimler:not([data-cok-okunan-liste]) li')).toHaveCount(100);
  expect(errors).toEqual([]);
+});
+
+test('mülakat kartları: her açılışta rastgele başlar, soru ve cevap birlikte gösterilebilir', async ({ page }) => {
+ const ilkler = new Set<string>();
+ for (let i = 0; i < 5; i++) {
+  await page.goto('/cikmis-mulakat-sorulari/');
+  await expect(page.locator('[data-kart-cevir]')).toBeEnabled();
+  ilkler.add((await page.locator('[data-kart-soru]').textContent()) ?? '');
+ }
+ expect(ilkler.size).toBeGreaterThan(1);
+ const arka = page.locator('[data-kart-arka]');
+ await expect(arka).not.toBeInViewport({ ratio: 0.5 }).catch(() => {});
+ await page.getByLabel('Soru ve cevabı birlikte göster').check();
+ await expect(page.locator('[data-kart].is-birlikte')).toHaveCount(1);
+ await expect(page.locator('[data-kart-cevir]')).toBeHidden();
+ await expect(arka).toBeVisible();
+ const [a, b] = await Promise.all([page.locator('[data-kart-on]').boundingBox(), arka.boundingBox()]);
+ expect(b!.y).toBeGreaterThan(a!.y + a!.height - 2);
+ await page.reload();
+ await expect(page.getByLabel('Soru ve cevabı birlikte göster')).toBeChecked();
+ await page.getByLabel('Soru ve cevabı birlikte göster').uncheck();
+ await expect(page.locator('[data-kart-cevir]')).toBeVisible();
 });
 
 test('mülakat sorusu eski adresinde ve sayfalı liste', async ({ page, request }) => {
