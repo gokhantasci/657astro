@@ -1868,5 +1868,95 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
     "guven": 100
+  },
+  {
+    "id": "krt-oz-5070-ceza",
+    "bolumler": [
+      "5070:e-imza"
+    ],
+    "kanun": "5070",
+    "baslik": "E-İmza Ceza Şifresi: 1–3 ve 2–5",
+    "ipucu": "İzinsiz imza verisi 1–3 yıl · Sahte sertifika 2–5 yıl · Çalışan işlerse yarısına kadar artış",
+    "acilim": "İlgili kişinin rızası dışında imza oluşturma verisini veya aracını elde eden, veren, kopyalayan bir yıldan üç yıla kadar hapis ve en az elli gün adli para cezası alır. Sahte elektronik sertifika oluşturan, taklit veya tahrif eden ya da bilerek kullanan iki yıldan beş yıla kadar hapis ve en az yüz gün adli para cezası alır.",
+    "sinir": "Sınavda iki suçun hapis aralıkları karıştırılır: izinsiz imza verisi 1–3 yıl, sahte sertifika 2–5 yıl. Her iki suçta da suç sertifika hizmet sağlayıcısı çalışanlarınca işlenirse ceza yarısına kadar artırılır.",
+    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.16, m.17",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-5070-idari",
+    "bolumler": [
+      "5070:e-imza"
+    ],
+    "kanun": "5070",
+    "baslik": "E-İmza İdari Para Cezası ve Faaliyet İzni",
+    "ipucu": "10. ve 12. md. 15–30 bin TL · 11. md. 12–20 bin TL · 3 yılda 3. kez iptal",
+    "acilim": "Sertifika hizmet sağlayıcısı 10. madde yükümlülüklerini yerine getirmezse on beş binden otuz bin liraya, 11. madde yükümlülüklerini yerine getirmezse on iki binden yirmi bin liraya kadar idari para cezası alır. 12. madde hükümlerine aykırı hareket edenlere de on beş binden otuz bin liraya kadar ceza verilir. Eylem geriye doğru üç yıl içinde üçüncü kez işlenirse Kurum faaliyet iznini iptal eder.",
+    "sinir": "Sınavda 10. ve 12. madde tutarı (15–30 bin) ile 11. madde tutarı (12–20 bin) karıştırılır. Elektronik sertifika hizmet sağlama faaliyeti yürüten kamu kurumlarında faaliyet izninin iptali uygulanmaz.",
+    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.18, m.19, m.21",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-5070-temel",
+    "bolumler": [
+      "5070:e-imza"
+    ],
+    "kanun": "5070",
+    "baslik": "E-İmza Temel Kavramlar ve Hukuki Sonuç",
+    "ipucu": "Güvenli e-imza = ıslak imza · Sertifika sağlayıcı bildirimden 2 ay sonra faaliyette · Denetim Kurumda",
+    "acilim": "Güvenli elektronik imza elle atılan imza ile aynı hukuki sonucu doğurur. Elektronik sertifika hizmet sağlayıcısı Kuruma yapacağı bildirimden iki ay sonra faaliyete geçer; denetimi Kurum yapar. Nitelikli sertifika sahibinin talebi, bilgilerin sahte veya yanlış çıkması, fiil ehliyetinin sınırlandığının, iflasının, gaipliğinin ya da ölümünün öğrenilmesi hâlinde sertifika derhâl iptal edilir.",
+    "sinir": "Kanunların resmî şekle veya özel merasime tabi tuttuğu işlemler ile banka teminat mektupları ve sigorta şirketi kefalet senetleri dışındaki teminat sözleşmeleri güvenli elektronik imza ile yapılamaz. Elektronik mühür imza değildir; kurum ve tüzel kişiler adına belgenin kaynağını ve bütünlüğünü garanti eder.",
+    "kaynak": "5070 sayılı Elektronik İmza Kanunu m.5, m.8, m.11, m.15, Ek m.1",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-2576-gorev",
+    "bolumler": [
+      "2576:bim-idare-vergi"
+    ],
+    "kanun": "2576",
+    "baslik": "İdari Yargı Görev Şifresi: İdare – Vergi – Bölge",
+    "ipucu": "İdare: iptal + tam yargı + idari sözleşme · Vergi: vergi, resim, harç + 6183 · Bölge: istinaf",
+    "acilim": "İdare mahkemeleri iptal davalarını, tam yargı davalarını ve kamu hizmeti için yapılan idari sözleşmelerden doğan uyuşmazlıkları çözümler. Vergi mahkemeleri genel bütçeye, il özel idarelerine, belediye ve köylere ait vergi, resim, harç ve benzeri mali yükümlerle bunların zam ve cezalarına, ayrıca 6183 sayılı Kanunun uygulanmasına ilişkin davaları çözümler.",
+    "sinir": "Tahkim yolu öngörülen imtiyaz şartlaşma ve sözleşmelerinden doğan uyuşmazlıklar idare mahkemesinin görevi dışındadır. Bölge idare mahkemeleri başkanlık, başkanlar kurulu, daireler, bölge idare mahkemesi adalet komisyonu ve müdürlüklerden oluşur; en az biri idare, biri vergi olmak üzere iki daire bulunur.",
+    "kaynak": "2576 sayılı Kanun m.3, m.5, m.6",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-2576-tek-hakim",
+    "bolumler": [
+      "2576:bim-idare-vergi"
+    ],
+    "kanun": "2576",
+    "baslik": "Tek Hâkim Şifresi: 486.000 TL ve Sayılı Davalar",
+    "ipucu": "486.000 TL altı iptal/tam yargı · Vergide toplam değer 486.000 TL · Uyarma, izin, yolluk, lojman",
+    "acilim": "Düzenleyici işlemlere karşı açılanlar hariç, konusu dört yüz seksen altı bin Türk Lirasını aşmayan idari işlem iptal ve tam yargı davaları idare mahkemesinde tek hâkimle çözümlenir. Öğrenci sınıf geçme, not, yurt, kredi ve burs işlemleri; kamu görevlilerinin geçici görevlendirme, yolluk, lojman, izin işlemleri; uyarma cezası ve 2022 sayılı Kanun davaları da tek hâkimlidir. Vergi mahkemesinde 6. maddenin (a) ve (b) bentlerindeki toplam değeri aynı tutarı aşmayan davalar tek hâkimle çözümlenir.",
+    "sinir": "Uzaklaştırma ve ilişik kesme sonucunu doğuran öğrenci cezaları tek hâkim kapsamında değildir. Parasal sınırlar her yıl yeniden değerleme oranında artırılır ve bin liranın altındaki kısımlar dikkate alınmaz. Davaların hâkimler arasında dağılımını mahkeme başkanı önceden belirler.",
+    "kaynak": "2576 sayılı Kanun m.7, Ek m.1",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-2576-teskilat",
+    "bolumler": [
+      "2576:bim-idare-vergi"
+    ],
+    "kanun": "2576",
+    "baslik": "İdari Yargı Teşkilatı ve Mahkeme Başkanı",
+    "ipucu": "Başkan: yönetir, yıllık rapor · Üye: dosyayı inceler · Her mahkemede yazı işleri müdürlüğü",
+    "acilim": "Mahkeme başkanları görüşme ve duruşmaları yönetir, görevlilerin düzenli çalışmasını sağlar ve her takvim yılı sonunda iş durumu raporunu bölge idare mahkemesi başkanlığına verir. Üyeler kendilerine verilen dosyaları geciktirmeden inceler, kararları yazar. Her mahkemede bir yazı işleri müdürlüğü kurulur; idari, mali ve teknik işler müdürlükleri Adalet Bakanlığınca gerekli görülen yerlerde ayrıca kurulur.",
+    "sinir": "Mahkemelerin kuruluşu ve yargı çevreleri Adalet Bakanlığınca belirlenir; bölge idare mahkemesi başkan ve üyeliklerine Hâkimler ve Savcılar Yüksek Kurulunca atama yapılır. İdari işler ile kalem hizmetlerinin yürütülmesine ilişkin yönetmeliği Adalet Bakanlığı çıkarır.",
+    "kaynak": "2576 sayılı Kanun m.2, m.3, m.10, m.11, m.12, m.14",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
   }
 ]
