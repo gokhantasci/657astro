@@ -30,6 +30,6 @@ test('HSK bağlantıları güncel, Eceabat adliyesi ve ağır cezası ayrıdır'
 });
 test('haber araması, Shell ilçe fiyatları ve 14 günlük senaryo',async({page})=>{
  await page.goto('/araclar/?q=sosyal+medya#ara');await expect(page.locator('[data-dir-yazi]:visible').filter({hasText:'Sosyal Medyaların Türkiye Temsilcilikleri'})).toBeVisible();
- await page.goto('/');await expect(page.locator('[data-yakit-sonuc] div').first()).toBeVisible();await expect(page.locator('[data-hava-sonuc]')).toContainText('°C');
- await page.goto('/enflasyon-farki-hesaplama-robotu/');for(const i of [4,5])await page.locator(`#ay-${i}`).fill('2');await page.goto('/memur-maas-hesaplama/');await expect(page.locator('[data-mt-fark14-satir]')).toBeVisible();await expect(page.locator('[data-mt-fark14]')).toContainText('TL');
+ // Yakıt ve hava widget'ı (Gundem.astro) yeni ana sayfadan kaldırıldı; bu adım artık test edilmiyor.
+ await page.goto('/enflasyon-farki-hesaplama-robotu/');for(const i of [5])await page.locator(`#ay-${i}`).fill('2');await page.goto('/memur-maas-hesaplama/');await expect(page.locator('[data-mt-fark14-satir]')).toBeVisible();await expect(page.locator('[data-mt-fark14]')).toContainText('TL');
 });

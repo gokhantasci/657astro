@@ -95,7 +95,7 @@ test.describe('657 On Parmak — Faz 1 (16 Ekran) Tasarım Prototipi', () => {
     await expect(page.locator('#inlineStage')).toBeVisible();
     const firstWord = await page.locator('#inlineTarget .mt-word').first().innerText();
     await page.locator('#inlineStage').click();
-    await page.keyboard.type(firstWord.slice(0, 2) + 'zzz');
+    await page.keyboard.type(firstWord + 'zzz'); // kelimenin tamamı + fazladan harf: kelime boyundan bağımsız olarak 'extra' oluşur
     await expect(page.locator('#inlineTarget .mt-ch.extra')).toContainText('z');
 
     // 2) Kelime Akışı (10FastFingers tarzı): boşluk ile sonraki kelimeye geçiş
