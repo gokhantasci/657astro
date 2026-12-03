@@ -11,8 +11,10 @@ const tumDosyalar = fs.readdirSync(dataDir).filter((f) => /^gys-sorular.*\.json$
 const cikmisDosyalar = tumDosyalar.filter((f) => /^gys-sorular-cikmis-\d{4}.*\.json$/.test(f));
 const oku = (f: string): GysSoru[] => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
 
+// ÜDS konu düğümleri sorulara bölüm yerine soruKimlikleri ile bağlanır; ikisi de ağaca bağlı sayılır.
 function agacBolumleri(d: GysAgacDugum, acc = new Set<string>()) {
   d.bolumler?.forEach((b) => acc.add(b));
+  (d as { soruKimlikleri?: string[] }).soruKimlikleri?.forEach((k) => acc.add('id:' + k));
   d.cocuklar?.forEach((c) => agacBolumleri(c, acc));
   return acc;
 }
@@ -38,7 +40,8 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
         const siklar = [...s.dogru, ...s.yanlis].map((x) => x.trim().toLocaleLowerCase('tr-TR'));
         expect(new Set(siklar).size, `${yer} yinelenen şık`).toBe(siklar.length);
         expect(siklar.every((x) => x.length > 0), yer).toBe(true);
-        expect(bolumler.has(s.bolum), `${yer} bolum ${s.bolum}`).toBe(true);
+        // Pasif (kalite nedeniyle yayından alınmış) kayıtlar ağaçta aranmaz.
+        if (!(s as { pasif?: boolean }).pasif) expect(bolumler.has(s.bolum) || bolumler.has('id:' + s.id), `${yer} bolum ${s.bolum}`).toBe(true);
         expect(kanunlar.has(s.kanun), `${yer} kanun ${s.kanun}`).toBe(true);
         expect(s.kaynak, yer).toMatch(/ÖDSGM/);
         expect(s.kaynak, yer).toMatch(/https:\/\/(cdn\.eba\.gov\.tr|odsgm\.meb\.gov\.tr)\//);

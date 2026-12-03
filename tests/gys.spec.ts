@@ -32,8 +32,8 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
     const zkSorular = unvanSorulari(zk, SORULAR);
     expect(yimSorular.some((s) => s.bolum === '5275:infaz')).toBe(true);
     expect(zkSorular.some((s) => s.bolum === '5275:infaz')).toBe(false);
-    expect(yimSorular.some((s) => s.id === 't7201-07')).toBe(true);
-    expect(zkSorular.some((s) => s.id === 't7201-07')).toBe(true);
+    expect(yimSorular.some((s) => s.id === 't7201-12')).toBe(true);
+    expect(zkSorular.some((s) => s.id === 't7201-12')).toBe(true);
   });
 
   test('ağırlıklı kitapçık ve dönemsel hata filtreleri doğru çalışır', () => {
@@ -43,7 +43,7 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
 
     const hatalar = {
       't7201-01': { soruId: 't7201-01', tarih: '2026-11-24', hataSayisi: 3, sonDogru: false },
-      't7201-07': { soruId: 't7201-07', tarih: '2026-11-10', hataSayisi: 1, sonDogru: false },
+      't7201-12': { soruId: 't7201-12', tarih: '2026-11-10', hataSayisi: 1, sonDogru: false },
     };
     expect(hataliSorulariGetir(hatalar, SORULAR, 'gunluk', '2026-11-24').map((s) => s.id)).toEqual(['t7201-01']);
     expect(hataliSorulariGetir(hatalar, SORULAR, 'encok', '2026-11-24')[0].id).toBe('t7201-01');
@@ -155,9 +155,9 @@ test.describe('gys.657.com.tr dizin sayfaları ve site haritası', () => {
     await page.locator('[data-gys-konu-ara]').fill('tebligat');
     await expect(page.locator('[data-gys-konu]:visible')).not.toHaveCount(konular.length);
 
-    await page.goto('/gys-app/soru/t7201-07/');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://gys.657.com.tr/soru/t7201-07/');
-    await expect(page.locator('h1')).toContainText('Elektronik yolla tebligat');
+    await page.goto('/gys-app/soru/t7201-12/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://gys.657.com.tr/soru/t7201-12/');
+    await expect(page.locator('h1')).toContainText('Tebligat Kanunu m.11');
     await expect(page.locator('.gys-statik-siklar li')).toHaveCount(5);
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(ld.some((x) => x.includes('"Quiz"') && x.includes('acceptedAnswer'))).toBe(true);
@@ -168,7 +168,7 @@ test.describe('gys.657.com.tr dizin sayfaları ve site haritası', () => {
 
     await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
     await expect(page.locator('h1')).toContainText('Yazı İşleri Müdürü');
-    await expect(page.locator('aside a[href="/?secim=yazi-isleri-muduru&baslat=1"]')).toBeVisible();
+    await expect(page.locator('aside a[href$="/?secim=yazi-isleri-muduru&baslat=1"]')).toBeVisible();
 
     const harita = await (await request.get('/gys-app/sitemap.xml')).text();
     expect(harita).toContain('<loc>https://gys.657.com.tr/soru/t7201-01/</loc>');
