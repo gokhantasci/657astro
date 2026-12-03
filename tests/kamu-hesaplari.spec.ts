@@ -36,8 +36,8 @@ test('İLKSAN: 120 ay şartı, 25 ve 26 yıl sınırında 2026 yöntemi',()=>{
 test('bileşik enflasyon: negatif ay ve yüzde yüz sınırı',()=>{
  const sifir={enf0:0,enf1:0,enf2:0,enf3:0,enf4:0,enf5:0};
  expect(hesap('enflasyon-orani',{...sifir,enf0:10,enf1:-10}).deger).toBe(-1);
- // Varsayılanlar ortak enflasyon kaydından gelir: Temmuz–Eylül 2026 resmî oranları 1,78 + 1,84 + 1,84; (1,0178·1,0184·1,0184−1) = %5,56.
- expect(hesap('enflasyon-orani').deger).toBe(8.28);
+ // Varsayılanlar ortak enflasyon kaydından gelir: Temmuz–Kasım 2026 resmî oranları 1,78; 1,84; 1,84; 2,58; 1,11 → (1,0178·1,0184·1,0184·1,0258·1,0111−1) = %9,4854.
+ expect(hesap('enflasyon-orani').deger).toBe(9.49);
  expect(()=>hesap('enflasyon-orani',{enf0:-100})).toThrow();
 });
 test('muhtar: asgari ücret tabanı ve taban üstündeki ödenek',()=>{

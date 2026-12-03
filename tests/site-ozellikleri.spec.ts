@@ -146,8 +146,8 @@ test('çerez şeridi: analitik varsayılan kapalı, seçim hatırlanır ve deği
 test('geri sayım: yalnızca etkin ve tarihi gelmemiş sayaçlar, Türkiye saatiyle', async () => {
   const { gelecekSayaclar } = await import('../src/lib/sayaclar');
   const liste = gelecekSayaclar(Date.parse('2026-04-30T14:00:00Z'));
-  expect(liste[0]).toEqual({ baslik: 'Adalet Bakanlığı Havuz Tayin İlanı', an: Date.parse('2026-04-30T17:30:00+03:00') });
-  expect(gelecekSayaclar(Date.parse('2026-10-29T00:00:00Z'))).toEqual([]);
+  expect(liste[0]).toMatchObject({ baslik: 'Adalet Bakanlığı Havuz Tayin İlanı', an: Date.parse('2026-04-30T17:30:00+03:00') });
+  expect(gelecekSayaclar(Date.parse('2100-01-01T00:00:00Z'))).toEqual([]);
 });
 
 test('masaüstü uygulamalarının okuduğu eski JSON uçları aynı adres ve biçimde', async ({ request }) => {

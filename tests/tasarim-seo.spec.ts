@@ -37,6 +37,6 @@ for(const theme of ['light','dark'])for(const width of [320,375,414,768,1440])te
  for(const path of ['/',yazi,'/araclar/','/memur-maas-hesaplama/','/kurum-haberleri/personel/','/dpb-gorusleri/dpb_mutalaa_ozel/']){
   await page.goto(path);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),path).toBeLessThanOrEqual(1);
-  if(path==='/'){await expect(page.locator('#duyurular')).toHaveCount(1);await expect(page.locator('.home-duyuru')).toHaveCount(4);expect(await page.locator('.news li').count()).toBeLessThanOrEqual(5);await expect(page.locator('.yazi-slider__kapak-yok')).toHaveCount(0);}
+  if(path==='/'){await expect(page.locator('#duyurular')).toHaveCount(1);await expect(page.locator('.home-duyuru')).toHaveCount(5);expect(await page.locator('.news li').count()).toBeLessThanOrEqual(5);await expect(page.locator('.yazi-slider__kapak-yok')).toHaveCount(0);}
  }
 });

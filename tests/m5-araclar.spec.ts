@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 const SAYFALAR = [
-  { yol: '/on-parmak/dersler/', baslik: /On Parmak/i },
+  { yol: '/on-parmak/dersler/', baslik: /Klavye dersleri|On Parmak/i },
   { yol: '/hizli-okuma/', baslik: /Hızlı Okuma/i },
-  { yol: '/hesaplamalar/', baslik: /Hesaplamalar/i },
+  { yol: '/hesaplamalar/', baslik: /Hesaplama Araçları|Hesaplamalar/i },
   { yol: '/qr-kod-olusturma/', baslik: /QR Kod/i },
   { yol: '/bulmaca/', baslik: /Bulmaca/i },
   { yol: '/tarihte-bugun/', baslik: /Tarihte Bugün/i },
@@ -53,10 +53,10 @@ test.describe('M5 Bilişim port modülleri — temel yükleme ve taşma kontrol�
 test.describe('M5 Bilişim port modülleri — etkileşim testleri', () => {
   test('On Parmak Dersleri: F/Q geçişi ve harf yazma ilerlemesi', async ({ page }) => {
     await page.goto('/on-parmak/dersler/');
-    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(19);
+    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
     await expect(page.locator('[data-d-seviyeler] .dr-sev')).toHaveCount(3);
     await page.locator('[data-d-duzen="q"]').click();
-    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(19);
+    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
 
     const ilkHarf = await page.locator('[data-d-hedef] .dr-ch--cur').textContent();
     expect(ilkHarf).toBeTruthy();
@@ -97,8 +97,8 @@ test.describe('M5 Bilişim port modülleri — etkileşim testleri', () => {
     await page.goto('/hesaplamalar/vki/');
     await expect(page.locator('[data-gunluk-ana]')).toHaveText('23,5 kg/m²');
     await page.goto('/hesaplamalar/kelime-sayaci/');
-    await page.getByRole('textbox', { name: 'Sayılacak metin' }).fill('Adalet mülkün temelidir.');
-    await expect(page.locator('[data-gunluk-ana]')).toHaveText('3 kelime');
+    await page.locator('#dil-girdi').fill('Adalet mülkün temelidir.');
+    await expect(page.locator('[data-dil-metrik]').first()).toHaveText('3');
   });
 
   test('Bulmaca: Wordle, Hukuk Terimi ve 8x8 Kelime Avı çalışır', async ({ page }) => {

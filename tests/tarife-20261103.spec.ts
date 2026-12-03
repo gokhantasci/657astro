@@ -23,5 +23,5 @@ test('yerel ekranda işlem tarihi eski/yeni tarifeyi seçer; Ekim oranı kilitli
  await tarih('2026-11-02');await expect(page.locator('[data-hy-ana]')).toHaveText('45.000,00 TL');
  await tarih('2026-11-03');await expect(page.locator('[data-hy-ana]')).toHaveText('62.000,00 TL');
  await page.goto('/enflasyon-farki-hesaplama-robotu/');await expect(page.locator('#ay-3')).toHaveValue('2,58');await expect(page.locator('#ay-3')).toHaveAttribute('readonly','');
- await expect(page.locator('#ay-3-not')).toContainText('Resmî, endeks');await expect(page.locator('#ay-4')).toBeEditable();
+ await expect(page.locator('#ay-3-not')).toContainText('Resmî, endeks');await expect(page.locator('#ay-4')).toHaveAttribute('readonly','');await expect(page.locator('#ay-5')).toBeEditable();
 });

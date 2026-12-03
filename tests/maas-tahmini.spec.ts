@@ -24,7 +24,7 @@ test('net maaş yeniden hesaplanır; yeni yılda matrah sıfırlanır',()=>{
 });
 test('enflasyon senaryosu maaş sayfasına taşınır ve kişisel form değişince yenilenir',async({page})=>{
  await page.goto('/enflasyon-farki-hesaplama-robotu/');
- for(const i of [4,5])await page.locator(`#ay-${i}`).fill('2');
+ for(const i of [5])await page.locator(`#ay-${i}`).fill('2');
  const zam=await page.locator('[data-e="kumulatif"]').textContent();
  await page.goto('/memur-maas-hesaplama/');
  await expect(page.locator('[data-mt-zam]')).toHaveText(zam!);
@@ -47,7 +47,7 @@ test('güncel unvan sayfası aynı senaryoyu iki profile uygular; arşiv korunur
  await expect(page.locator('[data-mt-kidemli]')).toContainText('TL');
  const initial=await page.locator('[data-mt-net]').textContent();
  await page.goto('/enflasyon-farki-hesaplama-robotu/');
- for(const i of [4,5])await page.locator(`#ay-${i}`).fill('2');
+ for(const i of [5])await page.locator(`#ay-${i}`).fill('2');
  await page.goto('/zabit-katibi-maasi-2026/');
  await expect(page.locator('[data-mt-net]')).not.toHaveText(initial!);
  await page.goto('/zabit-katibi-maasi-2025/');

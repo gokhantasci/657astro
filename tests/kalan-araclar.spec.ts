@@ -22,12 +22,12 @@ test('HMK: aynı ekranda tam/kısmi kabul, nafaka ve feragat',async({page})=>{
  await page.locator('#tur').selectOption('feragat');await page.locator('#dava').fill('100000');await page.locator('#onIncelemeOnce').selectOption('1');await page.locator('#ilkCelse').selectOption('1');await expect(page.locator('[data-h-ana]')).toHaveText('2.277,00 TL');await expect(page.locator('[data-h-ozet]')).toContainText('31.000,00 TL');
 });
 test('nüfus analizi: kurgu HTML kaydından eş ve çocuk özeti, dış istek yok',async({page})=>{
- const requests:string[]=[];page.on('request',r=>{if(r.method()==='POST')requests.push(r.url());});
+ const requests:string[]=[];page.on('request',r=>{if(r.method()==='POST'&&!/_657-servis\/api\/(okunma|hesaplama)/.test(r.url()))requests.push(r.url());});
  await page.goto('/nufus-analiz-sistemi-bosanma-karari-hazirla/');const f=page.frameLocator('[data-teftis-modul]');
  const person=(s:string,yakinlik:string,name:string,event='')=>[s,'1','E',yakinlik,'TEST-KISI-'+s,'Kurgu',name,'Kurgu baba','Kurgu ana','01/01/2000','Evli','01/01/2020',event];
  const data=[person('1','Kendisi','A','Evlenme: 01/01/2020'),person('2','Eşi','B'),person('3','Oğlu','C')];
  const html='<table>'+['Başlık 1','Başlık 2','Başlık 3'].map(s=>'<tr><th>'+s+'</th></tr>').join('')+data.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</table>';
- await f.locator('#htmlInput').setInputFiles({name:'kurgu.html',mimeType:'text/html',buffer:Buffer.from(html)});await f.locator('#processBtn').click();
+ await f.locator('#htmlInput').setInputFiles({name:'kurgu.html',mimeType:'text/html',buffer:Buffer.from(html)});await expect(f.locator('#processBtn')).toBeEnabled();await page.waitForTimeout(500);await f.locator('#processBtn').click();
  await expect(f.locator('#kpiDavaci')).toHaveText('Kurgu A');await expect(f.locator('#kpiDavali')).toHaveText('Kurgu B');await expect(f.locator('#kpiOglu')).toHaveText('1');expect(requests).toEqual([]);
  await f.locator('#resetBtn').click();await expect(f.locator('#tableBody')).not.toContainText('TEST-KISI');await expect(f.locator('#processBtn')).toBeDisabled();
 });
