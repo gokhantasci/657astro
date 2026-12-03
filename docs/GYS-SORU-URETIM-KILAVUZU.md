@@ -16,6 +16,8 @@ Bu dosya, herhangi bir yapay zeka ajanına *"Bu kılavuzu ve ilgili mevzuat metn
    - `cikmis-benzeri`: Geçmiş PGM/CTE (ANKÜSEM/MEB) veya İcra MY (ÖSYM) sınav kalıplarını esas alan özgün soru.
 4. **5 Zorluk Seviyesi (`seviye`):**
    - `kolay` (temel tanım/süre) · `orta` (standart GYS düzeyi) · `zor` (istisna/çeldirici ağırlıklı) · `akademik` (doktrin + iç içe madde yorumu) · `dip` (en ince fıkra/bent/genelge detayı; bu seviyeyi tam yapan sınavda soru kaçırmaz).
+5. **Bağlamsız Madde / Geçici Madde Ezberi Yasağı:** Hiçbir soru adayı madde ya da `Geçici Madde` numarasını ezbere bilmeye zorlayamaz. *"2577 sayılı İYUK m. Geçici Madde 2 hükmüne göre ... “Kararın Resmî Gazete’de yayımlanmasından başlayarak [___] sonra”"* gibi konusu belirsiz, cümleden kopuk boşluk soruları yasaktır; sorunun hangi hukuki işlem, merci veya konu hakkında olduğu (cevabı ele vermeden) açıkça yazılmalı, ayrıca resmî ÖDSGM biçimi (`- - - -`, `**koyu**`, `__altı çizili__`) uygulanmalıdır. (Ayrıntılı örnekler: `docs/gys-soru-uretim-rehberi.md`.)
+6. **Psikometrik Kalite, %85 Eşiği ve Çoklu-Ajan Not Zinciri:** Sorular akademik (Haladyna & Bloom), AÖF, ÖSYM (İcra Müdürlüğü) ve MEB (ÖDSGM GYS) ilkelerine göre **100 puanlık rubrikle** (Mevzuat `35`, Kök/Bağlam `25`, Çeldirici `25`, Tipografi/İzlenebilirlik `15`) puanlanır. Güven skoru **`< 85`** olan sorular otomatik olarak ajan inceleme kuyruğuna düşer ve **`>= 85`** eşiğine ulaşana dek havuzda **`pasif: true`** olarak kullanıcıdan gizlenir. İnceleyen her ajan önceki notları okur ve çözdüğü notların üstünü (`cozuldu: true`, `~~...~~`) çizerek iz bırakır.
 
 ---
 
@@ -80,3 +82,7 @@ Her soru üretiminden sonra aşağıdaki doğrulama betiği çalıştırılmalı
 ```powershell
 node scripts/gys-dogrula.mjs
 ```
+
+## Konu sınırı (K17)
+
+Soru, bağlı olduğu bölümün kapsamı dışındaki maddeden üretilemez; kısım/bölüm sınırları `src/data/gys-kapsam.json` ile tanımlanır, ihlal K17 hatasıyla soruyu pasif yapar. Ayrıntı: `docs/gys-soru-uretim-rehberi.md`.

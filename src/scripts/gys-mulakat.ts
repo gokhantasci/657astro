@@ -1,23 +1,25 @@
 import { karistir } from '../lib/gys-motor';
+import { mulakatSoruKimligi } from '../lib/gys-calisma';
 import { kartDestesiKur, type DesteKarti } from './gys-kart-destesi';
 
 type MulakatKaydi = { id: string; s: string; c: string; m: number };
 
 const STORE_KEY = '657:gys-mulakat-durum:v1';
 
-function durumOku(): { bildim: string[]; tekrar: string[] } {
+function durumOku(): { bildim: string[]; tekrar: string[]; sayilan: string[] } {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     return {
       bildim: Array.isArray(raw.bildim) ? raw.bildim : [],
       tekrar: Array.isArray(raw.tekrar) ? raw.tekrar : [],
+      sayilan: Array.isArray(raw.sayilan) ? raw.sayilan : [],
     };
   } catch {
-    return { bildim: [], tekrar: [] };
+    return { bildim: [], tekrar: [], sayilan: [] };
   }
 }
 
-function durumKaydet(d: { bildim: string[]; tekrar: string[] }) {
+function durumKaydet(d: { bildim: string[]; tekrar: string[]; sayilan: string[] }) {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(d));
   } catch { /* geç */ }
@@ -27,7 +29,7 @@ function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
 }
 
-export function mulakatPaneliniBagla(root: HTMLElement) {
+export function mulakatPaneliniBagla(root: HTMLElement, secenek: { degerlendir?: (soruId: string, bildim: boolean) => void } = {}) {
   const panel = root.querySelector<HTMLElement>('[data-gys-panel="mulakat"]');
   if (!panel) return { yukle: () => {} };
 
@@ -51,9 +53,25 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
   const durum = durumOku();
   const bildimSet = new Set(durum.bildim);
   const tekrarSet = new Set(durum.tekrar);
+  // Çözülen soru olarak sayılmış kartlar: geri alıp yeniden değerlendirmek aynı kartı ikinci kez saymaz.
+  const sayilanSet = new Set(durum.sayilan.length ? durum.sayilan : [...durum.bildim, ...durum.tekrar]);
+
+  /** Kartın ilk değerlendirmesi çözülen soru sayılır; sonradan fikir değiştirmek sayıyı artırmaz. */
+  function degerlendir(id: string, bildim: boolean) {
+    const ilk = !sayilanSet.has(id);
+    sayilanSet.add(id);
+    if (bildim) {
+      bildimSet.add(id);
+      tekrarSet.delete(id);
+    } else {
+      tekrarSet.add(id);
+      bildimSet.delete(id);
+    }
+    if (ilk) secenek.degerlendir?.(mulakatSoruKimligi(id), bildim);
+  }
 
   function kaydet() {
-    durumKaydet({ bildim: [...bildimSet], tekrar: [...tekrarSet] });
+    durumKaydet({ bildim: [...bildimSet], tekrar: [...tekrarSet], sayilan: [...sayilanSet] });
     if (elBildimSayi) elBildimSayi.textContent = String(bildimSet.size);
     if (elTekrarSayi) elTekrarSayi.textContent = String(tekrarSet.size);
   }
@@ -104,13 +122,7 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
       baslik: 'Mülakat Kart Destesi (Sağa: Bildim · Sola: Tekrar)',
       onKarar: (kart, bildim) => {
         const hamId = kart.id.replace(/^mul:/, '');
-        if (bildim) {
-          bildimSet.add(hamId);
-          tekrarSet.delete(hamId);
-        } else {
-          tekrarSet.add(hamId);
-          bildimSet.delete(hamId);
-        }
+        degerlendir(hamId, bildim);
         kaydet();
         ciz();
       },
@@ -166,15 +178,9 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
     elKartAlan.querySelectorAll<HTMLButtonElement>('[data-mul-isaret]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id || '';
-        if (btn.dataset.mulIsaret === 'bildim') {
-          bildimSet.add(id);
-          tekrarSet.delete(id);
-          btn.textContent = '✓ Kaydedildi';
-        } else {
-          tekrarSet.add(id);
-          bildimSet.delete(id);
-          btn.textContent = '↻ Tekrar Listesinde';
-        }
+        const bildim = btn.dataset.mulIsaret === 'bildim';
+        degerlendir(id, bildim);
+        btn.textContent = bildim ? '✓ Kaydedildi' : '↻ Tekrar Listesinde';
         kaydet();
       });
     });
@@ -221,13 +227,7 @@ export function mulakatPaneliniBagla(root: HTMLElement) {
     elListe.querySelectorAll<HTMLButtonElement>('[data-mul-l-isaret]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id || '';
-        if (btn.dataset.mulLIsaret === 'bildim') {
-          bildimSet.add(id);
-          tekrarSet.delete(id);
-        } else {
-          tekrarSet.add(id);
-          bildimSet.delete(id);
-        }
+        degerlendir(id, btn.dataset.mulLIsaret === 'bildim');
         kaydet();
         ciz();
       });

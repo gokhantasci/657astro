@@ -1,0 +1,968 @@
+[
+  {
+    "id": "uds-konu-muh-ee-001",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yüksek gerilim · korona olayı",
+    "surum": "2025-08-20",
+    "kaynak": "Yüksek gerilim · korona olayı (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Yüksek gerilim iletim hatlarında görülen korona olayı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "İletken yüzeyindeki elektrik alan şiddetinin havanın dielektrik dayanımını aşması sonucu iletken çevresinde havanın kısmen iyonlaşması"
+    ],
+    "yanlis": [
+      "İletkenin aşırı akım nedeniyle ısınarak erimesi",
+      "Faz iletkeninin doğrudan toprakla teması sonucu oluşan kısa devre",
+      "İki faz iletkeninin rüzgârla birbirine çarpması",
+      "Transformatör nüvesinde oluşan histerezis kaybı"
+    ],
+    "aciklama": "Korona, iletken yüzeyinde elektrik alan şiddeti havanın dielektrik dayanımını aştığında iletken çevresinde havanın kısmi iyonlaşmasıdır; güç kaybına, radyo parazitine ve işitilebilir gürültüye yol açar.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-ee-002",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Yüksek gerilim · parafudr",
+    "surum": "2025-08-20",
+    "kaynak": "Yüksek gerilim · parafudr (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Yüksek gerilim tesislerinde parafudrun (ani aşırı gerilim koruma elemanı) temel görevi aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Yıldırım ve anahtarlama kaynaklı geçici aşırı gerilimleri toprağa ileterek teçhizatı korumak"
+    ],
+    "yanlis": [
+      "Hattaki gerilimi sürekli olarak yükseltmek",
+      "Güç faktörünü düzeltmek",
+      "Hat akımını sabit tutmak",
+      "Frekansı kararlı hâle getirmek"
+    ],
+    "aciklama": "Parafudr, normal işletme geriliminde yüksek empedanslı kalır; geçici aşırı gerilimlerde iletime geçerek akımı toprağa aktarır ve yalıtımı korur.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-ee-003",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "zor",
+    "tur": "kavram",
+    "madde": "Yüksek gerilim · izolatör zinciri",
+    "surum": "2025-08-20",
+    "kaynak": "Yüksek gerilim · izolatör zinciri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Yüksek gerilim hatlarında askı izolatör zincirinde gerilim dağılımı için aşağıdakilerden hangisi doğrudur?",
+    "dogru": [
+      "Gerilim zincir boyunca eşit dağılmaz; iletkene en yakın izolatör elemanı en yüksek gerilimi taşır"
+    ],
+    "yanlis": [
+      "Gerilim tüm elemanlara tam eşit dağılır",
+      "En yüksek gerilimi travers tarafındaki eleman taşır",
+      "Gerilim yalnızca ortadaki elemanda toplanır",
+      "Zincirdeki eleman sayısı gerilim dağılımını hiç etkilemez"
+    ],
+    "aciklama": "İzolatör elemanlarının toprağa ve iletkene karşı kaçak kapasiteleri nedeniyle gerilim eşit dağılmaz; iletkene en yakın eleman en çok zorlanır, bu nedenle gerilim dağılımını düzeltmek için halka ve koruma boynuzu kullanılır.",
+    "guven": 97
+  },
+  {
+    "id": "uds-konu-muh-ee-004",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Elektrik makineleri · asenkron motor kayması",
+    "surum": "2025-08-20",
+    "kaynak": "Elektrik makineleri · asenkron motor kayması (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Senkron hızı 1500 dev/dk olan bir asenkron motorun rotoru 1440 dev/dk ile dönmektedir. Bu motorun kayması yüzde kaçtır?",
+    "dogru": [
+      "%4"
+    ],
+    "yanlis": [
+      "%2",
+      "%3",
+      "%6",
+      "%40"
+    ],
+    "aciklama": "Kayma s = (ns − n) / ns = (1500 − 1440) / 1500 = 0,04 yani %4 olur.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-ee-005",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Elektrik makineleri · transformatör",
+    "surum": "2025-08-20",
+    "kaynak": "Elektrik makineleri · transformatör (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Primer sarım sayısı 1000, sekonder sarım sayısı 100 olan ideal bir transformatörün primerine 220 V uygulanırsa sekonder gerilimi kaç volt olur?",
+    "dogru": [
+      "22 V"
+    ],
+    "yanlis": [
+      "2,2 V",
+      "220 V",
+      "2200 V",
+      "110 V"
+    ],
+    "aciklama": "İdeal transformatörde U1/U2 = N1/N2 olduğundan U2 = 220 × 100 / 1000 = 22 V olur.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-ee-006",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Elektrik makineleri · seri uyarmalı DA motoru",
+    "surum": "2025-08-20",
+    "kaynak": "Elektrik makineleri · seri uyarmalı DA motoru (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Seri uyarmalı bir doğru akım motoru yüksüz çalıştırılırsa aşağıdakilerden hangisi gerçekleşir?",
+    "dogru": [
+      "Hız tehlikeli ölçüde artar ve motor kaçabilir"
+    ],
+    "yanlis": [
+      "Motor durur",
+      "Hız sabit kalır",
+      "Akım sonsuza çıkar ve motor sıfır hızda döner",
+      "Sargılar yalıtkan hâle gelir"
+    ],
+    "aciklama": "Yüksüz çalışmada armatür akımı ve dolayısıyla uyarma akısı çok azalır; hız ters orantılı olarak çok yükselir. Bu nedenle seri motorlar yüksüz bırakılmaz.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-ee-007",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Güç elektroniği · köprü doğrultucu",
+    "surum": "2025-08-20",
+    "kaynak": "Güç elektroniği · köprü doğrultucu (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Tek fazlı tam dalga kontrolsüz köprü doğrultucuda kaç adet diyot kullanılır?",
+    "dogru": [
+      "4"
+    ],
+    "yanlis": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "aciklama": "Tek fazlı tam dalga köprü doğrultucuda dört diyot, her yarım periyotta ikişer diyot iletimde olacak biçimde köprü şeklinde bağlanır.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-ee-008",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Güç elektroniği · tristör",
+    "surum": "2025-08-20",
+    "kaynak": "Güç elektroniği · tristör (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Bir tristörün iletime geçmesi için aşağıdaki koşullardan hangisi gerekir?",
+    "dogru": [
+      "Anot katoda göre pozitif iken gate ucuna uygun bir tetikleme darbesi uygulanması"
+    ],
+    "yanlis": [
+      "Anot katoda göre negatif iken gate ucuna sürekli gerilim verilmesi",
+      "Yalnızca katot ucuna gerilim uygulanması",
+      "Gate ucunun toprağa bağlanması",
+      "Anot ile katodun kısa devre edilmesi"
+    ],
+    "aciklama": "Tristör ileri yönde kutuplanmışken (anot pozitif) gate darbesiyle iletime geçer; iletime geçtikten sonra tutma akımının altına düşmedikçe gate sinyali olmasa da iletimde kalır.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-ee-009",
+    "kanun": "uds",
+    "bolum": "uds:muh-ee",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Güç elektroniği · konvertör türleri",
+    "surum": "2025-08-20",
+    "kaynak": "Güç elektroniği · konvertör türleri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Bir doğru gerilimi farklı değerde bir doğru gerilime dönüştüren güç elektroniği devresi aşağıdakilerden hangisidir?",
+    "dogru": [
+      "DA-DA konvertör (kıyıcı)"
+    ],
+    "yanlis": [
+      "Doğrultucu",
+      "Evirici (inverter)",
+      "AA-AA gerilim ayarlayıcı",
+      "Frekans çevirici (cycloconverter)"
+    ],
+    "aciklama": "Doğrultucu AA’yı DA’ya, evirici DA’yı AA’ya dönüştürür; DA gerilimin seviyesini değiştiren devre DA-DA konvertör (kıyıcı) olarak adlandırılır.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-insaat-010",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı teknolojileri · paspayı",
+    "surum": "2025-08-20",
+    "kaynak": "Yapı teknolojileri · paspayı (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Betonarme elemanlarda paspayı (beton örtü tabakası) bırakılmasının temel amacı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Donatıyı korozyondan ve yangın etkisinden korumak ve donatı ile beton arasındaki aderansı sağlamak"
+    ],
+    "yanlis": [
+      "Betonun priz süresini kısaltmak",
+      "Eleman ağırlığını artırmak",
+      "Donatı çapını küçültmek",
+      "Betonun rengini koruma altına almak"
+    ],
+    "aciklama": "Paspayı, donatının dış etkilerden (nem, korozyon, yangın) korunmasını ve betonla birlikte çalışmasını sağlayan örtü tabakasıdır.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-insaat-011",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Yapı teknolojileri · beton kürü",
+    "surum": "2025-08-20",
+    "kaynak": "Yapı teknolojileri · beton kürü (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Taze beton döküldükten sonra yapılan kür işleminin amacı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Betonun hidratasyonunun sürmesi için yeterli nem ve sıcaklıkta tutulması ve erken dönemde su kaybının önlenmesi"
+    ],
+    "yanlis": [
+      "Betonun hemen kurutularak sertleştirilmesi",
+      "Betona ek çimento eklenmesi",
+      "Kalıpların aynı gün sökülmesi",
+      "Betonun donatıdan ayrılması"
+    ],
+    "aciklama": "Kür, çimentonun hidratasyonunun tamamlanabilmesi için betonun nemli ve uygun sıcaklıkta tutulmasıdır; yetersiz kür çatlak ve dayanım kaybına yol açar.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-insaat-012",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı teknolojileri · dıştan ısı yalıtımı",
+    "surum": "2025-08-20",
+    "kaynak": "Yapı teknolojileri · dıştan ısı yalıtımı (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Yapılarda ısı yalıtımının dış yüzeyde (dıştan yalıtım) uygulanmasının üstün yanı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Isı köprülerini azaltması ve taşıyıcı kütlenin ısıl depolama özelliğinden yararlanılmasını sağlaması"
+    ],
+    "yanlis": [
+      "Taşıyıcı sistemin dayanımını artırması",
+      "Betonarme donatısına gerek bırakmaması",
+      "Zemin oturmasını önlemesi",
+      "Yapının ağırlığını artırması"
+    ],
+    "aciklama": "Dıştan yalıtımda ısı köprüleri azalır, yapı kütlesi yalıtımın içinde kaldığı için ısıl atalet avantajı sağlanır ve yoğuşma riski düşer.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-insaat-013",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Şantiye · hakediş",
+    "surum": "2025-08-20",
+    "kaynak": "Şantiye · hakediş (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "İnşaat işlerinde hakediş aşağıdakilerden hangisini ifade eder?",
+    "dogru": [
+      "Yüklenicinin belirli bir dönemde gerçekleştirdiği iş miktarına göre ödenecek bedelin hesaplanarak belgelenmesi"
+    ],
+    "yanlis": [
+      "Yapı ruhsatının alınması",
+      "Zemin etüdünün hazırlanması",
+      "Şantiyenin kapatılması",
+      "Proje çiziminin onaylanması"
+    ],
+    "aciklama": "Hakediş, yüklenicinin yaptığı işlerin yer aldığı iş ilerleme dönemine göre ödenecek bedelin hesaplandığı ödeme belgesidir.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-insaat-014",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Şantiye · beton vibratörü",
+    "surum": "2025-08-20",
+    "kaynak": "Şantiye · beton vibratörü (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Betonarme döküm sırasında beton vibratörü kullanılmasının amacı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Betonun sıkışmasını sağlayarak içindeki hava boşluklarını gidermek ve donatı çevresini iyi sarmasını sağlamak"
+    ],
+    "yanlis": [
+      "Betonun priz süresini uzatmak",
+      "Betona su eklemek",
+      "Betonun renk dağılımını değiştirmek",
+      "Donatıyı yerinden oynatmak"
+    ],
+    "aciklama": "Vibratör, taze betonu sıkıştırarak hava boşluklarını giderir; böylece beton daha yoğun ve dayanımlı olur, donatıyı tam sarar.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-insaat-015",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Şantiye · yüksekte çalışma",
+    "surum": "2025-08-20",
+    "kaynak": "Şantiye · yüksekte çalışma (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Şantiyede yüksekte çalışmada düşme riskine karşı koruma tedbirleri sıralamasında aşağıdakilerden hangisi önceliklidir?",
+    "dogru": [
+      "Korkuluk ve ağ gibi kolektif koruma önlemleri"
+    ],
+    "yanlis": [
+      "Yalnızca kişisel koruyucu donanım",
+      "Uyarı levhası asmak",
+      "Çalışma saatini kısaltmak",
+      "İşçiyi eğitimsiz çalıştırmak"
+    ],
+    "aciklama": "İş sağlığı ve güvenliğinde kolektif koruma önlemleri kişisel korunmaya göre önceliklidir; kişisel donanım, kolektif önlemlerin yeterli olmadığı durumlarda tamamlayıcıdır.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-insaat-016",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Yapı yönetimi · metraj",
+    "surum": "2025-08-20",
+    "kaynak": "Yapı yönetimi · metraj (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "İnşaat işlerinde metraj çalışmasının amacı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "İş kalemlerinin miktarlarını (m², m³, kg gibi) hesaplamak"
+    ],
+    "yanlis": [
+      "Zemin taşıma gücünü bulmak",
+      "İşçi maaşlarını belirlemek",
+      "İmar planını değiştirmek",
+      "Binanın deprem bölgesini belirlemek"
+    ],
+    "aciklama": "Metraj, projeden hareketle yapılacak iş kalemlerinin miktarlarının hesaplanmasıdır; maliyet ve keşif çalışmasının temelini oluşturur.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-muh-insaat-017",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı yönetimi · birim fiyat",
+    "surum": "2025-08-20",
+    "kaynak": "Yapı yönetimi · birim fiyat (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Birim fiyat aşağıdakilerden hangisini ifade eder?",
+    "dogru": [
+      "Bir iş kaleminin birim miktarının malzeme, işçilik, makine, genel gider ve kâr dâhil bedeli"
+    ],
+    "yanlis": [
+      "İşçi ücretleri ile sigorta primleri toplamı",
+      "Projenin tamamının toplam yüklenici bedeli",
+      "Arsa ve kamulaştırma bedeli",
+      "Malzeme nakliye ve depolama gideri"
+    ],
+    "aciklama": "Birim fiyat, iş kaleminin ölçü birimi başına maliyetini (malzeme, işçilik, makine, genel gider ve kâr) verir; keşif bedeli miktar ile birim fiyatın çarpımından bulunur.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-muh-insaat-018",
+    "kanun": "uds",
+    "bolum": "uds:muh-insaat",
+    "seviye": "zor",
+    "tur": "kavram",
+    "madde": "Yapı yönetimi · kritik yol yöntemi",
+    "surum": "2025-08-20",
+    "kaynak": "Yapı yönetimi · kritik yol yöntemi (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Kritik yol yöntemine (CPM) göre kritik faaliyetler için aşağıdakilerden hangisi doğrudur?",
+    "dogru": [
+      "Bolluk (float) süreleri sıfırdır ve gecikmeleri proje süresini doğrudan uzatır"
+    ],
+    "yanlis": [
+      "Bolluk süreleri en büyüktür",
+      "Gecikseler de proje süresi değişmez",
+      "Yalnızca en kısa süren faaliyetlerdir",
+      "Proje ağında yer almazlar"
+    ],
+    "aciklama": "Kritik yol, proje süresini belirleyen en uzun faaliyet dizisidir; üzerindeki faaliyetlerin bolluğu sıfırdır, herhangi birindeki gecikme proje bitişini aynı oranda öteler.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-mimar-019",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi · Mimar Sinan",
+    "surum": "2025-08-20",
+    "kaynak": "Mimarlık tarihi · Mimar Sinan (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Mimar Sinan’ın “ustalık eseri” olarak kabul edilen yapı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Edirne Selimiye Camii"
+    ],
+    "yanlis": [
+      "Şehzade Camii",
+      "Süleymaniye Camii",
+      "Sultanahmet Camii",
+      "Yeşil Cami"
+    ],
+    "aciklama": "Sinan kendi ifadesiyle Şehzade Camii’ni çıraklık, Süleymaniye’yi kalfalık, Edirne Selimiye’yi ustalık eseri olarak nitelemiştir.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-mimar-020",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi · Ayasofya",
+    "surum": "2025-08-20",
+    "kaynak": "Mimarlık tarihi · Ayasofya (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Bizans döneminde inşa edilen Ayasofya’nın mimarları aşağıdakilerden hangileridir?",
+    "dogru": [
+      "Anthemios ve Isidoros"
+    ],
+    "yanlis": [
+      "Sinan ve Davut Ağa",
+      "Vitruvius ve Palladio",
+      "Brunelleschi ve Alberti",
+      "Mehmet Ağa ve Kasım Ağa"
+    ],
+    "aciklama": "Ayasofya, İmparator Iustinianos döneminde (532-537) Trallesli Anthemios ve Miletoslu Isidoros tarafından inşa edilmiştir.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-mimar-021",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi · Gotik mimari",
+    "surum": "2025-08-20",
+    "kaynak": "Mimarlık tarihi · Gotik mimari (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Aşağıdakilerden hangisi Gotik mimarlığın temel yapısal özelliklerinden biridir?",
+    "dogru": [
+      "Sivri kemer, nervürlü tonoz ve uçan payanda"
+    ],
+    "yanlis": [
+      "Yarım daire kemer ve kalın duvar",
+      "Kubbeli merkezî plan ve pandantif",
+      "Düz lentolu kolon sıraları",
+      "Sadece ahşap taşıyıcı sistem"
+    ],
+    "aciklama": "Gotik mimaride sivri kemer, nervürlü tonoz ve uçan payanda kullanılarak yapı yükü ince taşıyıcılara aktarılır ve geniş pencere açıklıkları elde edilir.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-sosyal-calismaci-022",
+    "kanun": "uds",
+    "bolum": "uds:sosyal-calismaci",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Adli sosyal hizmet · sosyal inceleme raporu",
+    "surum": "2025-08-20",
+    "kaynak": "Adli sosyal hizmet · sosyal inceleme raporu (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Suça sürüklenen çocuk hakkında yargılama sürecinde hâkime sunulan, çocuğun aile ve çevre koşullarını değerlendiren rapor aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Sosyal inceleme raporu"
+    ],
+    "yanlis": [
+      "Bilirkişi adli tıp raporu",
+      "Denetim planı raporu",
+      "Hakediş raporu",
+      "Sağlık kurulu raporu"
+    ],
+    "aciklama": "5395 sayılı Kanun uyarınca çocuğun kişisel ve çevresel durumunu değerlendiren sosyal inceleme raporu, adli sosyal hizmetin temel çıktılarından biridir.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-sosyal-calismaci-023",
+    "kanun": "uds",
+    "bolum": "uds:sosyal-calismaci",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Adli sosyal hizmet · savunuculuk rolü",
+    "surum": "2025-08-20",
+    "kaynak": "Adli sosyal hizmet · savunuculuk rolü (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Sosyal çalışmacının adli süreçte savunuculuk rolü aşağıdakilerden hangisini ifade eder?",
+    "dogru": [
+      "Bireyin hak ve çıkarlarını gözetip kurumlar nezdinde temsil edilmesini ve haklarına erişmesini sağlamak"
+    ],
+    "yanlis": [
+      "Bireyin yerine karar vermek",
+      "Yargılama sonucunu belirlemek",
+      "Bireyin bilgilerini üçüncü kişilerle paylaşmak",
+      "Sadece rapor yazmak"
+    ],
+    "aciklama": "Savunuculuk, danışanın hakları ve kaynaklara erişimi için kurum ve karar vericiler nezdinde çaba göstermek anlamına gelir.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-sosyal-calismaci-024",
+    "kanun": "uds",
+    "bolum": "uds:sosyal-calismaci",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Adli sosyal hizmet · mağdur ile çalışma",
+    "surum": "2025-08-20",
+    "kaynak": "Adli sosyal hizmet · mağdur ile çalışma (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Suç mağduru ile çalışan sosyal çalışmacı için aşağıdaki yaklaşımlardan hangisi doğrudur?",
+    "dogru": [
+      "Mağdurun güvenliğini ve gizliliğini gözeterek ikincil mağduriyeti önleyecek biçimde destek sağlamak"
+    ],
+    "yanlis": [
+      "Olay ayrıntılarını tekrar tekrar sorgulamak",
+      "Mağdurun bilgisini haber verme amacıyla basınla paylaşmak",
+      "Mağduru süreçten dışlamak",
+      "Failin tarafında yer almak"
+    ],
+    "aciklama": "Mağdurla çalışmada güvenlik, gizlilik ve ikincil mağduriyetin önlenmesi esastır; destek hizmeti mağdurun ihtiyaçlarına göre planlanır.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-psikolog-025",
+    "kanun": "uds",
+    "bolum": "uds:psikolog",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Kişilik kuramları · Freud",
+    "surum": "2025-08-20",
+    "kaynak": "Kişilik kuramları · Freud (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Freud’un yapısal kişilik kuramında haz ilkesine göre çalışan yapı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "İd"
+    ],
+    "yanlis": [
+      "Ego",
+      "Süperego",
+      "Persona",
+      "Kolektif bilinçdışı"
+    ],
+    "aciklama": "İd, doğuştan gelen dürtülerin kaynağıdır ve haz ilkesine göre çalışır; ego gerçeklik ilkesine, süperego ahlak ilkesine göre işler.",
+    "guven": 90
+  },
+  {
+    "id": "uds-konu-psikolog-026",
+    "kanun": "uds",
+    "bolum": "uds:psikolog",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Kişilik kuramları · Maslow",
+    "surum": "2025-08-20",
+    "kaynak": "Kişilik kuramları · Maslow (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Maslow’un ihtiyaçlar hiyerarşisinde en üst basamakta yer alan ihtiyaç aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Kendini gerçekleştirme"
+    ],
+    "yanlis": [
+      "Fizyolojik ihtiyaçlar",
+      "Güvenlik ihtiyacı",
+      "Ait olma ve sevgi",
+      "Saygınlık"
+    ],
+    "aciklama": "Maslow’un piramidinde alttan üste sırasıyla fizyolojik, güvenlik, ait olma, saygınlık ve kendini gerçekleştirme ihtiyaçları yer alır.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-psikolog-027",
+    "kanun": "uds",
+    "bolum": "uds:psikolog",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Kişilik kuramları · Eysenck",
+    "surum": "2025-08-20",
+    "kaynak": "Kişilik kuramları · Eysenck (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Eysenck’in kişilik kuramında yer alan temel boyutlar aşağıdakilerden hangisinde doğru verilmiştir?",
+    "dogru": [
+      "Dışa dönüklük, nörotisizm ve psikotisizm"
+    ],
+    "yanlis": [
+      "İd, ego ve süperego",
+      "Açıklık, sorumluluk ve uyumluluk yalnızca",
+      "Fizyolojik, güvenlik ve ait olma",
+      "Sezgi, duyum ve düşünme"
+    ],
+    "aciklama": "Eysenck kişiliği dışa dönüklük-içe dönüklük, nörotisizm ve psikotisizm boyutlarıyla tanımlar.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-pedagog-028",
+    "kanun": "uds",
+    "bolum": "uds:pedagog",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Meslek etiği · gizlilik",
+    "surum": "2025-08-20",
+    "kaynak": "Meslek etiği · gizlilik (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Psikolojik danışma ve rehberlik mesleğinde gizlilik ilkesi ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "dogru": [
+      "Danışan bilgileri izinsiz paylaşılmaz; zarar riski gibi sınırlı istisnalar vardır"
+    ],
+    "yanlis": [
+      "Danışan bilgileri kurumda herkesle paylaşılabilir",
+      "Gizlilik ilkesi tüm koşullarda sınırsız uygulanır",
+      "Gizlilik ilkesi çocuk danışanlar için geçerli değildir",
+      "Danışan bilgileri görüşme sonrası kamuya açılır"
+    ],
+    "aciklama": "Gizlilik temel etik ilkedir; ancak kişinin kendisine veya başkalarına yönelik ciddi zarar riski ile yasal zorunluluklar gibi sınırlı istisnalar vardır.",
+    "guven": 97
+  },
+  {
+    "id": "uds-konu-pedagog-029",
+    "kanun": "uds",
+    "bolum": "uds:pedagog",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Meslek etiği · aydınlatılmış onam",
+    "surum": "2025-08-20",
+    "kaynak": "Meslek etiği · aydınlatılmış onam (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Psikolojik danışmada aydınlatılmış onam aşağıdakilerden hangisini ifade eder?",
+    "dogru": [
+      "Danışanın süreç hakkında bilgilendirilip gönüllü olarak katılmayı kabul etmesi"
+    ],
+    "yanlis": [
+      "Danışanın bilgilendirilmeden sürece alınması",
+      "Danışmanın danışan adına karar vermesi",
+      "Aile bireylerinin danışan adına karar vermesi",
+      "Görüşme kayıtlarının üçüncü kişilerle paylaşılması"
+    ],
+    "aciklama": "Aydınlatılmış onam, danışanın süreç hakkında yeterli bilgiyi aldıktan sonra özgür iradesiyle katılmayı kabul etmesidir.",
+    "guven": 97
+  },
+  {
+    "id": "uds-konu-pedagog-030",
+    "kanun": "uds",
+    "bolum": "uds:pedagog",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Meslek etiği · çifte ilişki",
+    "surum": "2025-08-20",
+    "kaynak": "Meslek etiği · çifte ilişki (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Psikolojik danışmada çifte ilişki (dual relationship) aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Danışmanın danışanla danışma ilişkisi dışında ikinci bir (ticari, kişisel vb.) ilişki kurması ve etik açıdan kaçınılması gereken bir durumdur"
+    ],
+    "yanlis": [
+      "Danışmanın iki danışanla aynı anda görüşmesi",
+      "Danışanın iki farklı danışmana gitmesi",
+      "Grup danışmasının iki oturum sürmesi",
+      "Danışmanın danışana teşekkür etmesi"
+    ],
+    "aciklama": "Çifte ilişki, tarafsızlığı ve danışanın yararını zedeleyebileceği için etik ilkeler tarafından kaçınılması gereken bir durumdur.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-insaat-ortak-031",
+    "kanun": "uds",
+    "bolum": "uds:insaat-ortak",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Şantiye · aks ve kot",
+    "surum": "2025-08-20",
+    "kaynak": "Şantiye · aks ve kot (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "İnşaat projelerinde aks çizgilerinin temel işlevi aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Kolon ve duvar gibi taşıyıcı elemanların plandaki konumlarını belirleyen referans çizgileri olmak"
+    ],
+    "yanlis": [
+      "Beton sınıfını belirlemek",
+      "Yapının rengini tanımlamak",
+      "Zemin tipini sınıflandırmak",
+      "İşçilik süresini hesaplamak"
+    ],
+    "aciklama": "Aks çizgileri, taşıyıcı elemanların yerleşimini gösterir; şantiyede aplikasyon ve yerleşimin kontrolü için temel referanstır.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-insaat-ortak-032",
+    "kanun": "uds",
+    "bolum": "uds:insaat-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Şantiye · nivelman",
+    "surum": "2025-08-20",
+    "kaynak": "Şantiye · nivelman (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Şantiyede iki nokta arasındaki yükseklik farkını belirlemek için kullanılan alet aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Nivo (nivelman aleti)"
+    ],
+    "yanlis": [
+      "Kumpas",
+      "Çekiç",
+      "Mikser",
+      "Vibratör"
+    ],
+    "aciklama": "Nivelman aleti ile mira okuması üzerinden noktalar arası kot farkı belirlenir.",
+    "guven": 90
+  },
+  {
+    "id": "uds-konu-insaat-ortak-033",
+    "kanun": "uds",
+    "bolum": "uds:insaat-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Şantiye · kazı güvenliği",
+    "surum": "2025-08-20",
+    "kaynak": "Şantiye · kazı güvenliği (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Derin kazılarda göçük riskine karşı alınması gereken temel önlem aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Şev açısını zemine uygun seçmek veya iksa (tahkimat) uygulamak"
+    ],
+    "yanlis": [
+      "Kazıyı hızlandırmak",
+      "Kazı kenarına ağır malzeme yığmak",
+      "Kazı çevresini açık bırakmak",
+      "Kazıyı geceleri yapmak"
+    ],
+    "aciklama": "Kazı kenarının stabilitesi için uygun şev verilir ya da iksa yapılır; kazı kenarına yük bindirilmez ve çevre güvenlik altına alınır.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-makine-ortak-034",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Makine meslek resmi · tolerans sembolleri",
+    "surum": "2025-08-20",
+    "kaynak": "Makine meslek resmi · tolerans sembolleri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "ISO tolerans sisteminde H7/g6 yazımında büyük harf (H) ne ifade eder?",
+    "dogru": [
+      "Deliğin tolerans alanını"
+    ],
+    "yanlis": [
+      "Milin tolerans alanını",
+      "Yüzey pürüzlülüğünü",
+      "Malzeme sertliğini",
+      "Vida adımını"
+    ],
+    "aciklama": "ISO tolerans sisteminde delik toleransı büyük harf (H), mil toleransı küçük harf (g) ile gösterilir; rakam tolerans derecesini belirtir.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-makine-ortak-035",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Makine meslek resmi · montaj resmi",
+    "surum": "2025-08-20",
+    "kaynak": "Makine meslek resmi · montaj resmi (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Makine meslek resminde montaj resminin temel özelliği aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Parçaların konumunu gösterir ve parça listesiyle numaralarla eşleştirilir"
+    ],
+    "yanlis": [
+      "Tek bir parçanın imalat ölçülerini verir",
+      "Parçaların renklendirilmiş sunumunu verir",
+      "Malzemenin kimyasal bileşimini verir",
+      "Parçaların yüzey işleme tablosunu verir"
+    ],
+    "aciklama": "Montaj resmi, tüm parçaların birleşik konumunu gösterir; parçalar numaralandırılır ve parça listesi ile eşleştirilir.",
+    "guven": 97
+  },
+  {
+    "id": "uds-konu-makine-ortak-036",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Makine meslek resmi · yüzey pürüzlülüğü",
+    "surum": "2025-08-20",
+    "kaynak": "Makine meslek resmi · yüzey pürüzlülüğü (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Teknik resimde yüzey pürüzlülüğü için en yaygın kullanılan ortalama parametre sembolü aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Ra"
+    ],
+    "yanlis": [
+      "Rm",
+      "Re",
+      "Rp",
+      "Rt yalnızca"
+    ],
+    "aciklama": "Ra, yüzey profilinin ortalama sapmasıdır ve yüzey pürüzlülüğü için en yaygın parametredir.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-makine-ortak-037",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Bilgisayar destekli tasarım · extrude",
+    "surum": "2025-08-20",
+    "kaynak": "Bilgisayar destekli tasarım · extrude (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Üç boyutlu CAD yazılımlarında Extrude (çıkıntı/uzatma) komutu ne yapar?",
+    "dogru": [
+      "İki boyutlu bir eskiz profilini belirli bir mesafe boyunca uzatarak üç boyutlu katı model oluşturur"
+    ],
+    "yanlis": [
+      "Modeli siler",
+      "Modelin rengini değiştirir",
+      "Çizimi yazdırır",
+      "Dosyayı sıkıştırır"
+    ],
+    "aciklama": "Extrude, kapalı bir 2B profili seçilen yönde belirli mesafe uzatarak 3B katı model oluşturur.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-makine-ortak-038",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Bilgisayar destekli tasarım · offset",
+    "surum": "2025-08-20",
+    "kaynak": "Bilgisayar destekli tasarım · offset (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Bilgisayar destekli çizim yazılımlarında “offset” komutunun işlevi aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Nesnenin paralel kopyasını belirli mesafede oluşturmak"
+    ],
+    "yanlis": [
+      "Nesneyi silmek",
+      "Nesneyi doksan derece döndürmek",
+      "Nesnenin ölçeğini değiştirmek",
+      "Çizimi dosyaya kaydetmek"
+    ],
+    "aciklama": "OFFSET komutu, seçilen çizgi, yay veya çokgenin belirtilen mesafede paralel bir kopyasını üretir.",
+    "guven": 90
+  },
+  {
+    "id": "uds-konu-makine-ortak-039",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "madde": "Bilgisayar destekli tasarım · katman",
+    "surum": "2025-08-20",
+    "kaynak": "Bilgisayar destekli tasarım · katman (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "CAD çizimlerinde katman (layer) kullanmanın temel yararı aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Çizim nesnelerini renk, çizgi tipi ve görünürlük bakımından gruplandırarak yönetmek"
+    ],
+    "yanlis": [
+      "Dosya boyutunu sıfırlamak",
+      "Çizimi otomatik silmek",
+      "Ölçüleri yok saymak",
+      "Çiziciyi kapatmak"
+    ],
+    "aciklama": "Katmanlar nesneleri gruplayıp renk, çizgi tipi ve görünürlük gibi özellikleri topluca yönetmeyi sağlar.",
+    "guven": 87
+  },
+  {
+    "id": "uds-konu-makine-ortak-040",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bilgisayar destekli üretim · G kodu",
+    "surum": "2025-08-20",
+    "kaynak": "Bilgisayar destekli üretim · G kodu (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "CNC programlamada G00 kodu aşağıdakilerden hangisini ifade eder?",
+    "dogru": [
+      "Hızlı konumlandırma (kesme yapmadan hızlı hareket)"
+    ],
+    "yanlis": [
+      "Doğrusal kesme ilerlemesi",
+      "Saat yönünde dairesel enterpolasyon",
+      "Program sonu",
+      "Soğutma sıvısını açma"
+    ],
+    "aciklama": "G00 hızlı konumlandırmadır; G01 doğrusal kesme ilerlemesi, G02 saat yönünde dairesel enterpolasyondur.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-makine-ortak-041",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bilgisayar destekli üretim · M03",
+    "surum": "2025-08-20",
+    "kaynak": "Bilgisayar destekli üretim · M03 (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "CNC programlamada M03 kodu aşağıdakilerden hangisini ifade eder?",
+    "dogru": [
+      "Milin saat yönünde dönmeye başlaması"
+    ],
+    "yanlis": [
+      "Milin saat yönünün tersine dönmesi",
+      "Programın sonlanması",
+      "Soğutma sıvısının kapanması",
+      "Takım değiştirme"
+    ],
+    "aciklama": "M03 mili saat yönünde döndürür; M04 saat yönünün tersine döndürür, M05 mili durdurur.",
+    "guven": 100
+  },
+  {
+    "id": "uds-konu-makine-ortak-042",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bilgisayar destekli üretim · CAM",
+    "surum": "2025-08-20",
+    "kaynak": "Bilgisayar destekli üretim · CAM (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "CAM yazılımının temel işlevi aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Tasarım modelinden takım yolu üreterek CNC tezgâhının çalıştıracağı programı hazırlamak"
+    ],
+    "yanlis": [
+      "Sadece sunum hazırlamak",
+      "Elektrik şebekesini yönetmek",
+      "Muhasebe kaydı tutmak",
+      "Fotoğraf düzenlemek"
+    ],
+    "aciklama": "CAM, CAD modelinden takım yolları ve G kodu üreterek CNC üretimini hazırlar.",
+    "guven": 87
+  }
+]

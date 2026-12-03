@@ -31,7 +31,9 @@
         "kanun": "7201",
         "madde": "4"
       }
-    ]
+    ],
+    "guven": 73,
+    "pasif": true
   },
   {
     "id": "yd-002",
@@ -64,7 +66,9 @@
         "kanun": "7201",
         "madde": "34"
       }
-    ]
+    ],
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "yd-003",
@@ -99,7 +103,9 @@
         "madde": "10",
         "fikra": "2"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-004",
@@ -135,7 +141,8 @@
         "madde": "21",
         "fikra": "2"
       }
-    ]
+    ],
+    "guven": 89
   },
   {
     "id": "yd-005",
@@ -163,7 +170,9 @@
         "kanun": "7201",
         "madde": "11"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-006",
@@ -196,7 +205,9 @@
         "kanun": "7201",
         "madde": "13"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-007",
@@ -232,7 +243,9 @@
         "kanun": "7201",
         "madde": "22"
       }
-    ]
+    ],
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "yd-008",
@@ -266,7 +279,8 @@
         "kanun": "7201",
         "madde": "19"
       }
-    ]
+    ],
+    "guven": 86
   },
   {
     "id": "yd-009",
@@ -299,7 +313,9 @@
         "kanun": "7201",
         "madde": "20"
       }
-    ]
+    ],
+    "guven": 79,
+    "pasif": true
   },
   {
     "id": "yd-010",
@@ -334,7 +350,9 @@
         "madde": "35",
         "fikra": "4"
       }
-    ]
+    ],
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "yd-011",
@@ -372,7 +390,9 @@
         "kanun": "7201",
         "madde": "38"
       }
-    ]
+    ],
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "yd-012",
@@ -408,7 +428,9 @@
         "kanun": "7201",
         "madde": "41"
       }
-    ]
+    ],
+    "guven": 25,
+    "pasif": true
   },
   {
     "id": "yd-013",
@@ -460,7 +482,9 @@
         "kanun": "7201",
         "madde": "51"
       }
-    ]
+    ],
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "yd-014",
@@ -490,7 +514,8 @@
         "kanun": "7201",
         "madde": "23"
       }
-    ]
+    ],
+    "guven": 88
   },
   {
     "id": "yd-015",
@@ -518,7 +543,9 @@
         "kanun": "7201",
         "madde": "24"
       }
-    ]
+    ],
+    "guven": 54,
+    "pasif": true
   },
   {
     "id": "yd-016",
@@ -560,7 +587,9 @@
         "kanun": "7201",
         "madde": "31"
       }
-    ]
+    ],
+    "guven": 62,
+    "pasif": true
   },
   {
     "id": "yd-017",
@@ -588,7 +617,9 @@
         "kanun": "7201",
         "madde": "32"
       }
-    ]
+    ],
+    "guven": 79,
+    "pasif": true
   },
   {
     "id": "yd-018",
@@ -621,7 +652,9 @@
         "kanun": "7201",
         "madde": "33"
       }
-    ]
+    ],
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "yd-019",
@@ -671,7 +704,9 @@
         "kanun": "7201",
         "madde": "57"
       }
-    ]
+    ],
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "yd-020",
@@ -703,7 +738,9 @@
         "kanun": "7201",
         "madde": "9"
       }
-    ]
+    ],
+    "guven": 67,
+    "pasif": true
   },
   {
     "id": "yd-021",
@@ -733,7 +770,9 @@
         "kanun": "7201",
         "madde": "5"
       }
-    ]
+    ],
+    "guven": 74,
+    "pasif": true
   },
   {
     "id": "yd-022",
@@ -767,7 +806,9 @@
         "kanun": "7201",
         "madde": "16"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-023",
@@ -794,14 +835,16 @@
     "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği hukuk mahkemelerinde Esas, Değişik İşler, İstinabe, Karar, İstinaf/Temyiz, Harç/Gider Avansı ve Muhabere-Zimmet kayıtlarının UYAP'ta tutulmasını ve Karar, Değişik İşler, İş Cetvelleri, Denetim kartonlarının saklanmasını öngörür.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "175"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "176"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-024",
@@ -828,26 +871,28 @@
     "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği ceza mahkemelerinde Esas, Değişik işler, İstinabe, Karar, Kanun yolu, Muhabere-zimmet ve yargılama gideri kayıtlarını ve ilgili kartonları düzenler; soruşturma kayıtları ise C.Başsavcılığı kalemine aittir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "122"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "123"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "124"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "125"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "126"
       }
-    ]
+    ],
+    "guven": 74,
+    "pasif": true
   },
   {
     "id": "yd-025",
@@ -874,30 +919,31 @@
     "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği uyarınca C.Başsavcılığı kalemlerinde Soruşturma, Yakalama, İnfaz/İlâmat, Suç Eşyası (Emanet), Önödeme, Uzlaştırma ve İstinabe gibi kayıtlar tutulur.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "80"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "81"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "82"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "83"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "84"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "85"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "yd-026",
@@ -922,18 +968,20 @@
     "aciklama": "Yönetmelik ve Avukatlık Kanunu m.46 uyarınca avukatlar vekâletname olmaksızın da dosya inceleyebilirler; ancak örnek/suret alabilmek için vekâletname sunmaları zorunludur ve inceleme görevli personel gözetiminde yapılır.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "120"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "173"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "203"
       }
-    ]
+    ],
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "yd-027",
@@ -960,14 +1008,16 @@
     "aciklama": "Zabıt kâtibi duruşma/keşif tutanaklarını tutmak, karar ve müzekkereleri yazmak, UYAP veri girişlerini ve dosya/karton düzenini sağlamakla görevlidir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "123"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "173"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-028",
@@ -994,14 +1044,16 @@
     "aciklama": "Mübaşir duruşma salonu hazırlığı, tarafları/tanıkları çağırma, duruşma listesi asma, mahkeme inzibatına dair kararların icrası ve dosya/evrakın zimmetle taşınması ile görevlidir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "124"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "174"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-029",
@@ -1026,26 +1078,28 @@
     "aciklama": "Yazı işleri müdürlüğü gelen dilekçeyi kaydedip tevzisini sağlar; harç ve gider avansı eksikliğini saptayarak kesin süre ve ikmal ara kararı verilmesi için hâkime arz eder.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "181"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "182"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "183"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "184"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "185"
       }
-    ]
+    ],
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "yd-030",
@@ -1072,14 +1126,16 @@
     "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği m.5 gereğince fiziken sunulan belgeler taranıp UYAP'a aktarılır ve asılları dosyada saklanır; e-imzalı belgelerden fiziki örnek çıkarılması gerektiğinde 'Elektronik imzalı aslı ile aynıdır' şerhiyle onaylanır; çelişkide UYAP'taki güvenli e-imzalı belge esas alınır.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "5"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "162"
       }
-    ]
+    ],
+    "guven": 74,
+    "pasif": true
   },
   {
     "id": "yd-031",
@@ -1105,18 +1161,20 @@
     "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği BAM dairelerinde de Esas, Karar, Değişik İş, Temyiz ve Muhabere kayıtlarının UYAP'ta tutulmasını ve tevzinin UYAP üzerinden yapılmasını düzenler.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "55"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "56"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "57"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-032",
@@ -1141,38 +1199,40 @@
     "aciklama": "Suç eşyası ve emanet paralar derhâl UYAP emanet kaydına işlenir, makbuzu düzenlenir; paralar emanet banka hesabına yatırılır ve kıymetli eşyalar güvenli kasada muhafaza edilir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "95"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "96"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "97"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "98"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "99"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "100"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "101"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "102"
       }
-    ]
+    ],
+    "guven": 71,
+    "pasif": true
   },
   {
     "id": "yd-033",
@@ -1198,50 +1258,52 @@
     "aciklama": "Yönetmelik uyarınca ön büro vatandaş/avukatların başvuru, dosya inceleme ve belge teslim işlemlerini yürütür; nöbetçi kalem personeli ise tatil ve mesai dışı acil yargısal işlemleri kesintisiz yerine getirir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "147"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "148"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "149"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "150"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "151"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "152"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "204"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "205"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "206"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "207"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "208"
       }
-    ]
+    ],
+    "guven": 74,
+    "pasif": true
   },
   {
     "id": "yd-034",
@@ -1268,30 +1330,31 @@
     "aciklama": "Kanun yoluna gönderilecek dosyalarda dilekçenin tebliği ve cevap süresinin beklenmesi, harç/masraf kontrolü, UYAP tarama ve fizikî dosya uyumunun sağlanması yazı işleri müdürlüğünün temel sorumluluklarındandır.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "160"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "161"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "162"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "163"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "164"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "165"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "yd-035",
@@ -1316,30 +1379,32 @@
     "aciklama": "Kesinleşme şerhi, kararın tebliği ve kanun yolu süreçlerinin tamamlanmasının ardından UYAP kaydı güncellenerek usulüne uygun şekilde düzenlenip onaylanır.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "110"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "111"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "112"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "113"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "114"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "adli-yazi",
         "madde": "115"
       }
-    ]
+    ],
+    "guven": 61,
+    "pasif": true
   },
   {
     "id": "yd-036",
@@ -1365,38 +1430,40 @@
     "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği uyarınca İdari İşler Müdürü mali, ayniyat, tahakkuk, bina ve genel idari işlerden; Yazı İşleri Müdürü ise mahkeme/daire kalemindeki yargısal yazı işleri süreçlerinden sorumludur.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "11"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "12"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "13"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "14"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "15"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "16"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "17"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "18"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-037",
@@ -1423,14 +1490,15 @@
     "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği Esas, Karar, Yürütmenin Durdurulması, Değişik İşler, Kanun Yolu, Harç/Posta ve Muhabere kayıtları ile bunlara karşılık gelen kartonların tutulmasını öngörür.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "33"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "34"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "yd-038",
@@ -1456,30 +1524,32 @@
     "aciklama": "İYUK m.4 ve İdari Yargı Yazı İşleri Yönetmeliği gereğince idare/vergi mahkemesi bulunmayan yerlerde asliye hukuk hâkimliklerine verilen dilekçeler kayda alınıp harç/posta gideri tahsil edilerek UYAP ve posta yoluyla en geç 3 gün/ertesi iş günü içinde ilgili mahkemeye gönderilir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "38"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "39"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "40"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "41"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "42"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "4"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-039",
@@ -1505,34 +1575,36 @@
     "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği zabıt kâtibini kayıt, UYAP girişi, tutanak/karar yazımı ve dosya düzeninden; mübaşiri ise duruşma ilanı, çağrı, salon düzeni ve evrak/dosya sevkinden sorumlu kılar.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "19"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "20"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "21"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "22"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "23"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "24"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "25"
       }
-    ]
+    ],
+    "guven": 70,
+    "pasif": true
   },
   {
     "id": "yd-040",
@@ -1557,14 +1629,16 @@
     "aciklama": "İYUK m.6/5 uyarınca harç veya posta ücreti eksikliğinde 30 gün içinde tamamlama bildirimi yapılır; yerine getirilmezse bildirim aynı şekilde tekrarlanır ve yine 30 gün içinde tamamlanmazsa davanın açılmamış sayılmasına karar verilir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "45"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "6"
       }
-    ]
+    ],
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "yd-041",
@@ -1591,34 +1665,36 @@
     "aciklama": "İYUK m.17-19 ve İdari Yargı Yazı İşleri Yönetmeliği gereğince duruşma davetiyeleri en az 30 gün önce gönderilir, duruşma listesi asılır, tutanak düzenlenir ve duruşmadan sonra en geç 15 gün içinde karar verilir.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "52"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "53"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "54"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "55"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "56"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "57"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "58"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-042",
@@ -1643,30 +1719,32 @@
     "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği kesinleşip tüm işlemleri tamamlanan dosyaların arşive kaldırılmasını ve taraf/vekil/avukatların görevli memur gözetiminde dosya inceleme esaslarını düzenler.",
     "maddeler": [
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "60"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "61"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "62"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "63"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "64"
       },
       {
-        "kanun": "yazi-isleri",
+        "kanun": "idari-yazi",
         "madde": "65"
       }
-    ]
+    ],
+    "guven": 67,
+    "pasif": true
   },
   {
     "id": "yd-043",
@@ -1694,7 +1772,8 @@
         "kanun": "6100",
         "madde": "20"
       }
-    ]
+    ],
+    "guven": 91
   },
   {
     "id": "yd-044",
@@ -1727,7 +1806,8 @@
         "kanun": "6100",
         "madde": "94"
       }
-    ]
+    ],
+    "guven": 96
   },
   {
     "id": "yd-045",
@@ -1761,7 +1841,9 @@
         "kanun": "6100",
         "madde": "93"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-046",
@@ -1811,7 +1893,9 @@
         "kanun": "6100",
         "madde": "100"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-047",
@@ -1849,7 +1933,9 @@
         "kanun": "6100",
         "madde": "104"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-048",
@@ -1918,7 +2004,9 @@
         "kanun": "6100",
         "madde": "136"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-049",
@@ -1955,7 +2043,9 @@
         "kanun": "6100",
         "madde": "141"
       }
-    ]
+    ],
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "yd-050",
@@ -1984,7 +2074,9 @@
         "kanun": "6100",
         "madde": "150"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-051",
@@ -2038,7 +2130,9 @@
         "kanun": "6100",
         "madde": "322"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-052",
@@ -2080,7 +2174,9 @@
         "kanun": "6100",
         "madde": "179"
       }
-    ]
+    ],
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "yd-053",
@@ -2116,7 +2212,9 @@
         "kanun": "6100",
         "madde": "347"
       }
-    ]
+    ],
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "yd-054",
@@ -2152,7 +2250,9 @@
         "kanun": "6100",
         "madde": "45"
       }
-    ]
+    ],
+    "guven": 25,
+    "pasif": true
   },
   {
     "id": "yd-055",
@@ -2184,7 +2284,9 @@
         "kanun": "6100",
         "madde": "361"
       }
-    ]
+    ],
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "yd-056",
@@ -2220,7 +2322,9 @@
         "kanun": "6100",
         "madde": "120"
       }
-    ]
+    ],
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "yd-057",
@@ -2258,7 +2362,9 @@
         "kanun": "5271",
         "madde": "42"
       }
-    ]
+    ],
+    "guven": 50,
+    "pasif": true
   },
   {
     "id": "yd-058",
@@ -2300,7 +2406,9 @@
         "kanun": "5271",
         "madde": "291"
       }
-    ]
+    ],
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "yd-059",
@@ -2330,7 +2438,9 @@
         "kanun": "5271",
         "madde": "231"
       }
-    ]
+    ],
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "yd-060",
@@ -2359,7 +2469,9 @@
         "kanun": "5271",
         "madde": "331"
       }
-    ]
+    ],
+    "guven": 69,
+    "pasif": true
   },
   {
     "id": "yd-061",
@@ -2393,7 +2505,9 @@
         "kanun": "5271",
         "madde": "252"
       }
-    ]
+    ],
+    "guven": 50,
+    "pasif": true
   },
   {
     "id": "yd-062",
@@ -2423,7 +2537,9 @@
         "kanun": "5271",
         "madde": "250"
       }
-    ]
+    ],
+    "guven": 75,
+    "pasif": true
   },
   {
     "id": "yd-063",
@@ -2455,7 +2571,9 @@
         "kanun": "5271",
         "madde": "232"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-064",
@@ -2488,7 +2606,9 @@
         "kanun": "5271",
         "madde": "39"
       }
-    ]
+    ],
+    "guven": 65,
+    "pasif": true
   },
   {
     "id": "yd-065",
@@ -2517,7 +2637,9 @@
         "kanun": "5271",
         "madde": "91"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "yd-066",
@@ -2551,7 +2673,9 @@
         "kanun": "5271",
         "madde": "108"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-067",
@@ -2589,7 +2713,9 @@
         "kanun": "5271",
         "madde": "112"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-068",
@@ -2626,7 +2752,9 @@
         "kanun": "5271",
         "madde": "121"
       }
-    ]
+    ],
+    "guven": 75,
+    "pasif": true
   },
   {
     "id": "yd-069",
@@ -2660,7 +2788,8 @@
         "kanun": "2577",
         "madde": "11"
       }
-    ]
+    ],
+    "guven": 87
   },
   {
     "id": "yd-070",
@@ -2693,7 +2822,9 @@
         "kanun": "2577",
         "madde": "15"
       }
-    ]
+    ],
+    "guven": 72,
+    "pasif": true
   },
   {
     "id": "yd-071",
@@ -2721,7 +2852,9 @@
         "kanun": "2577",
         "madde": "9"
       }
-    ]
+    ],
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "yd-072",
@@ -2754,12 +2887,14 @@
         "kanun": "2577",
         "madde": "12"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-073",
     "kanun": "2577",
-    "bolum": "2577:ikinci-ucuncu-bolum",
+    "bolum": "2577:birinci-bolum",
     "seviye": "zor",
     "tur": "vaka-yorum",
     "madde": "2577 s.K. m.27",
@@ -2784,12 +2919,14 @@
         "kanun": "2577",
         "madde": "27"
       }
-    ]
+    ],
+    "guven": 56,
+    "pasif": true
   },
   {
     "id": "yd-074",
     "kanun": "2577",
-    "bolum": "2577:ikinci-ucuncu-bolum",
+    "bolum": "2577:birinci-bolum",
     "seviye": "dip",
     "tur": "capraz-madde",
     "madde": "2577 s.K. m.20/A & m.20/B",
@@ -2818,7 +2955,8 @@
         "kanun": "2577",
         "madde": "20/b"
       }
-    ]
+    ],
+    "guven": 91
   },
   {
     "id": "yd-075",
@@ -2861,7 +2999,9 @@
         "kanun": "2577",
         "madde": "61"
       }
-    ]
+    ],
+    "guven": 50,
+    "pasif": true
   },
   {
     "id": "yd-076",
@@ -2891,7 +3031,9 @@
         "kanun": "2576",
         "madde": "7"
       }
-    ]
+    ],
+    "guven": 58,
+    "pasif": true
   },
   {
     "id": "yd-077",
@@ -2924,7 +3066,9 @@
         "kanun": "2576",
         "madde": "6"
       }
-    ]
+    ],
+    "guven": 72,
+    "pasif": true
   },
   {
     "id": "yd-078",
@@ -2956,7 +3100,9 @@
         "kanun": "2576",
         "madde": "45"
       }
-    ]
+    ],
+    "guven": 55,
+    "pasif": true
   },
   {
     "id": "yd-079",
@@ -2985,7 +3131,9 @@
         "kanun": "5275",
         "madde": "19"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-080",
@@ -3018,7 +3166,9 @@
         "kanun": "5275",
         "madde": "17"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-081",
@@ -3075,7 +3225,9 @@
         "kanun": "5275",
         "madde": "5"
       }
-    ]
+    ],
+    "guven": 5,
+    "pasif": true
   },
   {
     "id": "yd-082",
@@ -3108,7 +3260,9 @@
         "kanun": "5275",
         "madde": "105/a"
       }
-    ]
+    ],
+    "guven": 39,
+    "pasif": true
   },
   {
     "id": "yd-083",
@@ -3145,7 +3299,9 @@
         "kanun": "5275",
         "madde": "98"
       }
-    ]
+    ],
+    "guven": 70,
+    "pasif": true
   },
   {
     "id": "yd-084",
@@ -3182,7 +3338,9 @@
         "kanun": "492",
         "madde": "32"
       }
-    ]
+    ],
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "yd-085",
@@ -3214,7 +3372,9 @@
         "kanun": "492",
         "madde": "22"
       }
-    ]
+    ],
+    "guven": 76,
+    "pasif": true
   },
   {
     "id": "yd-086",
@@ -3263,7 +3423,9 @@
         "kanun": "492",
         "madde": "56"
       }
-    ]
+    ],
+    "guven": 25,
+    "pasif": true
   },
   {
     "id": "yd-087",
@@ -3295,7 +3457,9 @@
         "kanun": "492",
         "madde": "130"
       }
-    ]
+    ],
+    "guven": 47,
+    "pasif": true
   },
   {
     "id": "yd-088",
@@ -3353,7 +3517,9 @@
         "kanun": "5235",
         "madde": "12"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-089",
@@ -3403,7 +3569,9 @@
         "kanun": "5235",
         "madde": "30"
       }
-    ]
+    ],
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "yd-090",
@@ -3436,7 +3604,9 @@
         "kanun": "5235",
         "madde": "35"
       }
-    ]
+    ],
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "yd-091",
@@ -3470,7 +3640,9 @@
         "kanun": "5235",
         "madde": "43"
       }
-    ]
+    ],
+    "guven": 71,
+    "pasif": true
   },
   {
     "id": "yd-092",
@@ -3502,7 +3674,9 @@
         "kanun": "5235",
         "madde": "43"
       }
-    ]
+    ],
+    "guven": 54,
+    "pasif": true
   },
   {
     "id": "yd-093",
@@ -3529,34 +3703,36 @@
     "aciklama": "Resmî Yazışma Yönetmeliği m.7-10 başlık hiyerarşisini (T.C. -> BÜYÜK İDARE ADI -> Baş Harfleri Büyük Birim Adı), sayı bileşenlerini (DETSİS-SDP-Kayıt No) ve e-imzalı yazılarda zaman damgası tarihini düzenler.",
     "maddeler": [
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "6"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "7"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "8"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "9"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "10"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "11"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "12"
       }
-    ]
+    ],
+    "guven": 72,
+    "pasif": true
   },
   {
     "id": "yd-094",
@@ -3582,14 +3758,16 @@
     "aciklama": "Resmî Yazışma Yönetmeliği m.14 dağıtımlı yazılarda 'DAĞITIM YERLERİNE' ifadesini; m.17 ise alt makama 'Rica ederim.', üst/aynı düzey makama 'Arz ederim.', üst+alt dağıtımlıya 'Arz ve rica ederim.' kalıbını öngörür.",
     "maddeler": [
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "14"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "17"
       }
-    ]
+    ],
+    "guven": 75,
+    "pasif": true
   },
   {
     "id": "yd-095",
@@ -3616,42 +3794,44 @@
     "aciklama": "Yönetmelik m.19 Olur düzenini, m.22 Gereği/Bilgi dağıtım ayrımını, m.25-26 ise gizlilik derecelerinin ve ACELE/GÜNLÜDÜR ibarelerinin konum ve renk kurallarını düzenler.",
     "maddeler": [
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "18"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "19"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "20"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "21"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "22"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "23"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "24"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "25"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "26"
       }
-    ]
+    ],
+    "guven": 58,
+    "pasif": true
   },
   {
     "id": "yd-096",
@@ -3676,26 +3856,28 @@
     "aciklama": "Resmî Yazışma Yönetmeliği güvenli e-imzalı belgelerin elektronik gönderilemediği istisnai durumlarda doğrulama kodu/onay şerhi ve yetkili imzasıyla fiziksel örnek olarak çıkarılıp gönderilmesine imkân tanır.",
     "maddeler": [
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "27"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "28"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "29"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "30"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "31"
       }
-    ]
+    ],
+    "guven": 55,
+    "pasif": true
   },
   {
     "id": "yd-097",
@@ -3721,15 +3903,17 @@
     "aciklama": "HMK m.445/4-5 ve CMK m.38/A-5,9 elektronik işlemlerde sürenin gün sonunda (23.59) biteceğini ve e-imzalı belge ile ıslak imzalı belge çeliştiğinde UYAP'ta kayıtlı e-imzalı belgenin geçerli olacağını hükme bağlar.",
     "maddeler": [
       {
-        "kanun": "uyap",
+        "kanun": "6100",
         "madde": "445",
         "fikra": "4"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "9"
       }
-    ]
+    ],
+    "guven": 75,
+    "pasif": true
   },
   {
     "id": "yd-098",
@@ -3755,11 +3939,13 @@
     "aciklama": "HMK m.445/6 ve CMK m.38/A-6 güvenli e-imzalı belgelerde mühürleme ve çoklu nüsha zorunluluğunu kaldırır; fiziken verilen belgeler taranarak UYAP'a aktarılır ve asılları dosyada saklanır.",
     "maddeler": [
       {
-        "kanun": "uyap",
+        "kanun": "6100",
         "madde": "445",
         "fikra": "6"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-099",
@@ -3784,10 +3970,12 @@
     "aciklama": "Yazı İşleri Yönetmelikleri m.5 ve 124/1 s. Genelge UYAP üzerinden yapılmasına imkân bulunmayan zorunlu hâllerde işlemlerin fiziki yapılıp ardından derhâl taranarak UYAP'a aktarılmasını öngörür.",
     "maddeler": [
       {
-        "kanun": "uyap",
+        "kanun": "adli-yazi",
         "madde": "5"
       }
-    ]
+    ],
+    "guven": 67,
+    "pasif": true
   },
   {
     "id": "yd-100",
@@ -3814,50 +4002,53 @@
     "aciklama": "124/1 No'lu Genelge m.7, 15, 16, 17, 19 uyarınca UYAP entegrasyonundan gelen bilgiler için fiziki yazışma yapılmaz, e-imza/şifre paylaşılmaz, iş listeleri biriktirilmez ve ayrılmadan önce temizlenir.",
     "maddeler": [
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "7"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "8"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "9"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "10"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "11"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "12"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "13"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "14"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "15"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "16"
       },
       {
-        "kanun": "uyap",
+        "kanun": "uyap-hukuk-ceza",
         "madde": "17"
       }
-    ]
+    ],
+    "guven": 15,
+    "pasif": true,
+    "pasifNeden": "kapsam-disi"
   },
   {
     "id": "yd-101",
@@ -3882,10 +4073,12 @@
     "aciklama": "Ceza SEGBİS Yön. m.17 ve 150 No'lu Genelge yol tutuklamasını önlemek amacıyla yakalanan kişinin hazır SEGBİS bulunan en yakın adliyeye götürülerek 24 saat içinde SEGBİS'le dinlenmesini, mümkün olmazsa en yakın sulh ceza hâkimine çıkarılmasını öngörür.",
     "maddeler": [
       {
-        "kanun": "segbis",
+        "kanun": "segbis-ceza",
         "madde": "17"
       }
-    ]
+    ],
+    "guven": 71,
+    "pasif": true
   },
   {
     "id": "yd-102",
@@ -3911,10 +4104,12 @@
     "aciklama": "Ceza SEGBİS Yön. m.18 ve 150 No'lu Genelge madde 6-7 uyarınca kimlik tespitinde bir kamu görevlisi (tedavi kurumunda kolluk, cezaevinde infaz görevlisi, adliyede yazı işleri müdürü/görevli personel) hazır bulunur ve imza gereken tutanak UYAP üzerinden çıktılanıp imzalanarak tekrar taranıp iletilir.",
     "maddeler": [
       {
-        "kanun": "segbis",
+        "kanun": "segbis-ceza",
         "madde": "18"
       }
-    ]
+    ],
+    "guven": 58,
+    "pasif": true
   },
   {
     "id": "yd-103",
@@ -3940,18 +4135,20 @@
     "aciklama": "Hukuk SEGBİS Yönetmeliği m.5 gereğince taraf vekilleri duruşma gününden en az 2 iş günü önce gerekçeli e-duruşma talebinde bulunabilir ve talep en az 1 iş günü önce hâkim tarafından karara bağlanır.",
     "maddeler": [
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "5"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "6"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "7"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-104",
@@ -3978,26 +4175,28 @@
     "aciklama": "Hukuk SEGBİS Yönetmeliği e-duruşmada izinsiz ses/görüntü kaydını yasaklar, düzen ihlalinde hâkimin bağlantıyı kesebileceğini, teknik aksaklığın tutanağa bağlanacağını ve başka adliyeden dinlemede kimlik/düzen gözetimini düzenler.",
     "maddeler": [
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "10"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "11"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "12"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "13"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "14"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "yd-105",
@@ -4098,7 +4297,9 @@
         "kanun": "1cbk",
         "madde": "56"
       }
-    ]
+    ],
+    "guven": 70,
+    "pasif": true
   },
   {
     "id": "yd-106",
@@ -4175,7 +4376,9 @@
         "kanun": "1cbk",
         "madde": "52"
       }
-    ]
+    ],
+    "guven": 70,
+    "pasif": true
   },
   {
     "id": "yd-107",
@@ -4199,7 +4402,9 @@
       "Yerel yönetici (administrator) şifrelerini tüm adliye kullanıcılarının duvar panosuna asmak.",
       "Bitmiş toner kartuşlarını her akşam belediye evsel atık kutusuna atmak."
     ],
-    "aciklama": "125 No'lu Genelge teknik birimlere Temmuz ve Aralık envanter bildirimi, haftalık kabinet fanı kontrolü, aylık faaliyet raporu, yerel yönetici şifresi gizliliği ve bitmiş toner kartuşlarının orijinal kutuda muhafazası görevlerini yükler."
+    "aciklama": "125 No'lu Genelge teknik birimlere Temmuz ve Aralık envanter bildirimi, haftalık kabinet fanı kontrolü, aylık faaliyet raporu, yerel yönetici şifresi gizliliği ve bitmiş toner kartuşlarının orijinal kutuda muhafazası görevlerini yükler.",
+    "guven": 55,
+    "pasif": true
   },
   {
     "id": "yd-108",
@@ -4223,7 +4428,9 @@
       "Dosya yüklemelerinde dosya isimleri büyük harfli ve Türkçe boşluklu olarak sınırsız uzunlukta verilir.",
       "Site güvenliği sağlanmadan tamamlanmamış yapım aşamasındaki sayfaların hemen yayımlanması zorunludur."
     ],
-    "aciklama": "145 No'lu Genelge alan tahsisinin yalnızca BİDB'den alınmasını (mülhakatların ağır ceza/BİM altında yer almasını), reklâm yasağını, CSS/100 KB/URL kurallarını ve internet sorumlusu değişikliğinin aynı gün bildirilmesini emreder."
+    "aciklama": "145 No'lu Genelge alan tahsisinin yalnızca BİDB'den alınmasını (mülhakatların ağır ceza/BİM altında yer almasını), reklâm yasağını, CSS/100 KB/URL kurallarını ve internet sorumlusu değişikliğinin aynı gün bildirilmesini emreder.",
+    "guven": 55,
+    "pasif": true
   },
   {
     "id": "yd-109",
@@ -4246,7 +4453,9 @@
       "Emanet para hesapları yıl sonunda devredilmez, sıfırlanıp silinir.",
       "Kasa ve para hesaplarında usulsüzlük şüphesi olsa dahi üç aylık dönemin dolması beklenmeden ara denetim yapılamaz."
     ],
-    "aciklama": "028/1 No'lu Genelge mahkemeler ile icra ve iflas dairelerinin kasa/para hesaplarının ilki Ocak ayında olmak üzere en az 3 ayda bir (kuşkuda derhâl) Cumhuriyet savcısınca banka ekstreleri ve UYAP kayıtları üzerinden denetlenmesini öngörür."
+    "aciklama": "028/1 No'lu Genelge mahkemeler ile icra ve iflas dairelerinin kasa/para hesaplarının ilki Ocak ayında olmak üzere en az 3 ayda bir (kuşkuda derhâl) Cumhuriyet savcısınca banka ekstreleri ve UYAP kayıtları üzerinden denetlenmesini öngörür.",
+    "guven": 58,
+    "pasif": true
   },
   {
     "id": "yd-110",
@@ -4279,6 +4488,8 @@
         "kanun": "genelge",
         "madde": "203"
       }
-    ]
+    ],
+    "guven": 82,
+    "pasif": true
   }
 ]

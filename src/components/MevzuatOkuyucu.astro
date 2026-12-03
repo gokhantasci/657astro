@@ -595,10 +595,10 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-usul-rozet { display: block; padding: 0; }
  .mev-usul-rozet > summary { list-style: none; padding: 3px 8px; cursor: pointer; font-weight: 700; }
  .mev-usul-rozet > summary::-webkit-details-marker { display: none; }
- .mev-usul-rozet__not { position: absolute; inset-inline: 0; z-index: 3; padding: 8px 10px; border: 1px solid; border-color: inherit; border-radius: var(--radius-entry); background: inherit; box-shadow: var(--shadow-lift); overflow-wrap: anywhere; }
+ .mev-usul-rozet__not { position: absolute; inset-inline: 0; z-index: 3; padding: 8px 10px; border: 1px solid; border-color: inherit; border-radius: var(--radius-entry); background: linear-gradient(color-mix(in srgb, currentColor 9%, transparent), color-mix(in srgb, currentColor 9%, transparent)), var(--color-paper-2); box-shadow: var(--shadow-lift); isolation: isolate; overflow-wrap: anywhere; }
  .mev-usul-rozet:is(:hover, :focus-within) .mev-usul-rozet__not { z-index: 4; }
  .mev-foto-sahne .mev-isaret-listesi { display: grid; }
- .mev-foto-sahne .mev-usul-rozet__not { position: static; padding-block-start: 2px; border: 0; box-shadow: none; }
+ .mev-foto-sahne .mev-usul-rozet__not { position: static; padding-block-start: 2px; border: 0; box-shadow: none; background: none; }
 
  .mev-madde__govde { display: grid; gap: var(--space-xs); font-size: 0.96875rem; line-height: 1.68; color: var(--color-ink); }
  .mev-madde__govde p, .mev-p { margin: 0; max-width: none; width: 100%; text-align: justify; text-justify: inter-word; hyphens: auto; }

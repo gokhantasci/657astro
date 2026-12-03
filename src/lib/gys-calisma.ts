@@ -319,6 +319,20 @@ export function cevapKaydet(v: SinavVerisi, soruId: string, dogru: boolean, tari
   v.gunluk[tarih] = gun;
 }
 
+/**
+ * Gösterim için toplam: seçili sınavın verisine ortak mülakat çalışmasını ekler (çözülen, doğru, günlük ve soru geçmişi).
+ * Hatalar, kayıtlılar, denemeler ve testler kasıtlı olarak yalnız seçili sınavdan gelir; yeni nesne döner, depo değişmez.
+ */
+export function mulakatliToplam(v: SinavVerisi, mulakat: SinavVerisi | undefined): SinavVerisi {
+  if (!mulakat || mulakat === v || !mulakat.cozum) return v;
+  const gunluk = { ...v.gunluk };
+  for (const [t, g] of Object.entries(mulakat.gunluk)) {
+    const x = gunluk[t] ?? { cozum: 0, dogru: 0 };
+    gunluk[t] = { cozum: x.cozum + g.cozum, dogru: x.dogru + g.dogru };
+  }
+  return { ...v, cozum: v.cozum + mulakat.cozum, dogru: v.dogru + mulakat.dogru, gunluk, gecmis: { ...mulakat.gecmis, ...v.gecmis } };
+}
+
 /** Aktif tekrar listesindeki benzersiz sorular (aynı soru kaç kez yanlış yapılmış olursa olsun bir kez). */
 export function bekleyenHatalar(v: SinavVerisi, mevcut?: (id: string) => boolean): string[] {
   return Object.values(v.hatalar)
@@ -522,4 +536,9 @@ export function konuTestleri(ids: readonly string[], boy = 10): string[][] {
   // Son test çok kısaysa (3 sorudan az) bir öncekiyle birleşir.
   if (testler.length > 1 && testler[testler.length - 1].length < 3) testler[testler.length - 2].push(...testler.pop()!);
   return testler;
+}
+
+/** Mülakat sorusunun kimliği: test ve kart destesi aynı kimliği kullanır (sunucu en çok 65 karakter kabul eder). */
+export function mulakatSoruKimligi(hamId: string | number): string {
+  return `mul-${String(hamId).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 46)}-${sikKimligi(String(hamId))}`;
 }

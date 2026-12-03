@@ -1,0 +1,291 @@
+{
+  "_aciklama": "Soru bankasının konu sınırı; kaynak: PGM 2025 Görevde Yükselme ve Ünvan Değişikliği sınav ilanları (Ek-2). 'bolum': bölümün hangi mevzuat parçasından soru alabileceği; 'unite': sınav ağacındaki bir başlığın ortak bölümden daha dar sınırı. Kural dizisindeki her eleman bir izindir ('degil': true ise dışlama). Elemanda 'kapsam' (mevzuat metnindeki Kitap/Kısım/Bölüm başlığında hepsi geçmeli), 'madde' (a-b aralığı), 'maddeler' (tek tek madde) ve 'kanun' (soru kaydındaki maddeler[].kanun değeri) kullanılabilir. Bir madde izinlerden birine uymalı ve hiçbir dışlamaya uymamalıdır.",
+  "bolum": {
+    "5271:koruma-arama": [
+      {
+        "kapsam": [
+          "dördüncü kısım"
+        ]
+      }
+    ],
+    "5271:yakalama-arama": [
+      {
+        "kapsam": [
+          "dördüncü kısım",
+          "birinci bölüm"
+        ]
+      },
+      {
+        "kapsam": [
+          "dördüncü kısım",
+          "dördüncü bölüm"
+        ]
+      }
+    ],
+    "1cbk:adalet-merkez": [
+      {
+        "madde": "38-64"
+      }
+    ],
+    "492:harclar": [
+      {
+        "kapsam": [
+          "birinci kısım"
+        ]
+      },
+      {
+        "kapsam": [
+          "üçüncü kısım"
+        ]
+      },
+      {
+        "madde": "1-1"
+      }
+    ],
+    "2577:birinci-bolum": [
+      {
+        "kapsam": [
+          "birinci bölüm"
+        ]
+      }
+    ],
+    "2577:ikinci-ucuncu-bolum": [
+      {
+        "kapsam": [
+          "ikinci bölüm"
+        ]
+      },
+      {
+        "kapsam": [
+          "üçüncü bölüm"
+        ]
+      }
+    ],
+    "7201:cezai": [
+      {
+        "madde": "52-57"
+      }
+    ],
+    "anayasa:genel-esaslar": [
+      {
+        "kapsam": [
+          "birinci kısım"
+        ]
+      }
+    ],
+    "anayasa:temel": [
+      {
+        "kapsam": [
+          "ikinci kısım"
+        ]
+      }
+    ],
+    "anayasa:organlar": [
+      {
+        "kapsam": [
+          "üçüncü kısım"
+        ]
+      }
+    ],
+    "5271:yazi-isleri-kapsam": [
+      {
+        "degil": true,
+        "kapsam": [
+          "hâkimin davaya bakamaması"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "beşinci kitap",
+          "birinci kısım"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "altıncı kitap",
+          "üçüncü kısım"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "yedinci kitap",
+          "çeşitli hükümler"
+        ]
+      }
+    ],
+    "6100:usul": [
+      {
+        "degil": true,
+        "kapsam": [
+          "ispat ve deliller"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "hâkimin yasaklılığı"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "yargılamanın iadesi"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "tahkim"
+        ]
+      },
+      {
+        "degil": true,
+        "kapsam": [
+          "son hükümler"
+        ]
+      }
+    ],
+    "5275:infaz": [
+      {
+        "madde": "1-22"
+      },
+      {
+        "madde": "92-101"
+      }
+    ],
+    "yargi:komisyon-orgut": [
+      {
+        "kanun": "5235"
+      },
+      {
+        "kanun": "2576"
+      },
+      {
+        "kanun": "anayasa",
+        "madde": "138-160"
+      },
+      {
+        "kanun": "2709",
+        "madde": "138-160"
+      },
+      {
+        "kanun": "adli-yazi",
+        "madde": "70-88"
+      },
+      {
+        "kanun": "adli-yazi",
+        "madde": "221-228"
+      },
+      {
+        "kanun": "idari-yazi",
+        "madde": "15-20"
+      }
+    ],
+    "uyap:ortak": [
+      {
+        "kanun": "6100",
+        "maddeler": [
+          "445"
+        ]
+      },
+      {
+        "kanun": "5271",
+        "maddeler": [
+          "38/a"
+        ]
+      },
+      {
+        "kanun": "adli-yazi",
+        "maddeler": [
+          "5"
+        ]
+      },
+      {
+        "kanun": "idari-yazi",
+        "maddeler": [
+          "5"
+        ]
+      }
+    ]
+  },
+  "unite": {
+    "sube-muduru-merkez-ortak-merkez": {
+      "1cbk:adalet-merkez": [
+        {
+          "madde": "38-56"
+        }
+      ]
+    },
+    "sube-cbk-teskilat": {
+      "1cbk:adalet-merkez": [
+        {
+          "kapsam": [
+            "altıncı kısım",
+            "birinci bölüm"
+          ]
+        }
+      ]
+    },
+    "bim-cbk-teskilat": {
+      "1cbk:adalet-merkez": [
+        {
+          "kapsam": [
+            "altıncı kısım",
+            "birinci bölüm"
+          ]
+        }
+      ]
+    },
+    "korguv-cmk": {
+      "5271:koruma-arama": [
+        {
+          "kapsam": [
+            "dördüncü kısım",
+            "birinci bölüm"
+          ]
+        },
+        {
+          "kapsam": [
+            "dördüncü kısım",
+            "dördüncü bölüm"
+          ]
+        }
+      ]
+    },
+    "yim-492": {
+      "492:harclar": [
+        {
+          "kapsam": [
+            "birinci kısım"
+          ]
+        },
+        {
+          "kapsam": [
+            "üçüncü kısım"
+          ]
+        },
+        {
+          "madde": "1-1"
+        }
+      ]
+    }
+  },
+  "kanunlar": {
+    "uyap:ortak": [
+      "6100",
+      "5271",
+      "adli-yazi",
+      "idari-yazi"
+    ],
+    "yargi:komisyon-orgut": [
+      "5235",
+      "2576",
+      "2709",
+      "adli-yazi",
+      "idari-yazi"
+    ]
+  }
+}

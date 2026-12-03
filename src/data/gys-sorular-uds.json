@@ -19,7 +19,8 @@
       "100",
       "108"
     ],
-    "aciklama": "1,20 × x = 144 ise x = 120 olur. 120'nin %25 eksiği: 120 × 0,75 = 90'dır."
+    "aciklama": "1,20 × x = 144 ise x = 120 olur. 120'nin %25 eksiği: 120 × 0,75 = 90'dır.",
+    "guven": 96
   },
   {
     "id": "uds-mat-02",
@@ -41,7 +42,8 @@
       "5",
       "6"
     ],
-    "aciklama": "2^x × (2 + 1) = 48 ⇒ 3 × 2^x = 48 ⇒ 2^x = 16 ⇒ x = 4."
+    "aciklama": "2^x × (2 + 1) = 48 ⇒ 3 × 2^x = 48 ⇒ 2^x = 16 ⇒ x = 4.",
+    "guven": 95
   },
   {
     "id": "uds-mat-03",
@@ -63,7 +65,8 @@
       "x = 3",
       "x = 4"
     ],
-    "aciklama": "f'(x) = 3x² - 12x + 9 = 3(x-1)(x-3) = 0; işaret incelemesinde (+ → -) geçişi x = 1'de olduğundan yerel maksimum x = 1'dedir."
+    "aciklama": "f'(x) = 3x² - 12x + 9 = 3(x-1)(x-3) = 0; işaret incelemesinde (+ → -) geçişi x = 1'de olduğundan yerel maksimum x = 1'dedir.",
+    "guven": 93
   },
   {
     "id": "uds-isg-01",
@@ -88,34 +91,36 @@
     "aciklama": "6331 m.4 gereği işveren her türlü tedbiri alma, risk değerlendirmesi yapma ve maliyetini çalışanlara yansıtmama yükümlülüğü altındadır.",
     "maddeler": [
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "4"
       },
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "5"
       },
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "6"
       },
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "7"
       },
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "8"
       },
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "9"
       },
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "10"
       }
-    ]
+    ],
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "uds-isg-02",
@@ -140,10 +145,11 @@
     "aciklama": "6331 m.14/2: İşveren iş kazalarını kazadan sonraki 3 iş günü içinde, sağlık hizmeti sunucuları ise kendilerine intikal eden iş kazalarını en geç 10 gün içinde SGK'ya bildirir.",
     "maddeler": [
       {
-        "kanun": "uds",
+        "kanun": "6331",
         "madde": "14"
       }
-    ]
+    ],
+    "guven": 91
   },
   {
     "id": "uds-mee-01",
@@ -165,7 +171,8 @@
       "VL = Vf (her iki gerilim birbirine eşittir)",
       "VL = 2 × Vf"
     ],
-    "aciklama": "Yıldız bağlantıda hat akımı faz akımına eşitken (IL = If), hat gerilimi faz geriliminin √3 katıdır (VL = √3·Vf)."
+    "aciklama": "Yıldız bağlantıda hat akımı faz akımına eşitken (IL = If), hat gerilimi faz geriliminin √3 katıdır (VL = √3·Vf).",
+    "guven": 95
   },
   {
     "id": "uds-mee-02",
@@ -187,7 +194,8 @@
       "Orijinde (s = 0)",
       "Gerçek eksenin pozitif tarafında"
     ],
-    "aciklama": "Sürekli zamanlı LTI sistemlerde kapalı çevrim transfer fonksiyonunun tüm kutupları açık sol yarı düzlemde (Re(s) < 0) bulunmalıdır."
+    "aciklama": "Sürekli zamanlı LTI sistemlerde kapalı çevrim transfer fonksiyonunun tüm kutupları açık sol yarı düzlemde (Re(s) < 0) bulunmalıdır.",
+    "guven": 92
   },
   {
     "id": "uds-tee-01",
@@ -209,7 +217,8 @@
       "Yalnızca topraklama hattına paralel bağlanır",
       "Yükün uçlarına paralel bağlanıp gerilim bölücü gibi çalışır"
     ],
-    "aciklama": "Ampermetre üzerinden yük akımı geçtiği için devreye seri bağlanır ve gerilim düşümü yaratmaması amacıyla iç direnci çok düşük tutulur."
+    "aciklama": "Ampermetre üzerinden yük akımı geçtiği için devreye seri bağlanır ve gerilim düşümü yaratmaması amacıyla iç direnci çok düşük tutulur.",
+    "guven": 93
   },
   {
     "id": "uds-ins-01",
@@ -231,7 +240,8 @@
       "P × L² / 8",
       "P × L / 12"
     ],
-    "aciklama": "Basit mesnetli kirişin ortasında tekil P yükü altında mesnet reaksiyonları P/2 olur; açıklık ortası maksimum moment Mmax = (P/2) × (L/2) = P·L/4'tür."
+    "aciklama": "Basit mesnetli kirişin ortasında tekil P yükü altında mesnet reaksiyonları P/2 olur; açıklık ortası maksimum moment Mmax = (P/2) × (L/2) = P·L/4'tür.",
+    "guven": 95
   },
   {
     "id": "uds-ins-02",
@@ -253,7 +263,8 @@
       "0,50'nin altında olamaz",
       "Her zeminde sabit 0,75 değerindedir"
     ],
-    "aciklama": "Dr = (emax - e) / (emax - emin) formülüyle hesaplanır ve %0 (e = emax) ile %100 (e = emin) arasında değer alır."
+    "aciklama": "Dr = (emax - e) / (emax - emin) formülüyle hesaplanır ve %0 (e = emax) ile %100 (e = emin) arasında değer alır.",
+    "guven": 88
   },
   {
     "id": "uds-mak-01",
@@ -275,7 +286,9 @@
       "Nusselt sayısı (Nu = 500)",
       "Froude sayısı (Fr = 0,2)"
     ],
-    "aciklama": "İç boru akışında atalet kuvvetlerinin viskoz kuvvetlere oranı olan Reynolds sayısı Re < 2300 için laminar rejim göstergesidir."
+    "aciklama": "İç boru akışında atalet kuvvetlerinin viskoz kuvvetlere oranı olan Reynolds sayısı Re < 2300 için laminar rejim göstergesidir.",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "uds-mak-02",
@@ -297,7 +310,9 @@
       "Çift noktalı kesik çizgi",
       "Serbest el zigzag çizgisi"
     ],
-    "aciklama": "Görünür çevre/kenarlar sürekli kalın çizgiyle, görünmeyen arka kenarlar ise ince kesik çizgiyle, simetri/merkezler noktalı ince çizgiyle gösterilir."
+    "aciklama": "Görünür çevre/kenarlar sürekli kalın çizgiyle, görünmeyen arka kenarlar ise ince kesik çizgiyle, simetri/merkezler noktalı ince çizgiyle gösterilir.",
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "uds-gid-01",
@@ -319,7 +334,9 @@
       "5 temel ilke",
       "12 temel ilke"
     ],
-    "aciklama": "Codex Alimentarius ve ISO 22000 temelindeki HACCP sistemi 7 evrensel ilkeye dayanır."
+    "aciklama": "Codex Alimentarius ve ISO 22000 temelindeki HACCP sistemi 7 evrensel ilkeye dayanır.",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "uds-mim-01",
@@ -341,7 +358,9 @@
       "Tavan sıvasının kalınlaştırılması",
       "Kalkan duvarının kaldırılması"
     ],
-    "aciklama": "Yapı fiziği ve yapı elemanlarında zemin nemi ile basınçlı suya karşı bohçalama (sürme/membran) ve drenaj sistemi kurulur."
+    "aciklama": "Yapı fiziği ve yapı elemanlarında zemin nemi ile basınçlı suya karşı bohçalama (sürme/membran) ve drenaj sistemi kurulur.",
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "uds-sc-01",
@@ -363,7 +382,9 @@
       "Sosyal Darwinizm",
       "Bürokratik Karar Modeli"
     ],
-    "aciklama": "Ekolojik yaklaşım bireyin sorun ve kaynaklarını mikro, mezo, ekzo ve makro sistem düzeylerindeki karşılıklı etkileşim içinde analiz eder."
+    "aciklama": "Ekolojik yaklaşım bireyin sorun ve kaynaklarını mikro, mezo, ekzo ve makro sistem düzeylerindeki karşılıklı etkileşim içinde analiz eder.",
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "uds-gp-01",
@@ -385,7 +406,9 @@
       "Piaget'nin işlem öncesi döneminde korunum ilkesi tamamen gelişmiştir",
       "Erikson'a göre kimlik vs rol karmaşası evresi bebeklik dönemindedir"
     ],
-    "aciklama": "Duyusal-motor evre (Piaget) ile sosyal etkide otoriteye itaat (Milgram) ve otokinetik norm oluşumu (Muzaffer Şerif) Psikolog & Pedagog ortak konulardır."
+    "aciklama": "Duyusal-motor evre (Piaget) ile sosyal etkide otoriteye itaat (Milgram) ve otokinetik norm oluşumu (Muzaffer Şerif) Psikolog & Pedagog ortak konulardır.",
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "uds-psi-01",
@@ -407,7 +430,8 @@
       "Projeksiyon İndeksi",
       "Katarsis"
     ],
-    "aciklama": "Geçerlik aracın neyi ölçtüğüyle (amaca uygunluk), güvenirlik ise ölçümün tutarlılığı ve kararlılığıyla ilgilidir."
+    "aciklama": "Geçerlik aracın neyi ölçtüğüyle (amaca uygunluk), güvenirlik ise ölçümün tutarlılığı ve kararlılığıyla ilgilidir.",
+    "guven": 88
   },
   {
     "id": "uds-ped-01",
@@ -429,7 +453,8 @@
       "Yalnızca fizyolojik refleks tepkisi",
       "Psikanalitik yüceltme savunma mekanizması"
     ],
-    "aciklama": "Bandura'nın kuramında dikkat, hatırda tutma, yeniden üretme ve güdülenme süreçleriyle modelden öğrenme merkezi yer tutar."
+    "aciklama": "Bandura'nın kuramında dikkat, hatırda tutma, yeniden üretme ve güdülenme süreçleriyle modelden öğrenme merkezi yer tutar.",
+    "guven": 86
   },
   {
     "id": "uds-tbil-01",
@@ -451,7 +476,8 @@
       "HTTP port 53, HTTPS port 3389; yönlendirme Veri Bağı (2. Katman) anahtarlarınca tek başına yapılır",
       "HTTP port 8080, HTTPS port 445; yönlendirme Oturum (5. Katman) işidir"
     ],
-    "aciklama": "HTTP 80, HTTPS 443 portunu kullanır; IP adresleme ve yönlendirme OSI 3. Katman olan Ağ (Network) katmanında gerçekleşir."
+    "aciklama": "HTTP 80, HTTPS 443 portunu kullanır; IP adresleme ve yönlendirme OSI 3. Katman olan Ağ (Network) katmanında gerçekleşir.",
+    "guven": 92
   },
   {
     "id": "uds-tbil-02",
@@ -473,6 +499,7 @@
       "İkili arama O(n!) karmaşıklığındadır; '&' bellek alanını siler",
       "İkili arama O(n) karmaşıklığındadır; '&' işaretçinin değerini okur"
     ],
-    "aciklama": "Binary search her adımda arama uzayını yarıya böldüğünden O(log₂ n) zamanda çalışır; C/C++'ta `&var` adresi, `*ptr` ise adresteki değeri verir."
+    "aciklama": "Binary search her adımda arama uzayını yarıya böldüğünden O(log₂ n) zamanda çalışır; C/C++'ta `&var` adresi, `*ptr` ise adresteki değeri verir.",
+    "guven": 85
   }
 ]

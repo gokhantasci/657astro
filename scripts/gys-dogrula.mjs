@@ -101,6 +101,12 @@ function dugumBolumleriSet(d) {
   return r;
 }
 
+function dugumKimlikleriSet(d) {
+  const r = new Set(d.soruKimlikleri || []);
+  for (const c of d.cocuklar || []) for (const x of dugumKimlikleriSet(c)) r.add(x);
+  return r;
+}
+
 for (const u of gysList) {
   if (u.ortakKota !== 32 || u.alanKota !== 48 || u.sinavSoruSayisi !== 80) {
     hatalar.push(`GYS group ${u.id} quota mismatch: ${u.ortakKota}+${u.alanKota}=${u.sinavSoruSayisi}`);
@@ -128,7 +134,8 @@ if (!yim) {
 function walkTree(d, p = '') {
   const cur = `${p}/${d.id}`;
   const bs = dugumBolumleriSet(d);
-  const cnt = sorular.filter((s) => bs.has(s.bolum)).length;
+  const ids = dugumKimlikleriSet(d);
+  const cnt = sorular.filter((s) => bs.has(s.bolum) || ids.has(s.id)).length;
   if (cnt === 0) hatalar.push(`Empty tree category: ${cur}`);
   for (const c of d.cocuklar || []) walkTree(c, cur);
 }

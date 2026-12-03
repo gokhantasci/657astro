@@ -133,7 +133,7 @@ const jsonLd = [
     <script id="gys-agac-veri" type="application/json" set:html={JSON.stringify(agac)}></script>
     <script id="gys-konular-veri" type="application/json" set:html={JSON.stringify(konular)}></script>
     <script id="gys-sorular-veri" type="application/json" set:html={JSON.stringify(gysSorular)}></script>
-    <script id="gys-belge-veri" type="application/json" set:html={JSON.stringify({ kartlar, sureler }).replace(/</g, '\\u003c')}></script>
+    <script id="gys-belge-veri" type="application/json" set:html={JSON.stringify({ kartlar: kartlar.filter((x) => !(x as { pasif?: boolean }).pasif), sureler: sureler.filter((x) => !(x as { pasif?: boolean }).pasif) }).replace(/</g, '\\u003c')}></script>
     <script id="gys-yol-meta" type="application/json" set:html={JSON.stringify(yolMeta)}></script>
 
     <p class="gys-bant" data-gys-cevrimdisi role="status" hidden>

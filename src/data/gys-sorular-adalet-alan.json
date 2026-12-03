@@ -25,7 +25,8 @@
         "kanun": "5070",
         "madde": "5"
       }
-    ]
+    ],
+    "guven": 77
   },
   {
     "id": "eimza-02",
@@ -77,7 +78,8 @@
         "kanun": "5070",
         "madde": "14"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "segbis-01",
@@ -102,18 +104,20 @@
     "aciklama": "Ceza SEGBİS Yönetmeliği sesli ve görüntülü aktarımın eşzamanlı kaydedilmesini ve UYAP merkezi arşivinde güvenli muhafazasını öngörür.",
     "maddeler": [
       {
-        "kanun": "segbis",
+        "kanun": "segbis-ceza",
         "madde": "5"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-ceza",
         "madde": "6"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-ceza",
         "madde": "7"
       }
-    ]
+    ],
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "segbis-02",
@@ -138,26 +142,27 @@
     "aciklama": "HMK m.149 ve Hukuk SEGBİS Yönetmeliği e-duruşma ile taraf, vekil, tanık, bilirkişi ve uzmanın ses/görüntü aktarımıyla dinlenmesine olanak tanır.",
     "maddeler": [
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "4"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "5"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "6"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "7"
       },
       {
-        "kanun": "segbis",
+        "kanun": "segbis-hukuk",
         "madde": "8"
       }
-    ]
+    ],
+    "guven": 75
   },
   {
     "id": "bigm-01",
@@ -179,7 +184,9 @@
       "150 sayılı Genelge taşra memurlarının harcırah ödemelerini belirler",
       "145 sayılı Genelge özel hukuk avukatlarının baro aidatlarını belirler"
     ],
-    "aciklama": "Ek-2/B Bilgi İşlem Müdürü ve Ek-2/F Şef kadrolarında bu beş genelgenin (123 donanım, 124/1 UYAP, 125 teknik birimler, 145 internet siteleri, 150 SEGBİS) kapsamı doğrudan sınav konusudur."
+    "aciklama": "Ek-2/B Bilgi İşlem Müdürü ve Ek-2/F Şef kadrolarında bu beş genelgenin (123 donanım, 124/1 UYAP, 125 teknik birimler, 145 internet siteleri, 150 SEGBİS) kapsamı doğrudan sınav konusudur.",
+    "guven": 58,
+    "pasif": true
   },
   {
     "id": "bigm-02",
@@ -201,7 +208,8 @@
       "Bilgi işlem teknik birimleri yalnızca Bakanlık merkezinde olup taşrada görev yapmaz",
       "SEGBİS arızalarında teknik birim yerine doğrudan PTT çağrılır"
     ],
-    "aciklama": "123 ve 124/1 sayılı genelgeler kurumsal donanım bütünlüğü ile kişisel UYAP hesap/şifre güvenliğini zorunlu kılar."
+    "aciklama": "123 ve 124/1 sayılı genelgeler kurumsal donanım bütünlüğü ile kişisel UYAP hesap/şifre güvenliğini zorunlu kılar.",
+    "guven": 55
   },
   {
     "id": "ryaz-01",
@@ -227,66 +235,68 @@
     "aciklama": "Yönetmelik m.16 gereği alt makama rica, üst/aynı makama arz, karma dağıtımlıda 'Arz ve rica ederim.' kullanılır.",
     "maddeler": [
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "4"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "5"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "6"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "7"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "8"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "9"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "10"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "11"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "12"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "13"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "14"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "15"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "16"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "17"
       },
       {
-        "kanun": "ortak",
+        "kanun": "resmi-yazisma",
         "madde": "18"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "t7201-ek-01",
@@ -318,7 +328,9 @@
         "kanun": "7201",
         "madde": "4"
       }
-    ]
+    ],
+    "guven": 62,
+    "pasif": true
   },
   {
     "id": "t7201-ek-02",
@@ -354,7 +366,9 @@
         "kanun": "7201",
         "madde": "18"
       }
-    ]
+    ],
+    "guven": 75,
+    "pasif": true
   },
   {
     "id": "t7201-ek-03",
@@ -386,7 +400,9 @@
         "kanun": "7201",
         "madde": "29"
       }
-    ]
+    ],
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "t7201-ek-04",
@@ -415,7 +431,8 @@
         "madde": "54",
         "fikra": "2"
       }
-    ]
+    ],
+    "guven": 86
   },
   {
     "id": "ort-4982-01",
@@ -443,7 +460,9 @@
         "kanun": "4982",
         "madde": "11"
       }
-    ]
+    ],
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "ort-4982-02",
@@ -471,7 +490,8 @@
         "kanun": "4982",
         "madde": "13"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "ort-3071-02",
@@ -508,7 +528,8 @@
         "kanun": "3071",
         "madde": "6"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "adalet-dis-01",
@@ -530,7 +551,9 @@
       "Disiplin amiri kendi verdiği cezaya yapılan itirazı tek başına yeniden karara bağlar",
       "İtiraz mercileri kararı yalnızca memurun aleyhine ağırlaştırabilir"
     ],
-    "aciklama": "657 m.135 ve Adalet Bakanlığı Disiplin Yönetmeliği gereği itiraz süresi tebliğden itibaren 7 gündür; itiraz üzerine verilen ceza aleyhe değiştirilemez."
+    "aciklama": "657 m.135 ve Adalet Bakanlığı Disiplin Yönetmeliği gereği itiraz süresi tebliğden itibaren 7 gündür; itiraz üzerine verilen ceza aleyhe değiştirilemez.",
+    "guven": 57,
+    "pasif": true
   },
   {
     "id": "adalet-gys-01",
@@ -552,7 +575,9 @@
       "Ünvan değişikliği sınavına yalnızca lise mezunları başvurabilir",
       "Yazılı puanın %90'ı ile sözlü puanın %10'u toplanır"
     ],
-    "aciklama": "Yönetmelik kapsamında yazılı + sözlü sınav barajı ve aritmetik ortalama esasıyla başarı sıralaması oluşturulur."
+    "aciklama": "Yönetmelik kapsamında yazılı + sözlü sınav barajı ve aritmetik ortalama esasıyla başarı sıralaması oluşturulur.",
+    "guven": 61,
+    "pasif": true
   },
   {
     "id": "adalet-ata-01",
@@ -574,7 +599,9 @@
       "Bölge ve hizmet puanı sistemi yalnızca hâkimler için olup yazı işleri personelinde hiç uygulanmaz",
       "Uygulamalı klavye sınavında 3 dakikada en fazla 50 kelime yazmak yeterlidir"
     ],
-    "aciklama": "Memur Sınav, Atama ve Nakil Yönetmeliği ilk atama şartlarını (zabıt kâtibinde en az 90 doğru kelime barajı dahil) ve nakil için zorunlu asgari çalışma ile mazeret istisnalarını düzenler."
+    "aciklama": "Memur Sınav, Atama ve Nakil Yönetmeliği ilk atama şartlarını (zabıt kâtibinde en az 90 doğru kelime barajı dahil) ve nakil için zorunlu asgari çalışma ile mazeret istisnalarını düzenler.",
+    "guven": 61,
+    "pasif": true
   },
   {
     "id": "harc-492-01",
@@ -596,7 +623,9 @@
       "Harç yatırmadan açılan davalarda mahkeme kendiliğinden harçsız karar verir",
       "İcra harçları Kanunun Üçüncü Kısmında değil Yargı Harçları dışındaki Tapu Kısmında düzenlenir"
     ],
-    "aciklama": "492 m.27–28 gereğince maktu harçlar peşin, nispi karar/ilam harcının 1/4'ü peşin kalan 3/4'ü kararın tebliğinden itibaren 1 ay içinde ödenir."
+    "aciklama": "492 m.27–28 gereğince maktu harçlar peşin, nispi karar/ilam harcının 1/4'ü peşin kalan 3/4'ü kararın tebliğinden itibaren 1 ay içinde ödenir.",
+    "guven": 76,
+    "pasif": true
   },
   {
     "id": "adli-yi-01",
@@ -619,7 +648,9 @@
       "Dosya tarafı olan kişilerin yakalama emrini re'sen düzenlemek",
       "Adliye binasının tüm mülki amirliğini valilik yerine üstlenmek"
     ],
-    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği yazı işleri müdürünü kalemin düzenli işleyişi, tebligat/harç/arşiv ve UYAP veri doğruluğunun yönetiminden sorumlu kılar."
+    "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği yazı işleri müdürünü kalemin düzenli işleyişi, tebligat/harç/arşiv ve UYAP veri doğruluğunun yönetiminden sorumlu kılar.",
+    "guven": 70,
+    "pasif": true
   },
   {
     "id": "idari-yi-01",
@@ -641,12 +672,14 @@
       "Esas kaydı yalnız ay sonunda toplu olarak yapılır",
       "Mübaşir bulunmayan mahkemede dilekçeler hiç kaydedilmez"
     ],
-    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği gelen dilekçelerin derhâl kaydedilmesini, UYAP ortamında işlenmesini ve taraflara kayıt belgesi verilmesini düzenler."
+    "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği gelen dilekçelerin derhâl kaydedilmesini, UYAP ortamında işlenmesini ve taraflara kayıt belgesi verilmesini düzenler.",
+    "guven": 61,
+    "pasif": true
   },
   {
     "id": "cmk-ek-01",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yakalama-arama",
     "seviye": "orta",
     "tur": "madde",
     "madde": "5271 s.K. CMK m.90–91",
@@ -673,12 +706,13 @@
         "kanun": "5271",
         "madde": "91"
       }
-    ]
+    ],
+    "guven": 93
   },
   {
     "id": "cmk-ek-02",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yakalama-arama",
     "seviye": "zor",
     "tur": "madde",
     "madde": "5271 s.K. CMK m.119",
@@ -701,7 +735,8 @@
         "kanun": "5271",
         "madde": "119"
       }
-    ]
+    ],
+    "guven": 88
   },
   {
     "id": "hmk-ek-01",
@@ -733,7 +768,9 @@
         "kanun": "6100",
         "madde": "92"
       }
-    ]
+    ],
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "iyuk-ek-01",
@@ -761,7 +798,9 @@
         "kanun": "2577",
         "madde": "7"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "iyuk-ek-02",
@@ -793,7 +832,9 @@
         "kanun": "2577",
         "madde": "45"
       }
-    ]
+    ],
+    "guven": 66,
+    "pasif": true
   },
   {
     "id": "infaz-ek-01",
@@ -825,7 +866,9 @@
         "kanun": "5275",
         "madde": "47"
       }
-    ]
+    ],
+    "guven": 42,
+    "pasif": true
   },
   {
     "id": "ihale-4734-01",
@@ -865,7 +908,9 @@
         "kanun": "4734",
         "madde": "21"
       }
-    ]
+    ],
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "ihale-4735-01",
@@ -917,7 +962,9 @@
         "kanun": "4734",
         "madde": "10"
       }
-    ]
+    ],
+    "guven": 48,
+    "pasif": true
   },
   {
     "id": "harcirah-6245-01",
@@ -939,7 +986,9 @@
       "Memurun aylık taban maaşı ve ek göstergesi",
       "Kıdem tazminatı ve aile yardımı ödeneği"
     ],
-    "aciklama": "6245 m.5 uyarınca harcırah; yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafından oluşur (işin ve görevin türüne göre biri veya birkaçı ödenir)."
+    "aciklama": "6245 m.5 uyarınca harcırah; yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafından oluşur (işin ve görevin türüne göre biri veya birkaçı ödenir).",
+    "guven": 67,
+    "pasif": true
   },
   {
     "id": "adestek-01",
@@ -961,7 +1010,9 @@
       "İcra takiplerinde menkul haczi uygulamak",
       "Noter onaylı kira sözleşmelerini düzenlemek"
     ],
-    "aciklama": "Adli Destek ve Mağdur Hizmetleri Müdürlükleri mağdur ve kırılgan gruplara destek, adli görüşme odaları (AGO) ve 5395 m.41/A kapsamında çocuk teslimi/kişisel ilişki işlemlerini yürütür."
+    "aciklama": "Adli Destek ve Mağdur Hizmetleri Müdürlükleri mağdur ve kırılgan gruplara destek, adli görüşme odaları (AGO) ve 5395 m.41/A kapsamında çocuk teslimi/kişisel ilişki işlemlerini yürütür.",
+    "guven": 73,
+    "pasif": true
   },
   {
     "id": "cbk63-01",
@@ -986,50 +1037,52 @@
     "aciklama": "63 sayılı CBK mağdurların haklarını, bilgilendirme ve adli süreçte korunma hizmetlerinin Adalet Bakanlığı koordinasyonunda yürütülmesini düzenler.",
     "maddeler": [
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "1"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "2"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "3"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "4"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "5"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "6"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "7"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "8"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "9"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "10"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "adli-destek",
         "madde": "11"
       }
-    ]
+    ],
+    "guven": 73,
+    "pasif": true
   },
   {
     "id": "cocuk-5395-01",
@@ -1054,10 +1107,11 @@
     "aciklama": "5395 m.5/1 açıkça beş tedbiri sayar: danışmanlık, eğitim, bakım, sağlık ve barınma.",
     "maddeler": [
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "5395",
         "madde": "5"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "cocuk-5395-02",
@@ -1082,14 +1136,16 @@
     "aciklama": "7343 s.K. ile 5395'e eklenen Dördüncü Kısım (m.41/A) çocuk teslimini icra müdürlüklerinden alarak adli destek ve mağdur hizmetleri müdürlüklerine devretmiştir.",
     "maddeler": [
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "5395",
         "madde": "9"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "5395",
         "madde": "41/a"
       }
-    ]
+    ],
+    "guven": 67,
+    "pasif": true
   },
   {
     "id": "aile-4787-01",
@@ -1121,7 +1177,9 @@
         "kanun": "magdur-cocuk-aile",
         "madde": "5"
       }
-    ]
+    ],
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "kadin-6284-01",
@@ -1146,18 +1204,20 @@
     "aciklama": "6284 m.8/2 (en çok 6 ay), m.9/1 (2 hafta itiraz) ve m.13/1-2 (ilk ihlal 3–10 gün, tekrar 15–30 gün, toplam max 6 ay) net anayasal koruma rejimi kurar.",
     "maddeler": [
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "4787-6284",
         "madde": "8"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "4787-6284",
         "madde": "9"
       },
       {
-        "kanun": "magdur-cocuk-aile",
+        "kanun": "4787-6284",
         "madde": "13"
       }
-    ]
+    ],
+    "guven": 73,
+    "pasif": true
   },
   {
     "id": "guv-7126-01",
@@ -1237,7 +1297,9 @@
         "kanun": "guvenlik",
         "madde": "14"
       }
-    ]
+    ],
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "guv-5188-01",
@@ -1262,10 +1324,12 @@
     "aciklama": "5188 m.7 duyarlı kapı/X-ray/dedektör, kimlik sorma, emanete alma ve CMK m.90 suçüstü yakalama gibi sınırlı koruma yetkilerini sayar; adli gözaltı/soruşturma yapamazlar.",
     "maddeler": [
       {
-        "kanun": "guvenlik",
+        "kanun": "7126-5188",
         "madde": "7"
       }
-    ]
+    ],
+    "guven": 67,
+    "pasif": true
   },
   {
     "id": "guv-aram-01",
@@ -1353,6 +1417,8 @@
         "kanun": "guvenlik",
         "madde": "20"
       }
-    ]
+    ],
+    "guven": 55,
+    "pasif": true
   }
 ]

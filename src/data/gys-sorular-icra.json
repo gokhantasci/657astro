@@ -25,7 +25,9 @@
         "madde": "16",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "icra-iik-002",
@@ -55,7 +57,9 @@
         "madde": "16",
         "fikra": "2"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "icra-iik-003",
@@ -83,7 +87,9 @@
         "madde": "62",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 74,
+    "pasif": true
   },
   {
     "id": "icra-iik-004",
@@ -116,7 +122,9 @@
         "madde": "106",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "icra-iik-005",
@@ -148,7 +156,9 @@
         "kanun": "icra",
         "madde": "169"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "icra-iik-006",
@@ -182,7 +192,8 @@
         "madde": "5",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 92
   },
   {
     "id": "icra-vergi-001",
@@ -211,7 +222,8 @@
         "madde": "29",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 88
   },
   {
     "id": "icra-vergi-002",
@@ -232,7 +244,8 @@
     "kaynak": "492 sayılı Harçlar Kanunu (1) Sayılı Tarife B/I-3-a",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
     "aciklama": "Tahsil harcı; hacizden önce ödemede %4,55, hacizden sonra ve satıştan önce %9,10, haczedilen malın satılarak paraya çevrilmesinde ise %11,38 olarak uygulanır.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "guven": 85
   },
   {
     "id": "icra-vergi-003",
@@ -264,7 +277,9 @@
         "kanun": "icra",
         "madde": "10"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "icra-vergi-004",
@@ -292,7 +307,9 @@
         "madde": "1",
         "fikra": "2"
       }
-    ]
+    ],
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "icra-tbk-001",
@@ -324,7 +341,8 @@
         "madde": "147",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 94
   },
   {
     "id": "icra-tbk-002",
@@ -352,7 +370,9 @@
         "madde": "39",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "icra-ttk-001",
@@ -381,7 +401,8 @@
         "madde": "796",
         "fikra": "1"
       }
-    ]
+    ],
+    "guven": 87
   },
   {
     "id": "icra-ttk-002",
@@ -417,7 +438,9 @@
         "kanun": "icra",
         "madde": "777"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "icra-ttk-003",
@@ -450,6 +473,7 @@
         "madde": "18",
         "fikra": "3"
       }
-    ]
+    ],
+    "guven": 90
   }
 ]

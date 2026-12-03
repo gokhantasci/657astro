@@ -48,7 +48,8 @@ export const gysKonular = konularVeri as GysKonuKaydi[];
 export const gysKanunlar = (mufredat as { kanunlar: KanunKaydi[] }).kanunlar;
 export const gysSorular: GysSoru[] = Object.keys(soruPaketleri)
   .sort()
-  .flatMap((k) => soruPaketleri[k] ?? []);
+  .flatMap((k) => soruPaketleri[k] ?? [])
+  .filter((s) => !s?.pasif);
 
 /** Üst menü: her GYS sayfası aynı listeyi kullanır. */
 // V6 menüsü. Karma adresli görünümler (#…) çalışma ekranının içindedir; diğer yollar ayrı sayfadır.

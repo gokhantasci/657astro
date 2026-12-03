@@ -133,8 +133,18 @@ export function kategoriAraclariniBagla() {
     const btnYazdir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge-yazdir]');
     const btnIndir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge-indir]');
     const elOnizleme = kutu.querySelector<HTMLIFrameElement>('[data-gys-belge-onizleme]');
+    const elKitapAyar = kutu.querySelector<HTMLElement>('[data-gys-kitap-ayar]');
+    const elBoyutEtiket = kutu.querySelector<HTMLElement>('[data-gys-boyut-etiket]');
+    const btnBoyutAzalt = kutu.querySelector<HTMLButtonElement>('[data-gys-boyut-azalt]');
+    const btnBoyutArtir = kutu.querySelector<HTMLButtonElement>('[data-gys-boyut-artir]');
+    const btnBoyutSifirla = kutu.querySelector<HTMLButtonElement>('[data-gys-boyut-sifirla]');
+    const elMevzuatSecKutu = kutu.querySelector<HTMLElement>('[data-gys-mevzuat-sec-kutu]');
+    const elMevzuatSec = kutu.querySelector<HTMLElement>('[data-gys-mevzuat-sec]');
     let sonHtml = '';
     let sonDosyaAd = '657-gys-belge.html';
+    let kitapTamListe: MevzuatKaydi[] | null = null;
+    let seciliKodlar = new Set<string>();
+    let kitapBoyutPt = 9;
 
     const kategoriSorulari = async () =>
       (await soruHavuzuGetir()).filter((s) => soruKimlikleri.has(s.id));
@@ -151,7 +161,44 @@ export function kategoriAraclariniBagla() {
     }
 
     function baglam(): BelgeBaglam {
-      return { kategoriAd: aktifAd, kategoriYol: aktifYol, tarih: bugunTarih() };
+      return { kategoriAd: aktifAd, kategoriYol: aktifYol, tarih: bugunTarih(), yaziBoyutuPt: kitapBoyutPt };
+    }
+
+    function kitapYenile() {
+      if (!kitapTamListe) return;
+      const suzulen = kitapTamListe.filter((x) => seciliKodlar.has(x.kod));
+      const toplamMadde = suzulen.reduce((t, x) => t + (x.maddeler?.length ?? 0), 0);
+      if (elBoyutEtiket) elBoyutEtiket.textContent = `${kitapBoyutPt} pt`;
+      belgeGoster(
+        mevzuatKitapcikHtml(suzulen, baglam()),
+        `657-gys-mevzuat-${aktifId}.html`,
+        `${aktifAd}: ${suzulen.length} mevzuat · ${toplamMadde.toLocaleString('tr-TR')} ${mevzuatKapsami ? 'kapsam içi madde' : 'madde tam metni'} · ${kitapBoyutPt} pt`,
+        true
+      );
+    }
+
+    function kitapSecimleriniCiz() {
+      if (!elMevzuatSec || !elMevzuatSecKutu || !kitapTamListe) return;
+      if (kitapTamListe.length <= 1) {
+        elMevzuatSecKutu.hidden = true;
+        elMevzuatSec.innerHTML = '';
+        return;
+      }
+      elMevzuatSecKutu.hidden = false;
+      elMevzuatSec.innerHTML = kitapTamListe
+        .map((m) => `<label class="gys-kitap-cip"><input type="checkbox" value="${esc(m.kod)}" ${seciliKodlar.has(m.kod) ? 'checked' : ''} /><span>${esc(m.ad)}</span></label>`)
+        .join('');
+      elMevzuatSec.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (!cb.checked && seciliKodlar.size <= 1) {
+            cb.checked = true;
+            return;
+          }
+          if (cb.checked) seciliKodlar.add(cb.value);
+          else seciliKodlar.delete(cb.value);
+          kitapYenile();
+        });
+      });
     }
 
     function kartlariCiz() {
@@ -173,9 +220,11 @@ export function kategoriAraclariniBagla() {
         .join('');
     }
 
-    function belgeGoster(html: string, dosyaAd: string, bilgiMetni: string) {
+    function belgeGoster(html: string, dosyaAd: string, bilgiMetni: string, kitapMi = false) {
       sonHtml = html;
       sonDosyaAd = dosyaAd;
+      if (!kitapMi) kitapTamListe = null;
+      if (elKitapAyar) elKitapAyar.hidden = !kitapMi;
       if (elSonucBilgi) elSonucBilgi.textContent = bilgiMetni;
       if (elOnizleme) elOnizleme.srcdoc = html;
       if (elSonucKutu) {
@@ -183,6 +232,19 @@ export function kategoriAraclariniBagla() {
         elSonucKutu.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
+
+    btnBoyutAzalt?.addEventListener('click', () => {
+      kitapBoyutPt = Math.max(7.5, Math.round((kitapBoyutPt - 0.5) * 10) / 10);
+      kitapYenile();
+    });
+    btnBoyutArtir?.addEventListener('click', () => {
+      kitapBoyutPt = Math.min(13, Math.round((kitapBoyutPt + 0.5) * 10) / 10);
+      kitapYenile();
+    });
+    btnBoyutSifirla?.addEventListener('click', () => {
+      kitapBoyutPt = 9;
+      kitapYenile();
+    });
 
     btnMevzuat?.addEventListener('click', async () => {
       const liste = paket.mevzuatlar;
@@ -254,12 +316,10 @@ export function kategoriAraclariniBagla() {
         tamListe.push(kayit);
       }
 
-      const toplamMadde = tamListe.reduce((t, x) => t + (x.maddeler?.length ?? 0), 0);
-      belgeGoster(
-        mevzuatKitapcikHtml(tamListe, baglam()),
-        `657-gys-mevzuat-${aktifId}.html`,
-        `${aktifAd}: ${tamListe.length} mevzuat · ${toplamMadde.toLocaleString('tr-TR')} ${mevzuatKapsami ? 'kapsam içi madde' : 'madde tam metni'} (A4 baskıya hazır)`
-      );
+      kitapTamListe = tamListe;
+      seciliKodlar = new Set(tamListe.map((x) => x.kod));
+      kitapSecimleriniCiz();
+      kitapYenile();
       durumGoster(null);
       btnMevzuat.disabled = false;
     });

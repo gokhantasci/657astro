@@ -1670,6 +1670,7 @@
                         "soruKotasi": 3,
                         "bolumler": [
                           "5271:koruma-arama",
+                          "5271:yakalama-arama",
                           "5271:yazi-isleri-kapsam"
                         ]
                       },
@@ -2866,7 +2867,7 @@
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
-                          "5271:koruma-arama"
+                          "5271:yakalama-arama"
                         ]
                       }
                     ]
@@ -4237,38 +4238,128 @@
                     "soruKotasi": 48,
                     "cocuklar": [
                       {
-                        "id": "uds-muhendis-elektrik-elektronik-ee-temel-olcme",
-                        "ad": "1–4. Temel Kavramlar, Ölçme, Devre & Güç Sistemleri, Enerji Üretim/Dağıtım (12 Soru)",
+                        "id": "uds-muhendis-elektrik-elektronik-k01-temel-kavramlar-ve-olcme",
+                        "ad": "1. Temel kavramlar ve ölçme (3 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 12,
-                        "bolumler": [
-                          "uds:muh-ee"
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds1-26",
+                          "c25-uds1-29",
+                          "uds-konu-muh-ee-003"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-elektrik-elektronik-ee-makine-yg-guc",
-                        "ad": "5–8. Yüksek Gerilim, Elektrik Makineleri, Güç Elektroniği, EM Alanlar (18 Soru)",
+                        "id": "uds-muhendis-elektrik-elektronik-k02-devre-analizi",
+                        "ad": "2. Devre analizi (3 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 18,
-                        "bolumler": [
-                          "uds:muh-ee"
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "mu-084",
+                          "mu-087",
+                          "uds-mee-01"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-elektrik-elektronik-ee-kontrol-sinyal",
-                        "ad": "9–11. Sinyaller/Sistemler, Elektronik Devreler, Kontrol ve Otomasyon (9 Soru)",
+                        "id": "uds-muhendis-elektrik-elektronik-k03-guc-sistem-analizi",
+                        "ad": "3. Güç sistem analizi (3 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 9,
-                        "bolumler": [
-                          "uds:muh-ee"
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "mu-085"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-elektrik-elektronik-ee-isg",
-                        "ad": "12. İş Sağlığı ve Güvenliği · 6331 s.K. ve İlgili Yönetmelikler (4 Soru)",
+                        "id": "uds-muhendis-elektrik-elektronik-k04-enerji-uretim-iletim-ve-dagitimi",
+                        "ad": "4. Enerji üretim, iletim ve dağıtımı (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds1-23",
+                          "c25-uds1-42"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k05-yuksek-gerilim",
+                        "ad": "5. Yüksek gerilim (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-konu-muh-ee-001",
+                          "uds-konu-muh-ee-002"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k06-elektrik-makineleri",
+                        "ad": "6. Elektrik makineleri (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-konu-muh-ee-004",
+                          "uds-konu-muh-ee-005",
+                          "uds-konu-muh-ee-006"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k07-guc-elektronigi",
+                        "ad": "7. Güç elektroniği (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "uds-konu-muh-ee-007",
+                          "uds-konu-muh-ee-008",
+                          "uds-konu-muh-ee-009"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k08-elektromanyetik-alanlar",
+                        "ad": "8. Elektromanyetik alanlar (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds1-41"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k09-sinyaller-ve-sistemler",
+                        "ad": "9. Sinyaller ve sistemler (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds1-28"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k10-elektronik-devreler",
+                        "ad": "10. Elektronik devreler (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "mu-086"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k11-kontrol-ve-otomasyon",
+                        "ad": "11. Kontrol ve otomasyon (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-mee-02"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-elektrik-elektronik-k12-is-sagligi-ve-guvenligi",
+                        "ad": "12. İş sağlığı ve güvenliği (4 Soru)",
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
@@ -4276,14 +4367,13 @@
                         ]
                       },
                       {
-                        "id": "uds-muhendis-elektrik-elektronik-ee-mat",
+                        "id": "uds-muhendis-elektrik-elektronik-k13-matematik",
                         "ad": "13. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }
@@ -4444,41 +4534,146 @@
                     "soruKotasi": 48,
                     "cocuklar": [
                       {
-                        "id": "uds-muhendis-insaat-ins-yapi-mekanik",
-                        "ad": "1. Yapı ve Mekanik (Statik, Dinamik, Mukavemet, Betonarme, Çelik) (10 Soru)",
+                        "id": "uds-muhendis-insaat-k01-yapi-ve-mekanik-statik-dinamik-mukavemet",
+                        "ad": "1. Yapı ve mekanik (statik, dinamik, mukavemet, yapı statiği, betonarme, yapı dinamiği, çelik) (10 Soru)",
                         "tur": "unite",
                         "soruKotasi": 10,
-                        "bolumler": [
-                          "uds:insaat-ortak",
-                          "uds:muh-insaat"
+                        "soruKimlikleri": [
+                          "c25-uds2-13",
+                          "c25-uds2-14",
+                          "c25-uds2-28",
+                          "c25-uds10-14",
+                          "c25-uds10-15",
+                          "c25-uds10-17",
+                          "c25-uds10-26",
+                          "c25-uds10-41",
+                          "c25-uds10-45",
+                          "uds-ins-01"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-insaat-ins-geoteknik",
-                        "ad": "2–5. Geoteknik, Hidrolik, Malzeme, Ulaştırma (15 Soru)",
+                        "id": "uds-muhendis-insaat-k02-geoteknik-zemin-mekanigi-ve-temel-insaat",
+                        "ad": "2. Geoteknik (zemin mekaniği ve temel inşaatı) (7 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 15,
-                        "bolumler": [
-                          "uds:insaat-ortak",
-                          "uds:muh-insaat"
+                        "soruKotasi": 7,
+                        "soruKimlikleri": [
+                          "c25-uds2-25",
+                          "c25-uds2-26",
+                          "c25-uds2-27",
+                          "c25-uds2-37",
+                          "c25-uds2-40",
+                          "c25-uds10-27",
+                          "c25-uds10-30",
+                          "c25-uds10-31",
+                          "c25-uds10-32",
+                          "c25-uds10-40",
+                          "uds-ins-02"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-insaat-ins-santiye-maliyet",
-                        "ad": "6–9. Yapı Teknolojileri, Fizik, Şantiye, Yapı Maliyeti ve Metraj (14 Soru)",
+                        "id": "uds-muhendis-insaat-k03-hidrolik",
+                        "ad": "3. Hidrolik (3 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 14,
-                        "bolumler": [
-                          "uds:muh-insaat",
-                          "uds:insaat-ortak"
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds2-21",
+                          "c25-uds2-32",
+                          "c25-uds2-34",
+                          "c25-uds2-36",
+                          "c25-uds2-38",
+                          "c25-uds2-39",
+                          "c25-uds2-42",
+                          "c25-uds2-45",
+                          "c25-uds10-21",
+                          "c25-uds10-24",
+                          "c25-uds10-34",
+                          "c25-uds10-37",
+                          "c25-uds10-39",
+                          "c25-uds10-43",
+                          "c25-uds10-44",
+                          "c25-uds10-50",
+                          "c25-uds10-53",
+                          "mu-090"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-insaat-ins-isg",
-                        "ad": "10. İş Sağlığı ve Güvenliği · 6331 s.K. (4 Soru)",
+                        "id": "uds-muhendis-insaat-k04-malzeme",
+                        "ad": "4. Malzeme (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds2-33",
+                          "c25-uds2-35",
+                          "mu-100",
+                          "mu-101",
+                          "uds-konu-muh-insaat-011",
+                          "uds-konu-muh-insaat-014"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-insaat-k05-ulastirma",
+                        "ad": "5. Ulaştırma (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "mu-091",
+                          "uds-konu-muh-insaat-018"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-insaat-k06-yapi-teknolojileri-yapi-bilgisi",
+                        "ad": "6. Yapı teknolojileri, yapı bilgisi (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "uds-konu-muh-insaat-010",
+                          "uds-konu-muh-insaat-012"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-insaat-k07-fizik",
+                        "ad": "7. Fizik (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds10-28"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-insaat-k08-santiye",
+                        "ad": "8. Şantiye (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "uds-konu-muh-insaat-013",
+                          "uds-konu-muh-insaat-015",
+                          "uds-konu-insaat-ortak-031",
+                          "uds-konu-insaat-ortak-032",
+                          "uds-konu-insaat-ortak-033"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-insaat-k09-yapi-yonetimi-yapi-maliyeti-ve-metraj",
+                        "ad": "9. Yapı yönetimi, yapı maliyeti ve metraj (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "uds-konu-muh-insaat-016",
+                          "uds-konu-muh-insaat-017"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-insaat-k10-is-sagligi-ve-guvenligi",
+                        "ad": "10. İş sağlığı ve güvenliği (4 Soru)",
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
@@ -4486,14 +4681,13 @@
                         ]
                       },
                       {
-                        "id": "uds-muhendis-insaat-ins-mat",
+                        "id": "uds-muhendis-insaat-k11-matematik",
                         "ad": "11. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }
@@ -4652,42 +4846,217 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "uds-konu-makine-ortak-042"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-muhendis-makine-mak-akiskan-isi",
-                        "ad": "1–3. Akışkanlar Mekaniği, Isı, Mekanizma (10 Soru)",
+                        "id": "uds-muhendis-makine-k01-akiskanlar-mekanigi",
+                        "ad": "1. Akışkanlar mekaniği (2 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 10,
-                        "bolumler": [
-                          "uds:muh-makine"
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c23-uds4-34",
+                          "c23-uds4-52",
+                          "c23-uds4-53",
+                          "c23-uds4-62",
+                          "c23-uds4-63",
+                          "c23-uds4-68",
+                          "c23-uds4-69",
+                          "c23-uds4-71",
+                          "c25-uds3-14"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-makine-mak-statik-eleman",
-                        "ad": "4–8. Statik/Mukavemet, Makine Elemanları, Teknik Servis, İmalat, Konstrüksiyon (21 Soru)",
+                        "id": "uds-muhendis-makine-k02-isi",
+                        "ad": "2. Isı (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 21,
-                        "bolumler": [
-                          "uds:muh-makine",
-                          "uds:makine-ortak"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c23-uds4-49",
+                          "c23-uds4-54",
+                          "c23-uds4-55",
+                          "c23-uds4-58",
+                          "c23-uds4-74",
+                          "c23-uds4-75",
+                          "c25-uds3-15",
+                          "c25-uds3-16",
+                          "c25-uds3-17",
+                          "c25-uds3-18",
+                          "c25-uds3-38",
+                          "c25-uds3-41",
+                          "c25-uds3-43",
+                          "c25-uds11-13",
+                          "c25-uds11-20",
+                          "c25-uds11-28",
+                          "c25-uds11-38",
+                          "c25-uds11-44",
+                          "c25-uds11-52",
+                          "mu-092",
+                          "mu-093",
+                          "mu-095",
+                          "uds-konu-makine-ortak-040",
+                          "uds-konu-makine-ortak-041"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-makine-mak-tezgah-malzeme",
-                        "ad": "9–11. Takım Tezgâhları, Malzeme, Ölçme ve Kontrol (8 Soru)",
+                        "id": "uds-muhendis-makine-k03-mekanizma",
+                        "ad": "3. Mekanizma (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 8,
-                        "bolumler": [
-                          "uds:makine-ortak",
-                          "uds:muh-makine"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds3-19",
+                          "c25-uds3-20",
+                          "c25-uds3-21",
+                          "c25-uds3-28",
+                          "c25-uds3-39",
+                          "c25-uds3-44",
+                          "c25-uds11-19",
+                          "c25-uds11-23"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-makine-mak-isg",
-                        "ad": "12. İş Sağlığı ve Güvenliği · 6331 s.K. (4 Soru)",
+                        "id": "uds-muhendis-makine-k04-statik-ve-mukavemet",
+                        "ad": "4. Statik ve mukavemet (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds3-34",
+                          "mu-094"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k05-makine-elemanlari",
+                        "ad": "5. Makine elemanları (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c23-uds4-51",
+                          "c23-uds4-73",
+                          "c25-uds3-31",
+                          "c25-uds3-33",
+                          "c25-uds3-37",
+                          "c25-uds3-42",
+                          "c25-uds3-45",
+                          "c25-uds3-47",
+                          "c25-uds3-50",
+                          "c25-uds11-15",
+                          "c25-uds11-21",
+                          "c25-uds11-22",
+                          "c25-uds11-24",
+                          "c25-uds11-25",
+                          "c25-uds11-26",
+                          "c25-uds11-27",
+                          "c25-uds11-29",
+                          "c25-uds11-36",
+                          "c25-uds11-37",
+                          "c25-uds11-39",
+                          "c25-uds11-42",
+                          "c25-uds11-43",
+                          "c25-uds11-48",
+                          "c25-uds11-49",
+                          "c25-uds11-50",
+                          "c25-uds11-51",
+                          "c25-uds11-53",
+                          "c25-uds11-54",
+                          "c25-uds11-55",
+                          "uds-konu-makine-ortak-036"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k06-teknik-servis",
+                        "ad": "6. Teknik servis (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c23-uds4-77",
+                          "c23-uds4-78",
+                          "c23-uds4-79",
+                          "c23-uds4-80",
+                          "c25-uds3-32"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k07-imalat",
+                        "ad": "7. İmalat (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c23-uds4-48",
+                          "c23-uds4-61",
+                          "mu-105"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k08-konstruksiyon",
+                        "ad": "8. Konstrüksiyon (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c23-uds4-67",
+                          "c25-uds3-40",
+                          "c25-uds3-51",
+                          "uds-konu-makine-ortak-034",
+                          "uds-konu-makine-ortak-035",
+                          "uds-konu-makine-ortak-037",
+                          "uds-konu-makine-ortak-038",
+                          "uds-konu-makine-ortak-039"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k09-takim-tezg-hlari",
+                        "ad": "9. Takım tezgâhları (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds11-30"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k10-malzeme",
+                        "ad": "10. Malzeme (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds3-46",
+                          "c25-uds11-31",
+                          "c25-uds11-32",
+                          "c25-uds11-33",
+                          "mu-107"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k11-olcme-ve-kontrol",
+                        "ad": "11. Ölçme ve kontrol (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c23-uds4-39",
+                          "c23-uds4-45",
+                          "c23-uds4-50",
+                          "c23-uds4-57",
+                          "c23-uds4-59",
+                          "c23-uds4-64",
+                          "c23-uds4-65",
+                          "c23-uds4-72",
+                          "c25-uds3-49",
+                          "mu-104"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-makine-k12-is-sagligi-ve-guvenligi",
+                        "ad": "12. İş sağlığı ve güvenliği (4 Soru)",
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
@@ -4695,14 +5064,13 @@
                         ]
                       },
                       {
-                        "id": "uds-muhendis-makine-mak-mat",
+                        "id": "uds-muhendis-makine-k13-matematik",
                         "ad": "13. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }
@@ -4861,35 +5229,136 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c25-uds4-13",
+                      "c25-uds4-15",
+                      "c25-uds4-18",
+                      "c25-uds4-22",
+                      "c25-uds4-23",
+                      "c25-uds4-25",
+                      "c25-uds4-26",
+                      "c25-uds4-27",
+                      "c25-uds4-28",
+                      "c25-uds4-34",
+                      "c25-uds4-51",
+                      "c25-uds4-52",
+                      "c25-uds4-58"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-muhendis-gida-gida-bilesim-temel",
-                        "ad": "1–3. Gıda Bileşimi, Temel İşlemler ve Muhafaza Yöntemleri (23 Soru)",
+                        "id": "uds-muhendis-gida-k01-gida-maddelerinin-bilesimi",
+                        "ad": "1. Gıda maddelerinin bileşimi (8 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 23,
-                        "bolumler": [
-                          "uds:muh-gida"
+                        "soruKotasi": 8,
+                        "soruKimlikleri": [
+                          "c25-uds4-16",
+                          "c25-uds4-17",
+                          "c25-uds4-20",
+                          "c25-uds4-32",
+                          "c25-uds4-42",
+                          "c25-uds4-50",
+                          "c25-uds4-53",
+                          "c25-uds4-54"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-gida-gida-sektorler",
-                        "ad": "4–8. Konserve, Süt, Şeker, Bitkisel Yağ ve Hububat Teknolojisi (13 Soru)",
+                        "id": "uds-muhendis-gida-k02-gida-teknolojisinde-temel-islemler",
+                        "ad": "2. Gıda teknolojisinde temel işlemler (10 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 13,
-                        "bolumler": [
-                          "uds:muh-gida"
+                        "soruKotasi": 10,
+                        "soruKimlikleri": [
+                          "c25-uds4-19",
+                          "c25-uds4-21",
+                          "c25-uds4-29",
+                          "c25-uds4-33",
+                          "c25-uds4-35",
+                          "c25-uds4-37",
+                          "mu-096"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-muhendis-gida-gida-kalite",
-                        "ad": "9. Gıdalarda Kalite Kontrol (12 Soru)",
+                        "id": "uds-muhendis-gida-k03-gida-muhafaza-yontemleri",
+                        "ad": "3. Gıda muhafaza yöntemleri (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds4-30",
+                          "c25-uds4-31",
+                          "c25-uds4-56"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-gida-k04-konserve-teknolojisi",
+                        "ad": "4. Konserve teknolojisi (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds4-36",
+                          "c25-uds4-38",
+                          "mu-099"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-gida-k05-sut-teknolojisi",
+                        "ad": "5. Süt teknolojisi (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds4-40",
+                          "c25-uds4-41",
+                          "c25-uds4-60"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-gida-k06-seker-teknolojisi",
+                        "ad": "6. Şeker teknolojisi (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds4-43",
+                          "c25-uds4-44"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-gida-k07-bitkisel-yag-teknolojisi",
+                        "ad": "7. Bitkisel yağ teknolojisi (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds4-45",
+                          "c25-uds4-46"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-gida-k08-hububat-teknolojisi",
+                        "ad": "8. Hububat teknolojisi (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds4-14",
+                          "c25-uds4-47",
+                          "c25-uds4-48"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-muhendis-gida-k09-gidalarda-kalite-kontrol",
+                        "ad": "9. Gıdalarda kalite kontrol (12 Soru)",
                         "tur": "unite",
                         "soruKotasi": 12,
-                        "bolumler": [
-                          "uds:muh-gida"
-                        ]
+                        "soruKimlikleri": [
+                          "c25-uds4-39",
+                          "c25-uds4-57",
+                          "c25-uds4-59"
+                        ],
+                        "genelKonu": true
                       }
                     ]
                   }
@@ -5048,34 +5517,114 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c25-uds5-20",
+                      "c25-uds5-23",
+                      "c25-uds5-37",
+                      "c25-uds5-58"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-mimar-mim-giris-tasarim",
-                        "ad": "1–2. Mimarlığa Giriş ve Mimari Tasarım (9 Soru)",
+                        "id": "uds-mimar-k01-mimarliga-giris",
+                        "ad": "1. Mimarlığa giriş (3 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 9,
-                        "bolumler": [
-                          "uds:mimar"
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds5-13",
+                          "c25-uds5-16",
+                          "c25-uds5-19",
+                          "c25-uds5-21",
+                          "c25-uds5-32",
+                          "c25-uds5-52",
+                          "c25-uds5-55",
+                          "c25-uds5-56",
+                          "uds-konu-mimar-020",
+                          "uds-konu-mimar-021"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-mimar-mim-bina-eleman-malz",
-                        "ad": "3–5. Bina Bilgisi, Yapı Elemanları, Yapı Malzemesi (30 Soru)",
+                        "id": "uds-mimar-k02-mimari-tasarim",
+                        "ad": "2. Mimari tasarım (6 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 30,
-                        "bolumler": [
-                          "uds:mimar"
+                        "soruKotasi": 6,
+                        "soruKimlikleri": [
+                          "c25-uds5-14",
+                          "c25-uds5-17",
+                          "c25-uds5-22",
+                          "c25-uds5-53",
+                          "c25-uds5-60"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-mimar-mim-tarih-fizik",
-                        "ad": "6–7. Mimarlık Tarihi ve Yapı Fiziği (9 Soru)",
+                        "id": "uds-mimar-k03-bina-bilgisi",
+                        "ad": "3. Bina bilgisi (10 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 9,
-                        "bolumler": [
-                          "uds:mimar"
+                        "soruKotasi": 10,
+                        "soruKimlikleri": [
+                          "c25-uds5-15",
+                          "c25-uds5-25",
+                          "c25-uds5-26",
+                          "c25-uds5-34",
+                          "c25-uds5-35",
+                          "c25-uds5-43"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-mimar-k04-yapi-elemanlari",
+                        "ad": "4. Yapı elemanları (10 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 10,
+                        "soruKimlikleri": [
+                          "c25-uds5-27",
+                          "c25-uds5-33",
+                          "c25-uds5-36",
+                          "c25-uds5-38",
+                          "c25-uds5-39",
+                          "c25-uds5-40",
+                          "c25-uds5-41"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-mimar-k05-yapi-malzemesi",
+                        "ad": "5. Yapı malzemesi (10 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 10,
+                        "soruKimlikleri": [
+                          "c25-uds5-42",
+                          "c25-uds5-44",
+                          "c25-uds5-46",
+                          "c25-uds5-47",
+                          "c25-uds5-48",
+                          "c25-uds5-49",
+                          "c25-uds5-50",
+                          "c25-uds5-51",
+                          "c25-uds5-54"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-mimar-k06-mimarlik-tarihi",
+                        "ad": "6. Mimarlık tarihi (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "uds-konu-mimar-019"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-mimar-k07-yapi-fizigi",
+                        "ad": "7. Yapı fiziği (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds5-57",
+                          "c25-uds5-59",
+                          "mu-111"
                         ],
                         "genelKonu": true
                       }
@@ -5236,40 +5785,135 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c25-uds6-26",
+                      "c25-uds6-28",
+                      "c25-uds6-40",
+                      "c25-uds6-44"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-sosyal-calismaci-sc-gorusme-kuram",
-                        "ad": "1–5. Görüşme Teknikleri, Kuramlar, Birey/Aile Sosyal Hizmeti ve Etik (20 Soru)",
+                        "id": "uds-sosyal-calismaci-k01-sosyal-hizmette-gorusme-yontem-ve-teknik",
+                        "ad": "1. Sosyal hizmette görüşme yöntem ve teknikleri (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 20,
-                        "bolumler": [
-                          "uds:sosyal-calismaci"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-13",
+                          "c25-uds6-14",
+                          "c25-uds6-41",
+                          "c25-uds6-45"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-sosyal-calismaci-sc-cocuk-engelli-adli",
-                        "ad": "6–8. Çocuk/Engelli Sosyal Hizmeti ve Adli Sosyal Hizmet (16 Soru)",
+                        "id": "uds-sosyal-calismaci-k02-sosyal-hizmet-kuram-ve-yaklasimlarina-gi",
+                        "ad": "2. Sosyal Hizmet Kuram ve Yaklaşımlarına Giriş (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 16,
-                        "bolumler": [
-                          "uds:sosyal-calismaci"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-17",
+                          "c25-uds6-18",
+                          "c25-uds6-19",
+                          "c25-uds6-20",
+                          "c25-uds6-21",
+                          "c25-uds6-23",
+                          "c25-uds6-27"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-sosyal-calismaci-sc-mevzuat-destek",
-                        "ad": "9–10. Adli Destek Yön. (1) ve 63 sayılı Suç Mağdurları CBK (1) (2 Soru)",
+                        "id": "uds-sosyal-calismaci-k03-bireylerle-sosyal-hizmet",
+                        "ad": "3. Bireylerle Sosyal Hizmet (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 2,
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-22",
+                          "c25-uds6-46"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k04-ailelerle-sosyal-hizmet",
+                        "ad": "4. Ailelerle Sosyal Hizmet (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-25"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k05-sosyal-hizmet-etigi",
+                        "ad": "5. Sosyal Hizmet Etiği (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-24",
+                          "c25-uds6-29",
+                          "c25-uds6-30",
+                          "c25-uds6-31",
+                          "c25-uds6-32"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k06-cocuklarla-sosyal-hizmet",
+                        "ad": "6. Çocuklarla Sosyal Hizmet (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-34",
+                          "c25-uds6-35",
+                          "c25-uds6-42",
+                          "c25-uds6-43"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k07-engellilerle-sosyal-hizmet",
+                        "ad": "7. Engellilerle Sosyal Hizmet (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds6-37",
+                          "c25-uds6-38",
+                          "c25-uds6-39"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k08-adli-sosyal-hizmet",
+                        "ad": "8. Adli Sosyal Hizmet (8 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 8,
+                        "soruKimlikleri": [
+                          "uds-konu-sosyal-calismaci-022",
+                          "uds-konu-sosyal-calismaci-023",
+                          "uds-konu-sosyal-calismaci-024"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k09-adli-destek-ve-magdur-hizmetleri-yonetme",
+                        "ad": "9. Adli Destek ve Mağdur Hizmetleri Yönetmeliği (1 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 1,
                         "bolumler": [
-                          "adli-destek:yonetmelik",
+                          "adli-destek:yonetmelik"
+                        ]
+                      },
+                      {
+                        "id": "uds-sosyal-calismaci-k10-63-sayili-suc-magdurlarinin-desteklenmes",
+                        "ad": "10. 63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesi (1 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 1,
+                        "bolumler": [
                           "63cbk:suctan-magdurlar"
                         ]
                       },
                       {
-                        "id": "uds-sosyal-calismaci-sc-cocuk-hukuk",
-                        "ad": "11. Çocuk Hukuku · 5395 s.K. ve Yönetmelikler (5 Soru)",
+                        "id": "uds-sosyal-calismaci-k11-cocuk-hukukuna-iliskin-mevzuat",
+                        "ad": "11. Çocuk hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
@@ -5277,8 +5921,8 @@
                         ]
                       },
                       {
-                        "id": "uds-sosyal-calismaci-sc-aile-kadin",
-                        "ad": "12. Aile ve Kadın Hukuku · 4787 ve 6284 Mevzuatı (5 Soru)",
+                        "id": "uds-sosyal-calismaci-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat",
+                        "ad": "12. Aile ve kadın hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
@@ -5443,41 +6087,144 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c25-uds7-15",
+                      "c25-uds7-16"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-psikolog-psi-temel-kisilik",
-                        "ad": "1–4. Temel Psikoloji, Kişilik, Gelişim ve Sosyal Psikoloji (18 Soru)",
+                        "id": "uds-psikolog-k01-psikolojinin-temel-kavramlari",
+                        "ad": "1. Psikolojinin Temel Kavramları (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 18,
-                        "bolumler": [
-                          "uds:psikolog",
-                          "uds:gelisim-sosyal-psikoloji"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds7-13",
+                          "c25-uds7-19",
+                          "c25-uds7-22",
+                          "c25-uds7-25",
+                          "c25-uds7-33",
+                          "c25-uds7-35",
+                          "c25-uds7-37",
+                          "c25-uds7-41",
+                          "c25-uds7-46",
+                          "c25-uds7-47",
+                          "mu-121",
+                          "mu-122"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-psikolog-psi-patoloji-teknik",
-                        "ad": "5–8. Psikopatoloji, Gözlem/Görüşme, Testler ve Stres Yönetimi (18 Soru)",
+                        "id": "uds-psikolog-k02-kisilik-kuramlari",
+                        "ad": "2. Kişilik Kuramları (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 18,
-                        "bolumler": [
-                          "uds:psikolog"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-konu-psikolog-025",
+                          "uds-konu-psikolog-026",
+                          "uds-konu-psikolog-027"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-psikolog-psi-mevzuat-destek",
-                        "ad": "9–10. Adli Destek Yön. (1) ve 63 sayılı CBK (1) (2 Soru)",
+                        "id": "uds-psikolog-k03-gelisim-psikolojisi",
+                        "ad": "3. Gelişim Psikolojisi (5 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 2,
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds7-21",
+                          "c25-uds7-23",
+                          "c25-uds7-24",
+                          "mu-132"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-psikolog-k04-sosyal-psikoloji",
+                        "ad": "4. Sosyal Psikoloji (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds7-14",
+                          "c25-uds7-26",
+                          "c25-uds7-27",
+                          "c25-uds7-28",
+                          "c25-uds7-29",
+                          "c25-uds7-30",
+                          "c25-uds7-36",
+                          "c25-uds7-44",
+                          "mu-134",
+                          "mu-135"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-psikolog-k05-psikopatoloji",
+                        "ad": "5. Psikopatoloji (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds7-32",
+                          "c25-uds7-34",
+                          "c25-uds7-48",
+                          "mu-120"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-psikolog-k06-gozlem-ve-gorusme-teknikleri",
+                        "ad": "6. Gözlem ve Görüşme Teknikleri (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds7-39"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-psikolog-k07-psikolojik-degerlendirme-ve-testler",
+                        "ad": "7. Psikolojik Değerlendirme ve Testler (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds7-20",
+                          "c25-uds7-40",
+                          "c25-uds7-42",
+                          "c25-uds7-43",
+                          "uds-psi-01"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-psikolog-k08-stres-ve-basa-cikma-yontemleri",
+                        "ad": "8. Stres ve Başa Çıkma Yöntemleri (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds7-45"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-psikolog-k09-adli-destek-ve-magdur-hizmetleri-yonetme",
+                        "ad": "9. Adli Destek ve Mağdur Hizmetleri Yönetmeliği (1 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 1,
                         "bolumler": [
-                          "adli-destek:yonetmelik",
+                          "adli-destek:yonetmelik"
+                        ]
+                      },
+                      {
+                        "id": "uds-psikolog-k10-63-sayili-suc-magdurlarinin-desteklenmes",
+                        "ad": "10. 63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesi (1 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 1,
+                        "bolumler": [
                           "63cbk:suctan-magdurlar"
                         ]
                       },
                       {
-                        "id": "uds-psikolog-psi-cocuk-hukuk",
-                        "ad": "11. Çocuk Hukuku · 5395 s.K. ve Yönetmelikler (5 Soru)",
+                        "id": "uds-psikolog-k11-cocuk-hukukuna-iliskin-mevzuat",
+                        "ad": "11. Çocuk hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
@@ -5485,8 +6232,8 @@
                         ]
                       },
                       {
-                        "id": "uds-psikolog-psi-aile-kadin",
-                        "ad": "12. Aile ve Kadın Hukuku · 4787 ve 6284 Mevzuatı (5 Soru)",
+                        "id": "uds-psikolog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat",
+                        "ad": "12. Aile ve kadın hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
@@ -5651,41 +6398,147 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c25-uds8-16",
+                      "c25-uds8-22",
+                      "c25-uds8-23",
+                      "c25-uds8-27",
+                      "c25-uds8-30",
+                      "c25-uds8-31",
+                      "c25-uds8-38"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-pedagog-ped-gelisim-ogrenme",
-                        "ad": "1–3. Gelişim Psikolojisi, Sosyal Psikoloji ve Öğrenme Psikolojisi (15 Soru)",
+                        "id": "uds-pedagog-k01-gelisim-psikolojisi",
+                        "ad": "1. Gelişim Psikolojisi (5 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 15,
-                        "bolumler": [
-                          "uds:gelisim-sosyal-psikoloji",
-                          "uds:pedagog"
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds8-13",
+                          "c25-uds8-14",
+                          "c25-uds8-15",
+                          "c25-uds8-28",
+                          "c25-uds8-33",
+                          "c25-uds8-36",
+                          "mu-124",
+                          "mu-125",
+                          "mu-132"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-pedagog-ped-pdr-etik",
-                        "ad": "4–8. PDR, Davranış Problemleri, Bireyi Tanıma, Danışma ve Etik (21 Soru)",
+                        "id": "uds-pedagog-k02-sosyal-psikoloji",
+                        "ad": "2. Sosyal Psikoloji (5 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 21,
-                        "bolumler": [
-                          "uds:pedagog"
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds8-18",
+                          "c25-uds8-19",
+                          "c25-uds8-21",
+                          "c25-uds8-32",
+                          "c25-uds8-34",
+                          "c25-uds8-42",
+                          "mu-135"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-pedagog-ped-mevzuat-destek",
-                        "ad": "9–10. Adli Destek Yön. (1) ve 63 sayılı CBK (1) (2 Soru)",
+                        "id": "uds-pedagog-k03-ogrenme-psikolojisi",
+                        "ad": "3. Öğrenme Psikolojisi (5 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 2,
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds8-24",
+                          "c25-uds8-25",
+                          "c25-uds8-26",
+                          "c25-uds8-29",
+                          "mu-126",
+                          "mu-134",
+                          "uds-ped-01"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-pedagog-k04-psikolojik-danisma-ve-rehberlik-temel-ka",
+                        "ad": "4. Psikolojik Danışma ve Rehberlik Temel Kavramları (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds8-17",
+                          "c25-uds8-41",
+                          "c25-uds8-44",
+                          "c25-uds8-45",
+                          "c25-uds8-46",
+                          "c25-uds8-47",
+                          "c25-uds8-48",
+                          "uds-konu-pedagog-030"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-pedagog-k05-davranis-ve-uyum-problemleri",
+                        "ad": "5. Davranış ve Uyum Problemleri (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds8-35"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-pedagog-k06-bireyi-tanima-teknikleri",
+                        "ad": "6. Bireyi Tanıma Teknikleri (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds8-37",
+                          "c25-uds8-39",
+                          "c25-uds8-40"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-pedagog-k07-bireyle-ve-grupla-psikolojik-danisma",
+                        "ad": "7. Bireyle ve Grupla Psikolojik Danışma (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c25-uds8-43"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-pedagog-k08-meslek-etigi",
+                        "ad": "8. Meslek Etiği (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-konu-pedagog-028",
+                          "uds-konu-pedagog-029"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-pedagog-k09-adli-destek-ve-magdur-hizmetleri-yonetme",
+                        "ad": "9. Adli Destek ve Mağdur Hizmetleri Yönetmeliği (1 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 1,
                         "bolumler": [
-                          "adli-destek:yonetmelik",
+                          "adli-destek:yonetmelik"
+                        ]
+                      },
+                      {
+                        "id": "uds-pedagog-k10-63-sayili-suc-magdurlarinin-desteklenmes",
+                        "ad": "10. 63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesi (1 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 1,
+                        "bolumler": [
                           "63cbk:suctan-magdurlar"
                         ]
                       },
                       {
-                        "id": "uds-pedagog-ped-cocuk-hukuk",
-                        "ad": "11. Çocuk Hukuku · 5395 s.K. ve Yönetmelikler (5 Soru)",
+                        "id": "uds-pedagog-k11-cocuk-hukukuna-iliskin-mevzuat",
+                        "ad": "11. Çocuk hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
@@ -5693,8 +6546,8 @@
                         ]
                       },
                       {
-                        "id": "uds-pedagog-ped-aile-kadin",
-                        "ad": "12. Aile ve Kadın Hukuku · 4787 ve 6284 Mevzuatı (5 Soru)",
+                        "id": "uds-pedagog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat",
+                        "ad": "12. Aile ve kadın hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
@@ -5859,30 +6712,163 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c23-uds3-35",
+                      "c23-uds3-57",
+                      "c23-uds3-58",
+                      "c23-uds3-59",
+                      "c23-uds3-70",
+                      "c23-uds3-72",
+                      "c23-uds3-73",
+                      "c23-uds6-34",
+                      "c23-uds6-37",
+                      "c23-uds6-48",
+                      "c23-uds6-69",
+                      "c23-uds6-71",
+                      "c23-uds6-72",
+                      "c23-uds6-74",
+                      "c23-uds6-75",
+                      "c23-uds6-76",
+                      "c23-uds6-77",
+                      "c23-uds6-79",
+                      "c23-uds6-80",
+                      "c25-uds9-28",
+                      "c25-uds9-44",
+                      "c25-uds9-52",
+                      "c25-uds9-53"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-tekniker-elektrik-elektronik-tee-olcme-devre",
-                        "ad": "1–4. Temel Kavramlar, Ölçme, Devre Analizi, Enerji, Yüksek Gerilim (19 Soru)",
+                        "id": "uds-tekniker-elektrik-elektronik-k01-temel-kavramlar-ve-olcme",
+                        "ad": "1. Temel kavramlar ve ölçme (5 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 19,
-                        "bolumler": [
-                          "uds:tek-ee"
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c23-uds3-41",
+                          "c23-uds3-60",
+                          "c23-uds3-67",
+                          "c23-uds3-79",
+                          "c23-uds6-39",
+                          "c23-uds6-40",
+                          "c23-uds6-41",
+                          "c23-uds6-42",
+                          "c23-uds6-47",
+                          "c23-uds6-49",
+                          "c23-uds6-50",
+                          "c23-uds6-51",
+                          "c23-uds6-59",
+                          "c23-uds6-60",
+                          "c23-uds6-61",
+                          "c25-uds9-13",
+                          "c25-uds9-23",
+                          "c25-uds9-30",
+                          "c25-uds9-31",
+                          "c25-uds9-36",
+                          "c25-uds9-45",
+                          "mu-119",
+                          "uds-tee-01"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-elektrik-elektronik-tee-makine-tesis",
-                        "ad": "5–8. Elektrik Makineleri, Güç Elektroniği, Elektronik Devreler, Tesisler (20 Soru)",
+                        "id": "uds-tekniker-elektrik-elektronik-k02-devre-analizi",
+                        "ad": "2. Devre analizi (7 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 20,
-                        "bolumler": [
-                          "uds:tek-ee"
+                        "soruKotasi": 7,
+                        "soruKimlikleri": [
+                          "c23-uds3-75",
+                          "c23-uds6-35",
+                          "c23-uds6-70",
+                          "c25-uds9-37",
+                          "c25-uds9-39"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-elektrik-elektronik-tee-isg",
-                        "ad": "9. İş Sağlığı ve Güvenliği · 6331 s.K. (4 Soru)",
+                        "id": "uds-tekniker-elektrik-elektronik-k03-enerji-uretim-iletim-ve-dagitimi",
+                        "ad": "3. Enerji üretim, iletim ve dağıtımı (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c23-uds3-48",
+                          "c23-uds3-51",
+                          "c23-uds3-52",
+                          "c23-uds3-53",
+                          "c23-uds3-74",
+                          "c23-uds6-46",
+                          "c23-uds6-78",
+                          "c25-uds9-29"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-elektrik-elektronik-k04-yuksek-gerilim",
+                        "ad": "4. Yüksek gerilim (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c23-uds3-44",
+                          "c23-uds6-64",
+                          "c25-uds9-27"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-elektrik-elektronik-k05-elektrik-makineleri",
+                        "ad": "5. Elektrik makineleri (7 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 7,
+                        "soruKimlikleri": [
+                          "c23-uds3-39",
+                          "c23-uds3-78",
+                          "c23-uds6-55",
+                          "c23-uds6-56",
+                          "c25-uds9-32",
+                          "c25-uds9-34",
+                          "c25-uds9-35",
+                          "c25-uds9-38",
+                          "mu-117",
+                          "mu-118"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-elektrik-elektronik-k06-guc-elektronigi",
+                        "ad": "6. Güç elektroniği (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds9-40"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-elektrik-elektronik-k07-elektronik-devreler",
+                        "ad": "7. Elektronik devreler (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c23-uds3-76"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-elektrik-elektronik-k08-elektrik-tesisleri",
+                        "ad": "8. Elektrik tesisleri (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c23-uds3-46",
+                          "c23-uds6-52",
+                          "c23-uds6-53",
+                          "c23-uds6-73",
+                          "c25-uds9-47"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-elektrik-elektronik-k09-is-sagligi-ve-guvenligi",
+                        "ad": "9. İş sağlığı ve güvenliği (4 Soru)",
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
@@ -5890,14 +6876,13 @@
                         ]
                       },
                       {
-                        "id": "uds-tekniker-elektrik-elektronik-tee-mat",
+                        "id": "uds-tekniker-elektrik-elektronik-k10-matematik",
                         "ad": "10. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }
@@ -6058,28 +7043,98 @@
                     "soruKotasi": 48,
                     "cocuklar": [
                       {
-                        "id": "uds-tekniker-insaat-tins-yapi-geo",
-                        "ad": "1–2. Yapı ve Mekanik (14), Geoteknik (7) (21 Soru)",
+                        "id": "uds-tekniker-insaat-k01-yapi-ve-mekanik-statik-dinamik-mukavemet",
+                        "ad": "1. Yapı ve mekanik (statik, dinamik, mukavemet, yapı statiği, betonarme, yapı dinamiği, çelik) (14 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 21,
-                        "bolumler": [
-                          "uds:insaat-ortak"
+                        "soruKotasi": 14,
+                        "soruKimlikleri": [
+                          "c25-uds10-14",
+                          "c25-uds10-15",
+                          "c25-uds10-17",
+                          "c25-uds10-26",
+                          "c25-uds10-41",
+                          "c25-uds10-45",
+                          "uds-ins-01"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-insaat-tins-malz-santiye",
-                        "ad": "3–7. Malzeme, Ulaştırma, Yapı Teknolojisi, Fizik, Şantiye (18 Soru)",
+                        "id": "uds-tekniker-insaat-k02-geoteknik-zemin-mekanigi-ve-temel-insaat",
+                        "ad": "2. Geoteknik (zemin mekaniği ve temel inşaatı) (7 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 18,
-                        "bolumler": [
-                          "uds:insaat-ortak"
+                        "soruKotasi": 7,
+                        "soruKimlikleri": [
+                          "c25-uds10-27",
+                          "c25-uds10-30",
+                          "c25-uds10-31",
+                          "c25-uds10-32",
+                          "c25-uds10-40"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-insaat-tins-isg",
-                        "ad": "8. İş Sağlığı ve Güvenliği · 6331 s.K. (4 Soru)",
+                        "id": "uds-tekniker-insaat-k03-malzeme",
+                        "ad": "3. Malzeme (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds10-34",
+                          "c25-uds10-37",
+                          "c25-uds10-43",
+                          "mu-100",
+                          "mu-101"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-insaat-k04-ulastirma",
+                        "ad": "4. Ulaştırma (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds10-39",
+                          "c25-uds10-50"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-insaat-k05-yapi-teknolojileri-yapi-bilgisi",
+                        "ad": "5. Yapı teknolojileri, yapı bilgisi (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds10-44",
+                          "c25-uds10-53"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-insaat-k06-fizik",
+                        "ad": "6. Fizik (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c25-uds10-21",
+                          "c25-uds10-24",
+                          "c25-uds10-28"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-insaat-k07-santiye",
+                        "ad": "7. Şantiye (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-konu-insaat-ortak-031",
+                          "uds-konu-insaat-ortak-032",
+                          "uds-konu-insaat-ortak-033"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-insaat-k08-is-sagligi-ve-guvenligi",
+                        "ad": "8. İş sağlığı ve güvenliği (4 Soru)",
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
@@ -6087,14 +7142,13 @@
                         ]
                       },
                       {
-                        "id": "uds-tekniker-insaat-tins-mat",
+                        "id": "uds-tekniker-insaat-k09-matematik",
                         "ad": "9. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }
@@ -6253,30 +7307,195 @@
                     "ad": "Görevin Niteliğiyle İlgili Konular (48 Soru)",
                     "tur": "alan",
                     "soruKotasi": 48,
+                    "soruKimlikleri": [
+                      "c23-uds4-34",
+                      "c23-uds4-54",
+                      "c23-uds4-55",
+                      "c23-uds4-57",
+                      "c23-uds4-64",
+                      "c23-uds4-65",
+                      "c23-uds4-67",
+                      "c23-uds4-68",
+                      "c23-uds4-71",
+                      "c23-uds4-72",
+                      "c23-uds4-74",
+                      "c23-uds4-75",
+                      "c23-uds4-78"
+                    ],
                     "cocuklar": [
                       {
-                        "id": "uds-tekniker-makine-tmak-resim-imalat",
-                        "ad": "1–4. Teknik Resim, Makine Resmi, Makine Elemanları, Temel İmalat (18 Soru)",
+                        "id": "uds-tekniker-makine-k01-teknik-resim",
+                        "ad": "1. Teknik resim (3 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 18,
-                        "bolumler": [
-                          "uds:makine-ortak"
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c23-uds4-45",
+                          "c25-uds11-13",
+                          "c25-uds11-15"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-makine-tmak-cad-kalip",
-                        "ad": "5–12. Malzeme, Ölçme, Kalite, Dayanım, CAD/CAM, Hidrolik, Kalıpçılık (21 Soru)",
+                        "id": "uds-tekniker-makine-k02-makine-meslek-resmi",
+                        "ad": "2. Makine meslek resmi (4 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 21,
-                        "bolumler": [
-                          "uds:makine-ortak"
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "uds-konu-makine-ortak-034",
+                          "uds-konu-makine-ortak-035",
+                          "uds-konu-makine-ortak-036"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-makine-tmak-isg",
-                        "ad": "13. İş Sağlığı ve Güvenliği · 6331 s.K. (4 Soru)",
+                        "id": "uds-tekniker-makine-k03-makine-elemanlari",
+                        "ad": "3. Makine elemanları (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c23-uds4-51",
+                          "c23-uds4-73",
+                          "c25-uds11-19",
+                          "c25-uds11-20",
+                          "c25-uds11-21",
+                          "c25-uds11-22",
+                          "c25-uds11-23",
+                          "c25-uds11-24",
+                          "c25-uds11-25",
+                          "c25-uds11-26",
+                          "c25-uds11-27",
+                          "c25-uds11-28",
+                          "c25-uds11-29",
+                          "c25-uds11-36",
+                          "c25-uds11-37",
+                          "c25-uds11-38",
+                          "c25-uds11-39",
+                          "c25-uds11-42",
+                          "c25-uds11-43",
+                          "c25-uds11-44",
+                          "c25-uds11-52",
+                          "c25-uds11-53",
+                          "c25-uds11-54",
+                          "c25-uds11-55"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k04-temel-imalat-islemleri",
+                        "ad": "4. Temel imalat işlemleri (8 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 8,
+                        "soruKimlikleri": [
+                          "c23-uds4-48",
+                          "c23-uds4-61",
+                          "c23-uds4-63",
+                          "c25-uds11-30",
+                          "mu-105"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k05-malzeme",
+                        "ad": "5. Malzeme (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c25-uds11-31",
+                          "c25-uds11-32",
+                          "c25-uds11-33",
+                          "mu-107"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k06-olcme-ve-kontrol",
+                        "ad": "6. Ölçme ve kontrol (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "mu-104"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k07-kalite-ve-kontrol",
+                        "ad": "7. Kalite ve kontrol (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c23-uds4-80"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k08-cisimlerin-dayanimi",
+                        "ad": "8. Cisimlerin dayanımı (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "c23-uds4-49"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k09-bilgisayar-destekli-tasarim",
+                        "ad": "9. Bilgisayar destekli tasarım (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "uds-konu-makine-ortak-037",
+                          "uds-konu-makine-ortak-038",
+                          "uds-konu-makine-ortak-039"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k10-bilgisayar-destekli-uretim",
+                        "ad": "10. Bilgisayar destekli üretim (3 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 3,
+                        "soruKimlikleri": [
+                          "uds-konu-makine-ortak-040",
+                          "uds-konu-makine-ortak-041",
+                          "uds-konu-makine-ortak-042"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k11-hidrolik-ve-pnomatik-sistemler",
+                        "ad": "11. Hidrolik ve pnömatik sistemler (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c23-uds4-50",
+                          "c23-uds4-52",
+                          "c23-uds4-53",
+                          "c23-uds4-58",
+                          "c23-uds4-59",
+                          "c23-uds4-62",
+                          "c23-uds4-69",
+                          "c23-uds4-77",
+                          "c23-uds4-79",
+                          "c25-uds11-48",
+                          "c25-uds11-49"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k12-kalipcilik-bilgisi",
+                        "ad": "12. Kalıpçılık bilgisi (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c23-uds4-39",
+                          "c25-uds11-50",
+                          "c25-uds11-51"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-makine-k13-is-sagligi-ve-guvenligi",
+                        "ad": "13. İş sağlığı ve güvenliği (4 Soru)",
                         "tur": "unite",
                         "soruKotasi": 4,
                         "bolumler": [
@@ -6284,14 +7503,13 @@
                         ]
                       },
                       {
-                        "id": "uds-tekniker-makine-tmak-mat",
+                        "id": "uds-tekniker-makine-k14-matematik",
                         "ad": "14. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }
@@ -6452,44 +7670,192 @@
                     "soruKotasi": 48,
                     "cocuklar": [
                       {
-                        "id": "uds-tekniker-bilgisayar-tbil-donanim-ofis",
-                        "ad": "1–2. Donanım ve Ofis Yazılımları (13 Soru)",
+                        "id": "uds-tekniker-bilgisayar-k01-donanim",
+                        "ad": "1. Donanım (7 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 13,
-                        "bolumler": [
-                          "uds:tek-bilgisayar"
+                        "soruKotasi": 7,
+                        "soruKimlikleri": [
+                          "c23-uds2-39",
+                          "c23-uds2-46",
+                          "c23-uds2-52",
+                          "c23-uds2-57",
+                          "c23-uds2-63",
+                          "c23-uds2-73",
+                          "c23-uds2-75",
+                          "c23-uds2-78",
+                          "c23-uds2-79",
+                          "c23-uds5-34",
+                          "c23-uds5-44",
+                          "c23-uds5-45",
+                          "c23-uds5-46",
+                          "c23-uds5-50",
+                          "c23-uds5-51",
+                          "c23-uds5-54",
+                          "c23-uds5-59",
+                          "c23-uds5-71",
+                          "c23-uds5-80",
+                          "c25-uds12-13",
+                          "c25-uds12-14",
+                          "c25-uds12-16",
+                          "c25-uds12-19",
+                          "c25-uds12-22",
+                          "c25-uds12-23",
+                          "c25-uds12-25",
+                          "c25-uds12-38",
+                          "c25-uds12-52",
+                          "mu-114",
+                          "mu-115"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-bilgisayar-tbil-prog-algo-ag",
-                        "ad": "3–5. Programlama (C, C++), Algoritma, Bilgisayar Ağları (19 Soru)",
+                        "id": "uds-tekniker-bilgisayar-k02-ofis-yazilimlari",
+                        "ad": "2. Ofis yazılımları (6 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 19,
-                        "bolumler": [
-                          "uds:tek-bilgisayar"
+                        "soruKotasi": 6,
+                        "soruKimlikleri": [
+                          "c23-uds2-41",
+                          "c23-uds2-42",
+                          "c23-uds2-43",
+                          "c23-uds2-45"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-bilgisayar-tbil-sunucu-bt",
-                        "ad": "6–8. Sunucu İşletim Sistemi, Grafik/Animasyon, Temel BT (11 Soru)",
+                        "id": "uds-tekniker-bilgisayar-k03-programlama-c-c",
+                        "ad": "3. Programlama (C, C++) (9 Soru)",
                         "tur": "unite",
-                        "soruKotasi": 11,
-                        "bolumler": [
-                          "uds:tek-bilgisayar"
+                        "soruKotasi": 9,
+                        "soruKimlikleri": [
+                          "c23-uds2-50",
+                          "c23-uds2-51",
+                          "c23-uds2-53",
+                          "c23-uds5-48",
+                          "c23-uds5-76",
+                          "c23-uds5-77",
+                          "c23-uds5-79",
+                          "c25-uds12-31",
+                          "c25-uds12-32",
+                          "uds-tbil-01"
                         ],
                         "genelKonu": true
                       },
                       {
-                        "id": "uds-tekniker-bilgisayar-tbil-mat",
+                        "id": "uds-tekniker-bilgisayar-k04-algoritma",
+                        "ad": "4. Algoritma (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c23-uds2-70",
+                          "uds-tbil-02"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-bilgisayar-k05-bilgisayar-aglari",
+                        "ad": "5. Bilgisayar ağları (6 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 6,
+                        "soruKimlikleri": [
+                          "c23-uds2-11",
+                          "c23-uds2-14",
+                          "c23-uds2-34",
+                          "c23-uds2-35",
+                          "c23-uds2-54",
+                          "c23-uds2-55",
+                          "c23-uds2-56",
+                          "c23-uds2-58",
+                          "c23-uds2-59",
+                          "c23-uds2-64",
+                          "c23-uds2-65",
+                          "c23-uds2-68",
+                          "c23-uds2-69",
+                          "c23-uds2-71",
+                          "c23-uds2-72",
+                          "c23-uds2-77",
+                          "c23-uds2-80",
+                          "c23-uds5-13",
+                          "c23-uds5-14",
+                          "c23-uds5-35",
+                          "c23-uds5-36",
+                          "c23-uds5-39",
+                          "c23-uds5-40",
+                          "c23-uds5-42",
+                          "c23-uds5-43",
+                          "c23-uds5-47",
+                          "c23-uds5-52",
+                          "c23-uds5-53",
+                          "c23-uds5-60",
+                          "c23-uds5-62",
+                          "c23-uds5-63",
+                          "c23-uds5-64",
+                          "c23-uds5-65",
+                          "c23-uds5-66",
+                          "c23-uds5-69",
+                          "c23-uds5-70",
+                          "c23-uds5-74",
+                          "c25-uds12-18",
+                          "c25-uds12-29",
+                          "c25-uds12-30",
+                          "c25-uds12-35",
+                          "c25-uds12-39",
+                          "c25-uds12-40",
+                          "c25-uds12-41",
+                          "c25-uds12-43",
+                          "c25-uds12-44",
+                          "c25-uds12-46",
+                          "c25-uds12-47",
+                          "c25-uds12-49",
+                          "c25-uds12-50",
+                          "c25-uds12-51",
+                          "c25-uds12-54",
+                          "mu-112",
+                          "mu-113"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-bilgisayar-k06-sunucu-isletim-sistemi",
+                        "ad": "6. Sunucu işletim sistemi (4 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 4,
+                        "soruKimlikleri": [
+                          "c23-uds2-62",
+                          "c23-uds2-66",
+                          "c23-uds2-76",
+                          "c25-uds12-45"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-bilgisayar-k07-grafik-ve-animasyon",
+                        "ad": "7. Grafik ve animasyon (2 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 2,
+                        "soruKimlikleri": [
+                          "c23-uds5-75"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-bilgisayar-k08-temel-bilgi-teknolojileri-kullanimi",
+                        "ad": "8. Temel bilgi teknolojileri kullanımı (5 Soru)",
+                        "tur": "unite",
+                        "soruKotasi": 5,
+                        "soruKimlikleri": [
+                          "c25-uds12-53",
+                          "c25-uds12-55"
+                        ],
+                        "genelKonu": true
+                      },
+                      {
+                        "id": "uds-tekniker-bilgisayar-k09-matematik",
                         "ad": "9. Matematik (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "bolumler": [
                           "uds:matematik"
-                        ],
-                        "genelKonu": true
+                        ]
                       }
                     ]
                   }

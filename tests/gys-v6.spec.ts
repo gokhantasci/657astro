@@ -513,8 +513,8 @@ test.describe('GYS V6 · çalışma ekranı', () => {
   });
 
   test('tekrar merkezi: konu bazında sayı, sıfır hatalı konu yok, doğru cevapla liste boşalır, geçmiş kalır', async ({ page }) => {
-    const anayasa = SORULAR.find((s) => s.kanun === 'anayasa')!;
-    const tebligat = SORULAR.filter((s) => s.kanun === '7201').slice(0, 2);
+    const anayasa = SORULAR.find((s) => s.kanun === 'anayasa' && !s.pasif)!;
+    const tebligat = SORULAR.filter((s) => s.kanun === '7201' && !s.pasif).slice(0, 2);
     const v = bosSinavVerisi();
     cevapKaydet(v, anayasa.id, false, '2026-12-01');
     for (const s of tebligat) cevapKaydet(v, s.id, false, '2026-12-01');
@@ -702,12 +702,27 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     // Unvandan bağımsız ortak kova; seçili sınavın istatistiğine karışmaz.
     expect(d.sinavlar['ortak/mulakat'].cozum).toBe(1);
     expect(d.sinavlar[YIM]?.cozum ?? 0).toBe(0);
+    // Ayrı saklanır ama kişinin çözülen toplamına, bugünkü sayıya ve geçmişine yansır.
+    await page.goto('/gys-app/#gelisim');
+    if (await page.locator('[data-gys-sahne]').isVisible()) await page.locator('[data-gys-cik]').click();
+    await page.goto('/gys-app/#gelisim');
+    const perf = page.locator('[data-gys-perf-ozet] tbody tr');
+    await expect(perf.nth(0)).toContainText('Bugün');
+    await expect(perf.nth(0).locator('td').first()).toHaveText('1');
+    await expect(perf.nth(3).locator('td').first()).toHaveText('1');
     // Doğrudan /mulakat/ adresi de testi açar; çıkınca liste ve arama araçları panelde kalır.
     await page.goto('/gys-app/mulakat/');
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await page.locator('[data-gys-cik]').click();
     await expect(page.locator('[data-gys-panel="mulakat"]')).toBeVisible();
     await expect(page.locator('[data-mul-ara]')).toBeVisible();
+    // Liste/kart değerlendirmesi de çözülen soru sayılır; aynı kart ikinci kez sayılmaz.
+    await page.locator('[data-mul-liste] summary').first().click();
+    await page.locator('[data-mul-l-isaret="bildim"]').first().click();
+    await expect.poll(async () => (await depoOku(page)).sinavlar['ortak/mulakat'].cozum).toBe(2);
+    await page.locator('[data-mul-liste] summary').first().click();
+    await page.locator('[data-mul-l-isaret="tekrar"]').first().click();
+    expect((await depoOku(page)).sinavlar['ortak/mulakat'].cozum).toBe(2);
   });
 
   test('kaynaklar modalda açılır, deneme kitapçığı kategoriyle sınırlıdır; eski Kaynaklar ve Soru çöz adresleri ana sayfaya döner', async ({ page }) => {

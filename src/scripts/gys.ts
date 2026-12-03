@@ -35,7 +35,6 @@ import {
   oran,
   paketAc,
   paketle,
-  sikKimligi,
   sureMetni,
   zayifKonular,
   ZAYIF_ESIK_COZUM,
@@ -45,6 +44,8 @@ import {
   type OturumTuru,
   type SinavVerisi,
   MULAKAT_ANAHTARI,
+  mulakatSoruKimligi,
+  mulakatliToplam,
 } from '../lib/gys-calisma';
 import { bugunIstanbul, depoKaydet, depoYukle, sinavVerisi } from './gys-depo';
 import { sihirbazKur } from './gys-sihirbaz';
@@ -132,7 +133,7 @@ if (root) {
   const kanunKisa = (id: string) => (id === 'mulakat' ? 'Mülakat' : kanunMap.get(id)?.kisa ?? id);
   const kanunAd = (id: string) => (id === 'mulakat' ? 'Sözlü mülakat soruları' : kanunMap.get(id)?.ad ?? kanunKisa(id));
   const soruBul = (id: string) => soruMap.get(id);
-  const soruKonusu = (id: string) => soruMap.get(id)?.kanun;
+  const soruKonusu = (id: string) => soruMap.get(id)?.kanun ?? (id.startsWith('mul-') ? 'mulakat' : undefined);
   const ilkBaslik = document.title;
   const TABAN = location.pathname.startsWith('/gys-app/') ? '/gys-app' : '';
 
@@ -146,6 +147,8 @@ if (root) {
   const aktifAnahtar = () => anahtarBul(depo.seciliDugumId);
   const veri = (anahtar = aktifAnahtar()): SinavVerisi => sinavVerisi(depo, anahtar);
   const secimAdi = (d: GysAgacDugum) => (d.id === agacKok.id ? 'Adalet Bakanlığı 2025 PGM' : sadeAd(d.ad));
+  /** Çözülen sayıları, günlük özet ve performans: seçili sınav + ortak mülakat çalışması. */
+  const toplamVeri = (anahtar = aktifAnahtar()): SinavVerisi => mulakatliToplam(veri(anahtar), depo.sinavlar[MULAKAT_ANAHTARI]);
   const havuz = (d: GysAgacDugum = aktifDugum()) => dugumSorulari(d, tumSorular);
 
   let genelIstatistikler: Record<string, GenelSoruIstatistik> = {};
@@ -388,8 +391,8 @@ if (root) {
   });
 
   function ustBilgileriGuncelle() {
-    const v = veri();
-    const bekleyen = bekleyenHatalar(v, (id) => soruMap.has(id)).length;
+    const v = toplamVeri();
+    const bekleyen = bekleyenHatalar(veri(), (id) => soruMap.has(id)).length;
     const bugun = v.gunluk[bugunIstanbul()]?.cozum ?? 0;
     const yanlis = Math.max(0, v.cozum - v.dogru);
     const dogruluk = oran(v.dogru, v.cozum);
@@ -1512,17 +1515,18 @@ if (root) {
   });
 
   function performansCiz() {
-    const v = veri();
+    const v0 = veri();
+    const v = toplamVeri();
     const b = bugunIstanbul();
     const bugun = v.gunluk[b] ?? { cozum: 0, dogru: 0 };
     const hafta = donemToplami(v, b, 7);
     const ay = donemToplami(v, b, 30);
     const satir = (ad: string, x: { cozum: number; dogru: number }) =>
       `<tr><th scope="row">${ad}</th><td class="num">${sayiTr(x.cozum)}</td><td class="num">${sayiTr(x.dogru)}</td><td class="num">${sayiTr(x.cozum - x.dogru)}</td><td class="num">${x.cozum ? `%${oran(x.dogru, x.cozum)}` : '—'}</td></tr>`;
-    const bekleyen = bekleyenHatalar(v, (id) => soruMap.has(id)).length;
+    const bekleyen = bekleyenHatalar(v0, (id) => soruMap.has(id)).length;
     $('[data-gys-perf-ozet]')!.innerHTML = `<section class="gys-kutu"><div class="gys-tablo-sar"><table class="gys-tablo gys-tablo--sayi"><thead><tr><th>Dönem</th><th>Çözülen</th><th>Doğru</th><th>Yanlış</th><th>Doğruluk</th></tr></thead><tbody>
       ${satir('Bugün', bugun)}${satir('Son 7 gün', hafta)}${satir('Son 30 gün', ay)}${satir('Toplam', { cozum: v.cozum, dogru: v.dogru })}</tbody></table></div>
-      <p class="gys-ipucu">Tekrar bekleyen hatalı soru: <b class="num">${bekleyen}</b> · Kaydedilen soru: <b class="num">${v.kayitli.filter((id) => soruMap.has(id)).length}</b> · Günlük hedef: <b class="num">${depo.gunlukHedef}</b>${depo.goc?.anahtar === aktifAnahtar() ? ' · Eski sürümdeki (sınav ayrımı olmayan) çalışmaların bu sınava aktarıldı.' : ''}</p></section>`;
+      <p class="gys-ipucu">Tekrar bekleyen hatalı soru: <b class="num">${bekleyen}</b> · Kaydedilen soru: <b class="num">${v0.kayitli.filter((id) => soruMap.has(id)).length}</b> · Günlük hedef: <b class="num">${depo.gunlukHedef}</b>${depo.goc?.anahtar === aktifAnahtar() ? ' · Eski sürümdeki (sınav ayrımı olmayan) çalışmaların bu sınava aktarıldı.' : ''}</p></section>`;
     $('[data-gys-perf-grafik]')!.innerHTML = grafikHtml(v, 14);
     const dersler = dersDurumlari(v, soruKonusu).filter((d) => d.cozum > 0).sort((a, b2) => b2.cozum - a.cozum);
     $('[data-gys-perf-liste]')!.innerHTML = dersler.length
@@ -1650,8 +1654,7 @@ if (root) {
     const celdiriciler = mulakatCeldiricileriUret(gecerli, 8);
     mulakatHavuz = gecerli.map((x, i) => {
       const dogruCevap = x.c.replace(/\s+/g, ' ').trim();
-      // Kimlik kısa ve tekil kalır: kısaltılmış ad + özgün kimliğin özeti (sunucu en çok 65 karakter kabul eder).
-      const id = `mul-${String(x.id).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 46)}-${sikKimligi(String(x.id))}`;
+      const id = mulakatSoruKimligi(x.id);
       return {
         id,
         kanun: 'mulakat',
@@ -1881,7 +1884,16 @@ if (root) {
     }
   });
 
-  const mulakatPanel = mulakatPaneliniBagla(root);
+  const mulakatPanel = mulakatPaneliniBagla(root, {
+    // Kart destesi ve liste değerlendirmeleri de çözülen soru sayılır: kişisel toplam, günlük özet ve sunucu sayacı.
+    degerlendir: (soruId, bildim) => {
+      cevapKaydet(veri(MULAKAT_ANAHTARI), soruId, bildim, bugunIstanbul());
+      kaydet();
+      ustBilgileriGuncelle();
+      if (gorunum === 'performans') performansCiz();
+      void genelIstatistikGonder(soruId, bildim);
+    },
+  });
   canliSinavBagla(
     $('[data-gys-canli-root]'),
     'gys',

@@ -24,7 +24,9 @@
         "kanun": "genelge",
         "madde": "130"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "gen-016-001",
@@ -51,7 +53,9 @@
         "kanun": "genelge",
         "madde": "309"
       }
-    ]
+    ],
+    "guven": 72,
+    "pasif": true
   },
   {
     "id": "gen-011-001",
@@ -72,7 +76,9 @@
     "kaynak": "Adalet Bakanlığı 011 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "aciklama": "011 No'lu Genelge gereğince Anayasa m. 138'deki yargı bağımsızlığı ilkesi doğrultusunda yargısal takdir gerektiren ve mahkemelerce karara bağlanması gereken konularda Bakanlıktan görüş istenmemesi, idari konularda ise silsile yoluyla başvurulması gerekir.",
-    "surum": "2025-08-20"
+    "surum": "2025-08-20",
+    "guven": 60,
+    "pasif": true
   },
   {
     "id": "gen-013-001",
@@ -99,7 +105,8 @@
         "kanun": "genelge",
         "madde": "58"
       }
-    ]
+    ],
+    "guven": 86
   },
   {
     "id": "gen-014-001",
@@ -126,7 +133,9 @@
         "kanun": "genelge",
         "madde": "153"
       }
-    ]
+    ],
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "gen-019-001",
@@ -154,7 +163,8 @@
         "madde": "19",
         "fikra": "2"
       }
-    ]
+    ],
+    "guven": 90
   },
   {
     "id": "gen-uyap-001",
@@ -178,14 +188,16 @@
     "surum": "2025-08-20",
     "maddeler": [
       {
-        "kanun": "uyap",
+        "kanun": "6100",
         "madde": "445"
       },
       {
-        "kanun": "uyap",
+        "kanun": "5271",
         "madde": "38/a"
       }
-    ]
+    ],
+    "guven": 72,
+    "pasif": true
   },
   {
     "id": "gen-uyap-002",
@@ -211,10 +223,11 @@
     "mevzuatAlinti": "5271 s.K. CMK m.38/A-9: Elektronik ortamda yapılan işlemlerde süre gün sonunda biter. HMK m.445/4 de elektronik ortamdaki sürenin gün sonunda biteceğini düzenler; CMK m.38/A-4 ise e-imzalı belgelerin elektronik gönderimine ilişkindir.",
     "maddeler": [
       {
-        "kanun": "uyap",
+        "kanun": "6100",
         "madde": "445",
         "fikra": "4"
       }
-    ]
+    ],
+    "guven": 94
   }
 ]
