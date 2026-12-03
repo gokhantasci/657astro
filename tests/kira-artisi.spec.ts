@@ -21,5 +21,5 @@ test('sayfa: son yenileme ayı ve yeniden hesap', async ({ page }) => {
   await page.goto('/kira-artis-hesaplama/');
   await expect(page.locator('[data-ka="tufe"]')).toHaveText('%31,13');
   await page.locator('#kira').fill('25.000');
-  await expect(page.locator('[data-ka="yeniKira"]')).toHaveText('32.807,50 TL');
+  await expect(page.locator('[data-ka="yeniKira"]')).toHaveText('32.782,50 TL');
 });
