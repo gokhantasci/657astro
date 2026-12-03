@@ -49,3 +49,51 @@ test('mevzuat kitabı: konu sayfasında barkod soru çözme adresine gider, kota
   expect(html).toContain('1,25 puan');
   expect(html).toContain('baslat=1');
 });
+
+test('mevzuat kitabı: basım yazı tipi seçilir, hatırlanır ve kitap belgesine uygulanır', async ({ page }) => {
+  await page.goto(IYUK);
+  await page.locator('[data-gys-kaynak-ac]').click();
+  await page.locator('[data-gys-belge="mevzuat"]').click();
+  const sec = page.locator('[data-gys-kitap-font]');
+  await expect(sec).toBeVisible();
+  expect(await sec.locator('option').count()).toBeGreaterThanOrEqual(5);
+  // Varsayılan Georgia
+  await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain('--kitap-font:Georgia');
+  await sec.selectOption('palatino');
+  await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain("--kitap-font:'Palatino Linotype'");
+  const html = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
+  // Belgenin kendi araç çubuğunda da yazı tipi seçici var ve seçili değer Palatino
+  expect(html).toMatch(/<option value="palatino" selected>/);
+  expect(await page.evaluate(() => localStorage.getItem('657:gys:kitap-font'))).toBe('palatino');
+  // Belge içindeki seçici yazı tipini anında değiştirir
+  const kare = page.frameLocator('[data-gys-belge-onizleme]');
+  await kare.locator('#k-font').selectOption('verdana');
+  expect(await kare.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Verdana');
+  // Sayfa yenilenince seçim korunur
+  await page.reload();
+  await page.locator('[data-gys-kaynak-ac]').click();
+  await expect(page.locator('[data-gys-kitap-font]')).toHaveValue('palatino');
+});
+
+test('deneme kitapçığı: ders başlığı ilk sorunun içinde durur, soru sütunlar arasında bölünmez', async ({ page, browser }) => {
+  await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
+  await page.locator('[data-gys-kaynak-ac]').click();
+  await page.locator('[data-gys-deneme-ac]').click();
+  await page.locator('[data-gys-deneme-form] label', { hasText: 'sınavdaki gibi' }).click();
+  await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
+  await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain('dk-soru');
+  const html = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
+  // Yalnız ilk ders başlığı tüm genişliktedir; sonrakiler ilk sorunun içindedir (sayfa sonunda tek başına kalmaz).
+  const ayri = (html.match(/<h2 class="dk-ders">/g) ?? []).length;
+  const icte = (html.match(/<div class="dk-soru"><h2 class="dk-ders">/g) ?? []).length;
+  expect(ayri - icte).toBe(1);
+  expect(icte).toBeGreaterThan(0);
+
+  // Yazdırma sayfasını taklit eden sabit yükseklikli iki sütunlu akışta hiçbir soru parçalanmaz.
+  const sayfa = await browser.newPage({ viewport: { width: 900, height: 1100 } });
+  await sayfa.setContent(html);
+  await sayfa.addStyleTag({ content: 'main.dk-sorular{width:190mm;height:240mm;column-count:2;column-fill:auto;column-gap:12mm;}' });
+  const bolunen = await sayfa.evaluate(() => [...document.querySelectorAll('.dk-soru')].filter((k) => k.getClientRects().length > 1).length);
+  expect(bolunen).toBe(0);
+  await sayfa.close();
+});

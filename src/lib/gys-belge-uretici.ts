@@ -72,6 +72,8 @@ export interface BelgeBaglam {
   surumNotu?: string;
   /** Sınav Mevzuat Kitabı gövde yazı boyutu (punto, 7.5–13, varsayılan 9). */
   yaziBoyutuPt?: number;
+  /** Basım yazı tipi kimliği (KITAP_FONTLARI); verilmezse Georgia. */
+  yaziTipi?: string;
   /** Kitapta her mevzuatın sonuna eklenecek kısa not, süre, ceza ve şifre kayıtları (kategoriye göre süzülmüş). */
   ek?: { sureler: SureKaydi[]; cezalar: CezaKaydi[]; kartlar: KartKaydi[] };
   /** Kapakta gösterilen sınav bilgisi: bu kategoriden çıkacak soru, genel sınava oranı, doğru başına puan ve soru çözme barkodu. */
@@ -200,6 +202,20 @@ export function maddeBasliklariniDuzelt(maddeler: MevzuatMaddeKaydi[]): MevzuatM
   return sonuc;
 }
 
+/** Basım için seçilebilen yazı tipleri. Tarayıcı bilgisayarda kurulu olanı kullanır; yoksa listedeki sıradaki yedeğe düşer. Tümü Türkçe karakterleri destekler. */
+export const KITAP_FONTLARI: { id: string; ad: string; yigin: string; not: string }[] = [
+  { id: 'georgia', ad: 'Georgia', yigin: "Georgia, 'Times New Roman', serif", not: 'Varsayılan, kitap baskısı için dengeli' },
+  { id: 'times', ad: 'Times New Roman', yigin: "'Times New Roman', Times, serif", not: 'Klasik, sıkı dizgi; daha az sayfa' },
+  { id: 'cambria', ad: 'Cambria', yigin: "Cambria, Georgia, 'Times New Roman', serif", not: 'Ekranda ve baskıda okunaklı' },
+  { id: 'palatino', ad: 'Palatino', yigin: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif", not: 'Geniş harf aralığı, rahat okuma' },
+  { id: 'garamond', ad: 'Garamond', yigin: "Garamond, 'EB Garamond', 'Times New Roman', serif", not: 'İnce ve küçük görünür; punto büyütülebilir' },
+  { id: 'segoe', ad: 'Segoe UI (sade)', yigin: "'Segoe UI', Roboto, Arial, sans-serif", not: 'Serifsiz, ekranda net' },
+  { id: 'calibri', ad: 'Calibri', yigin: "Calibri, Carlito, 'Segoe UI', Arial, sans-serif", not: 'Serifsiz, dar ve ekonomik' },
+  { id: 'arial', ad: 'Arial', yigin: "Arial, Helvetica, sans-serif", not: 'Serifsiz, her cihazda bulunur' },
+  { id: 'verdana', ad: 'Verdana (iri)', yigin: "Verdana, Tahoma, 'Segoe UI', sans-serif", not: 'Geniş ve çok okunaklı; daha çok sayfa tutar' },
+];
+export const kitapFontu = (id?: string) => KITAP_FONTLARI.find((f) => f.id === id) ?? KITAP_FONTLARI[0];
+
 const KITAP_CSS = `
 @page{size:A4;margin:17mm 14mm 18mm 14mm;
   @top-left{content:"${SITE_ADI}";font:600 7.5pt 'Segoe UI',Arial,sans-serif;color:#64748b;border-bottom:.5pt solid #94a3b8;padding-bottom:1.5mm;}
@@ -209,18 +225,20 @@ const KITAP_CSS = `
 @page kapak{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none}@bottom-right{content:none}}
 *{box-sizing:border-box;}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-body{margin:0;background:#fff;color:#111827;font-family:Georgia,'Times New Roman',serif;font-size:var(--kitap-boyut,9pt);line-height:1.42;}
+body{margin:0;background:#fff;color:#111827;font-family:var(--kitap-font);font-size:var(--kitap-boyut,9pt);line-height:1.42;}
 .kitap-arac{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#0f172a;color:#f8fafc;font:600 12.5px 'Segoe UI',Arial,sans-serif;border-bottom:2px solid #b91c1c;}
 .kitap-arac button{border:1px solid #475569;background:#1e293b;color:#f8fafc;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;}
 .kitap-arac button:hover{background:#334155;}
 .kitap-arac span{color:#cbd5e1;font-variant-numeric:tabular-nums;}
+.kitap-arac label{color:#cbd5e1;}
+.kitap-arac select{border:1px solid #475569;background:#1e293b;color:#f8fafc;border-radius:6px;padding:3px 6px;font:inherit;}
 a{color:inherit;text-decoration:none;}
 .kapak{page:kapak;min-height:297mm;display:flex;flex-direction:column;page-break-after:always;break-after:page;background:#fff;}
 .kapak__bant{background:#14213d;color:#fff;padding:22mm 20mm 16mm;border-bottom:3mm solid #b91c1c;}
 .kapak__marka{font:700 12pt 'Segoe UI',Arial,sans-serif;letter-spacing:.04em;margin:0 0 14mm;}
 .kapak__marka span{color:#fca5a5;}
 .kapak__tur{font:600 9.5pt 'Segoe UI',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1;margin:0 0 4mm;}
-.kapak h1{font:700 26pt/1.15 Georgia,'Times New Roman',serif;margin:0 0 5mm;}
+.kapak h1{font:700 26pt/1.15 var(--kitap-font);margin:0 0 5mm;}
 .kapak__yol{font:10.5pt 'Segoe UI',Arial,sans-serif;color:#e2e8f0;margin:0;}
 .kapak__govde{padding:14mm 20mm 0;flex:1;}
 .kapak__govde h2{font:700 9.5pt 'Segoe UI',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#991b1b;margin:0 0 3mm;}
@@ -229,9 +247,9 @@ a{color:inherit;text-decoration:none;}
 .kapak__liste span{color:#475569;white-space:nowrap;}
 .kapak__not{font:8.8pt/1.55 'Segoe UI',Arial,sans-serif;color:#334155;border-left:2.5pt solid #b91c1c;padding:1mm 0 1mm 4mm;margin:0 0 8mm;}
 .kapak__imza{margin:0;font:10pt/1.55 'Segoe UI',Arial,sans-serif;color:#0f172a;}
-.kapak__imza strong{display:block;font:700 12.5pt Georgia,'Times New Roman',serif;}
+.kapak__imza strong{display:block;font:700 12.5pt var(--kitap-font);}
 .kapak__imza span{display:block;color:#475569;}
-.kapak__imza em{display:block;margin-top:3mm;font:italic 10.5pt Georgia,'Times New Roman',serif;color:#991b1b;}
+.kapak__imza em{display:block;margin-top:3mm;font:italic 10.5pt var(--kitap-font);color:#991b1b;}
 .kapak__alt{padding:8mm 20mm 14mm;border-top:.75pt solid #94a3b8;font:9pt 'Segoe UI',Arial,sans-serif;color:#334155;display:flex;justify-content:space-between;gap:6mm;flex-wrap:wrap;}
 .kapak__alt strong{font-size:13pt;color:#0f172a;letter-spacing:.02em;}
 .icindekiler{page-break-after:always;break-after:page;}
@@ -248,7 +266,7 @@ a{color:inherit;text-decoration:none;}
 .icindekiler .toc-aralik a.toc-ek{border-color:#991b1b;color:#991b1b;font-weight:700;}
 .mev-ek{page-break-before:always;break-before:page;font-family:'Segoe UI',Arial,sans-serif;}
 .mev-ek__bas{border-top:2pt solid #991b1b;border-bottom:.75pt solid #14213d;padding:2.5mm 0 2mm;margin:0 0 4mm;}
-.mev-ek__bas h3{font:700 12pt/1.25 Georgia,'Times New Roman',serif;margin:0 0 1mm;color:#0f172a;}
+.mev-ek__bas h3{font:700 12pt/1.25 var(--kitap-font);margin:0 0 1mm;color:#0f172a;}
 .mev-ek__bas p{margin:0;font:7.8pt/1.45 'Segoe UI',Arial,sans-serif;color:#475569;}
 .mev-ek h4{font:700 8.8pt 'Segoe UI',Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#991b1b;margin:4mm 0 1.6mm;break-after:avoid;}
 .mev-ek table{width:100%;border-collapse:collapse;margin:0 0 3mm;font:8pt/1.35 'Segoe UI',Arial,sans-serif;}
@@ -275,7 +293,7 @@ a{color:inherit;text-decoration:none;}
 .kitap-bolum:first-of-type{page-break-before:auto;break-before:auto;}
 .kitap-bolum__bas{border-top:3pt solid #14213d;border-bottom:.75pt solid #14213d;padding:3mm 0 2.5mm;margin:0 0 5mm;column-span:all;}
 .kitap-bolum__no{font:700 7.5pt 'Segoe UI',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#991b1b;margin:0 0 1mm;}
-.kitap-bolum__bas h2{font:700 14pt/1.25 Georgia,'Times New Roman',serif;margin:0 0 1.5mm;color:#0f172a;}
+.kitap-bolum__bas h2{font:700 14pt/1.25 var(--kitap-font);margin:0 0 1.5mm;color:#0f172a;}
 .kitap-bolum__bas p{margin:0;font:7.8pt/1.45 'Segoe UI',Arial,sans-serif;color:#475569;}
 .kitap-metin{column-count:2;column-gap:9mm;column-rule:.5pt solid #94a3b8;column-fill:balance;}
 .mev-kisim{margin:4mm 0 2mm;padding:1.2mm 0;font:700 7.8pt 'Segoe UI',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#14213d;text-align:center;break-after:avoid;break-inside:avoid;}
@@ -484,10 +502,11 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(baslik)} | ${SITE_ADI}</title>
-<style>:root{--kitap-ust:"${cssMetinEsc(baglam.kategoriAd)}";--kitap-boyut:${boyutPt}pt;}${KITAP_CSS}</style>
+<style>:root{--kitap-ust:"${cssMetinEsc(baglam.kategoriAd)}";--kitap-boyut:${boyutPt}pt;--kitap-font:${kitapFontu(baglam.yaziTipi).yigin};}${KITAP_CSS}</style>
 </head>
 <body>
 <div class="kitap-arac" role="region" aria-label="Yazı boyutu ve yazdırma">
+  <label>Yazı tipi: <select id="k-font" aria-label="Yazı tipi">${KITAP_FONTLARI.map((f) => `<option value="${esc(f.id)}"${f.id === kitapFontu(baglam.yaziTipi).id ? ' selected' : ''}>${esc(f.ad)}</option>`).join('')}</select></label>
   <span>Metin boyutu: <strong id="k-pt">${boyutPt}</strong> pt</span>
   <button type="button" onclick="(function(){var p=Math.max(7.5,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kitap-boyut'))-.5);document.documentElement.style.setProperty('--kitap-boyut',p+'pt');document.getElementById('k-pt').textContent=p;})()">A−</button>
   <button type="button" onclick="(function(){var p=Math.min(13,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kitap-boyut'))+.5);document.documentElement.style.setProperty('--kitap-boyut',p+'pt');document.getElementById('k-pt').textContent=p;})()">A+</button>
@@ -521,6 +540,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
 </section>
 ${bolumler}${artanHtml}
 </main>
+<script>(function(){var f=${JSON.stringify(Object.fromEntries(KITAP_FONTLARI.map((x) => [x.id, x.yigin])))};var s=document.getElementById("k-font");if(s)s.addEventListener("change",function(){document.documentElement.style.setProperty("--kitap-font",f[s.value]||f.georgia);});})();</script>
 </body>
 </html>`;
 }
@@ -801,7 +821,11 @@ body{margin:0;color:#000;background:#fff;font-family:Arial,Helvetica,"Liberation
 .dk-sorular{column-count:2;column-gap:12mm;column-rule:1.6pt solid #7cc4ec;}
 .dk-ders{column-span:all;margin:0 0 3mm;padding:1.2mm 0;border-bottom:.8pt solid #1d8fd1;color:#1d8fd1;font-size:9.5pt;font-weight:700;text-transform:uppercase;}
 .dk-ders:not(:first-child){margin-top:4mm;}
-.dk-soru{break-inside:avoid;page-break-inside:avoid;margin:0 0 7mm;}
+/* İlk dersten sonraki ders başlıkları ilk sorunun içinde durur: başlık sayfa sonunda tek başına kalmaz, soru sütunlar arasında bölünmez. */
+.dk-soru .dk-ders{column-span:none;margin:0 0 2.5mm;break-after:avoid;page-break-after:avoid;}
+.dk-soru{break-inside:avoid;page-break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 7mm;}
+.dk-soru *{break-inside:avoid;page-break-inside:avoid;}
+.dk-siklar{break-before:avoid;page-break-before:avoid;}
 .dk-kok{display:grid;grid-template-columns:7mm 1fr;margin:0 0 2.5mm;font-weight:700;}
 .dk-kok p{margin:0;text-align:left;}
 .gys-vurgu{font-weight:700;text-decoration:underline;text-underline-offset:2pt;text-decoration-thickness:1pt;}
@@ -861,16 +885,21 @@ export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): 
   let no = 0;
   const govde = gruplar
     .map((g) => {
+      const baslik = gruplar.length > 1 ? `<h2 class="dk-ders">${esc(g.ad)}</h2>` : '';
+      const ilkGrup = g === gruplar[0];
+      let ilkSoru = true;
       const bloklar = sorular
         .filter((s) => s.soru.kanun === g.kanun)
         .map((item) => {
           no++;
-          return `<div class="dk-soru"><div class="dk-kok"><span>${no}.</span><p>${soruMetniHtml(item.soru.soru)}</p></div><ul class="dk-siklar">${item.siklar
+          const icBaslik = ilkSoru && !ilkGrup ? baslik : '';
+          ilkSoru = false;
+          return `<div class="dk-soru">${icBaslik}<div class="dk-kok"><span>${no}.</span><p>${soruMetniHtml(item.soru.soru)}</p></div><ul class="dk-siklar">${item.siklar
             .map((s) => `<li><span>${s.harf})</span><span>${esc(s.metin)}</span></li>`)
             .join('')}</ul></div>`;
         })
         .join('');
-      return `${gruplar.length > 1 ? `<h2 class="dk-ders">${esc(g.ad)}</h2>` : ''}${bloklar}`;
+      return `${ilkGrup ? baslik : ''}${bloklar}`;
     })
     .join('\n');
   const anahtar = sorular.map((s, i) => `<li>${i + 1}.&nbsp; ${s.dogruHarfler.join(',')}</li>`).join('');

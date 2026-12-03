@@ -3,6 +3,7 @@ import {
   denemeKitapcigiHtml,
   kartlarKitapcikHtml,
   mevzuatKitapcikHtml,
+  KITAP_FONTLARI,
   maddeBasliklariniDuzelt,
   surelerTablosuHtml,
   type BelgeBaglam,
@@ -163,6 +164,21 @@ export function kategoriAraclariniBagla() {
     let kitapTamListe: MevzuatKaydi[] | null = null;
     let seciliKodlar = new Set<string>();
     let kitapBoyutPt = 9;
+    const FONT_ANAHTAR = '657:gys:kitap-font';
+    let kitapFont = KITAP_FONTLARI[0].id;
+    try {
+      const kayitli = localStorage.getItem(FONT_ANAHTAR);
+      if (kayitli && KITAP_FONTLARI.some((f) => f.id === kayitli)) kitapFont = kayitli;
+    } catch { /* gizli pencere */ }
+    const elKitapFont = kutu.querySelector<HTMLSelectElement>('[data-gys-kitap-font]');
+    if (elKitapFont) {
+      elKitapFont.value = kitapFont;
+      elKitapFont.addEventListener('change', () => {
+        kitapFont = elKitapFont.value;
+        try { localStorage.setItem(FONT_ANAHTAR, kitapFont); } catch { /* gizli pencere */ }
+        kitapYenile();
+      });
+    }
 
     const kategoriSorulari = async () =>
       (await soruHavuzuGetir()).filter((s) => soruKimlikleri.has(s.id));
@@ -184,6 +200,7 @@ export function kategoriAraclariniBagla() {
         kategoriYol: aktifYol,
         tarih: bugunTarih(),
         yaziBoyutuPt: kitapBoyutPt,
+        yaziTipi: kitapFont,
         ek: { sureler: paket.sureler ?? [], cezalar: paket.cezalar ?? [], kartlar: paket.kartlar ?? [] },
         kapak: paket.kapak ? { ...paket.kapak, qrSvg } : undefined,
       };
