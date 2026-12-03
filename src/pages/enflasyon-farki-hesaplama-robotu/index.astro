@@ -31,11 +31,16 @@ const ekimTufe = tuikEndeks.aylar.find(a => a.yil === ydoSon.yil && a.ay === 10)
 const ydoGelecekTahmin = ydoProjeksiyon(yufeEndeks.aylar, ydoSon.yil + 1);
 const yariyilArsivi = yariyilTufeArsivi(tuikEndeks.aylar);
 const sonDetayIndeks = tuikDetay.aylar.length - 1;
-const oranHesap = (endeksler: number[], geriAdim: number) => {
-  const son = endeksler[sonDetayIndeks];
-  const baz = endeksler[sonDetayIndeks - geriAdim];
+// Mevsimsel seri bültenin bir ay gerisinden yayımlanır; son ay boşsa en son dolu ay esas alınır.
+const sonDoluIndeks = (endeksler: (number | null)[]) => { let i = sonDetayIndeks; while (i > 0 && !((endeksler[i] ?? 0) > 0)) i--; return i; };
+const oranHesap = (endeksler: (number | null)[], geriAdim: number) => {
+  const i = sonDoluIndeks(endeksler);
+  const son = endeksler[i] ?? 0;
+  const baz = endeksler[i - geriAdim] ?? 0;
   return son > 0 && baz > 0 ? Number((((son / baz) - 1) * 100).toFixed(2)) : null;
 };
+const AY_ADLARI = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const ayMetni = (anahtar: string) => { const [y, m] = anahtar.split('-'); return `${AY_ADLARI[Number(m) - 1]} ${y}`; };
 const ozelGostergeOzeti = [
   ...tuikDetay.cekirdek
     .filter(c => c.kod === 'B' || c.kod === 'C')
@@ -47,7 +52,9 @@ const ozelGostergeOzeti = [
   ...tuikDetay.mevsimsel
     .filter(m => m.kod === 'GENEL')
     .map(m => ({
-      ad: 'Mevsim etkisinden arındırılmış TÜFE',
+      ad: sonDoluIndeks(m.endeksler) < sonDetayIndeks
+        ? `Mevsim etkisinden arındırılmış TÜFE (${ayMetni(tuikDetay.aylar[sonDoluIndeks(m.endeksler)])}, TÜİK bir ay gecikmeli yayımlar)`
+        : 'Mevsim etkisinden arındırılmış TÜFE',
       aylik: oranHesap(m.endeksler, 1),
       yillik: oranHesap(m.endeksler, 12),
     })),

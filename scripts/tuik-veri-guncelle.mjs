@@ -236,7 +236,9 @@ function harcamaGruplariCoz(buf, hedefAylar) {
   });
 }
 
-function yatayEndeksTablosuCoz(buf, sheetRe, hedefKodlar, hedefAylar, etiket) {
+// sonAyEksikOlabilir: TÜİK mevsimsel TÜFE tablosunu bültenin bir ay gerisinden yayımlar (Kasım bülteninde son sütun Ekim);
+// bu durumda yalnızca en son ay boş (null) bırakılır, daha eski eksikler hata verir.
+function yatayEndeksTablosuCoz(buf, sheetRe, hedefKodlar, hedefAylar, etiket, sonAyEksikOlabilir = false) {
   const wb = XLSX.read(buf, { type: 'buffer' });
   const sn = wb.SheetNames.find((s) => sheetRe.test(s)) ?? wb.SheetNames[0];
   const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1 });
@@ -274,9 +276,12 @@ function yatayEndeksTablosuCoz(buf, sheetRe, hedefKodlar, hedefAylar, etiket) {
       const val = sayiOku(r[s.col]);
       if (Number.isFinite(val)) degerMap.set(s.key, val);
     }
-    const endeksler = hedefAylar.map((k) => {
+    const endeksler = hedefAylar.map((k, i) => {
       const v = degerMap.get(k);
-      if (!Number.isFinite(v)) throw new Error(`${etiket} (${kod}) için ${k} endeksi eksik.`);
+      if (!Number.isFinite(v)) {
+        if (sonAyEksikOlabilir && i === hedefAylar.length - 1) return null;
+        throw new Error(`${etiket} (${kod}) için ${k} endeksi eksik.`);
+      }
       return v;
     });
     harita.set(kod, { kod, ad, endeksler });
@@ -453,7 +458,7 @@ async function main() {
   const cekirdek = yatayEndeksTablosuCoz(cekirdekBuf, /Tablo\s*3/i, ['A', 'B', 'C', 'D', 'E', 'F'], tarihselAylar, 'Özel kapsamlı TÜFE');
 
   const mevsimBuf = await indirVeBekle(/Mevsim etkisinden arındırılmış TÜFE/i, 'Mevsim etkisinden arındırılmış TÜFE');
-  const mevsimsel = yatayEndeksTablosuCoz(mevsimBuf, /mevsim/i, ['GENEL', 'B', 'C'], tarihselAylar, 'Mevsimsel TÜFE');
+  const mevsimsel = yatayEndeksTablosuCoz(mevsimBuf, /mevsim/i, ['GENEL', 'B', 'C'], tarihselAylar, 'Mevsimsel TÜFE', true);
 
   const agirlikBuf = await indirVeBekle(/Ana grup ağırlıkları ve ilgili sayısal/i, 'Ana grup ağırlıkları');
   const { agirlikYillari, grupAgirliklari } = anaGrupAgirliklariCoz(agirlikBuf, gruplar);

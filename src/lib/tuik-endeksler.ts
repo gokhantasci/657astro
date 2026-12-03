@@ -212,9 +212,9 @@ export function yariyilTufeArsivi(tufeAylar: TuikAylikVeri[]): YariyilTufeKaydi[
   return kayitlar.reverse();
 }
 
-export function seriOranOzeti(endeksler: number[], basIdx: number, bitIdx: number, tutar: number) {
-  const bas = endeksler[basIdx];
-  const bit = endeksler[bitIdx];
+export function seriOranOzeti(endeksler: (number | null)[], basIdx: number, bitIdx: number, tutar: number) {
+  const bas = endeksler[basIdx] ?? 0;
+  const bit = endeksler[bitIdx] ?? 0;
   if (!(bas > 0) || !(bit > 0)) return null;
   return alimGucuHesapla(tutar, bas, bit);
 }

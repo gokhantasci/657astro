@@ -37,24 +37,22 @@ test('negatif TÜFE endeksi azaltır; yüzde yüz kayıp ve geçersiz sayı redd
 
 test('sayfa: resmî aylar kilitli, tahmin girilince sonuç yenilenir', async ({ page }) => {
  const beklenenDeger = `%${beklenenArtis.fark.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
- await page.goto('/enflasyon-farki-hesaplama-robotu/');
+ await page.goto('/enflasyon-farki-hesaplama-robotu/', { waitUntil: 'networkidle' });
  await expect(page.locator('#ay-0')).toHaveAttribute('readonly', '');
  await expect(page.locator('[data-e-deger]')).toHaveText(beklenenDeger);
- await page.locator('#ay-4').fill('1,5');
-  await page.locator('#ay-5').fill('1,2');
+ await page.locator('#ay-5').fill('1,5');
  await expect(page.locator('[data-e-baslik]')).toHaveText('Beklenen enflasyon farkı');
  await page.reload();
- await expect(page.locator('#ay-4')).toHaveValue('1,5');
- await page.locator('#ay-4').fill('-100');
+ await expect(page.locator('#ay-5')).toHaveValue('1,5');
+ await page.locator('#ay-5').fill('-100');
  await expect(page.locator('[data-e-hata]')).toBeVisible();
  await page.getByRole('button', { name: 'Tahminleri sıfırla' }).click();
- await expect(page.locator('#ay-4')).toHaveValue('0');
  await expect(page.locator('#ay-5')).toHaveValue('0');
  const sifirDeger = await page.locator('[data-e-deger]').textContent();
  // Alanı boşaltmak %0 yazmakla aynıdır; eski varsayılan tahmine dönülmez.
- await page.locator('#ay-4').fill('1,5');
- await page.locator('#ay-4').fill('');
- await page.locator('#ay-4').blur();
- await expect(page.locator('#ay-4')).toHaveValue('0');
+ await page.locator('#ay-5').fill('1,5');
+ await page.locator('#ay-5').fill('');
+ await page.locator('#ay-5').blur();
+ await expect(page.locator('#ay-5')).toHaveValue('0');
  await expect(page.locator('[data-e-deger]')).toHaveText(sifirDeger!);
 });

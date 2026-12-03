@@ -31,12 +31,12 @@ test.describe('TÜİK TÜFE/Yİ-ÜFE otomasyonu, YDO ve yeni hesaplama araçlar�
     expect(body).toContain('2026 Ocak–Haziran');
   });
 
-  test('kira artış hesaplama Kasım 2026 (%31,23) ve 2005 sonrası geçmiş yılları içerir', async ({ page }) => {
+  test('kira artış hesaplama Kasım 2026 (%31,13) ve 2005 sonrası geçmiş yılları içerir', async ({ page }) => {
     await page.goto('/kira-artis-hesaplama/');
-    await expect(page.locator('[data-ka="tufe"]')).toHaveText('%31,23');
+    await expect(page.locator('[data-ka="tufe"]')).toHaveText('%31,13');
     await expect(page.locator('h1')).toHaveText('Kira artış hesaplama');
     await page.locator('#yenileme').selectOption('2019-01');
-    await expect(page.locator('[data-ka="tufe"]')).not.toHaveText('%31,23');
+    await expect(page.locator('[data-ka="tufe"]')).not.toHaveText('%31,13');
     await page.locator('#yenileme').selectOption('2024-06');
     await expect(page.locator('[data-ka="yeniKira"]')).toContainText('TL');
   });

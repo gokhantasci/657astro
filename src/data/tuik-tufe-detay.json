@@ -1,9 +1,9 @@
 {
  "taban": "2025=100",
  "siniflama": "COICOP-2018",
- "kaynak": "https://veriportali.tuik.gov.tr/tr/press/58291",
- "bultenTarihi": "2026-11-03",
- "donem": "Ekim 2026",
+ "kaynak": "https://veriportali.tuik.gov.tr/tr/press/58299",
+ "bultenTarihi": "2026-12-03",
+ "donem": "Kasım 2026",
  "aylar": [
   "2005-01",
   "2005-02",
@@ -266,7 +266,8 @@
   "2026-07",
   "2026-08",
   "2026-09",
-  "2026-10"
+  "2026-10",
+  "2026-11"
  ],
  "gruplar": [
   {
@@ -534,7 +535,8 @@
     134.02,
     134.31,
     134.04,
-    138.73
+    138.73,
+    141.84
    ]
   },
   {
@@ -802,7 +804,8 @@
     130.15,
     139.12,
     140.34,
-    140.59
+    140.59,
+    140.63
    ]
   },
   {
@@ -1070,7 +1073,8 @@
     111.73,
     107.77,
     112.06,
-    126.16
+    126.16,
+    127.21
    ]
   },
   {
@@ -1338,7 +1342,8 @@
     144.81,
     148.08,
     152.1,
-    156.42
+    156.42,
+    158.6
    ]
   },
   {
@@ -1606,7 +1611,8 @@
     124.31,
     126.49,
     128.81,
-    129.87
+    129.87,
+    130.31
    ]
   },
   {
@@ -1874,7 +1880,8 @@
     145.05,
     146.07,
     146.58,
-    147.31
+    147.31,
+    147.43
    ]
   },
   {
@@ -2142,7 +2149,8 @@
     133.69,
     140.14,
     144.05,
-    146.96
+    146.96,
+    148.06
    ]
   },
   {
@@ -2410,7 +2418,8 @@
     125.22,
     128.48,
     131.26,
-    132.77
+    132.77,
+    132.75
    ]
   },
   {
@@ -2678,7 +2687,8 @@
     126.2,
     128.56,
     129.49,
-    129.92
+    129.92,
+    131.57
    ]
   },
   {
@@ -2946,7 +2956,8 @@
     141.62,
     153.83,
     175.66,
-    176.08
+    176.08,
+    176.1
    ]
   },
   {
@@ -3214,7 +3225,8 @@
     133.7,
     135.7,
     137.61,
-    138.26
+    138.26,
+    138.85
    ]
   },
   {
@@ -3482,7 +3494,8 @@
     130.47,
     130.54,
     134.98,
-    135.77
+    135.77,
+    136.66
    ]
   },
   {
@@ -3750,7 +3763,8 @@
     123.47,
     126.42,
     127.79,
-    128.2
+    128.2,
+    130.58
    ]
   }
  ],
@@ -4020,7 +4034,8 @@
     133.543893,
     137.278821,
     140.434244,
-    142.423254
+    142.423254,
+    143.588213
    ]
   },
   {
@@ -4288,7 +4303,8 @@
     131.564559,
     133.988202,
     136.674719,
-    139.409411
+    139.409411,
+    140.86049
    ]
   },
   {
@@ -4556,7 +4572,8 @@
     130.96817,
     133.339293,
     136.187005,
-    139.012323
+    139.012323,
+    140.317394
    ]
   },
   {
@@ -4824,7 +4841,8 @@
     132.185924,
     135.072398,
     138.282088,
-    141.396422
+    141.396422,
+    142.665834
    ]
   },
   {
@@ -5092,7 +5110,8 @@
     132.350572,
     134.614849,
     137.128518,
-    140.754388
+    140.754388,
+    142.365153
    ]
   },
   {
@@ -5360,7 +5379,8 @@
     130.490284,
     132.732458,
     135.221747,
-    138.966394
+    138.966394,
+    140.502193
    ]
   }
  ],
@@ -5630,7 +5650,8 @@
     132.046282973597,
     134.958737528234,
     137.147002664261,
-    140.081192482137
+    140.081192482137,
+    null
    ]
   },
   {
@@ -5898,7 +5919,8 @@
     130.925320191723,
     133.406367844309,
     135.597848522793,
-    137.828813921127
+    137.828813921127,
+    null
    ]
   },
   {
@@ -6166,7 +6188,8 @@
     130.197678095856,
     132.637965917821,
     134.887678311953,
-    137.103549586162
+    137.103549586162,
+    null
    ]
   }
  ],
@@ -6411,118 +6434,118 @@
    "kod": "01",
    "ad": "Gıda ve alkolsüz içecekler",
    "agirlik": 24.4444,
-   "aylikDegisim": 3.5,
-   "aylikKatki": 0.838,
-   "yillikDegisim": 27.73,
-   "yillikKatki": 6.8102
+   "aylikDegisim": 2.24,
+   "aylikKatki": 0.5425,
+   "yillikDegisim": 31.5,
+   "yillikKatki": 7.6171
   },
   {
    "kod": "02",
    "ad": "Alkollü içecekler, tütün ve tütün ürünleri",
    "agirlik": 2.7549,
-   "aylikDegisim": 0.18,
-   "aylikKatki": 0.005,
-   "yillikDegisim": 28.73,
-   "yillikKatki": 0.8048
+   "aylikDegisim": 0.03,
+   "aylikKatki": 0.0007,
+   "yillikDegisim": 25.72,
+   "yillikKatki": 0.715
   },
   {
    "kod": "03",
    "ad": "Giyim ve ayakkabı",
    "agirlik": 7.9038,
-   "aylikDegisim": 12.58,
-   "aylikKatki": 0.8245,
-   "yillikDegisim": 13.38,
-   "yillikKatki": 1.1507
+   "aylikDegisim": 0.83,
+   "aylikKatki": 0.0602,
+   "yillikDegisim": 13.55,
+   "yillikKatki": 1.1772
   },
   {
    "kod": "04",
    "ad": "Konut, su, elektrik, gaz ve diğer yakıtlar",
    "agirlik": 11.402,
-   "aylikDegisim": 2.84,
-   "aylikKatki": 0.3448,
-   "yillikDegisim": 40.24,
-   "yillikKatki": 4.7133
+   "aylikDegisim": 1.39,
+   "aylikKatki": 0.1693,
+   "yillikDegisim": 39.82,
+   "yillikKatki": 4.6016
   },
   {
    "kod": "05",
    "ad": "Mobilya, mefruşat ve evde kullanılan ekipmanlar ile rutin ev bakım ve onarımı",
    "agirlik": 7.9201,
-   "aylikDegisim": 0.82,
-   "aylikKatki": 0.0625,
-   "yillikDegisim": 23,
-   "yillikKatki": 1.794
+   "aylikDegisim": 0.34,
+   "aylikKatki": 0.0252,
+   "yillikDegisim": 22.36,
+   "yillikKatki": 1.7492
   },
   {
    "kod": "06",
    "ad": "Sağlık",
    "agirlik": 2.7923,
-   "aylikDegisim": 0.5,
-   "aylikKatki": 0.0155,
-   "yillikDegisim": 43.29,
-   "yillikKatki": 1.2324
+   "aylikDegisim": 0.08,
+   "aylikKatki": 0.0025,
+   "yillikDegisim": 42.46,
+   "yillikKatki": 1.1981
   },
   {
    "kod": "07",
    "ad": "Ulaştırma",
    "agirlik": 16.6169,
-   "aylikDegisim": 2.02,
-   "aylikKatki": 0.3582,
-   "yillikDegisim": 36.39,
-   "yillikKatki": 6.0993
+   "aylikDegisim": 0.75,
+   "aylikKatki": 0.1318,
+   "yillikDegisim": 35.03,
+   "yillikKatki": 5.9466
   },
   {
    "kod": "08",
    "ad": "Bilgi ve iletişim",
    "agirlik": 3.1035,
-   "aylikDegisim": 1.15,
-   "aylikKatki": 0.0347,
-   "yillikDegisim": 27.33,
-   "yillikKatki": 0.8782
+   "aylikDegisim": -0.02,
+   "aylikKatki": -0.0003,
+   "yillikDegisim": 25.84,
+   "yillikKatki": 0.821
   },
   {
    "kod": "09",
    "ad": "Eğlence, dinlence, spor ve kültür",
    "agirlik": 4.3382,
-   "aylikDegisim": 0.33,
-   "aylikKatki": 0.0139,
-   "yillikDegisim": 23.21,
-   "yillikKatki": 0.9292
+   "aylikDegisim": 1.27,
+   "aylikKatki": 0.0517,
+   "yillikDegisim": 22.08,
+   "yillikKatki": 0.9424
   },
   {
    "kod": "10",
    "ad": "Eğitim hizmetleri",
    "agirlik": 2.0215,
-   "aylikDegisim": 0.24,
-   "aylikKatki": 0.0058,
-   "yillikDegisim": 48.86,
-   "yillikKatki": 1.0048
+   "aylikDegisim": 0.01,
+   "aylikKatki": 0.0002,
+   "yillikDegisim": 48.43,
+   "yillikKatki": 0.9876
   },
   {
    "kod": "11",
    "ad": "Lokantalar ve konaklama hizmetleri",
    "agirlik": 11.1349,
-   "aylikDegisim": 0.47,
-   "aylikKatki": 0.0525,
-   "yillikDegisim": 28.42,
-   "yillikKatki": 3.082
+   "aylikDegisim": 0.43,
+   "aylikKatki": 0.0464,
+   "yillikDegisim": 27.83,
+   "yillikKatki": 3.0406
   },
   {
    "kod": "12",
    "ad": "Sigorta ve finansal hizmetler",
    "agirlik": 1.074,
-   "aylikDegisim": 0.59,
-   "aylikKatki": 0.0067,
-   "yillikDegisim": 31.41,
-   "yillikKatki": 0.357
+   "aylikDegisim": 0.66,
+   "aylikKatki": 0.0073,
+   "yillikDegisim": 31.44,
+   "yillikKatki": 0.3618
   },
   {
    "kod": "13",
    "ad": "Kişisel bakım, sosyal koruma ve çeşitli mal ve hizmetler",
    "agirlik": 4.4935,
-   "aylikDegisim": 0.32,
-   "aylikKatki": 0.0136,
+   "aylikDegisim": 1.86,
+   "aylikKatki": 0.0765,
    "yillikDegisim": 20.86,
-   "yillikKatki": 0.9087
+   "yillikKatki": 0.9266
   }
  ]
 }

@@ -2,11 +2,12 @@
 title: "Ekim 2026 Enflasyon Rakamları Açıklandı: 4 Aylık Memur Enflasyon Farkı Belli Oldu"
 description: "TÜİK’in açıkladığı Ekim 2026 verilerine göre aylık enflasyon %2,58, 4 aylık bileşik enflasyon %8,29 oldu. İşte memur ve emekli zammı, yeni katsayılar ve bağlı ödemeler."
 date: "2026-11-03"
+updated: "2026-12-03"
 kategori: ["Ekonomi","Enflasyon"]
 odakAnahtar: "ekim 2026 enflasyon verileri"
 hedefAnahtarlar: ["ekim 2026 enflasyon verileri", "enflasyon farkı", "memur maaşı"]
 etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
-kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
+kaynak: "https://veriportali.tuik.gov.tr/tr/press/58299"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"
 ---
@@ -62,4 +63,4 @@ Katsayı artışı bordrodaki tüm kalemlere aynı oranda yansımaz; gelir vergi
 
 TÜİK Tüketici fiyat endeksi ve değişim oranları tablosu (2025=100). Genel endeksler dosyadaki resmî değerlerdir; yuvarlanmış aylık oranlardan türetilmemiştir.
 
-[TÜİK / Resmî Kaynak](https://veriportali.tuik.gov.tr/tr/press/58291) · [Hesaplama Yöntemi](/enflasyon-nasil-hesaplaniyor/) · [Enflasyon Farkı Robotu](/enflasyon-farki-hesaplama-robotu/) · [2026 Yarıyıl Özeti](/2026-temmuz-aralik-enflasyon-ozeti/)
+[TÜİK / Resmî Kaynak](https://veriportali.tuik.gov.tr/tr/press/58299) · [Hesaplama Yöntemi](/enflasyon-nasil-hesaplaniyor/) · [Enflasyon Farkı Robotu](/enflasyon-farki-hesaplama-robotu/) · [2026 Yarıyıl Özeti](/2026-temmuz-aralik-enflasyon-ozeti/)
