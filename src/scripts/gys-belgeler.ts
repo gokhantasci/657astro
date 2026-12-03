@@ -3,6 +3,7 @@ import {
   denemeKitapcigiHtml,
   kartlarKitapcikHtml,
   mevzuatKitapcikHtml,
+  maddeBasliklariniDuzelt,
   surelerTablosuHtml,
   type BelgeBaglam,
   type CezaKaydi,
@@ -225,12 +226,14 @@ export function kategoriAraclariniBagla() {
         const taban = liste.find((x) => x.kod === kod);
         const tam = tamHarita.get(kod);
         const araliklar = mevzuatKapsami?.find((k) => k.kod === kod)?.maddeAraliklari;
+        // Başlık satırları kapsam süzmesinden önce doğru maddeye taşınır.
+        const duzenliMaddeler = tam?.maddeler ? maddeBasliklariniDuzelt(tam.maddeler) : undefined;
         const maddeler = araliklar
-          ? tam?.maddeler?.filter((madde) => {
+          ? duzenliMaddeler?.filter((madde) => {
               const eslesme = /^\s*(\d+)(?:\/[A-Z])?\s*$/i.exec(madde.no);
               return eslesme && araliklar.some(([ilk, son]) => Number(eslesme[1]) >= ilk && Number(eslesme[1]) <= son);
             })
-          : tam?.maddeler;
+          : duzenliMaddeler;
         const kayit: MevzuatKaydi = tam
           ? {
               kod: tam.kod,

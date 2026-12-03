@@ -1,5 +1,6 @@
 import { karistir, soruyuHazirla, type GysSoru, type HazirSoru } from './gys-motor';
 import { soruMetniHtml } from './gys-soru-bicim';
+import { maddeMetniBicimle } from './mevzuat-bicim';
 
 export interface SureKaydi {
   id: string;
@@ -48,6 +49,8 @@ export interface MevzuatMaddeKaydi {
   baslik: string;
   kapsam?: string;
   fikralar: string[];
+  /** Bu maddeden önce gelen başlık satırları (mevzuat.gov.tr metninde başlık maddeden sonra yer alır). */
+  ustBasliklar?: string[];
 }
 
 export interface MevzuatKaydi {
@@ -152,56 +155,199 @@ ${icerik}
 </html>`;
 }
 
+// ---- Mevzuat kitabı --------------------------------------------------------
+// Kapak, içindekiler ve iki sütunlu (ortadan dikey bölünmüş) A4 sayfalardan oluşan baskı kitabı.
+// Madde metni /mevzuat okuyucusunun biçimlendirmesiyle (kalın madde numarası, değişiklik notları,
+// süre/ceza/para işaretleri) basılır.
+
+const SITE_ADI = '657.com.tr | GYS';
+const SITE_ADRESI = 'gys.657.com.tr';
+/** Kapak sayfasındaki hazırlayan imzası. */
+const HAZIRLAYAN = { ad: 'Gökhan TAŞÇI', unvan: 'Sakarya Yazı İşleri Müdürü - 139329', dilek: 'Sınavınızda başarılar dilerim.' };
+
+/** mevzuat.gov.tr metninde başlık satırı maddeden SONRA gelir; bu satırlar bir sonraki maddenin başlığıdır. */
+const BASLIK_SATIRI_RE = /^(?:[IVXLCDM]{1,6}\.|[A-ZÇĞİÖŞÜ]\.)\s+\S.{1,110}$/u;
+const BUYUK_HARF_BASLIK_RE = /^[A-ZÇĞİÖŞÜ0-9 ,\-–’'()/:]{6,110}$/u;
+
+function baslikSatiriMi(satir: string): boolean {
+  const t = satir.trim();
+  if (!t || /[.;:]$/.test(t)) return false;
+  return BASLIK_SATIRI_RE.test(t) || (BUYUK_HARF_BASLIK_RE.test(t) && /[A-ZÇĞİÖŞÜ]{3}/u.test(t));
+}
+
+/** Maddenin sonundaki başlık satırlarını bir sonraki maddenin `ustBasliklar` alanına taşır. Kapsam süzmesinden ÖNCE çağrılmalıdır. */
+export function maddeBasliklariniDuzelt(maddeler: MevzuatMaddeKaydi[]): MevzuatMaddeKaydi[] {
+  const sonuc = maddeler.map((m) => ({ ...m, fikralar: [...(m.fikralar ?? [])], ustBasliklar: [] as string[] }));
+  for (let i = 0; i < sonuc.length - 1; i++) {
+    const tasinan: string[] = [];
+    const f = sonuc[i].fikralar;
+    while (f.length > 1 && tasinan.length < 3 && baslikSatiriMi(f[f.length - 1])) tasinan.unshift(f.pop()!);
+    sonuc[i + 1].ustBasliklar = tasinan;
+  }
+  return sonuc;
+}
+
+const KITAP_CSS = `
+@page{size:A4;margin:17mm 14mm 18mm 14mm;
+  @top-left{content:"${SITE_ADI}";font:600 7.5pt 'Segoe UI',Arial,sans-serif;color:#64748b;border-bottom:.5pt solid #94a3b8;padding-bottom:1.5mm;}
+  @top-right{content:var(--kitap-ust);font:7.5pt 'Segoe UI',Arial,sans-serif;color:#64748b;border-bottom:.5pt solid #94a3b8;padding-bottom:1.5mm;}
+  @bottom-left{content:"${SITE_ADRESI}";font:600 7.5pt 'Segoe UI',Arial,sans-serif;color:#991b1b;}
+  @bottom-right{content:counter(page);font:700 8.5pt 'Segoe UI',Arial,sans-serif;color:#0f172a;}}
+@page kapak{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{margin:0;background:#fff;color:#111827;font-family:Georgia,'Times New Roman',serif;font-size:9pt;line-height:1.42;}
+a{color:inherit;text-decoration:none;}
+.kapak{page:kapak;min-height:297mm;display:flex;flex-direction:column;page-break-after:always;break-after:page;background:#fff;}
+.kapak__bant{background:#14213d;color:#fff;padding:22mm 20mm 16mm;border-bottom:3mm solid #b91c1c;}
+.kapak__marka{font:700 12pt 'Segoe UI',Arial,sans-serif;letter-spacing:.04em;margin:0 0 14mm;}
+.kapak__marka span{color:#fca5a5;}
+.kapak__tur{font:600 9.5pt 'Segoe UI',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1;margin:0 0 4mm;}
+.kapak h1{font:700 26pt/1.15 Georgia,'Times New Roman',serif;margin:0 0 5mm;}
+.kapak__yol{font:10.5pt 'Segoe UI',Arial,sans-serif;color:#e2e8f0;margin:0;}
+.kapak__govde{padding:14mm 20mm 0;flex:1;}
+.kapak__govde h2{font:700 9.5pt 'Segoe UI',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#991b1b;margin:0 0 3mm;}
+.kapak__liste{list-style:none;margin:0 0 10mm;padding:0;font:10pt/1.5 'Segoe UI',Arial,sans-serif;}
+.kapak__liste li{display:flex;justify-content:space-between;gap:8mm;padding:1.6mm 0;border-bottom:.5pt solid #cbd5e1;}
+.kapak__liste span{color:#475569;white-space:nowrap;}
+.kapak__not{font:8.8pt/1.55 'Segoe UI',Arial,sans-serif;color:#334155;border-left:2.5pt solid #b91c1c;padding:1mm 0 1mm 4mm;margin:0 0 8mm;}
+.kapak__imza{margin:0;font:10pt/1.55 'Segoe UI',Arial,sans-serif;color:#0f172a;}
+.kapak__imza strong{display:block;font:700 12.5pt Georgia,'Times New Roman',serif;}
+.kapak__imza span{display:block;color:#475569;}
+.kapak__imza em{display:block;margin-top:3mm;font:italic 10.5pt Georgia,'Times New Roman',serif;color:#991b1b;}
+.kapak__alt{padding:8mm 20mm 14mm;border-top:.75pt solid #94a3b8;font:9pt 'Segoe UI',Arial,sans-serif;color:#334155;display:flex;justify-content:space-between;gap:6mm;flex-wrap:wrap;}
+.kapak__alt strong{font-size:13pt;color:#0f172a;letter-spacing:.02em;}
+.icindekiler{page-break-after:always;break-after:page;}
+.icindekiler h2{font:700 15pt 'Segoe UI',Arial,sans-serif;margin:0 0 5mm;padding-bottom:2mm;border-bottom:1.5pt solid #0f172a;}
+.icindekiler ol{margin:0 0 8mm;padding:0;list-style:none;counter-reset:bol;font:9.5pt/1.5 'Segoe UI',Arial,sans-serif;}
+.icindekiler li{counter-increment:bol;display:grid;grid-template-columns:8mm 1fr auto;gap:3mm;padding:1.6mm 0;border-bottom:.5pt dotted #94a3b8;}
+.icindekiler li::before{content:counter(bol);font-weight:700;color:#991b1b;}
+.icindekiler li span{color:#475569;white-space:nowrap;}
+.isaret-aciklama{font:8pt/1.6 'Segoe UI',Arial,sans-serif;color:#334155;display:flex;flex-wrap:wrap;gap:2mm 4mm;}
+.kitap-bolum{page-break-before:always;break-before:page;}
+.kitap-bolum:first-of-type{page-break-before:auto;break-before:auto;}
+.kitap-bolum__bas{border-top:3pt solid #14213d;border-bottom:.75pt solid #14213d;padding:3mm 0 2.5mm;margin:0 0 5mm;column-span:all;}
+.kitap-bolum__no{font:700 7.5pt 'Segoe UI',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#991b1b;margin:0 0 1mm;}
+.kitap-bolum__bas h2{font:700 14pt/1.25 Georgia,'Times New Roman',serif;margin:0 0 1.5mm;color:#0f172a;}
+.kitap-bolum__bas p{margin:0;font:7.8pt/1.45 'Segoe UI',Arial,sans-serif;color:#475569;}
+.kitap-metin{column-count:2;column-gap:9mm;column-rule:.5pt solid #94a3b8;column-fill:balance;}
+.mev-kisim{margin:4mm 0 2mm;padding:1.2mm 0;font:700 7.8pt 'Segoe UI',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#14213d;text-align:center;break-after:avoid;break-inside:avoid;}
+.mev-ust-baslik{margin:3mm 0 1.2mm;font:700 8.6pt 'Segoe UI',Arial,sans-serif;color:#991b1b;text-align:left;break-after:avoid;}
+.mev-madde{margin:0 0 2.6mm;}
+.mev-madde--kisa{break-inside:avoid;}
+.mev-madde p{margin:0 0 1.1mm;text-align:justify;hyphens:auto;orphans:2;widows:2;}
+.mev-madde__etiket{margin:0 0 .8mm;font:700 7pt 'Segoe UI',Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#64748b;}
+.mev-numara{font-weight:700;color:#0f172a;}
+.mev-degisiklik-not{color:#64748b;font:italic .86em 'Segoe UI',Arial,sans-serif;}
+.mev-v{padding:0 .5mm;border-radius:.6mm;}
+.mev-v--ceza{background:#fde9c4;border-bottom:.8pt solid #d97706;}
+.mev-v--para{background:#d6ebf7;border-bottom:.8pt solid #0369a1;}
+.mev-v--artirim{background:#fbd9d9;border-bottom:.8pt solid #b91c1c;}
+.mev-v--indirim{background:#d9f1df;border-bottom:.8pt solid #15803d;}
+.mev-v--sikayet{background:#e6dcf7;border-bottom:.8pt solid #6d28d9;}
+.mev-v--sure{background:#fff3b0;border-bottom:.8pt solid #a16207;}
+.mev-v--oran{background:#e2e8f0;border-bottom:.8pt solid #475569;}
+.uyari-kutu{border:.75pt solid #475569;background:#f8fafc;padding:3mm 4mm;font:9pt 'Segoe UI',Arial,sans-serif;}
+@media screen{
+  body{background:#e5e7eb;padding:10mm 0;}
+  .sayfa-ekrani{max-width:210mm;margin:0 auto;background:#fff;box-shadow:0 2px 14px rgba(15,23,42,.22);padding:14mm 14mm 16mm;}
+  .kapak{min-height:0;margin:0 auto 10mm;max-width:210mm;box-shadow:0 2px 14px rgba(15,23,42,.22);}
+  .kapak__alt{margin-top:auto;}
+}
+@media screen and (max-width:700px){.kitap-metin{column-count:1;}.kapak__bant,.kapak__govde,.kapak__alt{padding-inline:6mm;}.kapak h1{font-size:20pt;}}
+@media print{body{background:#fff;padding:0;}.sayfa-ekrani{padding:0;box-shadow:none;max-width:none;}.kapak{box-shadow:none;}}
+`;
+
+function cssMetinEsc(s: string): string {
+  return String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ');
+}
+
+function maddeHtmlUret(mad: MevzuatMaddeKaydi): string {
+  const fikralar = mad.fikralar ?? [];
+  const govde = fikralar.map((f) => `<p>${maddeMetniBicimle(f)}</p>`).join('');
+  const ilkMaddeNoVar = /^(?:Madde|Ek\s+Madde|Geçici\s+Madde|Mükerrer\s+Madde)\s+\S+\s*[–—-]/.test(fikralar[0] ?? '');
+  const etiket = ilkMaddeNoVar ? '' : `<p class="mev-madde__etiket">Madde ${esc(mad.no)}${mad.baslik && mad.baslik !== `Madde ${mad.no}` ? ` · ${esc(mad.baslik)}` : ''}</p>`;
+  const ust = (mad.ustBasliklar ?? []).map((b) => `<p class="mev-ust-baslik">${esc(b)}</p>`).join('');
+  const toplam = fikralar.reduce((t, f) => t + f.length, 0);
+  return `${ust}<article class="mev-madde${toplam < 900 ? ' mev-madde--kisa' : ''}" id="m-${esc(mad.id)}">${etiket}${govde}</article>`;
+}
+
 export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBaglam): string {
+  const tarih = baglam.tarih || new Date().toISOString().slice(0, 10);
+  const gTarih = tarih.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1');
+  const surum = baglam.surumNotu || '20.08.2025 PGM ilan sürümü';
+  const baslik = `${baglam.kategoriAd} · Sınav Mevzuat Kitabı`;
   if (!mevzuatlar.length) {
     return kabuk(`${baglam.kategoriAd} — Sınav Mevzuatı`, baglam, `<div class="uyari">Bu genel konu/kategori için doğrudan tanımlı mevzuat metni bulunmamaktadır.</div>`);
   }
-  const toplamMadde = mevzuatlar.reduce((t, m) => t + (m.maddeler?.length ?? m.maddeSayisi ?? 0), 0);
-  const rows = mevzuatlar
-    .map(
-      (m, i) => `<tr>
-        <td>${i + 1}</td>
-        <td><strong>${esc(m.kod)}</strong></td>
-        <td>${esc(m.ad)}</td>
-        <td>${esc(m.grup)}</td>
-        <td>${m.maddeler?.length ? `${m.maddeler.length} madde` : esc(m.surum)}</td>
-        <td><a href="${esc(m.mevzuatUrl || m.url)}" target="_blank" rel="noopener">${esc(m.mevzuatUrl || m.url)}</a></td>
-      </tr>`
-    )
+  const metinli = mevzuatlar.filter((m) => Array.isArray(m.maddeler) && m.maddeler.length > 0);
+  const toplamMadde = metinli.reduce((t, m) => t + (m.maddeler?.length ?? 0), 0);
+  const kapakListe = mevzuatlar
+    .map((m) => `<li><strong>${esc(m.ad)}</strong><span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'bağlantı'}</span></li>`)
+    .join('');
+  const tocListe = mevzuatlar
+    .map((m, i) => `<li><a href="#bolum-${i + 1}">${esc(m.ad)}</a><span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'yalnız bağlantı'}</span></li>`)
     .join('');
 
-  const tamMetinler = mevzuatlar
-    .filter((m) => Array.isArray(m.maddeler) && m.maddeler.length > 0)
-    .map((m) => {
-      const maddeHtml = (m.maddeler ?? [])
+  const bolumler = metinli
+    .map((m, i) => {
+      let sonKisim = '';
+      const maddeler = (m.maddeler ?? [])
         .map((mad) => {
-          const bas = mad.baslik && mad.baslik !== `Madde ${mad.no}` ? `Madde ${mad.no} · ${mad.baslik}` : `Madde ${mad.no}`;
-          const fks = (mad.fikralar ?? []).map((f) => `<p>${esc(f)}</p>`).join('');
-          return `<article class="mev-madde">
-            ${mad.kapsam ? `<p class="mev-madde__kapsam">${esc(mad.kapsam)}</p>` : ''}
-            <h3 class="mev-madde__baslik">${esc(bas)}</h3>
-            ${fks}
-          </article>`;
+          const kisim = mad.kapsam && mad.kapsam !== sonKisim ? `<p class="mev-kisim">${esc(mad.kapsam)}</p>` : '';
+          if (mad.kapsam) sonKisim = mad.kapsam;
+          return kisim + maddeHtmlUret(mad);
         })
         .join('');
-      return `<section class="mev-bolum" data-mev-kod="${esc(m.kod)}">
-        <div class="mev-bolum__bas">
-          <h2>${esc(m.kod)} · ${esc(m.ad)}</h2>
-          <p><strong>${m.maddeler?.length ?? 0} madde</strong> · Kaynak: <a href="${esc(m.mevzuatUrl || m.url)}" target="_blank" rel="noopener">${esc(m.mevzuatUrl || m.url)}</a> · Hazırlayan: <a href="https://gys.657.com.tr/">gys.657.com.tr</a></p>
-        </div>
-        ${maddeHtml}
+      return `<section class="kitap-bolum mev-bolum" id="bolum-${mevzuatlar.indexOf(m) + 1}" data-mev-kod="${esc(m.kod)}">
+        <header class="kitap-bolum__bas">
+          <p class="kitap-bolum__no">Bölüm ${i + 1}</p>
+          <h2>${esc(m.ad)}</h2>
+          <p>${m.maddeler?.length ?? 0} madde · Kaynak: ${esc(m.mevzuatUrl || m.url)}</p>
+        </header>
+        <div class="kitap-metin">${maddeler}</div>
       </section>`;
     })
     .join('');
 
-  const icerik = `
-    <div class="uyari"><strong>Baskıya Hazır Tam Metin Kitapçık:</strong> Bu kitapçık 20.08.2025 Adalet Bakanlığı PGM ilanı esas alınarak <strong>${esc(baglam.kategoriAd)}</strong> kategorisine göre süzülmüş <strong>${mevzuatlar.length} mevzuat</strong>${toplamMadde > 0 ? ` ve <strong>${toplamMadde.toLocaleString('tr-TR')} madde</strong> tam metnini` : ''} içerir. A4 yazıcı çıktısı almaya uygundur (<a href="https://657.com.tr/">657.com.tr</a> · <a href="https://gys.657.com.tr/">gys.657.com.tr</a>).</div>
-    <table>
-      <thead><tr><th>#</th><th>Kod</th><th>Mevzuat Adı</th><th>Grup</th><th>Kapsam</th><th>Resmî Mevzuat Bağlantısı</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    ${tamMetinler}`;
-  return kabuk(`${baglam.kategoriAd} — Tüm Sınav Mevzuatı Kitapçığı`, baglam, icerik);
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(baslik)} | ${SITE_ADI}</title>
+<style>:root{--kitap-ust:"${cssMetinEsc(baglam.kategoriAd)}";}${KITAP_CSS}</style>
+</head>
+<body>
+<section class="kapak">
+  <div class="kapak__bant">
+    <p class="kapak__marka">657.com.tr <span>|</span> GYS</p>
+    <p class="kapak__tur">Sınav Mevzuat Kitabı</p>
+    <h1>${esc(baglam.kategoriAd)}</h1>
+    <p class="kapak__yol">${esc(baglam.kategoriYol || baglam.kategoriAd)}</p>
+  </div>
+  <div class="kapak__govde">
+    <h2>Kitapta yer alan mevzuat</h2>
+    <ul class="kapak__liste">${kapakListe}</ul>
+    <p class="kapak__not">Bu kitap ${esc(surum)} esas alınarak kategoriye göre hazırlanmıştır${toplamMadde > 0 ? `; ${mevzuatlar.length} mevzuat ve ${toplamMadde.toLocaleString('tr-TR')} madde içerir` : ''}. Hükümlerin güncelliğini sınav öncesinde mevzuat.gov.tr üzerinden kontrol ediniz.</p>
+    <p class="kapak__imza"><strong>${esc(HAZIRLAYAN.ad)}</strong><span>${esc(HAZIRLAYAN.unvan)}</span><em>${esc(HAZIRLAYAN.dilek)}</em></p>
+  </div>
+  <div class="kapak__alt">
+    <span><strong>${SITE_ADRESI}</strong><br>Çıkmış sorular, konu çalışması ve deneme sınavları</span>
+    <span>Hazırlanma tarihi: ${esc(gTarih)}</span>
+  </div>
+</section>
+<main class="sayfa-ekrani">
+<section class="icindekiler">
+  <h2>İçindekiler</h2>
+  <ol>${tocListe}</ol>
+  <div class="isaret-aciklama"><strong>Renkli işaretler:</strong>
+    <mark class="mev-v mev-v--sure">süre</mark><mark class="mev-v mev-v--ceza">hapis</mark><mark class="mev-v mev-v--para">para cezası</mark><mark class="mev-v mev-v--artirim">artırım</mark><mark class="mev-v mev-v--indirim">indirim</mark><mark class="mev-v mev-v--oran">oran</mark><mark class="mev-v mev-v--sikayet">şikâyet</mark></div>
+</section>
+${bolumler}
+</main>
+</body>
+</html>`;
 }
 
 export function surelerTablosuHtml(sureler: SureKaydi[], baglam: BelgeBaglam): string {
