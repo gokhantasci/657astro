@@ -29,6 +29,8 @@ export interface GysSoru {
   dogru: string[];
   yanlis: string[];
   aciklama: string;
+  pasif?: boolean;
+  guven?: number;
   dogruGerekce?: string;
   yanlisGerekceler?: Record<string, string>;
 }
@@ -186,7 +188,7 @@ export function soruyuHazirla(
 /** Ünvanın sorumlu olduğu bölümlere göre tek soru havuzundan soruları süzer. */
 export function unvanSorulari(unvan: GysUnvan, tumSorular: readonly GysSoru[]): GysSoru[] {
   const bolumSet = new Set(unvan.bolumler);
-  return tumSorular.filter((s) => bolumSet.has(s.bolum));
+  return tumSorular.filter((s) => !s.pasif && bolumSet.has(s.bolum));
 }
 
 /**
@@ -303,7 +305,7 @@ export function dugumSorulari(dugum: GysAgacDugum, tumSorular: readonly GysSoru[
     d.cocuklar?.forEach(kapsamiTopla);
   }
   kapsamiTopla(dugum);
-  return tumSorular.filter((s) => bolumler.has(s.bolum) || kimlikler.has(s.id));
+  return tumSorular.filter((s) => !s.pasif && (bolumler.has(s.bolum) || kimlikler.has(s.id)));
 }
 
 export function dugumBul(kok: GysAgacDugum, id: string): GysAgacDugum | undefined {
@@ -347,5 +349,5 @@ export function sonsuzSonrakiSoru(
 /** Konunun yalnız tanımlı çalışma bölümlerine ait soruları döndürür; konu dışı sızıntıyı önler. */
 export function konuSorulariniBul(k: { bolumler: string[]; anahtarlar?: string[] }, tumSorular: readonly GysSoru[]): GysSoru[] {
   const bolumSet = new Set(k.bolumler);
-  return tumSorular.filter((s) => bolumSet.has(s.bolum));
+  return tumSorular.filter((s) => !s.pasif && bolumSet.has(s.bolum));
 }

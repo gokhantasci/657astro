@@ -53,6 +53,9 @@
      - Sıfat/zarf sınır belirteçleri: `__en az__`, `__en çok__`, `__en fazla__`, `__en geç__`, `__azami__`, `__asgari__`, `__sırasıyla__`, `__yalnızca__`, `__hariç__`
 4. **Resmîyet Yasakları (Asla Kullanılmaz):**
    - Emoji, ünlem (`!`), renkli/neon işaretleme, TÜMÜ BÜYÜK HARF bağırması (`YANLIŞTIR`), gayriresmî sohbet dili, **"Hepsi" / "Hiçbiri" / "Yukarıdakilerin hepsi"** şıkları, sonu `:` ile biten yarım kalmış soru cümleleri **kesinlikle yasaktır**.
+5. **Madde Numarası / Geçici Madde Ezberine Dayalı Bağlamsız Soru Yasağı:**
+   - Hiçbir soru, adayı **madde veya geçici madde numarasını ezbere bilmeye** zorlayamaz. *"X sayılı Kanun m. Geçici Madde 2 hükmüne göre aşağıdaki ifadede boş bırakılan yere hangisi gelmelidir?"* deyip devamında konusu belirsiz kırpılmış bir alıntı (`“Kararın Resmî Gazete’de yayımlanmasından başlayarak [___] sonra”`) vermek **kesinlikle yasaktır**; çünkü aday *"hangi karar, hangi geçiş hükmü, hangi yargılama/işlem?"* sorularının cevabını Geçici Madde 2'nin başlığını ezbere bilmeden anlayamaz.
+   - Her soruda **hukuki konu, işlem, merci ve bağlam** soru metninin içinde (cevabı ele vermeden) açıkça yazmalıdır. Tarihî geçiş hükümleri (`Geçici Madde`) yürürlükteki kalıcı kurallar yerine kör boşluk doldurma sorusu yapılamaz; sınav kapsamıyla doğrudan ilgili ve güncel bir geçici madde sorulacaksa dahi hükmün ne hakkında olduğu soru kökünde/öncülünde eksiksiz anlatılır.
 
 ---
 
@@ -286,14 +289,81 @@ Tek bir madde okunduğunda ajanın çıkardığı **tam soru seti**:
 
 ---
 
+### Örnek 8 — Bağlamsız Madde / Geçici Madde Ezberi Yasağı (`HATALI` vs. `DOĞRU`)
+
+**HATALI ÖRNEK (YASAK):**
+> *Soru:* `2577 sayılı İdari Yargılama Usulü Kanunu m.Geçici Madde 2 hükmüne göre aşağıdaki ifadede boş bırakılan yere hangisi gelmelidir?`
+> `“Kararın Resmî Gazete’de yayımlanmasından başlayarak [___] sonra”`
+
+**Neden kesinlikle hatalıdır?**
+1. **Madde numarası ezberi dayatır:** Aday bu cümleden *"hangi karar, hangi geçiş süreci, idari yargıdaki hangi işlem?"* sorularının cevabını göremez. Doğru yanıtlayabilmek için `2577 s.K. Geçici Madde 2`'nin konusunu madde numarasından ezbere hatırlamak zorunda kalır.
+2. **Kırpılmış ve kopuk cümledir:** Tek başına `"Kararın Resmî Gazete'de yayımlanmasından başlayarak ... sonra"` ibaresi cümle bütünlüğü ve hukuki anlam taşımaz; neyin kararından söz edildiği gizlenmiştir.
+3. **Eski biçim ve tarihî geçiş hükmüdür:** Kalıcı ve sınava esas yürürlük hükümleri yerine işlevini tamamlamış geçiş maddelerinden kör boşluk üretilmemelidir; ayrıca `[___]` ve sonda kökü koyulmamış yapı ÖDSGM standardına aykırıdır.
+
+**DOĞRU ÖRNEK (Konusu ve Hukuki İşlemi Açık Soru):**
+> 2577 sayılı İdari Yargılama Usulü Kanunu’na göre, idari yargıda genel dava açma süresi özel kanunlarda ayrı süre gösterilmeyen hâllerde Danıştay ve idare mahkemelerinde - - - - gün, vergi mahkemelerinde ise - - - - gündür.
+> **Bu hükümde boş bırakılan yerlere aşağıdakilerden hangisi __sırasıyla__ getirilmelidir?**
+> *(Not: Eğer bir geçici maddenin yürürlükte kalan önemli bir kuralı gerçekten sorulacaksa dahi, o geçici maddenin hangi konuya ilişkin olduğu ve kararın hangi merciin/işlemin kararı olduğu soru öncülünde eksiksiz yazılır.)*
+
+---
+
 ## 6. Ajan İnceleme Stüdyosu (`local-inceleme/`) İçin Doğrulama Kontrol Listesi
 
 Yerel kuyruktan (`local-inceleme/ajan-kuyruk.json`) bir **soru**, **süre/kısa not**, **hatırlatma kartı** veya **ceza** kaydı geldiğinde ajan şu 8 adımı uygular:
 1. Kaydın `mevzuatUrl` adresinden (`mevzuat.gov.tr`) ilgili maddeyi **canlı çekip** kelime kelime karşılaştır.
-2. Soru bağlamı açık mı? ("Yetkili merci" veya "bu süre" belirsizse hangi kanun, hangi işlem ve hangi merci olduğu mutlaka soru metnine eklenecek.)
+2. Soru bağlamı açık mı? ("Yetkili merci", "bu süre", "kararın..." gibi ifadeler veya yalnız madde / `Geçici Madde` numarasına yaslanan bağlamsız alıntılar kesinlikle düzeltilir; hangi kanun, hangi hukuki işlem, hangi konu ve hangi merci olduğu cevabı ele vermeden soru metnine yazılır.)
 3. `dogru[]` içindeki **her** şık güncel kanuna göre kesin doğru mu? `yanlis[]` içindeki **hiçbir** şık kazara doğru olabilecek muğlaklık taşıyor mu?
 4. Şıklar birbirine **tür, uzunluk, kip ve üslup** bakımından simetrik mi? ("Hepsi / Hiçbiri" yok mu?)
 5. Soru kökü 30.11.2025 ÖDSGM standardındaki **resmî üslup ve koyu/altı çizili (`**...**`, `__...__`)** vurgulara uygun mu?
 6. `maddeler` dizisi soruda atıf yapılan **tüm** kanun ve madde numaralarını içeriyor mu?
 7. `mevzuatAlinti` birebir yürürlükteki fıkra metnini ve `aciklama` neden doğru/yanlış olduğunu açıkça yazıyor mu?
 8. Eğer aynı maddeden henüz çıkarılmamış önemli hükümler (ör. süre, istisna, sayma, çoklu boşluk) varsa aynı kalıplarla ek sorular türet.
+9. **Önceki Notları Oku ve Üstünü Çiz (`notGecmisi`):** İncelemeye giren kayıtta önceki kullanıcı veya ajan notları varsa tamamını oku. Değerlendirme ve düzeltmeni yaparken çözdüğün her eski notu `cozuldu: true` (ve `~~eski not~~`) biçiminde üstünü çizerek çözüm ajanı, tarih ve kısa çözüm özetiyle kaydet; böylece soruyu yeniden denetleyen sonraki ajanlar zinciri eksiksiz görür.
+
+---
+
+## 7. Psikometrik, AÖF, ÖSYM (İcra Müdürlüğü) ve MEB (GYS) Soru Kalite ve Skorlama Standardı
+
+1. **Akademik ve Sınav Kurumu Temeli:**
+   - **Akademik İlke (Haladyna, Downing & Rodriguez 2002/2013 & Bloom Taksonomisi):** Soru kökü kendi başına tam bir problem sunmalı (öncül okumadan anlaşılabilmeli); çift olumsuz (*"olmayan ... değildir"*), sözcük/ek ipucu (tüm şıklarda yinelenen ön ek veya kökteki nadir kelimelerin yalnız doğru şıkta tekrarı) ve uzunluk/kesinlik (`yalnızca`, `hiçbir`) ipuçları temizlenmeli; sorular yalnızca saf `hatırlama` değil `kavrama` ve `uygulama/vaka` düzeylerini de ölçmelidir.
+   - **Açıköğretim (AÖF) Ölçütleri:** Net kavramsal sınır, tür/dilbilgisi/uzunluk bakımından homojen 4 çeldirici, gereksiz dolgu metninden arınmış öz kök.
+   - **ÖSYM (İcra Müdürlüğü) Ölçütleri:** Kısa kalem/adliye/icra olay örgüsü (`vaka-yorum`), çok maddeli çapraz karşılaştırma (`capraz-madde`), sıralı gerçekçi sayı/süre çeldiricileri (`15 gün / 30 gün / 1 ay`) ve `I–II–III` öncül kombinasyonları.
+   - **MEB (ÖDSGM Görevde Yükselme) Ölçütleri:** Resmî `- - - -` boşluk, `**koyu**` soru kökü ve `__altı çizili__` olumsuz/sınır (`__yanlıştır__`, `__sayılmamıştır__`, `__en az__`, `__sırasıyla__`) tipografisi.
+
+2. **100 Puanlık Ağırlıklı Güven Rubriği (`rubrik`):**
+   - **Mevzuat Doğruluğu ve Güncellik (35 puan):** `mevzuat.gov.tr` yürürlük metnine birebir uyum, mülga/iptal hüküm olmaması.
+   - **Kök, Bağlam ve Bilişsel Düzey (25 puan):** Bağlamsız madde/`Geçici Madde` ezberi olmaması, kanun/işlem/merci netliği, çift olumsuzsuz Türkçe.
+   - **Çeldirici Kalitesi ve İpucu Yokluğu (25 puan):** En az 4 homojen, inandırıcı ama kesin yanlış çeldirici; uzunluk, biçim ve sözcük ipucunun olmaması.
+   - **ÖDSGM Tipografi ve İzlenebilirlik (15 puan):** `- - - -`, `**...**`, `__...__`, `madde`, `maddeler[]`, `mevzuatAlinti` ve açıklayıcı `aciklama`.
+
+3. **%85 Güven Eşiği, Otomatik Ajan Kuyruğu ve Pasifleştirme Kuralı:**
+   - Güven puanı **`< 85`** olan her kayıt **otomatik olarak ajan inceleme kuyruğuna** (`durum: 'ajan_kuyruk'`) gönderilir.
+   - Güven puanı **`85` ve üzerine çıkmayan** GYS soruları veri havuzunda **`pasif: true`** olarak işaretlenir; derleme/paketleme ve sınav motoru bu soruları süzerek **kullanıcıya göstermez** (`guven >= 85` sağlanıp onaylanana dek yayına alınmaz).
+4. **Mevzuat Dışı Ortak / Ders Kitabı Soruları (`dogrulama: "mevzuat-disi"`):**
+   - **Atatürk İlkeleri ve İnkılap Tarihi** (`ortak:inkilap-guvenlik`), **Türkçe / Dil Bilgisi** (`ortak:turkce-yazisma` içinde yazışma yönetmeliğine dayanmayan dil soruları), **Halkla İlişkiler** (`ortak:halkla-iliskiler`) ve **ÜDS mesleki/akademik dersler** (`uds:*`) mevzuata değil MEB/AÖF/TDK/akademik ders kitaplarına dayanır.
+   - Bu sorular `mevzuat.gov.tr` bağlantısı, `maddeler[]`, `mevzuatAlinti` veya soruda kanun adı geçmemesi nedeniyle **asla puan kırılmaz (`K7`/`K10`/`K12` uygulanmaz)**; doğrulukları ders kitabı ve Haladyna/AÖF/ÖSYM/MEB kök-çeldirici kalitesine göre puanlanır.
+5. **%85 ve Üzerindeki Sorularda da Doğru/Yanlış Şık Önerisi ve Gerekçe Kuralı:**
+   - Güven puanı **`85` ve üzerinde** olup aktif kalan sorularda dahi ajan incelemesini yalnız "kusursuz" diyerek geçiştirmez; kombinatoryal havuzu zenginleştirmek ve çeldirici gücünü artırmak için uygun olan sorularda **`oneri.sikOnerileri`** (`hedef: "dogru:yeni"`, `"yanlis:yeni"` veya mevcut şık) üzerinden **yeni doğru veya yanlış şık önerileri sunup hukuki/ders kitabı gerekçesini** açıkça yazar.
+
+---
+
+## 8. Kartlar, Şifreler, Süreler / Kısa Notlar ve Cezalar Standardı (%85 Pasifleştirme Dâhil)
+
+Adayların ayrıca kanun metnine bakmasına gerek kalmadan tek başına öğrenmesini sağlamak için yardımcı çalışma havuzları şu zorunlu açıklayıcılık kurallarına tabidir:
+
+1. **Süreler ve Kısa Notlar (`gys-sureler.json` — `sure`):**
+   - `konu` alanı kanunu, hukuki işlemi ve ilgili mercii açıkça ifade etmelidir (en az `30` karakter; bağlamsız `Geçici Madde` veya kırpılmış ibare yasaktır).
+   - `sure` ve `birim` canlı `mevzuat.gov.tr` metniyle birebir uyumlu olmalıdır (`7499 s.K.` gibi değişiklikler dâhil).
+   - `baslangic` sürenin tam olarak hangi andan (*tebliğ, öğrenme, karar, tefhim*) başladığını açıkça belirtmelidir.
+   - `istisna` varsa özel istisna/uzatma hükmünü, yoksa *"Özel istisna öngörülmemiştir"* şeklinde durumu açıklamalıdır.
+   - `madde` ve doğrudan `mevzuat.gov.tr/mevzuat?...` bağlantısı zorunludur.
+2. **Hatırlatma Kartları ve Şifreler (`gys-kartlar.json` — `kart`):**
+   - `baslik` ve `ipucu` açık, resmî ve akılda kalıcı olmalıdır.
+   - `acilim` yalnızca kuru kısaltma listesi değil, her harfin veya maddenin anlamını/işlevini açıklayan anlaşılır bir özet olmalıdır (en az `45` karakter).
+   - `sinir` kartın hangi durumda geçerli olduğunu, istisnalarını ve sınavda karıştırılan noktaları/tuzakları açıklamalıdır (en az `25` karakter).
+   - Mevzuat kartlarında `kaynak` + doğrudan `mevzuat.gov.tr` bağlantısı zorunludur; İnkılap Tarihi, Halkla İlişkiler ve dil bilgisi kartları `mevzuat-disi` ders kitabı kaynağına göre değerlendirilir.
+3. **Cezalar ve Yaptırımlar (`gys-cezalar.json` — `ceza`):**
+   - `fiil` (en az `30` karakter) ve `kosul` (en az `20` karakter) suç/kabahat/disiplin eylemini net açıklamalıdır.
+   - `yaptirimTuru`, `altUstSinir`, `birlikteAlternatif`, `madde` ve doğrudan `mevzuat.gov.tr` bağlantısı yürürlükteki metinle birebir tutarlı olmalıdır.
+4. **%85 Güven Eşiği ile Otomatik Pasifleştirme:**
+   - Sorularda olduğu gibi **kartlar, şifreler, süreler/kısa notlar ve cezalar** da `kurallar.mjs` + denetim ajanlarınca `100` üzerinden puanlanır. Puanı **`< 85`** kalan kayıtlar otomatik olarak `ajan_kuyruk` kuyruğuna alınır, kaynak JSON dosyasında **`pasif: true`** işaretlenir ve kullanıcı arayüzlerinden (`GysSayfa.astro`, `GysKategoriAraclari.astro`) gizlenir.

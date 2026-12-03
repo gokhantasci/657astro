@@ -70,6 +70,8 @@ export interface BelgeBaglam {
   kategoriYol: string;
   tarih?: string;
   surumNotu?: string;
+  /** Sınav Mevzuat Kitabı gövde yazı boyutu (punto, 7.5–13, varsayılan 9). */
+  yaziBoyutuPt?: number;
 }
 
 const esc = (s: string) =>
@@ -196,7 +198,11 @@ const KITAP_CSS = `
 @page kapak{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none}@bottom-right{content:none}}
 *{box-sizing:border-box;}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-body{margin:0;background:#fff;color:#111827;font-family:Georgia,'Times New Roman',serif;font-size:9pt;line-height:1.42;}
+body{margin:0;background:#fff;color:#111827;font-family:Georgia,'Times New Roman',serif;font-size:var(--kitap-boyut,9pt);line-height:1.42;}
+.kitap-arac{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#0f172a;color:#f8fafc;font:600 12.5px 'Segoe UI',Arial,sans-serif;border-bottom:2px solid #b91c1c;}
+.kitap-arac button{border:1px solid #475569;background:#1e293b;color:#f8fafc;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;}
+.kitap-arac button:hover{background:#334155;}
+.kitap-arac span{color:#cbd5e1;font-variant-numeric:tabular-nums;}
 a{color:inherit;text-decoration:none;}
 .kapak{page:kapak;min-height:297mm;display:flex;flex-direction:column;page-break-after:always;break-after:page;background:#fff;}
 .kapak__bant{background:#14213d;color:#fff;padding:22mm 20mm 16mm;border-bottom:3mm solid #b91c1c;}
@@ -255,7 +261,7 @@ a{color:inherit;text-decoration:none;}
   .kapak__alt{margin-top:auto;}
 }
 @media screen and (max-width:700px){.kitap-metin{column-count:1;}.kapak__bant,.kapak__govde,.kapak__alt{padding-inline:6mm;}.kapak h1{font-size:20pt;}}
-@media print{body{background:#fff;padding:0;}.sayfa-ekrani{padding:0;box-shadow:none;max-width:none;}.kapak{box-shadow:none;}}
+@media print{.kitap-arac{display:none !important;}body{background:#fff;padding:0;}.sayfa-ekrani{padding:0;box-shadow:none;max-width:none;}.kapak{box-shadow:none;}}
 `;
 
 function cssMetinEsc(s: string): string {
@@ -276,6 +282,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
   const tarih = baglam.tarih || new Date().toISOString().slice(0, 10);
   const gTarih = tarih.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1');
   const surum = baglam.surumNotu || '20.08.2025 PGM ilan sürümü';
+  const boyutPt = Math.min(13, Math.max(7.5, Number(baglam.yaziBoyutuPt) || 9));
   const baslik = `${baglam.kategoriAd} · Sınav Mevzuat Kitabı`;
   if (!mevzuatlar.length) {
     return kabuk(`${baglam.kategoriAd} — Sınav Mevzuatı`, baglam, `<div class="uyari">Bu genel konu/kategori için doğrudan tanımlı mevzuat metni bulunmamaktadır.</div>`);
@@ -316,9 +323,15 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(baslik)} | ${SITE_ADI}</title>
-<style>:root{--kitap-ust:"${cssMetinEsc(baglam.kategoriAd)}";}${KITAP_CSS}</style>
+<style>:root{--kitap-ust:"${cssMetinEsc(baglam.kategoriAd)}";--kitap-boyut:${boyutPt}pt;}${KITAP_CSS}</style>
 </head>
 <body>
+<div class="kitap-arac" role="region" aria-label="Yazı boyutu ve yazdırma">
+  <span>Metin boyutu: <strong id="k-pt">${boyutPt}</strong> pt</span>
+  <button type="button" onclick="(function(){var p=Math.max(7.5,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kitap-boyut'))-.5);document.documentElement.style.setProperty('--kitap-boyut',p+'pt');document.getElementById('k-pt').textContent=p;})()">A−</button>
+  <button type="button" onclick="(function(){var p=Math.min(13,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kitap-boyut'))+.5);document.documentElement.style.setProperty('--kitap-boyut',p+'pt');document.getElementById('k-pt').textContent=p;})()">A+</button>
+  <button type="button" onclick="window.print()">Yazdır / PDF</button>
+</div>
 <section class="kapak">
   <div class="kapak__bant">
     <p class="kapak__marka">657.com.tr <span>|</span> GYS</p>

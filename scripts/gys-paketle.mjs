@@ -10,11 +10,13 @@ const soruDosyalari = fs
   .filter((f) => /^gys-sorular.*\.json$/.test(f))
   .sort();
 
-const sorular = soruDosyalari.flatMap((f) =>
+const tumSorular = soruDosyalari.flatMap((f) =>
   JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8')),
 );
+const sorular = tumSorular.filter((s) => !s?.pasif);
+const pasifSayisi = tumSorular.length - sorular.length;
 
 fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
 fs.writeFileSync(OUT_FILE, JSON.stringify(sorular), 'utf8');
 const kb = (fs.statSync(OUT_FILE).size / 1024).toFixed(1);
-console.log(`[gys-paketle] ${soruDosyalari.length} paket, ${sorular.length} soru -> ${OUT_FILE} (${kb} KB)`);
+console.log(`[gys-paketle] ${soruDosyalari.length} paket, ${sorular.length} aktif soru (${pasifSayisi} pasif elendi) -> ${OUT_FILE} (${kb} KB)`);
