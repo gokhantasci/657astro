@@ -3,6 +3,7 @@ import GysIcerik from '../../../components/GysIcerik.astro';
 import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
 import GysKategoriIstatistik from '../../../components/GysKategoriIstatistik.astro';
 import GysKategoriYontemleri from '../../../components/GysKategoriYontemleri.astro';
+import GysResmiKitapciklar from '../../../components/GysResmiKitapciklar.astro';
 import { dugumBolumleri, dugumSorulari, dugumYolu, havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
 import { yolAnahtari } from '../../../lib/gys-kategori';
 import {
@@ -125,6 +126,7 @@ const jsonLd = anaSayfa ? [
       </section>
     )}
       {aciklama && <p class="gys-ipucu">{aciklama}</p>}
+      {anaSayfa && <GysResmiKitapciklar kategori={sinav.id} />}
       {secimler.length === 0 && (
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-baslat">
           <div class="gys-kart__bas">
