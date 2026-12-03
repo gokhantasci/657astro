@@ -2,6 +2,9 @@
 
 GitHub Pages yayını için uygulanan Cloudflare kuralları. DNS ve Worker uygulaması 04.11.2026, HTML ve canlı veri önbellek düzeltmesi 05.11.2026 tarihinde yapıldı. Yol haritası maddeleri: [P0-1, P0-3, P0-5](seo-aio-geo-aeo-denetimi-20261103.md#6-yol-haritası) ve paylaşılabilir hesap adresleri.
 
+> `onparmak.657.com.tr` ve `gys.657.com.tr` alt alan adları 03.12.2026'da ayrı bir
+> kenar hızlandırma Worker'ına alındı: [alt-alan-hizlandirma.md](alt-alan-hizlandirma.md).
+
 ## Neden tek bir Worker
 
 GitHub Pages yeniden yazma (rewrite) yapamaz ve gerçek 301 veremez. Gereken işler şunlar:

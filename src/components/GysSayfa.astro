@@ -6,14 +6,13 @@
 // envanter docs/gys-v6-faz0-analiz.md.
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import GysSoruHazirlamaRehberi from './GysSoruHazirlamaRehberi.astro';
-import kartlar from '../data/gys-kartlar.json';
-import sureler from '../data/gys-sureler.json';
 import mufredat from '../data/gys-mufredat.json';
 import agac from '../data/gys-agac.json';
 import konular from '../data/gys-konular.json';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import { GYS_MARKA, gysAltNav, gysNav, gysSorular, gysUrl } from '../lib/gys-yayin';
 import { gysHavuzYolu } from '../lib/gys-havuz-yayini';
+import { gysAgacYolu, gysBelgeYolu } from '../lib/gys-gomulu-veri';
 import { agaciDogrula } from '../lib/gys-kategori';
 import type { GysAgacDugum } from '../lib/gys-motor';
 import '../styles/gys.css';
@@ -130,17 +129,18 @@ const jsonLd = [
     <span class="gys-secim-btn__ad" data-gys-secim-ad>Sınav seç</span><span aria-hidden="true"> ▾</span>
   </button>
 
-  <link rel="preload" as="fetch" crossorigin="anonymous" href={gysHavuzYolu} />
+  <link slot="preload" rel="preload" as="fetch" type="application/json" crossorigin="anonymous" href={gysHavuzYolu} />
   <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={baslangic} data-gys-sorular-url={gysHavuzYolu}>
     <script id="gys-mufredat-veri" type="application/json" set:html={JSON.stringify(mufredat)}></script>
-    <script id="gys-agac-veri" type="application/json" set:html={JSON.stringify(agac)}></script>
+    <script id="gys-agac-veri" type="application/json" data-kaynak={gysAgacYolu} is:inline></script>
     <script id="gys-konular-veri" type="application/json" set:html={JSON.stringify(konular)}></script>
-    <script id="gys-belge-veri" type="application/json" set:html={JSON.stringify({ kartlar: kartlar.filter((x) => !(x as { pasif?: boolean }).pasif), sureler: sureler.filter((x) => !(x as { pasif?: boolean }).pasif) }).replace(/</g, '\\u003c')}></script>
+    <script id="gys-belge-veri" type="application/json" data-kaynak={gysBelgeYolu} is:inline></script>
     <script id="gys-yol-meta" type="application/json" set:html={JSON.stringify(yolMeta)}></script>
 
     <p class="gys-bant" data-gys-soru-yukleme-hatasi role="alert" hidden>
       Soru havuzu yüklenemedi. <a href="">Sayfayı yenile</a>
     </p>
+    <p class="gys-bant gys-bant--bilgi" data-gys-soru-yukleniyor role="status" hidden>Soru havuzu yükleniyor…</p>
     <p class="gys-bant" data-gys-cevrimdisi role="status" hidden>
       Çevrimdışısın. Sorular ve mevzuat son açılıştaki kopyadan gösteriliyor ve güncel olmayabilir; resmî metni çevrim içiyken mevzuat.gov.tr bağlantısından kontrol et.
     </p>

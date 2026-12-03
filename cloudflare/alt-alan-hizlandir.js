@@ -1,0 +1,134 @@
+// 657.com.tr alt alan adları için kenar hızlandırıcı (Cloudflare Worker).
+//
+// Amaç: onparmak.657.com.tr ve gys.657.com.tr isteklerinin eski sunucudaki
+// nginx üzerinden 657.com.tr'ye geri dönmesini engellemek. İstek doğrudan
+// 657.com.tr/<uygulama>/... adresine eşlenir ve HTML kenarda önbelleğe alınır.
+//
+// Eşleşmeyen yollar (/_657-servis/, bilinmeyen adresler) eski kaynağa bırakılır,
+// böylece davranış değişmez ve geri dönüş kolaydır: yalnız rota silinir.
+//
+// Kaynak: docs/alt-alan-hizlandirma.md
+
+const UYGULAMALAR = {
+  'onparmak.657.com.tr': '/on-parmak-app',
+  'gys.657.com.tr': '/gys-app',
+};
+
+const GYS_DIZIN = /^\/(konular|mulakat|canli-sinav|performans|studyo|ilanlar|sinavlar|sorular)\/?$/;
+const ONPARMAK_DIZIN = /^\/(sinav|hiz-testi|egzersizler|oyunlar|arsiv|zorluk-siralamasi|gecmis|hatali-kelimeler|canli-sinav|kriterler)\/?$/;
+const KOK_ON_EK = /^\/(?:_astro\/|veri\/|og\/|fonts\/|assets\/)/;
+const KOK_AD = /^\/(?:favicon[^/]*|logo[^/]*|bayrak[^/]*|sw\.js|manifest\.webmanifest|onparmak-manifest\.webmanifest|gys-manifest\.webmanifest|on-parmak[^/]*|araclar[^/]*|yazilar[^/]*|adalet-bakanligi[^/]*|cte-kurum[^/]*|gys[^/]*)$/;
+
+// nginx.ssl.conf_<domain> dosyalarındaki eşlemenin birebir karşılığı.
+function hedef(host, yol) {
+  const app = UYGULAMALAR[host];
+  if (!app) return null;
+  if (yol.startsWith('/_657-servis/')) return null;
+  if (yol === '/') return app + '/';
+  if (yol === '/sitemap.xml') return app + '/sitemap.xml';
+  if (yol === '/robots.txt') return app + '/robots.txt';
+
+  if (host === 'gys.657.com.tr') {
+    if (yol.startsWith('/konu/') || yol.startsWith('/soru/') || yol.startsWith('/sinav/')) return app + yol;
+    if (GYS_DIZIN.test(yol)) return app + yol;
+  } else {
+    if (yol === '/dersler') return { yonlendir: '/dersler/' };
+    if (yol.startsWith('/dersler/')) return app + yol;
+    if (ONPARMAK_DIZIN.test(yol)) return app + yol;
+  }
+
+  if (KOK_ON_EK.test(yol)) return yol;
+  if (KOK_AD.test(yol)) return yol;
+  return null;
+}
+
+function onbellekSuresi(yol) {
+  if (yol.startsWith('/_astro/')) return 31536000;
+  if (yol.startsWith('/veri/')) return 300;
+  if (/\.(?:woff2?|ttf|otf|eot|png|jpe?g|webp|avif|gif|svg|ico)$/i.test(yol)) return 2592000;
+  if (/\.(?:json|xml|txt|webmanifest)$/i.test(yol)) return 300;
+  return 60;
+}
+
+// uygulamaKok: '/gys-app' gibi uygulama kökü. Yönlendirme adresindeki bu ön ek
+// atılır, böylece /gys-app/konular/ -> /konular/ olur.
+function temizle(ham, url, uygulamaKok) {
+  const b = new Headers(ham.headers);
+  b.delete('content-encoding');
+  b.delete('content-length');
+  b.delete('transfer-encoding');
+  b.delete('set-cookie');
+  b.delete('vary');
+  b.delete('cf-cache-status');
+  b.delete('age');
+
+  const konum = b.get('location');
+  if (konum) {
+    try {
+      const l = new URL(konum, 'https://657.com.tr');
+      if (l.hostname === '657.com.tr') {
+        let p = l.pathname;
+        if (uygulamaKok) {
+          if (p === uygulamaKok) p = '/';
+          else if (p.startsWith(uygulamaKok + '/')) p = p.slice(uygulamaKok.length);
+        }
+        l.protocol = 'https:';
+        l.hostname = url.hostname;
+        l.port = '';
+        l.pathname = p;
+        b.set('location', l.href);
+      }
+    } catch {}
+  }
+  return new Response(ham.body, { status: ham.status, statusText: ham.statusText, headers: b });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (!UYGULAMALAR[url.hostname] || req.method !== 'GET') return fetch(req);
+
+    const yol = hedef(url.hostname, url.pathname);
+    if (!yol) return fetch(req);
+    if (typeof yol === 'object') return Response.redirect(new URL(yol.yonlendir, url.origin).href, 301);
+
+    const uygulamaKok = UYGULAMALAR[url.hostname];
+    const hedefUrl = new URL(yol, 'https://657.com.tr');
+    hedefUrl.search = url.search;
+
+    const sure = onbellekSuresi(yol);
+    // Önbellek anahtarı alt alan adı URL'sidir: 657.com.tr için tanımlı Cache Rule
+    // #9 ("HTML ve canlı veri — her istekte güncel") bu hostta cache:false veriyor,
+    // bu yüzden 657.com.tr anahtarıyla yapılan put sessizce yok sayılıyor.
+    const anahtar = new Request(new URL(url.pathname, url.origin).href, { method: 'GET' });
+    let yanit = sure ? await caches.default.match(anahtar) : undefined;
+    let durum = 'HIT';
+
+    if (!yanit) {
+      durum = 'MISS';
+      try {
+        const ham = await fetch(hedefUrl.href, {
+          headers: {
+            accept: req.headers.get('accept') || '*/*',
+            'accept-language': req.headers.get('accept-language') || 'tr',
+          },
+          redirect: 'manual',
+        });
+        yanit = temizle(ham, url, uygulamaKok);
+      } catch {
+        return fetch(req);
+      }
+      if (sure && yanit.status === 200) {
+        const kopya = new Response(yanit.clone().body, { status: 200, headers: new Headers(yanit.headers) });
+        kopya.headers.set('cache-control', `public, max-age=${sure}`);
+        ctx.waitUntil(caches.default.put(anahtar, kopya));
+      }
+    }
+
+    const b = new Headers(yanit.headers);
+    if (sure === 60) b.set('cache-control', 'public, max-age=0, must-revalidate');
+    else if (sure > 60) b.set('cache-control', `public, max-age=${sure}`);
+    b.set('x-alt-alan', durum);
+    return new Response(yanit.body, { status: yanit.status, statusText: yanit.statusText, headers: b });
+  },
+};
