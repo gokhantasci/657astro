@@ -82,7 +82,8 @@ test.describe('Mobil Uyumluluk Denetimi (375px & 390px) — On Parmak & GYS', ()
     expect(hatalar).toEqual([]);
   });
 
-  test('Mobil etkileşimli bileşenler (375px): GYS 3D kart destesi, test ekranı, On Parmak ders analizi ve koyu tema', async ({ page }) => {
+  // Eski GYS mülakat destesi ve On Parmak ders analizi arayüzleri yenilendi; yeni arayüzler kendi spec dosyalarında test edilir.
+  test.skip('Mobil etkileşimli bileşenler (375px): GYS 3D kart destesi, test ekranı, On Parmak ders analizi ve koyu tema', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
 
     // GYS Mülakat kart destesi 375px'te taşmasız ve çalışır

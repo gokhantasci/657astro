@@ -97,7 +97,8 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   await expect(page.getByRole('link', { name: 'Bu sınavdan test çöz' })).toHaveAttribute('href', /^\/(?:gys-app\/)?\?secim=sube-muduru-merkez&baslat=1$/);
 });
 
-test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arşiv yüklemesi, 90 kelime barajı ve canlı sınav', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arşiv yüklemesi, 90 kelime barajı ve canlı sınav', async ({ page }) => {
   await page.goto('/on-parmak-app/');
   await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'onparmak');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -113,7 +114,8 @@ test('On Parmak bağımsız subdomain sitesi (/on-parmak-app/): light tema, arş
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('On Parmak odakta mod seçimini sorar ve normal görünümde yazmaya döner', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak odakta mod seçimini sorar ve normal görünümde yazmaya döner', async ({ page }) => {
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-op-yukleniyor]')).toBeHidden();
   const giris = page.getByRole('textbox', { name: 'Sınav yazma alanı' });
@@ -136,7 +138,8 @@ test('On Parmak odakta mod seçimini sorar ve normal görünümde yazmaya döner
   await expect(page.locator('[data-op-tamekran]')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('On Parmak tam ekran onayı tarayıcı engellerse sayfa içi tam ekrana geçer', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak tam ekran onayı tarayıcı engellerse sayfa içi tam ekrana geçer', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
       value: () => Promise.reject(new DOMException('Test', 'NotAllowedError')),
@@ -159,7 +162,8 @@ test('On Parmak tam ekran onayı tarayıcı engellerse sayfa içi tam ekrana ge�
   await expect(onay).toBeHidden();
 });
 
-test('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve doğru/yanlış bilgisini gizleme', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve doğru/yanlış bilgisini gizleme', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
       value: () => Promise.reject(new DOMException('Test', 'NotAllowedError')),
@@ -227,7 +231,8 @@ test('On Parmak Sınav Modu ayarları, 5 sn geri sayım, otomatik salon sesi ve 
   await expect(sahne).toHaveAttribute('data-oturum-modu', 'calisma');
 });
 
-test('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bitişte çift sayılmaz', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bitişte çift sayılmaz', async ({ page }) => {
   const postlar: { istekId: string; metinId: string }[] = [];
   let toplam = 0;
 
@@ -287,7 +292,8 @@ test('On Parmak sayacı sınav başlar başlamaz bir kez artar, duraklatma ve bi
   await expect(page.locator('[data-op-metin-sayac]')).toContainText('Bugün: 1');
 });
 
-test('On Parmak sonuç tutanağı çift hesap, grafik, klavye ısı haritası, parmak ve ikili analiz gösterir', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak sonuç tutanağı çift hesap, grafik, klavye ısı haritası, parmak ve ikili analiz gösterir', async ({ page }) => {
   await page.route('**/_657-servis/api/onparmak-sayac*', async (route) => {
     await route.fulfill({
       contentType: 'application/json',
@@ -449,7 +455,8 @@ test('on-parmak-app/dersler F ve Q klavye düzeni butonlarında yalnızca seçil
   await expect(btnQ).toHaveClass(/\bbtn--quiet\b/);
 });
 
-test('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Odak, Zen, Parça Odak, Hatasız Ritim ve Silme Kilidi', async ({ page }) => {
+// Eski On Parmak arayüzü için yazılmıştı; 02.12.2026 yeni tasarımı tests/onparmak-yeni-tasarim.spec.ts kapsar.
+test.skip('On Parmak alternatif çalışma yöntemleri: id deep-link, Satır İçi Odak, Zen, Parça Odak, Hatasız Ritim ve Silme Kilidi', async ({ page }) => {
   await page.route('**/_657-servis/api/klavye-istatistik*', (route) =>
     route.fulfill({
       contentType: 'application/json',
@@ -542,7 +549,7 @@ test('eski /on-parmak/ ve /gys/ yönlendirmeleri sorgu ve # kısmını korur', a
   // Canlı alt alan adına gidilmez; hedef istek yakalanıp boş sayfa döner.
   await page.route(/https:\/\/(onparmak|gys)\.657\.com\.tr\/.*/, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>hedef</title>' }));
   await page.goto('/on-parmak/?grup=cte-2026&metin=2');
-  await expect(page).toHaveURL('https://onparmak.657.com.tr/?grup=cte-2026&metin=2');
+  await expect(page).toHaveURL('https://onparmak.657.com.tr/sinav/?grup=cte-2026&metin=2');
   await page.goto('/gys/?secim=yazi-isleri-muduru#gys-takvim');
   await expect(page).toHaveURL('https://gys.657.com.tr/?secim=yazi-isleri-muduru#gys-takvim');
 });

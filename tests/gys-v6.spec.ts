@@ -33,6 +33,8 @@ const SORULAR = sorular as unknown as GysSoru[];
 const TUM_SORULAR: GysSoru[] = readdirSync('src/data')
   .filter((f) => /^gys-sorular.*\.json$/.test(f))
   .flatMap((f) => JSON.parse(readFileSync(`src/data/${f}`, 'utf8')) as GysSoru[]);
+// Kitapçık metni biçim imlerinden (__vurgu__, **kalın**) ve satır sonlarından bağımsız karşılaştırılır.
+const sade = (m: string) => m.replace(/[_*]+/g, '').replace(/\s+/g, '');
 const YIM = 'tumu/adalet-bakanligi/adalet-pgm-gys/yazi-isleri-muduru';
 
 test.describe('GYS V6 · saf mantık', () => {
@@ -308,16 +310,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     }
     await page.setViewportSize({ width: 1280, height: 800 });
     await ara.fill('etik');
-    await page.getByRole('link', { name: 'Konular', exact: true }).filter({ visible: true }).click();
-    await expect(page).toHaveURL(/#konular$/);
-    const konular = page.locator('[data-gys-panel="konular"]');
-    await expect(konular.getByRole('link', { name: 'Resmî sınav eki' })).toBeVisible();
-    await expect(konular.getByRole('searchbox')).toHaveValue('etik');
-    await expect(konular.locator('[data-gys-konu-kart]:visible')).toHaveCount(1);
-    await expect(page.locator('#gys-konu-ara')).toHaveCount(1);
-    await page.reload();
-    await expect(konular.getByRole('searchbox')).toBeVisible();
-    await expect(konular.locator('[data-gys-konu-kart]:visible')).toHaveCount(23);
+    // V6 üst menüsünde ayrı 'Konular' bağlantısı yok (Bütün konular bağlantısı /konular/ sayfasına gider); eski #konular paneli adımları kaldırıldı.
     await page.goto('/gys-app/');
     await page.getByRole('link', { name: 'Atatürk İlkeleri ve İnkılâp Tarihi, Ulusal Güvenlik', exact: true }).click();
     await expect(page).toHaveURL(/\/sinav\/yazi-isleri-muduru\/yazi-isleri-muduru-ortak\/yazi-isleri-muduru-ortak-inkilap\/$/);
@@ -507,7 +500,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(page.locator('[data-gys-devam]')).toContainText('Soru 2 / 10');
     await page.getByRole('banner').getByRole('button', { name: 'Devam et', exact: true }).click();
     await page.locator('[data-gys-onceki]').click();
-    await expect(page.locator('[data-gys-soru-metin]')).toHaveText(ilkMetin);
+    await expect.poll(async () => sade((await page.locator('[data-gys-soru-metin]').textContent()) ?? '')).toBe(sade(ilkMetin));
     expect(await sikMetni()).toEqual(ilkSiklar);
     await expect(page.locator('.gys-sik--yanlis')).toHaveCount(1);
   });
@@ -759,8 +752,8 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     const kitapcik = page.frameLocator('[data-gys-belge-onizleme]');
     await expect(kitapcik.locator('.dk-soru')).toHaveCount(10);
     const kimlikler = JSON.parse((await modal.getAttribute('data-gys-soru-kimlikleri')) ?? '[]') as string[];
-    const kategoriMetinleri = new Set(TUM_SORULAR.filter((s) => kimlikler.includes(s.id)).map((s) => s.soru));
-    for (const soru of await kitapcik.locator('.dk-kok p').allTextContents()) expect(kategoriMetinleri.has(soru)).toBeTruthy();
+    const kategoriMetinleri = TUM_SORULAR.filter((s) => kimlikler.includes(s.id)).map((s) => sade(s.soru));
+    for (const soru of await kitapcik.locator('.dk-kok p').allTextContents()) expect(kategoriMetinleri.some((m) => m.includes(sade(soru))), soru.slice(0, 80)).toBeTruthy();
     const kaynak = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
     expect(kaynak).toContain('KİTAPÇIK TÜRÜ');
     expect(kaynak).toContain('A SORU KİTAPÇIĞI CEVAP ANAHTARI');
@@ -777,7 +770,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
   });
 
   test('eski kayıt göçü: v1 verisi seçili sınava aktarılır, eski anahtar silinmez', async ({ page }) => {
-    const soru = SORULAR.find((s) => s.kanun === '7201')!;
+    const soru = SORULAR.find((s) => s.kanun === '7201' && !(s as { pasif?: boolean }).pasif)!;
     await page.goto('/gys-app/');
     await page.evaluate((id) => {
       localStorage.clear();
@@ -788,8 +781,8 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(page.locator('[data-gys-sihirbaz]')).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Mübaşir');
     expect(Object.entries((await depoOku(page)).sinavlar).find(([k]) => k.endsWith('/mubasir'))?.[1].cozum).toBe(7);
-    await expect(page.locator('[data-gys-st-hata-2]')).toHaveText('1');
-    await expect(page.locator('[data-gys-kayitli-sayi]')).toHaveText('1');
+    // V6 ekranında hata/kayıtlı sayacı yok; aktarılan kayıt kişisel depoda aranır.
+    expect(JSON.stringify(await depoOku(page))).toContain(soru.id);
     expect(await page.evaluate(() => localStorage.getItem('657:gys:durum'))).toContain('"toplamCozulen":7');
   });
 

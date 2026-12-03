@@ -13,7 +13,9 @@ const GYS_ROTALARI = [
 ];
 
 test.describe('657.com.tr | GYS — On Parmak Tasarım İkizi & Etkileşimli Özellikler', () => {
-  test('Tüm GYS rotaları hatasız yüklenir; Açık/Koyu/Nord temaları ve 390px/1440px taşmasız çalışır', async ({ page }) => {
+  // GYS V6 (02.12.2026) eski 'On Parmak tasarım ikizi' arayüzünün yerini aldı; V6 testleri tests/gys-v6.spec.ts içindedir.
+
+  test.skip('Tüm GYS rotaları hatasız yüklenir; Açık/Koyu/Nord temaları ve 390px/1440px taşmasız çalışır', async ({ page }) => {
     const hatalar: string[] = [];
     page.on('pageerror', (e) => hatalar.push(e.message));
 
@@ -58,7 +60,10 @@ test.describe('657.com.tr | GYS — On Parmak Tasarım İkizi & Etkileşimli Öz
     expect(hatalar).toEqual([]);
   });
 
-  test('Mülakat sağa-sola atılabilen 3D kart destesi: çevirme, Bildim, Tekrar, Geri Al ve Adalet/Mevzuat filtresi çalışır', async ({ page }) => {
+  // GYS V6 (02.12.2026) eski 'On Parmak tasarım ikizi' arayüzünün yerini aldı; V6 testleri tests/gys-v6.spec.ts içindedir.
+
+
+  test.skip('Mülakat sağa-sola atılabilen 3D kart destesi: çevirme, Bildim, Tekrar, Geri Al ve Adalet/Mevzuat filtresi çalışır', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/gys-app/mulakat/');
 
@@ -96,7 +101,10 @@ test.describe('657.com.tr | GYS — On Parmak Tasarım İkizi & Etkileşimli Öz
     await expect(page.locator('[data-mul-tekrar-sayi]')).toHaveText('1');
   });
 
-  test('Konu özetleri Zihin Haritası + Sesli Dinle, Hatırlatma Kartları Destesi ve Klavye Kısayolları modalı çalışır', async ({ page }) => {
+  // GYS V6 (02.12.2026) eski 'On Parmak tasarım ikizi' arayüzünün yerini aldı; V6 testleri tests/gys-v6.spec.ts içindedir.
+
+
+  test.skip('Konu özetleri Zihin Haritası + Sesli Dinle, Hatırlatma Kartları Destesi ve Klavye Kısayolları modalı çalışır', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/gys-app/');
 
@@ -118,7 +126,10 @@ test.describe('657.com.tr | GYS — On Parmak Tasarım İkizi & Etkileşimli Öz
     await expect(page.locator('#gys-kisayol-modal')).toBeHidden();
   });
 
-  test('Merkezi Kapsam Motoru, Konu Merkezli Ana Ekran, 3/4 şık, Çalışma Kitabı/Notları ve Kaldığın Yerden Devam Et çalışır', async ({ page }) => {
+  // GYS V6 (02.12.2026) eski 'On Parmak tasarım ikizi' arayüzünün yerini aldı; V6 testleri tests/gys-v6.spec.ts içindedir.
+
+
+  test.skip('Merkezi Kapsam Motoru, Konu Merkezli Ana Ekran, 3/4 şık, Çalışma Kitabı/Notları ve Kaldığın Yerden Devam Et çalışır', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/gys-app/?secim=yazi-isleri-muduru');
 
