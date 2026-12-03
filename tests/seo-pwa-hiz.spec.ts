@@ -67,6 +67,8 @@ test.describe('SEO, Sitemap, PWA ve Sayfa Hızı Denetimi — On Parmak & GYS', 
 
     expect((await request.get('/logo.png')).status()).toBe(200);
     expect((await request.get('/favicon.svg')).status()).toBe(200);
+    expect((await request.get('/favicon-gys.svg')).status()).toBe(200);
+    expect((await request.get('/favicon-onparmak.svg')).status()).toBe(200);
 
     const sw = await request.get('/sw.js');
     expect(sw.status()).toBe(200);
