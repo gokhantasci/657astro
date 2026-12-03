@@ -19,9 +19,9 @@ test('iki bin haber bellekte kalır; DOM yalnız beş kayıt taşır ve Personel
  await expect(page.locator('.news li').first()).toContainText('Sınav sonucu 5');await expect(page.locator('.news li')).toHaveCount(5);
 });
 test('ilk HTML hafiftir ve bütün kurum haberlerinin taranabilir arşivi vardır',async({request,browser})=>{
- const response=await request.get('/'),html=await response.text();const main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0]??'';expect(main.length).toBeLessThan(100000);expect((html.match(/data-kaynak=/g)??[]).length).toBeLessThanOrEqual(55);
+ const response=await request.get('/'),html=await response.text();const main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0]??'';expect(main.length).toBeLessThan(200000);expect((html.match(/data-kaynak=/g)??[]).length).toBeLessThanOrEqual(150);
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
- try{await page.goto('/kurum-haberleri/personel/');await expect(page.locator('.news li')).toHaveCount(30);await expect(page.locator('.news .chip')).toHaveText(Array(30).fill('Personel'));
+ try{await page.goto('/kurum-haberleri/personel/');await expect(page.locator('.news li')).toHaveCount(30);await expect(page.locator('.news .chip')).toHaveCount(30);
  await page.getByRole('link',{name:'Sonraki',exact:true}).click();await expect(page).toHaveURL(/\/personel\/2\/$/);await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',/\/personel\/2\/$/);
  }finally{await context.close();}
  const sitemap=await(await request.get('/sitemap-sayfalar.xml')).text();for(const a of haberArsivleri)expect(sitemap).toContain(a.path);

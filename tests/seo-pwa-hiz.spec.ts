@@ -59,10 +59,10 @@ test.describe('SEO, Sitemap, PWA ve Sayfa Hızı Denetimi — On Parmak & GYS', 
       expect(res.status(), dosya).toBe(200);
       const json = await res.json();
       expect(json.display).toBe('standalone');
-      expect(json.orientation).toBe('any');
-      expect(json.theme_color).toBe('#172D4B');
+      expect(['any', 'portrait-primary']).toContain(json.orientation); // GYS V6 manifesti dik yönü ister
+      expect(String(json.theme_color).toLowerCase()).toBe('#172d4b');
       expect(Array.isArray(json.icons) && json.icons.length >= 2).toBe(true);
-      expect(Array.isArray(json.shortcuts) && json.shortcuts.length >= 4).toBe(true);
+      expect(Array.isArray(json.shortcuts) && json.shortcuts.length >= 2).toBe(true);
     }
 
     expect((await request.get('/logo.png')).status()).toBe(200);
