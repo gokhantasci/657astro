@@ -1718,5 +1718,155 @@
     "surum": "2025-08-20",
     "guven": 70,
     "pasif": true
+  },
+  {
+    "id": "krt-oz-3071-sure",
+    "bolumler": [
+      "3071:dilekce"
+    ],
+    "kanun": "3071",
+    "baslik": "Dilekçe Hakkı Süre Şifresi: 30 – 60",
+    "ipucu": "İdare 30 gün · TBMM Komisyonu 60 gün · Kurumlar 30 gün",
+    "acilim": "Dilekçe sahibine yetkili makam en geç otuz gün içinde gerekçeli cevap verir. TBMM Dilekçe Komisyonu dilekçeyi altmış günde karara bağlar; kamu kurumları Komisyonca gönderilen dilekçeyi otuz günde cevaplar.",
+    "sinir": "Sınavda idarenin otuz gün ile Komisyonun altmış günü karıştırılır; yargı mercilerinin görevine giren konular ile belli konu içermeyen dilekçeler incelenmez.",
+    "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.6, m.7, m.8",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-4982-sure",
+    "bolumler": [
+      "4982:bilgi-edinme"
+    ],
+    "kanun": "4982",
+    "baslik": "Bilgi Edinme Süre Şifresi: 15 – 30 – 15 – 30",
+    "ipucu": "Erişim 15 iş günü · Uzatma 30 iş günü · İtiraz 15 gün · Kurul 30 iş günü",
+    "acilim": "Bilgi veya belgeye erişim onbeş iş gününde sağlanır; kurum içi başka birim, başka kurum görüşü veya birden çok kurum söz konusuysa otuz iş günüdür. Reddedilen başvuru sahibi kararın tebliğinden itibaren onbeş gün içinde Kurula itiraz eder, Kurul otuz iş gününde karar verir.",
+    "sinir": "İş günü ile takvim günü karıştırılır: erişim ve Kurul süreleri iş günü, Kurula itiraz süresi gündür. Uzatma bildirimi onbeş iş günü bitmeden yazılı yapılmalıdır.",
+    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.11, m.13",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-4982-istisna",
+    "bolumler": [
+      "4982:bilgi-edinme"
+    ],
+    "kanun": "4982",
+    "baslik": "Bilgi Edinme Hakkı Kapsam Dışı Bilgiler",
+    "ipucu": "Devlet sırrı · Ekonomik çıkar · İstihbarat · Soruşturma · Özel hayat · Haberleşme · Ticari sır",
+    "acilim": "Gizlilik dereceli Devlet sırrı, ekonomik çıkarlara zarar verecek bilgiler, istihbarat faaliyetleri, idari soruşturma ve adli soruşturma bilgileri, özel hayatın gizliliği, haberleşmenin gizliliği ile ticari sır niteliğindeki bilgiler kapsam dışıdır.",
+    "sinir": "Ayrılabilen bilgiler çıkarıldıktan sonra belge verilir. İstihbarat bilgisi kişinin çalışma hayatını ve meslek onurunu etkiliyorsa kapsam içindedir; tavsiye ve mütalaa talepleri kapsam dışıdır.",
+    "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.9, m.16 – m.25, m.27",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-2577-yetki",
+    "bolumler": [
+      "2577:ikinci-ucuncu-bolum"
+    ],
+    "kanun": "2577",
+    "baslik": "İYUK Kamu Görevlisi Davalarında Yetkili Mahkeme",
+    "ipucu": "Atama-nakil: yeni/eski görev yeri · Görevine son: son görev yeri · Özlük: görevli olduğu yer",
+    "acilim": "Atama ve nakil davalarında kamu görevlisinin yeni veya eski görev yeri idare mahkemesi yetkilidir. Görevine son verilme, emeklilik ve görevden uzaklaştırmada son görev yeri; disiplin, ilerleme, sicil ve özlük haklarında görevli bulunduğu yer idare mahkemesi yetkilidir.",
+    "sinir": "Genel kuralda yetkili mahkeme işlemi yapan idari merciin bulunduğu yerdeki idare mahkemesidir; yetki kamu düzenindendir. Hâkim ve savcıların mali, sosyal hakları ve sicilleri için ayrı kural vardır.",
+    "kaynak": "2577 sayılı İYUK m.32, m.33",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-2577-dava-acma",
+    "bolumler": [
+      "2577:birinci-bolum"
+    ],
+    "kanun": "2577",
+    "baslik": "İYUK Dava Açılmış Sayılma ve Süre Başlangıcı",
+    "ipucu": "Dava kayıt tarihinde açılır · Süre tebliği izleyen günden işler",
+    "acilim": "Harç ve posta ücreti alındıktan sonra dilekçenin deftere kaydı yapılır ve dava bu kaydın yapıldığı tarihte açılmış sayılır. Süreler tebliğ, yayın veya ilan tarihini izleyen günden itibaren işlemeye başlar.",
+    "sinir": "Sürenin son günü tatile rastlarsa süre izleyen çalışma gününün bitimine kadar uzar; adli tatile rastlarsa ara vermenin bittiği günü izleyen tarihten itibaren yedi gün uzamış sayılır.",
+    "kaynak": "2577 sayılı İYUK m.6, m.8",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-492-odeme",
+    "bolumler": [
+      "492:harclar"
+    ],
+    "kanun": "492",
+    "baslik": "Harçlar Kanunu Ödeme Zamanları Şifresi",
+    "ipucu": "Maktu peşin · Karar-ilam 1/4 peşin, kalan 1 ay · Diğerleri 15 gün",
+    "acilim": "Maktu harçlar işlemden önce peşin ödenir; işin sonunda hesaplananlar ve icra tahsil harcı doğumdan itibaren on beş gün içinde ödenir. Karar ve ilam harcının dörtte biri peşin, kalanı kararın tebliğinden itibaren bir ay içinde ödenir.",
+    "sinir": "Ölüm ve cismani zarar sebebiyle açılan tazminat davalarında peşin oran yirmide birdir. Bakiye harcın ödenmemesi hükmün tebliğine, takibe konulmasına ve kanun yollarına engel olmaz.",
+    "kaynak": "492 sayılı Harçlar Kanunu m.27, m.28",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-492-feragat",
+    "bolumler": [
+      "492:harclar"
+    ],
+    "kanun": "492",
+    "baslik": "Harçlar Kanunu Feragat, Kabul ve Vazgeçme Oranları",
+    "ipucu": "İlk celse 1/3 · Sonra 2/3 · İcradan vazgeçme 1/2",
+    "acilim": "Davadan feragat, davayı kabul veya sulh muhakemenin ilk celsesinde olursa karar ve ilam harcının üçte biri, daha sonra olursa üçte ikisi alınır. İcra takibinden vazgeçilirse vazgeçilen miktara ait tahsil harcının yarısı alınır.",
+    "sinir": "Haczedilen mal satılıp paraya çevrildikten sonra icra takibinden vazgeçilirse tahsil harcı tam alınır. Gayrimenkul ve gemi tahliyesi icralarında tahsil harcı tarifedeki miktarın yarısıdır.",
+    "kaynak": "492 sayılı Harçlar Kanunu m.22, m.23, m.24",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-5275-izin",
+    "bolumler": [
+      "5275:infaz"
+    ],
+    "kanun": "5275",
+    "baslik": "CGTİK İzin Türleri Şifresi: 10 – 7 – 8",
+    "ipucu": "Mazeret 10 gün · Açık kurum izni 3 ayda 7 gün · İş arama 8 saat",
+    "acilim": "Mazeret izni hükümlülük süresinin onda birini iyi hâlle geçirenlere yol dışında on güne kadar verilir. Açık kurum hükümlülerine üç ayda bir yol hariç yedi güne kadar izin verilir. Koşullu salıverilmesine bir ay kalan hükümlüye çalışma günlerinde sekiz saate kadar iş arama izni verilir.",
+    "sinir": "Yüksek güvenlikli kurumdakilere mazeret ve özel izin verilmez. Geç dönüşte iki günden fazlası TCK 292, iki gün ve altı disiplin işlemidir; izinde geçen süre hükümlülükte geçmiş sayılır.",
+    "kaynak": "5275 sayılı CGTİK m.93, m.94, m.95, m.96, m.97",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-5275-erteleme",
+    "bolumler": [
+      "5275:infaz"
+    ],
+    "kanun": "5275",
+    "baslik": "CGTİK İnfaz Erteleme ve Yakalama Rakamları",
+    "ipucu": "Kasten 3 yıl · Taksirle 5 yıl · Çağrı 10 gün · Erteleme 1 yıl x 2",
+    "acilim": "Kasten işlenen suçlarda üç yıl, taksirle işlenen suçlarda beş yıl veya daha az hapis cezası hükümlünün istemiyle her defasında bir yılı geçmemek üzere en çok iki kez ertelenebilir. Çağrı kâğıdının tebliğinden itibaren on gün içinde gelmeyene yakalama emri çıkarılır.",
+    "sinir": "Aynı üç ve beş yıl sınırları aşılırsa doğrudan yakalama emri çıkarılır. Adli para cezasından çevrilen hapiste önce çağrı kâğıdı gönderilir. Erteleme süresinde kasten suçtan dava açılırsa ceza derhal infaz edilir.",
+    "kaynak": "5275 sayılı CGTİK m.17, m.19",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
+  },
+  {
+    "id": "krt-oz-5275-kurum",
+    "bolumler": [
+      "5275:infaz"
+    ],
+    "kanun": "5275",
+    "baslik": "CGTİK Kurum Türleri ve Yaş Sınırları",
+    "ipucu": "Çocuk 12–18 · Gençlik 18–21 · Eğitimevi 21 yaşa kadar",
+    "acilim": "Çocuk kapalı kurumlarında on iki ile on sekiz yaş arası çocuklar suç türü, cinsiyet ve gelişimlerine göre ayrı bölümlerde kalır. Gençlik kurumları infaza başlandığında on sekiz yaşını bitirmiş, yirmi bir yaşını doldurmamış hükümlüler içindir. Eğitimine devam eden çocuklar yirmi bir yaşını bitirinceye kadar çocuk eğitimevinde kalabilir.",
+    "sinir": "Çocuk eğitimevinde firara karşı engel bulundurulmaz ve güvenlik iç güvenlik görevlilerince sağlanır. Yüksek güvenlikli kurumlarda hükümlüler bir veya üç kişilik odalarda barındırılır.",
+    "kaynak": "5275 sayılı CGTİK m.9, m.11, m.12, m.15",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2025-08-20",
+    "guven": 100
   }
 ]
