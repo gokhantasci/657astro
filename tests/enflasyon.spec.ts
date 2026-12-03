@@ -48,5 +48,13 @@ test('sayfa: resmî aylar kilitli, tahmin girilince sonuç yenilenir', async ({ 
  await page.locator('#ay-4').fill('-100');
  await expect(page.locator('[data-e-hata]')).toBeVisible();
  await page.getByRole('button', { name: 'Tahminleri sıfırla' }).click();
- await expect(page.locator('[data-e-deger]')).toHaveText(beklenenDeger);
+ await expect(page.locator('#ay-4')).toHaveValue('0');
+ await expect(page.locator('#ay-5')).toHaveValue('0');
+ const sifirDeger = await page.locator('[data-e-deger]').textContent();
+ // Alanı boşaltmak %0 yazmakla aynıdır; eski varsayılan tahmine dönülmez.
+ await page.locator('#ay-4').fill('1,5');
+ await page.locator('#ay-4').fill('');
+ await page.locator('#ay-4').blur();
+ await expect(page.locator('#ay-4')).toHaveValue('0');
+ await expect(page.locator('[data-e-deger]')).toHaveText(sifirDeger!);
 });

@@ -13,7 +13,7 @@ if (kok && veriEl) {
   const KAYIT = `657:enflasyon-tahmin:${veri.donem}`;
 
   const hesapla = () => {
-    const aylar = girisler.map((inp, i) => ({ degisim: inp.value.trim()===''?veri.girdi.aylar[i].degisim:sayiOku(inp.value), endeks: veri.girdi.aylar[i].endeks }));
+    const aylar = girisler.map((inp, i) => ({ degisim: inp.value.trim()===''?0:sayiOku(inp.value), endeks: veri.girdi.aylar[i].endeks }));
     const gecersiz = girisler.filter((_, i) => !Number.isFinite(aylar[i].degisim) || aylar[i].degisim <= -100);
     girisler.forEach(inp => inp.toggleAttribute('aria-invalid', gecersiz.includes(inp)));
     if (gecersiz.length) {
@@ -50,15 +50,17 @@ if (kok && veriEl) {
   const tahminler = () => girisler.filter(i => !i.readOnly);
   try {
     const kayit = JSON.parse(localStorage.getItem(KAYIT) ?? '{}');
-    tahminler().forEach(i => { if (typeof kayit[i.id] === 'string'&&kayit[i.id].trim()!=='') i.value = kayit[i.id]; });
+    tahminler().forEach(i => { if (typeof kayit[i.id] === 'string') i.value = kayit[i.id].trim()===''?'0':kayit[i.id]; });
   } catch { /* kayıt okunamadı */ }
   const kaydet = () => {
     try { localStorage.setItem(KAYIT, JSON.stringify(Object.fromEntries(tahminler().map(i => [i.id, i.value])))); } catch { /* gizli pencere */ }
   };
 
   girisler.forEach(i => i.addEventListener('input', () => { hesapla(); kaydet(); }));
+  // Boş bırakılan tahmin %0 sayılır; alan da bunu açıkça göstersin.
+  tahminler().forEach(i => i.addEventListener('change', () => { if (i.value.trim() === '') { i.value = '0'; hesapla(); kaydet(); } }));
   kok.querySelector('[data-e-sifirla]')!.addEventListener('click', () => {
-    tahminler().forEach(i => { i.value = ''; });
+    tahminler().forEach(i => { i.value = '0'; });
     kaydet();
     hesapla();
     tahminler()[0]?.focus();
