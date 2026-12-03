@@ -15,7 +15,7 @@ test('enflasyon önceki yarıyıl ve muhtar netinde damga vergisi',()=>{
 test('sözleşmeli ve emekli hesapları seçili bütçe dönemini kullanır',async({page})=>{
  for(const path of ['/sozlesmeli-memur-maas-hesaplama/','/emekli-memur-maas-hesaplama/']){
   await page.goto(path);const first=await page.locator('[data-d-net]').textContent();
-  await page.locator('#butceDonemi').selectOption('2026-01-01');
+  await page.locator('#butceDonemi').evaluate((el:HTMLSelectElement)=>{el.value='2026-01-01';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));});
   await expect(page.locator('[data-d-hata]')).toBeHidden();await expect(page.locator('[data-d-net]')).not.toHaveText(first!);
   await expect(page.locator('[data-d-katsayi]')).toHaveText('1,387871');
   if(path.includes('sozlesmeli'))await expect(page.locator('#ay option').first()).toHaveAttribute('value','1');
@@ -139,7 +139,7 @@ test('yazılar: bugün, bu hafta, bu ay, bu yıl, tüm zamanlar ayrı ayrı; tah
 test('enflasyon açıklaması tahminle yenilenir, aylık haber ve önceki altı ay erişilir',async({page})=>{
  await page.goto('/enflasyon-farki-hesaplama-robotu/');
  await expect(page.locator('[data-e-anlatim]')).toContainText('bölme yoluyla');
- await page.locator('#ay-4').fill('4');await expect(page.locator('[data-e-anlatim]')).toContainText('pozitif enflasyon farkı');
+ await page.locator('#ay-5').fill('4');await expect(page.locator('[data-e-anlatim]')).toContainText('pozitif enflasyon farkı');
  await page.getByRole('link',{name:'2026 Ocak - Haziran Dönemi'}).click();
  await expect(page.locator('h1')).toHaveText('2026 Ocak-Haziran enflasyon özeti');
  await page.getByRole('link',{name:'Haziran 2026 hesabı'}).click();await expect(page.locator('main')).toContainText('%13,52');

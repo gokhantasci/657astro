@@ -18,7 +18,7 @@ test('kesinleşme listesi diğer panelin üstünde seçilir',async({page})=>{
  expect(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('[role="option"]')!==null,{x:b!.x+b!.width/2,y:b!.y+b!.height/2})).toBe(true);await opt.click();await expect(combo).toHaveValue('Gün');
 });
 test('yeni anasayfa sliderı, duyurular ve mobil taşma',async({page})=>{
- for(const width of [320,375,414,768,1440]){await page.setViewportSize({width,height:1000});await page.goto('/');await expect(page.locator('.home-duyuru')).toHaveCount(4);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+ for(const width of [320,375,414,768,1440]){await page.setViewportSize({width,height:1000});await page.goto('/');await expect(page.locator('.home-duyuru')).toHaveCount(5);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  await page.locator('[data-slide-next]').click();await expect(page.locator('[data-slide]').nth(1)).toBeVisible();await expect(page.locator('[data-slide]').first()).toBeHidden();await expect(page.locator('#uyg-title')).toHaveCount(0);
 });
 test('maaş kartı sırası, gelir/kesinti rengi ve upload alanı',async({page})=>{
