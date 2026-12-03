@@ -1,0 +1,94 @@
+---
+import veri from '../data/gys-resmi-kitapciklar.json';
+import { sinavYolu } from '../lib/gys-yayin';
+
+interface Props {
+  kategori?: string;
+}
+
+interface KitapcikGrubu {
+  ad: string;
+  tur: string;
+  grup?: number;
+  kategori?: string;
+  dosyalar: Partial<Record<'A' | 'B' | 'ZIP', string>>;
+}
+
+const { kategori } = Astro.props;
+const yayinlar: { tarih: string; kurum: string; duyuru: string; gruplar: KitapcikGrubu[] }[] = veri;
+const oturumlar = yayinlar.map((oturum) => ({
+  ...oturum,
+  gruplar: kategori ? oturum.gruplar.filter((grup) => grup.kategori === kategori) : oturum.gruplar,
+})).filter((oturum) => oturum.gruplar.length > 0);
+const arsivYolu = import.meta.env.DEV ? '/gys-app/sorular/' : '/sorular/';
+const tarihYaz = (tarih: string) => tarih.split('-').reverse().join('.');
+const turler = {
+  GYS: 'Görevde yükselme',
+  ÜDS: 'Unvan değişikliği',
+  İcra: 'İcra müdürlüğü',
+};
+---
+
+{oturumlar.length > 0 && (
+  <section class="gys-kart gys-kart__ic" id="resmi-kitapciklar" aria-labelledby="gys-kitapcik-baslik">
+    <div class="gys-kart__bas"><h2 id="gys-kitapcik-baslik">Resmî çıkmış sınav kitapçıkları</h2></div>
+    <p>ÖDSGM ve MEB tarafından yayımlanan soru kitapçıkları ve cevap anahtarları.</p>
+    {oturumlar.map((oturum) => (
+      <details class="gys-kitapcik-oturum" open={Boolean(kategori)}>
+        <summary><time datetime={oturum.tarih}>{tarihYaz(oturum.tarih)}</time> · {oturum.kurum}</summary>
+        {Object.entries(turler).map(([tur, baslik]) => {
+          const gruplar = oturum.gruplar.filter((grup) => grup.tur === tur);
+          return gruplar.length > 0 && (
+            <div class="gys-kitapcik-tur">
+              <h3>{baslik}</h3>
+              <ul class="gys-kitapcik-gruplar">
+                {gruplar.map((grup) => (
+                  <li>
+                    <span>{grup.grup && `${grup.grup}. Grup · `}{grup.ad}</span>
+                    <div class="gys-kitapcik-baglar">
+                      {Object.entries(grup.dosyalar).map(([bicim, url]) => (
+                        <a href={url} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad} · ${bicim === 'ZIP' ? 'Kitapçıkları indir (ZIP)' : `${bicim} kitapçığı (PDF)`}`}>
+                          {bicim === 'ZIP' ? 'Kitapçıkları indir (ZIP)' : `${bicim} kitapçığı (PDF)`}
+                        </a>
+                      ))}
+                      {!kategori && grup.kategori && <a href={`${import.meta.env.DEV ? '/gys-app' : ''}${sinavYolu(grup.kategori)}#resmi-kitapciklar`}>Kategoriye git</a>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+        <p><a href={oturum.duyuru}>Resmî duyuruyu aç</a></p>
+      </details>
+    ))}
+    {kategori && <p><a href={`${arsivYolu}#resmi-kitapciklar`}>Tüm resmî kitapçıkları gör</a></p>}
+  </section>
+)}
+
+<style>
+  .gys-kitapcik-oturum {
+    border-block-start: 1px solid var(--color-rule);
+    padding-block: var(--space-sm);
+  }
+  .gys-kitapcik-oturum summary {
+    cursor: pointer;
+    font-weight: 650;
+    padding-block: var(--space-xs);
+  }
+  .gys-kitapcik-tur h3 {
+    font-size: var(--text-md);
+    margin-block: var(--space-sm);
+  }
+  .gys-kitapcik-gruplar {
+    display: grid;
+    gap: var(--space-sm);
+    margin-block: 0 var(--space-md);
+    padding-inline-start: 1.25em;
+  }
+  .gys-kitapcik-baglar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-md);
+  }
+</style>
