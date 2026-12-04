@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Yonlendirme from '../../components/Yonlendirme.astro';
-import { adliKayitlar, adliHref, adliYonlendirmeler, type AdliKayit } from '../../lib/adlicevre';
+import { adliKayitlar, adliHref, adliYonlendirmeler, adliyeFaaliyetiBekleniyor, type AdliKayit } from '../../lib/adlicevre';
 import { okunmaLd } from '../../lib/okunma';
 import { idareBilgisi } from '../../lib/idare-yargi';
 import {gun} from '../../lib/bicim';
@@ -16,6 +16,7 @@ const { k, hedef } = Astro.props as { k?: AdliKayit; hedef?: string };
 const kayit = k!;
 const path = hedef ? '' : adliHref(kayit);
 const s = kayit?.kaynak;
+const faaliyetBekleniyor = s ? adliyeFaaliyetiBekleniyor(s) : false;
 const site = Astro.site!;
 const aciklama = (s
   ? `${s.mahal} (${s.il}) ${s.durum === 'Faal' ? 'adliyesi' : `adliyesi, ${s.bagli_adliye} Adliyesine bağlı`}: ${s.bagli_acm} Ağır Ceza Mahkemesi ve ${s.bagli_bam} Bölge Adliye Mahkemesi yargı çevresinde. ${kayit.ozet}`
@@ -24,14 +25,14 @@ const aciklama = (s
 const idare = s ? idareBilgisi(s.il) : undefined;
 const olgular = s ? [
   ['İl', s.il],
-  ['Durum', s.durum],
+  ['Durum', faaliyetBekleniyor ? 'Faaliyete geçiş bekleniyor' : s.durum],
   ['Yetkili adliye', s.durum === 'Faal' ? `${s.mahal} Adliyesi` : `${s.bagli_adliye} Adliyesi`],
   ['Teşkilat', s.teskilat === 'ACM' ? 'Ağır ceza merkezi' : s.teskilat === 'Mülhakat' ? `${s.bagli_acm} Adliyesinin mülhakatı` : '—'],
   ['Ağır ceza merkezi', `${s.bagli_acm} Ağır Ceza Mahkemesi`],
   ['En yakın ağır ceza', s.en_yakin_acm ? `${s.en_yakin_acm} Ağır Ceza Mahkemesi` : '—'],
   ['Bölge adliye mahkemesi', `${s.bagli_bam} Bölge Adliye Mahkemesi`],
   ['Müstakil başsavcılık', s.durum === 'Faal' ? (s.cbs_var === '1' ? 'Var' : 'Yok') : '—'],
-  ['Adliye bölgesi (derece)', s.bolge ? `${s.bolge}. bölge` : '—'],
+  ['Adliye bölgesi (derece)', !faaliyetBekleniyor && s.bolge ? `${s.bolge}. bölge` : '—'],
   ...(idare ? [
     ['İldeki idare mahkemesinin durumu', idare.durumMetni],
     ['Hizmet veren idare mahkemesi', idare.faal ? idare.mahkeme : `${idare.mahkeme} yargı çevresinde`],
@@ -40,7 +41,7 @@ const olgular = s ? [
 ] : [];
 const sorular = s ? [
   { q: `${s.mahal} Adliyesi nereye bağlı?`, a: `${s.mahal}, ${s.durum === 'Faal' ? `kendi adliyesiyle hizmet verir; ağır ceza merkezi ${s.bagli_acm}` : `${s.bagli_adliye} Adliyesi yargı çevresindedir; ağır ceza merkezi ${s.bagli_acm}`}, istinaf mercii ${s.bagli_bam} Bölge Adliye Mahkemesidir.` },
-  { q: `${s.mahal} Adliyesi var mı?`, a: s.durum === 'Faal' ? `Evet, ${s.mahal} Adliyesi faal durumda hizmet vermektedir.` : `Hayır. ${s.mahal} için durum: ${s.durum.toLocaleLowerCase('tr-TR')}; işler ${s.bagli_adliye} Adliyesinde görülür.` },
+  { q: `${s.mahal} Adliyesi var mı?`, a: faaliyetBekleniyor ? `${s.mahal} Adliyesinin faaliyete geçmesi bekleniyor. Mevcut yargı çevresi ${s.bagli_adliye} Adliyesidir.` : s.durum === 'Faal' ? `Evet, ${s.mahal} Adliyesi faal durumda hizmet vermektedir.` : `Hayır. ${s.mahal} için durum: ${s.durum.toLocaleLowerCase('tr-TR')}; işler ${s.bagli_adliye} Adliyesinde görülür.` },
   ...(idare ? [
     { q: `${idare.il} ilinde idare mahkemesi var mı?`, a: `${idare.il} ilindeki idare mahkemesi durumu: ${idare.durumMetni}. Hizmet veren mahkeme ${idare.mahkeme}, istinaf mercii ${idare.bolge} olarak HSK rehberinde yer alır.` },
     { q: `${s.il} idari yargıda hangi bölge idare mahkemesine bağlı?`, a: `${s.il} ilinin idari yargı çevresi: ${idare.mahkeme}. İstinaf mercii: ${idare.bolge}.` },

@@ -1,5 +1,24 @@
 import { test, expect } from '@playwright/test';
 
+test('Acıgöl kararları açılış beklerken Nevşehir bağlantısı ve faal adliye sayısı korunur', async ({ page }) => {
+  await page.goto('/adlicevre/acigol-adliyesi-yargi-cevresi/');
+  await expect(page.locator('.adli-olgular')).toContainText('Faaliyete geçiş bekleniyor');
+  await expect(page.locator('.adli-olgular')).toContainText('Nevşehir Adliyesi');
+  await expect(page.getByRole('link', { name: '1715 sayılı HSK kararı' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '1716 sayılı HSK kararı' })).toBeVisible();
+
+  await page.goto('/yargi-haritasi/');
+  const data = await page.locator('#yargi-veri-kutusu').textContent();
+  const nevsehir = JSON.parse(data!).iller['50'];
+  expect(nevsehir.adliyeler.map((a: { mahal: string }) => a.mahal)).not.toContain('Acıgöl');
+  expect(nevsehir.ilceler.find((i: { ad: string }) => i.ad === 'Acıgöl')).toMatchObject({
+    has_adliye: false, bagli_adliye: 'Nevşehir', bagli_acm: 'Nevşehir', uygulamasiBeklenenKarar: true,
+  });
+  const bekleyen = page.locator('#uygulamasi-beklenen-kararlar');
+  await bekleyen.locator('summary').click();
+  await expect(bekleyen.getByRole('link', { name: '1716 sayılı HSK kararı' })).toBeVisible();
+});
+
 test.describe('Türkiye Yargı Haritası & Etik İlkeleri', () => {
   test('Yargı haritası sayfası doğru yüklenir, 81 il ve katmanlar çalışır', async ({ page }) => {
     await page.goto('/yargi-haritasi/');

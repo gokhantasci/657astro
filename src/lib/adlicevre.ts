@@ -4,6 +4,7 @@ import eski from '../data/adlicevre-eski.json' with { type: 'json' };
 import hamDegisiklikler from '../data/adli-teskilat-degisiklikleri.json' with {type:'json'};
 import {gun} from './bicim';
 import ozelCevreler from '../data/adli-ozel-cevreler.json' with {type:'json'};
+import bekleyenKararlar from '../data/adli-teskilat-bekleyen-kararlar.json' with {type:'json'};
 import {idariIlBilgisi} from './idari-yargi';
 
 // Adli çevre sayfaları src/data/adli-teskilat.json'dan derlemede üretilir. Dosya, WordPress'te All Import'a verilen
@@ -22,6 +23,8 @@ const kayitSchema = z.object({
   if (k.durum !== 'Faal' && !k.bagli_adliye) ctx.addIssue({ code: 'custom', message: `${k.mahal}: ${k.durum} kayıtta bagli_adliye boş olamaz.` });
 });
 export type AdliKaynak = z.infer<typeof kayitSchema>;
+export const adliyeFaaliyetiBekleniyor = (k: Pick<AdliKaynak, 'il' | 'mahal'>) =>
+  bekleyenKararlar.some(karar => karar.il === k.il && karar.mahal === k.mahal);
 const degisiklikler=hamDegisiklikler as {mahal?:string;il?:string;tarih:string;kararTarihi?:string;karar:string;kaynak:string;alanlar:Partial<AdliKaynak>;notu?:string;teyit?:string}[];
 const bugun=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
 const ilgili=(d:typeof degisiklikler[number],k:Pick<AdliKaynak,'mahal'|'il'>)=>(d.mahal===k.mahal||Boolean(d.il&&d.il===k.il))&&d.tarih<=bugun;
@@ -51,9 +54,14 @@ export function bulunma(ad: string) {
 
 function metin(k: AdliKaynak) {
   const m = k.mahal, yetkili = k.durum === 'Faal' ? m : k.bagli_adliye;
+  const faaliyetBekleniyor = adliyeFaaliyetiBekleniyor(k);
   // İl merkezinde "(Adana)" gibi tekrar yazılmaz.
   const il = m === k.il ? '' : ` (${esc(k.il)})`;
   const p: string[] = [];
+  for (const karar of bekleyenKararlar.filter(karar => karar.il === k.il && karar.etkilenenMahaller.includes(k.mahal))) {
+    const kaynaklar = karar.kararlar.map(({ no, kaynak }) => `<a href="${esc(kaynak)}">${esc(no)} sayılı HSK kararı</a>`).join(' · ');
+    p.push(`<strong>Uygulaması beklenen kararlar.</strong> ${esc(karar.ozet)} <strong>Uygulama:</strong> ${esc(karar.uygulama)}. Açılış tarihi kararlarda belirtilmedi. ${kaynaklar}`);
+  }
   for(const o of ozelCevreler.filter(o=>o.mahal===k.mahal||o.il===k.il))p.push(`<strong>${esc(o.mahkeme)} mahkemesi özel yargı çevresi:</strong> ${esc(o.cevre)}. Uygulama: ${esc(o.uygulama)}. <a href="${esc(o.kaynak)}">${esc(o.karar)} sayılı HSK kararı</a>.`);
   for(const d of degisiklikler.filter(d=>ilgili(d,k)))p.push(`${gun(d.kararTarihi??d.tarih)} tarihli ${esc(d.karar)} sayılı HSK kararı bu kayda işlenmiştir. <a href="${esc(d.kaynak)}">Resmî karar</a>.${d.notu?' '+esc(d.notu):''}${d.teyit?' <a href="'+esc(d.teyit)+'">Bakanlık faaliyet teyidi</a>.':''}`);
   if (k.durum === 'Faal') {
@@ -61,6 +69,8 @@ function metin(k: AdliKaynak) {
     p.push(k.cbs_var === '1'
       ? `${b(`${m} Cumhuriyet Başsavcılığı`)} <em>müstakil</em> ${b('Cumhuriyet Başsavcılığıdır.')}`
       : `${esc(m)} Cumhuriyet Başsavcılığı müstakil Cumhuriyet Başsavcılığı değildir.`);
+  } else if (faaliyetBekleniyor) {
+    p.push(`${esc(m)}${il}, adliye faaliyete geçene kadar ${b(`${k.bagli_adliye} Adliyesi`)} yargı çevresindedir.`);
   } else if (k.durum === 'Teşkilat Kurulmadı') {
     p.push(`${esc(bulunma(m))}${il} bu zamana kadar ${b('adli teşkilat kurulmamıştır')}; ${esc(m)} halen ${b(`${k.bagli_adliye} Adliyesi`)} yargı çevresindedir.`);
   } else if (k.durum === 'Birleştirildi') {
@@ -69,7 +79,7 @@ function metin(k: AdliKaynak) {
     p.push(`${esc(m)}${il} Adliyesi şu an ${b('faal değildir')} ve halen ${b(`${k.bagli_adliye} Adliyesi`)} yargı çevresindedir.`);
   }
   p.push(`${esc(m)} adli bölgesinde işlenen suçlar ya da bu yer sebebiyle açılacak davalar açısından ${b(`${yetkili} Adliyesi`)} yetkilidir.`);
-  if (k.bolge) p.push(`${esc(m)} Adliyesi ${b(`${k.bolge}. bölge`)} adliyelerdendir.`);
+  if (k.bolge && !faaliyetBekleniyor) p.push(`${esc(m)} Adliyesi ${b(`${k.bolge}. bölge`)} adliyelerdendir.`);
   const acm = k.teskilat === 'Mülhakat' ? `${esc(m)} Adliyesi ${b(k.bagli_acm)} Adliyesinin mülhakat (bağlı) adliyesidir.`
     : k.teskilat === 'ACM' ? `${esc(m)} Adliyesi Ağır Ceza Merkezli adliyelerdendir.`
     : `${esc(m)}, Ağır Ceza Merkezi olarak ${b(k.bagli_acm)} Ağır Ceza Mahkemesi yargı çevresindedir.`;

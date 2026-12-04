@@ -1,5 +1,5 @@
 import geo from '../data/yargi-haritasi.json' with {type:'json'};
-import {adliKayitlar,adliSlug} from './adlicevre';
+import {adliKayitlar,adliSlug,adliyeFaaliyetiBekleniyor} from './adlicevre';
 import degisiklikler from '../data/adli-teskilat-degisiklikleri.json' with {type:'json'};
 import {idariIlBilgisi} from './idari-yargi';
 // Geometri bir kez hazırlanır; teşkilat bilgisi adli çevre sayfalarıyla aynı,
@@ -24,6 +24,7 @@ export function yargiHaritasiVerisi(){
    if(!row)continue;
    const active=row.durum==='Faal';d.has_adliye=active;d.teskilat=active?row.teskilat:null;
    (d as typeof d & {durum?:string}).durum=row.durum;
+   if (row.mahal === d.ad && adliyeFaaliyetiBekleniyor(row)) Object.assign(d, { uygulamasiBeklenenKarar: true });
    d.bagli_acm=row.bagli_acm;d.bagli_adliye=active?row.mahal:row.bagli_adliye;d.cbs_var=row.cbs_var==='1';
   }
  }
