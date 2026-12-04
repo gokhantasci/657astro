@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Red (Sübut Bulmadığından), Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Esastan red halinde harç ve vekalet ücreti sonucunu oluşturun.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/red-subut-bulmadigindan/">http://localhost/hukuk-mahkemeleri/red-subut-bulmadigindan/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/red-subut-bulmadigindan/">https://657.com.tr/hukuk-mahkemeleri/red-subut-bulmadigindan/</a></p>
 <h2>Red (Sübut Bulmadığından) nedir?</h2>
 <p>Red (Sübut Bulmadığından), 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Esastan red halinde harç ve vekalet ücreti sonucunu oluşturun.</p>

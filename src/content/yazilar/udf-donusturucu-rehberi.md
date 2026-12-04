@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>UDF Dönüştürücü, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. UDF Dönüştürücü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/udf-donusturucu/">http://localhost/udf-donusturucu/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/udf-donusturucu/">https://657.com.tr/udf-donusturucu/</a></p>
 <h2>UDF Dönüştürücü nedir?</h2>
 <p>UDF Dönüştürücü, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>UDF Dönüştürücü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

@@ -13,7 +13,7 @@ gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil ed
 ---
 
 <p>Tapu Harcı Hesaplama, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Tapu Harcı Hesaplama aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/tapu-harci-hesaplama-2/">http://localhost/tapu-harci-hesaplama-2/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/tapu-harci-hesaplama-2/">https://657.com.tr/tapu-harci-hesaplama-2/</a></p>
 <h2>Tapu Harcı Hesaplama nedir?</h2>
 <p>Tapu Harcı Hesaplama, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Tapu Harcı Hesaplama aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

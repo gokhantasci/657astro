@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Teftiş, 657.com.tr içinde Teftiş başlığı altında yer alan araçları tek ekranda toplar. Bu bölüm; iş akışını hızlandıran modülleri, aynı sayfa içinde ulaşılabilen pratik bağlantıları ve kullanıcıyı doğru araca yönlendiren kart yapısını birlikte sunar. Bölümde şu anda öne çıkan 19 farklı araç veya alt modül bulunur.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/bolum/teftis/">http://localhost/bolum/teftis/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/bolum/teftis/">https://657.com.tr/bolum/teftis/</a></p>
 <h2>Teftiş nedir?</h2>
 <p>Teftiş, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Teftiş süreçlerinde kullanılan robotları, cetvelleri, kontrolleri ve yardımcı araçları bölüm bölüm görüntüleyin.</p>

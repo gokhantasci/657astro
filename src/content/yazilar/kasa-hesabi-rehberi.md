@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Kasa Hesabı, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Banka, kasa ve maliye devir kalemlerini tek ekranda dengeleyin.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/kasa-hesabi/">http://localhost/hukuk-mahkemeleri/kasa-hesabi/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/kasa-hesabi/">https://657.com.tr/hukuk-mahkemeleri/kasa-hesabi/</a></p>
 <h2>Kasa Hesabı nedir?</h2>
 <p>Kasa Hesabı, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Banka, kasa ve maliye devir kalemlerini tek ekranda dengeleyin.</p>

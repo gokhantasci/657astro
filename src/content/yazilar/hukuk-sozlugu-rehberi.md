@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Hukuk Sözlüğü, hukuki kavramları kısa sürede bulmak, anlamını öğrenmek ve terimler arasında hızlı geçiş yapmak isteyen kullanıcılar için hazırlanmış bir sözlük alanıdır. Sistemde şu anda 2489 farklı kelime veya terim yayındadır.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-sozlugu/">http://localhost/hukuk-sozlugu/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-sozlugu/">https://657.com.tr/hukuk-sozlugu/</a></p>
 <h2>Hukuk Sözlüğü nedir?</h2>
 <p>Hukuk Sözlüğü, 657.com.tr içinde Hukuk Sözlüğü başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Hukuk Sözlüğü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

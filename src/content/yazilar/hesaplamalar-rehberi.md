@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Hesaplamalar, 657.com.tr içinde Hesaplamalar başlığı altında yer alan araçları tek ekranda toplar. Bu bölüm; iş akışını hızlandıran modülleri, aynı sayfa içinde ulaşılabilen pratik bağlantıları ve kullanıcıyı doğru araca yönlendiren kart yapısını birlikte sunar. Bölümde şu anda öne çıkan 12 farklı araç veya alt modül bulunur.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/bolum/hesaplamalar/">http://localhost/bolum/hesaplamalar/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/bolum/hesaplamalar/">https://657.com.tr/bolum/hesaplamalar/</a></p>
 <h2>Hesaplamalar nedir?</h2>
 <p>Hesaplamalar, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Karar, harç, yargılama gideri ve belge üretimiyle ilgili hesaplama modüllerine kart düzeninde erişin.</p>

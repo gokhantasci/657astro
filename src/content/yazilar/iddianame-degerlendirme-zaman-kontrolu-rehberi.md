@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>İddianame Değerlendirme Zaman Kontrolü, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. İddianame Değerlendirme Zaman Kontrolü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/iddianame/">http://localhost/iddianame/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/iddianame/">https://657.com.tr/iddianame/</a></p>
 <h2>İddianame Değerlendirme Zaman Kontrolü nedir?</h2>
 <p>İddianame Değerlendirme Zaman Kontrolü, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>İddianame Değerlendirme Zaman Kontrolü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

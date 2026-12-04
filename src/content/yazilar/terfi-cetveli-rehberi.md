@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Terfi Cetveli, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Terfi Cetveli aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/terficetveli/">http://localhost/terficetveli/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/terficetveli/">https://657.com.tr/terficetveli/</a></p>
 <h2>Terfi Cetveli nedir?</h2>
 <p>Terfi Cetveli, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Terfi Cetveli aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

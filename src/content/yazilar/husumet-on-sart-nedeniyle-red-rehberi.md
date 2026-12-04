@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Husumet / Ön Şart Nedeniyle Red, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Dava şartı veya husumet nedeniyle red kararlarında hüküm metnini hazırlayın.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/husumet-on-sart-nedeniyle-red/">http://localhost/hukuk-mahkemeleri/husumet-on-sart-nedeniyle-red/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/husumet-on-sart-nedeniyle-red/">https://657.com.tr/hukuk-mahkemeleri/husumet-on-sart-nedeniyle-red/</a></p>
 <h2>Husumet / Ön Şart Nedeniyle Red nedir?</h2>
 <p>Husumet / Ön Şart Nedeniyle Red, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Dava şartı veya husumet nedeniyle red kararlarında hüküm metnini hazırlayın.</p>

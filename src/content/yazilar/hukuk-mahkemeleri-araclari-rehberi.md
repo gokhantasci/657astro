@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Hukuk Mahkemeleri Araçları, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında yer alan araçları tek ekranda toplar. Bu bölüm; iş akışını hızlandıran modülleri, aynı sayfa içinde ulaşılabilen pratik bağlantıları ve kullanıcıyı doğru araca yönlendiren kart yapısını birlikte sunar. Bölümde şu anda öne çıkan 11 farklı araç veya alt modül bulunur.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/">http://localhost/hukuk-mahkemeleri/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/">https://657.com.tr/hukuk-mahkemeleri/</a></p>
 <h2>Hukuk Mahkemeleri Araçları nedir?</h2>
 <p>Hukuk Mahkemeleri Araçları, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Karar, harç ve yargılama hesaplamalarını tek ekranda yapın.</p>

@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Sözleşmeli Maaş Hesaplama, Maaş İşlemleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Sözleşmeli Maaş Hesaplama İşlemleri Ünvanınız Seçiniz Aile Sosyal Destek Personeli Anketor Arşiv Uzmanı Avukat Bilişim Uzmanı Biolog Büro Personeli Çağrı Karşılama Personeli Çocuk Eğiticisi Çocuk Gelişimcisi Çözümleyici Destek Personeli Diğer Sağlık Personeli Diğer Teknik Hizmet… Sayfada öne çıkan kullanım bağlamı şu şekildedir: Sözleşmeli Maaş Hesaplama İşlemleri Ünvanınız Seçiniz Aile Sosyal Destek Personeli Anketor Arşiv Uzmanı Avukat Bilişim Uzmanı Biolog Büro Personeli Çağrı Karşılama Personeli Çocuk Eğiticisi Çocuk Gelişimcisi Çözümleyici Destek Personeli Diğer Sağlık Personeli Diğer Teknik Hizmet…</p>
-<p><strong>Aracı açmak için:</strong> <a href="/sozlesmeli-memur-maas-hesaplama/">http://localhost/sozlesmeli-memur-maas-hesaplama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/sozlesmeli-memur-maas-hesaplama/">https://657.com.tr/sozlesmeli-memur-maas-hesaplama/</a></p>
 <h2>Sözleşmeli Maaş Hesaplama nedir?</h2>
 <p>Sözleşmeli Maaş Hesaplama, 657.com.tr içinde Maaş İşlemleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Sözleşmeli Maaş Hesaplama İşlemleri Ünvanınız Seçiniz Aile Sosyal Destek Personeli Anketor Arşiv Uzmanı Avukat Bilişim Uzmanı Biolog Büro Personeli Çağrı Karşılama Personeli Çocuk Eğiticisi Çocuk Gelişimcisi Çözümleyici Destek Personeli Diğer Sağlık Personeli Diğer Teknik Hizmet…</p>

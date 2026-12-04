@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Kesinleşme Zamanı Kontrol, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Kesinleşme Zamanı Kontrol aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/kesinlesmek/">http://localhost/kesinlesmek/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/kesinlesmek/">https://657.com.tr/kesinlesmek/</a></p>
 <h2>Kesinleşme Zamanı Kontrol nedir?</h2>
 <p>Kesinleşme Zamanı Kontrol, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Kesinleşme Zamanı Kontrol aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

@@ -13,7 +13,7 @@ gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil ed
 ---
 
 <p>Nispi Vekalet Ücreti Hesaplama, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yıl 2026 2025 2024 2023 Hesaplanacak Yılı Seçiniz Hükmedilen Değer Kira veya nafaka arttırım davalarında arttırılan/tespit edilen bedelin 12 aylık değeri yazılmalıdır. Kira veya Nafaka Arttırım Davası mı ?? Mahkeme Seçiniz Seçiniz Asliye Hukuk Mahkemesi İcra Dairesi – Takipler İ… Sayfada öne çıkan kullanım bağlamı şu şekildedir: Yıl 2026 2025 2024 2023 Hesaplanacak Yılı Seçiniz Hükmedilen Değer Kira veya nafaka arttırım davalarında arttırılan/tespit edilen bedelin 12 aylık değeri yazılmalıdır. Kira veya Nafaka Arttırım Davası mı ?? Mahkeme Seçiniz Seçiniz Asliye Hukuk Mahkemesi İcra Dairesi – Takipler İ…</p>
-<p><strong>Aracı açmak için:</strong> <a href="/nispi-vekalet-ucreti-hesaplama/">http://localhost/nispi-vekalet-ucreti-hesaplama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/nispi-vekalet-ucreti-hesaplama/">https://657.com.tr/nispi-vekalet-ucreti-hesaplama/</a></p>
 <h2>Nispi Vekalet Ücreti Hesaplama nedir?</h2>
 <p>Nispi Vekalet Ücreti Hesaplama, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yıl 2026 2025 2024 2023 Hesaplanacak Yılı Seçiniz Hükmedilen Değer Kira veya nafaka arttırım davalarında arttırılan/tespit edilen bedelin 12 aylık değeri yazılmalıdır. Kira veya Nafaka Arttırım Davası mı ?? Mahkeme Seçiniz Seçiniz Asliye Hukuk Mahkemesi İcra Dairesi – Takipler İ…</p>

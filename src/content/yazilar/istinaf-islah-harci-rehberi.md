@@ -13,7 +13,7 @@ gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil ed
 ---
 
 <p>İstinaf / Islah Harcı, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. İstinaf ve ıslah başvuruları için maktu eşikli harç hesabını görün.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/istinaf-islah-harci/">http://localhost/hukuk-mahkemeleri/istinaf-islah-harci/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/istinaf-islah-harci/">https://657.com.tr/hukuk-mahkemeleri/istinaf-islah-harci/</a></p>
 <h2>İstinaf / Islah Harcı nedir?</h2>
 <p>İstinaf / Islah Harcı, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>İstinaf ve ıslah başvuruları için maktu eşikli harç hesabını görün.</p>

@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Paylaşım Hesabı, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Vekalet, harç veya gideri birden fazla kişi arasında paylaştırın.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/paylasim-hesabi/">http://localhost/hukuk-mahkemeleri/paylasim-hesabi/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/paylasim-hesabi/">https://657.com.tr/hukuk-mahkemeleri/paylasim-hesabi/</a></p>
 <h2>Paylaşım Hesabı nedir?</h2>
 <p>Paylaşım Hesabı, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Vekalet, harç veya gideri birden fazla kişi arasında paylaştırın.</p>

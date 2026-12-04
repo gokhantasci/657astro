@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Nüfus Analiz Sistemi – Boşanma Kararı Hazırla, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Nüfus Analiz Sistemi – Boşanma Kararı Hazırla aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/nufus-analiz-sistemi-bosanma-karari-hazirla/">http://localhost/nufus-analiz-sistemi-bosanma-karari-hazirla/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/nufus-analiz-sistemi-bosanma-karari-hazirla/">https://657.com.tr/nufus-analiz-sistemi-bosanma-karari-hazirla/</a></p>
 <h2>Nüfus Analiz Sistemi – Boşanma Kararı Hazırla nedir?</h2>
 <p>Nüfus Analiz Sistemi – Boşanma Kararı Hazırla, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Nüfus Analiz Sistemi – Boşanma Kararı Hazırla aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

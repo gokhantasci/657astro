@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Basit Yargılama Usulü Zaman Kontrolü, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Basit Yargılama Usulü Zaman Kontrolü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/byu/">http://localhost/byu/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/byu/">https://657.com.tr/byu/</a></p>
 <h2>Basit Yargılama Usulü Zaman Kontrolü nedir?</h2>
 <p>Basit Yargılama Usulü Zaman Kontrolü, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Basit Yargılama Usulü Zaman Kontrolü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

@@ -13,7 +13,7 @@ gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil
 ---
 
 <p>Blog, 657.com.tr içinde Blog başlığı altında yer alan araçları tek ekranda toplar. Bu bölüm; iş akışını hızlandıran modülleri, aynı sayfa içinde ulaşılabilen pratik bağlantıları ve kullanıcıyı doğru araca yönlendiren kart yapısını birlikte sunar. </p>
-<p><strong>Aracı açmak için:</strong> <a href="/yazılar/">http://localhost/yazılar/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/yazılar/">https://657.com.tr/yazılar/</a></p>
 <h2>Blog nedir?</h2>
 <p>Blog, 657.com.tr içinde Blog başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Blog aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

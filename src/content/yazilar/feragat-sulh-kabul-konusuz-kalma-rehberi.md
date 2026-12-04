@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Feragat / Sulh / Kabul / Konusuz Kalma, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Feragat, sulh ve konusuz kalma senaryolarında 2/3 harç kuralını uygulayın.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/feragat-sulh-kabul-konusuz-kalma/">http://localhost/hukuk-mahkemeleri/feragat-sulh-kabul-konusuz-kalma/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/feragat-sulh-kabul-konusuz-kalma/">https://657.com.tr/hukuk-mahkemeleri/feragat-sulh-kabul-konusuz-kalma/</a></p>
 <h2>Feragat / Sulh / Kabul / Konusuz Kalma nedir?</h2>
 <p>Feragat / Sulh / Kabul / Konusuz Kalma, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Feragat, sulh ve konusuz kalma senaryolarında 2/3 harç kuralını uygulayın.</p>

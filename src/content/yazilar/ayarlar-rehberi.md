@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Ayarlar, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Vekalet tarifeleri ve sabit harç verilerini tarayıcı içinde düzenleyin.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/">http://localhost/hukuk-mahkemeleri/ayarlar/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/">https://657.com.tr/hukuk-mahkemeleri/ayarlar/</a></p>
 <h2>Ayarlar nedir?</h2>
 <p>Ayarlar, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Vekalet tarifeleri ve sabit harç verilerini tarayıcı içinde düzenleyin.</p>

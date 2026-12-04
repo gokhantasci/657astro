@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Açılmamış Sayılmasına, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Açılmamış sayılma kararlarında harç ve vekalet hesabını hızlıca çıkarın.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/acilmamis-sayilmasina/">http://localhost/hukuk-mahkemeleri/acilmamis-sayilmasina/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/acilmamis-sayilmasina/">https://657.com.tr/hukuk-mahkemeleri/acilmamis-sayilmasina/</a></p>
 <h2>Açılmamış Sayılmasına nedir?</h2>
 <p>Açılmamış Sayılmasına, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Açılmamış sayılma kararlarında harç ve vekalet hesabını hızlıca çıkarın.</p>

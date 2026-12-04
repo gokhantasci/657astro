@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Kısmen Kabul Kısmen Red, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Kısmi kabul ve red halinde oranlı vekalet, harç ve gider paylaşımını hesaplayın.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/kismen-kabul-kismen-red/">http://localhost/hukuk-mahkemeleri/kismen-kabul-kismen-red/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/kismen-kabul-kismen-red/">https://657.com.tr/hukuk-mahkemeleri/kismen-kabul-kismen-red/</a></p>
 <h2>Kısmen Kabul Kısmen Red nedir?</h2>
 <p>Kısmen Kabul Kısmen Red, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Kısmi kabul ve red halinde oranlı vekalet, harç ve gider paylaşımını hesaplayın.</p>

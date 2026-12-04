@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Geçici Görev Yolluğu Hesaplama, Maaş İşlemleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yıl 2026 2025 2024 2023 Ünvan Seçiniz 3600 Ek Göstergeli Kadrolar (Müdürler) 3600 Ek Göstergeden aşağı kadrolar Kadro Dereceniz 1 den 4 dereceye kadar 5 den 15 dereceye kadar Görev Süresi (Gidiş Dönüş Yol Dahil) Örneğin : 3 gün eğitim 1 gün gidiş 1 gün geliş yol izni ise 5 yazın… Sayfada öne çıkan kullanım bağlamı şu şekildedir: Yıl 2026 2025 2024 2023 Ünvan Seçiniz 3600 Ek Göstergeli Kadrolar (Müdürler) 3600 Ek Göstergeden aşağı kadrolar Kadro Dereceniz 1 den 4 dereceye kadar 5 den 15 dereceye kadar Görev Süresi (Gidiş Dönüş Yol Dahil) Örneğin : 3 gün eğitim 1 gün gidiş 1 gün geliş yol izni ise 5 yazın…</p>
-<p><strong>Aracı açmak için:</strong> <a href="/gecici-gorev-yollugu-hesaplama/">http://localhost/gecici-gorev-yollugu-hesaplama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/gecici-gorev-yollugu-hesaplama/">https://657.com.tr/gecici-gorev-yollugu-hesaplama/</a></p>
 <h2>Geçici Görev Yolluğu Hesaplama nedir?</h2>
 <p>Geçici Görev Yolluğu Hesaplama, 657.com.tr içinde Maaş İşlemleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yıl 2026 2025 2024 2023 Ünvan Seçiniz 3600 Ek Göstergeli Kadrolar (Müdürler) 3600 Ek Göstergeden aşağı kadrolar Kadro Dereceniz 1 den 4 dereceye kadar 5 den 15 dereceye kadar Görev Süresi (Gidiş Dönüş Yol Dahil) Örneğin : 3 gün eğitim 1 gün gidiş 1 gün geliş yol izni ise 5 yazın…</p>

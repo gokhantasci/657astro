@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Yazı İşleri Müdürlüklerinin Denetimi, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yazı İşleri Müdürlüklerinin Denetimi aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/kalem-denetimi/">http://localhost/kalem-denetimi/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/kalem-denetimi/">https://657.com.tr/kalem-denetimi/</a></p>
 <h2>Yazı İşleri Müdürlüklerinin Denetimi nedir?</h2>
 <p>Yazı İşleri Müdürlüklerinin Denetimi, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yazı İşleri Müdürlüklerinin Denetimi aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

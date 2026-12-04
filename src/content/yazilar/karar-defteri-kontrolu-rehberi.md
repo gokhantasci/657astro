@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Karar Defteri Kontrolü, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Karar Defteri Kontrolü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/karar/">http://localhost/karar/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/karar/">https://657.com.tr/karar/</a></p>
 <h2>Karar Defteri Kontrolü nedir?</h2>
 <p>Karar Defteri Kontrolü, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Karar Defteri Kontrolü aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

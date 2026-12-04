@@ -13,7 +13,7 @@ gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil
 ---
 
 <p>Programlar sayfası, 657.com.tr içinde aynı tema etrafında toplanan içerikleri daha düzenli görmek için hazırlanmış bir listeleme alanıdır. Kullanıcılar bu sayfa üzerinden ilgili araçları, rehber yazıları ve site içinde dağınık duran kaynakları tek merkezde toplayabilir.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/category/programlar/">http://localhost/category/programlar/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/category/programlar/">https://657.com.tr/category/programlar/</a></p>
 <h2>Programlar nedir?</h2>
 <p>Programlar, 657.com.tr içinde Programlar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Programlar kategorisindeki araç ve içerikleri açın.</p>

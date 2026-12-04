@@ -13,7 +13,7 @@ gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını
 ---
 
 <p>Mülakat, mülakat hazırlığı yapan kullanıcıların düzenli soru tekrarı yapmasını kolaylaştıran kart tabanlı bir çalışma alanıdır. Soru havuzuna hızlı erişim sağlarken konu odaklı tekrar yapmayı da kolaylaştırır.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/cikmis-mulakat-sorulari/">http://localhost/cikmis-mulakat-sorulari/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/cikmis-mulakat-sorulari/">https://657.com.tr/cikmis-mulakat-sorulari/</a></p>
 <h2>Mülakat nedir?</h2>
 <p>Mülakat, 657.com.tr içinde Mülakat başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Mülakat kartlarıyla soru tekrarına hemen başlayın.</p>

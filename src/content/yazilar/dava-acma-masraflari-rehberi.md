@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Dava Açma Masrafları, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yıl 2025 2024 2023 Mahkeme Seçiniz Asliye Hukuk Mahkemesi Sulh Hukuk Mahkemesi İcra Mahkemeleri Aile Mahkemesi İş Mahkemesi Kadastro Mahkemesi Tuketici Mahkemesi Fikri ve Sınai Haklar Mahkemesi Ticaret Mahkemesi Dava edilen miktar * Eğer para ile ölçülebilen bir dava değilse 0 o… Sayfada öne çıkan kullanım bağlamı şu şekildedir: Yıl 2025 2024 2023 Mahkeme Seçiniz Asliye Hukuk Mahkemesi Sulh Hukuk Mahkemesi İcra Mahkemeleri Aile Mahkemesi İş Mahkemesi Kadastro Mahkemesi Tuketici Mahkemesi Fikri ve Sınai Haklar Mahkemesi Ticaret Mahkemesi Dava edilen miktar * Eğer para ile ölçülebilen bir dava değilse 0 o…</p>
-<p><strong>Aracı açmak için:</strong> <a href="/dava-acma-masraflari/">http://localhost/dava-acma-masraflari/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/dava-acma-masraflari/">https://657.com.tr/dava-acma-masraflari/</a></p>
 <h2>Dava Açma Masrafları nedir?</h2>
 <p>Dava Açma Masrafları, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yıl 2025 2024 2023 Mahkeme Seçiniz Asliye Hukuk Mahkemesi Sulh Hukuk Mahkemesi İcra Mahkemeleri Aile Mahkemesi İş Mahkemesi Kadastro Mahkemesi Tuketici Mahkemesi Fikri ve Sınai Haklar Mahkemesi Ticaret Mahkemesi Dava edilen miktar * Eğer para ile ölçülebilen bir dava değilse 0 o…</p>

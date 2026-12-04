@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Kadrolu Maaş Hesaplama, Maaş İşlemleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. ** 1.000 TL Seyyanen Zam taban aylığa dahil edilmiştir. Hızlı Seçim Seçiniz En düşük Zabıt Katibi maaşı En düşük Mübaşir maaşı En düşük İnfaz ve Koruma Memuru maaşı En düşük Koruma ve Güvenlik (Silahsız) Memuru maaşı En düşük İcra Katibi maaşı En düşük Cezaevi Katibi maaşı En dü… Sayfada öne çıkan kullanım bağlamı şu şekildedir: ** 1.000 TL Seyyanen Zam taban aylığa dahil edilmiştir. Hızlı Seçim Seçiniz En düşük Zabıt Katibi maaşı En düşük Mübaşir maaşı En düşük İnfaz ve Koruma Memuru maaşı En düşük Koruma ve Güvenlik (Silahsız) Memuru maaşı En düşük İcra Katibi maaşı En düşük Cezaevi Katibi maaşı En dü…</p>
-<p><strong>Aracı açmak için:</strong> <a href="/memur-maas-hesaplama/">http://localhost/memur-maas-hesaplama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/memur-maas-hesaplama/">https://657.com.tr/memur-maas-hesaplama/</a></p>
 <h2>Kadrolu Maaş Hesaplama nedir?</h2>
 <p>Kadrolu Maaş Hesaplama, 657.com.tr içinde Maaş İşlemleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>** 1.000 TL Seyyanen Zam taban aylığa dahil edilmiştir. Hızlı Seçim Seçiniz En düşük Zabıt Katibi maaşı En düşük Mübaşir maaşı En düşük İnfaz ve Koruma Memuru maaşı En düşük Koruma ve Güvenlik (Silahsız) Memuru maaşı En düşük İcra Katibi maaşı En düşük Cezaevi Katibi maaşı En dü…</p>

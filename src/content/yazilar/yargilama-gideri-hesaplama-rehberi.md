@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Yargılama Gideri Hesaplama, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yargılama Gideri Hesaplama aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/yargilamagideri/">http://localhost/yargilamagideri/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/yargilamagideri/">https://657.com.tr/yargilamagideri/</a></p>
 <h2>Yargılama Gideri Hesaplama nedir?</h2>
 <p>Yargılama Gideri Hesaplama, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yargılama Gideri Hesaplama aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

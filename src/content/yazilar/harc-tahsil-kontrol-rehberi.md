@@ -13,7 +13,7 @@ gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil ed
 ---
 
 <p>Harç Tahsil Kontrol, Teftiş bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Harç Tahsil Kontrol aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/harctahsilkontrol/">http://localhost/harctahsilkontrol/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/harctahsilkontrol/">https://657.com.tr/harctahsilkontrol/</a></p>
 <h2>Harç Tahsil Kontrol nedir?</h2>
 <p>Harç Tahsil Kontrol, 657.com.tr içinde Teftiş başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Harç Tahsil Kontrol aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

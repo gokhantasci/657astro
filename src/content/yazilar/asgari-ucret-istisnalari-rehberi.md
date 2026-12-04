@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Asgari Ücret İstisnaları, Maaş İşlemleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır.   %15 Basamağı %20 Basamağı %27 Basamağı Yıl Başı Brüt Asgari Ücret Ara Zam varsa Seçiniz SeçinizOcakŞubatMartNisanMayısHaziranTemmuzAğustosEylülEkimKasımAralık Ara Zam Brüt Asgari Ücret Yıl Başı Net Asgari Ücret Ara Zam Net Asgari Ücret Ay Vergi Dilimi Gelir Vergisi İstisn… Sayfada öne çıkan kullanım bağlamı şu şekildedir:   %15 Basamağı %20 Basamağı %27 Basamağı Yıl Başı Brüt Asgari Ücret Ara Zam varsa Seçiniz SeçinizOcakŞubatMartNisanMayısHaziranTemmuzAğustosEylülEkimKasımAralık Ara Zam Brüt Asgari Ücret Yıl Başı Net Asgari Ücret Ara Zam Net Asgari Ücret Ay Vergi Dilimi Gelir Vergisi İstisn…</p>
-<p><strong>Aracı açmak için:</strong> <a href="/asgari-ucret-istisna-oranlari/">http://localhost/asgari-ucret-istisna-oranlari/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/asgari-ucret-istisna-oranlari/">https://657.com.tr/asgari-ucret-istisna-oranlari/</a></p>
 <h2>Asgari Ücret İstisnaları nedir?</h2>
 <p>Asgari Ücret İstisnaları, 657.com.tr içinde Maaş İşlemleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>  %15 Basamağı %20 Basamağı %27 Basamağı Yıl Başı Brüt Asgari Ücret Ara Zam varsa Seçiniz SeçinizOcakŞubatMartNisanMayısHaziranTemmuzAğustosEylülEkimKasımAralık Ara Zam Brüt Asgari Ücret Yıl Başı Net Asgari Ücret Ara Zam Net Asgari Ücret Ay Vergi Dilimi Gelir Vergisi İstisn…</p>

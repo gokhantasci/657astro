@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Konsolosluk Sorgulama, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Konsolosluk Sorgulama aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/konsolosluk-sorgulama-2/">http://localhost/konsolosluk-sorgulama-2/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/konsolosluk-sorgulama-2/">https://657.com.tr/konsolosluk-sorgulama-2/</a></p>
 <h2>Konsolosluk Sorgulama nedir?</h2>
 <p>Konsolosluk Sorgulama, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Konsolosluk Sorgulama aracının kullanımını, kapsamını ve pratik faydasını anlatan rehber içerik.</p>

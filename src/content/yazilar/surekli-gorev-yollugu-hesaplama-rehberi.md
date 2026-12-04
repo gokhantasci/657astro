@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Sürekli Görev Yolluğu Hesaplama, Maaş İşlemleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yıl 2025 2024 2023 Ünvan Seçiniz Müdür Zabıt Katibi Mübaşir Diğeri Kadro Dereceniz 1 den 4 dereceye kadar 5 den 15 dereceye kadar Aile Ferdi Sayısı (Şahıs Hariç) Yok 1 2 3 4+ Mesafe Yol Ücreti Hesapla Sayfada öne çıkan kullanım bağlamı şu şekildedir: Yıl 2025 2024 2023 Ünvan Seçiniz Müdür Zabıt Katibi Mübaşir Diğeri Kadro Dereceniz 1 den 4 dereceye kadar 5 den 15 dereceye kadar Aile Ferdi Sayısı (Şahıs Hariç) Yok 1 2 3 4+ Mesafe Yol Ücreti Hesapla</p>
-<p><strong>Aracı açmak için:</strong> <a href="/surekli-gorev-yollugu/">http://localhost/surekli-gorev-yollugu/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/surekli-gorev-yollugu/">https://657.com.tr/surekli-gorev-yollugu/</a></p>
 <h2>Sürekli Görev Yolluğu Hesaplama nedir?</h2>
 <p>Sürekli Görev Yolluğu Hesaplama, 657.com.tr içinde Maaş İşlemleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yıl 2025 2024 2023 Ünvan Seçiniz Müdür Zabıt Katibi Mübaşir Diğeri Kadro Dereceniz 1 den 4 dereceye kadar 5 den 15 dereceye kadar Aile Ferdi Sayısı (Şahıs Hariç) Yok 1 2 3 4+ Mesafe Yol Ücreti Hesapla</p>

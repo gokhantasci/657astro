@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Tam Kabul, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Davanın tamamen kabul edildiği durumlarda harç, vekalet ve yargılama gideri hesabı.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/tam-kabul/">http://localhost/hukuk-mahkemeleri/tam-kabul/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/tam-kabul/">https://657.com.tr/hukuk-mahkemeleri/tam-kabul/</a></p>
 <h2>Tam Kabul nedir?</h2>
 <p>Tam Kabul, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Davanın tamamen kabul edildiği durumlarda harç, vekalet ve yargılama gideri hesabı.</p>

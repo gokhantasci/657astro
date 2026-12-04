@@ -13,7 +13,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve mali hakları temsil eden 657.
 ---
 
 <p>Maaş İşlemleri, 657.com.tr içinde Maaş İşlemleri başlığı altında yer alan araçları tek ekranda toplar. Bu bölüm; iş akışını hızlandıran modülleri, aynı sayfa içinde ulaşılabilen pratik bağlantıları ve kullanıcıyı doğru araca yönlendiren kart yapısını birlikte sunar. Bölümde şu anda öne çıkan 7 farklı araç veya alt modül bulunur.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/bolum/maas-islemleri/">http://localhost/bolum/maas-islemleri/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/bolum/maas-islemleri/">https://657.com.tr/bolum/maas-islemleri/</a></p>
 <h2>Maaş İşlemleri nedir?</h2>
 <p>Maaş İşlemleri, 657.com.tr içinde Maaş İşlemleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Maaş, enflasyon farkı, yolluk ve ücret istisnası modüllerini tek ekranda toplayan hızlı erişim sayfası.</p>

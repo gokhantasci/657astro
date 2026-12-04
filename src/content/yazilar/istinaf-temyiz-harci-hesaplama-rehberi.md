@@ -13,7 +13,7 @@ gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil ed
 ---
 
 <p>İstinaf / Temyiz Harcı Hesaplama, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. 2025 Islah Harcı Hesaplama için Tıklayınız Yıl 2026 2025 2024 2023 Hesaplanacak Yılı Seçiniz Hükmedilen Değer Harçlar Kanunu gereği alınması gereken maktu harçtan az olması halinde, maktu harç miktarına tamamlanacaktır. Ölüm veya Cismani Zarar Nedeniyle Açılan Dava Sayfada öne çıkan kullanım bağlamı şu şekildedir: 2025 Islah Harcı Hesaplama için Tıklayınız Yıl 2026 2025 2024 2023 Hesaplanacak Yılı Seçiniz Hükmedilen Değer Harçlar Kanunu gereği alınması gereken maktu harçtan az olması halinde, maktu harç miktarına tamamlanacaktır. Ölüm veya Cismani Zarar Nedeniyle Açılan Dava</p>
-<p><strong>Aracı açmak için:</strong> <a href="/istinaf-temyiz-harci-hesaplama/">http://localhost/istinaf-temyiz-harci-hesaplama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/istinaf-temyiz-harci-hesaplama/">https://657.com.tr/istinaf-temyiz-harci-hesaplama/</a></p>
 <h2>İstinaf / Temyiz Harcı Hesaplama nedir?</h2>
 <p>İstinaf / Temyiz Harcı Hesaplama, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>2025 Islah Harcı Hesaplama için Tıklayınız Yıl 2026 2025 2024 2023 Hesaplanacak Yılı Seçiniz Hükmedilen Değer Harçlar Kanunu gereği alınması gereken maktu harçtan az olması halinde, maktu harç miktarına tamamlanacaktır. Ölüm veya Cismani Zarar Nedeniyle Açılan Dava</p>

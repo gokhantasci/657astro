@@ -13,7 +13,7 @@ gorselAlt: "Yargı tarifeleri, harçlar ve resmî parasal sınırları temsil ed
 ---
 
 <p>Islah Harcı Hesaplama 2025, Hesaplamalar bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Yıl 2025 2024 2023 Hesaplanacak Yılı Seçiniz Islah Edilen Toplam Değer Harçlar Kanunu gereği alınması gereken maktu harçtan az olması halinde, maktu harç miktarına tamamlanacaktır. Harcı ödenmiş dava miktarı Ölüm veya Cismani Zarar Nedeniyle Açılan Dava Sayfada öne çıkan kullanım bağlamı şu şekildedir: Yıl 2025 2024 2023 Hesaplanacak Yılı Seçiniz Islah Edilen Toplam Değer Harçlar Kanunu gereği alınması gereken maktu harçtan az olması halinde, maktu harç miktarına tamamlanacaktır. Harcı ödenmiş dava miktarı Ölüm veya Cismani Zarar Nedeniyle Açılan Dava</p>
-<p><strong>Aracı açmak için:</strong> <a href="/islah-harci-hesaplama/">http://localhost/islah-harci-hesaplama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/islah-harci-hesaplama/">https://657.com.tr/islah-harci-hesaplama/</a></p>
 <h2>Islah Harcı Hesaplama 2025 nedir?</h2>
 <p>Islah Harcı Hesaplama 2025, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Yıl 2025 2024 2023 Hesaplanacak Yılı Seçiniz Islah Edilen Toplam Değer Harçlar Kanunu gereği alınması gereken maktu harçtan az olması halinde, maktu harç miktarına tamamlanacaktır. Harcı ödenmiş dava miktarı Ölüm veya Cismani Zarar Nedeniyle Açılan Dava</p>

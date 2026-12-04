@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 <p>Posta Kodu ile Dış Temsilci Arama, Hukuk Mahkemeleri bölümünde yer alan ve kullanıcıya belirli bir hesabı, kontrolü veya sorgulamayı kısa sürede yapma imkanı veren pratik bir araçtır. Almanya posta koduna göre yetkili Türk dış temsilciliğini bulun.</p>
-<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/posta-kodu-ile-dis-temsilci-arama/">http://localhost/hukuk-mahkemeleri/posta-kodu-ile-dis-temsilci-arama/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/hukuk-mahkemeleri/posta-kodu-ile-dis-temsilci-arama/">https://657.com.tr/hukuk-mahkemeleri/posta-kodu-ile-dis-temsilci-arama/</a></p>
 <h2>Posta Kodu ile Dış Temsilci Arama nedir?</h2>
 <p>Posta Kodu ile Dış Temsilci Arama, 657.com.tr içinde Hukuk Mahkemeleri başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Almanya posta koduna göre yetkili Türk dış temsilciliğini bulun.</p>

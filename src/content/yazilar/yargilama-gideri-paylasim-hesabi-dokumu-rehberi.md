@@ -19,7 +19,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
             &quot;Daha<i></i><i></i>
                  
              Temizle Hesapla SONUÇ HÜKÜM: Gerekçesi yukarıda açıklandığı üzere;</p>
-<p><strong>Aracı açmak için:</strong> <a href="/yargilama-gideri-paylasim-hesabi/">http://localhost/yargilama-gideri-paylasim-hesabi/</a></p>
+<p><strong>Aracı açmak için:</strong> <a href="/yargilama-gideri-paylasim-hesabi/">https://657.com.tr/yargilama-gideri-paylasim-hesabi/</a></p>
 <h2>Yargılama Gideri – Paylaşım Hesabı Dökümü nedir?</h2>
 <p>Yargılama Gideri – Paylaşım Hesabı Dökümü, 657.com.tr içinde Hesaplamalar başlığı altında değerlendirilen bir kaynaktır. Bu nedenle yalnızca tek bir ekranı anlatmakla kalmaz; aynı zamanda kullanıcının doğru iş akışına yönelmesine de yardım eder.</p>
 <p>Paylaştırılacak kalemler Yargılama Giderleri Vekalet Ücretleri Harçlar Kimler arasında paylaştırılacak  
