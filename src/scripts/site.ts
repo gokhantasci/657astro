@@ -1,6 +1,7 @@
 import './haberler';
 import {aracSorgulandi} from './arac-kullanim';
 import { normalize } from '../lib/normalize';
+import { gosterilecekSayaclar } from '../lib/sayac-gorunumu';
 import {yerelYol} from '../lib/site-yolu';
 import './tablo';
 import './secim';
@@ -84,10 +85,11 @@ if (sayac) {
   let zamanlayici = 0;
   const iki = (n: number) => String(n).padStart(2, '0');
   const yaz = () => {
-    const etkin = liste.filter(s => s.an > Date.now());
+    const simdi = Date.now();
+    const etkin = gosterilecekSayaclar(liste, simdi);
     if (kapali || !etkin.length) { sayac.hidden = true; clearInterval(zamanlayici); return; }
     const s = etkin[sira % etkin.length];
-    const fark = Math.floor((s.an - Date.now()) / 1000);
+    const fark = Math.floor((s.an - simdi) / 1000);
     const g = Math.floor(fark / 86400), sa = Math.floor(fark % 86400 / 3600), dk = Math.floor(fark % 3600 / 60), sn = fark % 60;
     baslik.textContent = s.baslik;
     const kaynak = $('[data-sayac-kaynak]', sayac) as HTMLAnchorElement | null;

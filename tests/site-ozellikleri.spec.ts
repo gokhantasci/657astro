@@ -150,6 +150,22 @@ test('geri sayım: yalnızca etkin ve tarihi gelmemiş sayaçlar, Türkiye saati
   expect(gelecekSayaclar(Date.parse('2100-01-01T00:00:00Z'))).toEqual([]);
 });
 
+test('geri sayım: en yakın olaya en fazla 72 saat uzaklıktaki sayaçlar dönüşümlüdür', async () => {
+  const { gosterilecekSayaclar } = await import('../src/lib/sayac-gorunumu');
+  const saat = 60 * 60 * 1000;
+  const ilk = { an: 100 * saat };
+  const sinir = { an: 172 * saat };
+  const uzak = { an: 172 * saat + 1 };
+  expect(gosterilecekSayaclar([ilk, uzak], 0)).toEqual([ilk]);
+  expect(gosterilecekSayaclar([ilk, sinir, uzak], 0)).toEqual([ilk, sinir]);
+  expect(gosterilecekSayaclar([ilk, sinir, uzak], ilk.an)).toEqual([sinir, uzak]);
+  const { gelecekSayaclar } = await import('../src/lib/sayaclar');
+  const nakil = gelecekSayaclar(Date.parse('2026-12-04T12:00:00+03:00'))
+    .filter(s => s.baslik.startsWith('Adalet Bakanlığı Aile Birliği Nakli'));
+  expect(nakil).toHaveLength(7);
+  expect(nakil[1].an).toBe(Date.parse('2026-12-13T23:59:59+03:00'));
+});
+
 test('masaüstü uygulamalarının okuduğu eski JSON uçları aynı adres ve biçimde', async ({ request }) => {
   const {ucretler} = await import('../src/lib/tebligat-veri');
   const {birimUcretTL} = await import('../src/lib/yargilama-gideri');
