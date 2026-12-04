@@ -65,8 +65,8 @@
   "kaynakYazi": "/kesinlesme-hesaplama-uygulamasi-guncellendi/",
   "orijinal": "KesinlesmeApp.exe",
   "dosya": "kesinlesme.exe",
-  "boyut": 965632,
-  "sha256": "07aac2f1305f42319bfdaa46c2a726101c0841cce26ca1293c9fcce75b73a990",
+  "boyut": 869888,
+  "sha256": "32b48db204cd6eec11b01a10ebdecfb0fc6de946e7f003185af1d7b4a38c914f",
   "indirme": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
   "aciklama": "Evvelce yayınlamış olduğumuz Masaüstü Kesinleşme Hesaplama uygulaması gelen taleplere istinaden güncelleme gereği hissettik. Bu nedenle uygulamanın yeni bir arayüz ve daha derli toplu bir dil ile yeniden programladık. Yeni kesinleşme hesaplama uygulamamızı indirmek için…",
   "webAraci": "/kesinlesme/"
@@ -105,7 +105,7 @@
   "aciklama": "Telefon kamerasını barkod okuyucu olarak kullanıp UYAP tebligat ve posta tevdi listesi işlemlerinde okutmaya yardımcı olan Windows uygulaması.",
   "webAraci": null,
   "boyut": 162038815,
-  "sha256": "61f93a733f99ee125dfc821ac8597cdcf02258de7b197feacfcf623f9c27bfb3"
+  "sha256": "b3c10ffe55b3af21335d28dd52b825510a628509053efa279628befdad8e30ea"
  },
  {
   "id": "terfi-cetveli-sihirbazi-masaustu-uygulamasi",
@@ -118,5 +118,17 @@
   "indirme": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
   "aciklama": "Hâkimlerin yükselmelerine ilişkin iş cetvelini UYAP dosyalarıyla 12 adımda hazırlayan Windows uygulaması. Çıktı resmî Excel şablonuyla birebirdir; 2. ve 3. adım bilgileri hatırlanır.",
   "webAraci": "/terficetveli/"
+ },
+ {
+  "id": "ceza-hesap-masaustu-uygulamasi",
+  "baslik": "Ceza Hesap: Ceza Hesaplama Aracı",
+  "kaynakYazi": "/ceza-hesap-masaustu-uygulamasi/",
+  "orijinal": "CezaHesap.exe",
+  "dosya": "ceza-hesap.exe",
+  "boyut": 78511983,
+  "sha256": "1566af5dea712b33322020c3769c6900954b5423786392678ddc93ab7b22d436",
+  "indirme": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
+  "aciklama": "Temel cezayı yıl, ay, gün olarak girip oran, indirim ve artırım uygulayan, güne ve paraya çeviren Windows uygulaması. Tek exe, açık ve koyu tema.",
+  "webAraci": null
  }
 ]

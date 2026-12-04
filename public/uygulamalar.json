@@ -24,9 +24,23 @@
       "downloadUrl": "https://657.com.tr/kesinlesme-hesaplama-uygulamasi-guncellendi/",
       "releaseDate": "2026-04-05",
       "releaseNotes": "İlk sürüm. Mini görünüm, tatil günü kontrolü ve kesinleşme tarih hesaplama."
+    },
+    "cezahesap": {
+      "currentVersion": "2.0.0.0",
+      "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
+      "releaseDate": "2026-12-04",
+      "releaseNotes": "Ceza Hesap 2.0 yayınlandı. Oran, indirim, artırım, güne ve paraya çevirme işlemleri tek ekranda."
     }
   },
   "announcements": [
+    {
+      "id": "ann-2026-007",
+      "title": "Ceza Hesap v2.0 yayınlandı",
+      "body": "<p>Ceza Hesap, temel cezaya oran, indirim ve artırım uygulayıp güne ve paraya çevirir. Tek exe olarak indirebilirsiniz.</p>",
+      "linkUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/",
+      "date": "2026-12-04",
+      "apps": ["cezahesap", "all"]
+    },
     {
       "id": "ann-2026-006",
       "title": "Yargılama Gideri v2.0.4 yayınlandı",
