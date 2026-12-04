@@ -14,7 +14,7 @@ gorselAlt: "Yargılama Gideri uygulamasının ana ekranı: tebligat, elektronik 
 
 Yargılama Gideri, dosyalarda tebligat ve diğer yargılama giderlerini toplayıp dökümünü çıkaran bir Windows uygulamasıdır. Tek bir `.exe` dosyasıdır, kurulum gerektirmez. Tebligat ücretleri her değiştiğinde uygulamanın yeniden yayınlanması gerekmez. Uygulama güncel ücret tablosunu 657.com.tr'den kendisi alır.
 
-**İndirme:** [Yargılama Gideri 2.0.4 (yargilama-gideri.exe, 6,5 MB)](https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe)
+**İndirme:** [Yargılama Gideri 2.0.4 (yargilama-gideri-2.0.4.exe, 6,5 MB)](https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri-2.0.4.exe)
 
 ![Yargılama Gideri uygulamasının ana ekranı: tebligat, elektronik tebligat, e yazışma ve KEP ücretleri, sonuç dökümü ve diğer giderler](./gorseller/yargilama-gideri-uygulamasi-ana-ekran.png)
 
