@@ -25,4 +25,4 @@ jobs:
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
           git add src/data/resmi-gazete-izleme.json
-          git diff --cached --quiet || (git commit -m "Resmî Gazete tarife/mevzuat izleme güncellemesi [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "Resmî Gazete tarife/mevzuat izleme güncellemesi [skip ci]" && git pull --rebase origin main && git push)

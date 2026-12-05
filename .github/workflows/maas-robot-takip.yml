@@ -38,4 +38,4 @@ jobs:
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
           git add src/data/maas-robot-izleme.json
-          git diff --cached --quiet || (git commit -m "Maaş robotu ve ünvan izleme güncellemesi [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "Maaş robotu ve ünvan izleme güncellemesi [skip ci]" && git pull --rebase origin main && git push)

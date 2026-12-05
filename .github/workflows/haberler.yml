@@ -26,4 +26,5 @@ jobs:
           git config user.email "gokhan@657.com.tr"
           git add src/data/haberler.json src/data/haber-akisi.json src/data/personel-kaynaklari.json
           git diff --cached --quiet || git commit -m "Kurum haberlerini yenile [skip ci]"
+          git pull --rebase origin main
           git push
