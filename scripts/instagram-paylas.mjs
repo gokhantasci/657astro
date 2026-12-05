@@ -146,12 +146,14 @@ async function graph(yol, govde, yontem = 'POST') {
 
 async function bir(h, kullanici, token) {
   const kap = await graph(`/${kullanici}/media`, { image_url: h.gorsel || `${SITE}/ig/${h.id}.jpg`, caption: h.aciklama || yazi(h), access_token: token });
+  let bitti = false;
   for (let i = 0; i < 10; i++) {
     const d = await graph(`/${kap.id}?fields=status_code`, { access_token: token }, 'GET');
-    if (d.status_code === 'FINISHED') break;
+    if (d.status_code === 'FINISHED') { bitti = true; break; }
     if (d.status_code === 'ERROR' || d.status_code === 'EXPIRED') throw new Error(`Kapsayıcı durumu: ${d.status_code}`);
     await new Promise(r => setTimeout(r, 3000));
   }
+  if (!bitti) throw new Error('Kapsayıcı zamanında hazır olmadı; yayımlanmadı.');
   return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
 }
 
@@ -166,6 +168,9 @@ async function hesabiDogrula(kullanici, token) {
 async function ozel(gorsel, aciklamaDosyasi) {
   const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
   if (!gorsel || !aciklamaDosyasi) throw new Error('Görsel URL’si ve açıklama dosyası gerekli.');
+  // Yalnız sitenin kendi /ig*/ klasöründeki JPEG'ler paylaşılabilir (rastgele adrese istek atılmaz).
+  const u = new URL(gorsel);
+  if (u.origin !== new URL(SITE).origin || !/^\/ig[\w-]*\/[\w.-]+\.jpg$/.test(u.pathname)) throw new Error(`Yalnız ${SITE}/ig*/….jpg adresleri paylaşılabilir.`);
   const aciklama = readFileSync(aciklamaDosyasi, 'utf8').trim().slice(0, 2200);
   const head = await fetch(gorsel, { method: 'HEAD' });
   if (!head.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) throw new Error(`Görsel yayında değil: ${gorsel}`);

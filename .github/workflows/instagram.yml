@@ -25,7 +25,8 @@ concurrency:
 
 jobs:
   paylas:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Elle çalıştırma yalnız main üzerinden (sırlar başka dalda açılmaz); otomatik çalışma yalnız başarılı yayından sonra.
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
