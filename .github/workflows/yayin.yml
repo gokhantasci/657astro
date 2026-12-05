@@ -65,6 +65,12 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
           PUBLIC_ASISTAN_MODEL_ORIGIN: https://657.com.tr
           PUBLIC_OKUNMA_API: ${{ vars.PUBLIC_OKUNMA_API }}
+      # Instagram için son haberlerin kartları dist/ig/ altına yazılır (paylaşım yayından sonra instagram.yml ile yapılır).
+      - name: Instagram kartları
+        run: node scripts/instagram-paylas.mjs kart dist
+        continue-on-error: true
+        env:
+          TZ: Europe/Istanbul
       - name: Veri değişikliklerini kaydet
         run: |
           git config user.name "657 yayın"

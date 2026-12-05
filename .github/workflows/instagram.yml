@@ -1,0 +1,41 @@
+# Yayına giren sitedeki kartı (/ig/<kimlik>.jpg) Instagram'a (@657comtr) gönderir.
+# "Derle ve yayımla" bittikten sonra çalışır; kart yayında değilse o tur atlanır.
+# IG_KULLANICI_ID ve IG_TOKEN secret'ları tanımlı değilse yalnız deneme çıktısı verir, paylaşım yapmaz.
+name: Instagram paylaşımı
+
+on:
+  workflow_run:
+    workflows: ['Derle ve yayımla']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  paylas:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Haberi paylaş
+        run: node scripts/instagram-paylas.mjs yayinla
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Paylaşım kaydını depoya yaz
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/instagram-paylasilan.json
+          git diff --cached --quiet || git commit -m "Instagram paylaşım kaydı [skip ci]"
+          git pull --rebase origin main && git push || echo "Kayıt gönderilemedi; sonraki çalışmada yeniden denenecek."
