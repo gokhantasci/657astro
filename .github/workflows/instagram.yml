@@ -8,6 +8,13 @@ on:
     workflows: ['Derle ve yayımla']
     types: [completed]
   workflow_dispatch:
+    inputs:
+      ozel_gorsel:
+        description: 'Elle tek görsel paylaşmak için yayındaki JPEG adresi (boşsa normal haber akışı çalışır)'
+        required: false
+      ozel_aciklama:
+        description: 'Elle paylaşımın açıklaması'
+        required: false
 
 permissions:
   contents: write
@@ -28,10 +35,18 @@ jobs:
         with:
           node-version: 22
       - name: Haberi paylaş
-        run: node scripts/instagram-paylas.mjs yayinla
+        run: |
+          if [ -n "$OZEL_GORSEL" ]; then
+            printf '%s' "$OZEL_ACIKLAMA" > "$RUNNER_TEMP/aciklama.txt"
+            node scripts/instagram-paylas.mjs ozel "$OZEL_GORSEL" "$RUNNER_TEMP/aciklama.txt"
+          else
+            node scripts/instagram-paylas.mjs yayinla
+          fi
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          OZEL_GORSEL: ${{ github.event.inputs.ozel_gorsel }}
+          OZEL_ACIKLAMA: ${{ github.event.inputs.ozel_aciklama }}
       - name: Paylaşım kaydını depoya yaz
         run: |
           git config user.name "657 yayın"

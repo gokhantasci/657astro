@@ -7,6 +7,8 @@ odakAnahtar: "sözleşmeli personel alımı sonuçları"
 hedefAnahtarlar: ["sözleşmeli personel alımı", "zabıt kâtibi alımı sonuçları", "adalet bakanlığı personel alımı"]
 etiketler: ["sözleşmeli personel", "personel alımı", "zabıt kâtibi", "sonuç"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/2026sozlesmelitasra"
+gorsel: "./gorseller/kapak-sozlesmeli-personel-sonuclari-2026.webp"
+gorselAlt: "Adalet Bakanlığı 4/B sözleşmeli personel alımı sonuçları: 81 ilin 64’ünde açıklandı, 17 ilde 1.634 pozisyon için sonuç bekleniyor"
 ---
 
 Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar il il açıklanıyor. 5 Aralık 2026 itibarıyla **81 ilin 64'ünde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu yayımlandı. **17 ilde ise 1.634 pozisyon** için PGM ilanına ait sonuç duyurusu henüz görünmüyor.

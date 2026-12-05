@@ -145,7 +145,7 @@ async function graph(yol, govde, yontem = 'POST') {
 }
 
 async function bir(h, kullanici, token) {
-  const kap = await graph(`/${kullanici}/media`, { image_url: `${SITE}/ig/${h.id}.jpg`, caption: yazi(h), access_token: token });
+  const kap = await graph(`/${kullanici}/media`, { image_url: h.gorsel || `${SITE}/ig/${h.id}.jpg`, caption: h.aciklama || yazi(h), access_token: token });
   for (let i = 0; i < 10; i++) {
     const d = await graph(`/${kap.id}?fields=status_code`, { access_token: token }, 'GET');
     if (d.status_code === 'FINISHED') break;
@@ -153,6 +153,26 @@ async function bir(h, kullanici, token) {
     await new Promise(r => setTimeout(r, 3000));
   }
   return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+}
+
+// Yanlış hesaba paylaşımı önlemek için: kimliğin sahibi @657comtr değilse hiçbir şey gönderilmez.
+const BEKLENEN_KULLANICI = '657comtr';
+async function hesabiDogrula(kullanici, token) {
+  const d = await graph(`/${kullanici}?fields=username`, { access_token: token }, 'GET');
+  if (d.username !== BEKLENEN_KULLANICI) throw new Error(`Instagram kimliği @${d.username} hesabına ait; beklenen @${BEKLENEN_KULLANICI}. Paylaşım iptal edildi.`);
+}
+
+// Tek görsellik elle paylaşım: node instagram-paylas.mjs ozel <görsel-url> <açıklama-dosyası>
+async function ozel(gorsel, aciklamaDosyasi) {
+  const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
+  if (!gorsel || !aciklamaDosyasi) throw new Error('Görsel URL’si ve açıklama dosyası gerekli.');
+  const aciklama = readFileSync(aciklamaDosyasi, 'utf8').trim().slice(0, 2200);
+  const head = await fetch(gorsel, { method: 'HEAD' });
+  if (!head.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) throw new Error(`Görsel yayında değil: ${gorsel}`);
+  if (!kullanici || !token) return console.log(`DENEME: paylaşılacaktı → ${gorsel}\n${aciklama}`);
+  await hesabiDogrula(kullanici, token);
+  const yay = await bir({ gorsel, aciklama }, kullanici, token);
+  console.log(`Paylaşıldı: ${gorsel} (${yay.id})`);
 }
 
 async function yayinla() {
@@ -165,6 +185,7 @@ async function yayinla() {
 
   const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
   let hata = 0;
+  if (kullanici && token) await hesabiDogrula(kullanici, token);
   for (const [i, h] of liste.entries()) {
     const gorsel = `${SITE}/ig/${h.id}.jpg`;
     const head = await fetch(gorsel, { method: 'HEAD' }).catch(() => null);
@@ -182,8 +203,9 @@ async function yayinla() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [, , komut, dist] = process.argv;
+  const [, , komut, dist, ek] = process.argv;
   if (komut === 'kart') await kartUret(dist || 'dist');
   else if (komut === 'yayinla') await yayinla();
-  else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla'); process.exit(1); }
+  else if (komut === 'ozel') await ozel(dist, ek);
+  else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla | ozel <görsel-url> <açıklama-dosyası>'); process.exit(1); }
 }
