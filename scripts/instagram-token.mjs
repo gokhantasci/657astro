@@ -1,16 +1,11 @@
 // Graph API Explorer'dan alınan kısa ömürlü kullanıcı token'ını süresiz Sayfa token'ına çevirir
-// ve @657comtr'nin Instagram kimliğini bulur. Sırlar ekrana yazılmaz; dosyaya yazılır.
-//   $env:IG_KISA_TOKEN='...'; $env:META_APP_ID='1717388099780704'; $env:META_APP_SECRET='...'
-//   node scripts/instagram-token.mjs <cikti-dosyasi>
-// Çıktı dosyası IG_KULLANICI_ID=... ve IG_TOKEN=... satırlarını içerir. Kasaya (secrets.ps1 -Action encrypt) ve
-// GitHub secret'larına koyduktan sonra dosyayı silin. Instagram hesabının bağlı olduğu Sayfa adı: SAYFA_ADI (varsayılan 657.com.tr).
-import { writeFileSync } from 'node:fs';
+// ve @657comtr'nin Instagram kimliğini bulur. Yalnız instagram-kurulum.ps1
+// üzerinden çağırın: betik JSON çıktısını bellekte yakalar ve ekrana basmaz.
 
 const { IG_KISA_TOKEN, META_APP_ID, META_APP_SECRET } = process.env;
 const SAYFA_ADI = process.env.SAYFA_ADI || '657.com.tr';
-const cikti = process.argv[2];
-if (!IG_KISA_TOKEN || !META_APP_ID || !META_APP_SECRET || !cikti) {
-  console.error('Gerekli: IG_KISA_TOKEN, META_APP_ID, META_APP_SECRET ve çıktı dosyası yolu.');
+if (!IG_KISA_TOKEN || !META_APP_ID || !META_APP_SECRET) {
+  console.error('Gerekli: IG_KISA_TOKEN, META_APP_ID ve META_APP_SECRET.');
   process.exit(1);
 }
 const G = 'https://graph.facebook.com/v21.0';
@@ -33,6 +28,11 @@ const sayfalar = await al('/me/accounts', uzun.access_token, '?fields=name,acces
 const sayfa = sayfalar.data.find(s => s.name === SAYFA_ADI);
 if (!sayfa) throw new Error(`"${SAYFA_ADI}" Sayfası bulunamadı. Bulunanlar: ${sayfalar.data.map(s => s.name).join(', ')}`);
 if (!sayfa.instagram_business_account) throw new Error('Bu Sayfa\'ya bağlı Instagram profesyonel hesabı yok.');
+const instagramId = sayfa.instagram_business_account.id;
+if (!/^\d+$/.test(instagramId) || !sayfa.access_token) throw new Error('Meta, geçerli bir Instagram kimliği ve Sayfa token’ı döndürmedi.');
+const hesap = await al(`/${instagramId}`, sayfa.access_token, '?fields=username');
+if (hesap.username !== '657comtr') throw new Error('Sayfa token’ı @657comtr hesabını doğrulamadı. GitHub sırları güncellenmedi.');
+const sinir = await al(`/${instagramId}/content_publishing_limit`, sayfa.access_token, '?fields=quota_usage');
+if (!Number.isInteger(sinir.data?.[0]?.quota_usage)) throw new Error('Meta, Instagram yayın erişimini doğrulamadı. GitHub sırları güncellenmedi.');
 
-writeFileSync(cikti, `IG_KULLANICI_ID=${sayfa.instagram_business_account.id}\nIG_TOKEN=${sayfa.access_token}\n`, { mode: 0o600 });
-console.log(`Yazıldı: ${cikti} (Sayfa: ${sayfa.name}, Instagram kimliği: ${sayfa.instagram_business_account.id})`);
+console.log(JSON.stringify({ IG_KULLANICI_ID: instagramId, IG_TOKEN: sayfa.access_token }));
