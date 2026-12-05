@@ -6,10 +6,10 @@
  "komisyonSayisi": 117,
  "kontenjanOlanIl": 75,
  "kontenjanOlmayanIl": 6,
- "aciklananIl": 71,
- "bekleyenIl": 4,
- "aciklananKontenjan": 5701,
- "bekleyenKontenjan": 65,
+ "aciklananIl": 75,
+ "bekleyenIl": 0,
+ "aciklananKontenjan": 5766,
+ "bekleyenKontenjan": 0,
  "not": "Durum, adliye sitelerinde yayımlanan CTE 5.766 sözleşmeli personel alımı sonuç duyurularına göre belirlenmiştir. 'Açıklandı', ilde CTE alımı kapsamında en az bir sözlü/uygulamalı sınav sonucu veya nihai başarı listesinin yayımlandığını gösterir; tarih en son sonuç duyurusunun tarihidir. PGM 7.615 alımına ait duyurular kapsam dışıdır. Kontenjanlar CTE Ek-1 listesindeki komisyon toplamlarından il bazında hesaplanmıştır.",
  "iller": [
   {
@@ -304,10 +304,10 @@
    "il": "Iğdır",
    "kontenjan": 38,
    "komisyon": 1,
-   "durum": "bekleniyor",
-   "sonucTarihi": null,
-   "sonucBaslik": null,
-   "sonucUrl": null
+   "durum": "aciklandi",
+   "sonucTarihi": "2026-11-20",
+   "sonucBaslik": "Sözleşmeli İnfaz ve Koruma Memuru Sözlü Mülakat Sınavına İlişkin Duyuru",
+   "sonucUrl": "https://igdir.adalet.gov.tr/sozlesmeli-infaz-ve-koruma-memuru-sozlu-mulakat-sinavina-iliskin-duyuru"
   },
   {
    "il": "Kars",
@@ -385,10 +385,10 @@
    "il": "Ordu",
    "kontenjan": 24,
    "komisyon": 1,
-   "durum": "bekleniyor",
-   "sonucTarihi": null,
-   "sonucBaslik": null,
-   "sonucUrl": null
+   "durum": "aciklandi",
+   "sonucTarihi": "2026-11-20",
+   "sonucBaslik": "Ceza İnfaz Kurumlarına Sözleşmeli Personel Alımına İlişkin Duyuru",
+   "sonucUrl": "https://unye.adalet.gov.tr/ceza-infaz-kurumlarina-sozlesmeli-personel-alimina-iliskin-duyuru"
   },
   {
    "il": "Artvin",
@@ -628,10 +628,10 @@
    "il": "Aksaray",
    "kontenjan": 2,
    "komisyon": 1,
-   "durum": "bekleniyor",
-   "sonucTarihi": null,
-   "sonucBaslik": null,
-   "sonucUrl": null
+   "durum": "aciklandi",
+   "sonucTarihi": "2026-11-13",
+   "sonucBaslik": "CTE Sözleşmeli Elektrik Teknisyeni Nihai Başarı Listesi",
+   "sonucUrl": "https://aksaray.adalet.gov.tr/cte-sozlesmeli-elektrik-teknisyeni-alim-sonucu-ilani"
   },
   {
    "il": "Bayburt",
@@ -664,10 +664,10 @@
    "il": "Bingöl",
    "kontenjan": 1,
    "komisyon": 1,
-   "durum": "bekleniyor",
-   "sonucTarihi": null,
-   "sonucBaslik": null,
-   "sonucUrl": null
+   "durum": "aciklandi",
+   "sonucTarihi": "2026-11-20",
+   "sonucBaslik": "Ceza ve Tevkifevleri Sözleşmeli Destek Personeli (Kaloriferci) Sözlü Sınava İlişkin Duyuru",
+   "sonucUrl": "https://bingol.adalet.gov.tr/Ceza%20ve%20Tevkifevleri%20S%C3%B6zle%C5%9Fle%C5%9Fmeli%20Destek%20Personeli%20%28%20Kaloriferci%20%29%20S%C3%B6zl%C3%BC%20S%C4%B1nava%20%C4%B0li%C5%9Fkin%20Duyuru"
   },
   {
    "il": "Muş",

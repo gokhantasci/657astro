@@ -1,17 +1,17 @@
 ---
 title: "2026 CTE Sözleşmeli Personel Alımı Sonuçları: İl İl Durum Tablosu"
-description: "Ceza ve Tevkifevleri Genel Müdürlüğünün 5.766 pozisyonluk 2026 sözleşmeli personel alımında CTE kontenjanı bulunan 75 ilin 71'inde sonuç duyurusu yayımlandı. 4 ilde 65 pozisyon için sonuç bekleniyor."
+description: "Ceza ve Tevkifevleri Genel Müdürlüğünün 5.766 pozisyonluk 2026 sözleşmeli personel alımında kontenjan bulunan 75 ilin tamamında en az bir sonuç duyurusu tespit edildi."
 date: "2026-12-05"
 kategori: ["Personel","Haberler"]
 odakAnahtar: "CTE sözleşmeli personel alımı sonuçları"
 hedefAnahtarlar: ["CTE personel alımı", "infaz ve koruma memuru alımı", "ceza infaz kurumu personel alımı"]
 etiketler: ["CTE", "sözleşmeli personel", "infaz ve koruma memuru", "personel alımı", "sonuç"]
 kaynak: "https://cte.adalet.gov.tr/Home/SayfaDetay/5766-sozlesmeli-personel-komisyon-alim-ilani05062026050723"
-gorsel: "./gorseller/kapak-cte-sozlesmeli-personel-sonuclari-2026.webp"
-gorselAlt: "CTE 2026 sözleşmeli personel alımını temsil eden, adalet sarayı silüeti ve altın detaylı koyu lacivert kapak görseli"
+gorsel: "./gorseller/kapak-cte-sozlesmeli-personel-sonuclari-2026-v2.webp"
+gorselAlt: "Adalet Bakanlığı CTE 5.766 pozisyonluk sözleşmeli personel alımı sonuçları, temsili adliye görseli"
 ---
 
-Adalet Bakanlığı Ceza ve Tevkifevleri Genel Müdürlüğünün (CTE) 5 Haziran 2026 tarihli ilanıyla açılan **5.766 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar il il yayımlanıyor. 5 Aralık 2026 itibarıyla CTE kontenjanı bulunan **75 ilin 71'inde** en az bir sözlü/uygulamalı sınav sonucu veya nihai başarı listesi yayımlandı. **4 ilde ise toplam 65 pozisyon** için sonuç duyurusu henüz yok.
+Adalet Bakanlığı Ceza ve Tevkifevleri Genel Müdürlüğünün (CTE) 5 Haziran 2026 tarihli ilanıyla açılan **5.766 pozisyonluk 4/B sözleşmeli personel alımında** 5 Aralık 2026 itibarıyla kontenjan bulunan **75 ilin tamamında** en az bir sınav sonucu, nihai başarı listesi veya sonuç sorgulama ekranı tespit edildi. Her aday, başvurduğu komisyonun kendi unvanına ait duyurusunu kontrol etmeli.
 
 Sonuç duyurularının tamamı [Personel kategorisindeki kurum haberleri](/kurum-haberleri/personel/) sayfasında, kaynak adliye ve tarih bilgisiyle listeleniyor.
 
@@ -86,7 +86,7 @@ Aşağıdaki tablo, adliye sitelerinde yayımlanan CTE sözleşmeli personel duy
 | Edirne | 50 | ✅ Açıklandı | 20.11.2026 |
 | Kırşehir | 48 | ✅ Açıklandı | 20.11.2026 |
 | Muğla | 42 | ✅ Açıklandı | 20.11.2026 |
-| Iğdır | 38 | 🕓 Bekleniyor | — |
+| Iğdır | 38 | ✅ Açıklandı | [20.11.2026](https://igdir.adalet.gov.tr/sozlesmeli-infaz-ve-koruma-memuru-sozlu-mulakat-sinavina-iliskin-duyuru) |
 | Kars | 37 | ✅ Açıklandı | 23.11.2026 |
 | Bilecik | 34 | ✅ Açıklandı | 27.11.2026 |
 | Bolu | 34 | ✅ Açıklandı | 27.11.2026 |
@@ -95,7 +95,7 @@ Aşağıdaki tablo, adliye sitelerinde yayımlanan CTE sözleşmeli personel duy
 | Bitlis | 25 | ✅ Açıklandı | 20.11.2026 |
 | Isparta | 25 | ✅ Açıklandı | 20.11.2026 |
 | Kırıkkale | 25 | ✅ Açıklandı | 21.11.2026 |
-| Ordu | 24 | 🕓 Bekleniyor | — |
+| Ordu | 24 | ✅ Açıklandı | [20.11.2026](https://unye.adalet.gov.tr/ceza-infaz-kurumlarina-sozlesmeli-personel-alimina-iliskin-duyuru) |
 | Artvin | 23 | ✅ Açıklandı | 20.11.2026 |
 | Düzce | 23 | ✅ Açıklandı | 27.11.2026 |
 | Elazığ | 23 | ✅ Açıklandı | 27.11.2026 |
@@ -122,24 +122,22 @@ Aşağıdaki tablo, adliye sitelerinde yayımlanan CTE sözleşmeli personel duy
 | Rize | 3 | ✅ Açıklandı | 20.11.2026 |
 | Çankırı | 3 | ✅ Açıklandı | 13.11.2026 |
 | Adıyaman | 2 | ✅ Açıklandı | 13.11.2026 |
-| Aksaray | 2 | 🕓 Bekleniyor | — |
+| Aksaray | 2 | ✅ Açıklandı | [13.11.2026](https://aksaray.adalet.gov.tr/cte-sozlesmeli-elektrik-teknisyeni-alim-sonucu-ilani) |
 | Bayburt | 2 | ✅ Açıklandı | 13.11.2026 |
 | Şırnak | 2 | ✅ Açıklandı | 13.11.2026 |
 | Ardahan | 1 | ✅ Açıklandı | 13.11.2026 |
-| Bingöl | 1 | 🕓 Bekleniyor | — |
+| Bingöl | 1 | ✅ Açıklandı | [20.11.2026](https://bingol.adalet.gov.tr/Ceza%20ve%20Tevkifevleri%20S%C3%B6zle%C5%9Fle%C5%9Fmeli%20Destek%20Personeli%20%28%20Kaloriferci%20%29%20S%C3%B6zl%C3%BC%20S%C4%B1nava%20%C4%B0li%C5%9Fkin%20Duyuru) |
 | Muş | 1 | ✅ Açıklandı | 13.11.2026 |
 | Sivas | 1 | ✅ Açıklandı | 20.11.2026 |
 
-## Sonucu Henüz Açıklanmayan 4 İl
+## Daha Önce Beklemede Görünen İller
 
-Tabloda 🕓 ile işaretli 4 ilde CTE ilanı kapsamında sonuç duyurusu henüz yayımlanmadı. Bu illerde toplam **65 pozisyon** bulunuyor:
+Önceki tabloda beklemede görünen dört il için resmî sonuç bağlantıları doğrulandı:
 
-- **Iğdır (38):** 20 Kasım 2026'da yalnızca hemşire, teknisyen, aşçı, büro personeli ve infaz ve koruma memuru için sözlü mülakat sınavına çağrı duyuruları yayımlandı; sonuç duyurusu yok.
-- **Ordu (24):** CTE alımına ilişkin sonuç duyurusu bulunmuyor. 26 Kasım 2026'daki duyurular PGM ilanına ait.
-- **Aksaray (2):** 25 Kasım 2026'da yalnızca PGM aşçı sözlü sınav sonucu yayımlandı; CTE teknisyen sonucu henüz yok.
-- **Bingöl (1):** 20 Kasım 2026'da kaloriferci sözlü sınavına çağrı duyurusu yayımlandı; sonuç duyurusu yok.
-
-Bu illerde sonuçların önümüzdeki günlerde açıklanması bekleniyor. Duyurular yayımlandıkça [Personel haberleri](/kurum-haberleri/personel/) sayfasına eklenecek.
+- **Iğdır:** [20 Kasım tarihli adliye duyurularında](https://igdir.adalet.gov.tr/Arsiv/duyuru) hemşire, ziraat teknisyeni, aşçı, ceza infaz kurumu kâtibi ve infaz ve koruma memuru unvanlarının sonuç sorgulama ekranları yer alıyor.
+- **Ordu:** [Ünye Adliyesinin 20 Kasım duyurusu](https://unye.adalet.gov.tr/ceza-infaz-kurumlarina-sozlesmeli-personel-alimina-iliskin-duyuru) infaz ve koruma memuru, hemşire ve şoför sonuçlarını içeriyor.
+- **Aksaray:** [Elektrik teknisyeni nihai başarı sonucu](https://aksaray.adalet.gov.tr/cte-sozlesmeli-elektrik-teknisyeni-alim-sonucu-ilani) 13 Kasım'da yayımlandı.
+- **Bingöl:** [Kaloriferci sözlü sınav sonucu](https://bingol.adalet.gov.tr/Ceza%20ve%20Tevkifevleri%20S%C3%B6zle%C5%9Fle%C5%9Fmeli%20Destek%20Personeli%20%28%20Kaloriferci%20%29%20S%C3%B6zl%C3%BC%20S%C4%B1nava%20%C4%B0li%C5%9Fkin%20Duyuru) 20 Kasım'da yayımlandı.
 
 ## CTE Kontenjanı Bulunmayan 6 İl
 
