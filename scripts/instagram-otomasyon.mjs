@@ -22,7 +22,7 @@ const DEPO = 'gokhantasci/657astro';
 const GORSEL_KLASORU = 'public/ig-ozel/otomasyon';
 const GRAPH = 'https://graph.facebook.com/v21.0';
 const BEKLENEN_KULLANICI = '657comtr';
-const HESAP_HIKAYE_GUNLERI = { 1: 'bedelli', 3: 'kira', 5: 'zabit' };   // 1=Pazartesi, 3=Çarşamba, 5=Cuma
+const HESAP_HIKAYE_GUNLERI = { 1: 'bedelli', 3: 'kira', 5: 'zabit' };   // 1=Pazartesi, 3=Çarşamba, 5=Cuma (eski haftalık; artık veri değişiminde kullanılır)
 
 // ---------- zaman (İstanbul) ----------
 const istanbulParcalar = (d = new Date()) => Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value]));
@@ -138,6 +138,57 @@ function enflasyonIsleri(v, bugun) {
   return isler;
 }
 
+// ---------- 9) Hikâye: veri değişiminde (bedelli, kira, zabit) + gönderiler (beklenti, veri) ----------
+// Geri sayım ve enflasyon duyuru hikâyeleri günlük 09:00 çalışan 'hikaye' komutunda yer alıyor; burada YOK.
+function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
+  const durum = durumOku();
+  const isler = [];
+
+  // İmza kısaltmaları
+  const bkBedelli = kisa(v.imza.bedelli);
+  const bkKira = kisa(v.imza.kira);
+  const bkZabit = kisa(v.imza.zabit);
+  const bkBeklenti = kisa(v.imza.beklenti);
+  const bkVeri = kisa(v.imza.veri);
+
+  // 1) Bedelli askerlik - veri değiştiyse
+  if (!durum.yayinlanan.includes(`hikaye:${bkBedelli}:bedelli`)) {
+    isler.push({ anahtar: `hikaye:${bkBedelli}:bedelli`, tur: 'hikaye', ad: `${bugun}-bedelli`, olustur: () => G.bedelliHikayesi(v, bugun) });
+  }
+
+  // 2) Kira artışı - veri değiştiyse
+  if (!durum.yayinlanan.includes(`hikaye:${bkKira}:kira`)) {
+    isler.push({ anahtar: `hikaye:${bkKira}:kira`, tur: 'hikaye', ad: `${bugun}-kira`, olustur: () => G.kiraHikayesi(v, bugun) });
+  }
+
+  // 3) Zabıt katibi maaşı - veri değiştiyse
+  if (!durum.yayinlanan.includes(`hikaye:${bkZabit}:zabit`)) {
+    isler.push({ anahtar: `hikaye:${bkZabit}:zabit`, tur: 'hikaye', ad: `${bugun}-zabit`, olustur: () => G.zabitHikayesi(v, bugun) });
+  }
+
+  // 4) Beklenti güncellendi - iki ayrı gönderi (beklenti + haber özeti)
+  if (v.ilkBeklenen && v.ilkBeklenen.oran != null) {
+    if (!durum.yayinlanan.includes(`beklenti:${bkBeklenti}:beklenti`)) {
+      const hedef = G.ayEtiket(v.hedef);
+      isler.push({ anahtar: `beklenti:${bkBeklenti}:beklenti`, tur: 'gonderi', ad: `${bugun}-beklenti-${bkBeklenti}`, olustur: () => G.beklentiGonderisi(v, bugun),
+        aciklama: `${G.ayEtiket(v.ilkBeklenen)} aylık enflasyon beklentisi ${yuzde(v.ilkBeklenen.oran)} (TCMB Piyasa Katılımcıları Anketi, ${v.anket}).\n\n${hedef} için memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHesaplama robotu ve haberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+    }
+    if (!durum.yayinlanan.includes(`beklenti:${bkBeklenti}:ozet`)) {
+      isler.push({ anahtar: `beklenti:${bkBeklenti}:ozet`, tur: 'gonderi', ad: `${bugun}-haber-ozeti-${bkBeklenti}`, olustur: () => G.haberOzetiGonderisi(v, bugun),
+        aciklama: `${v.baslik}: resmî TÜİK verileri ve güncel beklentiyle aylık TÜFE tablosu.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+    }
+  }
+
+  // 5) Resmî veri girildi
+  const son = v.aylar.filter(a => a.resmi).at(-1);
+  if (son && !durum.yayinlanan.includes(`veri:${bkVeri}`)) {
+    isler.push({ anahtar: `veri:${bkVeri}`, tur: 'gonderi', ad: `${bugun}-enflasyon-verisi-${bkVeri}`, olustur: () => G.veriGonderisi(v, bugun),
+      aciklama: `TÜİK ${G.ayEtiket(son)} enflasyon verisini açıkladı: aylık TÜFE ${yuzde(son.oran)}. ${G.AYLAR[v.aylar[0].ay - 1]}–${G.AYLAR[son.ay - 1]} döneminde toplam artış ${yuzde(v.toplamResmi)}.\n\n${G.ayEtiket(v.hedef)} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}.\n\nHesaplama robotu için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #tüik #memurzammı ${etiketler}` });
+  }
+
+  return isler;
+}
+
 // ---------- komutlar ----------
 const sayaclariOku = () => JSON.parse(readFileSync(new URL('../src/data/sayaclar.json', import.meta.url), 'utf8')).sayaclar;
 const [, , komut, arg] = process.argv;
@@ -145,16 +196,18 @@ const simdi = new Date(), bugun = bugunIso(simdi);
 try {
   if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi, await hikayeVerisi()));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
+  else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
   else if (komut === 'tohumla') {
     const v = await hikayeVerisi(), d = durumOku();
     for (const i of enflasyonIsleri(v, bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
-    durumYaz(d); console.log('Mevcut beklenti ve veri paylaşıldı sayıldı.');
+    for (const i of hikayeDegisiklikIsleri(v, bugun, simdi, sayaclariOku())) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
+    durumYaz(d); console.log('Mevcut beklenti, veri ve hikâye paylaşıldı sayıldı.');
   } else if (komut === 'onizleme') {
     const v = await hikayeVerisi(), k = arg || 'local-inceleme/ig-otomasyon';
     mkdirSync(join(KOK, k), { recursive: true });
     const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun),
       { ad: 'hesap-bedelli', olustur: () => G.bedelliHikayesi(v, bugun) }, { ad: 'hesap-kira', olustur: () => G.kiraHikayesi(v, bugun) }, { ad: 'hesap-zabit', olustur: () => G.zabitHikayesi(v, bugun) }];
     for (const i of tum) { writeFileSync(join(KOK, k, `${i.ad}.jpg`), await i.olustur()); console.log('Yazıldı:', join(k, `${i.ad}.jpg`)); }
-  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | tohumla | onizleme <klasör>'); process.exitCode = 1; }
+  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | tohumla | onizleme <klasör>'); process.exitCode = 1; }
 } catch (e) { console.error(e.message); process.exitCode = 1; }
 process.exit(process.exitCode ?? 0);

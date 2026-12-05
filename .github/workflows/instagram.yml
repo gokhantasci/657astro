@@ -69,6 +69,13 @@ jobs:
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      # Hikâye: veri değişiminde (bedelli, kira, zabit, geri sayım, enflasyon duyuru, beklenti, veri)
+      - name: Hikâye (veri değişimi)
+        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel }}
+        run: node scripts/instagram-otomasyon.mjs hikaye-degisiklik
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Paylaşım kaydını depoya yaz
         if: ${{ !cancelled() && !inputs.sadece_dogrula }}
         run: |

@@ -128,7 +128,7 @@ export async function bedelliHikayesi(v, bugun) {
 
 // ---------- 7) Kira artış oranı hikâyesi ----------
 export async function kiraHikayesi(v, bugun) {
-  const k = v.kira, ornek = 10000, oran = k.oran;
+  const k = v.kira, ornek = 25000, oran = k.oran;
   let g = rozet(300, 'KİRA ARTIŞI', C.altin, 260) + baslikSatirlari([`${ayDe(k.donem)} yenilenen`, 'kiralarda artış sınırı']);
   g += kart(700, 640, t(120, 960, '%' + virgul(oran), 250) + t(120, 1050, k.tahmini ? 'tahmini üst sınır' : 'üst sınır', 70, C.kirmizi) + cizgi(1100)
     + altSatir(1170, `${ornek.toLocaleString('tr-TR')} TL kira için artış`, tlf(ornek * oran / 100))

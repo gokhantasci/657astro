@@ -62,6 +62,9 @@ export async function hikayeVerisi() {
     v.imza = {
       beklenti: JSON.stringify([anketler.tcmb, anketler.aa, bekler]),
       veri: sonResmi ? `${sonResmi.yil}-${sonResmi.ay}:${sonResmi.endeks}` : '',
+      bedelli: `${tahmin.mevcut.bedelli}:${tahmin.yeni.bedelli}:${tahmin.kumulatifZam}`,
+      kira: `${v.kira.donem.yil}-${v.kira.donem.ay}:${v.kira.oran.toFixed(4)}:${v.kira.tahmini}:${v.kira.resmiOnceki ? `${v.kira.resmiOnceki.donem.yil}-${v.kira.resmiOnceki.donem.ay}:${v.kira.resmiOnceki.oran.toFixed(4)}` : ''}`,
+      zabit: `${v.zabit.mevcutDusuk}:${v.zabit.mevcutYuksek}:${v.zabit.dusuk}:${v.zabit.yuksek}:${v.zabit.oran}`,
     };
     return v;
   } finally { await vite.close(); }
