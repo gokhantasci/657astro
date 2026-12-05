@@ -1,6 +1,6 @@
 ---
 title: "2026 Sözleşmeli Personel Alımı Sonuçları: İl İl Açıklanma Durumu"
-description: "Adalet Bakanlığının 7.615 pozisyonluk 4/B sözleşmeli personel alımında 81 ilin 64'ünde sonuç duyurusu yayımlandı. 17 ilde 1.634 pozisyon için PGM sonucu henüz açıklanmadı; CTE duyuruları ayrıştırılmış il il tablo."
+description: "Adalet Bakanlığının 7.615 pozisyonluk 4/B alımında adliye duyuru takibinde 64 il açıklandı, 17 il bekleniyor. Beklenen illerin ilan kontenjanı 1.634."
 date: "2026-12-05"
 kategori: ["Personel","Haberler"]
 odakAnahtar: "sözleşmeli personel alımı sonuçları"
@@ -11,7 +11,7 @@ gorsel: "./gorseller/kapak-pgm-sozlesmeli-personel-sonuclari-2026.webp"
 gorselAlt: "Adalet Bakanlığı Personel Genel Müdürlüğü 7.615 pozisyonluk sözleşmeli personel alımı sonuçları, temsili adliye görseli"
 ---
 
-Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar il il açıklanıyor. 5 Aralık 2026 itibarıyla **81 ilin 64'ünde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu yayımlandı. **17 ilde ise 1.634 pozisyon** için PGM ilanına ait sonuç duyurusu henüz görünmüyor.
+Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar il il açıklanıyor. 5 Aralık 2026 itibarıyla adliye duyuru takibimizde **81 ilin 64'ünde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu bulunuyor. Takip tablosunda beklemede görünen **17 ilin toplam ilan kontenjanı 1.634**.
 
 Sonuç duyurularının tamamı [Personel kategorisindeki kurum haberleri](/kurum-haberleri/personel/) sayfasında, kaynak adliye ve tarih bilgisiyle listeleniyor.
 
@@ -140,7 +140,7 @@ Aşağıdaki tablo, adliye sitelerinde yayımlanan PGM sözleşmeli personel duy
 
 ## Sonucu Henüz Açıklanmayan 17 İl
 
-Tabloda 🕓 ile işaretli 17 ilde 7.615 kişilik PGM ilanı kapsamında sonuç duyurusu henüz yayımlanmadı. Bu illerde toplam **1.634 pozisyon** bulunuyor:
+Tabloda 🕓 ile işaretli 17 il, adliye duyuru takibimizde beklemede. Bu illerin **toplam ilan kontenjanı 1.634**. Sayılar kalan kadroyu göstermez. Başvurduğunuz komisyonun kendi duyurularını da kontrol edin. Örneğin [Bursa Bölge İdare Mahkemesi](https://bursabim.adalet.gov.tr/sozlesmeli-sofor-hizmetli-ve-asci-sinavlari-nihai-basari-sonuclari) şoför, hizmetli ve aşçı sonuçlarını ayrı yayımladı.
 
 - Bursa (344)
 - Şanlıurfa (261)
