@@ -167,7 +167,7 @@ function yerelYedekUygula() {
 export async function platformSayacYenile(): Promise<void> {
   if (typeof document === 'undefined' || !document.querySelector('[data-platform-sayac]')) return;
   try {
-    const r = await fetch(API, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    const r = await fetch(API, { cache: 'no-store', priority: 'low', signal: AbortSignal.timeout(8000) });
     if (!r.ok) {
       yerelYedekUygula();
       return;

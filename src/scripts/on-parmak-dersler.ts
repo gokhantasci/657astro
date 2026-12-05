@@ -1,6 +1,7 @@
 import { platformSayacYenile } from './platform-sayac';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
 import { kronometreSesiCal } from '../lib/onparmak-ses';
+import { HEDEF_EGZERSIZLER } from '../lib/klavye-calisma-modlari';
 
 interface Seviye {
   ad: string;
@@ -717,8 +718,17 @@ if (root) {
     b.setAttribute('aria-pressed', String(aktif));
     b.classList.toggle('btn--quiet', !aktif);
   });
-  const dersListesiAl = (d: 'f' | 'q' | 'e'): Ders[] =>
-    d === 'q' ? Q_DERSLER : d === 'e' ? E_DERSLER : F_DERSLER;
+  const dersler = { f: F_DERSLER, q: Q_DERSLER, e: E_DERSLER };
+  const konuDersleri = ['turkce-harfler', 'shift-noktalama', 'tarih-saat'] as const;
+  for (const d of ['f', 'q', 'e'] as const) {
+    for (const konu of konuDersleri) {
+      const egzersiz = HEDEF_EGZERSIZLER[konu];
+      dersler[d].push({ id: `${d}-hedef-${konu}`, duzen: d,
+        baslik: `Ders ${dersler[d].length + 1}: ${egzersiz.ad}`, aciklama: egzersiz.aciklama,
+        tuslar: egzersiz.ad, seviyeler: egzersiz.seviyeler.map((seviye) => ({ ...seviye })) });
+    }
+  }
+  const dersListesiAl = (d: 'f' | 'q' | 'e'): Ders[] => dersler[d];
   let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = dersListesiAl(duzen)[0];
   let aktifSeviyeIdx = 0;
@@ -1165,7 +1175,7 @@ if (root) {
     sonVurusMs = 0;
     seviyeSayildi = false;
     elBaslik.textContent = `${aktifDers.baslik} — ${sev.ad}`;
-    elAciklama.textContent = aktifDers.aciklama;
+    elAciklama.textContent = `${aktifDers.aciklama} Bu seviye için doğruluk hedefi %95.`;
     elDks.textContent = '0';
     elDogruluk.textContent = '%100';
     elHata.textContent = '0';
@@ -1240,12 +1250,29 @@ if (root) {
       analizCiz();
       const yildiz = dogruluk >= 96 && dks >= 25 ? 3 : dogruluk >= 90 ? 2 : 1;
       const sonrakiVar = aktifSeviyeIdx + 1 < aktifDers.seviyeler.length;
-      elSonuc.innerHTML = `<strong>Seviye Tamamlandı! ${'★'.repeat(yildiz)}${'☆'.repeat(3 - yildiz)}</strong> · Hız: ${dks} DKS · Doğruluk: %${dogruluk} · Hata: ${hata}${sonrakiVar ? ' <button type="button" class="btn btn--kucuk" data-d-sonraki style="margin-left:8px;">Sonraki Seviye →</button>' : ''}`;
+      const siraliDersler = dersListesiAl(duzen);
+      const sonrakiDers = siraliDersler[siraliDersler.indexOf(aktifDers) + 1];
+      const hedefeUlasti = dogruluk >= 95;
+      elSonuc.innerHTML = `
+        <div role="status"><strong>Seviye tamamlandı ${'★'.repeat(yildiz)}${'☆'.repeat(3 - yildiz)}</strong>
+          · ${dks} DKS · %${dogruluk} doğruluk · ${hata} hata
+          <p>${hedefeUlasti ? 'Doğruluk hedefine ulaştın.' : 'Bu seviyeyi bir kez daha, hatalı tuşlara odaklanarak yaz.'}</p>
+        </div>
+        <div class="dr-sonuc-eylemler">
+          <button type="button" class="op-kb-btn" data-d-tekrar>Seviyeyi Tekrarla</button>
+          ${sonrakiVar || sonrakiDers ? `<button type="button" class="op-btn-primary" data-d-sonraki>${sonrakiVar ? 'Sonraki Seviye' : 'Sonraki Ders'}</button>` : ''}
+        </div>`;
       elSonuc.hidden = false;
-      elSonuc.querySelector('[data-d-sonraki]')?.addEventListener('click', () => {
-        aktifSeviyeIdx++;
-        seviyeYukle();
+      const tekrar = elSonuc.querySelector<HTMLButtonElement>('[data-d-tekrar]');
+      tekrar?.addEventListener('click', seviyeYukle);
+      const sonraki = elSonuc.querySelector<HTMLButtonElement>('[data-d-sonraki]');
+      sonraki?.addEventListener('click', () => {
+        if (sonrakiVar) {
+          aktifSeviyeIdx++;
+          seviyeYukle();
+        } else if (sonrakiDers) dersSec(sonrakiDers);
       });
+      (hedefeUlasti && sonraki ? sonraki : tekrar)?.focus();
       listeCiz();
       seviyeleriCiz();
     }

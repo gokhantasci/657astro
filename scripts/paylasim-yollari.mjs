@@ -22,7 +22,7 @@ export function paylasimHedefi(pathname, yollar) {
 }
 
 const FEED_PATTERN = /^\/(?:feed|rss|comments\/feed|feed\/atom|feed\/rss2|(?:category|tag)\/[^/]+\/feed)\/?$/i;
-const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|oyunlar|canli-sinav|zorluk-siralamasi|kriterler)(?:\/.*)?$/;
+const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|metin-yazdir|oyunlar|canli-sinav|zorluk-siralamasi|kriterler)(?:\/.*)?$/;
 const GYS_ALT_YOLLAR = /^\/(?:sinavlar|sinav|konular|konu|sorular|soru|mulakat|canli-sinav|performans|studyo|ilanlar)(?:\/.*)?$/;
 
 export function devMiddlewareKur(server) {

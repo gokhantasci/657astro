@@ -2,10 +2,11 @@
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+import { HEDEF_EGZERSIZLER } from '../../../lib/klavye-calisma-modlari';
 
 const title = 'Akıllı Klavye Egzersizleri (Zayıf Tuşlar & Hatalı Kelimeler) | onparmak.657.com.tr';
 const description =
-  'En çok hata yapılan tuşlara, yavaş basılan harflere, sık 200 kelimeye, zor kelimelere ve hece ritmine göre kişiselleştirilmiş F, Q ve E klavye egzersizleri.';
+  'F, Q ve E klavye için zayıf tuş, Türkçe harf, noktalama, tarih ve saat, sol ve sağ el ile kelime egzersizleri.';
 const keywords = hizmetAnahtarKelimeleri('onparmak');
 
 const egzersizler = [
@@ -17,9 +18,12 @@ const egzersizler = [
   { ad: 'Hece ve Ritim', aciklama: 'Eşit süreli vuruş ritmi için iki ve üç harfli heceler', href: '/sinav/?yontem=hece' },
   { ad: 'Sesli Dikte', aciklama: 'Duyduğunu yazma pratiği (kişiye uyarlı tempo)', href: '/sinav/?yontem=dikte' },
   { ad: 'En Zor Karma Paket', aciklama: 'Arşivdeki en zorlu cümlelerden 300 kelimelik parkur', href: '/sinav/?yontem=en-zor-karma' },
-  { ad: 'N-Gram Akış (Bigram & Trigram)', aciklama: 'Ngram Type tarzı sık Türkçe ikili/üçlü harf ve ek geçiş antrenmanı', href: '/oyunlar/?oyun=ngram' },
-  { ad: 'Kâtip Yarışı (Bot Düellosu)', aciklama: 'TypeRacer & KatipOnline tarzı 90 / 120 / 156 net botlarla canlı hız yarışı', href: '/oyunlar/?oyun=yaris' },
+  { ad: 'N-Gram Akış (Bigram & Trigram)', aciklama: 'Türkçedeki sık ikili ve üçlü harf geçişleri', href: '/oyunlar/?oyun=ngram' },
+  { ad: 'Kâtip Yarışı (Bot Düellosu)', aciklama: '90, 120 veya 156 net hedefli botlarla hız yarışı', href: '/oyunlar/?oyun=yaris' },
 ];
+const hedefEgzersizler = Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) => ({
+  ...egzersiz, href: `/sinav/?yontem=${id}&sure=60`,
+}));
 ---
 <SubdomainLayout
   title={title}
@@ -60,6 +64,18 @@ const egzersizler = [
       <div style="padding:14px 18px" data-ex-analiz></div>
     </section>
 
+    <section class="panel" data-solid aria-labelledby="op-hedef-egzersiz">
+      <div class="op-ph"><h2 id="op-hedef-egzersiz">Belirli bir beceriyi çalış</h2></div>
+      <div class="op-ogrenme-liste">
+        {hedefEgzersizler.map((e) => (
+          <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href}>
+            <span class="op-ogrenme-item__metin"><strong>{e.ad}</strong><small>{e.aciklama}</small></span>
+            <span aria-hidden="true">›</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <section class="panel" data-solid>
       <div class="op-ph op-ph--ex">
         <span>Çalışma yöntemleri</span>
@@ -84,5 +100,6 @@ const egzersizler = [
 </SubdomainLayout>
 
 <style>
+#op-hedef-egzersiz { margin: 0; font: inherit; }
 :global(.op-egz-rozet){display:inline-flex;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--op-tint);color:var(--op-accent);border:1px solid var(--op-line);}
 </style>

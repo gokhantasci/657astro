@@ -117,8 +117,8 @@ test('onparmak dersler: tamamlananlar ayrışır, başarı yazılır ve düzey �
   });
 
   await page.goto('/on-parmak-app/dersler/');
-  await expect(page.locator('[data-d-tamam-ders]')).toHaveText('2 / 30');
-  await expect(page.locator('[data-d-tamam-seviye]')).toHaveText('6 / 90');
+  await expect(page.locator('[data-d-tamam-ders]')).toHaveText('2 / 33');
+  await expect(page.locator('[data-d-tamam-seviye]')).toHaveText('6 / 99');
   await expect(page.locator('[data-d-duzey-etiket]')).not.toHaveText('Başlangıç Düzeyi');
   await expect(page.locator('[data-d-liste] .dr-item.is-done')).toHaveCount(1);
   await expect(page.locator('[data-d-liste] .dr-item.is-weak')).toHaveCount(1);

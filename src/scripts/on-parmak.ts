@@ -40,6 +40,9 @@ import {
   bloklaraBol,
   enSik200AkisiUret,
   heceRitmiUret,
+  HEDEF_EGZERSIZLER,
+  hedefEgzersizMetni,
+  hedefEgzersizMi,
   metinIdCoz,
   sikKelimeAkisiUret,
   tempoHedefKelimeIdx,
@@ -327,6 +330,9 @@ if (root) {
   let gorunumModu: GorunumModu = kayitliTercih.stil;
   let oturumModu: OturumModu = 'calisma';
   let calismaYontemi: CalismaYontemi = 'standart';
+  const egzersizImlaSabit = () => oturumModu === 'calisma' && hedefEgzersizMi(calismaYontemi)
+    && 'seviyeler' in HEDEF_EGZERSIZLER[calismaYontemi];
+  const etkinYazimModu = () => egzersizImlaSabit() ? 'imlali' : yazimModu;
   let klavyeDuzeni: KlavyeDuzeni = kayitliTercih.klavye;
   root.dataset.gorunum = gorunumModu;
   root.dataset.boyut = kayitliTercih.boyut;
@@ -410,7 +416,7 @@ if (root) {
       grupId: aktifGrupId,
       metinIdx: aktifMetinIdx,
       sureSaniye,
-      yazimModu,
+      yazimModu: etkinYazimModu(),
       calismaYontemi,
       ekranModu: gorunumModu,
       klavyeDuzeni,
@@ -556,7 +562,8 @@ if (root) {
       kor: 'Kör Yazma',
       zen: 'Zen',
     };
-    if (elOzetYontem) elOzetYontem.textContent = yAd[calismaYontemi] ?? calismaYontemi;
+    if (elOzetYontem) elOzetYontem.textContent = hedefEgzersizMi(calismaYontemi)
+      ? HEDEF_EGZERSIZLER[calismaYontemi].ad : yAd[calismaYontemi];
     if (elOzetSure) {
       if (calismaYontemi === 'tamamla') {
         elOzetSure.textContent = 'Kronometre ↑';
@@ -566,9 +573,17 @@ if (root) {
         elOzetSure.textContent = `${dk}:${sn}`;
       }
     }
-    if (elOzetMod) elOzetMod.textContent = mAd[yazimModu] ?? yazimModu;
+    const etkinImla = etkinYazimModu();
+    if (elOzetMod) elOzetMod.textContent = mAd[etkinImla] ?? etkinImla;
     if (elHizliSure) elHizliSure.value = String(sureSaniye);
-    if (elHizliMod) elHizliMod.value = yazimModu;
+    if (elHizliMod) {
+      elHizliMod.value = etkinImla;
+      elHizliMod.disabled = egzersizImlaSabit();
+    }
+    elModBtns.forEach((btn) => {
+      btn.disabled = egzersizImlaSabit();
+      btn.setAttribute('aria-pressed', String(btn.dataset.opMod === etkinImla));
+    });
     elHizliKlavyeBtns.forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.opHizliKlavye === klavyeDuzeni))
     );
@@ -862,7 +877,8 @@ if (root) {
       'en-sik-200': 'En Sık 200 Kâtiplik Kelimesi',
       'en-zor-karma': `En Zor Karma #${aktifZorNo} (300 Kelime)`,
     };
-    const metin = yontemMesaj[calismaYontemi] ?? (aktifPaylasimNotu || '');
+    const metin = hedefEgzersizMi(calismaYontemi) ? HEDEF_EGZERSIZLER[calismaYontemi].aciklama
+      : (yontemMesaj[calismaYontemi] ?? aktifPaylasimNotu);
     elBilgi.textContent = metin;
     elBilgi.hidden = !metin;
   }
@@ -1078,7 +1094,10 @@ if (root) {
     aktifBlokIdx = 0;
     blokGecmisiYazilan = [];
 
-    if (oturumModu !== 'sinav' && calismaYontemi === 'hatali-kelimeler') {
+    if (oturumModu === 'calisma' && hedefEgzersizMi(calismaYontemi)) {
+      hedefMetin = hedefEgzersizMetni(calismaYontemi, klavyeDuzeni);
+      bilgi = HEDEF_EGZERSIZLER[calismaYontemi].ad;
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'hatali-kelimeler') {
       const depo = hataliKelimeDepoOku(localStorage);
       const uretilen = hataliKelimeCalismasiUret(
         Object.values(depo.aktif),
@@ -1126,6 +1145,7 @@ if (root) {
   }
 
   function aktifMetinKimligi(): string {
+    if (oturumModu === 'calisma' && hedefEgzersizMi(calismaYontemi)) return `egzersiz-${calismaYontemi}-${klavyeDuzeni}:1`;
     return ozelHamMetin !== null ? 'ozel-calisma:1' : `${aktifGrupId}:${aktifMetinIdx + 1}`;
   }
 
@@ -1974,7 +1994,7 @@ if (root) {
       klavye: klavyeDuzeni,
       stil: gorunumModu,
       tur: oturumModu === 'sinav' ? 'sinav' : 'calisma',
-      imla: yazimModu,
+      imla: etkinYazimModu(),
       yontem: calismaYontemi,
       hataliKelimeler,
     };
@@ -2128,7 +2148,7 @@ if (root) {
     const tarihStr = new Date().toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' });
     const kbAd = klavyeDuzeni === 'q' ? 'Türkçe Q' : klavyeDuzeni === 'e' ? 'Türkçe E' : 'Türkçe F';
     const imlaAd =
-      yazimModu === 'imlali'
+      etkinYazimModu() === 'imlali'
         ? 'İmlalı'
         : yazimModu === 'imlasiz-ozel'
           ? 'İmlasız (Özel)'
@@ -2557,7 +2577,7 @@ if (root) {
                 <tr><th>Hata Sayısı</th><td class="num op-metin-err">${s.yanlisVurus} <small>(${s.hataliKelime} kelime)</small></td></tr>
                 <tr><th>Vuruş Hata Oranı</th><td class="num">% ${vurusHataOrani}</td></tr>
                 <tr><th>Sınav Süresi</th><td class="num">${sureBicim(sureSaniye)} <small>(geçen: ${sureBicim(gecenSn)})</small></td></tr>
-                <tr><th>İmla Durumu</th><td class="num">${YAZIM_MODU_ETIKETLERI[yazimModu]}</td></tr>
+                <tr><th>İmla Durumu</th><td class="num">${YAZIM_MODU_ETIKETLERI[etkinYazimModu()]}</td></tr>
                 <tr><th>Doğruluk Oranı</th><td class="num">% ${s.dogrulukYuzdesi}</td></tr>
                 <tr><th>3 Dk Resmî Eşdeğeri</th><td class="num">${s.ucDakikaEsdegeri}</td></tr>
               </tbody>
@@ -2964,6 +2984,7 @@ if (root) {
       elKlavyeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       klavyeDuzeni = (btn.dataset.opKlavyeDuzen as KlavyeDuzeni) || 'f';
       klavyeCiz();
+      if (calismaYontemi === 'sol-el' || calismaYontemi === 'sag-el') metniYukle();
       paylasimKutusuGuncelle(true);
       ozetCipGuncelle();
     })
@@ -2992,6 +3013,7 @@ if (root) {
       klavyeDuzeni = (btn.dataset.opHizliKlavye as KlavyeDuzeni) || 'f';
       elKlavyeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opKlavyeDuzen === klavyeDuzeni)));
       klavyeCiz();
+      if (calismaYontemi === 'sol-el' || calismaYontemi === 'sag-el') metniYukle();
       paylasimKutusuGuncelle(true);
       ozetCipGuncelle();
     })
@@ -3538,19 +3560,31 @@ if (root) {
   gecmisiCiz();
   hataliPaneliGuncelle();
 
-  Promise.all([
-    fetch(yerelYol('/veri/klavye-metinleri.json')).then((r) => {
+  const params = new URLSearchParams(window.location.search);
+  const paylasilan = paylasimParamsOku(params);
+  const zorlukYontemi = (yontem?: string | null) => yontem === 'en-sik-200' || yontem === 'en-zor-karma';
+  const zorlukDugmeleri = elYontemBtns.filter((b) => zorlukYontemi(b.dataset.opYontem));
+  const zorlukGerekli = zorlukYontemi(paylasilan.yontem);
+  zorlukDugmeleri.forEach((b) => b.disabled = true);
+  const zorlukIstegi = fetch(yerelYol('/veri/klavye-zorluk-ve-sik-200.json'), {
+    priority: zorlukGerekli ? 'auto' : 'low',
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+    .then((paket: ZorlukPaketi | null) => {
+      zorlukVerisi = paket;
+      zorlukDugmeleri.forEach((b) => b.disabled = false);
+    });
+
+  fetch(yerelYol('/veri/klavye-metinleri.json'))
+    .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
-    }),
-    fetch(yerelYol('/veri/klavye-zorluk-ve-sik-200.json'))
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null),
-  ])
-    .then(([paket, zorlukPaket]: [VeriPaketi, ZorlukPaketi | null]) => {
+    })
+    .then(async (paket: VeriPaketi) => {
+      if (zorlukGerekli) await zorlukIstegi;
       veri = paket;
-      zorlukVerisi = zorlukPaket;
-      const zorParam = Number(new URLSearchParams(window.location.search).get('zorNo'));
+      const zorParam = Number(params.get('zorNo'));
       if (Number.isInteger(zorParam) && zorParam >= 1 && zorParam <= 5) {
         aktifZorNo = zorParam;
       }
@@ -3562,7 +3596,6 @@ if (root) {
         elGrup.append(opt);
       }
       // URL query parametrelerini uygula (?id=zabit-katibi-2022-19&sure=180&mod=imlasiz&klavye=f)
-      const params = new URLSearchParams(window.location.search);
       const qId = metinIdCoz(params.get('id'), paket.gruplar);
       const qGrup = params.get('grup');
       const qMetin = Number(params.get('metin'));
@@ -3588,7 +3621,6 @@ if (root) {
       elGrup.value = aktifGrupId;
       metinListesiniDoldur();
 
-      const paylasilan = paylasimParamsOku(params);
       if (paylasilan.sure) {
         sureSaniye = paylasilan.sure;
         kalanSaniye = paylasilan.sure;

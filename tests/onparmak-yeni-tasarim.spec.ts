@@ -142,6 +142,46 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
     await expect(page.locator('[data-g-tablo]')).toContainText('Serbest Yazma (Zen)');
   });
 
+  test('Hız testi sonradan düzeltilen hatalı kelimeyi bulur ve süresiz tekrar başlatır', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/on-parmak-app/hiz-testi/');
+    await page.locator('#htMode').selectOption('custom');
+    await page.locator('[data-ht-style="klasik"]').click();
+    await page.locator('#htCustom').fill('ışık masa ışık');
+    await page.locator('[data-ht-start]').click();
+    const input = page.locator('#htInput');
+    await input.fill('isik');
+    await input.fill('ışık ');
+    await page.locator('[data-ht-finish]').click();
+    await expect(page.locator('.ht-odak li')).toHaveText(/ışık/);
+    await expect(page.getByRole('link', { name: 'Zayıf Tuşları Çalış' })).toHaveAttribute('href', /yontem=zayif-tus&klavye=[fqe]/);
+    await page.getByRole('button', { name: 'Bu Kelimeleri Çalış' }).click();
+    await expect(page.locator('#htSource')).toHaveText('ışık ışık ışık');
+    await expect(page.locator('#htClock')).toHaveText('00:00');
+    await page.locator('#htInput').fill('ışık ışık ışık');
+    await expect(page.getByRole('heading', { name: 'Hatalı Kelime Tekrarı Sonucu' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Bu Kelimeleri Çalış' })).toHaveCount(0);
+  });
+
+  test('Beceri egzersizleri klavye düzeni ve tarih işaretleriyle çalışır', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/on-parmak-app/egzersizler/');
+    await expect(page.getByRole('heading', { name: 'Belirli bir beceriyi çalış' })).toBeVisible();
+    await page.getByRole('button', { name: 'E Klavye' }).click();
+    await page.getByRole('link', { name: /Tarih, Saat ve Dosya No/ }).click();
+    await expect(page).toHaveURL(/yontem=tarih-saat&sure=60&klavye=e/);
+    await expect(page.locator('[data-op-kaynak-bilgi]')).toHaveText('Tarih, Saat ve Dosya No');
+    await expect(page.locator('[data-op-hedef]')).toContainText('09:30');
+    const sol = async (duzen: string) => {
+      await page.goto(`/on-parmak-app/sinav/?yontem=sol-el&klavye=${duzen}`);
+      await expect(page.locator('[data-op-kaynak-bilgi]')).toHaveText('Sol El Kontrolü');
+      return page.locator('[data-op-hedef]').textContent();
+    };
+    const q = await sol('q');
+    const e = await sol('e');
+    expect(q).not.toBe(e);
+  });
+
   test('E Klavye (TS 13771) gerçek parmak rehberli klavyeyi gösterir ve F/Q/E sanal klavyesi hiçbir ekranda taşmaz', async ({ page }) => {
     await mockApi(page);
 
@@ -184,7 +224,10 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
       };
     });
 
-    await page.goto('/on-parmak-app/metin-yazdir/');
+    await page.goto('/on-parmak-app/arsiv/');
+    await page.locator('[data-ar-grup-id="pgm-2026"]').getByRole('link', { name: 'Yazdır' }).click();
+    await expect(page).toHaveURL(/\/on-parmak-app\/metin-yazdir\/\?grup=pgm-2026$/);
+    await expect(page.locator('[data-my-grup]')).toHaveValue('pgm-2026');
     await expect(page.locator('[data-my-site-adres]')).toHaveText('onparmak.657.com.tr');
     const govde = page.locator('[data-my-kagit-govde]');
     await expect(govde).not.toBeEmpty({ timeout: 15000 });

@@ -37,3 +37,17 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
   <script>import '../../../scripts/on-parmak-hiz-testi';</script>
 </SubdomainLayout>
+
+<style is:global>
+  .ht-sonuc-baslik { margin: 0; font: inherit; outline-offset: 4px; }
+  .ht-sonuc-metrikler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ht-odak { border-block-start: 1px solid var(--op-line); padding-block-start: 14px; }
+  .ht-odak h3 { margin: 0 0 8px; font-size: 1rem; color: var(--op-heading); }
+  .ht-odak ul, .ht-odak-eylemler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ht-odak ul { padding: 0; margin: 0 0 12px; list-style: none; }
+  .ht-odak li { background: var(--op-bg); border: 1px solid var(--op-line); border-radius: 6px; padding: 4px 8px; overflow-wrap: anywhere; }
+  .ht-odak-eylemler :focus-visible { outline: 2px solid var(--op-accent); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .ht-sonuc-metrikler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

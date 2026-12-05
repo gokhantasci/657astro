@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { yerelYol } from '../lib/site-yolu';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
+import { HEDEF_EGZERSIZLER } from '../lib/klavye-calisma-modlari';
 
 interface Props { standalone?: boolean; odak?: 'sinav' | 'canli' | 'arsiv' | 'kriterler'; activeHref?: string; }
 const { standalone = false, odak = 'sinav', activeHref = '/' } = Astro.props;
@@ -77,6 +79,7 @@ const jsonLd = [
 ];
 ---
 <Kabuk {...kabukProps} jsonLd={jsonLd}>
+  <link slot="preload" rel="preload" as="fetch" type="application/json" crossorigin="anonymous" href={yerelYol('/veri/klavye-metinleri.json')} />
   <header class="portal-sayfa-basligi">
     <div class="container">
       {standalone ? (
@@ -263,6 +266,9 @@ const jsonLd = [
                   <button type="button" class="op-pill" data-op-yontem="dikte" aria-pressed="false">Sesli Dikte</button>
                   <button type="button" class="op-pill" data-op-yontem="en-sik-200" aria-pressed="false">En Sık 200 Kelime</button>
                   <button type="button" class="op-pill" data-op-yontem="en-zor-karma" aria-pressed="false">En Zor Karma</button>
+                  {Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) => (
+                    <button type="button" class="op-pill" data-op-yontem={id} aria-pressed="false">{egzersiz.ad}</button>
+                  ))}
                   <button type="button" class="op-pill op-pill--hatali" data-op-yontem="hatali-kelimeler" aria-pressed="false" hidden>Hatalı Kelimelerim</button>
                 </div>
               </div>

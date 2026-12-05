@@ -1,5 +1,5 @@
 import type { CalismaYontemi } from './klavye-calisma-modlari';
-import { metinIdUret } from './klavye-calisma-modlari';
+import { HEDEF_EGZERSIZLER, hedefEgzersizMi, metinIdUret } from './klavye-calisma-modlari';
 import type { YazimModu } from './klavye-degerlendirme';
 
 export type PaylasilanEkranModu =
@@ -59,7 +59,7 @@ const YAZIM_KISA_AD: Record<YazimModu, string> = {
   imlali: 'İmlalı (Noktalamalı)',
 };
 
-const YONTEM_KISA_AD: Record<CalismaYontemi, string> = {
+const YONTEM_KISA_AD: Record<Exclude<CalismaYontemi, keyof typeof HEDEF_EGZERSIZLER>, string> = {
   standart: 'Süreli Deneme',
   tamamla: 'Metni Bitirme',
   blok: 'Parça Parça (15)',
@@ -123,7 +123,8 @@ export function paylasimOzeti(ayar: PaylasimAyarlari, metinBaslik: string): stri
     metinBaslik,
     sureStr,
     YAZIM_KISA_AD[ayar.yazimModu],
-    ayar.calismaYontemi !== 'standart' ? YONTEM_KISA_AD[ayar.calismaYontemi] : '',
+    ayar.calismaYontemi === 'standart' ? '' : hedefEgzersizMi(ayar.calismaYontemi)
+      ? HEDEF_EGZERSIZLER[ayar.calismaYontemi].ad : YONTEM_KISA_AD[ayar.calismaYontemi],
     ayar.klavyeDuzeni === 'q' ? 'Q Klavye' : ayar.klavyeDuzeni === 'e' ? 'E Klavye' : 'F Klavye',
     ayar.oturumModu === 'sinav' ? 'Sınav Modu' : '',
     ayar.silmeKilidi ? 'Silme Kilitli' : '',
@@ -137,7 +138,7 @@ export function paylasimParamsOku(params: URLSearchParams) {
   const sure = sureParamCoz(params.get('sure'));
   const mod = yazimModuParamCoz(params.get('mod'));
   const rawYontem = params.get('yontem') as CalismaYontemi | null;
-  const yontem = rawYontem && YONTEM_GECERLI.has(rawYontem) ? rawYontem : null;
+  const yontem = rawYontem && (YONTEM_GECERLI.has(rawYontem) || hedefEgzersizMi(rawYontem)) ? rawYontem : null;
   const rawEkran = params.get('ekran') as PaylasilanEkranModu | null;
   const ekran = rawEkran && EKRAN_GECERLI.has(rawEkran) ? rawEkran : null;
   const rawKlavye = params.get('klavye')?.toLocaleLowerCase('tr-TR');

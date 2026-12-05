@@ -1,6 +1,35 @@
 // On Parmak Klavye Sınavı alternatif metin çalışma yöntemleri ve Türkçe kelime havuzları.
 
+import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, type KlavyeDuzeni } from './klavye-analiz';
+
+export const HEDEF_EGZERSIZLER = {
+  'turkce-harfler': { ad: 'Türkçe Harf Geçişleri', aciklama: 'Noktalı ve noktasız i ile ç, ğ, ö, ş, ü tuşlarını karşılaştır.', seviyeler: [
+    { ad: 'Noktalı ve noktasız i', metin: 'ıi iı ılık ilik ışık eşik kır kir kıl kil ıslak isli ısın işin' },
+    { ad: 'Türkçeye özgü harfler', metin: 'çöz çözücü sözcük şişe göğüs öğüt gül gülüş düğüm güç ışık çağrı' },
+    { ad: 'Cümlede harf geçişleri', metin: 'ışıl ile inci öğle arasında küçük çiçekçide gül seçti' },
+  ] },
+  'shift-noktalama': { ad: 'Shift ve Noktalama', aciklama: 'Karşı elin Shift tuşuyla büyük harfe geç, işaretten sonra temel sıraya dön.', seviyeler: [
+    { ad: 'Türkçe büyük ve küçük harfler', metin: 'Iğdır, İstanbul, İzmir, Çorum, Ödemiş, Şile, Üsküdar.' },
+    { ad: 'Soru, virgül ve nokta', metin: 'Dosya hazır mı? Evet, tutanak hazır. İki ek daha var.' },
+    { ad: 'Parantez ve tırnak', metin: 'Not: "Ek belge" (2 sayfa) dosyaya eklendi. Ekler kimde?' },
+  ] },
+  'tarih-saat': { ad: 'Tarih, Saat ve Dosya No', aciklama: 'Rakamlar arasında nokta, iki nokta ve eğik çizgi geçişini çalış.', seviyeler: [
+    { ad: 'Tarih', metin: '05.01.2026 21.03.2026 07.08.2026 19.11.2026 30.12.2026' },
+    { ad: 'Saat', metin: '08:05 09:30 10:45 12:00 14:25 16:50 17:15' },
+    { ad: 'Dosya numarası ve cümle', metin: '2026/154 sayılı dosya 05.12.2026 günü saat 09:30 için planlandı.' },
+  ] },
+  'sol-el': { ad: 'Sol El Kontrolü', aciklama: 'Seçtiğin klavye düzeninde sol el tuşlarıyla kelime ve geçiş çalış.' },
+  'sag-el': { ad: 'Sağ El Kontrolü', aciklama: 'Seçtiğin klavye düzeninde sağ el tuşlarıyla kelime ve geçiş çalış.' },
+} as const;
+
+type HedefEgzersiz = keyof typeof HEDEF_EGZERSIZLER;
+
+export function hedefEgzersizMi(yontem: string): yontem is HedefEgzersiz {
+  return Object.hasOwn(HEDEF_EGZERSIZLER, yontem);
+}
+
 export type CalismaYontemi =
+  | HedefEgzersiz
   | 'standart'
   | 'tamamla'
   | 'blok'
@@ -41,6 +70,18 @@ export const EN_SIK_TURKCE_KELIMELER: readonly string[] = [
   'zorunlu', 'zümre', 'açık', 'adli', 'ağır', 'aile', 'akıl', 'alan', 'alt', 'ana',
   'anlam', 'ara', 'aralık', 'artış', 'asıl', 'aylık', 'ayrı', 'bağlı', 'bakım', 'baraj',
 ];
+
+export function hedefEgzersizMetni(yontem: HedefEgzersiz, duzen: KlavyeDuzeni): string {
+  const egzersiz = HEDEF_EGZERSIZLER[yontem];
+  if ('seviyeler' in egzersiz) return egzersiz.seviyeler.map((seviye) => seviye.metin).join(' ');
+
+  const klavye = duzen === 'q' ? KLAVYE_Q : duzen === 'e' ? KLAVYE_E : KLAVYE_F;
+  const tuslar = klavye.flat().filter(({ ch, parmak }) => /^\p{L}$/u.test(ch) && (yontem === 'sol-el' ? parmak < 5 : parmak > 5)).map(({ ch }) => ch);
+  const harfler = new Set(tuslar);
+  const kelimeler = EN_SIK_TURKCE_KELIMELER.filter((kelime) => [...kelime].every((harf) => harfler.has(harf)));
+  const gecisler = tuslar.map((harf, i) => harf + tuslar[(i + 1) % tuslar.length]);
+  return [...tuslar, ...gecisler, ...kelimeler, ...gecisler.slice().reverse(), ...kelimeler].join(' ');
+}
 
 /** Tek ve çift heceli ritmik Türkçe çalışma birimleri. */
 const TURKCE_HECELER: readonly string[] = [
@@ -156,10 +197,10 @@ export function zayifTusCalismasiUret(
     .filter((x) => x.puan > 0)
     .sort((a, b) => b.puan - a.puan || a.w.length - b.w.length);
 
-  const havuz = (puanli.length >= 10 ? puanli.map((x) => x.w) : adaylar).slice(0, 36);
+  const havuz = (puanli.length ? puanli.map((x) => x.w) : adaylar).slice(0, 36);
   const sonuc: string[] = [];
   for (let i = 0; i < hedefAdet; i++) {
-    sonuc.push(havuz[(i * 7) % havuz.length]);
+    sonuc.push(havuz[i % havuz.length]);
   }
   return sonuc.join(' ');
 }

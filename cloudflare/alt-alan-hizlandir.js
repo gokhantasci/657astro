@@ -15,7 +15,7 @@ const UYGULAMALAR = {
 };
 
 const GYS_DIZIN = /^\/(konular|mulakat|canli-sinav|performans|studyo|ilanlar|sinavlar|sorular)\/?$/;
-const ONPARMAK_DIZIN = /^\/(sinav|hiz-testi|egzersizler|oyunlar|arsiv|zorluk-siralamasi|gecmis|hatali-kelimeler|canli-sinav|kriterler)\/?$/;
+const ONPARMAK_DIZIN = /^\/(sinav|hiz-testi|egzersizler|oyunlar|arsiv|metin-yazdir|zorluk-siralamasi|gecmis|hatali-kelimeler|canli-sinav|kriterler)\/?$/;
 const KOK_ON_EK = /^\/(?:_astro\/|veri\/|og\/|fonts\/|assets\/)/;
 const KOK_AD = /^\/(?:favicon[^/]*|logo[^/]*|bayrak[^/]*|sw\.js|manifest\.webmanifest|onparmak-manifest\.webmanifest|gys-manifest\.webmanifest|on-parmak[^/]*|araclar[^/]*|yazilar[^/]*|adalet-bakanligi[^/]*|cte-kurum[^/]*|gys[^/]*)$/;
 

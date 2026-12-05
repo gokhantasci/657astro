@@ -3,9 +3,10 @@
 // Kullanım: node scripts/mobil-css-sirasi.mjs  (bulgu varsa çıkış kodu 1)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 
-const kok = new URL('../src/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const kok = fileURLToPath(new URL('../src/', import.meta.url));
 const dosyalar = [];
 (function gez(d) {
   for (const a of readdirSync(d)) {
