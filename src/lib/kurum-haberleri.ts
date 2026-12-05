@@ -1,4 +1,5 @@
-import raw from '../data/haberler.json' with {type:'json'};
+import guncel from '../data/haberler.json' with {type:'json'};
+import hskArsiv from '../data/hsk-arsiv.json' with {type:'json'};
 import {yayinDisi} from './yayin-filtresi';
 import { personelEtiketle } from './personel-etiket';
 
@@ -12,6 +13,9 @@ export interface KurumHaberi {
   personel: boolean;
   tags: string[];
 }
+
+// HSK geçmişi (2010'dan) hsk-arsiv.json'da durur (scripts/hsk-arsiv-doldur.mjs); güncel kayıt aynı başlıkta arşivin üstüne yazar.
+const raw = [...hskArsiv, ...guncel] as typeof guncel;
 
 export const kurumHaberleri: KurumHaberi[] = [
   ...new Map(

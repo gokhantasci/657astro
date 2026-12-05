@@ -1,0 +1,160 @@
+// @657comtr otomatik Instagram yayınları.
+//   node scripts/instagram-otomasyon.mjs hikaye            → her sabah 09:00 (İstanbul): en yakın geri sayım hikâyesi
+//                                                             (+ enflasyon verisi yarın/bugünse ayrı hikâye; + Pzt/Çar/Cum hesap hikâyesi)
+//   node scripts/instagram-otomasyon.mjs enflasyon         → beklenti güncellendiyse beklenti + haber özeti gönderisi, resmî veri girildiyse veri gönderisi
+//   node scripts/instagram-otomasyon.mjs tohumla           → mevcut veriyi "paylaşıldı" say (ilk kurulumda geçmişi paylaşmamak için)
+//   node scripts/instagram-otomasyon.mjs onizleme <klasör> → bütün görselleri bugünkü veriyle üretir, hiçbir şey göndermez
+// IG_KULLANICI_ID ve IG_TOKEN yoksa (ya da IG_DENEME=1) görseller local-inceleme/ig-otomasyon/ altına yazılır, Instagram'a gönderilmez.
+// Görsel adresi: Instagram yalnızca herkese açık URL kabul eder; JPEG'ler public/ig-ozel/otomasyon/ altına commit'lenir,
+// commit'e sabitlenmiş raw.githubusercontent.com adresi kullanılır, paylaşımdan sonra dosyalar silinir.
+// Aynı paylaşım ikinci kez gönderilmez: anahtarlar src/data/instagram-otomasyon.json içinde tutulur.
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
+import * as G from './instagram-gorsel.mjs';
+
+const KOK = fileURLToPath(new URL('../', import.meta.url));
+const DURUM = new URL('../src/data/instagram-otomasyon.json', import.meta.url);
+const DEPO = 'gokhantasci/657astro';
+const GORSEL_KLASORU = 'public/ig-ozel/otomasyon';
+const GRAPH = 'https://graph.facebook.com/v21.0';
+const BEKLENEN_KULLANICI = '657comtr';
+const HESAP_HIKAYE_GUNLERI = { 1: 'bedelli', 3: 'kira', 5: 'zabit' };   // 1=Pazartesi, 3=Çarşamba, 5=Cuma
+
+// ---------- zaman (İstanbul) ----------
+const istanbulParcalar = (d = new Date()) => Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value]));
+const bugunIso = (d = new Date()) => { const p = istanbulParcalar(d); return `${p.year}-${p.month}-${p.day}`; };
+const haftaGunu = (d = new Date()) => ({ Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 })[istanbulParcalar(d).weekday];
+const gunFarki = (bugun, tarih) => Math.round((Date.parse(tarih.slice(0, 10) + 'T00:00:00Z') - Date.parse(bugun + 'T00:00:00Z')) / 864e5);
+const sayacZamani = s => new Date(s.tarih + (s.tarih.length === 16 ? ':00' : '') + '+03:00');
+
+// ---------- durum ----------
+const durumOku = () => { try { return JSON.parse(readFileSync(DURUM, 'utf8')); } catch { return { yayinlanan: [] }; } };
+const durumYaz = d => { d.yayinlanan = d.yayinlanan.slice(-300); writeFileSync(DURUM, JSON.stringify(d, null, 1) + '\n'); };
+const kisa = s => createHash('sha1').update(s).digest('hex').slice(0, 12);
+
+// ---------- Instagram ----------
+async function graph(yol, govde, yontem = 'POST') {
+  const r = await fetch(`${GRAPH}${yol}`, yontem === 'POST'
+    ? { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(govde) }
+    : { method: 'GET', headers: { Authorization: `Bearer ${govde.access_token}` } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(`Graph API ${yol}: ${j.error?.message || r.status}`);
+  return j;
+}
+async function hesabiDogrula(kullanici, token) {
+  const d = await graph(`/${kullanici}?fields=username`, { access_token: token }, 'GET');
+  if (d.username !== BEKLENEN_KULLANICI) throw new Error(`Instagram kimliği @${d.username} hesabına ait; beklenen @${BEKLENEN_KULLANICI}. Paylaşım iptal edildi.`);
+}
+async function instagramaGonder({ tur, gorsel, aciklama }, kullanici, token) {
+  const govde = { image_url: gorsel, access_token: token, ...(tur === 'hikaye' ? { media_type: 'STORIES' } : { caption: aciklama }) };
+  const kap = await graph(`/${kullanici}/media`, govde);
+  for (let i = 0; ; i++) {
+    const d = await graph(`/${kap.id}?fields=status_code`, { access_token: token }, 'GET');
+    if (d.status_code === 'FINISHED') break;
+    if (d.status_code === 'ERROR' || d.status_code === 'EXPIRED' || i >= 12) throw new Error(`Kapsayıcı durumu: ${d.status_code}`);
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+}
+const git = (...a) => execFileSync('git', a, { cwd: KOK, encoding: 'utf8' }).trim();
+
+// isler: [{ anahtar, tur: 'hikaye'|'gonderi', ad, olustur: async () => Buffer, aciklama }]
+async function calistir(isler, { onizlemeKlasoru } = {}) {
+  const durum = durumOku();
+  const bekleyen = isler.filter(i => !durum.yayinlanan.includes(i.anahtar));
+  if (!bekleyen.length) return console.log('Paylaşılacak yeni içerik yok.');
+  const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
+  const canli = Boolean(kullanici && token) && !process.env.IG_DENEME && !onizlemeKlasoru;
+  const klasor = canli ? join(KOK, GORSEL_KLASORU) : join(KOK, onizlemeKlasoru || 'local-inceleme/ig-otomasyon');
+  mkdirSync(klasor, { recursive: true });
+  for (const i of bekleyen) { i.dosya = join(klasor, `${i.ad}.jpg`); writeFileSync(i.dosya, await i.olustur()); console.log(`Görsel hazır: ${i.ad} (${i.tur})`); }
+  if (!canli) { for (const i of bekleyen) console.log(`DENEME: paylaşılacaktı → ${i.tur} ${i.dosya}${i.aciklama ? '\n' + i.aciklama : ''}\n`); return; }
+
+  await hesabiDogrula(kullanici, token);
+  // Görselleri tek commit'le yayına al; commit'e sabitlenmiş adres kullanılır (Pages kuyruğu beklenmez).
+  git('add', GORSEL_KLASORU);
+  git('commit', '-m', 'Instagram otomasyon görselleri [skip ci]');
+  git('pull', '--rebase', '--autostash', 'origin', 'main');
+  git('push', 'origin', 'HEAD:main');
+  const sha = git('rev-parse', 'HEAD');
+  let hata = 0;
+  for (const i of bekleyen) {
+    const gorsel = `https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${i.ad}.jpg`;
+    try {
+      let tamam = false;
+      for (let d = 0; d < 6 && !tamam; d++) {
+        const h = await fetch(gorsel, { method: 'HEAD' }).catch(() => null);
+        if (h?.ok && /image\/jpeg/.test(h.headers.get('content-type') || '')) tamam = true; else await new Promise(r => setTimeout(r, 5000));
+      }
+      if (!tamam) throw new Error('Görsel adresi hazır olmadı');
+      const yay = await instagramaGonder({ ...i, gorsel }, kullanici, token);
+      durum.yayinlanan.push(i.anahtar); durumYaz(durum);   // her paylaşımdan sonra kaydedilir
+      console.log(`Paylaşıldı: ${i.ad} (${yay.id})`);
+    } catch (e) { hata++; console.error(`Paylaşılamadı: ${i.ad} → ${e.message}`); }
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  rmSync(join(KOK, GORSEL_KLASORU), { recursive: true, force: true });   // workflow silinen dosyaları bir sonraki commit'te işler
+  if (hata) process.exitCode = 1;
+}
+
+// ---------- iş tanımları ----------
+const etiketler = '#657 #kamupersoneli';
+function sayacIsleri(sayaclar, simdi, v) {
+  const bugun = bugunIso(simdi), isler = [];
+  const gelecek = sayaclar.filter(s => s.etkin && sayacZamani(s) > simdi).sort((a, b) => sayacZamani(a) - sayacZamani(b));
+  const enflasyonMu = s => /enflasyon|tüfe/i.test(s.baslik);
+  const bilgi = s => ({ kalan: gunFarki(bugun, s.tarih), tarih: s.tarih.slice(0, 10), saat: /T00:00(:00)?$/.test(s.tarih) ? '' : s.tarih.slice(11, 16), bugun });
+  const yakin = gelecek.find(s => !enflasyonMu(s));
+  if (yakin) isler.push({ anahtar: `hikaye:${bugun}:geri-sayim`, tur: 'hikaye', ad: `${bugun}-geri-sayim`, olustur: () => G.geriSayimHikayesi({ baslik: yakin.baslik, ...bilgi(yakin) }) });
+  const enf = gelecek.find(enflasyonMu);
+  if (enf && gunFarki(bugun, enf.tarih) <= 1) {
+    const ay = enf.baslik.match(/(\p{L}+ \d{4})/u)?.[1];
+    isler.push({ anahtar: `hikaye:${bugun}:enflasyon`, tur: 'hikaye', ad: `${bugun}-enflasyon-duyuru`, olustur: () => G.enflasyonDuyuruHikayesi({ baslik: ay ? `${ay} enflasyon verisi` : enf.baslik, ...bilgi(enf), saat: bilgi(enf).saat || '10:00' }) });
+  }
+  const hesap = HESAP_HIKAYE_GUNLERI[haftaGunu(simdi)];
+  if (hesap) {
+    const f = { bedelli: G.bedelliHikayesi, kira: G.kiraHikayesi, zabit: G.zabitHikayesi }[hesap];
+    isler.push({ anahtar: `hikaye:${bugun}:${hesap}`, tur: 'hikaye', ad: `${bugun}-${hesap}`, olustur: () => f(v, bugun) });
+  }
+  return isler;
+}
+const yuzde = n => '%' + G.virgul(n);
+function enflasyonIsleri(v, bugun) {
+  const isler = [], b = v.ilkBeklenen, hedef = G.ayEtiket(v.hedef);
+  const bk = kisa(v.imza.beklenti), vk = kisa(v.imza.veri);
+  if (b && b.oran != null) {
+    isler.push({ anahtar: `beklenti:${bk}:beklenti`, tur: 'gonderi', ad: `${bugun}-beklenti-${bk}`, olustur: () => G.beklentiGonderisi(v, bugun),
+      aciklama: `${G.ayEtiket(b)} aylık enflasyon beklentisi ${yuzde(b.oran)} (TCMB Piyasa Katılımcıları Anketi, ${v.anket}).\n\n${hedef} için memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHesaplama robotu ve haberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+    isler.push({ anahtar: `beklenti:${bk}:ozet`, tur: 'gonderi', ad: `${bugun}-haber-ozeti-${bk}`, olustur: () => G.haberOzetiGonderisi(v, bugun),
+      aciklama: `${v.baslik}: resmî TÜİK verileri ve güncel beklentiyle aylık TÜFE tablosu.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+  }
+  const son = v.aylar.filter(a => a.resmi).at(-1);
+  if (son) isler.push({ anahtar: `veri:${vk}`, tur: 'gonderi', ad: `${bugun}-enflasyon-verisi-${vk}`, olustur: () => G.veriGonderisi(v, bugun),
+    aciklama: `TÜİK ${G.ayEtiket(son)} enflasyon verisini açıkladı: aylık TÜFE ${yuzde(son.oran)}. ${G.AYLAR[v.aylar[0].ay - 1]}–${G.AYLAR[son.ay - 1]} döneminde toplam artış ${yuzde(v.toplamResmi)}.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}.\n\nHesaplama robotu için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #tüik #memurzammı ${etiketler}` });
+  return isler;
+}
+
+// ---------- komutlar ----------
+const sayaclariOku = () => JSON.parse(readFileSync(new URL('../src/data/sayaclar.json', import.meta.url), 'utf8')).sayaclar;
+const [, , komut, arg] = process.argv;
+const simdi = new Date(), bugun = bugunIso(simdi);
+try {
+  if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi, await hikayeVerisi()));
+  else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
+  else if (komut === 'tohumla') {
+    const v = await hikayeVerisi(), d = durumOku();
+    for (const i of enflasyonIsleri(v, bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
+    durumYaz(d); console.log('Mevcut beklenti ve veri paylaşıldı sayıldı.');
+  } else if (komut === 'onizleme') {
+    const v = await hikayeVerisi(), k = arg || 'local-inceleme/ig-otomasyon';
+    mkdirSync(join(KOK, k), { recursive: true });
+    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun),
+      { ad: 'hesap-bedelli', olustur: () => G.bedelliHikayesi(v, bugun) }, { ad: 'hesap-kira', olustur: () => G.kiraHikayesi(v, bugun) }, { ad: 'hesap-zabit', olustur: () => G.zabitHikayesi(v, bugun) }];
+    for (const i of tum) { writeFileSync(join(KOK, k, `${i.ad}.jpg`), await i.olustur()); console.log('Yazıldı:', join(k, `${i.ad}.jpg`)); }
+  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | tohumla | onizleme <klasör>'); process.exitCode = 1; }
+} catch (e) { console.error(e.message); process.exitCode = 1; }
+process.exit(process.exitCode ?? 0);

@@ -40,6 +40,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Git kimliği
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+      - run: npm ci
       - name: Haberi paylaş
         run: |
           if [ "$SADECE_DOGRULA" = 'true' ]; then
@@ -56,12 +62,20 @@ jobs:
           SADECE_DOGRULA: ${{ inputs.sadece_dogrula }}
           OZEL_GORSEL: ${{ github.event.inputs.ozel_gorsel }}
           OZEL_ACIKLAMA: ${{ github.event.inputs.ozel_aciklama }}
+      # Enflasyon beklentisi güncellendiyse beklenti + haber özeti, resmî veri girildiyse veri gönderisi (scripts/instagram-otomasyon.mjs).
+      - name: Enflasyon gönderileri
+        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel }}
+        run: node scripts/instagram-otomasyon.mjs enflasyon
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Paylaşım kaydını depoya yaz
         if: ${{ !cancelled() && !inputs.sadece_dogrula }}
         run: |
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
-          git add src/data/instagram-paylasilan.json
+          git add -A src/data/instagram-paylasilan.json src/data/instagram-otomasyon.json
+          git add -A public/ig-ozel/otomasyon 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Instagram paylaşım kaydı [skip ci]"
           git pull --rebase origin main
