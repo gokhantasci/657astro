@@ -100,7 +100,16 @@ export const tarihOku = s => {
   const [, g, a, y] = m;
   return `${y}-${a.padStart(2, '0')}-${g.padStart(2, '0')}`;
 };
-const mutlak = (href, taban) => { try { return new URL(coz(href), taban).href; } catch { return ''; } };
+// HSK ekleri "//Eklentiler/…pdf" biçiminde verilir: tarayıcı kuralına göre "Eklentiler" sunucu adı sayılır ve bağlantı kırılır.
+// Noktasız ilk parçalı "//xxx/" adresi sunucu değil yol kabul edilir ("/xxx/…"). Gerçek "//host.alanadi/…" adresleri değişmez.
+const mutlak = (href, taban) => {
+  try {
+    let h = coz(href).trim();
+    const m = h.match(/^\/\/([^/.?#]+)(\/.*)?$/);
+    if (m) h = `/${m[1]}${m[2] ?? ''}`;
+    return new URL(h, taban).href;
+  } catch { return ''; }
+};
 const sinif = (n, c) => ` ${n.attributes?.class ?? ''} `.replace(/\s+/g, ' ').includes(` ${c} `);
 
 function kayit(baslik, href, tarih, kaynak) {
