@@ -9,6 +9,8 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+// Sitenin kendi yayın filtresi (kişisel görevlendirme listeleri ve kararname haberleri yayımlanmaz); kural tek yerde kalır.
+import { yayinDisi } from '../src/lib/yayin-filtresi.ts';
 
 const SITE = 'https://657.com.tr';
 const YAZILAR = fileURLToPath(new URL('../src/content/yazilar/', import.meta.url));
@@ -43,6 +45,14 @@ function onMadde(metin) {
   return f;
 }
 
+// Ön maddeyi atıp yalnız gövdeyi verir (yayinDisi kişisel liste kalıplarını gövdede de arar).
+function govdeyiAl(metin) {
+  const m = metin.replace(/^﻿/, '');
+  if (!m.startsWith('---')) return m;
+  const son = m.indexOf('\n---', 3);
+  return son < 0 ? m : m.slice(son + 4);
+}
+
 export function adaylar() {
   const paylasilan = new Set(durumOku().map(x => x.url));
   const bugun = istanbul();
@@ -52,7 +62,10 @@ export function adaylar() {
     const metin = readFileSync(join(YAZILAR, ad), 'utf8');
     const f = onMadde(metin);
     if (!f || !f.title || !f.date) continue;
-    if (!Array.isArray(f.kategori) || !f.kategori.includes('Haberler') || f.taslak === true) continue;
+    if (!Array.isArray(f.kategori) || !f.kategori.includes('Haberler')) continue;
+    // Güvenli taraf: taslak yalnız açıkça false ise (ya da hiç yoksa) geçer; anlaşılamayan değer taslak sayılır.
+    if (f.taslak !== undefined && !(f.taslak === false || /^false$/i.test(String(f.taslak).trim()))) continue;
+    if (yayinDisi(String(f.title), govdeyiAl(metin))) continue;   // Astro şemasıyla aynı kural
     if (/<!--\s*657:[^>]*otomatik/.test(metin.slice(0, 1500))) continue; // yıllık/aylık otomatik üretilen yazılar
     const tarih = String(f.date).slice(0, 10);
     const fark = gunFarki(bugun, tarih);
