@@ -164,6 +164,15 @@ async function hesabiDogrula(kullanici, token) {
   if (d.username !== BEKLENEN_KULLANICI) throw new Error(`Instagram kimliği @${d.username} hesabına ait; beklenen @${BEKLENEN_KULLANICI}. Paylaşım iptal edildi.`);
 }
 
+async function yayinErisiminiDogrula() {
+  const { IG_KULLANICI_ID: kullanici, IG_TOKEN: token } = process.env;
+  if (!kullanici || !token) throw new Error('Instagram yayın sırları eksik.');
+  await hesabiDogrula(kullanici, token);
+  const sinir = await graph(`/${kullanici}/content_publishing_limit?fields=quota_usage`, { access_token: token }, 'GET');
+  if (!Number.isInteger(sinir.data?.[0]?.quota_usage)) throw new Error('Meta, Instagram yayın kotasını döndürmedi.');
+  console.log(`@${BEKLENEN_KULLANICI} ve yayın erişimi doğrulandı; gönderi oluşturulmadı.`);
+}
+
 // Tek görsellik elle paylaşım: node instagram-paylas.mjs ozel <görsel-url> <açıklama-dosyası>
 async function ozel(gorsel, aciklamaDosyasi) {
   const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
@@ -197,7 +206,7 @@ async function yayinla() {
     if (!head?.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) { console.log(`Kart henüz yayında değil (${gorsel}); sonraki çalışmada denenecek.`); continue; }
     if (!kullanici || !token) { console.log(`DENEME: paylaşılacaktı → ${h.title}\n${gorsel}\n${yazi(h)}\n`); continue; }
     try {
-      const yay = await bir(h, kullanici, token);
+      const yay = await bir({ ...h, gorsel }, kullanici, token);
       durum.push({ url: h.url, id: h.id, mediaId: yay.id, gun, baslik: h.title });
       writeFileSync(DURUM, JSON.stringify(durum, null, 1) + '\n');   // her paylaşımdan sonra yazılır; sonraki hata kaydı kaybettirmez
       console.log(`Paylaşıldı: ${h.title} (${yay.id})`);
@@ -211,6 +220,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , komut, dist, ek] = process.argv;
   if (komut === 'kart') await kartUret(dist || 'dist');
   else if (komut === 'yayinla') await yayinla();
+  else if (komut === 'dogrula') await yayinErisiminiDogrula();
   else if (komut === 'ozel') await ozel(dist, ek);
-  else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla | ozel <görsel-url> <açıklama-dosyası>'); process.exit(1); }
+  else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla | dogrula | ozel <görsel-url> <açıklama-dosyası>'); process.exit(1); }
 }
