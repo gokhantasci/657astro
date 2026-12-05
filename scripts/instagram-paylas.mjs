@@ -177,16 +177,23 @@ async function yayinErisiminiDogrula() {
 async function ozel(gorsel, aciklamaDosyasi) {
   const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
   if (!gorsel || !aciklamaDosyasi) throw new Error('Görsel URL’si ve açıklama dosyası gerekli.');
-  // Yalnız sitenin kendi /ig*/ klasöründeki JPEG'ler paylaşılabilir (rastgele adrese istek atılmaz).
+  // Pages kuyruğunu beklememek için aynı deponun tam commit kimliğine sabitlenmiş JPEG'leri de kabul et.
   const u = new URL(gorsel);
-  if (u.origin !== new URL(SITE).origin || !/^\/ig[\w-]*\/[\w.-]+\.jpg$/.test(u.pathname)) throw new Error(`Yalnız ${SITE}/ig*/….jpg adresleri paylaşılabilir.`);
+  const siteKarti = u.origin === new URL(SITE).origin && /^\/ig[\w-]*\/[\w.-]+\.jpg$/.test(u.pathname);
+  const depoKarti = u.origin === 'https://raw.githubusercontent.com' &&
+    /^\/gokhantasci\/657astro\/[0-9a-f]{40}\/public\/ig-ozel\/[\w.-]+\.jpg$/.test(u.pathname);
+  if (u.username || u.password || u.search || u.hash || !(siteKarti || depoKarti)) {
+    throw new Error('Yalnız 657.com.tr Instagram kartları veya 657astro deposundaki commit’e sabitlenmiş ig-ozel JPEG’leri paylaşılabilir.');
+  }
   const aciklama = readFileSync(aciklamaDosyasi, 'utf8').trim().slice(0, 2200);
-  const head = await fetch(gorsel, { method: 'HEAD' });
+  const head = await fetch(gorsel, { method: 'HEAD', redirect: 'error' });
   if (!head.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) throw new Error(`Görsel yayında değil: ${gorsel}`);
   if (!kullanici || !token) return console.log(`DENEME: paylaşılacaktı → ${gorsel}\n${aciklama}`);
   await hesabiDogrula(kullanici, token);
   const yay = await bir({ gorsel, aciklama }, kullanici, token);
   console.log(`Paylaşıldı: ${gorsel} (${yay.id})`);
+  const gonderi = await graph(`/${yay.id}?fields=permalink`, { access_token: token }, 'GET').catch(() => null);
+  if (gonderi?.permalink) console.log(`Instagram bağlantısı: ${gonderi.permalink}`);
 }
 
 async function yayinla() {
