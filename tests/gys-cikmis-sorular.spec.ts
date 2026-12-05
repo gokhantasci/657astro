@@ -3,13 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import agac from '../src/data/gys-agac.json' with { type: 'json' };
 import mufredat from '../src/data/gys-mufredat.json' with { type: 'json' };
-import type { GysAgacDugum, GysSoru } from '../src/lib/gys-motor';
+import { dugumSorulari, type GysAgacDugum, type GysSoru } from '../src/lib/gys-motor';
 
 // Resmî olarak yayımlanmış geçmiş sınav soruları (ÖDSGM). Veri testi: sunucu gerektirmez.
 const dataDir = path.resolve(import.meta.dirname, '../src/data');
 const tumDosyalar = fs.readdirSync(dataDir).filter((f) => /^gys-sorular.*\.json$/.test(f)).sort();
 const cikmisDosyalar = tumDosyalar.filter((f) => /^gys-sorular-cikmis-\d{4}.*\.json$/.test(f));
 const oku = (f: string): GysSoru[] => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
+const tumSorular = tumDosyalar.flatMap(oku);
 
 // ÜDS konu düğümleri sorulara bölüm yerine soruKimlikleri ile bağlanır; ikisi de ağaca bağlı sayılır.
 function agacBolumleri(d: GysAgacDugum, acc = new Set<string>()) {
@@ -47,6 +48,44 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
         expect(s.kaynak, yer).toMatch(/https:\/\/(cdn\.eba\.gov\.tr|odsgm\.meb\.gov\.tr)\//);
       }
     }
+  });
+
+  test('çıkmış sınav uyarlamaları ve çalışma soruları genel ders havuzlarına katılır', () => {
+    const uyarlamalar = oku('gys-sorular-kurum-cikmis-uyarlanmis.json');
+    const sinavlar = uyarlamalar.filter((s) => s.kaynakTuru === 'cikmis-uyarlanmis');
+    expect(sinavlar.map((s) => s.kaynakKurum)).toEqual(expect.arrayContaining([
+      'MEB AÖL', 'Atatürk Üniversitesi AÖF', 'MEB Personel Genel Müdürlüğü', 'İçişleri Bakanlığı / MEB ÖDSGM',
+    ]));
+    const havuz = dugumSorulari(agac.kok as GysAgacDugum, tumSorular);
+    const havuzKimlikleri = new Set(havuz.map((s) => s.id));
+    for (const bolum of ['ortak:inkilap-guvenlik', 'ortak:turkce-yazisma', 'ortak:halkla-iliskiler']) {
+      expect(havuz.some((s) => s.bolum === bolum && s.tur === 'cikmis'), bolum).toBe(true);
+      expect(sinavlar.some((s) => s.bolum === bolum), bolum).toBe(true);
+    }
+    for (const s of uyarlamalar) {
+      expect(havuzKimlikleri.has(s.id), s.id).toBe(true);
+      const calisma = s.kaynakSinav?.includes('çalışma soruları');
+      expect(s.tur, s.id).toBe(calisma ? 'calisma-uyarlanmis' : 'cikmis-uyarlanmis');
+      expect(s.kaynakTuru, s.id).toBe(calisma ? 'resmi-calisma' : 'cikmis-uyarlanmis');
+      expect(['ortak:inkilap-guvenlik', 'ortak:turkce-yazisma', 'ortak:halkla-iliskiler']).toContain(s.bolum);
+      expect(s.dogru, s.id).toHaveLength(1);
+      expect(s.yanlis.length, s.id).toBeGreaterThanOrEqual(4);
+      expect(s.guven ?? 0, s.id).toBeGreaterThanOrEqual(85);
+      expect(s.kaynak, s.id).toMatch(/https:\/\//);
+    }
+  });
+
+  test('her son kategoride en az bir aktif soru vardır', () => {
+    const bos: string[] = [];
+    function gez(d: GysAgacDugum, yol: string[]) {
+      const yeniYol = [...yol, d.ad];
+      if (!d.cocuklar?.length && dugumSorulari(d, tumSorular).length === 0) {
+        bos.push(yeniYol.join(' > '));
+      }
+      d.cocuklar?.forEach((c) => gez(c, yeniYol));
+    }
+    gez((agac as { kok: GysAgacDugum }).kok, []);
+    expect(bos).toEqual([]);
   });
 
   test('kimlikler bütün soru paketlerinde tekildir', () => {

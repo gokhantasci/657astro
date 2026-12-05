@@ -2624,22 +2624,22 @@
         "madde": "1"
       }
     ],
-    "surum": "2025-08-20",
+    "surum": "2026-12-05",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Türkiye, merkezi idare kuruluşu bakımından coğrafya durumuna, iktisadi şartlara ve kamu hizmetlerinin gereklerine göre illere; iller ilçelere ve ilçeler de bucaklara bölünmüştür.",
-    "soru": "5442 sayılı İl İdaresi Kanunu’na göre, Türkiye, merkezî idare kuruluşu bakımından coğrafya durumuna, iktisadî şartlara ve kamu hizmetlerinin gereklerine göre - - - - bölünmüştür; bunlar da kendi içinde - - - - ve - - - - bölünmüştür.\n**Bu hükümde boş bırakılan yerlere aşağıdakilerden hangisi __sırasıyla__ getirilmelidir?**",
+    "mevzuatAlinti": "illere; iller ilçelere",
+    "soru": "5442 sayılı İl İdaresi Kanunu’nun 1. maddesine göre, merkezî idarenin mülki bölümlerinden biri olan ilçe doğrudan hangi birime bağlıdır?",
     "dogru": [
-      "illere - ilçelere - bucaklara"
+      "İl"
     ],
     "yanlis": [
-      "bölgelere - illere - ilçelere",
-      "illere - bucaklara - köylere",
-      "bölgelere - ilçelere - köylere",
-      "illere - belediyelere - köylere"
+      "Bölge",
+      "Belediye",
+      "Köy",
+      "Mahalle"
     ],
-    "aciklama": "5442 sayılı Kanun m. 1 uyarınca Türkiye, merkezî idare kuruluşu bakımından coğrafya durumuna, iktisadî şartlara ve kamu hizmetlerinin gereklerine göre illere; iller ilçelere ve ilçeler de bucaklara bölünmüştür.",
-    "guven": 100
+    "aciklama": "5442 sayılı Kanun’un 1. maddesine göre iller ilçelere bölünür. Aynı maddede adı geçen bucaklar, 5747 sayılı Kanun’un 2/9 hükmü uyarınca 2014’te bütün illerde kaldırılmıştır.",
+    "guven": 90
   },
   {
     "id": "oz-b04-ortak-5442-il-idaresi-002",
@@ -2647,28 +2647,28 @@
     "bolum": "ortak:5442-il-idaresi",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "5442 s.K. m. 2",
+    "madde": "5442 s.K. m. 2/A",
     "maddeler": [
       {
         "kanun": "5442",
-        "madde": "2"
+        "madde": "2/A"
       }
     ],
-    "surum": "2025-08-20",
+    "surum": "2026-12-05",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "İl ve ilçe kurulması, kaldırılması, merkezlerinin belirtilmesi, adlarının değiştirilmesi, bir ilçenin başka bir il'e bağlanması kanun ile; Bucak kurulması, kaldırılması, merkezinin belirtilmesi, il ilçe ve bucak sınırlarının ve bucak adlarının değiştirilmesi bir köyün veya kasabanın veya bucağın başka bir il ve ilçeye bağlanması, mühim mevki ve tabii arazi adlarının değiştirilmesi Cumhurbaşkanı onayı ile",
-    "soru": "5442 sayılı İl İdaresi Kanunu’na göre, il ve ilçe kurulması ile bucak kurulması hangi işlemle yapılır?\n**Aşağıdakilerden hangisi doğrudur?**",
+    "mevzuatAlinti": "İl ve ilçe kurulması, kaldırılması, merkezlerinin belirtilmesi, adlarının değiştirilmesi, bir ilçenin başka bir il'e bağlanması kanun ile",
+    "soru": "Bir il merkezinin yeri değişmeden yeni bir ilçe kurulması planlanıyor. 5442 sayılı İl İdaresi Kanunu’na göre ilçenin kurulması için hangi işlem gerekir?",
     "dogru": [
-      "İl ve ilçe kurulması kanun ile, bucak kurulması Cumhurbaşkanı onayı ile yapılır."
+      "Kanun çıkarılması"
     ],
     "yanlis": [
-      "İl ve ilçe kurulması Cumhurbaşkanı onayı ile, bucak kurulması kanun ile yapılır.",
-      "İl, ilçe ve bucak kurulmasının üçü de yalnızca İçişleri Bakanlığı kararıyla yapılır.",
-      "İl ve ilçe kurulması valilik kararıyla, bucak kurulması kaymakamlık kararıyla yapılır.",
-      "İl, ilçe ve bucak kurulmasının üçü de Cumhurbaşkanı onayı ile yapılır."
+      "Cumhurbaşkanı onayı alınması",
+      "İçişleri Bakanlığının onay vermesi",
+      "Valiliğin kuruluş kararı vermesi",
+      "İl genel meclisinin kuruluş kararı alması"
     ],
-    "aciklama": "5442 sayılı Kanun m. 2 uyarınca il ve ilçe kurulması, kaldırılması, merkezlerinin belirtilmesi ve adlarının değiştirilmesi kanun ile; bucak kurulması, kaldırılması ve bucak adlarının değiştirilmesi gibi işlemler Cumhurbaşkanı onayı ile yapılır.",
+    "aciklama": "5442 sayılı Kanun’un 2. maddesinin A bendi, il ve ilçe kurulmasını kanuna bağlar. İlgili bent il ve ilçelerin kaldırılması, merkezlerinin belirtilmesi ve adlarının değiştirilmesi için de kanun öngörür.",
     "guven": 100
   },
   {

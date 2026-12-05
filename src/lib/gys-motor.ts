@@ -15,6 +15,7 @@ export interface MaddeRef {
 
 export interface GysSoru {
   id: string;
+  arsivSoruId?: string;
   kanun: string;
   bolum: string;
   seviye: Zorluk;
@@ -33,6 +34,11 @@ export interface GysSoru {
   guven?: number;
   dogruGerekce?: string;
   yanlisGerekceler?: Record<string, string>;
+  /** Sorunun geldiği kurum/sınavın izlenebilir kaynak bilgisi. */
+  kaynakKurum?: string;
+  kaynakSinav?: string;
+  /** `resmi-cikmis` aynen aktarılanı, `cikmis-uyarlanmis` telif nedeniyle yeniden yazılanı belirtir. */
+  kaynakTuru?: 'resmi-cikmis' | 'cikmis-uyarlanmis' | 'resmi-calisma' | 'ozgun';
 }
 
 export interface GysMevzuatKapsami {

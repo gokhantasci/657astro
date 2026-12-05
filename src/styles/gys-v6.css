@@ -292,6 +292,7 @@ html.gys-modal-acik { overflow: hidden; }
 .gys-bant { margin: 0; padding: 10px 14px; border-radius: var(--radius-entry); background: var(--gys-kritik-soft); color: var(--color-ink); font-size: var(--text-sm); }
 .gys-bant--bilgi { background: var(--color-accent-soft); }
 .gys-bant[hidden] { display: none; }
+.gys-odak [data-gys-soru-yukleniyor], .gys-odak [data-gys-soru-yukleme-hatasi] { display: none; }
 .cs-dagilim { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0; }
 .cs-dagilim div { padding: 8px 10px; border-radius: var(--radius-entry); background: var(--color-paper-3); }
 .cs-dagilim dt { font-size: var(--text-xs); color: var(--color-muted); }

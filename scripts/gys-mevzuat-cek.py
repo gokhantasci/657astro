@@ -40,6 +40,7 @@ EK_KAYNAKLAR = [
     {"kod": "tebligat-yon", "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik", "grup": "Alan · Tebligat", "bolumler": ["7201:genel", "7201:usul", "7201:ozel", "7201:kaza-idari-mali"], "no": "15828", "tur": 7, "tertip": 5},
     {"kod": "onleme-arama-yon", "ad": "Adlî ve Önleme Aramaları Yönetmeliği", "grup": "Alan · Koruma & Güvenlik", "bolumler": ["adli:onleme-aramalari"], "no": "8203", "tur": 7, "tertip": 5},
     {"kod": "adli-destek-yon", "ad": "Adlî Destek ve Mağdur Hizmetleri Yönetmeliği", "grup": "Alan · Mağdur Hizmetleri", "bolumler": ["adli-destek:yonetmelik"], "no": "38565", "tur": 7, "tertip": 5},
+    {"kod": "cocuk-teslim-yon", "ad": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik", "grup": "Alan · Çocuk Hukuku", "bolumler": ["5395:cocuk-koruma"], "no": "39656", "tur": 7, "tertip": 5},
 ]
 
 

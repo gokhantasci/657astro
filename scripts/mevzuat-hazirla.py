@@ -402,6 +402,7 @@ def kanun_cozumle(meta: dict, raw_html: str) -> dict:
         mm = madde_re.match(txt)
         if mm:
             prefix, m_no, rest = mm.group(1), mm.group(2), mm.group(3).strip()
+            prefix = prefix.lower().replace("\u0307", "")
             base_id = make_id(prefix, m_no)
             m_id = base_id
             suf = 2
