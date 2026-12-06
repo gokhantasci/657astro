@@ -77,7 +77,8 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
   await hesabiDogrula(kullanici, token);
   // Görselleri tek commit'le yayına al; commit'e sabitlenmiş adres kullanılır (Pages kuyruğu beklenmez).
   git('add', GORSEL_KLASORU);
-  git('commit', '-m', 'Instagram otomasyon görselleri [skip ci]');
+  // Önceki başarısız çalışma aynı görseli depoya işlemiş olabilir; o zaman commit atlanır.
+  try { git('diff', '--cached', '--quiet'); } catch { git('commit', '-m', 'Instagram otomasyon görselleri [skip ci]'); }
   git('pull', '--rebase', '--autostash', 'origin', 'main');
   git('push', 'origin', 'HEAD:main');
   const sha = git('rev-parse', 'HEAD');

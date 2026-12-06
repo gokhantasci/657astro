@@ -11,7 +11,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'GitHub CLI girişi yok. Önce "gh auth login" çalıştırın.' }
   $env:META_APP_ID = '1717388099780704'
   $env:IG_KISA_TOKEN = ([string](Get-Clipboard -Raw)).Trim()
-  if ($env:IG_KISA_TOKEN -notmatch '^EAA[A-Za-z0-9]+$') { throw 'Panoda Meta token bulunamadı. Explorer''daki token''ı kopyalayıp yeniden çalıştırın.' }
+  if ($env:IG_KISA_TOKEN -cnotmatch '^EAA[A-Za-z0-9]+$') { throw 'Panoda Meta token bulunamadı. Explorer''daki token''ı kopyalayıp yeniden çalıştırın.' }
   $panodanOkundu = $true
   $gizli = Read-Host 'App Secret (App settings > Basic)' -AsSecureString
   $gizliAdres = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($gizli)
