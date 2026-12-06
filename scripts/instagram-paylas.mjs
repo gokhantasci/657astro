@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 // Sitenin kendi yayın filtresi (kişisel görevlendirme listeleri ve kararname haberleri yayımlanmaz); kural tek yerde kalır.
 import { yayinDisi } from '../src/lib/yayin-filtresi.ts';
+import { facebookaGonder } from './facebook-sayfa.mjs';
 import { arkaSvg, kartSvg, temaSec, kapakHazirla, KAPAK } from './instagram-kart-sablon.mjs';
 
 const SITE = 'https://657.com.tr';
@@ -184,6 +185,8 @@ async function yayinla() {
       durum.push({ url: h.url, id: h.id, mediaId: yay.id, gun, baslik: h.title });
       writeFileSync(DURUM, JSON.stringify(durum, null, 1) + '\n');   // her paylaşımdan sonra yazılır; sonraki hata kaydı kaybettirmez
       console.log(`Paylaşıldı: ${h.title} (${yay.id})`);
+      try { const fb = await facebookaGonder({ gorsel, mesaj: `${h.title}\n\n${h.description}\n\nHaberin tamamı: ${h.url}` }, token); if (fb) console.log(`Facebook'a da gönderildi (${fb.post_id || fb.id})`); }
+      catch (e) { console.warn(`UYARI: Facebook'a gönderilemedi: ${h.title} → ${e.message}`); }
     } catch (e) { hata++; console.error(`Paylaşılamadı: ${h.title} → ${e.message}`); }
     if (i < liste.length - 1) await new Promise(r => setTimeout(r, ARA_SANIYE * 1000));
   }

@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
+import { facebookaGonder } from './facebook-sayfa.mjs';
 
 const KOK = fileURLToPath(new URL('../', import.meta.url));
 const DURUM = new URL('../src/data/instagram-otomasyon.json', import.meta.url);
@@ -95,6 +96,10 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
       const yay = await instagramaGonder({ ...i, gorsel }, kullanici, token);
       durum.yayinlanan.push(i.anahtar); durumYaz(durum);   // her paylaşımdan sonra kaydedilir
       console.log(`Paylaşıldı: ${i.ad} (${yay.id})`);
+      if (i.tur === 'gonderi') {
+        try { const fb = await facebookaGonder({ gorsel, mesaj: i.aciklama }, token); if (fb) console.log(`Facebook'a da gönderildi: ${i.ad} (${fb.post_id || fb.id})`); }
+        catch (e) { console.warn(`UYARI: Facebook'a gönderilemedi: ${i.ad} → ${e.message}`); }
+      }
     } catch (e) { hata++; console.error(`Paylaşılamadı: ${i.ad} → ${e.message}`); }
     await new Promise(r => setTimeout(r, 4000));
   }
