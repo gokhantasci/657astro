@@ -141,10 +141,9 @@ async function yayinErisiminiDogrula() {
   console.log(`@${BEKLENEN_KULLANICI} ve yayın erişimi doğrulandı; gönderi oluşturulmadı.`);
 }
 
-// Tek görsellik elle paylaşım: node instagram-paylas.mjs ozel <görsel-url> <açıklama-dosyası>
-async function ozel(gorsel, aciklamaDosyasi) {
-  const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
-  if (!gorsel || !aciklamaDosyasi) throw new Error('Görsel URL’si ve açıklama dosyası gerekli.');
+// Elle paylaşımlarda (Instagram ve Facebook) yalnız kendi kartlarımız kabul edilir.
+async function gorselDogrula(gorsel) {
+  if (!gorsel) throw new Error('Görsel URL’si gerekli.');
   // Pages kuyruğunu beklememek için aynı deponun tam commit kimliğine sabitlenmiş JPEG'leri de kabul et.
   const u = new URL(gorsel);
   const siteKarti = u.origin === new URL(SITE).origin && /^\/ig[\w-]*\/[\w.-]+\.jpg$/.test(u.pathname);
@@ -153,9 +152,16 @@ async function ozel(gorsel, aciklamaDosyasi) {
   if (u.username || u.password || u.search || u.hash || !(siteKarti || depoKarti)) {
     throw new Error('Yalnız 657.com.tr Instagram kartları veya 657astro deposundaki commit’e sabitlenmiş ig-ozel JPEG’leri paylaşılabilir.');
   }
-  const aciklama = readFileSync(aciklamaDosyasi, 'utf8').trim().slice(0, 2200);
   const head = await fetch(gorsel, { method: 'HEAD', redirect: 'error' });
   if (!head.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) throw new Error(`Görsel yayında değil: ${gorsel}`);
+}
+
+// Tek görsellik elle paylaşım: node instagram-paylas.mjs ozel <görsel-url> <açıklama-dosyası>
+async function ozel(gorsel, aciklamaDosyasi) {
+  const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
+  if (!gorsel || !aciklamaDosyasi) throw new Error('Görsel URL’si ve açıklama dosyası gerekli.');
+  await gorselDogrula(gorsel);
+  const aciklama = readFileSync(aciklamaDosyasi, 'utf8').trim().slice(0, 2200);
   if (!kullanici || !token) return console.log(`DENEME: paylaşılacaktı → ${gorsel}\n${aciklama}`);
   await hesabiDogrula(kullanici, token);
   const yay = await bir({ gorsel, aciklama }, kullanici, token);
@@ -199,6 +205,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   else if (komut === 'yayinla') await yayinla();
   else if (komut === 'dogrula') await yayinErisiminiDogrula();
   else if (komut === 'ozel') await ozel(dist, ek);
-  else if (komut === 'facebook-test') { const fb = await facebookaGonder({ gorsel: dist, mesaj: 'Test gönderisi (otomatik Facebook paylaşımı denemesi) — silinecek.' }, process.env.IG_TOKEN); console.log(`Facebook test gönderisi: ${fb.post_id || fb.id}`); }
+  else if (komut === 'facebook-test') { await gorselDogrula(dist); const fb = await facebookaGonder({ gorsel: dist, mesaj: 'Test gönderisi (otomatik Facebook paylaşımı denemesi) — silinecek.' }, process.env.IG_TOKEN); console.log(`Facebook test gönderisi: ${fb.post_id || fb.id}`); }
   else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla | dogrula | ozel <görsel-url> <açıklama-dosyası>'); process.exit(1); }
 }
