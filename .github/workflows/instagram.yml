@@ -14,6 +14,12 @@ on:
         description: 'Gönderi oluşturmadan Instagram hesabını ve yayın erişimini doğrula'
         type: boolean
         default: false
+      facebook_islem:
+        description: 'Facebook Sayfası: listele (yalnız okur) veya sil-hepsi (TÜM gönderileri kalıcı siler)'
+        required: false
+      facebook_onay:
+        description: 'sil-hepsi için onay metni'
+        required: false
       facebook_test_gorsel:
         description: 'Yalnız Facebook Sayfasına test gönderisi atmak için JPEG adresi (Instagram’a gönderilmez)'
         required: false
@@ -51,7 +57,11 @@ jobs:
       - run: npm ci
       - name: Haberi paylaş
         run: |
-          if [ -n "$FB_TEST" ]; then
+          if [ "$FB_ISLEM" = 'listele' ]; then
+            node scripts/instagram-paylas.mjs facebook-listele
+          elif [ "$FB_ISLEM" = 'sil-hepsi' ]; then
+            node scripts/instagram-paylas.mjs facebook-sil-hepsi
+          elif [ -n "$FB_TEST" ]; then
             node scripts/instagram-paylas.mjs facebook-test "$FB_TEST"
           elif [ "$SADECE_DOGRULA" = 'true' ]; then
             node scripts/instagram-paylas.mjs dogrula
@@ -66,18 +76,20 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           SADECE_DOGRULA: ${{ inputs.sadece_dogrula }}
           FB_TEST: ${{ github.event.inputs.facebook_test_gorsel }}
+          FB_ISLEM: ${{ github.event.inputs.facebook_islem }}
+          ONAY: ${{ github.event.inputs.facebook_onay }}
           OZEL_GORSEL: ${{ github.event.inputs.ozel_gorsel }}
           OZEL_ACIKLAMA: ${{ github.event.inputs.ozel_aciklama }}
       # Enflasyon beklentisi güncellendiyse beklenti + haber özeti, resmî veri girildiyse veri gönderisi (scripts/instagram-otomasyon.mjs).
       - name: Enflasyon gönderileri
-        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel }}
+        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel && !github.event.inputs.facebook_islem }}
         run: node scripts/instagram-otomasyon.mjs enflasyon
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
       # Hikâye: veri değişiminde (bedelli, kira, zabit, geri sayım, enflasyon duyuru, beklenti, veri)
       - name: Hikâye (veri değişimi)
-        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel }}
+        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel && !github.event.inputs.facebook_islem }}
         run: node scripts/instagram-otomasyon.mjs hikaye-degisiklik
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}

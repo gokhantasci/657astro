@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 // Sitenin kendi yayın filtresi (kişisel görevlendirme listeleri ve kararname haberleri yayımlanmaz); kural tek yerde kalır.
 import { yayinDisi } from '../src/lib/yayin-filtresi.ts';
-import { facebookaGonder } from './facebook-sayfa.mjs';
+import { facebookaGonder, sayfaGonderileri, gonderiSil } from './facebook-sayfa.mjs';
 import { arkaSvg, kartSvg, temaSec, kapakHazirla, KAPAK } from './instagram-kart-sablon.mjs';
 
 const SITE = 'https://657.com.tr';
@@ -205,6 +205,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   else if (komut === 'yayinla') await yayinla();
   else if (komut === 'dogrula') await yayinErisiminiDogrula();
   else if (komut === 'ozel') await ozel(dist, ek);
+  else if (komut === 'facebook-listele') {
+    const l = await sayfaGonderileri(process.env.IG_TOKEN);
+    console.log(`Sayfada ${l.length} gönderi var.`);
+    for (const x of l) console.log(`${x.id} | ${x.created_time} | ${(x.message || '').replace(/\s+/g, ' ').slice(0, 60)}`);
+  }
+  else if (komut === 'facebook-sil-hepsi') {
+    if (process.env.ONAY !== 'TUM-GONDERILERI-SIL') throw new Error('Onay metni eksik.');
+    const l = await sayfaGonderileri(process.env.IG_TOKEN);
+    let ok = 0, hata = 0;
+    for (const x of l) { try { await gonderiSil(x.id, process.env.IG_TOKEN); ok++; } catch (e) { hata++; console.error(e.message); } }
+    console.log(`Silindi: ${ok}, silinemedi: ${hata}, toplam: ${l.length}`);
+  }
   else if (komut === 'facebook-test') { await gorselDogrula(dist); const fb = await facebookaGonder({ gorsel: dist, mesaj: 'Test gönderisi (otomatik Facebook paylaşımı denemesi) — silinecek.' }, process.env.IG_TOKEN); console.log(`Facebook test gönderisi: ${fb.post_id || fb.id}`); }
   else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla | dogrula | ozel <görsel-url> <açıklama-dosyası>'); process.exit(1); }
 }

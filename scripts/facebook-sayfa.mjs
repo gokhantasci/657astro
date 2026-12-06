@@ -29,3 +29,24 @@ export async function facebookaGonder({ gorsel, mesaj }, token) {
   const id = await sayfayiBul(token);
   return g(`/${id}/photos`, token, { url: gorsel, message: mesaj, published: 'true' });
 }
+
+// Sayfadaki tüm gönderileri sayfalayarak listeler (yalnız okuma).
+export async function sayfaGonderileri(token) {
+  const id = await sayfayiBul(token);
+  const out = [];
+  let yol = `/${id}/posts?fields=id,created_time,message,permalink_url&limit=100`;
+  while (yol) {
+    const d = await g(yol, token);
+    out.push(...(d.data || []));
+    const n = d.paging?.next;
+    yol = n ? n.replace(GRAPH, '') : null;
+  }
+  return out;
+}
+
+export async function gonderiSil(postId, token) {
+  const r = await fetch(`${GRAPH}/${encodeURIComponent(postId)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(`Silinemedi ${postId}: ${j.error?.message || r.status}`);
+  return j;
+}
