@@ -199,5 +199,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   else if (komut === 'yayinla') await yayinla();
   else if (komut === 'dogrula') await yayinErisiminiDogrula();
   else if (komut === 'ozel') await ozel(dist, ek);
+  else if (komut === 'facebook-test') { const fb = await facebookaGonder({ gorsel: dist, mesaj: 'Test gönderisi (otomatik Facebook paylaşımı denemesi) — silinecek.' }, process.env.IG_TOKEN); console.log(`Facebook test gönderisi: ${fb.post_id || fb.id}`); }
   else { console.error('Kullanım: instagram-paylas.mjs kart <dist> | yayinla | dogrula | ozel <görsel-url> <açıklama-dosyası>'); process.exit(1); }
 }
