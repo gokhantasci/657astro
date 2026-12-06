@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 // Sitenin kendi yayın filtresi (kişisel görevlendirme listeleri ve kararname haberleri yayımlanmaz); kural tek yerde kalır.
 import { yayinDisi } from '../src/lib/yayin-filtresi.ts';
+import { arkaSvg, kartSvg, temaSec, kapakHazirla, KAPAK } from './instagram-kart-sablon.mjs';
 
 const SITE = 'https://657.com.tr';
 const YAZILAR = fileURLToPath(new URL('../src/content/yazilar/', import.meta.url));
@@ -22,13 +23,11 @@ const TUR_BASINA = 3;            // bir çalışmada en çok bu kadar haber; kal
 const HABER_YASI_GUN = Number(process.env.IG_HABER_YASI_GUN) || 3;        // tarihi bundan eski haber paylaşılmaz (geçmiş yazılar toplu gitmesin)
 const ARA_SANIYE = 30;           // aynı turdaki paylaşımlar arası bekleme
 
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const istanbul = (d = new Date()) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d).map(x => [x.type, x.value]));
   return `${p.year}-${p.month}-${p.day}`;
 };
 const gunFarki = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
-const tarihYaz = iso => iso.split('-').reverse().join('.');
 
 function durumOku() { return existsSync(DURUM) ? JSON.parse(readFileSync(DURUM, 'utf8')) : []; }
 
@@ -73,40 +72,9 @@ export function adaylar() {
     const slug = ad.replace(/\.md$/, '');
     const url = `${SITE}/${encodeURI(slug)}/`;
     if (paylasilan.has(url)) continue;
-    out.push({ title: f.title, description: f.description || '', date: tarih, etiketler: Array.isArray(f.etiketler) ? f.etiketler : [], gorsel: f.gorsel, url, id: createHash('sha1').update(url).digest('hex').slice(0, 12) });
+    out.push({ title: f.title, description: f.description || '', kategori: f.kategori, date: tarih, etiketler: Array.isArray(f.etiketler) ? f.etiketler : [], gorsel: f.gorsel, url, id: createHash('sha1').update(url).digest('hex').slice(0, 12) });
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'tr'));
-}
-
-function satirlar(metin, genislik, en) {
-  const kelime = metin.split(/\s+/), out = [];
-  let s = '';
-  for (const k of kelime) {
-    if ((s + ' ' + k).trim().length > genislik) { if (s) out.push(s); s = k; } else s = (s + ' ' + k).trim();
-    if (out.length === en) break;
-  }
-  if (out.length < en && s) out.push(s);
-  if (out.length === en && kelime.join(' ').length > out.join(' ').length) out[en - 1] = out[en - 1].replace(/\s*\S*$/, '') + '…';
-  return out;
-}
-
-const FONT = 'DejaVu Sans, Arial, Helvetica, sans-serif';
-
-// Kapak görseli üstte 1080×540, başlık altta. Görsel yoksa üst alan lacivert marka alanı olur.
-function svg(h, kapakVar) {
-  const s = satirlar(h.title, 27, 6);
-  const boy = s.length > 4 ? 54 : 62;
-  const satirYuk = Math.round(boy * 1.25);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
-${kapakVar ? '' : '<rect width="1080" height="540" fill="#1b2d4a"/>'}
-<rect x="72" y="${kapakVar ? 520 : 80}" width="130" height="68" rx="8" fill="#c8102e"/>
-<text x="137" y="${(kapakVar ? 520 : 80) + 47}" text-anchor="middle" font-family="${FONT}" font-size="42" font-weight="700" fill="#ffffff">657</text>
-<text x="218" y="${(kapakVar ? 520 : 80) + 47}" font-family="${FONT}" font-size="42" font-weight="700" fill="#ffffff">.com.tr</text>
-<text x="1008" y="${(kapakVar ? 520 : 80) + 47}" text-anchor="end" font-family="${FONT}" font-size="30" fill="#aab6c9">${esc(tarihYaz(h.date))}</text>
-${s.map((t, i) => `<text x="72" y="${730 + i * satirYuk}" font-family="${FONT}" font-size="${boy}" font-weight="700" fill="#ffffff">${esc(t)}</text>`).join('\n')}
-<text x="72" y="1260" font-family="${FONT}" font-size="30" fill="#aab6c9">Haberin tamamı: 657.com.tr</text>
-<rect y="1334" width="1080" height="16" fill="#c8102e"/>
-</svg>`;
 }
 
 async function kartUret(dist) {
@@ -117,14 +85,13 @@ async function kartUret(dist) {
   for (const h of secilen) {
     const dosya = h.gorsel && join(YAZILAR, h.gorsel.replace(/^\.\//, ''));
     const kapakVar = dosya && existsSync(dosya);
-    const katmanlar = [{ input: Buffer.from(svg(h, kapakVar)), top: 0, left: 0 }];
-    let taban = sharp({ create: { width: 1080, height: 1350, channels: 3, background: '#132036' } });
-    if (kapakVar) {
-      const kapak = await sharp(dosya).resize(1080, 520, { fit: 'cover', position: 'attention' }).toBuffer();
-      katmanlar.unshift({ input: kapak, top: 0, left: 0 });
-    }
-    await taban.composite(katmanlar).jpeg({ quality: 90 }).toFile(join(klasor, `${h.id}.jpg`));
-    console.log(`Kart: /ig/${h.id}.jpg ← ${h.title}${kapakVar ? '' : ' (kapaksız)'}`);
+    const tema = temaSec(h.id, process.env.IG_TEMA === undefined ? undefined : Number(process.env.IG_TEMA));
+    // Katman sırası: zemin (geçiş + desen) → kapak → ön katman (solma, logo, metin).
+    const katmanlar = [{ input: Buffer.from(arkaSvg(tema, kapakVar)), top: 0, left: 0 }];
+    if (kapakVar) katmanlar.push({ input: await kapakHazirla(sharp, dosya), top: KAPAK.y, left: KAPAK.x });
+    katmanlar.push({ input: Buffer.from(kartSvg(h, kapakVar, tema)), top: 0, left: 0 });
+    await sharp({ create: { width: 1080, height: 1350, channels: 3, background: tema.zemin1 } }).composite(katmanlar).jpeg({ quality: 90 }).toFile(join(klasor, `${h.id}.jpg`));
+    console.log(`Kart: /ig/${h.id}.jpg [${tema.ad}] ← ${h.title}${kapakVar ? '' : ' (kapaksız)'}`);
   }
   if (!secilen.length) console.log('Kart gerektiren yeni haber yok.');
 }
