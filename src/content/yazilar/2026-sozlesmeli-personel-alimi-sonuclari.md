@@ -1,6 +1,6 @@
 ---
-title: "2026 Sözleşmeli Personel Alımı Sonuçları: İl İl Açıklanma Durumu"
-description: "Adalet Bakanlığının 7.615 pozisyonluk 4/B alımında adliye duyuru takibinde 64 il açıklandı, 17 il bekleniyor. Beklenen illerin ilan kontenjanı 1.634."
+title: "2026 Sözleşmeli Personel Alımı Sonuçları: İl ve Komisyon Bazında Açıklanma Durumu"
+description: "Adalet Bakanlığının 7.615 pozisyonluk 4/B alımında 192 adalet komisyonunun 100'ünde sonuç açıklandı; 68 ilde en az bir komisyonun sonucu var, 13 ilde henüz yok."
 date: "2026-12-05"
 kategori: ["Personel","Haberler"]
 odakAnahtar: "sözleşmeli personel alımı sonuçları"
@@ -11,7 +11,7 @@ gorsel: "./gorseller/kapak-pgm-sozlesmeli-personel-sonuclari-2026.webp"
 gorselAlt: "Adalet Bakanlığı Personel Genel Müdürlüğü 7.615 pozisyonluk sözleşmeli personel alımı sonuçları, temsili adliye görseli"
 ---
 
-Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar il il açıklanıyor. 5 Aralık 2026 itibarıyla adliye duyuru takibimizde **81 ilin 64'ünde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu bulunuyor. Takip tablosunda beklemede görünen **17 ilin toplam ilan kontenjanı 1.634**.
+Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar komisyon komisyon açıklanıyor. 6 Aralık 2026 itibarıyla adliye duyuru takibimizde **192 komisyonun 100'ünde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu bulunuyor. 68 ilde en az bir komisyonun sonucu açıklandı, **13 ilde** henüz hiçbir PGM sonucu tespit edilmedi.
 
 Sonuç duyurularının tamamı [Personel kategorisindeki kurum haberleri](/kurum-haberleri/personel/) sayfasında, kaynak adliye ve tarih bilgisiyle listeleniyor.
 
@@ -50,117 +50,226 @@ Adaylar yalnızca bir ünvan ve bir adalet komisyonu için başvuru yapabildi. K
 
 Zabıt kâtibi uygulamalı sınavında adaylardan bilgisayarla üç dakikada yanlışsız ve tekrarsız en az **doksan kelime** yazması istendi. Sözlü sınav 100 puan üzerinden değerlendirildi: mesleki bilgi 40, Atatürk ilkeleri ve inkılâp tarihi 20, genel kültür 20, bir konuyu kavrama ve ifade yeteneği 20 puan. Başarı için en az **70 puan** gerekti.
 
-## İl İl Sonuç Durumu
+## Komisyon Komisyon Sonuç Durumu
 
-Aşağıdaki tablo, adliye sitelerinde yayımlanan PGM sözleşmeli personel duyuruları tek tek incelenerek hazırlandı. **✅ Açıklandı**, ilde 7.615 kişilik PGM ilanı kapsamında en az bir sözlü sınav sonucu, nihai başarı listesi veya sonuç sorgu ekranının yayımlandığını gösterir; tarih, bu kapsamda yayımlanan **en son sonuç duyurusunun** tarihidir. **🕓 Bekleniyor** ise ilde yalnızca uygulamalı sınav veya sözlü sınava çağrı aşamasında duyuru bulunduğunu, sonuç duyurusunun henüz yayımlanmadığını gösterir; tabloda sonuç tarihi boş bırakılan iller bunlardır. CTE (5.766 pozisyon) alımına ait duyurular kapsam dışıdır.
+Aşağıdaki tablo, PGM ilanının Ek-1 listesindeki **192 adalet komisyonunun** her biri için ilgili adliye sitesindeki sonuç duyuruları tek tek incelenerek hazırlandı. Kontenjan, komisyonun sınav yapacağı tüm PGM ünvanlarının toplamıdır; il toplamı ilandaki yer bazlı dağılımdan farklı olabilir. **✅ Açıklandı**, komisyonda 7.615 kişilik PGM ilanı kapsamında en az bir sözlü sınav sonucu veya nihai başarı listesi yayımlandığını gösterir; tarih bağlantısı, bu kapsamda yayımlanan **en son sonuç duyurusuna** gider. **🕓 Bekleniyor**, komisyonun sitesinde PGM ünvanlarına ait sonuç duyurusunun tespit edilemediğini gösterir. Zabıt kâtibi, mübaşir, koruma ve güvenlik görevlisi, hizmetli ve inşaat/bilgisayar/mobilya teknisyeni duyuruları sayıldı. Şoför, aşçı ve elektrik/makine teknisyeni başlıkları CTE alımıyla karıştığı için, PGM'yi açıkça anmıyorsa sayılmadı.
 
-| İl | Kontenjan | Sonuç | Sonuç tarihi |
-|---|---:|---|---|
-| İstanbul | 1.763 | ✅ Açıklandı | 27.11.2026 |
-| Ankara | 651 | ✅ Açıklandı | 04.12.2026 |
-| İzmir | 463 | ✅ Açıklandı | 27.11.2026 |
-| Bursa | 344 | 🕓 Bekleniyor | — |
-| Antalya | 292 | ✅ Açıklandı | 04.12.2026 |
-| Şanlıurfa | 261 | 🕓 Bekleniyor | — |
-| Gaziantep | 219 | ✅ Açıklandı | 25.11.2026 |
-| Diyarbakır | 197 | ✅ Açıklandı | 02.12.2026 |
-| Adana | 179 | ✅ Açıklandı | 26.11.2026 |
-| Kocaeli | 170 | 🕓 Bekleniyor | — |
-| Mersin | 158 | ✅ Açıklandı | 24.11.2026 |
-| Hatay | 144 | 🕓 Bekleniyor | — |
-| Muğla | 144 | ✅ Açıklandı | 04.12.2026 |
-| Sakarya | 141 | 🕓 Bekleniyor | — |
-| Konya | 135 | 🕓 Bekleniyor | — |
-| Tekirdağ | 117 | ✅ Açıklandı | 04.12.2026 |
-| Kayseri | 110 | ✅ Açıklandı | 25.11.2026 |
-| Manisa | 98 | ✅ Açıklandı | 24.11.2026 |
-| Mardin | 97 | 🕓 Bekleniyor | — |
-| Van | 77 | ✅ Açıklandı | 04.12.2026 |
-| Denizli | 75 | ✅ Açıklandı | 04.12.2026 |
-| Samsun | 71 | ✅ Açıklandı | 25.11.2026 |
-| Ağrı | 66 | ✅ Açıklandı | 04.12.2026 |
-| Nevşehir | 66 | ✅ Açıklandı | 02.12.2026 |
-| Aydın | 59 | ✅ Açıklandı | 25.11.2026 |
-| Tokat | 59 | ✅ Açıklandı | 02.12.2026 |
-| Şırnak | 58 | 🕓 Bekleniyor | — |
-| Balıkesir | 55 | ✅ Açıklandı | 04.12.2026 |
-| Eskişehir | 54 | ✅ Açıklandı | 04.12.2026 |
-| Edirne | 53 | 🕓 Bekleniyor | — |
-| Afyonkarahisar | 48 | ✅ Açıklandı | 04.12.2026 |
-| Erzurum | 47 | ✅ Açıklandı | 04.12.2026 |
-| Çanakkale | 44 | ✅ Açıklandı | 25.11.2026 |
-| Giresun | 42 | ✅ Açıklandı | 04.12.2026 |
-| Hakkari | 42 | ✅ Açıklandı | 04.12.2026 |
-| Kahramanmaraş | 41 | ✅ Açıklandı | 24.11.2026 |
-| Osmaniye | 40 | ✅ Açıklandı | 19.11.2026 |
-| Yalova | 40 | 🕓 Bekleniyor | — |
-| Niğde | 39 | 🕓 Bekleniyor | — |
-| Çankırı | 38 | ✅ Açıklandı | 02.12.2026 |
-| Düzce | 36 | ✅ Açıklandı | 04.12.2026 |
-| Uşak | 36 | 🕓 Bekleniyor | — |
-| Batman | 34 | ✅ Açıklandı | 04.12.2026 |
-| Sivas | 34 | 🕓 Bekleniyor | — |
-| Elazığ | 33 | ✅ Açıklandı | 02.12.2026 |
-| Erzincan | 29 | ✅ Açıklandı | 04.12.2026 |
-| Kars | 29 | ✅ Açıklandı | 04.12.2026 |
-| Kırklareli | 29 | ✅ Açıklandı | 02.12.2026 |
-| Kilis | 28 | ✅ Açıklandı | 04.12.2026 |
-| Karaman | 27 | ✅ Açıklandı | 04.12.2026 |
-| Kastamonu | 27 | ✅ Açıklandı | 02.12.2026 |
-| Siirt | 27 | 🕓 Bekleniyor | — |
-| Yozgat | 27 | 🕓 Bekleniyor | — |
-| Ordu | 26 | ✅ Açıklandı | 26.11.2026 |
-| Çorum | 25 | ✅ Açıklandı | 27.11.2026 |
-| Aksaray | 24 | ✅ Açıklandı | 25.11.2026 |
-| Bilecik | 23 | ✅ Açıklandı | 04.12.2026 |
-| Kütahya | 23 | ✅ Açıklandı | 02.12.2026 |
-| Muş | 19 | ✅ Açıklandı | 02.12.2026 |
-| Bolu | 18 | ✅ Açıklandı | 02.12.2026 |
-| Iğdır | 18 | ✅ Açıklandı | 02.12.2026 |
-| Artvin | 17 | ✅ Açıklandı | 02.12.2026 |
-| Isparta | 17 | ✅ Açıklandı | 25.11.2026 |
-| Zonguldak | 17 | ✅ Açıklandı | 26.11.2026 |
-| Amasya | 16 | ✅ Açıklandı | 25.11.2026 |
-| Bitlis | 16 | ✅ Açıklandı | 24.11.2026 |
-| Malatya | 16 | ✅ Açıklandı | 02.12.2026 |
-| Ardahan | 15 | ✅ Açıklandı | 02.12.2026 |
-| Burdur | 15 | ✅ Açıklandı | 02.12.2026 |
-| Karabük | 15 | ✅ Açıklandı | 02.12.2026 |
-| Trabzon | 15 | 🕓 Bekleniyor | — |
-| Rize | 13 | ✅ Açıklandı | 02.12.2026 |
-| Tunceli | 13 | 🕓 Bekleniyor | — |
-| Kırşehir | 12 | ✅ Açıklandı | 02.12.2026 |
-| Bingöl | 11 | ✅ Açıklandı | 02.12.2026 |
-| Bartın | 9 | ✅ Açıklandı | 25.11.2026 |
-| Kırıkkale | 7 | ✅ Açıklandı | 26.11.2026 |
-| Sinop | 7 | ✅ Açıklandı | 25.11.2026 |
-| Adıyaman | 6 | ✅ Açıklandı | 24.11.2026 |
-| Gümüşhane | 5 | ✅ Açıklandı | 24.11.2026 |
-| Bayburt | 4 | ✅ Açıklandı | 24.11.2026 |
+100/192 komisyonda en az bir sonuç duyurusu var. 68 ilde en az bir komisyonun sonucu açıklandı.
 
-## Sonucu Henüz Açıklanmayan 17 İl
+| İl | Adalet komisyonu | Kontenjan | Sonuç | Sonuç tarihi |
+|---|---|---:|---|---|
+| Adana | Adana | 141 | 🕓 Bekleniyor | — |
+| Adana | Adana Bölge Adliye Mahkemesi | 3 | ✅ Açıklandı | [25.11.2026](https://adanabam.adalet.gov.tr/sozlesmeli-destek-personeli-hizmetli-sozlu-sinavina-iliskin-duyur) |
+| Adana | Adana Bölge İdare Mahkemesi | 2 | 🕓 Bekleniyor | — |
+| Adana | Ceyhan | 17 | 🕓 Bekleniyor | — |
+| Adana | Kozan | 15 | 🕓 Bekleniyor | — |
+| Adıyaman | Adıyaman | 1 | ✅ Açıklandı | [11.11.2026](https://adiyaman.adalet.gov.tr/2026%20Y%C4%B1l%C4%B1%20S%C3%B6zle%C5%9Fmeli%20Zab%C4%B1t%20Katibi%20S%C3%B6zl%C3%BC%20S%C4%B1nav%20Sonu%C3%A7lar%C4%B1_148323) |
+| Adıyaman | Kahta | 4 | ✅ Açıklandı | [24.11.2026](https://kahta.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinav-nihai-sonuc-duyurusu) |
+| Afyonkarahisar | Afyonkarahisar | 27 | ✅ Açıklandı | [04.12.2026](https://afyonkarahisar.adalet.gov.tr/sozlesmeli-hizmetli-alimi-sozlu-mulakat-sinav-sonuclari) |
+| Afyonkarahisar | Bolvadin | 11 | 🕓 Bekleniyor | — |
+| Afyonkarahisar | Dinar | 9 | 🕓 Bekleniyor | — |
+| Ağrı | Ağrı | 32 | ✅ Açıklandı | [04.12.2026](https://agri.adalet.gov.tr/sozlesmeli-zabit-katipligi-sinav-sonuc-duyurusu) |
+| Ağrı | Doğubayazıt | 20 | 🕓 Bekleniyor | — |
+| Ağrı | Patnos | 21 | 🕓 Bekleniyor | — |
+| Aksaray | Aksaray | 30 | ✅ Açıklandı | [25.11.2026](https://aksaray.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sozlu-sinav-ilan-sonucu-ilani) |
+| Amasya | Amasya | 9 | ✅ Açıklandı | [25.11.2026](https://amasya.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Amasya | Merzifon | 7 | ✅ Açıklandı | [24.11.2026](https://merzifon.adalet.gov.tr/2026-yili-sozlesmeli-mubasirlik-sozlu-sinav-sonuclari) |
+| Ankara | Ankara | 557 | ✅ Açıklandı | [19.11.2026](https://ankara.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-sozlesmeli-insaat-tekni) |
+| Ankara | Ankara Batı | 56 | ✅ Açıklandı | [04.12.2026](https://ankarabati.adalet.gov.tr/sozlesmeli-zabit-k-tibi-sozlesmeli-mubasir-sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlesmeli-des) |
+| Ankara | Ankara Bölge Adliye Mahkemesi | 6 | ✅ Açıklandı | [25.11.2026](https://ankarabam.adalet.gov.tr/sozlesmeli-hizmetli-sozlesmeli-sofor-ve-sozlesmeli-asci-alim-ilani-nihai-basari-sonuclari) |
+| Ankara | Ankara Bölge İdare Mahkemesi | 7 | ✅ Açıklandı | [19.11.2026](https://ankarabim.adalet.gov.tr/sozlesmeli-sofor-ve-hizmetli-sinavlari-nihai-basari-sonuclari) |
+| Ankara | Polatlı | 19 | 🕓 Bekleniyor | — |
+| Antalya | Alanya | 38 | 🕓 Bekleniyor | — |
+| Antalya | Antalya | 170 | 🕓 Bekleniyor | — |
+| Antalya | Antalya Bölge İdare Mahkemesi | 3 | 🕓 Bekleniyor | — |
+| Antalya | Elmalı | 30 | ✅ Açıklandı | [04.12.2026](https://elmali.adalet.gov.tr/2026-sozlu-sinav-sonuclari) |
+| Antalya | Manavgat | 51 | 🕓 Bekleniyor | — |
+| Ardahan | Ardahan | 15 | ✅ Açıklandı | [02.12.2026](https://ardahan.adalet.gov.tr/2026-yili-mubasirlik-sozlu-sinav-sonuclari) |
+| Artvin | Artvin | 17 | ✅ Açıklandı | [02.12.2026](https://artvin.adalet.gov.tr/2026-yili-mubasir-sozlu-mulakat-sonuclari-ilan) |
+| Aydın | Aydın | 10 | ✅ Açıklandı | [25.11.2026](https://aydin.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-2026-yili-sozlesmeli-personel-alim-sinavi-nihai-basari-son) |
+| Aydın | Nazilli | 9 | ✅ Açıklandı | [25.11.2026](https://nazilli.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-2026-yili-sozlesmeli-personel-alim-sinavi-nihai-basari-son) |
+| Aydın | Söke | 40 | 🕓 Bekleniyor | — |
+| Balıkesir | Balıkesir | 21 | ✅ Açıklandı | [04.12.2026](https://balikesir.adalet.gov.tr/2026-yili-sozlesmeli-zabit-k-tibi-sozlesmeli-mubasir-ve-sozlesmeli-hizmetli-sozlu-sinav-sonuclari) |
+| Balıkesir | Bandırma | 17 | 🕓 Bekleniyor | — |
+| Balıkesir | Burhaniye | 17 | 🕓 Bekleniyor | — |
+| Bartın | Bartın | 9 | ✅ Açıklandı | [25.11.2026](https://bartin.adalet.gov.tr/nihai-sonuc-sorgulama) |
+| Batman | Batman | 32 | ✅ Açıklandı | [04.12.2026](https://batman.adalet.gov.tr/sozlesmeli-4b-zabit-katibi-ve-mubasir-unvanlari-icin-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Bayburt | Bayburt | 4 | ✅ Açıklandı | [24.11.2026](https://bayburt.adalet.gov.tr/sozlesmeli-zabit-k-tibi-mubasir-ve-hizmetli-unvanlarina-iliskin-sozlu-sinav-nihai-basari-sonucuna) |
+| Bilecik | Bilecik | 23 | ✅ Açıklandı | [04.12.2026](https://bilecik.adalet.gov.tr/sozlesmeli-zabit-katibi-mubasir-ve-destek-personeli-hizmetli-sozlu-sinav-sonuc-ilani) |
+| Bingöl | Bingöl | 11 | ✅ Açıklandı | [02.12.2026](https://bingol.adalet.gov.tr/B%C4%B0NG%C3%96L%20ADALET%20KOM%C4%B0SYONU%20S%C3%96ZLE%C5%9EMEL%C4%B0%20H%C4%B0ZMETL%C4%B0%20N%C4%B0HA%C4%B0%20SINAV%20SONU%C3%87LARI) |
+| Bitlis | Bitlis | 5 | ✅ Açıklandı | [24.11.2026](https://bitlis.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-yapilan-sozlesmeli-zab) |
+| Bitlis | Tatvan | 11 | 🕓 Bekleniyor | — |
+| Bolu | Bolu | 18 | ✅ Açıklandı | [02.12.2026](https://bolu.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-sinav-ilanlari-uyarinca-adalet-komisyonu-baskanligimizc_150754) |
+| Burdur | Burdur | 15 | ✅ Açıklandı | [02.12.2026](https://burdur.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinavina-iliskin-duyuru) |
+| Bursa | Bursa | 253 | 🕓 Bekleniyor | — |
+| Bursa | Bursa Bölge Adliye Mahkemesi | 1 | ✅ Açıklandı | [11.11.2026](https://bursabam.adalet.gov.tr/bursa-bolge-adliye-mahkemesi-sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonuclari) |
+| Bursa | Bursa Bölge İdare Mahkemesi | 4 | ✅ Açıklandı | [20.11.2026](https://bursabim.adalet.gov.tr/sozlesmeli-sofor-hizmetli-ve-asci-sinavlari-nihai-basari-sonuclari) |
+| Bursa | Gemlik | 21 | 🕓 Bekleniyor | — |
+| Bursa | İnegöl | 42 | 🕓 Bekleniyor | — |
+| Bursa | Mustafakemalpaşa | 25 | 🕓 Bekleniyor | — |
+| Çanakkale | Biga | 8 | ✅ Açıklandı | [25.11.2026](https://biga.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sozlu-sinav-sonuclari) |
+| Çanakkale | Çanakkale | 36 | 🕓 Bekleniyor | — |
+| Çankırı | Çankırı | 38 | ✅ Açıklandı | [02.12.2026](https://cankiri.adalet.gov.tr/sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Çorum | Çorum | 10 | ✅ Açıklandı | [24.11.2026](https://corum.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-sozlesmeli-zabit-katipl) |
+| Çorum | Sungurlu | 15 | 🕓 Bekleniyor | — |
+| Denizli | Denizli | 74 | ✅ Açıklandı | [04.12.2026](https://denizli.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-sozlesmeli-personel-alim-sonuclari) |
+| Denizli | Denizli Bölge Adliye Mahkemesi | 1 | ✅ Açıklandı | [11.11.2026](https://denizlibam.adalet.gov.tr/sozlesmeli-destek-personeli-hizmetli-sozlu-sinavina-iliskin-duyuru) |
+| Diyarbakır | Bismil | 15 | 🕓 Bekleniyor | — |
+| Diyarbakır | Diyarbakır | 170 | ✅ Açıklandı | [02.12.2026](https://diyarbakir.adalet.gov.tr/diyarbakir-adliyesi-sozlesmeli-hizmetli-sozlu-sinav-sonucuna-iliskin-duyuru) |
+| Diyarbakır | Diyarbakır Bölge Adliye Mahkemesi | 1 | ✅ Açıklandı | [12.11.2026](https://diyarbakirbam.adalet.gov.tr/diyarbakir-bolge-adliye-mahkemesi-sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonucu) |
+| Diyarbakır | Diyarbakır Bölge İdare Mahkemesi | 2 | ✅ Açıklandı | [20.11.2026](https://diyarbakirbim.adalet.gov.tr/sozlesmeli-hizmetli-657-4b-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru_149174) |
+| Diyarbakır | Ergani | 9 | ✅ Açıklandı | [25.11.2026](https://ergani.adalet.gov.tr/sozlesmeli-zabit-k-tibi-unvanina-iliskin-nihai-basari-listesi-ve-atama-icin-istenilen-belgeler) |
+| Düzce | Düzce | 36 | ✅ Açıklandı | [04.12.2026](https://duzce.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-mubasir-genel-mubasir-oncelikli-destek-personeli-hizmetli-korum) |
+| Edirne | Edirne | 31 | 🕓 Bekleniyor | — |
+| Edirne | Keşan | 22 | 🕓 Bekleniyor | — |
+| Elazığ | Elazığ | 34 | ✅ Açıklandı | [02.12.2026](https://elazig.adalet.gov.tr/zabit-katipligi-ve-mubasir-sozlu-sinavi-sonuclarina-iliskin-duyuru) |
+| Erzincan | Erzincan | 24 | ✅ Açıklandı | [04.12.2026](https://erzincan.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-sozlesmeli-zabit-katibi-mubasir-asci-ve-hizmetli-alimin) |
+| Erzurum | Erzurum | 34 | ✅ Açıklandı | [04.12.2026](https://erzurum.adalet.gov.tr/2026-yili-erzurum-adalet-komisyonu-baskanligi-personel-genel-mudurlugu-sozlesmeli-personel-alimlari) |
+| Erzurum | Erzurum Bölge İdare Mahkemesi | 7 | ✅ Açıklandı | [25.11.2026](https://erzurumbim.adalet.gov.tr/sozlesmeli-sofor-ve-hizmetli-sinavlari-nihai-basari-sonuclari) |
+| Erzurum | Hınıs | 8 | ✅ Açıklandı | [25.11.2026](https://hinis.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katipligi-sozlesmeli-mubasirlik-sozlesmeli-destek-personeli-hizmetli) |
+| Erzurum | Oltu | 5 | ✅ Açıklandı | [25.11.2026](https://oltu.adalet.gov.tr/personel-genel-mudurlugu-sozlesmeli-personel-alim-sonuclari) |
+| Eskişehir | Eskişehir | 54 | ✅ Açıklandı | [04.12.2026](https://eskisehir.adalet.gov.tr/2026-yili-personel-genel-mudurlugu-sozlesmeli-personel-alimi-sozlu-sinav-sonuc-ilani) |
+| Gaziantep | Gaziantep | 197 | 🕓 Bekleniyor | — |
+| Gaziantep | Gaziantep Bölge Adliye Mahkemesi | 1 | 🕓 Bekleniyor | — |
+| Gaziantep | Gaziantep Bölge İdare Mahkemesi | 5 | ✅ Açıklandı | [25.11.2026](https://gaziantepbim.adalet.gov.tr/sozlesmeli-destek-personeli-hizmetli-sozlu-sinavina-iliskin-duyuru) |
+| Gaziantep | İslahiye | 6 | ✅ Açıklandı | [24.11.2026](https://islahiye.adalet.gov.tr/sozlesmeli-zabit-katipligi-sozlu-sinavina-iliskin-duyuru) |
+| Gaziantep | Nizip | 13 | 🕓 Bekleniyor | — |
+| Giresun | Giresun | 31 | ✅ Açıklandı | [04.12.2026](https://giresun.adalet.gov.tr/sozlesmeli-zabit-k-tipligi-sozlesmeli-mubasir-sozlesmeli-destek-personeli-asci-hizmetli-sofor) |
+| Giresun | Şebinkarahisar | 16 | 🕓 Bekleniyor | — |
+| Gümüşhane | Gümüşhane | 5 | ✅ Açıklandı | [24.11.2026](https://gumushane.adalet.gov.tr/sozlesmeli-zabit-katibi-ve-hizmetli-alimi-sozlu-sinavina-iliskin-duyuru) |
+| Hakkâri | Hakkari | 21 | ✅ Açıklandı | [04.12.2026](https://hakkari.adalet.gov.tr/Hakkari%20Adliyesi%20S%C3%B6zle%C5%9Fmeli%20Hizmetli%20S%C3%B6zl%C3%BC%20S%C4%B1nav%20Sonucuna%20%C4%B0li%C5%9Fkin%20Duyuru) |
+| Hakkâri | Yüksekova | 21 | 🕓 Bekleniyor | — |
+| Hatay | Dörtyol | 20 | 🕓 Bekleniyor | — |
+| Hatay | Hatay | 48 | 🕓 Bekleniyor | — |
+| Hatay | İskenderun | 35 | 🕓 Bekleniyor | — |
+| Hatay | Kırıkhan | 20 | 🕓 Bekleniyor | — |
+| Hatay | Reyhanlı | 21 | 🕓 Bekleniyor | — |
+| Iğdır | Iğdır | 18 | ✅ Açıklandı | [02.12.2026](https://igdir.adalet.gov.tr/sozlesmeli-destek-personeli-hizmetli-sozlu-sinavina-iliskin-duyuru) |
+| Isparta | Isparta | 7 | ✅ Açıklandı | [25.11.2026](https://isparta.adalet.gov.tr/isparta-sozlesmeli-zabit-katibi-alimi-sozlu-mulakat-sonuclari-aciklanmistir) |
+| Isparta | Yalvaç | 10 | ✅ Açıklandı | [25.11.2026](https://yalvac.adalet.gov.tr/yalvac-adalet-komisyonu-baskanligi-sozlesmeli-zabit-k-tipligi-mubasir-ve-hizmetli-alimi-nihai-sinav) |
+| İstanbul | Bakırköy | 301 | ✅ Açıklandı | [27.11.2026](https://bakirkoy.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlu-sinav-nihai) |
+| İstanbul | Gaziosmanpaşa | 178 | 🕓 Bekleniyor | — |
+| İstanbul | İstanbul | 615 | ✅ Açıklandı | [09.11.2026](https://istanbul.adalet.gov.tr/sozlesmeli-zabit-katipligi-genel-mezuniyet-sozlu-sinavina-iliskin-duyuru) |
+| İstanbul | İstanbul Anadolu | 512 | ✅ Açıklandı | [26.11.2026](https://istanbulanadolu.adalet.gov.tr/sozlesmeli-personel-zabit-katibi-mubasir-koruma-ve-guvenlik-gorevlisi-teknisyen-destek-personel) |
+| İstanbul | İstanbul Bölge Adliye Mahkemesi | 4 | ✅ Açıklandı | [19.11.2026](https://istanbulbam.adalet.gov.tr/sozlesmeli-teknisyen-bilgisayar-hizmetli-ve-sofor-sozlu-sinavina-katilan-adaylarin-dikkatine) |
+| İstanbul | İstanbul Bölge İdare Mahkemesi | 1 | ✅ Açıklandı | [20.11.2026](https://istanbulbim.adalet.gov.tr/2026-yili-sozlesmeli-bilgisayar-teknisyeni-sozlu-sinav-sonucuna-iliskin-duyuru) |
+| İstanbul | Küçükçekmece | 121 | 🕓 Bekleniyor | — |
+| İstanbul | Silivri | 31 | 🕓 Bekleniyor | — |
+| İzmir | Bergama | 18 | 🕓 Bekleniyor | — |
+| İzmir | Çeşme | 13 | 🕓 Bekleniyor | — |
+| İzmir | İzmir | 308 | ✅ Açıklandı | [27.11.2026](https://izmir.adalet.gov.tr/izmir-adliyesi-zabit-k-tibi-mubasir-koruma-ve-guvenlik-gorevlisi-teknisyen-sofor-asci-ve-hizmet) |
+| İzmir | İzmir Bölge Adliye Mahkemesi | 4 | ✅ Açıklandı | [20.11.2026](https://izmirbam.adalet.gov.tr/sozlesmeli-hizmetli-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| İzmir | Karşıyaka | 36 | 🕓 Bekleniyor | — |
+| İzmir | Menemen | 22 | 🕓 Bekleniyor | — |
+| İzmir | Ödemiş | 35 | 🕓 Bekleniyor | — |
+| İzmir | Torbalı | 27 | 🕓 Bekleniyor | — |
+| Kahramanmaraş | Elbistan | 7 | ✅ Açıklandı | [24.11.2026](https://elbistan.adalet.gov.tr/sozlesmeli-zabit-k-tipligi-sozlu-sinavi-sonucuna-iliskin-duyuru) |
+| Kahramanmaraş | Kahramanmaraş | 34 | 🕓 Bekleniyor | — |
+| Karabük | Karabük | 15 | ✅ Açıklandı | [02.12.2026](https://karabuk.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinav-sonucu-nihai-liste) |
+| Karaman | Ermenek | 3 | ✅ Açıklandı | [24.11.2026](https://ermenek.adalet.gov.tr/ermenek-adli-yargi-ilk-derece-mahkemesi-adalet-komisyonu-baskanliginca-yapilan-sozlesmeli-zabit-k-ti) |
+| Karaman | Karaman | 24 | ✅ Açıklandı | [04.12.2026](https://karaman.adalet.gov.tr/2026-yili-hizmetli-sinav-nihai-sonucu) |
+| Kars | Kars | 29 | ✅ Açıklandı | [04.12.2026](https://kars.adalet.gov.tr/sozlesmeli-zabit-katibi-sozlu-sinavina-iliskin-duyuru) |
+| Kastamonu | İnebolu | 7 | ✅ Açıklandı | [26.11.2026](https://inebolu.adalet.gov.tr/mubasir-sozlu-sinav-sonuc-listesi) |
+| Kastamonu | Kastamonu | 20 | ✅ Açıklandı | [02.12.2026](https://kastamonu.adalet.gov.tr/pgm-sozlesmeli-mubasir-alim-sonuclari-aciklanmistir) |
+| Kayseri | Develi | 7 | ✅ Açıklandı | [25.11.2026](https://develi.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-sozlesmeli-zabit-katipl) |
+| Kayseri | Kayseri | 101 | 🕓 Bekleniyor | — |
+| Kayseri | Kayseri Bölge İdare Mahkemesi | 3 | ✅ Açıklandı | [19.11.2026](https://kayseribim.adalet.gov.tr/sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Kırıkkale | Kırıkkale | 7 | ✅ Açıklandı | [26.11.2026](https://kirikkale.adalet.gov.tr/sozlesmeli-zabit-katibi-mubasir-hizmetli-sinav-sonuclarina-iliskin-duyuru) |
+| Kırklareli | Kırklareli | 16 | ✅ Açıklandı | [02.12.2026](https://kirklareli.adalet.gov.tr/2026_pgm_nihai_sonuc) |
+| Kırklareli | Lüleburgaz | 13 | 🕓 Bekleniyor | — |
+| Kırşehir | Kırşehir | 12 | ✅ Açıklandı | [02.12.2026](https://kirsehir.adalet.gov.tr/adalet-bakanligi-sozlesmeli-mubasir-sozlu-sinav-duyurusu) |
+| Kilis | Kilis | 28 | ✅ Açıklandı | [04.12.2026](https://kilis.adalet.gov.tr/2026%20YILI%20S%C3%96ZLE%C5%9EMEL%C4%B0%20H%C4%B0ZMETL%C4%B0%20S%C3%96ZL%C3%9C%20SINAV%20SONUCU%20%C4%B0LANI) |
+| Kocaeli | Gebze | 86 | 🕓 Bekleniyor | — |
+| Kocaeli | Kocaeli | 83 | 🕓 Bekleniyor | — |
+| Konya | Akşehir | 16 | 🕓 Bekleniyor | — |
+| Konya | Beyşehir | 8 | ✅ Açıklandı | [25.11.2026](https://beysehir.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinavina-iliskin-duyuru-ilani) |
+| Konya | Ereğli (Konya) | 19 | 🕓 Bekleniyor | — |
+| Konya | Konya | 89 | 🕓 Bekleniyor | — |
+| Konya | Konya Bölge İdare Mahkemesi | 1 | 🕓 Bekleniyor | — |
+| Konya | Seydişehir | 3 | ✅ Açıklandı | [25.11.2026](https://seydisehir.adalet.gov.tr/2026-yili-seydisehir-adliyesine-bagli-mulhakat-bozkir-adliyesinde-istihdam-edilmek-uzere-alinan-iki) |
+| Kütahya | Kütahya | 16 | ✅ Açıklandı | [02.12.2026](https://kutahya.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-sozlesmeli-zabit-k-tibi-sozlesmeli-mubasir-sozlesmeli-de) |
+| Kütahya | Tavşanlı | 5 | ✅ Açıklandı | [24.11.2026](https://tavsanli.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-ve-sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclari) |
+| Malatya | Malatya | 16 | ✅ Açıklandı | [02.12.2026](https://malatya.adalet.gov.tr/malatya-adliyesi-sozlesmeli-personel-zabit-katibi-mubasir-destek-personeli-alimi-nihai-sonuclari) |
+| Manisa | Akhisar | 22 | 🕓 Bekleniyor | — |
+| Manisa | Alaşehir | 19 | 🕓 Bekleniyor | — |
+| Manisa | Manisa | 26 | 🕓 Bekleniyor | — |
+| Manisa | Salihli | 13 | 🕓 Bekleniyor | — |
+| Manisa | Soma | 12 | 🕓 Bekleniyor | — |
+| Manisa | Turgutlu | 6 | ✅ Açıklandı | [24.11.2026](https://turgutlu.adalet.gov.tr/sozlesmeli-zabit-katipligi-genel-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru) |
+| Mardin | Mardin | 85 | 🕓 Bekleniyor | — |
+| Mardin | Midyat | 14 | 🕓 Bekleniyor | — |
+| Mersin | Anamur | 10 | ✅ Açıklandı | [24.11.2026](https://anamur.adalet.gov.tr/sozlesmeli-zabit-katipligi-sozlu-sinavina-iliskin-duyuru-ilani) |
+| Mersin | Mersin | 86 | 🕓 Bekleniyor | — |
+| Mersin | Silifke | 25 | 🕓 Bekleniyor | — |
+| Mersin | Tarsus | 40 | 🕓 Bekleniyor | — |
+| Muğla | Bodrum | 42 | ✅ Açıklandı | [04.12.2026](https://bodrum.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-sozlu-sinav-sonuclari) |
+| Muğla | Fethiye | 51 | 🕓 Bekleniyor | — |
+| Muğla | Milas | 22 | 🕓 Bekleniyor | — |
+| Muğla | Muğla | 27 | 🕓 Bekleniyor | — |
+| Muş | Muş | 12 | ✅ Açıklandı | [02.12.2026](https://mus.adalet.gov.tr/2026%20Y%C4%B1l%C4%B1%20S%C3%B6zle%C5%9Fmeli%20M%C3%BCba%C5%9Fir%20S%C3%B6zl%C3%BC%20S%C4%B1nav%C4%B1na%20%C4%B0li%C5%9Fkin%20Nihai%20Ba%C5%9Far%C4%B1%20Listesi) |
+| Nevşehir | Nevşehir | 66 | ✅ Açıklandı | [02.12.2026](https://nevsehir.adalet.gov.tr/sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlesmeli-destek-personeli-sofor-sozlesmeli-destek-pers) |
+| Niğde | Niğde | 39 | 🕓 Bekleniyor | — |
+| Ordu | Fatsa | 12 | 🕓 Bekleniyor | — |
+| Ordu | Ordu | 8 | ✅ Açıklandı | [26.11.2026](https://ordu.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-sozlesmeli-destek-personeli-hizmetli-nihai-basari-ilani) |
+| Ordu | Ünye | 6 | ✅ Açıklandı | [24.11.2026](https://unye.adalet.gov.tr/sozlesmeli-mubasir-alimi-sinav-sonuc-ilani) |
+| Osmaniye | Kadirli | 5 | ✅ Açıklandı | [19.11.2026](https://kadirli.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-sozlu-sinav-sonuclari) |
+| Osmaniye | Osmaniye | 35 | 🕓 Bekleniyor | — |
+| Rize | Rize | 13 | ✅ Açıklandı | [02.12.2026](https://rize.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-sozlesmeli-mubasir-sozlesmeli-hizmetli-nihai-basari-ilani) |
+| Sakarya | Sakarya | 137 | 🕓 Bekleniyor | — |
+| Sakarya | Sakarya Bölge Adliye Mahkemesi | 1 | 🕓 Bekleniyor | — |
+| Samsun | Bafra | 3 | ✅ Açıklandı | [25.11.2026](https://bafra.adalet.gov.tr/bafra-adliyesi-sozlesmeli-zabit-k-tipligi-ve-sozlesmeli-hizmetli-unvanlarina-iliskin-sozlu-sinav-son) |
+| Samsun | Çarşamba | 13 | 🕓 Bekleniyor | — |
+| Samsun | Samsun | 49 | 🕓 Bekleniyor | — |
+| Samsun | Samsun Bölge Adliye Mahkemesi | 1 | 🕓 Bekleniyor | — |
+| Samsun | Samsun Bölge İdare Mahkemesi | 2 | 🕓 Bekleniyor | — |
+| Samsun | Vezirköprü | 6 | ✅ Açıklandı | [24.11.2026](https://vezirkopru.adalet.gov.tr/2026-yili-sozleesmeli-zabit-katibi-sozlu-sinav-sonuclari) |
+| Siirt | Siirt | 27 | 🕓 Bekleniyor | — |
+| Sinop | Boyabat | 5 | ✅ Açıklandı | [24.11.2026](https://boyabat.adalet.gov.tr/boyabat-adli-yargi-ilk-derece-mahkemesi-adalet-komisyonunca-yapilan-sozlesmeli-zabit-katibi-mubasir) |
+| Sinop | Sinop | 2 | ✅ Açıklandı | [25.11.2026](https://sinop.adalet.gov.tr/sozlesmeli-zabit-katibi-ve-destek-personeli-unvanlarinda-sozlu-sinav-sonuclari) |
+| Sivas | Sivas | 29 | 🕓 Bekleniyor | — |
+| Şanlıurfa | Birecik | 12 | 🕓 Bekleniyor | — |
+| Şanlıurfa | Siverek | 23 | 🕓 Bekleniyor | — |
+| Şanlıurfa | Şanlıurfa | 181 | 🕓 Bekleniyor | — |
+| Şanlıurfa | Viranşehir | 44 | 🕓 Bekleniyor | — |
+| Şırnak | Cizre | 33 | 🕓 Bekleniyor | — |
+| Şırnak | Şırnak | 25 | 🕓 Bekleniyor | — |
+| Tekirdağ | Çerkezköy | 42 | ✅ Açıklandı | [04.12.2026](https://cerkezkoy.adalet.gov.tr/sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Tekirdağ | Çorlu | 40 | ✅ Açıklandı | [04.12.2026](https://corlu.adalet.gov.tr/sozlesmeli-zabit-k-tibi-mubasir-koruma-ve-guvenlik-gorevlisi-destek-personeli-hizmetli-ve-deste) |
+| Tekirdağ | Tekirdağ | 35 | 🕓 Bekleniyor | — |
+| Tokat | Erbaa | 19 | 🕓 Bekleniyor | — |
+| Tokat | Tokat | 33 | ✅ Açıklandı | [02.12.2026](https://tokat.adalet.gov.tr/sozlesmeli-zabit-katipligi-mubasir-hizmetli-unvanlari-sozlu-sinav-sonuclarina-iliskin-adalet-ko) |
+| Tokat | Zile | 3 | ✅ Açıklandı | [26.11.2026](https://zile.adalet.gov.tr/sozlesmeli-zabit-katibi-ve-hizmetli-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Trabzon | Trabzon | 15 | ✅ Açıklandı | [02.12.2026](https://trabzon.adalet.gov.tr/Sözlesmeli-Zabit-Katibi-Koruma-ve-Guvenlik-Gorevlisi-Hizmetli-sofor-ve-ascı-nihai-Basari-Listeleri-ilanı) |
+| Tunceli | Tunceli | 12 | 🕓 Bekleniyor | — |
+| Uşak | Uşak | 37 | 🕓 Bekleniyor | — |
+| Van | Erciş | 16 | ✅ Açıklandı | [04.12.2026](https://ercis.adalet.gov.tr/2026-yili-sozlesmeli-destek-personeli-sozlu-sinav-sonuclarina-iliskin-duyuru) |
+| Van | Van | 60 | 🕓 Bekleniyor | — |
+| Van | Van Bölge Adliye Mahkemesi | 1 | 🕓 Bekleniyor | — |
+| Yalova | Yalova | 40 | 🕓 Bekleniyor | — |
+| Yozgat | Boğazlıyan | 5 | ✅ Açıklandı | [25.11.2026](https://bogazliyan.adalet.gov.tr/bogazliyan-2026-yili-sozlesmeli-mubasirlik-alimi-sozlu-sinav-sonuclari) |
+| Yozgat | Yozgat | 22 | 🕓 Bekleniyor | — |
+| Zonguldak | Ereğli (Zonguldak) | 10 | ✅ Açıklandı | [25.11.2026](https://karadenizeregli.adalet.gov.tr/sozlesmeli-koruma-ve-guvenlik-sozlu-sinav-sonuclarini-gosterir-ilan) |
+| Zonguldak | Zonguldak | 7 | ✅ Açıklandı | [26.11.2026](https://zonguldak.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinav-sonuc-ilani) |
 
-Tabloda 🕓 ile işaretli 17 il, adliye duyuru takibimizde beklemede. Bu illerin **toplam ilan kontenjanı 1.634**. Sayılar kalan kadroyu göstermez. Başvurduğunuz komisyonun kendi duyurularını da kontrol edin. Örneğin [Bursa Bölge İdare Mahkemesi](https://bursabim.adalet.gov.tr/sozlesmeli-sofor-hizmetli-ve-asci-sinavlari-nihai-basari-sonuclari) şoför, hizmetli ve aşçı sonuçlarını ayrı yayımladı.
+## Sonucu Henüz Açıklanmayan 13 İl
 
-- Bursa (344)
-- Şanlıurfa (261)
-- Kocaeli (170)
+Aşağıdaki 13 ilde hiçbir komisyonun PGM sonuç duyurusu tespit edilemedi. Parantez içindeki sayı, il içindeki komisyonların toplam ilan kontenjanıdır ve kalan kadroyu göstermez. Başvurduğunuz komisyonun kendi duyurularını da kontrol edin.
+
+- Şanlıurfa (260)
+- Kocaeli (169)
 - Hatay (144)
-- Sakarya (141)
-- Konya (135)
-- Mardin (97)
+- Sakarya (138)
+- Mardin (99)
 - Şırnak (58)
 - Edirne (53)
 - Yalova (40)
 - Niğde (39)
-- Uşak (36)
-- Sivas (34)
+- Uşak (37)
+- Sivas (29)
 - Siirt (27)
-- Yozgat (27)
-- Trabzon (15)
-- Tunceli (13)
+- Tunceli (12)
 
-Bu illerde PGM ilanına ilişkin son duyurular genellikle Ağustos 2026'daki uygulamalı sınav sonucu veya sözlü sınava çağrı aşamasına ait. Bir kısmında ise kasım-aralık 2026'da yalnızca CTE alımının sonuçları yayımlandı; bu duyurular PGM ilanının sonucu sayılmaz. PGM sonuçlarının önümüzdeki günlerde açıklanması bekleniyor. Duyurular yayımlandıkça [Personel haberleri](/kurum-haberleri/personel/) sayfasına eklenecek.
+Bu illerde PGM ilanına ilişkin son duyurular genellikle Ağustos 2026'daki uygulamalı sınav sonucu veya sözlü sınava çağrı aşamasına ait. Bir kısmında ise Kasım-Aralık 2026'da yalnızca CTE alımının sonuçları yayımlandı; bu duyurular PGM ilanının sonucu sayılmaz. Komisyonlar sonuçlarını farklı günlerde ilan ettiği için tablo her gün güncellenir.
 
 ## Nihai Başarı Listesi Nasıl Düzenlendi?
 
