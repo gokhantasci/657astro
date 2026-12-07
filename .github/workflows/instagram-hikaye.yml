@@ -37,6 +37,11 @@ jobs:
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Özel gün ve bayram tebrikleri
+        run: node scripts/instagram-otomasyon.mjs ozel-gun
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Paylaşım kaydını depoya yaz
         if: ${{ !cancelled() }}
         run: |

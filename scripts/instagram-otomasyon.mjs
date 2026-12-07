@@ -201,11 +201,12 @@ const PERSONEL_YASI_GUN = 2;
 const PERSONEL_TUR_SINIR = 6;
 function personelIsleri(haberler, bugun) {
   const adaylar = haberler
-    .filter(h => h.personel && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
+    .filter(h => (h.personel || h.source === 'HSK') && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
     .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= PERSONEL_YASI_GUN; })
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'));
   return adaylar.map(h => {
     const id = kisa(h.url);
+    const kurumAd = h.institution || (h.source === 'HSK' ? 'Hâkimler ve Savcılar Kurulu' : 'Adalet Bakanlığı');
     const kurumTag = h.institution ? '#' + h.institution.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, '') : '';
     const etiketSatiri = ['#adaletbakanlığı', '#personelalımı', kurumTag, '#657', '#kamupersoneli'].filter(Boolean).join(' ');
     return {
@@ -213,9 +214,78 @@ function personelIsleri(haberler, bugun) {
       tur: 'gonderi',
       ad: `${h.date}-personel-${id}`,
       olustur: () => G.personelHaberiGonderisi(h),
-      aciklama: `${h.institution || 'Adalet Bakanlığı'} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru ve tüm personel haberleri için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketSatiri}`,
+      aciklama: `${kurumAd} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru ve tüm kurum haberleri için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketSatiri}`,
     };
   });
+}
+
+// ---------- 11) Özel günler, millî/dinî bayramlar (arefe) ve anma günleri (09:00) ----------
+function pazarGunu(y, m, sira) { const ilk = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); return 1 + (7 - ilk) % 7 + 7 * (sira - 1); }
+const trBaslik = s => String(s).toLocaleLowerCase('tr-TR').replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase('tr-TR'));
+
+function ozelGunIsleri(bugun) {
+  const mesajlar = JSON.parse(readFileSync(new URL('../src/data/ozel-gun-mesajlari.json', import.meta.url), 'utf8'));
+  const dini = JSON.parse(readFileSync(new URL('../src/data/dini-gunler.json', import.meta.url), 'utf8'));
+  const [yil, ay, gun] = bugun.split('-').map(Number);
+
+  for (const s of mesajlar.sabit) {
+    if (s.ay === ay && s.gun === gun) {
+      const milli = [4, 5, 8, 10].includes(s.ay) && [23, 19, 30, 29].includes(s.gun) && s.ad.includes('Bayram');
+      const anma = s.ay === 7 && s.gun === 15;
+      const adalet = (s.ay === 12 && s.gun === 8) || (s.ay === 4 && s.gun === 5) || (s.ay === 5 && s.gun === 1);
+      const tur = milli ? 'milli' : anma ? 'anma' : adalet ? 'adalet' : 'ozel';
+      const rozet = milli ? 'MİLLÎ BAYRAM' : anma ? 'ANMA GÜNÜ' : `${gun} ${G.AYLAR[ay - 1].toLocaleUpperCase('tr-TR')}`;
+      return [{
+        anahtar: `ozel-gun:${bugun}`,
+        tur: 'gonderi',
+        ad: `${bugun}-ozel-gun`,
+        olustur: () => G.ozelGunGonderisi({ tur, rozet, tarih: bugun, baslik: s.ad, mesaj: s.mesaj }),
+        aciklama: `${s.mesaj}\n\n#657 #kamupersoneli`,
+      }];
+    }
+  }
+  if (ay === 5 && gun === pazarGunu(yil, 5, 2)) {
+    return [{ anahtar: `ozel-gun:${bugun}`, tur: 'gonderi', ad: `${bugun}-ozel-gun`,
+      olustur: () => G.ozelGunGonderisi({ tur: 'ozel', rozet: 'ANNELER GÜNÜ', tarih: bugun, baslik: 'Anneler Günü Kutlu Olsun', mesaj: mesajlar.anneler }),
+      aciklama: `${mesajlar.anneler}\n\n#annelergünü #657 #kamupersoneli` }];
+  }
+  if (ay === 6 && gun === pazarGunu(yil, 6, 3)) {
+    return [{ anahtar: `ozel-gun:${bugun}`, tur: 'gonderi', ad: `${bugun}-ozel-gun`,
+      olustur: () => G.ozelGunGonderisi({ tur: 'ozel', rozet: 'BABALAR GÜNÜ', tarih: bugun, baslik: 'Babalar Günü Kutlu Olsun', mesaj: mesajlar.babalar }),
+      aciklama: `${mesajlar.babalar}\n\n#babalargünü #657 #kamupersoneli` }];
+  }
+
+  const bugunDini = dini.filter(d => d.tarih === bugun && !/BAYRAMI/i.test(d.ad));
+  if (!bugunDini.length) return [];
+
+  const arefe = bugunDini.find(d => d.ad === 'AREFE');
+  if (arefe) {
+    const yarin = new Date(Date.parse(bugun + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
+    const ertesi = dini.find(d => d.tarih === yarin && /BAYRAMI/i.test(d.ad));
+    const kurban = ertesi && /KURBAN/i.test(ertesi.ad);
+    const ad = kurban ? 'Kurban Bayramı' : 'Ramazan Bayramı';
+    const mesaj = `Yarın ${ad}. Sevdiklerinizle birlikte sağlık, huzur ve bereket içinde iyi bayramlar dileriz.`;
+    return [{
+      anahtar: `ozel-gun:${bugun}`,
+      tur: 'gonderi',
+      ad: `${bugun}-ozel-gun`,
+      olustur: () => G.ozelGunGonderisi({ tur: 'bayram', rozet: 'AREFE GÜNÜ', tarih: bugun, baslik: `${ad}nız Mübarek Olsun`, mesaj }),
+      aciklama: `${mesaj}\n\n#${kurban ? 'kurbanbayramı' : 'ramazanbayramı'} #arefe #iyibayramlar #657 #kamupersoneli`,
+    }];
+  }
+
+  const adlar = bugunDini.map(d => trBaslik(d.ad));
+  const baslik = adlar.length > 1 ? [...adlar].reverse().join(' ve ') : adlar[0];
+  const kandilMi = bugunDini.some(d => /KANDİL|KADİR/i.test(d.ad));
+  const mesaj = (kandilMi ? mesajlar.kandil : mesajlar.diger).replace('{ad}', adlar.join(' ve '));
+  const rozet = kandilMi ? (adlar.length > 1 ? 'KANDİL & ÜÇ AYLAR' : 'MÜBAREK GÜN') : 'DİNÎ GÜN';
+  return [{
+    anahtar: `ozel-gun:${bugun}`,
+    tur: 'gonderi',
+    ad: `${bugun}-ozel-gun`,
+    olustur: () => G.ozelGunGonderisi({ tur: 'kandil', rozet, tarih: bugun, baslik, mesaj }),
+    aciklama: `${mesaj}\n\n#657 #kamupersoneli`,
+  }];
 }
 
 // ---------- komutlar ----------
@@ -225,6 +295,7 @@ const [, , komut, arg] = process.argv;
 const simdi = new Date(), bugun = bugunIso(simdi);
 try {
   if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi, await hikayeVerisi()));
+  else if (komut === 'ozel-gun') await calistir(ozelGunIsleri(arg || bugun));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
   else if (komut === 'personel') {

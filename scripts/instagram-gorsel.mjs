@@ -200,13 +200,15 @@ export async function haberHikayesi(o) {
   return sharp(svg).composite(katmanlar).jpeg({ quality: 92 }).toBuffer();
 }
 
-// ---------- 10) Personel haberi gönderisi (Bakanlık haberleri → Personel sekmesi) ----------
-// h: { institution, title, date, url, tags }
+// ---------- 10) Personel ve HSK haberi gönderisi (Bakanlık haberleri -> Personel / HSK) ----------
+// h: { source, institution, title, date, url, tags, personel }
 export async function personelHaberiGonderisi(h) {
   temaUygula('personel:' + h.url);
   const sonucMu = (h.tags || []).some(x => /sonuç|ilan/i.test(x)) || /sonuç|başarılı/i.test(h.title);
-  const kurum = h.institution || 'ADALET BAKANLIĞI';
-  let s = rozetOto(160, sonucMu ? 'SONUÇ & İLAN' : 'PERSONEL DUYURUSU', sonucMu ? C.yesil : C.altin);
+  const hskMi = h.source === 'HSK';
+  const kurum = h.institution || (hskMi ? 'HÂKİMLER VE SAVCILAR KURULU' : 'ADALET BAKANLIĞI');
+  const rozetMetin = sonucMu ? 'SONUÇ & İLAN' : (hskMi ? 'HSK DUYURUSU' : 'PERSONEL DUYURUSU');
+  let s = rozetOto(160, rozetMetin, sonucMu ? C.yesil : C.altin);
   s += t(56, 285, kurum, 40, C.altin, 700);
   let boy = 62;
   let satir = sar(h.title, 950, boy * 1.08);
@@ -216,7 +218,7 @@ export async function personelHaberiGonderisi(h) {
   s += baslikSatirlari(satir, 365, boy, adim);
   let host = 'adalet.gov.tr';
   try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
-  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : 'Personel Duyurusu').slice(0, 48);
+  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : 'Personel Duyurusu')).slice(0, 48);
   const yK = 960;
   s += kart(yK, 240,
     t(100, yK + 66, 'Kategori', 28, C.soluk, 400) + t(980, yK + 66, etiketYazi, 30, C.beyaz, 700, 'end')
@@ -226,4 +228,55 @@ export async function personelHaberiGonderisi(h) {
     + t(100, yK + 218, 'Yayın tarihi', 28, C.soluk, 400) + t(980, yK + 218, tarihTR(h.date), 30, C.beyaz, 700, 'end'));
   s += t(56, 1275, 'Resmî duyuru ve tüm personel haberleri: 657.com.tr/kurum-haberleri', 26, C.soluk, 400);
   return gonderi(tarihTR(h.date), s);
+}
+
+// ---------- 11) Özel günler, millî/dinî bayramlar ve anma günleri gönderisi ----------
+// o: { tur ('adalet'|'milli'|'anma'|'bayram'|'kandil'|'ozel'), rozet, tarih, baslik, mesaj, altNot? }
+export async function ozelGunGonderisi(o) {
+  const paletler = {
+    adalet: { zemin: '#0b1a2f', zemin2: '#132d52', kart: '#183760', kirmizi: '#e63946', kirmiziUstu: '#ffffff', soluk: '#c2cde0', beyaz: '#ffffff', altin: '#ffd23f', altinUstu: '#0b1a2f', yesil: '#2f9e63', cizgi: '#ffffff' },
+    milli:  { zemin: '#9e0b1c', zemin2: '#6e0713', kart: '#850918', kirmizi: '#ffffff', kirmiziUstu: '#9e0b1c', soluk: '#f7d4d8', beyaz: '#ffffff', altin: '#ffd23f', altinUstu: '#6e0713', yesil: '#2f9e63', cizgi: '#ffffff' },
+    anma:   { zemin: '#14171c', zemin2: '#222730', kart: '#1d2129', kirmizi: '#c8102e', kirmiziUstu: '#ffffff', soluk: '#b8bec8', beyaz: '#ffffff', altin: '#e5b84b', altinUstu: '#14171c', yesil: '#2f9e63', cizgi: '#ffffff' },
+    bayram: { zemin: '#0c3b2e', zemin2: '#08271f', kart: '#134c3c', kirmizi: '#e5b84b', kirmiziUstu: '#08271f', soluk: '#c3ddd4', beyaz: '#ffffff', altin: '#f4ce6a', altinUstu: '#08271f', yesil: '#2f9e63', cizgi: '#ffffff' },
+    kandil: { zemin: '#18243c', zemin2: '#0f1728', kart: '#213150', kirmizi: '#e5b84b', kirmiziUstu: '#0f1728', soluk: '#c4cede', beyaz: '#ffffff', altin: '#f4ce6a', altinUstu: '#0f1728', yesil: '#2f9e63', cizgi: '#ffffff' },
+    ozel:   { zemin: '#f7f3ea', zemin2: '#ece4d2', kart: '#ffffff', kirmizi: '#c8102e', kirmiziUstu: '#ffffff', soluk: '#4f4f4f', beyaz: '#111111', altin: '#172d4b', altinUstu: '#ffffff', yesil: '#2f9e63', cizgi: '#111111' },
+  };
+  C = paletler[o.tur] || paletler.adalet;
+
+  // Sağ üstte zarif süsleme motifi (türe göre)
+  let motif = '';
+  if (o.tur === 'milli') {
+    motif = `<circle cx="920" cy="240" r="68" fill="${C.beyaz}" opacity=".16"/><circle cx="940" cy="240" r="54" fill="${C.zemin}" opacity=".95"/><polygon points="972,240 990,246 979,261 980,242 962,250" fill="${C.beyaz}" opacity=".25"/>`;
+  } else if (o.tur === 'bayram' || o.tur === 'kandil') {
+    motif = `<circle cx="920" cy="235" r="60" fill="${C.altin}" opacity=".22"/><circle cx="942" cy="228" r="50" fill="${C.zemin}"/>`;
+  }
+
+  let s = motif;
+  const rozetRenk = o.tur === 'milli' ? C.beyaz : (o.tur === 'bayram' || o.tur === 'kandil' || o.tur === 'anma') ? C.altin : C.kirmizi;
+  const rozetYaziRenk = o.tur === 'milli' ? C.kirmiziUstu : (o.tur === 'bayram' || o.tur === 'kandil' || o.tur === 'anma') ? C.altinUstu : C.kirmiziUstu;
+  const rw = Math.round([...o.rozet].reduce((a, c) => a + gw(c, 26) * 1.1, 0) + 64);
+  s += `<rect x="56" y="175" width="${rw}" height="54" fill="${rozetRenk}"/>` + t(56 + rw / 2, 211, o.rozet, 26, rozetYaziRenk, 700, 'middle');
+
+  // Ana başlık (gün adı)
+  let bBoy = 72;
+  let bSatir = sar(o.baslik, 940, bBoy * 1.06);
+  if (bSatir.length > 3) { bBoy = 58; bSatir = sar(o.baslik, 940, bBoy * 1.06); }
+  const bAdim = Math.round(bBoy * 1.2);
+  s += baslikSatirlari(bSatir, 325, bBoy, bAdim);
+  const yCizgi = 325 + (bSatir.length - 1) * bAdim + 48;
+  s += `<rect x="56" y="${yCizgi}" width="140" height="8" fill="${C.altin}"/>`;
+
+  // Tebrik / anma metni kartı
+  let mBoy = 40;
+  let mSatir = sar(o.mesaj, 860, mBoy * 1.04);
+  if (mSatir.length > 5) { mBoy = 34; mSatir = sar(o.mesaj, 860, mBoy * 1.04); }
+  if (mSatir.length > 7) mSatir = mSatir.slice(0, 7);
+  const mAdim = Math.round(mBoy * 1.45);
+  const yKart = Math.max(yCizgi + 55, 620);
+  const hKart = Math.max(300, mSatir.length * mAdim + 110);
+  const mHtml = mSatir.map((l, i) => t(106, yKart + 88 + i * mAdim, l, mBoy, C.beyaz, 400)).join('');
+  s += kart(yKart, hKart, mHtml);
+
+  s += t(56, 1275, o.altNot || '657.com.tr · Kamu Personeli ve Adliye Portalı', 26, C.soluk, 400);
+  return gonderi(tarihTR(o.tarih), s);
 }
