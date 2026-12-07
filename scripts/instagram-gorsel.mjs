@@ -199,3 +199,31 @@ export async function haberHikayesi(o) {
   if (kapakVar) katmanlar.push({ input: await kapakHazirla(sharp, o.kapak), top: 262, left: 56 });
   return sharp(svg).composite(katmanlar).jpeg({ quality: 92 }).toBuffer();
 }
+
+// ---------- 10) Personel haberi gönderisi (Bakanlık haberleri → Personel sekmesi) ----------
+// h: { institution, title, date, url, tags }
+export async function personelHaberiGonderisi(h) {
+  temaUygula('personel:' + h.url);
+  const sonucMu = (h.tags || []).some(x => /sonuç|ilan/i.test(x)) || /sonuç|başarılı/i.test(h.title);
+  const kurum = h.institution || 'ADALET BAKANLIĞI';
+  let s = rozetOto(160, sonucMu ? 'SONUÇ & İLAN' : 'PERSONEL DUYURUSU', sonucMu ? C.yesil : C.altin);
+  s += t(56, 285, kurum, 40, C.altin, 700);
+  let boy = 62;
+  let satir = sar(h.title, 950, boy * 1.08);
+  if (satir.length > 5) { boy = 52; satir = sar(h.title, 950, boy * 1.08); }
+  if (satir.length > 7) { satir = satir.slice(0, 7); satir[6] = satir[6].replace(/[\s.,;:]*\S*$/, '') + '…'; }
+  const adim = Math.round(boy * 1.24);
+  s += baslikSatirlari(satir, 365, boy, adim);
+  let host = 'adalet.gov.tr';
+  try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
+  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : 'Personel Duyurusu').slice(0, 48);
+  const yK = 960;
+  s += kart(yK, 240,
+    t(100, yK + 66, 'Kategori', 28, C.soluk, 400) + t(980, yK + 66, etiketYazi, 30, C.beyaz, 700, 'end')
+    + cizgi(yK + 95)
+    + t(100, yK + 148, 'Resmî kaynak', 28, C.soluk, 400) + t(980, yK + 148, host, 30, C.altin, 700, 'end')
+    + cizgi(yK + 177)
+    + t(100, yK + 218, 'Yayın tarihi', 28, C.soluk, 400) + t(980, yK + 218, tarihTR(h.date), 30, C.beyaz, 700, 'end'));
+  s += t(56, 1275, 'Resmî duyuru ve tüm personel haberleri: 657.com.tr/kurum-haberleri', 26, C.soluk, 400);
+  return gonderi(tarihTR(h.date), s);
+}

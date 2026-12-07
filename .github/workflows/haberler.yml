@@ -20,11 +20,18 @@ jobs:
       - run: npm ci
       - run: node --test tests/personel-haberleri.node.mjs
       - run: node scripts/haberler.mjs
+      - name: Yeni personel haberlerini Instagram'a gönder
+        run: node scripts/instagram-otomasyon.mjs personel
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Haber akışını kaydet
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
-          git add src/data/haberler.json src/data/haber-akisi.json src/data/personel-kaynaklari.json
+          git add -A src/data/haberler.json src/data/haber-akisi.json src/data/personel-kaynaklari.json src/data/instagram-otomasyon.json
+          if [ -d public/ig-ozel/otomasyon ] || [ -n "$(git ls-files public/ig-ozel/otomasyon)" ]; then git add -A public/ig-ozel/otomasyon; fi
           git diff --cached --quiet || git commit -m "Kurum haberlerini yenile [skip ci]"
           git pull --rebase origin main
           git push

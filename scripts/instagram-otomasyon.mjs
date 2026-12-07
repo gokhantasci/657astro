@@ -195,25 +195,55 @@ function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
   return isler;
 }
 
+// ---------- 10) Bakanlık haberleri -> Personel sekmesi gönderileri ----------
+const PERSONEL_BASLANGIC = '2026-12-07';
+const PERSONEL_YASI_GUN = 2;
+const PERSONEL_TUR_SINIR = 6;
+function personelIsleri(haberler, bugun) {
+  const adaylar = haberler
+    .filter(h => h.personel && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
+    .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= PERSONEL_YASI_GUN; })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'));
+  return adaylar.map(h => {
+    const id = kisa(h.url);
+    const kurumTag = h.institution ? '#' + h.institution.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, '') : '';
+    const etiketSatiri = ['#adaletbakanlığı', '#personelalımı', kurumTag, '#657', '#kamupersoneli'].filter(Boolean).join(' ');
+    return {
+      anahtar: `personel:${id}`,
+      tur: 'gonderi',
+      ad: `${h.date}-personel-${id}`,
+      olustur: () => G.personelHaberiGonderisi(h),
+      aciklama: `${h.institution || 'Adalet Bakanlığı'} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru ve tüm personel haberleri için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketSatiri}`,
+    };
+  });
+}
+
 // ---------- komutlar ----------
 const sayaclariOku = () => JSON.parse(readFileSync(new URL('../src/data/sayaclar.json', import.meta.url), 'utf8')).sayaclar;
+const haberleriOku = () => JSON.parse(readFileSync(new URL('../src/data/haberler.json', import.meta.url), 'utf8'));
 const [, , komut, arg] = process.argv;
 const simdi = new Date(), bugun = bugunIso(simdi);
 try {
   if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi, await hikayeVerisi()));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
+  else if (komut === 'personel') {
+    const durum = durumOku();
+    const bekleyen = personelIsleri(haberleriOku(), bugun).filter(i => !durum.yayinlanan.includes(i.anahtar)).slice(0, PERSONEL_TUR_SINIR);
+    await calistir(bekleyen);
+  }
   else if (komut === 'tohumla') {
     const v = await hikayeVerisi(), d = durumOku();
     for (const i of enflasyonIsleri(v, bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
     for (const i of hikayeDegisiklikIsleri(v, bugun, simdi, sayaclariOku())) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
-    durumYaz(d); console.log('Mevcut beklenti, veri ve hikâye paylaşıldı sayıldı.');
+    for (const i of personelIsleri(haberleriOku(), bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
+    durumYaz(d); console.log('Mevcut beklenti, veri, hikâye ve personel haberleri paylaşıldı sayıldı.');
   } else if (komut === 'onizleme') {
     const v = await hikayeVerisi(), k = arg || 'local-inceleme/ig-otomasyon';
     mkdirSync(join(KOK, k), { recursive: true });
-    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun),
+    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun), ...personelIsleri(haberleriOku(), bugun),
       { ad: 'hesap-bedelli', olustur: () => G.bedelliHikayesi(v, bugun) }, { ad: 'hesap-kira', olustur: () => G.kiraHikayesi(v, bugun) }, { ad: 'hesap-zabit', olustur: () => G.zabitHikayesi(v, bugun) }];
     for (const i of tum) { writeFileSync(join(KOK, k, `${i.ad}.jpg`), await i.olustur()); console.log('Yazıldı:', join(k, `${i.ad}.jpg`)); }
-  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | tohumla | onizleme <klasör>'); process.exitCode = 1; }
+  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | personel | tohumla | onizleme <klasör>'); process.exitCode = 1; }
 } catch (e) { console.error(e.message); process.exitCode = 1; }
 process.exit(process.exitCode ?? 0);
