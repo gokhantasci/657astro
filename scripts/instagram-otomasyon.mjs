@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
 import { facebookaGonder } from './facebook-sayfa.mjs';
+import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
 
 const KOK = fileURLToPath(new URL('../', import.meta.url));
 const DURUM = new URL('../src/data/instagram-otomasyon.json', import.meta.url);
@@ -50,15 +51,29 @@ async function hesabiDogrula(kullanici, token) {
   const d = await graph(`/${kullanici}?fields=username`, { access_token: token }, 'GET');
   if (d.username !== BEKLENEN_KULLANICI) throw new Error(`Instagram kimliği @${d.username} hesabına ait; beklenen @${BEKLENEN_KULLANICI}. Paylaşım iptal edildi.`);
 }
-async function instagramaGonder({ tur, gorsel, aciklama }, kullanici, token) {
-  const govde = { image_url: gorsel, access_token: token, ...(tur === 'hikaye' ? { media_type: 'STORIES' } : { caption: aciklama }) };
-  const kap = await graph(`/${kullanici}/media`, govde);
+async function kapsayiciBekle(kapId, token) {
   for (let i = 0; ; i++) {
-    const d = await graph(`/${kap.id}?fields=status_code`, { access_token: token }, 'GET');
-    if (d.status_code === 'FINISHED') break;
+    const d = await graph(`/${kapId}?fields=status_code`, { access_token: token }, 'GET');
+    if (d.status_code === 'FINISHED') return;
     if (d.status_code === 'ERROR' || d.status_code === 'EXPIRED' || i >= 12) throw new Error(`Kapsayıcı durumu: ${d.status_code}`);
     await new Promise(r => setTimeout(r, 3000));
   }
+}
+async function instagramaGonder({ tur, gorsel, gorseller, aciklama }, kullanici, token) {
+  if (tur === 'carousel') {
+    const cocuklar = [];
+    for (const url of gorseller) {
+      const c = await graph(`/${kullanici}/media`, { image_url: url, is_carousel_item: 'true', access_token: token });
+      await kapsayiciBekle(c.id, token);
+      cocuklar.push(c.id);
+    }
+    const kap = await graph(`/${kullanici}/media`, { media_type: 'CAROUSEL', children: cocuklar.join(','), caption: aciklama, access_token: token });
+    await kapsayiciBekle(kap.id, token);
+    return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+  }
+  const govde = { image_url: gorsel, access_token: token, ...(tur === 'hikaye' ? { media_type: 'STORIES' } : { caption: aciklama }) };
+  const kap = await graph(`/${kullanici}/media`, govde);
+  await kapsayiciBekle(kap.id, token);
   return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
 }
 const git = (...a) => execFileSync('git', a, { cwd: KOK, encoding: 'utf8' }).trim();
@@ -72,8 +87,20 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
   const canli = Boolean(kullanici && token) && !process.env.IG_DENEME && !onizlemeKlasoru;
   const klasor = canli ? join(KOK, GORSEL_KLASORU) : join(KOK, onizlemeKlasoru || 'local-inceleme/ig-otomasyon');
   mkdirSync(klasor, { recursive: true });
-  for (const i of bekleyen) { i.dosya = join(klasor, `${i.ad}.jpg`); writeFileSync(i.dosya, await i.olustur()); console.log(`Görsel hazır: ${i.ad} (${i.tur})`); }
-  if (!canli) { for (const i of bekleyen) console.log(`DENEME: paylaşılacaktı → ${i.tur} ${i.dosya}${i.aciklama ? '\n' + i.aciklama : ''}\n`); return; }
+  for (const i of bekleyen) {
+    if (i.tur === 'carousel') {
+      for (const s of i.slaytlar) {
+        const f = join(klasor, `${s.ad}.jpg`);
+        writeFileSync(f, await s.olustur());
+      }
+      console.log(`Görsel hazır: ${i.ad} (carousel, ${i.slaytlar.length} slayt)`);
+    } else {
+      i.dosya = join(klasor, `${i.ad}.jpg`);
+      writeFileSync(i.dosya, await i.olustur());
+      console.log(`Görsel hazır: ${i.ad} (${i.tur})`);
+    }
+  }
+  if (!canli) { for (const i of bekleyen) console.log(`DENEME: paylaşılacaktı → ${i.tur} ${i.dosya || i.ad}${i.aciklama ? '\n' + i.aciklama : ''}\n`); return; }
 
   await hesabiDogrula(kullanici, token);
   // Görselleri tek commit'le yayına al; commit'e sabitlenmiş adres kullanılır (Pages kuyruğu beklenmez).
@@ -85,15 +112,20 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
   const sha = git('rev-parse', 'HEAD');
   let hata = 0;
   for (const i of bekleyen) {
-    const gorsel = `https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${i.ad}.jpg`;
+    const gorseller = i.tur === 'carousel'
+      ? i.slaytlar.map(s => `https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${s.ad}.jpg`)
+      : [`https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${i.ad}.jpg`];
+    const gorsel = gorseller[0];
     try {
-      let tamam = false;
-      for (let d = 0; d < 6 && !tamam; d++) {
-        const h = await fetch(gorsel, { method: 'HEAD' }).catch(() => null);
-        if (h?.ok && /image\/jpeg/.test(h.headers.get('content-type') || '')) tamam = true; else await new Promise(r => setTimeout(r, 5000));
+      for (const u of gorseller) {
+        let tamam = false;
+        for (let d = 0; d < 6 && !tamam; d++) {
+          const h = await fetch(u, { method: 'HEAD' }).catch(() => null);
+          if (h?.ok && /image\/jpeg/.test(h.headers.get('content-type') || '')) tamam = true; else await new Promise(r => setTimeout(r, 5000));
+        }
+        if (!tamam) throw new Error('Görsel adresi hazır olmadı: ' + u);
       }
-      if (!tamam) throw new Error('Görsel adresi hazır olmadı');
-      const yay = await instagramaGonder({ ...i, gorsel }, kullanici, token);
+      const yay = await instagramaGonder({ ...i, gorsel, gorseller }, kullanici, token);
       durum.yayinlanan.push(i.anahtar); durumYaz(durum);   // her paylaşımdan sonra kaydedilir
       console.log(`Paylaşıldı: ${i.ad} (${yay.id})`);
       if (i.tur === 'gonderi') {
@@ -299,7 +331,17 @@ try {
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
   else if (komut === 'personel') {
     const durum = durumOku();
-    const bekleyen = personelIsleri(haberleriOku(), bugun).filter(i => !durum.yayinlanan.includes(i.anahtar));
+    const isler = [
+      {
+        anahtar: 'personel-carousel:2026-12-07',
+        tur: 'carousel',
+        ad: '2026-12-07-pgm-carousel',
+        slaytlar: CAROUSEL_SLAYTLAR,
+        aciklama: CAROUSEL_ACIKLAMA,
+      },
+      ...personelIsleri(haberleriOku(), bugun),
+    ];
+    const bekleyen = isler.filter(i => !durum.yayinlanan.includes(i.anahtar));
     await calistir(bekleyen);
   }
   else if (komut === 'tohumla') {
