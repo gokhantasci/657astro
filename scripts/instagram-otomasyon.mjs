@@ -17,6 +17,7 @@ import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
 import { facebookaGonder } from './facebook-sayfa.mjs';
 import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
+import { pgmBekleyenCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
 const KOK = fileURLToPath(new URL('../', import.meta.url));
 const DURUM = new URL('../src/data/instagram-otomasyon.json', import.meta.url);
@@ -343,6 +344,16 @@ try {
     ];
     const bekleyen = isler.filter(i => !durum.yayinlanan.includes(i.anahtar));
     await calistir(bekleyen);
+  }
+  else if (komut === 'pgm-bekleyen') {
+    const { slaytlar, aciklama } = pgmBekleyenCarouselVerisi();
+    await calistir([{
+      anahtar: 'pgm-bekleyen-carousel:2026-12-08',
+      tur: 'carousel',
+      ad: '2026-12-08-pgm-bekleyen-carousel',
+      slaytlar,
+      aciklama,
+    }]);
   }
   else if (komut === 'tohumla') {
     const v = await hikayeVerisi(), d = durumOku();
