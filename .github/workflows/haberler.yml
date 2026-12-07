@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: yayin
+  group: haberler
   cancel-in-progress: false
 jobs:
   haberler:
