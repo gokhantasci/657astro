@@ -42,4 +42,4 @@ Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü tarafından geliştirilen
 2. Uygulama içinden **e-Devlet** (veya desteklenen kimlik doğrulama yöntemleri) ile güvenli giriş yapın.
 3. Bildirimler menüsünden takip etmek istediğiniz yargı birimlerini etkinleştirerek dosya hareketlerinden anında haberdar olun.
 
-Adliyelerdeki yetki ve yargı çevresi bilgilerine [Adli Çevre Rehberi](/adlicevre/), yargı harçlarına [Yargı Harçları Hesaplama](/yargi-harclari-hesaplama/) aracından ve `.udf` uzantılı UYAP belgelerini görüntülemek/düzenlemek için [UYAP Kelime İşlemci](https://udf.657.com.tr/) aracından ulaşabilirsiniz.
+Adliyelerdeki yetki ve yargı çevresi bilgilerine [Adli Çevre Rehberi](/adlicevre/), kanun yolu harçlarına [İstinaf ve Temyiz Harcı Hesaplama](/istinaf-temyiz-harci-hesaplama/) aracından ve `.udf` uzantılı UYAP belgelerini görüntülemek/düzenlemek için [UYAP Kelime İşlemci](https://udf.657.com.tr/) aracından ulaşabilirsiniz.
