@@ -198,7 +198,6 @@ function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
 // ---------- 10) Bakanlık haberleri -> Personel sekmesi gönderileri ----------
 const PERSONEL_BASLANGIC = '2026-12-07';
 const PERSONEL_YASI_GUN = 2;
-const PERSONEL_TUR_SINIR = 6;
 function personelIsleri(haberler, bugun) {
   const adaylar = haberler
     .filter(h => (h.personel || h.source === 'HSK') && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
@@ -300,7 +299,7 @@ try {
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
   else if (komut === 'personel') {
     const durum = durumOku();
-    const bekleyen = personelIsleri(haberleriOku(), bugun).filter(i => !durum.yayinlanan.includes(i.anahtar)).slice(0, PERSONEL_TUR_SINIR);
+    const bekleyen = personelIsleri(haberleriOku(), bugun).filter(i => !durum.yayinlanan.includes(i.anahtar));
     await calistir(bekleyen);
   }
   else if (komut === 'tohumla') {
