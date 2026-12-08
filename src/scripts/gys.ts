@@ -28,6 +28,8 @@ import {
   cevapDogruMu,
   cevapKaydet,
   dersDurumlari,
+  donemDenemeOzeti,
+  donemDersDurumlari,
   donemToplami,
   enCokYanlis,
   gunSerisi,
@@ -985,7 +987,7 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     o.cevaplar[String(o.idx)] = secilen;
     const dogruMu = cevapDogruMu(item, secilen);
     const v = veri(o.anahtar);
-    cevapKaydet(v, item.soru.id, dogruMu, bugunIstanbul());
+    cevapKaydet(v, item.soru.id, dogruMu, bugunIstanbul(), item.soru.kanun);
     o.cozulen++;
     if (dogruMu) {
       o.dogru++;
@@ -1236,7 +1238,7 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
       const v = veri(anahtar);
       const tarih = bugunIstanbul();
       for (const k of kayitlar) {
-        cevapKaydet(v, k.hazir.soru.id, k.dogru, tarih);
+        cevapKaydet(v, k.hazir.soru.id, k.dogru, tarih, k.hazir.soru.kanun);
         void genelIstatistikGonder(k.hazir.soru.id, k.dogru);
       }
       v.denemeler = [...v.denemeler, ozet].slice(-50);
@@ -1518,6 +1520,15 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     if (liste.length) testiBaslat({ ozelSorular: liste, ad: 'Kaydettiklerim', tur: 'kayitli' });
   });
 
+  let perfDonem: HataDonemi = 'tumu';
+  $$<HTMLButtonElement>('[data-gys-perf-filtre]').forEach((b) =>
+    b.addEventListener('click', () => {
+      perfDonem = b.dataset.gysPerfFiltre as HataDonemi;
+      $$('[data-gys-perf-filtre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      performansCiz();
+    })
+  );
+
   function performansCiz() {
     const v0 = veri();
     const v = toplamVeri();
@@ -1525,26 +1536,37 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     const bugun = v.gunluk[b] ?? { cozum: 0, dogru: 0 };
     const hafta = donemToplami(v, b, 7);
     const ay = donemToplami(v, b, 30);
-    const satir = (ad: string, x: { cozum: number; dogru: number }) =>
-      `<tr><th scope="row">${ad}</th><td class="num">${sayiTr(x.cozum)}</td><td class="num">${sayiTr(x.dogru)}</td><td class="num">${sayiTr(x.cozum - x.dogru)}</td><td class="num">${x.cozum ? `%${oran(x.dogru, x.cozum)}` : '—'}</td></tr>`;
+    const denemeBugun = donemDenemeOzeti(v0, b, 1);
+    const denemeHafta = donemDenemeOzeti(v0, b, 7);
+    const denemeAy = donemDenemeOzeti(v0, b, 30);
+    const denemeTum = donemDenemeOzeti(v0, b);
+    const satir = (ad: string, x: { cozum: number; dogru: number }, den: { adet: number; ortalamaPuan: number }) =>
+      `<tr><th scope="row">${ad}</th><td class="num">${sayiTr(x.cozum)}</td><td class="num">${sayiTr(x.dogru)}</td><td class="num">${sayiTr(x.cozum - x.dogru)}</td><td class="num">${x.cozum ? `${oran(x.dogru, x.cozum)} puan (%${oran(x.dogru, x.cozum)})` : '—'}</td><td class="num">${den.adet ? `${den.ortalamaPuan} (${den.adet})` : '—'}</td></tr>`;
     const bekleyen = bekleyenHatalar(v0, (id) => soruMap.has(id)).length;
-    $('[data-gys-perf-ozet]')!.innerHTML = `<section class="gys-kutu"><div class="gys-tablo-sar"><table class="gys-tablo gys-tablo--sayi"><thead><tr><th>Dönem</th><th>Çözülen</th><th>Doğru</th><th>Yanlış</th><th>Doğruluk</th></tr></thead><tbody>
-      ${satir('Bugün', bugun)}${satir('Son 7 gün', hafta)}${satir('Son 30 gün', ay)}${satir('Toplam', { cozum: v.cozum, dogru: v.dogru })}</tbody></table></div>
+    $('[data-gys-perf-ozet]')!.innerHTML = `<section class="gys-kutu"><div class="gys-tablo-sar"><table class="gys-tablo gys-tablo--sayi"><thead><tr><th>Dönem</th><th>Çözülen</th><th>Doğru</th><th>Yanlış</th><th>Puan / Doğruluk</th><th>Deneme Ort.</th></tr></thead><tbody>
+      ${satir('Bugün', bugun, denemeBugun)}${satir('Son 7 gün', hafta, denemeHafta)}${satir('Son 30 gün', ay, denemeAy)}${satir('Toplam', { cozum: v.cozum, dogru: v.dogru }, denemeTum)}</tbody></table></div>
       <p class="gys-ipucu">Tekrar bekleyen hatalı soru: <b class="num">${bekleyen}</b> · Kaydedilen soru: <b class="num">${v0.kayitli.filter((id) => soruMap.has(id)).length}</b> · Günlük hedef: <b class="num">${depo.gunlukHedef}</b>${depo.goc?.anahtar === aktifAnahtar() ? ' · Eski sürümdeki (sınav ayrımı olmayan) çalışmaların bu sınava aktarıldı.' : ''}</p></section>`;
     $('[data-gys-perf-grafik]')!.innerHTML = grafikHtml(v, 14);
-    const dersler = dersDurumlari(v, soruKonusu).filter((d) => d.cozum > 0).sort((a, b2) => b2.cozum - a.cozum);
+    const dersler = (
+      perfDonem === 'tumu'
+        ? dersDurumlari(v, soruKonusu)
+        : donemDersDurumlari(v, b, perfDonem === 'gunluk' ? 1 : perfDonem === 'haftalik' ? 7 : 30)
+    )
+      .filter((d) => d.cozum > 0)
+      .sort((a, b2) => b2.cozum - a.cozum);
+    const donemEtiket = perfDonem === 'gunluk' ? 'bugün' : perfDonem === 'haftalik' ? 'son 7 günde' : perfDonem === 'aylik' ? 'son 30 günde' : 'henüz';
     $('[data-gys-perf-liste]')!.innerHTML = dersler.length
       ? dersler
           .map(
             (d) => `<div class="gys-perf-satir">
               <strong>${esc(kanunAd(d.konu))}</strong>
-              <span class="num">${d.dogru} D / ${d.yanlis} Y · %${d.oran}${d.cozum < ZAYIF_ESIK_COZUM ? ' · az veri' : ''}</span>
+              <span class="num">${d.oran} puan · ${d.dogru} D / ${d.yanlis} Y · %${d.oran}${d.cozum < ZAYIF_ESIK_COZUM ? ' · az veri' : ''}</span>
               <div class="gys-perf-ray"><div class="gys-perf-dolgu" style="width:${d.oran}%"></div></div>
               <button type="button" class="btn btn--quiet btn--kucuk" data-gys-perf-calis="${esc(d.konu)}">Çalış</button>
             </div>`
           )
           .join('')
-      : '<p class="gys-ipucu">Henüz soru çözmedin. Test çözdükçe ders bazında başarın burada görünür.</p>';
+      : `<p class="gys-ipucu">Bu dönemde (${donemEtiket}) çözülmüş soru bulunmuyor. Test çözdükçe kategori bazında puan ve başarıların burada görünür.</p>`;
     $('[data-gys-perf-deneme]')!.innerHTML = denemeListesi(v);
     const kart = depo.okuma.kartTekrar.length;
     const not = depo.okuma.notKayitli.length;
@@ -1895,7 +1917,7 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
   const mulakatPanel = mulakatPaneliniBagla(root, {
     // Kart destesi ve liste değerlendirmeleri de çözülen soru sayılır: kişisel toplam, günlük özet ve sunucu sayacı.
     degerlendir: (soruId, bildim) => {
-      cevapKaydet(veri(MULAKAT_ANAHTARI), soruId, bildim, bugunIstanbul());
+      cevapKaydet(veri(MULAKAT_ANAHTARI), soruId, bildim, bugunIstanbul(), 'mulakat');
       kaydet();
       ustBilgileriGuncelle();
       if (gorunum === 'performans') performansCiz();

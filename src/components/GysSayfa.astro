@@ -251,7 +251,13 @@ const jsonLd = [
         <div data-gys-perf-grafik></div>
       </section>
       <section class="gys-kutu" aria-labelledby="gys-perf-ders-baslik">
-        <div class="gys-kutu__bas"><h2 id="gys-perf-ders-baslik">Ders bazında başarı</h2><p>Veriler yalnız bu tarayıcıda saklanır.</p></div>
+        <div class="gys-kutu__bas"><h2 id="gys-perf-ders-baslik">Kategori bazında başarı ve puanlar</h2><p>Veriler yalnız bu tarayıcıda saklanır.</p></div>
+        <div class="gys-filtreler" role="group" aria-label="Kategori istatistik dönemi">
+          <button type="button" class="gys-filtre" data-gys-perf-filtre="gunluk" aria-pressed="false">Bugün</button>
+          <button type="button" class="gys-filtre" data-gys-perf-filtre="haftalik" aria-pressed="false">Bu hafta</button>
+          <button type="button" class="gys-filtre" data-gys-perf-filtre="aylik" aria-pressed="false">Bu ay</button>
+          <button type="button" class="gys-filtre" data-gys-perf-filtre="tumu" aria-pressed="true">Tümü</button>
+        </div>
         <div data-gys-perf-liste></div>
       </section>
       <section class="gys-kutu" aria-labelledby="gys-perf-deneme-baslik">
