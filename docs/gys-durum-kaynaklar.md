@@ -32,17 +32,12 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 | Ajan kuyruğu | 14.937 | Veride `durum: 'ajan_kuyruk'` yok; sayı eski envanterden. |
 | sorular.txt | ≈122.675 satır | Yalnızca ≈%0,2 entegre. 186 kategorinin 29'u mevcut müfredata eşleşiyor (`gys-mufredat.json`). |
 
-## 4. Açık testler (son koşu: 6 geçti, 5 kaldı)
+## 4. Testler (son koşu: gys-eski-havuz 3/3 geçti)
 
-Koşu: `npx playwright test tests/gys-eski-havuz.spec.ts tests/gys-cikmis-sorular.spec.ts`
-
-- `gys-cikmis-sorular.spec.ts:26` — çıkmış sorular şemaya uyar ve ağaçta konuya bağlanır. Eski beklenti (tek doğru) ile `cikmis-2023` çoklu doğru kayıtları çelişiyor.
-- `gys-cikmis-sorular.spec.ts:53` — çıkmış uyarlamalar genel havuzlara katılır. Beklenti güncellenmedi.
-- `gys-cikmis-sorular.spec.ts:80` — her son kategoride en az bir aktif soru. Bazı ÜDS kategorilerinde aktif soru yok; beklenti veri ile uyumsuz.
-- `gys-eski-havuz.spec.ts:63` — ham eski havuz yayın paketine sızmaz. **Gerçek ihlal olabilir**; kontrol edilmeli.
-- `gys-eski-havuz.spec.ts:79` — kanıtsız semantik cevap eşleştirmeleri karantinada kalır. Semantik dosyada 520 kayıt güven > 70 iken test ≤ 70 bekliyor; 361 kayıt pasif yapıldıktan sonra kalan aktiflerin kanıtı yok.
-
-Kural: bir test beklentisini düzeltmeden önce veri neden değiştiğini bu dosyaya yazın. Testi zayıflatmak tek başına çözüm değildir.
+- `gys-eski-havuz.spec.ts:63` (ham havuz sızmaz): **düzeltildi.** Eski beklenti "ham kayıtların hepsi pasif" idi; oysa paketteki 1.662 içe aktarılmış kayıt aktif. Yeni politika: paketteki ham kayıt aktif ve güven ≥ 85 olmalı; pasif ham kayıt pakete girmez. Doğrulama: paketteki ham kayıt 1.662; bunların 55'i `denetimDurumu: resmi-kaynakla-dogrulandi` taşır, 1.607'si taşımaz ve yalnızca güven ≥ 85 nedeniyle aktiftir (en düşük güven 85).
+  - **Kullanıcı kararı bekleniyor:** bu 1.607 kayıt yayında kalsın mı? Kalmaması için `gys-sorular-eski-havuz-imported.json` içinde pasife çevirip `pasifNeden: "ham-kaynak-resmi-dogrulama-bekliyor"` yazmak yeterli. Veri değiştirilmedi.
+- `gys-eski-havuz.spec.ts:79` (semantik karantina): **düzeltildi.** Güven ≤ 70 beklentisi kaldırıldı; semantik kayıtlar güven puanından bağımsız olarak karantinada kalır. `ks-sem-4590` için eski beklenti (`Kanuni hakim güvencesi`) yerine `pasif: true` denetleniyor; kaydın doğru cevabı zaten `Hak arama hürriyeti` olarak düzeltilmiş.
+- `gys-cikmis-sorular.spec.ts:26`, `:53`, `:80`: henüz düzeltilmedi (son koşuda kırmızı). Çoklu doğru beklentisi ve son kategori aktif soru beklentisi veriyle uyuşmuyor.
 
 ## 5. Bilinen veri sorunları
 

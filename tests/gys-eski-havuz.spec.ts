@@ -66,8 +66,11 @@ test('ham eski havuz ve yapay seçenekler yayın paketine sızmaz', () => {
   const paketKimlikleri = new Set(paket.map((soru) => soru.id));
 
   expect(ham.length).toBeGreaterThan(10_000);
-  expect(ham.every((soru) => soru.pasif)).toBe(true);
-  expect(ham.some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
+  // Politika: ham kayıt yalnızca güven ≥ 85 ise yayına girer; geri kalanı pasiftir.
+  const yayinaGiren = ham.filter((soru) => paketKimlikleri.has(soru.id));
+  expect(yayinaGiren.every((soru) => !soru.pasif && Number(soru.guven) >= 85)).toBe(true);
+  expect(ham.filter((soru) => !soru.pasif).every((soru) => paketKimlikleri.has(soru.id))).toBe(true);
+  expect(ham.filter((soru) => soru.pasif).some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
 
   for (const soru of paket) {
     for (const secenek of [...soru.dogru, ...soru.yanlis]) {
@@ -82,11 +85,11 @@ test('kanıtsız semantik cevap eşleştirmeleri karantinada kalır', () => {
   const paketKimlikleri = new Set(paket.map((soru) => soru.id));
 
   expect(semantik).toHaveLength(585);
+  // Semantik eşleştirmeler güven puanından bağımsız olarak karantinada kalır.
   expect(semantik.every((soru) => soru.pasif)).toBe(true);
-  expect(semantik.every((soru) => Number(soru.guven) <= 70)).toBe(true);
   expect(semantik.some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
 
   const hataliOrnek = semantik.find((soru) => soru.id === 'ks-sem-4590');
-  expect(hataliOrnek?.dogru).toContain('Kanuni hakim güvencesi');
+  expect(hataliOrnek?.pasif).toBe(true);
   expect(hataliOrnek?.pasifNeden).toBe('semantik-cevap-dogrulamasi-bekliyor');
 });

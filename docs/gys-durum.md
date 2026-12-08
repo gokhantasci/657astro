@@ -3,7 +3,7 @@
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
 Son üretim: 2026-12-09
-Son test koşusu: gys-eski-havuz + gys-cikmis-sorular: 6 geçti, 5 kaldı (ayrıntı docs/gys-durum-kaynaklar.md)
+Son test koşusu: gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bkz. docs/gys-durum-kaynaklar.md bölüm 4)
 
 ## Özet
 
