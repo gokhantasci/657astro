@@ -33,8 +33,8 @@ const dersler = [
   ...gysKanunlar.map((k) => k.id).filter((k) => mevcutKanunlar.has(k)),
   ...[...mevcutKanunlar].filter((k) => !gysKanunlar.some((x) => x.id === k)),
 ].map((kanun) => ({ kanun, ad: kanunKisa(kanun) }));
-const suz = <T extends { bolumler: string[]; pasif?: boolean }>(liste: readonly T[]) =>
-  liste.filter((x) => !x.pasif && x.bolumler.some((b) => bolSet.has(b)));
+const suz = <T extends { bolumler?: string[]; bolum?: string; pasif?: boolean }>(liste: readonly T[]) =>
+  liste.filter((x) => !x.pasif && (x.bolumler ? x.bolumler.some((b) => bolSet.has(b)) : Boolean(x.bolum && bolSet.has(x.bolum))));
 const paketVerisi = {
   sureler: suz(sureler),
   cezalar: suz(cezalar),

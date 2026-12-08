@@ -7,7 +7,7 @@ odakAnahtar: "Adalet Hizmetleri Sınıfı kanun teklifi"
 hedefAnahtarlar: ["Adalet Hizmetleri Sınıfı", "adalet hizmeti tazminatı", "uzman zabıt katibi"]
 etiketler: ["Adalet Hizmetleri Sınıfı", "TBMM", "ek gösterge", "zabıt katibi", "infaz ve koruma memuru", "uzman katip", "fazla mesai"]
 kaynak: "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y5/T2/WebOnergeMetni/1c682e6f-6617-4e63-895a-a76a5db700ff.pdf"
-gorsel: "./gorseller/adalet-hizmetleri-sinifi-2026.jpg"
+gorsel: "./gorseller/adalet-hizmetleri-sinifi-2026.webp"
 gorselAlt: "Adalet Hizmetleri Sınıfı Kanun Teklifi ve adalet personeli maaş-kariyer düzenlemesi"
 ---
 
