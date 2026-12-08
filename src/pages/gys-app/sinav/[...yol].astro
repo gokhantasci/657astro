@@ -107,9 +107,9 @@ const jsonLd = anaSayfa ? [
             return (
               <a class="gys-bag-kart gys-kategori-bag" href={hedef}>
                 <div class="gys-kategori-bag__metin">
-                  <strong>{konuAdi(kategori.ad)}</strong>
-                  <small>{adet > 0
-                    ? `${adet.toLocaleString('tr-TR')} soru · ${altMuhtemel.toLocaleString('tr-TR')} muhtemel soru`
+                  <strong>{konuAdi(kategori.ad)} {altMuhtemel > 0 && <span class="gys-ana-konu-kart__havuz num">({altMuhtemel.toLocaleString('tr-TR')} soru)</span>}</strong>
+                  <small>{altMuhtemel > 0
+                    ? `${adet.toLocaleString('tr-TR')} kaynak · 1 doğru + 4 yanlış ile ${altMuhtemel.toLocaleString('tr-TR')} soru`
                     : 'Henüz soru eklenmedi'}</small>
                   {adet > 0 && <span class="gys-alt-ist" data-gys-alt-ids={JSON.stringify(altSorular.map((s) => s.id))} hidden></span>}
                 </div>
@@ -131,13 +131,13 @@ const jsonLd = anaSayfa ? [
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-baslat">
           <div class="gys-kart__bas">
             <h2 id="sinav-baslat">Sınavı başlat</h2>
-            <p class="num">{sorular.length} soru</p>
+            <p class="num">({toplamMuhtemel.toLocaleString('tr-TR')} soru)</p>
           </div>
-          {sorular.length > 0 ? (
+          {toplamMuhtemel > 0 ? (
             <div style="display:grid;gap:var(--space-sm);">
-              <p>{tamAd} sınav havuzundaki {sorular.length} sorudan doğrudan test çözmeye başlayabilirsiniz.</p>
+              <p>{tamAd} sınav havuzundaki {toplamMuhtemel.toLocaleString('tr-TR')} sorudan doğrudan test çözmeye başlayabilirsiniz.</p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <a class="btn" href={`${calismaYolu}&baslat=1`}>Sınavı başlat ({sorular.length} soru)</a>
+                <a class="btn" href={`${calismaYolu}&baslat=1`}>Sınavı başlat ({toplamMuhtemel.toLocaleString('tr-TR')} soru)</a>
               </div>
             </div>
           ) : <p>Bu sınava henüz soru eklenmedi.</p>}
