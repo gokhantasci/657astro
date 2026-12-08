@@ -30,7 +30,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 4 – Anayasanın 1 inci maddesindeki Devletin şeklinin Cumhuriyet olduğu hakkındaki hüküm ile, 2 nci maddesindeki Cumhuriyetin nitelikleri ve 3 üncü maddesi hükümleri değiştirilemez ve değiştirilmesi teklif edilemez."
   },
   {
     "id": "ana-gen-02",
@@ -47,7 +48,7 @@
       "Yasama TBMM'ye aittir ve devredilemez; yürütme Cumhurbaşkanı tarafından yerine getirilir; yargı bağımsız ve tarafsız mahkemelerce kullanılır"
     ],
     "yanlis": [
-      "Yasama yetkisi olağan dönemlerde Bakanlar Kuruluna devredilebilir",
+      "Yasama yetkisi olağan dönemlerde Cumhurbaşkanına devredilebilir",
       "Yürütme yetkisi TBMM Başkanlık Divanı ile birlikte kullanılır",
       "Yargı yetkisi yalnızca Anayasa Mahkemesi tarafından kullanılır",
       "Yasama ve yürütme yetkileri Adalet Bakanlığı bünyesinde birleşmiştir"
@@ -68,7 +69,8 @@
       }
     ],
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 7 – Yasama yetkisi Türk Milleti adına Türkiye Büyük Millet Meclisinindir. Bu yetki devredilemez. Madde 8 – Yürütme yetkisi ve görevi, Cumhurbaşkanı tarafından, Anayasaya ve kanunlara uygun olarak kullanılır ve yerine getirilir. Madde 9 – Yargı yetkisi, Türk Milleti adına bağımsız ve tarafsız mahkemelerce kullanılır."
   },
   {
     "id": "ana-gen-03",
@@ -76,11 +78,11 @@
     "bolum": "anayasa:genel-esaslar",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "2709 s. Anayasa m.10–11",
+    "madde": "2709 s. Anayasa m.11",
     "surum": "2025-08-20",
     "kaynak": "2709 s. Anayasa m.10–11 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "1982 Anayasası'nın 2. maddesi ve Başlangıç ilkeleri çerçevesinde Anayasa'nın bağlayıcılığı ve üstünlüğü (m.11) neyi ifade eder?",
+    "soru": "1982 Anayasası’nın \"Anayasanın bağlayıcılığı ve üstünlüğü\" başlıklı 11. maddesi neyi ifade eder?",
     "dogru": [
       "Anayasa hükümleri yasama, yürütme ve yargı organlarını, idare makamlarını ve diğer kuruluş ve kişileri bağlayan temel hukuk kurallarıdır; kanunlar Anayasaya aykırı olamaz"
     ],
@@ -94,15 +96,12 @@
     "maddeler": [
       {
         "kanun": "anayasa",
-        "madde": "10"
-      },
-      {
-        "kanun": "anayasa",
         "madde": "11"
       }
     ],
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 11 – Anayasa hükümleri, yasama, yürütme ve yargı organlarını, idare makamlarını ve diğer kuruluş ve kişileri bağlayan temel hukuk kurallarıdır. Kanunlar Anayasaya aykırı olamaz."
   },
   {
     "id": "ana-hak-01",
@@ -132,7 +131,8 @@
       }
     ],
     "guven": 83,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 13 – Temel hak ve hürriyetler, özlerine dokunulmaksızın yalnızca Anayasanın ilgili maddelerinde belirtilen sebeplere bağlı olarak ve ancak kanunla sınırlanabilir. Bu sınırlamalar, Anayasanın sözüne ve ruhuna, demokratik toplum düzeninin ve lâik Cumhuriyetin gereklerine ve ölçülülük ilkesine aykırı olamaz."
   },
   {
     "id": "ana-hak-02",
@@ -144,7 +144,7 @@
     "surum": "2025-08-20",
     "kaynak": "2709 s. Anayasa m.15 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "Savaş, seferberlik veya olağanüstü hallerde dahi dokunulması kesinlikle yasak olan çekirdek haklar arasında yer alanlar hangileridir?",
+    "soru": "1982 Anayasası’na göre savaş, seferberlik veya olağanüstü hâllerde dahi dokunulması yasak olan çekirdek haklar arasında aşağıdakilerden hangisi yer alır?",
     "dogru": [
       "Yaşama hakkı, maddî ve manevî varlığın bütünlüğü",
       "Din, vicdan, düşünce ve kanaatleri açıklamaya zorlanamama",
@@ -164,7 +164,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 15 – ... Birinci fıkrada belirlenen durumlarda da, savaş hukukuna uygun fiiller sonucu meydana gelen ölümler dışında, kişinin yaşama hakkına, maddi ve manevi varlığının bütünlüğüne dokunulamaz; kimse din, vicdan, düşünce ve kanaatlerini açıklamaya zorlanamaz ve bunlardan dolayı suçlanamaz; suç ve cezalar geçmişe yürütülemez; suçluluğu mahkeme kararı ile saptanıncaya kadar kimse suçlu sayılamaz."
   },
   {
     "id": "ana-hak-03",
@@ -176,7 +177,7 @@
     "surum": "2025-08-20",
     "kaynak": "2709 s. Anayasa m.19 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "Anayasa m.19 uyarınca bireysel işlenen suçlarda yakalanan veya tutuklanan kişinin, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç, hâkim önüne çıkarılma azami süresi ne kadardır?",
+    "soru": "1982 Anayasası m.19 uyarınca yakalanan veya tutuklanan kişinin, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç, hâkim önüne çıkarılma __azami__ süresi bireysel ve toplu suçlarda ne kadardır?",
     "dogru": [
       "En geç 48 saat (toplu olarak işlenen suçlarda en çok 4 gün)"
     ],
@@ -194,7 +195,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 19 – ... Yakalanan veya tutuklanan kişi, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç en geç kırksekiz saat ve toplu olarak işlenen suçlarda en çok dört gün içinde hâkim önüne çıkarılır."
   },
   {
     "id": "ana-org-01",
@@ -202,7 +204,7 @@
     "bolum": "anayasa:organlar",
     "seviye": "kolay",
     "tur": "madde",
-    "madde": "2709 s. Anayasa m.75–77",
+    "madde": "2709 s. Anayasa m.75 & m.77",
     "surum": "2025-08-20",
     "kaynak": "2709 s. Anayasa m.75–77 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
@@ -224,15 +226,12 @@
       },
       {
         "kanun": "anayasa",
-        "madde": "76"
-      },
-      {
-        "kanun": "anayasa",
         "madde": "77"
       }
     ],
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 75 – Türkiye Büyük Millet Meclisi genel oyla seçilen altıyüz milletvekilinden oluşur. Madde 77 – Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri beş yılda bir aynı günde yapılır."
   },
   {
     "id": "ana-org-02",
@@ -260,9 +259,14 @@
         "kanun": "anayasa",
         "madde": "104",
         "fikra": "17"
+      },
+      {
+        "kanun": "anayasa",
+        "madde": "119"
       }
     ],
-    "guven": 85
+    "guven": 85,
+    "mevzuatAlinti": "Madde 104 – ... Cumhurbaşkanı, yürütme yetkisine ilişkin konularda Cumhurbaşkanlığı kararnamesi çıkarabilir. Anayasanın ikinci kısmının birinci ve ikinci bölümlerinde yer alan temel haklar, kişi hakları ve ödevleriyle dördüncü bölümde yer alan siyasi haklar ve ödevler Cumhurbaşkanlığı kararnamesiyle düzenlenemez. Anayasada münhasıran kanunla düzenlenmesi öngörülen konularda Cumhurbaşkanlığı kararnamesi çıkarılamaz."
   },
   {
     "id": "ana-org-03",
@@ -295,7 +299,8 @@
         "madde": "147"
       }
     ],
-    "guven": 85
+    "guven": 85,
+    "mevzuatAlinti": "Madde 146 – Anayasa Mahkemesi onbeş üyeden kurulur. ... Madde 147 – Anayasa Mahkemesi üyeleri oniki yıl için seçilirler. Bir kimse iki defa Anayasa Mahkemesi üyesi seçilemez."
   },
   {
     "id": "ort-ink-01",
@@ -307,7 +312,7 @@
     "surum": "2025-08-20",
     "kaynak": "Millî Mücadele Kronolojisi (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
-    "soru": "Millî Mücadele'nin hazırlık dönemindeki dört temel genelge ve kongrenin kronolojik sıralaması aşağıdakilerden hangisidir?",
+    "soru": "**Millî Mücadele’nin hazırlık dönemindeki dört temel genelge ve kongrenin kronolojik sıralaması aşağıdakilerden hangisidir?**",
     "dogru": [
       "Havza Genelgesi → Amasya Genelgesi → Erzurum Kongresi → Sivas Kongresi"
     ],
@@ -317,8 +322,8 @@
       "Havza Genelgesi → Erzurum Kongresi → Amasya Genelgesi → Sivas Kongresi",
       "Sivas Kongresi → Erzurum Kongresi → Havza Genelgesi → Amasya Genelgesi"
     ],
-    "aciklama": "Havza (Mayıs 1919) → Amasya (Haziran 1919) → Erzurum (Temmuz–Ağustos 1919) → Sivas (Eylül 1919) bağıl sırasıyla gerçekleşmiştir. Hatırlatma: H-A-E-S ('Hasan Abim Elma Sever').",
-    "guven": 90
+    "aciklama": "Hazırlık dönemi sırasıyla Havza Genelgesi (28 Mayıs 1919), Amasya Genelgesi (22 Haziran 1919), Erzurum Kongresi (23 Temmuz–7 Ağustos 1919) ve Sivas Kongresi (4–11 Eylül 1919) biçiminde gerçekleşmiştir.",
+    "guven": 98
   },
   {
     "id": "ort-ink-02",
@@ -330,7 +335,7 @@
     "surum": "2025-08-20",
     "kaynak": "Millî Mücadele & Antlaşmalar (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
-    "soru": "TBMM Hükûmetinin uluslararası alanda tanınmasını sağlayan ve Sevr Antlaşması'nı geçersiz kılan doğu sınırına ilişkin ilk siyasi antlaşma hangisidir?",
+    "soru": "**TBMM Hükûmetinin uluslararası alanda tanınmasını sağlayan ve Sevr Antlaşması’nı geçersiz kılan doğu sınırına ilişkin ilk siyasi antlaşma hangisidir?**",
     "dogru": [
       "Gümrü Antlaşması (3 Aralık 1920)"
     ],
@@ -338,11 +343,11 @@
       "Moskova Antlaşması (16 Mart 1921)",
       "Kars Antlaşması (13 Ekim 1921)",
       "Ankara Antlaşması (20 Ekim 1921)",
-      "Mudanya Ateşkes Antlaşması (11 Ekim 1922)"
+      "Mudanya Ateşkes Antlaşması (11 Ekim 1922)",
+      "Batum Antlaşması (4 Haziran 1918)"
     ],
-    "aciklama": "Gümrü Antlaşması, Doğu Cephesi zaferinin ardından Ermenistan ile imzalanan ve TBMM Hükûmetinin uluslararası ilk siyasi başarısı sayılan antlaşmadır.",
-    "guven": 68,
-    "pasif": true
+    "aciklama": "Gümrü Antlaşması (3 Aralık 1920), Doğu Cephesi zaferinin ardından Ermenistan ile imzalanan ve TBMM Hükûmetini tanıyan ilk devletle yapılmış ilk siyasi antlaşmadır; Moskova Antlaşması (16 Mart 1921) ise TBMM’yi tanıyan ilk büyük Avrupa devletiyle (SSCB) imzalanmıştır.",
+    "guven": 97
   },
   {
     "id": "ort-ink-03",
@@ -354,7 +359,7 @@
     "surum": "2025-08-20",
     "kaynak": "Atatürk İlkeleri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
-    "soru": "Ayrıcalıksız, sınıfsız, imtiyazsız bir toplum yapısını ve herkesin kanun önünde eşitliğini esas alan Atatürk ilkesi hangisidir?",
+    "soru": "**Ayrıcalıksız, sınıfsız, imtiyazsız bir toplum yapısını ve herkesin kanun önünde eşitliğini esas alan Atatürk ilkesi hangisidir?**",
     "dogru": [
       "Halkçılık"
     ],
@@ -362,10 +367,11 @@
       "Devletçilik",
       "Milliyetçilik",
       "İnkılâpçılık",
-      "Lâiklik"
+      "Lâiklik",
+      "Cumhuriyetçilik"
     ],
-    "aciklama": "Halkçılık, egemenliğin millete ait olması ilkesini sosyal ve hukuki alanda eşitlikle tamamlar; zümre veya sınıf üstünlüğünü reddeder.",
-    "guven": 90
+    "aciklama": "Halkçılık, millî egemenlik ilkesini sosyal ve hukuki alanda eşitlikle tamamlar; sınıf, zümre veya aile imtiyazını reddeder ve devlet hizmetlerinden herkesin eşit yararlanmasını esas alır.",
+    "guven": 96
   },
   {
     "id": "ort-ink-04",
@@ -377,9 +383,9 @@
     "surum": "2025-08-20",
     "kaynak": "2709 s. Anayasa m.118 · Ulusal Güvenlik (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "1982 Anayasası m.118'e göre devletin millî güvenlik siyasetinin tayini, tespiti ve uygulanması ile ilgili tavsiye kararlarını alan Millî Güvenlik Kurulu'nun (MGK) genel sekreterliği ve başkanlığı hakkında hangisi doğrudur?",
+    "soru": "1982 Anayasası m.118’e göre devletin millî güvenlik siyasetinin tayini, tespiti ve uygulanması ile ilgili tavsiye kararlarını alan Millî Güvenlik Kurulu’nun (MGK) başkanlığı ve gündem belirleme usulü hakkında aşağıdakilerden hangisi doğrudur?",
     "dogru": [
-      "Cumhurbaşkanının başkanlığında iki ayda bir toplanır; gündemi Cumhurbaşkanı yardımcıları ve Genelkurmay Başkanının önerilerini dikkate alarak Cumhurbaşkanı belirler"
+      "Cumhurbaşkanının başkanlığında (katılamadığında Cumhurbaşkanı yardımcısının başkanlığında) toplanır; gündemi Cumhurbaşkanı yardımcıları ve Genelkurmay Başkanının önerileriyle Cumhurbaşkanı düzenler"
     ],
     "yanlis": [
       "Başbakanın başkanlığında ayda bir toplanır ve kararları TBMM için bağlayıcıdır",
@@ -395,7 +401,8 @@
       }
     ],
     "guven": 66,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 118 – Millî Güvenlik Kurulu; Cumhurbaşkanının başkanlığında... kurulur. ... Milli Güvenlik Kurulunun gündemi; Cumhurbaşkanı yardımcıları ve Genelkurmay Başkanının önerileri dikkate alınarak Cumhurbaşkanınca düzenlenir. ... Milli Güvenlik Kurulu Genel Sekreterliğinin teşkilatı ve görevleri Cumhurbaşkanlığı kararnamesiyle düzenlenir."
   },
   {
     "id": "ort-5302-01",
@@ -407,7 +414,7 @@
     "surum": "2025-08-20",
     "kaynak": "5302 s.K. m.9–29 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5302 sayılı İl Özel İdaresi Kanunu'na göre il özel idaresinin organları hangileridir?",
+    "soru": "**5302 sayılı İl Özel İdaresi Kanunu’na göre, il özel idaresinin organları aşağıdakilerden hangisidir?**",
     "dogru": [
       "İl genel meclisi, il encümeni ve vali"
     ],
@@ -415,7 +422,8 @@
       "İl özel idaresi müdürü, belediye başkanı ve kaymakam",
       "Vali, il idare kurulu ve bölge idare kurulu",
       "İl genel meclisi, büyükşehir belediye meclisi ve sayman",
-      "Kaymakam, muhtar ve il encümeni"
+      "Kaymakam, muhtar ve il encümeni",
+      "İl genel meclisi, il encümeni ve genel sekreter"
     ],
     "aciklama": "5302 sayılı Kanun m.9 uyarınca il özel idaresinin üç organı il genel meclisi (karar organı), il encümeni ve validir (yürütme organı).",
     "maddeler": [
@@ -504,7 +512,8 @@
         "madde": "29"
       }
     ],
-    "guven": 90
+    "guven": 94,
+    "mevzuatAlinti": "5302 s.K. m.9: İl genel meclisi, il özel idaresinin karar organıdır... (m.25: İl encümeni, m.29: Vali, il özel idaresinin başı ve yürütme organıdır.)"
   },
   {
     "id": "ort-5302-02",
@@ -516,17 +525,17 @@
     "surum": "2025-08-20",
     "kaynak": "5302 s.K. m.12–15 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5302 sayılı Kanun m.12–15 uyarınca il genel meclisi toplantıları ve vali tarafından meclise iade edilen kararlar hakkında hangi kural geçerlidir?",
+    "soru": "**5302 sayılı İl Özel İdaresi Kanunu’na göre, il genel meclisi toplantıları ve kararların valiye gönderilmesi hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "İl genel meclisi her ayın ilk haftası önceden kararlaştırılan günde mutat toplantı yeri olan il merkezinde toplanır; bütçe görüşmelerine rastlayan toplantı süresi en çok 20 gün, diğerleri en çok 5 gündür; vali iade ederse üye tam sayısının salt çoğunluğu ile ısrar edilirse karar kesinleşir"
+      "Bütçe görüşmesine rastlayan toplantı süresi en çok 20, diğer toplantılar en çok 5 gündür; kararlar en geç 5 gün içinde valiye gönderilir"
     ],
     "yanlis": [
-      "Meclis yalnızca yılda iki kez toplanır; vali kararları veto ederse karar otomatik düşer",
-      "Her ay yapılan olağan toplantılar en az 15 gün sürer; ısrar için 2/3 çoğunluk şarttır",
-      "İl genel meclisi başkanı validir; toplantıları daima kaymakam yönetir",
-      "Valinin iade ettiği kararlara meclis bir daha görüşme yapamaz"
+      "Meclis yılda iki kez olağan toplanır; vali kararları en geç 15 gün içinde meclise iade edebilir",
+      "Her ay yapılan olağan toplantılar en az 15 gün sürer; kararlar valiye 10 gün içinde gönderilir",
+      "İl genel meclisinin doğal başkanı validir; toplantıları gerekli hâllerde kaymakam yönetir",
+      "Valiye gönderilmeyen meclis kararları ilân tarihinden itibaren 7 gün içinde kendiliğinden yürürlüğe girer"
     ],
-    "aciklama": "m.12 olağan toplantıyı aylık (bütçe ayı max 20 gün, diğer aylar max 5 gün) düzenler; m.15 valinin 7 gün içinde iade ettiği kararda salt çoğunluk ısrarıyla kesinleşme öngörür.",
+    "aciklama": "5302 s.K. m.12 uyarınca bütçe görüşmesine rastlayan toplantı süresi en çok 20 gün, diğer toplantılar en çok 5 gündür. m.15 uyarınca kararların tam metni en geç 5 gün içinde valiye gönderilir; vali hukuka aykırı gördüğü kararları 7 gün içinde iade edebilir (m.15/3 AYM tarafından iptal edilmiştir).",
     "maddeler": [
       {
         "kanun": "5302",
@@ -545,8 +554,9 @@
         "madde": "15"
       }
     ],
-    "guven": 71,
-    "pasif": true
+    "guven": 55,
+    "pasif": true,
+    "mevzuatAlinti": "5302 s.K. m.12: Bütçe görüşmesine rastlayan toplantı süresi en çok yirmi gün, diğer toplantıların süresi en çok beş gündür. m.15: İl genel meclisi tarafından alınan kararların tam metni, en geç beş gün içinde valiye gönderilir. Vali, hukuka aykırı gördüğü kararları, yedi gün içinde gerekçesini de belirterek yeniden görüşülmek üzere il genel meclisine iade edebilir."
   },
   {
     "id": "ort-5393-01",
@@ -558,7 +568,7 @@
     "surum": "2025-08-20",
     "kaynak": "5393 s.K. m.4 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5393 sayılı Belediye Kanunu m.4'e göre genel kural olarak belediye kurulabilmesi için gereken asgari nüfus şartı kaçtır?",
+    "soru": "**5393 sayılı Belediye Kanunu’na göre genel kural olarak belediye kurulabilmesi için gereken asgari nüfus şartı kaçtır?**",
     "dogru": [
       "5.000 ve üzeri"
     ],
@@ -575,7 +585,8 @@
         "madde": "4"
       }
     ],
-    "guven": 90
+    "guven": 90,
+    "mevzuatAlinti": "Madde 4- Nüfusu 5.000 ve üzerinde olan yerleşim birimlerinde belediye kurulabilir. İl ve ilçe merkezlerinde belediye kurulması zorunludur."
   },
   {
     "id": "ort-5393-02",
@@ -587,15 +598,15 @@
     "surum": "2025-08-20",
     "kaynak": "5393 s.K. m.20–23 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5393 sayılı Belediye Kanunu m.20–23 uyarınca belediye meclisi toplantıları ve kararlarının kesinleşmesi hakkında hangisi doğrudur?",
+    "soru": "**5393 sayılı Belediye Kanunu’na göre belediye meclisi toplantıları ve kararlarının kesinleşmesi hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Belediye meclisi her ayın ilk haftası önceden kararlaştırılan günde toplanır; bütçe ayı dışındaki toplantılar en çok 5 gün sürer; belediye başkanı hukuka aykırı gördüğü kararları 5 gün içinde gerekçeli olarak meclise iade edebilir; üye tam sayısının salt çoğunluğuyla ısrar edilirse karar kesinleşir"
+      "Bütçe görüşmesi dışındaki olağan toplantılar en çok 5 gün sürer; belediye başkanı hukuka aykırı gördüğü kararları 5 gün içinde meclise iade edebilir"
     ],
     "yanlis": [
-      "Meclis kararları mülki idare amirince 30 gün içinde onaylanmadıkça yürürlüğe giremez",
-      "Belediye başkanı iade yetkisini 15 gün içinde kullanabilir; mecliste 3/4 oy çokluğu gerekir",
-      "Belediye meclisi yalnız üç ayda bir olağan toplanır",
-      "Kesinleşen kararlar en geç 1 ay içinde il özel idaresine gönderilir"
+      "Meclis kararları mülki idare amirince 30 gün içinde onaylanmadıkça yürürlüğe giremez; iade süresi 10 gündür",
+      "Belediye başkanı iade yetkisini 15 gün içinde kullanabilir; meclisin kararında ısrarı için 3/4 oy çokluğu gerekir",
+      "Belediye meclisi yalnız üç ayda bir olağan toplanır; bütçe görüşmesine rastlayan toplantılar en çok 10 gün sürer",
+      "Kesinleşen kararlar en geç 1 ay içinde il özel idaresine gönderilir; iade edilen kararlar tekrar görüşülemez"
     ],
     "aciklama": "5393 m.20 toplantı sürelerini (bütçe 20 gün, diğerleri 5 gün), m.23 ise başkanın 5 gün içinde iadesini ve mülki amire 7 gün içinde gönderimi düzenler.",
     "maddeler": [
@@ -617,7 +628,8 @@
       }
     ],
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 20- Belediye meclisi, her ayın ilk haftası, önceden kararlaştırdığı günde toplânır. ... Bütçe görüşmesine rastlayan toplantı süresi en çok yirmi gün, diğer toplantıların süresi en çok beş gündür. Madde 23- Belediye başkanı, hukuka aykırı gördüğü meclis kararlarını, gerekçesini de belirterek yeniden görüşülmek üzere beş gün içinde meclise iade edebilir."
   },
   {
     "id": "ort-5442-01",
@@ -629,15 +641,16 @@
     "surum": "2025-08-20",
     "kaynak": "5442 s.K. m.4–9 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "5442 sayılı İl İdaresi Kanunu m.9 uyarınca ilde devletin ve Cumhurbaşkanının temsilcisi ve idari yürütme vasıtası kimdir?",
+    "soru": "**5442 sayılı İl İdaresi Kanunu’na göre, ilde Cumhurbaşkanının temsilcisi ve idari yürütme vasıtası aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Vali"
+      "İl valisi"
     ],
     "yanlis": [
-      "İl Genel Meclisi Başkanı",
-      "İl Emniyet Müdürü",
-      "Büyükşehir Belediye Başkanı",
-      "İl İdare Kurulu"
+      "İl genel meclisi başkanı",
+      "İl emniyet müdürü",
+      "Büyükşehir belediye başkanı",
+      "İl idare kurulu başkanı",
+      "Vali yardımcısı"
     ],
     "aciklama": "5442 sayılı Kanun m.9 gereği vali ilde Cumhurbaşkanının temsilcisi ve idari yürütme vasıtasıdır (ilçede kaymakam Cumhurbaşkanının idari yürütme vasıtasıdır).",
     "maddeler": [
@@ -667,7 +680,8 @@
       }
     ],
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 9 – (Değişik birinci fıkra: 2/7/2018 – KHK/703/138 md.) Vali, ilde Cumhurbaşkanının temsilcisi ve idari yürütme vasıtasıdır."
   },
   {
     "id": "ort-5442-02",
@@ -679,15 +693,16 @@
     "surum": "2025-08-20",
     "kaynak": "5442 s.K. m.11/C · Genel Emir (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5442&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "5442 sayılı İl İdaresi Kanunu m.11/C uyarınca kamu düzeni veya güvenliğinin olağan hayatı durduracak veya kesintiye uğratacak şekilde bozulması hâlinde vali en fazla kaç güne kadar ildeki belirli yerlere girişi ve çıkışı sınırlayabilir?",
+    "soru": "**5442 sayılı İl İdaresi Kanunu’na göre, kamu düzeni veya güvenliğinin olağan hayatı durduracak veya kesintiye uğratacak şekilde bozulması hâlinde vali __en fazla__ kaç güne kadar ildeki belirli yerlere girişi ve çıkışı sınırlayabilir?**",
     "dogru": [
       "15 günü geçmemek üzere"
     ],
     "yanlis": [
       "7 günü geçmemek üzere",
       "30 günü geçmemek üzere",
-      "48 saati geçmemek üzere",
-      "3 günü geçmemek üzere"
+      "10 günü geçmemek üzere",
+      "3 günü geçmemek üzere",
+      "60 günü geçmemek üzere"
     ],
     "aciklama": "m.11/C uyarınca vali, 15 günü geçmemek üzere ildeki belirli yerlere giriş ve çıkışı sınırlayabilir ve belirli yerlerde veya saatlerde kişilerin dolaşmalarını/toplanmalarını düzenleyebilir.",
     "maddeler": [
@@ -696,7 +711,8 @@
         "madde": "11/c"
       }
     ],
-    "guven": 91
+    "guven": 91,
+    "mevzuatAlinti": "5442 s.K. m.11/C: Vali, kamu düzeni veya güvenliğinin olağan hayatı durduracak veya kesintiye uğratacak şekilde bozulduğu ya da bozulacağına ilişkin ciddi belirtilerin bulunduğu hâllerde on beş günü geçmemek üzere ildeki belirli yerlere girişi ve çıkışı kamu düzeni ya da kamu güvenliğini bozabileceği şüphesi bulunan kişiler için sınırlayabilir."
   },
   {
     "id": "ort-1cbk-01",
@@ -704,21 +720,21 @@
     "bolum": "ortak:1-cbk-devlet",
     "seviye": "kolay",
     "tur": "madde",
-    "madde": "1 s. CBK m.4–7",
+    "madde": "1 s. CBK m. 5, m. 6, m. 37",
     "surum": "2025-08-20",
     "kaynak": "1 s. CBK m.4–7 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "soru": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında CBK'ya göre Cumhurbaşkanlığı Merkez Teşkilatı içinde yer alan idari yapılar hangileridir?",
+    "soru": "**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre, aşağıdakilerden hangisi Cumhurbaşkanlığı Genel Sekreterliğinin görev veya birimleri arasında yer almaz?**",
     "dogru": [
-      "Özel Kalem Müdürlüğü, İdari İşler Başkanlığı, Strateji ve Bütçe Başkanlığı, Politika Kurulları ile Ofisler ve Bağlı Kuruluşlar (Diyanet, MİT, MGK Genel Sekreterliği vb.)"
+      "Devlet Denetleme Kurulu ile idari soruşturmaların doğrudan yürütülmesi"
     ],
     "yanlis": [
-      "Yalnızca TBMM Genel Sekreterliği ve Yüksek Seçim Kurulu",
-      "Yalnızca Valilikler ve İl Özel İdareleri",
-      "Bölge Adliye Mahkemeleri ve Başsavcılıklar",
-      "Sayıştay Başkanlığı ve Uyuşmazlık Mahkemesi"
+      "Hukuk ve Mevzuat Genel Müdürlüğü ile kanunların Anayasaya uygunluğunun incelenmesi",
+      "Personel ve Prensipler Genel Müdürlüğü ile üst kademe kamu yöneticilerinin incelenmesi",
+      "Güvenlik İşleri Genel Müdürlüğü ile iç ve dış güvenlik koordinasyon çalışmalarının yürütülmesi",
+      "Destek ve Mali Hizmetler Genel Müdürlüğü ile Koruma Hizmetleri Genel Müdürlüğü hizmetleri"
     ],
-    "aciklama": "1 sayılı CBK'nın ilk kısımları Cumhurbaşkanlığı İdari İşler Başkanlığı, Politika Kurulları, Bağlı Kuruluşlar ve Ofisleri düzenler.",
+    "aciklama": "1 sayılı CBK m. 5 ve m. 6 uyarınca Cumhurbaşkanlığı Genel Sekreterliği; Hukuk ve Mevzuat, Personel ve Prensipler, Güvenlik İşleri, Destek ve Mali Hizmetler ile Koruma Hizmetleri Genel Müdürlüklerinden oluşur. Devlet Denetleme Kurulu ise m. 37 kapsamında doğrudan Cumhurbaşkanlığına bağlı ayrı bir kuruluştur.",
     "maddeler": [
       {
         "kanun": "1cbk",
@@ -737,8 +753,9 @@
         "madde": "7"
       }
     ],
-    "guven": 71,
-    "pasif": true
+    "guven": 48,
+    "pasif": true,
+    "mevzuatAlinti": "1 s. CBK m. 6/2: Genel Sekreterliğin birimleri aşağıda gösterilmiştir. a) Hukuk ve Mevzuat Genel Müdürlüğü b) Personel ve Prensipler Genel Müdürlüğü c) Güvenlik İşleri Genel Müdürlüğü ç) Destek ve Mali Hizmetler Genel Müdürlüğü d) Koruma Hizmetleri Genel Müdürlüğü"
   },
   {
     "id": "ort-1cbk-02",
@@ -746,21 +763,21 @@
     "bolum": "ortak:1-cbk-devlet",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "1 s. CBK m.505–509",
+    "madde": "1 s. CBK m. 504, m. 509",
     "surum": "2025-08-20",
     "kaynak": "1 s. CBK m.505–509 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "soru": "1 sayılı CBK'da düzenlenen Bakanlık taşra ve yurt dışı teşkilatı ile bakan yardımcılarının konumu hakkında hangisi doğrudur?",
+    "soru": "**1 sayılı Cumhurbaşkanlığı Kararnamesi’nin 504 ve 509. maddelerine göre, bakan yardımcıları ile bakanlık taşra teşkilatı hakkında aşağıdakilerden hangisi __yanlıştır__?**",
     "dogru": [
-      "Bakanlıkların merkez teşkilatının yanında ihtiyaca göre taşra ve yurt dışı teşkilatı kurulabilir; bakan yardımcıları bakana bağlı olarak emir ve direktifleri doğrultusunda görev yapar"
+      "Bakan yardımcıları doğrudan Türkiye Büyük Millet Meclisine karşı sorumlu olup bakandan bağımsız hareket ederler."
     ],
     "yanlis": [
-      "Bakan yardımcıları bakanlığa değil doğrudan TBMM'ye karşı sorumludur",
-      "Hiçbir bakanlığın taşra teşkilatı kurulamaz; tüm işler valilik bürosunca yürütülür",
-      "Bakanlık müfettişleri yalnız belediyeleri denetleyebilir",
-      "Taşra teşkilatları yalnızca büyükşehirlerde kurulabilir"
+      "Bakan yardımcıları bakanın emrinde ve onun yardımcısı olup bakanın direktif ve emirleri yönünde görev yapar.",
+      "Bakanlıklar merkez teşkilatı ile ihtiyaca göre kurulan taşra ve yurt dışı teşkilatından ve bağlı, ilgili, ilişkili kuruluşlardan meydana gelir.",
+      "Bakanlık taşra teşkilatı il valisine bağlı il kuruluşları, kaymakama bağlı ilçe kuruluşları veya doğrudan merkeze bağlı taşra kuruluşlarından oluşabilir.",
+      "Bakanlık merkez teşkilatı; bakanlık hizmetlerinin yürütülmesi, planlama ve denetim gibi görevleri yerine getiren birimlerden meydana gelir."
     ],
-    "aciklama": "1 sayılı CBK uyarınca bakanlıklar merkez teşkilatı ile ihtiyaca göre taşra ve yurt dışı teşkilatlarından oluşur; bakan yardımcıları doğrudan bakana karşı sorumludur.",
+    "aciklama": "1 sayılı CBK m. 504 uyarınca bakan yardımcıları TBMM'ye değil bakana karşı ve bakanın emri/direktifleri yönünde görev yaparlar. Taşra teşkilatı ise m. 509/3 uyarınca il, ilçe veya doğrudan merkeze bağlı kuruluşlardan meydana gelir.",
     "maddeler": [
       {
         "kanun": "1cbk",
@@ -783,8 +800,9 @@
         "madde": "509"
       }
     ],
-    "guven": 68,
-    "pasif": true
+    "guven": 66,
+    "pasif": true,
+    "mevzuatAlinti": "1 s. CBK m. 504/1: Bakan Yardımcıları, bakanın emrinde ve onun yardımcısı olup bakanlık hizmetlerini bakan adına ve bakanın direktif ve emirleri yönünde... yürütür. m. 509/3: ...a) İl valisine bağlı il kuruluşları, b) Kaymakama bağlı ilçe kuruluşları, c) Doğrudan merkeze bağlı taşra kuruluşları."
   },
   {
     "id": "dmk-ek-01",
@@ -796,14 +814,14 @@
     "surum": "2025-08-20",
     "kaynak": "657 s.K. m.4 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı Devlet Memurları Kanunu m.4'te sayılan kamu hizmetlerini gören istihdam şekilleri hangileridir?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre kamu hizmetlerinin gördürülmesinde yer alan yürürlükteki istihdam şekilleri aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Memurlar, Sözleşmeli personel ve İşçiler (Geçici personel fıkrası mülga olmakla birlikte m.4'teki ana kategoriler)"
+      "Memurlar, sözleşmeli personel ve işçiler"
     ],
     "yanlis": [
-      "Yalnızca kadrolu memurlar ve noterler",
+      "Memurlar, noterler ve serbest avukatlar",
       "Memurlar, serbest avukatlar ve belediye meclis üyeleri",
-      "Yalnızca sözleşmeli personel ve taşeron görevliler",
+      "Sözleşmeli personel, taşeron görevliler ve işçiler",
       "Asker kişiler ve özel şirket yöneticileri"
     ],
     "aciklama": "703 sayılı KHK sonrası m.4'teki temel istihdam biçimleri memurlar, sözleşmeli personel ve işçilerdir.",
@@ -813,8 +831,9 @@
         "madde": "4"
       }
     ],
-    "guven": 71,
-    "pasif": true
+    "guven": 77,
+    "pasif": true,
+    "mevzuatAlinti": "Kamu hizmetleri; memurlar, sözleşmeli personel, geçici personel [C bendi mülga: KHK-696/17] ve işçiler eliyle gördürülür."
   },
   {
     "id": "dmk-ek-02",
@@ -826,9 +845,10 @@
     "surum": "2025-08-20",
     "kaynak": "657 s.K. m.28 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı Kanun m.28 uyarınca Devlet memurlarının ticaret ve diğer kazanç getirici faaliyet yasağı kapsamında aşağıdakilerden hangisi YASAKTIR?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre, Devlet memurlarının ticaret ve diğer kazanç getirici faaliyet yasağı kapsamında aşağıdakilerden hangisi __yasaktır__?**",
     "dogru": [
-      "Türk Ticaret Kanunu'na göre (Tacir) veya (Esnaf) sayılmasını gerektirecek bir faaliyette bulunmak, ticaret ve sanayi müesseselerinde görev almak, ticari mümessil veya ticari vekil ya da kolektif şirket ortağı veya komandit şirkette komandite ortak olmak"
+      "Ticaret ve sanayi müesseselerinde görev almak veya komandit şirkette komandite ortak olmak",
+      "Mesleki faaliyette bulunmak üzere ofis, büro veya muayenehane açmak"
     ],
     "yanlis": [
       "Üyesi oldukları yapı, kalkınma ve tüketim kooperatiflerinde yönetim kurulu üyeliği yapmak",
@@ -843,8 +863,9 @@
         "madde": "28"
       }
     ],
-    "guven": 67,
-    "pasif": true
+    "guven": 80,
+    "pasif": true,
+    "mevzuatAlinti": "Memurlar Türk Ticaret Kanununa göre (Tacir) veya (Esnaf) sayılmalarını gerektirecek bir faaliyette bulunamaz, ticaret ve sanayi müesseselerinde görev alamaz, ticari mümessil veya ticari vekil veya kollektif şirketlerde ortak veya komandit şirkette komandite ortak olamazlar."
   },
   {
     "id": "dmk-ek-03",
@@ -856,9 +877,9 @@
     "surum": "2025-08-20",
     "kaynak": "657 s.K. m.133 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı Kanun m.133'e göre özlük dosyasından disiplin cezalarının silinmesi için gereken süreler nedir?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre disiplin cezalarının memurun özlük dosyasından silinmesi için gereken başvuru süreleri aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Uyarma ve kınama cezalarının uygulanmasından itibaren 5 yıl, aylıktan kesme ve kademe ilerlemesinin durdurulması cezalarının uygulanmasından itibaren 10 yıl sonra"
+      "Uyarma ve kınama 5 yıl, aylıktan kesme ve kademe durdurma 10 yıl sonra"
     ],
     "yanlis": [
       "Tüm disiplin cezaları için aynı şekilde 3 yıl sonra",
@@ -873,8 +894,8 @@
         "madde": "133"
       }
     ],
-    "guven": 77,
-    "pasif": true
+    "guven": 85,
+    "mevzuatAlinti": "Devlet memurluğundan çıkarma cezasından başka bir disiplin cezasına çarptırılmış olan memur uyarma ve kınama cezalarının uygulanmasından 5 sene, diğer cezaların uygulanmasından 10 sene sonra atamaya yetkili amire başvurarak, verilmiş olan cezalarının özlük dosyasından silinmesini isteyebilir."
   },
   {
     "id": "ort-trk-01",
@@ -886,9 +907,10 @@
     "surum": "2025-08-20",
     "kaynak": "TDK Yazım Kılavuzu (https://sozluk.gov.tr/)",
     "mevzuatUrl": "https://sozluk.gov.tr/",
-    "soru": "TDK güncel Yazım Kılavuzu'na göre aşağıdaki ifadelerden hangisinin yazımı DOĞRUDUR?",
+    "soru": "**TDK güncel Yazım Kılavuzu’na göre aşağıdaki ifadelerden hangisinin yazımı doğrudur?**",
     "dogru": [
-      "Hukuk devleti ilkesini ve kamu düzenini gözetmek; arz ederim; her şey; pek çok; yurt içi"
+      "Hukuk devleti ilkesini ve kamu düzenini gözetmek; arz ederim; her şey; pek çok; yurt içi",
+      "Söz konusu, hafta sonu, olağanüstü, iş birliği, sağduyu"
     ],
     "yanlis": [
       "Hukuk devleti ilkesini ve kamudüzenini gözetmek; arzederim",
@@ -897,7 +919,7 @@
       "Üst yazıdaki ekde yer alan belgelere müteakip olarak arz edilmektedir ki"
     ],
     "aciklama": "'Şey' ayrı yazılır ('her şey'); 'arz etmek' ünlü/ünsüz türemesi/düşmesi olmadığı için ayrı yazılır; 'pek çok', 'yurt içi' ayrı yazılır; doğruları orijinal, doküman, inisiyatif şeklindedir.",
-    "guven": 86
+    "guven": 93
   },
   {
     "id": "ort-trk-02",
@@ -909,7 +931,7 @@
     "surum": "2025-08-20",
     "kaynak": "Noktalama ve Anlatım Bozukluğu (https://sozluk.gov.tr/)",
     "mevzuatUrl": "https://sozluk.gov.tr/",
-    "soru": "Aşağıdaki cümlelerden hangisinde anlatım bozukluğu veya noktalama yanlışı YOKTUR?",
+    "soru": "**Aşağıdaki cümlelerden hangisinde anlatım bozukluğu veya noktalama yanlışı __yoktur__?**",
     "dogru": [
       "Karar örneği ilgilisine usulüne uygun olarak tebliğ edildi."
     ],
@@ -917,11 +939,11 @@
       "İki kardeş birbirlerine karşılıklı olarak saygı duyarlardı.",
       "Mahkeme kararını yüksek sesle herkese açıkça alenen okudu.",
       "Belgeler eksik olduğundan dolayı dosya işlemden hemen derhal kaldırıldı.",
-      "Yarın yapılacak toplantıda herkes kendi düşüncesini bizzat kendisi dile getirdi."
+      "Yarın yapılacak toplantıda herkes kendi düşüncesini bizzat kendisi dile getirdi.",
+      "Dosyadaki eksiklikler şunlardır; imza noksanlığı ve tarih hatası."
     ],
     "aciklama": "Gereksiz sözcük kullanımı ('birbirlerine'–'karşılıklı', 'açıkça'–'alenen', 'hemen'–'derhal', 'kendi'–'bizzat kendisi', '-dığından dolayı') anlatım bozukluğudur.",
-    "guven": 83,
-    "pasif": true
+    "guven": 92
   },
   {
     "id": "ort-hlk-01",
@@ -933,18 +955,19 @@
     "surum": "2025-08-20",
     "kaynak": "Kamu Yönetiminde Halkla İlişkiler (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
-    "soru": "Kamu kurumlarında halkla ilişkiler faaliyetlerinin temel amacı aşağıdakilerden hangisidir?",
+    "soru": "**Kamu kurumlarında halkla ilişkiler faaliyetlerinin temel amacı aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Vatandaşı kurum hizmetleri hakkında doğru ve zamanında bilgilendirmek, karşılıklı güven ve çift yönlü iletişimi sağlamak"
+      "Vatandaşı doğru bilgilendirerek karşılıklı güven ve çift yönlü iletişimi sağlamak"
     ],
     "yanlis": [
-      "Yalnızca kurum yöneticilerinin kişisel tanıtımını yapmak",
-      "Vatandaş şikâyetlerini tamamen reddederek işlem süresini kısaltmak",
-      "Kurum dışı bilgi taleplerini her durumda gizlilik kapsamına almak",
-      "Sadece tek yönlü propaganda bültenleri yayımlamak"
+      "Kurum yöneticilerinin kişisel tanınırlığını ön plana çıkarmak",
+      "Vatandaş başvurularını süzerek idari işlem yükünü azaltmak",
+      "Kurum dışı bilgi taleplerini gizlilik ilkesi gereği sınırlandırmak",
+      "Tek yönlü resmî basın bültenleriyle kurum kararlarını duyurmak"
     ],
     "aciklama": "Modern kamu yönetiminde halkla ilişkiler; şeffaflık, vatandaş memnuniyeti ve çift yönlü geri bildirime dayanan kamusal güven köprüsüdür.",
-    "guven": 85
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "ort-hlk-02",
@@ -956,18 +979,18 @@
     "surum": "2025-08-20",
     "kaynak": "Halkla İlişkiler Süreci (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328",
-    "soru": "Halkla ilişkiler sürecinin klasik dört temel aşaması sırasıyla hangileridir?",
+    "soru": "**Halkla ilişkiler sürecinin klasik dört temel aşaması __sırasıyla__ aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Araştırma → Planlama → Uygulama (İletişim) → Değerlendirme"
+      "Araştırma → Planlama → Uygulama → Değerlendirme"
     ],
     "yanlis": [
-      "Planlama → Yaptırım → Denetim → Arşivleme",
-      "Uygulama → Cezalandırma → Araştırma → Duyuru",
-      "Değerlendirme → Propaganda → Planlama → Kapanış",
-      "Satış → Reklam → Pazarlama → Tahsilat"
+      "Planlama → Araştırma → Uygulama → Değerlendirme",
+      "Araştırma → Uygulama → Planlama → Değerlendirme",
+      "Uygulama → Planlama → Araştırma → Değerlendirme",
+      "Araştırma → Değerlendirme → Planlama → Uygulama"
     ],
     "aciklama": "RACE modeli (Research, Action/Planning, Communication, Evaluation): Araştırma, Planlama, Uygulama ve Değerlendirme aşamalarından oluşur.",
-    "guven": 84,
+    "guven": 78,
     "pasif": true
   },
   {
@@ -976,69 +999,30 @@
     "bolum": "ortak:etik",
     "seviye": "kolay",
     "tur": "madde",
-    "madde": "Etik Yön. m.5–15",
+    "madde": "Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği m.15",
     "surum": "2025-08-20",
     "kaynak": "Etik Yön. m.5–15 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği uyarınca kamu görevlilerinin hediye alma yasağına ilişkin hangisi doğrudur?",
+    "soru": "**Kamu Görevlileri Etik Davranış İlkeleri ile Başvuru Usul ve Esasları Hakkında Yönetmelik m.15 uyarınca kamu görevlilerinin hediye alma yasağına ilişkin aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
       "Kamu görevlileri, görevleriyle ilgili olsun veya olmasın çıkar çatışmasına yol açabilecek ya da tarafsızlıklarını etkileyebilecek hiçbir hediyeyi kabul edemezler"
     ],
     "yanlis": [
-      "Yalnızca nakit para yasaktır; değeri yüksek tüm eşya ve tatil ikramları kabul edilebilir",
-      "Amirin sözlü izniyle kurumla iş yapan müteahhitten hediye alınabilir",
-      "Uluslararası ziyaretlerde alınan bedeli ne olursa olsun her hediye şahsi mülk olur",
-      "Hediye yasağı yalnızca adliye dışındaki belediye personelini kapsar"
+      "Ekonomik değeri bulunmayan hiçbir eşya veya menfaat hediye alma yasağı kapsamına girmez.",
+      "Resmî gün, tören ve bayramlar dışında da kamu kaynakları kullanılarak gerçek veya tüzel kişilere çiçek ve çelenk gönderilebilir.",
+      "Uluslararası ilişkilerde nezaket kuralları gereğince verilen hediyelerden 3628 sayılı Kanundaki sınırın altında kalanların beyanı gerekmez.",
+      "Hediye alma yasağı kapsamındaki genel müdür ve üstü görevliler, önceki yıl aldıkları istisna hediyeleri iki yılda bir Kurula bildirir."
     ],
     "aciklama": "Etik Yönetmeliği m.15 tarafsızlığı ve performansı etkileyen veya çıkar sağlayan doğrudan/dolaylı hediyeleri yasaklar; yabancı hediye üst sınırı (10 aylık net asgari ücreti aşanlar kuruma teslim) ayrıca düzenlenmiştir.",
     "maddeler": [
-      {
-        "kanun": "ortak",
-        "madde": "5"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "6"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "7"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "8"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "9"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "10"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "11"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "12"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "13"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "14"
-      },
       {
         "kanun": "ortak",
         "madde": "15"
       }
     ],
     "guven": 74,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Yönetmelik m.15: Kamu görevlisinin tarafsızlığını, performansını, kararını veya görevini yapmasını etkileyen veya etkileme ihtimali bulunan, ekonomik değeri olan ya da olmayan, doğrudan ya da dolaylı olarak kabul edilen her türlü eşya ve menfaat hediye kapsamındadır."
   },
   {
     "id": "ort-etk-02",
@@ -1050,29 +1034,26 @@
     "surum": "2025-08-20",
     "kaynak": "5176 s.K. & Etik Yön. m.13–14 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Etik Davranış İlkeleri Yönetmeliği kapsamında 'çıkar çatışması' kavramı nasıl tanımlanır?",
+    "soru": "**Kamu Görevlileri Etik Davranış İlkeleri ile Başvuru Usul ve Esasları Hakkında Yönetmelik m.13 kapsamında “çıkar çatışması” nasıl tanımlanır?**",
     "dogru": [
-      "Kamu görevlilerinin görevlerini tarafsız ve objektif şekilde icra etmelerini etkileyen ya da etkileyormuş gibi gözüken her türlü şahsi veya ailevi menfaat durumu"
+      "Kamu görevlilerinin görevlerini tarafsız ve objektif icra etmelerini etkileyen ya da etkiliyormuş gibi gözüken, kendilerine, yakınlarına veya ilişkili kişi/kuruluşlara sağlanan şahsi çıkar ve menfaat durumu."
     ],
     "yanlis": [
-      "İki kurum arasındaki bütçe paylaşım uyuşmazlığı",
-      "Yalnızca adli davada iki avukatın menfaat çatışması",
-      "Memurun başka bir ile tayin istemesiyle doğan kadro açığı",
-      "İki personel arasında vardiya saatleri konusunda çıkan anlaşmazlık"
+      "İki kamu kurumu veya birim arasında bütçe ve yetki paylaşımı konusunda ortaya çıkan idari görev uyuşmazlığı.",
+      "Kamu görevlilerinin görevlerini yürütürken yetkilerini aşarak çalıştıkları kurumu bağlayıcı açıklama ve taahhütte bulunması.",
+      "Görevlinin bir başka ile naklen tayin talebi sonucunda hizmet biriminde ortaya çıkan kadro ve iş dağılımı eksikliği.",
+      "Aynı birimde çalışan iki kamu görevlisi arasında mesai saatleri ve nöbet çizelgesi konusunda çıkan anlaşmazlık."
     ],
     "aciklama": "m.13 gereğince çıkar çatışması, görevlinin kendisinin, yakınlarının veya ilişkili kişi/kuruluşların özel çıkarlarının kamusal tarafsızlığı etkilemesi veya etkiliyor görünmesidir.",
     "maddeler": [
       {
         "kanun": "ortak",
         "madde": "13"
-      },
-      {
-        "kanun": "ortak",
-        "madde": "14"
       }
     ],
     "guven": 76,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği m.13: Çıkar çatışması; kamu görevlilerinin görevlerini tarafsız ve objektif şekilde icra etmelerini etkileyen ya da etkiliyormuş gibi gözüken ve kendilerine, yakınlarına, arkadaşlarına ya da ilişkide bulunduğu kişi ya da kuruluşlara sağlanan her türlü menfaati ve onlarla ilgili mali ya da diğer yükümlülükleri ve benzeri şahsi çıkarlara sahip olmaları halini ifade eder."
   },
   {
     "id": "cbk-mrk-01",
@@ -1080,19 +1061,21 @@
     "bolum": "1cbk:adalet-merkez",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "1 s. CBK m.38–42",
+    "madde": "1 s. CBK m. 40",
     "surum": "2025-08-20",
     "kaynak": "1 s. CBK m.38–42 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "soru": "1 sayılı Cumhurbaşkanlığı Kararnamesi'nin 38–56. maddeleri çerçevesinde aşağıdakilerden hangisi Adalet Bakanlığının ana hizmet birimlerinden biri DEĞİLDİR?",
+    "soru": "**1 sayılı Cumhurbaşkanlığı Kararnamesi’nin 40. maddesine göre, aşağıdakilerden hangisi Adalet Bakanlığının hizmet birimlerinden biri __değildir__?**",
     "dogru": [
-      "Danıştay Dava Daireleri Genel Sekreterliği"
+      "Danıştay Dava Daireleri Genel Sekreterliği",
+      "Hâkimler ve Savcılar Kurulu Genel Sekreterliği"
     ],
     "yanlis": [
       "Ceza İşleri Genel Müdürlüğü",
       "Hukuk İşleri Genel Müdürlüğü",
       "Mevzuat Genel Müdürlüğü",
-      "Personel Genel Müdürlüğü"
+      "Personel Genel Müdürlüğü",
+      "Acil Durumlar ve Savunma Planlaması Dairesi Başkanlığı"
     ],
     "aciklama": "1 sayılı CBK m.40'ta Ceza İşleri, Hukuk İşleri, Mevzuat, Ceza ve Tevkifevleri, Adlî Sicil ve İstatistik, Dış İlişkiler ve AB, Personel, Eğitim, Bilgi İşlem, İcra İşleri Dairesi, Adli Destek ve Mağdur Hizmetleri yer alır; Danıştay ise anayasal yüksek mahkemedir.",
     "maddeler": [
@@ -1118,7 +1101,8 @@
       }
     ],
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "1 s. CBK m. 40/1: Bakanlığın hizmet birimleri şunlardır: a) Ceza İşleri Genel Müdürlüğü, b) Hukuk İşleri Genel Müdürlüğü, c) Mevzuat Genel Müdürlüğü, ç) Ceza ve Tevkifevleri Genel Müdürlüğü, d) Adli Sicil ve İstatistik Genel Müdürlüğü, e) Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğü, f) Personel Genel Müdürlüğü, g) Hukuk Hizmetleri Genel Müdürlüğü, ğ) Bilgi İşlem Genel Müdürlüğü, h) Teftiş Kurulu Başkanlığı, ı) Strateji Geliştirme Başkanlığı, i) İnsan Hakları Dairesi Başkanlığı, j) Eğitim Dairesi Başkanlığı, k) İcra İşleri Dairesi Başkanlığı, l) Destek Hizmetleri Dairesi Başkanlığı, m) Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı, n) Acil Durumlar ve Savunma Planlaması Dairesi Başkanlığı, o) Basın ve Halkla İlişkiler Müşavirliği, ö) Özel Kalem Müdürlüğü."
   },
   {
     "id": "cbk-mrk-02",
@@ -1126,11 +1110,11 @@
     "bolum": "1cbk:adalet-merkez",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "1 s. CBK m.45",
+    "madde": "1 s. CBK m. 44",
     "surum": "2025-08-20",
     "kaynak": "1 s. CBK m.45 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
-    "soru": "1 sayılı CBK'ya göre Bakanlık Merkez Teşkilatında adli sicil bilgilerini toplamak, saklamak ve adli istatistikleri oluşturup yayımlamak hangi birimin görevidir?",
+    "soru": "**1 sayılı Cumhurbaşkanlığı Kararnamesi’nin 44. maddesine göre, Adalet Bakanlığı merkez teşkilatında adli sicili tutmak ve adli istatistiki bilgileri belirleyip toplamak hangi genel müdürlüğün görevidir?**",
     "dogru": [
       "Adlî Sicil ve İstatistik Genel Müdürlüğü"
     ],
@@ -1138,16 +1122,19 @@
       "Personel Genel Müdürlüğü",
       "Hukuk İşleri Genel Müdürlüğü",
       "Strateji Geliştirme Başkanlığı",
-      "Hukuk Hizmetleri Genel Müdürlüğü"
+      "Hukuk Hizmetleri Genel Müdürlüğü",
+      "Bilgi İşlem Genel Müdürlüğü"
     ],
-    "aciklama": "1 sayılı CBK m.45 adli sicilin tutulması ve yargı istatistiklerinin derlenmesi görevini Adlî Sicil ve İstatistik Genel Müdürlüğüne verir.",
+    "aciklama": "1 sayılı CBK m. 44 adli sicilin tutulması ve adli istatistiklerin derlenip yayımlanması görevini Adli Sicil ve İstatistik Genel Müdürlüğüne verir (m. 45 ise Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğünü düzenler).",
     "maddeler": [
       {
         "kanun": "1cbk",
         "madde": "45"
       }
     ],
-    "guven": 90
+    "guven": 49,
+    "mevzuatAlinti": "1 s. CBK m. 44/1: Adli Sicil ve İstatistik Genel Müdürlüğünün görev ve yetkileri şunlardır: a) Adli sicili tutmak, b) Bakanlığın görev ve yetkisine giren konularla ilgili istatistiki bilgilerin belirlenmesi, toplanması, sınıflandırılması, değerlendirilmesi ve yayınlanması hizmetlerini yürütmek...",
+    "pasif": true
   },
   {
     "id": "yrg-kom-01",
@@ -1155,23 +1142,31 @@
     "bolum": "yargi:komisyon-orgut",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "Adli Yazı İşleri Yön. · Komisyon",
+    "madde": "Adli Yargı Yazı İşleri Yön. m. 221/1 (2802 s.K. m. 113)",
     "surum": "2025-08-20",
     "kaynak": "Adli Yazı İşleri Yön. · Komisyon (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Adli Yargı İlk Derece Mahkemesi Adalet Komisyonunun kuruluşunda yer alan üç üye kimlerden oluşur?",
+    "soru": "**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik’ne göre, adlî yargı ilk derece mahkemesi adalet komisyonunun kuruluşunda yer alan üç asıl üye aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Hakimler ve Savcılar Kurulunca o yer hâkimleri arasından belirlenen komisyon başkanı, o yer Cumhuriyet başsavcısı ve HSK'ca belirlenen bir asıl üye"
+      "Kurulca belirlenen komisyon başkanı, o yer Cumhuriyet başsavcısı ve Kurulca belirlenen bir asıl üye hâkim"
     ],
     "yanlis": [
-      "Bölge İdare Mahkemesi Başkanı, Baro Başkanı ve Vali",
-      "İl Emniyet Müdürü, Cumhuriyet başsavcısı ve en kıdemli yazı işleri müdürü",
-      "Bakanlık müfettişi, sulh ceza hâkimi ve il defterdarı",
-      "Üçü de noterler arasından kura ile belirlenen serbest hukukçular"
+      "Ağır ceza mahkemesi başkanı, il valisi ve o yer baro başkanı",
+      "Komisyon başkanı, Cumhuriyet başsavcısı ve en kıdemli yazı işleri müdürü",
+      "Bölge adliye mahkemesi başkanı, sulh ceza hâkimi ve il defterdarı",
+      "Cumhuriyet başsavcısı, en kıdemli asliye hukuk hâkimi ve noter odası başkanı"
     ],
-    "aciklama": "Adli yargı adalet komisyonu; başkan, Cumhuriyet başsavcısı ve bir üyeden (üç kişilik kurul) oluşur; görevde bulunmayanların yerine yedek üyeler katılır.",
+    "aciklama": "Yönetmelik m. 221/1’e göre adlî yargı ilk derece mahkemesi adalet komisyonu ağır ceza mahkemelerinin bulunduğu yerlerde; Hâkimler ve Savcılar Kurulunca belirlenecek komisyon başkanı ile bir asıl üye hâkim ve o yer Cumhuriyet başsavcısından oluşur (ayrıca bir yedek üye belirlenir).",
     "guven": 67,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Adli Yargı Yazı İşleri Yönetmeliği m. 221/1: Komisyon, ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı, bir asıl ve bir yedek üyesi Kurul tarafından belirlenecek hâkimler ile o yer Cumhuriyet başsavcısından oluşur.",
+    "maddeler": [
+      {
+        "kanun": "yazi-isleri",
+        "madde": "221",
+        "fikra": "1"
+      }
+    ]
   },
   {
     "id": "yrg-5235-01",
@@ -1179,19 +1174,19 @@
     "bolum": "5235:adli-yargi",
     "seviye": "kolay",
     "tur": "madde",
-    "madde": "5235 s.K. m.5, 10–12",
+    "madde": "5235 s.K. m.9–12",
     "surum": "2025-08-20",
     "kaynak": "5235 s.K. m.5, 10–12 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5235 sayılı Kanun'a göre adli yargı ilk derece ceza mahkemeleri hakkında hangisi DOĞRUDUR?",
+    "soru": "**5235 sayılı Kanun’a göre, adlî yargı ilk derece ceza mahkemeleri ve sulh ceza hâkimliği hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Sulh ceza hâkimliği soruşturma evresinde hâkim kararlarını vermekle görevlidir; asliye ceza tek hâkimli, ağır ceza ise bir başkan ve iki üyeden oluşan kurul hâlinde çalışır"
+      "Sulh ceza hâkimliği soruşturma kararlarını verir; asliye ceza tek hâkimli, ağır ceza ise üç hâkimli heyetle çalışır."
     ],
     "yanlis": [
-      "Sulh ceza hâkimliği münhasıran boşanma ve vesayet davalarına bakar",
-      "Ağır ceza mahkemeleri tek hâkimli olarak kurulur",
-      "Asliye ceza mahkemeleri üç hâkimli heyet hâlinde karar verir",
-      "Bölge adliye mahkemeleri ağır cezanın üst derece ilk inceleme komisyonudur"
+      "Sulh ceza hâkimliği münhasıran vesayet ve çekişmesiz yargı işlerine bakmak üzere tek hâkimli kurulur.",
+      "Ağır ceza mahkemeleri ağırlaştırılmış müebbet hapis dışındaki tüm davalara tek hâkimle bakmakla görevlidir.",
+      "Asliye ceza mahkemeleri, bir başkan ve iki üyeden oluşan üç hâkimli heyet hâlinde yargılama yürütür.",
+      "Sulh ceza hâkimliğince verilen kararlara yapılan itirazlar mutlaka Yargıtayın ilgili ceza dairesince incelenir."
     ],
     "aciklama": "5235 m.9-12 gereği sulh ceza hâkimliği soruşturma işlerine bakar; asliye ceza tek hâkimlidir; ağır ceza 1 başkan + 2 üye (toplam 3 hâkim) ile toplanır.",
     "maddeler": [
@@ -1205,7 +1200,8 @@
       }
     ],
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "5235 s.K. m.9-11: Asliye ceza mahkemeleri tek hâkimlidir. Ağır ceza mahkemesi bir başkan ve iki üye ile toplanır. Sulh ceza hâkimliği soruşturmalarda hâkim kararlarını almak ve itirazları incelemek amacıyla kurulmuştur."
   },
   {
     "id": "yrg-5235-02",
@@ -1217,15 +1213,15 @@
     "surum": "2025-08-20",
     "kaynak": "5235 s.K. m.25, 27 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5235 sayılı Kanun m.25 ve m.27'ye göre Bölge Adliye Mahkemeleri (BAM) kim tarafından kurulur ve Başkanlık birimi kimlerden oluşur?",
+    "soru": "**5235 sayılı Kanun’a göre, Bölge Adliye Mahkemeleri (BAM) kim tarafından kurulur ve Başkanlık birimi kimlerden oluşur?**",
     "dogru": [
-      "HSK'nın olumlu görüşü alınarak Adalet Bakanlığınca kurulur; Başkanlık birimi bölge adliye mahkemesi başkanı ile yazı işleri müdürlüğünden oluşur"
+      "HSK’nın olumlu görüşü alınarak Adalet Bakanlığınca kurulur; Başkanlık, başkan ile yazı işleri müdürlüğünden oluşur."
     ],
     "yanlis": [
-      "Yargıtay Başkanlar Kurulunca kurulur; Başkanlık yalnız Cumhuriyet başsavcısından oluşur",
-      "TBMM İçtüzüğüyle kurulur; Başkanlık noter ve mübaşirden oluşur",
-      "Valilik onayıyla kurulur; daire başkanlarından sadece biri yazı işlerine bakar",
-      "Cumhurbaşkanlığı Strateji Bütçe Başkanlığınca kurulur"
+      "Yargıtay Başkanlar Kurulunca kurulur; Başkanlık, başkan ile Cumhuriyet başsavcısından oluşur.",
+      "Adalet Bakanlığının önerisiyle HSK’ca kurulur; Başkanlık, başkan ile idari işler müdürlüğünden oluşur.",
+      "Adalet Komisyonunun teklifiyle Adalet Bakanlığınca kurulur; Başkanlık, daire başkanlarından oluşur.",
+      "Cumhurbaşkanı kararıyla kurulur; Başkanlık, başkan ile adalet komisyonu bürosundan oluşur."
     ],
     "aciklama": "5235 m.25 BAM'ın kuruluşunu Adalet Bakanlığı + HSK olumlu görüşüne; m.27 Başkanlık birimini Başkan + Yazı İşleri Müdürlüğüne bağlar.",
     "maddeler": [
@@ -1239,7 +1235,8 @@
       }
     ],
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "5235 s.K. m.25, 27: Bölge adliye mahkemeleri... Hâkimler ve Savcılar Yüksek Kurulunun olumlu görüşü alınarak Adalet Bakanlığınca kurulur. Her bölge adliye mahkemesinde bir başkan bulunur. Başkanlık, başkan ile yazı işleri müdürlüğünden oluşur."
   },
   {
     "id": "yrg-2576-01",
@@ -1247,11 +1244,11 @@
     "bolum": "2576:bim-idare-vergi",
     "seviye": "kolay",
     "tur": "madde",
-    "madde": "2576 s.K. m.2–6",
+    "madde": "2576 s.K. m.1–2",
     "surum": "2025-08-20",
     "kaynak": "2576 s.K. m.2–6 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "2576 sayılı Kanun uyarınca idari yargıda görev yapan mahkemeler hangileridir?",
+    "soru": "**2576 sayılı Kanun uyarınca idari yargıda görev yapan ilk ve ikinci derece mahkemeleri aşağıdakilerden hangisinde birlikte verilmiştir?**",
     "dogru": [
       "Bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemeleri"
     ],
@@ -1259,7 +1256,7 @@
       "Asliye hukuk mahkemeleri, ticaret mahkemeleri ve tüketici mahkemeleri",
       "Sulh ceza hâkimliği ve ağır ceza mahkemesi",
       "Kadastro mahkemeleri ve icra mahkemeleri",
-      "Yalnızca Bölge Adliye Mahkemeleri"
+      "Bölge adliye mahkemeleri, ağır ceza mahkemeleri ve sulh hukuk mahkemeleri"
     ],
     "aciklama": "2576 sayılı Kanun idari yargı düzenindeki bölge idare, idare ve vergi mahkemelerinin kuruluş ve görevlerini düzenler.",
     "maddeler": [
@@ -1284,8 +1281,9 @@
         "madde": "6"
       }
     ],
-    "guven": 72,
-    "pasif": true
+    "guven": 74,
+    "pasif": true,
+    "mevzuatAlinti": "2576 s.K. m.2/1: Bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemeleri, bölgelerin coğrafi durumları ve iş hacmi gözönünde tutularak Adalet Bakanlığınca kurulur ve yargı çevreleri tespit olunur."
   },
   {
     "id": "yrg-2576-02",
@@ -1293,19 +1291,19 @@
     "bolum": "2576:bim-idare-vergi",
     "seviye": "zor",
     "tur": "madde",
-    "madde": "2576 s.K. m.3/C",
+    "madde": "2576 s.K. m.3/D, m.3/F",
     "surum": "2025-08-20",
     "kaynak": "2576 s.K. m.3/C (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "2576 sayılı Kanun uyarınca bölge idare mahkemelerinin istinaf incelemesi yapma usulü nasıldır?",
+    "soru": "**2576 sayılı Kanun uyarınca bölge idare mahkemelerinin istinaf incelemesi yapma usulü aşağıdakilerden hangisidir?**",
     "dogru": [
-      "İdari ve vergi mahkemelerinden verilen ve istinaf yolu açık kararlara karşı yapılan başvuruları görevli daireleri (başkan ve iki üye) aracılığıyla inceleyip karara bağlar"
+      "İstinaf yolu açık kararlara karşı yapılan başvuruları bir başkan ve iki üyeden oluşan daireler hâlinde inceleyip karara bağlar"
     ],
     "yanlis": [
-      "Tek hâkimli olarak sadece duruşmasız evrak tasnifi yapar",
-      "Vergi davalarına sadece Sayıştay bakar, BİM karışmaz",
-      "BİM kararları kesin olup istinaf incelemesi yetkisi yoktur",
-      "Her başvuruyu doğrudan Danıştay İdari Dava Daireleri Kuruluna havale eder"
+      "Başvuruları tek hâkimli olarak dosya üzerinden inceleyip karara bağlar",
+      "Vergi davalarına ilişkin istinaf başvurularını Sayıştay dairelerine gönderir",
+      "İdare ve vergi mahkemelerinin tüm kararlarını kesin olduğundan incelemez",
+      "Her istinaf başvurusunu doğrudan Danıştay Dava Daireleri Kuruluna havale eder"
     ],
     "aciklama": "2576 m.3/A–3/D uyarınca BİM daireleri başkan ve iki üye ile (kurul hâlinde) istinaf başvurularını inceler.",
     "maddeler": [
@@ -1314,8 +1312,9 @@
         "madde": "3/c"
       }
     ],
-    "guven": 45,
-    "pasif": true
+    "guven": 56,
+    "pasif": true,
+    "mevzuatAlinti": "2576 s.K. m.3/D-1-a: İlk derece mahkemelerince verilen ve istinaf yolu açık olan nihai kararlara karşı yapılan istinaf başvurularını inceleyerek karara bağlamak. m.3/F-1: Her daire, bir başkan ve iki üyenin katılımıyla toplanır."
   },
   {
     "id": "uyap-ort-01",
@@ -1323,11 +1322,11 @@
     "bolum": "uyap:ortak",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "HMK m.445/5; CMK m.38/A-5",
+    "madde": "5271 sayılı CMK m.38/A-5",
     "surum": "2025-08-20",
     "kaynak": "HMK m.445/5; CMK m.38/A-5 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "HMK m.445 ve CMK m.38/A'nın ortak hükmü uyarınca, güvenli elektronik imza ile imzalanan bir belgeyle aynı belgenin elle atılan imzalı fiziki nüshası arasında çelişki çıkarsa hangisi geçerli sayılır?",
+    "soru": "**5271 sayılı Ceza Muhakemesi Kanunu m.38/A uyarınca, güvenli elektronik imza ile imzalanan bir belgeyle elle atılan imzalı fiziki belge arasında çelişki çıkması hâlinde hangisi geçerli kabul edilir?**",
     "dogru": [
       "UYAP'ta kayıtlı olan güvenli elektronik imzalı belge geçerli kabul edilir"
     ],
@@ -1337,7 +1336,7 @@
       "Yazı işleri müdürünün tercih ettiği nüsha geçerli kabul edilir",
       "Noter tarafından onaylanan tarihe bakılarak eski olan geçerli sayılır"
     ],
-    "aciklama": "HMK m.445/5 ve CMK m.38/A-5 aynı kuralı koyar: Çelişki hâlinde UYAP'ta kayıtlı güvenli e-imzalı belge esas alınır.",
+    "aciklama": "5271 sayılı CMK m.38/A-5 gereğince elektronik imzalı belgenin elle atılan imzalı belgeyle çelişmesi hâlinde UYAP’ta kayıtlı olan güvenli elektronik imzalı belge geçerli kabul edilir.",
     "maddeler": [
       {
         "kanun": "6100",
@@ -1345,8 +1344,9 @@
         "fikra": "5"
       }
     ],
-    "guven": 25,
-    "pasif": true
+    "guven": 42,
+    "pasif": true,
+    "mevzuatAlinti": "CMK m.38/A-(5): Elektronik imzalı belgenin elle atılan imzalı belgeyle çelişmesi halinde UYAP’ta kayıtlı olan güvenli elektronik imzalı belge geçerli kabul edilir."
   },
   {
     "id": "uyap-ort-02",
@@ -1354,21 +1354,21 @@
     "bolum": "uyap:ortak",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "HMK m.445/6; CMK m.38/A-6",
+    "madde": "5271 sayılı CMK m.38/A-6",
     "surum": "2025-08-20",
     "kaynak": "HMK m.445/6; CMK m.38/A-6 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Güvenli elektronik imza ile UYAP üzerinden imzalanan belge ve kararlarda mühürleme ile birden fazla nüsha düzenlenmesi kuralı nasıl uygulanır?",
+    "soru": "**5271 sayılı Ceza Muhakemesi Kanunu m.38/A uyarınca, güvenli elektronik imza ile imzalanan belge ve kararlarda mühürleme ve birden fazla nüsha düzenlenmesi hakkında nasıl işlem yapılır?**",
     "dogru": [
       "Mühürleme işlemi ile kanunlarda birden fazla nüshanın düzenlenmesini öngören hükümler uygulanmaz"
     ],
     "yanlis": [
-      "Hem ıslak mühür hem en az üç fiziki nüsha düzenlenmesi zorunludur",
-      "Yalnızca ceza dosyalarında 2 nüsha çıktı alınır",
-      "Mühürleme zorunludur, yalnız harç makbuzu e-imza ile geçersizdir",
-      "Sadece mahkeme başkanının şahsi kaşesi basılırsa nüsha gerekmez"
+      "Hem ıslak mühür basılır hem de en az üç fiziki nüsha düzenlenir",
+      "Ceza dosyalarında mühürleme kaldırılır ancak iki nüsha çıktı alınır",
+      "Mühürleme işlemi yapılır ve harç makbuzları fiziki olarak düzenlenir",
+      "Mahkeme başkanının kaşesi basılmak şartıyla iki nüsha düzenlenir"
     ],
-    "aciklama": "Hem HMK m.445/6 hem CMK m.38/A-6 açıkça güvenli e-imza ile mühürleme ve çoklu nüsha zorunluluğunun kalktığını düzenler.",
+    "aciklama": "5271 sayılı CMK m.38/A-6 gereğince güvenli elektronik imza ile imzalanan belge ve kararlarda, mühürleme işlemi ile kanunlarda birden fazla nüshanın düzenlenmesini öngören hükümler uygulanmaz.",
     "maddeler": [
       {
         "kanun": "6100",
@@ -1376,8 +1376,9 @@
         "fikra": "6"
       }
     ],
-    "guven": 25,
-    "pasif": true
+    "guven": 38,
+    "pasif": true,
+    "mevzuatAlinti": "CMK m.38/A-(6): Güvenli elektronik imza ile imzalanan belge ve kararlarda, mühürleme işlemi ile kanunlarda birden fazla nüshanın düzenlenmesini öngören hükümler uygulanmaz."
   },
   {
     "id": "mali-5018-03",
@@ -1389,15 +1390,15 @@
     "surum": "2025-08-20",
     "kaynak": "5018 s.K. m.31–33 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu'na göre bütçe ödeneklerinin harcama birimlerinde gerçekleştirilmesi sürecinde 'harcama yetkilisi' ile 'gerçekleştirme görevlisi' ilişkisi nasıldır?",
+    "soru": "**5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre, harcama sürecinde harcama yetkilisi ile gerçekleştirme görevlisi arasındaki görev dağılımı nasıldır?**",
     "dogru": [
-      "Harcama yetkilisi harcama talimatını verir; bütçede ödenek bulunması ve harcamanın mevzuata uygun yapılmasından sorumludur; harcama talimatı üzerine ödeme emri belgesini ise gerçekleştirme görevlisi düzenler"
+      "Harcama yetkilisi harcama talimatını verir ve imzalar; gerçekleştirme görevlisi ödeme emri belgesini düzenler"
     ],
     "yanlis": [
-      "Gerçekleştirme görevlisi ve harcama yetkilisi görevleri tek kişide birleşmek zorundadır",
-      "Ödeme emri belgesini yalnızca il valisi düzenleyebilir",
-      "Harcama yetkilisi ödenek bulunmasa da kendi inisiyatifiyle sınırsız harcama yapar",
-      "Muhasebe yetkilisi tüm ihalelerin tek onay makamıdır"
+      "Gerçekleştirme görevlisi harcama talimatını verir; harcama yetkilisi yalnızca ödeme aşamasında imza atar",
+      "Ödeme emri belgesini muhasebe yetkilisi düzenler; harcama yetkilisi teknik şartnameyi onaylar",
+      "Harcama yetkilisi ile gerçekleştirme görevlisi aynı kişidir; görev ayrılığı yalnızca belediyelerde uygulanır",
+      "Gerçekleştirme görevlisi ödeneğin bulunup bulunmadığını denetlemeden doğrudan ödeme emrini imzalar"
     ],
     "aciklama": "5018 m.31–33 ve m.61 görev ayrılığı ilkesini kurar: harcama yetkilisi harcama talimatını verir, gerçekleştirme görevlisi ödeme emrini hazırlar, muhasebe yetkilisi ödeme öncesi şeklî kontrolü yapıp öder.",
     "maddeler": [
@@ -1414,8 +1415,9 @@
         "madde": "33"
       }
     ],
-    "guven": 77,
-    "pasif": true
+    "guven": 76,
+    "pasif": true,
+    "mevzuatAlinti": "5018 s.K. m. 32–33: Bütçelerden harcama yapılabilmesi, harcama yetkilisinin harcama talimatı vermesiyle mümkündür. Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır."
   },
   {
     "id": "mali-5018-04",
@@ -1427,7 +1429,7 @@
     "surum": "2025-08-20",
     "kaynak": "5018 s.K. Ek Cetveller (I–IV) (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5018 sayılı Kanun kapsamında Adalet Bakanlığı ile yüksek yargı organları (Anayasa Mahkemesi, Yargıtay, Danıştay) ve HSK hangi bütçe cetvelinde yer alır?",
+    "soru": "**5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu kapsamında Adalet Bakanlığı, yüksek yargı organları (Anayasa Mahkemesi, Yargıtay, Danıştay) ve Hâkimler ve Savcılar Kurulu hangi bütçe cetvelinde yer alır?**",
     "dogru": [
       "(I) Sayılı Cetvel — Genel Bütçe Kapsamındaki Kamu İdareleri"
     ],
@@ -1438,7 +1440,8 @@
       "Mahallî İdareler Bütçesi"
     ],
     "aciklama": "Adalet Bakanlığı, AYM, Yargıtay, Danıştay ve HSK merkezi yönetim genel bütçesi kapsamındaki (I) Sayılı Cetvelde yer alır.",
-    "guven": 80,
-    "pasif": true
+    "guven": 84,
+    "pasif": true,
+    "mevzuatAlinti": "(I) SAYILI CETVEL - GENEL BÜTÇE KAPSAMINDAKİ KAMU İDARELERİ: 3) Anayasa Mahkemesi, 4) Yargıtay, 5) Danıştay, 6) Hâkimler ve Savcılar Kurulu, 8) Adalet Bakanlığı"
   }
 ]

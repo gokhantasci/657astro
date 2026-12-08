@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-01",
+  "guncelleme": "2026-12-07",
   "ilanSurumu": "2025-08-20",
   "kanunlar": [
     {
@@ -335,6 +335,10 @@
         {
           "id": "5018:mali",
           "ad": "5018 Kamu Malî Yönetimi ve Kontrol Kanunu"
+        },
+        {
+          "id": "5018:ic-kontrol-on-mali",
+          "ad": "Kamu İç Kontrol ve Kamu Ön Malî Kontrol Yönetmelikleri"
         }
       ]
     },
@@ -509,6 +513,82 @@
           "ad": "Harçlar, Damga ve KDV (Arşiv)"
         }
       ]
+    },
+    {
+      "id": "5237",
+      "ad": "5237 sayılı Türk Ceza Kanunu",
+      "kisa": "5237 TCK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5237:birinci-kitap",
+          "ad": "Türk Ceza Kanunu · Birinci Kitap (m.1–75)"
+        }
+      ]
+    },
+    {
+      "id": "1136",
+      "ad": "1136 sayılı Avukatlık Kanunu",
+      "kisa": "1136 Avukatlık",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1136&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "1136:adli-yardim",
+          "ad": "On İkinci Kısım · Adli Yardım (m.176–181)"
+        }
+      ]
+    },
+    {
+      "id": "2828",
+      "ad": "2828 sayılı Sosyal Hizmetler Kanunu",
+      "kisa": "2828 Sosyal Hizmetler",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2828&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "2828:dorduncu-bolum",
+          "ad": "Dördüncü Bölüm · Tespit, İnceleme ve Koruma (m.21–27)"
+        }
+      ]
+    },
+    {
+      "id": "5510",
+      "ad": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
+      "kisa": "5510 SSGSS",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "5510:idari-para-cezalari",
+          "ad": "İdarî Para Cezaları ve Denetim (m.102–103)"
+        }
+      ]
+    },
+    {
+      "id": "4721",
+      "ad": "4721 sayılı Türk Medenî Kanunu",
+      "kisa": "4721 TMK",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "4721:baslangic-kisiler",
+          "ad": "Başlangıç Hükümleri ve Kişiler Hukuku (m.1–39)"
+        },
+        {
+          "id": "4721:mulkiyet-683-687",
+          "ad": "Mülkiyet Hakkının İçeriği ve Kapsamı (m.683–687)"
+        }
+      ]
+    },
+    {
+      "id": "3717",
+      "ad": "3717 sayılı Yol Gideri ve Tazminat Kanunu",
+      "kisa": "3717 Yol Gideri",
+      "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3717&MevzuatTur=1&MevzuatTertip=5",
+      "bolumler": [
+        {
+          "id": "3717:yol-gideri-tazminat",
+          "ad": "Yol Gideri ve Tazminat Hükümleri"
+        }
+      ]
     }
   ],
   "unvanlar": [
@@ -556,12 +636,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -609,12 +689,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -663,12 +743,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -723,20 +803,20 @@
         "5275:infaz"
       ],
       "agirliklar": {
-        "anayasa": 7,
-        "ortak": 16,
         "657": 6,
-        "7201": 5,
-        "yazi-isleri": 9,
-        "adalet-personel": 7,
+        "2576": 2,
+        "2577": 2,
+        "5018": 1,
         "5070": 3,
         "5235": 2,
-        "2576": 2,
-        "6100": 3,
         "5271": 3,
-        "2577": 2,
         "5275": 2,
-        "5018": 1,
+        "6100": 3,
+        "7201": 5,
+        "anayasa": 7,
+        "ortak": 16,
+        "yazi-isleri": 9,
+        "adalet-personel": 7,
         "uyap": 1
       }
     },
@@ -786,12 +866,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -839,12 +919,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -892,12 +972,12 @@
         "5271:yakalama-arama"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -946,12 +1026,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -1000,12 +1080,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -1052,12 +1132,12 @@
         "2577:birinci-bolum"
       ],
       "agirliklar": {
-        "ortak": 20,
         "657": 6,
+        "5018": 5,
         "7201": 5,
+        "ortak": 20,
         "adalet-personel": 10,
-        "anayasa": 7,
-        "5018": 5
+        "anayasa": 7
       }
     },
     {
@@ -1090,11 +1170,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1129,11 +1209,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1168,11 +1248,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1204,11 +1284,11 @@
         "uds:muh-gida"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1240,11 +1320,11 @@
         "uds:mimar"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1281,11 +1361,11 @@
         "6284:kadina-siddet"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1323,11 +1403,11 @@
         "6284:kadina-siddet"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1365,11 +1445,11 @@
         "6284:kadina-siddet"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1403,11 +1483,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1441,11 +1521,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1479,11 +1559,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     },
@@ -1516,11 +1596,11 @@
         "uds:matematik"
       ],
       "agirliklar": {
+        "657": 1,
+        "5018": 1,
         "uds": 44,
         "ortak": 6,
-        "657": 1,
         "anayasa": 1,
-        "5018": 1,
         "magdur-cocuk-aile": 7
       }
     }

@@ -9,15 +9,15 @@
     "surum": "2025-08-20",
     "kaynak": "5070 s.K. m.5 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5070 sayılı Elektronik İmza Kanunu m.5 uyarınca güvenli elektronik imzanın hukuki sonucu nedir ve hangi işlemler bu kapsamın dışındadır?",
+    "soru": "**5070 sayılı Elektronik İmza Kanunu’nun 5. maddesine göre güvenli elektronik imzanın hukukî sonucu ve istisnaları hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Elle atılan imza ile aynı hukukî sonucu doğurur; ancak kanunların resmî şekle veya özel bir merasime tabi tuttuğu hukukî işlemler ile banka teminat mektupları ve kefalet sözleşmeleri dışındaki teminat sözleşmeleri güvenli e-imza ile gerçekleştirilemez"
+      "Elle atılan imza ile aynı hukukî sonucu doğurur; banka teminat mektupları ile Türkiye’de yerleşik sigorta şirketlerince düzenlenen kefalet senetleri dışındaki teminat sözleşmeleri ve resmî şekle tabi işlemler e-imza ile yapılamaz."
     ],
     "yanlis": [
-      "Güvenli e-imza elle atılan imzadan üstün sayılır ve gayrimenkul satış sözleşmelerini notersiz kurar",
-      "Yalnızca ticari şirketler arasındaki faturalarda geçerlidir, kamu işlemlerinde kullanılamaz",
-      "Tüm kefalet sözleşmeleri ve resmî vasiyetnameler de güvenli e-imza ile kurulabilir",
-      "Elle atılan imzanın yarısı kadar ispat gücüne sahiptir"
+      "Elle atılan imza ile aynı hukukî sonucu doğurur; ancak yalnızca ticari şirketler arası sözleşmelerde geçerli olup resmî şekle tabi tüm kefalet sözleşmelerinde de istisnasız uygulanabilir.",
+      "Elle atılan imzadan üstün ispat gücüne sahiptir; gayrimenkul satış sözleşmeleri ile banka teminat mektupları dâhil her türlü resmî şekle tabi işlemde noter onayı olmaksızın kullanılabilir.",
+      "Elle atılan imzanın yarısı kadar ispat gücüne sahiptir; kamu kurumlarındaki işlemlerde kullanılabilmesi için ayrıca ıslak imzalı teyit belgesi düzenlenmesi zorunludur.",
+      "Elle atılan imza ile aynı hukukî sonucu doğurur; ancak resmî vasiyetnameler, banka teminat mektupları ve tüm kefalet senetleri istisnasız biçimde güvenli e-imza ile kurulabilir."
     ],
     "aciklama": "5070 m.5 güvenli e-imzaya ıslak imza eşdeğerliği tanır; ancak resmî şekle/özel merasime tabi işlemler ile teminat sözleşmelerini (banka teminat mektubu hariç) istisna tutar.",
     "maddeler": [
@@ -26,7 +26,11 @@
         "madde": "5"
       }
     ],
-    "guven": 77
+    "guven": 65,
+    "pasif": true,
+    "pasifNeden": "guven-esigi-altinda",
+    "denetimDurumu": "ajan-kuyruk",
+    "mevzuatAlinti": "Güvenli elektronik imza, elle atılan imza ile aynı hukukî sonucu doğurur. Kanunların resmî şekle veya özel bir merasime tabi tuttuğu hukukî işlemler ile banka teminat mektupları ve Türkiye’de yerleşik sigorta şirketleri tarafından düzenlenen kefalet senetleri dışındaki teminat sözleşmeleri, güvenli elektronik imza ile gerçekleştirilemez."
   },
   {
     "id": "eimza-02",
@@ -46,7 +50,8 @@
       "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü",
       "Gelir İdaresi Başkanlığı",
       "Türkiye Noterler Birliği",
-      "Yüksek Seçim Kurulu"
+      "Yüksek Seçim Kurulu",
+      "Cumhurbaşkanlığı Dijital Dönüşüm Ofisi"
     ],
     "aciklama": "5070 m.8 uyarınca ESHS faaliyeti BTK'ya (eski Telekomünikasyon Kurumu) yapılan bildirim ve denetim rejimine tabidir.",
     "maddeler": [
@@ -79,7 +84,8 @@
         "madde": "14"
       }
     ],
-    "guven": 90
+    "guven": 95,
+    "mevzuatAlinti": "Elektronik sertifika hizmet sağlayıcısı, Kuruma yapacağı bildirimden iki ay sonra faaliyete geçer."
   },
   {
     "id": "segbis-01",
@@ -91,15 +97,16 @@
     "surum": "2025-08-20",
     "kaynak": "Ceza SEGBİS Yön. m.5–7 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Ceza Muhakemesinde Ses ve Görüntü Bilişim Sisteminin Kullanılması Hakkında Yönetmelik'e göre SEGBİS kaydı ve tutanağı hakkında hangisi doğrudur?",
+    "soru": "**Ceza Muhakemesinde Ses ve Görüntü Bilişim Sisteminin Kullanılması Hakkında Yönetmelik’e göre SEGBİS kaydı ve tutanağı hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Dinleme, görüntüleme ve kayda alma işlemleri UYAP Bilişim Sistemi kapsamında yapılır; elde edilen kayıtlar UYAP merkezi veri tabanında güvenli biçimde saklanır ve duruşma/ifade tutanağına bağlanır"
+      "Elde edilen kayıtlar nitelikli elektronik imza ile imzalanarak talep eden makamca saklanır ve UYAP’ta tutanağa dönüştürülür.",
+      "Kayıtların yazılı tutanağa dönüştürülmesi işlemi soruşturma aşamasında başsavcılık veya hâkim, kovuşturma aşamasında esas mahkemesince yapılır."
     ],
     "yanlis": [
-      "SEGBİS görüşmesi kayda alınamaz, yalnızca zabıt kâtibinin notları esas alınır",
-      "Kayıtlar yalnız yerel bilgisayarın masaüstünde 7 gün tutulup silinir",
+      "SEGBİS görüşmesi ses ve görüntü kaydına alınmaz; duruşma veya ifade sırasında tutulan özet notlarla yetinilir.",
+      "Elde edilen ses ve görüntü kayıtları UYAP’a aktarılmaksızın ilgili bilgisayarın yerel belleğinde yedi gün süreyle tutulur.",
       "Müdafi veya avukatların SEGBİS üzerinden ifade verilmesine katılması yasaktır",
-      "Yalnızca ağır ceza mahkemelerinde kullanılabilir, sulh cezada yasaktır"
+      "SEGBİS kullanımı ağır ceza mahkemeleriyle sınırlı olup sulh ceza hâkimliklerindeki sorgularda uygulanamaz."
     ],
     "aciklama": "Ceza SEGBİS Yönetmeliği sesli ve görüntülü aktarımın eşzamanlı kaydedilmesini ve UYAP merkezi arşivinde güvenli muhafazasını öngörür.",
     "maddeler": [
@@ -116,8 +123,9 @@
         "madde": "7"
       }
     ],
-    "guven": 68,
-    "pasif": true
+    "guven": 74,
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 6 – (1) SEGBİS ile elde edilen kayıtlar, nitelikli elektronik imza ile imzalanarak güvenli bir şekilde talep eden makam tarafından saklanır. MADDE 7 – (1) SEGBİS ile elde edilen kayıtlar, ilgili mevzuatta öngörülen usule göre UYAP Bilişim Sisteminde yazılı tutanağa dönüştürülüp, elektronik imza ile imzalanır."
   },
   {
     "id": "segbis-02",
@@ -129,15 +137,15 @@
     "surum": "2025-08-20",
     "kaynak": "Hukuk SEGBİS Yön. m.4–8 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik uyarınca kimler e-duruşma yöntemiyle mahkeme huzurunda olmadan dinlenebilir?",
+    "soru": "**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik uyarınca kimler e-Duruşma yöntemiyle duruşmaya katılabilir veya dinlenilebilir?**",
     "dogru": [
-      "Taraf veya vekillerin talebi ya da kanuni şartlarda hâkim kararıyla taraflar, vekiller, tanıklar, bilirkişiler ve uzmanlar"
+      "Taraf veya vekillerin yanı sıra tanık, bilirkişi, uzman ve diğer ilgililer"
     ],
     "yanlis": [
-      "Yalnızca davalı vekili, davacı vekili hiçbir hâlde başvuramaz",
-      "Sadece asliye ticaret mahkemelerinde, yıllık izindeki hâkimler",
-      "Hiçbir koşulda tanıklar ve bilirkişiler dinlenemez",
-      "Yalnızca yargılama gideri 100.000 TL altındaki çekişmesiz işlerde taraflar"
+      "Taraf vekilleri ile birlikte duruşmaya çağrılan davacı ve davalı asiller",
+      "Yargı çevresi dışındaki mahkemelerde görev yapan uzmanlar ve bilirkişiler",
+      "Hukuk mahkemelerinde dinlenilmesine karar verilen tanıklar ve tercümanlar",
+      "Sadece çekişmesiz yargı işlerinde talepte bulunan taraf vekilleri"
     ],
     "aciklama": "HMK m.149 ve Hukuk SEGBİS Yönetmeliği e-duruşma ile taraf, vekil, tanık, bilirkişi ve uzmanın ses/görüntü aktarımıyla dinlenmesine olanak tanır.",
     "maddeler": [
@@ -162,7 +170,11 @@
         "madde": "8"
       }
     ],
-    "guven": 75
+    "guven": 77,
+    "pasif": true,
+    "pasifNeden": "guven-esigi-altinda",
+    "denetimDurumu": "ajan-kuyruk",
+    "mevzuatAlinti": "MADDE 6 – (1) Hukuk yargılamalarında aynı anda ses ve görüntü nakledilmesi yoluyla, taraf veya vekili bu Yönetmelikte belirlenen yerden duruşmaya katılabilir ve usul işlemleri yapabilir; tanık, bilirkişi, uzman ve diğer ilgililer dinlenilebilir."
   },
   {
     "id": "bigm-01",
@@ -209,7 +221,10 @@
       "SEGBİS arızalarında teknik birim yerine doğrudan PTT çağrılır"
     ],
     "aciklama": "123 ve 124/1 sayılı genelgeler kurumsal donanım bütünlüğü ile kişisel UYAP hesap/şifre güvenliğini zorunlu kılar.",
-    "guven": 55
+    "guven": 55,
+    "pasifNeden": "guven-esigi-altinda",
+    "denetimDurumu": "ajan-kuyruk",
+    "pasif": true
   },
   {
     "id": "ryaz-01",
@@ -221,10 +236,10 @@
     "surum": "2025-08-20",
     "kaynak": "Resmî Yazışma Yön. m.4–18 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
-    "soru": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik'e göre yazı alanı, yazı tipi ve muhatap makamına göre bitiş (kapanış) ifadesi kurallarından hangileri DOĞRUDUR?",
+    "soru": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik’e göre yazı alanı, yazı tipi ve muhatap makamına göre bitiş (kapanış) ifadesi kurallarından hangisi doğrudur?",
     "dogru": [
-      "Üst veya aynı düzey makamlara 'Arz ederim.', alt makamlara 'Rica ederim.', hem üst hem alt veya aynı düzey makamlara birlikte dağıtımlı yazılarda 'Arz ve rica ederim.' ibaresi yazılır",
-      "Resmî yazılarda kural olarak Times New Roman (12 punto) veya Arial (11 punto) harf büyüklüğü kullanılır ve sayfaların üst/alt/sağ/sol kenar boşlukları Yönetmelik standartlarına göre düzenlenir"
+      "Üst veya aynı düzey makamlara \"Arz ederim.\", alt makamlara \"Rica ederim.\", birlikte dağıtımlı yazılarda \"Arz ve rica ederim.\" ibaresi yazılır",
+      "Resmî yazılarda kural olarak Times New Roman (12 punto) veya Arial (11 punto) kullanılır; yazı alanı üst, sol ve sağ kenardan 1,5 cm boşlukla düzenlenir"
     ],
     "yanlis": [
       "Alt makamlara yazılan yazılar mutlaka 'Saygılarımla arz ederim.' şeklinde biter",
@@ -296,7 +311,8 @@
       }
     ],
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 8 - (1) Belgenin yazı alanı sayfanın üst, sol ve sağ kenarından 1,5 cm boşluk bırakılarak düzenlenir. MADDE 16 - (12) a) ... alt makamlara “… rica ederim.”, üst ve aynı düzeydeki makamlara “… arz ederim.” ibaresiyle bitirilir."
   },
   {
     "id": "t7201-ek-01",
@@ -304,19 +320,19 @@
     "bolum": "7201:genel",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "7201 s.K. m.3–4",
+    "madde": "7201 s.K. m.5, m.8, m.59",
     "surum": "2025-08-20",
     "kaynak": "7201 s.K. m.3–4 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.3–4'e göre tebligat evrakının hazırlanması ve ücretlendirilmesi hakkında hangisi doğrudur?",
+    "soru": "**7201 sayılı Tebligat Kanunu’na göre tebligat evrakının hazırlanması ve masrafların ödenmesi hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Tebliği çıkaran merci tarafından iki nüsha olarak düzenlenen mazbatalı zarfa konulan evrakın ücret tarifesi ve acele hallerde masrafı peşin ödenmedikçe (kanuni istisnalar hariç) tebliğ işlemi yapılmaz"
+      "Tebliğ evrakı lüzumu kadar nüshadan oluşarak mazbatalı kapalı zarf içinde gönderilir ve kanuni istisnalar dışında masrafı peşin ödenir"
     ],
     "yanlis": [
-      "Masraf yatırılmasa da her özel hukuk tebligatı ücretsiz olarak PTT tarafından taşınır",
-      "Tebliğ mazbatası tek nüsha düzenlenir ve alıcıda bırakılır",
-      "Uçak veya telgraf vasıtasıyla hiçbir zaman tebligat yapılamaz",
-      "PTT dağıtım ücretini sadece davalının adresinde elden tahsil eder"
+      "Tebligat gideri peşin yatırılmasa da tüm özel hukuk evrakı PTT tarafından ücretsiz olarak dağıtılır",
+      "Tebliğ olunacak evrak tek nüsha hâlinde düzenlenir ve tebliğ sırasında aslı muhatabın adresinde bırakılır",
+      "Uçak veya telgraf gibi seri vasıtalarla tebligat yapılması mahkeme kararıyla dahi mümkün değildir",
+      "PTT dağıtım ücretini göndericiden almayıp evrak tesliminde doğrudan davalının adresinden tahsil eder"
     ],
     "aciklama": "7201 m.3–5 masrafların peşin ödenmesi (verilmediği takdirde talepten vazgeçilmiş sayılma) ve m.7 seri vasıtalar kurallarını düzenler.",
     "maddeler": [
@@ -330,7 +346,8 @@
       }
     ],
     "guven": 62,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.5: Tarifede yazılı PTT ücretlerini veya dördüncü madde mucibince verilecek zaruri masrafları, hilafına bir hüküm bulunmadıkça tebliğin yapılmasını istiyen peşin olarak öder. m.8: Tebliğ olunacak her nevi evrak, biri dosyasında konulmak ve diğeri tebliğ edilecek kimselere verilmek üzere lüzumu kadar nüshadan terekküp eder. m.59: ...tebliğ mazbatalı kapalı bir zarf içinde gönderilir."
   },
   {
     "id": "t7201-ek-02",
@@ -338,19 +355,19 @@
     "bolum": "7201:usul",
     "seviye": "zor",
     "tur": "madde",
-    "madde": "7201 s.K. m.12, m.15, m.18",
+    "madde": "7201 s.K. m.12, m.18, m.19",
     "surum": "2025-08-20",
     "kaynak": "7201 s.K. m.12, m.15, m.18 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Kanun m.12–18 çerçevesinde tüzel kişilere, tutuklu/hükümlülere ve otel/hastane gibi yerlerde oturanlara tebligat usulü nasıldır?",
+    "soru": "**7201 sayılı Kanun m.12, m.18 ve m.19 çerçevesinde tüzel kişilere, otel/hastane gibi yerlerde bulunanlara ve tutuklu/hükümlülere tebligat usulü nasıldır?**",
     "dogru": [
-      "Tüzel kişilere tebligat selahiyetli mümessillerine (birden fazla ise yalnız birine); tutuklu ve hükümlülere tebligat ise bulundukları müessese müdür veya memuru vasıtasıyla yapılır"
+      "Tüzel kişilere yetkili temsilcisinin birine, tutuklulara ise bulunduğu kurum müdürü veya memuru aracılığıyla yapılır"
     ],
     "yanlis": [
-      "Tutuklu kişiye tebligat yalnızca avukatı cezaevine giderse avukatına bırakılır",
-      "Otel veya hastane gibi herkese açık olmayan toplu yerlerde muhatap bulunamasa da resepsiyona haber verilmeden kapıya yapıştırılır",
-      "Anonim şirketlerde mutlaka yönetim kurulu üyelerinin tamamına ayrı ayrı tebliğ gerekir",
-      "Mevsimlik işçilere tebliğ hiçbir durumda işyerinde yapılamaz"
+      "Tutuklu kişiye yapılacak tebligat cezaevine gelen müdafiine veya yakınlarına elden teslim edilir",
+      "Otel ve hastane gibi yerlerde muhatap bulunmazsa tebliğ evrakı doğrudan bina dış kapısına asılır",
+      "Anonim şirketlerde geçerli tebligat için tüm yönetim kurulu üyelerine ayrı ayrı tebliğ yapılır",
+      "Fabrika ve öğrenci yurtlarında bulunanlara işyerinde veya yurtta tebligat işlemi yapılamaz"
     ],
     "aciklama": "m.12 tüzel kişilere yetkili temsilciye (birden fazlaysa birine), m.18 otel/hastane/fabrika gibi yerlerde idare amiri veya muhatabın bulunduğu kısım amirinin aracılığını, m.19 tutuklu/hükümlülerde müessese müdürünü düzenler.",
     "maddeler": [
@@ -368,7 +385,8 @@
       }
     ],
     "guven": 75,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.12: Hükmi şahıslara tebliğ, salahiyetli mümessillerine, bunlar birden ziyade ise, yalnız birine yapılır. m.19: Mevkuf ve mahkümlara ait tebliğlerin yapılmasını, bunların bulunduğu müessese müdür veya memuru temin eder."
   },
   {
     "id": "t7201-ek-03",
@@ -380,15 +398,15 @@
     "surum": "2025-08-20",
     "kaynak": "7201 s.K. m.28–29 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.28–29'a göre ilanen tebligat hangi durumda yapılabilir ve ilan usulü nasıldır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.28–29’a göre ilanen tebligat hangi durumda yapılabilir ve ilan usulü nasıldır?**",
     "dogru": [
-      "Adresi meçhul olanlara (tahkikata rağmen ikametgâhı/meskeni/işyeri tespit edilemeyenlere) ilanen tebligat yapılır; gazete ile ilan dışında ayrıca elektronik ortamda (Basın İlan Kurumu portalı) da yayımlanır ve tebligatı çıkaran merciin divanhanesine asılır"
+      "Adresi meçhul olanlara bir gazete, bir internet haber sitesi ve BİK İlan Portalında ilan edilip merci divanhanesine asılarak yapılır"
     ],
     "yanlis": [
-      "Muhatap adreste ilk gidişte kapıyı açmazsa doğrudan ilanen tebligat çıkarılır",
-      "İlanen tebligat yalnız belediye hoparlöründen anons edilerek tamamlanır",
-      "MERNİS adresi sistemde kayıtlı olan kişiye ilanen tebligat öncelikle uygulanır",
-      "İki kez ilan gerekiyorsa ikinci ilan ilk ilandan en az bir ay sonra yapılır"
+      "Muhatap adreste ilk gidişte kapıyı açmazsa başka araştırma yapılmadan doğrudan ilanen tebligat çıkarılır",
+      "İlanen tebligat belediye hoparlöründen üç gün arayla anons edilmesiyle tamamlanmış sayılır",
+      "MERNİS yerleşim yeri adresi sistemde kayıtlı olan kişilere öncelikle ilanen tebligat usulü uygulanır",
+      "İkinci defa ilan yapılmasına karar verilirse iki ilan arasındaki süre en az bir ay olarak belirlenir"
     ],
     "aciklama": "m.28 adresi meçhul olanları tanımlar; m.29 divanhaneye asma + gazete/elektronik ilanı düzenler (ikinci ilan gerekirse iki ilan arası en az 1 haftadır).",
     "maddeler": [
@@ -402,7 +420,8 @@
       }
     ],
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.28: Adresi meçhul olanlara tebligat ilanen yapılır. m.29: 1. İlan alakalının ıttılaına en emin bir şekilde vasıl olacağı umulan ve varsa tebliği çıkaran merciin bulunduğu yerde intişar eden bir gazete ve bir internet haber sitesi ve ayrıca Basın İlân Kurumu İlan Portalında yapılır. 2. Tebliğ olunacak evrak ve ilan sureti, tebliği çıkaran merciin herkesin kolayca görebileceği bir yerine de asılır."
   },
   {
     "id": "t7201-ek-04",
@@ -414,15 +433,15 @@
     "surum": "2025-08-20",
     "kaynak": "7201 s.K. m.54/2 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.54/2 uyarınca muhatap adına tebligatı kabule kanunen mecbur olduğu hâlde kabulden imtina eden kimseye uygulanacak yaptırım nedir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.54/2 uyarınca muhatap adına tebligatı kabule kanunen mecbur olduğu hâlde kabulden imtina eden kimseye uygulanacak yaptırım nedir?**",
     "dogru": [
       "Bir yıla kadar hapis cezası"
     ],
     "yanlis": [
-      "Altı aya kadar adli para cezası",
+      "Altı aya kadar hapis cezası",
       "İki yıldan dört yıla kadar hapis cezası",
-      "Yalnızca muhtar tarafından kesilen idari para cezası",
-      "Disiplin kınama cezası"
+      "Üç aydan bir yıla kadar hapis ve adlî para cezası",
+      "Altı aydan iki yıla kadar hapis cezası"
     ],
     "aciklama": "7201 m.54/2 gereği muhatap namına kendilerine tebligat yapılan ve kanunen kabulle mükellef olup kabulden imtina eden kimse 1 yıla kadar hapisle cezalandırılır.",
     "maddeler": [
@@ -432,7 +451,8 @@
         "fikra": "2"
       }
     ],
-    "guven": 86
+    "guven": 86,
+    "mevzuatAlinti": "7201 s.K. m.54/2: Kendisine yapılması gereken tebligatı almayan muhatap ile muhatap adına tebligatı kabule mecbur olup da tebligatı kabul etmeyenler hakkında da yukarıda belirtilen cezalar uygulanır."
   },
   {
     "id": "ort-4982-01",
@@ -444,15 +464,15 @@
     "surum": "2025-08-20",
     "kaynak": "4982 s.K. m.11 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.11 uyarınca kurum ve kuruluşlar bilgi edinme başvurularını kural olarak en geç kaç iş günü içinde cevaplandırmalıdır?",
+    "soru": "**4982 sayılı Bilgi Edinme Hakkı Kanunu’na göre, kurum ve kuruluşlar bilgi edinme başvurularını kural olarak en geç kaç iş günü içinde cevaplandırmalıdır?**",
     "dogru": [
-      "15 iş günü (başka kurumun görüşü/üçüncü kişi danışması gerekiyorsa 30 iş günü, durum 15 iş günü dolmadan bildirilir)"
+      "15 iş günü"
     ],
     "yanlis": [
-      "7 iş günü (en fazla 15 iş günü)",
-      "30 gün (uzatılamaz)",
-      "10 iş günü (en fazla 20 iş günü)",
-      "60 gün (idari başvuru süresiyle aynı)"
+      "7 iş günü",
+      "10 iş günü",
+      "20 iş günü",
+      "30 iş günü"
     ],
     "aciklama": "4982 m.11 genel cevaplama süresini 15 iş günü, başka birim/kurum görüşü veya erişim gerektiren istisnai hâlleri 30 iş günü olarak belirler.",
     "maddeler": [
@@ -461,8 +481,9 @@
         "madde": "11"
       }
     ],
-    "guven": 77,
-    "pasif": true
+    "guven": 82,
+    "pasif": true,
+    "mevzuatAlinti": "Madde 11- Kurum ve kuruluşlar, başvuru üzerine istenen bilgi veya belgeye erişimi onbeş iş günü içinde sağlarlar. Ancak... otuz iş günü içinde sağlanır."
   },
   {
     "id": "ort-4982-02",
@@ -474,7 +495,7 @@
     "surum": "2025-08-20",
     "kaynak": "4982 s.K. m.13 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4982 sayılı Kanun m.13 uyarınca bilgi edinme başvurusu reddedilen kişi yargı yoluna başvurmadan önce kararın tebliğinden itibaren kaç gün içinde Bilgi Edinme Değerlendirme Kuruluna (BEDK) itiraz edebilir?",
+    "soru": "**4982 sayılı Bilgi Edinme Hakkı Kanunu’na göre, bilgi edinme başvurusu reddedilen kişi yargı yoluna başvurmadan önce kararın tebliğinden itibaren kaç gün içinde Bilgi Edinme Değerlendirme Kuruluna itiraz edebilir?**",
     "dogru": [
       "15 gün"
     ],
@@ -482,7 +503,8 @@
       "7 gün",
       "10 gün",
       "30 gün",
-      "60 gün"
+      "60 gün",
+      "15 iş günü"
     ],
     "aciklama": "m.13 gereğince ret kararının tebliğinden itibaren 15 gün içinde BEDK'ya itiraz edilebilir; itiraz süresi içinde idari yargıda dava açma süresi durur.",
     "maddeler": [
@@ -491,7 +513,8 @@
         "madde": "13"
       }
     ],
-    "guven": 90
+    "guven": 93,
+    "mevzuatAlinti": "Madde 13- Bilgi edinme istemi reddedilen başvuru sahibi, yargı yoluna başvurmadan önce kararın tebliğinden itibaren onbeş gün içinde Kurula itiraz edebilir."
   },
   {
     "id": "ort-3071-02",
@@ -503,10 +526,11 @@
     "surum": "2025-08-20",
     "kaynak": "3071 s.K. m.4–6 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.4 ve m.6 uyarınca incelenemeyecek dilekçeler arasında hangileri yer alır?",
+    "soru": "**3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m. 4 ve m. 6 uyarınca, incelenemeyecek dilekçeler arasında aşağıdakilerden hangisi yer alır?**",
     "dogru": [
       "Belli bir konuyu ihtiva etmeyenler ve yargı mercilerinin görevine giren konularla ilgili olanlar",
-      "Dilekçe sahibinin adı-soyadı, imzası ile iş veya ikametgâh adresini taşımayanlar"
+      "Dilekçe sahibinin adı-soyadı, imzası ile iş veya ikametgâh adresini taşımayanlar",
+      "Devam eden bir davada hâkimin karar vermesini talep edenler"
     ],
     "yanlis": [
       "Doğrudan TBMM Dilekçe Komisyonuna posta ile gönderilenler",
@@ -529,7 +553,8 @@
         "madde": "6"
       }
     ],
-    "guven": 90
+    "guven": 86,
+    "mevzuatAlinti": "3071 s.K. m. 6: Türkiye Büyük Millet Meclisine veya yetkili makamlara verilen veya gönderilen dilekçelerden; a) Belli bir konuyu ihtiva etmeyenler, b) Yargı mercilerinin görevine giren konularla ilgili olanlar, c) 4 üncü maddede gösterilen şartlardan herhangi birini taşımayanlar, İncelenemezler."
   },
   {
     "id": "adalet-dis-01",
@@ -537,23 +562,24 @@
     "bolum": "adalet:disiplin-yonetmeligi",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "Adalet Bakanlığı Disiplin Yön.",
+    "madde": "Adalet Bakanlığı Disiplin Yön. m.16–18, 35; 657 s.K. m.135",
     "surum": "2025-08-20",
     "kaynak": "Adalet Bakanlığı Disiplin Yön. (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23479&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23479&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Adalet Bakanlığı Disiplin Yönetmeliği uyarınca merkez ve taşra teşkilatında disiplin kurullarının kararlarına ve amirlerince verilen cezalara itiraz usulü bakımından hangisi DOĞRUDUR?",
+    "soru": "**Adalet Bakanlığı Disiplin Yönetmeliği ve 657 sayılı Kanun’a göre disiplin cezalarına itiraz usulüyle ilgili aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Disiplin amirlerince verilen uyarma, kınama ve aylıktan kesme cezalarına karşı disiplin kuruluna; kademe ilerlemesinin durdurulması cezasına karşı Yüksek Disiplin Kuruluna, kararın tebliğinden itibaren 7 gün içinde itiraz edilebilir"
+      "Uyarma, kınama ve aylıktan kesmeye karşı disiplin kuruluna, kademe durdurmaya karşı YDK’ya 7 gün içinde itiraz edilir."
     ],
     "yanlis": [
-      "Tüm disiplin cezalarına karşı itiraz süresi tebliğden itibaren 30 gündür",
-      "Uyarma ve kınama cezalarına karşı doğrudan Danıştay'a itiraz edilir, idari itiraz yolu yoktur",
-      "Disiplin amiri kendi verdiği cezaya yapılan itirazı tek başına yeniden karara bağlar",
-      "İtiraz mercileri kararı yalnızca memurun aleyhine ağırlaştırabilir"
+      "Disiplin amirleri ve kurullarınca verilen tüm disiplin cezalarına karşı itiraz süresi tebliğden itibaren 30 gündür.",
+      "Uyarma ve kınama cezalarına karşı doğrudan idari yargıya başvurulur; bu cezalara karşı idari itiraz yolu kapalıdır.",
+      "Disiplin amiri kendi verdiği disiplin cezasına yapılan itirazı tek başına yeniden inceleyip kesin karara bağlar.",
+      "İtiraz mercileri, itiraz üzerine inceledikleri disiplin cezasını memurun aleyhine olacak biçimde ağırlaştırabilir."
     ],
     "aciklama": "657 m.135 ve Adalet Bakanlığı Disiplin Yönetmeliği gereği itiraz süresi tebliğden itibaren 7 gündür; itiraz üzerine verilen ceza aleyhe değiştirilemez.",
-    "guven": 57,
-    "pasif": true
+    "guven": 74,
+    "pasif": true,
+    "mevzuatAlinti": "657 s.K. m.135: Disiplin amirleri tarafından verilen uyarma, kınama ve aylıktan kesme cezalarına karşı disiplin kuruluna, kademe ilerlemesinin durdurulması cezasına karşı yüksek disiplin kuruluna itiraz edilebilir. İtirazda süre, kararın ilgiliye tebliği tarihinden itibaren yedi gündür. 23479 m.35/1: ...tebliğinden itibaren yedi gündür."
   },
   {
     "id": "adalet-gys-01",
@@ -561,23 +587,24 @@
     "bolum": "adalet:gys-yonetmeligi",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "Adalet Personeli GYS ve ÜD Yön.",
+    "madde": "Adalet Bakanlığı GYS ve ÜD Yön. m. 15, m. 15/A, m. 15/B",
     "surum": "2025-08-20",
     "kaynak": "Adalet Personeli GYS ve ÜD Yön. (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9468&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9468&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Adalet Bakanlığı Personeli Görevde Yükselme ve Ünvan Değişikliği Yönetmeliği'ne göre yazılı ve sözlü sınav başarısı hesaplaması nasıldır?",
+    "soru": "**Adalet Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği’ne göre, yazılı ve sözlü sınav başarısı hesaplaması nasıldır?**",
     "dogru": [
-      "Yazılı sınavda 100 tam puan üzerinden belirlenen baraj puanını (60 ve üzeri) alan adaylardan en yüksek puan alandan başlayarak ilan edilen kadro sayısının belirli katı sözlü sınava alınır; nihai başarı puanı yazılı ve sözlü sınav puanlarının aritmetik ortalamasıdır"
+      "Yazılı sınavda en az 60 alanlardan kadro sayısının 1,5 katı sözlüye alınır; nihai puan yazılı ve sözlünün aritmetik ortalamasıdır."
     ],
     "yanlis": [
-      "Yalnızca yazılı sınav puanına göre atama yapılır, sözlü sınav yapılmaz",
-      "Sözlü sınav barajı 40 puandır ve başarıya %20 etki eder",
-      "Ünvan değişikliği sınavına yalnızca lise mezunları başvurabilir",
-      "Yazılı puanın %90'ı ile sözlü puanın %10'u toplanır"
+      "Yazılı sınavda en az 70 alanların tamamı doğrudan atanır; sözlü sınav uygulaması görevde yükselme sürecinde yapılmaz.",
+      "Sözlü sınav barajı 60 puandır ve nihai başarı puanı yazılı puanının %60'ı ile sözlü puanının %40'ı toplanarak hesaplanır.",
+      "Yazılı sınavda en az 60 alanlardan kadro sayısının beş katı sözlüye alınır; nihai puan yazılı sınav puanının %70'i ile belirlenir.",
+      "Sözlü sınavda en az 70 alan adaylar arasında nihai başarı puanı, sözlü sınav puanının iki katı esas alınarak sıralanır."
     ],
     "aciklama": "Yönetmelik kapsamında yazılı + sözlü sınav barajı ve aritmetik ortalama esasıyla başarı sıralaması oluşturulur.",
-    "guven": 61,
-    "pasif": true
+    "guven": 70,
+    "pasif": true,
+    "mevzuatAlinti": "m. 15: Sınav yüz tam puan üzerinden değerlendirilir ve en az altmış puan alanlar başarılı sayılır. m. 15/A: ...ilan edilen kadro sayısının bir buçuk katı aday sözlü sınava alınır... yetmiş ve üzeri puan alanlar başarılı sayılır. m. 15/B: Başarı puanı yazılı ve sözlü sınav puanlarının aritmetik ortalaması esas alınmak suretiyle tespit edilir."
   },
   {
     "id": "adalet-ata-01",
@@ -585,23 +612,24 @@
     "bolum": "adalet:sinav-atama-nakil",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "Adalet Memur Sınav, Atama ve Nakil Yön.",
+    "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m.22, m.24",
     "surum": "2025-08-20",
     "kaynak": "Adalet Memur Sınav, Atama ve Nakil Yön. (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği uyarınca zabıt kâtibi ve mübaşir gibi kadrolara ilk defa atanacaklarda aranan genel/özel şartlar ve nakil esasları bakımından hangisi doğrudur?",
+    "soru": "**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre zabıt kâtibi ve mübaşir gibi kadrolara ilk defa atama ve nakil esasları bakımından aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "İsteğe bağlı yer değiştirme (nakil) için kural olarak bulunulan görev yerinde yönetmelikte öngörülen asgari hizmet süresini tamamlamış olma şartı aranır; sağlık, aile birliği ve can güvenliği gibi mazeret durumları ayrıca değerlendirilir"
+      "İsteğe bağlı nakilde görev yerinde asgari hizmet süresini tamamlama şartı aranır; sağlık, aile birliği ve can güvenliği mazeretleri bunun istisnasıdır."
     ],
     "yanlis": [
-      "Göreve başlanan ilk hafta herhangi bir mazeret aranmaksızın her ile nakil yapılabilir",
-      "Sınav ilanı olmadan yalnızca sözlü başvuru ile zabıt kâtibi ataması yapılır",
-      "Bölge ve hizmet puanı sistemi yalnızca hâkimler için olup yazı işleri personelinde hiç uygulanmaz",
-      "Uygulamalı klavye sınavında 3 dakikada en fazla 50 kelime yazmak yeterlidir"
+      "Göreve başlanan ilk hafta içinde herhangi bir mazeret şartı aranmaksızın her ile isteğe bağlı nakil talebinde bulunulabilir.",
+      "Sınav ilanı yapılmaksızın komisyon başkanının teklifi ve sözlü başvuru üzerine zabıt kâtibi kadrosuna doğrudan atama yapılır.",
+      "Bölge ve hizmet puanı sistemi adlî ve idarî yargıdaki yazı işleri personeli ile zabıt kâtipleri hakkında uygulanmaz.",
+      "Zabıt kâtibi uygulamalı klavye sınavında üç dakikada yanlışsız ve tekrarsız en az elli kelime yazmak yeterli sayılır."
     ],
     "aciklama": "Memur Sınav, Atama ve Nakil Yönetmeliği ilk atama şartlarını (zabıt kâtibinde en az 90 doğru kelime barajı dahil) ve nakil için zorunlu asgari çalışma ile mazeret istisnalarını düzenler.",
-    "guven": 61,
-    "pasif": true
+    "guven": 74,
+    "pasif": true,
+    "mevzuatAlinti": "m.22: Görev yaptıkları adalet komisyonları yetki alanı içerisinde en az iki yıl hizmet etmiş olmaları... gerekir. m.24: sağlık, aile birliği ve can güvenliği mazeretlerini belgelendirmeleri halinde 22 nci ve 22/C maddelerindeki şartlar aranmaksızın istekleri üzerine naklen atanabilirler."
   },
   {
     "id": "harc-492-01",
@@ -613,9 +641,9 @@
     "surum": "2025-08-20",
     "kaynak": "492 s.K. 1. ve 3. Kısım (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "492 sayılı Harçlar Kanunu'nun Birinci Kısmında düzenlenen yargı harçlarından 'başvurma harcı' ve 'karar ve ilam harcı' hakkında hangisi DOĞRUDUR?",
+    "soru": "**492 sayılı Harçlar Kanunu'nun Birinci Kısmında düzenlenen yargı harçlarından \"başvurma harcı\" ve \"karar ve ilam harcı\" hakkında aşağıdakilerden hangisi __doğrudur__?**",
     "dogru": [
-      "Dava açılırken veya davaya müdahale edilirken maktu başvurma harcı peşin alınır; nispi karar ve ilam harcının dörtte biri peşin, geri kalanı kararın tebliğinden itibaren 1 ay içinde ödenir"
+      "Maktu başvurma harcı peşin alınır; kural olarak nispi karar ve ilam harcının dörtte biri peşin, kalanı kararın tebliğinden itibaren 1 ay içinde ödenir"
     ],
     "yanlis": [
       "Nispi karar ve ilam harcının tamamı hiçbir istisna olmadan dava açılırken peşin alınır",
@@ -625,7 +653,18 @@
     ],
     "aciklama": "492 m.27–28 gereğince maktu harçlar peşin, nispi karar/ilam harcının 1/4'ü peşin kalan 3/4'ü kararın tebliğinden itibaren 1 ay içinde ödenir.",
     "guven": 76,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 27 – (1) sayılı tarifede yazılı maktu harçlar ilgili bulunduğu işlemin yapılmasından önce peşin olarak ödenir. Madde 28 – a) Karar ve ilam harçlarının dörtte biri peşin, geri kalanı kararın tebliğinden itibaren bir ay içinde ödenir.",
+    "maddeler": [
+      {
+        "kanun": "492",
+        "madde": "27"
+      },
+      {
+        "kanun": "492",
+        "madde": "28"
+      }
+    ]
   },
   {
     "id": "adli-yi-01",
@@ -633,24 +672,26 @@
     "bolum": "adli:yazi-isleri-yonetmeligi",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "Adli Yargı Yazı İşleri Yön. m.5–35",
+    "madde": "Adli Yargı Yazı İşleri Yön. m.8/8, m.105/2, m.169/3",
     "surum": "2025-08-20",
     "kaynak": "Adli Yargı Yazı İşleri Yön. m.5–35 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik uyarınca Yazı İşleri Müdürünün görev ve yetkileri arasında hangileri yer alır?",
+    "soru": "**Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik’e göre aşağıdakilerden hangisi yazı işleri müdürünün görev ve yetkileri arasında yer alır?**",
     "dogru": [
-      "Kalem personelinin iş dağılımını ve çalışma düzenini sağlamak, fiziki ve UYAP kayıtlarını denetlemek, harç/masraf ve emanet işlemlerinin usulünce yürütülmesini gözetmek",
-      "Mübaşir ve zabıt kâtiplerinin görevlerini zamanında yapmalarını takip etmek ve eksik görülen hususları hâkim veya Cumhuriyet başsavcısına bildirmek"
+      "Kalem personeli arasında iş bölümü yapmak ve hizmetleri denetlemek",
+      "Harç hesaplanması, tahsil müzekkereleri ve kesinleştirme işlemlerini yapmak",
+      "Suç Eşyası Yönetmeliği uyarınca kıymetli evrak ve eşyanın muhafazasını sağlamak"
     ],
     "yanlis": [
-      "Ceza davalarında beraat veya mahkûmiyet hükmünü tek başına vermek",
-      "Avukatlar hakkında baro disiplin cezası uygulamak",
-      "Dosya tarafı olan kişilerin yakalama emrini re'sen düzenlemek",
-      "Adliye binasının tüm mülki amirliğini valilik yerine üstlenmek"
+      "Ceza davalarında beraat veya mahkûmiyet hükmünü tek başına kurmak",
+      "Avukatlar hakkında görevleri nedeniyle baro disiplin cezası vermek",
+      "Dosya tarafı olan kişiler hakkında resen yakalama emri düzenlemek",
+      "Adliye binasının mülki amirliğini valilik yerine doğrudan üstlenmek"
     ],
     "aciklama": "Adli Yargı Yazı İşleri Yönetmeliği yazı işleri müdürünü kalemin düzenli işleyişi, tebligat/harç/arşiv ve UYAP veri doğruluğunun yönetiminden sorumlu kılar.",
-    "guven": 70,
-    "pasif": true
+    "guven": 76,
+    "pasif": true,
+    "mevzuatAlinti": "Adli Yargı Yazı İşleri Yön. m.105/2 & m.169/3: Yazı işleri müdürünün görev ve sorumlulukları: Yazı işleri hizmetlerinin yürütülmesini sağlamak ve denetlemek; Zabıt kâtibi, mübaşir, hizmetli ve diğer görevliler arasında iş bölümü yapmak; Harcın hesaplanması ve tahsili ile yargılama gideri müzekkerelerini yazmak; Kesinleştirme işlemlerini yapmak; Kıymetli evrak ve değerli eşyanın uygun yerde muhafazasını sağlamak."
   },
   {
     "id": "idari-yi-01",
@@ -658,23 +699,24 @@
     "bolum": "idari:yazi-isleri-yonetmeligi",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "İdari Yargı Yazı İşleri Yön.",
+    "madde": "İdari Yargı Yazı İşleri Yön. m. 62",
     "surum": "2025-08-20",
     "kaynak": "İdari Yargı Yazı İşleri Yön. (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Bölge İdare, İdare ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Yönetmeliği uyarınca dava dilekçelerinin UYAP ve defter kaydı hakkında hangisi doğrudur?",
+    "soru": "**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik’e göre dava dilekçelerinin UYAP ve esas kaydı hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Fiziki veya UYAP üzerinden gelen dava dilekçeleri esas defterine/kaydına gecikmeksizin işlenir, alındı belgesi (kayıt örneği) verilir ve dosyanın tüm aşamaları UYAP üzerinden izlenir"
+      "Dilekçeler harç ve posta ücreti tahsil edildikten sonra tevzi edilip esas kaydından numara alır ve başvuru sahibine tevzi formu verilir."
     ],
     "yanlis": [
-      "İdare mahkemelerinde dilekçe yalnız posta ile gönderilebilir, UYAP'tan açılamaz",
+      "İdare ve vergi mahkemelerinde dava dilekçeleri fiziki ortamda teslim edilir; UYAP üzerinden elektronik imza ile dava açılamaz.",
       "Vergi davalarında harç makbuzu dosya sonuna kadar saklanmaz, doğrudan imha edilir",
-      "Esas kaydı yalnız ay sonunda toplu olarak yapılır",
+      "Mahkemeye sunulan dava dilekçelerinin esas kaydı işlem yoğunluğuna göre ay sonunda toplu olarak sisteme işlenir.",
       "Mübaşir bulunmayan mahkemede dilekçeler hiç kaydedilmez"
     ],
     "aciklama": "İdari Yargı Yazı İşleri Yönetmeliği gelen dilekçelerin derhâl kaydedilmesini, UYAP ortamında işlenmesini ve taraflara kayıt belgesi verilmesini düzenler.",
-    "guven": 61,
-    "pasif": true
+    "guven": 73,
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 62 – (3) Tevzi işlemi tamamlandığında, dosya hangi mahkemeye gönderilmiş ise o mahkemenin esas kaydından numara alır ve sistem tarafından aynı anda tevzi formu düzenlenir. (5) Dava, dava dilekçesinin harç ve posta ücreti yatırılarak UYAP’a kaydedildiği tarihte açılmış sayılır."
   },
   {
     "id": "cmk-ek-01",
@@ -694,7 +736,8 @@
       "48 saat (yol için zorunlu süre en fazla 24 saat)",
       "12 saat (yol için zorunlu süre en fazla 6 saat)",
       "36 saat (yol için zorunlu süre sınırlandırılmamıştır)",
-      "72 saat (yalnız sulh ceza hâkimi izniyle)"
+      "72 saat (yol için zorunlu süre en fazla 24 saat)",
+      "24 saat (yol için zorunlu süre en fazla 24 saat)"
     ],
     "aciklama": "CMK m.91/1 açıkça bireysel suçlarda 24 saatlik gözaltı sınırı ile en fazla 12 saatlik zorunlu yol süresini öngörür (toplu suçlarda savcı yazılı emriyle her defasında 1 günü geçmemek üzere 3 gün uzatılabilir).",
     "maddeler": [
@@ -707,7 +750,8 @@
         "madde": "91"
       }
     ],
-    "guven": 93
+    "guven": 93,
+    "mevzuatAlinti": "5271 s.K. m.91/1: Gözaltı süresi, yakalama yerine en yakın hâkim veya mahkemeye gönderilmesi için zorunlu süre hariç, yakalama anından itibaren yirmidört saati geçemez. Yakalama yerine en yakın hâkim veya mahkemeye gönderilme için zorunlu süre oniki saatten fazla olamaz."
   },
   {
     "id": "cmk-ek-02",
@@ -721,13 +765,13 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "soru": "5271 sayılı CMK m.119 uyarınca konutta, işyerinde ve kamuya açık olmayan kapalı alanlarda arama emri vermeye yetkili merciler kimlerdir?",
     "dogru": [
-      "Hâkim kararı veya gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının yazılı emri (kolluk amiri konutta arama emri veremez)"
+      "Hâkim kararı veya gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının yazılı emri"
     ],
     "yanlis": [
-      "Gecikmesinde sakınca bulunan hâllerde doğrudan polis karakol amirinin sözlü emri",
-      "Yalnızca mülki idare amirinin yazılı emri",
-      "Hâkim kararı olmaksızın yazı işleri müdürünün yazılı emri",
-      "Kolluk amirinin konutlarda yazılı arama emri verme yetkisi savcı ile eşittir"
+      "Hâkim kararı veya gecikmesinde sakınca bulunan hâllerde kolluk amirinin yazılı emri",
+      "Cumhuriyet savcısının sözlü talimatı veya mülki idare amirinin yazılı emri",
+      "Cumhuriyet savcısının istemi üzerine adalet komisyonu başkanının yazılı emri",
+      "Soruşturmayı yürüten adlî kolluk görevlisinin kendi tutanağı ile yazılı kararı"
     ],
     "aciklama": "CMK m.119/1: Konutta, işyerinde ve kamuya açık olmayan kapalı alanlarda arama yalnız hâkim kararıyla veya gecikmede sakınca hâlinde Cumhuriyet savcısının yazılı emriyle yapılabilir; kolluk amiri emri konutu kapsamaz.",
     "maddeler": [
@@ -736,7 +780,8 @@
         "madde": "119"
       }
     ],
-    "guven": 88
+    "guven": 88,
+    "mevzuatAlinti": "5271 s.K. m.119/1: Ancak, konutta, işyerinde ve kamuya açık olmayan kapalı alanlarda arama, hâkim kararı veya gecikmesinde sakınca bulunan hallerde Cumhuriyet savcısının yazılı emri ile yapılabilir."
   },
   {
     "id": "hmk-ek-01",
@@ -750,13 +795,13 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "soru": "6100 sayılı HMK m.127 uyarınca yazılı yargılama usulünde davaya cevap süresi, dava dilekçesinin davalıya tebliğinden itibaren kaç haftadır?",
     "dogru": [
-      "İki hafta (durum ve koşullara göre en çok bir ayı geçmemek üzere ek süre verilebilir)"
+      "İki hafta"
     ],
     "yanlis": [
       "Bir hafta",
       "On gün",
       "Üç hafta",
-      "Otuz gün (ek süre verilemez)"
+      "Bir ay"
     ],
     "aciklama": "HMK m.127 cevap süresini iki hafta olarak belirler; zamanında talep edilirse ve koşulları varsa bir defaya mahsus en fazla 1 ay ek cevap süresi verilebilir.",
     "maddeler": [
@@ -770,7 +815,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 127- (1) Cevap dilekçesini verme süresi, dava dilekçesinin davalıya tebliğinden itibaren iki haftadır. Ancak, durum ve koşullara göre cevap dilekçesinin bu süre içinde hazırlanmasının çok zor yahut imkânsız olduğu durumlarda, yine bu süre zarfında mahkemeye başvuran davalıya, cevap süresinin bitiminden itibaren işlemeye başlamak, bir defaya mahsus olmak ve bir ayı geçmemek üzere ek bir süre verilebilir."
   },
   {
     "id": "iyuk-ek-01",
@@ -782,15 +828,15 @@
     "surum": "2025-08-20",
     "kaynak": "2577 s.K. İYUK m.7 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "2577 sayılı İdari Yargılama Usulü Kanunu m.7'ye göre özel kanunlarında ayrı süre gösterilmeyen hâllerde genel dava açma süresi Danıştay ve idare mahkemelerinde ile vergi mahkemelerinde sırasıyla kaç gündür?",
+    "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre, özel kanunlarında ayrı süre gösterilmeyen hâllerde genel dava açma süresi Danıştay ve idare mahkemelerinde - - - - gün, vergi mahkemelerinde ise - - - - gündür.\n**Bu hükümde boş bırakılan yerlere aşağıdakilerden hangisi __sırasıyla__ getirilmelidir?**",
     "dogru": [
-      "Danıştay ve idare mahkemelerinde 60 gün, vergi mahkemelerinde 30 gün"
+      "altmış - otuz"
     ],
     "yanlis": [
-      "Her ikisinde de 30 gün",
-      "İdare mahkemelerinde 30 gün, vergi mahkemelerinde 60 gün",
-      "Danıştay'da 90 gün, idare mahkemelerinde 15 gün",
-      "Her ikisinde de 15 gün"
+      "otuz - otuz",
+      "otuz - altmış",
+      "doksan - on beş",
+      "on beş - on beş"
     ],
     "aciklama": "İYUK m.7/1 uyarınca özel süre öngörülmedikçe Danıştay ve idare mahkemelerinde 60 gün, vergi mahkemelerinde 30 gün içinde dava açılır.",
     "maddeler": [
@@ -799,8 +845,9 @@
         "madde": "7"
       }
     ],
-    "guven": 84,
-    "pasif": true
+    "guven": 81,
+    "pasif": true,
+    "mevzuatAlinti": "Madde 7 – 1. Dava açma süresi, özel kanunlarında ayrı süre gösterilmeyen hallerde Danıştayda ve idare mahkemelerinde altmış ve vergi mahkemelerinde otuz gündür."
   },
   {
     "id": "iyuk-ek-02",
@@ -812,17 +859,17 @@
     "surum": "2025-08-20",
     "kaynak": "2577 s.K. İYUK m.27 & m.45 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "2577 sayılı İYUK m.27 ve m.45 uyarınca idari yargıda yürütmenin durdurulması (YD) kararı verilmesinin iki temel şartı ve istinaf başvuru süresi nedir?",
+    "soru": "**2577 sayılı İdari Yargılama Usulü Kanunu’na göre, yürütmenin durdurulması kararı verilmesinin iki temel şartı ve genel istinaf başvuru süresi aşağıdakilerden hangisidir?**",
     "dogru": [
-      "İdari işlemin uygulanması hâlinde telafisi güç veya imkânsız zararların doğması VE idari işlemin açıkça hukuka aykırı olması şartlarının birlikte gerçekleşmesi gerekir; istinaf başvuru süresi kararın tebliğinden itibaren 30 gündür"
+      "Telafisi güç veya imkânsız zarar doğması ve açıkça hukuka aykırılık şartlarının birlikte gerçekleşmesi; istinaf süresi 30 gündür"
     ],
     "yanlis": [
-      "Tek başına idari işlemin hukuka aykırı olması yeterlidir; zarar şartı aranmaz; istinaf süresi 15 gündür",
-      "YD kararına karşı itiraz süresi 30 gündür ve Danıştay'a yapılır",
-      "İdari işlem hakkında dava açılması kendiliğinden yürütmeyi durdurur",
-      "İstinaf başvuru süresi tüm davalarda 10 gündür"
+      "İşlemin yalnızca hukuka aykırı olması yeterli olup zarar şartı aranmaz; istinaf süresi 15 gündür",
+      "Yalnızca telafisi güç zarar doğması yeterli olup açık hukuka aykırılık aranmaz; istinaf süresi 30 gündür",
+      "İşlemin açıkça hukuka aykırı olması veya zarar doğmasından birinin bulunması yeterlidir; istinaf süresi 10 gündür",
+      "Dava açılması kendiliğinden yürütmeyi durdurur; istinaf başvurusu 7 gün içinde doğrudan Danıştaya yapılır"
     ],
-    "aciklama": "İYUK m.27/2 yürütmenin durdurulması için iki şartın birlikte gerçekleşmesini (açık hukuka aykırılık + telafisi güç zarar) arar; m.45 istinaf süresini 30 gün (YD itirazını 7 gün) olarak düzenler.",
+    "aciklama": "İYUK m. 27/2 yürütmenin durdurulması için telafisi güç veya imkânsız zarar doğması ve işlemin açıkça hukuka aykırı olması şartlarının birlikte gerçekleşmesini arar. Genel istinaf süresi m. 45/1 uyarınca tebliğden itibaren 30 gündür (YD kararına itiraz ise m. 27/7 uyarınca 7 gündür).",
     "maddeler": [
       {
         "kanun": "2577",
@@ -833,8 +880,9 @@
         "madde": "45"
       }
     ],
-    "guven": 66,
-    "pasif": true
+    "guven": 71,
+    "pasif": true,
+    "mevzuatAlinti": "m. 27/2: ...idari işlemin uygulanması halinde telafisi güç veya imkânsız zararların doğması ve idari işlemin açıkça hukuka aykırı olması şartlarının birlikte gerçekleşmesi durumunda... m. 45/1: ...kararın tebliğinden itibaren otuz gün içinde istinaf yoluna başvurulabilir."
   },
   {
     "id": "infaz-ek-01",
@@ -842,16 +890,16 @@
     "bolum": "5275:infaz",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "5275 s.K. m.17 & m.47",
+    "madde": "5275 s.K. m.17",
     "surum": "2025-08-20",
     "kaynak": "5275 s.K. m.17 & m.47 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "soru": "5275 sayılı CGTİHK m.17'ye göre hükümlünün istemiyle hapis cezasının infazının ertelenmesi sınırı ve en çok kaç kez uygulanabileceği hakkında hangisi doğrudur?",
     "dogru": [
-      "Kasten işlenen suçlarda 3 yıl, taksirle işlenen suçlarda 5 yıl veya daha az süreli hapis cezalarının infazı çağrı üzerine gelen hükümlünün istemiyle Cumhuriyet başsavcılığınca her defasında 1 yılı geçmemek üzere en fazla 2 kez ertelenebilir"
+      "Kasten 3 yıl, taksirle 5 yıl ve altı cezalar her defasında en fazla 1 yıl olmak üzere en çok 2 kez ertelenir."
     ],
     "yanlis": [
-      "Tüm suçlarda 10 yıla kadar olan cezalar süresiz ertelenebilir",
+      "Kasten 5 yıl, taksirle 3 yıl ve altı cezalar her defasında en fazla 1 yıl olmak üzere en çok 2 kez ertelenir.",
       "Erteleme süresi her defasında 2 yıl ve en fazla 3 kez uygulanabilir",
       "Taksirli suçlarda erteleme sınırı 1 yıldır",
       "İnfazı erteleme kararını yalnızca kurum müdürü sözlü olarak verir"
@@ -867,8 +915,9 @@
         "madde": "47"
       }
     ],
-    "guven": 42,
-    "pasif": true
+    "guven": 74,
+    "pasif": true,
+    "mevzuatAlinti": "5275 s.K. m.17/1-2: Kasten işlenen suçlarda üç yıl, taksirle işlenen suçlarda ise beş yıl veya daha az süreli hapis cezalarının infazı, çağrı üzerine gelen hükümlünün istemi üzerine, Cumhuriyet Başsavcılığınca ertelenebilir. Erteleme, her defasında bir yılı geçmemek üzere en fazla iki kez uygulanabilir."
   },
   {
     "id": "ihale-4734-01",
@@ -880,13 +929,13 @@
     "surum": "2025-08-20",
     "kaynak": "4734 s.K. m.18–21 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4734 sayılı Kamu İhale Kanunu m.18'e göre idarelerce mal veya hizmet alımları ile yapım işlerinin ihalelerinde uygulanan temel ihale usulleri hangileridir?",
+    "soru": "**4734 sayılı Kamu İhale Kanunu m. 18’e göre, idarelerce mal veya hizmet alımları ile yapım işlerinin ihalelerinde uygulanan ihale usulleri aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Açık ihale usulü, belli istekliler arasında ihale usulü ve pazarlık usulü (doğrudan temin ihale usulü değil bir alım yöntemidir)"
+      "Açık ihale usulü, belli istekliler arasında ihale usulü ve pazarlık usulü"
     ],
     "yanlis": [
       "Açık ihale, kapalı eksiltme ve doğrudan teklif",
-      "Yalnızca doğrudan temin ve pazarlık",
+      "Açık ihale usulü, doğrudan temin ve pazarlık usulü",
       "Açık artırma, kura usulü ve pazarlık",
       "İhale komisyonu takdir usulü ve açık ihale"
     ],
@@ -909,8 +958,9 @@
         "madde": "21"
       }
     ],
-    "guven": 77,
-    "pasif": true
+    "guven": 81,
+    "pasif": true,
+    "mevzuatAlinti": "Madde 18- İdarelerce mal veya hizmet alımları ile yapım işlerinin ihalelerinde aşağıdaki usullerden biri uygulanır: a) Açık ihale usulü. b) Belli istekliler arasında ihale usulü. c) Pazarlık usulü."
   },
   {
     "id": "ihale-4735-01",
@@ -924,10 +974,10 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m.4 uyarınca sözleşmeye ilişkin temel ilke aşağıdakilerden hangisidir?",
     "dogru": [
-      "İhale dokümanında yer alan şartlara aykırı hükümlere yer verilemez; yönetmelikte belirtilen hâller dışında sözleşme hükümlerinde değişiklik yapılamaz ve sözleşmenin tarafları eşit hak ve yükümlülüklere sahiptir"
+      "İhale dokümanına aykırı hüküm konulamaz; bu Kanunda belirtilen hâller dışında sözleşmede değişiklik yapılamaz ve taraflar eşit hak ve yükümlülüklere sahiptir"
     ],
     "yanlis": [
-      "Sözleşme imzalandıktan sonra idare tek taraflı olarak yüklenici bedelini yarıya düşürebilir",
+      "Sözleşme imzalandıktan sonra idare, hizmetin kapsamını ve sözleşme bedelini yüklenicinin onayı olmaksızın tek taraflı indirebilir",
       "Yüklenici işi tamamını başkasına bildirim yapmadan serbestçe devredebilir",
       "Sözleşmede fiyat farkı hükümleri hiçbir zaman yer alamaz",
       "Sözleşme yazılı yapılmak zorunda değildir"
@@ -935,36 +985,13 @@
     "aciklama": "4735 m.4 tarafların eşitliğini, ihale dokümanına bağlılığı ve tip sözleşme disiplinini düzenler.",
     "maddeler": [
       {
-        "kanun": "4734",
+        "kanun": "4735",
         "madde": "4"
-      },
-      {
-        "kanun": "4734",
-        "madde": "5"
-      },
-      {
-        "kanun": "4734",
-        "madde": "6"
-      },
-      {
-        "kanun": "4734",
-        "madde": "7"
-      },
-      {
-        "kanun": "4734",
-        "madde": "8"
-      },
-      {
-        "kanun": "4734",
-        "madde": "9"
-      },
-      {
-        "kanun": "4734",
-        "madde": "10"
       }
     ],
     "guven": 48,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 4- Bu Kanuna göre düzenlenecek sözleşmelerde, ihale dokümanında yer alan şartlara aykırı hükümlere yer verilemez. Bu Kanunda belirtilen haller dışında sözleşme hükümlerinde değişiklik yapılamaz ve ek sözleşme düzenlenemez. Bu Kanun kapsamında yapılan kamu sözleşmelerinin tarafları, sözleşme hükümlerinin uygulanmasında eşit hak ve yükümlülüklere sahiptir."
   },
   {
     "id": "harcirah-6245-01",
@@ -972,23 +999,24 @@
     "bolum": "6245:harcirah",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "6245 s.K. m.3–46",
+    "madde": "6245 s.K. m. 3/a, m. 5",
     "surum": "2025-08-20",
     "kaynak": "6245 s.K. m.3–46 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "6245 sayılı Harcırah Kanunu'na göre harcırahın unsurları arasında yer alan kalemler hangileridir?",
+    "soru": "**6245 sayılı Harcırah Kanunu’na göre harcırahın unsurları aşağıdakilerden hangisinde doğru olarak verilmiştir?**",
     "dogru": [
-      "Yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafından biri, birkaçı veya tamamı"
+      "Yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafı"
     ],
     "yanlis": [
-      "Yalnızca yakıt fişi ve otel faturası",
-      "Yıllık izin ücreti ve fazla mesai karşılığı",
+      "Yol masrafı, konaklama bedeli, fazla çalışma ücreti ve makam tazminatı",
+      "Aile yardımı ödeneği, ek gösterge, kıdem aylığı ve tedavi gideri",
       "Memurun aylık taban maaşı ve ek göstergesi",
       "Kıdem tazminatı ve aile yardımı ödeneği"
     ],
     "aciklama": "6245 m.5 uyarınca harcırah; yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafından oluşur (işin ve görevin türüne göre biri veya birkaçı ödenir).",
-    "guven": 67,
-    "pasif": true
+    "guven": 82,
+    "pasif": true,
+    "mevzuatAlinti": "6245 s.K. m. 5 – Harcırah; yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafını ihtiva eder. İlgili, bu kanun hükümlerine göre bunlardan birine, birkaçına veya tamamına müstahak olabilir."
   },
   {
     "id": "adestek-01",
@@ -998,21 +1026,22 @@
     "tur": "madde",
     "madde": "Adli Destek ve Mağdur Hizm. Yön.",
     "surum": "2025-08-20",
-    "kaynak": "Adli Destek ve Mağdur Hizm. Yön. (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5)",
+    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38565&MevzuatTur=7&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
     "soru": "Adli Destek ve Mağdur Hizmetleri Yönetmeliği uyarınca adliyelerde kurulan Adli Destek ve Mağdur Hizmetleri Müdürlüklerinin (ADM) temel görevi nedir?",
     "dogru": [
-      "Suç mağdurları ile kırılgan gruplara (çocuk, kadın, engelli, yaşlı) adli süreç boyunca psiko-sosyal destek ve bilgilendirme sunmak, AGO işlemlerini koordine etmek ve çocuk teslimi/kişisel ilişki kararlarını çocuğun üstün yararını gözeterek yerine getirmek"
+      "Mağdurları hakları konusunda bilgilendirmek, kırılgan gruba psikososyal destek sunmak ve çocuk teslimi işlerini yürütmek"
     ],
     "yanlis": [
-      "Ceza yargılamasında iddianame düzenleyip kamu davası açmak",
-      "Şüpheliler hakkında tutuklama kararı vermek",
-      "İcra takiplerinde menkul haczi uygulamak",
-      "Noter onaylı kira sözleşmelerini düzenlemek"
+      "Soruşturma aşamasında iddianame düzenleyerek şüpheliler hakkında kamu davası açmak",
+      "Ceza yargılamasında şüpheliler hakkında tutuklama veya adli kontrol kararı vermek",
+      "İcra takiplerinde borçlunun taşınır ve taşınmaz malları üzerinde haciz uygulamak",
+      "Hukuk uyuşmazlıklarında taraflar arasında zorunlu arabuluculuk toplantısı yönetmek"
     ],
     "aciklama": "Adli Destek ve Mağdur Hizmetleri Müdürlükleri mağdur ve kırılgan gruplara destek, adli görüşme odaları (AGO) ve 5395 m.41/A kapsamında çocuk teslimi/kişisel ilişki işlemlerini yürütür.",
     "guven": 73,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 21 – (1) Müdürlüğün görevleri şunlardır: a) Mağdurları kendilerine tanınan haklar ve yardımlar konusunda bilgilendirmek ve yönlendirmek. b) Adli süreçte, kırılgan gruba yönelik destek hizmetlerini sunmak. c) Adli desteğe ihtiyaç duyanlara uygun müdahale programlarını uygulamak... g) Çocuk teslimi ve çocukla kişisel ilişki kurulmasına ilişkin ilam ve tedbir kararlarının yerine getirilmesine yönelik iş ve işlemleri yapmak."
   },
   {
     "id": "cbk63-01",
@@ -1020,19 +1049,19 @@
     "bolum": "63cbk:suctan-magdurlar",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "63 s. CBK m.1–11",
+    "madde": "63 s. CBK m.2, m.10",
     "surum": "2025-08-20",
     "kaynak": "63 s. CBK m.1–11 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
     "soru": "63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesi uyarınca suç mağdurlarına sunulan destek hizmetlerinin koordinasyonu merkezde hangi birimce yürütülür?",
     "dogru": [
-      "Adalet Bakanlığı Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (Hizmetlerin yürütülmesinde kurumlararası eşgüdüm)"
+      "Adalet Bakanlığı Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı"
     ],
     "yanlis": [
-      "Millî Eğitim Bakanlığı Rehberlik Dairesi",
-      "Türkiye Barolar Birliği İcra Kurulu",
-      "Jandarma Asayiş Daire Başkanlığı",
-      "Hazine ve Maliye Bakanlığı Vergi Denetim Kurulu"
+      "Adalet Bakanlığı Ceza İşleri Genel Müdürlüğü",
+      "Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü",
+      "Adalet Bakanlığı Mağdur Hakları ve İşbirliği Genel Müdürlüğü",
+      "Aile ve Sosyal Hizmetler Bakanlığı Kadının Statüsü Genel Müdürlüğü"
     ],
     "aciklama": "63 sayılı CBK mağdurların haklarını, bilgilendirme ve adli süreçte korunma hizmetlerinin Adalet Bakanlığı koordinasyonunda yürütülmesini düzenler.",
     "maddeler": [
@@ -1082,7 +1111,8 @@
       }
     ],
     "guven": 73,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 2- (1) c) Başkanlık: Adalet Bakanlığı Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığını... MADDE 10 - (1) Bu Cumhurbaşkanlığı Kararnamesinde yer alan ve Bakanlığın görev alanına giren iş ve işlemler, Başkanlık tarafından yerine getirilir."
   },
   {
     "id": "cocuk-5395-01",
@@ -1100,9 +1130,9 @@
     ],
     "yanlis": [
       "Gözaltı, tutuklama, adli kontrol, hücreye koyma ve sınır dışı",
-      "Hapis, adli para cezası, tazminat, kınama ve müsade",
+      "Danışmanlık, eğitim, bakım, denetim ve adli kontrol tedbirleri",
       "Haciz, rehin, ihtiyati tedbir, iflas ve tasfiye",
-      "Nakil, ihraç, aylıktan kesme ve uyarma"
+      "Gözetim, rehberlik, iyileştirme, barınma ve tutuklama tedbirleri"
     ],
     "aciklama": "5395 m.5/1 açıkça beş tedbiri sayar: danışmanlık, eğitim, bakım, sağlık ve barınma.",
     "maddeler": [
@@ -1111,7 +1141,8 @@
         "madde": "5"
       }
     ],
-    "guven": 90
+    "guven": 86,
+    "mevzuatAlinti": "5395 s.K. m.5/1: Koruyucu ve destekleyici tedbirler, çocuğun öncelikle kendi aile ortamında korunmasını sağlamaya yönelik danışmanlık, eğitim, bakım, sağlık ve barınma konularında alınacak tedbirlerdir."
   },
   {
     "id": "cocuk-5395-02",
@@ -1123,9 +1154,9 @@
     "surum": "2025-08-20",
     "kaynak": "5395 s.K. m.9 & m.41/A (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5395 sayılı Kanun m.9 (acil korunma) ve m.41/A (7343 s.K. ile eklenen çocuk teslimi) hakkında hangisi DOĞRUDUR?",
+    "soru": "**5395 sayılı Çocuk Koruma Kanunu’na göre, acil korunma kararı ve çocuk teslimi usulü hakkında aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Acil korunma gerektiren durumda Kurum çocuğun geldiği tarihten itibaren en geç 5 gün içinde çocuk hâkimine başvurur ve hâkim 3 gün içinde karar verir; çocuk teslimi ve kişisel ilişki kararları ise icra daireleri yerine Adli Destek ve Mağdur Hizmetleri Müdürlüklerince yerine getirilir"
+      "Acil korunma başvurusunda Kurum en geç 5 gün içinde çocuk hâkimine başvurur; çocuk teslimi kararları ise Adli Destek ve Mağdur Hizmetleri Müdürlüklerince yerine getirilir"
     ],
     "yanlis": [
       "Çocuk teslimi kararları hâlen icra müdürlükleri aracılığıyla haciz ücreti alınarak uygulanır",
@@ -1144,8 +1175,9 @@
         "madde": "41/a"
       }
     ],
-    "guven": 67,
-    "pasif": true
+    "guven": 80,
+    "pasif": true,
+    "mevzuatAlinti": "5395 s.K. m.9/1: ... Kurum tarafından çocuğun Kuruma geldiği tarihten itibaren en geç beş gün içinde çocuk hâkimine müracaat edilir. Hâkim tarafından, üç gün içinde talep hakkında karar verilir. m.41/A-1: ... Adalet Bakanlığınca kurulan adli destek ve mağdur hizmetleri müdürlüklerince bu Kısım hükümlerine göre yerine getirilir."
   },
   {
     "id": "aile-4787-01",
@@ -1157,7 +1189,7 @@
     "surum": "2025-08-20",
     "kaynak": "4787 s.K. m.4–5 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4787 sayılı Kanun m.5 uyarınca aile mahkemeleri bünyesinde görevlendirilen uzmanlar kimlerdir?",
+    "soru": "**4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun m.5 uyarınca aile mahkemeleri bünyesinde görevlendirilen uzmanlar aşağıdakilerden hangisidir?**",
     "dogru": [
       "Psikolog, pedagog ve sosyal çalışmacı"
     ],
@@ -1165,7 +1197,7 @@
       "Hukuk müşaviri, vergi denetmeni ve mübaşir",
       "Bilirkişi muhasebeci, noter ve icra memuru",
       "Mühendis, mimar ve tapu memuru",
-      "Yalnızca polis memuru ve infaz koruma görevlisi"
+      "Polis memuru, infaz koruma görevlisi ve zabıt kâtibi"
     ],
     "aciklama": "4787 m.5 aile mahkemelerine birer psikolog, pedagog ve sosyal çalışmacı atanmasını (veya kurumlarından görevlendirilmesini) öngörür.",
     "maddeler": [
@@ -1179,7 +1211,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 5- ... Adalet Bakanlığınca adliyelerde görevlendirilen psikolog, pedagog ve sosyal çalışmacılardan yararlanır."
   },
   {
     "id": "kadin-6284-01",
@@ -1193,13 +1226,13 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
     "soru": "6284 sayılı Kanun uyarınca tedbir kararının azami ilk süresi, itiraz süresi ve aykırılık hâlinde verilen zorlama hapsi sınırları nasıldır?",
     "dogru": [
-      "Tedbir kararı ilk defasında en çok 6 ay için verilir; itiraz tefhim veya tebliğden itibaren 2 hafta içinde aile mahkemesine yapılır; tedbire ilk aykırılıkta 3 günden 10 güne (tekrarında 15–30 gün, toplam en çok 6 ay) zorlama hapsi uygulanır"
+      "İlk defasında en çok 6 ay; itiraz tefhim veya tebliğden itibaren 2 hafta; zorlama hapsi ilk ihlalde 3–10 gün, tekrarında 15–30 gün ve toplamda en çok 6 aydır"
     ],
     "yanlis": [
-      "İlk defasında en fazla 1 yıl; itiraz 7 gün; zorlama hapsi 1–6 aydır",
-      "İlk defasında en çok 15 gün; itiraz yolu kapalıdır",
-      "Tedbir kararına aykırılıkta yalnızca 500 TL idari para cezası kesilir",
-      "Zorlama hapsi süresi tekrarlarında 5 yıla kadar çıkabilir"
+      "İlk defasında en çok 1 yıl; itiraz tefhim veya tebliğden itibaren 1 hafta; zorlama hapsi ilk ihlalde 3–10 gün, tekrarında 15–30 gün ve toplamda en çok 6 aydır",
+      "İlk defasında en çok 6 ay; itiraz tefhim veya tebliğden itibaren 1 hafta; zorlama hapsi ilk ihlalde 5–15 gün, tekrarında 15–30 gün ve toplamda en çok 1 yıldır",
+      "İlk defasında en çok 3 ay; itiraz tefhim veya tebliğden itibaren 2 hafta; zorlama hapsi ilk ihlalde 3–15 gün, tekrarında 15–45 gün ve toplamda en çok 6 aydır",
+      "İlk defasında en çok 6 ay; itiraz tefhim veya tebliğden itibaren 30 gün; zorlama hapsi ilk ihlalde 1–10 gün, tekrarında 10–30 gün ve toplamda en çok 3 aydır"
     ],
     "aciklama": "6284 m.8/2 (en çok 6 ay), m.9/1 (2 hafta itiraz) ve m.13/1-2 (ilk ihlal 3–10 gün, tekrar 15–30 gün, toplam max 6 ay) net anayasal koruma rejimi kurar.",
     "maddeler": [
@@ -1217,7 +1250,8 @@
       }
     ],
     "guven": 73,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 8 – (2) Tedbir kararı ilk defasında en çok altı ay için verilebilir. ... MADDE 9 – (1) ... tefhim veya tebliğ tarihinden itibaren iki hafta içinde ilgililer tarafından aile mahkemesine itiraz edilebilir. ... MADDE 13 – (1) ... üç günden on güne kadar zorlama hapsine tabi tutulur. (2) ... onbeş günden otuz güne kadardır. Ancak zorlama hapsinin toplam süresi altı ayı geçemez."
   },
   {
     "id": "guv-7126-01",
@@ -1225,19 +1259,19 @@
     "bolum": "7126:sivil-savunma",
     "seviye": "orta",
     "tur": "madde",
-    "madde": "7126 s.K. m.1–14",
+    "madde": "7126 s.K. m.1",
     "surum": "2025-08-20",
     "kaynak": "7126 s.K. m.1–14 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7126&MevzuatTur=1&MevzuatTertip=3)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7126&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7126 sayılı Sivil Savunma Kanunu'na göre sivil savunmanın temel amacı ve görev kapsamı nedir?",
+    "soru": "**7126 sayılı Sivil Savunma Kanunu’na göre sivil savunmanın temel amacı ve görev kapsamı nedir?**",
     "dogru": [
-      "Düşman taarruzlarına karşı halkın can ve mal kaybının en aza indirilmesi, hayati önem taşıyan resmî ve özel tesislerin korunması ve faaliyetlerinin devamının sağlanması ile tabii afetlerde ve büyük yangınlarda can ve mal kurtarma hizmetlerinin yürütülmesi"
+      "Düşman taarruzları, tabii afetler ve büyük yangınlara karşı halkın can ve mal kaybını en aza indirmek üzere alınan silahsız koruyucu ve kurtarıcı tedbirler"
     ],
     "yanlis": [
-      "Yalnızca adliye personeline maaş tahakkuk ettirilmesi",
-      "Sadece savaş zamanında sınır ötesi askerî harekât düzenlenmesi",
-      "Özel güvenlik şirketlerinin ticari kârlarının dağıtılması",
-      "Yalnızca meteoroloji verilerinin televizyondan sunulması"
+      "Savaş durumunda sınır ötesi askerî harekâtları planlamak ve birliklerin silahlı savunma görevlerini sevk etmek",
+      "Kamu kurumlarında görevli personelin barış dönemindeki mali özlük haklarını ve maaş tahakkuk işlemlerini yürütmek",
+      "Özel güvenlik şirketlerinin ticari faaliyetlerini denetlemek ve şirket kârlarının dağıtım esaslarını belirlemek",
+      "Meteorolojik hava tahmin verilerini derlemek ve yalnızca televizyon yayınları aracılığıyla kamuoyuna duyurmak"
     ],
     "aciklama": "7126 m.1 sivil savunmanın barışta ve savaşta can/mal koruma ve afet/kurtarma tedbirlerini tanımlar.",
     "maddeler": [
@@ -1299,7 +1333,8 @@
       }
     ],
     "guven": 68,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Sivil Savunma; düşman taarruzlarına, tabii afetlere ve büyük yangınlara karşı halkın can ve mal kaybının asgari hadde indirilmesi, hayati ehemmiyeti haiz her türlü resmi ve hususi tesis ve teşekküllerin korunması ve faaliyetlerinin idamesi için acil tamir ve ıslahı, savunma gayretlerinin sivil halk tarafından azami surette desteklenmesi ve cephe gerisi maneviyatının muhafazası maksadiyle alınacak her türlü silahsız koruyucu ve kurtarıcı tedbir ve faaliyetleri ihtiva eder."
   },
   {
     "id": "guv-5188-01",
@@ -1311,15 +1346,15 @@
     "surum": "2025-08-20",
     "kaynak": "5188 s.K. m.7 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5188 sayılı Özel Güvenlik Hizmetlerine Dair Kanun m.7'ye göre özel güvenlik görevlilerinin görev alanlarında sahip olduğu yetkiler arasında hangisi BULUNUR?",
+    "soru": "**5188 sayılı Özel Güvenlik Hizmetlerine Dair Kanun’un 7. maddesine göre aşağıdakilerden hangisi özel güvenlik görevlilerinin görev alanlarındaki yetkilerinden biridir?**",
     "dogru": [
-      "Koruma ve güvenliğini sağladıkları alanlara girmek isteyenleri duyarlı kapıdan geçirme, üstlerini dedektörle arama ve eşyaları X-ray cihazından geçirme; suçüstü hâlinde yakalama ve emanete alma"
+      "Görev alanına girmek isteyenleri duyarlı kapıdan geçirme ve üstlerini dedektörle arama"
     ],
     "yanlis": [
-      "Konutlarda Cumhuriyet savcısı olmadan arama kararı düzenleme",
-      "Şüphelileri 48 saat gözaltında tutup ifade alma",
-      "Mahkeme kaleminde dava dosyalarını karara bağlama",
-      "Haklarında tutuklama müzekkeresi kesme"
+      "Konutlarda Cumhuriyet savcısı kararı olmadan önleme araması kararı düzenleme",
+      "Yakaladığı şüphelileri kendi güvenlik noktasında 48 saat gözaltında tutma",
+      "Görev alanı dışındaki cadde ve sokaklarda genel trafik kimlik kontrolü yapma",
+      "Suç şüphelileri hakkında doğrudan tutuklama ve adlî kontrol müzekkeresi düzenleme"
     ],
     "aciklama": "5188 m.7 duyarlı kapı/X-ray/dedektör, kimlik sorma, emanete alma ve CMK m.90 suçüstü yakalama gibi sınırlı koruma yetkilerini sayar; adli gözaltı/soruşturma yapamazlar.",
     "maddeler": [
@@ -1328,8 +1363,9 @@
         "madde": "7"
       }
     ],
-    "guven": 67,
-    "pasif": true
+    "guven": 82,
+    "pasif": true,
+    "mevzuatAlinti": "Madde 7- Özel güvenlik görevlilerinin yetkileri şunlardır: a) Koruma ve güvenliğini sağladıkları alanlara girmek isteyenleri duyarlı kapıdan geçirme, bu kişilerin üstlerini dedektörle arama, eşyaları X-ray cihazından veya benzeri güvenlik sistemlerinden geçirme."
   },
   {
     "id": "guv-aram-01",
@@ -1337,19 +1373,19 @@
     "bolum": "adli:onleme-aramalari",
     "seviye": "zor",
     "tur": "madde",
-    "madde": "Adli ve Önleme Aramaları Yön. m.5–20",
+    "madde": "Adli ve Önleme Aramaları Yön. m.5, m.19",
     "surum": "2025-08-20",
     "kaynak": "Adli ve Önleme Aramaları Yön. m.5–20 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8206&MevzuatTur=7&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8206&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Adli ve Önleme Aramaları Yönetmeliği çerçevesinde 'adli arama' ile 'önleme araması' arasındaki temel fark nedir?",
+    "soru": "**Adlî ve Önleme Aramaları Yönetmeliği’ne göre, adlî arama ile önleme araması arasındaki temel fark aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Adli arama bir suç işlendiğine yönelik makul şüphe üzerine suç delillerinin elde edilmesi veya şüpheli/sanığın yakalanması için yapılırken; önleme araması millî güvenlik, kamu düzeni ve suç işlenmesinin önlenmesi amacıyla tehlikenin önlenmesi için (konut hariç kamuya açık alanlarda vb.) yapılır"
+      "Adlî arama işlenmiş bir suçun delil veya failini bulmak için; önleme araması ise suç işlenmesini ve tehlikeyi önlemek için yapılır."
     ],
     "yanlis": [
-      "Önleme araması yalnızca gece konut yatak odalarında yapılır",
-      "Adli arama için hiçbir şüphe veya yazılı emir gerekmez",
-      "Önleme araması yalnızca avukat bürolarında ve yazıhanelerde yapılabilir",
-      "İki arama türünde de kolluk görevlileri hiçbir yazılı karar olmadan ömür boyu arama yapar"
+      "Önleme araması konutlarda ve kamuya açık olmayan özel işyerlerinde uygulanır; adlî arama ise umuma açık alanlarla sınırlıdır.",
+      "Adlî arama için mülkî âmirin yazılı emri esas alınırken, önleme araması için mutlaka ağır ceza mahkemesi kararı gerekir.",
+      "Önleme araması suç işlendikten sonra delil toplamak için; adlî arama ise suç işlenmeden önce genel düzeni sağlamak için yapılır.",
+      "Her iki arama türünde de kolluk görevlileri yetkili merciin yazılı emri veya hâkim kararı olmaksızın konut araması yapabilir."
     ],
     "aciklama": "Adli ve Önleme Aramaları Yönetmeliği adli aramayı işlenmiş suçun delil/failine (makul şüphe), önleme aramasını ise suç işlenmeden tehlike önlemeye bağlar (m.19 gereği konut/yerleşim yerinde ve kamuya açık olmayan özel işyerlerinde önleme araması yapılamaz).",
     "maddeler": [
@@ -1418,7 +1454,8 @@
         "madde": "20"
       }
     ],
-    "guven": 55,
-    "pasif": true
+    "guven": 65,
+    "pasif": true,
+    "mevzuatAlinti": "m. 5: Adlî arama, bir suç işlemek... makul şüphesi altında bulunan kimsenin... yakalanması ve... delillerinin elde edilmesi için... yapılan araştırma işlemidir. m. 19: Önleme araması; millî güvenlik ve kamu düzeninin... korunması, suç işlenmesinin önlenmesi... amacıyla... yapılan arama işlemidir."
   }
 ]
