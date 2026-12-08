@@ -1,0 +1,185 @@
+{
+  "surum": "2026-12-06",
+  "aciklama": "Bu rapor kaynak satırı ile yayımlanan soru arasındaki izlenebilirliği ölçer. Konu üzerinden yeni soru üretilmesi, kaynak kaydına kimlik bağı yoksa o kaynak satırını tamamlanmış saymaz.",
+  "kaynaklar": {
+    "master": {
+      "yol": "D:\\Eski Soru Havuzu\\ADALET_BAKANLIGI_MASTER_SORULAR_FINAL_SORU_URETIMI_TAMAMLANDI.json",
+      "sha256": "4206976f2edda18e34933efcc259518038d7e4ae855c87436331b32c40f77a15"
+    },
+    "kamusinav": {
+      "yol": "D:\\Eski Soru Havuzu\\kamusinav_sorular.txt",
+      "sha256": "8829d668b8d732667875fba3f85d41b7637382cc2ba3a130647a028e92d7db04"
+    },
+    "sorular": {
+      "yol": "D:\\Eski Soru Havuzu\\sorular.txt",
+      "sha256": "2d6c9bc0923ee322b09e3b50dd392d18d43da3da49be2f0cff39642a5162b122"
+    }
+  },
+  "master": {
+    "toplam": 14473,
+    "durumlar": {
+      "aktif-havuza-aktarildi": 12997,
+      "guncel-mevzuatla-celisiyor": 103,
+      "kaynak-ve-icerik-denetimi-bekliyor": 1162,
+      "sistemde-tekrar": 211
+    },
+    "durumToplami": 14473,
+    "envanterTam": true,
+    "denetimBekleyen": 1162,
+    "aktifKaynakCevabiylaBirebirEslesen": 11476,
+    "aktifKaynakCevabiylaUyusmayan": 1521,
+    "tamamlandi": false
+  },
+  "kamusinav": {
+    "satir": 54464,
+    "tekil": 47776,
+    "tekrar": 6688,
+    "kaynakKimligi": 54464,
+    "kimlikleBaglananKaynak": 1001,
+    "aktifKimlikleBaglananKaynak": 757,
+    "aktifKokleBirebirEslesenSatir": 553,
+    "cevapDogrulamasiBekleyenKaynakKimligi": 53707,
+    "tamamlandi": false
+  },
+  "sorularTxt": {
+    "satir": 122851,
+    "tekil": 119174,
+    "tekrar": 3677,
+    "kategoriSayisi": 186,
+    "aktifKokleBirebirEslesenSatir": 148,
+    "enYogunKategoriler": [
+      {
+        "kategori": "Türkiye Cumhuriyeti Anayasası",
+        "adet": 3711
+      },
+      {
+        "kategori": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu ve ilgili mevzuat",
+        "adet": 3308
+      },
+      {
+        "kategori": "Genel Muhasebe, Muhasebe Uygulamaları ve Merkezi Yönetim Kapsamındaki Kamu İdareleri Hesap Planı",
+        "adet": 3271
+      },
+      {
+        "kategori": "4 sayılı Bakanlıklara Bağlı, İlgili, İlişkili Kurum ve Kuruluşlar ile Diğer Kurum ve Kuruluşların Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+        "adet": 3228
+      },
+      {
+        "kategori": "Türkçe dil bilgisi ve yazışma ile ilgili kurallar",
+        "adet": 2996
+      },
+      {
+        "kategori": "6100 sayılı Hukuk Muhakemeleri Kanunu",
+        "adet": 2645
+      },
+      {
+        "kategori": "4721 sayılı Türk Medeni Kanunu",
+        "adet": 2555
+      },
+      {
+        "kategori": "Atatürk ilkeleri ve inkılap tarihi",
+        "adet": 2542
+      },
+      {
+        "kategori": "2004 sayılı İcra ve İflâs Kanunu",
+        "adet": 2344
+      },
+      {
+        "kategori": "Merkezi Yönetim Muhasebe Yönetmeliği",
+        "adet": 2162
+      },
+      {
+        "kategori": "Sözel Mantık ve Analitik Düşünme",
+        "adet": 2115
+      },
+      {
+        "kategori": "5271 sayılı Ceza Muhakemesi Kanunu",
+        "adet": 2019
+      },
+      {
+        "kategori": "657 sayılı Devlet Memurları Kanunu",
+        "adet": 1881
+      },
+      {
+        "kategori": "5237 sayılı Türk Ceza Kanunu",
+        "adet": 1563
+      },
+      {
+        "kategori": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+        "adet": 1424
+      },
+      {
+        "kategori": "Genel kültür",
+        "adet": 1412
+      },
+      {
+        "kategori": "6102 sayılı Türk Ticaret Kanunu",
+        "adet": 1390
+      },
+      {
+        "kategori": "Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+        "adet": 1337
+      },
+      {
+        "kategori": "Genel Yönetim Muhasebe Yönetmeliği",
+        "adet": 1200
+      },
+      {
+        "kategori": "Türk idare sistemi",
+        "adet": 1189
+      },
+      {
+        "kategori": "Kamu Yönetimi (Türkiye’nin İdari Yapısı ve Türkiye’de Mahallî İdareler)",
+        "adet": 1184
+      },
+      {
+        "kategori": "Temel Yurttaşlık Bilgisi",
+        "adet": 1155
+      },
+      {
+        "kategori": "Kamu İhale Genel Tebliği",
+        "adet": 989
+      },
+      {
+        "kategori": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+        "adet": 914
+      },
+      {
+        "kategori": "6098 sayılı Türk Borçlar Kanunu (Genel Hükümler)",
+        "adet": 912
+      },
+      {
+        "kategori": "Halkla ilişkiler",
+        "adet": 911
+      },
+      {
+        "kategori": "298 sayılı Seçimlerin Temel Hükümleri ve Seçmen Kütükleri Hakkında Kanun",
+        "adet": 893
+      },
+      {
+        "kategori": "Denetimli Serbestlik Hizmetleri Yönetmeliği",
+        "adet": 889
+      },
+      {
+        "kategori": "Ceza İnfaz Kurumlarının Yönetimi ile Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Yönetmelik",
+        "adet": 881
+      },
+      {
+        "kategori": "Maliye (Kamu Gelirleri, Bütçe, Vergi Hukuku)",
+        "adet": 834
+      }
+    ],
+    "cevapVeSecenekUretimiBekleyenTekil": 119174,
+    "tamamlandi": false
+  },
+  "kalite": {
+    "aktif": 16418,
+    "cokluDogru": 1284,
+    "enAzBesYanlis": 4445,
+    "dortYanlis": 11973,
+    "dusukGuven": 0,
+    "aciklamasiz": 0,
+    "yerTutucuSecenek": 0
+  },
+  "genelTamamlandi": false
+}

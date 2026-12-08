@@ -89,6 +89,11 @@ function izinVerir(kurallar, md, ref) {
 /** Bir soru kaydı için konu sınırı ihlallerini metin listesi olarak döndürür. */
 export function kapsamIhlalleri(k) {
   if (k.havuz !== 'gys' || !k.bolum || !Array.isArray(k.maddeler) || !k.maddeler.length) return [];
+  // Resmî yayımlanmış sınav soruları, güncel ağaçtaki konu başlığı daraltılmış
+  // olsa bile kaynak kitapçığı ve soru kimliğiyle arşivde korunur. K17, özgün
+  // ve uyarlanmış üretimin kapsam sızıntısını önler; resmî arşivi yeniden
+  // sınıflandırmak için kullanılmaz.
+  if (k.tur === 'cikmis') return [];
   const { kapsam, bolumKanun, uniteBolum } = ctx();
   const out = [];
   const izinli = kapsam.kanunlar?.[k.bolum] ? new Set(kapsam.kanunlar[k.bolum]) : bolumKanun.get(k.bolum);

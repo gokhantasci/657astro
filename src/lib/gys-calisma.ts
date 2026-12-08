@@ -43,6 +43,8 @@ export interface SinavVerisi {
   gecmis: Record<string, SoruKisiselIstatistik>;
   kayitli: string[];
   gunluk: Record<string, { cozum: number; dogru: number }>;
+  /** Tarih (YYYY-MM-DD) → kategori/ders kimliği → günlük çözüm ve doğru sayısı. */
+  gunlukKonu?: Record<string, Record<string, { cozum: number; dogru: number }>>;
   denemeler: DenemeOzeti[];
   /** Konu testleri: "konuId:sıra" → son sonuç. */
   testler: Record<string, { dogru: number; toplam: number; tarih: string }>;
@@ -110,6 +112,13 @@ export interface KartAyar {
 
 export const VARSAYILAN_KART_AYAR: KartAyar = { cevapAcik: true, rastgele: true, sure: 6, ses: false };
 
+export interface TekrarDurumu {
+  aralik: number;
+  zorluk: number;
+  sonraki: string;
+  tekrar: number;
+}
+
 export interface OkumaDurumu {
   /** Okuma türü + süzgeç → son konum. */
   konum: Record<string, number>;
@@ -118,6 +127,8 @@ export interface OkumaDurumu {
   /** Kullanıcının gizlediği kartlar (desteden çıkar, istenirse geri alınır). */
   kartGizli: string[];
   kartAyar: KartAyar;
+  /** Aralıklı tekrar planı: kart kimliği → sonraki tekrar tarihi. */
+  kartPlan?: Record<string, TekrarDurumu>;
 }
 
 export interface Depo {
@@ -212,6 +223,16 @@ export function sinavVerisiTemizle(v: unknown): SinavVerisi {
   for (const [g, d] of Object.entries(nesne(s.gunluk))) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(g)) gunluk[g] = { cozum: sayi(nesne(d).cozum), dogru: sayi(nesne(d).dogru) };
   }
+  const gunlukKonu: Record<string, Record<string, { cozum: number; dogru: number }>> = {};
+  for (const [g, konular] of Object.entries(nesne(s.gunlukKonu))) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(g)) continue;
+    const temizKonular: Record<string, { cozum: number; dogru: number }> = {};
+    for (const [k, kd] of Object.entries(nesne(konular))) {
+      const c = sayi(nesne(kd).cozum);
+      if (c > 0) temizKonular[k] = { cozum: c, dogru: Math.min(c, sayi(nesne(kd).dogru)) };
+    }
+    if (Object.keys(temizKonular).length) gunlukKonu[g] = temizKonular;
+  }
   return {
     cozum: sayi(s.cozum),
     dogru: sayi(s.dogru),
@@ -219,6 +240,7 @@ export function sinavVerisiTemizle(v: unknown): SinavVerisi {
     gecmis: gecmisTemizle(s.gecmis),
     kayitli: metinler(s.kayitli),
     gunluk,
+    ...(Object.keys(gunlukKonu).length ? { gunlukKonu } : {}),
     denemeler: Array.isArray(s.denemeler) ? s.denemeler.filter((d: unknown) => nesne(d).tarih).slice(-50) : [],
     testler: Object.fromEntries(
       Object.entries(nesne(s.testler))
@@ -240,6 +262,18 @@ export function depoTemizle(ham: unknown, kokId: string, gecerliDugum: (id: stri
   for (const [k, v] of Object.entries(nesne(okuma.konum))) konum[k] = sayi(v);
   const secili = typeof d.seciliDugumId === 'string' && gecerliDugum(d.seciliDugumId) ? d.seciliDugumId : kokId;
   const oturum = nesne(d.oturum);
+  const kartPlan: Record<string, TekrarDurumu> = {};
+  for (const [id, p] of Object.entries(nesne(okuma.kartPlan))) {
+    const k = nesne(p);
+    if (typeof k.sonraki === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k.sonraki)) {
+      kartPlan[id] = {
+        aralik: sayi(k.aralik),
+        zorluk: typeof k.zorluk === 'number' && Number.isFinite(k.zorluk) ? k.zorluk : 2.5,
+        sonraki: k.sonraki,
+        tekrar: sayi(k.tekrar),
+      };
+    }
+  }
   return {
     ...bos,
     seciliDugumId: secili,
@@ -249,7 +283,14 @@ export function depoTemizle(ham: unknown, kokId: string, gecerliDugum: (id: stri
     otomatikGecis: Boolean(d.otomatikGecis),
     sinavlar,
     oturum: Array.isArray(oturum.sorular) && oturum.sorular.length && typeof oturum.anahtar === 'string' ? (oturum as Oturum) : null,
-    okuma: { konum, kartTekrar: metinler(okuma.kartTekrar), notKayitli: metinler(okuma.notKayitli), kartGizli: metinler(okuma.kartGizli), kartAyar: kartAyarTemizle(okuma.kartAyar) },
+    okuma: {
+      konum,
+      kartTekrar: metinler(okuma.kartTekrar),
+      notKayitli: metinler(okuma.notKayitli),
+      kartGizli: metinler(okuma.kartGizli),
+      kartAyar: kartAyarTemizle(okuma.kartAyar),
+      ...(Object.keys(kartPlan).length ? { kartPlan } : {}),
+    },
     goc: d.goc,
   };
 }
@@ -303,7 +344,7 @@ export function v1denGoc(
 }
 
 /** Bir cevabı sınav verisine işler. */
-export function cevapKaydet(v: SinavVerisi, soruId: string, dogru: boolean, tarih: string): void {
+export function cevapKaydet(v: SinavVerisi, soruId: string, dogru: boolean, tarih: string, konu?: string): void {
   v.cozum++;
   const g = v.gecmis[soruId] ?? { cozum: 0, dogru: 0, yanlis: 0 };
   g.cozum++;
@@ -321,6 +362,15 @@ export function cevapKaydet(v: SinavVerisi, soruId: string, dogru: boolean, tari
   }
   v.gecmis[soruId] = g;
   v.gunluk[tarih] = gun;
+  if (konu) {
+    v.gunlukKonu = v.gunlukKonu ?? {};
+    const gunK = v.gunlukKonu[tarih] ?? {};
+    const k = gunK[konu] ?? { cozum: 0, dogru: 0 };
+    k.cozum++;
+    if (dogru) k.dogru++;
+    gunK[konu] = k;
+    v.gunlukKonu[tarih] = gunK;
+  }
 }
 
 /**
@@ -334,7 +384,25 @@ export function mulakatliToplam(v: SinavVerisi, mulakat: SinavVerisi | undefined
     const x = gunluk[t] ?? { cozum: 0, dogru: 0 };
     gunluk[t] = { cozum: x.cozum + g.cozum, dogru: x.dogru + g.dogru };
   }
-  return { ...v, cozum: v.cozum + mulakat.cozum, dogru: v.dogru + mulakat.dogru, gunluk, gecmis: { ...mulakat.gecmis, ...v.gecmis } };
+  const gunlukKonu: Record<string, Record<string, { cozum: number; dogru: number }>> = {};
+  for (const kaynak of [v.gunlukKonu, mulakat.gunlukKonu]) {
+    if (!kaynak) continue;
+    for (const [t, konular] of Object.entries(kaynak)) {
+      gunlukKonu[t] = gunlukKonu[t] ?? {};
+      for (const [k, kd] of Object.entries(konular)) {
+        const x = gunlukKonu[t][k] ?? { cozum: 0, dogru: 0 };
+        gunlukKonu[t][k] = { cozum: x.cozum + kd.cozum, dogru: x.dogru + kd.dogru };
+      }
+    }
+  }
+  return {
+    ...v,
+    cozum: v.cozum + mulakat.cozum,
+    dogru: v.dogru + mulakat.dogru,
+    gunluk,
+    ...(Object.keys(gunlukKonu).length ? { gunlukKonu } : {}),
+    gecmis: { ...mulakat.gecmis, ...v.gecmis },
+  };
 }
 
 /** Aktif tekrar listesindeki benzersiz sorular (aynı soru kaç kez yanlış yapılmış olursa olsun bir kez). */
@@ -346,7 +414,7 @@ export function bekleyenHatalar(v: SinavVerisi, mevcut?: (id: string) => boolean
 
 export type HataDonemi = 'tumu' | 'gunluk' | 'haftalik' | 'aylik';
 
-function gunOnce(bugun: string, gun: number): string {
+export function gunOnce(bugun: string, gun: number): string {
   const d = new Date(`${bugun}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - gun);
   return d.toISOString().slice(0, 10);
@@ -434,9 +502,87 @@ export function gunSerisi(v: SinavVerisi, bugun: string, gun = 7): { tarih: stri
   });
 }
 
+export function gunEkle(bugun: string, gun: number): string {
+  const d = new Date(`${bugun}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + gun);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Hafif FSRS/SM-2 aralıklı tekrar planlayıcısı (1=Tekrar, 2=Zor, 3=İyi, 4=Kolay). */
+export function tekrarHesapla(mevcut: TekrarDurumu | undefined, derece: 1 | 2 | 3 | 4, bugun: string): TekrarDurumu {
+  const oncekiAralik = mevcut?.aralik ?? 0;
+  const oncekiZorluk = mevcut?.zorluk ?? 2.5;
+  const tekrar = (mevcut?.tekrar ?? 0) + 1;
+  if (derece === 1) {
+    return { aralik: 0, zorluk: Math.max(1.3, oncekiZorluk - 0.2), sonraki: bugun, tekrar };
+  }
+  const aralik =
+    derece === 2
+      ? Math.max(1, oncekiAralik < 1 ? 1 : Math.round(oncekiAralik * 1.2))
+      : derece === 3
+        ? oncekiAralik < 1 ? 3 : Math.max(2, Math.round(oncekiAralik * oncekiZorluk * 0.85))
+        : oncekiAralik < 1 ? 7 : Math.max(4, Math.round(oncekiAralik * oncekiZorluk * 1.2));
+  const zorluk = Math.min(3.2, Math.max(1.3, oncekiZorluk + (derece === 4 ? 0.15 : derece === 2 ? -0.15 : 0)));
+  return { aralik, zorluk, sonraki: gunEkle(bugun, aralik), tekrar };
+}
+
+/** Tekrar zamanı gelmiş (sonraki <= bugun) kart sayısı. */
+export function tekrarZamaniGelenSayisi(plan: Record<string, TekrarDurumu> | undefined, ids: readonly string[], bugun: string): number {
+  if (!plan) return 0;
+  let n = 0;
+  for (const id of ids) {
+    const p = plan[id];
+    if (p && p.sonraki <= bugun) n++;
+  }
+  return n;
+}
+
+/** Bugün veya dün başlayarak geriye doğru kesintisiz soru çözülen gün sayısını (seri) döndürür. */
+export function gunlukSeri(v: SinavVerisi, bugun: string): number {
+  const bugunCozum = v.gunluk[bugun]?.cozum ?? 0;
+  let offset = bugunCozum > 0 ? 0 : 1;
+  let seri = 0;
+  while (offset < 3650) {
+    const t = gunOnce(bugun, offset);
+    if ((v.gunluk[t]?.cozum ?? 0) > 0) {
+      seri++;
+      offset++;
+    } else {
+      break;
+    }
+  }
+  return seri;
+}
+
 /** Son `gun` günün toplamı (bugün dahil). */
 export function donemToplami(v: SinavVerisi, bugun: string, gun: number): { cozum: number; dogru: number } {
   return gunSerisi(v, bugun, gun).reduce((a, g) => ({ cozum: a.cozum + g.cozum, dogru: a.dogru + g.dogru }), { cozum: 0, dogru: 0 });
+}
+
+/** Son `gun` gün için (bugün dahil: 1=bugün, 7=son 7 gün, 30=son 30 gün) kategori/ders bazında çözüm, doğru, yanlış ve puan (0–100) döndürür. */
+export function donemDersDurumlari(v: SinavVerisi, bugun: string, gun: number): DersDurumu[] {
+  const sinir = gunOnce(bugun, Math.max(0, gun - 1));
+  const m = new Map<string, DersDurumu>();
+  for (const [tarih, konular] of Object.entries(v.gunlukKonu ?? {})) {
+    if (tarih < sinir || tarih > bugun) continue;
+    for (const [konu, d] of Object.entries(konular)) {
+      const mevcut = m.get(konu) ?? { konu, cozum: 0, dogru: 0, yanlis: 0, bekleyen: 0, oran: 0 };
+      mevcut.cozum += d.cozum;
+      mevcut.dogru += d.dogru;
+      mevcut.yanlis += Math.max(0, d.cozum - d.dogru);
+      m.set(konu, mevcut);
+    }
+  }
+  return [...m.values()].map((d) => ({ ...d, oran: d.cozum ? Math.round((d.dogru / d.cozum) * 100) : 0 }));
+}
+
+/** Belirli dönemdeki (veya tüm) denemelerin sayısı ve ortalama puanı. */
+export function donemDenemeOzeti(v: SinavVerisi, bugun: string, gun?: number): { adet: number; ortalamaPuan: number } {
+  const sinir = gun ? gunOnce(bugun, Math.max(0, gun - 1)) : '';
+  const liste = v.denemeler.filter((d) => !sinir || d.tarih.slice(0, 10) >= sinir);
+  if (!liste.length) return { adet: 0, ortalamaPuan: 0 };
+  const toplam = liste.reduce((a, d) => a + d.puan, 0);
+  return { adet: liste.length, ortalamaPuan: Math.round(toplam / liste.length) };
 }
 
 export const oran = (dogru: number, toplam: number) => (toplam > 0 ? Math.round((dogru / toplam) * 100) : 0);

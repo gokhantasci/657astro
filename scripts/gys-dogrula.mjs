@@ -40,33 +40,56 @@ if (!yayinKod.includes("import.meta.glob") || !yayinKod.includes("gys-sorular*.j
 const GECERLI_TURLER = new Set(['madde', 'capraz-madde', 'vaka', 'vaka-yorum', 'genelge', 'cikmis-benzeri', 'cikmis', 'kavram']); // cikmis: resmî yayımlanmış sınav sorusu (docs/gys-cikmis-sorular.md)
 const kanunSet = new Set(mufredat.kanunlar.map((k) => k.id));
 const idSet = new Set();
-const kokSet = new Set();
+const kokSet = new Map();
+
+const secenekAnahtari = (s) =>
+  String(s || '')
+    .normalize('NFC')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 for (const s of sorular) {
   if (!s.id || idSet.has(s.id)) hatalar.push(`Duplicate or missing id: ${s.id}`);
   idSet.add(s.id);
-  if (!kanunSet.has(s.kanun)) hatalar.push(`${s.id}: undefined kanun "${s.kanun}"`);
+  // Ham arşiv kayıtları inceleme için depoda tutulur fakat yayın şemasına
+  // girmeden pasif kalır. Ayrıntılı kalite kuralları yalnızca yayımlanacak
+  // sorulara uygulanır.
+  if (s.pasif) continue;
+  if (!kanunSet.has(s.kanun) && !s.maddeler?.some((m) => m.kanun === s.kanun)) {
+    hatalar.push(`${s.id}: undefined kanun "${s.kanun}"`);
+  }
   if (!s.bolum) hatalar.push(`${s.id}: missing bolum`);
   if (!s.tur || !GECERLI_TURLER.has(s.tur)) hatalar.push(`${s.id}: missing or invalid tur "${s.tur}"`);
   if (!s.surum) hatalar.push(`${s.id}: missing surum`);
   if (!Array.isArray(s.dogru) || s.dogru.length < 1) hatalar.push(`${s.id}: need at least 1 dogru`);
   if (!Array.isArray(s.yanlis) || s.yanlis.length < 4) hatalar.push(`${s.id}: need at least 4 yanlis (got ${s.yanlis?.length})`);
   const kok = normalize(s.soru);
-  if (kokSet.has(kok)) hatalar.push(`${s.id}: duplicate question stem`);
-  kokSet.add(kok);
+  const onceki = kokSet.get(kok);
+  // Farklı resmî sınavlarda aynen tekrar sorulan yayımlanmış sorular
+  // kaynak kimlikleriyle birlikte korunabilir. Özgün/uyarlanmış kayıtlar
+  // aynı kökle ikinci kez yayımlanamaz.
+  if (onceki && !(onceki.tur === 'cikmis' && s.tur === 'cikmis')) {
+    hatalar.push(`${s.id}: duplicate question stem`);
+  }
+  if (!onceki) kokSet.set(kok, s);
 
-  const dogruNorm = new Set((s.dogru || []).map(normalize));
+  const dogruNorm = new Set((s.dogru || []).map(secenekAnahtari));
   const tumSik = new Set();
   for (const sik of [...(s.dogru || []), ...(s.yanlis || [])]) {
-    const n = normalize(sik);
+    const n = secenekAnahtari(sik);
     if (!n) hatalar.push(`${s.id}: empty option`);
     if (tumSik.has(n)) hatalar.push(`${s.id}: duplicate option "${sik.slice(0, 40)}"`);
     tumSik.add(n);
+    if (/^(?:yanlış|diğer) seçenek \d+$/iu.test(n)) {
+      hatalar.push(`${s.id}: placeholder option "${sik}"`);
+    }
   }
   for (const y of s.yanlis || []) {
-    if (dogruNorm.has(normalize(y))) hatalar.push(`${s.id}: option appears in both dogru and yanlis`);
+    if (dogruNorm.has(secenekAnahtari(y))) hatalar.push(`${s.id}: option appears in both dogru and yanlis`);
   }
   if (!s.kaynak || !s.aciklama) hatalar.push(`${s.id}: missing kaynak or aciklama`);
+  if (typeof s.guven === 'number' && s.guven < 85) hatalar.push(`${s.id}: active question has guven < 85`);
 }
 
 // 3. t7201-24 m.31 7/15 kuralı (asla 22 değil)
