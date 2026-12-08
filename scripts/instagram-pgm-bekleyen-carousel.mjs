@@ -34,11 +34,11 @@ const txt = (x, y, s, size, color = P.white, weight = 700, anchor = 'start', fon
 
 const fmt = (n) => Number(n).toLocaleString('tr-TR');
 
-const header = (slideNo, total = 6) => `
+const header = (slideNo, total = 5, tarihStr = '09.12.2026') => `
   <rect x="56" y="42" width="120" height="60" rx="6" fill="${P.red}"/>
   ${txt(116, 85, '657', 40, P.white, 800, 'middle')}
   ${txt(190, 84, '.com.tr', 38, P.cream, 700)}
-  ${txt(1024, 82, `08.12.2026  •  ${slideNo}/${total}`, 28, P.muted, 600, 'end')}
+  ${txt(1024, 82, `${tarihStr}  •  ${slideNo}/${total}`, 28, P.muted, 600, 'end')}
   <rect x="56" y="122" width="968" height="2" fill="${P.border}" opacity="0.55"/>
   <rect x="56" y="120" width="190" height="6" fill="${P.red}"/>
 `;
@@ -55,7 +55,7 @@ const badge = (x, y, label, bg = P.amber, fg = P.amberDark) => {
   return `<rect x="${x}" y="${y}" width="${w}" height="48" rx="6" fill="${bg}"/>${txt(x + w / 2, y + 33, label, 22, fg, 800, 'middle')}`;
 };
 
-async function renderSvg(body, slideNo, foot) {
+async function renderSvg(body, slideNo, foot, total = 5, tarihStr = '09.12.2026') {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
     <defs>
       <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
@@ -64,7 +64,7 @@ async function renderSvg(body, slideNo, foot) {
       </linearGradient>
     </defs>
     <rect width="1080" height="1350" fill="url(#g)"/>
-    ${header(slideNo, 6)}
+    ${header(slideNo, total, tarihStr)}
     ${body}
     ${footer(foot)}
   </svg>`;
@@ -126,6 +126,10 @@ function twoColSlide(rows, startRank, title, subtitle) {
 
 export function pgmBekleyenCarouselVerisi() {
   const { pgm, bekleyen, bekleyenKontenjan, aciklananKontenjan, bekleyenIller } = veriOku();
+  const [yy, mm, dd] = (pgm.guncelleme || '2026-12-09').split('-');
+  const tarihStr = `${dd}.${mm}.${yy}`;
+  const listSayfaSayisi = Math.ceil(bekleyen.length / 20);
+  const totalSlides = 2 + listSayfaSayisi;
 
   const slide1 = () =>
     renderSvg(
@@ -152,92 +156,80 @@ export function pgmBekleyenCarouselVerisi() {
       <rect x="56" y="884" width="14" height="316" fill="${P.red}"/>
       ${txt(100, 944, 'HENÜZ HİÇ SONUÇ OLMAYAN İLLER', 24, P.amber, 800)}
       ${txt(100, 1002, `${bekleyenIller.length} ilde henüz hiçbir PGM sonucu açıklanmadı:`, 29, P.white, 700)}
-      ${txt(100, 1054, bekleyenIller.slice(0, 5).map((x) => `${x.il} (${x.kontenjan})`).join(' · '), 25, P.muted, 600)}
-      ${txt(100, 1094, bekleyenIller.slice(5).map((x) => `${x.il} (${x.kontenjan})`).join(' · '), 25, P.muted, 600)}
-      ${txt(100, 1156, 'Tüm 75 komisyon ve kontenjan listesi için kaydırın →', 27, P.white, 700)}
+      ${txt(100, 1054, bekleyenIller.slice(0, 5).map((x) => `${x.il} (${x.kontenjan})`).join(' · '), 27, P.muted, 600)}
+      ${bekleyenIller.length > 5 ? txt(100, 1094, bekleyenIller.slice(5).map((x) => `${x.il} (${x.kontenjan})`).join(' · '), 25, P.muted, 600) : ''}
+      ${txt(100, 1156, `Tüm ${bekleyen.length} komisyon ve kontenjan listesi için kaydırın →`, 27, P.white, 700)}
       `,
       1,
       'Kaynak: PGM Ek-1 kontenjan listesi ve adliye duyuruları  •  657.com.tr',
+      totalSlides,
+      tarihStr,
     );
 
-  const slide2 = () =>
-    renderSvg(
-      twoColSlide(
-        bekleyen.slice(0, 20),
-        1,
-        'En Yüksek Kontenjanlı 20 Komisyon',
-        'Sadece bu 20 komisyonda toplam ' + fmt(bekleyen.slice(0, 20).reduce((s, k) => s + k.kontenjan, 0)) + ' kadro bekleniyor:',
-      ),
-      2,
-      'Kontenjanlar ilgili komisyonun toplam PGM ilanıdır.',
-    );
+  const listSlaytlar = [];
+  for (let p = 0; p < listSayfaSayisi; p++) {
+    const start = p * 20;
+    const end = Math.min(start + 20, bekleyen.length);
+    const slice = bekleyen.slice(start, end);
+    const slideNo = p + 2;
+    const title =
+      p === 0
+        ? `En Yüksek Kontenjanlı ${slice.length} Komisyon`
+        : `Bekleyen Komisyonlar (${start + 1} – ${end})`;
+    const subtitle =
+      p === 0
+        ? `Sadece bu ${slice.length} komisyonda toplam ${fmt(slice.reduce((s, k) => s + k.kontenjan, 0))} kadro bekleniyor:`
+        : p === listSayfaSayisi - 1
+          ? 'İlçe adalet komisyonları ile Bölge Adliye / İdare Mahkemeleri:'
+          : 'İl ve ilçe adalet komisyonlarına göre kalan alım sayıları:';
+    const foot =
+      p === listSayfaSayisi - 1
+        ? 'Bölge mahkemeleri yalnızca kendi komisyon kontenjanını gösterir.'
+        : 'Tam tablo: 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/';
+    listSlaytlar.push({
+      ad: `${pgm.guncelleme}-pgm-bekleyen-${String(slideNo).padStart(2, '0')}`,
+      olustur: () => renderSvg(twoColSlide(slice, start + 1, title, subtitle), slideNo, foot, totalSlides, tarihStr),
+    });
+  }
 
-  const slide3 = () =>
-    renderSvg(
-      twoColSlide(
-        bekleyen.slice(20, 40),
-        21,
-        'Bekleyen Komisyonlar (21 – 40)',
-        'İl ve ilçe adalet komisyonlarına göre kalan alım sayıları:',
-      ),
-      3,
-      'Tam tablo: 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/',
-    );
-
-  const slide4 = () =>
-    renderSvg(
-      twoColSlide(
-        bekleyen.slice(40, 60),
-        41,
-        'Bekleyen Komisyonlar (41 – 60)',
-        'İl ve ilçe adalet komisyonlarına göre kalan alım sayıları:',
-      ),
-      4,
-      'Tam tablo: 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/',
-    );
-
-  const slide5 = () =>
-    renderSvg(
-      twoColSlide(
-        bekleyen.slice(60, 75),
-        61,
-        'Bekleyen Komisyonlar (61 – 75)',
-        'İlçe adalet komisyonları ile Bölge Adliye / İdare Mahkemeleri:',
-      ),
-      5,
-      'Bölge mahkemeleri yalnızca kendi komisyon kontenjanını gösterir.',
-    );
-
-  const slide6 = () => {
+  const lastSlideNo = totalSlides;
+  const slideSon = () => {
     let body = `
       ${badge(56, 172, `HİÇ SONUÇ OLMAYAN ${bekleyenIller.length} İL`)}
       ${txt(56, 286, `Henüz Sonuç Açıklamayan ${bekleyenIller.length} İl`, 50, P.white, 800, 'start', SERIF)}
       ${txt(56, 336, 'Bu illerdeki hiçbir komisyonda henüz PGM sözlü sınav sonucu yayımlanmadı:', 25, P.muted, 500)}
     `;
+    const rowStep = bekleyenIller.length <= 4 ? 120 : 84;
+    const rowH = bekleyenIller.length <= 4 ? 98 : 72;
     bekleyenIller.forEach((row, i) => {
-      const y = 378 + i * 84;
+      const y = 396 + i * rowStep;
       body += `
-        <rect x="56" y="${y}" width="968" height="72" rx="10" fill="${i % 2 === 0 ? P.panel : P.panel2}" stroke="${P.border}" stroke-width="1.5"/>
-        <rect x="56" y="${y}" width="10" height="72" fill="${P.red}"/>
-        ${txt(90, y + 46, `${i + 1}. ${row.il}`, 30, P.white, 800)}
-        ${txt(620, y + 45, `${row.sayi} komisyon`, 24, P.muted, 600)}
-        ${txt(994, y + 47, `${fmt(row.kontenjan)} kadro`, 28, P.amber, 800, 'end')}
+        <rect x="56" y="${y}" width="968" height="${rowH}" rx="12" fill="${i % 2 === 0 ? P.panel : P.panel2}" stroke="${P.border}" stroke-width="1.5"/>
+        <rect x="56" y="${y}" width="10" height="${rowH}" fill="${P.red}"/>
+        ${txt(92, y + Math.round(rowH * 0.62), `${i + 1}. ${row.il}`, 34, P.white, 800)}
+        ${txt(620, y + Math.round(rowH * 0.61), `${row.sayi} komisyon`, 26, P.muted, 600)}
+        ${txt(990, y + Math.round(rowH * 0.63), `${fmt(row.kontenjan)} kadro`, 30, P.amber, 800, 'end')}
       `;
     });
     body += `
-      <rect x="56" y="1162" width="968" height="62" rx="10" fill="${P.red}"/>
-      ${txt(540, 1201, 'Canlı komisyon tablosu → 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/', 22, P.white, 700, 'middle')}
+      <rect x="56" y="1152" width="968" height="66" rx="10" fill="${P.red}"/>
+      ${txt(540, 1194, 'Canlı komisyon tablosu → 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/', 22, P.white, 700, 'middle')}
     `;
-    return renderSvg(body, 6, 'Açıklanan her yeni komisyon sitede anlık güncellenir.');
+    return renderSvg(body, lastSlideNo, 'Açıklanan her yeni komisyon sitede anlık güncellenir.', totalSlides, tarihStr);
   };
 
-  const caption = `7.615 kişilik PGM Sözleşmeli Personel Alımında Son Durum (08.12.2026)
+  const top10 = bekleyen.slice(0, 10).map((k) => {
+    const ad = k.komisyon.replace(' Bölge Adliye Mahkemesi', ' BAM').replace(' Bölge İdare Mahkemesi', ' BİM');
+    return `${ad}: ${k.kontenjan}`;
+  });
 
-192 adalet komisyonunun ${pgm.aciklananKomisyon}'sinde (${fmt(aciklananKontenjan)} kadro) sonuçlar açıklandı; henüz sonuç açıklamayan ${bekleyen.length} komisyonda ise toplam ${fmt(bekleyenKontenjan)} kadro bekleniyor.
+  const caption = `7.615 kişilik PGM Sözleşmeli Personel Alımında Son Durum (${tarihStr})
+
+192 adalet komisyonunun ${pgm.aciklananKomisyon}'sında (${fmt(aciklananKontenjan)} kadro) sonuçlar açıklandı; henüz sonuç açıklamayan ${bekleyen.length} komisyonda ise toplam ${fmt(bekleyenKontenjan)} kadro bekleniyor.
 
 En yüksek kontenjanlı bekleyen ilk 10 komisyon:
-• Bursa: 253 • Gaziantep: 197 • Şanlıurfa: 181 • Gaziosmanpaşa: 178 • Antalya: 170
-• Sakarya: 137 • Küçükçekmece: 121 • Kayseri: 101 • Konya: 89 • Gebze / Mersin: 86
+• ${top10.slice(0, 5).join(' • ')}
+• ${top10.slice(5, 10).join(' • ')}
 
 Henüz hiçbir PGM sonucu açıklanmayan ${bekleyenIller.length} il:
 ${bekleyenIller.map((x) => `${x.il} (${x.kontenjan})`).join(', ')}.
@@ -252,12 +244,9 @@ https://657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/
   return {
     aciklama: caption,
     slaytlar: [
-      { ad: '2026-12-08-pgm-bekleyen-01', olustur: slide1 },
-      { ad: '2026-12-08-pgm-bekleyen-02', olustur: slide2 },
-      { ad: '2026-12-08-pgm-bekleyen-03', olustur: slide3 },
-      { ad: '2026-12-08-pgm-bekleyen-04', olustur: slide4 },
-      { ad: '2026-12-08-pgm-bekleyen-05', olustur: slide5 },
-      { ad: '2026-12-08-pgm-bekleyen-06', olustur: slide6 },
+      { ad: `${pgm.guncelleme}-pgm-bekleyen-01`, olustur: slide1 },
+      ...listSlaytlar,
+      { ad: `${pgm.guncelleme}-pgm-bekleyen-${String(lastSlideNo).padStart(2, '0')}`, olustur: slideSon },
     ],
   };
 }
