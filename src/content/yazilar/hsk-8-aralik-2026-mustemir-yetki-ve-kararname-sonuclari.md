@@ -40,7 +40,7 @@ göndermeleri gerekiyor. Ayrıntılı yönlendirme için Kurul tarafından [Tale
 
 ## 2. 25.11.2026 Tarihli Adlî Yargı Kararnamesi Yeniden İnceleme Sonuçları
 
-HSK Birinci Dairesi, **25 Kasım 2026 tarihli Adlî Yargı Kararnamesine** ilişkin yeniden inceleme taleplerini 8 Aralık 2026 tarihi itibarıyla karara bağladı. İlgililer sonuçları duyuru sayfasında yer alan **Sicil No ve T.C. Kimlik No** sorgulama ekranından öğrenebiliyor:
+HSK Birinci Dairesi, **25 Kasım 2026 tarihli Adlî Yargı Kararnamesine** ilişkin yeniden inceleme taleplerini 8 Aralık 2026 tarihi itibarıyla karara bağladı. İlgililer sonuçları duyuru sayfasında yer alan resmî sorgulama ekranından öğrenebiliyor:
 
 - **Sorgulama sayfası:** [25.11.2026 Tarihli Adlî Yargı Kararnamesi Yeniden İnceleme Sonuçları](https://www.hsk.gov.tr/25112026-tarihli-adl-yargi-kararnamesine-iliskin-yeniden-inceleme-taleplerinin-sonuclarina-yoneli)
 

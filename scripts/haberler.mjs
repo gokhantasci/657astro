@@ -16,7 +16,7 @@ const PERSONEL_KAYNAKLARI=new URL('../src/data/personel-kaynaklari.json',import.
 const KAYNAK_BASINA = 20;
 const SAKLA_GUN = 365;
 const SAKLA_KAYNAK_BASINA = 40;
-const yayinDisi=s=>/kararname|atama kararlari|nakil sonuclari|atama sonuclari|sicil numara|adi soyadi/i.test(s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i'));
+const yayinDisi=s=>{const n=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');return !/yeniden inceleme/i.test(n)&&/kararname|atama kararlari|nakil sonuclari|atama sonuclari|sicil numara|adi soyadi/i.test(n);};
 
 export const KAYNAKLAR = [
   { ad: 'Bakanlık', url: 'https://adalet.gov.tr/arsiv?type=1&text=', ayristirici: 'ab' },
