@@ -112,6 +112,13 @@ export interface KartAyar {
 
 export const VARSAYILAN_KART_AYAR: KartAyar = { cevapAcik: true, rastgele: true, sure: 6, ses: false };
 
+export interface TekrarDurumu {
+  aralik: number;
+  zorluk: number;
+  sonraki: string;
+  tekrar: number;
+}
+
 export interface OkumaDurumu {
   /** Okuma türü + süzgeç → son konum. */
   konum: Record<string, number>;
@@ -120,6 +127,8 @@ export interface OkumaDurumu {
   /** Kullanıcının gizlediği kartlar (desteden çıkar, istenirse geri alınır). */
   kartGizli: string[];
   kartAyar: KartAyar;
+  /** Aralıklı tekrar planı: kart kimliği → sonraki tekrar tarihi. */
+  kartPlan?: Record<string, TekrarDurumu>;
 }
 
 export interface Depo {
@@ -253,6 +262,18 @@ export function depoTemizle(ham: unknown, kokId: string, gecerliDugum: (id: stri
   for (const [k, v] of Object.entries(nesne(okuma.konum))) konum[k] = sayi(v);
   const secili = typeof d.seciliDugumId === 'string' && gecerliDugum(d.seciliDugumId) ? d.seciliDugumId : kokId;
   const oturum = nesne(d.oturum);
+  const kartPlan: Record<string, TekrarDurumu> = {};
+  for (const [id, p] of Object.entries(nesne(okuma.kartPlan))) {
+    const k = nesne(p);
+    if (typeof k.sonraki === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k.sonraki)) {
+      kartPlan[id] = {
+        aralik: sayi(k.aralik),
+        zorluk: typeof k.zorluk === 'number' && Number.isFinite(k.zorluk) ? k.zorluk : 2.5,
+        sonraki: k.sonraki,
+        tekrar: sayi(k.tekrar),
+      };
+    }
+  }
   return {
     ...bos,
     seciliDugumId: secili,
@@ -262,7 +283,14 @@ export function depoTemizle(ham: unknown, kokId: string, gecerliDugum: (id: stri
     otomatikGecis: Boolean(d.otomatikGecis),
     sinavlar,
     oturum: Array.isArray(oturum.sorular) && oturum.sorular.length && typeof oturum.anahtar === 'string' ? (oturum as Oturum) : null,
-    okuma: { konum, kartTekrar: metinler(okuma.kartTekrar), notKayitli: metinler(okuma.notKayitli), kartGizli: metinler(okuma.kartGizli), kartAyar: kartAyarTemizle(okuma.kartAyar) },
+    okuma: {
+      konum,
+      kartTekrar: metinler(okuma.kartTekrar),
+      notKayitli: metinler(okuma.notKayitli),
+      kartGizli: metinler(okuma.kartGizli),
+      kartAyar: kartAyarTemizle(okuma.kartAyar),
+      ...(Object.keys(kartPlan).length ? { kartPlan } : {}),
+    },
     goc: d.goc,
   };
 }
@@ -472,6 +500,41 @@ export function gunSerisi(v: SinavVerisi, bugun: string, gun = 7): { tarih: stri
     const tarih = gunOnce(bugun, gun - 1 - i);
     return { tarih, ...(v.gunluk[tarih] ?? { cozum: 0, dogru: 0 }) };
   });
+}
+
+export function gunEkle(bugun: string, gun: number): string {
+  const d = new Date(`${bugun}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + gun);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Hafif FSRS/SM-2 aralıklı tekrar planlayıcısı (1=Tekrar, 2=Zor, 3=İyi, 4=Kolay). */
+export function tekrarHesapla(mevcut: TekrarDurumu | undefined, derece: 1 | 2 | 3 | 4, bugun: string): TekrarDurumu {
+  const oncekiAralik = mevcut?.aralik ?? 0;
+  const oncekiZorluk = mevcut?.zorluk ?? 2.5;
+  const tekrar = (mevcut?.tekrar ?? 0) + 1;
+  if (derece === 1) {
+    return { aralik: 0, zorluk: Math.max(1.3, oncekiZorluk - 0.2), sonraki: bugun, tekrar };
+  }
+  const aralik =
+    derece === 2
+      ? Math.max(1, oncekiAralik < 1 ? 1 : Math.round(oncekiAralik * 1.2))
+      : derece === 3
+        ? oncekiAralik < 1 ? 3 : Math.max(2, Math.round(oncekiAralik * oncekiZorluk * 0.85))
+        : oncekiAralik < 1 ? 7 : Math.max(4, Math.round(oncekiAralik * oncekiZorluk * 1.2));
+  const zorluk = Math.min(3.2, Math.max(1.3, oncekiZorluk + (derece === 4 ? 0.15 : derece === 2 ? -0.15 : 0)));
+  return { aralik, zorluk, sonraki: gunEkle(bugun, aralik), tekrar };
+}
+
+/** Tekrar zamanı gelmiş (sonraki <= bugun) kart sayısı. */
+export function tekrarZamaniGelenSayisi(plan: Record<string, TekrarDurumu> | undefined, ids: readonly string[], bugun: string): number {
+  if (!plan) return 0;
+  let n = 0;
+  for (const id of ids) {
+    const p = plan[id];
+    if (p && p.sonraki <= bugun) n++;
+  }
+  return n;
 }
 
 /** Bugün veya dün başlayarak geriye doğru kesintisiz soru çözülen gün sayısını (seri) döndürür. */

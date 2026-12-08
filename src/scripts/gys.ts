@@ -50,6 +50,7 @@ import {
   MULAKAT_ANAHTARI,
   mulakatSoruKimligi,
   mulakatliToplam,
+  tekrarHesapla,
 } from '../lib/gys-calisma';
 import { bugunIstanbul, depoKaydet, depoYukle, sinavVerisi } from './gys-depo';
 import { sihirbazKur } from './gys-sihirbaz';
@@ -492,6 +493,15 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     const hedef = depo.gunlukHedef || 50;
     const yuzde = Math.min(100, Math.round((bugunCozum / hedef) * 100));
     const bekleyenSayisi = bekleyenHatalar(veri(), (id) => soruMap.has(id)).length;
+    const gunAdlari = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+    const halkalar = gunSerisi(v, bugun, 7)
+      .map((g) => {
+        const gunAdi = gunAdlari[new Date(`${g.tarih}T12:00:00Z`).getUTCDay()];
+        const tamam = g.cozum > 0;
+        const hedefTamam = g.cozum >= hedef;
+        return `<span class="gys-halka${tamam ? ' is-dolu' : ''}${hedefTamam ? ' is-hedef' : ''}${g.tarih === bugun ? ' is-bugun' : ''}" title="${g.tarih}: ${g.cozum} soru"><i>${tamam ? '✓' : ''}</i><span>${gunAdi}</span></span>`;
+      })
+      .join('');
     kutu.hidden = false;
     kutu.innerHTML = `<div class="gys-gun-plani__ust">
         <div>
@@ -502,6 +512,7 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
       </div>
       <p class="gys-ipucu">Bugünkü hedef: <b class="num">${sayiTr(bugunCozum)} / ${sayiTr(hedef)}</b> soru (%${yuzde})${bekleyenSayisi ? ` · Tekrar bekleyen <b class="num">${bekleyenSayisi}</b> hata karmaya dâhil edilir` : ''}.</p>
       <div class="gys-cubuk"><i style="width:${yuzde}%"></i></div>
+      <div class="gys-hafta-halkalar" aria-label="Son 7 günlük çalışma durumu">${halkalar}</div>
       <div class="gys-gun-plani__butonlar">
         <button type="button" class="gys-plan-btn" data-gys-plan="10"><strong>10 dk · 10 soru</strong><small>Hızlı mola turu</small></button>
         <button type="button" class="gys-plan-btn" data-gys-plan="20"><strong>20 dk · 20 soru</strong><small>Dengeli tekrar + zayıf konu</small></button>
@@ -1466,6 +1477,16 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     tekrar: () => kartTekrarSet,
     gizli: () => kartGizliSet,
     ayar: depo.okuma.kartAyar,
+    plan: () => depo.okuma.kartPlan ?? {},
+    bugun: bugunIstanbul,
+    planPuanla: (id, derece) => {
+      depo.okuma.kartPlan = depo.okuma.kartPlan ?? {};
+      depo.okuma.kartPlan[id] = tekrarHesapla(depo.okuma.kartPlan[id], derece, bugunIstanbul());
+      if (derece === 1) kartTekrarSet.add(id);
+      else if (derece >= 3) kartTekrarSet.delete(id);
+      depo.okuma.kartTekrar = [...kartTekrarSet];
+      kaydet();
+    },
     degisti: () => {
       depo.okuma.kartTekrar = [...kartTekrarSet];
       depo.okuma.kartGizli = [...kartGizliSet];

@@ -1,7 +1,7 @@
 // Hatırlatma kartları (kullanıcı isteği 02.12.2026): gerçek kart destesi. Sağa/sola kaydırma, dokununca çevirme,
 // kartı gizleme, rastgele sıra, cevabın açık ya da dokununca açılması, otomatik oynatma ve isteğe bağlı sesli okuma.
 // Sesli okuma tarayıcının Web Speech API'sini kullanır; ses yalnız cihazda üretilir, sunucuya bir şey gitmez.
-import type { KartAyar } from '../lib/gys-calisma';
+import { tekrarHesapla, type KartAyar, type TekrarDurumu } from '../lib/gys-calisma';
 import type { KartKaydi } from './gys-okuma';
 
 export interface KartlarAyar {
@@ -13,6 +13,9 @@ export interface KartlarAyar {
   tekrar: () => Set<string>;
   gizli: () => Set<string>;
   ayar: KartAyar;
+  plan?: () => Record<string, TekrarDurumu>;
+  bugun?: () => string;
+  planPuanla?: (id: string, derece: 1 | 2 | 3 | 4) => void;
   degisti: () => void;
   ac: (hash: string) => void;
   kapat: () => void;
@@ -48,6 +51,15 @@ export function kartlarKur(a: KartlarAyar) {
     const tekrar = a.tekrar();
     liste = liste.filter((k) => (!kanun || k.kanun === kanun) && (gizlileriGoster ? gizli.has(k.id) : !gizli.has(k.id)) && (!yalnizTekrar || tekrar.has(k.id)));
     if (a.ayar.rastgele) liste = [...liste].sort((x, y) => (sira.get(x.id) ?? 0) - (sira.get(y.id) ?? 0));
+    const plan = a.plan?.();
+    const bugun = a.bugun?.();
+    if (plan && bugun && !gizlileriGoster) {
+      liste = [...liste].sort((x, y) => {
+        const xv = plan[x.id] && plan[x.id].sonraki <= bugun ? 0 : 1;
+        const yv = plan[y.id] && plan[y.id].sonraki <= bugun ? 0 : 1;
+        return xv - yv;
+      });
+    }
     return liste;
   }
 
@@ -67,6 +79,23 @@ export function kartlarKur(a: KartlarAyar) {
     const goster = cevapGorunur(k);
     const tekrarda = a.tekrar().has(k.id);
     const gizli = a.gizli().has(k.id);
+    const plan = a.plan?.();
+    const bugun = a.bugun?.() ?? '';
+    const mevcutPlan = plan?.[k.id];
+    const fsrsHtml =
+      goster && a.planPuanla && bugun
+        ? (() => {
+            const z = tekrarHesapla(mevcutPlan, 2, bugun);
+            const iy = tekrarHesapla(mevcutPlan, 3, bugun);
+            const ko = tekrarHesapla(mevcutPlan, 4, bugun);
+            return `<div class="gys-fkart__fsrs" role="group" aria-label="Aralıklı tekrar derecesi">
+              <button type="button" class="gys-fsrs-btn is-tekrar" data-kt-fsrs="1"><strong>Tekrar</strong><small>Bugün</small></button>
+              <button type="button" class="gys-fsrs-btn" data-kt-fsrs="2"><strong>Zor</strong><small>${z.aralik} gün</small></button>
+              <button type="button" class="gys-fsrs-btn is-iyi" data-kt-fsrs="3"><strong>İyi</strong><small>${iy.aralik} gün</small></button>
+              <button type="button" class="gys-fsrs-btn is-kolay" data-kt-fsrs="4"><strong>Kolay</strong><small>${ko.aralik} gün</small></button>
+            </div>`;
+          })()
+        : '';
     const arka = `${k.ipucu ? `<p class="gys-fkart__ipucu">${esc(k.ipucu)}</p>` : ''}${k.acilim ? `<p>${esc(k.acilim)}</p>` : ''}${k.sinir ? `<p class="gys-fkart__sinir"><strong>Dikkat:</strong> ${esc(k.sinir)}</p>` : ''}
       <p class="gys-fkart__kaynak">${esc(k.kaynak ?? '')}${k.surum ? ` · Sürüm: ${esc(k.surum)}` : ''}${k.mevzuatUrl ? ` · <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Resmî metin ↗</a>` : ''}</p>`;
     return `<div class="gys-fkart-deste">
@@ -79,6 +108,7 @@ export function kartlarKur(a: KartlarAyar) {
         ${goster ? `<div class="gys-fkart__arka">${arka}</div>` : ''}
       </article>
     </div>
+    ${fsrsHtml}
     <div class="gys-fkart__eylem">
       <button type="button" class="gys-metin-btn" data-kt-tekrar aria-pressed="${tekrarda}">${tekrarda ? 'Tekrar listemde · Çıkar' : 'Tekrar listeme ekle'}</button>
       <button type="button" class="gys-metin-btn" data-kt-gizle>${gizli ? 'Desteye geri al' : 'Bu kartı gizle'}</button>
@@ -254,7 +284,12 @@ export function kartlarKur(a: KartlarAyar) {
     else if (b.hasAttribute('data-kt-sonraki')) gec(1);
     else if (b.hasAttribute('data-kt-cevir')) cevir();
     else if (b.hasAttribute('data-kt-oynat')) (oynuyor ? durdur() : oynat());
-    else if (b.hasAttribute('data-kt-tekrar')) {
+    else if (b.dataset.ktFsrs) {
+      const k = deste()[idx];
+      if (!k || !a.planPuanla) return;
+      a.planPuanla(k.id, Number(b.dataset.ktFsrs) as 1 | 2 | 3 | 4);
+      gec(1);
+    } else if (b.hasAttribute('data-kt-tekrar')) {
       const k = deste()[idx];
       if (!k) return;
       const set = a.tekrar();
