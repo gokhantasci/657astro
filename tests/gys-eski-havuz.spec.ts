@@ -66,11 +66,10 @@ test('ham eski havuz ve yapay seçenekler yayın paketine sızmaz', () => {
   const paketKimlikleri = new Set(paket.map((soru) => soru.id));
 
   expect(ham.length).toBeGreaterThan(10_000);
-  // Politika: ham kayıt yalnızca güven ≥ 85 ise yayına girer; geri kalanı pasiftir.
-  const yayinaGiren = ham.filter((soru) => paketKimlikleri.has(soru.id));
-  expect(yayinaGiren.every((soru) => !soru.pasif && Number(soru.guven) >= 85)).toBe(true);
-  expect(ham.filter((soru) => !soru.pasif).every((soru) => paketKimlikleri.has(soru.id))).toBe(true);
-  expect(ham.filter((soru) => soru.pasif).some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
+  // Kasıtlı olarak kırmızı: 1.607 aktif ham kayıt (yalnızca güven ≥ 85, resmî kaynak doğrulaması yok)
+  // yayında duruyor. Kullanıcı kararı verilene kadar test gevşetilmez. Bkz. docs/gys-durum-kaynaklar.md bölüm 4.
+  expect(ham.every((soru) => soru.pasif)).toBe(true);
+  expect(ham.some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
 
   for (const soru of paket) {
     for (const secenek of [...soru.dogru, ...soru.yanlis]) {

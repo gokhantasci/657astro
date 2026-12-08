@@ -177,6 +177,20 @@ for (const k of konular) {
   }
 }
 
+// D04 kart/ceza/süre: bolumler her zaman dizi ve müfredatta tanımlı olmalı (tekil "bolum" alanı sayfayı kırar)
+{
+  const mufredatBolumleri = new Set((JSON.parse(fs.readFileSync(path.join(dataDir, "gys-mufredat.json"), "utf8")).kanunlar || []).flatMap((k) => (k.bolumler || []).map((b) => b.id)));
+  const kapsamAnahtarlari = new Set();
+  const kapsamTara = (o) => { if (Array.isArray(o)) return o.forEach(kapsamTara); if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k.includes(":")) kapsamAnahtarlari.add(k); kapsamTara(v); } };
+  kapsamTara(JSON.parse(fs.readFileSync(path.join(dataDir, "gys-kapsam.json"), "utf8")));
+  for (const [ad, liste] of [["gys-kartlar", kartlar], ["gys-cezalar", cezalar], ["gys-sureler", sureler]]) {
+    for (const r of liste || []) {
+      if (!Array.isArray(r.bolumler) || r.bolumler.length === 0 || r.bolum !== undefined) { hatalar.push(`${ad} ${r.id}: bolumler dizi olmalı (tekil bolum alanı yasak)`); continue; }
+      for (const b of r.bolumler) if (!mufredatBolumleri.has(b) && !kapsamAnahtarlari.has(b)) hatalar.push(`${ad} ${r.id}: bilinmeyen bolum ${b}`);
+    }
+  }
+}
+
 // D03 veri bütünlüğü
 if (!Array.isArray(sureler) || sureler.length < 20) hatalar.push('gys-sureler.json insufficient rows');
 if (!Array.isArray(cezalar) || cezalar.length < 8) hatalar.push('gys-cezalar.json insufficient rows');

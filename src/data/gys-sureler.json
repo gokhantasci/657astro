@@ -5020,7 +5020,6 @@
   {
     "id": "sur-2709-19b",
     "kanun": "anayasa",
-    "bolum": "anayasa:temel-haklar",
     "madde": "Anayasa m. 19/5",
     "konu": "Anayasa’ya göre toplu olarak işlenen suçlarda azami gözaltı (hâkim önüne çıkarma) süresi",
     "sure": "En çok 4",
@@ -5029,12 +5028,14 @@
     "istisna": "Olağanüstü hâl ve savaş durumlarında bu süreler uzatılabilir.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
-    "guven": 100
+    "guven": 100,
+    "bolumler": [
+      "anayasa:temel"
+    ]
   },
   {
     "id": "sur-5271-91b",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
     "madde": "5271 sayılı CMK m. 91/3",
     "konu": "CMK’ya göre toplu olarak işlenen suçlarda azami gözaltı süresi",
     "sure": "24 saat + 3 gün (en çok 4)",
@@ -5043,12 +5044,14 @@
     "istisna": "Delillerin toplanmasındaki güçlük veya şüpheli sayısının çokluğu nedeniyle Cumhuriyet savcısının yazılı emriyle uzatılır.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
-    "guven": 100
+    "guven": 100,
+    "bolumler": [
+      "5271:koruma-arama"
+    ]
   },
   {
     "id": "sur-5271-102a",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
     "madde": "5271 sayılı CMK m. 102/1",
     "konu": "CMK’ya göre ağır ceza mahkemesinin görevine girmeyen işlerde azami tutukluluk süresi",
     "sure": "1 yıl (+ 6 ay uzatma)",
@@ -5057,12 +5060,14 @@
     "istisna": "Zorunlu hâllerde gerekçeleri gösterilerek en çok 6 ay daha uzatılabilir (toplam 1 yıl 6 ay).",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
-    "guven": 100
+    "guven": 100,
+    "bolumler": [
+      "5271:koruma-arama"
+    ]
   },
   {
     "id": "sur-5271-102b",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
     "madde": "5271 sayılı CMK m. 102/2",
     "konu": "CMK’ya göre ağır ceza mahkemesinin görevine giren işlerde azami tutukluluk süresi",
     "sure": "2 yıl (+ 3 yıl uzatma)",
@@ -5071,12 +5076,14 @@
     "istisna": "TCK 2. Kitap 4. Kısım 4–7. Bölüm suçları ile 3713 sayılı Terörle Mücadele Kanunu suçlarında uzatma süresi toplam 5 yılı geçemez.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
-    "guven": 100
+    "guven": 100,
+    "bolumler": [
+      "5271:koruma-arama"
+    ]
   },
   {
     "id": "sur-5271-102c",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
     "madde": "5271 sayılı CMK m. 102/4",
     "konu": "CMK’ya göre soruşturma evresinde azami tutukluluk süresi",
     "sure": "6 ay / 1 yıl",
@@ -5085,12 +5092,14 @@
     "istisna": "Ağır ceza dışı işlerde 6 ay, ağır ceza işlerinde 1 yıl; terör ve toplu suçlarda 1 yıl 6 ay (+ 6 ay uzatma). 15 yaş altı çocuklarda yarı, 18 yaş altında 3/4 uygulanır.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
-    "guven": 100
+    "guven": 100,
+    "bolumler": [
+      "5271:koruma-arama"
+    ]
   },
   {
     "id": "sur-657-145",
     "kanun": "657",
-    "bolum": "657:disiplin",
     "madde": "657 sayılı DMK m. 145",
     "konu": "657 DMK’ya göre memurun görevden uzaklaştırma (açığa alma) süresi",
     "sure": "En çok 3",
@@ -5099,6 +5108,185 @@
     "istisna": "Ceza kovuşturması nedeniyle görevden uzaklaştırılan memurun durumu her 2 ayda bir incelenir.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
-    "guven": 100
+    "guven": 100,
+    "bolumler": [
+      "657:disiplin"
+    ]
+  },
+  {
+    "id": "sur-5237-66-a",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.66/1-a",
+    "konu": "Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda dava zamanaşımı",
+    "sure": "30",
+    "birim": "Yıl",
+    "baslangic": "Kamu davasının açıldığı tarihte değil, suçun işlendiği tarihten itibaren işlemeye başlar",
+    "istisna": "Kanunda başka türlü yazılmış haller dışında geçerlidir; m.67 durma ve kesilme hâlleri ayrıca uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-66-b",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.66/1-b",
+    "konu": "Müebbet hapis cezasını gerektiren suçlarda dava zamanaşımı",
+    "sure": "25",
+    "birim": "Yıl",
+    "baslangic": "Suçun işlendiği tarih",
+    "istisna": "Kanunda başka türlü yazılmış haller dışında geçerlidir; m.67 durma ve kesilme hâlleri ayrıca uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-66-c",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.66/1-c",
+    "konu": "Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda dava zamanaşımı",
+    "sure": "20",
+    "birim": "Yıl",
+    "baslangic": "Suçun işlendiği tarih",
+    "istisna": "Kanunda başka türlü yazılmış haller dışında geçerlidir; m.67 durma ve kesilme hâlleri ayrıca uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-66-d",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.66/1-d",
+    "konu": "Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda dava zamanaşımı",
+    "sure": "15",
+    "birim": "Yıl",
+    "baslangic": "Suçun işlendiği tarih",
+    "istisna": "Kanunda başka türlü yazılmış haller dışında geçerlidir; m.67 durma ve kesilme hâlleri ayrıca uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-66-e",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.66/1-e",
+    "konu": "Beş yılı geçmeyen hapis veya adlî para cezasını gerektiren suçlarda dava zamanaşımı",
+    "sure": "8",
+    "birim": "Yıl",
+    "baslangic": "Suçun işlendiği tarih",
+    "istisna": "Kanunda başka türlü yazılmış haller dışında geçerlidir; m.67 durma ve kesilme hâlleri ayrıca uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-68-a",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.68/1-a",
+    "konu": "Ağırlaştırılmış müebbet hapis cezasının infazında ceza zamanaşımı",
+    "sure": "40",
+    "birim": "Yıl",
+    "baslangic": "Mahkûmiyet kararının kesinleşmesi (infaz zamanaşımı)",
+    "istisna": "Yurt dışında işlenen suçlar için m.68/3 ayrı hüküm içerir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-68-b",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.68/1-b",
+    "konu": "Müebbet hapis cezasının infazında ceza zamanaşımı",
+    "sure": "30",
+    "birim": "Yıl",
+    "baslangic": "Mahkûmiyet kararının kesinleşmesi (infaz zamanaşımı)",
+    "istisna": "Yurt dışında işlenen suçlar için m.68/3 ayrı hüküm içerir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-68-c",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.68/1-c",
+    "konu": "Yirmi yıl ve daha fazla süreli hapis cezasının infazında ceza zamanaşımı",
+    "sure": "24",
+    "birim": "Yıl",
+    "baslangic": "Mahkûmiyet kararının kesinleşmesi (infaz zamanaşımı)",
+    "istisna": "Yurt dışında işlenen suçlar için m.68/3 ayrı hüküm içerir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-68-d",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.68/1-d",
+    "konu": "Beş yıldan fazla hapis cezasının infazında ceza zamanaşımı",
+    "sure": "20",
+    "birim": "Yıl",
+    "baslangic": "Mahkûmiyet kararının kesinleşmesi (infaz zamanaşımı)",
+    "istisna": "Yurt dışında işlenen suçlar için m.68/3 ayrı hüküm içerir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-68-e",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.68/1-e",
+    "konu": "Beş yıla kadar hapis ve adlî para cezalarının infazında ceza zamanaşımı",
+    "sure": "10",
+    "birim": "Yıl",
+    "baslangic": "Mahkûmiyet kararının kesinleşmesi (infaz zamanaşımı)",
+    "istisna": "Yurt dışında işlenen suçlar için m.68/3 ayrı hüküm içerir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
+  },
+  {
+    "id": "sur-5237-75",
+    "bolumler": [
+      "5237:birinci-kitap"
+    ],
+    "kanun": "5237",
+    "madde": "5237 TCK m.75",
+    "konu": "Önödeme (uzlaşma dışı, yalnız adlî para cezası veya üst sınırı 6 ayı aşmayan hapis gerektiren suçlar)",
+    "sure": "10",
+    "birim": "Gün",
+    "baslangic": "Tebliğ üzerine",
+    "istisna": "Uzlaşma kapsamındaki suçlar hariç; ödeme tebliğden itibaren 10 gün içinde yapılmalıdır, aksi halde kamu davası açılır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-08",
+    "guven": 90
   }
 ]
