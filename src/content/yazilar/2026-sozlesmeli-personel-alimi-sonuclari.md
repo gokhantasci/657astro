@@ -1,7 +1,7 @@
 ---
 title: "2026 Sözleşmeli Personel Alımı Sonuçları: İl ve Komisyon Bazında Açıklanma Durumu"
-description: "Adalet Bakanlığının 7.615 pozisyonluk 4/B alımında 192 adalet komisyonunun 117'sinde sonuç açıklandı; 72 ilde en az bir komisyonun sonucu var, 9 ilde henüz yok."
-date: "2026-12-07"
+description: "Adalet Bakanlığının 7.615 pozisyonluk 4/B alımında 192 adalet komisyonunun 120'sinde sonuç açıklandı; 73 ilde en az bir komisyonun sonucu var, 8 ilde henüz yok."
+date: "2026-12-08"
 kategori: ["Personel","Haberler"]
 odakAnahtar: "sözleşmeli personel alımı sonuçları"
 hedefAnahtarlar: ["sözleşmeli personel alımı", "zabıt kâtibi alımı sonuçları", "adalet bakanlığı personel alımı"]
@@ -11,7 +11,7 @@ gorsel: "./gorseller/kapak-pgm-sozlesmeli-personel-sonuclari-2026.webp"
 gorselAlt: "Adalet Bakanlığı Personel Genel Müdürlüğü 7.615 pozisyonluk sözleşmeli personel alımı sonuçları, temsili adliye görseli"
 ---
 
-Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar komisyon komisyon açıklanıyor. 7 Aralık 2026 itibarıyla adliye duyuru takibimizde **192 komisyonun 117'sinde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu bulunuyor. 72 ilde en az bir komisyonun sonucu açıklandı, **9 ilde** henüz hiçbir PGM sonucu tespit edilmedi.
+Adalet Bakanlığı Personel Genel Müdürlüğünün 6 Haziran 2026 tarihli ilanıyla açılan **7.615 pozisyonluk 4/B sözleşmeli personel alımında** sonuçlar komisyon komisyon açıklanıyor. 8 Aralık 2026 itibarıyla adliye duyuru takibimizde **192 komisyonun 120'sinde** en az bir sözlü sınav sonucu veya nihai başarı duyurusu bulunuyor. 73 ilde en az bir komisyonun sonucu açıklandı, **8 ilde** henüz hiçbir PGM sonucu tespit edilmedi.
 
 Sonuç duyurularının tamamı [Personel kategorisindeki kurum haberleri](/kurum-haberleri/personel/) sayfasında, kaynak adliye ve tarih bilgisiyle listeleniyor.
 
@@ -46,9 +46,17 @@ Adaylar yalnızca bir ünvan ve bir adalet komisyonu için başvuru yapabildi. K
 | Zabıt kâtibi uygulamalı sınavı | 1 Ağustos 2026 Cumartesi |
 | Sözlü sınav çağrısı | En geç 17 Ağustos 2026 |
 | Sözlü sınav | 22 Ağustos 2026 Cumartesi |
-| Sonuçların ilanı | Komisyon takvimine göre, 19 Kasım - 7 Aralık 2026 ağırlıklı |
+| Sonuçların ilanı | Komisyon takvimine göre, 19 Kasım - 8 Aralık 2026 ağırlıklı |
 
 Zabıt kâtibi uygulamalı sınavında adaylardan bilgisayarla üç dakikada yanlışsız ve tekrarsız en az **doksan kelime** yazması istendi. Sözlü sınav 100 puan üzerinden değerlendirildi: mesleki bilgi 40, Atatürk ilkeleri ve inkılâp tarihi 20, genel kültür 20, bir konuyu kavrama ve ifade yeteneği 20 puan. Başarı için en az **70 puan** gerekti.
+
+## 8 Aralık 2026 Güncellemesi: Bugün Açıklanan Komisyonlar ve Ünvanlar
+
+8 Aralık 2026'da **3 yeni adalet komisyonunda** daha PGM sözlü sınav sonuçları yayımlandı ve Şırnak ilinde de ilk sonuç (Cizre) gelmiş oldu:
+
+- **Cizre (Şırnak):** Sözleşmeli zabıt kâtipliği ve sözleşmeli mübaşir sözlü sınav sonuçları
+- **Çarşamba (Samsun):** Sözleşmeli zabıt kâtibi, mübaşir ve destek personeli (hizmetli) sınav sonuç ilanları
+- **İnegöl (Bursa):** Sözleşmeli zabıt kâtibi, mübaşir, hizmetli ile koruma ve güvenlik görevlisi sözlü sınav sonuçları
 
 ## 7 Aralık 2026 Güncellemesi: Bugün Açıklanan Komisyonlar ve Ünvanlar
 
@@ -64,7 +72,7 @@ PGM'nin 7.615 kişilik sözleşmeli personel alımında sonuçlar tek merkezden 
 
 Aşağıdaki tablo, PGM ilanının Ek-1 listesindeki **192 adalet komisyonunun** her biri için ilgili adliye sitesindeki sonuç duyuruları tek tek incelenerek hazırlandı. Kontenjan, komisyonun sınav yapacağı tüm PGM ünvanlarının toplamıdır; il toplamı ilandaki yer bazlı dağılımdan farklı olabilir. **✅ Açıklandı**, komisyonda 7.615 kişilik PGM ilanı kapsamında en az bir sözlü sınav sonucu veya nihai başarı listesi yayımlandığını gösterir; tarih bağlantısı, bu kapsamda yayımlanan **en son sonuç duyurusuna** gider. **🕓 Bekleniyor**, komisyonun sitesinde PGM ünvanlarına ait sonuç duyurusunun tespit edilemediğini gösterir. Zabıt kâtibi, mübaşir, koruma ve güvenlik görevlisi, hizmetli ve inşaat/bilgisayar/mobilya teknisyeni duyuruları sayıldı. Şoför, aşçı ve elektrik/makine teknisyeni başlıkları CTE alımıyla karıştığı için, PGM'yi açıkça anmıyorsa sayılmadı.
 
-117/192 komisyonda en az bir sonuç duyurusu var. 72 ilde en az bir komisyonun sonucu açıklandı.
+120/192 komisyonda en az bir sonuç duyurusu var. 73 ilde en az bir komisyonun sonucu açıklandı.
 
 | İl | Adalet komisyonu | Kontenjan | Sonuç | Sonuç tarihi |
 |---|---|---:|---|---|
@@ -115,7 +123,7 @@ Aşağıdaki tablo, PGM ilanının Ek-1 listesindeki **192 adalet komisyonunun**
 | Bursa | Bursa Bölge Adliye Mahkemesi | 1 | ✅ Açıklandı | [11.11.2026](https://bursabam.adalet.gov.tr/bursa-bolge-adliye-mahkemesi-sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonuclari) |
 | Bursa | Bursa Bölge İdare Mahkemesi | 4 | ✅ Açıklandı | [20.11.2026](https://bursabim.adalet.gov.tr/sozlesmeli-sofor-hizmetli-ve-asci-sinavlari-nihai-basari-sonuclari) |
 | Bursa | Gemlik | 21 | ✅ Açıklandı | [07.12.2026](https://gemlik.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-ve-sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclari) |
-| Bursa | İnegöl | 42 | 🕓 Bekleniyor | — |
+| Bursa | İnegöl | 42 | ✅ Açıklandı | [08.12.2026](https://inegol.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-mubasir-hizmetli-koruma-ve-guvenlik-gorevlisi-sozlu-sinav-sonuclari) |
 | Bursa | Mustafakemalpaşa | 25 | 🕓 Bekleniyor | — |
 | Çanakkale | Biga | 8 | ✅ Açıklandı | [25.11.2026](https://biga.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sozlu-sinav-sonuclari) |
 | Çanakkale | Çanakkale | 36 | ✅ Açıklandı | [07.12.2026](https://canakkale.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-sozlesmeli-zabit-katibi) |
@@ -228,7 +236,7 @@ Aşağıdaki tablo, PGM ilanının Ek-1 listesindeki **192 adalet komisyonunun**
 | Sakarya | Sakarya | 137 | 🕓 Bekleniyor | — |
 | Sakarya | Sakarya Bölge Adliye Mahkemesi | 1 | 🕓 Bekleniyor | — |
 | Samsun | Bafra | 3 | ✅ Açıklandı | [25.11.2026](https://bafra.adalet.gov.tr/bafra-adliyesi-sozlesmeli-zabit-k-tipligi-ve-sozlesmeli-hizmetli-unvanlarina-iliskin-sozlu-sinav-son) |
-| Samsun | Çarşamba | 13 | 🕓 Bekleniyor | — |
+| Samsun | Çarşamba | 13 | ✅ Açıklandı | [08.12.2026](https://carsamba.adalet.gov.tr/sozlesmeli-zabit-k-tibi-alimi-sinav-sonuc-ilani) |
 | Samsun | Samsun | 49 | 🕓 Bekleniyor | — |
 | Samsun | Samsun Bölge Adliye Mahkemesi | 1 | 🕓 Bekleniyor | — |
 | Samsun | Samsun Bölge İdare Mahkemesi | 2 | 🕓 Bekleniyor | — |
@@ -241,7 +249,7 @@ Aşağıdaki tablo, PGM ilanının Ek-1 listesindeki **192 adalet komisyonunun**
 | Şanlıurfa | Siverek | 23 | 🕓 Bekleniyor | — |
 | Şanlıurfa | Şanlıurfa | 181 | 🕓 Bekleniyor | — |
 | Şanlıurfa | Viranşehir | 44 | 🕓 Bekleniyor | — |
-| Şırnak | Cizre | 33 | 🕓 Bekleniyor | — |
+| Şırnak | Cizre | 33 | ✅ Açıklandı | [08.12.2026](https://cizre.adalet.gov.tr/sozlesmeli-zabit-katipligi-ve-sozlesmeli-mubasir-sozlu-sinav-sonuclarina-iliskin-duyuru) |
 | Şırnak | Şırnak | 25 | 🕓 Bekleniyor | — |
 | Tekirdağ | Çerkezköy | 42 | ✅ Açıklandı | [04.12.2026](https://cerkezkoy.adalet.gov.tr/sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru) |
 | Tekirdağ | Çorlu | 40 | ✅ Açıklandı | [04.12.2026](https://corlu.adalet.gov.tr/sozlesmeli-zabit-k-tibi-mubasir-koruma-ve-guvenlik-gorevlisi-destek-personeli-hizmetli-ve-deste) |
@@ -261,19 +269,19 @@ Aşağıdaki tablo, PGM ilanının Ek-1 listesindeki **192 adalet komisyonunun**
 | Zonguldak | Ereğli (Zonguldak) | 10 | ✅ Açıklandı | [25.11.2026](https://karadenizeregli.adalet.gov.tr/sozlesmeli-koruma-ve-guvenlik-sozlu-sinav-sonuclarini-gosterir-ilan) |
 | Zonguldak | Zonguldak | 7 | ✅ Açıklandı | [26.11.2026](https://zonguldak.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinav-sonuc-ilani) |
 
-## Sonucu Henüz Açıklanmayan 9 İl
+## Sonucu Henüz Açıklanmayan 8 İl
 
-Aşağıdaki 9 ilde hiçbir komisyonun PGM sonuç duyurusu tespit edilemedi. Parantez içindeki sayı, il içindeki komisyonların toplam ilan kontenjanıdır ve kalan kadroyu göstermez. Başvurduğunuz komisyonun kendi duyurularını da kontrol edin.
+Aşağıdaki 8 ilde hiçbir komisyonun PGM sonuç duyurusu tespit edilemedi. Parantez içindeki sayı, il içindeki komisyonların toplam ilan kontenjanıdır ve kalan kadroyu göstermez. Başvurduğunuz komisyonun kendi duyurularını da kontrol edin.
 
 - Kocaeli (169)
 - Sakarya (138)
 - Mardin (99)
-- Şırnak (58)
 - Yalova (40)
 - Niğde (39)
 - Uşak (37)
 - Sivas (29)
 - Siirt (27)
+
 
 
 Bu illerde PGM ilanına ilişkin son duyurular genellikle Ağustos 2026'daki uygulamalı sınav sonucu veya sözlü sınava çağrı aşamasına ait. Bir kısmında ise Kasım-Aralık 2026'da yalnızca CTE alımının sonuçları yayımlandı; bu duyurular PGM ilanının sonucu sayılmaz. Komisyonlar sonuçlarını farklı günlerde ilan ettiği için tablo her gün güncellenir.

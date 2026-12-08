@@ -334,9 +334,9 @@ try {
     const durum = durumOku();
     const isler = [
       {
-        anahtar: 'personel-carousel:2026-12-07',
+        anahtar: 'personel-carousel:2026-12-08',
         tur: 'carousel',
-        ad: '2026-12-07-pgm-carousel',
+        ad: '2026-12-08-pgm-carousel',
         slaytlar: CAROUSEL_SLAYTLAR,
         aciklama: CAROUSEL_ACIKLAMA,
       },
