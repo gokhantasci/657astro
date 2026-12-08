@@ -388,3 +388,16 @@ Adayların ayrıca kanun metnine bakmasına gerek kalmadan tek başına öğrenm
 ### Konu sınırı kaynağı (PGM 2025 Ek-2 ilanları)
 
 `src/data/gys-kapsam.json` kuralları 20.08.2025 tarihli PGM GYS (Ek-2/A-K) ve ÜDS (Ek-2/A-M) ilanlarındaki Kitap/Kısım/Bölüm ve madde sınırlarından türetilmiştir (örn. CMK m.22–32, 5. Kitap 1. Kısım, 6. Kitap 3. Kısım ve m.331 kapsam dışı; HMK İspat ve Deliller, Hâkimin Yasaklılığı, Yargılamanın İadesi, Tahkim ve Son Hükümler dışı; 5275 yalnız m.1–22 ve 92–101; 492 yalnız 1. ve 3. Kısım; UYAP başlığı yalnız HMK m.445, CMK m.38/A ve yazı işleri yönetmelikleri m.5). Rapor: `node local-inceleme/kapsam-rapor.mjs`. Kapsam dışı kayıtlar `pasifNeden: "kapsam-disi"` ile pasif tutulur; `havuz-esitle` bunları ajan onayı olsa da açmaz.
+
+## 9. Devir ve durum kuralı (zorunlu)
+
+Bir ajan GYS verisine dokunduğunda, işini bitirmeden önce şunları yapar. Böylece başka bir ajan yarım kalan işi okuyup devam edebilir.
+
+1. **Eklediklerini yaz.** Her yeni dosya için `docs/gys-durum-kaynaklar.md` bölüm 1'e bir satır ekle: dosya, kayıt sayısı, id aralığı, kaynak, güven, commit durumu.
+2. **Karantinayı yaz.** Pasif bıraktığın her grup için bölüm 2'ye satır ekle: adet, `pasifNeden`, neden kaynağı doğrulanmadığı. Anlamsız `pasifNeden` (boş, `(belirtilmemiş)`) yazma.
+3. **Bekleyenleri yaz.** İşlenmemiş kaynağı bölüm 3'te kalan sayıyla belirt. Yarım kalan partiyi "işlendi" sayma.
+4. **Testleri yaz.** Koşulan testleri ve sonucunu bölüm 4'e yaz. Kırmızı test varsa nedenini ve beklentinin neden değiştirilmediğini yaz.
+5. **Panoyu yenile.** `node scripts/gys-durum.mjs --test-notu "..."` çalıştır. `docs/gys-durum.md` elle düzenlenmez.
+6. **Commit yalnızca GYS dosyaları ve `docs/gys-durum*` için.** GYS dışı değişiklikler ancak kullanıcı onayıyla commit edilir.
+
+Bir kaynak (örneğin sorular.txt) için tek bir parti bitirildiğinde de yukarıdaki adımlar tekrarlanır. Yarım kalan iş için devralan ajan `docs/gys-durum-kaynaklar.md` bölüm 7'deki sıradan başlar.

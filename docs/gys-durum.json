@@ -1,0 +1,707 @@
+{
+  "tarih": "2026-12-09",
+  "testNotu": "gys-eski-havuz + gys-cikmis-sorular: 6 geçti, 5 kaldı (ayrıntı docs/gys-durum-kaynaklar.md)",
+  "toplam": {
+    "toplam": 33234,
+    "aktif": 16113,
+    "pasif": 17121,
+    "ajanKuyruk": 0
+  },
+  "pasifNedenler": {
+    "guven-esigi-altinda": 1834,
+    "(belirtilmemiş)": 1624,
+    "kapsam-disi": 126,
+    "sistemde-tekrar": 230,
+    "kaynak-cevap-anlam-denetimi-bekliyor": 18,
+    "resmi-madde-eslesmesi-bekliyor": 22,
+    "gecici-madde-guncellik-denetimi-bekliyor": 5,
+    "mukerrer-soru": 28,
+    "sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor": 46,
+    "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 28,
+    "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
+    "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 12427,
+    "resmi-sayfa-cevap-kapsami-zayif": 58,
+    "eksik-onerme-kalite-denetimi": 16,
+    "129-1-guncel-resmi-kaynak-bekliyor": 4,
+    "semantik-cevap-dogrulamasi-bekliyor": 213,
+    "yeniden-inceleme-bekliyor": 361,
+    "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
+  },
+  "dosyalar": [
+    {
+      "dosya": "gys-sorular-adalet-alan.json",
+      "toplam": 38,
+      "aktif": 7,
+      "pasif": 31,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 3,
+        "(belirtilmemiş)": 28
+      }
+    },
+    {
+      "dosya": "gys-sorular-akdeniz-657-uyarlanmis.json",
+      "toplam": 40,
+      "aktif": 40,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "toplam": 438,
+      "aktif": 264,
+      "pasif": 174,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 167,
+        "kapsam-disi": 7
+      }
+    },
+    {
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "toplam": 529,
+      "aktif": 478,
+      "pasif": 51,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 51
+      }
+    },
+    {
+      "dosya": "gys-sorular-cikmis-ortak.json",
+      "toplam": 110,
+      "aktif": 68,
+      "pasif": 42,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 41,
+        "kapsam-disi": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-cmk-yakalama.json",
+      "toplam": 10,
+      "aktif": 9,
+      "pasif": 1,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-657.json",
+      "toplam": 1213,
+      "aktif": 1109,
+      "pasif": 104,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "sistemde-tekrar": 9,
+        "guven-esigi-altinda": 95
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-adalet-personel.json",
+      "toplam": 776,
+      "aktif": 733,
+      "pasif": 43,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "sistemde-tekrar": 9,
+        "kaynak-cevap-anlam-denetimi-bekliyor": 2,
+        "guven-esigi-altinda": 32
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-anayasa.json",
+      "toplam": 607,
+      "aktif": 598,
+      "pasif": 9,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 4,
+        "kaynak-cevap-anlam-denetimi-bekliyor": 5
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-eksik-dersler.json",
+      "toplam": 756,
+      "aktif": 615,
+      "pasif": 141,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 77,
+        "resmi-madde-eslesmesi-bekliyor": 22,
+        "gecici-madde-guncellik-denetimi-bekliyor": 5,
+        "sistemde-tekrar": 25,
+        "mukerrer-soru": 12
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-genelge.json",
+      "toplam": 1759,
+      "aktif": 902,
+      "pasif": 857,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 646,
+        "sistemde-tekrar": 71,
+        "sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor": 46,
+        "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 27,
+        "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "toplam": 1902,
+      "aktif": 1563,
+      "pasif": 339,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "mukerrer-soru": 1,
+        "guven-esigi-altinda": 334,
+        "sistemde-tekrar": 4
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-mali-ihale.json",
+      "toplam": 476,
+      "aktif": 468,
+      "pasif": 8,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 8
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-ortak.json",
+      "toplam": 1933,
+      "aktif": 1622,
+      "pasif": 311,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 311
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-tebligat.json",
+      "toplam": 200,
+      "aktif": 192,
+      "pasif": 8,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 5,
+        "sistemde-tekrar": 3
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-uyap-segbis.json",
+      "toplam": 441,
+      "aktif": 341,
+      "pasif": 100,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 35,
+        "sistemde-tekrar": 53,
+        "mukerrer-soru": 4,
+        "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
+        "kaynak-cevap-anlam-denetimi-bekliyor": 2
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-yargi.json",
+      "toplam": 2497,
+      "aktif": 2228,
+      "pasif": 269,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "kaynak-cevap-anlam-denetimi-bekliyor": 4,
+        "sistemde-tekrar": 11,
+        "guven-esigi-altinda": 254
+      }
+    },
+    {
+      "dosya": "gys-sorular-eh-yazi-isleri.json",
+      "toplam": 725,
+      "aktif": 702,
+      "pasif": 23,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 4,
+        "sistemde-tekrar": 14,
+        "kaynak-cevap-anlam-denetimi-bekliyor": 5
+      }
+    },
+    {
+      "dosya": "gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json",
+      "toplam": 37,
+      "aktif": 37,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-eski-havuz-denetlenen.json",
+      "toplam": 395,
+      "aktif": 395,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-eski-havuz-imported.json",
+      "toplam": 14199,
+      "aktif": 1662,
+      "pasif": 12537,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "ham-kaynak-resmi-dogrulama-bekliyor": 12427,
+        "sistemde-tekrar": 31,
+        "resmi-sayfa-cevap-kapsami-zayif": 58,
+        "eksik-onerme-kalite-denetimi": 16,
+        "129-1-guncel-resmi-kaynak-bekliyor": 4,
+        "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-genelge-arsiv.json",
+      "toplam": 25,
+      "aktif": 17,
+      "pasif": 8,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 8
+      }
+    },
+    {
+      "dosya": "gys-sorular-genelge-bigm.json",
+      "toplam": 35,
+      "aktif": 24,
+      "pasif": 11,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 11
+      }
+    },
+    {
+      "dosya": "gys-sorular-genelgeler.json",
+      "toplam": 8,
+      "aktif": 3,
+      "pasif": 5,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 5
+      }
+    },
+    {
+      "dosya": "gys-sorular-icra.json",
+      "toplam": 15,
+      "aktif": 13,
+      "pasif": 2,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 2
+      }
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-657-anayasa.json",
+      "toplam": 50,
+      "aktif": 50,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-kanitli.json",
+      "toplam": 9,
+      "aktif": 2,
+      "pasif": 7,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 7
+      }
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-ozgun-parti-01.json",
+      "toplam": 17,
+      "aktif": 17,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-parti2.json",
+      "toplam": 40,
+      "aktif": 40,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-parti3.json",
+      "toplam": 40,
+      "aktif": 40,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-resmi-eslesme.json",
+      "toplam": 292,
+      "aktif": 264,
+      "pasif": 28,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "guven-esigi-altinda": 26,
+        "(belirtilmemiş)": 2
+      }
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-semantik.json",
+      "toplam": 585,
+      "aktif": 0,
+      "pasif": 585,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "semantik-cevap-dogrulamasi-bekliyor": 213,
+        "yeniden-inceleme-bekliyor": 361,
+        "mukerrer-soru": 11
+      }
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-uyarlanmis.json",
+      "toplam": 204,
+      "aktif": 199,
+      "pasif": 5,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 5
+      }
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-verified.json",
+      "toplam": 1,
+      "aktif": 1,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-yargi-tebligat.json",
+      "toplam": 50,
+      "aktif": 48,
+      "pasif": 2,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 2
+      }
+    },
+    {
+      "dosya": "gys-sorular-kurum-cikmis-uyarlanmis.json",
+      "toplam": 22,
+      "aktif": 20,
+      "pasif": 2,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 2
+      }
+    },
+    {
+      "dosya": "gys-sorular-mali-uds-derin.json",
+      "toplam": 135,
+      "aktif": 44,
+      "pasif": 91,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 91
+      }
+    },
+    {
+      "dosya": "gys-sorular-meb8-inkilap-uyarlanmis.json",
+      "toplam": 45,
+      "aktif": 45,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-mevzuat-detay.json",
+      "toplam": 1306,
+      "aktif": 249,
+      "pasif": 1057,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 934,
+        "kapsam-disi": 115,
+        "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
+      }
+    },
+    {
+      "dosya": "gys-sorular-mevzuat-ozgun.json",
+      "toplam": 406,
+      "aktif": 340,
+      "pasif": 66,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 66
+      }
+    },
+    {
+      "dosya": "gys-sorular-ortak.json",
+      "toplam": 41,
+      "aktif": 11,
+      "pasif": 30,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 30
+      }
+    },
+    {
+      "dosya": "gys-sorular-parti10.json",
+      "toplam": 30,
+      "aktif": 30,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti11.json",
+      "toplam": 24,
+      "aktif": 24,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti12.json",
+      "toplam": 16,
+      "aktif": 16,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti13.json",
+      "toplam": 24,
+      "aktif": 24,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti14.json",
+      "toplam": 20,
+      "aktif": 20,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti15.json",
+      "toplam": 24,
+      "aktif": 24,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti16.json",
+      "toplam": 26,
+      "aktif": 26,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti17.json",
+      "toplam": 30,
+      "aktif": 30,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti18.json",
+      "toplam": 25,
+      "aktif": 25,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti4.json",
+      "toplam": 20,
+      "aktif": 20,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti5.json",
+      "toplam": 20,
+      "aktif": 18,
+      "pasif": 2,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 2
+      }
+    },
+    {
+      "dosya": "gys-sorular-parti6.json",
+      "toplam": 20,
+      "aktif": 20,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-parti7.json",
+      "toplam": 25,
+      "aktif": 24,
+      "pasif": 1,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-parti8.json",
+      "toplam": 25,
+      "aktif": 24,
+      "pasif": 1,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-parti9.json",
+      "toplam": 30,
+      "aktif": 25,
+      "pasif": 5,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 5
+      }
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-657-pilot.json",
+      "toplam": 21,
+      "aktif": 21,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-anayasa-pilot.json",
+      "toplam": 17,
+      "aktif": 17,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-guvenlik.json",
+      "toplam": 8,
+      "aktif": 8,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-iyuk-23.json",
+      "toplam": 5,
+      "aktif": 5,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-mali-yargi.json",
+      "toplam": 8,
+      "aktif": 7,
+      "pasif": 1,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-mevzuat.json",
+      "toplam": 50,
+      "aktif": 50,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-ortak.json",
+      "toplam": 50,
+      "aktif": 49,
+      "pasif": 1,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-parti2.json",
+      "toplam": 40,
+      "aktif": 40,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-parti3.json",
+      "toplam": 40,
+      "aktif": 40,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-uds-konu.json",
+      "toplam": 42,
+      "aktif": 19,
+      "pasif": 23,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 23
+      }
+    },
+    {
+      "dosya": "gys-sorular-uds.json",
+      "toplam": 20,
+      "aktif": 12,
+      "pasif": 8,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 8
+      }
+    },
+    {
+      "dosya": "gys-sorular-yargi-derin.json",
+      "toplam": 110,
+      "aktif": 5,
+      "pasif": 105,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 104,
+        "kapsam-disi": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular.json",
+      "toplam": 57,
+      "aktif": 30,
+      "pasif": 27,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "(belirtilmemiş)": 25,
+        "kapsam-disi": 2
+      }
+    }
+  ]
+}
