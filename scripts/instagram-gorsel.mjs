@@ -203,19 +203,24 @@ export async function haberHikayesi(o) {
 // ---------- 10) Personel ve HSK haberi gönderisi (Bakanlık haberleri -> Personel / HSK) ----------
 // h: { source, institution, title, date, url, tags, personel }
 export async function personelHaberiGonderisi(h) {
-  temaUygula('personel:' + h.url);
+  const tema = temaUygula('personel:' + h.url);
   const sonucMu = (h.tags || []).some(x => /sonuç|ilan/i.test(x)) || /sonuç|başarılı/i.test(h.title);
   const hskMi = h.source === 'HSK';
   const kurum = h.institution || (hskMi ? 'HÂKİMLER VE SAVCILAR KURULU' : 'ADALET BAKANLIĞI');
   const rozetMetin = sonucMu ? 'SONUÇ & İLAN' : (hskMi ? 'HSK DUYURUSU' : 'PERSONEL DUYURUSU');
-  let s = rozetOto(160, rozetMetin, sonucMu ? C.yesil : C.altin);
-  s += t(56, 285, kurum, 40, C.altin, 700);
-  let boy = 62;
+  let s = rozetOto(155, rozetMetin, sonucMu ? C.yesil : C.altin);
+  const kurumBoy = kurum.length > 26 ? 46 : 54;
+  s += t(56, 294, kurum, kurumBoy, C.altin, 800);
+  let boy = 60;
   let satir = sar(h.title, 950, boy * 1.08);
-  if (satir.length > 5) { boy = 52; satir = sar(h.title, 950, boy * 1.08); }
-  if (satir.length > 7) { satir = satir.slice(0, 7); satir[6] = satir[6].replace(/[\s.,;:]*\S*$/, '') + '…'; }
+  if (satir.length > 4) { boy = 50; satir = sar(h.title, 950, boy * 1.08); }
+  if (satir.length > 6) { satir = satir.slice(0, 6); satir[5] = satir[5].replace(/[\s.,;:]*\S*$/, '') + '…'; }
   const adim = Math.round(boy * 1.24);
-  s += baslikSatirlari(satir, 365, boy, adim);
+  const yBaslik = 374;
+  s += baslikSatirlari(satir, yBaslik, boy, adim);
+  const acikTema = tema.ad === 'gazete-krem' || tema.ad === 'haber-beyaz';
+  const yayinRenk = acikTema ? '#15803d' : (tema.ad === 'son-dakika-kirmizi' ? '#fde047' : '#4ade80');
+  s += t(56, yBaslik + satir.length * adim + 4, 'Yayınlandı', boy, yayinRenk, 800, 'start', SERIF);
   let host = 'adalet.gov.tr';
   try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
   const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : 'Personel Duyurusu')).slice(0, 48);
