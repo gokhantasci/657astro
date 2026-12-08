@@ -509,6 +509,12 @@ html[data-sub-tema="gys"][data-theme="dark"] .btn:not(.btn--quiet) { color: var(
   transform: rotate(45deg);
 }
 .gys-ana-konu-kart h4 a:active { background: var(--kupon-zemin); }
+.gys-ana-konu-kart__havuz {
+  color: var(--color-muted);
+  font-size: 0.86em;
+  font-weight: 500;
+  white-space: nowrap;
+}
 .gys-konu-aramasi { display: grid; gap: 4px; margin-block: 0 16px; }
 .gys-konu-aramasi label { font-size: var(--text-sm); font-weight: 650; }
 .gys-konu-aramasi__alan { position: relative; }

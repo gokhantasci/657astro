@@ -10,6 +10,7 @@ import {
   dugumBul,
   dugumSorulari,
   dugumYolu,
+  havuzMuhtemelSoruSayisi,
   karistir,
   sonsuzSonrakiSoru,
   soruyuHazirla,
@@ -343,7 +344,7 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     ic: $('[data-gys-sihirbaz-ic]')!,
     kok: agacKok,
     sadeAd,
-    soruSayisi: (d) => havuz(d).length,
+    soruSayisi: (d) => havuzMuhtemelSoruSayisi(havuz(d), 'klasik'),
     secildi: (id) => dugumSec(id),
   });
   herYerde('[data-gys-secim-ac]').forEach((b) => b.addEventListener('click', () => sihirbaz.ac(depo.seciliDugumId, depo.secimOnayli)));
@@ -505,16 +506,18 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
         const grup = unvan.cocuklar?.find((d) => d.id === `${unvan.id}-${tur}`);
         if (!grup) return '';
         const grupYolu = `${TABAN}/sinav/${unvan.id}/${grup.id}/`;
+        const grupMuhtemel = havuzMuhtemelSoruSayisi(havuz(grup), 'klasik');
         const kartlar = (grup.cocuklar ?? []).map((konu) => {
           const ad = esc(sadeAd(konu.ad).replace(/^\d+\.\s*/, ''));
+          const muhtemel = havuzMuhtemelSoruSayisi(havuz(konu), 'klasik');
           const yol = `${grupYolu}${konu.id}/`;
           return `<li class="gys-ana-konu-kart" data-gys-konu-kart>
             <span class="gys-ana-konu-kart__kota"><span class="visually-hidden">Sınavda </span><b class="num">${konu.soruKotasi ?? '—'}</b> Soru</span>
-            <h4><a href="${esc(yol)}">${ad}</a></h4>
+            <h4><a href="${esc(yol)}"><span><span data-gys-konu-ad>${ad}</span> <span class="gys-ana-konu-kart__havuz num">(${muhtemel.toLocaleString('tr-TR')} soru)</span></span></a></h4>
           </li>`;
         }).join('');
         return `<section class="gys-ana-mufredat__grup" data-gys-konu-grubu="${tur}" aria-labelledby="gys-ana-grup-${tur}">
-          <a class="gys-ana-mufredat__grup-bas" href="${esc(grupYolu)}"><h3 id="gys-ana-grup-${tur}">${ad}</h3>
+          <a class="gys-ana-mufredat__grup-bas" href="${esc(grupYolu)}"><h3 id="gys-ana-grup-${tur}">${ad} <span class="gys-ana-konu-kart__havuz num">(${grupMuhtemel.toLocaleString('tr-TR')} soru)</span></h3>
             <span class="num">${grup.soruKotasi === undefined ? '' : `${grup.soruKotasi} soru `}<span aria-hidden="true">→</span></span>
           </a>
           <ul>${kartlar}</ul>
@@ -531,7 +534,7 @@ function gysKur(root: HTMLElement, tumSorular: GysSoru[], bekleyenHavuz?: Promis
     const durum = kutu.querySelector<HTMLElement>('[data-gys-konu-ara-durum]')!;
     const gruplar = [...kutu.querySelectorAll<HTMLElement>('[data-gys-konu-grubu]')];
     const kartlar = [...kutu.querySelectorAll<HTMLElement>('[data-gys-konu-kart]')].map((kart) => {
-      const ad = kart.querySelector('h4')!.textContent!.trim();
+      const ad = (kart.querySelector('[data-gys-konu-ad]') ?? kart.querySelector('h4'))!.textContent!.trim();
       return { kart, ad, anahtar: normalize(ad) };
     });
 
