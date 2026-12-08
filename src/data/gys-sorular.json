@@ -6,7 +6,7 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.1",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.1’e göre aşağıdakilerden hangisi bu Kanun hükümlerine göre tebligat çıkarabilecek mercilerden biridir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.1’e göre aşağıdakilerden hangisi bu Kanun hükümlerine göre tebligat çıkarabilecek mercilerden biridir?**",
     "dogru": [
       "Kazai merciler",
       "5018 sayılı Kanuna ekli (I) sayılı cetvelde yer alan genel bütçe kapsamındaki kamu idareleri",
@@ -26,7 +26,8 @@
       "Özel dernekler",
       "Apartman ve site yönetimleri",
       "Özel vakıflar (yükseköğretim kurumu olmayan)",
-      "Serbest muhasebeci mali müşavirlik büroları"
+      "Serbest muhasebeci mali müşavirlik büroları",
+      "Ticaret ve sanayi odaları (m.7/a kapsamındaki meslek kuruluşları)"
     ],
     "aciklama": "7201 s.K. m.1 uyarınca kazai merciler, 5018 sayılı Kanuna ekli (I), (II), (III) ve (IV) sayılı cetvellerdeki kamu idareleri, vakıf yükseköğretim kurumları, il özel idareleri, belediyeler, köy tüzel kişilikleri, barolar ve noterler tebligat çıkarabilir. Özel şirket, dernek, sendika veya siyasi partiler bu kapsamda değildir.",
     "surum": "2025-08-20",
@@ -37,7 +38,8 @@
         "madde": "1"
       }
     ],
-    "guven": 91
+    "guven": 91,
+    "mevzuatAlinti": "Kazaî merciler, 10/12/2003 tarihli ve 5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanununa ekli (I) sayılı cetvelde yer alan genel bütçe kapsamındaki kamu idareleri, (II) sayılı cetvelde yer alan özel bütçeli idareler, (III) sayılı cetvelde yer alan düzenleyici ve denetleyici kurumlar, (IV) sayılı cetvelde yer alan sosyal güvenlik kurumları ile vakıf yükseköğretim kurumları, il özel idareleri, belediyeler, köy hükmî şahsiyetleri, barolar ve noterler tarafından yapılacak elektronik ortam da dâhil tüm tebligat, bu Kanun hükümlerine göre Posta ve Telgraf Teşkilatı Genel Müdürlüğü veya memur vasıtasıyla yapılır."
   },
   {
     "id": "t7201-02",
@@ -46,16 +48,16 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.1",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.1’e göre elektronik ortam dâhil tüm tebligatlar kural olarak hangi vasıtalarla yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.1’e göre elektronik ortam dâhil tüm tebligatlar kural olarak hangi vasıtalarla yapılır?**",
     "dogru": [
       "Posta ve Telgraf Teşkilatı Genel Müdürlüğü (PTT) veya memur vasıtasıyla"
     ],
     "yanlis": [
-      "Yalnızca özel kargo şirketleri veya zabıta vasıtasıyla",
-      "Yalnızca noterler veya muhtarlar vasıtasıyla",
-      "Yalnızca adliye mübaşirleri vasıtasıyla",
-      "Yalnızca elektronik posta ve kısa mesaj (SMS) vasıtasıyla",
-      "Yalnızca kolluk kuvvetleri vasıtasıyla"
+      "Özel kargo şirketleri veya belediye zabıtası vasıtasıyla",
+      "Noterler veya mahalle muhtarları vasıtasıyla",
+      "Adliye mübaşirleri veya icra kâtipleri vasıtasıyla",
+      "Elektronik posta ve kısa mesaj (SMS) vasıtasıyla",
+      "Kolluk kuvvetleri veya il özel idaresi memurları vasıtasıyla"
     ],
     "aciklama": "7201 s.K. m.1 gereğince elektronik ortam dâhil tüm tebligatlar PTT veya memur vasıtasıyla yapılır.",
     "surum": "2025-08-20",
@@ -67,7 +69,8 @@
       }
     ],
     "guven": 77,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "...tarafından yapılacak elektronik ortam da dâhil tüm tebligat, bu Kanun hükümlerine göre Posta ve Telgraf Teşkilatı Genel Müdürlüğü veya memur vasıtasıyla yapılır."
   },
   {
     "id": "t7201-03",
@@ -76,16 +79,16 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.2",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.2’ye göre memur vasıtasıyla tebligat yapılabilmesi hangi hâllerde mümkündür?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.2’ye göre memur vasıtasıyla tebligat yapılabilmesi hangi hâllerde mümkündür?**",
     "dogru": [
-      "Diğer kanunlarda özel hüküm bulunması veya tehirinde zarar umulan işlerde ya da aynı yerde bulunan 1. maddede yazılı daire ve müesseseler arasında veya bu daire ve müesseselerde bulunan şahıslara yapılacak tebligatlarda"
+      "Özel kanun hükmü varsa, gecikmesinde zarar umulan işlerde veya aynı yerdeki m.1 daireleri arasındaki/personeline tebligatta"
     ],
     "yanlis": [
-      "Yalnızca muhatabın yazılı talebi üzerine her türlü işlemde",
-      "Yalnızca ağır ceza mahkemelerinde görülen davalarda",
-      "Yalnızca tebligat ücretinin iki katının yatırılması hâlinde",
-      "Yalnızca köy tüzel kişiliklerinin çıkardığı tebligatlarda",
-      "PTT’nin grevde olması hâlinde valilik kararıyla"
+      "Muhatabın yazılı talebi üzerine her türlü yargı ve idari tebligat işleminde",
+      "Yargılaması devam eden ağır ceza mahkemesi dosyalarındaki tüm duruşma davetlerinde",
+      "Normal tebligat tarifesinin iki katı tutarındaki acele harcın peşin yatırılmasında",
+      "Köy tüzel kişilikleri ile belediyelerin kendi aralarındaki tüm idari yazışmalarda",
+      "Posta dağıtımında gecikme yaşanması hâlinde valiliğin genelge yayımlaması durumunda"
     ],
     "aciklama": "m.2 uyarınca diğer kanunlarda özel hüküm bulunması, gecikmesinde (tehirinde) zarar umulan işler veya aynı yerdeki m.1 daire/müesseseleri arasındaki ya da buralardaki kişilere yapılacak tebligatlar kendi memurları veya mahalli mülkiye amirinin emriyle zabıta vasıtasıyla yaptırılabilir.",
     "surum": "2025-08-20",
@@ -97,7 +100,8 @@
       }
     ],
     "guven": 72,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Diğer kanunlarda özel hüküm bulunması halinde veya tehirinde zarar umulan işlerde veya aynı yerde bulunan 1 inci maddede yazılı daire ve müesseseler arasında veya bu daire ve müesseselerde bulunan şahıslara yapılacak tebligat, kendi memurları veya mahalli mülkiye amirinin emriyle zabıta vasıtasıyla yaptırılır."
   },
   {
     "id": "t7201-04",
@@ -106,16 +110,16 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.5",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.5’e göre tebliği çıkaran merci tarafından tayin olunan mühlet içinde gerekli masrafı vermeyen kişi hakkında nasıl işlem yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.5’e göre tebliği çıkaran merci tarafından tayin olunan mühlet içinde gerekli masrafı vermeyen kişi hakkında nasıl işlem yapılır?**",
     "dogru": [
       "Tebliğ talebinden vazgeçmiş addolunur; zaruri sebeplerden dolayı bu mühlete riayet edilmemesi hâlinde yeni bir mühlet verilir"
     ],
     "yanlis": [
-      "Masraf hazineden karşılanır ve kişiye iki katı rücu edilir",
-      "Dava kendiliğinden esastan reddedilir",
-      "Kişiye idari para cezası uygulanır ve evrak icraya gönderilir",
-      "Tebligat ilanen yapılır ve masrafı muhtardan tahsil edilir",
-      "Hiçbir ek süre verilmeksizin dosya işlemden kaldırılır"
+      "Tebligat masrafı Hazine ödeneğinden karşılanır ve yargılama sonunda ilgili kişiye iki katı tutarında rücu edilir",
+      "Usul ekonomisi gereğince tebliğ işlemi durdurulur ve açılmış olan dava kendiliğinden esastan reddedilir",
+      "Masrafı yatırmayan tarafa idari para cezası uygulanır ve eksik tebligat bedeli icra yoluyla tahsil edilir",
+      "Evrak ilanen tebligat usulüne sevk edilir ve doğan ilan giderleri mahalle muhtarlığı bütçesinden ödenir",
+      "Zaruri sebep bulunup bulunmadığına bakılmaksızın ek süre tanınmadan dosya doğrudan işlemden kaldırılır"
     ],
     "aciklama": "7201 s.K. m.5 uyarınca tarifede yazılı ücretin peşin ödenmesi esastır. Verilen süre içinde masrafı ödemeyen talebinden vazgeçmiş sayılır; ancak zaruri sebeplerle süreye uyulmamışsa yeni bir mühlet verilir.",
     "surum": "2025-08-20",
@@ -127,7 +131,8 @@
       }
     ],
     "guven": 81,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Tebliği çıkaracak merci tarafından tayin olunan mehil içinde gerekli masrafı vermiyen, talebinden sarfınazar etmiş addolunur. Zaruri sebeplerden dolayı bu mehle riayetsizlik halinde yeni bir mehil verilir."
   },
   {
     "id": "t7201-05",
@@ -136,16 +141,16 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.6",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.6’ya göre PTT işletmesine tevdi edilen tebliğ evrakının zıyaı (kaybolması) hâlinde tazminat nasıl belirlenir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.6’ya göre PTT işletmesine tevdi edilen tebliğ evrakının zıyaı (kaybolması) hâlinde masraf/tazminat nasıl belirlenir?**",
     "dogru": [
-      "Posta Kanununun taahhütlü müraselata müteallik hükümleri dairesinde tazminat verilir; ancak tazminat miktarı evrakın yeniden tanzim ve tebliği için gerekli masraftan fazla olamaz"
+      "Mücbir hâller dışında yeniden düzenleme ve tebliğ masrafı Posta Kanununun taahhütlü gönderi hükümlerine göre ödenir"
     ],
     "yanlis": [
-      "Dava değerinin tamamı PTT tarafından hazineye ödenir",
-      "Tebligat masrafının on katı maktu tazminat ödenir",
-      "PTT memurunun aylık maaşının yarısı kesilerek muhataba verilir",
-      "Kamu hizmeti niteliği nedeniyle hiçbir tazminat ödenmez",
-      "Asgari ücretin yarısı tutarında tazminata hükmedilir"
+      "Tebligat konusunu oluşturan dava değerinin tamamı PTT tarafından ilgili mahkeme veznesine ödenir",
+      "Yatırılmış olan peşin tebligat ücretinin on katı tutarında maktu tazminat hak sahibine ödenir",
+      "Kusurlu bulunan PTT dağıtım memurunun aylık maaşından kesinti yapılarak muhataba teslim edilir",
+      "Kamu hizmeti niteliği nedeniyle PTT işletmesine karşı mali tazminat sorumluluğu doğmaz",
+      "Asgari ücretin yarısı tutarında maktu gider tazminatına mahkemece re’sen hükmedilir"
     ],
     "aciklama": "m.6 çok kritik bir dip sorudur: PTT’de kaybolan tebliğ evrakı için Posta Kanununun taahhütlü gönderilere ilişkin hükümlerine göre tazminat verilir; üst sınır ise evrakın yeniden düzenlenip tebliği için gereken masraftır.",
     "surum": "2025-08-20",
@@ -157,7 +162,8 @@
       }
     ],
     "guven": 79,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "PTT İşletmesi mücbir haller dışında her hangi bir sebeple zıyaa uğrıyan tebliğ evrakının yeniden tanzim ve tebliği için gerekli masraflar, Posta Kanununun taahhütlü müraselata mütaallik hükümlerine göre ödenir."
   },
   {
     "id": "t7201-06",
@@ -166,7 +172,7 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.7/a",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.7/a’ya göre aşağıdakilerden hangisine tebligatın elektronik yolla yapılması ZORUNLUDUR?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.7/a’ya göre aşağıdakilerden hangisine tebligatın elektronik yolla yapılması zorunludur?**",
     "dogru": [
       "Baro levhasına yazılı avukatlar",
       "Noterler",
@@ -177,11 +183,11 @@
       "Kamu kurumu niteliğindeki meslek kuruluşları",
       "5018 sayılı Kanuna ekli (I), (II), (III) ve (IV) sayılı cetvellerdeki kamu idareleri",
       "Özel kanunla kurulan diğer kamu kurum ve kuruluşları ile kanunla kurulan fonlar",
-      "İdareler, kamu iktisadi teşebbüsleri veya sermayesinin %50’sinden fazlası kamuya ait ortaklıkları adli ve idari yargı mercileri nezdinde temsile yetkili kişiler"
+      "İdareler, KİT’ler veya sermayesinin %50’sinden fazlası kamuya ait ortaklıkları yargı mercileri, icra müdürlükleri veya hakemler nezdinde vekil sıfatıyla temsile yetkili kişilerin bağlı bulunduğu birim"
     ],
     "yanlis": [
       "Herhangi bir mesleki sıfatı olmayan gerçek kişiler",
-      "Tebligat adresi yurt dışında bulunan tüm sivil vatandaşlar",
+      "Talebi bulunmayan ve avukat/bilirkişi gibi özel sıfatı olmayan gerçek kişiler",
       "Sadece vergi mükellefi olan basit usul esnaflar",
       "Apartman kat malikleri",
       "Üniversite öğrencileri",
@@ -198,7 +204,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.7/a: Aşağıda belirtilen gerçek ve tüzel kişilere tebligatın elektronik yolla yapılması zorunludur. ... 11. İdareleri, kamu iktisadi teşebbüslerini veya sermayesinin yüzde ellisinden fazlası kamuya ait diğer ortaklıkları; adli ve idari yargı mercileri, icra müdürlükleri veya hakemler nezdinde vekil sıfatıyla temsile yetkili olan kişilerin bağlı bulunduğu birim."
   },
   {
     "id": "t7201-07",
@@ -207,7 +214,7 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.7/a-4",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "Elektronik yolla tebligat, muhatabın elektronik adresine ulaştığı tarihi izleyen kaçıncı günün sonunda yapılmış sayılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu’na göre, elektronik yolla tebligat muhatabın elektronik adresine ulaştığı tarihi izleyen kaçıncı günün sonunda yapılmış sayılır?**",
     "dogru": [
       "Beşinci günün sonunda"
     ],
@@ -216,22 +223,24 @@
       "Üçüncü günün sonunda",
       "Yedinci günün sonunda",
       "Onuncu günün sonunda",
-      "On beşinci günün sonunda"
+      "On beşinci günün sonunda",
+      "E-tebligatın muhatapça açılıp okunduğu günün sonunda"
     ],
     "aciklama": "7201 s.K. m.7/a f.4: Elektronik yolla tebligat, muhatabın elektronik adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır. Muhatabın tebligatı daha erken açıp okuması bu yasal tebliğ tarihini öne çekmez.",
     "surum": "2025-08-20",
     "tur": "madde",
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Elektronik yolla tebligat, muhatabın elektronik adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır."
   },
   {
     "id": "t7201-08",
     "kanun": "7201",
     "bolum": "7201:elektronik",
     "seviye": "zor",
-    "madde": "Elektronik Tebligat Yön. m.9",
+    "madde": "7201 s.K. m. 7/a; Elektronik Tebligat Yön. m. 9/6",
     "kaynak": "https://www.mevzuat.gov.tr/",
-    "soru": "Elektronik tebligat muhatabın UETS adresine 10 Mart günü saat 14.00’te ulaşmış ve muhatap aynı gün saat 15.00’te evrakı açıp okumuştur. Tebligat hukuken hangi gün yapılmış sayılır?",
+    "soru": "Elektronik tebligat muhatabın UETS adresine 10 Mart günü saat 14.00’te ulaşmış ve muhatap aynı gün saat 15.00’te evrakı açıp okumuştur.\n**7201 sayılı Tebligat Kanunu ve Elektronik Tebligat Yönetmeliği’ne göre, tebligat hukuken hangi gün yapılmış sayılır?**",
     "dogru": [
       "15 Mart gününün sonunda"
     ],
@@ -239,7 +248,8 @@
       "10 Mart saat 15.00’te (okunduğu anda)",
       "10 Mart gününün sonunda",
       "14 Mart gününün sonunda",
-      "17 Mart gününün sonunda"
+      "17 Mart gününün sonunda",
+      "16 Mart gününün başında"
     ],
     "aciklama": "Elektronik tebligatın daha önce açılıp okunması tebliğ tarihini değiştirmez; 10 Mart’ı izleyen 5. gün olan 15 Mart gününün sonunda tebliğ yapılmış sayılır ve kanuni süreler 16 Mart’tan itibaren işlemeye başlar.",
     "surum": "2025-08-20",
@@ -250,8 +260,9 @@
         "madde": "9"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 83,
+    "pasif": true,
+    "mevzuatAlinti": "Elektronik Tebligat Yön. m. 9/6: Elektronik yolla tebligat, muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır."
   },
   {
     "id": "t7201-09",
@@ -260,21 +271,22 @@
     "seviye": "akademik",
     "madde": "7201 s.K. m.7/a-3 & UETS Yön.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "Elektronik tebligat zorunlu olan bir kişiye elektronik yolla tebligatın zorunlu bir sebeple yapılamaması hâlinde nasıl hareket edilir?",
+    "soru": "**7201 sayılı Tebligat Kanunu’na göre, elektronik tebligat zorunlu olan bir kişiye elektronik yolla tebligatın zorunlu bir sebeple yapılamaması hâlinde nasıl hareket edilir?**",
     "dogru": [
-      "7201 sayılı Kanunda belirtilen diğer usullerle (fiziki PTT/memur yoluyla) tebligat yapılır"
+      "Kanunda belirtilen diğer fiziki tebligat usulleriyle yapılır"
     ],
     "yanlis": [
-      "Doğrudan ilanen tebligat yoluna gidilir",
-      "Tebligat yapılmış sayılır ve 5 gün beklenir",
-      "Sistem düzelene kadar dosya bekletilir; fiziki tebligat yasaktır",
-      "Muhatabın telefonuna SMS gönderilerek tebligat tamamlanır"
+      "Başka hiçbir araştırma yapılmadan doğrudan ilanen tebligata geçilir",
+      "Evrak sisteme yüklendikten beş gün sonra tebliğ edilmiş sayılır",
+      "Teknik arıza giderilene kadar dosya bekletilerek fiziki tebliğ yapılmaz",
+      "Muhatabın kayıtlı telefonuna kısa mesaj gönderilerek tebliğ tamamlanır"
     ],
     "aciklama": "7201 s.K. m.7/a f.3 açıkça düzenlemiştir: Elektronik yolla tebligatın zorunlu bir sebeple yapılamaması hâlinde bu Kanunda belirtilen diğer usullerle tebligat yapılır.",
     "surum": "2025-08-20",
     "tur": "capraz-madde",
     "guven": 76,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Birinci ve ikinci fıkra hükümlerine göre elektronik yolla tebligatın zorunlu bir sebeple yapılamaması hâlinde bu Kanunda belirtilen diğer usullerle tebligat yapılır."
   },
   {
     "id": "t7201-10",
@@ -283,7 +295,7 @@
     "seviye": "dip",
     "madde": "Elektronik Tebligat Yön. m.15/1-ç",
     "kaynak": "Elektronik Tebligat Yönetmeliği m.15/1-ç (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5)",
-    "soru": "Elektronik Tebligat Yönetmeliğine göre Ulusal Elektronik Tebligat Sistemi (UETS) delil kayıtları PTT tarafından kaç yıl süreyle muhafaza edilir?",
+    "soru": "**Elektronik Tebligat Yönetmeliği’ne göre Ulusal Elektronik Tebligat Sistemi (UETS) delil kayıtları PTT tarafından kaç yıl süreyle muhafaza edilir?**",
     "dogru": [
       "30 yıl"
     ],
@@ -292,7 +304,8 @@
       "10 yıl",
       "15 yıl",
       "20 yıl",
-      "Süresiz"
+      "Süresiz",
+      "25 yıl"
     ],
     "aciklama": "Elektronik Tebligat Yönetmeliği m.15/1-ç uyarınca PTT tarafından UETS delil kayıtları 30 yıl (işlem ve erişim kayıtları ise m.15/1-c uyarınca 10 yıl) süreyle muhafaza edilir.",
     "surum": "2025-08-20",
@@ -305,7 +318,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 90
+    "guven": 89,
+    "mevzuatAlinti": "Elektronik Tebligat Yönetmeliği m. 15/1-ç: Delil kayıtları otuz yıl."
   },
   {
     "id": "t7201-11",
@@ -314,15 +328,15 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.10",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.10’a göre bilinen en son adrese çıkarılan tebligat yapılamazsa veya bilinen adres tebligata elverişli değilse ne yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.10’a göre bilinen en son adrese çıkarılan tebligat yapılamazsa veya bilinen adres tebligata elverişli değilse ne yapılır?**",
     "dogru": [
-      "Muhatabın adres kayıt sisteminde (MERNİS) bulunan yerleşim yeri adresi bilinen en son adres olarak kabul edilir ve tebligat buraya yapılır"
+      "Adres kayıt sistemindeki yerleşim yeri adresi bilinen en son adres sayılarak tebligat buraya yapılır"
     ],
     "yanlis": [
-      "Doğrudan ilanen tebligat yapılır",
-      "Doğrudan m.35’e göre eski adresin kapısına asılır",
-      "Zabıta aracılığıyla yeni adres bulunmadan hiçbir tebligat çıkarılamaz",
-      "Tebligat muhatabın iş yeri adresine değil muhtarlığa iade edilir"
+      "Başka adres araştırması yapılmaksızın doğrudan ilanen tebligat usulüne başvurulur",
+      "Tebliğ evrakı m.35 uyarınca doğrudan bilinen eski adresin bina kapısına asılır",
+      "Zabıta tahkikatıyla yeni adres tespit edilmeden MERNİS adresine tebligat çıkarılmaz",
+      "Evrak muhatabın yerleşim yeri yerine doğrudan kayıtlı olduğu muhtarlığa iade edilir"
     ],
     "aciklama": "m.10/2: Bilinen en son adresin tebligata elverişli olmadığının anlaşılması veya tebligat yapılamaması hâlinde, muhatabın adres kayıt sisteminde bulunan yerleşim yeri adresi, bilinen en son adresi olarak kabul edilir ve tebligat buraya yapılır.",
     "surum": "2025-08-20",
@@ -334,7 +348,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Bilinen en son adresin tebligata elverişli olmadığının anlaşılması veya tebligat yapılamaması hâlinde, muhatabın adres kayıt sisteminde bulunan yerleşim yeri adresi, bilinen en son adresi olarak kabul edilir ve tebligat buraya yapılır."
   },
   {
     "id": "t7201-12",
@@ -343,7 +358,7 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.11",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.11’e göre vekil vasıtasıyla takip edilen işlerde birden fazla vekil bulunması ve tebligatın bunlardan birden fazlasına yapılması hâlinde hangi tarih tebliğ tarihi sayılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.11’e göre vekil vasıtasıyla takip edilen işlerde birden fazla vekil bulunması ve tebligatın bunlardan birden fazlasına yapılması hâlinde hangi tarih tebliğ tarihi sayılır?**",
     "dogru": [
       "Bunlardan ilkine yapılan tebliğ tarihi asıl tebliğ tarihi sayılır"
     ],
@@ -351,7 +366,8 @@
       "En son tebliğ yapılan vekilin tebliğ tarihi esas alınır",
       "Asile yapılan tebliğ tarihi esas alınır",
       "Baro sicil numarası en küçük olan vekilin tebliğ tarihi esas alınır",
-      "Tüm vekillere tebliğ tamamlanmadan süre başlamaz"
+      "Tüm vekillere tebliğ tamamlanmadan süre başlamaz",
+      "Asil hangi vekilin tebliğini onaylarsa o vekile yapılan tebliğ tarihi esas alınır"
     ],
     "aciklama": "m.11/1: Vekil vasıtasıyla takip edilen işlerde tebligat vekile yapılır. Vekil birden çok ise bunlardan birine tebligat yapılması yeterlidir. Eğer tebligat birden fazla vekile yapılmış ise, bunlardan ilkine yapılan tebliğ tarihi asıl tebliğ tarihi sayılır.",
     "surum": "2025-08-20",
@@ -362,7 +378,8 @@
         "madde": "11"
       }
     ],
-    "guven": 91
+    "guven": 91,
+    "mevzuatAlinti": "Vekil vasıtasıyla takip edilen işlerde tebligat vekile yapılır. Vekil birden çok ise bunlardan birine tebligat yapılması yeterlidir. Eğer tebligat birden fazla vekile yapılmış ise, bunlardan ilkine yapılan tebliğ tarihi asıl tebliğ tarihi sayılır."
   },
   {
     "id": "t7201-13",
@@ -371,15 +388,15 @@
     "seviye": "akademik",
     "madde": "7201 s.K. m.11/1 (son cümle)",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.11’e göre vekil vasıtasıyla takip edilen işlerde tebligatın vekile yapılması kuralının kanunda açıkça saklı tutulan istisnası hangisidir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.11’e göre vekil vasıtasıyla takip edilen işlerde tebligatın vekile yapılması kuralının kanunda açıkça saklı tutulan istisnası hangisidir?**",
     "dogru": [
       "Ceza Muhakemesi Kanununun, kararların sanıklara tebliğ edilmelerine ilişkin hükümleri saklıdır"
     ],
     "yanlis": [
-      "İcra takiplerinde ödeme emrinin borçlunun eşine tebliği saklıdır",
-      "Vergi cezalarının yalnızca şirket ortaklarına tebliği saklıdır",
-      "Aile hukuku davalarında tüm ara kararların asile tebliği zorunludur",
-      "Hiçbir istisnası yoktur; her hâlde yalnız vekile tebligat yapılır"
+      "İcra takiplerinde ödeme emrinin borçlunun eşine tebliğine ilişkin hükümler saklıdır",
+      "Vergi cezalarının şirket ortaklarının ikametgâhına tebliğine ilişkin hükümler saklıdır",
+      "Aile hukuku davalarında tüm ara kararların bizzat asile tebliğine ilişkin hükümler saklıdır",
+      "İdari yargı davalarında yürütmeyi durdurma kararlarının asile tebliğine ilişkin hükümler saklıdır"
     ],
     "aciklama": "m.11/1 son cümle: 'Ancak, Ceza Muhakemesi Kanununun, kararların sanıklara tebliğ edilmelerine ilişkin hükümleri saklıdır.' Sınavlarda en sık sorulan akademik istisnalardandır.",
     "surum": "2025-08-20",
@@ -392,7 +409,8 @@
       }
     ],
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Ancak, Ceza Muhakemeleri Usulu Kanununun, kararların sanıklara tebliğ edilmelerine ilişkin hükümleri saklıdır."
   },
   {
     "id": "t7201-14",
@@ -401,7 +419,7 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.12–13",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.13’e göre tüzel kişilere yapılacak tebligatta yetkili temsilci (mümessil) mutat iş saatlerinde iş yerinde bulunmazsa veya evrakı bizzat alamayacak durumda olursa tebligat kime yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.13’e göre tüzel kişilere yapılacak tebligatta yetkili temsilci (mümessil) mutat iş saatlerinde iş yerinde bulunmazsa veya evrakı bizzat alamayacak durumda olursa tebligat kime yapılır?**",
     "dogru": [
       "O yerde hazır bulunan memur veya müstahdemlerinden birine yapılır"
     ],
@@ -409,7 +427,8 @@
       "Doğrudan şirketin bulunduğu mahallenin muhtarına bırakılır",
       "Şirket ortaklarından herhangi birinin ev adresine yapılır",
       "Ticaret sicili müdürlüğüne teslim edilir",
-      "Evrak iade edilir ve ilanen tebligat yapılır"
+      "Evrak iade edilir ve ilanen tebligat yapılır",
+      "Tüzel kişi temsilcisinin aynı konutta oturan eşine veya hizmetçisine yapılır"
     ],
     "aciklama": "m.13 uyarınca tüzel kişiler namına kendilerine tebligat yapılacak kimseler mutat iş saatlerinde bulunmaz veya evrakı bizzat alamayacak hâlde olurlarsa tebligat o yerdeki memur veya müstahdemlerinden birine yapılır (Yönetmelik m.21: öncelikle evrak müdürü/yetkili memura, o da yoksa diğer memur/müstahdeme).",
     "surum": "2025-08-20",
@@ -424,7 +443,8 @@
         "madde": "13"
       }
     ],
-    "guven": 92
+    "guven": 92,
+    "mevzuatAlinti": "Hükmi şahıslar namına kendilerine tebliğ yapılacak kimseler her hangi bir sebeple mütat iş saatlerinde iş yerinde bulunmadıkları veya o sırada evrakı bizzat alamıyacak bir halde oldukları takdirde tebliğ, orada hazır bulunan memur veya müstahdemlerinden birine yapılır."
   },
   {
     "id": "t7201-15",
@@ -433,7 +453,7 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.14",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.14’e göre astsubaylar hariç erbaş ve erlere yapılacak tebligat kime yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.14’e göre astsubaylar hariç erbaş ve erlere yapılacak tebligat kime yapılır?**",
     "dogru": [
       "Kıta kumandanı ve müessese amiri gibi en yakın üste yapılır"
     ],
@@ -441,7 +461,8 @@
       "Doğrudan Milli Savunma Bakanlığına yapılır",
       "Askerlik şubesi başkanlığına yapılır",
       "Nöbetçi subaya değil, ailesinin ikametgâhına yapılır",
-      "Doğrudan PTT şubesinden kendilerine teslim edilir"
+      "Doğrudan PTT şubesinden kendilerine teslim edilir",
+      "Doğrudan birlik nöbetçi amiri veya nöbetçi subayına yapılır"
     ],
     "aciklama": "m.14/1: Astsubaylar hariç olmak üzere erbaş ve erlere yapılacak tebligat, kıta kumandanı ve müessese amiri gibi en yakın üste yapılır. Subay, astsubay ve askeri memurlara ise nöbetçi amiri veya subayı muhatabı derhal bulundurmakla yükümlüdür; mümkün olmazsa tebliğ nöbetçi amirine/subayına yapılır (m.14/2).",
     "surum": "2025-08-20",
@@ -452,7 +473,8 @@
         "madde": "14"
       }
     ],
-    "guven": 92
+    "guven": 92,
+    "mevzuatAlinti": "Astsubaylar hariç olmak üzere erata yapılacak tebliğler, kıta kumandanı ve müessese amiri gibi en yakın üste yapılır."
   },
   {
     "id": "t7201-16",
@@ -461,7 +483,7 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.16",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.16’ya göre kendisine tebliğ yapılacak şahıs adresinde bulunmazsa tebliğ kime yapılabilir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.16’ya göre kendisine tebliğ yapılacak şahıs adresinde bulunmazsa tebliğ kime yapılabilir?**",
     "dogru": [
       "Kendisi ile aynı konutta oturan kişilere veya hizmetçilerinden birine"
     ],
@@ -469,7 +491,8 @@
       "Aynı apartmanda oturan herhangi bir komşuya",
       "Aynı mahalledeki esnafa",
       "Muhatabın başka şehirde oturan kardeşine",
-      "Yalnızca muhatabın eşine (çocuklarına yapılamaz)"
+      "Aynı binanın kapıcısına veya apartman yöneticisine",
+      "Muhatabı ziyarete gelmiş geçici misafirlere"
     ],
     "aciklama": "m.16: Kendisine tebliğ yapılacak şahıs adresinde bulunmazsa tebliğ kendisi ile aynı konutta oturan kişilere veya hizmetçilerinden birine yapılır. (2011 değişikliğiyle 'aile fertleri' ibaresi 'aynı konutta oturan kişiler' olarak genişletilmiştir!)",
     "surum": "2025-08-20",
@@ -480,7 +503,8 @@
         "madde": "16"
       }
     ],
-    "guven": 88
+    "guven": 88,
+    "mevzuatAlinti": "Kendisine tebliğ yapılacak şahıs adresinde bulunmazsa tebliğ kendisi ile aynı konutta oturan kişilere veya hizmetçilerinden birine yapılır."
   },
   {
     "id": "t7201-17",
@@ -489,15 +513,16 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.19",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.19’a göre mevkuf (tutuklu) ve mahkûmlara (hükümlülere) ait tebliğlerin yapılmasını kim temin eder?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.19’a göre mevkuf (tutuklu) ve mahkûmlara (hükümlülere) ait tebliğlerin yapılmasını kim temin eder?**",
     "dogru": [
       "Bunların bulunduğu müessese müdürü veya memuru"
     ],
     "yanlis": [
-      "Yalnızca infaz hâkimi",
+      "İnfaz hâkimliği yazı işleri müdürü",
       "Cumhuriyet başsavcılığı yazı işleri müdürü",
       "Hükümlünün avukatı",
-      "Jandarma bölük komutanı"
+      "Jandarma bölük komutanı",
+      "Tutuklunun adres kayıt sistemindeki ikametgâh muhtarı"
     ],
     "aciklama": "m.19: Mevkuf ve mahkûmlara ait tebliğlerin yapılmasını, bunların bulunduğu müessese müdür veya memuru temin eder. (1 yıl veya daha fazla hürriyeti bağlayıcı ceza nedeniyle kısıtlı hükümlülere vasi atanmışsa m.11/2 uyarınca tebligat vasiye yapılır!)",
     "surum": "2025-08-20",
@@ -508,7 +533,8 @@
         "madde": "19"
       }
     ],
-    "guven": 89
+    "guven": 89,
+    "mevzuatAlinti": "Mevkuf ve mahkümlara ait tebliğlerin yapılmasını, bunların bulunduğu müessese müdür veya memuru temin eder."
   },
   {
     "id": "t7201-18",
@@ -517,7 +543,7 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.21/1",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.21/1’e göre (normal adreste tebliğ imkânsızlığı veya tebellüğden imtina hâlinde) tebliğ tarihi hangi tarihtir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.21/1’e göre (normal adreste tebliğ imkânsızlığı veya tebellüğden imtina hâlinde) tebliğ tarihi hangi tarihtir?**",
     "dogru": [
       "İhbarnamenin kapıya yapıştırıldığı tarih"
     ],
@@ -525,7 +551,8 @@
       "Evrakın muhtardan teslim alındığı tarih",
       "İhbarnamenin yapıştırılmasından 5 gün sonraki tarih",
       "En yakın komşuya haber verildikten 3 gün sonraki tarih",
-      "Tebliğ memurunun evrakı PTT’ye iade ettiği tarih"
+      "Tebliğ memurunun evrakı PTT’ye iade ettiği tarih",
+      "İhbarnamenin yapıştırılmasından 15 gün sonraki tarih"
     ],
     "aciklama": "m.21/1: Muhatap adreste bulunmaz veya tebellüğden imtina ederse evrak o yerin muhtar/ihtiyar heyeti azası/zabıta amir ve memurlarına imza mukabilinde teslim edilir, ihbarname kapıya yapıştırılır, bulunmama hâlinde komşu/yönetici/kapıcıya haber verilir. İhbarnamenin kapıya yapıştırıldığı tarih tebliğ tarihi sayılır.",
     "surum": "2025-08-20",
@@ -537,7 +564,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 92
+    "guven": 92,
+    "mevzuatAlinti": "İhbarnamenin kapıya yapıştırıldığı tarih, tebliğ tarihi sayılır."
   },
   {
     "id": "t7201-19",
@@ -546,7 +574,7 @@
     "seviye": "akademik",
     "madde": "7201 s.K. m.21/2",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.21/2’ye göre MERNİS (adres kayıt sistemi) şerhli adrese çıkarılan tebligatta muhatap o adreste hiç oturmamış veya adresten sürekli olarak ayrılmış olsa dahi yapılan tebligatta aşağıdakilerden hangisi m.21/1’den FARKLI olarak aranmaz?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.21/2’ye göre MERNİS (adres kayıt sistemi) şerhli adrese çıkarılan tebligatta muhatap o adreste hiç oturmamış veya adresten sürekli olarak ayrılmış olsa dahi yapılan tebligatta aşağıdakilerden hangisi m.21/1’den farklı olarak aranmaz?**",
     "dogru": [
       "En yakın komşulardan birine, varsa yönetici veya kapıcıya haber verilmesi şartı aranmaz"
     ],
@@ -554,7 +582,8 @@
       "Evrakın muhtara veya ihtiyar heyeti azasına teslimi şartı aranmaz",
       "İhbarnamenin kapıya yapıştırılması şartı aranmaz",
       "İhbarnamenin yapıştırıldığı tarihin tebliğ tarihi sayılması kuralı uygulanmaz",
-      "Zarfın üzerine MERNİS adresi şerhi konulması aranmaz"
+      "Zarfın üzerine MERNİS adresi şerhi konulması aranmaz",
+      "Teslim edilen muhtar veya zabıtanın imzasının mazbataya alınması şartı aranmaz"
     ],
     "aciklama": "m.21/2’nin en meşhur sınav tuzağı: MERNİS şerhli m.21/2 tebligatında evrak muhtara bırakılır ve ihbarname kapıya yapıştırılır; ancak m.21/1’den farklı olarak en yakın komşu/yönetici/kapıcıya haber verme şartı ARANMAZ. Yine ihbarnamenin kapıya yapıştırıldığı tarih tebliğ tarihidir.",
     "surum": "2025-08-20",
@@ -566,7 +595,8 @@
         "fikra": "2"
       }
     ],
-    "guven": 89
+    "guven": 89,
+    "mevzuatAlinti": "Gösterilen adres muhatabın adres kayıt sistemindeki adresi olup, muhatap o adreste hiç oturmamış veya o adresten sürekli olarak ayrılmış olsa dahi, tebliğ memuru tebliğ olunacak evrakı, o yerin muhtar veya ihtiyar heyeti azasından birine veyahut zabıta amir veya memurlarına imza karşılığında teslim eder ve tesellüm edenin adresini ihtiva eden ihbarnameyi gösterilen adresteki binanın kapısına yapıştırır."
   },
   {
     "id": "t7201-20",
@@ -575,15 +605,15 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.22",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.22’ye göre muhatap yerine kendisine tebligat yapılacak kimsenin görünüşüne nazaran en az kaç yaşından aşağı olmaması gerekir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.22’ye göre muhatap yerine kendisine tebligat yapılacak kimsenin görünüşüne nazaran __en az__ kaç yaşından aşağı olmaması ve hangi durumda bulunmaması gerekir?**",
     "dogru": [
-      "18 yaşından aşağı olmaması ve bariz bir surette ehliyetsiz bulunmaması"
+      "18 yaşından aşağı olmaması"
     ],
     "yanlis": [
-      "15 yaşından aşağı olmaması",
-      "16 yaşından aşağı olmaması",
-      "21 yaşından aşağı olmaması",
-      "14 yaşından aşağı olmaması ve okuryazar olması"
+      "15 yaşından aşağı olmaması ve bariz surette ehliyetsiz bulunmaması",
+      "16 yaşından aşağı olmaması ve okuryazar olması",
+      "21 yaşından aşağı olmaması ve aynı soyadı taşıması",
+      "14 yaşından aşağı olmaması ve ergin kılınmış olması"
     ],
     "aciklama": "m.22: Muhatap yerine kendisine tebliğ yapılacak kimsenin görünüşüne nazaran 18 yaşından aşağı olmaması ve bariz bir surette ehliyetsiz bulunmaması lazımdır.",
     "surum": "2025-08-20",
@@ -595,7 +625,8 @@
       }
     ],
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Muhatap yerine kendisine tebliğ yapılacak kimsenin görünüşüne nazaran onsekiz yaşından aşağı olmaması ve bariz bir surette ehliyetsiz bulunmaması lazımdır."
   },
   {
     "id": "t7201-21",
@@ -604,7 +635,7 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.23",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.23’e göre aşağıdakilerden hangisi tebliğ mazbatasında bulunması ZORUNLU hususlardan biridir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.23’e göre aşağıdakilerden hangisi tebliğ mazbatasında bulunması zorunlu hususlardan biridir?**",
     "dogru": [
       "Tebliği çıkaran merciin adı",
       "Tebliği isteyen tarafın adı, soyadı ve adresi",
@@ -612,7 +643,8 @@
       "Tebliğin mevzuu",
       "Tebliğin kime yapıldığı ve tebliğ muhatabından başkasına yapılmış ise o kimsenin adı, soyadı, adresi ve m.22 gereğince tebellüğe ehil olduğu",
       "Tebliğin nerede ve ne zaman yapıldığı",
-      "Tebliği yapanın imzası ile tebellüğ edenin imzası (veya imtina hâlinde buna dair şerh)"
+      "Tebliği yapanın imzası ile tebellüğ edenin imzası (veya imtina hâlinde buna dair şerh)",
+      "Tebligatın adres kayıt sistemindeki adrese yapılması durumunda buna ilişkin kayıt"
     ],
     "yanlis": [
       "Muhatabın T.C. kimlik numarasının tamamı ve anne kızlık soyadı",
@@ -622,7 +654,7 @@
       "Posta dağıtıcısının sicil notu ve görev yaptığı ilçe nüfusu",
       "Davanın bir sonraki duruşma saati ve tanık listesi"
     ],
-    "aciklama": "m.23’te tebliğ mazbatasında yer alması gereken 8 zorunlu unsur açıkça sayılmıştır. Bu unsurlardan birinin eksikliği tebligatın usulsüzlüğüne yol açabilir.",
+    "aciklama": "7201 s.K. m.23te tebliğ mazbatasında yer alması gereken 9 zorunlu bent açıkça sayılmıştır (6099 sayılı Kanunla 8. bent olarak adres kayıt sistemine ilişkin kayıt eklenmiştir).",
     "surum": "2025-08-20",
     "tur": "madde",
     "maddeler": [
@@ -632,7 +664,8 @@
       }
     ],
     "guven": 79,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.23: 1. Tebliği çıkaran merciin adını ... 8. Tebligatın adres kayıt sistemindeki adrese yapılması durumunda buna ilişkin kaydı, 9. Tebliğ evrakı kime verilmiş ise onun imzası ile tebliğ memurunun adı, soyadı ve imzasını, İhtiva etmesi lazımdır."
   },
   {
     "id": "t7201-22",
@@ -641,17 +674,17 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.24",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.24’e göre kendisine tebliğ yapılacak kişi imza edecek kadar yazı bilmez veya imza edemeyecek durumda bulunursa ne yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.24’e göre kendisine tebliğ yapılacak kişi imza edecek kadar yazı bilmez veya imza edemeyecek durumda bulunursa ne yapılır?**",
     "dogru": [
-      "Komşulardan bir kişi huzurunda sol elinin baş parmağı bastırılmak suretiyle tebliğ yapılır; sol elinin baş parmağı yoksa aynı elin diğer bir parmağı, sol eli yoksa sağ elinin baş parmağı, o da yoksa diğer parmaklarından biri bastırılır"
+      "Bir komşu huzurunda sırasıyla sol başparmağı, aynı elin diğer parmağı, sağ başparmağı veya sağ elin diğer parmağı bastırılır"
     ],
     "yanlis": [
-      "Tebligat yapılamaz, evrak mutlaka mahkemeye iade edilir",
-      "Yalnızca sağ elinin işaret parmağı bastırılır, tanık gerekmez",
-      "Muhatabın yerine tebliğ memuru imza atar ve evrakı bırakır",
-      "Noter huzurunda vekâletname alınması beklenir"
+      "İmza atamayan muhataba tebligat yapılamaz ve evrak gerekçeli şerhle mahkemeye iade edilir",
+      "Tanık aranmaksızın muhatabın sağ el işaret parmağı mazbata üzerine bastırılarak işlem tamamlanır",
+      "Muhatabın yerine tebliğ memuru kendi imzasını atarak durumu yalnızca şube defterine işler",
+      "Muhatabın noter huzurunda düzenlenmiş vekâletname veya imza beyanı ibraz etmesi beklenir"
     ],
-    "aciklama": "m.24 sıralaması dip sorularda çok çıkar: Komşu huzurunda sırasıyla (1) sol el baş parmağı, (2) sol elin diğer bir parmağı, (3) sağ el baş parmağı, (4) sağ elin diğer parmaklarından biri bastırılır; iki eli de yoksa iki komşu huzurunda durum mazbataya yazılıp imza ettirilir.",
+    "aciklama": "7201 s.K. m.24 uyarınca komşulardan bir kişi huzurunda sırasıyla: (1) sol el başparmağı, (2) aynı elin diğer bir parmağı, (3) sağ el başparmağı, (4) sağ elin diğer parmaklarından biri bastırılır; iki eli de yoksa evrak kendisine verilir, durum mazbataya yazılıp hazır bulunan şahsa imza ettirilir.",
     "surum": "2025-08-20",
     "tur": "madde",
     "maddeler": [
@@ -661,7 +694,8 @@
       }
     ],
     "guven": 79,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Kendisine tebliğ yapılacak kimse imza edecek kadar yazı bilmez veya imza edemiyecek durumda bulunursa, komşularından bir kişi huzurunda sol elinin baş parmağı bastırılmak suretiyle tebliğ yapılır. Sol elinin baş parmağı bulunmıyan kimsenin, aynı elinin diğer bir parmağı ve sol eli yoksa sağ elinin baş parmağı ve bu da mevcut değilse diğer parmaklarından biri bastırılır. Tebliğ yapılacak kimsenin iki eli de yoksa tebliğ evrakı kendisine verilir."
   },
   {
     "id": "t7201-23",
@@ -670,7 +704,7 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.25/a",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.25/a’ya göre yabancı ülkede bulunan Türk vatandaşına Türkiye Büyükelçiliği veya Konsolosluğu aracılığıyla yapılan bildirimden itibaren kaç gün içinde başvurulmazsa tebligat yapılmış sayılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.25/a’ya göre yabancı ülkede bulunan Türk vatandaşına Türkiye Büyükelçiliği veya Konsolosluğu aracılığıyla yapılan bildirimden itibaren kaç gün içinde başvurulmazsa tebligat yapılmış sayılır?**",
     "dogru": [
       "30 gün"
     ],
@@ -679,7 +713,8 @@
       "15 gün",
       "45 gün",
       "60 gün",
-      "90 gün"
+      "90 gün",
+      "10 gün"
     ],
     "aciklama": "m.25/a: Bildirimin o ülke mevzuatına göre muhataba tebliğ edildiği belgelendirildiğinde, tebliğ tarihinden itibaren 30 gün içinde Türkiye Büyükelçiliği veya Konsolosluğuna başvurulmadığı takdirde tebligat 30. günün bitiminde yapılmış sayılır.",
     "surum": "2025-08-20",
@@ -690,7 +725,8 @@
         "madde": "25/a"
       }
     ],
-    "guven": 92
+    "guven": 92,
+    "mevzuatAlinti": "Bildirimin o ülkenin mevzuatına göre muhataba tebliğ edildiği belgelendirildiğinde, tebliğ tarihinden itibaren otuz gün içinde Türkiye Büyükelçiliği veya Konsolosluğuna başvurulmadığı takdirde tebligat otuzuncu günün bitiminde yapılmış sayılır."
   },
   {
     "id": "t7201-24",
@@ -699,7 +735,7 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.31",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.31’e göre ilanen tebligat, son ilan tarihinden itibaren kural olarak kaç gün sonra yapılmış sayılır ve merci daha uzun bir müddet tayin ederse azami sınır nedir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.31’e göre ilanen tebligat, son ilan tarihinden itibaren kural olarak kaç gün sonra yapılmış sayılır ve merci daha uzun bir müddet tayin ederse __azami__ sınır nedir?**",
     "dogru": [
       "7 gün sonra yapılmış sayılır; merci icabına göre daha uzun bir müddet tayin edebilir ancak bu süre toplam 15 günü geçemez."
     ],
@@ -712,7 +748,7 @@
     "aciklama": "Kanun metni gereği olağan süre son ilandan 7 gün sonradır; merci daha uzun bir süre belirlerse bu süre 7 güne eklenen değil, toplam üst sınır olan 15 günü geçemez (m.29'daki iki ilan arası en az bir haftalık süre ile karıştırılmamalıdır).",
     "surum": "2025-08-20",
     "tur": "madde",
-    "mevzuatAlinti": "7201 s.K. m.31: İlanen tebliğ, son ilan tarihinden itibaren yedi gün sonra yapılmış sayılır. İlanen tebliğe karar veren merci, icabına göre daha uzun bir müddet tayin edebilir. Ancak, bu süre on beş günü geçemez.",
+    "mevzuatAlinti": "7201 s.K. m.31: İlanen tebliğ, son ilan tarihinden itibaren yedi gün sonra yapılmış sayılır.İlanen tebliğe karar veren merci, icabına göre daha uzun bir müddet tayin edebilir. Ancak, bu süre 15 günü geçemez.",
     "yanlisGerekceler": {
       "7 gün sonra yapılmış sayılır; merci 7 güne ek olarak 15 gün daha ekleyip toplam 22 güne çıkarabilir.": "7201 m.31'deki 15 günlük sınır ilave değil toplam üst sınırdır; 22 gün kuralı yoktur.",
       "5 gün sonra yapılmış sayılır; en fazla 10 gün uzatılabilir.": "5 gün UETS (m.7/a) süresidir; ilanen tebligat m.31'de 7 ve 15 gün geçerlidir."
@@ -732,15 +768,15 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.32",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.32’ye göre tebliğ usulüne aykırı yapılmış olsa bile muhatap tebliğe muttali olmuş (öğrenmiş) ise sonuç ne olur?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.32’ye göre tebliğ usulüne aykırı yapılmış olsa bile muhatap tebliğe muttali olmuş (öğrenmiş) ise sonuç ne olur?**",
     "dogru": [
       "Tebliğ muteber (geçerli) sayılır; muhatabın beyan ettiği tarih tebliğ tarihi addolunur"
     ],
     "yanlis": [
-      "Tebligat kesin olarak yok hükmündedir ve yenilenmedikçe geçersizdir",
-      "Tebligat geçerli sayılır ancak tebliğ tarihi evrakın düzenlendiği tarih kabul edilir",
-      "Karşı tarafın onayı olmadan tebligat geçerli sayılamaz",
-      "Muhatabın beyan ettiği tarihten 5 gün sonrası tebliğ tarihi sayılır"
+      "Tebligat yok hükmündedir ve yenilenmedikçe hukuki sonuç doğurmaz.",
+      "Tebligat geçerli sayılır ancak tebliğ tarihi evrakın düzenlendiği tarih kabul edilir.",
+      "Karşı taraf daha erken öğrenildiğini tanıkla ispatlarsa o tarih tebliğ tarihi sayılır.",
+      "Muhatabın beyan ettiği tarihten beş gün sonrası tebliğ tarihi addolunur."
     ],
     "aciklama": "m.32: Tebliğ usulüne aykırı yapılmış olsa bile, muhatabı tebliğe muttali olmuş ise muteber sayılır. Muhatabın beyan ettiği tarih, tebliğ tarihi addolunur.",
     "surum": "2025-08-20",
@@ -751,7 +787,8 @@
         "madde": "32"
       }
     ],
-    "guven": 86
+    "guven": 86,
+    "mevzuatAlinti": "7201 s.K. m.32: Tebliğ usulüne aykırı yapılmış olsa bile, muhatabı tebliğe muttali olmuş ise muteber sayılır. Muhatabın beyan ettiği tarih, tebliğ tarihi addolunur."
   },
   {
     "id": "t7201-26",
@@ -760,15 +797,15 @@
     "seviye": "kolay",
     "madde": "7201 s.K. m.33",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.33’e göre resmî ve adli tatil günlerinde tebligat yapılabilir mi?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.33’e göre resmî ve adli tatil günlerinde tebligat yapılmasıyla ilgili aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Evet, resmî ve adli tatil günlerinde de tebligat caizdir (yapılabilir)"
+      "Resmî ve adli tatil günlerinde de tebligat yapılması caizdir."
     ],
     "yanlis": [
-      "Hayır, resmî tatillerde kesinlikle tebligat yapılamaz",
-      "Yalnızca adli tatilde yapılabilir, resmî bayramlarda yapılamaz",
-      "Yalnızca savcılık izniyle yapılabilir",
-      "Yalnızca elektronik tebligat yapılabilir, fiziki tebligat yapılamaz"
+      "Resmî tatil günlerinde tebligat yapılamaz; tebligat ertesi iş gününe bırakılır.",
+      "Adli tatil günlerinde tebligat yapılabilir ancak resmî bayram günlerinde yapılamaz.",
+      "Resmî ve adli tatil günlerinde tebligat ancak Cumhuriyet savcısının yazılı izniyle yapılır.",
+      "Resmî ve adli tatil günlerinde fizikî tebligat yapılamaz, elektronik tebligat ise yapılabilir."
     ],
     "aciklama": "m.33: Resmî ve adli tatil günlerinde de tebligat caizdir. (Ayrıca Yönetmelik m.55’e göre gece vakti de tebligat yapılabilir.)",
     "surum": "2025-08-20",
@@ -780,7 +817,8 @@
       }
     ],
     "guven": 76,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.33: Resmi ve adli tatil günlerinde de tebligat caizdir."
   },
   {
     "id": "t7201-27",
@@ -789,15 +827,15 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.35",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.35’e göre adresini değiştiren gerçek kişiye m.35’e göre kapıya asma yoluyla tebligat yapılabilmesi için hangi iki şartın BİRLİKTE bulunması gerekir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.35/2’ye göre adresini değiştiren gerçek kişiye yeni adresini bildirmemesi hâlinde kapıya asma yoluyla tebligat yapılabilmesi için hangi iki şartın birlikte gerçekleşmesi gerekir?**",
     "dogru": [
-      "Daha önce kanunun gösterdiği usullere göre kendisine veya adresine tebliğ yapılmış olması VE adres kayıt sisteminde yerleşim yeri adresinin de tespit edilememesi"
+      "Daha önce usulüne göre kendisine veya adresine tebliğ yapılmış olması ve adres kayıt sisteminde yerleşim yeri adresinin de tespit edilememesi."
     ],
     "yanlis": [
-      "Hiç tebligat yapılmamış olması ve komşuların yeni adresi bilmemesi",
-      "Yalnızca adres kayıt sisteminde adresinin bulunması yeterlidir",
-      "Muhtarın yazılı onay vermesi ve zabıta tutanağı tutulması",
-      "Mahkemenin ilanen tebligat kararından sonra 15 gün geçmesi"
+      "Daha önce hiç tebligat yapılmamış olması ve komşuların yeni adresi bilmemesi.",
+      "Adres kayıt sisteminde adresinin bulunması ve muhtarın adresi onaylaması.",
+      "Muhtarın yazılı onay vermesi ve zabıta tarafından adres araştırması yapılması.",
+      "Daha önce usulüne göre tebligat yapılmış olması ve ilanen tebligattan 15 gün geçmesi."
     ],
     "aciklama": "m.35/2: Gerçek kişilerde daha önce usulüne uygun tebliğ yapılmış olmalı, adres değiştirilip bildirilmemiş olmalı VE MERNİS/adres kayıt sisteminde de yerleşim yeri adresi tespit edilememelidir. Bu durumda evrak eski adresin kapısına asılır ve asılma tarihi tebliğ tarihi sayılır.",
     "surum": "2025-08-20",
@@ -809,7 +847,8 @@
       }
     ],
     "guven": 74,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.35/2: Adresini değiştiren kimse yenisini bildirmediği ve adres kayıt sisteminde yerleşim yeri adresi de tespit edilemediği takdirde, tebliğ olunacak evrakın bir nüshası eski adrese ait binanın kapısına asılır ve asılma tarihi tebliğ tarihi sayılır."
   },
   {
     "id": "t7201-28",
@@ -818,15 +857,15 @@
     "seviye": "akademik",
     "madde": "7201 s.K. m.35/4",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.35/4’e göre tüzel kişilere m.35 uyarınca tebligat yapılmasında gerçek kişilerden FARKLI olan temel kural nedir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.35/4’e göre tüzel kişilere m.35 uyarınca tebligat yapılmasında gerçek kişilerden farklı olan temel kural nedir?**",
     "dogru": [
-      "Daha önce tebligat yapılmamış olsa bile tüzel kişiler bakımından resmî kayıtlardaki (ticaret sicili vb.) adresleri esas alınır ve m.35 hükümleri uygulanır"
+      "Daha önce tebligat yapılmamış olsa bile resmî kayıtlardaki adresleri esas alınarak m.35 hükümleri uygulanır."
     ],
     "yanlis": [
-      "Tüzel kişilere m.35 hiçbir koşulda uygulanamaz",
-      "Tüzel kişilere m.35 uygulanabilmesi için en az iki kez fiziki tebligat yapılmış olması gerekir",
-      "Tüzel kişilerin kapısına asma tarihinden 7 gün sonra tebliğ yapılmış sayılır",
-      "Yalnızca kamu tüzel kişilerine uygulanır, ticaret şirketlerine uygulanmaz"
+      "Tüzel kişilere kapıya asma yoluyla tebligat ancak ilanen tebligat sonuçsuz kaldıktan sonra uygulanabilir.",
+      "Tüzel kişilere m.35 uygulanabilmesi için aynı dosyada daha önce en az bir kez fiziki tebligat yapılmış olmalıdır.",
+      "Tüzel kişilerin kapısına asılan evrak, asılma tarihinden itibaren yedi gün sonra tebliğ edilmiş sayılır.",
+      "Resmî kayıtlardaki adres yalnızca kamu tüzel kişilerinde esas alınır; ticaret şirketlerinde geçerli değildir."
     ],
     "aciklama": "m.35/4 (6099 s.K. değişikliği): Daha önce tebligat yapılmamış olsa bile, tüzel kişiler bakımından resmî kayıtlardaki adresleri esas alınır ve bu madde hükümleri uygulanır.",
     "surum": "2025-08-20",
@@ -839,7 +878,8 @@
       }
     ],
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.35/4: Daha önce tebligat yapılmamış olsa bile, tüzel kişiler bakımından resmî kayıtlardaki adresleri esas alınır ve bu madde hükümleri uygulanır."
   },
   {
     "id": "t7201-29",
@@ -848,15 +888,15 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.38",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.38’e göre vekiller birbirlerine doğrudan tebligat yapabilir mi?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.38’e göre vekillerin birbirlerine tebligat yapmasıyla ilgili aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Evet; vekil vasıtasıyla takip edilen davalarda vekiller, makbuz mukabilinde yekdiğerine (birbirlerine) tebligat yapabilirler"
+      "Vekil vasıtasıyla takip edilen davalarda vekiller, makbuz mukabilinde birbirlerine tebligat yapabilirler."
     ],
     "yanlis": [
-      "Hayır, her türlü tebligat mutlaka mahkeme kalemi aracılığıyla yapılır",
-      "Yalnızca noter onayı ile yapılabilir",
-      "Yalnızca ceza davalarında mümkündür, hukuk davalarında yasaktır",
-      "Yalnızca baro başkanının imzasıyla geçerli olur"
+      "Vekiller arasındaki her türlü tebligatın mahkeme kalemi veya PTT aracılığıyla yapılması zorunludur.",
+      "Vekillerin birbirine doğrudan tebligat yapabilmesi için belgenin noter tarafından onaylanması gerekir.",
+      "Vekiller makbuz karşılığı doğrudan tebligatı sadece ceza davalarında yapabilir; hukuk davalarında yapamaz.",
+      "Vekillerin birbirine doğrudan tebligat yapabilmesi için her işlemde baro başkanlığının yazılı izni aranır."
     ],
     "aciklama": "m.38: Vekil vasıtasıyla takip edilen davalarda, vekiller makbuz mukabilinde yekdiğerine tebligat yapabilirler.",
     "surum": "2025-08-20",
@@ -868,7 +908,8 @@
       }
     ],
     "guven": 77,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.38: Vekil vasıtasiyle takibedilen davalarda, vekiller makbuz mukabilinde yekdiğerine tebligat yapabilirler."
   },
   {
     "id": "t7201-30",
@@ -877,15 +918,15 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.51",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.51’e göre (özel kanununda ayrıca düzenlenenler hariç) diğer malî tebligatlar hakkında hangi kanun hükümleri öncelikle uygulanır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.51’e göre (özel kanununda ayrıca düzenlenenler hariç) diğer malî tebligatlar hakkında hangi hükümler uygulanır?**",
     "dogru": [
       "Kendi özel malî kanunlarında (örneğin 213 sayılı VUK) açık hüküm varsa o hüküm, sarahat bulunmayan hâllerde 7201 sayılı Tebligat Kanununun umumi hükümleri uygulanır."
     ],
     "yanlis": [
-      "Mali tebligatların tamamı hiçbir istisna olmaksızın yalnız 7201’e tabidir",
-      "Mali tebligatlar yalnızca ilanen yapılır",
-      "Vergi tebligatlarında 7201 sayılı Kanun hiçbir şekilde uygulanamaz",
-      "Sayıştay tebligatları tamamen Vergi Usul Kanununa tabidir"
+      "Malî tebligatların tamamı kendi özel kanunlarında hüküm bulunsa dahi doğrudan 7201 sayılı Kanuna tabidir.",
+      "Kendi özel kanunlarında açık hüküm bulunmayan malî tebligatlarda yalnızca ilanen tebligat usulü uygulanır.",
+      "Vergi ve malî tebligatlarda özel kanununda hüküm bulunmasa bile 7201 sayılı Kanun hükümleri uygulanamaz.",
+      "Sayıştay ve malî tebligatların tamamı istisnasız olarak Vergi Usul Kanunu hükümlerine tabidir."
     ],
     "aciklama": "Kanun ayrımı: m.49 tapu idarelerince yapılacak tebliğleri, m.50 Sayıştay tebliğlerini, m.51 ise özel kanunlarında hüküm bulunmayan diğer malî tebligatların 7201 genel hükümlerine tabi olduğunu düzenler.",
     "surum": "2025-08-20",
@@ -897,7 +938,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.51: Mali tebliğler, kendi kanunlarında sarahat bulunmıyan hallerde, bu kanunun umumi hükümlerine tevfikan yapılır."
   },
   {
     "id": "t7201-31",
@@ -906,14 +948,14 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.53",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.53’e göre yanlış adres bildirenler hakkında öngörülen ceza nedir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.53’e göre kendisine veya başkasına ait isim veya adresi yanlış olarak bildirenler hakkında öngörülen ceza nedir?**",
     "dogru": [
       "Altı aydan iki yıla kadar hapis cezası"
     ],
     "yanlis": [
       "Üç aydan bir yıla kadar hapis cezası",
       "Bir yıldan üç yıla kadar hapis cezası",
-      "Yalnızca idari para cezası",
+      "Üç aydan bir yıla kadar hapis ve adlî para cezası",
       "İki yıldan beş yıla kadar hapis cezası"
     ],
     "aciklama": "m.53: Bu Kanun mucibince tebligat yapılması gereken hallerde bir kimse kendisinin veya başkasının isim veya adresini yanlış olarak bildirir ise fail hakkında altı aydan iki yıla kadar hapis cezasına hükmolunur.",
@@ -925,7 +967,8 @@
         "madde": "53"
       }
     ],
-    "guven": 88
+    "guven": 88,
+    "mevzuatAlinti": "7201 s.K. m.53: Bu Kanun mucibince tebligat yapılması gereken hallerde bir kimse kendisine veya başkasına ait isim veya adresi yanlış olarak bildirir ise fail hakkında altı aydan iki yıla kadar hapis cezasına hükmolunur."
   },
   {
     "id": "t7201-32",
@@ -934,15 +977,15 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.56",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.56’ya göre tebliğ evrakının veya ihbarnamenin kapıya asılmasına (talikine) karşı koyanlar ya da asılan evrakı koparan/imha edenler hakkında öngörülen ceza nedir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.56’ya göre tebliğ evrakının veya ihbarnamenin kapıya asılmasına (talikine) karşı koyanlar ya da asılan evrakı koparan/imha edenler hakkında öngörülen ceza nedir?**",
     "dogru": [
       "Üç aydan bir yıla kadar hapis ve yirmi beş günden yüz elli güne kadar adli para cezası"
     ],
     "yanlis": [
-      "Altı aydan iki yıla kadar hapis cezası",
-      "Yalnızca uyarma ve idari para cezası",
-      "İki yıldan dört yıla kadar hapis cezası",
-      "Bir aydan altı aya kadar hapis cezası"
+      "Altı aydan iki yıla kadar hapis ve elli günden iki yüz güne kadar adli para cezası",
+      "Bir aydan altı aya kadar hapis ve yirmi beş günden yüz güne kadar adli para cezası",
+      "İki yıldan dört yıla kadar hapis ve yüz günden üç yüz güne kadar adli para cezası",
+      "Altı aydan iki yıla kadar hapis cezası"
     ],
     "aciklama": "m.56: Bu Kanun hükümlerine göre tebliğ evrakının veya ihbarnamenin talikine karşı koyanlar ile talik edilen bu kabil evrakı bulunduğu yerden koparan, imha eden veya okunamaz hale getirenler hakkında, üç aydan bir yıla kadar hapis ve yirmi beş günden yüz elli güne kadar adli para cezasına hükmolunur.",
     "surum": "2025-08-20",
@@ -954,7 +997,8 @@
       }
     ],
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "7201 s.K. m.56: Bu Kanun hükümlerine göre tebliğ evrakının veya ihbarnamenin talikine karşı koyanlar ile talik edilen bu kabil evrakı bulunduğu yerden koparan, imha eden veya okunamaz hale getirenler hakkında, üç aydan bir yıla kadar hapis ve yirmibeş günden yüzelli güne kadar adlî para cezasına hükmolunur."
   },
   {
     "id": "t7201-33",
@@ -963,7 +1007,7 @@
     "seviye": "dip",
     "madde": "7201 s.K. m.54/1",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.54/1 uyarınca, muhatap namına kendilerine tebligat yapılan kimselerin tebliğ evrakını muhataplarına en kısa zamanda vermemeleri ve bundan gecikme veya zarar vukua gelmesi hâlinde uygulanacak ceza nedir?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.54/1 uyarınca, muhatap namına kendilerine tebligat yapılan kimselerin tebliğ evrakını muhataplarına en kısa zamanda vermemeleri ve bundan gecikme veya zarar vukua gelmesi hâlinde uygulanacak ceza nedir?**",
     "dogru": [
       "Bir yıla kadar hapis cezası"
     ],
@@ -993,15 +1037,15 @@
     "seviye": "orta",
     "madde": "7201 s.K. m.17",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.17’ye göre belli bir yerde devamlı olarak meslek veya sanatını icra edenler o yerde bulunmadıkları takdirde tebliğ kime yapılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.17’ye göre belli bir yerde devamlı olarak meslek veya sanatını icra edenler o yerde bulunmadıkları takdirde tebliğ kime yapılır?**",
     "dogru": [
-      "Aynı yerdeki daimî memur veya müstahdemlerinden birine; meslek veya sanatını evinde icra edenlerin memur ve müstahdemlerinden biri bulunmadığı takdirde aynı konutta oturan kişilere veya hizmetçilerinden birine"
+      "Aynı yerdeki daimî memur veya müstahdemine; mesleğini evinde icra ediyorsa aynı konutta oturanlara veya hizmetçiye"
     ],
     "yanlis": [
-      "Yalnızca meslek odası başkanlığına",
-      "Aynı iş hanındaki komşu dükkân sahibine",
-      "Doğrudan iş yerinin bağlı olduğu belediyeye",
-      "Sadece muhatabın kendisine yapılabilir, başkasına yapılamaz"
+      "Mesleğin bağlı bulunduğu meslek odası veya baro başkanlığındaki yetkili birime",
+      "Aynı iş hanında veya sokakta faaliyet gösteren komşu iş yeri sahibine",
+      "İş yerinin ruhsat işlemlerini yürüten ilgili belediye zabıta müdürlüğüne",
+      "Muhatabın bizzat iş yerine dönmesini beklemek üzere doğrudan mahalle muhtarına"
     ],
     "aciklama": "m.17: Belli bir yerde devamlı olarak meslek veya sanatını icra edenler o yerde bulunmazlarsa tebliğ aynı yerdeki daimi memur veya müstahdemlerinden birine yapılır; mesleğini evinde icra edenlerde bunlar yoksa aynı konutta oturanlara veya hizmetçilere yapılır.",
     "surum": "2025-08-20",
@@ -1013,7 +1057,8 @@
       }
     ],
     "guven": 76,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Belli bir yerde devamlı olarak meslek veya sanatını icra edenler, o yerde bulunmadıkları takdirde tebliğ aynı yerdeki daimi memur veya müstahdemlerinden birine, meslek veya sanatını evinde icra edenlerin memur ve müstahdemlerinden biri bulunmadığı takdirde aynı konutta oturan kişilere veya hizmetçilerinden birine yapılır."
   },
   {
     "id": "t7201-35",
@@ -1022,9 +1067,9 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.20",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu m.20’ye göre m.13, 14, 16, 17 ve 18’de yazılı şahıslar, kendisine tebliğ yapılacak kimsenin muvakkaten (geçici olarak) başka yere gittiğini belirtirlerse ve tebliğ evrakını almaktan imtina ederlerse tebligat ne zaman yapılmış sayılır?",
+    "soru": "**7201 sayılı Tebligat Kanunu m.20’ye göre m.13, 14, 16, 17 ve 18’de yazılı şahıslar, kendisine tebliğ yapılacak kimsenin muvakkaten (geçici olarak) başka yere gittiğini belirtirlerse ve tebliğ evrakını almaktan imtina ederlerse tebligat ne zaman yapılmış sayılır?**",
     "dogru": [
-      "İhbarnamenin kapıya yapıştırıldığı tarihten itibaren 15 gün sonra (NOT: m.20 uyarınca evrakı alan kişiye verilmişse verildiği tarihte; almaktan imtina edilirse m.21’e göre ihbarname yapıştırılır ve 15 gün sonra yapılmış sayılır!)"
+      "İhbarnamenin yapıştırılmasından 15 gün sonra"
     ],
     "yanlis": [
       "İhbarnamenin kapıya yapıştırıldığı aynı gün",
@@ -1042,7 +1087,8 @@
       }
     ],
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Kendisine tebliğ yapılacak kimsenin muvakkaten başka bir yere gittiğini belirten kimse, beyanını imzadan imtina ederse, tebliğ eden bu beyanı şerh ve imza eder. Bu durumda ve tebliğ evrakının kabulden çekinme halinde tebligat, 21 inci maddeye göre yapılır. Bu maddeye göre yapılacak tebligatlarda tebliğ, tebliğ evrakının 13, 14, 16, 17 ve 18 inci maddelerde yazılı kişilere verildiği tarihte veya ihbarname kapıya yapıştırılmışsa bu tarihten itibaren onbeş gün sonra yapılmış sayılır."
   },
   {
     "id": "dmk657-01",
@@ -1051,7 +1097,7 @@
     "seviye": "kolay",
     "madde": "657 s.K. m.54",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı Devlet Memurları Kanunu m.54’e göre aday olarak atanmış Devlet memurunun adaylık süresi en az ve en çok ne kadar olabilir?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre aday olarak atanmış Devlet memurunun adaylık süresi __en az__ ve __en çok__ ne kadar olabilir?**",
     "dogru": [
       "Bir yıldan az, iki yıldan çok olamaz"
     ],
@@ -1059,7 +1105,8 @@
       "Altı aydan az, bir yıldan çok olamaz",
       "Bir yıldan az, üç yıldan çok olamaz",
       "İki yıldan az, üç yıldan çok olamaz",
-      "Doksan günden az, bir yıldan çok olamaz"
+      "Doksan günden az, bir yıldan çok olamaz",
+      "Altı aydan az, iki yıldan çok olamaz"
     ],
     "aciklama": "657 s.K. m.54/2: Aday olarak atanmış Devlet memurunun adaylık süresi bir yıldan az iki yıldan çok olamaz ve bu süre içinde aday memurun başka kurumlara nakli yapılamaz.",
     "surum": "2025-08-20",
@@ -1070,7 +1117,8 @@
         "madde": "54"
       }
     ],
-    "guven": 90
+    "guven": 95,
+    "mevzuatAlinti": "Aday olarak atanmış Devlet memurunun adaylık süresi bir yıldan az iki yıldan çok olamaz ve bu süre içinde aday memurun başka kurumlara nakli yapılamaz."
   },
   {
     "id": "dmk657-02",
@@ -1079,9 +1127,9 @@
     "seviye": "kolay",
     "madde": "657 s.K. m.102",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı Devlet Memurları Kanunu m.102’ye göre hizmeti 1 yıldan 10 yıla kadar (10 yıl dâhil) olan Devlet memurlarının yıllık izin süresi kaç gündür?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre hizmeti 1 yıldan 10 yıla kadar (10 yıl dâhil) olan Devlet memurlarının yıllık izin süresi kaç gündür?**",
     "dogru": [
-      "20 gün (zorunlu hallerde gidiş ve dönüş için en çok 2’şer gün yol izni eklenebilir)"
+      "20 gün"
     ],
     "yanlis": [
       "15 gün",
@@ -1098,8 +1146,8 @@
         "madde": "102"
       }
     ],
-    "guven": 77,
-    "pasif": true
+    "guven": 85,
+    "mevzuatAlinti": "Devlet memurlarının yıllık izin süresi, hizmeti 1 yıldan on yıla kadar (On yıl dahil) olanlar için yirmi gün, hizmeti on yıldan fazla olanlar için 30 gündür."
   },
   {
     "id": "dmk657-03",
@@ -1108,9 +1156,9 @@
     "seviye": "orta",
     "madde": "657 s.K. m.127",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı DMK m.127’ye göre uyarma, kınama, aylıktan kesme ve kademe ilerlemesinin durdurulması cezalarında disiplin soruşturmasına başlama zamanaşımı süresi fiilin öğrenildiği tarihten itibaren ne kadardır?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre uyarma, kınama, aylıktan kesme ve kademe ilerlemesinin durdurulması cezalarında disiplin soruşturmasına başlama zamanaşımı süresi fiilin öğrenildiği tarihten itibaren ne kadardır?**",
     "dogru": [
-      "1 ay (Devlet memurluğundan çıkarma cezasında 6 ay; ceza verme yetkisi her hâlde fiilin işlendiği tarihten itibaren 2 yıl)"
+      "1 ay"
     ],
     "yanlis": [
       "15 gün",
@@ -1127,8 +1175,8 @@
         "madde": "127"
       }
     ],
-    "guven": 77,
-    "pasif": true
+    "guven": 85,
+    "mevzuatAlinti": "Bu Kanunun 125 inci maddesinde sayılan fiil ve halleri işleyenler hakkında, bu fiil ve hallerin işlendiğinin öğrenildiği tarihten itibaren; a) Uyarma, kınama, aylıktan kesme ve kademe ilerlemesinin durdurulması cezalarında bir ay içinde disiplin soruşturmasına... başlanmadığı takdirde disiplin cezası verme yetkisi zamanaşımına uğrar."
   },
   {
     "id": "dmk657-04",
@@ -1137,9 +1185,9 @@
     "seviye": "kolay",
     "madde": "657 s.K. m.130 & m.135",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı DMK’ya göre disiplin soruşturmasında memura tanınacak savunma süresi ve verilen disiplin cezasına itiraz süresi kaçar gündür?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre disiplin soruşturmasında memura tanınacak savunma süresi ve verilen disiplin cezasına itiraz süresi kaçar gündür?**",
     "dogru": [
-      "Savunma süresi en az 7 gün; disiplin cezasına itiraz süresi tebliğden itibaren 7 gün"
+      "Savunma süresi en az 7 gün; itiraz süresi 7 gün"
     ],
     "yanlis": [
       "Savunma süresi 5 gün; itiraz süresi 15 gün",
@@ -1160,7 +1208,8 @@
         "madde": "135"
       }
     ],
-    "guven": 87
+    "guven": 91,
+    "mevzuatAlinti": "m.130: ... 7 günden az olmamak üzere verdiği süre içinde... m.135: İtirazda süre, kararın ilgiliye tebliği tarihinden itibaren yedi gündür."
   },
   {
     "id": "dmk657-05",
@@ -1169,7 +1218,7 @@
     "seviye": "zor",
     "madde": "657 s.K. m.125",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "657 sayılı DMK m.125’e göre aşağıdakilerden hangisi 'Aylıktan Kesme' (brüt aylıktan 1/30–1/8) cezasını gerektiren fiil ve hâllerden biridir?",
+    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre aşağıdakilerden hangisi aylıktan kesme cezasını gerektiren fiil ve hâllerdendir?**",
     "dogru": [
       "Kasıtlı olarak verilen emir ve görevleri tam ve zamanında yapmamak",
       "Özürsüz olarak bir veya iki gün göreve gelmemek",
@@ -1178,8 +1227,8 @@
       "Hizmet içinde Devlet memurunun itibar ve güven duygusunu sarsacak nitelikte davranışlarda bulunmak"
     ],
     "yanlis": [
-      "Özürsüz ve kesintisiz 3–9 gün göreve gelmemek (Kademe ilerlemesinin durdurulması)",
-      "Göreve sarhoş gelmek, görev yerinde alkollü içki içmek (Kademe ilerlemesinin durdurulması)",
+      "Özürsüz ve kesintisiz 3–9 gün göreve gelmemek",
+      "Göreve sarhoş gelmek, görev yerinde alkollü içki içmek",
       "Özürsüz olarak bir yılda toplam 20 gün göreve gelmemek (Memurluktan çıkarma)",
       "Belirlenen kılık ve kıyafet hükümlerine aykırı davranmak (Uyarma)",
       "Verilen emirlere itiraz etmek (Kınama)"
@@ -1193,7 +1242,8 @@
         "madde": "125"
       }
     ],
-    "guven": 90
+    "guven": 92,
+    "mevzuatAlinti": "C - Aylıktan kesme: Memurun, brüt aylığından 1/30 - 1/8 arasında kesinti yapılmasıdır. a) Kasıtlı olarak; verilen emir ve görevleri tam ve zamanında yapmamak... b) Özürsüz olarak bir veya iki gün göreve gelmemek..."
   },
   {
     "id": "anayasa-01",
@@ -1202,7 +1252,7 @@
     "seviye": "kolay",
     "madde": "Anayasa m.146–158",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "1982 Anayasası’nda 'Yüksek Mahkemeler' başlığı altında sayılan mahkemelerden biri aşağıdakilerden hangisidir?",
+    "soru": "**1982 Anayasası’nda “Yüksek Mahkemeler” başlığı altında sayılan mahkemelerden biri aşağıdakilerden hangisidir?**",
     "dogru": [
       "Anayasa Mahkemesi",
       "Yargıtay",
@@ -1214,7 +1264,8 @@
       "Hâkimler ve Savcılar Kurulu",
       "Bölge Adliye Mahkemesi",
       "Yüksek Seçim Kurulu",
-      "Bölge İdare Mahkemesi"
+      "Bölge İdare Mahkemesi",
+      "Askerî Yargıtay"
     ],
     "aciklama": "1982 Anayasası’nda 4 Yüksek Mahkeme sayılmıştır: Anayasa Mahkemesi, Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi. Sayıştay, YSK ve HSK yüksek mahkeme değildir.",
     "surum": "2025-08-20",
@@ -1273,7 +1324,8 @@
         "madde": "158"
       }
     ],
-    "guven": 90
+    "guven": 87,
+    "mevzuatAlinti": "Anayasa Üçüncü Kısım, Üçüncü Bölüm, C. Yüksek mahkemeler: Anayasa Mahkemesi (m. 146), Yargıtay (m. 154), Danıştay (m. 155), Uyuşmazlık Mahkemesi (m. 158). (Askeri Yargıtay m. 156 ve Askeri Yüksek İdare Mahkemesi m. 157, 21/1/2017-6771/16 md. ile mülga.)"
   },
   {
     "id": "anayasa-02",
@@ -1282,7 +1334,7 @@
     "seviye": "orta",
     "madde": "Anayasa m.146 & m.147",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "1982 Anayasası’na göre Anayasa Mahkemesi kaç üyeden oluşur ve üyelerin görev süresi kaç yıldır?",
+    "soru": "**1982 Anayasası’na göre Anayasa Mahkemesi kaç üyeden oluşur ve üyelerin görev süresi kaç yıldır?**",
     "dogru": [
       "15 üyeden oluşur; üyeler 12 yıl için seçilir ve bir kimse iki defa seçilemez"
     ],
@@ -1290,7 +1342,8 @@
       "11 üyeden oluşur; üyeler 10 yıl için seçilir",
       "17 üyeden oluşur; üyeler 12 yıl için seçilir",
       "15 üyeden oluşur; üyeler 8 yıl için seçilir ve yeniden seçilebilir",
-      "13 üyeden oluşur; üyeler 65 yaşına kadar görev yapar"
+      "13 üyeden oluşur; üyeler 65 yaşına kadar görev yapar",
+      "15 üyeden oluşur; üyeler 12 yıl için seçilir ve en fazla iki defa seçilebilir"
     ],
     "aciklama": "Anayasa m.146–147: Anayasa Mahkemesi 15 üyeden oluşur (3’ünü TBMM, 12’sini Cumhurbaşkanı seçer). Üyeler 12 yıl için seçilir, bir kimse iki defa seçilemez ve 65 yaşını doldurunca emekliye ayrılır.",
     "surum": "2025-08-20",
@@ -1305,7 +1358,8 @@
         "madde": "147"
       }
     ],
-    "guven": 90
+    "guven": 88,
+    "mevzuatAlinti": "Anayasa m. 146: Anayasa Mahkemesi onbeş üyeden kurulur. / m. 147: Anayasa Mahkemesi üyeleri oniki yıl için seçilirler. Bir kimse iki defa Anayasa Mahkemesi üyesi seçilemez."
   },
   {
     "id": "anayasa-03",
@@ -1314,9 +1368,9 @@
     "seviye": "orta",
     "madde": "Anayasa m.159",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "1982 Anayasası m.159’a göre Hâkimler ve Savcılar Kurulu (HSK) kaç üyeden oluşur ve kaç daire hâlinde çalışır?",
+    "soru": "**1982 Anayasası m. 159’a göre Hâkimler ve Savcılar Kurulu (HSK) kaç üyeden oluşur ve kaç daire hâlinde çalışır?**",
     "dogru": [
-      "13 üyeden oluşur ve 2 daire hâlinde çalışır (Başkanı Adalet Bakanıdır)"
+      "13 üyeden oluşur ve 2 daire hâlinde çalışır"
     ],
     "yanlis": [
       "22 üyeden oluşur ve 3 daire hâlinde çalışır",
@@ -1324,7 +1378,7 @@
       "11 üyeden oluşur ve 3 daire hâlinde çalışır",
       "13 üyeden oluşur ve 3 daire hâlinde çalışır"
     ],
-    "aciklama": "Anayasa m.159 (2017 değişikliği): HSK 13 üyeden oluşur (Adalet Bakanı başkan, Bakan Yardımcısı tabii üye, 4 üye Cumhurbaşkanı, 7 üye TBMM tarafından seçilir) ve 2 daire hâlinde çalışır.",
+    "aciklama": "Anayasa m. 159 (2017 değişikliği): HSK 13 üyeden oluşur (Başkanı Adalet Bakanıdır; metinde Adalet Bakanlığı Müsteşarı tabii üye yazılı olup 703 s. KHK uyarınca bu görev Bakan Yardımcısınca yürütülür; 4 üye Cumhurbaşkanı, 7 üye TBMM tarafından seçilir) ve 2 daire hâlinde çalışır.",
     "surum": "2025-08-20",
     "tur": "madde",
     "maddeler": [
@@ -1333,7 +1387,9 @@
         "madde": "159"
       }
     ],
-    "guven": 87
+    "guven": 81,
+    "mevzuatAlinti": "Anayasa m. 159: (Değişik fıkra: 21/1/2017-6771/14 md.) Hâkimler ve Savcılar Kurulu onüç üyeden oluşur; iki daire halinde çalışır. Kurulun Başkanı Adalet Bakanıdır.",
+    "pasif": true
   },
   {
     "id": "hmk6100-01",
@@ -1344,13 +1400,14 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu m.102’ye göre adli tatil her yıl hangi tarihler arasındadır?",
     "dogru": [
-      "20 Temmuz’da başlar, 31 Ağustos’ta sona erer; yeni adli yıl 1 Eylül’de başlar"
+      "20 Temmuz’da başlar, 31 Ağustos’ta sona erer"
     ],
     "yanlis": [
       "1 Ağustos’ta başlar, 5 Eylül’de sona erer",
       "15 Temmuz’da başlar, 31 Ağustos’ta sona erer",
       "20 Temmuz’da başlar, 5 Eylül’de sona erer",
-      "1 Temmuz’da başlar, 31 Ağustos’ta sona erer"
+      "1 Temmuz’da başlar, 31 Ağustos’ta sona erer",
+      "20 Temmuz’da başlar, 15 Eylül’de sona erer"
     ],
     "aciklama": "HMK m.102: Adli tatil, her yıl yirmi temmuzda başlar, otuz bir ağustosta sona erer. Yeni adli yıl bir eylülde başlar. Adli tatile tabi işlerde son günü adli tatile rastlayan süreler tatilin bitiminden itibaren 1 hafta uzatılmış sayılır (m.104).",
     "surum": "2025-08-20",
@@ -1361,7 +1418,8 @@
         "madde": "102"
       }
     ],
-    "guven": 90
+    "guven": 90,
+    "mevzuatAlinti": "MADDE 102- (1) Adli tatil, her yıl yirmi temmuzda başlar, otuz bir ağustosta sona erer. Yeni adli yıl bir eylülde başlar."
   },
   {
     "id": "hmk6100-02",
@@ -1370,7 +1428,7 @@
     "seviye": "orta",
     "madde": "6100 s.K. m.345 & m.361",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "6100 sayılı HMK’ya göre genel istinaf ve temyiz başvuru süreleri ilamın usulen taraflardan her birine tebliğiyle başlayan kaç haftadır?",
+    "soru": "**6100 sayılı Hukuk Muhakemeleri Kanunu’na göre genel istinaf ve temyiz başvuru süreleri, ilamın usulen taraflardan her birine tebliğinden itibaren ne kadardır?**",
     "dogru": [
       "İstinaf süresi 2 hafta; temyiz süresi 2 hafta"
     ],
@@ -1378,7 +1436,8 @@
       "İstinaf süresi 15 gün; temyiz süresi 30 gün",
       "İstinaf süresi 1 hafta; temyiz süresi 2 hafta",
       "İstinaf süresi 2 hafta; temyiz süresi 1 ay",
-      "İstinaf süresi 30 gün; temyiz süresi 15 gün"
+      "İstinaf süresi 30 gün; temyiz süresi 15 gün",
+      "İstinaf süresi 2 hafta; temyiz süresi 1 haftadır"
     ],
     "aciklama": "HMK m.345 (istinaf) ve m.361 (temyiz) uyarınca her iki kanun yolu süresi de kararın tebliğinden itibaren 2 haftadır.",
     "surum": "2025-08-20",
@@ -1393,7 +1452,8 @@
         "madde": "361"
       }
     ],
-    "guven": 91
+    "guven": 91,
+    "mevzuatAlinti": "MADDE 345- (1) İstinaf yoluna başvuru süresi iki haftadır. Bu süre, ilamın usulen taraflardan her birine tebliğiyle işlemeye başlar. MADDE 361- (1) Bölge adliye mahkemesi hukuk dairelerinden verilen temyizi kabil nihai kararlar... aleyhine tebliğ tarihinden itibaren iki hafta içinde temyiz yoluna başvurulabilir."
   },
   {
     "id": "hmk6100-03",
@@ -1410,7 +1470,8 @@
       "7 gün",
       "10 gün",
       "30 gün",
-      "15 gün"
+      "15 gün",
+      "1 ay"
     ],
     "aciklama": "7499 sayılı Kanun ile 1 Haziran 2024 tarihinden itibaren CMK’da itiraz, istinaf (m.273) ve temyiz (m.291) süreleri 7 gün yerine 'iki hafta' ve gerekçeli kararın tebliğinden itibaren başlayacak şekilde yeknesaklaştırılmıştır.",
     "surum": "2025-08-20",
@@ -1425,7 +1486,8 @@
         "madde": "291"
       }
     ],
-    "guven": 95
+    "guven": 95,
+    "mevzuatAlinti": "5271 s.K. m.273/1: İstinaf istemi, hükmün gerekçesiyle birlikte tebliğ edildiği tarihten itibaren iki hafta içinde... m.291/1: Temyiz istemi, hükmün gerekçesiyle birlikte tebliğ edildiği tarihten itibaren iki hafta içinde..."
   },
   {
     "id": "cte5275-01",
@@ -1434,7 +1496,7 @@
     "seviye": "kolay",
     "madde": "5275 s.K. m.38–44",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m.44’e göre yetişkin hükümlülere verilebilecek 'hücreye koyma' disiplin cezası en az ve en çok kaç gün olabilir?",
+    "soru": "**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m.44’e göre yetişkin hükümlülere verilebilecek “hücreye koyma” disiplin cezası __en az__ ve __en çok__ kaç gün olabilir?**",
     "dogru": [
       "1 günden 20 güne kadar"
     ],
@@ -1477,9 +1539,10 @@
         "madde": "44"
       }
     ],
-    "guven": 15,
+    "guven": 45,
     "pasif": true,
-    "pasifNeden": "kapsam-disi"
+    "pasifNeden": "kapsam-disi",
+    "mevzuatAlinti": "5275 s.K. m.44/1: Hücreye koyma cezası, hükümlünün eylemlerinin nitelik ve ağırlığına göre bir günden yirmi güne kadar, açık havaya çıkma hakkı saklı kalmak üzere, geceli ve gündüzlü bir hücrede tek başına tutulması ve her türlü temastan yoksun bırakılmasıdır."
   },
   {
     "id": "cte5275-02",
@@ -1488,15 +1551,15 @@
     "seviye": "orta",
     "madde": "4675 s. İnfaz Hâkimliği K. m.5",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4675 sayılı İnfaz Hâkimliği Kanunu m.5’e göre ceza infaz kurumlarında hükümlü ve tutuklular hakkında yapılan işlem veya faaliyetlere karşı öğrenme tarihinden itibaren kaç gün içinde İnfaz Hâkimliğine şikâyet edilebilir?",
+    "soru": "**4675 sayılı İnfaz Hâkimliği Kanunu m. 5’e göre, ceza infaz kurumlarında hükümlü ve tutuklular hakkında yapılan işlem veya faaliyetlere karşı İnfaz Hâkimliğine şikâyet süresi ne kadardır?**",
     "dogru": [
-      "Öğrenme tarihinden itibaren 15 gün ve her hâlde yapılma tarihinden itibaren 30 gün içinde"
+      "Öğrenmeden itibaren 15 gün, her hâlde yapılma tarihinden itibaren 30 gün"
     ],
     "yanlis": [
       "Öğrenme tarihinden itibaren 7 gün ve her hâlde 15 gün içinde",
       "Öğrenme tarihinden itibaren 30 gün ve her hâlde 60 gün içinde",
       "Öğrenme tarihinden itibaren 10 gün içinde",
-      "Herhangi bir süre sınırı yoktur"
+      "Öğrenmeden itibaren 3 gün, her hâlde yapılma tarihinden itibaren 10 gün"
     ],
     "aciklama": "4675 s.K. m.5: Şikâyet, işlem veya faaliyetin öğrenildiği tarihten itibaren 15 gün, her hâlde yapıldığı tarihten itibaren 30 gün içinde İnfaz Hâkimliğine yapılır.",
     "surum": "2025-08-20",
@@ -1507,7 +1570,9 @@
         "madde": "5"
       }
     ],
-    "guven": 87
+    "guven": 84,
+    "mevzuatAlinti": "Madde 5 – ... bu karar, işlem veya faaliyetlerin öğrenildiği tarihten itibaren onbeş gün, herhalde yapıldığı tarihten itibaren otuz gün içinde şikâyet yoluyla infaz hâkimliğine başvurulabilir.",
+    "pasif": true
   },
   {
     "id": "mali5018-01",
@@ -1516,7 +1581,7 @@
     "seviye": "orta",
     "madde": "5018 s.K. m.31–32",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununa göre bütçeyle ödenek tahsis edilen her bir harcama biriminin en üst yöneticisi kimdir?",
+    "soru": "**5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre, bütçeyle ödenek tahsis edilen her bir harcama biriminin en üst yöneticisi kimdir?**",
     "dogru": [
       "Harcama yetkilisi"
     ],
@@ -1524,7 +1589,8 @@
       "Gerçekleştirme görevlisi",
       "Muhasebe yetkilisi",
       "Üst yönetici",
-      "İç denetçi"
+      "İç denetçi",
+      "Mali hizmetler birimi yöneticisi"
     ],
     "aciklama": "5018 s.K. m.31: Bütçeyle ödenek tahsis edilen her bir harcama biriminin en üst yöneticisi harcama yetkilisidir. Harcama talimatı verme yetkisi harcama yetkilisine aittir.",
     "surum": "2025-08-20",
@@ -1539,7 +1605,8 @@
         "madde": "32"
       }
     ],
-    "guven": 90
+    "guven": 92,
+    "mevzuatAlinti": "5018 s.K. m. 31: Bütçeyle ödenek tahsis edilen her bir harcama biriminin en üst yöneticisi harcama yetkilisidir."
   },
   {
     "id": "mali5018-02",
@@ -1548,19 +1615,19 @@
     "seviye": "orta",
     "madde": "4734 s.K. m.18",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4734 sayılı Kamu İhale Kanunu m.18’e göre aşağıdakilerden hangisi temel ihale usullerinden biridir?",
+    "soru": "**4734 sayılı Kamu İhale Kanunu m. 18’e göre, aşağıdakilerden hangisi uygulanacak ihale usullerinden biridir?**",
     "dogru": [
       "Açık ihale usulü",
       "Belli istekliler arasında ihale usulü",
       "Pazarlık usulü"
     ],
     "yanlis": [
-      "Doğrudan temin (ihale usulü değil, alım yöntemidir)",
+      "Doğrudan temin usulü",
       "Kapalı zarf artırma usulü",
       "Emanet usulü",
       "Teklif toplama usulü"
     ],
-    "aciklama": "4734 s.K. m.18’de 3 ihale usulü sayılmıştır: Açık ihale, Belli istekliler arasında ihale ve Pazarlık usulü. Doğrudan temin m.22’de düzenlenen bir alım yöntemidir, ihale usulü değildir!",
+    "aciklama": "4734 s.K. m. 18’de üç ihale usulü sayılmıştır: açık ihale, belli istekliler arasında ihale ve pazarlık usulü. Doğrudan temin ise m. 22’de düzenlenen bir alım yöntemidir.",
     "surum": "2025-08-20",
     "tur": "madde",
     "maddeler": [
@@ -1569,26 +1636,28 @@
         "madde": "18"
       }
     ],
-    "guven": 90
+    "guven": 80,
+    "mevzuatAlinti": "Madde 18- İdarelerce mal veya hizmet alımları ile yapım işlerinin ihalelerinde aşağıdaki usullerden biri uygulanır: a) Açık ihale usulü. b) Belli istekliler arasında ihale usulü. c) Pazarlık usulü.",
+    "pasif": true
   },
   {
     "id": "ortak-01",
     "kanun": "ortak",
     "bolum": "ortak:yazisma",
     "seviye": "kolay",
-    "madde": "Resmî Yazışma Yön. m.6 & m.16",
+    "madde": "Resmî Yazışma Yön. m. 16/12-a",
     "kaynak": "https://www.mevzuat.gov.tr/",
-    "soru": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmeliğe göre üst makama ve alt makama yazılan yazılar nasıl bitirilir?",
+    "soru": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmeliğe göre, yazışma yapan makamlar arasındaki hiyerarşi yönünden alt makamlara - - - - , üst ve aynı düzeydeki makamlara ise - - - - ibaresiyle bitirilir.\n**Bu hükümde boş bırakılan yerlere aşağıdakilerden hangisi __sırasıyla__ getirilmelidir?**",
     "dogru": [
-      "Alt makama yazılan yazılar 'Rica ederim.', üst ve aynı düzeydeki makamlara yazılan yazılar 'Arz ederim.' ibaresiyle bitirilir"
+      "“… rica ederim.” - “… arz ederim.”"
     ],
     "yanlis": [
-      "Hem üst hem alt makama 'Arz ederim.' yazılır",
-      "Alt makama 'Arz ederim.', üst makama 'Rica ederim.' yazılır",
-      "Tüm resmî yazılar 'Bilgilerinize sunarım.' ile bitirilir",
-      "Aynı düzey makamlara 'Emrederim.' yazılır"
+      "“… arz ederim.” - “… rica ederim.”",
+      "“… arz ederim.” - “… arz ederim.”",
+      "“… rica ederim.” - “… arz ve rica ederim.”",
+      "“… bilgilerinize sunulur.” - “… arz ederim.”"
     ],
-    "aciklama": "Resmî Yazışma Yönetmeliği m.16: Alt makama 'Rica ederim.', üst ve aynı düzeydeki makamlara 'Arz ederim.', üst, aynı düzey ve alt makamlara birlikte dağıtımlı yazılarda 'Arz ve rica ederim.' kullanılır.",
+    "aciklama": "Resmî Yazışma Yönetmeliği m. 16/12-(a) gereğince alt makamlara “… rica ederim.”, üst ve aynı düzeydeki makamlara “… arz ederim.” ibaresi yazılır. Üst, aynı düzey ve alt makamlara birlikte dağıtımlı yazılarda “… arz ve rica ederim.” kullanılır (m. 16/12-b).",
     "surum": "2025-08-20",
     "tur": "capraz-madde",
     "maddeler": [
@@ -1601,8 +1670,9 @@
         "madde": "16"
       }
     ],
-    "guven": 57,
-    "pasif": true
+    "guven": 66,
+    "pasif": true,
+    "mevzuatAlinti": "Resmî Yazışma Yön. m. 16/12-a: Yazışma yapan makamlar arasındaki hiyerarşi yönünden alt makamlara “… rica ederim.”, üst ve aynı düzeydeki makamlara “… arz ederim.” ibaresiyle bitirilir."
   },
   {
     "id": "ortak-02",
@@ -1611,7 +1681,7 @@
     "seviye": "orta",
     "madde": "3071 s. Dilekçe Hakkı K. m.7",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.7’ye göre yetkili makamlara verilen dilekçelerin sonucu veya yapılmakta olan işlemin safahatı dilekçe sahiplerine en geç kaç gün içinde gerekçeli olarak bildirilir?",
+    "soru": "**3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m. 7’ye göre, yetkili makamlara verilen dilekçelerin sonucu veya yapılmakta olan işlemin safahatı dilekçe sahiplerine __en geç__ kaç gün içinde gerekçeli olarak bildirilir?**",
     "dogru": [
       "En geç 30 gün içinde"
     ],
@@ -1619,7 +1689,8 @@
       "En geç 15 gün içinde",
       "En geç 7 gün içinde",
       "En geç 45 gün içinde",
-      "En geç 60 gün içinde"
+      "En geç 60 gün içinde",
+      "En geç 90 gün içinde"
     ],
     "aciklama": "3071 s.K. m.7: Türk vatandaşlarının ve Türkiye’de ikamet eden yabancıların kendileri ve kamu ile ilgili dilek ve şikâyetleri konusunda yetkili makamlara yaptıkları başvuruların sonucu veya safahatı hakkında en geç 30 gün içinde gerekçeli olarak cevap verilir.",
     "surum": "2025-08-20",
@@ -1630,7 +1701,8 @@
         "madde": "7"
       }
     ],
-    "guven": 90
+    "guven": 87,
+    "mevzuatAlinti": "3071 s.K. m. 7: ...başvuruların sonucu veya yapılmakta olan işlemin safahatı hakkında dilekçe sahiplerine en geç otuz gün içinde gerekçeli olarak cevap verilir."
   },
   {
     "id": "cmk5271-01",
@@ -1648,7 +1720,8 @@
       "Tatil gününün gecesi saat 23.59’da biter",
       "Tatil gününden önceki son iş gününde biter",
       "Tatil bitiminden itibaren üç gün sonra biter",
-      "Tatil bitiminden itibaren bir hafta sonra biter"
+      "Tatil bitiminden itibaren bir hafta sonra biter",
+      "Tatil gününün ertesi iş günü saat 12.00’de biter"
     ],
     "aciklama": "5271 sayılı CMK m.39/4 uyarınca son günü bir tatile rastlayan süre, tatilin ertesi iş günü çalışma saati sonunda biter.",
     "surum": "2025-08-20",
@@ -1660,7 +1733,8 @@
         "fikra": "4"
       }
     ],
-    "guven": 95
+    "guven": 95,
+    "mevzuatAlinti": "5271 s.K. m.39/4: Son gün bir tatile rastlarsa süre, tatilin ertesi günü biter."
   },
   {
     "id": "cmk5271-02",
@@ -1678,7 +1752,8 @@
       "Üst sınırı iki yıldan fazla hapis cezasını gerektiren suçlar",
       "Alt sınırı üç yıldan fazla hapis cezasını gerektiren suçlar",
       "Üst sınırı beş yıldan fazla hapis cezasını gerektiren suçlar",
-      "Alt sınırı on yıldan fazla hapis cezasını gerektiren suçlar"
+      "Alt sınırı on yıldan fazla hapis cezasını gerektiren suçlar",
+      "Alt sınırı iki yıldan fazla hapis cezasını gerektiren suçlar"
     ],
     "aciklama": "CMK m.150/3’e göre alt sınırı beş yıldan fazla hapis cezasını gerektiren suçlardan dolayı yapılan soruşturma ve kovuşturmada istemi aranmaksızın müdafi görevlendirilir.",
     "surum": "2025-08-20",
@@ -1690,7 +1765,8 @@
         "fikra": "3"
       }
     ],
-    "guven": 95
+    "guven": 95,
+    "mevzuatAlinti": "5271 s.K. m.150/3: Alt sınırı beş yıldan fazla hapis cezasını gerektiren suçlardan dolayı yapılan soruşturma ve kovuşturmada ikinci fıkra hükmü uygulanır."
   },
   {
     "id": "cmk5271-03",
@@ -1700,15 +1776,16 @@
     "madde": "5271 s.K. m.268",
     "kaynak": "5271 sayılı CMK m.268 (7499 s.K.)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "7499 sayılı Kanun değişikliği sonrası 5271 sayılı CMK m.268’e göre hâkim veya mahkeme kararlarına karşı genel itiraz süresi kaç gündür/haftadır?",
+    "soru": "**7499 sayılı Kanun değişikliği sonrası 5271 sayılı CMK m.268’e göre hâkim veya mahkeme kararlarına karşı genel itiraz süresi kararın öğrenildiği günden itibaren ne kadardır?**",
     "dogru": [
-      "Kararın öğrenildiği günden itibaren 2 hafta"
+      "2 hafta"
     ],
     "yanlis": [
       "Kararın öğrenildiği günden itibaren 7 gün",
       "Kararın öğrenildiği günden itibaren 10 gün",
       "Kararın öğrenildiği günden itibaren 15 gün",
-      "Kararın öğrenildiği günden itibaren 1 ay"
+      "Kararın öğrenildiği günden itibaren 1 ay",
+      "3 hafta"
     ],
     "aciklama": "7499 sayılı Kanun (01/06/2024) ile CMK m.268’deki 7 günlük itiraz süresi 2 hafta olarak değiştirilmiştir.",
     "surum": "2025-08-20",
@@ -1730,7 +1807,7 @@
     "madde": "5271 s.K. m.331/4",
     "kaynak": "5271 sayılı CMK m.331/4",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5271 sayılı Ceza Muhakemesi Kanunu m.331/4’e göre adli tatile rastlayan süreler adli tatilin bittiği günden itibaren kaç gün uzamış sayılır?",
+    "soru": "**5271 sayılı Ceza Muhakemesi Kanunu m.331/4’e göre adli tatile rastlayan süreler adli tatilin bittiği günden itibaren kaç gün uzatılmış sayılır?**",
     "dogru": [
       "3 gün uzamış sayılır"
     ],
@@ -1738,7 +1815,8 @@
       "7 gün (1 hafta) uzamış sayılır",
       "5 gün uzamış sayılır",
       "10 gün uzamış sayılır",
-      "15 gün uzamış sayılır"
+      "15 gün uzamış sayılır",
+      "1 gün uzatılmış sayılır"
     ],
     "aciklama": "HMK’da 1 hafta olan adli tatil uzaması, 5271 sayılı CMK m.331/4’te 3 gün olarak düzenlenmiştir.",
     "surum": "2025-08-20",
@@ -1750,9 +1828,10 @@
         "fikra": "4"
       }
     ],
-    "guven": 85,
+    "guven": 94,
     "pasifNeden": "kapsam-disi",
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "5271 s.K. m.331/4: Adlî tatile rastlayan süreler işlemez. Bu süreler tatilin bittiği günden itibaren üç gün uzatılmış sayılır."
   },
   {
     "id": "cmk5271-05",
@@ -1770,7 +1849,8 @@
       "Hükmün duruşmada tefhim edildiği tarihten itibaren 7 gün",
       "Hükmün tefhim edildiği tarihten itibaren 15 gün",
       "Süre tutum dilekçesi verildiği tarihten itibaren 10 gün",
-      "Dosyanın bölge adliye mahkemesine ulaştığı tarihten itibaren 2 hafta"
+      "Dosyanın bölge adliye mahkemesine ulaştığı tarihten itibaren 2 hafta",
+      "Hükmün duruşmada tefhim edildiği tarihten itibaren 2 hafta"
     ],
     "aciklama": "7499 sayılı Kanun ile süre tutum uygulaması kaldırılmış, CMK m.273 uyarınca 2 haftalık istinaf süresinin hükmün gerekçesiyle birlikte tebliğinden itibaren başlaması esası getirilmiştir.",
     "surum": "2025-08-20",
@@ -1781,6 +1861,7 @@
         "madde": "273"
       }
     ],
-    "guven": 95
+    "guven": 95,
+    "mevzuatAlinti": "5271 s.K. m.273/1: İstinaf istemi, hükmün gerekçesiyle birlikte tebliğ edildiği tarihten itibaren iki hafta içinde hükmü veren mahkemeye bir dilekçe verilmesi veya zabıt kâtibine bir beyanda bulunulması suretiyle yapılır."
   }
 ]

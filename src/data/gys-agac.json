@@ -1520,47 +1520,20 @@
                       },
                       {
                         "id": "yim-tebligat",
-                        "ad": "6. 7201 Tebligat Kanunu, Yönetmelik ve UETS (5 Soru)",
+                        "ad": "6. 7201 sayılı Tebligat Kanunu ve ilgili mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
                         "cocuklar": [
                           {
-                            "id": "yim-7201-genel",
-                            "ad": "a–b) Genel Hükümler ve Tebligat Memurları",
+                            "id": "yim-7201-kanun-yon",
+                            "ad": "a–b) 7201 Tebligat Kanunu ve Uygulama Yönetmeliği (3 Soru)",
                             "tur": "unite",
+                            "soruKotasi": 3,
                             "bolumler": [
-                              "7201:genel"
-                            ]
-                          },
-                          {
-                            "id": "yim-7201-usul",
-                            "ad": "a–b) Tebliğ Usulü (Vekil, Konut, m.21 İmkânsızlık)",
-                            "tur": "unite",
-                            "bolumler": [
-                              "7201:usul"
-                            ]
-                          },
-                          {
-                            "id": "yim-7201-ozel",
-                            "ad": "a–b) Yurt Dışı, İlanen, Usulsüz Tebliğ ve Resmî Tatil",
-                            "tur": "unite",
-                            "bolumler": [
-                              "7201:ozel"
-                            ]
-                          },
-                          {
-                            "id": "yim-7201-kaza",
-                            "ad": "a–b) Adresi Bildirme (m.35), Kazai/İdari/Mali Tebligat",
-                            "tur": "unite",
-                            "bolumler": [
-                              "7201:kaza-idari-mali"
-                            ]
-                          },
-                          {
-                            "id": "yim-7201-cezai",
-                            "ad": "a–b) Cezai Hükümler (m.52–57)",
-                            "tur": "unite",
-                            "bolumler": [
+                              "7201:genel",
+                              "7201:usul",
+                              "7201:ozel",
+                              "7201:kaza-idari-mali",
                               "7201:cezai"
                             ]
                           },

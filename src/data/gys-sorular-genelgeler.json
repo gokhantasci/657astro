@@ -46,7 +46,7 @@
     ],
     "kaynak": "Adalet Bakanlığı 16/1 No'lu Genelge; 5271 sayılı CMK m. 309",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
-    "aciklama": "CMK m. 309 ve 16/1 No'lu Genelge gereğince hâkim veya mahkeme tarafından verilen ve istinaf veya temyiz incelemesinden geçmeksizin kesinleşen karar veya hükümlerde hukuka aykırılık bulunduğunu öğrenen Adalet Bakanlığı, Yargıtay Cumhuriyet Başsavcılığına yazılı emir verebilir.",
+    "aciklama": "CMK m.309 ve 16/1 No'lu Genelge gereğince hâkim veya mahkeme tarafından verilen ve istinaf veya temyiz incelemesinden geçmeksizin kesinleşen karar veya hükümde hukuka aykırılık bulunduğunu öğrenen Adalet Bakanlığı, bozma istemini Yargıtay Cumhuriyet Başsavcılığına yazılı olarak bildirir.",
     "surum": "2025-08-20",
     "maddeler": [
       {
@@ -55,7 +55,8 @@
       }
     ],
     "guven": 72,
-    "pasif": true
+    "pasif": true,
+    "madde": "5271 sayılı CMK m. 309"
   },
   {
     "id": "gen-011-001",
@@ -207,7 +208,7 @@
     "tur": "capraz-madde",
     "soru": "6100 sayılı HMK m. 445/4 ve 5271 sayılı CMK m. 38/A-9 birlikte değerlendirildiğinde, elektronik ortamda yapılan işlemlerde süre hangi anda sona erer?",
     "dogru": [
-      "Sürenin son günü gün sonunda (saat 23.59 itibarıyla) sona erer; fiziki mesai bitimiyle sınırlı değildir."
+      "Sürenin son günü gün sonunda (saat 23.59 itibarıyla) sona erer."
     ],
     "yanlis": [
       "Mesai saati olan 17.00'de kesin olarak sona erer.",
@@ -217,10 +218,10 @@
     ],
     "kaynak": "6100 sayılı HMK m. 445/4; 5271 sayılı CMK m. 38/A-9",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "aciklama": "Hem HMK m.445/4 hem CMK m.38/A-9 elektronik işlemlerin sürenin son günü gün sonunda (23.59) biteceğini düzenler. (Eski kayıttaki sistem arızasında otomatik ertesi iş günü uzaması ve CMK m.38/A-4 atfı düzeltilmiştir.)",
+    "aciklama": "6100 sayılı HMK m.445/4 ve 5271 sayılı CMK m.38/A-9 uyarınca elektronik ortamda yapılan işlemlerde süre gün sonunda (saat 23.59 itibarıyla) biter.",
     "surum": "2025-08-20",
     "madde": "6100 s. HMK m.445/4; 5271 s. CMK m.38/A-9",
-    "mevzuatAlinti": "5271 s.K. CMK m.38/A-9: Elektronik ortamda yapılan işlemlerde süre gün sonunda biter. HMK m.445/4 de elektronik ortamdaki sürenin gün sonunda biteceğini düzenler; CMK m.38/A-4 ise e-imzalı belgelerin elektronik gönderimine ilişkindir.",
+    "mevzuatAlinti": "6100 s.K. m.445/4 & 5271 s.K. m.38/A-9: Elektronik ortamda yapılan işlemlerde süre gün sonunda biter.",
     "maddeler": [
       {
         "kanun": "6100",
@@ -228,6 +229,6 @@
         "fikra": "4"
       }
     ],
-    "guven": 94
+    "guven": 88
   }
 ]

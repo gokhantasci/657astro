@@ -20,14 +20,14 @@
       "7201:ozel"
     ],
     "kanun": "7201",
-    "baslik": "İlanen Tebligat (7201 m.31): 7 Gün + Toplam 15 Tavan",
+    "baslik": "İlanen Tebligat Süresi: 7 Gün + Toplam 15 Gün Tavanı",
     "ipucu": "7 gün kural, merci uzatırsa tavan 15 gün (asla 7+15=22 değil!)",
     "acilim": "Son ilan tarihinden 7 gün sonra tebliğ yapılmış sayılır. Merci daha uzun süre belirleyebilir ama toplam süre 15 günü geçemez.",
     "sinir": "m.29 iki ilan arası en az 1 hafta şartıyla m.31 toplam süresini karıştırma.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.31",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 96
   },
   {
     "id": "krt-uets-5-30",
@@ -38,11 +38,11 @@
     "baslik": "UETS Sayıları: 5. Gün · 10 Yıl · 30 Yıl",
     "ipucu": "5-10-30 UETS Merdiveni",
     "acilim": "Muhatabın hesabına ulaştığı günü izleyen 5. gün sonunda tebliğ edilmiş sayılır (m.7/a). İşlem kayıtları 10 yıl, delil kayıtları 30 yıl saklanır.",
-    "sinir": "İşlem/erişim kaydı (10 yıl) ile delil kaydının (30 yıl) saklama süreleri farklıdır.",
+    "sinir": "İşlem/erişim kaydı (10 yıl) ile delil kaydının (30 yıl) saklama süreleri farklıdır; kayıtların silinmesi en az bir defa denetimden geçmiş olması şartına bağlıdır.",
     "kaynak": "7201 m.7/a ve Elektronik Tebligat Yön. m.15",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 94
   },
   {
     "id": "krt-657-izin",
@@ -50,14 +50,15 @@
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 İzin Rakamları: 20-30 · 8+8 · 10 · 7",
-    "ipucu": "Yıllık 20/30 · Analık 8+8 (+2 çoğul) · Babalık 10 · Evlilik/Ölüm 7",
-    "acilim": "1–10 yıl (dahil): 20 gün; 10 yıl üstü: 30 gün. Doğum öncesi 8 + sonrası 8 hafta analık. Babalık 10 gün, evlilik/ölüm 7 gün, refakat 3+3 ay.",
-    "sinir": "Mazeret izni m.104/C yılda 10 gün (+10 gün yıllık izinden düşülür).",
+    "baslik": "657 İzin Rakamları: 20-30 · 8+16 · 10 · 7",
+    "ipucu": "Yıllık 20/30 · Analık 8+16 (+2 çoğul) · Babalık 10 · Evlilik/Ölüm 7",
+    "acilim": "1–10 yıl (dâhil) 20, üstü 30 gün yıllık izin. Analık: doğum öncesi 8 + sonrası 16 (toplam 24) hafta. Babalık ve koruyucu aile 10 gün; evlilik/ölüm 7 gün; refakat 3+3 ay.",
+    "sinir": "m.104/C mazeret izni yılda 10 gündür; öğretmenler hariç +10 gün daha yıllık izinden düşülür.",
     "kaynak": "657 sayılı DMK m.102–105",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 42,
+    "pasif": true
   },
   {
     "id": "krt-657-zaman",
@@ -69,11 +70,11 @@
     "baslik": "Disiplin Zamanaşımı ve Savunma: 7 · 1-6 · 2",
     "ipucu": "7 gün savunma/itiraz · 1 ay / 6 ay soruşturma · 2 yıl tavan",
     "acilim": "Savunma en az 7 gün (m.130), itiraz 7 gündür (m.135). Soruşturma zamanaşımı kademe durdurmaya kadar 1 ay, çıkarmada 6 aydır.",
-    "sinir": "Soruşturma öğrenmeden başlar; 2 yıllık ceza verme sınırı fiilin işlendiği tarihten işler.",
+    "sinir": "Öğrenmeden 1/6 ay, fiilden 2 yıl işler; yargı iptalinde kalan sürede (veya en geç 6 ayda) yeniden tesis edilir.",
     "kaynak": "657 sayılı DMK m.127, m.130, m.135",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-cmk-2hafta",
@@ -85,11 +86,11 @@
     "baslik": "7499 s.K. Sonrası 2 Hafta Birliği (CMK & HMK)",
     "ipucu": "CMK İtiraz · İstinaf · Temyiz · KYOK İtiraz = Hepsi 2 HAFTA",
     "acilim": "7499 s.K. ile CMK m.173 (KYOK), m.268 (itiraz), m.273 (istinaf) ve m.291 (temyiz) 2 hafta oldu; HMK cevap ve istinaf da 2 haftadır.",
-    "sinir": "İYUK farklıdır: İdare 60 gün, Vergi 30 gün, YD itiraz 7 gün, İstinaf 30 gün.",
+    "sinir": "7499 s.K. sonrası CMK m.273 istinaf ve m.291 temyiz süresi artık tefhimden değil gerekçeli hükmün tebliğinden başlar. İYUK ise 60/30 gün dava, 7 gün YD itiraz ve 30 gün istinaftır.",
     "kaynak": "5271 sayılı CMK & 6100 sayılı HMK",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-iyuk-6030",
@@ -116,11 +117,11 @@
     "baslik": "UYAP Gün Sonu ve E-İmza Önceliği",
     "ipucu": "Süre 23.59'da biter · Çelişkide E-İmzalı UYAP Belgesi Geçerli",
     "acilim": "Elektronik işlemlerde süre gün sonunda (23.59) biter. Güvenli e-imzalı belge ıslak imzalıyla çelişirse UYAP belgesi esas alınır.",
-    "sinir": "Elektronik belgelerde ayrıca mühürleme ve çoklu nüsha zorunluluğu uygulanmaz.",
+    "sinir": "Elektronik belgelerde mühürleme ve çoklu nüsha uygulanmaz; ancak UYAP’tan fizikî örnek çıkarılması gerekirse aslının aynı olduğu belirtilerek hâkim, savcı veya görevlendirilen yazı işleri müdürü/yetkili tarafından imzalanıp mühürlenir (HMK m.445/3, CMK m.38/A-8).",
     "kaynak": "HMK m.445 & CMK m.38/A",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-6284-sure",
@@ -130,12 +131,12 @@
     "kanun": "6284",
     "baslik": "6284 Koruma Sayıları: 6 Ay · 2 Hafta · 3–10 / 15–30",
     "ipucu": "İlk Tedbir En Çok 6 Ay · İtiraz 2 Hafta · Zorlama Hapsi 3–10 / 15–30",
-    "acilim": "Tedbir kararı ilk defasında max 6 ay verilir; itiraz 2 hafta içinde aile mahkemesine yapılır. İhlalde ilk 3–10, tekrarda 15–30 gün zorlama hapsi uygulanır.",
+    "acilim": "Tedbir kararı ilk defasında en çok 6 ay verilir; itiraz 2 hafta içinde aile mahkemesine yapılır. İhlalde ilk 3–10, tekrarda 15–30 gün zorlama hapsi uygulanır.",
     "sinir": "Zorlama hapsinin toplam süresi hiçbir hâlde 6 ayı geçemez.",
     "kaynak": "6284 sayılı Kanun m.8, m.9, m.13",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-resmi-yazi",
@@ -162,11 +163,11 @@
     "baslik": "4982 Bilgi Edinme vs 3071 Dilekçe Süreleri",
     "ipucu": "4982: 15 (veya 30) İŞ GÜNÜ · 3071: 30 GÜN",
     "acilim": "Bilgi edinmede kurum 15 iş günü (görüşlü 30 iş günü), BEDK itirazı 15 gündür. Dilekçede idareye cevap 30 gün, TBMM komisyonu 60 gündür.",
-    "sinir": "4982 süreleri iş günü, 3071 dilekçe süreleri takvim günü esaslıdır.",
+    "sinir": "4982’de erişim (15/30 iş günü), BEDK kararı (30 iş günü) ve kurumun BEDK’ya belge vermesi (15 iş günü) iş günüdür; ancak BEDK’ya itiraz (15 gün) ve 3071 dilekçe süreleri (30/60 gün) takvim günüdür.",
     "kaynak": "4982 s.K. m.11, m.13 & 3071 s.K. m.7–8",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 88
   },
   {
     "id": "krt-5395-tedbir",
@@ -176,7 +177,7 @@
     "kanun": "5395",
     "baslik": "5395 Koruyucu Tedbirler (DEB-SB) & Çocuk Teslimi",
     "ipucu": "Danışmanlık · Eğitim · Bakım · Sağlık · Barınma + Teslim ADM'de",
-    "acilim": "5395 m.5 beş koruyucu ve destekleyici tedbir sayar (DEB-SB). m.41/A çocuk teslimi ve kişisel ilişki kararlarını icradan alıp ADM'ye vermiştir.",
+    "acilim": "5395 m.5 beş koruyucu ve destekleyici tedbir sayar (Danışmanlık, Eğitim, Bakım, Sağlık, Barınma - DEB-SB). 7593 s.K. (2026) ile m.5/A \"Yönlendirme tedbirleri\" (sosyal hizmet, dijital risk, kütüphane, çevre, bağımlılık) de eklenmiştir. m.41/A çocuk teslimini ADM'ye vermiştir.",
     "sinir": "Acil korunma: Kurum en geç 5 günde başvurur, çocuk hâkimi 3 günde karar verir.",
     "kaynak": "5395 sayılı Kanun m.5, m.9, m.41/A",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
@@ -344,7 +345,7 @@
     "kanun": "ortak",
     "baslik": "5302 İl Özel İdaresi Organları & Seçim Süreleri",
     "ipucu": "Organlar: İl Genel Meclisi · İl Encümeni · Vali",
-    "acilim": "İl özel idaresinin yürütme organı ve temsilcisi validir. İl genel meclisi başkanı ilk 2 yıl, sonraki dönem için kalan süreyle seçilir.",
+    "acilim": "İl özel idaresinin yürütme organı ve temsilcisi validir (m.29). Seçim sonuçlarının ilânını izleyen 5. gün kendiliğinden toplanan meclis, başkan ve divanı ilk 2 yıl (sonra seçimlere kadar) için en geç 3 gün içinde gizli oyla seçer (m.11).",
     "sinir": "Büyükşehir belediyesi bulunan 30 ilde il özel idarelerinin tüzel kişiliği kaldırılmıştır.",
     "kaynak": "5302 sayılı İl Özel İdaresi Kanunu m.9, m.11, m.29",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
@@ -359,7 +360,7 @@
     "kanun": "ortak",
     "baslik": "5393 Belediye Kuruluş Nüfusu ve Organları",
     "ipucu": "5.000+ nüfus = Belediye · 750.000+ il = Büyükşehir · Meclis/Encümen/Başkan",
-    "acilim": "Nüfusu 5.000 ve üstü yerleşimlerde belediye kurulabilir; il ve ilçe merkezlerinde nüfusa bakılmaksızın belediye kurulması zorunludur.",
+    "acilim": "Nüfusu 5.000 ve üstü yerleşimlerde belediye kurulabilir; il ve ilçe merkezlerinde nüfusa bakılmaksızın zorunludur (5393 m.4). Meskûn sahası kurulu belediyeye 5.000 m'den yakın yerlerde belediye kurulamaz; 750.000+ il nüfusu büyükşehir şartıdır (5216 m.4).",
     "sinir": "Belediye organları: Belediye Meclisi (karar), Belediye Encümeni (karma) ve Başkan (yürütme).",
     "kaynak": "5393 sayılı Belediye Kanunu m.3–4",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
@@ -373,7 +374,7 @@
     ],
     "kanun": "ortak",
     "baslik": "5442 İl İdaresi: Yetki Genişliği ve Vali / Kaymakam Farkı",
-    "ipucu": "Vali: Devlet + Hükümet (CB) temsilcisi · Kaymakam: İdari yürütme başı",
+    "ipucu": "Vali: İlde Cumhurbaşkanının temsilcisi ve idari yürütme vasıtası · Kaymakam: İlçede idari yürütme vasıtası (temsilci DEĞİL)",
     "acilim": "İllerin idaresi yetki genişliği esasına dayanır (Anayasa m.126). Vali genel emir çıkarabilir; kaymakam yalnız ilçe idari yürütmesinin başıdır.",
     "sinir": "Vali istisnai memurluktur; kaymakam güvenceli meslek memurudur ve genel emir çıkaramaz.",
     "kaynak": "5442 sayılı İl İdaresi Kanunu m.1, m.9, m.27",
@@ -437,12 +438,12 @@
     "kanun": "ortak",
     "baslik": "Kamu Görevlileri Etik Davranış İlkeleri & Hediye Yasağı",
     "ipucu": "Göreve başlarken Etik Sözleşme imzalanır · Görevle ilgili hediye YASAK",
-    "acilim": "Kamu görevlileri göreve başladıklarında Etik Sözleşmesi imzalar ve özlük dosyasında saklanır. Görevle bağlantılı doğrudan ya da dolaylı hediye alınamaz.",
+    "acilim": "Kamu görevlileri 1 ay içinde Etik Sözleşme imzalar ve özlük dosyasında saklanır (m.23). Görevle ilgili doğrudan/dolaylı hediye alınamaz (m.15).",
     "sinir": "Etik Kurulu kararları disiplin cezası vermez, etik ilke ihlali tespiti yapar.",
     "kaynak": "Kamu Görevlileri Etik Davranış İlkeleri Yön.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 89
   },
   {
     "id": "krt-ortak-yazisma-ek",
@@ -518,11 +519,12 @@
     "baslik": "657 m.4 İstihdam Şekilleri & Adaylık Süresi",
     "ipucu": "4/A Memur · 4/B Sözleşmeli · 4/D İşçi · Adaylık 1–2 yıl",
     "acilim": "657 m.4'te üç ana istihdam biçimi bulunur: 4/A memur, 4/B sözleşmeli ve 4/D işçi. Adaylık süresi 1 yıldan az, 2 yıldan çok olamaz.",
-    "sinir": "Aday memura adaylık süresi içinde kademe ilerlemesi uygulanmaz (m.159).",
+    "sinir": "Asalet tasdikine dek kademe uygulanmaz (m.158); asalette adaylık süresi sayılır (m.159).",
     "kaynak": "657 sayılı DMK m.4, m.36, m.54",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "krt-657-disiplin-ceza",
@@ -531,14 +533,14 @@
       "adalet:disiplin-yonetmeligi"
     ],
     "kanun": "657",
-    "baslik": "657 m.125 Beş Disiplin Cezası ve Kesinti Oranları",
+    "baslik": "657 DMK Beş Disiplin Cezası ve Kesinti Oranları",
     "ipucu": "Uyarma · Kınama · Aylıktan Kesme (1/30–1/8) · Kademe (1–3 yıl) · Çıkarma",
     "acilim": "Aylıktan kesme brüt aylıktan 1/30–1/8 kesintidir. Kademe ilerlemesinin durdurulması 1–3 yıl uygulanır; çıkarma Yüksek Disiplin Kurulu kararıyla verilir.",
-    "sinir": "1–2 gün özürsüz gelmemek kesme, 3–9 gün kademe durdurma, yılda 20 gün çıkarma sebebidir.",
+    "sinir": "Özürsüz 1–2 gün kesme, kesintisiz 3–9 gün kademe durdurma, yılda toplam 20 gün çıkarma sebebidir.",
     "kaynak": "657 sayılı DMK m.125–126",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 94
   },
   {
     "id": "krt-657-disiplin-silinme",
@@ -549,11 +551,11 @@
     "baslik": "Disiplin Cezalarının Özlük Dosyasından Silinmesi",
     "ipucu": "Uyarma & Kınama = 5 yıl · Aylıktan Kesme & Kademe = 10 yıl",
     "acilim": "Uyarma ve kınama 5 yıl, aylıktan kesme ve kademe ilerlemesinin durdurulması 10 yıl sonra atamaya yetkili amire başvurularak silinebilir.",
-    "sinir": "Devlet memurluğundan çıkarma cezasının özlük dosyasından silinmesi mümkün değildir.",
+    "sinir": "Çıkarma cezası silinmez; kademe durdurmanın silinmesinde disiplin kurulunun mütalaası alınır (m.133/3).",
     "kaynak": "657 sayılı DMK m.133",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-657-gorevden-uzak",
@@ -561,14 +563,14 @@
       "657:disiplin"
     ],
     "kanun": "657",
-    "baslik": "Görevden Uzaklaştırma Süre ve Aylık Kuralı (m.137–145)",
+    "baslik": "Memurun Görevden Uzaklaştırılması: Süre ve Aylık Kuralı",
     "ipucu": "Aylığın 2/3 ödenir · Disiplin soruşturmasında süre EN ÇOK 3 AY",
     "acilim": "Görevden uzaklaştırma disiplin cezası değil ihtiyati tedbirdir; bu sürede aylığın 2/3'ü ödenir. Disiplin soruşturmasında süre en çok 3 aydır.",
-    "sinir": "Ceza kovuşturması nedeniyle uzaklaştırmada amir her 2 ayda bir durumu gözden geçirir.",
+    "sinir": "Ceza kovuşturmasında her 2 ayda bir durum incelenir; soruşturmaya 10 iş günü içinde başlanır (m.139).",
     "kaynak": "657 sayılı DMK m.141, m.145",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-657-istifa-donus",
@@ -576,14 +578,14 @@
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 m.94–97 İstifa (Çekilme) Sonrası Dönüş Yasakları",
+    "baslik": "Memurluktan Çekilme (İstifa) Sonrası Geri Dönüş Yasakları",
     "ipucu": "Usulüne uygun: 6 ay · Usulsüz: 1 yıl · Devirsiz: 3 yıl · OHAL: Dönemez",
     "acilim": "Yerine atanan gelmeden veya 1 ay beklemeden ayrılan usulsüz çekilmiş sayılır (1 yıl bekler). Devir-teslim yapmadan ayrılan 3 yıl, OHAL'de ayrılan dönemez.",
-    "sinir": "İzinsiz kesintisiz 10 gün göreve gelmeyen yazılı müracaat şartı aranmadan çekilmiş sayılır.",
+    "sinir": "İzinsiz kesintisiz 10 gün gelmeyen çekilmiş sayılır (m.94) ve 1 yıl dönemez (m.97/B).",
     "kaynak": "657 sayılı DMK m.94, m.97",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-657-maas-katsayi",
@@ -592,13 +594,14 @@
     ],
     "kanun": "657",
     "baslik": "657 Derece-Kademe İlerleme Şartları & 8 Yıl Ödülü",
-    "ipucu": "Her yıl 1 kademe · Her 3 kademe = 1 derece · 8 yıl cezasız +1 kademe",
+    "ipucu": "Yılda 1 kademe · Derecede 3 yıl + boş kadro · 8 yıl cezasız +1 kademe",
     "acilim": "Kademe ilerlemesi için o kademede en az 1 yıl çalışmış ve derecede ilerlenecek kademe kalmış olmalıdır. Son 8 yılda disiplin cezası almayana +1 kademe verilir.",
-    "sinir": "8 yıllık disiplin cezasız süre hesabında adaylıkta geçen süre dikkate alınmaz.",
+    "sinir": "Kalkınmada 1. derece öncelikli yörede her 2 yıla +1 kademe verilir (m.64/3).",
     "kaynak": "657 sayılı DMK m.64–68",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 72,
+    "pasif": true
   },
   {
     "id": "krt-657-ayliksiz-izin",
@@ -606,14 +609,14 @@
       "657:temel"
     ],
     "kanun": "657",
-    "baslik": "657 m.108 Aylıksız İzin Süreleri (Doğum · Yurt Dışı · 5 Yıl)",
+    "baslik": "657 DMK Aylıksız İzin Süreleri (Doğum · Yurt Dışı · 5 Yıl)",
     "ipucu": "Doğum sonrası 24 aya kadar · 5 yıl hizmette toplam 1 yıl (en fazla 2 defa)",
     "acilim": "Doğum yapan veya eşi doğum yapan memura isteği üzerine 24 aya kadar aylıksız izin verilir. 5 hizmet yılını dolduran memur memuriyeti boyunca toplam 1 yıl alabilir.",
-    "sinir": "Aylıksız izin bitiminden önce mazeret kalkarsa memur 10 gün içinde görevine dönmek zorundadır.",
+    "sinir": "Süre bitimi veya mazeret kalkışından itibaren 10 gün içinde dönmeyen memuriyetten çekilmiş sayılır.",
     "kaynak": "657 sayılı DMK m.108",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-adalet-disiplin-kurul",
@@ -640,11 +643,11 @@
     "baslik": "Adalet Bakanlığı GYS & ÜDS Yazılı ve Sözlü Baraj Kuralı",
     "ipucu": "Yazılı baraj 60 · Sözlü (mülakat) baraj 70 · ÜDS'de sözlü YOK",
     "acilim": "Görevde yükselme yazılı sınavında 100 üzerinden en az 60 alan başarılı sayılır; sözlü sınav barajı 70 puandır. Ünvan değişikliğinde sözlü yapılmaz.",
-    "sinir": "GYS nihai başarı puanı yazılı ve sözlü puanların aritmetik ortalamasıyla hesaplanır.",
+    "sinir": "Sözlüye kadronun 1,5 katı aday alınır (m.15/A); nihai puan yazılı-sözlü ortalamasıdır (m.15/B).",
     "kaynak": "Adalet Bakanlığı Personeli GYS ve ÜDS Yönetmeliği",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9468&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-adalet-atama-nakil",
@@ -655,11 +658,11 @@
     "baslik": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Şartları",
     "ipucu": "Zabıt kâtibi klavye: 3 dk en az 90 net kelime · Mazeret nakilleri",
     "acilim": "Zabıt kâtibi alımında uygulamalı sınavda 3 dakikada yanlışsız en az 90 kelime şartı aranır. Naklen atamalarda hizmet bölgesi ve eş/sağlık mazereti gözetilir.",
-    "sinir": "Zorunlu hizmet süresi dolmadan isteğe bağlı yer değiştirme yalnızca mazeret hâlinde yapılır.",
+    "sinir": "İsteğe bağlı nakilde komisyon yetki alanında en az 2 yıl hizmet ve son 2 yılda uyarma/kınama dışı ceza almamış olma şartı aranır (m.22). Aile birliğiyle atananlar istisnalar hariç 1 yıl geçmeden yeniden aile birliğiyle atanamaz (m.26).",
     "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yön.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 91
   },
   {
     "id": "krt-adalet-nobet-mesai",
@@ -688,11 +691,11 @@
     "baslik": "5235 İlk Derece & BAM: Tek Hâkim vs Heyet Ayrımı",
     "ipucu": "Sulh/Asliye Hukuk & Asliye Ceza = TEK hâkim · Ağır Ceza & BAM = HEYET",
     "acilim": "Sulh hukuk, asliye hukuk, asliye ceza ve sulh ceza hâkimlikleri tek hâkimlidir. Ağır ceza mahkemeleri ve BAM daireleri bir başkan ve iki üyeyle toplanır.",
-    "sinir": "Ağır ceza mahkemesi kanunda ayrıca sayılanlarla birlikte 10 yıldan fazla hapis suçlarına bakar.",
+    "sinir": "Ağır ceza mahkemesi ağırlaştırılmış müebbet, müebbet ve 10 yıldan fazla hapis suçlarının yanında süresine bakılmaksızın yağma, irtikâp, nitelikli resmî belgede sahtecilik (m.204/2), hileli iflâs ve devlet güvenliği/terör suçlarına bakar (m.12).",
     "kaynak": "5235 sayılı Kanun m.5, m.9, m.12, m.33",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-5235-komisyon",
@@ -703,12 +706,12 @@
     "kanun": "5235",
     "baslik": "Adlî Yargı İlk Derece Mahkemesi Adalet Komisyonu Üyeleri",
     "ipucu": "3 üye: Komisyon başkanı + Cumhuriyet başsavcısı + HSK'nın seçtiği hâkim",
-    "acilim": "Adli yargı adalet komisyonu; başkan, Cumhuriyet başsavcısı ve HSK tarafından seçilen bir asıl üyeden oluşur. Yardımcı yargı personelinin atama ve disiplin işlerini yürütür.",
+    "acilim": "Adli yargı ilk derece mahkemesi adalet komisyonu; başkan ve bir asıl (ayrıca bir yedek) üyesi HSK’ca belirlenen hâkimler ile o yer Cumhuriyet başsavcısından oluşur (2802 m.113). Personel sınav/atama teklifi, disiplin ve 6 aya kadar yetki alanı içi geçici görevlendirme işlemlerini yürütür (m.114).",
     "sinir": "Komisyon kararlarını oy çokluğuyla alır; toplantılarda çekimser oy kullanılamaz.",
     "kaynak": "5235 sayılı Kanun & 2802 sayılı Kanun m.113–114",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 88
   },
   {
     "id": "krt-2576-idare-bim",
@@ -734,12 +737,12 @@
     "kanun": "5235",
     "baslik": "5235: Asliye Ticaret, İcra ve Sulh Hukuk Yetkileri",
     "ipucu": "Asliye Ticaret: Sınır üstü & iflasta HEYET · İcra & Aile: TEK hâkim",
-    "acilim": "Asliye ticaret mahkemelerinde 5235 m.5'teki parasal sınırı aşan uyuşmazlıklar ile iflas-konkordato davalarına heyet hâlinde, diğerlerine tek hâkimle bakılır.",
+    "acilim": "Asliye ticaret mahkemelerinde 5235 m.5’teki parasal sınırı (taban 1 milyon TL, HMK Ek m.1 ile güncellenir) aşan davalar ile değerine bakılmaksızın iflas/konkordato, şirketler/kooperatifler hukuku ve tahkim davalarına 1 başkan+2 üye heyetle; diğerlerine tek hâkimle bakılır.",
     "sinir": "Sulh hukuk mahkemeleri kira, kat mülkiyeti, ortaklığın giderilmesi ve çekişmesiz yargıya bakar.",
     "kaynak": "5235 sayılı Kanun m.5–6 & HMK m.4",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 91
   },
   {
     "id": "krt-7201-usul-ayni-konut",
@@ -748,14 +751,14 @@
       "7201:genel"
     ],
     "kanun": "7201",
-    "baslik": "7201 m.16 & m.17: Aynı Konut ve İşyeri Tebliği",
+    "baslik": "Aynı Konutta Oturanlara ve İşyerinde Tebliğ Usulü",
     "ipucu": "Konutta: Aynı çatı altında oturan/hizmetçi · İşyerinde: Daimi memur",
     "acilim": "Muhatap adresinde bulunmazsa tebliğ aynı konutta oturan kişiye veya hizmetçiye yapılır (m.16). İşyerindeyse yerine daimi memur veya müstahdeme verilir (m.17).",
-    "sinir": "m.22 gereği muhatap yerine tebliğ alacak kişi görünüşüne göre 18 yaşından büyük olmalıdır.",
+    "sinir": "m.22 gereği tebliğ alacak kişi görünüşüne göre 18 yaşından aşağı olmamalı ve bariz ehliyetsiz bulunmamalıdır.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.16, m.17, m.22",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 87
   },
   {
     "id": "krt-7201-m21",
@@ -763,14 +766,14 @@
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "7201 m.21/1 vs m.21/2 (MERNİS Kapıya Yapıştırma Farkı)",
-    "ipucu": "m.21/1: Adreste yok/imtina → Komşuya sor · m.21/2: MERNİS → Doğrudan yapıştır",
+    "baslik": "Tebliğ İmkânsızlığı ile MERNİS Kapıya Yapıştırma Farkı",
+    "ipucu": "m.21/1: Muhtara ver, kapıya as, komşuya bildir · m.21/2: MERNİS → Doğrudan as",
     "acilim": "m.21/1'de muhtar ve kapıya yapıştırma sonrası haber verme gerekir; yapıştırma tarihi tebliğ sayılır. m.21/2'de MERNİS şerhli tebliğ doğrudan kapıya asılıp muhtara verilir.",
-    "sinir": "m.21/2'de komşuya bildirim şartı aranmaz; kapıya yapıştırma anında tebligat yapılmış sayılır.",
+    "sinir": "m.21/2'de komşuya bildirim şartı aranmaz; ihbarnamenin kapıya yapıştırıldığı tarih tebliğ sayılır.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.21",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 89
   },
   {
     "id": "krt-7201-tuzel-vekil",
@@ -782,11 +785,11 @@
     "baslik": "7201 Tüzel Kişi & Vekile Tebligat Zorunluluğu",
     "ipucu": "Vekil varsa TEBLİGAT VEKİLE (m.11) · Asile tebliğ GEÇERSİZ",
     "acilim": "Vekil vasıtasıyla takip edilen işlerde tebligat mutlak surette vekile yapılır (m.11). Tüzel kişilerde yetkili temsilciye, yoksa oradaki memur veya müstahdeme yapılır.",
-    "sinir": "Birden çok vekil varsa bunlardan yalnız birine tebligat yapılması yeterlidir.",
+    "sinir": "Birden çok vekil varsa birine tebliğ yeter; hepsine yapılırsa ilkine yapılan tarih esas alınır (m.11).",
     "kaynak": "7201 sayılı Tebligat Kanunu m.11, m.12, m.13",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 94
   },
   {
     "id": "krt-7201-resmi-gun-ceza",
@@ -796,14 +799,14 @@
       "7201:cezai"
     ],
     "kanun": "7201",
-    "baslik": "Resmî Tatilde Tebligat, Celse İçi Tebliğ & Ceza Hükümleri",
+    "baslik": "Resmî Tatil, Celse/Kalem ve Tutuklu Tebliği Esasları",
     "ipucu": "Resmî/adli tatilde tebligat YAPILIR (m.33) · Duruşmada evrak vermek TEBLİĞ",
-    "acilim": "Resmî ve adli tatil günlerinde de tebligat yapılabilir (m.33). Celse sırasında taraflara tutanağa geçirilerek evrak verilmesi tebliğ hükmündedir (m.36).",
+    "acilim": "Resmî ve adli tatil günlerinde de tebligat yapılabilir (m.33). Celse esnasında veya kalemde tutanakla/imza karşılığı evrak tevdii tebliğ hükmündedir (m.36).",
     "sinir": "Tutuklu ve hükümlülere tebligat bulundukları kurum müdürü veya memuru vasıtasıyla yapılır (m.19).",
     "kaynak": "7201 sayılı Tebligat Kanunu m.19, m.33, m.36",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 90
   },
   {
     "id": "krt-7201-uets-zorunlu",
@@ -812,13 +815,14 @@
     ],
     "kanun": "7201",
     "baslik": "7201 m.7/a: Kimlere Elektronik Tebligat (UETS) Zorunludur?",
-    "ipucu": "Kamu kurumları · KİT · Şirketler · Avukatlar · Noterler · Bilirkişiler",
-    "acilim": "m.7/a kapsamındaki tüm kurum, şirket, avukat, noter, bilirkişi ve arabuluculara tebligat elektronik yolla yapılır; yalnızca teknik imkânsızlıkta fizikî yol kullanılır.",
-    "sinir": "İsteğe bağlı gerçek kişiler de PTT'den UETS adresi alıp elektronik tebligat talep edebilir.",
+    "ipucu": "Kamu idareleri · KİT · Tüm özel hukuk tüzel kişileri · Avukat/Noter · Bilirkişi/Arabulucu",
+    "acilim": "7201 m.7/a kapsamındaki kamu idareleri, KİT’ler, kamu kurumu niteliğindeki meslek kuruluşları, tüm özel hukuk tüzel kişileri, avukat, noter, bilirkişi ve arabuluculara elektronik tebligat zorunludur; zorunlu bir sebeple yapılamazsa Kanundaki diğer usullerle tebligat yapılır.",
+    "sinir": "Kapsam dışındaki gerçek ve tüzel kişiler talepleri hâlinde UETS adresi alabilir; adres aldıktan sonra bu kişilere de elektronik tebligat zorunlu olur.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.7/a",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "krt-7201-mazbata",
@@ -827,14 +831,14 @@
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "7201 m.23: Tebliğ Mazbatası & Çelişkili Tarih Kuralı",
+    "baslik": "Tebliğ Mazbatası Zorunlu Kayıtları ve Çelişkili Tarih Kuralı",
     "ipucu": "Mazbata memurun resmî tutanağıdır · Farklı tarihlerde muhatap lehine yorum",
     "acilim": "Mazbata çıkaran merci, muhatap adres, tebliğ tarih-saati, verildiği kişi ve imzaları taşır. Tebliğ edilen evrakta iki farklı tarih varsa muhatabın lehine olan geçerlidir.",
-    "sinir": "Okuma yazma bilmeyen veya imza atamayan muhataba sol elin başparmağı bastırılır (m.24).",
+    "sinir": "İmza atamayanda komşu (yoksa muhtar/zabıta) huzurunda sol başparmak bastırılır (m.24).",
     "kaynak": "7201 sayılı Tebligat Kanunu m.23–25",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 90
   },
   {
     "id": "krt-cmk-tutuklama-sure",
@@ -846,11 +850,11 @@
     "baslik": "CMK Gözaltı ve Tutukluluk Azami Süreleri",
     "ipucu": "Gözaltı: 24 sa (+12 yol; toplu 4 gün) · Asliye 1 yıl · Ağır Ceza 2 yıl (+3 uzatma)",
     "acilim": "Gözaltı yakalamadan itibaren 24 saati geçemez (yol hariç max 12 sa). Asliye cezada tutukluluk en çok 1 yıl (+6 ay); ağır cezada 2 yıl (+3 yıl, terörde toplam 7 yıl).",
-    "sinir": "Tutukluluğun incelenmesi soruşturma evresinde en geç 30 günde bir yapılır (m.108).",
+    "sinir": "Soruşturma evresinde tutukluluk incelemesi en geç 30 günde yapılır (m.108); ayrıca soruşturmada tutukluluk asliyede 6 ayı, ağır cezada 1 yılı (terör/topluda 1,5 yıl + 6 ay) geçemez, çocuklarda 15 yaş altı 1/2, 18 yaş altı 3/4 uygulanır (m.102/4–5).",
     "kaynak": "5271 sayılı CMK m.91, m.102, m.108",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-cmk-arama-elkoyma",
@@ -861,11 +865,11 @@
     "baslik": "CMK Arama ve Elkoymada Hâkim / Savcı / Kolluk Yetkisi",
     "ipucu": "Asıl yetki HÂKİM · Gecikmede SAVCI · Kolluk amiri konutta arama VEREMEZ",
     "acilim": "Arama kararı kural olarak hâkimden alınır; gecikmede savcı verir. Konut, işyeri ve kamuya açık olmayan kapalı alanlarda kolluk amiri arama emri veremez.",
-    "sinir": "Hâkim kararı olmadan elkoyma 24 saatte hâkim onayına sunulur; hâkim 48 saatte karar verir.",
+    "sinir": "Hâkim kararı olmadan elkoyma 24 saatte hâkim onayına sunulur; hâkim elkoymadan itibaren 48 saatte karar verir (m.127/3). Karşılaştırma: Teknik araçlarla izlemede (m.140/2) hâkim karar süresi 24 saattir.",
     "kaynak": "5271 sayılı CMK m.119, m.127",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-cmk-eski-hale",
@@ -876,11 +880,11 @@
     "baslik": "CMK Eski Hâle Getirme, İade ve Basit Yargılama",
     "ipucu": "Eski hâle getirme: 2 hafta (7499 ile!) · İddianame iade: 15 gün",
     "acilim": "Kusuru olmadan süreyi geçiren engel kalkınca 2 hafta içinde eski hâle getirme isteyebilir. Mahkeme iddianameyi tevdi tarihinden 15 gün içinde iade edebilir.",
-    "sinir": "Basit yargılama üst sınırı 2 yıl veya adlî para cezasıdır; itiraz üzerine duruşmalı görülür.",
+    "sinir": "Basit yargılama üst sınırı 2 yıl veya adlî para cezasıdır; 7499 s.K. gereği itiraz üzerine dosya başka asliye ceza mahkemesine (tek mahkeme varsa başka hâkime/komisyonca görevlendirilen hâkime) gönderilerek duruşmalı görülür (m.252/2).",
     "kaynak": "5271 sayılı CMK m.40, m.174, m.251–252",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 90
   },
   {
     "id": "krt-cmk-uzlastirma",
@@ -889,13 +893,14 @@
     ],
     "kanun": "5271",
     "baslik": "CMK m.253 Uzlaştırma Kapsamı ve İstisna Suçlar",
-    "ipucu": "Şikâyete bağlı + katalog suçlar · Cinsel dokunulmazlıkta ASLA uygulanmaz",
-    "acilim": "Şikâyete bağlı suçlarla katalog suçlarda uzlaştırma uygulanır. Etkin pişmanlık hükümleri bulunan suçlar ve cinsel dokunulmazlığa karşı suçlarda uygulanmaz.",
-    "sinir": "Uzlaşma sağlanırsa kamu davası açılmaz (KYOK) veya açılmışsa düşme kararı verilir.",
+    "ipucu": "Şikâyete bağlı + katalog suçlar · Cinsel dokunulmazlık, Israrlı takip (123/A), Hakaret (125) HARİÇ",
+    "acilim": "Şikâyete bağlı suçlarla katalog suçlarda uzlaştırma uygulanır. Ancak şikâyete bağlı olsa bile cinsel dokunulmazlığa karşı suçlarda, ısrarlı takip suçunda (TCK m.123/A) ve hakaret suçunda (TCK m.125) uzlaştırma yoluna gidilemez (m.253/3).",
+    "sinir": "Önödeme kapsamındaki suçla birlikte işlenen uzlaştırmalık suçta uzlaşma uygulanır (7571 s.K.). Uzlaşmada edim def’aten yerine getirilirse düşme, taksit/ileri tarihte durma kararı verilir (m.254/2).",
     "kaynak": "5271 sayılı CMK m.253–254",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 49,
+    "pasif": true
   },
   {
     "id": "krt-hmk-yetki-kesin",
@@ -906,7 +911,7 @@
     "baslik": "HMK Görev vs Kesin Yetki Farkı",
     "ipucu": "Görev & Kesin Yetki = DAVA ŞARTI (re'sen) · Kesin Olmayan Yetki = İLK İTİRAZ",
     "acilim": "Görev kamu düzenindendir ve her aşamada re'sen gözetilir. Taşınmazın aynına ilişkin davalar kesin yetkiye tabidir; diğer yetki itirazları yalnız cevap dilekçesinde ileri sürülür.",
-    "sinir": "Yetki sözleşmesini yalnızca tacirler veya kamu tüzel kişileri aralarında yapabilir (m.17).",
+    "sinir": "Yetki sözleşmesini yalnızca tacirler veya kamu tüzel kişileri yapabilir (m.17). İlk itirazlar artık yalnızca iki tanedir: kesin olmayan yetki itirazı ve tahkim itirazı (m.116/1-c işbölümü itirazı 7251 s.K. ile mülga edilmiştir).",
     "kaynak": "6100 sayılı HMK m.1, m.12, m.17, m.114, m.116",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -921,7 +926,7 @@
     "baslik": "HMK Yazılı vs Basit Yargılama Dilekçe Aşamaları",
     "ipucu": "Yazılı: 4 dilekçe (Dava/Cevap/Cevaba Cevap/2.Cevap) · Basit: 2 dilekçe",
     "acilim": "Yazılı yargılamada taraflar ikişer dilekçe verir. Basit yargılamada cevaba cevap yoktur; cevap süresi her iki usulde de tebliğden itibaren 2 haftadır.",
-    "sinir": "Cevap dilekçesine ek süre yazılıda en fazla 1 ay, basit yargılamada en fazla 2 haftadır.",
+    "sinir": "Cevap dilekçesine ek süre (cevap süresi içinde talep edilmek şartıyla bir defaya mahsus) yazılıda en fazla 1 ay (m.127), basit yargılamada en fazla 2 haftadır (m.317/2).",
     "kaynak": "6100 sayılı HMK m.127, m.136, m.317",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -933,10 +938,10 @@
       "6100:usul"
     ],
     "kanun": "6100",
-    "baslik": "HMK Adlî Tatil (20 Temmuz – 31 Ağustos) & +3 Gün Kuralı",
-    "ipucu": "Adlî tatil: 20 Tem – 31 Ağu · Tatilde biten süreler +3 GÜN uzar",
-    "acilim": "Adli tatil 20 Temmuz'da başlar, 31 Ağustos'ta biter; yeni adli yıl 1 Eylül'dür. Adli tatile tabi işlerde tatil içinde biten süreler bitimden 3 gün uzamış sayılır.",
-    "sinir": "İhtiyati tedbir, nafaka, iş davaları ve çekişmesiz yargı adli tatilde de görülür (m.103).",
+    "baslik": "HMK Adlî Tatil (20 Temmuz – 31 Ağustos) & +1 Hafta Kuralı",
+    "ipucu": "Adlî tatil: 20 Tem – 31 Ağu · Tatilde biten süreler +1 HAFTA uzar (m.104)",
+    "acilim": "Adli tatil 20 Temmuz'da başlar, 31 Ağustos'ta biter; yeni adli yıl 1 Eylül'dür (m.102). Adli tatile tabi işlerde tatil içinde biten süreler ayrıca karara gerek olmaksızın tatilin bittiği günden itibaren 1 hafta uzatılmış sayılır (m.104).",
+    "sinir": "İhtiyati tedbir, nafaka, iş davaları ve çekişmesiz yargı adli tatilde de görülür (m.103). Dikkat: CMK adli tatilde +3 gün, HMK ve İYUK ise +1 hafta / +7 gün uzar!",
     "kaynak": "6100 sayılı HMK m.102–104",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -952,7 +957,7 @@
     "baslik": "HMK İstinaf ve Temyiz Süreleri (2 Hafta Kuralı)",
     "ipucu": "HMK İstinaf = 2 HAFTA · HMK Temyiz = 2 HAFTA · Karar düzeltme YOK",
     "acilim": "İlk derece hukuk mahkemesi kararlarına karşı tebliğden itibaren 2 hafta içinde BAM'a istinaf, BAM kararlarına karşı da 2 hafta içinde Yargıtay'a temyiz açılır.",
-    "sinir": "Parasal kesinlik sınırları her yıl güncellenir; manevi tazminat davaları miktar sınırına tabi değildir.",
+    "sinir": "Parasal kesinlik sınırları her yıl güncellenir; manevi tazminat davaları miktar sınırına tabi değildir (m.341/2). Alacağın bir kısmı dava edilmişse kesinlik sınırı alacağın tamamına göre belirlenir (m.341/3).",
     "kaynak": "6100 sayılı HMK m.341, m.345, m.361",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -965,7 +970,7 @@
     ],
     "kanun": "2577",
     "baslik": "İYUK m.10 & m.11: Zımni Ret (30 Gün!) ve Üst Makama Başvuru",
-    "ipucu": "7343 sonrası zımni ret = 30 GÜN · Bekleme toplamı 4 AY",
+    "ipucu": "Zımni ret = 30 GÜN · Bekleme toplamı 4 AY",
     "acilim": "İdare 30 gün içinde cevap vermezse istek reddedilmiş sayılır (m.10). Kesinleşmemiş işleme karşı m.11 üst makama başvuru dava süresini durdurur.",
     "sinir": "Tam yargı davası öncesi idari eylemlerde öğrenmeden 1 yıl, eylemden 5 yıl içinde başvuru şarttır.",
     "kaynak": "2577 sayılı İYUK m.10, m.11, m.13",
@@ -997,7 +1002,7 @@
       "2577:ikinci-ucuncu-bolum"
     ],
     "kanun": "2577",
-    "baslik": "İYUK m.27 Yürütmenin Durdurulması (YD) İki Zorunlu Şartı",
+    "baslik": "İdari Yargıda Yürütmenin Durdurulması (YD) İki Zorunlu Şartı",
     "ipucu": "1) Telafisi güç/imkânsız zarar VE 2) Açıkça hukuka aykırılık (İKİSİ BİRLİKTE!)",
     "acilim": "İdari işlemin uygulanması hâlinde telafisi güç/imkânsız zarar doğması VE açıkça hukuka aykırı olması şartları birlikte gerçekleşirse YD verilebilir.",
     "sinir": "YD isteminin reddine karşı tebliğden itibaren 7 gün içinde bir defaya mahsus itiraz edilebilir.",
@@ -1079,7 +1084,7 @@
     "kanun": "segbis",
     "baslik": "SEGBİS Yönetmeliği: Kayıt & Tutanak Şerhi",
     "ipucu": "Kayıtlar UYAP'ta · Ceza + Hukuk (HMK m.149) · Özet tutanak imzalanır",
-    "acilim": "SEGBİS ile alınan ifade ve beyanlar sesli-görüntülü kaydedilir ve özet tutanağa geçirilip imzalanır. Hukukta taraf rızası veya tanık/bilirkişi için kullanılır.",
+    "acilim": "SEGBİS kayıtları UYAP'ta nitelikli e-imzayla saklanır; kayıtlar yazılı tutanağa dönüştürülüp e-imzalanır, ses-görüntü kayıtları taraflara verilmez (m.6-8).",
     "sinir": "SEGBİS kayıtları taraflarca izinsiz çoğaltılamaz ve hiçbir mecrada yayımlanamaz.",
     "kaynak": "SEGBİS Yönetmeliği",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
@@ -1095,12 +1100,13 @@
     "kanun": "492",
     "baslik": "492 Harçlar Kanunu: 1/4 Peşin Kuralı ve Bakiye Ödemesi",
     "ipucu": "Nispi karar harcının 1/4'ü PEŞİN · Kalanı tebliğden 1 ay içinde ödenir",
-    "acilim": "Nispi karar ve ilam harcının dörtte biri peşin, kalanı kararın tebliğinden itibaren 1 ay içinde ödenir (m.28). Harç ödenmeden işlem yapılamaz (m.32).",
-    "sinir": "İlk celseden önce feragat/sulh/kabulde karar harcının 1/3'ü, sonra 2/3'ü alınır (m.22).",
+    "acilim": "Nispi karar ve ilam harcının 1/4’ü (ölüm ve cismani zararda 1/20’si) peşin, kalanı kararın tebliğinden itibaren 1 ayda ödenir (m.28). Genel kural olarak harç ödenmedikçe sonraki işlemler yapılmaz (m.32); ancak bakiye karar harcının ödenmemesi tebliğe, takibe ve kanun yoluna engel değildir.",
+    "sinir": "Davadan feragat, kabul veya sulh muhakemenin ilk celsesinde vuku bulursa karar ve ilam harcının 1/3’ü, daha sonra olursa 2/3’ü alınır (m.22).",
     "kaynak": "492 sayılı Harçlar Kanunu m.22, m.27–28, m.32",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "krt-492-muafiyet",
@@ -1109,13 +1115,14 @@
     ],
     "kanun": "492",
     "baslik": "492 m.13 Harçtan Müstesna İşlemler & Adlî Yardım Farkı",
-    "ipucu": "Cumhuriyet savcısının davaları & er/erbaş + kamu menfaati işleri muaf",
-    "acilim": "Cumhuriyet savcıları tarafından açılan ceza ve hukuk davaları ile kanunlarla açıkça muaf tutulan kurum işlemleri harçtan istisnadır (m.13).",
+    "ipucu": "C. savcısının davaları & Genel bütçeli idareler (1 ve 3 sayılı tarife) · Er/onbaşı/çavuş muaf (m.14)",
+    "acilim": "Kamu adına C. savcılarınca açılan davalar ile Genel Bütçeye dahil idarelerin 1 ve 3 sayılı tarifelere giren işlemleri harçtan müstesnadır (m.13). Erler ile ihtiyaçları Devletçe sağlanan onbaşı ve çavuşlar adliye işlemlerinde harçtan muaftır (m.14).",
     "sinir": "Adli yardımdan yararlanan kişide harç muaf değil, yargılama sonuna ertelenmiş durumdadır.",
     "kaynak": "492 sayılı Harçlar Kanunu m.13 & HMK m.334",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "krt-5018-gorevler",
@@ -1124,13 +1131,14 @@
     ],
     "kanun": "5018",
     "baslik": "5018 KMYKK: Üst Yönetici · Harcama Yetkilisi · Muhasebe",
-    "ipucu": "Bakanlıklarda Üst Yönetici = Bakan · Harcama yetkilisi ≠ Muhasebe yetkilisi",
-    "acilim": "5018 m.11 gereği bakanlıklarda üst yönetici Bakandır; bütçeyle ödenek verilen birimin en üst yöneticisi harcama yetkilisidir. Muhasebe ile birleşemez.",
+    "ipucu": "Bakanlıklarda üst yöneticiyi Cumhurbaşkanı belirler · Harcama yetkilisi ≠ Muhasebe yetkilisi",
+    "acilim": "5018 m.11 gereği bakanlıklarda en üst yönetici Cumhurbaşkanı tarafından belirlenir (il özel idaresinde vali, belediyede belediye başkanı); üst yöneticiler Bakana karşı sorumludur. Ödenek tahsis edilen birimin en üst yöneticisi harcama yetkilisidir ve muhasebe yetkilisiyle birleşemez (m.31, m.60).",
     "sinir": "Kamu zararının tazmini 10 yıllık zamanaşımına tabidir (m.74).",
     "kaynak": "5018 sayılı KMYKK m.11, m.31–33, m.61, m.74",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 52,
+    "pasif": true
   },
   {
     "id": "krt-5018-butce-kesinhesap",
@@ -1141,11 +1149,11 @@
     "baslik": "5018 Merkezi Yönetim Bütçesi & Sayıştay Takvimi",
     "ipucu": "Bütçe yılbaşından min 75 gün önce TBMM'ye · Kesin hesap max 6 ayda",
     "acilim": "Merkezi yönetim bütçe kanunu teklifi mali yılbaşından en az 75 gün önce Cumhurbaşkanınca TBMM'ye sunulur (17 Ekim). Kesin hesap mali yıl bitiminden 6 ayda verilir.",
-    "sinir": "Sayıştay genel uygunluk bildirimini kesin hesap teklifinden en geç 75 gün içinde sunar.",
+    "sinir": "Bütçe Komisyonu bütçe metnini 55 gün içinde kabul eder (Anayasa m.161); kesin hesap teklifini Hazine ve Maliye Bakanlığı hazırlar (5018 m.42) ve Sayıştay 75 gün içinde genel uygunluk bildirimini TBMM’ye sunar.",
     "kaynak": "5018 sayılı KMYKK m.18, m.42 & Anayasa m.161",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 92
   },
   {
     "id": "krt-4734-ihale-usulleri",
@@ -1156,12 +1164,13 @@
     "kanun": "4734",
     "baslik": "4734 Kamu İhale Temel Usulleri & 4735 Kesin Teminat",
     "ipucu": "3 temel usul: Açık · Belli İstekliler · Pazarlık (Doğrudan temin usul DEĞİL)",
-    "acilim": "4734 m.18'e göre açık ihale ve belli istekliler arasında ihale temel usullerdir; pazarlık özel hâllerde uygulanır. Kesin teminat sözleşme bedelinin %6'sıdır.",
+    "acilim": "4734 m.18’e göre ihale usulleri açık ihale, belli istekliler arasında ihale ve pazarlık usulüdür. Sözleşme öncesi ihale bedeli üzerinden %6 kesin teminat alınır (4734 m.43); fiyat farkı nedeniyle sözleşme bedeli artarsa artışın %6’sı ek kesin teminat alınır (4735 m.12).",
     "sinir": "Doğrudan temin ihale usulü olmayıp parasal/nitelik sınırında ilansız alım yöntemidir.",
     "kaynak": "4734 s.K. m.18–22 & 4735 s.K. m.10, m.15",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "krt-6245-harcirah",
@@ -1171,12 +1180,12 @@
     "kanun": "4734",
     "baslik": "6245 Harcırah Unsurları & Geçici Görev 90 Gün Sınırı",
     "ipucu": "Yol masrafı + Yevmiye + Aile masrafı + Yer değiştirme masrafı (YYAY)",
-    "acilim": "Memuriyet mahalli dışı geçici görevde yol masrafı ile gündelik verilir. Yurt içi geçici görev gündeliği aynı yerde kesintisiz ilk 90 gün tam, sonraki 90 gün 2/3 ödenir.",
+    "acilim": "Memuriyet mahalli dışı geçici görevde yol masrafı ve gündelik verilir. Yurt içinde bir yıllık dönemde aynı yer/iş için ilk 90 gün tam, sonraki 90 gün 2/3 gündelik ödenir.",
     "sinir": "İlk defa devlet memurluğuna atananlara harcırah verilmez.",
     "kaynak": "6245 sayılı Harcırah Kanunu m.5, m.10, m.42",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 88
   },
   {
     "id": "krt-5275-denetimli-kosullu",
@@ -1186,7 +1195,7 @@
     "kanun": "5275",
     "baslik": "5275 Koşullu Salıverilme Temel Oranı & İtiraz Süresi",
     "ipucu": "Genel oran = 1/2 · Ağırlaştırılmış müebbet = 30 yıl · Müebbet = 24 yıl",
-    "acilim": "7242 s.K. sonrası süreli hapislerde genel koşullu salıverilme oranı 1/2'dir (istisnalar 2/3 veya 3/4). İyi hâlli açık cezaevi hükümlüsü denetimli serbestlikten yararlanır.",
+    "acilim": "7242 s.K. sonrası süreli hapislerde genel koşullu salıverilme oranı 1/2'dir (istisnalar 2/3 veya 3/4). Denetimli serbestlik (genel 1 yıl; 0-6 yaş çocuklu kadın 2 yıl; ağır hastalık/kocama 3 yıl) için 7550 s.K. uyarınca koşullu salıverilme süresinin en az 1/10'unun (en az 5 gün) kurumda geçirilmesi gerekir.",
     "sinir": "İnfaz hâkimliği kararlarına karşı tebliğden itibaren 2 hafta içinde itiraz edilebilir.",
     "kaynak": "5275 sayılı CGTİHK m.105/A, m.107",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
@@ -1200,8 +1209,8 @@
     ],
     "kanun": "5275",
     "baslik": "5275 Ceza İnfaz Kurumu Hükümlü Disiplin Cezaları",
-    "ipucu": "Kınama → İletişim kesme → Çalıştırmama → Ziyaret yasağı → Hücre (1–20 gün)",
-    "acilim": "Hükümlülere verilen en ağır disiplin cezası hücreye koyma cezasıdır (1–10 veya 11–20 gün). Ziyaretçi ve iletişim araçlarından yoksun bırakma en çok 3 ay uygulanır.",
+    "ipucu": "Kınama → Etkinlikten alıkoyma (1-3 ay) → İşten yoksun bırakma (1-3 ay) → İletişim kesme (1-3 ay) → Ziyaret yasağı (1-3 ay) → Hücre (1–20 gün)",
+    "acilim": "Yetişkin hükümlülere verilen en ağır disiplin cezası hücreye koymadır (1–10 veya 11–20 gün). Etkinlikten alıkoyma, ücretli işten yoksun bırakma, iletişim kesme ve ziyaretçi kabulünden yoksun bırakma cezalarının her biri 1 aydan 3 aya kadar uygulanır.",
     "sinir": "Hücreye koyma cezası infaz hâkiminin onayı olmadan infaz edilemez (m.48/3).",
     "kaynak": "5275 sayılı CGTİHK m.38–48",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
@@ -1218,7 +1227,7 @@
     "baslik": "5275 Hükümlü Açık Kuruma Ayrılma & İyi Hâl İncelemesi",
     "ipucu": "İdare ve Gözlem Kurulu · En geç 6 ayda bir değerlendirme",
     "acilim": "Hükümlünün iyi hâlli olup olmadığı idare ve gözlem kurulunca 6 ayda bir değerlendirilir; disiplin cezası infaz edilmemiş hükümlü açık cezaevine ayrılamaz.",
-    "sinir": "Hükümlü nakilleri kendi isteği, güvenlik, disiplin veya hastalık sebebiyle yapılabilir.",
+    "sinir": "10+ yıl hapis ve terör/örgüt/kasten öldürme/cinsel/uyuşturucu suçlarında açık kuruma ayırma kararı infaz hâkimi onayına tabidir (m.14/4). Kendi isteğiyle nakledilen hükümlü yeni kurumda 1 yıl (çocuklarda 6 ay) kalmak zorundadır (m.54/2).",
     "kaynak": "5275 sayılı CGTİHK m.14, m.53–58, m.89",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -1233,11 +1242,11 @@
     "baslik": "5070 Güvenli E-İmza: Islak İmza Eşitliği ve İstisnaları",
     "ipucu": "Güvenli e-imza = Islak imza · İSTİSNA: Resmî şekil & Teminat sözleşmesi",
     "acilim": "Güvenli e-imza elle atılan imza ile aynı hukuki sonucu doğurur (m.5). Ancak kanunların resmî şekle tabi tuttuğu işlemler ve teminat sözleşmeleri e-imzayla yapılamaz.",
-    "sinir": "Banka teminat mektupları bu istisnanın istisnasıdır; e-imzayla düzenlenebilir.",
+    "sinir": "Resmî şekle veya özel bir merasime tabi işlemler ile teminat sözleşmeleri e-imzayla yapılamaz; ancak banka teminat mektupları ve Türkiye’de yerleşik sigorta şirketlerince düzenlenen kefalet senetleri e-imzayla düzenlenebilir (m.5/2).",
     "kaynak": "5070 sayılı Elektronik İmza Kanunu m.4, m.5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 88
   },
   {
     "id": "krt-4982-istisnalar",
@@ -1247,12 +1256,13 @@
     "kanun": "4982",
     "baslik": "4982 Bilgi Edinme Hakkının İstisnaları (Hangi Bilgi Verilmez?)",
     "ipucu": "Devlet sırrı · Ekonomik çıkar · Özel hayat · Adlî/idarî soruşturma gizliliği",
-    "acilim": "Yargı denetimi dışındaki idari işlemler, devlet sırrı, ülke ekonomisi zararı, ticari sır, özel hayat gizliliği ve soruşturma gizliliği kapsam dışındadır.",
-    "sinir": "Kurum içi görüş, bilgi notu ve tavsiye kararları da bilgi edinme kapsamı dışındadır.",
+    "acilim": "Devlet sırrı (m.16), ülke ekonomik çıkarları (m.17), ticari sır (m.23), özel hayat ve haberleşmenin gizliliği (m.21–22), adlî/idarî soruşturma gizliliği (m.19–20) ile tavsiye ve mütalaa talepleri (m.27) bilgi edinme kapsamı dışındadır.",
+    "sinir": "Yargı denetimi dışındaki işlemler ile istihbarat belgeleri kişinin çalışma hayatını ve meslek onurunu etkiliyorsa kapsama DÂHİLDİR (m.15, m.18). Kurum içi görüş ve bilgi notları da aksi kararlaştırılmadıkça kapsam içindedir (m.26).",
     "kaynak": "4982 sayılı Bilgi Edinme Hakkı K. m.15–28",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 48,
+    "pasif": true
   },
   {
     "id": "krt-3071-sartlar",
@@ -1263,11 +1273,11 @@
     "baslik": "3071 Dilekçede Zorunlu Unsurlar & İncelenmeyecekler",
     "ipucu": "Zorunlu: Ad-soyad + İmza + Adres · Yargı işleri ve isimsizler incelenmez",
     "acilim": "Dilekçede ad-soyad, imza ve iş/ikametgâh adresi bulunmalıdır. Belli konu içermeyen, ad-imza-adresi eksik olan ve yargı mercilerinin görevine giren dilekçeler incelenmez.",
-    "sinir": "Yabancılar karşılıklılık şartıyla ve Türkçe yazmak koşuluyla dilekçe hakkından yararlanır.",
+    "sinir": "Yabancılar karşılıklılık şartıyla ve Türkçe yazmak koşuluyla dilekçe hakkından yararlanır; yanlış makama verilen dilekçe yetkili idari makama gönderilir ve sahibine bilgi verilir (m.5).",
     "kaynak": "3071 sayılı Dilekçe Hakkı K. m.3–6",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-63cbk-adm",
@@ -1278,12 +1288,13 @@
     "kanun": "magdur-cocuk-aile",
     "baslik": "63 Sayılı CBK: Adlî Destek ve Mağdur Hizmetleri (ADM)",
     "ipucu": "AGO (Adlî Görüşme Odaları) · Çocuk teslimi · Sosyal inceleme raporu (SİR)",
-    "acilim": "ADM müdürlükleri kırılgan gruplara (çocuk, engelli, aile içi şiddet mağduru) rehberlik eder, AGO'da ifade sürecini destekler ve aile mahkemelerine SİR hazırlar.",
-    "sinir": "AGO'da görüşme hâkim/savcı gözetiminde adli destek görevlisi eşliğinde kayda alınır.",
+    "acilim": "ADM müdürlükleri kırılgan gruba (çocuk, engelli, aile içi şiddet mağduru) destek verir, AGO'da adli destek görevlisiyle ifade sürecini destekler, savcı/hâkim isteğiyle SİR hazırlar.",
+    "sinir": "AGO ifade ve beyanları CMK m.236/4 kapsamında adli destek görevlisi aracılığıyla alınır (m.8).",
     "kaynak": "63 sayılı Suç Mağdurlarının Desteklenmesi CBK",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "krt-4787-aile",
@@ -1293,12 +1304,12 @@
     "kanun": "magdur-cocuk-aile",
     "baslik": "4787 Aile Mahkemeleri: Tek Hâkim + Uzman Desteği (PP-S)",
     "ipucu": "Aile mahkemesi TEK hâkimlidir · Psikolog, Pedagog ve Sosyal Çalışmacı atanır",
-    "acilim": "Aile mahkemeleri her ilde ve merkez nüfusu 100.000'i geçen her ilçede Bakanlıkça HSK olumlu görüşüyle kurulur; TMK Aile Hukuku uyuşmazlıklarına bakar.",
+    "acilim": "Aile mahkemeleri her ilde ve merkez nüfusu 100.000’i geçen her ilçede Adalet Bakanlığınca HSK olumlu görüşüyle kurulur; TMK İkinci Kitap (Üçüncü Kısım hariç) aile hukuku davalarına ve MÖHUK tanıma-tenfiz işlerine bakar.",
     "sinir": "Aile mahkemesi olmayan yerlerde bu davalara Asliye Hukuk Aile Mahkemesi sıfatıyla bakar.",
     "kaynak": "4787 sayılı Aile Mahkemelerinin Kuruluşu K. m.2–5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4787&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-5188-ozel-guvenlik",
@@ -1310,11 +1321,11 @@
     "baslik": "5188 Özel Güvenlik Yetkileri & 5 Yıllık Kimlik Yenileme",
     "ipucu": "Silahsız 100 sa · Silahlı 120 sa · Yenileme 5 yılda 60 sa · El ile arama YOK",
     "acilim": "Özel güvenlik görev alanında kimlik sorma, X-ray/detektörle kontrol, CMK m.90 yakalama ve emanete alma yetkisi kullanır; konutta arama ve el ile üst arama yapamaz.",
-    "sinir": "Özel güvenlik görevlileri grev yasağına tabidir ve kimlik kartı 5 yılda bir yenilenir.",
+    "sinir": "Yetkiler yalnızca görev süresi ve görev alanında kullanılır (m.9); yakalama/zapt genel kolluğa derhâl bildirilir, konuta yalnız yangın/deprem/imdat hâlinde girilir (m.7/e), grev yasağı vardır (m.17) ve kimlik 5 yılda yenilenir.",
     "kaynak": "5188 sayılı Özel Güvenlik K. m.7–11",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 89
   },
   {
     "id": "krt-7126-sivil-savunma",
@@ -1325,11 +1336,11 @@
     "baslik": "7126 Sivil Savunma: Afet ve Acil Durum Planlaması",
     "ipucu": "Kurtarma · İlk yardım · İtfaiye · Sosyal yardım ekipleri · Sığınak & tahliye",
     "acilim": "Sivil savunma teşkilatları savaş ve afetlerde can-mal kaybını azaltmak, hayati tesisleri korumak ve kurtarma-tahliye ekiplerini örgütlemekle yükümlüdür.",
-    "sinir": "Kamu binalarında sivil savunma planı ve tahliye tatbikatı yılda en az 1 kez uygulanır.",
+    "sinir": "Kamu binalarında yılda en az 1 tatbikat yapılır; 7126'da mükellef eğitimi yılda 72 saati geçemez.",
     "kaynak": "7126 sayılı Sivil Savunma Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7126&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 85
   },
   {
     "id": "krt-uds-6331-tehlike",
@@ -1340,11 +1351,11 @@
     "baslik": "6331 İSG: Tehlike Sınıfları, Eğitim & Muayene Süreleri",
     "ipucu": "Az Tehlikeli (3/6/5) · Tehlikeli (2/4/3) · Çok Tehlikeli (1/2/1 yıl)",
     "acilim": "Eğitim yenileme: Az 3, Tehlikeli 2, Çok 1 yıl. Risk değerlendirmesi: 6, 4 ve 2 yıl. Sağlık muayenesi: 5, 3 ve 1 yıl. (Az = en uzun aralık!)",
-    "sinir": "Ciddi ve yakın tehlikede çalışanın İSG kuruluna başvurup çalışmaktan kaçınma hakkı vardır.",
+    "sinir": "Ciddi ve yakın tehlikede çalışan İSG kuruluna, kurul yoksa işverene başvurup çalışmaktan kaçınabilir (m.13).",
     "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.10–17",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 88
   },
   {
     "id": "krt-uds-6331-kurul",
@@ -1354,12 +1365,12 @@
     "kanun": "uds",
     "baslik": "6331 İş Kazası Bildirim Süreleri & İSG Kurulu Şartı",
     "ipucu": "İş kazası SGK'ya 3 İŞ GÜNÜ · 50+ çalışan & 6+ ay işlerde İSG Kurulu ZORUNLU",
-    "acilim": "İşveren iş kazasını kazadan sonraki 3 iş günü içinde SGK'ya bildirir; sağlık sunucuları da en geç 10 gün içinde bildirir. 50 ve üzeri çalışanlı işyerinde kurul kurulur.",
+    "acilim": "İşveren iş kazasını 3 iş günü içinde SGK'ya, sağlık sunucuları en geç 10 günde bildirir. 50+ çalışanlı ve 6 aydan uzun sürekli işlerde İSG kurulu kurulur.",
     "sinir": "Meslek hastalığında 3 iş günü öğrenmeden itibaren işler.",
     "kaynak": "6331 sayılı İSG Kanunu m.14, m.22",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 90
   },
   {
     "id": "krt-uds-matematik",
@@ -1440,7 +1451,7 @@
     ],
     "kanun": "uds",
     "baslik": "ÜDS İnşaat & Mimarlık: Yapım, Beton, Yangın & Erişilebilirlik",
-    "ipucu": "TBDY 2018: Deprem tasarımı · Yangın kaçış mesafesi · Rampa max %8 (1/12)",
+    "ipucu": "TBDY 2018: Deprem tasarımı · Yangın kaçış mesafesi · Rampa en çok %8",
     "acilim": "Binaların Yangından Korunması Yönetmeliğine göre kaçış yolları daima açık tutulur; erişilebilirlikte engelli rampası eğimi %8'i aşmamalıdır.",
     "sinir": "Beton dayanım kontrolünde numune kür süresi standardı 7 ve 28 günlük basınç deneyidir.",
     "kaynak": "2025 PGM ÜDS İnşaat & Mimarlık Alanı",
@@ -1513,11 +1524,11 @@
     "baslik": "CMK Şikâyetten Vazgeçme vs Uzlaşma Farkı",
     "ipucu": "Şikâyet süresi öğrenmeden 6 AY · Vazgeçme tüm sanıklara sirayet eder",
     "acilim": "Şikâyet hakkı fiilin ve failin öğrenilmesinden itibaren 6 aydır (TCK m.73); uzlaştırma süresi görevlendirmeden 30 gün (+en çok 20+20 gün) sürer.",
-    "sinir": "Şikâyetten vazgeçme aynı suçta iştirak eden diğer sanıkları da kapsar; kabul etmeyen hariç.",
+    "sinir": "Şikâyetten vazgeçme iştirak eden diğer sanıkları da kapsar; kabul etmeyen sanığı etkilemez ve kesinleşmeden sonraki vazgeçme infaza engel olmaz. Hakaret suçunda şikâyet süresi fiilden itibaren 2 yılı geçemez (TCK m.73/2, 7531 s.K.).",
     "kaynak": "5271 s.K. m.253 & 5237 s.K. m.73",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 91
   },
   {
     "id": "krt-cmk-tutuklama-sartlari",
@@ -1525,14 +1536,14 @@
       "5271:koruma-arama"
     ],
     "kanun": "5271",
-    "baslik": "CMK m.100 Tutuklama Yasağı ve Şartları",
+    "baslik": "CMK’da Tutuklama Yasağı ve Tutuklama Şartları",
     "ipucu": "Kuvvetli şüphe + Tutuklama nedeni · Sadece adlî para & max 2 yıl hapiste YASAK",
     "acilim": "Sadece adlî para cezasını gerektiren veya vücut dokunulmazlığına karşı kasten işlenenler hariç üst sınırı 2 yıldan fazla olmayan suçlarda tutuklama verilemez.",
-    "sinir": "Ölçülülük gereği adli kontrolün yetersiz kalacağı hâllerde tutuklama uygulanabilir.",
+    "sinir": "Adlî kontrolün yetersiz kalacağı hâllerde uygulanır; soruşturmada savcı istemiyle sulh ceza hâkimi, kovuşturmada istem üzerine veya re’sen mahkeme karar verir (m.101). Vücut dokunulmazlığına karşı kasten işlenen suçlarda 2 yıl yasağı işlemez.",
     "kaynak": "5271 sayılı CMK m.100–101",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 93
   },
   {
     "id": "krt-hmk-ispat-delil",
@@ -1540,10 +1551,10 @@
       "6100:usul"
     ],
     "kanun": "6100",
-    "baslik": "HMK m.200 Senetle İspat Sınırı & Kesin Deliller",
+    "baslik": "Hukuk Yargılamasında Senetle İspat Sınırı ve Kesin Deliller",
     "ipucu": "İkrar · Kesin hüküm · Senet · Yemin = KESİN DELİL · Tanık & Keşif = TAKDİRÎ",
     "acilim": "HMK'da ikrar, kesin hüküm, senet ve yemin hâkimi bağlayan kesin delillerdir; tanık, bilirkişi ve keşif takdirî delillerdir. Senet sınırı her yıl yeniden değerleme ile artar.",
-    "sinir": "Yakın akrabalar (altsoy-üstsoy, eş, kardeş vb.) arasındaki işlemlerde tanık dinlenebilir (m.203).",
+    "sinir": "Yakın akrabalar (altsoy-üstsoy, eş, kardeş, kayınbaba-kaynana ile gelin-damat) arasındaki işlemlerde ve m.200/2 uyarınca kural hatırlatılıp karşı taraf açık muvafakat verirse tanık dinlenebilir (m.200/2, m.203).",
     "kaynak": "6100 sayılı HMK m.188–203",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -1558,7 +1569,7 @@
     "baslik": "HMK Ön İnceleme Duruşması & Davayı Genişletme Yasağı",
     "ipucu": "Dilekçeler teatisi bitince İDDİA & SAVUNMA GENİŞLETİLEMEZ (İstisna: Rıza / Islah)",
     "acilim": "Taraflar ikinci cevap dilekçelerinden sonra iddia ve savunmalarını ancak karşı tarafın açık muvafakati veya ıslah yoluyla değiştirebilir (m.141).",
-    "sinir": "Islah aynı davada yalnızca bir kez ve tahkikat bitinceye kadar yapılabilir (m.176–177).",
+    "sinir": "Islah aynı davada yalnızca bir kez ve tahkikat bitinceye kadar yapılabilir (m.176–177). 7251 s.K. ile Yargıtay bozması veya BAM kaldırması sonrası tahkikata ilişkin işlem yapılırsa da tahkikat bitene kadar ıslah mümkündür (bozma ile oluşan hukuki durum ortadan kaldırılamaz).",
     "kaynak": "6100 sayılı HMK m.137–141, m.176",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
@@ -1586,14 +1597,14 @@
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "7201 Yurt Dışı, Asker ve Memur Tebliğ Özellikleri",
+    "baslik": "Yurt Dışındaki Türk Vatandaşları ve Askerî Şahıslara Tebligat",
     "ipucu": "Yurt dışına Bakanlık/Dışişleri · Türk vatandaşına Elçilik/Konsolosluk",
-    "acilim": "Yabancı ülkedeki Türk vatandaşına elçilik/konsolosluk kanalıyla tebligat yapılır; bildirimin alındığı tarihten 30 gün sonra cevap yoksa tebliğ yapılmış sayılır (m.25/a).",
+    "acilim": "Yabancı ülkedeki Türk vatandaşına elçilik/konsoloslukça bildirim yapılır; tebliğden itibaren 30 gün içinde başvurulmazsa 30. günün bitiminde tebliğ yapılmış sayılır.",
     "sinir": "Er ve erbaşlara yapılacak tebligat kıta komutanı veya müessese amiri gibi en yakın üste yapılır.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.14, m.25, m.25/a",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 89
   },
   {
     "id": "krt-657-ek-gosterge-hak",
@@ -1604,11 +1615,11 @@
     "baslik": "657 Memurun Ödevleri ve Yasakları: Ticaret, Grev & Siyaset",
     "ipucu": "Partiye üyelik, ticaret ve grev YASAK · Sendika kurma/üyelik SERBEST",
     "acilim": "Memurlar siyasi partiye üye olamaz, tacir/esnaf sayılacak faaliyet yapamaz ve greve katılamaz. Ancak mesleki haklarını korumak için sendikalara üye olabilirler.",
-    "sinir": "Anonim ve limited şirketlerde yönetim/denetim görev almamak şartıyla ortak olabilirler.",
+    "sinir": "Yönetim/denetim görev almadan AŞ/Ltd ortağı olunabilir; eş/çocuğun ticareti 15 günde bildirilir.",
     "kaynak": "657 sayılı DMK m.7, m.22, m.27–28",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 91
   },
   {
     "id": "krt-657-sicil-basari",
@@ -1620,11 +1631,11 @@
     "baslik": "657 Başarı, Üstün Başarı Belgesi & Ödül Sırası",
     "ipucu": "3 Başarı Belgesi → Üstün Başarı Belgesi → %200'e kadar Aylıkla Ödül",
     "acilim": "Olağanüstü gayret gösteren memura başarı belgesi verilir. Üç başarı belgesi alanlara üstün başarı belgesi, bunlara da en yüksek memur aylığının %200'üne kadar ödül verilebilir.",
-    "sinir": "Ödül bir mali yılda kurum kadro sayısının binde onunu (istisna kurumlar hariç) geçemez.",
+    "sinir": "Ödül bir mali yılda yılbaşındaki dolu kadro mevcudunun binde 10'unu (istisna kurumlarda binde 20) geçemez.",
     "kaynak": "657 sayılı DMK m.122",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 91
   },
   {
     "id": "krt-4734-teminat-ilan",
@@ -1634,12 +1645,12 @@
     "kanun": "4734",
     "baslik": "4734 Geçici Teminat & İhale İlan Süreleri",
     "ipucu": "Geçici teminat en az %3 · Kesin teminat %6 · Eşik üstü açık ihale ilanı 40 gün",
-    "acilim": "4734 m.33'e göre teklif edilen bedelin %3'ünden az olmamak üzere geçici teminat alınır. Eşik değerin üzerindeki açık ihalelerde ilan süresi en az 40 gündür.",
+    "acilim": "4734 m.33’e göre teklif edilen bedelin %3’ünden az olmamak üzere geçici teminat alınır (danışmanlıkta dokümanda belirtilirse zorunlu değildir). Eşik değer üstü açık ihalede ilan süresi en az 40 gündür (m.13).",
     "sinir": "İhale dokümanında değişiklik zeyilname ile yapılır; son teklif tarihinden en az 10 gün önce.",
     "kaynak": "4734 sayılı Kamu İhale Kanunu m.13, m.29, m.33",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 88
   },
   {
     "id": "krt-4735-teslim-fesih",
@@ -1648,13 +1659,13 @@
     ],
     "kanun": "4735",
     "baslik": "4735 Sözleşmede Mücbir Sebep & Yüklenici Yasaklama",
-    "ipucu": "Doğal afet/Salgın = Mücbir sebep (olaydan 20 gün içinde yazılı bildirim!)",
+    "ipucu": "Doğal afet/Salgın = Mücbir sebep (olaydan 20 gün içinde yazılı bildirim)",
     "acilim": "Mücbir sebebin ortaya çıktığı tarihi izleyen 20 gün içinde yüklenicinin idareye yazılı bildirimde bulunması zorunludur (m.10). Yüklenici sözleşmeyi izinsiz devredemez.",
-    "sinir": "Sözleşmeden yasaklama kararı Resmî Gazete'de yayımlanır ve fiile göre 1–2 yıl uygulanır.",
+    "sinir": "Yasaklama kararı tespit tarihini izleyen en geç 45 günde verilir, en geç 15 günde Resmî Gazete’ye gönderilir ve yayımıyla yürürlüğe girer (1–2 yıl).",
     "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri K. m.10, m.25–26",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 87
   },
   {
     "id": "krt-ortak-etik-kurul",
@@ -1663,13 +1674,14 @@
     ],
     "kanun": "ortak",
     "baslik": "5176 Kamu Görevlileri Etik Kurulu Kapsamı ve Başvuru",
-    "ipucu": "Kurul min genel müdür/eşiti ihlallere bakar (diğerleri yetkili amirde)",
-    "acilim": "Cumhurbaşkanı, TBMM üyeleri, TSK, yargı mensupları ve üniversiteler 5176 kapsamı dışındadır. En az genel müdür düzeyine ilişkin başvuruları Etik Kurulu inceler.",
+    "ipucu": "Kurul en az genel müdür/eşiti · Diğerleri yetkili disiplin kurulunda (m.4)",
+    "acilim": "Cumhurbaşkanı, TBMM üyeleri, Cumhurbaşkanı Yardımcıları ve Bakanlar, TSK, yargı mensupları ve üniversiteler 5176 dışındadır. En az genel müdür/eşiti başvurulara Kurul bakar.",
     "sinir": "Başvurularda gerçeğe aykırı beyan ve kimliği belirsiz ihbarlar işleme konulmaz.",
     "kaynak": "5176 sayılı Kamu Görevlileri Etik Kurulu K. m.1–4",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8044&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 74,
+    "pasif": true
   },
   {
     "id": "krt-ortak-yazisma-ek2",
@@ -1696,11 +1708,11 @@
     "baslik": "5018 İç Denetim, Ön Malî Kontrol & Stratejik Plan",
     "ipucu": "Ön malî kontrol: Mali Hizmetler + Harcama Birimi · İç denetçi üst yöneticiye bağlı",
     "acilim": "İç denetim kurum faaliyetlerinin mevzuata uygunluğunu ve risk yönetimini güvenceye alır; iç denetçiler üst yöneticiye bağlı olup idari/mali işlem yapamaz.",
-    "sinir": "Stratejik plan ve performans programı 5018 m.9'a göre kamu idarelerince hazırlanır.",
+    "sinir": "Stratejik plan ve performans programı m.9’a göre hazırlanır; iç denetçiler bakanlıklarda üst yöneticinin teklifi üzerine Bakan tarafından atanır (m.65) ve raporlar 2 ayda İDKK’ya gönderilir (m.64).",
     "kaynak": "5018 sayılı KMYKK m.9, m.55–65",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 91
   },
   {
     "id": "krt-yi-kalem-arsiv",
@@ -1732,7 +1744,7 @@
     "kaynak": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m.6, m.7, m.8",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-4982-sure",
@@ -1747,7 +1759,7 @@
     "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.11, m.13",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-4982-istisna",
@@ -1762,7 +1774,7 @@
     "kaynak": "4982 sayılı Bilgi Edinme Hakkı Kanunu m.9, m.16 – m.25, m.27",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4982&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-2577-yetki",
@@ -1777,7 +1789,7 @@
     "kaynak": "2577 sayılı İYUK m.32, m.33",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-2577-dava-acma",
@@ -1792,7 +1804,7 @@
     "kaynak": "2577 sayılı İYUK m.6, m.8",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-492-odeme",
@@ -1807,7 +1819,7 @@
     "kaynak": "492 sayılı Harçlar Kanunu m.27, m.28",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-492-feragat",
@@ -1822,7 +1834,7 @@
     "kaynak": "492 sayılı Harçlar Kanunu m.22, m.23, m.24",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-5275-izin",
@@ -1837,7 +1849,7 @@
     "kaynak": "5275 sayılı CGTİK m.93, m.94, m.95, m.96, m.97",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-5275-erteleme",
@@ -1852,7 +1864,7 @@
     "kaynak": "5275 sayılı CGTİK m.17, m.19",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-5275-kurum",
@@ -1867,7 +1879,7 @@
     "kaynak": "5275 sayılı CGTİK m.9, m.11, m.12, m.15",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-5070-ceza",
@@ -1882,7 +1894,7 @@
     "kaynak": "5070 sayılı Elektronik İmza Kanunu m.16, m.17",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-5070-idari",
@@ -1897,7 +1909,7 @@
     "kaynak": "5070 sayılı Elektronik İmza Kanunu m.18, m.19, m.21",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-5070-temel",
@@ -1912,7 +1924,7 @@
     "kaynak": "5070 sayılı Elektronik İmza Kanunu m.5, m.8, m.11, m.15, Ek m.1",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5070&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-2576-gorev",
@@ -1927,7 +1939,7 @@
     "kaynak": "2576 sayılı Kanun m.3, m.5, m.6",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-2576-tek-hakim",
@@ -1942,7 +1954,7 @@
     "kaynak": "2576 sayılı Kanun m.7, Ek m.1",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-2576-teskilat",
@@ -1957,7 +1969,7 @@
     "kaynak": "2576 sayılı Kanun m.2, m.3, m.10, m.11, m.12, m.14",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-uyap-sure",
@@ -1972,7 +1984,7 @@
     "kaynak": "HMK m.445, CMK m.38/A, Adli ve İdari Yargı Adalet Komisyonları Yazı İşleri Yön. m.5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-uyap-isleyis",
@@ -1987,7 +1999,7 @@
     "kaynak": "Adli ve İdari Yargı Adalet Komisyonları Yazı İşleri Yön. m.5, CMK m.38/A",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-segbis-c-kayit",
@@ -2002,7 +2014,7 @@
     "kaynak": "SEGBİS Ceza Yön. m.6, m.7, m.8, m.9",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-segbis-c-dinleme",
@@ -2017,7 +2029,7 @@
     "kaynak": "SEGBİS Ceza Yön. m.10, m.13, m.14, m.15, m.17, m.18",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-segbis-h-sure",
@@ -2032,7 +2044,7 @@
     "kaynak": "e-Duruşma Yön. m.8, m.9, m.14, m.15",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-segbis-h-genel",
@@ -2047,7 +2059,7 @@
     "kaynak": "e-Duruşma Yön. m.9, m.10, m.13",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 100
+    "guven": 95
   },
   {
     "id": "krt-oz-gen-123",
@@ -2059,10 +2071,10 @@
     "ipucu": "Dizüstü haftada bir tam şarj · Şifre paylaşılmaz · Ekran koruyucu 10 dk, monitör 20 dk",
     "acilim": "Hâkim ve savcıların makam odalarında ve duruşma salonlarında dizüstü bilgisayar kullanılır, masaüstü bilgisayar veya monitör konulmaz. Dizüstü bilgisayar haftada en az bir defa tam şarj edilir. Adalet etki alanı ve UYAP portalı giriş şifresi hiçbir şekilde başkalarına verilmez; sorumluluk kullanıcıya aittir. Masaüstü bilgisayar ve monitörler en az haftada bir defa temizlenir.",
     "sinir": "Lisanssız program yüklenmez, oyun gibi hizmetle ilgisi olmayan programlar kurulmaz ve arızalara kişisel müdahale yapılmaz, teknik personele bildirilir. Dizüstü bilgisayarlar emeklilik, istifa veya kurum değiştirmede tutanakla iade edilir.",
-    "kaynak": "Adalet Bakanlığı 123 No’lu Genelge",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/123.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 91
   },
   {
     "id": "krt-oz-gen-124-1",
@@ -2074,10 +2086,11 @@
     "ipucu": "UYAP kaydı esastır · Güvenli e-imza · Birim sorumlusu · Bilirkişi sistemi",
     "acilim": "Her türlü işlem UYAP ortamında zamanında, eksiksiz ve doğru gerçekleştirilir. UYAP ile fiziki kayıtlar arasında çelişki olursa UYAP kayıtlarına itibar edilir. Belge ve kararlar güvenli elektronik imza ile imzalanır; fiziki örnek gerekirse \"Elektronik imzalı aslı ile aynıdır\" kaşesi vurulup hâkim, savcı veya görevlendirdiği yazı işleri müdürü imzalar ve mühürler.",
     "sinir": "UYAP’tan sağlanan nüfus, adres, tapu ve sabıka kaydı için ayrıca fiziki yazışma yapılmaz. Bilirkişilik işlemleri UYAP Bilirkişi Bilgi Sistemi üzerinden yapılır. Görevinden ayrılan kullanıcı iş listesindeki işleri ayrılmadan önce bitirir; öneriler UYAP birim sorumluları vasıtasıyla Bilgi İşlem Dairesi Başkanlığına iletilir.",
-    "kaynak": "Adalet Bakanlığı 124/1 No’lu Genelge",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/124-1.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "krt-oz-gen-125",
@@ -2089,10 +2102,11 @@
     "ipucu": "Rapor ayda bir · Envanter Temmuz ve Aralık · Bakım yılda bir · Kabinet haftada bir",
     "acilim": "Teknik birimler kullanıcılara destek ve eğitim verir, arızaları giderir ve yazılım temini ihtiyacını Bilgi İşlem Dairesi Başkanlığına bildirir. Ayda bir faaliyet raporu hazırlar ve UYAP birim sorumlularına veya birim amirlerine sunar. Envanter kayıtlarını Temmuz ve Aralık aylarında veya değişiklik olduğunda Başkanlığa gönderir.",
     "sinir": "Yüklenici firmaların periyodik bakımı yılda en az bir defa yaptırılır. Kabinet fanları haftada bir kontrol edilip temizlenir. Yönetici şifreleri yetkisiz kişilere verilmez. UYAP birim sorumluları bu teknik birimleri denetler.",
-    "kaynak": "Adalet Bakanlığı 125 No’lu Genelge",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/125.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "krt-oz-gen-145",
@@ -2104,10 +2118,11 @@
     "ipucu": "Alan tahsisi Bilgi İşlem Dairesi · www.birim.adalet.gov.tr · Reklam yok · 100 KB · 20 saniye",
     "acilim": "İnternet alanı tahsisi için Bilgi İşlem Dairesi Başkanlığına müracaat edilir. Alan tahsisi yapılan birimler www.<birimadı>.adalet.gov.tr adını kullanır. Sitelerde reklam alınmaz, sohbet odası ve forum bulunmaz. 100 KB’ı geçen resimler parçalanır ve sayfa yüklenme süresi yirmi saniyeyi aşmaz.",
     "sinir": "Ağır ceza merkezleri, bölge idare mahkemesi başkanlıkları ve Ceza ve Tevkifevleri Genel Müdürlüğüne bağlı birimler bağımsız başvurur; mülhakat adliyeler ve bağlı birimler bağlı oldukları birimin sayfasında alt birim olur. İnternet sorumlusu değişirse birim amiri aynı gün bildirir.",
-    "kaynak": "Adalet Bakanlığı 145 No’lu Genelge",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/145.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "krt-oz-gen-150",
@@ -2119,10 +2134,10 @@
     "ipucu": "Hazır bulunan: infaz görevlisi · kolluk · yazı işleri müdürü · Yol tutuklaması önlenir",
     "acilim": "SEGBİS kullanımı CMK 52/3 (ilk cümle) ve 219/1’de ihtiyari, 52/3 (a) ve (b), 58/3, 147/1 (h), 180/5 ve 196/4’te zorunludur. SEGBİS ile ifade alınması istinabe sayılmaz. Dinleme sırasında ceza infaz kurumundaki kişilerde ceza infaz kurumu görevlisi, mazeretli ve tedavi kurumundaki kişilerde kolluk görevlisi, yargı çevresi dışındakilerde görevlendirilecek personel hazır bulunur.",
     "sinir": "Tutanak dinleme sırasında hazır bulunan tüm ilgililerce imzalanır. Fiziki tutanak taranıp elektronik imzalanarak UYAP’a katılır ve \"ekteki tutanak aslı ile aynıdır\" ibareli üst yazıyla gönderilir; asıllar mahallinde saklanır. Yol tutuklamasının mağduriyetini önlemek için şüpheli veya sanığın SEGBİS ile dinlenmesi sağlanır.",
-    "kaynak": "Adalet Bakanlığı 150 No’lu Genelge, SEGBİS Ceza Yön. m.17",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/segbis.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 86
   },
   {
     "id": "krt-oz-gen-25-1",
@@ -2132,12 +2147,13 @@
     "kanun": "genelge",
     "baslik": "25/1 No’lu Genelge: Resmi Yazışmalar",
     "ipucu": "Bakanlıkla yazışma ağır ceza başsavcılığı aracılığıyla · İmzalayan bilgileri · Üst makamlarla Bakanlık aracılığıyla",
-    "acilim": "Merkez ve bağlı ilçe Cumhuriyet savcılarının Bakanlıkla yazışmaları, aksi istenmedikçe bağlı oldukları ağır ceza Cumhuriyet başsavcılığı aracılığıyla yapılır. Yazıyı imzalayanın adı, soyadı, unvanı, sicil numarası ve görev yeri belirtilir. Cumhurbaşkanlığı, TBMM, Başbakanlık, Genelkurmay, bakanlıklar ve uluslararası kurumlarla soruşturma dışı yazışmalar Bakanlık aracılığıyla yapılır.",
+    "acilim": "Merkez ve bağlı ilçe Cumhuriyet savcılarının Bakanlıkla yazışmaları, aksi istenmedikçe bağlı oldukları ağır ceza Cumhuriyet başsavcılığı aracılığıyla yapılır. Yazıyı imzalayanın adı, soyadı, unvanı, sicil numarası ve görev yeri belirtilir. Cumhurbaşkanlığı, TBMM, Genelkurmay, bakanlıklar ve uluslararası kurumlarla soruşturma dışı yazışmalar Bakanlık aracılığıyla yapılır.",
     "sinir": "Resmi yazışmalar Resmi Yazışmalarda Uygulanacak Esas ve Usuller Hakkında Yönetmeliğe uygun yapılır. Bakanlıktan gelen zarflar bizzat Cumhuriyet başsavcısı veya görevlendirdiği savcı tarafından ya da gözetiminde açılır ve geliş tarihi yazılır. Hâkimler ve savcılar idari görevleri yönünden Adalet Bakanlığına bağlıdır.",
-    "kaynak": "Adalet Bakanlığı 25/1 No’lu Genelge, Anayasa m.140",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/25-1.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "krt-oz-gen-27",
@@ -2149,10 +2165,10 @@
     "ipucu": "Kayıt cihazı yasak · Düzeni hâkim sağlar · Direnç: 4 güne kadar disiplin hapsi",
     "acilim": "Adliye binası içinde ve duruşma başladıktan sonra duruşma salonunda sesli veya görüntülü kayıt ve nakil olanağı sağlayan aletler CMK 180/5 ve 196/4 hâlleri dışında kullanılamaz. Duruşmanın düzenini mahkeme başkanı veya hâkim sağlar. Düzeni bozan kişi salondan çıkarılır; direnç gösterirse yakalanır ve dört güne kadar disiplin hapsine konulabilir.",
     "sinir": "Disiplin hapsi avukatlar hariç kişilere uygulanır; çocuklar hakkında uygulanmaz. Kapalı duruşmanın içeriği hiçbir iletişim aracıyla yayımlanamaz. Adliye binalarında bina içinde ve dışında gerekli güvenlik önlemleri alınır.",
-    "kaynak": "Adalet Bakanlığı 27 No’lu Genelge, CMK m.183, m.187, m.203",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/27.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 86
   },
   {
     "id": "krt-oz-gen-28-1",
@@ -2164,10 +2180,11 @@
     "ipucu": "Kasa ve para: ocakta başlayıp en az 3 ayda bir · İcra daireleri yılda en az bir",
     "acilim": "Mahkemelerin kasa ve para hesabı ile icra ve iflas dairelerinin hesap ve işlemleri birincisi ocak ayında olmak üzere en az üç ayda bir, kuşku duyulduğunda derhâl Cumhuriyet savcısınca denetlenir. Kalem hizmetleri, emanet daireleri ve adalet kütüphaneleri de Cumhuriyet savcısınca denetlenir. Denetimde işlemlerin UYAP üzerinden yürütülüp yürütülmediği dikkate alınır.",
     "sinir": "İcra ve iflas daireleri Cumhuriyet savcılarınca yılda en az bir kez denetlenir. Suç eşyası işlemleri Cumhuriyet başsavcılığının sürekli gözetim ve denetimi altında adalet emanet dairesince yürütülür. Mevzuata aykırı işlem tespitinde gereğine tevessül edilir.",
-    "kaynak": "Adalet Bakanlığı 28/1 No’lu Genelge",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/28-1.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "krt-oz-gen-161",
@@ -2179,10 +2196,11 @@
     "ipucu": "Formlar UYAP’ta · 2012 sonrası yalnız UYAP · Talimat sonrası emir derhâl kaldırılır",
     "acilim": "Şüpheli-sanık karar takip formu, yakalama emri formları ve gıyabi tutuklama kararları UYAP ortamında usulüne uygun ve eksiksiz düzenlenir. Kesinleşmiş kararlar karar takip formunun ilgili kolluğa gönderilmesiyle bildirilir. 1/1/2012 sonrasında çıkarılan yakalamalar için yalnızca UYAP esas alınır.",
     "sinir": "Talimat ikmal edildikten sonra serbest bırakılması gerekenlerin emirleri işlemi yapan adli makamca derhâl kaldırılır. Kararlar suçun işlendiği yer, nüfusa kayıtlı olunan yer ve ikâmet edilen yer kriterlerine göre takip edilir. Hükümlü yakalama emrini Cumhuriyet savcısı çıkarır (CMK m.248/5, 5275 m.19).",
-    "kaynak": "Adalet Bakanlığı 161 No’lu Genelge",
+    "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/cigm_161.pdf",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
     "surum": "2025-08-20",
-    "guven": 90
+    "guven": 68,
+    "pasif": true
   },
   {
     "id": "krt-cmk-yakalama-emri-24",

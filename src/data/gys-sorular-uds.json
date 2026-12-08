@@ -9,7 +9,7 @@
     "surum": "2025-08-20",
     "kaynak": "Temel Cebir & Oran-Orantı (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Bir sayının %20 fazlası 144 olduğuna göre, bu sayının %25 eksiği kaçtır?",
+    "soru": "**Bir sayının %20 fazlası 144 olduğuna göre, bu sayının %25 eksiği kaçtır?**",
     "dogru": [
       "90"
     ],
@@ -17,10 +17,11 @@
       "80",
       "96",
       "100",
-      "108"
+      "108",
+      "84"
     ],
     "aciklama": "1,20 × x = 144 ise x = 120 olur. 120'nin %25 eksiği: 120 × 0,75 = 90'dır.",
-    "guven": 96
+    "guven": 98
   },
   {
     "id": "uds-mat-02",
@@ -32,7 +33,7 @@
     "surum": "2025-08-20",
     "kaynak": "Üslü ve Köklü Sayılar (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "2^(x+1) + 2^x = 48 denklemini sağlayan x gerçek sayısı kaçtır?",
+    "soru": "**2^(x+1) + 2^x = 48 denklemini sağlayan x gerçek sayısı kaçtır?**",
     "dogru": [
       "4"
     ],
@@ -40,10 +41,11 @@
       "2",
       "3",
       "5",
-      "6"
+      "6",
+      "7"
     ],
     "aciklama": "2^x × (2 + 1) = 48 ⇒ 3 × 2^x = 48 ⇒ 2^x = 16 ⇒ x = 4.",
-    "guven": 95
+    "guven": 98
   },
   {
     "id": "uds-mat-03",
@@ -55,7 +57,7 @@
     "surum": "2025-08-20",
     "kaynak": "Türev & Fonksiyonlar (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "f(x) = x³ - 6x² + 9x + 2 fonksiyonunun yerel maksimum noktasının apsisi kaçtır?",
+    "soru": "**f(x) = x³ − 6x² + 9x + 2 fonksiyonunun yerel maksimum noktasının apsisi kaçtır?**",
     "dogru": [
       "x = 1"
     ],
@@ -63,10 +65,11 @@
       "x = 0",
       "x = 2",
       "x = 3",
-      "x = 4"
+      "x = 4",
+      "x = -1"
     ],
     "aciklama": "f'(x) = 3x² - 12x + 9 = 3(x-1)(x-3) = 0; işaret incelemesinde (+ → -) geçişi x = 1'de olduğundan yerel maksimum x = 1'dedir.",
-    "guven": 93
+    "guven": 95
   },
   {
     "id": "uds-isg-01",
@@ -74,19 +77,19 @@
     "bolum": "uds:isg",
     "seviye": "kolay",
     "tur": "madde",
-    "madde": "6331 s.K. m.4–10",
+    "madde": "6331 s.K. m.4",
     "surum": "2025-08-20",
     "kaynak": "6331 s.K. m.4–10 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "soru": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu'na göre aşağıdakilerden hangisi işverenin temel genel yükümlülüklerinden biridir?",
     "dogru": [
-      "Çalışanların işle ilgili sağlık ve güvenliğini sağlamak amacıyla mesleki risklerin önlenmesi, eğitim ve bilgi verilmesi, gerekli araç-gereçlerin sağlanması ve risk değerlendirmesi yapılması (maliyeti çalışanlara yansıtmadan)"
+      "Mesleki riskleri önlemek, eğitim ve bilgi vermek, risk değerlendirmesi yapmak ve tedbirlerin maliyetini çalışanlara yansıtmamak"
     ],
     "yanlis": [
-      "Kişisel koruyucu donanım bedellerini çalışanların maaşından eşit taksitlerle kesmek",
-      "Risk değerlendirmesini yalnızca iş kazası meydana geldikten sonra yaptırmak",
-      "İş güvenliği eğitimlerini işçilerin hafta sonu izninde kendi bütçeleriyle almasını istemek",
-      "Tehlikeli işlerde 15 yaş altı çalışanlara öncelik vermek"
+      "Kişisel koruyucu donanım bedellerini çalışanların aylık ücretinden eşit taksitlerle kesmek",
+      "Risk değerlendirmesini işyerinde ilk iş kazası meydana geldikten sonra uzmanlara yaptırmak",
+      "İş güvenliği eğitimlerini işçilerin hafta sonu dinlenme günlerinde kendi imkânlarıyla almasını sağlamak",
+      "Tehlikeli ve çok tehlikeli işlerde on beş yaşın altındaki çalışanlara öncelikli görev vermek"
     ],
     "aciklama": "6331 m.4 gereği işveren her türlü tedbiri alma, risk değerlendirmesi yapma ve maliyetini çalışanlara yansıtmama yükümlülüğü altındadır.",
     "maddeler": [
@@ -120,7 +123,8 @@
       }
     ],
     "guven": 77,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 4 – (1) İşveren, çalışanların işle ilgili sağlık ve güvenliğini sağlamakla yükümlü olup bu çerçevede; a) Mesleki risklerin önlenmesi, eğitim ve bilgi verilmesi dâhil her türlü tedbirin alınması... c) Risk değerlendirmesi yapar veya yaptırır. ... (4) İşveren, iş sağlığı ve güvenliği tedbirlerinin maliyetini çalışanlara yansıtamaz."
   },
   {
     "id": "uds-isg-02",
@@ -140,7 +144,8 @@
       "1 iş günü",
       "5 iş günü",
       "7 iş günü",
-      "15 iş günü"
+      "15 iş günü",
+      "10 iş günü"
     ],
     "aciklama": "6331 m.14/2: İşveren iş kazalarını kazadan sonraki 3 iş günü içinde, sağlık hizmeti sunucuları ise kendilerine intikal eden iş kazalarını en geç 10 gün içinde SGK'ya bildirir.",
     "maddeler": [
@@ -149,7 +154,8 @@
         "madde": "14"
       }
     ],
-    "guven": 91
+    "guven": 91,
+    "mevzuatAlinti": "MADDE 14 – (2) İşveren, aşağıdaki hallerde belirtilen sürede Sosyal Güvenlik Kurumuna bildirimde bulunur: a) İş kazalarını kazadan sonraki üç iş günü içinde."
   },
   {
     "id": "uds-mee-01",
@@ -161,18 +167,19 @@
     "surum": "2025-08-20",
     "kaynak": "Devre Analizi & Güç Sistemleri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Üç fazlı dengeli bir yıldız (Y) bağlı devrede hat gerilimi (VL) ile faz gerilimi (Vf) arasındaki ilişki aşağıdakilerden hangisidir?",
+    "soru": "**Üç fazlı dengeli bir yıldız (Y) bağlı devrede hat gerilimi (VL) ile faz gerilimi (Vf) arasındaki ilişki aşağıdakilerden hangisidir?**",
     "dogru": [
-      "VL = √3 × Vf (hat gerilimi faz geriliminin √3 katıdır ve fazından 30° ileridedir)"
+      "VL = √3 × Vf"
     ],
     "yanlis": [
       "VL = Vf / √3",
       "VL = 3 × Vf",
-      "VL = Vf (her iki gerilim birbirine eşittir)",
+      "VL = Vf",
       "VL = 2 × Vf"
     ],
     "aciklama": "Yıldız bağlantıda hat akımı faz akımına eşitken (IL = If), hat gerilimi faz geriliminin √3 katıdır (VL = √3·Vf).",
-    "guven": 95
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "uds-mee-02",
@@ -184,18 +191,19 @@
     "surum": "2025-08-20",
     "kaynak": "Kontrol & Otomasyon · Kararlılık (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Doğrusal zamanla değişmeyen (LTI) sürekli bir sistemin Routh-Hurwitz veya kutup-sıfır diyagramına göre BIBO kararlı olabilmesi için sistemin tüm kapalı çevrim kutupları nerede yer almalıdır?",
+    "soru": "**Doğrusal zamanla değişmeyen (LTI) sürekli bir sistemin Routh-Hurwitz veya kutup-sıfır diyagramına göre BIBO kararlı olabilmesi için sistemin tüm kapalı çevrim kutupları nerede yer almalıdır?**",
     "dogru": [
       "S-düzleminin kesinlikle sol yarı bölgesinde (Re(s) < 0)"
     ],
     "yanlis": [
       "S-düzleminin sağ yarı bölgesinde (Re(s) > 0)",
-      "Yalnızca sanal eksen (jω) üzerinde çift katlı olarak",
+      "Sanal eksen (jω) üzerinde basit veya çift katlı olarak",
       "Orijinde (s = 0)",
-      "Gerçek eksenin pozitif tarafında"
+      "Gerçek eksenin pozitif tarafında",
+      "S-düzleminin kapalı sol yarı düzleminde (Re(s) ≤ 0)"
     ],
     "aciklama": "Sürekli zamanlı LTI sistemlerde kapalı çevrim transfer fonksiyonunun tüm kutupları açık sol yarı düzlemde (Re(s) < 0) bulunmalıdır.",
-    "guven": 92
+    "guven": 96
   },
   {
     "id": "uds-tee-01",
@@ -207,18 +215,19 @@
     "surum": "2025-08-20",
     "kaynak": "Ölçme & Elektrik Tesisleri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Bir elektrik devresinde akım şiddetini ölçmek için ampermetre devreye nasıl bağlanır ve ideal iç direnci nasıl olmalıdır?",
+    "soru": "**Bir elektrik devresinde akım şiddetini ölçmek için ampermetre devreye nasıl bağlanır ve ideal iç direnci nasıl olmalıdır?**",
     "dogru": [
-      "Devreye seri bağlanır ve ölçümü etkilememesi için iç direnci çok küçük (ideali 0 Ω) olmalıdır"
+      "Devreye seri bağlanır ve iç direnci çok küçük (ideali 0 Ω) olmalıdır"
     ],
     "yanlis": [
       "Devreye paralel bağlanır ve iç direnci sonsuz olmalıdır",
       "Devreye seri bağlanır ve iç direnci çok büyük olmalıdır",
       "Yalnızca topraklama hattına paralel bağlanır",
-      "Yükün uçlarına paralel bağlanıp gerilim bölücü gibi çalışır"
+      "Yükün uçlarına paralel bağlanıp gerilim bölücü gibi çalışır",
+      "Devreye paralel bağlanır ve iç direnci çok küçük (ideali 0 Ω) olmalıdır"
     ],
     "aciklama": "Ampermetre üzerinden yük akımı geçtiği için devreye seri bağlanır ve gerilim düşümü yaratmaması amacıyla iç direnci çok düşük tutulur.",
-    "guven": 93
+    "guven": 92
   },
   {
     "id": "uds-ins-01",
@@ -230,15 +239,16 @@
     "surum": "2025-08-20",
     "kaynak": "Yapı & Mekanik (Mukavemet) (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "İki ucu mafsallı (basit) bir kirişin tam orta noktasından tekil P yükü etki ettiğinde, kiriş açıklığı L iken oluşacak maksimum eğilme momenti (Mmax) aşağıdakilerden hangisidir?",
+    "soru": "**İki ucu mafsallı (basit) bir kirişin tam orta noktasından tekil P yükü etki ettiğinde, kiriş açıklığı L iken oluşacak maksimum eğilme momenti (Mmax) aşağıdakilerden hangisidir?**",
     "dogru": [
       "P × L / 4"
     ],
     "yanlis": [
       "P × L / 2",
       "P × L / 8",
-      "P × L² / 8",
-      "P × L / 12"
+      "P × L / 6",
+      "P × L / 12",
+      "P × L / 16"
     ],
     "aciklama": "Basit mesnetli kirişin ortasında tekil P yükü altında mesnet reaksiyonları P/2 olur; açıklık ortası maksimum moment Mmax = (P/2) × (L/2) = P·L/4'tür.",
     "guven": 95
@@ -253,7 +263,7 @@
     "surum": "2025-08-20",
     "kaynak": "Geoteknik & Zemin Mekaniği (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Zemin mekaniğinde kohezyonsuz iri daneli zeminlerin (kum, çakıl) sıkılığını ifade eden rölatif sıkılık (Dr) değeri en gevşek ve en sıkı durum için sırasıyla hangi aralıktadır?",
+    "soru": "**Zemin mekaniğinde kohezyonsuz iri daneli zeminlerin (kum, çakıl) sıkılığını ifade eden rölatif sıkılık (Dr) değeri en gevşek ve en sıkı durum için sırasıyla hangi aralıktadır?**",
     "dogru": [
       "0 (en gevşek) ile 1 / %100 (en sıkı) arasında"
     ],
@@ -261,10 +271,11 @@
       "-1 ile +1 arasında",
       "1 ile 10 arasında",
       "0,50'nin altında olamaz",
-      "Her zeminde sabit 0,75 değerindedir"
+      "Her zeminde sabit 0,75 değerindedir",
+      "0 ile sonsuz (+∞) arasında"
     ],
     "aciklama": "Dr = (emax - e) / (emax - emin) formülüyle hesaplanır ve %0 (e = emax) ile %100 (e = emin) arasında değer alır.",
-    "guven": 88
+    "guven": 98
   },
   {
     "id": "uds-mak-01",
@@ -276,15 +287,16 @@
     "surum": "2025-08-20",
     "kaynak": "Termodinamik & Akışkanlar Mekaniği (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Borularda sıkıştırılamaz akışta laminar akıştan türbülanslı akışa geçişi belirleyen boyutsuz sayı ve dairesel borudaki klasik kritik eşik değeri hangisidir?",
+    "soru": "**Borularda sıkıştırılamaz akışta laminar akıştan türbülanslı akışa geçişi belirleyen boyutsuz sayı ve dairesel borudaki klasik kritik eşik değeri aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Reynolds sayısı (Re ≈ 2300 altı laminar, 4000 üstü tam türbülanslı kabul edilir)"
+      "Reynolds sayısı (Re ≈ 2300)"
     ],
     "yanlis": [
       "Mach sayısı (Ma = 1)",
       "Prandtl sayısı (Pr = 10)",
       "Nusselt sayısı (Nu = 500)",
-      "Froude sayısı (Fr = 0,2)"
+      "Froude sayısı (Fr = 0,2)",
+      "Weber sayısı (We = 100)"
     ],
     "aciklama": "İç boru akışında atalet kuvvetlerinin viskoz kuvvetlere oranı olan Reynolds sayısı Re < 2300 için laminar rejim göstergesidir.",
     "guven": 84,
@@ -300,7 +312,7 @@
     "surum": "2025-08-20",
     "kaynak": "Teknik Resim & Malzeme (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Teknik resim standartlarına (TS ISO) göre teknik resimde görünmeyen kenar ve çevre çizgileri hangi çizgi türüyle gösterilir?",
+    "soru": "**Teknik resim standartlarına (TS ISO) göre teknik resimde görünmeyen kenar ve çevre çizgileri hangi çizgi türüyle gösterilir?**",
     "dogru": [
       "Kesik çizgi (ince kesik çizgi)"
     ],
@@ -308,11 +320,11 @@
       "Sürekli kalın çizgi",
       "Noktalı ince eksen çizgisi",
       "Çift noktalı kesik çizgi",
-      "Serbest el zigzag çizgisi"
+      "Serbest el zigzag çizgisi",
+      "Sürekli ince tarama ve ölçülendirme çizgisi"
     ],
-    "aciklama": "Görünür çevre/kenarlar sürekli kalın çizgiyle, görünmeyen arka kenarlar ise ince kesik çizgiyle, simetri/merkezler noktalı ince çizgiyle gösterilir.",
-    "guven": 78,
-    "pasif": true
+    "aciklama": "TS ISO standartlarında görünür çevre ve kenarlar sürekli kalın çizgiyle, görünmeyen arka kenarlar ince kesik çizgiyle, simetri ve merkezler ise noktalı ince eksen çizgisiyle gösterilir.",
+    "guven": 95
   },
   {
     "id": "uds-gid-01",
@@ -324,17 +336,17 @@
     "surum": "2025-08-20",
     "kaynak": "Gıda Muhafaza & Kalite Kontrol (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Gıda güvenliği yönetiminde kritik kontrol noktalarının belirlenmesine dayalı önleyici HACCP sisteminde kaç temel ilke bulunur?",
+    "soru": "**Gıda güvenliği yönetiminde kritik kontrol noktalarının belirlenmesine dayalı önleyici HACCP sisteminde kaç temel ilke bulunur?**",
     "dogru": [
-      "7 temel ilke (tehlike analizi, KKN belirleme, kritik limitler, izleme, düzeltici faaliyetler, doğrulama, kayıt tutma)"
+      "7 temel ilke"
     ],
     "yanlis": [
       "3 temel ilke",
       "4 temel ilke",
       "5 temel ilke",
-      "12 temel ilke"
+      "9 temel ilke"
     ],
-    "aciklama": "Codex Alimentarius ve ISO 22000 temelindeki HACCP sistemi 7 evrensel ilkeye dayanır.",
+    "aciklama": "Codex Alimentarius ve ISO 22000 temelindeki HACCP sistemi 5 ön hazırlık adımı ve 7 temel ilke olmak üzere toplam 12 uygulama basamağından oluşur; temel ilke sayısı 7’dir (tehlike analizi, KKN belirleme, kritik limitler, izleme, düzeltici faaliyetler, doğrulama, kayıt tutma).",
     "guven": 84,
     "pasif": true
   },
@@ -348,18 +360,18 @@
     "surum": "2025-08-20",
     "kaynak": "Yapı Elemanları & Yapı Fiziği (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Bina yapımında temel ve zemin altı duvarlarda yeraltı suyunun ve rutubetin yapıya girmesini önlemek amacıyla yapılan teknik koruma uygulamasına ne ad verilir?",
+    "soru": "**Bina yapımında temel ve zemin altı duvarlarda yeraltı suyunun ve rutubetin yapıya girmesini önlemek amacıyla yapılan teknik koruma uygulamasına ne ad verilir?**",
     "dogru": [
-      "Su ve nem yalıtımı (drenaj ve bohçalama/membran uygulaması)"
+      "Su ve nem yalıtımı (bohçalama / drenaj)"
     ],
     "yanlis": [
-      "Akustik yankı yansıtması",
-      "Dilatasyon derzinin tamamen betonla doldurulması",
-      "Tavan sıvasının kalınlaştırılması",
-      "Kalkan duvarının kaldırılması"
+      "Isı yalıtımı (dıştan mantolama)",
+      "Ses ve akustik yalıtımı (yüzer döşeme)",
+      "Yangın yalıtımı (kompartımanlama)",
+      "Dilatasyon derzi bırakılması"
     ],
     "aciklama": "Yapı fiziği ve yapı elemanlarında zemin nemi ile basınçlı suya karşı bohçalama (sürme/membran) ve drenaj sistemi kurulur.",
-    "guven": 78,
+    "guven": 84,
     "pasif": true
   },
   {
@@ -372,18 +384,18 @@
     "surum": "2025-08-20",
     "kaynak": "Sosyal Hizmet Kuram & Görüşme Teknikleri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Bireyi biyolojik, psikolojik, sosyal ve çevresel sistemlerle etkileşimi içinde değerlendiren ve 'çevresi içinde birey' yaklaşımını temel alan kuram hangisidir?",
+    "soru": "**Bireyi biyolojik, psikolojik, sosyal ve çevresel sistemlerle etkileşimi içinde değerlendiren ve “çevresi içinde birey” yaklaşımını temel alan kuram aşağıdakilerden hangisidir?**",
     "dogru": [
       "Ekolojik Sistemler Yaklaşımı"
     ],
     "yanlis": [
-      "Klasik Koşullanma Kuramı",
-      "Salt Ceza Odaklı Disiplin Modeli",
-      "Sosyal Darwinizm",
-      "Bürokratik Karar Modeli"
+      "Psikanalitik / Psikodinamik Yaklaşım",
+      "Bilişsel Davranışçı Yaklaşım",
+      "Görev Merkezli Sosyal Hizmet Yaklaşımı",
+      "Çözüm Odaklı Kısa Terapi Yaklaşımı"
     ],
     "aciklama": "Ekolojik yaklaşım bireyin sorun ve kaynaklarını mikro, mezo, ekzo ve makro sistem düzeylerindeki karşılıklı etkileşim içinde analiz eder.",
-    "guven": 78,
+    "guven": 84,
     "pasif": true
   },
   {
@@ -396,18 +408,18 @@
     "surum": "2025-08-20",
     "kaynak": "Gelişim & Sosyal Psikoloji (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Jean Piaget'nin bilişsel gelişim kuramına göre çocuğun 'nesne sürekliliği' (objenin görüş alanından çıksa da varlığını sürdürdüğünü anlama) kazandığı evre ve 'uyma' (itaat) psikolojisinde Milgram deneyinin ortaya koyduğu temel bulgu nedir?",
+    "soru": "**Jean Piaget’nin bilişsel gelişim kuramında “nesne sürekliliği” hangi evrede kazanılır ve Milgram’ın itaat deneyinin temel bulgusu nedir?**",
     "dogru": [
-      "Nesne sürekliliği duyusal-motor (0–2 yaş) dönemde kazanılır; Milgram deneyi ise sıradan bireylerin meşru algılanan bir otoritenin talimatıyla vicdani sınırlarını zorlayarak itaat eğilimi gösterebildiğini ortaya koymuştur"
+      "Nesne sürekliliği duyusal-motor (0–2 yaş) dönemde kazanılır; Milgram deneyi bireylerin otoriteye yüksek oranda itaat ettiğini göstermiştir"
     ],
     "yanlis": [
-      "Nesne sürekliliği soyut işlemler (11+ yaş) döneminde başlar",
-      "Milgram deneyi yalnızca küçük gruplarda görsel yanılma algısını ölçen otokinetik etki deneyidir",
-      "Piaget'nin işlem öncesi döneminde korunum ilkesi tamamen gelişmiştir",
-      "Erikson'a göre kimlik vs rol karmaşası evresi bebeklik dönemindedir"
+      "Nesne sürekliliği soyut işlemler (11+ yaş) döneminde kazanılır; Milgram deneyi otorite baskısının itaat yaratmadığını göstermiştir",
+      "Nesne sürekliliği işlem öncesi (2–7 yaş) dönemde kazanılır; Milgram deneyi küçük gruplarda görsel algı uyumunu ölçmüştür",
+      "Nesne sürekliliği somut işlemler (7–11 yaş) döneminde kazanılır; Milgram deneyi grup içi rol dağılımını incelemiştir",
+      "Nesne sürekliliği yetişkinlikte kazanılır; Milgram deneyi öğrenilmiş çaresizlik tepkisini ortaya koymuştur"
     ],
-    "aciklama": "Duyusal-motor evre (Piaget) ile sosyal etkide otoriteye itaat (Milgram) ve otokinetik norm oluşumu (Muzaffer Şerif) Psikolog & Pedagog ortak konulardır.",
-    "guven": 68,
+    "aciklama": "Piaget’ye göre bebekler duyusal-motor (0–2 yaş) dönemde nesnelerin görüş alanı dışında da varlığını sürdürdüğünü (nesne sürekliliği) kavrar; Stanley Milgram deneyi ise bireylerin meşru algılanan bir otoritenin talimatlarına vicdani çekincelerine rağmen itaat edebildiğini göstermiştir.",
+    "guven": 78,
     "pasif": true
   },
   {
@@ -420,18 +432,19 @@
     "surum": "2025-08-20",
     "kaynak": "Psikolojik Değerlendirme & Testler (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Psikometride bir ölçme aracının ölçmeyi amaçladığı özelliği başka özelliklerle karıştırmadan doğru biçimde ölçebilme derecesine ne ad verilir?",
+    "soru": "**Psikometride bir ölçme aracının ölçmeyi amaçladığı özelliği başka özelliklerle karıştırmadan doğru biçimde ölçebilme derecesine ne ad verilir?**",
     "dogru": [
       "Geçerlik (Validity)"
     ],
     "yanlis": [
       "Güvenirlik (Reliability)",
       "Standart Sapma",
-      "Projeksiyon İndeksi",
-      "Katarsis"
+      "Kullanışlılık (Utility)",
+      "Objektiflik (Nesnellik)",
+      "Duyarlılık (Hassasiyet)"
     ],
     "aciklama": "Geçerlik aracın neyi ölçtüğüyle (amaca uygunluk), güvenirlik ise ölçümün tutarlılığı ve kararlılığıyla ilgilidir.",
-    "guven": 88
+    "guven": 92
   },
   {
     "id": "uds-ped-01",
@@ -443,18 +456,19 @@
     "surum": "2025-08-20",
     "kaynak": "Öğrenme Psikolojisi & PDR (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Albert Bandura'nın Sosyal Bilişsel Öğrenme Kuramı'na göre bireyin başkalarının davranışlarını ve bu davranışların sonuçlarını izleyerek yeni davranışlar edinmesine ne denir?",
+    "soru": "**Albert Bandura’nın Sosyal Bilişsel Öğrenme Kuramı’na göre bireyin başkalarının davranışlarını ve bu davranışların sonuçlarını izleyerek yeni davranışlar edinmesine ne ad verilir?**",
     "dogru": [
-      "Model alma / Gözlem yoluyla öğrenme (dolaylı pekiştirme ve dolaylı ceza süreçleriyle birlikte)"
+      "Model alma (gözlem yoluyla öğrenme)"
     ],
     "yanlis": [
       "Sönme ve kendiliğinden geri gelme",
       "Klasik koşullanmada ayırt etme",
       "Yalnızca fizyolojik refleks tepkisi",
-      "Psikanalitik yüceltme savunma mekanizması"
+      "Psikanalitik yüceltme savunma mekanizması",
+      "Edimsel koşullanmada şekillendirme (biçimlendirme)"
     ],
     "aciklama": "Bandura'nın kuramında dikkat, hatırda tutma, yeniden üretme ve güdülenme süreçleriyle modelden öğrenme merkezi yer tutar.",
-    "guven": 86
+    "guven": 88
   },
   {
     "id": "uds-tbil-01",
@@ -466,18 +480,19 @@
     "surum": "2025-08-20",
     "kaynak": "Programlama (C/C++) & Bilgisayar Ağları (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "TCP/IP ağ mimarisinde HTTP (varsayılan) ve HTTPS güvenli web iletişimi için kullanılan standart iyi bilinen port numaraları ile OSI referans modelinde yönlendirme (routing) yapan katman sırasıyla hangileridir?",
+    "soru": "**TCP/IP ağ mimarisinde HTTP ve HTTPS güvenli web iletişimi için kullanılan standart port numaraları ile OSI referans modelinde yönlendirme (routing) yapan katman sırasıyla hangileridir?**",
     "dogru": [
-      "HTTP için port 80, HTTPS için port 443; yönlendirme (IP paketleri) OSI 3. Katman (Ağ / Network katmanı) tarafından yapılır"
+      "HTTP port 80, HTTPS port 443; yönlendirme OSI 3. Katman (Ağ / Network) işidir"
     ],
     "yanlis": [
       "HTTP port 21, HTTPS port 22; yönlendirme OSI 1. Katman (Fiziksel) işidir",
       "HTTP port 25, HTTPS port 110; yönlendirme OSI 7. Katmandır",
       "HTTP port 53, HTTPS port 3389; yönlendirme Veri Bağı (2. Katman) anahtarlarınca tek başına yapılır",
-      "HTTP port 8080, HTTPS port 445; yönlendirme Oturum (5. Katman) işidir"
+      "HTTP port 8080, HTTPS port 445; yönlendirme Oturum (5. Katman) işidir",
+      "HTTP port 443, HTTPS port 80; yönlendirme OSI 4. Katman (Taşıma / Transport) işidir"
     ],
     "aciklama": "HTTP 80, HTTPS 443 portunu kullanır; IP adresleme ve yönlendirme OSI 3. Katman olan Ağ (Network) katmanında gerçekleşir.",
-    "guven": 92
+    "guven": 96
   },
   {
     "id": "uds-tbil-02",
@@ -489,17 +504,18 @@
     "surum": "2025-08-20",
     "kaynak": "Algoritma & Veri Yapıları (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Sıralı (sorted) n elemanlı bir dizide İkili Arama (Binary Search) algoritmasının en kötü durum zaman karmaşıklığı ve C/C++'ta işaretçi (pointer) operatörü '&' ne işe yarar?",
+    "soru": "**Sıralı (sorted) n elemanlı bir dizide İkili Arama (Binary Search) algoritmasının en kötü durum zaman karmaşıklığı nedir ve C/C++’ta `&` operatörü ne işe yarar?**",
     "dogru": [
-      "İkili arama O(log n) zaman karmaşıklığına sahiptir; '&' adres alma (address-of) operatörü olup değişkenin bellek adresini döndürür"
+      "İkili arama O(log n) karmaşıklığındadır; `&` değişkenin bellek adresini döndürür"
     ],
     "yanlis": [
-      "İkili arama O(n²) karmaşıklığındadır; '&' değeri iki katına çıkarır",
-      "İkili arama yalnızca sırasız bağlı listelerde O(1) sürede çalışır",
-      "İkili arama O(n!) karmaşıklığındadır; '&' bellek alanını siler",
-      "İkili arama O(n) karmaşıklığındadır; '&' işaretçinin değerini okur"
+      "İkili arama O(n²) karmaşıklığındadır; `&` değişkenin değerini iki katına çıkarır",
+      "İkili arama O(1) karmaşıklığındadır; `&` dinamik bellek alanını serbest bırakır",
+      "İkili arama O(n!) karmaşıklığındadır; `&` yeni bir işaretçi değişkeni tanımlar",
+      "İkili arama O(n) karmaşıklığındadır; `&` işaretçinin gösterdiği adresteki değeri okur"
     ],
     "aciklama": "Binary search her adımda arama uzayını yarıya böldüğünden O(log₂ n) zamanda çalışır; C/C++'ta `&var` adresi, `*ptr` ise adresteki değeri verir.",
-    "guven": 85
+    "guven": 84,
+    "pasif": true
   }
 ]

@@ -5,7 +5,7 @@
     "bolum": "icra:iik",
     "seviye": "orta",
     "tur": "cikmis-benzeri",
-    "soru": "2004 sayılı İcra ve İflâs Kanunu m. 16 uyarınca, icra ve iflâs dairelerinin yaptığı kanuna aykırı veya hadiseye uygun olmayan işlemlere karşı şikâyet kural olarak işlemin öğrenildiği tarihten itibaren kaç gün içinde ve nereye yapılır?",
+    "soru": "**2004 sayılı İcra ve İflâs Kanunu m. 16 uyarınca, icra ve iflâs dairelerinin yaptığı kanuna aykırı veya hadiseye uygun olmayan işlemlere karşı şikâyet kural olarak işlemin öğrenildiği tarihten itibaren kaç gün içinde ve nereye yapılır?**",
     "dogru": [
       "Yedi gün içinde icra mahkemesine yapılır."
     ],
@@ -13,7 +13,8 @@
       "On gün içinde asliye hukuk mahkemesine yapılır.",
       "Beş gün içinde icra müdürlüğüne yapılır.",
       "İki hafta içinde bölge adliye mahkemesine yapılır.",
-      "On beş gün içinde sulh hukuk mahkemesine yapılır."
+      "On beş gün içinde sulh hukuk mahkemesine yapılır.",
+      "Yedi gün içinde genel yetkili icra dairesine yapılır."
     ],
     "kaynak": "2004 sayılı İİK m. 16/1",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
@@ -26,8 +27,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 92,
+    "mevzuatAlinti": "Madde 16 – Kanunun hallini mahkemeye bıraktığı hususlar müstesna olmak üzere İcra ve İflas dairelerinin yaptığı muameleler hakkında kanuna muhalif olmasından veya hadiseye uygun bulunmamasından dolayı icra mahkemesine şikayet olunabilir. Şikayet bu muamelelerin öğrenildiği tarihten yedi gün içinde yapılır."
   },
   {
     "id": "icra-iik-002",
@@ -35,7 +36,7 @@
     "bolum": "icra:iik",
     "seviye": "zor",
     "tur": "madde",
-    "soru": "2004 sayılı İcra ve İflâs Kanunu m. 16/2'ye göre, aşağıdaki hâllerden hangisinde şikâyet süreye tabi değildir?",
+    "soru": "**2004 sayılı İcra ve İflâs Kanunu m. 16/2’ye göre, aşağıdaki hâllerden hangisinde şikâyet süreye tabi __değildir__?**",
     "dogru": [
       "Bir hakkın yerine getirilmemesi",
       "Bir hakkın sebepsiz sürüncemede bırakılması"
@@ -45,7 +46,8 @@
       "Haciz tutanağında kıymet takdirinin düşük belirlenmesi",
       "Satış ilanının usulüne uygun yapılmaması",
       "Sıra cetvelinde alacağın sırasına itiraz edilmesi",
-      "İcra müdürünün harç hesabında maddi hata yapması"
+      "İcra müdürünün harç hesabında maddi hata yapması",
+      "Borçlunun ödeme emrindeki faiz oranına itiraz etmesi"
     ],
     "kaynak": "2004 sayılı İİK m. 16/2",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
@@ -58,8 +60,8 @@
         "fikra": "2"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 92,
+    "mevzuatAlinti": "Bir hakkın yerine getirilmemesinden veya sebepsiz sürüncemede bırakılmasından dolayı her zaman şikayet olunabilir."
   },
   {
     "id": "icra-iik-003",
@@ -67,15 +69,15 @@
     "bolum": "icra:iik",
     "seviye": "orta",
     "tur": "cikmis-benzeri",
-    "soru": "2004 sayılı İİK m. 62 uyarınca genel haciz yoluyla takipte borçlu, ödeme emrinin kendisine tebliğinden itibaren kaç gün içinde itiraz edebilir ve itirazını kime bildirir?",
+    "soru": "**2004 sayılı İcra ve İflâs Kanunu m. 62 uyarınca genel haciz yoluyla takipte borçlu, ödeme emrinin kendisine tebliğinden itibaren kaç gün içinde itiraz edebilir ve itirazını kime bildirir?**",
     "dogru": [
       "Yedi gün içinde dilekçe ile veya sözlü olarak icra dairesine bildirir."
     ],
     "yanlis": [
-      "Beş gün içinde yalnızca yazılı dilekçe ile icra mahkemesine bildirir.",
+      "Beş gün içinde yazılı dilekçe ile icra mahkemesine bildirir.",
       "On gün içinde icra dairesine veya noterliğe bildirir.",
       "İki hafta içinde nöbetçi asliye hukuk mahkemesine bildirir.",
-      "Yedi gün içinde yalnızca avukat aracılığıyla UYAP üzerinden icra mahkemesine bildirir."
+      "Yedi gün içinde UYAP üzerinden doğrudan icra mahkemesine bildirir."
     ],
     "kaynak": "2004 sayılı İİK m. 62/1",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
@@ -88,8 +90,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 74,
-    "pasif": true
+    "guven": 86,
+    "mevzuatAlinti": "Madde 62 – İtiraz etmek istiyen borçlu, itirazını, ödeme emrinin tebliği tarihinden itibaren yedi gün içinde dilekçe ile veya sözlü olarak icra dairesine bildirmeye mecburdur."
   },
   {
     "id": "icra-iik-004",
@@ -97,7 +99,7 @@
     "bolum": "icra:iik",
     "seviye": "dip",
     "tur": "capraz-madde",
-    "soru": "2004 sayılı İİK m. 78 ve m. 106 birlikte değerlendirildiğinde; ödeme emrinin tebliğinden itibaren haciz isteme süresi ile hacizden sonra taşınır ve taşınmaz malların satışını isteme süresi sırasıyla ne kadardır?",
+    "soru": "**2004 sayılı İcra ve İflâs Kanunu m. 78 ve m. 106 birlikte değerlendirildiğinde; ödeme emrinin tebliğinden itibaren haciz isteme süresi ile hacizden sonra taşınır ve taşınmaz malların satışını isteme süresi __sırasıyla__ ne kadardır?**",
     "dogru": [
       "Haciz isteme süresi 1 yıl; taşınır ve taşınmazlarda satış isteme süresi 1 yıldır."
     ],
@@ -105,7 +107,8 @@
       "Haciz isteme süresi 6 ay; taşınırlarda 6 ay, taşınmazlarda 1 yıldır.",
       "Haciz isteme süresi 1 yıl; taşınırlarda 6 ay, taşınmazlarda 1 yıldır.",
       "Haciz isteme süresi 2 yıl; taşınır ve taşınmazlarda 1 yıldır.",
-      "Haciz isteme süresi 1 yıl; taşınırlarda 1 yıl, taşınmazlarda 2 yıldır."
+      "Haciz isteme süresi 1 yıl; taşınırlarda 1 yıl, taşınmazlarda 2 yıldır.",
+      "Haciz isteme süresi 6 ay; taşınır ve taşınmazlarda satış isteme süresi 2 yıldır."
     ],
     "kaynak": "2004 sayılı İİK m. 78/2, m. 106/1 (7343 sayılı Kanun değişikliği)",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
@@ -123,8 +126,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 92,
+    "mevzuatAlinti": "Madde 78 – Haciz istemek hakkı, ödeme emrinin tebliği tarihinden itibaren bir sene geçmekle düşer. Madde 106 – Alacaklı veya borçlu, hacizden itibaren bir yıl içinde haczolunan malın satışını isteyebilir."
   },
   {
     "id": "icra-iik-005",
@@ -132,7 +135,7 @@
     "bolum": "icra:iik",
     "seviye": "akademik",
     "tur": "vaka-yorum",
-    "soru": "Kambiyo senetlerine mahsus haciz yoluyla takipte borçlu, imzaya veya borca itirazını ödeme emrinin tebliğinden itibaren kaç gün içinde ve hangi mercie yapmalıdır; ayrıca bu itiraz satıştan başka icra takip işlemlerini kendiliğinden durdurur mu?",
+    "soru": "**Kambiyo senetlerine mahsus haciz yoluyla takipte borçlu, imzaya veya borca itirazını ödeme emrinin tebliğinden itibaren kaç gün içinde ve hangi mercie yapmalıdır; ayrıca bu itiraz satıştan başka icra takip işlemlerini kendiliğinden durdurur mu?**",
     "dogru": [
       "Beş gün içinde dilekçe ile icra mahkemesine yapılır; satıştan başka icra takip işlemlerini kendiliğinden durdurmaz."
     ],
@@ -140,7 +143,8 @@
       "Yedi gün içinde icra dairesine yapılır; tüm takip işlemlerini kendiliğinden durdurur.",
       "Beş gün içinde icra dairesine yapılır; haciz işlemlerini kendiliğinden durdurur.",
       "On gün içinde icra mahkemesine yapılır; mahkeme kararı beklenmeden haciz kaldırılır.",
-      "Beş gün içinde asliye ticaret mahkemesine yapılır; satış dâhil tüm işlemleri durdurur."
+      "Beş gün içinde asliye ticaret mahkemesine yapılır; satış dâhil tüm işlemleri durdurur.",
+      "Yedi gün içinde icra mahkemesine yapılır; icra mahkemesi karar verene kadar tüm takibi kendiliğinden durdurur."
     ],
     "kaynak": "2004 sayılı İİK m. 168/1-4-5, m. 169",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
@@ -157,8 +161,8 @@
         "madde": "169"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 92,
+    "mevzuatAlinti": "Madde 168/5 – ... beş gün içinde icra mahkemesine bir dilekçe ile bildirerek... Madde 169 – Borçlu, 168 inci maddenin 5 numaralı bendine göre borca karşı yapacağı itirazını bir dilekçe ile icra mahkemesine bildirir. Bu itiraz satıştan başka icra takip muamelelerini durdurmaz."
   },
   {
     "id": "icra-iik-006",
@@ -166,7 +170,7 @@
     "bolum": "icra:iik",
     "seviye": "zor",
     "tur": "madde",
-    "soru": "7155 sayılı Abonelik Sözleşmesinden Kaynaklanan Para Alacaklarına İlişkin Takibin Başlatılması Usulü Hakkında Kanun uyarınca, Merkezi Takip Sistemi (MTS) üzerinden başlatılan takipte ödeme emrine itiraz süresi kaç gündür?",
+    "soru": "**7155 sayılı Abonelik Sözleşmesinden Kaynaklanan Para Alacaklarına İlişkin Takibin Başlatılması Usulü Hakkında Kanun uyarınca, Merkezi Takip Sistemi (MTS) üzerinden başlatılan takipte ödeme emrine itiraz süresi kaç gündür?**",
     "dogru": [
       "Yedi gündür."
     ],
@@ -174,7 +178,8 @@
       "Beş gündür.",
       "On gündür.",
       "On beş gündür.",
-      "Üç gündür."
+      "Üç gündür.",
+      "İki haftadır."
     ],
     "kaynak": "7155 sayılı Kanun m. 7/1 ve m. 5/1-a,b",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7155&MevzuatTur=1&MevzuatTertip=5",
@@ -193,7 +198,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 92
+    "guven": 92,
+    "mevzuatAlinti": "7155 s.K. m.7/1: Borçlu, ödeme emrinin tebliğinden itibaren yedi gün içinde, herhangi bir icra dairesine başvurarak ödeme emrine itiraz edebilir."
   },
   {
     "id": "icra-vergi-001",
@@ -201,7 +207,7 @@
     "bolum": "icra:vergi-harc",
     "seviye": "orta",
     "tur": "cikmis-benzeri",
-    "soru": "492 sayılı Harçlar Kanunu m. 29 uyarınca ilamsız icra takibine başlarken alacaklıdan alınan peşin harç oranı aşağıdakilerden hangisidir?",
+    "soru": "**492 sayılı Harçlar Kanunu m. 29 uyarınca ilamsız icra takibine başlarken alacaklıdan alınan peşin harç oranı aşağıdakilerden hangisidir?**",
     "dogru": [
       "Alacak değerinin binde 5'i (on binde 50)"
     ],
@@ -223,7 +229,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 88
+    "guven": 88,
+    "mevzuatAlinti": "Madde 29 – İlama dayanmıyan takip isteklerinden alacak miktarının binde beşi peşin alınır."
   },
   {
     "id": "icra-vergi-002",
@@ -231,7 +238,7 @@
     "bolum": "icra:vergi-harc",
     "seviye": "zor",
     "tur": "madde",
-    "soru": "492 sayılı Harçlar Kanunu (1) sayılı Tarife'ye göre, icra takibinde ödeme veya icra emrinin tebliği üzerine hacizden evvel ödenen paralardan alınacak tahsil harcı oranı nedir?",
+    "soru": "**492 sayılı Harçlar Kanunu (1) sayılı Tarife'ye göre, icra takibinde ödeme veya icra emrinin tebliği üzerine hacizden evvel ödenen paralardan alınacak tahsil harcı oranı nedir?**",
     "dogru": [
       "Yüzde 4,55"
     ],
@@ -245,7 +252,14 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
     "aciklama": "Tahsil harcı; hacizden önce ödemede %4,55, hacizden sonra ve satıştan önce %9,10, haczedilen malın satılarak paraya çevrilmesinde ise %11,38 olarak uygulanır.",
     "surum": "2025-08-20",
-    "guven": 85
+    "guven": 85,
+    "mevzuatAlinti": "(1) SAYILI TARİFE / B) İcra ve iflas harçları: I – İcra harçları: 3. Değeri belli olan icra takiplerinde tahsil harcı, değer üzerinden: a) Ödeme veya icra emrinin tebliği üzerine hacizden evvel ödenen paralardan (Yüzde 4,55)",
+    "maddeler": [
+      {
+        "kanun": "492",
+        "madde": "1-tarife-B-I-3-a"
+      }
+    ]
   },
   {
     "id": "icra-vergi-003",
@@ -253,7 +267,7 @@
     "bolum": "icra:vergi-harc",
     "seviye": "orta",
     "tur": "madde",
-    "soru": "3065 sayılı Katma Değer Vergisi (KDV) Kanunu uyarınca, cebri icra yoluyla (müzayede mahallerinde) yapılan satışlarda KDV'yi doğuran olay hangi anda gerçekleşir?",
+    "soru": "**3065 sayılı Katma Değer Vergisi Kanunu uyarınca, cebri icra yoluyla (müzayede mahallerinde) yapılan satışlarda KDV’yi doğuran olay hangi anda gerçekleşir?**",
     "dogru": [
       "Malın alıcıya ihale edildiği (satışın yapıldığı) anda"
     ],
@@ -261,11 +275,12 @@
       "Haciz tutanağının düzenlendiği anda",
       "Satış ilanının gazetede yayımlandığı anda",
       "Ödeme emrinin kesinleştiği anda",
-      "Sıra cetvelinin kesinleştiği anda"
+      "Sıra cetvelinin kesinleştiği anda",
+      "İhale bedelinin tamamının icra veznesine yatırıldığı anda"
     ],
     "kaynak": "3065 sayılı KDV Kanunu m. 1/3-d, m. 10",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5",
-    "aciklama": "Müzayede mahallerinde ve cebri icra yoluyla yapılan satışlar KDV'ye tabidir ve vergiyi doğuran olay ihale (satış) anında meydana gelir.",
+    "aciklama": "3065 sayılı KDV Kanunu m. 1/3-d uyarınca müzayede mahallerinde ve cebri icra yoluyla yapılan satışlar KDV’ye tabidir. Kanun m. 10/a ve KDV Genel Uygulama Tebliği gereğince bu satışlarda vergiyi doğuran olay malın alıcıya ihale edildiği (satışın yapıldığı) anda gerçekleşir.",
     "surum": "2025-08-20",
     "maddeler": [
       {
@@ -278,8 +293,8 @@
         "madde": "10"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 88,
+    "mevzuatAlinti": "3065 s.K. m. 1/3-d: Müzayede mahallerinde ve gümrük depolarında yapılan satışlar... / m. 10/a: Mal teslimi ve hizmet ifası hallerinde, malın teslimi veya hizmetin yapılması [anında meydana gelir]."
   },
   {
     "id": "icra-vergi-004",
@@ -287,9 +302,9 @@
     "bolum": "icra:vergi-harc",
     "seviye": "dip",
     "tur": "madde",
-    "soru": "488 sayılı Damga Vergisi Kanunu m. 1/2 uyarınca fiziki (yazılı) belgelerin damga vergisi konusuna giren 'kâğıtlar' tanımında bulunması gereken iki temel unsur aşağıdakilerden hangisidir?",
+    "soru": "**488 sayılı Damga Vergisi Kanunu m. 1/2 uyarınca fiziki (yazılı) belgelerin damga vergisi konusuna giren \"kâğıtlar\" tanımında bulunması gereken iki temel unsur aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Yazılıp imzalanmak veya imza yerine geçen bir işaret konmak suretiyle düzenlenmesi ve herhangi bir hususu ispat veya belli etmek için ibraz edilebilecek nitelikte olması"
+      "Yazılıp imzalanması (veya imza yerine geçen işaret taşıması) ve bir hususu ispat veya belli etmek için ibraz edilebilmesi"
     ],
     "yanlis": [
       "Noterce onaylanmış olması ve tüm nüshalarında mutlaka güvenli elektronik imza bulunması",
@@ -309,7 +324,8 @@
       }
     ],
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "Madde 1 – ... Bu kanundaki kağıtlar terimi, yazılıp imzalamak veya imza yerine geçen bir işaret konmak suretiyle düzenlenen ve herhangi bir hususu ispat veya belli etmek için ibraz edilebilecek olan belgeler ile elektronik imza kullanılmak suretiyle manyetik ortamda ve elektronik veri şeklinde oluşturulan belgeleri ifade eder."
   },
   {
     "id": "icra-tbk-001",
@@ -317,7 +333,7 @@
     "bolum": "icra:ttk-tbk",
     "seviye": "orta",
     "tur": "cikmis-benzeri",
-    "soru": "6098 sayılı Türk Borçlar Kanunu m. 146 ve m. 147 uyarınca, genel zamanaşımı süresi ile kira bedelleri, anapara faizleri ve ücret gibi dönemsel edimler için öngörülen zamanaşımı süresi sırasıyla kaç yıldır?",
+    "soru": "**6098 sayılı Türk Borçlar Kanunu m. 146 ve m. 147 uyarınca, genel zamanaşımı süresi ile kira bedelleri, anapara faizleri ve ücret gibi dönemsel edimler için öngörülen zamanaşımı süresi __sırasıyla__ kaç yıldır?**",
     "dogru": [
       "Genel zamanaşımı 10 yıl; dönemsel edimler için 5 yıldır."
     ],
@@ -325,7 +341,8 @@
       "Genel zamanaşımı 5 yıl; dönemsel edimler için 2 yıldır.",
       "Genel zamanaşımı 10 yıl; dönemsel edimler için 2 yıldır.",
       "Genel zamanaşımı 20 yıl; dönemsel edimler için 10 yıldır.",
-      "Genel zamanaşımı 10 yıl; dönemsel edimler için 3 yıldır."
+      "Genel zamanaşımı 10 yıl; dönemsel edimler için 3 yıldır.",
+      "Genel zamanaşımı 10 yıl; dönemsel edimler için 1 yıldır."
     ],
     "kaynak": "6098 sayılı TBK m. 146, m. 147/1",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
@@ -342,7 +359,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 94
+    "guven": 94,
+    "mevzuatAlinti": "MADDE 146- Kanunda aksine bir hüküm bulunmadıkça, her alacak on yıllık zamanaşımına tabidir. MADDE 147- Aşağıdaki alacaklar için beş yıllık zamanaşımı uygulanır: 1. Kira bedelleri, anapara faizleri ve ücret gibi diğer dönemsel edimler."
   },
   {
     "id": "icra-tbk-002",
@@ -350,15 +368,15 @@
     "bolum": "icra:ttk-tbk",
     "seviye": "zor",
     "tur": "madde",
-    "soru": "6098 sayılı Türk Borçlar Kanunu m. 39 uyarınca, yanılma veya aldatma sebebiyle ya da korkutulma sonucunda sözleşme yapan taraf, sözleşmeyle bağlı olmadığını kaç yıl içinde bildirmezse sözleşmeyi onamış sayılır?",
+    "soru": "**6098 sayılı Türk Borçlar Kanunu’na göre, yanılma veya aldatma sebebiyle ya da korkutulma sonucunda sözleşme yapan taraf, sözleşmeyle bağlı olmadığını hangi süre içinde bildirmezse sözleşmeyi onamış sayılır?**",
     "dogru": [
-      "Yanılma veya aldatmayı öğrendiği ya da korkutmanın etkisinin ortadan kalktığı andan başlayarak bir yıl içinde"
+      "İrade bozukluğunu öğrendiği veya korkutmanın kalktığı andan başlayarak bir yıl içinde"
     ],
     "yanlis": [
-      "Sözleşmenin kurulduğu tarihten itibaren altı ay içinde",
-      "Öğrenme tarihinden itibaren iki yıl ve her hâlde on yıl içinde",
-      "Öğrenme tarihinden itibaren üç ay içinde",
-      "Sözleşmenin ifa edildiği tarihten itibaren beş yıl içinde"
+      "Sözleşmenin kurulduğu tarihten başlayarak altı ay içinde",
+      "Öğrenme tarihinden başlayarak iki yıl ve her hâlde on yıl içinde",
+      "Öğrenme veya korkutmanın kalktığı andan başlayarak üç ay içinde",
+      "Sözleşmenin ifa edildiği tarihten başlayarak beş yıl içinde"
     ],
     "kaynak": "6098 sayılı TBK m. 39/1",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
@@ -372,7 +390,8 @@
       }
     ],
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlinti": "MADDE 39- Yanılma veya aldatma sebebiyle ya da korkutulma sonucunda sözleşme yapan taraf, yanılma veya aldatmayı öğrendiği ya da korkutmanın etkisinin ortadan kalktığı andan başlayarak bir yıl içinde sözleşme ile bağlı olmadığını bildirmez veya verdiği şeyi geri istemezse, sözleşmeyi onamış sayılır."
   },
   {
     "id": "icra-ttk-001",
@@ -380,9 +399,9 @@
     "bolum": "icra:ttk-tbk",
     "seviye": "orta",
     "tur": "cikmis-benzeri",
-    "soru": "6102 sayılı Türk Ticaret Kanunu m. 796 uyarınca, bir çek düzenlendiği yerde ödenecekse kaç gün, düzenlendiği yerden başka bir yerde (aynı kıtada) ödenecekse kaç ay içinde muhataba ibraz edilmelidir?",
+    "soru": "**6102 sayılı Türk Ticaret Kanunu m.796 uyarınca, bir çek düzenlendiği yerde ödenecekse kaç gün, düzenlendiği yerden başka bir yerde (aynı kıtada) ödenecekse kaç ay içinde muhataba ibraz edilmelidir?**",
     "dogru": [
-      "Düzenlendiği yerde ödenecekse 10 gün; başka bir yerde (aynı kıtada) ödenecekse 1 ay içinde"
+      "Düzenlendiği yerde 10 gün; başka bir yerde 1 ay içinde"
     ],
     "yanlis": [
       "Düzenlendiği yerde 15 gün; başka bir yerde 1 ay içinde",
@@ -402,7 +421,8 @@
         "fikra": "1"
       }
     ],
-    "guven": 87
+    "guven": 88,
+    "mevzuatAlinti": "Bir çek, düzenlendiği yerde ödenecekse on gün; düzenlendiği yerden başka bir yerde ödenecekse bir ay içinde muhataba ibraz edilmelidir. Ödeneceği ülkeden başka bir ülkede düzenlenen çek, düzenlenme yeri ile ödeme yeri aynı kıtada ise bir ay ve ayrı kıtalarda ise üç ay içinde muhataba ibraz edilmelidir."
   },
   {
     "id": "icra-ttk-002",
@@ -410,7 +430,7 @@
     "bolum": "icra:ttk-tbk",
     "seviye": "dip",
     "tur": "madde",
-    "soru": "6102 sayılı Türk Ticaret Kanunu m. 776 uyarınca, aşağıdakilerden hangisi bononun (emre yazılı senedin) zorunlu şekil şartlarından biridir?",
+    "soru": "**6102 sayılı Türk Ticaret Kanunu m.776 uyarınca, aşağıdakilerden hangisi bononun (emre yazılı senedin) zorunlu şekil şartlarından biridir?**",
     "dogru": [
       "Senet metninde 'bono' veya 'emre yazılı senet' kelimesi",
       "Kayıtsız ve şartsız belirli bir bedeli ödemek vaadi",
@@ -421,7 +441,7 @@
     "yanlis": [
       "Vade tarihinin mutlaka yazılmış olması",
       "Ödeme yerinin mutlaka ayrıca yazılmış olması",
-      "Düzenleme yerinin hiçbir alternatif olmadan yazılmış olması",
+      "Düzenleme yerinin senette mutlaka açıkça gösterilmiş olması",
       "Muhatabın adı ve soyadının bulunması",
       "Keşidecinin T.C. kimlik numarasının yazılı olması"
     ],
@@ -439,8 +459,8 @@
         "madde": "777"
       }
     ],
-    "guven": 80,
-    "pasif": true
+    "guven": 90,
+    "mevzuatAlinti": "TTK m.776: Bono veya emre yazılı senet; a) Senet metninde “bono” veya “emre yazılı senet” kelimesini... b) Kayıtsız ve şartsız belirli bir bedeli ödemek vaadini, c) Vadeyi, d) Ödeme yerini, e) Kime veya kimin emrine ödenecek ise onun adını, f) Düzenlenme tarihini ve yerini, g) Düzenleyenin imzasını, içerir. m.777: Vadesi gösterilmemiş olan bono, görüldüğünde ödenmesi şart olan bir bono sayılır..."
   },
   {
     "id": "icra-ttk-003",
@@ -448,7 +468,7 @@
     "bolum": "icra:ttk-tbk",
     "seviye": "akademik",
     "tur": "madde",
-    "soru": "6102 sayılı TTK m. 18/3 uyarınca tacirler arasında diğer tarafı temerrüde düşürmeye, sözleşmeyi feshe veya sözleşmeden dönmeye ilişkin ihbar veya ihtarlar aşağıdakilerden hangisiyle yapılabilir?",
+    "soru": "**6102 sayılı Türk Ticaret Kanunu m.18/3 uyarınca tacirler arasında diğer tarafı temerrüde düşürmeye, sözleşmeyi feshe veya sözleşmeden dönmeye ilişkin ihbar veya ihtarlar aşağıdakilerden hangisiyle yapılabilir?**",
     "dogru": [
       "Noter aracılığıyla",
       "Taahhütlü mektupla",
@@ -474,6 +494,7 @@
         "fikra": "3"
       }
     ],
-    "guven": 90
+    "guven": 92,
+    "mevzuatAlinti": "Tacirler arasında, diğer tarafı temerrüde düşürmeye, sözleşmeyi feshe, sözleşmeden dönmeye ilişkin ihbarlar veya ihtarlar noter aracılığıyla, taahhütlü mektupla, telgrafla veya güvenli elektronik imza kullanılarak kayıtlı elektronik posta sistemi ile yapılır."
   }
 ]

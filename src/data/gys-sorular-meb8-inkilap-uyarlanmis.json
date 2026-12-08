@@ -4,7 +4,7 @@
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 1",
@@ -13,7 +13,8 @@
     "soru": "Avrupa’daki fabrikalar üretim maliyetlerini düşürürken kapitülasyonlar bu malların Osmanlı pazarına girişini kolaylaştırdı. İki gelişme birlikte düşünüldüğünde yerli imalatçı bakımından hangi sonuç beklenir?",
     "dogru": [
       "Ucuz ithal mamullerle rekabet etmenin zorlaşması",
-      "Yerli atölyelerin fiyat rekabetinde dezavantajlı hâle gelmesi"
+      "Yerli atölyelerin fiyat rekabetinde dezavantajlı hâle gelmesi",
+      "Yerli üretim faaliyetlerinin dış pazar baskısıyla gerilemesi"
     ],
     "yanlis": [
       "Atölyelerin Avrupa’da ayrıcalıklı satış hakkı kazanması",
@@ -23,14 +24,15 @@
       "Avrupa’dan gelen mamullerin iç pazardan çekilmesi"
     ],
     "aciklama": "Seri üretim maliyeti düşürdü. İthalatı kolaylaştıran ayrıcalıklar bu maliyet farkını yerli atölyeler aleyhine iç pazara taşıdı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s03",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 3",
@@ -38,7 +40,8 @@
     "madde": "I. Balkan Savaşı",
     "soru": "I. Balkan Savaşı’nın ardından Osmanlı’nın Balkanlardaki sınırı daraldı. Bu değişiklikten hangi sonuç çıkarılabilir?",
     "dogru": [
-      "Osmanlı’nın Avrupa’da toprak kaybettiği"
+      "Osmanlı’nın Avrupa’da toprak kaybettiği",
+      "Balkanlardaki Osmanlı egemenlik alanının küçüldüğü"
     ],
     "yanlis": [
       "Bulgaristan’ın savaştan önceki sınırlarına döndüğü",
@@ -48,14 +51,15 @@
       "Osmanlı’nın Balkanlardaki sınırını batıya taşıdığı"
     ],
     "aciklama": "Savaş sonrasında Balkan devletlerinin toprak kazanması Osmanlı’nın Avrupa’daki egemenlik alanını daralttı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s09",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 9",
@@ -70,17 +74,19 @@
       "Meclis kurumunun kalıcı olarak kaldırılmasına",
       "Padişahın bütün yetkilerinin yargıya verilmesine",
       "Saltanatın cumhuriyet yönetimine dönüşmesine",
-      "Devlet başkanının halkoyuyla seçilmesine"
+      "Devlet başkanının halkoyuyla seçilmesine",
+      "Çok partili siyasal yaşamın zorunlu hâle getirilmesine"
     ],
     "aciklama": "Kanun-ı Esasi anayasal bir düzen getirdi. Padişahlığın devam etmesi, anayasal yönetime geçişin cumhuriyet ilanıyla aynı gelişme olmadığını gösterir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s13",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 13",
@@ -96,17 +102,19 @@
       "Yabancı devletlerden ortak himaye isteme",
       "Yerel yönetimlerin bağımsızlığını savunma",
       "Sivil girişimleri yalnızca basın faaliyetleriyle sınırlama",
-      "Yabancı bir parlamentoda temsil görevi üstlenme"
+      "Yabancı bir parlamentoda temsil görevi üstlenme",
+      "Yalnızca askerî kışla içinde gizli haberleşme ağı kurma"
     ],
     "aciklama": "Yeni bir şube açmak, siyasi kaygıları kişisel görüş düzeyinden örgütlü çalışmaya taşımıştır.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s14",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 14",
@@ -114,7 +122,8 @@
     "madde": "Sofya askerî ataşeliği",
     "soru": "Mustafa Kemal’in Sofya’da parlamento çalışmalarını izlemesi ve farklı elçilerle görüşmesi, askerî ataşeliğin ona hangi alanda deneyim kazandırdığını gösterir?",
     "dogru": [
-      "Siyasi kurumları ve diplomatik ilişkileri gözlemleme"
+      "Siyasi kurumları ve diplomatik ilişkileri gözlemleme",
+      "Meclis işleyişi ve dış politika konularında birikim edinme"
     ],
     "yanlis": [
       "Yerel sanayi işletmelerini yönetme",
@@ -124,14 +133,15 @@
       "Uluslararası kredi müzakereleri yürütme"
     ],
     "aciklama": "Parlamento çalışmaları iç siyasete, elçilerle temas ise uluslararası ilişkilere ilişkin gözlem olanağı sağlamıştır.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s19",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 19",
@@ -139,7 +149,8 @@
     "madde": "Picardie Manevraları",
     "soru": "Mustafa Kemal’in Fransa’daki Picardie Manevraları’nda gördüğü askerî hazırlıklardan gelecekte geniş çaplı bir çatışma çıkabileceği sonucuna varması hangi özelliğini gösterir?",
     "dogru": [
-      "Gözlemlerden hareketle geleceğe dönük çıkarım yapabilmesini"
+      "Gözlemlerden hareketle geleceğe dönük çıkarım yapabilmesini",
+      "Askerî verilerden stratejik bir öngörü geliştirebilmesini"
     ],
     "yanlis": [
       "Askerî eğitimi teorik dersler etrafında düzenlemesini",
@@ -149,14 +160,15 @@
       "Askerî gelişmeleri kişisel rekabetle ilişkilendirmesini"
     ],
     "aciklama": "Mustafa Kemal, gördüğü hazırlıkları değerlendirerek gözlemin ötesine geçmiş ve muhtemel bir savaş hakkında öngörüde bulunmuştur.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s23",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 23",
@@ -171,17 +183,19 @@
       "Ekonomik ayrıcalıkların yerli üretime etkisini",
       "Meclis tartışmalarının hukuk sistemine katkısını",
       "Diplomatik temasların yabancı dil öğrenimine etkisini",
-      "Şehir planlamasının eğitim kurumlarına katkısını"
+      "Şehir planlamasının eğitim kurumlarına katkısını",
+      "Sanayi yatırımlarının bölgesel dağılımına etkisini"
     ],
     "aciklama": "Şiirlerin etkisi teknik askerlik veya siyaset deneyimiyle değil, millî aidiyetin düşünce dünyasında güçlenmesiyle ilgilidir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s24",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 24",
@@ -196,17 +210,19 @@
       "Yerel okullara öğretmen atama yetkisini",
       "Adli davalara bakacak hâkimleri seçme yetkisini",
       "Devletin diplomatik temsilci atama yetkisini",
-      "Yerleşim birimlerinin sınırlarını belirleme yetkisini"
+      "Yerleşim birimlerinin sınırlarını belirleme yetkisini",
+      "Yasama organının kanun teklifi görüşme yetkisini"
     ],
     "aciklama": "Borçlara ayrılan gelirlerin tahsil ve kullanımında idarenin devreye girmesi, devletin mali hareket alanını daralttı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u1-s32",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 1. ünite: Bir Kahraman Doğuyor · Soru 32",
@@ -223,15 +239,16 @@
       "Türkçülük ve İslamcılık",
       "İslamcılık ve Osmanlıcılık"
     ],
-    "aciklama": "Ortak Osmanlı vatandaşlığını esas alan yaklaşım Osmanlıcılık, Avrupa’yı kurumsal yenileşme örneği alan yaklaşım Batıcılıktır.",
-    "guven": 100
+    "aciklama": "Ortak Osmanlı vatandaşlığını esas alan yaklaşım Osmanlıcılık, Avrupa’yı kurumsal yenileşme örneği alan yaklaşım Batıcılıktır; İslamcılık dinî birliği, Türkçülük ise millî bilinci öne çıkarır.",
+    "guven": 100,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s08",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 8",
@@ -246,17 +263,19 @@
       "Kafkas Cephesi",
       "Çanakkale Cephesi",
       "Galiçya Cephesi",
-      "Suriye-Filistin Cephesi"
+      "Suriye-Filistin Cephesi",
+      "Hicaz-Yemen Cephesi"
     ],
     "aciklama": "Süveyş Kanalı, İngilizlerin sömürgelerine ulaşım bakımından önemliydi. Osmanlı’nın bu ulaşımı kesme girişimi Kanal Cephesi kapsamında yürütüldü.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s09",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 9",
@@ -271,17 +290,19 @@
       "Bulgaristan üzerinden Avusturya’ya silah gönderilmesini",
       "Akdeniz üzerinden Almanya’ya ikmal yapılmasını",
       "Osmanlı kuvvetlerinin Mısır’a ulaşmasının sağlanmasını",
-      "İtalya ile Avusturya arasında ortak cephe kurulmasını"
+      "İtalya ile Avusturya arasında ortak cephe kurulmasını",
+      "Almanya'nın Karadeniz donanmasına ikmal ulaştırılmasını"
     ],
     "aciklama": "Boğazlar üzerinden Karadeniz’e ulaşılması, İtilaf Devletlerinin müttefikleri Rusya’ya deniz yoluyla yardım ulaştırmasını mümkün kılacaktı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s10",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 10",
@@ -296,17 +317,19 @@
       "İşgalden önce Osmanlı Meclisinin onayının aranmasını",
       "İşgallerin barış antlaşması imzalandıktan sonra başlayabilmesini",
       "Bütün işgallerin halkoyuyla karara bağlanmasını",
-      "İtilaf kuvvetlerinin önceden çizilmiş cephe hattında kalmasını"
+      "İtilaf kuvvetlerinin önceden çizilmiş cephe hattında kalmasını",
+      "İşgal kararlarının yalnız Osmanlı hükûmetinin talebiyle alınmasını"
     ],
     "aciklama": "Tehdidi değerlendirme yetkisinin İtilaf Devletlerine bırakılması, hükmün farklı bölgelerdeki işgallere dayanak yapılmasını kolaylaştırdı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s14",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 14",
@@ -321,17 +344,19 @@
       "Ülkenin bir bölümünde yabancı mandasının kurulmasını",
       "Savunmanın uluslararası bir komisyona devredilmesini",
       "Toprak bütünlüğünün yalnız dış bir devletin güvencesine bırakılmasını",
-      "Yönetimin komşu ülkeler arasında paylaştırılmasını"
+      "Yönetimin komşu ülkeler arasında paylaştırılmasını",
+      "Doğu illerinin diğer bölgelerden ayrı bir yönetime bağlanmasını"
     ],
     "aciklama": "Ülkenin parçalanmaması ve başka bir devletin koruyuculuğuna bırakılmaması, bağımsızlığın toprak bütünlüğüyle birlikte savunulduğunu gösterir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s28",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 28",
@@ -346,17 +371,19 @@
       "Osmanlı saltanatını hemen sona erdirmesini",
       "İtilaf Devletlerinin tamamınca resmen tanınmasını",
       "Barış antlaşmasını imzalamakla görevlendirilmesini",
-      "Düzenli ordunun yönetimini İstanbul’a devretmesini"
+      "Düzenli ordunun yönetimini İstanbul’a devretmesini",
+      "Millî sınırların İtilaf Devletlerince kesinleştirilmesini"
     ],
     "aciklama": "İstanbul Hükûmetinin temsilcisi, seçimler ve meclis gibi ülke çapında konuları Temsil Heyeti ile müzakere etti. Bu, heyetin muhataplığını gösterir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s29",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 29",
@@ -364,7 +391,7 @@
     "madde": "Millî Mücadele’de basın",
     "soru": "Millî Mücadele’yi destekleyen bir yayın, yerel direniş haberlerini ülkenin farklı bölgelerine ulaştırıyor ve işgallere ilişkin yanlış bilgileri düzeltiyor. Bu işlev hangi ihtiyacı karşılar?",
     "dogru": [
-      "İşgaller ve Millî Mücadele hakkında kamuoyunu bilgilendirmek"
+      "İşgaller ve Millî Mücadele hakkında kamuoyunu bilgilendirmeyi"
     ],
     "yanlis": [
       "Mebusan Meclisinde temsilci seçme işlemini yürütmeyi",
@@ -374,14 +401,15 @@
       "Gümrüklerin yönetimini yayına devretmeyi"
     ],
     "aciklama": "Basın, haberlerin yayılmasına ve kamuoyunun örgütlenmesine aracılık etti. Haber verme, askerî ve diplomatik karar yetkisinden farklıdır.",
-    "guven": 100
+    "guven": 96,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s32",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 32",
@@ -397,17 +425,19 @@
       "Kadınların siyasi haklarının bu faaliyetler sonunda hemen tanındığı",
       "Şubelerin İstanbul Hükûmeti adına işgal kuvvetleriyle antlaşma yaptığı",
       "Yardım faaliyetlerinin yabancı devletlerin kurumlarına yöneltildiği",
-      "Cemiyetin protestolar yerine eğitim çalışmaları yürüttüğü"
+      "Cemiyetin protestolar yerine eğitim çalışmaları yürüttüğü",
+      "Cemiyetin yalnızca yurt dışındaki Türk topluluklarınca kurulduğu"
     ],
     "aciklama": "Anadolu Kadınları Müdafaa-i Vatan Cemiyeti, hem kamuoyu oluşturdu hem de direnişe kaynak sağladı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s34",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 34",
@@ -422,17 +452,19 @@
       "Osmanlı ordusunun bölgedeki bütün limanları tahliye ettiği iddiasını",
       "Boğazlardan Karadeniz’e geçişin askerî açıdan önemsiz olduğu iddiasını",
       "Batı Anadolu’daki demir yollarının sadece asker taşıdığı iddiasını",
-      "İzmir limanının savaş sırasında bütünüyle kapatıldığı iddiasını"
+      "İzmir limanının savaş sırasında bütünüyle kapatıldığı iddiasını",
+      "İzmir'deki bütün limanların askerî amaçla kapatıldığı iddiasını"
     ],
     "aciklama": "Rapor, bir veya birkaç kıyı yerleşimindeki nüfus oranının çevrenin tamamına genellenemeyeceğini ortaya koymuştur.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u2-s46",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 2. ünite: Millî Uyanış · Soru 46",
@@ -447,17 +479,19 @@
       "Trakya-Paşaeli Müdafaa-i Hukuk Cemiyeti",
       "Anadolu Kadınları Müdafaa-i Vatan Cemiyeti",
       "İzmir Müdafaa-i Hukuk Cemiyeti",
-      "Redd-i İlhak Cemiyeti"
+      "Redd-i İlhak Cemiyeti",
+      "Kilikyalılar Cemiyeti"
     ],
     "aciklama": "Wilson Prensipleri Cemiyeti ABD’nin, İngiliz Muhipleri Cemiyeti ise İngiltere’nin koruyuculuğuna yönelmiştir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s03",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 3",
@@ -472,17 +506,19 @@
       "Sevr’i TBMM adına yürürlüğe koydu.",
       "Ermeni hükûmetinin Sevr dışındaki bütün antlaşmalarını sona erdirdi.",
       "Sevr’i Osmanlı Mebusan Meclisinin onayına bıraktı.",
-      "Doğu sınırının Sevr’e göre bir uluslararası komisyonca çizilmesini öngördü."
+      "Doğu sınırının Sevr’e göre bir uluslararası komisyonca çizilmesini öngördü.",
+      "Doğu Cephesi'ndeki çarpışmaların Lozan'a kadar sürmesini zorunlu kıldı."
     ],
     "aciklama": "Ermeni hükûmeti Sevr’i geçersiz saymayı kabul etti. Bu, Sevr’in doğuda uygulanmasına karşı TBMM’nin diplomatik kazanımıydı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s14",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 14",
@@ -497,17 +533,19 @@
       "Birliklerin İstanbul Hükûmeti emriyle kurulduğunu",
       "Halkın yönetimi işgal komutanına bıraktığını",
       "Direnişin yalnız dış devletlere dayandığını",
-      "Harekete katılımın kent merkeziyle sınırlı olduğunu"
+      "Harekete katılımın kent merkeziyle sınırlı olduğunu",
+      "Yalnızca askerî birlikler arasında gizli tutulduğunu"
     ],
     "aciklama": "Bildiri, farklı kesimlerin katılımını öne çıkararak direnişin ortak bir tutum olduğunu anlatır.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s15",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 15",
@@ -523,17 +561,19 @@
       "Taarruz hazırlığı tamamlanmadan doğrudan İzmir’e yürümek",
       "Düzenli orduyu dağıtarak yerel birliklere dönmek",
       "Doğu Cephesi’nde yeni bir sınır antlaşması imzalamak",
-      "Savunmayı bırakarak Ankara’nın tahliyesini kesinleştirmek"
+      "Savunmayı bırakarak Ankara’nın tahliyesini kesinleştirmek",
+      "Yunan ordusunun ikmal hatlarını kısaltarak savunmasını kolaylaştırmak"
     ],
     "aciklama": "Çekilme, kayıpları azaltıp ihtiyaçları karşılamak ve daha uygun bir savunma hattında hazırlık yapmak için uygulandı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s18",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 18",
@@ -548,17 +588,19 @@
       "Yabancı ticari ayrıcalıkları kalıcılaştırma",
       "Gümrük gelirlerini ortak bir komisyona devretme",
       "Osmanlı borçlarını tek başına üstlenme",
-      "Yabancı idareyi mali uyuşmazlıklarda yetkilendirme"
+      "Yabancı idareyi mali uyuşmazlıklarda yetkilendirme",
+      "Yabancı şirketlere vergi muafiyeti tanıma"
     ],
     "aciklama": "Kapitülasyonlar yabancılara ayrıcalıklar sağlıyordu. Bunların kaldırılmasının tanınması ekonomik bağımsızlık hedefiyle uyumludur.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s20",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 20",
@@ -573,17 +615,19 @@
       "Birbirlerinin iç yönetimlerini denetleme",
       "Yeni bir sömürge paylaşımına katılma",
       "Ekonomik ayrıcalıkları yabancı devletlere bırakma",
-      "Komşu devletlerin topraklarını ilhak etme"
+      "Komşu devletlerin topraklarını ilhak etme",
+      "Bölgede tek taraflı askerî üstünlük kurma"
     ],
     "aciklama": "Taraflar Doğu halklarının bağımsızlığını benimsemiş ve dış saldırı karşısında dayanışmayı öngörmüştür.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s21",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 21",
@@ -599,17 +643,19 @@
       "Ordu giderlerinin eğitim bütçesine aktarılmasını",
       "Okulların yönetiminin yabancı devletlere verilmesini",
       "Eğitime ilişkin bütün çalışmaların savaş sonrasına ertelenmesini",
-      "Düzenli ordu eğitiminden sivil öğretime geçilmesini"
+      "Düzenli ordu eğitiminden sivil öğretime geçilmesini",
+      "Ülkedeki tüm okulların savaş boyunca kapatılmasını"
     ],
     "aciklama": "Maarif Kongresi’nin askerî ve ekonomik baskı altında toplanması, eğitimin geleceğinin savaş sırasında da ele alındığını gösterir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s24",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 24",
@@ -624,17 +670,19 @@
       "İstanbul Hükûmetinin Sevr’i tek başına yürürlüğe koymasını sağlaması",
       "Barış antlaşmasının Londra’da kesinleşmesini sağlaması",
       "İtilaf Devletlerinin İstanbul’daki yönetimi konferanstan çıkarması",
-      "TBMM’nin diplomatik yetkisini yabancı temsilcilere devretmesi"
+      "TBMM’nin diplomatik yetkisini yabancı temsilcilere devretmesi",
+      "TBMM ile İstanbul Hükûmeti arasındaki görüş ayrılığını derinleştirmesi"
     ],
     "aciklama": "Tevfik Paşa’nın söz hakkını devretmesi, TBMM heyetini Türk tarafının müzakere muhatabı olarak öne çıkardı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s30",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 30",
@@ -649,17 +697,19 @@
       "Borçların yalnız İtilaf Devletleri tarafından ödendiğini",
       "Mali yükün sadece Balkan devletlerine aktarıldığını",
       "Türkiye’nin üzerine düşen pay için ödeme yapmayacağını",
-      "Borcun paylaştırılması yetkisinin tamamen İngiltere’ye verildiğini"
+      "Borcun paylaştırılması yetkisinin tamamen İngiltere’ye verildiğini",
+      "Türkiye'nin diğer devletlerin borç paylarını da üstlendiğini"
     ],
     "aciklama": "Borç paylaşımı, Türkiye’nin borçlardan tümüyle çıkarılması anlamına gelmez. Türkiye, payına düşen kısımdan sorumlu tutulmuştur.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u3-s33",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 3. ünite: Millî Bir Destan · Soru 33",
@@ -675,17 +725,19 @@
       "Marşın savaşın diplomatik şartlarını tek tek düzenlediği",
       "Şairin eseri savaş sonrasında alınan bir kararı açıklamak için yazdığı",
       "Marşın şairin kişisel hayatını anlatmak için yazıldığı",
-      "Marşın yazıldığı dönemde bağımsızlığın gündemde olmadığı"
+      "Marşın yazıldığı dönemde bağımsızlığın gündemde olmadığı",
+      "Marşın yalnızca belirli bir bölgenin yerel sorunlarını dile getirdiği"
     ],
     "aciklama": "Şairin açıklaması, marşın kişisel deneyimi aşan ortak bir mücadele ve beklenti ortamından doğduğunu gösterir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s08",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 8",
@@ -702,15 +754,16 @@
       "Milliyetçilik",
       "Laiklik"
     ],
-    "aciklama": "İnkılapçılık, gerçekleştirilen yenilikleri korumanın yanında onları çağın şartlarına göre geliştirmeyi esas alır.",
-    "guven": 100
+    "aciklama": "İnkılapçılık, gerçekleştirilen yenilikleri korumanın yanında onları çağın şartlarına göre sürekli geliştirmeyi esas alan dinamik Atatürk ilkesidir.",
+    "guven": 100,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s12",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 12",
@@ -725,17 +778,19 @@
       "İç tüketimi yabancı üreticilere bırakmayı",
       "Tarımı bütünüyle sanayiye dönüştürmeyi",
       "Kamu yatırımlarını sınır dışındaki tesislere kaydırmayı",
-      "İthal mamullere öncelik vererek yerli imalatı daraltmayı"
+      "İthal mamullere öncelik vererek yerli imalatı daraltmayı",
+      "Sanayi tesislerini tamamen yabancı sermayeye devretmeyi"
     ],
     "aciklama": "Yerli girdilerin ülkede işlenmesi ve üretimin iç talebe göre planlanması, yerli sanayinin güçlendirilmesine hizmet eder.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s15",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 15",
@@ -750,17 +805,19 @@
       "Tevhid-i Tedrisat Kanunu ve yeni Türk harflerinin kabulü",
       "Yeni Türk harflerinin kabulü ve Kabotaj Kanunu",
       "Soyadı Kanunu ve yeni Türk harflerinin kabulü",
-      "Türk Medeni Kanunu ve Kabotaj Kanunu"
+      "Türk Medeni Kanunu ve Kabotaj Kanunu",
+      "Yeni Türk harflerinin kabulü ve Türk Medeni Kanunu"
     ],
     "aciklama": "Yazı sistemini değiştiren adım 1928’de yeni harflerin kabulüdür. Aile adının hukukî kayda girmesi 1934 Soyadı Kanunu ile ilgilidir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s18",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 18",
@@ -776,17 +833,19 @@
       "Dinî topluluklara ayrı mahkemeler açılmasını",
       "Miras hukukunun yerel idarelerce ayrı ayrı belirlenmesini",
       "Kanunların kişilerin mensup olduğu zümreye göre uygulanmasını",
-      "Aile hukukunda ülke çapındaki düzenlemelerin kaldırılmasını"
+      "Aile hukukunda ülke çapındaki düzenlemelerin kaldırılmasını",
+      "Hukuk uygulamalarının geleneksel örfe göre farklılaştırılmasını"
     ],
     "aciklama": "Medeni hukukta ortak kuralların kabulü, dinî aidiyete göre farklı hukuk uygulamalarını azaltıp hukuk birliğini güçlendirdi.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s20",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 20",
@@ -801,17 +860,19 @@
       "Cumhurbaşkanlığı",
       "Bağımsız mahkemeler",
       "Danıştay",
-      "Başbakanlık"
+      "Başbakanlık",
+      "Anayasa Mahkemesi"
     ],
     "aciklama": "Yürütmenin örgütlenişi değişse de kanun yapma yetkisi iki anayasal düzende de Mecliste kalmıştır.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s21",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 21",
@@ -826,17 +887,19 @@
       "Meclis seçimlerinin belediye seçimleriyle birleştirilmesi",
       "Kadınların siyasi katılımının yerel seçimlerle sınırlanması",
       "Oy kullanma yetkisinin meslek kuruluşlarına devredilmesi",
-      "Ulusal seçimlerin yalnız parti delegelerine açılması"
+      "Ulusal seçimlerin yalnız parti delegelerine açılması",
+      "Kadınların yalnızca muhtarlık seçimlerinde aday olabilmesi"
     ],
     "aciklama": "Hak düzenlemesi hem ulusal seçimlerde oy kullanmayı hem de milletvekili olarak seçilebilmeyi kapsıyordu.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s23",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 23",
@@ -851,17 +914,19 @@
       "Milletler Cemiyetine başvurulması",
       "Türk Tarih Kurumunun kurulması",
       "Kabotaj Kanunu’nun yürürlüğe girmesi",
-      "Birinci Beş Yıllık Sanayi Planı’nın uygulanması"
+      "Birinci Beş Yıllık Sanayi Planı’nın uygulanması",
+      "Saltanatın kaldırılması"
     ],
     "aciklama": "Ankara’nın Anadolu içindeki konumu ve kıyıdaki askerî risklerden uzaklığı, yönetim merkezi olarak tercih edilmesini destekledi.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u4-s25",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 4. ünite: Atatürk ve Çağdaşlaşan Türkiye · Soru 25",
@@ -876,17 +941,19 @@
       "Kırsal nüfusu hastanelerin bulunduğu kentlere göç ettirmeye",
       "Bulaşıcı hastalıkların tedavisini askerî kurumlara devretmeye",
       "Tarama hizmetlerini başkentte toplamaya",
-      "Sağlık ocaklarının görevini yabancı temsilciliklere devretmeye"
+      "Sağlık ocaklarının görevini yabancı temsilciliklere devretmeye",
+      "Yalnızca kent merkezlerindeki özel klinikleri desteklemeye"
     ],
     "aciklama": "Seyyar sağlık ekipleri, hizmetin merkez dışındaki kişilere ulaşmasını ve bulaşıcı hastalıklarla daha yaygın mücadeleyi sağladı.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u5-s01",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 5. ünite: Demokratikleşme Çabaları · Soru 1",
@@ -901,17 +968,19 @@
       "Yerli ürünlerin dış pazara sunulmasını sınırlandırmak",
       "Tarımsal ürün ticaretini devlet dışındaki aktörlere kapatmak",
       "Köylünün üretimini ev içi tüketime yöneltmek",
-      "Dış ticarette sanayi malları ithalatını öncelemek"
+      "Dış ticarette sanayi malları ithalatını öncelemek",
+      "Tarımsal ürünlerin dış satımını tamamen yasaklamak"
     ],
     "aciklama": "Kredi üreticinin finansmana, dış pazar önerisi ise müşteriye erişimini destekler. İkisi tarımın gelişmesi için birbirini tamamlar.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u5-s02",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 5. ünite: Demokratikleşme Çabaları · Soru 2, 9",
@@ -927,17 +996,19 @@
       "Bütün milletvekillerinin aynı parti programını izlemesini",
       "Yargı yetkisinin muhalefet partilerine devredilmesini",
       "Seçimlerin yerine doğrudan atamanın geçmesini",
-      "Meclis görüşmelerinin parti temsilcilerine kapatılmasını"
+      "Meclis görüşmelerinin parti temsilcilerine kapatılmasını",
+      "Bütçe görüşmelerinin yürütme kararıyla tamamen kaldırılmasını"
     ],
     "aciklama": "Atatürk’ün muhalefete ilişkin değerlendirmeleri, farklı görüşlerin ifade edilmesi ve hükûmetin parlamento yoluyla denetlenmesi üzerinde durur.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u5-s06",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 5. ünite: Demokratikleşme Çabaları · Soru 6",
@@ -952,17 +1023,19 @@
       "Milletvekillerinin askerî komutanlar tarafından atanmasına",
       "Siyasi temsilin yalnız ordu mensuplarına ayrılmasına",
       "Ordunun idari olarak yabancı devletlere bağlanmasına",
-      "Meclisin denetim yetkisinin askerî birliklere verilmesine"
+      "Meclisin denetim yetkisinin askerî birliklere verilmesine",
+      "Yasama kararlarının komutanların onayına bağlanmasına"
     ],
     "aciklama": "Askerî komuta ile siyasi temsil görevlerinin ayrılması, ordunun siyasi mücadele içinde taraf hâline gelmesini önlemeye yöneliktir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u5-s07",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 5. ünite: Demokratikleşme Çabaları · Soru 7",
@@ -979,15 +1052,16 @@
       "Serbest Cumhuriyet Fırkası ve Demokrat Parti",
       "Cumhuriyet Halk Fırkası ve Demokrat Parti"
     ],
-    "aciklama": "MEB’in karşılaştırmasında Terakkiperver Cumhuriyet Fırkası ve Serbest Cumhuriyet Fırkası liberal ekonomi çizgisinde buluşur. Demokrat Parti, Atatürk döneminde kurulmamıştır.",
-    "guven": 100
+    "aciklama": "Terakkiperver Cumhuriyet Fırkası (1924) ve Serbest Cumhuriyet Fırkası (1930) liberal ekonomiyi savunurken CHF 1930'larda devletçiliği benimsemiştir; Demokrat Parti ise 1946'da kurulmuştur.",
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u6-s01",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 6. ünite: Atatürk Dönemi Türk Dış Politikası · Soru 1",
@@ -1003,23 +1077,25 @@
       "Toprak kazanmak için komşu ülkeleri işgal etme",
       "Boğazların yönetimini Balkan devletlerine devretme",
       "İkili diplomatik ilişkileri bölge genelinde askıya alma",
-      "Bütün Balkan devletlerini tek bir siyasi yönetimde toplama"
+      "Bütün Balkan devletlerini tek bir siyasi yönetimde toplama",
+      "Bölge ülkeleriyle diplomatik sınır kapılarını kapatma"
     ],
     "aciklama": "Balkan Antantı, üye ülkelerin bölge güvenliğini iş birliği yoluyla güçlendirmesine örnektir.",
-    "guven": 100
+    "guven": 99,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u6-s02",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 6. ünite: Atatürk Dönemi Türk Dış Politikası · Soru 2",
     "kaynak": "https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/ink/6.pdf#page=2",
     "madde": "Balkan Antantı’nın taahhütleri",
-    "soru": "Balkan Antantı üyelerinin sınırlarını karşılıklı güvenceye almaları ile birbirlerine danışmaları hangi ortak hedefe hizmet ediyordu?",
+    "soru": "**Balkan Antantı üyelerinin sınırlarını karşılıklı güvenceye almaları ile birbirlerine danışmaları hangi ortak hedefe hizmet ediyordu?**",
     "dogru": [
       "Bölgesel barışı sınırların korunması ve eşgüdümle desteklemeye"
     ],
@@ -1028,17 +1104,19 @@
       "Üyelerin dış politikasını tek hükûmete bırakmaya",
       "Üye olmayan ülkelerin topraklarını paylaşmaya",
       "Üyelerin birbirinden habersiz antlaşmalar yapmasını sağlamaya",
-      "Tüm üyeleri aynı ekonomi sistemine geçirmeye"
+      "Tüm üyeleri aynı ekonomi sistemine geçirmeye",
+      "Üye devletler arasında ortak gümrük birliği kurmaya"
     ],
     "aciklama": "Sınır güvencesi mevcut düzeni korur. Görüş alışverişi, bu düzeni dış politika alanında eşgüdümle destekler.",
-    "guven": 100
+    "guven": 94,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u6-s03",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 6. ünite: Atatürk Dönemi Türk Dış Politikası · Soru 3",
@@ -1053,17 +1131,19 @@
       "Boğazların geçiş rejimi",
       "Kıbrıs’ın yönetimi",
       "Batı Trakya’nın nüfus değişimi",
-      "Balkan Antantı’nın kurulması"
+      "Balkan Antantı’nın kurulması",
+      "Ege adalarının silahsızlandırılması"
     ],
     "aciklama": "İskenderun ve Antakya çevresinin geleceği, Türkiye ile Fransa arasındaki Hatay meselesinin merkezindeydi.",
-    "guven": 100
+    "guven": 95,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u6-s04",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 6. ünite: Atatürk Dönemi Türk Dış Politikası · Soru 4",
@@ -1078,17 +1158,19 @@
       "Yabancı okulları yerel eğitim mevzuatından muaf tutması",
       "Okulları uluslararası bir komisyonun idaresine bırakması",
       "Devletin okulları denetleme yetkisini belediyelere devretmesi",
-      "Eğitimle ilgili düzenleme yetkisini yabancı öğretmenlere vermesi"
+      "Eğitimle ilgili düzenleme yetkisini yabancı öğretmenlere vermesi",
+      "Yabancı okullarda Türkçe dışındaki tüm dersleri kaldırması"
     ],
     "aciklama": "Cumhuriyet yönetimi, okulların faaliyetlerinin Türkiye’nin eğitim makamları tarafından denetlenmesini sağladı. Bu düzenleme eğitim alanındaki egemenlik yetkisinin uygulanmasıdır.",
-    "guven": 100
+    "guven": 95,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u6-s05",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 6. ünite: Atatürk Dönemi Türk Dış Politikası · Soru 5",
@@ -1103,17 +1185,19 @@
       "Türkiye’nin Boğazların yönetiminden çekilmesini",
       "Geçiş konusundaki bütün yetkilerin Milletler Cemiyetine devredilmesini",
       "Komisyonun yetkilerinin Balkan Antantı üyelerine geçmesini",
-      "Boğazların uluslararası bir bölgeye dönüştürülmesini"
+      "Boğazların uluslararası bir bölgeye dönüştürülmesini",
+      "Boğazlardan ticaret gemilerinin geçişinin yasaklanmasını"
     ],
     "aciklama": "Montrö, komisyonun yetkilerini Türkiye’ye devretti ve Türkiye’nin Boğazlardaki yetkisini güçlendirdi. Gemilerin geçişi sözleşmenin kurallarına tabidir.",
-    "guven": 100
+    "guven": 95,
+    "surum": "2024-01-01"
   },
   {
     "id": "meb8-ink-u6-s06",
     "kanun": "ortak",
     "bolum": "ortak:inkilap-guvenlik",
     "seviye": "orta",
-    "tur": "calisma-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "resmi-calisma",
     "kaynakKurum": "MEB ÖDSGM",
     "kaynakSinav": "8. sınıf ünitelendirilmiş çalışma soruları · 6. ünite: Atatürk Dönemi Türk Dış Politikası · Soru 6",
@@ -1128,9 +1212,11 @@
       "1921 Kars Antlaşması",
       "1922 Mudanya Mütarekesi",
       "1923 Lozan Barış Antlaşması",
-      "1936 Montrö Boğazlar Sözleşmesi"
+      "1936 Montrö Boğazlar Sözleşmesi",
+      "1930 Türk-Yunan Dostluk Antlaşması"
     ],
     "aciklama": "Musul sorunu Lozan’da sonraki görüşmelere bırakıldı. Türkiye, Birleşik Krallık ve Irak arasında 1926 Ankara Antlaşması ile çözüme bağlandı.",
-    "guven": 100
+    "guven": 96,
+    "surum": "2024-01-01"
   }
 ]

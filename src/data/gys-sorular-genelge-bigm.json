@@ -13,7 +13,7 @@
       "Her gün sürekli şarja takılı bırakılmalıdır",
       "Ayda bir defa şarj edilmelidir",
       "Adaptör fişi kullanılmadığı durumlarda şebeke elektriğine bağlı bırakılmalıdır",
-      "Yalnızca duruşma günlerinde şarj edilmelidir"
+      "Duruşma günleri dışında bataryası çıkarılarak kullanılmalıdır"
     ],
     "kaynak": "Adalet Bakanlığı 123 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -24,7 +24,9 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (3): ...batarya ömrünün korunması için hafta en az bir defa tam olarak şarj edilmesi ve yine batarya tam boşalıncaya kadar bataryadan çalışılması, şarj işlemi bittikten sonra adaptörün şebeke prizinden çekilmesi...",
+    "guven": 91
   },
   {
     "id": "gen-bigm-123-002",
@@ -38,8 +40,8 @@
     ],
     "yanlis": [
       "Masaüstü bilgisayar ve ayrı monitör konulur",
-      "Yalnızca tablet bilgisayar konulur",
-      "Bilgisayar konulmaz, yalnızca yazıcı konulur",
+      "Taşınabilir tablet bilgisayarlar konulur",
+      "Kürsülere bilgisayar konulmaz, lazer yazıcı ile yetinilir",
       "Hem masaüstü hem dizüstü bilgisayar zorunlu olarak konulur"
     ],
     "kaynak": "Adalet Bakanlığı 123 No'lu Genelge",
@@ -51,7 +53,9 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (2): Hâkim ve Cumhuriyet savcısı makam odalarına ve duruşma salonlarındaki heyet kürsülerine masaüstü bilgisayar veya monitör konulmaması, bu amaçlar için dizüstü bilgisayarların kullanılması...",
+    "guven": 90
   },
   {
     "id": "gen-bigm-123-003",
@@ -61,13 +65,13 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 123 No'lu Bilgisayar ve Yan Donanımları Kullanma Talimatı Genelgesi’ne göre, Adalet etki alanına (domain) ve UYAP portalına giriş şifresi konusunda aşağıdakilerden hangisi doğrudur?",
     "dogru": [
-      "Şifre hiçbir şekilde başkalarına verilmez ve paylaşılmaz; kötü niyetli üçüncü kişilerin eline geçmesinden doğan hukuki ve cezai sorumluluk kullanıcıya aittir"
+      "Şifre başkalarıyla paylaşılamaz; doğacak hukuki ve cezai sorumluluk kullanıcıya aittir"
     ],
     "yanlis": [
       "Şifre yazı işleri müdürüyle paylaşılabilir",
       "Şifre amir istediğinde herkesle paylaşılabilir",
       "Şifrenin üçüncü kişilerin eline geçmesinden Bakanlık sorumludur",
-      "Şifre yalnızca teknik personelle paylaşılabilir"
+      "Şifre arıza hâlinde bilgi işlem teknik personeliyle paylaşılabilir"
     ],
     "kaynak": "Adalet Bakanlığı 123 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -78,7 +82,10 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (5): Adalet etki alanına (domain) ve UYAP portalına giriş şifresinin hiçbir şekilde başkalarına verilmemesi, paylaşılmaması ve bu şifrelerin unutulmaması ve kötü niyetli üçüncü kişilerin eline geçmesi durumunda ortaya çıkacak olan her türlü hukukî ve cezaî sorumluluğun kendisine ait olacağının bilinmesi...",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "gen-bigm-123-004",
@@ -94,7 +101,8 @@
       "Ekran koruyucu 5 dakika, monitörün kapanması 10 dakika sonra",
       "Ekran koruyucu 20 dakika, monitörün kapanması 30 dakika sonra",
       "Ekran koruyucu 15 dakika, monitörün kapanması 45 dakika sonra",
-      "Ekran koruyucu 30 dakika, monitörün kapanması 60 dakika sonra"
+      "Ekran koruyucu 30 dakika, monitörün kapanması 60 dakika sonra",
+      "Ekran koruyucu 10 dakika, monitörün kapanması 30 dakika sonra"
     ],
     "kaynak": "Adalet Bakanlığı 123 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -105,7 +113,9 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (16): Açık olan bilgisayarın belli bir süre kullanılmaması halinde (örneğin 10 dakika) öncelikle ekran koruyucu programların devreye girmesi, daha uzun süre kullanılmaması halinde ise (örneğin 20 dakika) monitörün kapanması özelliğinin aktif edilmesi...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-123-005",
@@ -115,11 +125,11 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 123 No'lu Bilgisayar ve Yan Donanımları Kullanma Talimatı Genelgesi’ne göre, masaüstü bilgisayar ve monitörlerin temizliği kim tarafından ne sıklıkta yapılır?",
     "dogru": [
-      "Kullanan personel tarafından en az haftada bir defa, iz bırakmayacak nemli bezle ve elektrik fişi prizden çekilerek"
+      "Kullanan personelce en az haftada bir, fiş prizden çekilip nemli bezle"
     ],
     "yanlis": [
-      "Teknik personel tarafından ayda bir defa",
-      "Kullanan personel tarafından yılda iki defa",
+      "Teknik personelce ayda bir defa, cihaz açıkken kuru bezle",
+      "Kullanan personelce yılda iki defa, alkollü temizleyici ile",
       "Temizlik görevlisi tarafından her gün",
       "Yüklenici firma tarafından üç ayda bir"
     ],
@@ -132,7 +142,10 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (20): Masaüstü bilgisayar ve monitörlerin, kullanan personel tarafından en az haftada bir defa iz bırakmayacak nemli bez ile gerekli temizliğinin yapılması, temizleme öncesinde elektrik fişinin prizden mutlaka çekilmesi...",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "gen-bigm-123-006",
@@ -142,12 +155,12 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 123 No'lu Bilgisayar ve Yan Donanımları Kullanma Talimatı Genelgesi’ne göre, demirbaş olarak teslim edilen dizüstü bilgisayarlar emeklilik, istifa ve kurum değiştirme hâllerinde nasıl iade edilir?",
     "dogru": [
-      "İdari ve Mali İşler Dairesi Başkanlığına teslim edilmek üzere tutanakla Cumhuriyet başsavcılığı veya bölge idare mahkemesi başkanlıklarına eksiksiz ve çalışır durumda iade edilir"
+      "Tutanakla Cumhuriyet başsavcılığına veya bölge idare mahkemesi başkanlığına iade edilir"
     ],
     "yanlis": [
       "Doğrudan bir sonraki kullanıcıya devredilir",
       "Kullanıcının kendisinde kalır",
-      "Yalnızca teknik personele sözlü bildirimle iade edilir",
+      "Sözlü bildirimle bilgi işlem teknik personeline teslim edilir",
       "Bilgi İşlem Dairesi Başkanlığına posta ile gönderilir"
     ],
     "kaynak": "Adalet Bakanlığı 123 No'lu Genelge",
@@ -159,7 +172,10 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (29): Demirbaş olarak teslim edilen dizüstü bilgisayarların; emeklilik, istifa, kurum değiştirme gibi durumlarda İdari ve Mali İşler Dairesi Başkanlığına teslim edilmek üzere tutanakla Cumhuriyet başsavcılığı veya bölge idare mahkemesi başkanlıklarına eksiksiz ve çalışır durumda iade edilmesi.",
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "gen-bigm-123-007",
@@ -173,7 +189,7 @@
     ],
     "yanlis": [
       "Mesai dışında kullanılmasına izin verilir",
-      "Yalnızca öğle arasında kullanılabilir",
+      "Öğle arası ve tatil günlerinde kullanılabilir",
       "Teknik personelin onayıyla kurulabilir",
       "Lisanslı olmak şartıyla serbestçe kurulabilir"
     ],
@@ -186,7 +202,9 @@
         "kanun": "genelge",
         "madde": "123"
       }
-    ]
+    ],
+    "mevzuatAlinti": "123 No'lu Genelge Eki m. (7): Bilgisayar oyunları başta olmak üzere, sistem performansını düşürerek bilgisayar yavaşlatan ve hizmet ile ilgisi olmayan program veya dosyaların bilgisayarlara kurulmasının veya kopyalanmasının engellenmesi, yüklenmiş olanların silinmesi...",
+    "guven": 91
   },
   {
     "id": "gen-bigm-124-1-001",
@@ -202,7 +220,8 @@
       "Fiziki ortamdaki kayıtlara",
       "Daha eski tarihli kayıtlara",
       "Mahkeme başkanının belirlediği kayda",
-      "Teknik personelin tuttuğu kayda"
+      "Teknik personelin tuttuğu kayda",
+      "Sonradan düzenlenen ek tutanaklara"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -213,7 +232,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 9: UYAP kapsamındaki bilgiler ile fiziki ortamdaki bilgiler arasında çelişkiye mahal verilmemesi, bir çelişki olması hâlinde UYAP kayıtlarına itibar edilmesi...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-124-1-002",
@@ -229,7 +250,8 @@
       "\"Aslı gibidir\" kaşesi",
       "\"Gereği yapılmıştır\" kaşesi",
       "\"Fotokopisi aynıdır\" kaşesi",
-      "\"Onaylıdır\" kaşesi"
+      "\"Onaylıdır\" kaşesi",
+      "\"UYAP çıktısıdır\" kaşesi"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -240,7 +262,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 11: Elektronik ortamdan fiziki örnek çıkartılması gereken hâllerde, belgenin çıktısı üzerine \"Elektronik imzalı aslı ile aynıdır\" kaşesi vurulduktan sonra ilgisine göre hâkim, savcı veya görevlendirdiği yazı işleri müdürü tarafından imzalanarak mühürlenmesi...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-124-1-003",
@@ -255,7 +279,7 @@
     "yanlis": [
       "Mutlaka ayrıca fiziki yazışma yapılır",
       "Noter onaylı örneği istenir",
-      "Yalnızca posta yoluyla istenir",
+      "İlgili kurumdan resmî yazı ve posta yoluyla istenir",
       "Cumhuriyet başsavcılığından izin alınır"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
@@ -267,7 +291,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 7: UYAP üzerinden sağlanan, nüfus, adres, tapu, sabıka kaydı, yurt dışı adres bilgisi gibi, bilgi ve belgelerin temini için ayrıca fiziki yazışma yapılmaması...",
+    "guven": 93
   },
   {
     "id": "gen-bigm-124-1-004",
@@ -280,7 +306,7 @@
       "Güvenli elektronik imza kullanılarak"
     ],
     "yanlis": [
-      "Yalnızca elle atılan imzayla",
+      "Islak imza ile imzalanıp taranarak",
       "Mobil imza veya parola ile",
       "Paraf ile",
       "Mühür basılarak"
@@ -294,7 +320,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 10: UYAP ortamında düzenlenen her türlü belge ve kararın güvenli elektronik imza kullanılmak suretiyle imzalanması...",
+    "guven": 93
   },
   {
     "id": "gen-bigm-124-1-005",
@@ -310,7 +338,7 @@
       "İş listelerindeki işleri yeni göreve başladıktan sonra tamamlamaları",
       "İş listelerini yazı işleri müdürüne devretmeleri",
       "İş listelerindeki işleri silmeleri",
-      "Yalnızca şifrelerini teslim etmeleri"
+      "Kullanıcı hesaplarını kapatıp şifrelerini teslim etmeleri"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -321,7 +349,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 17: Görevi veya görev yeri değişen, emekli olan veya diğer sebeplerle meslekle ilişiği kesilen kullanıcıların biriminden ayrılmadan önce iş listelerindeki işlerini bitirmeleri...",
+    "guven": 93
   },
   {
     "id": "gen-bigm-124-1-006",
@@ -337,7 +367,8 @@
       "Elektronik tebligat sistemi",
       "Merkezi Kayıt Sistemi",
       "e-Devlet Kapısı",
-      "SEGBİS"
+      "SEGBİS",
+      "UYAP Avukat Portalı"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -348,7 +379,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 19: Her türlü bilirkişilik işlemlerinin, UYAP Bilirkişi Bilgi Sistemi üzerinden yapılması...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-124-1-007",
@@ -364,7 +397,8 @@
       "UYAP Denetmeni",
       "Bilgi İşlem Müdürü",
       "UYAP Başkanı",
-      "Sistem Yöneticisi"
+      "Sistem Yöneticisi",
+      "Bilgi İşlem Şefi"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -375,7 +409,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 23: UYAP uygulamalarının etkin ve verimli kullanımını sağlamak, UYAP'la ilgili teknik işlemleri takip etmek ve ilgili birimlerle işbirliği ve koordinasyonu sağlamak üzere... \"UYAP Birim Sorumlusu\" olarak görevlendirilmesi...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-124-1-008",
@@ -391,7 +427,8 @@
       "Doğrudan Hâkimler ve Savcılar Kuruluna",
       "Baro başkanlıkları aracılığıyla Bakanlık Müsteşarlığına",
       "Yazı işleri müdürlükleri aracılığıyla Yargıtaya",
-      "Cumhuriyet başsavcılıkları aracılığıyla İçişleri Bakanlığına"
+      "Cumhuriyet başsavcılıkları aracılığıyla İçişleri Bakanlığına",
+      "Adalet komisyonları vasıtasıyla Adalet Bakanlığı Personel Genel Müdürlüğüne"
     ],
     "kaynak": "Adalet Bakanlığı 124/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -402,7 +439,9 @@
         "kanun": "genelge",
         "madde": "124/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "124/1 No'lu Genelge m. 24: UYAP'ın geliştirilmesi ve uygulama birliğinin sağlanması açısından öneri ve değişiklik taleplerinin UYAP birim sorumluları vasıtasıyla Adalet Bakanlığı Bilgi İşlem Dairesi Başkanlığına bildirilmesi...",
+    "guven": 93
   },
   {
     "id": "gen-bigm-125-001",
@@ -415,10 +454,10 @@
       "Görev alanındaki tüm kullanıcılara teknik destek ve eğitim verir"
     ],
     "yanlis": [
-      "Yalnızca hâkim ve savcılara destek verir",
-      "Yalnızca bilgisayar satın alır",
-      "Yalnızca arşiv hizmeti yürütür",
-      "Yalnızca ihale işlemlerini yürütür"
+      "Sadece hâkim ve Cumhuriyet savcılarına bireysel donanım desteği verir",
+      "Birimlerin ihtiyaç duyduğu bilgisayar ve donanımları doğrudan satın alır",
+      "Birimlerin fiziki ve elektronik arşiv düzenleme hizmetlerini yürütür",
+      "Bilişim alımlarına ilişkin tüm ihale ve ödeme işlemlerini yürütür"
     ],
     "kaynak": "Adalet Bakanlığı 125 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -429,7 +468,10 @@
         "kanun": "genelge",
         "madde": "125"
       }
-    ]
+    ],
+    "mevzuatAlinti": "125 No'lu Genelge m. (1): Görev alanında bulunan tüm kullanıcılara teknik destek ve eğitim vermek, teknik birimine her an ulaşılabilmesi için gerekli tedbirleri almak...",
+    "guven": 82,
+    "pasif": true
   },
   {
     "id": "gen-bigm-125-002",
@@ -439,12 +481,12 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 125 No'lu Teknik Birimlerin Görev, Yetki ve Sorumlulukları Genelgesi’ne göre, teknik birimlerin faaliyet raporunu hazırlama sıklığı ve sunacağı makamlar aşağıdakilerden hangisidir?",
     "dogru": [
-      "Ayda bir defa; UYAP birim sorumlularına veya birim amirlerine sunulur, bir örneği elektronik ortamda Bilgi İşlem Dairesi Başkanlığına gönderilir"
+      "Ayda bir; UYAP birim sorumlusuna veya birim amirine sunulup örneği Bilgi İşlem Dairesine gönderilir"
     ],
     "yanlis": [
-      "Üç ayda bir; yalnızca Müsteşarlığa sunulur",
-      "Yılda bir; yalnızca baroya sunulur",
-      "Haftada bir; yalnızca Cumhuriyet başsavcısına sunulur",
+      "Üç ayda bir; Cumhuriyet başsavcılığına sunulup örneği Bakanlık Müsteşarlığına gönderilir",
+      "Yılda bir; adalet komisyonu başkanlığına sunulup örneği Teftiş Kuruluna gönderilir",
+      "Haftada bir; Cumhuriyet başsavcısına sunulup örneği Personel Genel Müdürlüğüne gönderilir",
       "Altı ayda bir; Hâkimler ve Savcılar Kuruluna sunulur"
     ],
     "kaynak": "Adalet Bakanlığı 125 No'lu Genelge",
@@ -456,7 +498,10 @@
         "kanun": "genelge",
         "madde": "125"
       }
-    ]
+    ],
+    "mevzuatAlinti": "125 No'lu Genelge m. (15): Yapılan işlerin denetlenmesi ve yapılacak işlerin planlanması için ayda bir defa, UYAP birim sorumlularına veya birim amirlerine sunulmak üzere faaliyet raporu hazırlamak, bir örneğini elektronik ortamda Bilgi İşlem Dairesi Başkanlığına göndermek...",
+    "guven": 78,
+    "pasif": true
   },
   {
     "id": "gen-bigm-125-003",
@@ -470,9 +515,9 @@
     ],
     "yanlis": [
       "Her ayın ilk iş günü",
-      "Yalnızca Ocak ayında",
+      "Ocak ve Haziran aylarında veya talep hâlinde",
       "Her hafta",
-      "Yalnızca yıl sonunda"
+      "Yıl sonunda veya yıl ortası sayımında"
     ],
     "kaynak": "Adalet Bakanlığı 125 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -483,7 +528,10 @@
         "kanun": "genelge",
         "madde": "125"
       }
-    ]
+    ],
+    "mevzuatAlinti": "125 No'lu Genelge m. (10): ...envanter kayıtlarını... elektronik ortamda Temmuz ve Aralık aylarında veya değişiklik olduğunda bilgi_islem@adalet.gov.tr adresine kurumsal mail adresinden göndermek...",
+    "guven": 83,
+    "pasif": true
   },
   {
     "id": "gen-bigm-125-004",
@@ -498,7 +546,7 @@
     "yanlis": [
       "Her ay yaptırılır",
       "Üç yılda bir yaptırılır",
-      "Yalnızca arıza olunca yaptırılır",
+      "Arıza bildirilmesi üzerine yaptırılır",
       "Haftada bir yaptırılır"
     ],
     "kaynak": "Adalet Bakanlığı 125 No'lu Genelge",
@@ -510,7 +558,9 @@
         "kanun": "genelge",
         "madde": "125"
       }
-    ]
+    ],
+    "mevzuatAlinti": "125 No'lu Genelge m. (6): ...yüklenici firmalarca yılda en az bir defa yapılması gereken periyodik bakımları yaptırmak...",
+    "guven": 94
   },
   {
     "id": "gen-bigm-125-005",
@@ -526,7 +576,8 @@
       "Her gün",
       "Ayda bir defa",
       "Üç ayda bir defa",
-      "Yılda bir defa"
+      "Yılda bir defa",
+      "On beş günde bir defa"
     ],
     "kaynak": "Adalet Bakanlığı 125 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -537,7 +588,9 @@
         "kanun": "genelge",
         "madde": "125"
       }
-    ]
+    ],
+    "mevzuatAlinti": "125 No'lu Genelge m. (13): ...kabinet fanlarının istenilen şekilde çalışması için gerekli kontrolleri ve temizliği haftada bir defa yapmak...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-125-006",
@@ -553,7 +606,8 @@
       "Şifreleri tüm kullanıcılarla paylaşmak",
       "Şifreleri kullanıcılar adına belirlemek",
       "Şifreleri yılda bir değiştirmemek",
-      "Şifreleri iş listesine eklemek"
+      "Şifreleri iş listesine eklemek",
+      "Birim amirinin talep etmesi hâlinde tüm kullanıcılara bildirmek"
     ],
     "kaynak": "Adalet Bakanlığı 125 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -564,7 +618,9 @@
         "kanun": "genelge",
         "madde": "125"
       }
-    ]
+    ],
+    "mevzuatAlinti": "125 No'lu Genelge m. (3): Bilgisayar yerel yönetici (administrator) şifrelerini, yetkisiz kişilere vermemek ve bu hususta gereken dikkat ve özeni göstermek...",
+    "guven": 93
   },
   {
     "id": "gen-bigm-145-001",
@@ -580,7 +636,8 @@
       "Cumhuriyet başsavcılığına",
       "Hâkimler ve Savcılar Kuruluna",
       "Bilgi Teknolojileri ve İletişim Kurumuna",
-      "Özel alan adı sağlayıcı kuruluşlara"
+      "Özel alan adı sağlayıcı kuruluşlara",
+      "İdari ve Mali İşler Dairesi Başkanlığına"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -591,7 +648,9 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 10: Yayımlanması düşünülen sitelerin standardını ve denetimini sağlamak açısından, alan tahsisi işlemleri için mutlaka Bilgi İşlem Dairesi Başkanlığı'na müracaat edilmesi...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-145-002",
@@ -607,7 +666,8 @@
       "www.<birimadı>.gov.tr",
       "www.adalet.<birimadı>.com",
       "www.<birimadı>.uyap.gov.tr",
-      "www.<birimadı>.org.tr"
+      "www.<birimadı>.org.tr",
+      "www.<birimadı>.adalet.org.tr"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -618,7 +678,9 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 11: Alan tahsisi yapılarak Adalet Bakanlığı Internet sitesi bünyesinde yer alması uygun görülen birimlerin site adı olarak \"www.<birimadı>.adalet.gov.tr\" adının kullanılması...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-145-003",
@@ -628,12 +690,12 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 145 No'lu İnternet Sitelerinin Oluşturulması Genelgesi’ne göre, internet sitelerinde reklam ve reklam içerikli bağlantılar bakımından aşağıdakilerden hangisi doğrudur?",
     "dogru": [
-      "Amaç bilgiye kolay ve hızlı erişim olduğundan reklam alınmaz ve reklam içerikli bağlantılar kullanılmaz"
+      "Reklam alınmaz ve reklam içerikli bağlantılar kullanılmaz"
     ],
     "yanlis": [
       "Gelir getirmek için reklam alınabilir",
-      "Yalnızca kamu kurumlarının reklamı alınabilir",
-      "Reklam yalnızca ana sayfada yer alabilir",
+      "Kamu kurumlarına ait tanıtım ve reklamlar alınabilir",
+      "Reklam içerikli bağlantılar ana sayfada yer alabilir",
       "Reklam alınabilir ancak ücretsiz olmalıdır"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
@@ -645,7 +707,10 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 8: Internet sitelerinde amaç, bilgiye kolay ve hızlı erişim olduğundan reklâm alınmaması ve reklam içerikli bağlantıların kullanılmaması...",
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "gen-bigm-145-004",
@@ -661,7 +726,8 @@
       "50 KB’ı geçen resimler yayımlanmaz; yüklenme süresi on saniyeyi aşmamalıdır",
       "500 KB’a kadar resim sınırsız yayımlanır; yüklenme süresi bir dakikaya kadar olabilir",
       "1 MB’ı geçen resimler yayımlanmaz; yüklenme süresi beş saniyeyi aşmamalıdır",
-      "Resim boyutu için sınır yoktur; yüklenme süresi otuz saniyeyi aşmamalıdır"
+      "Resim boyutu için sınır yoktur; yüklenme süresi otuz saniyeyi aşmamalıdır",
+      "100 KB’ı geçen resimler parçalanarak yayımlanır; yüklenme süresi otuz saniyeyi aşmamalıdır"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -672,7 +738,9 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 15: ...100 KB'ı geçen resimlerin parçalanarak yayımlanması, sayfanın açılmasını ağırlaştıracak arka plan resimlerinin kullanımından kaçınılması, hazırlanan sayfanın yüklenme süresinin yirmi saniyeyi aşmamasının sağlanması...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-145-005",
@@ -682,13 +750,13 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 145 No'lu İnternet Sitelerinin Oluşturulması Genelgesi’ne göre, internet sorumlusu olarak belirlenen birim kullanıcılarının herhangi bir nedenle değişmesi hâlinde ne yapılır?",
     "dogru": [
-      "Birim amiri tarafından aynı gün içinde Bilgi İşlem Dairesi Başkanlığına e-posta ve UYAP sistemi ile bildirilir"
+      "Birim amirince aynı gün Bilgi İşlem Dairesine e-posta ve UYAP ile bildirilir"
     ],
     "yanlis": [
-      "Bir hafta içinde yazılı olarak bildirilir",
-      "Ay sonunda toplu olarak bildirilir",
+      "Birim amirince bir hafta içinde Bilgi İşlem Dairesine resmî yazıyla bildirilir",
+      "UYAP birim sorumlusunca ay sonunda Bilgi İşlem Dairesine toplu olarak bildirilir",
       "Bildirim yapılmaz",
-      "Üç gün içinde yalnızca telefonla bildirilir"
+      "Eski sorumlu tarafından üç gün içinde telefonla Bilgi İşlem Dairesine bildirilir"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -699,7 +767,10 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 24: Internet Sorumlusu olarak belirlenen birim kullanıcılarının, herhangi bir nedenle değişmesi halinde, bu değişikliğin görev yaptığı birim amiri tarafından aynı gün içerisinde Bilgi İşlem Dairesi Başkanlığına e-posta ve UYAP sistemi ile bildirilmesi...",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "gen-bigm-145-006",
@@ -713,8 +784,8 @@
     ],
     "yanlis": [
       "Moderatör bulunmak şartıyla yer verilebilir",
-      "Yalnızca personel için açılabilir",
-      "Yalnızca duyuru bölümünde yer alabilir",
+      "Şifreli girişle kurum personeline açık tutulabilir",
+      "Görüş ve öneri başlığı altında forum açılabilir",
       "Bilgi İşlem Dairesi onayı olmadan yer verilebilir"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
@@ -726,7 +797,9 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 27: Internet sitelerinde sohbet odalarına, forumlara, hazır scriptlere yer verilmemesi...",
+    "guven": 90
   },
   {
     "id": "gen-bigm-145-007",
@@ -736,13 +809,13 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 145 No'lu İnternet Sitelerinin Oluşturulması Genelgesi’ne göre, bağlı birimlerin (mülhakat adliyeler gibi) internet alanı tahsisi için nasıl hareket edilir?",
     "dogru": [
-      "Bağımsız başvurmaz; bağlı oldukları ağır ceza merkezi, bölge idare mahkemesi veya grup başkanlığı adına hazırlanan sayfada alt birim olarak yer alır"
+      "Bağımsız başvurmaz; bağlı olduğu üst birimin internet sayfasında alt birim olarak yer alır"
     ],
     "yanlis": [
       "Her biri bağımsız olarak başvurur",
-      "Yalnızca baro aracılığıyla başvurur",
+      "İlçe kaymakamlığı aracılığıyla ayrı alan adı tahsisi ister",
       "Özel kuruluşlardan alan adı alır",
-      "Hiçbir internet sayfasında yer almaz"
+      "Yalnızca e-Devlet kapısı üzerinden hizmet verir, sayfa açılmaz"
     ],
     "kaynak": "Adalet Bakanlığı 145 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -753,7 +826,10 @@
         "kanun": "genelge",
         "madde": "145"
       }
-    ]
+    ],
+    "mevzuatAlinti": "145 No'lu Genelge m. 12: ...mülhakat adliyeleri ile bağlı birimlerin, bağlı oldukları ağır ceza merkezleri, bölge idare mahkemeleri veya grup başkanlıkları adına hazırlanan internet sayfasında alt bir birim olarak yer alması, bağlı birimlerin internet alanı tahsisi için bağımsız olarak başvurmaması...",
+    "guven": 79,
+    "pasif": true
   },
   {
     "id": "gen-bigm-150-001",
@@ -768,8 +844,8 @@
     "yanlis": [
       "Zorunludur",
       "Yasaktır",
-      "Yalnızca ağır ceza mahkemelerinde zorunludur",
-      "Yalnızca sanık talep ederse yapılır"
+      "Ağır ceza mahkemelerinde zorunlu, diğerlerinde yasaktır",
+      "Tarafların yazılı talebine bağlı olarak uygulanır"
     ],
     "kaynak": "Adalet Bakanlığı 150 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -780,7 +856,9 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 1: SEGBİS kullanımının Ceza Muhakemesi Kanununun 52/3 (ilk cümle), 219/1 maddelerinde ihtiyari olduğu; ancak, 52/3 (a) ve (b) bentleri, 58/3, 147/1 (h) bendi, 180/5 ve 196/4 maddelerinde ise zorunlu olduğu...",
+    "guven": 90
   },
   {
     "id": "gen-bigm-150-002",
@@ -794,8 +872,8 @@
     ],
     "yanlis": [
       "İstinabe sayılır; bu nedenle yasak hâllerde ifade alınamaz",
-      "Yalnızca tanıklar bakımından istinabe sayılır",
-      "Yalnızca bilirkişiler bakımından istinabe sayılır",
+      "Tanık ve bilirkişiler bakımından istinabe sayılır",
+      "Alt sınırı beş yıl olan suçlarda istinabe sayılır",
       "İstinabe sayılır ve ayrıca mahkeme kararı gerekir"
     ],
     "kaynak": "Adalet Bakanlığı 150 No'lu Genelge",
@@ -807,7 +885,9 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 2: SEGBİS kullanılmak suretiyle ifade alınması istinabe sayılamayacağından, Ceza Muhakemesi Kanununun 196 ncı maddesinin ikinci fıkrasındaki istinabe yasağı getirilen hallerde de SEGBİS kullanılmak suretiyle ifade alınabileceğinin dikkate alınması...",
+    "guven": 88
   },
   {
     "id": "gen-bigm-150-003",
@@ -823,7 +903,8 @@
       "Kolluk görevlisinin",
       "Yazı işleri müdürünün",
       "Baro temsilcisinin",
-      "Cumhuriyet başsavcısının"
+      "Cumhuriyet başsavcısının",
+      "İnfaz hâkiminin"
     ],
     "kaynak": "Adalet Bakanlığı 150 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -834,7 +915,9 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 6/b: Dinleme sırasında; ... b) Ceza infaz kurumunda bulunan kişilerin dinlenilmesinde ceza infaz kurumu görevlisinin ... Hazır bulunması...",
+    "guven": 96
   },
   {
     "id": "gen-bigm-150-004",
@@ -847,10 +930,10 @@
       "Yazı işleri müdürü veya hâkim ve Cumhuriyet savcısı tarafından görevlendirilecek personelin"
     ],
     "yanlis": [
-      "Kolluk görevlisinin",
+      "Adli kolluk görevlisi veya zabıtadan bir personelin",
       "Ceza infaz kurumu görevlisinin",
       "Baro avukatının",
-      "Mübaşirin yalnızca"
+      "Adliye güvenlik görevlisi veya mübaşirin"
     ],
     "kaynak": "Adalet Bakanlığı 150 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -861,7 +944,10 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 6/c: Dinleme sırasında; ... c) Yargı çevresi dışında bulunan kişilerin dinlenilmesinde yazı işleri müdürü veya hâkim ve Cumhuriyet savcısı tarafından görevlendirilecek personelin, Hazır bulunması...",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "gen-bigm-150-005",
@@ -871,11 +957,11 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 150 No'lu SEGBİS Genelgesi’ne göre, fiziki olarak düzenlenen dinleme tutanağı nasıl gönderilir?",
     "dogru": [
-      "Taranıp elektronik imza ile imzalanarak UYAP’a katılır, elektronik imzalı üst yazıya eklenir ve \"ekteki tutanak aslı ile aynıdır\" ibaresiyle UYAP üzerinden gönderilir; asıllar mahallinde saklanır"
+      "Taranıp e-imza ile UYAP üzerinden üst yazıyla gönderilir, aslı mahallinde saklanır"
     ],
     "yanlis": [
-      "Yalnızca posta ile asıl gönderilir",
-      "Yalnızca faksla gönderilir",
+      "Aslı taahhütlü posta ile talep eden makama gönderilir, sureti saklanır",
+      "Faks ve e-posta yoluyla gönderilir, aslı dosya arşivinde imha edilir",
       "Tutanak göndermeden sözlü bildirim yapılır",
       "Aslı Bakanlığa gönderilir"
     ],
@@ -888,7 +974,10 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 6/b-2: Tutanağın; ... b) Fiziki olarak düzenlenmesi halinde ise taranıp elektronik imza ile imzalanarak UYAP'a katılması, daha sonra elektronik imzalı bir üst yazıya eklenmesi, bu üst yazıda \"ekteki tutanak aslı ile aynıdır\" ibaresine yer verilmesi ve üst yazı ile ekinin, dinleme talep eden makama UYAP üzerinden gönderilmesi ve tutanak asıllarının mahallinde saklanması...",
+    "guven": 79,
+    "pasif": true
   },
   {
     "id": "gen-bigm-150-006",
@@ -902,7 +991,7 @@
     ],
     "yanlis": [
       "Yakalandığı yerde asliye ceza mahkemesince alınır",
-      "Yalnızca yol tutuklamasıyla getirilerek alınır",
+      "Yol tutuklaması kararıyla yetkili savcılığa sevk edilerek alınır",
       "İfade alınmaz",
       "Barodan avukat görevlendirilerek posta ile alınır"
     ],
@@ -915,7 +1004,9 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 4: Hakkında yakalama kararı bulunan şüphelinin farklı bir yargı çevresinde yakalanması halinde, soruşturmayı yürüten Cumhuriyet başsavcılığınca SEGBİS vasıtasıyla ifadesinin alınması...",
+    "guven": 91
   },
   {
     "id": "gen-bigm-150-007",
@@ -931,7 +1022,8 @@
       "Adli kontrol",
       "Gıyabi tutuklama",
       "Zorla getirme",
-      "Tutuklamanın kaldırılması"
+      "Tutuklamanın kaldırılması",
+      "İstinabe yasağı"
     ],
     "kaynak": "Adalet Bakanlığı 150 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -942,6 +1034,8 @@
         "kanun": "genelge",
         "madde": "150"
       }
-    ]
+    ],
+    "mevzuatAlinti": "150 No'lu Genelge m. 3: Yol tutuklamasının sebep olacağı mağduriyetlerin önüne geçilebilmesi bakımından... şüpheli veya sanığın SEGBİS ile dinlenilmesinin sağlanması...",
+    "guven": 96
   }
 ]

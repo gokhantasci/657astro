@@ -2,11 +2,11 @@
   {
     "id": "esk-adl-02333",
     "arsivSoruId": "ADL_02333",
-    "guven": 94,
+    "guven": 97,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "kolay",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 1",
@@ -23,7 +23,7 @@
       "Ceza muhakemesinin nasıl yapılacağına ilişkin kurallar ile sürece katılan kişilerin hak, yetki ve yükümlülükleri"
     ],
     "yanlis": [
-      "Suç sayılan fiillerin unsurları ile bunlara uygulanacak yaptırımların türleri",
+      "Suç sayılan fiillerin unsurları ile bunlara uygulanacak ceza ve güvenlik tedbirlerinin türleri ve sınırları",
       "Ceza infaz kurumlarında hükümlülerin barındırılmasına ilişkin iç düzen kuralları",
       "Adli sicil kayıtlarının tutulması ve arşiv kayıtlarının silinmesi usulü",
       "Adli yargı mahkemelerinin kuruluş ve teşkilat yapısı",
@@ -38,11 +38,11 @@
       "ADL_02334",
       "ADL_02335"
     ],
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -65,7 +65,8 @@
       "şüpheli – malen sorumlu",
       "vekil – müdafi",
       "katılan – sanık",
-      "tanık – şüpheli"
+      "tanık – şüpheli",
+      "sanık – hükümlü"
     ],
     "aciklama": "CMK m. 2/1-(a) ve (b)’ye göre şüpheli soruşturma evresindeki, sanık ise kovuşturmanın başlamasından hükmün kesinleşmesine kadarki kişidir; soruşturma iddianamenin kabulüyle sona erer."
   },
@@ -76,11 +77,11 @@
       "ADL_02336",
       "ADL_02337"
     ],
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -103,7 +104,8 @@
       "şüpheli – vekil",
       "vekil – katılan",
       "müdafi – şüpheli",
-      "sanık – müdafi"
+      "sanık – müdafi",
+      "müdafi – katılan"
     ],
     "aciklama": "CMK m. 2/1-(c)’ye göre müdafi şüpheli veya sanığın savunmasını yapan avukat, (d)’ye göre vekil katılan, suçtan zarar gören veya malen sorumlu kişiyi temsil eden avukattır."
   },
@@ -114,11 +116,11 @@
       "ADL_02338",
       "ADL_02339"
     ],
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -143,16 +145,16 @@
       "Yalnız II",
       "I, II ve III"
     ],
-    "aciklama": "CMK m. 2/1-(e) ve (f)’ye göre soruşturma, suç şüphesinin öğrenilmesinden iddianamenin kabulüne kadar; kovuşturma ise iddianamenin kabulüyle başlayıp hükmün kesinleşmesine kadar sürer. III. önerme bu yüzden yanlıştır."
+    "aciklama": "CMK m. 2/1-(e) ve (f)’ye göre soruşturma, suç şüphesinin yetkili mercilerce öğrenilmesinden iddianamenin kabulüne kadar; kovuşturma ise iddianamenin kabulüyle başlayıp hükmün kesinleşmesine kadar geçen evredir. Bu nedenle III. önerme yanlıştır."
   },
   {
     "id": "esk-adl-02340",
     "arsivSoruId": "ADL_02340",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -175,18 +177,19 @@
       "Şüphelinin, soruşturma konusu suçla ilgili olarak Cumhuriyet savcısınca dinlenmesi",
       "Şüphelinin, kolluk amiri huzurunda müdafi yardımıyla dinlenmesi",
       "Şüphelinin, savcılıkta ifadesinin alınması sırasında susma hakkının hatırlatılması",
-      "Şüphelinin, Cumhuriyet savcısının talimatıyla kolluk tarafından dinlenmesi"
+      "Şüphelinin, Cumhuriyet savcısının talimatıyla kolluk tarafından dinlenmesi",
+      "Katılanın, kovuşturma konusu suçla ilgili olarak mahkemede beyanının alınması"
     ],
     "aciklama": "CMK m. 2/1-(g)’ye göre ifade alma, şüphelinin kolluk veya Cumhuriyet savcısınca; (h)’ye göre sorgu, şüpheli veya sanığın hâkim veya mahkemece dinlenmesidir. Ayrım dinleyen makamdadır."
   },
   {
     "id": "esk-adl-02341",
     "arsivSoruId": "ADL_02341",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -208,18 +211,19 @@
       "Sanık",
       "Müdafi",
       "Vekil",
-      "Toplu suç faili"
+      "Toplu suç faili",
+      "Katılan"
     ],
     "aciklama": "CMK m. 2/1-(i)’ye göre malen sorumlu, yargılama konusu işin hükme bağlanması ve kesinleşmesinden sonra maddî ve malî sorumluluk taşıyarak hükmün sonuçlarından etkilenecek veya bunlara katlanacak kişidir; şüpheli ve sanık suç şüphesi altındaki kişilerdir."
   },
   {
     "id": "esk-adl-02342",
     "arsivSoruId": "ADL_02342",
-    "guven": 94,
+    "guven": 88,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -231,7 +235,7 @@
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "3. Fiilin pek az önce işlendiğini gösteren eşya veya delille yakalanan kimsenin işlediği suçu,",
+    "mevzuatAlinti": "k) Toplu suç: Aralarında iştirak iradesi bulunmasa da üç veya daha fazla kişi tarafından işlenen suçu,",
     "soru": "5271 sayılı CMK m. 2 uyarınca bir suçun “toplu suç” sayılması için aranan ölçüt bakımından **aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
       "Fail sayısı en az üç olmalıdır; failler arasında iştirak iradesi bulunması şart değildir."
@@ -242,18 +246,18 @@
       "Suçun işlenmesinden sonra delillerin gizlenmiş olması gerekir.",
       "Failler arasında önceden kurulmuş bir iştirak iradesi zorunludur.",
       "Suç, aynı mahkemede birden fazla sanık hakkında görülmelidir.",
-      "Suçun yalnızca iki fail tarafından birlikte işlenmesi yeterlidir."
+      "Suçun iki fail tarafından iştirak iradesiyle işlenmesi yeterlidir."
     ],
     "aciklama": "CMK m. 2/1-(k)’ye göre toplu suç, aralarında iştirak iradesi bulunmasa da üç veya daha fazla kişi tarafından işlenen suçtur. Birden fazla suç veya birden fazla sanık bağlantı kavramıyla (m. 8) ilgilidir."
   },
   {
     "id": "esk-adl-02343",
     "arsivSoruId": "ADL_02343",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -269,7 +273,8 @@
     "soru": "5271 sayılı CMK m. 2’ye göre bir polis memuru olayla karşılaşmıştır. **Aşağıdaki durumların hangisinde ortada “suçüstü” hâli vardır?**",
     "dogru": [
       "Hırsızlık fiili devam ederken failin üzerine gidilmesi",
-      "Fiilin pek az önce işlendiğini gösteren eşya ile yakalanan kişinin suçu"
+      "Fiilin pek az önce işlendiğini gösteren eşya ile yakalanan kişinin suçu",
+      "Henüz işlenmiş olan fiil üzerine suçtan zarar gören tarafından takip edilerek yakalanan kişinin suçu"
     ],
     "yanlis": [
       "Hükmün kesinleşmesinden aylar sonra ortaya çıkan başka bir fiil",
@@ -283,11 +288,11 @@
   {
     "id": "esk-adl-02344",
     "arsivSoruId": "ADL_02344",
-    "guven": 94,
+    "guven": 92,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 2",
@@ -299,11 +304,12 @@
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "k) Toplu suç: Aralarında iştirak iradesi bulunmasa da üç veya daha fazla kişi tarafından işlenen suçu,",
+    "mevzuatAlinti": "l) Disiplin hapsi: Kısmî bir düzeni korumak amacıyla yaptırım altına alınmış olan fiil dolayısıyla verilen, seçenek yaptırımlara çevrilemeyen, önödeme uygulanamayan, tekerrüre esas olmayan, şartla salıverilme hükümleri uygulanamayan, ertelenemeyen ve adlî sicil kayıtlarına geçirilmeyen hapsi,",
     "soru": "5271 sayılı CMK m. 2’de tanımlanan disiplin hapsiyle ilgili **aşağıdaki özelliklerden hangisi __doğrudur__?**",
     "dogru": [
       "Ertelenemez.",
-      "Adlî sicil kayıtlarına geçirilmez."
+      "Adlî sicil kayıtlarına geçirilmez.",
+      "Seçenek yaptırımlara çevrilemez."
     ],
     "yanlis": [
       "Seçenek yaptırımlara çevrilebilir.",
@@ -317,11 +323,11 @@
   {
     "id": "esk-adl-02345",
     "arsivSoruId": "ADL_02345",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 8",
@@ -345,16 +351,16 @@
       "II ve III",
       "I, II ve III"
     ],
-    "aciklama": "CMK m. 8/1’e göre bir kişinin birden fazla suçtan sanık olması veya bir suçta birden fazla sanık bulunması bağlantıdır. Mağdur sayısı bağlantı doğurmaz; III. durum yanlıştır."
+    "aciklama": "CMK m. 8/1’e göre bir kişinin birden fazla suçtan sanık olması veya bir suçta her ne sıfatla olursa olsun birden fazla sanık bulunması hâlinde bağlantı var sayılır. Aynı suçta birden fazla mağdurun bulunması tek başına bağlantı sebebi değildir; III. durum yanlıştır."
   },
   {
     "id": "esk-adl-02346",
     "arsivSoruId": "ADL_02346",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 8",
@@ -369,7 +375,8 @@
     "soru": "5271 sayılı CMK m. 8’e göre suçun işlenmesinden sonra gerçekleşen bazı fiiller de bağlantılı suç sayılır. **Aşağıdakilerden hangisi bu fiillerdendir?**",
     "dogru": [
       "Suç delillerini gizleme",
-      "Suçluyu kayırma"
+      "Suçluyu kayırma",
+      "Suç delillerini yok etme veya değiştirme"
     ],
     "yanlis": [
       "Suçtan zarar görenin şikâyetinden vazgeçmesi",
@@ -383,11 +390,11 @@
   {
     "id": "esk-adl-02347",
     "arsivSoruId": "ADL_02347",
-    "guven": 94,
+    "guven": 99,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 9",
@@ -405,7 +412,7 @@
     ],
     "yanlis": [
       "Birleştirilerek düşük görevli mahkemede dava açılabilir.",
-      "Yalnız sanığın yerleşim yeri mahkemesinde birleştirilerek açılabilir.",
+      "Sanığın yerleşim yeri asliye ceza mahkemesinde birleştirilerek açılabilir.",
       "Her suç için ayrı ayrı açılması zorunludur; birleştirme yapılamaz.",
       "Cumhuriyet savcısının takdirine göre görevsiz mahkemede açılabilir.",
       "Sulh ceza hâkimliğinde birleştirilerek açılabilir."
@@ -415,11 +422,11 @@
   {
     "id": "esk-adl-02348",
     "arsivSoruId": "ADL_02348",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 10",
@@ -440,18 +447,19 @@
       "Kolluk amiri",
       "Sanığın müdafii",
       "Adalet Bakanlığı",
-      "Yargıtay Cumhuriyet Başsavcılığı"
+      "Yargıtay Cumhuriyet Başsavcılığı",
+      "Alt dereceli mahkeme"
     ],
     "aciklama": "CMK m. 10/1’e göre kovuşturma evresinin her aşamasında bağlantılı davaların birleştirilmesine veya ayrılmasına yüksek görevli mahkemece karar verilebilir."
   },
   {
     "id": "esk-adl-02349",
     "arsivSoruId": "ADL_02349",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 10",
@@ -472,18 +480,19 @@
       "Daha hafif suça ilişkin yargılama usulü",
       "Sanığın seçeceği yargılama usulü",
       "Her davanın kendi yargılama usulü ayrı ayrı",
-      "Cumhuriyet savcısının belirleyeceği yargılama usulü"
+      "Cumhuriyet savcısının belirleyeceği yargılama usulü",
+      "Ağır cezayı gerektiren suç dışındaki davalarda uygulanan usul"
     ],
     "aciklama": "CMK m. 10/2’ye göre birleştirilen davalarda, bu davaları gören mahkemenin tâbi olduğu yargılama usulü uygulanır."
   },
   {
     "id": "esk-adl-02350",
     "arsivSoruId": "ADL_02350",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 10",
@@ -504,7 +513,8 @@
       "Yetkili başka yer mahkemesinde",
       "Soruşturma evresine dönülerek Cumhuriyet başsavcılığında",
       "Yargıtayın belirleyeceği mahkemede",
-      "Alt derece mahkemesinde"
+      "Alt derece mahkemesinde",
+      "Bölge adliye mahkemesinin belirleyeceği mahkemede"
     ],
     "aciklama": "CMK m. 10/3’e göre işin esasına girdikten sonra ayrılan davalara aynı mahkemede devam olunur."
   },
@@ -515,11 +525,11 @@
       "ADL_02351",
       "ADL_02352"
     ],
-    "guven": 94,
+    "guven": 93,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 11",
@@ -536,22 +546,22 @@
       "Davaların birlikte bakılıp hükme bağlanması için birleştirilmesine karar verebilir."
     ],
     "yanlis": [
-      "Birleştirme yalnızca m. 8’deki bağlantı türleri varsa mümkündür; bu nedenle birleştiremez.",
-      "Davaları yalnızca Cumhuriyet savcısının istemi üzerine birleştirebilir.",
+      "Geniş bağlantı sebebiyle birleştirme m. 8’deki türlerle sınırlı olduğundan davaları birleştiremez.",
+      "Davaları ancak Cumhuriyet savcısının yazılı istemi üzerine birleştirebilir.",
       "Davaları ancak hüküm kesinleştikten sonra birleştirebilir.",
       "Birleştirme için Yargıtayın önceden izin vermesi şarttır.",
-      "Birleştirme yalnızca sanıkların tümünün yazılı rızasıyla yapılabilir."
+      "Birleştirme kararı sanıkların tümünün yazılı rızası alınarak verilebilir."
     ],
     "aciklama": "CMK m. 11’e göre mahkeme, bakmakta olduğu davalar arasında bağlantı görürse, bu bağlantı m. 8’deki türden olmasa bile davaları birleştirebilir. Birleştirmeyi m. 8 hâlleriyle sınırlamak yanlıştır."
   },
   {
     "id": "esk-adl-02353",
     "arsivSoruId": "ADL_02353",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "kolay",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 12",
@@ -572,7 +582,8 @@
       "Mağdurun yerleşim yeri mahkemesi",
       "Sanığın yerleşim yeri mahkemesi",
       "İlk usul işleminin yapıldığı yer mahkemesi",
-      "Şüpheli veya sanığın Türkiye’deki son adresinin bulunduğu yer mahkemesi"
+      "Şüpheli veya sanığın Türkiye’deki son adresinin bulunduğu yer mahkemesi",
+      "İddianamenin düzenlendiği yer mahkemesi"
     ],
     "aciklama": "CMK m. 12/1’e göre yetki kural olarak suçun işlendiği yer mahkemesine aittir. Yakalandığı yer, yerleşim yeri, son adres ve ilk usul işlemi yeri ancak suçun işlendiği yer belli değilse devreye girer (m. 13)."
   },
@@ -584,11 +595,11 @@
       "ADL_02355",
       "ADL_02356"
     ],
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 12",
@@ -612,7 +623,7 @@
       "II ve III",
       "I, II ve III"
     ],
-    "aciklama": "CMK m. 12/2’ye göre zincirleme suçlarda ilk suçun değil son suçun işlendiği yer mahkemesi yetkilidir; III. önerme yanlıştır. Teşebbüste son icra hareketi ve kesintisiz suçta kesintinin gerçekleştiği yer esas alınır."
+    "aciklama": "CMK m. 12/2 uyarınca teşebbüste son icra hareketinin yapıldığı, kesintisiz suçlarda kesintinin gerçekleştiği ve zincirleme suçlarda son suçun işlendiği yer mahkemesi yetkilidir; bu nedenle III. önerme yanlıştır."
   },
   {
     "id": "esk-adl-02357",
@@ -621,11 +632,11 @@
       "ADL_02357",
       "ADL_02358"
     ],
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 12",
@@ -646,18 +657,19 @@
       "Eserin ilk satın alındığı yer mahkemesi",
       "Yazarın doğum yeri mahkemesi",
       "Sanığın yakalandığı yer mahkemesi",
-      "Yayınevi sahibinin yerleşim yeri mahkemesi"
+      "Yayınevi sahibinin yerleşim yeri mahkemesi",
+      "Mağdurun yerleşim yeri mahkemesi"
     ],
     "aciklama": "CMK m. 12/3’e göre basılı eserle işlenen suçta yetki eserin yayım merkezi mahkemesine aittir; ancak suç yayım merkezi dışındaki baskıda meydana gelmişse eserin basıldığı yer mahkemesi de yetkilidir."
   },
   {
     "id": "esk-adl-02359",
     "arsivSoruId": "ADL_02359",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 12",
@@ -678,7 +690,8 @@
       "Bankanın merkezinin bulunduğu yer mahkemeleri",
       "Suçun ilk planlandığı yer mahkemeleri",
       "İlk ihbarın yapıldığı yer mahkemeleri",
-      "Sunucunun bulunduğu yer mahkemeleri"
+      "Sunucunun bulunduğu yer mahkemeleri",
+      "Şüphelinin yerleşim yeri mahkemeleri"
     ],
     "aciklama": "CMK m. 12/6’ya göre bilişim sistemlerinin, banka veya kredi kurumlarının ya da kartlarının araç olarak kullanılmasıyla işlenen suçlarda mağdurun yerleşim yeri mahkemeleri de yetkilidir."
   },
@@ -690,11 +703,11 @@
       "ADL_02361",
       "ADL_02362"
     ],
-    "guven": 94,
+    "guven": 97,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 13",
@@ -708,7 +721,7 @@
     "mevzuatAlinti": "Madde 13 – (1) Suçun işlendiği yer belli değilse, şüpheli veya sanığın yakalandığı yer, yakalanmamışsa yerleşim yeri mahkemesi yetkilidir. (2) Şüpheli veya sanığın Türkiye'de yerleşim yeri yoksa Türkiye'de en son adresinin bulunduğu yer mahkemesi yetkilidir. (3) Mahkemenin bu suretle de belirlenmesi olanağı yoksa, ilk usul işleminin yapıldığı yer mahkemesi yetkilidir.",
     "soru": "Suçun işlendiği yer belli değilse 5271 sayılı CMK m. 13’e göre yetkili mahkeme, - - - - ; bu mümkün değilse - - - - ; bununla da belirlenemiyorsa - - - - mahkemesidir. **Boşluklara __sırasıyla__ aşağıdakilerden hangisi gelmelidir?**",
     "dogru": [
-      "yakalama yeri (yakalanmamışsa yerleşim yeri) – Türkiye’deki son adres yeri – ilk usul işlemi yeri"
+      "yakalandığı veya yerleşim yeri – Türkiye’deki son adresi – ilk usul işlemi yeri"
     ],
     "yanlis": [
       "Türkiye’deki son adres yeri – yakalama yeri – ilk usul işlemi yeri",
@@ -726,11 +739,11 @@
       "ADL_02363",
       "ADL_02364"
     ],
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 14",
@@ -751,18 +764,19 @@
       "Adalet Bakanlığı – suçun işlendiği yere daha yakın yer mahkemesine",
       "Bölge adliye mahkemesi – mağdurun yerleşim yeri mahkemesine",
       "Yargıtay – Ankara mahkemelerine",
-      "Yargıtay Cumhuriyet Başsavcılığı – ilk usul işleminin yapıldığı yer mahkemesine"
+      "Yargıtay Cumhuriyet Başsavcılığı – ilk usul işleminin yapıldığı yer mahkemesine",
+      "Adalet Bakanlığı – ilk usul işleminin yapıldığı yer mahkemesine"
     ],
     "aciklama": "CMK m. 14/1’e göre yetki 13. maddenin birinci ve ikinci fıkralarına göre belirlenir; m. 14/2’ye göre Yargıtay, Cumhuriyet savcısı, şüpheli veya sanığın istemi üzerine suçun işlendiği yere daha yakın yer mahkemesine yetki verebilir."
   },
   {
     "id": "esk-adl-02365",
     "arsivSoruId": "ADL_02365",
-    "guven": 94,
+    "guven": 97,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 14",
@@ -782,7 +796,7 @@
       "Cumhuriyet savcısı tarafından doğrudan belirlenir.",
       "Adalet Bakanının resen vereceği kararla Ankara mahkemeleri yetkili olur.",
       "Yargıtay Cumhuriyet Başsavcısının resen kararıyla belirlenir.",
-      "Hâkimler ve Savcılar Kurulunun kararıyla belirlenir.",
+      "Adalet Bakanının istemi üzerine Hâkimler ve Savcılar Kurulu tarafından belirlenir.",
       "Mağdurun yerleşim yeri mahkemesi kendiliğinden yetkili olur."
     ],
     "aciklama": "CMK m. 14/3’e göre bu hâlde yetkili mahkeme, Adalet Bakanının istemi ve Yargıtay Cumhuriyet Başsavcısının başvurusu üzerine Yargıtay tarafından belirlenir."
@@ -790,11 +804,11 @@
   {
     "id": "esk-adl-02366",
     "arsivSoruId": "ADL_02366",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 14",
@@ -815,18 +829,19 @@
       "Suçun işlendiği yabancı ülke mahkemesi",
       "Görevlinin doğum yeri mahkemesi",
       "Türkiye’de ilk usul işleminin yapıldığı yer mahkemesi",
-      "Mağdurun yerleşim yeri mahkemesi"
+      "Mağdurun yerleşim yeri mahkemesi",
+      "Yargıtayın belirleyeceği yer mahkemesi"
     ],
     "aciklama": "CMK m. 14/4’e göre yabancı ülkelerde bulunup diplomatik bağışıklıktan yararlanan Türk kamu görevlilerinin işledikleri suçlardan dolayı yetkili mahkeme Ankara mahkemesidir."
   },
   {
     "id": "esk-adl-02367",
     "arsivSoruId": "ADL_02367",
-    "guven": 94,
+    "guven": 97,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 15",
@@ -847,18 +862,18 @@
       "Geminin son uğradığı yabancı limandaki mahkeme",
       "Kaptanın doğum yeri mahkemesi",
       "Gemi sahibinin yerleşim yeri mahkemesi",
-      "Ankara mahkemesi"
+      "Başkentte bulunan görevli asliye veya ağır ceza mahkemesi"
     ],
     "aciklama": "CMK m. 15/1’e göre Türk bayrağı taşıyan gemide veya böyle bir taşıt Türkiye dışında iken işlenen suçta geminin ilk uğradığı Türk limanındaki veya bağlama limanındaki mahkeme yetkilidir."
   },
   {
     "id": "esk-adl-02368",
     "arsivSoruId": "ADL_02368",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 15",
@@ -879,18 +894,19 @@
       "Taşıtın yapıldığı yer mahkemesi",
       "Taşıtın sahibinin yerleşim yeri mahkemesi",
       "Mağdurun doğum yeri mahkemesi",
-      "Yargıtayca sonradan seçilen mahkeme"
+      "Yargıtayca sonradan seçilen mahkeme",
+      "Taşıtın hareket ettiği ilk istasyon yer mahkemesi"
     ],
     "aciklama": "CMK m. 15/3’e göre ülke içinde deniz, hava veya demiryolu taşıtlarında ya da bu taşıtlarla işlenen suçlarda, bunların ilk ulaştığı yer mahkemesi de yetkilidir."
   },
   {
     "id": "esk-adl-02369",
     "arsivSoruId": "ADL_02369",
-    "guven": 94,
+    "guven": 90,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 15",
@@ -904,25 +920,25 @@
     "mevzuatAlinti": "(4) Çevreyi kirletme suçu, yabancı bayrağı taşıyan bir gemi tarafından Türk kara suları dışında işlendiği takdirde, suçun işlendiği yere en yakın veya geminin Türkiye'de ilk uğradığı limanın bulunduğu yer mahkemesi yetkilidir.",
     "soru": "Yabancı bayraklı bir gemi, Türk kara suları dışında çevreyi kirletme suçu işlemiştir. 5271 sayılı CMK m. 15’e göre **hangi mahkeme yetkilidir?**",
     "dogru": [
-      "Suçun işlendiği yere en yakın yer mahkemesi veya geminin Türkiye’de ilk uğradığı limanın bulunduğu yer mahkemesi"
+      "Suç yerine en yakın veya geminin Türkiye’de ilk uğradığı liman mahkemesi"
     ],
     "yanlis": [
       "Geminin bayrak devletinin mahkemesi",
       "Geminin bağlama limanının bulunduğu yer mahkemesi",
       "Geminin yapıldığı yer mahkemesi",
       "Gemi sahibinin yerleşim yeri mahkemesi",
-      "Yalnız Ankara mahkemesi"
+      "Yetkili başkent mahkemesi olarak Ankara mahkemesi"
     ],
     "aciklama": "CMK m. 15/4’e göre yabancı bayraklı gemi tarafından Türk kara suları dışında işlenen çevreyi kirletme suçunda suçun işlendiği yere en yakın veya geminin Türkiye’de ilk uğradığı limanın bulunduğu yer mahkemesi yetkilidir."
   },
   {
     "id": "esk-adl-02370",
     "arsivSoruId": "ADL_02370",
-    "guven": 94,
+    "guven": 90,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 16",
@@ -939,22 +955,22 @@
       "Yetkili mahkemelerden herhangi birinde birleştirilerek görülebilir."
     ],
     "yanlis": [
-      "Yalnız sanığın seçtiği mahkemede birleştirilerek görülebilir.",
-      "Yalnız ilk suçun işlendiği yer mahkemesinde görülebilir.",
-      "Yalnız Yargıtayda birleştirilerek görülebilir.",
+      "Sanığın seçtiği mahkemede birleştirilerek görülebilir.",
+      "İlk suçun işlendiği yer mahkemesinde birleştirilerek görülebilir.",
+      "Yargıtayda birleştirilerek görülebilir.",
       "Her durumda ayrı ayrı görülmek zorundadır.",
-      "Yalnız son açılan davanın mahkemesinde görülebilir."
+      "Son açılan davanın mahkemesinde birleştirilerek görülebilir."
     ],
     "aciklama": "CMK m. 16/1’e göre her biri değişik mahkemelerin yetkisi içinde bulunan bağlantılı ceza davaları, yetkili mahkemelerden herhangi birinde birleştirilerek görülebilir."
   },
   {
     "id": "esk-adl-02371",
     "arsivSoruId": "ADL_02371",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 16",
@@ -975,18 +991,19 @@
       "Cumhuriyet savcılarının istemlerine uygun olmak koşuluyla – Adalet Bakanı",
       "müdafilerin ortak talebiyle – Yargıtay Cumhuriyet Başsavcısı",
       "mahkeme kalemlerinin uygun görmesiyle – ortak yüksek görevli mahkeme",
-      "Cumhuriyet savcılarının istemlerine uygun olmak koşuluyla – kolluk amiri"
+      "Cumhuriyet savcılarının istemlerine uygun olmak koşuluyla – kolluk amiri",
+      "Cumhuriyet savcılarının istemlerine uygun olmak koşuluyla – Yargıtay Cumhuriyet Başsavcısı"
     ],
     "aciklama": "CMK m. 16/2’ye göre birleştirme Cumhuriyet savcılarının istemlerine uygun olmak koşuluyla yapılabilir; m. 16/3’e göre uyuşulmazsa Cumhuriyet savcısı veya sanığın istemi üzerine ortak yüksek görevli mahkeme karar verir."
   },
   {
     "id": "esk-adl-02373",
     "arsivSoruId": "ADL_02373",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 19",
@@ -1007,18 +1024,19 @@
       "Adalet Bakanlığı",
       "Sanığın müdafii",
       "İlk usul işlemini yapan mahkeme",
-      "Hâkimler ve Savcılar Kurulu"
+      "Hâkimler ve Savcılar Kurulu",
+      "Bölge adliye mahkemesi Cumhuriyet başsavcılığı"
     ],
     "aciklama": "CMK m. 19/1’e göre yetkili mahkeme hukukî veya fiilî sebeplerle görevini yerine getiremezse yüksek görevli mahkeme, davanın başka yerdeki aynı derecede bir mahkemeye nakline karar verir."
   },
   {
     "id": "esk-adl-02374",
     "arsivSoruId": "ADL_02374",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 19",
@@ -1039,18 +1057,19 @@
       "İçişleri Bakanı",
       "Cumhuriyet başsavcısı",
       "Mahkeme başkanı",
-      "Sanık veya müdafii"
+      "Sanık veya müdafii",
+      "Hâkimler ve Savcılar Kurulu"
     ],
     "aciklama": "CMK m. 19/2’ye göre kamu güvenliği için tehlike varsa davanın naklini Adalet Bakanı Yargıtaydan ister."
   },
   {
     "id": "esk-adl-02375",
     "arsivSoruId": "ADL_02375",
-    "guven": 94,
+    "guven": 93,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 19",
@@ -1068,22 +1087,22 @@
       "Karara karşı itiraz yolu açıktır."
     ],
     "yanlis": [
-      "Duruşma yalnız komşu ildeki mahkeme binasında yapılabilir.",
+      "Duruşma komşu ildeki mahkeme binasında da yapılabilir.",
       "Karar kesindir, itiraz yolu kapalıdır.",
       "Duruşma ancak Yargıtay kararıyla başka yerde yapılabilir.",
-      "Karar yalnızca Adalet Bakanının istemiyle verilebilir.",
-      "Karara karşı yalnız temyiz yolu açıktır."
+      "Karar Adalet Bakanının istemi üzerine verilebilir.",
+      "Karara karşı istinaf veya temyiz yolu açıktır."
     ],
     "aciklama": "CMK m. 19/3’e göre mahkeme, fiilî sebepler veya güvenlik gerekçesiyle duruşmanın il sınırları içinde başka bir yerde yapılmasına karar verebilir ve bu karara karşı itiraz yolu açıktır."
   },
   {
     "id": "esk-adl-02376",
     "arsivSoruId": "ADL_02376",
-    "guven": 94,
+    "guven": 97,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 20, 7",
@@ -1107,20 +1126,20 @@
     "yanlis": [
       "İşlemler, yetkisizlik nedeniyle kendiliğinden hükümsüzdür.",
       "İşlemler, yenilenmesi mümkün olmayanlar dışında hükümsüz sayılır.",
-      "İşlemler yalnız sanığın istemi hâlinde geçerli olur.",
+      "İşlemler sanığın açık istemi hâlinde geçerli sayılır.",
       "İşlemler ancak Cumhuriyet savcısı onaylarsa geçerli olur.",
-      "İşlemler yalnız kanun yolu aşamasında geçerli hâle gelir."
+      "İşlemler ancak kanun yolu aşamasında onanırsa geçerli olur."
     ],
     "aciklama": "CMK m. 20’ye göre yetkili olmayan mahkemenin işlemleri sadece yetkisizlik nedeniyle hükümsüz sayılmaz. “Yenilenmesi mümkün olmayanlar dışında hükümsüzlük” kuralı ise görevli olmayan mahkeme için geçerlidir (m. 7)."
   },
   {
     "id": "esk-adl-02377",
     "arsivSoruId": "ADL_02377",
-    "guven": 94,
+    "guven": 90,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 21",
@@ -1138,10 +1157,10 @@
     ],
     "yanlis": [
       "Türkiye’nin her yerinde gerekli işlemleri yapar.",
-      "Yalnızca hüküm kurar.",
-      "Yalnızca kanun yolu incelemesi yapar.",
-      "Hiçbir işlem yapamaz; dosyayı yetkili mahkemeye gönderir.",
-      "Yalnızca tutuklama kararı verir."
+      "Esasa ilişkin hüküm kurar.",
+      "Kanun yolu incelemesi yapar.",
+      "İşlem yapmaksızın dosyayı yetkili mahkemeye gönderir.",
+      "Sadece tutuklama kararı vermekle yetinir."
     ],
     "aciklama": "CMK m. 21’e göre hâkim veya mahkeme yetkili olmasa bile gecikmesinde sakınca bulunan hâllerde yargı çevresi içerisinde gerekli işlemleri yapar."
   },
@@ -1152,11 +1171,11 @@
       "ADL_02378",
       "ADL_02379"
     ],
-    "guven": 94,
+    "guven": 93,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 33",
@@ -1174,9 +1193,9 @@
     ],
     "yanlis": [
       "Cumhuriyet savcısının yazılı veya sözlü görüşü alındıktan – Cumhuriyet savcısı, müdafi, vekil ve diğer ilgililer dinlendikten",
-      "yalnızca sanık dinlendikten – Cumhuriyet savcısının yazılı veya sözlü görüşü alındıktan",
-      "Cumhuriyet savcısı, hazır bulunan müdafi, vekil ve diğer ilgililer dinlendikten – hiçbir görüş alınmadan",
-      "yalnızca Cumhuriyet savcısının görüşü alındıktan – müdafiin yazılı görüşü alındıktan",
+      "sanık ve müdafi dinlendikten – Cumhuriyet savcısının yazılı veya sözlü görüşü alındıktan",
+      "Cumhuriyet savcısı, hazır bulunan müdafi, vekil ve diğer ilgililer dinlendikten – ilgililerin görüşü alınmadan",
+      "Cumhuriyet savcısının görüşü alındıktan – müdafiin yazılı görüşü alındıktan",
       "mahkeme kaleminin görüşü alındıktan – kolluk amirinin onayı alındıktan"
     ],
     "aciklama": "CMK m. 33/1’e göre duruşmada verilecek kararlar savcı, hazır müdafi, vekil ve diğer ilgililer dinlendikten sonra; duruşma dışındaki kararlar yalnızca Cumhuriyet savcısının yazılı veya sözlü görüşü alındıktan sonra verilir."
@@ -1184,11 +1203,11 @@
   {
     "id": "esk-adl-02380",
     "arsivSoruId": "ADL_02380",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 34",
@@ -1210,18 +1229,19 @@
       "II ve IV",
       "III ve IV",
       "I, II ve IV",
-      "I ve II"
+      "I ve II",
+      "II, III ve IV"
     ],
     "aciklama": "CMK m. 34’e göre hâkim ve mahkemelerin her türlü kararı karşı oy dahil gerekçeli yazılır, karşı oylar örneklerde gösterilir ve kanun yolu bilgisi belirtilir. IV. önerme yanlıştır; gerekçe yalnız hükümlerle sınırlı değildir."
   },
   {
     "id": "esk-adl-02372",
     "arsivSoruId": "ADL_02372",
-    "guven": 94,
+    "guven": 100,
     "kanun": "5271",
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "zor",
-    "tur": "arsivden-uyarlanmis",
+    "tur": "cikmis-benzeri",
     "kaynakTuru": "ozgun",
     "surum": "2026-12-05",
     "madde": "5271 s.K. m. 18, 17",
@@ -1246,7 +1266,8 @@
       "Savunma için son söz verilmeden önce",
       "Esas hakkındaki mütalaanın verilmesinden önce",
       "Tanıkların dinlenmesinden önce",
-      "Hükmün açıklanmasından önce"
+      "Hükmün açıklanmasından önce",
+      "İddianamenin okunmasından sonra"
     ],
     "aciklama": "CMK m. 18’e göre yetkisizlik iddiası ilk derece mahkemelerinde sanığın sorgusundan önce bildirilir; bu aşamadan sonra iddiada bulunulamaz ve mahkeme de re’sen karar veremez. “Her aşamada ileri sürülebilir” ifadesi yanlıştır."
   }

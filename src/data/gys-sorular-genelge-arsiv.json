@@ -13,7 +13,8 @@
       "Doğrudan Bakanlığa gönderilerek",
       "Bölge adliye mahkemesi başkanlığı aracılığıyla",
       "Hâkimler ve Savcılar Kurulu aracılığıyla",
-      "Baro başkanlığı aracılığıyla"
+      "Baro başkanlığı aracılığıyla",
+      "Bölge idare mahkemesi başkanlığı aracılığıyla gönderilerek"
     ],
     "kaynak": "Adalet Bakanlığı 25/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -24,7 +25,9 @@
         "kanun": "genelge",
         "madde": "25/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "25/1 No'lu Genelge m. 1: Merkez ve bağlı ilçe Cumhuriyet savcılarının Bakanlıkla olan yazışmalarının, aksi istenmedikçe mutlak surette bağlı bulundukları ağır ceza Cumhuriyet başsavcılığı aracı kılınmak suretiyle yapılması...",
+    "guven": 91
   },
   {
     "id": "gen-arsiv-25-1-002",
@@ -37,10 +40,10 @@
       "Adı, soyadı, unvanı, sicil numarası ve görev yeri"
     ],
     "yanlis": [
-      "Yalnızca adı ve soyadı",
-      "Yalnızca unvanı ve görev yeri",
+      "Adı, soyadı ve görev yeri",
+      "Adı, soyadı, unvanı ve sicil numarası",
       "Adı, soyadı ve T.C. kimlik numarası",
-      "Yalnızca sicil numarası"
+      "Unvanı, sicil numarası ve kurum kodu"
     ],
     "kaynak": "Adalet Bakanlığı 25/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -51,7 +54,9 @@
         "kanun": "genelge",
         "madde": "25/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "25/1 No'lu Genelge m. 1: ...yazıyı imzalayanın adı, soyadı, unvanı, sicil numarası ve görev yerinin belirtilmesi...",
+    "guven": 86
   },
   {
     "id": "gen-arsiv-25-1-003",
@@ -67,7 +72,8 @@
       "Doğrudan ilgili kurumla",
       "Bölge adliye mahkemesi aracılığıyla",
       "Ağır ceza mahkemesi aracılığıyla",
-      "Valilik aracılığıyla"
+      "Valilik aracılığıyla",
+      "Hâkimler ve Savcılar Kurulu aracılığıyla"
     ],
     "kaynak": "Adalet Bakanlığı 25/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -78,7 +84,9 @@
         "kanun": "genelge",
         "madde": "25/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "25/1 No'lu Genelge m. 4: Cumhurbaşkanlığı, Türkiye Büyük Millet Meclisi, Başbakanlık, Genelkurmay Başkanlığı ve diğer bakanlıklar ile uluslararası kurum ve kuruluşlarla yapılacak olan ve soruşturma kapsamı dışında kalan yazışmaların, Bakanlığımız aracı kılınmak suretiyle yerine getirilmesi...",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-25-1-004",
@@ -88,13 +96,13 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 25/1 No'lu Resmi Yazışmalar Genelgesi’ne göre, Bakanlıktan gönderilen yazılara ilişkin zarflar kim tarafından açılır?",
     "dogru": [
-      "Bizzat Cumhuriyet başsavcıları veya görevlendireceği bir Cumhuriyet savcısı tarafından ya da onların gözetiminde"
+      "Cumhuriyet başsavcısı, görevlendireceği Cumhuriyet savcısı veya gözetimlerinde"
     ],
     "yanlis": [
-      "Yalnızca yazı işleri müdürü tarafından",
-      "Yalnızca zabıt katibi tarafından",
-      "Yalnızca mübaşir tarafından",
-      "Yalnızca evrak memuru tarafından"
+      "Yazı işleri müdürü veya görevlendireceği kâtip tarafından",
+      "Nöbetçi zabıt kâtibi veya evrak memuru tarafından",
+      "Adalet komisyonu başkanı veya yazı işleri müdürünce",
+      "Bölge adliye mahkemesi başkanı veya görevli hâkimce"
     ],
     "kaynak": "Adalet Bakanlığı 25/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -105,7 +113,10 @@
         "kanun": "genelge",
         "madde": "25/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "25/1 No'lu Genelge m. 3: Bakanlıktan gönderilen yazılara ilişkin zarfların bizzat Cumhuriyet başsavcıları veya görevlendireceği bir Cumhuriyet savcısı tarafından ya da onların gözetimlerinde açılarak geliş tarihinin yazılması...",
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-25-1-005",
@@ -121,7 +132,8 @@
       "Adli Yargı Yazı İşleri Yönetmeliği",
       "Suç Eşyası Yönetmeliği",
       "Ceza İnfaz Kurumları Yönetmeliği",
-      "Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği"
+      "Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği",
+      "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri Yazı İşleri Yönetmeliği"
     ],
     "kaynak": "Adalet Bakanlığı 25/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -132,7 +144,9 @@
         "kanun": "genelge",
         "madde": "25/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "25/1 No'lu Genelge m. 2: Yazışmaların... 02/11/2004 tarihli ve 25658 sayılı Resmi Gazete'de yayımlanan “Resmi Yazışmalarda Uygulanacak Esas ve Usuller Hakkında Yönetmelik\" hükümlerine uygun olarak yapılması...",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-25-1-006",
@@ -148,7 +162,8 @@
       "Yargıtay Başkanlığına",
       "Danıştay Başkanlığına",
       "Hâkimler ve Savcılar Kuruluna",
-      "Cumhurbaşkanlığına"
+      "Cumhurbaşkanlığına",
+      "Adalet komisyonu başkanlığına"
     ],
     "kaynak": "Adalet Bakanlığı 25/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -159,7 +174,9 @@
         "kanun": "genelge",
         "madde": "25/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "25/1 No'lu Genelge: Türkiye Cumhuriyeti Anayasasının \"Hâkimlik ve savcılık mesleği\" kenar başlıklı 140 ıncı maddesinin altıncı fıkrasında; \"Hâkimler ve savcılar idari görevleri yönünden Adalet Bakanlığına bağlıdırlar.\"",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-27-001",
@@ -172,10 +189,10 @@
       "Kullanılamaz; CMK 180/5 ve 196/4 hükümleri saklıdır"
     ],
     "yanlis": [
-      "Mahkeme izni olmadan her zaman kullanılabilir",
-      "Yalnızca basın mensupları kullanabilir",
-      "Yalnızca avukatlar kullanabilir",
-      "Yalnızca kamuya açık duruşmalarda serbesttir"
+      "Duruşma başlamadan önce serbestçe kullanılabilir; sonra izne tabidir",
+      "Basın kartı bulunan gazeteciler tarafından kullanılabilir",
+      "Davaya katılan müdafi ve vekiller tarafından kullanılabilir",
+      "Aleniyet ilkesi gereği açık duruşmalarda kullanılabilir"
     ],
     "kaynak": "Adalet Bakanlığı 27 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -186,7 +203,10 @@
         "kanun": "genelge",
         "madde": "27"
       }
-    ]
+    ],
+    "mevzuatAlinti": "27 No'lu Genelge (CMK m. 183): 180 inci maddenin beşinci fıkrası ile 196'ncı maddenin dördüncü fıkrası hükmü saklı kalmak üzere, adliye binası içerisinde ve duruşma başladıktan sonra duruşma salonunda her türlü sesli veya görüntülü kayıt veya nakil olanağı sağlayan aletler kullanılamaz.",
+    "guven": 84,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-27-002",
@@ -202,7 +222,8 @@
       "Cumhuriyet savcısı",
       "Zabıt katibi",
       "Adliye güvenlik amiri",
-      "Baro temsilcisi"
+      "Baro temsilcisi",
+      "Adalet komisyonu başkanı"
     ],
     "kaynak": "Adalet Bakanlığı 27 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -213,7 +234,9 @@
         "kanun": "genelge",
         "madde": "27"
       }
-    ]
+    ],
+    "mevzuatAlinti": "27 No'lu Genelge (CMK m. 203/1): Duruşmanın düzeni, mahkeme başkanı veya hâkim tarafından sağlanır.",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-27-003",
@@ -223,13 +246,13 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 27 No'lu Adliyelerde ve Duruşmalarda Güvenlik ve Düzenin Sağlanması Genelgesi’ne göre, duruşmanın düzenini bozan kişi salondan çıkarılırken direnç gösterir veya karışıklıklara neden olursa ne yapılır?",
     "dogru": [
-      "Yakalanır ve hâkim veya mahkeme kararıyla, avukatlar hariç, derhâl dört güne kadar disiplin hapsine konulabilir"
+      "Yakalanır; avukatlar hariç derhâl dört güne kadar disiplin hapsine konulabilir"
     ],
     "yanlis": [
-      "Yalnızca uyarılır",
-      "Üç aya kadar hapis cezasına çevrilir",
-      "On güne kadar disiplin hapsine konulur",
-      "Yalnızca adli para cezası verilir"
+      "Tutanağa geçirilerek duruşma salonu dışına çıkarılmakla yetinilir",
+      "Cumhuriyet savcılığınca doğrudan üç aya kadar hapis cezası verilir",
+      "Yakalanır; avukatlar dâhil derhâl on güne kadar disiplin hapsine konulabilir",
+      "Hâkim kararıyla bin güne kadar adli para cezasına hükmolunur"
     ],
     "kaynak": "Adalet Bakanlığı 27 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -240,7 +263,10 @@
         "kanun": "genelge",
         "madde": "27"
       }
-    ]
+    ],
+    "mevzuatAlinti": "27 No'lu Genelge (CMK m. 203/3): Kişi dışarı çıkarılması sırasında direnç gösterir veya karışıklıklara neden olursa yakalanır ve hâkim veya mahkeme tarafından, avukatlar hariç, verilecek bir kararla derhâl dört güne kadar disiplin hapsine konulabilir.",
+    "guven": 80,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-27-004",
@@ -248,15 +274,15 @@
     "bolum": "genelge:arsiv",
     "seviye": "zor",
     "tur": "genelge",
-    "soru": "Adalet Bakanlığı 27 No'lu Adliyelerde ve Duruşmalarda Güvenlik ve Düzenin Sağlanması Genelgesi’ne göre, disiplin hapsi uygulaması hangi kişiler hakkında yapılmaz?",
+    "soru": "**Adalet Bakanlığı 27 No'lu Adliyelerde ve Duruşmalarda Güvenlik ve Düzenin Sağlanması Genelgesi’ne göre, disiplin hapsi uygulaması hangi kişiler hakkında __yapılmaz?__**",
     "dogru": [
       "Çocuklar ve avukatlar"
     ],
     "yanlis": [
-      "Yalnızca kadınlar",
-      "Yalnızca 65 yaşını dolduranlar",
-      "Yalnızca tanıklar",
-      "Yalnızca sanıklar"
+      "Tanıklar ve bilirkişiler",
+      "Sanıklar ve müştekiler",
+      "65 yaşını dolduranlar ve hamileler",
+      "Basın mensupları ve izleyiciler"
     ],
     "kaynak": "Adalet Bakanlığı 27 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -267,7 +293,10 @@
         "kanun": "genelge",
         "madde": "27"
       }
-    ]
+    ],
+    "mevzuatAlinti": "27 No'lu Genelge (CMK m. 203/3): ...avukatlar hariç, verilecek bir kararla derhâl dört güne kadar disiplin hapsine konulabilir. Ancak çocuklar hakkında disiplin hapsi uygulanmaz.",
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-27-005",
@@ -281,8 +310,8 @@
     ],
     "yanlis": [
       "Mahkemenin izniyle yayımlanabilir",
-      "Yalnızca yazılı basında yayımlanabilir",
-      "Yalnızca duruşma bittikten sonra yayımlanabilir",
+      "Kimlikler gizlenerek yazılı basında yayımlanabilir",
+      "Hüküm kesinleştikten sonra kamuoyuna açıklanabilir",
       "Taraflar isterse yayımlanabilir"
     ],
     "kaynak": "Adalet Bakanlığı 27 No'lu Genelge",
@@ -294,7 +323,9 @@
         "kanun": "genelge",
         "madde": "27"
       }
-    ]
+    ],
+    "mevzuatAlinti": "27 No'lu Genelge (CMK m. 187/2): Kapalı duruşmanın içeriği hiçbir iletişim aracıyla yayımlanamaz.",
+    "guven": 90
   },
   {
     "id": "gen-arsiv-27-006",
@@ -304,13 +335,13 @@
     "tur": "genelge",
     "soru": "Adalet Bakanlığı 27 No'lu Adliyelerde ve Duruşmalarda Güvenlik ve Düzenin Sağlanması Genelgesi’ne göre, duruşmalarda düzeni sağlamak için adliye binalarında hangi tedbirler alınır?",
     "dogru": [
-      "Bina içinde ve dışında gerekli güvenlik önlemleri alınır; düzeni bozan ve suç işleyenler hakkında kanuni işlemler yapılır"
+      "Bina içinde ve dışında güvenlik önlemleri alınır, suç işleyenlere kanuni işlem yapılır"
     ],
     "yanlis": [
-      "Yalnızca duruşma salonlarında önlem alınır",
-      "Güvenlik önlemi alınmaz",
-      "Yalnızca bina dışında önlem alınır",
-      "Yalnızca hâkimler için önlem alınır"
+      "Duruşma salonları içinde önlem alınır, bina dışı kolluğa bırakılır",
+      "Olay çıkması hâlinde duruşmaya ara verilerek tutanak tutulmakla yetinilir",
+      "Bina dış çevresinde önlem alınır, salon içi düzen taraflara bırakılır",
+      "Hâkim ve savcı katlarında önlem alınır, kalem birimleri kapsam dışı tutulur"
     ],
     "kaynak": "Adalet Bakanlığı 27 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -321,7 +352,10 @@
         "kanun": "genelge",
         "madde": "27"
       }
-    ]
+    ],
+    "mevzuatAlinti": "27 No'lu Genelge m. 1: Adliye binalarında meydana gelebilecek olayların önlenmesi amacıyla bina içinde ve dışında gerekli güvenlik önlemlerinin alınması, düzeni bozan ve suç işleyenler hakkında gereken kanuni işlemlerin yapılması...",
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-28-1-001",
@@ -334,10 +368,10 @@
       "Birincisi ocak ayında olmak üzere en az üç ayda bir; kuşku duyulduğunda derhâl"
     ],
     "yanlis": [
-      "Yılda bir",
-      "Altı ayda bir",
+      "Birincisi ocak ayında olmak üzere yılda bir kez; kuşku hâlinde ay sonunda",
+      "Ocak ve temmuz aylarında olmak üzere altı ayda bir kez",
       "Her ay",
-      "Yalnızca şikâyet olduğunda"
+      "Düzenli periyot olmaksızın yalnızca şikâyet veya ihbar üzerine"
     ],
     "kaynak": "Adalet Bakanlığı 28/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -348,7 +382,9 @@
         "kanun": "genelge",
         "madde": "28/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "28/1 No'lu Genelge m. 2: Mahkemeler kasa ve para hesabı ile icra ve iflas daireleri hesap ve işlemlerinin birincisi ocak ayında olmak üzere en az üç ayda bir düzenli aralıklarla, kuşku duyulduğunda ise derhal denetlenmesi...",
+    "guven": 85
   },
   {
     "id": "gen-arsiv-28-1-002",
@@ -363,8 +399,8 @@
     "yanlis": [
       "Hâkimin kıdem durumunun",
       "Personelin yıllık izin durumunun",
-      "Bina yaşının",
-      "Dosyaların boyutunun"
+      "Kasa defterlerinin fiziki cilt numarasının",
+      "Tahsilat makbuzlarının alfabetik sıralamasının"
     ],
     "kaynak": "Adalet Bakanlığı 28/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -375,7 +411,9 @@
         "kanun": "genelge",
         "madde": "28/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "28/1 No'lu Genelge m. 2: ...işlemlerin UYAP üzerinden yürütülüp yürütülmediğinin yapılacak denetimlerde dikkate alınması...",
+    "guven": 86
   },
   {
     "id": "gen-arsiv-28-1-003",
@@ -391,7 +429,8 @@
       "Yazı işleri müdürü tarafından",
       "Baro başkanı tarafından",
       "Mali işler müdürü tarafından",
-      "Bilgi işlem müdürü tarafından"
+      "Bilgi işlem müdürü tarafından",
+      "Adalet komisyonu başkanı tarafından"
     ],
     "kaynak": "Adalet Bakanlığı 28/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -402,7 +441,9 @@
         "kanun": "genelge",
         "madde": "28/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "28/1 No'lu Genelge m. 1: Cumhuriyet savcılığı kalem hizmetlerinin yerine getirilmesine ilişkin işlemler ile emanet daireleri ve adalet kütüphanelerinin Cumhuriyet savcısı tarafından yetkileri kapsamında uygun aralıklarla, kuşku duyulduğunda ise derhal denetlenmesi...",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-28-1-004",
@@ -418,7 +459,8 @@
       "Mahkeme başkanının denetiminde yazı işleri müdürlüğünce",
       "Kolluğun denetiminde muhafaza birimince",
       "Bölge adliye mahkemesi denetiminde kalem müdürlüğünce",
-      "Hâkimler ve Savcılar Kurulu denetiminde arşivce"
+      "Hâkimler ve Savcılar Kurulu denetiminde arşivce",
+      "Adalet komisyonunun sürekli denetimi altında emanet memurluğunca"
     ],
     "kaynak": "Adalet Bakanlığı 28/1 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -429,7 +471,9 @@
         "kanun": "genelge",
         "madde": "28/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "28/1 No'lu Genelge (Suç Eşyası Yön. m. 4/1): ...suç eşyası ile ilgili işlemlerin, Cumhuriyet başsavcılığının sürekli gözetim ve denetimi altında adalet emanet dairesince yürütüleceği belirtilmiştir.",
+    "guven": 92
   },
   {
     "id": "gen-arsiv-28-1-005",
@@ -442,9 +486,9 @@
       "Yılda en az bir kez; ayrıca sürekli denetim altındadır"
     ],
     "yanlis": [
-      "Beş yılda bir",
+      "Beş yılda en az bir kez; olağan dışı durumlarda savcı kararıyla",
       "Her ay",
-      "Yalnızca şikâyet üzerine",
+      "Belirli bir süre olmaksızın yalnızca şikâyet üzerine",
       "İki yılda bir"
     ],
     "kaynak": "Adalet Bakanlığı 28/1 No'lu Genelge",
@@ -456,7 +500,9 @@
         "kanun": "genelge",
         "madde": "28/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "28/1 No'lu Genelge (İİK Yön. m. 102): ...icra ve iflas dairelerinin Cumhuriyet savcılarınca yılda en az bir kez denetleneceği ve yine söz konusu dairelerin Cumhuriyet savcılarının da sürekli denetimi altında olduğu hususları düzenlenmiştir.",
+    "guven": 88
   },
   {
     "id": "gen-arsiv-28-1-006",
@@ -470,7 +516,7 @@
     ],
     "yanlis": [
       "Denetim sonlandırılır",
-      "Yalnızca bir sonraki denetim beklenir",
+      "Bir sonraki üç aylık denetim dönemine kadar beklenir",
       "Bakanlığa bildirilmeden dosya kapatılır",
       "İşlem olduğu gibi bırakılır"
     ],
@@ -483,7 +529,9 @@
         "kanun": "genelge",
         "madde": "28/1"
       }
-    ]
+    ],
+    "mevzuatAlinti": "28/1 No'lu Genelge m. 3: İlgili mevzuata aykırı olarak yapılan işlemlerin tespiti hâlinde, gereğine tevessül edilmesi...",
+    "guven": 94
   },
   {
     "id": "gen-arsiv-161-001",
@@ -496,10 +544,10 @@
       "UYAP ortamında usulüne uygun ve eksiksiz bir şekilde"
     ],
     "yanlis": [
-      "Yalnızca fiziki ortamda",
+      "Fiziki ortamda düzenlenip dosya içinde saklanır",
       "KİHBİ sisteminde",
-      "Yalnızca kolluk sisteminde",
-      "Yalnızca el yazısıyla"
+      "Kolluk birimlerinin kendi kayıt sisteminde düzenlenir",
+      "Matbu formlar üzerine el yazısıyla doldurularak saklanır"
     ],
     "kaynak": "Adalet Bakanlığı 161 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -510,7 +558,10 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge m. 1: Genelge ekinde yer alan şüpheli-sanık karar takip formu, şüpheli veya sanık yakalama emri, hükümlü yakalama emri ve kaçaklar hakkındaki gıyabi tutuklama kararlarının UYAP ortamında usulüne uygun ve eksiksiz bir şekilde oluşturulması...",
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-161-002",
@@ -524,8 +575,8 @@
     ],
     "yanlis": [
       "Kararın aslının posta ile gönderilmesiyle",
-      "Yalnızca sözlü bildirimle",
-      "Yalnızca gazetede ilanla",
+      "İlgili kolluk birimine tutanakla sözlü bildirim yapılması suretiyle",
+      "Basın İlan Kurumu aracılığıyla ilan yapılması suretiyle",
       "Bakanlık aracılığıyla"
     ],
     "kaynak": "Adalet Bakanlığı 161 No'lu Genelge",
@@ -537,7 +588,10 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge m. 2: 5320 sayılı Kanunun 16 ncı maddesinde şüpheli ve sanıkla ilgili olarak verilen soruşturma ve kovuşturmayı sona erdiren kesinleşmiş kararların, soruşturmada görev alan kolluk birimlerine bildirilmesi zorunlu olduğundan, bu işlemin \"Şüpheli-Sanık Karar Takip Formu\" nun ilgili kolluğa gönderilmesi şeklinde yapılması...",
+    "guven": 81,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-161-003",
@@ -553,7 +607,8 @@
       "Yalnızca KİHBİ",
       "KİHBİ ve UYAP eşit değerde",
       "Fiziki dosya",
-      "Kolluk kayıtları"
+      "Kolluk kayıtları",
+      "POLNET ve KİHBİ ortaklaşa"
     ],
     "kaynak": "Adalet Bakanlığı 161 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -564,7 +619,9 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge m. 10: ...bu tarihten sonra çıkarılan yakalamalar için ise sadece UYAP'ın esas alınacak olması sebebiyle...",
+    "guven": 94
   },
   {
     "id": "gen-arsiv-161-004",
@@ -577,10 +634,10 @@
       "\"Suçun işlendiği yer\", \"nüfusa kayıtlı olunan yer\" ve \"ikâmet edilen yer\" kriterlerine göre"
     ],
     "yanlis": [
-      "Yalnızca suç türüne göre",
-      "Yalnızca hâkimin sicil numarasına göre",
-      "Yalnızca yakalama tarihine göre",
-      "Yalnızca mahkeme adına göre"
+      "Suç türü, ceza miktarı ve zamanaşımı süresi kriterlerine göre",
+      "Kararı veren mahkeme, hâkim sicili ve esas numarasına göre",
+      "Yakalama tarihi, infaz süresi ve kolluk birimi kriterlerine göre",
+      "Soruşturma numarası, iddianame tarihi ve suç niteliğine göre"
     ],
     "kaynak": "Adalet Bakanlığı 161 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -591,7 +648,10 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge m. 6: UYAP'a işlenen gıyabi tutuklama kararları ile yakalama emirlerinin \"suçun işlendiği yer\", \"nüfusa kayıtlı olunan yer\" ve \"ikâmet edilen yer\" kriterlerine göre takibinin ve sistem üzerinden arananlar raporu alınmak suretiyle denetiminin yapılması...",
+    "guven": 77,
+    "pasif": true
   },
   {
     "id": "gen-arsiv-161-005",
@@ -607,7 +667,8 @@
       "Esas mahkemesince kaldırılması beklenir",
       "Bir ay sonra kendiliğinden düşer",
       "Kolluğun kaldırması beklenir",
-      "Yeni bir talimat beklenir"
+      "Yeni bir talimat beklenir",
+      "Cumhuriyet başsavcılığının yazılı onayı üzerine kaldırılır"
     ],
     "kaynak": "Adalet Bakanlığı 161 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -618,7 +679,9 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge m. 7: Diğer mahkemelerden yazılan talimatlar ikmal edildikten sonra serbest bırakılması gereken şüpheli veya sanıklara ilişkin UYAP'ta bulunan gıyabi tutuklama müzekkereleri ile yakalama emirlerinin, talimatın ulaşmasını müteakiben esas mahkemesince kaldırılacağı düşünülmeksizin işlemi yapan adli makam tarafından derhal kaldırılarak mağduriyetlere sebebiyet verilmemesi...",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-161-006",
@@ -634,7 +697,8 @@
       "Sulh ceza hâkimi",
       "Ceza infaz kurumu müdürü",
       "Kolluk amiri",
-      "İnfaz hâkimi"
+      "İnfaz hâkimi",
+      "Hükmü veren mahkeme"
     ],
     "kaynak": "Adalet Bakanlığı 161 No'lu Genelge",
     "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
@@ -645,7 +709,9 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge (5275 s.K. m. 19): 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 19 uncu maddesinde; hükümlü hakkındaki hapis cezası veya güvenlik tedbirlerinin infazı için şartları oluştuğu takdirde Cumhuriyet savcısı tarafından yakalama emri çıkarılacağı...",
+    "guven": 95
   },
   {
     "id": "gen-arsiv-161-007",
@@ -653,7 +719,7 @@
     "bolum": "genelge:arsiv",
     "seviye": "orta",
     "tur": "genelge",
-    "soru": "Adalet Bakanlığı 161 No'lu Şüpheli-Sanık Karar Takip Formları Genelgesi’ne göre, kaçak hakkında yokluğunda tutuklama kararı verilebileceğini hangi kanun maddesi düzenler?",
+    "soru": "**Adalet Bakanlığı 161 No'lu Genelgesi ve CMK m. 248/5 uyarınca, kaçak hakkında yokluğunda tutuklama kararı verilmesine ilişkin aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
       "CMK m.248/5"
     ],
@@ -672,6 +738,8 @@
         "kanun": "genelge",
         "madde": "161"
       }
-    ]
+    ],
+    "mevzuatAlinti": "161 No'lu Genelge (CMK m. 248/5): Aynı Kanunun 90 ıncı maddesinde yakalama ve yakalanan kişi hakkında yapılacak işlemler, 248 inci maddesinin beşinci fıkrasında ise kaçak hakkında yokluğunda tutuklama kararı verilebileceği...",
+    "guven": 91
   }
 ]
