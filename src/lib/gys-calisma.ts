@@ -386,7 +386,7 @@ export function bekleyenHatalar(v: SinavVerisi, mevcut?: (id: string) => boolean
 
 export type HataDonemi = 'tumu' | 'gunluk' | 'haftalik' | 'aylik';
 
-function gunOnce(bugun: string, gun: number): string {
+export function gunOnce(bugun: string, gun: number): string {
   const d = new Date(`${bugun}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - gun);
   return d.toISOString().slice(0, 10);
@@ -472,6 +472,23 @@ export function gunSerisi(v: SinavVerisi, bugun: string, gun = 7): { tarih: stri
     const tarih = gunOnce(bugun, gun - 1 - i);
     return { tarih, ...(v.gunluk[tarih] ?? { cozum: 0, dogru: 0 }) };
   });
+}
+
+/** Bugün veya dün başlayarak geriye doğru kesintisiz soru çözülen gün sayısını (seri) döndürür. */
+export function gunlukSeri(v: SinavVerisi, bugun: string): number {
+  const bugunCozum = v.gunluk[bugun]?.cozum ?? 0;
+  let offset = bugunCozum > 0 ? 0 : 1;
+  let seri = 0;
+  while (offset < 3650) {
+    const t = gunOnce(bugun, offset);
+    if ((v.gunluk[t]?.cozum ?? 0) > 0) {
+      seri++;
+      offset++;
+    } else {
+      break;
+    }
+  }
+  return seri;
 }
 
 /** Son `gun` günün toplamı (bugün dahil). */

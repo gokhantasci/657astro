@@ -515,6 +515,39 @@ html[data-sub-tema="gys"][data-theme="dark"] .btn:not(.btn--quiet) { color: var(
   font-weight: 500;
   white-space: nowrap;
 }
+.gys-gun-plani { display: grid; gap: 10px; }
+.gys-gun-plani__ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.gys-seri-rozet {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gys-konu-soft);
+  color: var(--gys-konu);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.gys-gun-plani__butonlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.gys-plan-btn {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  padding: 12px 14px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.gys-plan-btn:hover { border-color: var(--gys-marka); background: var(--color-accent-soft); }
+.gys-plan-btn strong { font-size: var(--text-md); }
+.gys-plan-btn small { color: var(--color-muted); font-size: var(--text-xs); }
+.gys-madde-btn { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.gys-madde-kutu { max-inline-size: 720px; max-block-size: 86dvh; overflow-y: auto; display: grid; gap: 12px; }
+.gys-madde-fikralar { display: grid; gap: 10px; }
+.gys-madde-fikra { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--color-paper); border-inline-start: 3px solid var(--color-rule); line-height: 1.55; }
+.gys-madde-fikra.is-vurgu { border-inline-start-color: var(--gys-marka); background: var(--color-accent-soft); }
 .gys-konu-aramasi { display: grid; gap: 4px; margin-block: 0 16px; }
 .gys-konu-aramasi label { font-size: var(--text-sm); font-weight: 650; }
 .gys-konu-aramasi__alan { position: relative; }
