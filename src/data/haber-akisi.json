@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-08T14:41:24.553Z",
+ "kontrolTarihi": "2026-12-08T15:04:32.798Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -778,9 +778,9 @@
    "tur": "acm",
    "url": "https://denizli.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 18,
-   "taranan": 125,
-   "sayfa": 3
+   "adet": 19,
+   "taranan": 178,
+   "sayfa": 6
   },
   {
    "kaynak": "Personel",
@@ -1008,7 +1008,7 @@
    "tur": "acm",
    "url": "https://eskisehir.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 38,
+   "adet": 40,
    "taranan": 149,
    "sayfa": 3
   },
@@ -1288,7 +1288,7 @@
    "tur": "acm",
    "url": "https://kahramanmaras.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 13,
+   "adet": 14,
    "taranan": 95,
    "sayfa": 3
   },
@@ -1518,7 +1518,7 @@
    "tur": "acm",
    "url": "https://kutahya.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 16,
+   "adet": 17,
    "taranan": 94,
    "sayfa": 2
   },
@@ -1988,7 +1988,7 @@
    "tur": "acm",
    "url": "https://sebinkarahisar.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 14,
+   "adet": 15,
    "taranan": 67,
    "sayfa": 2
   },
@@ -1998,8 +1998,8 @@
    "tur": "acm",
    "url": "https://sirnak.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 10,
-   "taranan": 46,
+   "adet": 11,
+   "taranan": 47,
    "sayfa": 2
   },
   {
@@ -2303,6 +2303,19 @@
   },
   {
    "source": "Personel",
+   "institution": "DENİZLİ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-08",
+   "title": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı Sözleşmeli Personel Alım Sonuçları",
+   "url": "https://denizli.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-personel-alim-sonuclari",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
    "institution": "EDİRNE ADLİYESİ",
    "institutionType": "acm",
    "date": "2026-12-08",
@@ -2316,23 +2329,31 @@
    ]
   },
   {
-   "source": "HSK",
+   "source": "Personel",
+   "institution": "ESKİŞEHİR ADLİYESİ",
+   "institutionType": "acm",
    "date": "2026-12-08",
-   "title": "25.11.2026 Tarihli Adlî Yargı Kararnamesine İlişkin Yeniden İnceleme Taleplerinin Sonuçlarına Yönelik Duyuru",
-   "url": "https://hsk.gov.tr/25112026-tarihli-adl-yargi-kararnamesine-iliskin-yeniden-inceleme-taleplerinin-sonuclarina-yoneli",
+   "title": "2026 Yılı İcra İşleri Dairesi Başkanlığı Sözleşmeli İcra Katibi Alımı Sözlü Sınav Sonuç İlanı",
+   "url": "https://eskisehir.adalet.gov.tr/2026-yili-icra-isleri-dairesi-baskanligi-sozlesmeli-icra-katibi-alimi-sozlu-sinav-sonuc-ilani",
    "personel": true,
    "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
   },
   {
-   "source": "HSK",
+   "source": "Personel",
+   "institution": "ESKİŞEHİR ADLİYESİ",
+   "institutionType": "acm",
    "date": "2026-12-08",
-   "title": "25.11.2026 Tarihli İdari Yargı Kararnamesine İlişkin Yeniden İnceleme Taleplerinin Sonuçlarına Yönelik Duyuru",
-   "url": "https://hsk.gov.tr/25112026-tarihli-idari-yargi-kararnamesine-iliskin-yeniden-inceleme-taleplerinin-sonuclarina-yonel",
+   "title": "2026 Yılı İcra İşleri Dairesi Başkanlığı Sözleşmeli İcra Katibi Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://eskisehir.adalet.gov.tr/2026-yili-icra-isleri-dairesi-baskanligi-sozlesmeli-icra-katibi-sozlu-sinav-sonucu-sorgulama-ekrani",
    "personel": true,
    "tags": [
-    "Sonuç & İlan"
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
    ]
   },
   {
@@ -2391,6 +2412,47 @@
   },
   {
    "source": "Personel",
+   "institution": "KAHRAMANMARAŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-08",
+   "title": "2026 Sözleşmeli İcra Kâtibi Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://kahramanmaras.adalet.gov.tr/2026-sozlesmeli-icra-k-tibi-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KÜTAHYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-08",
+   "title": "ADALET BAKANLIĞI İCRA İŞLERİ DAİRESİ BAŞKANLIĞI SÖZLEŞMELİ İCRA KÂTİPLİĞİ POZİSYONUNDA SÖZLÜ SINAV NİHAİ BAŞARI SONUÇLARI",
+   "url": "https://kutahya.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-icra-k-tipligi-pozisyonunda-sozlu-sinav-n",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "ŞEBİNKARAHİSAR ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-08",
+   "title": "Şebinkarahisar Merkez Ve Mülhakat Adliyesi Sözleşmeli Zabıt Katibi, Mübaşir ve Hizmetli Alımı Sınavı Nihai Başarı Sonuçları",
+   "url": "https://sebinkarahisar.adalet.gov.tr/sebinkarahisar-merkez-ve-mulhakat-adliyesi-sozlesmeli-zabit-katibi-mubasir-ve-hizmetli-alimi-sinavi",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
    "institution": "ŞIRNAK ADLİYESİ",
    "institutionType": "acm",
    "date": "2026-12-08",
@@ -2401,6 +2463,20 @@
     "Personel Alımı",
     "Sınav & Mülakat",
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "ŞIRNAK ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-08",
+   "title": "ULUDERE, BEYTÜŞŞEBAP, İDİL VE SİLOPİ İCRA DAİRELERİ İÇİN SÖZLEŞMELİ İCRA KATİBİ SÖZLÜ SINAVI SONUCU",
+   "url": "https://sirnak.adalet.gov.tr/uludere-beytussebap-idil-ve-silopi-icra-daireleri-icin-sozlesmeli-icra-katibi-alimi-sozlu-sinavi-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
    ]
   },
   {
