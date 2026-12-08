@@ -19,6 +19,9 @@ const paketler = readdirSync(veriDizini).filter(ad => /^gys-sorular.*\.json$/.te
 const mevcut = paketler.flatMap(ad => jsonOku(new URL(ad, veriDizini)));
 const aktarilanlar = new Map(mevcut.filter(kayit => !kayit.pasif && kayit.arsivSoruId)
   .map(kayit => [kayit.arsivSoruId, kayit]));
+const aktarilanTekrarlar = new Map(mevcut.filter(kayit => kayit.pasif && kayit.arsivSoruId
+  && /(?:^|-)tekrar(?:-|$)|sistemde-tekrar/iu.test(String(kayit.pasifNeden || '')))
+  .map(kayit => [kayit.arsivSoruId, kayit]));
 const konular = new Map(icerik.veri.topics.map(konu => [konu.id, konu]));
 const profiller = new Map(Object.entries(icerik.veri.profiles));
 const eskiSorular = soru.veri.questions;
@@ -48,7 +51,11 @@ function arsivMaddeAtfi(cozum) {
   return { metin, maddeler };
 }
 
-const mevcutAnahtarlar = new Set(mevcut.flatMap(kayit => kayit.dogru.map(dogru => anahtar(kayit.soru, dogru))));
+// Pasif ham arşiv, "sistemde zaten var" sayılmaz. Yalnızca gerçekten
+// yayımlanabilir/onaylı kayıtlar tekrar kontrolüne girer.
+const mevcutAnahtarlar = new Set(mevcut
+  .filter(kayit => !kayit.pasif)
+  .flatMap(kayit => kayit.dogru.map(dogru => anahtar(kayit.soru, dogru))));
 const eskiBelirsizAlacakSorulari = [
   'ADL_03499', 'ADL_03500', 'ADL_03501', 'ADL_03514', 'ADL_03555', 'ADL_03561',
   'ADL_03570', 'ADL_03572', 'ADL_03591', 'ADL_03595', 'ADL_03611',
@@ -150,6 +157,14 @@ const kapsam = {
   adalet_sonim_yonetmeligi: ['6284:kadina-siddet'],
   adalet_6284_teknik_takip_yonetmeligi: ['6284:kadina-siddet'],
   adalet_63_sayili_cbk: ['63cbk:suctan-magdurlar'],
+  adalet_tck_birinci_kitap: ['5237:birinci-kitap'],
+  adalet_1136_onikinci_kisim: ['1136:adli-yardim'],
+  adalet_2828_dorduncu_bolum: ['2828:dorduncu-bolum'],
+  adalet_5510_madde_102_103: ['5510:idari-para-cezalari'],
+  adalet_tmk_baslangic_kisiler: ['4721:baslangic-kisiler'],
+  adalet_tmk_mulkiyet_683_687: ['4721:mulkiyet-683-687'],
+  adalet_3717_yol_gideri_tazminat: ['3717:yol-gideri-tazminat'],
+  adalet_ic_kontrol_on_mali_kontrol: ['5018:ic-kontrol-on-mali'],
 };
 
 const tekKanunluKonular = new Map([
@@ -163,6 +178,10 @@ const tekKanunluKonular = new Map([
   ['kanun_5393_belediye', '5393'], ['kanun_5302_il_ozel_idaresi', '5302'],
   ['kanun_5442_il_idaresi', '5442'], ['kanun_4982_bilgi_edinme', '4982'],
   ['kanun_3071_dilekce', '3071'], ['kanun_5070_elektronik_imza', '5070'],
+  ['adalet_tck_birinci_kitap', '5237'], ['adalet_1136_onikinci_kisim', '1136'],
+  ['adalet_2828_dorduncu_bolum', '2828'], ['adalet_5510_madde_102_103', '5510'],
+  ['adalet_tmk_baslangic_kisiler', '4721'], ['adalet_tmk_mulkiyet_683_687', '4721'],
+  ['adalet_3717_yol_gideri_tazminat', '3717'],
 ]);
 const tamYururlukKayitlari = new Map();
 const maddeBasliklari = new Map();
@@ -223,6 +242,7 @@ const adaylar = hazirlik.map(({ kayit, sorunlar, dogruAnahtari, bicimAnahtari })
   let durum = 'kaynak-ve-icerik-denetimi-bekliyor';
   if (aktarilanlar.has(kayit.id)) durum = 'aktif-havuza-aktarildi';
   else if (Object.hasOwn(guncelDayanaklaCelisen, kayit.id)) durum = 'guncel-mevzuatla-celisiyor';
+  else if (aktarilanTekrarlar.has(kayit.id)) durum = 'sistemde-tekrar';
   else if (sorunlar.includes('celiskili-arsiv-cevabi')) durum = 'celiskili-cevap';
   else if (ilk) durum = 'arsivde-tekrar';
   else if (mevcutAnahtarlar.has(dogruAnahtari)) durum = 'sistemde-tekrar';

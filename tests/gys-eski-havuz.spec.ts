@@ -59,3 +59,34 @@ test('denetlenen arşiv soruları aktif sınav havuzunda kendi bölümlerine ba�
   });
   expect(aktif.has('esk-adl-07386')).toBe(false);
 });
+
+test('ham eski havuz ve yapay seçenekler yayın paketine sızmaz', () => {
+  const ham: GysSoru[] = JSON.parse(readFileSync(new URL('../src/data/gys-sorular-eski-havuz-imported.json', import.meta.url), 'utf8'));
+  const paket: GysSoru[] = JSON.parse(readFileSync(new URL('../public/dosyalar/gys-sorular-havuz.json', import.meta.url), 'utf8'));
+  const paketKimlikleri = new Set(paket.map((soru) => soru.id));
+
+  expect(ham.length).toBeGreaterThan(10_000);
+  expect(ham.every((soru) => soru.pasif)).toBe(true);
+  expect(ham.some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
+
+  for (const soru of paket) {
+    for (const secenek of [...soru.dogru, ...soru.yanlis]) {
+      expect(secenek, soru.id).not.toMatch(/^(?:Yanlış|Diğer) seçenek \d+$/iu);
+    }
+  }
+});
+
+test('kanıtsız semantik cevap eşleştirmeleri karantinada kalır', () => {
+  const semantik: GysSoru[] = JSON.parse(readFileSync(new URL('../src/data/gys-sorular-kamusinav-semantik.json', import.meta.url), 'utf8'));
+  const paket: GysSoru[] = JSON.parse(readFileSync(new URL('../public/dosyalar/gys-sorular-havuz.json', import.meta.url), 'utf8'));
+  const paketKimlikleri = new Set(paket.map((soru) => soru.id));
+
+  expect(semantik).toHaveLength(585);
+  expect(semantik.every((soru) => soru.pasif)).toBe(true);
+  expect(semantik.every((soru) => Number(soru.guven) <= 70)).toBe(true);
+  expect(semantik.some((soru) => paketKimlikleri.has(soru.id))).toBe(false);
+
+  const hataliOrnek = semantik.find((soru) => soru.id === 'ks-sem-4590');
+  expect(hataliOrnek?.dogru).toContain('Kanuni hakim güvencesi');
+  expect(hataliOrnek?.pasifNeden).toBe('semantik-cevap-dogrulamasi-bekliyor');
+});

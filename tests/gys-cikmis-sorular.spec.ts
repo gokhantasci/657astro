@@ -65,7 +65,9 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
     for (const s of uyarlamalar) {
       expect(havuzKimlikleri.has(s.id), s.id).toBe(true);
       const calisma = s.kaynakSinav?.includes('çalışma soruları');
-      expect(s.tur, s.id).toBe(calisma ? 'calisma-uyarlanmis' : 'cikmis-uyarlanmis');
+      // Soru türü motorun geçerli "cikmis-benzeri" değerini kullanır;
+      // resmî çalışma / çıkmış sınav ayrımı kaynakTuru alanında korunur.
+      expect(s.tur, s.id).toBe('cikmis-benzeri');
       expect(s.kaynakTuru, s.id).toBe(calisma ? 'resmi-calisma' : 'cikmis-uyarlanmis');
       expect(['ortak:inkilap-guvenlik', 'ortak:turkce-yazisma', 'ortak:halkla-iliskiler']).toContain(s.bolum);
       expect(s.dogru, s.id).toHaveLength(1);
