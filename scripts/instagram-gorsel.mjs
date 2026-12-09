@@ -137,12 +137,21 @@ export async function haberOzetiGonderisi(v, bugun) {
   return gonderi(tarihTR(bugun), s);
 }
 
+// Büyük kart içi yüzde rakamının sağ kenardan taşmaması için karakter sayısına göre punto ölçeği
+const devYuzdeBoyut = (metin, baz = 240) => {
+  const n = String(metin).length;
+  if (n <= 4) return baz;
+  if (n === 5) return Math.min(baz, 210);
+  if (n === 6) return Math.min(baz, 182);
+  return Math.min(baz, 156);
+};
+
 // ---------- 6) Bedelli askerlik hikâyesi ----------
 export async function bedelliHikayesi(v, bugun) {
   temaUygula('bedelli:' + bugun);
-  const b = v.bedelli;
+  const b = v.bedelli, oranYazi = '%' + virgul(b.oran);
   let g = rozet(300, 'BEDELLİ ASKERLİK', C.altin, 360) + baslikSatirlari([`${ayDe(v.hedef)} bedelli`, 'askerlik bedeli artacak']);
-  g += kart(700, 640, t(120, 960, '%' + virgul(b.oran), 250) + t(120, 1050, 'artış bekleniyor', 70, C.kirmizi) + cizgi(1100)
+  g += kart(700, 640, t(120, 955, oranYazi, devYuzdeBoyut(oranYazi)) + t(120, 1050, 'artış bekleniyor', 70, C.kirmizi) + cizgi(1100)
     + altSatir(1170, 'Bugünkü bedel', tlf(b.mevcut)) + altSatir(1260, `${ayEtiket(v.hedef)} bedeli (tahmini)`, tlf(b.yeni), C.altin));
   g += t(56, 1440, 'Bedel, memur maaş katsayısıyla birlikte artar.', 30, C.soluk, 400) + t(56, 1485, `Artış oranı memur zammı görünümüne eşittir (${b.gosterge.toLocaleString('tr-TR')} gösterge).`, 30, C.soluk, 400);
   return hikaye(tarihTR(bugun), g, 'Hesaplama robotu: 657.com.tr');
@@ -151,9 +160,9 @@ export async function bedelliHikayesi(v, bugun) {
 // ---------- 7) Kira artış oranı hikâyesi ----------
 export async function kiraHikayesi(v, bugun) {
   temaUygula('kira:' + bugun);
-  const k = v.kira, ornek = 25000, oran = k.oran;
+  const k = v.kira, ornek = 25000, oran = k.oran, oranYazi = '%' + virgul(oran);
   let g = rozet(300, 'KİRA ARTIŞI', C.altin, 260) + baslikSatirlari([`${ayDe(k.donem)} yenilenen`, 'kiralarda artış sınırı']);
-  g += kart(700, 640, t(120, 960, '%' + virgul(oran), 250) + t(120, 1050, k.tahmini ? 'tahmini üst sınır' : 'üst sınır', 70, C.kirmizi) + cizgi(1100)
+  g += kart(700, 640, t(120, 955, oranYazi, devYuzdeBoyut(oranYazi)) + t(120, 1050, k.tahmini ? 'tahmini üst sınır' : 'üst sınır', 70, C.kirmizi) + cizgi(1100)
     + altSatir(1170, `${ornek.toLocaleString('tr-TR')} TL kira için artış`, tlf(ornek * oran / 100))
     + altSatir(1260, k.tahmini ? 'Yeni kira (tahmini)' : 'Yeni kira', tlf(ornek * (1 + oran / 100)), C.altin));
   if (k.resmiOnceki) g += t(56, 1440, `${ayDe(k.resmiOnceki.donem)} yenilenen kiralar için sınır: %${virgul(k.resmiOnceki.oran)} (resmî)`, 30, C.soluk, 400);
@@ -218,8 +227,10 @@ export async function personelHaberiGonderisi(h) {
   const adim = Math.round(boy * 1.24);
   const yBaslik = 374;
   s += baslikSatirlari(satir, yBaslik, boy, adim);
-  const acikTema = tema.ad === 'gazete-krem' || tema.ad === 'haber-beyaz';
-  const yayinRenk = acikTema ? '#15803d' : (tema.ad === 'son-dakika-kirmizi' ? '#fde047' : '#4ade80');
+  const acikTema = tema.ad === 'gazete-krem' || tema.ad === 'haber-beyaz' || tema.ad === 'kum-acik' || tema.ad === 'buz-mavi';
+  const yayinRenk = acikTema
+    ? '#15803d'
+    : (tema.ad === 'son-dakika-kirmizi' || tema.ad === 'bordo-manset' || tema.ad === 'zumrut-bulten' ? '#fde047' : '#4ade80');
   s += t(56, yBaslik + satir.length * adim + 4, 'Yayınlandı', boy, yayinRenk, 800, 'start', SERIF);
   let host = 'adalet.gov.tr';
   try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
