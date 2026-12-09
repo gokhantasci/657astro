@@ -1,17 +1,26 @@
 ---
-title: "UYAP Avukat Portal’a Yeni Özellikler: UDF’den PDF İndirme, Ön İncelemede e-Duruşma ve Otoparka Çekilme Bilgileri"
-description: "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü tarafından UYAP Avukat Portal’a UDF evrakını PDF indirme, e-imza sahiplerini görme, ön inceleme duruşmaları için e-Duruşma talebi ve icrada EGM araç sorgusu otoparka çekilme bilgileri eklendi."
+title: "UYAP Avukat Portal Güncellendi: 89 İhbarnamesi, SGK Yetkili Bilgisi ve SMS İptali"
+description: "UYAP Avukat Portal’a 89 ihbarnamesinde doğacak hak ve alacak seçeneği, SGK iş yeri yetkili bilgileri ve SMS aboneliğini çevrim içi iptal etme özelliği eklendi."
 date: "2026-11-28"
+updated: "2026-12-10"
 kategori: ["Haberler", "Adalet", "UYAP"]
-odakAnahtar: "uyap avukat portal’a yeni özellikler"
-hedefAnahtarlar: ["uyap avukat portal’a yeni özellikler", "uyap", "udf editörü"]
-etiketler: ["uyap", "udf editörü", "adalet bakanlığı"]
-kaynak: "https://uyap.gov.tr/uyap-avukat-portal-yeni-ozelliklerle-gelismeye-devam-ediyor"
+odakAnahtar: "uyap avukat portal güncellemesi"
+hedefAnahtarlar: ["uyap avukat portal güncellemesi", "89 ihbarnamesi", "sgk iş yeri sorgu"]
+etiketler: ["uyap", "avukat portal", "adalet bakanlığı"]
+kaynak: "https://uyap.gov.tr/uyap-avukat-portal-da-yeni-guncellemeler-hayata-gecirildi"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "UYAP Avukat Portal yeni özellikler ve icra sorgulama güncellemelerini temsil eden 657.com.tr kapak görseli"
 ---
 
-Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, **UYAP Avukat Portal** üzerinden yürütülen dava ve icra takip süreçlerini hızlandırmak amacıyla Kasım 2026 itibarıyla iki önemli yazılım güncellemesini devreye aldı. Güncellemelerle hem **evrak önizleme ve e-Duruşma** ekranları geliştirildi hem de icra dosyalarındaki **EGM araç sorgusu** kapsamı genişletildi.
+Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, **UYAP Avukat Portal**’da avukatların icra ve sorgulama işlemlerini kolaylaştıran yeni özellikleri 9 Aralık 2026 tarihinde duyurdu. Son güncellemeyle **89 ihbarnamesi talepleri**, **SGK iş yeri sorguları** ve **SMS Bilgi Sistemi abonelik işlemleri** geliştirildi.
+
+## 9 Aralık Güncellemesiyle Gelen Üç Yeni Özellik
+
+- **89 ihbarnamesine yeni kapsam seçeneği:** Banka 89/1 ve üçüncü şahıs 89 ihbarnamesi taleplerine **“Doğacak Hak ve Alacakları Dahil”** seçeneği eklendi. Böylece talebin yalnızca mevcut hak ve alacaklarla sınırlı kalmayıp doğacak hak ve alacakları da kapsaması portal üzerinden belirtilebiliyor.
+- **SGK iş yeri yetkili bilgileri:** SGK İş Yeri Sorgu sonuçlarına **“İş Yeri Yetkili Bilgileri”** alanı eklendi. Avukatlar, sorgulanan iş yerinin yetkili bilgilerine aynı sonuç ekranından ulaşabiliyor.
+- **SMS aboneliği portal üzerinden iptal edilebiliyor:** UYAP SMS Bilgi Sistemi aboneliğinin Avukat Portal üzerinden iptal edilmesi mümkün hâle getirildi.
+
+Bu üç özellik, UYAP’ın 7 ve 20 Kasım 2026 tarihlerinde duyurduğu evrak önizleme, e-Duruşma ve araç sorgulama yeniliklerine ek olarak kullanıma sunuldu.
 
 ## Evrak Önizleme, e-İmza ve Ön İncelemede e-Duruşma
 
@@ -38,5 +47,6 @@ UYAP Avukat Portal’ın evrak inceleme ve duruşma yönetimi ekranlarına eklen
 
 ## Resmî Kaynaklar
 
+- [UYAP Duyurusu: UYAP Avukat Portal’da Yeni Güncellemeler Hayata Geçirildi](https://uyap.gov.tr/uyap-avukat-portal-da-yeni-guncellemeler-hayata-gecirildi) (09.12.2026)
 - [UYAP Duyurusu: UYAP Avukat Portal Yeni Özelliklerle Gelişmeye Devam Ediyor](https://uyap.gov.tr/uyap-avukat-portal-yeni-ozelliklerle-gelismeye-devam-ediyor) (07.11.2026)
 - [UYAP Duyurusu: Otoparka Çekilme Bilgileri UYAP Avukat Portal’da](https://uyap.gov.tr/otoparka-cekilme-bilgileri-uyap-avukat-portal-da) (20.11.2026)
