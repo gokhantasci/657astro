@@ -159,6 +159,117 @@ Aşağıdaki sıralama, 2026 taban kelime verisi bulunan **130 adliyenin tamamı
 
 Anamur, Betüşşebap, Bitlis, Bolvadin, Cizre, Karşıyaka, Keşan, Kırıkhan, Midyat, Polatlı, Salihli, Silivri, Şırnak, Torbalı, Şebinkarahisar, Uludere.
 
+## 2026 KPSS Çağrı Eşikleri: 102 Adliyenin Tamamı
+
+2026 alımında KPSS çağrı eşiği verisi bulunan **102 adliyenin tamamı** aşağıdadır. P94 ortaöğretim, P93 önlisans, P3 lisans puan türünü gösterir. Kaynakta bir öğrenim düzeyi için değer bulunmuyorsa “-” kullanılmıştır.
+
+Eşikler çoğu adliyede 70 puana yakın kalırken en yüksek değerler ortaöğretimde **Bayburt 74,18**, önlisansta **Zonguldak 71,91**, lisansta **Trabzon 74,97** oldu. En az bir öğrenim düzeyinde 71 ve üzeri çağrı eşiği görülen 11 adliye Aydın, Bafra, Bayburt, Bolvadin, Erzurum, İnebolu, Kadirli, Tavşanlı, Trabzon, Turgutlu ve Zonguldak'tır.
+
+| Adliye | Ortaöğretim (P94) | Önlisans (P93) | Lisans (P3) |
+|---|---:|---:|---:|
+| Afyonkarahisar | 70,01 | 70,09 | 70,08 |
+| Ağrı | 70,00 | 70,00 | 70,00 |
+| Aksaray | 70,00 | 70,00 | 70,00 |
+| Akşehir | 70,17 | 70,07 | 70,17 |
+| Alanya | 70,13 | 70,01 | 70,07 |
+| Alaşehir | 70,01 | 70,30 | 70,01 |
+| Amasya | 70,46 | 70,04 | 70,33 |
+| Anamur | 70,00 | 70,08 | 70,02 |
+| Ankara | 70,01 | 70,00 | 70,00 |
+| Ankara Batı | 70,02 | 70,09 | 70,07 |
+| Antalya | 70,00 | 70,00 | 70,00 |
+| Ardahan | 70,32 | 70,02 | 70,15 |
+| Artvin | 70,01 | 70,05 | 70,07 |
+| Aydın | 71,90 | 70,98 | 71,83 |
+| Bafra | 70,95 | 71,17 | 70,07 |
+| Bakırköy | 70,00 | 70,00 | 70,00 |
+| Balıkesir | 70,05 | 70,01 | 70,02 |
+| Bandırma | 70,09 | 70,18 | - |
+| Bartın | 70,10 | 70,10 | 70,31 |
+| Batman | 70,03 | 70,00 | 70,01 |
+| Bayburt | 74,18 | 70,41 | 70,12 |
+| Bergama | 70,04 | 70,04 | - |
+| Beyşehir | 70,10 | 70,08 | 70,09 |
+| Biga | 70,29 | 70,64 | 70,56 |
+| Bilecik | 70,01 | 70,01 | - |
+| Bingöl | 70,05 | 70,07 | - |
+| Birecik | 70,00 | 70,00 | 70,00 |
+| Bismil | 70,32 | 70,67 | - |
+| Bitlis | 70,57 | 70,00 | 70,00 |
+| Bodrum | 70,00 | 70,00 | 70,00 |
+| Boğazlıyan | 70,09 | 70,57 | - |
+| Bolu | 70,00 | 70,19 | - |
+| Bolvadin | 70,23 | 71,15 | - |
+| Boyabat | 70,96 | 70,00 | 70,46 |
+| Burdur | 70,02 | 70,12 | - |
+| Burhaniye | 70,00 | 70,00 | 70,00 |
+| Bursa | 70,00 | 70,00 | 70,00 |
+| Ceyhan | 70,23 | 70,09 | - |
+| Cizre | 70,02 | 70,10 | - |
+| Çanakkale | 70,07 | 70,00 | 70,03 |
+| Çankırı | 70,02 | 70,20 | 70,11 |
+| Çarşamba | 70,45 | 70,12 | 70,12 |
+| Çerkezköy | 70,18 | 70,06 | 70,02 |
+| Çeşme | 70,00 | 70,05 | 70,01 |
+| Develi | 70,05 | 70,86 | 70,48 |
+| Dinar | 70,16 | 70,06 | 70,16 |
+| Diyarbakır | 70,00 | 70,01 | 70,02 |
+| Doğubeyazıt | 70,02 | 70,09 | 70,16 |
+| Dörtyol | 70,09 | 70,07 | 70,09 |
+| Düzce | 70,00 | 70,00 | 70,00 |
+| Edirne | 70,25 | 70,00 | 70,01 |
+| Elazığ | 70,14 | 70,00 | 70,00 |
+| Elbistan | 70,06 | 70,04 | 70,39 |
+| Elmalı | 70,00 | 70,00 | 70,00 |
+| Erbaa | 70,55 | 70,02 | 70,10 |
+| Erciş | 70,05 | 70,06 | 70,19 |
+| Ereğli | 70,13 | 70,05 | 70,43 |
+| Ergani | 70,16 | 70,68 | 70,03 |
+| Ermenek | 70,63 | 70,47 | 70,08 |
+| Erzincan | 70,05 | 70,09 | 70,00 |
+| Erzurum | 73,81 | 70,01 | 70,06 |
+| Eskişehir | 70,05 | 70,06 | 70,32 |
+| Fatsa | 70,33 | 70,36 | 70,21 |
+| Fethiye | 70,01 | 70,07 | 70,00 |
+| Gaziantep | 70,01 | 70,01 | 70,03 |
+| Gebze | 70,05 | 70,05 | - |
+| Giresun | 70,01 | 70,02 | - |
+| Gümüşhane | 70,22 | 70,94 | - |
+| Hakkari | 70,16 | 70,06 | 70,07 |
+| Hatay | 70,01 | 70,01 | 70,04 |
+| Hınıs | 70,13 | 70,19 | 70,05 |
+| Iğdır | 70,08 | 70,00 | 70,03 |
+| İnebolu | 71,12 | 70,25 | - |
+| İnegöl | 70,02 | 70,08 | 70,02 |
+| İskenderun | 70,00 | 70,00 | 70,00 |
+| İslahiye | 70,06 | 70,19 | 70,10 |
+| İstanbul Anadolu | 70,00 | 70,00 | 70,00 |
+| İzmir | 70,00 | 70,00 | 70,00 |
+| Kadirli | 70,19 | 71,52 | 70,73 |
+| Kahta | 70,18 | 70,80 | 70,40 |
+| Karabük | 70,00 | 70,00 | 70,00 |
+| Konya Ereğli | 70,19 | 70,10 | 70,01 |
+| Tarsus | 70,00 | 70,00 | 70,00 |
+| Tatvan | 70,36 | 70,86 | 70,48 |
+| Tavşanlı | 71,13 | 70,34 | 70,01 |
+| Tekirdağ | 70,04 | 70,01 | 70,03 |
+| Tokat | 70,00 | 70,09 | 70,07 |
+| Torbalı | 70,07 | 70,12 | 70,00 |
+| Trabzon | 72,71 | 71,87 | 74,97 |
+| Tunceli | 70,06 | 70,32 | 70,08 |
+| Turgutlu | 72,63 | 70,75 | 70,05 |
+| Uşak | 70,05 | 70,00 | 70,03 |
+| Ünye | 70,53 | 70,08 | 70,42 |
+| Van | 70,02 | 70,11 | 70,03 |
+| Vezirköprü | 70,29 | 70,05 | 70,12 |
+| Viranşehir | 70,90 | 70,00 | 70,00 |
+| Yalova | 70,10 | 70,27 | 70,19 |
+| Yalvaç | 70,43 | 70,06 | 70,26 |
+| Yozgat | 70,01 | 70,03 | 70,08 |
+| Yüksekova | 70,01 | 70,03 | 70,41 |
+| Zile | 70,69 | 70,16 | 70,01 |
+| Zonguldak | 70,60 | 71,91 | 71,96 |
+
 ## Tüm Adliyeler Tek Tabloda (177 adliye ve BAM)
 
 Kaynak sitenin adliye listesindeki 173 adliye ve bölge adliye mahkemesi ile verisi bulunan diğer komisyonlar alfabetik sıradadır. "-" işareti, o alım için kaynakta veri bulunmadığını gösterir. KPSS sütunu lise (P94) / önlisans (P93) / lisans (P3) taban puanlarıdır; "≈" kelime sayısının kaynaklarda farklı ya da tek kaynakta bulunduğunu belirtir. Yönetmelik gereği asgari eşik 3 dakikada 90 doğru kelimedir.
