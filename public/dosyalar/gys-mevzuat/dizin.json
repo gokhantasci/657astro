@@ -1,7 +1,7 @@
 {
   "guncelleme": "2026-12-05T12:33:40+03:00",
-  "toplamMevzuat": 45,
-  "toplamMadde": 4831,
+  "toplamMevzuat": 50,
+  "toplamMadde": 7678,
   "mevzuatlar": [
     {
       "kod": "bigm",
@@ -248,7 +248,8 @@
       "ad": "492 sayılı Harçlar Kanunu (Birinci ve Üçüncü Kısım)",
       "grup": "Alan · Yazı İşleri & Harç",
       "bolumler": [
-        "492:harclar"
+        "492:harclar",
+        "icra:vergi-harc"
       ],
       "maddeSayisi": 160,
       "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5"
@@ -475,6 +476,56 @@
       ],
       "maddeSayisi": 69,
       "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39656&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "kod": "2004",
+      "ad": "2004 sayılı İcra ve İflas Kanunu",
+      "grup": "İcra",
+      "bolumler": [
+        "icra:iik"
+      ],
+      "maddeSayisi": 494,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3"
+    },
+    {
+      "kod": "6102",
+      "ad": "6102 sayılı Türk Ticaret Kanunu",
+      "grup": "İcra",
+      "bolumler": [
+        "icra:ttk-tbk"
+      ],
+      "maddeSayisi": 1551,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "6098",
+      "ad": "6098 sayılı Türk Borçlar Kanunu",
+      "grup": "İcra",
+      "bolumler": [
+        "icra:ttk-tbk"
+      ],
+      "maddeSayisi": 643,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "488",
+      "ad": "488 sayılı Damga Vergisi Kanunu",
+      "grup": "İcra",
+      "bolumler": [
+        "icra:vergi-harc"
+      ],
+      "maddeSayisi": 45,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&MevzuatTur=1&MevzuatTertip=5"
+    },
+    {
+      "kod": "3065",
+      "ad": "3065 sayılı Katma Değer Vergisi Kanunu",
+      "grup": "İcra",
+      "bolumler": [
+        "icra:vergi-harc"
+      ],
+      "maddeSayisi": 114,
+      "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5"
     }
   ]
 }
