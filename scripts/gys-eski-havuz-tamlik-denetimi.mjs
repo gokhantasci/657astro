@@ -139,6 +139,11 @@ const sonuc = {
     cevapVeSecenekUretimiBekleyenKaynakKimligi: Math.max(0, sorular.length - sorularTxtAktifBagli.size),
     tamamlandi: sorularTxtAktifBagli.size >= sorular.length,
   },
+  kapsamEnvanteri: {
+    aciklama: 'Kapsam dışı kimlikler K17 gereği aktif havuza alınmaz; tamamlandi alanları bu ayrımı yansıtmaz (tüm kimlik sayılır).',
+    sorularTxt: (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'docs', 'gys-sorular-txt-kapsam-envanteri.json'), 'utf8')).ozet; } catch { return null; } })(),
+    kamusinav: (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'docs', 'gys-kamusinav-kapsam-tahmini.json'), 'utf8')); } catch { return null; } })(),
+  },
   kalite,
   genelTamamlandi: false,
 };
