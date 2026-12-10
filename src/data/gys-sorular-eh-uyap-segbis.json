@@ -129,7 +129,13 @@
     "guven": 97,
     "mevzuatAlinti": "Madde 3 – Bu Kanunda geçen; ... b) Elektronik imza: Başka bir elektronik veriye eklenen veya elektronik veriyle mantıksal bağlantısı bulunan ve kimlik doğrulama amacıyla kullanılan elektronik veriyi, ifade eder.",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5070.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
+    "kaynakSorularTxtIds": [
+      "3220"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00937",
@@ -328,7 +334,14 @@
       "Noter onaylı imza ile"
     ],
     "aciklama": "5070 sayılı Kanun m. 5 uyarınca güvenli elektronik imza, elle atılan imza ile aynı hukukî sonucu doğurur.",
-    "guven": 91
+    "guven": 91,
+    "kaynakSorularTxtIds": [
+      "5460",
+      "6731"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00946",
@@ -459,7 +472,13 @@
       "İmzalanacak verinin imza sahibi tarafından imzanın oluşturulmasından önce görülebilmesini sağlar."
     ],
     "aciklama": "5070 sayılı Kanun m. 6 uyarınca güvenli elektronik imza oluşturma araçları, imza oluşturma verilerinin araç dışına hiçbir biçimde çıkarılamamasını ve gizliliğini sağlar.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "32730"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00951",
@@ -557,7 +576,19 @@
       "Dört ay"
     ],
     "aciklama": "5070 sayılı Kanun m. 8 uyarınca elektronik sertifika hizmet sağlayıcısı, Kuruma yapacağı bildirimden iki ay sonra faaliyete geçer.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "32656",
+      "32667",
+      "32688",
+      "32717",
+      "32752",
+      "32822",
+      "32890"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00956",
@@ -590,7 +621,13 @@
       "Doksan günü geçmemek üzere"
     ],
     "aciklama": "5070 sayılı Kanun m. 8/3 uyarınca Kurum, eksikliklerin giderilmesi için elektronik sertifika hizmet sağlayıcısına bir ayı geçmemek üzere süre verir ve bu süre içinde faaliyetlerini durdurur.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "12776"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00957",
@@ -654,7 +691,13 @@
       "Adalet Bakanlığının belirleyeceği elektronik işlem masraf tarifesine"
     ],
     "aciklama": "5070 sayılı Kanun m. 8/son uyarınca elektronik sertifika hizmet sağlayıcıları, Kurumun belirleyeceği ücret alt ve üst sınırlarına uymak zorundadır.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "51555"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00959",
@@ -686,7 +729,13 @@
     ],
     "aciklama": "5070 sayılı Kanun m. 9/a uyarınca nitelikli elektronik sertifikada, sertifikanın 'nitelikli elektronik sertifika' olduğuna dair bir ibarenin bulunması zorunludur.",
     "guven": 100,
-    "mevzuatAlinti": "Madde 9 – Nitelikli elektronik sertifikada; a) Sertifikanın \"nitelikli elektronik sertifika\" olduğuna dair bir ibarenin, ... bulunması zorunludur."
+    "mevzuatAlinti": "Madde 9 – Nitelikli elektronik sertifikada; a) Sertifikanın \"nitelikli elektronik sertifika\" olduğuna dair bir ibarenin, ... bulunması zorunludur.",
+    "kaynakSorularTxtIds": [
+      "12767"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00961",
@@ -751,7 +800,14 @@
       "Sertifikanın geçerlilik süresinin başlangıç ve bitiş tarihleri"
     ],
     "aciklama": "5070 sayılı Kanun m. 9/h uyarınca sertifika sahibinin meslekî veya diğer kişisel bilgileri yalnızca sertifika sahibi talep ederse nitelikli elektronik sertifikada yer alır.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "32676",
+      "32918"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00963",
@@ -783,7 +839,13 @@
       "II ve III"
     ],
     "aciklama": "İlgili madde: MADDE 9.\nHükmün özü: Nitelikli elektronik sertifikada seri numarası, geçerlilik süresinin başlangıç ve bitiş tarihleri, sertifika hizmet sağlayıcısının kimlik bilgileri ve kurulduğu ülke adı zorunlu olarak bulunur.\nNeden doğru: I, II ve III ifadelerinin tamamı m.9’da zorunlu içerik olarak sayılmıştır.\nNerede karışır: Zorunlu içerik ile talebe bağlı içerik ayrımı önemlidir. Meslekî bilgiler talebe bağlıdır; ancak seri numarası, geçerlilik süresi ve sağlayıcı kimlik bilgileri zorunludur.\nAklında kalsın: Seri numarası + geçerlilik süresi + sağlayıcı kimliği nitelikli sertifikanın temel zorunlu unsurlarıdır.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "51499"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00964",
@@ -885,7 +947,13 @@
     ],
     "aciklama": "İlgili madde: MADDE 10/h.\nHükmün özü: Elektronik sertifika hizmet sağlayıcısı faaliyetine son vereceği tarihten en az üç ay önce durumu Kuruma ve elektronik sertifika sahibine bildirir.\nNeden doğru: E seçeneği, faaliyete son verme öncesi bildirim süresini doğru verir.\nNerede karışır: Kuruma bildirimden sonra faaliyete geçme süresi iki ay; eksikliklerin giderilmesi için verilecek süre en fazla bir ay; faaliyete son verme ön bildirimi ise en az üç aydır.\nAklında kalsın: Faaliyete son vermeden önce bildirim: en az 3 ay.",
     "guven": 100,
-    "mevzuatAlinti": "Madde 10 – Elektronik sertifika hizmet sağlayıcısı; h) Faaliyetine son vereceği tarihten en az üç ay önce durumu Kuruma ve elektronik sertifika sahibine bildirmekle, yükümlüdür."
+    "mevzuatAlinti": "Madde 10 – Elektronik sertifika hizmet sağlayıcısı; h) Faaliyetine son vereceği tarihten en az üç ay önce durumu Kuruma ve elektronik sertifika sahibine bildirmekle, yükümlüdür.",
+    "kaynakSorularTxtIds": [
+      "32631"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00968",
@@ -1017,7 +1085,13 @@
       "doksan günü"
     ],
     "aciklama": "5070 sayılı Kanun m. 8/3 uyarınca Kurum, eksikliklerin giderilmesi için bir ayı geçmemek üzere süre verir ve bu süre içinde elektronik sertifika hizmet sağlayıcısının faaliyetlerini durdurur.",
-    "guven": 91
+    "guven": 91,
+    "kaynakSorularTxtIds": [
+      "105206"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00972",
@@ -1146,7 +1220,13 @@
       "Sertifika sahiplerinin meslekî bilgilerini içeren sicil dosyası"
     ],
     "aciklama": "İlgili madde: MADDE 11.\nHükmün özü: Elektronik sertifika hizmet sağlayıcısı, sertifikaların iptal edildiği zamanın tam olarak tespitine imkân veren ve üçüncü kişilerin hızlı ve güvenli biçimde ulaşabileceği bir kayıt oluşturur.\nNeden doğru: D seçeneği, iptal zamanının belirlenmesi ve üçüncü kişilerin erişimi için oluşturulacak kaydı doğru verir.\nNerede karışır: İptal kaydı, ücret tarifesi veya sigorta poliçesi değildir. Bu kayıt, sertifikanın hangi anda iptal edildiğini ispatlamaya ve üçüncü kişilerin güvenli erişimine yarar.\nAklında kalsın: İptal zamanı için hızlı ve güvenli erişilebilir kayıt oluşturulur.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "105153"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00977",
@@ -1211,7 +1291,14 @@
       "sigortalayabilir"
     ],
     "aciklama": "İlgili madde: MADDE 11.\nHükmün özü: Elektronik sertifika hizmet sağlayıcısı geçmişe yönelik olarak nitelikli elektronik sertifika iptal edemez.\nNeden doğru: A seçeneği doğrudur; boşluğa “iptal edemez” gelmelidir.\nNerede karışır: İptal sebebi gerçekleştiğinde sertifika derhâl iptal edilir; ancak geçmişe dönük hüküm doğuracak şekilde iptal yapılamaz.\nAklında kalsın: 5070’de iptal ileriye dönüktür; geçmişe yürümez.",
-    "guven": 89
+    "guven": 89,
+    "kaynakSorularTxtIds": [
+      "32770",
+      "51483"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00979",
@@ -1244,7 +1331,13 @@
       "Kişinin son beş yıla ait ikametgâh ve vergi kayıtları"
     ],
     "aciklama": "İlgili madde: MADDE 12.\nHükmün özü: Elektronik sertifika hizmet sağlayıcısı, elektronik sertifika talep eden kişiden elektronik sertifika vermek için gerekli bilgiler dışında bilgi talep edemez ve bu bilgileri kişinin rızası dışında elde edemez.\nNeden doğru: B seçeneği, bilgi talebinin sınırını doğru gösterir.\nNerede karışır: Hizmet sağlayıcı kimlik tespiti ve sertifika verme için gerekli bilgileri alabilir; fakat bu yetki tüm kişisel, ailevi, mali veya özel bilgilerin sınırsız talep edilmesi anlamına gelmez.\nAklında kalsın: Sertifika için gerekli olmayan bilgi istenemez.",
-    "guven": 96
+    "guven": 96,
+    "kaynakSorularTxtIds": [
+      "51556"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00981",
@@ -1342,7 +1435,14 @@
       "Noterlik hükümlerine"
     ],
     "aciklama": "İlgili madde: MADDE 13.\nHükmün özü: Elektronik sertifika hizmet sağlayıcısının elektronik sertifika sahibine karşı sorumluluğu genel hükümlere tabidir.\nNeden doğru: A seçeneği, sertifika sahibine karşı sorumluluğun tabi olduğu hüküm türünü doğru gösterir.\nNerede karışır: Kanunda ceza ve idari para cezası hükümleri ayrıca vardır; ancak sertifika sahibine karşı özel hukuk sorumluluğu genel hükümlere tabidir.\nAklında kalsın: Sertifika sahibine karşı sorumlulukta genel hükümler uygulanır.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "32902",
+      "51513"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00984",
@@ -1374,7 +1474,13 @@
       "Sertifika sahibinin kimliğini resmî belgeyle tespit etmesi hâlinde"
     ],
     "aciklama": "İlgili madde: MADDE 13.\nHükmün özü: Elektronik sertifika hizmet sağlayıcısı, Kanun veya Kanuna dayanılarak çıkarılan yönetmelik hükümlerini ihlâl ederek üçüncü kişilere verdiği zararları tazminle yükümlüdür.\nNeden doğru: B seçeneği, üçüncü kişilere karşı tazmin sorumluluğunun doğduğu hâli doğru gösterir.\nNerede karışır: Kanuna uygun işlem yapmak sorumluluk doğuran sebep değildir. Tazmin yükümlülüğü, yükümlülük ihlali suretiyle zarar verilmesi hâlinde ortaya çıkar.\nAklında kalsın: Kanun/yönetmelik ihlali + üçüncü kişiye zarar = tazmin sorumluluğu.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "51541"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00985",
@@ -1504,7 +1610,16 @@
       "Mahkeme kaleminin kaydıyla"
     ],
     "aciklama": "İlgili madde: MADDE 14.\nHükmün özü: Yabancı ülkede kurulu elektronik sertifika hizmet sağlayıcısı tarafından verilen elektronik sertifikaların hukukî sonuçları milletlerarası anlaşmalarla belirlenir.\nNeden doğru: A seçeneği, yabancı sertifikaların hukuki sonuçlarının belirlenme yolunu doğru gösterir.\nNerede karışır: Yabancı sertifikanın hukuki sonucu hizmet sağlayıcının tek taraflı beyanına, noter kaydına veya kalem işlemine bırakılmamıştır.\nAklında kalsın: Yabancı elektronik sertifikanın hukuki sonucu milletlerarası anlaşmalarla belirlenir.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "32635",
+      "32721",
+      "32801",
+      "32840"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00989",
@@ -1601,7 +1716,14 @@
       "Bölge adliye mahkemesi başkanlığı"
     ],
     "aciklama": "İlgili madde: MADDE 15.\nHükmün özü: Elektronik sertifika hizmet sağlayıcılarının Kanunun uygulanmasına ilişkin faaliyet ve işlemlerinin denetimi Kurum tarafından yerine getirilir.\nNeden doğru: D seçeneği, denetim makamını doğru gösterir.\nNerede karışır: 5070 sayılı Kanunda “Kurum” Telekomünikasyon Kurumunu ifade eder. Denetim Adalet Bakanlığı, Yargıtay veya noterlikler tarafından yapılmaz.\nAklında kalsın: ESHS denetimi Kurumdadır.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "32670",
+      "32796"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00992",
@@ -1730,7 +1852,15 @@
       "Ceza dörtte bir oranında indirilir."
     ],
     "aciklama": "İlgili madde: MADDE 16 ve MADDE 17.\nHükmün özü: Her iki suç da elektronik sertifika hizmet sağlayıcısı çalışanları tarafından işlenirse cezalar yarısına kadar artırılır.\nNeden doğru: C seçeneği, çalışan tarafından işlenme hâlindeki artırımı doğru verir.\nNerede karışır: Çalışan tarafından işlenmesi cezasızlık sebebi değildir. Tam tersine, güven ilişkisi nedeniyle cezanın yarısına kadar artırılması sonucunu doğurur.\nAklında kalsın: ESHS çalışanı işlerse ceza yarısına kadar artar.",
-    "guven": 85
+    "guven": 85,
+    "kaynakSorularTxtIds": [
+      "32806",
+      "51567",
+      "105152"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00996",
@@ -1827,7 +1957,15 @@
       "Yüzbin Türk Lirası"
     ],
     "aciklama": "İlgili madde: MADDE 18.\nHükmün özü: İlgili tüzel kişi hakkında verilecek idari para cezasının üst sınırı yetmişbeşbin Türk Lirasıdır.\nNeden doğru: A seçeneği, tüzel kişiler bakımından üst sınırı doğru verir.\nNerede karışır: 30.000-50.000 TL gibi aralıklar belirli ihlaller için öngörülen ceza aralıklarıdır. Tüzel kişi hakkında verilecek idari para cezasının genel üst sınırı ise 75.000 TL olarak düzenlenmiştir.\nAklında kalsın: Tüzel kişi idari para cezası üst sınırı: 75.000 TL.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "32710",
+      "32741",
+      "32783"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00999",
@@ -1892,7 +2030,14 @@
       "Kabahatler Kanununun 43 üncü maddesi"
     ],
     "aciklama": "İlgili madde: MADDE 19.\nHükmün özü: Kanunda tanımlanan suçlar dolayısıyla ilgili tüzel kişiler hakkında Türk Ceza Kanununun 60 ıncı maddesine göre tüzel kişilere özgü güvenlik tedbirlerine hükmolunur.\nNeden doğru: C seçeneği, uygulanacak kanun ve maddeyi doğru verir.\nNerede karışır: Türk Borçlar Kanunu m.55, hizmet sağlayıcının çalışan davranışlarından sorumluluğu bağlamında m.13’te geçer; tüzel kişilere özgü güvenlik tedbiri ise TCK m.60 bağlantılıdır.\nAklında kalsın: Tüzel kişiye güvenlik tedbiri: TCK 60.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "32851",
+      "105151"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01001",
@@ -1924,7 +2069,14 @@
       "Bölge adliye mahkemesi başkanlar kurulu kararlarıyla"
     ],
     "aciklama": "İlgili madde: MADDE 20.\nHükmün özü: Kanunun uygulanmasına ilişkin usul ve esaslar, ilgili kurum ve kuruluşların görüşü alınarak Kurum tarafından çıkarılacak yönetmeliklerle düzenlenir.\nNeden doğru: D seçeneği, uygulama usul ve esaslarının düzenlenme yöntemini doğru verir.\nNerede karışır: Uygulama ayrıntıları hizmet sağlayıcıların tek taraflı iç yönergelerine veya sertifika sahibiyle yapılan sözleşmelere bırakılmamıştır. Kurum yönetmelikleri esastır.\nAklında kalsın: 5070 uygulama ayrıntısı: Kurum yönetmeliği.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSorularTxtIds": [
+      "32696",
+      "32912"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01002",
@@ -1956,7 +2108,13 @@
       "Yükümlülüklere aykırılık hâlinde uygulanacak idarî para cezaları (m. 18)"
     ],
     "aciklama": "İlgili madde: MADDE 21.\nHükmün özü: Kanunun 19 uncu maddesi hükmü, elektronik sertifika hizmet sağlama faaliyeti yerine getiren kamu kurum ve kuruluşları hakkında uygulanmaz.\nNeden doğru: E seçeneği, kamu kurum ve kuruluşları bakımından uygulanmayacak maddeyi doğru gösterir.\nNerede karışır: 19 uncu madde tüzel kişilere özgü güvenlik tedbirleri ve üç yıl içinde üçüncü tekrar hâlinde faaliyet izninin iptaliyle ilgilidir. Kanun bu maddeyi kamu kurum ve kuruluşları bakımından dışlamıştır.\nAklında kalsın: Kamu kurumlarının ESHS faaliyeti bakımından m.19 uygulanmaz.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSorularTxtIds": [
+      "105135"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01003",
@@ -2022,7 +2180,13 @@
       "yüz elli"
     ],
     "aciklama": "İlgili madde: MADDE 17.\nHükmün özü: Elektronik sertifikalarda sahtekârlık suçunda ceza iki yıldan beş yıla kadar hapis ve yüz günden az olmamak üzere adlî para cezasıdır.\nNeden doğru: B seçeneği doğrudur; boşluğa “yüz” gelmelidir.\nNerede karışır: En az elli gün adlî para cezası, imza oluşturma verilerinin izinsiz kullanımı suçuna aittir. Sertifika sahtekârlığında alt sınır yüz gündür.\nAklında kalsın: Sertifika sahtekârlığı: en az 100 gün.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSorularTxtIds": [
+      "32724"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01006",
@@ -2225,9 +2389,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Ses ve Görüntü Bilişim Sistemi (SEGBİS) esas olarak hangi yargılama alanına ilişkin mevzuat kapsamında düzenlenmiştir?**",
+    "soru": "Ceza muhakemesinde SEGBİS ve hukuk muhakemesinde e-Duruşma sistemine göre, SEGBİS hangi muhakeme alanına ilişkindir?",
     "dogru": [
       "Ceza muhakemesine"
     ],
@@ -2237,11 +2401,11 @@
       "Vergi yargısına",
       "İcra takip hukukuna"
     ],
-    "aciklama": "SEGBİS, ceza muhakemesinde ses ve görüntü bilişim sistemi olarak kullanılan yapıdır; hukuk muhakemesindeki karşılığı ise HMK m. 149 ve ilgili Yönetmelik kapsamındaki e-Duruşma sistemidir.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
-    "madde": "SEGBİS Yön. m. 1, m. 3; e-Duruşma Yön. m. 1"
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.2 ve s.3.\n<b>Hükmün özü:</b> SEGBİS, ceza muhakemesinde ses ve görüntü bilişim sistemi olarak kullanılan yapıdır.\n<b>Neden doğru:</b> A seçeneği doğrudur; görsel notta SEGBİS ceza mahkemesi tarafında gösterilmiş ve soruşturma ile kovuşturma sürecinde uygulandığı belirtilmiştir.\n<b>Nerede karışır:</b> e-Duruşma hukuk muhakemesi tarafındadır. SEGBİS ile e-Duruşma aynı teknik altyapı mantığına benzese de farklı muhakeme disiplinlerinde çalışır.\n<b>Aklında kalsın:</b> SEGBİS = ceza; e-Duruşma = hukuk.",
+    "guven": 95,
+    "pasif": false,
+    "madde": "SEGBİS Yön. m. 1, m. 3; e-Duruşma Yön. m. 1",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01014",
@@ -2278,24 +2442,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Ceza muhakemesindeki SEGBİS ve hukuk muhakemesindeki e-Duruşma Sisteminin UYAP Bilişim Sistemi ile ilişkisi bakımından aşağıdakilerden hangisi doğrudur?**",
+    "soru": "Ceza muhakemesinde SEGBİS ve hukuk muhakemesinde e-Duruşma sistemine göre, UYAP Bilişim Sistemi bakımından aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Her iki sistem de UYAP ekosistemi içinde adalet hizmetinin elektronik omurgasına bağlıdır."
     ],
     "yanlis": [
-      "e-Duruşma Sistemi UYAP dışında bağımsız bir platform üzerinden yürütülür.",
+      "SEGBİS ve e-Duruşma birbirinden tamamen kopuk iki ayrı sistemdir.",
       "SEGBİS yalnız fiziki dosya sistemiyle çalışır.",
       "e-Duruşma UYAP dışı bağımsız özel şirket sistemiyle yürütülür.",
       "SEGBİS kayıtları hiçbir şekilde UYAP bağlantılı değildir."
     ],
-    "aciklama": "e-Duruşma Yönetmeliği m. 3/1-c uyarınca e-Duruşma Sistemi UYAP'a entegre olarak kurulmuştur; SEGBİS de UYAP bilişim altyapısı üzerinden çalışan ceza muhakemesi sistemidir.",
-    "guven": 81,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.2.\n<b>Hükmün özü:</b> Görsel notta SEGBİS ve e-Duruşma, UYAP Bilişim Sistemi merkezli tek altyapının iki farklı hukuk disiplini olarak gösterilmiştir.\n<b>Neden doğru:</b> C seçeneği doğrudur; her iki yapı UYAP ekosistemi içindeki elektronik adalet altyapısına bağlanır.\n<b>Nerede karışır:</b> Sistemler aynı teknik ekosistemde gösterilse de usul kuralları aynı değildir. SEGBİS ceza muhakemesinde, e-Duruşma hukuk muhakemesinde çalışır.\n<b>Aklında kalsın:</b> Altyapı ortak mantıkta; kurallar muhakeme türüne göre farklıdır.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 3/1-c",
-    "mevzuatAlinti": "MADDE 3 – (1) ... c) e-Duruşma Sistemi: Aynı anda ses ve görüntü nakledilmesi yoluyla duruşma işlemlerini yürütmek amacıyla Bakanlık tarafından Ulusal Yargı Ağı Bilişim Sistemine entegre olarak kurulan ve güvenliği sağlanan sistemi ... ifade eder."
+    "mevzuatAlinti": "MADDE 3 – (1) ... c) e-Duruşma Sistemi: Aynı anda ses ve görüntü nakledilmesi yoluyla duruşma işlemlerini yürütmek amacıyla Bakanlık tarafından Ulusal Yargı Ağı Bilişim Sistemine entegre olarak kurulan ve güvenliği sağlanan sistemi ... ifade eder.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01016",
@@ -2306,24 +2470,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Ceza muhakemesinde SEGBİS ve hukuk muhakemesinde e-Duruşma sistemine göre, aşağıdaki eşleştirmelerden hangisi doğrudur?**",
+    "soru": "Ceza muhakemesinde SEGBİS ve hukuk muhakemesinde e-Duruşma sistemine göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
     "dogru": [
       "e-Duruşma — hukuk muhakemesinde taraf ve vekilin uzaktan aktif usul işlemi yapabildiği sistem"
     ],
     "yanlis": [
       "SEGBİS — hukuk muhakemesinde özel hukuk uyuşmazlıklarının yürütülmesi",
       "e-Duruşma — ceza muhakemesinde sanık ve tanık dinleme sistemi",
-      "SEGBİS — hukuk mahkemelerinde çekişmesiz yargı duruşmalarının yürütülmesi",
+      "SEGBİS — yalnız noterlik işlemleri",
       "SEGBİS — yalnız idari yargı mahkemelerinde kullanılan sistem"
     ],
-    "aciklama": "e-Duruşma Yönetmeliği m. 3/1-b uyarınca e-Duruşma, hukuk yargılamalarında taraf veya vekilin bulundukları yerden duruşmaya katılmalarını ve usul işlemleri yapabilmelerini sağlayan sistemdir.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.2 ve s.7.\n<b>Hükmün özü:</b> e-Duruşma, hukuk muhakemesinde taraf, vekil, tanık, bilirkişi ve uzmanların uzaktan katılabildiği ve aktif usul işlemi yapabildiği sistemdir.\n<b>Neden doğru:</b> D seçeneği doğrudur; görsel notta e-Duruşmanın yalnız görüntülü görüşme olmadığı, duruşmaya aktif katılım hakkı sağladığı belirtilmiştir.\n<b>Nerede karışır:</b> SEGBİS ceza muhakemesi sistemidir. e-Duruşma ise hukuk muhakemesinde taraf, vekil ve diğer ilgililer bakımından işler.\n<b>Aklında kalsın:</b> e-Duruşma pasif izleme değil, hukuk duruşmasına aktif katılım sistemidir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 3/1-b",
-    "mevzuatAlinti": "MADDE 3 – (1) ... b) e-Duruşma: Hukuk yargılamalarında aynı anda ses ve görüntü nakledilmesi yoluyla bulundukları yerden, tarafın veya vekilinin duruşmaya katılmalarını ve usul işlemleri yapabilmelerini; tanığın, bilirkişinin, uzmanın ve diğer ilgililerin dinlenilmelerini ... ifade eder."
+    "mevzuatAlinti": "MADDE 3 – (1) ... b) e-Duruşma: Hukuk yargılamalarında aynı anda ses ve görüntü nakledilmesi yoluyla bulundukları yerden, tarafın veya vekilinin duruşmaya katılmalarını ve usul işlemleri yapabilmelerini; tanığın, bilirkişinin, uzmanın ve diğer ilgililerin dinlenilmelerini ... ifade eder.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01017",
@@ -2334,9 +2498,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik ve ceza muhakemesinde SEGBİS uygulamasına göre, aşağıdakilerden hangisi __yanlıştır?__**",
+    "soru": "Ceza muhakemesinde SEGBİS ve hukuk muhakemesinde e-Duruşma sistemine göre, aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "SEGBİS ve e-Duruşma aynı usul hükümlerine tabi tek bir sistemdir."
     ],
@@ -2344,15 +2508,14 @@
       "SEGBİS ceza muhakemesi alanında kullanılır.",
       "e-Duruşma hukuk muhakemesi alanında kullanılır.",
       "SEGBİS’te soruşturma ve kovuşturma süreci önem taşır.",
-      "e-Duruşmada özel hukuk uyuşmazlıklarında aleniyet ve tarafların katılımı önemlidir.",
-      "e-Duruşma Yönetmeliği 6100 sayılı HMK m. 149/5 hükmüne dayanılarak hazırlanmıştır."
+      "e-Duruşmada özel hukuk uyuşmazlıklarında aleniyet ve tarafların katılımı önemlidir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.2 ve s.12.\nHükmün özü: Görsel notlarda iki sistem aynı dijital adalet ekosistemi içinde gösterilmekle birlikte, ceza muhakemesi SEGBİS mantığı ile hukuk muhakemesi e-Duruşma mantığının farklı olduğu vurgulanır.\nNeden doğru: E seçeneği yanlıştır; sistemler aynı usul hükümlerine tabi tek bir sistem değildir.\nNerede karışır: Aynı UYAP altyapısı veya görüntülü iletişim mantığı, aynı usul rejimi anlamına gelmez. Ceza ve hukuk muhakemesi kuralları ayrıdır.\nAklında kalsın: Altyapı benzer; muhakeme rejimi farklı.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.2 ve s.12.\n<b>Hükmün özü:</b> Görsel notlarda iki sistem aynı dijital adalet ekosistemi içinde gösterilmekle birlikte, ceza muhakemesi SEGBİS mantığı ile hukuk muhakemesi e-Duruşma mantığının farklı olduğu vurgulanır.\n<b>Neden doğru:</b> E seçeneği yanlıştır; sistemler aynı usul hükümlerine tabi tek bir sistem değildir.\n<b>Nerede karışır:</b> Aynı UYAP altyapısı veya görüntülü iletişim mantığı, aynı usul rejimi anlamına gelmez. Ceza ve hukuk muhakemesi kuralları ayrıdır.\n<b>Aklında kalsın:</b> Altyapı benzer; muhakeme rejimi farklı.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 1, 2; 6100 s.K. m. 149/5",
-    "mevzuatAlinti": "MADDE 1 – (1) Bu Yönetmeliğin amacı, hukuk yargılamalarında aynı anda ses ve görüntü nakledilmesi yoluyla bulundukları yerden, tarafın veya vekilinin duruşmaya katılmalarına ve usul işlemleri yapabilmelerine; tanığın, bilirkişinin, uzmanın ve diğer ilgililerin dinlenilmelerine ilişkin usul ve esasları düzenlemektir. MADDE 2 – (1) Bu Yönetmelik, 12/1/2011 tarihli ve 6100 sayılı Hukuk Muhakemeleri Kanununun 149 uncu maddesinin beşinci fıkrasına dayanılarak hazırlanmıştır."
+    "mevzuatAlinti": "MADDE 1 – (1) Bu Yönetmeliğin amacı, hukuk yargılamalarında aynı anda ses ve görüntü nakledilmesi yoluyla bulundukları yerden, tarafın veya vekilinin duruşmaya katılmalarına ve usul işlemleri yapabilmelerine; tanığın, bilirkişinin, uzmanın ve diğer ilgililerin dinlenilmelerine ilişkin usul ve esasları düzenlemektir. MADDE 2 – (1) Bu Yönetmelik, 12/1/2011 tarihli ve 6100 sayılı Hukuk Muhakemeleri Kanununun 149 uncu maddesinin beşinci fıkrasına dayanılarak hazırlanmıştır.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01018",
@@ -2363,7 +2526,7 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, talep eden makamın niteliği aşağıdakilerden hangisidir?",
     "dogru": [
@@ -2371,16 +2534,16 @@
     ],
     "yanlis": [
       "Dinlemenin fiilen yapılacağı yerdeki makamdır.",
-      "Ses ve görüntü kayıtlarını izleten teknik birimdir.",
-      "Kimlik tespit tutanağını düzenleyen kolluk birimidir.",
+      "Yalnız kayıtları izleten teknik birimdir.",
+      "Yalnız kimlik tespit tutanağını tutan kolluktur.",
       "Yalnız e-Duruşma kararını veren hukuk hâkimidir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.3.\nHükmün özü: SEGBİS’te talep eden makam, dinlemeyi bizzat isteyen makamdır.\nNeden doğru: A seçeneği doğrudur; talep eden makam sistemde yöneten/isteyen makam olarak gösterilmiştir.\nNerede karışır: Talep edilen makam, dinlemenin fiilen yapılacağı yerdeki savcılık, hâkimlik veya mahkemedir. Talep eden makam ile talep edilen makam ayrımı sınavda çok önemlidir.\nAklında kalsın: Talep eden = dinlemeyi isteyen; talep edilen = dinlemenin yapılacağı yer.",
-    "guven": 77,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.3.\n<b>Hükmün özü:</b> SEGBİS’te talep eden makam, dinlemeyi bizzat isteyen makamdır.\n<b>Neden doğru:</b> A seçeneği doğrudur; talep eden makam sistemde yöneten/isteyen makam olarak gösterilmiştir.\n<b>Nerede karışır:</b> Talep edilen makam, dinlemenin fiilen yapılacağı yerdeki savcılık, hâkimlik veya mahkemedir. Talep eden makam ile talep edilen makam ayrımı sınavda çok önemlidir.\n<b>Aklında kalsın:</b> Talep eden = dinlemeyi isteyen; talep edilen = dinlemenin yapılacağı yer.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 3/1-ç",
     "mevzuatAlinti": "MADDE 3 – (1) Bu Yönetmelikte geçen; ç) Talep eden makam: SEGBİS ile dinlemeyi talep eden Cumhuriyet savcılığı, hâkim ve mahkemeyi, d) Talep edilen makam: SEGBİS ile dinleme talep edilen Cumhuriyet savcılığı, hâkim ve mahkemeyi ifade eder.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01019",
@@ -2391,24 +2554,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, soruşturma aşamasında talep eden makam aşağıdakilerden hangisi olabilir?",
     "dogru": [
       "Cumhuriyet savcılığı veya sulh ceza hâkimliği"
     ],
     "yanlis": [
-      "Esas mahkemesi",
-      "Asliye hukuk mahkemesi",
+      "Yalnız esas mahkemesi",
+      "Yalnız hukuk mahkemesi",
       "Yalnız icra müdürlüğü",
       "Yalnız baro başkanlığı"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.3.\nHükmün özü: Soruşturma aşamasında SEGBİS dinlemesini talep eden makam Cumhuriyet savcılığı veya sulh ceza hâkimliği olabilir.\nNeden doğru: B seçeneği, soruşturma aşamasındaki talep makamını doğru verir.\nNerede karışır: Kovuşturma aşamasında esas mahkemesi devreye girer. Soruşturma aşaması ile kovuşturma aşamasındaki makam ayrımı karıştırılmamalıdır.\nAklında kalsın: Soruşturmada savcılık veya sulh ceza hâkimliği; kovuşturmada esas mahkemesi.",
-    "guven": 61,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.3.\n<b>Hükmün özü:</b> Soruşturma aşamasında SEGBİS dinlemesini talep eden makam Cumhuriyet savcılığı veya sulh ceza hâkimliği olabilir.\n<b>Neden doğru:</b> B seçeneği, soruşturma aşamasındaki talep makamını doğru verir.\n<b>Nerede karışır:</b> Kovuşturma aşamasında esas mahkemesi devreye girer. Soruşturma aşaması ile kovuşturma aşamasındaki makam ayrımı karıştırılmamalıdır.\n<b>Aklında kalsın:</b> Soruşturmada savcılık veya sulh ceza hâkimliği; kovuşturmada esas mahkemesi.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 3/1-ç",
     "mevzuatAlinti": "MADDE 3 – (1) Bu Yönetmelikte geçen; ç) Talep eden makam: SEGBİS ile dinlemeyi talep eden Cumhuriyet savcılığı, hâkim ve mahkemeyi, d) Talep edilen makam: SEGBİS ile dinleme talep edilen Cumhuriyet savcılığı, hâkim ve mahkemeyi ifade eder.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01020",
@@ -2419,7 +2582,7 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, kovuşturma aşamasında talep eden makam aşağıdakilerden hangisidir?",
     "dogru": [
@@ -2429,15 +2592,14 @@
       "Cumhuriyet savcılığı",
       "Sulh ceza hâkimliği",
       "Yazı işleri müdürlüğü",
-      "Ceza infaz kurumu kolluk birimi",
-      "Bölge adliye mahkemesi Cumhuriyet başsavcılığı"
+      "Ceza infaz kurumu kolluk birimi"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.3.\nHükmün özü: Kovuşturma aşamasında SEGBİS bakımından talep eden makam esas mahkemesidir.\nNeden doğru: C seçeneği doğrudur; kovuşturma aşamasında dinleme talebi esas mahkemesi tarafından yöneltilir.\nNerede karışır: Cumhuriyet savcılığı ve sulh ceza hâkimliği soruşturma aşamasıyla bağlantılıdır. Kovuşturmada dosyanın esas mahkemesi belirleyicidir.\nAklında kalsın: Kovuşturmada SEGBİS talebi esas mahkemesinden gelir.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.3.\n<b>Hükmün özü:</b> Kovuşturma aşamasında SEGBİS bakımından talep eden makam esas mahkemesidir.\n<b>Neden doğru:</b> C seçeneği doğrudur; kovuşturma aşamasında dinleme talebi esas mahkemesi tarafından yöneltilir.\n<b>Nerede karışır:</b> Cumhuriyet savcılığı ve sulh ceza hâkimliği soruşturma aşamasıyla bağlantılıdır. Kovuşturmada dosyanın esas mahkemesi belirleyicidir.\n<b>Aklında kalsın:</b> Kovuşturmada SEGBİS talebi esas mahkemesinden gelir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 3/1-ç, m. 7/2",
     "mevzuatAlinti": "MADDE 7 – (2) Bu kayıtların tutanağa dönüştürülmesi işlemi; soruşturma aşamasında soruşturmayı yürüten Cumhuriyet başsavcılığı veya hâkim tarafından, kovuşturma aşamasında ise esas mahkemesince yapılır. MADDE 16 – (2) Talep edilen makam talep doğrultusunda, dinlenecek kişinin dinleme odasında hazır edilmesini, bu kişinin dinleme talebinde belirtilen kişi olduğuna dair bir tutanak düzenlenmesini sağlar.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01021",
@@ -2448,11 +2610,11 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, talep edilen makamın temel görevi aşağıdakilerden hangisidir?",
     "dogru": [
-      "Dinlenecek kişiyi hazır etmek ve kimlik tespit tutanağını düzenletmek"
+      "Dinlemenin fiilen yapılacağı yerde işlemi yürütmek ve kimlik tespit tutanağının tutulmasını sağlamak"
     ],
     "yanlis": [
       "Dinlemeyi talep etmek",
@@ -2460,12 +2622,12 @@
       "Duruşma talebini portaldan almak",
       "Kayıtları taraflara dijital kopya olarak vermek"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.3.\nHükmün özü: Talep edilen makam, dinlemenin fiilen yapılacağı yerdeki savcılık, hâkimlik veya mahkemedir; kişinin hazır edilmesi ve kimlik tespit tutanağının tutulmasını sağlar.\nNeden doğru: D seçeneği, talep edilen makamın icra eden makam niteliğini doğru gösterir.\nNerede karışır: Talep eden makam dinlemeyi ister; talep edilen makam ise kişinin bulunduğu yerde işlemi fiilen yürütür.\nAklında kalsın: Talep edilen makam işlemin sahadaki icra makamıdır.",
-    "guven": 77,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.3.\n<b>Hükmün özü:</b> Talep edilen makam, dinlemenin fiilen yapılacağı yerdeki savcılık, hâkimlik veya mahkemedir; kişinin hazır edilmesi ve kimlik tespit tutanağının tutulmasını sağlar.\n<b>Neden doğru:</b> D seçeneği, talep edilen makamın icra eden makam niteliğini doğru gösterir.\n<b>Nerede karışır:</b> Talep eden makam dinlemeyi ister; talep edilen makam ise kişinin bulunduğu yerde işlemi fiilen yürütür.\n<b>Aklında kalsın:</b> Talep edilen makam işlemin sahadaki icra makamıdır.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 3/1-d, m. 16",
     "mevzuatAlinti": "MADDE 7 – (2) Bu kayıtların tutanağa dönüştürülmesi işlemi; soruşturma aşamasında soruşturmayı yürüten Cumhuriyet başsavcılığı veya hâkim tarafından, kovuşturma aşamasında ise esas mahkemesince yapılır. MADDE 16 – (2) Talep edilen makam talep doğrultusunda, dinlenecek kişinin dinleme odasında hazır edilmesini, bu kişinin dinleme talebinde belirtilen kişi olduğuna dair bir tutanak düzenlenmesini sağlar.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01022",
@@ -2476,9 +2638,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, aşağıdakilerden hangisi __yanlıştır?__",
+    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "SEGBİS yalnız ilk derece mahkemelerince kullanılabilir; kanun yolu makamlarınca kullanılamaz."
     ],
@@ -2486,15 +2648,14 @@
       "Talep eden makam dinlemeyi bizzat isteyen makamdır.",
       "Soruşturmada talep eden makam Cumhuriyet savcılığı veya sulh ceza hâkimliği olabilir.",
       "Kovuşturmada talep eden makam esas mahkemesidir.",
-      "Talep edilen makam dinlemenin fiilen yapılacağı yerdeki makamdır.",
-      "Uluslararası karşılıklı adli yardımlaşma çerçevesinde SEGBİS kullanılabilir."
+      "Talep edilen makam dinlemenin fiilen yapılacağı yerdeki makamdır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.3.\nHükmün özü: Görsel notta SEGBİS’in yalnız ilk derecede değil, Yargıtay ve bölge adliye mahkemeleri dahil tüm kanun yolu makamlarınca da kullanılabileceği belirtilmiştir.\nNeden doğru: E seçeneği yanlıştır; SEGBİS yalnız ilk dereceyle sınırlı değildir.\nNerede karışır: SEGBİS çoğunlukla ilk derece yargılamasıyla akla gelse de kanun yolu makamları bakımından da kullanılabilir.\nAklında kalsın: SEGBİS kanun yolu makamlarınca da kullanılabilir.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.3.\n<b>Hükmün özü:</b> Görsel notta SEGBİS’in yalnız ilk derecede değil, Yargıtay ve bölge adliye mahkemeleri dahil tüm kanun yolu makamlarınca da kullanılabileceği belirtilmiştir.\n<b>Neden doğru:</b> E seçeneği yanlıştır; SEGBİS yalnız ilk dereceyle sınırlı değildir.\n<b>Nerede karışır:</b> SEGBİS çoğunlukla ilk derece yargılamasıyla akla gelse de kanun yolu makamları bakımından da kullanılabilir.\n<b>Aklında kalsın:</b> SEGBİS kanun yolu makamlarınca da kullanılabilir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 3, 21",
     "mevzuatAlinti": "SEGBİS Yön. m.3/1-ç-d: Talep eden makam: SEGBİS ile dinlemeyi talep eden Cumhuriyet savcılığı, hâkim ve mahkemeyi; Talep edilen makam: SEGBİS ile dinleme talep edilen Cumhuriyet savcılığı, hâkim ve mahkemeyi ifade eder. m.21/1: SEGBİS, Yargıtay, Bölge Adliye Mahkemeleri dâhil kanun yolu makamlarınca ve Ceza Muhakemesi Kanununun uygulandığı durumlarda da kullanılabilir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01023",
@@ -2505,7 +2666,7 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS kayıt ve belgelendirme protokolüne göre, ilk aşamada ne yapılır?",
     "dogru": [
@@ -2515,14 +2676,14 @@
       "Kayıt doğrudan taraflara verilir.",
       "Kayıtlar iki hafta sonra silinir.",
       "Kayıtlar yalnız hâkim odasında izlenir.",
-      "Kayıtlar talep edilen makamca fiziki arşive kaldırılır."
+      "Duruşma günü yeniden belirlenir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.4.\nHükmün özü: SEGBİS kayıt ve belgelendirme protokolünde ilk aşama ham veri olarak ses ve görüntü kaydının alınmasıdır.\nNeden doğru: A seçeneği doğrudur; görselde süreç “ham veri: ses ve görüntü kaydı alınır” şeklinde başlar.\nNerede karışır: Yazılı tutanağa dönüştürme ve e-imza ile saklama sonraki aşamalardır. İlk adım kaydın alınmasıdır.\nAklında kalsın: SEGBİS protokolü: kayıt alınır → tutanağa dönüşür → e-imza ile saklanır.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.4.\n<b>Hükmün özü:</b> SEGBİS kayıt ve belgelendirme protokolünde ilk aşama ham veri olarak ses ve görüntü kaydının alınmasıdır.\n<b>Neden doğru:</b> A seçeneği doğrudur; görselde süreç “ham veri: ses ve görüntü kaydı alınır” şeklinde başlar.\n<b>Nerede karışır:</b> Yazılı tutanağa dönüştürme ve e-imza ile saklama sonraki aşamalardır. İlk adım kaydın alınmasıdır.\n<b>Aklında kalsın:</b> SEGBİS protokolü: kayıt alınır → tutanağa dönüşür → e-imza ile saklanır.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 4, 9",
     "mevzuatAlinti": "SEGBİS Yön. m.4/1: Görüntü ile sesin aynı anda güvenli bir şekilde iletilebilmesi ve kaydedilebilmesi gerekir. m.9/1: Görüntülü ve sesli iletişim tekniğinin kullanılması olanağının varlığı hâlinde, kanunlardaki usul ve esaslar dairesinde, soruşturma veya kovuşturma aşamasında yapılan her türlü işlem SEGBİS ile kayda alınır.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01024",
@@ -2560,7 +2721,7 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS kayıt ve belgelendirme protokolüne göre, tutanak nasıl saklanır?",
     "dogru": [
@@ -2568,16 +2729,16 @@
     ],
     "yanlis": [
       "Taraflara flash bellekle verilerek",
-      "Fiziki kütük defterine elle işlenerek",
+      "Yalnız sözlü beyan olarak",
       "İki hafta sonra otomatik silinerek",
-      "Islak imzalı nüsha olarak posta yoluyla gönderilerek"
+      "Yalnız kolluk defterine yazılarak"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.4.\nHükmün özü: SEGBİS’te yazılı tutanağa dönüştürülen kayıt, nitelikli elektronik imza ile imzalanır ve saklanır.\nNeden doğru: C seçeneği, belgelendirme protokolünün son aşamasını doğru verir.\nNerede karışır: e-Duruşmada kayıt rejimi farklıdır ve kayıtların 14 gün sonra silinmesi kuralı vardır. SEGBİS’te ise kanun yoluna gidebilen kalıcı delil kaydı mantığı öne çıkar.\nAklında kalsın: SEGBİS tutanağı nitelikli e-imza ile saklanır.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.4.\n<b>Hükmün özü:</b> SEGBİS’te yazılı tutanağa dönüştürülen kayıt, nitelikli elektronik imza ile imzalanır ve saklanır.\n<b>Neden doğru:</b> C seçeneği, belgelendirme protokolünün son aşamasını doğru verir.\n<b>Nerede karışır:</b> e-Duruşmada kayıt rejimi farklıdır ve kayıtların 14 gün sonra silinmesi kuralı vardır. SEGBİS’te ise kanun yoluna gidebilen kalıcı delil kaydı mantığı öne çıkar.\n<b>Aklında kalsın:</b> SEGBİS tutanağı nitelikli e-imza ile saklanır.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 6, 7",
     "mevzuatAlinti": "SEGBİS Yön. m.6/1: SEGBİS ile elde edilen kayıtlar, nitelikli elektronik imza ile imzalanarak güvenli bir şekilde talep eden makam tarafından saklanır. m.7/1: SEGBİS ile elde edilen kayıtlar, ilgili mevzuatta öngörülen usule göre UYAP Bilişim Sisteminde yazılı tutanağa dönüştürülüp, elektronik imza ile imzalanır.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01026",
@@ -2588,24 +2749,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS kayıtları ile ilgili aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Kayıtlar taraflara verilmez; talep veya itiraz hâlinde yalnızca makam gözetiminde izletilebilir."
     ],
     "yanlis": [
-      "Ses ve görüntü kayıtları talep hâlinde taraflara doğrudan verilir.",
+      "Kayıtlar taraflara kesinlikle doğrudan verilir.",
       "Kayıtlar ihtiyaç hâlinde mahkeme kararı olmadan internetten indirilebilir.",
       "Kayıtlar iki hafta sonunda silinir.",
-      "Kayıtlar talep ve itiraz beklenmeksizin vekillere dijital ortamda iletilir."
+      "Kayıtlar yalnız vekillere flash bellekle teslim edilir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.4 ve s.14.\nHükmün özü: SEGBİS’te ses ve görüntü kaydı taraflara doğrudan verilmez; yazılı tutanağa dönüştürülen kayıtlar gerekli hâllerde makam gözetiminde izletilebilir.\nNeden doğru: D seçeneği doğrudur; görsel notta “kırmızı ikaz” olarak kaydın taraflara kesinlikle doğrudan verilmeyeceği belirtilmiştir.\nNerede karışır: SEGBİS kayıt rejimi e-Duruşma ile karıştırılmamalıdır. e-Duruşmada kural olarak kayıt alınmaz ve istisnai kayıtlar kısa sürede silinir; SEGBİS’te ise kayıt delil niteliği taşır ancak taraflara doğrudan verilmez.\nAklında kalsın: SEGBİS kaydı verilmez; gerekiyorsa gözetimde izletilir.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.4 ve s.14.\n<b>Hükmün özü:</b> SEGBİS’te ses ve görüntü kaydı taraflara doğrudan verilmez; yazılı tutanağa dönüştürülen kayıtlar gerekli hâllerde makam gözetiminde izletilebilir.\n<b>Neden doğru:</b> D seçeneği doğrudur; görsel notta “kırmızı ikaz” olarak kaydın taraflara kesinlikle doğrudan verilmeyeceği belirtilmiştir.\n<b>Nerede karışır:</b> SEGBİS kayıt rejimi e-Duruşma ile karıştırılmamalıdır. e-Duruşmada kural olarak kayıt alınmaz ve istisnai kayıtlar kısa sürede silinir; SEGBİS’te ise kayıt delil niteliği taşır ancak taraflara doğrudan verilmez.\n<b>Aklında kalsın:</b> SEGBİS kaydı verilmez; gerekiyorsa gözetimde izletilir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 8",
     "mevzuatAlinti": "SEGBİS Yön. m.8/1-2: (1) Ses ve görüntü kayıtları taraflara verilmez ancak yazılı tutanağa dönüştürülen kayıtlar kanunlarda öngörülen şartlara uygun olarak verilebilir. (2) Talep veya itiraz halinde ses ve görüntü kayıtları, kanunlarda öngörülen şartlara uygun olarak soruşturma ve kovuşturma makamı gözetiminde ilgilisine izletilebilir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01027",
@@ -2616,11 +2777,11 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Ceza muhakemesinde SEGBİS kayıt ve belgelendirme protokolü ile ilgili aşağıdakilerden hangisi __yanlıştır?__",
+    "soru": "Ceza muhakemesinde SEGBİS kayıt ve belgelendirme protokolü ile ilgili aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
-      "SEGBİS kayıtları iki hafta sonunda geri döndürülemeyecek şekilde silinir."
+      "SEGBİS kayıtları e-Duruşma kayıtları gibi iki hafta sonunda kesin olarak silinir."
     ],
     "yanlis": [
       "Önce ses ve görüntü kaydı alınır.",
@@ -2628,12 +2789,12 @@
       "Tutanak nitelikli elektronik imza ile imzalanıp saklanır.",
       "Kayıtlar taraflara doğrudan verilmez."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.4, s.10 ve s.13.\nHükmün özü: SEGBİS’te kayıt alınır, yazılı tutanağa dönüştürülür ve nitelikli elektronik imza ile saklanır. e-Duruşmada ise kayıt rejimi farklıdır; istisnai kayıtlar Merkezi Kayıt Sisteminde iki hafta tutulup silinir.\nNeden doğru: E seçeneği yanlıştır; iki hafta sonunda silinme kuralı e-Duruşma kayıt rejimiyle ilgilidir, SEGBİS için genel kural değildir.\nNerede karışır: Sınavda en büyük tuzaklardan biri SEGBİS kaydının e-Duruşma gibi silindiğini sanmaktır. Görsel notta bu özellikle tuzak olarak vurgulanmıştır.\nAklında kalsın: SEGBİS kaydı silinmez; e-Duruşma istisnai kaydı 14 gün sonra silinir.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.4, s.10 ve s.13.\n<b>Hükmün özü:</b> SEGBİS’te kayıt alınır, yazılı tutanağa dönüştürülür ve nitelikli elektronik imza ile saklanır. e-Duruşmada ise kayıt rejimi farklıdır; istisnai kayıtlar Merkezi Kayıt Sisteminde iki hafta tutulup silinir.\n<b>Neden doğru:</b> E seçeneği yanlıştır; iki hafta sonunda silinme kuralı e-Duruşma kayıt rejimiyle ilgilidir, SEGBİS için genel kural değildir.\n<b>Nerede karışır:</b> Sınavda en büyük tuzaklardan biri SEGBİS kaydının e-Duruşma gibi silindiğini sanmaktır. Görsel notta bu özellikle tuzak olarak vurgulanmıştır.\n<b>Aklında kalsın:</b> SEGBİS kaydı silinmez; e-Duruşma istisnai kaydı 14 gün sonra silinir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 6, 7, 8; e-Duruşma Yön. m. 15",
     "mevzuatAlinti": "SEGBİS Yön. m.6/1, m.8/1 ve e-Duruşma Yön. m.14/2, m.15/2: SEGBİS kayıtları nitelikli elektronik imza ile imzalanarak saklanır ve taraflara verilmez; e-Duruşmada ise kural olarak ses ve görüntü kaydı yapılamaz, zorunlu hâllerde alınan kayıtlar Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilip geri döndürülemeyecek şekilde silinir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01028",
@@ -2722,24 +2883,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, yargı çevresi dışında başka adliyede bulunan kişi bakımından tutanağı kim tutar?",
     "dogru": [
       "Yazı işleri müdürü veya görevli personel"
     ],
     "yanlis": [
-      "Görevli kolluk amiri veya memuru",
+      "Kolluk görevlisi",
       "Kurum yönetimi",
       "Baro temsilcisi",
       "Taraf vekili"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.5.\nHükmün özü: Yargı çevresi dışında başka adliyede bulunan kişi bakımından tutanağı yazı işleri müdürü veya görevli personel tutar.\nNeden doğru: D seçeneği doğrudur; görsel tabloda bu lokasyon için tutanak görevlisi yazı işleri müdürü veya görevli personel olarak gösterilmiştir.\nNerede karışır: Ceza infaz kurumu ve tedavi kurumu gibi yerlerde tutanak kolluk görevlisiyle ilişkilendirilmiştir. Başka adliye/yargı çevresi dışı durumda yazı işleri müdürü veya görevli personel esastır.\nAklında kalsın: Başka adliyede tutanak: yazı işleri müdürü veya görevli personel.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.5.\n<b>Hükmün özü:</b> Yargı çevresi dışında başka adliyede bulunan kişi bakımından tutanağı yazı işleri müdürü veya görevli personel tutar.\n<b>Neden doğru:</b> D seçeneği doğrudur; görsel tabloda bu lokasyon için tutanak görevlisi yazı işleri müdürü veya görevli personel olarak gösterilmiştir.\n<b>Nerede karışır:</b> Ceza infaz kurumu ve tedavi kurumu gibi yerlerde tutanak kolluk görevlisiyle ilişkilendirilmiştir. Başka adliye/yargı çevresi dışı durumda yazı işleri müdürü veya görevli personel esastır.\n<b>Aklında kalsın:</b> Başka adliyede tutanak: yazı işleri müdürü veya görevli personel.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 16",
     "mevzuatAlinti": "SEGBİS Yön. m.16/2-3: (2) Talep edilen makam talep doğrultusunda, dinlenecek kişinin dinleme odasında hazır edilmesini, bu kişinin dinleme talebinde belirtilen kişi olduğuna dair bir tutanak düzenlenmesini sağlar. (3) ...dinlenecek kişinin kimliği, adliyelerde yazı işleri müdürü veya hâkim tarafından görevlendirilecek personel marifetiyle tespit edilir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01032",
@@ -2750,24 +2911,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, lokasyona göre hazırlık ve kimlik tespiti ile ilgili aşağıdakilerden hangisi __yanlıştır?__",
+    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, lokasyona göre hazırlık ve kimlik tespiti ile ilgili aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "Mazeretli olarak huzurda bulunamayan kişi bakımından tutanağı daima taraf vekili tutar."
     ],
     "yanlis": [
-      "Ceza infaz kurumunda kimlik bilgileri talep eden makamca kurum yönetimine bildirilir.",
-      "Tedavi kurumlarında kimlik bilgileri talep eden makamca kurum yönetimine ve kolluk birimine bildirilir.",
-      "Yargı çevresi dışında kimlik bilgileri talep eden makamca talep edilen makama bildirilir.",
-      "Mazeretli olarak huzurda bulunamayan kişi bakımından tutanağı kolluk görevlisi düzenler."
+      "Ceza infaz kurumunda kimlik bilgilerini kurum yönetimi bildirir.",
+      "Tedavi kurumlarında kimlik bilgilerini kurum yönetimi ve kolluk birimi bildirir.",
+      "Yargı çevresi dışında kimlik bilgilerini talep edilen makam bildirir.",
+      "Mazeretli olarak huzurda bulunamayan kişi bakımından kimlik bildirimi ilgili kolluk birimiyle bağlantılıdır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.5.\nHükmün özü: Mazeretli olarak huzurda bulunamayan kişi bakımından kimlik bildirimi ilgili kolluk birimiyle; tutanak ise kolluk görevlisiyle bağlantılı gösterilmiştir.\nNeden doğru: E seçeneği yanlıştır; tutanağı taraf vekili tutmaz.\nNerede karışır: e-Duruşmada taraf ve vekil portaldan aktif usul işlemi yapabilir. Ancak SEGBİS’te kimlik tespiti ve tutanak görevlileri lokasyona göre belirlenir; taraf vekili bu görevi üstlenmez.\nAklında kalsın: SEGBİS’te kimlik ve tutanak görevlileri lokasyona göre değişir; taraf vekili tutanak görevlisi değildir.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.5.\n<b>Hükmün özü:</b> Mazeretli olarak huzurda bulunamayan kişi bakımından kimlik bildirimi ilgili kolluk birimiyle; tutanak ise kolluk görevlisiyle bağlantılı gösterilmiştir.\n<b>Neden doğru:</b> E seçeneği yanlıştır; tutanağı taraf vekili tutmaz.\n<b>Nerede karışır:</b> e-Duruşmada taraf ve vekil portaldan aktif usul işlemi yapabilir. Ancak SEGBİS’te kimlik tespiti ve tutanak görevlileri lokasyona göre belirlenir; taraf vekili bu görevi üstlenmez.\n<b>Aklında kalsın:</b> SEGBİS’te kimlik ve tutanak görevlileri lokasyona göre değişir; taraf vekili tutanak görevlisi değildir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 13, 14, 15, 16",
     "mevzuatAlinti": "SEGBİS Yön. m.13/2, m.14/2, m.15/2, m.16/1: Huzurda bulunamayanlar (m.13), ceza infaz kurumunda bulunanlar (m.14), tedavi kurumlarında bulunanlar (m.15) ve yargı çevresi dışında bulunanlar (m.16) bakımından kimlik bilgilerini ve hazırlıkları ilgili birim/makama bildiren daima talep eden makamdır.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01033",
@@ -2778,11 +2939,11 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, genel işlemlerde SEGBİS kullanımı bakımından aşağıdakilerden hangisi doğrudur?",
     "dogru": [
-      "Olanak bulunması hâlinde işlemler SEGBİS ile kayda alınabilir; mağdur çocuklarda ise kayıt zorunludur."
+      "Genel işlemlerde SEGBİS kullanımı takdiridir."
     ],
     "yanlis": [
       "Her mağdur çocuk mutlaka SEGBİS ile dinlenir.",
@@ -2790,12 +2951,12 @@
       "Yakalanan kişi SEGBİS yoksa en geç 48 saat içinde mahkeme önüne çıkarılır.",
       "SEGBİS kayıtları taraflara doğrudan dijital kopya olarak verilir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.6.\nHükmün özü: Genel işlemlerde SEGBİS kullanımı takdiridir; bazı özel hallerde ise zorunluluk veya özel usul ortaya çıkar.\nNeden doğru: A seçeneği doğrudur. Görsel notta genel kural olarak SEGBİS kullanımının takdiri olduğu belirtilmiştir.\nNerede karışır: Mağdur çocuk veya duruşmaya getirilmesi uygun olmayan tanık gibi özel durumlarda kayıt zorunluluğu vurgulanmıştır. Genel takdir kuralı ile özel zorunluluk karıştırılmamalıdır.\nAklında kalsın: SEGBİS’te genel kural takdir; özel hallerde zorunluluk vardır.",
-    "guven": 77,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.6.\n<b>Hükmün özü:</b> Genel işlemlerde SEGBİS kullanımı takdiridir; bazı özel hallerde ise zorunluluk veya özel usul ortaya çıkar.\n<b>Neden doğru:</b> A seçeneği doğrudur. Görsel notta genel kural olarak SEGBİS kullanımının takdiri olduğu belirtilmiştir.\n<b>Nerede karışır:</b> Mağdur çocuk veya duruşmaya getirilmesi uygun olmayan tanık gibi özel durumlarda kayıt zorunluluğu vurgulanmıştır. Genel takdir kuralı ile özel zorunluluk karıştırılmamalıdır.\n<b>Aklında kalsın:</b> SEGBİS’te genel kural takdir; özel hallerde zorunluluk vardır.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 9",
     "mevzuatAlinti": "SEGBİS Yön. m.4/1: Görüntü ile sesin aynı anda güvenli bir şekilde iletilebilmesi ve kaydedilebilmesi gerekir. m.9/1: Görüntülü ve sesli iletişim tekniğinin kullanılması olanağının varlığı hâlinde, kanunlardaki usul ve esaslar dairesinde, soruşturma veya kovuşturma aşamasında yapılan her türlü işlem SEGBİS ile kayda alınır.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01034",
@@ -2834,24 +2995,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "Ceza muhakemesinde SEGBİS sistemine göre, kimliği saklı tanığın dinlenmesiyle ilgili aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Tanığın bulunduğu yerde yetkili Cumhuriyet savcısı veya hâkim bizzat hazır bulunmak zorundadır."
     ],
     "yanlis": [
-      "Kimliği saklı tanığın bulunduğu yerde kolluk görevlisinin bulunması yeterlidir.",
-      "Kimliği saklı tanık SEGBİS ile uzaktan dinlenemez.",
+      "Kimliği saklı tanık yalnız kolluk tarafından dinlenir.",
+      "Kimliği saklı tanık hiçbir şekilde hâkim veya savcı huzurunda dinlenemez.",
       "Kimliği saklı tanığın dinlenmesi e-Duruşma sistemiyle yapılır.",
       "Kimliği saklı tanık beyanı tutanağa bağlanmaz."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.6.\nHükmün özü: Kimliği saklı tanığın dinlenmesinde, tanığın bulunduğu yerde yetkili Cumhuriyet savcısı veya hâkim bizzat hazır bulunmak zorundadır.\nNeden doğru: C seçeneği doğrudur; görsel notta kimliği saklı tanık için özel güvence olarak hâkim veya savcının bizzat hazır bulunması belirtilmiştir.\nNerede karışır: Kimliği saklı tanık, sıradan SEGBİS dinlemesi gibi değerlendirilmemelidir. Burada tanığın kimliğinin korunması ile yargısal güvence birlikte aranır.\nAklında kalsın: Kimliği saklı tanıkta hâkim/savcı bizzat hazır bulunur.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.6.\n<b>Hükmün özü:</b> Kimliği saklı tanığın dinlenmesinde, tanığın bulunduğu yerde yetkili Cumhuriyet savcısı veya hâkim bizzat hazır bulunmak zorundadır.\n<b>Neden doğru:</b> C seçeneği doğrudur; görsel notta kimliği saklı tanık için özel güvence olarak hâkim veya savcının bizzat hazır bulunması belirtilmiştir.\n<b>Nerede karışır:</b> Kimliği saklı tanık, sıradan SEGBİS dinlemesi gibi değerlendirilmemelidir. Burada tanığın kimliğinin korunması ile yargısal güvence birlikte aranır.\n<b>Aklında kalsın:</b> Kimliği saklı tanıkta hâkim/savcı bizzat hazır bulunur.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 10",
     "mevzuatAlinti": "SEGBİS Yön. m.10/2: Kimliği saklı tutulan tanıklar SEGBİS ile uzaktan dinlenebilir. Bu dinleme sırasında kimliği saklı tutulan tanığın bulunduğu yer yetkili Cumhuriyet savcısı veya hâkimi hazır bulunur.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01036",
@@ -2862,9 +3023,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "...en yakın yer SEGBİS merkezine götürülüp dinlenemiyorsa __en geç__ ne kadar sürede en yakın sulh ceza hâkimi önüne çıkarılır?",
+    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, yakalanan kişi bulunduğu yerde SEGBİS yoksa ve aynı sistem götürülemiyorsa en geç ne kadar sürede mahkeme önüne çıkarılır?",
     "dogru": [
       "24 saat"
     ],
@@ -2872,16 +3033,14 @@
       "12 saat",
       "18 saat",
       "36 saat",
-      "48 saat",
-      "1 saat",
-      "2 saat"
+      "48 saat"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.6.\nHükmün özü: Yakalanan kişi bulunduğu yerde SEGBİS yoksa ve aynı sistem götürülemiyorsa en geç 24 saat içinde, yol süresi hariç, mahkeme önüne çıkarılır.\nNeden doğru: D seçeneği doğrudur; görselde yakalama hâlinde 24 saat sınırı özellikle vurgulanmıştır.\nNerede karışır: 14 gün e-Duruşma kayıt silme süresidir; 2 gün e-Duruşma talep süresidir; 1 iş günü karar süresidir. Yakalanan kişi için SEGBİS yoksa kritik süre 24 saattir.\nAklında kalsın: Yakalanan kişi + SEGBİS yok = en geç 24 saat.",
-    "guven": 55,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.6.\n<b>Hükmün özü:</b> Yakalanan kişi bulunduğu yerde SEGBİS yoksa ve aynı sistem götürülemiyorsa en geç 24 saat içinde, yol süresi hariç, mahkeme önüne çıkarılır.\n<b>Neden doğru:</b> D seçeneği doğrudur; görselde yakalama hâlinde 24 saat sınırı özellikle vurgulanmıştır.\n<b>Nerede karışır:</b> 14 gün e-Duruşma kayıt silme süresidir; 2 gün e-Duruşma talep süresidir; 1 iş günü karar süresidir. Yakalanan kişi için SEGBİS yoksa kritik süre 24 saattir.\n<b>Aklında kalsın:</b> Yakalanan kişi + SEGBİS yok = en geç 24 saat.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 17",
     "mevzuatAlinti": "SEGBİS Yön. m.17/1-b-c: Yakalamanın yapıldığı yerde SEGBİS yoksa bu sistemin bulunduğu ve kullanıma hazır olduğu en yakın yer Cumhuriyet başsavcılığı veya mahkemesine götürülür. En geç yirmi dört saat içinde bu işlemler yapılamıyorsa, aynı süre içinde en yakın sulh ceza hâkimi önüne çıkarılır.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01038",
@@ -2892,9 +3051,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Ceza muhakemesinde SEGBİS Yönetmeliğine göre,\nI. Mağdur çocukların dinlenmesi\nII. Kimliği saklı tanıkların dinlenmesi\nIII. Yakalanan kişinin bulunduğu yerde SEGBİS olmaması\n**durumlarından hangileri özel usul ve dikkat gerektiren hâller arasında yer alır?**",
+    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, aşağıdakilerden hangileri özel dikkat gerektiren hâller arasında gösterilmiştir?\n\nI. Mağdur çocukların dinlenmesi\nII. Kimliği saklı tanıkların dinlenmesi\nIII. Yakalanan kişinin bulunduğu yerde SEGBİS olmaması",
     "dogru": [
       "I, II ve III"
     ],
@@ -2904,12 +3063,12 @@
       "I ve II",
       "II ve III"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.6.\nHükmün özü: Mağdur çocukların dinlenmesi, kimliği saklı tanıkların dinlenmesi ve yakalanan kişinin bulunduğu yerde SEGBİS olmaması özel usul ve dikkat gerektiren hâller olarak verilmiştir.\nNeden doğru: I, II ve III ifadelerinin tamamı görselde kritik istisna veya özel rejim olarak gösterilmiştir.\nNerede karışır: Bu üç durum aynı sonuçları doğurmaz: mağdur çocukta kayıt zorunluluğu, kimliği saklı tanıkta hâkim/savcı huzuru, yakalanan kişide 24 saat kuralı öne çıkar.\nAklında kalsın: Üç özel SEGBİS düğümü: mağdur çocuk, kimliği saklı tanık, yakalanan kişi.",
-    "guven": 84,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.6.\n<b>Hükmün özü:</b> Mağdur çocukların dinlenmesi, kimliği saklı tanıkların dinlenmesi ve yakalanan kişinin bulunduğu yerde SEGBİS olmaması özel usul ve dikkat gerektiren hâller olarak verilmiştir.\n<b>Neden doğru:</b> I, II ve III ifadelerinin tamamı görselde kritik istisna veya özel rejim olarak gösterilmiştir.\n<b>Nerede karışır:</b> Bu üç durum aynı sonuçları doğurmaz: mağdur çocukta kayıt zorunluluğu, kimliği saklı tanıkta hâkim/savcı huzuru, yakalanan kişide 24 saat kuralı öne çıkar.\n<b>Aklında kalsın:</b> Üç özel SEGBİS düğümü: mağdur çocuk, kimliği saklı tanık, yakalanan kişi.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 9, 10, 17",
     "mevzuatAlinti": "SEGBİS Yön. m.9/2 (mağdur çocukların dinlenmesi), m.10/2 (kimliği saklı tutulan tanıkların dinlenmesi) ve m.17/1 (yakalama halinde en geç 24 saat içinde SEGBİS veya en yakın sulh ceza hâkimi önüne çıkarma).",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01039",
@@ -2973,24 +3132,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre, e-Duruşmanın temel hukuki sonucu aşağıdakilerden hangisidir?**",
+    "soru": "Hukuk muhakemesinde e-Duruşma sistemine göre, e-Duruşmanın temel hukuki sonucu aşağıdakilerden hangisidir?",
     "dogru": [
-      "Mahkeme huzurunda yapılan duruşma ile aynı hukuki sonuçları doğurur."
+      "Mahkeme salonunda huzurda yapılan duruşma ile benzer hukuki sonuçlar doğurur."
     ],
     "yanlis": [
-      "Duruşmayı izleme imkânı verir ancak usul işlemi yapılmasına elverişli değildir.",
-      "Fiziki duruşma sayılmaz; beyanların geçerliliği için yeniden celse açılır.",
-      "Tanık ve bilirkişi beyanları yönünden geçici delil niteliği taşır.",
-      "Merkezi Kayıt Sistemine aktarıldığı andan itibaren hukuki sonuç doğurur."
+      "Duruşmayı yalnızca izleme imkânı verir, usul işlemi yapılamaz.",
+      "Duruşma yapılmış sayılmaz, mutlaka fiziki tekrar gerekir.",
+      "Yalnız tanık beyanı bakımından sonuç doğurur.",
+      "Yalnız kayıt alındığında geçerli olur."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.7.\nHükmün özü: e-Duruşma, mahkeme salonunda huzurda yapılan duruşma ile benzer hukuki sonuçlar doğurur; katılan kişi aktif usul işlemi yapabilir.\nNeden doğru: D seçeneği doğrudur; görselde e-Duruşmanın pasif bir görüntülü görüşme olmadığı, aktif usul işlemi yapılabilen bir duruşma katılımı olduğu belirtilmiştir.\nNerede karışır: e-Duruşma sadece izleme sistemi değildir. Taraf beyanı, belge sunma ve katılma gibi usul işlemleri bakımından sonuç doğurur.\nAklında kalsın: e-Duruşma gerçek duruşma etkisi doğurur; pasif izleme değildir.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.7.\n<b>Hükmün özü:</b> e-Duruşma, mahkeme salonunda huzurda yapılan duruşma ile benzer hukuki sonuçlar doğurur; katılan kişi aktif usul işlemi yapabilir.\n<b>Neden doğru:</b> D seçeneği doğrudur; görselde e-Duruşmanın pasif bir görüntülü görüşme olmadığı, aktif usul işlemi yapılabilen bir duruşma katılımı olduğu belirtilmiştir.\n<b>Nerede karışır:</b> e-Duruşma sadece izleme sistemi değildir. Taraf beyanı, belge sunma ve katılma gibi usul işlemleri bakımından sonuç doğurur.\n<b>Aklında kalsın:</b> e-Duruşma gerçek duruşma etkisi doğurur; pasif izleme değildir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 13/1",
-    "mevzuatAlinti": "MADDE 13 – (1) e-Duruşma, mahkeme huzurunda yapılan duruşma ile aynı hukuki sonuçları doğurur."
+    "mevzuatAlinti": "MADDE 13 – (1) e-Duruşma, mahkeme huzurunda yapılan duruşma ile aynı hukuki sonuçları doğurur.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01042",
@@ -3001,9 +3160,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre, aşağıdakilerden hangisi e-Duruşmada göz önüne alınacak temel ilkeler arasında __yer almaz?__**",
+    "soru": "Hukuk muhakemesinde e-Duruşma sistemine göre, aşağıdakilerden hangisi e-Duruşmanın temel ilkeleri arasında gösterilmemiştir?",
     "dogru": [
       "Kayıtların taraflara doğrudan verilmesi"
     ],
@@ -3013,12 +3172,12 @@
       "Hukuki dinlenilme hakkı",
       "Kişisel verilerin korunması"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.7 ve s.10.\nHükmün özü: e-Duruşmada usul ekonomisi, aleniyet, hukuki dinlenilme hakkı ve kişisel verilerin korunması temel ilkeler arasında gösterilmiştir. Kayıtların taraflara doğrudan verilmesi temel ilke değildir.\nNeden doğru: E seçeneği doğru cevaptır çünkü kayıtların taraflara doğrudan verilmesi e-Duruşma ilkesinin parçası değildir.\nNerede karışır: SEGBİS’te de kayıtlar taraflara doğrudan verilmez. e-Duruşmada ise kural olarak kayıt alınmaz; zorunlu hâlde alınan kayıt da 14 gün sonra silinir.\nAklında kalsın: e-Duruşmanın ilkeleri: usul ekonomisi, aleniyet, hukuki dinlenilme, kişisel veri koruması.",
-    "guven": 77,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.7 ve s.10.\n<b>Hükmün özü:</b> e-Duruşmada usul ekonomisi, aleniyet, hukuki dinlenilme hakkı ve kişisel verilerin korunması temel ilkeler arasında gösterilmiştir. Kayıtların taraflara doğrudan verilmesi temel ilke değildir.\n<b>Neden doğru:</b> E seçeneği doğru cevaptır çünkü kayıtların taraflara doğrudan verilmesi e-Duruşma ilkesinin parçası değildir.\n<b>Nerede karışır:</b> SEGBİS’te de kayıtlar taraflara doğrudan verilmez. e-Duruşmada ise kural olarak kayıt alınmaz; zorunlu hâlde alınan kayıt da 14 gün sonra silinir.\n<b>Aklında kalsın:</b> e-Duruşmanın ilkeleri: usul ekonomisi, aleniyet, hukuki dinlenilme, kişisel veri koruması.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 4/1",
-    "mevzuatAlinti": "MADDE 4 – (1) Bu Yönetmeliğin uygulanmasında hukuk yargılamasına hâkim olan tasarruf, taraflarca getirilme, taleple bağlılık, aleniyet ve usul ekonomisi ilkeleri, dürüst davranma ve doğruyu söyleme yükümlülüğü, hukuki dinlenilme hakkı, Türk Hukukunun resen uygulanması, hâkimin davayı aydınlatma ödevi ile yargılamanın sevk ve idaresine ilişkin ilkelerin yanı sıra aşağıdaki ilkeler göz önüne alınır: a) Bilgi güvenliğinin sağlanması. b) Kişisel verilerin korunması. c) Hizmet kalitesinin sağlanması. ç) Ulusal ve uluslararası standartların sağlanması."
+    "mevzuatAlinti": "MADDE 4 – (1) Bu Yönetmeliğin uygulanmasında hukuk yargılamasına hâkim olan tasarruf, taraflarca getirilme, taleple bağlılık, aleniyet ve usul ekonomisi ilkeleri, dürüst davranma ve doğruyu söyleme yükümlülüğü, hukuki dinlenilme hakkı, Türk Hukukunun resen uygulanması, hâkimin davayı aydınlatma ödevi ile yargılamanın sevk ve idaresine ilişkin ilkelerin yanı sıra aşağıdaki ilkeler göz önüne alınır: a) Bilgi güvenliğinin sağlanması. b) Kişisel verilerin korunması. c) Hizmet kalitesinin sağlanması. ç) Ulusal ve uluslararası standartların sağlanması.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01043",
@@ -3055,24 +3214,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre, hâkim e-Duruşma talebi hakkında duruşma gününden __en geç__ ne zaman karar verir?**",
+    "soru": "Hukuk muhakemesinde e-Duruşma sistemine göre, hâkim e-Duruşma talebi hakkında en geç ne zaman karar verir?",
     "dogru": [
       "Duruşmadan en az bir iş günü önce"
     ],
     "yanlis": [
-      "En az iki iş günü önce",
-      "En az üç iş günü önce",
-      "En az beş iş günü önce",
-      "Duruşma saatinde"
+      "Duruşmadan en az iki gün önce",
+      "Duruşma bittikten sonra",
+      "Karar kesinleştikten sonra",
+      "Tutanak imzalandıktan sonra"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.8.\nHükmün özü: Hâkim, e-Duruşma talebi hakkında duruşmadan en az bir iş günü önce karar verir.\nNeden doğru: B seçeneği doğrudur; karar aşamasındaki süre bir iş günüdür.\nNerede karışır: Taraf veya vekilin talebi duruşmadan en az iki gün önce yapılır. Hâkimin kararı ise en az bir iş günü önce verilir.\nAklında kalsın: Talep 2 gün; hâkim kararı 1 iş günü.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.8.\n<b>Hükmün özü:</b> Hâkim, e-Duruşma talebi hakkında duruşmadan en az bir iş günü önce karar verir.\n<b>Neden doğru:</b> B seçeneği doğrudur; karar aşamasındaki süre bir iş günüdür.\n<b>Nerede karışır:</b> Taraf veya vekilin talebi duruşmadan en az iki gün önce yapılır. Hâkimin kararı ise en az bir iş günü önce verilir.\n<b>Aklında kalsın:</b> Talep 2 gün; hâkim kararı 1 iş günü.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 9/1",
-    "mevzuatAlinti": "MADDE 9 – (1) e-Duruşma talebi hakkında hâkim, duruşma gününden en az bir iş günü önce kabul veya ret hususunda karar verir. Bu karar kesindir."
+    "mevzuatAlinti": "MADDE 9 – (1) e-Duruşma talebi hakkında hâkim, duruşma gününden en az bir iş günü önce kabul veya ret hususunda karar verir. Bu karar kesindir.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01045",
@@ -3266,9 +3425,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre kimlik doğrulama usulüyle ilgili aşağıdakilerden hangisi __yanlıştır?__**",
+    "soru": "Hukuk muhakemesinde e-Duruşma kimlik doğrulama sistemi ile ilgili aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "Avukatların kimliği her durumda kolluk görevlisi tarafından fiziken tespit edilir."
     ],
@@ -3278,12 +3437,12 @@
       "Hastalık, yaşlılık veya engellilik durumunda doğrulama e-imza veya mobil imza ile yapılır.",
       "Tanık, bilirkişi veya taraf asılı bakımından kimlik tespiti görevli personelce yapılıp tutanağa bağlanır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.9.\nHükmün özü: Avukatların doğrulaması mahkeme e-imza, mobil imza veya UYAP kayıtları üzerinden yapılabilir; her durumda kolluk görevlisinin fiziki kimlik tespiti gerekmez.\nNeden doğru: E seçeneği yanlıştır; avukatlar bakımından kolluk görevlisiyle fiziki kimlik tespiti genel kural olarak gösterilmemiştir.\nNerede karışır: SEGBİS’te ceza infaz kurumu, tedavi kurumu veya mazeretli huzurda bulunamama gibi lokasyonlarda kolluk görevlisi tutanakla ilişkili olabilir. e-Duruşmada avukat doğrulaması ayrı sistemle yapılır.\nAklında kalsın: Avukat doğrulaması: e-imza, mobil imza veya UYAP kayıtları.",
-    "guven": 67,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.9.\n<b>Hükmün özü:</b> Avukatların doğrulaması mahkeme e-imza, mobil imza veya UYAP kayıtları üzerinden yapılabilir; her durumda kolluk görevlisinin fiziki kimlik tespiti gerekmez.\n<b>Neden doğru:</b> E seçeneği yanlıştır; avukatlar bakımından kolluk görevlisiyle fiziki kimlik tespiti genel kural olarak gösterilmemiştir.\n<b>Nerede karışır:</b> SEGBİS’te ceza infaz kurumu, tedavi kurumu veya mazeretli huzurda bulunamama gibi lokasyonlarda kolluk görevlisi tutanakla ilişkili olabilir. e-Duruşmada avukat doğrulaması ayrı sistemle yapılır.\n<b>Aklında kalsın:</b> Avukat doğrulaması: e-imza, mobil imza veya UYAP kayıtları.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 12/1, 2, 4",
-    "mevzuatAlinti": "MADDE 12 – (1) e-Duruşmaya katılan taraf vekilinin kimlik tespiti; güvenli elektronik imza veya mobil imza ile UYAP kayıtları ve benzeri yöntemler kullanılarak mahkemece yapılır."
+    "mevzuatAlinti": "MADDE 12 – (1) e-Duruşmaya katılan taraf vekilinin kimlik tespiti; güvenli elektronik imza veya mobil imza ile UYAP kayıtları ve benzeri yöntemler kullanılarak mahkemece yapılır.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01053",
@@ -3294,9 +3453,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre, e-Duruşma sırasında fotoğraf çekilmesi ve ses veya görüntü kaydı yapılması bakımından aşağıdakilerden hangisi doğrudur?**",
+    "soru": "Hukuk muhakemesinde e-Duruşma sistemine göre, e-Duruşma sırasında fotoğraf çekilmesi, ses ve görüntü kaydı yapılması bakımından aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Kural olarak yasaktır."
     ],
@@ -3304,15 +3463,14 @@
       "Taraf vekili isterse her zaman serbesttir.",
       "Tanık dinleniyorsa zorunludur.",
       "Bilirkişi dinleniyorsa taraflara verilir.",
-      "Her duruşmada otomatik olarak yapılır.",
-      "Yalnızca UYAP üzerinden katılan taraf vekilinin iznine bağlıdır."
+      "Her duruşmada otomatik olarak yapılır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.10.\nHükmün özü: e-Duruşma sırasında fotoğraf çekilmesi, ses ve görüntü kaydı yapılması kural olarak yasaktır.\nNeden doğru: A seçeneği doğrudur; görsel notta bu yasak açıkça vurgulanmıştır.\nNerede karışır: SEGBİS’te kural olarak kayıt alınması ve tutanağa dönüştürülmesi esastır. e-Duruşmada ise kayıt alınması kural değil, istisnadır.\nAklında kalsın: e-Duruşmada kayıt kural değil, yasaktır.",
-    "guven": 81,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.10.\n<b>Hükmün özü:</b> e-Duruşma sırasında fotoğraf çekilmesi, ses ve görüntü kaydı yapılması kural olarak yasaktır.\n<b>Neden doğru:</b> A seçeneği doğrudur; görsel notta bu yasak açıkça vurgulanmıştır.\n<b>Nerede karışır:</b> SEGBİS’te kural olarak kayıt alınması ve tutanağa dönüştürülmesi esastır. e-Duruşmada ise kayıt alınması kural değil, istisnadır.\n<b>Aklında kalsın:</b> e-Duruşmada kayıt kural değil, yasaktır.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 14/2",
-    "mevzuatAlinti": "MADDE 14 – (2) e-Duruşma sırasında fotoğraf çekilemez ve hiçbir şekilde ses ve görüntü kaydı yapılamaz. Ancak, yargılamanın zorunlu kıldığı hâllerde, mahkemece kayıt yapılabilir. Kayıt ve yayın yasağına aykırı davranan kişi hakkında 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununun 286 ncı maddesi hükümleri uygulanır."
+    "mevzuatAlinti": "MADDE 14 – (2) e-Duruşma sırasında fotoğraf çekilemez ve hiçbir şekilde ses ve görüntü kaydı yapılamaz. Ancak, yargılamanın zorunlu kıldığı hâllerde, mahkemece kayıt yapılabilir. Kayıt ve yayın yasağına aykırı davranan kişi hakkında 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununun 286 ncı maddesi hükümleri uygulanır.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01054",
@@ -3323,24 +3481,24 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre, e-Duruşmanın kayıt altına alınmasına hangi hâlde karar verilebilir?**",
+    "soru": "Hukuk muhakemesinde e-Duruşma sistemine göre, e-Duruşma kaydı hangi hâlde alınabilir?",
     "dogru": [
-      "Yargılamanın zorunlu kıldığı hâllerde mahkemenin gerekçeli kararıyla"
+      "Yalnız yargılamanın zorunlu kıldığı hâllerde, mahkemenin gerekçeli kararıyla"
     ],
     "yanlis": [
-      "Taraflardan birinin yazılı veya sözlü talepte bulunması hâlinde",
-      "Taraf vekilinin mesleki arşiv amacıyla talepte bulunması hâlinde",
-      "Tanık veya bilirkişinin dinlenilmesine karar verildiği her celsede",
-      "Duruşma tutanağı düzenlenemediği durumlarda zabıt kâtibi kararıyla"
+      "Taraflardan biri isterse her durumda",
+      "Vekilin kişisel arşiv istemi üzerine",
+      "Tanığın beyanı alınmasa da otomatik olarak",
+      "Duruşmadan sonra taraflardan biri talep ederse"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.10.\nHükmün özü: e-Duruşmada kayıt alınması istisnadır; yalnız yargılamanın zorunlu kıldığı hâllerde mahkemenin gerekçeli kararıyla kayıt altına alınabilir.\nNeden doğru: B seçeneği doğrudur; kayıt yasağının tek istisnası zorunluluk ve gerekçeli mahkeme kararıdır.\nNerede karışır: Taraf veya vekilin istemi tek başına kayıt alınması için yeterli değildir. Kural yasak, istisna ise zorunluluk + gerekçeli karardır.\nAklında kalsın: e-Duruşma kaydı için iki şart: zorunluluk ve gerekçeli karar.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.10.\n<b>Hükmün özü:</b> e-Duruşmada kayıt alınması istisnadır; yalnız yargılamanın zorunlu kıldığı hâllerde mahkemenin gerekçeli kararıyla kayıt altına alınabilir.\n<b>Neden doğru:</b> B seçeneği doğrudur; kayıt yasağının tek istisnası zorunluluk ve gerekçeli mahkeme kararıdır.\n<b>Nerede karışır:</b> Taraf veya vekilin istemi tek başına kayıt alınması için yeterli değildir. Kural yasak, istisna ise zorunluluk + gerekçeli karardır.\n<b>Aklında kalsın:</b> e-Duruşma kaydı için iki şart: zorunluluk ve gerekçeli karar.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 15/1",
-    "mevzuatAlinti": "MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz."
+    "mevzuatAlinti": "MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01055",
@@ -3379,9 +3537,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre, Merkezi Kayıt Sisteminde tutulan kayıtlar iki haftalık sürenin sonunda ne olur?**",
+    "soru": "Hukuk muhakemesinde e-Duruşma sistemine göre, Merkezi Kayıt Sisteminde tutulan kayıtlar süre sonunda ne olur?",
     "dogru": [
       "Geri döndürülemeyecek şekilde silinir."
     ],
@@ -3391,12 +3549,12 @@
       "SEGBİS arşivine devredilir.",
       "Mahkeme kaleminde fiziki dosyaya basılır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.10 ve s.13.\nHükmün özü: e-Duruşma kayıtları Merkezi Kayıt Sisteminde 2 hafta tutulur; süre sonunda geri döndürülemeyecek şekilde silinir.\nNeden doğru: D seçeneği doğrudur; kayıtların kalıcı dosya kaydı gibi saklanması değil, silinmesi esastır.\nNerede karışır: SEGBİS kaydı dosyada kalır ve kanun yoluna gider. e-Duruşma kaydı ise istisnai alınır ve 14 gün sonra silinir.\nAklında kalsın: e-Duruşma kaydı kalıcı değil; 14 gün sonra kesin silinir.",
-    "guven": 80,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.10 ve s.13.\n<b>Hükmün özü:</b> e-Duruşma kayıtları Merkezi Kayıt Sisteminde 2 hafta tutulur; süre sonunda geri döndürülemeyecek şekilde silinir.\n<b>Neden doğru:</b> D seçeneği doğrudur; kayıtların kalıcı dosya kaydı gibi saklanması değil, silinmesi esastır.\n<b>Nerede karışır:</b> SEGBİS kaydı dosyada kalır ve kanun yoluna gider. e-Duruşma kaydı ise istisnai alınır ve 14 gün sonra silinir.\n<b>Aklında kalsın:</b> e-Duruşma kaydı kalıcı değil; 14 gün sonra kesin silinir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 15/2",
-    "mevzuatAlinti": "MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz."
+    "mevzuatAlinti": "MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01057",
@@ -3407,11 +3565,11 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "**Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin kayıt rejimine göre aşağıdakilerden hangisi __yanlıştır?__**",
+    "soru": "Hukuk muhakemesinde e-Duruşma kayıt rejimine göre aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
-      "Alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadan yayımlanabilir."
+      "Alınan kayıtlar mahkemenin ilgili işlerinin açık izni olmadan yayımlanabilir."
     ],
     "yanlis": [
       "e-Duruşma sırasında fotoğraf çekilmesi kural olarak yasaktır.",
@@ -3419,12 +3577,12 @@
       "Yargılamanın zorunlu kıldığı hâllerde mahkeme gerekçeli kararıyla kayıt alabilir.",
       "Zorunlu hâlde alınan kayıtlar Merkezi Kayıt Sisteminde 2 hafta saklanır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.10.\nHükmün özü: e-Duruşma kayıtları mahkemenin ilgili işlerinin açık izni olmadan yayımlanamaz; kural olarak kayıt yasağı vardır.\nNeden doğru: E seçeneği yanlıştır; kayıtların serbestçe yayımlanması mümkün değildir.\nNerede karışır: e-Duruşmada aleniyet ilkesi bulunur; ancak bu ilke kayıt alma ve yayımlama serbestisi anlamına gelmez. Kişisel verilerin korunması da temel ilkeler arasındadır.\nAklında kalsın: e-Duruşmada aleniyet var; kayıt/yayın serbestliği yok.",
-    "guven": 70,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.10.\n<b>Hükmün özü:</b> e-Duruşma kayıtları mahkemenin ilgili işlerinin açık izni olmadan yayımlanamaz; kural olarak kayıt yasağı vardır.\n<b>Neden doğru:</b> E seçeneği yanlıştır; kayıtların serbestçe yayımlanması mümkün değildir.\n<b>Nerede karışır:</b> e-Duruşmada aleniyet ilkesi bulunur; ancak bu ilke kayıt alma ve yayımlama serbestisi anlamına gelmez. Kişisel verilerin korunması da temel ilkeler arasındadır.\n<b>Aklında kalsın:</b> e-Duruşmada aleniyet var; kayıt/yayın serbestliği yok.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 14/2, m. 15",
-    "mevzuatAlinti": "MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz."
+    "mevzuatAlinti": "MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01058",
@@ -3489,9 +3647,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’ne göre;\nI. Kural olarak fotoğraf çekilemez.\nII. Kural olarak ses ve görüntü kaydı yapılamaz.\nIII. Yargılamanın zorunlu kıldığı hâllerde mahkeme gerekçeli kararıyla kayıt alabilir.\n**numaralanmış ifadelerden hangileri doğrudur?**",
+    "soru": "Hukuk muhakemesinde e-Duruşma kayıt rejimine göre hangileri doğrudur?\n\nI. Kural olarak fotoğraf çekmek yasaktır.\nII. Kural olarak ses ve görüntü kaydı yapmak yasaktır.\nIII. Zorunlu hâlde mahkeme gerekçeli kararıyla kayıt alabilir.",
     "dogru": [
       "I, II ve III"
     ],
@@ -3501,12 +3659,12 @@
       "I ve II",
       "II ve III"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.10.\nHükmün özü: e-Duruşmada fotoğraf, ses ve görüntü kaydı kural olarak yasaktır; yalnız yargılamanın zorunlu kıldığı hâllerde mahkemenin gerekçeli kararıyla kayıt alınabilir.\nNeden doğru: I, II ve III ifadelerinin tamamı doğrudur.\nNerede karışır: Kayıt yasağı mutlak değildir; ancak istisna çok dardır. Zorunlu hâl ve gerekçeli karar olmadan kayıt alınamaz.\nAklında kalsın: Yasak kural; zorunluluk + gerekçeli karar istisna.",
-    "guven": 84,
-    "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.10.\n<b>Hükmün özü:</b> e-Duruşmada fotoğraf, ses ve görüntü kaydı kural olarak yasaktır; yalnız yargılamanın zorunlu kıldığı hâllerde mahkemenin gerekçeli kararıyla kayıt alınabilir.\n<b>Neden doğru:</b> I, II ve III ifadelerinin tamamı doğrudur.\n<b>Nerede karışır:</b> Kayıt yasağı mutlak değildir; ancak istisna çok dardır. Zorunlu hâl ve gerekçeli karar olmadan kayıt alınamaz.\n<b>Aklında kalsın:</b> Yasak kural; zorunluluk + gerekçeli karar istisna.",
+    "guven": 95,
+    "pasif": false,
     "madde": "e-Duruşma Yön. m. 14/2, m. 15/1",
-    "mevzuatAlinti": "MADDE 14 – (2) e-Duruşma sırasında fotoğraf çekilemez ve hiçbir şekilde ses ve görüntü kaydı yapılamaz. Ancak, yargılamanın zorunlu kıldığı hâllerde, mahkemece kayıt yapılabilir. Kayıt ve yayın yasağına aykırı davranan kişi hakkında 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununun 286 ncı maddesi hükümleri uygulanır. MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz."
+    "mevzuatAlinti": "MADDE 14 – (2) e-Duruşma sırasında fotoğraf çekilemez ve hiçbir şekilde ses ve görüntü kaydı yapılamaz. Ancak, yargılamanın zorunlu kıldığı hâllerde, mahkemece kayıt yapılabilir. Kayıt ve yayın yasağına aykırı davranan kişi hakkında 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununun 286 ncı maddesi hükümleri uygulanır. MADDE 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz.",
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01061",
@@ -3627,11 +3785,11 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "SEGBİS ve e-Duruşma sistemlerinin kayıt rejimiyle ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?",
     "dogru": [
-      "SEGBİS — kayıt e-imza ile saklanır; e-Duruşma — kural olarak kayıt yasaktır, zorunlu kayıt iki hafta sonra silinir."
+      "SEGBİS — kural olarak kayıt alınır ve e-imza ile saklanır; e-Duruşma — kural olarak kayıt yasaktır, istisnai kayıt 14 gün sonra silinir."
     ],
     "yanlis": [
       "SEGBİS — kural olarak kayıt yasaktır; e-Duruşma — kural olarak kayıt alınıp dosyada kalır.",
@@ -3639,12 +3797,12 @@
       "SEGBİS — kayıt taraflara doğrudan verilir; e-Duruşma — kayıt taraflara flash bellekle teslim edilir.",
       "SEGBİS ve e-Duruşma — her iki sistemde kayıtlar aynı usulle taraflara verilir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.4, s.10 ve s.13.\nHükmün özü: SEGBİS’te kayıt alınır, tutanağa dönüştürülür ve nitelikli e-imza ile saklanır. e-Duruşmada kural olarak kayıt yasaktır; zorunlu kayıt ise 14 gün sonra silinir.\nNeden doğru: C seçeneği, iki sistemin kayıt rejimini doğru karşılaştırır.\nNerede karışır: En sık hata, SEGBİS kaydını e-Duruşma gibi silinen kayıt sanmak veya e-Duruşmada her duruşmanın kaydedildiğini düşünmektir.\nAklında kalsın: SEGBİS kayıtlı ve kalıcı; e-Duruşma kayıtsız ve istisnai kayıt geçici.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.4, s.10 ve s.13.\n<b>Hükmün özü:</b> SEGBİS’te kayıt alınır, tutanağa dönüştürülür ve nitelikli e-imza ile saklanır. e-Duruşmada kural olarak kayıt yasaktır; zorunlu kayıt ise 14 gün sonra silinir.\n<b>Neden doğru:</b> C seçeneği, iki sistemin kayıt rejimini doğru karşılaştırır.\n<b>Nerede karışır:</b> En sık hata, SEGBİS kaydını e-Duruşma gibi silinen kayıt sanmak veya e-Duruşmada her duruşmanın kaydedildiğini düşünmektir.\n<b>Aklında kalsın:</b> SEGBİS kayıtlı ve kalıcı; e-Duruşma kayıtsız ve istisnai kayıt geçici.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 6, 8; e-Duruşma Yön. m. 14, 15",
     "mevzuatAlinti": "SEGBİS Yön. m.6/1, m.8/1 ve e-Duruşma Yön. m.14/2, m.15/2: SEGBİS kayıtları nitelikli elektronik imza ile imzalanarak saklanır ve taraflara verilmez; e-Duruşmada ise kural olarak ses ve görüntü kaydı yapılamaz, zorunlu hâllerde alınan kayıtlar Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilip geri döndürülemeyecek şekilde silinir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01066",
@@ -3655,11 +3813,11 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "SEGBİS ve e-Duruşma sistemlerine göre, aşağıdaki karşılaştırmalardan hangisi doğrudur?",
     "dogru": [
-      "SEGBİS hâkim/savcı kararıyla kurumlar arası yazışmayla başlar; e-Duruşmada taraf/vekil en az iki iş günü önce portaldan talepte bulunur."
+      "SEGBİS hâkim/savcı kararıyla kurumlar arası yazışmayla başlar; e-Duruşmada taraf/vekil en az 2 gün önce portaldan talepte bulunur."
     ],
     "yanlis": [
       "SEGBİS özel hukuk uyuşmazlıklarında, e-Duruşma ceza muhakemesinde kullanılır.",
@@ -3667,12 +3825,12 @@
       "SEGBİS kayıtları taraflara doğrudan verilir; e-Duruşma kayıtları süresiz saklanır.",
       "SEGBİS ve e-Duruşmada tüm kayıtlar iki hafta sonunda silinir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.3, s.8 ve s.13.\nHükmün özü: SEGBİS’te talep mekanizması hâkim/savcı kararı ve kurumlar arası yazışma mantığıyla; e-Duruşmada ise taraf/vekilin portaldan en az iki gün önce talebiyle işler.\nNeden doğru: D seçeneği, iki sistemin talep mekanizmasını doğru karşılaştırır.\nNerede karışır: e-Duruşmadaki portal talebi SEGBİS’e; SEGBİS’teki kurumlar arası yazışma mantığı e-Duruşmaya taşınmamalıdır.\nAklında kalsın: SEGBİS kurumlar arası; e-Duruşma taraf/vekil portal talebiyle işler.",
-    "guven": 77,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.3, s.8 ve s.13.\n<b>Hükmün özü:</b> SEGBİS’te talep mekanizması hâkim/savcı kararı ve kurumlar arası yazışma mantığıyla; e-Duruşmada ise taraf/vekilin portaldan en az iki gün önce talebiyle işler.\n<b>Neden doğru:</b> D seçeneği, iki sistemin talep mekanizmasını doğru karşılaştırır.\n<b>Nerede karışır:</b> e-Duruşmadaki portal talebi SEGBİS’e; SEGBİS’teki kurumlar arası yazışma mantığı e-Duruşmaya taşınmamalıdır.\n<b>Aklında kalsın:</b> SEGBİS kurumlar arası; e-Duruşma taraf/vekil portal talebiyle işler.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 3; e-Duruşma Yön. m. 8",
     "mevzuatAlinti": "SEGBİS Yön. m.3/1-ç ve e-Duruşma Yön. m.8/2: e-Duruşma, UYAP mobil uygulamaları, avukat veya vatandaş portalı üzerinden duruşma gününden en az iki iş günü önce mahkemesinden talep edilir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01067",
@@ -3683,9 +3841,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "SEGBİS ve e-Duruşma sistemlerine göre aşağıdakilerden hangisi __yanlıştır?__",
+    "soru": "SEGBİS ve e-Duruşma sistemlerine göre aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "e-Duruşma kayıtları SEGBİS gibi dosyada kalır ve kanun yoluna gider."
     ],
@@ -3693,15 +3851,14 @@
       "SEGBİS ceza muhakemesinde kamu düzeni ve delil kaydı mantığıyla çalışır.",
       "e-Duruşma özel hukuk uyuşmazlıklarında tarafların aktif katılımına imkân verir.",
       "SEGBİS kayıtları taraflara doğrudan verilmez.",
-      "e-Duruşmada kural olarak kayıt alınması yasaktır.",
-      "SEGBİS kayıtları kanun yollarına müracaat hâlinde ilgili mercie gönderilir."
+      "e-Duruşmada kural olarak kayıt alınması yasaktır."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.12 ve s.13.\nHükmün özü: e-Duruşmada kural olarak kayıt alınmaz; zorunlu hâlde alınan kayıtlar 14 gün sonra silinir. SEGBİS kaydı ise dosyada kalma ve kanun yolu mantığıyla farklıdır.\nNeden doğru: E seçeneği yanlıştır; e-Duruşma kayıtları SEGBİS gibi dosyada kalıp kanun yoluna gitmez.\nNerede karışır: İki sistemin en kritik farkı kayıt rejimidir. SEGBİS ceza muhakemesinde delil kaydı mantığı taşır; e-Duruşma özel hayat ve kişisel veri hassasiyeti nedeniyle farklı kayıt rejimine tabidir.\nAklında kalsın: SEGBİS kaydı kalır; e-Duruşma istisnai kaydı silinir.",
-    "guven": 77,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.12 ve s.13.\n<b>Hükmün özü:</b> e-Duruşmada kural olarak kayıt alınmaz; zorunlu hâlde alınan kayıtlar 14 gün sonra silinir. SEGBİS kaydı ise dosyada kalma ve kanun yolu mantığıyla farklıdır.\n<b>Neden doğru:</b> E seçeneği yanlıştır; e-Duruşma kayıtları SEGBİS gibi dosyada kalıp kanun yoluna gitmez.\n<b>Nerede karışır:</b> İki sistemin en kritik farkı kayıt rejimidir. SEGBİS ceza muhakemesinde delil kaydı mantığı taşır; e-Duruşma özel hayat ve kişisel veri hassasiyeti nedeniyle farklı kayıt rejimine tabidir.\n<b>Aklında kalsın:</b> SEGBİS kaydı kalır; e-Duruşma istisnai kaydı silinir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 8, 22; e-Duruşma Yön. m. 14, 15",
     "mevzuatAlinti": "SEGBİS Yön. m.6/1, m.8/1 ve e-Duruşma Yön. m.14/2, m.15/2: SEGBİS kayıtları nitelikli elektronik imza ile imzalanarak saklanır ve taraflara verilmez; e-Duruşmada ise kural olarak ses ve görüntü kaydı yapılamaz, zorunlu hâllerde alınan kayıtlar Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilip geri döndürülemeyecek şekilde silinir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01068",
@@ -3712,9 +3869,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "SEGBİS ve e-Duruşma Yönetmeliklerine göre,\nI. Yakalanan kişi bakımından SEGBİS yoksa en yakın sulh ceza hâkimi önüne çıkarma — en geç 24 saat\nII. e-Duruşma talebinin yapılması — duruşma gününden __en az__ iki iş günü önce\nIII. Hâkimin e-Duruşma talebi hakkında karar vermesi — duruşma gününden __en az__ 1 iş günü önce\nIV. Zorunlu e-Duruşma kaydının Merkezi Kayıt Sisteminden silinmesi — iki hafta\n**süre eşleştirmelerinden hangileri doğrudur?**",
+    "soru": "SEGBİS ve e-Duruşma sistemlerine göre, aşağıdaki süre eşleştirmelerinden hangileri doğrudur?\n\nI. Yakalanan kişi bakımından SEGBİS yoksa mahkeme önüne çıkarma — 24 saat\nII. e-Duruşma talebinin yapılması — duruşmadan en az 2 gün önce\nIII. Hâkimin e-Duruşma talebi hakkında karar vermesi — duruşmadan en az 1 iş günü önce\nIV. Zorunlu e-Duruşma kaydının silinmesi — 2 hafta/14 gün",
     "dogru": [
       "I, II, III ve IV"
     ],
@@ -3724,12 +3881,12 @@
       "I, II ve III",
       "II, III ve IV"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.6, s.8, s.10 ve s.13.\nHükmün özü: Görsel notlarda 24 saat, 2 gün, 1 iş günü ve 2 hafta/14 gün süreleri farklı bağlamlarda verilmiştir.\nNeden doğru: I, II, III ve IV eşleştirmelerinin tamamı doğrudur.\nNerede karışır: Bu dosyanın en güçlü sınav tuzağı sürelerin yer değiştirilmesidir: 24 saat SEGBİS-yakalama; 2 gün talep; 1 iş günü karar; 14 gün kayıt silme.\nAklında kalsın: 24 saat / 2 gün / 1 iş günü / 14 gün sıralamasını bağlamıyla ezberle.",
-    "guven": 84,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.6, s.8, s.10 ve s.13.\n<b>Hükmün özü:</b> Görsel notlarda 24 saat, 2 gün, 1 iş günü ve 2 hafta/14 gün süreleri farklı bağlamlarda verilmiştir.\n<b>Neden doğru:</b> I, II, III ve IV eşleştirmelerinin tamamı doğrudur.\n<b>Nerede karışır:</b> Bu dosyanın en güçlü sınav tuzağı sürelerin yer değiştirilmesidir: 24 saat SEGBİS-yakalama; 2 gün talep; 1 iş günü karar; 14 gün kayıt silme.\n<b>Aklında kalsın:</b> 24 saat / 2 gün / 1 iş günü / 14 gün sıralamasını bağlamıyla ezberle.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 17; e-Duruşma Yön. m. 8, 9, 15",
     "mevzuatAlinti": "SEGBİS Yön. m.17/1 (24 saat) ve e-Duruşma Yön. m.8/2 (en az iki iş günü önce talep), m.9/1 (en az bir iş günü önce karar), m.15/2 (iki hafta sonra silinme).",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01069",
@@ -3740,7 +3897,7 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "soru": "SEGBİS ve e-Duruşma sistemlerine göre, aşağıdaki kayıt rejimi eşleştirmelerinden hangisi doğrudur?",
     "dogru": [
@@ -3750,15 +3907,14 @@
       "SEGBİS — 14 gün sonra silinir; e-Duruşma — dosyada kalır.",
       "SEGBİS — taraflara flash bellekle verilir; e-Duruşma — taraflara CD ile verilir.",
       "SEGBİS — kayıt yapılması yasaktır; e-Duruşma — otomatik kayıt yapılır.",
-      "SEGBİS — yalnız avukatlara verilir; e-Duruşma — yalnız tanıklara verilir.",
-      "SEGBİS — yalnızca ses kaydı alınır; e-Duruşma — yalnızca görüntü kaydı alınır."
+      "SEGBİS — yalnız avukatlara verilir; e-Duruşma — yalnız tanıklara verilir."
     ],
-    "aciklama": "İlgili madde: Ders görseli s.4, s.10, s.13 ve s.14.\nHükmün özü: SEGBİS’te kayıt taraflara verilmez, yazılı tutanak verilir veya kayıt makam gözetiminde izletilebilir. e-Duruşmada ise kural olarak kayıt alınmaz.\nNeden doğru: B seçeneği doğrudur; iki sistemin kayıt rejimini doğru ayırır.\nNerede karışır: SEGBİS kaydı avukata veya tarafa doğrudan verilmez. e-Duruşmada ise her işlem otomatik kayıt altına alınmaz.\nAklında kalsın: SEGBİS: kayıt verilmez; e-Duruşma: kural olarak kayıt yok.",
-    "guven": 80,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.4, s.10, s.13 ve s.14.\n<b>Hükmün özü:</b> SEGBİS’te kayıt taraflara verilmez, yazılı tutanak verilir veya kayıt makam gözetiminde izletilebilir. e-Duruşmada ise kural olarak kayıt alınmaz.\n<b>Neden doğru:</b> B seçeneği doğrudur; iki sistemin kayıt rejimini doğru ayırır.\n<b>Nerede karışır:</b> SEGBİS kaydı avukata veya tarafa doğrudan verilmez. e-Duruşmada ise her işlem otomatik kayıt altına alınmaz.\n<b>Aklında kalsın:</b> SEGBİS: kayıt verilmez; e-Duruşma: kural olarak kayıt yok.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 8; e-Duruşma Yön. m. 14, 15",
     "mevzuatAlinti": "SEGBİS Yön. m.6/1, m.8/1 ve e-Duruşma Yön. m.14/2, m.15/2: SEGBİS kayıtları nitelikli elektronik imza ile imzalanarak saklanır ve taraflara verilmez; e-Duruşmada ise kural olarak ses ve görüntü kaydı yapılamaz, zorunlu hâllerde alınan kayıtlar Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilip geri döndürülemeyecek şekilde silinir.",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01070",
@@ -3769,9 +3925,9 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
-    "soru": "SEGBİS ve e-Duruşma Yönetmeliklerine göre,\nI. SEGBİS’te ses ve görüntü kayıtları taraflara verilmez.\nII. e-Duruşmada taraf veya vekil kusuru olmaksızın teknik sebeple yapılamayan duruşmada dosya işlemden kaldırılmaz.\nIII. e-Duruşmada zorunlu hâlde alınan kayıtlar iki hafta sonunda silinir.\n**ifadelerinden hangileri doğrudur?**",
+    "soru": "SEGBİS ve e-Duruşma sistemlerine göre, aşağıdaki ifadelerden hangileri doğrudur?\n\nI. SEGBİS’te kayıtlar taraflara kesinlikle doğrudan verilmez.\nII. e-Duruşmada internet koparsa taraf/vekil kusuru olmaksızın dosya işlemden kaldırılmaz.\nIII. e-Duruşmada alınan zorunlu kayıtlar iki hafta sonunda silinir.",
     "dogru": [
       "I, II ve III"
     ],
@@ -3781,12 +3937,12 @@
       "I ve II",
       "II ve III"
     ],
-    "aciklama": "İlgili madde: Ders görseli s.10, s.11, s.13 ve s.14.\nHükmün özü: SEGBİS kayıtları doğrudan verilmez; e-Duruşmada taraf/vekil kusuru olmayan teknik aksaklıkta dosya işlemden kaldırılmaz; zorunlu kayıtlar iki hafta sonunda silinir.\nNeden doğru: I, II ve III ifadelerinin tamamı doğrudur.\nNerede karışır: Kayıt verilmesi, teknik aksaklık ve kayıt silinmesi ayrı kurallardır. Hepsi farklı sayfalarda fakat aynı karşılaştırma mantığında verilmiştir.\nAklında kalsın: SEGBİS kayıt verilmez; e-Duruşma teknik arıza kusursuzsa yaptırım yok; kayıt varsa 14 gün sonra silinir.",
-    "guven": 84,
-    "pasif": true,
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.10, s.11, s.13 ve s.14.\n<b>Hükmün özü:</b> SEGBİS kayıtları doğrudan verilmez; e-Duruşmada taraf/vekil kusuru olmayan teknik aksaklıkta dosya işlemden kaldırılmaz; zorunlu kayıtlar iki hafta sonunda silinir.\n<b>Neden doğru:</b> I, II ve III ifadelerinin tamamı doğrudur.\n<b>Nerede karışır:</b> Kayıt verilmesi, teknik aksaklık ve kayıt silinmesi ayrı kurallardır. Hepsi farklı sayfalarda fakat aynı karşılaştırma mantığında verilmiştir.\n<b>Aklında kalsın:</b> SEGBİS kayıt verilmez; e-Duruşma teknik arıza kusursuzsa yaptırım yok; kayıt varsa 14 gün sonra silinir.",
+    "guven": 95,
+    "pasif": false,
     "madde": "SEGBİS Yön. m. 8; e-Duruşma Yön. m. 13, 15",
     "mevzuatAlinti": "SEGBİS Yön. m.8/1 (kayıtlar taraflara verilmez) ve e-Duruşma Yön. m.13/9 (taraf veya vekilin kusuru olmaksızın teknik sebeplerle yapılamaması hâlinde HMK m.150/1 uygulanmaz), m.15/2 (iki hafta sonra silinir).",
-    "pasifNeden": "guven-esigi-altinda"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
     "id": "eh-adl-01071",
@@ -3877,7 +4033,13 @@
       "Tutanak ve belgelerin gönderilmesi"
     ],
     "aciklama": "İlgili madde: HMK m.445/2\nHükmün özü: Elektronik ortamda e-imza ile dava açılabilir, harç/avans ödenebilir, dosya incelenebilir, tutanak ve belge e-ortamda hazırlanıp gönderilebilir.\nNeden doğru: İlgili kanun maddesinin ikinci fıkrasında tebligat işlemine dair açık bir sayım veya e-imza ile tebliğ edilme ifadesi yer almamaktadır.\nNerede karışır: Tebligat da e-ortamda yapıldığı için adayın zihni bu seçeneğe kayabilir; ancak kanunun ilgili maddesindeki e-imzalı sayılan işlemler arasında tebliğ geçmez.\nAklında kalsın: Dava açma, harç/avans, dosya inceleme ve belge gönderme HMK'da e-imza ile doğrudan ilişkilendirilen dört ana unsurdur.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "89689"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05451",
@@ -4007,7 +4169,13 @@
       "Elektronik ortamda yapılan işlemlerde sürenin gün sonunda bitmesi kuralı"
     ],
     "aciklama": "İlgili madde: CMK m.38/A-6\nHükmün özü: Güvenli elektronik imza, klasik mühürleme ve çoklu nüsha çıkarma zorunluluğunu ortadan kaldırır.\nNeden doğru: Kanun maddesinin altıncı fıkrasında açıkça 'mühürleme işlemi ile kanunlarda birden fazla nüshanın düzenlenmesini öngören hükümler uygulanmaz' denilmektedir.\nNerede karışır: Elektronik ortamda da mühürleme olabileceği veya kararların çok nüsha basılması gerektiği yönündeki eski alışkanlıklar yanılgıya yol açabilir.\nAklında kalsın: E-imza varsa fiziki mühür ve çoklu nüsha kuralı ceza muhakemesinde devre dışı kalır.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "103185"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05455",
@@ -4040,7 +4208,14 @@
       "Cumhuriyet savcısının havale tarihi daha yeni olan belge"
     ],
     "aciklama": "İlgili madde: CMK m.38/A-5\nHükmün özü: E-imza ile ıslak imza çelişirse UYAP'taki e-imzalı belge üstündür.\nNeden doğru: Kanunun beşinci fıkrasında açıkça 'çelişmesi halinde UYAP'ta kayıtlı olan güvenli elektronik imzalı belge geçerli kabul edilir' hükmü yer almaktadır.\nNerede karışır: Günlük hayatta ıslak imzanın her zaman daha güvenli veya nihai olduğu algısı adayı yanıltabilir. Sınavlarda en çok sorulan kritik hukuki önceliklerden biridir.\nAklında kalsın: UYAP'taki e-imzalı kayıt, elle atılan imzalardan üstündür.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "32318",
+      "89696"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05456",
@@ -4139,7 +4314,16 @@
       "Hâkimler ve Savcılar Kurulu"
     ],
     "aciklama": "İlgili madde: CMK m.38/A-11\nHükmün özü: Ceza muhakemesinde UYAP yönetmeliği çıkarma yetkisi Adalet Bakanlığı'na aittir.\nNeden doğru: Kanun maddesinin son fıkrasında 'Adalet Bakanlığı tarafından çıkarılacak yönetmelikle düzenlenir' denilmektedir.\nNerede karışır: Yargılama makamları düşünüldüğünde HSK veya Yargıtay gibi kurumlar akıl karıştırabilir.\nAklında kalsın: UYAP altyapısı ve mevzuatı idari yönüyle Adalet Bakanlığı'nın yetki alanındadır.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "32256",
+      "89684",
+      "89704",
+      "89706"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05459",
@@ -4594,7 +4778,15 @@
       "Kanun Hükmünde Kararnameyle"
     ],
     "aciklama": "İlgili madde: HMK m.445/5\nHükmün özü: Hukuk yargılamasındaki UYAP uygulama detayları yönetmeliğe bırakılmıştır.\nNeden doğru: Beşinci fıkrada açıkça 'UYAP'ın kullanılmasına dair usul ve esaslar yönetmelikle düzenlenir' ibaresi geçmektedir.\nNerede karışır: Normlar hiyerarşisi içindeki kanun, kararname veya kurul ilke kararı gibi idari/hukuki metin türleri adayın kafasını karıştırabilir.\nAklında kalsın: HMK'da UYAP'ın usul kılavuzu net olarak 'yönetmelik' işaret edilerek çizilmiştir.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "89682",
+      "89697",
+      "131138"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05493",
@@ -4918,7 +5110,13 @@
       "Dış bilişim sistemlerine gönderilen belgelerde güvenli e-imza aranmaz."
     ],
     "aciklama": "İlgili madde: CMK m.38/A-10\nHükmün özü: UYAP'tan dışarıya e-sistemle giden verinin arkasından gereksiz yere kağıt aslı yollanmaz.\nNeden doğru: 10. fıkranın son cümlesinde 'UYAP'tan dış bilişim sistemlerine gönderilen bilgi ve belgeler ayrıca zorunlu olmadıkça fiziki ortamda gönderilmez.' kuralı mevcuttur.\nNerede karışır: Kurumlar arası güvensizlik veya bürokratik alışkanlıklar nedeniyle her e-yazının arkasından posta yollama eğilimi çeldirici olarak kurgulanmıştır.\nAklında kalsın: Dijital ağ kurulduysa, istisna bir zorunluluk yoksa fiziki kargo durdurulur.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "89721"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05503",
@@ -5046,7 +5244,14 @@
       "Kaydetme işlemi yazı işleri müdürünün kişisel bilgisayarında yürütülür."
     ],
     "aciklama": "İlgili madde: HMK m.445/1\nHükmün özü: Hukuk mahkemelerinde elektronik ortamda yapılan her işlemin resmi kayıt ve saklama yeri UYAP'tır.\nNeden doğru: Birinci fıkranın ikinci cümlesinde 'Dava ve diğer yargılama işlemlerinin elektronik ortamda gerçekleştirildiği hâllerde UYAP kullanılarak veriler kaydedilir ve saklanır.' amir hükmü bulunur.\nNerede karışır: İsteğe bağlılık veya harici yedekleme zorunluluğu gibi uydurma teknik şartlar adayın zihnini bulandırmak için seçeneklere serpiştirilmiştir.\nAklında kalsın: Elektronik yargılamanın resmi hafızası ve kasası UYAP'tır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "89691",
+      "89700"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05507",
@@ -5336,7 +5541,13 @@
       "İlgili kurumun fiziki dilekçe ile resmi itirazda bulunması durumunda"
     ],
     "aciklama": "İlgili madde: CMK m.38/A-4\nHükmün özü: E-imzalı ceza evrakları kural olarak fiziki basılmaz, ancak gerekliyse istisna uygulanır.\nNeden doğru: Dördüncü fıkrada 'gerekmedikçe fiziki olarak ayrıca düzenlenmez ve ilgili kurum ve kişilere gönderilmez' denmektedir. Buradan hareketle ancak gerekmesi halinde fiziki düzenleme yapılabilir.\nNerede karışır: Sayfa sayısı veya süre sınırı gibi somut çeldiriciler kanunda yer almayan ama akla gelebilecek uydurma kurallardır.\nAklında kalsın: Temel kural fiziki basmamaktır; tek istisnası 'gerekmesi' halidir.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "89703"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05516",
@@ -5789,7 +6000,13 @@
       "Arşiv sicil numarası"
     ],
     "aciklama": "İlgili madde: HMK m.445/2\nHükmün özü: Hukuk yargılamasında e-imza ile oluşturulan belgeler için fiziki tekrar veya ek bir örnek/suret sunma zorunluluğu ortadan kalkar.\nNeden doğru: Kanunun ilgili fıkrasında açıkça 'Güvenli elektronik imza ile oluşturulan tutanak ve belgeler ayrıca fizikî olarak gönderilmez, belge örneği aranmaz' denilmektedir.\nNerede karışır: Günlük işleyişte e-imzalı evrakın yanına 'ne olur ne olmaz' diyerek eklenen fiziki suret veya çıktı alışkanlıkları, kanunun 'belge örneği aranmaz' hükmü ile doğrudan çelişir.\nAklında kalsın: E-imza varsa ek bir belge örneğine veya fotokopiye hukuken ihtiyaç yoktur.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "89702"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05530",
@@ -11583,7 +11800,13 @@
       "Ayda bir"
     ],
     "aciklama": "Kaynak: Madde 5/2\nHükmün bağlamı: Fıkra bütün kullanıcı personelin günlük iş takip disiplinini düzenler.\nHükmün özü: Başkan, üye, müdür ve diğer personel iş listesini günlük olarak kontrol eder.\nDoğru cevabın gerekçesi: Başkan, üye, müdür ve diğer personel iş listesini günlük olarak kontrol eder. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Günlük olarak kontrol etmek’dir.\nSınavda ölçülen kritik ayrım: Yükümlülük yalnız yazı işleri personeline ait değildir.\nAklında kalsın: İş listesi = her gün.\nSoru tekniği: Doğrudan hüküm | Zorluk: Zor",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "89720"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-bim-uyap5-det-0020",
@@ -14365,5 +14588,61 @@
     ],
     "aciklama": "Kaynak: Madde 5/3\nHükmün bağlamı: Kâğıt evrakın elektronik iş akışına katılma usulünü düzenler.\nHükmün özü: Fizikî gelen ve gönderilen evrak elektronik ortama aktarılır, UYAP’a kaydedilir ve ilgili birime gönderilir.\nDoğru cevabın gerekçesi: İki ayrı hüküm birlikte okunmalıdır. Fizikî gelen ve gönderilen evrak elektronik ortama aktarılır, UYAP’a kaydedilir ve ilgili birime gönderilir. Ayrıca Kanuni istisnalar dışında dosyalar güvenli elektronik imza kullanılarak UYAP’ta incelenebilir ve muhakeme işlemleri yapılabilir. Bu yüzden doğru eşleştirme her iki düzenlemeyi de yerli yerinde tutan seçenektir.\nSınavda ölçülen kritik ayrım: Tarama tek başına yeterli değildir; kayıt ve yönlendirme de gerekir.\nAklında kalsın: Fizikî → aktar → UYAP kaydı → ilgili birim.\nSoru tekniği: Karşılaştırma / süreç | Zorluk: Zor",
     "guven": 87
+  },
+  {
+    "id": "eh-master-adl-01037",
+    "arsivSoruId": "ADL_01037",
+    "kanun": "segbis",
+    "bolum": "segbis:hukuk",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "soru": "Ceza muhakemesinde SEGBİS sistemine göre, aşağıdakilerden hangisi yanlıştır?",
+    "dogru": [
+      "SEGBİS yoksa yakalanan kişi yol süresi hariç en geç 14 gün içinde mahkeme önüne çıkarılır."
+    ],
+    "yanlis": [
+      "Genel işlemlerde SEGBİS kullanımı takdiridir.",
+      "Mağdur çocukların dinlenmesi sırasında kayıt alınması zorunludur.",
+      "Kimliği saklı tanıkta bulunduğu yerde hâkim veya Cumhuriyet savcısının bizzat hazır bulunması gerekir.",
+      "Yakalanan kişi bulunduğu yerde SEGBİS yoksa ve sistem götürülemiyorsa en geç 24 saat içinde mahkeme önüne çıkarılır."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.6.\n<b>Hükmün özü:</b> Yakalanan kişi bakımından SEGBİS yoksa ve sistem götürülemiyorsa en geç 24 saat içinde mahkeme önüne çıkarma kuralı vardır.\n<b>Neden doğru:</b> E seçeneği yanlıştır; 14 gün kuralı e-Duruşma kayıtlarının silinmesiyle ilgilidir, yakalanan kişinin mahkeme önüne çıkarılmasıyla ilgili değildir.\n<b>Nerede karışır:</b> Bu dosyada 24 saat, 2 gün, 1 iş günü ve 14 gün birlikte geçtiği için süreler karıştırılabilir. Yakalanan kişi için süre 24 saattir.\n<b>Aklında kalsın:</b> 24 saat SEGBİS-yakalama; 14 gün e-Duruşma kayıt silme.",
+    "guven": 70,
+    "pasif": true,
+    "madde": "SEGBİS Yön. m. 1, m. 3; e-Duruşma Yön. m. 1",
+    "denetimDurumu": "ayni-kok:eh-adl-01022",
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-01072",
+    "arsivSoruId": "ADL_01072",
+    "kanun": "segbis",
+    "bolum": "segbis:hukuk",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+    "soru": "SEGBİS ve e-Duruşma sistemlerine göre, aşağıdakilerden hangisi yanlıştır?",
+    "dogru": [
+      "Teknik aksaklık taraf veya vekil kusuru olmadan gerçekleşirse dosyanın işlemden kaldırılmasına kesinlikle karar verilir."
+    ],
+    "yanlis": [
+      "SEGBİS ceza muhakemesinde kullanılır.",
+      "e-Duruşma hukuk muhakemesinde kullanılır.",
+      "SEGBİS kayıtları doğrudan taraflara verilmez.",
+      "e-Duruşmada zorunlu hâlde alınan kayıtlar 14 gün sonra silinir."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Ders görseli s.11, s.13 ve s.14.\n<b>Hükmün özü:</b> Teknik aksaklık taraf veya vekil kusuru olmaksızın gerçekleşirse HMK m.150 uyarınca dosyanın işlemden kaldırılmasına kesinlikle karar verilmez.\n<b>Neden doğru:</b> E seçeneği yanlıştır; görsel notta teknik arıza tuzağı olarak bu kural açıkça belirtilmiştir.\n<b>Nerede karışır:</b> Tarafın kendi kusuruyla katılmaması ile sistemsel teknik aksaklık aynı değildir. Kusursuz teknik arıza dosyanın işlemden kaldırılması sonucunu doğurmaz.\n<b>Aklında kalsın:</b> Teknik arızada taraf/vekil kusuru yoksa HMK 150 uygulanmaz.",
+    "guven": 70,
+    "pasif": true,
+    "madde": "SEGBİS Yön. m. 1, m. 3; e-Duruşma Yön. m. 1",
+    "denetimDurumu": "ayni-kok:eh-adl-01067",
+    "pasifNeden": "sistemde-tekrar"
   }
 ]

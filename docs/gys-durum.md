@@ -2,39 +2,77 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-09
-Son test koşusu: gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bkz. docs/gys-durum-kaynaklar.md bölüm 4)
+Son üretim: 2026-12-10
+Son test koşusu: AYM resmî Anayasa kaynağı 198/198 madde; paketleme 79 paket/16.576 aktif; doğrulama 35.115 tekil ve kapsam 0 ihlal geçti. Hedefli veri testleri 9 geçti; 1 test 10 boş ÜDS son kategorisini bildirdi, 2 arayüz testi Playwright tarayıcısı eksikliği nedeniyle başlayamadı.
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **33234**
-- Aktif (`pasif` değil): **16113**
-- Pasif (karantina/bekleyen dâhil): **17121**
+- Toplam kayıt (dosyalar arası kopya dahil): **35115**
+- Aktif (`pasif` değil): **16576**
+- Pasif (karantina/bekleyen dâhil): **18539**
 - `durum: ajan_kuyruk` olan: **0**
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
-| `ham-kaynak-resmi-dogrulama-bekliyor` | 12427 |
-| `guven-esigi-altinda` | 1834 |
-| `(belirtilmemiş)` | 1624 |
+| `ham-kaynak-resmi-dogrulama-bekliyor` | 14199 |
+| `(belirtilmemiş)` | 1622 |
+| `guven-esigi-altinda` | 1078 |
 | `yeniden-inceleme-bekliyor` | 361 |
-| `sistemde-tekrar` | 230 |
+| `sistemde-tekrar` | 355 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
-| `kapsam-disi` | 126 |
+| `kapsam-disi` | 150 |
+| `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
-| `resmi-sayfa-cevap-kapsami-zayif` | 58 |
+| `sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 64 |
 | `sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor` | 46 |
+| `sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 43 |
+| `sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 36 |
 | `mukerrer-soru` | 28 |
-| `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 28 |
-| `resmi-madde-eslesmesi-bekliyor` | 22 |
+| `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
+| `resmi-madde-eslesmesi-bekliyor` | 21 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
-| `eksik-onerme-kalite-denetimi` | 16 |
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
+| `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
 | `mukerrer-soru-koku-yeniden-yazim-bekliyor` | 6 |
-| `gecici-madde-guncellik-denetimi-bekliyor` | 5 |
-| `129-1-guncel-resmi-kaynak-bekliyor` | 4 |
+| `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
+| `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
+| `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
+| `sistemde-tekrar: aynı soru kökü başka kayıtta` | 2 |
+| `guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.` | 1 |
+| `guven-esigi-altinda: Aynı hüküm (4721 m.29) için #46 daha temiz kurguyla aktif; bu kayıt yinelenen, çeldiricileri uygunsuz.` | 1 |
+| `guven-esigi-altinda: 657 m.36/I için aynı soru #3 ile yinelenen; tekrar önlemek için pasif.` | 1 |
+| `guven-esigi-altinda: Devlet İstatistik Enstitüsü 2005te Türkiye İstatistik Kurumuna dönüştü; metin güncel değil.` | 1 |
+| `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; güncellik kanıtlanamadı, #5 ile de yinelenen.` | 1 |
+| `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı); güncellik kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: Çevre ve Şehircilik Bakanı adı değişti; güncellik kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.` | 1 |
+| `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: #6 ile yinelenen; stem bozuk ("aşağıdakilerden hangisi" iki kez).` | 1 |
+| `guven-esigi-altinda: #40 ile yinelenen.` | 1 |
+| `guven-esigi-altinda: #41 ile yinelenen; stemde "askerî" ifadesi m.6/d metninde yok.` | 1 |
+| `guven-esigi-altinda: #42 ile yinelenen.` | 1 |
+| `guven-esigi-altinda: #35 ile yinelenen.` | 1 |
+| `guven-esigi-altinda: #34 ile yinelenen.` | 1 |
+| `guven-esigi-altinda: #58 ile yinelenen; çeldiriciler ("İhale teklif usulü" vb.) uydurma terimler.` | 1 |
+| `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.` | 1 |
+| `guven-esigi-altinda: Yeni Türk Lirası tutarı ezber sorusu; tutar güncel eşik/değerlemeye tabi olabilir, güncellik kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: Bilim, Sanayi ve Teknoloji Bakanlığı adı Sanayi ve Teknoloji Bakanlığına dönüştü; güncellik kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: "Bağlı olduğu meslek odasına" çeldiricisi m.27 uyarınca da doğru (meslek sicili için odalara bildirilir); çoklu doğru riski, #71 ile yinelenen.` | 1 |
+| `guven-esigi-altinda: m.46 Devlet Personel Başkanlığı kurumunun güncel durumu şüpheli (CBK sonrası); 'Cumhurbaşkanlığı' çeldiricisi tartışmalı` | 1 |
+| `guven-esigi-altinda: 'tasvip' = onay; 'İçişleri Bakanlığının onayı ile' içeren çeldiriciler doğru sayılabilir; bucak sistemi güncelliği şüpheli` | 1 |
+| `guven-esigi-altinda: Cumhurbaşkanı onayı içeren çeldiriciler (teklif+onay) doğru sayılabilir; bucak hükmünün güncelliği şüpheli` | 1 |
+| `guven-esigi-altinda: Doğru şık soru kökünün tekrarı (tautoloji); 'Bölge adliye mahkemesi' ve 'Yargıtay' yüksek görevli mahkeme olabileceğinden çeldiriciler belirsiz` | 1 |
+| `guven-esigi-altinda: Çeldiriciler (aile içi şiddet, gizli tanık kararları) koruma tedbiri kapsamında sayılabilir; kök belirsiz` | 1 |
+| `guven-esigi-altinda: 'Çocuğun anne veya babası' çeldiricisi yargılama usulünde de bulunabileceğinden doğru sayılabilir; madde münhasır değil` | 1 |
+| `guven-esigi-altinda: 'Sosyal çalışma görevlisi/sosyal açıdan görüş' çeldiricileri maddeyle kanıtlanıp dışlanamıyor` | 1 |
+| `guven-esigi-altinda: Altı ay içinde yönetmelik çıkarma süresi geçmiş yürürlük/ihdas hükmü; tek hedefli değil (merci ve süre karışık), güncel uygulama sorusu olarak kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: Geçici madde 37 tek seferlik 2011 geçiş hükmü; soru bağlamsız (kime, hangi başvuruyla uygulandığı belirsiz), geçici madde ezberi riski.` | 1 |
+| `guven-esigi-altinda: Metinde geçen Devlet Personel Başkanlığı güncel idari yapıda kaldırılmış; hükmün güncelliği şüpheli.` | 1 |
+| `guven-esigi-altinda: Metindeki 'Çalışma, Sosyal Hizmetler ve Aile Bakanlığı' güncel olmayan bakanlık adı; güncel muhatap kanıtlanamadı.` | 1 |
+| `guven-esigi-altinda: 5442 m.2/C'deki Bayındırlık ile Sağlık ve Sosyal Yardım Bakanlıkları artık mevcut değil; hüküm güncel değil.` | 1 |
 
 ## Dosyalara göre
 
@@ -46,21 +84,21 @@ Son test koşusu: gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bk
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
 | `gys-sorular-cikmis-ortak.json` | 110 | 68 | 42 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
-| `gys-sorular-eh-657.json` | 1213 | 1109 | 104 | 0 |
-| `gys-sorular-eh-adalet-personel.json` | 776 | 733 | 43 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1136 | 107 | 0 |
+| `gys-sorular-eh-adalet-personel.json` | 809 | 737 | 72 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 615 | 141 | 0 |
-| `gys-sorular-eh-genelge.json` | 1759 | 902 | 857 | 0 |
-| `gys-sorular-eh-magdur-aile.json` | 1902 | 1563 | 339 | 0 |
-| `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |
-| `gys-sorular-eh-ortak.json` | 1933 | 1622 | 311 | 0 |
-| `gys-sorular-eh-tebligat.json` | 200 | 192 | 8 | 0 |
-| `gys-sorular-eh-uyap-segbis.json` | 441 | 341 | 100 | 0 |
-| `gys-sorular-eh-yargi.json` | 2497 | 2228 | 269 | 0 |
-| `gys-sorular-eh-yazi-isleri.json` | 725 | 702 | 23 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
+| `gys-sorular-eh-genelge.json` | 1759 | 950 | 809 | 0 |
+| `gys-sorular-eh-magdur-aile.json` | 1902 | 1696 | 206 | 0 |
+| `gys-sorular-eh-mali-ihale.json` | 476 | 470 | 6 | 0 |
+| `gys-sorular-eh-ortak.json` | 1984 | 1791 | 193 | 0 |
+| `gys-sorular-eh-tebligat.json` | 201 | 192 | 9 | 0 |
+| `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2251 | 280 | 0 |
+| `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
-| `gys-sorular-eski-havuz-imported.json` | 14199 | 1662 | 12537 | 0 |
+| `gys-sorular-eski-havuz-imported.json` | 14199 | 0 | 14199 | 0 |
 | `gys-sorular-genelge-arsiv.json` | 25 | 17 | 8 | 0 |
 | `gys-sorular-genelge-bigm.json` | 35 | 24 | 11 | 0 |
 | `gys-sorular-genelgeler.json` | 8 | 3 | 5 | 0 |
@@ -70,7 +108,8 @@ Son test koşusu: gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bk
 | `gys-sorular-kamusinav-ozgun-parti-01.json` | 17 | 17 | 0 | 0 |
 | `gys-sorular-kamusinav-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-kamusinav-parti3.json` | 40 | 40 | 0 | 0 |
-| `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 264 | 28 | 0 |
+| `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 222 | 70 | 0 |
+| `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 81 | 0 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
 | `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
 | `gys-sorular-kamusinav-verified.json` | 1 | 1 | 0 | 0 |
@@ -81,6 +120,14 @@ Son test koşusu: gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bk
 | `gys-sorular-mevzuat-detay.json` | 1306 | 249 | 1057 | 0 |
 | `gys-sorular-mevzuat-ozgun.json` | 406 | 340 | 66 | 0 |
 | `gys-sorular-ortak.json` | 41 | 11 | 30 | 0 |
+| `gys-sorular-ozgun-matematik-02.json` | 90 | 90 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 70 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-b-02.json` | 100 | 100 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-c-02.json` | 48 | 48 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-d-02.json` | 92 | 92 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-e-02.json` | 123 | 123 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-f-02.json` | 124 | 124 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-g-02.json` | 92 | 92 | 0 | 0 |
 | `gys-sorular-parti10.json` | 30 | 30 | 0 | 0 |
 | `gys-sorular-parti11.json` | 24 | 24 | 0 | 0 |
 | `gys-sorular-parti12.json` | 16 | 16 | 0 | 0 |
@@ -105,6 +152,7 @@ Son test koşusu: gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bk
 | `gys-sorular-sorutxt-ortak.json` | 50 | 49 | 1 | 0 |
 | `gys-sorular-sorutxt-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
+| `gys-sorular-sorutxt-resmi-uretim.json` | 893 | 893 | 0 | 0 |
 | `gys-sorular-uds-konu.json` | 42 | 19 | 23 | 0 |
 | `gys-sorular-uds.json` | 20 | 12 | 8 | 0 |
 | `gys-sorular-yargi-derin.json` | 110 | 5 | 105 | 0 |
@@ -117,7 +165,6 @@ Bir kaynak tamamlandıkça ilgili satırı güncelleyin.
 
 | Kaynak | Kalan | Durum |
 |---|---|---|
-| D:Eski Soru Havuzu · kamusinav_sorular.txt | benzersiz soru sayısı ölçülmedi (≈48.199 benzersiz kayıt) | kamusinav-ozgun-parti-01 (17 soru) işlendi |
-| ADALET_BAKANLIGI_MASTER (denetim bekleyen) | 1.243 | işlenmedi |
-| Ajan kuyruğu | 14.937 | işlenmedi |
-| D:Eski Soru Havuzu · sorular.txt | ≈122.675 satır | ≈%0,2 entegre (anayasa-pilot 17, 657-pilot 21) |
+| D:Eski Soru Havuzu · kamusinav_sorular.txt | 51.543 kaynak kimliği | 2.921 kimlik aktif kayda bağlı; cevap doğrulaması sürüyor |
+| ADALET_BAKANLIGI_MASTER | 0 | 14.473 kimliğin tamamı hesapta; bekleyen yok |
+| D:Eski Soru Havuzu · sorular.txt | 116.219 kaynak kimliği | 6.632 kimlik aktif kayda bağlı; resmî madde/kategori eşlemesi sürüyor |

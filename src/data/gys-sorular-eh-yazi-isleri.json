@@ -29,7 +29,14 @@
       "Fazla ve esnek çalışma kaydı"
     ],
     "aciklama": "İlgili madde: Madde 70.\nHükmün özü: Komisyon yazı işleri müdürlüğünde tutulması zorunlu kılınan resmi idari kayıtların çerçevesidir.\nNeden doğru: Yönetmelik hükümleri uyarınca komisyon bünyesinde özlük, karar, personel nöbet, genelge ve görüş, duyuru, fazla ve esnek çalışma, hâkim bilgi, komisyon gündem, bilirkişi listesi, sınav ve dava işleri kayıtlarının tutulması zorunludur. Bu zorunlu kayıtlar arasında 'disiplin soruşturması kaydı' adıyla bağımsız bir ana kayıt türü sayılmamıştır. Personelin kesinleşen disiplin cezaları müstakil bir defter yerine özlük kaydı başlığı altında bir alt sütun olarak takip edilir.\nNerede karışır: Personelin memuriyeti boyunca aldığı kesinleşen disiplin cezalarının kayıt altına alınması zorunluluğu nedeniyle, bu idari işlemin doğrudan 'disiplin soruşturması kaydı' adı altında ayrı bir ana kayıt türünde yürütüldüğü zannedilebilir.\nAklında kalsın: Yönetmelikte tam 11 zorunlu kayıt sayılmıştır; disiplin cezası kendi başına bir ana kayıt değil, özlük kaydının içerisindeki alt sütunlardan biridir.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "23649",
+      "132486"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00002",
@@ -768,7 +775,13 @@
       "Herhangi bir nedenle görevine gelemeyen hâkimin yerine, bu hâkim görevine başlayıncaya veya Kurulca yetkilendirme yapılıncaya kadar o yerdeki hâkimler arasından görevlendirme yapmak"
     ],
     "aciklama": "İlgili madde: Madde 222 ve Madde 223.\nHükmün özü: Komisyon kurulunun kolektif iradesiyle karar bağlanan görevler ile komisyon başkanının tek başına yürütebileceği idari işlerin yetki yönünden sınırlarının çizilmesidir.\nNeden doğru: Yönetmeliğin 222. maddesinin on yedinci fıkrasına göre 'Bilirkişi ve tercüman listelerini düzenlemek, yeminlerini verdirmek, listeden çıkartma ile bilirkişilik görevi yapmaktan belirli bir süre yasaklama işlemlerini yapmak' doğrudan adalet komisyonu kurulunun (kolektif organın) görevidir. Başkan bu işlemi tek başına karara bağlayamaz. Diğer seçeneklerdeki görevler ise Madde 223 kapsamında doğrudan başkanın şahsına verilmiş bireysel yetkilerdir.\nNerede karışır: Bilirkişilerin yemin işlemlerinin veya listelerin fiziksel takibinin adliye lideri olarak komisyon başkanı gözetiminde yapılması, bu alandaki yaptırım ve liste düzenleme yetkisinin de başkanın şahsi görevi olduğu algısını yaratabilir.\nAklında kalsın: İzin, nöbet, gündem ve acil hâkim ikamesi 'Başkanın' bireysel işidir; bilirkişi listesi hazırlamak ve listeden adam atmak ise 'Komisyon Kurulunun' ortak kararıdır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "23792"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00025",
@@ -1345,7 +1358,14 @@
       "Dava işleri kaydı"
     ],
     "aciklama": "İlgili madde: MADDE 71.\nHükmün özü: Özlük kaydı, ataması komisyonca yapılan personelin kişisel, mesleki, hizmet, disiplin, eğitim, izin, sendika, mal bildirimi ve benzeri bilgilerinin tutulduğu ana personel kaydıdır.\nNeden doğru: Yönetmelik, ataması komisyonca yapılan personelin bilgilerinin tutulduğu kaydı açıkça özlük kaydı olarak tanımlar.\nNerede karışır: Hâkim bilgi kaydı BAM başkanı, daire başkanları ve üyelerin gizli olmayan bilgileri içindir; ataması komisyonca yapılan personelin ana kaydı değildir.\nAklında kalsın: Ataması komisyonca yapılan personel denince ilk ana kayıt özlük kaydıdır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "23639",
+      "23722"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00446",
@@ -1601,7 +1621,14 @@
       "Hâkim bilgi kaydı"
     ],
     "aciklama": "İlgili madde: MADDE 73.\nHükmün özü: Personel nöbet kaydı, ataması komisyonca yapılan ya da komisyon emrinde görevlendirilen personelin nöbet listesinin tutulduğu kayıttır.\nNeden doğru: Soruda verilen tanım doğrudan personel nöbet kaydına aittir.\nNerede karışır: Fazla ve esnek çalışma kaydı da personelin çalışma düzeniyle ilgilidir; ancak nöbet listesi, nöbet yeri, zamanı ve değişiklikleri personel nöbet kaydının konusudur.\nAklında kalsın: Nöbet listesi varsa personel nöbet kaydı aranır.\nDayanak kontrolü: Mevzuat.gov.tr (adli-yazi m. 73) güncel metniyle birebir uyumludur.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "51415",
+      "132425"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00454",
@@ -1665,7 +1692,13 @@
       "Karar kaydı"
     ],
     "aciklama": "İlgili madde: MADDE 74.\nHükmün özü: Genelge ve görüş kaydı, Bakanlık ve Kurul tarafından çıkarılan genelge ve görüşlerin tutulduğu kayıttır.\nNeden doğru: Madde 74’te bu kayıt açıkça Bakanlık ve Kurul tarafından çıkarılan genelge ve görüşlere bağlanmıştır.\nNerede karışır: Duyuru kaydı, Bakanlıklar, Kurul veya diğer kamu kurumları tarafından çıkarılıp adli teşkilata duyurulması gereken duyurulara ilişkindir.\nAklında kalsın: Genelge/görüş varsa genelge ve görüş kaydı; duyuru varsa duyuru kaydı.\nDayanak kontrolü: Mevzuat.gov.tr (adli-yazi m. 74) güncel metniyle birebir uyumludur.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "23746"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00456",
@@ -1729,7 +1762,13 @@
       "Dava işleri kaydı"
     ],
     "aciklama": "İlgili madde: MADDE 75.\nHükmün özü: Duyuru kaydı, Bakanlıklar, Kurul veya diğer kamu kurum ve kuruluşlarınca çıkarılıp adli teşkilata duyurulması gereken duyuruların tutulduğu kayıttır.\nNeden doğru: Soruda verilen tanım doğrudan duyuru kaydına aittir.\nNerede karışır: Genelge ve görüş kaydı yalnız Bakanlık ve Kurul tarafından çıkarılan genelge ve görüşlerle ilgilidir; duyuru kaydı daha geniş biçimde diğer kamu kurum veya kuruluşlarının duyurularını da kapsar.\nAklında kalsın: Adli teşkilata duyurulacak bildirim varsa duyuru kaydıdır.\nDayanak kontrolü: Mevzuat.gov.tr (adli-yazi m. 75) güncel metniyle birebir uyumludur.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "23747"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00458",
@@ -1762,7 +1801,15 @@
       "Genelge ve görüşlerin sıra numarası, tarihi ve çıkaran birim"
     ],
     "aciklama": "İlgili madde: MADDE 75.\nHükmün özü: Duyuru kaydı; duyurunun tarihi ve konusu ile gönderen birim sütunlarından oluşur.\nNeden doğru: Doğru seçenek m. 75(2) uyarınca duyuru kaydının üç sütununu eksiksiz verir.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "23482",
+      "89027",
+      "126681"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00459",
@@ -2151,7 +2198,13 @@
       "Fazla ve esnek çalışma kaydı"
     ],
     "aciklama": "İlgili madde: MADDE 80.\nHükmün özü: Sınav kaydı, ilk defa Devlet memurluğuna atanacaklar için yapılacak sınavlar ile görevde yükselme ve unvan değişikliği gibi sınavlara ilişkin bilgilerin tutulduğu kayıttır.\nNeden doğru: Soruda ilk atama, görevde yükselme ve unvan değişikliği sınavları sorulmaktadır; bunlar sınav kaydının kapsamındadır.\nNerede karışır: Özlük kaydında memuriyete girişte yapılan sınav sonucu ve dayanağı bulunabilir; ancak sınavların konu, tür, yer, zaman, sonuç ve niteliğini izleyen özel kayıt sınav kaydıdır.\nAklında kalsın: Sınavın konusu, türü, yeri, zamanı ve sonucu deniyorsa sınav kaydıdır.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSorularTxtIds": [
+      "51370"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00471",
@@ -2184,7 +2237,13 @@
       "Yürütmeyi durdurma kararı tarihi"
     ],
     "aciklama": "İlgili madde: MADDE 80.\nHükmün özü: Sınav kaydı; ilgililerin kimlik bilgileri, merkezî sınav puanı, iletişim bilgileri, sınavın konusu, türü, yeri, zamanı, sonucu ve sınavın niteliği sütunlarından oluşur.\nNeden doğru: Merkezî sınav puanı madde 80’de sınav kaydının unsurları arasında açıkça sayılmıştır.\nNerede karışır: Yemin tutanağı ve meslekten men bilgisi bilirkişi listesi kaydına; karar numarası ve yürütmeyi durdurma kararı tarihi dava işleri kaydına ilişkindir.\nAklında kalsın: Merkezî sınav puanı sınav kaydının ayırıcı bilgilerindendir.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSorularTxtIds": [
+      "128207"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00472",
@@ -2249,7 +2308,14 @@
       "Bilirkişi listesi kaydı"
     ],
     "aciklama": "İlgili madde: MADDE 81.\nHükmün özü: Dava işleri kaydı, komisyonun taraf olduğu davalara ilişkin bilgilerin tutulduğu kayıttır.\nNeden doğru: Yönetmelik, komisyonun taraf olduğu davalara ilişkin kayıt türünü dava işleri kaydı olarak düzenlemiştir.\nNerede karışır: Karar kaydı komisyonca verilen kararların tarih sırasına göre tutulduğu kayıttır; dava işleri kaydı ise komisyonun taraf olduğu dava sürecini izler.\nAklında kalsın: Komisyon kararları karar kaydı; komisyonun taraf olduğu dava süreçleri dava işleri kaydıdır.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSorularTxtIds": [
+      "89015",
+      "132411"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00474",
@@ -2475,7 +2541,13 @@
       "Daire başkanları kurulunun toplu denetiminde yürütülür."
     ],
     "aciklama": "İlgili madde: MADDE 82.\nHükmün özü: Komisyonun yazışma işleri, başkanın gözetim ve denetiminde yürütülür.\nNeden doğru: Yönetmelik komisyon yazışma işlerinin başkanın gözetim ve denetiminde yürütüleceğini açıkça belirtir.\nNerede karışır: Komisyon yazı işleri müdürlüğünde çok sayıda kayıt tutulması, yazışma işlerinin kayıt personelinin bağımsız sorumluluğunda olduğu anlamına gelmez.\nAklında kalsın: Komisyon yazışmalarında gözetim ve denetim başkandadır.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "51388"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00481",
@@ -2636,7 +2708,13 @@
       "Komisyon yazı işleri müdürü"
     ],
     "aciklama": "İlgili madde: MADDE 221.\nHükmün özü: Başkanın yokluğunda komisyona asıl üye başkanlık eder.\nNeden doğru: Doğru seçenek başkan yokluğunda devreye giren kişiyi doğru gösterir.\nNerede karışır: Yedek üye, asıl üyenin komisyona başkanlık etmesi veya yokluğu hâlinde komisyona katılır; doğrudan başkanın yokluğunda başkanlık edecek ilk kişi değildir.\nAklında kalsın: Başkan yoksa ilk başkanlık asıl üyeye geçer.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "88970"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00486",
@@ -3546,7 +3624,14 @@
       "Adalet Bakanlığı Personel Genel Müdürlüğüne"
     ],
     "aciklama": "İlgili madde: MADDE 222/11.\nHükmün özü: Birden fazla icra dairesi bulunan yerlerde icra müdür ve yardımcıları ile icra kâtiplerinin hangi dairede görev yapacağını belirlemek komisyonun görevidir.\nNeden doğru: Doğru seçenek birden fazla icra dairesi bulunan yerlerde personelin hangi dairede görev yapacağını belirleme yetkisini doğru gösterir.\nNerede karışır: İcra mahkemesi, icra dairesinin bağlı olacağı mahkeme bakımından ilerleyen bentte karşımıza çıkar. Personelin hangi icra dairesinde görev yapacağını belirlemek ise komisyon görevidir.\nAklında kalsın: Birden fazla icra dairesinde personelin daire dağılımını komisyon belirler.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "32538",
+      "88974"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00518",
@@ -3709,7 +3794,13 @@
       "Adalet Bakanlığının"
     ],
     "aciklama": "İlgili madde: MADDE 222/14.\nHükmün özü: Birden fazla icra dairesi ve icra mahkemesi bulunan mahallerde icra dairesinin bağlı olacağı icra mahkemesini belirlemek komisyonun görevidir.\nNeden doğru: Doğru seçenek, icra dairesi ile icra mahkemesi arasındaki bağlantıyı belirleme yetkisinin komisyona ait olduğunu doğru gösterir.\nNerede karışır: Birden fazla icra dairesinde personelin hangi dairede görev yapacağını belirleme de komisyon görevidir; burada ise ayrıca icra dairesinin hangi icra mahkemesine bağlı olacağı sorulmaktadır.\nAklında kalsın: İcra dairesi-personel dağılımı da, icra dairesi-icra mahkemesi bağlantısı da komisyon görevleri arasındadır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "53683"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00524",
@@ -4098,7 +4189,13 @@
       "Toplantıdan en az iki gün önce"
     ],
     "aciklama": "İlgili madde: MADDE 224/3.\nHükmün özü: Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır.\nNeden doğru: Doğru seçenek gündemin dağıtım süresini doğru verir.\nNerede karışır: Kararların en geç yedi gün içinde yazılması farklı bir hükümdür. Gündem dağıtımı için süre en az bir gündür.\nAklında kalsın: Gündem: en az bir gün önce; karar yazımı: en geç yedi gün içinde.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "51435"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00536",
@@ -4485,7 +4582,13 @@
       "Hâkimler ve Savcılar Kurulunca yeniden belirlenecek asıl üyeler"
     ],
     "aciklama": "İlgili madde: MADDE 15.\nHükmün özü: Asıl üyelerin yokluğunda yedek üyeler kıdemine göre komisyona katılır.\nNeden doğru: Doğru seçenekte asıl üye yokluğu hâlinde uygulanacak yedek üye sistemini doğru ifade eder.\nNerede karışır: Başkanın yokluğunda kıdemli asıl daire başkanı devreye girer. Asıl üyelerin yokluğunda ise yedek üyelerin kıdem sırası esas alınır.\nAklında kalsın: Asıl üye yoksa yedek üye kıdem sırasıyla gelir.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "88088"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00548",
@@ -5417,7 +5520,13 @@
       "Yalnızca mahkeme başkanı onaylarsa kullanılabilir."
     ],
     "aciklama": "İlgili madde: Madde 5.\nHükmün özü: UYAP vasıtasıyla dış bilişim sistemlerinden temin edilen nüfus, tapu, adlî sicil kaydı gibi bilgi, belge ve kayıtlar zorunlu olmadıkça ayrıca fizikî olarak istenilmez.\nNeden doğru: Doğru seçenek, elektronik teminin fizikî belge isteme ihtiyacını kural olarak ortadan kaldırdığını ifade eder.\nNerede karışır: Zorunlu haller saklıdır. Bu nedenle “hiçbir zaman fizikî istenmez” ifadesi doğru olmaz.\nAklında kalsın: UYAP’tan alınan dış sistem belgesi için kural: ayrıca fizikî isteme yok.",
-    "guven": 85
+    "guven": 85,
+    "kaynakSorularTxtIds": [
+      "89719"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01657",
@@ -5545,7 +5654,13 @@
       "Yalnızca dış birimlere fizikî örneği çıkarılarak gönderilir."
     ],
     "aciklama": "İlgili madde: Madde 5.\nHükmün özü: Elektronik ortamda düzenlenen ve güvenli elektronik imza ile imzalanan evrak, UYAP kapsamındaki birimlere elektronik ortamda gönderilir; ayrıca fizikî olarak gönderilmez.\nNeden doğru: Doğru seçenek hem elektronik gönderimi hem de ayrıca fizikî gönderim yapılmayacağını belirtir.\nNerede karışır: Dış birimlere elektronik gönderim mümkün değilse fizikî örnek alınabilir. Ancak UYAP kapsamındaki birimler arasında güvenli e-imzalı evrak elektronik gönderilir.\nAklında kalsın: UYAP içi e-imzalı evrakta ayrıca fizikî gönderim yoktur.",
-    "guven": 85
+    "guven": 85,
+    "kaynakSorularTxtIds": [
+      "32319"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01661",
@@ -6433,7 +6548,13 @@
       "Bölge adliye mahkemesi başkanının"
     ],
     "aciklama": "İlgili madde: Madde 8.\nHükmün özü: İdarî işler ve bilgi işlem müdürlüğü ile ihtiyaç duyulan diğer müdürlük hizmetleri Cumhuriyet başsavcısının denetimi altında yürütülür.\nNeden doğru: Doğru seçenek, bu müdürlük hizmetlerinde denetim makamını doğru gösterir.\nNerede karışır: Yazı işleri hizmetleri ilgisine göre başkan, daire başkanı veya Cumhuriyet başsavcısının denetiminde yürütülür. İdarî işler ve bilgi işlem bakımından ise Cumhuriyet başsavcısı denetimi açıkça belirtilmiştir.\nAklında kalsın: İdarî işler/bilgi işlem müdürlük hizmetleri = Cumhuriyet başsavcısı denetimi.",
-    "guven": 91
+    "guven": 91,
+    "kaynakSorularTxtIds": [
+      "53230"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01688",
@@ -6530,7 +6651,15 @@
       "Güvenli elektronik imzalı kararları kanun yolu incelemesi için kontrol etmek"
     ],
     "aciklama": "İlgili madde: Madde 8.\nHükmün özü: İdarî işler müdürü, bölge adliye mahkemesinin alım, satım, hesap, maaş ve diğer ödemeleriyle ilgili işlemlerini yapmakla görevlidir.\nNeden doğru: Doğru seçenek, idarî işler müdürünün mali ve idari işlem alanına giren görevini ifade eder.\nNerede karışır: UYAP ekranları ve bilişim sorunları bilgi işlem müdürü/bilgi işlem şefiyle; duruşma salonu düzeni mübaşirle; dizi pusulası ve dosya işlemleri zabıt kâtibiyle daha yakından ilgilidir.\nAklında kalsın: Alım-satım, hesap, maaş, ödeme işleri = idarî işler müdürü.",
-    "guven": 85
+    "guven": 85,
+    "kaynakSorularTxtIds": [
+      "23550",
+      "23712",
+      "23789"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01691",
@@ -6659,7 +6788,13 @@
       "Bilgi işlem şefinin"
     ],
     "aciklama": "İlgili madde: Madde 8.\nHükmün özü: Bilgi işlem müdürü, UYAP ekranlarıyla ilgili görüş, öneri ve sorun bildirimlerini izleyerek Bilgi İşlem Dairesi Başkanlığına iletilmesini sağlar.\nNeden doğru: UYAP ekranı ve kullanıcı sorunlarının merkezi teknik takibi bilgi işlem müdürünün görev alanındadır.\nNerede karışır: Bilgi işlem şefi de UYAP ekranlarıyla ilgili sorun bildirimlerini rapor hâlinde bilgi işlem müdürüne iletir. Ancak Bilgi İşlem Dairesi Başkanlığına iletilmesini sağlama görevi bilgi işlem müdürüne aittir.\nAklında kalsın: Kullanıcı sorunu bilgi işlem şefinden müdüre, müdürden Bilgi İşlem Dairesine gider.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "32354"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01696",
@@ -6794,7 +6929,13 @@
       "Bilgi işlem müdürünün"
     ],
     "aciklama": "İlgili madde: Madde 8.\nHükmün özü: Yazı işleri müdürü, her ay gelen, çıkan ve kalan işleri gösterir nitelik cetveli düzenleyerek amirine sunar.\nNeden doğru: Doğru seçenek, aylık iş durumunu gösteren nitelik cetveli düzenleme görevini doğru kişiye bağlar.\nNerede karışır: Bilgi işlem müdürünün aylık faaliyet raporu görevi ile yazı işleri müdürünün nitelik cetveli görevi karıştırılabilir. Faaliyet raporu bilgi işlem müdürüne; gelen-çıkan-kalan iş cetveli yazı işleri müdürüne aittir.\nAklında kalsın: Nitelik cetveli = yazı işleri müdürü; faaliyet raporu = bilgi işlem müdürü.",
-    "guven": 89
+    "guven": 89,
+    "kaynakSorularTxtIds": [
+      "53673"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01700",
@@ -7346,7 +7487,14 @@
       "Bölge adliye mahkemesi yazı işleri müdürlüğü arşiv biriminde"
     ],
     "aciklama": "İlgili madde: Madde 10.\nHükmün özü: Özel kanunlar gereği mahkemelere atanması öngörülen psikolog, pedagog, sosyal çalışmacı ve benzeri unvanlı personel, ihtiyaç hâlinde Bakanlık tarafından bölge adliye mahkemeleri başkanlığında da görevlendirilebilir.\nNeden doğru: Doğru seçenek, uzman personelin ihtiyaç hâlinde görevlendirileceği yeri ve yetkili makamı doğru verir.\nNerede karışır: Bu personel sadece ilk derece mahkemeleriyle sınırlı değildir; ihtiyaç hâlinde BAM başkanlığında da görevlendirilebilir.\nAklında kalsın: Uzman personel ihtiyaç varsa Bakanlıkça BAM başkanlığında görevlendirilebilir.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "23529",
+      "37161"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01718",
@@ -7703,7 +7851,16 @@
       "Harcın hesaplanması ve tahsili ile yargılama gideri müzekkerelerini yazmak"
     ],
     "aciklama": "İlgili madde: Madde 8.\nHükmün özü: Data kabinetleri ve UPS elektrik panolarının havalandırılması, temizliği ve teknik kontrolü teknisyenin görevleri arasındadır; yazı işleri müdürünün görevi değildir.\nNeden doğru: Yanlış görev yazı işleri müdürüne bağlanmıştır. Bu teknik altyapı görevi teknisyene aittir.\nNerede karışır: Yazı işleri müdürü dosya, karar, tebligat, kesinleştirme, harç, mühür ve arşiv süreçleriyle ilgilenir. Teknik donanım ve altyapı teknisyenin alanıdır.\nAklında kalsın: Kabinet/UPS/teknik oda = teknisyen; dosya/karar/harç/arşiv = yazı işleri müdürü.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "23554",
+      "23572",
+      "23696",
+      "23720"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01730",
@@ -7963,7 +8120,13 @@
       "Bölge adliye mahkemesi ceza dairelerince verilen kararların temyiz incelemesi sonucu"
     ],
     "aciklama": "İlgili madde: Madde 13.\nHükmün özü: Başkanlar kurulu karar kaydı; sıra numarası, talep eden, talep tarihi ve numarası, talebin konusu, verilen karar, kararın oybirliğiyle mi oyçokluğuyla mı verildiği, karar tarihi ve düşünceler sütunlarından oluşur.\nNeden doğru: Kararın oybirliği veya oyçokluğu ile verildiği bilgisi başkanlar kurulu karar kaydının sütunlarından biridir.\nNerede karışır: Eşya bilgileri suç eşyası kaydında; yakalama bilgileri yakalama kaydında; dosyanın ceza dairesine gönderilme bilgisi esas kaydında; istinabe evrakının iadesi istinabe kaydında yer alır.\nAklında kalsın: Başkanlar kurulu karar kaydında kararın nasıl alındığı da izlenir: oybirliği/oyçokluğu.",
-    "guven": 95
+    "guven": 95,
+    "kaynakSorularTxtIds": [
+      "132455"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01738",
@@ -7996,7 +8159,13 @@
       "Bölge adliye mahkemesi ceza dairelerince verilen kararların temyiz incelemesi sonucu"
     ],
     "aciklama": "İlgili madde: Madde 14.\nHükmün özü: Cumhuriyet başsavcılıklarında esas, tebliğname, istinabe, suç eşyası, uyuşmazlığın giderilmesi başvuru, yakalama, temyiz, itiraz, kanun yararına bozma, dava nakil istekleri, Cumhuriyet savcısı bilgi ve kitaplık kayıtları tutulur.\nNeden doğru: Tebliğname kaydı Cumhuriyet başsavcılığında tutulması zorunlu kayıtlardan biridir.\nNerede karışır: SEGBİS, dağıtım, değişik işler ve duruşma-keşif günleri kayıtları ceza dairelerinde tutulması zorunlu kayıtlar arasında yer alır.\nAklında kalsın: Başsavcılıkta tebliğname var; ceza dairesinde SEGBİS ve dağıtım var.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSorularTxtIds": [
+      "132451"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01739",
@@ -8222,7 +8391,13 @@
       "Ceza dairesince yapılan dağıtım işlemlerinin"
     ],
     "aciklama": "İlgili madde: Madde 17.\nHükmün özü: İstinabe kaydı, başka yer Cumhuriyet başsavcılıklarından dava ve işlerle ilgili olarak gönderilen istinabe taleplerine ilişkin bilgilerin tutulduğu kayıttır.\nNeden doğru: Doğru seçenek, başsavcılık istinabe kaydının dış başsavcılıklardan gelen istinabe taleplerini izlediğini belirtir.\nNerede karışır: Ceza dairesi istinabe kaydı başka yer ceza dairelerinden gelen istinabe talepleriyle ilgilidir. Buradaki kayıt ise Cumhuriyet başsavcılıkları arasındaki istinabe taleplerini kapsar.\nAklında kalsın: Başsavcılık istinabe kaydı = başka yer Cumhuriyet başsavcılıklarından gelen istinabe.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "11970"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01746",
@@ -8356,7 +8531,16 @@
       "Bölge adliye mahkemesi ceza dairelerince verilen kararların temyiz incelemesi sonucu"
     ],
     "aciklama": "İlgili madde: Madde 18.\nHükmün özü: Suç eşyası kaydı, Suç Eşyası Yönetmeliği hükümlerine göre tutulur.\nNeden doğru: Madde 18, suç eşyası kaydı bakımından açıkça Suç Eşyası Yönetmeliğine atıf yapar.\nNerede karışır: Tebligat Kanunu tebliğ işlemleriyle; UYAP kuralları elektronik işleyişle; adlî sicil kayıtları farklı bilgi sistemleriyle ilgilidir. Suç eşyası kaydı özel olarak Suç Eşyası Yönetmeliğine bağlanmıştır.\nAklında kalsın: Suç eşyası kaydı hangi yönetmelik? Suç Eşyası Yönetmeliği.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSorularTxtIds": [
+      "23847",
+      "53413",
+      "125443",
+      "126148"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01750",
@@ -8779,7 +8963,14 @@
       "İfadesi alınacak tanığın kimlik bilgileri"
     ],
     "aciklama": "İlgili madde: Madde 24.\nHükmün özü: Dava nakil istekleri kaydı; nakil talebinde bulunan mahkemenin adı, dosyanın esas numarası, geldiği tarih, nakil gerekçesi, sonuç ve düşünceler sütunlarından oluşur.\nNeden doğru: Doğru seçenek, dava nakil istekleri kaydının zorunlu sütunlarını doğru verir.\nNerede karışır: Yayın bilgileri kitaplık kaydında; sanığın gözaltı/salıverilme bilgileri tebliğname veya esas kaydında; oybirliği bilgisi başkanlar kurulu karar kaydında; tanık bilgileri istinabe/SEGBİS kayıtlarında yer alır.\nAklında kalsın: Dava nakilde ana sütunlar: talep eden mahkeme + esas numarası + gerekçe + sonuç.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "53436",
+      "128200"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01763",
@@ -9074,7 +9265,13 @@
       "Bölge adliye mahkemesi ceza dairelerince verilen kararların temyiz incelemesi sonucu"
     ],
     "aciklama": "İlgili madde: Madde 27.\nHükmün özü: Cumhuriyet başsavcılıklarında posta gönderi kartonu ile zimmet kartonunun fizikî olarak da tutulması gerekir.\nNeden doğru: Madde 27, birinci fıkranın posta gönderi kartonu ve zimmet kartonuna karşılık gelen bentlerinde gösterilen kartonların fizikî olarak da tutulacağını belirtir.\nNerede karışır: Kartonların genel olarak UYAP’ta tutulması zorunludur; ancak posta gönderi ve zimmet kartonları ayrıca fiziki tutulur.\nAklında kalsın: Başsavcılıkta fiziki de tutulacak ikili: posta gönderi + zimmet.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSorularTxtIds": [
+      "23513"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01773",
@@ -10417,7 +10614,13 @@
       "Tamamı değişik işler kaydına aktarılır."
     ],
     "aciklama": "İlgili madde: Madde 43.\nHükmün özü: Yıl sonunda henüz karara bağlanmamış davalar mevcut esas kaydı üzerinden devam ettirilir.\nNeden doğru: Doğru seçenek, yıl sonu devir işleminde karar verilmemiş davaların yeni esas almadan mevcut esas üzerinden sürdürüleceğini belirtir.\nNerede karışır: Yıl sonu geldi diye her dosyaya yeni esas numarası verilmez. Karara bağlanmamış davalar mevcut esas kaydında devam eder.\nAklında kalsın: Yıl sonu açık dosya = mevcut esas üzerinden devam.\nDayanak kontrolü: Mevzuat.gov.tr (adli-yazi m. 43) güncel metniyle birebir uyumludur.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "132527"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01817",
@@ -10481,7 +10684,13 @@
       "UYAP kullanıcı yetkilendirme kurallarına göre"
     ],
     "aciklama": "İlgili madde: Madde 44.\nHükmün özü: Cumhuriyet başsavcılığınca düzenlenen tebliğname, ilgililere 7201 sayılı Tebligat Kanunu hükümlerine göre dairesince tebliğ olunur.\nNeden doğru: Doğru seçenek, tebliğnamenin tebliğinde uygulanacak mevzuatı doğru gösterir.\nNerede karışır: Tebliğname kaydı, başsavcılık düşünce yazısı sürecini ifade eder; tebliğnamenin ilgililere tebliği ise Tebligat Kanunu hükümlerine göre yapılır.\nAklında kalsın: Tebliğname tebliği = 7201 sayılı Tebligat Kanunu.\nDayanak kontrolü: Mevzuat.gov.tr (adli-yazi m. 44) güncel metniyle birebir uyumludur.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "24892"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01819",
@@ -10705,7 +10914,13 @@
       "Kararın kesinleştiği tarihte"
     ],
     "aciklama": "İlgili madde: Madde 46.\nHükmün özü: Kanun yolu başvurusu, kanun yolu dilekçesinin kaydedildiği tarihte yapılmış sayılır.\nNeden doğru: Doğru seçenek, başvurunun hukuken yapılmış sayılacağı tarihi doğru verir.\nNerede karışır: Başvuru tarihi dosyanın gönderildiği, tebliğ edildiği veya dağıtıldığı tarih değildir. Esas tarih, dilekçenin kaydedildiği tarihtir.\nAklında kalsın: Kanun yolu başvuru tarihi = dilekçenin kaydedildiği tarih.",
-    "guven": 92
+    "guven": 92,
+    "kaynakSorularTxtIds": [
+      "23439"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01826",
@@ -10801,7 +11016,13 @@
       "Sistem açıldıktan sonraki ilk iş günü"
     ],
     "aciklama": "İlgili madde: Madde 46.\nHükmün özü: Fiziksel ortamda kanun yolu başvurusu mesai saatleri içinde yapılır.\nNeden doğru: Doğru seçenek, fiziksel başvurunun zaman sınırını doğru verir.\nNerede karışır: Elektronik ortamda kanun yolu başvurusu saat 00:00’a kadar yapılabilir. Fiziksel ortamda ise mesai saatleri esastır.\nAklında kalsın: Fiziksel başvuru = mesai saati; elektronik başvuru = 00:00’a kadar.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "53139"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01829",
@@ -10897,7 +11118,13 @@
       "Ertesi gün mesai başlangıcına kadar"
     ],
     "aciklama": "İlgili madde: Madde 46.\nHükmün özü: Elektronik ortamda kanun yolu başvurusu saat 00:00’a kadar yapılabilir.\nNeden doğru: Doğru seçenek, elektronik kanun yolu başvurusundaki süre sınırını doğru verir.\nNerede karışır: Fiziksel başvuruda mesai saatleri geçerlidir. Elektronik ortamda ise başvuru saat 00:00’a kadar yapılabilir.\nAklında kalsın: Elektronik kanun yolu başvurusu için sınır 00:00’dır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "53375"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01832",
@@ -11093,7 +11320,13 @@
       "Zabıt kâtibinin"
     ],
     "aciklama": "İlgili madde: Madde 105.\nHükmün özü: Yazı işleri müdürü, kanun yolu incelemesi için dosyadaki tüm belgelerin eksiksiz olarak UYAP ortamına aktarıldığını kontrol eder, güvenli elektronik imza ile imzalar ve diğer gerekli işlemleri yapar.\nNeden doğru: Doğru seçenek, kanun yolu öncesi dosya kontrol ve e-imza sorumluluğunu doğru kişiye bağlar.\nNerede karışır: Zabıt kâtibi dosya ve evrak kayıt işlemlerinde görev alabilir; fakat kanun yolu incelemesi öncesi bütün belgelerin UYAP’a eksiksiz aktarımını kontrol edip imzalama görevi yazı işleri müdüründedir.\nAklında kalsın: Kanun yolu dosya kontrolü = yazı işleri müdürü.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "32309"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01839",
@@ -11130,7 +11363,13 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.875,
     "alintiKapsamYeni": 1,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "kaynakSorularTxtIds": [
+      "23717"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01840",
@@ -11227,7 +11466,13 @@
       "Yoğunluk durumunda ön büro personeline devredebilir."
     ],
     "aciklama": "İlgili madde: Madde 105.\nHükmün özü: Yazı işleri müdürü, yerine getirmekle yükümlü olduğu görevleri yazı işleri hizmetlerinde görevli personele devredemez.\nNeden doğru: Doğru seçenek, yazı işleri müdürünün görev devri yasağını açıkça ifade eder.\nNerede karışır: Yazı işleri müdürü personel arasında iş bölümü yapabilir; ancak kendi sorumluluğundaki görevleri devredemez. İş bölümü ile görev devri aynı şey değildir.\nAklında kalsın: Müdür iş bölümü yapar; sorumluluğunu devredemez.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "53408"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01844",
@@ -11388,7 +11633,13 @@
       "İddianamenin değerlendirilmesi kaydı"
     ],
     "aciklama": "İlgili madde: Madde 107.\nHükmün özü: Cumhuriyet başsavcılığında soruşturma kaydı tutulması zorunludur.\nNeden doğru: Doğru seçenek, Cumhuriyet başsavcılığının zorunlu kayıtları arasında yer alan soruşturma kaydını verir.\nNerede karışır: Duruşma günleri, keşif günleri ve iddianamenin değerlendirilmesi kayıtları ceza mahkemeleri/hâkimlikleri kayıtları arasında yer alır. Başkanlar kurulu karar kaydı başkanlar kuruluna aittir.\nAklında kalsın: Başsavcılıkta ilk akla gelen kayıt: soruşturma kaydı.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "23481"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01849",
@@ -11551,7 +11802,13 @@
       "Hakkında yakalama emri verilen kişilerin izlenmesine ilişkin işlemlerin"
     ],
     "aciklama": "İlgili madde: Madde 108.\nHükmün özü: Soruşturma kaydı, Cumhuriyet başsavcılığınca soruşturma evresine ilişkin işlemlerin safahatının işlendiği kayıttır.\nNeden doğru: Doğru seçenek, kaydın doğrudan Cumhuriyet başsavcılığı soruşturma evresiyle ilgili olduğunu belirtir.\nNerede karışır: Mahkemece yapılan uzlaşma, mahkeme kararları, istinaf ve infaz hâkimliği işlemleri farklı kayıt türlerinde izlenir.\nAklında kalsın: Soruşturma kaydı = başsavcılığın soruşturma evresi kaydı.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "53203"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01854",
@@ -12292,7 +12549,13 @@
       "Bilirkişilik bürosunca"
     ],
     "aciklama": "İlgili madde: Madde 121.\nHükmün özü: Adlî kontrol kararlarının infazı ilâmat ve infaz bürosunca takip edilir. Bu kararlar denetimli serbestlik müdürlüğüne gönderilir.\nNeden doğru: Doğru seçenek, adlî kontrol kararlarının infaz takibini ilâmat ve infaz bürosuna bağlar.\nNerede karışır: Adlî kontrol kararları denetimli serbestlik müdürlüğüne gönderilir; ancak infaz takibinin ilâmat ve infaz bürosunca yapılacağı ayrıca belirtilmiştir.\nAklında kalsın: Adlî kontrol infaz takibi = ilâmat ve infaz bürosu.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "132491"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01880",
@@ -12324,7 +12587,13 @@
       "7201 sayılı Tebligat Kanununun usulsüz tebligata ilişkin yaptırımları"
     ],
     "aciklama": "İlgili madde: Madde 122.\nHükmün özü: Hapis ile tazyik kaydı, 2004 sayılı İcra ve İflâs Kanununun 76 ncı maddesi ve 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanunun 60 ıncı maddesi ile diğer kanunlar uyarınca verilen kararlara ilişkin işlemleri izler.\nNeden doğru: Doğru seçenek, hapis ile tazyik kaydının dayandığı kanun ve madde bağlantılarını doğru verir.\nNerede karışır: Tazyik hapsi kaydı ayrıca 2004 sayılı Kanunun farklı maddeleriyle düzenlenmiştir. Hapis ile tazyik kaydında özellikle İİK m.76 ve 6183 m.60 dikkat çeker.\nAklında kalsın: Hapis ile tazyik = İİK 76 + 6183 m.60.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "53311"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01881",
@@ -13357,7 +13626,13 @@
       "Kamu davasının açılmasının ertelenmesi kaydı"
     ],
     "aciklama": "İlgili madde: Madde 139.\nHükmün özü: Ceza mahkemeleri ve hâkimliklerinde iddianamenin değerlendirilmesi kaydı tutulması zorunludur.\nNeden doğru: Doğru seçenek, ceza mahkemeleri ve hâkimliklerine özgü zorunlu kayıtlar arasında yer alan iddianamenin değerlendirilmesi kaydını verir.\nNerede karışır: Cumhuriyet savcısı bilgi kaydı, ailenin korunması kararlarının kaydı, hapis ile tazyik kaydı ve kamu davasının açılmasının ertelenmesi kararları başsavcılık tarafındaki kayıt/karton sistemiyle ilişkilidir.\nAklında kalsın: İddianamenin değerlendirilmesi kaydı mahkeme aşamasının başlangıç kaydıdır.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "53396"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01914",
@@ -13490,7 +13765,13 @@
       "Kitaplık kaydı üzerinden"
     ],
     "aciklama": "İlgili madde: Madde 140.\nHükmün özü: Mahkemenin iade veya kabul kararı iddianamenin değerlendirilmesi kaydına işlenir. Cumhuriyet savcısı bu kayıt üzerinden iddianamenin iadesi kararına itiraz edebilir.\nNeden doğru: Doğru seçenek, iade kararına itirazın hangi kayıt üzerinden yapılacağını doğru gösterir.\nNerede karışır: Bu itiraz kanun yolu istinaf/temyiz kaydı üzerinden değil, doğrudan iddianamenin değerlendirilmesi kaydı üzerinden yapılır.\nAklında kalsın: İddianame iadesine itiraz = iddianamenin değerlendirilmesi kaydı.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "53199"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01918",
@@ -13650,7 +13931,13 @@
       "Dosya kesinleşme beklenmeksizin doğrudan infaz kaydına gönderilir."
     ],
     "aciklama": "İlgili madde: Madde 141.\nHükmün özü: Mahkemece verilen kararın temyiz veya istinaf incelemesi sonucunda bozularak mahkemeye iadesi hâlinde dosyaya yeni bir esas numarası verilir; bu husus dosyanın ilk esas numarası karşısındaki düşünceler sütununda gösterilir.\nNeden doğru: Doğru seçenek, bozma sonrası yeni esas numarası verilmesi ve önceki esasla bağlantının düşünceler sütununda kurulması kuralını eksiksiz verir.\nNerede karışır: Bozma sonrası dosya eski esas numarasıyla hiçbir açıklama yapılmadan yürütülmez; yeni esas numarası verilir.\nAklında kalsın: İstinaf/temyiz bozup geri gönderirse: yeni esas + ilk esas düşünceler sütunu notu.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "132511"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01923",
@@ -13714,7 +14001,13 @@
       "Zimmet sıra numarası üzerinden"
     ],
     "aciklama": "İlgili madde: Madde 141.\nHükmün özü: Kanun kapsamında mahkemelerce verilen disiplin hapsi kararları esas numarası üzerinden Cumhuriyet başsavcılığına gönderilir.\nNeden doğru: Doğru seçenek, disiplin hapsi kararlarının başsavcılığa hangi numara üzerinden gönderileceğini doğru gösterir.\nNerede karışır: Bu kararlar soruşturma veya muhabere numarasıyla değil, mahkeme esas numarası üzerinden gönderilir.\nAklında kalsın: Mahkeme disiplin hapsi kararı = esas numarası üzerinden başsavcılığa gönderim.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "132494"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01925",
@@ -14194,7 +14487,13 @@
       "UYAP üzerinden gönderilemeyen evrakın"
     ],
     "aciklama": "İlgili madde: Madde 153.\nHükmün özü: İnfaz hâkimliği kaydı, infaz hâkimliğince yapılan işlemlerin safahatının işlendiği kayıttır.\nNeden doğru: Doğru seçenek, kaydın infaz hâkimliği işlemlerine ilişkin olduğunu açıkça verir.\nNerede karışır: İnfaz kaydı ile infaz hâkimliği kaydı aynı değildir. İnfaz hâkimliği kaydı, infaz hâkimliğince yapılan başvuru ve karar işlemlerini izler.\nAklında kalsın: İnfaz hâkimliği kaydı = infaz hâkimliğinin işlem ve karar safahatı.",
-    "guven": 96
+    "guven": 96,
+    "kaynakSorularTxtIds": [
+      "53190"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01942",
@@ -14322,7 +14621,13 @@
       "Yargılama giderlerine ilişkin yazışmaların"
     ],
     "aciklama": "İlgili madde: Madde 155.\nHükmün özü: Sorgu kaydı, tutuklama veya adlî kontrol kararlarına ilişkin işlemlerin safahatının işlendiği kayıttır.\nNeden doğru: Doğru seçenek, sorgu kaydının tutuklama ve adlî kontrol işlemlerine ilişkin olduğunu gösterir.\nNerede karışır: Sorgu kaydı, duruşma veya karar kaydı değildir. Şüpheli, müdafi, suç ve sorgu tarihi gibi bilgilerle tutuklama/adli kontrol sürecini izler.\nAklında kalsın: Sorgu kaydı = tutuklama veya adlî kontrol.",
-    "guven": 96
+    "guven": 96,
+    "kaynakSorularTxtIds": [
+      "132367"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01946",
@@ -15415,7 +15720,13 @@
       "UYAP iş listesine düştüğü anda"
     ],
     "aciklama": "İlgili madde: Madde 5.\nHükmün özü: Fiziki ortamda kanun yolu başvurusu mesai saatleri içinde yapılır.\nNeden doğru: Doğru seçenek, fiziki başvuruda geçerli zaman kuralını doğru verir.\nNerede karışır: Saat 00.00 kuralı elektronik başvuru içindir; fiziki başvuru için mesai saatleri geçerlidir.\nAklında kalsın: Fiziki = mesai; elektronik = 00.00.",
-    "guven": 88
+    "guven": 88,
+    "kaynakSorularTxtIds": [
+      "53719"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01982",
@@ -15480,7 +15791,14 @@
       "Adliye alanlarını temizlemek"
     ],
     "aciklama": "İlgili madde: Madde 6.\nHükmün özü: İdarî işler müdürü, bölge idare mahkemesi başkanlığının idarî işlerinin yürütülmesini sağlamak ve denetlemekle görevlidir.\nNeden doğru: Doğru seçenek, idarî işler müdürünün görev alanını doğru belirtir.\nNerede karışır: Tutanak yazmak zabıt kâtibinin; duruşma salonu düzeni mübaşirin; temizlik hizmetlinin görev alanına girer. İdarî işler müdürü başkanlık idarî işlerini yürütür ve denetler.\nAklında kalsın: İdarî işler müdürü = başkanlığın idarî işleri.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "37213",
+      "88404"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01984",
@@ -15513,7 +15831,16 @@
       "Günlük duruşma listesini görülebilecek yere asmak"
     ],
     "aciklama": "İlgili madde: Madde 6.\nHükmün özü: Yazı işleri müdürü, yazı işleri hizmetlerinin yürütülmesini sağlamak ve denetlemekle görevlidir.\nNeden doğru: Doğru seçenek, yazı işleri müdürünün ana görevini doğru verir.\nNerede karışır: Duruşma salonu düzeni ve günlük duruşma listesi mübaşirle; temizlik hizmetliyle ilgilidir. Yazı işleri müdürü hizmetin yürütülmesi ve denetiminden sorumludur.\nAklında kalsın: Yazı işleri müdürü = yazı işleri hizmetinin yürütülmesi ve denetimi.",
-    "guven": 88
+    "guven": 88,
+    "kaynakSorularTxtIds": [
+      "23784",
+      "88348",
+      "88454",
+      "105670"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01985",
@@ -15545,7 +15872,13 @@
       "Başkanlık idarî işlerini denetlemek"
     ],
     "aciklama": "İlgili madde: Madde 6.\nHükmün özü: Zabıt kâtibi; duruşma, keşif ve benzeri işlemlerde hazır bulunarak tutanağı yazar ve imzalar.\nNeden doğru: Doğru seçenek, zabıt kâtibinin tutanak yazma ve imzalama görevini doğru gösterir.\nNerede karışır: Mübaşir salon düzeniyle, hizmetli temizlikle, yazı işleri müdürü iş bölümü ve denetimle, idarî işler müdürü ise başkanlığın idarî işleriyle ilgilidir.\nAklında kalsın: Zabıt kâtibi = tutanak, evrak, müzekkere, dosya işlemleri.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "88382"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01986",
@@ -15577,7 +15910,14 @@
       "Hâkim bilgi kaydını tutmak"
     ],
     "aciklama": "İlgili madde: Madde 6.\nHükmün özü: Mübaşir, duruşma sırası gelenleri duruşma salonuna davet eder, salondaki yerlerini gösterir ve buna uyulmasını sağlar.\nNeden doğru: Doğru seçenek, mübaşirin duruşma salonu düzenine ilişkin temel görevini verir.\nNerede karışır: Kanun yolu dosya kontrolü ve e-imza yazı işleri müdürlüğüyle; başkanlık idarî işleri idarî işler müdürüyle; hâkim bilgi kaydı komisyon kayıtlarıyla ilgilidir.\nAklında kalsın: Mübaşir = duruşma salonu düzeni, çağırma, posta/zimmet ve salon işlemleri.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "88433",
+      "105623"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01987",
@@ -15609,7 +15949,13 @@
       "Tarafları duruşma salonuna davet etmek"
     ],
     "aciklama": "İlgili madde: Madde 6.\nHükmün özü: Hizmetli, adliyeye ait alanları düzenli ve temiz hâlde tutmakla görevlidir.\nNeden doğru: Doğru seçenek, hizmetlinin temel görevini doğru verir.\nNerede karışır: Tutanak zabıt kâtibinin, iş bölümü yazı işleri müdürünün, duruşma salonu işlemleri mübaşirin görev alanındadır.\nAklında kalsın: Hizmetli = düzen ve temizlik; gerektiğinde mübaşire yardım.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "105686"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01988",
@@ -16193,7 +16539,13 @@
       "Başkanlıkça verilen kararların işlendiği kayıt"
     ],
     "aciklama": "İlgili madde: Madde 9 ve Madde 12.\nHükmün özü: Başkanlıkta uyuşmazlığın giderilmesi başvuru kaydı ve başkanlık karar kaydı tutulur. Başkanlar kurulu karar kaydı ise başkanlar kurulunda tutulur.\nNeden doğru: Yanlış seçenek başkanlığa değil başkanlar kuruluna aittir.\nNerede karışır: Başkanlık ile başkanlar kurulu isim benzerliği nedeniyle karıştırılır. Soruda “başkanlıkta” deniyorsa başkanlar kurulu karar kaydı dışarıda kalır.\nAklında kalsın: Başkanlık karar kaydı başka, başkanlar kurulu karar kaydı başka.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "23911"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02006",
@@ -17400,7 +17752,13 @@
       "Komisyon kararının gerekçesi"
     ],
     "aciklama": "İlgili madde: Madde 29.\nHükmün özü: Hâkim adayları kaydında staj yeri, staja başlama ve bitirme tarihleri ile devam durumu yer alır.\nNeden doğru: Doğru seçenek, hâkim adayları kaydının staj sürecini izleyen temel bilgilerini doğru verir.\nNerede karışır: Hâkim bilgi kaydı görevdeki hâkimlerin bilgilerini; hâkim adayları kaydı ise adayların staj sürecini izler.\nAklında kalsın: Hâkim adayı kaydı = staj yeri + başlama/bitirme + devam durumu.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSorularTxtIds": [
+      "89014"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02044",
@@ -17432,7 +17790,14 @@
       "Dava dosyasının istinaf ve temyiz kanun yolu sonucu"
     ],
     "aciklama": "İlgili madde: Madde 30.\nHükmün özü: Avukat stajyerleri kaydında staj dosya numarası, staj yeri, staja başlama ve bitirme tarihleri ile devam durumu yer alır.\nNeden doğru: Doğru seçenek, avukat stajyerleri kaydının ayırt edici bilgilerini doğru verir.\nNerede karışır: Hâkim adayları kaydı ile avukat stajyerleri kaydı benzer bilgiler içerir; avukat stajyerlerinde özellikle staj dosya numarası dikkat çeker.\nAklında kalsın: Avukat stajyeri kaydı = staj dosya no + staj yeri + tarih + devam.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSorularTxtIds": [
+      "88328",
+      "88907"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02045",
@@ -20551,7 +20916,13 @@
       "Daireler ve mahkemelerde dava dosyası ile karar kartonunun UYAP’ta tutulması zorunludur."
     ],
     "aciklama": "İlgili madde: Madde 52-54.\nHükmün özü: Posta mutemet kaydı Madde 52’de düzenlenen bir kayıttır; Madde 54’te UYAP’ta tutulması zorunlu dosya ve kartonlar arasında sayılmamıştır.\nNeden doğru: Soru yanlış ifadeyi sormaktadır. Posta mutemet kaydını m.54 zorunlu dosya/karton listesine dahil eden ifade yanlıştır.\nNerede karışır: Posta mutemet kaydı da yazı işleri sürecindedir; ancak m.54’teki liste kayıt listesi değil, dosya/karton listesidir.\nAklında kalsın: Posta mutemet kaydı kayıttır; m.54 dosya ve karton listesidir.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "23893"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02153",
@@ -21358,7 +21729,14 @@
       "Kasa mevcudunu günlük olarak kontrol etmek"
     ],
     "aciklama": "İlgili madde: Madde 61.\nHükmün özü: Ön büro personelinin görevleri arasında SMS aracılığıyla hakkındaki dava işlemlerinden bilgi almak isteyenleri UYAP SMS abonesi yapmak da yer alır.\nNeden doğru: Doğru seçenek, ön büro personelinin bilgi alma hizmeti kapsamındaki UYAP SMS aboneliği görevini doğru verir.\nNerede karışır: Komisyon kararı, başkanlık kayıtları, temyiz incelemesi ve kasa kontrolü ön büro personelinin bu madde kapsamındaki görevi değildir.\nAklında kalsın: Ön büro sadece evrak almaz; UYAP SMS aboneliği işlemi de yapar.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSorularTxtIds": [
+      "88389",
+      "88485"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02179",
@@ -21809,7 +22187,14 @@
       "Başvuru sahibinin dilekçeyi ön büroya sunduğu saatten bir gün sonraki tarihte"
     ],
     "aciklama": "İlgili madde: Madde 62.\nHükmün özü: Elektronik ortamda işlem yapılamaması hâlinde durum tutanakla tespit edilir ve işlem fizikî ortamda yapılır. Bu durumda dava, söz konusu tutanağın düzenlendiği tarihte açılmış sayılır.\nNeden doğru: Doğru cevap, elektronik sistemin çalışmadığı hâlde dava açılmış sayılma tarihini tutanak tarihine bağlar.\nNerede karışır: Elektronik sistem sonradan açıldığında fizikî işlemler gecikmeksizin elektronik ortama aktarılır; ancak dava açılış tarihi bu aktarım tarihi değil, tutanak tarihidir.\nAklında kalsın: Sistem yoksa tutanak var; dava tarihi tutanak tarihidir.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "53796",
+      "88450"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02194",
@@ -22004,7 +22389,13 @@
       "Öncelikle muhabere kaydına alınır, sonra esas kaydına aktarılır."
     ],
     "aciklama": "İlgili madde: Madde 63.\nHükmün özü: Başka bir mahkemeden görevsizlik veya yetkisizlik kararıyla gönderilen dava dosyaları derhal esas kaydına işlenir.\nNeden doğru: Doğru seçenek, görevsizlik/yetkisizlikle gelen dosyanın bekletilmeden esas kaydına alınacağını belirtir.\nNerede karışır: Bu dosyalar karar kartonunda saklanacak belge gibi değil, görülmeye devam edilecek dava dosyası olarak esas kaydına işlenir.\nAklında kalsın: Görevsizlik/yetkisizlikle gelen dosya = derhal esas kaydı.",
-    "guven": 99
+    "guven": 99,
+    "kaynakSorularTxtIds": [
+      "105684"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02200",
@@ -22261,7 +22652,13 @@
       "Dosyalar başkanlar kurulu tarafından seçilen personelce arşive kaldırılır."
     ],
     "aciklama": "İlgili madde: Madde 68.\nHükmün özü: Dosyalar başkan veya hâkimin tensibi ile inceleme, müzakere ya da duruşma gününden önce mübaşir tarafından çıkartılır ve hâkimin tetkikine sunulur.\nNeden doğru: Doğru seçenek, dosyanın ne zaman, kimin tensibiyle ve kim tarafından hâkime sunulacağını doğru verir.\nNerede karışır: Dosyayı taraf vekili götürmez; mübaşir, başkan veya hâkimin tensibi üzerine duruşma/müzakere öncesi çıkarır.\nAklında kalsın: Dosya hazırlığı = başkan/hâkim tensibi + mübaşir + duruşma/müzakere öncesi.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSorularTxtIds": [
+      "88384"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02208",
@@ -22554,7 +22951,13 @@
       "İlgili daire başkanının yazılı muvafakati üzerine zabıt kâtibince"
     ],
     "aciklama": "İlgili madde: Madde 95.\nHükmün özü: Gerçek veya tüzel kişilerin elektronik ortamda yaptığı kanun yolu başvurusu, dilekçenin UYAP üzerinden mahkeme ekranlarına düştüğü tarihte yapılmış sayılır.\nNeden doğru: Doğru seçenek, elektronik başvurunun tarihini UYAP mahkeme ekranına düşme anına bağlar.\nNerede karışır: Harç ödeme, çıktı alma, dizi pusulası veya gönderim formu daha sonraki işlem adımlarıdır; başvuru tarihi mahkeme ekranına düşme tarihidir.\nAklında kalsın: Elektronik kanun yolu tarihi = UYAP mahkeme ekranına düşme.",
-    "guven": 91
+    "guven": 91,
+    "kaynakSorularTxtIds": [
+      "88340"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02218",
@@ -23330,7 +23733,13 @@
       "Posta görevlisine tutanak tutturarak"
     ],
     "aciklama": "İlgili madde: Madde 73.\nHükmün özü: Taraflar her türlü taleplerini yazılı olarak bildirir.\nNeden doğru: Doğru seçenek, talep bildiriminde yazılılık kuralını doğrudan verir.\nNerede karışır: Sözlü bildirim, telefon veya mühür gibi yöntemler Yönetmelikteki yazılı talep kuralının yerine geçmez.\nAklında kalsın: Talep varsa yazılı bildirim vardır.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "88094"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02244",
@@ -23428,7 +23837,14 @@
       "İlgili daire başkanının yazılı muvafakati üzerine zabıt kâtibince"
     ],
     "aciklama": "İlgili madde: Madde 75.\nHükmün özü: İlamlar yazı işleri müdürü tarafından tebliğ edilir.\nNeden doğru: Doğru seçenek, ilamların tebliğinden sorumlu görevliyi doğru gösterir.\nNerede karışır: Mübaşir posta ve duruşma işlerinde görev alabilir; ancak ilamların tebliği ve verilmesi bakımından sorumluluk yazı işleri müdüründedir.\nAklında kalsın: İlam tebliği = yazı işleri müdürü.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSorularTxtIds": [
+      "23914",
+      "53814"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02247",
@@ -23526,7 +23942,13 @@
       "İlgili daire başkanının yazılı muvafakati üzerine zabıt kâtibince"
     ],
     "aciklama": "İlgili madde: Madde 75.\nHükmün özü: İlamların tebliği ve verilmesi işlerinin yürütülmesinden yazı işleri müdürü sorumludur.\nNeden doğru: Doğru seçenek, ilam işlemlerindeki sorumluluğu yazı işleri müdürüne bağlar.\nNerede karışır: Duruşma ve posta akışında farklı personel görev alabilir; fakat ilamların tebliği/verilmesi sürecinin sorumlusu yazı işleri müdürüdür.\nAklında kalsın: İlam süreci yazı işleri müdürünün sorumluluğundadır.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSorularTxtIds": [
+      "53882"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-02250",
@@ -23562,5 +23984,600 @@
     "pasif": true,
     "pasifNeden": "kaynak-cevap-anlam-denetimi-bekliyor",
     "denetimDurumu": "resmi-kaynakla-yeniden-dogrulanacak"
+  },
+  {
+    "id": "eh-master-adl-01692",
+    "arsivSoruId": "ADL_01692",
+    "kanun": "yazi-isleri",
+    "bolum": "adli:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "adli-yazi m. 5",
+    "maddeler": [
+      {
+        "kanun": "adli-yazi",
+        "madde": "5"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 5 – (1) İş süreçlerindeki her türlü veri, bilgi ve belge akışı ile dokümantasyon işlemleri, bu işlemlere ilişkin her türlü kayıt, dosyalama, saklama ve arşivleme işlemleri ile uyum ve işbirliği sağlanmış dış birimlerle yapılacak her türlü işlemler UYAP ortamında gerçekleştirilir.",
+    "soru": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "dogru": [
+      "İdarî işler müdürü — Bölge adliye mahkemesinde görev yapan şoför, teknisyen ve yardımcı hizmetler sınıfına giren personelin sevk ve idaresini sağlamak"
+    ],
+    "yanlis": [
+      "Danışma masası — Kararların kesinleştirme işlemlerini yapmak",
+      "Avukat stajyeri — Bir defa görmekle öğrenilebilecek işleri devamlı yapmak",
+      "Başkanlar kurulu yazı işleri — Cumhuriyet başsavcısının denetimi altında yürütülmek",
+      "İdarî işler müdürü — Kanun yolu incelemesi için dosyadaki belgeleri UYAP’a aktarıldığını kontrol etmek"
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 6, 7 ve 8.<br><b>Hükmün özü:</b> İdarî işler müdürü, bölge adliye mahkemesinde görev yapan şoför, teknisyen ve yardımcı hizmetler sınıfına giren personelin sevk ve idaresini sağlar.<br><b>Neden doğru:</b> Doğru eşleştirme, idarî işler müdürünün personel sevk ve idaresine ilişkin görevini doğru verir.<br><b>Nerede karışır:</b> Kesinleştirme ve kanun yolu dosya kontrolü yazı işleri müdürünün görevidir. Başkanlar kurulu yazı işleri başkanın denetimindedir. Avukat stajyerlerine bir defada öğrenilecek işler devamlı yaptırılamaz.<br><b>Aklında kalsın:</b> İdarî işler müdürü = destek personeli, idari hizmetler, ödeme ve bina düzeni.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0186-ec805415",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-01712",
+    "arsivSoruId": "ADL_01712",
+    "kanun": "yazi-isleri",
+    "bolum": "adli:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "adli-yazi m. 5",
+    "maddeler": [
+      {
+        "kanun": "adli-yazi",
+        "madde": "5"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 5 – (1) İş süreçlerindeki her türlü veri, bilgi ve belge akışı ile dokümantasyon işlemleri, bu işlemlere ilişkin her türlü kayıt, dosyalama, saklama ve arşivleme işlemleri ile uyum ve işbirliği sağlanmış dış birimlerle yapılacak her türlü işlemler UYAP ortamında gerçekleştirilir.",
+    "soru": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "dogru": [
+      "Zabıt kâtibi — Duruşma ve keşif işlemlerinde hazır bulunarak tutanağı yazmak ve imzalamak"
+    ],
+    "yanlis": [
+      "Yazı işleri müdürü — Kabinet odalarının haftalık fan kontrolünü yapmak",
+      "Teknisyen — Kesinleştirme işlemlerini yapmak",
+      "Mübaşir — UYAP yetki iptal işlemlerini gerçekleştirmek",
+      "Bilgisayar işletmeni — Kapalı duruşmada salonu boşaltmak"
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 8.<br><b>Hükmün özü:</b> Zabıt kâtibi, duruşma ve keşif işlemlerinde hazır bulunarak tutanağı yazar ve imzalar.<br><b>Neden doğru:</b> Doğru eşleştirme, zabıt kâtibinin temel yargılama destek görevini doğru verir.<br><b>Nerede karışır:</b> Kabinet kontrolü teknisyene; kesinleştirme yazı işleri müdürüne; UYAP yetki işlemleri bilgisayar işletmenine; kapalı duruşmada salonu boşaltma mübaşire aittir.<br><b>Aklında kalsın:</b> Görev ayrımı net: zabıt kâtibi tutanak, mübaşir salon, teknisyen donanım, bilgisayar işletmeni UYAP yetki, yazı işleri müdürü dosya-yargılama süreci.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0186-ec805415",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02032",
+    "arsivSoruId": "ADL_02032",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Komisyon kararları yalnız komisyon başkanı tarafından UYAP’ta güvenli elektronik imza ile imzalanır."
+    ],
+    "yanlis": [
+      "Komisyon gündemi komisyon başkanı tarafından belirlenir.",
+      "Komisyon en az on beş günde bir toplanır.",
+      "Komisyonda oylama açık olarak yapılır.",
+      "Komisyon kararları oy çokluğuyla alınır."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 16, 17 ve 19.<br><b>Hükmün özü:</b> Komisyon kararları yalnız başkan tarafından değil, komisyon başkanı ve üyeleri tarafından UYAP’ta güvenli elektronik imza ile imzalanır.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Komisyon kararlarının yalnız başkan tarafından imzalanacağı ifadesi yanlıştır.<br><b>Nerede karışır:</b> Başkan gündemi belirler ve oyunu son açıklar; ancak kararların imzasında üyeler de yer alır.<br><b>Aklında kalsın:</b> Komisyon kararı imzası: başkan + üyeler.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02071",
+    "arsivSoruId": "ADL_02071",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Talimat kaydına kayıtlı istemlere ilişkin yazışmalar ayrıca muhabere kaydına işlenir."
+    ],
+    "yanlis": [
+      "Esas kaydı davaların aşamalarını izler.",
+      "Talimat kaydı başka yer daire veya mahkemelerinden gelen talimat istemlerini izler.",
+      "Karar kaydı daire veya mahkemelerden verilen kararları izler.",
+      "Bozma veya yenileme üzerine gelen dosyaya yeni esas numarası verilir."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 36, 37 ve 38.<br><b>Hükmün özü:</b> Talimat kaydına kayıtlı istemlere ilişkin yazışmalar ayrıca muhabere kaydına işlenmez.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Talimat yazışmalarının ayrıca muhabere kaydına işleneceği ifadesi yanlıştır.<br><b>Nerede karışır:</b> Talimat istemi bir yazışma olduğu için muhabere kaydına da işlenir sanılabilir; madde bunu özellikle dışlar.<br><b>Aklında kalsın:</b> Talimat kaydı kendi özel kaydıdır; ayrıca muhabere yok.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02072",
+    "arsivSoruId": "ADL_02072",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "dogru": [
+      "Karar kaydı — Daire veya mahkemelerden verilen kararlar"
+    ],
+    "yanlis": [
+      "Esas kaydı — Başka yer daire veya mahkemelerinden gelen talimat istemleri",
+      "Talimat kaydı — Daire veya mahkemelerin verdiği nihai kararlar",
+      "Karar kaydı — Dava nakil istekleri",
+      "Kasa kaydı — Bozma üzerine gelen dosyaya yeni esas numarası verilmesi"
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 38.<br><b>Hükmün özü:</b> Karar kaydı, daire veya mahkemelerden verilen kararların işlendiği kayıttır.<br><b>Neden doğru:</b> Doğru seçenek, karar kaydı ile kapsamını doğru eşleştirir.<br><b>Nerede karışır:</b> Esas kaydı dava aşamalarını, talimat kaydı başka yerden gelen talimat istemlerini, dava nakil istekleri kaydı nakil taleplerini, kasa kaydı ise para işlemlerini izler.<br><b>Aklında kalsın:</b> Karar kaydı kararları; esas kaydı dava safahatını; talimat kaydı başka yerden gelen istemleri izler.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0492-7822f546",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02083",
+    "arsivSoruId": "ADL_02083",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "dogru": [
+      "Dava nakil istekleri kaydı — Fiilî veya hukukî engel sebebiyle davanın başka mahkemeye nakli istekleri"
+    ],
+    "yanlis": [
+      "İstinaf kaydı — Danıştayın ilgili dairesine gönderilen temyiz başvuruları",
+      "Temyiz kaydı — Mahkeme kararlarına karşı bölge idare mahkemesi dairesine yapılan başvurular",
+      "Yürütmeyi durdurma itiraz kaydı — Komisyon işlemlerine karşı açılan davalar",
+      "Uyuşmazlığın giderilmesi başvuru kaydı — Başka yer mahkemelerinden gelen talimat istemleri"
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 39-43.<br><b>Hükmün özü:</b> Dava nakil istekleri kaydı, fiilî veya hukukî engel sebebiyle davanın başka mahkemeye nakli isteklerinin işlendiği kayıttır.<br><b>Neden doğru:</b> Doğru seçenek kayıt adı ile kayıt kapsamını doğru eşleştirir.<br><b>Nerede karışır:</b> İstinaf ve temyiz kayıtlarında gönderilen merci ayrımı önemlidir. YD itiraz kaydı komisyon davalarını değil yürütmenin durdurulması kararlarına itirazı izler.<br><b>Aklında kalsın:</b> Nakil kaydı nakli, YD itiraz kaydı yürütmeyi durdurma itirazını, istinaf/temyiz kayıtları kanun yolu sürecini izler.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0492-7822f546",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02087",
+    "arsivSoruId": "ADL_02087",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Temyiz kaydı, yalnız komisyon işlemlerine karşı açılan davaları içerir."
+    ],
+    "yanlis": [
+      "Uyuşmazlığın giderilmesi başvuru kaydı, daireler arasında kesin olarak verilen kararlar arasındaki uyuşmazlıklarla ilgili başvuruları içerir.",
+      "Dava nakil istekleri kaydı, fiilî veya hukukî engel sebebiyle nakil istemlerini içerir.",
+      "Yürütmeyi durdurma itiraz kaydı, yürütmenin durdurulması kararlarına karşı yapılan itirazları içerir.",
+      "İstinaf kaydı, mahkeme kararlarına karşı yapılan istinaf başvurularını içerir."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 39-43.<br><b>Hükmün özü:</b> Temyiz kaydı, daire veya mahkeme kararlarına karşı yapılan temyiz başvurularını izler; komisyon işlemlerine karşı açılan davalar dava işleri kaydının konusudur.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Temyiz kaydını komisyon işlemlerine karşı açılan davalarla ilişkilendiren ifade yanlıştır.<br><b>Nerede karışır:</b> Dava işleri kaydı komisyon işlemleriyle; temyiz kaydı Danıştay temyiz safahatıyla ilgilidir.<br><b>Aklında kalsın:</b> Komisyon işlemine karşı dava = dava işleri kaydı; daire/mahkeme kararına karşı temyiz = temyiz kaydı.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02102",
+    "arsivSoruId": "ADL_02102",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Kamu görevlileri itiraz kaydı, 6384 sayılı Kanun kapsamındaki İnsan Hakları Tazminat Komisyonu kararlarına karşı yapılan itirazları içerir."
+    ],
+    "yanlis": [
+      "Kamu görevlileri itiraz kaydı, 4483 sayılı Kanun kapsamındaki soruşturma izni kararlarına karşı yapılan itirazları içerir.",
+      "Kamu görevlileri karar kaydı, 4483 sayılı Kanun kapsamındaki itiraz başvuruları üzerine verilen kararları içerir.",
+      "Nakdi tazminat komisyonu itiraz kaydı, 6384 sayılı Kanun kapsamındaki İnsan Hakları Tazminat Komisyonu kararlarına karşı yapılan itirazları içerir.",
+      "Nakdi tazminat komisyonu karar kaydı, 6384 sayılı Kanun kapsamındaki itiraz başvuruları üzerine verilen kararları içerir."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 44-47.<br><b>Hükmün özü:</b> Kamu görevlileri itiraz kaydı 4483 sayılı Kanunla; nakdi tazminat komisyonu itiraz kaydı 6384 sayılı Kanunla ilgilidir.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Kamu görevlileri itiraz kaydını 6384 sayılı Kanun kapsamındaki tazminat komisyonu itirazıyla ilişkilendiren ifade yanlıştır.<br><b>Nerede karışır:</b> 4483 ve 6384 kayıtları aynı blokta yer aldığı için kanun numarası karıştırılabilir.<br><b>Aklında kalsın:</b> Kamu görevlileri = 4483; nakdi tazminat komisyonu = 6384.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02112",
+    "arsivSoruId": "ADL_02112",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi doğrudur?",
+    "dogru": [
+      "Duruşma ve keşif günleri kaydı, duruşma ve keşif günü verilen dosyaların izlenmesi için tutulur."
+    ],
+    "yanlis": [
+      "Kamu görevlileri itiraz kaydı 6384 sayılı Kanun kapsamındaki itirazları içerir.",
+      "Nakdi tazminat komisyonu itiraz kaydı 4483 sayılı Kanun kapsamındaki itirazları içerir.",
+      "Duruşma çağrı kâğıdı duruşma gününden en az on beş gün önce gönderilir.",
+      "Kamu görevlileri karar kaydı, nakdi tazminat komisyonu kararlarına karşı yapılan itirazları içerir."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 44-48.<br><b>Hükmün özü:</b> Duruşma ve keşif günleri kaydı, duruşma ve keşif günü verilen dosyaların izlenmesi için tutulur.<br><b>Neden doğru:</b> Doğru seçenek, duruşma ve keşif günleri kaydının tutulma amacını doğru verir.<br><b>Nerede karışır:</b> 4483/6384 kayıtları ters çevrilmemelidir. Duruşma çağrı kâğıdı süresi on beş değil otuz gündür.<br><b>Aklında kalsın:</b> Duruşma-keşif kaydı takvim kaydıdır; çağrı süresi 30 gündür.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0586-438a36ed",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02126",
+    "arsivSoruId": "ADL_02126",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Harç tahsil müzekkeresi zimmet kaydı kıymetli eşyanın kasaya alınmasını izler."
+    ],
+    "yanlis": [
+      "Kasa kaydında kasaya giren ve kasadan çıkan paralar izlenir.",
+      "Kasa kaydına ilişkin işlemler günü gününe kayda geçirilir.",
+      "Kasa mevcudu günlük olarak kontrol edilir.",
+      "Kasada bulunan paradan artan miktar ilgilisine iade edilir."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 49 ve 50.<br><b>Hükmün özü:</b> Harç tahsil müzekkeresi zimmet kaydı, harç tahsil müzekkerelerinin ilgili birime teslimini izler. Kıymetli eşyanın kasaya alınması ise kıymetli evrak ve eşya kaydıyla ilgilidir.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Harç tahsil müzekkeresi zimmet kaydını kıymetli eşya saklama süreciyle ilişkilendiren ifade yanlıştır.<br><b>Nerede karışır:</b> “Kasa” kelimesi para kasası ve kıymetli eşya saklama bakımından yakın görünür; ancak kayıt adları farklıdır.<br><b>Aklında kalsın:</b> Harç müzekkeresi zimmettir; kıymetli eşya kasada saklanır ama ayrı kayıttadır.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02129",
+    "arsivSoruId": "ADL_02129",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi doğrudur?",
+    "dogru": [
+      "Kıymetli evrak ve eşya kaydı, döviz ile kıymetli evrak ve eşyanın teslim ve saklama sürecini izler."
+    ],
+    "yanlis": [
+      "Kasa kaydı yalnız kıymetli evrak ve eşya teslimini izler.",
+      "Harç tahsil müzekkeresi zimmet kaydı, yürütmeyi durdurma itirazlarını izler.",
+      "Kasa kaydı yalnız duruşma çağrı kâğıtlarını izler.",
+      "Kıymetli evrak ve eşya kaydı, istinaf başvurularının sonucunu izler."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 51.<br><b>Hükmün özü:</b> Kıymetli evrak ve eşya kaydı, döviz ile kıymetli evrak ve eşyanın teslim alınması, kayda geçirilmesi ve kasada saklanması sürecini izler.<br><b>Neden doğru:</b> Doğru seçenek, kıymetli evrak/eşya kaydının kapsamını ve işlevini doğru belirtir.<br><b>Nerede karışır:</b> Kasa kaydı para giriş-çıkışına, harç tahsil müzekkeresi zimmet kaydı ise müzekkere teslimine ilişkindir.<br><b>Aklında kalsın:</b> Kıymetli evrak/eşya kaydı değerli varlığın teslim ve saklama kaydıdır.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0586-438a36ed",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02131",
+    "arsivSoruId": "ADL_02131",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Kıymetli evrak ve eşya teslim alındığında herhangi bir belge düzenlenmez."
+    ],
+    "yanlis": [
+      "Kasa kaydına ilişkin işlemler günü gününe kayda geçirilir.",
+      "Kasa mevcudu günlük olarak kontrol edilir.",
+      "Harç tahsil müzekkeresi zimmet kaydının çıktısı alınır ve ilgili sütun imzalatılır.",
+      "Teslim alınan kıymetli evrak ve eşya kasada saklanır."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 49-51.<br><b>Hükmün özü:</b> Kıymetli evrak ve eşya teslim alındığında alındı belgesi düzenlenir ve değerler kasada saklanır.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Kıymetli evrak/eşya tesliminde belge düzenlenmeyeceği ifadesi yanlıştır.<br><b>Nerede karışır:</b> Kıymetli evrak ve eşya kaydında alındı belgesi düzenlenmesi teslim güvenliği için temel unsurdur.<br><b>Aklında kalsın:</b> Kıymetli evrak/eşya teslimi belgesiz olmaz; alındı belgesi düzenlenir.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02132",
+    "arsivSoruId": "ADL_02132",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "dogru": [
+      "Kıymetli evrak ve eşya kaydı — Döviz, kıymetli evrak ve kıymetli eşyanın alındı belgesiyle teslim alınıp kasada saklanması"
+    ],
+    "yanlis": [
+      "Kasa kaydı — Duruşma çağrı kâğıdının en az otuz gün önce gönderilmesi",
+      "Harç tahsil müzekkeresi zimmet kaydı — Döviz ve kıymetli eşyanın alındı belgesiyle kasada saklanması",
+      "Kıymetli evrak ve eşya kaydı — Tahsilât ve reddiyat makbuzlarıyla para giriş-çıkışı",
+      "Kasa kaydı — Harç tahsil müzekkeresinin teslim imzası"
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 49-51.<br><b>Hükmün özü:</b> Kıymetli evrak ve eşya kaydı, döviz, kıymetli evrak ve kıymetli eşyanın alındı belgesiyle teslim alınması ve kasada saklanması sürecini izler.<br><b>Neden doğru:</b> Doğru seçenek, kıymetli evrak/eşya kaydının kapsamını, alındı belgesini ve saklama yerini birlikte doğru verir.<br><b>Nerede karışır:</b> Kasa kaydı para giriş-çıkışını; harç tahsil müzekkeresi zimmet kaydı müzekkere teslim-imza sürecini; duruşma çağrısı ise duruşma-keşif kaydını ilgilendirir.<br><b>Aklında kalsın:</b> Para hareketi kasa kaydı; harç müzekkeresi zimmet kaydı; değerli varlık kıymetli evrak/eşya kaydı.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0492-7822f546",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02149",
+    "arsivSoruId": "ADL_02149",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi doğrudur?",
+    "dogru": [
+      "Kitaplık kaydı, daireler ve mahkemelere gönderilen kanun, tüzük, yönetmelik ile diğer kitap ve dergilerin işlendiği kayıttır."
+    ],
+    "yanlis": [
+      "Kitaplık kaydı, postayla gelen havale ve kıymetli kolilerin işlendiği kayıttır.",
+      "Posta mutemet kaydı, daire veya mahkemelerde verilen hükümlerin saklandığı kartondur.",
+      "Harç ve para cezası tahsil müzekkeresi kartonu, ödünç verilen yayınların izlendiği kayıttır.",
+      "Gizli evrak kartonu, banka havalesi hükümlerinin kıyasen uygulandığı kayıttır."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 53.<br><b>Hükmün özü:</b> Kitaplık kaydı, daireler ve mahkemelere gönderilen kanun, tüzük, yönetmelik ile diğer kitap ve dergilerin işlendiği kayıttır.<br><b>Neden doğru:</b> Doğru seçenek, kitaplık kaydının yayın ve mevzuat materyallerine ilişkin olduğunu verir.<br><b>Nerede karışır:</b> Havale ve kıymetli koli posta mutemet kaydına; hükümler karar kartonuna; banka havalesi kıyasen uygulama kuralı posta mutemet kaydına aittir.<br><b>Aklında kalsın:</b> Kitaplık = yayın; posta mutemet = havale/koli.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0586-438a36ed",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02192",
+    "arsivSoruId": "ADL_02192",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Eksik harç veya posta ücretiyle dava açılmışsa herhangi bir tebligat yapılmadan dava doğrudan esas kaydından silinir."
+    ],
+    "yanlis": [
+      "Dava dilekçesi ön büro veya tevzi işiyle görevlendirilen yazı işleri personeline teslim edilir.",
+      "Harca tabi davada harç ve posta ücreti tahsil edildikten sonra tevzi yapılır.",
+      "Harca tabi olmayan davada posta ücreti tahsil edildikten sonra tevzi yapılır.",
+      "Dava, dilekçenin harç ve posta ücreti yatırılarak UYAP’a kaydedildiği tarihte açılmış sayılır."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 62.<br><b>Hükmün özü:</b> Harcı veya posta ücreti verilmeden ya da eksik verilerek dava açılmışsa, otuz gün içinde harcın ve posta ücretinin verilmesi ve tamamlanması hususu başkan veya görevlendireceği hâkim tarafından ilgiliye tebliğ olunur.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Eksiklik hâlinde doğrudan silme yoktur; önce otuz günlük tamamlama tebliği yapılır.<br><b>Nerede karışır:</b> Harç/posta eksikliği davanın usul sürecini etkiler; ancak Yönetmelik bu aşamada doğrudan silme değil, tamamlama bildirimi öngörür.<br><b>Aklında kalsın:</b> Eksik harç/posta = doğrudan silme değil, 30 gün tamamlama tebliği.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02212",
+    "arsivSoruId": "ADL_02212",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Tutanaklar kâğıdın iki tarafına yazılır ve sayfa başlarına sıra numarası konulmaz."
+    ],
+    "yanlis": [
+      "Görevsizlik veya yetkisizlik kararıyla gönderilen dava dosyaları derhal esas kaydına işlenir.",
+      "Dava ve talimat evrakı puanlama yöntemine göre tevzi edilir.",
+      "Duruşmalı işlerde düzenlenen liste duruşma salonu dışında herkesin görebileceği yere asılır.",
+      "Tutanaklarda duruşmalara ait olanlarda taraf ve vekillerinin iddia ve savunmaları ile duruşma safahatına ait kısa bir özet yazılır."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 63-69.<br><b>Hükmün özü:</b> Tutanaklar kâğıdın bir tarafına yazılır ve her sayfa başına sıra numarası konulur.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Tutanakların iki tarafa yazılacağı ve sayfa başlarına sıra numarası konulmayacağı ifadesi yanlıştır.<br><b>Nerede karışır:</b> Tutanak şekline ilişkin bu ayrıntı kolay atlanır; bir tarafına yazılma ve her sayfa başına sıra numarası koyma kuralı birlikte düşünülmelidir.<br><b>Aklında kalsın:</b> Tutanak şekli = kâğıdın bir tarafı + her sayfa başına sıra numarası.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
+  },
+  {
+    "id": "eh-master-adl-02232",
+    "arsivSoruId": "ADL_02232",
+    "kanun": "yazi-isleri",
+    "bolum": "idari:yazi-isleri-yonetmeligi",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-06",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "idari-yazi m. 1",
+    "maddeler": [
+      {
+        "kanun": "idari-yazi",
+        "madde": "1"
+      }
+    ],
+    "kaynak": "ADALET_YAZI_ISLERI_9053",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1 – (1) Bu Yönetmelik, bölge idare mahkemesi başkanlığı, başkanlar kurulu, bölge idare mahkemesi daireleri, idare mahkemeleri ve vergi mahkemeleri, bölge idare mahkemesi adalet komisyonunun idari işleriyle yazı işleri hizmetlerinin yürütülmesi usul ve esaslarını belirlemek amacıyla düzenlenmiştir.",
+    "soru": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdarî İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre, aşağıdaki ifadelerden hangisi yanlıştır?",
+    "dogru": [
+      "Bu Yönetmelik hükümlerini bölge idare mahkemesi adalet komisyonu başkanı tek başına yürütür."
+    ],
+    "yanlis": [
+      "Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
+      "Bu Yönetmelik hükümlerini Adalet Bakanı yürütür.",
+      "UYAP kullanıcıları biriminden ayrılmadan önce iş listesindeki işlerini bitirmek zorundadır.",
+      "İşlerini bitirmemiş UYAP kullanıcılarının ayrılışları yapılmaz."
+    ],
+    "aciklama": "<b>İlgili madde:</b> Madde 96, 99 ve 100.<br><b>Hükmün özü:</b> Yönetmelik yayımı tarihinde yürürlüğe girer ve hükümlerini Adalet Bakanı yürütür. UYAP kullanıcıları ayrılmadan önce iş listesindeki işlerini bitirmek zorundadır; bitirmeyenlerin ayrılışları yapılmaz.<br><b>Neden doğru:</b> Soru yanlış ifadeyi sormaktadır. Yönetmelik hükümlerini bölge idare mahkemesi adalet komisyonu başkanı tek başına değil, Adalet Bakanı yürütür.<br><b>Nerede karışır:</b> Adalet komisyonu başkanı bazı işlemlerde görevli olabilir; ancak Yönetmeliğin yürütme makamı Adalet Bakanıdır.<br><b>Aklında kalsın:</b> Yürürlük yayım tarihi; yürütme Adalet Bakanı.",
+    "guven": 70,
+    "denetimDurumu": "ayni-kok:yazi-isleri-adliyaziisleriyonetm-0512-44450b8b",
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar"
   }
 ]

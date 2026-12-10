@@ -18,20 +18,27 @@ import type { GysAgacDugum } from '../lib/gys-motor';
 import '../styles/gys.css';
 import '../styles/gys-v6.css';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+import { testSorular as mulakatTestSorulari } from '../lib/mulakat';
+import { mulakatUnvanlari, mulakatUnvaniBul, soruUnvanlari } from '../lib/mulakat-unvanlari';
 
 // Kategori ağacı derlemede denetlenir: yinelenen kimlik, döngü ya da adsız düğüm derlemeyi durdurur.
 const agacHatalari = agaciDogrula((agac as { kok: GysAgacDugum }).kok);
 if (agacHatalari.length) throw new Error(`gys-agac.json geçersiz:\n${agacHatalari.join('\n')}`);
 
 const gysAnahtarlari = hizmetAnahtarKelimeleri('gys');
+const mulakatSoruSayisi = mulakatTestSorulari.length.toLocaleString('tr-TR');
 
 type Panel = 'sinav' | 'mulakat' | 'canli' | 'performans' | 'hatalar' | 'kitapcik' | 'ekle' | 'takvim';
 interface Props {
   standalone?: boolean;
   initialTab?: Panel;
   activeHref?: string;
+  mulakatUnvanId?: string;
 }
-const { initialTab = 'sinav', activeHref = '/' } = Astro.props;
+const { initialTab = 'sinav', activeHref = '/', mulakatUnvanId } = Astro.props;
+const seciliMulakatUnvani = mulakatUnvaniBul(mulakatUnvanId);
+const mulakatKategoriSayilari = new Map(mulakatUnvanlari.map((u) => [u.id, mulakatTestSorulari.filter((s) => soruUnvanlari(s).includes(u.id)).length]));
+const mulakatKoku = import.meta.env.DEV ? '/gys-app/mulakat' : '/mulakat';
 // Eski panel adları yeni görünümlere eşlenir.
 const ESKI_PANEL: Record<string, string> = { sinav: 'ana', hatalar: 'tekrar', kitapcik: 'konular' };
 const baslangic = ESKI_PANEL[initialTab] ?? initialTab;
@@ -75,6 +82,12 @@ const sayfa: Record<string, { title: string; description: string; h1: string; al
   },
 };
 const meta = sayfa[initialTab] ?? sayfa.sinav;
+if (initialTab === 'mulakat' && seciliMulakatUnvani) {
+  meta.title = `${seciliMulakatUnvani.ad} Mülakat Soruları | 657.com.tr | GYS`;
+  meta.description = `${seciliMulakatUnvani.ad} için sözlü mülakat soruları, beş şıklı test, komisyon simülasyonu ve yazdırılabilir soru-cevap kitabı.`;
+  meta.h1 = `${seciliMulakatUnvani.ad} mülakat soruları`;
+  meta.alt = `${seciliMulakatUnvani.ad} ünvanına göre ayrılmış sorulardan test ve kitap oluştur.`;
+}
 // Uygulama içi gezinmede sekme başlığı ve canonical bu tablodan güncellenir.
 const yolMeta = {
   ana: { yol: '/', title: sayfa.sinav.title },
@@ -130,7 +143,7 @@ const jsonLd = [
   </button>
 
   <link slot="preload" rel="preload" as="fetch" type="application/json" crossorigin="anonymous" href={gysHavuzYolu} />
-  <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={baslangic} data-gys-sorular-url={gysHavuzYolu}>
+  <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={baslangic} data-gys-sorular-url={gysHavuzYolu} data-mul-unvan={seciliMulakatUnvani?.id} data-mul-unvan-ad={seciliMulakatUnvani?.ad}>
     <script id="gys-mufredat-veri" type="application/json" set:html={JSON.stringify(mufredat)}></script>
     <script id="gys-agac-veri" type="application/json" data-kaynak={gysAgacYolu} is:inline></script>
     <script id="gys-konular-veri" type="application/json" set:html={JSON.stringify(konular)}></script>
@@ -341,17 +354,34 @@ const jsonLd = [
       <div class="gys-konu-hero">
         <div>
           {baslangic === 'mulakat' ? <h1>{sayfa.mulakat.h1}</h1> : <h2>Sözlü mülakat soruları</h2>}
-          <p>Güncellenmiş 2.239 Adalet Bakanlığı ve kamu mülakat sorusu: üç soruluk rastgele çekiliş ya da arama.</p>
+          <p>{seciliMulakatUnvani ? `${seciliMulakatUnvani.ad} kategorisindeki sorulardan test, kitap veya üç soruluk komisyon oluştur.` : `İçerik denetiminden geçen ${mulakatSoruSayisi} Adalet Bakanlığı ve kamu mülakat sorusunu ünvana göre çalış.`}</p>
         </div>
         <div class="gys-konu-hero__stat">
           <div><span>Bildiklerim</span><strong class="num" data-mul-bildim-sayi>0</strong></div>
           <div><span>Tekrar</span><strong class="num" data-mul-tekrar-sayi>0</strong></div>
         </div>
       </div>
+      <nav class="gys-izgara mul-unvanlar" aria-label="Mülakat ünvan kategorileri">
+        {mulakatUnvanlari.map((unvan) => (
+          <a class:list={['gys-bag-kart', { 'is-aktif': unvan.id === seciliMulakatUnvani?.id }]} href={`${mulakatKoku}/${unvan.id}/`} aria-current={unvan.id === seciliMulakatUnvani?.id ? 'page' : undefined}>
+            <strong>{unvan.ad}</strong><small>{mulakatKategoriSayilari.get(unvan.id)?.toLocaleString('tr-TR')} soru</small>
+          </a>
+        ))}
+      </nav>
+      <form class="gys-form mul-uretici" data-mul-uretici>
+        <fieldset class="gys-alan">
+          <legend>{seciliMulakatUnvani ? `${seciliMulakatUnvani.kisaAd} çalışma aracı` : 'Mülakat çalışma aracı'}</legend>
+          <div class="gys-satir">
+            <label><span>Soru sayısı</span><select data-mul-adet><option value="20">20 soru</option><option value="40">40 soru</option><option value="100">100 soru</option><option value="0">Havuzun tamamı</option></select></label>
+            <button type="button" class="btn" data-mul-test>5 şıklı test oluştur ve çöz</button>
+            <button type="button" class="btn btn--quiet" data-mul-kitap>Yazdırılabilir kitap oluştur</button>
+          </div>
+          <p class="gys-durum" data-mul-uretici-durum role="status"></p>
+        </fieldset>
+      </form>
       <div class="gys-satir">
-        <button type="button" class="btn" data-gys-mulakat-baslat>2 şıklı mülakat testi başlat</button>
         <button type="button" class="btn btn--quiet btn--kucuk" data-mul-cek>Üç soruluk mülakat çek</button>
-        <span class="gys-toplam-rozet num" data-mul-sayi>2.239 soru</span>
+        <span class="gys-toplam-rozet num" data-mul-sayi>{mulakatSoruSayisi} soru</span>
       </div>
       <div data-mul-kart-alan hidden></div>
       <div class="gys-konu-filtre-bar">

@@ -592,7 +592,13 @@
       "Her imza atma işleminde geçici olarak ağ üzerinden karşı tarafa gönderilir."
     ],
     "aciklama": "5070 sayılı Kanun m. 6/b uyarınca güvenli elektronik imza oluşturma araçları, üzerinde kayıtlı elektronik imza oluşturma verilerinin araç dışına hiçbir biçimde çıkarılamamasını ve gizliliğini sağlamak zorundadır.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "105132"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "p6-5070-004",
@@ -624,7 +630,14 @@
       "Kişisel Verileri Koruma Kurumu"
     ],
     "aciklama": "5070 sayılı Kanun m. 15 uyarınca elektronik sertifika hizmet sağlayıcılarının denetimi Kanunda “Kurum” olarak tanımlanan Bilgi Teknolojileri ve İletişim Kurumu tarafından yerine getirilir.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "32944",
+      "51552"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "p6-5070-005",
@@ -656,6 +669,16 @@
       "Sadece idari para cezası ve sertifika iptali"
     ],
     "aciklama": "5070 sayılı Kanun m. 16 uyarınca ilgili kişinin rızası dışında imza oluşturma verisi veya aracını elde eden, veren, kopyalayan, yeniden oluşturan ya da izinsiz elektronik imza oluşturanlar 1 yıldan 3 yıla kadar hapis ve 50 günden az olmamak üzere adlî para cezasıyla cezalandırılır.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSorularTxtIds": [
+      "32651",
+      "32699",
+      "32739",
+      "32837",
+      "32905"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   }
 ]

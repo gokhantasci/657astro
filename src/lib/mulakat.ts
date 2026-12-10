@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import raw from '../data/mulakat.json' with { type: 'json' };
 import {onayliOneriler} from './onayli-oneriler';
+import sorunluRaw from '../data/mulakat-sorunlu.json' with { type: 'json' };
 
 // Kayıtlar WordPress'teki "Hatırlatma Kartı" yazılarından alındı; her soru eski kök adresinde yayımlanır: /<slug>/
 // mulakat: aynı zamanda "Mülakat Soruları" kategorisinde olan kartlar.
@@ -11,6 +12,8 @@ const soruSchema = z.object({
   tarih: z.iso.date(),
   mulakat: z.boolean(),
   kaynak:z.string().optional(),
+  // Çoktan seçmeli testte doğru şık(lar): yalnızca ad / sayı / terim. Tam cümle `cevap` açıklama olarak kalır.
+  kisa:z.array(z.string().min(1)).optional(),
 });
 export type Soru = z.infer<typeof soruSchema>;
 
@@ -21,6 +24,9 @@ export const sorular: Soru[] = z.array(soruSchema).superRefine((list, ctx) => {
     seen.add(s.slug);
   });
 }).parse([...onayliOneriler.filter(o=>o.tur==='mulakat').map(o=>({slug:o.slug,soru:o.baslik,cevap:o.aciklama,tarih:o.tarih,mulakat:true,kaynak:o.kaynak})),...raw]);
+const testDisiSluglar = new Set((sorunluRaw as { slug: string }[]).map((x) => x.slug));
+/** İçerik doğrulaması tamamlanmamış kayıtlar GYS testine girmez; ana sitede düzeltme izlenebilirliği korunur. */
+export const testSorular = sorular.filter((s) => !testDisiSluglar.has(s.slug));
 
 export const SAYFA_BOYU = 100;
 export const sayfaSayisi = Math.ceil(sorular.length / SAYFA_BOYU);

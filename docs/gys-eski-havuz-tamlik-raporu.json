@@ -18,27 +18,27 @@
   "master": {
     "toplam": 14473,
     "durumlar": {
-      "aktif-havuza-aktarildi": 12997,
+      "aktif-havuza-aktarildi": 13553,
       "guncel-mevzuatla-celisiyor": 103,
-      "kaynak-ve-icerik-denetimi-bekliyor": 1162,
-      "sistemde-tekrar": 211
+      "sinav-kapsami-disinda": 27,
+      "sistemde-tekrar": 790
     },
     "durumToplami": 14473,
     "envanterTam": true,
-    "denetimBekleyen": 1162,
-    "aktifKaynakCevabiylaBirebirEslesen": 11476,
-    "aktifKaynakCevabiylaUyusmayan": 1521,
-    "tamamlandi": false
+    "denetimBekleyen": 0,
+    "aktifKaynakCevabiylaBirebirEslesen": 10497,
+    "aktifKaynakCevabiylaUyusmayan": 1462,
+    "tamamlandi": true
   },
   "kamusinav": {
     "satir": 54464,
     "tekil": 47776,
     "tekrar": 6688,
     "kaynakKimligi": 54464,
-    "kimlikleBaglananKaynak": 1001,
-    "aktifKimlikleBaglananKaynak": 757,
-    "aktifKokleBirebirEslesenSatir": 553,
-    "cevapDogrulamasiBekleyenKaynakKimligi": 53707,
+    "kimlikleBaglananKaynak": 3418,
+    "aktifKimlikleBaglananKaynak": 2921,
+    "aktifKokleBirebirEslesenSatir": 313,
+    "cevapDogrulamasiBekleyenKaynakKimligi": 51543,
     "tamamlandi": false
   },
   "sorularTxt": {
@@ -46,7 +46,9 @@
     "tekil": 119174,
     "tekrar": 3677,
     "kategoriSayisi": 186,
-    "aktifKokleBirebirEslesenSatir": 148,
+    "kimlikleBaglananKaynak": 6756,
+    "aktifKimlikleBaglananKaynak": 6632,
+    "aktifKokleBirebirEslesenSatir": 139,
     "enYogunKategoriler": [
       {
         "kategori": "Türkiye Cumhuriyeti Anayasası",
@@ -169,14 +171,14 @@
         "adet": 834
       }
     ],
-    "cevapVeSecenekUretimiBekleyenTekil": 119174,
+    "cevapVeSecenekUretimiBekleyenKaynakKimligi": 116219,
     "tamamlandi": false
   },
   "kalite": {
-    "aktif": 16418,
-    "cokluDogru": 1284,
-    "enAzBesYanlis": 4445,
-    "dortYanlis": 11973,
+    "aktif": 16576,
+    "cokluDogru": 2051,
+    "enAzBesYanlis": 6048,
+    "dortYanlis": 10528,
     "dusukGuven": 0,
     "aciklamasiz": 0,
     "yerTutucuSecenek": 0

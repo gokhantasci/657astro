@@ -26,6 +26,7 @@ CONFIGS = {
     "149": "149 No'lu Genelge Harcama Yetkilisi ve Gerçekleştirme Görevlisi",
     "123": "123 No'lu Genelge Bilgisayar ve Yan Donanımları Kullanma Talimatı",
     "124-1": "124-1 No'lu Genelge UYAP Uygulamaları",
+    "125": "125 No'lu Genelge Teknik Birimlerin Görev, Yetki ve Sorumlulukları",
 }
 
 

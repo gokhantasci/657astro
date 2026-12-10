@@ -30,6 +30,8 @@ export interface GysSoru {
   dogru: string[];
   yanlis: string[];
   aciklama: string;
+  /** Sorunun ayrıntı sayfası standart GYS soru yolundan farklıysa kullanılacak adres. */
+  sayfaYolu?: string;
   pasif?: boolean;
   guven?: number;
   dogruGerekce?: string;

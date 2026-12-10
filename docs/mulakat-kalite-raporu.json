@@ -1,0 +1,950 @@
+{
+  "surum": "2026-12-09",
+  "aciklama": "Mülakat testinde kısa doğru şık, en az beş aynı türden yanlış şık ve temel tür uyumunu izler.",
+  "ozet": {
+    "toplam": 2287,
+    "uygun": 2184,
+    "sorunlu": 103,
+    "buKosudaDonusturulen": 0,
+    "sorunSayilari": {
+      "icerik-dogrulamasi-bekliyor": 103,
+      "kisa-dogru-yok": 96,
+      "kisi-sikki-ad-degil": 6,
+      "yanlis-besten-az": 63,
+      "yanlis-uzun": 45
+    }
+  },
+  "sorunlu": [
+    {
+      "slug": "dunya-tarihinde-linc-edilerek-oldurulen-ilk-devlet-baskani-kimdir",
+      "soru": "Dünya tarihinde linç edilerek öldürülen ilk devlet başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor"
+      ]
+    },
+    {
+      "slug": "dunyanin-en-dar-yolu-hangisidir",
+      "soru": "Dünyanın en dar yolu hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "infaz-koruma-memurlugu-alimlarinda-boy-kistasi-nedir",
+      "soru": "İnfaz koruma memurluğu alımlarında boy kıstası nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "ilk-nobel-odulunu-kazanan-ulke",
+      "soru": "İlk Nobel Ödülü’nü kazanan ülke hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "2023-yilinda-duzenlenecek-expo-nerede-gerceklestirilecektir",
+      "soru": "2023 yılında düzenlenen EXPO nerede gerçekleştirilmiştir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "sorusturma-ve-kovusturma-asamasinda-taraflarin-ugradiklari-haksizliklara-karsi-actiklari-tazminat-davasina-iliskin-3-sebep-sayiniz",
+      "soru": "Soruşturma ve kovuşturma aşamasında tarafların uğradıkları haksızlıklara karşı açtıkları tazminat davasına ilişkin 3 sebep sayınız.",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "657-dmkda-memur-kac-defa-cekilebilir",
+      "soru": "657 sayılı DMK’da memur kaç defa çekilebilir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "turkiye-unesco-somut-olmayan-kulturel-miras-listesine-kac-unsur-kaydettirmis-ve-bu-alanda-unescoya-en-cok-unsur-kaydettiren-ilk-5-ulke-arasinda-midir",
+      "soru": "Türkiye, UNESCO Somut Olmayan Kültürel Miras Listesi’ne kaç unsur kaydettirmiş ve bu alanda UNESCO’ya en çok unsur kaydettiren ilk 5 ülke arasında mıdır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "memurun-son-atama-onayini-kim-yapar",
+      "soru": "Bakanlık merkez ve taşra teşkilatında görev yapacak memurların son atama onayını kim yapar?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "naklen-tayinde-yeni-gorev-yerinde-calismaya-basladiktan-ne-kadar-sure-icinde-tayin-istenir",
+      "soru": "Naklen tayinde yeni görev yerinde çalışmaya başladıktan ne kadar süre içinde tayin istenir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "iyi-niyet-ilkesi-nedir",
+      "soru": "İyi niyet ilkesi nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "657-sayili-kanuna-gore-infaz-koruma-memurlugunda-oncelik-kime-verilir",
+      "soru": "**2802 sayılı Kanun m. 114 uyarınca infaz ve koruma memurluğuna atama teklifinde hangi bölüm mezunlarına öncelik verilir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "dunyanin-en-kalabalik-sehri-neresidir",
+      "soru": "Dünyanın en kalabalık şehri neresidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "yillik-izin-hakki-bulunmayan-sozlesmeli-memura-hangi-makam-izin-verebilir",
+      "soru": "Yıllık izin hakkı bulunmayan sözleşmeli memura hangi makam izin verebilir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "sozlesmeli-personelin-es-ve-cocuklarinin-kaza-gecirmesi-halinde-ne-kadar-ucretli-izin-verilir",
+      "soru": "Sözleşmeli personelin eş ve çocuklarının kaza geçirmesi halinde ne kadar ücretli izin verilir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "azerbaycanin-ilk-cumhurbaskani-kimdir",
+      "soru": "Azerbaycan’ın ilk cumhurbaşkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "belgede-sayi-nasil-olusturulur",
+      "soru": "Belgede sayı nasıl oluşturulur?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "karabag-sorunu-nedir",
+      "soru": "Karabağ sorunu nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "anayasa-mahkemesi-baskani-kimdir",
+      "soru": "**Anayasa Mahkemesi başkanı kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisi-sikki-ad-degil"
+      ]
+    },
+    {
+      "slug": "cmkya-gore-yeniden-yargilama-halleri-nelerdir",
+      "soru": "CMK’ye göre yeniden yargılama hâlleri nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "osmanlidan-son-ayrilan-ulus-ve-hangi-tarihi-nedir",
+      "soru": "Osmanlı’dan son ayrılan ulus hangisidir ve hangi tarihte ayrılmıştır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "kamu-basdenetcisi-kimdir",
+      "soru": "Kamu Başdenetçisi kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "hakimin-cekinme-nedenleri-nelerdir",
+      "soru": "Hâkimin çekinme nedenleri nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "misak-i-milliyi-taniyan-ilk-devlet-kimdir",
+      "soru": "Misak-ı Milli’yi tanıyan ilk devlet hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "turk-devletlerinin-bayrak-renkleri-nedir",
+      "soru": "Türk devletlerinin bayrak renkleri nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "1-nolu-cb-kararnamesi-bilgi-islem-genel-mudurlugu-gorevleri",
+      "soru": "1 No’lu Cumhurbaşkanlığı Kararnamesi’ne göre Bilgi İşlem Genel Müdürlüğünün görevleri nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "cmkda-yetki-kuralinin-istisnalari-nelerdir",
+      "soru": "**CMK’de yetki kuralının istisnaları nelerdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "aidiyet-zinciri-ne-demektir",
+      "soru": "**Aidiyet zinciri ne demektir aşağıdakilerden hangisidir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "tapu-kayitlarinda-hakkaniyet-ilkesi",
+      "soru": "**Tapu kayıtlarında hakkaniyet ilkesi aşağıdakilerden hangisidir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "harctan-muaf-islemler-nelerdir",
+      "soru": "**492 sayılı Harçlar Kanunu’na göre, aşağıdakilerden hangisi yargı harçlarından müstesna tutulan işlemler arasında __yer almaz__?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "cumhurbaskanligi-sozcusu-kimdir",
+      "soru": "Cumhurbaşkanlığı sözcüsü kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun",
+        "kisi-sikki-ad-degil"
+      ]
+    },
+    {
+      "slug": "silahli-insansiz-hava-araclarinin-siha-fikir-babasi-olarak-bilinen-ozdemir-bayraktarin-ismi-hangi-universiteye-verilmistir",
+      "soru": "**Silahlı İnsansız Hava Araçlarının (SİHA) fikir babası olarak bilinen Özdemir Bayraktar’ın ismi hangi üniversiteye verilmiştir aşağıdakilerden hangisidir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "antalyada-bulunan-ve-iceresinde-sarkit-dikit-bulunan-unesco-mirasi-listesindeki-magaranin-ismi",
+      "soru": "**Antalya’da bulunan, içerisinde sarkıt-dikitlerin yer aldığı ve UNESCO Dünya Mirası Geçici Listesi’nde bulunan mağara aşağıdakilerden hangisidir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "emekliye-ayrilan-memura-disiplin-cezasi-verilebilir-mi",
+      "soru": "Emekliye ayrılan memura disiplin cezası verilebilir mi?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "kazakistanin-en-buyuk-golu-nedir",
+      "soru": "Kazakistan’ın en büyük gölü nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "sozlesmeli-personel-kurumlar-arasi-gecis-yapabilir-mi",
+      "soru": "Sözleşmeli personel kurumlar arası geçiş yapabilir mi?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "tusiad-baskani-kimdir",
+      "soru": "**2024 genel kurulu itibarıyla TÜSİAD Yönetim Kurulu Başkanı kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "devletin-dokunamadigi-haklar-nelerdir",
+      "soru": "Devletin dokunamadığı haklar nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "e-durusma-sisteminin-yazilimi-guncellenir-mi",
+      "soru": "E-duruşma sisteminin yazılımı güncellenir mi?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "tuzel-kisilerin-birden-cok-adresi-olur-mu",
+      "soru": "Tüzel kişilerin birden çok adresi olur mu?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "turkistan-milli-birliginin-kurucusu-ve-ilk-baskani-kimdir",
+      "soru": "Türkistan Milli Birliği’nin kurucusu ve ilk başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "kisi-sikki-ad-degil"
+      ]
+    },
+    {
+      "slug": "verilen-emirleri-kasten-yerine-getirmemek-hangi-ceza",
+      "soru": "**Verilen emirleri kasten yerine getirmemek hangi ceza?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "teminat-mektubu-elektronik-imza-ile-imzalanabilir-mi",
+      "soru": "Teminat mektubu elektronik imza ile imzalanabilir mi?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "2019-yilinda-milli-park-statusunu-kaybeden-yer-hangisidir",
+      "soru": "2019 yılında milli park statüsünü kaybeden yer hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "nato-uye-ulke-sayisi-nedir",
+      "soru": "NATO üye ülke sayısı nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "birinci-dunya-savasin-da-ilk-cekilen-ve-son-cekilen-devlet",
+      "soru": "Birinci Dünya Savaşı’nda ilk çekilen ve son çekilen devletler hangileridir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "diyanet-isleri-baskani-kimdir",
+      "soru": "Diyanet İşleri Başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "kisi-sikki-ad-degil"
+      ]
+    },
+    {
+      "slug": "peygamberleri-ve-din-adamlarini-oven-kitaba-ne-denir",
+      "soru": "Peygamberleri ve din adamlarını öven kitaba ne denir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "ayni-fiil-nedeni-ile-dava-acilmasi-halinde-verilecek-karar-nedir",
+      "soru": "Aynı fiil nedeni ile dava açılması halinde verilecek karar nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "intelin-son-islemci-soketi-nedir",
+      "soru": "Intel’in son işlemci soketi nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "ataturkun-nufusa-kayitli-oldugu-il-hangisidir",
+      "soru": "Atatürk’ün nüfusa kayıtlı olduğu il hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "daha-once-yapilan-ve-sonuclandirilan-basvuru-hakkinda-yeniden-basvuru-yapilirsa-nasil-sonuclanir",
+      "soru": "Daha önce yapılan ve sonuçlandırılan başvuru hakkında yeniden başvuru yapılırsa nasıl sonuçlanır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "islam-filozofu-el-kindinin-hiz-ve-hareketle-ilgili-calismalari-hangi-unlu-bilim-insanina-ilham-kaynagi-olmustur",
+      "soru": "İslam filozofu El Kindi’nin hız ve hareketle ilgili çalışmaları hangi ünlü bilim insanına ilham kaynağı olmuştur?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "suriyede-yasayan-turkmenlerin-baskenti-nedir",
+      "soru": "Suriye’de yaşayan Türkmenlerin başkenti nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "cumhurbaskanligi-genel-sekreteri-kimdir",
+      "soru": "Cumhurbaşkanlığı Genel Sekreteri kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun",
+        "kisi-sikki-ad-degil"
+      ]
+    },
+    {
+      "slug": "idari-yargi-yonetmeligine-gore-dosya-incelemesi-kimin-denetiminde-yapilir",
+      "soru": "İdari yargı yönetmeliğine göre dosya incelemesi kimin denetiminde yapılır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "ikta-sistemini-ilk-kullanan-devlet-nedir",
+      "soru": "İkta sistemini ilk kullanan devlet hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "ikinci-mesrutiyetten-sonra-kaybedilen-topraklar-nelerdir",
+      "soru": "İkinci Meşrutiyet’ten sonra kaybedilen topraklar nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "barat-teskilatinin-adi-nedir",
+      "soru": "İlk istihbarat teşkilatının adı nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "siyasal-hak-nedir",
+      "soru": "Siyasal hak nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "negatif-ayrimcilik-nedir",
+      "soru": "Negatif ayrımcılık nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "kurtulus-savasi-ilk-nerede-kime-karsi-baslatildi",
+      "soru": "Kurtuluş Savaşı ilk nerede, kime karşı başlatıldı?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "osym-baskani-kimdir",
+      "soru": "ÖSYM Başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor"
+      ]
+    },
+    {
+      "slug": "usulune-gore-onaylanmis-uluslararasi-antlasmalari-yargisal-denetimini-kim-yapar",
+      "soru": "Usulüne göre onaylanmış uluslararası antlaşmaların yargısal denetimini kim yapar?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "bakanlik-disiplin-kurulu-kimlerden-olusur",
+      "soru": "Bakanlık Disiplin Kurulu kimlerden oluşur?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "adalet-bakanligi-merkez-ve-tasra-birimlerindeki-kaptan-veya-gemi-kaptani-gibi-gorevlere-atanmak-icin-hangi-egitim-kurumlarindan-mezun-olmak-gerekir",
+      "soru": "Adalet Bakanlığı merkez ve taşra birimlerindeki kaptan veya gemi kaptanı gibi görevlere atanmak için hangi eğitim kurumlarından mezun olmak gerekir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "ysk-baskani-kimdir",
+      "soru": "YSK Başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun",
+        "kisi-sikki-ad-degil"
+      ]
+    },
+    {
+      "slug": "dernek-kurmak-icin-dernek-baskaninin-belge-almasi-yeterli-mi",
+      "soru": "Dernek kurmak için dernek başkanının belge alması yeterli mi?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "lozanda-cozume-kavusturulan-meseleler-nelerdir",
+      "soru": "Lozan’da çözüme kavuşturulan meseleler nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "azerbaycanin-ulusal-dansi-nedir",
+      "soru": "Azerbaycan’ın ulusal dansı nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "sinir-kapilarimiz-nelerdir",
+      "soru": "Sınır kapılarımız nelerdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "danistay-baskani-kimdir-2",
+      "soru": "Danıştay Başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor"
+      ]
+    },
+    {
+      "slug": "mustafa-kemal-basarisindan-dolayi-altin-kilic-hangi-cephede-verildi",
+      "soru": "Mustafa Kemal’e başarısından dolayı altın kılıç hangi cephede verilmiştir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "sahipli-bir-mali-bulan-kimse-kac-yil-sonra-malik-hakki-edinir",
+      "soru": "**4721 sayılı Türk Medeni Kanunu’na göre, bulunan taşınır eşyanın mülkiyetinin kazanılma süresi ile olağanüstü zamanaşımıyla taşınmaz mülkiyetinin kazanılma süresi sırasıyla nedir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "adalet-bakanligi-logosunda-neler-vardir",
+      "soru": "**Adalet Bakanlığı logosunda neler vardır?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "yuksekogretim-kurulu-yok-baskani-kimdir",
+      "soru": "**Yükseköğretim Kurulu (YÖK) Başkanı kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "avukat-stajyerleri-hangi-birimlerde-staj-yapar",
+      "soru": "**Avukat stajyerleri hangi birimlerde staj yapar?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "istanbulun-fethinden-sonra-yapilan-caminin-adi-nedir",
+      "soru": "**İstanbul’un fethinden sonra yapılan caminin adı nedir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "eyfel-kulesi-kac-basamaklidir",
+      "soru": "**Eyfel Kulesi kaç basamaklıdır?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "yargitay-baskani-kimdir",
+      "soru": "**Yargıtay başkanı kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "yargitay-baskani-kimdir-2",
+      "soru": "**Yargıtay Başkanı kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor"
+      ]
+    },
+    {
+      "slug": "yargitay-baskani-ve-bassavcinin-ismi",
+      "soru": "**Yargıtay Başkanı ve Yargıtay Cumhuriyet Başsavcısının ismi nedir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "kamu-basdenetcisi-ombudsman-kimdir",
+      "soru": "**Kamu Başdenetçisi (Ombudsman) Kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "lozandan-sonra-kazanilan-ilk-siyasi-yurtdisi-basarisi",
+      "soru": "**Lozan’dan sonra kazanılan ilk siyasi yurt dışı başarısı nedir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "1914-kirim-olayinda-rusya-ile-savasilan-cephelerin-adi-nedir",
+      "soru": "**1914 Kırım Olayı’nda Rusya ile savaşılan cephelerin adı nedir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "turkiyenin-en-kuzey-ucu-neresidir",
+      "soru": "**Türkiye’nin en kuzey ucu neresidir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "amerikanin-batisindan-cikan-bir-gemi-istanbula-gelene-kadar-hangi-bogazlardan-gecer",
+      "soru": "**Amerika’nın batısından çıkan bir gemi İstanbul’a gelene kadar hangi boğazlardan geçer?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "savas-zamani-tbmmye-karsi-kim-sorumludur",
+      "soru": "**Savaş zamanı TBMM’ye karşı kim sorumludur?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "ihaleye-fesat-karistirma-ivedi-yargilama-usulune-tabi-midir",
+      "soru": "İhaleye fesat karıştırma ivedi yargılama usulüne tâbi midir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "zilyetligin-korunmasi-davasi-ogrenilmeden-itibaren-ne-kadar-surede-acilmalidir",
+      "soru": "**Zilyetliğin korunması davası, öğrenilmeden itibaren ne kadar sürede açılmalıdır?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "en-son-ramsar-sozlesmesine-dahil-edilen-yer-hangisidir-ve-ilk-olarak-hangi-yer-dahil-edilmistir",
+      "soru": "**En son Ramsar Sözleşmesi’ne dahil edilen yer hangisidir ve ilk olarak hangi yer dahil edilmiştir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "bati-amerika-kitasindan-kalkan-bir-gemi-istanbula-ulasmasi-icin-hangi-bogazlardan-gecer",
+      "soru": "Batı Amerika kıtasından kalkan bir geminin İstanbul’a ulaşması için hangi boğazlardan geçmesi gerekir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "aym-baskani-kimdir",
+      "soru": "**AYM Başkanı kimdir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "anayasada-tuzel-kisiligi-olmayan-kurumlar-hangileridir",
+      "soru": "**Anayasa’da tüzel kişiliği olmayan kurumlar hangileridir?**",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    },
+    {
+      "slug": "dede-korkut-hikayeleri-ile-ilgili-olarak-oguzlar-kipcaklar-ve-akkoyunlar-halklari-arasindaki-iliskiyi-aciklayiniz",
+      "soru": "Dede Korkut Hikâyeleri ile ilgili olarak Oğuzlar, Kıpçaklar ve Akkoyunlular halkları arasındaki ilişkiyi açıklayınız.",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "turk-dunyasinin-kulturel-merkezi-olarak-kabul-edilen-onemli-bir-sehir-nedir",
+      "soru": "Türk dünyasının kültürel merkezi olarak kabul edilen önemli bir şehir nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "turkiyenin-milletler-cemiyetine-1932-yilinda-girmesinin-asil-nedeni-nedir",
+      "soru": "Türkiye’nin Milletler Cemiyetine 1932 yılında girmesinin asıl nedeni nedir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az",
+        "yanlis-uzun"
+      ]
+    },
+    {
+      "slug": "turkiyede-kac-bam-vardir",
+      "soru": "Türkiye’de kaç BAM vardır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "danistay-baskani-kimdir",
+      "soru": "Danıştay Başkanı kimdir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor"
+      ]
+    },
+    {
+      "slug": "tuik-verilerine-gore-en-fazla-ihracat-yaptigimiz-ulke-hangisidir",
+      "soru": "TÜİK verilerine göre en fazla ihracat yaptığımız ülke hangisidir?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "cumhuriyet-doneminde-kapatilan-parti-sayisi-kactir",
+      "soru": "Cumhuriyet Dönemi’nde kapatılan parti sayısı kaçtır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor"
+      ]
+    },
+    {
+      "slug": "super-ligde-kac-takim-vardir",
+      "soru": "Süper Lig’de kaç takım vardır?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok"
+      ]
+    },
+    {
+      "slug": "gs-en-son-turkiye-kupasini-ne-zaman-aldi",
+      "soru": "Galatasaray en son Türkiye Kupası’nı ne zaman aldı?",
+      "sorunlar": [
+        "icerik-dogrulamasi-bekliyor",
+        "kisa-dogru-yok",
+        "yanlis-besten-az"
+      ]
+    }
+  ]
+}

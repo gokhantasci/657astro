@@ -62,7 +62,10 @@ for (const f of dosyalar) {
     }
     const ih = kapsamIhlalleri({ ...q, havuz: 'gys' });
     if (ih.length && !q.pasif) { q.pasif = true; q.pasifNeden = 'kapsam-disi'; sayac.pasif++; degisti = true; }
-    else if (!ih.length && q.pasifNeden === 'kapsam-disi') { delete q.pasif; delete q.pasifNeden; sayac.geriAcilan++; degisti = true; }
+    // Resmî çıkmış sorular kapsam denetiminden bilinçli olarak muaftır. Bu
+    // nedenle `ih` boş olması, daha önce kapsam dışı bırakılmış bir çıkmış
+    // soruyu yeniden yayımlamak için yeterli kanıt değildir.
+    else if (!ih.length && q.pasifNeden === 'kapsam-disi' && q.tur !== 'cikmis') { delete q.pasif; delete q.pasifNeden; sayac.geriAcilan++; degisti = true; }
   }
   if (degisti) fs.writeFileSync(p, JSON.stringify(veri, null, 2) + '\n');
 }

@@ -2,7 +2,7 @@
   {
     "id": "p4-5271-001",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yakalama-arama",
     "seviye": "orta",
     "tur": "madde",
     "surum": "2026-12-07",
@@ -35,7 +35,7 @@
   {
     "id": "p4-5271-002",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yakalama-arama",
     "seviye": "kolay",
     "tur": "madde",
     "surum": "2026-12-07",
@@ -95,12 +95,19 @@
       "Tutukluluk süresi en çok iki yıldır; zorunlu hâllerde toplam üç yıla kadar uzatılabilir."
     ],
     "aciklama": "CMK m. 102/1’e göre ağır ceza mahkemesinin görevine girmeyen işlerde tutukluluk süresi en çok 1 yıldır; zorunlu hâllerde gerekçeleri gösterilerek 6 ay daha uzatılabilir (toplam 1 yıl 6 ay).",
-    "guven": 100
+    "guven": 100,
+    "kaynakSorularTxtIds": [
+      "5557",
+      "33552"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "p4-5271-004",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yakalama-arama",
     "seviye": "zor",
     "tur": "madde",
     "surum": "2026-12-07",
@@ -135,7 +142,7 @@
   {
     "id": "p4-5271-005",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yakalama-arama",
     "seviye": "orta",
     "tur": "madde",
     "surum": "2026-12-07",

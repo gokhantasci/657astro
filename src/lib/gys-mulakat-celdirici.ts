@@ -5,6 +5,8 @@ export interface HamMulakat {
   id: string;
   s: string;
   c: string;
+  /** Doğru şık(lar); yoksa `c` doğru şıktır. */
+  k?: string[];
   m?: number;
   y?: string[];
 }

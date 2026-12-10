@@ -83,10 +83,9 @@ Bir kaynak tamamlandıkça ilgili satırı güncelleyin.
 
 | Kaynak | Kalan | Durum |
 |---|---|---|
-| D:\Eski Soru Havuzu · kamusinav_sorular.txt | benzersiz soru sayısı ölçülmedi (≈48.199 benzersiz kayıt) | kamusinav-ozgun-parti-01 (17 soru) işlendi |
-| ADALET_BAKANLIGI_MASTER (denetim bekleyen) | 1.243 | işlenmedi |
-| Ajan kuyruğu | 14.937 | işlenmedi |
-| D:\Eski Soru Havuzu · sorular.txt | ≈122.675 satır | ≈%0,2 entegre (anayasa-pilot 17, 657-pilot 21) |
+| D:\Eski Soru Havuzu · kamusinav_sorular.txt | 51.543 kaynak kimliği | 2.921 kimlik aktif kayda bağlı; cevap doğrulaması sürüyor |
+| ADALET_BAKANLIGI_MASTER | 0 | 14.473 kimliğin tamamı hesapta; bekleyen yok |
+| D:\Eski Soru Havuzu · sorular.txt | 116.219 kaynak kimliği | 6.632 kimlik aktif kayda bağlı; resmî madde/kategori eşlemesi sürüyor |
 `;
 
 writeFileSync(join(kok, 'docs', 'gys-durum.md'), md, 'utf8');

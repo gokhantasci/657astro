@@ -1,29 +1,67 @@
 {
-  "tarih": "2026-12-09",
-  "testNotu": "gys-eski-havuz 3/3 geçti; gys-cikmis-sorular 3 kırmızı (bkz. docs/gys-durum-kaynaklar.md bölüm 4)",
+  "tarih": "2026-12-10",
+  "testNotu": "AYM resmî Anayasa kaynağı 198/198 madde; paketleme 79 paket/16.576 aktif; doğrulama 35.115 tekil ve kapsam 0 ihlal geçti. Hedefli veri testleri 9 geçti; 1 test 10 boş ÜDS son kategorisini bildirdi, 2 arayüz testi Playwright tarayıcısı eksikliği nedeniyle başlayamadı.",
   "toplam": {
-    "toplam": 33234,
-    "aktif": 16113,
-    "pasif": 17121,
+    "toplam": 35115,
+    "aktif": 16576,
+    "pasif": 18539,
     "ajanKuyruk": 0
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1834,
-    "(belirtilmemiş)": 1624,
-    "kapsam-disi": 126,
-    "sistemde-tekrar": 230,
+    "guven-esigi-altinda": 1078,
+    "(belirtilmemiş)": 1622,
+    "kapsam-disi": 150,
+    "sistemde-tekrar": 355,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
-    "resmi-madde-eslesmesi-bekliyor": 22,
-    "gecici-madde-guncellik-denetimi-bekliyor": 5,
+    "resmi-madde-eslesmesi-bekliyor": 21,
+    "gecici-madde-guncellik-denetimi-bekliyor": 2,
     "mukerrer-soru": 28,
+    "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
+    "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
+    "sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 43,
     "sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor": 46,
-    "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 28,
+    "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 27,
     "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
+    "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 12427,
-    "resmi-sayfa-cevap-kapsami-zayif": 58,
-    "eksik-onerme-kalite-denetimi": 16,
-    "129-1-guncel-resmi-kaynak-bekliyor": 4,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14199,
+    "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
+    "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.": 1,
+    "guven-esigi-altinda: Aynı hüküm (4721 m.29) için #46 daha temiz kurguyla aktif; bu kayıt yinelenen, çeldiricileri uygunsuz.": 1,
+    "guven-esigi-altinda: 657 m.36/I için aynı soru #3 ile yinelenen; tekrar önlemek için pasif.": 1,
+    "guven-esigi-altinda: Devlet İstatistik Enstitüsü 2005te Türkiye İstatistik Kurumuna dönüştü; metin güncel değil.": 1,
+    "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; güncellik kanıtlanamadı, #5 ile de yinelenen.": 1,
+    "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı); güncellik kanıtlanamadı.": 1,
+    "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.": 2,
+    "guven-esigi-altinda: Çevre ve Şehircilik Bakanı adı değişti; güncellik kanıtlanamadı.": 1,
+    "guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.": 1,
+    "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
+    "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
+    "guven-esigi-altinda: #40 ile yinelenen.": 1,
+    "guven-esigi-altinda: #41 ile yinelenen; stemde \"askerî\" ifadesi m.6/d metninde yok.": 1,
+    "guven-esigi-altinda: #42 ile yinelenen.": 1,
+    "guven-esigi-altinda: #35 ile yinelenen.": 1,
+    "guven-esigi-altinda: #34 ile yinelenen.": 1,
+    "guven-esigi-altinda: #58 ile yinelenen; çeldiriciler (\"İhale teklif usulü\" vb.) uydurma terimler.": 1,
+    "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.": 1,
+    "guven-esigi-altinda: Yeni Türk Lirası tutarı ezber sorusu; tutar güncel eşik/değerlemeye tabi olabilir, güncellik kanıtlanamadı.": 1,
+    "guven-esigi-altinda: Bilim, Sanayi ve Teknoloji Bakanlığı adı Sanayi ve Teknoloji Bakanlığına dönüştü; güncellik kanıtlanamadı.": 1,
+    "guven-esigi-altinda: \"Bağlı olduğu meslek odasına\" çeldiricisi m.27 uyarınca da doğru (meslek sicili için odalara bildirilir); çoklu doğru riski, #71 ile yinelenen.": 1,
+    "guven-esigi-altinda: m.46 Devlet Personel Başkanlığı kurumunun güncel durumu şüpheli (CBK sonrası); 'Cumhurbaşkanlığı' çeldiricisi tartışmalı": 1,
+    "guven-esigi-altinda: 'tasvip' = onay; 'İçişleri Bakanlığının onayı ile' içeren çeldiriciler doğru sayılabilir; bucak sistemi güncelliği şüpheli": 1,
+    "guven-esigi-altinda: Cumhurbaşkanı onayı içeren çeldiriciler (teklif+onay) doğru sayılabilir; bucak hükmünün güncelliği şüpheli": 1,
+    "guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)": 7,
+    "guven-esigi-altinda: Doğru şık soru kökünün tekrarı (tautoloji); 'Bölge adliye mahkemesi' ve 'Yargıtay' yüksek görevli mahkeme olabileceğinden çeldiriciler belirsiz": 1,
+    "guven-esigi-altinda: Çeldiriciler (aile içi şiddet, gizli tanık kararları) koruma tedbiri kapsamında sayılabilir; kök belirsiz": 1,
+    "guven-esigi-altinda: 'Çocuğun anne veya babası' çeldiricisi yargılama usulünde de bulunabileceğinden doğru sayılabilir; madde münhasır değil": 1,
+    "guven-esigi-altinda: 'Sosyal çalışma görevlisi/sosyal açıdan görüş' çeldiricileri maddeyle kanıtlanıp dışlanamıyor": 1,
+    "guven-esigi-altinda: Altı ay içinde yönetmelik çıkarma süresi geçmiş yürürlük/ihdas hükmü; tek hedefli değil (merci ve süre karışık), güncel uygulama sorusu olarak kanıtlanamadı.": 1,
+    "guven-esigi-altinda: Geçici madde 37 tek seferlik 2011 geçiş hükmü; soru bağlamsız (kime, hangi başvuruyla uygulandığı belirsiz), geçici madde ezberi riski.": 1,
+    "guven-esigi-altinda: Metinde geçen Devlet Personel Başkanlığı güncel idari yapıda kaldırılmış; hükmün güncelliği şüpheli.": 1,
+    "guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.": 2,
+    "guven-esigi-altinda: Metindeki 'Çalışma, Sosyal Hizmetler ve Aile Bakanlığı' güncel olmayan bakanlık adı; güncel muhatap kanıtlanamadı.": 1,
+    "guven-esigi-altinda: 5442 m.2/C'deki Bayındırlık ile Sağlık ve Sosyal Yardım Bakanlıkları artık mevcut değil; hüküm güncel değil.": 1,
+    "sistemde-tekrar: aynı soru kökü başka kayıtta": 2,
     "semantik-cevap-dogrulamasi-bekliyor": 213,
     "yeniden-inceleme-bekliyor": 361,
     "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
@@ -92,25 +130,25 @@
     },
     {
       "dosya": "gys-sorular-eh-657.json",
-      "toplam": 1213,
-      "aktif": 1109,
-      "pasif": 104,
+      "toplam": 1243,
+      "aktif": 1136,
+      "pasif": 107,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "sistemde-tekrar": 9,
-        "guven-esigi-altinda": 95
+        "sistemde-tekrar": 39,
+        "guven-esigi-altinda": 68
       }
     },
     {
       "dosya": "gys-sorular-eh-adalet-personel.json",
-      "toplam": 776,
-      "aktif": 733,
-      "pasif": 43,
+      "toplam": 809,
+      "aktif": 737,
+      "pasif": 72,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "sistemde-tekrar": 9,
+        "sistemde-tekrar": 42,
         "kaynak-cevap-anlam-denetimi-bekliyor": 2,
-        "guven-esigi-altinda": 32
+        "guven-esigi-altinda": 28
       }
     },
     {
@@ -127,83 +165,88 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 615,
-      "pasif": 141,
+      "aktif": 629,
+      "pasif": 127,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 77,
-        "resmi-madde-eslesmesi-bekliyor": 22,
-        "gecici-madde-guncellik-denetimi-bekliyor": 5,
-        "sistemde-tekrar": 25,
+        "guven-esigi-altinda": 66,
+        "resmi-madde-eslesmesi-bekliyor": 21,
+        "gecici-madde-guncellik-denetimi-bekliyor": 2,
+        "sistemde-tekrar": 26,
         "mukerrer-soru": 12
       }
     },
     {
       "dosya": "gys-sorular-eh-genelge.json",
       "toplam": 1759,
-      "aktif": 902,
-      "pasif": 857,
+      "aktif": 950,
+      "pasif": 809,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 646,
+        "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
         "sistemde-tekrar": 71,
+        "guven-esigi-altinda": 306,
+        "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
+        "sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 43,
         "sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor": 46,
         "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 27,
-        "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67
+        "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
+        "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36
       }
     },
     {
       "dosya": "gys-sorular-eh-magdur-aile.json",
       "toplam": 1902,
-      "aktif": 1563,
-      "pasif": 339,
+      "aktif": 1696,
+      "pasif": 206,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "mukerrer-soru": 1,
-        "guven-esigi-altinda": 334,
+        "guven-esigi-altinda": 201,
         "sistemde-tekrar": 4
       }
     },
     {
       "dosya": "gys-sorular-eh-mali-ihale.json",
       "toplam": 476,
-      "aktif": 468,
-      "pasif": 8,
+      "aktif": 470,
+      "pasif": 6,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 8
+        "guven-esigi-altinda": 6
       }
     },
     {
       "dosya": "gys-sorular-eh-ortak.json",
-      "toplam": 1933,
-      "aktif": 1622,
-      "pasif": 311,
+      "toplam": 1984,
+      "aktif": 1791,
+      "pasif": 193,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 311
+        "guven-esigi-altinda": 156,
+        "sistemde-tekrar": 37
       }
     },
     {
       "dosya": "gys-sorular-eh-tebligat.json",
-      "toplam": 200,
+      "toplam": 201,
       "aktif": 192,
-      "pasif": 8,
+      "pasif": 9,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
-        "sistemde-tekrar": 3
+        "sistemde-tekrar": 4
       }
     },
     {
       "dosya": "gys-sorular-eh-uyap-segbis.json",
-      "toplam": 441,
-      "aktif": 341,
-      "pasif": 100,
+      "toplam": 443,
+      "aktif": 375,
+      "pasif": 68,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 35,
-        "sistemde-tekrar": 53,
+        "guven-esigi-altinda": 1,
+        "sistemde-tekrar": 55,
         "mukerrer-soru": 4,
         "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
         "kaynak-cevap-anlam-denetimi-bekliyor": 2
@@ -211,25 +254,25 @@
     },
     {
       "dosya": "gys-sorular-eh-yargi.json",
-      "toplam": 2497,
-      "aktif": 2228,
-      "pasif": 269,
+      "toplam": 2531,
+      "aktif": 2251,
+      "pasif": 280,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
-        "sistemde-tekrar": 11,
-        "guven-esigi-altinda": 254
+        "sistemde-tekrar": 46,
+        "guven-esigi-altinda": 230
       }
     },
     {
       "dosya": "gys-sorular-eh-yazi-isleri.json",
-      "toplam": 725,
+      "toplam": 742,
       "aktif": 702,
-      "pasif": 23,
+      "pasif": 40,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 4,
-        "sistemde-tekrar": 14,
+        "sistemde-tekrar": 31,
         "kaynak-cevap-anlam-denetimi-bekliyor": 5
       }
     },
@@ -252,16 +295,11 @@
     {
       "dosya": "gys-sorular-eski-havuz-imported.json",
       "toplam": 14199,
-      "aktif": 1662,
-      "pasif": 12537,
+      "aktif": 0,
+      "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 12427,
-        "sistemde-tekrar": 31,
-        "resmi-sayfa-cevap-kapsami-zayif": 58,
-        "eksik-onerme-kalite-denetimi": 16,
-        "129-1-guncel-resmi-kaynak-bekliyor": 4,
-        "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 1
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14199
       }
     },
     {
@@ -349,13 +387,57 @@
     {
       "dosya": "gys-sorular-kamusinav-resmi-eslesme.json",
       "toplam": 292,
-      "aktif": 264,
-      "pasif": 28,
+      "aktif": 222,
+      "pasif": 70,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 26,
-        "(belirtilmemiş)": 2
+        "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
+        "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.": 1,
+        "guven-esigi-altinda: Aynı hüküm (4721 m.29) için #46 daha temiz kurguyla aktif; bu kayıt yinelenen, çeldiricileri uygunsuz.": 1,
+        "guven-esigi-altinda: 657 m.36/I için aynı soru #3 ile yinelenen; tekrar önlemek için pasif.": 1,
+        "guven-esigi-altinda: Devlet İstatistik Enstitüsü 2005te Türkiye İstatistik Kurumuna dönüştü; metin güncel değil.": 1,
+        "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; güncellik kanıtlanamadı, #5 ile de yinelenen.": 1,
+        "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı); güncellik kanıtlanamadı.": 1,
+        "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.": 2,
+        "guven-esigi-altinda: Çevre ve Şehircilik Bakanı adı değişti; güncellik kanıtlanamadı.": 1,
+        "guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.": 1,
+        "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
+        "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
+        "guven-esigi-altinda: #40 ile yinelenen.": 1,
+        "guven-esigi-altinda: #41 ile yinelenen; stemde \"askerî\" ifadesi m.6/d metninde yok.": 1,
+        "guven-esigi-altinda: #42 ile yinelenen.": 1,
+        "guven-esigi-altinda: #35 ile yinelenen.": 1,
+        "guven-esigi-altinda: #34 ile yinelenen.": 1,
+        "guven-esigi-altinda: #58 ile yinelenen; çeldiriciler (\"İhale teklif usulü\" vb.) uydurma terimler.": 1,
+        "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.": 1,
+        "guven-esigi-altinda: Yeni Türk Lirası tutarı ezber sorusu; tutar güncel eşik/değerlemeye tabi olabilir, güncellik kanıtlanamadı.": 1,
+        "guven-esigi-altinda: Bilim, Sanayi ve Teknoloji Bakanlığı adı Sanayi ve Teknoloji Bakanlığına dönüştü; güncellik kanıtlanamadı.": 1,
+        "guven-esigi-altinda: \"Bağlı olduğu meslek odasına\" çeldiricisi m.27 uyarınca da doğru (meslek sicili için odalara bildirilir); çoklu doğru riski, #71 ile yinelenen.": 1,
+        "guven-esigi-altinda: m.46 Devlet Personel Başkanlığı kurumunun güncel durumu şüpheli (CBK sonrası); 'Cumhurbaşkanlığı' çeldiricisi tartışmalı": 1,
+        "guven-esigi-altinda: 'tasvip' = onay; 'İçişleri Bakanlığının onayı ile' içeren çeldiriciler doğru sayılabilir; bucak sistemi güncelliği şüpheli": 1,
+        "guven-esigi-altinda: Cumhurbaşkanı onayı içeren çeldiriciler (teklif+onay) doğru sayılabilir; bucak hükmünün güncelliği şüpheli": 1,
+        "guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)": 7,
+        "guven-esigi-altinda: Doğru şık soru kökünün tekrarı (tautoloji); 'Bölge adliye mahkemesi' ve 'Yargıtay' yüksek görevli mahkeme olabileceğinden çeldiriciler belirsiz": 1,
+        "kapsam-disi": 24,
+        "guven-esigi-altinda: Çeldiriciler (aile içi şiddet, gizli tanık kararları) koruma tedbiri kapsamında sayılabilir; kök belirsiz": 1,
+        "guven-esigi-altinda: 'Çocuğun anne veya babası' çeldiricisi yargılama usulünde de bulunabileceğinden doğru sayılabilir; madde münhasır değil": 1,
+        "guven-esigi-altinda: 'Sosyal çalışma görevlisi/sosyal açıdan görüş' çeldiricileri maddeyle kanıtlanıp dışlanamıyor": 1,
+        "guven-esigi-altinda: Altı ay içinde yönetmelik çıkarma süresi geçmiş yürürlük/ihdas hükmü; tek hedefli değil (merci ve süre karışık), güncel uygulama sorusu olarak kanıtlanamadı.": 1,
+        "guven-esigi-altinda: Geçici madde 37 tek seferlik 2011 geçiş hükmü; soru bağlamsız (kime, hangi başvuruyla uygulandığı belirsiz), geçici madde ezberi riski.": 1,
+        "guven-esigi-altinda: Metinde geçen Devlet Personel Başkanlığı güncel idari yapıda kaldırılmış; hükmün güncelliği şüpheli.": 1,
+        "guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.": 2,
+        "guven-esigi-altinda: Metindeki 'Çalışma, Sosyal Hizmetler ve Aile Bakanlığı' güncel olmayan bakanlık adı; güncel muhatap kanıtlanamadı.": 1,
+        "guven-esigi-altinda: 5442 m.2/C'deki Bayındırlık ile Sağlık ve Sosyal Yardım Bakanlıkları artık mevcut değil; hüküm güncel değil.": 1,
+        "sistemde-tekrar: aynı soru kökü başka kayıtta": 2
       }
+    },
+    {
+      "dosya": "gys-sorular-kamusinav-resmi-uretim.json",
+      "toplam": 81,
+      "aktif": 81,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-kamusinav-semantik.json",
@@ -456,6 +538,70 @@
       "pasifNedenler": {
         "(belirtilmemiş)": 30
       }
+    },
+    {
+      "dosya": "gys-sorular-ozgun-matematik-02.json",
+      "toplam": 90,
+      "aktif": 90,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-a-02.json",
+      "toplam": 70,
+      "aktif": 70,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-b-02.json",
+      "toplam": 100,
+      "aktif": 100,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-c-02.json",
+      "toplam": 48,
+      "aktif": 48,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-d-02.json",
+      "toplam": 92,
+      "aktif": 92,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-e-02.json",
+      "toplam": 123,
+      "aktif": 123,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-f-02.json",
+      "toplam": 124,
+      "aktif": 124,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-mevzuat-g-02.json",
+      "toplam": 92,
+      "aktif": 92,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-parti10.json",
@@ -657,6 +803,14 @@
       "dosya": "gys-sorular-sorutxt-parti3.json",
       "toplam": 40,
       "aktif": 40,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
+      "toplam": 893,
+      "aktif": 893,
       "pasif": 0,
       "ajanKuyruk": 0,
       "pasifNedenler": {}

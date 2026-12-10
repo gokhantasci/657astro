@@ -90,6 +90,9 @@ for (const q of aktif) {
   for (const id of q.kaynakSoruIds || []) if (/^\d+$/.test(String(id))) kamusinavAktifBagli.add(String(id));
 }
 
+const sorularTxtBagli = new Set(tumSorular.flatMap((q) => q.kaynakSorularTxtIds || []).map(String));
+const sorularTxtAktifBagli = new Set(aktif.flatMap((q) => q.kaynakSorularTxtIds || []).map(String));
+
 const kategoriSayilari = {};
 for (const q of sorular) kategoriSayilari[q.kategori] = (kategoriSayilari[q.kategori] || 0) + 1;
 
@@ -129,10 +132,12 @@ const sonuc = {
   sorularTxt: {
     ...tekrarSay(sorular),
     kategoriSayisi: Object.keys(kategoriSayilari).length,
+    kimlikleBaglananKaynak: sorularTxtBagli.size,
+    aktifKimlikleBaglananKaynak: sorularTxtAktifBagli.size,
     aktifKokleBirebirEslesenSatir: sorular.filter((q) => aktifKokler.has(normalize(q.soru))).length,
     enYogunKategoriler: Object.entries(kategoriSayilari).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([kategori, adet]) => ({ kategori, adet })),
-    cevapVeSecenekUretimiBekleyenTekil: new Set(sorular.map((q) => normalize(q.soru))).size,
-    tamamlandi: false,
+    cevapVeSecenekUretimiBekleyenKaynakKimligi: Math.max(0, sorular.length - sorularTxtAktifBagli.size),
+    tamamlandi: sorularTxtAktifBagli.size >= sorular.length,
   },
   kalite,
   genelTamamlandi: false,
@@ -142,6 +147,6 @@ sonuc.genelTamamlandi = sonuc.master.tamamlandi && sonuc.kamusinav.tamamlandi &&
   && kalite.dusukGuven === 0 && kalite.aciklamasiz === 0 && kalite.yerTutucuSecenek === 0;
 
 fs.writeFileSync(raporYolu, `${JSON.stringify(sonuc, null, 2)}\n`, 'utf8');
-console.log(JSON.stringify({ hedef: raporYolu, genelTamamlandi: sonuc.genelTamamlandi, master: sonuc.master, kamusinav: sonuc.kamusinav, sorularTxt: { satir: sonuc.sorularTxt.satir, tekil: sonuc.sorularTxt.tekil, kategoriSayisi: sonuc.sorularTxt.kategoriSayisi, aktifKokleBirebirEslesenSatir: sonuc.sorularTxt.aktifKokleBirebirEslesenSatir }, kalite }, null, 2));
+console.log(JSON.stringify({ hedef: raporYolu, genelTamamlandi: sonuc.genelTamamlandi, master: sonuc.master, kamusinav: sonuc.kamusinav, sorularTxt: { satir: sonuc.sorularTxt.satir, tekil: sonuc.sorularTxt.tekil, kategoriSayisi: sonuc.sorularTxt.kategoriSayisi, kimlikleBaglananKaynak: sonuc.sorularTxt.kimlikleBaglananKaynak, aktifKimlikleBaglananKaynak: sonuc.sorularTxt.aktifKimlikleBaglananKaynak, aktifKokleBirebirEslesenSatir: sonuc.sorularTxt.aktifKokleBirebirEslesenSatir, cevapVeSecenekUretimiBekleyenKaynakKimligi: sonuc.sorularTxt.cevapVeSecenekUretimiBekleyenKaynakKimligi, tamamlandi: sonuc.sorularTxt.tamamlandi }, kalite }, null, 2));
 
 if (process.argv.includes('--tamamlandi-zorunlu') && !sonuc.genelTamamlandi) process.exit(2);

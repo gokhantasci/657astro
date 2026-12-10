@@ -22,6 +22,9 @@ const aktarilanlar = new Map(mevcut.filter(kayit => !kayit.pasif && kayit.arsivS
 const aktarilanTekrarlar = new Map(mevcut.filter(kayit => kayit.pasif && kayit.arsivSoruId
   && /(?:^|-)tekrar(?:-|$)|sistemde-tekrar/iu.test(String(kayit.pasifNeden || '')))
   .map(kayit => [kayit.arsivSoruId, kayit]));
+const kapsamDisindakiler = new Map(mevcut.filter(kayit => kayit.pasif && kayit.arsivSoruId
+  && kayit.pasifNeden === 'kapsam-disi')
+  .map(kayit => [kayit.arsivSoruId, kayit]));
 const konular = new Map(icerik.veri.topics.map(konu => [konu.id, konu]));
 const profiller = new Map(Object.entries(icerik.veri.profiles));
 const eskiSorular = soru.veri.questions;
@@ -242,6 +245,7 @@ const adaylar = hazirlik.map(({ kayit, sorunlar, dogruAnahtari, bicimAnahtari })
   let durum = 'kaynak-ve-icerik-denetimi-bekliyor';
   if (aktarilanlar.has(kayit.id)) durum = 'aktif-havuza-aktarildi';
   else if (Object.hasOwn(guncelDayanaklaCelisen, kayit.id)) durum = 'guncel-mevzuatla-celisiyor';
+  else if (kapsamDisindakiler.has(kayit.id)) durum = 'sinav-kapsami-disinda';
   else if (aktarilanTekrarlar.has(kayit.id)) durum = 'sistemde-tekrar';
   else if (sorunlar.includes('celiskili-arsiv-cevabi')) durum = 'celiskili-cevap';
   else if (ilk) durum = 'arsivde-tekrar';
