@@ -137,12 +137,21 @@ export async function haberOzetiGonderisi(v, bugun) {
   return gonderi(tarihTR(bugun), s);
 }
 
+// Büyük kart içi yüzde rakamının sağ kenardan taşmaması için karakter sayısına göre punto ölçeği
+const devYuzdeBoyut = (metin, baz = 240) => {
+  const n = String(metin).length;
+  if (n <= 4) return baz;
+  if (n === 5) return Math.min(baz, 210);
+  if (n === 6) return Math.min(baz, 182);
+  return Math.min(baz, 156);
+};
+
 // ---------- 6) Bedelli askerlik hikâyesi ----------
 export async function bedelliHikayesi(v, bugun) {
   temaUygula('bedelli:' + bugun);
-  const b = v.bedelli;
+  const b = v.bedelli, oranYazi = '%' + virgul(b.oran);
   let g = rozet(300, 'BEDELLİ ASKERLİK', C.altin, 360) + baslikSatirlari([`${ayDe(v.hedef)} bedelli`, 'askerlik bedeli artacak']);
-  g += kart(700, 640, t(120, 960, '%' + virgul(b.oran), 250) + t(120, 1050, 'artış bekleniyor', 70, C.kirmizi) + cizgi(1100)
+  g += kart(700, 640, t(120, 955, oranYazi, devYuzdeBoyut(oranYazi)) + t(120, 1050, 'artış bekleniyor', 70, C.kirmizi) + cizgi(1100)
     + altSatir(1170, 'Bugünkü bedel', tlf(b.mevcut)) + altSatir(1260, `${ayEtiket(v.hedef)} bedeli (tahmini)`, tlf(b.yeni), C.altin));
   g += t(56, 1440, 'Bedel, memur maaş katsayısıyla birlikte artar.', 30, C.soluk, 400) + t(56, 1485, `Artış oranı memur zammı görünümüne eşittir (${b.gosterge.toLocaleString('tr-TR')} gösterge).`, 30, C.soluk, 400);
   return hikaye(tarihTR(bugun), g, 'Hesaplama robotu: 657.com.tr');
@@ -151,9 +160,9 @@ export async function bedelliHikayesi(v, bugun) {
 // ---------- 7) Kira artış oranı hikâyesi ----------
 export async function kiraHikayesi(v, bugun) {
   temaUygula('kira:' + bugun);
-  const k = v.kira, ornek = 25000, oran = k.oran;
+  const k = v.kira, ornek = 25000, oran = k.oran, oranYazi = '%' + virgul(oran);
   let g = rozet(300, 'KİRA ARTIŞI', C.altin, 260) + baslikSatirlari([`${ayDe(k.donem)} yenilenen`, 'kiralarda artış sınırı']);
-  g += kart(700, 640, t(120, 960, '%' + virgul(oran), 250) + t(120, 1050, k.tahmini ? 'tahmini üst sınır' : 'üst sınır', 70, C.kirmizi) + cizgi(1100)
+  g += kart(700, 640, t(120, 955, oranYazi, devYuzdeBoyut(oranYazi)) + t(120, 1050, k.tahmini ? 'tahmini üst sınır' : 'üst sınır', 70, C.kirmizi) + cizgi(1100)
     + altSatir(1170, `${ornek.toLocaleString('tr-TR')} TL kira için artış`, tlf(ornek * oran / 100))
     + altSatir(1260, k.tahmini ? 'Yeni kira (tahmini)' : 'Yeni kira', tlf(ornek * (1 + oran / 100)), C.altin));
   if (k.resmiOnceki) g += t(56, 1440, `${ayDe(k.resmiOnceki.donem)} yenilenen kiralar için sınır: %${virgul(k.resmiOnceki.oran)} (resmî)`, 30, C.soluk, 400);
@@ -198,4 +207,92 @@ export async function haberHikayesi(o) {
   const katmanlar = [];
   if (kapakVar) katmanlar.push({ input: await kapakHazirla(sharp, o.kapak), top: 262, left: 56 });
   return sharp(svg).composite(katmanlar).jpeg({ quality: 92 }).toBuffer();
+}
+
+// ---------- 10) Personel ve HSK haberi gönderisi (Bakanlık haberleri -> Personel / HSK) ----------
+// h: { source, institution, title, date, url, tags, personel }
+export async function personelHaberiGonderisi(h) {
+  const tema = temaUygula('personel:' + h.url);
+  const sonucMu = (h.tags || []).some(x => /sonuç|ilan/i.test(x)) || /sonuç|başarılı/i.test(h.title);
+  const hskMi = h.source === 'HSK';
+  const kurum = h.institution || (hskMi ? 'HÂKİMLER VE SAVCILAR KURULU' : 'ADALET BAKANLIĞI');
+  const rozetMetin = sonucMu ? 'SONUÇ & İLAN' : (hskMi ? 'HSK DUYURUSU' : 'PERSONEL DUYURUSU');
+  let s = rozetOto(155, rozetMetin, sonucMu ? C.yesil : C.altin);
+  const kurumBoy = kurum.length > 26 ? 46 : 54;
+  s += t(56, 294, kurum, kurumBoy, C.altin, 800);
+  let boy = 60;
+  let satir = sar(h.title, 950, boy * 1.08);
+  if (satir.length > 4) { boy = 50; satir = sar(h.title, 950, boy * 1.08); }
+  if (satir.length > 6) { satir = satir.slice(0, 6); satir[5] = satir[5].replace(/[\s.,;:]*\S*$/, '') + '…'; }
+  const adim = Math.round(boy * 1.24);
+  const yBaslik = 374;
+  s += baslikSatirlari(satir, yBaslik, boy, adim);
+  const acikTema = tema.ad === 'gazete-krem' || tema.ad === 'haber-beyaz' || tema.ad === 'kum-acik' || tema.ad === 'buz-mavi';
+  const yayinRenk = acikTema
+    ? '#15803d'
+    : (tema.ad === 'son-dakika-kirmizi' || tema.ad === 'bordo-manset' || tema.ad === 'zumrut-bulten' ? '#fde047' : '#4ade80');
+  s += t(56, yBaslik + satir.length * adim + 4, 'Yayınlandı', boy, yayinRenk, 800, 'start', SERIF);
+  let host = 'adalet.gov.tr';
+  try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
+  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : 'Personel Duyurusu')).slice(0, 48);
+  const yK = 960;
+  s += kart(yK, 240,
+    t(100, yK + 66, 'Kategori', 28, C.soluk, 400) + t(980, yK + 66, etiketYazi, 30, C.beyaz, 700, 'end')
+    + cizgi(yK + 95)
+    + t(100, yK + 148, 'Resmî kaynak', 28, C.soluk, 400) + t(980, yK + 148, host, 30, C.altin, 700, 'end')
+    + cizgi(yK + 177)
+    + t(100, yK + 218, 'Yayın tarihi', 28, C.soluk, 400) + t(980, yK + 218, tarihTR(h.date), 30, C.beyaz, 700, 'end'));
+  s += t(56, 1275, 'Resmî duyuru ve tüm personel haberleri: 657.com.tr/kurum-haberleri', 26, C.soluk, 400);
+  return gonderi(tarihTR(h.date), s);
+}
+
+// ---------- 11) Özel günler, millî/dinî bayramlar ve anma günleri gönderisi ----------
+// o: { tur ('adalet'|'milli'|'anma'|'bayram'|'kandil'|'ozel'), rozet, tarih, baslik, mesaj, altNot? }
+export async function ozelGunGonderisi(o) {
+  const paletler = {
+    adalet: { zemin: '#0b1a2f', zemin2: '#132d52', kart: '#183760', kirmizi: '#e63946', kirmiziUstu: '#ffffff', soluk: '#c2cde0', beyaz: '#ffffff', altin: '#ffd23f', altinUstu: '#0b1a2f', yesil: '#2f9e63', cizgi: '#ffffff' },
+    milli:  { zemin: '#9e0b1c', zemin2: '#6e0713', kart: '#850918', kirmizi: '#ffffff', kirmiziUstu: '#9e0b1c', soluk: '#f7d4d8', beyaz: '#ffffff', altin: '#ffd23f', altinUstu: '#6e0713', yesil: '#2f9e63', cizgi: '#ffffff' },
+    anma:   { zemin: '#14171c', zemin2: '#222730', kart: '#1d2129', kirmizi: '#c8102e', kirmiziUstu: '#ffffff', soluk: '#b8bec8', beyaz: '#ffffff', altin: '#e5b84b', altinUstu: '#14171c', yesil: '#2f9e63', cizgi: '#ffffff' },
+    bayram: { zemin: '#0c3b2e', zemin2: '#08271f', kart: '#134c3c', kirmizi: '#e5b84b', kirmiziUstu: '#08271f', soluk: '#c3ddd4', beyaz: '#ffffff', altin: '#f4ce6a', altinUstu: '#08271f', yesil: '#2f9e63', cizgi: '#ffffff' },
+    kandil: { zemin: '#18243c', zemin2: '#0f1728', kart: '#213150', kirmizi: '#e5b84b', kirmiziUstu: '#0f1728', soluk: '#c4cede', beyaz: '#ffffff', altin: '#f4ce6a', altinUstu: '#0f1728', yesil: '#2f9e63', cizgi: '#ffffff' },
+    ozel:   { zemin: '#f7f3ea', zemin2: '#ece4d2', kart: '#ffffff', kirmizi: '#c8102e', kirmiziUstu: '#ffffff', soluk: '#4f4f4f', beyaz: '#111111', altin: '#172d4b', altinUstu: '#ffffff', yesil: '#2f9e63', cizgi: '#111111' },
+  };
+  C = paletler[o.tur] || paletler.adalet;
+
+  // Sağ üstte zarif süsleme motifi (türe göre)
+  let motif = '';
+  if (o.tur === 'milli') {
+    motif = `<circle cx="920" cy="240" r="68" fill="${C.beyaz}" opacity=".16"/><circle cx="940" cy="240" r="54" fill="${C.zemin}" opacity=".95"/><polygon points="972,240 990,246 979,261 980,242 962,250" fill="${C.beyaz}" opacity=".25"/>`;
+  } else if (o.tur === 'bayram' || o.tur === 'kandil') {
+    motif = `<circle cx="920" cy="235" r="60" fill="${C.altin}" opacity=".22"/><circle cx="942" cy="228" r="50" fill="${C.zemin}"/>`;
+  }
+
+  let s = motif;
+  const rozetRenk = o.tur === 'milli' ? C.beyaz : (o.tur === 'bayram' || o.tur === 'kandil' || o.tur === 'anma') ? C.altin : C.kirmizi;
+  const rozetYaziRenk = o.tur === 'milli' ? C.kirmiziUstu : (o.tur === 'bayram' || o.tur === 'kandil' || o.tur === 'anma') ? C.altinUstu : C.kirmiziUstu;
+  const rw = Math.round([...o.rozet].reduce((a, c) => a + gw(c, 26) * 1.1, 0) + 64);
+  s += `<rect x="56" y="175" width="${rw}" height="54" fill="${rozetRenk}"/>` + t(56 + rw / 2, 211, o.rozet, 26, rozetYaziRenk, 700, 'middle');
+
+  // Ana başlık (gün adı)
+  let bBoy = 72;
+  let bSatir = sar(o.baslik, 940, bBoy * 1.06);
+  if (bSatir.length > 3) { bBoy = 58; bSatir = sar(o.baslik, 940, bBoy * 1.06); }
+  const bAdim = Math.round(bBoy * 1.2);
+  s += baslikSatirlari(bSatir, 325, bBoy, bAdim);
+  const yCizgi = 325 + (bSatir.length - 1) * bAdim + 48;
+  s += `<rect x="56" y="${yCizgi}" width="140" height="8" fill="${C.altin}"/>`;
+
+  // Tebrik / anma metni kartı
+  let mBoy = 40;
+  let mSatir = sar(o.mesaj, 860, mBoy * 1.04);
+  if (mSatir.length > 5) { mBoy = 34; mSatir = sar(o.mesaj, 860, mBoy * 1.04); }
+  if (mSatir.length > 7) mSatir = mSatir.slice(0, 7);
+  const mAdim = Math.round(mBoy * 1.45);
+  const yKart = Math.max(yCizgi + 55, 620);
+  const hKart = Math.max(300, mSatir.length * mAdim + 110);
+  const mHtml = mSatir.map((l, i) => t(106, yKart + 88 + i * mAdim, l, mBoy, C.beyaz, 400)).join('');
+  s += kart(yKart, hKart, mHtml);
+
+  s += t(56, 1275, o.altNot || '657.com.tr · Kamu Personeli ve Adliye Portalı', 26, C.soluk, 400);
+  return gonderi(tarihTR(o.tarih), s);
 }

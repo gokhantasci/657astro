@@ -21,6 +21,12 @@ export const TEMALAR = [
   { ad: 'koyu-gazete', zemin1: '#121212', zemin2: '#1e1e1e', vurgu: '#d62828', vurguUstu: '#ffffff', yazi: '#ffffff', soluk: '#b9b9b9', cizgi: '#ffffff', panel: '#2a2a2a', ikinci: '#ffd23f', ikinciUstu: '#111111' },
   { ad: 'mavi-bulten', zemin1: '#0a3d91', zemin2: '#0a2c6b', vurgu: '#ffd23f', vurguUstu: '#0b1a2f', yazi: '#ffffff', soluk: '#c6d4f0', cizgi: '#ffffff', panel: '#1456b8', ikinci: '#ffffff', ikinciUstu: '#0a3d91' },
   { ad: 'son-dakika-kirmizi', zemin1: '#b30f22', zemin2: '#85091a', vurgu: '#ffffff', vurguUstu: '#b30f22', yazi: '#ffffff', soluk: '#f6cdd2', cizgi: '#ffffff', panel: '#9c0c1e', ikinci: '#ffffff', ikinciUstu: '#b30f22' },
+  { ad: 'zumrut-bulten', zemin1: '#062c22', zemin2: '#0b3d30', vurgu: '#fbbf24', vurguUstu: '#062c22', yazi: '#ffffff', soluk: '#b7dfd2', cizgi: '#ffffff', panel: '#114b3c', ikinci: '#fbbf24', ikinciUstu: '#062c22' },
+  { ad: 'petrol-gece', zemin1: '#0a2533', zemin2: '#10384c', vurgu: '#f59e0b', vurguUstu: '#0a2533', yazi: '#ffffff', soluk: '#b9d4e3', cizgi: '#ffffff', panel: '#174860', ikinci: '#fbbf24', ikinciUstu: '#0a2533' },
+  { ad: 'bordo-manset', zemin1: '#4a0b1b', zemin2: '#681127', vurgu: '#ffd23f', vurguUstu: '#4a0b1b', yazi: '#ffffff', soluk: '#f0c5d0', cizgi: '#ffffff', panel: '#791730', ikinci: '#ffd23f', ikinciUstu: '#4a0b1b' },
+  { ad: 'antrasit-kehribar', zemin1: '#1b2028', zemin2: '#272e3a', vurgu: '#f59e0b', vurguUstu: '#1b2028', yazi: '#ffffff', soluk: '#c6cdd8', cizgi: '#ffffff', panel: '#313a48', ikinci: '#f59e0b', ikinciUstu: '#1b2028' },
+  { ad: 'kum-acik', zemin1: '#f4efe6', zemin2: '#e7dfd1', vurgu: '#172d4b', vurguUstu: '#ffffff', yazi: '#141c27', soluk: '#4b5563', cizgi: '#172d4b', panel: '#ffffff', ikinci: '#172d4b', ikinciUstu: '#ffffff' },
+  { ad: 'buz-mavi', zemin1: '#eef4fb', zemin2: '#dde8f6', vurgu: '#0f3a7d', vurguUstu: '#ffffff', yazi: '#0d1b2e', soluk: '#475569', cizgi: '#0f3a7d', panel: '#ffffff', ikinci: '#0f3a7d', ikinciUstu: '#ffffff' },
 ];
 
 export function temaSec(id, zorla) {

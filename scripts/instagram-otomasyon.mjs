@@ -16,6 +16,8 @@ import { join } from 'node:path';
 import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
 import { facebookaGonder } from './facebook-sayfa.mjs';
+import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
+import { pgmBekleyenCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
 const KOK = fileURLToPath(new URL('../', import.meta.url));
 const DURUM = new URL('../src/data/instagram-otomasyon.json', import.meta.url);
@@ -50,15 +52,29 @@ async function hesabiDogrula(kullanici, token) {
   const d = await graph(`/${kullanici}?fields=username`, { access_token: token }, 'GET');
   if (d.username !== BEKLENEN_KULLANICI) throw new Error(`Instagram kimliği @${d.username} hesabına ait; beklenen @${BEKLENEN_KULLANICI}. Paylaşım iptal edildi.`);
 }
-async function instagramaGonder({ tur, gorsel, aciklama }, kullanici, token) {
-  const govde = { image_url: gorsel, access_token: token, ...(tur === 'hikaye' ? { media_type: 'STORIES' } : { caption: aciklama }) };
-  const kap = await graph(`/${kullanici}/media`, govde);
+async function kapsayiciBekle(kapId, token) {
   for (let i = 0; ; i++) {
-    const d = await graph(`/${kap.id}?fields=status_code`, { access_token: token }, 'GET');
-    if (d.status_code === 'FINISHED') break;
+    const d = await graph(`/${kapId}?fields=status_code`, { access_token: token }, 'GET');
+    if (d.status_code === 'FINISHED') return;
     if (d.status_code === 'ERROR' || d.status_code === 'EXPIRED' || i >= 12) throw new Error(`Kapsayıcı durumu: ${d.status_code}`);
     await new Promise(r => setTimeout(r, 3000));
   }
+}
+async function instagramaGonder({ tur, gorsel, gorseller, aciklama }, kullanici, token) {
+  if (tur === 'carousel') {
+    const cocuklar = [];
+    for (const url of gorseller) {
+      const c = await graph(`/${kullanici}/media`, { image_url: url, is_carousel_item: 'true', access_token: token });
+      await kapsayiciBekle(c.id, token);
+      cocuklar.push(c.id);
+    }
+    const kap = await graph(`/${kullanici}/media`, { media_type: 'CAROUSEL', children: cocuklar.join(','), caption: aciklama, access_token: token });
+    await kapsayiciBekle(kap.id, token);
+    return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+  }
+  const govde = { image_url: gorsel, access_token: token, ...(tur === 'hikaye' ? { media_type: 'STORIES' } : { caption: aciklama }) };
+  const kap = await graph(`/${kullanici}/media`, govde);
+  await kapsayiciBekle(kap.id, token);
   return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
 }
 const git = (...a) => execFileSync('git', a, { cwd: KOK, encoding: 'utf8' }).trim();
@@ -72,8 +88,20 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
   const canli = Boolean(kullanici && token) && !process.env.IG_DENEME && !onizlemeKlasoru;
   const klasor = canli ? join(KOK, GORSEL_KLASORU) : join(KOK, onizlemeKlasoru || 'local-inceleme/ig-otomasyon');
   mkdirSync(klasor, { recursive: true });
-  for (const i of bekleyen) { i.dosya = join(klasor, `${i.ad}.jpg`); writeFileSync(i.dosya, await i.olustur()); console.log(`Görsel hazır: ${i.ad} (${i.tur})`); }
-  if (!canli) { for (const i of bekleyen) console.log(`DENEME: paylaşılacaktı → ${i.tur} ${i.dosya}${i.aciklama ? '\n' + i.aciklama : ''}\n`); return; }
+  for (const i of bekleyen) {
+    if (i.tur === 'carousel') {
+      for (const s of i.slaytlar) {
+        const f = join(klasor, `${s.ad}.jpg`);
+        writeFileSync(f, await s.olustur());
+      }
+      console.log(`Görsel hazır: ${i.ad} (carousel, ${i.slaytlar.length} slayt)`);
+    } else {
+      i.dosya = join(klasor, `${i.ad}.jpg`);
+      writeFileSync(i.dosya, await i.olustur());
+      console.log(`Görsel hazır: ${i.ad} (${i.tur})`);
+    }
+  }
+  if (!canli) { for (const i of bekleyen) console.log(`DENEME: paylaşılacaktı → ${i.tur} ${i.dosya || i.ad}${i.aciklama ? '\n' + i.aciklama : ''}\n`); return; }
 
   await hesabiDogrula(kullanici, token);
   // Görselleri tek commit'le yayına al; commit'e sabitlenmiş adres kullanılır (Pages kuyruğu beklenmez).
@@ -85,15 +113,20 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
   const sha = git('rev-parse', 'HEAD');
   let hata = 0;
   for (const i of bekleyen) {
-    const gorsel = `https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${i.ad}.jpg`;
+    const gorseller = i.tur === 'carousel'
+      ? i.slaytlar.map(s => `https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${s.ad}.jpg`)
+      : [`https://raw.githubusercontent.com/${DEPO}/${sha}/${GORSEL_KLASORU}/${i.ad}.jpg`];
+    const gorsel = gorseller[0];
     try {
-      let tamam = false;
-      for (let d = 0; d < 6 && !tamam; d++) {
-        const h = await fetch(gorsel, { method: 'HEAD' }).catch(() => null);
-        if (h?.ok && /image\/jpeg/.test(h.headers.get('content-type') || '')) tamam = true; else await new Promise(r => setTimeout(r, 5000));
+      for (const u of gorseller) {
+        let tamam = false;
+        for (let d = 0; d < 6 && !tamam; d++) {
+          const h = await fetch(u, { method: 'HEAD' }).catch(() => null);
+          if (h?.ok && /image\/jpeg/.test(h.headers.get('content-type') || '')) tamam = true; else await new Promise(r => setTimeout(r, 5000));
+        }
+        if (!tamam) throw new Error('Görsel adresi hazır olmadı: ' + u);
       }
-      if (!tamam) throw new Error('Görsel adresi hazır olmadı');
-      const yay = await instagramaGonder({ ...i, gorsel }, kullanici, token);
+      const yay = await instagramaGonder({ ...i, gorsel, gorseller }, kullanici, token);
       durum.yayinlanan.push(i.anahtar); durumYaz(durum);   // her paylaşımdan sonra kaydedilir
       console.log(`Paylaşıldı: ${i.ad} (${yay.id})`);
       if (i.tur === 'gonderi') {
@@ -195,25 +228,145 @@ function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
   return isler;
 }
 
+// ---------- 10) Bakanlık haberleri -> Personel sekmesi gönderileri ----------
+const PERSONEL_BASLANGIC = '2026-12-07';
+const PERSONEL_YASI_GUN = 2;
+function personelIsleri(haberler, bugun) {
+  const adaylar = haberler
+    .filter(h => (h.personel || h.source === 'HSK') && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
+    .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= PERSONEL_YASI_GUN; })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'));
+  return adaylar.map(h => {
+    const id = kisa(h.url);
+    const kurumAd = h.institution || (h.source === 'HSK' ? 'Hâkimler ve Savcılar Kurulu' : 'Adalet Bakanlığı');
+    const kurumTag = h.institution ? '#' + h.institution.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, '') : '';
+    const etiketSatiri = ['#adaletbakanlığı', '#personelalımı', kurumTag, '#657', '#kamupersoneli'].filter(Boolean).join(' ');
+    return {
+      anahtar: `personel:${id}`,
+      tur: 'gonderi',
+      ad: `${h.date}-personel-${id}`,
+      olustur: () => G.personelHaberiGonderisi(h),
+      aciklama: `${kurumAd} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru ve tüm kurum haberleri için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketSatiri}`,
+    };
+  });
+}
+
+// ---------- 11) Özel günler, millî/dinî bayramlar (arefe) ve anma günleri (09:00) ----------
+function pazarGunu(y, m, sira) { const ilk = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); return 1 + (7 - ilk) % 7 + 7 * (sira - 1); }
+const trBaslik = s => String(s).toLocaleLowerCase('tr-TR').replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase('tr-TR'));
+
+function ozelGunIsleri(bugun) {
+  const mesajlar = JSON.parse(readFileSync(new URL('../src/data/ozel-gun-mesajlari.json', import.meta.url), 'utf8'));
+  const dini = JSON.parse(readFileSync(new URL('../src/data/dini-gunler.json', import.meta.url), 'utf8'));
+  const [yil, ay, gun] = bugun.split('-').map(Number);
+
+  for (const s of mesajlar.sabit) {
+    if (s.ay === ay && s.gun === gun) {
+      const milli = [4, 5, 8, 10].includes(s.ay) && [23, 19, 30, 29].includes(s.gun) && s.ad.includes('Bayram');
+      const anma = s.ay === 7 && s.gun === 15;
+      const adalet = (s.ay === 12 && s.gun === 8) || (s.ay === 4 && s.gun === 5) || (s.ay === 5 && s.gun === 1);
+      const tur = milli ? 'milli' : anma ? 'anma' : adalet ? 'adalet' : 'ozel';
+      const rozet = milli ? 'MİLLÎ BAYRAM' : anma ? 'ANMA GÜNÜ' : `${gun} ${G.AYLAR[ay - 1].toLocaleUpperCase('tr-TR')}`;
+      return [{
+        anahtar: `ozel-gun:${bugun}`,
+        tur: 'gonderi',
+        ad: `${bugun}-ozel-gun`,
+        olustur: () => G.ozelGunGonderisi({ tur, rozet, tarih: bugun, baslik: s.ad, mesaj: s.mesaj }),
+        aciklama: `${s.mesaj}\n\n#657 #kamupersoneli`,
+      }];
+    }
+  }
+  if (ay === 5 && gun === pazarGunu(yil, 5, 2)) {
+    return [{ anahtar: `ozel-gun:${bugun}`, tur: 'gonderi', ad: `${bugun}-ozel-gun`,
+      olustur: () => G.ozelGunGonderisi({ tur: 'ozel', rozet: 'ANNELER GÜNÜ', tarih: bugun, baslik: 'Anneler Günü Kutlu Olsun', mesaj: mesajlar.anneler }),
+      aciklama: `${mesajlar.anneler}\n\n#annelergünü #657 #kamupersoneli` }];
+  }
+  if (ay === 6 && gun === pazarGunu(yil, 6, 3)) {
+    return [{ anahtar: `ozel-gun:${bugun}`, tur: 'gonderi', ad: `${bugun}-ozel-gun`,
+      olustur: () => G.ozelGunGonderisi({ tur: 'ozel', rozet: 'BABALAR GÜNÜ', tarih: bugun, baslik: 'Babalar Günü Kutlu Olsun', mesaj: mesajlar.babalar }),
+      aciklama: `${mesajlar.babalar}\n\n#babalargünü #657 #kamupersoneli` }];
+  }
+
+  const bugunDini = dini.filter(d => d.tarih === bugun && !/BAYRAMI/i.test(d.ad));
+  if (!bugunDini.length) return [];
+
+  const arefe = bugunDini.find(d => d.ad === 'AREFE');
+  if (arefe) {
+    const yarin = new Date(Date.parse(bugun + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
+    const ertesi = dini.find(d => d.tarih === yarin && /BAYRAMI/i.test(d.ad));
+    const kurban = ertesi && /KURBAN/i.test(ertesi.ad);
+    const ad = kurban ? 'Kurban Bayramı' : 'Ramazan Bayramı';
+    const mesaj = `Yarın ${ad}. Sevdiklerinizle birlikte sağlık, huzur ve bereket içinde iyi bayramlar dileriz.`;
+    return [{
+      anahtar: `ozel-gun:${bugun}`,
+      tur: 'gonderi',
+      ad: `${bugun}-ozel-gun`,
+      olustur: () => G.ozelGunGonderisi({ tur: 'bayram', rozet: 'AREFE GÜNÜ', tarih: bugun, baslik: `${ad}nız Mübarek Olsun`, mesaj }),
+      aciklama: `${mesaj}\n\n#${kurban ? 'kurbanbayramı' : 'ramazanbayramı'} #arefe #iyibayramlar #657 #kamupersoneli`,
+    }];
+  }
+
+  const adlar = bugunDini.map(d => trBaslik(d.ad));
+  const baslik = adlar.length > 1 ? [...adlar].reverse().join(' ve ') : adlar[0];
+  const kandilMi = bugunDini.some(d => /KANDİL|KADİR/i.test(d.ad));
+  const mesaj = (kandilMi ? mesajlar.kandil : mesajlar.diger).replace('{ad}', adlar.join(' ve '));
+  const rozet = kandilMi ? (adlar.length > 1 ? 'KANDİL & ÜÇ AYLAR' : 'MÜBAREK GÜN') : 'DİNÎ GÜN';
+  return [{
+    anahtar: `ozel-gun:${bugun}`,
+    tur: 'gonderi',
+    ad: `${bugun}-ozel-gun`,
+    olustur: () => G.ozelGunGonderisi({ tur: 'kandil', rozet, tarih: bugun, baslik, mesaj }),
+    aciklama: `${mesaj}\n\n#657 #kamupersoneli`,
+  }];
+}
+
 // ---------- komutlar ----------
 const sayaclariOku = () => JSON.parse(readFileSync(new URL('../src/data/sayaclar.json', import.meta.url), 'utf8')).sayaclar;
+const haberleriOku = () => JSON.parse(readFileSync(new URL('../src/data/haberler.json', import.meta.url), 'utf8'));
 const [, , komut, arg] = process.argv;
 const simdi = new Date(), bugun = bugunIso(simdi);
 try {
   if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi, await hikayeVerisi()));
+  else if (komut === 'ozel-gun') await calistir(ozelGunIsleri(arg || bugun));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
+  else if (komut === 'personel') {
+    const durum = durumOku();
+    const isler = [
+      {
+        anahtar: 'personel-carousel:2026-12-08',
+        tur: 'carousel',
+        ad: '2026-12-08-pgm-carousel',
+        slaytlar: CAROUSEL_SLAYTLAR,
+        aciklama: CAROUSEL_ACIKLAMA,
+      },
+      ...personelIsleri(haberleriOku(), bugun),
+    ];
+    const bekleyen = isler.filter(i => !durum.yayinlanan.includes(i.anahtar));
+    await calistir(bekleyen);
+  }
+  else if (komut === 'pgm-bekleyen') {
+    const { slaytlar, aciklama } = pgmBekleyenCarouselVerisi();
+    await calistir([{
+      anahtar: 'pgm-bekleyen-carousel:2026-12-08',
+      tur: 'carousel',
+      ad: '2026-12-08-pgm-bekleyen-carousel',
+      slaytlar,
+      aciklama,
+    }]);
+  }
   else if (komut === 'tohumla') {
     const v = await hikayeVerisi(), d = durumOku();
     for (const i of enflasyonIsleri(v, bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
     for (const i of hikayeDegisiklikIsleri(v, bugun, simdi, sayaclariOku())) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
-    durumYaz(d); console.log('Mevcut beklenti, veri ve hikâye paylaşıldı sayıldı.');
+    for (const i of personelIsleri(haberleriOku(), bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
+    durumYaz(d); console.log('Mevcut beklenti, veri, hikâye ve personel haberleri paylaşıldı sayıldı.');
   } else if (komut === 'onizleme') {
     const v = await hikayeVerisi(), k = arg || 'local-inceleme/ig-otomasyon';
     mkdirSync(join(KOK, k), { recursive: true });
-    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun),
+    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun), ...personelIsleri(haberleriOku(), bugun),
       { ad: 'hesap-bedelli', olustur: () => G.bedelliHikayesi(v, bugun) }, { ad: 'hesap-kira', olustur: () => G.kiraHikayesi(v, bugun) }, { ad: 'hesap-zabit', olustur: () => G.zabitHikayesi(v, bugun) }];
     for (const i of tum) { writeFileSync(join(KOK, k, `${i.ad}.jpg`), await i.olustur()); console.log('Yazıldı:', join(k, `${i.ad}.jpg`)); }
-  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | tohumla | onizleme <klasör>'); process.exitCode = 1; }
+  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | personel | tohumla | onizleme <klasör>'); process.exitCode = 1; }
 } catch (e) { console.error(e.message); process.exitCode = 1; }
 process.exit(process.exitCode ?? 0);

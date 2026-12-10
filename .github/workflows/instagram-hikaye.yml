@@ -5,8 +5,8 @@ name: Instagram hikâyesi
 
 on:
   schedule:
-    - cron: '0 6 * * *'     # 09:00 İstanbul (UTC+3)
-    - cron: '25 6 * * *'    # yedek: ilk çalışma atlanırsa; paylaşım kaydı sayesinde çift hikâye çıkmaz
+    - cron: '4 6 * * *'     # 09:00 İstanbul (UTC+3)
+    - cron: '28 6 * * *'    # yedek: ilk çalışma atlanırsa; paylaşım kaydı sayesinde çift hikâye çıkmaz
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,12 @@ jobs:
       - run: npm ci
       - name: Hikâyeleri paylaş
         run: node scripts/instagram-otomasyon.mjs hikaye
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Özel gün ve bayram tebrikleri
+        if: ${{ !cancelled() }}
+        run: node scripts/instagram-otomasyon.mjs ozel-gun
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}

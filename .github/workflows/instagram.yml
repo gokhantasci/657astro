@@ -94,6 +94,12 @@ jobs:
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Personel haberleri (Instagram)
+        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel && !github.event.inputs.facebook_islem }}
+        run: node scripts/instagram-otomasyon.mjs personel
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Paylaşım kaydını depoya yaz
         if: ${{ !cancelled() && !inputs.sadece_dogrula }}
         run: |
