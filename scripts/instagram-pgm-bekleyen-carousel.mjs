@@ -239,6 +239,8 @@ https://657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/
 #657comtr #AdaletBakanlığı #PGM #ZabıtKâtibi #Mübaşir #SözleşmeliPersonel #KPSS`;
 
   return {
+    anahtar: `pgm-bekleyen-carousel:${pgm.guncelleme}:${pgm.aciklananKomisyon}:${pgm.bekleyenKomisyon}`,
+    ad: `${pgm.guncelleme}-pgm-bekleyen-${pgm.aciklananKomisyon}`,
     aciklama: caption,
     slaytlar: [
       { ad: `${pgm.guncelleme}-pgm-bekleyen-01`, olustur: slide1 },

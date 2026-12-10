@@ -386,11 +386,11 @@ try {
     await calistir(bekleyen);
   }
   else if (komut === 'pgm-bekleyen') {
-    const { slaytlar, aciklama } = pgmBekleyenCarouselVerisi();
+    const { anahtar, ad, slaytlar, aciklama } = pgmBekleyenCarouselVerisi();
     await calistir([{
-      anahtar: 'pgm-bekleyen-carousel:2026-12-11',
+      anahtar,
       tur: 'carousel',
-      ad: '2026-12-11-pgm-bekleyen-carousel',
+      ad,
       slaytlar,
       aciklama,
     }]);

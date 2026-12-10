@@ -100,6 +100,12 @@ jobs:
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: PGM sonuç durumu (Instagram carousel)
+        if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel && !github.event.inputs.facebook_islem }}
+        run: node scripts/instagram-otomasyon.mjs pgm-bekleyen
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: BBK duyuruları (Instagram)
         if: ${{ !inputs.sadece_dogrula && !github.event.inputs.ozel_gorsel && !github.event.inputs.facebook_test_gorsel && !github.event.inputs.facebook_islem }}
         run: node scripts/instagram-otomasyon.mjs bbk
