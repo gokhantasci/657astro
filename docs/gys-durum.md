@@ -2,12 +2,12 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-10
+Son üretim: 2026-12-11
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37062**
-- Aktif (`pasif` değil): **18506**
+- Toplam kayıt (dosyalar arası kopya dahil): **37561**
+- Aktif (`pasif` değil): **19005**
 - Pasif (karantina/bekleyen dâhil): **18556**
 - `durum: ajan_kuyruk` olan: **0**
 
@@ -125,6 +125,10 @@ Son üretim: 2026-12-10
 | `gys-sorular-ozgun-icra-tbk.json` | 120 | 120 | 0 | 0 |
 | `gys-sorular-ozgun-icra-ttk.json` | 127 | 127 | 0 | 0 |
 | `gys-sorular-ozgun-icra-vergi.json` | 96 | 90 | 6 | 0 |
+| `gys-sorular-ozgun-kapsam-a.json` | 53 | 53 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-b.json` | 153 | 153 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-c.json` | 145 | 145 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-d.json` | 148 | 148 | 0 | 0 |
 | `gys-sorular-ozgun-matematik-02.json` | 90 | 90 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 70 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-b-02.json` | 100 | 100 | 0 | 0 |
