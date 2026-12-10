@@ -18,7 +18,9 @@ Zabıt kâtipliği uygulama sınavına hazırlanan adaylar için [katipklavyesi.
 
 Taban kelime, adliyeye yerleşen son adayın 3 dakikalık uygulamalı sınavda yazdığı doğru kelime sayısıdır. Yönetmelikteki asgari başarı eşiği 3 dakikada **90 doğru kelime** olsa da kontenjanın az, başvurunun çok olduğu komisyonlarda taban bu eşiğin hayli üzerine çıkıyor. Listedeki 130 adliyenin ortalaması **104,1 kelime**.
 
-### En Yüksek Taban Kelime ile Kapatan İlk 15 Adliye
+### 2026 Taban Kelime Sıralaması: 130 Adliyenin Tamamı
+
+Aşağıdaki sıralama, 2026 taban kelime verisi bulunan **130 adliyenin tamamını** en yüksekten en düşüğe gösterir. Aynı kelime sayısındaki adliyeler alfabetik sıralanmıştır.
 
 | Sıra | Adliye | Taban kelime (3 dk) |
 |---:|---|---:|
@@ -37,6 +39,121 @@ Taban kelime, adliyeye yerleşen son adayın 3 dakikalık uygulamalı sınavda y
 | 13 | Konya | **119** |
 | 14 | Mersin | **119** ≈ |
 | 15 | Rize | **119** |
+| 16 | Adıyaman | **118** |
+| 17 | Malatya | **118** |
+| 18 | Bayburt | **117** |
+| 19 | Çorlu | **117** |
+| 20 | Hınıs | **117** |
+| 21 | Kırıkkale | **117** |
+| 22 | Ereğli | **116** |
+| 23 | Elazığ | **115** |
+| 24 | Balıkesir | **114** |
+| 25 | Bolu | **114** |
+| 26 | Sinop | **114** |
+| 27 | Yozgat | **114** ≈ |
+| 28 | Eskişehir | **113** |
+| 29 | İzmir | **113** |
+| 30 | Sivas | **113** |
+| 31 | Afyonkarahisar | **112** |
+| 32 | Aksaray | **112** |
+| 33 | Oltu | **112** |
+| 34 | Yalvaç | **112** |
+| 35 | Çorum | **111** |
+| 36 | Kahramanmaraş | **111** |
+| 37 | Burdur | **110** |
+| 38 | Elbistan | **110** |
+| 39 | İnegöl | **110** |
+| 40 | Manisa | **110** ≈ |
+| 41 | Sakarya | **110** |
+| 42 | Artvin | **109** |
+| 43 | Bakırköy | **109** |
+| 44 | Batman | **109** |
+| 45 | Bingöl | **109** |
+| 46 | Boğazlıyan | **109** |
+| 47 | Çankırı | **109** |
+| 48 | Nevşehir | **109** |
+| 49 | Turgutlu | **109** |
+| 50 | Bilecik | **108** |
+| 51 | Denizli | **108** |
+| 52 | Şanlıurfa | **108** |
+| 53 | Amasya | **107** |
+| 54 | Ergani | **107** |
+| 55 | Fethiye | **107** |
+| 56 | İskenderun | **107** |
+| 57 | Kırşehir | **106** |
+| 58 | Niğde | **106** |
+| 59 | Çarşamba | **105** |
+| 60 | Kars | **105** |
+| 61 | Nazilli | **105** |
+| 62 | Ağrı | **104** |
+| 63 | Bodrum | **104** |
+| 64 | Düzce | **104** |
+| 65 | Manavgat | **104** ≈ |
+| 66 | Alanya | **103** |
+| 67 | Ardahan | **103** |
+| 68 | Bafra | **103** |
+| 69 | Hatay | **103** |
+| 70 | Kilis | **103** |
+| 71 | Bartın | **102** |
+| 72 | Boyabat | **102** |
+| 73 | Develi | **102** |
+| 74 | Merzifon | **102** |
+| 75 | Mustafakemalpaşa | **102** |
+| 76 | Tavşanlı | **102** |
+| 77 | Soma | **101** |
+| 78 | Sungurlu | **101** |
+| 79 | Ankara Batı | **100** |
+| 80 | Ordu | **100** |
+| 81 | Çerkezköy | **99** |
+| 82 | Yalova | **99** ≈ |
+| 83 | Bandırma | **98** |
+| 84 | Dörtyol | **98** |
+| 85 | Iğdır | **98** |
+| 86 | Kırklareli | **98** |
+| 87 | Muğla | **98** |
+| 88 | Muş | **98** |
+| 89 | Tunceli | **98** |
+| 90 | Akşehir | **96** |
+| 91 | Burhaniye | **96** |
+| 92 | Çanakkale | **96** |
+| 93 | Nizip | **96** |
+| 94 | Yüksekova | **96** ≈ |
+| 95 | Bergama | **95** |
+| 96 | Küçükçekmece | **95** ≈ |
+| 97 | Siirt | **95** |
+| 98 | Birecik | **94** |
+| 99 | Seydişehir | **94** |
+| 100 | Erbaa | **93** |
+| 101 | Gebze | **93** |
+| 102 | İnebolu | **93** |
+| 103 | Çeşme | **92** |
+| 104 | Mardin | **92** ≈ |
+| 105 | Menemen | **92** |
+| 106 | Milas | **92** |
+| 107 | Tatvan | **92** |
+| 108 | Ünye | **92** |
+| 109 | Doğubeyazıt | **91** |
+| 110 | Erciş | **91** |
+| 111 | Fatsa | **91** |
+| 112 | Gemlik | **91** |
+| 113 | Gümüşhane | **91** |
+| 114 | Vezirköprü | **91** ≈ |
+| 115 | Anamur | **90** |
+| 116 | Betüşşebap | **90** |
+| 117 | Bitlis | **90** |
+| 118 | Bolvadin | **90** |
+| 119 | Cizre | **90** ≈ |
+| 120 | Karşıyaka | **90** |
+| 121 | Keşan | **90** |
+| 122 | Kırıkhan | **90** |
+| 123 | Midyat | **90** |
+| 124 | Polatlı | **90** |
+| 125 | Salihli | **90** |
+| 126 | Silivri | **90** |
+| 127 | Şebinkarahisar | **90** |
+| 128 | Şırnak | **90** |
+| 129 | Torbalı | **90** |
+| 130 | Uludere | **90** |
 
 ### Tam 90 Kelime Barajıyla Kapatan Adliyeler (16 komisyon)
 
