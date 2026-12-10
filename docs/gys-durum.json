@@ -1,10 +1,10 @@
 {
   "tarih": "2026-12-10",
-  "testNotu": "AYM resmî Anayasa kaynağı 198/198 madde; paketleme 79 paket/16.576 aktif; doğrulama 35.115 tekil ve kapsam 0 ihlal geçti. Hedefli veri testleri 9 geçti; 1 test 10 boş ÜDS son kategorisini bildirdi, 2 arayüz testi Playwright tarayıcısı eksikliği nedeniyle başlayamadı.",
+  "testNotu": null,
   "toplam": {
-    "toplam": 35115,
-    "aktif": 16576,
-    "pasif": 18539,
+    "toplam": 35210,
+    "aktif": 16665,
+    "pasif": 18545,
     "ajanKuyruk": 0
   },
   "pasifNedenler": {
@@ -64,7 +64,8 @@
     "sistemde-tekrar: aynı soru kökü başka kayıtta": 2,
     "semantik-cevap-dogrulamasi-bekliyor": 213,
     "yeniden-inceleme-bekliyor": 361,
-    "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
+    "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8,
+    "kural-denetimi-bekliyor": 6
   },
   "dosyalar": [
     {
@@ -809,11 +810,13 @@
     },
     {
       "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
-      "toplam": 893,
-      "aktif": 893,
-      "pasif": 0,
+      "toplam": 988,
+      "aktif": 982,
+      "pasif": 6,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "kural-denetimi-bekliyor": 6
+      }
     },
     {
       "dosya": "gys-sorular-uds-konu.json",

@@ -3,13 +3,12 @@
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
 Son üretim: 2026-12-10
-Son test koşusu: AYM resmî Anayasa kaynağı 198/198 madde; paketleme 79 paket/16.576 aktif; doğrulama 35.115 tekil ve kapsam 0 ihlal geçti. Hedefli veri testleri 9 geçti; 1 test 10 boş ÜDS son kategorisini bildirdi, 2 arayüz testi Playwright tarayıcısı eksikliği nedeniyle başlayamadı.
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **35115**
-- Aktif (`pasif` değil): **16576**
-- Pasif (karantina/bekleyen dâhil): **18539**
+- Toplam kayıt (dosyalar arası kopya dahil): **35210**
+- Aktif (`pasif` değil): **16665**
+- Pasif (karantina/bekleyen dâhil): **18545**
 - `durum: ajan_kuyruk` olan: **0**
 
 ## Pasif nedenlere göre
@@ -36,6 +35,7 @@ Son test koşusu: AYM resmî Anayasa kaynağı 198/198 madde; paketleme 79 paket
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
 | `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
 | `mukerrer-soru-koku-yeniden-yazim-bekliyor` | 6 |
+| `kural-denetimi-bekliyor` | 6 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
@@ -152,7 +152,7 @@ Son test koşusu: AYM resmî Anayasa kaynağı 198/198 madde; paketleme 79 paket
 | `gys-sorular-sorutxt-ortak.json` | 50 | 49 | 1 | 0 |
 | `gys-sorular-sorutxt-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
-| `gys-sorular-sorutxt-resmi-uretim.json` | 893 | 893 | 0 | 0 |
+| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 982 | 6 | 0 |
 | `gys-sorular-uds-konu.json` | 42 | 19 | 23 | 0 |
 | `gys-sorular-uds.json` | 20 | 12 | 8 | 0 |
 | `gys-sorular-yargi-derin.json` | 110 | 5 | 105 | 0 |
