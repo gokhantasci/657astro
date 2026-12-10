@@ -2,7 +2,7 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-10 (ham havuz resmî madde üretimi ve mevzuat yenilemesi)
+Son güncelleme: 2026-12-10 (Türkçe yazım kuralları özgün çoklu-doğru partisi ve kaynak kimliği genişletmesi)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
@@ -14,9 +14,11 @@ Son güncelleme: 2026-12-10 (ham havuz resmî madde üretimi ve mevzuat yenileme
 | Kamusınav → master güvenli kimlik bağı | 7 mevcut GYS paketi | 25 kaynak kimliği | 4-5 şık örtüşmesi + soru kökü Jaccard ≥ 0,70 + doğrulanmış master cevabı | mevcut kayıtların güveni ≥ 85 | commit edilmedi; yeni soru çoğaltılmadı |
 | sorular.txt → master güvenli kimlik bağı | 13 mevcut GYS paketi | 867 kaynak kimliği | kategori/mevzuat uyumu + soru kökü Jaccard ≥ 0,80 | mevcut kayıtların güveni ≥ 85 | commit edilmedi; ayrı `kaynakSorularTxtIds` alanı |
 | sorular.txt → resmî madde ve aktif kök bağı | 42 mevcut GYS paketi | 2.202 kaynak kimliği | resmî madde kapsaması ≥ 0,72 + fark ≥ 0,12 + aktif kök Jaccard ≥ 0,45 | mevcut kayıtların güveni ≥ 85 | commit edilmedi; K17 doğrulaması geçti |
-| Kamusınav resmî madde üretimi | `src/data/gys-sorular-kamusinav-resmi-uretim.json` | 81 aktif soru / 256 kaynak kimliği | güncel resmî madde metni, komşu madde çeldiricileri, otomatik K1–K17 denetimi | 87–92 | commit edilmedi; kural sorunu yok |
-| sorular.txt resmî madde üretimi | `src/data/gys-sorular-sorutxt-resmi-uretim.json` | 893 aktif soru / 3.618 kaynak kimliği | açık madde veya yüksek kapsama eşleşmesi; güncel resmî madde metni | 85–92 | commit edilmedi; kural sorunu yok, 278 güvenli eş kök 18 kanonik pakete bağlandı |
+| Kamusınav resmî madde üretimi | `src/data/gys-sorular-kamusinav-resmi-uretim.json` | 135 aktif soru / 385 kaynak kimliği | güncel resmî madde metni, komşu madde çeldiricileri, otomatik K1–K17 denetimi | 94–100 | commit edilmedi; resmî belge adıyla tanınan yönetmelikler de aynı yüksek örtüşme kapısından geçiyor; bu turda ayrıca 51 kaynak kimliği kanonik `sorutxt` sorularına bağlandı, kural sorunu yok |
+| sorular.txt resmî madde üretimi | `src/data/gys-sorular-sorutxt-resmi-uretim.json` | 2.064 aktif soru / 7.329 kaynak kimliği | kategori-otoriter kanun seçimi; doğrulanmış açık madde veya yüksek kapsama eşleşmesi; güncel resmî madde metni | 85–100 | commit edilmedi; 1 CBK, İİK, TTK, TBK, KDV, Damga Vergisi, İSG, Sivil Savunma, çocuk teslimi, BİGM genelgeleri, açık başlıklı 5070/SEGBİS ve Etik davranış ilkeleri kümeleri eklendi; yanlış/açık olmayan atıflar incelemeye bırakılır |
+| sorular.txt Türkçe yazım partisi | `src/data/gys-sorular-sorutxt-turkce-yazim.json` | 4 aktif soru / 178 kaynak kimliği | TDK 2026 Yazım Kılavuzu; yalnız açıkça yazım/yazılış soran ve hedef sözü tırnak içinde taşıyan kayıtlar | 100 | commit edilmedi; her soruda 5–8 doğru ve 6–7 yanlış seçenek var; aynı kuralı soran satırlar tek özgün kanonik soruda birleştirildi |
 | Gece özgün partiler (2026-12-09) | `gys-sorular-ozgun-matematik-02.json` (90), `gys-sorular-ozgun-mevzuat-a-02.json` (70), `-b-02` (100), `-c-02` (48), `-d-02` (92), `-e-02` (123), `-f-02` (124) | 739 (`gece-*`, g-02 dahil) | yerel `public/dosyalar/gys-mevzuat` metni, alıntı betikle birebir doğrulandı; İİK/TTK/TBK/Damga/KDV/6284/5302/BİGM genelgeleri yerelde yok ya da işlenmedi | 95 | **commit edilmedi**, `gys-dogrula` + kapsam denetimi geçti; betikler `scripts/gys-ozgun-soru/` |
+| İcra bölümleri özgün partiler (2026-12-10) | `gys-sorular-ozgun-icra-iik-a/-iik-b/-ttk/-tbk/-vergi.json` | 631 (6 pasif) | mevzuat.gov.tr'den indirilen 2004, 6102, 6098, 488, 3065 (`scripts/gys-mevzuat-yeni-indir.py`); betikler `scripts/gys-ozgun-soru/icra_*.py` | 87-100 | commit edildi; gys-dogrula, kapsam ve kural denetimi geçti; şık uzunluğu ipucu veren 6 kayıt pasif |
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
@@ -33,11 +35,26 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 
 | Kaynak | Kalan | Not |
 |---|---|---|
-| kamusinav_sorular.txt | 51.543 kaynak kimliği cevap doğrulaması bekliyor | 54.464 satır / 47.776 tekil; 2.921 kimlik aktif kayda bağlı. Düşük eşikli eşleşmeler uygulanmadı. |
+| kamusinav_sorular.txt | 50.039 kaynak kimliği cevap doğrulaması bekliyor | 54.464 satır / 47.776 tekil; 4.425 kimlik aktif kayda bağlı. Düşük eşikli eşleşmeler uygulanmadı. |
 | ADALET_BAKANLIGI_MASTER | 0 | 14.473 kimliğin envanteri tam: 13.553 aktif, 790 tekrar, 103 güncel mevzuatla çelişen, 27 kapsam dışı. |
-| sorular.txt | 116.219 kaynak kimliği | 122.851 satır / 119.174 tekil; 6.632 kimlik aktif kayda bağlı. 186 kategorinin bir kısmı mevcut PGM 2025 kapsamından daha geniştir. |
+| sorular.txt | 111.599 kaynak kimliği | 122.851 satır / 119.174 tekil; 11.252 kimlik aktif kayda bağlı. 186 kategorinin bir kısmı mevcut PGM 2025 kapsamından daha geniştir. |
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 2026-12-10: TDK 2026 Yazım Kılavuzu dayanaklı Türkçe partisi **4 özgün çoklu-doğru soru / 178 kaynak kimliği** ekledi; dört kayıt da otomatik soru kılavuzu denetiminde **100/100** aldı. Yayın paketi **80 paket / 17.881 aktif / 36.431 tekil**, kapsam ihlali **0**; sorular.txt aktif bağlı kimlik **11.252** oldu.
+- 2026-12-10: kamusinav üreticisindeki genel yönetmelik dışlama kuralı kaldırıldı; yalnız tam resmî belge adı ve mevcut yüksek kök/şık örtüşmesi kapılarıyla **2 yeni soru**, **51 kanonik bağ** üretildi. Kamusınav aktif bağlı kimlik **4.208**, yayın paketi **17.801 aktif / 36.340 tekil**, kapsam ihlali **0**.
+- 2026-12-10: Etik davranış ilkeleri aynı adlı resmî yönetmelik belgesine bağlandı; resmî üretim **2.064 soru / 7.329 kaynak kimliği**, yayın paketi **17.799 aktif / 36.338 tekil**, kapsam ihlali **0** oldu.
+- 2026-12-10: `gys-eski-havuz.spec.ts` **3/3 geçti**; ham arşiv ve kanıtsız semantik kayıtların yayın paketine sızmadığı yeniden doğrulandı.
+- 2026-12-10: çocuk teslimi, BİGM genelgeleri ve yalnız açık başlıkla ayrılabilen 5070/SEGBİS kümeleri eklendi; resmî üretim **2.053 soru / 7.307 kaynak kimliği** oldu.
+- 2026-12-10: `gys-paket-kural-denetle` iki üretim paketinde geçti; `gys-paketle` **79 paket / 17.788 aktif**, `gys-dogrula` **36.327 tekil**, kapsam denetimi **0 ihlal** verdi.
+- 2026-12-10: tamlık denetimi master için tamam; kamusinav **4.148**, sorular.txt **10.338** aktif bağlı kaynak kimliği; genel durum hâlâ `genelTamamlandi:false`.
+- 2026-12-10: `node scripts/gys-paketle.mjs`: **geçti**, 79 paket / 17.468 aktif soru.
+- 2026-12-10: `node scripts/gys-dogrula.mjs`: **geçti**, 79 paket / 36.007 tekil soru / 17.468 aktif soru; tüm kayıtlar tür ve sürüm doğrulamalı.
+- 2026-12-10: `node scripts/gys-kapsam-denetim.mjs`: **geçti**, 17.468 aktif soru / 0 kapsam ihlali.
+- 2026-12-10: iki resmî üretim paketinde `gys-paket-kural-denetle`: **geçti**; 1.733 + 133 soru, sorunlu kayıt 0.
+- 2026-12-10: `gys-eski-havuz-tamlik-denetimi`: master **tamamlandı**; kamusinav aktif bağlı kimlik 4.148, sorular.txt aktif bağlı kimlik 9.157; iki kaynak da **devam ediyor**.
+- 2026-12-10: `npx playwright test --config=playwright.data.config.ts tests/gys-eski-havuz.spec.ts`: **3/3 geçti**; ham kaynak ve kanıtsız semantik kayıtlar yayın paketine sızmıyor.
+- 2026-12-10: hedefli Playwright turunda eski-havuzun üç veri testi dahil **8 test geçti**. Bir veri testi önceden bilinen 8 boş ÜDS son kategorisini bildirdi; iki arayüz testi yerel Chromium kurulu olmadığı için başlayamadı.
 
 - 2026-12-10: `node scripts/gys-dogrula.mjs`: **geçti**, 79 paket / 35.115 tekil soru / 16.576 aktif soru.
 - 2026-12-10: `node scripts/gys-kapsam-denetim.mjs`: **geçti**, 16.576 aktif soru / 0 kapsam ihlali.
@@ -77,7 +94,7 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 
 1. Anayasa için 2709 resmî HTML ayrıştırmasını düzelt; madde sayısı güvenlik eşiğini geçmeden kaynak dosyasını yenileme.
 2. `kamusinav_sorular.txt` için pasif 292 resmî seçenek eşleşmesini tek tek/partiler hâlinde güncel hükümle doğrula; yalnız kanıtlı olanları özgünleştirip aktif yap.
-3. `sorular.txt` içinde en büyük kategorileri kapsam ve resmî kaynak bulunabilirliğine göre partilere ayır; kaynak kimliği başına düzeltme/üretim kanıtı tut.
+3. `sorular.txt` Türkçe kategorisinde noktalama, büyük harf ve ek yazımı gibi açık TDK kural kümelerini aynı güvenli yöntemle sürdür; ardından diğer büyük kategorileri kapsam ve resmî kaynak bulunabilirliğine göre partilere ayır.
 4. Semantik karantinadaki 361 kaydı kaynakla yeniden incele; kanıt yoksa pasif kalsın.
 5. Açık testleri veri politikasıyla uyumlu düzelt; ardından `gys-paketle`, hedefli Vitest ve `git diff --check` çalıştır.
 

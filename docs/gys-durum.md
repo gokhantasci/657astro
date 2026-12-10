@@ -6,9 +6,9 @@ Son üretim: 2026-12-10
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **35210**
-- Aktif (`pasif` değil): **16665**
-- Pasif (karantina/bekleyen dâhil): **18545**
+- Toplam kayıt (dosyalar arası kopya dahil): **37062**
+- Aktif (`pasif` değil): **18506**
+- Pasif (karantina/bekleyen dâhil): **18556**
 - `durum: ajan_kuyruk` olan: **0**
 
 ## Pasif nedenlere göre
@@ -32,11 +32,11 @@ Son üretim: 2026-12-10
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
+| `kapsam-disi-gecici-madde` | 13 |
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
 | `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
 | `mukerrer-soru-koku-yeniden-yazim-bekliyor` | 6 |
-| `kural-denetimi-bekliyor` | 6 |
-| `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
+| `sik-uzunlugu-ipucu-yeniden-yazim-bekliyor` | 6 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
 | `sistemde-tekrar: aynı soru kökü başka kayıtta` | 2 |
@@ -87,7 +87,7 @@ Son üretim: 2026-12-10
 | `gys-sorular-eh-657.json` | 1243 | 1136 | 107 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 737 | 72 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 618 | 138 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 950 | 809 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1696 | 206 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 470 | 6 | 0 |
@@ -109,7 +109,7 @@ Son üretim: 2026-12-10
 | `gys-sorular-kamusinav-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-kamusinav-parti3.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 222 | 70 | 0 |
-| `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 81 | 0 | 0 |
+| `gys-sorular-kamusinav-resmi-uretim.json` | 172 | 172 | 0 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
 | `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
 | `gys-sorular-kamusinav-verified.json` | 1 | 1 | 0 | 0 |
@@ -120,6 +120,11 @@ Son üretim: 2026-12-10
 | `gys-sorular-mevzuat-detay.json` | 1306 | 249 | 1057 | 0 |
 | `gys-sorular-mevzuat-ozgun.json` | 406 | 340 | 66 | 0 |
 | `gys-sorular-ortak.json` | 41 | 11 | 30 | 0 |
+| `gys-sorular-ozgun-icra-iik-a.json` | 137 | 137 | 0 | 0 |
+| `gys-sorular-ozgun-icra-iik-b.json` | 151 | 151 | 0 | 0 |
+| `gys-sorular-ozgun-icra-tbk.json` | 120 | 120 | 0 | 0 |
+| `gys-sorular-ozgun-icra-ttk.json` | 127 | 127 | 0 | 0 |
+| `gys-sorular-ozgun-icra-vergi.json` | 96 | 90 | 6 | 0 |
 | `gys-sorular-ozgun-matematik-02.json` | 90 | 90 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 70 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-b-02.json` | 100 | 100 | 0 | 0 |
@@ -152,7 +157,8 @@ Son üretim: 2026-12-10
 | `gys-sorular-sorutxt-ortak.json` | 50 | 49 | 1 | 0 |
 | `gys-sorular-sorutxt-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
-| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 982 | 6 | 0 |
+| `gys-sorular-sorutxt-resmi-uretim.json` | 2114 | 2114 | 0 | 0 |
+| `gys-sorular-sorutxt-turkce-yazim.json` | 4 | 4 | 0 | 0 |
 | `gys-sorular-uds-konu.json` | 42 | 19 | 23 | 0 |
 | `gys-sorular-uds.json` | 20 | 12 | 8 | 0 |
 | `gys-sorular-yargi-derin.json` | 110 | 5 | 105 | 0 |

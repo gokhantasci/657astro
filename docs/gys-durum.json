@@ -2,9 +2,9 @@
   "tarih": "2026-12-10",
   "testNotu": null,
   "toplam": {
-    "toplam": 35210,
-    "aktif": 16665,
-    "pasif": 18545,
+    "toplam": 37062,
+    "aktif": 18506,
+    "pasif": 18556,
     "ajanKuyruk": 0
   },
   "pasifNedenler": {
@@ -14,7 +14,7 @@
     "sistemde-tekrar": 355,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
     "resmi-madde-eslesmesi-bekliyor": 21,
-    "gecici-madde-guncellik-denetimi-bekliyor": 2,
+    "kapsam-disi-gecici-madde": 13,
     "mukerrer-soru": 28,
     "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
     "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
@@ -65,7 +65,7 @@
     "semantik-cevap-dogrulamasi-bekliyor": 213,
     "yeniden-inceleme-bekliyor": 361,
     "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8,
-    "kural-denetimi-bekliyor": 6
+    "sik-uzunlugu-ipucu-yeniden-yazim-bekliyor": 6
   },
   "dosyalar": [
     {
@@ -166,13 +166,13 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 629,
-      "pasif": 127,
+      "aktif": 618,
+      "pasif": 138,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 66,
         "resmi-madde-eslesmesi-bekliyor": 21,
-        "gecici-madde-guncellik-denetimi-bekliyor": 2,
+        "kapsam-disi-gecici-madde": 13,
         "sistemde-tekrar": 26,
         "mukerrer-soru": 12
       }
@@ -434,8 +434,8 @@
     },
     {
       "dosya": "gys-sorular-kamusinav-resmi-uretim.json",
-      "toplam": 81,
-      "aktif": 81,
+      "toplam": 172,
+      "aktif": 172,
       "pasif": 0,
       "ajanKuyruk": 0,
       "pasifNedenler": {}
@@ -538,6 +538,48 @@
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "(belirtilmemiş)": 30
+      }
+    },
+    {
+      "dosya": "gys-sorular-ozgun-icra-iik-a.json",
+      "toplam": 137,
+      "aktif": 137,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-icra-iik-b.json",
+      "toplam": 151,
+      "aktif": 151,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-icra-tbk.json",
+      "toplam": 120,
+      "aktif": 120,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-icra-ttk.json",
+      "toplam": 127,
+      "aktif": 127,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-ozgun-icra-vergi.json",
+      "toplam": 96,
+      "aktif": 90,
+      "pasif": 6,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "sik-uzunlugu-ipucu-yeniden-yazim-bekliyor": 6
       }
     },
     {
@@ -810,13 +852,19 @@
     },
     {
       "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
-      "toplam": 988,
-      "aktif": 982,
-      "pasif": 6,
+      "toplam": 2114,
+      "aktif": 2114,
+      "pasif": 0,
       "ajanKuyruk": 0,
-      "pasifNedenler": {
-        "kural-denetimi-bekliyor": 6
-      }
+      "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-sorutxt-turkce-yazim.json",
+      "toplam": 4,
+      "aktif": 4,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-uds-konu.json",
