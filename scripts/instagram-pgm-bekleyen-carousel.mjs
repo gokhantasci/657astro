@@ -1,4 +1,4 @@
-// 8 Aralık 2026 08:30 — Henüz açıklanmayan PGM komisyonları ve kontenjanları için 6 slaytlık 1080x1350 Instagram Carousel üretir.
+// Henüz açıklanmayan PGM komisyonları ve kontenjanları için dinamik sayıda 1080x1350 Instagram Carousel üretir.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,7 +99,7 @@ function veriOku() {
 function twoColSlide(rows, startRank, title, subtitle) {
   let body = `
     ${badge(56, 168, 'BEKLEYEN KOMİSYONLAR VE ALIM SAYILARI')}
-    ${txt(56, 276, title, 44, P.white, 800, 'start', SERIF)}
+    ${txt(56, 276, title, title.length > 32 ? 38 : 44, P.white, 800, 'start', SERIF)}
     ${txt(56, 322, subtitle, 24, P.muted, 500)}
   `;
   const left = rows.slice(0, 10);
@@ -155,7 +155,7 @@ export function pgmBekleyenCarouselVerisi() {
       <rect x="56" y="884" width="968" height="316" rx="14" fill="${P.panel2}" stroke="${P.border}" stroke-width="2"/>
       <rect x="56" y="884" width="14" height="316" fill="${P.red}"/>
       ${txt(100, 944, '81 İLİN TAMAMINDA SONUÇ VAR', 24, P.green, 800)}
-      ${txt(100, 1002, 'Sonuç beklenen yalnızca 3 adalet komisyonu kaldı:', 29, P.white, 700)}
+      ${txt(100, 1002, `Sonuç beklenen yalnızca ${bekleyen.length} adalet komisyonu kaldı:`, 29, P.white, 700)}
       ${txt(100, 1054, bekleyen.map((x) => `${x.komisyon} (${x.kontenjan})`).join(' · '), 27, P.muted, 600)}
       ${txt(100, 1156, `Tüm ${bekleyen.length} komisyon ve kontenjan listesi için kaydırın →`, 27, P.white, 700)}
       `,
@@ -195,8 +195,8 @@ export function pgmBekleyenCarouselVerisi() {
   const slideSon = () => {
     let body = `
       ${badge(56, 172, '81 İLİN TAMAMINDA SONUÇ VAR')}
-      ${txt(56, 286, 'Son 3 Komisyon Bekleniyor', 50, P.white, 800, 'start', SERIF)}
-      ${txt(56, 336, 'Doğubayazıt, Patnos ve Polatlı için PGM nihai sonucu henüz yayımlanmadı:', 25, P.muted, 500)}
+      ${txt(56, 286, `Son ${bekleyen.length} Komisyon Bekleniyor`, 50, P.white, 800, 'start', SERIF)}
+      ${txt(56, 336, `${bekleyen.map((x) => x.komisyon).join(' ve ')} için PGM nihai sonucu henüz yayımlanmadı:`, 25, P.muted, 500)}
     `;
     const rowStep = 140;
     const rowH = 110;
@@ -256,5 +256,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(join(OUT, `${String(i + 1).padStart(2, '0')}.jpg`), await slaytlar[i].olustur());
   }
   writeFileSync(join(OUT, 'caption.txt'), aciklama);
-  console.log('Generated 6 pending-commission slides in:', OUT);
+  console.log(`Generated ${slaytlar.length} pending-commission slides in:`, OUT);
 }
