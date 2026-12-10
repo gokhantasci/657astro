@@ -40,6 +40,13 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 | ADALET_BAKANLIGI_MASTER | 0 | 14.473 kimliğin envanteri tam: 13.553 aktif, 790 tekrar, 103 güncel mevzuatla çelişen, 27 kapsam dışı. |
 | sorular.txt | 111.599 kaynak kimliği | 122.851 satır / 119.174 tekil; 11.252 kimlik aktif kayda bağlı. 186 kategorinin bir kısmı mevcut PGM 2025 kapsamından daha geniştir. |
 
+### sorular.txt kapsam envanteri (2026-12-11)
+
+`node scripts/gys-sorular-txt-kapsam-envanteri.mjs` kategorileri Adalet GYS müfredatına göre ayırır (`docs/gys-sorular-txt-kapsam-envanteri.json`):
+
+- **Kapsamda:** 61 kategori, 53.455 kimlik. Bunların soru kökleri çoğunlukla aynı hükmü soran tekrarlardır; hükümler `docs/gys-madde-kapsama.json` ile madde bazında izlenir, kapsamdaki sorusuz maddeler özgün partilerle dolduruldu (mülga/adı değişmiş maddeler bilerek atlandı).
+- **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
+
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
 
 - 2026-12-10: TDK 2026 Yazım Kılavuzu dayanaklı Türkçe partisi **4 özgün çoklu-doğru soru / 178 kaynak kimliği** ekledi; dört kayıt da otomatik soru kılavuzu denetiminde **100/100** aldı. Yayın paketi **80 paket / 17.881 aktif / 36.431 tekil**, kapsam ihlali **0**; sorular.txt aktif bağlı kimlik **11.252** oldu.
