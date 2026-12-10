@@ -28,7 +28,12 @@ export const kurumHaberleri: KurumHaberi[] = [
           personel: meta.personel,
           tags: meta.tags,
         };
-        return [h.source === 'Personel' ? h.url : h.title, kayit] as const;
+        const tekillikAnahtari = h.source === 'Personel'
+          ? h.url
+          : h.source === 'BBK'
+            ? `${h.source}\u0000${h.institution ?? ''}\u0000${h.url}`
+            : h.title;
+        return [tekillikAnahtari, kayit] as const;
       }),
   ).values(),
 ].sort((a, b) => b.date.localeCompare(a.date));

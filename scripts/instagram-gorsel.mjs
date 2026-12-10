@@ -215,8 +215,9 @@ export async function personelHaberiGonderisi(h) {
   const tema = temaUygula('personel:' + h.url);
   const sonucMu = (h.tags || []).some(x => /sonuç|ilan/i.test(x)) || /sonuç|başarılı/i.test(h.title);
   const hskMi = h.source === 'HSK';
-  const kurum = h.institution || (hskMi ? 'HÂKİMLER VE SAVCILAR KURULU' : 'ADALET BAKANLIĞI');
-  const rozetMetin = sonucMu ? 'SONUÇ & İLAN' : (hskMi ? 'HSK DUYURUSU' : 'PERSONEL DUYURUSU');
+  const bbkMi = h.source === 'BBK';
+  const kurum = h.institution || (hskMi ? 'HÂKİMLER VE SAVCILAR KURULU' : bbkMi ? 'BİLİRKİŞİLİK BÖLGE KURULU' : 'ADALET BAKANLIĞI');
+  const rozetMetin = bbkMi ? 'BBK DUYURUSU' : sonucMu ? 'SONUÇ & İLAN' : (hskMi ? 'HSK DUYURUSU' : 'PERSONEL DUYURUSU');
   let s = rozetOto(155, rozetMetin, sonucMu ? C.yesil : C.altin);
   const kurumBoy = kurum.length > 26 ? 46 : 54;
   s += t(56, 294, kurum, kurumBoy, C.altin, 800);
@@ -234,7 +235,7 @@ export async function personelHaberiGonderisi(h) {
   s += t(56, yBaslik + satir.length * adim + 4, 'Yayınlandı', boy, yayinRenk, 800, 'start', SERIF);
   let host = 'adalet.gov.tr';
   try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
-  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : 'Personel Duyurusu')).slice(0, 48);
+  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : bbkMi ? 'Bilirkişilik' : 'Personel Duyurusu')).slice(0, 48);
   const yK = 960;
   s += kart(yK, 240,
     t(100, yK + 66, 'Kategori', 28, C.soluk, 400) + t(980, yK + 66, etiketYazi, 30, C.beyaz, 700, 'end')
@@ -242,7 +243,7 @@ export async function personelHaberiGonderisi(h) {
     + t(100, yK + 148, 'Resmî kaynak', 28, C.soluk, 400) + t(980, yK + 148, host, 30, C.altin, 700, 'end')
     + cizgi(yK + 177)
     + t(100, yK + 218, 'Yayın tarihi', 28, C.soluk, 400) + t(980, yK + 218, tarihTR(h.date), 30, C.beyaz, 700, 'end'));
-  s += t(56, 1275, 'Resmî duyuru ve tüm personel haberleri: 657.com.tr/kurum-haberleri', 26, C.soluk, 400);
+  s += t(56, 1275, bbkMi ? 'Tüm BBK duyuruları: 657.com.tr/kurum-haberleri/bbk/' : 'Resmî duyuru ve tüm personel haberleri: 657.com.tr/kurum-haberleri', 26, C.soluk, 400);
   return gonderi(tarihTR(h.date), s);
 }
 

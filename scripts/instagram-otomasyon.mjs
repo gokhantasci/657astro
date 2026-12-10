@@ -251,6 +251,46 @@ function personelIsleri(haberler, bugun) {
   });
 }
 
+// ---------- 10b) 18 Bilirkişilik Bölge Kurulu -> BBK gönderileri ----------
+// Başlangıç tarihi, entegrasyon öncesindeki yüzlerce arşiv duyurusunun topluca paylaşılmasını engeller.
+const BBK_BASLANGIC = '2026-12-10';
+const BBK_YASI_GUN = 7;
+const bbkBaslikAnahtari = s => String(s)
+  .replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+
+function bbkIsleri(haberler, bugun) {
+  const gruplar = new Map();
+  for (const h of haberler) {
+    if (h.source !== 'BBK' || !h.url || !h.title || !h.date || h.date < BBK_BASLANGIC) continue;
+    const yas = gunFarki(h.date, bugun);
+    if (yas < 0 || yas > BBK_YASI_GUN) continue;
+    // Aynı merkezî duyuru birçok kurulda aynı gün yayımlanırsa Instagram akışını tekrarlarla doldurma.
+    const anahtar = `${h.date}:${bbkBaslikAnahtari(h.title)}`;
+    if (!gruplar.has(anahtar)) gruplar.set(anahtar, []);
+    gruplar.get(anahtar).push(h);
+  }
+
+  return [...gruplar.entries()]
+    .sort(([, a], [, b]) => a[0].date.localeCompare(b[0].date) || a[0].title.localeCompare(b[0].title, 'tr'))
+    .map(([grupAnahtari, kayitlar]) => {
+      const h = kayitlar[0];
+      const kurullar = [...new Set(kayitlar.map(x => x.institution).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+      const kurum = kurullar.length === 1 ? kurullar[0] : `${kurullar.length} Bilirkişilik Bölge Kurulu`;
+      const kurumlarMetni = kurullar.length <= 4 ? kurullar.join(', ') : `${kurullar.slice(0, 3).join(', ')} ve ${kurullar.length - 3} kurul daha`;
+      const id = kisa(grupAnahtari);
+      const gorselHaberi = { ...h, institution: kurum, tags: ['Bilirkişi & Uzlaştırmacı'] };
+      return {
+        anahtar: `bbk:${id}`,
+        tur: 'gonderi',
+        ad: `${h.date}-bbk-${id}`,
+        olustur: () => G.personelHaberiGonderisi(gorselHaberi),
+        aciklama: `${kurum} — ${h.title}\n\nYayın tarihi: ${G.tarihTR(h.date)}\n${kurumlarMetni ? `Yayımlayan kurullar: ${kurumlarMetni}\n\n` : ''}Resmî bağlantılar ve 18 bölge kurulunun tüm duyuruları için profildeki 657.com.tr/kurum-haberleri/bbk/ bağlantısına bakın.\n\n#bilirkişilik #bilirkişi #BBK #adaletbakanlığı #657`,
+      };
+    });
+}
+
 // ---------- 11) Özel günler, millî/dinî bayramlar (arefe) ve anma günleri (09:00) ----------
 function pazarGunu(y, m, sira) { const ilk = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); return 1 + (7 - ilk) % 7 + 7 * (sira - 1); }
 const trBaslik = s => String(s).toLocaleLowerCase('tr-TR').replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase('tr-TR'));
@@ -355,18 +395,23 @@ try {
       aciklama,
     }]);
   }
+  else if (komut === 'bbk') {
+    const durum = durumOku();
+    await calistir(bbkIsleri(haberleriOku(), bugun).filter(i => !durum.yayinlanan.includes(i.anahtar)));
+  }
   else if (komut === 'tohumla') {
     const v = await hikayeVerisi(), d = durumOku();
     for (const i of enflasyonIsleri(v, bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
     for (const i of hikayeDegisiklikIsleri(v, bugun, simdi, sayaclariOku())) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
     for (const i of personelIsleri(haberleriOku(), bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
+    for (const i of bbkIsleri(haberleriOku(), bugun)) if (!d.yayinlanan.includes(i.anahtar)) d.yayinlanan.push(i.anahtar);
     durumYaz(d); console.log('Mevcut beklenti, veri, hikâye ve personel haberleri paylaşıldı sayıldı.');
   } else if (komut === 'onizleme') {
     const v = await hikayeVerisi(), k = arg || 'local-inceleme/ig-otomasyon';
     mkdirSync(join(KOK, k), { recursive: true });
-    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun), ...personelIsleri(haberleriOku(), bugun),
+    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun), ...personelIsleri(haberleriOku(), bugun), ...bbkIsleri(haberleriOku(), bugun),
       { ad: 'hesap-bedelli', olustur: () => G.bedelliHikayesi(v, bugun) }, { ad: 'hesap-kira', olustur: () => G.kiraHikayesi(v, bugun) }, { ad: 'hesap-zabit', olustur: () => G.zabitHikayesi(v, bugun) }];
     for (const i of tum) { writeFileSync(join(KOK, k, `${i.ad}.jpg`), await i.olustur()); console.log('Yazıldı:', join(k, `${i.ad}.jpg`)); }
-  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | personel | tohumla | onizleme <klasör>'); process.exitCode = 1; }
+  } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | personel | bbk | tohumla | onizleme <klasör>'); process.exitCode = 1; }
 } catch (e) { console.error(e.message); process.exitCode = 1; }
 process.exit(process.exitCode ?? 0);

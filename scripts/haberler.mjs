@@ -18,6 +18,31 @@ const SAKLA_GUN = 365;
 const SAKLA_KAYNAK_BASINA = 40;
 const yayinDisi=s=>{const n=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');return !/yeniden inceleme/i.test(n)&&/kararname|atama kararlari|nakil sonuclari|atama sonuclari|sicil numara|adi soyadi/i.test(n);};
 
+export const BBK_KURULLARI = [
+  'Adana',
+  'Ankara',
+  'Antalya',
+  'Bursa',
+  'Denizli',
+  'Diyarbakır',
+  'Erzurum',
+  'Gaziantep',
+  'İstanbul',
+  'İzmir',
+  'Kayseri',
+  'Konya',
+  'Malatya',
+  'Sakarya',
+  'Samsun',
+  'Tekirdağ',
+  'Trabzon',
+  'Van',
+];
+
+const bbkAlanAdi = ad => ad.toLocaleLowerCase('tr-TR')
+  .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i')
+  .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u');
+
 export const KAYNAKLAR = [
   { ad: 'Bakanlık', url: 'https://adalet.gov.tr/arsiv?type=1&text=', ayristirici: 'ab' },
   { ad: 'Bakanlık', url: 'https://adalet.gov.tr/arsiv?type=2&text=', ayristirici: 'ab' },
@@ -27,6 +52,13 @@ export const KAYNAKLAR = [
   { ad: 'İİDB', url: 'https://iidb.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
   { ad: 'EDB', url: 'https://edb.adalet.gov.tr/TumHaberler/1', ayristirici: 'tablo' },
   { ad: 'Bilirkişilik', url: 'https://bilirkisilik.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
+  ...BBK_KURULLARI.map(ad => ({
+    ad: 'BBK',
+    kurum: `${ad} Bilirkişilik Bölge Kurulu`,
+    url: `https://${bbkAlanAdi(ad)}bbk.adalet.gov.tr/Arsiv/duyuru`,
+    ayristirici: 'hsk',
+    sinir: 60,
+  })),
   { ad: 'BİGM', url: 'https://bigm.adalet.gov.tr/Home/TumHaberler/1', ayristirici: 'tablo' },
   { ad: 'UYAP', url: 'https://uyap.gov.tr/Arsiv/yazi', ayristirici: 'hsk' },
   { ad: 'Alternatif Çözümler', url: 'https://alternatifcozumler.adalet.gov.tr/Home/Duyurular/2', ayristirici: 'duyuru-tablo' },
@@ -118,7 +150,13 @@ function kayit(baslik, href, tarih, kaynak) {
   const url = mutlak(href, kaynak.url);
   if(!url || !/^https?:/.test(url) || new URL(url).pathname==='/')return null;
   const date = tarihOku(tarih ?? '');
-  return title && url && date ? { source: kaynak.ad, date, title, url } : null;
+  return title && url && date ? {
+    source: kaynak.ad,
+    ...(kaynak.kurum ? { institution: kaynak.kurum } : {}),
+    date,
+    title,
+    url,
+  } : null;
 }
 
 // HSK sayfası küçültülmüştür (class=arsivlist gibi tırnaksız öznitelikler); ultrahtml bunları okumaz, önce tırnaklanır.
@@ -188,21 +226,22 @@ async function main() {
   const sonuc = new Map();
   let basarili = 0;
   const durumlar = [];
+  const ayniKaynak = (h, k) => h.source === k.ad && (!k.kurum || h.institution === k.kurum);
   for (const k of KAYNAKLAR) {
     try {
-      const liste = ayristir(await getir(k.url), k);
+      const liste = ayristir(await getir(k.url), k, k.sinir ?? KAYNAK_BASINA);
       if (!liste.length) throw new Error('haber bulunamadı (sayfa yapısı değişmiş olabilir)');
       liste.forEach(h => sonuc.set(h.url, h));
       // Kaynak sayfası yalnız son haberleri gösterir; önceki çalıştırmalardaki haberler düşmesin diye korunur.
-      onceki.filter(h => h.source === k.ad && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
+      onceki.filter(h => ayniKaynak(h, k) && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
       basarili++;
-      durumlar.push({kaynak:k.ad,url:k.url,basarili:true,adet:liste.length});
-      console.log(`${k.ad.padEnd(12)} ${liste.length} haber  ${k.url}`);
+      durumlar.push({kaynak:k.ad,...(k.kurum?{kurum:k.kurum}:{}),url:k.url,basarili:true,adet:liste.length});
+      console.log(`${(k.kurum ?? k.ad).padEnd(38)} ${liste.length} haber  ${k.url}`);
     } catch (e) {
-      durumlar.push({kaynak:k.ad,url:k.url,basarili:false,hata:e.message});
+      durumlar.push({kaynak:k.ad,...(k.kurum?{kurum:k.kurum}:{}),url:k.url,basarili:false,hata:e.message});
       // Okunamayan kaynağın önceki haberleri listede kalır.
-      onceki.filter(h => h.source === k.ad && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
-      console.warn(`${k.ad.padEnd(12)} OKUNAMADI: ${e.message}`);
+      onceki.filter(h => ayniKaynak(h, k) && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
+      console.warn(`${(k.kurum ?? k.ad).padEnd(38)} OKUNAMADI: ${e.message}`);
     }
   }
   try{
@@ -220,7 +259,13 @@ async function main() {
   const sirali = [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih).sort((a, b) => b.date.localeCompare(a.date) || (a.institution??a.source).localeCompare(b.institution??b.source, 'tr')||a.url.localeCompare(b.url));
   const sayac = new Map();
   const liste = sirali
-    .filter(h => { if (h.source === 'Personel') return true; const n = (sayac.get(h.source) ?? 0) + 1; sayac.set(h.source, n); return n <= SAKLA_KAYNAK_BASINA; })
+    .filter(h => {
+      if (h.source === 'Personel') return true;
+      const anahtar = h.source === 'BBK' ? `BBK:${h.institution}` : h.source;
+      const n = (sayac.get(anahtar) ?? 0) + 1;
+      sayac.set(anahtar, n);
+      return n <= SAKLA_KAYNAK_BASINA;
+    })
     .map(h => {
       const { personel, tags } = personelEtiketle(h.title, h.source);
       return { ...h, ...(personel ? { personel: true } : {}), ...(tags.length ? { tags } : {}) };

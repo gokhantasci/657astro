@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-10T20:13:41.038Z",
+ "kontrolTarihi": "2026-12-10T22:43:08.447Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -50,6 +50,132 @@
    "adet": 20
   },
   {
+   "kaynak": "BBK",
+   "kurum": "Adana Bilirkişilik Bölge Kurulu",
+   "url": "https://adanabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Ankara Bilirkişilik Bölge Kurulu",
+   "url": "https://ankarabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 30
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Antalya Bilirkişilik Bölge Kurulu",
+   "url": "https://antalyabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Bursa Bilirkişilik Bölge Kurulu",
+   "url": "https://bursabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Denizli Bilirkişilik Bölge Kurulu",
+   "url": "https://denizlibbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 21
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Diyarbakır Bilirkişilik Bölge Kurulu",
+   "url": "https://diyarbakirbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Erzurum Bilirkişilik Bölge Kurulu",
+   "url": "https://erzurumbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Gaziantep Bilirkişilik Bölge Kurulu",
+   "url": "https://gaziantepbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "İstanbul Bilirkişilik Bölge Kurulu",
+   "url": "https://istanbulbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "İzmir Bilirkişilik Bölge Kurulu",
+   "url": "https://izmirbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Kayseri Bilirkişilik Bölge Kurulu",
+   "url": "https://kayseribbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 45
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Konya Bilirkişilik Bölge Kurulu",
+   "url": "https://konyabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Malatya Bilirkişilik Bölge Kurulu",
+   "url": "https://malatyabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 1
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Sakarya Bilirkişilik Bölge Kurulu",
+   "url": "https://sakaryabbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Samsun Bilirkişilik Bölge Kurulu",
+   "url": "https://samsunbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "url": "https://tekirdagbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 12
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Trabzon Bilirkişilik Bölge Kurulu",
+   "url": "https://trabzonbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 38
+  },
+  {
+   "kaynak": "BBK",
+   "kurum": "Van Bilirkişilik Bölge Kurulu",
+   "url": "https://vanbbk.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 50
+  },
+  {
    "kaynak": "BİGM",
    "url": "https://bigm.adalet.gov.tr/Home/TumHaberler/1",
    "basarili": true,
@@ -76,98 +202,98 @@
   {
    "kaynak": "CİGM",
    "url": "https://cigm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "HİGM",
    "url": "https://higm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "MGM",
    "url": "https://mgm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2
   },
   {
    "kaynak": "Adli Sicil",
    "url": "https://adlisicil.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "DİABGM",
    "url": "https://diabgm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "HHGM",
    "url": "https://hhgm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "SGB",
    "url": "https://sgb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "İNHAK",
    "url": "https://inhak.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "DHDB",
    "url": "https://dhdb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "Mağdur",
    "url": "https://magdur.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "ADSP",
    "url": "https://adsp.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12
   },
   {
    "kaynak": "İç Denetim",
    "url": "https://icdenetim.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6
   },
   {
    "kaynak": "İYDB",
    "url": "https://iydb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "İYDB",
    "url": "https://iydb.adalet.gov.tr/Home/TumHaberler/3",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "Basın",
    "url": "https://basin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "ADB",
    "url": "https://adb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "ATK",
@@ -217,19 +343,20 @@
    "kurum": "ADANA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://adanabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 45,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ADANA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://adanabim.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": false,
-   "adet": 2,
-   "taranan": 43,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "url": "https://adanabim.adalet.gov.tr/Arsiv/tumu",
+   "basarili": true,
+   "adet": 3,
+   "taranan": 78,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -296,8 +423,10 @@
    "kurum": "ALANYA ADLİYESİ",
    "tur": "acm",
    "url": "https://alanya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 16,
+   "taranan": 98,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -346,7 +475,7 @@
    "url": "https://ankarabati.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 17,
-   "taranan": 150,
+   "taranan": 149,
    "sayfa": 3
   },
   {
@@ -354,16 +483,20 @@
    "kurum": "ANKARA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://ankarabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 148,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "ANKARA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://ankarabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 3,
+   "taranan": 198,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
@@ -380,16 +513,20 @@
    "kurum": "ANTALYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://antalyabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 59,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ANTALYA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://antalyabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 18,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -456,87 +593,90 @@
    "kurum": "BANDIRMA ADLİYESİ",
    "tur": "acm",
    "url": "https://bandirma.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
+   "basarili": true,
    "adet": 17,
-   "taranan": 36,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 41,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BARTIN ADLİYESİ",
    "tur": "acm",
    "url": "https://bartin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 70,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BATMAN ADLİYESİ",
    "tur": "acm",
    "url": "https://batman.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
+   "basarili": true,
    "adet": 15,
-   "taranan": 42,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BAYBURT ADLİYESİ",
    "tur": "acm",
    "url": "https://bayburt.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 91,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BERGAMA ADLİYESİ",
    "tur": "acm",
    "url": "https://bergama.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
+   "basarili": true,
    "adet": 5,
-   "taranan": 48,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 90,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BEYŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://beysehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 17,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "BİGA ADLİYESİ",
    "tur": "acm",
    "url": "https://biga.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 24,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "BİLECİK ADLİYESİ",
    "tur": "acm",
    "url": "https://bilecik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
+   "basarili": true,
    "adet": 19,
-   "taranan": 40,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 63,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BİNGÖL ADLİYESİ",
    "tur": "acm",
-   "url": "https://bingol.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": false,
+   "url": "https://bingol.adalet.gov.tr/Arsiv/tumu",
+   "basarili": true,
    "adet": 7,
-   "taranan": 42,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 130,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
@@ -553,187 +693,229 @@
    "kurum": "BİSMİL ADLİYESİ",
    "tur": "acm",
    "url": "https://bismil.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 35,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "BİTLİS ADLİYESİ",
    "tur": "acm",
    "url": "https://bitlis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 85,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BODRUM ADLİYESİ",
    "tur": "acm",
    "url": "https://bodrum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 87,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BOĞAZLIYAN ADLİYESİ",
    "tur": "acm",
    "url": "https://bogazliyan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 11,
+   "taranan": 70,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BOLU ADLİYESİ",
    "tur": "acm",
    "url": "https://bolu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 21,
+   "taranan": 83,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BOLVADİN ADLİYESİ",
    "tur": "acm",
    "url": "https://bolvadin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20,
+   "taranan": 82,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BOYABAT ADLİYESİ",
    "tur": "acm",
    "url": "https://boyabat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 92,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BURDUR ADLİYESİ",
    "tur": "acm",
    "url": "https://burdur.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 93,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BURHANİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://burhaniye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 72,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BURSA ADLİYESİ",
    "tur": "acm",
    "url": "https://bursa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20,
+   "taranan": 42,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BURSA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://bursabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 69,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BURSA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://bursabim.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://bursabim.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 4,
-   "taranan": 11,
-   "sayfa": 1
+   "adet": 10,
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "CEYHAN ADLİYESİ",
    "tur": "acm",
    "url": "https://ceyhan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 81,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "CİZRE ADLİYESİ",
    "tur": "acm",
    "url": "https://cizre.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 87,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇANAKKALE ADLİYESİ",
    "tur": "acm",
    "url": "https://canakkale.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 131,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇANKIRI ADLİYESİ",
    "tur": "acm",
    "url": "https://cankiri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 148,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇARŞAMBA ADLİYESİ",
    "tur": "acm",
    "url": "https://carsamba.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 92,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇERKEZKÖY ADLİYESİ",
    "tur": "acm",
    "url": "https://cerkezkoy.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 55,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇEŞME ADLİYESİ",
    "tur": "acm",
    "url": "https://cesme.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 66,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇORLU ADLİYESİ",
    "tur": "acm",
    "url": "https://corlu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 71,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇORUM ADLİYESİ",
    "tur": "acm",
    "url": "https://corum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 84,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "DENİZLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://denizli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 19,
+   "taranan": 178,
+   "sayfa": 6
   },
   {
    "kaynak": "Personel",
    "kurum": "DENİZLİ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
-   "url": "https://denizlibam.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://denizlibam.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 2,
-   "taranan": 10,
+   "taranan": 18,
    "sayfa": 1
   },
   {
@@ -741,161 +923,199 @@
    "kurum": "DEVELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://develi.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 3,
+   "taranan": 82,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "DİNAR ADLİYESİ",
    "tur": "acm",
    "url": "https://dinar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 99,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR ADLİYESİ",
    "tur": "acm",
    "url": "https://diyarbakir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 31,
+   "taranan": 142,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://diyarbakirbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 70,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://diyarbakirbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 45,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "DOĞUBAYAZIT ADLİYESİ",
    "tur": "acm",
    "url": "https://dogubayazit.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 50,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "DÖRTYOL ADLİYESİ",
    "tur": "acm",
    "url": "https://dortyol.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 67,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "DÜZCE ADLİYESİ",
    "tur": "acm",
    "url": "https://duzce.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 95,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "EDİRNE ADLİYESİ",
    "tur": "acm",
    "url": "https://edirne.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 28,
+   "taranan": 142,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "ELAZIĞ ADLİYESİ",
    "tur": "acm",
    "url": "https://elazig.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 100,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ELBİSTAN ADLİYESİ",
    "tur": "acm",
    "url": "https://elbistan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 85,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ELMALI ADLİYESİ",
    "tur": "acm",
    "url": "https://elmali.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 80,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ERBAA ADLİYESİ",
    "tur": "acm",
    "url": "https://erbaa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 32,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "ERCİŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://ercis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 89,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "EREĞLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://eregli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 126,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "ERGANİ ADLİYESİ",
    "tur": "acm",
    "url": "https://ergani.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 62,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ERMENEK ADLİYESİ",
    "tur": "acm",
    "url": "https://ermenek.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 59,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZİNCAN ADLİYESİ",
    "tur": "acm",
    "url": "https://erzincan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 89,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZURUM ADLİYESİ",
    "tur": "acm",
    "url": "https://erzurum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20,
+   "taranan": 178,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZURUM BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
-   "url": "https://erzurumbam.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://erzurumbam.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 0,
-   "taranan": 11,
+   "taranan": 42,
    "sayfa": 1
   },
   {
@@ -903,523 +1123,650 @@
    "kurum": "ERZURUM BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://erzurumbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 3,
+   "taranan": 55,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ESKİŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://eskisehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 40,
+   "taranan": 149,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "FATSA ADLİYESİ",
    "tur": "acm",
    "url": "https://fatsa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 107,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "FETHİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://fethiye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 80,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP ADLİYESİ",
    "tur": "acm",
    "url": "https://gaziantep.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 19,
+   "taranan": 143,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://gaziantepbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 21,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://gaziantepbim.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": false,
-   "adet": 4,
-   "taranan": 47,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "url": "https://gaziantepbim.adalet.gov.tr/Arsiv/tumu",
+   "basarili": true,
+   "adet": 5,
+   "taranan": 96,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİOSMANPAŞA ADLİYESİ",
    "tur": "acm",
    "url": "https://gaziosmanpasa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 30,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "GEBZE ADLİYESİ",
    "tur": "acm",
    "url": "https://gebze.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 100,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "GEMLİK ADLİYESİ",
    "tur": "acm",
    "url": "https://gemlik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 32,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "GİRESUN ADLİYESİ",
    "tur": "acm",
    "url": "https://giresun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 115,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "GÜMÜŞHANE ADLİYESİ",
    "tur": "acm",
    "url": "https://gumushane.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 74,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "HAKKARİ ADLİYESİ",
    "tur": "acm",
    "url": "https://hakkari.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 86,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "HATAY ADLİYESİ",
    "tur": "acm",
    "url": "https://hatay.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 21,
+   "taranan": 123,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "HINIS ADLİYESİ",
    "tur": "acm",
    "url": "https://hinis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 68,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "IĞDIR ADLİYESİ",
    "tur": "acm",
    "url": "https://igdir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 26,
+   "taranan": 94,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ISPARTA ADLİYESİ",
    "tur": "acm",
    "url": "https://isparta.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 19,
+   "taranan": 66,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İNEBOLU ADLİYESİ",
    "tur": "acm",
    "url": "https://inebolu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 34,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İNEGÖL ADLİYESİ",
    "tur": "acm",
    "url": "https://inegol.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İSKENDERUN ADLİYESİ",
    "tur": "acm",
    "url": "https://iskenderun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 71,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İSLAHİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://islahiye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 83,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL ADLİYESİ",
    "tur": "acm",
    "url": "https://istanbul.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 24,
+   "taranan": 215,
+   "sayfa": 5
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL ANADOLU ADALET SARAYI",
    "tur": "acm",
    "url": "https://istanbulanadolu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 23,
+   "taranan": 245,
+   "sayfa": 5
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://istanbulbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 99,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://istanbulbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 198,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "İZMİR ADLİYESİ",
    "tur": "acm",
    "url": "https://izmir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 216,
+   "sayfa": 6
   },
   {
    "kaynak": "Personel",
    "kurum": "İZMİR BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://izmirbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 78,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "İZMİR BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://izmirbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 100,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KADİRLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kadirli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 81,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KAHRAMANMARAŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://kahramanmaras.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 95,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "KAHTA ADLİYESİ",
    "tur": "acm",
    "url": "https://kahta.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 17,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "KARABÜK ADLİYESİ",
    "tur": "acm",
    "url": "https://karabuk.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 100,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KARADENİZ EREĞLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://karadenizeregli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 107,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "KARAMAN ADLİYESİ",
    "tur": "acm",
    "url": "https://karaman.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 77,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KARS ADLİYESİ",
    "tur": "acm",
    "url": "https://kars.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 29,
+   "taranan": 89,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KARŞIYAKA ADLİYESİ",
    "tur": "acm",
    "url": "https://karsiyaka.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 90,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KASTAMONU ADLİYESİ",
    "tur": "acm",
    "url": "https://kastamonu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 21,
+   "taranan": 77,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kayseri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 35,
+   "taranan": 189,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://kayseribam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 1,
+   "taranan": 80,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://kayseribim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 22,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "KEŞAN ADLİYESİ",
    "tur": "acm",
    "url": "https://kesan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 49,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRIKHAN ADLİYESİ",
    "tur": "acm",
    "url": "https://kirikhan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 77,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRIKKALE ADLİYESİ",
    "tur": "acm",
    "url": "https://kirikkale.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 16,
+   "taranan": 75,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRKLARELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kirklareli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20,
+   "taranan": 99,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://kirsehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 85,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KİLİS ADLİYESİ",
    "tur": "acm",
    "url": "https://kilis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 92,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KOCAELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kocaeli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 190,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "KONYA ADLİYESİ",
    "tur": "acm",
    "url": "https://konya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 54,
+   "taranan": 143,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "KONYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://konyabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 44,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KONYA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://konyabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 3,
+   "taranan": 90,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KOZAN ADLİYESİ",
    "tur": "acm",
    "url": "https://kozan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 86,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KÜÇÜKÇEKMECE ADLİYESİ",
    "tur": "acm",
    "url": "https://kucukcekmece.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 49,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "KÜTAHYA ADLİYESİ",
    "tur": "acm",
    "url": "https://kutahya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 94,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "LÜLEBURGAZ ADLİYESİ",
    "tur": "acm",
    "url": "https://luleburgaz.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 26,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "MALATYA ADLİYESİ",
    "tur": "acm",
    "url": "https://malatya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 96,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MALATYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://malatyabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 13,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "MANAVGAT ADLİYESİ",
    "tur": "acm",
    "url": "https://manavgat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 62,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MANİSA ADLİYESİ",
    "tur": "acm",
    "url": "https://manisa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 96,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MARDİN ADLİYESİ",
    "tur": "acm",
    "url": "https://mardin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 23,
+   "taranan": 83,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MENEMEN ADLİYESİ",
    "tur": "acm",
    "url": "https://menemen.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 11,
+   "taranan": 23,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "MERSİN ADLİYESİ",
    "tur": "acm",
    "url": "https://mersin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 93,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MERZİFON ADLİYESİ",
    "tur": "acm",
    "url": "https://merzifon.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 34,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "MİDYAT ADLİYESİ",
    "tur": "acm",
    "url": "https://midyat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 73,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MİLAS ADLİYESİ",
    "tur": "acm",
    "url": "https://milas.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 62,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "MUĞLA ADLİYESİ",
    "tur": "acm",
    "url": "https://mugla.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 19,
+   "taranan": 82,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -1427,8 +1774,8 @@
    "tur": "acm",
    "url": "https://mustafakemalpasa.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 5,
-   "taranan": 24,
+   "adet": 6,
+   "taranan": 25,
    "sayfa": 1
   },
   {
@@ -1436,473 +1783,596 @@
    "kurum": "MUŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://mus.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 55,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "NAZİLLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://nazilli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 84,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "NEVŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://nevsehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 88,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "NİĞDE ADLİYESİ",
    "tur": "acm",
    "url": "https://nigde.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 23,
+   "taranan": 95,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "NİZİP ADLİYESİ",
    "tur": "acm",
    "url": "https://nizip.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 71,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "OLTU ADLİYESİ",
    "tur": "acm",
    "url": "https://oltu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 15,
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ORDU ADLİYESİ",
    "tur": "acm",
    "url": "https://ordu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 89,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ORTACA ADLİYESİ",
    "tur": "acm",
    "url": "https://ortaca.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 1,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "OSMANİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://osmaniye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 11,
+   "taranan": 194,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "ÖDEMİŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://odemis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 54,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "PATNOS ADLİYESİ",
    "tur": "acm",
    "url": "https://patnos.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 87,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "POLATLI ADLİYESİ",
    "tur": "acm",
    "url": "https://polatli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 3,
+   "taranan": 41,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "REYHANLI ADLİYESİ",
    "tur": "acm",
    "url": "https://reyhanli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 56,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "RİZE ADLİYESİ",
    "tur": "acm",
    "url": "https://rize.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 28,
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SAKARYA ADLİYESİ",
    "tur": "acm",
    "url": "https://sakarya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 26,
+   "taranan": 129,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "SAKARYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://sakaryabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 82,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SALİHLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://salihli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 61,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SAMSUN ADLİYESİ",
    "tur": "acm",
    "url": "https://samsun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 139,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "SAMSUN BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://samsunbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
+   "basarili": true,
    "adet": 1,
-   "taranan": 49,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 181,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "SAMSUN BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://samsunbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 54,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SERİK ADLİYESİ",
    "tur": "acm",
    "url": "https://serik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 0,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "SEYDİŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://seydisehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 51,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SİİRT ADLİYESİ",
    "tur": "acm",
    "url": "https://siirt.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 24,
+   "taranan": 122,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "SİLİFKE ADLİYESİ",
    "tur": "acm",
    "url": "https://silifke.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6,
+   "taranan": 85,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SİLİVRİ ADLİYESİ",
    "tur": "acm",
    "url": "https://silivri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 82,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SİNOP ADLİYESİ",
    "tur": "acm",
    "url": "https://sinop.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 11,
+   "taranan": 84,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SİVAS ADLİYESİ",
    "tur": "acm",
    "url": "https://sivas.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 99,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SİVEREK ADLİYESİ",
    "tur": "acm",
    "url": "https://siverek.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 23,
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SOMA ADLİYESİ",
    "tur": "acm",
    "url": "https://soma.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 143,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "SÖKE ADLİYESİ",
    "tur": "acm",
    "url": "https://soke.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 9,
+   "taranan": 120,
+   "sayfa": 3
   },
   {
    "kaynak": "Personel",
    "kurum": "SUNGURLU ADLİYESİ",
    "tur": "acm",
    "url": "https://sungurlu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 71,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "SUŞEHRİ ADLİYESİ",
    "tur": "acm",
    "url": "https://susehri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 18,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "ŞANLIURFA ADLİYESİ",
    "tur": "acm",
    "url": "https://sanliurfa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 23,
+   "taranan": 71,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ŞEBİNKARAHİSAR ADLİYESİ",
    "tur": "acm",
    "url": "https://sebinkarahisar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 15,
+   "taranan": 67,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ŞIRNAK ADLİYESİ",
    "tur": "acm",
    "url": "https://sirnak.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 11,
+   "taranan": 47,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TARSUS ADLİYESİ",
    "tur": "acm",
    "url": "https://tarsus.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 32,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "TATVAN ADLİYESİ",
    "tur": "acm",
    "url": "https://tatvan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 22,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "TAVŞANLI ADLİYESİ",
    "tur": "acm",
    "url": "https://tavsanli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 90,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TEKİRDAĞ ADLİYESİ",
    "tur": "acm",
    "url": "https://tekirdag.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 58,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TEKİRDAĞ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://tekirdagbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 27,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "TOKAT ADLİYESİ",
    "tur": "acm",
    "url": "https://tokat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 17,
+   "taranan": 95,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TORBALI ADLİYESİ",
    "tur": "acm",
    "url": "https://torbali.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 70,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TRABZON ADLİYESİ",
    "tur": "acm",
    "url": "https://trabzon.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 87,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TRABZON BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://trabzonbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 56,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TUNCELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://tunceli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 88,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "TURGUTLU ADLİYESİ",
    "tur": "acm",
    "url": "https://turgutlu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 75,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "UŞAK ADLİYESİ",
    "tur": "acm",
    "url": "https://usak.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 11,
+   "taranan": 74,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ÜNYE ADLİYESİ",
    "tur": "acm",
    "url": "https://unye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 46,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "VAN ADLİYESİ",
    "tur": "acm",
    "url": "https://van.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 23,
+   "taranan": 96,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "VAN BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://vanbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
+   "basarili": true,
    "adet": 2,
-   "taranan": 31,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "taranan": 51,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "VEZİRKÖPRÜ ADLİYESİ",
    "tur": "acm",
    "url": "https://vezirkopru.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 7,
+   "taranan": 79,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "VİRANŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://viransehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 4,
+   "taranan": 68,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "YALOVA ADLİYESİ",
    "tur": "acm",
    "url": "https://yalova.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 10,
+   "taranan": 94,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "YALVAÇ ADLİYESİ",
    "tur": "acm",
    "url": "https://yalvac.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 66,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "YOZGAT ADLİYESİ",
    "tur": "acm",
    "url": "https://yozgat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 34,
+   "taranan": 95,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "YÜKSEKOVA ADLİYESİ",
    "tur": "acm",
    "url": "https://yuksekova.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 5,
+   "taranan": 65,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ZİLE ADLİYESİ",
    "tur": "acm",
    "url": "https://zile.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 22,
+   "taranan": 114,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "ZONGULDAK ADLİYESİ",
    "tur": "acm",
    "url": "https://zonguldak.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 18,
+   "taranan": 102,
+   "sayfa": 3
   }
  ],
  "haberler": [
+  {
+   "source": "Personel",
+   "institution": "MUSTAFAKEMALPAŞA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-11",
+   "title": "Adalet Bakanlığı Personel Genel Müdürlüğünün 06.06.2026 Tarihli İlanı Gereği Sözleşmeli Mübaşir ve Şoför Sözlü Sınav Sonuçlarını Gösterir İlan 10.12.2026",
+   "url": "https://mustafakemalpasa.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-sozlesmeli-mubasir-ve-s",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
   {
    "source": "Personel",
    "institution": "AKSARAY ADLİYESİ",
@@ -1971,6 +2441,12 @@
   {
    "source": "Basın",
    "date": "2026-12-10",
+   "title": "Adalet Bakanı Akın Gürlek Tihek’in 10. Kuruluş Yıl Dönümü Programına Katıldı",
+   "url": "https://basin.adalet.gov.tr/adalet-bakani-akin-gurlek-tihek-in-10-kurulus-yil-donumu-programina-katildi"
+  },
+  {
+   "source": "Basın",
+   "date": "2026-12-10",
    "title": "Çağla Tuğaltay Cinayetinde 2 Şüpheli Daha Gözaltına Alındı",
    "url": "https://basin.adalet.gov.tr/cagla-tugaltay-cinayetinde-2-supheli-daha-gozaltina-alindi"
   },
@@ -1979,6 +2455,626 @@
    "date": "2026-12-10",
    "title": "Tem Daire Başkanı Sayın Salih Gözüm Genel Müdürümüz Sayın Mehmet Murat Tuzcu’nun Konuğu Oldu",
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/tem-daire-baskani-sayin-salih-gozum-genel-mudurumuz-sayin-mehmet-murat-tuzcu-nun-konugu-oldu10122026033703"
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "GENEL MEZUNİYET SÖZLEŞMELİ MÜBAŞİR SÖZLÜ SINAVINA İLİŞKİN DUYURU",
+   "url": "https://bursa.adalet.gov.tr/genel-mezuniyet-sozlesmeli-mubasir-sozlu-sinavina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "GENEL MEZUNİYET SÖZLEŞMELİ ZABIT KÂTİPLİĞİ SÖZLÜ SINAVINA İLİŞKİN DUYURU",
+   "url": "https://bursa.adalet.gov.tr/genel-mezuniyet-sozlesmeli-zabit-k-tipligi-sozlu-sinavina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "ÖNCELİKLİ MEZUNİYET SÖZLEŞMELİ MÜBAŞİR SÖZLÜ SINAVINA İLİŞKİN DUYURU",
+   "url": "https://bursa.adalet.gov.tr/oncelikli-mezuniyet-sozlesmeli-mubasir-sozlu-sinavina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "ÖNCELİKLİ MEZUNİYET SÖZLEŞMELİ ZABIT KÂTİPLİĞİ SÖZLÜ SINAVINA İLİŞKİN DUYURU",
+   "url": "https://bursa.adalet.gov.tr/oncelikli-mezuniyet-sozlesmeli-zabit-k-tipligi-sozlu-sinavina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ HİZMETLİ SÖZLÜ SINAVINA İLİŞKİN DUYURU",
+   "url": "https://bursa.adalet.gov.tr/sozlesmeli-hizmetli-sozlu-sinavina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ SÖZLÜ SINAVINA İLİŞKİN DUYURU",
+   "url": "https://bursa.adalet.gov.tr/sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlu-sinavina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLÜ SINAV SONUCU İÇİN TIKLAYINIZ. 10.12.2026",
+   "url": "https://bursa.adalet.gov.tr/sozlu-sinav-sonucu-icin-tiklayiniz-10122026",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-10",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Tamamen Veya Kısmen Reddedilenlerin İtiraz Sonuçlarına Ve Yemine İlişkin Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/20251-bilirkisi-basvuru-ilanina-itiraz-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "GAZİANTEP ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "GAZİANTEP ADLİ YARGI İLK DERECE MAHKEMESİ ADALET KOMİSYONU BAŞKANLIĞINCA YAPILAN SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://gaziantep.adalet.gov.tr/gaziantep-adli-yargi-ilk-derece-mahkemesi-adalet-komisyonu-baskanliginca-yapilan-sozlesmeli-personel",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "HATAY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Aşçı Sınavı Nihai Başarı İlanı",
+   "url": "https://hatay.adalet.gov.tr/2026-yili-sozlesmeli-asci-sinavi-nihai-basari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "HATAY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Hizmetli Sınavı Nihai Başarı İlanı",
+   "url": "https://hatay.adalet.gov.tr/2026-yili-sozlesmeli-hizmetli-sinavi-nihai-basari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "HATAY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Koruma ve Güvenlik Görevlisi Sınavı Nihai Başarı İlanı",
+   "url": "https://hatay.adalet.gov.tr/2026-yili-sozlesmeli-koruma-ve-guvenlik-gorevlisi-sinavi-nihai-basari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "HATAY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Mübaşir Sınavı Nihai Başarı İlanı",
+   "url": "https://hatay.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sinavi-nihai-basari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "HATAY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Zabıt Katibi Sınavı Nihai Başarı İlanı",
+   "url": "https://hatay.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-sinavi-nihai-basari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KAHRAMANMARAŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ) SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://kahramanmaras.adalet.gov.tr/sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KAHRAMANMARAŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://kahramanmaras.adalet.gov.tr/sozlesmeli-koruma-ve-g%C3%BCvenlik-g%C3%B6revlisi-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KAHRAMANMARAŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ MÜBAŞİR SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://kahramanmaras.adalet.gov.tr/sozlesmeli-mubasir-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KAHRAMANMARAŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ ZABIT KÂTİPLİĞİ SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://kahramanmaras.adalet.gov.tr/sozlesmeli-zabit-k-tipligi-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KAYSERİ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Kayseri Sözleşmeli Zabıt Kâtibi, Mübaşir ve Hizmetli Sözlü Sınav Sonuçları",
+   "url": "https://kayseri.adalet.gov.tr/kayseri-sozlesmeli-zabit-k-tibi-mubasir-ve-hizmetli-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KIRKLARELİ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 YILI SÖZLEŞMELİ İCRA KÂTİBİ SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://kirklareli.adalet.gov.tr/2026_icra_katip_sonuc",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KOCAELİ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 YILI SÖZLEŞMELİ ZABIT KÂTİBİ, MÜBAŞİR, KORUMA VE GÜVENLİK GÖREVLİSİ, DESTEK PERSONELİ (ŞOFÖR),(AŞÇI),(HİZMETLİ) UNVANLARI İÇİN SÖZLÜ SINAV SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://kocaeli.adalet.gov.tr/2026-yili-sozlesmeli-zabit-k-tibi-mubasir-koruma-ve-guvenlik-gorevlisi-destek-personeli-sofor",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Adalet Bakanlığı Personel Genel Müdürlüğü Sözlü Sınav Sonuçları",
+   "url": "https://konya.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-sozlu-sinav-sonuclari_151720",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Aşçı Sözlü Sınav Sonucu Ekranı",
+   "url": "https://konya.adalet.gov.tr/asci-sozlu-sinav-sonucu-ekrani_151722",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Hizmetli Kontenjan Sözlü Sınav Sonucu Ekranı",
+   "url": "https://konya.adalet.gov.tr/hizmetli-kontenjan-sozlu-sinav-sonucu-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Mübaşir Genel Kontenjan Sözlü Sınav Sonucu Ekranı",
+   "url": "https://konya.adalet.gov.tr/mubasir-genel-kontenjan-sozlu-sinav-sonucu-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Mübaşir Öncelikli Kontenjan Sözlü Sınav Sonucu Ekranı",
+   "url": "https://konya.adalet.gov.tr/mubasir-oncelikli-kontenjan-sozlu-sinav-sonucu-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Zabıt Katibi Genel Kontenjan Sözlü Sınav Sonucu Ekranı",
+   "url": "https://konya.adalet.gov.tr/zabit-katibi-genel-kontenjan-sozlu-sinav-sonucu-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Zabıt Katibi Öncelikli Kontenjan Sözlü Sınav Sonucu Ekranı",
+   "url": "https://konya.adalet.gov.tr/zabit-katibi-oncelikli-kontenjan-sozlu-sinav-sonucu-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KÜÇÜKÇEKMECE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Sözleşmeli Personel (Zabıt Kâtibi, Mübaşir, Güvenlik Görevlisi, Teknisyen[Elektrik, İnşaat, Makine, Bilgisayar, Mobilya, Tesisat ve İklimlendirme], Şoför, Hizmetli) Alımı Nihai Başarı Sonuçları",
+   "url": "https://kucukcekmece.adalet.gov.tr/sozlesmeli-personel-zabit-k-tibi-mubasir-guvenlik-gorevlisi-teknisyen-elektrik-insaat-makine",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MANAVGAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Adalet Bakanlığı Personel Genel Müdürlüğü 2026 Personel Alımı Sözlü Mülakat Sonuçları",
+   "url": "https://manavgat.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugu-2026-personel-alimi-sozlu-mulakat-sonuclari",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MANİSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Sözleşmeli Zabıt Kâtibi, Mübaşir, Koruma ve Güvenlik Görevlisi, Destek Personeli (Hizmetli) ve Destek Personeli (Aşçı) Sözlü Sınav Sonuçları ile Adaylardan İstenilecek Belgelere İlişkin Duyuru",
+   "url": "https://manisa.adalet.gov.tr/sozlesmeli-zabit-k-tibi-mubasir-koruma-ve-guvenlik-gorevlisi-destek-personeli-hizmetli-ve-deste",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Hizmetli (Destek Personeli) Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/hizmetli-destek-personeli-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Zabıt Katibi (Genel) Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/katip-genel-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Zabıt Katibi (Öncelikli) Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/katip-oncelikli-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Koruma ve Güvenlik Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/koruma-ve-guvenlik-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Mübaşir (Genel) Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/mubasir-genel-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Mübaşir (Öncelikli) Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/mubasir-oncelikli-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Şoför Sözlü Sınav Sonucu Sorgulama Ekranı",
+   "url": "https://mardin.adalet.gov.tr/sofor-sozlu-sinav-sonucu-sorgulama-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Sözleşmeli Zabıt Katipliği Genel ve Öncelikli Kontenjanlı, Mübaşir Genel ve Öncelikli Kontenjanlı, Koruma ve Güvenlik Görevlisi, Şoför, Hizmetli Alımı Sözlü Sınav Sonuçları İlanı",
+   "url": "https://mardin.adalet.gov.tr/sozlesmeli-zabit-katipligi-genel-kontenjanli-zabit-k-tipligi-oncelikli-kontenjanli-mubasir-genel-k",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MERSİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Zabıt Katibi, Mübaşir, Hizmetli, Koruma ve Güvenlik Görevlisi ve Aşçı Sözlü Sınav Sonuç İlanı",
+   "url": "https://mersin.adalet.gov.tr/zabit-katibi-mubasir-asci-hizmetli-ve-koruma-ve-guvenlik-gorevlisi-sozlu-sinav-sonuc-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MİDYAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Midyat Adliyesi Sözleşmeli Mübaşir, Koruma ve Güvenlik Görevlisi ile Aşçı Alımı Sözlü Sınav Sonuçları İlanı",
+   "url": "https://midyat.adalet.gov.tr/midyat-adliyesi-sozlesmeli-mubasir-koruma-ve-guvenlik-gorevlisi-ile-asci-alimi-sozlu-sinav-sonuclar",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MİDYAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Midyat Adliyesi Sözleşmeli Zabıt Katipliği Sözlü Sınav Sonuçları İlanı",
+   "url": "https://midyat.adalet.gov.tr/midyat-adliyesi-sozlesmeli-zabit-katipligi-sozlu-sinav-sonuclari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MİLAS ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 YILI SÖZLEŞMELİ HİZMETLİ SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://milas.adalet.gov.tr/2026-yili-sozlesmeli-hizmetli-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MİLAS ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 YILI SÖZLEŞMELİ MÜBAŞİR SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://milas.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MİLAS ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 YILI SÖZLEŞMELİ ŞOFÖR SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://milas.adalet.gov.tr/2026-yili-sozlesmeli-sofor-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MİLAS ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 YILI SÖZLEŞMELİ ZABIT KATİBİ SÖZLÜ SINAV SONUÇLARI",
+   "url": "https://milas.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katibi-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MUSTAFAKEMALPAŞA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Adalet Bakanlığı Personel Genel Müdürlüğünün 06.06.2026 Tarihli İlanı Gereği Sözleşmeli Zabıt Katipliği Sözlü Sınav Sonuçlarını Gösterir İlan 10.12.2026",
+   "url": "https://mustafakemalpasa.adalet.gov.tr/adalet-bakanligi-personel-genel-mudurlugunun-06062026-tarihli-ilani-geregi-sozlesmeli-zabit-katipl",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
   },
   {
    "source": "Personel",
@@ -1991,6 +3087,418 @@
    "tags": [
     "Sınav & Mülakat",
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Niğde Adalet Komisyonu Başkanlığı Sözleşmeli Mübaşir Alımı Sözlü Sınav Sorgu Ekranı",
+   "url": "https://nigde.adalet.gov.tr/2026-yili-nigde-adalet-komisyonu-baskanligi-personel-genel-mudurlugu-sozlesmeli-mubasir-sozlu-sinav",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Niğde Adalet Komisyonu Başkanlığı Personel Genel Müdürlüğü Sözleşmeli Personel Alımları (Zabıt Katibi, Mübaşir, Hizmetli, Aşçı, Şoför) Sözlü Sınav Sonuçları",
+   "url": "https://nigde.adalet.gov.tr/2026-yili-nigde-adalet-komisyonu-baskanligi-personel-genel-mudurlugu-sozlesmeli-personel-alimlari-z",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Niğde Adalet Komisyonu Başkanlığı Sözleşmeli Zabıt Katibi Alımı Sözlü Sınav Sorgu Ekranı",
+   "url": "https://nigde.adalet.gov.tr/2026-yili-nigde-adalet-komisyonu-baskanligi-personel-genel-mudurlugu-sozlesmeli-zabit-katibi-sozlu-s",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Niğde Adalet Komisyonu Başkanlığı Sözleşmeli Aşçı Alımı Sözlü Sınav Sorgu Ekranı",
+   "url": "https://nigde.adalet.gov.tr/2026-yili-nigde-adalet-komisyonu-baskanligi-sozlesmeli-asci-alimi-sozlu-sinav-sorgu-ekrani",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Niğde Adalet Komisyonu Başkanlığı Sözleşmeli Hizmetli Alımı Sözlü Sınav Sorgu Ekranı",
+   "url": "https://nigde.adalet.gov.tr/2026-yili-nigde-adalet-komisyonu-baskanligi-sozlesmeli-hizmetli-alimi-sozlu-sinav-sorgu-ekrani",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Niğde Adalet Komisyonu Başkanlığı Sözleşmeli Şoför Alımı Sözlü Sınav Sorgu Ekranı",
+   "url": "https://nigde.adalet.gov.tr/2026-yili-nigde-adalet-komisyonu-baskanligi-sozlesmeli-sofor-alimi-sozlu-sinav-sorgu-ekrani",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİZİP ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Sözleşmeli Destek Personeli (Hizmetli) Sözlü Sınav Sonuç İlanı",
+   "url": "https://nizip.adalet.gov.tr/sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonuc-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİZİP ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Sözleşmeli Mübaşirlik Sözlü Sınav Sonuç İlanı",
+   "url": "https://nizip.adalet.gov.tr/sozlesmeli-mubasirlik-sozlu-sinav-sonuc-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİZİP ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Sözleşmeli Zabıt Kâtipliği Sözlü Sınav Sonuç İlanı",
+   "url": "https://nizip.adalet.gov.tr/sozlesmeli-zabit-k-tipligi-sozlu-sinav-sonuc-ilani_148977",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "OSMANİYE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Zabıt Katibi, Mübaşir, Hizmetli Sözlü Sınav Sonuç Duyurusu",
+   "url": "https://osmaniye.adalet.gov.tr/2026-zabit-katibi-mubasir-hizmetli-sozlu-sinav-sonuc-duyurusu",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "ÖDEMİŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ ZABIT KATİBİ, MÜBAŞİR, HİZMETLİ VE ŞOFÖR SINAVLARINA DAİR NİHAİ BAŞARI LİSTELERİNE İLİŞKİN DUYURU",
+   "url": "https://odemis.adalet.gov.tr/sozlesmeli-zabit-katibi-mubasir-hizmetli-ve-sofor-sinavlarina-dair-nihai-basari-listelerine-iliski",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "PATNOS ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "SÖZLEŞMELİ ZABIT KATİPLİĞİ, SÖZLEŞMELİ MÜBAŞİRLİK VE SÖZLEŞMELİ ŞOFÖR SINAV SONUÇLARI",
+   "url": "https://patnos.adalet.gov.tr/sozlesmeli-zabit-katipligi-sozlesmeli-mubasirlik-ve-sozlesmeli-sofor-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "REYHANLI ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Destek Personeli (Şoför) Sözlü Sınav Sonuçları",
+   "url": "https://reyhanli.adalet.gov.tr/2026-yili-sozlesmeli-destek-personeli-sofor-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "REYHANLI ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Koruma ve Güvenlik Görevlisi Sözlü Sınav Sonuçları",
+   "url": "https://reyhanli.adalet.gov.tr/2026-yili-sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "REYHANLI ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Mübaşir Sözlü Sınav Sonuçları",
+   "url": "https://reyhanli.adalet.gov.tr/2026-yili-sozlesmeli-mubasir-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "REYHANLI ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "2026 Yılı Sözleşmeli Zabıt Kâtibi Sözlü Sınav Sonuçları",
+   "url": "https://reyhanli.adalet.gov.tr/2026-yili-sozlesmeli-zabit-k-tibi-sozlu-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Destek Personeli (Aşçı) Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-destek-personeli-asci-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Destek Personeli (Hizmetli) Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Destek Personeli (Şoför) Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-destek-personeli-sofor-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Koruma ve Güvenlik Görevlisi Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Mübaşir (Genel Mezuniyet) Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-mubasir-genel-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Mübaşir (Öncelikli Mezuniyet) Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-mubasir-oncelikli-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Teknisyen (İnşaat) Sözlü Sınavına Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-teknisyen-insaat-sozlu-sinavina-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Teknisyen (Tesisat ve İklimlendirme) Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-teknisyen-tesisat-ve-iklimlendirme-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Zabıt Katibi (Genel Mezuniyet) Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-zabit-katibi-genel-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "PGM - Sözleşmeli Zabıt Katibi (Öncelikli Mezuniyet) Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/pgm-sozlesmeli-zabit-katibi-oncelikli-mezuniyet-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "TEKİRDAĞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Tekirdağ Adalet Komisyonu Başkanlığınca Yapılan Sözleşmeli İcra Katibi Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://tekirdag.adalet.gov.tr/tekirdag-adalet-komisyonu-baskanliginca-yapilan-sozlesmeli-icra-katibi-sozlu-sinav-sonuclarina-ilisk",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "YOZGAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Yozgat Sözleşmeli Aşçı Alımı Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://yozgat.adalet.gov.tr/yozgat-sozlesmeli-asci-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "YOZGAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Yozgat Sözleşmeli Hizmetli Alımı Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://yozgat.adalet.gov.tr/yozgat-sozlesmeli-hizmetli-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "YOZGAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Yozgat Sözleşmeli Mübaşirlik Genel Mezuniyet Kontenjanı Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://yozgat.adalet.gov.tr/yozgat-sozlesmeli-mubasirlik-genel-mezuniyet-kontenjani-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "YOZGAT ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-10",
+   "title": "Yozgat Sözleşmeli Zabıt Katipliği Sözlü Sınavına İlişkin Duyuru",
+   "url": "https://yozgat.adalet.gov.tr/yozgat-sozlesmeli-zabit-katipligi-sozlu-sinavina-iliskin-duyuru-adalet-bakanligi-personel-genel-mu",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
    ]
   },
   {
@@ -2014,6 +3522,12 @@
   {
    "source": "Basın",
    "date": "2026-12-09",
+   "title": "Bakan Gürlek Eski Adalet Bakanı Bekir Bozdağ’ın Cenaze Törenine Katıldı",
+   "url": "https://basin.adalet.gov.tr/bakan-gurlek-eski-adalet-bakani-bekir-bozdag-in-cenaze-torenine-katildi"
+  },
+  {
+   "source": "Basın",
+   "date": "2026-12-09",
    "title": "Çağla Tuğaltay Cinayeti Soruşturmasında Önemli Aşama",
    "url": "https://basin.adalet.gov.tr/cagla-tugaltay-cinayeti-sorusturmasinda-onemli-asama"
   },
@@ -2022,6 +3536,16 @@
    "date": "2026-12-09",
    "title": "Dost Ve Kardeş Ülke Azerbaycan Heyetini Genel Müdürlüğümüzde Ağırladık",
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/azerbaycan-heyetinden-genel-mudurlugumuze-ziyaret09122026042016"
+  },
+  {
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-09",
+   "title": "2026 Yılı Güncel Bilirkişi Listesi Yayımlanmıştır",
+   "url": "https://rayp.adalet.gov.tr/resimler/666/dosya/guncel-bilirkisi-listesi-duzenlenmis-0712202609-12-202610-21-am.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "Personel",
@@ -3460,6 +4984,18 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "Ankara Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-07",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçlarına Karşı Yapılan İtirazların Değerlendirme Sürecine İlişkin Duyuru",
+   "url": "https://ankarabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-sonuclarina-karsi-yapilan-itirazlarin-degerlendirme-surecine-iliskin",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "ANTALYA ADLİYESİ",
    "institutionType": "acm",
@@ -3892,6 +5428,18 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-07",
+   "title": "Özel Hukuk Tüzel Kişilerin Bilirkişilik Başvurusu Sonuçlarına İlişkin Duyuru",
+   "url": "https://istanbulbbk.adalet.gov.tr/ozel-hukuk-tuzel-kisilerin-bilirkisilik-basvurusu-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "KARS ADLİYESİ",
    "institutionType": "acm",
@@ -3982,6 +5530,18 @@
    "tags": [
     "Sınav & Mülakat",
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Konya Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-07",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Tamamen veya Kısmen Reddedilenlerin İtiraz Sonuçlarına ve Yemine İlişkin Duyuru",
+   "url": "https://konyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-itiraz-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -5993,6 +7553,16 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-02",
+   "title": "Bölge Bilirkişi Listesine İlişkin Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/bolge-bilirkisi-listesine-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "TOKAT ADLİYESİ",
    "institutionType": "acm",
@@ -6054,6 +7624,16 @@
    "personel": true,
    "tags": [
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-01",
+   "title": "2025 Yılı Bilirkişilik Başvurularına Karşı Yapılan İtirazların Değerlendirme Sürecine İlişkin Duyuru",
+   "url": "https://antalyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurularina-karsi-yapilan-itirazlarin-degerlendirme-surecine-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -6159,6 +7739,28 @@
    "personel": true,
    "tags": [
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-01",
+   "title": "Bölge Bilirkişi Listesine İlişkin Duyuru",
+   "url": "https://istanbulbbk.adalet.gov.tr/bolge-bilirkisi-listesine-iliskin-duyuru_150623",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Kayseri Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-01",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçlarına Yapılan İtirazlara İlişkin Duyuru",
+   "url": "https://kayseribbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-sonuclarina-yapilan-itirazlara-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -7244,6 +8846,18 @@
    "personel": true,
    "tags": [
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-27",
+   "title": "2026 Yılı Bilirkişilik Başvuruları Tamamen Veya Kısmen Reddedilenlerin İtiraz Sonuçlarına Ve Yemine İlişkin Duyuru",
+   "url": "https://denizlibbk.adalet.gov.tr/2026-yili-bilirkisilik-basvurulari-tamamen-veya-kismen-reddedilenlerin-itiraz-sonuclarina-ve-yemine",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -8851,15 +10465,6 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/genel-mudurumuz-sayin-mehmet-murat-tuzcu-ozbekistan-da-gerceklestirilen-adli-bilisim-kriminal-inceleme-ve-yapay-zekan-toplantisina-katildi24112026103624"
   },
   {
-   "source": "Bilirkişilik",
-   "date": "2026-11-24",
-   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
-   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/bilirkisilik-kanununun-10-yili-sempozyumu25112026035929",
-   "tags": [
-    "Bilirkişi & Uzlaştırmacı"
-   ]
-  },
-  {
    "source": "Personel",
    "institution": "BİTLİS ADLİYESİ",
    "institutionType": "acm",
@@ -8898,6 +10503,16 @@
     "Sınav & Mülakat",
     "Sonuç & İlan",
     "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-24",
+   "title": "2026 Yılı Bilirkişi Listesi",
+   "url": "https://rayp.adalet.gov.tr/resimler/491/dosya/bilirkisi-bolge-listesi-2026-224-11-202611-41-am.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -8991,6 +10606,15 @@
     "Personel Alımı",
     "Sınav & Mülakat",
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "HİGM",
+   "date": "2026-11-24",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/bilirkisilik-kanununun-10-yili-sempozyumu25112026035929",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -11322,6 +12946,16 @@
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/isyurtlari-kurumu-baskani-ozkan-nazli-kocaeli-acik-ceza-infaz-kurumu-isyurdu-mudurlugunu-ziyaret-etti"
   },
   {
+   "source": "BBK",
+   "institution": "İzmir Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-13",
+   "title": "Bilirkişilik Sicil ve Liste Kayıtlarının Güncellenmesine İlişkin Duyuru",
+   "url": "https://izmirbbk.adalet.gov.tr/bilirkisilik-sicil-ve-liste-kayitlarinin-guncellenmesine-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "KOZAN ADLİYESİ",
    "institutionType": "acm",
@@ -11450,6 +13084,16 @@
     "Sınav & Mülakat",
     "Hâkim & Savcı",
     "Eğitim & Staj"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Trabzon Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-13",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Tamamen Veya Kısmen Red Edilenlerin İtirazlarına İlişkin Duyuru",
+   "url": "https://trabzonbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-tamamen-veya-kismen-red-edilenlerin-itirazlarina-iliskin-duyuru_148660",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -11692,6 +13336,16 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "Ankara Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-09",
+   "title": "2026 Yılı Bilirkişi Listesi Yayımlanmıştır.",
+   "url": "https://ankarabbk.adalet.gov.tr/2026-yili-bilirkisi-listesi-yayinlanmistir",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Bakanlık",
    "date": "2026-11-09",
    "title": "Adalet Bakanı Akın Gürlek, TBMM Plan Ve Bütçe Komisyonunda Bakanlığın 2027 Yılı Bütçesine İlişkin Sunum Yaptı",
@@ -11814,6 +13468,26 @@
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/ankara-bolge-idare-mahkemesi-baskani-cemil-hulusi-parlak-tan-isyurtlari-kurumu-baskani-ozkan-nazli-ya-ziyaret"
   },
   {
+   "source": "BBK",
+   "institution": "İzmir Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-09",
+   "title": "2026 Yılı Bilirkişi Listesi",
+   "url": "https://rayp.adalet.gov.tr/resimler/495/dosya/izmir-bbk-guncel-liste-2011202620-11-20264-55-pm.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Samsun Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-09",
+   "title": "Samsun Bilirkişilik Bölge Kuruluna Ait Bilirkişi Listesi",
+   "url": "https://rayp.adalet.gov.tr/resimler/496/dosya/liste808-12-20263-44-pm.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "UYAP",
    "date": "2026-11-09",
    "title": "Yeni UDF Web Editör İle Tanışın!",
@@ -11826,10 +13500,30 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/pakistan-da-duzenlenen-yapay-zek-programina-katildik07112026014622"
   },
   {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-07",
+   "title": "Güncel Bilirkişi Listesi Yayımlandı",
+   "url": "https://rayp.adalet.gov.tr/resimler/492/dosya/bolge-listesi-181126618-11-20265-19-pm.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "İYDB",
    "date": "2026-11-07",
    "title": "İşyurtları Kurumu Başkanlığı Tarafından İşyurdu Müdürlükleri Atölyelerine Ziyaret",
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/isyurtlari-kurumu-baskanligi-tarafindan-isyurdu-mudurlukleri-atolyelerine-ziyaret"
+  },
+  {
+   "source": "BBK",
+   "institution": "Konya Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-07",
+   "title": "Konya Bilirkişilik Bölge Kurulu Bölge Bilirkişi Listesi (Yeni)",
+   "url": "https://konyabbk.adalet.gov.tr/bolge-bilirkisi-listesi",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "UYAP",
@@ -11838,12 +13532,32 @@
    "url": "https://uyap.gov.tr/uyap-avukat-portal-yeni-ozelliklerle-gelismeye-devam-ediyor"
   },
   {
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "Bilirkişilik Bölge Kurulumuzun Bilirkişilik Sicil Ve Listesinin Yayınlanmasına İlişkin Duyuru",
+   "url": "https://adanabbk.adalet.gov.tr/bilirkisilik-bolge-kurulumuzun-bilirkisilik-sicil-ve-listesinin-yayinlanmasina-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "ADB",
    "date": "2026-11-06",
    "title": "Arabuluculuk Yenileme Eğitimlerinin Başlaması ve Temel Eğitim Programlarının Yeniden Yapılandırılması Hakkında Duyuru",
    "url": "https://adb.adalet.gov.tr/Home/SayfaDetay/arabuluculuk-yenileme-egitimlerinin-baslamasi-ve-temel-egitim-programlarinin-yeniden-yapilandirilmasi-hakkinda-duyuru06112026043314",
    "tags": [
     "Eğitim & Staj",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "2026 Yılı Bilirkişi Listesi",
+   "url": "https://rayp.adalet.gov.tr/resimler/490/dosya/0912202609-12-202610-53-am.pdf",
+   "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
   },
@@ -11888,10 +13602,60 @@
    "url": "https://adalet.gov.tr/adalet-bakani-akin-gurlek-midyat-adalet-sarayi-acilis-programi-na-katildi"
   },
   {
+   "source": "BBK",
+   "institution": "Diyarbakır Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "2026 Yılı Bilirkişilik Listesi",
+   "url": "https://rayp.adalet.gov.tr/resimler/498/dosya/diyarbakir-liste-06-11-202606-11-20266-33-pm.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Gaziantep Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "2025 Yılı Gaziantep Bilirkişilik Bölge Kurulu Listesi",
+   "url": "https://gaziantepbbk.adalet.gov.tr/2025-yili-gaziantep-bilirkisilik-bolge-kurulu-listesi",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "İYDB",
    "date": "2026-11-06",
    "title": "Teşekkürler Mardin!",
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/tesekkurler-mardin"
+  },
+  {
+   "source": "BBK",
+   "institution": "Kayseri Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "Kayseri Bilirkişilik Bölge Kurulu Güncel Bilirkişi Listesi Yayımlanmıştır",
+   "url": "https://kayseribbk.adalet.gov.tr/liste",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Sakarya Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "Sakarya Bilirkişilik Bölge Kurulu Bölge Bilirkişi Listesi (Yeni)",
+   "url": "https://sakaryabbk.adalet.gov.tr/b%C3%B6lge-bilirki%C5%9Fi-listesi-(yeni)",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Trabzon Bilirkişilik Bölge Kurulu",
+   "date": "2026-11-06",
+   "title": "2025 Yılı Güncel Bilirkişi Listesi",
+   "url": "https://rayp.adalet.gov.tr/resimler/500/dosya/bilirkisi-bolge-listesi06-11-20267-12-pm.pdf",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "Bakanlık",
@@ -12155,6 +13919,16 @@
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/isyurtlari-kurumu-baskani-ozkan-nazli-adana-e-tipi-kapali-ceza-infaz-kurumu-isyurdu-mudurlugunu-ziyaret-etti"
   },
   {
+   "source": "BBK",
+   "institution": "İzmir Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-23",
+   "title": "Mazeret Nedeniyle Yemin Törenine Katılamayan Bilirkişilere İlişkin Duyuru",
+   "url": "https://izmirbbk.adalet.gov.tr/mazeret-nedeniyle-yemin-torenine-katilamayan-bilirkisilere-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "UYAP",
    "date": "2026-10-23",
    "title": "e-Duruşma ile Yargılama Faaliyetlerini Hızlandırdık!",
@@ -12373,6 +14147,16 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-13",
+   "title": "Erzurum Bilirkişilik Bölge Kurulunda Yemin Töreni Gerçekleştırıldı",
+   "url": "https://erzurumbbk.adalet.gov.tr/erzurum-bilirkisilik-bolge-kurulunda-yemin-toreni-gerceklestirildi_146233",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "HSK",
    "date": "2026-10-13",
    "title": "Ağustos 2026 Terfi Sonuçları",
@@ -12406,7 +14190,7 @@
    ]
   },
   {
-   "source": "PGM",
+   "source": "Mağdur",
    "date": "2026-10-12",
    "title": "Bakanlığımız Merkez Teşkilatı ve Personel Eğitim Merkezi Müdürlükleri ile Adli Destek ve Mağdur Hizmetleri Müdürlüklerinde Çalıştırılmak Üzere Sözleşmeli Personel Alımı Sözlü Sınav Sonuçları [Psikolog, Sosyal Çalışmacı, Koruma ve Güvenlik Görevlisi, Destek Personeli (Şoför, Aşçı, Hizmetli)]",
    "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-merkez-teskilati-ve-personel-egitim-merkezi-mudurlukleri-ile-adli-destek-ve-m12102026025323",
@@ -12422,6 +14206,16 @@
    "date": "2026-10-12",
    "title": "Celse ile Avukatların İş Süreçleri Daha Hızlı!",
    "url": "https://uyap.gov.tr/celse-ile-avukatlarin-is-surecleri-daha-hizli"
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-11",
+   "title": "Bilirkişi Yemin İşlemi Hakkında Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/B%C4%B0L%C4%B0RK%C4%B0%C5%9E%C4%B0%20YEM%C4%B0N%20%C4%B0%C5%9ELEM%C4%B0%20HAKKINDA%20DUYURU",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "ADSP",
@@ -12448,10 +14242,30 @@
    "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/genel-mudurumuz-dr-mucahit-gulsen-uluslararasi-adalet-zirvesine-katildi"
   },
   {
+   "source": "BBK",
+   "institution": "Malatya Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-08",
+   "title": "Malatya Bölge Bilirkişi Kurulu Hizmete Başlamıştır",
+   "url": "https://malatyabbk.adalet.gov.tr/malatya-bolge-bilirkisi-kurulu-hizmete-baslamistir",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "HSK",
    "date": "2026-10-07",
    "title": "Moğolistan Başsavcılığı Bünyesindeki Eğitim Ve Araştırma Enstitüsü Heyetinin Kurulumuzu Ziyareti",
    "url": "https://hsk.gov.tr/mogolistan-bassavciligi-bunyesindeki-egitim-ve-arastirma-enstitusu-heyetinin-kurulumuzu-ziyareti"
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-06",
+   "title": "Bilirkişilik Yemin Günü, saati ve Gruplandırılması Hakkında Duyuru",
+   "url": "https://bursabbk.adalet.gov.tr/Bilirki%C5%9Filik%20Yemin%20G%C3%BCn%C3%BC,%20saati%20ve%20Grupland%C4%B1r%C4%B1lmas%C4%B1%20Hakk%C4%B1nda%20Duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "HHGM",
@@ -12501,19 +14315,19 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
+   "source": "CİGM",
+   "date": "2026-10-05",
+   "title": "\"SUÇTAN KAYNAKLANAN MALVARLIĞI DEĞERLERİNİ AKLAMA VE TERÖRİZMİN FİNANSMANI SUÇLARI DEĞERLENDİRME TOPLANTISI\" 1-2 Ekim 2026",
+   "url": "https://cigm.adalet.gov.tr/Home/SayfaDetay/suctan-kaynaklanan-malvarligi-degerlerini-aklama-ve-terorizmin-finansmani-suclari-degerlendirme-toplantisi-1-2-ekim-202608102026024558"
+  },
+  {
+   "source": "HİGM",
    "date": "2026-10-05",
    "title": "Erzurum Bilirkişilik Bölge Kurulu Yemin Töreni ve “Bilirkişilik Kanunu’nun 10. Yılında Hedefler, Kazanımlar ve Gelecek Vizyonu” Paneli",
    "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/erzurum-bilirkisilik-bolge-kurulu-yemin-toreni-ve-bilirkisilik-kanunu-nun-10-yilinda-hedefler-kazanimlar-ve-gelecek-vizyonu-paneli05102026050633",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
-  },
-  {
-   "source": "CİGM",
-   "date": "2026-10-05",
-   "title": "\"SUÇTAN KAYNAKLANAN MALVARLIĞI DEĞERLERİNİ AKLAMA VE TERÖRİZMİN FİNANSMANI SUÇLARI DEĞERLENDİRME TOPLANTISI\" 1-2 Ekim 2026",
-   "url": "https://cigm.adalet.gov.tr/Home/SayfaDetay/suctan-kaynaklanan-malvarligi-degerlerini-aklama-ve-terorizmin-finansmani-suclari-degerlendirme-toplantisi-1-2-ekim-202608102026024558"
   },
   {
    "source": "İYDB",
@@ -12571,6 +14385,211 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/kısmen Red - Red Edilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://adanabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-kismen-kabulkismen-red-red-edilenler-yenileme-basvur_145489",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Ankara Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul Edilenler- Reddedilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://ankarabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-edilenler-reddedilenler-yenileme-basvurusunda-bulunmayan",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçlarına İlişkin Duyuru",
+   "url": "https://antalyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-sonuclarina-iliskin-duyuru_145610",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "Bilirkişilik Yeminlere İlişkin Duyuru",
+   "url": "https://antalyabbk.adalet.gov.tr/bilirkisilik-yeminlere-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul-Kısmen Kabul/kısmen Red-Red-Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://bursabbk.adalet.gov.tr/2025%20Y%C4%B1l%C4%B1%20Bilirki%C5%9Filik%20Ba%C5%9Fvuru%20Sonu%C3%A7lar%C4%B1",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/kısmen Red - Red Edilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://denizlibbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-kismen-kabulkismen-red-red-edilenler-yenileme-basvur",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Özel Hukuk Tüzel Kişi Başvuru Değerlendirme Sonuç Listesi Ve Yemine İlişkin Duyuru",
+   "url": "https://denizlibbk.adalet.gov.tr/2025-yili-ozel-hukuk-tuzel-kisi-basvuru-degerlendirme-sonuc-listesi-ve-yemine-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Diyarbakır Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Sonuçlarına İlişkin Duyuru",
+   "url": "https://diyarbakirbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-kismen-kabulkismen-ret-reddedilenler-yenileme-basvur",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2 Ekim 2026 Tarihinde 2025 Yılı Bilirkişi Başvuruları Değerlendirme Sonuçları Web Sitemizde Yayımlanacaktır.",
+   "url": "https://erzurumbbk.adalet.gov.tr/2-ekim-2026-tarihinde-2025-yili-bilirkisi-basvurulari-degerlendirme-sonuclari-web-sitemizde-yayimlan",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişi İlanı Başvuru Sonuçları",
+   "url": "https://erzurumbbk.adalet.gov.tr/2025%20Y%C4%B1l%C4%B1%20Bilirki%C5%9Fi%20%C4%B0lan%20Sonu%C3%A7lar%C4%B1",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Gaziantep Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul - Reddedilenler - Yenileme Başvurusunda Bulunmayanlar - Süresinden Sonra Başvuruda Bulunanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://gaziantepbbk.adalet.gov.tr/2025-gercek-bilirkisilik-basvuru-sorgulama",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Gaziantep Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Özel Hukuk Tüzel Bilirkişilik Başvuruları Kabul - Reddedilenler Ve Yemine İlişkin Duyuru",
+   "url": "https://gaziantepbbk.adalet.gov.tr/2025-ozel-hukuk-tuzel-bilirkisilik-basvuru-sorgulama",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçlarına İlişkin Duyuru",
+   "url": "https://istanbulbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İzmir Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/kısmen Red - Red Edilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru (Gerçek Kişiler)",
+   "url": "https://izmirbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-gercek-kisiler",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İzmir Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/kısmen Red - Red Edilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru (Tüzel Kişiler)",
+   "url": "https://izmirbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-tuzel-kisiler",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Kayseri Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçlarına İlişkin Duyuru",
+   "url": "https://kayseribbk.adalet.gov.tr/2025-yili-basvuru",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Konya Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/Ret - Ret Edilenler ile Yenileme Başvurusunda Bulunmayanlar ve Yemine İlişkin Duyuru",
+   "url": "https://konyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-sonuclari-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Sakarya Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/Ret - Ret Edilenler İle Yenileme Başvurusunda Bulunmayanlar ve Yemine İlişkin Duyuru",
+   "url": "https://sakaryabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-kismen-kabulret-ret-edilenler-ile-yenileme-basvurusund_145293",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Samsun Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçları",
+   "url": "https://samsunbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "ŞANLIURFA ADLİYESİ",
    "institutionType": "acm",
@@ -12581,6 +14600,45 @@
    "tags": [
     "Sınav & Mülakat",
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuru Sonuçları",
+   "url": "https://tekirdagbbk.adalet.gov.tr/2025%20YILI%20B%C4%B0L%C4%B0RK%C4%B0%C5%9E%C4%B0L%C4%B0K%20BA%C5%9EVURU%20SONU%C3%87LARI",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "Yenileme Başvurusu Yapmayanlara İlişkin Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/YEN%C4%B0LEME%20BA%C5%9EVURUSU%20YAPMAYANLARA%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20DUYURU"
+  },
+  {
+   "source": "BBK",
+   "institution": "Trabzon Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/kısmen Red - Red Edilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://trabzonbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-kismen-kabulkismen-red-red-edilenler-yenileme-basvur",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2026-10-02",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Kabul - Kısmen Kabul/kısmen Red - Red Edilenler - Yenileme Başvurusunda Bulunmayanlar Ve Yemine İlişkin Duyuru",
+   "url": "https://vanbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-kabul-kismen-kabulkismen-red-red-edilenler-yenileme-basvur",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -12773,7 +14831,7 @@
    "url": "https://uyap.gov.tr/avukat-ve-muvekkil-artik-daha-yakin"
   },
   {
-   "source": "Bilirkişilik",
+   "source": "HİGM",
    "date": "2026-09-12",
    "title": "Konkordato Komiserliği İstişare Toplantısı",
    "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/konkordato-komiserligi-istisare-toplantisi14092026120140"
@@ -12842,6 +14900,13 @@
    "date": "2026-09-10",
    "title": "CEP 14. Elektronik İzleme Konferansı Türkiye’de Düzenlenecek",
    "url": "https://cte.adalet.gov.tr/Home/SayfaDetay/cep-14-elektronik-izleme-konferansi-turkiye-de-duzenlenecek27082026095536"
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-09-10",
+   "title": "5 Ekim 2026 Tarihinde Yapılacak Yemin Töreni ve Panel Hakkında",
+   "url": "https://erzurumbbk.adalet.gov.tr/5-ekim-2026-tarihinde-yapilacak-yemin-toreni-ve-panel-hakkinda_144183"
   },
   {
    "source": "HİGM",
@@ -17134,6 +19199,17 @@
    "personel": true,
    "tags": [
     "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Mağdur",
+   "date": "2026-08-01",
+   "title": "Bakanlığımız Merkez Teşkilatı ve Personel Eğitim Merkezi Müdürlükleri ile Adli Destek ve Mağdur Hizmetleri Müdürlüklerinde Çalıştırılmak Üzere Sözleşmeli Personel Alımı [Psikolog, Sosyal Çalışmacı, Koruma ve Güvenlik Görevlisi, Destek Personeli (Şoför, Aşçı, Hizmetli)] Başvuru Sonuçları",
+   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-merkez-teskilati-ve-personel-egitim-merkezi-mudurlukleri-ile-adli-destek-ve-m17072026044513",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sonuç & İlan"
    ]
   },
   {
@@ -30726,17 +32802,6 @@
    ]
   },
   {
-   "source": "PGM",
-   "date": "2026-07-17",
-   "title": "Bakanlığımız Merkez Teşkilatı ve Personel Eğitim Merkezi Müdürlükleri ile Adli Destek ve Mağdur Hizmetleri Müdürlüklerinde Çalıştırılmak Üzere Sözleşmeli Personel Alımı [Psikolog, Sosyal Çalışmacı, Koruma ve Güvenlik Görevlisi, Destek Personeli (Şoför, Aşçı, Hizmetli)] Başvuru Sonuçları",
-   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-merkez-teskilati-ve-personel-egitim-merkezi-mudurlukleri-ile-adli-destek-ve-m17072026044513",
-   "personel": true,
-   "tags": [
-    "Personel Alımı",
-    "Sonuç & İlan"
-   ]
-  },
-  {
    "source": "Personel",
    "institution": "SAKARYA BÖLGE ADLİYE MAHKEMESİ",
    "institutionType": "bam",
@@ -34206,6 +36271,23 @@
    "url": "https://uyap.gov.tr/celse-avukat-mobil-uygulamasi"
   },
   {
+   "source": "BBK",
+   "institution": "İzmir Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-08",
+   "title": "2025 Yılı Faaliyet Raporu",
+   "url": "https://rayp.adalet.gov.tr/resimler/495/dosya/izmir-bbk-2025-yili-faaliyet-raporu08-06-202610-20-am.pdf"
+  },
+  {
+   "source": "BBK",
+   "institution": "Samsun Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-08",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanına İlişkin Ek Duyuru",
+   "url": "https://samsunbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilanina-iliskin-ek-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "İİDB",
    "date": "2026-06-06",
    "title": "Sözleşmeli İcra Kâtibi Personel İstihdamı Sınav İlanı",
@@ -34231,10 +36313,11 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
-   "date": "2026-06-05",
+   "source": "BBK",
+   "institution": "Konya Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-06",
    "title": "2025 Yılı Bilirkişilik Başvuru İlanına İlişkin Ek Duyuru",
-   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2025-yili-bilirkisilik-basvuru-ilanina-iliskin-ek-duyuru05062026015603",
+   "url": "https://konyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilanina-iliskin-ek-duyuru",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
@@ -34271,16 +36354,46 @@
    ]
   },
   {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-05",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanına İlişkin Ek Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilanina-iliskin-ek-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "İYDB",
    "date": "2026-06-05",
    "title": "Ticari Ünitelerin Haziran Ayı Kira Artış Oranı %32,24 Olarak Açıklandı",
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/ticari-unitelerin-haziran-ayi-kira-artis-orani-32-24-olarak-aciklandi"
   },
   {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-05",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanına İlişkin Ek Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilanina-iliskin-ek-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "UYAP",
    "date": "2026-06-05",
    "title": "Yargıda Yeşil Dönüşüm",
    "url": "https://uyap.gov.tr/yargida-yesil-donusum"
+  },
+  {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-05",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanına İlişkin Ek Duyuru",
+   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2025-yili-bilirkisilik-basvuru-ilanina-iliskin-ek-duyuru05062026015603",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "CİGM",
@@ -34293,6 +36406,16 @@
    "date": "2026-06-04",
    "title": "Bakan Yardımcımız Sn. Abdullah AYDOĞDU Genel Müdürlüğümüzü Ziyaret Etti",
    "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/bakan-yardimcimiz-sn-abdullah-aydogdu-genel-mudurlugumuzu-ziyaret-etti"
+  },
+  {
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
+   "date": "2026-06-03",
+   "title": "Emekli Bilirkişiler İçin Vergi İstisnasına İlişkin Duyuru",
+   "url": "https://antalyabbk.adalet.gov.tr/emekli-bilirkisiler-icin-vergi-istisnasina-iliskin-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "HHGM",
@@ -34392,6 +36515,16 @@
    "date": "2026-05-11",
    "title": "Belçika Federal Savcılığı, Belçika Adalet Bakanlığı ve Belçika Federal Polisi Temsilcilerinden oluşan Heyet ile Genel Müdürlüğümüzde Görüşmeler Gerçekleştirildi.",
    "url": "https://diabgm.adalet.gov.tr/Home/SayfaDetay/belcika-federal-savciligi-belcika-adalet-bakanligi-ve-belcika-federal-polisi-temsilcilerinin-yer-aldigi-bir-heyet-ile-28-nisan-2026-tarihinde-genel-mudurlugumuzde-bir-toplanti-gerceklestirilmistir11052026031646"
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-05-11",
+   "title": "8 Mayıs 2026 Tarihinde Bilirkişilik Müessesi ile ilgili Seminer Yapılmıştır.",
+   "url": "https://ayp.adalet.gov.tr/goster/8-mayis-2026-tarihinde-bilirkisilik-muessesi-ile-ilgili-seminer-yapildi",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "HHGM",
@@ -34507,6 +36640,13 @@
    "date": "2026-04-06",
    "title": "2026 Yılı Antalya Eğitim ve Sosyal Tesisleri Duyurusu",
    "url": "https://dhdb.adalet.gov.tr/Home/SayfaDetay/2026-yili-antalya-egitim-ve-sosyal-tesisleri-duyurusu06042026102757"
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2026-04-06",
+   "title": "2025 Yılı Faaliyet Raporu",
+   "url": "https://rayp.adalet.gov.tr/resimler/494/dosya/istanbul-bbk-2025-faaliyet-raporu13-04-202612-36-pm.pdf"
   },
   {
    "source": "ADSP",
@@ -34679,6 +36819,13 @@
    "url": "https://diabgm.adalet.gov.tr/Home/SayfaDetay/2026-yilinda-uygulanacak-yurt-disi-tebligat-ve-istinabe-taleplerinde-uyulmasi-gereken-usul-ve-esaslara-dair-teblig02012026111354"
   },
   {
+   "source": "BBK",
+   "institution": "Samsun Bilirkişilik Bölge Kurulu",
+   "date": "2026-02-06",
+   "title": "2025 yılı faaliyet raporu",
+   "url": "https://samsunbbk.adalet.gov.tr/2025-yili-faaliyet-raporu_128934"
+  },
+  {
    "source": "CİGM",
    "date": "2026-02-05",
    "title": "Aklama Suçu Değerlendirme Toplantısı",
@@ -34691,25 +36838,43 @@
    "url": "https://diabgm.adalet.gov.tr/Home/SayfaDetay/adalet-bakanimiz-sayin-yilmaz-tunc-japonya-nin-ankara-buyukelciligi-tarafindan-verilen-resepsiyona-katilim-saglamistir06022026103340"
   },
   {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-02-05",
+   "title": "\"ÖZEL HUKUK TÜZEL KİŞİLERİNİN BİLİRKİŞİLİK HİZMETİ VERMESİNE İLİŞKİN USUL VE ESASLARDA DEĞİŞİKLİK YAPILMASINA DAİR USUL VE ESASLAR\" Hakkında Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/ozel-hukuk-tuzel-kisilerinin-bilirkisilik-hizmeti-vermesine-iliskin-usul-ve-esaslarda-degisiklik-ya",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Mağdur",
    "date": "2026-02-05",
    "title": "Adli Görüşme Süpervizyon Eğitimlerinin Dördüncüsü İzmir'de Başladı",
    "url": "https://magdur.adalet.gov.tr/Home/SayfaDetay/adli-gorusme-supervizyon-egitimlerinin-dorduncusu-izmirde-basladi"
   },
   {
-   "source": "ADB",
-   "date": "2026-02-03",
-   "title": "Arabuluculuk Asgari Ücret Tarifesinin Altında Arabuluculuk Faaliyeti Yürütülemeceğine İlişkin Duyuru",
-   "url": "https://adb.adalet.gov.tr/Home/SayfaDetay/arabuluculuk-asgari-ucret-tarifesinin-altinda-arabuluculuk-faaliyeti03022026043441",
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2026-02-04",
+   "title": "2025 Yılı Faaliyet Raporu",
+   "url": "https://rayp.adalet.gov.tr/resimler/666/dosya/denizli-faaliyet-raporu-202504-02-20263-12-pm.pdf"
+  },
+  {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2026-02-04",
+   "title": "\"ÖZEL HUKUK TÜZEL KİŞİLERİNİN BİLİRKİŞİLİK HİZMETİ VERMESİNE İLİŞKİN USUL VE ESASLARDA DEĞİŞİKLİK YAPILMASINA DAİR USUL VE ESASLAR\" Hakkında Duyuru",
+   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/ozel-hukuk-tuzel-kisilerinin-bilirkisilik-hizmeti-vermesine-iliskin-usul-ve-esaslarda-degisiklik-yapilmasina-dair-usul-ve-esaslar-hakkinda-duyuru03022026113200",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
-   "source": "Bilirkişilik",
+   "source": "ADB",
    "date": "2026-02-03",
-   "title": "\"ÖZEL HUKUK TÜZEL KİŞİLERİNİN BİLİRKİŞİLİK HİZMETİ VERMESİNE İLİŞKİN USUL VE ESASLARDA DEĞİŞİKLİK YAPILMASINA DAİR USUL VE ESASLAR\" Hakkında Duyuru",
-   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/ozel-hukuk-tuzel-kisilerinin-bilirkisilik-hizmeti-vermesine-iliskin-usul-ve-esaslarda-degisiklik-yapilmasina-dair-usul-ve-esaslar-hakkinda-duyuru03022026113200",
+   "title": "Arabuluculuk Asgari Ücret Tarifesinin Altında Arabuluculuk Faaliyeti Yürütülemeceğine İlişkin Duyuru",
+   "url": "https://adb.adalet.gov.tr/Home/SayfaDetay/arabuluculuk-asgari-ucret-tarifesinin-altinda-arabuluculuk-faaliyeti03022026043441",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
@@ -34751,7 +36916,75 @@
    "url": "https://iidb.adalet.gov.tr/Home/SayfaDetay/icra-ve-ifl-s-kanunu-uyarinca-yapilacak-satislarin-ilanlarina-iliskin-parasal-limitlerin-g27012026115046"
   },
   {
-   "source": "Bilirkişilik",
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-23",
+   "title": "Erzurum Serbest Muhasebeci Mali Müşavirler Odasında Konkordato Eğitimlerine İlişkin Denetlemeler Yapıldı.",
+   "url": "https://erzurumbbk.adalet.gov.tr/erzurum-serbest-muhasebeci-mali-musavirler-odasinda-konkordato-egitimlerine-iliskin-denetlemeler-yap"
+  },
+  {
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-22",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı Kapsamında Başvurular İçin Ek Süre Verilmesine Dair Duyuru",
+   "url": "https://adanabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilani-kapsaminda-basvurular-icin-ek-sure-verilmesine-dair-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-22",
+   "title": "\"BİLİRKİŞİLİK SİCİLİNE KABULE İLİŞKİN USUL VE ESASLAR\"da Değişiklik Yapılması Hakkında Duyuru",
+   "url": "https://adanabbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-da-degisiklik-yapilmasi-hakkinda-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-22",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı Kapsamında Başvurular İçin Ek Süre Verilmesine Dair Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilani-kapsaminda-basvurular-icin-ek-sure-verilmesine-dair-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-22",
+   "title": "\"BİLİRKİŞİLİK SİCİLİNE KABULE İLİŞKİN USUL VE ESASLAR\"da Değişiklik Yapılması Hakkında Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-da-degisiklik-yapilmasi-hakkinda-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-22",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı Kapsamında Başvurular İçin Ek Süre Verilmesine Dair Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilani-kapsaminda-basvurular-icin-ek-sure-verilmesine-dair-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-22",
+   "title": "\"BİLİRKİŞİLİK SİCİLİNE KABULE İLİŞKİN USUL VE ESASLAR\"da Değişiklik Yapılması Hakkında Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-da-degisiklik-yapilmasi-hakkinda-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
    "date": "2026-01-22",
    "title": "2025 Yılı Bilirkişilik Başvuru İlanı Kapsamında Başvurular İçin Ek Süre Verilmesine Dair Duyuru",
    "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2025-yili-bilirkisilik-basvuru-ilani-kapsaminda-basvurular-icin-ek-sure-verilmesine-dair-duyuru22012026115210",
@@ -34760,7 +36993,8 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
    "date": "2026-01-22",
    "title": "\"BİLİRKİŞİLİK SİCİLİNE KABULE İLİŞKİN USUL VE ESASLAR\"da Değişiklik Yapılması Hakkında Duyuru",
    "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-da-degisiklik-yapilmasi-hakkinda-duyuru22012026114835",
@@ -34799,6 +37033,16 @@
    "url": "https://teftis.adalet.gov.tr/Home/SayfaDetay/adalet-bakanligi-teftis-kurulu-2026-yili-teftis-programina-iliskin-duyuru14012026121024"
   },
   {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-09",
+   "title": "2026 Yılı Bilirkişilik Asgari Ücret Tarifesi",
+   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2026-yili-bilirkisilik-asgari-ucret-tarifesi26122025021116",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "İSTANBUL ADLİYESİ",
    "institutionType": "acm",
@@ -34808,10 +37052,40 @@
    "personel": true
   },
   {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-08",
+   "title": "Bilirkişilik Başvuru Ve Yenileme Süreçleri Hakkında Önemli Duyuru",
+   "url": "https://vanbbk.adalet.gov.tr/bilirkisilik-basvuru-ve-yenileme-surecleri-hakkinda-onemli-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Ankara Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-07",
+   "title": "Bilirkişilik Başvuru Ve Yenileme Süreçleri Hakkında Önemli Duyuru",
+   "url": "https://ankarabbk.adalet.gov.tr/bilirkisilik-basvuru-ve-yenileme-surecleri-hakkinda-onemli-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "SGB",
    "date": "2026-01-07",
    "title": "Bakanlığımız Ön Malî Kontrol İşlemleri Yönergesi Yürürlüğe Girdi",
    "url": "https://sgb.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-on-mal-kontrol-islemleri-yonergesi-yururluge-girdi07012026030720"
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-05",
+   "title": "Erzurum Mimarlar Odasında Bilirkişilik Eğitimlerine ilişkin Denetimler Yapıldı.",
+   "url": "https://erzurumbbk.adalet.gov.tr/erzurum-mimarlar-odasinda-bilirkisilik-egitimlerine-iliskin-denetimler-yapildi",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "İİDB",
@@ -34824,6 +37098,16 @@
    "date": "2026-01-05",
    "title": "Ticari Ünitelerin Ocak Ayı Kira Artış Oranı %34,88 Olarak Açıklandı",
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/ticari-unitelerin-ocak-ayi-kira-artis-orani-34-88-olarak-aciklandi05012026102755"
+  },
+  {
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2026-01-02",
+   "title": "2026 Yılı Bilirkişilik Asgari Ücret Tarifesi",
+   "url": "https://adanabbk.adalet.gov.tr/2026-yili-bilirkisilik-asgari-ucret-tarifesi",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "Alternatif Çözümler",
@@ -34851,6 +37135,13 @@
    "date": "2025-12-31",
    "title": "Geçmiş Olsun Mesajı",
    "url": "https://iidb.adalet.gov.tr/Home/SayfaDetay/gecmis-olsun-mesaji31122025114145"
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-31",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://istanbulbbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
   },
   {
    "source": "Personel",
@@ -34886,10 +37177,11 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
    "date": "2025-12-26",
-   "title": "2026 Yılı Bilirkişilik Asgari Ücret Tarifesi",
-   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2026-yili-bilirkisilik-asgari-ucret-tarifesi26122025021116",
+   "title": "2025 Yılı Bilirkişilik Başvurularında Eklenmesi Gereken Belgelere İlişkin Duyuru",
+   "url": "https://antalyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurularinda-eklenmesi-gereken-belgelere-iliskin-duyuru",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
@@ -34899,6 +37191,26 @@
    "date": "2025-12-26",
    "title": "Akdeniz Bölgesi Bilişim Suçları Soruşturma Bürosu Cumhuriyet Savcıları Toplantısı 26 Aralık 2025",
    "url": "https://cigm.adalet.gov.tr/Home/SayfaDetay/akdeniz-bolgesi-bilisim-suclari-sorusturma-burosu-cumhuriyet-savcilari-toplantisi-26-aralik-202529122025024349"
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-26",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://erzurumbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-26",
+   "title": "2026 Yılı Bilirkişilik Asgari Ücret Tarifesi Yayımlandı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251226-4.htm",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "Personel",
@@ -34930,8 +37242,125 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
-   "date": "2025-12-23",
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://adanabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Ankara Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://ankarabbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Antalya Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://antalyabbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://bursabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://bursabbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://denizlibbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Denizli Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://denizlibbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Diyarbakır Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://diyarbakirbbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Gaziantep Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularında Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://gaziantepbbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Samsun Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://samsunbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar_125143",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://tekirdagbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Trabzon Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "2025 Yılı Bilirkişilik Başvurularıyla İlgili Dikkat Edilmesi Gereken Hususlar",
+   "url": "https://trabzonbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulariyla-ilgili-dikkat-edilmesi-gereken-hususlar",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Trabzon Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://trabzonbbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
    "title": "2025 Yılı Bilirkişilik Başvuru İlanı",
    "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2025-yili-bilirkisilik-basvuru-ilani23122025050542",
    "tags": [
@@ -34939,10 +37368,109 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
-   "date": "2025-12-23",
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
    "title": "\"Bilirkişilik Siciline Kabule İlişkin Usul ve Esaslar\" Hakkında Duyuru",
    "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-hakkinda-duyuru23122025045823",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Van Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-24",
+   "title": "Yenileme Başvurularına İlişkin Duyuru",
+   "url": "https://vanbbk.adalet.gov.tr/yenileme-basvurularina-iliskin-duyuru"
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı",
+   "url": "https://bursabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilani",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Bursa Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "\"Bilirkişilik Siciline Kabule İlişkin Usul ve Esaslar\" Hakkında Duyuru",
+   "url": "https://bursabbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-hakkinda-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Erzurum Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "\"Bilirkişilik Siciline Kabule İlişkin Usul ve Esaslar\" Hakkında Duyuru",
+   "url": "https://erzurumbbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-hakkinda-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı",
+   "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/2025-yili-bilirkisilik-basvuru-ilani23122025050542_125135",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı",
+   "url": "https://istanbulbbk.adalet.gov.tr/2025%20Y%C4%B1l%C4%B1%20Bilirki%C5%9Filik%20Ba%C5%9Fvuru%20%C4%B0lan%C4%B1",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "\"Bilirkişilik Siciline Kabule İlişkin Usul ve Esaslar\" Hakkında Duyuru",
+   "url": "https://istanbulbbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-hakkinda-duyuru",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "İstanbul Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "İflâs İdare Memurluğu Başvurusu Reddedilenlerin İtiraz Sonuçlarına İlişkin Duyuru",
+   "url": "https://istanbulbbk.adalet.gov.tr/ifl-s-idare-memurlugu-basvurusu-reddedilenlerin-itiraz-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "2025 Yılı Bilirkişilik Başvuru İlanı",
+   "url": "https://tekirdagbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvuru-ilani",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Tekirdağ Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-23",
+   "title": "\"Bilirkişilik Siciline Kabule İlişkin Usul ve Esaslar\" Hakkında Duyuru",
+   "url": "https://tekirdagbbk.adalet.gov.tr/bilirkisilik-siciline-kabule-iliskin-usul-ve-esaslar-hakkinda-duyuru",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
@@ -35009,6 +37537,13 @@
    "date": "2025-12-16",
    "title": "Bakan Yardımcımız Sn. Niyazi ACAR, İslam İşbirliği Teşkilatı (İİT) Bağımsız Daimi İnsan Hakları Komisyonu’nun (BDİHK) 26. Olağan Toplantısına Katılım Sağlamıştır.",
    "url": "https://inhak.adalet.gov.tr/Home/SayfaDetay/bakan-yardimcimiz-sn-niyazi-acar-islam-isbirligi-teskilati-iit-bagimsiz-daimi-insan-haklari-komisyonu-nun-bdihk-26-olagan-toplantisina-katilim-saglamistir16122025022406"
+  },
+  {
+   "source": "BBK",
+   "institution": "Konya Bilirkişilik Bölge Kurulu",
+   "date": "2025-12-16",
+   "title": "Konya Sosyal Güvenlik İl Müdürlüğünden Duyuru",
+   "url": "https://konyabbk.adalet.gov.tr/konya-sosyal-guvenlik-il-mudurlugunden-duyuru_124415"
   },
   {
    "source": "CİGM",
