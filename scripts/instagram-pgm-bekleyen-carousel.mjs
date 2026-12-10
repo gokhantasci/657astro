@@ -154,10 +154,9 @@ export function pgmBekleyenCarouselVerisi() {
 
       <rect x="56" y="884" width="968" height="316" rx="14" fill="${P.panel2}" stroke="${P.border}" stroke-width="2"/>
       <rect x="56" y="884" width="14" height="316" fill="${P.red}"/>
-      ${txt(100, 944, 'HENÜZ HİÇ SONUÇ OLMAYAN İLLER', 24, P.amber, 800)}
-      ${txt(100, 1002, `${bekleyenIller.length} ilde henüz hiçbir PGM sonucu açıklanmadı:`, 29, P.white, 700)}
-      ${txt(100, 1054, bekleyenIller.slice(0, 5).map((x) => `${x.il} (${x.kontenjan})`).join(' · '), 27, P.muted, 600)}
-      ${bekleyenIller.length > 5 ? txt(100, 1094, bekleyenIller.slice(5).map((x) => `${x.il} (${x.kontenjan})`).join(' · '), 25, P.muted, 600) : ''}
+      ${txt(100, 944, '81 İLİN TAMAMINDA SONUÇ VAR', 24, P.green, 800)}
+      ${txt(100, 1002, 'Sonuç beklenen yalnızca 3 adalet komisyonu kaldı:', 29, P.white, 700)}
+      ${txt(100, 1054, bekleyen.map((x) => `${x.komisyon} (${x.kontenjan})`).join(' · '), 27, P.muted, 600)}
       ${txt(100, 1156, `Tüm ${bekleyen.length} komisyon ve kontenjan listesi için kaydırın →`, 27, P.white, 700)}
       `,
       1,
@@ -195,19 +194,19 @@ export function pgmBekleyenCarouselVerisi() {
   const lastSlideNo = totalSlides;
   const slideSon = () => {
     let body = `
-      ${badge(56, 172, `HİÇ SONUÇ OLMAYAN ${bekleyenIller.length} İL`)}
-      ${txt(56, 286, `Henüz Sonuç Açıklamayan ${bekleyenIller.length} İl`, 50, P.white, 800, 'start', SERIF)}
-      ${txt(56, 336, 'Bu illerdeki hiçbir komisyonda henüz PGM sözlü sınav sonucu yayımlanmadı:', 25, P.muted, 500)}
+      ${badge(56, 172, '81 İLİN TAMAMINDA SONUÇ VAR')}
+      ${txt(56, 286, 'Son 3 Komisyon Bekleniyor', 50, P.white, 800, 'start', SERIF)}
+      ${txt(56, 336, 'Doğubayazıt, Patnos ve Polatlı için PGM nihai sonucu henüz yayımlanmadı:', 25, P.muted, 500)}
     `;
-    const rowStep = bekleyenIller.length <= 4 ? 120 : 84;
-    const rowH = bekleyenIller.length <= 4 ? 98 : 72;
-    bekleyenIller.forEach((row, i) => {
+    const rowStep = 140;
+    const rowH = 110;
+    bekleyen.forEach((row, i) => {
       const y = 396 + i * rowStep;
       body += `
         <rect x="56" y="${y}" width="968" height="${rowH}" rx="12" fill="${i % 2 === 0 ? P.panel : P.panel2}" stroke="${P.border}" stroke-width="1.5"/>
         <rect x="56" y="${y}" width="10" height="${rowH}" fill="${P.red}"/>
-        ${txt(92, y + Math.round(rowH * 0.62), `${i + 1}. ${row.il}`, 34, P.white, 800)}
-        ${txt(620, y + Math.round(rowH * 0.61), `${row.sayi} komisyon`, 26, P.muted, 600)}
+        ${txt(92, y + Math.round(rowH * 0.62), `${i + 1}. ${row.komisyon}`, 34, P.white, 800)}
+        ${txt(620, y + Math.round(rowH * 0.61), row.il, 26, P.muted, 600)}
         ${txt(990, y + Math.round(rowH * 0.63), `${fmt(row.kontenjan)} kadro`, 30, P.amber, 800, 'end')}
       `;
     });
@@ -227,12 +226,10 @@ export function pgmBekleyenCarouselVerisi() {
 
 192 adalet komisyonunun ${pgm.aciklananKomisyon}'sında (${fmt(aciklananKontenjan)} kadro) sonuçlar açıklandı; henüz sonuç açıklamayan ${bekleyen.length} komisyonda ise toplam ${fmt(bekleyenKontenjan)} kadro bekleniyor.
 
-En yüksek kontenjanlı bekleyen ilk 10 komisyon:
-• ${top10.slice(0, 5).join(' • ')}
-• ${top10.slice(5, 10).join(' • ')}
+Sonuç beklenen komisyonlar:
+• ${top10.join(' • ')}
 
-Henüz hiçbir PGM sonucu açıklanmayan ${bekleyenIller.length} il:
-${bekleyenIller.map((x) => `${x.il} (${x.kontenjan})`).join(', ')}.
+81 ilin tamamında en az bir PGM sonucu bulunuyor.
 
 Not: Bu tablo yalnızca 7.615 kişilik PGM ilanını kapsar; CTE (İKM, cezaevi kâtibi vb.) sonuçları ayrı takip edilir.
 
@@ -252,7 +249,7 @@ https://657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const OUT = process.argv[2] || 'D:/Yazılım/657astro/local-inceleme/ig-carousel/2026-12-08-bekleyen';
+  const OUT = process.argv[2] || 'D:/Yazılım/657astro/local-inceleme/ig-carousel/2026-12-11-bekleyen';
   mkdirSync(OUT, { recursive: true });
   const { slaytlar, aciklama } = pgmBekleyenCarouselVerisi();
   for (let i = 0; i < slaytlar.length; i++) {
