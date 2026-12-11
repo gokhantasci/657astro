@@ -6,8 +6,8 @@ Son üretim: 2026-12-11
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37561**
-- Aktif (`pasif` değil): **19005**
+- Toplam kayıt (dosyalar arası kopya dahil): **38163**
+- Aktif (`pasif` değil): **19607**
 - Pasif (karantina/bekleyen dâhil): **18556**
 - `durum: ajan_kuyruk` olan: **0**
 
@@ -129,6 +129,10 @@ Son üretim: 2026-12-11
 | `gys-sorular-ozgun-kapsam-b.json` | 153 | 153 | 0 | 0 |
 | `gys-sorular-ozgun-kapsam-c.json` | 145 | 145 | 0 | 0 |
 | `gys-sorular-ozgun-kapsam-d.json` | 148 | 148 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-tbk1.json` | 117 | 117 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-tbk2.json` | 119 | 119 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-ttk1.json` | 198 | 198 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-ttk2.json` | 168 | 168 | 0 | 0 |
 | `gys-sorular-ozgun-matematik-02.json` | 90 | 90 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 70 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-b-02.json` | 100 | 100 | 0 | 0 |
