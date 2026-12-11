@@ -250,6 +250,93 @@ https://657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/
   };
 }
 
+export function pgmBugunCarouselVerisi() {
+  const { pgm } = veriOku();
+  const tarih = pgm.guncelleme;
+  const bugun = pgm.komisyonlar
+    .filter((k) => k.durum === 'aciklandi' && k.sonucTarihi === tarih)
+    .sort((a, b) => b.kontenjan - a.kontenjan || a.komisyon.localeCompare(b.komisyon, 'tr'));
+  if (!bugun.length) return null;
+
+  const [yy, mm, dd] = tarih.split('-');
+  const tarihStr = `${dd}.${mm}.${yy}`;
+  const toplamKontenjan = bugun.reduce((s, k) => s + k.kontenjan, 0);
+  const sayfaBoyu = 8;
+  const listeSayfasi = Math.ceil(bugun.length / sayfaBoyu);
+  const totalSlides = 1 + listeSayfasi;
+  const komisyonMetni = bugun.length === 1 ? bugun[0].komisyon : `${bugun.length} adalet komisyonu`;
+
+  const slide1 = {
+    ad: `${tarih}-pgm-bugun-01-${bugun.length}`,
+    olustur: () => renderSvg(`
+      ${badge(56, 172, 'BUGÜN AÇIKLANAN PGM SONUÇLARI', P.green, P.bg1)}
+      ${txt(56, 312, `${bugun.length} Komisyonda`, 68, P.white, 800, 'start', SERIF)}
+      ${txt(56, 394, 'Sonuç Açıklandı', 64, P.green, 800, 'start', SERIF)}
+      ${txt(56, 466, `${komisyonMetni} için PGM sözleşmeli personel`, 29, P.muted, 500)}
+      ${txt(56, 510, 'alımı sözlü sınav sonuçları resmî olarak yayımlandı.', 29, P.muted, 500)}
+
+      <rect x="56" y="574" width="968" height="330" rx="16" fill="${P.panel}" stroke="${P.border}" stroke-width="2"/>
+      <rect x="56" y="574" width="14" height="330" fill="${P.green}"/>
+      ${txt(104, 650, 'BUGÜNÜN ÖZETİ', 25, P.muted, 700)}
+      ${txt(104, 770, `${bugun.length}`, 104, P.white, 800)}
+      ${txt(270, 770, bugun.length === 1 ? 'komisyon' : 'komisyon', 42, P.white, 700)}
+      ${txt(104, 842, `${fmt(toplamKontenjan)} kişilik kontenjan`, 34, P.amber, 800)}
+
+      <rect x="56" y="950" width="968" height="224" rx="14" fill="${P.panel2}" stroke="${P.border}" stroke-width="2"/>
+      ${txt(100, 1018, bugun.map((k) => k.komisyon).join(' • ').slice(0, 64), 34, P.white, 800)}
+      ${txt(100, 1074, 'Resmî sonuç bağlantıları ve tüm komisyonların son durumu', 27, P.muted, 500)}
+      ${txt(100, 1122, '657.com.tr üzerindeki canlı tabloda yer alıyor.', 27, P.muted, 500)}
+    `, 1, 'Kaynak: Adalet komisyonlarının resmî duyuruları  •  657.com.tr', totalSlides, tarihStr),
+  };
+
+  const listeSlaytlari = [];
+  for (let p = 0; p < listeSayfasi; p++) {
+    const rows = bugun.slice(p * sayfaBoyu, (p + 1) * sayfaBoyu);
+    const slideNo = p + 2;
+    let body = `
+      ${badge(56, 168, 'BUGÜN SONUÇ AÇIKLAYAN KOMİSYONLAR', P.green, P.bg1)}
+      ${txt(56, 280, 'Resmî PGM Sonuçları', 48, P.white, 800, 'start', SERIF)}
+      ${txt(56, 328, `${tarihStr} tarihinde yayımlanan sonuç duyuruları`, 25, P.muted, 500)}
+    `;
+    rows.forEach((k, i) => {
+      const y = 372 + i * 104;
+      const ad = k.komisyon.replace(' Bölge Adliye Mahkemesi', ' BAM').replace(' Bölge İdare Mahkemesi', ' BİM');
+      body += `
+        <rect x="56" y="${y}" width="968" height="88" rx="12" fill="${i % 2 === 0 ? P.panel : P.panel2}" stroke="${P.border}" stroke-width="1.5"/>
+        <rect x="56" y="${y}" width="10" height="88" fill="${P.green}"/>
+        ${txt(92, y + 55, `${p * sayfaBoyu + i + 1}. ${ad}`, 31, P.white, 800)}
+        ${txt(986, y + 55, `${fmt(k.kontenjan)} kadro`, 28, P.amber, 800, 'end')}
+      `;
+    });
+    body += `
+      <rect x="56" y="1152" width="968" height="66" rx="10" fill="${P.red}"/>
+      ${txt(540, 1194, 'Resmî bağlantılar → 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/', 22, P.white, 700, 'middle')}
+    `;
+    listeSlaytlari.push({
+      ad: `${tarih}-pgm-bugun-${String(slideNo).padStart(2, '0')}-${bugun.length}`,
+      olustur: () => renderSvg(body, slideNo, 'Tüm 192 komisyon tek tabloda güncel tutulur.', totalSlides, tarihStr),
+    });
+  }
+
+  const caption = `Bugün açıklanan PGM sözleşmeli personel alımı sonuçları (${tarihStr})
+
+${bugun.map((k) => `• ${k.komisyon}: ${fmt(k.kontenjan)} kişilik kontenjan`).join('\n')}
+
+Toplam ${bugun.length} adalet komisyonunda ${fmt(toplamKontenjan)} kişilik kontenjana ilişkin sözlü sınav sonuçları yayımlandı.
+
+Tüm 192 komisyonun güncel durumu ve doğrudan resmî bağlantılar:
+https://657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/
+
+#657comtr #AdaletBakanlığı #PGM #SözleşmeliPersonel #ZabıtKâtibi #Mübaşir #KPSS`;
+
+  return {
+    anahtar: `pgm-bugun-carousel:${tarih}:${bugun.length}:${toplamKontenjan}`,
+    ad: `${tarih}-pgm-bugun-${bugun.length}`,
+    aciklama: caption,
+    slaytlar: [slide1, ...listeSlaytlari],
+  };
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const OUT = process.argv[2] || 'D:/Yazılım/657astro/local-inceleme/ig-carousel/2026-12-11-bekleyen';
   mkdirSync(OUT, { recursive: true });

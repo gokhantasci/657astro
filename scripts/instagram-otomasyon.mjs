@@ -17,7 +17,7 @@ import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
 import { facebookaGonder } from './facebook-sayfa.mjs';
 import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
-import { pgmBekleyenCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
+import { pgmBekleyenCarouselVerisi, pgmBugunCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
 const KOK = fileURLToPath(new URL('../', import.meta.url));
 const DURUM = new URL('../src/data/instagram-otomasyon.json', import.meta.url);
@@ -231,9 +231,25 @@ function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
 // ---------- 10) Bakanlık haberleri -> Personel sekmesi gönderileri ----------
 const PERSONEL_BASLANGIC = '2026-12-07';
 const PERSONEL_YASI_GUN = 2;
-function personelIsleri(haberler, bugun) {
+const PGM_EKSIK_BASLANGIC = '2026-12-09';
+const PGM_VERISI = JSON.parse(readFileSync(new URL('../src/data/pgm-2026-komisyon-durum.json', import.meta.url), 'utf8'));
+const PGM_SONUC_HOSTLARI = new Set(PGM_VERISI.komisyonlar.map(k => {
+  try { return new URL(k.sonucUrl).hostname; } catch { return ''; }
+}).filter(Boolean));
+export const pgmSonucuMu = h => {
+  if (h.source !== 'Personel') return false;
+  const baslik = h.title.toLocaleLowerCase('tr-TR');
+  let host = '';
+  try { host = new URL(h.url).hostname; } catch {}
+  return /sonu[cç]|başarı|sorgu ekranı|sınavına ilişkin duyuru|sözlü sınav ilanı|sözlü mülakat/.test(baslik)
+    && PGM_SONUC_HOSTLARI.has(host)
+    && !/icra kat|icra kâ|infaz|koruma memuru|ceza infaz/.test(baslik);
+};
+export function personelIsleri(haberler, bugun) {
   const adaylar = haberler
     .filter(h => (h.personel || h.source === 'HSK') && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
+    .filter(h => h.source !== 'BBK')
+    .filter(h => !pgmSonucuMu(h))
     .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= PERSONEL_YASI_GUN; })
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'));
   return adaylar.map(h => {
@@ -249,6 +265,36 @@ function personelIsleri(haberler, bugun) {
       aciklama: `${kurumAd} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru ve tüm kurum haberleri için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketSatiri}`,
     };
   });
+}
+
+export function pgmSonucIsleri(haberler, durum) {
+  const yayinlanan = new Set(durum.yayinlanan);
+  const paylasilmisPgmHostlari = new Set(haberler
+    .filter(h => pgmSonucuMu(h) && yayinlanan.has(`personel:${kisa(h.url)}`))
+    .map(h => { try { return new URL(h.url).hostname; } catch { return ''; } })
+    .filter(Boolean));
+  return PGM_VERISI.komisyonlar
+    .filter(k => k.durum === 'aciklandi' && k.sonucUrl && k.sonucTarihi >= PGM_EKSIK_BASLANGIC)
+    .filter(k => !yayinlanan.has(`personel:${kisa(k.sonucUrl)}`) && !yayinlanan.has(`pgm-sonuc:${kisa(k.sonucUrl)}`))
+    .filter(k => { try { return !paylasilmisPgmHostlari.has(new URL(k.sonucUrl).hostname); } catch { return true; } })
+    .sort((a, b) => a.sonucTarihi.localeCompare(b.sonucTarihi) || a.komisyon.localeCompare(b.komisyon, 'tr'))
+    .map(k => {
+      const h = {
+        source: 'Personel',
+        institution: /Bölge (?:Adliye|İdare) Mahkemesi/.test(k.komisyon) ? k.komisyon : `${k.komisyon} Adliyesi`,
+        title: k.sonucBaslik || `${k.komisyon} PGM sözleşmeli personel alımı sözlü sınav sonuçları`,
+        date: k.sonucTarihi,
+        url: k.sonucUrl,
+        tags: ['PGM', 'Sözleşmeli Personel', 'Sonuç & İlan'],
+      };
+      return {
+        anahtar: `pgm-sonuc:${kisa(k.sonucUrl)}`,
+        tur: 'gonderi',
+        ad: `${k.sonucTarihi}-pgm-sonuc-${kisa(k.sonucUrl)}`,
+        olustur: () => G.personelHaberiGonderisi(h),
+        aciklama: `${k.komisyon} Adalet Komisyonu — PGM sözleşmeli personel alımı sözlü sınav sonuçları yayımlandı.\n\nTarih: ${G.tarihTR(k.sonucTarihi)}\n\nTüm 192 komisyonun güncel sonuç tablosu ve resmî bağlantılar için profildeki 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/ bağlantısına bakın.\n\n#AdaletBakanlığı #PGM #SözleşmeliPersonel #ZabıtKâtibi #Mübaşir #657`,
+      };
+    });
 }
 
 // ---------- 10b) 18 Bilirkişilik Bölge Kurulu -> BBK gönderileri ----------
@@ -394,6 +440,15 @@ try {
       slaytlar,
       aciklama,
     }]);
+  }
+  else if (komut === 'pgm-bugun') {
+    const veri = pgmBugunCarouselVerisi();
+    if (!veri) console.log('Bugün açıklanan yeni PGM komisyonu yok.');
+    else await calistir([{ ...veri, tur: 'carousel' }]);
+  }
+  else if (komut === 'pgm-eksik') {
+    const durum = durumOku();
+    await calistir(pgmSonucIsleri(haberleriOku(), durum));
   }
   else if (komut === 'bbk') {
     const durum = durumOku();

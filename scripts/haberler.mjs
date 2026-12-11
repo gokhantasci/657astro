@@ -209,15 +209,31 @@ export function ayristir(html, kaynak, sinir=KAYNAK_BASINA) {
 }
 
 // HSK arşiv sayfası büyük ve yavaştır; her kaynak bir kez yeniden denenir.
+// Kaynaklar sınırlı eşzamanlı taranır; tek bir erişilemeyen adalet.gov.tr alt alanı
+// bütün yayın zincirini dakikalarca sırada bekletmez.
 async function getir(url, deneme = 2) {
   try {
-    const r = await fetch(url, { headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (compatible; 657.com.tr haber okuyucu; +https://657.com.tr/)' }, signal: AbortSignal.timeout(60000) });
+    const r = await fetch(url, { headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (compatible; 657.com.tr haber okuyucu; +https://657.com.tr/)' }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.text();
   } catch (e) {
     if (deneme > 1) return getir(url, deneme - 1);
     throw e;
   }
+}
+
+async function esZamanli(liste, sinir, islem) {
+  const sonuc = new Array(liste.length);
+  let sira = 0;
+  const isciler = Array.from({ length: Math.min(sinir, liste.length) }, async () => {
+    while (true) {
+      const i = sira++;
+      if (i >= liste.length) return;
+      sonuc[i] = await islem(liste[i]);
+    }
+  });
+  await Promise.all(isciler);
+  return sonuc;
 }
 
 async function main() {
@@ -227,21 +243,30 @@ async function main() {
   let basarili = 0;
   const durumlar = [];
   const ayniKaynak = (h, k) => h.source === k.ad && (!k.kurum || h.institution === k.kurum);
-  for (const k of KAYNAKLAR) {
+  const taramalar = await esZamanli(KAYNAKLAR, 6, async (k) => {
     try {
       const liste = ayristir(await getir(k.url), k, k.sinir ?? KAYNAK_BASINA);
       if (!liste.length) throw new Error('haber bulunamadı (sayfa yapısı değişmiş olabilir)');
+      return { k, liste };
+    } catch (e) {
+      return { k, hata: e.message };
+    }
+  });
+  for (const tarama of taramalar) {
+    const { k } = tarama;
+    if (!tarama.hata) {
+      const { liste } = tarama;
       liste.forEach(h => sonuc.set(h.url, h));
       // Kaynak sayfası yalnız son haberleri gösterir; önceki çalıştırmalardaki haberler düşmesin diye korunur.
       onceki.filter(h => ayniKaynak(h, k) && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
       basarili++;
       durumlar.push({kaynak:k.ad,...(k.kurum?{kurum:k.kurum}:{}),url:k.url,basarili:true,adet:liste.length});
       console.log(`${(k.kurum ?? k.ad).padEnd(38)} ${liste.length} haber  ${k.url}`);
-    } catch (e) {
-      durumlar.push({kaynak:k.ad,...(k.kurum?{kurum:k.kurum}:{}),url:k.url,basarili:false,hata:e.message});
+    } else {
+      durumlar.push({kaynak:k.ad,...(k.kurum?{kurum:k.kurum}:{}),url:k.url,basarili:false,hata:tarama.hata});
       // Okunamayan kaynağın önceki haberleri listede kalır.
       onceki.filter(h => ayniKaynak(h, k) && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
-      console.warn(`${(k.kurum ?? k.ad).padEnd(38)} OKUNAMADI: ${e.message}`);
+      console.warn(`${(k.kurum ?? k.ad).padEnd(38)} OKUNAMADI: ${tarama.hata}`);
     }
   }
   try{
