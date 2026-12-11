@@ -271,7 +271,7 @@ async function main() {
   }
   try{
     const katalog=await readFile(PERSONEL_KAYNAKLARI,'utf8').then(JSON.parse).catch(()=>({kurumlar:[]}));
-    const personel=await personelHaberleriniTara({onceki,katalog,sinirTarih});
+    const personel=await personelHaberleriniTara({onceki,katalog,sinirTarih,eszamanli:18});
     personel.haberler.forEach(h=>sonuc.set(h.url,h));durumlar.push(...personel.durumlar);
     basarili+=personel.durumlar.filter(d=>d.kaynak==='Personel'&&d.basarili).length;
     await writeFile(PERSONEL_KAYNAKLARI,JSON.stringify(personel.katalog,null,1)+'\n');
