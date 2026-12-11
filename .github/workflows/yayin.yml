@@ -71,6 +71,22 @@ jobs:
         continue-on-error: true
         env:
           TZ: Europe/Istanbul
+      - name: Pages paketini küçült
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Modeller Pages'ten değil, Cloudflare Worker arkasındaki /opt/657-modeller kaynağından sunulur.
+          # Canlı kaynak doğrulanmadan yerel derleme kopyasını paketten çıkarma.
+          curl -fsS --retry 3 --retry-delay 2 -o /dev/null https://657.com.tr/modeller/resolve/Qwen3-0.6B-q4f16_1-MLC/hazir.json
+          curl -fsS --retry 3 --retry-delay 2 -o /dev/null https://657.com.tr/modeller/piper/hazir.json
+          rm -rf -- dist/modeller
+          bytes=$(du -sb dist | cut -f1)
+          files=$(find dist -type f | wc -l)
+          echo "Pages paketi: ${bytes} bayt, ${files} dosya"
+          if [ "$bytes" -gt 1600000000 ]; then
+            echo "Pages paketi 1,6 GB ham boyut güvenlik eşiğini aşıyor."
+            exit 1
+          fi
       - name: Veri değişikliklerini kaydet
         continue-on-error: true
         run: |

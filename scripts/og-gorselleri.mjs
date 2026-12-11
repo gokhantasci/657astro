@@ -1,5 +1,7 @@
 // Sayfaya özel paylaşım görseli (SEO yol haritası P2-3). Derleme sonunda dist/ taranır: varsayılan görseli (paylasim.png) kullanan
-// dizinlenebilir her sayfa için başlık ve bölüm adı yazılı 1200×630 JPEG üretilir ve og:image / twitter:image ona çevrilir.
+// dizinlenebilir sayfalar için başlık ve bölüm adı yazılı 1200×630 JPEG üretilir ve og:image / twitter:image ona çevrilir.
+// On binlerce mekanik detay sayfası (GYS soruları ve sözlük maddeleri) bölüm başına tek markalı görsel paylaşır;
+// böylece GitHub Pages paketine aynı tasarımın on binlerce JPEG kopyası girmez.
 // Görseller yalnız dist/og/ altında üretilir; depoya girmez. Elle: node scripts/og-gorselleri.mjs dist
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -9,6 +11,10 @@ import sharp from 'sharp';
 
 const SITE = 'https://657.com.tr';
 const VARSAYILAN = `${SITE}/paylasim.png`;
+const PAYLASILAN = [
+  { test: yol => yol.startsWith('/gys-app/soru/'), ad: 'gys-soru-bankasi.jpg', baslik: 'Görevde Yükselme Soru Bankası', alt: 'GYS soru bankası' },
+  { test: yol => ['/kelime/', '/kelimeler/', '/sozlukyeni/', '/hukuk-sozlugu/'].some(kok => yol.startsWith(kok)), ad: 'hukuk-sozlugu.jpg', baslik: 'Hukuk ve Kamu Terimleri Sözlüğü', alt: 'Hukuk sözlüğü' },
+];
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const coz = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
@@ -54,27 +60,37 @@ export async function ogGorselleriniUret(dist) {
   const gez = d => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) { if (e.name !== 'og' && e.name !== '_astro') gez(p); } else if (e.name === 'index.html') dosyalar.push(p); } };
   gez(dist);
   mkdirSync(join(dist, 'og'), { recursive: true });
-  const isler = [];
+  const sayfalar = [];
+  const gorseller = new Map();
   for (const f of dosyalar) {
     const html = readFileSync(f, 'utf8');
     if (!html.includes(`content="${VARSAYILAN}"`) || /name="robots" content="noindex/.test(html) || /http-equiv="refresh"/i.test(html.slice(0, 3000))) continue;
     const yol = '/' + relative(dist, f).replace(/\\/g, '/').replace(/index\.html$/, '');
     const baslik = coz((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '').replace(/\s*\|\s*[^|]*657\.com\.tr\s*$/, '').replace(/\s*\|\s*[^|]+$/, '');
     if (!baslik || yol === '/') continue;
-    const ad = createHash('sha1').update(yol).digest('hex').slice(0, 16) + '.jpg';
-    isler.push({ f, html, ad, baslik, alt: bolum(yol, html) });
+    const paylasilan = PAYLASILAN.find(kural => kural.test(yol));
+    const gorsel = paylasilan ?? {
+      ad: createHash('sha1').update(yol).digest('hex').slice(0, 16) + '.jpg',
+      baslik,
+      alt: bolum(yol, html),
+    };
+    gorseller.set(gorsel.ad, gorsel);
+    sayfalar.push({ f, html, ad: gorsel.ad });
   }
+  const isler = [...gorseller.values()];
   let i = 0;
   const calis = async () => {
     for (let is; (is = isler[i++]);) {
       const hedef = join(dist, 'og', is.ad);
       if (!existsSync(hedef)) await sharp(Buffer.from(svg(is.baslik, is.alt))).jpeg({ quality: 78, mozjpeg: true }).toFile(hedef);
-      const url = `${SITE}/og/${is.ad}`;
-      writeFileSync(is.f, is.html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, `$1${url}$2`));
     }
   };
   await Promise.all(Array.from({ length: 8 }, calis));
-  return isler.length;
+  for (const sayfa of sayfalar) {
+    const url = `${SITE}/og/${sayfa.ad}`;
+    writeFileSync(sayfa.f, sayfa.html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, `$1${url}$2`));
+  }
+  return gorseller.size;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
