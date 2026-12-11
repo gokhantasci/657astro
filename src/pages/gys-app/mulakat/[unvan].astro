@@ -1,0 +1,15 @@
+---
+import GysSayfa from '../../../components/GysSayfa.astro';
+import { mulakatUnvanlari, type MulakatUnvani } from '../../../lib/mulakat-unvanlari';
+
+export function getStaticPaths() {
+  return mulakatUnvanlari.map((unvan) => ({
+    params: { unvan: unvan.id },
+    props: { unvan },
+  }));
+}
+
+const { unvan } = Astro.props as { unvan: MulakatUnvani };
+const yol = `/mulakat/${unvan.id}/`;
+---
+<GysSayfa standalone={true} initialTab="mulakat" activeHref={yol} mulakatUnvanId={unvan.id} />
