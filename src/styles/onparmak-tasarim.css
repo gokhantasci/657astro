@@ -1497,3 +1497,53 @@ html[data-sub-tema="onparmak"] .btn--primary:hover,
 html[data-sub-tema="onparmak"] .op-btn-start:hover {
   background: #0F7BA6 !important;
 }
+
+/* ── Açık tema buton kontrastı & iki sütun eşit yükseklik (.op-iki-sutun) ── */
+html[data-sub-tema="onparmak"] .sub-bar__eylem .tema,
+html[data-sub-tema="onparmak"] .sub-bar__eylem .tema *,
+html[data-sub-tema="onparmak"] .sub-bar__eylem .op-kisayol-btn,
+html[data-sub-tema="onparmak"] .sub-bar__eylem .op-kisayol-btn * {
+  color: #1A202C !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+}
+html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema,
+html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema *,
+html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .op-kisayol-btn,
+html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .op-kisayol-btn * {
+  color: #F5F5F6 !important;
+}
+html[data-sub-tema="onparmak"] .sub-bar__eylem .tema {
+  background: #FFFFFF !important;
+  border: 1px solid #B6C2D1 !important;
+}
+html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema {
+  background: #2C2C2F !important;
+  border: 1px solid #414145 !important;
+}
+html[data-sub-tema="onparmak"] .op-iki-sutun {
+  align-items: stretch !important;
+}
+html[data-sub-tema="onparmak"] .op-iki-sutun > .op-ayarlar {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+html[data-sub-tema="onparmak"] .op-iki-sutun > .op-ayarlar > .op-card-body {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+html[data-sub-tema="onparmak"] .op-iki-sutun > .op-ayarlar > .op-card-body > :last-child {
+  margin-top: auto !important;
+}
+html[data-sub-tema="onparmak"] .op-metin-ara {
+  padding-right: 14px !important;
+  text-overflow: ellipsis !important;
+}
+html[data-sub-tema="onparmak"] .op-gelismis-ozet,
+html[data-sub-tema="onparmak"] .op-ayarlar details > summary {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
