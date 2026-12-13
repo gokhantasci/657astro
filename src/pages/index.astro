@@ -86,8 +86,41 @@ const jsonLd = [
       <nav class="sade-recent" aria-label="Son ziyaret edilen veya bugün en çok okunan sayfalar" data-son-ziyaretler hidden></nav>
 
       <p class="sade-quiet">
-        <strong>{araclar.length}</strong> araç · <strong>{haberAkisi.kaynaklar.length}</strong> resmî kaynak · Kayıt gerektirmez, verileriniz tarayıcıda kalır
+        <strong>{araclar.length}</strong> araç · <strong>{haberAkisi.kaynaklar.length}</strong> resmî kaynak<span class="sade-quiet__sayac" data-sayac-oge="islem" hidden> · <strong class="num" data-sayac-deger="islem">0</strong> toplam hesaplama</span> · Kayıt gerektirmez, verileriniz tarayıcıda kalır
       </p>
+
+      <div class="sade-counters-wrap" aria-label="Canlı kullanım sayaçları" data-sade-sayaclar hidden>
+        <div class="sade-counters">
+          <a class="sade-counter" href="https://gys.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="gys" hidden>
+            <strong class="num" data-sayac-deger="gys">0</strong>
+            <span>GYS soru</span>
+          </a>
+          <a class="sade-counter" href="https://onparmak.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="onparmak" hidden>
+            <strong class="num" data-sayac-deger="onparmak">0</strong>
+            <span>klavye sınavı</span>
+          </a>
+        </div>
+        <div class="sade-counters sade-counters--alt">
+          <a class="sade-counter-mini" href="/enflasyon-farki-hesaplama-robotu/" data-sayac-oge="enflasyon" hidden>
+            <span>Enflasyon Farkı</span><strong class="num" data-sayac-deger="enflasyon">0</strong>
+          </a>
+          <a class="sade-counter-mini" href="/memur-maas-hesaplama/" data-sayac-oge="maas" hidden>
+            <span>Memur Maaşı</span><strong class="num" data-sayac-deger="maas">0</strong>
+          </a>
+          <a class="sade-counter-mini" href="/kesinlesme/" data-sayac-oge="kesinlesme" hidden>
+            <span>Kesinleşme Süresi</span><strong class="num" data-sayac-deger="kesinlesme">0</strong>
+          </a>
+          <a class="sade-counter-mini" href="/hukuki-sure-hesaplama/" data-sayac-oge="hukuki-sure" hidden>
+            <span>Hukuki Süre</span><strong class="num" data-sayac-deger="hukuki-sure">0</strong>
+          </a>
+          <a class="sade-counter-mini" href="/yargilamagideri/" data-sayac-oge="yargilama" hidden>
+            <span>Yargılama Gideri</span><strong class="num" data-sayac-deger="yargilama">0</strong>
+          </a>
+          <a class="sade-counter-mini" href="/udf-editor/" data-sayac-oge="udf" hidden>
+            <span>UYAP Web Editör</span><strong class="num" data-sayac-deger="udf">0</strong>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -387,6 +420,73 @@ const jsonLd = [
     color: var(--color-muted);
   }
   .sade-quiet strong { color: var(--color-ink-2); font-weight: 600; }
+  .sade-quiet__sayac strong { color: var(--color-accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sade-counters-wrap {
+    margin: 14px auto 0;
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+  .sade-counters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .sade-counters--alt {
+    gap: 6px;
+  }
+  .sade-counter-mini {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-rule) 65%, transparent);
+    background: color-mix(in srgb, var(--color-paper-2) 55%, transparent);
+    font-size: 11.5px;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .sade-counter-mini strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .sade-counter-mini:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-rule));
+    color: var(--color-accent-text);
+  }
+  .sade-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-rule) 82%, transparent);
+    background: color-mix(in srgb, var(--color-paper-2) 72%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 12.5px;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+  .sade-counter strong {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .sade-counter:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 42%, var(--color-rule));
+    color: var(--color-ink);
+    transform: translateY(-1px);
+  }
 
   .sade-main {
     padding-block: 40px 64px;
@@ -638,4 +738,5 @@ const jsonLd = [
 
 <script>
   import '../scripts/anasayfa-arama';
+  import '../scripts/canli-sayac-satir';
 </script>
