@@ -2,22 +2,22 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "3.4.0",
+      "currentVersion": "3.4.1",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak font ve boyut ayarı (Aa düğmesi, %LOCALAPPDATA%\\657\\ui-prefs.json)."
+      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
     },
     "dikte": {
-      "currentVersion": "1.2.5",
+      "currentVersion": "1.2.6",
       "downloadUrl": "https://dikte.657.com.tr/downloads/dikte.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak günlük bildirim (350 ms gecikmeli), ortak font/boyut (Aa) ve koyu tema ToolTip stili."
+      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
     },
     "barkod": {
-      "currentVersion": "2.1.4",
+      "currentVersion": "2.1.5",
       "downloadUrl": "https://barkod.657.com.tr/downloads/barkod.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak günlük bildirim (350 ms gecikmeli), ortak font/boyut (Aa) ve koyu tema ToolTip stili."
+      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
     },
     "terficetveli": {
       "currentVersion": "1.2.4",
@@ -26,16 +26,16 @@
       "releaseNotes": "Tüm tarih gösterimleri ve Excel çıktıları gg/aa/yyyy biçimine alındı."
     },
     "kesinlesme": {
-      "currentVersion": "3.3.0",
+      "currentVersion": "3.3.1",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak font ve boyut ayarı (Aa düğmesi, %LOCALAPPDATA%\\657\\ui-prefs.json)."
+      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
     },
     "cezahesap": {
-      "currentVersion": "3.1.0",
+      "currentVersion": "3.1.1",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak font ve boyut ayarı (Aa düğmesi, %LOCALAPPDATA%\\657\\ui-prefs.json)."
+      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
     }
   },
   "announcements": [
