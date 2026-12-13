@@ -258,26 +258,52 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             </div>
           </details>
 
-          <!-- Büyük Geri Sayım Bildirimi -->
-          <div id="rmCountdownBanner" class="du-countdown-banner" hidden>
-            <span class="du-muted">Düello başlıyor…</span>
-            <strong id="rmCountdownNum">5</strong>
+          <!-- Büyük Merkezî Geri Sayım Overlay (Sınav Modu) -->
+          <div id="rmCountdownBanner" class="du-countdown-overlay" hidden>
+            <div class="du-countdown-card">
+              <div class="du-countdown-label">DÜELLO BAŞLIYOR</div>
+              <div class="du-countdown-ring">
+                <strong id="rmCountdownNum">5</strong>
+              </div>
+              <p class="du-countdown-sub">Ellerinizi ana sıraya yerleştirin…</p>
+              <button type="button" class="du-ph-btn" id="rmSoundToggle">🔊 Ses Açık</button>
+            </div>
           </div>
 
-          <div class="du-grid" style="margin-top:12px">
-            <!-- Sol: Canlı Pist & Yazma Alanı -->
-            <div>
+          <div class="du-room-layout" id="rmRoomLayout" style="margin-top:12px">
+            <!-- Sol / Ana: Canlı Pist & OnParmak Sınav Görünümü -->
+            <div class="du-main-col">
               <div id="rmTrack" class="du-track"></div>
 
-              <div id="rmRaceBox" hidden style="margin-top:14px">
-                <div class="du-timer-row">
-                  <span>Kalan süre: <strong id="rmTime">03:00</strong></span>
-                  <span>Hız: <strong id="rmWpm">0</strong> Kelime/Dk</span>
-                  <span>Doğruluk: <strong id="rmAcc">%100</strong></span>
-                  <span>Hata: <strong id="rmErr">0</strong></span>
+              <div id="rmRaceBox" class="du-exam-box" hidden>
+                <div class="du-exam-bar">
+                  <div class="du-timer-row">
+                    <span>Süre: <strong id="rmTime">03:00</strong></span>
+                    <span>Hız: <strong id="rmWpm">0</strong> Kelime/Dk</span>
+                    <span>Doğruluk: <strong id="rmAcc">%100</strong></span>
+                    <span>Hata: <strong id="rmErr">0</strong></span>
+                  </div>
+                  <div class="du-exam-prefs">
+                    <select id="duFontSize" class="du-mini-select" title="Yazı boyutu">
+                      <option value="kucuk">A- Küçük</option>
+                      <option value="orta" selected>A Orta</option>
+                      <option value="buyuk">A+ Büyük</option>
+                    </select>
+                    <select id="duFontFam" class="du-mini-select" title="Yazı tipi">
+                      <option value="sans" selected>Sans-serif</option>
+                      <option value="mono">Monospace</option>
+                    </select>
+                    <select id="duViewMode" class="du-mini-select" title="Çalışma görünümü">
+                      <option value="sinav" selected>Sınav Modu</option>
+                      <option value="satirici">Satır İçi (Dar)</option>
+                    </select>
+                    <button type="button" class="du-ph-btn" id="rmRaceSoundBtn" title="Geri sayım / klavye sesi">🔊</button>
+                  </div>
                 </div>
-                <div class="du-prompt" id="rmPrompt"></div>
-                <textarea class="du-input" id="rmInput" placeholder="Yarış başladığında buraya yazın…"></textarea>
+                <div class="du-prompt-wrap" id="duPromptWrap" data-size="orta" data-fam="sans" data-view="sinav">
+                  <div class="du-prompt" id="rmPrompt"></div>
+                  <textarea class="du-input" id="rmInput" placeholder="Yarış başladığında metni buraya yazmaya başlayın…" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                </div>
               </div>
             </div>
 
@@ -415,13 +441,42 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-lane__player { display: inline-flex; align-items: center; min-width: 0; }
   .du-root .du-bar { height: 8px; background: var(--op-line); border-radius: 99px; overflow: hidden; }
   .du-root .du-bar > i { display: block; height: 100%; background: #1389B8; transition: width 0.25s linear; }
-  .du-root .du-timer-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 8px; color: var(--op-muted); }
-  .du-root .du-timer-row strong { color: var(--op-ink); }
-  .du-root .du-prompt { padding: 12px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.65; margin-bottom: 8px; user-select: none; }
-  .du-root .du-prompt .ok { color: var(--op-good); }
-  .du-root .du-prompt .bad { color: var(--op-bad); text-decoration: underline; }
-  .du-root .du-prompt .cur { border-bottom: 2px solid var(--op-accent); }
-  .du-root .du-input { width: 100%; min-height: 92px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); color: var(--op-ink); font-family: Consolas, monospace; font-size: 14px; padding: 10px; box-sizing: border-box; }
+  .du-root .du-room-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.75fr); gap: 16px; align-items: start; }
+  .du-root .du-room-layout.is-racing { grid-template-columns: 1fr; }
+  .du-root .du-room-layout.is-racing .du-chat-box { height: 180px; }
+  .du-root .du-main-col { display: grid; gap: 12px; min-width: 0; }
+  .du-root .du-exam-box { display: grid; gap: 10px; }
+  .du-root .du-exam-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
+  .du-root .du-exam-prefs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .du-root .du-timer-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin: 0; color: var(--op-muted); }
+  .du-root .du-timer-row strong { color: var(--op-ink); font-variant-numeric: tabular-nums; }
+  .du-root .du-prompt-wrap { display: grid; gap: 10px; }
+  .du-root .du-prompt {
+    height: clamp(160px, 26vh, 230px); overflow-y: auto; scroll-behavior: smooth;
+    padding: 16px 20px; border: 2px solid var(--op-line); border-radius: 8px;
+    background: var(--op-panel); color: var(--op-ink);
+    font-family: Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.85;
+    text-align: left; user-select: none; box-sizing: border-box;
+  }
+  .du-root .du-prompt-wrap[data-size="kucuk"] .du-prompt,
+  .du-root .du-prompt-wrap[data-size="kucuk"] .du-input { font-size: 15px; }
+  .du-root .du-prompt-wrap[data-size="buyuk"] .du-prompt,
+  .du-root .du-prompt-wrap[data-size="buyuk"] .du-input { font-size: 22px; }
+  .du-root .du-prompt-wrap[data-fam="mono"] .du-prompt,
+  .du-root .du-prompt-wrap[data-fam="mono"] .du-input { font-family: Consolas, ui-monospace, monospace; }
+  .du-root .du-prompt-wrap[data-view="satirici"] .du-prompt { height: 108px; }
+  .du-root .du-prompt-wrap[data-view="satirici"] .du-input { min-height: 54px; height: 54px; resize: none; padding: 11px 16px; }
+  .du-root .du-prompt .ok { color: #16a34a; }
+  .du-root .du-prompt .bad { color: #dc2626; background: rgba(239, 68, 68, 0.14); border-radius: 3px; text-decoration: underline; }
+  .du-root .du-prompt .cur { background: rgba(19, 137, 184, 0.22); border-bottom: 2px solid #1389B8; border-radius: 2px; padding: 0 1px; }
+  .du-root .du-input {
+    width: 100%; min-height: clamp(130px, 22vh, 210px);
+    border: 2px solid #2fb1c0; border-radius: 8px;
+    background: var(--op-panel); color: var(--op-ink);
+    font-family: Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.75;
+    padding: 14px 18px; box-sizing: border-box; resize: vertical; outline: none;
+  }
+  .du-root .du-input:focus { border-color: #1389B8; box-shadow: 0 0 0 3px rgba(19, 137, 184, 0.18); }
   .du-root .du-chat-box { border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); display: flex; flex-direction: column; height: 320px; }
   .du-root .du-chat-head { padding: 8px 12px; font-size: 11.5px; font-weight: 700; color: var(--op-muted); border-bottom: 1px solid var(--op-line); }
   .du-root .du-chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
@@ -429,12 +484,33 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-chat-form input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12px; }
   .du-root .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .du-root .du-table th, .du-root .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
-  .du-root .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+  .du-root .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; height: 26px; padding: 0 8px; font-size: 11.5px; }
   .du-root .du-live-settings { border: 1px solid var(--op-line); border-radius: 8px; padding: 8px 12px; background: var(--color-paper-3); }
   .du-root .du-live-settings summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--op-accent); list-style: none; }
-  .du-root .du-countdown-banner { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px; border-radius: 8px; border: 1px solid var(--op-accent); background: var(--op-tint); }
-  .du-root .du-countdown-banner strong { font-size: 36px; font-weight: 800; color: var(--op-accent); font-variant-numeric: tabular-nums; line-height: 1; }
-  @media (max-width: 900px) { .du-root .du-grid, .du-root .du-row2, .du-root .du-row3 { grid-template-columns: 1fr; } }
+  .du-root .du-countdown-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(8px);
+    padding: 20px;
+  }
+  .du-root .du-countdown-overlay[hidden] { display: none !important; }
+  .du-root .du-countdown-card {
+    background: var(--op-panel); border: 1px solid var(--op-line);
+    border-radius: 18px; padding: 34px 44px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: grid; gap: 14px; justify-items: center; min-width: 280px;
+  }
+  .du-root .du-countdown-label { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--op-accent); }
+  .du-root .du-countdown-ring {
+    width: 116px; height: 116px; border-radius: 999px;
+    border: 4px solid var(--op-accent); background: var(--op-tint);
+    display: grid; place-items: center;
+    animation: duPop 0.9s ease infinite;
+  }
+  .du-root .du-countdown-ring strong { font-size: 56px; font-weight: 800; color: var(--op-accent); font-variant-numeric: tabular-nums; line-height: 1; }
+  .du-root .du-countdown-sub { margin: 0; font-size: 13.5px; color: var(--op-muted); }
+  @keyframes duPop { 0% { transform: scale(1); } 25% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @media (max-width: 900px) { .du-root .du-grid, .du-root .du-row2, .du-root .du-row3, .du-root .du-room-layout { grid-template-columns: 1fr; } }
 </style>
 
 <script>
@@ -504,6 +580,69 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   const avBadge = (avatar: string, color?: string) =>
     `<span class="du-av-badge" style="background:${esc(color || '#1389B8')}">${esc(avatar || '👤')}</span>`;
   const fmtCap = (count: number, max: number) => max === 0 ? `${count} / ∞` : `${count}/${max}`;
+
+  // Geri sayım ve başlangıç sesi (Web Audio API — harici dosya gerektirmez)
+  let soundOn = localStorage.getItem('657:duello:ses') !== '0';
+  let lastBeepedSec = -1;
+  let audioCtx: AudioContext | null = null;
+  function playBeep(freq = 560, durMs = 110, vol = 0.14) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durMs / 1000);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + durMs / 1000);
+    } catch {}
+  }
+  function updateSoundBtns() {
+    const b1 = document.getElementById('rmSoundToggle');
+    const b2 = document.getElementById('rmRaceSoundBtn');
+    if (b1) b1.textContent = soundOn ? '🔊 Ses Açık' : '🔇 Sessiz';
+    if (b2) b2.textContent = soundOn ? '🔊' : '🔇';
+  }
+  const toggleSound = () => {
+    soundOn = !soundOn;
+    localStorage.setItem('657:duello:ses', soundOn ? '1' : '0');
+    updateSoundBtns();
+    if (soundOn) playBeep(720, 80, 0.1);
+  };
+  document.getElementById('rmSoundToggle')?.addEventListener('click', toggleSound);
+  document.getElementById('rmRaceSoundBtn')?.addEventListener('click', toggleSound);
+  updateSoundBtns();
+
+  // Kullanıcı çalışma görünümü tercihleri (yazı boyutu, tipi, sınav/satır içi)
+  const promptWrap = document.getElementById('duPromptWrap');
+  const prefSize = document.getElementById('duFontSize') as HTMLSelectElement | null;
+  const prefFam = document.getElementById('duFontFam') as HTMLSelectElement | null;
+  const prefView = document.getElementById('duViewMode') as HTMLSelectElement | null;
+  const savedView = (() => { try { return JSON.parse(localStorage.getItem('657:duello:gorunum') || '{}'); } catch { return {}; } })();
+  function applyViewPrefs() {
+    if (!promptWrap) return;
+    const sz = prefSize?.value || savedView.size || 'orta';
+    const fm = prefFam?.value || savedView.fam || 'sans';
+    const vw = prefView?.value || savedView.view || 'sinav';
+    promptWrap.dataset.size = sz;
+    promptWrap.dataset.fam = fm;
+    promptWrap.dataset.view = vw;
+    localStorage.setItem('657:duello:gorunum', JSON.stringify({ size: sz, fam: fm, view: vw }));
+  }
+  if (prefSize && savedView.size) prefSize.value = savedView.size;
+  if (prefFam && savedView.fam) prefFam.value = savedView.fam;
+  if (prefView && savedView.view) prefView.value = savedView.view;
+  applyViewPrefs();
+  prefSize?.addEventListener('change', applyViewPrefs);
+  prefFam?.addEventListener('change', applyViewPrefs);
+  prefView?.addEventListener('change', applyViewPrefs);
 
   // Sistemdeki metin arşivini yükle (klavye-metinleri.json)
   let textArchive: { gruplar: any[]; metinler: string[] } | null = null;
@@ -637,10 +776,19 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         const banner = document.getElementById('rmCountdownBanner')!;
         const numEl = document.getElementById('rmCountdownNum')!;
         if (room.status === 'countdown') {
+          const leftSec = Math.max(1, room.countdownLeft || 1);
           banner.hidden = false;
-          numEl.textContent = String(Math.max(1, room.countdownLeft || 1));
+          numEl.textContent = String(leftSec);
+          if (leftSec !== lastBeepedSec) {
+            lastBeepedSec = leftSec;
+            playBeep(leftSec <= 3 ? 660 : 520, 110, 0.14);
+          }
         } else {
           banner.hidden = true;
+          if (prevStatus === 'countdown' && room.status === 'racing') {
+            lastBeepedSec = -1;
+            playBeep(920, 220, 0.18);
+          }
         }
 
         if (prevStatus !== 'racing' && room.status === 'racing') {
@@ -813,6 +961,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('rmStatus')!.textContent = room.status === 'waiting' ? 'Bekleniyor' : room.status === 'countdown' ? `Başlıyor (${room.countdownLeft})` : room.status === 'racing' ? 'Yarış sürüyor' : 'Tamamlandı';
     document.getElementById('rmRaceBox')!.hidden = room.status !== 'racing';
     document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
+    document.getElementById('rmRoomLayout')?.classList.toggle('is-racing', room.status === 'racing');
 
     const track = document.getElementById('rmTrack')!;
     const hideLive = room.status === 'racing' && room.showLive === false;
@@ -998,6 +1147,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const numEl = document.getElementById('rmCountdownNum')!;
     banner.hidden = false;
     numEl.textContent = String(room.countdownLeft);
+    playBeep(room.countdownLeft <= 3 ? 660 : 520, 110, 0.14);
     room.chat.push({ name: 'Sistem', avatar: '⏱️', text: `Düello ${room.countdownLeft} saniye içinde başlıyor! Hazır olun.` });
     renderRoom();
 
@@ -1006,11 +1156,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       room.countdownLeft--;
       if (room.countdownLeft > 0) {
         numEl.textContent = String(room.countdownLeft);
+        playBeep(room.countdownLeft <= 3 ? 660 : 520, 110, 0.14);
         renderRoom();
         return;
       }
       clearInterval(cdTimer);
       banner.hidden = true;
+      playBeep(920, 220, 0.18);
       startLocalRace();
     }, 1000);
   });
@@ -1060,7 +1212,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         html += `<span class="cur">${ch}</span>`;
       } else html += ch;
     }
-    document.getElementById('rmPrompt')!.innerHTML = html;
+    const promptEl = document.getElementById('rmPrompt')!;
+    promptEl.innerHTML = html;
+    const curEl = promptEl.querySelector('.cur') as HTMLElement | null;
+    if (curEl) {
+      const targetTop = curEl.offsetTop - promptEl.clientHeight / 2 + curEl.offsetHeight / 2;
+      promptEl.scrollTop = Math.max(0, targetTop);
+    }
     const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
     if (!me) return;
     const elapsedMin = Math.max(0.05, (Date.now() - (room.startedAt || Date.now())) / 60000);
