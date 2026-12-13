@@ -7,7 +7,7 @@ kategori: ["Ekonomi","Enflasyon","Maaş"]
 odakAnahtar: "aralik 2026 enflasyon beklentisi"
 hedefAnahtarlar: ["enflasyon beklentisi","enflasyon farkı","memur zammı"]
 etiketler: ["enflasyon farkı","emekli maaşı","toplu sözleşme"]
-kaynak: "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-085d78c0-9809-4b33-a6b6-21e0a22a6405-q9zVJXo"
+kaynak: "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Aralık 2026 enflasyon beklentisi ve Ocak 2027 maaş zammı görünümünü temsil eden 657.com.tr kapak görseli"
 ---
@@ -63,4 +63,4 @@ Güncel anket tahminlerini değiştirerek kendi beklenti senaryonuzu denemek iç
 
 ## Resmî Kaynaklar
 
-[TCMB Piyasa Katılımcıları Anketi (Aralık 2026)](https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-085d78c0-9809-4b33-a6b6-21e0a22a6405-q9zVJXo) · [AA Finans Enflasyon Beklenti Anketi (Kasım 2026)](https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463) · [TÜİK Enflasyon Verisi](https://veriportali.tuik.gov.tr/tr/press/58299)
+[TCMB Piyasa Katılımcıları Anketi (Aralık 2026)](https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES) · [AA Finans Enflasyon Beklenti Anketi (Kasım 2026)](https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463) · [TÜİK Enflasyon Verisi](https://veriportali.tuik.gov.tr/tr/press/58299)
