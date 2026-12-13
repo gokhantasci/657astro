@@ -10,6 +10,17 @@ type PlatformOzet = {
   onparmak?: { toplam?: number };
 };
 
+type BarkodOzet = {
+  total?: number;
+  today?: number;
+};
+
+type DikteOzet = {
+  totalSessionsCreated?: number;
+  totalMobileConnectionsEver?: number;
+  totalWordsDelivered?: number;
+};
+
 const root = document.querySelector<HTMLElement>('[data-sade-sayaclar]');
 if (root) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,15 +49,22 @@ if (root) {
   void Promise.allSettled([
     fetch('/_657-servis/api/hesaplama').then((r) => (r.ok ? (r.json() as Promise<SayacOzet>) : null)),
     fetch('/_657-servis/api/platform-sayac').then((r) => (r.ok ? (r.json() as Promise<PlatformOzet>) : null)),
-  ]).then(([hRes, pRes]) => {
+    fetch('https://barkod.657.com.tr/api/scan-total').then((r) => (r.ok ? (r.json() as Promise<BarkodOzet>) : null)),
+    fetch('https://dikte.657.com.tr/stats').then((r) => (r.ok ? (r.json() as Promise<DikteOzet>) : null)),
+  ]).then(([hRes, pRes, bRes, dRes]) => {
     const hData = hRes.status === 'fulfilled' ? hRes.value : null;
     const pData = pRes.status === 'fulfilled' ? pRes.value : null;
+    const bData = bRes.status === 'fulfilled' ? bRes.value : null;
+    const dData = dRes.status === 'fulfilled' ? dRes.value : null;
     const s = hData?.sayaclar ?? {};
 
     const entries: Array<[string, number | undefined]> = [
       ['islem', hData?.toplam],
       ['gys', pData?.gys?.toplam],
       ['onparmak', pData?.onparmak?.toplam],
+      ['barkod', bData?.total],
+      ['dikte-kelime', dData?.totalWordsDelivered],
+      ['dikte-oturum', dData?.totalSessionsCreated],
       ['enflasyon', s.enflasyon?.toplam],
       ['maas', s.maas?.toplam],
       ['kesinlesme', s.kesinlesme?.toplam],
