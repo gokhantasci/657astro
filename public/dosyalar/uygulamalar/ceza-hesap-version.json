@@ -1,18 +1,19 @@
 {
   "product": "Ceza Hesap",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "fileName": "ceza-hesap.exe",
   "url": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe.sha256",
   "articleUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/",
   "bytes": 2469888,
   "mib": 2.36,
-  "sha256": "ecc08ebab29397c9bfdd40ca60dc2ea39dc728110a99929f592b78ccfc5b8329",
-  "releasedAt": "2026-12-13T16:03:13Z",
+  "sha256": "bb82ceb3b1676642c57417fceb4d6973e7cd64734665dfb8d91657919f662451",
+  "releasedAt": "2026-12-13T16:07:33Z",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
   "notes": [
-    "Açık temada haber şeridi ve başlık düğmeleri yüksek kontrastlı hale getirildi",
-    "Ortak footer standardı: 657.com.tr | Gökhan TAŞÇI - Sakarya Yazı İşleri Müdürü 139329"
+    "TCK 61/6 kritik matematik düzeltmesi: pay önce çarpılır ((deger * pay) / payda) — 2/3, 3/4 gibi kesirlerde erken yuvarlama hatası giderildi",
+    "Normalize() ay>=12 -> yıl taşıma hatası düzeltildi (ör. 10 ay + 1/2 = 1 yıl 3 ay)",
+    "12/12 Yargıtay TCK 61-62 senaryosu doğrulandı (hapis + adli para cezası)"
   ]
 }
