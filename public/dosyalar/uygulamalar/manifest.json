@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T16:33:58.065Z",
-  "hubVersion": "1.0.1",
+  "updatedAt": "2026-12-13T16:35:09.409Z",
+  "hubVersion": "1.0.2",
   "hubUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe",
-  "hubSha256": "7059bc5a31f85ddec4a823499ab50ebaca9c092dba4b8ba693be6dc4b9000a92",
-  "hubBytes": 837120,
+  "hubSha256": "1d79b989c82c987c1d7d1b4be6764b579083eb3773401c80987848fdd3fe72e1",
+  "hubBytes": 837632,
   "apps": [
     {
       "id": "dikte-657-masaustu-uygulamasi",
@@ -50,11 +50,11 @@
       "name": "Yargılama Gideri",
       "shortCode": "Y",
       "accent": "#6d28d9",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "fileName": "yargilama-gideri.exe",
       "url": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
-      "sha256": "c690b0bb3ca6fa1949985d864c2878bcd74aa02f6d8c7a60ee45df8feaf33a5b",
-      "bytes": 821760,
+      "sha256": "654146096486e0c12db9e465e39da9dc0794872aa933d90d6acd9bd5d47bf7ef",
+      "bytes": 822272,
       "description": "Güncel tebligat, elektronik tebligat, KEP, posta ve yargılama gideri tarifeleriyle çalışan Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
       "articleUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/"
     },
@@ -63,10 +63,10 @@
       "name": "Kesinleşme Hesapla",
       "shortCode": "K",
       "accent": "#0e7490",
-      "version": "3.0.2",
+      "version": "3.0.3",
       "fileName": "kesinlesme.exe",
       "url": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
-      "sha256": "1cb37bef447f717b58a4b0a8b4b6c728bab931f7d7c27e36ce8e3958e502eeda",
+      "sha256": "777969c2892f38ee38c10123875b992a2911eedb5d13109eb30105378c675564",
       "bytes": 841728,
       "description": "Resmî tatil ve adli tatil kontrollü kesinleşme tarihi hesaplayan Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
       "articleUrl": "https://657.com.tr/kesinlesme-hesaplama-uygulamasi-guncellendi/"
@@ -76,11 +76,11 @@
       "name": "Ceza Hesap",
       "shortCode": "C",
       "accent": "#b45309",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "fileName": "ceza-hesap.exe",
       "url": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
-      "sha256": "7b5c6c32988cc6ca73ab81562f94f6962393f9556c987fa5280dec2fee7cd8df",
-      "bytes": 825856,
+      "sha256": "d4db94270445fa3c692305d42bbc882e10f5ef753f9097337112fcb4c81dbfea",
+      "bytes": 826368,
       "description": "Temel cezaya oran, indirim ve artırım uygulayıp güne ve paraya çeviren Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
       "articleUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/"
     }

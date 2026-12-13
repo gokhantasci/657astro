@@ -2,10 +2,10 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "3.0.0",
+      "currentVersion": "3.0.1",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Sıfırdan hafif CAS v3.0 mimarisi (~0,80 MiB, NPOI kaldırıldı): canlı düzenlenebilir tarife yönetimi, tek tıkla özet kopyalama."
+      "releaseNotes": "CAS koyu/açık tema uyumlu özel ToolTip stili."
     },
     "dikte": {
       "currentVersion": "1.2.4",
@@ -26,16 +26,16 @@
       "releaseNotes": "Tarih alanlarında Space = bugünün tarihi ve otomatik tarih biçim normalizasyonu."
     },
     "kesinlesme": {
-      "currentVersion": "3.0.2",
+      "currentVersion": "3.0.3",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Space = bugünün tarihi, 3/1/2011 · 03.01.2011 · 3.1.2011 → 03/01/2011 otomatik dönüşüm."
+      "releaseNotes": "CAS koyu/açık tema uyumlu özel ToolTip stili (okunmayan hover düzeltildi)."
     },
     "cezahesap": {
-      "currentVersion": "3.0.0",
+      "currentVersion": "3.0.1",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Sıfırdan hafif CAS v3.0 mimarisi (~0,80 MiB): doğrulanmış TCK 61/6 pay-öncelikli hesap, TCK 61/5 otomatik sıra uyarısı ve Sıra rehberi."
+      "releaseNotes": "CAS koyu/açık tema uyumlu özel ToolTip stili."
     }
   },
   "announcements": [
