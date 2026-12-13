@@ -41,22 +41,22 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         <div class="op-ph"><span>Profil ve Oda Oluştur</span><small>Oda sahibi ayarları</small></div>
         <div class="du-body">
           <div class="du-row2">
-            <div class="op-alan">
+            <div class="op-alan du-field">
               <label for="duName">Görünen İsim</label>
               <input id="duName" type="text" maxlength="24" placeholder="Adınız veya rumuz" />
             </div>
-            <div class="op-alan">
+            <div class="op-alan du-field">
               <label>Avatar</label>
               <div class="du-avatars" id="duAvatars"></div>
             </div>
           </div>
 
           <div class="du-row2">
-            <div class="op-alan">
+            <div class="op-alan du-field">
               <label for="duTitle">Oda Başlığı</label>
               <input id="duTitle" type="text" maxlength="44" value="Kâtiplik Hız Düellosu" />
             </div>
-            <div class="op-alan">
+            <div class="op-alan du-field">
               <label for="duPin">PIN Kodu (isteğe bağlı)</label>
               <input id="duPin" type="text" maxlength="10" placeholder="Boş = herkese açık" />
             </div>
@@ -117,6 +117,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
               <div class="du-checks">
                 <label><input type="checkbox" id="duPunct" /> İmlalı</label>
                 <label><input type="checkbox" id="duAutoStart" checked /> Dolunca başlat</label>
+                <label><input type="checkbox" id="duShowLive" checked /> Anlık ilerlemeyi göster</label>
               </div>
             </div>
           </div>
@@ -219,9 +220,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                   </select>
                 </div>
               </div>
-              <div class="du-checks" style="flex-direction:row;gap:14px">
+              <div class="du-checks" style="flex-direction:row;gap:14px;flex-wrap:wrap">
                 <label><input type="checkbox" id="lsPunct" /> İmlalı (büyük harf & noktalama)</label>
                 <label><input type="checkbox" id="lsAutoStart" checked /> Dolunca otomatik başlat</label>
+                <label><input type="checkbox" id="lsShowLive" checked /> Anlık ilerlemeyi göster</label>
               </div>
               <div class="op-alan">
                 <label for="lsText">Düello Metni</label>
@@ -302,10 +304,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-side { display: grid; gap: 14px; }
   .du-card { overflow: hidden; }
   .du-body { padding: 14px 16px; display: grid; gap: 12px; }
-  .du-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .du-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .du-avatars { display: flex; gap: 6px; flex-wrap: wrap; }
-  .du-av { width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--op-line); background: var(--color-paper-3); cursor: pointer; font-size: 16px; display: grid; place-items: center; }
+  .du-field { display: flex !important; flex-direction: column !important; gap: 5px !important; }
+  .du-field label { display: block; margin: 0 !important; font-size: 12px; font-weight: 600; color: var(--op-muted); }
+  .du-field input, .du-field select, .du-body .op-alan select, .du-body .op-alan input, .du-body .op-alan textarea { width: 100%; box-sizing: border-box; }
+  .du-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .du-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .du-avatars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .du-av { height: 34px; width: 100%; border-radius: 6px; border: 1px solid var(--op-line); background: var(--color-paper-3); cursor: pointer; font-size: 17px; display: grid; place-items: center; padding: 0; }
   .du-av.active { border-color: var(--op-accent); background: var(--op-tint); }
   .du-checks { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--op-ink); padding-top: 4px; }
   .du-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
@@ -347,7 +352,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </style>
 
 <script>
-  const AVATARS = ['⌨️', '⚡', '🦅', '🎯', '🚀', '🛡️', '📚', '☕'];
+  const AVATARS = ['👨🏻‍💼', '👩🏻‍💼', '👨🏽‍💻', '👩🏼‍💻', '🧑🏻‍⚖️', '👩🏻‍⚖️', '🧔🏻', '👩🏻'];
   const DUEL_API = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
     ? 'http://127.0.0.1:3025'
     : 'https://duello.657.com.tr';
@@ -422,14 +427,18 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
 
     const track = document.getElementById('rmTrack')!;
-    track.innerHTML = room.players.map((p: Player) => `
+    const hideLive = room.status === 'racing' && room.showLive === false;
+    track.innerHTML = room.players.map((p: Player) => {
+      const hiddenRival = hideLive && p.id !== 'me';
+      return `
       <div class="du-lane">
         <div class="du-lane__top">
           <span>${p.avatar} <strong>${p.name}</strong> ${p.isBot ? '<span class="du-muted">(bot)</span>' : ''}</span>
-          <span><strong>${p.wpm}</strong> Klm/Dk · %${p.acc} · %${p.progress}</span>
+          <span>${hiddenRival ? '<em class="du-muted">Gizli (yarış sonu açıklanır)</em>' : `<strong>${p.wpm}</strong> Klm/Dk · %${p.acc} · %${p.progress}`}</span>
         </div>
-        <div class="du-bar"><i style="width:${p.progress}%"></i></div>
-      </div>`).join('');
+        <div class="du-bar"><i style="width:${hiddenRival ? 0 : p.progress}%"></i></div>
+      </div>`;
+    }).join('');
 
     const chatEl = document.getElementById('rmChatList')!;
     chatEl.innerHTML = room.chat.map((c: any) => `<div><strong>${c.avatar} ${c.name}:</strong> ${c.text}</div>`).join('');
@@ -449,6 +458,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       status: 'waiting',
       maxPlayers: Number((document.getElementById('duMax') as HTMLSelectElement).value),
       durationSec: Number((document.getElementById('duDur') as HTMLSelectElement).value),
+      showLive: (document.getElementById('duShowLive') as HTMLInputElement).checked,
       text,
       countdownLeft: 3,
       players: [{ id: 'me', name: nm, avatar: myAvatar, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [] }],
@@ -506,12 +516,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     room.waitSec = Number((document.getElementById('lsWait') as HTMLSelectElement).value) || 5;
     room.layout = (document.getElementById('lsLayout') as HTMLSelectElement).value || 'F';
     room.punctuation = (document.getElementById('lsPunct') as HTMLInputElement).checked;
+    room.showLive = (document.getElementById('lsShowLive') as HTMLInputElement).checked;
     const nt = (document.getElementById('lsText') as HTMLTextAreaElement).value.trim();
     if (nt.length >= 20) room.text = nt;
     room.chat.push({
       name: 'Sistem',
       avatar: '⚙️',
-      text: `Ayarlar güncellendi: ${Math.round(room.durationSec / 60)} dk · ${room.layout} Klavye · ${room.punctuation ? 'İmlalı' : 'İmlasız'} · Geri sayım ${room.waitSec} sn.`,
+      text: `Ayarlar güncellendi: ${Math.round(room.durationSec / 60)} dk · ${room.layout} Klavye · ${room.punctuation ? 'İmlalı' : 'İmlasız'} · Canlı ilerleme: ${room.showLive ? 'Açık' : 'Gizli'} · Geri sayım ${room.waitSec} sn.`,
     });
     renderRoom();
   });
