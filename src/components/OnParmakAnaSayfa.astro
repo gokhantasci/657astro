@@ -380,15 +380,23 @@ const jsonLd = [
 }
 </style>
 
-<style>
+<style is:global>
   .op-duello-davet { margin-bottom: 14px; overflow: hidden; }
   .op-duello-davet__tum { font-size: 12px; color: var(--op-accent); text-decoration: none; font-weight: 600; }
-  .op-duello-davet__liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; padding: 12px 14px; }
-  .op-duello-kart { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); color: var(--op-ink); text-decoration: none; transition: border-color 120ms ease; }
-  .op-duello-kart:hover { border-color: var(--op-accent); }
-  .op-duello-kart strong { font-size: 13px; }
-  .op-duello-kart small { font-size: 11.5px; color: var(--op-muted); }
-  .op-duello-pin { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); margin-left: 4px; }
+  .op-duello-davet__liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; padding: 12px 14px; }
+  .op-duello-kart {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 14px; border: 1px solid var(--op-line); border-radius: 8px;
+    background: var(--color-paper-3); color: var(--op-ink); text-decoration: none !important;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .op-duello-kart:hover { border-color: var(--op-accent); background: var(--op-tint); text-decoration: none !important; }
+  .op-duello-kart__sol { display: grid; gap: 4px; min-width: 0; }
+  .op-duello-kart__baslik { font-size: 13.5px; font-weight: 700; color: var(--op-ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .op-duello-kart__meta { font-size: 11.5px; color: var(--op-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .op-duello-kod { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--op-panel); border: 1px solid var(--op-line); color: var(--op-accent); }
+  .op-duello-pin { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); }
+  .op-duello-katil { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 6px; background: #1389B8; color: #FFFFFF; white-space: nowrap; flex-shrink: 0; }
 </style>
 
 <script is:inline>
@@ -399,6 +407,7 @@ const jsonLd = [
     var sec = document.getElementById('opDuelloDavet');
     var list = document.getElementById('opDuelloDavetListe');
     if (!sec || !list) return;
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
     function load() {
       fetch(api + '/api/rooms')
         .then(function (r) { return r.json(); })
@@ -406,11 +415,14 @@ const jsonLd = [
           if (!d || !d.ok || !Array.isArray(d.rooms) || d.rooms.length === 0) { sec.hidden = true; return; }
           sec.hidden = false;
           list.innerHTML = d.rooms.slice(0, 4).map(function (rm) {
-            var lock = rm.hasPin ? ' <span class="op-duello-pin">🔒 PIN</span>' : '';
+            var lock = rm.hasPin ? '<span class="op-duello-pin">🔒 PIN</span>' : '';
             return '<a class="op-duello-kart" href="/duello/?code=' + encodeURIComponent(rm.code) + '">' +
-              '<strong>' + rm.title + lock + '</strong>' +
-              '<small>' + rm.code + ' · ' + rm.playerCount + '/' + rm.maxPlayers + ' kişi · ' + rm.layout + '</small>' +
-              '</a>';
+              '<div class="op-duello-kart__sol">' +
+                '<div class="op-duello-kart__baslik"><span>' + esc(rm.title) + '</span>' + lock + '</div>' +
+                '<div class="op-duello-kart__meta"><span class="op-duello-kod">' + esc(rm.code) + '</span><span>' + rm.playerCount + '/' + rm.maxPlayers + ' kişi</span><span>·</span><span>' + esc(rm.layout) + ' Klavye</span></div>' +
+              '</div>' +
+              '<span class="op-duello-katil">Katıl →</span>' +
+            '</a>';
           }).join('');
         })
         .catch(function () { sec.hidden = true; });
