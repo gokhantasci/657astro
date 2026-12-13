@@ -38,10 +38,10 @@
       "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     },
     "mevzuat657": {
-      "currentVersion": "2.0.0",
+      "currentVersion": "2.0.1",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/mevzuat-657.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "WebView2 tabanlı /mevzuat/ motoru: renkli değişiklik farkları, hover açıklamaları, tüm kanun tek sayfa, 188/3-c arama, özel kanun ekleme ve canlı sürüm güncelleme bandı."
+      "releaseNotes": "x64 WebView2Loader.dll tek EXE içine gömüldü (0x8007000B düzeltildi)."
     }
   },
   "announcements": [
