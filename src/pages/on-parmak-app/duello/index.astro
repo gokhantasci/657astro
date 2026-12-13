@@ -184,7 +184,59 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
               <button type="button" class="btn btn--quiet btn--kucuk" data-bot="hizli">+ Hızlı</button>
               <button type="button" class="btn btn--quiet btn--kucuk" data-bot="usta">+ Usta</button>
             </div>
-            <button type="button" class="btn btn--primary" id="rmStartBtn">Düelloyu Başlat →</button>
+            <button type="button" class="btn btn--primary" id="rmStartBtn">Geri Sayımla Başlat →</button>
+          </div>
+
+          <!-- Canlı Oda Ayarları (Oda sahibi değiştirdikçe herkese anlık yansır) -->
+          <details class="du-live-settings" id="rmLiveSettings">
+            <summary>⚙ Oda kuralları, süre ve metni canlı düzenle (herkes anlık görür)</summary>
+            <div class="du-body" style="padding:10px 0 0">
+              <div class="du-row3">
+                <div class="op-alan">
+                  <label for="lsDur">Süre</label>
+                  <select id="lsDur">
+                    <option value="60">1 dk</option>
+                    <option value="120">2 dk</option>
+                    <option value="180" selected>3 dk (Resmî)</option>
+                  </select>
+                </div>
+                <div class="op-alan">
+                  <label for="lsLayout">Klavye Düzeni</label>
+                  <select id="lsLayout">
+                    <option value="F">F Klavye</option>
+                    <option value="Q">Q Klavye</option>
+                    <option value="E">E Klavye</option>
+                    <option value="Serbest">Serbest</option>
+                  </select>
+                </div>
+                <div class="op-alan">
+                  <label for="lsWait">Geri Sayım</label>
+                  <select id="lsWait">
+                    <option value="3">3 sn</option>
+                    <option value="5" selected>5 sn</option>
+                    <option value="10">10 sn</option>
+                    <option value="15">15 sn</option>
+                  </select>
+                </div>
+              </div>
+              <div class="du-checks" style="flex-direction:row;gap:14px">
+                <label><input type="checkbox" id="lsPunct" /> İmlalı (büyük harf & noktalama)</label>
+                <label><input type="checkbox" id="lsAutoStart" checked /> Dolunca otomatik başlat</label>
+              </div>
+              <div class="op-alan">
+                <label for="lsText">Düello Metni</label>
+                <textarea id="lsText" rows="3"></textarea>
+              </div>
+              <div>
+                <button type="button" class="btn btn--primary btn--kucuk" id="lsApplyBtn">Ayarları Uygula ve Herkese Bildir</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Büyük Geri Sayım Bildirimi -->
+          <div id="rmCountdownBanner" class="du-countdown-banner" hidden>
+            <span class="du-muted">Düello başlıyor…</span>
+            <strong id="rmCountdownNum">5</strong>
           </div>
 
           <div class="du-grid" style="margin-top:12px">
@@ -285,6 +337,12 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .du-table th, .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
   .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+  .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+  .du-live-settings { border: 1px solid var(--op-line); border-radius: 8px; padding: 8px 12px; background: var(--color-paper-3); }
+  .du-live-settings summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--op-accent); list-style: none; }
+  .du-countdown-banner { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px; border-radius: 8px; border: 1px solid var(--op-accent); background: var(--op-tint); }
+  .du-countdown-banner strong { font-size: 36px; font-weight: 800; color: var(--op-accent); font-variant-numeric: tabular-nums; line-height: 1; }
+  .du-prompt .cur { border-bottom: 2px solid var(--op-accent); }
   @media (max-width: 900px) { .du-grid, .du-row2, .du-row3 { grid-template-columns: 1fr; } }
 </style>
 
@@ -442,8 +500,51 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     renderRoom();
   });
 
+  document.getElementById('lsApplyBtn')?.addEventListener('click', () => {
+    if (!room || room.status !== 'waiting') return;
+    room.durationSec = Number((document.getElementById('lsDur') as HTMLSelectElement).value) || 180;
+    room.waitSec = Number((document.getElementById('lsWait') as HTMLSelectElement).value) || 5;
+    room.layout = (document.getElementById('lsLayout') as HTMLSelectElement).value || 'F';
+    room.punctuation = (document.getElementById('lsPunct') as HTMLInputElement).checked;
+    const nt = (document.getElementById('lsText') as HTMLTextAreaElement).value.trim();
+    if (nt.length >= 20) room.text = nt;
+    room.chat.push({
+      name: 'Sistem',
+      avatar: '⚙️',
+      text: `Ayarlar güncellendi: ${Math.round(room.durationSec / 60)} dk · ${room.layout} Klavye · ${room.punctuation ? 'İmlalı' : 'İmlasız'} · Geri sayım ${room.waitSec} sn.`,
+    });
+    renderRoom();
+  });
+
   document.getElementById('rmStartBtn')?.addEventListener('click', () => {
     if (!room || room.status !== 'waiting') return;
+    const lsWait = document.getElementById('lsWait') as HTMLSelectElement | null;
+    const waitTotal = Number(lsWait?.value || (document.getElementById('duWait') as HTMLSelectElement)?.value || 5);
+    room.status = 'countdown';
+    room.countdownLeft = Math.max(3, waitTotal);
+    const banner = document.getElementById('rmCountdownBanner')!;
+    const numEl = document.getElementById('rmCountdownNum')!;
+    banner.hidden = false;
+    numEl.textContent = String(room.countdownLeft);
+    room.chat.push({ name: 'Sistem', avatar: '⏱️', text: `Düello ${room.countdownLeft} saniye içinde başlıyor! Hazır olun.` });
+    renderRoom();
+
+    const cdTimer = window.setInterval(() => {
+      if (!room) { clearInterval(cdTimer); return; }
+      room.countdownLeft--;
+      if (room.countdownLeft > 0) {
+        numEl.textContent = String(room.countdownLeft);
+        renderRoom();
+        return;
+      }
+      clearInterval(cdTimer);
+      banner.hidden = true;
+      startLocalRace();
+    }, 1000);
+  });
+
+  function startLocalRace() {
+    if (!room) return;
     room.status = 'racing';
     room.startedAt = Date.now();
     (document.getElementById('rmInput') as HTMLTextAreaElement).value = '';
@@ -473,7 +574,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       renderRoom();
       if (left <= 0 || room.players.every((p: Player) => p.progress >= 100)) finishLocalRace();
     }, 500);
-  });
+  }
 
   function renderPrompt(val: string) {
     if (!room) return;
@@ -483,6 +584,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       if (i < val.length) {
         if (val[i] === ch) html += `<span class="ok">${ch}</span>`;
         else { html += `<span class="bad">${ch}</span>`; err++; }
+      } else if (i === val.length) {
+        html += `<span class="cur">${ch}</span>`;
       } else html += ch;
     }
     document.getElementById('rmPrompt')!.innerHTML = html;
