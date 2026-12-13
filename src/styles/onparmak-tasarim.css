@@ -1335,15 +1335,29 @@ html[data-sub-tema="onparmak"] .op-sort-btn[data-active="true"] .op-sort-ico {
   }
 }
 
-/* ── 657 CAS Ortak Kabuk & Ultra İnce Footer (On Parmak tüm sayfalar) ── */
+/* ── 657 CAS Ortak Kabuk, Hafif Glass Efekt & Ultra İnce Footer (On Parmak tüm sayfalar) ── */
 html[data-sub-tema="onparmak"] .sub-bar {
-  background: var(--op-panel);
+  background: color-mix(in srgb, var(--op-panel) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--op-line);
   box-shadow: none;
 }
 html[data-sub-tema="onparmak"] .op-tabnav {
-  background: var(--op-panel);
+  background: color-mix(in srgb, var(--op-panel) 80%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--op-line);
+}
+html[data-sub-tema="onparmak"] .panel,
+html[data-sub-tema="onparmak"] .op-card,
+html[data-sub-tema="onparmak"] .op-hero-card,
+html[data-sub-tema="onparmak"] .op-stat-card {
+  background: color-mix(in srgb, var(--op-panel) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--op-line);
+  box-shadow: none;
 }
 html[data-sub-tema="onparmak"] .op-tabnav__wrap a[aria-current="page"],
 html[data-sub-tema="onparmak"] .op-tabnav__more-btn[data-active="true"] {
@@ -1352,7 +1366,9 @@ html[data-sub-tema="onparmak"] .op-tabnav__more-btn[data-active="true"] {
   border-color: color-mix(in srgb, var(--op-accent) 35%, transparent);
 }
 html[data-sub-tema="onparmak"] .op-cas-footer {
-  background: var(--op-panel);
+  background: color-mix(in srgb, var(--op-panel) 84%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--op-line);
   color: var(--op-muted);
 }
