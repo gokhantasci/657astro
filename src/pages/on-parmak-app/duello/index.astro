@@ -586,6 +586,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   const normalizeImlasiz = (s: string) =>
     String(s ?? '')
       .toLocaleLowerCase('tr-TR')
+      .replace(/â/g, 'a')
+      .replace(/î/g, 'i')
+      .replace(/û/g, 'u')
       .replace(/['’‘"“”`.,;:!?()\[\]{}…/\\*#%&+=<>|~^_]/g, ' ')
       .replace(/[-–—]/g, ' ')
       .replace(/\s+/g, ' ')

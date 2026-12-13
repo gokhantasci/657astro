@@ -59,13 +59,19 @@ export function metinHazirla(ham: string, mod: YazimModu): string {
   if (mod === 'imlasiz-ozel') {
     return duz
       .toLocaleLowerCase('tr-TR')
+      .replace(/â/g, 'a')
+      .replace(/î/g, 'i')
+      .replace(/û/g, 'u')
       .replace(/[.,;:!?"""“”()[\]{}–—…]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
-  // Resmî Adalet Bakanlığı formatı: tamamı küçük harf, noktalama işaretsiz
+  // Resmî Adalet Bakanlığı formatı: tamamı küçük harf, noktalama işaretsiz ve düzeltme işaretsiz (şapkasız)
   return duz
     .toLocaleLowerCase('tr-TR')
+    .replace(/â/g, 'a')
+    .replace(/î/g, 'i')
+    .replace(/û/g, 'u')
     .replace(/['’‘"“”.,;:!?()[\]{}\-–—/\\…*+]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
