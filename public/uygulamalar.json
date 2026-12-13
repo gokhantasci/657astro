@@ -2,10 +2,10 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "2.2.0",
+      "currentVersion": "2.3.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Tarifeleri Yönet penceresi eklendi (tarife ekle/düzenle/sil). CAS koyu/açık tema."
+      "releaseNotes": "Ortak CAS çerçevesiz 42px başlık çubuğu ve tek tasarım paleti."
     },
     "dikte": {
       "currentVersion": "1.2.4",
@@ -20,22 +20,22 @@
       "releaseNotes": "657.com.tr canlı RSS haber şeridi (marquee), günde bir kez site açılış standardı ve otomatik güncelleme."
     },
     "terficetveli": {
-      "currentVersion": "1.1.5",
+      "currentVersion": "1.2.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Koyu temada tüm yazılar ve tarih kutusu kontrastı düzeltildi."
+      "releaseNotes": "Ortak CAS çerçevesiz 42px başlık çubuğu ve tek tasarım paleti."
     },
     "kesinlesme": {
-      "currentVersion": "2.1.2",
+      "currentVersion": "2.2.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "CAS koyu/açık tema, SHA-256 doğrulamalı otomatik güncelleme ve günde bir kez 657.com.tr açılışı eklendi."
+      "releaseNotes": "Ortak CAS çerçevesiz 42px başlık çubuğu, ince haber şeridi ve kompakt alt bilgi."
     },
     "cezahesap": {
-      "currentVersion": "2.1.2",
+      "currentVersion": "2.2.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "TCK 61/6 pay-öncelikli kesir hesabı ve ay->yıl taşıma hatası düzeltildi; 12/12 doğrulandı."
+      "releaseNotes": "Ortak CAS 42px başlık çubuğu, C rozeti ve dış çerçeve uyumu."
     }
   },
   "announcements": [

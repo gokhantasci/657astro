@@ -1,19 +1,20 @@
 {
   "product": "Ceza Hesap",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "fileName": "ceza-hesap.exe",
   "url": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe.sha256",
   "articleUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/",
   "bytes": 2469888,
   "mib": 2.36,
-  "sha256": "bb82ceb3b1676642c57417fceb4d6973e7cd64734665dfb8d91657919f662451",
-  "releasedAt": "2026-12-13T16:07:33Z",
+  "sha256": "9388bdeaaa85e9fe8b1bac7739efe2b48540149d57a80aa65711f86ae1bac8c5",
+  "releasedAt": "2026-12-13",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
-  "notes": [
-    "TCK 61/6 kritik matematik düzeltmesi: pay önce çarpılır ((deger * pay) / payda) — 2/3, 3/4 gibi kesirlerde erken yuvarlama hatası giderildi",
-    "Normalize() ay>=12 -> yıl taşıma hatası düzeltildi (ör. 10 ay + 1/2 = 1 yıl 3 ay)",
-    "12/12 Yargıtay TCK 61-62 senaryosu doğrulandı (hapis + adli para cezası)"
-  ]
+  "notes": "Ortak CAS 42px başlık çubuğu, C rozeti ve dış çerçeve uyumu.",
+  "latestVersion": "2.2.0",
+  "sizeBytes": 2469888,
+  "size": 2469888,
+  "releaseDate": "2026-12-13",
+  "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe"
 }
