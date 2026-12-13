@@ -10,7 +10,16 @@ interface VitrinUygulama {
   yazi: string;
   boyut: string;
   vurgu: string;
-  tur: 'dikte' | 'barkod' | 'terfi';
+  tur: 'hub' | 'dikte' | 'barkod' | 'terfi' | 'yargilama' | 'kesinlesme' | 'ceza';
+}
+
+interface WebAracVitrin {
+  etiket: string;
+  ad: string;
+  ozet: string;
+  url: string;
+  dis?: boolean;
+  vurgu: string;
 }
 
 const fmtMib = (b: number) => `${(b / (1024 * 1024)).toFixed(2).replace('.', ',')} MiB`;
@@ -19,12 +28,27 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
   const m = d.baslik.match(/\(v([\d.]+)\)/);
   const surum = m ? `v${m[1]}` : '';
   const ad = d.baslik.split(':')[0].replace(/\s*\(v[\d.]+\)/, '').trim();
-  const tur: VitrinUygulama['tur'] = d.id.includes('dikte')
-    ? 'dikte'
-    : d.id.includes('barkod')
-      ? 'barkod'
-      : 'terfi';
-  const vurgu = tur === 'dikte' ? '#0f7ba6' : tur === 'barkod' ? '#be123c' : '#1a7f53';
+  const tur: VitrinUygulama['tur'] = d.id.includes('baslat')
+    ? 'hub'
+    : d.id.includes('dikte')
+      ? 'dikte'
+      : d.id.includes('barkod')
+        ? 'barkod'
+        : d.id.includes('yargilama')
+          ? 'yargilama'
+          : d.id.includes('kesinlesme')
+            ? 'kesinlesme'
+            : d.id.includes('ceza')
+              ? 'ceza'
+              : 'terfi';
+  const vurgu =
+    tur === 'hub' ? '#1389b8'
+      : tur === 'dikte' ? '#0f7ba6'
+        : tur === 'barkod' ? '#be123c'
+          : tur === 'yargilama' ? '#6d28d9'
+            : tur === 'kesinlesme' ? '#0e7490'
+              : tur === 'ceza' ? '#b45309'
+                : '#1a7f53';
   return {
     id: d.id,
     ad,
@@ -37,15 +61,39 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
     tur,
   };
 });
+
+const yil = new Date().getFullYear();
+
+const webAraclar: WebAracVitrin[] = [
+  { etiket: 'Web Aracı', ad: 'Memur Maaş Hesapla', ozet: 'Güncel katsayılarla brüt ve net memur maaşı.', url: '/memur-maas-hesaplama/', vurgu: '#0f7ba6' },
+  { etiket: 'Web Aracı', ad: 'Sözleşmeli Memur Maaş Hesapla', ozet: '4/B sözleşmeli personel maaş hesabı.', url: '/sozlesmeli-memur-maas-hesaplama/', vurgu: '#0f7ba6' },
+  { etiket: 'Web Aracı', ad: 'Emekli Memur Maaş Hesapla', ozet: '5434 sayılı Kanuna göre emekli maaşı ve ikramiye.', url: '/emekli-memur-maas-hesaplama/', vurgu: '#0e7490' },
+  { etiket: 'Web Aracı', ad: 'Enflasyon Hesapla', ozet: 'TÜFE verileriyle 6 aylık enflasyon farkı.', url: '/enflasyon-farki-hesaplama-robotu/', vurgu: '#be123c' },
+  { etiket: 'Platform', ad: 'Yargı Haritası', ozet: 'Türkiye adliye ve mahkeme yargı çevresi haritası.', url: '/yargi-haritasi/', vurgu: '#6d28d9' },
+  { etiket: 'Platform', ad: 'GYS 657', ozet: 'Görevde yükselme ve unvan değişikliği sınav platformu.', url: 'https://gys.657.com.tr/', dis: true, vurgu: '#1a7f53' },
+  { etiket: 'Platform', ad: 'UDF Editör (udf.657)', ozet: 'Tarayıcıda UYAP UDF dosyalarını açın ve düzenleyin.', url: 'https://udf.657.com.tr/', dis: true, vurgu: '#0f7ba6' },
+  { etiket: 'Platform', ad: 'On Parmak 657', ozet: 'Zabıt kâtipliği klavye hız ve imla sınavı.', url: 'https://onparmak.657.com.tr/', dis: true, vurgu: '#b45309' },
+  { etiket: 'Web Aracı', ad: 'Sürekli Görev Yolluğu', ozet: 'Tayin ve atamalarda harcırah ve kilometre hesabı.', url: '/surekli-gorev-yollugu/', vurgu: '#0e7490' },
+  { etiket: 'Web Aracı', ad: 'Geçici Görev Yolluğu', ozet: 'Gündelik, konaklama ve yol masrafı hesabı.', url: '/gecici-gorev-yollugu-hesaplama/', vurgu: '#0e7490' },
+  { etiket: 'Web Aracı', ad: 'Lojman Puanı Hesapla', ozet: 'Kamu konutları yönetmeliğine göre puan tablosu.', url: '/lojman-puani-hesaplama/', vurgu: '#1a7f53' },
+  { etiket: 'Tarife', ad: `${yil} THH Bilirkişi Ücret Tarifesi`, ozet: 'Güncel resmî tarifeler ve geçmiş dönem arşivi.', url: '/bolum/tarifeler/', vurgu: '#6d28d9' },
+  { etiket: 'Web Aracı', ad: 'Nispi Vekâlet Ücreti', ozet: 'AAÜT kademeli oranlarıyla avukatlık ücreti hesabı.', url: '/nispi-vekalet-ucreti-hesaplama/', vurgu: '#be123c' },
+  { etiket: 'Web Aracı', ad: 'Islah Harcı', ozet: 'Dava değeri artırımına göre nispi ıslah harcı.', url: '/islah-harci-hesaplama/', vurgu: '#b45309' },
+  { etiket: 'Web Aracı', ad: 'Temyiz Harcı', ozet: 'İstinaf ve temyiz kanun yolu harç hesabı.', url: '/istinaf-temyiz-harci-hesaplama/', vurgu: '#b45309' },
+  { etiket: 'Web Aracı', ad: 'Yargılama Gideri', ozet: 'Tebligat, e-tebligat, KEP, posta ve harç hesabı.', url: '/yargilamagideri/', vurgu: '#6d28d9' },
+  { etiket: 'Web Aracı', ad: 'Kesinleşme Hesapla', ozet: 'Resmî ve adli tatil kontrollü kesinleşme tarihi.', url: '/kesinlesme/', vurgu: '#0e7490' },
+  { etiket: 'Web Aracı', ad: 'Derece ve Kademe Hesaplama Robotu', ozet: '657 sayılı Kanuna göre derece, kademe ve gösterge.', url: '/derece-kademe-hesaplama/', vurgu: '#1a7f53' },
+];
 ---
 
-{apps.length > 0 && (
-  <section class="vitrin" aria-label="Öne çıkan masaüstü uygulaması" data-vitrin>
+<section class="vitrin-grid" aria-label="Öne çıkan uygulamalar ve araçlar">
+  <!-- 8/12: Rastgele Masaüstü Uygulama -->
+  <div class="vitrin" data-vitrin>
     {apps.map((app, i) => (
       <article class="vitrin__kart" data-vitrin-kart data-idx={i} hidden={i !== 0} style={`--vitrin-vurgu: ${app.vurgu}`}>
         <div class="vitrin__sol">
           <div class="vitrin__meta">
-            <span class="vitrin__rozet">Masaüstü Uygulama</span>
+            <span class="vitrin__rozet">{app.tur === 'hub' ? 'Uygulama Merkezi' : 'Masaüstü Uygulama'}</span>
             {app.surum && <span class="vitrin__surum">{app.surum} · {app.boyut}</span>}
           </div>
           <h2 class="vitrin__baslik">{app.ad}</h2>
@@ -58,6 +106,17 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
         </div>
         <div class="vitrin__sag" aria-hidden="true">
           <div class="vitrin__gorsel">
+            {app.tur === 'hub' && (
+              <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+                <rect x="28" y="26" width="48" height="30" rx="6" fill="var(--vitrin-vurgu)" fill-opacity="0.28"/>
+                <rect x="86" y="26" width="48" height="30" rx="6" fill="currentColor" fill-opacity="0.18"/>
+                <rect x="144" y="26" width="48" height="30" rx="6" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="28" y="64" width="48" height="30" rx="6" fill="currentColor" fill-opacity="0.14"/>
+                <rect x="86" y="64" width="48" height="30" rx="6" fill="var(--vitrin-vurgu)" fill-opacity="0.2"/>
+                <rect x="144" y="64" width="48" height="30" rx="6" fill="currentColor" fill-opacity="0.18"/>
+              </svg>
+            )}
             {app.tur === 'dikte' && (
               <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
@@ -87,7 +146,7 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
                 <rect x="24" y="58" width="172" height="4" rx="2" fill="var(--vitrin-vurgu)"/>
               </svg>
             )}
-            {app.tur === 'terfi' && (
+            {(app.tur === 'terfi' || app.tur === 'yargilama' || app.tur === 'kesinlesme' || app.tur === 'ceza') && (
               <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
                 <rect x="26" y="26" width="168" height="16" rx="4" fill="var(--vitrin-vurgu)" fill-opacity="0.22"/>
@@ -105,39 +164,87 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
         </div>
       </article>
     ))}
-  </section>
-)}
+  </div>
+
+  <!-- 4/12: Dönen Web Aracı & Tarife -->
+  <div class="web-vitrin" data-web-vitrin>
+    {webAraclar.map((w, i) => (
+      <article class="web-vitrin__kart" data-web-kart hidden={i !== 0} style={`--vitrin-vurgu: ${w.vurgu}`}>
+        <div class="vitrin__meta">
+          <span class="vitrin__rozet">{w.etiket}</span>
+          <button class="vitrin__degis vitrin__degis--inline" type="button" data-web-sonraki aria-label="Sonraki aracı göster" title="Başka araç göster">↻</button>
+        </div>
+        <h3 class="web-vitrin__baslik">{w.ad}</h3>
+        <p class="web-vitrin__ozet">{w.ozet}</p>
+        <div class="web-vitrin__alt">
+          <a
+            class="vitrin__btn vitrin__btn--ana"
+            href={w.url}
+            target={w.dis ? '_blank' : undefined}
+            rel={w.dis ? 'noopener noreferrer' : undefined}
+          >
+            Aç{w.dis ? ' ↗' : ' →'}
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
 
 <style>
-  .vitrin {
-    margin-bottom: 26px;
-  }
-  .vitrin__kart {
+  .vitrin-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(200px, 0.85fr);
-    align-items: center;
-    gap: 24px;
-    padding: 22px 26px;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 16px;
+    margin-bottom: 26px;
+    align-items: stretch;
+  }
+  .vitrin,
+  .web-vitrin {
+    display: flex;
+    min-width: 0;
+  }
+  .vitrin__kart,
+  .web-vitrin__kart {
+    width: 100%;
     border-radius: 14px;
     border: 1px solid color-mix(in srgb, var(--vitrin-vurgu) 28%, var(--color-rule));
-    background:
-      linear-gradient(115deg, color-mix(in srgb, var(--vitrin-vurgu) 9%, var(--color-paper-2)) 0%, var(--color-paper-2) 65%);
+    background: linear-gradient(120deg, color-mix(in srgb, var(--vitrin-vurgu) 9%, var(--color-paper-2)) 0%, var(--color-paper-2) 68%);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     position: relative;
   }
-  .vitrin__kart[hidden] {
+  .vitrin__kart[hidden],
+  .web-vitrin__kart[hidden] {
     display: none;
+  }
+  .vitrin__kart {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(170px, 0.85fr);
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+  }
+  .web-vitrin__kart {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 8px;
   }
   .vitrin__meta {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+  }
+  .vitrin__sol .vitrin__meta {
+    justify-content: flex-start;
   }
   .vitrin__rozet {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -148,7 +255,7 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
   }
   :global(html[data-theme="dark"]) .vitrin__rozet,
   :global(html.dark) .vitrin__rozet {
-    background: color-mix(in srgb, var(--vitrin-vurgu) 24%, transparent);
+    background: color-mix(in srgb, var(--vitrin-vurgu) 26%, transparent);
     color: #f1f5f9;
   }
   .vitrin__surum {
@@ -160,17 +267,29 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
   .vitrin__baslik {
     margin: 0 0 6px;
     font-family: var(--font-display);
-    font-size: clamp(20px, 2.2vw, 25px);
+    font-size: clamp(20px, 2vw, 24px);
     font-weight: 700;
     color: var(--color-ink);
     line-height: 1.25;
   }
-  .vitrin__ozet {
-    margin: 0 0 16px;
-    font-size: 14px;
+  .web-vitrin__baslik {
+    margin: 2px 0 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-ink);
+    line-height: 1.3;
+  }
+  .vitrin__ozet,
+  .web-vitrin__ozet {
+    margin: 0 0 12px;
+    font-size: 13.5px;
     color: var(--color-muted);
     line-height: 1.5;
-    max-width: 62ch;
+  }
+  .web-vitrin__ozet {
+    margin-bottom: 10px;
+    flex: 1 1 auto;
   }
   .vitrin__eylemler {
     display: flex;
@@ -185,7 +304,7 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
     min-height: 36px;
     padding: 0 15px;
     border-radius: 8px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     transition: opacity 140ms ease, border-color 140ms ease;
@@ -194,22 +313,18 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
     background: var(--vitrin-vurgu);
     color: #ffffff;
   }
-  .vitrin__btn--ana:hover {
-    opacity: 0.9;
-  }
+  .vitrin__btn--ana:hover { opacity: 0.9; }
   .vitrin__btn--ikincil {
     border: 1px solid var(--color-rule);
     background: var(--color-paper);
     color: var(--color-ink);
   }
-  .vitrin__btn--ikincil:hover {
-    border-color: var(--vitrin-vurgu);
-  }
+  .vitrin__btn--ikincil:hover { border-color: var(--vitrin-vurgu); }
   .vitrin__link {
     font-size: 13px;
     color: var(--color-muted);
     text-decoration: none;
-    margin-left: 4px;
+    margin-left: 2px;
   }
   .vitrin__link:hover {
     color: var(--color-ink);
@@ -223,7 +338,7 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
   }
   .vitrin__gorsel {
     width: 100%;
-    max-width: 240px;
+    max-width: 220px;
     color: var(--color-ink);
   }
   .vitrin__gorsel svg {
@@ -235,33 +350,37 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
     position: absolute;
     top: -10px;
     right: -10px;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-radius: 999px;
     border: 1px solid var(--color-rule);
     background: var(--color-paper);
     color: var(--color-muted);
-    font-size: 14px;
+    font-size: 13.5px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
+  .vitrin__degis--inline {
+    position: static;
+  }
   .vitrin__degis:hover {
     border-color: var(--vitrin-vurgu);
     color: var(--color-ink);
   }
-  @media (max-width: 720px) {
+  @media (max-width: 960px) {
+    .vitrin-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
     .vitrin__kart {
       grid-template-columns: 1fr;
-      padding: 18px 18px;
-      gap: 14px;
+      padding: 18px;
     }
     .vitrin__sag {
       justify-content: flex-start;
-    }
-    .vitrin__gorsel {
-      max-width: 200px;
     }
     .vitrin__degis {
       top: 0;
@@ -271,19 +390,27 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-vitrin]');
-  if (root) {
-    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-vitrin-kart]'));
-    if (cards.length > 1) {
-      let current = Math.floor(Math.random() * cards.length);
-      const show = (idx: number) => {
-        current = (idx + cards.length) % cards.length;
-        cards.forEach((c, i) => { c.hidden = i !== current; });
-      };
-      show(current);
-      root.querySelectorAll<HTMLButtonElement>('[data-vitrin-sonraki]').forEach((btn) => {
-        btn.addEventListener('click', () => show(current + 1));
-      });
+  const setupRotator = (rootSel: string, cardSel: string, btnSel: string, autoMs?: number) => {
+    const root = document.querySelector<HTMLElement>(rootSel);
+    if (!root) return;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(cardSel));
+    if (cards.length <= 1) return;
+    let current = Math.floor(Math.random() * cards.length);
+    const show = (idx: number) => {
+      current = (idx + cards.length) % cards.length;
+      cards.forEach((c, i) => { c.hidden = i !== current; });
+    };
+    show(current);
+    root.querySelectorAll<HTMLButtonElement>(btnSel).forEach((btn) => {
+      btn.addEventListener('click', () => show(current + 1));
+    });
+    if (autoMs) {
+      let paused = false;
+      root.addEventListener('mouseenter', () => { paused = true; });
+      root.addEventListener('mouseleave', () => { paused = false; });
+      window.setInterval(() => { if (!paused) show(current + 1); }, autoMs);
     }
-  }
+  };
+  setupRotator('[data-vitrin]', '[data-vitrin-kart]', '[data-vitrin-sonraki]');
+  setupRotator('[data-web-vitrin]', '[data-web-kart]', '[data-web-sonraki]', 7000);
 </script>
