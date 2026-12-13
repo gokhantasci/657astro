@@ -2,10 +2,10 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "3.3.2",
+      "currentVersion": "3.3.3",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Sağ DÖKÜM panelinde yalnızca 0’dan büyük kalemler gösterilir."
+      "releaseNotes": "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
     },
     "dikte": {
       "currentVersion": "1.2.4",
@@ -26,16 +26,16 @@
       "releaseNotes": "Tüm tarih gösterimleri ve Excel çıktıları gg/aa/yyyy biçimine alındı."
     },
     "kesinlesme": {
-      "currentVersion": "3.2.1",
+      "currentVersion": "3.2.2",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Tüm tarih gösterimleri ve açıklamalar gg/aa/yyyy biçimine alındı."
+      "releaseNotes": "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
     },
     "cezahesap": {
-      "currentVersion": "3.0.3",
+      "currentVersion": "3.0.4",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Açık tema kontrast düzeltmeleri (beyaz birincil buton metni, koyu yeşil/amber uyarılar, canlı geçmiş ve şerit renkleri)."
+      "releaseNotes": "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
     }
   },
   "announcements": [
