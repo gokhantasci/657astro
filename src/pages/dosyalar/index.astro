@@ -1,11 +1,313 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import dosyalar from '../../data/dosyalar.json';
+
+const fmtMib = (b: number) => `${(b / (1024 * 1024)).toFixed(2).replace('.', ',')} MiB`;
+
+const parseItem = (d: (typeof dosyalar)[number]) => {
+  const m = d.baslik.match(/\(v([\d.]+)\)/);
+  const surum = m ? `v${m[1]}` : '';
+  const ad = d.baslik.split(':')[0].replace(/\s*\(v[\d.]+\)/, '').trim();
+  const tur = d.id.includes('dikte')
+    ? 'dikte'
+    : d.id.includes('barkod')
+      ? 'barkod'
+      : d.id.includes('yargilama')
+        ? 'yargilama'
+        : 'terfi';
+  const vurgu = tur === 'dikte' ? '#0f7ba6' : tur === 'barkod' ? '#be123c' : tur === 'yargilama' ? '#6d28d9' : '#1a7f53';
+  return { ...d, ad, surum, tur, vurgu, boyutMetin: fmtMib(d.boyut) };
+};
+
+const items = dosyalar.map(parseItem);
 ---
-<Layout title="Dosyalar ve Windows uygulamaları | 657.com.tr" description="657.com.tr güncel Windows uygulamalarını indirin: Dikte 657 v1.2.0 ve Terfi Cetveli Sihirbazı. Kullanım yazıları, SHA-256 doğrulama ve tarayıcı karşılıkları." path="/dosyalar/">
- <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><span>Dosyalar</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Dosyalar ve uygulamalar</h1><p>Güncel Windows uygulamaları, kullanım yazıları ve tarayıcıdan çalışan karşılıkları.</p></div></div></div></header>
- <div class="container page">
- <section class="panel" data-solid><div class="panel__head"><h2>İndirilebilir programlar</h2><span>{dosyalar.length} dosya</span></div><div class="prose"><table data-tablo><thead><tr><th scope="col">Program ve kullanım</th><th scope="col">İndirme</th><th scope="col">Tarayıcı aracı</th></tr></thead><tbody>{dosyalar.map(d=><tr><td><a href={d.kaynakYazi}><strong>{d.baslik}</strong></a><p>{d.aciklama}</p></td><td><a href={d.indirme} data-indirme-id={d.id} download>{d.dosya}</a><br/><small data-indirme-sayi={d.id}>Sayaç yükleniyor…</small><br/><small>{(d.boyut/1024/1024).toLocaleString('tr-TR',{maximumFractionDigits:2})} MB · Windows</small><details><summary>SHA-256</summary><code class="dosya-hash">{d.sha256}</code></details></td><td>{d.webAraci?<a href={d.webAraci} target={d.webAraci.startsWith('http')?'_blank':undefined} rel={d.webAraci.startsWith('http')?'noopener noreferrer':undefined}>Tarayıcıda kullan{d.webAraci.startsWith('http')?' ↗':''}</a>:'Kullanım yazısını inceleyin'}</td></tr>)}</tbody></table></div></section>
- <p><a href="/avukatlik-asgari-ucret-tarifesi/">Güncel AAÜT ve kaynak PDF</a> · <a href="/devlet-personel-baskanligi-mutalaalari/">DPB görüşleri ve kaynak PDF’leri</a> · <a href="/dosyalar/yargilama-gideri-tum-tarifeler.pdf" download>Yargılama gideri tarifeleri · Tek A4 PDF</a></p></div>
+
+<Layout
+  title="Dosyalar ve Windows uygulamaları | 657.com.tr"
+  description="657.com.tr güncel Windows uygulamalarını indirin: Dikte 657, Barkod 657, Terfi Cetveli Sihirbazı ve Yargılama Gideri. SHA-256 doğrulama ve tarayıcı karşılıkları."
+  path="/dosyalar/"
+>
+  <section class="dos-hero">
+    <div class="container dos-hero__ic">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span>/</span><span>Dosyalar</span>
+      </nav>
+      <h1>Dosyalar ve uygulamalar</h1>
+      <p>Tek EXE Windows uygulamaları, otomatik güncelleme desteği, SHA-256 doğrulama ve tarayıcı karşılıkları.</p>
+    </div>
+  </section>
+
+  <div class="container dos-main">
+    <div class="dos-grid">
+      {items.map((d) => (
+        <article class="dos-card" style={`--dos-vurgu: ${d.vurgu}`}>
+          <div class="dos-card__top">
+            <div class="dos-card__icon" aria-hidden="true">
+              {d.tur === 'dikte' && <span>🎙</span>}
+              {d.tur === 'barkod' && <span>║▌</span>}
+              {d.tur === 'terfi' && <span>▦</span>}
+              {d.tur === 'yargilama' && <span>₺</span>}
+            </div>
+            <div class="dos-card__meta">
+              {d.surum && <span class="dos-pill">{d.surum}</span>}
+              <span class="dos-size">{d.boyutMetin} · Windows</span>
+            </div>
+          </div>
+
+          <h2>
+            <a href={d.kaynakYazi}>{d.ad}</a>
+          </h2>
+          <p class="dos-card__desc">{d.aciklama}</p>
+
+          <div class="dos-card__actions">
+            <a class="dos-btn dos-btn--ana" href={d.indirme} data-indirme-id={d.id} download>
+              İndir ({d.dosya})
+            </a>
+            {d.webAraci && (
+              <a
+                class="dos-btn dos-btn--ikincil"
+                href={d.webAraci}
+                target={d.webAraci.startsWith('http') ? '_blank' : undefined}
+                rel={d.webAraci.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                Tarayıcıda kullan{d.webAraci.startsWith('http') ? ' ↗' : ''}
+              </a>
+            )}
+          </div>
+
+          <div class="dos-card__foot">
+            <span class="dos-count" data-indirme-sayi={d.id}>Windows tek EXE</span>
+            <details class="dos-hash-details">
+              <summary>SHA-256</summary>
+              <code class="dos-hash">{d.sha256}</code>
+            </details>
+            <a class="dos-guide" href={d.kaynakYazi}>Kılavuz →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="dos-extra">
+      <span>Belgeler ve tarifeler:</span>
+      <a href="/avukatlik-asgari-ucret-tarifesi/">Güncel AAÜT PDF</a>
+      <a href="/devlet-personel-baskanligi-mutalaalari/">DPB Görüşleri</a>
+      <a href="/dosyalar/yargilama-gideri-tum-tarifeler.pdf" download>Yargılama Gideri Tarifeleri PDF</a>
+    </div>
+  </div>
 </Layout>
-<style>.dosya-hash{overflow-wrap:anywhere;font-size:var(--text-xs);}td{vertical-align:top;}td p{font-size:var(--text-sm);}</style>
+
+<style>
+  .dos-hero {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
+    padding: 34px 0 28px;
+  }
+  .dos-hero__ic {
+    max-width: 1120px;
+  }
+  .dos-hero h1 {
+    margin: 10px 0 6px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .dos-hero p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-muted);
+    max-width: 64ch;
+  }
+  .dos-main {
+    max-width: 1120px;
+    padding: 28px 0 46px;
+  }
+  .dos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .dos-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--dos-vurgu) 22%, var(--color-rule));
+    background: color-mix(in srgb, var(--color-paper-2) 86%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+  .dos-card:hover {
+    border-color: color-mix(in srgb, var(--dos-vurgu) 55%, var(--color-rule));
+    transform: translateY(-1px);
+  }
+  .dos-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dos-card__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dos-vurgu);
+    background: color-mix(in srgb, var(--dos-vurgu) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dos-vurgu) 22%, transparent);
+  }
+  :global(html[data-theme="dark"]) .dos-card__icon,
+  :global(html.dark) .dos-card__icon {
+    color: #f1f5f9;
+    background: color-mix(in srgb, var(--dos-vurgu) 26%, transparent);
+  }
+  .dos-card__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .dos-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--dos-vurgu) 12%, transparent);
+    color: var(--dos-vurgu);
+    font-variant-numeric: tabular-nums;
+  }
+  :global(html[data-theme="dark"]) .dos-pill,
+  :global(html.dark) .dos-pill {
+    color: #f1f5f9;
+    background: color-mix(in srgb, var(--dos-vurgu) 26%, transparent);
+  }
+  .dos-size {
+    font-size: 12px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .dos-card h2 {
+    margin: 2px 0 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .dos-card h2 a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .dos-card h2 a:hover {
+    color: var(--dos-vurgu);
+  }
+  .dos-card__desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-muted);
+    flex: 1 1 auto;
+  }
+  .dos-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .dos-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 140ms ease, border-color 140ms ease;
+  }
+  .dos-btn--ana {
+    background: var(--dos-vurgu);
+    color: #ffffff;
+  }
+  .dos-btn--ana:hover {
+    opacity: 0.9;
+  }
+  .dos-btn--ikincil {
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .dos-btn--ikincil:hover {
+    border-color: var(--dos-vurgu);
+  }
+  .dos-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    margin-top: 2px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  .dos-hash-details summary {
+    cursor: pointer;
+    color: var(--color-muted);
+  }
+  .dos-hash {
+    display: block;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    color: var(--color-ink-2);
+  }
+  .dos-guide {
+    color: var(--color-accent-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dos-guide:hover {
+    text-decoration: underline;
+  }
+  .dos-extra {
+    margin-top: 24px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-paper-2) 70%, transparent);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .dos-extra a {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .dos-extra a:hover {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+  }
+  @media (max-width: 780px) {
+    .dos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
