@@ -280,20 +280,23 @@ if (root) {
         const aria = aktif ? (siraYon === 'asc' ? 'ascending' : 'descending') : 'none';
         return `<th aria-sort="${aria}"><button type="button" class="op-sort-btn" data-g-sira="${alan}" data-active="${aktif}">${etiket}<span class="op-sort-ico" aria-hidden="true">${ico}</span></button></th>`;
       };
-      elTablo.innerHTML = `<div style="overflow-x:auto"><table class="grid" style="width:100%;border-collapse:collapse;font-size:13.5px">
+      elTablo.innerHTML = `<div style="overflow-x:auto"><table class="grid op-g-table">
         <thead><tr>${thBtn('tarih', 'Tarih')}${thBtn('metin', 'Metin')}${thBtn('tur', 'Tür')}${thBtn('dks', 'Hız')}${thBtn('net', 'Net')}${thBtn('dogruluk', 'Doğruluk')}${thBtn('sure', 'Süre')}<th style="text-align:right">Detay</th></tr></thead>
         <tbody>${sirali
           .map(({ r, origIdx }) => {
             const open = acikIdx === origIdx;
+            const tarihStr = /^\d{4}-\d{2}-\d{2}T/.test(r.tarih)
+              ? new Date(r.tarih).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+              : r.tarih;
             return `<tr class="op-g-row ${open ? 'is-open' : ''}" data-g-row="${origIdx}">
-              <td>${esc(r.tarih)}</td>
-              <td><strong>${esc(r.metin)}</strong>${r.grup && r.grup !== 'Hız Testi' ? `<div style="font-size:11.5px;color:var(--op-muted)">${esc(r.grup)}</div>` : ''}</td>
-              <td>${turEtiketi(r.tur)}</td>
-              <td><strong>${r.dks}</strong></td>
-              <td>${r.net}</td>
-              <td>${r.dogruluk ? `%${r.dogruluk}` : '—'}</td>
-              <td>${fmtSure(r.sure)}</td>
-              <td style="text-align:right"><button type="button" class="btn btn--quiet btn--kucuk" data-g-toggle="${origIdx}" aria-expanded="${open}">${open ? 'Gizle ▴' : 'Detay ▾'}</button></td>
+              <td class="op-g-nowrap">${esc(tarihStr)}</td>
+              <td class="op-g-metin"><strong>${esc(r.metin)}</strong>${r.grup && r.grup !== 'Hız Testi' ? `<small>${esc(r.grup)}</small>` : ''}</td>
+              <td class="op-g-nowrap">${turEtiketi(r.tur)}</td>
+              <td class="op-g-num"><strong>${r.dks}</strong></td>
+              <td class="op-g-num">${r.net}</td>
+              <td class="op-g-num">${r.dogruluk ? `%${r.dogruluk}` : '—'}</td>
+              <td class="op-g-nowrap">${fmtSure(r.sure)}</td>
+              <td class="op-g-nowrap" style="text-align:right"><button type="button" class="btn btn--quiet btn--kucuk op-g-detay-btn" data-g-toggle="${origIdx}" aria-expanded="${open}">${open ? 'Gizle ▴' : 'Detay ▾'}</button></td>
             </tr>${open ? detayHTML(r, origIdx) : ''}`;
           })
           .join('')}</tbody>
