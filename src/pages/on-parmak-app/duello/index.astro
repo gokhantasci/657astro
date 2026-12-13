@@ -338,6 +338,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         </div>
         <div class="du-body">
           <div id="pbTrack" class="du-track" style="margin-bottom:14px"></div>
+          <div id="pbChart" class="du-chart-box" style="margin-bottom:14px" hidden></div>
           <div style="overflow-x:auto">
             <table class="du-table">
               <thead><tr><th>Sıra</th><th>Oyuncu</th><th>Net Kelime/Dk</th><th>Ham</th><th>Doğruluk</th><th>Hata</th><th>İlerleme</th></tr></thead>
@@ -438,6 +439,11 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-host-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--op-line); }
   .du-root .du-guest-notice { padding: 9px 12px; border-radius: 8px; border: 1px solid var(--op-line); background: var(--color-paper-3); font-size: 12.5px; color: var(--op-muted); font-weight: 500; }
   .du-root .du-track { display: grid; gap: 8px; }
+  .du-root .du-chart-box { border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); padding: 12px 14px; display: grid; gap: 8px; }
+  .du-root .du-chart-box[hidden] { display: none !important; }
+  .du-root .du-chart-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: var(--op-ink); }
+  .du-root .du-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .du-root .du-chart-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
   .du-root .du-lane { padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
   .du-root .du-lane__top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 6px; gap: 8px; }
   .du-root .du-lane__player { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
@@ -710,6 +716,21 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     });
   }
 
+  // Sınav/Arşiv sayfasından "Bu metinle düello aç" ile gelen metin varsa otomatik doldur
+  let hasPrefillText = false;
+  try {
+    const pre = JSON.parse(sessionStorage.getItem('657:duello:prefill') || 'null');
+    if (pre && typeof pre.text === 'string' && pre.text.trim().length >= 20) {
+      const ta = document.getElementById('duText') as HTMLTextAreaElement | null;
+      const ti = document.getElementById('duTitle') as HTMLInputElement | null;
+      if (ta) ta.value = pre.text.trim();
+      if (ti && pre.title) ti.value = String(pre.title).slice(0, 44);
+      selectedTextTitle = String(pre.title || 'Seçili Metin');
+      hasPrefillText = true;
+      sessionStorage.removeItem('657:duello:prefill');
+    }
+  } catch {}
+
   fetch('/veri/klavye-metinleri.json')
     .then((r) => r.json())
     .then((data) => {
@@ -717,8 +738,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         textArchive = data;
         bindTextPicker('duTextGroup', 'duTextPick', 'duTextRand', 'duText', 'duPunct');
         bindTextPicker('lsTextGroup', 'lsTextPick', 'lsTextRand', 'lsText', 'lsPunct');
-        // Her girişte otomatik rastgele bir sistem metni seç
-        document.getElementById('duTextRand')?.click();
+        // Ön-dolu metin yoksa her girişte otomatik rastgele bir sistem metni seç
+        if (!hasPrefillText) document.getElementById('duTextRand')?.click();
       }
     })
     .catch(() => {
@@ -1363,6 +1384,45 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     } catch {}
   }
 
+  function renderReplayChart(sorted: Player[]) {
+    const host = document.getElementById('pbChart');
+    if (!host) return;
+    const series = sorted.filter((p) => (p.timeline || []).length >= 2);
+    if (series.length === 0) { host.hidden = true; return; }
+    const W = 680, H = 170, PL = 36, PR = 14, PT = 14, PB = 26;
+    const maxT = Math.max(1, ...series.flatMap((p) => p.timeline.map((pt) => pt.t)));
+    const maxW = Math.max(40, ...series.flatMap((p) => p.timeline.map((pt) => pt.wpm)));
+    const palette = ['#1389B8', '#16a34a', '#d97706', '#7c3aed', '#be123c', '#334155'];
+    const sx = (t: number) => PL + (t / maxT) * (W - PL - PR);
+    const sy = (w: number) => PT + (1 - w / maxW) * (H - PT - PB);
+
+    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+      const val = Math.round(maxW * f);
+      const y = sy(val);
+      return `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />`
+        + `<text x="${PL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.6">${val}</text>`;
+    }).join('');
+
+    const lines = series.map((p, idx) => {
+      const col = p.color && p.color !== '#475569' ? p.color : palette[idx % palette.length];
+      const pts = p.timeline.map((pt) => `${sx(pt.t).toFixed(1)},${sy(pt.wpm).toFixed(1)}`).join(' ');
+      return `<polyline fill="none" stroke="${esc(col)}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />`;
+    }).join('');
+
+    const legend = series.map((p, idx) => {
+      const col = p.color && p.color !== '#475569' ? p.color : palette[idx % palette.length];
+      const peak = Math.max(...p.timeline.map((pt) => pt.wpm));
+      return `<span><i class="du-chart-dot" style="background:${esc(col)}"></i><strong>${esc(p.name)}</strong> (${peak} tepe Klm/Dk)</span>`;
+    }).join('');
+
+    host.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--op-muted)">Zamana Göre Hız Karşılaştırması (Kelime/Dk)</div>`
+      + `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;color:var(--op-ink)">${grid}${lines}`
+      + `<text x="${PL}" y="${H - 6}" font-size="10" fill="currentColor" opacity="0.6">0 sn</text>`
+      + `<text x="${W - PR}" y="${H - 6}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.6">${Math.round(maxT)} sn</text></svg>`
+      + `<div class="du-chart-legend">${legend}</div>`;
+    host.hidden = false;
+  }
+
   function renderResults() {
     if (!room) return;
     const sorted = [...room.players].sort((a: Player, b: Player) => b.wpm - a.wpm);
@@ -1370,6 +1430,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('rmResultBody')!.innerHTML = sorted.map((p: Player, i: number) => `
       <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
     renderPlayback(0);
+    renderReplayChart(sorted);
   }
 
   function finishLocalRace() {

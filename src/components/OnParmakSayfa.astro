@@ -558,6 +558,7 @@ const jsonLd = [
           ></textarea>
           <div class="op-hizli-bar">
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-baska-metin>Başka metinle yeniden başla</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-op-duello-ac onclick="try{const t=(document.querySelector('[data-op-hedef]')||document.querySelector('.op-hedef'))?.textContent?.replace(/\s+/g,' ').trim()||'';if(t.length>=20)sessionStorage.setItem('657:duello:prefill',JSON.stringify({title:'Sınav Metni Düellosu',text:t}));}catch{}location.href='/duello/';">⚔️ Bu Metinle Düello Aç</button>
             <span class="op-kisayol-ipucu"><kbd>Tab</kbd> → <kbd>Enter</kbd> hızlı yeni metin</span>
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-dikte-tekrar hidden>🔊 Bulunduğum Yeri Tekrar Oku</button>
           </div>
