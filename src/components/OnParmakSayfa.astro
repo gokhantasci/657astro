@@ -671,34 +671,6 @@ const jsonLd = [
       <div class="op-zor" data-op-zor></div>
     </section>
 
-    <!-- Zamanlı Canlı Klavye Sınavı ve Sıralama (Leaderboard) -->
-    <section class="panel op-canli-panel" id="op-canli-sinav" data-op-canli-root data-solid aria-labelledby="op-canli-baslik">
-      <div class="panel__head">
-        <h2 id="op-canli-baslik">Zamanlı Canlı Klavye Sınavı ve Sıralama (Leaderboard)</h2>
-        <span class="op-zor-alt" data-cs-durum>Yükleniyor…</span>
-      </div>
-      <div class="op-arsiv__govde">
-        <div class="cs-liste" data-cs-liste></div>
-        <details class="cs-admin-kutu">
-          <summary>Yönetici: Yeni Zamanlı Canlı Klavye Sınavı Planla</summary>
-          <form class="op-admin-form" data-cs-admin-form>
-            <div class="op-ayarlar__satir">
-              <div class="op-alan"><label>Yönetici Anahtarı<input type="password" name="adminKey" required placeholder="Admin anahtarı" /></label></div>
-              <div class="op-alan"><label>Sınav Başlığı<input type="text" name="baslik" required minlength="5" placeholder="Örn: 2026 Zabıt Kâtipliği Haftalık 3 Dk Canlı Sınav" /></label></div>
-              <div class="op-alan"><label>Başlangıç (TR)<input type="datetime-local" name="baslangic" required /></label></div>
-              <div class="op-alan"><label>Bitiş (TR)<input type="datetime-local" name="bitis" required /></label></div>
-            </div>
-            <div class="op-alan"><label>Açıklama / Sınav Kıstası<input type="text" name="aciklama" placeholder="Örn: 2026 PGM metinleri · 3 dk · 90 net kelime barajı" /></label></div>
-            <input type="hidden" name="kriter" value="3 dk 90 kelime barajlı canlı sınav" />
-            <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
-              <button type="submit" class="btn btn--kucuk">Canlı Sınavı Yayınla</button>
-              <span data-cs-admin-mesaj style="font-size:13px;font-weight:600;"></span>
-            </div>
-          </form>
-        </details>
-      </div>
-    </section>
-
     <!-- Yıllara Göre Resmî Sınav Metinleri Arşivi -->
     <section class="panel op-arsiv" id="op-arsiv" data-solid aria-labelledby="op-arsiv-baslik">
       <div class="panel__head">

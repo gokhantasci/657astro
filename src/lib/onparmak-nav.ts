@@ -16,7 +16,6 @@ export const ONPARMAK_NAV: SubdomainNavItem[] = [
 export const ONPARMAK_MORE_NAV: SubdomainNavItem[] = [
   { href: '/metin-yazdir/', label: 'Metin Yazdır' },
   { href: '/hatali-kelimeler/', label: 'Hatalı Kelimelerim' },
-  { href: '/canli-sinav/', label: 'Canlı Sınav & Sıralama' },
   { href: '/oyunlar/', label: 'Yazma Oyunları' },
   { href: '/zorluk-siralamasi/', label: 'Zorluk Sıralaması' },
   { href: '/kriterler/', label: 'Kâtiplik Kriterleri' },
