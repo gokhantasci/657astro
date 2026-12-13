@@ -200,6 +200,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             </div>
             <button type="button" class="btn btn--primary" id="rmStartBtn">Geri Sayımla Başlat →</button>
           </div>
+          <div class="du-guest-notice" id="rmGuestNotice" hidden>
+            ⏳ Oda sahibinin düelloyu başlatması bekleniyor. Ayarlar ve başlatma yetkisi yalnızca oda sahibindedir.
+          </div>
 
           <!-- Canlı Oda Ayarları (Oda sahibi değiştirdikçe herkese anlık yansır) -->
           <details class="du-live-settings" id="rmLiveSettings">
@@ -393,6 +396,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-lock { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); white-space: nowrap; }
   .du-root .du-status { font-size: 12px; font-weight: 600; color: var(--op-accent); }
   .du-root .du-host-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--op-line); }
+  .du-root .du-guest-notice { padding: 9px 12px; border-radius: 8px; border: 1px solid var(--op-line); background: var(--color-paper-3); font-size: 12.5px; color: var(--op-muted); font-weight: 500; }
   .du-root .du-track { display: grid; gap: 8px; }
   .du-root .du-lane { padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
   .du-root .du-lane__top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 6px; gap: 8px; }
@@ -432,12 +436,22 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     : 'https://duello.657.com.tr';
 
   const savedProfile = (() => { try { return JSON.parse(localStorage.getItem('657:duello:profil') || '{}'); } catch { return {}; } })();
-  let myAvatar = savedProfile.avatar || AVATARS[0];
-  let myColor = savedProfile.color || AV_COLORS[0];
+  const makeGuestName = () => {
+    const prefixes = ['Kâtip', 'HızlıKâtip', 'Adalet', 'Kalem', 'F-Usta', 'Zabıt'];
+    const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `${p}-${num}`;
+  };
+  let myAvatar = savedProfile.avatar || AVATARS[Math.floor(Math.random() * AVATARS.length)];
+  let myColor = savedProfile.color || AV_COLORS[Math.floor(Math.random() * AV_COLORS.length)];
   const nameEl = document.getElementById('duName') as HTMLInputElement;
-  if (nameEl) nameEl.value = savedProfile.name || 'Misafir Kâtip';
+  const initialName = (!savedProfile.name || savedProfile.name === 'Misafir Kâtip')
+    ? makeGuestName()
+    : savedProfile.name;
+  if (nameEl) nameEl.value = initialName;
 
   const saveProfile = () => localStorage.setItem('657:duello:profil', JSON.stringify({ name: nameEl.value.trim(), avatar: myAvatar, color: myColor }));
+  saveProfile();
 
   const avHost = document.getElementById('duAvatars')!;
   const colHost = document.getElementById('duColors')!;
@@ -777,6 +791,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('rmPinBadge')!.hidden = !(room.pin || room.hasPin);
     const pb = document.getElementById('rmPlayersBadge');
     if (pb) pb.textContent = room.maxPlayers === 0 ? `👥 ${room.players.length} / Sınırsız` : `👥 ${room.players.length} / ${room.maxPlayers} kişi`;
+    const isHost = !isRemoteRoom || room.hostId === myPlayerId;
+    const hostBar = document.getElementById('rmHostBar');
+    const liveSettings = document.getElementById('rmLiveSettings');
+    const guestNotice = document.getElementById('rmGuestNotice');
+    if (hostBar) hostBar.hidden = !isHost || room.status !== 'waiting';
+    if (liveSettings) liveSettings.hidden = !isHost || room.status !== 'waiting';
+    if (guestNotice) guestNotice.hidden = isHost || room.status !== 'waiting';
     document.getElementById('rmStatus')!.textContent = room.status === 'waiting' ? 'Bekleniyor' : room.status === 'countdown' ? `Başlıyor (${room.countdownLeft})` : room.status === 'racing' ? 'Yarış sürüyor' : 'Tamamlandı';
     document.getElementById('rmRaceBox')!.hidden = room.status !== 'racing';
     document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
@@ -788,7 +809,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       return `
       <div class="du-lane">
         <div class="du-lane__top">
-          <span class="du-lane__player">${avBadge(p.avatar, p.color)}<strong>${esc(p.name)}</strong>${p.isBot ? ' <span class="du-muted">(bot)</span>' : ''}${p.id === myPlayerId ? ' <span class="du-muted">(siz)</span>' : ''}</span>
+          <span class="du-lane__player">${avBadge(p.avatar, p.color)}<strong>${esc(p.name)}</strong>${p.id === room.hostId ? ' <span class="du-muted">(kurucu)</span>' : ''}${p.isBot ? ' <span class="du-muted">(bot)</span>' : ''}${p.id === myPlayerId ? ' <span class="du-muted">(siz)</span>' : ''}</span>
           <span>${hiddenRival ? '<em class="du-muted">Gizli (yarış sonu açıklanır)</em>' : `<strong>${p.wpm}</strong> Klm/Dk · %${p.acc} · %${p.progress}`}</span>
         </div>
         <div class="du-bar"><i style="width:${hiddenRival ? 0 : p.progress}%"></i></div>
@@ -872,9 +893,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       if (!room || room.status !== 'waiting' || (room.maxPlayers > 0 && room.players.length >= room.maxPlayers)) return;
       const tier = (btn as HTMLElement).dataset.bot!;
       if (isRemoteRoom) {
+        if (room.hostId !== myPlayerId) return;
         try {
           const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/bot`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier }),
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, playerId: myPlayerId }),
           });
           const data = await r.json();
           if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
@@ -922,9 +944,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       text: (document.getElementById('lsText') as HTMLTextAreaElement).value.trim(),
     };
     if (isRemoteRoom) {
+      if (room.hostId !== myPlayerId) return;
       try {
         const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/settings`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings }),
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings, playerId: myPlayerId }),
         });
         const data = await r.json();
         if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
@@ -948,9 +971,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const lsWait = document.getElementById('lsWait') as HTMLSelectElement | null;
     const waitTotal = Math.max(3, Number(lsWait?.value || (document.getElementById('duWait') as HTMLSelectElement)?.value || 5));
     if (isRemoteRoom) {
+      if (room.hostId !== myPlayerId) return;
       try {
         const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/start`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ waitSec: waitTotal }),
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ waitSec: waitTotal, playerId: myPlayerId }),
         });
         const data = await r.json();
         if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
