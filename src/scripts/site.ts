@@ -243,13 +243,28 @@ if (sozluk) {
 
 masaGuncelle();
 
-// ── Açık / koyu tema: varsayılan her zaman açık (light) temadır ──
+// ── Açık / koyu / solgunlaştırma tema döngüsü: varsayılan açık (light) temadır ──
 const temaBtn = $<HTMLButtonElement>('[data-tema]');
 if (temaBtn) {
-  const etkin = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  const etiket = () => temaBtn.setAttribute('aria-label', etkin() === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç');
+  type Tema = 'light' | 'dark' | 'desaturate';
+  const sira: Tema[] = ['light', 'dark', 'desaturate'];
+  const etkin = (): Tema => {
+    const t = document.documentElement.dataset.theme;
+    return t === 'dark' || t === 'desaturate' ? t : 'light';
+  };
+  const etiketler: Record<Tema, string> = {
+    light: 'Koyu temaya geç',
+    dark: 'Solgunlaştırma moduna geç',
+    desaturate: 'Açık temaya geç',
+  };
+  const etiket = () => {
+    const lbl = etiketler[etkin()];
+    temaBtn.setAttribute('aria-label', lbl);
+    temaBtn.setAttribute('title', lbl);
+  };
   temaBtn.addEventListener('click', () => {
-    const yeni = etkin() === 'dark' ? 'light' : 'dark';
+    const cur = etkin();
+    const yeni = sira[(sira.indexOf(cur) + 1) % sira.length];
     document.documentElement.dataset.theme = yeni;
     try { localStorage.setItem('657:tema', yeni); } catch { /* seçim bu oturumda geçerli kalır */ }
     etiket();
