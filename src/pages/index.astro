@@ -100,52 +100,10 @@ const jsonLd = [
       <nav class="sade-recent" aria-label="Son ziyaret edilen veya bugün en çok okunan sayfalar" data-son-ziyaretler hidden></nav>
 
       <p class="sade-quiet">
-        <strong>{araclar.length}</strong> araç · <strong>{haberAkisi.kaynaklar.length}</strong> resmî kaynak<span class="sade-quiet__sayac" data-sayac-oge="islem" hidden> · <strong class="num" data-sayac-deger="islem">0</strong> toplam hesaplama</span> · Kayıt gerektirmez, verileriniz tarayıcıda kalır
+        <strong>{araclar.length}</strong> araç · <strong>{haberAkisi.kaynaklar.length}</strong> resmî kaynak<span class="sade-quiet__sayac" data-sayac-oge="islem" hidden> · <strong class="num" data-sayac-deger="islem">0</strong> hesaplama</span><span class="sade-quiet__sayac" data-sayac-oge="gys" hidden> · <strong class="num" data-sayac-deger="gys">0</strong> GYS soru</span><span class="sade-quiet__sayac" data-sayac-oge="onparmak" hidden> · <strong class="num" data-sayac-deger="onparmak">0</strong> klavye sınavı</span><span class="sade-quiet__sayac" data-sayac-oge="barkod" hidden> · <strong class="num" data-sayac-deger="barkod">0</strong> barkod</span><span class="sade-quiet__sayac" data-sayac-oge="dikte-kelime" hidden> · <strong class="num" data-sayac-deger="dikte-kelime">0</strong> dikte kelimesi</span> · Kayıt gerektirmez
       </p>
 
-      <div class="sade-counters-wrap" aria-label="Canlı kullanım sayaçları" data-sade-sayaclar hidden>
-        <div class="sade-counters">
-          <a class="sade-counter" href="https://gys.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="gys" hidden>
-            <strong class="num" data-sayac-deger="gys">0</strong>
-            <span>GYS soru</span>
-          </a>
-          <a class="sade-counter" href="https://onparmak.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="onparmak" hidden>
-            <strong class="num" data-sayac-deger="onparmak">0</strong>
-            <span>klavye sınavı</span>
-          </a>
-          <a class="sade-counter" href="https://barkod.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="barkod" hidden>
-            <strong class="num" data-sayac-deger="barkod">0</strong>
-            <span>barkod taraması</span>
-          </a>
-          <a class="sade-counter" href="https://dikte.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="dikte-kelime" hidden>
-            <strong class="num" data-sayac-deger="dikte-kelime">0</strong>
-            <span>dikte kelimesi</span>
-          </a>
-        </div>
-        <div class="sade-counters sade-counters--alt">
-          <a class="sade-counter-mini" href="/enflasyon-farki-hesaplama-robotu/" data-sayac-oge="enflasyon" hidden>
-            <span>Enflasyon Farkı</span><strong class="num" data-sayac-deger="enflasyon">0</strong>
-          </a>
-          <a class="sade-counter-mini" href="/memur-maas-hesaplama/" data-sayac-oge="maas" hidden>
-            <span>Memur Maaşı</span><strong class="num" data-sayac-deger="maas">0</strong>
-          </a>
-          <a class="sade-counter-mini" href="/kesinlesme/" data-sayac-oge="kesinlesme" hidden>
-            <span>Kesinleşme Süresi</span><strong class="num" data-sayac-deger="kesinlesme">0</strong>
-          </a>
-          <a class="sade-counter-mini" href="/hukuki-sure-hesaplama/" data-sayac-oge="hukuki-sure" hidden>
-            <span>Hukuki Süre</span><strong class="num" data-sayac-deger="hukuki-sure">0</strong>
-          </a>
-          <a class="sade-counter-mini" href="/yargilamagideri/" data-sayac-oge="yargilama" hidden>
-            <span>Yargılama Gideri</span><strong class="num" data-sayac-deger="yargilama">0</strong>
-          </a>
-          <a class="sade-counter-mini" href="/udf-editor/" data-sayac-oge="udf" hidden>
-            <span>UYAP Web Editör</span><strong class="num" data-sayac-deger="udf">0</strong>
-          </a>
-          <a class="sade-counter-mini" href="https://dikte.657.com.tr/" target="_blank" rel="noopener noreferrer" data-sayac-oge="dikte-oturum" hidden>
-            <span>Dikte Oturumu</span><strong class="num" data-sayac-deger="dikte-oturum">0</strong>
-          </a>
-        </div>
-      </div>
+      <span data-sade-sayaclar hidden></span>
     </div>
   </section>
 
