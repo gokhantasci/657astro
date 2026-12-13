@@ -76,6 +76,37 @@ function yerelOnparmakDonem(): Donem {
   };
 }
 
+const sayacAnimMap = new WeakMap<HTMLElement, number>();
+
+function animasyonluSay(el: HTMLElement, hedef: number) {
+  const target = Math.max(0, Math.round(Number(hedef) || 0));
+  const onceki = sayacAnimMap.get(el);
+  if (onceki) cancelAnimationFrame(onceki);
+
+  const azalt = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (azalt || target === 0) {
+    el.textContent = fmt(target);
+    return;
+  }
+
+  const sure = target <= 10 ? 450 : 750;
+  const bas = performance.now();
+  el.textContent = '0';
+
+  const adim = (simdi: number) => {
+    const p = Math.min(1, (simdi - bas) / sure);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const deger = p >= 1 ? target : Math.round(target * eased);
+    el.textContent = fmt(deger);
+    if (p < 1) {
+      sayacAnimMap.set(el, requestAnimationFrame(adim));
+    } else {
+      sayacAnimMap.delete(el);
+    }
+  };
+  sayacAnimMap.set(el, requestAnimationFrame(adim));
+}
+
 function turUygula(tur: 'gys' | 'onparmak', d: Donem) {
   document.querySelectorAll<HTMLElement>(`[data-platform-sayac="${tur}"]`).forEach((kok) => {
     const esles: Array<[keyof Donem, string]> = [
@@ -87,7 +118,7 @@ function turUygula(tur: 'gys' | 'onparmak', d: Donem) {
     ];
     for (const [alan, attr] of esles) {
       kok.querySelectorAll<HTMLElement>(`[data-ps-${attr}]`).forEach((el) => {
-        el.textContent = fmt(d[alan]);
+        animasyonluSay(el, d[alan]);
       });
     }
   });
