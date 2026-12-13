@@ -253,7 +253,10 @@ async function main() {
       if (!eskiYazi.includes(YAZI_ISARETI)) {
         throw new Error(`Otomatik işaret taşımayan yazı üzerine yazılmaz: ${yaziYolu}`);
       }
-      oncekiTarih = eskiYazi.match(/^date:\s*"([^"]+)"/m)?.[1];
+      oncekiTarih =
+        yeniTcmbGeldi || yeniAaGeldi
+          ? istanbulTarih()
+          : eskiYazi.match(/^date:\s*"([^"]+)"/m)?.[1];
     }
 
     haberSonuc = beklentiHaberiUret({
