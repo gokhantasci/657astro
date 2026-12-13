@@ -12,6 +12,7 @@ import './yazi-arama';
 import './ozel-gunler';
 import './indirme';
 import './dosya-sayaclari';
+import './son-ziyaretler';
 import { hatirlatmaSistemiBaslat } from './hatirlatma-ui';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);

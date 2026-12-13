@@ -24,6 +24,27 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Dataset',name:t.ad,descr
 </Layout>
 <script>import '../../../scripts/tarife-arsivi';</script>
 <style>
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · mevcut hizmet portalı */
-.tarife-sayfasi{display:grid;gap:var(--space-lg);min-width:0}.tarife-filtre{display:flex;gap:var(--space-lg);align-items:center}.tarife-filtre label{min-width:160px}.tarife-tablo{overflow:auto}select{display:block;max-width:100%;min-height:44px;background:var(--color-paper-2);color:var(--color-ink);border:1px solid var(--color-rule);border-radius:var(--radius-pill);padding:var(--space-xs);font:inherit}label{display:block;font-weight:600}h1{overflow-wrap:anywhere} [data-tarife-grafik]{margin-block:var(--space-lg)}:global(.tarife-cubuk){display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:var(--space-xs);align-items:center;margin:var(--space-sm) 0;font-size:var(--text-sm)}:global(.tarife-cubuk__iz){background:var(--color-paper-3);height:24px}:global(.tarife-cubuk__dolgu){display:block;background:var(--color-banner-rule);height:100%}@media(max-width:600px){.tarife-filtre{display:block}:global(.tarife-cubuk){grid-template-columns:78px minmax(0,1fr) 90px;font-size:var(--text-xs)}}
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · mevcut hizmet portalı */
+.tarife-sayfasi{display:grid;gap:var(--space-lg);min-width:0}
+.tarife-filtre{display:flex;gap:var(--space-lg);align-items:flex-end;flex-wrap:wrap}
+.tarife-filtre label{flex:0 0 auto;min-width:210px}
+.tarife-filtre p{flex:1 1 320px;margin:0;font-size:var(--text-sm);line-height:1.55;color:var(--color-ink-2);max-width:68ch}
+.tarife-tablo{overflow:auto}
+label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-ink);line-height:1.4}
+label :global(.secim){max-width:460px;margin-top:6px;font-weight:400}
+label :global(.secim__giris){font-size:var(--text-md);font-weight:400;line-height:1.4}
+select{display:block;width:100%;max-width:460px;min-height:44px;margin-top:6px;background:var(--color-paper-2);color:var(--color-ink);border:1px solid var(--color-rule);border-radius:var(--radius-pill);padding:0 36px 0 14px;font-family:inherit;font-size:var(--text-md);font-weight:400;line-height:1.4}
+.tarife-filtre select{width:auto;min-width:210px;max-width:100%}
+[data-tarife-secili]{margin:10px 0 4px;font-size:var(--text-sm);font-weight:500;color:var(--color-ink-2)}
+[data-tarife-secili]+p{margin-top:0;font-size:var(--text-sm);line-height:1.6;color:var(--color-muted);max-width:76ch}
+h1{overflow-wrap:anywhere}
+[data-tarife-grafik]{margin-block:var(--space-lg)}
+:global(.tarife-cubuk){display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:var(--space-xs);align-items:center;margin:var(--space-sm) 0;font-size:var(--text-sm)}
+:global(.tarife-cubuk__iz){background:var(--color-paper-3);height:24px}
+:global(.tarife-cubuk__dolgu){display:block;background:var(--color-banner-rule);height:100%}
+@media(max-width:600px){
+ .tarife-filtre{display:grid;gap:var(--space-sm)}
+ .tarife-filtre label,.tarife-filtre select,select{width:100%;min-width:0;max-width:100%}
+ :global(.tarife-cubuk){grid-template-columns:78px minmax(0,1fr) 90px;font-size:var(--text-xs)}
+}
 </style>

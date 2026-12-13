@@ -74,9 +74,7 @@ const jsonLd = [
 <Layout title={title} description={description} path="/enflasyon-farki-hesaplama-robotu/" jsonLd={jsonLd}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#maas">Maaş ve yolluk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head">
    <h1>Enflasyon farkı hesaplama</h1>
-   <p>{e.baslik}: {resmiSayisi} ayın resmî TÜİK verisi girildi. Kalan aylara tahmininizi yazın; sonuç siz yazdıkça yenilenir.</p>
-   <p>Sıradaki resmî TÜİK açıklaması: <strong>{tuikTakvim.siradaki.baslik}</strong> — <time datetime={`${tuikTakvim.siradaki.tarih}:00+03:00`}>{tarihSaat(`${tuikTakvim.siradaki.tarih}:00+03:00`)}</time> (<a href={tuikTakvim.kaynak} target="_blank" rel="noopener noreferrer">TÜİK Veri Takvimi ↗</a>).</p>
-   {beklentiler.kaynak&&<p>Otomatik beklenti kaynakları ({beklentiler.tarih?.split('-').reverse().join('.')}): {enflasyonAnketleri.aa&&<><a href={enflasyonAnketleri.aa.kaynakUrl} target="_blank" rel="noopener noreferrer">AA Finans ({enflasyonAnketleri.aa.donemEtiket}: {yuzde(enflasyonAnketleri.aa.aylikOrtalama)}) ↗</a> · </>}{enflasyonAnketleri.tcmb&&<><a href={enflasyonAnketleri.tcmb.kaynakUrl} target="_blank" rel="noopener noreferrer">TCMB Piyasa Katılımcıları Anketi ({enflasyonAnketleri.tcmb.donemEtiket}) ↗</a> · </>}<a href={`/${enflasyonAnketleri.aktifHaberSlug}/`}>Beklenti haberi ve analiz →</a></p>}
+   <p>{e.baslik} · {resmiSayisi}/6 ay resmî TÜİK verisi</p>
   </div></div></div></header>
  <div class="container page" data-enflasyon>
   <div class="arac">
@@ -209,6 +207,13 @@ const jsonLd = [
    </div>
   </section>
 
+  <section class="panel" data-solid>
+   <div class="panel__head"><h2>Takvim ve beklenti kaynakları</h2></div>
+   <div class="prose prose--kisa">
+    <p>Sıradaki resmî TÜİK açıklaması: <strong>{tuikTakvim.siradaki.baslik}</strong> — <time datetime={`${tuikTakvim.siradaki.tarih}:00+03:00`}>{tarihSaat(`${tuikTakvim.siradaki.tarih}:00+03:00`)}</time> (<a href={tuikTakvim.kaynak} target="_blank" rel="noopener noreferrer">TÜİK Veri Takvimi ↗</a>).</p>
+    {beklentiler.kaynak&&<p>Otomatik beklenti kaynakları ({beklentiler.tarih?.split('-').reverse().join('.')}): {enflasyonAnketleri.aa&&<><a href={enflasyonAnketleri.aa.kaynakUrl} target="_blank" rel="noopener noreferrer">AA Finans ({enflasyonAnketleri.aa.donemEtiket}: {yuzde(enflasyonAnketleri.aa.aylikOrtalama)}) ↗</a> · </>}{enflasyonAnketleri.tcmb&&<><a href={enflasyonAnketleri.tcmb.kaynakUrl} target="_blank" rel="noopener noreferrer">TCMB Piyasa Katılımcıları Anketi ({enflasyonAnketleri.tcmb.donemEtiket}) ↗</a> · </>}<a href={`/${enflasyonAnketleri.aktifHaberSlug}/`}>Beklenti haberi ve analiz →</a></p>}
+   </div>
+  </section>
   <section class="panel" data-solid><div class="panel__head"><h2>Hesabın açıklaması</h2></div><div class="prose prose--kisa" data-e-anlatim>{enflasyonAnlatimi(girdi,r,sonrakiAy,resmiSayisi===6).map(p=><p>{p}</p>)}</div></section>
   <section class="panel" data-solid><div class="panel__head"><h2>Enflasyon haberleri ve geçmiş yarıyıllar</h2></div><div class="prose prose--kisa"><p>TÜİK aylık enflasyon verilerini açıkladıkça ilgili ayın memur ve emekli zammı haberi ile yarıyıl özeti otomatik olarak yayımlanır. Tarayıcınızda girdiğiniz tahminler yalnızca size özel kalır. Endeks tabanı: {e.endeksTabani}.</p><ul>{enflasyonDonemleri.map(d=><li><a href={`/${d.aylar[0].yil}-${d.aylar[0].ay===1?'ocak-haziran':'temmuz-aralik'}-enflasyon-ozeti/`}>{d.baslik}</a> · {d.aylar.filter(a=>a.endeks).length}/6 ay</li>)}</ul></div></section>
   <section class="panel" aria-labelledby="nasil-title" data-solid>

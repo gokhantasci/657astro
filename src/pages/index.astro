@@ -1,316 +1,641 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import {gun,tarihSaat} from '../lib/bicim';
-import YaziSlider from '../components/YaziSlider.astro';
-import anasayfa from '../data/anasayfa.json';
-import EnCokOkunanlar from '../components/EnCokOkunanlar.astro';
+import { donemAraligi, gun } from '../lib/bicim';
 import Icon from '../components/Icon.astro';
-import YaziKarti from '../components/YaziKarti.astro';
-import {kurumHaberleri,haberArsivYolu} from '../lib/kurum-haberleri';
-import { kaynakSinifi, PERSONEL_ETIKETLERI } from '../lib/personel-etiket';
+import { kurumHaberleri } from '../lib/kurum-haberleri';
 import haberAkisi from '../data/haber-akisi.json';
-import { HESAPLAMA_SAYACLARI, HESAPLAMA_SAYACLARI_AKTIF } from '../lib/hesaplama-sayaclari';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
 import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
-import { kategoriIkonu, yolIkonu } from '../lib/arac-ikon';
-import { donemAraligi, katsayi } from '../lib/bicim';
+import { kategoriIkonu } from '../lib/arac-ikon';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
-import { kisaCevap, soruHref, sorular as mulakatSorulari } from '../lib/mulakat';
 
 const site = ayarlar.site.url;
-const guncelMulakatlar = mulakatSorulari.slice(0, 6);
-const mulakatSayiTr = new Intl.NumberFormat('tr-TR').format(mulakatSorulari.length);
 const anasayfaAnahtarlari = hizmetAnahtarKelimeleri('anasayfa');
 const title = '657.com.tr: Memur Maaş Hesaplama, Yargı Harcı ve Teftiş Araçları';
 const description = `Memur maaş hesaplama, enflasyon farkı, yargı harcı, vekâlet ücreti, kesinleşme ve adliye teftiş kontrolü için ${araclar.length} reklamsız araç ile güncel mevzuat haberleri.`;
-const tarih = (v: string | Date) => gun(new Date(v).toISOString());
-// Kaynaklar aynı haberi iki kez yayımlayabiliyor; başlığa göre tekilleştirilir.
-const siraliHaberler=kurumHaberleri;
-const sayilar=new Map<string,number>();
-const ilkHaberler=siraliHaberler.filter(h=>{const n=(sayilar.get(h.source)??0)+1;sayilar.set(h.source,n);return n<=5;});
-const hizliYollar=new Set(anasayfa.hizliAraclar.map(a=>a.yol));
-const digerBaglantilar=anasayfa.baglantilar.filter(a=>!hizliYollar.has(a.yol));
-const ILK = 5;
-const kaynaklar = [...new Set([...siraliHaberler.map(h => h.source),'Personel'])];
-const personelDurumlari=haberAkisi.kaynaklar.filter(k=>k.kaynak==='Personel');
-const yazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 10);
 
 const kat = guncelKatsayilar();
-const sss = [
-  { soru: '657.com.tr nedir?', cevap: `657.com.tr, kamu personeli ve adliye çalışanları için memur maaşı, enflasyon farkı, harç, yargılama gideri, kesinleşme ve teftiş hesaplarını tek yerde toplayan ücretsiz bir portaldır. Şu anda ${araclar.length} araç, hukuk sözlüğü, çıkmış mülakat soruları ve Adalet Bakanlığı haberleri sunar.` },
-  { soru: 'Hesaplamalar resmî sonuç yerine geçer mi?', cevap: 'Hayır. Sonuçlar bilgilendirme amaçlıdır; resmî işlemde ilgili mevzuat ve kurum kayıtları esas alınır. Her araç dayandığı kuralı ve kaynağı sayfasında gösterir.' },
-  { soru: 'Güncel memur aylık katsayısı kaç?', cevap: `${donemAraligi(kat)} döneminde memur aylık katsayısı ${katsayi(kat.memur_maas_aylik_katsayi)}, taban aylık katsayısı ${katsayi(kat.taban_aylik_katsayi)}, yan ödeme katsayısı ${katsayi(kat.yan_odeme_katsayi)} olarak uygulanır.` },
-  { soru: 'Girdiğim bilgiler kaydediliyor mu?', cevap: 'Hesaplar tarayıcınızda yapılır; maaş, harç ve süre bilgileriniz sunucuya gönderilmez. Yalnızca anonim kullanım sayıları tutulur.' },
-];
-const portalSorulari=[
- {soru:'Hesaplama sonuçları resmî belge midir?',cevap:'Sonuçlar bilgilendirme ve kontrol amaçlıdır. Resmî işlemde ilgili mevzuat, kurum kaydı ve kişisel bordro esas alınır. Kullanılan tarih ve varsayımları ilgili araçta kontrol edin.',yol:'/icerik-kaynaklari/',baglanti:'Kaynak ve düzeltme ilkeleri'},
- {soru:'Hangi tarihin tarifesiyle hesap yapılır?',cevap:'Maaş ve tarife araçlarında seçilen döneme ait ortak veriler kullanılır. Geçmiş dönem hesabı güncel dönemle aynı kabul edilmez; yürürlük tarihini ve aracın gösterdiği dayanağı birlikte inceleyin.',yol:'/bolum/tarifeler/',baglanti:'Tarifeleri inceleyin'},
- {soru:'DPB görüşleri güncel mevzuatın yerine geçer mi?',cevap:'Hayır. DPB görüşleri tarihsel belgelerdir. Özgün metin, kaynağı ve belge tarihi birlikte okunmalıdır. Görüşün altındaki soru-cevap bölümü özgün belgenin parçası değildir.',yol:'/devlet-personel-baskanligi-mutalaalari/',baglanti:'Görüş arşivini açın'},
-];
+const tarih = (v: string | Date) => gun(new Date(v).toISOString());
+
+// Öne çıkan 3 yazı (en güncel)
+const sonYazilar = (await getCollection('yazilar', (y) => !y.data.taslak))
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
+
+// Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 satır
+const sonDuyurular = kurumHaberleri.slice(0, 5);
+
 const jsonLd = [
- {'@context':'https://schema.org','@type':'FAQPage',mainEntity:portalSorulari.map(q=>({'@type':'Question',name:q.soru,acceptedAnswer:{'@type':'Answer',text:q.cevap}}))},
   {
-    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#site`, name: ayarlar.site.name, url: `${site}/`, inLanguage: 'tr-TR',
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site}/#site`,
+    name: ayarlar.site.name,
+    url: `${site}/`,
+    inLanguage: 'tr-TR',
     keywords: anasayfaAnahtarlari.join(', '),
-    about: anasayfaAnahtarlari.map(name => ({ '@type': 'Thing', name })),
+    about: anasayfaAnahtarlari.map((name) => ({ '@type': 'Thing', name })),
     publisher: { '@id': `${site}/#kurulus` },
-    potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${site}/araclar/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${site}/araclar/?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
   },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'tr-TR', mainEntity: sss.map(x => ({ '@type': 'Question', name: x.soru, acceptedAnswer: { '@type': 'Answer', text: x.cevap } })) },
 ];
 ---
+
 <Layout title={title} description={description} path="/" jsonLd={jsonLd} keywords={anasayfaAnahtarlari}>
- <section class="portal-baslangic" aria-labelledby="portal-baslik"><div class="container portal-baslangic__ic"><div>
- <div class="home-guven-bandi">
-  <span class="home-guven-nokta" aria-hidden="true"></span>
-  <span>{araclar.length} Güncel Hesaplama Aracı</span>
-  <span class="home-guven-ayrac">·</span>
-  <span>Resmî Katsayılar</span>
-  <span class="home-guven-ayrac">·</span>
-  <span>Gizlilik Odaklı & Güvenli</span>
- </div>
- <h1 id="portal-baslik">Memur maaş hesaplama, yargı harcı ve adliye araçları</h1><p class="portal-baslangic__aciklama">Kamu personeli ve adliye çalışanları için {araclar.length} hesaplama ve teftiş kontrol aracı: memur maaşı, enflasyon farkı, yargı harçları, kesinleşme ve on parmak klavye sınavı.</p>
- <form class="portal-arama" action="/araclar/" role="search" data-home-arama-form>
-  <label class="visually-hidden" for="portal-ara">Araçlarda ve yazılarda ara</label>
-  <Icon name="search" size={22}/>
-  <input id="portal-ara" type="search" name="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="portal-ara-liste" placeholder="Araç ara: memur maaş, enflasyon farkı, yargı harcı, vekâlet, UDF…"/>
-  <kbd aria-hidden="true">/</kbd>
-  <button class="btn" type="submit">Ara</button>
-  <div id="portal-ara-liste" class="portal-oneri" role="listbox" aria-label="Arama önerileri" data-home-arama-liste hidden></div>
- </form>
- <div class="home-hizli-aramalar" aria-label="Popüler aramalar">
-  <span class="home-hizli-etiket">Hızlı erişim:</span>
-  <a href="/memur-maas-hesaplama/">Memur Maaş Hesaplama</a>
-  <a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Farkı</a>
-  <a href="/kesinlesme/">Kesinleşme Hesabı</a>
-  <a href="/nispi-vekalet-ucreti-hesaplama/">Vekâlet Ücreti</a>
-  <a href="/udf-editor/">UDF Editörü</a>
-  <a href="https://onparmak.657.com.tr/" target="_blank" rel="noopener">On Parmak Klavye ↗</a>
-  <a href="https://gys.657.com.tr/" target="_blank" rel="noopener">GYS Sınav ↗</a>
-  <a href="/hukuk-sozlugu/">Hukuk Sözlüğü</a>
-  <a href="/kamu-misafirhaneleri/">Kamu Misafirhaneleri</a>
-  <a href="/dilekce-sablonlari/">Dilekçe Şablonları</a>
- </div>
- <nav class="home-kisayollar" aria-label="Araç ve program bağlantıları">{digerBaglantilar.map(b=>{const dis=/^https?:/.test(b.yol);return <a class="btn btn--quiet" href={b.yol} {...(dis?{target:'_blank',rel:'noopener'}:{})}><span>{b.ad==='Programlar ve dosyalar'?'Programlar':b.ad}</span>{b.yeni&&<span class="home-badge-yeni">YENİ</span>}</a>;})}</nav>
- <nav class="portal-alanlar" aria-label="Sık kullanılan araçlar">{anasayfa.hizliAraclar.map(b=>{const dis=/^https?:/.test(b.yol);const ik=yolIkonu(b.yol);return <a href={b.yol} aria-label={b.ad} {...(dis?{target:'_blank',rel:'noopener'}:{})}>
-  <span class="portal-alanlar__sol"><span class={`arac-ikon arac-ikon--sm arac-ikon--${ik.ton}`} aria-hidden="true"><Icon name={ik.ikon} size={16}/></span><span>{b.ad.replace(/ hesapla$/,'')}</span></span>
-  <span class="portal-alanlar__ok" aria-hidden="true">{dis?'↗':'→'}</span>{dis&&<span class="visually-hidden"> (yeni sekmede açılır)</span>}
- </a>;})}</nav>
- </div>
- <section class="home-duyurular" id="duyurular" tabindex="-1" aria-label="Uygulama duyuruları">
-  {anasayfa.duyurular.map((d, i) => {
-   const mevzuat = d.yol === '/mevzuat/';
-   return (
-    <a class:list={['panel', 'home-duyuru', { 'home-duyuru--mevzuat': mevzuat }]} href={d.yol} aria-labelledby={`duyuru-baslik-${i}`} aria-describedby={`duyuru-metin-${i}`}>
-     <article>
-      <span class="home-duyuru__ikon" aria-hidden="true"><Icon name={mevzuat ? 'document' : (['search', 'calculator', 'check', 'table'] as const)[i % 4]} size={20}/></span>
-      <h2 id={`duyuru-baslik-${i}`}>{d.baslik}</h2>
-      <p id={`duyuru-metin-${i}`}>{d.metin}</p>
-     </article>
-    </a>
-   );
-  })}
- </section>
- </div></section>
- <div class="container page home-yeni">
-  {HESAPLAMA_SAYACLARI_AKTIF && <section class="home-sayac-kutusu" aria-labelledby="home-sayac-baslik">
-   <div class="home-sayac-kutusu__ust">
-    <div>
-     <h2 id="home-sayac-baslik" class="home-sayac-kutusu__baslik">
+  <section class="sade-hero" aria-labelledby="portal-baslik">
+    <div class="container sade-hero__ic">
+      <p class="sade-period">{donemAraligi(kat)} katsayı ve tarifeleriyle güncel</p>
+      <h1 id="portal-baslik">Kamu ve adliye hesaplama araçları</h1>
+      <p class="sade-hero__sub">Maaş, harç, süre hesabı, teftiş kontrolleri ve güncel kurum duyuruları tek yerde.</p>
 
-      İşlem sayaçları
-     </h2>
-     <p class="home-sayac-kutusu__aciklama">
-      Araçlarımızda ölçüm başlangıcından bu yana toplam <strong data-home-toplam-hesaplama>—</strong> işlem yapıldı.
-     </p>
-     <p class="home-sayac-kutusu__aciklama" data-sayac-durum role="status">Sayaç bilgileri yükleniyor…</p>
+      <form class="portal-arama sade-search" action="/araclar/" role="search" data-home-arama-form>
+        <label class="visually-hidden" for="portal-ara">Araçlarda ve yazılarda ara</label>
+        <Icon name="search" size={19} />
+        <input
+          id="portal-ara"
+          type="search"
+          name="q"
+          autocomplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="portal-ara-liste"
+          placeholder="Araç ara: memur maaşı, kesinleşme, ıslah harcı, yolluk…"
+        />
+        <kbd aria-hidden="true">/</kbd>
+        <div id="portal-ara-liste" class="portal-oneri" role="listbox" aria-label="Arama önerileri" data-home-arama-liste hidden></div>
+      </form>
+
+      <nav class="sade-chips" aria-label="Sık kullanılan araçlar">
+        <a href="/memur-maas-hesaplama/">Memur Maaşı</a>
+        <a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Farkı</a>
+        <a href="/kesinlesme/">Kesinleşme</a>
+        <a href="/yargilamagideri/">Yargılama Gideri</a>
+        <a href="/surekli-gorev-yollugu/">Yolluk</a>
+        <a href="/udf-editor/">UDF Editör</a>
+      </nav>
+
+      <nav class="sade-recent" aria-label="Son ziyaret edilen veya bugün en çok okunan sayfalar" data-son-ziyaretler hidden></nav>
+
+      <p class="sade-quiet">
+        <strong>{araclar.length}</strong> araç · <strong>{haberAkisi.kaynaklar.length}</strong> resmî kaynak · Kayıt gerektirmez, verileriniz tarayıcıda kalır
+      </p>
     </div>
-   </div>
-   <div class="home-sayac-grid">
-    {Object.values(HESAPLAMA_SAYACLARI).map(s => (
-     <a href={s.yol} class="home-sayac-kart">
-      <div class="home-sayac-kart__ust">
-       <span class="home-sayac-kart__ikon" aria-hidden="true"><Icon name={({enflasyon:'table',maas:'calculator',kesinlesme:'check',yargilama:'pin'} as Record<string,string>)[s.anahtar]??'calculator'} size={18}/></span>
-       <span class="home-sayac-kart__etiket">{s.kisa}</span>
-       <span class="home-sayac-kart__ok" aria-hidden="true">→</span>
-      </div>
-      <div class="home-sayac-kart__sayi num" data-hesap-sayi={s.anahtar}>—</div>
-      <div class="home-sayac-kart__alt">toplam {s.baslik.toLowerCase()}</div>
-     </a>
-    ))}
-   </div>
-   <div class="home-platform-grid" aria-label="GYS ve On Parmak çözüm istatistikleri">
-    <a href="https://gys.657.com.tr/" target="_blank" rel="noopener" class="home-platform-kart" data-platform-sayac="gys">
-     <div class="home-platform-kart__ust">
-      <span class="home-platform-kart__baslik">GYS Sınav Platformu</span>
-      <span class="home-platform-kart__toplam">Toplam <strong class="num" data-ps-toplam>—</strong> soru ↗</span>
-     </div>
-     <div class="home-platform-kart__donemler">
-      <div><span>Bugün</span><strong class="num" data-ps-bugun>—</strong></div>
-      <div><span>Bu Hafta</span><strong class="num" data-ps-hafta>—</strong></div>
-      <div><span>Bu Ay</span><strong class="num" data-ps-ay>—</strong></div>
-      <div><span>Bu Yıl</span><strong class="num" data-ps-yil>—</strong></div>
-     </div>
-    </a>
-    <a href="https://onparmak.657.com.tr/" target="_blank" rel="noopener" class="home-platform-kart" data-platform-sayac="onparmak">
-     <div class="home-platform-kart__ust">
-      <span class="home-platform-kart__baslik">On Parmak Klavye</span>
-      <span class="home-platform-kart__toplam">Toplam <strong class="num" data-ps-toplam>—</strong> sınav ↗</span>
-     </div>
-     <div class="home-platform-kart__donemler">
-      <div><span>Bugün</span><strong class="num" data-ps-bugun>—</strong></div>
-      <div><span>Bu Hafta</span><strong class="num" data-ps-hafta>—</strong></div>
-      <div><span>Bu Ay</span><strong class="num" data-ps-ay>—</strong></div>
-      <div><span>Bu Yıl</span><strong class="num" data-ps-yil>—</strong></div>
-     </div>
-    </a>
-   </div>
-  </section>}
-  <section class="home-alanlar" aria-labelledby="alanlar-baslik"><div class="portal-bolum-basligi"><h2 id="alanlar-baslik">Alanlara göre araçlar</h2><a href="/araclar/">Bütün araçlar ({araclar.length})</a></div>
-   <ul>{kategoriler.map(k=>{const ik=kategoriIkonu(k.id);return <li><a class="panel" href={`/araclar/#${k.id}`}><div class="home-alanlar__ust"><span class={`arac-ikon arac-ikon--${ik.ton}`} aria-hidden="true"><Icon name={ik.ikon} size={18}/></span><strong>{k.title}</strong></div><span>{k.description}</span><span class="home-alanlar__say num">{kategoriAraclari(k.id).length} araç</span></a></li>;})}</ul></section>
- <div class="home-haberler"><YaziSlider yazilar={yazilar}/>
-  <section class="panel home__right" aria-labelledby="hab-title" data-solid data-news data-news-boyu={ILK} data-news-kontrol={haberAkisi.kontrolTarihi}>
-   <div class="panel__head">
-    <h2 id="hab-title">Bakanlık haberleri</h2>
-    <fieldset class="seg seg--small" data-news-filter>
-     <legend class="visually-hidden">Kaynak</legend>
-     <input type="radio" name="kaynak" id="kaynak-hepsi" value="" data-news-arsiv={haberArsivYolu()} checked/><label for="kaynak-hepsi">Tümü</label>
-     {kaynaklar.map(k => <><input type="radio" name="kaynak" id={`kaynak-${kaynakSinifi(k)}`} value={k} data-news-arsiv={haberArsivYolu(k)}/><label for={`kaynak-${kaynakSinifi(k)}`}>{k}</label></>)}
-    </fieldset>
-   </div>
-   <div class="home-haber-arama">
-    <label class="visually-hidden" for="news-search">Bakanlık haberlerinde ara</label>
-    <Icon name="search" size={16}/>
-    <input id="news-search" type="search" data-news-search placeholder="Haberlerde ara (atama, sınav, sonuç, adliye...)" autocomplete="off"/>
-   </div>
-   <div class="home-personel-etiketler" role="group" aria-label="Personel etiketleri" data-news-tags>
-    <span class="home-personel-etiketler__baslik">Personel etiketleri:</span>
-    {PERSONEL_ETIKETLERI.map((etiket) => <button type="button" class="news-tag-btn" data-news-tag={etiket} aria-pressed="false">{etiket}</button>)}
-   </div>
-   <p class="home-haber-kontrol"><span data-news-kontrol role="status">Son kaynak kontrolü: {tarihSaat(haberAkisi.kontrolTarihi)}</span> <button type="button" class="btn btn--quiet btn--kucuk" data-news-yenile>Yenile</button></p>
-   <p class="home-haber-kontrol" data-news-personel-bilgi hidden>{personelDurumlari.length} kurum izleniyor · {personelDurumlari.filter(k=>k.basarili).length} kaynağa ulaşıldı{personelDurumlari.some(k=>!k.basarili)&&` · ${personelDurumlari.filter(k=>!k.basarili).length} kaynak yeniden denenecek`}. Sınav, mülakat, sözlü, sonuç ve aday duyuruları.</p>
-   <ul class="news">
-    {ilkHaberler.map((h, i) => (
-     <li data-kaynak={h.source} data-personel={h.personel ? '1' : undefined} data-tags={h.tags.length ? h.tags.join('|') : undefined} data-fazla={i >= ILK ? '' : undefined}>
-      <a href={h.url} target="_blank" rel="noopener noreferrer">
-       <span class="news__meta"><span class={`chip chip--${kaynakSinifi(h.source)}`}>{h.source}</span>{'institution' in h&&h.institution&&<span data-news-kurum>{h.institution}</span>}<time datetime={h.date}>{tarih(h.date)}</time>{h.tags.map((t) => <span class="news-tag">{t}</span>)}</span>
-       <span class="news__title">{h.title}</span>
-       <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>
-      </a>
-     </li>
-    ))}
-   </ul>
-   <nav class="pager" aria-label="Haber sayfaları" data-news-pager hidden>
-    <button class="btn btn--quiet btn--kucuk" type="button" data-news-prev>Önceki</button>
-    <span class="num" role="status" data-news-status></span>
-    <button class="btn btn--quiet btn--kucuk" type="button" data-news-next>Sonraki</button>
-   </nav>
-   <p class="home-haber-arsiv"><a href="/kurum-haberleri/" data-news-arsiv>Tüm kayıtları aç →</a></p>
   </section>
- </div>
- <section class="portal-yazilar" aria-labelledby="son-yazilar"><div class="portal-bolum-basligi"><h2 id="son-yazilar">Yazılar</h2><a href="/yazilar/">Tüm yazılar</a></div><ul>{yazilar.slice(0,4).map(y=><YaziKarti yazi={y}/>)}</ul></section>
- <section class="panel home-mulakat" aria-labelledby="home-mulakat-baslik" data-solid>
-  <div class="panel__head">
-   <h2 id="home-mulakat-baslik">Güncel mülakat soruları</h2>
-   <div class="home-mulakat__baglar">
-    <a href="/cikmis-mulakat-sorulari/">Tüm sorular ({mulakatSayiTr}) →</a>
-    <a href="https://gys.657.com.tr/mulakat/" target="_blank" rel="noopener">Test olarak çöz ↗</a>
-   </div>
+
+  <div class="container sade-main">
+    <!-- 1. ALANLARA GÖRE ARAÇLAR (3x2) -->
+    <section class="sade-block" aria-labelledby="alanlar-baslik">
+      <div class="sade-head">
+        <div>
+          <h2 id="alanlar-baslik">Alanlara göre araçlar</h2>
+          <p>Hesaplama ve kontrol araçlarını alanına göre açın.</p>
+        </div>
+        <a class="sade-more" href="/araclar/">Tüm {araclar.length} araç →</a>
+      </div>
+      <div class="sade-cat-grid">
+        {kategoriler.map((k) => {
+          const ik = kategoriIkonu(k.id);
+          return (
+            <a class="sade-cat" href={`/araclar/#${k.id}`}>
+              <div class="sade-cat__top">
+                <span class="sade-cat__ico" aria-hidden="true"><Icon name={ik.ikon} size={18} /></span>
+                <span class="sade-cat__count num">{kategoriAraclari(k.id).length} araç</span>
+              </div>
+              <h3>{k.title}</h3>
+              <p>{k.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 2. ÇALIŞMA PLATFORMLARI -->
+    <section class="sade-block" id="platformlar" aria-labelledby="platformlar-baslik">
+      <div class="sade-head">
+        <h2 id="platformlar-baslik">Çalışma platformları</h2>
+      </div>
+      <div class="sade-plat-grid">
+        <a class="sade-plat" href="https://gys.657.com.tr/" target="_blank" rel="noopener">
+          <span class="sade-cat__ico" aria-hidden="true"><Icon name="document" size={18} /></span>
+          <span>
+            <strong>GYS 657</strong>
+            <small>Görevde yükselme ve unvan değişikliği soru havuzu</small>
+          </span>
+          <span class="sade-plat__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="sade-plat" href="https://onparmak.657.com.tr/" target="_blank" rel="noopener">
+          <span class="sade-cat__ico" aria-hidden="true"><Icon name="table" size={18} /></span>
+          <span>
+            <strong>On Parmak 657</strong>
+            <small>Klavye eğitimi ve zabıt kâtipliği sınav hazırlığı</small>
+          </span>
+          <span class="sade-plat__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="sade-apps">
+        <span>Diğer uygulamalar:</span>
+        <a href="https://udf.657.com.tr/" target="_blank" rel="noopener">UYAP Web Editör</a>
+        <a href="https://dikte.657.com.tr/" target="_blank" rel="noopener">Dikte</a>
+        <a href="/dosyalar/">Müdürün Dolabı</a>
+      </p>
+    </section>
+
+    <!-- 3. ÖNE ÇIKAN YAZILAR (3 KART) -->
+    <section class="sade-block" id="yazilar" aria-labelledby="yazilar-baslik">
+      <div class="sade-head">
+        <div>
+          <h2 id="yazilar-baslik">Öne çıkan yazılar</h2>
+          <p>Personel alımları, mevzuat notları ve mesleki rehberler.</p>
+        </div>
+        <a class="sade-more" href="/yazilar/">Tüm yazılar →</a>
+      </div>
+      <div class="sade-art-grid">
+        {sonYazilar.map((y) => {
+          const kategori = y.data.kategori?.[0] ?? 'Yazı';
+          const metin = (y.data.description ?? '').trim();
+          const sure = Math.max(2, Math.round((y.body?.split(/\s+/).length ?? 400) / 200));
+          return (
+            <a class="sade-art" href={`/${y.id}/`}>
+              <div>
+                <div class="sade-art__meta">
+                  <span class="sade-tag">{kategori}</span>
+                  <time datetime={y.data.date.toISOString()}>{tarih(y.data.date)}</time>
+                </div>
+                <h3>{y.data.title}</h3>
+                {metin && <p>{metin}</p>}
+              </div>
+              <div class="sade-art__foot">{sure} dk okuma</div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 4. RESMÎ KURUM DUYURULARI (5 SATIR, TAM GENİŞLİK) -->
+    <section class="sade-block" id="duyurular" aria-labelledby="duyurular-baslik">
+      <div class="sade-head">
+        <div>
+          <h2 id="duyurular-baslik">Resmî kurum duyuruları</h2>
+          <p>Adliyeler ve bakanlık birimlerinden taranan son gelişmeler.</p>
+        </div>
+        <a class="sade-more" href="/kurum-haberleri/">Tüm duyurular →</a>
+      </div>
+      <div class="sade-notices">
+        {sonDuyurular.map((h) => (
+          <a class="sade-notice" href={h.url} target="_blank" rel="noopener noreferrer">
+            <span class="sade-notice__left">
+              <span class="sade-badge">{h.source}</span>
+              <span class="sade-notice__title">{h.title}</span>
+            </span>
+            <time class="sade-notice__date" datetime={h.date}>{tarih(h.date)}</time>
+          </a>
+        ))}
+      </div>
+    </section>
   </div>
-  <ul class="home-mulakat__grid">
-   {guncelMulakatlar.map(q => (
-    <li>
-     <a class="home-mulakat__kart" href={soruHref(q)}>
-      <strong>{q.soru}</strong>
-      <span>{kisaCevap(q.cevap, 95)}</span>
-     </a>
-    </li>
-   ))}
-  </ul>
- </section>
- <EnCokOkunanlar/>
- <section class="panel home-sss" aria-labelledby="home-sss-baslik" data-solid><div class="panel__head"><h2 id="home-sss-baslik">Sık sorulan sorular</h2></div><div class="sss__liste">{sss.map(x=><details class="sss__madde"><summary>{x.soru}</summary><p>{x.cevap}</p></details>)}</div></section>
-
- <section class="panel home-bilgi" aria-labelledby="home-bilgi-baslik"><div class="panel__head"><h2 id="home-bilgi-baslik">Kaynaklar ve hesaplama sınırları</h2><a href="/icerik-kaynaklari/">Yayın ilkeleri</a></div><div class="home-bilgi__sorular">{portalSorulari.map(q=><details><summary>{q.soru}</summary><p>{q.cevap} <a href={q.yol}>{q.baglanti}</a></p></details>)}</div></section>
- </div>
-
 </Layout>
 
 <style>
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · existing design.md system */
-.home-guven-bandi{display:inline-flex;align-items:center;gap:var(--space-xs);font-size:var(--text-xs);font-weight:500;color:var(--color-muted);background:var(--color-paper-3);padding:4px 12px;border-radius:var(--radius-filter);border:1px solid var(--color-rule);margin-bottom:var(--space-sm);}
-.home-guven-nokta{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.2);animation:live-pulse 2s infinite;flex:none;}
-.home-guven-ayrac{color:var(--color-muted);opacity:.5;}
-.home-guven-bandi{flex-wrap:wrap;row-gap:2px;max-width:100%;}
-.home-guven-bandi span{white-space:nowrap;}
-@keyframes live-pulse{0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,0.2);}50%{box-shadow:0 0 0 5px rgba(16,185,129,0.4);}}
-.home-hizli-aramalar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--space-sm);font-size:var(--text-xs);}
-.home-hizli-etiket{color:var(--color-muted);font-weight:600;}
-.home-hizli-aramalar a{color:var(--color-ink-2);background:var(--color-paper-3);padding:4px 10px;border-radius:var(--radius-filter);text-decoration:none;border:1px solid var(--color-rule);transition:background var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out);min-height:28px;display:inline-flex;align-items:center;}
-.home-hizli-aramalar a:hover{background:var(--color-accent-soft);color:var(--color-accent-text);border-color:var(--color-accent-text);}
-.home-haber-kontrol[hidden]{display:none;}#duyurular{scroll-margin-top:var(--space-3xl);}#duyurular:target{outline:2px solid var(--color-focus);outline-offset:var(--space-2xs);}
-.portal-baslangic{background:var(--color-paper-2);border-bottom:1px solid var(--color-rule);}.portal-baslangic__ic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-xl);padding-block:var(--space-xl);}.portal-baslangic h1{max-width:24ch;font-size:var(--text-display);line-height:1.18;}.portal-baslangic__aciklama{color:var(--color-muted);margin-block:var(--space-2xs) var(--space-lg);font-size:var(--text-lead);}
-.portal-arama{position:relative;display:flex;align-items:center;gap:var(--space-sm);min-height:60px;border:2px solid var(--color-ink);border-radius:var(--radius-pill);padding:var(--space-xs);background:var(--color-paper-2);box-shadow:0 2px 8px color-mix(in srgb,var(--color-ink) 4%,transparent);transition:border-color var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out);}.portal-arama:focus-within{border-color:var(--color-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-focus) 16%,transparent);}.portal-arama>svg{margin-left:var(--space-xs);color:var(--color-muted);flex:none;}.portal-arama input{width:100%;min-width:0;flex:1;border:0;background:transparent;color:var(--color-ink);height:44px;font-size:1rem;}.portal-arama input::placeholder{color:var(--color-muted);}.portal-arama .btn{flex:none;}
-.portal-oneri{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;background:var(--color-paper-2);border:1px solid var(--color-rule-2,var(--color-rule));border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.14);max-height:420px;overflow-y:auto;padding:6px;display:grid;gap:2px;}
-.portal-oneri[hidden]{display:none;}
-.portal-oneri :global(.portal-oneri__oge){display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--color-ink);transition:background .12s ease;}
-.portal-oneri :global(.portal-oneri__oge:hover),.portal-oneri :global(.portal-oneri__oge.is-aktif){background:var(--color-accent-soft);}
-.portal-oneri :global(.portal-oneri__tur){flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--color-paper-3);color:var(--color-accent-text);border:1px solid var(--color-rule);margin-top:2px;white-space:nowrap;}
-.portal-oneri :global(.portal-oneri__ic){display:grid;gap:2px;min-width:0;}
-.portal-oneri :global(.portal-oneri__ic strong){font-size:var(--text-sm);font-weight:600;color:var(--color-ink);line-height:1.35;}
-.portal-oneri :global(.portal-oneri__ic small){font-size:12px;color:var(--color-muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.portal-oneri :global(.portal-oneri__bos){padding:12px;font-size:var(--text-xs);color:var(--color-muted);}
-.portal-oneri :global(.portal-oneri__tumu){display:block;padding:10px 12px;margin-top:4px;border-top:1px solid var(--color-rule);border-radius:8px;font-size:var(--text-xs);font-weight:700;color:var(--color-accent-text);text-decoration:none;text-align:center;}
-.portal-oneri :global(.portal-oneri__tumu:hover),.portal-oneri :global(.portal-oneri__tumu.is-aktif){background:var(--color-paper-3);}
-.home-kisayollar{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md);}.home-kisayollar .btn{font-size:var(--text-sm);padding-inline:var(--space-sm);border-radius:var(--radius-filter);}.home-badge-yeni{background:var(--color-accent-soft);color:var(--color-accent-text);font-size:var(--text-xs);font-weight:700;padding:var(--space-2xs) var(--space-xs);border-radius:var(--radius-filter);}
-.portal-alanlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xs);margin-top:var(--space-lg);}.portal-alanlar a{display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);min-height:48px;padding:8px var(--space-md) 8px 10px;background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:500;text-decoration:none;transition:background var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out);}.portal-alanlar a:hover{background:var(--color-paper-2);border-color:var(--color-ink);transform:translateY(-1px);}.portal-alanlar__sol{display:inline-flex;align-items:center;gap:10px;min-width:0;}.portal-alanlar__ok{color:var(--color-muted);flex:none;}
-.home-duyurular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);align-content:start;}.home-duyuru{padding:var(--space-md);text-decoration:none;transition:transform var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out);}.home-duyuru article{display:grid;gap:var(--space-xs);align-content:start;}.home-duyuru:hover{transform:translateY(-2px);border-color:var(--color-accent);box-shadow:var(--shadow-lift);}.home-duyuru__ikon{color:var(--color-accent-text);}.home-duyuru h2{font-size:var(--text-md);line-height:1.4;}.home-duyuru p{font-size:var(--text-sm);color:var(--color-muted);}
-.home-duyuru--mevzuat{border-color:var(--color-accent);box-shadow:var(--shadow-lift);}
-.home-duyuru--mevzuat:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
-.home-yeni{gap:var(--space-xl);}.home-haberler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-lg);align-items:stretch;}.home__right{min-width:0;}.home__right .panel__head{display:grid;gap:var(--space-sm);}.home__right .seg{flex-wrap:wrap;}.home__right .news{max-height:36rem;overflow:auto;}.home-haber-kontrol{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);padding:var(--space-sm) var(--space-md);font-size:var(--text-xs);color:var(--color-muted);border-bottom:1px solid var(--color-rule);margin:0;}.home-haber-arsiv{padding:var(--space-sm) var(--space-md);font-size:var(--text-sm);}.home-haber-arsiv a{min-height:44px;display:inline-flex;align-items:center;}
-.home-sayac-kutusu{padding:var(--space-lg);background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-card);box-shadow:0 2px 8px color-mix(in srgb,var(--color-ink) 3%,transparent);}.home-sayac-kutusu__ust{margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--color-rule);}.home-sayac-kutusu__baslik{font-size:var(--text-md);font-weight:700;display:flex;align-items:center;gap:var(--space-xs);}.home-sayac-kutusu__aciklama{font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-2xs);}.home-sayac-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-md);}.home-sayac-kart{display:grid;gap:var(--space-2xs);padding:var(--space-md);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-pill);text-decoration:none;min-width:0;transition:transform var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out);}.home-sayac-kart:hover{transform:translateY(-2px);border-color:var(--color-accent);box-shadow:var(--shadow-lift);background:var(--color-paper-2);}.home-sayac-kart__ust{display:flex;align-items:center;gap:var(--space-xs);}.home-sayac-kart__ikon{color:var(--color-accent-text);}.home-sayac-kart__etiket{font-size:var(--text-sm);font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere;}.home-sayac-kart__ok{color:var(--color-muted);transition:transform var(--dur-micro) var(--ease-out);}.home-sayac-kart:hover .home-sayac-kart__ok{color:var(--color-accent-text);transform:translateX(3px);}.home-sayac-kart__sayi{font-size:var(--text-xl);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-block:var(--space-2xs);}.home-sayac-kart__alt{font-size:var(--text-xs);color:var(--color-muted);}
-.portal-bolum-basligi{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md);margin-bottom:var(--space-md);}.portal-bolum-basligi h2{font-size:var(--text-xl);}.portal-bolum-basligi a{font-size:var(--text-sm);color:var(--color-accent-text);white-space:nowrap;}.portal-yazilar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);list-style:none;padding:0;margin:0;}.portal-yazilar li{padding:var(--space-md);}.portal-yazilar :global(.yazi-karti){height:100%;}
-.home-bilgi__sorular{padding:var(--space-xs) var(--space-lg);}.home-bilgi details{padding-block:var(--space-md);}.home-bilgi details+details{border-top:1px solid var(--color-rule);}.home-bilgi summary{cursor:pointer;font-weight:600;min-height:44px;align-content:center;}.home-bilgi details p{padding-top:var(--space-sm);line-height:1.7;}
-@media(max-width:1100px){.portal-baslangic__ic{grid-template-columns:minmax(0,1fr);gap:var(--space-lg);}.home-duyurular{grid-template-columns:repeat(4,minmax(0,1fr));}}
-@media(max-width:768px){.home-haberler{grid-template-columns:minmax(0,1fr);}.home-duyurular{grid-template-columns:repeat(2,minmax(0,1fr));}.home-sayac-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.portal-baslangic__ic{padding-block:var(--space-lg);}.portal-arama kbd{display:none;}}
-@media(max-width:420px){.portal-alanlar{grid-template-columns:minmax(0,1fr);}.portal-yazilar ul{grid-template-columns:minmax(0,1fr);}.portal-arama :global(svg){display:none;}.portal-arama input{font-size:var(--text-sm);}.home-sayac-kutusu{padding:var(--space-md);}.home-sayac-grid{gap:var(--space-md);}.portal-bolum-basligi{flex-wrap:wrap;}}
+  .sade-hero {
+    position: relative;
+    z-index: 30;
+    background:
+      radial-gradient(680px 260px at 50% 0%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 72%),
+      color-mix(in srgb, var(--color-paper-2) 68%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
+    padding: 46px 0 38px;
+    text-align: center;
+  }
+  .sade-hero__ic {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .sade-period {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .sade-hero h1 {
+    margin: 0 auto 10px;
+    max-width: 680px;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .sade-hero__sub {
+    margin: 0 auto 26px;
+    max-width: 560px;
+    font-size: 15px;
+    color: var(--color-muted);
+  }
 
-.home-alanlar ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md);list-style:none;padding:0;margin:0;}
-.home-alanlar a{display:grid;gap:var(--space-2xs);align-content:start;height:100%;box-sizing:border-box;padding:18px var(--space-lg);text-decoration:none;color:var(--color-ink);border-left:3px solid var(--color-rule);transition:border-color var(--dur-short) var(--ease-out),background var(--dur-short) var(--ease-out);}
-.home-alanlar a:hover{border-left-color:var(--color-accent);background:var(--color-paper-3);}
-.home-alanlar__ust{display:flex;align-items:center;gap:10px;margin-bottom:2px;}
-.home-alanlar strong{font:600 var(--text-lead)/1.3 var(--font-display);}
-.home-alanlar a span{font-size:var(--text-sm);color:var(--color-muted);}
-.home-alanlar .home-alanlar__say{margin-top:var(--space-2xs);color:var(--color-accent-text);font-weight:500;}
-.home-sayac-kart__ikon{display:grid;place-items:center;color:var(--color-accent-text);}
-.home-sayac-kutusu__canli-nokta{background-color:var(--color-success);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-success) 22%,transparent);}
-.home-badge-yeni{background:var(--color-accent);color:var(--color-accent-ink);box-shadow:none;}
-.home-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--color-rule);}
-.home-platform-kart{display:grid;gap:var(--space-sm);padding:var(--space-md);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-pill);text-decoration:none;color:var(--color-ink);transition:transform var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out);}
-.home-platform-kart:hover{transform:translateY(-2px);border-color:var(--color-accent);box-shadow:var(--shadow-lift);background:var(--color-paper-2);}
-.home-platform-kart__ust{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-xs);flex-wrap:wrap;}
-.home-platform-kart__baslik{font-size:var(--text-sm);font-weight:700;color:var(--color-ink);}
-.home-platform-kart__toplam{font-size:var(--text-xs);color:var(--color-muted);}
-.home-platform-kart__toplam strong{color:var(--color-accent-text);}
-.home-platform-kart__donemler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
-.home-platform-kart__donemler div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-sm);}
-.home-platform-kart__donemler span{font-size:11px;color:var(--color-muted);font-weight:500;}
-.home-platform-kart__donemler strong{font-size:var(--text-md);font-weight:700;font-variant-numeric:tabular-nums;}
-.home-mulakat__baglar{display:flex;flex-wrap:wrap;gap:var(--space-sm);font-size:var(--text-sm);}
-.home-mulakat__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);list-style:none;margin:0;padding:var(--space-md);}
-.home-mulakat__grid li{min-width:0;}
-.home-mulakat__kart{display:grid;gap:6px;align-content:start;height:100%;box-sizing:border-box;padding:14px;border:1px solid var(--color-rule);border-radius:var(--radius-entry);background:var(--color-paper-3);text-decoration:none;color:var(--color-ink);overflow-wrap:anywhere;transition:border-color var(--dur-micro) var(--ease-out),background var(--dur-micro) var(--ease-out);}
-.home-mulakat__kart:hover{border-color:var(--color-accent);background:var(--color-paper-2);}
-.home-mulakat__kart strong{font-size:var(--text-sm);line-height:1.4;color:var(--color-ink);}
-.home-mulakat__kart span{font-size:var(--text-xs);line-height:1.5;color:var(--color-muted);}
-/* Dar ekran kuralları temel kurallardan sonra gelmeli; önce yazıldıklarında aynı özgüllükteki temel kural onları eziyordu. */
-@media(max-width:900px){.home-alanlar ul{grid-template-columns:repeat(2,minmax(0,1fr));}.home-platform-grid{grid-template-columns:minmax(0,1fr);}.home-mulakat__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:520px){.home-alanlar ul{grid-template-columns:minmax(0,1fr);}.home-platform-kart__donemler{grid-template-columns:repeat(2,minmax(0,1fr));}.home-mulakat__grid{grid-template-columns:minmax(0,1fr);}}
+  .sade-search {
+    position: relative;
+    z-index: 30;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 14px;
+    background: color-mix(in srgb, var(--color-paper-2) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--color-rule) 85%, transparent);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-ink) 5%, transparent);
+    text-align: left;
+    transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+  }
+  .sade-search:focus-within {
+    background: var(--color-paper-2);
+    border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-rule));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+  .sade-search :global(svg) { color: var(--color-muted); flex: none; }
+  .sade-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    outline: 0;
+    font-size: 15px;
+    color: var(--color-ink);
+  }
+  .sade-search input::placeholder { color: var(--color-muted); }
+  .sade-search kbd {
+    padding: 2px 7px;
+    border: 1px solid var(--color-rule);
+    border-radius: 5px;
+    background: var(--color-paper-2);
+    color: var(--color-muted);
+    font-size: 12px;
+    flex: none;
+  }
+
+  .portal-oneri {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-ink) 12%, transparent);
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 6px;
+    display: grid;
+    gap: 2px;
+  }
+  .portal-oneri[hidden] { display: none; }
+  .portal-oneri :global(.portal-oneri__oge) {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .portal-oneri :global(.portal-oneri__oge:hover),
+  .portal-oneri :global(.portal-oneri__oge.is-aktif) { background: var(--color-accent-soft); }
+  .portal-oneri :global(.portal-oneri__tur) {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-paper-3);
+    color: var(--color-accent-text);
+    border: 1px solid var(--color-rule);
+  }
+  .portal-oneri :global(.portal-oneri__ic) { display: grid; gap: 2px; min-width: 0; }
+  .portal-oneri :global(.portal-oneri__ic strong) { font-size: 13.5px; font-weight: 600; color: var(--color-ink); }
+  .portal-oneri :global(.portal-oneri__ic small) { font-size: 12px; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portal-oneri :global(.portal-oneri__bos) { padding: 12px; font-size: 13px; color: var(--color-muted); }
+  .portal-oneri :global(.portal-oneri__tumu) { display: block; padding: 9px 12px; border-top: 1px solid var(--color-rule); font-size: 12.5px; font-weight: 600; color: var(--color-accent-text); text-align: center; text-decoration: none; }
+
+  .sade-chips {
+    margin: 16px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .sade-chips a {
+    padding: 6px 12px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-paper-2) 85%, transparent);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .sade-chips a:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-rule));
+    color: var(--color-accent-text);
+  }
+  .sade-recent {
+    margin: 12px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+  .sade-recent[hidden] { display: none; }
+  .sade-recent :global(.sade-recent__label) {
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .sade-recent :global(a) {
+    color: var(--color-ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 3px;
+    transition: color 120ms ease, text-decoration-color 120ms ease;
+  }
+  .sade-recent :global(a:hover) {
+    color: var(--color-accent-text);
+    text-decoration-color: currentColor;
+  }
+  .sade-quiet {
+    margin: 22px 0 0;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .sade-quiet strong { color: var(--color-ink-2); font-weight: 600; }
+
+  .sade-main {
+    padding-block: 40px 64px;
+    max-width: 1120px;
+  }
+  .sade-block { margin-bottom: 44px; scroll-margin-top: 84px; }
+  .sade-block:last-child { margin-bottom: 0; }
+  .sade-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .sade-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .sade-head p { margin: 2px 0 0; font-size: 13px; color: var(--color-muted); }
+  .sade-more {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sade-more:hover { color: var(--color-accent-text); }
+
+  .sade-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sade-cat {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: color-mix(in srgb, var(--color-paper-2) 78%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--color-rule) 80%, transparent);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, background 150ms ease;
+  }
+  .sade-cat:hover {
+    background: color-mix(in srgb, var(--color-paper-2) 94%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-rule));
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--color-accent) 8%, transparent);
+    transform: translateY(-2px);
+  }
+  .sade-cat__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sade-cat__ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .sade-cat__count { font-size: 12px; font-weight: 600; color: var(--color-muted); }
+  .sade-cat h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .sade-cat:hover h3 { color: var(--color-accent-text); }
+  .sade-cat p { margin: 0; font-size: 13px; color: var(--color-muted); line-height: 1.45; }
+
+  .sade-plat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sade-plat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background: color-mix(in srgb, var(--color-paper-2) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 140ms ease;
+  }
+  .sade-plat:hover { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-rule)); }
+  .sade-plat strong { display: block; font-size: 16px; font-family: var(--font-display); }
+  .sade-plat small { display: block; font-size: 13px; color: var(--color-muted); }
+  .sade-plat__arrow { margin-left: auto; color: var(--color-muted); font-size: 17px; }
+  .sade-apps {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--color-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .sade-apps a {
+    color: var(--color-ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 3px;
+  }
+  .sade-apps a:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
+
+  .sade-art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sade-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    background: color-mix(in srgb, var(--color-paper-2) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 140ms ease;
+  }
+  .sade-art:hover { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-rule)); }
+  .sade-art__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-muted);
+    margin-bottom: 10px;
+  }
+  .sade-tag {
+    font-weight: 600;
+    color: var(--color-accent-text);
+    background: var(--color-accent-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .sade-art h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .sade-art:hover h3 { color: var(--color-accent-text); }
+  .sade-art p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .sade-art__foot {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  .sade-notices {
+    background: color-mix(in srgb, var(--color-paper-2) 84%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sade-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--color-rule);
+    text-decoration: none;
+    color: inherit;
+    transition: background 120ms ease;
+  }
+  .sade-notice:last-child { border-bottom: 0; }
+  .sade-notice:hover { background: var(--color-paper-3); }
+  .sade-notice__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .sade-badge {
+    flex-shrink: 0;
+    min-width: 64px;
+    text-align: center;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--color-paper-3);
+    color: var(--color-ink-2);
+    border: 1px solid var(--color-rule);
+  }
+  .sade-notice__title {
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sade-notice:hover .sade-notice__title { color: var(--color-accent-text); }
+  .sade-notice__date {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--color-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 900px) {
+    .sade-cat-grid,
+    .sade-art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .sade-hero { padding: 34px 0 28px; }
+    .sade-search kbd { display: none; }
+    .sade-cat-grid,
+    .sade-art-grid,
+    .sade-plat-grid { grid-template-columns: 1fr; }
+    .sade-head p { display: none; }
+    .sade-notice { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .sade-notice__title { white-space: normal; }
+    .sade-notice__date { padding-left: 76px; }
+  }
 </style>
 
 <script>
-  import '../scripts/hesaplama-sayaci';
-  import '../scripts/platform-sayac';
   import '../scripts/anasayfa-arama';
 </script>

@@ -91,15 +91,12 @@ const aracLd=arac?(containsType('WebApplication')
   ? jsonLd.map(j=>j['@type']==='WebApplication'?{...j,...(veriTarihi&&!j.dateModified?{dateModified:veriTarihi}:{}),...(j.applicationCategory==='FinanceApplication'&&['hukuk','teftis'].includes(arac.category)?{applicationCategory:'BusinessApplication'}:{}),...(j.keywords?{}:{keywords:hedefKelimeler.join(', ')}),...(j.about?{}:{about:hedefKelimeler.map(name=>({'@type':'Thing',name}))}),author:j.author??{'@id':`${site}/#kurucu`},publisher:j.publisher??{'@id':`${site}/#kurulus`}}:j)
   : [...jsonLd,{'@context':'https://schema.org','@type':'WebApplication',name:arac.title,description:arac.description,url:canonical,applicationCategory:arac.category==='maas'||arac.category==='yargi'?'FinanceApplication':'BusinessApplication',operatingSystem:'Tarayıcı',inLanguage:'tr-TR',isAccessibleForFree:true,...hedefJson,...(veriTarihi?{dateModified:veriTarihi}:{}),author:{'@id':`${site}/#kurucu`},publisher:{'@id':`${site}/#kurulus`}}]):jsonLd;
 const ana = [
-  { href: '/araclar/', label: 'Bütün araçlar' },
-  { href: '/bolum/maas/', label: 'Maaş' },
-  { href: '/bolum/harc/', label: 'Harç' },
-  { href: '/bolum/teftis/', label: 'Teftiş' },
+  { href: '/araclar/', label: 'Araçlar' },
   { href: '/bolum/tarifeler/', label: 'Tarifeler' },
+  { href: '/#platformlar', label: 'Eğitim' },
   { href: '/yazilar/', label: 'Yazılar' },
+  { href: '/kurum-haberleri/', label: 'Duyurular' },
   { href: '/asistan/', label: 'Asistan' },
-  { href: '/cikmis-mulakat-sorulari/', label: 'Mülakat' },
-  { href: '/hukuk-sozlugu/', label: 'Sözlük' },
 ];
 const aktifAlan=araclar.find(a=>a.path===path)?.category;
 const aktifMenu=(href:string)=>href===path||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
@@ -216,20 +213,24 @@ const ld = [
     <nav class="bar__nav" aria-label="Ana menü">
      {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href) ? 'page' : undefined}>{l.label}</a>)}
     </nav>
-    <a class="pill" href="/araclar/#ara" data-ara>
-     <Icon name="search" size={18}/><span>Araç ara</span><kbd>/</kbd>
-    </a>
-    <button class="tema" type="button" data-tema aria-label="Koyu temaya geç">
-     <Icon name="moon" size={18} class="tema__ay"/><Icon name="sun" size={18} class="tema__gunes"/>
-    </button>
-    <picture class="bar__bayrak-kap"><source srcset="/bayrak.webp" type="image/webp"/><img class="bar__bayrak" src="/bayrak.png" width="200" height="98" alt="Atatürk ve Türk bayrağı" decoding="async" loading="lazy"/></picture>
-    <details class="menu">
-     <summary aria-label="Menü"><Icon name="menu" size={22}/></summary>
-     <nav class="menu__panel" aria-label="Mobil menü">
-      {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href)?'page':undefined}>{l.label}</a>)}
-      {kurumsal.slice(0, 3).map(l => <a href={l.href}>{l.label}</a>)}
-     </nav>
-    </details>
+    {path !== '/' && (
+     <a class="pill" href="/araclar/#ara" data-ara>
+      <Icon name="search" size={18}/><span>Araç ara</span><kbd>/</kbd>
+     </a>
+    )}
+    <div class="bar__actions">
+     <picture class="bar__bayrak-kap"><source srcset="/bayrak.webp" type="image/webp"/><img class="bar__bayrak" src="/bayrak.png" width="200" height="98" alt="Atatürk ve Türk bayrağı" decoding="async" loading="lazy"/></picture>
+     <button class="tema" type="button" data-tema aria-label="Koyu temaya geç">
+      <Icon name="moon" size={16} class="tema__ay"/><Icon name="sun" size={16} class="tema__gunes"/>
+     </button>
+     <details class="menu">
+      <summary aria-label="Menü"><Icon name="menu" size={22}/></summary>
+      <nav class="menu__panel" aria-label="Mobil menü">
+       {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href)?'page':undefined}>{l.label}</a>)}
+       {kurumsal.slice(0, 3).map(l => <a href={l.href}>{l.label}</a>)}
+      </nav>
+     </details>
+    </div>
    </div>
   </header>
 
@@ -244,10 +245,16 @@ const ld = [
   )}
 
   <main id="main" data-paylas-kok={paylasimKoku&&yerelYol(paylasimKoku)}>
-   {!sayacIcerikte&&<div class="sayfa-okunma-bandi"><SayfaOkunmaRozeti path={path}/></div>}
-   {kullanimSayaci&&<div class="container"><HesaplamaSayaci tur={kullanimSayaci.anahtar}/></div>}
    <slot/>
    {veriTarihi&&arac&&<p class="container veri-tarihi">{arac.category==='maas'?'Hesapta kullanılan son katsayı dönemi':'Hesapta kullanılan son harç ve vekâlet tarifesi'} <time datetime={veriTarihi}>{gun(veriTarihi)}</time> tarihinden itibaren geçerlidir.</p>}
+   {(kullanimSayaci || (!sayacIcerikte && path !== '/')) && (
+    <div class="container sayfa-sayac-alt">
+     <div class="sayfa-sayac-alt__ic">
+      {kullanimSayaci&&<HesaplamaSayaci tur={kullanimSayaci.anahtar}/>}
+      {!sayacIcerikte && path !== '/' && <div class="sayfa-okunma-bandi"><SayfaOkunmaRozeti path={path} icerde={true}/></div>}
+     </div>
+    </div>
+   )}
    {(adimlar.length>0||olgu?.cumle)&&<section class="container sss" aria-labelledby="adim-baslik"><div class="panel" data-solid><div class="panel__head"><h2 id="adim-baslik">{adimlar.length>0?'Hesap nasıl yapılır?':'Dayanak'}</h2></div>
     {/* Aracın dayandığı kural ve resmî kaynak (src/lib/arac-olgulari.ts); başlık bandında değil, burada düz metin olarak. */}
     {olgu?.cumle&&<p class="dogrudan-yanit">{olgu.cumle}{olgu.kaynak&&<> <a href={olgu.kaynak.url} rel="noopener">Kaynak: {olgu.kaynak.ad}</a></>}</p>}

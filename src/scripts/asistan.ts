@@ -105,9 +105,10 @@ if(form){
    let kayitli:string|null=null;
    try{kayitli=localStorage.getItem(BACKEND_KEY);}catch{/* geç */}
    const ekle=(b:AsistanOnbellek)=>{if(!adaylar.includes(b))adaylar.push(b);};
-   // Sıralı Cache API ön-indirmesi (cache.put) Chrome/Windows'ta en kararlı yol olduğu için daima ilk denenir.
+   // Daha önce başarıyla çalışan backend varsa (ör. OPFS) önce onu kullan;
+   // aksi halde sıralı Cache API ön-indirmesiyle (cache.put) başla.
+   if(kayitli==='opfs'||kayitli==='cache')ekle(kayitli);
    ekle('cache');
-   if(kayitli==='opfs'||kayitli==='indexeddb')ekle(kayitli);
    if(typeof navigator.storage?.getDirectory==='function')ekle('opfs');
    if(typeof indexedDB!=='undefined')ekle('indexeddb');
    aktifBackend=adaylar[0];
@@ -148,11 +149,22 @@ if(form){
      const kota=kotaHatasi(e);
      const ag=/cache.*network|failed to execute 'add' on 'cache'|failed to fetch|networkerror|load failed|network.*(?:lost|error)/i.test(errStr);
      const sonraki=adaylar[backendIndex+1];
-     if(kota&&sonraki){
-      await modelOnbelleginiTemizle(base,aktifBackend,sonModelDosyalar).catch(()=>false);
-      backendIndex++;ayniBackendDeneme=0;
-      modelStatus.textContent=`İlk depolama yöntemi kota sınırına ulaştı. Model alternatif depolamayla (${sonraki}) yükleniyor…`;
-      continue;
+     if(kota){
+      let bosAlan:number|undefined;
+      try{
+       const est=await navigator.storage?.estimate?.();
+       if(est&&typeof est.quota==='number'&&typeof est.usage==='number')bosAlan=Math.max(0,est.quota-est.usage);
+      }catch{/* geç */}
+      // Chrome/Edge bazı profillerde storage.estimate() bol alan (ör. 10 GB) gösterirken Cache API'yi
+      // erken kota sınırına takabiliyor. Alan yeterliyse OPFS'e geç; gerçekten doluysa veya OPFS de düşerse raporla.
+      const opfsUygun=aktifBackend==='cache'&&typeof navigator.storage?.getDirectory==='function'&&(bosAlan===undefined||bosAlan>=600_000_000)&&adaylar.includes('opfs');
+      if(opfsUygun){
+       await modelOnbelleginiTemizle(base,'cache',sonModelDosyalar).catch(()=>false);
+       backendIndex=adaylar.indexOf('opfs');ayniBackendDeneme=0;
+       modelStatus.textContent='Tarayıcı Cache API sınırına ulaştı; model doğrudan dosya sistemine (OPFS) indiriliyor…';
+       continue;
+      }
+      throw e;
      }
      if(ag&&ayniBackendDeneme<2){
       ayniBackendDeneme++;
@@ -195,9 +207,9 @@ if(form){
        alanNotu=` (Tarayıcının ayırdığı boş alan: ~${MB(bos)} MB; bu model için ~420 MB gerekir.)`;
       }
      }catch{/* geç */}
-     hata=Error('Model, tarayıcının depolama kotası nedeniyle kaydedilemedi.'+alanNotu+' '+(temizlendi?'Bu modele ait yarım kalan dosyalar temizlendi. ':'')+'Gizli sekmede kota düşük olabilir; diskte yer açıp normal tarayıcı penceresinde yeniden deneyin. Diğer site verileri silinmedi.');
+     hata=Error(`Model, tarayıcının depolama kotası nedeniyle kaydedilemedi (${aktifBackend}: ${errStr.slice(0,160)}).`+alanNotu+' '+(temizlendi?'Bu modele ait yarım kalan dosyalar temizlendi. ':'')+'Gizli sekmede kota düşük olabilir; diskte yer açıp normal tarayıcı penceresinde yeniden deneyin. Diğer site verileri silinmedi.');
    }else if(isCacheNetworkError){
-     hata=Error(`Model indirilirken ağ bağlantısı kesildi veya dosya aktarımı tamamlanamadı (${aktifBackend}: ${errStr.slice(0,120)}).`);
+     hata=Error(`Model indirilirken ağ bağlantısı kesildi veya dosya aktarımı tamamlanamadı (${aktifBackend}: ${errStr.slice(0,260)}).`);
    }
    onbellekYenilensin=!kota&&/integrity|checksum|hash mismatch/i.test(errStr);
    modelStatus.textContent=hataMetni(hata)+(onbellekYenilensin?' Yeniden denemede yalnız bu modelin önbelleği temizlenir.':kota||ad==='DepolamaYetersiz'?'':' Bağlantı ve GPU desteğini kontrol edip yeniden deneyebilirsiniz.')+' Site araması ve maaş/süre hesapları model olmadan çalışmaya devam eder.';
