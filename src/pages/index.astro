@@ -66,9 +66,7 @@ const jsonLd = [
 <Layout title={title} description={description} path="/" jsonLd={jsonLd} keywords={anasayfaAnahtarlari}>
   <section class="sade-hero" aria-labelledby="portal-baslik">
     <div class="container sade-hero__ic">
-      <p class="sade-period">{donemAraligi(kat)} katsayı ve tarifeleriyle güncel</p>
-      <h1 id="portal-baslik">Kamu ve adliye hesaplama araçları</h1>
-      <p class="sade-hero__sub">Maaş, harç, süre hesabı, teftiş kontrolleri ve güncel kurum duyuruları tek yerde.</p>
+      <h1 id="portal-baslik" class="visually-hidden">Kamu ve adliye hesaplama araçları</h1>
 
       <form class="portal-arama sade-search" action="/araclar/" role="search" data-home-arama-form>
         <label class="visually-hidden" for="portal-ara">Araçlarda ve yazılarda ara</label>
@@ -235,7 +233,7 @@ const jsonLd = [
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
-    padding: 46px 0 38px;
+    padding: 26px 0 28px;
     text-align: center;
   }
   .sade-hero__ic {
