@@ -177,7 +177,7 @@ const webAraclar: WebAracVitrin[] = [
         </div>
         <h3 class="web-vitrin__baslik">{w.ad}</h3>
         <p class="web-vitrin__ozet">{w.ozet}</p>
-        <div class="web-vitrin__alt">
+        <div class="web-vitrin__alt vitrin__eylemler">
           <a
             class="vitrin__btn vitrin__btn--ana"
             href={w.url}
@@ -186,6 +186,7 @@ const webAraclar: WebAracVitrin[] = [
           >
             Aç{w.dis ? ' ↗' : ' →'}
           </a>
+          <a class="vitrin__link" href="/araclar/">Tümü</a>
         </div>
       </article>
     ))}
