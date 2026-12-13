@@ -732,7 +732,23 @@ if (root) {
   let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = dersListesiAl(duzen)[0];
   let aktifSeviyeIdx = 0;
-  let aktifMetin = aktifDers.seviyeler[0].metin;
+  function tekrarlaMetin(metin: string, minKelime = 56): string {
+    const kelimeler = metin.trim().split(/\s+/).filter(Boolean);
+    if (kelimeler.length === 0 || kelimeler.length >= minKelime) return metin.trim();
+    const out: string[] = [...kelimeler];
+    let tur = 1;
+    while (out.length < minKelime) {
+      // Her turda hafif kaydırılmış sıra ile kas hafızası tekrarı
+      const kayma = (tur * 3) % kelimeler.length;
+      for (let i = 0; i < kelimeler.length && out.length < minKelime; i++) {
+        out.push(kelimeler[(i + kayma) % kelimeler.length]);
+      }
+      tur++;
+    }
+    return out.join(' ');
+  }
+
+  let aktifMetin = tekrarlaMetin(aktifDers.seviyeler[0].metin);
   let konum = 0;
   let hata = 0;
   let baslangic = 0;
@@ -1168,7 +1184,7 @@ if (root) {
   function seviyeYukle() {
     dersSaatDurdur();
     const sev = aktifDers.seviyeler[aktifSeviyeIdx] ?? aktifDers.seviyeler[0];
-    aktifMetin = sev.metin;
+    aktifMetin = tekrarlaMetin(sev.metin);
     konum = 0;
     hata = 0;
     baslangic = 0;
