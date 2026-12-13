@@ -34,13 +34,23 @@ const items = dosyalar.map(parseItem);
       </nav>
       <h1>Dosyalar ve uygulamalar</h1>
       <p>Tek EXE Windows uygulamaları, otomatik güncelleme desteği, SHA-256 doğrulama ve tarayıcı karşılıkları.</p>
+      <div class="dos-search-wrap">
+        <label class="dos-search" aria-label="Dosya veya uygulama ara">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="dosSearchInput" type="search" placeholder="Uygulama veya dosya ara: dikte, barkod, terfi, yargılama…" autocomplete="off" />
+        </label>
+        <span id="dosSearchCount" class="dos-search-count">{items.length} uygulama</span>
+      </div>
     </div>
   </section>
 
   <div class="container dos-main">
     <div class="dos-grid">
       {items.map((d) => (
-        <article class="dos-card" style={`--dos-vurgu: ${d.vurgu}`}>
+        <article class="dos-card" data-dos-card data-arama={`${d.ad} ${d.baslik} ${d.aciklama} ${d.dosya}`.toLocaleLowerCase('tr-TR')} style={`--dos-vurgu: ${d.vurgu}`}>
           <div class="dos-card__top">
             <div class="dos-card__icon" aria-hidden="true">
               {d.tur === 'dikte' && <span>🎙</span>}
@@ -86,6 +96,7 @@ const items = dosyalar.map(parseItem);
         </article>
       ))}
     </div>
+    <p id="dosEmptyState" class="dos-empty" hidden>Aramanızla eşleşen uygulama bulunamadı.</p>
 
     <div class="dos-extra">
       <span>Belgeler ve tarifeler:</span>
@@ -117,6 +128,57 @@ const items = dosyalar.map(parseItem);
     font-size: 15px;
     color: var(--color-muted);
     max-width: 64ch;
+  }
+  .dos-search-wrap {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dos-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: min(520px, 100%);
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    color: var(--color-muted);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .dos-search:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+  .dos-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .dos-search input::placeholder {
+    color: var(--color-muted);
+  }
+  .dos-search-count {
+    font-size: 12.5px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .dos-empty {
+    margin: 24px 0;
+    padding: 18px 20px;
+    border-radius: 10px;
+    border: 1px dashed var(--color-rule);
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 14px;
   }
   .dos-main {
     max-width: 1120px;
@@ -311,3 +373,26 @@ const items = dosyalar.map(parseItem);
     }
   }
 </style>
+
+<script>
+  const input = document.getElementById('dosSearchInput') as HTMLInputElement | null;
+  const countEl = document.getElementById('dosSearchCount');
+  const emptyEl = document.getElementById('dosEmptyState');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-dos-card]'));
+
+  if (input && cards.length) {
+    const filter = () => {
+      const q = input.value.trim().toLocaleLowerCase('tr-TR');
+      let visible = 0;
+      for (const card of cards) {
+        const hay = card.dataset.arama ?? '';
+        const match = !q || hay.includes(q);
+        card.hidden = !match;
+        if (match) visible++;
+      }
+      if (countEl) countEl.textContent = `${visible} uygulama`;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+    input.addEventListener('input', filter);
+  }
+</script>
