@@ -262,7 +262,7 @@ const jsonLd = [
     text-align: center;
   }
   .sade-hero__ic {
-    max-width: 720px;
+    max-width: 1120px;
     margin-inline: auto;
   }
   .sade-period {
@@ -447,6 +447,16 @@ const jsonLd = [
   }
   .sade-counters--alt {
     gap: 6px;
+  }
+  .sade-counter,
+  .sade-counter-mini {
+    white-space: nowrap;
+  }
+  @media (min-width: 960px) {
+    .sade-counters,
+    .sade-counters--alt {
+      flex-wrap: nowrap;
+    }
   }
   .sade-counter-mini {
     display: inline-flex;
