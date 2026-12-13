@@ -1406,3 +1406,94 @@ html[data-sub-tema="onparmak"] .op-cas-footer__imza {
   font-size: 11.5px;
   white-space: nowrap;
 }
+
+/* ── UI/UX Denetim Düzeltmeleri: Header Kontrast, Çift Etiket, Hizalama, Odak ve Eşit Yükseklik ── */
+html[data-sub-tema="onparmak"] .sub-bar .tema::after,
+html[data-sub-tema="onparmak"] .sub-bar .op-kisayol-btn::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-sub-tema="onparmak"] .op-brand-mark {
+  color: var(--op-heading) !important;
+}
+html[data-sub-tema="onparmak"] .op-brand-mark small {
+  color: var(--op-muted) !important;
+  border-left-color: var(--op-line) !important;
+}
+html[data-sub-tema="onparmak"] .sub-ana-link {
+  color: var(--op-muted) !important;
+  border-color: var(--op-line) !important;
+  background: transparent !important;
+}
+html[data-sub-tema="onparmak"] .sub-ana-link:hover {
+  color: var(--op-ink) !important;
+  border-color: var(--op-accent) !important;
+}
+html[data-sub-tema="onparmak"] .sub-bar__eylem .tema,
+html[data-sub-tema="onparmak"] .sub-bar__eylem .op-kisayol-btn {
+  background: var(--color-paper-3) !important;
+  color: var(--op-ink) !important;
+  border: 1px solid var(--op-line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html[data-sub-tema="onparmak"] .sub-bar__eylem .tema:hover,
+html[data-sub-tema="onparmak"] .sub-bar__eylem .op-kisayol-btn:hover {
+  border-color: var(--op-accent) !important;
+  color: var(--op-accent) !important;
+}
+html[data-sub-tema="onparmak"] :focus-visible {
+  outline: 2px solid var(--op-accent) !important;
+  outline-offset: 2px !important;
+}
+html[data-sub-tema="onparmak"] .op-tabnav__wrap {
+  padding-block: 6px;
+  gap: 6px;
+}
+html[data-sub-tema="onparmak"] .op-tabnav__wrap a,
+html[data-sub-tema="onparmak"] .op-tabnav__more-btn {
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  padding: 6px 12px !important;
+}
+html[data-sub-tema="onparmak"] .op-tabnav__wrap a:hover,
+html[data-sub-tema="onparmak"] .op-tabnav__more-btn:hover {
+  background: var(--color-paper-3) !important;
+  color: var(--op-ink) !important;
+}
+html[data-sub-tema="onparmak"] .op-combo input,
+html[data-sub-tema="onparmak"] [aria-label="Çalışma metni ara veya seç"] {
+  padding-right: 14px !important;
+  text-overflow: ellipsis !important;
+}
+html[data-sub-tema="onparmak"] details summary {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+html[data-sub-tema="onparmak"] .op-home-grid > *,
+html[data-sub-tema="onparmak"] .op-hero-grid > * {
+  align-self: stretch;
+}
+html[data-sub-tema="onparmak"] .op-home-grid .op-setup-card,
+html[data-sub-tema="onparmak"] .op-home-grid .panel:first-child {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+html[data-sub-tema="onparmak"] .op-home-grid .op-setup-card > :last-child,
+html[data-sub-tema="onparmak"] .op-home-grid .panel:first-child > :last-child {
+  margin-top: auto;
+}
+html[data-sub-tema="onparmak"] .btn--primary,
+html[data-sub-tema="onparmak"] .op-btn-start,
+html[data-sub-tema="onparmak"] button[type="submit"].btn {
+  background: #1389B8 !important;
+  border-color: #1389B8 !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html[data-sub-tema="onparmak"] .btn--primary:hover,
+html[data-sub-tema="onparmak"] .op-btn-start:hover {
+  background: #0F7BA6 !important;
+}
