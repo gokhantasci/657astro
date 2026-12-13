@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { donemAraligi, gun } from '../lib/bicim';
 import Icon from '../components/Icon.astro';
+import UygulamaVitrin from '../components/UygulamaVitrin.astro';
 import { kurumHaberleri } from '../lib/kurum-haberleri';
 import haberAkisi from '../data/haber-akisi.json';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
@@ -136,6 +137,8 @@ const jsonLd = [
   </section>
 
   <div class="container sade-main">
+    <UygulamaVitrin />
+
     <!-- 1. ALANLARA GÖRE ARAÇLAR (3x2) -->
     <section class="sade-block" aria-labelledby="alanlar-baslik">
       <div class="sade-head">

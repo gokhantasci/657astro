@@ -1,0 +1,289 @@
+---
+import dosyalar from '../data/dosyalar.json';
+
+interface VitrinUygulama {
+  id: string;
+  ad: string;
+  surum: string;
+  ozet: string;
+  indirme: string;
+  yazi: string;
+  boyut: string;
+  vurgu: string;
+  tur: 'dikte' | 'barkod' | 'terfi';
+}
+
+const fmtMib = (b: number) => `${(b / (1024 * 1024)).toFixed(2).replace('.', ',')} MiB`;
+
+const apps: VitrinUygulama[] = dosyalar.map((d) => {
+  const m = d.baslik.match(/\(v([\d.]+)\)/);
+  const surum = m ? `v${m[1]}` : '';
+  const ad = d.baslik.split(':')[0].replace(/\s*\(v[\d.]+\)/, '').trim();
+  const tur: VitrinUygulama['tur'] = d.id.includes('dikte')
+    ? 'dikte'
+    : d.id.includes('barkod')
+      ? 'barkod'
+      : 'terfi';
+  const vurgu = tur === 'dikte' ? '#0f7ba6' : tur === 'barkod' ? '#be123c' : '#1a7f53';
+  return {
+    id: d.id,
+    ad,
+    surum,
+    ozet: d.aciklama,
+    indirme: d.indirme,
+    yazi: d.kaynakYazi,
+    boyut: fmtMib(d.boyut),
+    vurgu,
+    tur,
+  };
+});
+---
+
+{apps.length > 0 && (
+  <section class="vitrin" aria-label="Öne çıkan masaüstü uygulaması" data-vitrin>
+    {apps.map((app, i) => (
+      <article class="vitrin__kart" data-vitrin-kart data-idx={i} hidden={i !== 0} style={`--vitrin-vurgu: ${app.vurgu}`}>
+        <div class="vitrin__sol">
+          <div class="vitrin__meta">
+            <span class="vitrin__rozet">Masaüstü Uygulama</span>
+            {app.surum && <span class="vitrin__surum">{app.surum} · {app.boyut}</span>}
+          </div>
+          <h2 class="vitrin__baslik">{app.ad}</h2>
+          <p class="vitrin__ozet">{app.ozet}</p>
+          <div class="vitrin__eylemler">
+            <a class="vitrin__btn vitrin__btn--ana" href={app.indirme} download>İndir (.exe)</a>
+            <a class="vitrin__btn vitrin__btn--ikincil" href={app.yazi}>İncele →</a>
+            <a class="vitrin__link" href="/dosyalar/">Tüm dosyalar</a>
+          </div>
+        </div>
+        <div class="vitrin__sag" aria-hidden="true">
+          <div class="vitrin__gorsel">
+            {app.tur === 'dikte' && (
+              <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+                <rect x="26" y="28" width="60" height="64" rx="8" fill="currentColor" fill-opacity="0.08"/>
+                <rect x="38" y="40" width="36" height="36" rx="4" fill="currentColor" fill-opacity="0.22"/>
+                <circle cx="144" cy="48" r="14" fill="var(--vitrin-vurgu)" fill-opacity="0.22" stroke="var(--vitrin-vurgu)" stroke-width="2"/>
+                <rect x="140" y="40" width="8" height="14" rx="4" fill="var(--vitrin-vurgu)"/>
+                <rect x="104" y="72" width="80" height="8" rx="4" fill="currentColor" fill-opacity="0.22"/>
+                <rect x="104" y="86" width="54" height="6" rx="3" fill="currentColor" fill-opacity="0.12"/>
+              </svg>
+            )}
+            {app.tur === 'barkod' && (
+              <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+                <rect x="34" y="28" width="6" height="64" fill="currentColor" fill-opacity="0.72"/>
+                <rect x="46" y="28" width="3" height="64" fill="currentColor" fill-opacity="0.45"/>
+                <rect x="54" y="28" width="9" height="64" fill="currentColor" fill-opacity="0.72"/>
+                <rect x="69" y="28" width="4" height="64" fill="currentColor" fill-opacity="0.5"/>
+                <rect x="78" y="28" width="8" height="64" fill="currentColor" fill-opacity="0.72"/>
+                <rect x="92" y="28" width="3" height="64" fill="currentColor" fill-opacity="0.4"/>
+                <rect x="102" y="28" width="10" height="64" fill="currentColor" fill-opacity="0.72"/>
+                <rect x="118" y="28" width="4" height="64" fill="currentColor" fill-opacity="0.45"/>
+                <rect x="128" y="28" width="7" height="64" fill="currentColor" fill-opacity="0.72"/>
+                <rect x="141" y="28" width="11" height="64" fill="currentColor" fill-opacity="0.65"/>
+                <rect x="158" y="28" width="4" height="64" fill="currentColor" fill-opacity="0.45"/>
+                <rect x="168" y="28" width="8" height="64" fill="currentColor" fill-opacity="0.72"/>
+                <rect x="24" y="58" width="172" height="4" rx="2" fill="var(--vitrin-vurgu)"/>
+              </svg>
+            )}
+            {app.tur === 'terfi' && (
+              <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+                <rect x="26" y="26" width="168" height="16" rx="4" fill="var(--vitrin-vurgu)" fill-opacity="0.22"/>
+                <rect x="26" y="48" width="52" height="14" rx="3" fill="currentColor" fill-opacity="0.16"/>
+                <rect x="84" y="48" width="52" height="14" rx="3" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="142" y="48" width="52" height="14" rx="3" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="26" y="68" width="52" height="14" rx="3" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="84" y="68" width="52" height="14" rx="3" fill="var(--vitrin-vurgu)" fill-opacity="0.18"/>
+                <rect x="142" y="68" width="52" height="14" rx="3" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="26" y="88" width="110" height="8" rx="4" fill="currentColor" fill-opacity="0.14"/>
+              </svg>
+            )}
+          </div>
+          <button class="vitrin__degis" type="button" data-vitrin-sonraki aria-label="Sonraki uygulamayı göster" title="Başka uygulama göster">↻</button>
+        </div>
+      </article>
+    ))}
+  </section>
+)}
+
+<style>
+  .vitrin {
+    margin-bottom: 26px;
+  }
+  .vitrin__kart {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(200px, 0.85fr);
+    align-items: center;
+    gap: 24px;
+    padding: 22px 26px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--vitrin-vurgu) 28%, var(--color-rule));
+    background:
+      linear-gradient(115deg, color-mix(in srgb, var(--vitrin-vurgu) 9%, var(--color-paper-2)) 0%, var(--color-paper-2) 65%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .vitrin__kart[hidden] {
+    display: none;
+  }
+  .vitrin__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .vitrin__rozet {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--vitrin-vurgu) 14%, transparent);
+    color: var(--vitrin-vurgu);
+  }
+  :global(html[data-theme="dark"]) .vitrin__rozet,
+  :global(html.dark) .vitrin__rozet {
+    background: color-mix(in srgb, var(--vitrin-vurgu) 24%, transparent);
+    color: #f1f5f9;
+  }
+  .vitrin__surum {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .vitrin__baslik {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.2vw, 25px);
+    font-weight: 700;
+    color: var(--color-ink);
+    line-height: 1.25;
+  }
+  .vitrin__ozet {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--color-muted);
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+  .vitrin__eylemler {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .vitrin__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 140ms ease, border-color 140ms ease;
+  }
+  .vitrin__btn--ana {
+    background: var(--vitrin-vurgu);
+    color: #ffffff;
+  }
+  .vitrin__btn--ana:hover {
+    opacity: 0.9;
+  }
+  .vitrin__btn--ikincil {
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .vitrin__btn--ikincil:hover {
+    border-color: var(--vitrin-vurgu);
+  }
+  .vitrin__link {
+    font-size: 13px;
+    color: var(--color-muted);
+    text-decoration: none;
+    margin-left: 4px;
+  }
+  .vitrin__link:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+  .vitrin__sag {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+  }
+  .vitrin__gorsel {
+    width: 100%;
+    max-width: 240px;
+    color: var(--color-ink);
+  }
+  .vitrin__gorsel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .vitrin__degis {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-muted);
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vitrin__degis:hover {
+    border-color: var(--vitrin-vurgu);
+    color: var(--color-ink);
+  }
+  @media (max-width: 720px) {
+    .vitrin__kart {
+      grid-template-columns: 1fr;
+      padding: 18px 18px;
+      gap: 14px;
+    }
+    .vitrin__sag {
+      justify-content: flex-start;
+    }
+    .vitrin__gorsel {
+      max-width: 200px;
+    }
+    .vitrin__degis {
+      top: 0;
+      right: 0;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-vitrin]');
+  if (root) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-vitrin-kart]'));
+    if (cards.length > 1) {
+      let current = Math.floor(Math.random() * cards.length);
+      const show = (idx: number) => {
+        current = (idx + cards.length) % cards.length;
+        cards.forEach((c, i) => { c.hidden = i !== current; });
+      };
+      show(current);
+      root.querySelectorAll<HTMLButtonElement>('[data-vitrin-sonraki]').forEach((btn) => {
+        btn.addEventListener('click', () => show(current + 1));
+      });
+    }
+  }
+</script>
