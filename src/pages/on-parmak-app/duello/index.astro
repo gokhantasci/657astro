@@ -122,6 +122,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
               <label class="du-check-chip"><input type="checkbox" id="duPunct" /> İmlalı</label>
               <label class="du-check-chip"><input type="checkbox" id="duAutoStart" checked /> Dolunca başlat</label>
               <label class="du-check-chip"><input type="checkbox" id="duShowLive" checked /> Anlık ilerlemeyi göster</label>
+              <label class="du-check-chip"><input type="checkbox" id="duShowColors" checked /> Doğru/hatalı renk göster</label>
             </div>
           </div>
 
@@ -240,6 +241,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                 <label><input type="checkbox" id="lsPunct" /> İmlalı (büyük harf & noktalama)</label>
                 <label><input type="checkbox" id="lsAutoStart" checked /> Dolunca otomatik başlat</label>
                 <label><input type="checkbox" id="lsShowLive" checked /> Anlık ilerlemeyi göster</label>
+                <label><input type="checkbox" id="lsShowColors" checked /> Doğru/hatalı renk göster</label>
               </div>
               <div class="op-alan du-field">
                 <div class="du-label-row">
@@ -775,6 +777,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       layout: s.layout || srv.layout || 'F',
       punctuation: Boolean(s.punctuation),
       showLive: s.showLive !== false,
+      showColors: s.showColors !== false,
       text: s.text || '',
       startedAt: srv.startedAt || null,
       endsAt: srv.endsAt || null,
@@ -834,8 +837,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         if (prevStatus !== 'racing' && room.status === 'racing') {
           const inp = document.getElementById('rmInput') as HTMLTextAreaElement;
           inp.value = '';
+          renderRoom();
           renderPrompt('');
-          inp.focus();
+          window.setTimeout(() => inp.focus(), 40);
+          return;
         }
         if (room.status === 'racing' && room.endsAt) {
           const left = Math.max(0, Math.floor((room.endsAt - Date.now()) / 1000));
@@ -979,6 +984,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     (document.getElementById('lsWait') as HTMLSelectElement).value = String(room.waitSec || 5);
     (document.getElementById('lsPunct') as HTMLInputElement).checked = Boolean(room.punctuation);
     (document.getElementById('lsShowLive') as HTMLInputElement).checked = room.showLive !== false;
+    (document.getElementById('lsShowColors') as HTMLInputElement).checked = room.showColors !== false;
     (document.getElementById('lsText') as HTMLTextAreaElement).value = room.text || '';
   }
 
@@ -1044,6 +1050,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         punctuation: (document.getElementById('duPunct') as HTMLInputElement).checked,
         autoStart: (document.getElementById('duAutoStart') as HTMLInputElement).checked,
         showLive: (document.getElementById('duShowLive') as HTMLInputElement).checked,
+        showColors: (document.getElementById('duShowColors') as HTMLInputElement).checked,
         autoCloseSec: Number((document.getElementById('duAutoClose') as HTMLSelectElement).value),
         textTitle: selectedTextTitle,
         text,
@@ -1083,6 +1090,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       layout: payload.settings.layout,
       punctuation: payload.settings.punctuation,
       showLive: payload.settings.showLive,
+      showColors: payload.settings.showColors,
       text,
       countdownLeft: 3,
       players: [{ id: 'me', name: nm, avatar: myAvatar, color: myColor, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [] }],
@@ -1147,6 +1155,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       layout: (document.getElementById('lsLayout') as HTMLSelectElement).value || 'F',
       punctuation: isPunct,
       showLive: (document.getElementById('lsShowLive') as HTMLInputElement).checked,
+      showColors: (document.getElementById('lsShowColors') as HTMLInputElement).checked,
       text: isPunct ? rawLsText : normalizeImlasiz(rawLsText),
     };
     if (isRemoteRoom) {
@@ -1164,6 +1173,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     room.layout = settings.layout;
     room.punctuation = settings.punctuation;
     room.showLive = settings.showLive;
+    room.showColors = settings.showColors;
     if (settings.text.length >= 20) room.text = settings.text;
     room.chat.push({
       name: 'Sistem', avatar: '⚙️',
@@ -1219,7 +1229,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     (document.getElementById('rmInput') as HTMLTextAreaElement).value = '';
     renderPrompt('');
     renderRoom();
-    (document.getElementById('rmInput') as HTMLTextAreaElement).focus();
+    const inpEl = document.getElementById('rmInput') as HTMLTextAreaElement;
+    window.setTimeout(() => inpEl.focus(), 40);
 
     if (tickTimer) clearInterval(tickTimer);
     tickTimer = window.setInterval(() => {
@@ -1248,11 +1259,16 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   function renderPrompt(val: string) {
     if (!room) return;
     let html = '', err = 0;
+    const showColors = room.showColors !== false;
     for (let i = 0; i < room.text.length; i++) {
       const ch = esc(room.text[i]);
       if (i < val.length) {
-        if (val[i] === room.text[i]) html += `<span class="ok">${ch}</span>`;
-        else { html += `<span class="bad">${ch}</span>`; err++; }
+        if (val[i] === room.text[i]) {
+          html += showColors ? `<span class="ok">${ch}</span>` : ch;
+        } else {
+          err++;
+          html += showColors ? `<span class="bad">${ch}</span>` : ch;
+        }
       } else if (i === val.length) {
         html += `<span class="cur">${ch}</span>`;
       } else html += ch;
