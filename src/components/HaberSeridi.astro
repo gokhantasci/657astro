@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { kurumHaberleri } from '../lib/kurum-haberleri';
 import { okunma } from '../lib/okunma';
 
 interface TickerItem {
@@ -13,7 +12,7 @@ interface TickerItem {
 const yazilar = await getCollection('yazilar', (y) => !y.data.draft);
 const sonYazilar = [...yazilar]
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-  .slice(0, 4)
+  .slice(0, 8)
   .map((y): TickerItem => ({
     tur: 'son',
     baslik: y.data.title,
@@ -21,18 +20,13 @@ const sonYazilar = [...yazilar]
     dis: false,
   }));
 
-const sonKurum = kurumHaberleri.slice(0, 4).map((h): TickerItem => ({
-  tur: 'son',
-  baslik: h.title,
-  url: h.url,
-  dis: /^https?:\/\//i.test(h.url),
-}));
+const sonUrls = new Set(sonYazilar.map((item) => item.url));
 
 const enCok = [...yazilar]
   .map((y) => ({ y, sayi: okunma(`/${y.id}/`) }))
-  .filter((x) => x.sayi > 0)
+  .filter((x) => x.sayi > 0 && !sonUrls.has(`/${x.y.id}/`))
   .sort((a, b) => b.sayi - a.sayi)
-  .slice(0, 5)
+  .slice(0, 6)
   .map(({ y }): TickerItem => ({
     tur: 'populer',
     baslik: y.data.title,
@@ -40,7 +34,7 @@ const enCok = [...yazilar]
     dis: false,
   }));
 
-const items: TickerItem[] = [...sonYazilar, ...sonKurum, ...enCok];
+const items: TickerItem[] = [...sonYazilar, ...enCok];
 ---
 
 {items.length > 0 && (
