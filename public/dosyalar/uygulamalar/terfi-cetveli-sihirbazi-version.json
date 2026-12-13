@@ -1,19 +1,18 @@
 {
   "product": "Terfi Cetveli Sihirbazı",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "fileName": "terfi-cetveli-sihirbazi.exe",
   "url": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe.sha256",
   "articleUrl": "https://657.com.tr/terfi-cetveli-sihirbazi-masaustu-uygulamasi/",
-  "bytes": 11380224,
+  "bytes": 11380736,
   "mib": 10.85,
-  "sha256": "0a7c2cf3088f1d6d98e6ea17436de056353850b65db40731ddb8d470d15701ff",
-  "releasedAt": "2026-12-13T15:28:03Z",
+  "sha256": "f2c4eee44db002560f8c803c3539c4a34593c3d8fb5c4aff362c97ecefd1e0cb",
+  "releasedAt": "2026-12-13T15:32:41Z",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
   "notes": [
-    "CAS koyu ve açık tema paleti uygulandı",
-    "Canlı haber şeridi doğrudan https://657.com.tr/feed/ RSS kaynağına bağlandı",
-    "Günde bir kez 657.com.tr açılış standardı ve SHA-256 doğrulamalı otomatik güncelleme"
+    "Koyu temada DatePicker tarih kutusu okunabilirlik sorunu düzeltildi",
+    "CAS koyu/açık tema, canlı 657.com.tr RSS haber şeridi ve otomatik güncelleme"
   ]
 }
