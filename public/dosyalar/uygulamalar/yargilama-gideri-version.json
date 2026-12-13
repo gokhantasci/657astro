@@ -1,19 +1,18 @@
 {
   "product": "Yargılama Gideri",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "fileName": "yargilama-gideri.exe",
   "url": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe.sha256",
   "articleUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/",
-  "bytes": 6815744,
-  "mib": 6.5,
-  "sha256": "a49ba0fa2c467fbbc3b6c49e62f92f46fad7563a26b3bc7f2d2b0f2ca0b0e4b3",
-  "releasedAt": "2026-12-13T15:54:39Z",
+  "bytes": 6825472,
+  "mib": 6.51,
+  "sha256": "aecd0153b237305aab2158a5fa0e6a3aa9351ddc999343cc20149738921ecd40",
+  "releasedAt": "2026-12-13T16:01:08Z",
   "runtime": ".NET Framework 4.6 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
   "notes": [
-    "Varsayılan sarı tema yerine doğrudan CAS koyu/açık tema uygulandı",
-    "SHA-256 doğrulamalı tek tıkla otomatik kendi kendini güncelleme eklendi",
-    "Günde bir kez 657.com.tr açılış standardı eklendi"
+    "Kullanıcı tarafından tarifeleri ekleme, düzenleme ve silme (Tarifeleri Yönet) eklendi",
+    "Varsayılan CAS koyu/açık tema, alt çubuk taşma düzeltmesi ve SHA-256 doğrulamalı otomatik güncelleme"
   ]
 }
