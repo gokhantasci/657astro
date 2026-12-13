@@ -106,6 +106,18 @@ const jsonLd = [
   </section>
 
   <div class="container sade-main">
+    <section id="homeDuelloStrip" class="home-duello-strip" hidden aria-label="Bekleyen canlı düellolar">
+      <div class="home-duello-head">
+        <div class="home-duello-title">
+          <span class="home-duello-dot" aria-hidden="true"></span>
+          <strong>Bekleyen Canlı Düellolar</strong>
+          <span class="home-duello-count" id="homeDuelloCount">0 oda</span>
+        </div>
+        <a class="home-duello-all" id="homeDuelloAll" href="https://onparmak.657.com.tr/duello/">Tüm odalar →</a>
+      </div>
+      <div class="home-duello-list" id="homeDuelloList"></div>
+    </section>
+
     <UygulamaVitrin />
 
     <!-- 1. ALANLARA GÖRE ARAÇLAR (3x2) -->
@@ -705,7 +717,105 @@ const jsonLd = [
   }
 </style>
 
+<style is:global>
+  .home-duello-strip {
+    margin-bottom: 18px;
+    border: 1px solid color-mix(in srgb, var(--color-accent, #1389b8) 38%, var(--color-rule));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-accent, #1389b8) 6%, var(--color-paper-2));
+    padding: 12px 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .home-duello-strip[hidden] { display: none !important; }
+  .home-duello-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .home-duello-title {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13.5px; color: var(--color-ink);
+  }
+  .home-duello-dot {
+    width: 8px; height: 8px; border-radius: 999px; background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+  }
+  .home-duello-count {
+    font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--color-paper-3); border: 1px solid var(--color-rule); color: var(--color-muted);
+  }
+  .home-duello-all {
+    font-size: 12.5px; font-weight: 600; color: var(--color-accent-text, #1389b8); text-decoration: none;
+  }
+  .home-duello-all:hover { text-decoration: underline; }
+  .home-duello-list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
+  }
+  .home-duello-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 9px;
+    border: 1px solid var(--color-rule); background: var(--color-paper-2);
+    text-decoration: none; color: inherit; transition: border-color 120ms ease;
+  }
+  .home-duello-card:hover { border-color: var(--color-accent, #1389b8); }
+  .home-duello-meta { min-width: 0; }
+  .home-duello-meta strong {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .home-duello-meta small {
+    display: block; font-size: 11.5px; color: var(--color-muted); margin-top: 2px;
+  }
+  .home-duello-pin {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: rgba(217, 119, 6, 0.14); color: #b45309; flex-shrink: 0;
+  }
+  .home-duello-cta {
+    flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 5px 10px;
+    border-radius: 6px; background: #1389b8; color: #fff; white-space: nowrap;
+  }
+</style>
+
 <script>
   import '../scripts/anasayfa-arama';
   import '../scripts/canli-sayac-satir';
+
+  const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  const DUEL_API = isLocal ? 'http://127.0.0.1:3025' : 'https://duello.657.com.tr';
+  const DUEL_BASE = isLocal ? '/on-parmak-app/duello/' : 'https://onparmak.657.com.tr/duello/';
+  const strip = document.getElementById('homeDuelloStrip');
+  const listEl = document.getElementById('homeDuelloList');
+  const countEl = document.getElementById('homeDuelloCount');
+  const allEl = document.getElementById('homeDuelloAll') as HTMLAnchorElement | null;
+  if (allEl) allEl.href = DUEL_BASE;
+
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+
+  async function loadHomeDuels() {
+    if (!strip || !listEl || !countEl) return;
+    try {
+      const r = await fetch(DUEL_API + '/api/rooms', { signal: AbortSignal.timeout(1800) });
+      const data = await r.json();
+      const waiting = (data?.rooms || []).filter((rm: any) => rm.status === 'waiting' || rm.status === 'countdown');
+      if (!data?.ok || waiting.length === 0) {
+        strip.hidden = true;
+        return;
+      }
+      countEl.textContent = `${waiting.length} oda`;
+      listEl.innerHTML = waiting.slice(0, 4).map((rm: any) => {
+        const cap = rm.maxPlayers === 0 ? `${rm.playerCount} / ∞` : `${rm.playerCount}/${rm.maxPlayers}`;
+        return `<a class="home-duello-card" href="${DUEL_BASE}?code=${encodeURIComponent(rm.code)}">
+          <div class="home-duello-meta">
+            <strong>${esc(rm.title)}${rm.hasPin ? ' <span class="home-duello-pin">🔒 PIN</span>' : ''}</strong>
+            <small>${esc(rm.code)} · 👥 ${cap} kişi · ${esc(rm.layout)} · ${Math.round((rm.durationSec || 180) / 60)} dk</small>
+          </div>
+          <span class="home-duello-cta">Katıl →</span>
+        </a>`;
+      }).join('');
+      strip.hidden = false;
+    } catch {
+      strip.hidden = true;
+    }
+  }
+  loadHomeDuels();
+  window.setInterval(loadHomeDuels, 15000);
 </script>
