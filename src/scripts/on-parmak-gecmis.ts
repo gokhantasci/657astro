@@ -66,7 +66,50 @@ if (root) {
   const elZayif = root.querySelector<HTMLElement>('[data-g-zayif]');
   const elTablo = root.querySelector<HTMLElement>('[data-g-tablo]')!;
   const elCsv = root.querySelector<HTMLButtonElement>('[data-g-csv]');
+  const elJson = root.querySelector<HTMLButtonElement>('[data-g-json]');
+  const elImport = root.querySelector<HTMLButtonElement>('[data-g-import]');
+  const elImportFile = root.querySelector<HTMLInputElement>('[data-g-import-file]');
   const elTemizle = root.querySelector<HTMLButtonElement>('[data-g-temizle]');
+  const elStreakVal = root.querySelector<HTMLElement>('[data-g-streak-val]');
+  const elTodayVal = root.querySelector<HTMLElement>('[data-g-today-val]');
+  const elStreakFill = root.querySelector<HTMLElement>('[data-g-streak-fill]');
+  const elGoal = root.querySelector<HTMLSelectElement>('[data-g-goal]');
+  const GOAL_KEY = '657:onparmak:gunluk-hedef';
+  if (elGoal) {
+    try { elGoal.value = localStorage.getItem(GOAL_KEY) || '3'; } catch {}
+  }
+
+  function gunAnahtari(raw: string): string {
+    if (!raw) return '';
+    const tr = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+    if (tr) return `${tr[3]}-${tr[2]}-${tr[1]}`;
+    const iso = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+    return iso ? iso[1] : '';
+  }
+
+  function seriHesapla(tum: GecmisKayit[]) {
+    const gunSayac = new Map<string, number>();
+    tum.forEach((r) => {
+      const k = gunAnahtari(r.tarih);
+      if (k) gunSayac.set(k, (gunSayac.get(k) || 0) + 1);
+    });
+    const bugun = new Date();
+    const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const bugunKey = fmt(bugun);
+    const bugunAdet = gunSayac.get(bugunKey) || 0;
+    let seri = 0;
+    const cursor = new Date(bugun);
+    if (!gunSayac.has(bugunKey)) cursor.setDate(cursor.getDate() - 1);
+    while (gunSayac.has(fmt(cursor))) {
+      seri++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    const hedef = Math.max(1, Number(elGoal?.value || 3) || 3);
+    const pct = Math.min(100, Math.round((bugunAdet / hedef) * 100));
+    if (elStreakVal) elStreakVal.textContent = seri > 0 ? `🔥 ${seri} gün üst üste` : '🔥 Seriyi başlat';
+    if (elTodayVal) elTodayVal.textContent = bugunAdet >= hedef ? `Bugün ${bugunAdet} / ${hedef} · Hedef tamam! ✓` : `Bugün ${bugunAdet} / ${hedef} çalışma`;
+    if (elStreakFill) elStreakFill.style.width = `${pct}%`;
+  }
 
   function oku(): GecmisKayit[] {
     try {
@@ -177,6 +220,7 @@ if (root) {
 
   function ciz() {
     const tum = oku();
+    seriHesapla(tum);
 
     // Sekme sayıları
     const counts: Record<string, number> = {
@@ -368,6 +412,45 @@ if (root) {
     a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' }));
     a.download = '657-onparmak-gecmis.csv';
     a.click();
+  });
+
+  elGoal?.addEventListener('change', () => {
+    try { localStorage.setItem(GOAL_KEY, elGoal.value); } catch {}
+    seriHesapla(oku());
+  });
+
+  elJson?.addEventListener('click', () => {
+    const liste = oku();
+    const tarih = new Date().toISOString().slice(0, 10);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(liste, null, 2)], { type: 'application/json;charset=utf-8' }));
+    a.download = `657-onparmak-yedek-${tarih}.json`;
+    a.click();
+  });
+
+  elImport?.addEventListener('click', () => elImportFile?.click());
+  elImportFile?.addEventListener('change', async () => {
+    const file = elImportFile.files?.[0];
+    if (!file) return;
+    try {
+      const incoming = JSON.parse(await file.text());
+      if (!Array.isArray(incoming)) throw new Error();
+      const mevcut = oku();
+      const seen = new Set(mevcut.map((x) => `${x.tarih}|${x.metin}|${x.dks}`));
+      let eklenen = 0;
+      for (const item of incoming) {
+        if (!item || typeof item !== 'object' || !item.tarih || !item.metin) continue;
+        const k = `${item.tarih}|${item.metin}|${item.dks}`;
+        if (!seen.has(k)) { mevcut.push(item); seen.add(k); eklenen++; }
+      }
+      kaydet(mevcut.slice(0, 500));
+      ciz();
+      alert(`${eklenen} yeni kayıt başarıyla geri yüklendi.`);
+    } catch {
+      alert('Geçerli bir 657 OnParmak JSON yedeği seçin.');
+    } finally {
+      elImportFile.value = '';
+    }
   });
 
   elTemizle?.addEventListener('click', () => {

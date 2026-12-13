@@ -1,4 +1,16 @@
 ---
-import OnParmakSayfa from '../../../components/OnParmakSayfa.astro';
+const target = '/duello/';
 ---
-<OnParmakSayfa standalone={true} odak="canli" activeHref="/canli-sinav/"/>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href="https://onparmak.657.com.tr/duello/" />
+    <title>Canlı Düello Odalarına yönlendiriliyor…</title>
+  </head>
+  <body>
+    <p>Canlı sınav artık <a href={target}>Canlı Düello Odaları</a> sayfasına taşındı.</p>
+    <script>location.replace('/duello/');</script>
+  </body>
+</html>

@@ -48,10 +48,30 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <option value="duello">Düello</option>
         </select>
       </div>
-      <div style="display:flex;gap:8px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn--quiet btn--kucuk" data-g-csv>CSV İndir</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-g-json>JSON Yedekle</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-g-import>Geri Yükle</button>
+        <input type="file" accept="application/json,.json" data-g-import-file hidden />
         <button type="button" class="btn btn--quiet btn--kucuk" data-g-temizle>Geçmişi Temizle</button>
       </div>
+    </div>
+
+    <div class="op-g-streak" data-g-streak>
+      <div class="op-g-streak__left">
+        <strong data-g-streak-val>🔥 0 gün seri</strong>
+        <span data-g-today-val>Bugün 0 / 3 çalışma</span>
+      </div>
+      <div class="op-g-streak__bar"><i data-g-streak-fill style="width:0%"></i></div>
+      <label class="op-g-streak__goal">
+        <span>Günlük hedef:</span>
+        <select data-g-goal>
+          <option value="1">1</option>
+          <option value="3" selected>3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </label>
     </div>
 
     <div class="op-g-ozet" data-g-ozet></div>
@@ -83,6 +103,14 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
 <style>
 .op-g-ozet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.op-g-streak{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--op-line);border-radius:10px;background:var(--op-panel);}
+.op-g-streak__left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;}
+.op-g-streak__left strong{color:var(--op-heading);font-weight:750;}
+.op-g-streak__left span{color:var(--op-muted);font-variant-numeric:tabular-nums;}
+.op-g-streak__bar{flex:1;min-width:140px;height:9px;border-radius:999px;background:var(--op-line);overflow:hidden;}
+.op-g-streak__bar i{display:block;height:100%;background:linear-gradient(90deg,#1389b8,#16a34a);transition:width .25s ease;}
+.op-g-streak__goal{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--op-muted);white-space:nowrap;}
+.op-g-streak__goal select{height:28px;padding:0 8px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);color:var(--op-fg);font-size:12px;}
 .op-g-ozet :global(.op-g-stat){padding:14px 12px;border:1px solid var(--op-line);border-radius:8px;background:var(--op-panel);text-align:center;}
 .op-g-ozet :global(.op-g-stat small){display:block;font-size:12px;color:var(--op-muted);}
 .op-g-ozet :global(.op-g-stat strong){display:block;font-size:24px;color:var(--op-heading);margin-top:4px;font-variant-numeric:tabular-nums;}
