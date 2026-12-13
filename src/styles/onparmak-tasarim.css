@@ -11,104 +11,105 @@
 
 html[data-sub-tema="onparmak"] {
   scrollbar-gutter: stable;
-  --op-bg: #F6F8FC;
+  --op-bg: #F4F6F9;
   --op-panel: #FFFFFF;
-  --op-fg: #263449;
-  --op-heading: #172D4B;
-  --op-muted: #52647B;
-  --op-line: #DCE4EF;
-  --op-accent: #3564C5;
-  --op-tint: #E7EDFC;
-  --op-good: #238469;
-  --op-bad: #C84655;
-  --op-f-fg: #238469;
-  --op-f-bg: #E5F5EE;
-  --op-q-fg: #7947A9;
-  --op-q-bg: #F0E8FA;
-  --op-e-fg: #087F98;
-  --op-e-bg: #DDF3F6;
-  --op-ex-fg: #A66C16;
-  --op-ex-bg: #FFF0D9;
-  --op-exm-fg: #3564C5;
-  --op-exm-bg: #E7EDFC;
+  --op-fg: #1A202C;
+  --op-heading: #1A202C;
+  --op-muted: #5E6B7D;
+  --op-line: #D5DCE5;
+  --op-accent: #1389B8;
+  --op-tint: #E0F2FE;
+  --op-good: #166534;
+  --op-bad: #B91C1C;
+  --op-f-fg: #166534;
+  --op-f-bg: #E8F8F0;
+  --op-q-fg: #0F7BA6;
+  --op-q-bg: #E0F2FE;
+  --op-e-fg: #92400E;
+  --op-e-bg: #FEF6E6;
+  --op-ex-fg: #92400E;
+  --op-ex-bg: #FEF6E6;
+  --op-exm-fg: #0F7BA6;
+  --op-exm-bg: #E0F2FE;
 
-  /* Global portal/base değişkenlerini sakin 657 On Parmak paletiyle eşle */
+  /* Global portal/base değişkenlerini 657 CAS Açık paletiyle eşle */
   --color-paper: var(--op-bg);
   --color-paper-2: var(--op-panel);
-  --color-paper-3: #F1F5FA;
+  --color-paper-3: #EEF2F6;
   --color-ink: var(--op-fg);
   --color-ink-2: var(--op-muted);
   --color-muted: var(--op-muted);
   --color-rule: var(--op-line);
-  --color-rule-strong: #C6D3E5;
+  --color-rule-strong: #B6C2D1;
   --color-accent: var(--op-accent);
-  --color-accent-strong: #2952A8;
+  --color-accent-strong: #0F7BA6;
   --color-accent-ink: #FFFFFF;
   --color-accent-soft: var(--op-tint);
-  --color-accent-text: var(--op-accent);
+  --color-accent-text: #0F7BA6;
   --color-focus: var(--op-accent);
-  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--op-accent) 22%, transparent);
+  --shadow-focus: 0 0 0 2px color-mix(in srgb, var(--op-accent) 28%, transparent);
   --color-green: var(--op-good);
   --color-green-soft: var(--op-f-bg);
   --color-error: var(--op-bad);
-  --color-banner: #172D4B;
-  --color-banner-2: #223C61;
-  --color-banner-ink: #FFFFFF;
-  --color-banner-muted: #C6D5EA;
-  --color-banner-rule: #355078;
-  --color-on-dark: #FFFFFF;
+  --color-banner: #FFFFFF;
+  --color-banner-2: #EEF2F6;
+  --color-banner-ink: #1A202C;
+  --color-banner-muted: #5E6B7D;
+  --color-banner-rule: #D5DCE5;
+  --color-on-dark: #1A202C;
   --sub-accent: var(--op-accent);
   --sub-accent-soft: var(--op-tint);
 }
 
 html[data-sub-tema="onparmak"][data-theme="dark"] {
-  /* Koyu tema: GYS V6 ile birebir uyumlu, siyaha çok yakın nötr zemin (#0a0a0a / #121212) */
-  --op-bg: #0A0A0A;
-  --op-panel: #121212;
-  --op-fg: #EDEDED;
-  --op-heading: #F2F2F2;
-  --op-muted: #9A9A9A;
-  --op-line: #262626;
-  --op-accent: #8FB0F0;
-  --op-tint: #171C26;
-  --op-good: #7CC9A6;
-  --op-bad: #EC8F9C;
-  --op-f-fg: #7CC9A6;
-  --op-f-bg: #111A15;
-  --op-q-fg: #B9A0DC;
-  --op-q-bg: #17131C;
-  --op-e-fg: #79C3D2;
-  --op-e-bg: #0F1819;
-  --op-ex-fg: #E0B765;
-  --op-ex-bg: #1C170C;
-  --op-exm-fg: #8FB0F0;
-  --op-exm-bg: #141619;
+  /* 657 CAS Koyu palet (#1D1D1F / #252527 / #2C2C2F / #414145 / #58C7F3 / #1389B8) */
+  --op-bg: #1D1D1F;
+  --op-panel: #252527;
+  --op-fg: #F5F5F6;
+  --op-heading: #F5F5F6;
+  --op-muted: #A8A8AE;
+  --op-line: #414145;
+  --op-accent: #58C7F3;
+  --op-tint: #173240;
+  --op-good: #48C78E;
+  --op-bad: #F87171;
+  --op-f-fg: #48C78E;
+  --op-f-bg: #173026;
+  --op-q-fg: #58C7F3;
+  --op-q-bg: #173240;
+  --op-e-fg: #E8B04A;
+  --op-e-bg: #362815;
+  --op-ex-fg: #E8B04A;
+  --op-ex-bg: #362815;
+  --op-exm-fg: #58C7F3;
+  --op-exm-bg: #173240;
 
   --color-paper: var(--op-bg);
   --color-paper-2: var(--op-panel);
-  --color-paper-3: #1A1A1A;
+  --color-paper-3: #2C2C2F;
   --color-ink: var(--op-fg);
-  --color-ink-2: #CFCFCF;
+  --color-ink-2: #D1D1D6;
   --color-muted: var(--op-muted);
   --color-rule: var(--op-line);
-  --color-rule-strong: #333333;
-  --color-accent: var(--op-accent);
-  --color-accent-strong: #A9C3F5;
-  --color-accent-ink: #0A0A0A;
+  --color-rule-strong: #525258;
+  --color-accent: #1389B8;
+  --color-accent-strong: #58C7F3;
+  --color-accent-ink: #FFFFFF;
   --color-accent-soft: var(--op-tint);
-  --color-accent-text: #A9C3F5;
+  --color-accent-text: #58C7F3;
   --color-green: var(--op-good);
   --color-green-soft: var(--op-f-bg);
   --color-error: var(--op-bad);
-  --color-banner: #000000;
-  --color-banner-2: #0D0D0D;
-  --color-banner-ink: #F2F2F2;
-  --color-banner-muted: #A0A0A0;
-  --color-banner-rule: #2E2E2E;
+  --color-banner: #252527;
+  --color-banner-2: #2C2C2F;
+  --color-banner-ink: #F5F5F6;
+  --color-banner-muted: #A8A8AE;
+  --color-banner-rule: #414145;
+  --color-on-dark: #F5F5F6;
 }
 html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar {
-  background: #000000;
-  border-bottom: 1px solid #262626;
+  background: #252527;
+  border-bottom: 1px solid #414145;
 }
 
 html[data-sub-tema="onparmak"][data-theme="nord"] {
@@ -1332,4 +1333,60 @@ html[data-sub-tema="onparmak"] .op-sort-btn[data-active="true"] .op-sort-ico {
     height: 30px;
     font-size: 11px;
   }
+}
+
+/* ── 657 CAS Ortak Kabuk & Ultra İnce Footer (On Parmak tüm sayfalar) ── */
+html[data-sub-tema="onparmak"] .sub-bar {
+  background: var(--op-panel);
+  border-bottom: 1px solid var(--op-line);
+  box-shadow: none;
+}
+html[data-sub-tema="onparmak"] .op-tabnav {
+  background: var(--op-panel);
+  border-bottom: 1px solid var(--op-line);
+}
+html[data-sub-tema="onparmak"] .op-tabnav__wrap a[aria-current="page"],
+html[data-sub-tema="onparmak"] .op-tabnav__more-btn[data-active="true"] {
+  background: var(--op-tint);
+  color: var(--op-accent);
+  border-color: color-mix(in srgb, var(--op-accent) 35%, transparent);
+}
+html[data-sub-tema="onparmak"] .op-cas-footer {
+  background: var(--op-panel);
+  border-top: 1px solid var(--op-line);
+  color: var(--op-muted);
+}
+html[data-sub-tema="onparmak"] .op-cas-footer__bar {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 8px;
+  font-size: 12px;
+}
+html[data-sub-tema="onparmak"] .op-cas-footer__bar .wordmark {
+  color: var(--op-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+html[data-sub-tema="onparmak"] .op-cas-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+html[data-sub-tema="onparmak"] .op-cas-footer__links a {
+  color: var(--op-muted);
+  text-decoration: none;
+}
+html[data-sub-tema="onparmak"] .op-cas-footer__links a:hover {
+  color: var(--op-ink);
+  text-decoration: underline;
+}
+html[data-sub-tema="onparmak"] .op-cas-footer__imza {
+  color: var(--op-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
 }
