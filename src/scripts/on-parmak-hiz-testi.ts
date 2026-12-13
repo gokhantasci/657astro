@@ -790,16 +790,16 @@ if (root) {
         <div class="op-ph"><h2 class="ht-sonuc-baslik" tabindex="-1" data-ht-result-heading>${run.odakTekrari ? 'Hatalı Kelime Tekrarı Sonucu' : 'Hız Testi Sonucu'}</h2><small>${state.kb.toUpperCase()} Klavye · ${esc(stilEtiketi(st))}</small></div>
         <div style="padding:18px 20px;display:grid;gap:14px">
           <div class="ht-sonuc-metrikler">
-            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>WPM</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.wpm}</strong></div>
-            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Raw WPM</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.rawWpm}</strong></div>
-            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>CPM</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.cpm}</strong></div>
+            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Net Kelime/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.wpm}</strong></div>
+            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Ham Kelime/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.rawWpm}</strong></div>
+            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Karakter/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.cpm}</strong></div>
             <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Doğruluk</small><strong data-ht-res-acc style="display:block;font-size:24px;color:var(--op-heading)">${m.acc === null ? '—' : `%${m.acc}`}</strong></div>
           </div>
           <div class="ht-sonuc-metrikler">
-            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Doğru Krk.</small><strong>${m.correctChars}</strong></div>
-            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Hatalı Krk.</small><strong>${m.wrongChars}</strong></div>
-            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Geri Silme</small><strong>${run.backspaces}</strong></div>
-            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Tutarlılık</small><strong>${consistency === null ? '—' : `%${consistency}`}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Doğru Karakter</small><strong>${m.correctChars}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Hatalı Karakter</small><strong>${m.wrongChars}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Geri Silme</small><strong>${run.backspaces}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Tutarlılık</small><strong>${consistency === null ? '—' : `%${consistency}`}</strong></div>
           </div>
           <svg viewBox="0 0 560 140" style="width:100%;height:135px;display:block;overflow:visible" role="img" aria-label="Hız grafiği">
             <line x1="0" y1="125" x2="540" y2="125" stroke="var(--op-line)" stroke-width="1"/>

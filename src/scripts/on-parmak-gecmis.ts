@@ -113,12 +113,12 @@ if (root) {
 
     const metrikler = isHiz
       ? `
-        <div class="op-g-mini"><small>WPM</small><strong>${r.dks}</strong></div>
-        <div class="op-g-mini"><small>Raw WPM</small><strong>${r.rawWpm ?? '—'}</strong></div>
-        <div class="op-g-mini"><small>CPM</small><strong>${r.cpm ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Net Kelime/Dk</small><strong>${r.dks}</strong></div>
+        <div class="op-g-mini"><small>Ham Kelime/Dk</small><strong>${r.rawWpm ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Karakter/Dk</small><strong>${r.cpm ?? '—'}</strong></div>
         <div class="op-g-mini"><small>Doğruluk</small><strong>${r.dogruluk ? `%${r.dogruluk}` : '—'}</strong></div>
-        <div class="op-g-mini"><small>Doğru Krk.</small><strong>${r.dogruKrk ?? '—'}</strong></div>
-        <div class="op-g-mini"><small>Hatalı Krk.</small><strong>${r.hataliKrk ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Doğru Karakter</small><strong>${r.dogruKrk ?? '—'}</strong></div>
+        <div class="op-g-mini"><small>Hatalı Karakter</small><strong>${r.hataliKrk ?? '—'}</strong></div>
         <div class="op-g-mini"><small>Geri Silme</small><strong>${r.geriSilme ?? '—'}</strong></div>
         <div class="op-g-mini"><small>Tutarlılık</small><strong>${r.tutarlilik != null ? `%${r.tutarlilik}` : '—'}</strong></div>`
       : `
