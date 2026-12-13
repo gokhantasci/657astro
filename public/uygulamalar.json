@@ -2,10 +2,10 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "3.3.4",
+      "currentVersion": "3.4.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
+      "releaseNotes": "Ortak font ve boyut ayarı (Aa düğmesi, %LOCALAPPDATA%\\657\\ui-prefs.json)."
     },
     "dikte": {
       "currentVersion": "1.2.4",
@@ -26,16 +26,16 @@
       "releaseNotes": "Tüm tarih gösterimleri ve Excel çıktıları gg/aa/yyyy biçimine alındı."
     },
     "kesinlesme": {
-      "currentVersion": "3.2.3",
+      "currentVersion": "3.3.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
+      "releaseNotes": "Ortak font ve boyut ayarı (Aa düğmesi, %LOCALAPPDATA%\\657\\ui-prefs.json)."
     },
     "cezahesap": {
-      "currentVersion": "3.0.6",
+      "currentVersion": "3.1.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
+      "releaseNotes": "Ortak font ve boyut ayarı (Aa düğmesi, %LOCALAPPDATA%\\657\\ui-prefs.json)."
     }
   },
   "announcements": [
