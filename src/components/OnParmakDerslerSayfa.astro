@@ -119,6 +119,7 @@ const jsonLd = [
       </aside>
 
       <!-- Sağ sütun: Odaklı İnteraktif Ders Alanı -->
+      <div class="dr-sag">
       <section class="panel dr-sahne" data-solid aria-label="İnteraktif ders alanı">
         <div class="dr-sahne__ust">
           <div class="dr-sahne__baslik">
@@ -155,34 +156,35 @@ const jsonLd = [
         <div class="dr-ipucu" data-d-ipucu></div>
         <div class="op-kb" data-d-kb aria-label="Parmak rehberli sanal klavye"></div>
       </section>
-    </div>
 
-    <!-- Birikmiş Parmak & Tuş Gelişim Analizi (Geniş Perspektif) -->
-    <section class="panel dr-analiz" data-d-analiz data-solid aria-label="Parmak ve tuş gelişim analizi">
-      <div class="op-ph">
-        <span>📊 Geniş Perspektif: Parmak &amp; Tuş Gelişim Analizi</span>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <small data-d-analiz-duzen>F Klavye</small>
-          <button type="button" class="op-kb-btn" data-d-zayif-pratik hidden>🎯 Zayıf Tuşlarla Pratik Yap</button>
-        </div>
-      </div>
-      <div class="dr-analiz__ic">
-        <div class="dr-analiz__ozet" data-d-analiz-ozet></div>
-        <div class="dr-analiz__yorum" data-d-analiz-yorum></div>
-        <div class="dr-analiz__grid">
-          <div class="dr-analiz__blok">
-            <h3>Parmak Hız &amp; İsabet Haritası</h3>
-            <p class="dr-analiz__alt">Her parmağınızın ortalama tepki süresi (ms) ve doğruluk oranı. Yavaş parmaklar üstte vurgulanır.</p>
-            <div class="dr-parmak-liste" data-d-parmak-liste></div>
-          </div>
-          <div class="dr-analiz__blok">
-            <h3>Geliştirilmesi Gereken Tuşlar</h3>
-            <p class="dr-analiz__alt">En çok hata yaptığınız veya en yavaş bastığınız tuşlar ve sorumlu parmakları.</p>
-            <div class="dr-tus-liste" data-d-tus-liste></div>
+      <!-- Birikmiş Parmak & Tuş Gelişim Analizi (Geniş Perspektif) -->
+      <section class="panel dr-analiz" data-d-analiz data-solid aria-label="Parmak ve tuş gelişim analizi">
+        <div class="op-ph">
+          <span>📊 Geniş Perspektif: Parmak &amp; Tuş Gelişim Analizi</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <small data-d-analiz-duzen>F Klavye</small>
+            <button type="button" class="op-kb-btn" data-d-zayif-pratik hidden>🎯 Zayıf Tuşlarla Pratik Yap</button>
           </div>
         </div>
+        <div class="dr-analiz__ic">
+          <div class="dr-analiz__ozet" data-d-analiz-ozet></div>
+          <div class="dr-analiz__yorum" data-d-analiz-yorum></div>
+          <div class="dr-analiz__grid">
+            <div class="dr-analiz__blok">
+              <h3>Parmak Hız &amp; İsabet Haritası</h3>
+              <p class="dr-analiz__alt">Her parmağınızın ortalama tepki süresi (ms) ve doğruluk oranı. Yavaş parmaklar üstte vurgulanır.</p>
+              <div class="dr-parmak-liste" data-d-parmak-liste></div>
+            </div>
+            <div class="dr-analiz__blok">
+              <h3>Geliştirilmesi Gereken Tuşlar</h3>
+              <p class="dr-analiz__alt">En çok hata yaptığınız veya en yavaş bastığınız tuşlar ve sorumlu parmakları.</p>
+              <div class="dr-tus-liste" data-d-tus-liste></div>
+            </div>
+          </div>
+        </div>
+      </section>
       </div>
-    </section>
+    </div>
 
     <details class="panel dr-bilgi">
       <summary>Bilimsel Dayanak: TS 2117 F Klavye &amp; TS 13771 E Klavye</summary>
@@ -203,6 +205,7 @@ const jsonLd = [
 .dr-grid{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:18px;align-items:start;}
 .dr-grid>*{min-width:0;}
 .dr-sol{display:grid;gap:14px;}
+.dr-sag{display:grid;gap:14px;min-width:0;}
 
 .dr-ozet__ic{padding:14px 16px;display:grid;gap:10px;}
 .dr-ozet__sayilar{display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--op-muted);}
