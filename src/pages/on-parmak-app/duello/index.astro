@@ -46,8 +46,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
               <input id="duName" type="text" maxlength="24" placeholder="Adınız veya rumuz" />
             </div>
             <div class="op-alan du-field">
-              <label>Avatar</label>
+              <label>Avatar ve Renk</label>
               <div class="du-avatars" id="duAvatars"></div>
+              <div class="du-colors" id="duColors"></div>
             </div>
           </div>
 
@@ -310,9 +311,27 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-field input, .du-field select, .du-body .op-alan select, .du-body .op-alan input, .du-body .op-alan textarea { width: 100%; box-sizing: border-box; }
   .du-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
   .du-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-  .du-avatars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
-  .du-av { height: 34px; width: 100%; border-radius: 6px; border: 1px solid var(--op-line); background: var(--color-paper-3); cursor: pointer; font-size: 17px; display: grid; place-items: center; padding: 0; }
-  .du-av.active { border-color: var(--op-accent); background: var(--op-tint); }
+  .du-avatars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+  .du-av {
+    aspect-ratio: 1 / 1; width: 100%; border-radius: 8px;
+    border: 2px solid transparent; background: var(--color-paper-3);
+    cursor: pointer; font-size: 18px; line-height: 1; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 110ms ease, border-color 110ms ease;
+  }
+  .du-av:hover { transform: scale(1.06); border-color: var(--op-accent); }
+  .du-av.active { border-color: var(--op-ink); background: var(--du-av-bg, #1389B8); }
+  .du-colors { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+  .du-color {
+    width: 20px; height: 20px; border-radius: 999px;
+    border: 2px solid transparent; cursor: pointer; padding: 0;
+  }
+  .du-color.active { border-color: var(--op-ink); transform: scale(1.12); }
+  .du-av-badge {
+    width: 26px; height: 26px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; line-height: 1; vertical-align: middle; flex-shrink: 0;
+  }
   .du-checks { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--op-ink); padding-top: 4px; }
   .du-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   .du-muted { color: var(--op-muted); font-size: 13px; margin: 0; }
@@ -353,29 +372,57 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </style>
 
 <script>
-  const AVATARS = ['👨🏻‍💼', '👩🏻‍💼', '👨🏽‍💻', '👩🏼‍💻', '🧑🏻‍⚖️', '👩🏻‍⚖️', '🧔🏻', '👩🏻'];
+  const AVATARS = [
+    '👨🏻‍💼', '👩🏻‍💼', '👨🏽‍💻', '👩🏼‍💻', '🧑🏻‍⚖️', '👩🏻‍⚖️', '🧔🏻', '👩🏻',
+    '👨🏼‍🎓', '👩🏽‍🎓', '👮🏻‍♂️', '👮🏻‍♀️', '🧑🏻‍🏫', '👩🏻‍🏫', '👴🏻', '👵🏻',
+  ];
+  const AV_COLORS = ['#1389B8', '#1A7F53', '#6D28D9', '#B45309', '#BE123C', '#334155'];
   const DUEL_API = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
     ? 'http://127.0.0.1:3025'
     : 'https://duello.657.com.tr';
 
   const savedProfile = (() => { try { return JSON.parse(localStorage.getItem('657:duello:profil') || '{}'); } catch { return {}; } })();
   let myAvatar = savedProfile.avatar || AVATARS[0];
+  let myColor = savedProfile.color || AV_COLORS[0];
   const nameEl = document.getElementById('duName') as HTMLInputElement;
   if (nameEl) nameEl.value = savedProfile.name || 'Misafir Kâtip';
 
+  const saveProfile = () => localStorage.setItem('657:duello:profil', JSON.stringify({ name: nameEl.value.trim(), avatar: myAvatar, color: myColor }));
+
   const avHost = document.getElementById('duAvatars')!;
-  AVATARS.forEach((a) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'du-av' + (a === myAvatar ? ' active' : '');
-    b.textContent = a;
-    b.addEventListener('click', () => {
-      myAvatar = a;
-      avHost.querySelectorAll('.du-av').forEach((x) => x.classList.toggle('active', x.textContent === a));
-      localStorage.setItem('657:duello:profil', JSON.stringify({ name: nameEl.value.trim(), avatar: myAvatar }));
+  const colHost = document.getElementById('duColors')!;
+
+  function renderAvatarPicker() {
+    avHost.style.setProperty('--du-av-bg', myColor);
+    avHost.innerHTML = '';
+    AVATARS.forEach((a) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'du-av' + (a === myAvatar ? ' active' : '');
+      b.textContent = a;
+      b.addEventListener('click', () => {
+        myAvatar = a;
+        saveProfile();
+        renderAvatarPicker();
+      });
+      avHost.appendChild(b);
     });
-    avHost.appendChild(b);
-  });
+    colHost.innerHTML = '';
+    AV_COLORS.forEach((c) => {
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'du-color' + (c === myColor ? ' active' : '');
+      sw.style.background = c;
+      sw.title = 'Avatar arka plan rengi';
+      sw.addEventListener('click', () => {
+        myColor = c;
+        saveProfile();
+        renderAvatarPicker();
+      });
+      colHost.appendChild(sw);
+    });
+  }
+  renderAvatarPicker();
 
   // Canlı sunucu yoksa yerel bot düello modu sorunsuz çalışır!
   let mode: 'local' | 'remote' = 'local';
