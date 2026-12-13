@@ -2,10 +2,10 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "3.3.3",
+      "currentVersion": "3.3.4",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
+      "releaseNotes": "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
     },
     "dikte": {
       "currentVersion": "1.2.4",
@@ -26,16 +26,16 @@
       "releaseNotes": "Tüm tarih gösterimleri ve Excel çıktıları gg/aa/yyyy biçimine alındı."
     },
     "kesinlesme": {
-      "currentVersion": "3.2.2",
+      "currentVersion": "3.2.3",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
+      "releaseNotes": "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
     },
     "cezahesap": {
-      "currentVersion": "3.0.5",
+      "currentVersion": "3.0.6",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Ardışık -1/6 indirimlerinde çelişkili TCK m. 61/5 sıra uyarısı giderildi."
+      "releaseNotes": "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
     }
   },
   "announcements": [
