@@ -138,7 +138,7 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
     </div>
     <form class="mev-atla-form" data-mev-atla-form>
      <label class="visually-hidden" for="mev-madde-no">Madde numarasına git</label>
-     <input id="mev-madde-no" type="text" inputmode="search" data-mev-madde-input placeholder="Md. atla (86, 188/3, 235/3-a)" autocomplete="off"/>
+     <input id="mev-madde-no" type="text" inputmode="search" data-mev-madde-input placeholder="Md. no (86, 188/3)" autocomplete="off"/>
      <button type="submit" class="btn btn--quiet btn--kucuk">Git</button>
     </form>
    </div>
@@ -172,12 +172,12 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
     </p>
    ))}
 
-   <div class="mev-vurgu-aciklama" aria-label="Metin vurgu renkleri">
-    {vurguTurleri.map(([tur, ad]) => <span class={`mev-v-ornek mev-v--${tur}`}>{ad}</span>)}
-   </div>
    <details class="mev-vurgu-ayar" data-mev-vurgu-ayar>
-    <summary>Vurgu ayarları</summary>
+    <summary>Vurgu renkleri ve ayarları</summary>
     <div class="mev-vurgu-ayar-ic">
+     <div class="mev-vurgu-aciklama" aria-label="Metin vurgu renkleri">
+      {vurguTurleri.map(([tur, ad]) => <span class={`mev-v-ornek mev-v--${tur}`}>{ad}</span>)}
+     </div>
      <label for="mev-vurgu-bicim">Vurgu biçimi</label>
      <select id="mev-vurgu-bicim" data-mev-vurgu-bicim-sec>
       <option value="dolgu">Hafif arka plan</option>
@@ -507,25 +507,27 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-ust-kutu--kucuk > :not(.mev-yuzen-tutamac) { display: none !important; }
  .mev-ust-kutu--kucuk { max-height: none; overflow: hidden; }
  @keyframes mev-yuz-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
- .mev-kanun-secici { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border-bottom: 1px solid var(--color-rule); }
- .mev-kanun-secici__sol { display: flex; align-items: center; gap: 8px; flex: 1 1 320px; min-inline-size: 0; }
+ .mev-kanun-secici { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 12px 16px; background: color-mix(in srgb, var(--color-paper-3) 60%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 80%, transparent); }
+ .mev-kanun-secici__sol { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; min-inline-size: 0; }
+ .mev-kanun-secici__sol :global(.secim) { flex: 1 1 auto; width: 100%; max-width: 560px; font-weight: 400; }
+ .mev-kanun-secici__sol :global(.secim__giris) { font-size: var(--text-sm); font-weight: 400; min-height: 38px; }
  .mev-kanun-etiket { font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); white-space: nowrap; }
- .mev-kanun-sec { min-height: 38px; width: 100%; max-width: 100%; min-inline-size: 0; padding: 6px 10px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: var(--text-xs); }
+ .mev-kanun-sec { min-height: 38px; width: 100%; max-width: 100%; min-inline-size: 0; padding: 6px 10px; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-paper-2); color: var(--color-ink); font: inherit; font-size: var(--text-sm); }
  .mev-hizli-kanunlar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
  .mev-hizli-eylem { min-height: 0; height: auto; padding: 5px 10px; font-size: var(--text-xs); line-height: 1.55; border-radius: var(--radius-pill); display: inline-flex; align-items: center; }
  .mev-kanun-tab { display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 10px; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-xs); text-decoration: none; white-space: nowrap; }
- .mev-kanun-tab:hover { border-color: var(--color-muted); color: var(--color-ink); }
- .mev-kanun-tab.is-active { background: var(--color-banner); border-color: var(--color-banner); color: var(--color-on-dark); }
- .mev-arac-cubugu { display: grid; gap: var(--space-sm); padding: var(--space-md); }
- .mev-arama-grup { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; }
- .mev-input-kap { display: flex; align-items: center; gap: 8px; padding-inline: 12px; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); min-height: 42px; }
- .mev-input-kap input { width: 100%; border: 0; background: transparent; color: var(--color-ink); font: inherit; outline: none; min-height: 38px; padding: 0; }
+ .mev-kanun-tab:hover { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-rule)); color: var(--color-accent-text); }
+ .mev-kanun-tab.is-active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+ .mev-arac-cubugu { display: grid; gap: 10px; padding: 12px 16px; }
+ .mev-arama-grup { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+ .mev-input-kap { display: flex; align-items: center; gap: 8px; padding-inline: 12px; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); min-height: 40px; }
+ .mev-input-kap input { width: 100%; border: 0; background: transparent; color: var(--color-ink); font: inherit; outline: none; min-height: 36px; padding: 0; }
  .mev-atla-form { display: flex; align-items: center; gap: 6px; }
- .mev-atla-form input { width: 132px; min-height: 42px; }
+ .mev-atla-form input { width: 158px; min-height: 40px; font-size: var(--text-xs); }
  .mev-filtreler { display: flex; flex-wrap: wrap; gap: 6px; }
- .mev-filtre { cursor: pointer; min-height: 34px; padding-inline: 10px; }
+ .mev-filtre { cursor: pointer; min-height: 32px; padding-inline: 10px; font-size: var(--text-xs); }
  .mev-filtre[hidden], .mev-bolumler[hidden] { display: none; }
- .mev-filtre.is-active { background: var(--color-ink); color: var(--color-paper-2); border-color: var(--color-ink); }
+ .mev-filtre.is-active { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
  .mev-tam-liste { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--color-warning) 32%, transparent); border-radius: var(--radius-entry); background: var(--color-warning-soft); font-size: var(--text-xs); color: var(--color-ink-2); }
  .mev-tam-liste[hidden] { display: none; }
  .mev-tam-liste__metin { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -541,7 +543,9 @@ for (const [kNo, mId, kKisa] of cekirdekAtiflar) {
  .mev-vurgu-satir { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); }
  .mev-vurgu-satir label { display: flex; align-items: center; gap: 6px; min-block-size: 44px; }
  .mev-vurgu-satir input[type='color'] { inline-size: 44px; block-size: 40px; padding: 4px; cursor: pointer; }
- .mev-offline-serit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); }
+ .mev-offline-serit { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 10px 16px; background: color-mix(in srgb, var(--color-paper-3) 55%, transparent); border-top: 1px solid color-mix(in srgb, var(--color-rule) 80%, transparent); font-size: var(--text-xs); }
+ .mev-offline-serit__eylem { flex: none; }
+ @media (max-width: 680px) { .mev-offline-serit { flex-wrap: wrap; } }
  .mev-offline-serit__metin { display: grid; gap: 2px; color: var(--color-ink-2); }
  .mev-offline-serit__metin strong { color: var(--color-ink); font-size: var(--text-sm); }
  .mev-durum { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }

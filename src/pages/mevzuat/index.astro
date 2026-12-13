@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import MevzuatOkuyucu from '../../components/MevzuatOkuyucu.astro';
-import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
 import { ayarlar } from '../../lib/settings';
 import { kanunGetir, mevzuatKatalogu } from '../../lib/mevzuat';
 
@@ -32,15 +31,18 @@ const jsonLd = [
   },
 ];
 ---
-<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={['ceza kanunları mevzuat', 'seri muhakeme basit yargılama uzlaşma', 'çevrimdışı ceza mevzuatı']} sayacIcerikte>
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd} keywords={['ceza kanunları mevzuat', 'seri muhakeme basit yargılama uzlaşma', 'çevrimdışı ceza mevzuatı']}>
  <header class="portal-sayfa-basligi">
   <div class="container">
    <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#kaynak">Sınav ve kaynak</a><span aria-hidden="true">/</span><span aria-current="page">Mini Mevzuat</span></nav>
    <div class="portal-sayfa-basligi__satir">
     <div class="dir__head">
      <h1>Ceza Mevzuatı Okuyucu</h1>
-     <p>Klasik CezaKanunlari.chm düzeninde güncellenmiş <strong>{mevzuatKatalogu.kanunlar.length} temel kanun</strong> ({toplamMadde.toLocaleString('tr-TR')} madde): seri muhakeme (⚡), basit yargılama (⚖), uzlaşma (🤝) ve önödeme (💳) işaretleriyle.</p>
-     <SayfaOkunmaRozeti path={path} icerde/>
+     <p>Güncel temel ceza kanunları; seri muhakeme, basit yargılama, uzlaşma ve önödeme işaretleriyle.</p>
+    </div>
+    <div class="portal-sayfa-basligi__eylem">
+     <span class="chip num">{mevzuatKatalogu.kanunlar.length} kanun · {toplamMadde.toLocaleString('tr-TR')} madde</span>
+     <a class="btn btn--quiet btn--kucuk" href="/dosyalar/657-ceza-mevzuati.html" download="657-ceza-mevzuati.html">Çevrimdışı HTML</a>
     </div>
    </div>
   </div>
