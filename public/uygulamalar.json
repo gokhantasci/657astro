@@ -20,10 +20,10 @@
       "releaseNotes": "657.com.tr canlı RSS haber şeridi (marquee), günde bir kez site açılış standardı ve otomatik güncelleme."
     },
     "terficetveli": {
-      "currentVersion": "1.1.2",
+      "currentVersion": "1.1.3",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Günde bir kez 657.com.tr açılış standardı, canlı haber şeridi ve otomatik güncelleme."
+      "releaseNotes": "CAS koyu/açık tema, canlı 657.com.tr RSS haber şeridi, günde bir kez site açılışı ve otomatik güncelleme."
     },
     "kesinlesme": {
       "currentVersion": "2.0.0",
@@ -45,7 +45,10 @@
       "body": "<p>Ceza Hesap, temel cezaya oran, indirim ve artırım uygulayıp güne ve paraya çevirir. Tek exe olarak indirebilirsiniz.</p>",
       "linkUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/",
       "date": "2026-12-04",
-      "apps": ["cezahesap", "all"]
+      "apps": [
+        "cezahesap",
+        "all"
+      ]
     },
     {
       "id": "ann-2026-006",
@@ -53,7 +56,10 @@
       "body": "<p>Güncel tebligat, elektronik tebligat, e yazışma ve KEP ücretleri ile 1 Ekim 2026 posta ücreti (300 TL) yenilendi. Uygulama açılışta yeni sürümü size bildirir.</p>",
       "linkUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/",
       "date": "2026-12-04",
-      "apps": ["yargilamagideri", "all"]
+      "apps": [
+        "yargilamagideri",
+        "all"
+      ]
     },
     {
       "id": "ann-2026-005",
@@ -61,16 +67,22 @@
       "body": "<p>Excel çıktısı resmî şablonla birebir, dolu ve biçimli hazırlanıyor. 2. ve 3. adımdaki bilgiler bir sonraki açılışta hazır geliyor.</p>",
       "linkUrl": "https://657.com.tr/terfi-cetveli-sihirbazi-masaustu-uygulamasi/",
       "date": "2026-12-04",
-      "apps": ["terficetveli", "all"]
+      "apps": [
+        "terficetveli",
+        "all"
+      ]
     },
-        {
+    {
       "id": "ann-2026-004",
       "title": "Kesinleşme Hesapla v2.0.0 yayınlandı",
       "body": "<p>Görünüm iyileştirmeleri gerçekleştirildi</p>",
       "imageUrl": "https://657.com.tr/wp-content/uploads/2025/12/cropped-955f9e39-1519-4db8-8fd2-8ce9d1ed58d9.png",
       "linkUrl": "https://657.com.tr/kesinlesme-hesaplama-uygulamasi-guncellendi/",
       "date": "2026-04-05",
-      "apps": ["kesinlesme", "all"]
+      "apps": [
+        "kesinlesme",
+        "all"
+      ]
     },
     {
       "id": "ann-2026-003",
@@ -79,7 +91,10 @@
       "imageUrl": "https://657.com.tr/wp-content/uploads/2025/12/cropped-955f9e39-1519-4db8-8fd2-8ce9d1ed58d9.png",
       "linkUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/",
       "date": "2026-04-04",
-      "apps": ["yargilamagideri", "all"]
+      "apps": [
+        "yargilamagideri",
+        "all"
+      ]
     },
     {
       "id": "ann-2026-001",
@@ -87,7 +102,9 @@
       "body": "<p>Çeşitli hata düzeltmeleri ve performans iyileştirmeleri yapıldı. Duruşma modu yeniden tasarlandı, bağlantı kodu küçük harfle de girilebilir hale geldi.</p>",
       "linkUrl": "https://dikte.657.com.tr/",
       "date": "2026-03-31",
-      "apps": ["dikte"]
+      "apps": [
+        "dikte"
+      ]
     }
   ]
 }
