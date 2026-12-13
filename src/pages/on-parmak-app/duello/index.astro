@@ -452,6 +452,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-timer-row strong { color: var(--op-ink); font-variant-numeric: tabular-nums; }
   .du-root .du-prompt-wrap { display: grid; gap: 10px; }
   .du-root .du-prompt {
+    position: relative;
     height: clamp(160px, 26vh, 230px); overflow-y: auto; scroll-behavior: smooth;
     padding: 16px 20px; border: 2px solid var(--op-line); border-radius: 8px;
     background: var(--op-panel); color: var(--op-ink);
@@ -1242,8 +1243,11 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     promptEl.innerHTML = html;
     const curEl = promptEl.querySelector('.cur') as HTMLElement | null;
     if (curEl) {
-      const targetTop = curEl.offsetTop - promptEl.clientHeight / 2 + curEl.offsetHeight / 2;
-      promptEl.scrollTop = Math.max(0, targetTop);
+      const top = curEl.offsetTop;
+      const h = promptEl.clientHeight;
+      if (top < promptEl.scrollTop + 16 || top > promptEl.scrollTop + h - 56) {
+        promptEl.scrollTop = Math.max(0, top - 40);
+      }
     }
     const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
     if (!me) return;
