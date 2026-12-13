@@ -1377,9 +1377,12 @@ if (mevzuatKok) {
     const satirIciMaddeRe =
       /\b(?:Ek\s+|Geçici\s+|Mükerrer\s+)?(?:MADDE|Madde)\s*\d+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü]+)?\s*[-–—:.)]/i;
 
-    const baslikAdayi = (metin: string): boolean => {
+    const bolumRe = /^(?:(?:BİRİNCİ|İKİNCİ|ÜÇÜNCÜ|DÖRDÜNCÜ|BEŞİNCİ|ALTINCI|YEDİNCİ|SEKİZİNCİ|DOKUZUNCU|ONUNCU|ONBİRİNCİ|ONİKİNCİ)\s+(?:BÖLÜM|KISIM|KİTAP)|(?:BÖLÜM|KISIM|KİTAP)\s*[:：–-]\s*(?:\d+|[IVXLCDM]+))(?:\s*[:：–-]\s*(.*))?$/iu;
+
+    const baslikAdayi = (metin: string, sonrakiMaddeMi = false): boolean => {
       if (metin.length < 3 || metin.length > 200) return false;
-      if (/[.:;]$/.test(metin)) return false;
+      if (/[.;]$/.test(metin)) return false;
+      if (/:$/.test(metin) && !sonrakiMaddeMi) return false;
       if (/^[\(\[]/.test(metin)) return false;
       if (/^[a-zçğıöşü]\)/i.test(metin)) return false;
       if (!/[a-zçğıöşü]/.test(metin)) return false; // tamamı büyük harf: bölüm başlığı
@@ -1433,15 +1436,23 @@ if (mevzuatKok) {
     const bolumler: MevzuatKanun['bolumler'] = [];
     let kapsam = '';
     let bekleyenBolum = '';
+    let bekleyenBolumAlt = '';
     let cur: MevzuatMadde | null = null;
     let bekleyenBaslik = '';
 
     for (let i = 0; i < bloklar.length; i++) {
       const blok = bloklar[i];
       let metin = blok.metin;
-      if (/^(?:BİRİNCİ|İKİNCİ|ÜÇÜNCÜ|DÖRDÜNCÜ|BEŞİNCİ|ALTINCI|YEDİNCİ|SEKİZİNCİ|DOKUZUNCU|ONUNCU)(?:\s+(?:BÖLÜM|KISIM|KİTAP))/u.test(metin.toLocaleUpperCase('tr-TR'))) {
+      const bm = bolumRe.exec(metin.toLocaleUpperCase('tr-TR'));
+      if (bm && metin.length <= 140) {
         bekleyenBolum = metin;
+        bekleyenBolumAlt = '';
         bekleyenBaslik = '';
+        continue;
+      }
+      if (bekleyenBolum && !bekleyenBolumAlt && !maddeRe.test(metin) && !satirIciMaddeRe.test(metin)
+        && metin.length >= 3 && metin.length <= 120 && !/[.:;]$/.test(metin) && !/^[\(\[]/.test(metin)) {
+        bekleyenBolumAlt = metin;
         continue;
       }
 
@@ -1451,7 +1462,7 @@ if (mevzuatKok) {
         if (yer > 0) {
           const onek = metin.slice(0, yer).trim();
           metin = metin.slice(yer).trim();
-          if (baslikAdayi(onek)) bekleyenBaslik = onek;
+          if (baslikAdayi(onek, true)) bekleyenBaslik = onek.replace(/:$/, '').trim();
           else if (cur) cur.fikralar.push(onek);
         }
       }
@@ -1464,9 +1475,10 @@ if (mevzuatKok) {
         const ekMi = /ek|geçici|mükerrer/i.test(prefix);
         const id = (ekMi ? (/geçici/i.test(prefix) ? 'gecici' : 'ek') : 'm') + mNo.toLowerCase().replace(/\//g, '');
         if (bekleyenBolum) {
-          kapsam = bekleyenBolum;
-          bolumler.push({ duzey: 'Bölüm', ad: kapsam, alt: '', hedefId: id });
+          kapsam = bekleyenBolumAlt ? `${bekleyenBolum} · ${bekleyenBolumAlt}` : bekleyenBolum;
+          bolumler.push({ duzey: /kısım/i.test(bekleyenBolum) ? 'Kısım' : (/kitap/i.test(bekleyenBolum) ? 'Kitap' : 'Bölüm'), ad: bekleyenBolum, alt: bekleyenBolumAlt, hedefId: id });
           bekleyenBolum = '';
+          bekleyenBolumAlt = '';
         }
         const maddeAdi = ekMi ? `${prefix.replace(/\s+Madde$/i, '').trim()} Madde ${mNo}` : `Madde ${mNo}`;
         cur = {
@@ -1483,8 +1495,8 @@ if (mevzuatKok) {
       }
 
       const sonrakiMadde = i + 1 < bloklar.length && maddeRe.test(bloklar[i + 1].metin);
-      if (sonrakiMadde && baslikAdayi(metin) && metin !== belgeAdi) {
-        bekleyenBaslik = metin;
+      if (sonrakiMadde && baslikAdayi(metin, true) && metin !== belgeAdi) {
+        bekleyenBaslik = metin.replace(/:$/, '').trim();
       } else if (cur) {
         cur.fikralar.push(metin);
       }
