@@ -89,7 +89,7 @@ if (root) {
   }
 
   function turEtiketi(tur?: string) {
-    return tur === 'hiz' ? 'Hız Testi' : tur === 'sinav' ? 'Sınav' : 'Çalışma';
+    return tur === 'duello' ? 'Düello' : tur === 'hiz' ? 'Hız Testi' : tur === 'sinav' ? 'Sınav' : 'Çalışma';
   }
 
   function fmtSure(sn: number) {
@@ -109,7 +109,9 @@ if (root) {
         ? r.basarili
           ? '<span class="op-g-chip op-g-chip--ok">✓ Barajı Geçti</span>'
           : '<span class="op-g-chip op-g-chip--bad">✕ Baraj Altı</span>'
-        : '<span class="op-g-chip">Tamamlandı</span>';
+        : r.tur === 'duello'
+          ? `<span class="op-g-chip ${r.basarili ? 'op-g-chip--ok' : ''}">⚔️ ${esc(r.yontem || 'Düello')}</span>`
+          : '<span class="op-g-chip">Tamamlandı</span>';
 
     const metrikler = isHiz
       ? `

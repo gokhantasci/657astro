@@ -1268,9 +1268,64 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   }
   document.getElementById('rmInput')?.addEventListener('input', (e) => renderPrompt((e.target as HTMLTextAreaElement).value));
 
+  let savedHistoryKey = '';
+  function saveDuelToHistory(sorted: Player[]) {
+    if (!room) return;
+    const key = `${room.code}_${room.startedAt || 'local'}`;
+    if (savedHistoryKey === key) return;
+    savedHistoryKey = key;
+
+    const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
+    if (!me) return;
+    const rank = sorted.findIndex((p: Player) => p.id === me.id) + 1;
+    const typed = ((document.getElementById('rmInput') as HTMLTextAreaElement | null)?.value || '').trim();
+    const expWords = String(room.text || '').trim().split(/\s+/).filter(Boolean);
+    const gotWords = typed ? typed.split(/\s+/).filter(Boolean) : [];
+    const hataliKelimeler: { beklenen: string; yazilan: string }[] = [];
+    let dogruKelime = 0;
+    for (let i = 0; i < gotWords.length; i++) {
+      const bek = expWords[i] || '';
+      const yaz = gotWords[i];
+      if (bek && yaz === bek) dogruKelime++;
+      else if (bek && hataliKelimeler.length < 40) hataliKelimeler.push({ beklenen: bek, yazilan: yaz });
+    }
+    const kbRaw = String(room.layout || 'f').toLowerCase();
+    const klavye = (kbRaw === 'q' || kbRaw === 'e') ? kbRaw : 'f';
+    const record = {
+      tarih: new Date().toISOString(),
+      grup: 'Canlı Düello',
+      grupId: 'duello',
+      metin: `${room.title} (${room.code})`,
+      sure: Number(room.durationSec) || 180,
+      net: Math.max(0, dogruKelime - hataliKelimeler.length),
+      dogru: dogruKelime,
+      hatali: Math.max(me.errors || 0, hataliKelimeler.length),
+      atlanan: Math.max(0, expWords.length - gotWords.length),
+      dks: me.wpm || 0,
+      dogruluk: me.acc ?? 100,
+      rawWpm: me.rawWpm || me.wpm || 0,
+      cpm: Math.round((me.rawWpm || me.wpm || 0) * 5),
+      dogruKrk: Math.max(0, typed.length - (me.errors || 0)),
+      hataliKrk: me.errors || 0,
+      basarili: rank === 1,
+      klavye,
+      stil: 'klasik',
+      tur: 'duello',
+      imla: room.punctuation ? 'imlali' : 'imlasiz',
+      yontem: `${rank}. sıra / ${sorted.length} oyuncu`,
+      hataliKelimeler,
+    };
+    try {
+      const list = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
+      list.unshift(record);
+      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(list.slice(0, 200)));
+    } catch {}
+  }
+
   function renderResults() {
     if (!room) return;
     const sorted = [...room.players].sort((a: Player, b: Player) => b.wpm - a.wpm);
+    saveDuelToHistory(sorted);
     document.getElementById('rmResultBody')!.innerHTML = sorted.map((p: Player, i: number) => `
       <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
     renderPlayback(0);
