@@ -9,7 +9,7 @@ interface TickerItem {
   dis: boolean;
 }
 
-const yazilar = await getCollection('yazilar', (y) => !y.data.draft);
+const yazilar = await getCollection('yazilar', (y) => !y.data.taslak);
 const sonYazilar = [...yazilar]
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .slice(0, 8)
