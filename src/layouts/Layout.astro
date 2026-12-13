@@ -19,6 +19,7 @@ import '../styles/arayuz.css';
 import '../styles/hatirlatma.css';
 import Icon from '../components/Icon.astro';
 import SayfaOkunmaRozeti from '../components/SayfaOkunmaRozeti.astro';
+import HaberSeridi from '../components/HaberSeridi.astro';
 import {metaBaslik} from '../lib/seo-baslik';
 import HesaplamaSayaci from '../components/HesaplamaSayaci.astro';
 import {ARAC_SAYACLARI} from '../lib/hesaplama-sayaclari';
@@ -244,6 +245,7 @@ const ld = [
     <script type="application/json" data-sayac-veri set:html={JSON.stringify(sayaclar)}/>
    </aside>
   )}
+  <HaberSeridi/>
 
   <main id="main" data-paylas-kok={paylasimKoku&&yerelYol(paylasimKoku)}>
    <slot/>

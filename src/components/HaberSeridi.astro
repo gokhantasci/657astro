@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+import { kurumHaberleri } from '../lib/kurum-haberleri';
+import { okunma } from '../lib/okunma';
+
+interface TickerItem {
+  tur: 'son' | 'populer';
+  baslik: string;
+  url: string;
+  dis: boolean;
+}
+
+const yazilar = await getCollection('yazilar', (y) => !y.data.draft);
+const sonYazilar = [...yazilar]
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 4)
+  .map((y): TickerItem => ({
+    tur: 'son',
+    baslik: y.data.title,
+    url: `/${y.id}/`,
+    dis: false,
+  }));
+
+const sonKurum = kurumHaberleri.slice(0, 4).map((h): TickerItem => ({
+  tur: 'son',
+  baslik: h.title,
+  url: h.url,
+  dis: /^https?:\/\//i.test(h.url),
+}));
+
+const enCok = [...yazilar]
+  .map((y) => ({ y, sayi: okunma(`/${y.id}/`) }))
+  .filter((x) => x.sayi > 0)
+  .sort((a, b) => b.sayi - a.sayi)
+  .slice(0, 5)
+  .map(({ y }): TickerItem => ({
+    tur: 'populer',
+    baslik: y.data.title,
+    url: `/${y.id}/`,
+    dis: false,
+  }));
+
+const items: TickerItem[] = [...sonYazilar, ...sonKurum, ...enCok];
+---
+
+{items.length > 0 && (
+  <div class="haber-serit" role="region" aria-label="Son haberler ve en çok okunanlar">
+    <div class="container haber-serit__ic">
+      <div class="haber-serit__etiketler" aria-hidden="true">
+        <span class="haber-serit__rozet haber-serit__rozet--son">Son</span>
+        <span class="haber-serit__rozet haber-serit__rozet--cok">Çok okunan</span>
+      </div>
+      <div class="haber-serit__viewport">
+        <div class="haber-serit__track">
+          {[0, 1].map((copy) => (
+            <div class="haber-serit__grup" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {items.map((item) => (
+                <a
+                  class={`haber-serit__oge haber-serit__oge--${item.tur}`}
+                  href={item.url}
+                  target={item.dis ? '_blank' : undefined}
+                  rel={item.dis ? 'noopener noreferrer' : undefined}
+                  tabindex={copy === 1 ? -1 : undefined}
+                >
+                  <span class="haber-serit__nokta" aria-hidden="true"></span>
+                  <span>{item.baslik}</span>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .haber-serit {
+    border-bottom: 1px solid var(--cizgi, rgba(15, 23, 42, 0.08));
+    background: color-mix(in srgb, var(--yuzey, #ffffff) 92%, transparent);
+    backdrop-filter: blur(8px);
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+  :global(html[data-theme="dark"]) .haber-serit,
+  :global(html.dark) .haber-serit {
+    background: color-mix(in srgb, #181c24 92%, transparent);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .haber-serit__ic {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    padding-block: 4px;
+    overflow: hidden;
+  }
+  .haber-serit__etiketler {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .haber-serit__rozet {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .haber-serit__rozet--son {
+    background: rgba(190, 18, 60, 0.12);
+    color: #be123c;
+  }
+  .haber-serit__rozet--cok {
+    background: rgba(15, 123, 166, 0.12);
+    color: #0f7ba6;
+  }
+  :global(html[data-theme="dark"]) .haber-serit__rozet--son,
+  :global(html.dark) .haber-serit__rozet--son {
+    background: rgba(244, 63, 94, 0.18);
+    color: #fda4af;
+  }
+  :global(html[data-theme="dark"]) .haber-serit__rozet--cok,
+  :global(html.dark) .haber-serit__rozet--cok {
+    background: rgba(88, 199, 243, 0.16);
+    color: #7ad5f7;
+  }
+  .haber-serit__viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  }
+  .haber-serit__track {
+    display: flex;
+    width: max-content;
+    animation: haberSeritKay 70s linear infinite;
+  }
+  .haber-serit:hover .haber-serit__track,
+  .haber-serit:focus-within .haber-serit__track {
+    animation-play-state: paused;
+  }
+  .haber-serit__grup {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-right: 24px;
+  }
+  .haber-serit__oge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--metin-2, #475569);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  :global(html[data-theme="dark"]) .haber-serit__oge,
+  :global(html.dark) .haber-serit__oge {
+    color: #cbd5e1;
+  }
+  .haber-serit__oge:hover {
+    color: var(--vurgu, #be123c);
+    text-decoration: underline;
+  }
+  .haber-serit__nokta {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    flex: 0 0 auto;
+    background: #be123c;
+  }
+  .haber-serit__oge--populer .haber-serit__nokta {
+    background: #0f7ba6;
+  }
+  :global(html[data-theme="dark"]) .haber-serit__oge--populer .haber-serit__nokta,
+  :global(html.dark) .haber-serit__oge--populer .haber-serit__nokta {
+    background: #58c7f3;
+  }
+  @keyframes haberSeritKay {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .haber-serit__track {
+      animation: none;
+    }
+    .haber-serit__viewport {
+      overflow-x: auto;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .haber-serit__rozet--cok {
+      display: none;
+    }
+  }
+</style>
