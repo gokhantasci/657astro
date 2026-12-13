@@ -67,6 +67,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             <div class="op-alan">
               <label for="duMax">Kişi Sayısı</label>
               <select id="duMax">
+                <option value="0">Sınırsız (∞)</option>
                 <option value="2">2 kişi</option>
                 <option value="4">4 kişi</option>
                 <option value="6" selected>6 kişi</option>
@@ -124,8 +125,15 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             </div>
           </div>
 
-          <div class="op-alan">
-            <label for="duText">Düello Metni</label>
+          <div class="op-alan du-field">
+            <div class="du-label-row">
+              <label for="duText">Düello Metni</label>
+              <button type="button" class="btn btn--quiet btn--kucuk" id="duTextRand" style="padding:2px 8px;font-size:11.5px">🎲 Rastgele Metin</button>
+            </div>
+            <div class="du-row2">
+              <select id="duTextGroup"><option value="">Sistem metinleri yükleniyor…</option></select>
+              <select id="duTextPick"><option value="">Önce grup seçin</option></select>
+            </div>
             <textarea id="duText" rows="3">Adalet hizmetlerinin etkin, hızlı ve güvenilir biçimde yürütülmesinde zabıt kâtiplerinin görev ve sorumluluğu büyük önem taşır. Doğru parmak yerleşimi ve düzenli çalışma sayesinde hem yazım hızı artar hem de hata oranı belirgin şekilde düşer. Sınav esnasında odaklanmak, metni dikkatle okumak ve ritmi korumak başarının en önemli anahtarıdır.</textarea>
           </div>
 
@@ -171,6 +179,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <div>
             <strong id="rmTitle">Düello Odası</strong>
             <span class="du-code" id="rmCode">------</span>
+            <span class="du-players-badge" id="rmPlayersBadge">👥 1 / 6 kişi</span>
             <button type="button" class="btn btn--quiet btn--kucuk" id="rmShareBtn" style="margin-left:6px;padding:3px 9px;font-size:11.5px" title="Oda davet bağlantısını kopyala">🔗 Linki Kopyala</button>
             <span class="du-lock" id="rmPinBadge" hidden>🔒 PIN Korumalı</span>
           </div>
@@ -229,8 +238,15 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                 <label><input type="checkbox" id="lsAutoStart" checked /> Dolunca otomatik başlat</label>
                 <label><input type="checkbox" id="lsShowLive" checked /> Anlık ilerlemeyi göster</label>
               </div>
-              <div class="op-alan">
-                <label for="lsText">Düello Metni</label>
+              <div class="op-alan du-field">
+                <div class="du-label-row">
+                  <label for="lsText">Düello Metni</label>
+                  <button type="button" class="btn btn--quiet btn--kucuk" id="lsTextRand" style="padding:2px 8px;font-size:11.5px">🎲 Rastgele Metin</button>
+                </div>
+                <div class="du-row2">
+                  <select id="lsTextGroup"><option value="">Metin grubu…</option></select>
+                  <select id="lsTextPick"><option value="">Önce grup seçin</option></select>
+                </div>
                 <textarea id="lsText" rows="3"></textarea>
               </div>
               <div>
@@ -371,6 +387,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-room-item small { color: var(--op-muted); font-size: 11.5px; display: block; }
   .du-root .du-room-item .du-join-card-btn { flex-shrink: 0; white-space: nowrap; }
   .du-root .du-code { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--op-tint); color: var(--op-accent); margin-left: 8px; }
+  .du-root .du-players-badge { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--color-paper-3); border: 1px solid var(--op-line); color: var(--op-ink); margin-left: 6px; white-space: nowrap; }
+  .du-root .du-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .du-root .du-label-row label { margin: 0 !important; font-size: 12px; font-weight: 600; color: var(--op-muted); }
   .du-root .du-lock { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); white-space: nowrap; }
   .du-root .du-status { font-size: 12px; font-weight: 600; color: var(--op-accent); }
   .du-root .du-host-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--op-line); }
@@ -458,6 +477,67 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
   const avBadge = (avatar: string, color?: string) =>
     `<span class="du-av-badge" style="background:${esc(color || '#1389B8')}">${esc(avatar || '👤')}</span>`;
+  const fmtCap = (count: number, max: number) => max === 0 ? `${count} / ∞` : `${count}/${max}`;
+
+  // Sistemdeki metin arşivini yükle (klavye-metinleri.json)
+  let textArchive: { gruplar: any[]; metinler: string[] } | null = null;
+  let selectedTextTitle = 'Özel Metin';
+
+  function bindTextPicker(groupSelId: string, pickSelId: string, randBtnId: string, targetTaId: string) {
+    const gEl = document.getElementById(groupSelId) as HTMLSelectElement | null;
+    const pEl = document.getElementById(pickSelId) as HTMLSelectElement | null;
+    const rBtn = document.getElementById(randBtnId) as HTMLButtonElement | null;
+    const ta = document.getElementById(targetTaId) as HTMLTextAreaElement | null;
+    if (!gEl || !pEl || !ta || !textArchive) return;
+
+    gEl.innerHTML = textArchive.gruplar.map((g, i) => `<option value="${i}">${esc(g.baslik)} (${g.ogeler.length})</option>`).join('');
+    const fillItems = (gi: number) => {
+      const g = textArchive!.gruplar[gi];
+      if (!g) return;
+      pEl.innerHTML = g.ogeler.map((o: any) => `<option value="${o.t}">${esc(o.ad)} (${o.k} kel.)</option>`).join('');
+    };
+    const applyItem = (ti: number, label: string) => {
+      const raw = textArchive!.metinler[ti];
+      if (raw) { ta.value = raw; selectedTextTitle = label; }
+    };
+    fillItems(0);
+    gEl.addEventListener('change', () => {
+      const gi = Number(gEl.value) || 0;
+      fillItems(gi);
+      const first = textArchive!.gruplar[gi]?.ogeler?.[0];
+      if (first) applyItem(first.t, `${textArchive!.gruplar[gi].baslik} – ${first.ad}`);
+    });
+    pEl.addEventListener('change', () => {
+      const gi = Number(gEl.value) || 0;
+      const ti = Number(pEl.value) || 0;
+      const opt = pEl.selectedOptions[0]?.textContent || '';
+      applyItem(ti, `${textArchive!.gruplar[gi]?.baslik || ''} – ${opt}`);
+    });
+    rBtn?.addEventListener('click', () => {
+      const gi = Math.floor(Math.random() * textArchive!.gruplar.length);
+      const g = textArchive!.gruplar[gi];
+      const oi = Math.floor(Math.random() * g.ogeler.length);
+      const o = g.ogeler[oi];
+      gEl.value = String(gi);
+      fillItems(gi);
+      pEl.value = String(o.t);
+      applyItem(o.t, `${g.baslik} – ${o.ad}`);
+    });
+  }
+
+  fetch('/veri/klavye-metinleri.json')
+    .then((r) => r.json())
+    .then((data) => {
+      if (data && Array.isArray(data.gruplar) && Array.isArray(data.metinler)) {
+        textArchive = data;
+        bindTextPicker('duTextGroup', 'duTextPick', 'duTextRand', 'duText');
+        bindTextPicker('lsTextGroup', 'lsTextPick', 'lsTextRand', 'lsText');
+      }
+    })
+    .catch(() => {
+      const gEl = document.getElementById('duTextGroup');
+      if (gEl) gEl.innerHTML = '<option value="">Metin arşivi yüklenemedi</option>';
+    });
 
   // Canlı sunucu yoksa yerel bot düello modu sorunsuz çalışır!
   let mode: 'local' | 'remote' = 'local';
@@ -484,7 +564,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       hasPin: Boolean(srv.hasPin),
       status: srv.status,
       hostId: srv.hostId,
-      maxPlayers: s.maxPlayers || srv.maxPlayers || 6,
+      maxPlayers: s.maxPlayers === 0 ? 0 : (s.maxPlayers || srv.maxPlayers || 6),
       durationSec: s.durationSec || srv.durationSec || 180,
       waitSec: s.waitSec || 15,
       layout: s.layout || srv.layout || 'F',
@@ -598,7 +678,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <div class="du-room-item">
             <div class="du-room-meta">
               <strong>${esc(rm.title)} ${rm.hasPin ? '<span class="du-lock">🔒 PIN</span>' : ''}</strong>
-              <small>${esc(rm.code)} · ${rm.playerCount}/${rm.maxPlayers} kişi · ${esc(rm.layout)} · ${Math.round(rm.durationSec / 60)} dk</small>
+              <small>${esc(rm.code)} · 👥 ${fmtCap(rm.playerCount, rm.maxPlayers)} kişi · ${esc(rm.layout)} · ${Math.round(rm.durationSec / 60)} dk</small>
             </div>
             <button type="button" class="btn btn--primary btn--kucuk du-join-card-btn" data-join-code="${esc(rm.code)}" data-has-pin="${rm.hasPin ? '1' : '0'}">${rm.hasPin ? 'PIN ile Katıl' : 'Katıl →'}</button>
           </div>`).join('');
@@ -695,6 +775,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('rmTitle')!.textContent = room.title;
     document.getElementById('rmCode')!.textContent = room.code;
     document.getElementById('rmPinBadge')!.hidden = !(room.pin || room.hasPin);
+    const pb = document.getElementById('rmPlayersBadge');
+    if (pb) pb.textContent = room.maxPlayers === 0 ? `👥 ${room.players.length} / Sınırsız` : `👥 ${room.players.length} / ${room.maxPlayers} kişi`;
     document.getElementById('rmStatus')!.textContent = room.status === 'waiting' ? 'Bekleniyor' : room.status === 'countdown' ? `Başlıyor (${room.countdownLeft})` : room.status === 'racing' ? 'Yarış sürüyor' : 'Tamamlandı';
     document.getElementById('rmRaceBox')!.hidden = room.status !== 'racing';
     document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
@@ -738,6 +820,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         autoStart: (document.getElementById('duAutoStart') as HTMLInputElement).checked,
         showLive: (document.getElementById('duShowLive') as HTMLInputElement).checked,
         autoCloseSec: Number((document.getElementById('duAutoClose') as HTMLSelectElement).value),
+        textTitle: selectedTextTitle,
         text,
       },
     };
@@ -786,7 +869,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
   document.querySelectorAll('[data-bot]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      if (!room || room.status !== 'waiting' || room.players.length >= room.maxPlayers) return;
+      if (!room || room.status !== 'waiting' || (room.maxPlayers > 0 && room.players.length >= room.maxPlayers)) return;
       const tier = (btn as HTMLElement).dataset.bot!;
       if (isRemoteRoom) {
         try {
