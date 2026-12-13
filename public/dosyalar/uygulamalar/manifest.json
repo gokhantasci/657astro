@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T16:04:56Z",
+  "hubVersion": "1.0.0",
+  "hubUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe",
+  "hubSha256": "5754f60d07f403b08fd86dcd9d21174c1d8c25e5036217d58381d3242eb71515",
+  "hubBytes": 823296,
+  "apps": [
+    {
+      "id": "dikte-657-masaustu-uygulamasi",
+      "name": "Dikte 657",
+      "shortCode": "D",
+      "accent": "#0f7ba6",
+      "version": "1.2.4",
+      "fileName": "dikte.exe",
+      "url": "https://dikte.657.com.tr/downloads/dikte.exe",
+      "sha256": "b759b98eb7098a36f599d1b0a5337e11f97c2e05fbf99523319af500cbcf2593",
+      "bytes": 2126336,
+      "description": "Telefondan bilgisayara QR ve davet koduyla güvenli, anlık metin ve dikte aktarımı yapan hafif native Windows uygulaması. CAS koyu/açık tema, canlı 657 haber şeridi, otomatik güncelleme.",
+      "articleUrl": "https://657.com.tr/dikte-657-yeni-masaustu-uygulamasi/"
+    },
+    {
+      "id": "barkod-657-masaustu-uygulamasi",
+      "name": "Barkod 657",
+      "shortCode": "B",
+      "accent": "#be123c",
+      "version": "2.1.3",
+      "fileName": "barkod.exe",
+      "url": "https://barkod.657.com.tr/downloads/barkod.exe",
+      "sha256": "6c6899825caef436d27d2c75b1e9dd768e0b4e66731cb6de2a9c67432d14ead5",
+      "bytes": 2092032,
+      "description": "Telefon kamerasını anlık barkod okuyucuya çeviren hafif native Windows uygulaması. CAS koyu/açık tema, canlı sayaçlar, 657 haber şeridi, otomatik güncelleme.",
+      "articleUrl": "https://657.com.tr/barkod-657-yeni-masaustu-uygulamasi/"
+    },
+    {
+      "id": "terfi-cetveli-sihirbazi-masaustu-uygulamasi",
+      "name": "Terfi Cetveli Sihirbazı",
+      "shortCode": "T",
+      "accent": "#1a7f53",
+      "version": "1.1.5",
+      "fileName": "terfi-cetveli-sihirbazi.exe",
+      "url": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
+      "sha256": "161f7854d33f01961e405336a35df6729a587afe588e50210742a01bf4584149",
+      "bytes": 11380736,
+      "description": "Hâkimlerin yükselmelerine ilişkin iş cetvelini UYAP dosyalarıyla 12 adımda hazırlayan Windows uygulaması. CAS koyu/açık tema, canlı 657 haber şeridi, otomatik güncelleme.",
+      "articleUrl": "https://657.com.tr/terfi-cetveli-sihirbazi-masaustu-uygulamasi/"
+    },
+    {
+      "id": "yargilama-gideri-masaustu-uygulamasi",
+      "name": "Yargılama Gideri",
+      "shortCode": "Y",
+      "accent": "#6d28d9",
+      "version": "2.2.0",
+      "fileName": "yargilama-gideri.exe",
+      "url": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
+      "sha256": "aecd0153b237305aab2158a5fa0e6a3aa9351ddc999343cc20149738921ecd40",
+      "bytes": 6825472,
+      "description": "Güncel tebligat, elektronik tebligat, KEP, posta ve yargılama gideri tarifeleriyle çalışan Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
+      "articleUrl": "https://657.com.tr/yeni-yargilama-gideri-hesap-makinesi/"
+    },
+    {
+      "id": "kesinlesme-hesapla-masaustu-uygulamasi",
+      "name": "Kesinleşme Hesapla",
+      "shortCode": "K",
+      "accent": "#0e7490",
+      "version": "2.1.1",
+      "fileName": "kesinlesme.exe",
+      "url": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
+      "sha256": "f5cadd70bf79ac34dafaeb24a40ef87a08456f36a036184ac84b44e921902b65",
+      "bytes": 931328,
+      "description": "Resmî tatil ve adli tatil kontrollü kesinleşme tarihi hesaplayan Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
+      "articleUrl": "https://657.com.tr/kesinlesme-hesaplama-uygulamasi-guncellendi/"
+    },
+    {
+      "id": "ceza-hesap-masaustu-uygulamasi",
+      "name": "Ceza Hesap",
+      "shortCode": "C",
+      "accent": "#b45309",
+      "version": "2.1.1",
+      "fileName": "ceza-hesap.exe",
+      "url": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
+      "sha256": "ecc08ebab29397c9bfdd40ca60dc2ea39dc728110a99929f592b78ccfc5b8329",
+      "bytes": 2469888,
+      "description": "Temel cezaya oran, indirim ve artırım uygulayıp güne ve paraya çeviren Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
+      "articleUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/"
+    }
+  ]
+}
