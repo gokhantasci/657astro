@@ -26,6 +26,19 @@ const sonYazilar = (await getCollection('yazilar', (y) => !y.data.taslak))
 
 // Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 satır
 const sonDuyurular = kurumHaberleri.slice(0, 5);
+const kurumKisa = (ad?: string): string => {
+  if (!ad) return '';
+  const s = ad.trim();
+  if (/Bilirkişilik Bölge Kurulu$/i.test(s)) {
+    return `${s.replace(/\s*Bilirkişilik Bölge Kurulu$/i, '').trim()} BBK`;
+  }
+  if (s === s.toLocaleUpperCase('tr-TR')) {
+    return s
+      .toLocaleLowerCase('tr-TR')
+      .replace(/(^|\s)(\p{L})/gu, (_, p1, p2) => p1 + p2.toLocaleUpperCase('tr-TR'));
+  }
+  return s;
+};
 
 const jsonLd = [
   {
@@ -241,7 +254,10 @@ const jsonLd = [
           <a class="sade-notice" href={h.url} target="_blank" rel="noopener noreferrer">
             <span class="sade-notice__left">
               <span class="sade-badge">{h.source}</span>
-              <span class="sade-notice__title">{h.title}</span>
+              <span class="sade-notice__title">
+                {h.institution && <strong class="sade-notice__kurum">{kurumKisa(h.institution)} : </strong>}
+                {h.title}
+              </span>
             </span>
             <time class="sade-notice__date" datetime={h.date}>{tarih(h.date)}</time>
           </a>
@@ -733,6 +749,10 @@ const jsonLd = [
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .sade-notice__kurum {
+    font-weight: 700;
+    color: var(--color-ink);
   }
   .sade-notice:hover .sade-notice__title { color: var(--color-accent-text); }
   .sade-notice__date {
