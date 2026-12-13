@@ -398,33 +398,42 @@ const webAraclar: WebAracVitrin[] = [
 </style>
 
 <script>
-  const setupRotator = (rootSel: string, cardSel: string, btnSel: string, autoMs: number) => {
+  const makeRotator = (rootSel: string, cardSel: string, btnSel: string) => {
     const root = document.querySelector<HTMLElement>(rootSel);
-    if (!root) return;
+    if (!root) return null;
     const cards = Array.from(root.querySelectorAll<HTMLElement>(cardSel));
-    if (cards.length <= 1) return;
+    if (cards.length === 0) return null;
     let current = 0;
-    let timer = 0;
-    let paused = false;
+    let hovered = false;
     const show = (idx: number) => {
       current = (idx + cards.length) % cards.length;
       cards.forEach((c, i) => { c.hidden = i !== current; });
     };
-    const restart = () => {
-      if (timer) window.clearInterval(timer);
-      timer = window.setInterval(() => { if (!paused) show(current + 1); }, autoMs);
-    };
     show(current);
+    root.addEventListener('mouseenter', () => { hovered = true; });
+    root.addEventListener('mouseleave', () => { hovered = false; });
+    const api = {
+      next: () => { if (cards.length > 1) show(current + 1); },
+      isHovered: () => hovered,
+    };
     root.querySelectorAll<HTMLButtonElement>(btnSel).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        show(current + 1);
-        restart();
-      });
+      btn.addEventListener('click', () => { api.next(); });
     });
-    root.addEventListener('mouseenter', () => { paused = true; });
-    root.addEventListener('mouseleave', () => { paused = false; });
-    restart();
+    return api;
   };
-  setupRotator('[data-vitrin]', '[data-vitrin-kart]', '[data-vitrin-sonraki]', 7000);
-  setupRotator('[data-web-vitrin]', '[data-web-kart]', '[data-web-sonraki]', 7000);
+
+  const left = makeRotator('[data-vitrin]', '[data-vitrin-kart]', '[data-vitrin-sonraki]');
+  const right = makeRotator('[data-web-vitrin]', '[data-web-kart]', '[data-web-sonraki]');
+
+  // Tek seferde sadece biri döner: sol → sağ → sol → sağ (her 4,5 saniyede bir adım)
+  let turn: 'left' | 'right' = 'left';
+  window.setInterval(() => {
+    if (turn === 'left') {
+      if (left && !left.isHovered()) left.next();
+      turn = 'right';
+    } else {
+      if (right && !right.isHovered()) right.next();
+      turn = 'left';
+    }
+  }, 4500);
 </script>
