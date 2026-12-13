@@ -95,8 +95,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             </div>
           </div>
 
-          <div class="du-row3">
-            <div class="op-alan">
+          <div class="du-row2">
+            <div class="op-alan du-field">
               <label for="duLayout">Klavye Düzeni</label>
               <select id="duLayout">
                 <option value="F" selected>F Klavye</option>
@@ -105,7 +105,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                 <option value="Serbest">Serbest</option>
               </select>
             </div>
-            <div class="op-alan">
+            <div class="op-alan du-field">
               <label for="duAutoClose">Otomatik Kapat</label>
               <select id="duAutoClose">
                 <option value="120">2 dk sonra</option>
@@ -113,13 +113,14 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                 <option value="600">10 dk sonra</option>
               </select>
             </div>
-            <div class="op-alan">
-              <label>Kurallar</label>
-              <div class="du-checks">
-                <label><input type="checkbox" id="duPunct" /> İmlalı</label>
-                <label><input type="checkbox" id="duAutoStart" checked /> Dolunca başlat</label>
-                <label><input type="checkbox" id="duShowLive" checked /> Anlık ilerlemeyi göster</label>
-              </div>
+          </div>
+
+          <div class="op-alan du-field">
+            <label>Kurallar</label>
+            <div class="du-checks-row">
+              <label class="du-check-chip"><input type="checkbox" id="duPunct" /> İmlalı</label>
+              <label class="du-check-chip"><input type="checkbox" id="duAutoStart" checked /> Dolunca başlat</label>
+              <label class="du-check-chip"><input type="checkbox" id="duShowLive" checked /> Anlık ilerlemeyi göster</label>
             </div>
           </div>
 
@@ -149,7 +150,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                 <input id="duJoinPin" type="text" maxlength="10" placeholder="••••" />
               </div>
             </div>
-            <button type="button" class="btn" id="duJoinBtn">Odaya Katıl</button>
+            <button type="button" class="btn btn--primary" id="duJoinBtn" style="width:100%">Odaya Katıl →</button>
+            <p class="du-err" id="duJoinErr" hidden></p>
           </div>
         </div>
 
@@ -301,74 +303,103 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   </div>
 </SubdomainLayout>
 
-<style>
-  .du-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-  .du-side { display: grid; gap: 14px; }
-  .du-card { overflow: hidden; }
-  .du-body { padding: 14px 16px; display: grid; gap: 12px; }
-  .du-field { display: flex !important; flex-direction: column !important; gap: 5px !important; }
-  .du-field label { display: block; margin: 0 !important; font-size: 12px; font-weight: 600; color: var(--op-muted); }
-  .du-field input, .du-field select, .du-body .op-alan select, .du-body .op-alan input, .du-body .op-alan textarea { width: 100%; box-sizing: border-box; }
-  .du-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-  .du-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-  .du-avatars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
-  .du-av {
-    aspect-ratio: 1 / 1; width: 100%; border-radius: 8px;
-    border: 2px solid transparent; background: var(--color-paper-3);
-    cursor: pointer; font-size: 18px; line-height: 1; padding: 0;
+<style is:global>
+  .du-mode-pill { font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--op-line); background: var(--color-paper-3); color: var(--op-muted); align-self: center; white-space: nowrap; }
+  .du-root .du-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .du-root .du-side { display: grid; gap: 16px; }
+  .du-root .du-card { overflow: hidden; }
+  .du-root .du-body { padding: 16px; display: grid; gap: 14px; }
+  .du-root .du-field { display: flex !important; flex-direction: column !important; gap: 6px !important; min-width: 0; }
+  .du-root .du-field > label, .du-root .du-body .op-alan > label { display: block; margin: 0 !important; font-size: 12px; font-weight: 600; color: var(--op-muted); }
+  .du-root .du-field input:not([type="checkbox"]),
+  .du-root .du-field select,
+  .du-root .du-body .op-alan select,
+  .du-root .du-body .op-alan input:not([type="checkbox"]),
+  .du-root .du-body .op-alan textarea { width: 100%; box-sizing: border-box; }
+  .du-root .du-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .du-root .du-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .du-root .du-avatars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+  .du-root .du-av {
+    aspect-ratio: 1 / 1; width: 100%; min-width: 0; min-height: 0;
+    border-radius: 8px; border: 2px solid var(--op-line); background: var(--color-paper-3);
+    cursor: pointer; font-size: 17px; line-height: 1; padding: 0;
     display: flex; align-items: center; justify-content: center;
     transition: transform 110ms ease, border-color 110ms ease;
   }
-  .du-av:hover { transform: scale(1.06); border-color: var(--op-accent); }
-  .du-av.active { border-color: var(--op-ink); background: var(--du-av-bg, #1389B8); }
-  .du-colors { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
-  .du-color {
-    width: 20px; height: 20px; border-radius: 999px;
-    border: 2px solid transparent; cursor: pointer; padding: 0;
+  .du-root .du-av:hover { transform: scale(1.06); border-color: var(--op-accent); }
+  .du-root .du-av.active { border-color: var(--op-ink); background: var(--du-av-bg, #1389B8); }
+  .du-root .du-colors { display: flex; gap: 8px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
+  .du-root .du-color {
+    width: 22px !important; height: 22px !important; min-width: 22px; min-height: 22px;
+    border-radius: 999px; border: 2px solid transparent;
+    cursor: pointer; padding: 0 !important; flex: 0 0 22px;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+    transition: transform 110ms ease, border-color 110ms ease;
   }
-  .du-color.active { border-color: var(--op-ink); transform: scale(1.12); }
-  .du-av-badge {
+  .du-root .du-color:hover { transform: scale(1.1); }
+  .du-root .du-color.active { border-color: var(--op-ink); transform: scale(1.14); box-shadow: 0 0 0 2px var(--op-bg), 0 0 0 4px var(--op-ink); }
+  .du-root .du-av-badge {
     width: 26px; height: 26px; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 14px; line-height: 1; vertical-align: middle; flex-shrink: 0;
+    font-size: 14px; line-height: 1; vertical-align: middle; flex-shrink: 0; margin-right: 6px;
   }
-  .du-checks { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--op-ink); padding-top: 4px; }
-  .du-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-  .du-muted { color: var(--op-muted); font-size: 13px; margin: 0; }
-  .du-mode-pill { font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--op-line); background: var(--color-paper-3); color: var(--op-muted); align-self: center; white-space: nowrap; }
-  .du-room-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
-  .du-room-item strong { display: block; font-size: 13.5px; color: var(--op-ink); }
-  .du-room-item small { color: var(--op-muted); font-size: 11.5px; }
-  .du-code { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--op-tint); color: var(--op-accent); margin-left: 8px; }
-  .du-lock { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); margin-left: 6px; }
-  .du-status { font-size: 12px; font-weight: 600; color: var(--op-accent); }
-  .du-host-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--op-line); }
-  .du-track { display: grid; gap: 8px; }
-  .du-lane { padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
-  .du-lane__top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 6px; }
-  .du-bar { height: 8px; background: var(--op-line); border-radius: 99px; overflow: hidden; }
-  .du-bar > i { display: block; height: 100%; background: #1389B8; transition: width 0.25s linear; }
-  .du-timer-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 8px; color: var(--op-muted); }
-  .du-timer-row strong { color: var(--op-ink); }
-  .du-prompt { padding: 12px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.65; margin-bottom: 8px; user-select: none; }
-  .du-prompt .ok { color: var(--op-good); }
-  .du-prompt .bad { color: var(--op-bad); text-decoration: underline; }
-  .du-input { width: 100%; min-height: 92px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); color: var(--op-ink); font-family: Consolas, monospace; font-size: 14px; padding: 10px; }
-  .du-chat-box { border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); display: flex; flex-direction: column; height: 320px; }
-  .du-chat-head { padding: 8px 12px; font-size: 11.5px; font-weight: 700; color: var(--op-muted); border-bottom: 1px solid var(--op-line); }
-  .du-chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
-  .du-chat-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--op-line); }
-  .du-chat-form input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12px; }
-  .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .du-table th, .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
-  .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
-  .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
-  .du-live-settings { border: 1px solid var(--op-line); border-radius: 8px; padding: 8px 12px; background: var(--color-paper-3); }
-  .du-live-settings summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--op-accent); list-style: none; }
-  .du-countdown-banner { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px; border-radius: 8px; border: 1px solid var(--op-accent); background: var(--op-tint); }
-  .du-countdown-banner strong { font-size: 36px; font-weight: 800; color: var(--op-accent); font-variant-numeric: tabular-nums; line-height: 1; }
-  .du-prompt .cur { border-bottom: 2px solid var(--op-accent); }
-  @media (max-width: 900px) { .du-grid, .du-row2, .du-row3 { grid-template-columns: 1fr; } }
+  .du-root .du-checks-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .du-root .du-check-chip {
+    display: inline-flex !important; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 8px;
+    border: 1px solid var(--op-line); background: var(--color-paper-3);
+    font-size: 12.5px; font-weight: 500; color: var(--op-ink);
+    cursor: pointer; user-select: none; margin: 0 !important; white-space: nowrap;
+  }
+  .du-root .du-check-chip input[type="checkbox"] {
+    width: 15px !important; height: 15px !important; min-width: 15px !important;
+    margin: 0 !important; padding: 0 !important; accent-color: var(--op-accent); cursor: pointer;
+  }
+  .du-root .du-checks { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--op-ink); padding-top: 4px; }
+  .du-root .du-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; width: auto !important; }
+  .du-root .du-checks input[type="checkbox"] { width: 15px !important; height: 15px !important; margin: 0 !important; accent-color: var(--op-accent); }
+  .du-root .du-muted { color: var(--op-muted); font-size: 13px; margin: 0; }
+  .du-root .du-err { margin: 0; padding: 8px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: #b91c1c; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); }
+  .du-root .du-room-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 13px; border: 1px solid var(--op-line); border-radius: 9px;
+    background: var(--color-paper-3); transition: border-color 120ms ease;
+  }
+  .du-root .du-room-item:hover { border-color: var(--op-accent); }
+  .du-root .du-room-meta { min-width: 0; flex: 1; }
+  .du-root .du-room-item strong { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--op-ink); margin-bottom: 2px; }
+  .du-root .du-room-item small { color: var(--op-muted); font-size: 11.5px; display: block; }
+  .du-root .du-room-item .du-join-card-btn { flex-shrink: 0; white-space: nowrap; }
+  .du-root .du-code { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--op-tint); color: var(--op-accent); margin-left: 8px; }
+  .du-root .du-lock { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); white-space: nowrap; }
+  .du-root .du-status { font-size: 12px; font-weight: 600; color: var(--op-accent); }
+  .du-root .du-host-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--op-line); }
+  .du-root .du-track { display: grid; gap: 8px; }
+  .du-root .du-lane { padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
+  .du-root .du-lane__top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 6px; gap: 8px; }
+  .du-root .du-lane__player { display: inline-flex; align-items: center; min-width: 0; }
+  .du-root .du-bar { height: 8px; background: var(--op-line); border-radius: 99px; overflow: hidden; }
+  .du-root .du-bar > i { display: block; height: 100%; background: #1389B8; transition: width 0.25s linear; }
+  .du-root .du-timer-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 8px; color: var(--op-muted); }
+  .du-root .du-timer-row strong { color: var(--op-ink); }
+  .du-root .du-prompt { padding: 12px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.65; margin-bottom: 8px; user-select: none; }
+  .du-root .du-prompt .ok { color: var(--op-good); }
+  .du-root .du-prompt .bad { color: var(--op-bad); text-decoration: underline; }
+  .du-root .du-prompt .cur { border-bottom: 2px solid var(--op-accent); }
+  .du-root .du-input { width: 100%; min-height: 92px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); color: var(--op-ink); font-family: Consolas, monospace; font-size: 14px; padding: 10px; box-sizing: border-box; }
+  .du-root .du-chat-box { border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); display: flex; flex-direction: column; height: 320px; }
+  .du-root .du-chat-head { padding: 8px 12px; font-size: 11.5px; font-weight: 700; color: var(--op-muted); border-bottom: 1px solid var(--op-line); }
+  .du-root .du-chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+  .du-root .du-chat-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--op-line); }
+  .du-root .du-chat-form input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12px; }
+  .du-root .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .du-root .du-table th, .du-root .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
+  .du-root .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+  .du-root .du-live-settings { border: 1px solid var(--op-line); border-radius: 8px; padding: 8px 12px; background: var(--color-paper-3); }
+  .du-root .du-live-settings summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--op-accent); list-style: none; }
+  .du-root .du-countdown-banner { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px; border-radius: 8px; border: 1px solid var(--op-accent); background: var(--op-tint); }
+  .du-root .du-countdown-banner strong { font-size: 36px; font-weight: 800; color: var(--op-accent); font-variant-numeric: tabular-nums; line-height: 1; }
+  @media (max-width: 900px) { .du-root .du-grid, .du-root .du-row2, .du-root .du-row3 { grid-template-columns: 1fr; } }
 </style>
 
 <script>
@@ -424,10 +455,134 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   }
   renderAvatarPicker();
 
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+  const avBadge = (avatar: string, color?: string) =>
+    `<span class="du-av-badge" style="background:${esc(color || '#1389B8')}">${esc(avatar || '👤')}</span>`;
+
   // Canlı sunucu yoksa yerel bot düello modu sorunsuz çalışır!
   let mode: 'local' | 'remote' = 'local';
+  let myPlayerId = 'me';
+  let isRemoteRoom = false;
+  let syncTimer: number | null = null;
+  let lastProgressSent = 0;
+
   const modePill = document.getElementById('duModePill')!;
   const roomsList = document.getElementById('duRoomsList')!;
+  const joinErrEl = document.getElementById('duJoinErr')!;
+
+  function showJoinErr(msg: string) {
+    joinErrEl.textContent = msg;
+    joinErrEl.hidden = !msg;
+  }
+
+  function hydrateRoom(srv: any) {
+    const s = srv.settings || {};
+    return {
+      code: srv.code,
+      title: srv.title,
+      pin: srv.hasPin ? 'PIN' : '',
+      hasPin: Boolean(srv.hasPin),
+      status: srv.status,
+      hostId: srv.hostId,
+      maxPlayers: s.maxPlayers || srv.maxPlayers || 6,
+      durationSec: s.durationSec || srv.durationSec || 180,
+      waitSec: s.waitSec || 15,
+      layout: s.layout || srv.layout || 'F',
+      punctuation: Boolean(s.punctuation),
+      showLive: s.showLive !== false,
+      text: s.text || '',
+      startedAt: srv.startedAt || null,
+      endsAt: srv.endsAt || null,
+      countdownLeft: srv.countdownLeft || 0,
+      players: (srv.players || []).map((p: any) => ({
+        id: p.id, name: p.name, avatar: p.avatar, color: p.color || '#1389B8',
+        isBot: Boolean(p.isBot), progress: p.progress || 0, wpm: p.wpm || 0,
+        rawWpm: p.rawWpm || 0, acc: p.acc ?? 100, errors: p.errors || 0, words: p.words || 0,
+        timeline: p.timeline || [],
+      })),
+      chat: srv.chat || [],
+    };
+  }
+
+  function stopSync() {
+    if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  }
+
+  function startSync(code: string) {
+    stopSync();
+    syncTimer = window.setInterval(async () => {
+      if (!room || !isRemoteRoom) { stopSync(); return; }
+      try {
+        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(2000) });
+        if (!r.ok) {
+          if (r.status === 404) {
+            stopSync();
+            isRemoteRoom = false;
+            room.chat.push({ name: 'Sistem', avatar: 'ℹ️', text: 'Oda sunucuda kapatıldı, yerel moda geçildi.' });
+            renderRoom();
+          }
+          return;
+        }
+        const data = await r.json();
+        if (!data.ok || !data.room) return;
+        const prevStatus = room.status;
+        room = hydrateRoom(data.room);
+
+        const banner = document.getElementById('rmCountdownBanner')!;
+        const numEl = document.getElementById('rmCountdownNum')!;
+        if (room.status === 'countdown') {
+          banner.hidden = false;
+          numEl.textContent = String(Math.max(1, room.countdownLeft || 1));
+        } else {
+          banner.hidden = true;
+        }
+
+        if (prevStatus !== 'racing' && room.status === 'racing') {
+          const inp = document.getElementById('rmInput') as HTMLTextAreaElement;
+          inp.value = '';
+          renderPrompt('');
+          inp.focus();
+        }
+        if (room.status === 'racing' && room.endsAt) {
+          const left = Math.max(0, Math.floor((room.endsAt - Date.now()) / 1000));
+          document.getElementById('rmTime')!.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+        }
+        if (prevStatus !== 'finished' && room.status === 'finished') {
+          renderResults();
+        }
+        renderRoom();
+      } catch {}
+    }, 1000);
+  }
+
+  async function joinRoomByCode(rawCode: string, pin = '') {
+    const code = rawCode.trim().toUpperCase();
+    showJoinErr('');
+    if (!code) { showJoinErr('Lütfen bir oda kodu girin.'); return; }
+    const nm = nameEl.value.trim() || 'Misafir Kâtip';
+    saveProfile();
+    try {
+      const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}/join`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: nm, avatar: myAvatar, color: myColor, pin: pin.trim() }),
+      });
+      const data = await r.json();
+      if (!r.ok || !data.ok) {
+        showJoinErr(data.error || 'Odaya katılınamadı.');
+        if (r.status === 403) (document.getElementById('duJoinPin') as HTMLInputElement)?.focus();
+        return;
+      }
+      myPlayerId = data.playerId;
+      isRemoteRoom = true;
+      room = hydrateRoom(data.room);
+      syncLiveSettingsInputs();
+      renderRoom();
+      startSync(room.code);
+    } catch {
+      showJoinErr('Düello sunucusuna bağlanılamadı.');
+    }
+  }
 
   async function refreshRooms() {
     try {
@@ -441,12 +596,27 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       } else {
         roomsList.innerHTML = data.rooms.map((rm: any) => `
           <div class="du-room-item">
-            <div>
-              <strong>${rm.title} ${rm.hasPin ? '<span class="du-lock">🔒 PIN</span>' : ''}</strong>
-              <small>${rm.code} · ${rm.playerCount}/${rm.maxPlayers} kişi · ${rm.layout} · ${Math.round(rm.durationSec/60)} dk</small>
+            <div class="du-room-meta">
+              <strong>${esc(rm.title)} ${rm.hasPin ? '<span class="du-lock">🔒 PIN</span>' : ''}</strong>
+              <small>${esc(rm.code)} · ${rm.playerCount}/${rm.maxPlayers} kişi · ${esc(rm.layout)} · ${Math.round(rm.durationSec / 60)} dk</small>
             </div>
-            <button type="button" class="btn btn--primary btn--kucuk" onclick="document.getElementById('duJoinCode').value='${rm.code}'">Seç</button>
+            <button type="button" class="btn btn--primary btn--kucuk du-join-card-btn" data-join-code="${esc(rm.code)}" data-has-pin="${rm.hasPin ? '1' : '0'}">${rm.hasPin ? 'PIN ile Katıl' : 'Katıl →'}</button>
           </div>`).join('');
+        roomsList.querySelectorAll<HTMLButtonElement>('[data-join-code]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.joinCode || '';
+            const hasPin = btn.dataset.hasPin === '1';
+            const codeEl = document.getElementById('duJoinCode') as HTMLInputElement;
+            const pinEl = document.getElementById('duJoinPin') as HTMLInputElement;
+            codeEl.value = code;
+            if (hasPin && !pinEl.value.trim()) {
+              showJoinErr(`${code} odası PIN korumalıdır. Yukarıdan PIN kodunu girip Odaya Katıl'a basın.`);
+              pinEl.focus();
+              return;
+            }
+            joinRoomByCode(code, pinEl.value);
+          });
+        });
       }
     } catch {
       mode = 'local';
@@ -456,6 +626,27 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   }
   refreshRooms();
   document.getElementById('duRefreshBtn')?.addEventListener('click', refreshRooms);
+  document.getElementById('duJoinBtn')?.addEventListener('click', () => {
+    const code = (document.getElementById('duJoinCode') as HTMLInputElement).value;
+    const pin = (document.getElementById('duJoinPin') as HTMLInputElement).value;
+    joinRoomByCode(code, pin);
+  });
+  document.getElementById('duJoinCode')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const code = (document.getElementById('duJoinCode') as HTMLInputElement).value;
+      const pin = (document.getElementById('duJoinPin') as HTMLInputElement).value;
+      joinRoomByCode(code, pin);
+    }
+  });
+  document.getElementById('duJoinPin')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const code = (document.getElementById('duJoinCode') as HTMLInputElement).value;
+      const pin = (document.getElementById('duJoinPin') as HTMLInputElement).value;
+      joinRoomByCode(code, pin);
+    }
+  });
 
   // URL'den ?code=XXXXXX parametresini otomatik doldur
   const urlCode = new URLSearchParams(location.search).get('code');
@@ -481,11 +672,21 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     }
   });
 
-  // Yerel Düello Motoru (tam özellik: bot, sohbet, canlı pist, playback, analiz)
-  interface Player { id: string; name: string; avatar: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
+  // Düello Motoru (tam özellik: canlı oda, bot, sohbet, canlı pist, playback, analiz)
+  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
   let room: any = null;
   let tickTimer: number | null = null;
   let pbTimer: number | null = null;
+
+  function syncLiveSettingsInputs() {
+    if (!room) return;
+    (document.getElementById('lsDur') as HTMLSelectElement).value = String(room.durationSec || 180);
+    (document.getElementById('lsLayout') as HTMLSelectElement).value = room.layout || 'F';
+    (document.getElementById('lsWait') as HTMLSelectElement).value = String(room.waitSec || 5);
+    (document.getElementById('lsPunct') as HTMLInputElement).checked = Boolean(room.punctuation);
+    (document.getElementById('lsShowLive') as HTMLInputElement).checked = room.showLive !== false;
+    (document.getElementById('lsText') as HTMLTextAreaElement).value = room.text || '';
+  }
 
   function renderRoom() {
     if (!room) return;
@@ -493,7 +694,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('duRoomView')!.hidden = false;
     document.getElementById('rmTitle')!.textContent = room.title;
     document.getElementById('rmCode')!.textContent = room.code;
-    document.getElementById('rmPinBadge')!.hidden = !room.pin;
+    document.getElementById('rmPinBadge')!.hidden = !(room.pin || room.hasPin);
     document.getElementById('rmStatus')!.textContent = room.status === 'waiting' ? 'Bekleniyor' : room.status === 'countdown' ? `Başlıyor (${room.countdownLeft})` : room.status === 'racing' ? 'Yarış sürüyor' : 'Tamamlandı';
     document.getElementById('rmRaceBox')!.hidden = room.status !== 'racing';
     document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
@@ -501,11 +702,11 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const track = document.getElementById('rmTrack')!;
     const hideLive = room.status === 'racing' && room.showLive === false;
     track.innerHTML = room.players.map((p: Player) => {
-      const hiddenRival = hideLive && p.id !== 'me';
+      const hiddenRival = hideLive && p.id !== myPlayerId;
       return `
       <div class="du-lane">
         <div class="du-lane__top">
-          <span>${p.avatar} <strong>${p.name}</strong> ${p.isBot ? '<span class="du-muted">(bot)</span>' : ''}</span>
+          <span class="du-lane__player">${avBadge(p.avatar, p.color)}<strong>${esc(p.name)}</strong>${p.isBot ? ' <span class="du-muted">(bot)</span>' : ''}${p.id === myPlayerId ? ' <span class="du-muted">(siz)</span>' : ''}</span>
           <span>${hiddenRival ? '<em class="du-muted">Gizli (yarış sonu açıklanır)</em>' : `<strong>${p.wpm}</strong> Klm/Dk · %${p.acc} · %${p.progress}`}</span>
         </div>
         <div class="du-bar"><i style="width:${hiddenRival ? 0 : p.progress}%"></i></div>
@@ -513,98 +714,167 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     }).join('');
 
     const chatEl = document.getElementById('rmChatList')!;
-    chatEl.innerHTML = room.chat.map((c: any) => `<div><strong>${c.avatar} ${c.name}:</strong> ${c.text}</div>`).join('');
+    chatEl.innerHTML = room.chat.map((c: any) => `<div><strong>${esc(c.avatar)} ${esc(c.name)}:</strong> ${esc(c.text)}</div>`).join('');
     chatEl.scrollTop = chatEl.scrollHeight;
   }
 
-  document.getElementById('duCreateBtn')?.addEventListener('click', () => {
+  document.getElementById('duCreateBtn')?.addEventListener('click', async () => {
     const nm = nameEl.value.trim() || 'Kâtip';
-    localStorage.setItem('657:duello:profil', JSON.stringify({ name: nm, avatar: myAvatar }));
+    saveProfile();
     const text = (document.getElementById('duText') as HTMLTextAreaElement).value.trim();
     if (text.length < 20) return alert('Lütfen geçerli bir metin girin.');
-    const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-    room = {
-      code,
+    const payload = {
       title: (document.getElementById('duTitle') as HTMLInputElement).value.trim() || 'Düello',
       pin: (document.getElementById('duPin') as HTMLInputElement).value.trim(),
+      hostName: nm,
+      hostAvatar: myAvatar,
+      hostColor: myColor,
+      settings: {
+        maxPlayers: Number((document.getElementById('duMax') as HTMLSelectElement).value),
+        waitSec: Number((document.getElementById('duWait') as HTMLSelectElement).value),
+        durationSec: Number((document.getElementById('duDur') as HTMLSelectElement).value),
+        layout: (document.getElementById('duLayout') as HTMLSelectElement).value,
+        punctuation: (document.getElementById('duPunct') as HTMLInputElement).checked,
+        autoStart: (document.getElementById('duAutoStart') as HTMLInputElement).checked,
+        showLive: (document.getElementById('duShowLive') as HTMLInputElement).checked,
+        autoCloseSec: Number((document.getElementById('duAutoClose') as HTMLSelectElement).value),
+        text,
+      },
+    };
+    try {
+      const r = await fetch(DUEL_API + '/api/rooms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await r.json();
+      if (r.ok && data.ok && data.room) {
+        myPlayerId = data.playerId;
+        isRemoteRoom = true;
+        room = hydrateRoom(data.room);
+        syncLiveSettingsInputs();
+        renderRoom();
+        startSync(room.code);
+        refreshRooms();
+        return;
+      }
+    } catch {}
+
+    // Sunucu yoksa yerel bot modu
+    isRemoteRoom = false;
+    myPlayerId = 'me';
+    room = {
+      code: Math.random().toString(36).slice(2, 8).toUpperCase(),
+      title: payload.title,
+      pin: payload.pin,
+      hasPin: Boolean(payload.pin),
       status: 'waiting',
-      maxPlayers: Number((document.getElementById('duMax') as HTMLSelectElement).value),
-      durationSec: Number((document.getElementById('duDur') as HTMLSelectElement).value),
-      showLive: (document.getElementById('duShowLive') as HTMLInputElement).checked,
+      maxPlayers: payload.settings.maxPlayers,
+      durationSec: payload.settings.durationSec,
+      waitSec: payload.settings.waitSec,
+      layout: payload.settings.layout,
+      punctuation: payload.settings.punctuation,
+      showLive: payload.settings.showLive,
       text,
       countdownLeft: 3,
-      players: [{ id: 'me', name: nm, avatar: myAvatar, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [] }],
-      chat: [{ name: 'Sistem', avatar: 'ℹ️', text: 'Oda oluşturuldu. Bot ekleyip düelloyu başlatabilirsiniz.' }],
+      players: [{ id: 'me', name: nm, avatar: myAvatar, color: myColor, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [] }],
+      chat: [{ name: 'Sistem', avatar: 'ℹ️', text: 'Oda yerel modda oluşturuldu. Bot ekleyip düelloyu başlatabilirsiniz.' }],
     };
+    syncLiveSettingsInputs();
     renderRoom();
-    fetch(DUEL_API + '/api/rooms', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        code: room.code,
-        title: room.title,
-        pin: room.pin,
-        hostName: nm,
-        hostAvatar: myAvatar,
-        settings: {
-          maxPlayers: room.maxPlayers,
-          durationSec: room.durationSec,
-          layout: (document.getElementById('duLayout') as HTMLSelectElement).value,
-          punctuation: (document.getElementById('duPunct') as HTMLInputElement).checked,
-          autoStart: (document.getElementById('duAutoStart') as HTMLInputElement).checked,
-          autoCloseSec: Number((document.getElementById('duAutoClose') as HTMLSelectElement).value),
-          text,
-        },
-      }),
-    }).then(() => refreshRooms()).catch(() => {});
   });
 
   document.querySelectorAll('[data-bot]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       if (!room || room.status !== 'waiting' || room.players.length >= room.maxPlayers) return;
       const tier = (btn as HTMLElement).dataset.bot!;
+      if (isRemoteRoom) {
+        try {
+          const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/bot`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier }),
+          });
+          const data = await r.json();
+          if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
+        } catch {}
+      }
       const map: Record<string, number> = { yavas: 38, orta: 58, hizli: 82, usta: 108 };
       room.players.push({
         id: 'bot_' + Math.random().toString(36).slice(2, 7),
-        name: `Bot (${tier})`, avatar: ['⚡','🦅','🎯','🚀'][room.players.length % 4],
+        name: `Bot (${tier})`, avatar: ['⚡','🦅','🎯','🚀'][room.players.length % 4], color: '#475569',
         isBot: true, botWpm: map[tier], progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [],
       });
       renderRoom();
     });
   });
 
-  document.getElementById('rmChatForm')?.addEventListener('submit', (e) => {
+  document.getElementById('rmChatForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inp = document.getElementById('rmChatInput') as HTMLInputElement;
-    if (!room || !inp.value.trim()) return;
-    room.chat.push({ name: room.players[0].name, avatar: room.players[0].avatar, text: inp.value.trim() });
+    const text = inp.value.trim();
+    if (!room || !text) return;
     inp.value = '';
+    if (isRemoteRoom) {
+      try {
+        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/chat`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ playerId: myPlayerId, name: nameEl.value.trim(), avatar: myAvatar, text }),
+        });
+        const data = await r.json();
+        if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
+      } catch {}
+    }
+    const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
+    room.chat.push({ name: me.name, avatar: me.avatar, text });
     renderRoom();
   });
 
-  document.getElementById('lsApplyBtn')?.addEventListener('click', () => {
+  document.getElementById('lsApplyBtn')?.addEventListener('click', async () => {
     if (!room || room.status !== 'waiting') return;
-    room.durationSec = Number((document.getElementById('lsDur') as HTMLSelectElement).value) || 180;
-    room.waitSec = Number((document.getElementById('lsWait') as HTMLSelectElement).value) || 5;
-    room.layout = (document.getElementById('lsLayout') as HTMLSelectElement).value || 'F';
-    room.punctuation = (document.getElementById('lsPunct') as HTMLInputElement).checked;
-    room.showLive = (document.getElementById('lsShowLive') as HTMLInputElement).checked;
-    const nt = (document.getElementById('lsText') as HTMLTextAreaElement).value.trim();
-    if (nt.length >= 20) room.text = nt;
+    const settings = {
+      durationSec: Number((document.getElementById('lsDur') as HTMLSelectElement).value) || 180,
+      waitSec: Number((document.getElementById('lsWait') as HTMLSelectElement).value) || 5,
+      layout: (document.getElementById('lsLayout') as HTMLSelectElement).value || 'F',
+      punctuation: (document.getElementById('lsPunct') as HTMLInputElement).checked,
+      showLive: (document.getElementById('lsShowLive') as HTMLInputElement).checked,
+      text: (document.getElementById('lsText') as HTMLTextAreaElement).value.trim(),
+    };
+    if (isRemoteRoom) {
+      try {
+        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/settings`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings }),
+        });
+        const data = await r.json();
+        if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
+      } catch {}
+    }
+    room.durationSec = settings.durationSec;
+    room.waitSec = settings.waitSec;
+    room.layout = settings.layout;
+    room.punctuation = settings.punctuation;
+    room.showLive = settings.showLive;
+    if (settings.text.length >= 20) room.text = settings.text;
     room.chat.push({
-      name: 'Sistem',
-      avatar: '⚙️',
+      name: 'Sistem', avatar: '⚙️',
       text: `Ayarlar güncellendi: ${Math.round(room.durationSec / 60)} dk · ${room.layout} Klavye · ${room.punctuation ? 'İmlalı' : 'İmlasız'} · Canlı ilerleme: ${room.showLive ? 'Açık' : 'Gizli'} · Geri sayım ${room.waitSec} sn.`,
     });
     renderRoom();
   });
 
-  document.getElementById('rmStartBtn')?.addEventListener('click', () => {
+  document.getElementById('rmStartBtn')?.addEventListener('click', async () => {
     if (!room || room.status !== 'waiting') return;
     const lsWait = document.getElementById('lsWait') as HTMLSelectElement | null;
-    const waitTotal = Number(lsWait?.value || (document.getElementById('duWait') as HTMLSelectElement)?.value || 5);
+    const waitTotal = Math.max(3, Number(lsWait?.value || (document.getElementById('duWait') as HTMLSelectElement)?.value || 5));
+    if (isRemoteRoom) {
+      try {
+        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/start`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ waitSec: waitTotal }),
+        });
+        const data = await r.json();
+        if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
+      } catch {}
+    }
     room.status = 'countdown';
-    room.countdownLeft = Math.max(3, waitTotal);
+    room.countdownLeft = waitTotal;
     const banner = document.getElementById('rmCountdownBanner')!;
     const numEl = document.getElementById('rmCountdownNum')!;
     banner.hidden = false;
@@ -639,7 +909,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     tickTimer = window.setInterval(() => {
       const elapsed = (Date.now() - room.startedAt) / 1000;
       const left = Math.max(0, room.durationSec - Math.floor(elapsed));
-      document.getElementById('rmTime')!.textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+      document.getElementById('rmTime')!.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
 
       for (const p of room.players) {
         if (!p.isBot) continue;
@@ -652,7 +922,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         p.errors = Math.max(0, Math.round(chars * 0.02));
         p.timeline.push({ t: Math.round(elapsed * 10) / 10, pos: p.progress, wpm: p.wpm, err: p.errors, acc: p.acc });
       }
-      const me = room.players[0];
+      const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
       me.timeline.push({ t: Math.round(elapsed * 10) / 10, pos: me.progress, wpm: me.wpm, err: me.errors, acc: me.acc });
       renderRoom();
       if (left <= 0 || room.players.every((p: Player) => p.progress >= 100)) finishLocalRace();
@@ -663,16 +933,17 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     if (!room) return;
     let html = '', err = 0;
     for (let i = 0; i < room.text.length; i++) {
-      const ch = room.text[i];
+      const ch = esc(room.text[i]);
       if (i < val.length) {
-        if (val[i] === ch) html += `<span class="ok">${ch}</span>`;
+        if (val[i] === room.text[i]) html += `<span class="ok">${ch}</span>`;
         else { html += `<span class="bad">${ch}</span>`; err++; }
       } else if (i === val.length) {
         html += `<span class="cur">${ch}</span>`;
       } else html += ch;
     }
     document.getElementById('rmPrompt')!.innerHTML = html;
-    const me = room.players[0];
+    const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
+    if (!me) return;
     const elapsedMin = Math.max(0.05, (Date.now() - (room.startedAt || Date.now())) / 60000);
     me.progress = Math.min(100, Math.round((val.length / room.text.length) * 100));
     me.errors = err;
@@ -683,26 +954,38 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     document.getElementById('rmWpm')!.textContent = String(me.wpm);
     document.getElementById('rmAcc')!.textContent = '%' + me.acc;
     document.getElementById('rmErr')!.textContent = String(me.errors);
-    if (me.progress >= 100) finishLocalRace();
+    if (isRemoteRoom && (Date.now() - lastProgressSent > 450 || me.progress >= 100)) {
+      lastProgressSent = Date.now();
+      fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/progress`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ playerId: myPlayerId, progress: me.progress, wpm: me.wpm, rawWpm: me.rawWpm, acc: me.acc, errors: me.errors, words: me.words }),
+      }).catch(() => {});
+    }
+    if (!isRemoteRoom && me.progress >= 100) finishLocalRace();
   }
   document.getElementById('rmInput')?.addEventListener('input', (e) => renderPrompt((e.target as HTMLTextAreaElement).value));
+
+  function renderResults() {
+    if (!room) return;
+    const sorted = [...room.players].sort((a: Player, b: Player) => b.wpm - a.wpm);
+    document.getElementById('rmResultBody')!.innerHTML = sorted.map((p: Player, i: number) => `
+      <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
+    renderPlayback(0);
+  }
 
   function finishLocalRace() {
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
     room.status = 'finished';
     renderRoom();
-    const sorted = [...room.players].sort((a, b) => b.wpm - a.wpm);
-    document.getElementById('rmResultBody')!.innerHTML = sorted.map((p, i) => `
-      <tr><td><strong>#${i+1}</strong></td><td>${p.avatar} ${p.name}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
-    renderPlayback(0);
+    renderResults();
   }
 
   function renderPlayback(tSec: number) {
     if (!room) return;
     document.getElementById('pbTime')!.textContent = tSec.toFixed(1).replace('.', ',') + ' sn';
     document.getElementById('pbTrack')!.innerHTML = room.players.map((p: Player) => {
-      const sample = [...p.timeline].reverse().find((x) => x.t <= tSec) || { pos: 0, wpm: 0, acc: 100 };
-      return `<div class="du-lane"><div class="du-lane__top"><span>${p.avatar} <strong>${p.name}</strong></span><span><strong>${sample.wpm}</strong> Klm/Dk · %${sample.pos}</span></div><div class="du-bar"><i style="width:${sample.pos}%"></i></div></div>`;
+      const sample = [...(p.timeline || [])].reverse().find((x) => x.t <= tSec) || { pos: 0, wpm: 0, acc: 100 };
+      return `<div class="du-lane"><div class="du-lane__top"><span class="du-lane__player">${avBadge(p.avatar, p.color)}<strong>${esc(p.name)}</strong></span><span><strong>${sample.wpm}</strong> Klm/Dk · %${sample.pos}</span></div><div class="du-bar"><i style="width:${sample.pos}%"></i></div></div>`;
     }).join('');
   }
 
@@ -710,7 +993,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     if (!room || room.status !== 'finished') return;
     if (pbTimer) { clearInterval(pbTimer); pbTimer = null; (document.getElementById('pbPlayBtn') as HTMLButtonElement).textContent = '▶ Oynat'; return; }
     const speed = Number((document.getElementById('pbSpeed') as HTMLSelectElement).value) || 1;
-    const maxT = Math.max(1, ...room.players.map((p: Player) => p.timeline.length ? p.timeline[p.timeline.length-1].t : 0));
+    const maxT = Math.max(1, ...room.players.map((p: Player) => p.timeline?.length ? p.timeline[p.timeline.length - 1].t : 0));
     let cur = 0;
     (document.getElementById('pbPlayBtn') as HTMLButtonElement).textContent = '⏸ Duraklat';
     pbTimer = window.setInterval(() => {
@@ -721,10 +1004,18 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   });
 
   document.getElementById('rmLeaveBtn')?.addEventListener('click', () => {
-    if (tickTimer) clearInterval(tickTimer);
-    if (pbTimer) clearInterval(pbTimer);
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (pbTimer) { clearInterval(pbTimer); pbTimer = null; }
+    stopSync();
+    if (room && isRemoteRoom) {
+      fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/leave`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId: myPlayerId }),
+      }).catch(() => {});
+    }
+    isRemoteRoom = false;
     room = null;
     document.getElementById('duRoomView')!.hidden = true;
     document.getElementById('duLobbyView')!.hidden = false;
+    refreshRooms();
   });
 </script>
