@@ -697,6 +697,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         textArchive = data;
         bindTextPicker('duTextGroup', 'duTextPick', 'duTextRand', 'duText');
         bindTextPicker('lsTextGroup', 'lsTextPick', 'lsTextRand', 'lsText');
+        // Her girişte otomatik rastgele bir sistem metni seç
+        document.getElementById('duTextRand')?.click();
       }
     })
     .catch(() => {
