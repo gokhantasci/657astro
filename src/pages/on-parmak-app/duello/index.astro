@@ -397,6 +397,26 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       chat: [{ name: 'Sistem', avatar: 'ℹ️', text: 'Oda oluşturuldu. Bot ekleyip düelloyu başlatabilirsiniz.' }],
     };
     renderRoom();
+    fetch(DUEL_API + '/api/rooms', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: room.code,
+        title: room.title,
+        pin: room.pin,
+        hostName: nm,
+        hostAvatar: myAvatar,
+        settings: {
+          maxPlayers: room.maxPlayers,
+          durationSec: room.durationSec,
+          layout: (document.getElementById('duLayout') as HTMLSelectElement).value,
+          punctuation: (document.getElementById('duPunct') as HTMLInputElement).checked,
+          autoStart: (document.getElementById('duAutoStart') as HTMLInputElement).checked,
+          autoCloseSec: Number((document.getElementById('duAutoClose') as HTMLSelectElement).value),
+          text,
+        },
+      }),
+    }).then(() => refreshRooms()).catch(() => {});
   });
 
   document.querySelectorAll('[data-bot]').forEach((btn) => {
