@@ -830,7 +830,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           if (r.status === 404) {
             stopSync();
             isRemoteRoom = false;
-            room.chat.push({ name: 'Sistem', avatar: 'ℹ️', text: 'Oda sunucuda kapatıldı, yerel moda geçildi.' });
+            room.chat.push({ name: 'Sistem', avatar: '⏰', text: 'Oda otomatik kapatma süresi dolduğu için kapatıldı. Yerel moda geçildi.' });
             renderRoom();
           }
           return;
