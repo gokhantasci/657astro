@@ -8,16 +8,22 @@
       "releaseNotes": "Güncel tebligat, elektronik tebligat, e yazışma ve KEP ücretleri ile 1 Ekim 2026 posta ücreti (300 TL) yenilendi. Görünüm ve kararlılık iyileştirmeleri yapıldı."
     },
     "dikte": {
-      "currentVersion": "1.0.1",
+      "currentVersion": "1.2.1",
       "downloadUrl": "https://dikte.657.com.tr/downloads/dikte.exe",
-      "releaseDate": "2026-03-31",
-      "releaseNotes": "Çeşitli hata düzeltmeleri ve performans iyileştirmeleri yapıldı. Duruşma modu yeniden tasarlandı, bağlantı kodu küçük harfle de girilebilir hale geldi."
+      "releaseDate": "2026-12-13",
+      "releaseNotes": "SHA-256 doğrulamalı tek tıkla otomatik kendi kendini güncelleme, CAS koyu/açık tema ve sürüm kontrolü eklendi."
+    },
+    "barkod": {
+      "currentVersion": "2.1.2",
+      "downloadUrl": "https://barkod.657.com.tr/downloads/barkod.exe",
+      "releaseDate": "2026-12-13",
+      "releaseNotes": "SHA-256 doğrulamalı tek tıkla otomatik kendi kendini güncelleme, koyu tema QR uyumu ve canlı sayaçlar eklendi."
     },
     "terficetveli": {
-      "currentVersion": "1.1.0.0",
-      "downloadUrl": "https://657.com.tr/terfi-cetveli-sihirbazi-masaustu-uygulamasi/",
-      "releaseDate": "2026-12-04",
-      "releaseNotes": "Excel çıktısı resmî şablonla birebir hazırlanır. 2. ve 3. adımdaki bilgiler ve dönem tarihleri hatırlanır. Uygulama simgesi eklendi."
+      "currentVersion": "1.1.1",
+      "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
+      "releaseDate": "2026-12-13",
+      "releaseNotes": "SHA-256 doğrulamalı tek tıkla otomatik kendi kendini güncelleme ve açılışta sürüm kontrolü eklendi."
     },
     "kesinlesme": {
       "currentVersion": "2.0.0",
