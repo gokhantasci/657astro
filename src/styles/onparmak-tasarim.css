@@ -1620,3 +1620,20 @@ html[data-sub-tema="onparmak"][data-theme="dark"] .op-g-chip--bad {
 }
 html[data-sub-tema="onparmak"] .op-metin-ok { color: var(--op-good) !important; }
 html[data-sub-tema="onparmak"] .op-metin-err { color: var(--op-bad) !important; }
+
+/* ── Global buton hover kontrastı (koyu arka planda koyu yazı sorununu önler) ── */
+html[data-sub-tema="onparmak"] .btn:not(.btn--quiet):hover {
+  background: #0F7BA6 !important;
+  border-color: #0F7BA6 !important;
+  color: #FFFFFF !important;
+}
+html[data-sub-tema="onparmak"] .btn--quiet:hover {
+  background: #E8F4FA !important;
+  border-color: #1389B8 !important;
+  color: #0F6E94 !important;
+}
+html[data-sub-tema="onparmak"][data-theme="dark"] .btn--quiet:hover {
+  background: rgba(19, 137, 184, 0.16) !important;
+  border-color: #2fb1c0 !important;
+  color: #F5F5F6 !important;
+}
