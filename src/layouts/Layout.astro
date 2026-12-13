@@ -300,23 +300,13 @@ const ld = [
   </aside>
 
   <footer class="footer">
-   <div class="container footer__grid">
-    <div class="footer__mast">
-     <a class="wordmark wordmark--large" href="/"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
-     <p>Kamu personeli için hesap ve kontrol araçları.</p>
-    </div>
-    <nav class="footer__col" aria-label="Araç alanları">
-     <h2>Alanlar</h2>
-     <ul>{kategoriler.map(k => <li><a href={`/araclar/#${k.id}`}>{k.title}</a> <span class="num">{kategoriAraclari(k.id).length}</span></li>)}</ul>
+   <div class="container footer__bar">
+    <a class="wordmark" href="/"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
+    <nav class="footer__links" aria-label="Site">
+     {kurumsal.map(l => <a href={l.href}>{l.label}</a>)}
+     <button class="footer__dugme" type="button" data-cerez-ac>Çerez tercihi</button>
     </nav>
-    <nav class="footer__col" aria-label="Site">
-     <h2>Site</h2>
-     <ul>{kurumsal.map(l => <li><a href={l.href}>{l.label}</a></li>)}<li><button class="footer__dugme" type="button" data-cerez-ac>Çerez tercihi</button></li></ul>
-    </nav>
-   </div>
-   <div class="container footer__legal">
-    <p>© 2026 <a href={ayarlar.site.kurucu.yol}>{ayarlar.site.kurucu.ad}</a></p>
-    <p>Geliştirici: <a href={ayarlar.site.gelistirici.url} rel="noopener">{ayarlar.site.gelistirici.ad}</a></p>
+    <p class="footer__legal-inline">© 2026 <a href={ayarlar.site.kurucu.yol}>{ayarlar.site.kurucu.ad}</a> · <a href={ayarlar.site.gelistirici.url} rel="noopener">{ayarlar.site.gelistirici.ad}</a></p>
    </div>
   </footer>
   <script>import '../scripts/site';import '../scripts/paylasim-adresi';import '../scripts/ig-davet';</script>
