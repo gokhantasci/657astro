@@ -67,10 +67,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             <div class="op-alan">
               <label for="duMax">Kişi Sayısı</label>
               <select id="duMax">
-                <option value="0">Sınırsız (∞)</option>
+                <option value="0" selected>Sınırsız (∞)</option>
                 <option value="2">2 kişi</option>
                 <option value="4">4 kişi</option>
-                <option value="6" selected>6 kişi</option>
+                <option value="6">6 kişi</option>
                 <option value="8">8 kişi</option>
                 <option value="12">12 kişi</option>
                 <option value="16">16 kişi</option>
@@ -79,9 +79,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             <div class="op-alan">
               <label for="duWait">Bekleme Süresi</label>
               <select id="duWait">
-                <option value="5">5 sn</option>
+                <option value="5" selected>5 sn</option>
                 <option value="10">10 sn</option>
-                <option value="15" selected>15 sn</option>
+                <option value="15">15 sn</option>
                 <option value="30">30 sn</option>
                 <option value="60">60 sn</option>
               </select>
@@ -581,6 +581,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   const avBadge = (avatar: string, color?: string) =>
     `<span class="du-av-badge" style="background:${esc(color || '#1389B8')}">${esc(avatar || '👤')}</span>`;
   const fmtCap = (count: number, max: number) => max === 0 ? `${count} / ∞` : `${count}/${max}`;
+  const normalizeImlasiz = (s: string) =>
+    String(s ?? '')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/['’‘"“”`.,;:!?()\[\]{}…/\\*#%&+=<>|~^_]/g, ' ')
+      .replace(/[-–—]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
 
   // Geri sayım ve başlangıç sesi (Web Audio API — harici dosya gerektirmez)
   let soundOn = localStorage.getItem('657:duello:ses') !== '0';
@@ -649,13 +656,15 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   let textArchive: { gruplar: any[]; metinler: string[] } | null = null;
   let selectedTextTitle = 'Özel Metin';
 
-  function bindTextPicker(groupSelId: string, pickSelId: string, randBtnId: string, targetTaId: string) {
+  function bindTextPicker(groupSelId: string, pickSelId: string, randBtnId: string, targetTaId: string, punctCheckId: string) {
     const gEl = document.getElementById(groupSelId) as HTMLSelectElement | null;
     const pEl = document.getElementById(pickSelId) as HTMLSelectElement | null;
     const rBtn = document.getElementById(randBtnId) as HTMLButtonElement | null;
     const ta = document.getElementById(targetTaId) as HTMLTextAreaElement | null;
+    const pChk = document.getElementById(punctCheckId) as HTMLInputElement | null;
     if (!gEl || !pEl || !ta || !textArchive) return;
 
+    const formatForRule = (raw: string) => (pChk?.checked ? raw : normalizeImlasiz(raw));
     gEl.innerHTML = textArchive.gruplar.map((g, i) => `<option value="${i}">${esc(g.baslik)} (${g.ogeler.length})</option>`).join('');
     const fillItems = (gi: number) => {
       const g = textArchive!.gruplar[gi];
@@ -664,8 +673,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     };
     const applyItem = (ti: number, label: string) => {
       const raw = textArchive!.metinler[ti];
-      if (raw) { ta.value = raw; selectedTextTitle = label; }
+      if (raw) { ta.value = formatForRule(raw); selectedTextTitle = label; }
     };
+    pChk?.addEventListener('change', () => {
+      const ti = Number(pEl.value);
+      const raw = Number.isFinite(ti) && textArchive?.metinler?.[ti] ? textArchive.metinler[ti] : ta.value;
+      ta.value = formatForRule(raw);
+    });
     fillItems(0);
     gEl.addEventListener('change', () => {
       const gi = Number(gEl.value) || 0;
@@ -696,8 +710,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     .then((data) => {
       if (data && Array.isArray(data.gruplar) && Array.isArray(data.metinler)) {
         textArchive = data;
-        bindTextPicker('duTextGroup', 'duTextPick', 'duTextRand', 'duText');
-        bindTextPicker('lsTextGroup', 'lsTextPick', 'lsTextRand', 'lsText');
+        bindTextPicker('duTextGroup', 'duTextPick', 'duTextRand', 'duText', 'duPunct');
+        bindTextPicker('lsTextGroup', 'lsTextPick', 'lsTextRand', 'lsText', 'lsPunct');
         // Her girişte otomatik rastgele bir sistem metni seç
         document.getElementById('duTextRand')?.click();
       }
@@ -1011,7 +1025,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   document.getElementById('duCreateBtn')?.addEventListener('click', async () => {
     const nm = nameEl.value.trim() || 'Kâtip';
     saveProfile();
-    const text = (document.getElementById('duText') as HTMLTextAreaElement).value.trim();
+    const isPunct = (document.getElementById('duPunct') as HTMLInputElement).checked;
+    const rawText = (document.getElementById('duText') as HTMLTextAreaElement).value.trim();
+    const text = isPunct ? rawText : normalizeImlasiz(rawText);
     if (text.length < 20) return alert('Lütfen geçerli bir metin girin.');
     const payload = {
       title: (document.getElementById('duTitle') as HTMLInputElement).value.trim() || 'Düello',
@@ -1123,13 +1139,15 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
   document.getElementById('lsApplyBtn')?.addEventListener('click', async () => {
     if (!room || room.status !== 'waiting') return;
+    const isPunct = (document.getElementById('lsPunct') as HTMLInputElement).checked;
+    const rawLsText = (document.getElementById('lsText') as HTMLTextAreaElement).value.trim();
     const settings = {
       durationSec: Number((document.getElementById('lsDur') as HTMLSelectElement).value) || 180,
       waitSec: Number((document.getElementById('lsWait') as HTMLSelectElement).value) || 5,
       layout: (document.getElementById('lsLayout') as HTMLSelectElement).value || 'F',
-      punctuation: (document.getElementById('lsPunct') as HTMLInputElement).checked,
+      punctuation: isPunct,
       showLive: (document.getElementById('lsShowLive') as HTMLInputElement).checked,
-      text: (document.getElementById('lsText') as HTMLTextAreaElement).value.trim(),
+      text: isPunct ? rawLsText : normalizeImlasiz(rawLsText),
     };
     if (isRemoteRoom) {
       if (room.hostId !== myPlayerId) return;
