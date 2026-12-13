@@ -1466,7 +1466,7 @@ html[data-sub-tema="onparmak"] [aria-label="Çalışma metni ara veya seç"] {
   padding-right: 14px !important;
   text-overflow: ellipsis !important;
 }
-html[data-sub-tema="onparmak"] details summary {
+html[data-sub-tema="onparmak"] .op-ayarlar details.op-ana-gelismis > summary {
   padding-left: 0 !important;
   margin-left: 0 !important;
 }
@@ -1543,7 +1543,45 @@ html[data-sub-tema="onparmak"] .op-metin-ara {
   text-overflow: ellipsis !important;
 }
 html[data-sub-tema="onparmak"] .op-gelismis-ozet,
-html[data-sub-tema="onparmak"] .op-ayarlar details > summary {
+html[data-sub-tema="onparmak"] .op-ayarlar details.op-ana-gelismis > summary {
   padding-left: 0 !important;
   margin-left: 0 !important;
+}
+/* SSS ve kart içi açılır satırlar (padding, hover, sağ ikon) */
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details > summary {
+  padding: 13px 18px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 500;
+  color: var(--op-ink);
+  transition: background 120ms ease;
+}
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details > summary::-webkit-details-marker {
+  display: none;
+}
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details > summary::after {
+  content: "+";
+  color: var(--op-muted);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+}
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details[open] > summary::after {
+  content: "−";
+  color: var(--op-accent);
+}
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details > summary:hover {
+  background: var(--color-paper-3);
+}
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details > p,
+html[data-sub-tema="onparmak"] .panel:not(.op-ayarlar) details > div {
+  padding: 0 18px 14px !important;
+  margin: 0;
+  color: var(--op-muted);
+  line-height: 1.55;
 }
