@@ -218,6 +218,14 @@ const webAraclar: WebAracVitrin[] = [
   .web-vitrin__kart[hidden] {
     display: none;
   }
+  .vitrin__kart:not([hidden]),
+  .web-vitrin__kart:not([hidden]) {
+    animation: vitrinFade 0.28s ease;
+  }
+  @keyframes vitrinFade {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .vitrin__kart {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(170px, 0.85fr);
@@ -390,27 +398,33 @@ const webAraclar: WebAracVitrin[] = [
 </style>
 
 <script>
-  const setupRotator = (rootSel: string, cardSel: string, btnSel: string, autoMs?: number) => {
+  const setupRotator = (rootSel: string, cardSel: string, btnSel: string, autoMs: number) => {
     const root = document.querySelector<HTMLElement>(rootSel);
     if (!root) return;
     const cards = Array.from(root.querySelectorAll<HTMLElement>(cardSel));
     if (cards.length <= 1) return;
-    let current = Math.floor(Math.random() * cards.length);
+    let current = 0;
+    let timer = 0;
+    let paused = false;
     const show = (idx: number) => {
       current = (idx + cards.length) % cards.length;
       cards.forEach((c, i) => { c.hidden = i !== current; });
     };
+    const restart = () => {
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(() => { if (!paused) show(current + 1); }, autoMs);
+    };
     show(current);
     root.querySelectorAll<HTMLButtonElement>(btnSel).forEach((btn) => {
-      btn.addEventListener('click', () => show(current + 1));
+      btn.addEventListener('click', () => {
+        show(current + 1);
+        restart();
+      });
     });
-    if (autoMs) {
-      let paused = false;
-      root.addEventListener('mouseenter', () => { paused = true; });
-      root.addEventListener('mouseleave', () => { paused = false; });
-      window.setInterval(() => { if (!paused) show(current + 1); }, autoMs);
-    }
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    restart();
   };
-  setupRotator('[data-vitrin]', '[data-vitrin-kart]', '[data-vitrin-sonraki]');
+  setupRotator('[data-vitrin]', '[data-vitrin-kart]', '[data-vitrin-sonraki]', 7000);
   setupRotator('[data-web-vitrin]', '[data-web-kart]', '[data-web-sonraki]', 7000);
 </script>
