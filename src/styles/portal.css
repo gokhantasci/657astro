@@ -309,6 +309,22 @@ pre.dokum--belge {
 /* Çok dar ekran (≤360 px): üst satır öğeleri sığsın diye aralık küçülür. */
 @media (max-width: 360px) { .bar__inner { gap: var(--space-xs); } }
 
+/* Mobil haftalık Instagram takip penceresi */
+.ig-davet{position:fixed;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:90;max-width:420px;margin-inline:auto;animation:ig-davet-giris 220ms ease-out;}
+.ig-davet__ic{position:relative;display:grid;gap:12px;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--color-accent) 26%,var(--color-rule));background:radial-gradient(280px 140px at 0% 0%,color-mix(in srgb,var(--color-accent) 12%,transparent),transparent 72%),color-mix(in srgb,var(--color-paper-2) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 16px 38px rgba(15,23,42,.22);}
+.ig-davet__x{position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:var(--color-muted);cursor:pointer;}
+.ig-davet__x:hover{background:color-mix(in srgb,var(--color-rule) 50%,transparent);color:var(--color-ink);}
+.ig-davet__ust{display:flex;align-items:center;gap:12px;padding-right:32px;}
+.ig-davet__ust strong{display:block;font-family:var(--font-display);font-size:16px;line-height:1.2;color:var(--color-ink);}
+.ig-davet__ust span{display:block;font-size:12.5px;color:var(--color-muted);margin-top:2px;}
+.ig-davet__ust .ig-davet__ikon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;margin-top:0;background:linear-gradient(135deg,#e1306c,#c13584,#fd1d1d);color:#fff;box-shadow:0 6px 16px rgba(225,48,108,.28);}
+.ig-davet__ust .ig-davet__ikon svg{color:#fff;stroke:#fff;display:block;}
+.ig-davet__metin{margin:0;font-size:13.5px;line-height:1.45;color:var(--color-ink-2);}
+.ig-davet__eylem{display:grid;grid-template-columns:1fr auto;gap:8px;}
+.ig-davet__takip{text-align:center;text-decoration:none;background:var(--color-accent);color:var(--color-accent-ink);}
+@keyframes ig-davet-giris{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@media (min-width: 769px){.ig-davet{display:none !important;}}
+
 /* Geniş araç sayfalarında (page--genis) alttaki kartlar da aracın genişliğini alır. */
 main:has(.page--genis) > .container.sayfa-sayac-alt,
 main:has(.page--genis) > .container.sss,

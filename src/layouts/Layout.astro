@@ -275,6 +275,26 @@ const ld = [
    </aside>
   )}
 
+  <aside class="ig-davet" role="dialog" aria-labelledby="ig-davet-baslik" aria-modal="false" data-ig-davet hidden>
+   <div class="ig-davet__ic">
+    <button class="ig-davet__x" type="button" data-ig-kapat aria-label="Kapat"><Icon name="close" size={18}/></button>
+    <div class="ig-davet__ust">
+     <span class="ig-davet__ikon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+     </span>
+     <div>
+      <strong id="ig-davet-baslik">@657comtr</strong>
+      <span>Instagram'da bizi takip edin</span>
+     </div>
+    </div>
+    <p class="ig-davet__metin">Personel alımları, enflasyon verileri ve önemli kamu duyurularından anında haberdar olmak için Instagram hesabımızı takip edin.</p>
+    <div class="ig-davet__eylem">
+     <a class="btn btn--kucuk ig-davet__takip" href="https://www.instagram.com/657comtr/" target="_blank" rel="noopener noreferrer" data-ig-takip>Takip et</a>
+     <button class="btn btn--quiet btn--kucuk" type="button" data-ig-kapat>Daha sonra</button>
+    </div>
+   </div>
+  </aside>
+
   <footer class="footer">
    <div class="container footer__grid">
     <div class="footer__mast">
@@ -295,6 +315,6 @@ const ld = [
     <p>Geliştirici: <a href={ayarlar.site.gelistirici.url} rel="noopener">{ayarlar.site.gelistirici.ad}</a></p>
    </div>
   </footer>
-  <script>import '../scripts/site';import '../scripts/paylasim-adresi';</script>
+  <script>import '../scripts/site';import '../scripts/paylasim-adresi';import '../scripts/ig-davet';</script>
  </body>
 </html>
