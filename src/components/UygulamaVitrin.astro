@@ -259,13 +259,19 @@ const platformlar: WebAracVitrin[] = [
     align-items: center;
     gap: 16px;
     padding: 18px 20px;
+    height: 204px;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   .web-vitrin__kart {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px;
+    padding: 18px 20px;
     gap: 8px;
+    height: 204px;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   .vitrin__meta {
     display: flex;
@@ -321,6 +327,10 @@ const platformlar: WebAracVitrin[] = [
     font-size: 13.5px;
     color: var(--color-muted);
     line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .web-vitrin__ozet {
     margin-bottom: 10px;
