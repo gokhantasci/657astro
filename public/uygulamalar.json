@@ -2,40 +2,40 @@
   "schema": 1,
   "apps": {
     "yargilamagideri": {
-      "currentVersion": "3.4.1",
+      "currentVersion": "3.4.2",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
+      "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     },
     "dikte": {
-      "currentVersion": "1.2.6",
+      "currentVersion": "1.2.7",
       "downloadUrl": "https://dikte.657.com.tr/downloads/dikte.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
+      "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     },
     "barkod": {
-      "currentVersion": "2.1.5",
+      "currentVersion": "2.1.6",
       "downloadUrl": "https://barkod.657.com.tr/downloads/barkod.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
+      "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     },
     "terficetveli": {
-      "currentVersion": "1.2.4",
+      "currentVersion": "1.3.0",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Tüm tarih gösterimleri ve Excel çıktıları gg/aa/yyyy biçimine alındı."
+      "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     },
     "kesinlesme": {
-      "currentVersion": "3.3.1",
+      "currentVersion": "3.3.2",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
+      "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     },
     "cezahesap": {
-      "currentVersion": "3.1.1",
+      "currentVersion": "3.1.2",
       "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe",
       "releaseDate": "2026-12-13",
-      "releaseNotes": "Bildirim önceliği: Önce 657.com.tr canlı geri sayımı (sayaclar.json + Resmî duyuru ↗), yoksa özel gün/yılbaşı."
+      "releaseNotes": "Ortak ui-prefs.json: font, boyut (Aa) ve koyu/açık tema 7 uygulamanın tamamında senkronize."
     }
   },
   "announcements": [
