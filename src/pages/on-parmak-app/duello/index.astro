@@ -438,7 +438,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-track { display: grid; gap: 8px; }
   .du-root .du-lane { padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
   .du-root .du-lane__top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 6px; gap: 8px; }
-  .du-root .du-lane__player { display: inline-flex; align-items: center; min-width: 0; }
+  .du-root .du-lane__player { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
   .du-root .du-bar { height: 8px; background: var(--op-line); border-radius: 99px; overflow: hidden; }
   .du-root .du-bar > i { display: block; height: 100%; background: #1389B8; transition: width 0.25s linear; }
   .du-root .du-room-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.75fr); gap: 16px; align-items: start; }
@@ -480,8 +480,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-chat-box { border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); display: flex; flex-direction: column; height: 320px; }
   .du-root .du-chat-head { padding: 8px 12px; font-size: 11.5px; font-weight: 700; color: var(--op-muted); border-bottom: 1px solid var(--op-line); }
   .du-root .du-chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
-  .du-root .du-chat-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--op-line); }
-  .du-root .du-chat-form input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12px; }
+  .du-root .du-chat-form { display: flex; align-items: center; gap: 6px; padding: 8px; border-top: 1px solid var(--op-line); }
+  .du-root .du-chat-form input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12.5px; box-sizing: border-box; }
   .du-root .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .du-root .du-table th, .du-root .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
   .du-root .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; height: 26px; padding: 0 8px; font-size: 11.5px; }
@@ -711,6 +711,29 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   let syncTimer: number | null = null;
   let lastProgressSent = 0;
 
+  // Benzersiz tarayıcı kimliği (aynı tarayıcı odaya birden fazla kez eklenmesin)
+  const myClientId = (() => {
+    try {
+      const existing = localStorage.getItem('657:duello:cid');
+      if (existing) return existing;
+      const cid = 'c_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+      localStorage.setItem('657:duello:cid', cid);
+      return cid;
+    } catch {
+      return 'c_' + Math.random().toString(36).slice(2, 12);
+    }
+  })();
+
+  window.addEventListener('pagehide', () => {
+    if (room && isRemoteRoom && myPlayerId && myPlayerId !== 'me') {
+      try {
+        const url = `${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/leave`;
+        const blob = new Blob([JSON.stringify({ playerId: myPlayerId })], { type: 'application/json' });
+        navigator.sendBeacon(url, blob);
+      } catch {}
+    }
+  });
+
   const modePill = document.getElementById('duModePill')!;
   const roomsList = document.getElementById('duRoomsList')!;
   const joinErrEl = document.getElementById('duJoinErr')!;
@@ -758,7 +781,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     syncTimer = window.setInterval(async () => {
       if (!room || !isRemoteRoom) { stopSync(); return; }
       try {
-        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(2000) });
+        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}?playerId=${encodeURIComponent(myPlayerId)}`, { signal: AbortSignal.timeout(2000) });
         if (!r.ok) {
           if (r.status === 404) {
             stopSync();
@@ -819,7 +842,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: nm, avatar: myAvatar, color: myColor, pin: pin.trim() }),
+        body: JSON.stringify({ name: nm, avatar: myAvatar, color: myColor, clientId: myClientId, pin: pin.trim() }),
       });
       const data = await r.json();
       if (!r.ok || !data.ok) {
@@ -993,6 +1016,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       hostName: nm,
       hostAvatar: myAvatar,
       hostColor: myColor,
+      clientId: myClientId,
       settings: {
         maxPlayers: Number((document.getElementById('duMax') as HTMLSelectElement).value),
         waitSec: Number((document.getElementById('duWait') as HTMLSelectElement).value),
