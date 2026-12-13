@@ -1,0 +1,524 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Canlı Düello Odaları (Çok Oyunculu Klavye Yarışı) | onparmak.657.com.tr';
+const description = 'Arkadaşlarınızla veya botlarla gerçek zamanlı klavye düellosu oluşturun. Bekleme süresi, PIN, sohbet, kurallar, çoklu tekrar oynatma (playback) ve karşılaştırmalı hız analizi.';
+const keywords = hizmetAnahtarKelimeleri('onparmak');
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/duello/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={keywords}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Düello</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">ÇOK OYUNCULU KLAVYE YARIŞI</div>
+          <h1>Canlı Düello Odaları</h1>
+          <p>Oda kurun, PIN belirleyin, rastgele botlar ekleyin, yarış öncesi sohbet edin; bitince tüm katılımcıları aynı anda tekrar oynatıp (playback) karşılaştırın.</p>
+        </div>
+        <div class="du-mode-pill" id="duModePill">Bağlantı kontrol ediliyor…</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page du-root" id="duRoot">
+    <!-- 1. PROFİL & LOBİ -->
+    <section id="duLobbyView" class="du-grid">
+      <!-- Sol: Profil + Oda Oluştur -->
+      <div class="panel du-card">
+        <div class="op-ph"><span>Profil ve Oda Oluştur</span><small>Oda sahibi ayarları</small></div>
+        <div class="du-body">
+          <div class="du-row2">
+            <div class="op-alan">
+              <label for="duName">Görünen İsim</label>
+              <input id="duName" type="text" maxlength="24" placeholder="Adınız veya rumuz" />
+            </div>
+            <div class="op-alan">
+              <label>Avatar</label>
+              <div class="du-avatars" id="duAvatars"></div>
+            </div>
+          </div>
+
+          <div class="du-row2">
+            <div class="op-alan">
+              <label for="duTitle">Oda Başlığı</label>
+              <input id="duTitle" type="text" maxlength="44" value="Kâtiplik Hız Düellosu" />
+            </div>
+            <div class="op-alan">
+              <label for="duPin">PIN Kodu (isteğe bağlı)</label>
+              <input id="duPin" type="text" maxlength="10" placeholder="Boş = herkese açık" />
+            </div>
+          </div>
+
+          <div class="du-row3">
+            <div class="op-alan">
+              <label for="duMax">Kişi Sayısı</label>
+              <select id="duMax">
+                <option value="2">2 kişi</option>
+                <option value="4">4 kişi</option>
+                <option value="6" selected>6 kişi</option>
+                <option value="8">8 kişi</option>
+                <option value="12">12 kişi</option>
+                <option value="16">16 kişi</option>
+              </select>
+            </div>
+            <div class="op-alan">
+              <label for="duWait">Bekleme Süresi</label>
+              <select id="duWait">
+                <option value="5">5 sn</option>
+                <option value="10">10 sn</option>
+                <option value="15" selected>15 sn</option>
+                <option value="30">30 sn</option>
+                <option value="60">60 sn</option>
+              </select>
+            </div>
+            <div class="op-alan">
+              <label for="duDur">Yarış Süresi</label>
+              <select id="duDur">
+                <option value="60">1 dk</option>
+                <option value="120">2 dk</option>
+                <option value="180" selected>3 dk (Resmî)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="du-row3">
+            <div class="op-alan">
+              <label for="duLayout">Klavye Düzeni</label>
+              <select id="duLayout">
+                <option value="F" selected>F Klavye</option>
+                <option value="Q">Q Klavye</option>
+                <option value="E">E Klavye</option>
+                <option value="Serbest">Serbest</option>
+              </select>
+            </div>
+            <div class="op-alan">
+              <label for="duAutoClose">Otomatik Kapat</label>
+              <select id="duAutoClose">
+                <option value="120">2 dk sonra</option>
+                <option value="300" selected>5 dk sonra</option>
+                <option value="600">10 dk sonra</option>
+              </select>
+            </div>
+            <div class="op-alan">
+              <label>Kurallar</label>
+              <div class="du-checks">
+                <label><input type="checkbox" id="duPunct" /> İmlalı</label>
+                <label><input type="checkbox" id="duAutoStart" checked /> Dolunca başlat</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="op-alan">
+            <label for="duText">Düello Metni</label>
+            <textarea id="duText" rows="3">Adalet hizmetlerinin etkin, hızlı ve güvenilir biçimde yürütülmesinde zabıt kâtiplerinin görev ve sorumluluğu büyük önem taşır. Doğru parmak yerleşimi ve düzenli çalışma sayesinde hem yazım hızı artar hem de hata oranı belirgin şekilde düşer. Sınav esnasında odaklanmak, metni dikkatle okumak ve ritmi korumak başarının en önemli anahtarıdır.</textarea>
+          </div>
+
+          <div class="du-actions">
+            <button type="button" class="btn btn--primary" id="duCreateBtn">Oda Oluştur →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ: Koda Göre Katıl + Açık Düello Davetleri -->
+      <div class="du-side">
+        <div class="panel du-card">
+          <div class="op-ph"><span>Davet Koduyla Katıl</span><small>🔒 PIN destekli</small></div>
+          <div class="du-body">
+            <div class="du-row2">
+              <div class="op-alan">
+                <label for="duJoinCode">Oda Kodu</label>
+                <input id="duJoinCode" type="text" maxlength="8" placeholder="Örn: A7K9M2" style="text-transform:uppercase" />
+              </div>
+              <div class="op-alan">
+                <label for="duJoinPin">PIN (varsa)</label>
+                <input id="duJoinPin" type="text" maxlength="10" placeholder="••••" />
+              </div>
+            </div>
+            <button type="button" class="btn" id="duJoinBtn">Odaya Katıl</button>
+          </div>
+        </div>
+
+        <div class="panel du-card">
+          <div class="op-ph"><span>Açık Düello Davetleri</span><button type="button" class="btn btn--quiet btn--kucuk" id="duRefreshBtn">Yenile</button></div>
+          <div class="du-body" id="duRoomsList">
+            <p class="du-muted">Açık odalar yükleniyor…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BEKLEME ODASI / CANLI YARIŞ -->
+    <section id="duRoomView" hidden>
+      <div class="panel du-card">
+        <div class="op-ph">
+          <div>
+            <strong id="rmTitle">Düello Odası</strong>
+            <span class="du-code" id="rmCode">------</span>
+            <span class="du-lock" id="rmPinBadge" hidden>🔒 PIN Korumalı</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="du-status" id="rmStatus">Bekleniyor</span>
+            <button type="button" class="btn btn--quiet btn--kucuk" id="rmLeaveBtn">Ayrıl</button>
+          </div>
+        </div>
+        <div class="du-body">
+          <!-- Oda sahibi araçları -->
+          <div class="du-host-bar" id="rmHostBar">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <span class="du-muted" style="font-size:12px">Bot ekle:</span>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-bot="yavas">+ Yavaş</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-bot="orta">+ Orta</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-bot="hizli">+ Hızlı</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-bot="usta">+ Usta</button>
+            </div>
+            <button type="button" class="btn btn--primary" id="rmStartBtn">Düelloyu Başlat →</button>
+          </div>
+
+          <div class="du-grid" style="margin-top:12px">
+            <!-- Sol: Canlı Pist & Yazma Alanı -->
+            <div>
+              <div id="rmTrack" class="du-track"></div>
+
+              <div id="rmRaceBox" hidden style="margin-top:14px">
+                <div class="du-timer-row">
+                  <span>Kalan süre: <strong id="rmTime">03:00</strong></span>
+                  <span>Hız: <strong id="rmWpm">0</strong> Kelime/Dk</span>
+                  <span>Doğruluk: <strong id="rmAcc">%100</strong></span>
+                  <span>Hata: <strong id="rmErr">0</strong></span>
+                </div>
+                <div class="du-prompt" id="rmPrompt"></div>
+                <textarea class="du-input" id="rmInput" placeholder="Yarış başladığında buraya yazın…"></textarea>
+              </div>
+            </div>
+
+            <!-- Sağ: Bekleme Odası Sohbeti -->
+            <div class="du-chat-box">
+              <div class="du-chat-head">Oda Sohbeti</div>
+              <div class="du-chat-list" id="rmChatList"></div>
+              <form class="du-chat-form" id="rmChatForm">
+                <input id="rmChatInput" type="text" maxlength="200" placeholder="Mesaj yazıp Enter'a basın…" />
+                <button type="submit" class="btn btn--primary btn--kucuk">Gönder</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SONUÇLAR + PLAYBACK + ANALİZ -->
+      <div class="panel du-card" id="rmResultBox" hidden style="margin-top:14px">
+        <div class="op-ph">
+          <span>Sonuçlar, Çoklu Playback ve Karşılaştırmalı Analiz</span>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button type="button" class="btn btn--primary btn--kucuk" id="pbPlayBtn">▶ Oynat</button>
+            <select id="pbSpeed" class="du-mini-select">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+            <span class="du-muted" id="pbTime">0,0 sn</span>
+          </div>
+        </div>
+        <div class="du-body">
+          <div id="pbTrack" class="du-track" style="margin-bottom:14px"></div>
+          <div style="overflow-x:auto">
+            <table class="du-table">
+              <thead><tr><th>Sıra</th><th>Oyuncu</th><th>Net Kelime/Dk</th><th>Ham</th><th>Doğruluk</th><th>Hata</th><th>İlerleme</th></tr></thead>
+              <tbody id="rmResultBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</SubdomainLayout>
+
+<style>
+  .du-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .du-side { display: grid; gap: 14px; }
+  .du-card { overflow: hidden; }
+  .du-body { padding: 14px 16px; display: grid; gap: 12px; }
+  .du-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .du-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .du-avatars { display: flex; gap: 6px; flex-wrap: wrap; }
+  .du-av { width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--op-line); background: var(--color-paper-3); cursor: pointer; font-size: 16px; display: grid; place-items: center; }
+  .du-av.active { border-color: var(--op-accent); background: var(--op-tint); }
+  .du-checks { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--op-ink); padding-top: 4px; }
+  .du-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .du-muted { color: var(--op-muted); font-size: 13px; margin: 0; }
+  .du-mode-pill { font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--op-line); background: var(--color-paper-3); color: var(--op-muted); align-self: center; white-space: nowrap; }
+  .du-room-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
+  .du-room-item strong { display: block; font-size: 13.5px; color: var(--op-ink); }
+  .du-room-item small { color: var(--op-muted); font-size: 11.5px; }
+  .du-code { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--op-tint); color: var(--op-accent); margin-left: 8px; }
+  .du-lock { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); margin-left: 6px; }
+  .du-status { font-size: 12px; font-weight: 600; color: var(--op-accent); }
+  .du-host-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--op-line); }
+  .du-track { display: grid; gap: 8px; }
+  .du-lane { padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); }
+  .du-lane__top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 6px; }
+  .du-bar { height: 8px; background: var(--op-line); border-radius: 99px; overflow: hidden; }
+  .du-bar > i { display: block; height: 100%; background: #1389B8; transition: width 0.25s linear; }
+  .du-timer-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 8px; color: var(--op-muted); }
+  .du-timer-row strong { color: var(--op-ink); }
+  .du-prompt { padding: 12px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.65; margin-bottom: 8px; user-select: none; }
+  .du-prompt .ok { color: var(--op-good); }
+  .du-prompt .bad { color: var(--op-bad); text-decoration: underline; }
+  .du-input { width: 100%; min-height: 92px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-bg); color: var(--op-ink); font-family: Consolas, monospace; font-size: 14px; padding: 10px; }
+  .du-chat-box { border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); display: flex; flex-direction: column; height: 320px; }
+  .du-chat-head { padding: 8px 12px; font-size: 11.5px; font-weight: 700; color: var(--op-muted); border-bottom: 1px solid var(--op-line); }
+  .du-chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+  .du-chat-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--op-line); }
+  .du-chat-form input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12px; }
+  .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .du-table th, .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
+  .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+  @media (max-width: 900px) { .du-grid, .du-row2, .du-row3 { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const AVATARS = ['⌨️', '⚡', '🦅', '🎯', '🚀', '🛡️', '📚', '☕'];
+  const DUEL_API = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+    ? 'http://127.0.0.1:3025'
+    : 'https://duello.657.com.tr';
+
+  const savedProfile = (() => { try { return JSON.parse(localStorage.getItem('657:duello:profil') || '{}'); } catch { return {}; } })();
+  let myAvatar = savedProfile.avatar || AVATARS[0];
+  const nameEl = document.getElementById('duName') as HTMLInputElement;
+  if (nameEl) nameEl.value = savedProfile.name || 'Misafir Kâtip';
+
+  const avHost = document.getElementById('duAvatars')!;
+  AVATARS.forEach((a) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'du-av' + (a === myAvatar ? ' active' : '');
+    b.textContent = a;
+    b.addEventListener('click', () => {
+      myAvatar = a;
+      avHost.querySelectorAll('.du-av').forEach((x) => x.classList.toggle('active', x.textContent === a));
+      localStorage.setItem('657:duello:profil', JSON.stringify({ name: nameEl.value.trim(), avatar: myAvatar }));
+    });
+    avHost.appendChild(b);
+  });
+
+  // Canlı sunucu yoksa yerel bot düello modu sorunsuz çalışır!
+  let mode: 'local' | 'remote' = 'local';
+  const modePill = document.getElementById('duModePill')!;
+  const roomsList = document.getElementById('duRoomsList')!;
+
+  async function refreshRooms() {
+    try {
+      const r = await fetch(DUEL_API + '/api/rooms', { signal: AbortSignal.timeout(1800) });
+      const data = await r.json();
+      if (!data.ok) throw new Error();
+      mode = 'remote';
+      modePill.textContent = '🟢 Canlı Sunucu Bağlı';
+      if (data.rooms.length === 0) {
+        roomsList.innerHTML = '<p class="du-muted">Şu an açık oda yok. Soldan yeni bir düello başlatabilirsiniz.</p>';
+      } else {
+        roomsList.innerHTML = data.rooms.map((rm: any) => `
+          <div class="du-room-item">
+            <div>
+              <strong>${rm.title} ${rm.hasPin ? '<span class="du-lock">🔒 PIN</span>' : ''}</strong>
+              <small>${rm.code} · ${rm.playerCount}/${rm.maxPlayers} kişi · ${rm.layout} · ${Math.round(rm.durationSec/60)} dk</small>
+            </div>
+            <button type="button" class="btn btn--primary btn--kucuk" onclick="document.getElementById('duJoinCode').value='${rm.code}'">Seç</button>
+          </div>`).join('');
+      }
+    } catch {
+      mode = 'local';
+      modePill.textContent = '🟡 Yerel Bot Modu Hazır';
+      roomsList.innerHTML = '<p class="du-muted">Çevrimiçi düello sunucusuna henüz erişilemiyor. <b>Oda Oluştur</b> ile botlara karşı anında düello, sohbet, playback ve analiz yapabilirsiniz.</p>';
+    }
+  }
+  refreshRooms();
+  document.getElementById('duRefreshBtn')?.addEventListener('click', refreshRooms);
+
+  // Yerel Düello Motoru (tam özellik: bot, sohbet, canlı pist, playback, analiz)
+  interface Player { id: string; name: string; avatar: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
+  let room: any = null;
+  let tickTimer: number | null = null;
+  let pbTimer: number | null = null;
+
+  function renderRoom() {
+    if (!room) return;
+    document.getElementById('duLobbyView')!.hidden = true;
+    document.getElementById('duRoomView')!.hidden = false;
+    document.getElementById('rmTitle')!.textContent = room.title;
+    document.getElementById('rmCode')!.textContent = room.code;
+    document.getElementById('rmPinBadge')!.hidden = !room.pin;
+    document.getElementById('rmStatus')!.textContent = room.status === 'waiting' ? 'Bekleniyor' : room.status === 'countdown' ? `Başlıyor (${room.countdownLeft})` : room.status === 'racing' ? 'Yarış sürüyor' : 'Tamamlandı';
+    document.getElementById('rmRaceBox')!.hidden = room.status !== 'racing';
+    document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
+
+    const track = document.getElementById('rmTrack')!;
+    track.innerHTML = room.players.map((p: Player) => `
+      <div class="du-lane">
+        <div class="du-lane__top">
+          <span>${p.avatar} <strong>${p.name}</strong> ${p.isBot ? '<span class="du-muted">(bot)</span>' : ''}</span>
+          <span><strong>${p.wpm}</strong> Klm/Dk · %${p.acc} · %${p.progress}</span>
+        </div>
+        <div class="du-bar"><i style="width:${p.progress}%"></i></div>
+      </div>`).join('');
+
+    const chatEl = document.getElementById('rmChatList')!;
+    chatEl.innerHTML = room.chat.map((c: any) => `<div><strong>${c.avatar} ${c.name}:</strong> ${c.text}</div>`).join('');
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  document.getElementById('duCreateBtn')?.addEventListener('click', () => {
+    const nm = nameEl.value.trim() || 'Kâtip';
+    localStorage.setItem('657:duello:profil', JSON.stringify({ name: nm, avatar: myAvatar }));
+    const text = (document.getElementById('duText') as HTMLTextAreaElement).value.trim();
+    if (text.length < 20) return alert('Lütfen geçerli bir metin girin.');
+    const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+    room = {
+      code,
+      title: (document.getElementById('duTitle') as HTMLInputElement).value.trim() || 'Düello',
+      pin: (document.getElementById('duPin') as HTMLInputElement).value.trim(),
+      status: 'waiting',
+      maxPlayers: Number((document.getElementById('duMax') as HTMLSelectElement).value),
+      durationSec: Number((document.getElementById('duDur') as HTMLSelectElement).value),
+      text,
+      countdownLeft: 3,
+      players: [{ id: 'me', name: nm, avatar: myAvatar, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [] }],
+      chat: [{ name: 'Sistem', avatar: 'ℹ️', text: 'Oda oluşturuldu. Bot ekleyip düelloyu başlatabilirsiniz.' }],
+    };
+    renderRoom();
+  });
+
+  document.querySelectorAll('[data-bot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!room || room.status !== 'waiting' || room.players.length >= room.maxPlayers) return;
+      const tier = (btn as HTMLElement).dataset.bot!;
+      const map: Record<string, number> = { yavas: 38, orta: 58, hizli: 82, usta: 108 };
+      room.players.push({
+        id: 'bot_' + Math.random().toString(36).slice(2, 7),
+        name: `Bot (${tier})`, avatar: ['⚡','🦅','🎯','🚀'][room.players.length % 4],
+        isBot: true, botWpm: map[tier], progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [],
+      });
+      renderRoom();
+    });
+  });
+
+  document.getElementById('rmChatForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('rmChatInput') as HTMLInputElement;
+    if (!room || !inp.value.trim()) return;
+    room.chat.push({ name: room.players[0].name, avatar: room.players[0].avatar, text: inp.value.trim() });
+    inp.value = '';
+    renderRoom();
+  });
+
+  document.getElementById('rmStartBtn')?.addEventListener('click', () => {
+    if (!room || room.status !== 'waiting') return;
+    room.status = 'racing';
+    room.startedAt = Date.now();
+    (document.getElementById('rmInput') as HTMLTextAreaElement).value = '';
+    renderPrompt('');
+    renderRoom();
+    (document.getElementById('rmInput') as HTMLTextAreaElement).focus();
+
+    if (tickTimer) clearInterval(tickTimer);
+    tickTimer = window.setInterval(() => {
+      const elapsed = (Date.now() - room.startedAt) / 1000;
+      const left = Math.max(0, room.durationSec - Math.floor(elapsed));
+      document.getElementById('rmTime')!.textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+
+      for (const p of room.players) {
+        if (!p.isBot) continue;
+        const chars = Math.min(room.text.length, Math.round(elapsed * ((p.botWpm * 5) / 60)));
+        p.progress = Math.round((chars / room.text.length) * 100);
+        p.words = Math.round(chars / 5);
+        p.wpm = p.botWpm + Math.round(Math.sin(elapsed) * 3);
+        p.rawWpm = p.wpm + 2;
+        p.acc = 96;
+        p.errors = Math.max(0, Math.round(chars * 0.02));
+        p.timeline.push({ t: Math.round(elapsed * 10) / 10, pos: p.progress, wpm: p.wpm, err: p.errors, acc: p.acc });
+      }
+      const me = room.players[0];
+      me.timeline.push({ t: Math.round(elapsed * 10) / 10, pos: me.progress, wpm: me.wpm, err: me.errors, acc: me.acc });
+      renderRoom();
+      if (left <= 0 || room.players.every((p: Player) => p.progress >= 100)) finishLocalRace();
+    }, 500);
+  });
+
+  function renderPrompt(val: string) {
+    if (!room) return;
+    let html = '', err = 0;
+    for (let i = 0; i < room.text.length; i++) {
+      const ch = room.text[i];
+      if (i < val.length) {
+        if (val[i] === ch) html += `<span class="ok">${ch}</span>`;
+        else { html += `<span class="bad">${ch}</span>`; err++; }
+      } else html += ch;
+    }
+    document.getElementById('rmPrompt')!.innerHTML = html;
+    const me = room.players[0];
+    const elapsedMin = Math.max(0.05, (Date.now() - (room.startedAt || Date.now())) / 60000);
+    me.progress = Math.min(100, Math.round((val.length / room.text.length) * 100));
+    me.errors = err;
+    me.words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    me.rawWpm = Math.round((val.length / 5) / elapsedMin);
+    me.acc = val.length ? Math.max(0, Math.round(((val.length - err) / val.length) * 1000) / 10) : 100;
+    me.wpm = Math.round(me.rawWpm * (me.acc / 100));
+    document.getElementById('rmWpm')!.textContent = String(me.wpm);
+    document.getElementById('rmAcc')!.textContent = '%' + me.acc;
+    document.getElementById('rmErr')!.textContent = String(me.errors);
+    if (me.progress >= 100) finishLocalRace();
+  }
+  document.getElementById('rmInput')?.addEventListener('input', (e) => renderPrompt((e.target as HTMLTextAreaElement).value));
+
+  function finishLocalRace() {
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    room.status = 'finished';
+    renderRoom();
+    const sorted = [...room.players].sort((a, b) => b.wpm - a.wpm);
+    document.getElementById('rmResultBody')!.innerHTML = sorted.map((p, i) => `
+      <tr><td><strong>#${i+1}</strong></td><td>${p.avatar} ${p.name}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
+    renderPlayback(0);
+  }
+
+  function renderPlayback(tSec: number) {
+    if (!room) return;
+    document.getElementById('pbTime')!.textContent = tSec.toFixed(1).replace('.', ',') + ' sn';
+    document.getElementById('pbTrack')!.innerHTML = room.players.map((p: Player) => {
+      const sample = [...p.timeline].reverse().find((x) => x.t <= tSec) || { pos: 0, wpm: 0, acc: 100 };
+      return `<div class="du-lane"><div class="du-lane__top"><span>${p.avatar} <strong>${p.name}</strong></span><span><strong>${sample.wpm}</strong> Klm/Dk · %${sample.pos}</span></div><div class="du-bar"><i style="width:${sample.pos}%"></i></div></div>`;
+    }).join('');
+  }
+
+  document.getElementById('pbPlayBtn')?.addEventListener('click', () => {
+    if (!room || room.status !== 'finished') return;
+    if (pbTimer) { clearInterval(pbTimer); pbTimer = null; (document.getElementById('pbPlayBtn') as HTMLButtonElement).textContent = '▶ Oynat'; return; }
+    const speed = Number((document.getElementById('pbSpeed') as HTMLSelectElement).value) || 1;
+    const maxT = Math.max(1, ...room.players.map((p: Player) => p.timeline.length ? p.timeline[p.timeline.length-1].t : 0));
+    let cur = 0;
+    (document.getElementById('pbPlayBtn') as HTMLButtonElement).textContent = '⏸ Duraklat';
+    pbTimer = window.setInterval(() => {
+      cur += 0.25 * speed;
+      if (cur >= maxT) { renderPlayback(maxT); clearInterval(pbTimer!); pbTimer = null; (document.getElementById('pbPlayBtn') as HTMLButtonElement).textContent = '▶ Oynat'; return; }
+      renderPlayback(cur);
+    }, 250);
+  });
+
+  document.getElementById('rmLeaveBtn')?.addEventListener('click', () => {
+    if (tickTimer) clearInterval(tickTimer);
+    if (pbTimer) clearInterval(pbTimer);
+    room = null;
+    document.getElementById('duRoomView')!.hidden = true;
+    document.getElementById('duLobbyView')!.hidden = false;
+  });
+</script>

@@ -97,6 +97,14 @@ const jsonLd = [
       </div>
     </section>
 
+    <section class="op-duello-davet panel" id="opDuelloDavet" hidden aria-label="Açık düello davetleri">
+      <div class="op-ph">
+        <span>⚡ Açık Düello Davetleri</span>
+        <a href="/duello/" class="op-duello-davet__tum">Tüm odalar →</a>
+      </div>
+      <div class="op-duello-davet__liste" id="opDuelloDavetListe"></div>
+    </section>
+
     <div class="op-iki-sutun">
       <!-- Sol Sütun: Kişisel çalışma -->
       <section class="panel op-ayarlar" aria-label="Kişisel çalışma ayarları" data-solid>
@@ -371,3 +379,43 @@ const jsonLd = [
   color: var(--op-muted);
 }
 </style>
+
+<style>
+  .op-duello-davet { margin-bottom: 14px; overflow: hidden; }
+  .op-duello-davet__tum { font-size: 12px; color: var(--op-accent); text-decoration: none; font-weight: 600; }
+  .op-duello-davet__liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; padding: 12px 14px; }
+  .op-duello-kart { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--color-paper-3); color: var(--op-ink); text-decoration: none; transition: border-color 120ms ease; }
+  .op-duello-kart:hover { border-color: var(--op-accent); }
+  .op-duello-kart strong { font-size: 13px; }
+  .op-duello-kart small { font-size: 11.5px; color: var(--op-muted); }
+  .op-duello-pin { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); margin-left: 4px; }
+</style>
+
+<script is:inline>
+  (function () {
+    var api = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+      ? 'http://127.0.0.1:3025'
+      : 'https://duello.657.com.tr';
+    var sec = document.getElementById('opDuelloDavet');
+    var list = document.getElementById('opDuelloDavetListe');
+    if (!sec || !list) return;
+    function load() {
+      fetch(api + '/api/rooms')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok || !Array.isArray(d.rooms) || d.rooms.length === 0) { sec.hidden = true; return; }
+          sec.hidden = false;
+          list.innerHTML = d.rooms.slice(0, 4).map(function (rm) {
+            var lock = rm.hasPin ? ' <span class="op-duello-pin">🔒 PIN</span>' : '';
+            return '<a class="op-duello-kart" href="/duello/?code=' + encodeURIComponent(rm.code) + '">' +
+              '<strong>' + rm.title + lock + '</strong>' +
+              '<small>' + rm.code + ' · ' + rm.playerCount + '/' + rm.maxPlayers + ' kişi · ' + rm.layout + '</small>' +
+              '</a>';
+          }).join('');
+        })
+        .catch(function () { sec.hidden = true; });
+    }
+    load();
+    setInterval(load, 12000);
+  })();
+</script>

@@ -4,6 +4,7 @@ import type { SubdomainNavItem } from '../layouts/SubdomainLayout.astro';
 export const ONPARMAK_NAV: SubdomainNavItem[] = [
   { href: '/', label: 'Ana Sayfa' },
   { href: '/sinav/', label: 'Klavye Sınavı' },
+  { href: '/duello/', label: 'Düello' },
   { href: '/hiz-testi/', label: 'Hız Testi' },
   { href: '/dersler/', label: 'Dersler' },
   { href: '/egzersizler/', label: 'Egzersizler' },
