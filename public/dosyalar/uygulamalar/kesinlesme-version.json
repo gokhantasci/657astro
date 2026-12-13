@@ -1,18 +1,18 @@
 {
   "product": "Kesinleşme Hesapla",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "fileName": "kesinlesme.exe",
   "url": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/kesinlesme.exe.sha256",
   "articleUrl": "https://657.com.tr/kesinlesme-hesaplama-uygulamasi-guncellendi/",
-  "bytes": 931328,
+  "bytes": 933376,
   "mib": 0.89,
-  "sha256": "f5cadd70bf79ac34dafaeb24a40ef87a08456f36a036184ac84b44e921902b65",
-  "releasedAt": "2026-12-13T15:52:00Z",
+  "sha256": "ae6a4f59f4f1320935c6cf971b3bc4c50ae43216984662bcf7cc71f3bbb96c6b",
+  "releasedAt": "2026-12-13T16:14:11Z",
   "runtime": ".NET Framework 4.6 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
   "notes": [
-    "Eski boş HTML haber penceresi kapatıldı; haber döngüsü giderildi",
-    "CAS koyu/açık tema, SHA-256 doğrulamalı otomatik güncelleme ve günde bir kez 657.com.tr açılışı"
+    "Koyu temada ComboBox, TextBox ve DatePicker giriş kutuları CAS şablonuyla düzeltildi",
+    "Eski boş HTML haber penceresi kapatıldı; CAS koyu/açık tema ve otomatik güncelleme"
   ]
 }
