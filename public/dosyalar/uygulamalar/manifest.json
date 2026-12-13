@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T17:01:36.982Z",
+  "updatedAt": "2026-12-13T17:05:39.269Z",
   "hubVersion": "1.0.8",
   "hubUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe",
   "hubSha256": "c1f7f0b3555b190a7ee798832ecd71fef70a04d05d247043aaf5f7487e3bd799",
@@ -83,6 +83,19 @@
       "bytes": 845312,
       "description": "Temel cezaya oran, indirim ve artırım uygulayıp güne ve paraya çeviren Windows uygulaması. CAS koyu/açık tema, otomatik güncelleme.",
       "articleUrl": "https://657.com.tr/ceza-hesap-masaustu-uygulamasi/"
+    },
+    {
+      "id": "mevzuat-657-masaustu-uygulamasi",
+      "name": "Mevzuat 657",
+      "shortCode": "M",
+      "accent": "#1389b8",
+      "version": "1.0.0",
+      "fileName": "mevzuat-657.exe",
+      "url": "https://657.com.tr/dosyalar/uygulamalar/mevzuat-657.exe",
+      "sha256": "527e946363c03bcbcd081e38544661b9f11d85b56949c4d901a668ea56121dbf",
+      "bytes": 1367040,
+      "description": "Seri, basit, uzlaşma ve önödeme işaretli Mini Ceza Mevzuatı okuyucu. Canlı surumHash güncellemesi, çevrimdışı indirme, ortak font/tema.",
+      "articleUrl": "https://657.com.tr/mevzuat/"
     }
   ]
 }
