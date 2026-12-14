@@ -165,6 +165,37 @@ export function sinavDegerlendir(
   const hedefKelimeler = hedefMetin.trim() ? hedefMetin.trim().split(/\s+/) : [];
   const yazilanKelimeler = kirpilmis ? kirpilmis.split(/\s+/) : [];
 
+  // Dizi hizalama tablosu: ardışık 22+ atlama ve son eksik kelimeleri doğru ayırır.
+  const T = hedefKelimeler.length;
+  const U = yazilanKelimeler.length;
+  const stride = U + 1;
+  let dp: Float32Array | null = null;
+  if ((T + 1) * (U + 1) <= 400_000) {
+    dp = new Float32Array((T + 1) * (U + 1));
+    for (let j = 0; j < U; j++) {
+      dp[T * stride + j] = (U - j) * 1.2;
+    }
+    for (let i = T - 1; i >= 0; i--) {
+      for (let j = U - 1; j >= 0; j--) {
+        let best = 0.45 + dp[(i + 1) * stride + j]; // hedef[i] atlama
+        const sub = (hedefKelimeler[i] === yazilanKelimeler[j] ? 0 : 1.2) + dp[(i + 1) * stride + (j + 1)];
+        if (sub < best) best = sub;
+        if (i + 1 < T && hedefKelimeler[i] + hedefKelimeler[i + 1] === yazilanKelimeler[j]) {
+          const m = 1.0 + dp[(i + 2) * stride + (j + 1)];
+          if (m < best) best = m;
+        }
+        for (let span = 2; span <= 4 && j + span <= U; span++) {
+          if (yazilanKelimeler.slice(j, j + span).join('') === hedefKelimeler[i]) {
+            const s = 1.0 + dp[(i + 1) * stride + (j + span)];
+            if (s < best) best = s;
+            break;
+          }
+        }
+        dp[i * stride + j] = best;
+      }
+    }
+  }
+
   const detay: KelimeKarsilastirma[] = [];
   const zayifHarita = new Map<string, number>();
   const hataDagilimi = {
@@ -275,18 +306,25 @@ export function sinavDegerlendir(
     }
     if (bolmeBulundu) continue;
 
-    // 4. Atlanan kelime kontrolü (ileri bakış: uWord sonraki 1..10 hedef kelimeden biriyle eşleşiyor mu?)
+    // 4. Atlanan kelime kontrolü (gerçek dizi hizalaması ile; DP tablosu yoksa 50 kelimelik ileri bakış)
     let atlamaMesafesi = -1;
-    for (let look = 1; look <= 10 && ti + look < hedefKelimeler.length; look++) {
-      if (hedefKelimeler[ti + look] === uWord) {
-        // Sonraki kelime de uyuyorsa veya look <= 3 ise kesin atlama
-        const sonrakiUyumlu =
-          ui + 1 < yazilanKelimeler.length &&
-          ti + look + 1 < hedefKelimeler.length &&
-          hedefKelimeler[ti + look + 1] === yazilanKelimeler[ui + 1];
-        if (sonrakiUyumlu || look <= 2) {
-          atlamaMesafesi = look;
-          break;
+    if (dp) {
+      const skipCost = 0.45 + dp[(ti + 1) * stride + ui];
+      const subCost = 1.2 + dp[(ti + 1) * stride + (ui + 1)];
+      if (skipCost < subCost) {
+        atlamaMesafesi = 1;
+      }
+    } else {
+      for (let look = 1; look <= 50 && ti + look < hedefKelimeler.length; look++) {
+        if (hedefKelimeler[ti + look] === uWord) {
+          const sonrakiUyumlu =
+            ui + 1 < yazilanKelimeler.length &&
+            ti + look + 1 < hedefKelimeler.length &&
+            hedefKelimeler[ti + look + 1] === yazilanKelimeler[ui + 1];
+          if (sonrakiUyumlu || look <= 2) {
+            atlamaMesafesi = look;
+            break;
+          }
         }
       }
     }
