@@ -56,6 +56,18 @@ Resmî adliye duyuru arşivleri tüm ünvan ve başlık biçimleriyle yeniden ta
 
 10 Aralık'ta yayımlanan toplu sonuçlar arasında Bursa, Mustafakemalpaşa, Nizip, Hatay, Reyhanlı, Küçükçekmece, Ödemiş, Kahramanmaraş, Kayseri, Kocaeli, Konya, Manisa, Mardin, Midyat, Mersin, Milas, Niğde, Osmaniye, Patnos, Sakarya ve Yozgat yer aldı. Gaziosmanpaşa'nın 9 Aralık, Manavgat'ın 10 Aralık ve Gaziantep'in 11 Aralık duyuruları da eklendi. Mardin ve Niğde sonuçlarıyla birlikte artık **81 ilin tamamında** en az bir komisyon sonucu bulunuyor.
 
+### Sakarya Adliyesi (137 Pozisyon) — 10 Rol İlanı ve Evrak Teslimi
+
+Sakarya Adli Yargı İlk Derece Mahkemesi Adalet Komisyonu (137 pozisyon) sonuçlarını **10 Aralık 2026** tarihinde ünvan bazında **10 ayrı duyuru** ile yayımladı. **ASİL** adayların evrak teslim son günü **21 Aralık 2026 mesai bitimi** olup Sakarya ilinde ikamet edenlerin evraklarını **elden**, il dışından göndereceklerin ise **APS** aracılığıyla Sakarya Adalet Komisyonu Başkanlığına ulaştırması gerekiyor:
+
+- [Zabıt Kâtibi (Genel Mezuniyet)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-zabit-katibi-genel-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru) · [Zabıt Kâtibi (Öncelikli Mezuniyet)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-zabit-katibi-oncelikli-mezuniyet-sinav-sonucuna-iliskin-duyuru)
+- [Mübaşir (Genel Mezuniyet)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-mubasir-genel-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru) · [Mübaşir (Öncelikli Mezuniyet)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-mubasir-oncelikli-mezuniyet-sozlu-sinav-sonucuna-iliskin-duyuru)
+- [Destek Personeli (Hizmetli)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonucuna-iliskin-duyuru) · [Koruma ve Güvenlik Görevlisi](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-koruma-ve-guvenlik-gorevlisi-sozlu-sinav-sonucuna-iliskin-duyuru)
+- [Teknisyen (İnşaat)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-teknisyen-insaat-sozlu-sinavina-sinav-sonucuna-iliskin-duyuru) · [Teknisyen (Tesisat ve İklimlendirme)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-teknisyen-tesisat-ve-iklimlendirme-sinav-sonucuna-iliskin-duyuru)
+- [Destek Personeli (Aşçı)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-destek-personeli-asci-sozlu-sinav-sonucuna-iliskin-duyuru) · [Destek Personeli (Şoför)](https://sakarya.adalet.gov.tr/pgm-sozlesmeli-destek-personeli-sofor-sozlu-sinav-sonucuna-iliskin-duyuru)
+
+> **Ayrı komisyon:** **Sakarya Bölge Adliye Mahkemesi (1 pozisyon — Hizmetli)** sonucu [09.12.2026 tarihli ayrı ilanda](https://sakaryabam.adalet.gov.tr/sakarya-bolge-adliye-mahkemesi-sozlesmeli-destek-personeli-hizmetli-sozlu-sinav-sonuclarina-iliski) yayımlanmıştır.
+
 ## 9 Aralık 2026 Güncellemesi: 17 Komisyonda Daha Sonuç Yayımlandı
 
 9 Aralık 2026 akşamı yapılan adliye sitesi taramasında **17 komisyonun daha** PGM sözlü sınav ve nihai başarı sonuçları tespit edildi; bunların 12'si 9 Aralık'ta, 5'i ise 7 Aralık'ta yayımlanmıştı. **Sakarya Bölge Adliye Mahkemesi** sonucuyla Sakarya ilinde de ilk PGM sonucu görüldü ve sonucu hiç açıklanmayan il sayısı **3'ten 2'ye** (Mardin, Niğde) düştü. Sonucu açıklanan komisyon sayısı **146'dan 163'e** yükseldi, **29 komisyonda** duyuru bekleniyor:
