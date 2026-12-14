@@ -52,7 +52,7 @@ if(form){
     :'657.com.tr hizmetleri: memur/sözleşmeli/emekli maaş hesaplama, enflasyon farkı, yolluk, lojman puanı, derece/kademe, yargılama gideri, vekâlet ücreti, ıslah/temyiz harcı, THH bilirkişi ücreti, kesinleşme/zamanaşımı hesaplama, GYS sınav hazırlık, On Parmak klavye/düello, UDF Editör, DPB görüşleri, hukuk/personel sözlüğü ve resmî kurum haberleri.';
    if(!engine){
     try{
-     const apiBase=(import.meta.env.PUBLIC_ONERI_API||'/_657-servis').replace(/\/+$/,'');
+     const apiBase=(import.meta.env.PUBLIC_ONERI_API||'/_657-servis').replace(/\/api\/.*$/,'').replace(/\/+$/,'');
      const res=await fetch(`${apiBase}/api/asistan/yanit`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,context}),signal:AbortSignal.timeout(20000)});
      if(res.ok){const data=await res.json();if(data?.answer){out.p.textContent=data.answer;kaynaklar(out.a,kaynak.map(s=>({ad:s.baslik,yol:s.yol})));return;}}
     }catch{/* Sunucu yanıtı alınamazsa yerel özete düş */}
