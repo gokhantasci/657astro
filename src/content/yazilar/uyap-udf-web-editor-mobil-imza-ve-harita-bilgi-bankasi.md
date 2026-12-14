@@ -36,17 +36,30 @@ Daha önce yalnızca e-imza ile tamamlanabilen belge imzalama adımı, yeni sür
 
 ## 2. Harita Bilgi Bankası (HBB) – UYAP 3.0 Entegrasyonu Açıldı
 
-Bilgi İşlem Genel Müdürlüğü’nün 13 Aralık 2026 tarihli [bir diğer duyurusuna](https://x.com/abbilgiislem/status/2132044588051206404) göre, mahkemelerin ve adli birimlerin coğrafi veri ve görsel taleplerini elektronik ortamda hızla karşılamak amacıyla **Harita Bilgi Bankası (HBB) – UYAP Entegrasyonu** UYAP 3.0 ekranları üzerinden kullanıma açıldı.
+T.C. Adalet Bakanlığı’nın 12 Aralık 2026 tarihli [duyurusu](https://x.com/adalet_bakanlik/status/2131742823477117235) ve Bilgi İşlem Genel Müdürlüğü’nün 13 Aralık 2026 tarihli [paylaşımına](https://x.com/abbilgiislem/status/2132044588051206404) göre, mahkemelerin ve adli birimlerin soruşturma ve yargılamalarda ihtiyaç duyduğu harita, coğrafi veri ve hava fotoğraflarına doğrudan erişebilmesi amacıyla **Harita Bilgi Bankası (HBB) – UYAP Entegrasyonu** UYAP 3.0 ekranları üzerinden kullanıma açıldı.
 
 ![UYAP Tapu, Kadastro ve Harita Entegrasyonu: TKGM ve HGM bünyesindeki ortofotoların yargı birimlerince elektronik ortamda temini](./gorseller/uyap-harita-bilgi-bankasi-entegrasyonu.jpg)
 
 ### Entegrasyon Neler Sunuyor?
 
-- **Doğrudan Kurum Erişimi:** Kullanıcılar **Milli Savunma Bakanlığı Harita Genel Müdürlüğü (HGM)** ile **Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Tapu ve Kadastro Genel Müdürlüğü (TKGM)** bünyesindeki harita, ortofoto ve hava fotoğraflarına doğrudan UYAP 3.0 üzerinden erişebiliyor.
-- **Esnek Sorgulama:** Harita Bilgi Bankası ekranında **pafta, alan çizimi, il-ilçe, mahalle, ada ve parsel** bilgileriyle sorgulama yapılabiliyor ve sonuçların ön izlemesi görüntülenebiliyor.
-- **Ayrıntılı Meta Veri ve İndirme:** Listelenen fotoğraflara ilişkin **yıl, alan adı, veri kaynağı, üretim ölçeği ve pafta adı** bilgileri incelenebiliyor; kullanıcılar tekli veya toplu seçim yaparak ilgili görselleri doğrudan indirebiliyor.
+- **Doğrudan Kurum Erişimi:** Adli birimler **Millî Savunma Bakanlığı Harita Genel Müdürlüğü (HGM)** ile **Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Tapu ve Kadastro Genel Müdürlüğü (TKGM)** bünyesindeki harita, ortofoto ve hava fotoğraflarına doğrudan UYAP üzerinden erişebiliyor.
+- **Farklı Kriterlerle Sorgulama:** Harita Bilgi Bankası ekranında **il, ilçe, mahalle, ada, parsel ve pafta** bilgilerinin yanı sıra **alan çizimi** özelliği kullanılarak ihtiyaç duyulan coğrafi veriler sorgulanabiliyor.
+- **Ön İzleme ve Tekli/Toplu İndirme:** Sorgulama sonuçları ön izleme ekranında incelenebiliyor; ihtiyaç duyulan harita ve hava fotoğrafları listeden **tekli veya toplu** olarak doğrudan indirilebiliyor.
+- **Ayrıntılı Teknik Meta Veri:** Listelenen hava fotoğraflarına ilişkin **yıl, alan adı, veri kaynağı, üretim ölçeği ve pafta adı** gibi teknik bilgiler görüntülenebiliyor.
+- **Kurumlar Arası Yazışmalar Azalacak:** Daha önce ilgili kurumlardan resmî yazışmalarla temin edilen harita ve hava fotoğraflarına ayrıca yazılı talepte bulunulmadan UYAP üzerinden erişilebilmesi sayesinde soruşturma ve yargılama süreçleri hızlanıyor.
+
+![Adalet Bakanlığı Harita Bilgi Bankası Duyurusu: TKGM ve HGM verilerinin elektronik ortamda temini](./gorseller/uyap-hbb-01-genel.jpg)
+
+![Harita sorgulamaları il, ilçe, mahalle, ada, parsel, pafta ve alan çizimi kriterleriyle yapılabilecek](./gorseller/uyap-hbb-02-sorgulama.jpg)
+
+![Sorgulama sonuçları ön izlemede incelenip tekli veya toplu indirilebilecek](./gorseller/uyap-hbb-03-hava-fotograflari.jpg)
+
+![Hava fotoğraflarının yılı, alan adı, veri kaynağı, üretim ölçeği ve pafta adı bilgileri görüntülenecek](./gorseller/uyap-hbb-04-teknik-bilgiler.jpg)
+
+![Kurumlar arası yazışmalar azalacak, ayrıca yazılı talepte bulunulmadan UYAP üzerinden erişilebilecek](./gorseller/uyap-hbb-05-yazismalar-azalacak.jpg)
 
 ## Resmî Kaynaklar
 
 - [UDF Web Editör’e Mobil İmza Özelliği Eklendi (@abbilgiislem, 14 Aralık 2026)](https://x.com/abbilgiislem/status/2132418484755743018)
 - [Harita Bilgi Bankası Adli Birimlerin Kullanımına Sunuldu (@abbilgiislem, 13 Aralık 2026)](https://x.com/abbilgiislem/status/2132044588051206404)
+- [Harita Bilgi Bankası’nı Adli Birimlerimizin Hizmetine Sunduk (@adalet_bakanlik, 12 Aralık 2026)](https://x.com/adalet_bakanlik/status/2131742823477117235)
