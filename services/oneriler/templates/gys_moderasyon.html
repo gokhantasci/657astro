@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GYS soru inceleme</title></head>
+<body><main>
+  <h1>GYS soru inceleme</h1>
+  {% for kayit in kayitlar %}
+    <article>
+      <h2>{{ kayit['id'] }} · {{ kayit['durum'] }}</h2>
+      <p>{{ kayit['soru'] }}</p>
+      <p>Doğru seçenekler {{ kayit['dogru_json'] }}</p>
+      <p>Yanlış seçenekler {{ kayit['yanlis_json'] }}</p>
+      <p>{{ kayit['kanun'] }} · {{ kayit['bolum'] }} · {{ kayit['kaynak'] }}</p>
+      <p>{{ kayit['aciklama'] }}</p>
+      <p>Olumlu oy {{ kayit['onay_oy'] }} · Olumsuz oy {{ kayit['red_oy'] }}</p>
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="soruId" value="{{ kayit['id'] }}">
+        <label>Gerekçe <textarea name="gerekce" required minlength="10" maxlength="500"></textarea></label>
+        <button name="karar" value="onayli">Yayımla</button>
+        <button name="karar" value="reddedildi">Reddet veya geri çek</button>
+        <button name="karar" value="bekliyor">İncelemeye al</button>
+      </form>
+    </article>
+  {% else %}
+    <p>İncelenecek öneri yok.</p>
+  {% endfor %}
+</main></body></html>

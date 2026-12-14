@@ -53,7 +53,7 @@ if(form){
    if(!engine){
     try{
      const apiBase=(import.meta.env.PUBLIC_ONERI_API||'/_657-servis').replace(/\/+$/,'');
-     const res=await fetch(`${apiBase}/api/asistan/yanit`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,context}),signal:AbortSignal.timeout(15000)});
+     const res=await fetch(`${apiBase}/api/asistan/yanit`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,context}),signal:AbortSignal.timeout(20000)});
      if(res.ok){const data=await res.json();if(data?.answer){out.p.textContent=data.answer;kaynaklar(out.a,kaynak.map(s=>({ad:s.baslik,yol:s.yol})));return;}}
     }catch{/* Sunucu yanıtı alınamazsa yerel özete düş */}
     out.p.textContent=kaynak.length?kaynak.map(s=>`${s.baslik}\n${s.metin.slice(0,550)}`).join('\n\n'):'Sitede doğrudan eşleşen bilgi bulamadım. Sorunuzu farklı yazabilir veya genel yanıtlar için cihaz modelini açabilirsiniz.';kaynaklar(out.a,kaynak.map(s=>({ad:s.baslik,yol:s.yol})));return;
