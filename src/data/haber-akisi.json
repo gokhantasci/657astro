@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-14T20:56:38.765Z",
+ "kontrolTarihi": "2026-12-14T20:46:32.929Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -1903,10 +1903,8 @@
    "kurum": "REYHANLI ADLİYESİ",
    "tur": "acm",
    "url": "https://reyhanli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 56,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "Kaynak site hata sayfasına veya geçersiz adrese yönlendiriyor"
   },
   {
    "kaynak": "Personel",
@@ -2377,36 +2375,320 @@
    "kurum": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
    "url": "https://x.com/HSKKurumsal",
    "basarili": true,
-   "adet": 4,
-   "hata": "tweet metni boş"
+   "adet": 0
   },
   {
    "kaynak": "X · PGM",
    "kurum": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
    "url": "https://x.com/AdaletPGM",
    "basarili": true,
-   "adet": 5
+   "adet": 0
   },
   {
    "kaynak": "X · CTE",
    "kurum": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
    "url": "https://x.com/ctekurumsal",
    "basarili": true,
-   "adet": 4,
-   "hata": "tweet metni boş"
+   "adet": 0
   },
   {
    "kaynak": "X · İİDB",
    "kurum": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı (@iidb_adalet)",
    "url": "https://x.com/iidb_adalet",
    "basarili": true,
-   "adet": 2,
-   "hata": "tweet metni boş"
+   "adet": 0
   },
   {
    "kaynak": "X · CİGM",
    "kurum": "Adalet Bakanlığı Ceza İşleri Genel Müdürlüğü (@cigm_adalet)",
    "url": "https://x.com/cigm_adalet",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · HİGM",
+   "kurum": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+   "url": "https://x.com/Higm_Adalet",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Teftiş",
+   "kurum": "Adalet Bakanlığı Teftiş Kurulu Başkanlığı (@AbTeftis)",
+   "url": "https://x.com/AbTeftis",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · EDB",
+   "kurum": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "url": "https://x.com/EDBKurumsal",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Bilirkişilik",
+   "kurum": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "url": "https://x.com/bilirkisilikdb",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · ATK",
+   "kurum": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "url": "https://x.com/ADLITIPKURUMU",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · TAA",
+   "kurum": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "url": "https://x.com/AdaletAkademisi",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Mağdur",
+   "kurum": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+   "url": "https://x.com/magdurhaklari",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · İNHAK",
+   "kurum": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "url": "https://x.com/insanhaklariDB",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · İNHAK",
+   "kurum": "İnsan Hakları Dairesi Başkanlığı EN (@humanrightsdtr)",
+   "url": "https://x.com/humanrightsdtr",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · SGB",
+   "kurum": "Strateji Geliştirme Başkanlığı (@AdaletSGB)",
+   "url": "https://x.com/AdaletSGB",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · DİABGM",
+   "kurum": "Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğü (@diabgm_tr)",
+   "url": "https://x.com/diabgm_tr",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · DİABGM",
+   "kurum": "DG for Foreign Relations and EU Affairs (@diabgm_en)",
+   "url": "https://x.com/diabgm_en",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Alternatif Çözümler",
+   "kurum": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "url": "https://x.com/Adaletcac",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Arabuluculuk",
+   "kurum": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "url": "https://x.com/Arabuluculuk_",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Destek",
+   "kurum": "Adalet Bakanlığı Destek Hizmetleri Dairesi Başkanlığı (@adalet_destek)",
+   "url": "https://x.com/adalet_destek",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · İşyurtları",
+   "kurum": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "url": "https://x.com/isyurtlarikrm",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · PEM",
+   "kurum": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "url": "https://x.com/AnkaraPEM",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · PEM",
+   "kurum": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "url": "https://x.com/rizepem",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · PEM",
+   "kurum": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
+   "url": "https://x.com/yozgatpem",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Başsavcılık",
+   "kurum": "Ankara Cumhuriyet Başsavcılığı (@ankaracbs)",
+   "url": "https://x.com/ankaracbs",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yargıtay",
+   "kurum": "Yargıtay Başkanlığı (@TCYargitay)",
+   "url": "https://x.com/TCYargitay",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · AYM",
+   "kurum": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
+   "url": "https://x.com/AYMBASKANLIGI",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · AYM",
+   "kurum": "Constitutional Court of Türkiye (@aymconstcourt)",
+   "url": "https://x.com/aymconstcourt",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · TBB",
+   "kurum": "Türkiye Barolar Birliği (@barolar)",
+   "url": "https://x.com/barolar",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "url": "https://x.com/harita_turkiye",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+   "url": "https://x.com/TCCBHPK",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "url": "https://x.com/cbsbb",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+   "url": "https://x.com/BDDKResmi",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "url": "https://x.com/tcbestepe",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "T.C. İletişim Başkanlığı (@iletisim)",
+   "url": "https://x.com/iletisim",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Directorate of Communications (@communications)",
+   "url": "https://x.com/communications",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "İletişim Başkanlığı (@kommunikatsiya)",
+   "url": "https://x.com/kommunikatsiya",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "url": "https://x.com/RTErdogan",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Akın Gürlek (@abakingurlek)",
+   "url": "https://x.com/abakingurlek",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Turan KULOĞLU (@turankuloglu)",
+   "url": "https://x.com/turankuloglu",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "url": "https://x.com/ErdincAvsar_60",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Günay Albayrak (@galbayrak1969)",
+   "url": "https://x.com/galbayrak1969",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Cahit Cihad SARI (@CahitCihadSari)",
+   "url": "https://x.com/CahitCihadSari",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Sedat Ayyıldız (@avsedatayyldz)",
+   "url": "https://x.com/avsedatayyldz",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Burak Ceyhan (@ceyhanburakab)",
+   "url": "https://x.com/ceyhanburakab",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "url": "https://x.com/AbdullhAydgdu",
    "basarili": true,
    "adet": 0
   },
@@ -15227,13 +15509,6 @@
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
-  },
-  {
-   "source": "X · Alternatif Çözümler",
-   "institution": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
-   "date": "2026-11-10",
-   "title": "Alternatif Çözümlerde 10. Yıl Sempozyumu 26-27 Ekim 2026 tarihlerinde Ankara’da Gerçekleştirilmiştir. 👇🏻",
-   "url": "https://x.com/Adaletcac/status/2120052912034574783"
   },
   {
    "source": "Bakanlık",
