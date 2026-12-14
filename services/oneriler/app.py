@@ -627,7 +627,7 @@ def create_app(overrides=None):
                 {'role': 'system', 'content': system_prompt},
                 {'role': 'user', 'content': user_content},
             ],
-            'max_tokens': 320,
+            'max_tokens': 900,
             'temperature': 0.3,
         }).encode('utf-8')
         req = urllib.request.Request(
