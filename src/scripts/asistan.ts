@@ -45,9 +45,11 @@ if(form){
    const r=asistanHesapla(q,b);
    if(r){out.p.textContent=r.metin;kaynaklar(out.a,r.baglantilar);for(const t of r.takip??[]){const btn=document.createElement('button');btn.type='button';btn.className='btn btn--quiet btn--kucuk';btn.dataset.asTakip='';btn.textContent=t;btn.addEventListener('click',()=>{input.value=t;void ask();});out.a.append(btn);}return;}
    index??=fetch(yerelYol('/asistan/indeks.json')).then(async r=>{if(!r.ok)throw Error('Site arama dizini alınamadı.');return r.json();}).catch(e=>{index=undefined;throw e;});
-   const kaynak=siteAra(q,await index);
+   const kaynak=siteAra(q,await index,8);
    if(stopped){out.p.textContent='Yanıt durduruldu.';return;}
-   const context=kaynak.slice(0,2).map((s,i)=>`[Kaynak ${i+1} - ${s.baslik}]: ${s.metin.slice(0,650)}`).join('\n\n');
+   const context=kaynak.length
+    ?kaynak.slice(0,4).map((s,i)=>`[Kaynak ${i+1} (${s.tur}) - ${s.baslik}]: ${s.metin.slice(0,680)}`).join('\n\n')
+    :'657.com.tr hizmetleri: memur/sözleşmeli/emekli maaş hesaplama, enflasyon farkı, yolluk, lojman puanı, derece/kademe, yargılama gideri, vekâlet ücreti, ıslah/temyiz harcı, THH bilirkişi ücreti, kesinleşme/zamanaşımı hesaplama, GYS sınav hazırlık, On Parmak klavye/düello, UDF Editör, DPB görüşleri, hukuk/personel sözlüğü ve resmî kurum haberleri.';
    if(!engine){
     try{
      const apiBase=(import.meta.env.PUBLIC_ONERI_API||'/_657-servis').replace(/\/+$/,'');
