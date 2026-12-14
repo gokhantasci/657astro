@@ -302,6 +302,36 @@ def create_app(overrides=None):
         return jsonify(goruntulenme=int(total),bugun=int(daily),kullanim=usage['toplam'],
                        okunmaBaslangic=start,kullanimBaslangic=usage['baslangic'],gun=today.isoformat(),saatDilimi='Europe/Istanbul')
 
+    @app.get('/api/platform-sayac')
+    def platform_sayaclari():
+        today = datetime.now(ZoneInfo('Europe/Istanbul')).date()
+        today_str = today.isoformat()
+        week_start = (today - timedelta(days=today.weekday())).isoformat()
+        month_start = today.replace(day=1).isoformat()
+        year_start = today.replace(month=1, day=1).isoformat()
+        with db() as conn:
+            def ozet(tablo, tarih_kol, adet_kol):
+                row = conn.execute(
+                    f'SELECT '
+                    f'COALESCE(SUM(CASE WHEN {tarih_kol} = ? THEN {adet_kol} ELSE 0 END), 0), '
+                    f'COALESCE(SUM(CASE WHEN {tarih_kol} >= ? THEN {adet_kol} ELSE 0 END), 0), '
+                    f'COALESCE(SUM(CASE WHEN {tarih_kol} >= ? THEN {adet_kol} ELSE 0 END), 0), '
+                    f'COALESCE(SUM(CASE WHEN {tarih_kol} >= ? THEN {adet_kol} ELSE 0 END), 0), '
+                    f'COALESCE(SUM({adet_kol}), 0) '
+                    f'FROM {tablo}',
+                    (today_str, week_start, month_start, year_start),
+                ).fetchone()
+                return {
+                    'bugun': int(row[0] or 0),
+                    'buHafta': int(row[1] or 0),
+                    'buAy': int(row[2] or 0),
+                    'buYil': int(row[3] or 0),
+                    'toplam': int(row[4] or 0),
+                }
+            gys = ozet('gys_soru_gunluk', 'gun', 'cozum')
+            onparmak = ozet('klavye_daily', 'day', 'yazim')
+        return jsonify(gys=gys, onparmak=onparmak, saatDilimi='Europe/Istanbul')
+
     mulakat_adresleri = None
     mulakat_yenileme = 0.0
     mulakat_kilidi = Lock()

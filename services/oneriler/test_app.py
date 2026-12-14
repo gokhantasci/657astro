@@ -257,6 +257,16 @@ class OneriTest(unittest.TestCase):
             self.assertEqual(r.status_code, 200)
             self.assertEqual(r.json['answer'], 'Kısa net yanıt.')
 
+    def test_platform_sayac_endpoint(self):
+        r = self.client.get('/api/platform-sayac')
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('gys', r.json)
+        self.assertIn('onparmak', r.json)
+        self.assertEqual(r.json['saatDilimi'], 'Europe/Istanbul')
+        for k in ('bugun', 'buHafta', 'buAy', 'buYil', 'toplam'):
+            self.assertIsInstance(r.json['gys'][k], int)
+            self.assertIsInstance(r.json['onparmak'][k], int)
+
     def test_calculation_counter_istanbul_periods(self):
         import sqlite3
         from contextlib import closing
