@@ -17,9 +17,279 @@
     ]
   },
   {
-    "handle": "hskgovtr",
+    "handle": "HSKKurumsal",
     "ad": "X · HSK",
-    "kurum": "Hâkimler ve Savcılar Kurulu (@hskgovtr)",
+    "kurum": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
+    "durumIds": []
+  },
+  {
+    "handle": "AdaletPGM",
+    "ad": "X · PGM",
+    "kurum": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+    "durumIds": []
+  },
+  {
+    "handle": "ctekurumsal",
+    "ad": "X · CTE",
+    "kurum": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
+    "durumIds": []
+  },
+  {
+    "handle": "iidb_adalet",
+    "ad": "X · İİDB",
+    "kurum": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı (@iidb_adalet)",
+    "durumIds": []
+  },
+  {
+    "handle": "cigm_adalet",
+    "ad": "X · CİGM",
+    "kurum": "Adalet Bakanlığı Ceza İşleri Genel Müdürlüğü (@cigm_adalet)",
+    "durumIds": []
+  },
+  {
+    "handle": "Higm_Adalet",
+    "ad": "X · HİGM",
+    "kurum": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+    "durumIds": []
+  },
+  {
+    "handle": "AbTeftis",
+    "ad": "X · Teftiş",
+    "kurum": "Adalet Bakanlığı Teftiş Kurulu Başkanlığı (@AbTeftis)",
+    "durumIds": []
+  },
+  {
+    "handle": "EDBKurumsal",
+    "ad": "X · EDB",
+    "kurum": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+    "durumIds": []
+  },
+  {
+    "handle": "bilirkisilikdb",
+    "ad": "X · Bilirkişilik",
+    "kurum": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+    "durumIds": []
+  },
+  {
+    "handle": "ADLITIPKURUMU",
+    "ad": "X · ATK",
+    "kurum": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+    "durumIds": []
+  },
+  {
+    "handle": "AdaletAkademisi",
+    "ad": "X · TAA",
+    "kurum": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+    "durumIds": []
+  },
+  {
+    "handle": "magdurhaklari",
+    "ad": "X · Mağdur",
+    "kurum": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+    "durumIds": []
+  },
+  {
+    "handle": "insanhaklariDB",
+    "ad": "X · İNHAK",
+    "kurum": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+    "durumIds": []
+  },
+  {
+    "handle": "humanrightsdtr",
+    "ad": "X · İNHAK",
+    "kurum": "İnsan Hakları Dairesi Başkanlığı EN (@humanrightsdtr)",
+    "durumIds": []
+  },
+  {
+    "handle": "AdaletSGB",
+    "ad": "X · SGB",
+    "kurum": "Strateji Geliştirme Başkanlığı (@AdaletSGB)",
+    "durumIds": []
+  },
+  {
+    "handle": "diabgm_tr",
+    "ad": "X · DİABGM",
+    "kurum": "Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğü (@diabgm_tr)",
+    "durumIds": []
+  },
+  {
+    "handle": "diabgm_en",
+    "ad": "X · DİABGM",
+    "kurum": "DG for Foreign Relations and EU Affairs (@diabgm_en)",
+    "durumIds": []
+  },
+  {
+    "handle": "Adaletcac",
+    "ad": "X · Alternatif Çözümler",
+    "kurum": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+    "durumIds": []
+  },
+  {
+    "handle": "Arabuluculuk_",
+    "ad": "X · Arabuluculuk",
+    "kurum": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+    "durumIds": []
+  },
+  {
+    "handle": "adalet_destek",
+    "ad": "X · Destek",
+    "kurum": "Adalet Bakanlığı Destek Hizmetleri Dairesi Başkanlığı (@adalet_destek)",
+    "durumIds": []
+  },
+  {
+    "handle": "isyurtlarikrm",
+    "ad": "X · İşyurtları",
+    "kurum": "İşyurtları Kurumu (@isyurtlarikrm)",
+    "durumIds": []
+  },
+  {
+    "handle": "AnkaraPEM",
+    "ad": "X · PEM",
+    "kurum": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+    "durumIds": []
+  },
+  {
+    "handle": "rizepem",
+    "ad": "X · PEM",
+    "kurum": "Rize Personel Eğitim Merkezi (@rizepem)",
+    "durumIds": []
+  },
+  {
+    "handle": "yozgatpem",
+    "ad": "X · PEM",
+    "kurum": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
+    "durumIds": []
+  },
+  {
+    "handle": "ankaracbs",
+    "ad": "X · Başsavcılık",
+    "kurum": "Ankara Cumhuriyet Başsavcılığı (@ankaracbs)",
+    "durumIds": []
+  },
+  {
+    "handle": "TCYargitay",
+    "ad": "X · Yargıtay",
+    "kurum": "Yargıtay Başkanlığı (@TCYargitay)",
+    "durumIds": []
+  },
+  {
+    "handle": "AYMBASKANLIGI",
+    "ad": "X · AYM",
+    "kurum": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
+    "durumIds": []
+  },
+  {
+    "handle": "aymconstcourt",
+    "ad": "X · AYM",
+    "kurum": "Constitutional Court of Türkiye (@aymconstcourt)",
+    "durumIds": []
+  },
+  {
+    "handle": "barolar",
+    "ad": "X · TBB",
+    "kurum": "Türkiye Barolar Birliği (@barolar)",
+    "durumIds": []
+  },
+  {
+    "handle": "harita_turkiye",
+    "ad": "X · Kurumlar",
+    "kurum": "Harita Genel Müdürlüğü (@harita_turkiye)",
+    "durumIds": []
+  },
+  {
+    "handle": "TCCBHPK",
+    "ad": "X · Kurumlar",
+    "kurum": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+    "durumIds": []
+  },
+  {
+    "handle": "cbsbb",
+    "ad": "X · Kurumlar",
+    "kurum": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+    "durumIds": []
+  },
+  {
+    "handle": "BDDKResmi",
+    "ad": "X · Kurumlar",
+    "kurum": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+    "durumIds": []
+  },
+  {
+    "handle": "tcbestepe",
+    "ad": "X · Kurumlar",
+    "kurum": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+    "durumIds": []
+  },
+  {
+    "handle": "iletisim",
+    "ad": "X · Kurumlar",
+    "kurum": "T.C. İletişim Başkanlığı (@iletisim)",
+    "durumIds": []
+  },
+  {
+    "handle": "communications",
+    "ad": "X · Kurumlar",
+    "kurum": "Directorate of Communications (@communications)",
+    "durumIds": []
+  },
+  {
+    "handle": "kommunikatsiya",
+    "ad": "X · Kurumlar",
+    "kurum": "İletişim Başkanlığı (@kommunikatsiya)",
+    "durumIds": []
+  },
+  {
+    "handle": "RTErdogan",
+    "ad": "X · Yetkililer",
+    "kurum": "Recep Tayyip Erdoğan (@RTErdogan)",
+    "durumIds": []
+  },
+  {
+    "handle": "abakingurlek",
+    "ad": "X · Yetkililer",
+    "kurum": "Akın Gürlek (@abakingurlek)",
+    "durumIds": []
+  },
+  {
+    "handle": "turankuloglu",
+    "ad": "X · Yetkililer",
+    "kurum": "Turan KULOĞLU (@turankuloglu)",
+    "durumIds": []
+  },
+  {
+    "handle": "ErdincAvsar_60",
+    "ad": "X · Yetkililer",
+    "kurum": "Erdinç AVŞAR (@ErdincAvsar_60)",
+    "durumIds": []
+  },
+  {
+    "handle": "galbayrak1969",
+    "ad": "X · Yetkililer",
+    "kurum": "Günay Albayrak (@galbayrak1969)",
+    "durumIds": []
+  },
+  {
+    "handle": "CahitCihadSari",
+    "ad": "X · Yetkililer",
+    "kurum": "Cahit Cihad SARI (@CahitCihadSari)",
+    "durumIds": []
+  },
+  {
+    "handle": "avsedatayyldz",
+    "ad": "X · Yetkililer",
+    "kurum": "Sedat Ayyıldız (@avsedatayyldz)",
+    "durumIds": []
+  },
+  {
+    "handle": "ceyhanburakab",
+    "ad": "X · Yetkililer",
+    "kurum": "Burak Ceyhan (@ceyhanburakab)",
+    "durumIds": []
+  },
+  {
+    "handle": "AbdullhAydgdu",
+    "ad": "X · Yetkililer",
+    "kurum": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
     "durumIds": []
   }
 ]

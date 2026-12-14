@@ -41,6 +41,8 @@ jobs:
       - name: Kurum haberleri
         run: node scripts/haberler.mjs
         continue-on-error: true
+        env:
+          X_HABER_FEED_URL: https://kickhex.net/657-x-feed.json
       - name: Okunma sayıları (GA4)
         run: node scripts/okunma.mjs
         continue-on-error: true
