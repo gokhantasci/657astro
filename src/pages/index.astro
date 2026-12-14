@@ -4,7 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import { donemAraligi, gun } from '../lib/bicim';
 import Icon from '../components/Icon.astro';
 import UygulamaVitrin from '../components/UygulamaVitrin.astro';
-import { kurumHaberleri } from '../lib/kurum-haberleri';
+import TweetOnizleme from '../components/TweetOnizleme.astro';
+import { kurumHaberleri, xKaynagiMi } from '../lib/kurum-haberleri';
 import haberAkisi from '../data/haber-akisi.json';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
 import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
@@ -187,19 +188,39 @@ const jsonLd = [
         <a class="sade-more" href="/kurum-haberleri/">Tüm duyurular →</a>
       </div>
       <div class="sade-notices">
-        {sonDuyurular.map((h) => (
-          <a class="sade-notice" href={h.url} target="_blank" rel="noopener noreferrer">
-            <span class="sade-notice__left">
-              <span class="sade-badge">{h.source}</span>
-              <span class="sade-notice__title">
-                {h.institution && <strong class="sade-notice__kurum">{kurumKisa(h.institution)} : </strong>}
-                {h.title}
+        {sonDuyurular.map((h) => {
+          const tw = xKaynagiMi(h.source);
+          return (
+            <a
+              class="sade-notice"
+              href={h.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...(tw ? {
+                interestfor: 'tweet-onizleme',
+                'aria-describedby': 'tweet-onizleme',
+                'data-tweet-kart': '',
+                'data-tweet-kaynak': h.source,
+                'data-tweet-kurum': kurumKisa(h.institution),
+                'data-tweet-tarih': tarih(h.date),
+                'data-tweet-baslik': h.title,
+                'data-tweet-ozet': h.summary ?? '',
+                'data-tweet-gorsel': h.media ?? '',
+              } : {})}
+            >
+              <span class="sade-notice__left">
+                <span class="sade-badge">{h.source}</span>
+                <span class="sade-notice__title">
+                  {h.institution && <strong class="sade-notice__kurum">{kurumKisa(h.institution)} : </strong>}
+                  {h.title}
+                </span>
               </span>
-            </span>
-            <time class="sade-notice__date" datetime={h.date}>{tarih(h.date)}</time>
-          </a>
-        ))}
+              <time class="sade-notice__date" datetime={h.date}>{tarih(h.date)}</time>
+            </a>
+          );
+        })}
       </div>
+      <TweetOnizleme />
     </section>
   </div>
 </Layout>

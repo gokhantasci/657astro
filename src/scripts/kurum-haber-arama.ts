@@ -29,6 +29,15 @@ if (kok) {
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = k[3]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        if (k[0].startsWith('X · ')) {
+          a.setAttribute('interestfor', 'tweet-onizleme');
+          a.setAttribute('aria-describedby', 'tweet-onizleme');
+          a.dataset.tweetKart = '';
+          a.dataset.tweetKaynak = k[0];
+          a.dataset.tweetKurum = k[4];
+          a.dataset.tweetTarih = gun(k[1]);
+          a.dataset.tweetBaslik = k[2];
+        }
         const meta = document.createElement('span'); meta.className = 'news__meta';
         const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = k[0];
         meta.append(chip);

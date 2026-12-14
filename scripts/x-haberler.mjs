@@ -23,6 +23,21 @@ function baslikCikar(metin) {
   return `${(bosluk > 80 ? kisalt.slice(0, bosluk) : kisalt).trim()}…`;
 }
 
+function ozetCikar(metin) {
+  const temiz = String(metin || '')
+    .replace(/https?:\/\/t\.co\/\S+/g, '')
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((s) => s.replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!temiz || temiz.length <= 700) return temiz;
+  const kisalt = temiz.slice(0, 697);
+  const bosluk = kisalt.lastIndexOf(' ');
+  return `${(bosluk > 400 ? kisalt.slice(0, bosluk) : kisalt).trim()}…`;
+}
+
 async function beslemeIdleriniAl(feedUrl) {
   if (!feedUrl) return new Map();
   try {
@@ -59,9 +74,13 @@ async function tweetDetayGetir(handle, id) {
   if (!title) throw new Error('başlık üretilemedi');
   const tsMs = t.created_timestamp ? Number(t.created_timestamp) * 1000 : Date.parse(t.created_at || '');
   const date = Number.isFinite(tsMs) ? TR_TARIH.format(new Date(tsMs)) : new Date().toISOString().slice(0, 10);
+  const summary = ozetCikar(t.text);
+  const media = t.media?.photos?.[0]?.url || t.media?.videos?.[0]?.thumbnail_url || '';
   return {
     date,
     title,
+    ...(summary && summary !== title ? { summary } : {}),
+    ...(media ? { media } : {}),
     url: `https://x.com/${handle}/status/${id}`,
   };
 }
@@ -99,6 +118,8 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
             institution: kurum,
             date: detay.date,
             title: detay.title,
+            ...(detay.summary ? { summary: detay.summary } : {}),
+            ...(detay.media ? { media: detay.media } : {}),
             url: detay.url,
           });
         }

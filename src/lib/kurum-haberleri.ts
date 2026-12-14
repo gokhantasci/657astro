@@ -10,6 +10,8 @@ export interface KurumHaberi {
   url: string;
   institution?: string;
   institutionType?: string;
+  summary?: string;
+  media?: string;
   personel: boolean;
   tags: string[];
 }
