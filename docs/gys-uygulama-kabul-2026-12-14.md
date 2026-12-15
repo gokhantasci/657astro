@@ -367,8 +367,10 @@ Dokuz site ve kurumun kamuya açık soru ve cevap durumu, erişim tarihi, izin k
 | `node scripts/gys-kaynak-kabul.mjs --kota-etkisi` | 22 PGM profili için karantina öncesi ve sonrası 100'er tohumla toplam 4.400 deneme. Her iki durumda 15 profil 100/100 tam deneme veriyor. Yedi kısmi profilin tabaka açıkları ve en kısa plan uzunlukları aynı. |
 | `node scripts/gys-dogrula.mjs` ve `node scripts/gys-kapsam-denetim.mjs` | 94 paket, 37.136 tekil kayıt ve 0 kapsam ihlali. |
 | `node scripts/gys-paketle.mjs` | 18.257 aktif, 18.879 pasif. Eski kamusal paketten tam 179 uyarlama çıktı. Diğer kayıtların baytları ve sırası aynı. Aktif dosya SHA-256 `75a54edb33a7acf78e7750cd742488ffd9385f32b9827c1272d9167afcb64585`. |
-| Yerel HTTP | GYS ana ekranı 200. Karantinadaki `ks-657-001` soru sayfası 404. |
+| Yerel HTTP | GYS ana ekranı 200. Karantinadaki `ks-657-001` soru sayfası 404. Etkin `5c1e52951033` sürümünün soru dizini 18.257 kimlik döndürdü. |
+| `npx playwright test tests/gys-p1-kota-pdf.spec.ts tests/gys-soru-sayimi.spec.ts --reporter=line` | Yerel Chromium 20/20 geçti. Yedi profil için 100'er tohum, beş A4 indirme ve etkin kök sayıları yeniden doğrulandı. |
 | `py -3 scripts/gys-kaynak-gunluk.py gözlem.json günlük.pdf` | ReportLab ile 1 sayfa A4 üretildi. Sayfa PNG'ye çevrildi ve okunabilirlik kontrolü yapıldı. |
+| `npm.cmd run build` | Çıkış kodu 0. Astro 40.049 sayfa üretti ve iç bağlantı kapısından geçti. Derlenmiş soru bankasının SHA-256 değeri yerel paketle eşleşti. Karantinadaki örnek için statik sayfa üretilmedi. |
 
 Canlı kabul, Dot'un kayıt başına hukuk ve özgünlük kararı ile İcra profillerine aktarım ve yetkili yayını kapsıyor. Önceki uyarlamaların hak incelemesi, belgenin günlük otomatik gözlemi ve canlı kabul açık. [Denetim bulgusu](https://denetim.657.com.tr/findings/fnd_e75b796b83b483c4a331fa42) · [Günlük kaynak raporu](C:/Users/gokha/.codex/visualizations/2026/12/13/01a271a3-cc53-7ac3-9985-bea397fdaee6/gys-denetim-loop/gys-kaynak-gunluk-2026-12-15.pdf)
 
