@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { eskiUyarlamaHakkiBekliyor, kaynakTaslagiMi } from '../src/lib/gys-kaynak-kabul.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA_DIR = path.join(ROOT, 'src', 'data');
@@ -13,6 +14,11 @@ const soruDosyalari = fs
 const tumSorular = soruDosyalari.flatMap((f) =>
   JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8')),
 );
+
+const taslak = tumSorular.find(kaynakTaslagiMi);
+if (taslak) throw new Error(`Kaynak pilotu genel bankaya doğrudan eklenemez: ${taslak.id}`);
+const hakBekleyen = tumSorular.find((soru) => !soru.pasif && eskiUyarlamaHakkiBekliyor(soru));
+if (hakBekleyen) throw new Error(`Yeniden kullanım izni bekleyen soru aktif olamaz: ${hakBekleyen.id}`);
 const sorular = tumSorular.filter((s) => !s?.pasif);
 const pasifSayisi = tumSorular.length - sorular.length;
 

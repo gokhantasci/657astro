@@ -260,7 +260,9 @@
     ],
     "kaynakHavuzlari": [
       "kamusinav_sorular.txt"
-    ]
+    ],
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-knt-84999",
@@ -297,6 +299,8 @@
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   }
 ]

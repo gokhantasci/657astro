@@ -32,7 +32,9 @@
       "Özel gelir; yalnızca mahallî idarelerin bağış ve yardımlardan elde ettiği ve genel bütçede gösterilmeyen gelirlerdir"
     ],
     "aciklama": "5018 sayılı Kanun m. 3'e göre mahallî idare, harcama birimi ve kamu malî yönetimi doğru tanımlanmıştır. Merkezî yönetim (I), (II) ve (III) sayılı cetvellerden; düzenleyici ve denetleyici kurumlar (III) sayılı cetvelden; sosyal güvenlik kurumları (IV) sayılı cetvelden oluşur; malî yıl ise takvim yılını ifade eder.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-002",
@@ -67,7 +69,9 @@
       "Belediyelerde üst yönetici, belediye encümeninin en kıdemli memur üyesidir"
     ],
     "aciklama": "5018 sayılı Kanun m. 11'e göre bakanlıklarda en üst yönetici Cumhurbaşkanınca belirlenir; il özel idarelerinde vali, belediyelerde belediye başkanı üst yöneticidir. Üst yöneticiler sorumluluklarını harcama yetkilileri, malî hizmetler birimi ve iç denetçiler aracılığıyla yerine getirir ve mahallî idarelerde meclislerine karşı sorumludurlar.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-003",
@@ -102,7 +106,9 @@
       "Bütçe ödenekleri, yıl içinde harcanmadığı takdirde izleyen malî yıl bütçesine kendiliğinden devredilir"
     ],
     "aciklama": "5018 sayılı Kanun m. 20 uyarınca kamu idareleri ödenek üstü harcama yapamaz, kullanılmayan ödenekler yıl sonunda iptal edilir ve zamanaşımına uğramamış geçen yıllar borçları ile ilama bağlı borçlar cari yıl bütçesinden ödenir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-004",
@@ -137,7 +143,9 @@
       "Faaliyet raporlarında yer alacak hususlar Sayıştay tarafından tek başına çıkarılacak yönetmelikle belirlenir"
     ],
     "aciklama": "5018 sayılı Kanun m. 41'e göre Sayıştay, mahallî idarelerin raporları hariç idare faaliyet raporlarını, mahallî idareler genel faaliyet raporunu ve genel faaliyet raporunu dış denetim sonuçlarını dikkate alarak görüşleriyle TBMM'ye sunar; görüşmelere üst yönetici veya yardımcısının ilgili bakanla katılması zorunludur.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-005",
@@ -172,7 +180,9 @@
       "Başkan ve üyelerine ayda en fazla sekiz toplantı günü için toplantı ücreti ödenir"
     ],
     "aciklama": "5018 sayılı Kanun m. 66'ya göre İç Denetim Koordinasyon Kurulu Hazine ve Maliye Bakanlığına bağlı olup yedi üyeden oluşur; asli görevleri devam eder, ayda dörtten fazla olmamak üzere toplantı ücreti ödenir ve oy hakkı olmaksızın uzman kişiler toplantılara davet edilebilir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-006",
@@ -211,7 +221,9 @@
       "Gerçek dışı belge düzenleyenlere yalnızca disiplin cezası verilir, para cezası uygulanmaz"
     ],
     "aciklama": "5018 sayılı Kanun m. 71'e göre kamu zararı kasıt, kusur veya ihmalden kaynaklanabilir ve zararın oluştuğu tarihten itibaren faiziyle tahsil edilir. m. 74 uyarınca zamanaşımı süresi fiilin işlendiği yılı izleyen malî yılın başından itibaren 10 yılın sonudur.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-007",
@@ -247,7 +259,9 @@
       "Kurul; doğrudan Hazine ve Maliye Bakanlığı bünyesinde oluşturulan ihale komisyonunu ifade eder"
     ],
     "aciklama": "4734 sayılı Kanun m. 4'te Sözleşme, Yerli istekli, EKAP ve Teminat mektubu tanımları açıkça yer almaktadır. Üzerine ihale yapılan ve sözleşme imzalanan istekli 'yüklenici', ön yeterlik için başvuran ise 'aday' olarak tanımlanmıştır.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-008",
@@ -283,7 +297,9 @@
       "Aralarında kabul edilebilir doğal bir bağlantı olmasa dahi mal alımı ve yapım işleri her zaman birlikte ihale edilir"
     ],
     "aciklama": "4734 sayılı Kanun m. 5/1 uyarınca idareler; saydamlığı, rekabeti, eşit muameleyi, güvenirliği, gizliliği, kamuoyu denetimini, ihtiyaçların uygun şartlarla ve zamanında karşılanmasını ve kaynakların verimli kullanılmasını sağlamakla sorumludur.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-009",
@@ -319,7 +335,9 @@
       "İdareler eşik değerin altında kalmak için yapım işlerini kısımlara bölerek ihale edebilir"
     ],
     "aciklama": "4734 sayılı Kanun m. 5'e göre açık ihale usulü ve belli istekliler arasında ihale usulü temel usullerdir; ödeneği bulunmayan iş için ihaleye çıkılamaz; eşik değerlerin altında kalmak için işler kısımlara bölünemez; doğal afetlere bağlı acil yapım işlerinde ÇED raporu aranmaz.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-010",
@@ -354,7 +372,9 @@
       "Yaklaşık maliyeti eşik değerin yarısının altında kalan tüm yapım işleri sadece belli istekliler arasında ihale usulüyle yapılır"
     ],
     "aciklama": "4734 sayılı Kanun m. 20 uyarınca belli istekliler arasında ihale usulünde davet edilebilecek aday sayısının 5'ten az olması veya teklif veren istekli sayısının 3'ten az olması hâlinde ihale iptal edilir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-011",
@@ -389,7 +409,9 @@
       "Bu madde kapsamında istekliler son yazılı fiyat tekliflerini ilk fiyat tekliflerinin üzerinde verebilir"
     ],
     "aciklama": "4734 sayılı Kanun m. 21'e göre (a) bendinde teklif çıkmaması pazarlık sebebidir; (b), (c) ve (f) bentlerinde ilan zorunlu değildir ve ilan yapılmayan hâllerde en az 3 istekli davet edilir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-012",
@@ -425,7 +447,9 @@
       "İhale üzerinde kalan istekli dışındaki tüm isteklilerin teminatları sözleşme imzalandıktan altı ay sonra iade edilir"
     ],
     "aciklama": "4734 sayılı Kanun m. 34'e göre tedavüldeki Türk Parası, teminat mektupları ve Devlet İç Borçlanma Senetleri teminattır; teminat mektupları dışındakiler saymanlık/muhasebe müdürlüğüne yatırılır ve idarece alınan teminatlar haczedilemez, üzerlerine ihtiyati tedbir konulamaz.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-013",
@@ -460,7 +484,9 @@
       "İhale dokümanı ile sözleşme hükümleri arasında çelişki doğduğunda idarenin tek taraflı yorumu esas alınır"
     ],
     "aciklama": "4735 sayılı Kanun m. 4 uyarınca sözleşmelerde ihale dokümanına aykırı hüküm yer alamaz, Kanunda belirtilen hâller dışında değişiklik ve ek sözleşme yapılamaz ve taraflar sözleşme hükümlerinin uygulanmasında eşit hak ve yükümlülüklere sahiptir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-014",
@@ -500,7 +526,9 @@
       "Sözleşme bedelinin aşılması pahasına işin teslim süresi kısaltılarak ek ödeme yapılabilir"
     ],
     "aciklama": "4735 sayılı Kanun m. 11'e göre muayene ve kabul komisyonu en az 3 kişiden oluşur ve müstakil kullanıma elverişli bölümler için kısmî kabul yapılabilir. m. 15'e göre sözleşme bedeli aşılmamak ve karşılıklı anlaşmak şartıyla teslim yeri ile süresinden önce teslimde süre ve ödeme şartları değiştirilebilir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-015",
@@ -536,7 +564,9 @@
       "İş eksilişinde yükleniciye sözleşme bedelinin %80’i ile yaptığı iş tutarı arasındaki farkın %15’i ödenir"
     ],
     "aciklama": "4735 sayılı Kanun m. 24'e göre anahtar teslimi götürü bedel yapım işlerinde %10, birim fiyat mal/hizmet/yapım işlerinde %20'ye kadar iş artışı yapılabilir; Cumhurbaşkanı birim fiyat yapım işlerinde bu oranı %40'a kadar artırabilir. %80'in altında kalan işlerde yüklenici işi bitirmek zorundadır ve farkın %5'i ödenir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-016",
@@ -575,7 +605,9 @@
       "Sözleşmenin izinsiz devredilmesi hâlinde idare fesih yetkisi kullanamaz, yalnızca gecikme cezası uygular"
     ],
     "aciklama": "4735 sayılı Kanun m. 20 ve 25 uyarınca en az 10 gün süreli ihtara rağmen aykırılığın sürmesi veya yasak fiil tespiti hâlinde protesto çekmeye gerek kalmaksızın kesin teminat gelir kaydedilir ve sözleşme feshedilir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-017",
@@ -610,7 +642,9 @@
       "Yardımcı hizmetler sınıfı personeli Harcırah Kanunu anlamında 'memur' sayılır, 'hizmetli' sayılmaz"
     ],
     "aciklama": "6245 sayılı Kanun m. 3'e göre harcırah; yol masrafı, gündelik, aile masrafı ve yer değiştirme masrafından birini, birkaçını veya tamamını kapsar; yardımcı hizmetler sınıfı 'hizmetli' tanımındadır.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-018",
@@ -645,7 +679,9 @@
       "Kurumca açılan bir dava sebebiyle sanık olarak başka yere gönderilenlerden lehinde sonuç çıksa dahi harcırah ödenmez"
     ],
     "aciklama": "6245 sayılı Kanun m. 14'e göre geçici görevle başka yere gönderilenlere ve memuriyet merkezi dışına vekâleten gönderilenlere yol masrafı ile yevmiye verilir; açıktan vekâleten gönderilenlere yalnız gidiş ve dönüşleri için ödenir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-019",
@@ -681,7 +717,9 @@
       "Yurtiçi geçici görevlerde ilk 90 gün tam, takip eden 90 gün için 1/2 oranında gündelik ödenir"
     ],
     "aciklama": "6245 sayılı Kanun m. 42 uyarınca yurtiçinde bir yılda aynı yerde, aynı iş için ve aynı şahsa 180 günden fazla gündelik verilemez (ilk 90 gün tam, sonraki 90 gün 2/3); yurtdışında ilk 180 gün tam, sonraki günler 2/3 ödenir.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-020",
@@ -716,7 +754,9 @@
       "Harcırah beyannamesi doğrudan Sayıştaya gönderilir, daire amirine verilmez"
     ],
     "aciklama": "6245 sayılı Kanun m. 59'a göre şahsi sebeplerle 15 gün içinde hareket etmeyenler aldıkları parayı derhâl iade eder; beyanname süresi daimi memuriyette varıştan, geçici görevde dönüşten itibaren 1 aydır; aksi sabit oluncaya kadar memurun beyanına itibar olunur.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-021",
@@ -756,7 +796,9 @@
       "İçme ve kullanma suyu havzaları ile sit alanlarında nüfusun 5.000’i aşması hâlinde belediye kurulması zorunludur"
     ],
     "aciklama": "5393 sayılı Kanun m. 4'e göre belediye kuruluş nüfusu 5.000 ve üzeridir; il ve ilçe merkezlerinde belediye kurulması zorunludur. m. 9'a göre nüfusu 500'ün altında mahalle kurulamaz ve mahalle kurulması belediye meclisi kararı ve kaymakamın görüşü üzerine valinin onayıyla olur.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-022",
@@ -792,7 +834,9 @@
       "Belediyeyi davacı veya davalı olarak yargı yerlerinde doğrudan temsil etmek"
     ],
     "aciklama": "5393 sayılı Kanun m. 18 uyarınca borçlanmaya karar vermek, taşınmazların 3 yıldan fazla kiralanmasına ve 30 yılı geçmemek üzere sınırlı aynî hak tesisine karar vermek, yönetmelikleri kabul etmek ve fahrî hemşehrilik payesi vermek belediye meclisinin yetkilerindendir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-023",
@@ -828,7 +872,9 @@
       "Kesinleşen meclis kararlarının özetleri altmış gün içinde halka duyurulur"
     ],
     "aciklama": "5393 sayılı Kanun m. 23'e göre iade süresi 5 gün, ısrar nisabı üye tam sayısının salt çoğunluğu, idari yargıya başvuru süresi 10 gün ve mülkî idare amirine gönderme süresi en geç 7 gündür; gönderilmeyen kararlar yürürlüğe girmez.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-024",
@@ -863,7 +909,9 @@
       "Konusu suç teşkil eden hususlarla ilgili olarak suç duyurusunda bulunma yetkisi yalnızca denetim komisyonu başkanına aittir"
     ],
     "aciklama": "5393 sayılı Kanun m. 25'e göre denetim komisyonu il ve ilçe belediyeleri ile nüfusu 10.000'in üzerindeki belediyelerde ocak ayında gizli oyla 3-5 üyeden oluşturulur; çalışmasını 45 iş gününde tamamlayıp raporunu mart sonuna kadar meclis başkanlığına sunar.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-025",
@@ -903,7 +951,9 @@
       "Belediyenin yıllık toplam personel giderleri her durumda bütçe gelirlerinin %50’sine kadar çıkabilir"
     ],
     "aciklama": "5393 sayılı Kanun m. 49'a göre belediye personeli belediye başkanınca atanır ve birim müdürlüğü ve üstü atamalar meclisin bilgisine sunulur. m. 68'e göre %10'u geçmeyen iç borçlanma meclis kararıyla, %10'u geçen iç borçlanma meclis üye tam sayısının salt çoğunluğu ve Bakanlık onayıyla yapılır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-026",
@@ -939,7 +989,9 @@
       "Cumhurbaşkanı yardımcıları valilere doğrudan emir ve talimat veremez"
     ],
     "aciklama": "5442 sayılı Kanun m. 9'a göre vali, ilde Cumhurbaşkanının temsilcisi ve idari yürütme vasıtasıdır; Cumhurbaşkanına karşı sorumludur; Cumhurbaşkanı yardımcıları ve bakanlar re'sen emir ve talimat verir; valiler genel emirler çıkarabilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-027",
@@ -975,7 +1027,9 @@
       "Vali, yalnızca genel kolluk kuvvetlerinin amiri olup özel kolluk teşkilatına emir veremez"
     ],
     "aciklama": "5442 sayılı Kanun m. 11 uyarınca vali ildeki genel ve özel bütün kolluk kuvvetlerinin amiridir; il içinde kolluk personelinin yerlerini değiştirebilir ve kamu düzenini korumak için 15 günü geçmemek üzere giriş-çıkış sınırlaması ile ruhsatlı dâhil silah/mermi taşıma yasağı getirebilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-028",
@@ -1014,7 +1068,9 @@
       "Kaymakam, ilçedeki adli ve askeri teşkilatı da re’sen denetler ve işten el çektirebilir"
     ],
     "aciklama": "5442 sayılı Kanun m. 27 ve 31'e göre kaymakam ilçede Cumhurbaşkanının idari yürütme vasıtasıdır (temsilcisi değildir); olağanüstü hâllerde bakanlıklarla yazışıp valiye bilgi verir; uyarma ve kınama cezalarını re'sen verir ve bu cezalar kesindir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-029",
@@ -1053,7 +1109,9 @@
       "İl idare kurulunda kararlar alınırken kurula sonradan çağrılan idare şube başkanları yalnız istişari görüş bildirir"
     ],
     "aciklama": "5442 sayılı Kanun m. 57 ve 59'a göre il idare kurulu valinin (veya görevlendireceği vali muavininin) başkanlığında sayılan müdürlerden oluşur; kurula dâhil olmayan şube başkanları kendi işlerinin görüşülmesinde üye sıfatıyla oya katılır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-030",
@@ -1089,7 +1147,9 @@
       "Bütçede fonksiyonel sınıflandırmanın ikinci düzeyleri arasında aktarma yapmak"
     ],
     "aciklama": "5302 sayılı Kanun m. 10'a göre borçlanma, yönetmelik kabulü, taşınmaz alımı ve 25 yılı geçmemek üzere sınırlı aynî hak tesisi ile encümen/ihtisas komisyonu seçimi il genel meclisinin; kamulaştırma, öngörülmeyen giderler, umuma açık yer saatleri ve ikinci düzey aktarma ise il encümeninin yetkisindedir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-031",
@@ -1125,7 +1185,9 @@
       "Norm kadro çerçevesinde kadro ihdas, iptal ve değiştirilmesine karar vermek"
     ],
     "aciklama": "5302 sayılı Kanun m. 26 uyarınca stratejik plan/bütçe hakkında görüş bildirmek, kamulaştırma kararı almak/uygulamak, öngörülmeyen giderlerin harcama yerini belirlemek ve belediye sınırları dışındaki umuma açık yerlerin açılış-kapanış saatlerini belirlemek il encümeninin görevidir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-032",
@@ -1161,7 +1223,9 @@
       "Vali tarafından yeniden görüşülmek üzere iade edilen kararlar meclisin salt çoğunluk ısrarı olmadan da yürürlüğe girer"
     ],
     "aciklama": "5302 sayılı Kanun m. 15'e göre meclis kararlarının tam metni en geç 5 gün içinde valiye gönderilir; vali 7 gün içinde iade edebilir; valiye gönderilmeyen kararlar yürürlüğe girmez; kesinleşen karar özetleri en geç 7 gün içinde halka duyurulur.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-033",
@@ -1200,7 +1264,9 @@
       "Encümenin memur olmayan üyelerine 6000 gösterge rakamı üzerinden aylık brüt ödenek verilir"
     ],
     "aciklama": "5302 sayılı Kanun m. 28'e göre memur olmayan üyelere 12000 gösterge, encümen başkanı hariç memur üyelere bunun yarısı ödenir. m. 30'a göre encümene başkanlık etmek, yargıda temsil, personel atamak ve şartsız bağışları kabul etmek valinin görevidir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-034",
@@ -1236,7 +1302,9 @@
       "Bankacılık ve sigorta muameleleri harçları"
     ],
     "aciklama": "492 sayılı Kanun m. 1'e göre Yargı, Noter, Vergi Yargısı, Tapu ve Kadastro, Konsolosluk, Pasaport/ikamet/çalışma izni/vize/tasdik, Gemi ve liman, İmtiyazname/ruhsatname/diploma ve Trafik harçları bu Kanun kapsamında alınır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-035",
@@ -1276,7 +1344,9 @@
       "Vasinin hesabının görülmesi dolayısıyla alınacak harçlar vesayet altındaki şahsın yakın akrabalarından tahsil edilir"
     ],
     "aciklama": "492 sayılı Kanun m. 2 ve 11'e göre yargı harçları (1) sayılı tarifeye tabidir; ceza mahkemelerinde şahsi haklarda celse harçları hariç harç alınır; mükellef davayı açan/işlemi isteyen, vesayette vasiden, re'sen işlemlerde lehine işlem yapılandan tahsil edilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-036",
@@ -1312,7 +1382,9 @@
       "İcra ve iflas dairelerinin kusuru olmaksızın alacaklıların talebiyle yenilenen tüm takip işlemleri"
     ],
     "aciklama": "492 sayılı Kanun m. 13'e göre vasi tayini ve azli, hâkimin reddi talebinin kabulü, yetkili makamların istediği ilam suretleri, Cumhuriyet savcılarının kamu adına açtığı hukuk davaları ve genel bütçeye dâhil idarelerin 1 ve 3 sayılı tarifedeki işlemleri harçtan müstesnadır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-037",
@@ -1356,7 +1428,9 @@
       "Vergi yargısı harçları yalnızca davayı kaybeden vergi dairesi tarafından ödenir"
     ],
     "aciklama": "492 sayılı Kanun m. 27, 28 ve 53'e göre karar ve ilam harcının 1/4'ü peşin (ölüm/cismani zararda 1/20), bakiyesi tebliğden itibaren 1 ay içinde ödenir; iş sonu maktu harçlar 15 günde ödenir; vergi yargısı harçları ilgili yargı mercilerine başvuranlarca ödenir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-038",
@@ -1396,7 +1470,9 @@
       "Bölge idare mahkemelerinde adalet komisyonu bulunmaz"
     ],
     "aciklama": "2576 sayılı Kanun m. 3 ve 3/A'ya göre bölge idare mahkemeleri başkanlık, başkanlar kurulu, daireler (en az biri idare biri vergi), adalet komisyonu ve müdürlüklerden oluşur; istinaf başvurularını ve yargı çevresindeki görev/yetki uyuşmazlıklarını kesin karara bağlar.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-039",
@@ -1436,7 +1512,9 @@
       "Genel bütçeye ait vergi, resim ve harçların zam ve cezalarına ilişkin davalar idare mahkemesinde çözümlenir"
     ],
     "aciklama": "2576 sayılı Kanun m. 5 ve 6'ya göre idare mahkemeleri (vergi ve ilk derece Danıştay hariç) iptal, tam yargı ve tahkim öngörülen imtiyazlar hariç idarî sözleşme uyuşmazlıklarını; vergi mahkemeleri ise genel bütçe, il özel idaresi, belediye ve köylere ait vergi/resim/harç ile 6183 sayılı Kanun uygulamasına ilişkin davaları çözümler.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p3-040",
@@ -1472,6 +1550,8 @@
       "Kamu kurumu niteliğindeki meslek kuruluşlarının mesleki faaliyeti sürekli engelleyen disiplin cezaları tek hâkimle çözümlenir"
     ],
     "aciklama": "2576 sayılı Kanun m. 7 (7589 sayılı Kanun değişikliği) uyarınca düzenleyici işlemler hariç; konusu 486.000 TL'yi aşmayan iptal/tam yargı ve vergi davaları ile kamu görevlilerinin geçici görevlendirme, yolluk, lojman, izin işlemleri ve uyarma cezalarına karşı açılan davalar tek hâkimle çözümlenir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   }
 ]

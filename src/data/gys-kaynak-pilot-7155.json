@@ -1,0 +1,92 @@
+{
+  "belge": "RG-30630-7155-asli",
+  "kaynakId": "tbmm",
+  "kanun": "7155",
+  "yururluk": "2019-06-01",
+  "guncelMetin": "https://mevzuat.adalet.gov.tr/mevzuat/104439",
+  "degisiklikKarsilastirmasi": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D27/Y5/T2/KanunMetni/9c9f033f-7b65-4e33-a55a-ffad250e21e8.html",
+  "bolum": "icra:iik",
+  "yazar": "codex-gys-denetim-kaynak",
+  "kayitlar": [
+    {
+      "madde": "2", "fikra": "2", "kazanim": "kapsamdaki-takipte-zorunlu-yontem",
+      "soru": "Bir internet sağlayıcısının avukatı, tüketici aboneliğine ait fatura borcunu MTS yerine olağan ilamsız takip talebiyle icra dairesine sunar. Alacağın 7155 sayılı Kanun kapsamında olduğu tartışmasızsa daire nasıl işlem yapar?",
+      "dogru": "Takip talebini reddeder.",
+      "yanlis": ["Dosyayı açıp MTS’ye aktarır.", "Ödeme emri çıkarır ve borçlunun usul itirazını bekler.", "Başvuru yönteminin seçimini borçluya bırakır.", "MTS’ye geçişi ancak alacaklı ek harç yatırırsa yapar."],
+      "aciklama": "7155 m.2/2, kapsama giren bu takibin özel yöntemle başlatılmasını zorunlu kılar. Olağan usulle verilen takip talebinin sonucu rettir.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 22, "ogreticilik": 22, "kaynak": 15 }
+    },
+    {
+      "madde": "3", "fikra": "1", "kazanim": "mts-hangi-sistem-icinde",
+      "soru": "Bir personel eğitiminde, abonelik alacağı takip işlemlerinin elektronik ortamda yürütüldüğü Merkezî Takip Sisteminin bağlı olduğu bilişim sistemi soruluyor. Şemaya hangi üst sistem yazılmalıdır?",
+      "dogru": "Ulusal Yargı Ağı Bilişim Sistemi (UYAP)",
+      "yanlis": ["Kayıtlı Elektronik Posta (KEP)", "Ulusal Elektronik Tebligat Sistemi (UETS)", "Merkezi Sicil Kayıt Sistemi (MERSİS)", "Merkezi Nüfus İdaresi Sistemi (MERNİS)"],
+      "aciklama": "7155 m.3/1, MTS’yi UYAP bünyesinde kurar. İşlemler sırasında başka sistemlerle veri alışverişi yapılabilmesi bu kurumsal bağı değiştirmez.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 22, "ogreticilik": 19, "kaynak": 15 }
+    },
+    {
+      "madde": "4", "fikra": "3", "kazanim": "takip-dayanak-belgesini-sisteme-yukleme",
+      "soru": "Alacaklı avukatı bir telefon aboneliği borcunun son ödeme tarihini ve fatura numarasını MTS formuna girdikten sonra evrak kontrolü yapar. Takibe dayanak faturayla ilgili hangi işlemi tamamlamalıdır?",
+      "dogru": "Faturayı veya alacağa ilişkin benzeri belgeyi sisteme yüklemelidir.",
+      "yanlis": ["Faturayı sadece kendi dosyasında saklaması yeterlidir.", "Faturayı ancak borçlu itiraz ederse sisteme yüklemelidir.", "Faturayı sisteme yüklemek yerine PTT birimine doğrudan vermelidir.", "Fatura numarasının girilmiş olması belgeyi yükleme zorunluluğunu kaldırır."],
+      "aciklama": "7155 m.4/3, fatura veya benzeri belgenin MTS’ye yüklenmesini ister. Formdaki fatura bilgileri bu yüklemenin yerine geçmez.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 23, "ogreticilik": 22, "kaynak": 15 }
+    },
+    {
+      "madde": "4", "fikra": "4", "kazanim": "mts-takibinin-basladigi-an",
+      "soru": "Bir elektrik aboneliğine ait takip talebinin belgeleri yüklendi, masrafları ödendi ve talep güvenli elektronik imzayla onaylandı. İşlem henüz sisteme kaydedilmedi. İcra takibi hangi anda başlamış sayılır?",
+      "dogru": "Takip talebi sisteme kaydedildiğinde.",
+      "yanlis": ["Takip masrafları ödendiğinde.", "Takip ekranı ilk kez doldurulduğunda.", "Sisteme kaydedilmeden, elektronik imza tamamlandığında.", "Ödeme emri borçluya tebliğ edildiğinde."],
+      "aciklama": "7155 m.4/4 takibin başlangıcını sistem kaydına bağlar. Talep bu aşamada Merkezî Takip Numarası alır. Ödeme ve güvenli elektronik imza kayıt öncesi işlemlerdir.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 24, "ogreticilik": 23, "kaynak": 15 }
+    },
+    {
+      "madde": "5", "fikra": "2", "kazanim": "mts-harci-ve-alinmayan-harclar",
+      "soru": "MTS üzerinden yürütülen bir abonelik takibi için harç kontrol listesi hazırlıyorsunuz. 7155 sayılı Kanunun bu takip için öngördüğü harç kaydı hangisidir?",
+      "dogru": "MTS harcı alınır. Ayrıca icraya başvurma harcı ve tahsil harcı alınmaz.",
+      "yanlis": ["MTS harcı ile icraya başvurma harcı birlikte alınır, tahsil harcı alınmaz.", "MTS harcı ve tahsil harcı alınır, icraya başvurma harcı alınmaz.", "Yalnız icraya başvurma harcı alınır.", "MTS harcı, icraya başvurma harcı ve tahsil harcı birlikte alınır."],
+      "aciklama": "7155 m.5/2, MTS harcını öngörür ve icraya başvurma harcı ile tahsil harcının ayrıca alınmayacağını düzenler.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 24, "ogreticilik": 22, "kaynak": 15 }
+    },
+    {
+      "madde": "7", "fikra": "2", "kazanim": "mts-uzerinden-itiraz-imzasi",
+      "soru": "Borçlu, tebliğ edilen abonelik ödeme emrine süresi içinde MTS üzerinden itiraz edecektir. MTS üzerinden yapılan itiraz için hangi imza yöntemi öngörülmüştür?",
+      "dogru": "Güvenli elektronik imza.",
+      "yanlis": ["Islak imzanın taranmış görüntüsü.", "Telefonla alınan tek kullanımlık kod.", "İmzasız PDF beyanı.", "Ad ve soyadın metin alanına yazılması."],
+      "aciklama": "7155 m.7/2, elektronik itirazı güvenli elektronik imzaya bağlar. Daire aracılığıyla yapılan itiraz farklı bir başvuru yoludur.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 21, "ogreticilik": 22, "kaynak": 15 }
+    },
+    {
+      "madde": "7", "fikra": "3", "kazanim": "sureli-borc-itirazi-takibi-durdurur",
+      "soru": "MTS ödeme emri tebliğ edilen bir tüketici, süresi içinde borcun tamamına itiraz etti. Avukat bu itirazın icra dosyasına etkisini kontrol ediyor. Hangi sonuç uygulanır?",
+      "dogru": "İcra takibi durur. Duran takip hakkında 2004 sayılı Kanunun ilgili hükümleri uygulanır.",
+      "yanlis": ["Takip kesinleşir ve hacze geçilir.", "Takip kendiliğinden iptal olur ve yeniden başlatılması yasaklanır.", "Takip sürer, yalnızca masraf tahsili ertelenir.", "Takibin durması için önce ayrıca maddi hukuk davası açılması gerekir."],
+      "aciklama": "7155 m.7/3’te süresinde yapılan borca itirazın etkisi durmadır. İtirazın hükümden düşürülmesi ve devamı bakımından İcra ve İflâs Kanununun ilgili hükümlerine bakılır.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 23, "ogreticilik": 23, "kaynak": 15 }
+    },
+    {
+      "madde": "7", "fikra": "5", "kazanim": "yetki-itirazini-karar-verme-usulu",
+      "soru": "Abonelik takibinde borçlu yalnız yetkiye itiraz etti. Alacaklı başlangıçta gösterdiği icra dairesinde hacze geçmek için yetki itirazının kaldırılmasını istedi. Kanun mahkemenin inceleme biçimini nasıl belirler?",
+      "dogru": "Mahkeme dosya üzerinden inceler ve kesin olarak karar verir.",
+      "yanlis": ["Mahkeme tarafları her durumda duruşmaya çağırır ve kararı istinafa açıktır.", "İtiraz ancak uzman bilirkişi raporundan sonra incelenebilir.", "Mahkeme itirazın esasını ele almadan bağlayıcı görüş için İİDB’ye gönderir.", "Yetki itirazını icra müdürü karara bağlar ve mahkeme bu aşamada görev almaz."],
+      "aciklama": "7155 m.7/5, icra dairesinin bağlı olduğu mahkemede dosya üzerinden inceleme ve kesin karar öngörür. Bu fıkra yalnız yetkiye itiraz edilen hâli düzenler.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 23, "ogreticilik": 22, "kaynak": 15 }
+    },
+    {
+      "madde": "9", "fikra": "1", "kazanim": "kanunda-boslukta-uygulanacak-icra-kanunu",
+      "soru": "Abonelik para alacağı takibini inceleyen personel, davaya dönüşmemiş bir icra işlemine ilişkin sorunun 7155 sayılı Kanunda düzenlenmediğini saptar. Önce hangi kanunun ilgili hükümlerine başvurmalıdır?",
+      "dogru": "2004 sayılı İcra ve İflâs Kanunu.",
+      "yanlis": ["6100 sayılı Hukuk Muhakemeleri Kanunu.", "6502 sayılı Tüketicinin Korunması Hakkında Kanun.", "6098 sayılı Türk Borçlar Kanunu.", "7201 sayılı Tebligat Kanunu."],
+      "aciklama": "7155 m.9/1’in açık yollaması 2004 sayılı Kanunadır. Aboneliğin tüketici sözleşmesi olması, takip usulündeki genel tamamlama kuralını değiştirmez.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 23, "ogreticilik": 22, "kaynak": 15 }
+    },
+    {
+      "madde": "Geçici 1", "fikra": "1", "kazanim": "geciste-derdest-takibin-acilis-hukuku",
+      "soru": "Bir abonelik ücreti için Mayıs 2019’da açılan takip, 1 Haziran 2019’da hâlâ derdestti. Haziran ortasında yapılacak takip işlemlerinde hangi geçiş kuralı uygulanır?",
+      "dogru": "Takip, açıldığı tarihte yürürlükte olan hükümlerle yürütülür.",
+      "yanlis": ["1 Haziran 2019 itibarıyla tüm işlemler baştan MTS’de yapılır.", "Takip yürürlük tarihinde kendiliğinden sona erer.", "Borçlu isterse açılışa kadar yapılan bütün işlemler 7155’e göre yeniden değerlendirilir.", "Takibin yöntemi, son işlem günündeki hükümlere göre her işlemde yeniden belirlenir."],
+      "aciklama": "7155 geçici m.1/1, yürürlük gününde derdest olan takipleri açılış tarihindeki rejimde bırakır. İlgili yürürlük günü m.26/1-b uyarınca 1 Haziran 2019’dur.",
+      "onDegerlendirme": { "hukuk": 35, "celdirici": 23, "ogreticilik": 24, "kaynak": 15 }
+    }
+  ]
+}

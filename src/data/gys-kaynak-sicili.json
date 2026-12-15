@@ -1,0 +1,56 @@
+{
+  "surum": "2026-12-15.1",
+  "kaynaklar": [
+    {
+      "id": "tbmm", "ad": "TBMM Kanun Arşivi", "tur": "mevzuat", "karar": "allow",
+      "erisim": { "durum": "kamusal", "soru": "hayir", "cevap": "hayir", "kontrol": "2026-12-15", "not": "7155 sayılı kanunun yayımlanan asıl PDF'i." },
+      "kanit": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc103/kanuntbmmc103/kanuntbmmc10307155.pdf",
+      "hakGerekcesi": "5846 m.31 uyarınca yalnız resmi mevzuat metni. TBMM sitesinin diğer içeriklerine kapsam genişlemez.",
+      "izin": { "tur": "resmi-norm", "kanit": "https://mevzuat.adalet.gov.tr/mevzuat/104458", "dogrulamaTarihi": "2026-12-15",
+        "url": ["https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc103/kanuntbmmc103/kanuntbmmc10307155.pdf"],
+        "islem": ["anlik-goruntu", "ozgun-taslak"] },
+      "belgeler": [{ "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc103/kanuntbmmc103/kanuntbmmc10307155.pdf",
+        "surum": "RG-30630-7155-asli", "dogrulamaTarihi": "2026-12-15", "sha256": "fa7e56ffbdca13fb2308379c4c787a468263dd488877868fe13f8e32c52e375a", "bayt": 296511 }]
+    },
+    {
+      "id": "uyap-mevzuat", "ad": "UYAP Mevzuat", "tur": "mevzuat", "karar": "metadata-only",
+      "erisim": { "durum": "kamusal", "soru": "hayir", "cevap": "hayir", "kontrol": "2026-12-15", "not": "7155 kanun sayfası. Belge sürümü arşivlenene kadar çapraz referans." },
+      "kanit": "https://mevzuat.adalet.gov.tr/mevzuat/104439", "hakGerekcesi": "Resmi metin için m.31 geçerlidir. Bu sayfa için otomatik belge erişiminin koşulları ve sürümü ayrı doğrulanır."
+    },
+    {
+      "id": "resmi-gazete", "ad": "Resmî Gazete", "tur": "mevzuat", "karar": "metadata-only",
+      "erisim": { "durum": "kamusal", "soru": "hayir", "cevap": "hayir", "kontrol": "2026-12-15", "not": "19/12/2018 tarihli 30630 sayılı yayım künyesi ve Adalet Bakanlığı nüshası." },
+      "kanit": "https://mgm.adalet.gov.tr/Resimler/SayfaDokuman/121120191156407155%20say%C4%B1l%C4%B1%20Kanun.pdf", "hakGerekcesi": "Resmi metin için m.31 geçerlidir. Bu URL bu pilotta otomatik gözlem listesinde değildir."
+    },
+    {
+      "id": "osym", "ad": "ÖSYM", "tur": "sinav", "karar": "metadata-only",
+      "erisim": { "durum": "kismi", "soru": "evet", "cevap": "evet", "kontrol": "2026-12-15", "not": "2026 İcra kitapçığı ve cevap anahtarı %10 kamusal. Tam kitapçık süreli aday girişi istiyor." },
+      "kanit": "https://www.osym.gov.tr/2026-icra-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi", "hakGerekcesi": "Duyuruda haklar ÖSYM'ye ait ve yazılı izin şartı açık. Yalnız duyuru, sınav adı, oran ve bağlantı."
+    },
+    {
+      "id": "odsgm", "ad": "MEB ÖDSGM", "tur": "sinav", "karar": "metadata-only",
+      "erisim": { "durum": "kamusal", "soru": "evet", "cevap": "evet", "kontrol": "2026-12-15", "not": "30 Kasım 2025 Adalet GYS/ÜDS soru ve cevap anahtarı duyurusu." },
+      "kanit": "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr", "hakGerekcesi": "Bu soru metinlerini üründe tekrar yayımlama hakkı doğrulanmadı. Kamusal duyuruya bağlantı verilebilir."
+    },
+    {
+      "id": "adalet-pgm", "ad": "Adalet Bakanlığı PGM", "tur": "ilan", "karar": "metadata-only",
+      "erisim": { "durum": "kamusal", "soru": "hayir", "cevap": "hayir", "kontrol": "2026-12-15", "not": "İncelenen 2025 duyurusu ve ekleri sınav kapsamını bildirir." },
+      "kanit": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328", "hakGerekcesi": "Sınav kapsamı ve resmi ek bağlantıları teyit edilir. Soru bankası izni alınmış sayılmaz."
+    },
+    {
+      "id": "adalet-cte", "ad": "Adalet Bakanlığı CTE", "tur": "ilan", "karar": "metadata-only",
+      "erisim": { "durum": "kamusal", "soru": "hayir", "cevap": "hayir", "kontrol": "2026-12-15", "not": "İncelenen 2025 GYS/ÜDS duyurusu ve kapsam ekleri." },
+      "kanit": "https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-sinav-ilani07082025062033", "hakGerekcesi": "Yalnız resmi ilan ve kapsam bilgisi referans alınır."
+    },
+    {
+      "id": "kamusinav", "ad": "KamuSınav", "tur": "egitim", "karar": "denied",
+      "erisim": { "durum": "kismi", "soru": "bilinmiyor", "cevap": "bilinmiyor", "kontrol": "2026-12-15", "not": "Paket tanıtımı kamusal. Soru, cevap, üye ve bildirim yüzeylerine erişim aranmadı." },
+      "kanit": "https://www.kamusinav.com/paketler", "hakKaniti": "https://www.kamusinav.com/icerik/uyelik-sozlesmesi", "hakGerekcesi": "Bu görevde soru alımı ve yazım girdisi olarak kullanımı kapalı. Belgelenmiş yeniden kullanım izni yok."
+    },
+    {
+      "id": "openstax", "ad": "OpenStax", "tur": "egitim", "karar": "metadata-only",
+      "erisim": { "durum": "kismi", "soru": "bilinmiyor", "cevap": "bilinmiyor", "kontrol": "2026-12-15", "not": "Yalnız lisans açıklaması incelendi. Her kitabın ve ek kaynağın koşulu ayrıca değerlendirilmeli." },
+      "kanit": "https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks", "hakGerekcesi": "Kitaplara göre lisans değişebilir. CC BY-NC-SA gibi farklı lisansları veya site genelini otomatik izin olarak kabul etme."
+    }
+  ]
+}

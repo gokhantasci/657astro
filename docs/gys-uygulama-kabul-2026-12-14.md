@@ -348,3 +348,26 @@ Canlı sayfadaki 495 ve 19.642 değerleri aynı HTTP 200 yanıtında görülüyo
 - Masaüstü Chromium 8/8 geçti. Üç sayım testi, sihirbaz, üst ve alt kategoriler, yaprak kategori kartı ve genel konu dizini/ayrıntısını kapsıyor. Beş gerçek A4 indirme geçti ve kitapçığın soru kökleri tekil, cevap anahtarı aynı uzunlukta.
 - 390 px dokunmatik Chromium 3/3 geçti. `npm.cmd run check` 0 hata, 0 uyarı ve 13 ipucu verdi.
 - Yerel önizleme `http://127.0.0.1:4478/gys-app/` üzerinde test edildi. Canlı yayın kabulü ve Dot doğrulaması açık.
+
+### 15 Aralık 2026 · K-871 · Kaynak lisansı ve özgün soru kabulü
+
+Dokuz site ve kurumun kamuya açık soru ve cevap durumu, erişim tarihi, izin kararı ve bağlantısı `src/data/gys-kaynak-sicili.json` dosyasında tutuluyor. TBMM arşivindeki 7155 sayılı Kanunun belli bir PDF nüshası pilotun izinli dayanağı. FSEK m.31 kapsamında resmen yayımlanmış mevzuat metni kullanılabiliyor. FSEK Ek m.8, koşulları karşılayan üçüncü taraf veri tabanları için ayrıca hak tanıyor. ÖSYM'nin kamusal %10 kitapçığı ile MEB ÖDSGM duyurusu yalnız kaynak bağlantısı ve kapsam bilgisi sağlar. KamuSınav için içerik alımı kapalı. [FSEK](https://mevzuat.adalet.gov.tr/mevzuat/104458) · [ÖSYM duyurusu](https://www.osym.gov.tr/2026-icra-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi) · [TBMM Kanun nüshası](https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc103/kanuntbmmc103/kanuntbmmc10307155.pdf)
+
+- İcra ve İflâs Hukuku için 7155 sayılı Kanunun 10 ayrı fıkra ve kazanımına birer senaryo yazıldı. Geliştirici puanları 91–97. K17, iki İcra profilinin kayıtlı kapsamı, kaynak izin kaydı ve belgenin SHA-256 özeti kontrol edildi. Sonraki değişiklikte düzenlenen haciz isteme süresi pilot kapsamı dışında tutuldu. 10 soru Dot incelemesi bekliyor. Aktif pilota eklenen soru sayısı 0. [Sonraki kanun değişikliği, m.56](https://cdn.tbmm.gov.tr/KKBSPublicFile/D27/Y5/T2/KanunMetni/9c9f033f-7b65-4e33-a55a-ffad250e21e8.html)
+- Aynı kök, eş cevapla yüksek sözcük benzerliği ve kayıtlı aynı kazanım tespitleri karantinaya gider. Eski bankada kazanım kimliği olmayan kayıtların anlamca benzerliği bağımsız inceleme gerektirir. Testte geçerli onayın farklı kişiye ve tam içerik özetine bağlandığı doğrulandı.
+- Beş dosyadaki 179 `kamusinav-uyarlama` kaydı `kaynak-yeniden-kullanim-izni-bekliyor` gerekçesiyle yerel bankada karantinaya alındı. Bu kayıtlarda yeniden kullanım izni alanı bulunmadı. Kayıtlar kaynak dosyalarında gerekçeleriyle duruyor. Kamusal paket 18.436'dan 18.257 aktif soruya indi. Önceki `ks-sem-` grubunun 585 kaydının tamamı pasif.
+- Kaynak türü boş 914 kayıt, 18 dosyada izleniyor. Bunlardan 188 kayıtta önceki soru havuzu veya kaynak kaydı kimliği var. Bu grubun hak incelemesi kayıt başına kanıtla yapılacak.
+- İzinli adaptör, bir belge için tam HTTPS adresini ve izin verilen işlemi arar. Canlı gözlemde TBMM `robots.txt` yanıtı HTTP 302 verdi. Gözlem belgeyi çağırmadan durdu. Pilot dayanağı daha önce doğrulanan 296.511 baytlık resmi nüshadır. SHA-256 değeri `fa7e56ffbdca13fb2308379c4c787a468263dd488877868fe13f8e32c52e375a`. [Resmî Gazete nüshası](https://mgm.adalet.gov.tr/Resimler/SayfaDokuman/121120191156407155%20say%C4%B1l%C4%B1%20Kanun.pdf)
+
+| Kabul komutu | Sonuç |
+| --- | --- |
+| `node --test tests/gys-kaynak-kabul.test.mjs tests/gys-sinav-kaydi.test.mjs` | 16/16 geçti. İzin türleri, ret, 401/403/429 durdurma, kopya, kalite, K17, bağımsız onay, doğrudan içe alma engeli ve İcra kotaları kapsandı. |
+| `node scripts/gys-kaynak-kabul.mjs` | Ağsız ve yazmasız doğrulama. 10 inceleme bekliyor, 0 karantina, 0 aktif pilot. |
+| `node scripts/gys-kaynak-kabul.mjs --izle` | 1 kaynak kural gereği durduruldu. Saklanan önceki gözlem JSON'u `--onceki=rapor.json` ile verilebilir. |
+| `node scripts/gys-kaynak-kabul.mjs --kota-etkisi` | 22 PGM profili için karantina öncesi ve sonrası 100'er tohumla toplam 4.400 deneme. Her iki durumda 15 profil 100/100 tam deneme veriyor. Yedi kısmi profilin tabaka açıkları ve en kısa plan uzunlukları aynı. |
+| `node scripts/gys-dogrula.mjs` ve `node scripts/gys-kapsam-denetim.mjs` | 94 paket, 37.136 tekil kayıt ve 0 kapsam ihlali. |
+| `node scripts/gys-paketle.mjs` | 18.257 aktif, 18.879 pasif. Eski kamusal paketten tam 179 uyarlama çıktı. Diğer kayıtların baytları ve sırası aynı. Aktif dosya SHA-256 `75a54edb33a7acf78e7750cd742488ffd9385f32b9827c1272d9167afcb64585`. |
+| Yerel HTTP | GYS ana ekranı 200. Karantinadaki `ks-657-001` soru sayfası 404. |
+| `py -3 scripts/gys-kaynak-gunluk.py gözlem.json günlük.pdf` | ReportLab ile 1 sayfa A4 üretildi. Sayfa PNG'ye çevrildi ve okunabilirlik kontrolü yapıldı. |
+
+Canlı kabul, Dot'un kayıt başına hukuk ve özgünlük kararı ile İcra profillerine aktarım ve yetkili yayını kapsıyor. Önceki uyarlamaların hak incelemesi, belgenin günlük otomatik gözlemi ve canlı kabul açık. [Denetim bulgusu](https://denetim.657.com.tr/findings/fnd_e75b796b83b483c4a331fa42) · [Günlük kaynak raporu](C:/Users/gokha/.codex/visualizations/2026/12/13/01a271a3-cc53-7ac3-9985-bea397fdaee6/gys-denetim-loop/gys-kaynak-gunluk-2026-12-15.pdf)

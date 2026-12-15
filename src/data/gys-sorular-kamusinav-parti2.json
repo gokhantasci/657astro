@@ -32,7 +32,9 @@
       "Disiplin soruşturması kapsamında memurun özel konutunun idari amirce aranması"
     ],
     "aciklama": "Adli ve Önleme Aramaları Yönetmeliği m. 5'e göre adlî arama; makul şüphe altında bulunan kimsenin, saklananın, şüphelinin, sanığın veya hükümlünün yakalanması ve suçun iz, eser, emare veya delillerinin elde edilmesi amacıyla konutta, işyerinde, üzerinde, özel kâğıtlarında, eşyasında ve aracında yapılan araştırma işlemidir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-002",
@@ -67,7 +69,9 @@
       "İlgili kişinin yanında bulunan kişilerin tutum ve davranışları değerlendirmeye alınamaz"
     ],
     "aciklama": "Yönetmelik m. 6 uyarınca makul şüphe, hayatın akışına göre somut olaylar karşısında genellikle duyulan şüphe olup somut olgulara dayanması, ihbar veya şikâyeti destekleyen emarelerin bulunması gerekir; aramanın zamanı, yeri, kişinin ve yanındakilerin tutumları ile eşyanın niteliği dikkate alınır.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-003",
@@ -101,7 +105,9 @@
       "Herkesin serbestçe girebildiği açık pazar yerleri"
     ],
     "aciklama": "Yönetmelik m. 7/4 gereğince kolluk âmirlerince konutta, iş yerinde ve kamuya açık olmayan kapalı alanlarda arama kararı (yazılı emri) verilemez. Bu yerlerde arama ancak hâkim kararı veya gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının yazılı emriyle yapılabilir.",
-    "guven": 93
+    "guven": 93,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-004",
@@ -137,7 +143,9 @@
       "Soruşturma dosyasında görevlendirilecek müdafiin baro sicil numarası"
     ],
     "aciklama": "Yönetmelik m. 11'de adlî arama tutanağında yer alacak hususlar tek tek sayılmıştır: karar/emir tarih-sayısı ve mercii, yer-tarih-saat, konu, aranan kişinin kimlik/eşkâl bilgileri, araç/konut bilgileri, sonuçlar ve el konulan eşya, yakalananlar, yaralanma veya maddî zarar durumu ile işlemi yapanların adı, soyadı, sicili ve unvanı.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-005",
@@ -173,7 +181,9 @@
       "Halka açık olmayan özel büro ve çalışma odaları"
     ],
     "aciklama": "Yönetmelik m. 19/2'de önleme aramasının yapılabileceği yerler (toplantı ve gösteri yürüyüşü yerleri, halkın topluca bulunduğu yerler, yerleşim yerlerinin giriş ve çıkışları, toplu taşıma ve seyreden taşıtlar vb.) sayılmış; m. 19/3'te ise konutta, yerleşim yerinde ve kamuya açık olmayan özel işyerlerinde ve eklentilerinde önleme araması yapılamayacağı hükme bağlanmıştır.",
-    "guven": 98
+    "guven": 98,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-006",
@@ -209,7 +219,9 @@
       "Arama iznini talep eden kolluk görevlisinin görev yaptığı şube kodu"
     ],
     "aciklama": "Yönetmelik m. 20/3'e göre önleme araması talep, emir ve kararlarında aramanın sebebi, aramanın konusu ve kapsamı, aramanın yapılacağı yer ve geçerli olacağı zaman süresi açıkça yer alır. Ayrıca hâkim tarafından verilen kararlar aleyhine mülkî âmir tarafından kanun yollarına başvurulabilir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-007",
@@ -243,7 +255,9 @@
       "Spor müsabakalarında arama kararı Gençlik ve Spor İl Müdürlüğü tarafından verilir"
     ],
     "aciklama": "Yönetmelik m. 23 uyarınca spor alanlarının çevresinde, stadyum/spor salonu girişleri ile turnike girişlerinde müsabakayla ilgili olarak hâkim kararı veya gecikmesinde sakınca bulunan hâllerde mülkî âmirin yazılı izni ile kolluk tarafından ya da kolluğun denetiminde özel güvenlik görevlilerince üst araması yapılır ve aykırı madde ve cisimler geçici olarak koruma altına alınır.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-008",
@@ -279,7 +293,9 @@
       "Dernek merkezinde suç işlenmesini önlemek amacıyla yapılacak arama"
     ],
     "aciklama": "Yönetmelik m. 25'te hâkimden önleme araması kararı veya emri alınması gerekmeyen hâller sayılmıştır: kamu hizmetine özgülenmiş bina/tesislere girişler, sivil hava meydanları/limanlar/sınır kapıları, OHAL valisi emri (2935 s.K. m.11), muhafaza altına alınan kişiler ve 298 sayılı Seçim Kanunu kapsamındaki silah taşıma yasağı aramaları.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-009",
@@ -314,7 +330,9 @@
       "Arama kararına karşı başvurulabilecek idare mahkemesinin adı ve adresi"
     ],
     "aciklama": "Yönetmelik m. 26'ya göre suç unsuruna rastlanmadığı durumlarda aranan kişinin talebi hâlinde kendisine; arama kararı veya emrinin tarih ve sayısı, aramanın tarih ve saati, yeri, aranan şahsın ve arayan görevlinin kimlik bilgilerinin yer aldığı bir belge verilir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-010",
@@ -354,7 +372,9 @@
       "Şüphelinin gündüz işyerinde bulunamaması hâlinde kolluğun re’sen gece yaptığı konut araması"
     ],
     "aciklama": "Yönetmelik m. 31/3 uyarınca konut, işyeri ve diğer kapalı yerlerde gece adlî arama ancak suçüstü hâlinde, gecikmesinde sakınca bulunan hâlde, firar eden kişi/tutuklu/hükümlünün tekrar yakalanması hâlinde ve geceleyin herkesin girip çıkabileceği umuma açık istirahat ve eğlence yerlerinde yapılabilir. Önleme aramaları, denetimler ve kontroller ise her zaman yapılabilir.",
-    "guven": 97
+    "guven": 97,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-011",
@@ -389,7 +409,9 @@
       "İş sağlığı ve güvenliği tedbirlerini değişen şartlara uyarlamak sadece işyeri hekiminin yükümlülüğüdür."
     ],
     "aciklama": "6331 sayılı Kanun m. 4 uyarınca işveren; risk değerlendirmesi yapar/yaptırır, tedbirlere uyulup uyulmadığını izler ve denetler, çalışanın işe uygunluğunu gözetir. Dışarıdan uzman hizmet alınması ve çalışanların yükümlülükleri işverenin sorumluluğunu etkilemez; İSG tedbirlerinin maliyeti çalışanlara yansıtılamaz.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-012",
@@ -424,7 +446,9 @@
       "Çalışanların işe uyumunu sağlamak için işyerinin tasarımını değiştirmekten kaçınmak"
     ],
     "aciklama": "6331 sayılı Kanun m. 5'e göre risklerden korunma ilkeleri arasında; risklerden kaçınmak, kaçınılmayan riskleri analiz etmek, risklerle kaynağında mücadele etmek, tehlikeli olanı tehlikesiz veya daha az tehlikeli olanla değiştirmek ve toplu korunma tedbirlerine kişisel korunma tedbirlerine göre öncelik vermek yer alır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-013",
@@ -459,7 +483,9 @@
       "Çalışmaktan kaçınma hakkını kullanan çalışanın iş sözleşmesi işveren tarafından bildirimsiz feshedilebilir"
     ],
     "aciklama": "6331 sayılı Kanun m. 13 uyarınca çalışan, ciddi ve yakın tehlikede kurula (yoksa işverene) başvurur; talebi yönünde karar verilirse tedbirler alınıncaya kadar çalışmaktan kaçınabilir ve bu dönemdeki ücreti ile diğer hakları saklıdır. Tehlike önlenemez ise usule uymadan güvenli yere gidebilir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-014",
@@ -494,7 +520,9 @@
       "Meslek hastalığı ön tanısı koyan işyeri hekimi vakayı doğrudan Sosyal Güvenlik Kurumuna bildirmekle yetinir, sevk yapmaz"
     ],
     "aciklama": "6331 sayılı Kanun m. 14'e göre işveren; iş kazalarını kazadan sonraki 3 iş günü içinde, meslek hastalıklarını ise öğrendiği tarihten itibaren 3 iş günü içinde SGK'ya bildirir. Sağlık hizmeti sunucuları iş kazalarını, yetkilendirilen sağlık hizmeti sunucuları da meslek hastalığı tanısını en geç 10 gün içinde SGK'ya bildirir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-015",
@@ -534,7 +562,9 @@
       "Altı aydan kısa süren geçici işlerde de çalışan sayısına bakılmaksızın İSG kurulu kurulur"
     ],
     "aciklama": "6331 sayılı Kanun m. 20'ye göre çalışan temsilcisi sayıları: 2-50 arası 1, 51-100 arası 2, 101-500 arası 3, 501-1000 arası 4, 1001-2000 arası 5, 2001+ ise 6'dır; baş temsilci temsilciler arasında seçimle belirlenir; yetkili sendika varsa sendika temsilcisi çalışan temsilcisi olarak da görev yapar. Madde 22'ye göre ise 50 ve daha fazla çalışanın bulunduğu ve 6 aydan fazla süren sürekli işlerin yapıldığı işyerlerinde İSG kurulu oluşturulur.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-016",
@@ -568,7 +598,9 @@
       "Tebligat gideri ödenmeyen her türlü evrak ilan yoluyla tebliğ edilir"
     ],
     "aciklama": "7201 sayılı Kanun m. 34'e göre Kazai Tebligat faslı adli ve idari kaza mercilerince yapılacak tebligat işlerinde uygulanır. Verilen süreye rağmen ödenmeyen tebligat gideri dava dilekçesinin tebliğine ilişkin ise HUMK m. 409 (güncel HMK m. 150) uyarınca işlem yapılır; diğer hâllerde tebligat konusu talepten vazgeçilmiş sayılır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-017",
@@ -602,7 +634,9 @@
       "Tüzel kişiler için resmî kayıtlardaki adres esas alınmaz, fiilî çalışma adresi dikkate alınır"
     ],
     "aciklama": "7201 sayılı Kanun m. 35 uyarınca; adres değiştiren kimse yenisini bildirmez ve AKS'de yerleşim yeri adresi tespit edilemezse evrak eski adrese ait binanın kapısına asılır ve asılma tarihi tebliğ tarihi sayılır. Tüzel kişilerde daha önce tebligat yapılmamış olsa bile resmî kayıtlardaki adres esas alınır. Yurt dışındaki Türk vatandaşında ise bildirimin adrese ulaştığının belgelendiği tarihten 30 gün sonra tebligat yapılmış sayılır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-018",
@@ -645,7 +679,9 @@
       "Vekillerin birbirine makbuz karşılığında yaptığı tebligatın geçerli olması için mahkeme kalemince onaylanması gerekir"
     ],
     "aciklama": "7201 sayılı Kanun m. 36'ya göre celse esnasında veya kalemde evrakın tutanağa geçirilerek veya imza karşılığında tevdii tebliğ hükmündedir; ayrıca tebliğ mazbatası düzenlenmez ve masraf alınmaz. m. 37'ye göre sıfatları tespit edilen avukat katiplerine ve stajyerlerine müteakip celse gün/saatinin bildirilmesi avukata tebliğ hükmündedir. m. 38'e göre vekiller makbuz mukabilinde birbirine tebligat yapabilir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-019",
@@ -692,7 +728,9 @@
       "Cumhuriyet Başsavcılığına yapılan tebligat süreye başlangıç olacaksa gün ve imza varakanın aslına değil tebliğ mazbatasına yazılır"
     ],
     "aciklama": "7201 sayılı Kanun m. 39'a göre hasım olan kimseye muhatap namına tebliğ yapılamaz; m. 40'a göre tebligata ait kararlar muayyen celse beklenmeden verilir; m. 41'e göre adli/idari kaza mercileri ve adalet daireleri re'sen veya talep hâlinde memur vasıtasıyla tebligata karar verebilir; m. 43'e göre Cumhuriyet Başsavcılığına tebligat varaka aslının gösterilmesiyle olur ve süre başlangıcıysa gün asla işaret ve imza edilir.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-020",
@@ -735,7 +773,9 @@
       "İdari tebligat hükümleri yalnızca belediyeler tarafından çıkarılan tebligatlarda uygulanır"
     ],
     "aciklama": "7201 sayılı Kanun m. 45'e göre kazai ve mali tebligatın dışında kalan tebligat idari tebligattır. m. 47'ye göre birden ziyade şahsı temsil edene bir nüsha verilir; ancak yalnız evrakı tebellüğ için tevkil olunana temsil ettiği şahıs sayısı kadar nüsha verilir. m. 48'e göre gümrük ve inhisar işlerinde hazır bulunan alakalıya tebligat memur vasıtasıyla yapılır.",
-    "guven": 98
+    "guven": 98,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-021",
@@ -777,7 +817,9 @@
       "Cebrî icra veya miras yoluyla taşınmaz iktisap edenler adres bildirme yükümlülüğünden muaftır"
     ],
     "aciklama": "7201 sayılı Kanun m. 49'a göre tapuda kayıtlı taşınmazların veya miras, istimlak, cebrî icra veya mahkeme ilâmı ile iktisapta bulunan hak sahipleri adreslerini ve yenisini bulundukları yerin tapu idaresine bildirmeye mecburdur; bildirmemeleri hâlinde AKS adresleri tebligat adresi kabul edilir. m. 51'e göre mali tebliğler kendi kanunlarında sarahat yoksa bu Kanunun umumi hükümlerine göre yapılır.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-022",
@@ -849,7 +891,9 @@
       "Kanuni mümessili bulunan kişilere hiçbir istisna olmaksızın daima bizzat kendilerine tebligat yapılır"
     ],
     "aciklama": "7201 sayılı Kanun m. 11 uyarınca vekil ile takip edilen işlerde tebligat vekile yapılır; vekil birden çoksa birine tebligat yeterlidir, birden fazlasına yapılmışsa ilkine yapılan tebliğ tarihi asıl tebliğ tarihi sayılır. Avukat bürosunda yapılacak tebligatlar resmî çalışma gün ve saatleri içinde yapılır.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-024",
@@ -887,7 +931,9 @@
       "Erat sınıfındaki askerlere tebligat kıta kumandanı yerine doğrudan kendi şahsi adreslerine posta ile yapılır"
     ],
     "aciklama": "7201 sayılı Kanun m. 14'e göre astsubaylar hariç erata yapılacak tebliğler kıta kumandanı ve müessese amiri gibi en yakın üste yapılır. m. 32'ye göre ise tebliğ usulüne aykırı yapılmış olsa bile muhatabı tebliğe muttali olmuşsa muteber sayılır ve muhatabın beyan ettiği tarih tebliğ tarihi kabul edilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-025",
@@ -923,7 +969,9 @@
       "Kamu kurumu niteliğindeki meslek kuruluşlarının üyesi olmak"
     ],
     "aciklama": "657 sayılı Kanun m. 7 uyarınca Devlet memurları siyasi partiye üye olamaz, herhangi bir siyasi parti, kişi veya zümrenin yararını/zararını hedef tutan davranışta bulunamaz, görevinde ayrım yapamaz, siyasi ve ideolojik amaçlı beyan ve eylemlerde bulunamaz.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-026",
@@ -958,7 +1006,9 @@
       "Memurun ergin olup ayrı hanede ikamet eden çocuklarının tüm taşınır ve taşınmaz malları"
     ],
     "aciklama": "657 sayılı Kanun m. 14 gereğince Devlet memurları; kendileriyle, eşlerine ve velayetleri altındaki çocuklarına ait taşınır ve taşınmaz malları, alacak ve borçları hakkında özel kanunda yazılı hükümler uyarınca mal bildirimi verirler.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-027",
@@ -993,7 +1043,9 @@
       "Anonim veya limited şirketlerde yönetim yetkisi olmayan yalnızca sermaye ortağı (pay sahibi) olmak"
     ],
     "aciklama": "657 sayılı Kanun m. 28 uyarınca memurlar tacir/esnaf sayılacak faaliyette bulunamaz, ticaret/sanayi müesseselerinde görev alamaz, ticari mümessil/vekil veya kollektif şirket ortağı / komandit şirkette komandite ortak olamazlar. Ancak üyesi oldukları yapı, kalkınma ve tüketim kooperatifleri, kamu kurumu niteliğindeki meslek kuruluşları ve kanunla/CBK ile kurulmuş yardım sandıklarının yönetim/denetim/disiplin kurulu üyelikleri ile kurumlarını temsilen iştirak görevleri istisnadır.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-028",
@@ -1029,7 +1081,9 @@
       "Görevini devamlı yapmasına engel olmayan hafif bir fiziksel rahatsızlığı bulunanlar"
     ],
     "aciklama": "657 sayılı Kanun m. 48/A-5 uyarınca kasten işlenen bir suçtan 1 yıl veya daha fazla hapis cezasına mahkûm olanlar ile affa uğramış olsa bile zimmet, irtikâp, rüşvet, hırsızlık, dolandırıcılık, sahtecilik, güveni kötüye kullanma, devletin güvenliğine ve anayasal düzene karşı suçlar gibi katalog suçlardan mahkûm olanlar Devlet memuru olamazlar. Taksirli suçlar bu kapsama girmez.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-029",
@@ -1065,7 +1119,9 @@
       "Mazeret izinleri sırasında memurun tüm mali hakları kesilir"
     ],
     "aciklama": "657 sayılı Kanun m. 104'e göre kadın memura doğumdan önce 8, doğumdan sonra 16 hafta (toplam 24 hafta) analık izni verilir; çoğul gebelikte doğum öncesi süreye 2 hafta eklenir (toplam 26 hafta). Babalık izni 10 gün; evlenme ve ölüm hâllerinde mazeret izni 7 gündür.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-030",
@@ -1099,7 +1155,9 @@
       "Kanser veya akıl hastalığı gibi uzun süreli hastalıklarda memurun kendisine en fazla altı ay hastalık izni verilir"
     ],
     "aciklama": "657 sayılı Kanun m. 105 uyarınca; memurun bakmakla yükümlü olduğu veya refakat etmediği takdirde hayatı tehlikeye girecek ana, baba, eş ve çocukları ile kardeşlerinden birinin ağır kaza geçirmesi veya tedavisi uzun süren hastalığı hâlinde, sağlık kurulu raporuyla belgelendirilmesi şartıyla aylık ve özlük hakları korunarak 3 aya kadar refakat izni verilir ve gerektiğinde bir katına kadar uzatılır.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-031",
@@ -1139,7 +1197,9 @@
       "Verilen süre içinde savunma yapmayan memurun savunma süresi otomatik olarak bir hafta uzar"
     ],
     "aciklama": "657 sayılı Kanun m. 125/E'ye göre siyasi partiye girmek, bir yılda toplam 20 gün özürsüz göreve gelmemek ve amirlerine, maiyetindekilere ve iş sahiplerine fiili tecavüzde bulunmak Devlet memurluğundan çıkarma cezasını gerektirir. m. 130'a göre savunması alınmadan hiçbir disiplin cezası verilemez ve savunma süresi 7 günden az olamaz.",
-    "guven": 98
+    "guven": 98,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-032",
@@ -1175,7 +1235,9 @@
       "Devlete ait resmi belge, araç, gereç ve benzerlerini özel menfaat sağlamak için kullanmak"
     ],
     "aciklama": "657 sayılı Kanun m. 125/B'ye göre; görev sırasında amire hâl ve hareketi ile saygısız davranmak, resmî belge/araç/gereci kaybetmek veya özel işlerde kullanmak ve yetkisiz basına demeç vermek kınama cezasını gerektirir. Buna karşılık gerçeğe aykırı rapor düzenlemek ve mal bildiriminde bulunmamak kademe ilerlemesinin durdurulmasını; amire sözle saygısızlık ve özel menfaat için kullanmak aylıktan kesmeyi; göreve geç gelmek uyarmayı gerektirir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-033",
@@ -1213,7 +1275,9 @@
       "Anayasanın bağlayıcılığı temel hak ve hürriyetler bölümüyle sınırlıdır"
     ],
     "aciklama": "Anayasa m. 9'a göre yargı yetkisi Türk Milleti adına bağımsız ve tarafsız mahkemelerce kullanılır ('ve tarafsız' ibaresi 2017 değişikliğiyle eklenmiştir). m. 11'e göre Anayasa hükümleri yasama, yürütme ve yargı organlarını, idare makamlarını ve diğer kuruluş ve kişileri bağlayan temel hukuk kurallarıdır; kanunlar Anayasaya aykırı olamaz.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-034",
@@ -1252,7 +1316,9 @@
       "Basın hürriyetinin sınırlanmasında Anayasanın 26 ve 27’nci maddeleri uygulanmaz"
     ],
     "aciklama": "Anayasa m. 28'e göre basın hürdür, sansür edilemez; basımevi kurmak izin alma ve mali teminat yatırma şartına bağlanamaz. m. 32'ye göre düzeltme ve cevap hakkı ancak kişilerin haysiyet ve şereflerine dokunulması veya gerçeğe aykırı yayın yapılması hâllerinde tanınır; yayımlanmazsa hâkim müracaat tarihinden itibaren en geç 7 gün içinde karar verir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-035",
@@ -1291,7 +1357,9 @@
       "Miras hakkı mülkiyet hakkından farklı olarak kamu yararı amacıyla dahi kanunla sınırlanamaz"
     ],
     "aciklama": "Anayasa m. 35'e göre herkes mülkiyet ve miras haklarına sahiptir; bu haklar ancak kamu yararı amacıyla kanunla sınırlanabilir ve mülkiyet hakkının kullanılması toplum yararına aykırı olamaz. m. 43'e göre kıyılar Devletin hüküm ve tasarrufu altındadır ve yararlanmada öncelikle kamu yararı gözetilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-036",
@@ -1331,7 +1399,9 @@
       "Mahkemeler, mevzuatta açık hüküm bulunmaması gerekçesiyle görev ve yetkisi içindeki davaya bakmaktan kaçınabilir"
     ],
     "aciklama": "Anayasa m. 36 (Hak arama hürriyeti) uyarınca herkes iddia, savunma ve adil yargılanma hakkına sahiptir ve hiçbir mahkeme görev ve yetkisi içindeki davaya bakmaktan kaçınamaz. m. 37 (Kanuni hâkim güvencesi) uyarınca hiç kimse kanunen tabi olduğu mahkemeden başka bir merci önüne çıkarılamaz ve olağanüstü merciler kurulamaz.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-037",
@@ -1371,7 +1441,9 @@
       "Ara seçimler genel seçimden on iki ay geçtikten sonra her zaman yapılabilir"
     ],
     "aciklama": "Anayasa m. 76'ya göre 18 yaşını dolduran, en az ilkokul mezunu olan, kısıtlı olmayan, askerlikle ilişiği olmayan, kamu hizmetinden yasaklı olmayan ve taksirli suçlar hariç toplam 1 yıl veya daha fazla hapis (veya katalog suçlar) cezasına hüküm giymemiş her Türk milletvekili seçilebilir. m. 78'e göre savaş sebebiyle TBMM seçimleri 1 yıl geriye bırakabilir; kural olarak genel seçimlere 1 yıl kala ara seçim yapılamaz.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-038",
@@ -1411,7 +1483,9 @@
       "TBMM'de karar yeter sayısı hiçbir şekilde üye tamsayısının beşte birinden az olamaz"
     ],
     "aciklama": "Anayasa m. 79'a göre YSK 7 asıl ve 4 yedek üyeden (6 Yargıtay, 5 Danıştay) oluşur ve kararları kesindir, başka bir mercie başvurulamaz. m. 96'ya göre TBMM üye tamsayısının en az 1/3'ü ile toplanır ve karar yeter sayısı hiçbir şekilde üye tamsayısının 1/4'ünün bir fazlasından az olamaz.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-039",
@@ -1451,7 +1525,9 @@
       "Cumhurbaşkanının kısmen uygun bulmadığı kanunlarda TBMM kanunun tümünü yeniden görüşmek zorundadır"
     ],
     "aciklama": "Anayasa m. 89'a göre Cumhurbaşkanı kanunları 15 gün içinde yayımlar veya gerekçesiyle geri gönderir (bütçe kanunları hariç); kısmen iadede TBMM sadece uygun bulunmayan maddeleri görüşebilir; TBMM üye tamsayısının salt çoğunluğuyla aynen kabul ederse kanun yayımlanır. m. 104'e göre Cumhurbaşkanı yardımcıları ile bakanları atar ve görevlerine son verir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   },
   {
     "id": "ks-p2-040",
@@ -1487,6 +1563,8 @@
       "Anayasa Mahkemesi Başkanı ve başkanvekilleri Cumhurbaşkanı tarafından beş yıl için atanır"
     ],
     "aciklama": "Anayasa m. 146 uyarınca Anayasa Mahkemesi 15 üyeden kurulur: TBMM 3 üye (2 Sayıştay, 1 serbest avukat), Cumhurbaşkanı 12 üye (3 Yargıtay, 2 Danıştay, 3 YÖK öğretim üyesi, 4 üst kademe yönetici/serbest avukat/1. sınıf hâkim-savcı/en az 5 yıl AYM raportörü) seçer. Üyeler için 45 yaş şartı vardır; Başkan ve 2 başkanvekili üyeler arasından 4 yıl için seçilir.",
-    "guven": 99
+    "guven": 99,
+    "pasif": true,
+    "pasifNeden": "kaynak-yeniden-kullanim-izni-bekliyor"
   }
 ]

@@ -4,6 +4,7 @@ import agacVeri from '../data/gys-agac.json';
 import konularVeri from '../data/gys-konular.json';
 import mufredat from '../data/gys-mufredat.json';
 import { resmiArsivSorulari } from './gys-resmi-arsiv';
+import { eskiUyarlamaHakkiBekliyor, kaynakTaslagiMi } from './gys-kaynak-kabul.mjs';
 
 const soruPaketleri = import.meta.glob<GysSoru[]>('../data/gys-sorular*.json', {
   eager: true,
@@ -49,7 +50,8 @@ export const gysKonular = konularVeri as GysKonuKaydi[];
 export const gysKanunlar = (mufredat as { kanunlar: KanunKaydi[] }).kanunlar;
 const gysHamSorular = Object.keys(soruPaketleri)
   .sort()
-  .flatMap((k) => soruPaketleri[k] ?? []);
+  .flatMap((k) => soruPaketleri[k] ?? [])
+  .filter((soru) => !kaynakTaslagiMi(soru) && !eskiUyarlamaHakkiBekliyor(soru));
 export const gysSorular = gysHamSorular.filter((s) => !s?.pasif);
 export const gysResmiArsiv = resmiArsivSorulari(gysHamSorular);
 
