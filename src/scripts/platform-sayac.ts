@@ -9,6 +9,7 @@ type Donem = {
 type PlatformSayacYaniti = {
   gys: Donem;
   onparmak: Donem;
+  onparmakGunluk?: Record<string, number>;
   saatDilimi?: string;
 };
 
@@ -124,7 +125,222 @@ function turUygula(tur: 'gys' | 'onparmak', d: Donem) {
   });
 }
 
+let onparmakGunlukMap: Record<string, number> = {};
+let duelloGunlukMap: Record<string, number> = {};
+
+function yerelOnparmakGunlukMap(): Record<string, number> {
+  const map: Record<string, number> = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(ONPARMAK_YEREL_KEY) || '[]');
+    if (Array.isArray(raw)) {
+      for (const k of raw) {
+        const g = typeof k?.gun === 'string' ? k.gun.slice(0, 10) : '';
+        if (g) map[g] = (map[g] || 0) + 1;
+      }
+    }
+  } catch {
+    /* geç */
+  }
+  return map;
+}
+
+function tarihEkle(iso: string, deltaGun: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + deltaGun);
+  return d.toISOString().slice(0, 10);
+}
+
+function seviyeHesapla(val: number, max: number): number {
+  if (val <= 0 || max <= 0) return 0;
+  const r = val / max;
+  if (r <= 0.25) return 1;
+  if (r <= 0.5) return 2;
+  if (r <= 0.75) return 3;
+  return 4;
+}
+
+function seriHesapla(map: Record<string, number>, bugun: string): number {
+  let streak = 0;
+  let cur = (map[bugun] || 0) > 0 ? bugun : tarihEkle(bugun, -1);
+  while ((map[cur] || 0) > 0) {
+    streak++;
+    cur = tarihEkle(cur, -1);
+  }
+  return streak;
+}
+
+const AYLAR_KISA = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+
+function renderHeatmap(scope: string) {
+  const host = document.getElementById('opSayacHeatmap');
+  if (!host) return;
+  const isDuello = scope === 'duello';
+  const source = isDuello
+    ? duelloGunlukMap
+    : (Object.keys(onparmakGunlukMap).length ? onparmakGunlukMap : yerelOnparmakGunlukMap());
+  const birim = isDuello ? 'düello' : 'yazılan metin';
+  const bugun = istanbulBugun();
+
+  let startIso = bugun;
+  let endIso = bugun;
+  let baslik = 'Yazım takvimi';
+  let stripMode = false;
+
+  if (scope === 'bugun') {
+    baslik = 'Son 14 gün · Bugün';
+    startIso = tarihEkle(bugun, -13);
+    stripMode = true;
+  } else if (scope === 'hafta') {
+    baslik = 'Bu hafta (Pzt–Paz)';
+    const wd = (new Date(`${bugun}T00:00:00Z`).getUTCDay() + 6) % 7;
+    startIso = tarihEkle(bugun, -wd);
+    endIso = tarihEkle(startIso, 6);
+    stripMode = true;
+  } else if (scope === 'ay') {
+    baslik = `${AYLAR_KISA[Number(bugun.slice(5, 7)) - 1]} ${bugun.slice(0, 4)} · Bu ay`;
+    startIso = `${bugun.slice(0, 8)}01`;
+    const nextMonth = new Date(`${startIso}T00:00:00Z`);
+    nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
+    nextMonth.setUTCDate(0);
+    endIso = nextMonth.toISOString().slice(0, 10);
+  } else if (scope === 'duello') {
+    baslik = 'Düello takvimi (son 90 gün)';
+    startIso = tarihEkle(bugun, -89);
+  } else if (scope === 'yil') {
+    baslik = `${bugun.slice(0, 4)} yılı yazım takvimi`;
+    startIso = `${bugun.slice(0, 4)}-01-01`;
+  } else {
+    baslik = 'Yıllık yazım takvimi (son 52 hafta)';
+    startIso = tarihEkle(bugun, -364);
+  }
+
+  const days: string[] = [];
+  for (let d = startIso; d <= endIso; d = tarihEkle(d, 1)) days.push(d);
+  const vals = days.map((d) => source[d] || 0);
+  const max = Math.max(0, ...vals);
+  const activeDays = vals.filter((v) => v > 0).length;
+  const totalCount = vals.reduce((a, b) => a + b, 0);
+  const streak = seriHesapla(source, bugun);
+
+  if (stripMode) {
+    const cells = days.map((d) => {
+      const v = source[d] || 0;
+      const lvl = seviyeHesapla(v, max);
+      const gunNo = d.slice(8, 10);
+      return `<div class="op-hm-cell" data-lvl="${lvl}" data-date="${d}" data-val="${v}" title="${d}: ${fmt(v)} ${birim}">${gunNo}</div>`;
+    }).join('');
+    host.innerHTML = `
+      <div class="op-hm-head">
+        <span class="op-hm-title">${baslik}</span>
+        <span class="op-hm-summary"><strong>${activeDays}</strong> aktif gün · <strong>${fmt(totalCount)}</strong> ${birim} · <strong>${streak}</strong> gün seri</span>
+      </div>
+      <div class="op-hm-grid op-hm-grid--strip">${cells}</div>
+      <div class="op-hm-foot">
+        <span class="op-hm-hoverinfo" data-hm-info>Detay için karelerin üzerine gelin</span>
+        <span class="op-hm-legend">Az <span class="op-hm-cell" data-lvl="0"></span><span class="op-hm-cell" data-lvl="1"></span><span class="op-hm-cell" data-lvl="2"></span><span class="op-hm-cell" data-lvl="3"></span><span class="op-hm-cell" data-lvl="4"></span> Çok · İstanbul (GMT+3)</span>
+      </div>`;
+  } else {
+    const firstWd = (new Date(`${startIso}T00:00:00Z`).getUTCDay() + 6) % 7;
+    const padded: Array<string | null> = [...Array(firstWd).fill(null), ...days];
+    const colCount = Math.ceil(padded.length / 7);
+    const monthLabels: string[] = [];
+    let lastM = -1;
+    for (let c = 0; c < colCount; c++) {
+      const firstDay = padded.slice(c * 7, c * 7 + 7).find(Boolean);
+      const m = firstDay ? Number(firstDay.slice(5, 7)) - 1 : -1;
+      if (m >= 0 && m !== lastM) {
+        monthLabels.push(`<span>${AYLAR_KISA[m]}</span>`);
+        lastM = m;
+      } else {
+        monthLabels.push('<span></span>');
+      }
+    }
+    const cells = padded.map((d) => {
+      if (!d) return '<div class="op-hm-cell" data-empty="1"></div>';
+      const v = source[d] || 0;
+      const lvl = seviyeHesapla(v, max);
+      return `<div class="op-hm-cell" data-lvl="${lvl}" data-date="${d}" data-val="${v}" title="${d}: ${fmt(v)} ${birim}"></div>`;
+    }).join('');
+    host.innerHTML = `
+      <div class="op-hm-head">
+        <span class="op-hm-title">${baslik}</span>
+        <span class="op-hm-summary"><strong>${activeDays}</strong> aktif gün · <strong>${fmt(totalCount)}</strong> ${birim} · <strong>${streak}</strong> gün seri</span>
+      </div>
+      <div class="op-hm-scroll">
+        <div class="op-hm-months" style="grid-template-columns:repeat(${colCount},12px)">${monthLabels.join('')}</div>
+        <div class="op-hm-body">
+          <div class="op-hm-days" aria-hidden="true"><span>Pzt</span><span></span><span>Çar</span><span></span><span>Cum</span><span></span><span>Paz</span></div>
+          <div class="op-hm-grid">${cells}</div>
+        </div>
+      </div>
+      <div class="op-hm-foot">
+        <span class="op-hm-hoverinfo" data-hm-info>Detay için karelerin üzerine gelin</span>
+        <span class="op-hm-legend">Az <span class="op-hm-cell" data-lvl="0"></span><span class="op-hm-cell" data-lvl="1"></span><span class="op-hm-cell" data-lvl="2"></span><span class="op-hm-cell" data-lvl="3"></span><span class="op-hm-cell" data-lvl="4"></span> Çok · İstanbul (GMT+3)</span>
+      </div>`;
+  }
+  const infoEl = host.querySelector<HTMLElement>('[data-hm-info]');
+  host.querySelectorAll<HTMLElement>('.op-hm-cell[data-date]').forEach((cell) => {
+    cell.addEventListener('mouseenter', () => {
+      if (infoEl) infoEl.textContent = `${cell.dataset.date}: ${fmt(Number(cell.dataset.val || 0))} ${birim}`;
+    });
+  });
+}
+
+function initHeatmapHover() {
+  const wrap = document.getElementById('opSayacWrap');
+  const pop = document.getElementById('opSayacHeatmap');
+  if (!wrap || !pop) return;
+  let hideTimer = 0;
+  let activeScope = '';
+
+  const show = (scope: string) => {
+    clearTimeout(hideTimer);
+    activeScope = scope;
+    wrap.querySelectorAll<HTMLElement>('[data-heatmap-scope]').forEach((el) => {
+      el.dataset.hmActive = el.dataset.heatmapScope === scope ? '1' : '0';
+    });
+    renderHeatmap(scope);
+    pop.hidden = false;
+  };
+  const scheduleHide = () => {
+    clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      pop.hidden = true;
+      activeScope = '';
+      wrap.querySelectorAll<HTMLElement>('[data-heatmap-scope]').forEach((el) => { el.dataset.hmActive = '0'; });
+    }, 140);
+  };
+
+  wrap.querySelectorAll<HTMLElement>('[data-heatmap-scope]').forEach((card) => {
+    const scope = card.dataset.heatmapScope || 'toplam';
+    card.addEventListener('mouseenter', () => show(scope));
+    card.addEventListener('focusin', () => show(scope));
+    card.addEventListener('click', () => {
+      if (!pop.hidden && activeScope === scope) scheduleHide();
+      else show(scope);
+    });
+  });
+  wrap.addEventListener('mouseleave', scheduleHide);
+  wrap.addEventListener('focusout', (e) => {
+    if (!wrap.contains(e.relatedTarget as Node | null)) scheduleHide();
+  });
+  pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !pop.hidden) { pop.hidden = true; activeScope = ''; }
+  });
+  window.addEventListener('657:duello-stats', (ev: Event) => {
+    const detail = (ev as CustomEvent<{ gunluk?: Record<string, number> }>).detail;
+    if (detail?.gunluk && typeof detail.gunluk === 'object') {
+      duelloGunlukMap = detail.gunluk;
+      if (!pop.hidden && activeScope === 'duello') renderHeatmap('duello');
+    }
+  });
+}
+
 function uygula(veri: PlatformSayacYaniti) {
+  if (veri.onparmakGunluk && typeof veri.onparmakGunluk === 'object') {
+    onparmakGunlukMap = veri.onparmakGunluk;
+  }
   for (const tur of ['gys', 'onparmak'] as const) {
     const d = veri[tur];
     if (!d) continue;
@@ -211,6 +427,7 @@ export async function platformSayacYenile(): Promise<void> {
 }
 
 if (typeof window !== 'undefined' && document.querySelector('[data-platform-sayac]')) {
+  initHeatmapHover();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => void platformSayacYenile(), { once: true });
   } else {

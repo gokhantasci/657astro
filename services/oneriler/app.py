@@ -332,7 +332,12 @@ def create_app(overrides=None):
             gys_toplam_stat = conn.execute('SELECT COALESCE(SUM(cozum), 0) FROM gys_soru_stats').fetchone()[0]
             gys['toplam'] = max(gys['toplam'], int(gys_toplam_stat or 0))
             onparmak = ozet('klavye_daily', 'day', 'yazim')
-        return jsonify(gys=gys, onparmak=onparmak, saatDilimi='Europe/Istanbul')
+            onparmak_rows = conn.execute(
+                'SELECT day, COALESCE(SUM(yazim), 0) FROM klavye_daily WHERE day >= ? GROUP BY day ORDER BY day',
+                ((today - timedelta(days=370)).isoformat(),),
+            ).fetchall()
+            onparmak_gunluk = {r[0]: int(r[1] or 0) for r in onparmak_rows if int(r[1] or 0) > 0}
+        return jsonify(gys=gys, onparmak=onparmak, onparmakGunluk=onparmak_gunluk, saatDilimi='Europe/Istanbul')
 
     mulakat_adresleri = None
     mulakat_yenileme = 0.0

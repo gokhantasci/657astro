@@ -69,38 +69,41 @@ const jsonLd = [
   </header>
 
   <div class="container page" data-op-ana>
-    <section class="op-ana-sayac" data-platform-sayac="onparmak" aria-label="Yazılan metin istatistikleri">
-      <div class="op-ana-sayac__kart">
-        <span class="op-ana-sayac__etiket">Bugün</span>
-        <strong class="op-ana-sayac__deger num" data-ps-bugun>0</strong>
-        <small>yazılan metin</small>
-      </div>
-      <div class="op-ana-sayac__kart">
-        <span class="op-ana-sayac__etiket">Bu Hafta</span>
-        <strong class="op-ana-sayac__deger num" data-ps-hafta>0</strong>
-        <small>yazılan metin</small>
-      </div>
-      <div class="op-ana-sayac__kart">
-        <span class="op-ana-sayac__etiket">Bu Ay</span>
-        <strong class="op-ana-sayac__deger num" data-ps-ay>0</strong>
-        <small>yazılan metin</small>
-      </div>
-      <div class="op-ana-sayac__kart">
-        <span class="op-ana-sayac__etiket">Bu Yıl</span>
-        <strong class="op-ana-sayac__deger num" data-ps-yil>0</strong>
-        <small>yazılan metin</small>
-      </div>
-      <div class="op-ana-sayac__kart op-ana-sayac__kart--toplam">
-        <span class="op-ana-sayac__etiket">Tüm Zamanlar</span>
-        <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
-        <small>toplam metin</small>
-      </div>
-      <div class="op-ana-sayac__kart op-ana-sayac__kart--duello">
-        <span class="op-ana-sayac__etiket">Bugün Düello</span>
-        <strong class="op-ana-sayac__deger num" id="opDuelloBugun">0</strong>
-        <small>gerçekleşen düello</small>
-      </div>
-    </section>
+    <div class="op-sayac-wrap" id="opSayacWrap">
+      <section class="op-ana-sayac" data-platform-sayac="onparmak" aria-label="Yazılan metin istatistikleri">
+        <div class="op-ana-sayac__kart" data-heatmap-scope="bugun" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bugün</span>
+          <strong class="op-ana-sayac__deger num" data-ps-bugun>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart" data-heatmap-scope="hafta" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bu Hafta</span>
+          <strong class="op-ana-sayac__deger num" data-ps-hafta>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart" data-heatmap-scope="ay" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bu Ay</span>
+          <strong class="op-ana-sayac__deger num" data-ps-ay>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart" data-heatmap-scope="yil" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bu Yıl</span>
+          <strong class="op-ana-sayac__deger num" data-ps-yil>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart op-ana-sayac__kart--toplam" data-heatmap-scope="toplam" tabindex="0">
+          <span class="op-ana-sayac__etiket">Tüm Zamanlar</span>
+          <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
+          <small>toplam metin</small>
+        </div>
+        <div class="op-ana-sayac__kart op-ana-sayac__kart--duello" data-heatmap-scope="duello" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bugün Düello</span>
+          <strong class="op-ana-sayac__deger num" id="opDuelloBugun">0</strong>
+          <small>gerçekleşen düello</small>
+        </div>
+      </section>
+      <div class="op-heatmap-pop" id="opSayacHeatmap" hidden role="region" aria-label="Aktivite ısı haritası"></div>
+    </div>
 
     <section class="op-duello-davet panel" id="opDuelloDavet" hidden aria-label="Açık düello davetleri">
       <div class="op-ph">
@@ -300,11 +303,14 @@ const jsonLd = [
 </SubdomainLayout>
 
 <style>
+.op-sayac-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
 .op-ana-sayac {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 18px;
 }
 .op-ana-sayac__kart {
   background: var(--op-panel);
@@ -313,6 +319,14 @@ const jsonLd = [
   padding: 14px 16px;
   display: grid;
   gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.op-ana-sayac__kart:hover,
+.op-ana-sayac__kart:focus-visible,
+.op-ana-sayac__kart[data-hm-active="1"] {
+  border-color: var(--op-accent);
+  outline: none;
 }
 .op-ana-sayac__kart--toplam {
   border-color: color-mix(in srgb, var(--op-accent) 40%, var(--op-line));
@@ -397,6 +411,101 @@ const jsonLd = [
   .op-duello-kod { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--op-panel); border: 1px solid var(--op-line); color: var(--op-accent); }
   .op-duello-pin { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--op-ex-bg); color: var(--op-ex-fg); }
   .op-duello-katil { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 6px; background: #1389B8; color: #FFFFFF; white-space: nowrap; flex-shrink: 0; }
+  .op-heatmap-pop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 40;
+    background: var(--op-panel);
+    border: 1px solid var(--op-line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  }
+  .op-hm-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .op-hm-title { font-size: 13.5px; font-weight: 700; color: var(--op-heading); }
+  .op-hm-summary { font-size: 12px; color: var(--op-muted); }
+  .op-hm-summary strong { color: var(--op-accent); font-weight: 700; }
+  .op-hm-scroll { overflow-x: auto; padding-bottom: 4px; }
+  .op-hm-months {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 3px;
+    margin-left: 34px;
+    margin-bottom: 4px;
+    font-size: 10.5px;
+    color: var(--op-muted);
+    min-height: 14px;
+  }
+  .op-hm-body { display: flex; align-items: flex-start; gap: 6px; }
+  .op-hm-days {
+    display: grid;
+    grid-template-rows: repeat(7, 12px);
+    gap: 3px;
+    width: 28px;
+    flex-shrink: 0;
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--op-muted);
+  }
+  .op-hm-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 12px);
+    grid-auto-flow: column;
+    grid-auto-columns: 12px;
+    gap: 3px;
+  }
+  .op-hm-grid--strip {
+    grid-template-rows: 22px;
+    grid-auto-columns: minmax(22px, 1fr);
+    width: 100%;
+  }
+  .op-hm-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2.5px;
+    background: color-mix(in srgb, var(--op-line) 55%, transparent);
+    position: relative;
+    transition: transform 0.1s ease;
+  }
+  .op-hm-grid--strip .op-hm-cell {
+    width: auto;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--op-muted);
+    font-weight: 600;
+  }
+  .op-hm-cell[data-lvl="1"] { background: color-mix(in srgb, var(--op-accent) 28%, transparent); }
+  .op-hm-cell[data-lvl="2"] { background: color-mix(in srgb, var(--op-accent) 52%, transparent); }
+  .op-hm-cell[data-lvl="3"] { background: color-mix(in srgb, var(--op-accent) 76%, transparent); color: #fff; }
+  .op-hm-cell[data-lvl="4"] { background: var(--op-accent); color: #fff; }
+  .op-hm-cell[data-empty="1"] { background: transparent; pointer-events: none; }
+  .op-hm-cell:not([data-empty="1"]):hover { outline: 1.5px solid var(--op-heading); outline-offset: 1px; z-index: 2; }
+  .op-hm-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--op-muted);
+  }
+  .op-hm-legend { display: inline-flex; align-items: center; gap: 4px; }
+  .op-hm-legend .op-hm-cell { width: 10px; height: 10px; pointer-events: none; }
+  .op-hm-hoverinfo { min-height: 16px; color: var(--op-ink); font-weight: 550; }
 </style>
 
 <script is:inline>
@@ -415,6 +524,9 @@ const jsonLd = [
         .then(function (d) {
           if (duelloBugunEl && d && d.stats && typeof d.stats.bugun === 'number') {
             duelloBugunEl.textContent = d.stats.bugun.toLocaleString('tr-TR');
+          }
+          if (d && d.stats) {
+            window.dispatchEvent(new CustomEvent('657:duello-stats', { detail: d.stats }));
           }
           if (!d || !d.ok || !Array.isArray(d.rooms) || d.rooms.length === 0) { sec.hidden = true; return; }
           sec.hidden = false;
