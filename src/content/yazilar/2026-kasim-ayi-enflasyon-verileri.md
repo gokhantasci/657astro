@@ -3,6 +3,9 @@ title: "Kasım 2026 Enflasyon Rakamları Açıklandı: 5 Aylık Memur Enflasyon 
 description: "TÜİK’in açıkladığı Kasım 2026 verilerine göre aylık enflasyon %1,11, 5 aylık bileşik enflasyon %9,49 oldu. İşte memur ve emekli zammı, yeni katsayılar ve bağlı ödemeler."
 date: "2026-12-03"
 kategori: ["Ekonomi","Enflasyon"]
+odakAnahtar: "kasım 2026 enflasyon verileri"
+hedefAnahtarlar: ["kasım 2026 enflasyon verileri", "enflasyon farkı", "memur maaşı"]
+etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58299"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"

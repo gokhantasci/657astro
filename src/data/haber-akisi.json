@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-14T23:19:19.378Z",
+ "kontrolTarihi": "2026-12-14T23:53:19.003Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -184,20 +184,20 @@
   {
    "kaynak": "UYAP",
    "url": "https://uyap.gov.tr/Arsiv/yazi",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Alternatif Çözümler",
    "url": "https://alternatifcozumler.adalet.gov.tr/Home/Duyurular/2",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Teftiş",
    "url": "https://teftis.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 13
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "CİGM",
@@ -214,8 +214,8 @@
   {
    "kaynak": "MGM",
    "url": "https://mgm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Adli Sicil",
@@ -232,14 +232,14 @@
   {
    "kaynak": "HHGM",
    "url": "https://hhgm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "SGB",
    "url": "https://sgb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "İNHAK",
@@ -256,8 +256,8 @@
   {
    "kaynak": "Mağdur",
    "url": "https://magdur.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "ADSP",
@@ -292,8 +292,8 @@
   {
    "kaynak": "ADB",
    "url": "https://adb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "ATK",
@@ -391,10 +391,11 @@
    "kurum": "AKHİSAR ADLİYESİ",
    "tur": "acm",
    "url": "https://akhisar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 12,
-   "taranan": 31,
-   "sayfa": 2
+   "taranan": 23,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -997,7 +998,10 @@
    "tur": "acm",
    "url": "https://elbistan.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 5,
+   "taranan": 39,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1024,10 +1028,11 @@
    "kurum": "ERCİŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://ercis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 7,
-   "taranan": 89,
-   "sayfa": 2
+   "taranan": 45,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1035,10 +1040,7 @@
    "tur": "acm",
    "url": "https://eregli.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 8,
-   "taranan": 43,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1046,7 +1048,10 @@
    "tur": "acm",
    "url": "https://ergani.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 4,
+   "taranan": 41,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1054,10 +1059,7 @@
    "tur": "acm",
    "url": "https://ermenek.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 10,
-   "taranan": 19,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1100,7 +1102,10 @@
    "tur": "acm",
    "url": "https://eskisehir.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 40,
+   "taranan": 99,
+   "sayfa": 2,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1108,7 +1113,10 @@
    "tur": "acm",
    "url": "https://fatsa.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 8,
+   "taranan": 91,
+   "sayfa": 2,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1139,10 +1147,11 @@
    "kurum": "GAZİANTEP BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://gaziantepbim.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": true,
+   "basarili": false,
    "adet": 4,
-   "taranan": 94,
-   "sayfa": 2
+   "taranan": 47,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1189,8 +1198,10 @@
    "kurum": "HAKKARİ ADLİYESİ",
    "tur": "acm",
    "url": "https://hakkari.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 13,
+   "taranan": 86,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -1212,9 +1223,11 @@
    "kaynak": "Personel",
    "kurum": "IĞDIR ADLİYESİ",
    "tur": "acm",
-   "url": "https://igdir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://igdir.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 26,
+   "taranan": 88,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -1245,8 +1258,10 @@
    "kurum": "İSKENDERUN ADLİYESİ",
    "tur": "acm",
    "url": "https://iskenderun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 71,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -1284,12 +1299,9 @@
    "kaynak": "Personel",
    "kurum": "İSTANBUL BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://istanbulbim.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://istanbulbim.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 2,
-   "taranan": 42,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1455,9 +1467,12 @@
    "kaynak": "Personel",
    "kurum": "KİLİS ADLİYESİ",
    "tur": "acm",
-   "url": "https://kilis.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://kilis.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 13,
+   "taranan": 48,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1615,9 +1630,11 @@
    "kaynak": "Personel",
    "kurum": "MUSTAFAKEMALPAŞA ADLİYESİ",
    "tur": "acm",
-   "url": "https://mustafakemalpasa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://mustafakemalpasa.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 6,
+   "taranan": 10,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -1633,7 +1650,10 @@
    "tur": "acm",
    "url": "https://nazilli.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 13,
+   "taranan": 44,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1641,7 +1661,10 @@
    "tur": "acm",
    "url": "https://nevsehir.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 10,
+   "taranan": 47,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1721,15 +1744,21 @@
    "tur": "acm",
    "url": "https://reyhanli.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 6,
+   "taranan": 49,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "RİZE ADLİYESİ",
    "tur": "acm",
-   "url": "https://rize.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://rize.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 10,
+   "taranan": 35,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1823,9 +1852,11 @@
    "kaynak": "Personel",
    "kurum": "SİNOP ADLİYESİ",
    "tur": "acm",
-   "url": "https://sinop.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://sinop.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 11,
+   "taranan": 14,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -1903,9 +1934,11 @@
    "kaynak": "Personel",
    "kurum": "TARSUS ADLİYESİ",
    "tur": "acm",
-   "url": "https://tarsus.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://tarsus.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 2,
+   "taranan": 10,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -1927,17 +1960,21 @@
    "kaynak": "Personel",
    "kurum": "TEKİRDAĞ ADLİYESİ",
    "tur": "acm",
-   "url": "https://tekirdag.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://tekirdag.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 13,
+   "taranan": 15,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "TEKİRDAĞ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://tekirdagbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 0,
+   "taranan": 27,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -9559,15 +9596,6 @@
    ]
   },
   {
-   "source": "ADB",
-   "date": "2026-11-27",
-   "title": "Genel Müdürümüz Sayın Erdinç Avşar, II. Arabuluculuk Şurası’nın Açılış Programına Katıldı",
-   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/genel-mudurumuz-sayin-erdinc-avsar-ii-arabuluculuk-surasi-nin-acilis-programina-katildi27112026052229",
-   "tags": [
-    "Bilirkişi & Uzlaştırmacı"
-   ]
-  },
-  {
    "source": "Personel",
    "institution": "AFYONKARAHİSAR ADLİYESİ",
    "institutionType": "acm",
@@ -10523,6 +10551,15 @@
     "Sınav & Mülakat",
     "Sonuç & İlan",
     "İKM"
+   ]
+  },
+  {
+   "source": "HİGM",
+   "date": "2026-11-27",
+   "title": "Genel Müdürümüz Sayın Erdinç Avşar, II. Arabuluculuk Şurası’nın Açılış Programına Katıldı",
+   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/genel-mudurumuz-sayin-erdinc-avsar-ii-arabuluculuk-surasi-nin-acilis-programina-katildi27112026052229",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -14874,6 +14911,15 @@
    ]
   },
   {
+   "source": "HİGM",
+   "date": "2026-11-11",
+   "title": "Türkiye’nin Arabuluculuk Tecrübesi Londra’da Paylaşıldı",
+   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/turkiye-nin-arabuluculuk-tecrubesi-londra-da-paylasildi10112026042119",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "İYDB",
    "date": "2026-11-11",
    "title": "İşyurtları Kurumu Başkanı Özkan Nazlı’dan Sakarya Adliyesine Ziyaret",
@@ -14905,15 +14951,6 @@
     "Personel Alımı",
     "Sınav & Mülakat",
     "Sonuç & İlan"
-   ]
-  },
-  {
-   "source": "ADB",
-   "date": "2026-11-10",
-   "title": "Türkiye’nin Arabuluculuk Tecrübesi Londra’da Paylaşıldı",
-   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/turkiye-nin-arabuluculuk-tecrubesi-londra-da-paylasildi10112026042119",
-   "tags": [
-    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -15917,7 +15954,7 @@
    ]
   },
   {
-   "source": "Mağdur",
+   "source": "PGM",
    "date": "2026-10-12",
    "title": "Bakanlığımız Merkez Teşkilatı ve Personel Eğitim Merkezi Müdürlükleri ile Adli Destek ve Mağdur Hizmetleri Müdürlüklerinde Çalıştırılmak Üzere Sözleşmeli Personel Alımı Sözlü Sınav Sonuçları [Psikolog, Sosyal Çalışmacı, Koruma ve Güvenlik Görevlisi, Destek Personeli (Şoför, Aşçı, Hizmetli)]",
    "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-merkez-teskilati-ve-personel-egitim-merkezi-mudurlukleri-ile-adli-destek-ve-m12102026025323",
@@ -16526,19 +16563,19 @@
    "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/genel-mudurlugumuzden-ankara-bolge-idare-mahkemesi-uyesi-yusuf-kenan-zora-hayirli-olsun-ziyareti"
   },
   {
-   "source": "ADB",
+   "source": "HHGM",
+   "date": "2026-09-15",
+   "title": "Bilgi İşlem Genel Müdürü Mehmet Murat TUZCU'dan Genel Müdürlüğümüze çalışma ziyareti",
+   "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/bilgi-islem-genel-muduru-mehmet-murat-tuzcudan-genel-mudurlugumuze-calisma-ziyareti"
+  },
+  {
+   "source": "HİGM",
    "date": "2026-09-15",
    "title": "Arabuluculuk Çalıştayı Ankara Hakimevi'nde Gerçekleştiriliyor",
    "url": "https://adb.adalet.gov.tr/Home/SayfaDetay/arabuluculuk-calistayi-ankara-hakimevinde-gerceklestiriliyor15092026042634",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
-  },
-  {
-   "source": "HHGM",
-   "date": "2026-09-15",
-   "title": "Bilgi İşlem Genel Müdürü Mehmet Murat TUZCU'dan Genel Müdürlüğümüze çalışma ziyareti",
-   "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/bilgi-islem-genel-muduru-mehmet-murat-tuzcudan-genel-mudurlugumuze-calisma-ziyareti"
   },
   {
    "source": "Adli Sicil",
@@ -20926,12 +20963,6 @@
    ]
   },
   {
-   "source": "Teftiş",
-   "date": "2026-08-05",
-   "title": "Adalet Müfettişliklerine Atanma Taleplerine İlişkin Duyuru",
-   "url": "https://teftis.adalet.gov.tr/Home/SayfaDetay/adalet-mufettisliklerine-atanma-taleplerine-iliskin-duyuru05082026020850"
-  },
-  {
    "source": "Personel",
    "institution": "AMASYA ADLİYESİ",
    "institutionType": "acm",
@@ -20996,17 +21027,6 @@
    "personel": true,
    "tags": [
     "Sınav & Mülakat"
-   ]
-  },
-  {
-   "source": "Mağdur",
-   "date": "2026-08-01",
-   "title": "Bakanlığımız Merkez Teşkilatı ve Personel Eğitim Merkezi Müdürlükleri ile Adli Destek ve Mağdur Hizmetleri Müdürlüklerinde Çalıştırılmak Üzere Sözleşmeli Personel Alımı [Psikolog, Sosyal Çalışmacı, Koruma ve Güvenlik Görevlisi, Destek Personeli (Şoför, Aşçı, Hizmetli)] Başvuru Sonuçları",
-   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-merkez-teskilati-ve-personel-egitim-merkezi-mudurlukleri-ile-adli-destek-ve-m17072026044513",
-   "personel": true,
-   "tags": [
-    "Personel Alımı",
-    "Sonuç & İlan"
    ]
   },
   {
@@ -34607,6 +34627,17 @@
    "personel": true,
    "tags": [
     "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "PGM",
+   "date": "2026-07-17",
+   "title": "Bakanlığımız Merkez Teşkilatı ve Personel Eğitim Merkezi Müdürlükleri ile Adli Destek ve Mağdur Hizmetleri Müdürlüklerinde Çalıştırılmak Üzere Sözleşmeli Personel Alımı [Psikolog, Sosyal Çalışmacı, Koruma ve Güvenlik Görevlisi, Destek Personeli (Şoför, Aşçı, Hizmetli)] Başvuru Sonuçları",
+   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/bakanligimiz-merkez-teskilati-ve-personel-egitim-merkezi-mudurlukleri-ile-adli-destek-ve-m17072026044513",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
     "Sonuç & İlan"
    ]
   },
