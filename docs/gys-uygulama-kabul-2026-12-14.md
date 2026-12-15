@@ -371,3 +371,11 @@ Dokuz site ve kurumun kamuya açık soru ve cevap durumu, erişim tarihi, izin k
 | `py -3 scripts/gys-kaynak-gunluk.py gözlem.json günlük.pdf` | ReportLab ile 1 sayfa A4 üretildi. Sayfa PNG'ye çevrildi ve okunabilirlik kontrolü yapıldı. |
 
 Canlı kabul, Dot'un kayıt başına hukuk ve özgünlük kararı ile İcra profillerine aktarım ve yetkili yayını kapsıyor. Önceki uyarlamaların hak incelemesi, belgenin günlük otomatik gözlemi ve canlı kabul açık. [Denetim bulgusu](https://denetim.657.com.tr/findings/fnd_e75b796b83b483c4a331fa42) · [Günlük kaynak raporu](C:/Users/gokha/.codex/visualizations/2026/12/13/01a271a3-cc53-7ac3-9985-bea397fdaee6/gys-denetim-loop/gys-kaynak-gunluk-2026-12-15.pdf)
+
+### 15 Aralık 2026 · Dot öncelikleri ve eski arşiv regresyonu
+
+- 657 m.4/C için `eh-adl-05096` yalnız I ve II'yi doğru sayıyor. `p9-657-001` üç güncel statüyü doğru seçenek olarak kullanıyor. Önceki kontrolde farklı önekle aranan 05054, `esk-adl-05054` kimliğiyle aktif bankada bulundu. Güncel cevap ve 657 m.4 dayanağı korundu. Çalışma motoru, statik soru sayfası ve JSON-LD anahtarı tutarlı. [657 sayılı Kanun](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5) · [Merkezi bulgu](https://denetim.657.com.tr/findings/fnd_bfcc8b75070707988377308c)
+- İYUK m.10 için dava açılmamış, dava süreden reddedilmiş, dava derdest ve dava esastan reddedilmiş durumları sınandı. M.11 örneğinde geçen 20 günden sonra 40 gün kalıyor. `eh-adl-04157` sorusunun güncel doğru cevabı aktif bankada. [2577 sayılı Kanun](https://mevzuat.adalet.gov.tr/mevzuat/103161?query=2577) · [Merkezi bulgu](https://denetim.657.com.tr/findings/fnd_532fafc3533013d40f778d8b)
+- Arşiv testi, önceki pakette de sınav ağacına girmeyen 41 aile ve çocuk hukuku çalışma kaydını etkin sınav sorusu sayıyordu. Test artık arşiv kayıtlarının kamusal pakette aynı içerikle bulunduğunu, sınav ağacında bulunmayan kayıtların ilgili genel çalışma konusuna bağlı olduğunu ve örneklerin resmî sınava alınmadığını denetliyor. İki yerel konu sayfası HTTP 200 döndürdü ve ilgili kayıtları gösterdi. 14.199 ham arşiv kaydı pasif, ham kaynaktan yayımlanan soru sayısı 0.
+
+`PLAYWRIGHT_BASE_URL=http://127.0.0.1:4478 npx playwright test tests/gys-merkezi-denetim.spec.ts tests/gys-eski-havuz.spec.ts --reporter=line` Chromium'da 12/12 geçti. İki bulgunun canlı yayın ve bağımsız doğrulaması açık.
