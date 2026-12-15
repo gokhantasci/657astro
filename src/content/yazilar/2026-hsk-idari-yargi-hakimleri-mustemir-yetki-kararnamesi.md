@@ -1,6 +1,6 @@
 ---
 title: "HSK 15 Aralık 2026 İdari Yargı Hâkimleri Müstemir Yetki Kararnamesi Yayımlandı"
-description: "Hâkimler ve Savcılar Kurulu Birinci Dairesi, 15 Aralık 2026 tarihli 2437 ve 2438 sayılı kararlarıyla toplam 112 müstemir yetki belirlemesini ilan etti. Yeniden inceleme talepleri 18 Aralık 2026 saat 17.00'ye kadar yapılabilecek."
+description: "Hâkimler ve Savcılar Kurulu Birinci Dairesi, 15 Aralık 2026 tarihli 2437 ve 2438 sayılı kararlarıyla toplam 112 müstemir yetki belirlemesini ve 4 Ocak 2027 itibarıyla Diyarbakır BİM 6. İdari Dava Dairesi ile Kayseri 3. İdare Mahkemesinin faaliyete geçirilmesini ilan etti."
 date: "2026-12-15"
 kategori: ["Haberler", "HSK", "Mahkeme"]
 odakAnahtar: "HSK idari yargı müstemir yetki kararnamesi"
@@ -11,7 +11,14 @@ gorsel: "./gorseller/hsk-idari-yargi-mustemir-yetki-2026-12-15.jpg"
 gorselAlt: "HSK 15 Aralık 2026 İdari Yargı Hâkimlerinin Müstemir Yetki Kararnamesi haber kapağı"
 ---
 
-Hâkimler ve Savcılar Kurulu (**HSK**) Birinci Dairesince, idari yargı hâkimlerinin müstemir yetkilerinin belirlenmesi çalışmaları **15 Aralık 2026** tarihi itibarıyla sonuçlandırılarak ilan edildi. Kurulun **2437** ve **2438** sayılı kararlarıyla Bölge İdare Mahkemeleri ile İdare ve Vergi Mahkemelerinde toplam **112** yetki düzenlemesi yapıldı.
+Hâkimler ve Savcılar Kurulu (**HSK**) Birinci Dairesince, idari yargı hâkimlerinin müstemir yetkilerinin belirlenmesi çalışmaları **15 Aralık 2026** tarihi itibarıyla sonuçlandırılarak ilan edildi. Kurulun **2437** ve **2438** sayılı kararlarıyla Bölge İdare Mahkemeleri ile İdare ve Vergi Mahkemelerinde toplam **112** yetki düzenlemesi yapılırken, **4 Ocak 2027** itibarıyla faaliyete geçirilecek yeni daire ve mahkeme kararları da duyuruldu.
+
+## Yeni Faaliyete Geçirilen Daire ve Mahkemeler (4 Ocak 2027)
+
+Karar eklerinde yer alan hükümlere göre iki yeni yargı birimi **04.01.2027** tarihi itibarıyla faaliyete geçirilecek:
+
+- **Diyarbakır Bölge İdare Mahkemesi 6. İdari Dava Dairesi (2438 Sayılı Karar):** 04.01.2027 tarihi itibarıyla faaliyete geçirilecek. Diyarbakır BİM İş Bölümünde 6. İdari Dava Dairesi görevinde gösterilen konulara dair dava dosyaları diğer idari dava dairelerince bu tarihten itibaren 6. İdari Dava Dairesine devredilecek ve yeni gelen işler iş bölümüne göre İdari Dava Dairelerine tevzi edilecek.
+- **Kayseri 3. İdare Mahkemesi (2437 Sayılı Karar):** 04.01.2027 tarihinden itibaren faaliyete geçirilecek. 3. İdare Mahkemesinin esası, 2. İdare Mahkemesinin derdest dosya sayısına ulaşıncaya kadar (Kurulun ihtisas kararları gereğince 1. İdare Mahkemesine gelen işler dışında) yeni gelecek işler 3. İdare Mahkemesine tevzi edilecek; iş durumları eşitlendikten sonra 01.12.2026 tarihli ve 2331 sayılı kararda belirtilen tevzi kriterleri de dikkate alınarak idare mahkemelerine eşit olarak tevzi edilecek (değişik işler bu sayıya dâhil edilmeyecek).
 
 ## Yeniden İnceleme Talebi Takvimi
 
