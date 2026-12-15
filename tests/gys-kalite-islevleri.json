@@ -26,7 +26,7 @@
   { "id": "mulakat", "panel": "mulakat", "oncelik": "P1", "islev": "Mülakat paneli ve test veri isteği", "testler": [["gys-teslim.spec.ts", "D6 · mülakat paneli ile test"]] },
   { "id": "kaynak-ve-karantina", "oncelik": "P0", "islev": "Soru mevzuat kaynağı, bağımsız karantina ve arşiv politikası", "testler": [["gys-teslim.spec.ts", "D4 · yanlış atıflı"], ["gys-teslim.spec.ts", "D4 · bağımsız pilot"], ["gys-eski-havuz.spec.ts", "kanıtsız semantik"]] },
   { "id": "bes-pdf", "oncelik": "P1", "islev": "Mevzuat, süre, ceza, kart ve deneme kitapçığı A4 PDF indirmeleri", "testler": [["gys-p1-kota-pdf.spec.ts", "gerçek A4 PDF indirme", 5]] },
-  { "id": "kitapcik-tumu", "oncelik": "P1", "islev": "Tümü seçeneğindeki uygun soru adedi ve üretilen kitapçık", "testler": [["gys-pgm-2025.spec.ts", "D03: kaynaklar modalı"]] },
+  { "id": "kitapcik-tumu", "oncelik": "P1", "islev": "Tümü seçeneğindeki uygun soru adedi, kota varsayılanı ve üretilen kitapçık", "testler": [["gys-pgm-2025.spec.ts", "D03: kaynaklar modalı"], ["gys-pgm-2025.spec.ts", "Alan havuzu ilan kotasına eşitse"]] },
   { "id": "kitapcik-arama", "oncelik": "P1", "islev": "Resmî arşiv kitapçığını yıl, unvan ve sınav türüne göre arama", "testler": [["gys-cikmis-sorular.spec.ts", "kitapçık araması yılı"]] },
   { "id": "arsiv-soru", "oncelik": "P1", "islev": "Çalışma varyantı ve resmî A/B kitapçık anahtarı", "testler": [["gys-cikmis-sorular.spec.ts", "eski çalışma URL’si arşiv"]] },
   { "id": "soru-studyosu", "oncelik": "P2", "islev": "Soru yazım şablonu ve önizleme", "testler": [["gys-cikmis-sorular.spec.ts", "soru stüdyosu yazım kalıbını"]] },

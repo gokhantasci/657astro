@@ -13,6 +13,15 @@ const TUM_SORULAR: GysSoru[] = fs
   .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8')));
 
 test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
+  test('Alan havuzu ilan kotasına eşitse kitapçıkta kota seçili açılır', async ({ page }) => {
+    await page.goto('/gys-app/sinav/uds-muhendis-gida/uds-muhendis-gida-alan/');
+    await page.locator('[data-gys-kaynak-ac]').click();
+    await page.locator('[data-gys-deneme-ac]').click();
+    const tumu = page.locator('[data-gys-deneme-form]').getByRole('radio', { name: /Tümü/ });
+    await expect(tumu).toHaveValue('48');
+    await expect(tumu).toBeChecked();
+  });
+
   test('D01: yalnız Adalet 2025 PGM (10 GYS + 12 ÜDS) bulunur, Ek-2/D TCK içermez ve ortak soru ID paylaşılır', async ({ page }) => {
     await page.goto('/gys-app/sinavlar/');
     await expect(page.locator('h1')).toBeVisible();
