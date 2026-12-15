@@ -173,6 +173,54 @@
       "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D24/Y2/T1/KanunMetni/ce086182-aa7d-49e5-922c-361b06b696b6.html"
     },
     {
+      "id": "icra-matematik-meb", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://mufredat.meb.gov.tr/Dosyalar/201813017165445-MATEMAT%C4%B0K%20%C3%96%C4%9ERET%C4%B0M%20PROGRAMI%202018v.pdf"
+    },
+    {
+      "id": "icra-yurttaslik-aym", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1982-11-09",
+      "url": "https://anayasa.gov.tr/media/9881/temel-metinler-892025.pdf#page=20"
+    },
+    {
+      "id": "icra-turkce-tdk-ek", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html"
+    },
+    {
+      "id": "icra-turkce-tdk-noktalama", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/"
+    },
+    {
+      "id": "icra-turkce-meb", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi"
+    },
+    {
+      "id": "icra-inkilap-atam-amasya", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://atam.gov.tr/wp-content/uploads/2023/10/TURKIYE-CUMHURIYETI-TARIHI-2a-1.pdf#page=644"
+    },
+    {
+      "id": "icra-inkilap-atam-sivas", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://atam.gov.tr/wp-content/uploads/2024/05/TURKIYE-CUMHURIYETI-TARIHI-1-1.pdf#page=857"
+    },
+    {
+      "id": "icra-inkilap-tbmm-acilis", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://www.tbmm.gov.tr/kutuphane-tutanaklara-erisim"
+    },
+    {
+      "id": "icra-inkilap-tbmm-harf", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc007/kanuntbmmc007/kanuntbmmc00701353.pdf"
+    },
+    {
+      "id": "icra-kultur-ktb", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://www.ktb.gov.tr/TR-96255/turk-kulturu.html"
+    },
+    {
+      "id": "icra-kultur-ktb-kutadgu", "tur": "egitim-referansi", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://kygm.ktb.gov.tr/TR-723/kutadgu-bilig-2-baski.html"
+    },
+    {
+      "id": "icra-yurttaslik-tbmm", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1982-11-09", "yururluk": "1982-11-09",
+      "url": "https://cdn.tbmm.gov.tr/TbmmWeb/Files/anayasa/docs/1982/1982anayasas%C4%B1ilkmetin/kanundmc06502709.pdf"
+    },
+    {
       "id": "cte-2025-ilan", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2025-08-07",
       "url": "https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-sinav-ilani07082025062033"
     },
@@ -388,6 +436,108 @@
           "karsilastirmaKaynakId": "iik-2004-538-degisiklik", "metinSurumu": "538-m49" },
         { "soruId": "icra-iik-a-134", "madde": "110", "fikra": "1", "icerikSha256": "61628d05d81c5e5f82e65b0bafe391fb10fd368ff32cc28eccbf5d33b65d0d8d",
           "karsilastirmaKaynakId": "iik-2004-6352-degisiklik", "metinSurumu": "6352-m22" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "matematik", "kullanim": "ozgun", "kaynakId": "icra-matematik-meb", "metinSurumu": "2018-programi",
+      "sorular": [
+        {"soruId": "icra-pilot-mat-yuzde", "icerikSha256": "5afd26cf677517b5dc69dd0d3e225694d14e1459da07a639ef20573271509dcd"},
+        {"soruId": "icra-pilot-mat-oran", "icerikSha256": "2d4c7a1b2f37c8f7265bfb093a67d76197453e52920220f884fef6d4d8ebc0be"},
+        {"soruId": "icra-pilot-mat-ortalama", "icerikSha256": "5f6f5bd00aae05ec5180444cdde6fd215cc87ee15a57b2058d49480c56424258"},
+        {"soruId": "icra-pilot-mat-is-hizi", "icerikSha256": "fa5db99e30dc03fb276f696ae8fbf694a22a98e3c6156bbd553300052fb6e416"},
+        {"soruId": "icra-pilot-mat-ekok", "icerikSha256": "2b10a68223b292126fe703b5ab8f32c2468b3503734ca5f08dccbf85b841bdca"},
+        {"soruId": "icra-pilot-mat-denklem", "icerikSha256": "559dd68adb9d51e57781021921ba40aacdf44d7ab934538a0ae9a80974f973ea"},
+        {"soruId": "icra-pilot-mat-olasilik", "icerikSha256": "3f43cbc8b5574416aa4b0d08b065b9898c40bb19d80a6f5c2c77f1b1a7806081"},
+        {"soruId": "icra-pilot-mat-ortanca", "icerikSha256": "439f060a20442cce82952a3cd5b05ca2ddc6fc03aa1e7a084402c1052efabbb9"},
+        {"soruId": "icra-pilot-mat-alan", "icerikSha256": "9f5a0000f8f9e6071081ea6f72e39540d249082403531b516f64a1ac092b95cf"},
+        {"soruId": "icra-pilot-mat-kesir", "icerikSha256": "92e0ec6d70bab725671a3357fdc2c4ce053e9e6a154a536945c21ebfa923b8a9"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "yurttaslik", "kullanim": "ozgun", "kaynakId": "icra-yurttaslik-aym", "metinSurumu": "RG-17863-Mukerrer",
+      "kanun": "2709", "karsilastirmaKaynakId": "icra-yurttaslik-tbmm",
+      "sorular": [
+        {"soruId": "icra-pilot-yurttaslik-2709-4", "madde": "4", "fikra": "1", "icerikSha256": "16ab5d8d5ab9fda8e8a81b25cc0287b6b956797c7c02930155dbdc9de679f6bf"},
+        {"soruId": "icra-pilot-yurttaslik-2709-5", "madde": "5", "fikra": "1", "icerikSha256": "4f5fdceb7cd25ccba4933a9d576ca9c970bcb2074288ba0513fdd02f735c84b9"},
+        {"soruId": "icra-pilot-yurttaslik-2709-6", "madde": "6", "fikra": "3", "icerikSha256": "60161fc8404151799428a8ce4ac1f8e8fccf886074d08e5c79276caf0a474758"},
+        {"soruId": "icra-pilot-yurttaslik-2709-7", "madde": "7", "fikra": "1", "icerikSha256": "c583dab3d64ea6e0d2c0bb41d1024420bfbb186ad397c96c63c21438922659d9"},
+        {"soruId": "icra-pilot-yurttaslik-2709-11", "madde": "11", "fikra": "1", "icerikSha256": "3e5bd28da0fb666315a201caea494d7d1193a28a5f4376d37fe75324a65e539c"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "turkce", "kullanim": "ozgun", "kaynakId": "icra-turkce-tdk-ek", "metinSurumu": "tdk-ekler",
+      "sorular": [
+        {"soruId": "icra-pilot-turkce-baglac-de", "icerikSha256": "5ca9e4319cacf240190941d0cb64dd952c4b7e04cecbfb373cbd44a4600f38b5"},
+        {"soruId": "icra-pilot-turkce-soru-eki", "icerikSha256": "3769579bf8f4e4e3833e0ac72af47230d448cab3285e55b615d22c416f7a57cb"},
+        {"soruId": "icra-pilot-turkce-baglac-ki", "icerikSha256": "be3cb3b748c12f1eeb8fad68ab37407c53b583b21179de644e0f4636c1002d64"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "turkce", "kullanim": "ozgun", "kaynakId": "icra-turkce-tdk-noktalama", "metinSurumu": "tdk-noktalama",
+      "sorular": [
+        {"soruId": "icra-pilot-turkce-kesme", "icerikSha256": "a34a3f923d00a07553c5f0e4d05660a68698ceed581b481e1d18a896deb40691"},
+        {"soruId": "icra-pilot-turkce-virgul", "icerikSha256": "08db98dd32da25edd17a3664bf8558150df0795ebbeaf1eba63fcdcd6a17e6a2"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "turkce", "kullanim": "ozgun", "kaynakId": "icra-turkce-meb", "metinSurumu": "meb-okuma-kazanimi",
+      "sorular": [
+        {"soruId": "icra-pilot-turkce-ana-dusunce", "icerikSha256": "f293c761dead619c74ede0bfd51555a5d8728f16a5f4bec78c89f75f66bd9c82"},
+        {"soruId": "icra-pilot-turkce-cikarim", "icerikSha256": "8fef676fbf440eafb5c4b7dc25eccb022f5efd75b152a7aca5b500ca913703f2"},
+        {"soruId": "icra-pilot-turkce-neden", "icerikSha256": "8016582b9996a00e79b41a5ad65338c2bfc991caed87ad4cf8376477a010ac09"},
+        {"soruId": "icra-pilot-turkce-karsilastirma", "icerikSha256": "ba340078440297c7749ad93890b6db96da31ff003c57ae4633ebd5c8533035f4"},
+        {"soruId": "icra-pilot-turkce-baslik", "icerikSha256": "910dcb1acd5d7dfd2d0ddc01bf9b5930fe9556ebfa79936dca45110bed1d77db"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "inkilap", "kullanim": "ozgun", "kaynakId": "icra-inkilap-atam-amasya", "metinSurumu": "atam-cumhuriyet-tarihi-ii",
+      "sorular": [
+        {"soruId": "icra-pilot-inkilap-amasya", "icerikSha256": "428d7f72d014ba2c8c0c2ff8ebc1166c0c9af3c78fc94d0554393f70998b3724"},
+        {"soruId": "icra-pilot-inkilap-kongre-sira", "icerikSha256": "bbcc7624bb90568fb8d168bfca626e3b5394a2daf8717fcd4ee0430d79a46be2"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "inkilap", "kullanim": "ozgun", "kaynakId": "icra-inkilap-atam-sivas", "metinSurumu": "atam-cumhuriyet-tarihi-i",
+      "sorular": [
+        {"soruId": "icra-pilot-inkilap-temsil", "icerikSha256": "af9a9bccd28827ebf5a5fece7975b7b1de9ffc2cc74aca1bf28e41f216f590c7"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "inkilap", "kullanim": "ozgun", "kaynakId": "icra-inkilap-tbmm-acilis", "metinSurumu": "tbmm-tutanaklar-1920",
+      "sorular": [
+        {"soruId": "icra-pilot-inkilap-tbmm-ilk", "icerikSha256": "a7f39bdf0f49f50c558b552a4bd326cf14caa41dcfedd7b48a95b717bd9eb1a3"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "inkilap", "kullanim": "ozgun", "kaynakId": "icra-inkilap-tbmm-harf", "metinSurumu": "RG-1030/1928-11-03",
+      "sorular": [
+        {"soruId": "icra-pilot-inkilap-harf", "icerikSha256": "d7002c3a8a3f622411fddb0089f0a756f44d4868e39fc6a8be02a2988f58af85"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "turk-kultur", "kullanim": "ozgun", "kaynakId": "icra-kultur-ktb", "metinSurumu": "ktb-turk-kulturu",
+      "sorular": [
+        {"soruId": "icra-pilot-turk-kultur-orhun", "icerikSha256": "3ebd8ef565c98d8560897d84c278ae0c09ae23c31a311a3355403910069007c5"},
+        {"soruId": "icra-pilot-turk-kultur-divan", "icerikSha256": "3e3807489a307a1cb6871eba996b1dfd854c89e039db757db9cc2680fe2ea9fc"},
+        {"soruId": "icra-pilot-turk-kultur-sozlu-kultur", "icerikSha256": "493e6034808630057a7e9f425c361d4150808a5b57c1495e1197e4da1b6e9805"},
+        {"soruId": "icra-pilot-turk-kultur-sav", "icerikSha256": "1461c692f7230f9ca8e94d286295daa22523618108bcc4d8d509229400d84704"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "turk-kultur", "kullanim": "ozgun", "kaynakId": "icra-kultur-ktb-kutadgu", "metinSurumu": "ktb-kutadgu-bilig",
+      "sorular": [
+        {"soruId": "icra-pilot-turk-kultur-kutadgu", "icerikSha256": "71e403bcce11154e266f9cd00c5a0ab86430907a38d0163cb36e5b0491eb7f6d"}
       ]
     }
   ],

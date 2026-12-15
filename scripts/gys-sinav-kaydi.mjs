@@ -143,6 +143,8 @@ function icraKabul(sinav, uygun) {
   const baglantilar = veri.icraDogrulamalari
     .filter((kayit) => kayit.profiller.some((profil) => icraProfilKimlikleri.get(profil) === sinavId))
     .flatMap(({ profiller, sorular, ...kayit }) => sorular.map((soru) => ({ ...kayit, ...soru })));
+  const baglantiKimlikleri = baglantilar.map(({ konuId, soruId }) => JSON.stringify([konuId, soruId]));
+  assert.equal(new Set(baglantiKimlikleri).size, baglantiKimlikleri.length, 'Yinelenen İcra soru-konu bağlantısı');
   for (const baglanti of baglantilar) {
     const soru = banka.get(baglanti.soruId);
     const kaynak = kaynaklar.get(baglanti.kaynakId);
@@ -151,7 +153,10 @@ function icraKabul(sinav, uygun) {
       'İcra kota kaydında uygun banka sorusu bulunamadı: ' + baglanti.soruId);
     assert.equal(hash(JSON.stringify([soru.soru, soru.dogru, soru.yanlis, soru.aciklama])), baglanti.icerikSha256,
       'İcra sorusu değişti. Resmî dayanak ve şıklar yeniden incelenmeli: ' + baglanti.soruId);
-    const ozgun = baglanti.kullanim === 'ozgun' && soru.kaynakTuru === 'ozgun' && kaynak?.tur !== 'kitapcik';
+    const kaynakUygun = baglanti.kanun
+      ? kaynak?.tur === 'mevzuat'
+      : kaynak?.tur === 'egitim-referansi' && soru.kaynak === kaynak.url && soru.bolum === 'icra:' + baglanti.konuId;
+    const ozgun = baglanti.kullanim === 'ozgun' && soru.kaynakTuru === 'ozgun' && kaynakUygun;
     const acikIzin = baglanti.kullanim === 'acik-izin' && kaynak?.izin === 'acik-izin';
     assert.ok(kaynak && baglanti.metinSurumu && (ozgun || acikIzin),
       'İcra kota kaydında sürüm, resmî dayanak veya kullanım hakkı eksik: ' + baglanti.soruId);
@@ -192,7 +197,8 @@ function icraKabul(sinav, uygun) {
   }
   return {
     uygunBenzersiz: adaylar.length,
-    dogrulanmisSorular: [...new Set(baglantilar.map((kayit) => kayit.soruId))],
+    dogrulanmisSorular: adaylar.map((soru) => soru.id),
+    olculenKotalar: plan.tabakalar.map(({ id, grup, kota, secilen }) => ({ id, grup, kota, secilen })),
     eksikKotalar: plan.tabakalar.filter((tabaka) => tabaka.secilen < tabaka.kota),
     tamPlan: tam === 100,
     yerelMod: tam === 100 ? 'tam-deneme-adayi' : 'pratik',

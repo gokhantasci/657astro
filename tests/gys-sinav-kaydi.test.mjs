@@ -92,6 +92,14 @@ test('Sürüm, önceki faz, bağımsız denetçi, operatör, yürürlük, itiraz
 test('İcra ÖSYM ve İİDB profilleri on kota, süre, sonuç ve sözlü aşamalarını ayrı kaydeder', () => {
   const yol = fileURLToPath(new URL('../scripts/gys-sinav-kaydi.mjs', import.meta.url));
   const { matris } = JSON.parse(execFileSync(process.execPath, [yol], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 }));
+  const yerelPilot = JSON.parse(readFileSync(new URL('../src/data/gys-icra-pilot-sorular.json', import.meta.url), 'utf8'));
+  const yayinHavuzu = JSON.parse(readFileSync(new URL('../public/dosyalar/gys-sorular-havuz.json', import.meta.url), 'utf8'));
+  const yayinKimlikleri = new Set(yayinHavuzu.map((soru) => soru.id));
+  for (const soru of yerelPilot) {
+    assert.equal(yayinKimlikleri.has(soru.id), false, soru.id);
+    assert.equal(soru.dogru.length, 1, soru.id);
+    assert.equal(new Set([...soru.dogru, ...soru.yanlis]).size, 5, soru.id);
+  }
   const secme = matris.find((kayit) => kayit.faz === 1 && kayit.kurum === 'osym');
   const kurumIci = matris.find((kayit) => kayit.faz === 1 && kayit.kurum === 'iidb');
   assert.notEqual(sinavKimligi(secme), sinavKimligi(kurumIci));
@@ -101,14 +109,12 @@ test('İcra ÖSYM ve İİDB profilleri on kota, süre, sonuç ve sözlü aşamal
     assert.equal(sinav.soru, 80);
     assert.equal(sinav.sureDk, 105);
     assert.equal(sinav.basvuruSayisi, null);
-    assert.deepEqual(sinav.eksikKotalar.filter(({ id }) => id.endsWith('-tbk')), []);
-    assert.deepEqual(sinav.eksikKotalar.filter(({ id }) => id.endsWith('-ttk')), []);
-    if (sinav.eksikKotalar.length) {
-      assert.equal(sinav.yerelMod, 'pratik');
-      assert.deepEqual(sinav.tohum, { tam: 0, toplam: 100 });
-    } else {
-      assert.deepEqual(sinav.tohum, { tam: 100, toplam: 100 });
-    }
+    assert.deepEqual(sinav.eksikKotalar, []);
+    assert.deepEqual(sinav.olculenKotalar.map(({ secilen }) => secilen), [10, 10, 5, 5, 5, 8, 12, 9, 8, 8]);
+    assert.ok(sinav.uygunBenzersiz >= 80);
+    assert.equal(sinav.yerelMod, 'tam-deneme-adayi');
+    assert.equal(sinav.durum, 'hazirlikta');
+    assert.deepEqual(sinav.tohum, { tam: 100, toplam: 100 });
   }
   assert.equal(secme.sozlu.cagriSiniri, 300);
   assert.equal(kurumIci.sozlu.cagriSiniri, 200);

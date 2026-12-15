@@ -243,5 +243,425 @@
     "dogru": ["Anayasa hükümleri idare makamlarını da bağlar."],
     "yanlis": ["İdare makamları yalnız iç genelgeleriyle bağlıdır.","Anayasa, idare makamlarını ancak mahkemeden ayrıca uyarı geldiğinde bağlar.","Anayasa hükümleri yürütme ve idareye sadece tavsiye niteliğindedir.","Anayasa hükümleri sadece TBMM’nin iç çalışma düzenini bağlar."],
     "aciklama": "Anayasa m. 11/1, Anayasa hükümlerini yasama, yürütme ve yargı organlarının yanı sıra idare makamları ve diğer kuruluş ve kişiler için de bağlayıcı temel hukuk kuralları olarak düzenler."
+  },
+  {
+    "id": "icra-pilot-turkce-baglac-de",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html",
+    "soru": "Aşağıdaki cümlelerin hangisinde ekleme anlamı katan «de» bağlacı doğru yazılmıştır?",
+    "dogru": [
+      "Arşivdeki görevli de toplantıya katıldı."
+    ],
+    "yanlis": [
+      "Zeynep’de toplantıya katıldı.",
+      "Görevliyle birlikte müdürde toplantıya katıldı.",
+      "Raporda toplantıda görüşülmeli.",
+      "Toplantıya dosyalarda getirildi."
+    ],
+    "aciklama": "Doğru cümlede «de» sözcüğe «o da» anlamı katan bağlaçtır ve ayrı yazılır. Diğer cümlelerde istenen ekleme anlamını taşıyan bağlaç sözcüğe bitişik veya kesmeyle yazılmıştır."
+  },
+  {
+    "id": "icra-pilot-turkce-soru-eki",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html",
+    "soru": "Soru eki hangi cümlede yazım kurallarına uygun kullanılmıştır?",
+    "dogru": [
+      "Siz de taslağı okudunuz mu?"
+    ],
+    "yanlis": [
+      "Dosyayı gördünmü?",
+      "Bunlarıda okudunuzmu?",
+      "Benimle gelirmisin?",
+      "Onlar gidermi?"
+    ],
+    "aciklama": "«Mu» soru eki kendinden önceki sözcükten ayrı yazılır. Kişi eki soru ekinden sonra gelirse ona bitişir. Bu nedenle «gelir misin» biçimi gerekir."
+  },
+  {
+    "id": "icra-pilot-turkce-baglac-ki",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html",
+    "soru": "Aşağıdaki cümlelerin hangisinde bağlaç olan «ki» doğru yazılmıştır?",
+    "dogru": [
+      "Anladım ki belgeyi yarın getirecek."
+    ],
+    "yanlis": [
+      "Düşündümki daha önce başvurmuşsun.",
+      "Biliyorumki dosyayı kontrol ettin.",
+      "İsterimki görüşünü yazılı ilet.",
+      "Öyle yorgunduki erkenden uyudu."
+    ],
+    "aciklama": "Örneklerde «ki» iki yargıyı bağlar ve ayrı yazılır. «Anladım ki» bu kurala uyar."
+  },
+  {
+    "id": "icra-pilot-turkce-kesme",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/",
+    "soru": "Aşağıdakilerden hangisinde kurum adına gelen ekin yazımı doğrudur?",
+    "dogru": [
+      "Türk Dil Kurumuna yeni bir öneri iletildi."
+    ],
+    "yanlis": [
+      "Türk Dil Kurumu’na yeni bir öneri iletildi.",
+      "Türk Dil Kurumu na yeni bir öneri iletildi.",
+      "Türk Dil Kurumu-na yeni bir öneri iletildi.",
+      "Türk Dil Kurumu’ na yeni bir öneri iletildi."
+    ],
+    "aciklama": "Kurum, kuruluş ve iş yeri adlarına gelen ekler kesme işaretiyle ayrılmaz. Yönelme eki kurum adına bitişir."
+  },
+  {
+    "id": "icra-pilot-turkce-virgul",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/",
+    "soru": "Virgül aşağıdaki cümlelerin hangisinde sıralanan ögeleri ayırmak için doğru kullanılmıştır?",
+    "dogru": [
+      "Yazıcıdan fiş, tutanak ve kapak çıkardım."
+    ],
+    "yanlis": [
+      "Fişi ve, tutanağı aynı klasöre koydum.",
+      "Fişi, ve tutanağı aynı klasöre koydum.",
+      "Fişi veya, tutanağı getir.",
+      "Fişi yahut, tutanağı al."
+    ],
+    "aciklama": "Eş görevli ögeler virgülle ayrılabilir. Sıralamanın son iki ögesini bağlayan «ve»nin önüne veya arkasına virgül konmaz. «Veya» ve «yahut» için de aynı kural geçerlidir."
+  },
+  {
+    "id": "icra-pilot-turkce-ana-dusunce",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+    "soru": "Bir kurum, her sorudan sonra yalnızca doğru seçeneği gösteriyordu. Daha sonra her yanlış seçeneğin neden elendiğini de açıklamaya başladı. Kullanıcılar bu açıklamalarla hangi konularda yanıldıklarını fark edip çalışma planlarını değiştirebildi. Parçanın ana düşüncesi nedir?",
+    "dogru": [
+      "Seçeneklere ilişkin açıklamalar, öğrenenin eksiğini fark edip çalışmasını yönlendirmesine yardım eder."
+    ],
+    "yanlis": [
+      "Doğru seçeneği göstermek her durumda gereksizdir.",
+      "Kullanıcıların çalışma planı kurum tarafından hazırlanmalıdır.",
+      "Bir uygulamanın kalitesi yalnız soru sayısına bağlıdır.",
+      "Yanlış seçenekleri kaldırmak çalışma süresini uzatır."
+    ],
+    "aciklama": "Parça, gerekçeli geri bildirimin yanlışları anlamaya ve çalışma planını düzenlemeye katkısı üzerinde durur."
+  },
+  {
+    "id": "icra-pilot-turkce-cikarim",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+    "soru": "Başvuru doğrulaması üç aşamalıdır. İkinci aşama, ilk aşama tamamlanınca açılır. Son aşamaya geçebilmek için ikinci aşamadaki kimlik kontrolünün onaylanması gerekir. Bu açıklamadan hangisi çıkarılır?",
+    "dogru": [
+      "İlk aşamayı tamamlamak, son aşamaya doğrudan geçmek için yeterli değildir."
+    ],
+    "yanlis": [
+      "İlk aşama kimlik kontrolünden sonra açılır.",
+      "Son aşama başlamadan kimlik kontrolü yapılamaz.",
+      "Son aşamada da kimlik kontrolü zorunludur.",
+      "İlk aşamayı tamamlayan her başvuru reddedilir."
+    ],
+    "aciklama": "Son aşama için ikinci aşamada kimliğin onaylanması gerekir. İlk aşama yalnız ikinci aşamayı açar. Diğer yargılar ya verilen sırayla çelişir ya da metinde yer almaz."
+  },
+  {
+    "id": "icra-pilot-turkce-neden",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+    "soru": "«Yön levhaları yenilendiği için ziyaretçiler aradıkları salonu daha çabuk buldu.» cümlesinde neden olarak gösterilen durum hangisidir?",
+    "dogru": [
+      "Yön levhalarının yenilenmesi"
+    ],
+    "yanlis": [
+      "Ziyaretçilerin salon araması",
+      "Salonun daha çabuk bulunması",
+      "Ziyaretçilerin sayısının artması",
+      "Salonun başka yere taşınması"
+    ],
+    "aciklama": "«-dığı için» yapısından önce gelen levhaların yenilenmesi nedendir. Salonun daha çabuk bulunması sonuçtur."
+  },
+  {
+    "id": "icra-pilot-turkce-karsilastirma",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+    "soru": "Aşağıdakilerden hangisi açık bir karşılaştırma içerir?",
+    "dogru": [
+      "Yeni başvuru formu eskisinden daha kısa."
+    ],
+    "yanlis": [
+      "Form dün düzenlendi.",
+      "Başvuru formları tek klasörde saklanır.",
+      "Yeni formun başlığı değişti.",
+      "Formun ekleri e-posta ile yollandı."
+    ],
+    "aciklama": "«Eskisinden daha kısa» ifadesi, yeni ve eski formu uzunluk bakımından karşılaştırır."
+  },
+  {
+    "id": "icra-pilot-turkce-baslik",
+    "kanun": "turkce",
+    "bolum": "icra:turkce",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+    "soru": "Bir arşivde belgelerin farklı adlarla kaydedilmesi aynı dosyanın aranmasını güçleştiriyordu. Belgeler için tarih, konu ve sürüm sırasını içeren ortak bir adlandırma biçimi belirlendi. Dosyalar bu biçimde adlandırılınca arama sonuçları daha tutarlı oldu. Parçaya en uygun başlık hangisidir?",
+    "dogru": [
+      "Belgelere ortak ad verme düzeni"
+    ],
+    "yanlis": [
+      "Yeni arşiv binasının açılması",
+      "Arşivde tarih sırasının kaldırılması",
+      "Dosya sayısını azaltma yöntemleri",
+      "İnternet arama motorlarının gelişimi"
+    ],
+    "aciklama": "Parça, aramayı kolaylaştıran ortak dosya adı biçiminin oluşturulmasını anlatır. En uygun başlık doğrudan bu uygulamayı karşılar."
+  },
+  {
+    "id": "icra-pilot-inkilap-amasya",
+    "kanun": "inkilap",
+    "bolum": "icra:inkilap",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://atam.gov.tr/wp-content/uploads/2023/10/TURKIYE-CUMHURIYETI-TARIHI-2a-1.pdf#page=644",
+    "soru": "Millî Mücadele’nin hazırlık döneminde, Erzurum ve Sivas kongrelerinden önce ulusal bir kongrenin toplanmasını öngören belge hangisidir?",
+    "dogru": [
+      "Amasya Genelgesi"
+    ],
+    "yanlis": [
+      "Misak-ı Millî",
+      "Mudanya Ateşkes Antlaşması",
+      "Lozan Barış Antlaşması",
+      "Tekâlif-i Milliye Emirleri"
+    ],
+    "aciklama": "Amasya Genelgesi, hazırlık döneminde Sivas’ta ülke çapında bir kongrenin toplanmasını öngördü. Diğer belgeler kongrelerden sonraki süreçlere aittir."
+  },
+  {
+    "id": "icra-pilot-inkilap-kongre-sira",
+    "kanun": "inkilap",
+    "bolum": "icra:inkilap",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://atam.gov.tr/wp-content/uploads/2023/10/TURKIYE-CUMHURIYETI-TARIHI-2a-1.pdf#page=644",
+    "soru": "Amasya Genelgesi, Erzurum Kongresi ve Sivas Kongresi olaylarının kronolojik sırası hangisidir?",
+    "dogru": [
+      "Amasya Genelgesi – Erzurum Kongresi – Sivas Kongresi"
+    ],
+    "yanlis": [
+      "Erzurum Kongresi – Sivas Kongresi – Amasya Genelgesi",
+      "Sivas Kongresi – Erzurum Kongresi – Amasya Genelgesi",
+      "Erzurum Kongresi – Amasya Genelgesi – Sivas Kongresi",
+      "Amasya Genelgesi – Sivas Kongresi – Erzurum Kongresi"
+    ],
+    "aciklama": "Amasya Genelgesi Haziran 1919’da, Erzurum Kongresi Temmuz–Ağustos 1919’da, Sivas Kongresi Eylül 1919’da gerçekleşti."
+  },
+  {
+    "id": "icra-pilot-inkilap-temsil",
+    "kanun": "inkilap",
+    "bolum": "icra:inkilap",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://atam.gov.tr/wp-content/uploads/2024/05/TURKIYE-CUMHURIYETI-TARIHI-1-1.pdf#page=857",
+    "soru": "Erzurum Kongresi’nde oluşturulan Temsil Heyetinin yetkisinin ulusal ölçekte genişletilmesi hangi kongrede gerçekleşti?",
+    "dogru": [
+      "Sivas Kongresi"
+    ],
+    "yanlis": [
+      "Balıkesir Kongresi",
+      "Alaşehir Kongresi",
+      "Nazilli Kongresi",
+      "Pozantı Kongresi"
+    ],
+    "aciklama": "Sivas Kongresi, temsil kapsamını genişletti ve millî kuruluşları Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti çatısı altında birleştirdi."
+  },
+  {
+    "id": "icra-pilot-inkilap-tbmm-ilk",
+    "kanun": "inkilap",
+    "bolum": "icra:inkilap",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://www.tbmm.gov.tr/kutuphane-tutanaklara-erisim",
+    "soru": "Türkiye Büyük Millet Meclisinin Ankara’daki ilk toplantısının tarihi nedir?",
+    "dogru": [
+      "23 Nisan 1920"
+    ],
+    "yanlis": [
+      "19 Mayıs 1919",
+      "16 Mart 1920",
+      "20 Ocak 1921",
+      "29 Ekim 1923"
+    ],
+    "aciklama": "TBMM tutanak arşivi ilk toplantının 23 Nisan 1920’de yapıldığını gösterir."
+  },
+  {
+    "id": "icra-pilot-inkilap-harf",
+    "kanun": "inkilap",
+    "bolum": "icra:inkilap",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc007/kanuntbmmc007/kanuntbmmc00701353.pdf",
+    "soru": "1928’de kabul edilen 1353 sayılı Kanun hangi değişikliği düzenledi?",
+    "dogru": [
+      "Latin esasından alınan Türk harflerinin kabulünü"
+    ],
+    "yanlis": [
+      "Uluslararası rakamların kabulünü",
+      "Soyadı kullanımını",
+      "Millî Eğitim Bakanlığının kuruluşunu",
+      "Medeni Kanun’un kabulünü"
+    ],
+    "aciklama": "1353 sayılı Kanun, Türkçenin yazımında Latin esasından alınan Türk harflerini kabul etti. Uluslararası rakamların kabulü ayrı bir kanuni düzenlemedir."
+  },
+  {
+    "id": "icra-pilot-turk-kultur-orhun",
+    "kanun": "turk-kultur",
+    "bolum": "icra:turk-kultur",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://www.ktb.gov.tr/TR-96255/turk-kulturu.html",
+    "soru": "Orhun Yazıtları hangi devlet döneminin yazılı kültür ürünleridir?",
+    "dogru": [
+      "Göktürkler"
+    ],
+    "yanlis": [
+      "Asya Hunları",
+      "Karahanlılar",
+      "Gazneliler",
+      "Büyük Selçuklular"
+    ],
+    "aciklama": "Kültür ve Turizm Bakanlığı, Orhun Yazıtlarını Göktürkler dönemi ve Göktürk alfabesiyle ilişkilendirir."
+  },
+  {
+    "id": "icra-pilot-turk-kultur-kutadgu",
+    "kanun": "turk-kultur",
+    "bolum": "icra:turk-kultur",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://kygm.ktb.gov.tr/TR-723/kutadgu-bilig-2-baski.html",
+    "soru": "Kutadgu Bilig adlı eserin yazarı kimdir?",
+    "dogru": [
+      "Yusuf Has Hacib"
+    ],
+    "yanlis": [
+      "Kaşgarlı Mahmud",
+      "Edib Ahmed Yükneki",
+      "Ahmed Yesevî",
+      "Ali Şîr Nevâî"
+    ],
+    "aciklama": "Kutadgu Bilig, Balasagunlu Yusuf Has Hacib tarafından mesnevi biçiminde yazılmıştır."
+  },
+  {
+    "id": "icra-pilot-turk-kultur-divan",
+    "kanun": "turk-kultur",
+    "bolum": "icra:turk-kultur",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://www.ktb.gov.tr/TR-96255/turk-kulturu.html",
+    "soru": "Kaşgarlı Mahmud’un hazırladığı ve bir sözlük niteliği taşıyan eser hangisidir?",
+    "dogru": [
+      "Dîvânu Lugâti’t-Türk"
+    ],
+    "yanlis": [
+      "Kutadgu Bilig",
+      "Atabetü’l-Hakâyık",
+      "Dîvân-ı Hikmet",
+      "Muhâkemetü’l-Lugateyn"
+    ],
+    "aciklama": "Kültür ve Turizm Bakanlığı, Kaşgarlı Mahmud’un Dîvânu Lugâti’t-Türk’ü Araplara Türkçe öğretmek amacıyla hazırladığını belirtir."
+  },
+  {
+    "id": "icra-pilot-turk-kultur-sozlu-kultur",
+    "kanun": "turk-kultur",
+    "bolum": "icra:turk-kultur",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://www.ktb.gov.tr/TR-96255/turk-kulturu.html",
+    "soru": "Aşağıdakilerden hangisi Türk destancılık geleneğine ait bir anlatı örneğidir?",
+    "dogru": [
+      "Manas Destanı"
+    ],
+    "yanlis": [
+      "Kutadgu Bilig",
+      "Atabetü’l-Hakâyık",
+      "Muhâkemetü’l-Lugateyn",
+      "Dîvânu Lugâti’t-Türk"
+    ],
+    "aciklama": "Manas, Türk destancılık geleneğinin örneklerindendir. Diğer seçenekler adlandırılmış yazılı eserlerdir."
+  },
+  {
+    "id": "icra-pilot-turk-kultur-sav",
+    "kanun": "turk-kultur",
+    "bolum": "icra:turk-kultur",
+    "seviye": "orta",
+    "tur": "kavram",
+    "surum": "2026-12-15",
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://www.ktb.gov.tr/TR-96255/turk-kulturu.html",
+    "soru": "Eski Türk edebiyatı terimlerinden hangisi atasözüne karşılık gelir?",
+    "dogru": [
+      "Sav"
+    ],
+    "yanlis": [
+      "Sagu",
+      "Koşuk",
+      "Ağıt",
+      "Mesnevi"
+    ],
+    "aciklama": "Türk kültürü kaynaklarında sav, atasözü karşılığı kullanılan bir terimdir. Sagu ve ağıt ölüm veya kayıp etrafındaki söyleyişleri ifade eder. Koşuk ve mesnevi şiir biçimleriyle ilişkilidir."
   }
 ]

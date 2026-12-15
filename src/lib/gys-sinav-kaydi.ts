@@ -42,7 +42,7 @@ export interface SinavKaydi extends SinavKimligi {
 export interface ResmiKaynak {
   id: string;
   url: string;
-  tur: 'ilan' | 'ek' | 'kilavuz' | 'mevzuat' | 'kitapcik' | 'iptal' | 'itiraz' | 'takvim' | 'sonuc';
+  tur: 'ilan' | 'ek' | 'kilavuz' | 'mevzuat' | 'kitapcik' | 'iptal' | 'itiraz' | 'takvim' | 'sonuc' | 'egitim-referansi';
   izin: 'resmi-baglanti' | 'mevzuattan-ozgun-uretim' | 'acik-izin';
   tarih: string | null;
   yururluk?: string;
