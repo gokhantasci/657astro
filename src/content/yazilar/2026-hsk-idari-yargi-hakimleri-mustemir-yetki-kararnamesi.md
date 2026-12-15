@@ -1,14 +1,14 @@
 ---
-title: "HSK 15 Aralık 2026 İdari Yargı Hâkimleri Müstemir Yetki Kararnamesi Yayımlandı"
+title: "HSK 15 Aralık 2026 İdari Yargı Müstemir Yetki Kararları ve Yeni Birimler"
 description: "Hâkimler ve Savcılar Kurulu Birinci Dairesi, 15 Aralık 2026 tarihli 2437 ve 2438 sayılı kararlarıyla toplam 112 müstemir yetki belirlemesini ve 4 Ocak 2027 itibarıyla Diyarbakır BİM 6. İdari Dava Dairesi ile Kayseri 3. İdare Mahkemesinin faaliyete geçirilmesini ilan etti."
 date: "2026-12-15"
 kategori: ["Haberler", "HSK", "Mahkeme"]
-odakAnahtar: "HSK idari yargı müstemir yetki kararnamesi"
+odakAnahtar: "HSK idari yargı müstemir yetki kararları"
 hedefAnahtarlar: ["HSK müstemir yetki", "15 Aralık 2026 idari yargı", "2437 ve 2438 sayılı kararlar"]
 etiketler: ["HSK", "İdari Yargı", "Müstemir Yetki", "Bölge İdare Mahkemesi", "İdare Mahkemesi", "Vergi Mahkemesi"]
 kaynak: "https://hsk.gov.tr/idari-yargi-h-kimlerinin-mustemir-yetkilerinin-belirlenmesine-iliskin-15122026-tarihli-duyuru"
 gorsel: "./gorseller/hsk-idari-yargi-mustemir-yetki-2026-12-15.jpg"
-gorselAlt: "HSK 15 Aralık 2026 İdari Yargı Hâkimlerinin Müstemir Yetki Kararnamesi haber kapağı"
+gorselAlt: "HSK 15 Aralık 2026 İdari Yargı Hâkimlerinin Müstemir Yetki Kararları haber kapağı"
 ---
 
 Hâkimler ve Savcılar Kurulu (**HSK**) Birinci Dairesince, idari yargı hâkimlerinin müstemir yetkilerinin belirlenmesi çalışmaları **15 Aralık 2026** tarihi itibarıyla sonuçlandırılarak ilan edildi. Kurulun **2437** ve **2438** sayılı kararlarıyla Bölge İdare Mahkemeleri ile İdare ve Vergi Mahkemelerinde toplam **112** yetki düzenlemesi yapılırken, **4 Ocak 2027** itibarıyla faaliyete geçirilecek yeni daire ve mahkeme kararları da duyuruldu.
