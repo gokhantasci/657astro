@@ -137,7 +137,7 @@ def register_gys_metrics(app, db, limited, admin):
             for tablo in ('gys_soru_events', 'gys_sik_events', 'gys_vote_events'):
                 conn.execute(f'DELETE FROM {tablo} WHERE created < ?', (now - 2 * 86400,))
             conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
-                         ((datetime.now(ZoneInfo('Europe/Istanbul')).date() - timedelta(days=1)).isoformat(),))
+                         ((datetime.now(ZoneInfo('Europe/Istanbul')).date() - timedelta(days=400)).isoformat(),))
 
     @app.route('/api/gys/soru', methods=['GET', 'POST', 'OPTIONS'])
     def gys_soru_stats():
@@ -177,7 +177,7 @@ def register_gys_metrics(app, db, limited, admin):
                         (gun, soru_id),
                     )
                     conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
-                                 ((bugun - timedelta(days=1)).isoformat(),))
+                                 ((bugun - timedelta(days=400)).isoformat(),))
 
         req_id = data['soruId'] if request.method == 'POST' else request.args.get('soruId', '')
         with db() as conn:

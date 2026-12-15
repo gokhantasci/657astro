@@ -329,6 +329,8 @@ def create_app(overrides=None):
                     'toplam': int(row[4] or 0),
                 }
             gys = ozet('gys_soru_gunluk', 'gun', 'cozum')
+            gys_toplam_stat = conn.execute('SELECT COALESCE(SUM(cozum), 0) FROM gys_soru_stats').fetchone()[0]
+            gys['toplam'] = max(gys['toplam'], int(gys_toplam_stat or 0))
             onparmak = ozet('klavye_daily', 'day', 'yazim')
         return jsonify(gys=gys, onparmak=onparmak, saatDilimi='Europe/Istanbul')
 

@@ -267,6 +267,16 @@ class OneriTest(unittest.TestCase):
             self.assertIsInstance(r.json['gys'][k], int)
             self.assertIsInstance(r.json['onparmak'][k], int)
 
+    def test_platform_sayac_gys_includes_historical_stats_total(self):
+        import sqlite3
+        from contextlib import closing
+        with closing(sqlite3.connect(self.config['DATABASE'])) as conn:
+            conn.execute("INSERT INTO gys_soru_stats VALUES ('q-hist-1', 12, 10, 2)")
+            conn.commit()
+        r = self.client.get('/api/platform-sayac')
+        self.assertEqual(r.status_code, 200)
+        self.assertGreaterEqual(r.json['gys']['toplam'], 12)
+
     def test_calculation_counter_istanbul_periods(self):
         import sqlite3
         from contextlib import closing
