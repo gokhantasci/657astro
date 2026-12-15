@@ -4,9 +4,6 @@ description: "2026 Ocak - Haziran Dönemi TÜFE oranları, endeksler ve aylık m
 date: "2026-07-03"
 updated: "2026-11-03"
 kategori: ["Ekonomi","Enflasyon"]
-odakAnahtar: "ocak 2026 enflasyon verileri"
-hedefAnahtarlar: ["ocak 2026 enflasyon verileri", "enflasyon farkı", "memur maaşı"]
-etiketler: ["enflasyon farkı", "memur maaşı", "uygulama rehberi"]
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"

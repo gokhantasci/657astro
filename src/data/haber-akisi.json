@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-13T21:38:45.511Z",
+ "kontrolTarihi": "2026-12-14T23:19:19.378Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -166,7 +166,7 @@
    "kurum": "Trabzon Bilirkişilik Bölge Kurulu",
    "url": "https://trabzonbbk.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
-   "adet": 38
+   "adet": 39
   },
   {
    "kaynak": "BBK",
@@ -262,32 +262,32 @@
   {
    "kaynak": "ADSP",
    "url": "https://adsp.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 12
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "İç Denetim",
    "url": "https://icdenetim.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 6
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "İYDB",
    "url": "https://iydb.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "İYDB",
    "url": "https://iydb.adalet.gov.tr/Home/TumHaberler/3",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Basın",
    "url": "https://basin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "ADB",
@@ -299,7 +299,7 @@
    "kaynak": "ATK",
    "url": "https://www.atk.gov.tr/",
    "basarili": true,
-   "adet": 5
+   "adet": 6
   },
   {
    "kaynak": "TAA",
@@ -343,40 +343,38 @@
    "kurum": "ADANA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://adanabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 45,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ADANA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://adanabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 78,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ADIYAMAN ADLİYESİ",
    "tur": "acm",
    "url": "https://adiyaman.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 7,
    "taranan": 43,
-   "sayfa": 2
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "AFYONKARAHİSAR ADLİYESİ",
    "tur": "acm",
    "url": "https://afyonkarahisar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 42,
-   "taranan": 104,
-   "sayfa": 3
+   "basarili": false,
+   "adet": 41,
+   "taranan": 46,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -445,7 +443,7 @@
    "url": "https://amasya.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 12,
-   "taranan": 70,
+   "taranan": 69,
    "sayfa": 2
   },
   {
@@ -483,20 +481,16 @@
    "kurum": "ANKARA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://ankarabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 148,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ANKARA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://ankarabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 198,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -504,7 +498,7 @@
    "tur": "acm",
    "url": "https://antalya.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 11,
+   "adet": 12,
    "taranan": 94,
    "sayfa": 2
   },
@@ -513,20 +507,16 @@
    "kurum": "ANTALYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://antalyabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 59,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ANTALYA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://antalyabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 20,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -574,7 +564,7 @@
    "tur": "acm",
    "url": "https://bakirkoy.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 45,
+   "adet": 46,
    "taranan": 147,
    "sayfa": 3
   },
@@ -584,8 +574,8 @@
    "tur": "acm",
    "url": "https://balikesir.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 14,
-   "taranan": 75,
+   "adet": 15,
+   "taranan": 76,
    "sayfa": 4
   },
   {
@@ -593,10 +583,11 @@
    "kurum": "BANDIRMA ADLİYESİ",
    "tur": "acm",
    "url": "https://bandirma.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 17,
-   "taranan": 41,
-   "sayfa": 2
+   "taranan": 36,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -663,10 +654,11 @@
    "kurum": "BİLECİK ADLİYESİ",
    "tur": "acm",
    "url": "https://bilecik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 19,
-   "taranan": 63,
-   "sayfa": 2
+   "taranan": 40,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -692,30 +684,30 @@
    "kaynak": "Personel",
    "kurum": "BİSMİL ADLİYESİ",
    "tur": "acm",
-   "url": "https://bismil.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://bismil.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
    "adet": 4,
-   "taranan": 35,
+   "taranan": 10,
    "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "BİTLİS ADLİYESİ",
    "tur": "acm",
-   "url": "https://bitlis.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://bitlis.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
-   "adet": 17,
-   "taranan": 85,
+   "adet": 10,
+   "taranan": 66,
    "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "BODRUM ADLİYESİ",
    "tur": "acm",
-   "url": "https://bodrum.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://bodrum.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
    "adet": 18,
-   "taranan": 87,
+   "taranan": 79,
    "sayfa": 2
   },
   {
@@ -784,8 +776,8 @@
    "tur": "acm",
    "url": "https://bursa.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 20,
-   "taranan": 42,
+   "adet": 22,
+   "taranan": 44,
    "sayfa": 2
   },
   {
@@ -793,20 +785,16 @@
    "kurum": "BURSA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://bursabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 69,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "BURSA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://bursabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 79,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -834,7 +822,7 @@
    "tur": "acm",
    "url": "https://canakkale.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 13,
+   "adet": 14,
    "taranan": 131,
    "sayfa": 3
   },
@@ -853,10 +841,11 @@
    "kurum": "ÇARŞAMBA ADLİYESİ",
    "tur": "acm",
    "url": "https://carsamba.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 5,
-   "taranan": 92,
-   "sayfa": 2
+   "taranan": 45,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -873,10 +862,11 @@
    "kurum": "ÇEŞME ADLİYESİ",
    "tur": "acm",
    "url": "https://cesme.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 6,
-   "taranan": 66,
-   "sayfa": 2
+   "taranan": 49,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -893,10 +883,8 @@
    "kurum": "ÇORUM ADLİYESİ",
    "tur": "acm",
    "url": "https://corum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 18,
-   "taranan": 84,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -913,60 +901,51 @@
    "kurum": "DENİZLİ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://denizlibam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 18,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DEVELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://develi.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 82,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DİNAR ADLİYESİ",
    "tur": "acm",
    "url": "https://dinar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 99,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR ADLİYESİ",
    "tur": "acm",
    "url": "https://diyarbakir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 31,
-   "taranan": 142,
-   "sayfa": 3
+   "basarili": false,
+   "adet": 32,
+   "taranan": 47,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://diyarbakirbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 70,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://diyarbakirbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 45,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -982,51 +961,43 @@
    "kaynak": "Personel",
    "kurum": "DÖRTYOL ADLİYESİ",
    "tur": "acm",
-   "url": "https://dortyol.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://dortyol.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
    "adet": 7,
-   "taranan": 67,
-   "sayfa": 3
+   "taranan": 16,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "DÜZCE ADLİYESİ",
    "tur": "acm",
    "url": "https://duzce.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 17,
-   "taranan": 95,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "EDİRNE ADLİYESİ",
    "tur": "acm",
    "url": "https://edirne.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 28,
-   "taranan": 142,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ELAZIĞ ADLİYESİ",
    "tur": "acm",
    "url": "https://elazig.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 100,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ELBİSTAN ADLİYESİ",
    "tur": "acm",
    "url": "https://elbistan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 85,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1063,129 +1034,114 @@
    "kurum": "EREĞLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://eregli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 8,
-   "taranan": 126,
-   "sayfa": 3
+   "taranan": 43,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERGANİ ADLİYESİ",
    "tur": "acm",
    "url": "https://ergani.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 62,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERMENEK ADLİYESİ",
    "tur": "acm",
    "url": "https://ermenek.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 10,
-   "taranan": 59,
-   "sayfa": 2
+   "taranan": 19,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZİNCAN ADLİYESİ",
    "tur": "acm",
    "url": "https://erzincan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 14,
-   "taranan": 89,
-   "sayfa": 2
+   "taranan": 43,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZURUM ADLİYESİ",
    "tur": "acm",
    "url": "https://erzurum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 20,
-   "taranan": 178,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZURUM BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://erzurumbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 42,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERZURUM BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://erzurumbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 55,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ESKİŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://eskisehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 40,
-   "taranan": 149,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "FATSA ADLİYESİ",
    "tur": "acm",
    "url": "https://fatsa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 107,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "FETHİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://fethiye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 18,
-   "taranan": 80,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP ADLİYESİ",
    "tur": "acm",
    "url": "https://gaziantep.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 19,
-   "taranan": 143,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://gaziantepbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 22,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://gaziantepbim.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://gaziantepbim.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
-   "adet": 5,
-   "taranan": 96,
+   "adet": 4,
+   "taranan": 94,
    "sayfa": 2
   },
   {
@@ -1193,1173 +1149,1860 @@
    "kurum": "GAZİOSMANPAŞA ADLİYESİ",
    "tur": "acm",
    "url": "https://gaziosmanpasa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 30,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GEBZE ADLİYESİ",
    "tur": "acm",
    "url": "https://gebze.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 100,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GEMLİK ADLİYESİ",
    "tur": "acm",
    "url": "https://gemlik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 32,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GİRESUN ADLİYESİ",
    "tur": "acm",
    "url": "https://giresun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 115,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GÜMÜŞHANE ADLİYESİ",
    "tur": "acm",
    "url": "https://gumushane.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 74,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "HAKKARİ ADLİYESİ",
    "tur": "acm",
    "url": "https://hakkari.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 86,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "HATAY ADLİYESİ",
    "tur": "acm",
    "url": "https://hatay.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 21,
-   "taranan": 123,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "HINIS ADLİYESİ",
    "tur": "acm",
    "url": "https://hinis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 68,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "IĞDIR ADLİYESİ",
    "tur": "acm",
    "url": "https://igdir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 26,
-   "taranan": 94,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ISPARTA ADLİYESİ",
    "tur": "acm",
    "url": "https://isparta.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 19,
-   "taranan": 66,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İNEBOLU ADLİYESİ",
    "tur": "acm",
    "url": "https://inebolu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 34,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İNEGÖL ADLİYESİ",
    "tur": "acm",
    "url": "https://inegol.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 79,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSKENDERUN ADLİYESİ",
    "tur": "acm",
    "url": "https://iskenderun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 12,
-   "taranan": 71,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSLAHİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://islahiye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 83,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL ADLİYESİ",
    "tur": "acm",
    "url": "https://istanbul.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 24,
-   "taranan": 215,
-   "sayfa": 5
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL ANADOLU ADALET SARAYI",
    "tur": "acm",
    "url": "https://istanbulanadolu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 23,
-   "taranan": 245,
-   "sayfa": 5
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://istanbulbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 99,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSTANBUL BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://istanbulbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "url": "https://istanbulbim.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": false,
    "adet": 2,
-   "taranan": 198,
-   "sayfa": 4
+   "taranan": 42,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "İZMİR ADLİYESİ",
    "tur": "acm",
    "url": "https://izmir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 17,
-   "taranan": 216,
-   "sayfa": 6
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İZMİR BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://izmirbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 78,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İZMİR BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://izmirbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 100,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KADİRLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kadirli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 81,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KAHRAMANMARAŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://kahramanmaras.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 18,
-   "taranan": 95,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KAHTA ADLİYESİ",
    "tur": "acm",
    "url": "https://kahta.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 17,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KARABÜK ADLİYESİ",
    "tur": "acm",
    "url": "https://karabuk.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 100,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KARADENİZ EREĞLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://karadenizeregli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 107,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KARAMAN ADLİYESİ",
    "tur": "acm",
    "url": "https://karaman.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 77,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KARS ADLİYESİ",
    "tur": "acm",
    "url": "https://kars.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 29,
-   "taranan": 89,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KARŞIYAKA ADLİYESİ",
    "tur": "acm",
    "url": "https://karsiyaka.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 90,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KASTAMONU ADLİYESİ",
    "tur": "acm",
    "url": "https://kastamonu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 21,
-   "taranan": 77,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kayseri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 35,
-   "taranan": 189,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://kayseribam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 1,
-   "taranan": 80,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://kayseribim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 22,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KEŞAN ADLİYESİ",
    "tur": "acm",
    "url": "https://kesan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 49,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRIKHAN ADLİYESİ",
    "tur": "acm",
    "url": "https://kirikhan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 77,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRIKKALE ADLİYESİ",
    "tur": "acm",
    "url": "https://kirikkale.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 16,
-   "taranan": 75,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRKLARELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kirklareli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 20,
-   "taranan": 99,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KIRŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://kirsehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 85,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KİLİS ADLİYESİ",
    "tur": "acm",
    "url": "https://kilis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 92,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KOCAELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://kocaeli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 190,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KONYA ADLİYESİ",
    "tur": "acm",
    "url": "https://konya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 54,
-   "taranan": 143,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KONYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://konyabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 44,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KONYA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://konyabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 90,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KOZAN ADLİYESİ",
    "tur": "acm",
    "url": "https://kozan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 14,
-   "taranan": 86,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KÜÇÜKÇEKMECE ADLİYESİ",
    "tur": "acm",
    "url": "https://kucukcekmece.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 49,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "KÜTAHYA ADLİYESİ",
    "tur": "acm",
    "url": "https://kutahya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 17,
-   "taranan": 94,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "LÜLEBURGAZ ADLİYESİ",
    "tur": "acm",
    "url": "https://luleburgaz.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 12,
-   "taranan": 26,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MALATYA ADLİYESİ",
    "tur": "acm",
    "url": "https://malatya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 96,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MALATYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://malatyabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 14,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MANAVGAT ADLİYESİ",
    "tur": "acm",
    "url": "https://manavgat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 14,
-   "taranan": 62,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MANİSA ADLİYESİ",
    "tur": "acm",
    "url": "https://manisa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 96,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MARDİN ADLİYESİ",
    "tur": "acm",
    "url": "https://mardin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 23,
-   "taranan": 83,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MENEMEN ADLİYESİ",
    "tur": "acm",
    "url": "https://menemen.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 11,
-   "taranan": 23,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MERSİN ADLİYESİ",
    "tur": "acm",
    "url": "https://mersin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 93,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MERZİFON ADLİYESİ",
    "tur": "acm",
    "url": "https://merzifon.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 34,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MİDYAT ADLİYESİ",
    "tur": "acm",
    "url": "https://midyat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 12,
-   "taranan": 73,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MİLAS ADLİYESİ",
    "tur": "acm",
    "url": "https://milas.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 62,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MUĞLA ADLİYESİ",
    "tur": "acm",
    "url": "https://mugla.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 19,
-   "taranan": 82,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MUSTAFAKEMALPAŞA ADLİYESİ",
    "tur": "acm",
    "url": "https://mustafakemalpasa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 25,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MUŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://mus.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 55,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "NAZİLLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://nazilli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 84,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "NEVŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://nevsehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 88,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "NİĞDE ADLİYESİ",
    "tur": "acm",
    "url": "https://nigde.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 23,
-   "taranan": 95,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "NİZİP ADLİYESİ",
    "tur": "acm",
    "url": "https://nizip.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 17,
-   "taranan": 71,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "OLTU ADLİYESİ",
    "tur": "acm",
    "url": "https://oltu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 15,
-   "taranan": 79,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ORDU ADLİYESİ",
    "tur": "acm",
    "url": "https://ordu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 89,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ORTACA ADLİYESİ",
    "tur": "acm",
    "url": "https://ortaca.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 1,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "OSMANİYE ADLİYESİ",
    "tur": "acm",
    "url": "https://osmaniye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 11,
-   "taranan": 194,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ÖDEMİŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://odemis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 55,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "PATNOS ADLİYESİ",
    "tur": "acm",
    "url": "https://patnos.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 14,
-   "taranan": 86,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "POLATLI ADLİYESİ",
    "tur": "acm",
    "url": "https://polatli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 41,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "REYHANLI ADLİYESİ",
    "tur": "acm",
    "url": "https://reyhanli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 56,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "RİZE ADLİYESİ",
    "tur": "acm",
    "url": "https://rize.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 28,
-   "taranan": 79,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SAKARYA ADLİYESİ",
    "tur": "acm",
    "url": "https://sakarya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 26,
-   "taranan": 129,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SAKARYA BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://sakaryabam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 82,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SALİHLİ ADLİYESİ",
    "tur": "acm",
    "url": "https://salihli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 61,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SAMSUN ADLİYESİ",
    "tur": "acm",
    "url": "https://samsun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 139,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SAMSUN BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://samsunbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 1,
-   "taranan": 181,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SAMSUN BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://samsunbim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 54,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SERİK ADLİYESİ",
    "tur": "acm",
    "url": "https://serik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 0,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SEYDİŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://seydisehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 51,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SİİRT ADLİYESİ",
    "tur": "acm",
    "url": "https://siirt.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 24,
-   "taranan": 122,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SİLİFKE ADLİYESİ",
    "tur": "acm",
    "url": "https://silifke.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 85,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SİLİVRİ ADLİYESİ",
    "tur": "acm",
    "url": "https://silivri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 82,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SİNOP ADLİYESİ",
    "tur": "acm",
    "url": "https://sinop.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 11,
-   "taranan": 84,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SİVAS ADLİYESİ",
    "tur": "acm",
    "url": "https://sivas.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 14,
-   "taranan": 99,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SİVEREK ADLİYESİ",
    "tur": "acm",
    "url": "https://siverek.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 23,
-   "taranan": 79,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SOMA ADLİYESİ",
    "tur": "acm",
    "url": "https://soma.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 143,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SÖKE ADLİYESİ",
    "tur": "acm",
    "url": "https://soke.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 9,
-   "taranan": 120,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SUNGURLU ADLİYESİ",
    "tur": "acm",
    "url": "https://sungurlu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 71,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "SUŞEHRİ ADLİYESİ",
    "tur": "acm",
    "url": "https://susehri.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 18,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ŞANLIURFA ADLİYESİ",
    "tur": "acm",
    "url": "https://sanliurfa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 23,
-   "taranan": 71,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ŞEBİNKARAHİSAR ADLİYESİ",
    "tur": "acm",
    "url": "https://sebinkarahisar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 15,
-   "taranan": 67,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ŞIRNAK ADLİYESİ",
    "tur": "acm",
    "url": "https://sirnak.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 11,
-   "taranan": 47,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TARSUS ADLİYESİ",
    "tur": "acm",
    "url": "https://tarsus.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 32,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TATVAN ADLİYESİ",
    "tur": "acm",
    "url": "https://tatvan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 22,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TAVŞANLI ADLİYESİ",
    "tur": "acm",
    "url": "https://tavsanli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 14,
-   "taranan": 90,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TEKİRDAĞ ADLİYESİ",
    "tur": "acm",
    "url": "https://tekirdag.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 17,
-   "taranan": 59,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TEKİRDAĞ BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://tekirdagbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 27,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TOKAT ADLİYESİ",
    "tur": "acm",
    "url": "https://tokat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 17,
-   "taranan": 95,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TORBALI ADLİYESİ",
    "tur": "acm",
    "url": "https://torbali.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 70,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TRABZON ADLİYESİ",
    "tur": "acm",
    "url": "https://trabzon.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 87,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TRABZON BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://trabzonbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 56,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TUNCELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://tunceli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 18,
-   "taranan": 88,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "TURGUTLU ADLİYESİ",
    "tur": "acm",
    "url": "https://turgutlu.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 75,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "UŞAK ADLİYESİ",
    "tur": "acm",
    "url": "https://usak.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 11,
-   "taranan": 74,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ÜNYE ADLİYESİ",
    "tur": "acm",
    "url": "https://unye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 46,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "VAN ADLİYESİ",
    "tur": "acm",
    "url": "https://van.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 23,
-   "taranan": 96,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "VAN BÖLGE ADLİYE MAHKEMESİ",
    "tur": "bam",
    "url": "https://vanbam.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 51,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "VEZİRKÖPRÜ ADLİYESİ",
    "tur": "acm",
    "url": "https://vezirkopru.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 79,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "VİRANŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://viransehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 68,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "YALOVA ADLİYESİ",
    "tur": "acm",
    "url": "https://yalova.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 94,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "YALVAÇ ADLİYESİ",
    "tur": "acm",
    "url": "https://yalvac.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 66,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "YOZGAT ADLİYESİ",
    "tur": "acm",
    "url": "https://yozgat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 34,
-   "taranan": 95,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "YÜKSEKOVA ADLİYESİ",
    "tur": "acm",
    "url": "https://yuksekova.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 65,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ZİLE ADLİYESİ",
    "tur": "acm",
    "url": "https://zile.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 22,
-   "taranan": 114,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ZONGULDAK ADLİYESİ",
    "tur": "acm",
    "url": "https://zonguldak.adalet.gov.tr/Arsiv/tumu",
+   "basarili": false,
+   "hata": "fetch failed"
+  },
+  {
+   "kaynak": "X · BİGM",
+   "kurum": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
+   "url": "https://x.com/abbilgiislem",
    "basarili": true,
-   "adet": 18,
-   "taranan": 102,
-   "sayfa": 3
+   "adet": 5
+  },
+  {
+   "kaynak": "X · Bakanlık",
+   "kurum": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
+   "url": "https://x.com/adalet_bakanlik",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · HSK",
+   "kurum": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
+   "url": "https://x.com/HSKKurumsal",
+   "basarili": true,
+   "adet": 4,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · PGM",
+   "kurum": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+   "url": "https://x.com/AdaletPGM",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · CTE",
+   "kurum": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
+   "url": "https://x.com/ctekurumsal",
+   "basarili": true,
+   "adet": 4,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · İİDB",
+   "kurum": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı (@iidb_adalet)",
+   "url": "https://x.com/iidb_adalet",
+   "basarili": true,
+   "adet": 2,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · CİGM",
+   "kurum": "Adalet Bakanlığı Ceza İşleri Genel Müdürlüğü (@cigm_adalet)",
+   "url": "https://x.com/cigm_adalet",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · HİGM",
+   "kurum": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+   "url": "https://x.com/Higm_Adalet",
+   "basarili": true,
+   "adet": 4,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · Teftiş",
+   "kurum": "Adalet Bakanlığı Teftiş Kurulu Başkanlığı (@AbTeftis)",
+   "url": "https://x.com/AbTeftis",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · EDB",
+   "kurum": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "url": "https://x.com/EDBKurumsal",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · Bilirkişilik",
+   "kurum": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "url": "https://x.com/bilirkisilikdb",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · ATK",
+   "kurum": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "url": "https://x.com/ADLITIPKURUMU",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · TAA",
+   "kurum": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "url": "https://x.com/AdaletAkademisi",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · Mağdur",
+   "kurum": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+   "url": "https://x.com/magdurhaklari",
+   "basarili": true,
+   "adet": 3,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · İNHAK",
+   "kurum": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "url": "https://x.com/insanhaklariDB",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · SGB",
+   "kurum": "Strateji Geliştirme Başkanlığı (@AdaletSGB)",
+   "url": "https://x.com/AdaletSGB",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · DİABGM",
+   "kurum": "Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğü (@diabgm_tr)",
+   "url": "https://x.com/diabgm_tr",
+   "basarili": true,
+   "adet": 1
+  },
+  {
+   "kaynak": "X · Alternatif Çözümler",
+   "kurum": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "url": "https://x.com/Adaletcac",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · Arabuluculuk",
+   "kurum": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "url": "https://x.com/Arabuluculuk_",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · Destek",
+   "kurum": "Adalet Bakanlığı Destek Hizmetleri Dairesi Başkanlığı (@adalet_destek)",
+   "url": "https://x.com/adalet_destek",
+   "basarili": true,
+   "adet": 0
+  },
+  {
+   "kaynak": "X · İşyurtları",
+   "kurum": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "url": "https://x.com/isyurtlarikrm",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · PEM",
+   "kurum": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "url": "https://x.com/AnkaraPEM",
+   "basarili": true,
+   "adet": 13
+  },
+  {
+   "kaynak": "X · PEM",
+   "kurum": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "url": "https://x.com/rizepem",
+   "basarili": true,
+   "adet": 13
+  },
+  {
+   "kaynak": "X · PEM",
+   "kurum": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
+   "url": "https://x.com/yozgatpem",
+   "basarili": true,
+   "adet": 13,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · Başsavcılık",
+   "kurum": "Ankara Cumhuriyet Başsavcılığı (@ankaracbs)",
+   "url": "https://x.com/ankaracbs",
+   "basarili": false,
+   "adet": 0,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · Yargıtay",
+   "kurum": "Yargıtay Başkanlığı (@TCYargitay)",
+   "url": "https://x.com/TCYargitay",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · AYM",
+   "kurum": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
+   "url": "https://x.com/AYMBASKANLIGI",
+   "basarili": true,
+   "adet": 3,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · TBB",
+   "kurum": "Türkiye Barolar Birliği (@barolar)",
+   "url": "https://x.com/barolar",
+   "basarili": true,
+   "adet": 5
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "url": "https://x.com/harita_turkiye",
+   "basarili": true,
+   "adet": 32
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+   "url": "https://x.com/TCCBHPK",
+   "basarili": true,
+   "adet": 32
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "url": "https://x.com/cbsbb",
+   "basarili": true,
+   "adet": 32
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+   "url": "https://x.com/BDDKResmi",
+   "basarili": true,
+   "adet": 32,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "url": "https://x.com/tcbestepe",
+   "basarili": true,
+   "adet": 32
+  },
+  {
+   "kaynak": "X · Kurumlar",
+   "kurum": "T.C. İletişim Başkanlığı (@iletisim)",
+   "url": "https://x.com/iletisim",
+   "basarili": true,
+   "adet": 32
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "url": "https://x.com/RTErdogan",
+   "basarili": true,
+   "adet": 40
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Akın Gürlek (@abakingurlek)",
+   "url": "https://x.com/abakingurlek",
+   "basarili": true,
+   "adet": 40
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Turan KULOĞLU (@turankuloglu)",
+   "url": "https://x.com/turankuloglu",
+   "basarili": true,
+   "adet": 40,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "url": "https://x.com/ErdincAvsar_60",
+   "basarili": true,
+   "adet": 40
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Günay Albayrak (@galbayrak1969)",
+   "url": "https://x.com/galbayrak1969",
+   "basarili": true,
+   "adet": 40,
+   "hata": "tweet metni boş"
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Cahit Cihad SARI (@CahitCihadSari)",
+   "url": "https://x.com/CahitCihadSari",
+   "basarili": true,
+   "adet": 40
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Sedat Ayyıldız (@avsedatayyldz)",
+   "url": "https://x.com/avsedatayyldz",
+   "basarili": true,
+   "adet": 42
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Burak Ceyhan (@ceyhanburakab)",
+   "url": "https://x.com/ceyhanburakab",
+   "basarili": true,
+   "adet": 40
+  },
+  {
+   "kaynak": "X · Yetkililer",
+   "kurum": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "url": "https://x.com/AbdullhAydgdu",
+   "basarili": true,
+   "adet": 40
   }
  ],
  "haberler": [
+  {
+   "source": "PGM",
+   "date": "2026-12-15",
+   "title": "2026 Yılı Sözleşmeli Mühendis Alımı İlanı",
+   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2026-yili-sozlesmeli-muhendis-alimi-ilani14122026041148",
+   "personel": true,
+   "tags": [
+    "Personel Alımı"
+   ]
+  },
+  {
+   "source": "PGM",
+   "date": "2026-12-15",
+   "title": "Sözleşmeli Bilişim Personeli Alımı İlanı",
+   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516",
+   "personel": true,
+   "tags": [
+    "Personel Alımı"
+   ]
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-15",
+   "title": "“Küresel ölçekteki belirsizliklere rağmen Türkiye ekonomisi büyümesini sürdürüyor”…",
+   "summary": "“Küresel ölçekteki belirsizliklere rağmen Türkiye ekonomisi büyümesini sürdürüyor” https://www.tccb.gov.tr/haberler/410/168334/-kuresel-olcekteki-belirsizliklere-ragmen-turkiye-ekonomisi-buyumesini-surduruyor-",
+   "media": "https://pbs.twimg.com/media/HZh19_LXcAAAP3s.jpg?name=orig",
+   "url": "https://x.com/tcbestepe/status/2132584138934776000"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-15",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, ABD Başkanı Donald Trump ile görüştü…",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, ABD Başkanı Donald Trump ile görüştü https://www.tccb.gov.tr/haberler/410/168338/cumhurbaskani-erdogan-abd-baskani-trump-ile-goruştu",
+   "media": "https://pbs.twimg.com/media/HZh80wOWQAAYKKW.jpg?name=orig",
+   "url": "https://x.com/tcbestepe/status/2132591678242299976"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-15",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 21’inci G20 Liderler Zirvesi’nde konuştu.",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 21’inci G20 Liderler Zirvesi’nde konuştu.\n\nhttps://www.iletisim.gov.tr/turkce/haberler/detay/cumhurbaskani-erdogan-g20-liderler-zirvesindeki-buyume-ve-deregulasyon-oturumunda-konustu",
+   "media": "https://pbs.twimg.com/media/HZiEfaLW4AAScN-.jpg?name=orig",
+   "url": "https://x.com/iletisim/status/2132600107761652062"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-15",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, G20 Liderler Zirvesi'ne katılmak üzere gittiği Miami’de Amerika Birleşik Devletleri Başkanı Donald Trump ile…",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, G20 Liderler Zirvesi'ne katılmak üzere gittiği Miami’de Amerika Birleşik Devletleri Başkanı Donald Trump ile bir görüşme gerçekleştirdi.\n\nGörüşmede Türkiye-ABD ikili ilişkileri ile bölgesel ve küresel konular ele alındı.\n\nCumhurbaşkanı Erdoğan görüşmede, Türkiye ile ABD arasındaki köklü iş birliğinin yüz yılı geride bırakmaya hazırlandığını, önümüzdeki süreçte ilişkilerimizi ticaret, enerji ve yatırımları kapsayan yeni adımlarla daha da güçlendirebileceğimizi, bu hamleler konusunda ortak iradeye sahip olduğumuzu ifade etti.\n\nCumhurbaşkanımız, ülkemizin F-35 programına dönüşüne ilişkin diyaloğumuzun müspet bir zeminde ilerlemesinden memnuniyet…",
+   "media": "https://pbs.twimg.com/media/HZiKbIwXsAAfruh.jpg?name=orig",
+   "url": "https://x.com/iletisim/status/2132606630907007175"
+  },
+  {
+   "source": "X · BİGM",
+   "institution": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
+   "date": "2026-12-14",
+   "title": "UDF Web Editör’e Mobil İmza Özelliği Eklendi",
+   "url": "https://x.com/abbilgiislem/status/2132418484755743018",
+   "summary": "UDF Web Editör’e Mobil İmza Özelliği Eklendi\n\nAdalet Bakanlığı Bilgi İşlem Genel Müdürlüğümüzce geliştirilen yeni UYAP Web Editör’e mobil imza özelliği eklendi.\n\nUDF Web Editör kullanıcıları artık hazırladıkları UDF belgelerini mobil imza aracılığıyla kolayca imzalayabilecek.\n\nAdalet Bakanlığı Bilgi İşlem Genel Müdürlüğümüzce geliştirilen yeni özellik sayesinde belge imzalama süreci kolay, pratik ve hızlı bir şekilde gerçekleşecek.\n\nUDF Web Editör’deki bu yeni özellik sayesinde tüm kullanıcılar belge imzalama işlemlerini mobil cihazlarında da gerçekleştirebilecek.\n\nAdalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, teknolojiyi adalet hizmetlerine entegre ederek dijital süreçleri geliştirmeye…",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2132418300520865793/img/ArdCtle7cbbDaKFK.jpg"
+  },
+  {
+   "source": "X · ATK",
+   "institution": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "date": "2026-12-14",
+   "title": "Kurum Başkanımız Dr. Hızır Aslıyüksek, İstanbul Esenyurt Üniversitesi Rektörü Sayın Prof. Dr. Süleyman Özdemir’i makamında ziyaret etti.",
+   "url": "https://x.com/ADLITIPKURUMU/status/2132532012707643402",
+   "media": "https://pbs.twimg.com/media/HZhGKV7W4AAmDpK.jpg?name=orig"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "date": "2026-12-14",
+   "title": "Eğitim Dairesi Başkanlığınca Düzenlenen; 2026 Yılı 26. Grup İcra Müdür ve Müdür Yardımcıları, 26. Grup İcra Katipleri, 26. Grup Cumhuriyet Başsavcılığı…",
+   "url": "https://x.com/AnkaraPEM/status/2132411760229421366",
+   "personel": true,
+   "tags": [
+    "Zabıt Kâtibi",
+    "Hâkim & Savcı",
+    "İcra"
+   ],
+   "summary": "Eğitim Dairesi Başkanlığınca Düzenlenen; 2026 Yılı 26. Grup İcra Müdür ve Müdür Yardımcıları, 26. Grup İcra Katipleri, 26. Grup Cumhuriyet Başsavcılığı Soruşturma Bürosu Zabıt Katipleri, 26. Grup Hizmetli Olarak Görev Yapan Personele Yönelik Hizmet İçi Eğitim Programı,",
+   "media": "https://pbs.twimg.com/media/HZfZJvQWUAA9Yr7.jpg?name=orig"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "date": "2026-12-14",
+   "title": "8. Grup Uyap Uzman Kullanıcı Eğitim Programı 17. Grup Sertifikalı İlk Yardım Eğitim Programları Açılış Töreni Ankara Bekir Bozdağ Personel Eğitim…",
+   "url": "https://x.com/AnkaraPEM/status/2132411765111554395",
+   "summary": "8. Grup Uyap Uzman Kullanıcı Eğitim Programı 17. Grup Sertifikalı İlk Yardım Eğitim Programları Açılış Töreni Ankara Bekir Bozdağ Personel Eğitim Merkezimizde Gerçekleştirildi."
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "date": "2026-12-14",
+   "title": "İnsan Hakları Dairesi Başkanlığı Tetkik Hakimi Burak Can YILDIRIM tarafından \"İnsan Hakları\" konulu seminer, Ankara Bekir Bozdağ Personel Eğitim…",
+   "url": "https://x.com/AnkaraPEM/status/2132412451228410012",
+   "summary": "İnsan Hakları Dairesi Başkanlığı Tetkik Hakimi Burak Can YILDIRIM tarafından \"İnsan Hakları\" konulu seminer, Ankara Bekir Bozdağ Personel Eğitim Merkezimizde düzenlendi.",
+   "media": "https://pbs.twimg.com/media/HZfZzkrWsAAhxya.jpg?name=orig"
+  },
+  {
+   "source": "Personel",
+   "institution": "ANTALYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "ADALET BAKANLIĞI İCRA İŞLERİ DAİRESİ BAŞKANLIĞI SÖZLEŞMELİ İCRA KATİBİ NİHAİ BAŞARI SONUÇLARI",
+   "url": "https://antalya.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-icra-katibi-nihai-basari-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "ATK",
+   "date": "2026-12-14",
+   "title": "Adli Tıp Kurumu 2026-2 Sözleşmeli Personel Alım İlanı - Sıralama Listeleri ve Sözlü Sınav Tarihleri",
+   "url": "https://www.atk.gov.tr/haber14.12.26.html",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BAKIRKÖY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "ADALET BAKANLIĞI İCRA İŞLERİ DAİRESİ BAŞKANLIĞI SÖZLEŞMELİ İCRA KATİBİ SÖZLÜ SINAV NİHAİ BAŞARI SONUÇLARI",
+   "url": "https://bakirkoy.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-icra-katibi-sozlu-sinav-nihai-basari-sonu",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Burak Ceyhan (@ceyhanburakab)",
+   "date": "2026-12-14",
+   "title": "Elazığ 1 No lu Yüksek Güvenlikli Kapalı Ceza İnfaz Kurumunda görev yapan İnfaz ve Koruma Memurumuz Ahmet ARIKAN’ın elim bir trafik kazası sonucu vefatından…",
+   "url": "https://x.com/ceyhanburakab/status/2132526870973366557",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "İKM"
+   ],
+   "summary": "Elazığ 1 No lu Yüksek Güvenlikli Kapalı Ceza İnfaz Kurumunda görev yapan İnfaz ve Koruma Memurumuz Ahmet ARIKAN’ın elim bir trafik kazası sonucu vefatından dolayı büyük bir üzüntü duydum.\n\nMerhum çalışma arkadaşımıza Allah’tan rahmet, ailesine, yakınlarına ve tüm mesai arkadaşlarına sabır diliyorum.\n\nMekânı cennet, makamı âli olsun. Teşkilatımızın başı sağ olsun.🇹🇷"
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "SÖZLEŞMELİ İCRA KÂTİPLİĞİ SÖZLÜ SINAVI SORGULAMA EKRANI-14.12.2026",
+   "url": "https://bursa.adalet.gov.tr/sozlesmeli-icra-k-tipligi-sozlu-sinavi-sorgulama-ekrani-14122026",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "BURSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "SÖZLEŞMELİ İCRA KÂTİPLİĞİ SÖZLÜ SINAVINA İLİŞKİN DUYURU-14.12.20026",
+   "url": "https://bursa.adalet.gov.tr/sozlesmeli-icra-k-tipligi-sozlu-sinavina-iliskin-duyuru-141220026",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "X · CTE",
+   "institution": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
+   "date": "2026-12-14",
+   "title": "Ceza İnfaz Kurumları ve Tutukevleri İzleme Kurulu Başkanları Yıllık Değerlendirme ve Eğitim Toplantısı, Genel Müdürümüz Çelebi Yılmaz’ın başkanlığında başladı.",
+   "url": "https://x.com/ctekurumsal/status/2132423986801742193",
+   "summary": "Ceza İnfaz Kurumları ve Tutukevleri İzleme Kurulu Başkanları Yıllık Değerlendirme ve Eğitim Toplantısı, Genel Müdürümüz Çelebi Yılmaz’ın başkanlığında başladı.\n\n14-16 Aralık 2026 tarihleri arasında gerçekleştirilecek programda, ceza infaz kurumlarının izlenmesine yönelik olarak geliştirilen materyallerin kurul çalışmalarına kazandırılması ve bu faaliyetlerin niteliğini artıracak eğitim yöntemleri ele alınacak.\n\nÇeşitli illerden izleme kurulu temsilcilerini akademisyenler ve uzmanlarla bir araya getiren program kapsamında, Avrupa’daki iyi uygulama örneklerinden yararlanılarak izleme kurullarının kurumsal kapasitesinin güçlendirilmesi ve sürdürülebilir bir eğitim altyapısı oluşturulması…",
+   "media": "https://pbs.twimg.com/media/HZfi-HxXEAAml4I.jpg?name=orig"
+  },
+  {
+   "source": "X · CTE",
+   "institution": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
+   "date": "2026-12-14",
+   "title": "Geçirdiği trafik kazası sonucu hayatını kaybeden, Elazığ 1 Nolu Yüksek Güvenlikli Kapalı Ceza İnfaz Kurumunda görevli İnfaz ve Koruma Memurumuz Ahmet…",
+   "url": "https://x.com/ctekurumsal/status/2132523556118593807",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "İKM"
+   ],
+   "summary": "Geçirdiği trafik kazası sonucu hayatını kaybeden, Elazığ 1 Nolu Yüksek Güvenlikli Kapalı Ceza İnfaz Kurumunda görevli İnfaz ve Koruma Memurumuz Ahmet ARIKAN, Malatya’da düzenlenen cenaze töreniyle son yolculuğuna uğurlandı.\n\nCenaze törenine Genel Müdürlüğümüz Tetkik Hâkimi Ali Emre ÖZDİL, Elazığ Cumhuriyet Başsavcısı Aşkın YEĞİN, Elazığ Adli Yargı İlk Derece Mahkemesi Adalet Komisyonu Başkanı Abdullah Güray ŞAHİN, ceza infaz kurumlarından sorumlu Cumhuriyet savcıları ile personelimizin ailesi, yakınları ve meslektaşları katıldı.\n\nGenel Müdürümüz Çelebi YILMAZ da merhumun ailesini telefonla arayarak taziyelerini iletti.\n\nCeza ve Tevkifevleri Genel Müdürlüğü olarak vefatından derin üzüntü…",
+   "media": "https://pbs.twimg.com/media/HZg-3YrWcAAVrIX.jpg?name=orig"
+  },
+  {
+   "source": "Personel",
+   "institution": "ÇANAKKALE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığının 06.06.2026 Tarihli İlanı Gereği Sözleşmeli İcra Katibi Alımı Sözlü Sınav Sonuçlarını Gösterir İlan",
+   "url": "https://canakkale.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanliginin-06062026-tarihli-ilani-geregi-sozlesmeli-icra-k",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "DİYARBAKIR ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra Katipliği Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://diyarbakir.adalet.gov.tr/sozlesmeli-icra-katipligi-sozlu-sinav-sonucuna-iliskin-duyuru_151541",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "GAZİOSMANPAŞA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Gaziosmanpaşa Adliyesi Sözleşmeli İcra Kâtipliği Sınavına İlişkin Duyuru",
+   "url": "https://gaziosmanpasa.adalet.gov.tr/gaziosmanpasa-adliyesi-sozlesmeli-icra-k-tipligi-sinavina-iliskin-duyuru_151958",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "HATAY ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "2026 Yılı Sözleşmeli İcra Katibi Sınavı Nihai Başarı İlanı",
+   "url": "https://hatay.adalet.gov.tr/2026-yili-sozlesmeli-icra-katibi-sinavi-nihai-basari-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "İZMİR ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "İZMİR ADLİYESİ SÖZLEŞMELİ İCRA KATİPLİĞİ SÖZLÜ SINAV NİHAİ BAŞARI SONUÇLARI",
+   "url": "https://izmir.adalet.gov.tr/izmir-adliyesi-sozlesmeli-icra-katipligi-sozlu-sinav-nihai-basari-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KOCAELİ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "2026 Yılı Sözleşmeli İcra Kâtibi Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://kocaeli.adalet.gov.tr/2026-yili-sozlesmeli-icra-k-tibi-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Konya İcra Daireleri Başkanlığı İcra Kâtipliği Sözlü Sınav Sonuçları",
+   "url": "https://konya.adalet.gov.tr/icra-k-tipligi-uygulama-sinav-sonuc-duyurusu",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KONYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "İcra Kâtipliği Uygulama Sınav Sonuç Ekranı",
+   "url": "https://konya.adalet.gov.tr/icra-k-tipligi-uygulama-sinav-sonuc-ekrani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KÜÇÜKÇEKMECE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra Katibi Alımı Nihai Başarı Sonuçlarına İlişkin Duyuru",
+   "url": "https://kucukcekmece.adalet.gov.tr/sozlesmeli-icra-katibi-alimi-nihai-basari-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MANİSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra Kâtibi Sözlü Sınav Sonuçları ile Adaylardan İstenilecek Belgelere İlişkin Duyuru",
+   "url": "https://manisa.adalet.gov.tr/sozlesmeli-icra-k-tibi-sozlu-sinav-sonuclari-ile-adaylardan-istenilecek-belgelere-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MARDİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra Katipliği Alımı Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://mardin.adalet.gov.tr/sozlesmeli-icra-katipligi-alimi-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MERSİN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "İcra Kâtibi Sözlü Sınav Sonuç İlanı",
+   "url": "https://mersin.adalet.gov.tr/icra-k-tibi-sozlu-sinav-sonuc-ilani",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MUĞLA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı Sözleşmeli Personel Alım Sonuçları",
+   "url": "https://mugla.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-personel-alim-sonuclari",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NEVŞEHİR ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra Kâtibi ünvanında sözlü sınav sonucu",
+   "url": "https://nevsehir.adalet.gov.tr/sozlesmeli-icra-k-tibi-unvaninda-sozlu-sinav-sonucu",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "NİĞDE ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra katibi Sözlü Sınav Sonuçlarına İlişkin Duyuru",
+   "url": "https://nigde.adalet.gov.tr/sozlesmeli-icra-katibi-sozlu-sinav-sonuclarina-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "date": "2026-12-14",
+   "title": "21’inci G20 Liderler Zirvesi https://x.com/i/broadcasts/2qVgbLRaQqPBKM",
+   "url": "https://x.com/RTErdogan/status/2132558182509625412"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "date": "2026-12-14",
+   "title": "Eğitim Dairesi Başkanlığınca Düzenlenen,",
+   "url": "https://x.com/rizepem/status/2132372532736987183",
+   "summary": "Eğitim Dairesi Başkanlığınca Düzenlenen,\n2026 Yılı 13. Grup Aile Destek Eğitim Programı, 16. Grup Asliye Hukuk Mahkemesinde Görev Yapan Zabıt Katipleri ile 19. Grup Mübaşirlere Yönelik Hizmet İçi Eğitim Programları Açılış Töreni Rize Kenan İpek Personel Eğitim Merkezinde Gerçekleştirildi.",
+   "media": "https://pbs.twimg.com/media/HZe1dusXAAEAXzP.jpg?name=orig"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "date": "2026-12-14",
+   "title": "Eğitim Dairesi Başkanlığınca Rize Kenan İpek Personel Eğitim Merkezinde Bağımlılıkla Mücadele Eğitim Programı Kapsamında Pedagog Sayın Emre YAMAK Tarafından…",
+   "url": "https://x.com/rizepem/status/2132456073491894626",
+   "summary": "Eğitim Dairesi Başkanlığınca Rize Kenan İpek Personel Eğitim Merkezinde Bağımlılıkla Mücadele Eğitim Programı Kapsamında Pedagog Sayın Emre YAMAK Tarafından Eğitim Görenlerimize \"Teknoloji Bağımlılığı\" Konulu Seminer Verildi.",
+   "media": "https://pbs.twimg.com/media/HZgBedMWUAA0sWI.jpg?name=orig"
+  },
+  {
+   "source": "Personel",
+   "institution": "SAKARYA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "İcra İşleri DB - Sözleşmeli İcra Katibi Sözlü Sınav Sonucuna İlişkin Duyuru",
+   "url": "https://sakarya.adalet.gov.tr/icra-isleri-db-sozlesmeli-icra-katibi-sozlu-sinav-sonucuna-iliskin-duyuru",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "ŞANLIURFA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "Sözleşmeli İcra Katibi Nihai Sınav Sonuçları",
+   "url": "https://sanliurfa.adalet.gov.tr/sozlesmeli-icra-katibi-nihai-sinav-sonuclari",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan",
+    "İcra"
+   ]
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın @RTErdogan, Amerika Birleşik Devletleri'nin (ABD) ev sahipliğinde bu yıl 21'incisi gerçekleştirilecek G20 Liderler Zirvesi'ne…",
+   "url": "https://x.com/tcbestepe/status/2132245460815376888",
+   "summary": "Cumhurbaşkanımız Sayın @RTErdogan, Amerika Birleşik Devletleri'nin (ABD) ev sahipliğinde bu yıl 21'incisi gerçekleştirilecek G20 Liderler Zirvesi'ne katılmak üzere gittiği Miami'ye ulaştı.",
+   "media": "https://pbs.twimg.com/media/HZdBnxsW0AA2RU_.jpg?name=orig"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın @RTErdogan, 21'inci G20 Liderler Zirvesi'ne katılmak üzere bulunduğu Amerika Birleşik Devletleri'nin (ABD) Miami kentinde Endonezya…",
+   "url": "https://x.com/tcbestepe/status/2132334847939203559",
+   "summary": "Cumhurbaşkanımız Sayın @RTErdogan, 21'inci G20 Liderler Zirvesi'ne katılmak üzere bulunduğu Amerika Birleşik Devletleri'nin (ABD) Miami kentinde Endonezya Cumhurbaşkanı Prabowo Subianto ile bir araya geldi.",
+   "media": "https://pbs.twimg.com/media/HZeTPUnWsAAvfWU.jpg?name=orig"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın @RTErdogan, Amerika Birleşik Devletleri’nin (ABD) Miami kentinde bu yıl 21’incisi düzenlenen G20 Liderler Zirvesi’ne katıldı.",
+   "url": "https://x.com/tcbestepe/status/2132531135666131041",
+   "media": "https://pbs.twimg.com/media/HZhFvfuXsAAhwoe.jpg?name=orig"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-14",
+   "title": "Beştepe Gündemi:",
+   "url": "https://x.com/iletisim/status/2132457764677136653",
+   "summary": "Beştepe Gündemi:\n\nCumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın son bir haftada gerçekleştirdiği önemli program ve temaslardan öne çıkan başlıklar.",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2132457596317523968/img/K36np_lziLm6t45a.jpg"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Amerika Birleşik Devletleri’nin (ABD) Miami kentinde bu yıl 21’incisi düzenlenen G20 Liderler Zirvesi’ne katıldı.",
+   "url": "https://x.com/iletisim/status/2132532488920596568",
+   "media": "https://pbs.twimg.com/media/HZhG_GVW8AAf2f8.jpg?name=orig"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 21’inci G20 Liderler Zirvesi’nde konuştu:",
+   "url": "https://x.com/iletisim/status/2132562007589015692",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 21’inci G20 Liderler Zirvesi’nde konuştu:\n\n\"Amerika dönem başkanlığının büyüme ve düzenleyici engellerin azaltılması konularını G20 gündemine taşımasını çok isabetli bulduğumu ifade etmek istiyorum.\n\nBugün küresel ekonomide bütünleşmeden ziyade içine kapanmanın daha fazla konuşulduğu bir dönemdeyiz. Biz ise büyümenin ancak açık, adil, öngörülebilir ve kurallara dayalı bir ticaret düzeniyle sürdürülebileceğine inanıyoruz.\n\nKorumacı tutumlar kısa vadede bazı iç politika hedeflerine ulaşmada başarı getirebilir. Ancak orta ve uzun vadede küresel dengesizlikleri çok daha fazla derinleştirecek bu tutumu değiştirmemiz gerektiğini…",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2132561853100257280/img/qB-yiKoLfNpFe4iv.jpg"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:",
+   "url": "https://x.com/iletisim/status/2132564296571769298",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:\n\n\"Büyümenin lokomotifi olarak gördüğümüz üretim ve ihracat noktasında özellikle yatırımların önündeki engellerin kaldırılmasını destekliyor, bu yönde geliştirdiğimiz politikaları kararlılıkla uyguluyoruz.\n\nNitekim küresel ölçekteki tüm belirsizliklere rağmen Türkiye ekonomisi son 25 çeyrektir büyümesini sürdürüyor. 2026 yılının üçüncü çeyreğinde yıllık bazda yüzde 3 oranında büyüdük.\n\nKamu ile özel sektör arasındaki iş birliğini ilerletmek maksadıyla Yatırım Ortamını İyileştirme Koordinasyon Kurulumuzu tesis ettik. Kurulun ortak hedeflerini belirlemesi açısından olumlu neticeler verdiğini müşahede ediyoruz.\n\nBüyük ölçekli altyapı projelerini…",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2132564147933941760/img/ot3BSppzv18q7h-B.jpg"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-14",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:",
+   "url": "https://x.com/iletisim/status/2132565037332169206",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:\n\n\"Bizlerin G20 üyesi olarak küresel büyümeyi yalnızca rakamlara indirgeme yanlışına düşmememiz gerekir.\n\nGıda ve enerji kaynaklarına erişimin hayati önem arz ettiği birçok toplum için bu ihtiyaçların savaş zamanlarında dahi kesintisiz temini konusunda yapabileceklerimiz vardır, olmalıdır.\n\nBu noktada malum kritik öneme sahip uluslararası deniz yollarında seyrüsefer serbestisinin desteklenmesi amacıyla hukukun ana ilkeleri ve mevcut sözleşmeler temelinde bir çalışma başlatılmasını önerdik.\n\nG20 bünyesinde böyle bir girişimi hayata geçirmemizin sadece deniz ticaretinin ve gemi adamlarının can güvenliklerinin korunması için değil, küresel büyüme…",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2132564921254625280/img/ieeO1tR-G2EjzFvT.jpg"
+  },
+  {
+   "source": "X · TAA",
+   "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "date": "2026-12-14",
+   "title": "Türkiye Adalet Akademisi Başkanı Sn. Metin Yıldırım, Yargıtay Cumhuriyet Başsavcısı Sn. Muhsin Şentürk’ü ziyaret etti.",
+   "url": "https://x.com/AdaletAkademisi/status/2132399802461700601",
+   "personel": true,
+   "tags": [
+    "Hâkim & Savcı"
+   ],
+   "summary": "Türkiye Adalet Akademisi Başkanı Sn. Metin Yıldırım, Yargıtay Cumhuriyet Başsavcısı Sn. Muhsin Şentürk’ü ziyaret etti.\n\nGörüşmede, ceza adaleti alanındaki güncel uygulamalar ile Yargıtay içtihatlarının mesleki eğitim süreçlerine yansımaları değerlendirildi.",
+   "media": "https://pbs.twimg.com/media/HZfOUQdWEAAydzR.jpg?name=orig"
+  },
+  {
+   "source": "X · TBB",
+   "institution": "Türkiye Barolar Birliği (@barolar)",
+   "date": "2026-12-14",
+   "title": "Denizli Barosu Başkanı ve Yönetim Kurulundan TBB’ye Ziyaret",
+   "url": "https://x.com/barolar/status/2132473175560622091",
+   "summary": "Denizli Barosu Başkanı ve Yönetim Kurulundan TBB’ye Ziyaret\n\nhttps://www.barobirlik.org.tr/Haberler/86935"
+  },
+  {
+   "source": "X · TBB",
+   "institution": "Türkiye Barolar Birliği (@barolar)",
+   "date": "2026-12-14",
+   "title": "Bartın Barosu Başkanı ve Kurullarından TBB’ye Ziyaret",
+   "url": "https://x.com/barolar/status/2132473926101922091",
+   "summary": "Bartın Barosu Başkanı ve Kurullarından TBB’ye Ziyaret\n\nhttps://www.barobirlik.org.tr/Haberler/86936"
+  },
+  {
+   "source": "X · TBB",
+   "institution": "Türkiye Barolar Birliği (@barolar)",
+   "date": "2026-12-14",
+   "title": "TBB Başkanı Sağkan’dan Adalet Bakan Yardımcısı Can Tuncay’a Ziyaret",
+   "url": "https://x.com/barolar/status/2132496429520167367",
+   "summary": "TBB Başkanı Sağkan’dan Adalet Bakan Yardımcısı Can Tuncay’a Ziyaret\n\nhttps://www.barobirlik.org.tr/Haberler/86937"
+  },
+  {
+   "source": "Personel",
+   "institution": "VAN ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-14",
+   "title": "ADALET BAKANLIĞI İCRA İŞLERİ DAİRESİ BAŞKANLIĞI SÖZLEŞMELİ İCRA KATİPLİĞİ SÖZLÜ SINAV SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://van.adalet.gov.tr/adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-icra-katipligi-sozlu-sinav-sonuclarina",
+   "personel": true,
+   "tags": [
+    "Sınav & Mülakat",
+    "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
+   "date": "2026-12-14",
+   "title": "Adalet Bakanlığı Eğitim Dairesi Başkanlığınca 14-18 Aralık Tarihleri arasında düzenlenecek olan; 7. Grup Yazı İşleri Müdürleri, 13. Grup Adalet…",
+   "url": "https://x.com/yozgatpem/status/2132378899233251662",
+   "summary": "Adalet Bakanlığı Eğitim Dairesi Başkanlığınca 14-18 Aralık Tarihleri arasında düzenlenecek olan; 7. Grup Yazı İşleri Müdürleri, 13. Grup Adalet Komisyonlarında Görev Yapan Personel, 15. Grup Teknisyen, Tekniker, Sıhhi Tesisatçı, Santral Memuru ve Kaloriferci Olarak Görev Yapan Personel, 32. Grup Koruma ve Güvenlik Görevlisi Olarak Görev Yapan Personel, 32. Grup Excel Kullanımı ve 39. Grup Hizmetli Olarak Görev Yapan Personele Yönelik Hizmet İçi Eğitim Programı Açılış Töreni Yozgat Cemil Çiçek Personel Eğitim Merkezimizde gerçekleştirildi.",
+   "media": "https://pbs.twimg.com/media/HZe7QH9WQAASjzw.jpg?name=orig"
+  },
+  {
+   "source": "X · BİGM",
+   "institution": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
+   "date": "2026-12-13",
+   "title": "Harita Bilgi Bankası Adli Birimlerin Kullanımına Sunuldu",
+   "url": "https://x.com/abbilgiislem/status/2132044588051206404",
+   "summary": "Harita Bilgi Bankası Adli Birimlerin Kullanımına Sunuldu\n\nAdalet Bakanlığı Bilgi İşlem Genel Müdürlüğümüz tarafından geliştirilen harita bilgi bankası yargı teşkilatının kullanımına sunuldu.\n\nMahkemelerin coğrafi veri ve görsel taleplerinin elektronik ortamda daha hızlı karşılanması amacıyla yürütülen çalışmalar kapsamında, Harita Bilgi Bankası (HBB) - UYAP Entegrasyonu servisi UYAP 3.0 ekranları üzerinden adli birimlerin kullanımına açıldı.\n\nGerçekleştirilen entegrasyon sayesinde kullanıcılar Milli Savunma Bakanlığı Harita Genel Müdürlüğü ile Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Tapu ve Kadastro Genel Müdürlüğü bünyesinde yer alan harita ve hava fotoğraflarına doğrudan UYAP…",
+   "media": "https://pbs.twimg.com/media/HZaLPPLWUAAbnUW.jpg?name=orig"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Akın Gürlek (@abakingurlek)",
+   "date": "2026-12-13",
+   "title": "Adaletin tecellisi için zaman aşılmaz bir engel, yıllar ise gerçeğin üzerini örten bir perde olamaz.",
+   "url": "https://x.com/abakingurlek/status/2132129073199501770",
+   "summary": "Adaletin tecellisi için zaman aşılmaz bir engel, yıllar ise gerçeğin üzerini örten bir perde olamaz.\n\nYıllar önce işlenen cinayetlerin tüm yönleriyle aydınlatılması, sevdiklerini kaybeden ailelerin adalet arayışının karşılık bulması, maddi gerçeğin ortaya çıkarılması ve sorumluların hukuk önünde hesap vermesi için çalışmalarımızı kararlılıkla sürdürüyoruz.\n\nBu amaçla, Bakanlığımız bünyesindeki Faili Meçhul Suçları Araştırma Daire Başkanlığımızın koordinasyonunda, Cumhuriyet Başsavcılıklarımız ve kolluk birimlerimizin iş birliğiyle Muş, Aydın, Ordu ve İstanbul’da 5 ila 14 yıldır aydınlatılmayı bekleyen dört ayrı soruşturma dosyasını yeniden ele aldık.\n\nGelişen teknolojik imkânlardan da…"
+  },
   {
    "source": "Bakanlık",
    "date": "2026-12-13",
@@ -2385,6 +3028,61 @@
    ]
   },
   {
+   "source": "X · TAA",
+   "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "date": "2026-12-13",
+   "title": "Türkiye Adalet Akademisinin eğitim faaliyetleri kapsamında, 11 Aralık 2026 tarihinde Antalya Bölge Adliye Mahkemesi Konferans Salonu’nda “Uyuşturucu ve…",
+   "url": "https://x.com/AdaletAkademisi/status/2132017050956542143",
+   "summary": "Türkiye Adalet Akademisinin eğitim faaliyetleri kapsamında, 11 Aralık 2026 tarihinde Antalya Bölge Adliye Mahkemesi Konferans Salonu’nda “Uyuşturucu ve Uyarıcı Madde Suçları” konulu eğitim programı gerçekleştirildi.",
+   "media": "https://pbs.twimg.com/media/HZZyNLCWEAARnDw.jpg?name=orig"
+  },
+  {
+   "source": "X · TAA",
+   "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "date": "2026-12-13",
+   "title": "Türkiye Adalet Akademisi tarafından düzenlenmesi planlanan çevrim içi eğitim programına, https://uzem.taa.gov.tr üzerinden başvuru yaparak katılabilirsiniz.",
+   "url": "https://x.com/AdaletAkademisi/status/2132068748203065402",
+   "media": "https://pbs.twimg.com/media/HZahObXXwAIUb3Z.jpg?name=orig"
+  },
+  {
+   "source": "X · TBB",
+   "institution": "Türkiye Barolar Birliği (@barolar)",
+   "date": "2026-12-13",
+   "title": "TBB Başkanı ve Yönetim Kuruluna Genel Kuruldan Büyük Destek",
+   "url": "https://x.com/barolar/status/2132002027500908794",
+   "summary": "TBB Başkanı ve Yönetim Kuruluna Genel Kuruldan Büyük Destek\n\n👉 https://www.barobirlik.org.tr/Haberler/86930",
+   "media": "https://pbs.twimg.com/media/HZZkD5nW4AA78Zr.jpg?name=orig"
+  },
+  {
+   "source": "X · TBB",
+   "institution": "Türkiye Barolar Birliği (@barolar)",
+   "date": "2026-12-13",
+   "title": "TBB 39. Olağan Mali Genel Kurulu Tamamlandı",
+   "url": "https://x.com/barolar/status/2132097821692072304",
+   "summary": "TBB 39. Olağan Mali Genel Kurulu Tamamlandı\n\nhttps://www.barobirlik.org.tr/Haberler/86931"
+  },
+  {
+   "source": "X · BİGM",
+   "institution": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
+   "date": "2026-12-12",
+   "title": "UYAP Aralık 2026 Olağan Güncellememiz Başarıyla Tamamlandı",
+   "url": "https://x.com/abbilgiislem/status/2131506161484493157"
+  },
+  {
+   "source": "X · ATK",
+   "institution": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "date": "2026-12-12",
+   "title": "Uluslararası 22. Adli Tıp Günleri 13–19 Eylül 2027 tarihlerinde Antalya ATGV tesislerinde yapılacaktır.",
+   "url": "https://x.com/ADLITIPKURUMU/status/2131841520424628654"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Akın Gürlek (@abakingurlek)",
+   "date": "2026-12-12",
+   "title": "Adalet hizmetlerinde hız ve etkinliği artıran dijital dönüşüm adımlarımıza bir yenisini daha ekledik.",
+   "url": "https://x.com/abakingurlek/status/2131776428739903750"
+  },
+  {
    "source": "Bakanlık",
    "date": "2026-12-12",
    "title": "Adalet Bakanı Akın Gürlek: “Adalet Hizmetlerinde Dijital Dönüşüm Adımlarımıza Bir Yenisini Daha Ekledik”",
@@ -2403,6 +3101,82 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/uyap-aralik-2026-olagan-guncellememiz-basariyla-tamamlandi12122026124605"
   },
   {
+   "source": "X · Bakanlık",
+   "institution": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
+   "date": "2026-12-12",
+   "title": "Harita Bilgi Bankası’nı adli birimlerimizin hizmetine sunduk.",
+   "url": "https://x.com/adalet_bakanlik/status/2131742823477117235"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-12",
+   "title": "Cumhurbaşkanımız Sayın @RTErdogan, Suudi Arabistan Savunma Bakanı Prens Halid bin Selman bin Abdulaziz El Suud’u Dolmabahçe Çalışma Ofisi'nde kabul etti.",
+   "url": "https://x.com/tcbestepe/status/2131761081282351145"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı (@tcbestepe)",
+   "date": "2026-12-12",
+   "title": "Cumhurbaşkanımız Sayın @RTErdogan, Beşiktaş Jimnastik Kulübü (BJK) Başkanı Serdal Adalı ve beraberindekileri Dolmabahçe Çalışma Ofisi'nde kabul etti.",
+   "url": "https://x.com/tcbestepe/status/2131769901383659808"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Turan KULOĞLU (@turankuloglu)",
+   "date": "2026-12-12",
+   "title": "ADALETİN YOLUNU AÇAN DİJİTAL ADIM: HARİTA BİLGİ BANKASI",
+   "url": "https://x.com/turankuloglu/status/2131754391463940159"
+  },
+  {
+   "source": "X · PGM",
+   "institution": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+   "date": "2026-12-11",
+   "title": "ADALET TEŞKİLATIMIZIN İNSAN KAYNAĞI GÜÇLENİYOR",
+   "url": "https://x.com/AdaletPGM/status/2131281501887017355"
+  },
+  {
+   "source": "X · ATK",
+   "institution": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "date": "2026-12-11",
+   "title": "Kurum Başkanımız Dr. Hızır Aslıyüksek, İstanbul Mehmet Akif Ersoy Göğüs Kalp ve Damar Cerrahisi Eğitim ve Araştırma Hastanesi Başhekimi Prof. Dr. Ömer…",
+   "url": "https://x.com/ADLITIPKURUMU/status/2131466362581352702"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Akın Gürlek (@abakingurlek)",
+   "date": "2026-12-11",
+   "title": "YASA DIŞI BAHİSİN DİJİTAL DÜNYADAKİ YENİ YÜZLERİNE DE GEÇİT VERMEYECEĞİZ!",
+   "url": "https://x.com/abakingurlek/status/2131273044521853185"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Akın Gürlek (@abakingurlek)",
+   "date": "2026-12-11",
+   "title": "Cumhurbaşkanımız Sayın @RTErdogan’ın teşrifleriyle, Dünya Türk Dili Ailesi Günü vesilesiyle Haliç Kongre Merkezi’nde düzenlenen “Kardeşliğe Adanmış Bir…",
+   "url": "https://x.com/abakingurlek/status/2131427938818015461"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "date": "2026-12-11",
+   "title": "Eğitim Dairesi Başkanlığınca Düzenlenen; 2026 Yılı 25. Grup İcra Müdür ve Müdür Yardımcıları, 25. Grup İcra Katipleri, 25. Grup Cumhuriyet Başsavcılığı…",
+   "url": "https://x.com/AnkaraPEM/status/2131347825657000287",
+   "personel": true,
+   "tags": [
+    "Zabıt Kâtibi",
+    "Hâkim & Savcı",
+    "İcra"
+   ]
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Ankara Bekir Bozdağ Personel Eğitim Merkezi (@AnkaraPEM)",
+   "date": "2026-12-11",
+   "title": "45. Grup Excel Kullanımı Eğitim Programları Kapanış Töreni Ankara Bekir Bozdağ Personel Eğitim Merkezimizde Gerçekleştirildi.",
+   "url": "https://x.com/AnkaraPEM/status/2131347869881778270"
+  },
+  {
    "source": "Bakanlık",
    "date": "2026-12-11",
    "title": "Adalet Bakanı Akın Gürlek: “Yasa Dışı Bahisin Dijital Dünyadaki Yeni Yüzlerine De Geçit Vermeyeceğiz”",
@@ -2413,6 +3187,13 @@
    "date": "2026-12-11",
    "title": "Adalet Bakanı Akın Gürlek: “Yasa Dışı Bahisin Dijital Dünyadaki Yeni Yüzlerine De Geçit Vermeyeceğiz”",
    "url": "https://basin.adalet.gov.tr/adalet-bakani-akin-gurlek-yasa-disi-bahisin-dijital-dunyadaki-yeni-yuzlerine-de-gecit-vermeyecegiz"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Cahit Cihad SARI (@CahitCihadSari)",
+   "date": "2026-12-11",
+   "title": "“İnsan Odaklı Adalet” vizyonumuz doğrultusunda, vatandaşlarımızın adalet hizmetlerinden daha etkin bir şekilde faydalanması, teşkilatımızın insan kaynağı ve…",
+   "url": "https://x.com/CahitCihadSari/status/2131283510031683773"
   },
   {
    "source": "Personel",
@@ -2434,6 +3215,13 @@
    "url": "https://hsk.gov.tr/azerbaycan-cumhuriyeti-yargi-hukuk-konseyi-heyetinin-kurulumuzu-ziyareti"
   },
   {
+   "source": "X · İNHAK",
+   "institution": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "date": "2026-12-11",
+   "title": "Adalet Bakanımız Sayın Akın Gürlek başkanlığında; TBMM ilgili ihtisas Komisyonları Başkanları, Bakan Yardımcılarımız ve İnsan Hakları Kurumları…",
+   "url": "https://x.com/insanhaklariDB/status/2131403725973635370"
+  },
+  {
    "source": "Personel",
    "institution": "MUSTAFAKEMALPAŞA ADLİYESİ",
    "institutionType": "acm",
@@ -2447,6 +3235,41 @@
    ]
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "date": "2026-12-11",
+   "title": "AK Parti Dünya Türk Dili Ailesi Günü Programı’nda Türk devletlerinin kıymetli temsilcileriyle ve genç kardeşlerimle İstanbul’da bir araya geldik.",
+   "url": "https://x.com/RTErdogan/status/2131422507748270159"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "date": "2026-12-11",
+   "title": "Türk Dünyası Sivil Toplum Destek Sistemi Projesi’nin ardından KariyerimTürk Projesi’ni hayata geçirmenin mutluluğunu yaşıyoruz.",
+   "url": "https://x.com/RTErdogan/status/2131430057264750760"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "date": "2026-12-11",
+   "title": "Kızılelma’mız olarak gördüğümüz Türkiye Yüzyılı hedeflerimizi, Türk dünyasının yükselişinden ayrı düşünmüyoruz.",
+   "url": "https://x.com/RTErdogan/status/2131437606756048951"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "date": "2026-12-11",
+   "title": "Birlikte çalışarak Türk dünyasının ekonomik potansiyelini ortak projelerle ortak refaha dönüştürebileceğimize inanıyoruz.",
+   "url": "https://x.com/RTErdogan/status/2131445156196843534"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "date": "2026-12-11",
+   "title": "Eğitim Dairesi Başkanlığınca Düzenlenen,",
+   "url": "https://x.com/rizepem/status/2131316873262137764"
+  },
+  {
    "source": "BBK",
    "institution": "Samsun Bilirkişilik Bölge Kurulu",
    "date": "2026-12-11",
@@ -2457,6 +3280,76 @@
     "Sonuç & İlan",
     "Bilirkişi & Uzlaştırmacı"
    ]
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "date": "2026-12-11",
+   "title": "https://www.sbb.gov.tr/2026-yili-ekim-ayi-odemeler-dengesi-verileri-aciklandi/",
+   "url": "https://x.com/cbsbb/status/2131374896789729485"
+  },
+  {
+   "source": "BBK",
+   "institution": "Trabzon Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-11",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Tamamen Veya Kısmen Red Edilenlerin İtirazlarına İlişkin 2. Duyuru",
+   "url": "https://trabzonbbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-tamamen-veya-kismen-red-edilenlerin-itirazlarina-iliskin-2-duyu",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · TAA",
+   "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "date": "2026-12-11",
+   "title": "Türkiye Adalet Akademisinin ev sahipliğinde, Yargıtay İsmail Rüştü Cirit Konferans Salonu’nda tarihçi, akademisyen ve Çanakkale Savaşları araştırmacısı Sn.…",
+   "url": "https://x.com/AdaletAkademisi/status/2131426588067500432"
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
+   "date": "2026-12-11",
+   "title": "Adalet Bakanlığı Eğitim Dairesi Başkanlığınca 07-11 Aralık Tarihleri arasında düzenlenen; 6. Grup Yazı İşleri Müdürleri, 12. Grup Adalet Komisyonlarında…",
+   "url": "https://x.com/yozgatpem/status/2131347478540583011"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "date": "2026-12-10",
+   "title": "Hâkimler ve Savcılar Kurulu Birinci Daire Üyemiz Sayın Bülent Küfüdür’ün değerli babasının vefat haberini büyük bir teessürle öğrendim.",
+   "url": "https://x.com/AbdullhAydgdu/status/2130927796515987585",
+   "personel": true,
+   "tags": [
+    "Hâkim & Savcı"
+   ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "date": "2026-12-10",
+   "title": "Mübarek üç ayların müjdecisi, rahmet ve bereket ikliminin habercisi Regaib Kandili’ne kavuşmanın huzur ve mutluluğunu yaşıyoruz.",
+   "url": "https://x.com/AbdullhAydgdu/status/2130941984433148404"
+  },
+  {
+   "source": "X · BİGM",
+   "institution": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
+   "date": "2026-12-10",
+   "title": "Mübarek üç ayların başlangıcını müjdeleyen Regaib Kandili'nin İslam alemine huzur ve esenlik getirmesini niyaz eder, Aziz Türk Milleti'nin ve tüm İslam…",
+   "url": "https://x.com/abbilgiislem/status/2130935220354318630"
+  },
+  {
+   "source": "X · BİGM",
+   "institution": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
+   "date": "2026-12-10",
+   "title": "TEM Daire Başkanı Sayın Salih Gözüm Genel Müdürümüz Sayın Mehmet Murat Tuzcu’nun Konuğu Oldu",
+   "url": "https://x.com/abbilgiislem/status/2131007501298467177"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Akın Gürlek (@abakingurlek)",
+   "date": "2026-12-10",
+   "title": "Rahmet, bereket ve mağfiret mevsimi olan mübarek üç aylara Leyle-i Regaib’in manevi huzuruyla kavuşuyoruz.",
+   "url": "https://x.com/abakingurlek/status/2131067102563856606"
   },
   {
    "source": "Personel",
@@ -2542,6 +3435,31 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/tem-daire-baskani-sayin-salih-gozum-genel-mudurumuz-sayin-mehmet-murat-tuzcu-nun-konugu-oldu10122026033703"
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Burak Ceyhan (@ceyhanburakab)",
+   "date": "2026-12-10",
+   "title": "Hâkimler ve Savcılar Kurulu Birinci Daire Üyesi Sayın Bülent Küfüdür’ün kıymetli babasının vefatını derin bir üzüntüyle öğrendim.",
+   "url": "https://x.com/ceyhanburakab/status/2130977481154773300",
+   "personel": true,
+   "tags": [
+    "Hâkim & Savcı"
+   ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Burak Ceyhan (@ceyhanburakab)",
+   "date": "2026-12-10",
+   "title": "İran İslâm Cumhuriyeti Adalet Bakan Yardımcısı Sayın Dr. Askar JALALIAN ile İran İslâm Cumhuriyeti Ankara Büyükelçisi Sayın Mohammad Hassan HABIBILLAHZADE…",
+   "url": "https://x.com/ceyhanburakab/status/2131008981841711577"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Burak Ceyhan (@ceyhanburakab)",
+   "date": "2026-12-10",
+   "title": "On bir ayın sultanı Ramazan-ı Şerif’i müjdeleyen Leyle-i Regaib ile üç ayların başlangıcının milletimiz başta olmak üzere tüm İslam âlemine hayırlar…",
+   "url": "https://x.com/ceyhanburakab/status/2131070710265323732"
+  },
+  {
    "source": "Personel",
    "institution": "BURSA ADLİYESİ",
    "institutionType": "acm",
@@ -2625,6 +3543,27 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · CTE",
+   "institution": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
+   "date": "2026-12-10",
+   "title": "Rahmet, bereket ve mağfiret kapılarının aralandığı mübarek Üç Aylar’a kavuşmanın ve bu manevi iklimin müjdecisi Regaip Kandili’ni idrak etmenin mutluluğu…",
+   "url": "https://x.com/ctekurumsal/status/2130934039498371520"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "date": "2026-12-10",
+   "title": "İnsan onurunu korumak, temel hak ve özgürlükleri güvence altına almak, adaleti herkes için erişilebilir kılmak hukuk devletinin temelidir.",
+   "url": "https://x.com/ErdincAvsar_60/status/2130935225513296038"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "date": "2026-12-10",
+   "title": "İyiliğin çoğaldığı, gönüllerin yakınlaştığı; adaletin, merhametin, huzurun ve kardeşliğin hâkim olduğu nice güzel günler temennisiyle…",
+   "url": "https://x.com/ErdincAvsar_60/status/2130935442560389318"
   },
   {
    "source": "BBK",
@@ -2717,6 +3656,13 @@
     "Sonuç & İlan",
     "Zabıt Kâtibi"
    ]
+  },
+  {
+   "source": "X · İNHAK",
+   "institution": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "date": "2026-12-10",
+   "title": "#10AralıkİnsanHaklarıGünü",
+   "url": "https://x.com/insanhaklariDB/status/2130775997805134296"
   },
   {
    "source": "Personel",
@@ -3520,6 +4466,13 @@
    ]
   },
   {
+   "source": "X · HSK",
+   "institution": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
+   "date": "2026-12-10",
+   "title": "İzmir Bölge Adliye Mahkemesi 20. Ceza Dairesi Üyesi Sayın Süleyman Demirel’in vefatını derin bir üzüntüyle öğrenmiş bulunuyoruz.",
+   "url": "https://x.com/HSKKurumsal/status/2131025908181934196"
+  },
+  {
    "source": "Personel",
    "institution": "TEKİRDAĞ ADLİYESİ",
    "institutionType": "acm",
@@ -3532,6 +4485,27 @@
     "Sonuç & İlan",
     "İcra"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Turan KULOĞLU (@turankuloglu)",
+   "date": "2026-12-10",
+   "title": "Anayasa Mahkemesi Başkanlığına seçilen Sayın Muhterem İnce’yi tebrik ediyorum.",
+   "url": "https://x.com/turankuloglu/status/2130929596262449542"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Turan KULOĞLU (@turankuloglu)",
+   "date": "2026-12-10",
+   "title": "HSK’da birlikte görev yaptığımız kıymetli mesai arkadaşımız, değerli meslektaşımız Sayın Bülent Küfüdür’ün muhterem babası vefat etmiştir.",
+   "url": "https://x.com/turankuloglu/status/2130947384699924980"
+  },
+  {
+   "source": "X · Yargıtay",
+   "institution": "Yargıtay Başkanlığı (@TCYargitay)",
+   "date": "2026-12-10",
+   "title": "T.C. Yargıtay Başkanlığı",
+   "url": "https://x.com/TCYargitay/status/2130898561508299036"
   },
   {
    "source": "Personel",
@@ -3587,10 +4561,41 @@
    ]
   },
   {
+   "source": "X · PEM",
+   "institution": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
+   "date": "2026-12-10",
+   "title": "Eğitim Dairesi Başkanlığınca Yozgat Cemil Çiçek Personel Eğitim Merkezinde gerçekleştirilen hizmet içi eğitim programı kapsamında, Öğretim Görevlilerimizden…",
+   "url": "https://x.com/yozgatpem/status/2131001443113152721",
+   "tags": [
+    "Eğitim & Staj"
+   ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "date": "2026-12-09",
+   "title": "Anayasa Mahkemesi Başkanlığı görevine seçilen Sayın Muhterem İnce’yi tebrik ediyor, yeni görevinde başarılar diliyorum.",
+   "url": "https://x.com/AbdullhAydgdu/status/2130591413888807271"
+  },
+  {
+   "source": "X · Mağdur",
+   "institution": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+   "date": "2026-12-09",
+   "title": "Başkanlığımız tarafından Antalya'da düzenlenen \"Adli Destek ve Mağdur Hizmetleri Müdürlükleri 2026 Yılı Değerlendirme Toplantısı\"nda müdür ve müdür…",
+   "url": "https://x.com/magdurhaklari/status/2130620192359157986"
+  },
+  {
    "source": "Adli Sicil",
    "date": "2026-12-09",
    "title": "Pilot Adliyelerimizde Yardımcı Yargı Personeline Veri Girişi ile İlgili Hata Bildirim Ekranları Tanıtıldı.",
    "url": "https://adlisicil.adalet.gov.tr/Home/SayfaDetay/pilot-adliyelerimizde-yardimci-yargi-personeline-veri-girisi-ile-ilgili-hata-bildirim-ekranlari-tanitildi09122026050554"
+  },
+  {
+   "source": "X · AYM",
+   "institution": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
+   "date": "2026-12-09",
+   "title": "Anayasa Mahkemesi Başkanlığına Muhterem İnce Seçildi",
+   "url": "https://x.com/AYMBASKANLIGI/status/2130578967958860211"
   },
   {
    "source": "Bakanlık",
@@ -3623,6 +4628,13 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/azerbaycan-heyetinden-genel-mudurlugumuze-ziyaret09122026042016"
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Burak Ceyhan (@ceyhanburakab)",
+   "date": "2026-12-09",
+   "title": "Anayasa Mahkemesi Başkanlığına seçilen Sayın Muhterem İnce’yi tebrik ediyor, üstlenmiş olduğu bu önemli vazifesinde kendisine muvaffakiyetler diliyorum.",
+   "url": "https://x.com/ceyhanburakab/status/2130583938431168729"
+  },
+  {
    "source": "BBK",
    "institution": "Denizli Bilirkişilik Bölge Kurulu",
    "date": "2026-12-09",
@@ -3631,6 +4643,13 @@
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "date": "2026-12-09",
+   "title": "Anayasa Mahkemesi Başkanlığına seçilen Sn. Muhterem İNCE’yi gönülden tebrik ediyor, üstlendiği bu önemli ve onurlu görevde üstün başarılar diliyorum.",
+   "url": "https://x.com/ErdincAvsar_60/status/2130646470617633089"
   },
   {
    "source": "Personel",
@@ -3954,6 +4973,27 @@
    ]
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "date": "2026-12-08",
+   "title": "Ülkemize ve milletimize önemli hizmetlerde bulunan Başbakan Yardımcılığı, Adalet Bakanlığı ve TBMM Başkanvekilliği görevlerinde bulunan Sayın Bekir BOZDAĞ'a…",
+   "url": "https://x.com/AbdullhAydgdu/status/2130184239928725907"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
+   "date": "2026-12-08",
+   "title": "Karaman Valimiz Sayın Hayrettin Çiçek’i Bakanlığımızda ağırladık.",
+   "url": "https://x.com/AbdullhAydgdu/status/2130280855327416761"
+  },
+  {
+   "source": "X · PGM",
+   "institution": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+   "date": "2026-12-08",
+   "title": "Eski Adalet Bakanımız Sayın Bekir Bozdağ’ın vefatını derin bir üzüntüyle öğrenmiş bulunuyoruz.",
+   "url": "https://x.com/AdaletPGM/status/2130214278703493307"
+  },
+  {
    "source": "Personel",
    "institution": "ADANA ADLİYESİ",
    "institutionType": "acm",
@@ -3980,6 +5020,20 @@
     "Sonuç & İlan",
     "İcra"
    ]
+  },
+  {
+   "source": "X · Mağdur",
+   "institution": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+   "date": "2026-12-08",
+   "title": "Başkanlığımız tarafından Antalya'da düzenlenen \"Adli Destek ve Mağdur Hizmetleri Müdürlükleri 2026 Yılı Değerlendirme Toplantısı\" açılış programıyla başladı.",
+   "url": "https://x.com/magdurhaklari/status/2130278140966514997"
+  },
+  {
+   "source": "X · ATK",
+   "institution": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "date": "2026-12-08",
+   "title": "Kurum Başkanımız Dr.Hızır Aslıyüksek, Beykoz Başsavcısı Neceattin Öztürk’ü makamında ziyaret etti.",
+   "url": "https://x.com/ADLITIPKURUMU/status/2130358193037427167"
   },
   {
    "source": "Personel",
@@ -4020,6 +5074,23 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · AYM",
+   "institution": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
+   "date": "2026-12-08",
+   "title": "Anayasa Mahkemesinde Staj (2027 - Kış Dönemi)",
+   "url": "https://x.com/AYMBASKANLIGI/status/2130263917201150404",
+   "tags": [
+    "Eğitim & Staj"
+   ]
+  },
+  {
+   "source": "X · Arabuluculuk",
+   "institution": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "date": "2026-12-08",
+   "title": "Adalet Bakanlarımızdan, önceki dönem Türkiye Büyük Millet Meclisi Başkanvekili Sayın Bekir Bozdağ’a Allah’tan rahmet; kederli ailesine, yakınlarına, yargı…",
+   "url": "https://x.com/Arabuluculuk_/status/2130273050146779214"
   },
   {
    "source": "Personel",
@@ -4249,6 +5320,13 @@
    ]
   },
   {
+   "source": "X · EDB",
+   "institution": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "date": "2026-12-08",
+   "title": "Adı Personel Eğitim Merkezimizde yaşatılacak olan devlet adamı, eski Adalet Bakanımız Sayın Bekir Bozdağ'ın vefatını derin bir hüzünle öğrendik. Adalet…",
+   "url": "https://x.com/EDBKurumsal/status/2130254447670673772"
+  },
+  {
    "source": "Personel",
    "institution": "ERZİNCAN ADLİYESİ",
    "institutionType": "acm",
@@ -4329,6 +5407,13 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Günay Albayrak (@galbayrak1969)",
+   "date": "2026-12-08",
+   "title": "Ülkemize ve özellikle yargı teşkilatımıza önemli hizmetlerde bulunan Eski Adalet Bakanımız Sayın Bekir BOZDAĞ'a Allah'tan rahmet, kederli ailesine,…",
+   "url": "https://x.com/galbayrak1969/status/2130233719201939565"
   },
   {
    "source": "Personel",
@@ -4421,6 +5506,13 @@
     "Sonuç & İlan",
     "Zabıt Kâtibi"
    ]
+  },
+  {
+   "source": "X · İşyurtları",
+   "institution": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "date": "2026-12-08",
+   "title": "Eski Adalet Bakanımız Sayın Bekir Bozdağ’ın vefatını derin üzüntüyle öğrenmiş bulunmaktayız.",
+   "url": "https://x.com/isyurtlarikrm/status/2130215169699586538"
   },
   {
    "source": "Personel",
@@ -4529,6 +5621,13 @@
     "Sonuç & İlan",
     "İcra"
    ]
+  },
+  {
+   "source": "X · PEM",
+   "institution": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "date": "2026-12-08",
+   "title": "Adı Personel Eğitim Merkezimizde yaşatılacak olan devlet adamı, eski Adalet Bakanımız Sayın Bekir Bozdağ'ın vefatını derin bir hüzünle öğrendik. Adalet…",
+   "url": "https://x.com/rizepem/status/2130256224796983563"
   },
   {
    "source": "Personel",
@@ -4831,6 +5930,27 @@
    ]
   },
   {
+   "source": "X · Bakanlık",
+   "institution": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
+   "date": "2026-12-08",
+   "title": "61, 62, 64 ve 65. Hükûmetlerde ve Cumhurbaşkanlığı Hükûmet Sistemi’nin ilk kabinesinde Adalet Bakanımız olarak görev yapan Sayın Bekir Bozdağ’a Allah’tan…",
+   "url": "https://x.com/adalet_bakanlik/status/2130205330135003614"
+  },
+  {
+   "source": "X · HİGM",
+   "institution": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+   "date": "2026-12-08",
+   "title": "Adalet Bakanlarımızdan, önceki dönem Türkiye Büyük Millet Meclisi Başkanvekili Sayın Bekir Bozdağ’a Allah’tan rahmet; kederli ailesine, yakınlarına, yargı…",
+   "url": "https://x.com/Higm_Adalet/status/2130256451352268814"
+  },
+  {
+   "source": "X · HSK",
+   "institution": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
+   "date": "2026-12-08",
+   "title": "Eski Adalet Bakanımız Sayın Bekir Bozdağ’ın vefatını üzüntüyle öğrenmiş bulunuyoruz.",
+   "url": "https://x.com/HSKKurumsal/status/2130200892502855950"
+  },
+  {
    "source": "Personel",
    "institution": "TATVAN ADLİYESİ",
    "institutionType": "acm",
@@ -4855,6 +5975,13 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Turan KULOĞLU (@turankuloglu)",
+   "date": "2026-12-08",
+   "title": "İnnâ lillâhi ve innâ ileyhi râciûn.",
+   "url": "https://x.com/turankuloglu/status/2130190726503760153"
   },
   {
    "source": "Personel",
@@ -4963,6 +6090,13 @@
    ]
   },
   {
+   "source": "X · PGM",
+   "institution": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+   "date": "2026-12-07",
+   "title": "Genel Müdürlüğümüzce Eskişehir, Kütahya, Uşak ve Simav adliyelerine çalışma ziyareti gerçekleştirildi.",
+   "url": "https://x.com/AdaletPGM/status/2129989377308737779"
+  },
+  {
    "source": "Personel",
    "institution": "ADANA ADLİYESİ",
    "institutionType": "acm",
@@ -4989,6 +6123,13 @@
     "Sonuç & İlan",
     "Zabıt Kâtibi"
    ]
+  },
+  {
+   "source": "X · ATK",
+   "institution": "Adli Tıp Kurumu (@ADLITIPKURUMU)",
+   "date": "2026-12-07",
+   "title": "Kurum Başkanımız Dr.Hızır Aslıyüksek, Bakırköy Başsavcısı Ömer Örücü’ye hayırlı olsun ziyaretinde bulundu.",
+   "url": "https://x.com/ADLITIPKURUMU/status/2129850445224976829"
   },
   {
    "source": "Personel",
@@ -5746,6 +6887,13 @@
    ]
   },
   {
+   "source": "X · PEM",
+   "institution": "Rize Personel Eğitim Merkezi (@rizepem)",
+   "date": "2026-12-07",
+   "title": "Eğitim Dairesi Başkanlığınca Rize Kenan İpek Personel Eğitim Merkezinde Bağımlılıkla Mücadele Eğitim Programı Kapsamında Psikolog Sayın Emel GÜZEY…",
+   "url": "https://x.com/rizepem/status/2129918914909917295"
+  },
+  {
    "source": "Personel",
    "institution": "ŞANLIURFA ADLİYESİ",
    "institutionType": "acm",
@@ -5792,10 +6940,44 @@
    "url": "https://uyap.gov.tr/e-adalet-vatandas-cebinizde"
   },
   {
+   "source": "X · PGM",
+   "institution": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+   "date": "2026-12-05",
+   "title": "Karşılık beklemeksizin yardım etmeyi, iyilik yapmayı, zorda olana el uzatmayı şiar edinen tüm gönüllülerimizin 5 Aralık Dünya Gönüllüler Günü'nü kutluyoruz.",
+   "url": "https://x.com/AdaletPGM/status/2129213066726580288"
+  },
+  {
+   "source": "X · PGM",
+   "institution": "Adalet Bakanlığı Personel Genel Müdürlüğü (@AdaletPGM)",
+   "date": "2026-12-05",
+   "title": "Adalet hizmetlerinin afet koşullarında kesintisiz ve etkin bir şekilde yürütülmesi amacıyla oluşturulan Adliye Personeli Arama-Kurtarma (AD-KUR)…",
+   "url": "https://x.com/AdaletPGM/status/2129276484275540289"
+  },
+  {
+   "source": "X · AYM",
+   "institution": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
+   "date": "2026-12-05",
+   "title": "Türkiye Cumhuriyeti Anayasa Mahkemesi, 2022 yılından bu yana yürüttüğü İslam Dünyası Anayasa Yargısı Konferansı (İDAY) dönem başkanlığını düzenlenen törenle…",
+   "url": "https://x.com/AYMBASKANLIGI/status/2129169716065210754"
+  },
+  {
    "source": "Bakanlık",
    "date": "2026-12-05",
    "title": "Adalet Bakanı Akın Gürlek: “Aydınlatılmamış Hiçbir Olayın Kalmaması İçin Çalışmaya Devam Edeceğiz”",
    "url": "https://adalet.gov.tr/adalet-bakani-akin-gurlek-aydinlatilmamis-hicbir-olayin-kalmamasi-icin-calismaya-devam-edecegiz"
+  },
+  {
+   "source": "Personel",
+   "institution": "BALIKESİR ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-05",
+   "title": "2026 Yılı Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı Sözleşmeli Personel Alım Sonuçları",
+   "url": "https://balikesir.adalet.gov.tr/2026-yili-adalet-bakanligi-icra-isleri-dairesi-baskanligi-sozlesmeli-personel-alim-sonuclari",
+   "personel": true,
+   "tags": [
+    "Personel Alımı",
+    "Sonuç & İlan"
+   ]
   },
   {
    "source": "Basın",
@@ -5808,6 +6990,20 @@
    "date": "2026-12-05",
    "title": "Genel Müdürlüğümüzde Kan Bağışı Kampanyası Düzenlendi",
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/genel-mudurlugumuzde-kan-bagis-kampanyasi-duzenlendi03122026031807"
+  },
+  {
+   "source": "X · CTE",
+   "institution": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
+   "date": "2026-12-05",
+   "title": "🚨 CEKUT’un Afetlere Müdahale Kapasitesi Güçleniyor",
+   "url": "https://x.com/ctekurumsal/status/2129283891399664038"
+  },
+  {
+   "source": "X · Mağdur",
+   "institution": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+   "date": "2026-12-04",
+   "title": "Türkiye Barolar Birliği Engelli Hakları Komisyonu üyelerinin katılımıyla, Başkanlığımızda “Engellilerin Adalete Erişimi” konulu istişare toplantısı…",
+   "url": "https://x.com/magdurhaklari/status/2128952134670692496"
   },
   {
    "source": "Personel",
@@ -6145,6 +7341,24 @@
    ]
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Cahit Cihad SARI (@CahitCihadSari)",
+   "date": "2026-12-04",
+   "title": "Yeni hizmet binası faaliyete geçen Gaziosmanpaşa Adliyemizi ziyaret ederek, adalet hizmetlerinin daha erişilebilir kılınmasında önemli role sahip olan “Ön…",
+   "url": "https://x.com/CahitCihadSari/status/2128865583089250332"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Cahit Cihad SARI (@CahitCihadSari)",
+   "date": "2026-12-04",
+   "title": "Taşra teşkilatımızda görev yapan ve atamaları adalet komisyonlarının teklifi üzerine gerçekleştirilen personelimizin aile birliği mazeretine dayalı nakil…",
+   "url": "https://x.com/CahitCihadSari/status/2128871885182026152",
+   "personel": true,
+   "tags": [
+    "Atama & Nakil"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "ÇERKEZKÖY ADLİYESİ",
    "institutionType": "acm",
@@ -6302,6 +7516,13 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "date": "2026-12-04",
+   "title": "Harita Genel Müdürü Tuğgeneral Dr. Yavuz Selim Şengün ve Harita Genel Müdür Yardımcısı Dr. Mühendis Albay Orhan Fırat’ı Genel Müdürlüğümüzde ağırlamaktan…",
+   "url": "https://x.com/ErdincAvsar_60/status/2128902533917868247"
   },
   {
    "source": "Personel",
@@ -6667,6 +7888,13 @@
    ]
   },
   {
+   "source": "X · Bakanlık",
+   "institution": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
+   "date": "2026-12-04",
+   "title": "Sağlık Bakanlığı ile iş birliği içinde UYAP ve e-Nabız entegrasyonunu hayata geçirdik.",
+   "url": "https://x.com/adalet_bakanlik/status/2128856112417890462"
+  },
+  {
    "source": "TAA",
    "date": "2026-12-04",
    "title": "11-13 Aralık 2026 Tarihleri Arasında Antalya ATGV Tesisinde Düzenlenecek Olan “İcra Hukukundan Kaynaklanan Davalar” Konulu Meslek İçi Eğitim Programına İlişkin Duyuru",
@@ -6700,6 +7928,13 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/turkiye-bilisim-derneginden-genel-mudurlugumuze-ziyaret03122026084100"
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Cahit Cihad SARI (@CahitCihadSari)",
+   "date": "2026-12-03",
+   "title": "Eğitim Dairesi Başkanlığınca düzenlenen, Hukuk Hizmetleri Genel Müdürlüğü ile Adalet Teşkilatını Güçlendirme Vakfında görev yapan avukatlara yönelik hizmet…",
+   "url": "https://x.com/CahitCihadSari/status/2128536536312410419"
+  },
+  {
    "source": "CİGM",
    "date": "2026-12-03",
    "title": "Vergi Kaçakçılığı ile Mücadelede Kurumlar Arası İstişare ve İş Birliği Toplantısı (3 Aralık 2026)",
@@ -6710,6 +7945,34 @@
    "date": "2026-12-03",
    "title": "İş Sağlığı ve Güvenliği Kurulu’nun İkinci Toplantısı Gerçekleştirildi.",
    "url": "https://dhdb.adalet.gov.tr/Home/SayfaDetay/is-sagligi-ve-guvenligi-kurulu-bakan-yardimcimiz-sayin-sedat-ayyildiz-baskanliginda-ikinci-toplantisini-gerceklestirmistir03122026020250"
+  },
+  {
+   "source": "X · EDB",
+   "institution": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "date": "2026-12-03",
+   "title": "Başkanlığımız tarafından düzenlenen Hukuk Hizmetleri Genel Müdürlüğü ile Adalet Teşkilatını Güçlendirme Vakfında Görev Yapan Avukatlara Yönelik Hizmet İçi…",
+   "url": "https://x.com/EDBKurumsal/status/2128526018088665215"
+  },
+  {
+   "source": "X · EDB",
+   "institution": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "date": "2026-12-03",
+   "title": "Personel Genel Müdürü Sayın Cahit Cihad SARI, Hukuk Hizmetleri Genel Müdürü Sayın Dr. Mücahit GÜLŞEN ve Eğitim Dairesi Başkanı Sayın Dr. Yakup YILDIRIM'ın…",
+   "url": "https://x.com/EDBKurumsal/status/2128526023272919293"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Erdinç AVŞAR (@ErdincAvsar_60)",
+   "date": "2026-12-03",
+   "title": "Kocaeli Tokatlılar Federasyonunun kıymetli yönetim kurulu üyelerini Genel Müdürlüğümüzde misafir ettik Memleketimiz Tokat’a dair samimi bir sohbet…",
+   "url": "https://x.com/ErdincAvsar_60/status/2128500453289959483"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "date": "2026-12-03",
+   "title": "Türkiye Ulusal Fotogrametri ve Uzaktan Algılama Birliği (TUFUAB) 2026 yılı 2’nci Olağan Konsey Toplantısı, 27 Kasım 2026 tarihinde Harita Genel Müdürlüğünün…",
+   "url": "https://x.com/harita_turkiye/status/2128408920649847215"
   },
   {
    "source": "HHGM",
@@ -6726,6 +7989,13 @@
    "tags": [
     "Hâkim & Savcı"
    ]
+  },
+  {
+   "source": "X · İNHAK",
+   "institution": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "date": "2026-12-03",
+   "title": "3 Aralık Dünya Engelliler Günü",
+   "url": "https://x.com/insanhaklariDB/status/2128426418681864447"
   },
   {
    "source": "İYDB",
@@ -6788,6 +8058,20 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "date": "2026-12-03",
+   "title": "https://www.sbb.gov.tr/2026-yili-kasim-ayi-gecici-dis-ticaret-verileri-aciklandi/",
+   "url": "https://x.com/cbsbb/status/2128477448710869057"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "date": "2026-12-03",
+   "title": "https://www.sbb.gov.tr/2026-yili-kasim-ayi-tuketici-ve-uretici-fiyat-gelismeleri-aciklandi/",
+   "url": "https://x.com/cbsbb/status/2128532991697625164"
   },
   {
    "source": "Personel",
@@ -7070,6 +8354,13 @@
    ]
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Cahit Cihad SARI (@CahitCihadSari)",
+   "date": "2026-12-02",
+   "title": "Bolu AD-KUR (Adliye Arama-Kurtarma) Ekibini, Acil Durumlar ve Savunma Planlaması Dairesi Başkanı Sayın İbrahim Çelik ile birlikte, Genel Müdürlüğümüzde…",
+   "url": "https://x.com/CahitCihadSari/status/2128127427129843911"
+  },
+  {
    "source": "CTE",
    "date": "2026-12-02",
    "title": "Taşra Teşkilatında İstihdam Edilmek Üzere Ataması Yapılan Diş Tabiplerine İlişkin Duyuru",
@@ -7308,6 +8599,13 @@
    "tags": [
     "Sınav & Mülakat"
    ]
+  },
+  {
+   "source": "X · İşyurtları",
+   "institution": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "date": "2026-12-02",
+   "title": "Antalya E Tipi Kapalı ve Açık Ceza İnfaz Kurumu İşyurdu Müdürlüğünde Üretim Faaliyetleri İncelendi",
+   "url": "https://x.com/isyurtlarikrm/status/2128188679147356555"
   },
   {
    "source": "İYDB",
@@ -7700,6 +8998,13 @@
    ]
   },
   {
+   "source": "X · İİDB",
+   "institution": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı (@iidb_adalet)",
+   "date": "2026-12-01",
+   "title": "Uluslararası Yargı Görevlileri Birliği (UIHJ) Daimî Konsey Toplantısı, 26-27 Kasım 2026 tarihlerinde Fransa’nın başkenti Paris’te gerçekleştirildi.",
+   "url": "https://x.com/iidb_adalet/status/2127751977077731653"
+  },
+  {
    "source": "Personel",
    "institution": "AMASYA ADLİYESİ",
    "institutionType": "acm",
@@ -7849,6 +9154,39 @@
    ]
   },
   {
+   "source": "X · Bakanlık",
+   "institution": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
+   "date": "2026-12-01",
+   "title": "#Canlı | Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın teşrifleriyle Adli Yargı Hâkim ve Cumhuriyet Savcıları ile İdari Yargı Hâkim Adayları Kura Töreni’ni…",
+   "url": "https://x.com/adalet_bakanlik/status/2127726070023487972",
+   "personel": true,
+   "tags": [
+    "Atama & Nakil",
+    "Hâkim & Savcı"
+   ]
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "date": "2026-12-01",
+   "title": "https://www.sbb.gov.tr/2026-yili-3-ceyrek-buyume-verileri-aciklandi/",
+   "url": "https://x.com/cbsbb/status/2127732456702824676"
+  },
+  {
+   "source": "X · Arabuluculuk",
+   "institution": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "date": "2026-11-30",
+   "title": "🇦🇿 🇰🇿 🇰🇬 🇭🇺 🇺🇿 🇹🇷 🇹🇲",
+   "url": "https://x.com/Arabuluculuk_/status/2127328337626337562"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+   "date": "2026-11-30",
+   "title": "İnteraktif Aylık Bülten 2026 Ekim verileri yayımlanmıştır. İnteraktif bültene aşağıda yer alan bağlantıdan ulaşabilirsiniz.",
+   "url": "https://x.com/BDDKResmi/status/2127358871777779996"
+  },
+  {
    "source": "Personel",
    "institution": "BİLECİK ADLİYESİ",
    "institutionType": "acm",
@@ -7862,6 +9200,16 @@
    "date": "2026-11-30",
    "title": "Adalet Bakanı Akın Gürlek Yargı Teşkilatı Toplantısına Katıldı",
    "url": "https://edb.adalet.gov.tr/SayfaDetay/adalet-bakani-akin-gurlek-yargi-teskilati-toplantisina-katildi30112026034347"
+  },
+  {
+   "source": "X · İşyurtları",
+   "institution": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "date": "2026-11-30",
+   "title": "İşyurtları Kurumu Saymanlara Yönelik Hizmet İçi Eğitim Programı Başladı",
+   "url": "https://x.com/isyurtlarikrm/status/2127359606674297020",
+   "tags": [
+    "Eğitim & Staj"
+   ]
   },
   {
    "source": "İYDB",
@@ -8052,6 +9400,13 @@
    "url": "https://sgb.adalet.gov.tr/Home/SayfaDetay/yargi-teskilati-toplantisi-adalet-bakani-sayin-akin-gurlekin-katilimiyla-gerceklestirilmistir30112026100521"
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
+   "date": "2026-11-30",
+   "title": "https://www.sbb.gov.tr/2026-yili-ekim-ayi-isgucu-piyasasi-gelismeleri-aciklandi/",
+   "url": "https://x.com/cbsbb/status/2127361034868428929"
+  },
+  {
    "source": "UYAP",
    "date": "2026-11-30",
    "title": "Başarılarımız Ödüllerle Taçlanıyor",
@@ -8074,6 +9429,27 @@
    "date": "2026-11-29",
    "title": "Adalet Bakanı Akın Gürlek: “Kadına Yönelik Şiddetin Hiçbir Gerekçesi, Hiçbir Mazereti Olamaz”",
    "url": "https://basin.adalet.gov.tr/adalet-bakani-akin-gurlek-kadina-yonelik-siddetin-hicbir-gerekcesi-hicbir-mazereti-olamaz"
+  },
+  {
+   "source": "X · EDB",
+   "institution": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "date": "2026-11-29",
+   "title": "Yargı Teşkilatı Toplantısı ⚖️",
+   "url": "https://x.com/EDBKurumsal/status/2126993043983388813"
+  },
+  {
+   "source": "X · EDB",
+   "institution": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
+   "date": "2026-11-29",
+   "title": "Toplantıda; Yargı Reformu Strateji Belgesi ve “Türkiye Yüzyılı, Adaletin Yüzyılı” vizyonu doğrultusunda atılan adımlar ve hedefler ele alındı.++",
+   "url": "https://x.com/EDBKurumsal/status/2126993047825371178"
+  },
+  {
+   "source": "X · İşyurtları",
+   "institution": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "date": "2026-11-29",
+   "title": "Yargı Teşkilatı Toplantısı Antalya’da Düzenlendi",
+   "url": "https://x.com/isyurtlarikrm/status/2127021229043282248"
   },
   {
    "source": "İYDB",
@@ -9533,6 +10909,23 @@
    ]
   },
   {
+   "source": "X · HİGM",
+   "institution": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+   "date": "2026-11-27",
+   "title": "Genel Müdürümüz Sayın Erdinç Avşar, TİHEK Başkanı Sayın Vasip Şahin’in ev sahipliğinde Ankara Hakimevi’nde düzenlenen değerlendirme toplantısına katılım…",
+   "url": "https://x.com/Higm_Adalet/status/2126278420019421409"
+  },
+  {
+   "source": "X · HİGM",
+   "institution": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+   "date": "2026-11-27",
+   "title": "Hukuk İşleri Genel Müdürümüz Sayın Erdinç Avşar, Türk Dünyası Arabulucular Birliği tarafından Ankara Hâkimevi’nde düzenlenen II. Arabuluculuk Şurası’nın…",
+   "url": "https://x.com/Higm_Adalet/status/2126325504865099927",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "Personel",
    "institution": "TAVŞANLI ADLİYESİ",
    "institutionType": "acm",
@@ -9766,6 +11159,56 @@
    "date": "2026-11-26",
    "title": "Güçlü İletişim Güçlü İş Birliği",
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/guclu-iletisim-guclu-is-birligi26112026041042"
+  },
+  {
+   "source": "X · Bilirkişilik",
+   "institution": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "date": "2026-11-26",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://x.com/bilirkisilikdb/status/2125955712228409815",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · Bilirkişilik",
+   "institution": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "date": "2026-11-26",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://x.com/bilirkisilikdb/status/2125956322759786894",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · Bilirkişilik",
+   "institution": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "date": "2026-11-26",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://x.com/bilirkisilikdb/status/2125956702470107438",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · Bilirkişilik",
+   "institution": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "date": "2026-11-26",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://x.com/bilirkisilikdb/status/2125958951028052378",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · Bilirkişilik",
+   "institution": "Bilirkişilik Daire Başkanlığı (@bilirkisilikdb)",
+   "date": "2026-11-26",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://x.com/bilirkisilikdb/status/2125967850481336826",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
   },
   {
    "source": "HSK",
@@ -10218,6 +11661,13 @@
    ]
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+   "date": "2026-11-25",
+   "title": "Cumhurbaşkanlığı Hukuk Politikaları Kurulunun 25 Kasım 2026 tarihli toplantısı, Başkanvekili Sayın Mehmet Uçum’un ev sahipliğinde TC Siber Güvenlik…",
+   "url": "https://x.com/TCCBHPK/status/2125602059907150175"
+  },
+  {
    "source": "Personel",
    "institution": "DEVELİ ADLİYESİ",
    "institutionType": "acm",
@@ -10429,6 +11879,16 @@
     "Sınav & Mülakat",
     "Sonuç & İlan",
     "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "X · HİGM",
+   "institution": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
+   "date": "2026-11-25",
+   "title": "Genel Müdürlüğümüz Bilirkişilik Daire Başkanlığınca düzenlenen Bilirkişilik Kanununun 10. Yılı Sempozyumu, Adalet Bakanımız Sayın Akın Gürlek’in…",
+   "url": "https://x.com/Higm_Adalet/status/2125587220274807202",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -10933,6 +12393,13 @@
    ]
   },
   {
+   "source": "X · Alternatif Çözümler",
+   "institution": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "date": "2026-11-23",
+   "title": "24 Kasım Öğretmenler Günü Kutlu Olsun 🇹🇷",
+   "url": "https://x.com/Adaletcac/status/2124953710673764818"
+  },
+  {
    "source": "Personel",
    "institution": "ANKARA BATI ADLİYESİ",
    "institutionType": "acm",
@@ -11049,6 +12516,13 @@
    "url": "https://basin.adalet.gov.tr/cumhurbaskani-erdogan-gaziosmanpasa-adalet-sarayi-acilis-toreni-nde-konustu"
   },
   {
+   "source": "X · Bakanlık",
+   "institution": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
+   "date": "2026-11-22",
+   "title": "Adalet Bakanlığımızın haftalık gündemini Adalet Dijital Bülten üzerinden inceleyebilirsiniz.",
+   "url": "https://x.com/adalet_bakanlik/status/2124606248435757435"
+  },
+  {
    "source": "Bakanlık",
    "date": "2026-11-21",
    "title": "Adalet Bakanı Akın Gürlek Gaziosmanpaşa Adliyesi Açılış Töreni'nde Konuştu",
@@ -11065,6 +12539,16 @@
    "date": "2026-11-21",
    "title": "Genel Müdürümüz Dr. Mücahit GÜLŞEN, Özbekistan’a Yapılan Resmi Ziyarette Bakanlığımız Heyetinde Yer Aldı",
    "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/genel-mudurumuz-dr-mucahit-gulsen-ozbekistan-a-yapilan-resmi-ziyarette-bakanligimiz-heyetinde-yer-aldi"
+  },
+  {
+   "source": "X · İNHAK",
+   "institution": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "date": "2026-11-21",
+   "title": "Cumhurbaşkanlığı himayelerinde ve Türkiye İş Kurumu (İŞKUR) koordinasyonunda 2027 yılı “Ulusal Staj Programı” öğrenci başvuruları, 26 Ekim 2026 tarihinde…",
+   "url": "https://x.com/insanhaklariDB/status/2123913957639606733",
+   "tags": [
+    "Eğitim & Staj"
+   ]
   },
   {
    "source": "Personel",
@@ -12809,6 +14293,13 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/genel-mudur-yardimcimiz-sayin-ramazan-kilinc-kazakistan-daki-konferansta-uyap-ve-uyap-ai-i-tanitti18112026112007"
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "date": "2026-11-18",
+   "title": "Harita okuma, araziyi yorumlama ve yön bulma gibi temel haritacılık konularında bilgi düzeyini artırmak, doğru ve etkin harita kullanımını yaygınlaştırmak…",
+   "url": "https://x.com/harita_turkiye/status/2123058014445830151"
+  },
+  {
    "source": "ADSP",
    "date": "2026-11-17",
    "title": "Acil Durumlar ve Savunma Planlaması Dairesi Başkanları Koordinasyon Toplantısı Gerçekleştirildi",
@@ -12839,6 +14330,13 @@
    "url": "https://uyap.gov.tr/adli-para-cezalarinda-online-odeme-donemi"
   },
   {
+   "source": "X · İİDB",
+   "institution": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı (@iidb_adalet)",
+   "date": "2026-11-16",
+   "title": "Kardeş ülkemiz Kırgızistan’ın İcra Hizmeti Başkanlığı heyetine nazik ziyaretleri ve değerli katkıları için teşekkür ederiz. Programda bilgi ve tecrübelerini…",
+   "url": "https://x.com/iidb_adalet/status/2122396556074660010"
+  },
+  {
    "source": "Personel",
    "institution": "AYDIN ADLİYESİ",
    "institutionType": "acm",
@@ -12850,6 +14348,20 @@
     "Sonuç & İlan",
     "Bilirkişi & Uzlaştırmacı"
    ]
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "date": "2026-11-16",
+   "title": "1/250.000 ölçekli Elazığ paftasına ait ortofotolar ile bölgesel olarak Bursa paftasına ait ortofotolar HGM KÜRE Masaüstü, HGM Mobil ve HGM Atlas…",
+   "url": "https://x.com/harita_turkiye/status/2122342845637894521"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "date": "2026-11-16",
+   "title": "HGM envanterinde bulunan, fotogrametrik olarak donatılmış insanlı uçaklarla Temmuz 2026 tarihinde elde edilen hava fotoğraflarından üretilmiştir.",
+   "url": "https://x.com/harita_turkiye/status/2122342849069080880"
   },
   {
    "source": "Personel",
@@ -12871,6 +14383,23 @@
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
+  },
+  {
+   "source": "X · Arabuluculuk",
+   "institution": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "date": "2026-11-14",
+   "title": "✨ 14 Kasım Arabulucular ve Arabuluculuk Günü Kutlu olsun. ✨",
+   "url": "https://x.com/Arabuluculuk_/status/2121501182384275692",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · İşyurtları",
+   "institution": "İşyurtları Kurumu (@isyurtlarikrm)",
+   "date": "2026-11-14",
+   "title": "İşyurtları Kurumu Başkanı Özkan Nazlı, Kocaeli Açık Ceza İnfaz Kurumu İşyurdu Müdürlüğünü Ziyaret Etti",
+   "url": "https://x.com/isyurtlarikrm/status/2121556447393698076"
   },
   {
    "source": "Personel",
@@ -13251,6 +14780,13 @@
    ]
   },
   {
+   "source": "X · HSK",
+   "institution": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
+   "date": "2026-11-12",
+   "title": "Malatya’nın Yeşilyurt ilçesinde meydana gelen askerî helikopter kazasında şehadet mertebesine erişen kahraman askerlerimize Cenab-ı Allah’tan rahmet;…",
+   "url": "https://x.com/HSKKurumsal/status/2120971853842071686"
+  },
+  {
    "source": "Personel",
    "institution": "ADIYAMAN ADLİYESİ",
    "institutionType": "acm",
@@ -13262,6 +14798,28 @@
     "Sınav & Mülakat",
     "Sonuç & İlan",
     "Zabıt Kâtibi"
+   ]
+  },
+  {
+   "source": "X · Alternatif Çözümler",
+   "institution": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "date": "2026-11-11",
+   "title": "11 Kasım Milli Ağaçlandırma Günü dolayısıyla Kayseri Cumhuriyet Başsavcılığı Uzlaştırma Bürosu tarafından fidan dağıtım etkinliği düzenlendi.",
+   "url": "https://x.com/Adaletcac/status/2120495408275185716",
+   "personel": true,
+   "tags": [
+    "Hâkim & Savcı"
+   ]
+  },
+  {
+   "source": "X · Alternatif Çözümler",
+   "institution": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "date": "2026-11-11",
+   "title": "Erzurum Cumhuriyet Başsavcılığı ile Erzurum Orman Bölge Müdürlüğü arasında imzalanan protokol kapsamında hayata geçirilen \"Uzlaştırma Ormanı\", Palandöken…",
+   "url": "https://x.com/Adaletcac/status/2120504578554957985",
+   "personel": true,
+   "tags": [
+    "Hâkim & Savcı"
    ]
   },
   {
@@ -13359,6 +14917,13 @@
    ]
   },
   {
+   "source": "X · Alternatif Çözümler",
+   "institution": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "date": "2026-11-10",
+   "title": "Alternatif Çözümlerde 10. Yıl Sempozyumu 26-27 Ekim 2026 tarihlerinde Ankara’da Gerçekleştirilmiştir. 👇🏻",
+   "url": "https://x.com/Adaletcac/status/2120052912034574783"
+  },
+  {
    "source": "Bakanlık",
    "date": "2026-11-10",
    "title": "Adalet Bakanı Akın Gürlek TBMM Plan Ve Bütçe Komisyonunda Soruları Yanıtladı",
@@ -13431,6 +14996,20 @@
    ]
   },
   {
+   "source": "X · Yargıtay",
+   "institution": "Yargıtay Başkanlığı (@TCYargitay)",
+   "date": "2026-11-10",
+   "title": "Yargıtay Başkanı Sayın Ömer Kerkez’in 10 Kasım Atatürk’ü Anma Günü Mesajı;",
+   "url": "https://x.com/TCYargitay/status/2120134508846407765"
+  },
+  {
+   "source": "X · Alternatif Çözümler",
+   "institution": "Alternatif Çözümler Daire Başkanlığı (@Adaletcac)",
+   "date": "2026-11-09",
+   "title": "26 Ekim 2026 tarihinde Adalet Bakanımız Sayın Akın Gürlek’in Teşrifleriyle Uzlaştırma Ödül Töreni ve Alternatif Çözümlerde 10. Yıl Sempozyumu Düzenlenmiştir.",
+   "url": "https://x.com/Adaletcac/status/2119699529482068066"
+  },
+  {
    "source": "BBK",
    "institution": "Ankara Bilirkişilik Bölge Kurulu",
    "date": "2026-11-09",
@@ -13451,6 +15030,13 @@
    "date": "2026-11-09",
    "title": "Adalet Bakanı Akın Gürlek: “Yılların Arkasına Saklanan Failleri Adaletin Önüne Çıkaracağız: 73 Dosyada 80 Cinayeti Faili Meçhul Olmaktan Çıkardık!”",
    "url": "https://adalet.gov.tr/adalet-bakani-akin-gurlek-yillarin-arkasina-saklanan-failleri-adaletin-onune-cikaracagiz-73-dosy"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Harita Genel Müdürlüğü (@harita_turkiye)",
+   "date": "2026-11-09",
+   "title": "Başkanlığını HGM'nin yaptığı Türkiye Ulusal Jeodezi Komisyonu’nun (TUJK) 2026 Yılı XXV. Bilimsel Sempozyumu “Yeni Nesil Jeodezik Teknolojiler” teması ile…",
+   "url": "https://x.com/harita_turkiye/status/2119799654602719267"
   },
   {
    "source": "Personel",
@@ -13657,6 +15243,28 @@
    ]
   },
   {
+   "source": "X · Arabuluculuk",
+   "institution": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "date": "2026-11-06",
+   "title": "⚖️ Arabuluculuk eğitimlerinin niteliğinin artırılması, arabulucuların mesleki yetkinliklerinin geliştirilmesi ve eğitim süreçlerinde uygulama odaklı bir…",
+   "url": "https://x.com/Arabuluculuk_/status/2118659590610903181",
+   "personel": true,
+   "tags": [
+    "Atama & Nakil",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · Arabuluculuk",
+   "institution": "Arabuluculuk Daire Başkanlığı (@Arabuluculuk_)",
+   "date": "2026-11-06",
+   "title": "📅 Yeni modele göre yapılandırılan arabuluculuk yenileme eğitimleri için 9 Kasım 2026 tarihinden itibaren eğitim başvuruları alınabilecektir.",
+   "url": "https://x.com/Arabuluculuk_/status/2118659593765003393",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
    "source": "ATK",
    "date": "2026-11-06",
    "title": "Adli Tıp Kurumu 2026-1 Sözleşmeli Personel Alım İlanı - Sınav Sonuçları",
@@ -13838,16 +15446,51 @@
    ]
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+   "date": "2026-10-30",
+   "title": "İnteraktif Aylık Bülten 2026 Eylül verileri yayımlanmıştır. İnteraktif bültene aşağıda yer alan bağlantıdan ulaşabilirsiniz.",
+   "url": "https://x.com/BDDKResmi/status/2116126425447018881"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+   "date": "2026-10-30",
+   "title": "30 Ekim 2026 tarihli Basın Duyurusu",
+   "url": "https://x.com/BDDKResmi/status/2116251404633321902"
+  },
+  {
    "source": "İYDB",
    "date": "2026-10-30",
    "title": "Diyarbakır Kadın Kapalı Ceza İnfaz Kurumu İşyurdu Müdürlüğündeki Çalışmalar Değerlendirildi",
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/diyarbakir-kadin-kapali-ceza-infaz-kurumu-isyurdu-mudurlugundeki-calismalar-degerlendirildi"
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
+   "date": "2026-10-29",
+   "title": "Cumhuriyetimizin 103. yıl dönümünde, başta Gazi Mustafa Kemal Atatürk olmak üzere Cumhuriyetimizin kuruluşunda emeği geçen tüm kahramanlarımızı saygı ve…",
+   "url": "https://x.com/BDDKResmi/status/2115690283966808476"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Günay Albayrak (@galbayrak1969)",
+   "date": "2026-10-29",
+   "title": "29 Ekim Cumhuriyet Bayramımızın 103. Yılında; Başta Gazi Mustafa Kemal Atatürk ve silah arkadaşları olmak üzere tüm şehitlerimizi saygı, rahmet ve minnetle…",
+   "url": "https://x.com/galbayrak1969/status/2115797712582914165"
+  },
+  {
    "source": "İYDB",
    "date": "2026-10-29",
    "title": "İşyurtları Kurumu Başkanı Özkan Nazlı, Diyarbakır Açık Ceza İnfaz Kurumu İşyurdu Müdürlüğünü Ziyaret Etti",
    "url": "https://iydb.adalet.gov.tr/Home/SayfaDetay/isyurtlari-kurumu-baskani-ozkan-nazli-diyarbakir-acik-ceza-infaz-kurumu-isyurdu-mudurlugunu-ziyaret-etti"
+  },
+  {
+   "source": "X · Yargıtay",
+   "institution": "Yargıtay Başkanlığı (@TCYargitay)",
+   "date": "2026-10-29",
+   "title": "T.C. YARGITAY BAŞKANLIĞI",
+   "url": "https://x.com/TCYargitay/status/2115683630525583686"
   },
   {
    "source": "CTE",
@@ -14162,6 +15805,13 @@
    "date": "2026-10-14",
    "title": "Genel Müdürlüğümüzde “Başka Bir Yaşam” Söyleşisi Gerçekleştirildi",
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/genel-mudurlugumuzde-baska-bir-yasam-soylesisi-gerceklestirildi14102026110616"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+   "date": "2026-10-14",
+   "title": "Cumhurbaşkanlığı Hukuk Politikaları Kurulunun Türkiye’nin Yeni Anayasa Gündemi” toplantısı Kurul Başkanvekili Sayın Mehmet UÇUM'un ev sahipliğinde Adalet…",
+   "url": "https://x.com/TCCBHPK/status/2110409199096078395"
   },
   {
    "source": "HİGM",
@@ -14753,6 +16403,13 @@
    "url": "https://uyap.gov.tr/merkezi-izleme-sistemi-mis-ile-uluslararasi-adli-is-birliginde-dijital-donem"
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+   "date": "2026-09-29",
+   "title": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu tarafından düzenlenen Yasa Dışı Bahis ve Sanal Kumarla Mücadeleye Yönelik Hukuk Politikaları Çalıştayı Gençlik ve…",
+   "url": "https://x.com/TCCBHPK/status/2104961415563878439"
+  },
+  {
    "source": "DHDB",
    "date": "2026-09-28",
    "title": "İşgücü Uyum Programı Başvuru Duyurusu",
@@ -14902,6 +16559,13 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/adalet-bakan-yardimcimiz-can-tuncay-genel-mudurlugumuzu-ziyaret-etti14092026051940"
   },
   {
+   "source": "X · Yetkililer",
+   "institution": "Günay Albayrak (@galbayrak1969)",
+   "date": "2026-09-14",
+   "title": "https://x.com/adalet_bakanlik/status/2099473241051976159?s=12&t=gAHxUz2EDg-O3ULZueZ2mQ",
+   "url": "https://x.com/galbayrak1969/status/2099487032573612102"
+  },
+  {
    "source": "UYAP",
    "date": "2026-09-13",
    "title": "Avukat ve Müvekkil Artık Daha Yakın",
@@ -14942,6 +16606,13 @@
    "date": "2026-09-11",
    "title": "Avrupa İnsan Hakları Mahkemesi Kararları Bülteninin (Seçme Kararlar) 48 Sayısı Yayımlanmıştır",
    "url": "https://inhak.adalet.gov.tr/Home/SayfaDetay/avrupa-insan-haklari-mahkemesi-kararlari-bulteninin-secme-kararlar-48-sayisi-yayimlanmistir11092026041757"
+  },
+  {
+   "source": "X · İNHAK",
+   "institution": "İnsan Hakları Dairesi Başkanlığı (@insanhaklariDB)",
+   "date": "2026-09-11",
+   "title": "İnsan Hakları Dairesi Başkanlığı tarafından hazırlanan Avrupa İnsan Hakları Mahkemesi Kararları Bülteninin (Seçme Kararlar) 48. sayısı yayımlanmıştır.",
+   "url": "https://x.com/insanhaklariDB/status/2098405363154362599"
   },
   {
    "source": "Personel",
@@ -15004,6 +16675,13 @@
    ]
   },
   {
+   "source": "X · TAA",
+   "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
+   "date": "2026-09-10",
+   "title": "Türkiye Adalet Akademisi Başkanı Sayın Metin Yıldırım, Adalet Bakanı Sayın Akın Gürlek’i ziyaret etti. Ziyarette, Akademinin yeni dönem eğitim faaliyetleri…",
+   "url": "https://x.com/AdaletAkademisi/status/2098014904946999752"
+  },
+  {
    "source": "DİABGM",
    "date": "2026-09-09",
    "title": "Adalet Bakan Yardımcısı Sayın Burak CEYHAN Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğünü Ziyaret Etti.",
@@ -15059,6 +16737,13 @@
    "url": "https://hsk.gov.tr/24-30-agustos-2026-tarihleri-arasinda-mogolistan-a-resm-bir-calisma-ziyareti-gerceklestirildi"
   },
   {
+   "source": "X · Yargıtay",
+   "institution": "Yargıtay Başkanlığı (@TCYargitay)",
+   "date": "2026-09-06",
+   "title": "2026-2027 Adli Yılı Yargıtay’da Düzenlenen Programlarla Açıldı",
+   "url": "https://x.com/TCYargitay/status/2096471927829282828"
+  },
+  {
    "source": "DHDB",
    "date": "2026-09-04",
    "title": "İş Sağlığı ve Güvenliği Kurulu, Bakan Yardımcımız Sayın Sedat AYYILDIZ başkanlığında toplanmıştır.",
@@ -15094,6 +16779,13 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/jandarma-genel-komutan-yardimcisi-korgeneral-bulut-tan-genel-mudurlugumuze-ziyaret02092026065056"
   },
   {
+   "source": "X · Kurumlar",
+   "institution": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
+   "date": "2026-09-02",
+   "title": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu toplantısı, Başkanvekili Sayın Mehmet Uçum’un ev sahipliğinde Sağlık Bakanı Sayın Prof. Dr.Kemal Memişoğlu ve…",
+   "url": "https://x.com/TCCBHPK/status/2095189907375260104"
+  },
+  {
    "source": "DİABGM",
    "date": "2026-09-02",
    "title": "Adalet Bakanımız Sayın Akın Gürlek, Yunanistan Adalet Bakanı Sayın Georgios Floridis ile Görüştü",
@@ -15122,6 +16814,13 @@
    "tags": [
     "Sınav & Mülakat"
    ]
+  },
+  {
+   "source": "X · Yargıtay",
+   "institution": "Yargıtay Başkanlığı (@TCYargitay)",
+   "date": "2026-08-31",
+   "title": "T.C.",
+   "url": "https://x.com/TCYargitay/status/2094298097362915375"
   },
   {
    "source": "CTE",
@@ -16105,6 +17804,13 @@
     "Sonuç & İlan",
     "Zabıt Kâtibi"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Sedat Ayyıldız (@avsedatayyldz)",
+   "date": "2026-08-12",
+   "title": "#NeredenNereye",
+   "url": "https://x.com/avsedatayyldz/status/2087298161211560062"
   },
   {
    "source": "Personel",
@@ -17278,6 +18984,20 @@
     "Sınav & Mülakat",
     "Sonuç & İlan"
    ]
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Sedat Ayyıldız (@avsedatayyldz)",
+   "date": "2026-08-10",
+   "title": "AK PARTİ BİR TÜRKİYE KİTABIDIR",
+   "url": "https://x.com/avsedatayyldz/status/2086761051463225751"
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Sedat Ayyıldız (@avsedatayyldz)",
+   "date": "2026-08-10",
+   "title": "#MilletinAdamı",
+   "url": "https://x.com/avsedatayyldz/status/2086811992287842343"
   },
   {
    "source": "Personel",
@@ -25876,7 +27596,7 @@
    "institution": "İNEGÖL ADLİYESİ",
    "institutionType": "acm",
    "date": "2026-07-23",
-   "title": "2026 YILI SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ PERSONEL ALIMI BAŞVURU SONUÇLARI",
+   "title": "2026 Yılı Sözleşmeli Koruma ve Güvenlik Görevlisi Personel Alımı Başvuru Sonuçları",
    "url": "https://inegol.adalet.gov.tr/2026-yili-sozlesmeli-koruma-ve-guvenlik-gorevlisi-personel-alimi-basvuru-sonuclari",
    "personel": true,
    "tags": [
@@ -25889,7 +27609,7 @@
    "institution": "İNEGÖL ADLİYESİ",
    "institutionType": "acm",
    "date": "2026-07-23",
-   "title": "2026 YILI SÖZLEŞMELİ MÜBAŞİRLİK PERSONEL ALIMI BAŞVURU SONUÇLARI",
+   "title": "2026 Yılı Sözleşmeli Mübaşirlik Personel Alımı Başvuru Sonuçları",
    "url": "https://inegol.adalet.gov.tr/2026-yili-sozlesmeli-mubasirlik-personel-alimi-basvuru-sonuclari",
    "personel": true,
    "tags": [
@@ -29691,7 +31411,7 @@
    "institution": "İNEGÖL ADLİYESİ",
    "institutionType": "acm",
    "date": "2026-07-20",
-   "title": "2026 YILI SÖZLEŞMELİ ZABIT KATİPLİĞİ PERSONEL ALIMI BAŞVURU SONUÇLARI",
+   "title": "2026 Yılı Sözleşmeli Zabıt Katipliği Personel Alımı Başvuru Sonuçları",
    "url": "https://inegol.adalet.gov.tr/2026-yili-sozlesmeli-zabit-katipligi-personel-alimi-basvuru-sonuclari",
    "personel": true,
    "tags": [
@@ -36620,6 +38340,13 @@
    "date": "2026-05-11",
    "title": "Eskişehir Odunpazarı Belediye Başkanı Av. Kazım KURT, Genel Müdürümüz Dr. Mücahit GÜLŞEN'i ziyaret etti.",
    "url": "https://hhgm.adalet.gov.tr/Home/SayfaDetay/eskisehir-odunpazari-belediye-baskani-av-kazim-kurt-genel-mudurumuz-dr-mucahit-gulseni-ziyaret-etti"
+  },
+  {
+   "source": "X · DİABGM",
+   "institution": "Dış İlişkiler ve Avrupa Birliği Genel Müdürlüğü (@diabgm_tr)",
+   "date": "2026-05-08",
+   "title": "16 Adliyemizde Daha Cezaî Konularda Uluslararası Adlî İş Birliği Bürosu kurulmuştur.",
+   "url": "https://x.com/diabgm_tr/status/2052688138628133372"
   },
   {
    "source": "DİABGM",
