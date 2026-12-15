@@ -30,8 +30,8 @@ test.describe('GYS Sınav Motoru birim testleri', () => {
     const zk = mufredat.unvanlar.find((u) => u.id === 'zabit-katibi')!;
     const yimSorular = unvanSorulari(yim, SORULAR);
     const zkSorular = unvanSorulari(zk, SORULAR);
-    expect(yimSorular.some((s) => s.bolum === '5275:infaz')).toBe(true);
-    expect(zkSorular.some((s) => s.bolum === '5275:infaz')).toBe(false);
+    expect(yimSorular.some((s) => s.bolum === '6100:usul')).toBe(true);
+    expect(zkSorular.some((s) => s.bolum === '6100:usul')).toBe(false);
     expect(yimSorular.some((s) => s.id === 't7201-12')).toBe(true);
     expect(zkSorular.some((s) => s.id === 't7201-12')).toBe(true);
   });

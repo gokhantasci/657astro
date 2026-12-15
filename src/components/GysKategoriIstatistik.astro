@@ -47,9 +47,9 @@ const resmiBilgi = sinavSoruSayisi
     </article>
 
     <article class="gys-kat-ist__kutu">
-      <span class="gys-kat-ist__etiket">Toplam Muhtemel Soru</span>
-      <strong class="gys-kat-ist__deger num">{toplamMuhtemel.toLocaleString('tr-TR')}</strong>
-      <p class="gys-kat-ist__not num">5 şıklı klasik · 2 şıklı: {ikiliMuhtemel.toLocaleString('tr-TR')}</p>
+      <span class="gys-kat-ist__etiket">Sınav Kotası &amp; Mod</span>
+      <strong class="gys-kat-ist__deger num">{soruKotasi ? `${soruKotasi.toLocaleString('tr-TR')} soru` : (sinavSoruSayisi ? `${sinavSoruSayisi.toLocaleString('tr-TR')} soru` : 'Karma')}</strong>
+      <p class="gys-kat-ist__not">5 şıklı klasik · 2 şıklı hızlı tekrar</p>
     </article>
 
     <article class="gys-kat-ist__kutu">
@@ -92,19 +92,15 @@ const resmiBilgi = sinavSoruSayisi
     gap: var(--space-sm);
   }
   .gys-kat-ist__kutu {
-    --istatistik-zemin: var(--color-accent-soft);
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-inline-size: 0;
     padding: 12px 14px;
-    background: var(--istatistik-zemin);
+    background: var(--color-paper-3);
     border: 1px solid var(--color-rule);
-    border-radius: var(--radius-card);
+    border-radius: 10px;
   }
-  .gys-kat-ist__kutu:nth-child(2) { --istatistik-zemin: var(--gys-deneme-soft); }
-  .gys-kat-ist__kutu:nth-child(3) { --istatistik-zemin: var(--gys-konu-soft); }
-  .gys-kat-ist__kutu:nth-child(4) { --istatistik-zemin: var(--gys-kritik-soft); }
   .gys-kat-ist__baslik {
     display: flex;
     align-items: center;

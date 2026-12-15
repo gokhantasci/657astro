@@ -158,25 +158,15 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   <a class="skip" href="#icerik">İçeriğe geç</a>
   <header class="bar sub-bar">
    <div class="container bar__inner sub-bar__inner">
-    <a class="wordmark sub-brand" href="/" aria-label={brand}>
-     {themeVariant === 'gys' ? (
-      <span class="gys-marka" aria-hidden="true">657<b>.</b>com.tr<small>GYS</small></span>
-     ) : (
-      <>
-       <span class="sub-brand__badge visually-hidden" aria-hidden="true">{brandTag}</span>
-       <span class="op-brand-mark">657<span class="op-brand-dot">.com.tr</span><small>onparmak</small></span>
-      </>
-     )}
+    <a class="wordmark sub-brand" href="/" aria-label={themeVariant === 'gys' ? undefined : brand}>
+     <span class="sub-brand__badge visually-hidden" aria-hidden="true">{brandTag}</span>
+     <span class="op-brand-mark">657<span class="op-brand-dot">.com.tr</span><small>{themeVariant === 'gys' ? 'gys' : 'onparmak'}</small></span>
     </a>
     <div class="sub-bar__eylem">
      <slot name="bar-eylem"/>
      <a class="pill sub-ana-link" href="https://657.com.tr/" rel="noopener">657.com.tr ↗</a>
-     {themeVariant !== 'gys' && (
-      <>
-       <button class="tema op-kisayol-btn" type="button" data-op-kisayol-btn aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)">⌨</button>
-       <button class="tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Tema değiştir (Alt+T)">◐</button>
-      </>
-     )}
+     <button class="tema op-kisayol-btn" type="button" data-op-kisayol-btn={themeVariant === 'onparmak' ? '' : undefined} data-gys-kisayol-btn={themeVariant === 'gys' ? '' : undefined} aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)">⌨</button>
+     <button class="tema" type="button" data-sub-tema-btn aria-label="Açık tema · Tema değiştir" title="Tema değiştir (Alt+T)">◐ Açık</button>
     </div>
    </div>
   </header>
@@ -230,28 +220,19 @@ const socialImage = 'https://657.com.tr/paylasim.png';
    </nav>
   )}
 
-  {themeVariant === 'gys' ? (
-   <footer class="gys-altbilgi">
-    <div class="container">
-     <p>657.com.tr · GYS &amp; ÜDS</p>
-     <p>Çalışma verilerin yalnız bu tarayıcıda saklanır. <a href="https://657.com.tr/" rel="noopener">657.com.tr</a> · <a href="https://657.com.tr/iletisim/">İletişim</a> · <button class="tema gys-tema" type="button" data-sub-tema-btn aria-label="Tema değiştir" title="Açık / koyu tema">◐</button></p>
-    </div>
-   </footer>
-  ) : (
-   <footer class="footer sub-footer op-cas-footer">
-    <div class="container op-cas-footer__bar">
-     <a class="wordmark" href="https://657.com.tr/">657.com.tr</a>
-     <nav class="op-cas-footer__links" aria-label="Diğer 657 uygulamaları">
-      <a href="https://gys.657.com.tr/">GYS</a>
-      <a href="https://udf.657.com.tr/">UDF Editör</a>
-      <a href="https://dikte.657.com.tr/">Dikte</a>
-      <a href="https://657.com.tr/dosyalar/">Dosyalar</a>
-      <a href="https://657.com.tr/iletisim/">İletişim</a>
-     </nav>
-     <span class="op-cas-footer__imza">Gökhan TAŞÇI - Sakarya Yazı İşleri Müdürü 139329</span>
-    </div>
-   </footer>
-  )}
+  <footer class="footer sub-footer op-cas-footer">
+   <div class="container op-cas-footer__bar">
+    <a class="wordmark" href="https://657.com.tr/">657.com.tr</a>
+    <nav class="op-cas-footer__links" aria-label="Diğer 657 uygulamaları">
+     <a href={themeVariant === 'gys' ? 'https://onparmak.657.com.tr/' : 'https://gys.657.com.tr/'}>{themeVariant === 'gys' ? 'On Parmak' : 'GYS'}</a>
+     <a href="https://udf.657.com.tr/">UDF Editör</a>
+     <a href="https://dikte.657.com.tr/">Dikte</a>
+     <a href="https://657.com.tr/dosyalar/">Dosyalar</a>
+     <a href="https://657.com.tr/iletisim/">İletişim</a>
+    </nav>
+    <span class="op-cas-footer__imza">Gökhan TAŞÇI - Sakarya Yazı İşleri Müdürü 139329</span>
+   </div>
+  </footer>
 
   {themeVariant === 'onparmak' && (
    <>
@@ -330,13 +311,11 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   <script is:inline>
    (function(){
     var btn=document.querySelector('[data-sub-tema-btn]');
-    var isGys=document.documentElement.dataset.subTema==='gys';
-    var order=isGys?['light','dark']:['light','dark','nord'];
+    var order=['light','dark','nord'];
     function guncelle(){
      var t=document.documentElement.dataset.theme||'light';
-     if(isGys&&t==='nord'){t='dark';document.documentElement.dataset.theme='dark';}
-     var lbl=isGys?(t==='dark'?'☀':'◐'):(t==='nord'?'❄ Nord':(t==='dark'?'☀ Koyu':'◐ Açık'));
-     if(btn){btn.textContent=lbl;btn.setAttribute('aria-pressed',String(t!=='light'));}
+     var lbl=t==='nord'?'❄ Nord':(t==='dark'?'☀ Koyu':'◐ Açık');
+     if(btn){btn.textContent=lbl;btn.setAttribute('aria-label',lbl+' tema · Tema değiştir');}
      var mc=document.querySelector('meta[name="color-scheme"]');
      if(mc)mc.content=t==='light'?'light':'dark';
     }
@@ -375,12 +354,12 @@ const socialImage = 'https://657.com.tr/paylasim.png';
 <style is:global>
 /* Bağımsız subdomain temaları: On Parmak ve GYS aynı sakin 657 tasarım sistemini paylaşır */
 html[data-sub-tema] {
-  --sub-accent: #3564C5;
-  --sub-accent-soft: #E7EDFC;
+  --sub-accent: #1389B8;
+  --sub-accent-soft: #E8F4FA;
 }
 html[data-sub-tema][data-theme="dark"] {
-  --sub-accent: #8FB0F0;
-  --sub-accent-soft: #171C26;
+  --sub-accent: #2fb1c0;
+  --sub-accent-soft: #132232;
 }
 html[data-sub-tema][data-theme="nord"] {
   --sub-accent: #88C0D0;

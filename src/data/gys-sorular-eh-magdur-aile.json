@@ -10957,7 +10957,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 41 – (1) Sosyal inceleme raporu ile denetim plânı ve raporunun birer örneğini çocuğun avukatı veya yasal temsilcisi Cumhuriyet savcısından, mahkemeden veya çocuk hâkiminden alabilir. Çocuğa raporun içeriği hakkında bilgi verilir. (2) Ancak, çocuk ve avukatı hariç olmak üzere birinci fıkrada gösterilen kişilerin sosyal inceleme raporu ile denetim plânı ve raporu hakkında bilgi sahibi olmasının çocuğun yararına aykırı olduğuna kanaat getirilirse, bunların incelenmesi kısmen veya tamamen yasa",
-    "soru": "5395 Sayılı Çocuk Koruma Kanununa göre, sosyal inceleme raporu ile denetim planı ve raporunun örneğini kim alabilir?",
+    "soru": "5395 sayılı Çocuk Koruma Kanunu’na göre, sosyal inceleme raporu ile denetim planı ve raporunun örneğini kural olarak kim alabilir?",
     "dogru": [
       "Çocuğun avukatı veya yasal temsilcisi"
     ],
@@ -10967,7 +10967,7 @@
       "Yalnız belediye başkanı",
       "Sadece okul müdürü"
     ],
-    "aciklama": "İlgili madde: 5395 Sayılı Çocuk Koruma Kanunu, m.41/1.\nHükmün özü: Avukat veya yasal temsilci bu belgelerin örneğini ilgili yargısal mercilerden alabilir.\nNeden doğru: Çocuğun avukatı veya yasal temsilcisi\nNerede karışır: Çocuğa raporun içeriği hakkında bilgi verilir; örnek alma rejimi ayrı ifade edilmiştir.\nAklında kalsın: Örnek = avukat veya yasal temsilci.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
+    "aciklama": "5395 sayılı Kanun m. 41/1, örnek alma hakkını çocuğun avukatı veya yasal temsilcisine verir. İkinci fıkrada, çocuğun yararı gerektiriyorsa çocuğun avukatı ve çocuk dışındaki ilgililerin incelemesine mahkemece kısmen veya tamamen sınırlama getirilebilmesi düzenlenir.",
     "guven": 91
   },
   {
@@ -13834,18 +13834,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 5",
+    "madde": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik m. 5/1",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "5"
+        "kanun": "5395-usul-esas-yon",
+        "madde": "5",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 5 – (1) Koruyucu ve destekleyici tedbirler, çocuğun öncelikle kendi aile ortamında korunmasını sağlamaya yönelik danışmanlık, eğitim, bakım, sağlık ve barınma konularında alınacak tedbirlerdir. Bunlardan;\nb) Eğitim tedbiri, çocuğun bir eğitim kurumuna gündüzlü veya yatılı olarak devamına; iş ve meslek edinmesi amacıyla bir meslek veya sanat edinme kursuna gitmesine veya meslek sahibi bir ustanın yanına yahut kamuya ya da özel sektöre ait işyerlerine yerleştirilmesine,\nc) Bakım tedbiri, çocuğun bakımından sorumlu olan kimsenin herhangi bir nedenle görevini yerine getirememesi hâlinde, çocuğun resmî veya özel bakım yurdu ya da koruyucu aile hizmetlerinden yararlandırılması veya bu kurumlara yerleştirilmesine,\nd) Sağlık tedbiri, çocuğun fiziksel ve ruhsal sağlığının korunması ve tedavisi için gerekli geçici veya sürekli tıbbî bakım ve rehabilitasyonuna, bağımlılık yapan maddeleri kullananların tedavilerinin yapılmasına,\n(3) Tehlike altında bulunmadığının tespiti ya da tehlike altında bulunmakla birlikte veli veya vasisinin ya da bakım ve gözetiminden sorumlu kimsenin desteklenmesi suretiyle tehlikenin bertaraf edileceğinin anlaşılması hâlinde; çocuk, bu kişilere teslim edilir. Bu fıkranın uygulanmasında, çocuk hakkında birinci fıkrada belirtilen tedbirlerden birisine de karar verilebilir.",
+    "kaynak": "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021143339%C3%87ocuk%20Koruma%20Kanununun%20Uygulanmas%C4%B1na%20%C4%B0li%C5%9Fkin%20Us%C3%BBl%20ve%20Esaslar%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf#page=1",
+    "mevzuatUrl": "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021143339%C3%87ocuk%20Koruma%20Kanununun%20Uygulanmas%C4%B1na%20%C4%B0li%C5%9Fkin%20Us%C3%BBl%20ve%20Esaslar%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf#page=1",
+    "mevzuatAlinti": "Hüküm özeti: Çocuk hakkındaki soruşturmayı kural olarak çocuk bürosunda görevli Cumhuriyet savcısı bizzat yürütür.",
     "soru": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelike göre, suça sürüklenen çocuk hakkındaki soruşturmayı kural olarak kim bizzat yapar?",
     "dogru": [
       "Çocuk bürosunda görevli Cumhuriyet savcısı"
@@ -13856,7 +13857,7 @@
       "On beş gün",
       "İki yıl"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik, Madde 5.\nDoğru cevap: A) Çocuk bürosunda görevli Cumhuriyet savcısı\nHükmün özü: Soruşturmanın asıl hukuki sahibi çocuk bürosunda görevli Cumhuriyet savcısıdır.\nNeden doğru: AdaletSen Akademi kaynak PDF'sindeki Madde 5 hükmü sorudaki unsuru bu şekilde düzenler.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmelikte geçen ancak farklı makam, süre, belge, yaş eşiği veya usul hükümleridir; doğru cevap için madde içindeki özne-fiil-süre ilişkisi birlikte okunmalıdır.\nSınav tekniği: Soru deneme sınavında tek başına çıktığında kaynağın anlaşılması için tam mevzuat adı soru kökünde korunmuştur.",
+    "aciklama": "Çocuk hakkındaki soruşturmayı kural olarak çocuk bürosunda görevli Cumhuriyet savcısı bizzat yürütür.",
     "guven": 90,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5395.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
@@ -13871,18 +13872,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 5",
+    "madde": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik m. 5/1",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "5"
+        "kanun": "5395-usul-esas-yon",
+        "madde": "5",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 5 – (1) Koruyucu ve destekleyici tedbirler, çocuğun öncelikle kendi aile ortamında korunmasını sağlamaya yönelik danışmanlık, eğitim, bakım, sağlık ve barınma konularında alınacak tedbirlerdir. Bunlardan; a) Danışmanlık tedbiri, çocuğun bakımından sorumlu olan kimselere çocuk yetiştirme konusunda; çocuklara da eğitim ve gelişimleri ile ilgili sorunlarının çözümünde yol göstermeye,",
+    "kaynak": "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021143339%C3%87ocuk%20Koruma%20Kanununun%20Uygulanmas%C4%B1na%20%C4%B0li%C5%9Fkin%20Us%C3%BBl%20ve%20Esaslar%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf#page=1",
+    "mevzuatUrl": "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021143339%C3%87ocuk%20Koruma%20Kanununun%20Uygulanmas%C4%B1na%20%C4%B0li%C5%9Fkin%20Us%C3%BBl%20ve%20Esaslar%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf#page=1",
+    "mevzuatAlinti": "Hüküm özeti: Gecikmesinde sakınca olan hâllerde çocuk bürosunda görevli olmayan Cumhuriyet savcısı da soruşturmayı yapabilir.",
     "soru": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelike göre, gecikmesinde sakınca bulunan hâllerde soruşturmayı kim de yerine getirebilir?",
     "dogru": [
       "Çocuk bürosunda görevli olmayan Cumhuriyet savcısı"
@@ -13893,7 +13895,7 @@
       "Hizmet içi eğitim",
       "Çocuk ve aile sorunları, çocuk hukuku veya çocuk suçluluğunun önlenmesi alanlarında lisansüstü eğitim"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik, Madde 5.\nDoğru cevap: B) Çocuk bürosunda görevli olmayan Cumhuriyet savcısı\nHükmün özü: Gecikmesinde sakınca istisnasında çocuk bürosu dışındaki Cumhuriyet savcısı da işlem yapabilir.\nNeden doğru: AdaletSen Akademi kaynak PDF'sindeki Madde 5 hükmü sorudaki unsuru bu şekilde düzenler.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmelikte geçen ancak farklı makam, süre, belge, yaş eşiği veya usul hükümleridir; doğru cevap için madde içindeki özne-fiil-süre ilişkisi birlikte okunmalıdır.\nSınav tekniği: Soru deneme sınavında tek başına çıktığında kaynağın anlaşılması için tam mevzuat adı soru kökünde korunmuştur.",
+    "aciklama": "Gecikmesinde sakınca olan hâllerde çocuk bürosunda görevli olmayan Cumhuriyet savcısı da soruşturmayı yapabilir.",
     "guven": 87
   },
   {
@@ -19412,18 +19414,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 6",
+    "madde": "Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik m. 6/1",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "6"
+        "kanun": "5395-koruyucu-tedbir-yon",
+        "madde": "6",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Adlî ve idarî merciler, kolluk görevlileri, sağlık ve eğitim kuruluşları, sivil toplum kuruluşları, korunma ihtiyacı olan çocuğu Sosyal Hizmetler ve Çocuk Esirgeme Kurumuna bildirmekle yükümlüdür. Çocuk ile çocuğun bakımından sorumlu kimseler çocuğun korunma altına alınması amacıyla Sosyal Hizmetler ve Çocuk Esirgeme Kurumuna başvurabilir. (2) Sosyal Hizmetler ve Çocuk Esirgeme Kurumu kendisine bildirilen olaylarla ilgili olarak gerekli araştırmayı derhâl yapar.",
+    "kaynak": "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021143313%C3%87ocuk%20Koruma%20Kanununa%20G%C3%B6re%20Verilen%20Koruyucu%20ve%20Destekleyici%20Tedbir%20Kararlar%C4%B1n%C4%B1n%20Uygulanmas%C4%B1%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf#page=1",
+    "mevzuatUrl": "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021143313%C3%87ocuk%20Koruma%20Kanununa%20G%C3%B6re%20Verilen%20Koruyucu%20ve%20Destekleyici%20Tedbir%20Kararlar%C4%B1n%C4%B1n%20Uygulanmas%C4%B1%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf#page=1",
+    "mevzuatAlinti": "Hüküm özeti: Çocuğun korunma ihtiyacından haberdar olan köy ve mahalle muhtarları, durumu ilgili müdürlüğe bildirmekle yükümlüdür.",
     "soru": "Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik hükümlerine göre, Bir çocuğun korunma ihtiyacından haberdar olan köy ve mahalle muhtarlarının hukuki yükümlülüğü nedir?",
     "dogru": [
       "Durumu ilgili müdürlüğe bildirmek"
@@ -19434,7 +19437,7 @@
       "Gündüzlü veya yatılı",
       "Sosyal çalışma görevlileri ile alanında meslekî eğitim almış görevliler"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik, Madde 6.\nDoğru cevap: A) Durumu ilgili müdürlüğe bildirmek\nHükmün özü: Muhtarlar bildirim yükümlüleri arasında açıkça sayılmıştır.\nNeden doğru: Kaynak PDF'de Madde 6 içindeki özne, şart, süre ve sonuç birlikte değerlendirildiğinde doğru seçenek budur.\nÇeldirici analizi: Diğer seçenekler (B) Aile yanı; C) Yerel yönetim; D) Gündüzlü veya yatılı; E) Sosyal çalışma görevlileri ile alanında meslekî eğitim almış görevliler) aynı Yönetmelikte geçen yakın tedbir, kurum, makam, süre veya işlem hükümlerinden seçilmiştir; hedef hükümle tam olarak örtüşmez.\nSınav refleksi: Soruda önce anahtar ayrımı belirleyin: karar veren makam mı, uygulayan kurum mu, süre mi, tedbir türü mü, yoksa istisna mı? Özellikle benzer kurum ve süreleri birbirine taşımayın.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay-Orta",
+    "aciklama": "Çocuğun korunma ihtiyacından haberdar olan köy ve mahalle muhtarları, durumu ilgili müdürlüğe bildirmekle yükümlüdür.",
     "guven": 90
   },
   {
@@ -24165,18 +24168,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 5",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulması Yönetmeliği m. 6/1 ve 6",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "5"
+        "kanun": "5395-cocuk-teslim-yon",
+        "madde": "6",
+        "fikra": "1 ve 6"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 5 – (1) Koruyucu ve destekleyici tedbirler, çocuğun öncelikle kendi aile ortamında korunmasını sağlamaya yönelik danışmanlık, eğitim, bakım, sağlık ve barınma konularında alınacak tedbirlerdir. Bunlardan; a) Danışmanlık tedbiri, çocuğun bakımından sorumlu olan kimselere çocuk yetiştirme konusunda; çocuklara da eğitim ve gelişimleri ile ilgili sorunlarının çözümünde yol göstermeye,",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatAlinti": "Hüküm özeti: Kararların yerine getirilmesinde çocuğun üstün yararı gözetilir. Menfaatler çatışırsa öncelik çocuğun üstün yararındadır.",
     "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, çocuk teslimi ve çocukla kişisel ilişki kurulması işlemlerinde hak sahibi veya yükümlünün menfaati ile çocuğun menfaati çatışırsa hangi menfaat önceliklidir?",
     "dogru": [
       "Çocuğun üstün yararı"
@@ -24187,7 +24191,7 @@
       "Tarafların ortak ekonomik menfaati",
       "Müdürlüğün işlem kolaylığı"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 5.\nHükmün özü: Çatışma hâlinde çocuğun üstün yararı esas alınır.\nNeden doğru: Çocuğun üstün yararı\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: B) Hak sahibinin menfaati; C) Yükümlünün menfaati; D) Tarafların ortak ekonomik menfaati; E) Müdürlüğün işlem kolaylığı. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 5 → Çocuğun üstün yararı.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Kararların yerine getirilmesinde çocuğun üstün yararı gözetilir. Menfaatler çatışırsa öncelik çocuğun üstün yararındadır.",
     "guven": 87
   },
   {
@@ -24197,18 +24201,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 10",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulması Yönetmeliği m. 10/1-2",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "10"
+        "kanun": "5395-cocuk-teslim-yon",
+        "madde": "10",
+        "fikra": "1-2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 10 – (1) Sosyal Hizmetler ve Çocuk Esirgeme Kurumu tarafından, kendisine intikal eden olaylarda gerekli önlemler derhâl alınarak çocuk, resmî veya özel kuruluşlara yerleştirilir.",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatAlinti": "Hüküm özeti: Kararı Adli Destek ve Mağdur Hizmetleri Müdürlüğü yerine getirir. Müdürlük bulunmadığında Bakanlığın belirlediği hukuk mahkemesi yazı işleri müdürlüğü görevlidir.",
     "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, aile mahkemesince verilen çocuk teslimi veya kişisel ilişki ilam ve tedbir kararlarını yerine getirmede asıl görevli birim hangisidir?",
     "dogru": [
       "Adli Destek ve Mağdur Hizmetleri Müdürlüğü"
@@ -24219,7 +24224,7 @@
       "Kolluk çocuk birimi",
       "Aile ve Sosyal Hizmetler il müdürlüğü"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 10.\nHükmün özü: Asıl uygulayıcı Bakanlıkça kurulan ADMHM müdürlüğüdür.\nNeden doğru: Adli Destek ve Mağdur Hizmetleri Müdürlüğü\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: A) İcra müdürlüğü; B) Aile mahkemesi kalemi; D) Kolluk çocuk birimi; E) Aile ve Sosyal Hizmetler il müdürlüğü. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 10 → Adli Destek ve Mağdur Hizmetleri Müdürlüğü.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Kararı Adli Destek ve Mağdur Hizmetleri Müdürlüğü yerine getirir. Müdürlük bulunmadığında Bakanlığın belirlediği hukuk mahkemesi yazı işleri müdürlüğü görevlidir.",
     "guven": 87
   },
   {
@@ -24229,18 +24234,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 11",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulması Yönetmeliği m. 11/1-2",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "11"
+        "kanun": "5395-cocuk-teslim-yon",
+        "madde": "11",
+        "fikra": "1-2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – (1) Bu Kanunda düzenlenen koruyucu ve destekleyici tedbirler, hakkında adli süreç yürütülen ve ceza sorumluluğu olmayan çocuklar bakımından, çocuklara özgü güvenlik tedbiri olarak anlaşılır.",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatAlinti": "Hüküm özeti: Kural olarak çocuğun yerleşim yeri müdürlüğü yetkilidir. Türkiye’de yerleşim yeri yoksa çocuğun Türkiye’de bulunduğu yerin müdürlüğü yetkilidir.",
     "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, somut dosyada coğrafi olarak kural hangi müdürlüğe yetki verir?",
     "dogru": [
       "Çocuğun yerleşim yeri müdürlüğüne"
@@ -24251,7 +24257,7 @@
       "Kararı veren mahkemenin bulunduğu yer müdürlüğüne",
       "Başvurunun ilk yapıldığı müdürlüğe"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 11.\nHükmün özü: Yetki çocuğun yerleşim yerine bağlanmıştır.\nNeden doğru: Çocuğun yerleşim yeri müdürlüğüne\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: A) Hak sahibinin yerleşim yeri müdürlüğüne; B) Yükümlünün yerleşim yeri müdürlüğüne; C) Kararı veren mahkemenin bulunduğu yer müdürlüğüne; E) Başvurunun ilk yapıldığı müdürlüğe. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 11 → Çocuğun yerleşim yeri müdürlüğüne.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Kural olarak çocuğun yerleşim yeri müdürlüğü yetkilidir. Türkiye’de yerleşim yeri yoksa çocuğun Türkiye’de bulunduğu yerin müdürlüğü yetkilidir.",
     "guven": 87
   },
   {
@@ -24261,18 +24267,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 13",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulması Yönetmeliği m. 13/1-3",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "13"
+        "kanun": "5395-cocuk-teslim-yon",
+        "madde": "13",
+        "fikra": "1-3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – (1) Bu Kanunun 7 nci maddesinin yedinci fıkrasında öngörülen durumlar hariç olmak üzere, hakkında adli süreç yürütülen ve ceza sorumluluğu olmayan çocuklarla korunma ihtiyacı olan çocuklar hakkında duruşma yapılmaksızın tedbir kararı verilir. Ancak, hâkim zaruret gördüğü hâllerde duruşma yapabilir. (2) Tedbir kararının verilmesinden önce yeterli idrak gücüne sahip olan çocuğun görüşü alınır, ilgililer dinlenebilir, çocuk hakkında sosyal inceleme raporu düzenlenmesi istenebilir.",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatAlinti": "Hüküm özeti: Görev öncelikle müdürlüğün görevlendirdiği uzmanlara aittir. Uzman yetersizliğinde öğretmen görev alabilir. Psikolog, pedagog veya sosyal çalışmacı olan müdür ya da yardımcısı da kararı yerine getirebilir.",
     "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, ilam ve tedbir kararlarının fiilî uygulanmasında öncelikli uygulayıcı meslek grubu hangisidir?",
     "dogru": [
       "Uzmanlar"
@@ -24283,7 +24290,7 @@
       "Mübaşirler",
       "İcra kâtipleri"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 13.\nHükmün özü: Kararlar esas olarak uzmanlar marifetiyle yerine getirilir.\nNeden doğru: Uzmanlar\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: A) Diğer personel; B) Kolluk görevlileri; C) Mübaşirler; D) İcra kâtipleri. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 13 → Uzmanlar.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Görev öncelikle müdürlüğün görevlendirdiği uzmanlara aittir. Uzman yetersizliğinde öğretmen görev alabilir. Psikolog, pedagog veya sosyal çalışmacı olan müdür ya da yardımcısı da kararı yerine getirebilir.",
     "guven": 87
   },
   {
@@ -24293,18 +24300,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 16",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulması Yönetmeliği m. 16/2-b",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "16"
+        "kanun": "5395-cocuk-teslim-yon",
+        "madde": "16",
+        "fikra": "2-b"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 16 – (1) Gözaltına alınan çocuklar, kolluğun çocuk biriminde tutulur. (2) Kolluğun çocuk biriminin bulunmadığı yerlerde çocuklar, gözaltına alınan yetişkinlerden ayrı bir yerde tutulur.",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatAlinti": "Hüküm özeti: Yükümlüyle ilk irtibat için her türlü iletişim aracı kullanılabilir. Bildirim ve bilgilendirme tutanağa bağlanır.",
     "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, teslim emrinden önce yükümlüyle ilk irtibat hangi yöntemle kurulabilir?",
     "dogru": [
       "Her türlü iletişim vasıtasıyla"
@@ -24315,7 +24323,7 @@
       "Sadece UYAP üzerinden",
       "Yalnız yüz yüze"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 16.\nHükmün özü: Ön iletişim esnek kanallarla yürütülebilir ve resmî tebligattan farklıdır.\nNeden doğru: Her türlü iletişim vasıtasıyla\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: A) Yalnız noter aracılığıyla; C) Yalnız 7201 sayılı Kanuna göre tebligatla; D) Sadece UYAP üzerinden; E) Yalnız yüz yüze. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 16 → Her türlü iletişim vasıtasıyla.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Yükümlüyle ilk irtibat için her türlü iletişim aracı kullanılabilir. Bildirim ve bilgilendirme tutanağa bağlanır.",
     "guven": 85
   },
   {
@@ -24325,18 +24333,19 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 17",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulması Yönetmeliği m. 17/1-c ve ç",
     "maddeler": [
       {
-        "kanun": "5395",
-        "madde": "17"
+        "kanun": "5395-cocuk-teslim-yon",
+        "madde": "17",
+        "fikra": "1-c ve ç"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 17 – (1) Çocukların yetişkinlerle birlikte suç işlemesi hâlinde, soruşturma ve kovuşturma ayrı yürütülür. (2) Bu hâlde de çocuklar hakkında gerekli tedbirler uygulanmakla beraber, mahkeme lüzum gördüğü takdirde çocuk hakkındaki yargılamayı genel mahkemedeki davanın sonucuna kadar bekletebilir.",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+    "mevzuatAlinti": "Hüküm özeti: Uzman veya öğretmen çocuğu sürece hazırlar. Örselenme riski saptanırsa mesleki sınırlar ve mevzuat çerçevesinde koruyucu önlemler alır.",
     "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, uzman veya öğretmenin teslim öncesi mesleki görevlerinden biri hangisidir?",
     "dogru": [
       "Çocuğu sürece hazırlamak ve örselenme riskini azaltmak"
@@ -24347,7 +24356,7 @@
       "Dosyayı işlemden kaldırmak",
       "Aile mahkemesi ilamını değiştirmek"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 17.\nHükmün özü: Uzman/öğretmen çocuk odaklı hazırlık ve mesleki destek sağlar.\nNeden doğru: Çocuğu sürece hazırlamak ve örselenme riskini azaltmak\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: A) Disiplin hapsine karar vermek; B) İtirazı karara bağlamak; D) Dosyayı işlemden kaldırmak; E) Aile mahkemesi ilamını değiştirmek. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 17 → Çocuğu sürece hazırlamak ve örselenme riskini azaltmak.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Uzman veya öğretmen çocuğu sürece hazırlar. Örselenme riski saptanırsa mesleki sınırlar ve mevzuat çerçevesinde koruyucu önlemler alır.",
     "guven": 87
   },
   {
@@ -26086,19 +26095,22 @@
     "bolum": "5395:cocuk-koruma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5395 m. 25",
+    "madde": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik m. 25/6",
     "maddeler": [
       {
-        "kanun": "5395",
+        "kanun": "cocuk-teslim-yon",
         "madde": "25"
+      },
+      {
+        "kanun": "cocuk-teslim-yon",
+        "madde": "27"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 25 – (1) Çocuk mahkemesi, tek hâkimden oluşur. Bu mahkemeler her il merkezinde kurulur. Ayrıca, bölgelerin coğrafi durumları ve iş yoğunluğu göz önünde tutularak belirlenen ilçelerde Hâkimler ve Savcılar Yüksek Kurulunun olumlu görüşü alınarak kurulabilir. İş durumunun gerekli kıldığı yerlerde çocuk mahkemelerinin birden fazla dairesi oluşturulabilir. Bu daireler numaralandırılır. Çocuk mahkemelerinde yapılan duruşmalarda Cumhuriyet savcısı bulunmaz. Mahkemelerin bulunduğu yerlerdeki Cumhu",
-    "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik hükümlerine göre, hak sahibi veya yükümlünün hükümlü ya da tutuklu olması hâlinde işlemler hangi kurum aracılığıyla gerçekleştirilir?",
+    "kaynak": "https://mevzuat.adalet.gov.tr/mevzuat/103826",
+    "mevzuatUrl": "https://mevzuat.adalet.gov.tr/mevzuat/103826",
+    "soru": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmeliğin 25. maddesine göre hak sahibi veya yükümlü hükümlü ya da tutuklu olarak ceza infaz kurumunda bulunuyorsa teslim sürecindeki işlemler hangi kurum aracılığıyla yürütülür?",
     "dogru": [
       "Ceza infaz kurumu"
     ],
@@ -26108,7 +26120,7 @@
       "Baro",
       "Valilik"
     ],
-    "aciklama": "İlgili mevzuat: Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik, Madde 25.\nHükmün özü: Taraflardan biri ceza infaz kurumundaysa işlemler kurum aracılığıyla yürütülür.\nNeden doğru: Ceza infaz kurumu\nNerede karışır: Yakın süre, merci, personel rolü ve işlem türleri özellikle birbirine taşınarak çeldirici yapılmıştır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın hükümlerinden oluşturulmuştur: A) İcra dairesi; B) Belediye; C) Baro; E) Valilik. Bu seçenekler hedef hükümdeki özne, süre, makam, işlem sırası veya yaptırım unsurlarından en az birini değiştirmektedir.\nAklında kalsın: Madde 25 → Ceza infaz kurumu.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Orta",
+    "aciklama": "25/6 işlemlerin ceza infaz kurumu aracılığıyla yürütülmesini öngörür. Teslim kararından sonra hak sahibi kuruma girmişse 27/3 uyarınca talep üzerine mahkemenin vereceği yeni kararda belirtilen kişiye teslim yapılır.",
     "guven": 87
   },
   {
@@ -32540,11 +32552,12 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 1",
+    "madde": "6284 sayılı Kanun m. 1/2-c",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "1"
+        "kanun": "6284",
+        "madde": "1",
+        "fikra": "2-c"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
@@ -32614,11 +32627,12 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 2",
+    "madde": "6284 sayılı Kanun m. 2/1-b",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "2"
+        "kanun": "6284",
+        "madde": "2",
+        "fikra": "1-b"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
@@ -32833,11 +32847,12 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 3",
+    "madde": "6284 sayılı Kanun m. 3/1-a",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "3"
+        "kanun": "6284",
+        "madde": "3",
+        "fikra": "1-a"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
@@ -34838,9 +34853,9 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 18",
+    "madde": "6284 sayılı Kanun m. 18/2",
     "maddeler": [
       {
         "kanun": "4787-6284",
@@ -34850,7 +34865,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 18 – (1) Bu Kanun hükümlerine göre nafakaya karar verilmesi hâlinde, kararın bir örneği, resen nafaka alacaklısının veya borçlusunun yerleşim yeri icra müdürlüğüne gönderilir. (2) Nafaka ödemekle yükümlü kılınan kişinin Sosyal Güvenlik Kurumu ile bağlantısı olması durumunda, korunan kişinin başvurusu aranmaksızın nafaka, ilgilinin aylık, maaş ya da ücretinden icra müdürlüğü tarafından tahsil edilir. İcra müdürlüklerinin nafakanın tahsili işlemlerine ilişkin posta giderleri Cumhuriyet başsa",
-    "soru": "6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun hükümlerine göre, nafaka borçlusunun Sosyal Güvenlik Kurumu ile bağlantısı varsa nafaka kim tarafından ve nereden tahsil edilir?",
+    "soru": "6284 sayılı Kanun uyarınca hükmedilen nafakanın borçlusunun Sosyal Güvenlik Kurumu ile bağlantısı varsa nafaka kim tarafından ve nereden tahsil edilir?",
     "dogru": [
       "Korunan kişinin başvurusu aranmaksızın icra müdürlüğünce aylık, maaş veya ücretten."
     ],
@@ -34860,7 +34875,7 @@
       "Cumhuriyet savcılığınca vergi iadesinden.",
       "Korunan kişinin başvurusu üzerine işveren tarafından tek başına."
     ],
-    "aciklama": "İlgili mevzuat: 6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun, Madde 18/2.\nDoğru cevap: A) Korunan kişinin başvurusu aranmaksızın icra müdürlüğünce aylık, maaş veya ücretten.\nHükmün özü: Madde 18/2, SGK bağlantısında başvuru aramadan icra müdürlüğü aracılığıyla ücret/maaş/aylıktan tahsil öngörür.\nNeden doğru: Soru kökündeki makam, muhatap, koşul, süre veya hukuki sonuç; kaynak ders PDF'lerinde açıklanan ilgili Kanun hükmüyle bu seçenekte doğru biçimde eşleşmektedir.\nÇeldirici analizi: Tahsil makamı SGK veya Bakanlık değil icra müdürlüğüdür. Diğer seçenekler aynı Kanunun yakın hükümlerindeki makam, süre, tedbir, kişi veya usul unsurlarını yer değiştirerek oluşturulmuştur: B) SGK tarafından doğrudan banka hesabından. | C) Bakanlık tarafından yalnız sosyal yardımdan. | D) Cumhuriyet savcılığınca vergi iadesinden. | E) Korunan kişinin başvurusu üzerine işveren tarafından tek başına..\nSınav refleksi: Önce sorunun 'korunan kişi mi / şiddet uygulayan mı?', 'mülkî amir mi / hâkim mi / kolluk mu?', 'normal kural mı / acil istisna mı?' ayrımını ölçüp ölçmediğini belirleyin. Süre sorularında 48 saat–24 saat, 6 ay, 2 hafta–1 hafta ve 3-10/15-30 gün çiftlerini ayrı tutun.\nAklında kalsın: Madde 18/2 → Korunan kişinin başvurusu aranmaksızın icra müdürlüğünce aylık, maaş veya ücretten.\nSoru tekniği: Doğrudan hüküm / görev-yetki-süre-sayı | Zorluk: Orta",
+    "aciklama": "6284 sayılı Kanun m. 18/2 uyarınca nafaka, korunan kişinin başvurusu aranmaksızın icra müdürlüğünce borçlunun aylık, maaş veya ücretinden tahsil edilir.",
     "guven": 90
   },
   {
@@ -38572,18 +38587,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 4",
+    "madde": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği m. 4/1",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "4"
+        "kanun": "6284-uygulama-yon",
+        "madde": "4",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 4 – (1) Bu Kanun kapsamında korunan kişilerle ilgili olarak aşağıdaki koruyucu tedbirlerden birine, birkaçına veya uygun görülecek benzer tedbirlere hâkim tarafından karar verilebilir: a) İşyerinin değiştirilmesi.",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=138",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=138",
+    "mevzuatAlinti": "Hüküm özeti: Şiddete uğrayan veya şiddet tehlikesi bulunan kişiye ilişkin durumu herkes, yazılı, sözlü veya başka bir yolla yetkili makama ihbar edebilir.",
     "soru": "6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği hükümlerine göre, şiddete uğrayan veya şiddete uğrama tehlikesi altında bulunan bir kişiyle ilgili olarak üçüncü kişilerin ihbar yetkisi bakımından hangi ifade doğrudur?",
     "dogru": [
       "Herkes durumu yazılı, sözlü veya başka bir suretle ilgili makam ve mercilere ihbar edebilir."
@@ -38594,7 +38610,7 @@
       "Üçüncü kişiler ihbarda bulunamaz; yalnız aile bireyleri bulunabilir.",
       "İhbar ancak fiilî şiddet gerçekleştikten sonra yapılabilir."
     ],
-    "aciklama": "İlgili mevzuat: 6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği, Madde 4.\nDoğru cevap: A) Herkes durumu yazılı, sözlü veya başka bir suretle ilgili makam ve mercilere ihbar edebilir.\nHükmün özü: Madde 4, hem gerçekleşmiş şiddeti hem tehlike hâlini kapsar ve ihbarı herkes için açık tutar.\nNeden doğru: Doğru seçenek, ilgili hükümdeki makam, süre, şart, işlem ve hukuki sonucu birlikte doğru kurmaktadır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın makam, süre veya işlem unsurlarını değiştirerek kurulmuştur: B) İhbar yalnız şiddet mağdurunun yazılı başvurusu ile yapılabilir. | C) İhbar yalnız Cumhuriyet savcısına ve yazılı olarak yapılabilir. | D) Üçüncü kişiler ihbarda bulunamaz; yalnız aile bireyleri bulunabilir. | E) İhbar ancak fiilî şiddet gerçekleştikten sonra yapılabilir.\nSınav refleksi: İhbar hakkı sorularında önce muhatabı, sonra karar veya uygulama makamını, ardından süre/sayı ya da özel şartı kontrol edin.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Şiddete uğrayan veya şiddet tehlikesi bulunan kişiye ilişkin durumu herkes, yazılı, sözlü veya başka bir yolla yetkili makama ihbar edebilir.",
     "guven": 85
   },
   {
@@ -38604,18 +38620,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 5",
+    "madde": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği m. 5/1",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "5"
+        "kanun": "6284-uygulama-yon",
+        "madde": "5",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 5 – (1) Şiddet uygulayanlarla ilgili olarak aşağıdaki önleyici tedbirlerden birine, birkaçına veya uygun görülecek benzer tedbirlere hâkim tarafından karar verilebilir: a) Şiddet mağduruna yönelik olarak şiddet tehdidi, hakaret, aşağılama veya küçük düşürmeyi içeren söz ve davranışlarda bulunmaması.",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=139",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=139",
+    "mevzuatAlinti": "Hüküm özeti: Kolluk, kendisine intikal eden her olay hakkında ŞÖNİM’e gecikmeden en hızlı iletişim araçlarıyla bilgi verir.",
     "soru": "6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği hükümlerine göre, kolluğun kendisine intikal eden 6284 kapsamındaki olaylar bakımından ŞÖNİM'e karşı bilgi verme yükümlülüğü nasıl düzenlenmiştir?",
     "dogru": [
       "Her olay hakkında gecikmeksizin en seri vasıtalarla ŞÖNİM'e bilgi verir."
@@ -38626,7 +38643,7 @@
       "Yalnız Cumhuriyet savcısının talebi üzerine bilgi verir.",
       "ŞÖNİM'e bilgi verilmesi zorunlu değildir."
     ],
-    "aciklama": "İlgili mevzuat: 6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği, Madde 5.\nDoğru cevap: B) Her olay hakkında gecikmeksizin en seri vasıtalarla ŞÖNİM'e bilgi verir.\nHükmün özü: Kolluk, genel işlemler ve acil tedbir görevlerinden bağımsız olarak her olay hakkında ŞÖNİM'i gecikmeksizin bilgilendirir.\nNeden doğru: Doğru seçenek, ilgili hükümdeki makam, süre, şart, işlem ve hukuki sonucu birlikte doğru kurmaktadır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın makam, süre veya işlem unsurlarını değiştirerek kurulmuştur: A) Sadece tedbir kararı verirse ŞÖNİM'e bilgi verir. | C) Bilgiyi ay sonunda toplu cetvelle gönderir. | D) Yalnız Cumhuriyet savcısının talebi üzerine bilgi verir. | E) ŞÖNİM'e bilgi verilmesi zorunlu değildir.\nSınav refleksi: Kolluğun ŞÖNİM'e bilgi vermesi sorularında önce muhatabı, sonra karar veya uygulama makamını, ardından süre/sayı ya da özel şartı kontrol edin.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Kolluk, kendisine intikal eden her olay hakkında ŞÖNİM’e gecikmeden en hızlı iletişim araçlarıyla bilgi verir.",
     "guven": 91
   },
   {
@@ -38636,18 +38653,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 6",
+    "madde": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği m. 6/1",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "6"
+        "kanun": "6284-uygulama-yon",
+        "madde": "6",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Kişinin silah bulundurması, uyuşturucu veya uyarıcı madde kullanmasının suç oluşturması dolayısıyla ya da fiilinin başka bir suç oluşturması nedeniyle; a) Soruşturma ve kovuşturma evresinde koruma tedbirlerine veya denetimli serbestlik tedbirlerine,",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=139",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=139",
+    "mevzuatAlinti": "Hüküm özeti: Mülkî amir, bu fıkradaki koruyucu tedbirlere karar verirken şiddetin varlığına ilişkin delil veya belge aramaz.",
     "soru": "6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği hükümlerine göre, mülkî amirin koruyucu tedbir kararı verebilmesi için şiddetin uygulandığına ilişkin delil veya belge aranması bakımından doğru kural hangisidir?",
     "dogru": [
       "Delil veya belge aranmaz."
@@ -38658,7 +38676,7 @@
       "Adli rapor yoksa tedbir verilemez.",
       "Yalnız kolluk tutanağı varsa karar verilebilir."
     ],
-    "aciklama": "İlgili mevzuat: 6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği, Madde 6.\nDoğru cevap: C) Delil veya belge aranmaz.\nHükmün özü: Mülkî amirin koruyucu tedbirleri koruma hukukunun sürat mantığı gereği delil veya belge aranmaksızın verilebilir.\nNeden doğru: Doğru seçenek, ilgili hükümdeki makam, süre, şart, işlem ve hukuki sonucu birlikte doğru kurmaktadır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın makam, süre veya işlem unsurlarını değiştirerek kurulmuştur: A) Kesinleşmiş ceza mahkemesi kararı aranır. | B) En az iki tanık beyanı zorunludur. | D) Adli rapor yoksa tedbir verilemez. | E) Yalnız kolluk tutanağı varsa karar verilebilir.\nSınav refleksi: Mülkî amir koruyucu tedbirinde delil sorularında önce muhatabı, sonra karar veya uygulama makamını, ardından süre/sayı ya da özel şartı kontrol edin.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Mülkî amir, bu fıkradaki koruyucu tedbirlere karar verirken şiddetin varlığına ilişkin delil veya belge aramaz.",
     "guven": 87
   },
   {
@@ -44451,28 +44469,22 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 40",
-    "maddeler": [
-      {
-        "kanun": "4787-6284",
-        "madde": "40"
-      }
-    ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği hükümlerine göre, Bilgilendirme yayınları ile Müfredat birlikte değerlendirildiğinde, makam-süre-şart veya hukuki sonuç eşleştirmesinin tamamen doğru olduğu seçenek hangisidir?",
+    "madde": "6284 Uygulama Yönetmeliği m. 40/3 ve 41/2",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=157",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=157",
+    "soru": "6284 sayılı Kanuna ilişkin Uygulama Yönetmeliğine göre yayınların asgari süresi ve saatleri ile ilgili derslerin yer alacağı öğretim kademeleri hangi seçenekte doğru verilmiştir?",
     "dogru": [
-      "Bilgilendirme yayınları: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır. | Müfredat: İlköğretim ve ortaöğretim."
+      "Bilgilendirme yayınları: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır.\nMüfredat: İlköğretim ve ortaöğretim."
     ],
     "yanlis": [
-      "Bilgilendirme yayınları: Ayda 60 dakika; tamamı 22.00-24.00 arasında yapılır. | Müfredat: İlköğretim ve ortaöğretim.",
-      "Bilgilendirme yayınları: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır. | Müfredat: Yalnız yükseköğretim.",
-      "Bilgilendirme yayınları: Ayda 120 dakika; saat sınırlaması yoktur. | Müfredat: Okul öncesi ve yükseköğretim.",
-      "Bilgilendirme yayınları: İlköğretim ve ortaöğretim. | Müfredat: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır."
+      "Bilgilendirme yayınları: Ayda 60 dakika; tamamı 22.00-24.00 arasında yapılır.\nMüfredat: İlköğretim ve ortaöğretim.",
+      "Bilgilendirme yayınları: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır.\nMüfredat: Yalnız yükseköğretim.",
+      "Bilgilendirme yayınları: Ayda 120 dakika; saat sınırlaması yoktur.\nMüfredat: Okul öncesi ve yükseköğretim.",
+      "Bilgilendirme yayınları: İlköğretim ve ortaöğretim.\nMüfredat: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır."
     ],
-    "aciklama": "İlgili mevzuat: 6284 Sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanuna İlişkin Uygulama Yönetmeliği, Madde 40 ve 41.\nDoğru cevap: C) Bilgilendirme yayınları: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır. | Müfredat: İlköğretim ve ortaöğretim.\nHükmün özü: Birinci düzenleme: Madde 40/3'te 90 dakika, 30 dakika ve 08.00-22.00 zaman üçlüsü vardır. İkinci düzenleme: Madde 41/2, ilköğretim ve ortaöğretim müfredatını açıkça sayar.\nNeden doğru: Doğru seçenek, ilgili hükümdeki makam, süre, şart, işlem ve hukuki sonucu birlikte doğru kurmaktadır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın makam, süre veya işlem unsurlarını değiştirerek kurulmuştur: A) Bilgilendirme yayınları: Ayda 60 dakika; tamamı 22.00-24.00 arasında yapılır. | Müfredat: İlköğretim ve ortaöğretim. | B) Bilgilendirme yayınları: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır. | Müfredat: Yalnız yükseköğretim. | D) Bilgilendirme yayınları: Ayda 120 dakika; saat sınırlaması yoktur. | Müfredat: Okul öncesi ve yükseköğretim. | E) Bilgilendirme yayınları: İlköğretim ve ortaöğretim. | Müfredat: Ayda en az 90 dakika; bunun en az 30 dakikası 17.00-22.00 arasında olmak üzere yayınlar 08.00-22.00 arasında yapılır.\nSınav refleksi: karşılaştırma sorularında önce muhatabı, sonra karar veya uygulama makamını, ardından süre/sayı ya da özel şartı kontrol edin.\nSoru tekniği: Karşılaştırma / çapraz hüküm | Zorluk: Zor",
+    "aciklama": "Bilgilendirme yayınları ayda en az 90 dakikadır. Yayın aralığı 08.00–22.00, bunun en az 30 dakikası 17.00–22.00 aralığındadır. Eğitim hükmü ilköğretim ve ortaöğretimi kapsar.",
     "guven": 90
   },
   {
@@ -45112,18 +45124,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4",
+    "madde": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik m. 4/1-a",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "4"
+        "kanun": "6284-sonim-yon",
+        "madde": "4",
+        "fikra": "1-a"
       }
     ],
-    "kaynak": "ADALETSEN_AKADEMI_SONIM_YONETMELIGI_DERS_1_ULTRA_DETAYLI_PDF",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 4 – (1) Bu Kanun kapsamında korunan kişilerle ilgili olarak aşağıdaki koruyucu tedbirlerden birine, birkaçına veya uygun görülecek benzer tedbirlere hâkim tarafından karar verilebilir: a) İşyerinin değiştirilmesi.",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=183",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=183",
+    "mevzuatAlinti": "Hüküm özeti: Hizmet anlayışı temel insan haklarına, kadın ve erkek eşitliğine ve sosyal devlet ilkesine dayanır.",
     "soru": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik hükümlerine göre, hizmet anlayışında hangi yaklaşım esas alınır?",
     "dogru": [
       "Temel insan haklarına dayalı, kadın erkek eşitliğine duyarlı ve sosyal devlet ilkesine uygun hizmet anlayışı"
@@ -45134,7 +45147,7 @@
       "Ekonomik destekten bağımsız salt güvenlik yaklaşımı",
       "Yalnız kolluk merkezli müdahale modeli"
     ],
-    "aciklama": "<b>İlgili mevzuat:</b> Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik, Madde 4.<br><b>Doğru cevap:</b> C) Temel insan haklarına dayalı, kadın erkek eşitliğine duyarlı ve sosyal devlet ilkesine uygun hizmet anlayışı<br><b>Hükmün özü:</b> Yönetmelik hizmet anlayışını insan hakları, kadın-erkek eşitliği ve sosyal devlet ekseninde kurar.<br><b>Neden doğru:</b> Doğru seçenek, kaynak ders notunda yer alan görev, makam, hizmet türü, sıra, şart veya sayısal hükmü soru kökündeki bağlamla birlikte doğru kurmaktadır.<br><b>Çeldirici analizi:</b> Diğer seçenekler aynı Yönetmeliğin yakın kavramlarından veya doğru hükmün ters/eksik kurulmuş biçimlerinden oluşturulmuştur: A) Yalnız ceza hukuku odaklı hizmet anlayışı | B) Sadece aile bütünlüğünü korumaya yönelik hizmet anlayışı | D) Ekonomik destekten bağımsız salt güvenlik yaklaşımı | E) Yalnız kolluk merkezli müdahale modeli<br><b>Sınav refleksi:</b> ŞÖNİM sorularında önce merkezin rolünü ayırın: karar veren makam mı, talep/koordinasyon/izleme merkezi mi, yoksa hizmeti fiilen yürüten personel mi? Ardından süre-sayı, gizlilik, yönlendirme ve personel görevlerini çapraz kontrol edin.<br><b>Soru tekniği:</b> Doğrudan hüküm / süre-sayı-yetki | <b>Zorluk:</b> Kolay",
+    "aciklama": "Hizmet anlayışı temel insan haklarına, kadın ve erkek eşitliğine ve sosyal devlet ilkesine dayanır.",
     "guven": 95,
     "pasif": false,
     "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
@@ -45146,18 +45159,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 20",
+    "madde": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik m. 20/1-c",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "20"
+        "kanun": "6284-sonim-yon",
+        "madde": "20",
+        "fikra": "1-c"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Bu Kanun kapsamındaki başvurular ile verilen kararların icra ve infazı için yapılan işlemlerden yargılama giderleri, harç, posta gideri ve benzeri hiçbir ad altında masraf alınmaz. Bu Kanunun 17 nci maddesi uyarınca yapılan ödemeler gelir vergisi ile veraset ve intikal vergisinden, bu ödemeler için düzenlenen kâğıtlar ise damga vergisinden müstesnadır. (2) Bakanlık, gerekli görmesi hâlinde kadın, çocuk ve aile bireylerine yönelik olarak uygulanan şiddet veya şiddet tehlikesi dolay",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=193",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=193",
+    "mevzuatAlinti": "Hüküm özeti: Hâkimin istemi üzerine kişinin durumunu, yaşam koşullarını ve ilgili riskleri ele alan ayrıntılı sosyal inceleme raporu hazırlanır.",
     "soru": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik hükümlerine göre, hâkim tarafından istendiğinde hangi rapor hazırlanabilir?",
     "dogru": [
       "Ayrıntılı sosyal inceleme raporu"
@@ -45168,7 +45182,7 @@
       "İşyeri denetim raporu",
       "İtfaiye raporu"
     ],
-    "aciklama": "İlgili mevzuat: Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik, Madde 20.\nDoğru cevap: D) Ayrıntılı sosyal inceleme raporu\nHükmün özü: Hâkimin isteği üzerine geçmiş, aile, çevre, sosyal-ekonomik-psikolojik durum ve riskleri içeren ayrıntılı rapor hazırlanır.\nNeden doğru: Doğru seçenek, kaynak ders notunda yer alan görev, makam, hizmet türü, sıra, şart veya sayısal hükmü soru kökündeki bağlamla birlikte doğru kurmaktadır.\nÇeldirici analizi: Diğer seçenekler aynı Yönetmeliğin yakın kavramlarından veya doğru hükmün ters/eksik kurulmuş biçimlerinden oluşturulmuştur: A) Yalnız sağlık kurulu raporu | B) Nafaka bordrosu | C) İşyeri denetim raporu | E) İtfaiye raporu\nSınav refleksi: ŞÖNİM sorularında önce merkezin rolünü ayırın: karar veren makam mı, talep/koordinasyon/izleme merkezi mi, yoksa hizmeti fiilen yürüten personel mi? Ardından süre-sayı, gizlilik, yönlendirme ve personel görevlerini çapraz kontrol edin.\nSoru tekniği: Doğrudan hüküm / süre-sayı-yetki | Zorluk: Kolay",
+    "aciklama": "Hâkimin istemi üzerine kişinin durumunu, yaşam koşullarını ve ilgili riskleri ele alan ayrıntılı sosyal inceleme raporu hazırlanır.",
     "guven": 87
   },
   {
@@ -52683,7 +52697,7 @@
     "bolum": "63cbk:suctan-magdurlar",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "adli-destek m. 6",
     "maddeler": [
@@ -52706,7 +52720,9 @@
       "Yalnız malvarlığı suçları"
     ],
     "aciklama": "Kaynak: Madde 6/1\nHükmün bağlamı: Hüküm kapalı bir ağır suç katalogu kurar.\nHükmün özü: Madde 6 bütün mağdurlara değil açıkça sayılan ağır suç mağdurlarına ilave hizmetler tanır.\nDoğru cevabın gerekçesi: Madde 6 bütün mağdurlara değil açıkça sayılan ağır suç mağdurlarına ilave hizmetler tanır. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Kasten öldürme ve teşebbüs, neticesi sebebiyle ağırlaşmış yaralama, çocuğun cinsel istismarı, nitelikli cinsel saldırı, neticesi sebebiyle ağırlaşmış işkence’dir.\nSınavda ölçülen kritik ayrım: Genel hizmetler ile katalog suç hizmetleri ayrılır.\nAklında kalsın: Madde 6 = kapalı ağır suç katalogu.\nSoru tekniği: Doğrudan hüküm | Zorluk: Zor",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "pilot-resmi-kaynak-mukerrer"
   },
   {
     "id": "eh-adl-63cbk-det-0055",
@@ -53405,7 +53421,7 @@
     "bolum": "63cbk:suctan-magdurlar",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "adli-destek m. 6",
     "maddeler": [
@@ -53417,9 +53433,9 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 6 – (1) Kasten öldürme ve bu suça teşebbüs, neticesi sebebiyle ağırlaşmış yaralama, çocuğun cinsel istismarı, nitelikli cinsel saldırı ve neticesi sebebiyle ağırlaşmış işkence suçlarından mağdur olanlara aşağıdaki hizmetler sunulur: a) Ceza muhakemesinin zorunlu kıldığı durumlar hariç olmak üzere, soruşturma veya kovuşturma işlemlerinin yapıldığı yerlerde, şüpheli veya sanıkla mağdurun temasını önleyici tedbirler alınır.",
-    "soru": "63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesine göre, Madde 6’daki genişletilmiş destek hangi ağır suç mağdurlarına tanınmıştır (Madde 6/1 — Ağır suç katalogu özelinde)?",
+    "soru": "63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesi’nin 6. maddesinde ilave hizmetlerin sunulacağı suç mağdurları nasıl belirlenmiştir?",
     "dogru": [
-      "Kasten öldürme ve teşebbüs, neticesi sebebiyle ağırlaşmış yaralama, çocuğun cinsel istismarı, nitelikli cinsel saldırı, neticesi sebebiyle ağırlaşmış işkence"
+      "Kasten öldürme ve bu suça teşebbüs, neticesi sebebiyle ağırlaşmış yaralama, çocuğun cinsel istismarı, nitelikli cinsel saldırı, neticesi sebebiyle ağırlaşmış işkence"
     ],
     "yanlis": [
       "Yalnız malvarlığı suçları",
@@ -53427,7 +53443,7 @@
       "Tüm suçlar",
       "Tüm kabahatler"
     ],
-    "aciklama": "Kaynak: Madde 6/1\nHükmün bağlamı: Hüküm kapalı bir ağır suç katalogu kurar.\nHükmün özü: Madde 6 bütün mağdurlara değil açıkça sayılan ağır suç mağdurlarına ilave hizmetler tanır.\nDoğru cevabın gerekçesi: Madde 6 bütün mağdurlara değil açıkça sayılan ağır suç mağdurlarına ilave hizmetler tanır. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Kasten öldürme ve teşebbüs, neticesi sebebiyle ağırlaşmış yaralama, çocuğun cinsel istismarı, nitelikli cinsel saldırı, neticesi sebebiyle ağırlaşmış işkence’dir.\nSınavda ölçülen kritik ayrım: Genel hizmetler ile katalog suç hizmetleri ayrılır.\nAklında kalsın: Madde 6 = kapalı ağır suç katalogu.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
+    "aciklama": "Maddenin birinci fıkrasında belirtilen ilave hizmetler, fıkrada sayılan suçların mağdurları için düzenlenir. Kasten öldürmeye teşebbüs de kapsam içindedir.",
     "guven": 87
   },
   {
@@ -56923,29 +56939,35 @@
     "bolum": "63cbk:suctan-magdurlar",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "adli-destek m. 16",
+    "madde": "63 sayılı Cumhurbaşkanlığı Kararnamesi m. 6/1 ve 16/1",
     "maddeler": [
       {
         "kanun": "adli-destek",
-        "madde": "16"
+        "madde": "6",
+        "fikra": "1"
+      },
+      {
+        "kanun": "adli-destek",
+        "madde": "16",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 16 – (1) Bu Cumhurbaşkanlığı Kararnamesi kapsamında yer alan (…) müdürlüklerin yetki alanı, denetimi, adli destek görevlilerinin çalışma usul ve esasları bu Cumhurbaşkanlığı Kararnamesinin yayımı tarihinden itibaren altı ay içinde Bakanlıkça çıkarılan yönetmelikle düzenlenir.",
-    "soru": "63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesine göre, ikincil mevzuat bakımından aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dokuman/1910202010594063-CBK.pdf",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dokuman/1910202010594063-CBK.pdf",
+    "mevzuatAlinti": "Hüküm özeti: m. 6/1 ilave hizmetlerden yararlanabilecek mağdurları, m. 16/1 uygulama yönetmeliğinin merciini ve süresini düzenler.",
+    "soru": "63 sayılı Suç Mağdurlarının Desteklenmesine Dair Cumhurbaşkanlığı Kararnamesi’ne göre ilave hizmet kapsamındaki bir suç ile müdürlüklerin yetki ve çalışma usulüne ilişkin yönetmeliğin çıkarılma süresi hangi seçenekte doğru eşleştirilmiştir?",
     "dogru": [
-      "Yönetmelik süresi: Yayım tarihinden itibaren 6 ay içinde Bakanlıkça / Yönetmelik süresi: Yayım tarihinden itibaren 6 ay içinde Bakanlıkça"
+      "Kasten öldürmeye teşebbüs · Kararnamenin yayımından itibaren altı ay"
     ],
     "yanlis": [
-      "Kaynak düzenlemede bu şekilde yer almaz.",
-      "Yönetmelik süresi: 1 yıl içinde Cumhurbaşkanı / Yönetmelik süresi: Yayım tarihinden itibaren 6 ay içinde Bakanlıkça",
-      "Yönetmelik süresi: Yayım tarihinden itibaren 6 ay içinde Bakanlıkça / Yönetmelik süresi: 1 yıl içinde Cumhurbaşkanı",
-      "Yönetmelik süresi: 3 ay içinde HSK / Yönetmelik süresi: 3 ay içinde HSK"
+      "Basit yaralama · Kararnamenin yayımından itibaren altı ay",
+      "Kasten öldürmeye teşebbüs · Kararnamenin yayımından itibaren bir yıl",
+      "Hakaret · Kararnamenin yayımından itibaren üç ay",
+      "Nitelikli cinsel saldırı · Kararnamenin yayımından itibaren dokuz ay"
     ],
-    "aciklama": "Kaynak: Madde 16\nHükmün bağlamı: Uygulama ayrıntılarını ikincil mevzuata bırakır.\nHükmün özü: İlgili hususlar Kararnamenin yayımından itibaren altı ay içinde Bakanlıkça çıkarılan yönetmelikle düzenlenir.\nDoğru cevabın gerekçesi: İki ayrı hüküm birlikte okunmalıdır. İlgili hususlar Kararnamenin yayımından itibaren altı ay içinde Bakanlıkça çıkarılan yönetmelikle düzenlenir. Ayrıca İlgili hususlar Kararnamenin yayımından itibaren altı ay içinde Bakanlıkça çıkarılan yönetmelikle düzenlenir. Bu yüzden doğru eşleştirme her iki düzenlemeyi de yerli yerinde tutan seçenektir.\nSınavda ölçülen kritik ayrım: Makam + altı aylık süre birlikte ölçülür.\nAklında kalsın: m16 = Bakanlık + 6 ay.\nSoru tekniği: Karşılaştırma / süreç | Zorluk: Zor",
+    "aciklama": "Kararnamenin 6/1 hükmü kasten öldürmeye teşebbüs mağdurlarını ilave hizmet kapsamına alır. 16/1 hükmü müdürlüklerin yetki alanı ve denetimi ile adli destek görevlilerinin çalışma esaslarına ilişkin yönetmeliğin yayım tarihinden itibaren altı ay içinde Adalet Bakanlığınca çıkarılmasını öngörür.",
     "guven": 90
   },
   {
@@ -56955,18 +56977,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 20",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 20/3",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "20"
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "20",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Bu Kanun kapsamındaki başvurular ile verilen kararların icra ve infazı için yapılan işlemlerden yargılama giderleri, harç, posta gideri ve benzeri hiçbir ad altında masraf alınmaz. Bu Kanunun 17 nci maddesi uyarınca yapılan ödemeler gelir vergisi ile veraset ve intikal vergisinden, bu ödemeler için düzenlenen kâğıtlar ise damga vergisinden müstesnadır. (2) Bakanlık, gerekli görmesi hâlinde kadın, çocuk ve aile bireylerine yönelik olarak uygulanan şiddet veya şiddet tehlikesi dolay",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=178",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=178",
+    "mevzuatAlinti": "Hüküm özeti: Elektronik izleme merkezinde takibi yapılan kişilerin verileri 6698 sayılı Kanuna uygun olarak kaydedilir, işlenir ve paylaşılır. Saklama süresi beş yıldır.",
     "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, Elektronik izleme merkezinde takibi yapılan kişilere ait veriler ne kadar süre saklanır?",
     "dogru": [
       "5 yıl"
@@ -56977,7 +57000,7 @@
       "10 yıl",
       "Süresiz"
     ],
-    "aciklama": "Kaynak: Madde 20/3\nHükmün bağlamı: Kişisel veri rejimine özel saklama süresi ekler.\nHükmün özü: Takibi yapılan kişilere ait veriler 6698 sayılı Kanuna uygun kaydedilir, işlenir, paylaşılır ve 5 yıl saklanır.\nDoğru cevabın gerekçesi: Takibi yapılan kişilere ait veriler 6698 sayılı Kanuna uygun kaydedilir, işlenir, paylaşılır ve 5 yıl saklanır. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘5 yıl’dir.\nSınavda ölçülen kritik ayrım: Beş yıllık sayı doğrudan ölçülür.\nAklında kalsın: Veri = 5 yıl.\nSoru tekniği: Doğrudan hüküm | Zorluk: Kolay",
+    "aciklama": "Elektronik izleme merkezinde takibi yapılan kişilerin verileri 6698 sayılı Kanuna uygun olarak kaydedilir, işlenir ve paylaşılır. Saklama süresi beş yıldır.",
     "guven": 90,
     "kaynakSorularTxtIds": [
       "102201"
@@ -57027,18 +57050,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 9/1",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 9/1",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "9"
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "9",
+        "fikra": "1"
       }
     ],
-    "kaynak": "AdaletSen Akademi Teknik Takip Ders 1; Madde 4-20",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 9 – (1) Bu Kanun hükümlerine göre verilen kararlara karşı tefhim veya tebliğ tarihinden itibaren iki hafta içinde ilgililer tarafından aile mahkemesine itiraz edilebilir. (2) Hâkim tarafından verilen tedbir kararlarına itiraz üzerine dosya, o yerde aile mahkemesinin birden fazla dairesinin bulunması hâlinde, numara olarak kendisini izleyen daireye, son numaralı daire için birinci daireye, o yerde aile mahkemesinin tek dairesi bulunması hâlinde asliye hukuk mahkemesine, aile mahkemesi hâkim",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=171",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=171",
+    "mevzuatAlinti": "Hüküm özeti: Komisyon ŞÖNİM müdürü, en az bir meslek elemanı ve polis irtibat görevlisi veya jandarma görevlisinden oluşur. Asgari üye sayısı üçtür.",
     "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, Teknik takip Komisyonunun asgari kişi sayısı ve zorunlu bileşenleri nelerdir?",
     "dogru": [
       "ŞÖNİM Müdürü, en az bir meslek elemanı, polis irtibat/jandarma; en az 3 kişi"
@@ -57049,7 +57073,7 @@
       "Hâkim-savcı-avukat",
       "Beş belediye personeli"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 9/1<br><b>Hükmün bağlamı:</b> Çok disiplinli değerlendirme kurulu oluşturur.<br><b>Hükmün özü:</b> Komisyon ŞÖNİM Müdürü, en az bir meslek elemanı ve polis irtibat/jandarma görevlisi olmak üzere asgari üç kişiden oluşur.<br><b>Doğru cevabın gerekçesi:</b> Komisyon ŞÖNİM Müdürü, en az bir meslek elemanı ve polis irtibat/jandarma görevlisi olmak üzere asgari üç kişiden oluşur. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘ŞÖNİM Müdürü, en az bir meslek elemanı, polis irtibat/jandarma; en az 3 kişi’dir.<br><b>Sınavda ölçülen kritik ayrım:</b> Asgari sayı ve zorunlu bileşenler birlikte ölçülür.<br><b>Aklında kalsın:</b> Müdür + meslek + polis/jandarma = min 3.<br><b>Soru tekniği:</b> Doğrudan hüküm | <b>Zorluk:</b> Orta",
+    "aciklama": "Komisyon ŞÖNİM müdürü, en az bir meslek elemanı ve polis irtibat görevlisi veya jandarma görevlisinden oluşur. Asgari üye sayısı üçtür.",
     "guven": 95,
     "pasif": false,
     "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
@@ -57168,18 +57192,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 6/1-ç",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 6/1-ç",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "6"
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "6",
+        "fikra": "1-ç"
       }
     ],
-    "kaynak": "AdaletSen Akademi Teknik Takip Ders 1; Madde 4-20",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Kişinin silah bulundurması, uyuşturucu veya uyarıcı madde kullanmasının suç oluşturması dolayısıyla ya da fiilinin başka bir suç oluşturması nedeniyle; a) Soruşturma ve kovuşturma evresinde koruma tedbirlerine veya denetimli serbestlik tedbirlerine,",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=169",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=169",
+    "mevzuatAlinti": "Hüküm özeti: İzleme personeli karar sona ermeden on beş gün önce uygulama ekibini, ilgili kolluk birimini ve ŞÖNİM’i bilgilendirir.",
     "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, İzleme personeli Kararın sona ermesinden kaç gün önce hangi birimleri bilgilendirir?",
     "dogru": [
       "Karar bitmeden 15 gün önce uygulama ekibi, ilgili kolluk ve ŞÖNİM"
@@ -57190,7 +57215,7 @@
       "7 gün kolluk",
       "Süre sonunda ŞÖNİM"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 6/1-ç<br><b>Hükmün bağlamı:</b> Takibin kesintisiz sona erdirilmesi/uzatılması için koordinasyon sağlar.<br><b>Hükmün özü:</b> İzleme personeli karar sona ermeden 15 gün önce uygulama ekibi, ilgili kolluk birimi ve ŞÖNİM’i bilgilendirir.<br><b>Doğru cevabın gerekçesi:</b> İzleme personeli karar sona ermeden 15 gün önce uygulama ekibi, ilgili kolluk birimi ve ŞÖNİM’i bilgilendirir. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Karar bitmeden 15 gün önce uygulama ekibi, ilgili kolluk ve ŞÖNİM’dir.<br><b>Sınavda ölçülen kritik ayrım:</b> 15 gün ve üç muhatap birlikte ölçülür.<br><b>Aklında kalsın:</b> 15 gün = uygulama ekibi + kolluk + ŞÖNİM.<br><b>Soru tekniği:</b> Doğrudan hüküm | <b>Zorluk:</b> Orta",
+    "aciklama": "İzleme personeli karar sona ermeden on beş gün önce uygulama ekibini, ilgili kolluk birimini ve ŞÖNİM’i bilgilendirir.",
     "guven": 95,
     "pasif": false,
     "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
@@ -57202,18 +57227,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 19",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 19/1",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "19"
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "19",
+        "fikra": "1"
       }
     ],
-    "kaynak": "AdaletSen Akademi Teknik Takip Ders 1; Madde 4-20",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 19 – (1) Bu Kanun hükümlerine göre hakkında koruyucu tedbir kararı verilen kişilerden genel sağlık sigortalısı olmayan ve genel sağlık sigortalısının bakmakla yükümlü olduğu kişi kapsamına da girmeyen veya genel sağlık sigortası prim borcu sebebiyle fiilen genel sağlık sigortasından yararlanamayan ya da diğer mevzuat hükümleri gereğince tedavi yardımından yararlanma hakkı bulunmayanlar; bu hâllerin devamı süresince, 31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun 60 ıncı maddesinin birinci fıkrasının (c) bendinin (1) numaralı alt bendi kapsamında, gelir testine tabi tutulmaksızın genel sağlık sigortalısı sayılır.\n(2) Bu Kanun hükümlerine göre hakkında önleyici tedbir kararı verilen kişinin aynı zamanda rehabilitasyonunun veya tedavi edilmesinin gerekli olduğuna karar verilmesi hâlinde, genel sağlık sigortası kapsamında karşılanmayan rehabilitasyon hizmetlerine yönelik giderler ile rehabilitasyon hizmetleri kapsamında verilmesi gereken diğer sağlık hizmetlerinin giderleri Bakanlık bütçesinin ilgili tertiplerinden karşılanır.",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=177",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=177",
+    "mevzuatAlinti": "Hüküm özeti: İş ve işlemler iki bakanlığa bağlı veya ilgili kuruluşların iş birliğiyle yapılır. Düzenli eğitim programları da bu koordinasyonla hazırlanır.",
     "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, Teknik takip personeline yönelik düzenli eğitim programları hangi işbirliği anlayışıyla hazırlanır?",
     "dogru": [
       "Aile ve Sosyal Hizmetler Bakanlığı ile İçişleri Bakanlığına bağlı/ilgili kuruluşların işbirliği"
@@ -57224,7 +57250,7 @@
       "Barolar",
       "Yalnız mahkemeler"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 19<br><b>Hükmün bağlamı:</b> Sosyal hizmet ve kolluk bileşenlerini aynı sistemde birleştirir.<br><b>Hükmün özü:</b> İş ve işlemler ASHB ve İçişleri Bakanlığına bağlı/ilgili kuruluşların işbirliği ve koordinasyonunda yürütülür; gerekli formlar/kılavuzlar oluşturulur ve düzenli eğitim yapılır.<br><b>Doğru cevabın gerekçesi:</b> İş ve işlemler ASHB ve İçişleri Bakanlığına bağlı/ilgili kuruluşların işbirliği ve koordinasyonunda yürütülür; gerekli formlar/kılavuzlar oluşturulur ve düzenli eğitim yapılır. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Aile ve Sosyal Hizmetler Bakanlığı ile İçişleri Bakanlığına bağlı/ilgili kuruluşların işbirliği’dir.<br><b>Sınavda ölçülen kritik ayrım:</b> İki Bakanlık ekseni doğrudan ölçülür.<br><b>Aklında kalsın:</b> Koordinasyon = ASHB + İçişleri.<br><b>Soru tekniği:</b> Doğrudan hüküm | <b>Zorluk:</b> Orta",
+    "aciklama": "İş ve işlemler iki bakanlığa bağlı veya ilgili kuruluşların iş birliğiyle yapılır. Düzenli eğitim programları da bu koordinasyonla hazırlanır.",
     "guven": 95,
     "pasif": false,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4787-6284.json",
@@ -57241,18 +57267,19 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 12",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 12/2",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "12"
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "12",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – (1) Bu Kanun hükümlerine göre verilen tedbir kararlarının uygulanmasında hâkim kararı ile teknik araç ve yöntemler kullanılabilir. Ancak, bu suretle, kişilerin ses ve görüntüleri dinlenemez, izlenemez ve kayda alınamaz. (2) Teknik araç ve yöntemlerle takibe ilişkin usul ve esaslar yönetmelikle düzenlenir.",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=174",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=174",
+    "mevzuatAlinti": "Hüküm özeti: İzleme süreci taraflara izleme ünitelerinin teslimiyle başlar ve ünitelerin geri alınmasıyla sona erer.",
     "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, Teknik izleme süreci hangi olayla başlar ve hangi olayla sona erer?",
     "dogru": [
       "Ünitelerin teslimiyle başlar, geri alınmasıyla sona erer"
@@ -57263,7 +57290,7 @@
       "Tebliğle başlar",
       "Mahkeme başvurusuyla başlar"
     ],
-    "aciklama": "Kaynak: Madde 12/2\nHükmün bağlamı: Teknik izlemenin fiilî süresini cihaz teslim/iade anlarına bağlar.\nHükmün özü: İzleme süreci taraflara izleme ünitelerinin teslimiyle başlar ve geri alınmasıyla sona erer.\nDoğru cevabın gerekçesi: İzleme süreci taraflara izleme ünitelerinin teslimiyle başlar ve geri alınmasıyla sona erer. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Ünitelerin teslimiyle başlar, geri alınmasıyla sona erer’dir.\nSınavda ölçülen kritik ayrım: Yargısal karar tarihi ile teknik başlangıç ayrılır.\nAklında kalsın: Teslim = başla; geri al = bitir.\nSoru tekniği: Doğrudan hüküm | Zorluk: Zor",
+    "aciklama": "İzleme süreci taraflara izleme ünitelerinin teslimiyle başlar ve ünitelerin geri alınmasıyla sona erer.",
     "guven": 87
   },
   {
@@ -59022,19 +59049,12 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 9",
-    "maddeler": [
-      {
-        "kanun": "4787-6284",
-        "madde": "9"
-      }
-    ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 9 – (1) Bu Kanun hükümlerine göre verilen kararlara karşı tefhim veya tebliğ tarihinden itibaren iki hafta içinde ilgililer tarafından aile mahkemesine itiraz edilebilir. (2) Hâkim tarafından verilen tedbir kararlarına itiraz üzerine dosya, o yerde aile mahkemesinin birden fazla dairesinin bulunması hâlinde, numara olarak kendisini izleyen daireye, son numaralı daire için birinci daireye, o yerde aile mahkemesinin tek dairesi bulunması hâlinde asliye hukuk mahkemesine, aile mahkemesi hâkim",
-    "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, Teknik takibe elverişlilik nihai raporunu kim hazırlar ve karar talebini aile mahkemesine kim sunar (Madde 9/3 — Nihai değerlendirme özelinde) [ayrım 2]?",
+    "madde": "Teknik Yöntemlerle Takip Yönetmeliği m. 9/3",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dokuman/992021105501y%C3%B6netmelik.pdf#page=6",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dokuman/992021105501y%C3%B6netmelik.pdf#page=6",
+    "soru": "6284 kapsamındaki Teknik Yöntemlerle Takip Yönetmeliği’ne göre, vakanın teknik takibe elverişliliğini kim raporlar ve elverişli vakada aile mahkemesine talebi kim sunar?",
     "dogru": [
       "Komisyon raporlar; ŞÖNİM aile mahkemesine sunar; hâkim karar verir"
     ],
@@ -59044,7 +59064,7 @@
       "Kolluk karar verir",
       "ŞÖNİM tek başına karar verir"
     ],
-    "aciklama": "Kaynak: Madde 9/3\nHükmün bağlamı: Teknik/idari değerlendirme ile yargısal karar yetkisini ayırır.\nHükmün özü: Komisyon nihai değerlendirme raporu hazırlar; elverişli vakada ŞÖNİM asgari mesafe önerisi ve belgelerle talebi aile mahkemesine ivedilikle sunar; kararı hâkim verir.\nDoğru cevabın gerekçesi: Komisyon nihai değerlendirme raporu hazırlar; elverişli vakada ŞÖNİM asgari mesafe önerisi ve belgelerle talebi aile mahkemesine ivedilikle sunar; kararı hâkim verir. Bu nedenle kaynak hükümle tam örtüşen seçenek ‘Komisyon raporlar; ŞÖNİM aile mahkemesine sunar; hâkim karar verir’dir.\nSınavda ölçülen kritik ayrım: Komisyon karar vermez, rapor üretir.\nAklında kalsın: Komisyon raporlar; ŞÖNİM sunar; hâkim karar verir.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
+    "aciklama": "Nihai değerlendirme raporunu komisyon hazırlar. Vaka elverişliyse ŞÖNİM asgari mesafe önerisini ve diğer belgeleri ekleyip talebi aile mahkemesine iletir. Karar mahkemeye aittir.",
     "guven": 87
   },
   {
@@ -62955,29 +62975,35 @@
     "bolum": "6284:kadina-siddet",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-15",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4787-6284 m. 6",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 6/1-ç ve 20/3",
     "maddeler": [
       {
-        "kanun": "4787-6284",
-        "madde": "6"
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "6",
+        "fikra": "1-ç"
+      },
+      {
+        "kanun": "6284-teknik-takip-yon",
+        "madde": "20",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Kişinin silah bulundurması, uyuşturucu veya uyarıcı madde kullanmasının suç oluşturması dolayısıyla ya da fiilinin başka bir suç oluşturması nedeniyle; a) Soruşturma ve kovuşturma evresinde koruma tedbirlerine veya denetimli serbestlik tedbirlerine,",
-    "soru": "6284 Sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmeliğe göre, izleme personeli bakımından aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "kaynak": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=163",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=163",
+    "mevzuatAlinti": "Hüküm özeti: m. 6/1-ç izleme personelinin bildirim zamanını, m. 20/3 takip verilerinin saklama süresini düzenler.",
+    "soru": "6284 sayılı Kanun kapsamındaki Teknik Takip Yönetmeliğine göre izleme personelinin ilgili birimleri bilgilendirme zamanı ile elektronik izleme merkezindeki takip verilerinin saklama süresi hangi seçenekte doğru eşleştirilmiştir?",
     "dogru": [
-      "15 gün bildirimi: Karar bitmeden 15 gün önce uygulama ekibi, ilgili kolluk ve ŞÖNİM / 15 gün bildirimi: Karar bitmeden 15 gün önce uygulama ekibi, ilgili kolluk ve ŞÖNİM"
+      "Kararın sona ermesinden 15 gün önce · 5 yıl"
     ],
     "yanlis": [
-      "Kaynak düzenlemede bu şekilde yer almaz.",
-      "15 gün bildirimi: 5 gün yalnız mahkeme / 15 gün bildirimi: Karar bitmeden 15 gün önce uygulama ekibi, ilgili kolluk ve ŞÖNİM",
-      "15 gün bildirimi: Karar bitmeden 15 gün önce uygulama ekibi, ilgili kolluk ve ŞÖNİM / 15 gün bildirimi: 5 gün yalnız mahkeme",
-      "15 gün bildirimi: 30 gün mağdur / 15 gün bildirimi: 30 gün mağdur"
+      "Kararın sona ermesinden 10 gün önce · 5 yıl",
+      "Kararın sona ermesinden 15 gün önce · 2 yıl",
+      "Kararın sona ermesinden 7 gün önce · 3 yıl",
+      "Kararın sona ermesinden 30 gün önce · 10 yıl"
     ],
-    "aciklama": "Kaynak: Madde 6/1-ç\nHükmün bağlamı: Takibin kesintisiz sona erdirilmesi/uzatılması için koordinasyon sağlar.\nHükmün özü: İzleme personeli karar sona ermeden 15 gün önce uygulama ekibi, ilgili kolluk birimi ve ŞÖNİM’i bilgilendirir.\nDoğru cevabın gerekçesi: İki ayrı hüküm birlikte okunmalıdır. İzleme personeli karar sona ermeden 15 gün önce uygulama ekibi, ilgili kolluk birimi ve ŞÖNİM’i bilgilendirir. Ayrıca İzleme personeli karar sona ermeden 15 gün önce uygulama ekibi, ilgili kolluk birimi ve ŞÖNİM’i bilgilendirir. Bu yüzden doğru eşleştirme her iki düzenlemeyi de yerli yerinde tutan seçenektir.\nSınavda ölçülen kritik ayrım: 15 gün ve üç muhatap birlikte ölçülür.\nAklında kalsın: 15 gün = uygulama ekibi + kolluk + ŞÖNİM.\nSoru tekniği: Karşılaştırma / süreç | Zorluk: Zor",
+    "aciklama": "Yönetmeliğin 6/1-ç hükmünde izleme personelinin uygulama ekibini, ilgili kolluk birimini ve ŞÖNİM’i karar sona ermeden 15 gün önce bilgilendirmesi öngörülür. 20/3 hükmüne göre takip verileri 5 yıl saklanır.",
     "guven": 88
   }
 ]

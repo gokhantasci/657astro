@@ -1,0 +1,157 @@
+<div id="tweet-onizleme" popover="hint" role="tooltip" class="tweet-hovercard" data-tweet-popover>
+  <div class="tweet-hovercard__head">
+    <span class="tweet-hovercard__badge" data-th-kaynak>X</span>
+    <span class="tweet-hovercard__kurum" data-th-kurum></span>
+    <time class="tweet-hovercard__tarih num" data-th-tarih></time>
+  </div>
+  <p class="tweet-hovercard__metin" data-th-metin></p>
+  <img class="tweet-hovercard__gorsel" data-th-gorsel alt="" loading="lazy" hidden />
+  <div class="tweet-hovercard__alt">
+    <span>657.com.tr · Resmî X Önizleme</span>
+    <span>Gönderiye git ↗</span>
+  </div>
+</div>
+
+<style>
+  @supports not selector(:popover-open) {
+    [popover].tweet-hovercard:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  [popover].tweet-hovercard {
+    width: min(440px, calc(100vw - 24px));
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-rule));
+    border-radius: 12px;
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    box-shadow:
+      0 14px 36px color-mix(in srgb, var(--color-ink) 14%, transparent),
+      0 2px 8px color-mix(in srgb, var(--color-ink) 6%, transparent);
+    pointer-events: auto;
+    opacity: 0;
+    transform-origin: top left;
+  }
+
+  [popover].tweet-hovercard:is(:popover-open, .\:popover-open) {
+    display: grid;
+    gap: 10px;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @supports (position-area: block-end) {
+    [popover].tweet-hovercard {
+      inset: auto;
+      margin: 8px 0 0 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  @starting-style {
+    [popover].tweet-hovercard:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [popover].tweet-hovercard {
+      transition:
+        opacity,
+        transform,
+        display,
+        overlay;
+      transition-duration: 0.2s;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  :global([interestfor='tweet-onizleme']) {
+    --interest-delay-start: 0.18s;
+    interest-delay-start: var(--interest-delay-start);
+    --interest-delay-end: 0.12s;
+    interest-delay-end: var(--interest-delay-end);
+  }
+
+  .tweet-hovercard__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
+  }
+
+  .tweet-hovercard__badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--color-paper-3);
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink-2);
+    flex-shrink: 0;
+  }
+
+  .tweet-hovercard__kurum {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-ink);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tweet-hovercard__tarih {
+    font-size: 11.5px;
+    color: var(--color-muted);
+    flex-shrink: 0;
+  }
+
+  .tweet-hovercard__metin {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-ink);
+    white-space: pre-line;
+    word-break: break-word;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .tweet-hovercard__gorsel {
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-3);
+  }
+
+  .tweet-hovercard__alt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
+    font-size: 11.5px;
+    color: var(--color-muted);
+  }
+
+  .tweet-hovercard__alt span:last-child {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  import '../scripts/tweet-onizleme';
+</script>

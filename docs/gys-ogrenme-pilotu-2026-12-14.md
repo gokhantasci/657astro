@@ -1,0 +1,26 @@
+# GYS öğrenme pilotu
+
+## Tasarım
+
+Önce çalışma modunu ve soru sürümünü sabitle. Birincil ölçüt, başlangıçta ve 21. günde aynı kazanımı ölçen farklı maddelerin doğru cevap yüzdesindeki aday içi değişimdir. Yedinci gün ikincil ölçümdür. Uygulama içindeki ilk cevap, tekrar doğruluğu, deneme puanı, sözlü öz değerlendirme ve kart tekrarı kendi paydalarıyla raporlanır.
+
+Pilot planı, aynı süreyi kullanan iki çalışma grubunda yaklaşık 80 kişiyi kapsar. Yaklaşık 40’ar kişi, uygulanabilirlik, terk ve madde işleyişini gözlemlemek için başlangıç hedefidir. Kesin eğitim etkisi iddiasından önce, pilotun tamamlama oranı ve çiftli ölçüm varyansı kullanılarak bağımsız güç hesabı yapılır. Gönüllü katılım sağlandığında çalışma öncesi başarı bandına göre dengeli ve rastgele atama kullanılır. Gruplardan biri zamanlanan tekrar ve konu önerileriyle, diğeri aynı içerik ve süreyle kendi çalışma sırasını seçerek çalışır.
+
+Her zaman noktası için altı kazanıma ikişer maddeden 12 soruluk bir form kullanılır. Paralel formlar adaylar arasında dengeli biçimde döndürülür. Bir adayın başlangıç, T+7 ve T+21 ölçümlerinde aynı madde kimliği veya aynı soru metni kullanılmaz. İki inceleyici kazanım, güçlük ve tek doğru yanıtı ayrı onaylar. Aşağıdaki 36 maddelik örnek bankanın kapsamı genel akıl yürütmedir. Alan mevzuatı etkisini ölçen formlar ayrıca alan uzmanı denetiminden geçer. Eşittir işaretinden sonraki değer cevap anahtarıdır.
+
+| Kazanım | Başlangıç | T+7 | T+21 |
+| --- | --- | --- | --- |
+| Bir miktarın verilen yüzdesini hesaplar | `yuzde-a1` · 240 dosyanın %15’i = 36. `yuzde-a2` · 160 sayfanın %25’i = 40. | `yuzde-b1` · 360 kaydın %20’si = 72. `yuzde-b2` · 280 formun %25’i = 70. | `yuzde-c1` · 450 formun %12’si = 54. `yuzde-c2` · 320 tutanağın %25’i = 80. |
+| Kesişim sayısından birleşimi hesaplar | `kume-a1` · 14 kişi A’ya, 11 kişi B’ye, 6 kişi ikisine kayıtlı. En az birine kayıtlı kişi = 19. `kume-a2` · Grup büyüklükleri 19 ve 14, ortak 5. Birleşim = 28. | `kume-b1` · Grup büyüklükleri 17 ve 13, ortak 8. Birleşim = 22. `kume-b2` · 22 kişi ilk eğitime, 18 kişi ikinciye, 7 kişi ikisine kayıtlı. Birleşim = 33. | `kume-c1` · Grup büyüklükleri 24 ve 21, ortak 9. Birleşim = 36. `kume-c2` · 26 ve 17 katılımcılı iki grupta 8 kişi ortak. Birleşim = 35. |
+| Ortalama ve toplam arasında dönüşüm yapar | `ortalama-a1` · 12, 16, 20 aritmetik ortalaması = 16. `ortalama-a2` · Beş gözlemin ortalaması 14. Toplam = 70. | `ortalama-b1` · 16, 22, 28 aritmetik ortalaması = 22. `ortalama-b2` · Dört gözlemin ortalaması 18. Toplam = 72. | `ortalama-c1` · 15, 21, 30 aritmetik ortalaması = 22. `ortalama-c2` · Altı gözlemin ortalaması 13. Toplam = 78. |
+| Orantılı değişimde birim oran kullanır | `oran-a1` · 4 eşit klasör 28 dosya alıyor. 7 klasör = 49 dosya. `oran-a2` · 3 paket 24 kalem. 5 paket = 40 kalem. | `oran-b1` · 5 kutu 45 form. 8 kutu = 72 form. `oran-b2` · 4 raf 36 dosya. 6 raf = 54 dosya. | `oran-c1` · 6 koli 48 zarf. 9 koli = 72 zarf. `oran-c2` · 5 takımda 40 parça. 7 takım = 56 parça. |
+| Eşit aralıklı işlemde bitiş zamanını bulur | `zaman-a1` · 10.25’te başlayan 70 dakikalık işlem 11.35’te biter. `zaman-a2` · 13.20’den 45 dakika sonrası 14.05. | `zaman-b1` · 09.45’te başlayan 65 dakikalık işlem 10.50’de biter. `zaman-b2` · 14.40’tan 35 dakika sonrası 15.15. | `zaman-c1` · 11.55’te başlayan 65 dakikalık işlem 13.00’te biter. `zaman-c2` · 16.35’ten 40 dakika sonrası 17.15. |
+| Verilen işlem sırasından tek bir öncelik çıkarır | `sira-a1` · Başvurular alınır, kontrol edilir, kayda girer. Kayıttan hemen önce kontrol gelir. `sira-a2` · Belge sayılır, ayrılır, kutulanır. Sayımdan hemen sonra ayırma gelir. | `sira-b1` · Evrak sıralanır, taranır, arşivlenir. Arşivden hemen önce tarama gelir. `sira-b2` · Notlar okunur, sınıflandırılır, dosyalanır. Okumadan hemen sonra sınıflandırma gelir. | `sira-c1` · Form doldurulur, doğrulanır, teslim edilir. Teslimden hemen önce doğrulama gelir. `sira-c2` · Liste alınır, karşılaştırılır, onaylanır. Alımdan hemen sonra karşılaştırma gelir. |
+
+Formlarda ayrı maddeler ve ortak kazanım kodu, önceden tanımlı puanlama, boş cevapların paydada kalması ve uygulama esnasında cevap anahtarının gösterilmemesi aranır. Uygun zaman pencereleri T+7 için 6–8 gün, T+21 için 19–23 gündür. Kaçırılan ölçüm eksik olarak kaydedilir. Tamamlayanlar ile tüm atanmış adayların sayıları ayrı gösterilir. Başlangıçtan T+21’e mutlak yüzde puan farkı için %95 güven aralığı, aday sayısı, eksik sayısı ve form/sürüm dağılımı raporlanır.
+
+## Veri ve yayın kararı
+
+Pilot verisinde rastgele araştırma kodu, kol, zaman noktası, madde/kazanım kodu, form/sürüm, doğru/yanlış/boş ve isteğe bağlı süre aralığı tutulur. İsim, e-posta, serbest metin, kimlik, IP ve cihaz parmak izi araştırma veri setinden çıkarılır. Ulaşım veya geri çekme için gereken iletişim bağlantısı varsa ayrı yetkili listesinde tutulur. Ham pilot verisi için başlangıç saklama önerisi 90 gün, özet veri için 12 aydır. Hukuki dayanak ve saklama süresi katılımcıya sunulmadan önce proje sorumlusu tarafından onaylanır.
+
+Yayın öncesi ölçüm maddeleri çift incelemeden, en az %75 T+21 tamamlama hedefinden ve önceden kaydedilen eksik veri analizinden geçer. Eğitim etkisi açıklaması için yeterli örnekle yürütülmüş gerçek ölçüm ve bağımsız onay gerekir. Mevcut Gelişim ekranı bu ölçümü açık durumda gösterir.

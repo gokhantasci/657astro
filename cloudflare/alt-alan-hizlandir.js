@@ -29,6 +29,7 @@ function hedef(host, yol) {
   if (yol === '/robots.txt') return app + '/robots.txt';
 
   if (host === 'gys.657.com.tr') {
+    if (/^\/dosyalar\/gys-[^/]+\.pdf$/i.test(yol)) return yol;
     if (yol.startsWith('/konu/') || yol.startsWith('/soru/') || yol.startsWith('/sinav/')) return app + yol;
     if (GYS_DIZIN.test(yol)) return app + yol;
   } else {
@@ -96,11 +97,16 @@ export default {
     const hedefUrl = new URL(yol, 'https://657.com.tr');
     hedefUrl.search = url.search;
 
-    const sure = onbellekSuresi(yol);
+    const gys = url.hostname === 'gys.657.com.tr';
+    const canliSurum = gys && yol === '/veri/gys-etkin-surum.json';
+    const aralik = req.headers.get('range');
+    const sure = canliSurum || aralik ? 0 : onbellekSuresi(yol);
     // Önbellek anahtarı alt alan adı URL'sidir: 657.com.tr için tanımlı Cache Rule
     // #9 ("HTML ve canlı veri — her istekte güncel") bu hostta cache:false veriyor,
     // bu yüzden 657.com.tr anahtarıyla yapılan put sessizce yok sayılıyor.
-    const anahtar = new Request(new URL(url.pathname, url.origin).href, { method: 'GET' });
+    const anahtarUrl = new URL(url.pathname, url.origin);
+    if (gys && yol.startsWith('/veri/gys-')) anahtarUrl.search = url.search;
+    const anahtar = new Request(anahtarUrl.href, { method: 'GET' });
     let yanit = sure ? await caches.default.match(anahtar) : undefined;
     let durum = 'HIT';
 
@@ -111,8 +117,10 @@ export default {
           headers: {
             accept: req.headers.get('accept') || '*/*',
             'accept-language': req.headers.get('accept-language') || 'tr',
+            ...(aralik && { Range: aralik }),
           },
           redirect: 'manual',
+          ...(canliSurum && { cache: 'no-store', cf: { cacheTtl: 0 } }),
         });
         yanit = temizle(ham, url, uygulamaKok);
       } catch {
@@ -126,8 +134,17 @@ export default {
     }
 
     const b = new Headers(yanit.headers);
-    if (sure === 60) b.set('cache-control', 'public, max-age=0, must-revalidate');
+    if (canliSurum || (gys && yanit.status >= 400)) b.set('cache-control', 'no-store');
+    else if (sure === 60) b.set('cache-control', 'public, max-age=0, must-revalidate');
     else if (sure > 60) b.set('cache-control', `public, max-age=${sure}`);
+    if (gys) {
+      b.set('x-content-type-options', 'nosniff');
+      b.set('referrer-policy', 'strict-origin-when-cross-origin');
+      b.set('x-frame-options', 'DENY');
+      if ((b.get('content-type') || '').includes('text/html') && !b.has('content-security-policy')) {
+        b.set('content-security-policy', "frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+      }
+    }
     b.set('x-alt-alan', durum);
     return new Response(yanit.body, { status: yanit.status, statusText: yanit.statusText, headers: b });
   },

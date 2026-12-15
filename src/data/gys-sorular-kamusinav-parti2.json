@@ -374,7 +374,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "İşyeri dışındaki uzman kişi ve kuruluşlardan hizmet alınması, işverenin sorumluluklarını ortadan kaldırmaz. Çalışanların iş sağlığı ve güvenliği alanındaki yükümlülükleri, işverenin sorumluluklarını etkilemez. İşveren, iş sağlığı ve güvenliği tedbirlerinin maliyetini çalışanlara yansıtamaz.",
-    "soru": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu’nun 4’üncü maddesinde işverenin çalışanların işle ilgili sağlık ve güvenliğini sağlama yükümlülüğü düzenlenmiştir.\n**Buna göre işverenin genel yükümlülükleriyle ilgili aşağıdaki ifadelerden hangisi doğrudur?**",
+    "soru": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu’nun 4. maddesine göre işverenin genel yükümlülükleri hakkında aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "İşyeri dışındaki uzman kişi ve kuruluşlardan hizmet alınması, işverenin sorumluluklarını ortadan kaldırmaz",
       "Çalışanların iş sağlığı ve güvenliği alanındaki yükümlülükleri, işverenin sorumluluklarını etkilemez",
@@ -382,11 +382,11 @@
       "İşveren, çalışana görev verirken çalışanın sağlık ve güvenlik yönünden işe uygunluğunu göz önüne alır"
     ],
     "yanlis": [
-      "Ortak sağlık ve güvenlik biriminden hizmet alınması hâlinde işverenin hukuki sorumluluğu hizmet alınan birime devredilir",
-      "Kişisel koruyucu donanımların maliyeti iş sözleşmesiyle çalışanların ücretinden kesilebilir",
-      "Çalışanların kendi kusurlarıyla yükümlülüklerini ihlal etmesi işverenin denetim sorumluluğunu ortadan kaldırır",
-      "Risk değerlendirmesi tehlikeli ve çok tehlikeli işyerlerinde zorunlu olup az tehlikeli işyerlerinde isteğe bağlıdır",
-      "İşveren iş kazası meydana geldikten sonra tedbirlerin değişen şartlara uygun hâle getirilmesi için çalışma yapar"
+      "Risk değerlendirmesi yapma yükümlülüğü yalnız tehlikeli ve çok tehlikeli işyerleri için geçerlidir.",
+      "Mesleki riskleri önleme yükümlülüğü, işyerinde ilk iş kazasının meydana gelmesiyle başlar.",
+      "İşveren tedbirlerin uygulanmasını izleme görevini yalnızca çalışan temsilcisine bırakabilir.",
+      "İşyerinde belirlenen uygunsuzlukların giderilmesi için iş müfettişinin yazılı bildirimi zorunludur.",
+      "İş sağlığı ve güvenliği tedbirlerini değişen şartlara uyarlamak sadece işyeri hekiminin yükümlülüğüdür."
     ],
     "aciklama": "6331 sayılı Kanun m. 4 uyarınca işveren; risk değerlendirmesi yapar/yaptırır, tedbirlere uyulup uyulmadığını izler ve denetler, çalışanın işe uygunluğunu gözetir. Dışarıdan uzman hizmet alınması ve çalışanların yükümlülükleri işverenin sorumluluğunu etkilemez; İSG tedbirlerinin maliyeti çalışanlara yansıtılamaz.",
     "guven": 91
@@ -811,8 +811,10 @@
       "5018 sayılı Kanunda tanımlanan mahallî idareler",
       "Kamu iktisadi teşebbüsleri ile bunların bağlı ortaklıkları"
     ],
-    "aciklama": "7201 sayılı Kanun m. 7/a gereğince; tüm özel hukuk tüzel kişileri, noterler, baro levhasına yazılı avukatlar, sicile kayıtlı arabulucular ve bilirkişiler, mahallî idareler, KİT'ler ve kamu idarelerine e-tebligat zorunludur. Kapsam dışındaki gerçek kişiler ancak kendi talepleri hâlinde e-tebligat adresi alırlar.",
-    "guven": 98
+    "aciklama": "7201 sayılı Kanun m. 7/a’nın ikinci fıkrasındaki talep şartı, ilk fıkranın dışında kalan kişilere uygulanır. Seçeneklerden biri bu sınırı belirtmediği ve başka bir seçeneği kapsadığı için soru karantinadadır.",
+    "guven": 98,
+    "pasif": true,
+    "pasifNeden": "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz"
   },
   {
     "id": "ks-p2-023",

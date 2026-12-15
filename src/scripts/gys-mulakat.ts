@@ -2,7 +2,18 @@ import { karistir } from '../lib/gys-motor';
 import { mulakatSoruKimligi } from '../lib/gys-calisma';
 import { kartDestesiKur, type DesteKarti } from './gys-kart-destesi';
 
-type MulakatKaydi = { id: string; s: string; c: string; m: number };
+type MulakatKaydi = { id: string; s: string; c: string; m: number; k?: string[]; y?: string[] };
+
+let mulakatIstegi: Promise<MulakatKaydi[]> | undefined;
+export function mulakatKayitlariniAl(): Promise<MulakatKaydi[]> {
+  return mulakatIstegi ??= fetch('/veri/gys-mulakat.json', { signal: AbortSignal.timeout(10000) }).then((r) => {
+    if (!r.ok) throw Error(`HTTP ${r.status}`);
+    return r.json() as Promise<MulakatKaydi[]>;
+  }).catch((hata) => {
+    mulakatIstegi = undefined;
+    throw hata;
+  });
+}
 
 const STORE_KEY = '657:gys-mulakat-durum:v1';
 
@@ -81,9 +92,7 @@ export function mulakatPaneliniBagla(root: HTMLElement, secenek: { degerlendir?:
     yukleniyor = true;
     if (elListe) elListe.innerHTML = '<p class="gys-ipucu">Mülakat soruları yükleniyor…</p>';
     try {
-      const r = await fetch('/veri/gys-mulakat.json', { cache: 'force-cache', signal: AbortSignal.timeout(10000) });
-      if (!r.ok) throw Error();
-      veriler = (await r.json()) as MulakatKaydi[];
+      veriler = await mulakatKayitlariniAl();
       kaydet();
       ciz();
     } catch {

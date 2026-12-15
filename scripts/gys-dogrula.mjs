@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { GYS_SEVIYELERI, gysAciklamaYerTutucuMu, tebligatYonetmeligiYanlisKaynakMi } from '../src/lib/gys-soru-kalite.mjs';
 import path from 'node:path';
 
 const rootDir = path.resolve(import.meta.dirname, '..');
@@ -62,6 +63,7 @@ for (const s of sorular) {
   if (!s.bolum) hatalar.push(`${s.id}: missing bolum`);
   if (!s.tur || !GECERLI_TURLER.has(s.tur)) hatalar.push(`${s.id}: missing or invalid tur "${s.tur}"`);
   if (!s.surum) hatalar.push(`${s.id}: missing surum`);
+  if (!GYS_SEVIYELERI.has(s.seviye)) hatalar.push(`${s.id}: invalid question difficulty`);
   if (!Array.isArray(s.dogru) || s.dogru.length < 1) hatalar.push(`${s.id}: need at least 1 dogru`);
   if (!Array.isArray(s.yanlis) || s.yanlis.length < 4) hatalar.push(`${s.id}: need at least 4 yanlis (got ${s.yanlis?.length})`);
   const kok = normalize(s.soru);
@@ -89,6 +91,8 @@ for (const s of sorular) {
     if (dogruNorm.has(secenekAnahtari(y))) hatalar.push(`${s.id}: option appears in both dogru and yanlis`);
   }
   if (!s.kaynak || !s.aciklama) hatalar.push(`${s.id}: missing kaynak or aciklama`);
+  if (gysAciklamaYerTutucuMu(s.aciklama)) hatalar.push(`${s.id}: editorial placeholder in aciklama`);
+  if (tebligatYonetmeligiYanlisKaynakMi(s)) hatalar.push(`${s.id}: regulation stem has a 7201 law citation`);
   if (typeof s.guven === 'number' && s.guven < 85) hatalar.push(`${s.id}: active question has guven < 85`);
 }
 

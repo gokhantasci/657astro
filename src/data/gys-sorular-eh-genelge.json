@@ -211,20 +211,20 @@
     "bolum": "genelge:hukuk-uyap",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
     "soru": "**Adalet Bakanlığının 176 sayılı Adli Görüşme Odaları konulu Genelgesine göre, mağdurun yeniden dinlenmesine gerek bulunmamasını destekleyen durumlardan biri hangisidir?**",
     "dogru": [
-      "Mevcut beyanın kamera kaydı, biyolojik bulgu veya ikrarla desteklenmesi"
+      "Mevcut ÇİM veya AGO beyanının kamera kaydı, biyolojik delil ya da ikrar gibi başka delillerle yeterince desteklenmesi"
     ],
     "yanlis": [
-      "Dosyada hiçbir başka delil bulunmaması (Genelge hükmüne aykırı seçenek)",
+      "Dosyada hiçbir başka delil bulunmaması",
       "Mağdurun yeniden dinlenmek istemesi",
       "İlk beyanın hiç alınmamış olması",
       "Savcının dosyayı hiç incelememiş olması"
     ],
-    "aciklama": "Kaynak: 176 sayılı Adli Görüşme Odaları Genelgesi — 6.\nHükmün özü: Talimat 6 zorunluluk yoksa veya beyan diğer delillerle yeterince desteklenmişse mevcut beyanla yetinilmesini öngörür.\nDoğru cevabın gerekçesi: Doğru seçenek Genelgedeki kişi, görevli, ortam, işlem veya AGO/ÇİM ayrımını değiştirmeden yansıtır.\nAklında kalsın: Destekli beyan + zorunluluk yok = tekrar yok.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
+    "aciklama": "6. bent, önceki ÇİM veya AGO kayıtlarının öncelikle değerlendirilmesini ister. Maddi gerçeğe ulaşmak için tekrar zorunlu değilse veya önceki beyan diğer delillerle yeterince destekleniyorsa mevcut kayıtla yetinilebilir.",
     "guven": 90,
     "madde": "176 sayılı Adli Görüşme Odaları Genelgesi, Talimat 6",
     "mevzuatAlinti": "6-ÇİM veya AGO'da soruşturma aşamasında alınan ifade kayıtlarının öncelikle değerlendirilmesi, maddi gerçeğin ortaya çıkarılması açısından zorunluluk bulunmayan hallerde ya da alınan ifade ve beyanların diğer delillerle (kamera/ses kaydı, biyolojik delil, swap, parmak izi, ikrar vs.) yeterince desteklenmesi durumunda mağdurun ÇİM veya AGO'da alınan beyanıyla yetinilmesi hususunda hassasiyet gösterilmesi,"
@@ -1142,12 +1142,12 @@
     "bolum": "genelge:hukuk-uyap",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
-    "soru": "**Adalet Bakanlığının 176 sayılı Adli Görüşme Odaları konulu Genelgesine göre, aGO'nun diğer mağdurlarda kullanımı ile Hukuk muhakemesinde tanık çocuk bakımından aşağıdaki eşleştirmelerden hangisi doğrudur?**",
+    "soru": "**Adalet Bakanlığının 176 sayılı Adli Görüşme Odaları konulu Genelgesine göre, AGO'nun diğer mağdurlarda kullanımı ile Hukuk muhakemesinde tanık çocuk bakımından aşağıdaki eşleştirmelerden hangisi doğrudur?**",
     "dogru": [
-      "AGO'nun diğer mağdurlarda kullanımı: Sadece çocuk ifadeleriyle sınırlı olmayıp özel ortam ihtiyacı bulunan diğer suç mağdurlarında da kullanılmalıdır / Hukuk muhakemesinde tanık çocuk: Hukuk muhakemesinde çocukların duruşma sırasında tanık olarak beyanlarının alınmasında"
+      "Diğer suç mağdurları: Özel ortam ihtiyacı veya şüpheli ya da sanıkla yüz yüze gelmeme gereği bulunduğunda kullanılır. / Hukuk muhakemesinde çocuk tanık: Duruşmada beyanı alınırken kullanılabilir."
     ],
     "yanlis": [
       "AGO'nun diğer mağdurlarda kullanımı: Yalnız 12 yaş altı çocuklarla sınırlıdır / Hukuk muhakemesinde tanık çocuk: Hukuk muhakemesinde çocukların duruşma sırasında tanık olarak beyanlarının alınmasında",
@@ -1155,7 +1155,7 @@
       "AGO'nun diğer mağdurlarda kullanımı: Sadece çocuk ifadeleriyle sınırlı olmayıp özel ortam ihtiyacı bulunan diğer suç mağdurlarında da kullanılmalıdır / Hukuk muhakemesinde tanık çocuk: Yalnız ticari defter incelemesinde",
       "AGO'nun diğer mağdurlarda kullanımı: Sadece TCK 103 mağdurlarına özgüdür / Hukuk muhakemesinde tanık çocuk: Sadece bilirkişi yemininde"
     ],
-    "aciklama": "Kaynak: 176 sayılı Adli Görüşme Odaları Genelgesi — 2.\nHükmün özü: Talimat 2 AGO'nun çocuklarla sınırlı olmadığını ve diğer uygun suç mağdurlarında da kullanılacağını belirtir.\nDoğru cevabın gerekçesi: Doğru seçenek Genelgedeki kişi, görevli, ortam, işlem veya AGO/ÇİM ayrımını değiştirmeden yansıtır.\nAklında kalsın: Talimat 2 = çocukla sınırlı değil.\nSoru tekniği: Karşılaştırma / eşleştirme | Zorluk: Zor",
+    "aciklama": "2. bent, şartları karşılayan çocuk dışındaki suç mağdurlarına da AGO kullanımını öngörür. 10. bent, hukuk muhakemesinde çocuğun tanık sıfatıyla beyanı için kullanıma imkân tanır.",
     "guven": 87,
     "madde": "176 sayılı Adli Görüşme Odaları Genelgesi, Talimat 2",
     "mevzuatAlinti": "2-AGO'nun sadece çocuk ifadelerinde değil, şüpheli veya sanık ile yüz yüze gelmemesi ya da beyanının özel ortamda alınması gerektiği değerlendirilen diğer suç mağdurlarının beyanlarının alınmasında da kullanılması,"
@@ -6256,27 +6256,27 @@
     "bolum": "genelge:hukuk-uyap",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
-    "soru": "154/2 sayılı Genelgeye göre kimlik ve adres bilgilerinin korunması hakkında hangileri doğrudur?",
+    "soru": "10.01.2023 tarihli 154/2 sayılı Genelgeye göre hakkında tedbir kararı verilen kişilerin kimlik ve adres bilgilerinin korunmasına ilişkin hangi ifade doğrudur?",
     "dogru": [
       "Hayatî tehlike ve diğer tedbirlerin yetersizliği hâlinde kimlik ve ilgili bilgi-belgelerin değiştirilmesi mahkemeden talep edilebilir",
       "Kimlik değişikliği ilgilinin aydınlatılmış rızasına bağlıdır",
       "Kimlik değişikliğine ilişkin işlemlerde gizlilik korunur",
-      "Gizlilik kararında tebligat adresi olarak ŞÖNİM gösterilebilir",
-      "Güncel adres ve iletişim bilgileri gizliliği ihlal etmeyecek biçimde UYAP’a kaydedilir",
-      "Gizlilik kararı gerekli kurumlara usulüne uygun iletilir"
+      "Gizlilik kararı verilen kişi için tebligat adresi ŞÖNİM olarak belirlenir.",
+      "Güncel adres ve iletişim bilgileri, gizlilik ihlal edilmeden UYAP’a kaydedilir ve ŞÖNİM ile kollukla paylaşılır.",
+      "Gizlilik kararı, ilgili nüfus müdürlüğüne gönderilmek üzere ŞÖNİM’e iletilir."
     ],
     "yanlis": [
-      "Kimlik değişikliği ilgilinin rızası olmadan otomatik yapılır",
-      "Adres bilgileri herkese açıklanır",
-      "Gizlilik kararı UYAP’a işlenmez",
-      "Tebligat adresi sosyal medyada yayımlanır",
-      "ŞÖNİM hiçbir durumda tebligat adresi olamaz",
-      "Kimlik değişikliğini belediye tek başına yapar"
+      "Hakkında koruma tedbiri verilen kişinin kimliği, aydınlatılmış rızası aranmadan değiştirilir.",
+      "Gizlilik kararı nüfus müdürlüğüne kolluk üzerinden iletilir.",
+      "Gizlilik kararı verilen kişinin güncel iletişim bilgileri UYAP’a kaydedilmez.",
+      "Gizlilik kararıyla belirlenen tebligat adresi, kişinin son bilinen yerleşim yeridir.",
+      "Hayatî tehlike koşulu bulunmasa da kimlik değişikliği nüfus müdürlüğünden istenebilir.",
+      "Kimlik bilgileri değişikliği için ŞÖNİM tek başına karar verir."
     ],
-    "aciklama": "<b>Kaynak:</b> Adalet Bakanlığının 10.01.2023 tarihli 154/2 sayılı “Aile İçi ve Kadına Karşı Şiddetin Önlenmesi” Genelgesi — resmî PDF.<br><b>Hükmün özü:</b> Doğru seçenekler risk değerlendirmesi, koruma, gizlilik, tedbirin uygulanması ve ihlalin takibi kurallarını birlikte yansıtır.<br><b>Doğru cevabın gerekçesi:</b> Yanlış seçenekler 6284 sayılı Kanunun ve Genelgenin koruyucu yaklaşımına aykırıdır.<br><b>Aklında kalsın:</b> Risk değerlendir, koru, gizliliği sağla, tedbiri ve ihlali izle.<br><b>Soru tekniği:</b> Çoklu seçim | <b>Zorluk:</b> Zor",
+    "aciklama": "11. bent kimlik değişikliğinde hayati tehlike, tedbirlerin yetersizliği, aydınlatılmış rıza ve gizliliği ele alır. 22. bent tebligat adresi, UYAP kaydı ve bildirimin nasıl yapılacağını düzenler.",
     "guven": 100,
     "pasif": false,
     "madde": "Adalet Bakanlığı 154/2 sayılı Genelge (10.01.2023)",
@@ -19692,7 +19692,7 @@
     "bolum": "bigm:genelgeler",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama-resmi-genelge",
     "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/124-1.pdf",
     "soru": "**Adalet Bakanlığı Bilgi İşlem Dairesi Başkanlığının 10.11.2011 tarihli ve 124/1 sayılı UYAP Uygulamaları Genelgesi’ne göre, e-imzalı belge ile elle imzalı belge çelişkisi ile ilgili aşağıdakilerden hangisi __yanlıştır?__**",
@@ -19705,7 +19705,7 @@
       "Genelge, 5070 sayılı Kanunun 5 inci maddesine dayanarak güvenli elektronik imzanın elle atılan imza ile aynı hukukî sonucu doğurduğunu belirtir.",
       "UYAP ortamında düzenlenen her türlü belge ve karar güvenli elektronik imza ile imzalanmalıdır."
     ],
-    "aciklama": "Kaynak: 124/1 sayılı UYAP Uygulamaları Genelgesi — 12.\nHükmün özü: 6100 sayılı HMK'nın 205 inci maddesi uyarınca güvenli elektronik imzalı belgeye itibar edilir.\nDoğru cevabın gerekçesi: Genelgedeki doğru hüküm şudur: 6100 sayılı HMK'nın 205 inci maddesi uyarınca güvenli elektronik imzalı belgeye itibar edilir. Soru yanlış ifadeyi istediği için doğru cevap “Elle imzalı belgeye”tir.\nAklında kalsın: E-imza vs ıslak imza çelişkisi = e-imzalı belge.\nSoru tekniği: Olumsuz hüküm / istisna | Zorluk: Zor",
+    "aciklama": "124/1 sayılı Genelge’nin 12. bendine göre UYAP’taki güvenli elektronik imzalı belge ile aynı konudaki elle imzalı belge çelişirse, HMK m. 205 uyarınca güvenli elektronik imzalı belge esas alınır. Bu yüzden her durumda elle imzalı belgenin esas alınacağını söyleyen ifade yanlıştır.",
     "guven": 90,
     "madde": "124/1 sayılı Genelge, talimat 12",
     "mevzuatUrl": "https://rayp.adalet.gov.tr/Resimler/pdf/124-1.pdf",
@@ -24553,20 +24553,20 @@
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
-    "soru": "**Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığının 06.03.2007 tarihli ve 128/1 sayılı \"Arşiv Hizmetleri\" konulu Genelgesine göre, Merkezdeki birimler için ortak — İhale ve sözleşmelerle ilgili yazışmalar için öngörülen saklama süresi ve işlem kuralı aşağıdakilerden hangisidir?**",
+    "soru": "128/1 sayılı Arşiv Hizmetleri Genelgesi’nin ekindeki Tespit ve Değerlendirme Formuna göre, merkez birimlerindeki ihale ve sözleşme yazışmaları hangi sürelerle saklanır ve ardından hangi işlem yapılır?",
     "dogru": [
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir"
+      "birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir"
     ],
     "yanlis": [
-      "birim/ünite arşivinde 10 yıl; kurum/birim arşivinde 5 yıl; Ayıklama ve imha komisyonunca değerlendirilir",
-      "birim/ünite arşivinde 1 yıl; kurum/birim arşivinde 5 yıl; Ayıklama ve imha komisyonunca değerlendirilir",
-      "birim/ünite arşivinde 2 yıl; kurum/birim arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir",
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilmez"
+      "birim arşivinde 10 yıl; kurum arşivinde 5 yıl; Ayıklama ve imha komisyonunca değerlendirilir",
+      "birim arşivinde 1 yıl; kurum arşivinde 5 yıl; Ayıklama ve imha komisyonunca değerlendirilir",
+      "birim arşivinde 2 yıl; kurum arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir",
+      "birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilmez"
     ],
-    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Merkezdeki birimler için ortak — İhale ve sözleşmelerle ilgili yazışmalar).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Merkezdeki birimler için ortak bölümünde İhale ve sözleşmelerle ilgili yazışmalar: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir.\nDoğru cevabın gerekçesi: Merkezdeki birimler için ortak bölümünde İhale ve sözleşmelerle ilgili yazışmalar: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir. Bu nedenle doğru cevap kaynak hükmü aynen karşılayan seçenektir.\nAklında kalsın: İhale ve sözleşmelerle ilgili yazışmalar: 5 yıl / 10 yıl.\nSoru tekniği: Doğrudan hüküm | Zorluk: Zor",
+    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Merkezdeki birimler için ortak — İhale ve sözleşmelerle ilgili yazışmalar).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Merkezdeki birimler için ortak bölümünde İhale ve sözleşmelerle ilgili yazışmalar: birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir.\nDoğru cevabın gerekçesi: Merkezdeki birimler için ortak bölümünde İhale ve sözleşmelerle ilgili yazışmalar: birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir. Bu nedenle doğru cevap kaynak hükmü aynen karşılayan seçenektir.\nAklında kalsın: İhale ve sözleşmelerle ilgili yazışmalar: 5 yıl / 10 yıl.\nSoru tekniği: Doğrudan hüküm | Zorluk: Zor",
     "guven": 90,
     "madde": "Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığı 128/1 sayılı Arşiv Hizmetleri Genelgesi (06.03.2007), Ek Tespit ve Değerlendirme Formu (İhale ve sözleşmelerle ilgili yazışmalar)",
-    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — İhale ve sözleşmelerle ilgili yazışmalar: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir."
+    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — İhale ve sözleşmelerle ilgili yazışmalar: birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Ayıklama ve imha komisyonunca değerlendirilir."
   },
   {
     "id": "eh-adl-gen128-1-ckkstd40-0007",
@@ -25070,10 +25070,12 @@
       "birim/ünite arşivinde 10 yıl; kurum/birim arşivinde 5 yıl; Biriminde saklanır",
       "birim/ünite arşivinde Süresiz; kurum/birim arşivinde -; Devlet Arşivine gönderilmez"
     ],
-    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Ceza infaz kurumları ve tutukevleri — Hükümlü defteri).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Ceza infaz kurumları ve tutukevleri bölümünde Hükümlü defteri: birim/ünite arşivinde Süresiz; kurum/birim arşivinde -; Biriminde saklanır.\nDoğru cevabın gerekçesi: Ceza infaz kurumları ve tutukevleri bölümünde Hükümlü defteri: birim/ünite arşivinde Süresiz; kurum/birim arşivinde -; Biriminde saklanır. Bu nedenle doğru cevap kaynak hükmü aynen karşılayan seçenektir.\nAklında kalsın: Hükümlü defteri: Süresiz / -.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
+    "aciklama": "06.03.2007 tarihli 128/1 sayılı Genelgenin ek cetvelinde hükümlü defterinin saklama süresi birleşik hücrede süresizdir. İşlem kuralı biriminde saklanmasıdır. Seçenekler bu satırı hatalı ayırdığı için soru karantinadadır.",
     "guven": 90,
     "madde": "Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığı 128/1 sayılı Arşiv Hizmetleri Genelgesi (06.03.2007), Ek Tespit ve Değerlendirme Formu (Hükümlü defteri)",
-    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — Hükümlü defteri: birim/ünite arşivinde Süresiz; kurum/birim arşivinde -; Biriminde saklanır."
+    "mevzuatAlinti": "Hükümlü defteri: Süresiz. Biriminde saklanır.",
+    "pasif": true,
+    "pasifNeden": "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre"
   },
   {
     "id": "eh-adl-gen128-1-ckkstd40-0027",
@@ -25898,20 +25900,20 @@
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
-    "soru": "**Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığının 06.03.2007 tarihli ve 128/1 sayılı \"Arşiv Hizmetleri\" konulu Genelgesine göre, Ceza ve Tevkifevleri Genel Müdürlüğü — Bakan Onayları için öngörülen saklama süresi ve işlem kuralı aşağıdakilerden hangisidir?**",
+    "soru": "128/1 sayılı Arşiv Hizmetleri Genelgesi’nin ekindeki Tespit ve Değerlendirme Formuna göre Ceza ve Tevkifevleri Genel Müdürlüğü Çocuk Gözetim Eğitim ve İyileştirme İşleri Şube Müdürlüğünün bakan onayları hangi sürelerle saklanır ve ardından hangi işlem yapılır?",
     "dogru": [
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilir"
+      "birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilir"
     ],
     "yanlis": [
-      "birim/ünite arşivinde 2 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilir",
-      "birim/ünite arşivinde 10 yıl; kurum/birim arşivinde 5 yıl; Devlet Arşivine gönderilir",
-      "birim/ünite arşivinde 1 yıl; kurum/birim arşivinde 5 yıl; Devlet Arşivine gönderilir",
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilmez"
+      "birim arşivinde 2 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilir",
+      "birim arşivinde 10 yıl; kurum arşivinde 5 yıl; Devlet Arşivine gönderilir",
+      "birim arşivinde 1 yıl; kurum arşivinde 5 yıl; Devlet Arşivine gönderilir",
+      "birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilmez"
     ],
-    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Ceza ve Tevkifevleri Genel Müdürlüğü — Bakan Onayları).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Ceza ve Tevkifevleri Genel Müdürlüğü bölümünde Bakan Onayları: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilir.\nDoğru cevabın gerekçesi: Ceza ve Tevkifevleri Genel Müdürlüğü bölümünde Bakan Onayları: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilir. Bu nedenle doğru cevap kaynak hükmü aynen karşılayan seçenektir.\nAklında kalsın: Bakan Onayları: 5 yıl / 10 yıl.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
+    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Ceza ve Tevkifevleri Genel Müdürlüğü — Bakan Onayları).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Ceza ve Tevkifevleri Genel Müdürlüğü bölümünde Bakan Onayları: birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilir.\nDoğru cevabın gerekçesi: Ceza ve Tevkifevleri Genel Müdürlüğü bölümünde Bakan Onayları: birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilir. Bu nedenle doğru cevap kaynak hükmü aynen karşılayan seçenektir.\nAklında kalsın: Bakan Onayları: 5 yıl / 10 yıl.\nSoru tekniği: Doğrudan hüküm | Zorluk: Orta",
     "guven": 90,
     "madde": "Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığı 128/1 sayılı Arşiv Hizmetleri Genelgesi (06.03.2007), Ek Tespit ve Değerlendirme Formu (Bakan Onayları)",
-    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — Bakan Onayları: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Devlet Arşivine gönderilir."
+    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — Bakan Onayları: birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Devlet Arşivine gönderilir."
   },
   {
     "id": "eh-adl-gen128-1-ckkstd40-0060",
@@ -26369,18 +26371,18 @@
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
     "soru": "**Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığının 06.03.2007 tarihli ve 128/1 sayılı \"Arşiv Hizmetleri\" konulu Genelgesi ekindeki Tespit ve Değerlendirme Formuna göre, \"Avukatların Bakanlık şahsi sicil dosyaları\" için öngörülen saklama süresi ve işlem kuralı aşağıdakilerden hangisidir?**",
     "dogru": [
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir"
+      "birim arşivinde 5 yıl; kurum arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir"
     ],
     "yanlis": [
-      "birim/ünite arşivinde 96 yıl; kurum/birim arşivinde 5 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir",
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 10 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir",
-      "birim/ünite arşivinde 10 yıl; kurum/birim arşivinde 5 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir",
-      "birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 96 yıl; Devlet Arşivine gönderilmez"
+      "birim arşivinde 96 yıl; kurum arşivinde 5 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir",
+      "birim arşivinde 5 yıl; kurum arşivinde 10 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir",
+      "birim arşivinde 10 yıl; kurum arşivinde 5 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir",
+      "birim arşivinde 5 yıl; kurum arşivinde 96 yıl; Devlet Arşivine gönderilmez"
     ],
-    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Hukuk İşleri Genel Müdürlüğü — Avukatların Bakanlık şahsi sicil dosyaları).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Hukuk İşleri Genel Müdürlüğü bölümünde Avukatların Bakanlık şahsi sicil dosyaları: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir.\nDoğru cevabın gerekçesi: 128/1 sayılı Genelgedeki doğru hüküm şudur: Hukuk İşleri Genel Müdürlüğü bölümünde Avukatların Bakanlık şahsi sicil dosyaları: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir.\nAklında kalsın: Avukatların Bakanlık şahsi sicil dosyaları: 5 yıl / 96 yıl.\nSoru tekniği: Hangisi doğrudur? | Zorluk: Zor",
+    "aciklama": "Kaynak: 128/1 sayılı Arşiv Hizmetleri Genelgesi — Ek Tespit ve Değerlendirme Formu (Hukuk İşleri Genel Müdürlüğü — Avukatların Bakanlık şahsi sicil dosyaları).\nGüncellik notu: 128/2 sayılı Genelge ile yürürlükten kaldırılan eski Bölge İdare/İdare/Vergi Mahkemeleri cetvel satırları bu havuza alınmamıştır.\nHükmün özü: Hukuk İşleri Genel Müdürlüğü bölümünde Avukatların Bakanlık şahsi sicil dosyaları: birim arşivinde 5 yıl; kurum arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir.\nDoğru cevabın gerekçesi: 128/1 sayılı Genelgedeki doğru hüküm şudur: Hukuk İşleri Genel Müdürlüğü bölümünde Avukatların Bakanlık şahsi sicil dosyaları: birim arşivinde 5 yıl; kurum arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir.\nAklında kalsın: Avukatların Bakanlık şahsi sicil dosyaları: 5 yıl / 96 yıl.\nSoru tekniği: Hangisi doğrudur? | Zorluk: Zor",
     "guven": 90,
     "madde": "Adalet Bakanlığı İdarî ve Malî İşler Dairesi Başkanlığı 128/1 sayılı Arşiv Hizmetleri Genelgesi (06.03.2007), Ek Tespit ve Değerlendirme Formu (Avukatların Bakanlık şahsi sicil dosyaları)",
-    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — Avukatların Bakanlık şahsi sicil dosyaları: birim/ünite arşivinde 5 yıl; kurum/birim arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir."
+    "mevzuatAlinti": "128/1 sayılı Genelge Ek Tespit ve Değerlendirme Formu — Avukatların Bakanlık şahsi sicil dosyaları: birim arşivinde 5 yıl; kurum arşivinde 96 yıl; Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir."
   },
   {
     "id": "eh-adl-gen128-1-ckkstd40-0078",
@@ -30498,11 +30500,11 @@
     "bolum": "genelge:hukuk-uyap",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "Adalet Bakanlığı 129/1 sayılı Genelge (12.10.2011)",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
-    "soru": "129/1 sayılı Genelgeye göre resmî taşıtların mevzuata uygun kullanımını bizzat izlemekle sorumlu makamlar hangileridir?",
+    "soru": "12.10.2011 tarihli 129/1 sayılı Genelgenin 7. bendine göre, aşağıdaki makamlardan hangisi Adalet Bakanlığı taşıtlarının mevzuata uygun kullanımını bizzat izlemekle görevlidir?",
     "dogru": [
       "Bölge adliye mahkemesi Cumhuriyet başsavcıları",
       "Cumhuriyet başsavcıları",
@@ -30510,14 +30512,12 @@
       "İdare ve vergi mahkemesi başkanları"
     ],
     "yanlis": [
-      "Yalnız belediye başkanı",
-      "Yalnız baro başkanı",
-      "Sadece noterlik",
-      "Özel şirket yöneticisi",
-      "Her personel ayrı ayrı",
-      "Yetkisiz üçüncü kişi"
+      "Belediye başkanları",
+      "Baro başkanları",
+      "Noterler",
+      "İl defterdarları"
     ],
-    "aciklama": "<b>Kaynak:</b> Adalet Bakanlığının 12.10.2011 tarihli 129/1 sayılı “Resmî Taşıt Kullanımı” Genelgesi — resmî PDF.<br><b>Hükmün özü:</b> Doğru seçenekler resmî metindeki görev, kayıt, takip ve yetki ayrımını birlikte yansıtır.<br><b>Doğru cevabın gerekçesi:</b> Yanlış seçenekler Genelgede bulunmayan makam veya usullerdir.<br><b>Aklında kalsın:</b> Görev ve yetkiyi ayır; işlemi kayıtla ve yetkili makamla yürüt.<br><b>Soru tekniği:</b> Çoklu seçim | <b>Zorluk:</b> Orta",
+    "aciklama": "7. bent, bizzat izleyecekler arasında Cumhuriyet başsavcıları, bölge adliye mahkemesi başsavcıları ve bölge idare, idare ve vergi mahkemesi başkanlarını sayar.",
     "guven": 100,
     "pasif": false,
     "genelgeCevapKapsami": 1,
@@ -38800,13 +38800,13 @@
     "bolum": "bigm:genelgeler",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/",
-    "soru": "125 sayılı Genelgeye göre teknik birimlerin UYAP birim sorumlusuna sunduğu raporlar hakkında hangileri doğrudur?",
+    "soru": "125 sayılı Bilgisayar ve Yan Donanımlarının Kullanılması Genelgesine göre teknik birimlerin raporlama görevlerine ilişkin hangi ifade doğrudur?",
     "dogru": [
-      "Bilgisayar ve Yan Donanımları Kullanım Talimatının uygulanması hakkında aylık rapor verilir",
-      "Yetkili servislere bildirilen arızalar ve destek talepleri hakkında haftalık rapor verilir",
+      "Bilgisayar ve Yan Donanımları Kullanım Talimatının uygulanması hakkında UYAP birim sorumlusuna aylık rapor verilir.",
+      "Yetkili servislere bildirilen arızalar ve destek talepleri hakkında UYAP birim sorumlusuna haftalık rapor verilir.",
       "Süresinde giderilmeyen arızalara ilişkin belge, teknik rapor ve tutanaklar Bilgi İşlem Dairesi Başkanlığına gönderilir"
     ],
     "yanlis": [
@@ -38817,7 +38817,7 @@
       "Raporlama yükümlülüğü yoktur",
       "Yalnız yıllık tek rapor hazırlanır"
     ],
-    "aciklama": "<b>Kaynak:</b> Adalet Bakanlığı Bilgi İşlem Dairesi Başkanlığının 09.02.2006 tarihli 125 sayılı “Teknik Birimlerin Görev, Yetki ve Sorumlulukları” Genelgesi — resmî PDF, sayfa 1.<br><b>Hükmün özü:</b> Doğru seçenekler Genelgedeki denetim, raporlama ve bildirim görevlerini birlikte yansıtır.<br><b>Doğru cevabın gerekçesi:</b> Yanlış seçenekler kaynak metinde bulunmayan makam, süre veya yöntemlerdir.<br><b>Aklında kalsın:</b> Teknik birim raporlar; UYAP birim sorumlusu denetler.<br><b>Soru tekniği:</b> Çoklu seçim | <b>Zorluk:</b> Orta",
+    "aciklama": "5. bent kullanım talimatının uygulanması hakkında aylık raporu düzenler. 8. bent yetkili servise bildirilen arızalar ve destek talepleri için haftalık raporu, zamanında giderilmeyen arızalar için ise Başkanlığa belge, teknik rapor ve tutanak gönderimini düzenler.",
     "guven": 100,
     "pasif": false,
     "madde": "Adalet Bakanlığı 125 sayılı Genelge (09.02.2006), resmî PDF s. 1",
@@ -38988,21 +38988,20 @@
     "bolum": "bigm:genelgeler",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama-resmi-genelge-ocr-dogrulamali",
     "kaynak": "https://bigm.adalet.gov.tr/Resimler/pdf/125.pdf",
-    "soru": "**125 sayılı Teknik Birimlerin Görev, Yetki ve Sorumlulukları konulu Genelgeye göre, 123 Talimatı uygulama raporu yönünden aşağıdaki işlemlerden hangisi Genelgeye uygun __değildir?__**",
+    "soru": "09.02.2006 tarihli 125 sayılı Genelgenin 5. bendine göre 123 sayılı Bilgisayar ve Yan Donanımları Kullanım Talimatının uygulanması hakkında kime, ne sıklıkla rapor verilir?",
     "dogru": [
-      "123 sayılı Talimatın uygulanması yalnız yılda bir kez Başkanlığa raporlanır."
+      "UYAP birim sorumlusuna, ayda bir"
     ],
     "yanlis": [
-      "Süresinde giderilmeyen arıza; marka, model, seri numarası, bildirim tarihi ve iletişim aracı belirtilerek belge, teknik rapor ve tutanaklarla Başkanlığa gönderilir.",
-      "Yetkili servise bildirilen arızalar ve destek talepleri hakkında UYAP birim sorumlusuna haftalık rapor verilir.",
-      "Teknik birim ayda bir faaliyet raporu hazırlar ve UYAP birim sorumlusuna veya birim amirine sunar.",
-      "Faaliyet raporunun bir örneği elektronik ortamda Başkanlığa gönderilir.",
-      "İlgili işlem Cumhuriyet başsavcılığı idari işler bürosunun yazılı onayı üzerine yılda bir kez yerine getirilir."
+      "UYAP birim sorumlusuna, haftada bir",
+      "Bilgi İşlem Dairesi Başkanlığına, yılda bir",
+      "Cumhuriyet başsavcılığı idarî işler bürosuna, ayda bir",
+      "Yetkili teknik servise, haftada bir"
     ],
-    "aciklama": "Kaynak: 125 sayılı Genelge — 123 Talimatının izlenmesi.\nHükmün özü: 123 sayılı kullanım talimatının uygulanması hakkında UYAP birim sorumlusuna aylık rapor verilir.\nDoğru cevabın gerekçesi: Kaynak hüküm şöyledir: 123 sayılı kullanım talimatının uygulanması hakkında UYAP birim sorumlusuna aylık rapor verilir.\nAklında kalsın: Talimat raporu = aylık + UYAP birim sorumlusu.\nSoru tekniği: Hangisi yanlıştır / değildir? | Zorluk: Zor",
+    "aciklama": "Kullanım talimatının uygulanması aylık olarak UYAP birim sorumlusuna rapor edilir. Yetkili servise bildirilen arıza ve destek taleplerinin haftalık raporu 8. bentte düzenlenen ayrı bir görevdir.",
     "guven": 87,
     "madde": "125 sayılı Genelge, hüküm 5",
     "mevzuatUrl": "https://bigm.adalet.gov.tr/Resimler/pdf/125.pdf",
@@ -44319,7 +44318,7 @@
     "bolum": "bigm:genelgeler",
     "seviye": "orta",
     "tur": "genelge",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama-resmi-genelge-ocr-dogrulamali",
     "kaynak": "https://bigm.adalet.gov.tr/Resimler/pdf/145.pdf",
     "soru": "**Adalet Bakanlığı Bilgi İşlem Dairesi Başkanlığının 29.07.2010 tarihli ve 145 sayılı İnternet Sitelerinin Oluşturulması Genelgesine göre, kurumsal sitelerde yayımlanacak taranmış belgelerle ilgili aşağıdakilerden hangisi doğrudur?**",
@@ -44332,21 +44331,10 @@
       "Site kapasitesinin Başkanlık limitleriyle ilgisi yoktur.",
       "Statik sayfaların .exe uzantılı hazırlanması gerekir."
     ],
-    "aciklama": "Kaynak: 145 sayılı Genelge — Bent 18-20.\nHükmün özü: Taranmış belgeler PDF’e çevrilir veya HTML’e uygun metin olarak yayımlanır.\nDoğru cevabın gerekçesi: Taranmış belgeler PDF’e çevrilir veya HTML’e uygun metin olarak yayımlanır.\nAklında kalsın: Tarama = PDF veya HTML metin.\nSoru tekniği: Hangisi doğrudur? | Zorluk: Orta",
+    "aciklama": "145 sayılı Genelge’nin 17. bendi, duyuru veya belge olarak yayımlanacak taramaların PDF’ye dönüştürülmesine veya web sayfasına uygun metin olarak konmasına izin verir.",
     "guven": 91,
-    "madde": "145 sayılı Genelge, hüküm 18",
-    "mevzuatUrl": "https://bigm.adalet.gov.tr/Resimler/pdf/145.pdf",
-    "maddeler": [
-      {
-        "kanun": "bigm",
-        "madde": "18"
-      }
-    ],
-    "mevzuatAlinti": "Adalet Bakanlig1 uzantilarin1 (adalet.gov.tr, uyap.gov.tr, justice.gov.tr,...vs.) kullanan tim sitelerin kök klasori altindan erisildigi, bu sitelerde verilen dosya, belge, resim,..vs. tim belgelerin \"URL\" yoluyla gorildugu dusinilerek, anlamll isimler verilmesi, bu dosyalarin altina gizli bilgi veya belgelerin geçici bir süre için bile olsa tasinmamasl, önceden kayitl olanlarin mutlaka temizlenmesi.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/bigm-145.json",
-    "mevzuatAlintiSurum": "2010-07-29",
-    "genelgeEslemeSkoru": 1,
-    "genelgeEslemeFarki": 1,
+    "madde": "145 sayılı Genelge, bent 17",
+    "mevzuatUrl": "https://bigm.adalet.gov.tr/Resimler/pdf/145.pdf#page=2",
     "genelgeCevapKapsami": 1
   },
   {
@@ -47241,17 +47229,17 @@
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama-resmi-genelge-ocr-dogrulamali",
     "kaynak": "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf",
-    "soru": "Adalet Bakanlığı Bilgi İşlem Dairesi Başkanlığının 14.12.2011 tarihli ve 150 sayılı Ses ve Görüntü Bilişim Sistemi (SEGBİS) Genelgesine göre, **yetkili makam önüne çıkarılamama ile ilgili aşağıdaki ifadelerden hangisi kaynak hükme __aykırıdır?__**",
+    "soru": "14.12.2011 tarihli 150 sayılı SEGBİS Genelgesinde aktarılan Yönetmeliğin 17. maddesinin birinci fıkrasının o tarihteki metnine göre aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "Yetkili makamla irtibatı yalnız müdafi kurar."
     ],
     "yanlis": [
-      "Bulunduğu yerde SEGBİS yoksa kişi kullanıma hazır en yakın yere götürülür.",
-      "Yakalanan kişi derhal yetkili hâkim veya mahkeme önüne çıkarılır.",
+      "Bulunulan yerde SEGBİS yoksa ve yetkili merci uygun görürse kişi SEGBİS’in kullanıma hazır olduğu en yakın başsavcılığa veya mahkemeye götürülür.",
+      "Yakalama emri üzerine yakalanan kişi derhâl yetkili hâkim veya mahkeme önüne çıkarılır.",
       "İşlemler en geç 24 saat içinde yapılamıyorsa kişi aynı süre içinde en yakın sulh ceza hâkimi önüne çıkarılır.",
       "Kişi serbest bırakılmazsa yetkili merciye en kısa zamanda gönderilmek üzere tutuklanır."
     ],
-    "aciklama": "Kaynak: 150 sayılı Genelge — yakalama süreci.\nHükmün özü: Kişi yetkili makam önüne çıkarılamıyorsa yakalamanın yapıldığı yer Cumhuriyet başsavcılığı ilgili makamla irtibat kurar.\nDoğru cevabın gerekçesi: Kaynak hüküm şöyledir: Kişi yetkili makam önüne çıkarılamıyorsa yakalamanın yapıldığı yer Cumhuriyet başsavcılığı ilgili makamla irtibat kurar.\nAklında kalsın: İrtibat = yakalama yeri CBS.\nSoru tekniği: Hangisi yanlıştır / değildir? | Zorluk: Orta",
+    "aciklama": "2011 metninde yetkili merciyle irtibatı, kişinin yakalandığı yerdeki Cumhuriyet başsavcılığı kurar. SEGBİS’in bulunmadığı yerde sevk, yetkili merciin uygun görmesine bağlıdır. Güncel CMK m. 94/2 uyarınca, kişi yirmi dört saat içinde yetkili merci önüne çıkarılamazsa aynı süre içinde yakalandığı yer adliyesinde veya en yakın adliyede sesli ve görüntülü iletişim sistemiyle yetkili merci tarafından sorgulanır veya ifadesi alınır.",
     "guven": 87,
     "madde": "150 sayılı Genelge, hüküm 3",
     "mevzuatUrl": "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf",
@@ -47836,7 +47824,7 @@
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama-resmi-genelge-ocr-dogrulamali",
     "kaynak": "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf",
-    "soru": "Adalet Bakanlığı Bilgi İşlem Dairesi Başkanlığının 14.12.2011 tarihli ve 150 sayılı Ses ve Görüntü Bilişim Sistemi (SEGBİS) Genelgesine göre, **kanun yolunda kayıt ile ilgili aşağıdaki ifadelerden hangisi kaynak hükme __aykırıdır?__**",
+    "soru": "14.12.2011 tarihli 150 sayılı Genelgeye göre SEGBİS’in kullanımı ve oluşturulan kayıtlar hakkında aşağıdaki ifadelerden hangisi yanlıştır?",
     "dogru": [
       "Kanun yoluna başvurulsa bile SEGBİS kayıtları ilgili mercilere gönderilmez."
     ],

@@ -2,27 +2,31 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-11
+Son üretim: 2026-12-15
+Son test koşusu: K-867 ÜDS alan sorusu ve yerel yayın paketi.
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38163**
-- Aktif (`pasif` değil): **19607**
-- Pasif (karantina/bekleyen dâhil): **18556**
+- Toplam kayıt (dosyalar arası kopya dahil): **37136**
+- Benzersiz etkin soru kimliği: **18436**
+- Aktif (`pasif` değil): **18436**
+- Pasif (karantina/bekleyen dâhil): **18700**
 - `durum: ajan_kuyruk` olan: **0**
+- Yerel yayın paketindeki 18436 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14199 |
-| `(belirtilmemiş)` | 1622 |
+| `(belirtilmemiş)` | 1606 |
 | `guven-esigi-altinda` | 1078 |
 | `yeniden-inceleme-bekliyor` | 361 |
 | `sistemde-tekrar` | 355 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kapsam-disi` | 150 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
+| `tebligat-yonetmeligi-kaynak-incelemede` | 142 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
 | `sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 64 |
 | `sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor` | 46 |
@@ -32,14 +36,20 @@ Son üretim: 2026-12-11
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
-| `kapsam-disi-gecici-madde` | 13 |
+| `dusuk-guven-incelemede` | 16 |
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
 | `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
 | `mukerrer-soru-koku-yeniden-yazim-bekliyor` | 6 |
 | `sik-uzunlugu-ipucu-yeniden-yazim-bekliyor` | 6 |
+| `kural-denetimi-bekliyor` | 6 |
+| `aciklama-yer-tutucu-incelemede` | 3 |
+| `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
 | `sistemde-tekrar: aynı soru kökü başka kayıtta` | 2 |
+| `pilot-bagimsiz-arsiv-cetveli-birlesik-hucre` | 1 |
+| `pilot-resmi-kaynak-mukerrer` | 1 |
+| `pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz` | 1 |
 | `guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.` | 1 |
 | `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.` | 1 |
 | `guven-esigi-altinda: Aynı hüküm (4721 m.29) için #46 daha temiz kurguyla aktif; bu kayıt yinelenen, çeldiricileri uygunsuz.` | 1 |
@@ -73,6 +83,7 @@ Son üretim: 2026-12-11
 | `guven-esigi-altinda: Metinde geçen Devlet Personel Başkanlığı güncel idari yapıda kaldırılmış; hükmün güncelliği şüpheli.` | 1 |
 | `guven-esigi-altinda: Metindeki 'Çalışma, Sosyal Hizmetler ve Aile Bakanlığı' güncel olmayan bakanlık adı; güncel muhatap kanıtlanamadı.` | 1 |
 | `guven-esigi-altinda: 5442 m.2/C'deki Bayındırlık ile Sağlık ve Sosyal Yardım Bakanlıkları artık mevcut değil; hüküm güncel değil.` | 1 |
+| `pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi` | 1 |
 
 ## Dosyalara göre
 
@@ -87,14 +98,14 @@ Son üretim: 2026-12-11
 | `gys-sorular-eh-657.json` | 1243 | 1136 | 107 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 737 | 72 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 618 | 138 | 0 |
-| `gys-sorular-eh-genelge.json` | 1759 | 950 | 809 | 0 |
-| `gys-sorular-eh-magdur-aile.json` | 1902 | 1696 | 206 | 0 |
-| `gys-sorular-eh-mali-ihale.json` | 476 | 470 | 6 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
+| `gys-sorular-eh-genelge.json` | 1759 | 949 | 810 | 0 |
+| `gys-sorular-eh-magdur-aile.json` | 1902 | 1695 | 207 | 0 |
+| `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1791 | 193 | 0 |
-| `gys-sorular-eh-tebligat.json` | 201 | 192 | 9 | 0 |
+| `gys-sorular-eh-tebligat.json` | 201 | 95 | 106 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2251 | 280 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2249 | 282 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
@@ -106,10 +117,10 @@ Son üretim: 2026-12-11
 | `gys-sorular-kamusinav-657-anayasa.json` | 50 | 50 | 0 | 0 |
 | `gys-sorular-kamusinav-kanitli.json` | 9 | 2 | 7 | 0 |
 | `gys-sorular-kamusinav-ozgun-parti-01.json` | 17 | 17 | 0 | 0 |
-| `gys-sorular-kamusinav-parti2.json` | 40 | 40 | 0 | 0 |
+| `gys-sorular-kamusinav-parti2.json` | 40 | 39 | 1 | 0 |
 | `gys-sorular-kamusinav-parti3.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 222 | 70 | 0 |
-| `gys-sorular-kamusinav-resmi-uretim.json` | 172 | 172 | 0 | 0 |
+| `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 79 | 2 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
 | `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
 | `gys-sorular-kamusinav-verified.json` | 1 | 1 | 0 | 0 |
@@ -136,7 +147,7 @@ Son üretim: 2026-12-11
 | `gys-sorular-ozgun-matematik-02.json` | 90 | 90 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 70 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-b-02.json` | 100 | 100 | 0 | 0 |
-| `gys-sorular-ozgun-mevzuat-c-02.json` | 48 | 48 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-c-02.json` | 48 | 47 | 1 | 0 |
 | `gys-sorular-ozgun-mevzuat-d-02.json` | 92 | 92 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-e-02.json` | 123 | 123 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-f-02.json` | 124 | 124 | 0 | 0 |
@@ -162,11 +173,12 @@ Son üretim: 2026-12-11
 | `gys-sorular-sorutxt-iyuk-23.json` | 5 | 5 | 0 | 0 |
 | `gys-sorular-sorutxt-mali-yargi.json` | 8 | 7 | 1 | 0 |
 | `gys-sorular-sorutxt-mevzuat.json` | 50 | 50 | 0 | 0 |
-| `gys-sorular-sorutxt-ortak.json` | 50 | 49 | 1 | 0 |
+| `gys-sorular-sorutxt-ortak.json` | 50 | 48 | 2 | 0 |
 | `gys-sorular-sorutxt-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
-| `gys-sorular-sorutxt-resmi-uretim.json` | 2114 | 2114 | 0 | 0 |
-| `gys-sorular-sorutxt-turkce-yazim.json` | 4 | 4 | 0 | 0 |
+| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 940 | 48 | 0 |
+| `gys-sorular-uds-gida-mimar-ozgun.json` | 96 | 96 | 0 | 0 |
+| `gys-sorular-uds-insan-hizmetleri-ozgun.json` | 98 | 98 | 0 | 0 |
 | `gys-sorular-uds-konu.json` | 42 | 19 | 23 | 0 |
 | `gys-sorular-uds.json` | 20 | 12 | 8 | 0 |
 | `gys-sorular-yargi-derin.json` | 110 | 5 | 105 | 0 |

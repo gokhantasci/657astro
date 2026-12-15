@@ -4337,7 +4337,9 @@
       "Sayıştay tarafından hesapların hükme bağlanması, gelir, gider ve mal hesaplarının yasal düzenlemelere uygun olup olmadığına karar verilmesidir."
     ],
     "aciklama": "Sonundaki \"---.\" artığı kaldırılmış açıklama.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "aciklama-yer-tutucu-incelemede"
   },
   {
     "id": "eh-adl-07134",

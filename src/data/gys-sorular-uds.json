@@ -191,9 +191,9 @@
     "surum": "2025-08-20",
     "kaynak": "Kontrol & Otomasyon · Kararlılık (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "**Doğrusal zamanla değişmeyen (LTI) sürekli bir sistemin Routh-Hurwitz veya kutup-sıfır diyagramına göre BIBO kararlı olabilmesi için sistemin tüm kapalı çevrim kutupları nerede yer almalıdır?**",
+    "soru": "Sürekli zamanlı doğrusal ve zamanla değişmeyen bir sistemin sadeleştirilmiş rasyonel kapalı çevrim aktarım fonksiyonunda, giriş-çıkış kararlılığı için kutuplar nerede bulunmalıdır?",
     "dogru": [
-      "S-düzleminin kesinlikle sol yarı bölgesinde (Re(s) < 0)"
+      "s düzleminin açık sol yarı düzleminde (Re(s) < 0)"
     ],
     "yanlis": [
       "S-düzleminin sağ yarı bölgesinde (Re(s) > 0)",

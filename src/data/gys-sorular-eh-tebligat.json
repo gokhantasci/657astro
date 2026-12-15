@@ -1909,7 +1909,9 @@
       "Barolar ve noterler"
     ],
     "aciklama": "İlgili madde: MADDE 2.\nHükmün özü: Yönetmeliğin emredici kurallarına tabi olan resmi, yarı resmi ve mesleki kamu tüzel kişiliğine sahip mercilerin tam çerçevesidir.\nNeden doğru: Yönetmeliğin 2. maddesinde yargı mercileri, genel/özel bütçeli idareler, düzenleyici denetleyici kurumlar, sosyal güvenlik kurumları, vakıf yükseköğretim kurumları, il özel idareleri, belediyeler, köy hükmî şahsiyetleri, barolar ve noterler açıkça sayılmıştır. Kamu yararına çalışan dernek genel merkezleri bu listede yer almaz.\nNerede karışır: Derneklerin veya vakıfların kamu yararına çalışması durumunun onlara tebligat çıkarma yetkisi hususunda bir istisna tanıdığı zannedilebilir.\nAklında kalsın: Yönetmelik kapsamında tebligat çıkarabilecek yapılar kamusal gücü veya kanunla verilen mesleki resmi yetkiyi (baro, noter, vakıf üniversitesi gibi) haiz olmak zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00146",
@@ -1941,7 +1943,9 @@
       "Kolluk vasıtasıyla tebligat için mahalli mülki idare amirine müracaat gerekir; emir olmadan gönderilen evrak iade edilir."
     ],
     "aciklama": "İlgili madde: MADDE 5.\nHükmün özü: PTT sistemine alternatif olarak işletilen memur veya kolluk eliyle tebligat yönteminin yasal şartları ve mülki amir onay mekanizmasıdır.\nNeden doğru: Yönetmeliğin 5. maddesi uyarınca kolluk vasıtasıyla tebligat yapılabilmesi için mutlak surette mahalli mülki idare amirine müracaat edilmesi ve emir alınması gerekir; amir emri olmadan doğrudan kolluğa gönderilen evraklar iade edilir. Bu nedenle C seçeneği açıkça yanlıştır.\nNerede karışır: Kolluk birimlerinin adliyenin doğal bir yürütme kolu gibi algılanması, mülki amir (vali/kaymakam) aracı onayı olmaksızın da doğrudan tebligata çıkarılabileceği yanılgısını doğurur.\nAklında kalsın: Kolluk (polis/jandarma) postacılık yapacaksa mutlaka araya valilik veya kaymakamlık girecek, mülki amirin emri/mührü evrakta yer alacaktır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00147",
@@ -1950,29 +1954,22 @@
     "bolum": "7201:genel",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "7201 m. 7",
-    "maddeler": [
-      {
-        "kanun": "7201",
-        "madde": "7"
-      }
-    ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 7 – Tebligat uçakla veya postada kullanılan diğer seri veya hususi vasıtalarla veya muhtelif işaretli telgraflarla da yaptırılabilir. Tebliğin bu vasıtalardan hangisiyle yapılacağı alakalının talebi üzerine veya re'sen mahkeme reisi, hakim veya tebliği yaptıracak diğer merciler tarafından tensip edilir. Bu takdirde bunlara ait ücretler, PTT ücretleri tarifesine göre bu vasıtalarla tebliği istiyenden tebliğ ücretinden ayrı olarak alınır.",
+    "madde": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik m. 7/1",
+    "kaynak": "https://mevzuat.adalet.gov.tr/mevzuat/109483",
+    "mevzuatUrl": "https://mevzuat.adalet.gov.tr/mevzuat/109483",
     "soru": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik’e göre, memur vasıtasıyla yaptırılacak tebliğlerde verilecek zorunlu masrafların miktarı hangi kurul tarafından ve ne zaman tespit olunur?",
     "dogru": [
-      "Her mali yılbaşında - İl idare kurulları"
+      "İl idare kurulları, her mali yılbaşında"
     ],
     "yanlis": [
-      "Her takvim yılı sonunda - Adalet Bakanlığı İdari İşler Dairesi",
-      "Altı ayda bir - Bölge İdare Mahkemesi Adalet Komisyonu",
-      "Her adli yıl açılışında - Posta ve Telgraf Teşkilatı Genel Müdürlüğü",
-      "Her ay başında - Valilik bünyesindeki kurumsal defterdarlıklar"
+      "Adalet Bakanlığı İdari İşler Dairesi, her takvim yılı sonunda",
+      "Bölge İdare Mahkemesi Adalet Komisyonu, altı ayda bir",
+      "Posta ve Telgraf Teşkilatı Genel Müdürlüğü, her adli yıl açılışında",
+      "Valilik bünyesindeki kurumsal defterdarlıklar, her ay başında"
     ],
-    "aciklama": "İlgili madde: MADDE 7.\nHükmün özü: Memur eliyle yürütülen tebligatlarda, personelin yapacağı zorunlu masrafların yerel mesafe ve ekonomik şartlara göre güncellenme zamanı ve yetkili idari kuruldur.\nNeden doğru: Yönetmeliğin 7. maddesinin birinci fıkrası uyarınca; memur vasıtasıyla yaptırılacak tebliğlerde tebliğ yapana verilecek zorunlu masrafların miktarı, tebliğ yapılacak şahsın bulunduğu yerin uzaklığına göre her mali yılbaşında il idare kurullarınca merkez ilçe ve bağlı ilçeler için ayrı ayrı tespit olunur. Doğru tanım B şıkkıdır.\nNerede karışır: Adliye memurlarını veya yargı yerlerini ilgilendiren bir masraf kalemi olması nedeniyle tutarların Adalet Bakanlığı veya adalet komisyonları tarafından belirlendiği yanılgısı oluşabilir.\nAklında kalsın: Memur tebligat masrafı baremi adliyede değil valiliktedir; her 'mali yılbaşında' karar mercii 'il idare kurulu'dur.",
+    "aciklama": "Yönetmelik m. 7/1 uyarınca il idare kurulları zorunlu masrafları tebliğe memur edilen kişinin gideceği mesafeyi gözeterek her mali yılbaşında belirler. Harcırah Kanunu’nun 49. maddesine göre tazminat alan tebliğ memuruna bu ücret verilmez.",
     "guven": 87
   },
   {
@@ -2005,7 +2002,9 @@
       "Zaruri bir sebep olsa dahi masraf yatırma süresini kaçıran tarafa kesinlikle yeni bir süre verilemez."
     ],
     "aciklama": "İlgili madde: MADDE 8.\nHükmün özü: Tebligat giderlerinin peşin ödenmesi ilkesi, masraf eksikliğinin idari yaptırımı ve adli yardım muafiyetinin işletilme mantığıdır.\nNeden doğru: Yönetmeliğin 8. maddesi uyarınca belirlenen sürede masraf verilmezse talepten vazgeçilmiş sayılır. Haklı sebep varsa yeni süre verilir, masraf kesin değilse avans alınır ve adli yardım alanların masrafları ileride haksız çıkacak taraftan alınmak üzere ilgili mercilerce ödenir. Dolayısıyla C seçeneği kesin olarak doğrudur.\nNerede karışır: Adli yardım alanların masraflarının tamamen silindiği veya hiç kimseden tahsil edilmeyeceği zannedilir; oysa devlet bunu peşin öder ve ileride davayı kaybeden (haksız çıkacak) taraftan rücuen alır.\nAklında kalsın: Belirlenen sürede masraf yoksa işlem durur ve kişi talebinden 'vazgeçmiş' sayılır; ancak ortada haklı bir mazeret varsa yeni bir mehil verilmesi caizdir.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00149",
@@ -2037,7 +2036,9 @@
       "Borçlar Kanununun kusurlu sorumluluk hükümleri"
     ],
     "aciklama": "İlgili madde: MADDE 9.\nHükmün özü: Tebliğ evrakının postadaki kaybı veya hasarı durumunda uygulanacak sektörel özel kanun atıflarının sınırlarıdır.\nNeden doğru: Yönetmeliğin 9. maddesinin birinci fıkrasına göre; PTT İşletmesine tevdi edilen tebliğ evrakının mücbir haller dışında kaybedilmesi halinde masraflar Posta Kanununun taahhütlü maddelere ilişkin hükümlerine göre karşılanır. Doğru cevap C şıkkıdır.\nNerede karışır: İşlemin resmi evrak kaybı olması nedeniyle doğrudan genel sorumluluk hukuku olan Borçlar Kanunu veya Türk Ticaret Kanunu hükümlerinin öncelikle tatbik edileceği yanılgısı oluşabilir.\nAklında kalsın: Evrak postada kaybolursa ilk bakılacak rehber genel hükümler değil, 'Posta Kanununun taahhütlü maddelere ilişkin özel hükümleri'dir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00150",
@@ -2069,7 +2070,9 @@
       "Valilik yazı işleri müdürlüğüne aittir - Haftalık idari kurul karar defterinde gösterilir."
     ],
     "aciklama": "İlgili madde: MADDE 10.\nHükmün özü: Tebligatın normal posta akışı dışındaki hızlı/seri araçlarla yürütülmesindeki takdir, talep, idari karar yetkisi ve bunun belgelenme şeklidir.\nNeden doğru: Yönetmeliğin 10. maddesi uyarınca hangi vasıtanın kullanılacağı ilgilinin talebi veya resen mahkeme başkanı, hakim veya tebliği yaptıracak diğer merciler tarafından kararlaştırılır ve sebep evrak üzerinde gösterilir. Doğru tanım B şıkkında verilmiştir.\nNerede karışır: Lojistik ulaştırma aracı seçimi olması nedeniyle bu yetkinin tamamen PTT idaresine ait olduğu veya evrakın üzerine gerekçe (sebep) yazılmasına ihtiyaç bulunmadığı zannedilebilir.\nAklında kalsın: Seri vasıta vizesini posta memuru değil, tebliği çıkaran 'hakim veya tebliği yaptıracak resmi merci' verir ve gerekçesini 'evrakın üzerine' açıkça not düşer.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00151",
@@ -2101,7 +2104,9 @@
       "Her nevi evrakın tebliğine ve davetiyelere ait tebliğ mazbataları dosyasına konulur."
     ],
     "aciklama": "İlgili madde: MADDE 13.\nHükmün özü: Tebliğ evraklarının dosya ve muhatap nüsha dengesi, imza ödevleri ile evrak tesliminde makbuz düzenlenmesinin isteğe bağlı sınırıdır.\nNeden doğru: Yönetmeliğin 13. maddesinin birinci fıkrasının son cümlesinde açıkça 'Resen yapılan tebligat evrakı yetkili memurca imzalanır.' hükmü emredilmiştir. Dolayısıyla resen yapılan evraklarda memurun imza atamayacağını belirten C seçeneği yasal metne tamamen aykırıdır ve yanlıştır.\nNerede karışır: Resmi dairelere teslim edilen her tebligat evrakı için alındı makbuzu verilmesinin mutlak bir idari zorunluluk olduğu zannedilir; oysa makbuz düzenlenmesi sadece iş sahibi 'isterse' yerine getirilen ihtiyari bir haktır.\nAklında kalsın: Mahkeme veya kurum resen (kendiliğinden) tebligat çıkarıyorsa, evrakın altındaki resmi mühür ve imza 'yetkili memura' aittir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00152",
@@ -2133,7 +2138,9 @@
       "Kanunda sayılan mahallin uzaklığı, mevsim ve ulaşım koşullarının tamamı dikkate alınır."
     ],
     "aciklama": "İlgili madde: MADDE 15.\nHükmün özü: Muhatabın duruşmaya veya kuruma vaktinde yetişebilmesi, savunma hakkını etkin kullanabilmesi adına süre tayininde gözetilmesi gereken nesnel coğrafi ve iklimsel ölçütlerdir.\nNeden doğru: Yönetmeliğin 15. maddesine göre; merci tarafından tayin edilecek sürenin hesabında mahallin uzaklığı, mevsim koşulları ve ulaşım araçlarının durumu gibi hususlar dikkate alınır. Muhatabın sendika üyeliği veya dernek büyüklüğü gibi tamamen şahsi statü bileşenlerinin süre hesabında hiçbir yasal yeri yoktur. Doğru cevap D şıkkıdır.\nNerede karışır: Süre tayininin sadece kanunda yazan maktu gün sayılarından (örneğin 7 veya 15 gün) ibaret olduğu, coğrafya veya mevsime göre esnetilemeyeceği yanılgısı oluşabilmektedir.\nAklında kalsın: Süre tayin eden merci (hâkim) haritaya ve takvime bakmalıdır; yolun uzaklığı, kış/yaz koşulları ve otobüs/tren gibi ulaşım araçlarının durumu süreyi belirleyen yasal kriterlerdir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00153",
@@ -2165,7 +2172,9 @@
       "Turuncu renkli zarf"
     ],
     "aciklama": "İlgili madde: MADDE 16 ve MADDE 79.\nHükmün özü: Posta otomasyon sisteminde ve dağıtım aşamasında adresin niteliğini (MERNİS/AKS resmi adresi olduğunu) memura görsel olarak hatırlatan özel renk standartlaşmasıdır.\nNeden doğru: Yönetmeliğin 79. maddesinin ikinci fıkrasında net bir şekilde; 'Ekli örneklere göre bastırılacak evrak beyaz renkte olur; ancak AKS adresine göre düzenlenecek tebliğ zarfı açık mavi renkte bastırılır.' hükmü emredilmiştir. Doğru seçenek B şıkkıdır.\nNerede karışır: Adliyelerden çıkan tüm tebligat kağıt ve zarflarının standart beyaz veya klasik sarı (saman rengi) zarflarla yürütüldüğü yönündeki pratik taşra alışkanlıkları resmi mevzuata aykırıdır.\nAklında kalsın: Normal tebligat zarfları beyaz iken, kaçışı olmayan ve doğrudan muhtara bırakılma yetkisi doğuran resmi MERNİS (AKS) tebligat zarfının rengi 'açık mavi' olmak zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00154",
@@ -2197,7 +2206,9 @@
       "Vekillerin aralarında yapacağı ortak toplantı tarihi"
     ],
     "aciklama": "İlgili madde: MADDE 18.\nHükmün özü: Dosyada birden fazla temsilcinin (avukatın) bulunması durumunda, hak düşürücü sürelerin ve itiraz vadelerinin başlangıcını netleştiren ve ilk teslim anını bağlayıcı kılan kuraldır.\nNeden doğru: Yönetmeliğin 18. maddesinin birinci fıkrasının üçüncü cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Birden fazla vekile yapılmışsa ilkine yapılan tebliğ tarihi esas alınır.' hükmü emredilmiştir. Doğru tanım B şıkkıdır.\nNerede karışır: Çoklu avukatın bulunduğu dosyalarda, hak kaybı olmasın veya savunma tam hazırlansın diye en son evrak teslim alan avukatın tarihinin (A şıkkı) süreleri başlatacağı yönündeki iyi niyetli yorumlar yanılgı doğurur.\nAklında kalsın: Vekil çoksa PTT'nin 'ilk' teslim ettiği avukatın tarihi asıldır; süre o gün saat 00:00 itibarıyla işlemeye başlar.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00155",
@@ -2229,7 +2240,9 @@
       "Herhangi bir hiyerarşik sıra aranmaksızın adreste bulunan ilk sivil vatandaşa evrak teslim edilir."
     ],
     "aciklama": "İlgili madde: MADDE 21.\nHükmün özü: Şirket veya kurumlarda patron (mümessil) yerinde olmadığında evrakın teslim edileceği ikame personelin kurumsal hiyerarşik sorumluluk basamaklarıdır.\nNeden doğru: Yönetmeliğin 21. maddesine göre tüzel kişi adına tebligatı almaya yetkili şahıs yerinde yoksa tebliğ, o yerdeki sürekli çalışan memur veya müstahdemlerden birine yapılır. Ancak bu kişinin görev itibarıyla temsilciden sonra gelen veya evrak müdürü gibi bu işle görevli olması gerekir; bunlar yoksa durum mazbatada belirtilerek diğer memur/müstahdeme bırakılır. Doğru tanım B şıkkıdır.\nNerede karışır: Şirkette kapıdaki herhangi bir kuryeye, çaycıya veya temizlik personeline hiyerarşik sıra gözetilmeden ve durum mazbataya şerh düşülmeden doğrudan evrak verilebileceği zannedilmektedir.\nAklında kalsın: Şirkette yetkili yoksa evrak doğrudan sıradan personele verilmez; önce müdür yardımcısı veya evrak şefi gibi 'temsilciden sonra gelen yetkili' aranır, o da yoksa durum mazbataya yazılarak diğer personele verilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00156",
@@ -2261,7 +2274,9 @@
       "Milli Savunma Bakanlığı genel evrak şefliğine"
     ],
     "aciklama": "İlgili madde: MADDE 22 ve MADDE 23.\nHükmün özü: Askeri hiyerarşi ve kışla düzeni içindeki personelin (er/erbaş ve rütbeliler) görev yerlerindeki yasal ikame teslim mercileridir.\nNeden doğru: Yönetmeliğin 23. maddesinin ikinci cümlesinde açıkça; 'Muhatap bulundurulamaz, tebellüğden kaçınır veya tebliğ mümkün olmazsa tebliğ nöbetçi amiri veya subayına yapılır.' hükmü emredilmiştir. Doğru cevap B şıkkıdır.\nNerede karışır: Askeri şahıs birlik içinde bulunamadığında evrakın doğrudan tabur/tugay komutanına veya mülki sınırlardaki mahalle muhtarına bırakılacağı yanılgısı oluşabilir.\nAklında kalsın: Kışla içinde asker bulunamazsa postacının evrakı teslim edeceği resmi yasal makam o günkü 'Nöbetçi Amiri veya Nöbetçi Subayı'dır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00157",
@@ -2293,7 +2308,9 @@
       "Milli Savunma Bakanlığı arşiv daresi vasıtasıyla - Sivil memur icra eder."
     ],
     "aciklama": "İlgili madde: MADDE 24.\nHükmün özü: Savaş veya seferberlik şartlarında ordu mensuplarına ulaşmayı amaçlayan, kuvvet komutanlığı köprüsüyle kurulan özel askeri dağıtım kuralıdır.\nNeden doğru: Yönetmeliğin 24. maddesine göre; sefer halinde olan birlik veya kuruma mensup askeri şahıslara tebligat, bağlı bulundukları Kara, Deniz ve Hava Kuvvetleri Komutanlıkları aracılığıyla yapılır. Tebligatı kıta komutanı veya kurum amiri gibi en yakın üst yapar. Bu emredici iki aşama B şıkkında eksiksiz verilmiştir.\nNerede karışır: Sefer halindeki askeri tebligatların da normal iç güvenlik birimi olan İçişleri Bakanlığı veya genel kolluk (jandarma) eliyle yürütüleceği zannedilmektedir.\nAklında kalsın: Seferde köprü personeli 'Kuvvet Komutanlıkları'dır; evrakı cephedeki/birlikteki askere fiilen imzalatarak teslim edecek kişi ise 'Kıta Komutanı veya en yakın üstü'dür.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00158",
@@ -2325,7 +2342,9 @@
       "Şahsın ticari işletmesindeki ticari mümessiline gönderilir."
     ],
     "aciklama": "İlgili madde: MADDE 26.\nHükmün özü: Meslek ve sanatın iş yeri yerine evde icra edilmesi durumunda, adresteki ticari kadro (memur/müstahdem) eksikliğinin ailevi kadroyla (aynı konutta oturanlar/hizmetçi) ikame edilme hiyerarşisidir.\nNeden doğru: Yönetmeliğin 26. maddesinin son cümlesine göre; meslek veya sanatını konutunda icra ediyorsa, bulunmadığında memur veya müstahdemlerine, bunlar yoksa aynı konutta sürekli oturan kişilere veya hizmetçiye yapılır. Doğru teslim sırası B şıkkında verilmiştir.\nNerede karışır: Evde yapılan bir sanat icrası olması nedeniyle dükkan memuru bulunmadığında ev halkına evrak verilemeyeceği, doğrudan kapı usulü işletilerek muhtara gidileceği yanılgısı oluşabilir.\nAklında kalsın: Sanat evde icra ediliyorsa kadro melezdir; önce dükkan memuru aranır, o yoksa evdeki aile fertleri veya hizmetçi evrakı teslim alabilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00159",
@@ -2357,7 +2376,9 @@
       "Evrak hiçbir işlem yapılmaksızın derhal çıkaran mercie iade edilir."
     ],
     "aciklama": "İlgili madde: MADDE 27.\nHükmün özü: Giriş-çıkışı kısıtlı olan veya muhatabın kolayca bulunamayacağı toplu yaşam alanlarında, idarenin aracı olma yükümlülüğünü ve nihai teslim amirlerini düzenler.\nNeden doğru: Yönetmeliğin 27. maddesi uyarınca serbestçe girilemeyen otel, hastane, okul gibi yerlerde amir/idareci tebliği temin etmekle mükelleftir; muhatap bulundurulamaz, kaçınır veya mümkün olmazsa tebliğ doğrudan bu idareci veya amirlere yapılır. Doğru tanım B şıkkıdır.\nNerede karışır: Hastanede yatan hastaya veya fabrikadaki işçiye postacının bizzat odasına/tezgahına girerek evrakı kendi eliyle imzalatmak zorunda olduğu zannedilmektedir.\nAklında kalsın: Girişi kısıtlı kurumlarda postacının muhatabı kurumun idarecisi veya 'kısım amiri'dir; kilitlenme anında evrak yasal olarak bu amirlere teslim edilir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00160",
@@ -2389,7 +2410,9 @@
       "Cumhuriyet Başsavcılığı ilam masası memuru"
     ],
     "aciklama": "İlgili madde: MADDE 28.\nHükmün özü: Uzun süreli hapis cezası alan mahkûmların medeni hakları kullanma ehliyetinin kısıtlanması (vesayet altına alınması) nedeniyle tebligat muhatabının değişmesidir.\nNeden doğru: Yönetmeliğin 28. maddesinin ikinci cümlesinde açıkça; 'Bir yıl veya daha fazla hürriyeti bağlayıcı ceza ile mahkum olup temsilci atanmış olanlara tebligat temsilciye yapılır.' hükmü emredilmiştir. Dolayısıyla kurumsal muhatap vasi/temsilcidir. Doğru cevap B şıkkıdır.\nNerede karışır: Tüm mahkûmlara ait evrakların her durumda sadece cezaevi müdürüne veya cezaevi memuruna (M.28/1) teslim edilerek tamamlanabileceği ezberi yanılgı yaratır.\nAklında kalsın: Kısa süreli tutuklu/hükümlüde adres 'Cezaevi Müdürü'dür; ancak süre '1 yıl veya daha fazla mahkûmiyet' ise ve kişiye vasi atanmışsa tebligat artık cezaevine değil doğrudan 'temsilciye (vasiye)' gitmek zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00161",
@@ -2421,7 +2444,9 @@
       "İhbarnamenin kapıda kaldığı on günlük sürenin bitiminde"
     ],
     "aciklama": "İlgili madde: MADDE 29.\nHükmün özü: Geçici ayrılma durumlarında evrak teslim alınmayıp kapıya ihbarname asıldığında, muhataba adrese dönüşü için tanınan yasal güvence bekleme süresidir.\nNeden doğru: Yönetmeliğin 29. maddesinin son cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Bu maddeye göre yapılacak tebligatlarda tebliğ... ihbarname kapıya yapıştırılmışsa bu tarihten itibaren onbeş gün sonra yapılmış sayılır.' hükmü emredilmiştir. Doğru mühlet B şıkkında verilmiştir.\nNerede karışır: Normal adreste bulunmama (Madde 31-32) tebligatlarında tebliğ tarihi 'doğrudan yapıştırıldığı gün' iken, geçici ayrılma itirazlı kapıya yapıştırmalarda '15 gün sonrası'dır; bu iki fark sürekli karışır.\nAklında kalsın: Evdeki kişi 'muhatap geçici gitti' deyip evrakı almaz ve kapıya yapıştırılırsa, muhatap yoldadır diye sistem ona tam '15 gün' avans tanır, tebliğ 15 gün sonra kesinleşir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00162",
@@ -2453,7 +2478,9 @@
       "Evrakı kendi şahsi arşivinde üç ay boyunca saklar."
     ],
     "aciklama": "İlgili madde: MADDE 30.\nHükmün özü: Muhatabın sürekli taşınması veya adresten gitmesi durumunda postacının coğrafi dağıtım sınırını ve evrakın kurumsal iade kuralını düzenler.\nNeden doğru: Yönetmeliğin 30. maddesinin birinci fıkrasının son cümlesine göre; yeni adres tespit edilmiş olmakla birlikte bu adres 'aynı merkezinin tevzi bölgesi dışında kalırsa' evrak tebliği çıkaran mercie gönderilmek üzere iade olunur. Doğru aksiyon B seçeneğidir.\nNerede karışır: Yeni adres tespit edildiği her durumda postacının o adrese (başka ilçede veya şehirde olsa bile) evrakı re'sen götürmekle mükellef olduğu yanılgısı oluşabilir.\nAklında kalsın: Postacı adresi buldu ama o adres kendi dağıtım bölgesi dışındaysa (başka merkezin işiyse) macera aramaz; adresi evraka not düşüp kağıdı 'çıkaran mercie iade' eder.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00163",
@@ -2485,7 +2512,9 @@
       "Süre sınırı olmaksızın ebediyen saklama - 3 gün kapıda kalma"
     ],
     "aciklama": "İlgili madde: MADDE 33.\nHükmün özü: Muhtara veya kolluğa bırakılan evrakların arşiv güvencesi ile kapıdaki ihbarnamenin dış çevre koşullarına karşı asılı kalma zorunluluk baremidir.\nNeden doğru: Yönetmeliğin 33. maddesinin birinci fıkrasına göre evrak teslim edilen şahıslar bu evrakı üç ay saklamakla yükümlüdür. Aynı maddenin ikinci fıkrasına göre ise kapıya yapıştırılan ihbarname on gün süreyle kapıda kalır. Bu iki süre zinciri B şıkkında tam olarak eşleşmiştir.\nNerede karışır: Muhtarlıktaki evrakların yıllarca bekletilebileceği veya kapıdaki kağıdın süre sınırı olmaksızın (itiraz davası bitene kadar) kapıda kalması gerektiği yönündeki yanlış inanışlar sınavda elenme sebebidir.\nAklında kalsın: Muhtarın evrakı saklama vadesi tam '3 ay'dır; muhatap görsün diye kapıya asılan mavi/beyaz ihbarname kağıdının kapıda kalma ömrü ise net '10 gün'dür.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00164",
@@ -2517,7 +2546,9 @@
       "Birden fazla adres içeren zarflar doğrudan doğruya mahalle muhtarı tarafından imha edilir."
     ],
     "aciklama": "İlgili madde: MADDE 35 ve MADDE 73.\nHükmün özü: Tebligat ispat belgesinin netlik ve tek adres bağlayıcılığı ilkesi uyarınca, karmaşayı önlemeyi amaçlayan şekli geçerlilik standardıdır.\nNeden doğru: Yönetmeliğin 35. maddesinin son fıkrasında hiçbir yoruma yer bırakılmaksızın; 'Mazbata... birden fazla adres içeremez; aksi halde iade edilir.' hükmü emredilmiştir. Dolayısıyla birden fazla adres barındıran zarf çıkaran mercie iade edilmek zorundadır. Doğru tanım B seçeneğidir.\nNerede karışır: Evrakın üzerinde yazan tüm alternatif veya ek adreslerin postacı tarafından aynı zarfla tek tek gezilerek (denenerek) şerh düşülmesi gerektiği yönündeki pratik alışkanlıklar mevzuata aykırıdır.\nAklında kalsın: Tebligat zarfı nettir; bir zarfın üstünde tek bir adres olur, eğer liste gibi 'birden fazla adres' sızdırıldıysa PTT o zarfı dağıtıma çıkarmaz, doğrudan 'mercie iade' eder.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00165",
@@ -2549,7 +2580,9 @@
       "Kimlik belgelerinin kontrolü işlemi ancak mahalli kolluk görevlilerinin adreste hazır bulunması halinde caizdir."
     ],
     "aciklama": "İlgili madde: MADDE 36.\nHükmün özü: Tebligatın doğru kişiye teslim edildiğinin tespiti ve usul güvenliğinin sağlanması adına tebliğ memuruna tanınan yasal denetim yetkisidir.\nNeden doğru: Yönetmeliğin 36. maddesinde açıkça; 'Tebliğ memuru, tebligat yaparken muhatabın veya onun adına tebliğ yapılacak kişilerin kimlikleri ile Yönetmelikte belirtilen şartları taşıyıp taşımadıklarını incelemeye yetkilidir.' hükmü emredilmiştir. Doğru cevap B seçeneğidir.\nNerede karışır: Posta memurlarının resmi bir kolluk veya nüfus görevlisi olmaması nedeniyle, adresteki kişilere zorunlu kimlik kontrolü yapamayacağı yanılgısı oluşabilmektedir.\nAklında kalsın: Dağıtıcı memur adreste sadece beyana güvenmek zorunda değildir; evrakı teslim etmeden önce muhatabın ve alacak kişinin kimliğini yasal olarak inceleme ve denetleme yetkisine sahiptir.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00166",
@@ -2581,7 +2614,9 @@
       "İhtiyar heyeti veya meclisi üyelerinden biri huzurunda"
     ],
     "aciklama": "İlgili madde: MADDE 37.\nHükmün özü: Okuryazar olmayan veya fiziksel engeli bulunan muhatapların parmak basma usulüyle yapacakları tebellüğ işlemlerindeki ilk zorunlu sivil tanık şartıdır.\nNeden doğru: Yönetmeliğin 37. maddesinin birinci fıkrası uyarınca; kişi imza atacak kadar yazı bilmez veya imza atamayacak durumda ise okuryazar komşu huzurunda tebligat yapılır. Komşu bulunmaz veya imzadan kaçınırsa ancak o zaman muhtar, aza veya kolluk görevlisi çağrılır. İlk basamak B şıkkıdır.\nNerede karışır: İmza atamama durumunda doğrudan resmi makam olan muhtara veya kolluğa gidilmesi gerektiği ezberi, okuryazar komşunun yasal önceliğinin unutulmasına yol açar.\nAklında kalsın: İmza atamayanın parmak basma işleminde ilk şahit her zaman kapı komşusudur; resmi görevliler (muhtar/polis) ancak komşu bulunamadığında veya imzadan kaçındığında yedek olarak devreye girer.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00167",
@@ -2613,7 +2648,9 @@
       "İçişleri Bakanlığı taşra teşkilatı üzerinden muhatabın bulunduğu ülkenin yerel emniyet müdürlüğüne postalanır."
     ],
     "aciklama": "İlgili madde: MADDE 38.\nHükmün özü: Uluslararası hukuk ve devletlerin egemenlik hakları sınırları dahilinde, yurt dışına gönderilecek evrakların bakanlıklar arası resmi hiyerarşik akış rotasıdır.\nNeden doğru: Yönetmeliğin 38. maddesinin birinci fıkrasına göre; yabancı ülkelerde bulunanlara tebliğ olunacak evrak, tebligatı çıkaran merciin bağlı bulunduğu bakanlık aracılığıyla Dışişleri Bakanlığına, oradan da ilgili Türkiye Büyükelçiliğine veya Başkonsolosluğuna gönderilir. Bu rota B şıkkında tam olarak sunulmuştur.\nNerede karışır: Yurt dışı işlemlerinde aracı kurum olarak Dışişleri Bakanlığı yerine doğrudan Adalet Bakanlığı iç birimlerinin yabancı makamlarla doğrudan temasa geçebileceği zannedilebilir.\nAklında kalsın: Rota katidir: 'Çıkaran Merci -> Bağlı Olduğu Bakanlık -> Dışişleri Bakanlığı -> Dış Temsilcilik (Büyükelçilik/Konsolosluk)'.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00168",
@@ -2647,7 +2684,9 @@
       "Hâkimler ve Savcılar Kurulu"
     ],
     "aciklama": "İlgili madde: MADDE 39.\nHükmün özü: Uluslararası adli yardımlaşma ve tebligat giderleri tarifesinin her yıl güncellenerek ilan edilmesindeki asli idari yetkidir.\nNeden doğru: Yönetmeliğin 39. maddesinin ikinci fıkrasına göre; 'Her takvim yılı başında ülkeler bakımından uygulanacak anlaşma, mütekabiliyet ve avans esasları Adalet Bakanlığınca Dışişleri Bakanlığından görüş alınarak Resmi Gazete'de yayımlanır'. Yetkili makam B seçeneğidir.\nNerede karışır: Yurt dışı ilişkileri barındırması sebebiyle tablonun doğrudan Dışişleri Bakanlığınca veya harcamalarla ilgili olduğu için Maliye Bakanlığınca yayımlanacağı yanılgısı oluşabilir.\nAklında kalsın: Yurt dışı tebligat avans ve mütekabiliyet haritasını çizen ve Resmi Gazete'de basan kurum 'Adalet Bakanlığı'dır; sadece mutfakta Dışişleri'nden görüş alır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00169",
@@ -2681,7 +2720,9 @@
       "beş ay önce"
     ],
     "aciklama": "İlgili madde: MADDE 41.\nHükmün özü: Sınır ötesi evrak gönderimlerindeki posta gecikmelerini ve yabancı devlet iç bürokrasisini hesaba katarak muhatabın gününde hazır olmasını amaçlayan asgari süre barajıdır.\nNeden doğru: Yönetmeliğin 41. maddesinde kısa ve net olarak; 'Yabancı ülkelere gönderilecek ve belirli bir günü içeren tebliğ evrakının, belirlenen günden en az üç ay önce ilgili bakanlığa gönderilmesi gerekir.' emri yer almaktadır. Doğru vade D şıkkıdır.\nNerede karışır: Yurt içi davalardaki genel 10 veya 15 günlük davetiye tebliğ süreleri, uluslararası tebligatın bu geniş '3 aylık' emredici hazırlık mühletiyle karıştırılabilir.\nAklında kalsın: Yurt dışına günlü evrak yollanacaksa zaman barajı geniştir; dosya duruşma tarihinden 'en az 3 ay önce' yola çıkmış (ilgili bakanlığa verilmiş) olmalıdır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00170",
@@ -2713,7 +2754,9 @@
       "Kazaî merciler tebliğ evrakını doğrudan ilgili dış temsilciliğe (Büyükelçilik/Konsolosluk) gönderebilirler."
     ],
     "aciklama": "İlgili madde: MADDE 43.\nHükmün özü: Yurt dışındaki vatandaşlara konsolosluk eliyle tebliğde başvuru süreleri, kaçınma anının hukuki sonucu ve evrak iade hızı kurallarıdır.\nNeden doğru: Yönetmeliğin 43. maddesinin birinci fıkrasının son cümlesinde 'Muhatap... evrakı almaktan kaçınırsa bu hususta düzenlenecek tutanak tarihinde tebliğ yapılmış sayılır. Evrak bekletilmeksizin merciine iade edilir.' kuralı yer almaktadır. Evrakın altı ay bekletileceğini belirten E ifadesi yasal mevzuata tamamen aykırıdır.\nNerede karışır: Muhatap evrakı almadığında, ona düşünmesi veya tekrar gelmesi için otuz günlük sürenin sonuna kadar bekleneceği ya da kurumsal arşivde bekletileceği yanılgısı oluşur.\nAklında kalsın: Konsolosluğa gelip evrakı almam diyen vatandaşın yüzüne kaçınma tutanağı düzenlenir; o tutanak tarihi tebliğ tarihidir ve evrak adliyeye 'hiç bekletilmeden' hemen geri postalanır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00171",
@@ -2745,7 +2788,9 @@
       "Jandarma Genel Komutanlığı"
     ],
     "aciklama": "İlgili madde: MADDE 47.\nHükmün özü: Yurt dışında askeri üniformayla görev yapan personelin bağlı bulunduğu ve evrak dağıtım köprüsü olan güncel askeri komuta mercileridir.\nNeden doğru: Yönetmeliğin 47. maddesinde yurt dışındaki askeri şahıslara tebligat aracıları; Kara, Deniz, Hava Kuvvetleri Komutanlığı, Jandarma Genel Komutanlığı ve Sahil Güvenlik Komutanlığı olarak tek tek sayılmıştır. Askeri Yargıtay Başsavcılığı bu idari/askeri dağıtım hattı içinde yer almaz. Doğru cevap D şıkkıdır.\nNerede karışır: Sahil Güvenlik Komutanlığının deniz kolluk gücü olması nedeniyle tebligat kanunu askeri şahıslar maddesinde adının geçmediği zannedilebilir; oysa yönetmelikte açıkça eklenmiştir.\nAklında kalsın: Yurt dışındaki askere gitmek için tam 5 kurumsal askeri kanal vardır: 3 Kuvvet (Kara, Deniz, Hava), Jandarma ve Sahil Güvenlik Komutanlığı.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00172",
@@ -2779,7 +2824,9 @@
       "dört ay"
     ],
     "aciklama": "İlgili madde: MADDE 49.\nHükmün özü: İlanen tebligatta basılı mecraların (gazete/internet) yanında, kararı çıkaran resmi daire fiziki panosunda aranan zorunlu görünürlük (askı) süresidir.\nNeden doğru: Yönetmeliğin 49. maddesinin birinci fıkrasının ikinci cümlesinde açıkça; 'evrak ve ilan sureti bir ay süreyle mercide herkesin görebileceği yere asılır.' hükmü emredilmiştir. Doğru süre D seçeneğidir.\nNerede karışır: İlanen tebligattaki sürelerin genellikle 7 gün veya 15 gün (M.52) ekseninde dönmesi, adliye divanhanesindeki bu '1 aylık' fiziki askı süresinin karıştırılmasına yol açar.\nAklında kalsın: Gazetede ilan basılır, internete yüklenir; mahkeme/kurum panosundaki kağıt ise tam '1 ay' boyunca yerinden indirilmeden asılı kalır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00173",
@@ -2811,7 +2858,9 @@
       "I, II ve III"
     ],
     "aciklama": "İlgili madde: MADDE 52.\nHükmün özü: İlanen tebligatlarda hak düşürücü sürelerin başlangıç miladını ve hakimin bu süreyi uzatmadaki yasal azami tavan sınırını belirler.\nNeden doğru: Yönetmeliğin 52. maddesine göre ilan yoluyla tebliğ son ilan tarihinden itibaren 7 gün sonra yapılmış sayılır (I doğru). Merci daha uzun süre tayin edebilir ama bu süre 15 günü geçemez (III doğru). Süreyi kısaltma yetkisi (II) ise kanunen yoktur. Bu durumda I ve III numaralı öncüller doğrudur.\nNerede karışır: Gerekçeli kararla ilanın hemen ertesi günü tebligatın kesinleşebileceği veya uzatılan sürenin 30 güne kadar çıkabileceği yanılgısı oluşabilir.\nAklında kalsın: İlanda standart bekleme vadesi '7 gün'dür; hâkim isterse bu süreyi uzatabilir ama uzatılan tavan sınır asla '15 günü' geçemez.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00174",
@@ -2843,7 +2892,9 @@
       "Usulsüzlük halinde muhatabın beyanı dikkate alınmaz; evrakın postaneye iade edildiği tarih yasal tebliğ tarihi sayılır."
     ],
     "aciklama": "İlgili madde: MADDE 53.\nHükmün özü: Şekil eksikliklerine rağmen işlemin asıl amacına (bilgilendirmeye) ulaştığı hallerde muhatabın iradesini ve beyanını üstün kılan kuraldır.\nNeden doğru: Yönetmeliğin 53. maddesi uyarınca tebliğ usulüne aykırı yapılmış olsa bile muhatap tebliği öğrenmişse geçerlidir ve muhatabın öğrendiğini beyan ettiği tarih tebliğ tarihi kabul edilir. B seçeneği bu emredici kuralı eksiksiz barındırmaktadır.\nNerede karışır: Usulsüzlüğü postacının fark ettiği veya evrakın üzerindeki hatalı mühür tarihinin mecburen tebliğ miladı sayılacağı yanılgısı oluşabilir.\nAklında kalsın: Tebligat usulsüzse anahtar muhataptadır; muhatap 'ben evrakı şu gün okudum/öğrendim' diyerek hangi tarihi fısıldarsa (beyan ederse), kanun o günü resmi tebliğ tarihi yazar.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00175",
@@ -2875,7 +2926,9 @@
       "Evrak binanın girişindeki apartman yöneticisine imza karşılığı emanet bırakılır."
     ],
     "aciklama": "İlgili madde: MADDE 57.\nHükmün özü: Yargısal süreçlerin muhatabın taşınma veya adres bildirmeme ihmali yüzünden tıkanmasını önleyen, eski adrese asma anına kesin sonuç bağlayan 35. madde yaptırımıdır.\nNeden doğru: Yönetmeliğin 57. maddesi uyarınca adresini değiştiren yeni adresini bildirmez ve AKS adresi de yoksa, adres araştırması yapılmaksızın eski adresin kapısına örnek tebliğ evrakı asılır ve asılma tarihi tebliğ tarihi sayılır. Doğru tanım B şıkkıdır.\nNerede karışır: Kapıya asılma anından itibaren normal ilanen tebligatlardaki gibi 7 veya 15 gün bekleneceği, asılma gününün tebliğ tarihi sayılmayacağı zannedilir.\nAklında kalsın: Adresini saklayıp taşınan muhataba tolerans yoktur; postacı evrakı eski evin dış kapısına 'astığı an' (asılma tarihinde) tebligat hukuken tamamlanmış (yapılmış) sayılır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00176",
@@ -2907,7 +2960,9 @@
       "Her iki taraf vekilinin de aynı baroya kayıtlı olması ön şarttır."
     ],
     "aciklama": "İlgili madde: MADDE 58, 59, 60 ve 61.\nHükmün özü: Adliye içi/kalem ortamında veya vekiller arasında yüz yüze yürütülen doğrudan teslim işlemlerinin klasik tebligat şekilciliğinden muaf tutulması kuralıdır.\nNeden doğru: Yönetmeliğin 61. maddesinde hiçbir istisnaya yer verilmeksizin; '59 uncu ve 60 ıncı maddeler gereğince yapılan tebligatta ayrıca tebliğ mazbatası tanzim edilmez.' kuralı emredilmiştir. (Ayrıca Madde 58'de de celse/kalem içi teslimde mazbata düzenlenmeyeceği belirtilmiştir). Doğru muafiyet B şıkkıdır.\nNerede karışır: Her yasal tebligatın arkasında mutlaka resmi bir ispat belgesi (mazbata) basılması gerektiği yönündeki genel kural, bu yüz yüze veya makbuzlu teslimlerin muafiyetiyle karıştırılır.\nAklında kalsın: Kalemde, duruşmada evrak aldıysan veya vekiller kendi arasında makbuzla evrak teslim ettiyse posta masrafı çıkmaz, postacı beklenmez ve ayrıca 'tebliğ mazbatası' düzenlenmesi aranmaz.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00177",
@@ -2938,7 +2993,9 @@
       "Kabul Edildi"
     ],
     "aciklama": "İlgili madde: MADDE 65.\nHükmün özü: İddia makamı olan savcılığa fiziki evrak teslimlerinde, savcının dosyayı incelediğini ve kabul ettiğini gösteren emredici yasal mühür/yazı şerhidir.\nNeden doğru: Yönetmeliğin 65. maddesinin ikinci cümlesinde açıkça; 'Elektronik ortamda güvenli elektronik imzalı gönderilen evrak hariç, Cumhuriyet savcısı evrak aslına Görüldü ibaresi yazıp imzalar.' hükmü emredilmiştir. Doğru yasal ibare C şıkkıdır.\nNerede karışır: Günlük bürokratik dilde sıkça kullanılan 'Okundu', 'Teslim Alındı' veya 'Tebellüğ Edildi' gibi ifadelerin resmi savcılık şerhi yerine geçebileceği yanılgısı oluşur.\nAklında kalsın: Savcının fiziki tebligat evrakının üzerine bizzat el yazısıyla düşeceği yasal imza şerhi 'Görüldü' kelimesidir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00178",
@@ -2975,7 +3032,9 @@
     "mevzuatAlintiSurum": "2025-08-20",
     "maddeEslemeYontemi": "resmi-metin-paragraf-benzerligi",
     "maddeEslemeSkoru": 0.351,
-    "maddeEslemeFarki": 0.219
+    "maddeEslemeFarki": 0.219,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00179",
@@ -3006,7 +3065,9 @@
       "Pembe"
     ],
     "aciklama": "İlgili madde: MADDE 79.\nHükmün özü: Posta dağıtım otomasyonunda ve kurye aşamasında evrakın doğrudan muhtara bırakılma gücü taşıyan resmi MERNİS (AKS) adresi olduğunu memura hatırlatan kurumsal görsel renk standardıdır.\nNeden doğru: Yönetmeliğin 79. maddesinin ikinci fıkrasının son cümlesinde; 'Ekli örneklere göre bastırılacak evrak beyaz renkte olur; ancak AKS adresine göre düzenlenecek tebliğ zarfı açık mavi renkte bastırılır.' emredici hükmü yer almaktadır. Doğru renk C seçeneğidir.\nNerede karışır: Adliyelerden veya kurumlardan çıkan tüm resmi posta zarflarının standart beyaz veya saman sarısı zarf rengiyle basıldığı ön kabulü yanıltıcı olabilmektedir.\nAklında kalsın: Standart tüm tebligat kağıtları ve zarfları beyaz renktedir; ancak doğrudan muhtara bırakma ve kapıya asma yetkisi veren o kritik AKS (Mernis) tebligat zarfının rengi 'açık mavi'dir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00180",
@@ -3038,7 +3099,9 @@
       "Gönderici merciin evrakı güvenli elektronik imza ile onayladığı tarihte"
     ],
     "aciklama": "İlgili madde: MADDE 12.\nHükmün özü: Elektronik tebligatta hak düşürücü sürelerin başlangıcına esas teşkil eden ve muhatabın iradi okuma fiilinden bağımsız kılınan kesin yasal süredir.\nNeden doğru: Yönetmeliğin 12. maddesinin ilgili fıkrası uyarınca; elektronik yolla yapılan tebligat, muhatabın elektronik adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır. Bu süre emredici olup esnetilemez.\nNerede karışır: Kişinin e-postayı fiilen açtığı, tıkladığı veya sisteme giriş yaptığı tarihin tebliğ miladı olduğu yönündeki pratik düşünce en büyük sınav tuzağıdır.\nAklında kalsın: Elektronik tebligatta okuma tarihi önemsizdir; evrak kutuya ulaştığı tarihi izleyen 5. günün sonunda saat 00:00 itibarıyla tebligat hukuken bitmiş (yapılmış) sayılır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00181",
@@ -3069,7 +3132,9 @@
       "Kanunda sayılan davetiye türlerinin tamamı zarfsız gönderilebilir."
     ],
     "aciklama": "İlgili madde: MADDE 73.\nHükmün özü: Tebliğ evraklarının kapalı zarf içinde gönderilmesi ana kuralına karşı, pratiklik ve usul kolaylığı amacıyla getirilen zarfa konulma muafiyetlerinin (istisnai davetiye türlerinin) sınırlarıdır.\nNeden doğru: Yönetmeliğin ilgili hükümleri uyarınca; davetiye, basit usulü muhakeme davetiyesi ve yemin davetiyesi bu zarfın içine konmadan da gönderilebilir. Ancak dava dilekçeleri ve ekleri gizlilik ve bütünlük gereği mutlak surette kapalı zarf içinde gönderilmek zorundadır.\nNerede karışır: Mahkemeden çıkan her türlü resmi evrakın, dava dilekçeleri de dahil olmak üzere, arkasına tebliğ mazbatası basılarak zarfsız açık gönderilebileceği zannedilmektedir.\nAklında kalsın: Tebligat kural olarak kapalı zarfla gider; zarfsız, açık gönderilebilecek istisnalar sadece 3 tanedir: Standart davetiye, basit usul davetiyesi ve yemin davetiyesidir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00182",
@@ -3106,7 +3171,9 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.25,
     "alintiKapsamYeni": 0.5,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00183",
@@ -3138,7 +3205,9 @@
       "Muhatapla aynı soyadı taşımak şartıyla yaş ve ehliyet aranmaz."
     ],
     "aciklama": "İlgili madde: MADDE 25.\nHükmün özü: Muhatap dışındaki kişilere yapılan tebligatın hukuki sıhhatini ve evrakın muhataba ulaştırılabilme bilincini koruyan asgari görünüş koruması kriteridir.\nNeden doğru: Yönetmeliğin 25. maddesinde; 'Muhatap yerine kendisine tebliğ yapılacak kimsenin görünüşe nazaran onsekiz yaşından aşağı olmaması ve bâriz bir surette ehliyetsiz bulunmaması lazımdır.' hükmü açıkça emredilmiştir.\nNerede karışır: Kişinin nüfus kaydına göre fiilen ergin olup olmadığının postacı tarafından nüfus cüzdanı kontrolüyle aranacağı zannedilir; oysa kanun 'görünüşe nazaran' diyerek dış algıyı esas almıştır.\nAklında kalsın: Muhatabın yerine evdeki bir başkasına evrak verilecekse iki yasal filtre vardır: Kişi 'görünüşe göre' 18'den küçük olmayacak ve kişide 'bariz' bir akıl zayıflığı/ehliyetsizlik sezilmeyecektir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00184",
@@ -3170,7 +3239,9 @@
       "Teslim tarihinden itibaren otuz gün geçmesiyle re'sen"
     ],
     "aciklama": "İlgili madde: MADDE 29.\nHükmün özü: Muhatabın adresten sadece geçici olarak ayrıldığı durumlarda, evrakın adresteki ikame kişilere elden teslim edilmesiyle tebliğin tamamlanma anını belirler.\nNeden doğru: Yönetmeliğin 29. maddesi uyarınca; muhatabın muvakkaten başka bir yere gittiğinin belirtilmesi halinde tebligat, tebliğ evrakının adresteki kişilere verildiği tarihte yapılmış sayılır. Kapıya ihbarname yapıştırılmadığı için doğrudan teslim tarihi esas alınır.\nNerede karışır: Maddede geçen 'onbeş gün sonra yapılmış sayılma' kuralı, evrakın şahıslara teslim edildiği durumlar için değil, sadece ve sadece 'ihbarname kapıya yapıştırılmışsa' geçerli olan bir ek süredir.\nAklında kalsın: Geçici ayrılmada evrak evdeki kişiye (eşe, çocuklara) elden teslim edildiyse, tebliği aldıkları o gün (teslim tarihi) tebligat hukuken yapılmış sayılır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00185",
@@ -3202,7 +3273,9 @@
       "Evrakı apartman kapıcısına emanet ederek durumu çıkaran mercie SMS ile bildirir."
     ],
     "aciklama": "İlgili madde: MADDE 31.\nHükmün özü: Adres kayıt sistemindeki (MERNİS) resmi adresin mutlak bağlayıcılığı ilkesi uyarınca, muhatap adreste fiziken bulunmasa bile tebliği hukuken kesinleştiren varsayım usulüdür.\nNeden doğru: Yönetmeliğin 31. maddesinin ikinci fıkrasına göre; gösterilen adres muhatabın adres kayıt sistemindeki adresi olup, muhatap o adreste hiç oturmamış veya sürekli ayrılmış olsa dahi, tebliğ memuru evrakı muhtar, ihtiyar heyeti azası veya zabıtaya imza karşılığı teslim eder ve ihbarnameyi kapıya yapıştırır.\nNerede karışır: Muhatabın adreste 'hiç oturmamış' olması durumunda, postacının evrakı muhtara bırakamayacağı ve 'tanınmıyor' diyerek iade etmesi gerektiği zannedilmektedir.\nAklında kalsın: Eğer evrak MERNİS (AKS) adresine geldiyse muhatap orada hiç yaşamamış olsa bile kaçış yoktur; evrak muhtara bırakılır, kapıya yapıştırılır ve o gün tebliğ yapılmış sayılır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00186",
@@ -3268,7 +3341,9 @@
       "Geceleyin tebligat ancak ceza davalarına ilişkin evraklarda caiz olup hukuk davalarında yasaktır."
     ],
     "aciklama": "İlgili madde: MADDE 34.\nHükmün özü: Tebligat işlemlerinin zaman sınırına takılmaksızın, yargısal ve idari süreçlerin aksamaması adına kesintisiz yürütülebilmesi kuralıdır.\nNeden doğru: Yönetmeliğin 34. maddesinde hiçbir istisna veya ön koşul getirilmeksizin açık ve net olarak; 'Geceleyin de tebligat yapılması caizdir.' hükmü emredilmiştir.\nNerede karışır: İş hukukundaki mesai saatleri veya devlet dairelerinin gece kapalı olması nedeniyle, fiziki dağıtıcıların gece vakti kapıyı çalarak tebligat yapamayacağı yanılgısı oluşmaktadır.\nAklında kalsın: Tebligatta zaman engeli yoktur; postacı gündüz bulamadığı muhatabın kapısını geceleyin de yasal olarak çalabilir ve tebligatı icra edebilir.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00188",
@@ -3300,7 +3375,9 @@
       "İlanın hangi merciden verildiği ve daveti içeriyorsa hazır bulunulacak yer, gün ve saat"
     ],
     "aciklama": "İlgili madde: MADDE 50.\nHükmün özü: İlanen tebligat metninin, muhatabın kendisinin arandığını ve uyuşmazlığın ne olduğunu net bir şekilde anlamasını sağlayan asgari şekli şartlarıdır.\nNeden doğru: Yönetmeliğin 50. maddesinde ilanda nelerin yazılacağı açıkça sayılmıştır (taraflar, konu, merci, gün, saat vb.). Davayı açan veya tebliği talep eden tarafın banka hesap numarası veya detaylı şahsi kimlik dökümleri ilan metninin zorunlu yasal unsurları arasında yer almaz.\nNerede karışır: İlanda sadece mahkemenin adının yazılmasının yeterli olduğu, muhatabın eski adres detaylarının veya evrak özetinin gazetede basılmayacağı yanılgısı oluşabilir.\nAklında kalsın: İlan metni eksiksiz bir kılavuz olmalıdır; ilana bakan muçhul muhatap kimin arandığını, hangi adliyeden arandığını ve uyuşmazlığın özetini ilandan okuyabilmelidir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00189",
@@ -3332,7 +3409,9 @@
       "Dosya doğrudan bölge adliye mahkemesi adalet komisyonuna sevk edilir."
     ],
     "aciklama": "İlgili madde: MADDE 8.\nHükmün özü: Tebligat masraflarının peşin ödenmesi ilkesine riayet edilmemesinin, talep sahibinin istem hakkı üzerindeki negatif usuli yaptırımıdır.\nNeden doğru: Yönetmeliğin 8. maddesi uyarınca; çıkarılacak merci tarafından tayin olunan süre içinde gerekli masrafı vermeyen taraf, o tebligatın yapılmasını isteme talebinden sarfınazar etmiş (vazgeçmiş) sayılır ve işlem yürütülmez.\nNerede karışır: Masraf eksik olsa dahi adil yargılanma hakkı gereği devletin bu harcamayı tamamlayıp tebligatı re'sen çıkartmak zorunda olduğu yönündeki yorumlar yanılgı doğurur.\nAklında kalsın: Masraf yoksa usul durur; tayin edilen sürede parayı yatırmayan kişi kanunen o talepten vazgeçmiş (sarfınazar etmiş) sayılır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00190",
@@ -3364,7 +3443,9 @@
       "Evrak kolluk arşivinde muhatap adrese gelene kadar en az altı ay boyunca bekletilir."
     ],
     "aciklama": "İlgili madde: MADDE 5.\nHükmün özü: PTT sistemine alternatif olarak işletilen kolluk vasıtasıyla tebligat yönteminde mülki idare amiri (vali/kaymakam) emir/onay mekanizmasının mutlak bağlayıcılığıdır.\nNeden doğru: Yönetmeliğin 5 nci maddesinin ikinci fıkrasına göre; kolluk vasıtasıyla tebligat yapılabilmesi için mahalli mülki idare amirine müracaat edilmesi gerekir; mülki amir emri olmaksızın doğrudan kolluğa gönderilen tebliğ evrakı iade olunur. Doğru aksiyon B seçeneğidir.\nNerede karışır: Kolluk birimlerinin (polis veya jandarmanın) adliyenin ve mahkemelerin doğrudan birer infaz veya yürütme kolu gibi algılanması, mülki amir aracı onayı olmaksızın da doğrudan tebligata çıkarılabileceği yanılgısını doğurur.\nAklında kalsın: Kolluk postacılık yapacaksa mutlaka araya valilik veya kaymakamlık girecektir; mülki amirin emri/mührü olmadan doğrudan karakola gönderilen evrak kapıdan geri döner (iade edilir).",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00191",
@@ -3396,7 +3477,9 @@
       "Tebliğ evrakı sadece şirket genel müdürünün şahsi konut adresindeki aile fertlerine teslim edilebilir."
     ],
     "aciklama": "İlgili madde: MADDE 21.\nHükmün özü: Tüzel kişi muhataplarda, asıl yetkili temsilcilerin (müdür/başkan) yokluğu anında evrakın teslim edileceği ikame personelin kurumsal hiyerarşik sorumluluk basamaklarıdır.\nNeden doğru: Yönetmeliğin 21 nci maddesine göre tüzel kişiler adına tebliği alacak şahıs yerinde yoksa evrak sürekli çalışan memur/müstahdeme verilir. Ancak bu kişinin görev itibarıyla temsilciden sonra gelen veya evrak müdürü gibi bu işle görevli olması gerekir; bunlar yoksa durum mazbataya yazılıp diğer personele bırakılır. Doğru tanım B şıkkıdır.\nNerede karışır: Şirkette kapıdaki herhangi bir kuryeye, temizlik personeline veya çaycıya hiyerarşik sıra gözetilmeden ve durum mazbataya şerh düşülmeden doğrudan evrak verilebileceği yanılgısı oluşabilmektedir.\nAklında kalsın: Şirkette yetkili yoksa evrak doğrudan sıradan personele teslim edilmez; önce müdür yardımcısı veya evrak şefi gibi 'temsilciden sonra gelen amir' aranır, o da yoksa durum mazbataya yazılarak diğer personele verilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00192",
@@ -3428,7 +3511,9 @@
       "İlamat ve infaz bürosundan sorumlu Cumhuriyet savcısı"
     ],
     "aciklama": "İlgili madde: MADDE 28.\nHükmün özü: Uzun süreli hapis cezası alan mahkûmların kısıtlanması (vesayet altına alınması) nedeniyle tebligat muhatabının cezaevi idaresinden çıkarılarak yasal temsilciye (vasiye) kaydırılması kuralıdır.\nNeden doğru: Yönetmeliğin 28 nci maddesinin ikinci cümlesinde açıkça; 'Bir yıl veya daha fazla hürriyeti bağlayıcı ceza ile mahkûm olup temsilci atanmış olanlara tebligat temsilciye yapılır.' hükmü emredilmiştir. Dolayısıyla kurumsal asıl muhatap vasi/temsilcidir. Doğru cevap C şıkkıdır.\nNerede karışır: Cezaevindeki tüm mahkûmlara ait evrakların, süresine veya vesayet statüsüne bakılmaksızın her durumda sadece cezaevi müdürüne (Madde 28/1) teslim edilerek tamamlanabileceği ezberi yanılgı yaratır.\nAklında kalsın: Kısa süreli tutuklu/hükümlüde adres 'Cezaevi Müdürü'dür; ancak süre '1 yıl veya daha fazla mahkûmiyet' ise ve kişiye vasi atanmışsa tebligat artık cezaevine değil doğrudan 'temsilciye (vasiye)' gitmek zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00193",
@@ -3460,7 +3545,9 @@
       "İhbarnamenin kapıda asılı kaldığı on günlük sürenin dolduğu an"
     ],
     "aciklama": "İlgili madde: MADDE 29.\nHükmün özü: Geçici ayrılma durumlarında evrakı teslim almaktan kaçınan üçüncü kişilerin yarattığı tıkanıklığı aşan ve muhataba adrese dönüşü için tanınan yasal güvence bekleme süresidir.\nNeden doğru: Yönetmeliğin 29 ncu maddesinin son cümlesinde hiçbir yoruma yer bırakılmaksızın; 'kabulden çekinme halinde tebligat, 31 inci maddeye göre yapılır... ihbarname kapıya yapıştırılmışsa bu tarihten itibaren onbeş gün sonra yapılmış sayılır.' hükmü emredilmiştir. Doğru mühlet C şıkkında verilmiştir.\nNerede karışır: Normal adreste bulunmama (Madde 31) tebligatlarında tebliğ tarihi 'doğrudan yapıştırıldığı gün' iken, geçici ayrılma itirazlı kapıya yapıştırmalarda '15 gün sonrası'dır; bu iki fark sürekli karışır.\nAklında kalsın: Evdeki kişi 'muhatap geçici gitti' deyip evrakı almaz ve kapıya yapıştırılırsa, muhatap yoldadır diye sistem ona tam '15 gün' avans tanır, tebliğ 15 gün sonra kesinleşir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00194",
@@ -3492,7 +3579,9 @@
       "İhbarname kapıda asılı kaldıktan sonra muhtarın evrakı arşive kaldırdığı tarih"
     ],
     "aciklama": "İlgili madde: MADDE 31.\nHükmün özü: Adres kayıt sistemindeki (MERNİS) resmi adresin mutlak bağlayıcılığı ilkesi uyarınca, muhatap adreste fiziken bulunmasa veya hiç yaşamamış olsa bile kapıya asma anına doğrudan tebliğ geçerliliği bağlayan varsayım kuralıdır.\nNeden doğru: Yönetmeliğin 31 nci maddesinin ikinci fıkrasının son cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Tebliğ tarihi, ihbarnamenin kapıya yapıştırıldığı tarihtir.' hükmü emredilmiştir. Doğru seçenek A şıkkıdır.\nNerede karışır: AKS adresine gönderilen evrak kapıya asıldığında da, geçici ayrılmadaki (Madde 29) gibi bir 15 günlük bekleme süresinin aranacağı yanılgısı en büyük sınav tuzağıdır.\nAklında kalsın: Eğer evrak mavi zarfla MERNİS (AKS) adresine geldiyse muhatap orada hiç yaşamamış olsa bile kaçış yoktur; evrak muhtara bırakılır, kapıya yapıştırılır ve o yapıştırılma günü (asılma tarihi) tebligat hukuken bitmiş (yapılmış) sayılır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00195",
@@ -3524,7 +3613,9 @@
       "Dava dosyası mahkemece kesinleşene kadar süresiz olarak"
     ],
     "aciklama": "İlgili madde: MADDE 33.\nHükmün özü: Muhtara veya kolluğa teslim edilen evrakların arşiv güvencesi altına alınması ve muhatabın gelip teslim alabilmesi için tanınan makul yasal koruma süresidir.\nNeden doğru: Yönetmeliğin 33 ncü maddesinin birinci fıkrasına göre; muhtar, ihtiyar heyeti azası veya kolluk görevlileri kendilerine teslim edilen evrakı üç ay saklamakla yükümlüdürler. Doğru süre B şıkkında verilmiştir.\nNerede karışır: Muhtarlıktaki evrakların yıllarca bekletilebileceği veya kapıdaki ihbarnamenin de 3 ay kalması gerektiği yönündeki yanlış inanışlar karıştırılmaktadır. İhbarname kapıda 10 gün kalır, evrak muhtarda 3 ay saklanır.\nAklında kalsın: Muhtarın evrakı saklama vadesi tam '3 ay'dır (90 gün); muhatap bu süre içinde gelip evrakını muhtarlıktan teslim alabilir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00196",
@@ -3556,7 +3647,9 @@
       "Zarfın içindeki evrakın nüsha sayısının zarfın üzerine yazılması yasal olarak engellenmiştir."
     ],
     "aciklama": "İlgili madde: MADDE 35.\nHükmün özü: Tebligat ispat belgesinin netlik ve tek adres bağlayıcılığı ilkesi uyarınca, karmaşayı önlemeyi amaçlayan şekli geçerlilik standardıdır.\nNeden doğru: Yönetmeliğin 35 nci maddesinin son fıkrasında hiçbir yoruma yer bırakılmaksızın; 'Tebliğ mazbatalı zarf birden fazla adres içeremez; aksi halde iade edilir.' hükmü emredilmiştir. Doğru tanım B seçeneğidir.\nNerede karışır: Evrakın üzerinde yazan tüm alternatif veya ek adreslerin postacı tarafından aynı zarfla tek tek gezilerek denenmesi ve şerh düşülmesi gerektiği yönündeki hatalı pratik taşra alışkanlıkları mevzuata aykırıdır.\nAklında kalsın: Tebligat zarfı nettir; bir zarfın üstünde tek bir adres olur, eğer liste gibi 'birden fazla adres' sızdırıldıysa PTT o zarfı dağıtıma çıkarmaz, doğrudan 'mercie iade' eder.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00197",
@@ -3588,7 +3681,9 @@
       "Muhatabın kendi soyadını taşıyan birinci derece bir akrabasının huzurunda parmağı bastırır."
     ],
     "aciklama": "İlgili madde: MADDE 37.\nHükmün özü: İmza atamayan kişinin işlem güvenliğini doğrulayacak sivil tanık (komşu) bulunamadığında veya kaçındığında, usulün resmi kamusal tanıklar eliyle tamamlanması şartıdır.\nNeden doğru: Yönetmeliğin 37 nci maddesinin son fıkrasında açıkça; okuryazar bir komşu bulunmaz veya bulunan komşu imzadan imtina ederse, tebliğ memurunun o mahalle veya köyün muhtarı veya ihtiyar heyeti azasından birini veyahut bir kolluk görevlisini davet edeceği ve işlemin bunların huzurunda yapılacağı emredilmiştir. Doğru cevap C şıkkıdır.\nNerede karışır: Komşu imza atmadığında işlemin kilitleneceği veya postacının şahit olmaksızın tek başına parmak bastırıp adresten ayrılabileceği yanılgısı oluşabilmektedir.\nAklında kalsın: Komşu yoksa veya imzadan kaçıyorsa yasal yedek şahitler resmi görevlilerdir: Postacı ya 'muhtarı/azayı' çağırır ya da bir 'kolluk görevlisi' huzurunda parmağı bastırır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00198",
@@ -3622,7 +3717,9 @@
       "beş ay önce"
     ],
     "aciklama": "İlgili madde: MADDE 41.\nHükmün özü: Sınır ötesi evrak gönderimlerindeki posta gecikmelerini hesaba katarak muhatabın gününde hazır olmasını amaçlayan asgari süre barajıdır.\nNeden doğru: Yönetmeliğin 41 nci maddesinde kısa ve net olarak; 'Yabancı ülkelere gönderilecek ve belirli bir günü içeren tebliğ evrakının, belirlenen günden en az üç ay önce ilgili bakanlığa gönderilmesi gerekir.' emri yer almaktadır. Doğru vade D şıkkıdır.\nNerede karışır: Yurt içi davalardaki genel 10 veya 15 günlük davetiye tebliğ süreleri, uluslararası tebligatın bu geniş '3 aylık' emredici hazırlık mühletiyle karıştırılabilir.\nAklında kalsın: Yurt dışına günlü evrak yollanacaksa zaman barajı geniştir; dosya duruşma tarihinden 'en az 3 ay önce' yola çıkmış (ilgili bakanlığa verilmiş) olmalıdır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00199",
@@ -3654,7 +3751,9 @@
       "Tüzel kişilere ait tebligatlarda kapıya asma işlemi sadece şirket genel müdürünün şahsi konut kapısına yapılabilir."
     ],
     "aciklama": "İlgili madde: MADDE 57.\nHükmün özü: Tüzel kişilerin resmi sicil ve kayıtlarda yer alan kurumsal adreslerinin mutlak bağlayıcılığı ilkesi uyarınca, gerçek kişilerde aranan 'daha önce usulüne uygun başarılı tebligat yapılmış olma' ön şartını tüzel kişiler için devredışı bırakan emredici kuraldır.\nNeden doğru: Yönetmeliğin 57 nci maddesinin dördüncü fıkrasında açıkça; 'Daha önce tebligat yapılmamış olsa bile, tüzel kişiler bakımından resmî kayıtlardaki adresleri esas alınır ve bu madde hükümleri uygulanır.' kuralı emredilmiştir. Doğru muafiyet B şıkkıdır.\nNerede karışır: Bir şirkete 35 nci maddeye göre tebligat yapılabilmesi için, o şirkete dava sürecinde daha önce mutlaka en az bir kez başarılı şekilde 'elden tebligat' yapılmış olması gerektiği ezberi gerçek kişilerle karıştırılmaktadır.\nAklında kalsın: Gerçek kişiye 35 uygulamak için geçmişte 'en az 1 kez başarılı tebliğ' şarttır; ancak muhatap şirket/tüzel kişiyse geçmişe bakılmaz, resmi kayıttaki adrese ilk evrak gelse ve şirket taşınmış olsa bile doğrudan kapıya asılır ve tebliğ kesinleşir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00200",
@@ -3686,7 +3785,9 @@
       "Adli yardım alanların masrafları adli yıl sonunda toplu olarak o yerin il idare kurulunca bütçeleştirilir."
     ],
     "aciklama": "İlgili madde: MADDE 8.\nHükmün özü: Adli yardım müessesesinin sağladığı mali güvence uyarınca, tebligat giderlerinin devlet tarafından geçici olarak üstlenilmesi ve yargılama sonundaki rücu mekanizmasıdır.\nNeden doğru: Yönetmeliğin 8. maddesinin birinci fıkrasının son cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Adli yardımdan faydalananların masrafları ileride haksız çıkacak taraftan alınmak üzere ilgili mercilerce ödenir.' hükmü emredilmiştir.\nNerede karışır: Adli yardımdan faydalananların masraflarının bütünüyle silindiği veya kimseden hiçbir şekilde tahsil edilmeyeceği yönündeki eksik bilgiler yanılgıya yol açar.\nAklında kalsın: Devlet adli yardım alanın tebligat parasını peşin öder; ancak dava bitip haksız çıkan (davayı kaybeden) taraf belli olduğunda, harcanan tüm bu parayı o taraftan rücuen tahsil eder.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00201",
@@ -3718,7 +3819,9 @@
       "Evrak sadece tebliği çıkaran mahkeme başkanının veya daire amirinin şahsi mührüyle kesinleşir."
     ],
     "aciklama": "İlgili madde: MADDE 13.\nHükmün özü: Talep üzerine çıkarılan evraklar ile idarenin/mahkemenin kendi inisiyatifiyle (re'sen) düzenlediği evrakların imza sıhhati yönünden sorumluluk alanıdır.\nNeden doğru: Yönetmeliğin 13. maddesinin birinci fıkrasının üçüncü cümlesinde açık ve net olarak; 'Resen yapılan tebligat evrakı yetkili memurca imzalanır.' hükmü getirilmiştir. Bu emredici kural C şıkkında verilmiştir.\nNerede karışır: Resen yapılan işlemlerde de iş sahibi veya vekilinin imzasının (M.13/1-b) mutlak surette bulunması gerektiği zannedilerek memur yetkisi gözden kaçırılmaktadır.\nAklında kalsın: Mahkeme veya daire bir işlemi kendi kendine (re'sen) yapıyorsa, o evrakın altındaki yasal sorumluluk ve imza mührü 'yetkili memura' aittir.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00202",
@@ -3750,7 +3853,9 @@
       "Muhatabın yanında en az iki meslektaşının veya akrabasının şahit olarak hazır bulunması"
     ],
     "aciklama": "İlgili madde: MADDE 17.\nHükmün özü: Adres dışı alanlarda icra edilecek tebligatlarda muhatabın rıza ve kabul hakkının üstün tutulması ilkesidir.\nNeden doğru: Yönetmeliğin 17. maddesinin birinci fıkrasında net bir şekilde; 'Bir şahsa adresinden başka yerde tebligat yapılabilmesi onun kabulü halinde mümkündür.' hükmü emredilmiştir. Rıza varsa adres dışı tebliğ muteberdir.\nNerede karışır: Tebliğ memurunun muhatabı sokakta veya adliye koridorunda gördüğü an, şahsın rızasına bakılmaksızın evrakı zorla tebliğ edebileceği yönündeki hatalı taşra uygulamaları yanılgı üretir.\nAklında kalsın: Ev veya iş yeri dışında postacı seni yakalarsa evrakı zorla veremez; adres dışı teslimatın yasal tek anahtarı muhatabın o an evrakı 'kabul etmesi'dir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00203",
@@ -3782,7 +3887,9 @@
       "Davanın asıl sahibi olan asilin durumu vekilinden fiilen öğrendiği gün"
     ],
     "aciklama": "İlgili madde: MADDE 18.\nHükmün özü: Çoklu vekillik durumlarında, hak düşürücü sürelerin ve itiraz vadelerinin başlangıcını sabitleyen emredici ilk teslim anı kuralıdır.\nNeden doğru: Yönetmeliğin 18. maddesinin birinci fıkrasının üçüncü cümlesinde hiçbir istisnaya yer verilmeksizin; 'birden fazla vekile yapılmışsa ilkine yapılan tebliğ tarihi esas alınır.' hükmü yer almaktadır.\nNerede karışır: Hak kaybı olmasın diye, çoklu avukatlarda evrakı en son teslim alan avukatın tarihinin (D şıkkı) yasal süreleri başlatacağı yönündeki iyi niyetli yorumlar en büyük sınav tuzaklarındandır.\nAklında kalsın: Dosyada 5 avukat da olsa, PTT evrakı bunlardan 'ilk' hangisine ulaştırıp imzalattıysa, kronometre o gün saat 00:00 itibarıyla işlemeye başlar.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00204",
@@ -3814,7 +3921,9 @@
       "Doğrudan İçişleri Bakanlığı taşra teşkilatı memurları"
     ],
     "aciklama": "İlgili madde: MADDE 24.\nHükmün özü: Savaş veya seferberlik (sefer) koşullarında ordu mensuplarına ulaşmayı amaçlayan, askeri hiyerarşi içi doğrudan teslim ve imza disiplinidir.\nNeden doğru: Yönetmeliğin 24. maddesinin ikinci cümlesinde açık ve net olarak; 'Tebligatı kıta komutanı veya kurum amiri gibi en yakın üst yapar.' hükmü emredilmiştir. Doğru yetkili C şıkkında verilmiştir.\nNerede karışır: Sefer durumlarında da askeri şahıslara yönelik evrakların normal mesai düzenindeki gibi nöbetçi amiri veya subayı (Madde 23) eliyle teslim edileceği zannedilmektedir.\nAklında kalsın: Sefer (savaş) hali girmişse, cephedeki askere evrakı bizzat imzalatarak verecek tek yetkili kendi 'Kıta Komutanı veya en yakın amiri olan üstü'dür.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00205",
@@ -3846,7 +3955,9 @@
       "Hastanede bulunan mahkûmlara sadece elektronik tebligat (UETS) yapılması yasal bir zorunluluktur."
     ],
     "aciklama": "İlgili madde: MADDE 28.\nHükmün özü: Mahkûmların geçici olarak sağlık kurumlarında bulunmasının, cezaevi idaresinin ve vasi/temsilcinin yasal tebligat aracılığı sorumluluğunu ortadan kaldırmayacağı kuralıdır.\nNeden doğru: Yönetmeliğin 28 nci maddesinin son cümlesinde hiçbir tereddüde yer bırakılmaksızın; 'Hastanede bulunmaları halinde de aynı hükümler uygulanır.' emri verilmiştir. Bu durumda cezaevi kuralları hastane sürecinde de aynen geçerlidir.\nNerede karışır: Muhatap hastanede olduğu için evrakın sivil hastane yönetimine (başhekime veya başhemşireye) verilerek tamamlanabileceği yanılgısı oluşabilir.\nAklında kalsın: Mahkûm hastaneye sevk edilse bile hukuki statüsü değişmez; ona yapılacak tebligatı yine cezaevi müdürlüğü temin eder veya süre 1 yılı aşmışsa evrak 'vasiye/temsilciye' gider.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00208",
@@ -3878,7 +3989,9 @@
       "Davanın asıl sahibi olan asilin durumu vekilinden fiilen öğrendiği gün"
     ],
     "aciklama": "İlgili madde: MADDE 18.\nHükmün özü: Çoklu vekillik durumlarında, hak düşürücü sürelerin ve itiraz vadelerinin başlangıcını sabitleyen emredici ilk teslim anı kuralıdır.\nNeden doğru: Yönetmeliğin 18. maddesinin birinci fıkrasının üçüncü cümlesinde hiçbir istisnaya yer verilmeksizin; 'birden fazla vekile yapılmışsa ilkine yapılan tebliğ tarihi esas alınır.' hükmü yer almaktadır.\nNerede karışır: Hak kaybı olmasın diye, çoklu avukatlarda evrakı en son teslim alan avukatın tarihinin (D şıkkı) yasal süreleri başlatacağı yönündeki iyi niyetli yorumlar en büyük sınav tuzaklarındandır.\nAklında kalsın: Dosyada 5 avukat da olsa, PTT evrakı bunlardan 'ilk' hangisine ulaştırıp imzalattıysa, kronometre o gün saat 00:00 itibarıyla işlemeye başlar.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00209",
@@ -3910,7 +4023,9 @@
       "Evrakı eski binanın giriş kapısına asarak tebligatı 35 nci maddeye göre re'sen tamamlar."
     ],
     "aciklama": "İlgili madde: MADDE 30.\nHükmün özü: Taşınan muhatapların adres takibinde, PTT dağıtım personelinin kurumsal coğrafi yetki sınırları ve evrak iade/sevk disiplinidir.\nNeden doğru: Yönetmeliğin 30. maddesinin birinci fıkrasının üçüncü cümlesinde; yeni adres tespit edilirse mazbata ve evraka yazılacağı, ancak bu adres aynı merkezinin tevzi bölgesi dışında kalırsa evrakın ilgili merkeze gönderilmek üzere merciine iade olunacağı emredilmiştir. Doğru seçenek B şıkkıdır.\nNerede karışır: Yeni bir adres bulunduğu an, şehir veya ilçe neresi olursa olsun dağıtıcı memurun o adrese fiziken gidip evrakı bizzat elden teslim etmek zorunda olduğu zannedilir.\nAklında kalsın: Adres bulundu ama o adres postacının kendi bölgesi dışındaysa (başka ilçedeyse), postacı adresi kağıda yazar ve evrakı 'kendi merciine iade' eder, macera aramaz.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00210",
@@ -3942,7 +4057,9 @@
       "Sürenin bitimini takip eden mali yılın başına kadar evrak mülki amirlikte saklanır."
     ],
     "aciklama": "İlgili madde: MADDE 33.\nHükmün özü: Süreli (vade içeren) adli/idari evrakların, muhatabın hak kaybına uğramasını önlemek adına muhtarlıkta/kollukta ek arşiv güvencesine alınması kuralıdır.\nNeden doğru: Yönetmeliğin 33. maddesinin birinci fıkrasının ikinci cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Evrak belirli süre içeriyorsa bu sürenin bitiminden itibaren üç ay daha saklanır.' hükmü emredilmiştir. B seçeneği yasal metinle tam örtüşmektedir.\nNerede karışır: Evrakın içindeki yasal sürenin (örneğin 10 günlük itiraz süresinin) bittiği gün evrakın muhtarlıktaki saklanma ömrünün de kendiliğinden sona ereceği yanılgısı oluşmaktadır.\nAklında kalsın: Evrakta bir vade (süre) yazıyorsa muhtar o süreye dokunmaz; süre biter, işte o bittiği andan itibaren kronometre yeniden başlar ve evrak '3 ay daha' muhtarlık rafında bekletilir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00211",
@@ -3974,7 +4091,9 @@
       "Muhatap adrese geri dönüp ihbarnameyi eliyle sökene kadar süresiz kalır."
     ],
     "aciklama": "İlgili madde: MADDE 33.\nHükmün özü: Kapıya yapıştırılan resmi ihbarnamenin, dış çevre koşullarına (hava şartları, yırtılma vb.) karşı asılı kalması zorunlu olan asgari meşruhat süresidir.\nNeden doğru: Yönetmeliğin 33. maddesinin ikinci fıkrasında net bir dille; '29 ve 31 inci maddelere göre yapılan tebligatlarda kapıya yapıştırılan ihbarname on gün süreyle kapıda kalır.' kuralı emredilmiştir. Doğru barem C şıkkıdır.\nNerede karışır: Geçici ayrılma tebligatlarındaki '15 gün sonra yapılmış sayılma' süresi (M.29), kapıdaki kağıdın fiziki olarak asılı kalacağı bu '10 günlük' bağımsız süreyle karıştırılmaktadır.\nAklında kalsın: Evrak muhtarda 3 ay bekler (saklanır); kapıya postacının yapıştırdığı o küçük ihbarname kağıdı ise tam '10 gün' boyunca kapıda asılı durmak zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00212",
@@ -4006,7 +4125,9 @@
       "Kişinin yasal vasisi adrese gelene kadar memur konutun önünde beklemekle yükümlüdür."
     ],
     "aciklama": "İlgili madde: MADDE 34.\nHükmün özü: Muhatap dışındaki kişilerin tebellüğ ehliyetlerinin maddi/zihinsel yönden denetlenmesi ve ehliyetsizlik anında tebligatın sıhhati adına yedek usullere geçilmesidir.\nNeden doğru: Yönetmeliğin 34. maddesinin ikinci fıkrasına göre; akıl hastalığı, zayıflığı veya engel sebebiyle anlaşma imkanı olmayan kişiye tebligat yapılmaz. Üçüncü fıkraya göre ise bu şartlar yoksa ve başka kişi de bulunmazsa 30 ve 31. madde hükümleri tatbik edilir. Doğru aksiyon C şıkkıdır.\nNerede karışır: Adreste fiziken bir insanın bulunmasının, o kişinin akıl sağlığına bakılmaksızın evrakı teslim etmek için yeterli olduğu yönündeki düz mantık sınavda elenme sebebidir.\nAklında kalsın: Adresteki şahsın bariz bir akıl hastalığı veya anlaşma engeli varsa, postacı ona evrakı teslim edemez; evde başka sağlıklı kimse de yoksa evrakı muhtara bırakıp kapıya ihbarname yapıştırır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00213",
@@ -4038,7 +4159,9 @@
       "Muhatap adına tebliği kabul etmek üzere en yakın kolluk amirinden vasi görevlendirilmesi istenir."
     ],
     "aciklama": "İlgili madde: MADDE 37.\nHükmün özü: İmza atamayan ve parmak izi de alınması fiziksel olarak imkansız olan engelli muhatapların hak arama özgürlüğünü koruyan doğrudan teslim istisnasıdır.\nNeden doğru: Yönetmeliğin 37. maddesinin birinci fıkrasının üçüncü cümlesinde hiçbir yoruma yer bırakılmaksızın; 'iki eli yoksa evrak kendisine verilir.' hükmü emredilmiştir. Devamında ise bu durumun mazbatada gerekçesiyle yazılacağı ve hazır bulunana imzalatılacağı belirtilmiştir. Doğru cevap C şıkkıdır.\nNerede karışır: Parmak basmanın her durumda mutlak bir şekil şartı olduğu düşünülerek, elleri olmayan bir vatandaşın ayak parmağının bastırılacağı yönündeki absürt taşra efsaneleri yanılgı doğurur.\nAklında kalsın: Tebligatta amaç evrakın şahsa ulaşmasıdır; iki eli de olmayan vatandaşa parmak bastırmaya çalışılmaz, evrak doğrudan 'kendisine verilir' ve durum şahitle mazbataya yazılır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00214",
@@ -4070,7 +4193,9 @@
       "Çeviri işlemi PTT genel müdürlüğü bünyesindeki uluslararası kurye şefliğince re'sen tamamlanır."
     ],
     "aciklama": "İlgili madde: MADDE 40.\nHükmün özü: Resen (kurumca) basılan yurt dışı evraklarının tercüme işlemlerinde kurumsal iç kaynak (mütercim) önceliği ve yedek onay mercileridir.\nNeden doğru: Yönetmeliğin 40. maddesinin üçüncü fıkrasında açıkça; 'Resen düzenlenen evrakta merciin mütercimi varsa onun tarafından çevrilip onaylanır; aksi halde noterlik veya denk merci kullanılır.' usulü emredilmiştir. Bu kural B şıkkında tam verilmiştir.\nNerede karışır: Davayı açan ilgilinin getirdiği evraklarda aranan 'noterlikte yaptırma' zorunluluğunun (M.40/2), mahkemenin kendi resen çıkardığı evraklar için de tek yol olduğu zannedilmektedir.\nAklında kalsın: Mahkeme resen evrak çıkarıyorsa önce kendi içindeki 'kadrolu mütercimine' çevirtir; şayet adliyede mütercim yoksa o zaman dışarıdan 'notere' veya denk mercie başvurur.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00215",
@@ -4102,7 +4227,9 @@
       "Yabancı uyruklu şahsa tebligat yapılabilmesi için mülki amirden zorla alma emri talep edilir."
     ],
     "aciklama": "İlgili madde: MADDE 45.\nHükmün özü: Uluslararası diplomatik muafiyet ve imtiyazlar (kendisine tebligat yapılamayacak yabancılar) kapsamında adli süreçlerin sınır hattını ve iade disiplinini düzenler.\nNeden doğru: Yönetmeliğin 45. maddesinin birinci fıkrasına göre tebligat yapılamayacak yabancıya evrak çıkarılırsa durum mazbataya şerh edilerek evrak iade edilir. Ülke dışı muamele gören yerlerde de aynı işlem yapılır ve tebellüğden kaçınma gibi başka işlem tatbik edilmez. Doğru usul B şıkkındadır.\nNerede karışır: Muhatabın evrakı reddetmesi (almaması) anında, postacının normal vatandaşlardaki gibi sinirlenip kapıya ihbarname yapıştırma (M.31) kurallarını re'sen işletebileceği zannedilir.\nAklında kalsın: Diplomatik muafiyeti olan yabancı (veya büyükelçilik alanı) evrakı almazsa, postacı kavga etmez, kapıya kağıt asmaz; 'tebligat yapılamayacak kişidir' şerhini düşüp evrakı adliyeye aynen iade eder.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00216",
@@ -4134,7 +4261,9 @@
       "Uzatılan bekleme süresi en fazla kırk beş gün olarak Resmi Gazete'de ilan edilir."
     ],
     "aciklama": "İlgili madde: MADDE 52.\nHükmün özü: İlanen tebligatlarda hak düşürücü sürelerin kesinleşme miladını hakimin takdiriyle uzatabileceği yasal tavan barajının belirlenmesidir.\nNeden doğru: Yönetmeliğin 52. maddesinin ikinci cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Merci işin gereğine göre daha uzun süre tayin edebilir; ancak bu süre onbeş günü geçemez.' hükmü emredilmiştir. Doğru tavan sınır B şıkkında verilmiştir.\nNerede karışır: Uzatılan sürenin genel idari işlemlerdeki gibi ucu açık biçimde 30 güne (1 aya) kadar esnetilebileceği yönündeki ezberler sınavda elenme sebebidir.\nAklında kalsın: İlanda standart avans '7 gün'dür; hakim dosyayı inceleyip süreyi uzatmak isterse, kanunun çizdiği kırmızı çizgi tam '15 gün'dür, ötesine geçemez.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00217",
@@ -4235,7 +4364,9 @@
       "Belediye encümeni idari işler direktörlüğü"
     ],
     "aciklama": "İlgili madde: MADDE 71.\nHükmün özü: Sayıştay mali hesap yargılaması tebligatlarının taşra kademesinde mülki idare amiri (vali/kaymakam) ve resmi memur marifetiyle yürütülmesi kuralıdır.\nNeden doğru: Yönetmeliğin 71 nci maddesinin birinci fıkrasında; 'Sayıştay tarafından yapılacak tebligat, merkez teşkilatında görevli bulunanlara bağlı oldukları daireler, diğerlerine mahalli mülkiye amiri vasıtasıyla ve memur marifetiyle yaptırılır.' hükmü emredilmiştir. Doğru kanal B şıkkında verilmiştir.\nNerede karışır: Hesap denetimi ve mali bir işlem olması nedeniyle, taşradaki aracı birimin mülki amir yerine doğrudan Defterdarlık veya Malmüdürlüğü olacağı yanılgısı güçlü bir çeldiricidir.\nAklında kalsın: Sayıştay tebligatı taşradaki memura gidiyorsa aracı merci vergi dairesi değil, doğrudan 'mahalli mülkiye amiridir' (valilik/kaymakamlıktır) ve teslimat memur eliyle yapılır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00220",
@@ -4266,7 +4397,9 @@
       "Eksik evrakı muhtarlığa sevk ederek kapıya ihbarname yapıştırılmasını ister."
     ],
     "aciklama": "İlgili madde: MADDE 76.\nHükmün özü: PTT dağıtım merkezlerinin evrak kabul aşamasındaki yasal denetim/tetkik yetkisi ve usulsüz hazırlanan evrakların kapıdan iade edilme prosedürüdür.\nNeden doğru: Yönetmeliğin 76 ncı maddesinin ikinci fıkrasında hiçbir yoruma yer bırakılmaksızın; 'Usulüne uygun olmayan evrak sebebi tevdi listesine yazılarak iade edilir.' hükmü emredilmiştir. Doğru aksiyon C seçeneğidir.\nNerede karışır: PTT'nin evrakı her halukarda teslim almak zorunda olduğu, eksiklikleri şerh düşerek dağıtıma çıkaracağı veya pulları sonradan tahsil edeceği yönündeki hatalı düşünceler mevzuata aykırıdır.\nAklında kalsın: Mahkeme veya kurum evrakı postaya verirken kısımları boş bırakır veya pulu eksik yapıştırırsa, PTT memuru o evrakı teslim almaz; 'sebebini listeye yazar' ve evrakı görevliye aynen 'iade eder'.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00221",
@@ -4298,7 +4431,9 @@
       "Memur eliyle yapılacak tebligatlarda evrakın üzerine herhangi bir gerekçe veya sebep yazılması yasal olarak yasaklanmıştır."
     ],
     "aciklama": "İlgili madde: MADDE 5 ve MADDE 64.\nHükmün özü: Mahkemelerin ve adalet dairelerinin posta idaresi dışında kendi personeli (mübaşir vb.) eliyle yürütebilecekleri tebligat işlemlerinin yasal karar mekanizması ve şerh zorunluluğudur.\nNeden doğru: Yönetmeliğin 64. maddesine göre yargı yerleri ve adalet daireleri, resen veya talep halinde işin mahiyetine göre memurları vasıtasıyla tebligat yapılmasına karar verebilir. Yönetmeliğin 5. maddesinin ikinci fıkrasına göre ise memur vasıtasıyla tebligat yaptırılmasını gerektiren sebep tebligat evrakında gösterilir. Bu iki emredici kural B seçeneğinde tam olarak verilmiştir.\nNerede karışır: Memur görevlendirme yetkisinin sadece tarafların talebine bağlı olduğu veya evrak üzerine herhangi bir kurumsal gerekçe yazılmasına gerek bulunmadığı yanılgısı oluşabilir.\nAklında kalsın: Adliye kendi memurunu (mübaşirini) kapıya tebligata yollayabilir; ancak bunun için ya resen karar almalı ya da talep olmalı ve en önemlisi postacı yerine niye memur gittiği 'evrakın üzerine gerekçe olarak' yazılmalıdır.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00222",
@@ -4329,7 +4464,9 @@
       "Sadece elektronik tebligat (UETS) adresi üzerinden gönderilir, fiziki daire kanalı işletilemez."
     ],
     "aciklama": "İlgili madde: MADDE 71.\nHükmün özü: Sayıştay mali hesap yargılaması tebligatlarında muhatabın merkez teşkilatında bulunması durumunda işletilecek iç kurumsal tebliğ kanalıdır.\nNeden doğru: Yönetmeliğin 71 nci maddesinin birinci fıkrasının ilk cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Sayıştay tarafından yapılacak tebligat, merkez teşkilatında görevli bulunanlara bağlı oldukları daireler... vasıtasıyla yaptırılır.' hükmü emredilmiştir.\nNerede karışır: Sayıştay'ın taşra teşkilatındaki personele yönelik yaptığı mülki amir (vali/kaymakam) aracılığı kuralı (M.71/1-b), merkezde görevli personelin kendi bağlı olduğu daire usulüyle karıştırılabilmektedir.\nAklında kalsın: Sayıştay denetim tebligatı yapıyorsa ve memur merkez teşkilatındaysa, evrakı ona postacı değil, doğrudan kendi mesai harcadığı 'bağlı olduğu resmi daire' tebliğ eder.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00223",
@@ -4360,7 +4497,9 @@
       "Tebliğ evrakının kapalı zarfa konulmadan açık davetiye şeklinde düzenlenmiş bulunması"
     ],
     "aciklama": "İlgili madde: MADDE 69.\nHükmün özü: Gümrük ve tekel idarelerinin ticari/gümrük sahalarındaki iş akışını hızlandırmak amacıyla, yerinde (sahada) hazır bulunan ilgililere doğrudan tebliğ yapabilme yetkisidir.\nNeden doğru: Yönetmeliğin 69 ncu maddesinde açıkça; 'Gümrük ve tekel işlerinde, kendi kanunlarının imkan verdiği hallerde, işlemin yapıldığı yerde hazır bulunan ilgiliye tebligat bu işle görevli memurlar vasıtasıyla yapılır.' hükmü emredilmiştir.\nNerede karışır: Gümrük alanında olsa bile her türlü evrakın mutlak surette muhatabın ev adresine PTT eliyle postalanması gerektiği, sahada elden memur eliyle hızlı teslimat yapılamayacağı zannedilir.\nAklında kalsın: Gümrük veya tekel kapısında işlem yaparken muhatap orada 'fiilen hazır bulunuyorsa' ve özel kanun da izin veriyorsa, evrak eve postalanmaz; gümrükteki 'görevli memur' evrakı orada anında şahsa elden tebliğ eder.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00224",
@@ -4392,7 +4531,9 @@
       "Sonraki tüm evraklar doğrudan doğruya muhatabın birinci derece akrabalarına teslim edilmek zorundadır."
     ],
     "aciklama": "İlgili madde: MADDE 57.\nHükmün özü: Adres bildirmeme yükümlülüğünü ihlal eden tarafa yönelik yaptırımın sürekliliği ve mahkemenin sonraki aşamalarda ek bürokratik işlemlerden kurtarılması kuralıdır.\nNeden doğru: Yönetmeliğin 57 nci maddesinin birinci fıkrasının üçüncü cümlesinde net bir hükümle; 'Bundan sonra eski adrese çıkarılan tebliğler muhataba yapılmış sayılır.' emri verilmiştir.\nNerede karışır: Mahkemeden çıkacak her yeni evrak (örneğin bilirkişi raporu, duruşma zaptı vb.) için postacının her defasında yeniden eski adrese gidip kapıya asma tutanağı düzenlemesi gerektiği zannedilmektedir.\nAklında kalsın: 35. madde kapıyı bir kez açar; ilk evrak eski adrese asıldıktan sonra, o dosyadan eski adrese postalanacak sonraki tüm tebligatlar hiç adrese gidilmese bile doğrudan 'muhataba yapılmış' kabul edilir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00225",
@@ -4423,7 +4564,9 @@
       "Eski evrakın akıbetini beklemeksizin, ilgilisinden yeniden masraf alarak sıfırdan yeni bir evrak çıkarır."
     ],
     "aciklama": "İlgili madde: MADDE 78.\nHükmün özü: Geciken veya kaybolan tebligat evraklarının akıbetinin sorgulanmasında mahkeme ile posta idaresi arasındaki resmi idari denetim ve takip mekanizmasıdır.\nNeden doğru: Yönetmeliğin 78 nci maddesine göre; tebliğ vaktinde yapılmaz veya mazbata belirlenen zamanda gelmezse tebligatı çıkaran merci durumu mahalli PTT merkezine bildirir. Mahalli PTT merkezi evrakı inceler, araştırır ve sonucu mercie bildirir. Doğru aksiyon B şıkkıdır.\nNerede karışır: Gecikme durumlarında doğrudan savcılığa şikayette bulunulacağı veya posta idaresi araya sokulmadan re'sen yeni evrak basılacağı yanılgısı oluşabilir.\nAklında kalsın: Adliyenin çıkardığı kağıt veya mazbata yolda geciktiyse, hâkim/müdür doğrudan 'mahalli PTT merkezinin' kapısını çalar ve 'benim evrakım nerede, bulun bana' diye resmi takip başlatır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00226",
@@ -4455,7 +4598,9 @@
       "Mevzuatta sayılan merci, konu ve otuz günlük ihtar kayıtlarının tamamı bildirimde zorunlu yer alır."
     ],
     "aciklama": "İlgili madde: MADDE 43.\nHükmün özü: Yurt dışındaki vatandaşa gönderilen çağrı pusulasının (bildirimin) hukuken geçerli olabilmesi için içermesi gereken zorunlu yasal ihtar ve maddi içerik bileşenleridir.\nNeden doğru: Yönetmeliğin 43 üncü maddesinin birinci fıkrasına göre muhataba gönderilecek bildirim kağıdı; tebliğin konusunu, merciini ve 30 gün içinde gelinmezse tebliğin kesinleşeceği (yapılmış sayılacağı) ihtarını taşır. Şahsın Türkiye'deki mal varlığı veya gayrimenkul listesi gibi gizli özlük verileri bu ihtar pusulasında yer almaz.\nNerede karışır: Konsolosluk bildiriminin sadece kuru bir 'randevuya geliniz' yazısından ibaret olduğu, davanın konusu veya merci bilgisinin kağıda yazılmayacağı zannedilir.\nAklında kalsın: Gurbetçiye giden konsolosluk kağıdında 3 kilit bilgi olur: Evrakı hangi mahkeme çıkardı, konu nedir (boşanma, icra vb.) ve 30 gün içinde konsolosluğa gelip almazsan evrakı almış sayılacaksın ihtarı.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00227",
@@ -4487,7 +4632,9 @@
       "Tebliğ evrakının tercüme ücretlerini re'sen iptal ederek bütçeden muafiyet tanımlarlar."
     ],
     "aciklama": "İlgili madde: MADDE 38.\nHükmün özü: Sınır ötesine gidecek olan resmi adli evrakların devletin saygınlığına ve uluslararası yazışma formatına uygunluğunu sağlamak üzere bakanlıklara verilen şekli denetim/revizyon yetkisidir.\nNeden doğru: Yönetmeliğin 38. maddesinin birinci fıkrasının son cümlesinde net olarak; 'İlgili merciler evrakı düzenleme yönünden inceler, yanlışlıkları düzelttirir.' hükmü emredilmiştir. Yetki B şıkkında doğru verilmiştir.\nNerede karışır: İdari bir makam olan bakanlığın, bağımsız mahkemenin (kaza merciinin) hazırladığı evraka hiçbir şekilde dokunamayacağı veya hata görse bile düzelttiremeyeceği yönündeki yanlış yargı bağımsızlığı yorumları hataya düşürür.\nAklında kalsın: Mahkemenin yurt dışına yollayacağı evrakı alan Bakanlık (Adalet veya Dışişleri), evrakı imla, format ve düzenleme yönünden inceler; eğer 'yanlışlık/eksiklik' bulursa mahkemesine geri gönderip 'bunu düzelt' deme yetkisine haizdir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00228",
@@ -4592,7 +4739,9 @@
       "Emniyet Genel Müdürlüğü Yabancılar Hudut İltica Daire Başkanlığı"
     ],
     "aciklama": "İlgili madde: MADDE 44.\nHükmün özü: Sınır dışından Türkiye'deki vatandaşlara/yabancılara ulaştırılmak üzere gelen dış kaynaklı tebligat evraklarının ülkeye resmi kurumsal giriş kapısı ve vize merciidir.\nNeden doğru: Yönetmeliğin 44 üncü maddesinin birinci fıkrasına göre; yabancı ülke elçiliğinden gelen evrak, 'Dışişleri Bakanlığı tarafından uygun görülürse' ilgili bakanlığa gönderilir. İlk idari onay ve uygun görme yetkesi B şıkkında verilmiştir.\nNerede karışır: Gelen evrakın bir mahkeme veya dava evrakı olması hiyerarşisi nedeniyle, elçilikten gelen kağıdın Dışişleri yerine doğrudan Adalet Bakanlığına teslim edileceği yanılgısı güçlüdür.\nAklında kalsın: Dışarıdan (yabancı konsolosluktan) Türkiye'ye giren her tebligat evrakının pasaport kontrolünü ve ilk kurumsal onay vizesini veren makam her zaman 'Dışişleri Bakanlığı'dır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00231",
@@ -5344,7 +5493,9 @@
       "Türkiye Barolar Birliği, yerel barolar ve noterler"
     ],
     "aciklama": "İlgili madde: MADDE 2.\nHükmün özü: Yönetmeliğin kurumsal uygulama sınırlarını ve bu usullere göre tebligat çıkarmakla mükellef olan kamusal/mesleki öznelerin tam listesidir.\nNeden doğru: Yönetmeliğin 2 nci maddesinde; yargı mercileri, 5018 sayılı Kanuna tabi idareler, düzenleyici denetleyici kurumlar, SGK, il özel idareleri, belediyeler, köyler, barolar ve noterler açıkça sayılmıştır. Kamu yararına çalışan vakıf veya dernekler ne kadar büyük olurlarsa olsunlar bu tebligat çıkarma yetkisine sahip merciler arasında yer almazlar.\nNerede karışır: Vakıfların kamu yararına statüsünde olması veya devletten vergi muafiyeti alması, onlara kurumsal olarak resmi tebligat hukuku işletme yetkisi verdiği yanılgısını doğurur.\nAklında kalsın: Yönetmelik kapsamında resmi tebligat çıkarabilecek yapılar kamusal gücü veya kanunla verilen resmi mesleki yetkiyi (noter, baro gibi) haiz olmak zorundadır, sivil vakıflar bu kapsama giremez.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00254",
@@ -5376,7 +5527,9 @@
       "Tebliğ edilecek evrakın kaç sayfadan ibaret olduğuna dair kalem tasdik şerhi"
     ],
     "aciklama": "İlgili madde: MADDE 5.\nHükmün özü: PTT sistemine alternatif olarak işletilen memur eliyle tebligat yönteminin keyfiliğe karşı korunması ve denetlenebilir olması şartıdır.\nNeden doğru: Yönetmeliğin 5 nci maddesinin ikinci fıkrasının ilk cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Memur vasıtasıyla tebligat yaptırılmasını gerektiren sebep tebligat evrakında gösterilir.' emredici hükmü yer almaktadır.\nNerede karışır: Adliye memurunun zaten mahkemenin kadrolu personeli olması nedeniyle, hâkimin emriyle ek bir gerekçe (sebep) yazılmaksızın da her dosyada doğrudan kapıya gönderilebileceği zannedilir.\nAklında kalsın: Postacı yerine adliye memuru (mübaşir vb.) kapıya gönderiliyorsa, evrakın üzerine 'Gecikmesinde zarar doğma ihtimali nedeniyle memur görevlendirilmiştir' gibi yasal 'sebep' açıkça not düşülmelidir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00255",
@@ -5408,7 +5561,9 @@
       "O yerin adliyesindeki en kıdemli icra mahkemesi hâkimi"
     ],
     "aciklama": "İlgili madde: MADDE 7.\nHükmün özü: Memur tebligat yolluklarının, yerel coğrafi mesafe ve ekonomik şartlara göre mülki idare birimlerince belirlenmesi kuralıdır.\nNeden doğru: Yönetmeliğin 7 nci maddesinin birinci fıkrasına göre; memur vasıtasıyla yaptırılacak tebliğlerde verilecek zorunlu masrafların miktarı, her mali yılbaşında il idare kurullarınca merkez ilçe ve bağlı ilçeler için ayrı ayrı tespit olunur.\nNerede karışır: Adliye personelini ilgilendiren bir ödeme kalemi olması sebebiyle, bu masraf bareminin Adalet Bakanlığı veya adliye adalet komisyonları tarafından ilan edileceği yanılgısı güçlüdür.\nAklında kalsın: Memur tebligat yolluk tarifesi adliyede değil valiliktedir; her 'mali yılbaşında' karar merci mülki amirin başkanı olduğu 'il idare kurulu'dur.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00256",
@@ -5440,7 +5595,9 @@
       "Yalnızca ceza infaz kurumlarında dış güvenlik koordinasyonunu sağlayan infaz memurları"
     ],
     "aciklama": "İlgili madde: MADDE 7.\nHükmün özü: Devlet bütçesinden aynı kamu görevlisine mükerrer (çift) bordro veya yolluk ödemesi yapılmasını engelleyen kesin harcırah muafiyet sınırıdır.\nNeden doğru: Yönetmeliğin 7 nci maddesinin son cümlesinde açıkça; '6245 sayılı Harcırah Kanununun 49 uncu maddesine göre tazminat alan memurlara yaptıkları tebliğler için ödeme yapılmaz.' hükmü emredilmiştir.\nNerede karışır: Adliye memurlarının veya kolluk güçlerinin unvanı ne olursa olsun tebligata çıktıkları her ayrı sefer için bu maktu yolluğu peşin olarak almaya hak kazandıkları zannedilmektedir.\nAklında kalsın: Harcırah Kanunu m. 49 kapsamında halihazırda kurumundan aylık maktu tazminat alan memura, tebligata çıktı diye ayrıca tebligat masrafı ödenmez; kanun çift ödemeye izin vermez.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00257",
@@ -5472,7 +5629,9 @@
       "Eksik masrafın baro başkanlığı adli yardım fonundan re'sen tamamlanması"
     ],
     "aciklama": "İlgili madde: MADDE 8.\nHükmün özü: Süre sınırlarına riayet edilmemesi halinde talebin düşmesi (sarfınazar sayılması) kuralına karşı, mücbir veya haklı engelleri koruyan yasal esneklik barajıdır.\nNeden doğru: Yönetmeliğin 8 nci maddesinin birinci fıkrasının üçüncü cümlesinde; belirlenen sürede masraf verilmezse talepten vazgeçilmiş sayılacağı belirtilmiş, ancak hemen ardından 'Şu kadar ki, zaruri bir sebepten dolayı bu müddete riayet edilmediği takdirde yeni bir müddet verilir.' istisnası emredilmiştir.\nNerede karışır: Usul hukukundaki sürelerin mutlak ve katı olduğu, peşin masraf bir kez süresinde yatırılmadığında hiçbir mazeretin dinlenmeyeceği ve talebin re'sen öleceği yönündeki düz ezberler hataya düşürür.\nAklında kalsın: Masrafı süresinde yatırmayan hakkını kaybeder; ancak ortada haklı/zaruri bir sebep (mücbir engel) varsa, merci tarafa zorunlu olarak ikinci bir ek süre (yeni bir mehil) vermekle mükelleftir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00258",
@@ -5504,7 +5663,9 @@
       "Tebligat Kanununun genel idari para cezası yaptırım maddeleri"
     ],
     "aciklama": "İlgili madde: MADDE 9.\nHükmün özü: Evrakın postadaki gönderim türüne (adi, taahhütlü, değerli) göre kayıp halinde işletilecek sektörel tazminat mevzuatının ayrımıdır.\nNeden doğru: Yönetmeliğin 9 uncu maddesinin ikinci cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Postaya değerli olarak verilen evrakta değerli maddelere ilişkin hükümler uygulanır.' emri getirilmiştir. (Normal taahhütlülerde Posta Kanununun taahhütlü maddelere ilişkin hükümleri tatbik edilir).\nNerede karışır: Resmi evrak kaybından doğan zararlarda her durumda ilk olarak Posta Kanunu'nun taahhütlü posta maddelerinin (m.9/1) genel şablon olarak mutlak uygulanacağı zannedilir; değerli postaya özgü bu ayrım kaçırılır.\nAklında kalsın: Evrak standart postada kaybolursa adres Posta Kanunu taahhütlü maddeleridir; ancak evrak 'değerli' mühürlü teslim edildiyse, adres Posta Kanunu'nun 'değerli maddelere ilişkin' özel tazminat rejimidir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00259",
@@ -5536,7 +5697,9 @@
       "Evrak re'sen çıktığı için üzerinde hiçbir fiziki veya ıslak imza aranmaz."
     ],
     "aciklama": "İlgili madde: MADDE 13.\nHükmün özü: İş sahibinin talebiyle basılan evraklar ile idarenin/mahkemenin kendi kurumsal inisiyatifiyle (re'sen) bastığı evrakların imza sorumluluğu ayrımıdır.\nNeden doğru: Yönetmeliğin 13 ncü maddesinin birinci fıkrasının ikinci cümlesinde açıkça; 'Resen yapılan tebligat evrakı yetkili memurca imzalanır.' hükmü emredilmiştir. Standart evraklarda iş sahibi veya vekilinin imzası aranır.\nNerede karışır: Mahkemeden re'sen çıkan bir evrakta da (örneğin bir ara karar veya keşif zaptı tebliğinde) mutlak surette davanın taraflarından birinin imzasının bulunması gerektiği yönündeki düz mantık yanılgıya yol açar.\nAklında kalsın: Mahkeme bir evrakı kendi kendine, re'sen gönderiyorsa, o evrakın altındaki yasal imza mührü ve sorumluluğu doğrudan adliyedeki 'yetkili memura' (kâtibe/müdüre) aittir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00260",
@@ -5568,7 +5731,9 @@
       "Kat Mülkiyeti Kanunundan doğan ortak gider aidat takiplerinin vekil süreçleri"
     ],
     "aciklama": "İlgili madde: MADDE 18.\nHükmün özü: Avukatla takip edilen işlerde tebligatın avukata yapılacağı yönündeki kurumsal kuralın, ceza yargılamasındaki sanık haklarının savunma dokunulmazlığı amacıyla getirilen tek yasal istisnasıdır.\nNeden doğru: Yönetmeliğin 18 nci maddesinin son cümlesinde hiçbir tereddüde yer bırakılmaksızın; 'Ceza Muhakemesi Kanununun kararların sanıklara tebliğine ilişkin hükümleri saklıdır.' düzenlemesi emredilmiştir.\nNerede karışır: Vekil (avukat) varsa davanın niteliğine bakılmaksızın hukuk, ceza veya idare fark etmeden her evrakın istisnasız avukata gideceği yönündeki toptancı ezber bu saklı hükmün kaçırılmasına yol açar.\nAklında kalsın: Avukat varsa tebligat avukata gider; tek bir istisnası vardır, o da ceza davasındaki 'sanıklara' mahkeme kararlarının tebliğ edilmesine ilişkin özel CMK usul kurallarıdır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00261",
@@ -5600,7 +5765,9 @@
       "Ticari işletmede sadece yardımcı temizlik hizmetlerini yürüten personele"
     ],
     "aciklama": "İlgili madde: MADDE 20.\nHükmün özü: Ticari işletmelerin ticari muamelelerinden doğan davalarda, evrakı kurumu bağlamak adına almaya yasal olarak yetkili kılınan özel temsilci kadrosudur.\nNeden doğru: Yönetmeliğin 20 nci maddesinin son cümlesinde kısa ve net olarak; 'Ticari işletme işlemlerinden doğan uyuşmazlıklarda yetkili ticari temsilciye yapılan tebliğ geçerlidir.' hükmü emredilmiştir.\nNerede karışır: Şirket uyuşmazlıklarında evrakın her durumda mutlak surette tüzel kişinin genel kanuni temsilcilerine (yönetim kurulu başkanına/müdürlere) yapılması gerektiği zannedilerek ticari işlemlere özgü bu 'ticari temsilci' yetkisi gözden kaçabilmektedir.\nAklında kalsın: Eğer dava doğrudan bir ticari işletmenin işlemlerinden (muamelelerinden) çıktıysa, evrakı gözü kapalı teslim edeceğiniz hukuki adres 'Ticari Temsilci'dir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00262",
@@ -5632,7 +5799,9 @@
       "Kanun personeller arasında bir sıra öngörmemiş olup kapıyı açan ilk memura teslimat caizdir."
     ],
     "aciklama": "İlgili madde: MADDE 21.\nHükmün özü: Şirketlerde yetkili mümessil yerinde olmadığında evrakın rastgele bir işçiye verilmesini engelleyen kurumsal iç hiyerarşi basamağıdır.\nNeden doğru: Yönetmeliğin 21 nci maddesine göre; mümessil yoksa evrak sürekli çalışan memura verilir. Ancak bu kişinin görev itibarıyla temsilciden sonra gelen veya evrak müdürü gibi bu işle görevli olması gerekir; bunlar yoksa durum mazbatada belirtilerek diğer memura yapılır. Doğru sıra B şıkkındadır.\nNerede karışır: Şirket dükkanından içeri girildiğinde patron yoksa karşılaşılan çaycıya, temizlik görevlisine veya stajyere hiyerarşik kademeye bakılmaksızın evrakın doğrudan fırlatılabileceği zannedilmektedir.\nAklında kalsın: Şirkette müdür yoksa evrak doğrudan sıradan işçiye verilmez; önce müdür yardımcısı veya evrak şefi gibi 'temsilciden sonra gelen yetkili' aranacak, o da yoksa durum mazbataya şerh düşülerek diğer memura teslim edilecektir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00263",
@@ -5664,7 +5833,9 @@
       "Evrak hiçbir işlem yapılmaksızın derhal adli merciine iade edilir."
     ],
     "aciklama": "İlgili madde: MADDE 23.\nHükmün özü: Kışla düzeni içindeki rütbeli personelin adreste bulunamaması veya kaçınması anında ordu disiplini içinde evrakı devralmaya yetkili kılınan nöbet makamıdır.\nNeden doğru: Yönetmeliğin 23 üncü maddesinin son cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Muhatap bulundurulamaz, tebellüğden kaçınır veya tebliğ mümkün olmazsa tebliğ nöbetçi amiri veya subayına yapılır.' hükmü emredilmiştir.\nNerede karışır: Rütbeli asker yerinde olmadığında evrakın sivil adreslerdeki gibi muhtara bırakılacağı veya kışla dışındaki zabıtaya teslim edileceği yanılgısı oluşabilir.\nAklında kalsın: Subay/astsubay kışlada bulunamaz veya evrakı almaktan kaçınırsa, postacının evrakı yasal olarak imza karşılığı teslim edeceği makam o günkü 'Nöbetçi Amiri veya Nöbetçi Subayı'dır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00264",
@@ -5696,7 +5867,9 @@
       "Evrak hastanede bulunulsa dahi doğrudan mahkûmun koğuş arkadaşına verilir."
     ],
     "aciklama": "İlgili madde: MADDE 28.\nHükmün özü: Uzun süreli ceza alan mahkûmların kısıtlanması (vesayet altına alınması) nedeniyle tebligat muhatabının cezaevi idaresinden çıkarılarak vasiye kaydırılması kuralıdır.\nNeden doğru: Yönetmeliğin 28 nci maddesinin ikinci cümlesinde açıkça; 'Bir yıl veya daha fazla hürriyeti bağlayıcı ceza ile mahkum olup temsilci atanmış olanlara tebligat temsilciye yapılır.' hükmü emredilmiştir. Doğru makam B şıkkındadır.\nNerede karışır: Cezaevinde bulunan her mahkûma ait evrakın süresine bakılmaksızın her zaman otomatik olarak cezaevi müdürüne (m.28/1) verilerek tamamlanabileceği zannedilir.\nAklında kalsın: Kısa süreli tutukluda adres 'Cezaevi Müdürü'dür; ancak süre '1 yıl veya daha fazla mahkûmiyet' ise ve kişiye vasi atanmışsa tebligat artık cezaevine değil doğrudan 'temsilciye (vasiye)' gitmek zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00265",
@@ -5728,7 +5901,9 @@
       "Gümrük ve tekel alanında muamelenin cereyan ettiği yerde hazır bulunan şahıslara yapılan tebliğlerde"
     ],
     "aciklama": "İlgili madde: MADDE 30 ve MADDE 31.\nHükmün özü: MERNİS (AKS) resmi adresinin mutlak bağlayıcılığı uyarınca tebligatın hızlanması adına ek komşu sorgulaması ve adres tahkikatlarının yasaklanmasıdır.\nNeden doğru: Yönetmeliğin 30 uncu maddesinin başında 'AKS adresine meşruhat verilerek çıkarılan tebligatlar hariç' denilerek komşu araştırması kuralı düzenlenmiştir. 31 nci maddede de açıkça; 'AKS meşruhatlı tebligatta ayrıca adres araştırması yapılmaz.' hükmü emredilmiştir. Doğru muafiyet C şıkkındadır.\nNerede karışır: Postacının her adrese gittiğinde kapıda kimseyi bulamazsa otomatik olarak komşulara sorma ve beyan alma yükümlülüğünün bu özel meşruhatlı AKS zarflarında da aynen devam ettiği yanılgısı güçlüdür.\nAklında kalsın: Eğer zarf açık maviyse (AKS adresi ise) postacı kapıda kimseyi bulamadığında sağa sola sorma araştırması yapmaz; doğrudan evrakı muhtara bırakır ve ihbarnameyi kapıya çakar.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00266",
@@ -5760,7 +5935,9 @@
       "Dava dosyası mahkemece kesinleşinceye kadar süresiz olarak saklanır."
     ],
     "aciklama": "İlgili madde: MADDE 33.\nHükmün özü: Muhtara veya kolluğa bırakılan tebligat evraklarının arşiv güvencesi mühleti ile muhatabın gelip teslim alabilmesi için tanınan makul zaman barajıdır.\nNeden doğru: Yönetmeliğin 33 ncü maddesinin birinci fıkrasında hiçbir yoruma yer bırakılmaksızın; '29 uncu maddenin ikinci fıkrası ve 31 inci madde gereğince evrak teslim edilen kişiler tebliğ evrakını üç ay saklamakla yükümlüdür.' hükmü emredilmiştir. Doğru süre C şıkkındadır.\nNerede karışır: Kapıya yapıştırılan ihbarnamenin kapıda kalma süresi olan '10 gün' barajı (m.33/2) ile evrakın muhtarlıktaki bu '3 aylık' asıl saklanma ömrü birbiriyle karıştırılabilmektedir.\nAklında kalsın: Kapıdaki küçük ihbarname kağıdı kapıda 10 gün asılı kalır; ancak asıl tebligat evrakı muhtarın rafında tam '3 ay' boyunca güvenle saklanmak zorundadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00267",
@@ -5792,7 +5969,9 @@
       "Kişinin kanuni vasisi adrese intikal edene kadar memur konutun önünde beklemekle yükümlüdür."
     ],
     "aciklama": "İlgili madde: MADDE 34.\nHükmün özü: Muhatap dışındaki yakınların maddi/zihinsel tebellüğ ehliyetlerinin denetlenmesi ve ehliyetsizlik halinde tebligatın sıhhati adına yedek usule geçilmesi şartıdır.\nNeden doğru: Yönetmeliğin 34 üncü maddesinin ikinci fıkrasına göre akıl hastalığı, zayıflığı veya anlaşma imkanı olmayan kişiye tebligat yapılmaz. Üçüncü fıkraya göre ise bu şartlar yoksa ve başka kişi de bulunmazsa 30 ve 31 inci madde hükümleri uygulanır. Doğru aksiyon C şıkkındadır.\nNerede karışır: Adreste fiziken canlı bir insanın bulunmasının, o kişinin akıl sağlığına veya idrak gücüne bakılmaksızın evrakı teslim etmek için yeterli olduğu yönündeki düz mantık hataya düşürür.\nAklında kalsın: Adresteki şahsın bariz bir akıl hastalığı veya anlaşma engeli varsa postacı ona evrakı veremez; evde başka kimse de yoksa evrakı muhtara bırakıp kapıya ihbarname yapıştırarak tebliği tamamlar.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00268",
@@ -5824,7 +6003,9 @@
       "Çeviri işlemi PTT genel müdürlüğü bünyesindeki uluslararası lojistik kurye şefliğince re'sen tamamlanır."
     ],
     "aciklama": "İlgili madde: MADDE 40.\nHükmün özü: Kurumca (resen) basılan yurt dışı evraklarının tercüme işlemlerinde kurumsal iç kaynak (mütercim) önceliği ve yedek onay mercileridir.\nNeden doğru: Yönetmeliğin 40 ıncı maddesinin üçüncü fıkrasında açıkça; 'Resen düzenlenen evrakta merciin mütercimi varsa onun tarafından çevrilip onaylanır; aksi halde noterlik veya denk merci kullanılır.' usulü emredilmiştir. Bu kural B şıkkında tam verilmiştir.\nNerede karışır: Davayı açan ilgilinin getirdiği evraklarda aranan 'noterlikte yaptırma' zorunluluğunun (m.40/2), mahkemenin kendi resen çıkardığı evraklar için de tek yasal yol olduğu zannedilir.\nAklında kalsın: Mahkeme resen evrak çıkarıyorsa önce kendi içindeki 'kadrolu adliye mütercimine' çevirtir; şayet adliyede mütercim yoksa o zaman dışarıdan 'notere' veya denk mercie başvurur.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00269",
@@ -5856,7 +6037,9 @@
       "Yabancı uyruklu şahsa tebligat yapılabilmesi için mülki amirden zorla alma emri talep edilir."
     ],
     "aciklama": "İlgili madde: MADDE 45.\nHükmün özü: Uluslararası diplomatik muafiyet ve imtiyazlar (kendisine tebligat yapılamayacak yabancılar) kapsamında adli süreçlerin sınır hattını ve iade disiplinini düzenler.\nNeden doğru: Yönetmeliğin 45 di maddesinin birinci fıkrasına göre; tebligat yapılamayacak yabancıya evrak çıkarılırsa durum mazbataya şerh edilerek evrak iade edilir. Ülke dışı muamelesi gören yerlerde de aynı işlem yapılır ve tebellüğden kaçınma gibi başka işlem tatbik edilmez. Doğru usul B şıkkındadır.\nNerede karışır: Muhatabın evrakı reddetmesi (almaması) anında, postacının normal vatandaşlardaki gibi sinirlenip kapıya ihbarname yapıştırma (M.31) ve muhtara gitme kurallarını re'sen işletebileceği zannedilir.\nAklında kalsın: Diplomatik muafiyeti olan yabancı (veya elçilik alanı) evrakı almazsa postacı kapıya kağıt asmaz; 'tebligat yapılamayacak kişidir' şerhini düşüp evrakı adliyeye aynen iade eder.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00270",
@@ -5888,7 +6071,9 @@
       "Uzatılan bekleme süresi en fazla kırk beş gün olarak Resmi Gazete'de ilan edilir."
     ],
     "aciklama": "İlgili madde: MADDE 52.\nHükmün özü: İlanen tebligatlarda hak düşürücü sürelerin kesinleşme miladını hâkimin takdiriyle uzatabileceği yasal tavan barajının sınırıdır.\nNeden doğru: Yönetmeliğin 52 nci maddesinin ikinci cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Merci işin gereğine göre daha uzun süre tayin edebilir; ancak bu süre onbeş günü geçemez.' hükmü emredilmiştir. Doğru tavan sınır B şıkkında verilmiştir.\nNerede karışır: Uzatılan sürenin genel idari işlemlerdeki gibi ucu açık biçimde 30 güne (1 aya) kadar esnetilebileceği yönündeki ezberler sınavda elenme sebebidir.\nAklında kalsın: İlanda standart avans '7 gün'dür; hâkim dosyayı inceleyip süreyi uzatmak isterse, kanunun çizdiği kırmızı çizgi tam '15 gün'dür, ötesine geçemez.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00273",
@@ -5919,7 +6104,9 @@
       "Eksik evrakı muhtarlığa sevk ederek kapıya ihbarname yapıştırılmasını ister."
     ],
     "aciklama": "İlgili madde: MADDE 76.\nHükmün özü: PTT dağıtım merkezlerinin evrak kabul aşamasındaki yasal denetim/tetkik yetkisi ve usulsüz hazırlanan evrakların kapıdan iade edilme prosedürüdür.\nNeden doğru: Yönetmeliğin 76 ncı maddesinin ikinci fıkrasında hiçbir yoruma yer bırakılmaksızın; 'Usulüne uygun olmayan evrak sebebi tevdi listesine yazılarak iade edilir.' hükmü emredilmiştir. Doğru aksiyon C seçeneğidir.\nNerede karışır: PTT'nin evrakı her halukarda teslim almak zorunda olduğu, eksiklikleri şerh düşerek dağıtıma çıkaracağı veya pulları sonradan tahsil edeceği yönündeki hatalı düşünceler mevzuata aykırıdır.\nAklında kalsın: Mahkeme veya kurum evrakı postaya verirken kısımları boş bırakır veya pulu eksik yapıştırırsa, PTT memuru o evrakı teslim almaz; 'sebebini listeye yazar' ve evrakı görevliye aynen 'iade eder'.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "eh-adl-00274",

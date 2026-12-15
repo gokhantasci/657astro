@@ -119,10 +119,13 @@ if (root) {
     }
   }
 
-  function kaydet(liste: GecmisKayit[]) {
+  function kaydet(liste: GecmisKayit[]): boolean {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(liste));
-    } catch {}
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function esc(v: unknown) {
@@ -436,16 +439,36 @@ if (root) {
       const incoming = JSON.parse(await file.text());
       if (!Array.isArray(incoming)) throw new Error();
       const mevcut = oku();
+      const oncekiSayi = mevcut.length;
+      const MAX_KAYIT = 500;
       const seen = new Set(mevcut.map((x) => `${x.tarih}|${x.metin}|${x.dks}`));
-      let eklenen = 0;
+      const yeniAdaylar: GecmisKayit[] = [];
       for (const item of incoming) {
-        if (!item || typeof item !== 'object' || !item.tarih || !item.metin) continue;
+        if (!item || typeof item !== 'object' || typeof item.tarih !== 'string' || typeof item.metin !== 'string') continue;
         const k = `${item.tarih}|${item.metin}|${item.dks}`;
-        if (!seen.has(k)) { mevcut.push(item); seen.add(k); eklenen++; }
+        if (!seen.has(k)) {
+          yeniAdaylar.push(item as GecmisKayit);
+          seen.add(k);
+        }
       }
-      kaydet(mevcut.slice(0, 500));
+      const bosYer = Math.max(0, MAX_KAYIT - oncekiSayi);
+      const eklenecek = yeniAdaylar.slice(0, bosYer);
+      const kapasiteAsimi = yeniAdaylar.length - eklenecek.length;
+      const sonraki = [...mevcut, ...eklenecek];
+      if (!kaydet(sonraki)) {
+        alert('Depolama alanı dolu veya yazma reddedildi; hiçbir kayıt eklenmedi ve önceki geçmiş korundu.');
+        return;
+      }
+      const kaliciSayi = oku().length;
+      const gercekEklenen = Math.max(0, kaliciSayi - oncekiSayi);
       ciz();
-      alert(`${eklenen} yeni kayıt başarıyla geri yüklendi.`);
+      if (gercekEklenen === 0 && kapasiteAsimi > 0) {
+        alert(`Geçmiş ${MAX_KAYIT} kayıt sınırında olduğu için yeni kayıt eklenemedi (${kapasiteAsimi} kayıt atlandı).`);
+      } else if (kapasiteAsimi > 0) {
+        alert(`${gercekEklenen} yeni kayıt geri yüklendi. ${MAX_KAYIT} kayıt sınırı nedeniyle ${kapasiteAsimi} kayıt eklenemedi.`);
+      } else {
+        alert(`${gercekEklenen} yeni kayıt başarıyla geri yüklendi.`);
+      }
     } catch {
       alert('Geçerli bir 657 OnParmak JSON yedeği seçin.');
     } finally {

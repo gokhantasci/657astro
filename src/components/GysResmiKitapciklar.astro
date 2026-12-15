@@ -1,6 +1,6 @@
 ---
 import veri from '../data/gys-resmi-kitapciklar.json';
-import { gysSinavlar, sadeAd, sinavYolu } from '../lib/gys-yayin';
+import { gysResmiArsiv, gysSinavlar, sadeAd, sinavYolu, soruYolu } from '../lib/gys-yayin';
 
 interface Props {
   kategori?: string;
@@ -12,7 +12,7 @@ interface KitapcikGrubu {
   grup?: number;
   kategori?: string;
   kategoriler?: string[];
-  dosyalar: Partial<Record<'A' | 'B' | 'ZIP' | 'RAR', string>>;
+  dosyalar: Partial<Record<'A' | 'B' | 'ZIP' | 'RAR' | 'OZET', string>>;
 }
 
 const { kategori } = Astro.props;
@@ -29,14 +29,23 @@ const turler = {
   'GYS ve ÜDS': 'Görevde yükselme ve unvan değişikliği',
   İcra: 'İcra müdürlüğü',
 };
-const dosyaAdi = (bicim: string) => bicim === 'A' || bicim === 'B' ? `${bicim} kitapçığı (PDF)` : `Kitapçık arşivini indir (${bicim})`;
+const dosyaAdi = (bicim: string) => {
+  if (bicim === 'OZET') return 'Herkese açık %10 kitapçık ve cevap anahtarı (PDF)';
+  return bicim === 'A' || bicim === 'B' ? `${bicim} kitapçığı (PDF)` : `Kitapçık arşivini indir (${bicim})`;
+};
 const unvanAdlari = new Map(gysSinavlar.map(({ dugum }) => [dugum.id, sadeAd(dugum.ad)]));
+const ilkArsivSorusu = new Map<string, string>();
+for (const soru of gysResmiArsiv) {
+  if (soru.durum !== 'dogrulandi') continue;
+  const anahtar = `${soru.tarih}:${soru.tur}:${soru.grup}`;
+  if (!ilkArsivSorusu.has(anahtar)) ilkArsivSorusu.set(anahtar, soruYolu(soru.id));
+}
 ---
 
 {oturumlar.length > 0 && (
   <section class="gys-kart gys-kart__ic" id="resmi-kitapciklar" aria-labelledby="gys-kitapcik-baslik">
     <div class="gys-kart__bas"><h2 id="gys-kitapcik-baslik">Resmî çıkmış sınav kitapçıkları</h2></div>
-    <p>ÖDSGM ve MEB tarafından yayımlanan soru kitapçıkları ve cevap anahtarları.</p>
+    <p>MEB ve ÖSYM tarafından yayımlanan soru kitapçıkları ve cevap anahtarları.</p>
     {!kategori && (
       <search class="gys-dizin-ara" data-gys-kitapcik-arama aria-labelledby="gys-kitapcik-ara-etiket" hidden>
         <label id="gys-kitapcik-ara-etiket" for="gys-kitapcik-ara">Kitapçıklarda ara</label>
@@ -53,7 +62,9 @@ const unvanAdlari = new Map(gysSinavlar.map(({ dugum }) => [dugum.id, sadeAd(dug
             <div class="gys-kitapcik-tur" data-gys-kitapcik-tur>
               <h3>{baslik}</h3>
               <ul class="gys-kitapcik-gruplar">
-                {gruplar.map((grup) => (
+                {gruplar.map((grup) => {
+                  const arsivSoruYolu = ilkArsivSorusu.get(`${oturum.tarih}:${grup.tur}:${grup.grup}`);
+                  return (
                   <li data-gys-kitapcik-satir={!kategori ? [
                     tarihYaz(oturum.tarih), oturum.tarih, oturum.kurum,
                     oturum.kurum.startsWith('Ceza ve Tevkifevleri') ? 'CTE' : '',
@@ -68,9 +79,11 @@ const unvanAdlari = new Map(gysSinavlar.map(({ dugum }) => [dugum.id, sadeAd(dug
                         </a>
                       ))}
                       {!kategori && grup.kategori && <a href={`${import.meta.env.DEV ? '/gys-app' : ''}${sinavYolu(grup.kategori)}#resmi-kitapciklar`}>Kategoriye git</a>}
+                      {arsivSoruYolu && <a href={arsivSoruYolu} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad} · Arşiv sorularını gör`}>Arşiv sorularını gör</a>}
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           );

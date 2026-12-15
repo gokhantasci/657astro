@@ -1152,7 +1152,50 @@
                         "ad": "10. Çocuk Hukuku · 5395 ve İlgili Yönetmelikler (7 Soru)",
                         "tur": "unite",
                         "soruKotasi": 7,
-                        "bolumler": [
+                        "aciklama": "İlanda dört mevzuat birlikte puanlanır. Mevzuat başına ayrı soru sayısı belirtilmez.",
+                        "cocuklar": [
+                          {
+                            "id": "admm-cocuk-5395",
+                            "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-5395-yeni-0001",
+                              "eh-adl-5395-yeni-0003",
+                              "eh-adl-5395-yeni-0005"
+                            ]
+                          },
+                          {
+                            "id": "admm-cocuk-usul-esas",
+                            "ad": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-ck-usul-esas-0001",
+                              "eh-adl-ck-usul-esas-0002"
+                            ]
+                          },
+                          {
+                            "id": "admm-cocuk-koruyucu-tedbir",
+                            "ad": "Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-koruyucu-destekleyici-v2-0006"
+                            ]
+                          },
+                          {
+                            "id": "admm-cocuk-teslim",
+                            "ad": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0001",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0003",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0004",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0005",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0007",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0008"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "5395:cocuk-koruma"
                         ]
                       },
@@ -1164,22 +1207,64 @@
                         "cocuklar": [
                           {
                             "id": "admm-4787",
-                            "ad": "a) 4787 sayılı Aile Mahkemeleri Kanunu (2 Soru)",
+                            "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
                             "tur": "unite",
                             "soruKotasi": 2,
-                            "bolumler": [
-                              "4787:aile-mahkemeleri"
+                            "soruKimlikleri": [
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0002",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0004",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0006"
                             ]
                           },
                           {
                             "id": "admm-6284",
-                            "ad": "b–d) 6284 sayılı Kanun, Uygulama/ŞÖNİM/Takip Yönetmelikleri (5 Soru)",
+                            "ad": "6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun",
                             "tur": "unite",
-                            "soruKotasi": 5,
-                            "bolumler": [
-                              "6284:kadina-siddet"
+                            "soruKotasi": 2,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-kanun-ckkstd-v2-0003",
+                              "eh-adl-6284-kanun-ckkstd-v2-0005",
+                              "eh-adl-6284-kanun-ckkstd-v2-0011"
+                            ]
+                          },
+                          {
+                            "id": "admm-6284-uygulama",
+                            "ad": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-uygulama-ckkstd40-0001",
+                              "eh-adl-6284-uygulama-ckkstd40-0002",
+                              "eh-adl-6284-uygulama-ckkstd40-0003"
+                            ]
+                          },
+                          {
+                            "id": "admm-sonim",
+                            "ad": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-sonim-ckkstd40-0003",
+                              "eh-adl-sonim-ckkstd40-0004"
+                            ]
+                          },
+                          {
+                            "id": "admm-teknik-takip",
+                            "ad": "6284 sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284tt-det-0001",
+                              "eh-adl-6284tt-det-0003",
+                              "eh-adl-6284tt-det-0007",
+                              "eh-adl-6284tt-det-0008",
+                              "eh-adl-6284tt-det-0009"
                             ]
                           }
+                        ],
+                        "belgeBolumleri": [
+                          "4787:aile-mahkemeleri",
+                          "6284:kadina-siddet"
                         ]
                       },
                       {
@@ -2039,7 +2124,50 @@
                         "ad": "10. Çocuk Hukuku · 5395 ve İlgili Yönetmelikler (7 Soru)",
                         "tur": "unite",
                         "soruKotasi": 7,
-                        "bolumler": [
+                        "aciklama": "İlanda dört mevzuat birlikte puanlanır. Mevzuat başına ayrı soru sayısı belirtilmez.",
+                        "cocuklar": [
+                          {
+                            "id": "admy-cocuk-5395",
+                            "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-5395-yeni-0001",
+                              "eh-adl-5395-yeni-0003",
+                              "eh-adl-5395-yeni-0005"
+                            ]
+                          },
+                          {
+                            "id": "admy-cocuk-usul-esas",
+                            "ad": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-ck-usul-esas-0001",
+                              "eh-adl-ck-usul-esas-0002"
+                            ]
+                          },
+                          {
+                            "id": "admy-cocuk-koruyucu-tedbir",
+                            "ad": "Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-koruyucu-destekleyici-v2-0006"
+                            ]
+                          },
+                          {
+                            "id": "admy-cocuk-teslim",
+                            "ad": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0001",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0003",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0004",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0005",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0007",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0008"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "5395:cocuk-koruma"
                         ]
                       },
@@ -2051,22 +2179,64 @@
                         "cocuklar": [
                           {
                             "id": "admy-4787",
-                            "ad": "a) 4787 sayılı Aile Mahkemeleri Kanunu (2 Soru)",
+                            "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
                             "tur": "unite",
                             "soruKotasi": 2,
-                            "bolumler": [
-                              "4787:aile-mahkemeleri"
+                            "soruKimlikleri": [
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0002",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0004",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0006"
                             ]
                           },
                           {
                             "id": "admy-6284",
-                            "ad": "b–d) 6284 sayılı Kanun ve İlgili Yönetmelikler (5 Soru)",
+                            "ad": "6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun",
                             "tur": "unite",
-                            "soruKotasi": 5,
-                            "bolumler": [
-                              "6284:kadina-siddet"
+                            "soruKotasi": 2,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-kanun-ckkstd-v2-0003",
+                              "eh-adl-6284-kanun-ckkstd-v2-0005",
+                              "eh-adl-6284-kanun-ckkstd-v2-0011"
+                            ]
+                          },
+                          {
+                            "id": "admy-6284-uygulama",
+                            "ad": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-uygulama-ckkstd40-0001",
+                              "eh-adl-6284-uygulama-ckkstd40-0002",
+                              "eh-adl-6284-uygulama-ckkstd40-0003"
+                            ]
+                          },
+                          {
+                            "id": "admy-sonim",
+                            "ad": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-sonim-ckkstd40-0003",
+                              "eh-adl-sonim-ckkstd40-0004"
+                            ]
+                          },
+                          {
+                            "id": "admy-teknik-takip",
+                            "ad": "6284 sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284tt-det-0001",
+                              "eh-adl-6284tt-det-0003",
+                              "eh-adl-6284tt-det-0007",
+                              "eh-adl-6284tt-det-0008",
+                              "eh-adl-6284tt-det-0009"
                             ]
                           }
+                        ],
+                        "belgeBolumleri": [
+                          "4787:aile-mahkemeleri",
+                          "6284:kadina-siddet"
                         ]
                       },
                       {
@@ -5232,7 +5402,15 @@
                           "c25-uds4-42",
                           "c25-uds4-50",
                           "c25-uds4-53",
-                          "c25-uds4-54"
+                          "c25-uds4-54",
+                          "uds-ozgun-gida-01-01",
+                          "uds-ozgun-gida-01-02",
+                          "uds-ozgun-gida-01-03",
+                          "uds-ozgun-gida-01-04",
+                          "uds-ozgun-gida-01-05",
+                          "uds-ozgun-gida-01-06",
+                          "uds-ozgun-gida-01-07",
+                          "uds-ozgun-gida-01-08"
                         ],
                         "genelKonu": true
                       },
@@ -5248,7 +5426,17 @@
                           "c25-uds4-33",
                           "c25-uds4-35",
                           "c25-uds4-37",
-                          "mu-096"
+                          "mu-096",
+                          "uds-ozgun-gida-02-01",
+                          "uds-ozgun-gida-02-02",
+                          "uds-ozgun-gida-02-03",
+                          "uds-ozgun-gida-02-04",
+                          "uds-ozgun-gida-02-05",
+                          "uds-ozgun-gida-02-06",
+                          "uds-ozgun-gida-02-07",
+                          "uds-ozgun-gida-02-08",
+                          "uds-ozgun-gida-02-09",
+                          "uds-ozgun-gida-02-10"
                         ],
                         "genelKonu": true
                       },
@@ -5260,7 +5448,12 @@
                         "soruKimlikleri": [
                           "c25-uds4-30",
                           "c25-uds4-31",
-                          "c25-uds4-56"
+                          "c25-uds4-56",
+                          "uds-ozgun-gida-03-01",
+                          "uds-ozgun-gida-03-02",
+                          "uds-ozgun-gida-03-03",
+                          "uds-ozgun-gida-03-04",
+                          "uds-ozgun-gida-03-05"
                         ],
                         "genelKonu": true
                       },
@@ -5272,7 +5465,11 @@
                         "soruKimlikleri": [
                           "c25-uds4-36",
                           "c25-uds4-38",
-                          "mu-099"
+                          "mu-099",
+                          "uds-ozgun-gida-04-01",
+                          "uds-ozgun-gida-04-02",
+                          "uds-ozgun-gida-04-03",
+                          "uds-ozgun-gida-04-04"
                         ],
                         "genelKonu": true
                       },
@@ -5284,7 +5481,10 @@
                         "soruKimlikleri": [
                           "c25-uds4-40",
                           "c25-uds4-41",
-                          "c25-uds4-60"
+                          "c25-uds4-60",
+                          "uds-ozgun-gida-05-01",
+                          "uds-ozgun-gida-05-02",
+                          "uds-ozgun-gida-05-03"
                         ],
                         "genelKonu": true
                       },
@@ -5295,7 +5495,9 @@
                         "soruKotasi": 2,
                         "soruKimlikleri": [
                           "c25-uds4-43",
-                          "c25-uds4-44"
+                          "c25-uds4-44",
+                          "uds-ozgun-gida-06-01",
+                          "uds-ozgun-gida-06-02"
                         ],
                         "genelKonu": true
                       },
@@ -5306,7 +5508,9 @@
                         "soruKotasi": 2,
                         "soruKimlikleri": [
                           "c25-uds4-45",
-                          "c25-uds4-46"
+                          "c25-uds4-46",
+                          "uds-ozgun-gida-07-01",
+                          "uds-ozgun-gida-07-02"
                         ],
                         "genelKonu": true
                       },
@@ -5318,7 +5522,9 @@
                         "soruKimlikleri": [
                           "c25-uds4-14",
                           "c25-uds4-47",
-                          "c25-uds4-48"
+                          "c25-uds4-48",
+                          "uds-ozgun-gida-08-01",
+                          "uds-ozgun-gida-08-02"
                         ],
                         "genelKonu": true
                       },
@@ -5330,7 +5536,19 @@
                         "soruKimlikleri": [
                           "c25-uds4-39",
                           "c25-uds4-57",
-                          "c25-uds4-59"
+                          "c25-uds4-59",
+                          "uds-ozgun-gida-09-01",
+                          "uds-ozgun-gida-09-02",
+                          "uds-ozgun-gida-09-03",
+                          "uds-ozgun-gida-09-04",
+                          "uds-ozgun-gida-09-05",
+                          "uds-ozgun-gida-09-06",
+                          "uds-ozgun-gida-09-07",
+                          "uds-ozgun-gida-09-08",
+                          "uds-ozgun-gida-09-09",
+                          "uds-ozgun-gida-09-10",
+                          "uds-ozgun-gida-09-11",
+                          "uds-ozgun-gida-09-12"
                         ],
                         "genelKonu": true
                       }
@@ -5513,7 +5731,10 @@
                           "c25-uds5-55",
                           "c25-uds5-56",
                           "uds-konu-mimar-020",
-                          "uds-konu-mimar-021"
+                          "uds-konu-mimar-021",
+                          "uds-ozgun-mimar-01-01",
+                          "uds-ozgun-mimar-01-02",
+                          "uds-ozgun-mimar-01-03"
                         ],
                         "genelKonu": true
                       },
@@ -5527,7 +5748,13 @@
                           "c25-uds5-17",
                           "c25-uds5-22",
                           "c25-uds5-53",
-                          "c25-uds5-60"
+                          "c25-uds5-60",
+                          "uds-ozgun-mimar-02-01",
+                          "uds-ozgun-mimar-02-02",
+                          "uds-ozgun-mimar-02-03",
+                          "uds-ozgun-mimar-02-04",
+                          "uds-ozgun-mimar-02-05",
+                          "uds-ozgun-mimar-02-06"
                         ],
                         "genelKonu": true
                       },
@@ -5542,7 +5769,17 @@
                           "c25-uds5-26",
                           "c25-uds5-34",
                           "c25-uds5-35",
-                          "c25-uds5-43"
+                          "c25-uds5-43",
+                          "uds-ozgun-mimar-03-01",
+                          "uds-ozgun-mimar-03-02",
+                          "uds-ozgun-mimar-03-03",
+                          "uds-ozgun-mimar-03-04",
+                          "uds-ozgun-mimar-03-05",
+                          "uds-ozgun-mimar-03-06",
+                          "uds-ozgun-mimar-03-07",
+                          "uds-ozgun-mimar-03-08",
+                          "uds-ozgun-mimar-03-09",
+                          "uds-ozgun-mimar-03-10"
                         ],
                         "genelKonu": true
                       },
@@ -5558,7 +5795,17 @@
                           "c25-uds5-38",
                           "c25-uds5-39",
                           "c25-uds5-40",
-                          "c25-uds5-41"
+                          "c25-uds5-41",
+                          "uds-ozgun-mimar-04-01",
+                          "uds-ozgun-mimar-04-02",
+                          "uds-ozgun-mimar-04-03",
+                          "uds-ozgun-mimar-04-04",
+                          "uds-ozgun-mimar-04-05",
+                          "uds-ozgun-mimar-04-06",
+                          "uds-ozgun-mimar-04-07",
+                          "uds-ozgun-mimar-04-08",
+                          "uds-ozgun-mimar-04-09",
+                          "uds-ozgun-mimar-04-10"
                         ],
                         "genelKonu": true
                       },
@@ -5576,7 +5823,17 @@
                           "c25-uds5-49",
                           "c25-uds5-50",
                           "c25-uds5-51",
-                          "c25-uds5-54"
+                          "c25-uds5-54",
+                          "uds-ozgun-mimar-05-01",
+                          "uds-ozgun-mimar-05-02",
+                          "uds-ozgun-mimar-05-03",
+                          "uds-ozgun-mimar-05-04",
+                          "uds-ozgun-mimar-05-05",
+                          "uds-ozgun-mimar-05-06",
+                          "uds-ozgun-mimar-05-07",
+                          "uds-ozgun-mimar-05-08",
+                          "uds-ozgun-mimar-05-09",
+                          "uds-ozgun-mimar-05-10"
                         ],
                         "genelKonu": true
                       },
@@ -5586,7 +5843,12 @@
                         "tur": "unite",
                         "soruKotasi": 5,
                         "soruKimlikleri": [
-                          "uds-konu-mimar-019"
+                          "uds-konu-mimar-019",
+                          "uds-ozgun-mimar-06-01",
+                          "uds-ozgun-mimar-06-02",
+                          "uds-ozgun-mimar-06-03",
+                          "uds-ozgun-mimar-06-04",
+                          "uds-ozgun-mimar-06-05"
                         ],
                         "genelKonu": true
                       },
@@ -5598,7 +5860,11 @@
                         "soruKimlikleri": [
                           "c25-uds5-57",
                           "c25-uds5-59",
-                          "mu-111"
+                          "mu-111",
+                          "uds-ozgun-mimar-07-01",
+                          "uds-ozgun-mimar-07-02",
+                          "uds-ozgun-mimar-07-03",
+                          "uds-ozgun-mimar-07-04"
                         ],
                         "genelKonu": true
                       }
@@ -5775,7 +6041,11 @@
                           "c25-uds6-13",
                           "c25-uds6-14",
                           "c25-uds6-41",
-                          "c25-uds6-45"
+                          "c25-uds6-45",
+                          "uds-ozgun-sc-01-01",
+                          "uds-ozgun-sc-01-02",
+                          "uds-ozgun-sc-01-03",
+                          "uds-ozgun-sc-01-04"
                         ],
                         "genelKonu": true
                       },
@@ -5791,7 +6061,11 @@
                           "c25-uds6-20",
                           "c25-uds6-21",
                           "c25-uds6-23",
-                          "c25-uds6-27"
+                          "c25-uds6-27",
+                          "uds-ozgun-sc-02-01",
+                          "uds-ozgun-sc-02-02",
+                          "uds-ozgun-sc-02-03",
+                          "uds-ozgun-sc-02-04"
                         ],
                         "genelKonu": true
                       },
@@ -5802,7 +6076,11 @@
                         "soruKotasi": 4,
                         "soruKimlikleri": [
                           "c25-uds6-22",
-                          "c25-uds6-46"
+                          "c25-uds6-46",
+                          "uds-ozgun-sc-03-01",
+                          "uds-ozgun-sc-03-02",
+                          "uds-ozgun-sc-03-03",
+                          "uds-ozgun-sc-03-04"
                         ],
                         "genelKonu": true
                       },
@@ -5812,7 +6090,11 @@
                         "tur": "unite",
                         "soruKotasi": 4,
                         "soruKimlikleri": [
-                          "c25-uds6-25"
+                          "c25-uds6-25",
+                          "uds-ozgun-sc-04-01",
+                          "uds-ozgun-sc-04-02",
+                          "uds-ozgun-sc-04-03",
+                          "uds-ozgun-sc-04-04"
                         ],
                         "genelKonu": true
                       },
@@ -5826,7 +6108,11 @@
                           "c25-uds6-29",
                           "c25-uds6-30",
                           "c25-uds6-31",
-                          "c25-uds6-32"
+                          "c25-uds6-32",
+                          "uds-ozgun-sc-05-01",
+                          "uds-ozgun-sc-05-02",
+                          "uds-ozgun-sc-05-03",
+                          "uds-ozgun-sc-05-04"
                         ],
                         "genelKonu": true
                       },
@@ -5839,7 +6125,11 @@
                           "c25-uds6-34",
                           "c25-uds6-35",
                           "c25-uds6-42",
-                          "c25-uds6-43"
+                          "c25-uds6-43",
+                          "uds-ozgun-sc-06-01",
+                          "uds-ozgun-sc-06-02",
+                          "uds-ozgun-sc-06-03",
+                          "uds-ozgun-sc-06-04"
                         ],
                         "genelKonu": true
                       },
@@ -5851,7 +6141,11 @@
                         "soruKimlikleri": [
                           "c25-uds6-37",
                           "c25-uds6-38",
-                          "c25-uds6-39"
+                          "c25-uds6-39",
+                          "uds-ozgun-sc-07-01",
+                          "uds-ozgun-sc-07-02",
+                          "uds-ozgun-sc-07-03",
+                          "uds-ozgun-sc-07-04"
                         ],
                         "genelKonu": true
                       },
@@ -5863,7 +6157,14 @@
                         "soruKimlikleri": [
                           "uds-konu-sosyal-calismaci-022",
                           "uds-konu-sosyal-calismaci-023",
-                          "uds-konu-sosyal-calismaci-024"
+                          "uds-konu-sosyal-calismaci-024",
+                          "uds-ozgun-sc-08-01",
+                          "uds-ozgun-sc-08-02",
+                          "uds-ozgun-sc-08-03",
+                          "uds-ozgun-sc-08-04",
+                          "uds-ozgun-sc-08-05",
+                          "uds-ozgun-sc-08-06",
+                          "uds-ozgun-sc-08-07"
                         ],
                         "genelKonu": true
                       },
@@ -5890,7 +6191,52 @@
                         "ad": "11. Çocuk hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
-                        "bolumler": [
+                        "aciklama": "İlanda dört mevzuat birlikte puanlanır. Mevzuat başına ayrı soru sayısı belirtilmez.",
+                        "cocuklar": [
+                          {
+                            "id": "uds-sosyal-calismaci-k11-cocuk-hukukuna-iliskin-mevzuat-5395",
+                            "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "p15-uds-sc-001",
+                              "p15-uds-ped-001",
+                              "eh-adl-5395-yeni-0001",
+                              "eh-adl-5395-yeni-0003",
+                              "eh-adl-5395-yeni-0005"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k11-cocuk-hukukuna-iliskin-mevzuat-usul-esas",
+                            "ad": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-ck-usul-esas-0001",
+                              "eh-adl-ck-usul-esas-0002"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k11-cocuk-hukukuna-iliskin-mevzuat-koruyucu-tedbir",
+                            "ad": "Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-koruyucu-destekleyici-v2-0006"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k11-cocuk-hukukuna-iliskin-mevzuat-teslim",
+                            "ad": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0001",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0003",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0004",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0005",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0007",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0008"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "5395:cocuk-koruma"
                         ]
                       },
@@ -5899,7 +6245,65 @@
                         "ad": "12. Aile ve kadın hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
-                        "bolumler": [
+                        "cocuklar": [
+                          {
+                            "id": "uds-sosyal-calismaci-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-4787",
+                            "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0002",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0004",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0006"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-6284",
+                            "ad": "6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-kanun-ckkstd-v2-0003",
+                              "eh-adl-6284-kanun-ckkstd-v2-0005",
+                              "eh-adl-6284-kanun-ckkstd-v2-0011"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-6284-uygulama",
+                            "ad": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-uygulama-ckkstd40-0001",
+                              "eh-adl-6284-uygulama-ckkstd40-0002",
+                              "eh-adl-6284-uygulama-ckkstd40-0003"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-sonim",
+                            "ad": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-sonim-ckkstd40-0003",
+                              "eh-adl-sonim-ckkstd40-0004"
+                            ]
+                          },
+                          {
+                            "id": "uds-sosyal-calismaci-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-teknik-takip",
+                            "ad": "6284 sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284tt-det-0001",
+                              "eh-adl-6284tt-det-0003",
+                              "eh-adl-6284tt-det-0007",
+                              "eh-adl-6284tt-det-0008",
+                              "eh-adl-6284tt-det-0009"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "4787:aile-mahkemeleri",
                           "6284:kadina-siddet"
                         ]
@@ -6083,7 +6487,9 @@
                           "c25-uds7-46",
                           "c25-uds7-47",
                           "mu-121",
-                          "mu-122"
+                          "mu-122",
+                          "uds-ozgun-psi-01-01",
+                          "uds-ozgun-psi-01-02"
                         ],
                         "genelKonu": true
                       },
@@ -6095,7 +6501,9 @@
                         "soruKimlikleri": [
                           "uds-konu-psikolog-025",
                           "uds-konu-psikolog-026",
-                          "uds-konu-psikolog-027"
+                          "uds-konu-psikolog-027",
+                          "uds-ozgun-psi-02-01",
+                          "uds-ozgun-psi-02-02"
                         ],
                         "genelKonu": true
                       },
@@ -6108,7 +6516,11 @@
                           "c25-uds7-21",
                           "c25-uds7-23",
                           "c25-uds7-24",
-                          "mu-132"
+                          "mu-132",
+                          "uds-ozgun-psi-03-01",
+                          "uds-ozgun-psi-03-02",
+                          "uds-ozgun-psi-03-03",
+                          "uds-ozgun-psi-03-04"
                         ],
                         "genelKonu": true
                       },
@@ -6127,7 +6539,12 @@
                           "c25-uds7-36",
                           "c25-uds7-44",
                           "mu-134",
-                          "mu-135"
+                          "mu-135",
+                          "uds-ozgun-psi-04-01",
+                          "uds-ozgun-psi-04-02",
+                          "uds-ozgun-psi-04-03",
+                          "uds-ozgun-psi-04-04",
+                          "uds-ozgun-psi-04-05"
                         ],
                         "genelKonu": true
                       },
@@ -6140,7 +6557,12 @@
                           "c25-uds7-32",
                           "c25-uds7-34",
                           "c25-uds7-48",
-                          "mu-120"
+                          "mu-120",
+                          "uds-ozgun-psi-05-01",
+                          "uds-ozgun-psi-05-02",
+                          "uds-ozgun-psi-05-03",
+                          "uds-ozgun-psi-05-04",
+                          "uds-ozgun-psi-05-05"
                         ],
                         "genelKonu": true
                       },
@@ -6150,7 +6572,11 @@
                         "tur": "unite",
                         "soruKotasi": 4,
                         "soruKimlikleri": [
-                          "c25-uds7-39"
+                          "c25-uds7-39",
+                          "uds-ozgun-psi-06-01",
+                          "uds-ozgun-psi-06-02",
+                          "uds-ozgun-psi-06-03",
+                          "uds-ozgun-psi-06-04"
                         ],
                         "genelKonu": true
                       },
@@ -6164,7 +6590,10 @@
                           "c25-uds7-40",
                           "c25-uds7-42",
                           "c25-uds7-43",
-                          "uds-psi-01"
+                          "uds-psi-01",
+                          "uds-ozgun-psi-07-01",
+                          "uds-ozgun-psi-07-02",
+                          "uds-ozgun-psi-07-03"
                         ],
                         "genelKonu": true
                       },
@@ -6174,7 +6603,12 @@
                         "tur": "unite",
                         "soruKotasi": 5,
                         "soruKimlikleri": [
-                          "c25-uds7-45"
+                          "c25-uds7-45",
+                          "uds-ozgun-psi-08-01",
+                          "uds-ozgun-psi-08-02",
+                          "uds-ozgun-psi-08-03",
+                          "uds-ozgun-psi-08-04",
+                          "uds-ozgun-psi-08-05"
                         ],
                         "genelKonu": true
                       },
@@ -6201,7 +6635,52 @@
                         "ad": "11. Çocuk hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
-                        "bolumler": [
+                        "aciklama": "İlanda dört mevzuat birlikte puanlanır. Mevzuat başına ayrı soru sayısı belirtilmez.",
+                        "cocuklar": [
+                          {
+                            "id": "uds-psikolog-k11-cocuk-hukukuna-iliskin-mevzuat-5395",
+                            "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "p15-uds-sc-001",
+                              "p15-uds-ped-001",
+                              "eh-adl-5395-yeni-0001",
+                              "eh-adl-5395-yeni-0003",
+                              "eh-adl-5395-yeni-0005"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k11-cocuk-hukukuna-iliskin-mevzuat-usul-esas",
+                            "ad": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-ck-usul-esas-0001",
+                              "eh-adl-ck-usul-esas-0002"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k11-cocuk-hukukuna-iliskin-mevzuat-koruyucu-tedbir",
+                            "ad": "Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-koruyucu-destekleyici-v2-0006"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k11-cocuk-hukukuna-iliskin-mevzuat-teslim",
+                            "ad": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0001",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0003",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0004",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0005",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0007",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0008"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "5395:cocuk-koruma"
                         ]
                       },
@@ -6210,7 +6689,65 @@
                         "ad": "12. Aile ve kadın hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
-                        "bolumler": [
+                        "cocuklar": [
+                          {
+                            "id": "uds-psikolog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-4787",
+                            "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0002",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0004",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0006"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-6284",
+                            "ad": "6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-kanun-ckkstd-v2-0003",
+                              "eh-adl-6284-kanun-ckkstd-v2-0005",
+                              "eh-adl-6284-kanun-ckkstd-v2-0011"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-6284-uygulama",
+                            "ad": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-uygulama-ckkstd40-0001",
+                              "eh-adl-6284-uygulama-ckkstd40-0002",
+                              "eh-adl-6284-uygulama-ckkstd40-0003"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-sonim",
+                            "ad": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-sonim-ckkstd40-0003",
+                              "eh-adl-sonim-ckkstd40-0004"
+                            ]
+                          },
+                          {
+                            "id": "uds-psikolog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-teknik-takip",
+                            "ad": "6284 sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284tt-det-0001",
+                              "eh-adl-6284tt-det-0003",
+                              "eh-adl-6284tt-det-0007",
+                              "eh-adl-6284tt-det-0008",
+                              "eh-adl-6284tt-det-0009"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "4787:aile-mahkemeleri",
                           "6284:kadina-siddet"
                         ]
@@ -6396,7 +6933,10 @@
                           "c25-uds8-36",
                           "mu-124",
                           "mu-125",
-                          "mu-132"
+                          "mu-132",
+                          "uds-ozgun-ped-01-01",
+                          "uds-ozgun-ped-01-02",
+                          "uds-ozgun-ped-01-03"
                         ],
                         "genelKonu": true
                       },
@@ -6412,7 +6952,12 @@
                           "c25-uds8-32",
                           "c25-uds8-34",
                           "c25-uds8-42",
-                          "mu-135"
+                          "mu-135",
+                          "uds-ozgun-ped-02-01",
+                          "uds-ozgun-ped-02-02",
+                          "uds-ozgun-ped-02-03",
+                          "uds-ozgun-ped-02-04",
+                          "uds-ozgun-ped-02-05"
                         ],
                         "genelKonu": true
                       },
@@ -6428,7 +6973,11 @@
                           "c25-uds8-29",
                           "mu-126",
                           "mu-134",
-                          "uds-ped-01"
+                          "uds-ped-01",
+                          "uds-ozgun-ped-03-01",
+                          "uds-ozgun-ped-03-02",
+                          "uds-ozgun-ped-03-03",
+                          "uds-ozgun-ped-03-04"
                         ],
                         "genelKonu": true
                       },
@@ -6445,7 +6994,11 @@
                           "c25-uds8-46",
                           "c25-uds8-47",
                           "c25-uds8-48",
-                          "uds-konu-pedagog-030"
+                          "uds-konu-pedagog-030",
+                          "uds-ozgun-ped-04-01",
+                          "uds-ozgun-ped-04-02",
+                          "uds-ozgun-ped-04-03",
+                          "uds-ozgun-ped-04-04"
                         ],
                         "genelKonu": true
                       },
@@ -6455,7 +7008,12 @@
                         "tur": "unite",
                         "soruKotasi": 5,
                         "soruKimlikleri": [
-                          "c25-uds8-35"
+                          "c25-uds8-35",
+                          "uds-ozgun-ped-05-01",
+                          "uds-ozgun-ped-05-02",
+                          "uds-ozgun-ped-05-03",
+                          "uds-ozgun-ped-05-04",
+                          "uds-ozgun-ped-05-05"
                         ],
                         "genelKonu": true
                       },
@@ -6467,7 +7025,11 @@
                         "soruKimlikleri": [
                           "c25-uds8-37",
                           "c25-uds8-39",
-                          "c25-uds8-40"
+                          "c25-uds8-40",
+                          "uds-ozgun-ped-06-01",
+                          "uds-ozgun-ped-06-02",
+                          "uds-ozgun-ped-06-03",
+                          "uds-ozgun-ped-06-04"
                         ],
                         "genelKonu": true
                       },
@@ -6477,7 +7039,11 @@
                         "tur": "unite",
                         "soruKotasi": 4,
                         "soruKimlikleri": [
-                          "c25-uds8-43"
+                          "c25-uds8-43",
+                          "uds-ozgun-ped-07-01",
+                          "uds-ozgun-ped-07-02",
+                          "uds-ozgun-ped-07-03",
+                          "uds-ozgun-ped-07-04"
                         ],
                         "genelKonu": true
                       },
@@ -6488,7 +7054,11 @@
                         "soruKotasi": 4,
                         "soruKimlikleri": [
                           "uds-konu-pedagog-028",
-                          "uds-konu-pedagog-029"
+                          "uds-konu-pedagog-029",
+                          "uds-ozgun-ped-08-01",
+                          "uds-ozgun-ped-08-02",
+                          "uds-ozgun-ped-08-03",
+                          "uds-ozgun-ped-08-04"
                         ],
                         "genelKonu": true
                       },
@@ -6515,7 +7085,52 @@
                         "ad": "11. Çocuk hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
-                        "bolumler": [
+                        "aciklama": "İlanda dört mevzuat birlikte puanlanır. Mevzuat başına ayrı soru sayısı belirtilmez.",
+                        "cocuklar": [
+                          {
+                            "id": "uds-pedagog-k11-cocuk-hukukuna-iliskin-mevzuat-5395",
+                            "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "p15-uds-sc-001",
+                              "p15-uds-ped-001",
+                              "eh-adl-5395-yeni-0001",
+                              "eh-adl-5395-yeni-0003",
+                              "eh-adl-5395-yeni-0005"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k11-cocuk-hukukuna-iliskin-mevzuat-usul-esas",
+                            "ad": "Çocuk Koruma Kanununun Uygulanmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-ck-usul-esas-0001",
+                              "eh-adl-ck-usul-esas-0002"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k11-cocuk-hukukuna-iliskin-mevzuat-koruyucu-tedbir",
+                            "ad": "Çocuk Koruma Kanununa Göre Verilen Koruyucu ve Destekleyici Tedbir Kararlarının Uygulanması Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-koruyucu-destekleyici-v2-0006"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k11-cocuk-hukukuna-iliskin-mevzuat-teslim",
+                            "ad": "Çocuk Teslimi ve Çocukla Kişisel İlişki Kurulmasına İlişkin İlam ve Tedbir Kararlarının Yerine Getirilmesine Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKimlikleri": [
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0001",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0003",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0004",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0005",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0007",
+                              "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0008"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "5395:cocuk-koruma"
                         ]
                       },
@@ -6524,7 +7139,65 @@
                         "ad": "12. Aile ve kadın hukukuna ilişkin mevzuat (5 Soru)",
                         "tur": "unite",
                         "soruKotasi": 5,
-                        "bolumler": [
+                        "cocuklar": [
+                          {
+                            "id": "uds-pedagog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-4787",
+                            "ad": "4787 sayılı Aile Mahkemelerinin Kuruluş, Görev ve Yargılama Usullerine Dair Kanun",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0002",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0004",
+                              "eh-adl-4787-aile-mahkemeleri-ckkstd-0006"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-6284",
+                            "ad": "6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-kanun-ckkstd-v2-0003",
+                              "eh-adl-6284-kanun-ckkstd-v2-0005",
+                              "eh-adl-6284-kanun-ckkstd-v2-0011"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-6284-uygulama",
+                            "ad": "6284 sayılı Kanuna İlişkin Uygulama Yönetmeliği",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284-uygulama-ckkstd40-0001",
+                              "eh-adl-6284-uygulama-ckkstd40-0002",
+                              "eh-adl-6284-uygulama-ckkstd40-0003"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-sonim",
+                            "ad": "Şiddet Önleme ve İzleme Merkezleri Hakkında Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-sonim-ckkstd40-0003",
+                              "eh-adl-sonim-ckkstd40-0004"
+                            ]
+                          },
+                          {
+                            "id": "uds-pedagog-k12-aile-ve-kadin-hukukuna-iliskin-mevzuat-teknik-takip",
+                            "ad": "6284 sayılı Kanun Kapsamında Teknik Yöntemlerle Takip Sistemlerinin Kullanılmasına Dair Yönetmelik",
+                            "tur": "konu",
+                            "soruKotasi": 1,
+                            "soruKimlikleri": [
+                              "eh-adl-6284tt-det-0001",
+                              "eh-adl-6284tt-det-0003",
+                              "eh-adl-6284tt-det-0007",
+                              "eh-adl-6284tt-det-0008",
+                              "eh-adl-6284tt-det-0009"
+                            ]
+                          }
+                        ],
+                        "belgeBolumleri": [
                           "4787:aile-mahkemeleri",
                           "6284:kadina-siddet"
                         ]

@@ -34,7 +34,12 @@ export interface DenemeOzeti {
   sureSn: number;
   /** Resmî soru sayısıyla yapılan tam deneme mi (baraj değerlendirmesi yalnız bunda). */
   tam: boolean;
+  soruSurumu?: string;
 }
+
+export const OGRENME_MODLARI = ['klasik', 'dortlu', 'uclu', 'ikili', 'deneme', 'mulakat', 'sozlu'] as const;
+type OgrenmeModu = typeof OGRENME_MODLARI[number];
+export type OgrenmeOlcumu = { surum: string; mod: OgrenmeModu; ilk: { adet: number; dogru: number }; tekrar: { adet: number; dogru: number } };
 
 export interface SinavVerisi {
   cozum: number;
@@ -48,6 +53,7 @@ export interface SinavVerisi {
   denemeler: DenemeOzeti[];
   /** Konu testleri: "konuId:sıra" → son sonuç. */
   testler: Record<string, { dogru: number; toplam: number; tarih: string }>;
+  ogrenme?: OgrenmeOlcumu[];
 }
 
 /** Oturumda saklanan soru: şık sırası korunur, soru metni havuzdan yeniden bulunur. */
@@ -89,6 +95,11 @@ export interface Oturum {
   sureDk?: number;
   isaretli?: number[];
   resmiAdet?: number;
+  resmiKapsamTam?: boolean;
+  /** Denemenin veya sürümlü çalışma paketinin havuz sürümü. */
+  soruSurumu?: string;
+  /** Kısa çalışmayı oluşturan başlangıç paketinin sırası. */
+  baslangicParcasi?: number;
   baraj?: number;
   /** Konu testi ise "konuId:sıra"; bitince sonucu kaydedilir. */
   testKimligi?: string;
@@ -233,6 +244,18 @@ export function sinavVerisiTemizle(v: unknown): SinavVerisi {
     }
     if (Object.keys(temizKonular).length) gunlukKonu[g] = temizKonular;
   }
+  const ogrenme = (Array.isArray(s.ogrenme) ? s.ogrenme.slice(-80) : []).flatMap((ham): OgrenmeOlcumu[] => {
+    const kayit = nesne(ham);
+    const mod = kayit.mod as OgrenmeModu;
+    const surum = kayit.surum;
+    if (!OGRENME_MODLARI.includes(mod) || typeof surum !== 'string' || !/^[a-f0-9]{12}$/.test(surum)) return [];
+    const temiz = (deger: unknown) => {
+      const alan = nesne(deger);
+      const adet = sayi(alan.adet);
+      return { adet, dogru: Math.min(adet, sayi(alan.dogru)) };
+    };
+    return [{ surum, mod, ilk: temiz(kayit.ilk), tekrar: temiz(kayit.tekrar) }];
+  });
   return {
     cozum: sayi(s.cozum),
     dogru: sayi(s.dogru),
@@ -242,6 +265,7 @@ export function sinavVerisiTemizle(v: unknown): SinavVerisi {
     gunluk,
     ...(Object.keys(gunlukKonu).length ? { gunlukKonu } : {}),
     denemeler: Array.isArray(s.denemeler) ? s.denemeler.filter((d: unknown) => nesne(d).tarih).slice(-50) : [],
+    ...(ogrenme.length ? { ogrenme } : {}),
     testler: Object.fromEntries(
       Object.entries(nesne(s.testler))
         .filter(([, v]) => sayi(nesne(v).toplam) > 0)
@@ -373,12 +397,27 @@ export function cevapKaydet(v: SinavVerisi, soruId: string, dogru: boolean, tari
   }
 }
 
+/** Önceki sürümlerin toplu sayılarından ilk cevap geçmişi tahmin edilmez. */
+export function ogrenmeCevabiKaydet(v: SinavVerisi, soruId: string, dogru: boolean, tarih: string, konu: string, surum: string, mod: OgrenmeModu) {
+  const tur = mod !== 'sozlu' && v.gecmis[soruId]?.cozum ? 'tekrar' : 'ilk';
+  const olcumler = v.ogrenme ??= [];
+  let olcum = olcumler.find((o) => o.surum === surum && o.mod === mod);
+  if (!olcum) {
+    olcum = { surum, mod, ilk: { adet: 0, dogru: 0 }, tekrar: { adet: 0, dogru: 0 } };
+    olcumler.push(olcum);
+    if (olcumler.length > 80) olcumler.shift();
+  }
+  olcum[tur].adet++;
+  if (dogru) olcum[tur].dogru++;
+  cevapKaydet(v, soruId, dogru, tarih, konu);
+}
+
 /**
  * Gösterim için toplam: seçili sınavın verisine ortak mülakat çalışmasını ekler (çözülen, doğru, günlük ve soru geçmişi).
  * Hatalar, kayıtlılar, denemeler ve testler kasıtlı olarak yalnız seçili sınavdan gelir; yeni nesne döner, depo değişmez.
  */
 export function mulakatliToplam(v: SinavVerisi, mulakat: SinavVerisi | undefined): SinavVerisi {
-  if (!mulakat || mulakat === v || !mulakat.cozum) return v;
+  if (!mulakat || mulakat === v || (!mulakat.cozum && !mulakat.kayitli.length && !Object.keys(mulakat.hatalar).length)) return v;
   const gunluk = { ...v.gunluk };
   for (const [t, g] of Object.entries(mulakat.gunluk)) {
     const x = gunluk[t] ?? { cozum: 0, dogru: 0 };
@@ -402,6 +441,8 @@ export function mulakatliToplam(v: SinavVerisi, mulakat: SinavVerisi | undefined
     gunluk,
     ...(Object.keys(gunlukKonu).length ? { gunlukKonu } : {}),
     gecmis: { ...mulakat.gecmis, ...v.gecmis },
+    hatalar: { ...mulakat.hatalar, ...v.hatalar },
+    kayitli: [...new Set([...v.kayitli, ...mulakat.kayitli])],
   };
 }
 

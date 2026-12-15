@@ -10,6 +10,8 @@ export interface KurumHaberi {
   url: string;
   institution?: string;
   institutionType?: string;
+  summary?: string;
+  media?: string;
   personel: boolean;
   tags: string[];
 }
@@ -38,12 +40,19 @@ export const kurumHaberleri: KurumHaberi[] = [
   ).values(),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
-export const haberKaynaklari = [...new Set(kurumHaberleri.map((h) => h.source))];
-export const kaynakSlug = (s: string) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, '-');
+export const X_KAYNAK = 'X';
+export const xKaynagiMi = (s: string) => s === X_KAYNAK || s.startsWith('X · ');
+export const haberKaynakGrubu = (s: string) => (xKaynagiMi(s) ? X_KAYNAK : s);
+export const haberKaynaklari = [...new Set(kurumHaberleri.map((h) => haberKaynakGrubu(h.source)))];
+export const kaynakSlug = (s: string) => haberKaynakGrubu(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, '-');
 export const HABER_SAYFA_BOYU = 30;
 export const haberArsivYolu = (kaynak = '', sayfa = 1) => `/kurum-haberleri/${kaynak ? kaynakSlug(kaynak) + '/' : ''}${sayfa > 1 ? sayfa + '/' : ''}`;
 export const haberArsivleri = ['', ...haberKaynaklari].flatMap((kaynak) => {
-  const rows = kurumHaberleri.filter((h) => !kaynak || (kaynak === 'Personel' ? (h.source === 'Personel' || h.personel) : h.source === kaynak));
+  const rows = kurumHaberleri.filter((h) => !kaynak || (kaynak === 'Personel'
+    ? (h.source === 'Personel' || h.personel)
+    : kaynak === X_KAYNAK
+      ? xKaynagiMi(h.source)
+      : h.source === kaynak));
   const toplam = Math.max(1, Math.ceil(rows.length / HABER_SAYFA_BOYU));
   return Array.from({ length: toplam }, (_, i) => ({
     kaynak,

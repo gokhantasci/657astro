@@ -4,7 +4,7 @@
 // - 2 mod: Klasik (5 şık: 1 doğru + 4 yanlış) ve İkili Hızlı Tekrar (2 şık: 1 doğru + 1 yanlış)
 // - Zorunlu öğrenme (hatalı sorular doğru yapılana kadar döngü) ve günlük/haftalık/aylık/en çok hatalı filtreler
 
-export type Zorluk = 'kolay' | 'orta' | 'zor' | 'akademik' | 'dip';
+export type Zorluk = 'kolay' | 'orta' | 'zor' | 'akademik' | 'dip' | 'belirsiz';
 export type SinavModu = 'ikili' | 'uclu' | 'dortlu' | 'klasik';
 
 export interface MaddeRef {
@@ -19,6 +19,7 @@ export interface GysSoru {
   kanun: string;
   bolum: string;
   seviye: Zorluk;
+  seviyeKaynak?: string;
   tur?: string;
   madde?: string;
   maddeler?: MaddeRef[];
@@ -40,7 +41,14 @@ export interface GysSoru {
   kaynakKurum?: string;
   kaynakSinav?: string;
   /** `resmi-cikmis` aynen aktarılanı, `cikmis-uyarlanmis` telif nedeniyle yeniden yazılanı belirtir. */
-  kaynakTuru?: 'resmi-cikmis' | 'cikmis-uyarlanmis' | 'resmi-calisma' | 'ozgun';
+  kaynakTuru?: 'resmi-cikmis' | 'cikmis-varyant' | 'cikmis-uyarlanmis' | 'resmi-calisma' | 'ozgun';
+  /** Şık kümesi ve kökü değiştiğinde çalışma varyantının içerik sürümü değişir. */
+  varyantSurumu?: string;
+}
+
+export function resmiDenemeyeUygun(soru: GysSoru): boolean {
+  // Eski oturum ve önbelleklerde kaynak türü işareti bulunmayabilir.
+  return soru.kaynakTuru !== 'cikmis-varyant' && soru.tur !== 'cikmis';
 }
 
 export interface GysMevzuatKapsami {
@@ -64,6 +72,8 @@ export interface GysAgacDugum {
   sinavSureDk?: number;
   gecmePuani?: number;
   bolumler?: string[];
+  /** Kaynak araçları için bölüm kapsamı. Soru havuzunu genişletmez. */
+  belgeBolumleri?: string[];
   soruKimlikleri?: string[];
   mevzuatKapsami?: GysMevzuatKapsami;
   cocuklar?: GysAgacDugum[];
@@ -314,6 +324,59 @@ export function dugumSorulari(dugum: GysAgacDugum, tumSorular: readonly GysSoru[
   }
   kapsamiTopla(dugum);
   return tumSorular.filter((s) => !s.pasif && (bolumler.has(s.bolum) || kimlikler.has(s.id)));
+}
+
+export function resmiDenemePlani(dugum: GysAgacDugum, tumSorular: readonly GysSoru[], rng?: () => number) {
+  const uygun = tumSorular.filter((s) => !s.pasif && resmiDenemeyeUygun(s));
+  const resmiAdet = dugum.sinavSoruSayisi ?? 0;
+  const tabakalar: { id: string; grup: string; ad: string; kota: number; adaylar: GysSoru[] }[] = [];
+
+  function tabakaEkle(d: GysAgacDugum, kota: number, grup: string) {
+    const alt = (d.cocuklar ?? []).filter((c) => c.soruKotasi);
+    if (alt.length && alt.reduce((n, c) => n + c.soruKotasi!, 0) === kota) {
+      alt.forEach((c) => tabakaEkle(c, c.soruKotasi!, grup));
+      return;
+    }
+    const adaylar = dugumSorulari(d, uygun);
+    tabakalar.push({ id: d.id, grup, ad: d.ad, kota, adaylar: rng ? karistir(adaylar, rng) : adaylar });
+  }
+
+  const gruplar = (dugum.cocuklar ?? []).filter((d) => d.soruKotasi);
+  gruplar.forEach((d) => tabakaEkle(d, d.soruKotasi!, d.id));
+  const slotlar = tabakalar.flatMap((t) => Array.from({ length: t.kota }, () => t));
+  const secili: (GysSoru | undefined)[] = slotlar.map(() => undefined);
+  const yerlestirilen = new Map<string, number>();
+
+  function yerlestir(sira: number, bakilan: Set<string>): boolean {
+    for (const aday of slotlar[sira].adaylar) {
+      if (bakilan.has(aday.id)) continue;
+      bakilan.add(aday.id);
+      const onceki = yerlestirilen.get(aday.id);
+      if (onceki !== undefined && !yerlestir(onceki, bakilan)) continue;
+      secili[sira] = aday;
+      yerlestirilen.set(aday.id, sira);
+      return true;
+    }
+    return false;
+  }
+
+  // Aynı soru iki konuya ait olabilir. Daha dar tabakalardan başlayıp
+  // gerektiğinde yer değiştirerek her soruyu tek bir kotaya sayarız.
+  const sira = slotlar.map((_, i) => i).sort((a, b) => slotlar[a].adaylar.length - slotlar[b].adaylar.length);
+  sira.forEach((i) => yerlestir(i, new Set()));
+  const gerceklesen = new Map<string, number>();
+  const sorular = secili.flatMap((s, index) => {
+    if (!s) return [];
+    const id = slotlar[index].id;
+    gerceklesen.set(id, (gerceklesen.get(id) ?? 0) + 1);
+    return [s];
+  });
+  return {
+    resmiAdet,
+    tam: resmiAdet > 0 && slotlar.length === resmiAdet && sorular.length === resmiAdet,
+    sorular: resmiAdet ? sorular.slice(0, resmiAdet) : [],
+    tabakalar: tabakalar.map(({ id, grup, ad, kota, adaylar }) => ({ id, grup, ad, kota, uygun: adaylar.length, secilen: gerceklesen.get(id) ?? 0 })),
+  };
 }
 
 export function dugumBul(kok: GysAgacDugum, id: string): GysAgacDugum | undefined {

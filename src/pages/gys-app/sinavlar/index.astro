@@ -20,7 +20,7 @@ const jsonLd = [
 ];
 ---
 <GysIcerik title={title} description={description} path="/sinavlar/" h1="Bakanlık ve ünvana göre sınavlar" giris="Hazırlandığın sınavı bul; soru sayısını, süresini, barajını ve derslerini gör, tek tıkla o sınavla çalışmaya başla." iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }]} jsonLd={jsonLd}>
-  <p><a href={`${import.meta.env.DEV ? '/gys-app' : ''}/sorular/#resmi-kitapciklar`}>Resmî çıkmış sınav kitapçıklarını ve cevap anahtarlarını aç</a></p>
+  <div class="gys-sinavlar-ust"><a class="btn btn--quiet btn--kucuk" href={`${import.meta.env.DEV ? '/gys-app' : ''}/sorular/#resmi-kitapciklar`}>Resmî çıkmış sınav kitapçıkları ve cevap anahtarları →</a></div>
   {bakanliklar.map(({ b, sinavlar }) => (
     <section class="gys-kart" aria-labelledby={`b-${b.id}`}>
       <h2 class="gys-grup-baslik" id={`b-${b.id}`}>{b.ad} <small>· {sinavlar.length} sınav</small></h2>
@@ -37,7 +37,7 @@ const jsonLd = [
                 <small>{[...ara, `${s.dugum.sinavSoruSayisi} soru, ${s.dugum.sinavSureDk} dk, baraj ${s.dugum.gecmePuani}`].join(' · ')}</small>
               </span>
               <span class="gys-dizin__sag">
-                <span class="gys-sayac num">{havuzMuhtemelSoruSayisi(s.sorular, 'klasik').toLocaleString('tr-TR')} soru</span>
+                <span class="gys-sayac num">{s.sorular.length.toLocaleString('tr-TR')} soru</span>
                 <a class="btn btn--quiet btn--kucuk" href={`/?secim=${s.dugum.id}`}>Bu sınavla çalış</a>
               </span>
             </li>

@@ -5,7 +5,7 @@ import { adimEtiketi, secilebilirCocuklar, sihirbazYolu, yolBul } from '../lib/g
 import { normalize } from '../lib/normalize';
 
 export interface SihirbazAyar {
-  kapsayici: HTMLElement;
+  kapsayici: HTMLDialogElement;
   ic: HTMLElement;
   kok: GysAgacDugum;
   sadeAd: (ad: string) => string;
@@ -79,7 +79,7 @@ export function sihirbazKur(a: SihirbazAyar) {
     ic.innerHTML = `
       <div class="gys-sihirbaz__ust">
         <span class="gys-ust-etiket">SINAV SEÇİMİ · AŞAMA ${adim + 1}</span>
-        ${kapatilabilir ? '<button type="button" class="gys-metin-btn" data-sh-kapat>Kapat ×</button>' : ''}
+        <button type="button" class="gys-metin-btn" data-sh-kapat>${kapatilabilir ? 'Kapat' : 'Sınav seçmeden göz at'}</button>
       </div>
       <h2 id="gys-sihirbaz-baslik">${esc(etiket)} seçin</h2>
       <p class="gys-ipucu">Tercihiniz bu tarayıcıda hatırlanır; istatistikleriniz her sınav için ayrı tutulur.</p>
@@ -173,23 +173,16 @@ export function sihirbazKur(a: SihirbazAyar) {
     if ((e.target as HTMLElement).closest('[data-sh-sec]')) devam();
   });
   kapsayici.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && kapatilabilir) {
+    if (e.key === 'Escape' && kapsayici.open) {
       e.preventDefault();
       kapat();
-    } else if (e.key === 'Tab') {
-      // Odak penceresi içinde kalır.
-      const odaklar = [...ic.querySelectorAll<HTMLElement>('button:not([disabled]), input')];
-      if (!odaklar.length) return;
-      const ilk = odaklar[0];
-      const son = odaklar[odaklar.length - 1];
-      if (e.shiftKey && document.activeElement === ilk) {
-        e.preventDefault();
-        son.focus();
-      } else if (!e.shiftKey && document.activeElement === son) {
-        e.preventDefault();
-        ilk.focus();
-      }
     }
+  });
+  kapsayici.addEventListener('close', () => {
+    document.documentElement.classList.remove('gys-modal-acik');
+    const hedef = oncekiOdak && oncekiOdak !== document.body && oncekiOdak.isConnected
+      ? oncekiOdak : document.querySelector<HTMLElement>('[data-gys-secim-ac]');
+    hedef?.focus();
   });
 
   function ac(seciliId: string, kapanabilir: boolean) {
@@ -199,17 +192,15 @@ export function sihirbazKur(a: SihirbazAyar) {
     // Kaldığı son adımdan başlar: seçili düğümün çocuğu varsa bir sonraki adım, yoksa son adım.
     adim = Math.max(0, yol.length - 1);
     sorgu = '';
-    kapsayici.hidden = false;
-    document.documentElement.classList.add('gys-modal-acik');
     ciz();
+    if (!kapsayici.open) kapsayici.showModal();
+    document.documentElement.classList.add('gys-modal-acik');
     ic.querySelector<HTMLElement>('[aria-pressed="true"], [data-sh-sec]')?.focus();
   }
 
   function kapat() {
-    kapsayici.hidden = true;
-    document.documentElement.classList.remove('gys-modal-acik');
-    oncekiOdak?.focus?.();
+    kapsayici.close();
   }
 
-  return { ac, kapat, acikMi: () => !kapsayici.hidden };
+  return { ac, kapat, acikMi: () => kapsayici.open };
 }

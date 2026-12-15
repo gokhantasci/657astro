@@ -45,12 +45,61 @@ export function depoYukle(kokId: string, gecerliDugum: (id: string) => boolean, 
   return depo;
 }
 
-export function depoKaydet(depo: Depo): void {
+function depoKaydet(depo: Depo): boolean {
   try {
     localStorage.setItem(DEPO_KEY, JSON.stringify(depo));
+    return true;
   } catch {
-    /* özel gezinti ya da kota: oturum içinde sürer */
+    return false;
   }
+}
+
+/** Sekmeler birbirinin daha yeni oturumunu veya istatistiklerini sessizce ezemez. */
+export function depoYazicisi(durum: (sonuc: 'kayit' | 'depolama' | 'cakisma') => void) {
+  let son: string | null = null;
+  try { son = localStorage.getItem(DEPO_KEY); } catch { durum('depolama'); }
+  let nesil = 0;
+  let engelli = false;
+  let bekleyen = 0;
+
+  function disKaydiAl(yeni: string | null) {
+    if (yeni === son) return true;
+    if (bekleyen || engelli) {
+      engelli = true;
+      durum('cakisma');
+      return false;
+    }
+    nesil++;
+    son = yeni;
+    return true;
+  }
+
+  async function kaydet(depo: Depo) {
+    if (engelli) return;
+    const metin = JSON.stringify(depo);
+    const mevcutNesil = nesil;
+    function yaz() {
+      try {
+        if (engelli || mevcutNesil !== nesil) return;
+        if (localStorage.getItem(DEPO_KEY) !== son) {
+          engelli = true;
+          durum('cakisma');
+          return;
+        }
+        localStorage.setItem(DEPO_KEY, metin);
+        son = metin;
+        durum('kayit');
+      } catch {
+        durum('depolama');
+      } finally {
+        bekleyen--;
+      }
+    }
+    bekleyen++;
+    if (navigator.locks) await navigator.locks.request(DEPO_KEY, yaz).catch(() => { bekleyen--; durum('depolama'); });
+    else yaz();
+  }
+  return { kaydet, disKaydiAl };
 }
 
 export function sinavVerisi(depo: Depo, anahtar: string): SinavVerisi {

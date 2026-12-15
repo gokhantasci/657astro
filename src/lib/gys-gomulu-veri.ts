@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import agac from '../data/gys-agac.json';
 import kartlar from '../data/gys-kartlar.json';
 import sureler from '../data/gys-sureler.json';
+import { gysHavuzSurumu, gysKapsamOzeti } from './gys-havuz-yayini';
 
 /**
  * GYS çalışma sayfasının gömülü veri blokları.
@@ -15,7 +16,7 @@ import sureler from '../data/gys-sureler.json';
 
 type Pasiflenebilir = { pasif?: boolean };
 
-export const gysAgacJson = JSON.stringify(agac);
+export const gysAgacJson = JSON.stringify({ ...agac, havuzSurumu: gysHavuzSurumu, ozet: gysKapsamOzeti });
 
 export const gysBelgeJson = JSON.stringify({
   kartlar: (kartlar as Pasiflenebilir[]).filter((x) => !x.pasif),

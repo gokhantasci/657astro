@@ -4527,7 +4527,7 @@
     "bolum": "uyap:ortak",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "idari-yazi m. 5",
     "maddeler": [
@@ -4539,17 +4539,17 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
     "mevzuatAlinti": "İdari Yargı Yazı İşleri Yön. m.5/8: UYAP üzerinden hazırlanmış ve güvenli elektronik imza ile imzalanmış evrakın dış birimlere elektronik ortamda gönderilememesi hâlinde; belge veya kararın fizikî örneği alınır, güvenli elektronik imza ile imzalanmış aslının aynı olduğu belirtilerek altı; başkan, görevlendirdiği üye veya yazı işleri müdürü tarafından imzalanmak sureti ile gönderilir.",
-    "soru": "İdari Yargı Yazı İşleri Yönetmeliği’ne göre, UYAP üzerinde hazırlanmış ve güvenli elektronik imza ile imzalanmış evrakın dış birimlere elektronik ortamda gönderilememesi hâlinde; belgenin fizikî örneğini altını imzalayarak göndermeye yetkili olanlar arasında aşağıdakilerden hangisi __sayılmamıştır?__",
+    "soru": "İdari yargı yazı işleri yönetmeliğinin 5. maddesine göre UYAP üzerinden hazırlanmış, güvenli elektronik imzalı bir evrak dış birime elektronik ortamda gönderilemiyor. Fizikî örneği aşağıdakilerden hangisi imzalayabilir?",
     "dogru": [
-      "İlgili zabıt kâtibi"
+      "Başkanın görevlendirdiği üye"
     ],
     "yanlis": [
-      "Başkan",
-      "Görevlendirdiği üye",
-      "Yazı işleri müdürü",
-      "Bölge idare mahkemesi başkanı"
+      "Evrakı kayda alan zabıt kâtibi",
+      "Evrakı isteyen kurumun amiri",
+      "Yazıyı teslim alan mübaşir",
+      "İdari işler personeli"
     ],
-    "aciklama": "İlgili madde: İdari Yargı Yazı İşleri Yönetmeliği m.5/8\nHükmün özü: İdari yargıda e-ortamda gitmeyen belgenin fiziki örneğini imzalayacak unvanlar sınırlı ve hiyerarşiktir.\nNeden doğru: Yönetmelikte yetkililer 'başkan, görevlendirdiği üye veya yazı işleri müdürü' olarak sayılmıştır. Zabıt kâtibinin bu kapsamda imza yetkisi yoktur.\nNerede karışır: Adli Yargı Yönetmeliği'ndeki 'ilgilisi tarafından imzalanmak sureti ile' ifadesi geniş olduğu için kâtibi de kapsayabilir, ancak idari yargıda unvanlar tek tek sayılmıştır ve kâtip yoktur.\nAklında kalsın: İdari yargıda dışa giden kağıt sureti kâtibe imzalatılmaz; müdür, üye veya başkan imzalar.",
+    "aciklama": "Yönetmeliğin 5. maddesinin sekizinci fıkrası fizikî örneğin ilgili başkan, başkanın görevlendirdiği üye veya yazı işleri müdürü tarafından imzalanabileceğini düzenler.",
     "guven": 86
   },
   {

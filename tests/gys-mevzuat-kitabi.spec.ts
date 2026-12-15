@@ -75,11 +75,18 @@ test('mevzuat kitabı: basım yazı tipi seçilir, hatırlanır ve kitap belgesi
   await expect(page.locator('[data-gys-kitap-font]')).toHaveValue('palatino');
 });
 
-test('deneme kitapçığı: ders başlığı ilk sorunun içinde durur, soru sütunlar arasında bölünmez', async ({ page, browser }) => {
+test('deneme kitapçığı: ders başlığı ilk soruyla kalır ve sütuna sığan sorular bölünmez', async ({ page, browser }) => {
   await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
   await page.locator('[data-gys-kaynak-ac]').click();
   await page.locator('[data-gys-deneme-ac]').click();
   await page.locator('[data-gys-deneme-form] label', { hasText: 'sınavdaki gibi' }).click();
+  await page.evaluate(() => {
+    let tohum = 7;
+    Math.random = () => {
+      tohum = (Math.imul(tohum, 1664525) + 1013904223) >>> 0;
+      return tohum / 4294967296;
+    };
+  });
   await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
   await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain('dk-soru');
   const html = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
@@ -93,11 +100,28 @@ test('deneme kitapçığı: ders başlığı ilk sorunun içinde durur, soru sü
   expect(html).toContain('Bu konulardan test çözmek için karekodu taratınız');
   expect(html).toContain('gys.657.com.tr/?secim=');
 
-  // Yazdırma sayfasını taklit eden sabit yükseklikli iki sütunlu akışta hiçbir soru parçalanmaz.
+  // Bir sütundan uzun soruların devamı sonraki sütunda kalabilir.
   const sayfa = await browser.newPage({ viewport: { width: 900, height: 1100 } });
   await sayfa.setContent(html);
   await sayfa.addStyleTag({ content: 'main.dk-sorular{width:190mm;height:240mm;column-count:2;column-fill:auto;column-gap:12mm;}' });
-  const bolunen = await sayfa.evaluate(() => [...document.querySelectorAll('.dk-soru')].filter((k) => k.getClientRects().length > 1).length);
-  expect(bolunen).toBe(0);
+  const sutunaSigdigiHaldeBolunen = await sayfa.locator('.dk-sorular').evaluate((sayfalar) => {
+    const sutunYuksekligi = sayfalar.clientHeight;
+    return Array.from(sayfalar.querySelectorAll<HTMLElement>('.dk-soru')).flatMap((soru, sira) => {
+      const parcalar = Array.from(soru.getClientRects()).filter((parca) => parca.height > 0);
+      if (parcalar.length < 2) return [];
+      const olcum = soru.cloneNode(true) as HTMLElement;
+      Object.assign(olcum.style, {
+        position: 'absolute',
+        visibility: 'hidden',
+        width: `${parcalar[0].width}px`,
+      });
+      document.body.append(olcum);
+      const yukseklik = olcum.getBoundingClientRect().height;
+      olcum.remove();
+      return yukseklik <= sutunYuksekligi ? [sira + 1] : [];
+    });
+  });
+  expect(sutunaSigdigiHaldeBolunen).toEqual([]);
+  await expect(sayfa.locator('.dk-soru')).toHaveCount(80);
   await sayfa.close();
 });

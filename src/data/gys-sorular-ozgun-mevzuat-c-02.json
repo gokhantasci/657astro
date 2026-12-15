@@ -549,7 +549,9 @@
       "Muhatabın ilk işlem yaptığı tarih"
     ],
     "aciklama": "Kanun m. 32 ve Yönetmelik m. 53 uyarınca tebliğ usulüne aykırı yapılmış olsa bile muhatabı tebliği öğrenmişse geçerlidir; muhatabın tebliği öğrendiğini beyan ettiği tarih tebliğ tarihi kabul edilir. Muhatap evrakı alırsa ya da içeriğini öğrenirse tebliği öğrenmiş sayılır.",
-    "guven": 95
+    "guven": 95,
+    "pasif": true,
+    "pasifNeden": "tebligat-yonetmeligi-kaynak-incelemede"
   },
   {
     "id": "gece-c-ozel-018",

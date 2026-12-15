@@ -16869,10 +16869,10 @@
     "bolum": "ortak:5393-belediye",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "kaynak": "ADALET_YAZI_ISLERI_9053",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf#page=12",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf#page=12",
     "soru": "5393 sayılı Belediye Kanunu’na göre, belediye meclisinin görev ve yetkileri birlikte değerlendirildiğinde aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Meclis stratejik planı, bütçeyi, imar planlarını, önemli taşınmaz işlemlerini, yönetmelikleri, mahallî idare birliklerini, fahri hemşehriliği ve başkan-encümen anlaşmazlıklarını kapsayan geniş bir karar alanına sahiptir."
@@ -16883,10 +16883,21 @@
       "Meclis yalnız encümen tarafından alınan kararları ilan eder; herhangi bir seçim veya denetim yetkisi bulunmaz.",
       "Meclisin tüm kararları belediye başkanının tek başına uygun görmesiyle oluşur; üyelerin seçilmiş olması gerekmez."
     ],
-    "aciklama": "<b>İlgili madde:</b> Belediye meclisinin niteliği ve görev-yetki hükümleri.<br><b>Hükmün özü:</b> Belediye meclisi belediyenin karar organıdır; plan, bütçe, kesin hesap, imar, borçlanma, taşınmaz, tarifeler, şartlı bağış, imtiyaz, yönetmelik, birlik, fahri hemşehrilik ve başkan-encümen anlaşmazlığı gibi geniş bir karar alanına sahiptir.<br><b>Neden doğru:</b> E seçeneği belediye meclisinin karar organı niteliğini ve görev alanını bütünlüklü biçimde doğru verir.<br><b>Nerede karışır:</b> Meclis yalnız danışma organı değildir; belediyenin temel karar organıdır.<br><b>Aklında kalsın:</b> Belediye meclisi belediyenin stratejik, mali, imarî ve kurumsal ana karar organıdır.",
+    "aciklama": "Belediye meclisi karar organıdır. Stratejik plan, bütçe, imar, taşınmaz işlemleri, yönetmelikler, birlikler, fahri hemşehrilik ve başkanla encümen arasındaki anlaşmazlıklar 18. maddede belirtilen görevleri arasındadır.",
     "guven": 95,
     "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "madde": "5393 m. 17 ve 18",
+    "maddeler": [
+      {
+        "kanun": "5393",
+        "madde": "17"
+      },
+      {
+        "kanun": "5393",
+        "madde": "18"
+      }
+    ]
   },
   {
     "id": "eh-adl-07497",
@@ -17473,8 +17484,8 @@
       "On gün içinde",
       "Otuz gün içinde",
       "Kırk beş iş günü içinde",
-      "bir gün içinde",
-      "iki gün içinde"
+      "Bir gün içinde",
+      "İki gün içinde"
     ],
     "aciklama": "İlgili madde: Meclis kararlarının kesinleşmesi.\nHükmün özü: Kesinleşen meclis kararlarının özetleri yedi gün içinde uygun araçlarla halka duyurulur.\nNeden doğru: A seçeneği kesinleşen karar özetlerinin halka duyurulma süresini doğru verir.\nNerede karışır: Yedi gün hem mülkî idare amirine gönderme hem de karar özetlerinin duyurulması bakımından önemlidir.\nAklında kalsın: Kesinleşen karar özeti 7 gün içinde halka duyurulur.",
     "guven": 90,
@@ -17487,7 +17498,7 @@
         "madde": "23"
       }
     ],
-    "madde": "5393 m. 23",
+    "madde": "5393 sayılı Belediye Kanunu m. 23 son fıkra",
     "kaynakSorularTxtIds": [
       "36056"
     ],
@@ -48541,10 +48552,10 @@
     "bolum": "ortak:turkce-yazisma",
     "seviye": "orta",
     "tur": "kavram",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
-    "soru": "**Aşağıdaki cümlelerin hangisinde virgülün kullanılmadığı yerlerle ilgili yanlışlık __yapılmamıştır?__**",
+    "soru": "Aşağıdaki cümlelerden hangisi Türk Dil Kurumunun virgülle ilgili kurallarına uygundur?",
     "dogru": [
       "Gelirse konuşuruz."
     ],
@@ -48552,10 +48563,9 @@
       "Ali, ve Ayşe geldi.",
       "Hem çalıştı, hem kazandı.",
       "O da, bizimle gelecek.",
-      "Geldi mi, herkes susardı.",
-      "Ali, ve Ayşe geldi. (ek varyasyonla noktalama çeldiricisi çeşitlendirilebilir)"
+      "Geldi mi, herkes susardı."
     ],
-    "aciklama": "Kural: Şart ekinden sonra kural olarak virgül kullanılmaz.\nNeden doğru: “Gelirse konuşuruz.” cümlesinde virgül kullanılmaması doğrudur.\nÇeldiriciler neden yanlış: “ve”den sonra, tekrarlı bağlaçta, da/de bağlacından sonra ve zarf-fiil anlamlı “mi”den sonra virgül kullanılmamalıdır.\nAkılda kalsın: Virgülün kullanılmadığı yerler de en az kullanıldığı yerler kadar önemlidir.",
+    "aciklama": "Şart eki olan -sa/-se’den sonra virgül konmaz. Diğer seçeneklerde ve, tekrarlı bağlaç, da bağlacı veya zarf-fiil anlamı veren mi ile ilgili virgül kuralları ihlal edilmiştir.",
     "guven": 92
   },
   {
@@ -51368,7 +51378,7 @@
     "bolum": "ortak:turkce-yazisma",
     "seviye": "orta",
     "tur": "kavram",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
     "soru": "Aşağıdaki öge çözümlemelerinden hangisi __yanlıştır?__",
@@ -51379,10 +51389,10 @@
       "Komisyon raporu dün tamamlandı. — özne: Komisyon raporu",
       "Memur dilekçeyi teslim etti. — nesne: dilekçeyi",
       "Dosyayı mahkemeye sundu. — dolaylı tümleç: mahkemeye",
-      "Bu işi senin için yaptım. — edat tümleci: senin için",
+      "Komisyon raporu dün tamamlandı. — yüklem: tamamlandı",
       "Öğrenci soruyu dikkatle çözdü. — zarf tümleci: dikkatle"
     ],
-    "aciklama": "Kural: Dolaylı tümleç nereye/nerede/nereden; zarf tümleci ne zaman/nasıl/niçin/ne kadar sorularına cevap verir.\nNeden doğru: “Toplantıya” sözcüğü “nereye geldi?” sorusuna cevap verdiği için dolaylı tümleçtir. Zarf tümleci “erken”dir.\nÇeldiriciler neden yanlış: A, B, C ve E seçeneklerindeki öge çözümlemeleri doğrudur.\nAkılda kalsın: Her zaman bildiren sözcük zarf değildir; ögeyi yükleme sorulan soru belirler.",
+    "aciklama": "Toplantıya sözcüğü gidilen yeri bildirdiği için yer tamlayıcısıdır. Erken sözcüğü zamanı bildiren zarf tümleyicisidir. Diğer cümlelerde verilen öge adları yükleme yöneltilen sorularla doğrulanır.",
     "guven": 91
   },
   {
@@ -52402,7 +52412,7 @@
     "bolum": "ortak:halkla-iliskiler",
     "seviye": "orta",
     "tur": "kavram",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "Adalet Bakanlığı GYS Arşiv Havuzu",
     "soru": "Aşağıdakilerden hangisi halkla ilişkilerin yönetimin dışarıya açılan yüzü olduğu kadar dışarıdan gelen bilgiyi yönetime taşıyan mekanizma olmasını açıklar?",
@@ -52415,7 +52425,7 @@
       "Basın açıklamalarının kurum imajını korumak amacıyla tek taraflı hazırlanması",
       "Vatandaşın hizmet sürecine ilişkin değerlendirmelerinin dikkate alınmaması"
     ],
-    "aciklama": "Kural: Halkla ilişkiler, kurumun dışa açılan yüzü olduğu kadar halktan gelen bilgiyi yönetime taşıyan bir yönetim mekanizmasıdır.\nNeden doğru: Doğru şık dışarıdan gelen bilgi ve beklentinin karar süreçlerine veri sağlamasını anlatır.\nÇeldiriciler neden yanlış: A yalnız tanıtma boyutudur. B, D ve E geri bildirim ve yönetim fonksiyonunu dışlar.\nAkılda kalsın: Halkla ilişkiler yalnız dışarıya konuşmaz; dışarıdan geleni içeriye taşır.",
+    "aciklama": "Halkla ilişkiler kurumu kamuoyuna tanıtır ve kamuoyunun beklenti ve tepkilerini yönetime ulaştırır. Bu geri bildirim, hizmet kararlarında değerlendirilebilir.",
     "guven": 89
   },
   {
@@ -59023,10 +59033,10 @@
     "bolum": "ortak:etik",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama-resmi-etik-mevzuati-madde-haritasi",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5176&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5176.pdf#page=2",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5176.pdf#page=2",
     "soru": "Kamu Görevlileri Etik Kurulunun ayda kaç defa toplanması öngörülmüştür?",
     "dogru": [
       "Ayda 4 defa"
@@ -59040,15 +59050,6 @@
     "aciklama": "Doğru cevap: D\nKural: Kamu Görevlileri Etik Kurulu ayda dört defa toplanır.\nNeden doğru: D seçeneği Kanundaki toplantı sıklığını doğru verir.\nDiğer seçenekler neden değil: A, B, C ve E Kanunda yer alan toplantı sıklığı değildir.\nAkılda kalsın: Kurul ayda 4 defa toplanır.",
     "guven": 100,
     "madde": "5176 sayılı Kanun m. 2",
-    "maddeler": [
-      {
-        "kanun": "5176 sayılı Kanun",
-        "madde": "2"
-      }
-    ],
-    "mevzuatAlinti": "Madde 2 – Bu Kanunda yazılı görevleri yerine getirmek üzere (…) Kamu Görevlileri Etik Kurulu (Kurul) kurulmuştur.\nKurul, Başkanın daveti üzerine en az altı üyeyle toplanır ve üye tam sayısının salt çoğunluğunun aynı yöndeki oyu ile karar verir. Toplantı kararları ilgililere duyurulur. Kurul ayda dört defa toplanır. Kurul Başkan ve üyelerinin toplantılara katılmaları esastır. Arka arkaya üç toplantıya veya bir yıl içinde toplam on toplantıya katılmayan üyeler istifa etmiş sayılırlar.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5176-kanun.json",
-    "mevzuatAlintiSurum": "2025-08-20",
     "etikSemantikEslemeSkoru": 0.334,
     "etikSemantikEslemeFarki": 0.882
   },
@@ -59947,7 +59948,7 @@
     "bolum": "ortak:turkce-yazisma",
     "seviye": "orta",
     "tur": "kavram",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "ADALET_YAZI_ISLERI_9053",
     "soru": "Aşağıdaki cümlelerin hangisinde “ki”nin yazımı yanlıştır?",
@@ -59960,7 +59961,7 @@
       "Oysaki herkes aynı düşüncede değildi.",
       "Sanki bütün sorular aynı konudan hazırlanmıştı."
     ],
-    "aciklama": "<b>Doğru cevap:</b> D<br><b>Kural:</b> Ek olan -ki bitişik yazılır; bağlaç olan ki genellikle ayrı yazılır. Kalıplaşmış bazı bağlaçlar bitişiktir.<br><b>Neden doğru:</b> “Bahçede ki” yazımı yanlıştır; doğru yazım “Bahçedeki” biçimindedir.<br><b>Diğer seçenekler neden değil:</b> “Dünkü” ek olan -ki ile bitişik, “Anladım ki” bağlaç olduğu için ayrı, “Oysaki” ve “Sanki” kalıplaşmış bağlaç olduğu için bitişik yazılmıştır.<br><b>Akılda kalsın:</b> Bahçedeki, evdeki, sınıftaki bitişik; anladım ki ayrı yazılır.",
+    "aciklama": "Bağlaç olan ki çoğunlukla ayrı yazılır. Oysaki ve sanki kalıplaşmıştır. Bahçedeki örneğindeki ek ve dünkü sözcüğündeki -kü bitişik yazılır.",
     "guven": 95,
     "kaynakSoruIds": [
       "5608"

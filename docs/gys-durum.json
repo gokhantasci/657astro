@@ -1,20 +1,26 @@
 {
-  "tarih": "2026-12-11",
-  "testNotu": null,
+  "tarih": "2026-12-15",
+  "testNotu": "K-867 ÜDS alan sorusu ve yerel yayın paketi.",
   "toplam": {
-    "toplam": 38163,
-    "aktif": 19607,
-    "pasif": 18556,
-    "ajanKuyruk": 0
+    "toplam": 37136,
+    "aktif": 18436,
+    "pasif": 18700,
+    "ajanKuyruk": 0,
+    "benzersizAktif": 18436
+  },
+  "paketDogrulama": {
+    "aktif": 18436,
+    "kaynakSha256": "bce04c8933ff76805cd382549c3b32c0d184a0b4ddd23fe1803af26eb5707def",
+    "paketSha256": "bce04c8933ff76805cd382549c3b32c0d184a0b4ddd23fe1803af26eb5707def"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
-    "(belirtilmemiş)": 1622,
+    "(belirtilmemiş)": 1606,
     "kapsam-disi": 150,
     "sistemde-tekrar": 355,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
     "resmi-madde-eslesmesi-bekliyor": 21,
-    "kapsam-disi-gecici-madde": 13,
+    "gecici-madde-guncellik-denetimi-bekliyor": 2,
     "mukerrer-soru": 28,
     "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
     "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
@@ -23,8 +29,13 @@
     "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 27,
     "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
     "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36,
+    "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1,
+    "pilot-resmi-kaynak-mukerrer": 1,
+    "aciklama-yer-tutucu-incelemede": 3,
+    "tebligat-yonetmeligi-kaynak-incelemede": 142,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14199,
+    "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
     "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
     "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.": 1,
     "guven-esigi-altinda: Aynı hüküm (4721 m.29) için #46 daha temiz kurguyla aktif; bu kayıt yinelenen, çeldiricileri uygunsuz.": 1,
@@ -64,8 +75,11 @@
     "sistemde-tekrar: aynı soru kökü başka kayıtta": 2,
     "semantik-cevap-dogrulamasi-bekliyor": 213,
     "yeniden-inceleme-bekliyor": 361,
+    "dusuk-guven-incelemede": 16,
     "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8,
-    "sik-uzunlugu-ipucu-yeniden-yazim-bekliyor": 6
+    "sik-uzunlugu-ipucu-yeniden-yazim-bekliyor": 6,
+    "pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi": 1,
+    "kural-denetimi-bekliyor": 6
   },
   "dosyalar": [
     {
@@ -166,13 +180,13 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 618,
-      "pasif": 138,
+      "aktif": 629,
+      "pasif": 127,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 66,
         "resmi-madde-eslesmesi-bekliyor": 21,
-        "kapsam-disi-gecici-madde": 13,
+        "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "sistemde-tekrar": 26,
         "mukerrer-soru": 12
       }
@@ -180,8 +194,8 @@
     {
       "dosya": "gys-sorular-eh-genelge.json",
       "toplam": 1759,
-      "aktif": 950,
-      "pasif": 809,
+      "aktif": 949,
+      "pasif": 810,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
@@ -192,29 +206,32 @@
         "sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor": 46,
         "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 27,
         "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
-        "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36
+        "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36,
+        "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1
       }
     },
     {
       "dosya": "gys-sorular-eh-magdur-aile.json",
       "toplam": 1902,
-      "aktif": 1696,
-      "pasif": 206,
+      "aktif": 1695,
+      "pasif": 207,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "mukerrer-soru": 1,
         "guven-esigi-altinda": 201,
-        "sistemde-tekrar": 4
+        "sistemde-tekrar": 4,
+        "pilot-resmi-kaynak-mukerrer": 1
       }
     },
     {
       "dosya": "gys-sorular-eh-mali-ihale.json",
       "toplam": 476,
-      "aktif": 470,
-      "pasif": 6,
+      "aktif": 469,
+      "pasif": 7,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 6
+        "guven-esigi-altinda": 6,
+        "aciklama-yer-tutucu-incelemede": 1
       }
     },
     {
@@ -231,11 +248,12 @@
     {
       "dosya": "gys-sorular-eh-tebligat.json",
       "toplam": 201,
-      "aktif": 192,
-      "pasif": 9,
+      "aktif": 95,
+      "pasif": 106,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
+        "tebligat-yonetmeligi-kaynak-incelemede": 97,
         "sistemde-tekrar": 4
       }
     },
@@ -256,13 +274,14 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2251,
-      "pasif": 280,
+      "aktif": 2249,
+      "pasif": 282,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
         "sistemde-tekrar": 46,
-        "guven-esigi-altinda": 230
+        "guven-esigi-altinda": 230,
+        "aciklama-yer-tutucu-incelemede": 2
       }
     },
     {
@@ -372,10 +391,12 @@
     {
       "dosya": "gys-sorular-kamusinav-parti2.json",
       "toplam": 40,
-      "aktif": 40,
-      "pasif": 0,
+      "aktif": 39,
+      "pasif": 1,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1
+      }
     },
     {
       "dosya": "gys-sorular-kamusinav-parti3.json",
@@ -434,11 +455,13 @@
     },
     {
       "dosya": "gys-sorular-kamusinav-resmi-uretim.json",
-      "toplam": 172,
-      "aktif": 172,
-      "pasif": 0,
+      "toplam": 81,
+      "aktif": 79,
+      "pasif": 2,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "tebligat-yonetmeligi-kaynak-incelemede": 2
+      }
     },
     {
       "dosya": "gys-sorular-kamusinav-semantik.json",
@@ -497,7 +520,8 @@
       "pasif": 91,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 91
+        "(belirtilmemiş)": 88,
+        "dusuk-guven-incelemede": 3
       }
     },
     {
@@ -673,10 +697,12 @@
     {
       "dosya": "gys-sorular-ozgun-mevzuat-c-02.json",
       "toplam": 48,
-      "aktif": 48,
-      "pasif": 0,
+      "aktif": 47,
+      "pasif": 1,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "tebligat-yonetmeligi-kaynak-incelemede": 1
+      }
     },
     {
       "dosya": "gys-sorular-ozgun-mevzuat-d-02.json",
@@ -891,11 +917,12 @@
     {
       "dosya": "gys-sorular-sorutxt-ortak.json",
       "toplam": 50,
-      "aktif": 49,
-      "pasif": 1,
+      "aktif": 48,
+      "pasif": 2,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 1
+        "(belirtilmemiş)": 1,
+        "pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi": 1
       }
     },
     {
@@ -916,16 +943,27 @@
     },
     {
       "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
-      "toplam": 2114,
-      "aktif": 2114,
+      "toplam": 988,
+      "aktif": 940,
+      "pasif": 48,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "kural-denetimi-bekliyor": 6,
+        "tebligat-yonetmeligi-kaynak-incelemede": 42
+      }
+    },
+    {
+      "dosya": "gys-sorular-uds-gida-mimar-ozgun.json",
+      "toplam": 96,
+      "aktif": 96,
       "pasif": 0,
       "ajanKuyruk": 0,
       "pasifNedenler": {}
     },
     {
-      "dosya": "gys-sorular-sorutxt-turkce-yazim.json",
-      "toplam": 4,
-      "aktif": 4,
+      "dosya": "gys-sorular-uds-insan-hizmetleri-ozgun.json",
+      "toplam": 98,
+      "aktif": 98,
       "pasif": 0,
       "ajanKuyruk": 0,
       "pasifNedenler": {}
@@ -937,7 +975,8 @@
       "pasif": 23,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 23
+        "dusuk-guven-incelemede": 13,
+        "(belirtilmemiş)": 10
       }
     },
     {

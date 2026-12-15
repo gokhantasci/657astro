@@ -249,6 +249,8 @@ export function personelIsleri(haberler, bugun) {
   const adaylar = haberler
     .filter(h => (h.personel || h.source === 'HSK') && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
     .filter(h => h.source !== 'BBK')
+    // X/Twitter paylaşımları Instagram'da görsel kart olarak yayınlanmaz.
+    .filter(h => !String(h.source || '').startsWith('X · ') && !/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(String(h.url || '')))
     .filter(h => !pgmSonucuMu(h))
     .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= PERSONEL_YASI_GUN; })
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'));

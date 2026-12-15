@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import agac from '../src/data/gys-agac.json' with { type: 'json' };
 import mufredat from '../src/data/gys-mufredat.json' with { type: 'json' };
-import { dugumSorulari, type GysAgacDugum, type GysSoru } from '../src/lib/gys-motor';
+import { dugumSorulari, resmiDenemeyeUygun, resmiDenemePlani, type GysAgacDugum, type GysSoru } from '../src/lib/gys-motor';
+import { resmiArsivSorulari } from '../src/lib/gys-resmi-arsiv';
 
 // Resmî olarak yayımlanmış geçmiş sınav soruları (ÖDSGM). Veri testi: sunucu gerektirmez.
 const dataDir = path.resolve(import.meta.dirname, '../src/data');
@@ -11,6 +12,7 @@ const tumDosyalar = fs.readdirSync(dataDir).filter((f) => /^gys-sorular.*\.json$
 const cikmisDosyalar = tumDosyalar.filter((f) => /^gys-sorular-cikmis-\d{4}.*\.json$/.test(f));
 const oku = (f: string): GysSoru[] => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
 const tumSorular = tumDosyalar.flatMap(oku);
+const arsivById = new Map(resmiArsivSorulari(tumSorular).map((s) => [s.eskiId, s]));
 
 // ÜDS konu düğümleri sorulara bölüm yerine soruKimlikleri ile bağlanır; ikisi de ağaca bağlı sayılır.
 function agacBolumleri(d: GysAgacDugum, acc = new Set<string>()) {
@@ -36,7 +38,10 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
         }
         expect(s.tur, yer).toBe('cikmis');
         expect(['kolay', 'orta', 'zor', 'akademik', 'dip'], yer).toContain(s.seviye);
-        expect(s.dogru, yer).toHaveLength(1);
+        expect(s.kaynakTuru, yer).toBe('cikmis-varyant');
+        expect(s.varyantSurumu, yer).toMatch(/^[a-f\d]{16}$/);
+        expect(s.dogru.length, yer).toBeGreaterThanOrEqual(1);
+        expect(resmiDenemeyeUygun(s), yer).toBe(false);
         expect(s.yanlis.length, yer).toBeGreaterThanOrEqual(4);
         const siklar = [...s.dogru, ...s.yanlis].map((x) => x.trim().toLocaleLowerCase('tr-TR'));
         expect(new Set(siklar).size, `${yer} yinelenen şık`).toBe(siklar.length);
@@ -44,8 +49,9 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
         // Pasif (kalite nedeniyle yayından alınmış) kayıtlar ağaçta aranmaz.
         if (!(s as { pasif?: boolean }).pasif) expect(bolumler.has(s.bolum) || bolumler.has('id:' + s.id), `${yer} bolum ${s.bolum}`).toBe(true);
         expect(kanunlar.has(s.kanun), `${yer} kanun ${s.kanun}`).toBe(true);
-        expect(s.kaynak, yer).toMatch(/ÖDSGM/);
-        expect(s.kaynak, yer).toMatch(/https:\/\/(cdn\.eba\.gov\.tr|odsgm\.meb\.gov\.tr)\//);
+        expect(s.kaynak, yer).toMatch(/https:\/\//);
+        const arsiv = arsivById.get(s.id);
+        expect(arsiv?.formlar[0]?.url, yer).toMatch(/^https:\/\/(cdn\.eba\.gov\.tr|odsgm\.meb\.gov\.tr)\//);
       }
     }
   });
@@ -63,31 +69,35 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
       expect(sinavlar.some((s) => s.bolum === bolum), bolum).toBe(true);
     }
     for (const s of uyarlamalar) {
-      expect(havuzKimlikleri.has(s.id), s.id).toBe(true);
+      expect(havuzKimlikleri.has(s.id), s.id).toBe(!s.pasif);
       const calisma = s.kaynakSinav?.includes('çalışma soruları');
       // Soru türü motorun geçerli "cikmis-benzeri" değerini kullanır;
       // resmî çalışma / çıkmış sınav ayrımı kaynakTuru alanında korunur.
       expect(s.tur, s.id).toBe('cikmis-benzeri');
       expect(s.kaynakTuru, s.id).toBe(calisma ? 'resmi-calisma' : 'cikmis-uyarlanmis');
       expect(['ortak:inkilap-guvenlik', 'ortak:turkce-yazisma', 'ortak:halkla-iliskiler']).toContain(s.bolum);
-      expect(s.dogru, s.id).toHaveLength(1);
+      // Uyarlamadaki doğru aday havuzundan bir doğru seçenek hazırlanır.
+      expect(s.dogru.length, s.id).toBeGreaterThanOrEqual(1);
       expect(s.yanlis.length, s.id).toBeGreaterThanOrEqual(4);
-      expect(s.guven ?? 0, s.id).toBeGreaterThanOrEqual(85);
+      if (!s.pasif) expect(s.guven ?? 0, s.id).toBeGreaterThanOrEqual(85);
       expect(s.kaynak, s.id).toMatch(/https:\/\//);
     }
   });
 
-  test('her son kategoride en az bir aktif soru vardır', () => {
+  test('boş kota yaprakları eksik kapsam olarak raporlanır ve baraja girmez', () => {
     const bos: string[] = [];
-    function gez(d: GysAgacDugum, yol: string[]) {
-      const yeniYol = [...yol, d.ad];
-      if (!d.cocuklar?.length && dugumSorulari(d, tumSorular).length === 0) {
-        bos.push(yeniYol.join(' > '));
-      }
-      d.cocuklar?.forEach((c) => gez(c, yeniYol));
+    function gez(d: GysAgacDugum) {
+      if (!d.cocuklar?.length && d.soruKotasi && dugumSorulari(d, tumSorular).length === 0) bos.push(d.id);
+      d.cocuklar?.forEach(gez);
     }
-    gez((agac as { kok: GysAgacDugum }).kok, []);
-    expect(bos).toEqual([]);
+    gez(agac.kok as GysAgacDugum);
+    const unvanlar = (agac.kok as GysAgacDugum).cocuklar!.flatMap((k) => k.cocuklar!.flatMap((d) => d.cocuklar!));
+    const planlar = unvanlar.map((d) => resmiDenemePlani(d, tumSorular));
+    const acik = planlar.flatMap((p) => p.tabakalar.filter((d) => !d.uygun).map((d) => d.id));
+    expect(acik).toEqual(expect.arrayContaining(bos));
+    expect(planlar.every((p) => !p.tam || (p.sorular.length === p.resmiAdet && p.tabakalar.every((t) => t.secilen === t.kota)))).toBe(true);
+    expect(planlar.every((p) => new Set(p.sorular.map((q) => q.id)).size === p.sorular.length && p.sorular.every(resmiDenemeyeUygun))).toBe(true);
+    expect(planlar.some((p) => p.resmiAdet === 60 && !p.tam)).toBe(true);
   });
 
   test('kimlikler bütün soru paketlerinde tekildir', () => {
@@ -98,6 +108,17 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
         gorulen.set(s.id, f);
       }
     }
+  });
+
+  test('pilot arşiv metni ve kitapçık sırası çalışma düzenlemesinden etkilenmez', () => {
+    const id = 'c25-uds11-38';
+    const calisma = oku('gys-sorular-cikmis-2025.json').find((s) => s.id === id)!;
+    const arsiv = arsivById.get(id)!;
+    expect(calisma.dogru).toEqual(['CE işareti']);
+    expect(arsiv.soru).not.toBe(calisma.soru);
+    expect(arsiv.durum).toBe('dogrulandi');
+    expect(arsiv.formlar[0].ilkAnahtar).toBe('A');
+    expect(arsiv.formlar[0].siklar).toHaveLength(5);
   });
 
   test('doğru şık, PDF son sayfasındaki cevap anahtarıyla eşleşir (örnekler)', () => {
@@ -122,7 +143,55 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
   test('iptal edilen soru alınmamıştır (19.08.2023 ÜDS Avukat S.9)', () => {
     const s23 = oku('gys-sorular-cikmis-2023.json');
     expect(s23.some((s) => /ÜDS 1\. Grup Avukat S\.9 \(/.test(s.kaynak))).toBe(false);
+    const iptal = resmiArsivSorulari(tumSorular).find((s) => s.eskiId === 'c23-uds1-9');
+    expect(iptal).toMatchObject({ durum: 'iptal', itiraz: 'iptal-belgeli', formlar: [{ ilkAnahtar: 'iptal', siklar: [] }] });
+    expect(iptal?.calismaId).toBeUndefined();
   });
+
+  test('özgün kitapçık sırası ve ilk anahtar varyanttan ayrı doğrulanır', () => {
+    const arsiv = new Map(resmiArsivSorulari(tumSorular).map((s) => [s.eskiId, s]));
+    const a23 = arsiv.get('c23-gys1-12')!;
+    expect(a23).toMatchObject({ id: 'c23-gys1-12-resmi', calismaId: 'c23-gys1-12', durum: 'dogrulandi', itiraz: 'sonuc-teyitsiz' });
+    expect(a23.formlar[0]).toMatchObject({ kitapcik: 'A', sayfa: 5, no: 12, ilkAnahtar: 'C' });
+    expect(a23.formlar[0].siklar.map(({ metin }) => metin)).toEqual(['Romanya', 'Yunanistan', 'Bulgaristan', 'Yugoslavya', 'İtalya']);
+
+    const a25 = arsiv.get('c25-gys1-6')!;
+    expect(a25.formlar.map(({ kitapcik, no, sayfa, ilkAnahtar }) => [kitapcik, no, sayfa, ilkAnahtar]))
+      .toEqual([['A', 6, 2, 'D'], ['B', 15, 4, 'D']]);
+    const q25 = tumSorular.find((q) => q.id === a25.calismaId)!;
+    expect(a25.formlar[0].siklar.map(({ metin }) => metin)).toEqual([...q25.yanlis.slice(0, 3), q25.dogru[0], q25.yanlis[3]]);
+    expect(a25.formlar[0].siklar.map(({ id }) => id)).not.toEqual(a25.formlar[1].siklar.map(({ id }) => id));
+    expect(a25.formlar[0].siklar.some(({ metin }) => metin.includes('altı ay'))).toBe(false);
+
+    const degisen = resmiArsivSorulari([{ ...q25, soru: `${q25.soru} (düzenlendi)` }]).find((s) => s.eskiId === q25.id)!;
+    expect(degisen.durum).toBe('incelemede');
+    expect(degisen.formlar.every((f) => f.siklar.length === 0)).toBe(true);
+
+    const farkli = [...arsiv.values()].filter((a) => a.calismaId && a.varyant === 'secenek-yapisi-farkli');
+    expect(farkli).toHaveLength(590);
+    expect(farkli.filter((a) => a.durum === 'dogrulandi')).toHaveLength(517);
+    expect(farkli.filter((a) => a.durum === 'incelemede')).toHaveLength(73);
+    expect(farkli.filter((a) => a.durum === 'incelemede').every((a) => a.formlar.every((f) => f.siklar.length === 0))).toBe(true);
+  });
+});
+
+test('eski çalışma URL’si arşiv kaydına bağlanır ve arşiv sabit şıkları gösterir', async ({ page, request }) => {
+  await page.goto('/gys-app/soru/c25-gys1-6/');
+  await expect(page.locator('[data-gys-calisma-varyanti]')).toContainText('Çalışma varyantı');
+  await page.getByRole('link', { name: 'Resmî arşiv kaydı' }).click();
+  await expect(page).toHaveURL(/\/soru\/c25-gys1-6-resmi\/$/);
+  await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-sik-id]')).toHaveCount(5);
+  await expect(page.locator('[data-gys-arsiv-form="B"] [data-gys-arsiv-anahtar]')).toHaveText('D');
+  await expect(page.getByText('Kesinleşmiş itiraz sonucu teyit edilmedi.', { exact: false })).toBeVisible();
+  await page.goto('/gys-app/soru/c23-uds1-9/');
+  await expect(page.locator('[data-gys-arsiv-durum="iptal"]')).toBeVisible();
+  await expect(page.locator('[data-gys-sik-id]')).toHaveCount(0);
+
+  const bank = await request.get('/veri/gys-soru-havuzu.json');
+  expect(bank.ok()).toBe(true);
+  const published = await bank.json() as GysSoru[];
+  expect(published.some((s) => s.id === 'c25-gys1-6' && s.kaynakTuru === 'cikmis-varyant')).toBe(true);
+  expect(published.some((s) => s.id.endsWith('-resmi') || s.id === 'c23-uds1-9')).toBe(false);
 });
 
 test('kitapçık araması yılı, unvanı ve sınav türünü birlikte süzer', async ({ page }) => {

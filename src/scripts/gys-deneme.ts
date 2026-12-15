@@ -1,6 +1,6 @@
 // Deneme sınavı motoru. Normal çalışmadan ayrıdır: sınav bitene kadar doğru/yanlış, açıklama ve topluluk verisi
 // gösterilmez; cevap değiştirilebilir, soru işaretlenebilir, süre gerçek saatle işler (sayfa yenilense de durmaz).
-import type { GysSoru, HazirSoru } from '../lib/gys-motor';
+import { resmiDenemeyeUygun, type GysSoru, type HazirSoru } from '../lib/gys-motor';
 import { cevapDogruMu, denemeDegerlendir, paketAc, sureMetni, type DenemeOzeti, type Oturum } from '../lib/gys-calisma';
 import { soruDuzMetin, soruMetniHtml } from '../lib/gys-soru-bicim';
 
@@ -9,7 +9,8 @@ export interface DenemeAyar {
   sonucEl: HTMLElement;
   soruBul: (id: string) => GysSoru | undefined;
   kanunKisa: (id: string) => string;
-  oturumKaydet: (o: Oturum | null) => void;
+  guncelligiDogrula: () => Promise<void>;
+  oturumKaydet: (o: Oturum | null) => Promise<void>;
   /** Bitişte: cevaplanan her soru kişisel istatistiğe ve ilk cevap olarak topluluğa işlenir. */
   cevaplariIsle: (kayitlar: { hazir: HazirSoru; cevap: string; dogru: boolean }[], ozet: DenemeOzeti, anahtar: string) => void;
   odakAc: (el: HTMLElement, hash: string) => void;
@@ -28,14 +29,29 @@ export function denemeKur(a: DenemeAyar) {
   let o: Oturum | null = null;
   let hazir: HazirSoru[] = [];
   let saat: ReturnType<typeof setInterval> | null = null;
+  let kalanOnceki: number | undefined;
   let onayAcik = false;
+  let teslimEdiliyor = false;
+  let kayitSirasi = 0;
+  let siradakiOdak: (() => void) | undefined;
 
   const q = <T extends HTMLElement>(s: string) => sahne.querySelector<T>(s)!;
 
   function kaydet() {
     if (!o) return;
     o.guncelleme = Date.now();
-    a.oturumKaydet(o);
+    return a.oturumKaydet(o);
+  }
+
+  async function kaydedipCiz(odak?: () => void) {
+    const sira = ++kayitSirasi;
+    if (odak) siradakiOdak = odak;
+    // Depolama işlemi bitmeden yeni soruyu veya cevap durumunu çizme.
+    await kaydet();
+    if (!o || sira !== kayitSirasi) return;
+    ciz();
+    siradakiOdak?.();
+    siradakiOdak = undefined;
   }
 
   function kalanSn() {
@@ -44,8 +60,12 @@ export function denemeKur(a: DenemeAyar) {
 
   function saatYaz() {
     const el = sahne.querySelector('[data-gys-deneme-saat]');
-    if (el) el.textContent = sureMetni(kalanSn());
-    if (o && kalanSn() <= 0) bitir(true);
+    const kalan = kalanSn();
+    if (el) el.textContent = sureMetni(kalan);
+    const esik = [60, 300].find((sn) => kalanOnceki !== undefined && kalanOnceki > sn && kalan <= sn && kalan > 0);
+    if (esik) q('[data-gys-deneme-sure-uyari]').textContent = `Kalan süre ${esik / 60} dakika.`;
+    kalanOnceki = kalan;
+    if (o && kalan <= 0) bitir(true);
   }
 
   function cevap(i: number) {
@@ -98,6 +118,7 @@ export function denemeKur(a: DenemeAyar) {
 
   function sec(harf: string) {
     if (!o) return;
+    const secenekOdagi = document.activeElement instanceof HTMLElement && document.activeElement.hasAttribute('data-gys-deneme-sik');
     const h = hazir[o.idx];
     const k = String(o.idx);
     if (h.cokluSecim) {
@@ -108,26 +129,41 @@ export function denemeKur(a: DenemeAyar) {
     } else {
       o.cevaplar[k] = harf;
     }
-    kaydet();
-    ciz();
+    void kaydedipCiz(secenekOdagi ? () => q<HTMLElement>(`[data-gys-deneme-sik="${harf}"]`)?.focus({ preventScroll: true }) : undefined);
   }
 
   function git(i: number) {
     if (!o) return;
     o.idx = Math.max(0, Math.min(hazir.length - 1, i));
     onayAcik = false;
-    kaydet();
-    ciz();
-    window.scrollTo(0, 0);
+    void kaydedipCiz(() => q<HTMLElement>('[data-gys-deneme-metin]').focus());
   }
 
-  function bitir(sureDoldu = false) {
-    if (!o) return;
+  async function bitir(sureDoldu = false) {
+    if (!o || teslimEdiliyor) return;
     if (saat) clearInterval(saat);
     saat = null;
+    const teslim = o;
+    teslimEdiliyor = true;
+    // Bir sekme uzun süre açık kalmışsa sonucu güncel içerik doğrulanmadan puanlama.
+    try {
+      await a.guncelligiDogrula();
+    } catch {
+      if (o === teslim && !sahne.hidden) {
+        onayAcik = true;
+        const onay = q('[data-gys-deneme-onay]');
+        onay.hidden = false;
+        onay.innerHTML = '<p role="status">Etkin soru sürümü doğrulanamadı. Cevapların saklanıyor. Bağlantıyı kontrol edip yeniden dene.</p><button type="button" class="btn" data-gys-deneme-bitir-onay>Yeniden dene</button>';
+        onay.querySelector('button')?.focus();
+      }
+      return;
+    } finally {
+      teslimEdiliyor = false;
+    }
+    if (o !== teslim || sahne.hidden) return;
     const sonuc = denemeDegerlendir(hazir, o.cevaplar);
     const sureSn = Math.round(((o.sureDk ?? 0) * 60 * 1000 - Math.max(0, (o.bitis ?? 0) - Date.now())) / 1000);
-    const tam = Boolean(o.resmiAdet && hazir.length >= o.resmiAdet);
+    const tam = Boolean(o.resmiAdet && o.resmiKapsamTam && hazir.length === o.resmiAdet && hazir.every((h) => resmiDenemeyeUygun(h.soru)));
     const ozet: DenemeOzeti = {
       tarih: new Date().toISOString(),
       ad: o.ad,
@@ -138,13 +174,14 @@ export function denemeKur(a: DenemeAyar) {
       puan: sonuc.puan,
       sureSn: Math.max(0, sureSn),
       tam,
+      soruSurumu: teslim.soruSurumu,
     };
     const kayitlar = hazir
       .map((h, i) => ({ hazir: h, cevap: cevap(i) ?? '', dogru: cevapDogruMu(h, cevap(i) ?? '') }))
       .filter((x) => x.cevap);
     const biten = o;
     o = null;
-    a.oturumKaydet(null);
+    void a.oturumKaydet(null);
     a.cevaplariIsle(kayitlar, ozet, biten.anahtar);
     sonucCiz(biten, ozet, sureDoldu);
   }
@@ -154,9 +191,9 @@ export function denemeKur(a: DenemeAyar) {
     const isaretli = new Set(biten.isaretli ?? []);
     const baraj = biten.baraj ?? 60;
     const degerlendirme = s.tam
-      ? `Resmî baraj puanı ${baraj}. Bu denemede ${s.puan} puan: ${s.puan >= baraj ? 'barajın üzerinde' : 'barajın altında'}.`
+      ? `Resmî baraj puanı ${baraj}. Bu denemede ${s.puan} puan: ${s.puan >= baraj ? 'barajı karşıladı' : 'barajın altında'}.`
       : biten.resmiAdet
-        ? `Deneme resmî soru sayısından (${biten.resmiAdet}) az soruyla yapıldığı için baraj değerlendirmesi yapılmadı.`
+        ? `Bu çalışma denemesinde resmî sınav planının tamamı doğrulanmadı. Baraj değerlendirmesi yapılmadı.`
         : 'Bu çalışma için resmî baraj değerlendirmesi yapılmadı.';
     const satirlar = hazir
       .map((h, i) => {
@@ -184,7 +221,7 @@ export function denemeKur(a: DenemeAyar) {
       })
       .join('');
     sonucEl.innerHTML = `
-      <div class="gys-odak__ust"><button type="button" class="gys-odak__cik" data-gys-dsonuc-cik>← Çalışma alanı</button><div class="gys-odak__baslik"><strong>Deneme sonucu</strong><span>${esc(biten.ad)}</span></div></div>
+      <div class="gys-odak__ust"><button type="button" class="gys-odak__cik" data-gys-dsonuc-cik>← Çalışma alanı</button><div class="gys-odak__baslik"><h2 class="gys-odak-baslik" tabindex="-1" data-gys-dsonuc-baslik>Deneme sonucu</h2><span>${esc(biten.ad)}</span></div></div>
       <div class="gys-odak__govde">
         ${sureDoldu ? '<p class="gys-uyari" role="status">Süre doldu; deneme otomatik olarak bitirildi.</p>' : ''}
         <div class="gys-olcu gys-olcu--sonuc">
@@ -208,6 +245,7 @@ export function denemeKur(a: DenemeAyar) {
         <button type="button" class="btn btn--quiet" data-gys-dsonuc-yeni>Yeni deneme</button>
       </div>`;
     a.odakAc(sonucEl, '#deneme-sonuc');
+    sonucEl.querySelector<HTMLElement>('[data-gys-dsonuc-baslik]')?.focus({ preventScroll: true });
     a.baslik(`Deneme sonucu ${s.dogru}/${s.toplam}`);
     sonucEl.querySelectorAll<HTMLDetailsElement>('[data-gys-dsonuc-ayrinti]').forEach((d) =>
       d.addEventListener(
@@ -250,22 +288,21 @@ export function denemeKur(a: DenemeAyar) {
     else if (b.hasAttribute('data-gys-deneme-sonraki')) git(o.idx + 1);
     else if (b.hasAttribute('data-gys-deneme-temizle')) {
       delete o.cevaplar[String(o.idx)];
-      kaydet();
-      ciz();
+      void kaydedipCiz(() => q<HTMLElement>('[data-gys-deneme-sik]')?.focus());
     } else if (b.hasAttribute('data-gys-deneme-isaret')) {
       const set = new Set(o.isaretli ?? []);
       set.has(o.idx) ? set.delete(o.idx) : set.add(o.idx);
       o.isaretli = [...set].sort((x, y) => x - y);
-      kaydet();
-      ciz();
+      void kaydedipCiz();
     } else if (b.hasAttribute('data-gys-deneme-bitir')) {
       onayAcik = true;
       ciz();
-      sahne.querySelector<HTMLElement>('[data-gys-deneme-bitir-onay]')?.focus();
+      sahne.querySelector<HTMLElement>('[data-gys-deneme-bitir-vazgec]')?.focus();
     } else if (b.hasAttribute('data-gys-deneme-bitir-onay')) bitir();
     else if (b.hasAttribute('data-gys-deneme-bitir-vazgec')) {
       onayAcik = false;
       ciz();
+      q<HTMLElement>('[data-gys-deneme-bitir]').focus();
     } else if (b.hasAttribute('data-gys-deneme-cik')) {
       // Çıkış denemeyi bitirmez; süre işlemeye devam eder ve ana sayfadan dönülebilir.
       kapat();
@@ -275,7 +312,17 @@ export function denemeKur(a: DenemeAyar) {
 
   document.addEventListener('keydown', (e) => {
     if (!o || sahne.hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
+    if (!(e.target instanceof HTMLElement) || !sahne.contains(e.target) || e.isComposing
+      || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (onayAcik) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onayAcik = false;
+        ciz();
+        q<HTMLElement>('[data-gys-deneme-bitir]').focus();
+      }
+      return;
+    }
     const k = e.key.toLowerCase();
     const harf: Record<string, string> = { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E', '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
     if (harf[k] && hazir[o.idx]?.siklar.some((s) => s.harf === harf[k])) {
@@ -296,15 +343,21 @@ export function denemeKur(a: DenemeAyar) {
     if (saat) clearInterval(saat);
     saat = null;
     onayAcik = false;
+    o = null;
+    kayitSirasi++;
+    siradakiOdak = undefined;
+    kalanOnceki = undefined;
+    q('[data-gys-deneme-sure-uyari]').textContent = '';
   }
 
   /** Yeni ya da kaydedilmiş denemeyi açar. Süresi dolmuş kayıt doğrudan sonuçlanır. */
   function ac(oturum: Oturum) {
+    kayitSirasi++;
+    siradakiOdak = undefined;
     o = oturum;
     hazir = oturum.sorular.map((p) => paketAc(p, a.soruBul)).filter((x): x is HazirSoru => Boolean(x));
-    if (!hazir.length) {
+    if (hazir.length !== oturum.sorular.length || !hazir.length) {
       o = null;
-      a.oturumKaydet(null);
       return false;
     }
     onayAcik = false;
@@ -315,9 +368,10 @@ export function denemeKur(a: DenemeAyar) {
       return true;
     }
     ciz();
+    q<HTMLElement>('[data-gys-deneme-metin]').focus({ preventScroll: true });
     if (saat) clearInterval(saat);
     saat = setInterval(saatYaz, 500);
-    kaydet();
+    void kaydet();
     return true;
   }
 

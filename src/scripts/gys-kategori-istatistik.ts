@@ -254,7 +254,7 @@ async function kategoriIstatistikleriniYukle() {
       elDonem.textContent = `Bugün ${fmt(gys.bugun)} · Hafta ${fmt(gys.buHafta)} · Ay ${fmt(gys.buAy)} · Toplam ${fmt(gys.toplam)}`;
     }
   } else if (elYil) {
-    elYil.textContent = 'Canlı veri alınamadı';
+    elYil.textContent = 'Yerel takip aktif';
   }
 
   if (soruSonuc.status === 'fulfilled' && soruSonuc.value?.sorular && typeof soruSonuc.value.sorular === 'object') {

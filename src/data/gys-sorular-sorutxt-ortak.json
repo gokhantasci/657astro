@@ -330,10 +330,10 @@
     "bolum": "ortak:yazisma",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
-    "soru": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik’e göre, **gizlilik dereceli** ve **süreli** belgelerle ilgili aşağıdaki hükümlerden hangileri **doğrudur**?",
+    "soru": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik’in 25 ve 26. maddelerinde gizlilik dereceli ve süreli belgeler hakkında aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "“Hizmete Özel” gizlilik derecesi bulunan belgelerin hazırlanması, saklanması ve gönderilmesi elektronik ortamda gerçekleştirilir.",
       "“Özel” ve üstü gizlilik dereceli belgelerin tüm işlemleri ilgili mevzuata uygun olarak fiziksel ortamda gerçekleştirilir.",
@@ -347,7 +347,7 @@
       "“GÜNLÜDÜR” ibaresi taşıyan belgelerde cevap verilmesi gereken süre metin içinde belirtilmez, yalnızca üstveriye yazılır.",
       "“Özel” gizlilik dereceli belgeler elektronik imzayla e-posta üzerinden iletilir."
     ],
-    "aciklama": "Yönetmelik m. 25 ve 26’ya göre “Hizmete Özel” belgeler elektronik ortamda, “Özel” ve üstü gizlilik dereceli belgeler ise fiziksel ortamda işlem görür. Gizlilik derecesinden imzacı yetkili makam sorumludur. “ACELE” derhâl, “GÜNLÜDÜR” belirtilen süre içinde cevaplanır.",
+    "aciklama": "2646 sayılı Yönetmeliğin 25. maddesindeki genel kurallar, 5529 sayılı Yönetmeliğin gizlilik derecelerine özgü fizikî ve elektronik ortam şartlarıyla birlikte değerlendirilir. Soru bu ayrımı kurmadığı için karantinadadır.",
     "guven": 100,
     "madde": "Resmî Yazışma Yönetmeliği m. 25, 26",
     "maddeler": [
@@ -361,7 +361,9 @@
       }
     ],
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
-    "mevzuatAlinti": "Resmî Yazışma Yönetmeliği m. 25: (1) “Hizmete Özel” gizlilik derecesi bulunan belgelerin hazırlanması, kaydedilmesi, saklanması, gönderilmesi, alınması ve diğer işlemleri elektronik ortamda gerçekleştirilir. (2) “Özel” ve üstü gizlilik dereceli belgelerin ... işlemleri ... fiziksel ortamda gerçekleştirilir. m. 26: “ACELE” ibaresi taşıyan belgeye derhâl ve süratle; “GÜNLÜDÜR” ibaresi taşıyan belgeye belirtilen süre içinde cevap verilir."
+    "mevzuatAlinti": "Resmî Yazışma Yönetmeliği m. 25: (1) “Hizmete Özel” gizlilik derecesi bulunan belgelerin hazırlanması, kaydedilmesi, saklanması, gönderilmesi, alınması ve diğer işlemleri elektronik ortamda gerçekleştirilir. (2) “Özel” ve üstü gizlilik dereceli belgelerin ... işlemleri ... fiziksel ortamda gerçekleştirilir. m. 26: “ACELE” ibaresi taşıyan belgeye derhâl ve süratle; “GÜNLÜDÜR” ibaresi taşıyan belgeye belirtilen süre içinde cevap verilir.",
+    "pasif": true,
+    "pasifNeden": "pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi"
   },
   {
     "id": "st-ort-011",
@@ -1052,14 +1054,16 @@
     "bolum": "ortak:5393-belediye",
     "seviye": "orta",
     "tur": "cikmis-benzeri",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5393 sayılı Belediye Kanunu’na göre, belediye meclisinin **bilgi edinme ve denetim yolları** arasında aşağıdakilerden hangileri yer alır?",
+    "soru": "5393 sayılı Belediye Kanunu’nun 26. maddesinde sayılan belediye meclisinin bilgi edinme ve denetim yollarından biri aşağıdakilerden hangisidir?",
     "dogru": [
       "Faaliyet raporunu değerlendirme",
       "Denetim komisyonu",
-      "Soru, genel görüşme ve gensoru"
+      "Soru",
+      "Genel görüşme",
+      "Gensoru"
     ],
     "yanlis": [
       "Meclis araştırması",

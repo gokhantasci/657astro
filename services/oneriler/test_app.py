@@ -242,6 +242,31 @@ class OneriTest(unittest.TestCase):
         self.assertEqual(self.client.post(endpoint,json=event,headers={'Origin':'https://other.invalid'}).status_code,403)
         self.assertEqual(self.client.post(endpoint,json={'tur':'maas'},headers=headers).status_code,400)
 
+    def test_asistan_yanit_endpoint(self):
+        headers = {'Origin': 'http://127.0.0.1:4322'}
+        self.assertEqual(self.client.post('/api/asistan/yanit', json={'query': 'test'}, headers=headers).status_code, 503)
+        app_with_key = create_app({**self.config, 'FREEAI_API_KEY': 'fai_test_123'}).test_client()
+        self.assertEqual(app_with_key.post('/api/asistan/yanit', json={'query': 'test'}, headers={'Origin': 'https://evil.example'}).status_code, 403)
+        self.assertEqual(app_with_key.post('/api/asistan/yanit', json={'query': ''}, headers=headers).status_code, 400)
+        class FakeResp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return json.dumps({'model': 'auto/chat:free', 'choices': [{'message': {'content': 'Kısa net yanıt.'}}]}).encode('utf-8')
+        with patch('urllib.request.urlopen', return_value=FakeResp()):
+            r = app_with_key.post('/api/asistan/yanit', json={'query': 'Memur izin süresi nedir?', 'context': '657 DMK m.102'}, headers=headers)
+            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r.json['answer'], 'Kısa net yanıt.')
+
+    def test_platform_sayac_endpoint(self):
+        r = self.client.get('/api/platform-sayac')
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('gys', r.json)
+        self.assertIn('onparmak', r.json)
+        self.assertEqual(r.json['saatDilimi'], 'Europe/Istanbul')
+        for k in ('bugun', 'buHafta', 'buAy', 'buYil', 'toplam'):
+            self.assertIsInstance(r.json['gys'][k], int)
+            self.assertIsInstance(r.json['onparmak'][k], int)
+
     def test_calculation_counter_istanbul_periods(self):
         import sqlite3
         from contextlib import closing
@@ -295,7 +320,8 @@ class OneriTest(unittest.TestCase):
             self.published.append(record)
             return 'https://github.com/gokhantasci/657astro/blob/main/test.json'
         self.config = dict(TESTING=True, SECRET_KEY='test-secret', LOCAL=True, SESSION_COOKIE_SECURE=False, TURNSTILE_REQUIRED=False,
-                           DATABASE=str(Path(self.tmp.name)/'db.sqlite3'), PUBLISHER=publish, GITHUB_TOKEN='test-only')
+                           DATABASE=str(Path(self.tmp.name)/'db.sqlite3'), PUBLISHER=publish, GITHUB_TOKEN='test-only',
+                           GYS_KAYITLARI={'surum': 'a1b2c3d4e5f6', 'sorular': ['t7201-01', 't7201-02'], 'bolumler': ['7201:genel']})
         self.app = create_app(self.config)
         self.client = self.app.test_client()
         self.data = dict(tur='mulakat', baslik='Örnek soru?', aciklama='Örnek cevap.', kaynak='2026 sınavı', ad='Özel isim', requestKey=str(uuid.uuid4()))
@@ -315,25 +341,28 @@ class OneriTest(unittest.TestCase):
 
         endpoint = '/api/gys/soru'
         headers = {'Origin': 'http://127.0.0.1:4321'}
-        body = dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=True)
+        body = dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=True, surum='a1b2c3d4e5f6')
         with patch('gys_metrics.datetime', Clock):
             for _ in range(2):
                 result = self.client.post(endpoint, json=body, headers=headers).json
-                self.assertEqual((result['gun'], result['bugun']), ('2026-12-01', {'t7201-01': 1}))
+                self.assertEqual((result['soruId'], result['cozum']), ('t7201-01', 1))
+            gunluk = self.client.get(endpoint).json
+            self.assertEqual((gunluk['gun'], gunluk['bugun']), ('2026-12-01', {'t7201-01': 1}))
 
             Clock.instant = datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc)
             next_day = self.client.get(endpoint).json
             self.assertEqual((next_day['gun'], next_day['bugun'], next_day['toplamCozum']),
                              ('2026-12-02', {}, 1))
             other = dict(body, istekId=str(uuid.uuid4()), soruId='t7201-02')
-            result = self.client.post(endpoint, json=other, headers=headers).json
+            self.assertEqual(self.client.post(endpoint, json=other, headers=headers).json['cozum'], 1)
+            result = self.client.get(endpoint).json
             self.assertEqual((result['bugun'], result['toplamCozum']), ({'t7201-02': 1}, 2))
 
     def test_gys_option_stats_count_first_answers_by_option_text(self):
         endpoint='/api/gys/sik';headers={'Origin':'http://127.0.0.1:4321'}
         empty=self.client.get(endpoint,query_string={'soruId':'t7201-01'}).json
         self.assertEqual((empty['ilkCevap'],empty['dogru'],empty['siklar']),(0,0,{}))
-        body=dict(istekId=str(uuid.uuid4()),soruId='t7201-01',gosterilen=['0000000a','0000000b','0000000c'],secilen=['0000000b'],dogru=True)
+        body=dict(istekId=str(uuid.uuid4()),soruId='t7201-01',gosterilen=['0000000a','0000000b','0000000c'],secilen=['0000000b'],dogru=True,surum='a1b2c3d4e5f6')
         first=self.client.post(endpoint,json=body,headers=headers).json
         self.assertEqual((first['ilkCevap'],first['dogru']),(1,1))
         self.assertEqual(first['siklar']['0000000b'],{'gosterim':1,'secim':1})
@@ -347,6 +376,49 @@ class OneriTest(unittest.TestCase):
         for bad in (dict(body,secilen=['ffffffff']),dict(body,gosterilen=['xyz']),dict(body,soruId='../x'),{**body,'fazla':1}):
             self.assertEqual(self.client.post(endpoint,json=dict(bad,istekId=str(uuid.uuid4())),headers=headers).status_code,400)
         self.assertEqual(self.client.post(endpoint,json=dict(body,istekId=str(uuid.uuid4())),headers={'Origin':'https://kotu.example'}).status_code,403)
+
+    def test_gys_version_schema_editorial_review_and_retention(self):
+        import sqlite3
+        from contextlib import closing
+        from time import time
+
+        headers = {'Origin': 'http://127.0.0.1:4321'}
+        ver = 'a1b2c3d4e5f6'
+        first = dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=True, surum=ver)
+        for body, status in [(dict(first, dogru='true'), 400), (dict(first, soruId='fixture-yok'), 404), (dict(first, surum='eski'), 409)]:
+            response = self.client.post('/api/gys/soru', json=body, headers=headers)
+            self.assertEqual(response.status_code, status)
+            self.assertEqual(response.headers['Cache-Control'], 'no-store')
+
+        oneri = dict(istekId=str(uuid.uuid4()), surum=ver, kanun='7201', bolum='7201:genel', seviye='orta',
+                     soru='Yapay fixture sorusunda doğru cevap hangisidir?', kaynak='Fixture kaynağı',
+                     aciklama='Bu kayıt moderasyon testi için üretildi.', dogru=['Doğru'], yanlis=['Yanlış A', 'Yanlış B', 'Yanlış C', 'Yanlış D'])
+        response = self.client.post('/api/gys/onerilen', json=oneri, headers=headers)
+        self.assertEqual(response.status_code, 201)
+        qid = response.json['id']
+        self.assertEqual(self.client.post('/api/gys/onerilen', json=oneri, headers=headers).json['id'], qid)
+        for _ in range(6):
+            result = self.client.post('/api/gys/oyla', json=dict(istekId=str(uuid.uuid4()), soruId=qid, onay=True), headers=headers)
+            self.assertEqual(result.json['durum'], 'bekliyor')
+        self.assertEqual(self.client.get('/api/gys/onerilen?durum=onayli').json['toplam'], 0)
+
+        admin_url = '/yonetim/gys-moderasyon'
+        self.assertEqual(self.client.get(admin_url).status_code, 200)
+        with self.client.session_transaction() as session:
+            csrf = session['csrf']
+        secim = dict(soruId=qid, karar='onayli', gerekce='Kaynak ve seçenekler editörce incelendi.')
+        self.assertEqual(self.client.post(admin_url, data=secim).status_code, 403)
+        self.assertEqual(self.client.post(admin_url, data=dict(secim, csrf=csrf)).status_code, 303)
+        self.assertEqual(self.client.get('/api/gys/onerilen?durum=onayli').json['sorular'][0]['id'], qid)
+        self.assertEqual(self.client.post(admin_url, data=dict(secim, csrf=csrf, karar='reddedildi')).status_code, 303)
+        self.assertEqual(self.client.get('/api/gys/onerilen?durum=onayli').json['toplam'], 0)
+
+        with closing(sqlite3.connect(self.config['DATABASE'])) as conn, conn:
+            conn.execute('INSERT INTO gys_reports VALUES (?,?,?,?,?)', ('rep-fixture', 't7201-01', 'hata', 'Eski fixture', time()-181*86400))
+        self.assertEqual(self.client.post('/api/gys/bildir', json=dict(soruId='t7201-01', tur='hata', aciklama='Yeni fixture açıklaması.', surum=ver), headers=headers).status_code, 201)
+        with closing(sqlite3.connect(self.config['DATABASE'])) as conn:
+            self.assertEqual(conn.execute('SELECT count(*) FROM gys_moderasyon').fetchone()[0], 2)
+            self.assertEqual(conn.execute('SELECT count(*) FROM gys_reports WHERE id=?', ('rep-fixture',)).fetchone()[0], 0)
 
     def test_download_counter(self):
         key='kesinlesme-hesaplama'

@@ -76,7 +76,7 @@ function cakisiyorMu(normHedef: string, normAday: string): boolean {
 /** Mülakat sorusunu soru kökü ve cevap biçimine göre semantik kategoriye ayırır. */
 export function mulakatKategorisi(item: HamMulakat): MulakatKategori {
   const s = temizle(item.s || '');
-  const c = temizle(item.c || '');
+  const c = temizle((item.k && item.k.length ? item.k[0] : item.c) || '');
   const m = item.m === 1;
 
   if (/başkent|baskent/i.test(s) && c.length <= 45) return 'baskent';
@@ -121,7 +121,7 @@ export function mulakatCeldiricileriUret(
   rng: () => number = Math.random
 ): string[][] {
   const hazir = liste.map((x) => {
-    const c = temizle(x.c || '');
+    const c = temizle((x.k && x.k.length ? x.k[0] : x.c) || '');
     const normC = normalize(c);
     return {
       kat: mulakatKategorisi(x),
@@ -161,6 +161,7 @@ export function mulakatCeldiricileriUret(
 
     const ekle = (adayC: string, adayNorm: string) => {
       if (secilen.length >= adet || secilenNorm.has(adayNorm)) return;
+      if (hedef.len <= 60 && adayC.length > 120) return;
       if (cakisiyorMu(hedef.normC, adayNorm)) return;
       secilenNorm.add(adayNorm);
       secilen.push(adayC);
@@ -170,7 +171,10 @@ export function mulakatCeldiricileriUret(
     const ozgun = liste[i].y;
     if (Array.isArray(ozgun) && ozgun.length) {
       for (const aday of ozgun) {
-        const temiz = String(aday ?? '').replace(/\s+/g, ' ').trim();
+        const temiz = String(aday ?? '')
+          .replace(/\s*\(benzer dönem\/kapsamdan alternatif çeldirici varyasyonu\)\s*/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim();
         if (!temiz || temiz.endsWith(':')) continue;
         ekle(temiz, normalize(temiz));
       }

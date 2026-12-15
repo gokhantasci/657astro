@@ -3024,7 +3024,8 @@
     ],
     "aciklama": "İdeal Op-Amp'ta giriş akımı sıfır ve sanal kısa devre geçerlidir (evirmeyen 1+Rf/R1, eviren −Rf/R1); Nyquist kriteri f_s ≥ 2·f_max gerektirir.",
     "guven": 79,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "mu-087",
@@ -3150,7 +3151,8 @@
     ],
     "aciklama": "CPM'de en uzun yol (sıfır bolluklu faaliyetler zinciri) projenin minimum tamamlanma süresini belirler; bu yoldaki her gecikme proje bitişini öteler.",
     "guven": 80,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "mu-092",
@@ -3476,7 +3478,8 @@
     ],
     "aciklama": "Kumpas (0,02/0,05 mm) ve mikrometre (0,01 mm) temel atölye ölçüm cihazlarıdır; ISO'da büyük harf delik, küçük harf mil olup H7/g6 boşluklu, H7/p6 sıkı geçmedir.",
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "mu-105",

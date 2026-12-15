@@ -28,6 +28,7 @@ export function kartlarKur(a: KartlarAyar) {
   let kanun = '';
   let yalnizTekrar = false;
   let gizlileriGoster = false;
+  let zamaniGelen = false;
   let idx = 0;
   let acik = false;
   let oynuyor = false;
@@ -54,10 +55,13 @@ export function kartlarKur(a: KartlarAyar) {
     const plan = a.plan?.();
     const bugun = a.bugun?.();
     if (plan && bugun && !gizlileriGoster) {
+      if (zamaniGelen) liste = liste.filter((k) => plan[k.id]?.sonraki <= bugun);
       liste = [...liste].sort((x, y) => {
-        const xv = plan[x.id] && plan[x.id].sonraki <= bugun ? 0 : 1;
-        const yv = plan[y.id] && plan[y.id].sonraki <= bugun ? 0 : 1;
-        return xv - yv;
+        const xTarih = plan[x.id]?.sonraki;
+        const yTarih = plan[y.id]?.sonraki;
+        const xv = xTarih && xTarih <= bugun ? xTarih : '9999';
+        const yv = yTarih && yTarih <= bugun ? yTarih : '9999';
+        return xv.localeCompare(yv);
       });
     }
     return liste;
@@ -125,7 +129,7 @@ export function kartlarKur(a: KartlarAyar) {
     el.innerHTML = `
       <div class="gys-odak__ust">
         <button type="button" class="gys-odak__cik" data-kt-cik>← Çık</button>
-        <div class="gys-odak__baslik"><strong>Hatırlatma kartları</strong><span class="num">${n ? `${idx + 1} / ${n}` : '0 kart'}</span></div>
+        <div class="gys-odak__baslik"><strong>${zamaniGelen ? 'Tekrar zamanı gelen kartlar' : 'Hatırlatma kartları'}</strong><span class="num">${n ? `${idx + 1} / ${n}` : '0 kart'}</span></div>
         <button type="button" class="btn btn--kucuk${oynuyor ? '' : ' btn--quiet'}" data-kt-oynat aria-pressed="${oynuyor}">${oynuyor ? '❚❚ Durdur' : '▶ Otomatik oynat'}</button>
       </div>
       <div class="gys-ilerleme-ray" aria-hidden="true"><div class="gys-ilerleme-dolgu" style="width:${n ? ((idx + 1) / n) * 100 : 0}%"></div></div>
@@ -145,7 +149,7 @@ export function kartlarKur(a: KartlarAyar) {
       <div class="gys-odak__govde gys-okuma__govde" aria-live="polite">${
         k
           ? kartHtml(k)
-          : `<p class="gys-ipucu">${gizlileriGoster ? 'Gizlenen kart yok.' : yalnizTekrar ? 'Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.' : a.kategoriyeOzel() && !a.kartlar().length ? 'Bu kategoriye henüz uygun kart eklenmedi.' : 'Bu süzgeçle kart bulunamadı.'}</p>`
+          : `<p class="gys-ipucu">${gizlileriGoster ? 'Gizlenen kart yok.' : zamaniGelen ? 'Bugün bu süzgeçte tekrar bekleyen kart yok.' : yalnizTekrar ? 'Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.' : a.kategoriyeOzel() && !a.kartlar().length ? 'Bu kategoriye henüz uygun kart eklenmedi.' : 'Bu süzgeçle kart bulunamadı.'}</p>`
       }</div>
       <div class="gys-odak__alt">
         <button type="button" class="btn btn--quiet" data-kt-onceki ${idx === 0 ? 'disabled' : ''}>← Önceki</button>
@@ -370,8 +374,9 @@ export function kartlarKur(a: KartlarAyar) {
     sira = new Map(a.kartlar().map((k) => [k.id, Math.random()]));
   }
 
-  function ac(secenek: { kanun?: string } = {}) {
+  function ac(secenek: { kanun?: string; zamaniGelen?: boolean } = {}) {
     kanun = secenek.kanun ?? '';
+    zamaniGelen = Boolean(secenek.zamaniGelen);
     yalnizTekrar = false;
     gizlileriGoster = false;
     sonGizlenen = null;

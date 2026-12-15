@@ -2,61 +2,219 @@
 import GysIcerik from '../../../components/GysIcerik.astro';
 import GysResmiKitapciklar from '../../../components/GysResmiKitapciklar.astro';
 import { SEVIYE_AD, dersGruplari, gysSorular, kisalt, soruDayanak, soruYolu } from '../../../lib/gys-yayin';
+import { gysHavuzSurumu } from '../../../lib/gys-havuz-yayini';
 
+const temiz = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1');
 const gruplar = dersGruplari();
+const ILK_GOSTERIM = 15;
 const title = `GYS Soru Bankası: ${gysSorular.length} Açıklamalı Görevde Yükselme Sorusu | 657.com.tr | GYS`;
 const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DMK, Anayasa, HMK/CMK, infaz, mali mevzuat, icra ve Bakanlık genelgelerinden ${gysSorular.length} açıklamalı soru. Her sorunun cevabı, dayanağı ve resmî mevzuat bağlantısı.`;
 ---
 <GysIcerik title={title} description={description} path="/sorular/" h1={`Soru bankası (${gysSorular.length} soru)`} giris="Derslere göre bütün sorular. Her soru sayfasında şıklar, cevap, açıklama ve mevzuat bağlantısı bulunur." iz={[{ ad: 'Soru bankası', yol: '/sorular/' }]}>
   <GysResmiKitapciklar />
-  <section class="gys-kart gys-kart__ic" data-gys-soru-dizin>
+  <section class="gys-kart gys-kart__ic" data-gys-soru-dizin data-surum={gysHavuzSurumu} data-toplam={gysSorular.length}>
     <div class="gys-dizin-ara">
       <label for="gys-soru-ara">Sorularda ara</label>
       <input id="gys-soru-ara" type="search" autocomplete="off" placeholder="Örn. ilanen tebligat, aylıktan kesme, istinaf süresi" data-gys-soru-ara />
-      <small aria-live="polite" data-gys-soru-sonuc>{gysSorular.length} soru</small>
+      <label for="gys-soru-ders">Ders veya kanun</label>
+      <select id="gys-soru-ders"><option value="">Bütün dersler</option>{gruplar.map((g) => <option value={g.kanun}>{g.ad}</option>)}</select>
+      <label for="gys-soru-kaynak">Soru türü</label>
+      <select id="gys-soru-kaynak"><option value="">Bütün türler</option><option value="varyant">Çıkmış soru varyantı</option><option value="calisma">Hazırlık sorusu</option></select>
+      <small role="status" data-gys-soru-sonuc>{gysSorular.length} soru · Her dersten ilk {ILK_GOSTERIM} soru gösteriliyor.</small>
     </div>
     <ul class="gys-cipler" style="list-style:none;margin:var(--space-md) 0 0;padding:0;">
       {gruplar.map((g) => <li><a class="gys-cip" href={`#ders-${g.kanun}`}>{g.ad} <span class="num">{g.sorular.length}</span></a></li>)}
     </ul>
   </section>
-  {gruplar.map((g) => (
-    <section class="gys-kart" id={`ders-${g.kanun}`} aria-labelledby={`dh-${g.kanun}`} data-gys-soru-grup>
-      <h2 class="gys-grup-baslik" id={`dh-${g.kanun}`}>{g.ad} <small>· {g.sorular.length} soru · <a href={`/?ders=${g.kanun}`}>bu dersten test çöz</a></small></h2>
-      <ol class="gys-dizin">
-        {g.sorular.map((s, i) => (
-          <li data-gys-soru data-ara={`${s.soru} ${s.madde ?? ''} ${s.kaynak}`}>
-            <span class="gys-dizin__no num">{i + 1}</span>
-            <span class="gys-dizin__ad">
-              <a href={soruYolu(s.id)}>{kisalt(s.soru, 200)}</a>
-              <small>{soruDayanak(s)} · {SEVIYE_AD[s.seviye] ?? s.seviye}</small>
-            </span>
-            <span></span>
-          </li>
-        ))}
-      </ol>
-    </section>
-  ))}
+  <section class="gys-kart" id="gys-arama-sonuc-kutu" hidden>
+    <h2 class="gys-grup-baslik">Arama sonuçları <small data-gys-arama-ozet></small></h2>
+    <ol class="gys-dizin" data-gys-arama-liste></ol>
+    <div class="gys-kart__ic" data-gys-arama-sayfa hidden>
+      <button type="button" class="btn btn--quiet" data-gys-arama-onceki>Önceki sayfa</button>
+      <span data-gys-arama-sayfa-no></span>
+      <button type="button" class="btn btn--quiet" data-gys-arama-sonraki>Sonraki sayfa</button>
+    </div>
+  </section>
+  {gruplar.map((g) => {
+    const ilk = g.sorular.slice(0, ILK_GOSTERIM);
+    const kalan = g.sorular.length - ilk.length;
+    return (
+      <section class="gys-kart" id={`ders-${g.kanun}`} aria-labelledby={`dh-${g.kanun}`} data-gys-soru-grup={g.kanun}>
+        <h2 class="gys-grup-baslik" id={`dh-${g.kanun}`}>{g.ad} <small>· {g.sorular.length} soru · <a href={`/?ders=${g.kanun}`}>bu dersten test çöz</a></small></h2>
+        <ol class="gys-dizin" data-gys-grup-liste={g.kanun}>
+          {ilk.map((s, i) => (
+            <li>
+              <span class="gys-dizin__no num">{i + 1}</span>
+              <span class="gys-dizin__ad">
+                <a href={soruYolu(s.id)}>{kisalt(temiz(s.soru), 200)}</a>
+                <small>{soruDayanak(s)} · {SEVIYE_AD[s.seviye] ?? s.seviye}</small>
+              </span>
+              <span></span>
+            </li>
+          ))}
+        </ol>
+        {kalan > 0 && (
+          <div style="padding:12px 16px;border-top:1px solid var(--color-rule);display:flex;justify-content:center;">
+            <button type="button" class="btn btn--quiet btn--kucuk" data-gys-daha-fazla={g.kanun} data-gys-yuklenen={ilk.length}>
+              Daha fazla göster (+50 / {kalan} kaldı)
+            </button>
+          </div>
+        )}
+      </section>
+    );
+  })}
 </GysIcerik>
 <script>
   import { normalize } from '../../../lib/normalize';
 
+  type IndeksSoru = [id: string, metin: string, dayanak: string, kaynak: string, tur: string];
+  type IndeksGrup = { kanun: string; ad: string; sorular: IndeksSoru[] };
+
   const kutu = document.querySelector<HTMLElement>('[data-gys-soru-dizin]');
   if (kutu) {
-    const satirlar = [...document.querySelectorAll<HTMLElement>('[data-gys-soru]')];
-    const metinler = satirlar.map((s) => normalize(s.dataset.ara || ''));
+    const surum = kutu.dataset.surum!;
+    const dizinler = new Map<string, IndeksGrup[]>();
     const ara = kutu.querySelector<HTMLInputElement>('[data-gys-soru-ara]')!;
+    const ders = kutu.querySelector<HTMLSelectElement>('#gys-soru-ders')!;
+    const kaynak = kutu.querySelector<HTMLSelectElement>('#gys-soru-kaynak')!;
     const sonuc = kutu.querySelector<HTMLElement>('[data-gys-soru-sonuc]')!;
-    ara.addEventListener('input', () => {
+    const aramaKutu = document.getElementById('gys-arama-sonuc-kutu')!;
+    const aramaOzet = aramaKutu.querySelector<HTMLElement>('[data-gys-arama-ozet]')!;
+    const aramaListe = aramaKutu.querySelector<HTMLElement>('[data-gys-arama-liste]')!;
+    const sayfaKutu = aramaKutu.querySelector<HTMLElement>('[data-gys-arama-sayfa]')!;
+    const sayfaNo = aramaKutu.querySelector<HTMLElement>('[data-gys-arama-sayfa-no]')!;
+    const onceki = aramaKutu.querySelector<HTMLButtonElement>('[data-gys-arama-onceki]')!;
+    const sonraki = aramaKutu.querySelector<HTMLButtonElement>('[data-gys-arama-sonraki]')!;
+    const grupBolumleri = [...document.querySelectorAll<HTMLElement>('[data-gys-soru-grup]')];
+
+    const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const satirHtml = ([id, metin, alt]: IndeksSoru, no: number, ders?: string) =>
+      `<li><span class="gys-dizin__no num">${no}</span><span class="gys-dizin__ad"><a href="/soru/${encodeURIComponent(id)}/">${esc(metin.length > 200 ? `${metin.slice(0, 200)}…` : metin)}</a><small>${ders ? `${esc(ders)} · ` : ''}${esc(alt)}</small></span><span></span></li>`;
+
+    async function indeksAl(id: string, signal?: AbortSignal) {
+      if (dizinler.has(id)) return dizinler.get(id)!;
+      const r = await fetch(`/veri/gys-arama/${id ? `ders-${encodeURIComponent(id)}` : 'tum'}.json?v=${surum}`, { signal });
+      if (!r.ok) throw Error(`HTTP ${r.status}`);
+      const veri = await r.json() as { surum: string; gruplar: IndeksGrup[] };
+      if (veri.surum !== surum) throw Error('Dizin sürümü değişti.');
+      dizinler.set(id, veri.gruplar);
+      if (!id) for (const grup of veri.gruplar) dizinler.set(grup.kanun, [grup]);
+      return veri.gruplar;
+    }
+
+    let timer: number | undefined;
+    let istek: AbortController | undefined;
+    let sayfa = 1;
+    const sayfaBoyu = 30;
+    function durumOku() {
+      const p = new URLSearchParams(location.search);
+      ara.value = p.get('q') ?? '';
+      ders.value = p.get('ders') ?? '';
+      kaynak.value = p.get('tur') ?? '';
+      sayfa = Math.max(1, parseInt(p.get('sayfa') ?? '1', 10) || 1);
+    }
+    function durumYaz() {
+      const url = new URL(location.href);
+      for (const [ad, deger] of [['q', ara.value.trim()], ['ders', ders.value], ['tur', kaynak.value], ['sayfa', sayfa > 1 ? String(sayfa) : '']]) {
+        if (deger) url.searchParams.set(ad, deger);
+        else url.searchParams.delete(ad);
+      }
+      history.replaceState(history.state, '', url);
+    }
+    async function araVeGoster() {
       const kelimeler = normalize(ara.value).split(/\s+/).filter(Boolean);
-      let n = 0;
-      satirlar.forEach((s, i) => {
-        s.hidden = !kelimeler.every((k) => metinler[i].includes(k));
-        if (!s.hidden) n++;
+      const dersId = ders.value;
+      const tur = kaynak.value;
+      if (!kelimeler.length && !dersId && !tur) {
+        aramaKutu.hidden = true;
+        aramaListe.replaceChildren();
+        grupBolumleri.forEach((g) => { g.hidden = false; });
+        sonuc.textContent = `${kutu!.dataset.toplam} soru · Her dersten ilk 15 soru gösteriliyor.`;
+        aramaKutu.removeAttribute('aria-busy');
+        aramaListe.inert = false;
+        durumYaz();
+        return;
+      }
+      const controller = new AbortController();
+      istek = controller;
+      sonuc.textContent = 'Sorular aranıyor…';
+      try {
+        const gruplar = await indeksAl(dersId, controller.signal);
+        if (controller.signal.aborted) return;
+        const eslesen = gruplar.flatMap((g) => g.sorular.filter((s) => {
+          if (tur && s[4] !== tur) return false;
+          const norm = normalize(`${s[1]} ${s[2]} ${s[3]} ${g.kanun} ${g.ad}`);
+          return kelimeler.every((k) => norm.includes(k));
+        }).map((s) => ({ s, ders: g.ad })));
+        const toplamSayfa = Math.max(1, Math.ceil(eslesen.length / sayfaBoyu));
+        sayfa = Math.min(sayfa, toplamSayfa);
+        const bas = (sayfa - 1) * sayfaBoyu;
+        aramaListe.innerHTML = eslesen.slice(bas, bas + sayfaBoyu).map(({ s, ders: ad }, i) => satirHtml(s, bas + i + 1, ad)).join('');
+        aramaOzet.textContent = `· ${eslesen.length} soru`;
+        aramaKutu.hidden = false;
+        grupBolumleri.forEach((g) => { g.hidden = true; });
+        sayfaKutu.hidden = toplamSayfa <= 1;
+        sayfaNo.textContent = `${sayfa} / ${toplamSayfa}`;
+        onceki.disabled = sayfa <= 1;
+        sonraki.disabled = sayfa >= toplamSayfa;
+        sonuc.textContent = eslesen.length ? `${eslesen.length} soru bulundu · Sayfa ${sayfa} / ${toplamSayfa}` : 'Filtrelere uyan soru bulunamadı.';
+        durumYaz();
+      } catch {
+        if (!controller.signal.aborted) {
+          aramaKutu.hidden = true;
+          grupBolumleri.forEach((g) => { g.hidden = false; });
+          sonuc.textContent = 'Arama dizini yüklenemedi. Bağlantıyı kontrol edip tekrar deneyin.';
+          durumYaz();
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          aramaKutu.removeAttribute('aria-busy');
+          aramaListe.inert = false;
+        }
+      }
+    }
+    function zamanla(gecikme: number) {
+      istek?.abort();
+      window.clearTimeout(timer);
+      aramaKutu.setAttribute('aria-busy', 'true');
+      aramaListe.inert = true;
+      timer = window.setTimeout(() => void araVeGoster(), gecikme);
+    }
+    ara.addEventListener('input', () => { sayfa = 1; zamanla(180); });
+    for (const filtre of [ders, kaynak]) filtre.addEventListener('change', () => { sayfa = 1; zamanla(0); });
+    onceki.addEventListener('click', () => { sayfa--; zamanla(0); });
+    sonraki.addEventListener('click', () => { sayfa++; zamanla(0); });
+    window.addEventListener('popstate', () => { durumOku(); zamanla(0); });
+    window.addEventListener('pagehide', () => {
+      istek?.abort();
+      window.clearTimeout(timer);
+    });
+    window.addEventListener('pageshow', (event) => { if (event.persisted) { durumOku(); zamanla(0); } });
+    durumOku();
+    if (ara.value || ders.value || kaynak.value) zamanla(0);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-gys-daha-fazla]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const kanun = btn.dataset.gysDahaFazla || '';
+        btn.disabled = true;
+        try {
+        const [grup] = await indeksAl(kanun);
+        const liste = document.querySelector<HTMLElement>(`[data-gys-grup-liste="${kanun}"]`);
+        if (!grup || !liste) return;
+        const bas = Number(btn.dataset.gysYuklenen || '15');
+        const bitis = Math.min(bas + 50, grup.sorular.length);
+        const ek = grup.sorular.slice(bas, bitis).map((s, i) => satirHtml(s, bas + i + 1)).join('');
+        liste.insertAdjacentHTML('beforeend', ek);
+        btn.dataset.gysYuklenen = String(bitis);
+        const kalan = grup.sorular.length - bitis;
+        if (kalan <= 0) btn.parentElement?.remove();
+        else btn.textContent = `Daha fazla göster (+${Math.min(50, kalan)} / ${kalan} kaldı)`;
+        } catch {
+          btn.textContent = 'Yüklenemedi · Tekrar dene';
+        } finally {
+          btn.disabled = false;
+        }
       });
-      document.querySelectorAll<HTMLElement>('[data-gys-soru-grup]').forEach((g) => {
-        g.hidden = !g.querySelector('[data-gys-soru]:not([hidden])');
-      });
-      sonuc.textContent = kelimeler.length ? `${n} soru bulundu` : `${satirlar.length} soru`;
     });
   }
 </script>

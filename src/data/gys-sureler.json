@@ -360,14 +360,74 @@
       "5395:cocuk-koruma"
     ],
     "kanun": "5395",
-    "madde": "5395 s.K. m.9",
+    "madde": "5395 s.K. m. 9/1-2",
     "konu": "Çocuk hakkında acil korunma başvurusu ve karar süresi",
     "sure": "5 / 3",
     "birim": "Gün",
-    "baslangic": "Çocuğun Kuruma geldiği tarihten itibaren",
-    "istisna": "Kurum en geç 5 günde başvurur, çocuk hâkimi 3 günde karar verir; acil korunma kararı en fazla 30 gün süreyle verilebilir (m.9/2). Sağlık kurumuna getirilen riskli çocukta ise rapor/başvuru 24 saat, kurul/karar 48 saattir (7593 s.K., m.9/4-5).",
+    "baslangic": "Kurum için çocuğun Kuruma geldiği tarih, hâkim için Kurumun başvurusu",
+    "istisna": "Kurum en geç 5 günde başvurur. Çocuk hâkimi 3 günde karar verir. Acil korunma kararı en fazla 30 gün için verilebilir.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5395&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
+    "guven": 92
+  },
+  {
+    "id": "sur-5395-9-uzman-raporu",
+    "bolumler": ["5395:cocuk-koruma"],
+    "kanun": "5395",
+    "madde": "5395 m. 9/4, 7593 m. 10 ve 16/b",
+    "konu": "Uzman hekim raporunun düzenlenmesi",
+    "sure": "24",
+    "birim": "Saat",
+    "baslangic": "Uzman hekimin ilgili çocukta tedavi ihtiyacını saptaması",
+    "istisna": "Kanunda sayılan nedenlerle ciddi tehlike oluşturduğu değerlendirilen ve yataklı sağlık kurumuna gelen veya getirilen çocuk için.",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.pdf#page=4",
+    "surum": "2026-08-18",
+    "yururlukBaslangici": "2026-08-18",
+    "guven": 92
+  },
+  {
+    "id": "sur-5395-9-hakime-basvuru",
+    "bolumler": ["5395:cocuk-koruma"],
+    "kanun": "5395",
+    "madde": "5395 m. 9/4, 7593 m. 10 ve 16/b",
+    "konu": "Sağlık kurumunun çocuk hâkimine başvurması",
+    "sure": "24",
+    "birim": "Saat",
+    "baslangic": "Uzman hekim raporunun düzenlenmesi",
+    "istisna": "Başvuruyu sağlık kurumu yapar.",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.pdf#page=4",
+    "surum": "2026-08-18",
+    "yururlukBaslangici": "2026-08-18",
+    "guven": 92
+  },
+  {
+    "id": "sur-5395-9-kurul-raporu",
+    "bolumler": ["5395:cocuk-koruma"],
+    "kanun": "5395",
+    "madde": "5395 m. 9/4, 7593 m. 10 ve 16/b",
+    "konu": "Sağlık kurulu raporunun mahkemeye sunulması",
+    "sure": "48",
+    "birim": "Saat",
+    "baslangic": "Sağlık kurumunun hâkime başvurusu",
+    "istisna": "Raporu ilgili dal uzmanının yer aldığı üç uzman hekimli resmî kurul düzenler.",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.pdf#page=4",
+    "surum": "2026-08-18",
+    "yururlukBaslangici": "2026-08-18",
+    "guven": 92
+  },
+  {
+    "id": "sur-5395-9-hakim-karari",
+    "bolumler": ["5395:cocuk-koruma"],
+    "kanun": "5395",
+    "madde": "5395 m. 9/5, 7593 m. 10 ve 16/b",
+    "konu": "Çocuk hâkiminin acil korunma talebini karara bağlaması",
+    "sure": "48",
+    "birim": "Saat",
+    "baslangic": "Fıkra karar süresi için ayrıca başlangıç anı belirtmez",
+    "istisna": "Hâkim başvuruyu ve sağlık kurulu raporunu birlikte değerlendirir.",
+    "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.pdf#page=4",
+    "surum": "2026-08-18",
+    "yururlukBaslangici": "2026-08-18",
     "guven": 92
   },
   {
@@ -385,6 +445,86 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6284&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
     "guven": 89
+  },
+  {
+    "id": "sur-6284-teknik-bildirim",
+    "bolumler": [
+      "6284:kadina-siddet"
+    ],
+    "kanun": "6284",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 6/1-ç",
+    "konu": "İzleme personelinin ilgilileri bilgilendirmesi",
+    "sure": "15",
+    "birim": "Gün",
+    "baslangic": "Kararın sona ermesinden önce",
+    "istisna": "Uygulama ekibi, ilgili kolluk birimi ve ŞÖNİM bilgilendirilir.",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=169",
+    "surum": "2025-08-20",
+    "guven": 92
+  },
+  {
+    "id": "sur-6284-teknik-komisyon",
+    "bolumler": [
+      "6284:kadina-siddet"
+    ],
+    "kanun": "6284",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 15/1",
+    "konu": "Takibin devamı veya kaldırılmasının değerlendirilmesi",
+    "sure": "15",
+    "birim": "Gün",
+    "baslangic": "Kararın uygulanma süresinin sona ermesinden önce",
+    "istisna": "Değerlendirmeyi komisyon yapar.",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=175",
+    "surum": "2025-08-20",
+    "guven": 92
+  },
+  {
+    "id": "sur-6284-teknik-mahkeme-talebi",
+    "bolumler": [
+      "6284:kadina-siddet"
+    ],
+    "kanun": "6284",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 15/1",
+    "konu": "Takibin devamına ilişkin talebin aile mahkemesine sunulması",
+    "sure": "10",
+    "birim": "Gün",
+    "baslangic": "Kararın uygulanma süresinin sona ermesinden önce",
+    "istisna": "Komisyon devamı uygun görürse ŞÖNİM talebi sunar.",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=175",
+    "surum": "2025-08-20",
+    "guven": 92
+  },
+  {
+    "id": "sur-6284-teknik-uzatma-bildirimi",
+    "bolumler": [
+      "6284:kadina-siddet"
+    ],
+    "kanun": "6284",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 15/2",
+    "konu": "Uzatma değerlendirmesinin ilgili birimlere bildirilmesi",
+    "sure": "En az 7",
+    "birim": "Gün",
+    "baslangic": "Karar süresinin sona ermesinden önce",
+    "istisna": "ŞÖNİM ilgili kolluk birimine ve izleme merkezine bildirir.",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=175",
+    "surum": "2025-08-20",
+    "guven": 92
+  },
+  {
+    "id": "sur-6284-teknik-veri-saklama",
+    "bolumler": [
+      "6284:kadina-siddet"
+    ],
+    "kanun": "6284",
+    "madde": "6284 Teknik Takip Yönetmeliği m. 20/3",
+    "konu": "Elektronik izleme merkezindeki takip verilerinin saklanması",
+    "sure": "5",
+    "birim": "Yıl",
+    "baslangic": "Fıkra saklama süresi için ayrıca başlangıç anı belirtmez",
+    "istisna": "Verilerin kayıt, işleme ve paylaşımında 6698 sayılı Kanun uygulanır.",
+    "mevzuatUrl": "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=178",
+    "surum": "2025-08-20",
+    "guven": 92
   },
   {
     "id": "sur-6331-14",
@@ -2487,36 +2627,34 @@
   {
     "id": "sur-oto-5271-m127-1",
     "bolumler": [
-      "5271:koruma-arama"
+      "5271:koruma-arama", "5271:yakalama-arama"
     ],
     "kanun": "5271",
-    "madde": "5271 sayılı Ceza Muhakemesi Kanunu m.127",
-    "konu": "5271 sayılı CMK kapsamında hâkim kararı olmaksızın yapılan elkoyma işleminin görevli hâkim onayına sunulma süresi",
-    "sure": "yirmidört",
+    "madde": "5271 sayılı CMK m. 127/3",
+    "konu": "Hâkim kararı olmaksızın yapılan elkoymanın onaya sunulması",
+    "sure": "24",
     "birim": "Saat",
     "baslangic": "Hâkim kararı olmaksızın yapılan elkoyma işleminden itibaren",
-    "istisna": "Hâkim kararını elkoymadan itibaren 48 saat içinde açıklar; aksi hâlde elkoyma kendiliğinden kalkar (m.127/3).",
+    "istisna": "İşlem görevli hâkimin onayına sunulur.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 74,
-    "pasif": true
+    "guven": 92
   },
   {
     "id": "sur-oto-5271-m127-2",
     "bolumler": [
-      "5271:koruma-arama"
+      "5271:koruma-arama", "5271:yakalama-arama"
     ],
     "kanun": "5271",
-    "madde": "5271 sayılı Ceza Muhakemesi Kanunu m.127",
-    "konu": "5271 sayılı CMK kapsamında hâkim kararı olmaksızın yapılan elkoymada hâkimin onay kararını açıklama süresi",
-    "sure": "kırksekiz",
+    "madde": "5271 sayılı CMK m. 127/3",
+    "konu": "Hâkim kararı olmaksızın yapılan elkoymada hâkimin kararını açıklaması",
+    "sure": "48",
     "birim": "Saat",
-    "baslangic": "Elkoyma işleminin yapıldığı andan itibaren (onaya sunmadan değil)",
-    "istisna": "48 saat içinde hâkim karar açıklamazsa elkoyma kendiliğinden kalkar. Dikkat: Teknik araçlarla izlemede (m.140/2) hâkim karar süresi 24 saattir.",
+    "baslangic": "Elkoyma anından itibaren",
+    "istisna": "Hâkim kararını bu sürede açıklamazsa elkoyma kendiliğinden kalkar.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
-    "guven": 77,
-    "pasif": true
+    "guven": 92
   },
   {
     "id": "sur-oto-5271-m128a-1",

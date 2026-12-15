@@ -5,6 +5,7 @@ import {
   mevzuatKitapcikHtml,
   KITAP_FONTLARI,
   maddeBasliklariniDuzelt,
+  surelerTariheGore,
   surelerTablosuHtml,
   type BelgeBaglam,
   type CezaKaydi,
@@ -12,7 +13,7 @@ import {
   type MevzuatKaydi,
   type SureKaydi,
 } from '../lib/gys-belge-uretici';
-import { karistir, kitapcikOlustur, soruyuHazirla, type GysMevzuatKapsami, type GysSoru, type GysUnvan } from '../lib/gys-motor';
+import { karistir, kitapcikOlustur, resmiDenemeyeUygun, resmiDenemePlani, soruyuHazirla, type GysAgacDugum, type GysMevzuatKapsami, type GysSoru, type GysUnvan } from '../lib/gys-motor';
 
 interface BelgeVeriPaketi {
   sureler: SureKaydi[];
@@ -22,6 +23,7 @@ interface BelgeVeriPaketi {
   unvan?: GysUnvan;
   sinavSoruSayisi?: number;
   sinavSureDk?: number;
+  denemeDugumu?: GysAgacDugum;
   /** Kitap kapağı: kategoriden çıkacak soru, genel sınav soru sayısı ve soru çözme adresi. */
   kapak?: { soruKotasi?: number; toplamSoru?: number; tamPuan?: number; testUrl?: string };
   dersler: { kanun: string; ad: string }[];
@@ -49,16 +51,6 @@ const esc = (s: string) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-
-function htmlIndir(html: string, dosyaAd: string) {
-  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = dosyaAd;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
 
 function htmlYazdir(html: string) {
   if (!html) return;
@@ -139,6 +131,7 @@ export function kategoriAraclariniBagla() {
 
     const btnMevzuat = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="mevzuat"]');
     const btnSureler = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="sureler"]');
+    const btnGuncelSureler = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="sureler-guncel"]');
     const btnCezalar = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="cezalar"]');
     const btnKartAc = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="kartlar"]');
     const btnKartIndir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge="kartlar-indir"]');
@@ -151,6 +144,7 @@ export function kategoriAraclariniBagla() {
     const elSonucBilgi = kutu.querySelector<HTMLElement>('[data-gys-belge-bilgi]');
     const btnYazdir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge-yazdir]');
     const btnIndir = kutu.querySelector<HTMLButtonElement>('[data-gys-belge-indir]');
+    const pdfAc = kutu.querySelector<HTMLAnchorElement>('[data-gys-belge-pdf-ac]');
     const elOnizleme = kutu.querySelector<HTMLIFrameElement>('[data-gys-belge-onizleme]');
     const elKitapAyar = kutu.querySelector<HTMLElement>('[data-gys-kitap-ayar]');
     const elBoyutEtiket = kutu.querySelector<HTMLElement>('[data-gys-boyut-etiket]');
@@ -161,6 +155,8 @@ export function kategoriAraclariniBagla() {
     const elMevzuatSec = kutu.querySelector<HTMLElement>('[data-gys-mevzuat-sec]');
     let sonHtml = '';
     let sonDosyaAd = '657-gys-belge.html';
+    let pdfAdres = '';
+    let pdfBoyut: number | undefined;
     let kitapTamListe: MevzuatKaydi[] | null = null;
     let seciliKodlar = new Set<string>();
     let kitapBoyutPt = 9;
@@ -265,8 +261,15 @@ export function kategoriAraclariniBagla() {
     }
 
     function belgeGoster(html: string, dosyaAd: string, bilgiMetni: string, kitapMi = false) {
+      if (pdfAdres) URL.revokeObjectURL(pdfAdres);
+      pdfAdres = '';
+      if (pdfAc) {
+        pdfAc.hidden = true;
+        pdfAc.removeAttribute('href');
+      }
       sonHtml = html;
       sonDosyaAd = dosyaAd;
+      pdfBoyut = kitapMi ? kitapBoyutPt : undefined;
       if (!kitapMi) kitapTamListe = null;
       if (elKitapAyar) elKitapAyar.hidden = !kitapMi;
       if (elSonucBilgi) elSonucBilgi.textContent = bilgiMetni;
@@ -368,14 +371,22 @@ export function kategoriAraclariniBagla() {
       btnMevzuat.disabled = false;
     });
 
-    btnSureler?.addEventListener('click', () => {
-      const liste = paket.sureler;
+    function surelerBelgesiniGoster(guncel: boolean) {
+      const mevzuatTarihi = guncel ? bugunTarih() : undefined;
+      const liste = surelerTariheGore(paket.sureler, mevzuatTarihi);
+      const baglamVerisi = baglam();
+      if (mevzuatTarihi) {
+        baglamVerisi.mevzuatTarihi = mevzuatTarihi;
+        baglamVerisi.surumNotu = `${mevzuatTarihi.split('-').reverse().join('.')} itibarıyla güncel süreler`;
+      }
       belgeGoster(
-        surelerTablosuHtml(liste, baglam()),
-        `657-gys-sureler-${aktifId}.html`,
+        surelerTablosuHtml(liste, baglamVerisi),
+        `657-gys-sureler${guncel ? '-guncel' : ''}-${aktifId}.html`,
         `${aktifAd}: ${liste.length} süre kaydı`
       );
-    });
+    }
+    btnSureler?.addEventListener('click', () => surelerBelgesiniGoster(false));
+    btnGuncelSureler?.addEventListener('click', () => surelerBelgesiniGoster(true));
 
     btnCezalar?.addEventListener('click', () => {
       const liste = paket.cezalar;
@@ -420,24 +431,34 @@ export function kategoriAraclariniBagla() {
       e.preventDefault();
       const gonder = denemeForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       if (gonder.disabled) return;
-      const istenen = Number(denemeForm.querySelector<HTMLInputElement>('input:checked')?.value) || 20;
+      const ozelAdet = denemeForm.querySelector<HTMLInputElement>('[name="kitapcik-adet"]')?.valueAsNumber;
+      const istenen = ozelAdet || Number(denemeForm.querySelector<HTMLInputElement>('input:checked')?.value) || 20;
       gonder.disabled = true;
       durumGoster('Soru havuzu yükleniyor…');
-      const havuz = await kategoriSorulari();
+      const kategoriHavuzu = await kategoriSorulari();
+      const havuz = [...new Map(kategoriHavuzu.filter((s) => !s.pasif && resmiDenemeyeUygun(s)).map((s) => [s.id, s])).values()];
       gonder.disabled = false;
       if (!havuz.length) {
-        durumGoster('Bu kategorinin soru havuzu yüklenemedi. Bağlantını kontrol edip yeniden dene.');
+        durumGoster(kategoriHavuzu.length ? 'Bu kitapçığın sınav planına uygun soru havuzu boş.' : 'Bu kategorinin soru havuzu yüklenemedi. Bağlantını kontrol edip yeniden dene.');
         return;
       }
       const adet = Math.min(istenen, havuz.length);
       const unvan = paket.unvan;
-      const sorular = unvan
-        ? kitapcikOlustur({ ...unvan, bolumler: [...new Set(havuz.map((s) => s.bolum))] }, havuz, { mod: 'klasik', toplamSoru: adet, agirlikli: true })
-        : karistir(havuz).slice(0, adet).map((s) => soruyuHazirla(s, 'klasik'));
-      // Süre: resmî sınavla aynı sayıda soruda resmî süre; aksi hâlde resmî oran (80 soru / 100 dk = 1,25 dk).
-      const sureDk = paket.sinavSureDk && paket.sinavSoruSayisi && sorular.length === paket.sinavSoruSayisi
+      const plan = paket.denemeDugumu && istenen === paket.sinavSoruSayisi
+        ? resmiDenemePlani(paket.denemeDugumu, havuz, Math.random)
+        : undefined;
+      const sorular = plan?.tam
+        ? plan.sorular.map((s) => soruyuHazirla(s, 'klasik'))
+        : unvan
+          ? kitapcikOlustur({ ...unvan, bolumler: [...new Set(havuz.map((s) => s.bolum))] }, havuz, { mod: 'klasik', toplamSoru: adet, agirlikli: true })
+          : karistir(havuz).slice(0, adet).map((s) => soruyuHazirla(s, 'klasik'));
+      const sureDk = paket.sinavSureDk && plan?.tam
         ? paket.sinavSureDk
         : Math.max(5, Math.ceil(sorular.length * 1.25));
+      const bilgi = [
+        !plan?.tam && 'Konu pratiği. Soru dağılımı ilan kotasından farklı olabilir.',
+        istenen > havuz.length && `Havuz sınırı. İstenen ${istenen} sorudan ${sorular.length} benzersiz soru hazırlandı.`,
+      ].filter(Boolean).join(' ');
       const html = denemeKitapcigiHtml(sorular, {
         baslik: aktifAd,
         yol: aktifYol,
@@ -446,6 +467,7 @@ export function kategoriAraclariniBagla() {
         dersler: paket.dersler,
         qrSvg: await qrSvgUret(paket.kapak?.testUrl),
         testUrl: paket.kapak?.testUrl,
+        bilgi,
       });
       denemeForm.hidden = true;
       btnDenemeAc?.setAttribute('aria-expanded', 'false');
@@ -453,14 +475,39 @@ export function kategoriAraclariniBagla() {
       belgeGoster(
         html,
         `657-gys-deneme-kitapcigi-${aktifId}-${sorular.length}.html`,
-        `${aktifAd}: ${sorular.length} soruluk deneme kitapçığı · ${sureDk} dakika${istenen > havuz.length ? ` (kategoride ${havuz.length} soru var)` : ''}`
+        `${aktifAd}: ${sorular.length} soruluk deneme kitapçığı · ${sureDk} dakika${bilgi ? `. ${bilgi}` : ''}`
       );
     });
 
     btnYazdir?.addEventListener('click', () => htmlYazdir(sonHtml));
 
-    btnIndir?.addEventListener('click', () => {
-      if (sonHtml) htmlIndir(sonHtml, sonDosyaAd);
+    btnIndir?.addEventListener('click', async () => {
+      if (!sonHtml || btnIndir.disabled) return;
+      const html = sonHtml;
+      const dosya = sonDosyaAd.replace(/\.html$/, '.pdf');
+      btnIndir.disabled = true;
+      durumGoster('PDF hazırlanıyor…');
+      try {
+        if (!pdfAdres) {
+          const { gysPdfOlustur } = await import('../lib/gys-belge-pdf');
+          const blob = await gysPdfOlustur(html, bugunTarih(), pdfBoyut);
+          if (html !== sonHtml) return;
+          pdfAdres = URL.createObjectURL(blob);
+        }
+        if (pdfAc) {
+          pdfAc.href = pdfAdres;
+          pdfAc.hidden = false;
+        }
+        const indir = document.createElement('a');
+        indir.href = pdfAdres;
+        indir.download = dosya;
+        indir.click();
+        durumGoster('PDF hazır. Dosyayı açma bağlantısını da kullanabilirsiniz.');
+      } catch {
+        durumGoster('PDF hazırlanamadı. Yeniden deneyebilir veya yazdırma seçeneğini kullanabilirsiniz.');
+      } finally {
+        btnIndir.disabled = false;
+      }
     });
 
 

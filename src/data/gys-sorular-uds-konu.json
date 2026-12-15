@@ -22,7 +22,8 @@
     ],
     "aciklama": "Korona, iletken yüzeyinde elektrik alan şiddeti havanın dielektrik dayanımını aştığında iletken çevresinde havanın kısmi iyonlaşmasıdır; güç kaybına, radyo parazitine ve işitilebilir gürültüye yol açar.",
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-muh-ee-002",
@@ -47,7 +48,8 @@
     ],
     "aciklama": "Parafudr, normal işletme geriliminde yüksek empedanslı kalır; geçici aşırı gerilimlerde iletime geçerek akımı toprağa aktarır ve yalıtımı korur.",
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-muh-ee-003",
@@ -56,10 +58,9 @@
     "seviye": "zor",
     "tur": "kavram",
     "madde": "Yüksek gerilim · izolatör zinciri",
-    "surum": "2025-08-20",
-    "kaynak": "Yüksek gerilim · izolatör zinciri (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
-    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Yüksek gerilim hatlarında askı izolatör zincirinde gerilim dağılımı için aşağıdakilerden hangisi doğrudur?",
+    "surum": "2026-12-14",
+    "kaynak": "https://bitswgl.ac.in/assets/pdfs/eee/laboratories/Electrical-Power-systems-Lab-manual-3-2.pdf#page=32",
+    "soru": "Alternatif akım hattındaki askı izolatör zinciri özdeş disklerden oluşuyor. Dengeleme halkası bulunmadığı ve standart eşdeğer devrede topraklı direğe olan parazit kapasitansların esas alındığı varsayılıyor. Diskler arasındaki gerilim dağılımı nasıl olur?",
     "dogru": [
       "Gerilim eşit dağılmaz; en yüksek gerilimi iletkene en yakın eleman taşır"
     ],
@@ -69,7 +70,7 @@
       "En yüksek gerilimi zincirin ortasındaki eleman taşır",
       "Zincirdeki eleman sayısı gerilim dağılımını hiç etkilemez"
     ],
-    "aciklama": "İzolatör elemanlarının toprağa ve iletkene karşı kaçak kapasiteleri nedeniyle gerilim eşit dağılmaz; iletkene en yakın eleman en çok zorlanır, bu nedenle gerilim dağılımını düzeltmek için halka ve koruma boynuzu kullanılır.",
+    "aciklama": "Zincirdeki disklerin armatüre karşı parazitik kapasiteleri gerilimin eşit dağılmamasına yol açar. Standart halkasız zincir modelinde en büyük gerilim düşümü iletkene en yakın disktedir. Bir dengeleme halkası dağılımı daha düzgün hâle getirebilir.",
     "guven": 89
   },
   {
@@ -106,7 +107,7 @@
     "surum": "2025-08-20",
     "kaynak": "Elektrik makineleri · transformatör (https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447)",
     "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
-    "soru": "Primer sarım sayısı 1000, sekonder sarım sayısı 100 olan ideal bir transformatörün primerine 220 V uygulanırsa sekonder gerilimi kaç volt olur?",
+    "soru": "Primeri 1000, sekonderi 100 sarımlı ideal bir transformatörün primerine etkin değeri 220 V olan alternatif gerilim uygulanıyor. Sekonder geriliminin etkin değeri kaç volttur?",
     "dogru": [
       "22 V"
     ],
@@ -239,7 +240,8 @@
     ],
     "aciklama": "Paspayı, donatının dış etkilerden (nem, korozyon, yangın) korunmasını ve betonla birlikte çalışmasını sağlayan örtü tabakasıdır.",
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-muh-insaat-011",
@@ -289,7 +291,8 @@
     ],
     "aciklama": "Dıştan yalıtımda ısı köprüleri azalır, yapı kütlesi yalıtımın içinde kaldığı için ısıl atalet avantajı sağlanır ve yoğuşma riski düşer.",
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-muh-insaat-013",
@@ -436,7 +439,8 @@
     ],
     "aciklama": "Kritik yol, proje süresini belirleyen en uzun faaliyet dizisidir; üzerindeki faaliyetlerin bolluğu sıfırdır, herhangi birindeki gecikme proje bitişini aynı oranda öteler.",
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-mimar-019",
@@ -677,7 +681,8 @@
     ],
     "aciklama": "Gizlilik temel etik ilkedir; ancak kişinin kendisine veya başkalarına yönelik ciddi zarar riski ile yasal zorunluluklar gibi sınırlı istisnalar vardır.",
     "guven": 83,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-pedagog-029",
@@ -702,7 +707,8 @@
     ],
     "aciklama": "Aydınlatılmış onam, danışanın süreç hakkında yeterli bilgiyi aldıktan sonra özgür iradesiyle katılmayı kabul etmesidir.",
     "guven": 83,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-pedagog-030",
@@ -751,7 +757,8 @@
     ],
     "aciklama": "Aks çizgileri, taşıyıcı elemanların yerleşimini gösterir; şantiyede aplikasyon ve yerleşimin kontrolü için temel referanstır.",
     "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-insaat-ortak-032",
@@ -775,7 +782,8 @@
     ],
     "aciklama": "Nivelman aleti ile mira okuması üzerinden noktalar arası kot farkı belirlenir.",
     "guven": 79,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-insaat-ortak-033",
@@ -800,7 +808,8 @@
     ],
     "aciklama": "Kazı kenarının stabilitesi için uygun şev verilir ya da iksa yapılır; kazı kenarına yük bindirilmez ve çevre güvenlik altına alınır.",
     "guven": 84,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-makine-ortak-034",
@@ -896,7 +905,8 @@
     ],
     "aciklama": "Extrude, kapalı bir 2B profili seçilen yönde belirli mesafe uzatarak 3B katı model oluşturur.",
     "guven": 77,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-makine-ortak-038",
@@ -920,7 +930,8 @@
     ],
     "aciklama": "OFFSET komutu, seçilen çizgi, yay veya çokgenin belirtilen mesafede paralel bir kopyasını üretir.",
     "guven": 81,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-makine-ortak-039",
@@ -944,7 +955,8 @@
     ],
     "aciklama": "Katmanlar nesneleri gruplayıp renk, çizgi tipi ve görünürlük gibi özellikleri topluca yönetmeyi sağlar.",
     "guven": 78,
-    "pasif": true
+    "pasif": true,
+    "pasifNeden": "dusuk-guven-incelemede"
   },
   {
     "id": "uds-konu-makine-ortak-040",

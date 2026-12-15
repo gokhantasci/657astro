@@ -39,8 +39,11 @@ for (const [unvan, v] of Object.entries(cfg.unvanlar)) {
   const alanId = `${unvan}-alan`;
   const { basla, bitis, girinti } = bloguBul(alanId);
   const eski = JSON.parse(metin.slice(basla, bitis));
+  const konular = new Map(eski.cocuklar.map((d) => [d.id, d]));
+  const sabitAtamalar = new Set(eski.cocuklar.flatMap((d) =>
+    (d.soruKimlikleri ?? []).filter((id) => /^uds-ozgun-(gida|mimar|sc|psi|ped)-/.test(id))));
   const mevzuatBolumleri = new Set(v.konular.flatMap((k) => k.bolum ?? []));
-  const havuz = sorular.filter((q) => v.havuz.includes(q.bolum));
+  const havuz = sorular.filter((q) => v.havuz.includes(q.bolum) && !sabitAtamalar.has(q.id));
   const atama = new Map(v.konular.map((k, i) => [i, []]));
   const bosta = [];
   for (const q of havuz) {
@@ -57,7 +60,16 @@ for (const [unvan, v] of Object.entries(cfg.unvanlar)) {
   }
   const cocuklar = v.konular.map((k, i) => {
     const d = { id: `${unvan}-k${String(i + 1).padStart(2, '0')}-${slug(k.ad)}`, ad: `${i + 1}. ${k.ad} (${k.kota} Soru)`, tur: 'unite', soruKotasi: k.kota };
-    if (k.bolum) d.bolumler = k.bolum; else { d.soruKimlikleri = atama.get(i); d.genelKonu = true; }
+    const onceki = konular.get(d.id);
+    // Norm bazında elle ayrılan kapsamı anahtar sözcük eşlemesi değiştirmez.
+    if (onceki?.belgeBolumleri && onceki.cocuklar?.length) return { ...onceki, ...d };
+    if (k.bolum) {
+      d.bolumler = k.bolum;
+    } else {
+      const sabit = (onceki?.soruKimlikleri ?? []).filter((id) => sabitAtamalar.has(id));
+      d.soruKimlikleri = [...atama.get(i), ...sabit];
+      d.genelKonu = true;
+    }
     return d;
   });
   const dugum = { id: eski.id, ad: eski.ad, tur: eski.tur, soruKotasi: eski.soruKotasi };
@@ -69,7 +81,12 @@ for (const [unvan, v] of Object.entries(cfg.unvanlar)) {
   const eskiKota = eski.cocuklar.reduce((a, c) => a + c.soruKotasi, 0);
   const metinBlok = JSON.stringify(dugum, null, 2).split('\n').map((s, n) => (n ? ' '.repeat(girinti) + s : s)).join('\r\n');
   bloklar.push({ basla, bitis, metinBlok });
-  rapor.push({ unvan, konu: v.konular.length, havuz: havuz.length, atanan: havuz.length - bosta.length, bosta: bosta.length, bos_konu: v.konular.map((k, i) => (!k.bolum && !atama.get(i).length ? k.ad : null)).filter(Boolean), eskiKota });
+  rapor.push({
+    unvan, konu: v.konular.length, havuz: havuz.length + sabitAtamalar.size,
+    atanan: havuz.length + sabitAtamalar.size - bosta.length, bosta: bosta.length,
+    bos_konu: v.konular.filter((k, i) => !k.bolum && !cocuklar[i].soruKimlikleri?.length).map((k) => k.ad),
+    eskiKota,
+  });
 }
 bloklar.sort((a, b) => b.basla - a.basla).forEach((b) => { yeni = yeni.slice(0, b.basla) + b.metinBlok + yeni.slice(b.bitis); });
 JSON.parse(yeni); // geçerlilik

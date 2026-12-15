@@ -7,11 +7,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parse, ELEMENT_NODE, TEXT_NODE } from 'ultrahtml';
 import { querySelectorAll, querySelector } from 'ultrahtml/selector';
 import {personelHaberleriniTara} from './personel-haberleri.mjs';
+import { xHaberleriniTara } from './x-haberler.mjs';
 import { personelEtiketle } from '../src/lib/personel-etiket.ts';
 
 const HEDEF = new URL('../src/data/haberler.json', import.meta.url);
 const AKIS = new URL('../src/data/haber-akisi.json', import.meta.url);
 const PERSONEL_KAYNAKLARI=new URL('../src/data/personel-kaynaklari.json',import.meta.url);
+const X_KAYNAKLARI = new URL('../src/data/x-kaynaklari.json', import.meta.url);
 // Her çalıştırmada kaynak sayfasından okunacak en çok haber; önceki çalıştırmalardaki haberler aşağıdaki sınırlarla korunur.
 const KAYNAK_BASINA = 20;
 const SAKLA_GUN = 365;
@@ -279,6 +281,19 @@ async function main() {
     durumlar.push({kaynak:'Personel',basarili:false,hata:e.message});
     onceki.filter(h=>h.source==='Personel').forEach(h=>sonuc.set(h.url,h));
     console.warn(`Personel kaynakları okunamadı: ${e.message}`);
+  }
+  try {
+    const xKaynaklar = await readFile(X_KAYNAKLARI, 'utf8').then(JSON.parse).catch(() => []);
+    if (Array.isArray(xKaynaklar) && xKaynaklar.length) {
+      const xSonuc = await xHaberleriniTara({ onceki, kaynaklar: xKaynaklar, sinirTarih });
+      xSonuc.haberler.forEach((h) => sonuc.set(h.url, h));
+      durumlar.push(...xSonuc.durumlar);
+      basarili += xSonuc.durumlar.filter((d) => d.basarili).length;
+    }
+  } catch (e) {
+    durumlar.push({ kaynak: 'X', basarili: false, hata: e.message });
+    onceki.filter((h) => h.source.startsWith('X · ')).forEach((h) => sonuc.set(h.url, h));
+    console.warn(`X kaynakları okunamadı: ${e.message}`);
   }
   if (!basarili) { console.error('Hiçbir kaynak okunamadı; haberler.json değiştirilmedi.'); process.exitCode = 1; return; }
   const sirali = [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih).sort((a, b) => b.date.localeCompare(a.date) || (a.institution??a.source).localeCompare(b.institution??b.source, 'tr')||a.url.localeCompare(b.url));

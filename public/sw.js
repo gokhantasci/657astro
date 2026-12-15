@@ -1,4 +1,4 @@
-const CACHE_NAME = '657-pwa-v2';
+const CACHE_NAME = '657-pwa-v3';
 
 function coreUrlsForHost(host) {
   if (host.startsWith('onparmak.')) {
@@ -24,7 +24,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && !k.startsWith('webllm/')).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('657-pwa-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -35,6 +35,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/_657-servis/') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/modeller/')) {
+    return;
+  }
+  if (url.pathname === '/veri/gys-etkin-surum.json') {
+    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => new Response(null, { status: 503 })));
     return;
   }
 
@@ -55,8 +59,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2) Veri dosyaları (/veri/*.json, /dosyalar/gys-*): Stale-While-Revalidate (anında açılır, arka planda güncellenir)
-  if (url.pathname.startsWith('/veri/') || url.pathname.startsWith('/dosyalar/gys-')) {
+  // GYS içeriğini çevrimiçiyken doğrula. Çevrimdışı yedek, yalnız aynı sürümün URL'sine aittir.
+  if (url.pathname.startsWith('/veri/gys-') || url.pathname.startsWith('/dosyalar/gys-')) {
+    event.respondWith(fetch(req, { cache: 'no-cache' }).then(async (res) => {
+      const cache = await caches.open(CACHE_NAME);
+      if (res.ok && url.searchParams.has('v')) await cache.put(req, res.clone()).catch(() => {});
+      if (res.status === 404 || res.status === 410) await cache.delete(req);
+      return res;
+    }).catch(async () => (await caches.match(req)) ?? new Response(null, { status: 503 })));
+    return;
+  }
+
+  // 2) Diğer veri dosyaları: önce önbellek, ardından arka planda güncelleme.
+  if (url.pathname.startsWith('/veri/')) {
     event.respondWith(
       caches.match(req).then((cached) => {
         const ag = fetch(req)

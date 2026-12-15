@@ -3,6 +3,7 @@
 import agacVeri from '../data/gys-agac.json';
 import konularVeri from '../data/gys-konular.json';
 import mufredat from '../data/gys-mufredat.json';
+import { resmiArsivSorulari } from './gys-resmi-arsiv';
 
 const soruPaketleri = import.meta.glob<GysSoru[]>('../data/gys-sorular*.json', {
   eager: true,
@@ -46,10 +47,11 @@ export interface KanunKaydi {
 export const gysKok = (agacVeri as { kok: GysAgacDugum }).kok;
 export const gysKonular = konularVeri as GysKonuKaydi[];
 export const gysKanunlar = (mufredat as { kanunlar: KanunKaydi[] }).kanunlar;
-export const gysSorular: GysSoru[] = Object.keys(soruPaketleri)
+const gysHamSorular = Object.keys(soruPaketleri)
   .sort()
-  .flatMap((k) => soruPaketleri[k] ?? [])
-  .filter((s) => !s?.pasif);
+  .flatMap((k) => soruPaketleri[k] ?? []);
+export const gysSorular = gysHamSorular.filter((s) => !s?.pasif);
+export const gysResmiArsiv = resmiArsivSorulari(gysHamSorular);
 
 /** Üst menü: her GYS sayfası aynı listeyi kullanır. */
 // V6 menüsü. Karma adresli görünümler (#…) çalışma ekranının içindedir; diğer yollar ayrı sayfadır.
@@ -60,6 +62,8 @@ export const gysNav = [
   // Mülakat ayrı bir ana kategoridir: tıklayınca bütün unvanlarda ortak 2 şıklı test başlar.
   { href: '/mulakat/', label: 'Mülakat', ikon: '◎' },
   { href: '/performans/', label: 'Gelişim', ikon: '▧' },
+  { href: '/konular/', label: 'Konular', ikon: '≡' },
+  { href: '/sorular/', label: 'Soru Bankası', ikon: '⚖' },
 ];
 /** Mobil alt menü: en sık kullanılan beş görünüm. */
 export const gysAltNav = gysNav.filter((n) => ['/', '/#denemeler', '/#tekrar', '/performans/'].includes(n.href));
@@ -83,6 +87,7 @@ export const SEVIYE_AD: Record<string, string> = {
   zor: 'Zor',
   akademik: 'Akademik',
   dip: 'Ayrıntı',
+  belirsiz: 'Seviye belirtilmemiş',
 };
 
 /** Sorudaki bağlantıyı değil, okunur kaynak (madde) bilgisini verir. */

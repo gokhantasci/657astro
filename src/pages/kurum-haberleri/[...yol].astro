@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { haberArsivleri, haberArsivYolu, haberKaynaklari } from '../../lib/kurum-haberleri';
+import TweetOnizleme from '../../components/TweetOnizleme.astro';
+import { haberArsivleri, haberArsivYolu, haberKaynaklari, xKaynagiMi } from '../../lib/kurum-haberleri';
 import { kaynakSinifi } from '../../lib/personel-etiket';
 import { gun, tarihSaat } from '../../lib/bicim';
 import akis from '../../data/haber-akisi.json';
@@ -104,24 +105,43 @@ const jsonLd = [
         </span>
       </div>
       <ul class="haber-liste">
-        {a.haberler.map((h) => (
-          <li>
-            <a href={h.url} target="_blank" rel="noopener noreferrer">
-              <span class="haber-satir__meta">
-                <span class={`chip chip--${kaynakSinifi(h.source)}`}>{h.source}</span>
-                {'institution' in h && h.institution && <span class="haber-satir__kurum">{h.institution}</span>}
-                <time class="num" datetime={h.date}>{gun(h.date)}</time>
-                {h.tags.map((t) => (
-                  <span class="haber-satir__tag">{t}</span>
-                ))}
-              </span>
-              <span class="haber-satir__baslik">{h.title}</span>
-              <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>
-            </a>
-          </li>
-        ))}
+        {a.haberler.map((h) => {
+          const tw = xKaynagiMi(h.source);
+          return (
+            <li>
+              <a
+                href={h.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...(tw ? {
+                  interestfor: 'tweet-onizleme',
+                  'aria-describedby': 'tweet-onizleme',
+                  'data-tweet-kart': '',
+                  'data-tweet-kaynak': h.source,
+                  'data-tweet-kurum': h.institution ?? '',
+                  'data-tweet-tarih': gun(h.date),
+                  'data-tweet-baslik': h.title,
+                  'data-tweet-ozet': h.summary ?? '',
+                  'data-tweet-gorsel': h.media ?? '',
+                } : {})}
+              >
+                <span class="haber-satir__meta">
+                  <span class={`chip chip--${kaynakSinifi(h.source)}`}>{h.source}</span>
+                  {'institution' in h && h.institution && <span class="haber-satir__kurum">{h.institution}</span>}
+                  <time class="num" datetime={h.date}>{gun(h.date)}</time>
+                  {h.tags.map((t) => (
+                    <span class="haber-satir__tag">{t}</span>
+                  ))}
+                </span>
+                <span class="haber-satir__baslik">{h.title}</span>
+                <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
+    <TweetOnizleme />
 
     <div class="haber-alt" data-haber-liste>
       <nav class="pager haber-pager" aria-label="Haber arşivi sayfaları">

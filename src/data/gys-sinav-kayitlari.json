@@ -1,0 +1,482 @@
+{
+  "kurumlar": {
+    "pgm": "Adalet Bakanlığı Personel Genel Müdürlüğü",
+    "iidb": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı",
+    "cte": "Ceza ve Tevkifevleri Genel Müdürlüğü",
+    "osym": "Ölçme, Seçme ve Yerleştirme Merkezi",
+    "meb": "Millî Eğitim Bakanlığı",
+    "gsb": "Gençlik ve Spor Bakanlığı",
+    "icisleri": "İçişleri Bakanlığı"
+  },
+  "pgmIlanlari": { "gys": "pgm-gys-2025", "uds": "pgm-uds-2025" },
+  "kaynaklar": [
+    {
+      "id": "pgm-gys-2025", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2025-08-20",
+      "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328"
+    },
+    {
+      "id": "pgm-uds-2025", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2025-08-20",
+      "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447"
+    },
+    {
+      "id": "iidb-2024-gys-ilani", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2024-09-16",
+      "url": "https://iidb.adalet.gov.tr/Resimler/SayfaDokuman/16092024105430Adalet%20Bakanl%C4%B1%C4%9F%C4%B1%20G%C3%B6revde%20Y%C3%BCkselme%20Suretiyle%20%C4%B0cra%20M%C3%BCd%C3%BCr%20ve%20%C4%B0cra%20M%C3%BCd%C3%BCr%20Yard%C4%B1mc%C4%B1lar%C4%B1n%C4%B1%20Se%C3%A7me%20S%C4%B1nav%C4%B1%20%C4%B0l%C3%A2n%C4%B1.pdf"
+    },
+    {
+      "id": "osym-icra-2026-ilan", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2026-10-20",
+      "url": "https://www.osym.gov.tr/2026-adalet-bakanligi-icra-mudur-ve-icra-mudur-yardimcilarini-secme-sinavi-basvurularin-alinmasi"
+    },
+    {
+      "id": "osym-icra-2026-kilavuz", "tur": "kilavuz", "izin": "resmi-baglanti", "tarih": "2026-10-20",
+      "url": "https://dokuman.osym.gov.tr/web/2026/10/basvuru-kilavuzu-2spt4a-19130220.pdf"
+    },
+    {
+      "id": "osym-icra-2026-takvim", "tur": "takvim", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://osym.gov.tr/Sayfa/SinavTakvimi/tr-TR"
+    },
+    {
+      "id": "iidb-2024-gys-sonuc", "tur": "sonuc", "izin": "resmi-baglanti", "tarih": "2024-12-30",
+      "url": "https://iidb.adalet.gov.tr/SayfaDetay/2024-yili-gorevde-yukselme-suretiyle-icra-mudur-ve-icra-mudur-yardimciligi-yazili-sinav-so30122024014013"
+    },
+    {
+      "id": "icra-personel-yonetmeligi-2026-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": "2026-05-16", "yururluk": "2026-05-16",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260516-1.htm"
+    },
+    {
+      "id": "tbk-6098-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": "2011-02-04", "yururluk": "2012-07-01",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc095/kanuntbmmc095/kanuntbmmc09506098.pdf"
+    },
+    {
+      "id": "tbk-6098-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/103273?query=6098"
+    },
+    {
+      "id": "ttk-6102-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": "2011-02-14", "yururluk": "2012-07-01",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc095/kanuntbmmc095/kanuntbmmc09506102.pdf"
+    },
+    {
+      "id": "ttk-6102-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": null, "url": "https://mevzuat.adalet.gov.tr/mevzuat/103039"
+    },
+    {
+      "id": "hmk-6100-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": "2011-02-04", "yururluk": "2011-10-01",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc095/kanuntbmmc095/kanuntbmmc09506100.pdf"
+    },
+    {
+      "id": "hmk-6100-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": null, "url": "https://mevzuat.adalet.gov.tr/mevzuat/103103?query=6100"
+    },
+    {
+      "id": "hmk-6100-aym-28-2", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": "2023-12-22", "yururluk": "2023-12-22",
+      "url": "https://normkararlarbilgibankasi.anayasa.gov.tr/Dosyalar/Kararlar/KararPDF/2023-181-nrm.pdf"
+    },
+    {
+      "id": "harc-492-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1964-07-17",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc047/kanuntbmmc047/kanuntbmmc04700492.pdf"
+    },
+    {
+      "id": "harc-492-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/103011?query=Madde+6"
+    },
+    {
+      "id": "damga-488-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1964-07-11",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc047/kanuntbmmc047/kanuntbmmc04700488.pdf"
+    },
+    {
+      "id": "damga-488-6728-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2016-08-09", "yururluk": "2016-08-09",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc100/kanuntbmmc100/kanuntbmmc10006728.pdf"
+    },
+    {
+      "id": "damga-488-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/103017"
+    },
+    {
+      "id": "kdv-3065-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1984-11-02",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc068/kanuntbmmc068/kanuntbmmc06803065.pdf"
+    },
+    {
+      "id": "kdv-3065-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://gib.gov.tr/mevzuat/kanun/436"
+    },
+    {
+      "id": "abonelik-7155-kabul", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2018-12-19", "yururluk": "2019-06-01",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc103/kanuntbmmc103/kanuntbmmc10307155.pdf"
+    },
+    {
+      "id": "abonelik-7155-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/104439"
+    },
+    {
+      "id": "tebligat-7201-arsiv", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://www.kagithane.istanbul/images/pdf/7201-Tebligat-Kanunu.pdf"
+    },
+    {
+      "id": "tebligat-7201-4829-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2003-03-27",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc087/kanuntbmmc087/kanuntbmmc08704829.pdf"
+    },
+    {
+      "id": "tebligat-7201-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/103234?query=Madde+23"
+    },
+    {
+      "id": "yazi-isleri-29437-rg", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2015-08-06",
+      "url": "https://resmigazete.gov.tr/eskiler/2015/08/20150806-3.htm"
+    },
+    {
+      "id": "yazi-isleri-29437-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/106456?query=23615"
+    },
+    {
+      "id": "tebligat-28184-rg", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2012-01-25",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2012/01/20120125-7.htm"
+    },
+    {
+      "id": "tebligat-28184-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/109483"
+    },
+    {
+      "id": "uyets-30617-higm", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2018-12-06", "yururluk": "2019-01-01",
+      "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/1792019103657elektroniktebligatyonetmeligi.pdf"
+    },
+    {
+      "id": "iik-2004-guncel", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/102993?query=Madde+1"
+    },
+    {
+      "id": "iik-2004-3890-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1940-07-11",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d06/c013/b071/tbmm060130710006.pdf"
+    },
+    {
+      "id": "iik-2004-538-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1965-03-06",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc048/kanuntbmmc048/kanuntbmmc04800538.pdf"
+    },
+    {
+      "id": "iik-2004-3222-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc068/kanuntbmmc068/kanuntbmmc06803222.pdf"
+    },
+    {
+      "id": "iik-2004-4949-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2003-07-30",
+      "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D22/Y1/T1/KanunMetni/46751a54-15b4-47d0-a3b9-99628ca2ce54.html"
+    },
+    {
+      "id": "iik-2004-5092-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2004-02-21",
+      "url": "https://www.tbmm.gov.tr/Yasama/Kanun/f72877bd-9a0e-037b-e050-007f01005610"
+    },
+    {
+      "id": "iik-2004-6352-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2012-07-05",
+      "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D24/Y2/T1/KanunMetni/ce086182-aa7d-49e5-922c-361b06b696b6.html"
+    },
+    {
+      "id": "cte-2025-ilan", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2025-08-07",
+      "url": "https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-sinav-ilani07082025062033"
+    },
+    {
+      "id": "meb-2026-3-kariyer", "tur": "kilavuz", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://www.meb.gov.tr/20263-ogretmenlik-meslegi-kariyer-basamaklarinda-ilerlemeye-iliskin-kilavuz-yayimlandi/haber/41761/tr"
+    },
+    {
+      "id": "gsb-2026-ilan", "tur": "ilan", "izin": "resmi-baglanti", "tarih": "2026-02-06",
+      "url": "https://gsb.gov.tr/tr/duyuru/295999-2026-yili-gorevde-yukselme-ve-unvan-degisikligi-sinavi-duyurusu"
+    },
+    {
+      "id": "icisleri-2026-ilan", "tur": "ilan", "izin": "resmi-baglanti", "tarih": null,
+      "url": "https://www.icisleri.gov.tr/personel/icisleri-bakanligi-bakanlik-merkez-ve-tasra-teskilati-personeli-gorevde-yukselme-ve-unvan-degisikligi-sinav-duyurusu"
+    },
+    {
+      "id": "anayasa-2709-m2", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
+      "tarih": "1982-11-09", "yururluk": "1982-11-09",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa"
+    }
+  ],
+  "icraKonuPlani": [
+    {
+      "id": "genel", "ad": "Genel Yetenek ve Genel Kültür", "kota": 35,
+      "alt": [
+        { "id": "turkce", "ad": "Türkçe", "kota": 10, "alt": [] },
+        { "id": "matematik", "ad": "Matematik", "kota": 10, "alt": [] },
+        { "id": "inkilap", "ad": "Atatürk İlkeleri ve İnkılâp Tarihi", "kota": 5, "alt": [] },
+        { "id": "turk-kultur", "ad": "Türk Kültür ve Medeniyetleri", "kota": 5, "alt": [] },
+        { "id": "yurttaslik", "ad": "Temel Yurttaşlık Bilgisi", "kota": 5, "alt": [] }
+      ]
+    },
+    {
+      "id": "alan", "ad": "Alan Bilgisi", "kota": 45,
+      "alt": [
+        { "id": "ttk", "ad": "Türk Ticaret Kanunu", "kota": 8, "alt": [],
+          "kapsamNotu": "Başlangıç, tacirler, ticaret şirketleri genel hükümleri, kıymetli evrak ve deniz ticaretinde cebri icra." },
+        { "id": "iik", "ad": "İcra ve İflâs Hukuku", "kota": 12, "alt": [],
+          "kapsamNotu": "2004 ve 7155 sayılı kanunlar, İcra ve İflâs Kanununun tatbikat nizamnamesi ve yönetmeliği." },
+        { "id": "vergi-harc", "ad": "Harçlar ve Vergi", "kota": 9, "alt": [],
+          "kapsamNotu": "492 sayılı Harçlar Kanunu, 488 sayılı Damga Vergisi Kanunu ve 3065 sayılı Katma Değer Vergisi Kanunu." },
+        { "id": "tbk", "ad": "Türk Borçlar Kanunu", "kota": 8, "alt": [],
+          "kapsamNotu": "6098 sayılı Kanun Birinci Kısım (Genel Hükümler)." },
+        { "id": "usul-tebligat", "ad": "Hukuk Muhakemeleri, Yazı İşleri ve Tebligat", "kota": 8, "alt": [],
+          "kapsamNotu": "6100 sayılı Kanun, Adli Yazı İşleri Yönetmeliği Dördüncü Kısım, 7201 sayılı Kanun, uygulama yönetmeliği ve Elektronik Tebligat Yönetmeliği." }
+      ]
+    }
+  ],
+  "icraArsivi": [
+    { "kurum": "osym", "tur": "secme", "donem": "2019", "sinavTarihi": "2019-12-28", "izin": "resmi-baglanti",
+      "kitapcik": "https://www.osym.gov.tr/2019icra-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi" },
+    { "kurum": "osym", "tur": "secme", "donem": "2020", "sinavTarihi": "2020-11-22", "izin": "resmi-baglanti",
+      "kitapcik": "https://www.osym.gov.tr/2020icra-sinavi-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi" },
+    { "kurum": "osym", "tur": "secme", "donem": "2022", "sinavTarihi": "2022-04-03", "izin": "resmi-baglanti",
+      "kitapcik": "https://www.osym.gov.tr/2022icra-sinavi-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi" },
+    { "kurum": "osym", "tur": "secme", "donem": "2022/2", "sinavTarihi": "2022-12-25", "izin": "resmi-baglanti",
+      "kitapcik": "https://www.osym.gov.tr/2022icra2-sinavi-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi" },
+    { "kurum": "osym", "tur": "secme", "donem": "2024", "sinavTarihi": "2024-12-07", "izin": "resmi-baglanti",
+      "kitapcik": "https://osym.gov.tr/2024icra-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi",
+      "kararlar": [
+        { "tur": "iptal", "test": "alan", "soruNo": 37, "tarih": "2024-12-27",
+          "url": "https://www.osym.gov.tr/2024icra-sinavi-sonuclari-aciklandi" },
+        { "tur": "iptal", "test": "alan", "soruNo": 26, "tarih": "2025-02-04",
+          "url": "https://www.osym.gov.tr/2024icra-yeniden-degerlendirme-sonuclari" }
+      ]
+    },
+    { "kurum": "iidb", "tur": "gys", "donem": "2024", "sinavTarihi": "2024-12-08", "izin": "resmi-baglanti",
+      "kitapcik": "https://odsgm.meb.gov.tr/www/08-aralik-2024-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-suretiyle-icra-mudur-ve-mudur-yardimcilarini-secme-sinavinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/1361/tr" },
+    { "kurum": "osym", "tur": "secme", "donem": "2026", "sinavTarihi": "2026-12-05", "izin": "resmi-baglanti",
+      "kitapcik": "https://www.osym.gov.tr/2026-icra-temel-soru-kitapcigi-ve-cevap-anahtari-yayimlandi" }
+  ],
+  "icraDogrulamaProfilleri": {
+    "iidb-2024": { "kurum": "iidb", "tur": "gys", "donem": "2024", "unvan": "icra-muduru-ve-yardimcisi",
+      "ilanTarihi": "2024-09-16", "kapsamSurumu": "2024-09-16/ilan" },
+    "osym-2026": { "kurum": "osym", "tur": "secme", "donem": "2026", "unvan": "icra-muduru-ve-yardimcisi",
+      "ilanTarihi": "2026-10-20", "kapsamSurumu": "2026-10-20/kilavuz" }
+  },
+  "icraDogrulamalari": [
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "tbk", "kullanim": "ozgun", "kaynakId": "tbk-6098-guncel", "karsilastirmaKaynakId": "tbk-6098-kabul",
+      "metinSurumu": "RG-27836/2012-07-01", "kanun": "6098",
+      "sorular": [
+        { "soruId": "icra-tbk-003", "madde": "3", "fikra": "1", "icerikSha256": "f332a91e3f28033449cfbbaab92806ddac5e7ea6a77bcdbcae2ba56c43630e3f" },
+        { "soruId": "icra-tbk-004", "madde": "4", "fikra": "1", "icerikSha256": "6d3d10a3e1dd1e5a657fe3faeb2acb90fd99feb0578f432532842d32264bb845" },
+        { "soruId": "icra-tbk-005", "madde": "4", "fikra": "2", "icerikSha256": "b81bb5f758ded83ed7828c35a39977bd26f01100a044ed904c0841edf24720c7" },
+        { "soruId": "icra-tbk-006", "madde": "5", "fikra": "3", "icerikSha256": "fe91b15c0d9d697a15e532a43be1b481403946bcef8e47a4055467fd9f08c151" },
+        { "soruId": "icra-tbk-010", "madde": "11", "fikra": "1", "icerikSha256": "1c057bc91f92eae56b18a8ac86cc4f67a6e6e4e4a4dd2a9df14be85df06d245e" },
+        { "soruId": "icra-tbk-012", "madde": "12", "fikra": "2", "icerikSha256": "e30ac78714bf580b947e528d45e0e20e4870f894d51b4831165958e4b7c52b0e" },
+        { "soruId": "icra-tbk-018", "madde": "18", "fikra": "1", "icerikSha256": "c9f7567deb8cfc6ec2859e4fbd543e72cd9d5ccae9cafbacfcb5af7f75d829aa" },
+        { "soruId": "icra-tbk-019", "madde": "19", "fikra": "1", "icerikSha256": "cc3ce60829f6f5807552738ca73c0703fa19244b7c5dd1ed495532c9beffd72e" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "ttk", "kullanim": "ozgun", "kaynakId": "ttk-6102-guncel", "karsilastirmaKaynakId": "ttk-6102-kabul",
+      "metinSurumu": "RG-27846/2012-07-01", "kanun": "6102",
+      "sorular": [
+        { "soruId": "kapsam-ttk1-001", "madde": "3", "fikra": "1", "icerikSha256": "ce68648815920ee3ae729421414f333e366899f22e8a8099593bf61807eeac54" },
+        { "soruId": "kapsam-ttk1-002", "madde": "6", "fikra": "1", "icerikSha256": "9e9319571ea9279db2a27b569e353321a27754a3e1774365bfaf9e14de87307b" },
+        { "soruId": "icra-ttk-006", "madde": "12", "fikra": "2", "icerikSha256": "46352f22aa14f424d27b2aa1acb409b63b4a31820a690668f6599f87c7d0d6df" },
+        { "soruId": "icra-ttk-011", "madde": "19", "fikra": "2", "icerikSha256": "31322d10ee167f2b7191d90d82456e1011acf93517207339bc83c2fe5e5ce973" },
+        { "soruId": "icra-pilot-ttk-124-2", "madde": "124", "fikra": "2", "icerikSha256": "d5cc3a00ffafdaf0a218f58b81f7587bc5c4fe995c978f27d12abadd135b2ab9" },
+        { "soruId": "kapsam-ttk1-174", "madde": "645", "fikra": "1", "icerikSha256": "16fde63a7ac55996a0c4add03e89ca92f4198a6e60c190f9a62266b15c95c1a1" },
+        { "soruId": "icra-ttk-104", "madde": "676", "fikra": "1", "icerikSha256": "750c366102d916e05d9763a5e30071532aacf340e9f9d5ef554e7dcb5bc21f10" },
+        { "soruId": "icra-pilot-ttk-1353-1", "madde": "1353", "fikra": "1", "icerikSha256": "021e1e9c5ab8c53799e061bad2227134bc53a94b9061f0d1391781e0296e3171" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "usul-tebligat", "kullanim": "ozgun", "kaynakId": "hmk-6100-guncel", "karsilastirmaKaynakId": "hmk-6100-kabul",
+      "metinSurumu": "RG-27836/2011-10-01", "kanun": "6100",
+      "sorular": [
+        { "soruId": "p10-6100-001", "madde": "1", "fikra": "1", "icerikSha256": "892c11da3c51d1c3537992e591ca353a8c0d8a2f91f91741809abf3cee6256a1" },
+        { "soruId": "p10-6100-003", "madde": "6", "fikra": "1", "icerikSha256": "e46636be4cef1740675ae77d55e435077c4fe1579352a4850d8acc0ca2d5f030" },
+        { "soruId": "p10-6100-006", "madde": "28", "fikra": "2", "icerikSha256": "42a321c947ce463ebe2bcfb7da42128a0e0b78da3203e82011f2c2811733c80e",
+          "metinSurumu": "AYM-2020-73-2023-181/2023-12-22", "karsilastirmaKaynakId": "hmk-6100-aym-28-2" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "vergi-harc", "kullanim": "ozgun", "kaynakId": "harc-492-guncel", "karsilastirmaKaynakId": "harc-492-kabul",
+      "metinSurumu": "RG-11756", "kanun": "492",
+      "sorular": [
+        { "soruId": "gece-a-492-003", "madde": "2", "fikra": "2", "icerikSha256": "f3fdf8bac6987abe465cbaa0fd1348ea89aeb5422354ba8edc00704534991537" },
+        { "soruId": "gece-a-492-016", "madde": "15", "fikra": "1", "icerikSha256": "383d210ce3f1cd134c295423ebbf4caa3fc5cbf89b49af93c63196085deadcb9" },
+        { "soruId": "gece-a-492-017", "madde": "16", "fikra": "3", "icerikSha256": "fc083b06685c9990a673b434011d6717478ba40a6bd69b616239a1155e3ccc70" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "vergi-harc", "kullanim": "ozgun", "kaynakId": "damga-488-guncel", "karsilastirmaKaynakId": "damga-488-kabul",
+      "metinSurumu": "RG-11751", "kanun": "488",
+      "sorular": [
+        { "soruId": "icra-vergi-104", "madde": "2", "fikra": "1", "icerikSha256": "f71cca7cf749754474444e4fe97b833156dd999e913f53e9ca51fd4e1bb2ce3c" },
+        { "soruId": "icra-vergi-105", "madde": "3", "fikra": "1", "icerikSha256": "b4dff77f7ad33306c9e01bfaa0b665398c296834cdf4907680a97d291ab8f3fc" },
+        { "soruId": "icra-vergi-112", "madde": "5", "fikra": "1", "icerikSha256": "2a23fbfbec7b8a69dec7f3924223e7fcf3fc6d8e1e83a86b898ab1d9af10b435", "karsilastirmaKaynakId": "damga-488-6728-degisiklik", "metinSurumu": "6728-m23/2016-08-09" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "vergi-harc", "kullanim": "ozgun", "kaynakId": "kdv-3065-guncel", "karsilastirmaKaynakId": "kdv-3065-kabul",
+      "metinSurumu": "RG-18563", "kanun": "3065",
+      "sorular": [
+        { "soruId": "icra-vergi-153", "madde": "2", "fikra": "2", "icerikSha256": "cef09f2a725c6bda8eff23826866184e6bb90223b3b581f27505d67e8c77866e" },
+        { "soruId": "icra-vergi-158", "madde": "8", "fikra": "2", "icerikSha256": "e42546447e81303af63aebb9048d524f850bd8be69385926444111f8e19b3eb2", "metinSurumu": "3065-m8-2/ilk-cumle" },
+        { "soruId": "icra-vergi-163", "madde": "10", "bent": "b", "icerikSha256": "fd734ee556c5a25ac057fd2dcc9c80ff5b0da0393f36788b8c82da983f12bc7b" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "iik", "kullanim": "ozgun", "kaynakId": "abonelik-7155-guncel", "karsilastirmaKaynakId": "abonelik-7155-kabul",
+      "metinSurumu": "RG-30630/2019-06-01", "kanun": "7155",
+      "sorular": [
+        { "soruId": "icra-pilot-7155-2-1", "madde": "2", "fikra": "1", "icerikSha256": "beb965c5445baf6c5013133901511b1177ef4633d095d2de7a3469005bb4be71" },
+        { "soruId": "icra-pilot-7155-7-1", "madde": "7", "fikra": "1", "icerikSha256": "4e014aea360e28f5218edd825c0780a6a0de56c17e69cbf8818b152ab8ce3e45" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "usul-tebligat", "kullanim": "ozgun", "kaynakId": "tebligat-7201-guncel", "karsilastirmaKaynakId": "tebligat-7201-arsiv",
+      "metinSurumu": "RG-10139/m32", "kanun": "7201",
+      "sorular": [
+        { "soruId": "esk-adl-00089", "madde": "22", "fikra": "1", "icerikSha256": "0ba5831d1f6d761a4dc23029a589e768c46d332d11b5ae1da3f11074970a6926", "metinSurumu": "4829-m6/2003-03-27", "karsilastirmaKaynakId": "tebligat-7201-4829-degisiklik" },
+        { "soruId": "esk-adl-00113", "madde": "32", "fikra": "2", "icerikSha256": "9171a6ed4a75b27dbaefb55460629489e79cc838a71944b47b5408861e657eeb" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "usul-tebligat", "kullanim": "ozgun", "kaynakId": "yazi-isleri-29437-guncel", "karsilastirmaKaynakId": "yazi-isleri-29437-rg",
+      "metinSurumu": "RG-29437/2015-08-06", "kanun": "adli-yazi-isleri-29437",
+      "sorular": [
+        { "soruId": "icra-pilot-adli-yazi-isleri-169-4-e", "madde": "169", "fikra": "4", "bent": "e", "icerikSha256": "b3e864b4a5d9230da7ff7cd71e8d05bb0ff8f9af247d42e09b9eb0ddab440367" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "usul-tebligat", "kullanim": "ozgun", "kaynakId": "tebligat-28184-guncel", "karsilastirmaKaynakId": "tebligat-28184-rg",
+      "metinSurumu": "RG-28184/2012-01-25", "kanun": "tebligat-uygulama-28184",
+      "sorular": [
+        { "soruId": "icra-pilot-tebligat-uygulama-17-1", "madde": "17", "fikra": "1", "icerikSha256": "34fda09a658e2ed9f03fba0b3280aa57bed1c54f903a9700a5b6c2eede33f08b" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "usul-tebligat", "kullanim": "ozgun", "kaynakId": "uyets-30617-higm", "karsilastirmaKaynakId": "tebligat-7201-guncel",
+      "metinSurumu": "RG-30617/2019-01-01", "kanun": "elektronik-tebligat-30617",
+      "sorular": [
+        { "soruId": "icra-pilot-elektronik-tebligat-9-6", "madde": "9", "fikra": "6", "icerikSha256": "1980ef634526ffc9a3505b4a0437aa08122732242cf6351b0b2496e7bbdb5d56" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "iik", "kullanim": "ozgun", "kaynakId": "iik-2004-guncel", "kanun": "2004",
+      "sorular": [
+        { "soruId": "icra-iik-a-001", "madde": "4", "fikra": "1", "icerikSha256": "2e346e48a57d27463f8c1ab1e19568c5b4318f7f81db4fc69eb1b74dff924a8e",
+          "karsilastirmaKaynakId": "iik-2004-4949-degisiklik", "metinSurumu": "4949-m1+5092-gecici6", "ekKaynakId": "iik-2004-5092-degisiklik" },
+        { "soruId": "icra-iik-a-005", "madde": "16", "fikra": "1", "icerikSha256": "63116489bcbbe73e23d33f02b0d754c7676563258ed512584e4bf3f88b758abd",
+          "karsilastirmaKaynakId": "iik-2004-3890-degisiklik", "metinSurumu": "3890-m1" },
+        { "soruId": "icra-iik-a-007", "madde": "18", "fikra": "3", "icerikSha256": "383daf7a462474b38a2ae3369a86801a0ce8fafa8f5407dd76205155dfec0e50",
+          "karsilastirmaKaynakId": "iik-2004-4949-degisiklik", "metinSurumu": "4949-m4+5092-gecici6", "ekKaynakId": "iik-2004-5092-degisiklik" },
+        { "soruId": "icra-iik-a-037", "madde": "60", "fikra": "1", "icerikSha256": "1044a3a84a3108d1ddd8c5b209e0e3917bab3ba83ede2d32fcde5dd840bc436c",
+          "karsilastirmaKaynakId": "iik-2004-6352-degisiklik", "metinSurumu": "6352-m10" },
+        { "soruId": "icra-iik-a-044", "madde": "62", "fikra": "1", "icerikSha256": "a1a1be4708c88f4eef812d4b9d43c40da2df01c6c36df75863845e5c2e2ee09d",
+          "karsilastirmaKaynakId": "iik-2004-538-degisiklik", "metinSurumu": "538-m33+4949-m13" },
+        { "soruId": "icra-iik-a-050", "madde": "65", "fikra": "2", "icerikSha256": "dd4fab0bab00a31c193d5f600ccb1959aef2ca9c9ec5d074231ffd5401ebbf71",
+          "karsilastirmaKaynakId": "iik-2004-538-degisiklik", "metinSurumu": "538-m35" },
+        { "soruId": "icra-iik-a-056", "madde": "67", "fikra": "4", "icerikSha256": "b870bbb36e4b1f4590c6c2c9a1d17d9829fd359b22ca86e1fcac493eb35dc09c",
+          "karsilastirmaKaynakId": "iik-2004-538-degisiklik", "metinSurumu": "538-m37" },
+        { "soruId": "icra-iik-a-077", "madde": "78", "fikra": "2", "icerikSha256": "3e5b779e85ac7c8a83f288e8bdd31d3dbe8eb30cc40a623538846b97b127b9bf",
+          "karsilastirmaKaynakId": "iik-2004-3222-degisiklik", "metinSurumu": "3222-m9" },
+        { "soruId": "icra-iik-a-108", "madde": "89", "fikra": "2", "icerikSha256": "fdff2e42d9a2ac821f991a42f2f3ed08d7967565fda517fe1e44eb1b2eebd668",
+          "karsilastirmaKaynakId": "iik-2004-538-degisiklik", "metinSurumu": "538-m49" },
+        { "soruId": "icra-iik-a-134", "madde": "110", "fikra": "1", "icerikSha256": "61628d05d81c5e5f82e65b0bafe391fb10fd368ff32cc28eccbf5d33b65d0d8d",
+          "karsilastirmaKaynakId": "iik-2004-6352-degisiklik", "metinSurumu": "6352-m22" }
+      ]
+    }
+  ],
+  "sinavlar": [
+    {
+      "kurum": "iidb", "tur": "gys", "donem": "2024", "unvan": "icra-muduru-ve-yardimcisi", "ilanTarihi": "2024-09-16",
+      "kapsamSurumu": "2024-09-16/ilan", "ad": "İcra müdürü ve icra müdür yardımcısı kurum içi görevde yükselme",
+      "faz": 1, "durum": "hazirlikta", "yontem": "coktan-secmeli", "soru": 80, "sureDk": 105, "konuPlani": "icra",
+      "baraj": 70, "puanlama": "Genel Yetenek ve Genel Kültür 20, Alan Bilgisi 80 ağırlıklı puandır. Yanlışlar düşülmez.",
+      "adayHedefi": "Görevde yükselme koşullarını taşıyan icra kâtipleri",
+      "basvuruSayisi": null, "atamaKontenjani": 100, "kaynakIds": ["iidb-2024-gys-ilani", "iidb-2024-gys-sonuc"],
+      "sinavTarihi": "2024-12-08", "mevzuatKesimi": "2024-09-16",
+      "sonucTakvimi": { "tarih": "2024-12-30", "durum": "yayimlandi", "kaynakId": "iidb-2024-gys-sonuc" },
+      "sozlu": { "yurutucu": "Adalet Bakanlığı", "cagriSiniri": 200, "esitPuanDahil": true }
+    },
+    {
+      "kurum": "osym", "tur": "secme", "donem": "2026", "unvan": "icra-muduru-ve-yardimcisi", "ilanTarihi": "2026-10-20",
+      "kapsamSurumu": "2026-10-20/kilavuz", "ad": "İcra müdürü ve icra müdür yardımcılarını seçme sınavı",
+      "faz": 1, "durum": "hazirlikta", "yontem": "coktan-secmeli", "soru": 80, "sureDk": 105, "konuPlani": "icra",
+      "baraj": 70, "puanlama": "Genel Yetenek ve Genel Kültür 20, Alan Bilgisi 80 ağırlıklı puandır. Yanlışlar düşülmez.",
+      "adayHedefi": "Kılavuzdaki öğrenim ve genel başvuru koşullarını taşıyan adaylar",
+      "basvuruSayisi": null, "atamaKontenjani": 150,
+      "kaynakIds": ["osym-icra-2026-ilan", "osym-icra-2026-kilavuz", "osym-icra-2026-takvim", "icra-personel-yonetmeligi-2026-degisiklik"],
+      "sinavTarihi": "2026-12-05", "mevzuatKesimi": null,
+      "sonucTakvimi": { "tarih": "2026-12-25", "durum": "planli", "kaynakId": "osym-icra-2026-takvim" },
+      "sozlu": { "yurutucu": "Adalet Bakanlığı", "cagriSiniri": 300, "esitPuanDahil": true }
+    },
+    {
+      "kurum": "cte", "tur": "gys", "donem": "2025", "unvan": "ilan-kapsamindaki-kadrolar", "ilanTarihi": "2025-08-07",
+      "kapsamSurumu": "2025-08-07/ilan", "ad": "CTE görevde yükselme yazılı sınavı",
+      "faz": null, "durum": "hazirlikta", "yontem": "coktan-secmeli", "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "İlanda belirtilen CTE personeli",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["cte-2025-ilan"], "konular": []
+    },
+    {
+      "kurum": "cte", "tur": "uds", "donem": "2025", "unvan": "ilan-kapsamindaki-kadrolar", "ilanTarihi": "2025-08-07",
+      "kapsamSurumu": "2025-08-07/ilan", "ad": "CTE unvan değişikliği yazılı sınavı",
+      "faz": null, "durum": "hazirlikta", "yontem": "coktan-secmeli", "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "İlanda belirtilen CTE personeli",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["cte-2025-ilan"], "konular": []
+    },
+    {
+      "kurum": "meb", "tur": "kariyer-rehberi", "donem": "2026/3", "unvan": "uzman-ogretmen-ve-basogretmen", "ilanTarihi": null,
+      "kapsamSurumu": "2026-3/kilavuz", "ad": "Uzman öğretmenlik ve başöğretmenlik eğitim programları",
+      "faz": null, "durum": "belgelenmis-kapsam", "yontem": "egitim", "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "Eğitim programı koşullarını taşıyan öğretmenler",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["meb-2026-3-kariyer"], "konular": []
+    },
+    {
+      "kurum": "gsb", "tur": "gys", "donem": "2026", "unvan": "ilan-kapsamindaki-kadrolar", "ilanTarihi": "2026-02-06",
+      "kapsamSurumu": "2026-02-06/ilan", "ad": "GSB görevde yükselme",
+      "faz": null, "durum": "hazirlikta", "yontem": null, "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "GSB merkez ve taşra 4/A personeli",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["gsb-2026-ilan"], "konular": []
+    },
+    {
+      "kurum": "gsb", "tur": "uds", "donem": "2026", "unvan": "ilan-kapsamindaki-kadrolar", "ilanTarihi": "2026-02-06",
+      "kapsamSurumu": "2026-02-06/ilan", "ad": "GSB unvan değişikliği",
+      "faz": null, "durum": "hazirlikta", "yontem": null, "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "GSB merkez ve taşra 4/A personeli",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["gsb-2026-ilan"], "konular": []
+    },
+    {
+      "kurum": "icisleri", "tur": "gys", "donem": "2026", "unvan": "ilan-kapsamindaki-kadrolar", "ilanTarihi": null,
+      "kapsamSurumu": "2026/ilan", "ad": "İçişleri Bakanlığı görevde yükselme",
+      "faz": null, "durum": "hazirlikta", "yontem": null, "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "İçişleri Bakanlığı merkez ve taşra personeli",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["icisleri-2026-ilan"], "konular": []
+    },
+    {
+      "kurum": "icisleri", "tur": "uds", "donem": "2026", "unvan": "ilan-kapsamindaki-kadrolar", "ilanTarihi": null,
+      "kapsamSurumu": "2026/ilan", "ad": "İçişleri Bakanlığı unvan değişikliği",
+      "faz": null, "durum": "hazirlikta", "yontem": null, "soru": null, "sureDk": null,
+      "baraj": null, "puanlama": null, "adayHedefi": "İçişleri Bakanlığı merkez ve taşra personeli",
+      "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["icisleri-2026-ilan"], "konular": []
+    }
+  ],
+  "ortakSorular": [
+    {
+      "soruId": "sorutxt-resmi-2709-2", "kaynakId": "anayasa-2709-m2", "izin": "mevzuattan-ozgun-uretim",
+      "zorluk": "orta",
+      "norm": {
+        "kanun": "2709", "madde": "2", "kapsam": "anayasa:genel-esaslar",
+        "surum": "RG-17863-m2", "yururluk": "1982-11-09"
+      },
+      "baglantilar": [
+        { "sinav": "yazi-isleri-muduru", "konu": "yazi-isleri-muduru-ortak-anayasa-genel", "tarih": "2025-08-20" },
+        { "sinav": "uds-psikolog", "konu": "uds-psikolog-ortak-anayasa", "tarih": "2025-08-20" }
+      ]
+    }
+  ]
+}

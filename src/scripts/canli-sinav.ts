@@ -1,13 +1,20 @@
 // Zamanlı Canlı Sınav & Anlık Sıralama (Leaderboard) ortak istemcisi (GYS ve On Parmak)
-export interface CanliSinavKayit {
+interface Etkinlik {
   id: string;
-  tur: 'gys' | 'klavye';
   baslik: string;
   aciklama: string;
   baslangic: string;
   bitis: string;
   durum: 'yaklasan' | 'aktif' | 'bitti';
-  kriterler: Record<string, unknown>;
+}
+
+interface GysEtkinlik extends Etkinlik {
+  tur: 'gys';
+  dagilim: { katilimci: number; ortalamaPuan: number } | null;
+}
+
+interface KlavyeEtkinlik extends Etkinlik {
+  tur: 'klavye';
   katilimci: number;
   liderlik: Array<{
     sira: number;
@@ -19,6 +26,8 @@ export interface CanliSinavKayit {
     detay: string;
   }>;
 }
+
+type CanliSinavKayit = GysEtkinlik | KlavyeEtkinlik;
 
 const API_BASE = '/_657-servis/api/canli-sinav';
 const esc = (s: string) =>
@@ -32,39 +41,23 @@ function tarihBicim(iso: string): string {
   }
 }
 
-/** Sıralama kapalıyken her tarayıcı kendi anonim etiketiyle gönderir (sunucu rumuz alanı zorunludur). */
-function anonimRumuz(): string {
-  const KEY = '657:canli-anonim:v1';
-  try {
-    const var_ = localStorage.getItem(KEY);
-    if (var_) return var_;
-    const yeni = `Katılımcı ${crypto.randomUUID().slice(0, 6)}`;
-    localStorage.setItem(KEY, yeni);
-    return yeni;
-  } catch {
-    return 'Katılımcı';
+function topluDagilim(s: GysEtkinlik): string {
+  const d = s.dagilim;
+  if (s.durum !== 'bitti' || !d || !Number.isSafeInteger(d.katilimci) || d.katilimci < 10 || !Number.isFinite(d.ortalamaPuan)) {
+    return '<p class="cs-bos">Etkinlik bitiminde yeterli doğrulanmış girişim varsa toplu sonuç gösterilir.</p>';
   }
-}
-
-function anonimDagilim(s: CanliSinavKayit, skorEtiket: string): string {
-  if (!s.katilimci) return '<p class="cs-bos">Henüz sonuç gönderilmedi.</p>';
-  // Sunucu en çok 50 sonuç döndürür; eksik listeden ortalama hesaplanmaz.
-  if (s.liderlik.length < s.katilimci) return `<p class="cs-bos">${s.katilimci} katılımcı sonuç gönderdi.</p>`;
-  const skorlar = s.liderlik.map((l) => l.skor).sort((a, b) => a - b);
-  const ortalama = Math.round(skorlar.reduce((a, b) => a + b, 0) / skorlar.length);
-  const orta = skorlar.length % 2 ? skorlar[(skorlar.length - 1) / 2] : Math.round((skorlar[skorlar.length / 2 - 1] + skorlar[skorlar.length / 2]) / 2);
-  return `<dl class="cs-dagilim"><div><dt>Katılımcı</dt><dd class="num">${s.katilimci}</dd></div><div><dt>Ortalama ${skorEtiket.toLocaleLowerCase('tr')}</dt><dd class="num">${ortalama}</dd></div><div><dt>Ortanca</dt><dd class="num">${orta}</dd></div><div><dt>En düşük – en yüksek</dt><dd class="num">${skorlar[0]} – ${skorlar[skorlar.length - 1]}</dd></div></dl><p class="cs-bos">Sonuçlar anonimdir; kişisel sıralama gösterilmez.</p>`;
+  return `<dl class="cs-dagilim"><div><dt>Doğrulanmış girişim</dt><dd class="num">${d.katilimci}</dd></div><div><dt>Yaklaşık ortalama puan</dt><dd class="num">${d.ortalamaPuan}</dd></div></dl>`;
 }
 
 export function canliSinavBagla(
   kapsayici: HTMLElement | null,
   tur: 'gys' | 'klavye',
-  sonucAl: () => { skor: number; dogru: number; yanlis: number; sureSn: number; detay: string } | null,
-  secenek: { siralama?: boolean } = {}
+  sonucAl?: () => { skor: number; dogru: number; yanlis: number; sureSn: number; detay: string } | null,
 ) {
-  // GYS: kişisel skor sıralaması gösterilmez (kullanıcı kararı 02.12.2026); On Parmak davranışı değişmez.
-  const siralama = secenek.siralama !== false;
   if (!kapsayici) return;
+  if (tur === 'gys') {
+    try { localStorage.removeItem('657:canli-anonim:v1'); } catch { /* depolama kapalı */ }
+  }
   const listeEl = kapsayici.querySelector<HTMLElement>('[data-cs-liste]');
   const durumEl = kapsayici.querySelector<HTMLElement>('[data-cs-durum]');
   const adminForm = kapsayici.querySelector<HTMLFormElement>('[data-cs-admin-form]');
@@ -72,36 +65,36 @@ export function canliSinavBagla(
   if (!listeEl) return;
 
   async function yukle() {
-    if (durumEl) durumEl.textContent = siralama ? 'Canlı sınavlar ve sıralama yükleniyor…' : 'Canlı sınavlar yükleniyor…';
+    if (durumEl) durumEl.textContent = tur === 'klavye' ? 'Canlı sınavlar ve sıralama yükleniyor…' : 'Etkinlik takvimi yükleniyor…';
     try {
       const r = await fetch(`${API_BASE}?tur=${tur}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = (await r.json()) as { sinavlar: CanliSinavKayit[] };
-      ciz(data.sinavlar || []);
-      if (durumEl) durumEl.textContent = `${data.sinavlar?.length ?? 0} zamanlı sınav listelendi.`;
+      const etkinlikler = (data.sinavlar ?? []).filter((s) => s.tur === tur);
+      ciz(etkinlikler);
+      if (durumEl) durumEl.textContent = `${etkinlikler.length} ${tur === 'gys' ? 'çalışma etkinliği' : 'zamanlı sınav'} listelendi.`;
     } catch {
-      if (durumEl) durumEl.textContent = 'Canlı sınav servisine şu an ulaşılamıyor; birazdan tekrar deneyin.';
+      if (durumEl) durumEl.textContent = tur === 'gys' ? 'Etkinlik takvimine şu an ulaşılamıyor.' : 'Canlı sınav servisine şu an ulaşılamıyor; birazdan tekrar deneyin.';
     }
   }
 
   function ciz(sinavlar: CanliSinavKayit[]) {
     if (!sinavlar.length) {
-      listeEl!.innerHTML = '<p class="cs-bos">Henüz planlanmış canlı sınav bulunmuyor.</p>';
+      listeEl!.innerHTML = `<p class="cs-bos">${tur === 'gys' ? 'Henüz planlanmış çalışma etkinliği yok.' : 'Henüz planlanmış canlı sınav bulunmuyor.'}</p>`;
       return;
     }
     listeEl!.innerHTML = sinavlar
       .map((s) => {
         const rozet =
           s.durum === 'aktif'
-            ? '<span class="cs-rozet cs-rozet--aktif">● Sınav Aktif</span>'
+            ? `<span class="cs-rozet cs-rozet--aktif">● ${s.tur === 'gys' ? 'Etkinlik sürüyor' : 'Sınav aktif'}</span>`
             : s.durum === 'yaklasan'
               ? '<span class="cs-rozet cs-rozet--yaklasan">⏳ Yaklaşan</span>'
               : '<span class="cs-rozet cs-rozet--bitti">✓ Sona Erdi</span>';
-        const skorEtiket = tur === 'klavye' ? 'Net Kelime' : 'Puan';
-        const tablo = !siralama
-          ? anonimDagilim(s, skorEtiket)
+        const tablo = s.tur === 'gys'
+          ? topluDagilim(s)
           : s.liderlik.length
-          ? `<div class="cs-tablo-sar"><table class="cs-tablo"><thead><tr><th>#</th><th>Rumuz</th><th>${skorEtiket}</th><th>Doğru / Yanlış</th><th>Detay</th></tr></thead><tbody>${s.liderlik
+          ? `<div class="cs-tablo-sar"><table class="cs-tablo"><thead><tr><th>#</th><th>Rumuz</th><th>Net Kelime</th><th>Doğru / Yanlış</th><th>Detay</th></tr></thead><tbody>${s.liderlik
               .slice(0, 20)
               .map(
                 (l) =>
@@ -110,17 +103,17 @@ export function canliSinavBagla(
               .join('')}</tbody></table></div>`
           : '<p class="cs-bos">İlk skoru gönderen siz olun!</p>';
         const gonderFormu =
-          s.durum === 'aktif'
+          s.tur === 'klavye' && s.durum === 'aktif'
             ? `<form class="cs-gonder-form" data-cs-sonuc-form="${esc(s.id)}">
-                 ${siralama ? '<input type="text" name="rumuz" required minlength="2" maxlength="32" placeholder="Adınız veya rumuzunuz (ör. Katip_34)" />' : ''}
-                 <button type="submit" class="btn btn--kucuk">${siralama ? 'Güncel Skorumu Sıralamaya Gönder' : 'Sonucumu anonim gönder'}</button>
+                 <label>Rumuz <input type="text" name="rumuz" required minlength="2" maxlength="32" placeholder="Örn. Katip_34" /></label>
+                 <button type="submit" class="btn btn--kucuk">Güncel Skorumu Sıralamaya Gönder</button>
                  <span class="cs-form-not" data-cs-form-not></span>
                </form>`
             : '';
         return `<article class="cs-kart">
           <div class="cs-kart__ust">
             <div>${rozet}<h3>${esc(s.baslik)}</h3></div>
-            <span class="cs-katilim num">${s.katilimci} katılımcı</span>
+            ${s.tur === 'klavye' ? `<span class="cs-katilim num">${s.katilimci} katılımcı</span>` : ''}
           </div>
           ${s.aciklama ? `<p class="cs-aciklama">${esc(s.aciklama)}</p>` : ''}
           <p class="cs-zaman"><strong>Zaman aralığı:</strong> ${tarihBicim(s.baslangic)} – ${tarihBicim(s.bitis)}</p>
@@ -135,12 +128,10 @@ export function canliSinavBagla(
         ev.preventDefault();
         const notEl = f.querySelector<HTMLElement>('[data-cs-form-not]');
         const sinavId = f.dataset.csSonucForm!;
-        const rumuz = siralama ? ((new FormData(f).get('rumuz') as string) || '').trim() : anonimRumuz();
-        const skorVeri = sonucAl();
+        const rumuz = String(new FormData(f).get('rumuz') ?? '').trim();
+        const skorVeri = sonucAl?.();
         if (!skorVeri) {
-          if (notEl) notEl.textContent = tur === 'klavye'
-            ? 'Önce en az 1 klavye denemesi tamamlayın.'
-            : 'Önce en az 1 soru çözün.';
+          if (notEl) notEl.textContent = 'Önce en az 1 klavye denemesi tamamlayın.';
           return;
         }
         if (notEl) notEl.textContent = 'Gönderiliyor…';
@@ -155,7 +146,7 @@ export function canliSinavBagla(
             if (notEl) notEl.textContent = j.error || 'Skor gönderilemedi.';
             return;
           }
-          if (notEl) notEl.textContent = siralama ? 'Skorunuz canlı sıralamaya kaydedildi!' : 'Sonucun anonim olarak kaydedildi.';
+          if (notEl) notEl.textContent = 'Skorunuz canlı sıralamaya kaydedildi!';
           void yukle();
         } catch {
           if (notEl) notEl.textContent = 'Bağlantı hatası; tekrar deneyin.';
@@ -200,5 +191,6 @@ export function canliSinavBagla(
     }
   });
 
-  void yukle();
+  if (tur === 'klavye') void yukle();
+  return yukle;
 }

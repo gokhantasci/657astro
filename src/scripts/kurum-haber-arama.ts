@@ -21,7 +21,7 @@ if (kok) {
       const tum = await yukle();
       if (normalize(girdi.value.trim()) !== q) return;
       const terimler = q.split(/\s+/);
-      const uygun = tum.filter(k => (!kaynak || (kaynak === 'Personel' ? (k[0] === 'Personel' || k[6] === 1) : k[0] === kaynak)) && terimler.every(t => k.arama.includes(t)));
+      const uygun = tum.filter(k => (!kaynak || (kaynak === 'Personel' ? (k[0] === 'Personel' || k[6] === 1) : kaynak === 'X' ? (k[0] === 'X' || k[0].startsWith('X · ')) : k[0] === kaynak)) && terimler.every(t => k.arama.includes(t)));
       gizlenecek.forEach(e => { e.hidden = true; });
       sonucEl.hidden = false;
       durum.textContent = uygun.length ? `${uygun.length.toLocaleString('tr-TR')} sonuç${uygun.length > 100 ? ' (ilk 100 gösteriliyor)' : ''}` : 'Eşleşen haber bulunamadı.';
@@ -29,6 +29,15 @@ if (kok) {
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = k[3]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        if (k[0].startsWith('X · ')) {
+          a.setAttribute('interestfor', 'tweet-onizleme');
+          a.setAttribute('aria-describedby', 'tweet-onizleme');
+          a.dataset.tweetKart = '';
+          a.dataset.tweetKaynak = k[0];
+          a.dataset.tweetKurum = k[4];
+          a.dataset.tweetTarih = gun(k[1]);
+          a.dataset.tweetBaslik = k[2];
+        }
         const meta = document.createElement('span'); meta.className = 'news__meta';
         const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = k[0];
         meta.append(chip);

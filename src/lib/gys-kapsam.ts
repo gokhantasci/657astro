@@ -57,7 +57,7 @@ export function dugumIstatistikHesapla(
   }
   const toplamCevap = dogru + yanlis;
   return {
-    toplamSoru: havuzMuhtemelSoruSayisi(sorular, 'klasik'),
+    toplamSoru: sorular.length,
     cozulen,
     dogru,
     yanlis,
@@ -74,7 +74,7 @@ function altOzetUret(
   const st = dugumIstatistikHesapla(sorular, gecmis);
   return {
     dugum,
-    soruSayisi: havuzMuhtemelSoruSayisi(sorular, 'klasik'),
+    soruSayisi: sorular.length,
     cozulen: st.cozulen,
     dogru: st.dogru,
     isabet: st.isabet,

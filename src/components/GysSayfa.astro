@@ -10,8 +10,8 @@ import mufredat from '../data/gys-mufredat.json';
 import agac from '../data/gys-agac.json';
 import konular from '../data/gys-konular.json';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
+import resmiKitapciklar from '../data/gys-resmi-kitapciklar.json';
 import { GYS_MARKA, gysAltNav, gysNav, gysSorular, gysUrl } from '../lib/gys-yayin';
-import { gysHavuzYolu } from '../lib/gys-havuz-yayini';
 import { gysAgacYolu, gysBelgeYolu } from '../lib/gys-gomulu-veri';
 import { agaciDogrula } from '../lib/gys-kategori';
 import type { GysAgacDugum } from '../lib/gys-motor';
@@ -27,6 +27,8 @@ if (agacHatalari.length) throw new Error(`gys-agac.json geçersiz:\n${agacHatala
 
 const gysAnahtarlari = hizmetAnahtarKelimeleri('gys');
 const mulakatSoruSayisi = mulakatTestSorulari.length.toLocaleString('tr-TR');
+const icra2026 = resmiKitapciklar.find((oturum) => oturum.tarih === '2026-12-05' && oturum.kurum === 'ÖSYM');
+const icraTakvimi = icra2026?.adayTakvimi;
 
 type Panel = 'sinav' | 'mulakat' | 'canli' | 'performans' | 'hatalar' | 'kitapcik' | 'ekle' | 'takvim';
 interface Props {
@@ -57,10 +59,10 @@ const sayfa: Record<string, { title: string; description: string; h1: string; al
     alt: 'Rastgele üç soru çek ya da konu adıyla ara.',
   },
   canli: {
-    title: 'Canlı GYS Deneme Sınavları | 657.com.tr | GYS',
-    description: 'Zamanlı canlı görevde yükselme deneme sınavları; sonuçlar anonim dağılım olarak gösterilir.',
-    h1: 'Canlı deneme sınavları',
-    alt: 'Planlanan sınavlara katıl, sonucunu anonim olarak gönder.',
+    title: 'GYS Çalışma Etkinlikleri | 657.com.tr | GYS',
+    description: 'Planlanan GYS çalışma etkinliklerinin tarihleri ve bu tarayıcıya ait kişisel çalışma özeti.',
+    h1: 'Çalışma etkinlikleri',
+    alt: 'Etkinlik tarihlerini ve kişisel çalışma özetini gör.',
   },
   performans: {
     title: 'GYS Çalışma Performansım | 657.com.tr | GYS',
@@ -142,8 +144,7 @@ const jsonLd = [
     <span class="gys-secim-btn__ad" data-gys-secim-ad>Sınav seç</span><span aria-hidden="true"> ▾</span>
   </button>
 
-  <link slot="preload" rel="preload" as="fetch" type="application/json" crossorigin="anonymous" href={gysHavuzYolu} />
-  <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={baslangic} data-gys-sorular-url={gysHavuzYolu} data-mul-unvan={seciliMulakatUnvani?.id} data-mul-unvan-ad={seciliMulakatUnvani?.ad}>
+  <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={baslangic} data-mul-unvan={seciliMulakatUnvani?.id} data-mul-unvan-ad={seciliMulakatUnvani?.ad}>
     <script id="gys-mufredat-veri" type="application/json" set:html={JSON.stringify(mufredat)}></script>
     <script id="gys-agac-veri" type="application/json" data-kaynak={gysAgacYolu} is:inline></script>
     <script id="gys-konular-veri" type="application/json" set:html={JSON.stringify(konular)}></script>
@@ -157,6 +158,7 @@ const jsonLd = [
     <p class="gys-bant" data-gys-cevrimdisi role="status" hidden>
       Çevrimdışısın. Sorular ve mevzuat son açılıştaki kopyadan gösteriliyor ve güncel olmayabilir; resmî metni çevrim içiyken mevzuat.gov.tr bağlantısından kontrol et.
     </p>
+    <p class="gys-bant" data-gys-depo-durum role="status" hidden></p>
     <p class="gys-bant gys-bant--bilgi" data-gys-guncelleme role="status" hidden>
       Uygulamanın yeni sürümü hazır. <button type="button" class="gys-metin-btn" data-gys-yenile>Yenile</button>
     </p>
@@ -225,7 +227,7 @@ const jsonLd = [
         <div class="gys-kutu__bas"><h2 id="gys-diger-deneme">Diğer sınav biçimleri</h2></div>
         <div class="gys-karolar">
           <button type="button" class="gys-karo" data-gys-yaris-60><span class="gys-ikon">60</span><span><b>60 saniye yarışı</b><small>15 soru · soru başına 60 sn · doğru +10, yanlış −3</small></span></button>
-          <a class="gys-karo" href="/canli-sinav/" data-gys-git="canli"><span class="gys-ikon gys-ikon--deneme">◉</span><span><b>Canlı deneme sınavları</b><small>Planlanan zamanlı sınavlar</small></span></a>
+          <a class="gys-karo" href="/canli-sinav/" data-gys-git="canli"><span class="gys-ikon gys-ikon--deneme">◉</span><span><b>Çalışma etkinlikleri</b><small>Planlanan çalışma tarihleri</small></span></a>
         </div>
       </section>
     </div>
@@ -260,7 +262,18 @@ const jsonLd = [
     <!-- GELİŞİM (PERFORMANS) -->
     <div class="gys-panel" id="gys-performans" data-gys-panel="performans" hidden={baslangic !== 'performans'}>
       <header class="gys-bas"><div>{baslangic === 'performans' ? <h1>{sayfa.performans.h1}</h1> : <h2 class="gys-gorunum-baslik">Gelişimim</h2>}<p class="gys-bas__yol" data-gys-perf-yol>Veriler yalnız bu tarayıcıda, seçili sınav için tutulur.</p></div></header>
+      {icra2026 && icraTakvimi && (
+        <aside class="gys-kutu" aria-labelledby="gys-icra-2026-duyuru">
+          <div class="gys-kutu__bas"><h2 id="gys-icra-2026-duyuru">2026-İcra · ÖSYM aday duyurusu</h2></div>
+          <p>Tam kitapçık için <a href={icraTakvimi.ais}>ÖSYM AİS</a> üzerinden ilan edilen aday erişim bitişi <time datetime={icraTakvimi.erisimBitisi}>15 Aralık 2026, 23.59</time> (Türkiye saati). <a href={icra2026.duyuru}>Herkese açık %10 kitapçık ve cevap anahtarı</a> ÖSYM duyurusunda yer alıyor.</p>
+          <p><a href={icraTakvimi.takvim}>ÖSYM takviminde</a> sonuç açıklama tarihi <time datetime={icraTakvimi.sonucPlani}>25 Aralık 2026</time> olarak planlanıyor.</p>
+        </aside>
+      )}
       <div data-gys-perf-ozet></div>
+      <section class="gys-kart gys-kart__ic" aria-labelledby="gys-olcum-baslik">
+        <h2 id="gys-olcum-baslik">İlk cevap ve tekrar</h2>
+        <div data-gys-perf-ogrenme></div>
+      </section>
       <section class="gys-kutu" aria-labelledby="gys-perf-grafik-baslik">
         <div class="gys-kutu__bas"><h2 id="gys-perf-grafik-baslik">Son 14 gün</h2></div>
         <div data-gys-perf-grafik></div>
@@ -340,6 +353,7 @@ const jsonLd = [
           <label><span>Açıklama</span><textarea rows="3" required minlength="10" maxlength="1500" data-gys-ekle-aciklama placeholder="Doğru cevabı dayandığı hükümle açıklayın. Varsa istisnayı belirtin."></textarea></label>
         </div>
         <GysSoruHazirlamaRehberi />
+        <p class="gys-ipucu">Soruya kişisel bilgi eklemeyin. Gönderilen metni editör inceler. Onaylanan soru ve açıklama Soru Bankası’nda yayımlanabilir.</p>
         <div class="gys-form__eylem">
           <button type="button" class="btn btn--quiet" data-gys-ekle-yerel>Kendi listeme ekle</button>
           <button type="submit" class="btn">Onaya gönder</button>
@@ -457,22 +471,35 @@ const jsonLd = [
     <!-- CANLI SINAV -->
     <section class="gys-panel gys-kutu" id="gys-canli-sinav" data-gys-panel="canli" data-gys-canli-root hidden={baslangic !== 'canli'}>
       <div class="gys-kutu__bas">
-        {baslangic === 'canli' ? <h1>{sayfa.canli.h1}</h1> : <h2>Planlanan sınavlar</h2>}
-        <span class="gys-etiket" data-cs-durum>Yükleniyor…</span>
+        {baslangic === 'canli' ? <h1>{sayfa.canli.h1}</h1> : <h2>{sayfa.canli.h1}</h2>}
+        <span class="gys-etiket" data-cs-durum role="status">Yükleniyor…</span>
       </div>
-      <p class="gys-ipucu">Sonuçlar anonimdir; kişisel sıralama gösterilmez. Gönderilen sonuç seçili sınavdaki çalışma özetindir.</p>
+      <section aria-labelledby="gys-calismam-ozet-baslik" data-gys-canli-yerel>
+        <h2 id="gys-calismam-ozet-baslik">Kişisel çalışma özeti</h2>
+        <p>Seçili sınavın bu tarayıcıya kaydedilmiş önceki çalışmaları.</p>
+        <p data-gys-canli-ozet-secim></p>
+        <p data-gys-canli-ozet-bos>Bu sınav için henüz çalışma kaydı yok.</p>
+        <dl class="cs-dagilim" data-gys-canli-ozet-sayilar hidden>
+          <div><dt>Çözülen</dt><dd class="num" data-gys-canli-ozet-cozum></dd></div>
+          <div><dt>Doğru</dt><dd class="num" data-gys-canli-ozet-dogru></dd></div>
+          <div><dt>Yanlış</dt><dd class="num" data-gys-canli-ozet-yanlis></dd></div>
+        </dl>
+        <p data-gys-canli-son-deneme hidden></p>
+        <a href="/performans/">Kişisel gelişimimi aç</a>
+      </section>
+      <h2>Etkinlik takvimi</h2>
       <div class="cs-liste" data-cs-liste></div>
       <details class="cs-admin-kutu">
-        <summary>Yönetici: yeni canlı sınav planla</summary>
+        <summary>Yönetici etkinlik planı</summary>
         <form class="gys-form" data-cs-admin-form>
           <div class="gys-form__satir">
             <label><span>Yönetici anahtarı</span><input type="password" name="adminKey" required autocomplete="current-password" /></label>
-            <label><span>Sınav başlığı</span><input type="text" name="baslik" required minlength="5" placeholder="Örn. Kasım 2026 yazı işleri canlı deneme" /></label>
+            <label><span>Etkinlik başlığı</span><input type="text" name="baslik" required minlength="5" maxlength="140" /></label>
             <label><span>Başlangıç</span><input type="datetime-local" name="baslangic" required /></label>
             <label><span>Bitiş</span><input type="datetime-local" name="bitis" required /></label>
           </div>
-          <label><span>Açıklama</span><input type="text" name="aciklama" placeholder="Örn. 80 soru, 100 dakika" /></label>
-          <input type="hidden" name="kriter" value="GYS Canlı Deneme" />
+          <label><span>Açıklama</span><input type="text" name="aciklama" maxlength="400" /></label>
+          <input type="hidden" name="kriter" value="GYS çalışma etkinliği" />
           <div class="gys-form__eylem">
             <button type="submit" class="btn btn--kucuk">Yayınla</button>
             <span class="gys-durum" data-cs-admin-mesaj></span>
@@ -508,13 +535,13 @@ const jsonLd = [
                   <option value="otomatik">Otomatik (doğru cevapta 3 sn)</option>
                 </select>
               </label>
-              <div class="gys-alan"><span>Görünüm</span><button type="button" class="btn btn--quiet btn--kucuk" data-gys-tema-odak>Açık / koyu tema</button></div>
+              <div class="gys-alan"><span>Görünüm</span><button type="button" class="btn btn--quiet btn--kucuk" data-gys-tema-odak>Açık / Koyu / Nord</button></div>
             </div>
           </div>
         </div>
       </div>
       <div class="gys-ilerleme-ray" aria-hidden="true"><div class="gys-ilerleme-dolgu" data-gys-ilerleme-dolgu style="width:0%"></div></div>
-      <div class="gys-odak__govde" aria-live="polite">
+      <div class="gys-odak__govde">
         <div class="gys-topluluk-uyari" data-gys-topluluk-uyari hidden>
           <strong>Topluluk sorusu:</strong> Bu soruyu bir kullanıcı ekledi, henüz onaylanmadı. Cevapladıktan sonra oy verebilirsin.
         </div>
@@ -522,8 +549,9 @@ const jsonLd = [
           <span class="gys-ust-etiket"><span data-gys-rozet></span> · <span data-gys-sira>Soru 1 / 20</span></span>
           <button type="button" class="gys-metin-btn gys-soru-ust__kaydet" data-gys-kaydet aria-pressed="false">Soruyu kaydet</button>
         </div>
-        <p class="gys-soru-metin" data-gys-soru-metin></p>
-        <div class="gys-siklar" data-gys-siklar></div>
+        <h2 class="gys-soru-metin" id="gys-aktif-soru" data-gys-soru-metin tabindex="-1"></h2>
+        <div class="gys-siklar" data-gys-siklar role="group" aria-labelledby="gys-aktif-soru"></div>
+        <p class="visually-hidden" data-gys-yanit-durum role="status"></p>
         <div class="gys-aciklama" data-gys-aciklama hidden></div>
         <div class="gys-oyla-bar" data-gys-oyla-bar hidden>
           <strong>Bu soru resmî havuza eklensin mi?</strong>
@@ -544,6 +572,7 @@ const jsonLd = [
             <span data-gys-bildir-baslik>Hata açıklaması (en az 10 karakter)</span>
             <textarea rows="2" required minlength="10" maxlength="1000" data-gys-bildir-metin placeholder="Madde numarası, hatalı şık veya kaynak"></textarea>
           </label>
+          <p class="gys-ipucu">Bildirime kişisel bilgi eklemeyin. Bildirim kodunu saklayın.</p>
           <div class="gys-form__eylem">
             <button type="submit" class="btn btn--kucuk">Gönder</button>
             <button type="button" class="btn btn--quiet btn--kucuk" data-gys-bildir-iptal>Vazgeç</button>
@@ -574,9 +603,15 @@ const jsonLd = [
           <span class="gys-etiket" data-gys-deneme-ders></span>
           <button type="button" class="gys-metin-btn gys-soru-ust__kaydet" data-gys-deneme-isaret aria-pressed="false">Soruyu işaretle</button>
         </div>
-        <p class="gys-soru-metin" data-gys-deneme-metin></p>
-        <div class="gys-siklar" data-gys-deneme-siklar></div>
+        <h2 class="gys-soru-metin" id="gys-aktif-deneme-soru" data-gys-deneme-metin tabindex="-1"></h2>
+        <p class="visually-hidden" data-gys-deneme-sure-uyari role="status"></p>
+        <div class="gys-siklar" data-gys-deneme-siklar role="group" aria-labelledby="gys-aktif-deneme-soru"></div>
         <button type="button" class="gys-metin-btn" data-gys-deneme-temizle hidden>Cevabı temizle</button>
+        <div class="gys-odak__alt">
+          <button type="button" class="btn btn--quiet" data-gys-deneme-onceki>← Önceki</button>
+          <button type="button" class="btn" data-gys-deneme-sonraki>Sonraki →</button>
+          <button type="button" class="btn btn--quiet" data-gys-deneme-bitir>Sınavı bitir</button>
+        </div>
         <div class="gys-onay" data-gys-deneme-onay hidden></div>
         <details class="gys-harita-kutu" open>
           <summary>Soru haritası · <span data-gys-deneme-harita-ozet></span></summary>
@@ -584,21 +619,16 @@ const jsonLd = [
         </details>
         <p class="gys-kisayol-not">Kısayollar: <kbd>A–E</kbd> ya da <kbd>1–5</kbd> şık · <kbd>←</kbd> <kbd>→</kbd> soru · <kbd>M</kbd> işaretle</p>
       </div>
-      <div class="gys-odak__alt">
-        <button type="button" class="btn btn--quiet" data-gys-deneme-onceki>← Önceki</button>
-        <button type="button" class="btn" data-gys-deneme-sonraki>Sonraki →</button>
-        <button type="button" class="btn btn--quiet" data-gys-deneme-bitir>Sınavı bitir</button>
-      </div>
     </section>
-    <section class="gys-odak" data-gys-deneme-sonuc hidden aria-live="polite"></section>
+    <section class="gys-odak" data-gys-deneme-sonuc hidden></section>
 
     <!-- ODAK: OKUMA (kart, not, şifre, özet) -->
     <section class="gys-odak gys-okuma" data-gys-okuma hidden aria-label="Okuma ekranı"></section>
 
     <!-- SINAV SEÇİM SİHİRBAZI -->
-    <div class="gys-modal" data-gys-sihirbaz hidden>
-      <section class="gys-sihirbaz" role="dialog" aria-modal="true" aria-labelledby="gys-sihirbaz-baslik" data-gys-sihirbaz-ic></section>
-    </div>
+    <dialog class="gys-sihirbaz-pencere" data-gys-sihirbaz aria-labelledby="gys-sihirbaz-baslik">
+      <div class="gys-sihirbaz" data-gys-sihirbaz-ic></div>
+    </dialog>
     <!-- RESMÎ MEVZUAT MADDESİ ÇEKMECESİ -->
     <div class="gys-modal" data-gys-madde-modal hidden>
       <section class="gys-sihirbaz gys-madde-kutu" role="dialog" aria-modal="true" aria-labelledby="gys-madde-baslik" data-gys-madde-ic></section>

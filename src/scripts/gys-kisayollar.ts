@@ -4,7 +4,7 @@
   if (document.documentElement.dataset.subTema !== 'gys') return;
 
   const modal = document.getElementById('gys-kisayol-modal') as HTMLDialogElement | null;
-  const openBtn = document.querySelector<HTMLButtonElement>('[data-op-kisayol-btn]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-gys-kisayol-btn], [data-op-kisayol-btn]');
   const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-op-kisayol-kapat]');
 
   let toastEl: HTMLDivElement | null = null;

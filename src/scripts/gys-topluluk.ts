@@ -18,6 +18,7 @@ export interface GenelOran {
 }
 
 const onbellek = new Map<string, SikDagilimi>();
+const bekleyen = new Map<string, string>();
 
 function ilkSet(): Set<string> {
   try {
@@ -33,28 +34,25 @@ export function ilkCevapGonderildiMi(soruId: string): boolean {
 }
 
 /** Bu tarayıcıdan verilen ilk cevabı bir kez gönderir; sonraki cevaplar topluluk dağılımını etkilemez. */
-export async function ilkCevapGonder(soruId: string, gosterilen: string[], secilen: string[], dogru: boolean): Promise<SikDagilimi | null> {
-  const set = ilkSet();
-  if (set.has(soruId)) return dagilimGetir(soruId);
-  set.add(soruId);
-  try {
-    localStorage.setItem(ILK_KEY, JSON.stringify([...set]));
-  } catch {
-    /* geç */
-  }
+export async function ilkCevapGonder(soruId: string, gosterilen: string[], secilen: string[], dogru: boolean, surum: string): Promise<SikDagilimi | null> {
+  if (ilkSet().has(soruId)) return dagilimGetir(soruId);
   const g = [...new Set(gosterilen.map(sikKimligi))];
   const s = [...new Set(secilen.map(sikKimligi))].filter((x) => g.includes(x));
+  const istekId = bekleyen.get(soruId) ?? crypto.randomUUID();
+  bekleyen.set(soruId, istekId);
   try {
     const r = await fetch(SIK_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ istekId: crypto.randomUUID(), soruId, gosterilen: g, secilen: s, dogru }),
+      body: JSON.stringify({ istekId, soruId, gosterilen: g, secilen: s, dogru, surum }),
       keepalive: true,
       signal: AbortSignal.timeout(5000),
     });
     if (!r.ok) return null;
     const d = (await r.json()) as SikDagilimi;
     onbellek.set(soruId, d);
+    bekleyen.delete(soruId);
+    try { localStorage.setItem(ILK_KEY, JSON.stringify([...ilkSet().add(soruId)])); } catch { /* Yerel ilk cevap kaydı isteğe bağlıdır. */ }
     return d;
   } catch {
     return null;

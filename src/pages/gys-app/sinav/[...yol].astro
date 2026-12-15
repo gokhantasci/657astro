@@ -101,15 +101,14 @@ const jsonLd = anaSayfa ? [
             const altVar = (kategori.cocuklar?.length ?? 0) > 0;
             const altSorular = dugumSorulari(kategori, gysSorular);
             const adet = altSorular.length;
-            const altMuhtemel = havuzMuhtemelSoruSayisi(altSorular, 'klasik');
             const sayfaVar = sayfaYollari.has(path + kategori.id + '/');
             const hedef = sayfaVar ? path + kategori.id + '/' : `${calismaKoku}?secim=${encodeURIComponent(kategori.id)}&baslat=1`;
             return (
               <a class="gys-bag-kart gys-kategori-bag" href={hedef}>
                 <div class="gys-kategori-bag__metin">
-                  <strong>{konuAdi(kategori.ad)} {altMuhtemel > 0 && <span class="gys-ana-konu-kart__havuz num">({altMuhtemel.toLocaleString('tr-TR')} soru)</span>}</strong>
-                  <small>{altMuhtemel > 0
-                    ? `${adet.toLocaleString('tr-TR')} kaynak · 1 doğru + 4 yanlış ile ${altMuhtemel.toLocaleString('tr-TR')} soru`
+                  <strong>{konuAdi(kategori.ad)}</strong>
+                  <small>{adet > 0
+                    ? `${adet.toLocaleString('tr-TR')} özgün soru · 5 şıklı & 2 şıklı çalışma`
                     : 'Henüz soru eklenmedi'}</small>
                   {adet > 0 && <span class="gys-alt-ist" data-gys-alt-ids={JSON.stringify(altSorular.map((s) => s.id))} hidden></span>}
                 </div>
@@ -131,13 +130,13 @@ const jsonLd = anaSayfa ? [
         <section class="gys-kart gys-kart__ic" aria-labelledby="sinav-baslat">
           <div class="gys-kart__bas">
             <h2 id="sinav-baslat">Sınavı başlat</h2>
-            <p class="num">({toplamMuhtemel.toLocaleString('tr-TR')} soru)</p>
+            <p class="num">({sorular.length.toLocaleString('tr-TR')} soru)</p>
           </div>
-          {toplamMuhtemel > 0 ? (
+          {sorular.length > 0 ? (
             <div style="display:grid;gap:var(--space-sm);">
-              <p>{tamAd} sınav havuzundaki {toplamMuhtemel.toLocaleString('tr-TR')} sorudan doğrudan test çözmeye başlayabilirsiniz.</p>
+              <p>{tamAd} sınav havuzundaki {sorular.length.toLocaleString('tr-TR')} sorudan doğrudan test çözmeye başlayabilirsiniz.</p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <a class="btn" href={`${calismaYolu}&baslat=1`}>Sınavı başlat ({toplamMuhtemel.toLocaleString('tr-TR')} soru)</a>
+                <a class="btn" href={`${calismaYolu}&baslat=1`}>Sınavı başlat ({sorular.length.toLocaleString('tr-TR')} soru)</a>
               </div>
             </div>
           ) : <p>Bu sınava henüz soru eklenmedi.</p>}
@@ -184,12 +183,13 @@ const jsonLd = anaSayfa ? [
         dugumId={d.id}
         ad={h1}
         yol={iz.slice(1).map((x) => konuAdi(x.ad)).join(' › ')}
-        bolumler={[...bolumler]}
+        bolumler={[...new Set([...bolumler, ...(d.belgeBolumleri ?? [])])]}
         genelKonu={Boolean((d as { genelKonu?: boolean }).genelKonu)}
         sorular={sorular}
         mevzuatKapsami={mevzuatKapsami}
         sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : d.soruKotasi}
         sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
+        denemeDugumu={anaSayfa ? sinav : undefined}
         kapak={{
           soruKotasi: anaSayfa ? sinav.sinavSoruSayisi : d.soruKotasi,
           toplamSoru: sinav.sinavSoruSayisi,

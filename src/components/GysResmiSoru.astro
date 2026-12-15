@@ -1,0 +1,56 @@
+---
+import GysIcerik from './GysIcerik.astro';
+import { soruMetniHtml } from '../lib/gys-soru-bicim';
+import type { ResmiArsivSorusu } from '../lib/gys-resmi-arsiv';
+import { soruYolu } from '../lib/gys-yayin';
+
+interface Props {
+  soru: ResmiArsivSorusu;
+  onceki?: ResmiArsivSorusu;
+  sonraki?: ResmiArsivSorusu;
+}
+
+const { soru, onceki, sonraki } = Astro.props;
+const baslik = `${soru.unvan} · ${soru.formlar[0].no}. soru`;
+const pdfYolu = (url: string, sayfa?: number) => sayfa ? `${url}#page=${sayfa}` : url;
+---
+<GysIcerik title={`${baslik} | Resmî GYS arşivi`} description="ÖDSGM kitapçığı, yayımlanan cevap anahtarı ve doğrulama durumu." path={soruYolu(soru.id)} h1={baslik} giris="Resmî kitapçık arşivi" iz={[{ ad: 'Resmî kitapçıklar', yol: '/sorular/#resmi-kitapciklar' }]}>
+  <article class="gys-kart gys-kart__ic" data-gys-resmi-kayit={soru.id}>
+    <dl class="gys-olgular">
+      <div><dt>Kurum</dt><dd>{soru.kurum} / MEB ÖDSGM</dd></div>
+      <div><dt>Sınav</dt><dd><time datetime={soru.tarih}>{soru.tarih.split('-').reverse().join('.')}</time> · {soru.tur} · {soru.grup}. grup</dd></div>
+      <div><dt>Unvan</dt><dd>{soru.unvan}</dd></div>
+    </dl>
+    {soru.durum === 'iptal' ? (
+      <p data-gys-arsiv-durum="iptal">Soru, yayımlanan cevap anahtarında iptal olarak işaretlenmiş. Bu kayıt arşiv bilgisi olarak gösterilir.</p>
+    ) : (
+      <>
+        <p data-gys-arsiv-durum={soru.durum}>{soru.durum === 'dogrulandi' ? 'Soru ve seçenek sırası kitapçıkla doğrulandı.' : 'Soru veya seçenek sırası incelemede. Özgün metne resmî PDF’den ulaşabilirsiniz.'}</p>
+        <p>İlk yayımlanan anahtar esas alınır. Kesinleşmiş itiraz sonucu teyit edilmedi.</p>
+      </>
+    )}
+    {soru.soru && <p class="gys-soru-metin" set:html={soruMetniHtml(soru.soru)} />}
+    <h2>Kitapçıklar ve cevap anahtarı</h2>
+    {soru.formlar.map((form) => (
+      <section data-gys-arsiv-form={form.kitapcik}>
+        <h3>{form.kitapcik} kitapçığı · {form.no}. soru</h3>
+        <p><a href={pdfYolu(form.url, form.sayfa)}>Resmî PDF{form.sayfa ? ` · sayfa ${form.sayfa}` : ''}</a></p>
+        {form.siklar.length > 0 && (
+          <ol class="gys-statik-siklar" role="list">
+            {form.siklar.map((sik) => <li data-gys-sik-id={sik.id}><strong>{sik.harf}</strong><span>{sik.metin}</span></li>)}
+          </ol>
+        )}
+        {form.ilkAnahtar && <p>İlk yayımlanan cevap anahtarı: <strong data-gys-arsiv-anahtar>{form.ilkAnahtar === 'iptal' ? 'İptal' : form.ilkAnahtar}</strong></p>}
+        {form.belgeSha256 && <details><summary>Belge doğrulama bilgisi</summary><p>SHA-256 <code style="overflow-wrap:anywhere">{form.belgeSha256}</code></p></details>}
+      </section>
+    ))}
+    {soru.duyuru && <p><a href={soru.duyuru}>ÖDSGM duyurusu</a></p>}
+    {soru.calismaId && <p><a href={soruYolu(soru.calismaId)}>Çalışma varyantını aç</a></p>}
+  </article>
+  {(onceki || sonraki) && (
+    <nav class="gys-onceki-sonraki" aria-label="Bu gruptaki diğer arşiv soruları">
+      {onceki ? <a href={soruYolu(onceki.id)}>← {onceki.formlar[0].no}. arşiv sorusu</a> : <span></span>}
+      {sonraki && <a href={soruYolu(sonraki.id)}>{sonraki.formlar[0].no}. arşiv sorusu →</a>}
+    </nav>
+  )}
+</GysIcerik>

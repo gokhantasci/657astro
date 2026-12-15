@@ -1,11 +1,13 @@
 """GYS soru bazlı genel istatistik, topluluk soru önerisi/onay oylaması ve telif/hata bildirim servisi."""
 import json
+import os
 import re
 import time
 import uuid
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from flask import request, jsonify, abort
+from pathlib import Path
+from flask import request, jsonify, abort, render_template, redirect, url_for, session
 
 SORU_ID_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{2,64}$')
 KANUN_RE = re.compile(r'^[a-z0-9-]{2,32}$')
@@ -14,7 +16,52 @@ SEVIYELER = {'kolay', 'orta', 'zor', 'akademik', 'dip'}
 SIK_RE = re.compile(r'^[0-9a-f]{8}$')
 
 
-def register_gys_metrics(app, db, limited):
+def register_gys_metrics(app, db, limited, admin):
+    manifest_path = Path(app.config.get('GYS_KAYIT_DOSYASI') or os.getenv('GYS_KAYIT_DOSYASI', '/var/lib/657-oneri/gys-servis-kayitlari.json'))
+    manifest_cache = None
+
+    def manifest():
+        nonlocal manifest_cache
+        fixture = app.config.get('GYS_KAYITLARI')
+        if fixture is not None:
+            return fixture['surum'], set(fixture['sorular']), set(fixture['bolumler'])
+        try:
+            mtime = manifest_path.stat().st_mtime_ns
+            cached = manifest_cache
+            if cached is None or cached[0] != mtime:
+                data = json.loads(manifest_path.read_text(encoding='utf-8'))
+                cached = (mtime, data['surum'], frozenset(data['sorular']), frozenset(data['bolumler']))
+                manifest_cache = cached
+            return cached[1:]
+        except (OSError, ValueError, TypeError, KeyError):
+            abort(503)
+
+    def gecerli_soru(soru_id, surum):
+        if not isinstance(soru_id, str) or not SORU_ID_RE.fullmatch(soru_id) or not isinstance(surum, str):
+            abort(400)
+        guncel_surum, sorular, _ = manifest()
+        if guncel_surum != surum:
+            abort(409)
+        if soru_id not in sorular:
+            if not soru_id.startswith('usr-'):
+                abort(404)
+            with db() as conn:
+                if not conn.execute('SELECT 1 FROM gys_community_questions WHERE id=? AND durum=?', (soru_id, 'onayli')).fetchone():
+                    abort(404)
+
+    def olay_kimligi(data):
+        try:
+            return str(uuid.UUID(data['istekId']))
+        except (KeyError, ValueError, TypeError, AttributeError):
+            abort(400)
+
+    def metin_listesi(value, asgari, azami, uzunluk=500):
+        if not isinstance(value, list) or not asgari <= len(value) <= azami:
+            abort(400)
+        if not all(isinstance(x, str) and 0 < len(x.strip()) <= uzunluk for x in value):
+            abort(400)
+        return [x.strip() for x in value]
+
     with db() as conn:
         conn.executescript(
             """CREATE TABLE IF NOT EXISTS gys_soru_stats(
@@ -46,6 +93,12 @@ def register_gys_metrics(app, db, limited):
                 created REAL NOT NULL
             );
             CREATE TABLE IF NOT EXISTS gys_vote_events(id TEXT PRIMARY KEY, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS gys_submit_events(id TEXT PRIMARY KEY, soru_id TEXT NOT NULL, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS gys_moderasyon(
+                id INTEGER PRIMARY KEY, soru_id TEXT NOT NULL, karar TEXT NOT NULL,
+                inceleyici TEXT NOT NULL, gerekce TEXT NOT NULL, created REAL NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS gys_schema_migrations(id TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS gys_sik_stats(
                 soru_id TEXT NOT NULL,
                 sik TEXT NOT NULL,
@@ -67,6 +120,24 @@ def register_gys_metrics(app, db, limited):
                 created REAL NOT NULL
             );"""
         )
+        if conn.execute("INSERT OR IGNORE INTO gys_schema_migrations VALUES ('editoryal-onay-v1')").rowcount:
+            # Önceki otomatik kararları editörün yeniden incelemesine sun.
+            conn.execute("UPDATE gys_community_questions SET durum='bekliyor' WHERE durum IN ('onayli','reddedildi')")
+
+    def saklama_temizle(conn, now):
+        conn.execute('DELETE FROM gys_reports WHERE created < ?', (now - 180 * 86400,))
+        conn.execute('DELETE FROM gys_moderasyon WHERE created < ?', (now - 365 * 86400,))
+        conn.execute('DELETE FROM gys_submit_events WHERE created < ?', (now - 7 * 86400,))
+
+    @app.cli.command('gys-saklama-temizle')
+    def gys_saklama_temizle():
+        with db() as conn:
+            now = time.time()
+            saklama_temizle(conn, now)
+            for tablo in ('gys_soru_events', 'gys_sik_events', 'gys_vote_events'):
+                conn.execute(f'DELETE FROM {tablo} WHERE created < ?', (now - 2 * 86400,))
+            conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
+                         ((datetime.now(ZoneInfo('Europe/Istanbul')).date() - timedelta(days=1)).isoformat(),))
 
     @app.route('/api/gys/soru', methods=['GET', 'POST', 'OPTIONS'])
     def gys_soru_stats():
@@ -80,18 +151,12 @@ def register_gys_metrics(app, db, limited):
             if not request.is_json:
                 abort(415)
             data = request.get_json()
-            if not isinstance(data, dict) or not set(data).issubset({'istekId', 'soruId', 'dogru'}):
+            if not isinstance(data, dict) or set(data) != {'istekId', 'soruId', 'dogru', 'surum'} or type(data['dogru']) is not bool:
                 abort(400)
-            if 'istekId' not in data or 'soruId' not in data or 'dogru' not in data:
-                abort(400)
-            try:
-                event_id = str(uuid.UUID(data['istekId']))
-            except (ValueError, TypeError, AttributeError):
-                abort(400)
-            soru_id = data.get('soruId', '')
-            if not isinstance(soru_id, str) or not SORU_ID_RE.match(soru_id):
-                abort(400)
-            dogru = bool(data.get('dogru'))
+            event_id = olay_kimligi(data)
+            soru_id = data['soruId']
+            gecerli_soru(soru_id, data['surum'])
+            dogru = data['dogru']
             limited('gys-soru', 240, 60)
             with db() as conn:
                 conn.execute('BEGIN IMMEDIATE')
@@ -114,7 +179,7 @@ def register_gys_metrics(app, db, limited):
                     conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
                                  ((bugun - timedelta(days=1)).isoformat(),))
 
-        req_id = request.args.get('soruId', '')
+        req_id = data['soruId'] if request.method == 'POST' else request.args.get('soruId', '')
         with db() as conn:
             if req_id and SORU_ID_RE.match(req_id):
                 row = conn.execute('SELECT soru_id, cozum, dogru, yanlis FROM gys_soru_stats WHERE soru_id = ?', (req_id,)).fetchone()
@@ -149,23 +214,18 @@ def register_gys_metrics(app, db, limited):
             if not request.is_json:
                 abort(415)
             data = request.get_json()
-            if not isinstance(data, dict) or set(data) != {'istekId', 'soruId', 'gosterilen', 'secilen', 'dogru'}:
+            if not isinstance(data, dict) or set(data) != {'istekId', 'soruId', 'gosterilen', 'secilen', 'dogru', 'surum'} or type(data['dogru']) is not bool:
                 abort(400)
-            try:
-                event_id = str(uuid.UUID(data['istekId']))
-            except (ValueError, TypeError, AttributeError):
-                abort(400)
+            event_id = olay_kimligi(data)
             soru_id = data['soruId']
-            gosterilen = data['gosterilen']
-            secilen = data['secilen']
-            if not isinstance(soru_id, str) or not SORU_ID_RE.match(soru_id):
+            gecerli_soru(soru_id, data['surum'])
+            gosterilen = metin_listesi(data['gosterilen'], 2, 5, 8)
+            secilen = metin_listesi(data['secilen'], 0, 5, 8)
+            if len(set(gosterilen)) != len(gosterilen) or not all(SIK_RE.fullmatch(x) for x in gosterilen):
                 abort(400)
-            if (not isinstance(gosterilen, list) or not 2 <= len(gosterilen) <= 5 or len(set(gosterilen)) != len(gosterilen)
-                    or not all(isinstance(x, str) and SIK_RE.match(x) for x in gosterilen)):
+            if len(set(secilen)) != len(secilen) or not set(secilen).issubset(gosterilen):
                 abort(400)
-            if not isinstance(secilen, list) or len(secilen) > 5 or not set(secilen).issubset(set(gosterilen)):
-                abort(400)
-            dogru = bool(data['dogru'])
+            dogru = data['dogru']
             limited('gys-sik', 240, 60)
             with db() as conn:
                 conn.execute('BEGIN IMMEDIATE')
@@ -206,30 +266,38 @@ def register_gys_metrics(app, db, limited):
             if not request.is_json:
                 abort(415)
             d = request.get_json()
-            if not isinstance(d, dict):
+            metin_alanlari = ('kanun', 'bolum', 'seviye', 'soru', 'kaynak', 'aciklama', 'surum')
+            if (not isinstance(d, dict) or set(d) != {*metin_alanlari, 'istekId', 'dogru', 'yanlis'}
+                    or not all(isinstance(d[k], str) for k in metin_alanlari)):
                 abort(400)
-            kanun = str(d.get('kanun', '')).strip()
-            bolum = str(d.get('bolum', '')).strip()
-            seviye = str(d.get('seviye', 'orta')).strip()
-            soru = str(d.get('soru', '')).strip()
-            kaynak = str(d.get('kaynak', '')).strip()
-            aciklama = str(d.get('aciklama', '')).strip()
-            dogru = [str(x).strip() for x in (d.get('dogru') or []) if str(x).strip()]
-            yanlis = [str(x).strip() for x in (d.get('yanlis') or []) if str(x).strip()]
-            if not KANUN_RE.match(kanun) or not BOLUM_RE.match(bolum) or seviye not in SEVIYELER:
+            kanun, bolum, seviye, soru, kaynak, aciklama, surum = (d[k].strip() for k in metin_alanlari)
+            event_id = olay_kimligi(d)
+            guncel_surum, _, bolumler = manifest()
+            if surum != guncel_surum:
+                abort(409)
+            dogru = metin_listesi(d['dogru'], 1, 10)
+            yanlis = metin_listesi(d['yanlis'], 4, 15)
+            if (not KANUN_RE.fullmatch(kanun) or not BOLUM_RE.fullmatch(bolum) or bolum not in bolumler
+                    or bolum.split(':')[0] != kanun or seviye not in SEVIYELER):
                 abort(400)
             if not (20 <= len(soru) <= 1200) or not (3 <= len(kaynak) <= 240) or not (10 <= len(aciklama) <= 1500):
                 abort(400)
-            if len(dogru) < 1 or len(dogru) > 10 or len(yanlis) < 4 or len(yanlis) > 15:
+            if len(set(x.casefold() for x in dogru + yanlis)) != len(dogru) + len(yanlis):
                 abort(400)
             limited('gys-submit', 20, 3600)
             qid = 'usr-' + uuid.uuid4().hex[:10]
             with db() as conn:
+                conn.execute('BEGIN IMMEDIATE')
+                saklama_temizle(conn, time.time())
+                onceki = conn.execute('SELECT soru_id FROM gys_submit_events WHERE id=?', (event_id,)).fetchone()
+                if onceki:
+                    return jsonify(ok=True, id=onceki['soru_id']), 200
                 conn.execute(
                     """INSERT INTO gys_community_questions
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'bekliyor', 0, 0, ?)""",
                     (qid, kanun, bolum, seviye, soru, json.dumps(dogru, ensure_ascii=False), json.dumps(yanlis, ensure_ascii=False), kaynak, aciklama, time.time()),
                 )
+                conn.execute('INSERT INTO gys_submit_events VALUES (?, ?, ?)', (event_id, qid, time.time()))
             return jsonify(ok=True, id=qid, durum='bekliyor'), 201
 
         durum_filtre = request.args.get('durum', 'bekliyor')
@@ -269,19 +337,21 @@ def register_gys_metrics(app, db, limited):
         if not request.is_json:
             abort(415)
         d = request.get_json()
-        if not isinstance(d, dict):
+        if not isinstance(d, dict) or set(d) != {'istekId', 'soruId', 'onay'} or type(d['onay']) is not bool:
             abort(400)
-        try:
-            event_id = str(uuid.UUID(d.get('istekId', '')))
-        except (ValueError, TypeError, AttributeError):
+        event_id = olay_kimligi(d)
+        soru_id = d['soruId']
+        if not isinstance(soru_id, str) or not SORU_ID_RE.fullmatch(soru_id):
             abort(400)
-        soru_id = str(d.get('soruId', ''))
-        if not SORU_ID_RE.match(soru_id):
-            abort(400)
-        onay = bool(d.get('onay'))
+        onay = d['onay']
         limited('gys-vote', 120, 60)
         with db() as conn:
             conn.execute('BEGIN IMMEDIATE')
+            row = conn.execute('SELECT onay_oy, red_oy, durum FROM gys_community_questions WHERE id = ?', (soru_id,)).fetchone()
+            if not row:
+                abort(404)
+            if row['durum'] != 'bekliyor':
+                abort(409)
             conn.execute('DELETE FROM gys_vote_events WHERE created < ?', (time.time() - 172800,))
             added = conn.execute('INSERT OR IGNORE INTO gys_vote_events VALUES (?, ?)', (event_id, time.time())).rowcount
             if added:
@@ -289,16 +359,34 @@ def register_gys_metrics(app, db, limited):
                     conn.execute('UPDATE gys_community_questions SET onay_oy = onay_oy + 1 WHERE id = ?', (soru_id,))
                 else:
                     conn.execute('UPDATE gys_community_questions SET red_oy = red_oy + 1 WHERE id = ?', (soru_id,))
-                row = conn.execute('SELECT onay_oy, red_oy, durum FROM gys_community_questions WHERE id = ?', (soru_id,)).fetchone()
-                if row and row['durum'] == 'bekliyor':
-                    if row['onay_oy'] - row['red_oy'] >= 5:
-                        conn.execute("UPDATE gys_community_questions SET durum = 'onayli' WHERE id = ?", (soru_id,))
-                    elif row['red_oy'] - row['onay_oy'] >= 5:
-                        conn.execute("UPDATE gys_community_questions SET durum = 'reddedildi' WHERE id = ?", (soru_id,))
             row = conn.execute('SELECT onay_oy, red_oy, durum FROM gys_community_questions WHERE id = ?', (soru_id,)).fetchone()
-        if not row:
-            abort(404)
         return jsonify(ok=True, soruId=soru_id, onayOy=row['onay_oy'], redOy=row['red_oy'], durum=row['durum'])
+
+    @app.route('/yonetim/gys-moderasyon', methods=['GET', 'POST'])
+    @admin
+    def gys_moderasyon():
+        if request.method == 'POST':
+            soru_id = request.form.get('soruId', '')
+            karar = request.form.get('karar', '')
+            gerekce = request.form.get('gerekce', '').strip()
+            if not SORU_ID_RE.fullmatch(soru_id) or karar not in ('onayli', 'reddedildi', 'bekliyor') or not 10 <= len(gerekce) <= 500:
+                abort(400)
+            with db() as conn:
+                conn.execute('BEGIN IMMEDIATE')
+                mevcut = conn.execute('SELECT durum FROM gys_community_questions WHERE id=?', (soru_id,)).fetchone()
+                if not mevcut:
+                    abort(404)
+                if mevcut['durum'] != karar:
+                    now = time.time()
+                    saklama_temizle(conn, now)
+                    conn.execute('UPDATE gys_community_questions SET durum=? WHERE id=?', (karar, soru_id))
+                    conn.execute('INSERT INTO gys_moderasyon(soru_id,karar,inceleyici,gerekce,created) VALUES (?,?,?,?,?)',
+                                 (soru_id, karar, 'yetkili-editor', gerekce, now))
+            return redirect(url_for('gys_moderasyon'), code=303)
+        with db() as conn:
+            kayitlar = conn.execute("""SELECT * FROM gys_community_questions
+                ORDER BY (durum = 'bekliyor') DESC, (onay_oy + red_oy) DESC, created ASC LIMIT 100""").fetchall()
+        return render_template('gys_moderasyon.html', kayitlar=kayitlar, csrf=session['csrf'])
 
     @app.route('/api/gys/bildir', methods=['POST', 'OPTIONS'])
     def gys_bildir():
@@ -309,15 +397,16 @@ def register_gys_metrics(app, db, limited):
         if not request.is_json:
             abort(415)
         d = request.get_json()
-        if not isinstance(d, dict):
+        if (not isinstance(d, dict) or set(d) != {'soruId', 'tur', 'aciklama', 'surum'}
+                or not all(isinstance(x, str) for x in d.values())):
             abort(400)
-        soru_id = str(d.get('soruId', '')).strip()
-        tur = str(d.get('tur', '')).strip()
-        aciklama = str(d.get('aciklama', '')).strip()
-        if not SORU_ID_RE.match(soru_id) or tur not in ('telif', 'hata') or not (10 <= len(aciklama) <= 1000):
+        soru_id, tur, aciklama = (d[k].strip() for k in ('soruId', 'tur', 'aciklama'))
+        gecerli_soru(soru_id, d['surum'])
+        if tur not in ('telif', 'hata') or not (10 <= len(aciklama) <= 1000):
             abort(400)
         limited('gys-report', 30, 3600)
         rid = 'rep-' + uuid.uuid4().hex[:10]
         with db() as conn:
+            saklama_temizle(conn, time.time())
             conn.execute('INSERT INTO gys_reports VALUES (?, ?, ?, ?, ?)', (rid, soru_id, tur, aciklama, time.time()))
         return jsonify(ok=True, id=rid), 201

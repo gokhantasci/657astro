@@ -2371,30 +2371,33 @@
     "bolum": "2576:bim-idare-vergi",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-14",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "2576 m. 6 (ilgili m. 3, 3/A, 5)",
+    "madde": "2576 m. 6/a ve 5/1-a",
     "maddeler": [
       {
         "kanun": "2576",
-        "madde": "3"
+        "madde": "6"
+      },
+      {
+        "kanun": "2576",
+        "madde": "5"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (Değişik: 24/2/1988 - 3410/2 md.) Vergi mahkemeleri: a) Genel bütçeye, il özel idareleri, belediye ve köylere ait vergi, resim ve harçlar ile benzeri mali yükümler ve bunların zam ve cezaları ile tarifelere ilişkin davaları, b) (a) bendindeki konularda 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanunun uygulanmasına ilişkin davaları, c) Diğer kanunlarla verilen işleri, Çözümler.",
+    "kaynak": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2576.pdf#page=6",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2576.pdf#page=6",
     "soru": "2576 sayılı Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin Kuruluşu ve Görevleri Hakkında Kanuna göre, vergi mahkemelerinin görev alanına ilişkin aşağıdaki eşleştirmelerden hangisi doğrudur?",
     "dogru": [
-      "Vergi, resim, harç ve benzeri mali yükümler — vergi mahkemesi"
+      "Genel bütçeye, il özel idarelerine, belediyelere veya köylere ait vergi, resim, harç ve benzeri mali yükümlere ilişkin davalar — vergi mahkemesi"
     ],
     "yanlis": [
       "İstinaf başvuruları — vergi mahkemesi",
       "İdare ve vergi mahkemeleri arasındaki görev uyuşmazlıkları — vergi mahkemesi",
       "Tahkim yolu öngörülen imtiyaz şartlaşmaları — vergi mahkemesi",
       "Bölge idare mahkemesi daire sayısının artırılması — vergi mahkemesi",
-      "İptal ve tam yargı davaları — vergi mahkemesi"
+      "Vergi mahkemesinin görevine girmeyen genel iptal ve tam yargı davaları — vergi mahkemesi"
     ],
-    "aciklama": "İlgili madde: MADDE 3, MADDE 3/A ve MADDE 6.\nHükmün özü: Vergi, resim, harç ve benzeri mali yükümlülüklerden doğan davalar vergi mahkemesinin görev alanındadır.\nNeden doğru: Doğru seçenek, mahkeme-görev eşleştirmesini doğru yapar.\nNerede karışır: İstinaf başvuruları ve mahkemeler arası görev-yetki uyuşmazlıkları bölge idare mahkemesine aittir. Tahkim yolu öngörülen imtiyaz şartlaşmaları idare mahkemesinin idari sözleşme görev alanında dahi istisnadır. BİM daire sayısı ise Adalet Bakanlığı teklifi ve HSK kararıyla ilgilidir.\nAklında kalsın: Mali yükümlülük uyuşmazlığı gördüğünde ilk akla gelen mahkeme vergi mahkemesidir.",
+    "aciklama": "2576 sayılı Kanun’un 6/1-a maddesi belirtilen idarelerin mali yükümlerine ilişkin davaları vergi mahkemesine verir. 5/1-b uyarınca vergi mahkemesinin görev alanına girmeyen tam yargı davaları idare mahkemesinde görülür.",
     "guven": 85
   },
   {
@@ -23976,7 +23979,7 @@
       "Kişi sözlü çağrıya rağmen gelmezse doğrudan tutuklanmış sayılır.",
       "Kişiye telefonla ulaşılarak sözlü bildirim yapılır ve gelmezse doğrudan yakalama emri çıkarılır."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 145 hükmüne göre doğru seçenek: Kişi davetiye ile çağrılır; çağrılma nedeni açıkça belirtilir ve gelmezse zorla getirileceği yazılır..",
     "guven": 93,
     "kaynakSorularTxtIds": [
       "127841"
@@ -24015,7 +24018,9 @@
       "Çağrıya rağmen gelmeyen bilirkişi"
     ],
     "aciklama": "Neden doğru: Doğru seçenekte...",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "aciklama-yer-tutucu-incelemede"
   },
   {
     "id": "eh-adl-02720",
@@ -24118,7 +24123,7 @@
       "Sulh ceza hâkiminin vereceği ek yakalama kararıyla",
       "Mahkeme kalemince düzenlenecek duruşma zaptıyla"
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 146 hükmüne göre doğru seçenek: Köy veya mahalle muhtarı ile kolluk görevlisinin birlikte imzalayacakları tutanakla.",
     "guven": 87
   },
   {
@@ -24183,7 +24188,7 @@
       "Kendisine yüklenen suç anlatılır.",
       "Yüklenen suç hakkında açıklamada bulunmamasının kanuni hakkı olduğu söylenir."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 147 hükmüne göre doğru seçenek: Şüpheli veya sanığın ekonomik durumu hakkında bilgi alınması kanunen yasaktır..",
     "guven": 93
   },
   {
@@ -24249,7 +24254,7 @@
       "Müdafiin imzası alınmışsa imzadan çekinme ayrıca gösterilmez.",
       "İmzadan çekinme hâlinde susma hakkı ortadan kalkar."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 147 hükmüne göre doğru seçenek: İmzadan çekinmenin nedenleri tutanağa geçirilir..",
     "guven": 90
   },
   {
@@ -24448,7 +24453,9 @@
       "Zorla getirme kararının örneği - Şüpheli veya sanığa verilir"
     ],
     "aciklama": "Neden doğru: Doğru seçenekteki...",
-    "guven": 89
+    "guven": 89,
+    "pasif": true,
+    "pasifNeden": "aciklama-yer-tutucu-incelemede"
   },
   {
     "id": "eh-adl-02733",
@@ -24479,7 +24486,7 @@
       "Kimliğine ilişkin soruları cevaplamama hakkı bulunduğu söylenmelidir.",
       "Lehine delil istemesi hâlinde soruşturma derhâl sona erdirilmelidir."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 147 hükmüne göre doğru seçenek: Aleyhine var olan şüphe nedenlerini ortadan kaldırmak ve lehine olan hususları ileri sürmek olanağı tanınmalıdır..",
     "guven": 88
   },
   {
@@ -24649,7 +24656,7 @@
       "Müdafi hakkı - Müdafi seçme hakkı ve yardımından yararlanabileceği bildirilir",
       "Susma hakkı - Yüklenen suç hakkında açıklamada bulunmamasının kanuni hakkı olduğu söylenir"
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 147 hükmüne göre doğru seçenek: Kimlik soruları - Şüpheli veya sanık kimliğine ilişkin soruları cevaplamama hakkına sahiptir.",
     "guven": 94
   },
   {
@@ -24778,7 +24785,7 @@
       "Yasak usulle alınan ifade, şüpheli sonradan rıza gösterirse delil olarak kullanılabilir.",
       "Şüpheli aynı olayla ilgili yeniden ifade verecekse bu işlem kolluk tarafından herhangi bir sınırlama olmaksızın yapılır."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 146, 147, 148 hükmüne göre doğru seçenek: Zorla getirme kararı ile çağrılan kişi, olanak yoksa yol süresi hariç en geç yirmi dört saat içinde ilgili merci önüne götürülür..",
     "guven": 88
   },
   {
@@ -54709,7 +54716,7 @@
       "Çağrılma nedeni belirtilmeden çağrılabilir.",
       "Gelmemesi hâlinde zorla getirileceği yazılamaz."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 145 hükmüne göre doğru seçenek: Davetiye ile çağrılır; çağrılma nedeni açıkça belirtilir ve gelmezse zorla getirileceği yazılır..",
     "guven": 87
   },
   {
@@ -54809,7 +54816,7 @@
       "Olanak bulunmadığında yol süresi dâhil en geç yirmi dört saat içinde",
       "Ön inceleme duruşmasında"
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 146 hükmüne göre doğru seçenek: Derhâl, olanak bulunmadığında yol süresi hariç en geç yirmidört saat içinde.",
     "guven": 90
   },
   {
@@ -54909,7 +54916,7 @@
       "Müdafi seçme hakkı bildirilmez.",
       "Susma hakkı hiçbir şekilde hatırlatılmaz."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek...",
+    "aciklama": "5271 m. 147 hükmüne göre doğru seçenek: Kimliği saptanır ve kimliğine ilişkin soruları doğru olarak cevaplandırmakla yükümlü olduğu kabul edilir..",
     "guven": 87
   },
   {

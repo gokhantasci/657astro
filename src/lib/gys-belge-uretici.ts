@@ -12,8 +12,15 @@ export interface SureKaydi {
   birim: string;
   baslangic: string;
   istisna: string;
-  mevzuatUrl: string;
+  mevzuatUrl?: string;
   surum: string;
+  yururlukBaslangici?: string;
+}
+
+export const GYS_ILAN_TARIHI = '2025-08-20';
+
+export function surelerTariheGore<T extends Pick<SureKaydi, 'yururlukBaslangici'>>(sureler: readonly T[], tarih = GYS_ILAN_TARIHI): T[] {
+  return sureler.filter((sure) => !sure.yururlukBaslangici || sure.yururlukBaslangici <= tarih);
 }
 
 export interface CezaKaydi {
@@ -70,6 +77,7 @@ export interface BelgeBaglam {
   kategoriYol: string;
   tarih?: string;
   surumNotu?: string;
+  mevzuatTarihi?: string;
   /** Sınav Mevzuat Kitabı gövde yazı boyutu (punto, 7.5–13, varsayılan 9). */
   yaziBoyutuPt?: number;
   /** Basım yazı tipi kimliği (KITAP_FONTLARI); verilmezse Georgia. */
@@ -164,7 +172,7 @@ function kabuk(baslik: string, baglam: BelgeBaglam, icerik: string): string {
 ${icerik}
 <footer class="alt">
   <span>Kaynak: <a href="https://gys.657.com.tr/">https://gys.657.com.tr/</a> · Siyah-beyaz ve renkli A4 baskıya uygundur.</span>
-  <span>Sürüm: 20.08.2025 PGM İlanı · Tarih: ${esc(tarih)}</span>
+  <span>Sürüm: ${esc(baglam.surumNotu || '20.08.2025 PGM İlanı')} · Tarih: ${esc(tarih)}</span>
 </footer>
 </body>
 </html>`;
@@ -447,11 +455,14 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
   const metinli = mevzuatlar.filter((m) => Array.isArray(m.maddeler) && m.maddeler.length > 0);
   const toplamMadde = metinli.reduce((t, m) => t + (m.maddeler?.length ?? 0), 0);
   const kapakListe = mevzuatlar
-    .map((m) => `<li><strong>${esc(m.ad)}</strong><span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'bağlantı'}</span></li>`)
+    .map((m) => `<li><strong>${esc(m.ad)}</strong> <span>${m.maddeler?.length ? `${m.maddeler.length} madde` : 'bağlantı'}</span></li>`)
     .join('');
   // Her mevzuatın sonuna sınav kapsamındaki şifre, süre, ceza ve kısa notlar eklenir; hangi mevzuata ait olduğu
   // belli olmayanlar kitabın sonunda "Genel" bölümünde toplanır.
-  const ek = baglam.ek;
+  const ek = baglam.ek && {
+    ...baglam.ek,
+    sureler: surelerTariheGore(baglam.ek.sureler, baglam.mevzuatTarihi),
+  };
   const kullanilan = new Set<string>();
   const ekBolumler = new Map<string, string>();
   if (ek) metinli.forEach((m) => ekBolumler.set(m.kod, mevzuatEkHtml(m, mevzuatlar.indexOf(m) + 1, ek, kullanilan)));
@@ -489,7 +500,7 @@ export function mevzuatKitapcikHtml(mevzuatlar: MevzuatKaydi[], baglam: BelgeBag
         <header class="kitap-bolum__bas">
           <p class="kitap-bolum__no">Bölüm ${i + 1}</p>
           <h2>${esc(m.ad)}</h2>
-          <p>${m.maddeler?.length ?? 0} madde · Kaynak: ${esc(m.mevzuatUrl || m.url)}</p>
+          <p>${m.maddeler?.length ?? 0} madde · <a href="${esc(m.mevzuatUrl || m.url)}">Resmî mevzuat kaynağı</a></p>
         </header>
         <div class="kitap-metin">${maddeler}</div>
       </section>${ekBolumler.get(m.kod) ?? ''}`;
@@ -546,13 +557,14 @@ ${bolumler}${artanHtml}
 }
 
 export function surelerTablosuHtml(sureler: SureKaydi[], baglam: BelgeBaglam): string {
-  if (!sureler.length) {
+  const liste = surelerTariheGore(sureler, baglam.mevzuatTarihi);
+  if (!liste.length) {
     return kabuk(`${baglam.kategoriAd} — Süreler Tablosu`, baglam, `<div class="uyari">Seçili kategori kapsamında tanımlı süre kaydı bulunmamaktadır.</div>`);
   }
-  const rows = sureler
+  const rows = liste
     .map(
       (s) => `<tr>
-        <td><strong>${esc(s.madde)}</strong></td>
+        <td>${s.mevzuatUrl ? `<a href="${esc(s.mevzuatUrl)}"><strong>${esc(s.madde)}</strong></a>` : `<strong>${esc(s.madde)}</strong>`}</td>
         <td>${esc(s.konu)}</td>
         <td><strong>${esc(s.sure)}</strong></td>
         <td>${esc(s.birim)}</td>
@@ -562,7 +574,7 @@ export function surelerTablosuHtml(sureler: SureKaydi[], baglam: BelgeBaglam): s
     )
     .join('');
   const icerik = `
-    <div class="uyari">Süreler tablosu süre değeri, birimi, başlangıç anı, uzatma/istisna ve dayanak maddesi ayrı sütunlarda gösterilecek biçimde düzenlenmiştir (${sureler.length} kayıt).</div>
+    <div class="uyari">${liste.length} süre kaydı</div>
     <table>
       <thead><tr><th>Madde / Dayanak</th><th>Konu</th><th>Süre</th><th>Birim</th><th>Başlangıç Anı</th><th>Uzatma / İstisna</th></tr></thead>
       <tbody>${rows}</tbody>
@@ -577,7 +589,7 @@ export function cezalarTablosuHtml(cezalar: CezaKaydi[], baglam: BelgeBaglam): s
   const rows = cezalar
     .map(
       (c) => `<tr>
-        <td><strong>${esc(c.madde)}</strong></td>
+        <td>${c.mevzuatUrl ? `<a href="${esc(c.mevzuatUrl)}"><strong>${esc(c.madde)}</strong></a>` : `<strong>${esc(c.madde)}</strong>`}</td>
         <td>${esc(c.fiil)}</td>
         <td>${esc(c.kosul)}</td>
         <td>${esc(c.yaptirimTuru)}</td>
@@ -606,7 +618,7 @@ export function kartlarKitapcikHtml(kartlar: KartKaydi[], baglam: BelgeBaglam): 
         <div class="kart__ipucu">${esc(k.ipucu)}</div>
         <p class="kart__acilim"><strong>Açılım:</strong> ${esc(k.acilim)}</p>
         <p class="kart__sinir"><strong>Kapsam / Sınır:</strong> ${esc(k.sinir)}</p>
-        <p class="kart__kaynak">Dayanak: ${esc(k.kaynak)} · <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener">Mevzuat ↗</a></p>
+        <p class="kart__kaynak">Dayanak: ${esc(k.kaynak)} · <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener">Mevzuat</a></p>
       </article>`
     )
     .join('');
@@ -783,6 +795,7 @@ export interface DenemeKitapcikAyar {
   /** Kapakta gösterilen soru çözme barkodu (SVG) ve adresi; yoksa kapakta barkod yer almaz. */
   qrSvg?: string;
   testUrl?: string;
+  bilgi?: string;
 }
 
 const DENEME_CSS = `
@@ -901,7 +914,7 @@ export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): 
           no++;
           const icBaslik = ilkSoru && !ilkGrup ? baslik : '';
           ilkSoru = false;
-          return `<div class="dk-soru">${icBaslik}<div class="dk-kok"><span>${no}.</span><p>${soruMetniHtml(item.soru.soru)}</p></div><ul class="dk-siklar">${item.siklar
+          return `<div class="dk-soru">${icBaslik}<div class="dk-kok" data-soru-id="${esc(item.soru.id)}"><span>${no}.</span><p>${soruMetniHtml(item.soru.soru)}</p></div><ul class="dk-siklar">${item.siklar
             .map((s) => `<li><span>${s.harf})</span><span>${esc(s.metin)}</span></li>`)
             .join('')}</ul></div>`;
         })
@@ -929,7 +942,7 @@ export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): 
 <section class="dk-kapak">
   <div class="dk-ust">
     <div class="dk-tur"><small>KİTAPÇIK TÜRÜ</small><b>A</b></div>
-    <div class="dk-marka"><b>657.com.tr | GYS</b>GÖREVDE YÜKSELME VE<br>UNVAN DEĞİŞİKLİĞİ ÇALIŞMA PLATFORMU</div>
+    <div class="dk-marka"><b>657.com.tr | GYS</b> GÖREVDE YÜKSELME VE<br>UNVAN DEĞİŞİKLİĞİ ÇALIŞMA PLATFORMU</div>
     <div class="dk-grup">${esc(a.baslik.toLocaleUpperCase('tr-TR'))}</div>
   </div>
   <div class="dk-ad">
@@ -951,7 +964,8 @@ export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): 
     <li>Cevap anahtarı kitapçığın son sayfasındadır; dayanak ve açıklamalar cevap anahtarından sonra yer alır.</li>
     <li>Sorular 20.08.2025 PGM ilanındaki mevzuat sürümüne göre hazırlanmıştır. Mevzuatın güncelliğini mevzuat.gov.tr üzerinden kontrol ediniz.</li>
   </ol></div>
-  ${a.qrSvg ? `<div class="dk-qr">${a.qrSvg}<p>Bu konulardan test çözmek için karekodu taratınız<small>${a.testUrl ? esc(a.testUrl.replace(/^https?:\/\//, '')) : ""}</small></p></div>` : ""}
+  ${a.qrSvg ? `<div class="dk-qr">${a.qrSvg}<p>Bu konulardan test çözmek için karekodu taratınız <small>${a.testUrl ? `<a href="${esc(a.testUrl)}">${esc(a.testUrl.replace(/^https?:\/\//, ''))}</a>` : ''}</small></p></div>` : ""}
+  ${a.bilgi ? `<p class="dk-kutu">${esc(a.bilgi)}</p>` : ''}
   <p class="dk-alt">BAŞLAYINIZ DENMEDEN SORU KİTAPÇIĞINI AÇMAYINIZ.<small>Bu kitapçık gys.657.com.tr soru havuzundan çalışma amacıyla üretilmiştir; resmî sınav belgesi değildir.</small></p>
 </section>
 <main class="dk-sorular">

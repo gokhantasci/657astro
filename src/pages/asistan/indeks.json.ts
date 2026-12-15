@@ -16,6 +16,8 @@ import {markdownSayfalari} from '../../lib/belge-markdown';
 import {bultenGorusYolu,bultenMetni} from '../../lib/dpb-bulten';
 import {tarihMetni} from '../../lib/tarih-metni';
 import {hukukTarifeleri} from '../../lib/hukuk-veri';
+import {kurumHaberleri,haberArsivYolu} from '../../lib/kurum-haberleri';
+import dosyalar from '../../data/dosyalar.json';
 export const GET:APIRoute=async()=>{
  const strip=(s:string)=>s.replace(/<[^>]+>/g,' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
  const yazilar=await getCollection('yazilar',y=>!y.data.taslak);
@@ -26,6 +28,10 @@ export const GET:APIRoute=async()=>{
  rows.push({baslik:'657 Asistan nasıl çalışır?',yol:'/asistan/',metin:'Sorular ve belgeler cihazda işlenir. Maaş ve süre hesabı site motorundan gelir. Model indirmeden site araması ve hesaplar çalışır. Qwen3 0.6B Apache-2.0 modeli isteğe bağlı, yaklaşık 342 MB indirme ve WebGPU shader-f16 gerektirir; model ve WASM aynı domainden indirilir. Kalıcı sohbet kaydı tutulmaz.',tur:'Site'});
  for(const k of katsayiGecmisi)rows.push({baslik:`${k.baslangic.slice(0,4)} ${k.baslangic.slice(5,7)==='01'?'Ocak':'Temmuz'} memur maaş katsayıları`,yol:'/memur-maas-katsayilari/',metin:`${k.baslangic.split('-').reverse().join('.')} – ${k.bitis.split('-').reverse().join('.')}: aylık ${k.aylik}, taban ${k.taban}, yan ödeme ${k.yanOdeme}. Geçmiş brüt bileşen hesabı; geçmiş net bordro değildir.`,tur:'Katsayı'});
  for(const v of hukukTarifeleri.vekalet)rows.push({baslik:`Avukatlık asgari ücret tarifesi ${v.baslangic} – ${v.bitis??'halen'}`,yol:'/avukatlik-asgari-ucret-tarifesi/',metin:`Yürürlük: ${v.baslangic} – ${v.bitis??'halen'}. Maktu tutarlar: `+v.mahkemeler.map(m=>m.ad+': '+m.maktu+' TL').join('; ')+'. Nispi hesap için karar tarihini seçerek vekâlet aracı kullanılmalıdır.',tur:'Tarife'});
+ for(const h of hukukTarifeleri.harclar)rows.push({baslik:`Yargı harçları tarifesi ${h.baslangic} – ${h.bitis??'halen'}`,yol:'/yargilamagideri/',metin:`Yürürlük: ${h.baslangic} – ${h.bitis??'halen'}. Asliye başvuru ${h.basvuruAsliye} TL, Sulh başvuru ${h.basvuruSulh} TL, maktu ${h.maktu} TL, istinaf ${h.istinafBasvuru} TL, temyiz ${h.temyizBasvuru} TL, temyiz maktu ${h.temyizMaktu} TL, nispi binde ${h.nisbiBinde}, nafaka binde ${h.nafakaBinde}.`,tur:'Tarife'});
+ for(const d of dosyalar)rows.push({baslik:d.baslik,yol:d.kaynakYazi||'/dosyalar/',metin:`Masaüstü uygulaması (${d.dosya}): ${d.aciklama} İndirme: ${d.indirme}`,tur:'Uygulama'});
+ rows.push({baslik:'657.com.tr Platformları ve Alt Alan Adları',yol:'/araclar/',metin:'UDF Editör (udf.657.com.tr) tarayıcıda UYAP UDF düzenleme/dönüştürme; GYS 657 (gys.657.com.tr) görevde yükselme soru havuzu ve denemeler; On Parmak 657 (onparmak.657.com.tr) klavye hız testi ve canlı düello; Dikte 657 (dikte.657.com.tr); Barkod 657 (barkod.657.com.tr); Katipce 657 (katipce.657.com.tr); Dosya Aktarımı (dosya.657.com.tr).',tur:'Platform'});
+ for(const h of kurumHaberleri.slice(0,800))rows.push({baslik:h.title,yol:haberArsivYolu(h.source),metin:`${h.institution||h.source} (${h.date}): ${h.title}. Kaynak: ${h.url}`,tur:'Kurum haberi'});
  for(const g of dpbGorusleri.filter(g=>g.id!=='dpb_mutalaa_ozel'))rows.push({baslik:g.baslik,yol:dpbYol(g.id),metin:'Mülga DPB tarihsel görüşü; güncel mevzuat ayrıca kontrol edilir. '+(belgeMetinleri.get(g.sha256)??''),tur:'DPB görüşü'});
  for(const g of await getCollection('dpbBulten'))rows.push({baslik:g.data.title,yol:bultenGorusYolu(g.id),metin:'Mülga DPB tarihsel görüşü; güncel mevzuat ayrıca kontrol edilir. '+bultenMetni(g.body??''),tur:'DPB görüşü'});
  for(const g of genelgeler)rows.push({baslik:g.baslik,yol:genelgeYol(g),metin:g.grup+'. '+(belgeMetinleri.get(g.sha256)??''),tur:'Genelge'});

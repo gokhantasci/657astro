@@ -1,0 +1,2657 @@
+{
+  "denetim": "K-853 / D4",
+  "kohort": "gys-pilot-kohort-2026-12-14.json",
+  "tarih": "2026-12-15",
+  "yontem": "Sabit örneklemde üç ayrı ajan bağlamına, önceki kararlar ve cevap anahtarları çıkarılmış ve şık sırası değiştirilmiş kayıtlar verildi. Sonuçlar daha sonra mevcut kayıtlarla karşılaştırıldı. İnsan alan uzmanı veya ölçme editörü imzası bulunmuyor.",
+  "toplam": {
+    "confirmed": 74,
+    "correct": 42,
+    "quarantine": 4,
+    "unresolved": 0
+  },
+  "paketler": {
+    "arsiv": {
+      "confirmed": 28,
+      "correct": 10,
+      "quarantine": 0,
+      "unresolved": 0
+    },
+    "mevzuat": {
+      "confirmed": 20,
+      "correct": 17,
+      "quarantine": 3,
+      "unresolved": 0
+    },
+    "genelgeDers": {
+      "confirmed": 26,
+      "correct": 15,
+      "quarantine": 1,
+      "unresolved": 0
+    }
+  },
+  "uygulama": {
+    "degisen": 45,
+    "yeniKarantina": 3
+  },
+  "kararlar": [
+    {
+      "id": "c23-uds4-52",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS4 A S.52, PDF s.11, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_4_YKLYMLENDYRME_SOYUTMAYKLYMA_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BM2025ALC1117.pdf#page=140",
+        "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Ev%20Tipi%20So%C4%9Futucular%C4%B1n%20Devre%20%C5%9Eemalar%C4%B1.pdf#page=8"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış F. Basılı E, kompresör çıkışındaki kızgın buharı gösterir. Eklenen E de emme hattındaki alçak basınç buharıdır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Soğutma çevrimi. Kök kaynakla aynı ve tekil, ek şık ikinci doğruyu oluşturuyor. Resmî kitapçık 1, uyarlama 2 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "Uyarlamayı iki seçimli yapacaksan kökü çoğullaştır ve soğutma çevriminde normal işletim koşulunu belirt. Tek seçim için emme hattı seçeneğini açıkça sıvı tarafındaki başka bir noktayla değiştir.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "0eb4ae92ecd0953ea7711021ba1bd847fec24f6763b0c9ffeadfc0294d33a3c5",
+      "guncelKayitSha256": "48506b282b42f4d2c063b0817f8e713573bfeb6862a6ce3ab6e8ddff3d358187"
+    },
+    {
+      "id": "c23-uds2-75",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS2 A S.75, PDF s.14, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_2_BYLGYSAYAR_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış A. Basılı C, olağan uçucu RAM belleğin enerjisiz kaldığında içeriğini kaybetmesidir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Bilgisayar belleği. Kök aynı, ilave EEPROM kalıcı bellek çeldiricisi. RAM terimi bu seçenekler içinde klasik uçucu sistem belleği anlamında. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "5cb14c0497b9965a6efa5e2cfb6e9636026a5f792fff2656cb96b37efdd7158f",
+      "guncelKayitSha256": "5cb14c0497b9965a6efa5e2cfb6e9636026a5f792fff2656cb96b37efdd7158f"
+    },
+    {
+      "id": "c23-uds6-46",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS6 A S.46, PDF s.10, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_6_ELEKTRYK_TEKNYSYENY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış E. Basılı D, üretim maliyetidir. Diğerleri elektriksel veya ısıl son kontrolü tarif eder. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Elektrik teknisyenliği. Aynı beş şık, olumsuzluk belirgin. Üretim maliyeti, ölçüm adımları arasındaki bariz çeldirici. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "ac812f4cc8762efc7919a12959658a3d3c55ae03726f23cb87b221dc484daa56",
+      "guncelKayitSha256": "ac812f4cc8762efc7919a12959658a3d3c55ae03726f23cb87b221dc484daa56"
+    },
+    {
+      "id": "c23-uds1-28",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS1 A S.28, PDF s.6, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_1_AVUKAT_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.csgb.gov.tr/Media/le5dxp0f/yonetmelik.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış D. Basılı E, hizmetten yararlanandan gelen hediyedir. Yönetmeliğin 15. maddesi bunu yasak kapsamına alır ve eklenen halka açık yarışma ödülünü istisna sayar. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Kamu etiği. Aynı kök, beş kaynak şıkkı ve maddeden alınan yerinde altıncı istisna. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "70e76cabc7a2cd9ec452985f94de0c0b20f332bcf15e0d2459c03734226e3a60",
+      "guncelKayitSha256": "70e76cabc7a2cd9ec452985f94de0c0b20f332bcf15e0d2459c03734226e3a60"
+    },
+    {
+      "id": "c23-gys11-13",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 GYS11 A S.13, PDF s.5, anahtar s.25, telif uyarısı s.24",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24135634_11_GRUP_MEMUR_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://orgm.meb.gov.tr/meb_iys_dosyalar/2023_12/21151051_tarih1.pdf#page=154"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış B. Basılı D, düzenli ordu kurulmasıdır. Millî sınır, azınlık, manda ve gerektiğinde geçici hükûmet temaları Erzurum kararları içindedir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Millî Mücadele tarihi. Aynı beş şık, soru kökünde olumsuz vurgu korunmuş. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "4d1a9d128feea1de4fe5edd67c4abbcaf5d1d63d6b9abf6b9d658a7a12dd1094",
+      "guncelKayitSha256": "4d1a9d128feea1de4fe5edd67c4abbcaf5d1d63d6b9abf6b9d658a7a12dd1094"
+    },
+    {
+      "id": "c23-gys1-76",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 GYS1 A S.76, PDF s.17, anahtar s.25, telif uyarısı s.24",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24135634_1_GRUP_YAZI_ISLERI_MUDURU_A.pdf",
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış E. Basılı E, nihai kararın tebliğinden başlayarak 15 günlük temyiz süresidir. Uyarlamanın ek C şıkkındaki 30 günlük dava açma süresi de İYUK m.20/A(2)(a) hükmüdür. Temyiz süresi (g) bendindedir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "İvedi yargılama. Aynı tekil köke ikinci doğru eklenmiş. Bir ay davanın karara bağlanması, iki ay temyiz incelemesi sınırıdır. Resmî kitapçık 1, uyarlama 2 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "İki seçim korunacaksa kökü çoğullaştır. Tek seçimli uyarlamada C için yanlış fakat makul bir dava açma süresi kullan.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "abfcc1bc9be121986a7e0d900549958190d07c1f1b77b3692689b02db9f75e0b",
+      "guncelKayitSha256": "0dca20cf0728cb193d6142c0343ec967388524767d99efdd321f1bfde25722e7"
+    },
+    {
+      "id": "c23-gys1-3",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 GYS1 A S.3, PDF s.3, anahtar s.25, telif uyarısı s.24",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24135634_1_GRUP_YAZI_ISLERI_MUDURU_A.pdf",
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf",
+        "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış C. Anayasa m.37 için basılı D, kanuni hâkim güvencesi başlığıdır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Anayasa. Kök aynı, ek temel hakların korunması başlığı ilgili fakat ayrı maddedir. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "9c123ac3fa0363d689d897dbc664ccd0b03cba2df60bd3a974c2e944989ab51e",
+      "guncelKayitSha256": "9c123ac3fa0363d689d897dbc664ccd0b03cba2df60bd3a974c2e944989ab51e"
+    },
+    {
+      "id": "c23-uds1-65",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS1 A S.65, PDF s.13, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_1_AVUKAT_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5275.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış B. Basılı C, 5275 m.94(1)(a) uyarınca yol hariç en çok on gündür. Onda bir iyi hâl koşulu ve ölüm sebebi ayırt edicidir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "İnfaz. Kök ve beş seçenek kaynakla aynı, iki gün çeldiricisi eklenmiş. Ölüm iznini refakatli çıkışla karıştırmıyor. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "8d9f42a3af8756f50d16a2121c5da061ac80c01e5bfb77a647e17b5f065959db",
+      "guncelKayitSha256": "8d9f42a3af8756f50d16a2121c5da061ac80c01e5bfb77a647e17b5f065959db"
+    },
+    {
+      "id": "c23-uds5-60",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS5 A S.60, PDF s.12, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_5_BYLGYSAYAR_TEKNYSYENY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış F. Basılı D, elektriksel olarak silinip programlanan EEPROM bellektir. EPROM ile silme yöntemi, PROM ile yeniden programlanabilirlik ayırt eder. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Bilgisayar donanımı. Kök aynı, PROM eklenmiş. Bellek türleri ile manyetik/optik depolama ayrımı okunabilir. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "1524c16b15da6d6ae871bf1613273b56bcfaf639ad389e3ec91a8fa4f8f53f96",
+      "guncelKayitSha256": "1524c16b15da6d6ae871bf1613273b56bcfaf639ad389e3ec91a8fa4f8f53f96"
+    },
+    {
+      "id": "c23-uds2-73",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS2 A S.73, PDF s.14, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_2_BYLGYSAYAR_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://helpx.adobe.com/animate/desktop/introduction-to-animate/documents.html"
+      ],
+      "gerekce": "Resmî A anahtarı B → karıştırılmış D. Basılı B, Flash Player için yayımlama çıktısı olan SWF uzantısıdır. Adobe proje dosyasını FLA, Flash Player çıktısını SWF olarak ayırır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Bilgisayar/Flash arşiv bilgisi. Kök aynı ve kaynak dosya ile yayımlama çıktısını ayırmıyor, SVG ek çeldirici. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "Kökte Adobe Flash ile Flash Player için yayımlanan animasyon çıktısını sor. Anahtar D.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru"
+      ],
+      "oncekiKayitSha256": "d8264bd5c30275c522dc8723e1ed99b095368f7167127a02f1813c4b2e8f05b5",
+      "guncelKayitSha256": "5a535d5d4a2885a621fb9595cdfd28d2dc4c6f55b57ddbafff3d88667cf5d5d3"
+    },
+    {
+      "id": "c23-uds4-67",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS4 A S.67, PDF s.13, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_4_YKLYMLENDYRME_SOYUTMAYKLYMA_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış A. Basılı E, dış borulama ile kablolamanın fazla olduğu savıdır. Paket santral fabrikada birleştirilip hazır kurulum sağlar. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "İklimlendirme. Kök aynı, geniş hacimde kullanım eklenmiş. ÖDSGM ayrımı montaj ve dış bağlantı ihtiyacı üzerinden kuruyor. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "37ad932c47131b73a7d3d8a21549921bbc3a00d41008841ee10eedfb4f8ad30c",
+      "guncelKayitSha256": "37ad932c47131b73a7d3d8a21549921bbc3a00d41008841ee10eedfb4f8ad30c"
+    },
+    {
+      "id": "c23-uds2-11",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS2 A S.11, PDF s.4, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_2_BYLGYSAYAR_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.turkdunyasiansiklopedisi.gov.tr/detay/826/%C3%9Csk%C3%BCp",
+        "https://www.ttk.gov.tr/wp-content/uploads/2022/05/Cilt-01.pdf#page=898"
+      ],
+      "gerekce": "Resmî A anahtarı A → karıştırılmış D. Basılı A, Üsküp’tür. Eklenen Manastır da 1912’de aynı savaş sırasında Sırp kuvvetleri tarafından işgal edilmiştir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Balkan Savaşları tarihi. Teknik bilgisayar bölümünün konusu değil. Tekil kaynak köküne ikinci geçerli kent eklenmiş. Resmî kitapçık 1, uyarlama 2 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "Uyarlamada iki kent için çoğul kök ve iki seçim kullan ya da Manastır’ı değiştir. Tarih konusuyla eşle.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "aciklama",
+        "kanun",
+        "bolum"
+      ],
+      "oncekiKayitSha256": "53bbc8dbc1a0e6e82db591658523cf813ff4059fb8ddf0bce9c01c80b0557017",
+      "guncelKayitSha256": "7c235e60cf1ab29c0f828d7c5eb64bff3ae039ca829cbbb9c672b36ee1b49f5d"
+    },
+    {
+      "id": "c23-gys11-27",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 GYS11 A S.27, PDF s.7, anahtar s.25, telif uyarısı s.24",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24135634_11_GRUP_MEMUR_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış B. Basılı E, tek çekimli yüklemli cümledir. Diğer dört örnekte virgülle ayrılmış ikinci yüklem vardır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Türkçe cümle yapısı. Beş örnek cümle ve kök aynı, dizilim değiştirilmiş. Belirleyici ipucu virgül sayısı yerine yüklem sayısı. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "e43947fa1d104ee1134968d62e6c96cf4925abd8e6723c4e2d3d284bf2554c21",
+      "guncelKayitSha256": "e43947fa1d104ee1134968d62e6c96cf4925abd8e6723c4e2d3d284bf2554c21"
+    },
+    {
+      "id": "c23-gys2-90",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 GYS2 A S.90, PDF s.21, anahtar s.25, telif uyarısı s.24",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24135634_2_GRUP_IDARI_ISLER_MUDURU_A.pdf",
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı B → karıştırılmış A. Basılı B, özel bütçeli idarenin kiraya verme işidir. 4734 m.2 genel kapsamı alım ve yapım olarak kurar ve m.2(b) KİT’leri kapsama alan idareler arasında sayar. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Kamu ihale kapsamı. Altıncı KİT şıkkı m.2 genel kapsamına uygundur. Doğrudan m.2 atfı özel istisnaların tartışılmasını önler. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "6adb988e5ae44ae51cf87e53ca4562153c0912858603e3f09cc0d064488238fe",
+      "guncelKayitSha256": "6adb988e5ae44ae51cf87e53ca4562153c0912858603e3f09cc0d064488238fe"
+    },
+    {
+      "id": "c23-uds1-57",
+      "grup": "resmi-2023",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS1 A S.57, PDF s.11, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_1_AVUKAT_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı B → karıştırılmış C. Basılı B, günle sayılan sürenin aynı gün başlayacağı yanılgısıdır. Ek D, CMK m.39(1) uyarınca tebligatı izleyen günü bildirir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "CMK süre hesabı. Kök ve beş eski şık korunmuş, ek D doğru bilgi olduğu için olumsuz kökte çeldiricidir. Konu sürelerdir. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "a1d3f0907a7582390d42caf4db80883df38cdcc95f6e1522e0f4e9e8afdc7136",
+      "guncelKayitSha256": "a1d3f0907a7582390d42caf4db80883df38cdcc95f6e1522e0f4e9e8afdc7136"
+    },
+    {
+      "id": "c25-uds2-25",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS2 A S.25, PDF s.9, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/2_MUHENDIS_INSAAT_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553"
+      ],
+      "gerekce": "Resmî A anahtarı B → karıştırılmış F. Basılı B, aktif, pasif ve sükûnetteki yanal zemin basıncı katsayılarının simgeleridir. Ek E, katsayılarla farklı zemin büyüklüklerini birleştirir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Geoteknik. Kök ve beş şık aynı. Kök fiziksel basınç yerine boyutsuz katsayıları soracak biçimde kesinleşmeli. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "Aktif, pasif ve sükûnetteki yanal zemin basıncı katsayılarının simgelerini sor. Ka, Kp ve K₀ gösterimini bütün şıklarda tutarlı kullan.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "dogru",
+        "yanlis",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "dead9c1d5724d98ce061aa0ff13ede5110e7bb3c6a3da90ec94f72399adf5839",
+      "guncelKayitSha256": "7ac41adad1a2b8f5d4dd8a617d9b15448849f823d3fab839fdabd8f7bf9c39b4"
+    },
+    {
+      "id": "c25-uds12-30",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS12 A S.30, PDF s.9, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/12_TEKNIKER_BILGISAYAR_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/tekniker-bilgisayar-itiraz-sonuclari25122025104407",
+        "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış D. Basılı D, switch-case ile belirli eşitlik dallanmalarının ifade edilebilmesidir. Ek do-while bir döngüdür. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "C dili. Kök aynı. switch ifadesi tamsayı türündeki denetim ifadesinin sabit durumlarıyla sınırlı olduğu için kapsamı açıklamada belirt. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "8b328b836a424e7986c71225683f33238be536706a0ceae8910d52bcfb3b16a7",
+      "guncelKayitSha256": "8b328b836a424e7986c71225683f33238be536706a0ceae8910d52bcfb3b16a7"
+    },
+    {
+      "id": "c25-uds6-42",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS6 A S.42, PDF s.11, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/6_SOSYAL_CALISMACI_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/sosyal-calismaci-itiraz-sonuclari25122025104321",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5275.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış E. Basılı D, yetişkinlerle aynı yerde kalmanın çocuklara tanınmış bir hak olduğu iddiasıdır. 5275 m.11 çocuk kapalı ceza infaz kurumları ve ayrılmış bölümler öngörür. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Çocuk infaz hakları. Sağlık hizmeti hakkı eklenmiş. Eğitim, bilgi ve aileyle iletişim çeldiricileri bağlama uygun. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "813fa09d2bdffd1a31d34ea1351743defe79655bb329d9683db6276a84a855cb",
+      "guncelKayitSha256": "813fa09d2bdffd1a31d34ea1351743defe79655bb329d9683db6276a84a855cb"
+    },
+    {
+      "id": "c25-uds8-34",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS8 A S.34, PDF s.10, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/8_PEDAGOG_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/pedagog-itiraz-sonuclari25122025104340"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış E. Basılı E, depresyon şüphesiyle çocuk-ergen psikiyatrisine yönlendirmedir. Soru bir belirti kümelenmesi ve rehberlik yönlendirmesi örneğidir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Pedagoji. Uzun senaryo ve beş şık aynen korunmuş. DEHB ek şıkkının dikkat sorunuyla kısmi örtüşmesi, duygu durum ve uyku belirtileriyle ayrışıyor. Telif benzerliği yüksek. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "984e1d28e26eebfd25fa5375554f774e0bfb255e8716832ab69bc1ac7018695a",
+      "guncelKayitSha256": "984e1d28e26eebfd25fa5375554f774e0bfb255e8716832ab69bc1ac7018695a"
+    },
+    {
+      "id": "c25-uds12-35",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS12 A S.35, PDF s.10, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/12_TEKNIKER_BILGISAYAR_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/tekniker-bilgisayar-itiraz-sonuclari25122025104407",
+        "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BM2025BEA1002.pdf#page=258"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış C. Basılı E, algoritmanın belirli bir dilde uygulanma zorunluluğudur. Ek F de yanlıştır çünkü algoritmanın işlemleri sonlu olmalıdır. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Algoritma. Aynı olumsuz tekil köke ikinci doğru eklenmiş. MEB materyali sonluluk ve dil bağımsızlığını ayırıyor. Resmî kitapçık 1, uyarlama 2 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "İki cevap için olumsuz kökü çoğullaştır. Tek cevap için ek F’yi doğru bir algoritma özelliğiyle değiştir.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "ddbfa5efe105fbd63e3151e809681259f5a24a4d040255d3f93cf56488f1415d",
+      "guncelKayitSha256": "e442e89233e9d30d99762b248988714b39377f257bb4e2015b9b175aa46f95d6"
+    },
+    {
+      "id": "c25-uds6-33",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS6 A S.33, PDF s.10, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/6_SOSYAL_CALISMACI_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/sosyal-calismaci-itiraz-sonuclari25122025104321",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5395.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı B → karıştırılmış E. Basılı B, algılama ve yönlendirme sırasıdır. 5395 m.35(1) iki yeteneği o sırada düzenler. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Çocuk koruma. İki boşluk bir şıkla cevaplanır. Kök aynı, yakın anlamlı kavrama/yönlendirme eklenmiş ve madde metnindeki tam terimler belirleyici. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "8345edddeb9c7f760707285e20e2fecd13baf587f7819cd9a63ffef30be24e70",
+      "guncelKayitSha256": "8345edddeb9c7f760707285e20e2fecd13baf587f7819cd9a63ffef30be24e70"
+    },
+    {
+      "id": "c25-uds4-27",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS4 A S.27, PDF s.8, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/4_MUHENDIS_GIDA_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/muhendis-gida-itiraz-sonuclari25122025104218",
+        "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/6/1810/files/2024/04/AHTTv600.pdf#page=210"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış B. Basılı E, III ve IV grubudur. Konumsal gradyanların ele alındığı genel modelde geçici sıcaklık zaman ve konuma bağlı, yatışkın sıcaklık zamandan bağımsızdır. Topak ısı kapasitesi yaklaşımında II bazı koşullarda geçerli olabilir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Isı aktarımı. Aynı kök, öncüller ve beş kombinasyon. Özel model varsayımı belirtilmemiş. İki doğru öncül bir şıkla seçilir. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "Kökte ihmal edilemeyen sıcaklık gradyanları varsayımını belirt. Yatışkın durumda konuma göre değişebildiğini ve zamandan bağımsız olduğunu ifade et. Anahtar B.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "75b8145a1e6932e725be7def4a6ab6a4605611e6dee13eea0be28055a7c53da2",
+      "guncelKayitSha256": "f799aed445170615ec49202bc522b985aac1d87f968a692c4884686cc63f585c"
+    },
+    {
+      "id": "c25-uds3-19",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS3 A S.19, PDF s.7, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/3_MUHENDIS_MAKINE_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/muhendis-makine-itiraz-sonuclari25122025104240"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış D. Basılı C, mekanizma terminolojisinde kinematik çift türü olmayan radyatör çifttir. Döner, kayar, vidalı, silindirik ve küresel çiftler gerçek kategorilerdir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Makine ve mekanizmalar. Kök aynı, vidalı çift gerçek bir örnek olarak ilave edilmiş. Olumsuzluk vurgulu. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "a9c0dc2374707f184d9bdc4de82884cf290ce759f8cad7ed07855d9f5480bab8",
+      "guncelKayitSha256": "a9c0dc2374707f184d9bdc4de82884cf290ce759f8cad7ed07855d9f5480bab8"
+    },
+    {
+      "id": "c25-uds9-34",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS9 A S.34, PDF s.10, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/9_TEKNIKER_ELEKTRIK_ELEKTRONIK_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış E. Basılı E, her komut darbesinde belirli bir adım hareketi yapan adım motorudur. Servo darbe komutu alabilse de geri beslemeli konumlama kavramıyla ayrılır. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Elektrik-elektronik. Uzun kök ve kaynak şıkları aynı, servo yakın çeldirici. İçsel sabit adım özelliği açıklamada vurgulanabilir. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "51a5286142675f6c861852fc3f2f005b2aaaf72bd888994d8f3700462d458b0e",
+      "guncelKayitSha256": "51a5286142675f6c861852fc3f2f005b2aaaf72bd888994d8f3700462d458b0e"
+    },
+    {
+      "id": "c25-gys7-75",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 GYS7 A S.75, PDF s.14, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/gorev/7_GRUP_KORUMAveGUVENLIK_SEFI_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025102738",
+        "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/1222021100307Adli%20ve%20%C3%96nleme%20Aramalar%C4%B1%20Y%C3%B6netmeli%C4%9Fi.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı B → karıştırılmış C. Basılı B, önleme aramalarına gece yasağı öne sürer. Yönetmeliğin m.31 hükmü önleme aramalarının, denetim ve kontrollerin her zaman yapılabileceğini düzenler. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Arama zamanı. Aynı kök ve beş şık. Adli aramanın gece istisnaları ile önleme araması ayrı kalıyor. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "c2fe086eec3476ff3030daf7cd60ef1e5c6f6bc42656a62b77a26f60ccd2ab4d",
+      "guncelKayitSha256": "c2fe086eec3476ff3030daf7cd60ef1e5c6f6bc42656a62b77a26f60ccd2ab4d"
+    },
+    {
+      "id": "c25-uds11-19",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS11 A S.19, PDF s.7, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/11_TEKNIKER_MAKINE_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış B. Basılı C, dişli çiftinin yuvarlanma geometrisindeki bölüm dairesi çapıdır. Ek modül adımı bir çap türü değildir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Makine elemanları. Kök aynı, ikinci bir aykırı ölçü terimi eklenmiş. Çap türleri daha güçlü çeldiriciler. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "4f67d350fff94de84c385a7e23a12ab685314d453275d17399d6d9e8d23cd348",
+      "guncelKayitSha256": "4f67d350fff94de84c385a7e23a12ab685314d453275d17399d6d9e8d23cd348"
+    },
+    {
+      "id": "c25-gys6-8",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 GYS6 A S.8, PDF s.3, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/gorev/6_GRUP_SEF_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025102738"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış A. Basılı C, İstanbul Hükûmetinin otoritesini artırma yorumudur. Bildirim ve protesto telgrafı gönderilmesi bu amacı göstermez. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Havza Genelgesi ve Millî Mücadele. Uzun kaynak kökü ve bütün seçenekler korunmuş. Telif benzerliği yüksek. Olumsuz çıkarım vurgulu. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "bfdca9bbbe979f64f933ecefe8f60719e26b2377c654a0515cd06d9c19db26e6",
+      "guncelKayitSha256": "bfdca9bbbe979f64f933ecefe8f60719e26b2377c654a0515cd06d9c19db26e6"
+    },
+    {
+      "id": "c25-uds11-38",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS11 A S.38, PDF s.11, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/11_TEKNIKER_MAKINE_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://europa.eu/youreurope/business/product-rules-compliance/general-product-compliance/ce-marking/index_en.htm",
+        "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=oj%3AJOC_2022_247_R"
+      ],
+      "gerekce": "Resmî A anahtarı A → karıştırılmış D. Basılı A, CE’yi hedefler. Avrupa Komisyonu CE’yi ürünün uygulanabilir AB mevzuatı gereklerine uygunluğuyla ilgili bir işaret olarak tanımlar. Genel bir CE belgesi veya bütün AB standartlarına uygunluk anlamına gelmez. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Ürün uygunluğu. Kök ve doğru şıktaki belge kategorisi yanıltıcı. DIN, ASTM, AISI ve JIS aynı tür AB uygunluk işaretleri değildir. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "İlgili AB ürün mevzuatına uygunluğu beyan etmek için ürün üzerine iliştirilen işareti sor. D’de CE işareti kullan ve diğer seçenekleri işaret/markalama terimleriyle biçimsel olarak eşitle.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "dogru",
+        "yanlis",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "d43877dcd74be910f534008baf07ec630453dfbdf4384a5843f20d826fda21ed",
+      "guncelKayitSha256": "21a3cc953117637c7a43cefe98946dff965f2b58d8801ab51a06cf50d40e5702"
+    },
+    {
+      "id": "c25-uds10-39",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS10 A S.39, PDF s.11, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/10_TEKNIKER_INSAAT_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış E. Basılı D, yatay kurbun dışından içine verilen enine eğim olan deverdir. Ek klotoid, geçiş eğrisi olup bu eğimin adı değildir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Yol geometrisi. Kök ve beş kaynak şıkkı korunmuş, klotoid benzer bağlamda geçerli bir çeldirici. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "c722b2f68878b43ffd051a4d604899f1ab6f49d009529bbb474f9d5d3c0839aa",
+      "guncelKayitSha256": "c722b2f68878b43ffd051a4d604899f1ab6f49d009529bbb474f9d5d3c0839aa"
+    },
+    {
+      "id": "c25-gys1-58",
+      "grup": "resmi-2025",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 GYS1 A S.58, PDF s.11, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/gorev/1_GRUP_SUBE_MUDURU_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025102738",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/sube-muduru-itiraz-sonuclari25122025103237",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4982.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış A. Basılı C, kurulun genel raporunu haziran sonunda TBMM’ye göndereceğini söyler. 4982 m.30 nisan sonunu öngörür. Ek D, bağlı/ilgili/ilişkili kurumlar için bakanlık aracılığı kuralıdır. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Bilgi edinme raporu. Aynı olumsuz kök, ek madde ayrıntısı doğru bir çeldirici. Şubat ve nisan sonları ile iki aylık açıklama süresi ayrışıyor. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "4a494ca2ddbcac199f2be93ee7f449c38ab0dfbccb0624cb1d491a6c4de40fae",
+      "guncelKayitSha256": "4a494ca2ddbcac199f2be93ee7f449c38ab0dfbccb0624cb1d491a6c4de40fae"
+    },
+    {
+      "id": "c23-uds2-72",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS2 A S.72, PDF s.14, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_2_BYLGYSAYAR_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış C. Basılı C, baskı tramında birim inç başına satır sayısı olan LPI’dır. DPI nokta, PPI piksel sayısına karşılık gelir. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Bilgisayar/baskı. Aynı beş seçenek, kökte inch yerine inç yazım normalleştirmesi var. LPI için baskı/tram bağlamı açıklamada yararlı. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "c57d9dcb67ecbb6b586a0d86543cd265502265d624283bdd96e62fee7c53ed73",
+      "guncelKayitSha256": "c57d9dcb67ecbb6b586a0d86543cd265502265d624283bdd96e62fee7c53ed73"
+    },
+    {
+      "id": "c23-uds2-78",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS2 A S.78, PDF s.15, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_2_BYLGYSAYAR_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış C. Basılı D, şebeke beslemesini bilgisayar bileşenlerine uygun çıkışlara dönüştüren güç kaynağıdır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Donanım. Kök aynı ve dört özgün seçenek korunmuş. Yönlendirici çıkarılmış, CPU ve ekran kartı eklenmiş. Yeni çeldiriciler kasa donanımına daha yakın. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "210041aed5609a6606699f548fe6a79368df8e79d75157520542a59255159049",
+      "guncelKayitSha256": "210041aed5609a6606699f548fe6a79368df8e79d75157520542a59255159049"
+    },
+    {
+      "id": "c25-uds10-26",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS10 A S.26, PDF s.8, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/10_TEKNIKER_INSAAT_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış C. Basılı E, eğilme momenti ve kesme kuvveti iddiasıdır. İdeal mafsallı kafes modelinde dış yükler düğümlerdedir ve çubuklarda eksenel kuvvet oluşur. Ek D bu nedenle doğru bir önermedir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "Yapı mekaniği. Kök ve beş kaynak şıkkı aynı. Altıncı şık temel ideal model varsayımını yineliyor fakat doğru cevap sayısını etkilemiyor. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "644b86956820ecc0c2db2f4265c0351a3528bc7401a018137e42903b64cf3b19",
+      "guncelKayitSha256": "644b86956820ecc0c2db2f4265c0351a3528bc7401a018137e42903b64cf3b19"
+    },
+    {
+      "id": "c23-uds3-75",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS3 A S.75, PDF s.14, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_3_ELEKTRYK_TEKNYKERY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Temel%20Plc%20Sistemleri.pdf#page=69",
+        "https://www.megep.meb.gov.tr/mte_program_modul/moduller/Gemi%20Otomasyon%20Sistemleri.pdf#page=122"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış B. Basılı C, PLC’ye kumanda girişi olmayan LED ampuldür. Ek E’deki kontaktör bobini de bir çıkış yüküdür. Kontaktörün yardımcı kontağı farklı bir elemandır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "PLC. Kök tekil ve olumsuz, eklenen bobin ikinci doğruyu oluşturuyor. Resmî kitapçık 1, uyarlama 2 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "İki seçim için çoğul olumsuz kök yaz. Tek cevap için bobin yerine gerçek bir PLC giriş elemanı kullan.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "345b0e4b6f18a45787c520f460fbcc1cbc2074833bc40090caebd4ed0080d58c",
+      "guncelKayitSha256": "d681618a688e498e6089f2d328e59700df5e393d451effacbff6e61858132264"
+    },
+    {
+      "id": "c25-uds11-53",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS11 A S.53, PDF s.13, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/11_TEKNIKER_MAKINE_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6331.pdf"
+      ],
+      "gerekce": "Resmî A anahtarı A → karıştırılmış A. Basılı A, meslek hastalığıdır. 6331 m.3(1)(l) tanımında belirleyici unsur mesleki risklere maruziyettir. İş yerinde ortaya çıkma kendi başına yeterli ölçüt değildir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM itiraz duyurusunda bu unvan için sonuç bağlantısı yok. Soru bazlı sonraki karar açık kaynaktan saptanmadı.",
+      "olcmeNotu": "İş sağlığı ve güvenliği. Aynı kök, genel kronik rahatsızlık eklenmiş. İşyeri bağlantısı ile mesleki maruziyet ayrımı kesinleştirilmeli. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "inceleyiciOnerisi": "Kökte mesleki risklere maruz kalma ile hastalık arasındaki neden bağını doğrudan sor. Anahtar A.",
+      "degisenAlanlar": [
+        "varyantSurumu",
+        "soru"
+      ],
+      "oncekiKayitSha256": "bd776747ce6735a2297233e1afe16a5bf94486da9f61f8b2876133f4005d171c",
+      "guncelKayitSha256": "1519f52194050cf884be1eceaed554788da41a83bdfa67998859d2ad2ed12d9e"
+    },
+    {
+      "id": "c23-uds6-70",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2023.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2023-08-19 UDS6 A S.70, PDF s.14, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2023_08/24140849_6_ELEKTRYK_TEKNYSYENY_A.pdf",
+        "https://odsgm.meb.gov.tr/www/19-agustos-2023-tarihinde-yapilan-adalet-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinavlarinin-soru-kitapciklari-ve-cevap-anahtarlari/icerik/999/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarina-iliskin-duyuru22092023054428",
+        "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Lojik%20Uygulamalar%C4%B1%202.pdf#page=38"
+      ],
+      "gerekce": "Resmî A anahtarı C → karıştırılmış E. Basılı C, MEB Lojik Uygulamaları modülünde birer bitin yalnız eşitliğini sınayan yarım karşılaştırıcıdır. Eşitlik işlevi daha kapsamlı karşılaştırıcıdan ayrılır. 22.09.2023 PGM sonuç duyurusu soru bazında bir karar vermiyor. Bu soru kitapçık anahtarında iptal işaretli değil.",
+      "olcmeNotu": "Sayısal elektronik. Kök aynı, tam toplayıcı eklenmiş. Terim sınavın dayandığı MEB sınıflandırmasına uygundur. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "906d60eab9459dc555740b51f4a2c8f35ff763543a8d2ff0eb16c93325e49a32",
+      "guncelKayitSha256": "906d60eab9459dc555740b51f4a2c8f35ff763543a8d2ff0eb16c93325e49a32"
+    },
+    {
+      "id": "c25-uds6-27",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS6 A S.27, PDF s.8, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/6_SOSYAL_CALISMACI_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/sosyal-calismaci-itiraz-sonuclari25122025104321"
+      ],
+      "gerekce": "Resmî A anahtarı E → karıştırılmış F. Basılı E, standart yaklaşım adı olarak kullanılmayan kontrollü aile terapisidir. Eklenen çözüm odaklı aile terapisi kullanılan bir yaklaşımdır. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Ailelerle sosyal hizmet. Kaynak kökü ve beş şık aynı, güncel bir terapi yaklaşımı eklenmiş. Olumsuzluk vurgulu. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "781dccc1c43db150b59ed2376a031558035528779c029355aeba7d0ae19c5192",
+      "guncelKayitSha256": "781dccc1c43db150b59ed2376a031558035528779c029355aeba7d0ae19c5192"
+    },
+    {
+      "id": "c25-uds8-15",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-cikmis-2025.json",
+      "inceleyici": "arsiv",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2025-11-30 UDS8 A S.15, PDF s.6, anahtar s.17, telif uyarısı s.16",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/11/adalet/unvan/8_PEDAGOG_A.pdf",
+        "https://odsgm.meb.gov.tr/www/30-kasim-2025-tarihinde-gerceklestirilen-adalet-bakanligi-personeli-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinavi-soru-ve-cevap-anahtarlari-yayimlandi/icerik/1513/tr",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/unvan-degisikligi-yazili-sinav-sorularina-ve-cevap-anahtarina-itiraz-sonuclari25122025103553",
+        "https://pgm.adalet.gov.tr/Home/SayfaDetay/pedagog-itiraz-sonuclari25122025104340"
+      ],
+      "gerekce": "Resmî A anahtarı D → karıştırılmış A. Basılı D, çocuğun kendi tercihinin başkası için de geçerli olacağını varsaymasıyla örneklenen Piaget’nin benmerkezci düşünmesidir. Bu soru kitapçık anahtarında iptal işaretli değil. 25.12.2025 PGM bu unvan için yalnız kişisel sonuç sorgusu yayımladı. Soru bazlı sonraki karar açık kaynaktan okunamıyor.",
+      "olcmeNotu": "Bilişsel gelişim. Aynı örnek ve beş şık, animizm başka bir işlem öncesi özellik olarak işlevsel ek çeldirici. Resmî kitapçık 1, uyarlama 1 doğru seçim. Kök ve kaynak şıklar büyük ölçüde örtüşüyor. MEB arka sayfası yazılı izin kaydı içeriyor. Yeniden yayım izni doğrulanmadı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "ce466853a1211c0cb320e4fbd2aac26c0802167b95591520491cb94ec1b77c2b",
+      "guncelKayitSha256": "ce466853a1211c0cb320e4fbd2aac26c0802167b95591520491cb94ec1b77c2b"
+    },
+    {
+      "id": "oz-b12-492-harclar-027",
+      "grup": "kanun",
+      "dosya": "gys-sorular-mevzuat-ozgun.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "492 m. 37/1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.492.pdf"
+      ],
+      "gerekce": "İlgili mahkeme veya daire, süresinde ödenmeyen harcı sürenin sonundan itibaren 15 gün içinde o yerin vergi dairesine yazıyla bildirir.",
+      "olcmeNotu": "Kök kapsamı ve süre başlangıcını veriyor. Süre ve makam çeldiricileri tek doğru bırakıyor. Yazım düzenli.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "f62ac36def21532bdb45089495ddc23be7fbe283aa8107667b73a4905a81263b",
+      "guncelKayitSha256": "f62ac36def21532bdb45089495ddc23be7fbe283aa8107667b73a4905a81263b"
+    },
+    {
+      "id": "eh-adl-6284-uygulama-ckkstd40-0183",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6284 Uygulama Yönetmeliği m. 40/3 ve 41/2",
+      "kaynaklar": [
+        "https://mevzuat.adalet.gov.tr/mevzuat/108912",
+        "https://magdur.adalet.gov.tr/Resimler/Dergi/13062025141550Mevzuat%20Kitap%C3%A7%C4%B1%C4%9F%C4%B1.pdf#page=157"
+      ],
+      "gerekce": "Yayın süresi ayda en az 90 dakikadır. En az 30 dakikası 17.00–22.00 arasında olmak üzere yayınlar 08.00–22.00 arasında yapılır. İlgili dersler ilköğretim ve ortaöğretim müfredatına konulur.",
+      "olcmeNotu": "E tek tam eşleşmedir. C başlıkları yapay biçimde ters çeviriyor. Yükseköğrenim hükmü m. 41/3’te sosyal sorumluluk projelerine ilişkindir. Kök ve dikey çizgili şıklar okumayı zorlaştırıyor.",
+      "inceleyiciOnerisi": "Yayın süresi ve saatleri ile derslerin konulacağı öğretim kademelerini doğrudan sorun. İki ögeyi her şıkta iki kısa satırla verin.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "ff0dd308b4664d5cef8c29aa4857d967604655c1bb350c97cbaccf68c4174afd",
+      "guncelKayitSha256": "5210e2e564bfdedd77d112242cf40d09af2af6730ee54ba104a5d8d909a2c8bc"
+    },
+    {
+      "id": "eh-adl-01723",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-yazi-isleri.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Adlî Yargı Yazı İşleri Yönetmeliği m. 8/8-e ve g; ayrıca m. 105/2-e ve g",
+      "kaynaklar": [
+        "https://www.resmigazete.gov.tr/eskiler/2015/08/20150806-3.htm",
+        "https://mevzuat.adalet.gov.tr/mevzuat/106456"
+      ],
+      "gerekce": "Güvencenin iadesine ilişkin işlemler ile harç ve yargılama gideri müzekkeresi görevleri iki ayrı bentte yazı işleri müdürüne verilir.",
+      "olcmeNotu": "İki doğru seçim var. Diğer görevler farklı müdürlük ve personele ilişkin. Tekil soru kökü iki doğruyla uyumsuz. m. 8 bölge adliye mahkemesi başlığında.",
+      "inceleyiciOnerisi": "Kökte bölge adliye mahkemesindeki yazı işleri müdürünü açıkça belirtin ve iki görevin seçileceğini yazın. Dayanağı m. 8/8-e ve g olarak verin.",
+      "degisenAlanlar": [
+        "madde",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "869cf2fe967137100325af9b6720b30d680670ed481983d0bfb7f86001d02221",
+      "guncelKayitSha256": "5f83ddbf2d82494f899ce50ecc1367bb65545ad1a82e4a8cc4228a0aa4cc6706"
+    },
+    {
+      "id": "icra-iik-b-036",
+      "grup": "kanun",
+      "dosya": "gys-sorular-ozgun-icra-iik-b.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2004 m. 128/a, birinci ve ikinci fıkralar",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2004.pdf"
+      ],
+      "gerekce": "İlk şikâyet süresi rapor tebliğinden itibaren yedi gündür. Tekrar takdir için iki yıl, kesinleşen takdirin yapıldığı tarihten başlar. Doğal afetler ve imar durumunda çok önemli değişiklik oluşturan benzer hâller için istisna vardır.",
+      "olcmeNotu": "Yedi günlük gider yatırma süresi ayrı bir aşamadır. Aynı sayıyı kullanan çeldiriciler iki süreyi ayırt ettiriyor. Kök istisnayı saklı tutuyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "fe97547f48c375ea4dd58ce09ec81261db4b42fdf82abc979045624b8d5b374d",
+      "guncelKayitSha256": "fe97547f48c375ea4dd58ce09ec81261db4b42fdf82abc979045624b8d5b374d"
+    },
+    {
+      "id": "eh-adl-00618",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-yargi.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "2576 m. 6/a, m. 5/1-a ve b, m. 3/A-a ve b",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2576.pdf"
+      ],
+      "gerekce": "Vergi mahkemeleri genel bütçeye, il özel idarelerine, belediyelere ve köylere ait belirtilen mali yükümlere ve bunların zam, ceza ve tarifelerine ilişkin davaları çözer. Genel iptal ve tam yargı görevleri m. 5/1-a ve b’de ayrı düzenlenir.",
+      "olcmeNotu": "E tek makul eşleştirme fakat kanunun aidiyet koşulunu atlıyor. Geniş şekliyle her vergi, resim ve harç uyuşmazlığına genellenebilir. F için mevcut atıf m. 5/1-b’yi de kapsamalı.",
+      "inceleyiciOnerisi": "E’yi m. 6/a’daki kurumlara ait mali yükümlere ilişkin davalarla sınırlayın. Dayanakta m. 5/1-b’yi de gösterin.",
+      "degisenAlanlar": [
+        "dogru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "95e5328e92c3a3f4ab954a5c603ab3f968f26098665000b3e46001e730560b1a",
+      "guncelKayitSha256": "f4135d0a7156f5770e8c90e1594a33dd1f171b684a6548e5444b169e57f1f508"
+    },
+    {
+      "id": "md-0996",
+      "grup": "kanun",
+      "dosya": "gys-sorular-mevzuat-detay.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Adalet Bakanlığı Disiplin Yönetmeliği m. 18/2",
+      "kaynaklar": [
+        "https://adaylik.adalet.gov.tr/Sayfa/disiplin-yonetmeligi366",
+        "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/232020110643Disiplin%20Y%C3%B6netmeli%C4%9Fi.pdf#page=3"
+      ],
+      "gerekce": "Devlet memurluğundan çıkarma cezası teklifinin üst sınırı, soruşturma dosyasının Yüksek Disiplin Kuruluna gönderilmesinden itibaren altı aydır.",
+      "olcmeNotu": "Süre başlangıcı ve işlem doğru. Soruşturma açma zamanaşımındaki ayrı altı aylık süreyle karışmıyor. Şıklar dil ve biçim bakımından tutarlı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "19b9459cb688264f12fb81c6745a33ec147587dcfd4a81ba6775cc477de1f8e0",
+      "guncelKayitSha256": "19b9459cb688264f12fb81c6745a33ec147587dcfd4a81ba6775cc477de1f8e0"
+    },
+    {
+      "id": "eh-adl-6284-kanun-ckkstd-v2-0071",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6284 m. 18/1 ve 2",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6284.pdf"
+      ],
+      "gerekce": "6284 kapsamında nafakaya karar verildiğinde ve yükümlünün SGK ile bağlantısı bulunduğunda korunan kişinin başvurusu aranmaksızın aylık, maaş veya ücretten icra müdürlüğü tahsil eder.",
+      "olcmeNotu": "Şıklar makamı ve tahsil kaynağını ayırıyor. Mevcut dayanak etiketine 4787 de yazılmış. Madde 18 burada 6284 sayılı Kanuna aittir.",
+      "inceleyiciOnerisi": "Dayanakta yalnız 6284 m. 18/2’yi ve açıklamada gerekirse m. 18/1’deki yerleşim yeri kuralını verin. Kökte 6284 uyarınca hükmedilmiş nafakayı belirtin.",
+      "degisenAlanlar": [
+        "madde",
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "845b1469fd58b946fe6e55bc210b5c4aa3ae916eb63bbb5661ce56f5b2f3653b",
+      "guncelKayitSha256": "000da4323445ea8d91eaeaef50b22c356704f2f61283b0a2931f60f2281ccb4e"
+    },
+    {
+      "id": "sorutxt-resmi-6100-111",
+      "grup": "kanun",
+      "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6100 m. 111/1 ve 2",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf"
+      ],
+      "gerekce": "J ilk fıkradaki aynı davalı, aslilik-ferîlik ve hukuki veya ekonomik bağlantı şartlarını verir. I, asli talebin esastan reddi olmadan fer’î talebin incelenememesi ve hükme bağlanamaması kuralını verir.",
+      "olcmeNotu": "İki seçenek doğrudan maddeye ait. Öteki maddelerden uzun alıntılar sınav becerisini kanun metni taramaya kaydırıyor. Ek-2/D içeriğin hangi sınava ait olduğunu bilmeyi gerektiren editoryal bağlam.",
+      "inceleyiciOnerisi": "‘Hangi iki ifade doğrudur?’ biçimini kullanın. Ek-2/D’yi gerekiyorsa konu etiketinde tutun ve çeldiricileri terditli dava ölçütlerinden kurun.",
+      "degisenAlanlar": [
+        "soru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "d38c18984b9cee1d7657e02744768a98fa7cfa2d07fa68bae7663c50edce1b73",
+      "guncelKayitSha256": "4614a80a48c1adc97095f5a8522552bbb0a87219421fb808113477d8247d7e29"
+    },
+    {
+      "id": "sorutxt-resmi-6100-145",
+      "grup": "kanun",
+      "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6100 m. 145/1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf"
+      ],
+      "gerekce": "Süreden sonra delil ileri sürülememesi kuraldır. Sonradan delil sunma yargılamayı geciktirme amacı taşımıyorsa veya delilin süresinde ileri sürülememesi ilgili tarafın kusurundan kaynaklanmıyorsa mahkeme izin verebilir.",
+      "olcmeNotu": "I tek ilgili seçenek. ‘Gecikme’ ifadesi belirsiz ve diğer maddelerden uzun çeldiriciler konu dışı. İki sebep seçimliktir ve mahkemenin kararı takdiridir.",
+      "inceleyiciOnerisi": "I’de ‘gecikme’ yerine ‘delilin süresinde ileri sürülememesi’ yazın ve makul sayıda delil süreleriyle ilgili çeldirici kullanın.",
+      "degisenAlanlar": [
+        "dogru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "785351a33f52a7a32055978dccc89a1e91e9e2ce5fb2d32dc6adfdc70a0f9df0",
+      "guncelKayitSha256": "4d87330233e73411bcedbc50916d89361120902dcddc80839992be2182c79a5f"
+    },
+    {
+      "id": "eh-ek-adl-5510-f-nal-neg-0027",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-eksik-dersler.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5510 m. 102/1-j, m-4-b, c ve ç, n",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5510.pdf"
+      ],
+      "gerekce": "D’deki bir asgari ücret cezası aykırıdır. J bendi aylık defter ve belge ibraz etmeme cezası tavanına bağlı olarak her sigortalı veya sandık iştirakçisi başına asgari ücretin onda birini öngörür. A, B, C ve E ilgili alt bentlerdeki oran ve tavanlarla uyumludur.",
+      "olcmeNotu": "Beyanname ve dış tespit kapsamı ancak kısaltmalardan çıkarılıyor. E’de fiilî işe uygun meslek adı ve kodunun gerçeğe aykırı bildirilmesi koşulu örtük. Negatif kök tek cevap bırakıyor.",
+      "inceleyiciOnerisi": "Dayanağı j, m-4-b/c/ç ve n olarak genişletin. ‘MPHB’, ‘PEK’ ve ‘x’ yerine açık terim ve oran kullanın. E’de aykırı bildirim koşulunu yazın.",
+      "degisenAlanlar": [
+        "madde",
+        "dogru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "69719293cf4596645563c989465564b43fc4033d12f0ce0332e974b7becc33f7",
+      "guncelKayitSha256": "59ba484ca1045453152a69f1be9925b3587e1c525317a9fa335c6927cfff7e72"
+    },
+    {
+      "id": "eh-adl-63cbk-det-0075",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "63 sayılı CBK m. 6/1, karşılaştırma için m. 7/1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/19.5.63.pdf"
+      ],
+      "gerekce": "M. 6/1 kasten öldürme ve bu suça teşebbüs, neticesi sebebiyle ağırlaşmış yaralama ve işkence, çocuğun cinsel istismarı ve nitelikli cinsel saldırı mağdurlarını kapsar.",
+      "olcmeNotu": "E tek doğru liste. ‘Ve teşebbüs’ hangi suça bağlandığını açık söylemiyor. M. 7’deki kırılgan gruplara sunulan hizmetlerin kapsamı farklı. -0054 aynı şık ve aynı hükmü tekrar ediyor.",
+      "inceleyiciOnerisi": "E’de ‘kasten öldürme ve bu suça teşebbüs’ yazın. Bu soruyu koruyup -0054’ü farklı bir kazanıma yönlendirin.",
+      "degisenAlanlar": [
+        "dogru"
+      ],
+      "oncekiKayitSha256": "baaad5bf57306e08fc0d4a0c3e23e0d58e7650dcaef75b2aa16ebf6799a39dee",
+      "guncelKayitSha256": "b157581228cad66c6ab56d6003ad1174002d5082e64ce74e06e1ee550407df03"
+    },
+    {
+      "id": "eh-adl-63cbk-det-0054",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "karantina",
+      "yanitUyumu": true,
+      "oncekiAktif": false,
+      "aktif": false,
+      "dayanak": "63 sayılı CBK m. 6/1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/19.5.63.pdf"
+      ],
+      "gerekce": "D’de sayılan suçlar m. 6/1’de yer alır. Teşebbüs ibaresi kasten öldürme suçuna bağlanır.",
+      "olcmeNotu": "-0075 ile doğru seçenek ve diğer dört çeldirici birebir aynı. ‘Suç katalogu’ ifadesi ayrıca yazım kusurlu. Tekrar, aynı sınavda birbirine cevap veren iki madde yaratır.",
+      "inceleyiciOnerisi": "Bu kaydı pilot havuzundan çıkarın veya m. 6’nın hizmetlerinden başka bir uygulama ilişkisini özgün çeldiricilerle sorun.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "cab1ad6a3b69ee4c7e8c8a26d5ab502e38ee66502702e400e350df1de36e7a7d",
+      "guncelKayitSha256": "cab1ad6a3b69ee4c7e8c8a26d5ab502e38ee66502702e400e350df1de36e7a7d"
+    },
+    {
+      "id": "oz-b10-4982-bilgi-edinme-015",
+      "grup": "kanun",
+      "dosya": "gys-sorular-mevzuat-ozgun.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "4982 m. 29/2",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4982.pdf"
+      ],
+      "gerekce": "Kanuna göre erişilen bilgi ve belgelerin ticari amaçla hem çoğaltılması hem kullanılması yasaktır.",
+      "olcmeNotu": "Kök kanunla erişimi açıkça sınırlıyor. Süre ve izin uyduran çeldiriciler maddeye göre eleniyor. Ticari yazımı anlaşılır.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "c204d0253b88182f8b29a4df216a8b2fa5bc50a8b8628ab0905147eebda8da64",
+      "guncelKayitSha256": "c204d0253b88182f8b29a4df216a8b2fa5bc50a8b8628ab0905147eebda8da64"
+    },
+    {
+      "id": "eh-adl-04466",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-yargi.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5275 m. 92/1 ve 2",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5275.pdf"
+      ],
+      "gerekce": "Cezanın ertelenmesi m. 92/1’de açıkça sayılır. Yetkili makamın yazılı emri ve ikinci fıkradaki özel hâl ayrıca düzenlenir.",
+      "olcmeNotu": "‘Açıkça sayılmıştır’ ifadesi, kurum dışı sosyal etkinliğe katılmanın başka bir izin veya eğitim kapsamında değerlendirilebilmesi ihtimalini ayırıyor. Tek doğru D.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "086fba70c220e4fb7a8e4db7c6c41baa3364a4e076563b2700ae3122b96ce2bd",
+      "guncelKayitSha256": "086fba70c220e4fb7a8e4db7c6c41baa3364a4e076563b2700ae3122b96ce2bd"
+    },
+    {
+      "id": "kapsam-c-014",
+      "grup": "kanun",
+      "dosya": "gys-sorular-ozgun-kapsam-c.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6331 m. 38/1-c",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6331.pdf"
+      ],
+      "gerekce": "Diğer maddeler yayım tarihinden itibaren altı ay sonra yürürlüğe girer.",
+      "olcmeNotu": "Kök bent kapsamlarını doğru ayırıyor. (a)(1)’deki değişiklik ve AYM iptali (c) bendinin cevabını etkilemiyor. Süre çeldiricileri tutarlı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "f653a5dda66f3a6d0e56586ef4af7106489858ca90aa0174aaf00b8bb5f1189e",
+      "guncelKayitSha256": "f653a5dda66f3a6d0e56586ef4af7106489858ca90aa0174aaf00b8bb5f1189e"
+    },
+    {
+      "id": "kapsam-d-146",
+      "grup": "kanun",
+      "dosya": "gys-sorular-ozgun-kapsam-d.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5395 geçici m. 2/8",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5395.pdf"
+      ],
+      "gerekce": "Geçiş maddesinde kabul edilen usul ve esaslar 5717 sayılı Kanun uyarınca yapılan çocuk teslim işlemlerine de uygulanır.",
+      "olcmeNotu": "Kök geçiş hükmünü ve çocuk teslimini ayrı ayrı belirtiyor. Kanun adları birbirinden ayrılabilir ve biçimleri tutarlı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "124bff5a5d865fc88988a3b0b3de35d7bba2b04b68b48e26c230eec726528926",
+      "guncelKayitSha256": "124bff5a5d865fc88988a3b0b3de35d7bba2b04b68b48e26c230eec726528926"
+    },
+    {
+      "id": "eh-adl-03726",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-yargi.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5271 m. 147/1-i-5",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.pdf"
+      ],
+      "gerekce": "İmzadan çekinme hâlinde bunun nedenleri ifade veya sorgu tutanağına yazılır.",
+      "olcmeNotu": "Soru işlemin yeniden yapılmasını veya geçersizliği özellikle ayırıyor. Çeldiriciler kolay olsa da hüküm tek cevap bırakıyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "e04cf292a3c8738ac26869877d62c56de69b9207bd41770fde022f534cfd4ba8",
+      "guncelKayitSha256": "e04cf292a3c8738ac26869877d62c56de69b9207bd41770fde022f534cfd4ba8"
+    },
+    {
+      "id": "esk-adl-07020",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eski-havuz-denetlenen.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5018 m. 13-k",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5018.pdf"
+      ],
+      "gerekce": "Program yapısına dayalı, kurumsal ve ekonomik sonuçları gösterecek sınıflandırmayı uluslararası standartlara uygun olarak Cumhurbaşkanlığı belirler.",
+      "olcmeNotu": "Hazine ve Maliye Bakanlığı ve Strateji ve Bütçe Başkanlığı makul çeldiriciler. Yazımda ‘m. 13’ boşluğu iyileştirilebilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "71a755d31cabdd14ad5b41acb95d48d496c73267cff59f740c92d05caacd0106",
+      "guncelKayitSha256": "71a755d31cabdd14ad5b41acb95d48d496c73267cff59f740c92d05caacd0106"
+    },
+    {
+      "id": "gece-f-gys-029",
+      "grup": "kanun",
+      "dosya": "gys-sorular-ozgun-mevzuat-f-02.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Adalet Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği m. 2/1-2 ve 5; 19.06.2025 RG değişikliği m. 1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9468&MevzuatTur=7&MevzuatTertip=5",
+        "https://www.resmigazete.gov.tr/eskiler/2025/06/20250619-2.htm"
+      ],
+      "gerekce": "İkinci fıkra Ceza İnfaz Kurumları ve Tutukevlerini, Denetimli Serbestlik Müdürlüklerini ve Adlî Tıp Kurumu Başkanlığını açıkça kapsam dışında sayar. Birinci fıkra kapsama giren merkez ve taşra personelini m. 5’teki atamalarla sınırlar.",
+      "olcmeNotu": "D, E ve H açık istisna. Tekil kök üç doğruyla uyumsuz. Seçeneklerde teşkilat ve personel karışık. C, F ve G’nin kapsama girmesi genel statüye ve atanılacak unvana bağlı.",
+      "inceleyiciOnerisi": "Resmî başlıktaki ‘Unvan’ yazımını kullanın. ‘Hangi üç birim 2. maddenin ikinci fıkrasında açıkça kapsam dışında sayılmıştır?’ diye sorun ve tüm seçenekleri aynı türde yazın.",
+      "degisenAlanlar": [
+        "soru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "c63e924c5d637b4d8a23d098a436de4aab9a9e4c4b7edabc509fa6b66ba1867b",
+      "guncelKayitSha256": "1e21ff3038725baa84ece82bdc9040b57bcf455945c92059519aa67deb4cff96"
+    },
+    {
+      "id": "eh-adl-05300",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-657.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "657 m. 36-IX; karşılaştırma için VIII",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.657.pdf"
+      ],
+      "gerekce": "Sahil Güvenlik Hizmetleri Sınıfı komutanlık kadrolarındaki subay ve astsubayları kapsar. Uzman jandarma ayrı sınıftadır.",
+      "olcmeNotu": "B hükmü eksiksiz verir. D aynı maddenin komşu bendinden iyi bir çeldirici. Tipografi tutarlı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "2019ef8adcca6ca00aebc44bd3c29826c1c523edf9a6e028eb9819d7c1611675",
+      "guncelKayitSha256": "2019ef8adcca6ca00aebc44bd3c29826c1c523edf9a6e028eb9819d7c1611675"
+    },
+    {
+      "id": "eh-adl-6284tt-det-0061",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Teknik Yöntemlerle Takip Yönetmeliği m. 9/3 ve m. 10",
+      "kaynaklar": [
+        "https://magdur.adalet.gov.tr/Resimler/Dokuman/992021105501y%C3%B6netmelik.pdf#page=6"
+      ],
+      "gerekce": "Komisyon elverişlilik raporunu hazırlar. ŞÖNİM, elverişli vakada gerekli bilgi ve belgelerle talebi ivedilikle aile mahkemesine sunar. Kararı hâkim verir.",
+      "olcmeNotu": "A tek doğru kurum sıralaması. A’da sorulandan fazla bilgi olmasına rağmen hâkime ilişkin ek ifade doğru. Mahkemeye doğrudan gelen vakalar ayrı fıkrada.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "f84bd413717bb6b1db9e287391ee91ebdcc9b4a9b68ba93c755a86634844260b",
+      "guncelKayitSha256": "f84bd413717bb6b1db9e287391ee91ebdcc9b4a9b68ba93c755a86634844260b"
+    },
+    {
+      "id": "eh-adl-01500",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-adalet-personel.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 11/1 ve Ek-1; 08.12.2020 RG değişikliği m. 8",
+      "kaynaklar": [
+        "https://mevzuat.adalet.gov.tr/mevzuat/114128",
+        "https://www.resmigazete.gov.tr/eskiler/2020/12/20201208.pdf#page=4"
+      ],
+      "gerekce": "Ek-1 Başvuru Formuna öğrenim belgesi ve sınav sonuç belgesinin aslı, bilgisayar çıktısı veya ilgili sınav biriminin onaylı örneği eşlik eder.",
+      "olcmeNotu": "Başvuru aşaması açık. Diğer şıklar atama veya değerlendirme evrakı. Usulün genel kuralı soruluyor. ‘m. 11’e göre’ kesme ve boşluk biçimi birleştirilebilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "8bcd7bb422ee00975c4cf81b7b1eed582c214886b6bc0ac5c331598d551a17f4",
+      "guncelKayitSha256": "8bcd7bb422ee00975c4cf81b7b1eed582c214886b6bc0ac5c331598d551a17f4"
+    },
+    {
+      "id": "eh-adl-00147",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-tebligat.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik m. 7/1; 7201 m. 4/1",
+      "kaynaklar": [
+        "https://mevzuat.adalet.gov.tr/mevzuat/109483",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.7201.pdf"
+      ],
+      "gerekce": "Zorunlu masraf miktarını il idare kurulları her mali yılbaşında, yere olan uzaklığa göre her merkez ve bağlı ilçe için ayrı tespit eder.",
+      "olcmeNotu": "B tek doğru makam ve zaman eşleşmesi. Kök ‘kurul, ne zaman’ sırasını soruyor fakat şıklar ‘zaman, kurul’ biçiminde. Masraf tazminatı alanlara ilişkin istisna kökün geniş yorumlanmaması için açıklanabilir.",
+      "inceleyiciOnerisi": "Şıkları kurul–zaman düzeninde yazın. Açıklamada uzaklık ölçütünü ve Harcırah Kanunu m. 49 tazminatı alanlara ilişkin istisnayı belirtin.",
+      "degisenAlanlar": [
+        "dogru",
+        "yanlis",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "f3b526aceb3d419c389374197f9b75be5ffb9be3bcab3e077a65a487f4702c08",
+      "guncelKayitSha256": "2993ef2c6f1cbb80ac70c53813e3282ff783a5f6ca84c6e5df215e5f3199af62"
+    },
+    {
+      "id": "eh-adl-cocuk-teslimi-kisisel-iliski-ckkstd-0074",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Çocuk Teslimi Yönetmeliği m. 25/6",
+      "kaynaklar": [
+        "https://www.resmigazete.gov.tr/eskiler/2022/08/20220804-11.htm",
+        "https://mevzuat.adalet.gov.tr/mevzuat/103826"
+      ],
+      "gerekce": "Hak sahibi veya yükümlü ceza infaz kurumunda hükümlü veya tutuklu olarak bulunuyorsa işlemler o kurum aracılığıyla yürütülür.",
+      "olcmeNotu": "E tek doğru. m. 27/3 kökün sorduğu koşulu kanıtlamıyor. ‘Hükümlü olduğunda’ ibaresi ceza infaz kurumunda bulunma koşulunu düşürüyor.",
+      "inceleyiciOnerisi": "Köke ceza infaz kurumunda bulunma koşulunu koyun ve dayanağı m. 25/6 ile sınırlayın. Yönetmeliğin tam adını kaynak alanında kullanın.",
+      "degisenAlanlar": [
+        "madde",
+        "soru"
+      ],
+      "oncekiKayitSha256": "4c681d4b07ffdf304ac7bf5bc8307d2620f6bce4c5dfaa2c2f1ffb5661fdd710",
+      "guncelKayitSha256": "3fb266c01a71cf214ccbda0bcebeb4f4b961a1255707850c50898e23b9d9f5e5"
+    },
+    {
+      "id": "kapsam-ttk1-004",
+      "grup": "kanun",
+      "dosya": "gys-sorular-ozgun-kapsam-ttk1.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6102 m. 10/1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf"
+      ],
+      "gerekce": "Aksine sözleşme olmadığında ticari borcun faizi, belirli vade varsa vadenin bitiminden itibaren işler. Belirli vade yoksa ihtar günü esas alınır.",
+      "olcmeNotu": "Kök belirli vade, ticari nitelik ve sözleşme yokluğunu veriyor. İhtar ve dava tarihi çeldiricileri ayrı hukuki durumları düşündürüyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "fd31bf4f5c47e566b13bad34271de25dd907b314618da880dbadb0e5c3f05b02",
+      "guncelKayitSha256": "fd31bf4f5c47e566b13bad34271de25dd907b314618da880dbadb0e5c3f05b02"
+    },
+    {
+      "id": "ks-p2-022",
+      "grup": "kanun",
+      "dosya": "gys-sorular-kamusinav-parti2.json",
+      "inceleyici": "mevzuat",
+      "durum": "karantina",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": false,
+      "dayanak": "7201 m. 7/a/1-2; elektronik tebligat istisnası için m. 7/a/3",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.7201.pdf",
+        "https://www.resmigazete.gov.tr/eskiler/2018/12/20181206-2.htm"
+      ],
+      "gerekce": "C ve D’deki nitelikler kendi başlarına fıkra 1 zorunluluğu doğurmaz. E ancak fıkra 1 dışındaki ve talebi olmayan gerçek kişilere daraltılırsa doğru olur. Zorunlu listedeki gerçek kişilere talep olmasa da elektronik tebligat yapılır.",
+      "olcmeNotu": "C/D/E seçeneklerinin dar yorumda üç doğru olması hedeflenir. Yazıldığı hâliyle E, A/F/I’deki gerçek kişileri de içerebiliyor ve D ile örtüşüyor. Tekil kök üç seçimle uyumsuz.",
+      "inceleyiciOnerisi": "‘Sırf belirtilen sıfatları nedeniyle hangi üç gruba elektronik tebligat zorunlu değildir?’ diye sorun. E’yi açıkça birinci fıkra dışına çekip C, D ve E’yi birbirini kapsamayan somut örnekler olarak kurun.",
+      "degisenAlanlar": [
+        "aciklama",
+        "pasif",
+        "pasifNeden"
+      ],
+      "oncekiKayitSha256": "e48c2348dbcf1bc06c851b214b5e148152bba5530a9ae0f2f269fbaacfe8e61f",
+      "guncelKayitSha256": "2075d95a24fe7d2e1c8440354ffa11617dd703f7f674da0da9fcd011fafd3b33"
+    },
+    {
+      "id": "esk-adl-00089",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eski-havuz-denetlenen.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "7201 m. 22",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.7201.pdf"
+      ],
+      "gerekce": "Muhatap yerine tebligat yapılacak kişinin görünüşe göre 18 yaşından küçük olmaması ve bariz şekilde ehliyetsiz bulunmaması gerekir.",
+      "olcmeNotu": "A, koşulların birlikte sağlandığını doğru aktarır. Kök, bu yaş ve ehliyet hükmünün muhatap yerine tebligat bağlamına özgü olduğunu açıkça söylemiyor.",
+      "inceleyiciOnerisi": "Köke ‘muhatap yerine kendisine tebliğ yapılacak’ ifadesini ekleyin. Diğer teslim şartlarının da sağlandığı varsayımını koruyun.",
+      "degisenAlanlar": [
+        "soru"
+      ],
+      "oncekiKayitSha256": "23ee5b981dd03a1b2c81f8cb6557d2718905c637e3e03c535d573664f9ae2d5c",
+      "guncelKayitSha256": "bda869b7a674589fb83ce8c0221c67e6616409e3cf04ada8f93eaf81aa349e55"
+    },
+    {
+      "id": "eh-ek-adl-1136-on-k-nc-ckkstd40-0028",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-eksik-dersler.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "1136 m. 177/2, 7409 m. 2 değişikliği",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1136.pdf"
+      ],
+      "gerekce": "Birden fazla baronun olduğu ilde her baro adli yardım bürosu oluşturur. Yargı mercilerinin talep ettiği görevlendirmelerde TBB’nin elektronik sistemi üzerinden eşitlik gözetilir.",
+      "olcmeNotu": "A örgütlenmeyi doğru veriyor. Ortak büro ile ortak elektronik kanal arasındaki fark açıklamada korunmalı. Cümle içinde ‘aynı’ küçük harfle yazılabilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "3891034901cc6efaa889a685b5786fa7e6a3ef16c3185722d71ec5f21f900d78",
+      "guncelKayitSha256": "3891034901cc6efaa889a685b5786fa7e6a3ef16c3185722d71ec5f21f900d78"
+    },
+    {
+      "id": "eh-adl-5395-yeni-0157",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-magdur-aile.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5395 m. 41/1 ve 2",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5395.pdf"
+      ],
+      "gerekce": "Birer örneği çocuğun avukatı veya yasal temsilcisi savcıdan, mahkemeden veya çocuk hâkiminden alabilir. Çocuğa içerik anlatılır. Çocuğun yararı gerektirirse yasal temsilcinin incelemesine kısmen veya tümüyle yasak konabilir.",
+      "olcmeNotu": "A genel yetkiyi doğru veriyor. Çeldiriciler belirgin biçimde ilgisiz. Kökün sınırsız örnek alabilme hakkı gibi okunma riski var.",
+      "inceleyiciOnerisi": "Kökte ‘kural olarak’ deyin. Açıklamada ikinci fıkra istisnasını ve çocuk ile avukatın istisna kapsamı dışında oluşunu gösterin.",
+      "degisenAlanlar": [
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "4963c715297c663b33db3e575b43f5d41ac5d1d2fc00c3e31456759f95571f22",
+      "guncelKayitSha256": "93bd3715143de055bdeef14a1ca93eaf97d108b7d73b30ed7220c6b42eec156f"
+    },
+    {
+      "id": "eh-adl-05465",
+      "grup": "kanun",
+      "dosya": "gys-sorular-eh-uyap-segbis.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "İdarî Yargı Yazı İşleri Yönetmeliği m. 5/8",
+      "kaynaklar": [
+        "https://www.resmigazete.gov.tr/eskiler/2015/07/20150711-18.htm",
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5"
+      ],
+      "gerekce": "UYAP üzerinden hazırlanmış ve güvenli elektronik imzalı belgenin fizikî örneği aslına uygunluğu belirtilerek başkan, görevlendirdiği üye veya yazı işleri müdürünce imzalanabilir.",
+      "olcmeNotu": "C listelenen yetkililerden biridir. Soru ‘hangisi imzalayabilir’ dediği için diğer iki yetkilinin şıklarda olmaması sorun yaratmıyor. Kök UYAP hazırlama koşulunu atlıyor.",
+      "inceleyiciOnerisi": "Köke UYAP üzerinden hazırlanmış olma koşulunu ekleyin. Açıklamada üç imza yetkilisini birlikte sayın.",
+      "degisenAlanlar": [
+        "soru",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "a922d00bc61f46691d75dbd0128661e138a0caee86915f57a0fc4178be2ea18a",
+      "guncelKayitSha256": "2ad4b9da733d41bea14338bc6005b872c1fc8b352725a46648a9bcbe0238def3"
+    },
+    {
+      "id": "eh-adl-09036",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5176 m. 2/5",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5176.pdf#page=2"
+      ],
+      "gerekce": "Kurul ayda dört defa toplanır. Toplantı ve karar yeter sayıları aynı fıkrada ayrıca düzenlenir.",
+      "olcmeNotu": "Tek ve açık cevap. Sayısal şıklar aynı biçimde. Dilerseniz kökte 5176 sayılı Kanun adı da görünür kılınabilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "ed8141678e9ef5aafae189be9dc6d6860a1bc16cde054933f3fdbf0a318e8568",
+      "guncelKayitSha256": "ed8141678e9ef5aafae189be9dc6d6860a1bc16cde054933f3fdbf0a318e8568"
+    },
+    {
+      "id": "eh-adl-07549",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5393 m. 29/2",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf"
+      ],
+      "gerekce": "Özürsüz veya izinsiz olarak arka arkaya üç birleşim günü ya da bir yıl içindeki toplantıların yarısına katılmayan üye hakkında, savunması alındıktan sonra üye tam sayısının salt çoğunluğuyla karar verilir.",
+      "olcmeNotu": "A tek doğru karar yeter sayısı. D, başka bir belediye denetimi hükmündeki oranı çağrıştıran uygun çeldirici. Kök çoğunluğu soruyor, koşullar açıklamada gösterilebilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "d5f36ca7c4137c2753e483c743f4f9342e2693dfc033f52b1a9881b48674feb4",
+      "guncelKayitSha256": "d5f36ca7c4137c2753e483c743f4f9342e2693dfc033f52b1a9881b48674feb4"
+    },
+    {
+      "id": "eh-adl-07690",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5393 m. 57/1-2; özel hâl için 57/4",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf"
+      ],
+      "gerekce": "Kanunda öngörülen ciddi aksama hâkimce saptandıktan sonra İçişleri Bakanı belediye başkanına makul süre verir. Aksama giderilemezse hizmetin yerine getirilmesini o ilin valisinden ister.",
+      "olcmeNotu": "E tek doğru. Kök makul süreyle genel yolu işaret ediyor. Terör veya şiddetle mücadeleye ilişkin özel valilik yolu ayrıca düzenlenir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "26b3071a5adde4f61224fdaa54a879a80e9ecf44ebc97a940e54f5b6f46a6014",
+      "guncelKayitSha256": "26b3071a5adde4f61224fdaa54a879a80e9ecf44ebc97a940e54f5b6f46a6014"
+    },
+    {
+      "id": "eh-adl-08351",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5302 m. 27/5; başkanlık için m. 25",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5302.pdf"
+      ],
+      "gerekce": "İl encümeni kararlarını başkan ve toplantıya katılan üyeler imzalar. Muhalif kalanlar gerekçelerini de açıklar.",
+      "olcmeNotu": "E tek doğru ve tam. ‘Yalnız vali’ çeldiricisi, karar imzacılarını encümene başkanlık eden makamla karıştırmayı ölçüyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "702a4be7fe173b920e600f8cdaba03d9f341bfcb98d9aa833f34065fa696bc66",
+      "guncelKayitSha256": "702a4be7fe173b920e600f8cdaba03d9f341bfcb98d9aa833f34065fa696bc66"
+    },
+    {
+      "id": "eh-adl-07521",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5393 m. 23 son fıkra",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf"
+      ],
+      "gerekce": "Kesinleşen meclis kararlarının özetleri uygun araçlarla yedi gün içinde halka duyurulur.",
+      "olcmeNotu": "C tek doğru. Beş ve on gün aynı maddedeki başka işlemlerin süreleri. E ve G küçük harfle başlıyor. Mülkî idare amirine gönderim ayrı bir yedi günlük yükümlülüktür.",
+      "inceleyiciOnerisi": "‘İki gün içinde’ ve ‘Bir gün içinde’ yazımıyla şıkları eşitleyin. Atıfta son fıkrayı belirtin.",
+      "degisenAlanlar": [
+        "yanlis",
+        "madde"
+      ],
+      "oncekiKayitSha256": "a859620beaa09d1b5a154e40d5b52ab4260e07690f7114c70b0b91f075b74836",
+      "guncelKayitSha256": "dc2aeb52b4160da019c7eb0400004b7dea183b89a03b110a82394d2f412e715e"
+    },
+    {
+      "id": "eh-adl-08334",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5302 m. 26/e",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5302.pdf"
+      ],
+      "gerekce": "Kanunlarda öngörülen cezaları vermek il encümenine ait görevlere dahildir.",
+      "olcmeNotu": "D hükmü doğrudan verir. İl özel idaresi bağlamı belirtiliyor. Organ ve makam çeldiricileri tutarlı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "fea3b956bc2cd9c779845d7a50ff3f78e9088ee83870dd3fc92c63aa0ded812b",
+      "guncelKayitSha256": "fea3b956bc2cd9c779845d7a50ff3f78e9088ee83870dd3fc92c63aa0ded812b"
+    },
+    {
+      "id": "st-ort-036",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-sorutxt-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5393 m. 26/1",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf"
+      ],
+      "gerekce": "Faaliyet raporunu değerlendirme ve denetim komisyonu ile soru, genel görüşme ve gensoru m. 26/1’de tek tek sayılır. D ve I birer, H üç yöntemi kapsar.",
+      "olcmeNotu": "Üç doğru seçenek beş kanuni yöntemi içeriyor. Tekil soru kökü üç seçimle uyumsuz. Meclis araştırması ve Sayıştay dış denetimi, belediye meclisinin bu yetki kapsamındaki yöntemleri değildir.",
+      "inceleyiciOnerisi": "‘Aşağıdaki seçeneklerden hangileri’ biçimini ve üç doğru seçeneği belirtin. Her şık tek yöntem olacak biçimde ayrılacaksa doğru cevap sayısını beşe çıkarın.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru"
+      ],
+      "oncekiKayitSha256": "064758e319669d9e3db35bf7f4f4d99a133e20a778c37b03f15069b0f66e3ddd",
+      "guncelKayitSha256": "d8fa094bfd1e0a1c3d697a8112bd4c893377a3ea3d5a55d1c873488b6c9c9b1d"
+    },
+    {
+      "id": "st-ort-010",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-sorutxt-ortak.json",
+      "inceleyici": "mevzuat",
+      "durum": "karantina",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": false,
+      "dayanak": "2646 sayılı Kararla yürürlüğe konulan Yönetmelik m. 25/1-3, 26/1-3; 5529 sayılı Kararla yürürlüğe konulan Yönetmelik m. 4, 22/4, 23/1, 24/5-6 ve 25/1,4",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/21.5.2646.pdf",
+        "https://www.resmigazete.gov.tr/eskiler/2022/04/20220426-11.pdf",
+        "https://www.tccb.tr/resmiyazisma/haber/1924/136650/gizlilik-dereceli-belgelerde-uygulanacak-usul-ve-esaslar-hakkinda-yonetmelik-yururluge-girdi"
+      ],
+      "gerekce": "Soru kökündeki 2646 m. 25-26 salt metin okumasında A/C/E/I’yi destekler. 5529 sayılı özel yönetmelik güncel millî dereceleri Çok Gizli, Gizli ve Hizmete Özel olarak sayar. Olağanüstü durumda Hizmete Özel belge fiziksel hazırlanır. Elektronik iletimin mümkün olmaması veya Kişiye Özel hâllerinde fiziksel gönderim vardır. Gizli belgenin zarf kayıt ve havale süreci EBYS’yi de içerebilir. E’nin kapsam ve ilk sayfa şartı m. 26/3’te, I m. 26/2’dedir.",
+      "olcmeNotu": "Dört seçim sayısına tekil kök eşlik ediyor. A ve C madde lafzını güncel ve koşulsuz uygulama kuralı gibi ölçüyor. B, D, F, G ve H 2646 hükümlerine göre elenir. E’nin çok sayfalı belgelerdeki uygulaması seçenekten anlaşılmıyor.",
+      "inceleyiciOnerisi": "Güncel uygulama sorusunda gizlilik dereceleri ve Hizmete Özel belgenin istisnalarını 5529’a göre yeniden kurun. ‘ACELE’ ve ‘GÜNLÜDÜR’ bilgisi için 2646 m. 26’nın kapsamını ve ilk sayfa koşulunu belirtin.",
+      "degisenAlanlar": [
+        "aciklama",
+        "pasif",
+        "pasifNeden"
+      ],
+      "oncekiKayitSha256": "9991512536a6bf3e11d9689f1b7d2f0cac7a444735248ebc29ee30e01dc5b4fb",
+      "guncelKayitSha256": "d546fa41ca81845eb77da7c57d1599b2b658d17ca138d2168d4f406784b87673"
+    },
+    {
+      "id": "esk-adl-07427",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eski-havuz-denetlenen.json",
+      "inceleyici": "mevzuat",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5393 m. 11/2; 7551 m. 14",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf",
+        "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y3/KanunMetni/86885abc-31f7-49fd-b835-a2522993bd1b.htm"
+      ],
+      "gerekce": "Nüfusu 2.000’in altına düşen belediye köye dönüştürülür ve tasfiyesini il özel idaresi yapar. 7551 ilk cümleyi yeniden düzenlemiştir. İller Bankasının rolü karşılanamayan borçlarla ilgilidir.",
+      "olcmeNotu": "A tek doğru. C ve E uygulamadaki farklı kurumları çağrıştırıyor. ‘m. 11’e’ biçiminde boşluk okunabilirliği artırır.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "c0b88e0d7a5e19d0a9d9474b5248bb74b3ca68bfe7f6704b83d7d5cd67dfda54",
+      "guncelKayitSha256": "c0b88e0d7a5e19d0a9d9474b5248bb74b3ca68bfe7f6704b83d7d5cd67dfda54"
+    },
+    {
+      "id": "oz-b04-ortak-5442-il-idaresi-006",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-mevzuat-ozgun.json",
+      "inceleyici": "mevzuat",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5442 m. 9 birinci fıkra ve A bendi",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.5442.pdf"
+      ],
+      "gerekce": "Vali ilde Cumhurbaşkanının temsilcisi ve idari yürütme vasıtasıdır. İlin genel idaresinden Cumhurbaşkanına karşı sorumludur.",
+      "olcmeNotu": "D tek doğru ancak yalnız doğru seçenek iki tam cümle yerine ayraçla veriliyor ve biçim cevap ipucu oluyor. Mülga siyasî makamları içeren B çeldiricisi kolay elenir.",
+      "inceleyiciOnerisi": "D’yi diğer şıklarla aynı dilbilgisel yapıda yazın. Kökte yinelenen ‘Aşağıdakilerden hangisi doğrudur?’ satırını kaldırın.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru"
+      ],
+      "oncekiKayitSha256": "c204458c67ee30c926c1e713f847b9f11aa14010ca3eafe06ace315ee4514c7f",
+      "guncelKayitSha256": "93cc858ad1f1d5496acdda5d6cf1ec164730641e749cb94fc78ef78f3ff21420"
+    },
+    {
+      "id": "eh-adl-gen128-1-ckkstd40-0006",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "06.03.2007, Tespit ve Değerlendirme Formu, PDF s. 5, merkezdeki birimler için ortak olanlar, sıra 6",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=5"
+      ],
+      "gerekce": "İhale ve sözleşme yazışmaları için birim arşivinde 5 yıl, kurum arşivinde 10 yıl öngörülür. Evrakı ayıklama ve imha komisyonu değerlendirir.",
+      "olcmeNotu": "Benzeyen sürelerin ve işlem sonuçlarının kullanılması uygun. Arşiv adlarındaki eğik çizgiler cetveldeki merkez ayrımını bulanıklaştırıyor.",
+      "inceleyiciOnerisi": "Tüm şıklarda cetveldeki “birim arşivinde” ve “kurum arşivinde” adlarını kullan. Kökü ek formun ilgili satırıyla sınırla.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru",
+        "yanlis",
+        "aciklama",
+        "mevzuatAlinti"
+      ],
+      "oncekiKayitSha256": "0a7760dcc20be807fc1c2d13cf9a0bb5bb12e8536ebb7eb47d369c04cf102d8e",
+      "guncelKayitSha256": "c1a3b57a8015a8498bffd17b0eaa15d7250d775afa550e6f17a0a96c2fd71869"
+    },
+    {
+      "id": "eh-adl-gen25-1-det-0031",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "21.11.2011, Genelge s. 1, Anayasa m. 140/6 atfı",
+      "kaynaklar": [
+        "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/182202014212625_1nolu.pdf#page=1",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf"
+      ],
+      "gerekce": "Genelgenin girişinde Anayasa m. 140/6 uyarınca hâkimler ve savcıların idarî görevleri yönünden Adalet Bakanlığına bağlı olduğu belirtilir.",
+      "olcmeNotu": "İdarî görev ayrımı açık. Tek cevap var. TBMM ve valilik çeldiricileri kolay eleniyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "a772d1e713b2b59cd074d96ed493c783fc3753ed6ac9dd531ad9690819d2afbc",
+      "guncelKayitSha256": "a772d1e713b2b59cd074d96ed493c783fc3753ed6ac9dd531ad9690819d2afbc"
+    },
+    {
+      "id": "eh-adl-gen125-rebuild-0068",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "09.02.2006, Genelge s. 1, bent 5 ve 8",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/125.pdf#page=1"
+      ],
+      "gerekce": "Teknik birimler talimatın uygulanmasını UYAP birim sorumlusuna aylık, yetkili servislere bildirilen arızalar ve destek taleplerini haftalık raporlar. Süresinde giderilemeyen arızaların gerekli belge, teknik rapor ve tutanakları Bilgi İşlem Dairesi Başkanlığına gider.",
+      "olcmeNotu": "Üç doğru şıkla tekil kök uyuşmuyor. Raporlama yoktur ve beş yılda bir gibi şıklar zayıf.",
+      "inceleyiciOnerisi": "Kökü “Teknik birimlerin raporlama görevleriyle ilgili aşağıdakilerden hangileri doğrudur?” yap. A ve I’de rapor muhatabını UYAP birim sorumlusu olarak belirt.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru"
+      ],
+      "oncekiKayitSha256": "a584943b3ff607b0746a9f5a658b2ac09c71bacf6fb91b6e8ba187cd4bbd80ee",
+      "guncelKayitSha256": "60f690a8b3616c733a52aef4ab135581a5327ae981096a0327785984c1bb1ab8"
+    },
+    {
+      "id": "eh-adl-gen150-rebuild-0058",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "14.12.2011, Genelge PDF s. 3–4, aktarılan Yönetmelik m. 17/1 ve talimat 3. Yürürlükteki 5271 m. 94",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf#page=3",
+        "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf#page=4",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.pdf"
+      ],
+      "gerekce": "2011 Genelgesinde aktarılan Yönetmelik m. 17/1 uyarınca yakalama yerindeki Cumhuriyet başsavcılığı yetkili merci ile irtibata geçer. B ve D 2011 metnindeki yol tutuklaması sırasını aktarır. 5271 sayılı Kanun m. 94/2’nin 2014 sonrası metni 24 saat içinde yetkili hâkim veya mahkemece SEGBİS yoluyla sorgu veya ifade alınmasını öngörür.",
+      "olcmeNotu": "E tarihsel metinde tek açık aykırılık. B ve D’nin güncel usul gibi okunması riski var. A’nın hâkim veya mahkeme yakalama emri, C’nin yakalama yeri ve uygun görme koşulları eksik.",
+      "inceleyiciOnerisi": "Kökte 2011 Genelgesinde aktarılan Yönetmelik m. 17/1’in o tarihteki metnini açıkça sor. A’yı yakalama emri üzerine yakalanan kişi ile sınırla. C’de merci uygun görürse ve en yakın kullanıma hazır başsavcılık veya mahkeme koşullarını yaz. Açıklamada mevcut CMK m. 94/2’yi belirt.",
+      "degisenAlanlar": [
+        "soru",
+        "yanlis",
+        "aciklama"
+      ],
+      "oncekiKayitSha256": "b4a3234df9c30ffe430c39ca4203f2fef04488c824a6c60ed6087bc38eaeed6d",
+      "guncelKayitSha256": "d63d1ce13d6e8a0525d2efea146e0097415e2ed0007b2dc2248e992c791bc6d4"
+    },
+    {
+      "id": "eh-adl-gen128-1-ckkstd40-0059",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "06.03.2007, Tespit ve Değerlendirme Formu, PDF s. 12, sıra 28",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=12"
+      ],
+      "gerekce": "Ceza ve Tevkifevleri Genel Müdürlüğü altında, Çocuk Gözetim Eğitim ve İyileştirme İşleri Şube Müdürlüğünün Bakan Onayları satırında 5 yıl birim arşivi, 10 yıl kurum arşivi ve Devlet Arşivine gönderme kaydı vardır.",
+      "olcmeNotu": "E süreleri ve işlemi birlikte karşılıyor. Şube başlığını ve merkez cetvelinin sütun adlarını aynen kullanmak kapsamı belirginleştirir.",
+      "inceleyiciOnerisi": "Kökte Çocuk Gözetim Eğitim ve İyileştirme İşleri Şube Müdürlüğünü belirt. Şıklarda “birim arşivinde” ve “kurum arşivinde” yaz.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru",
+        "yanlis",
+        "aciklama",
+        "mevzuatAlinti"
+      ],
+      "oncekiKayitSha256": "d511fe306d98c528dc90d518a4d4ab331c14a34f8223e71172b3a01cb461b1a0",
+      "guncelKayitSha256": "edd6a89e2f7d10dedee93787ac69370b437686294e4cb8ecfe7b51e543dea0a6"
+    },
+    {
+      "id": "eh-adl-gen128-1-ckkstd40-0077",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "06.03.2007, Tespit ve Değerlendirme Formu, Hukuk İşleri Genel Müdürlüğü, PDF s. 16, sıra 16",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=15",
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=16"
+      ],
+      "gerekce": "Hukuk İşleri Genel Müdürlüğü cetvelinde avukatların Bakanlık şahsi sicil dosyaları birim arşivinde 5, kurum arşivinde 96 yıl saklanır. Önemli şahsiyetlere ait olanlar Devlet Arşivine gönderilir.",
+      "olcmeNotu": "96 yıl resmî cetvel görüntüsünden doğrulandı. Eğik çizgili arşiv adları merkez teşkilatı için gereksiz belirsizlik yaratıyor.",
+      "inceleyiciOnerisi": "Şıkların sütun adlarını “birim arşivinde” ve “kurum arşivinde” yap.",
+      "degisenAlanlar": [
+        "dogru",
+        "yanlis",
+        "aciklama",
+        "mevzuatAlinti"
+      ],
+      "oncekiKayitSha256": "016617dc0e2eabcaafecb402875fbf0df20a8d2360dfcfbd6820effaaddc1d50",
+      "guncelKayitSha256": "dff1456fc0f5674d81ed77eb9a994bd48c5f41052d8f40394d9d04729f962c01"
+    },
+    {
+      "id": "eh-adl-gen124-1-ckkstd40-0066",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "10.11.2011, Genelge s. 1–2, giriş ve bent 10, 12",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/124-1.pdf#page=1",
+        "https://bigm.adalet.gov.tr/Resimler/pdf/124-1.pdf#page=2",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5070.pdf"
+      ],
+      "gerekce": "A, genelgenin aynı konudaki çelişkide güvenli elektronik imzalı belgeye üstünlük tanıyan 12. bendini tersine çevirir. HMK m. 205 atfı, 10. bendin UYAP imzalama kuralı ve girişte 5070 m. 5’e yapılan eşdeğerlik atfı metinde vardır.",
+      "olcmeNotu": "A tek yanlış. Olumsuzluk vurgulu. B’deki “madde” ifadesi için “bent” daha yerinde.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "f8062b52c9229ad6880fc79cbdb3d4381494bc3b27fde32987a4e77bbefed50e",
+      "guncelKayitSha256": "f8062b52c9229ad6880fc79cbdb3d4381494bc3b27fde32987a4e77bbefed50e"
+    },
+    {
+      "id": "eh-adl-gen25-1-det-0012",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "21.11.2011, Genelge s. 2, bent 2",
+      "kaynaklar": [
+        "https://cigm.adalet.gov.tr/Resimler/SayfaDokuman/182202014212625_1nolu.pdf#page=2"
+      ],
+      "gerekce": "2. bent sayı, konu ve tarihin yazıda yer alacağını, ilginin ise önceki yazıyla ilişki veya belgeye başvurma gerektiğinde gösterileceğini belirtir.",
+      "olcmeNotu": "Tek cevap E. Tarihli 25/1 metni ölçülüyor. İlgi içeren çeldiriciler koşullu unsuru sınar.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "940e7fa801df524a57be21685068d883ea778ef6799a2a20d24b94939d743656",
+      "guncelKayitSha256": "940e7fa801df524a57be21685068d883ea778ef6799a2a20d24b94939d743656"
+    },
+    {
+      "id": "eh-adl-gen128-1-ckkstd40-0026",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "karantina",
+      "yanitUyumu": false,
+      "oncekiAktif": true,
+      "aktif": false,
+      "dayanak": "06.03.2007, Tespit ve Değerlendirme Formu, Ceza İnfaz Kurumları ve Tutukevleri, PDF s. 27, sıra 1. Görselde hücre sınırı.",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=27"
+      ],
+      "gerekce": "Hükümlü defterinde “Süresiz” kaydı, Ünite Arşivi ve Birim Arşivi sütunlarını kapsayan tek bir hücrede yer alır. İşlem kaydı “Biriminde saklanır”. Hiçbir şık birleşik hücreyi doğru aktarmaz. A, B ve C cetvelde bulunmayan ayrı bir tire ekler.",
+      "olcmeNotu": "OCR düz metni sütun birleştirmesini kaybettiriyor. Mevcut şıklardan doğru cevap çıkmıyor.",
+      "inceleyiciOnerisi": "Kökü ek cetvele bağla. B’yi “Saklama süresi süresizdir ve defter biriminde saklanır.” olarak düzelt. Yanlış şıkları da tek süre ve işlem biçiminde yaz, ayrıca her arşiv sütununa yapay değer atama.",
+      "degisenAlanlar": [
+        "aciklama",
+        "mevzuatAlinti",
+        "pasif",
+        "pasifNeden"
+      ],
+      "oncekiKayitSha256": "c2717dda0115a02242bc202b590911ab6890334ce27cce7c0f6bc14fb3750aee",
+      "guncelKayitSha256": "4849554090cad203f84bbb7b42083efd74c9072141603dc32efa525485ac067c"
+    },
+    {
+      "id": "eh-adl-gen124-1-ckkstd40-0127",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "10.11.2011, Genelge s. 2 bent 1 ve s. 3 bent 21",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/124-1.pdf#page=2",
+        "https://bigm.adalet.gov.tr/Resimler/pdf/124-1.pdf#page=3"
+      ],
+      "gerekce": "21. bent tüm hâkimler, Cumhuriyet savcıları ve personelin alanlarına göre atanan eğitimleri bitirmelerini ister. 1. bent UYAP işlemleri için sistemde yapılamayan istisnaî hâlleri saklı tutar. III kişi kapsamını yanlış daraltır.",
+      "olcmeNotu": "Tek birleşim I ve II. Kaynak künyesinde her iki bende yer verilebilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "2803f71038ec32edf86bb434ec5135ff7fbed44f5228e5e47b8bfc54017fba0e",
+      "guncelKayitSha256": "2803f71038ec32edf86bb434ec5135ff7fbed44f5228e5e47b8bfc54017fba0e"
+    },
+    {
+      "id": "eh-adl-gen154-2-ckkstd40-0066",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "10.01.2023, Genelge s. 4, bent 25/a",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/resimler/1/dosya/154-2-nolu-genelge27-03-20243-16-pm.pdf#page=4"
+      ],
+      "gerekce": "Zorlama hapsi kararı itiraz kanun yoluna tâbidir ve karar kesinleşmeden infaz edilemez.",
+      "olcmeNotu": "Tek cevap açık. Diğer şıkların tamamı zaman veya yetkiyi değiştiriyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "d87d2bb962f42eca3bd90bb04bb979c519640d31506bd96b94b2190504055078",
+      "guncelKayitSha256": "d87d2bb962f42eca3bd90bb04bb979c519640d31506bd96b94b2190504055078"
+    },
+    {
+      "id": "eh-adl-gen150-rebuild-0074",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "14.12.2011, Genelge s. 1 giriş ve s. 5 bent 8–10",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf#page=1",
+        "https://bigm.adalet.gov.tr/Resimler/pdf/segbis_genelge.pdf#page=5"
+      ],
+      "gerekce": "8. bent SEGBİS kayıtlarının veri taşıyıcısına aktarılmasını, dosyada saklanmasını ve kanun yoluna başvurulduğunda ilgili mercilere gönderilmesini öngörür. B ve C, sırasıyla 10. ve 9. bentlerdeki başka kurallardır. E girişteki sistem tanımıdır.",
+      "olcmeNotu": "D ile diğer şıklar arasında kesin ayrım var. Kanun yolu odağındaki kök ile B, C, E’nin farklı konuları ölçmesi şıkları kolaylaştırıyor.",
+      "inceleyiciOnerisi": "Giriş ile 8–10. bentleri kapsayan genel SEGBİS kökü kullan veya doğrudan kayıtların kanun yolunda gönderilmesi hakkında birbirine benzeyen seçenekler oluştur.",
+      "degisenAlanlar": [
+        "soru"
+      ],
+      "oncekiKayitSha256": "e900878ca9ae738c9a47b0aeb3567b8b89063fdc364fb8a3658b8068c86294e0",
+      "guncelKayitSha256": "f2dcf83e370290d5fd64694bc17db06f8ff6348130b62b6f374a7878ab1fbd35"
+    },
+    {
+      "id": "eh-adl-gen154-2-ckkstd40-0069",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "10.01.2023, Genelge s. 3 bent 11/a–b ve s. 4 bent 22/c–e. 6284 m. 4/1-ç ve m. 8/6",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/resimler/1/dosya/154-2-nolu-genelge27-03-20243-16-pm.pdf#page=3",
+        "https://rayp.adalet.gov.tr/resimler/1/dosya/154-2-nolu-genelge27-03-20243-16-pm.pdf#page=4",
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6284.pdf"
+      ],
+      "gerekce": "11/a–b, hayatî tehlike ve diğer tedbirlerin yetersizliği hâlinde aydınlatılmış rızaya bağlı kimlik değişikliği talebinin değerlendirilmesini ve uygulama gizliliğini düzenler. 22/c–e, ŞÖNİM’in tebligat adresi olması, gizlilik korunarak UYAP kaydı ve ŞÖNİM ile kolluğa paylaşım, ayrıca nüfus müdürlüğüne gönderilmek üzere kararın ŞÖNİM’e iletilmesi hükümleridir.",
+      "olcmeNotu": "Altı doğru ifade var. Tekil kök ve 12 seçenek okumayı güçleştiriyor. Adres yayını ve belediye seçenekleri zayıf.",
+      "inceleyiciOnerisi": "Kökü “Aşağıdaki ifadelerden hangileri doğrudur?” yap veya beş şıklı öncül birleşimine çevir. A’da hakkında tedbir kararı verilen kişileri belirt. K’da mahkemeden talebin değerlendirilmesi ve G’de aydınlatılmış rıza koşulunu koru.",
+      "degisenAlanlar": [
+        "soru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "3e1dc35da851b14a064b57cdf65bc7cd944f8e3b63cbfc2c10300e12664ec736",
+      "guncelKayitSha256": "159d6cbe652746497c4678d156f22407081fce7110a0ba0a54afcb490a3a1b3f"
+    },
+    {
+      "id": "eh-adl-gen128-1-ckkstd40-0039",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "06.03.2007, Genelge s. 3–4, bent 5/A",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=3",
+        "https://rayp.adalet.gov.tr/Resimler/pdf/128-1.pdf#page=4"
+      ],
+      "gerekce": "Merkez teşkilatı komisyonlarının imha listeleri önce Devlet Arşivleri Genel Müdürlüğünün uygun görüşü, ardından Bakanlık onayıyla kesinleşir.",
+      "olcmeNotu": "B, tarihli metinde adı geçen kurumu doğru gösteriyor. Dönemin kurum adını korumak için soru kökündeki tarih önemli.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "9d96c00ccd9c46be11d3e6fae81d9c7111551b0d4e883cb22c0f639709adff61",
+      "guncelKayitSha256": "9d96c00ccd9c46be11d3e6fae81d9c7111551b0d4e883cb22c0f639709adff61"
+    },
+    {
+      "id": "eh-adl-gen124-1-ckkstd40-0005",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "10.11.2011, Genelge s. 3, bent 17",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/124-1.pdf#page=3"
+      ],
+      "gerekce": "Görevi veya görev yeri değişen, emekli olan veya başka sebeple meslekle ilişiği kesilen kullanıcılar ayrılmadan önce iş listelerindeki işlerini tamamlar.",
+      "olcmeNotu": "Tek cevap ve kapsam uyumlu. Yetkisiz şifre devri ve kayıt silme şıkları kolay elenir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "7129e43330b3e4c1adecd57297ddf3869a39cf40968d9ffa3c2cde5aaa50ef72",
+      "guncelKayitSha256": "7129e43330b3e4c1adecd57297ddf3869a39cf40968d9ffa3c2cde5aaa50ef72"
+    },
+    {
+      "id": "eh-adl-gen176-ckkstd40-0043",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "01.04.2021, Genelge s. 2 bent 2 ve s. 3 bent 10",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/resimler/1/dosya/142021084114176noluagogenelge01-04-202109-53.pdf#page=2",
+        "https://rayp.adalet.gov.tr/resimler/1/dosya/142021084114176noluagogenelge01-04-202109-53.pdf#page=3"
+      ],
+      "gerekce": "Beyan için özel ortam gerektiği veya şüpheli/sanıkla yüz yüze gelmemesinin gerektiği değerlendirilen diğer suç mağdurlarının beyanında AGO kullanılır. Hukuk muhakemesinde duruşmadaki çocuk tanığın beyanı AGO’da alınabilir.",
+      "olcmeNotu": "E, iki koşulu doğru eşleştiriyor. Künye iki bendi de içerebilir. Diğer şıklardaki çok dar ve ilgisiz eşleştirmeler kolay eleniyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "72c9e2558268472a8821ca349e8e75acd924c9dcbbc0d7ecc36baa84267e10d5",
+      "guncelKayitSha256": "72c9e2558268472a8821ca349e8e75acd924c9dcbbc0d7ecc36baa84267e10d5"
+    },
+    {
+      "id": "eh-adl-gen145-rebuild-0118",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "29.07.2010, Genelge s. 2, bent 17. İkincil olarak s. 1, bent 5, 9",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/145.pdf#page=1",
+        "https://bigm.adalet.gov.tr/Resimler/pdf/145.pdf#page=2"
+      ],
+      "gerekce": "Duyuru ya da belge olarak yayımlanacak taranmış belgeler PDF’ye çevrilir veya HTM sayfasına uygun metin olarak konur. Şablonlar ve site kapasitesi de genelgede düzenlenir.",
+      "olcmeNotu": "A tek cevap. HTM, HTML belgesini karşılar. Şablon, kapasite ve .exe seçenekleri ölçülen taranmış belge kuralıyla zayıf bağlantılı.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "40d861fe1c42539d354a14a0608243a7ed177dc6f5ee6e4dfca3ff84d8590165",
+      "guncelKayitSha256": "40d861fe1c42539d354a14a0608243a7ed177dc6f5ee6e4dfca3ff84d8590165"
+    },
+    {
+      "id": "eh-adl-gen125-rebuild-0073",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "09.02.2006, Genelge s. 1, bent 5 ve karşılaştırma için bent 8",
+      "kaynaklar": [
+        "https://bigm.adalet.gov.tr/Resimler/pdf/125.pdf#page=1"
+      ],
+      "gerekce": "Talimatın uygulanması takip edilerek UYAP birim sorumlusuna aylık rapor verilir. Haftalık rapor farklı konu olan yetkili servislere bildirilen arıza ve destek talepleri içindir.",
+      "olcmeNotu": "Tek cevap C. A haftalık arıza raporuyla karıştırmayı sınayan uygun bir çeldirici.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "2cd543c43cb46b0b1b10e301120e83521c09cdbcf195fa330e5bd74fd96e87d6",
+      "guncelKayitSha256": "2cd543c43cb46b0b1b10e301120e83521c09cdbcf195fa330e5bd74fd96e87d6"
+    },
+    {
+      "id": "eh-adl-gen176-ckkstd40-0008",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "01.04.2021, Genelge s. 3, bent 6",
+      "kaynaklar": [
+        "https://rayp.adalet.gov.tr/resimler/1/dosya/142021084114176noluagogenelge01-04-202109-53.pdf#page=3"
+      ],
+      "gerekce": "İfade tekrarının maddi gerçeğe ulaşmak için zorunlu olmadığı veya ilk ÇİM/AGO ifadesinin diğer delillerle yeterince desteklendiği durumda mevcut beyanla yetinmeye özen gösterilir.",
+      "olcmeNotu": "E tek desteklenen cevap. A’ya eklenen “Genelge hükmüne aykırı seçenek” adayın elemesine doğrudan ipucu veriyor.",
+      "inceleyiciOnerisi": "A’daki parantez içi değerlendirmeyi kaldır. E’de “biyolojik delil” ve “yeterince desteklenmesi” ifadelerini koru.",
+      "degisenAlanlar": [
+        "dogru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "01f6936b0072f4b499c28a9ea4eeb374df0f7bb47207cbe27dd5cc835b7d7854",
+      "guncelKayitSha256": "7351463a4ceb3de37323a712245c5450b34cdc4b1f5ea0a9386ea9c3352469b3"
+    },
+    {
+      "id": "eh-adl-gen129-1-ckkstd40-0031",
+      "grup": "genelge-ocr",
+      "dosya": "gys-sorular-eh-genelge.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "12.10.2011, Resmî Taşıt Kullanımı Genelgesi s. 2, bent 7",
+      "kaynaklar": [
+        "https://dhdb.adalet.gov.tr/Resimler/SayfaDokuman/26112019152133129_1%20say%C4%B1l%C4%B1%20Resmi%20Ta%C5%9F%C4%B1t%20Kullan%C4%B1m%C4%B1%20Genelgesi.pdf#page=1",
+        "https://dhdb.adalet.gov.tr/Resimler/SayfaDokuman/26112019152133129_1%20say%C4%B1l%C4%B1%20Resmi%20Ta%C5%9F%C4%B1t%20Kullan%C4%B1m%C4%B1%20Genelgesi.pdf#page=2"
+      ],
+      "gerekce": "7. bent uygun kullanımı bizzat izleme işini Cumhuriyet başsavcıları, bölge adliye mahkemesi başsavcıları ve bölge idare, idare, vergi mahkemesi başkanlarına verir.",
+      "olcmeNotu": "D iki mahkeme türünü tek şıkta içerir. Dört doğru şıkla tekil kök uyuşmuyor. 129 no.lu eski metin başka belge.",
+      "inceleyiciOnerisi": "Kökte Adalet Bakanlığının taşıtları ve 7. bent bağlamını belirt, “hangi makamlar” veya “hangileri” kullan. D’nin bir şık olarak birlikte seçilmesi sürdürülecekse diğer şıkları da dilbilgisel olarak çoğullaştır.",
+      "degisenAlanlar": [
+        "soru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "50dded9ead42a44232f6b0126d22b56357438a785280888bca0d9628d40079b1",
+      "guncelKayitSha256": "75d95bea11a156ff8864c35b37c0ee396cfe41472a28685a25d31e6b9f329115"
+    },
+    {
+      "id": "eh-adl-08840",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Üniversite açık erişim kayıtları, yöntem açıklamaları",
+      "kaynaklar": [
+        "https://openaccess.amasya.edu.tr/xmlui/handle/20.500.12450/3683",
+        "https://polen.itu.edu.tr/entities/publication/877687ff-c4cf-4ebb-8f9d-690eeca51447"
+      ],
+      "gerekce": "İçerik analizi, incelenen metinsel, görsel veya sözlü materyali sistematik biçimde çözümlemeyi içerir. Mülakat ve odak grup farklı veri toplama teknikleridir.",
+      "olcmeNotu": "C tek kapsayıcı tanım. B ve E aynı alandaki yöntemler, A ve D uygulama örnekleri.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "cb5fd430649e54101b1f1dd2a0608f646c4b90defba3d6b0cf266197bd9191be",
+      "guncelKayitSha256": "cb5fd430649e54101b1f1dd2a0608f646c4b90defba3d6b0cf266197bd9191be"
+    },
+    {
+      "id": "eh-adl-08608",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "TDK Yazım Kılavuzu, Virgül bölümü, bağlaçlar ve şart eki uyarıları",
+      "kaynaklar": [
+        "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html"
+      ],
+      "gerekce": "TDK kurallarına göre bağlaç olan da, zaman anlamı veren mi, tekrar bağlacı hem ve ve çevresinde verilen virgüller yanlış. E’de şart kipi ekinden sonra virgül konmaması doğru.",
+      "olcmeNotu": "E kurala uyan tek cümle, ancak içinde virgül olmadığı için “virgül kullanımı” ifadesi virgül içeren cümle aranması izlenimi veriyor.",
+      "inceleyiciOnerisi": "Kökü “Aşağıdaki cümlelerden hangisi Türk Dil Kurumunun virgülle ilgili kurallarına uygundur?” biçiminde yaz.",
+      "degisenAlanlar": [
+        "soru"
+      ],
+      "oncekiKayitSha256": "8619f6577847126401606fedd3888a28cb35fc92921ca69104e335b26415e199",
+      "guncelKayitSha256": "caf764e95b4579d582a5574d4ebe27dc58233399dbbc9c5b781f195b7cc391e4"
+    },
+    {
+      "id": "esk-adl-08276",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eski-havuz-denetlenen.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5302 sayılı İl Özel İdaresi Kanunu, m. 16, kaymakamları sayan fıkra",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5302.pdf"
+      ],
+      "gerekce": "Kaymakam görev alanına giren konudaki ihtisas komisyonu toplantısına katılabilir ve görüş bildirebilir, ancak oy hakkı yoktur.",
+      "olcmeNotu": "C tek cevap. Kapsamı güçlendirmek için il genel meclisi ihtisas komisyonu adı kullanılabilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "3d20b0db022b14f62cd127899feec4cc5715bebc6af21f7736b0faad67041b34",
+      "guncelKayitSha256": "3d20b0db022b14f62cd127899feec4cc5715bebc6af21f7736b0faad67041b34"
+    },
+    {
+      "id": "meb8-ink-u4-s23",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-meb8-inkilap-uyarlanmis.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "MEB 8. sınıf İnkılap Tarihi ve Atatürkçülük 4. ünite, s. 9 soru 23 kaynak metni. Millî Eğitim Müdürlüğünün atıf yaptığı önerge.",
+      "kaynaklar": [
+        "https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/ink/4.pdf#page=9",
+        "https://beypazari.meb.gov.tr/www/ilce-milli-egitim-mudurumuz-adem-uslu039nun-ankara039nin-baskent-olusunun-100-yili-kutlama-mesaji/icerik/925"
+      ],
+      "gerekce": "İsmet Paşa’nın MEB materyaline alınan gerekçesi Boğazların askerî güvensizliğini ve hükûmetin Anadolu’nun içinden yürütülmesini birlikte açıklar. Ankara 13 Ekim 1923’te başkent kabul edildi.",
+      "olcmeNotu": "Tarihsel gerekçeler G’yi birlikte destekler. Çok farklı dönemlere ait altı çeldirici soruyu kolaylaştırıyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "c97c90c1f53c566ff3117ecb18b54649d8e35573710ffe988aace63fc88a4c3d",
+      "guncelKayitSha256": "c97c90c1f53c566ff3117ecb18b54649d8e35573710ffe988aace63fc88a4c3d"
+    },
+    {
+      "id": "eh-adl-07495",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5393 sayılı Belediye Kanunu m. 17 ve m. 18/a–c, e, m, o, r, s",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf"
+      ],
+      "gerekce": "Belediye meclisi seçilmiş üyelerden oluşan karar organıdır. 18. madde stratejik plan, bütçe, imar, taşınmaz, yönetmelik, birlik, fahrî hemşehrilik ve başkan-encümen uyuşmazlığı başlıklarını kapsar.",
+      "olcmeNotu": "B tek doğru ve belirgin biçimde en uzun seçenek. Diğer seçeneklerin mutlak dille kurulması doğru yanıtı ele veriyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "e6128fd1c1015ac8c8bd492702d9fbc90ab82bf56c37675cb34662b3e82c40a6",
+      "guncelKayitSha256": "e6128fd1c1015ac8c8bd492702d9fbc90ab82bf56c37675cb34662b3e82c40a6"
+    },
+    {
+      "id": "eh-adl-08742",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "MEB 8. sınıf Cümlenin Ögeleri, yer tamlayıcısı ve zarf tümleci",
+      "kaynaklar": [
+        "https://mus.meb.gov.tr/meb_iys_dosyalar/2021_01/05143747_8SINIF_210104_154349_2.pdf#page=8"
+      ],
+      "gerekce": "“Toplantıya” yönelme bildiren yer tamlayıcısıdır. “Erken” zaman bildiren zarf tümlecidir. Diğer çözümlemeler doğru. Edilgen örnekte “komisyon raporu” sözde özne olarak özne görevindedir.",
+      "olcmeNotu": "C tek yanlış. A ve F’de aynı cümlenin tekrarı azaltılabilir, F’nin “özne” üst terimi kabul edilebilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "73a367e2c47b00aa3ddbff7fdc36282f82e90df01f11a7905305e16c70ce76b7",
+      "guncelKayitSha256": "73a367e2c47b00aa3ddbff7fdc36282f82e90df01f11a7905305e16c70ce76b7"
+    },
+    {
+      "id": "eh-master-adl-08517",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "TDK Yazım Kılavuzu, bağlaç olan ki’nin yazılışı ve -ki aitlik eki",
+      "kaynaklar": [
+        "https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html",
+        "https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html"
+      ],
+      "gerekce": "Bahçe-de-ki sıfat yapan ekle bitişik yazılır. Sanki ve oysaki kalıplaşmıştır. Anladım ki örneğindeki bağlaç ayrı, dünkü örneğindeki ek bitişiktir.",
+      "olcmeNotu": "B tek yanlış. Olumsuz soru vurgusu biçim standardına göre ayrıca uygulanabilir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "1f552056dee675ff73ec619c5307b5f44d665aad37889e325a86064ea35cfcf6",
+      "guncelKayitSha256": "1f552056dee675ff73ec619c5307b5f44d665aad37889e325a86064ea35cfcf6"
+    },
+    {
+      "id": "eh-adl-08789",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Anadolu Üniversitesi, Halkla İlişkiler ders materyali, PDF s. 64, iki yönlü simetrik iletişim",
+      "kaynaklar": [
+        "https://ebs.duzce.edu.tr/Uploads/DersMateryal/110119-b531aebd-fd54-41aa-b21f-bb0681db2c160.pdf#page=64"
+      ],
+      "gerekce": "İki yönlü halkla ilişkilerde hedef kitlenin gereksinimleri, beklentileri ve tepkileri yönetime aktarılır ve hizmet kararlarını besler. D tanıtım işlevini anlatır.",
+      "olcmeNotu": "C tek cevap. D, hizmet tanıtımı ile geri bildirim yönünü ayıran uygun çeldirici.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "4262f60e851aff3a7ca2349bf103ad29e2f170f7150190317217bbadb4cbc722",
+      "guncelKayitSha256": "4262f60e851aff3a7ca2349bf103ad29e2f170f7150190317217bbadb4cbc722"
+    },
+    {
+      "id": "eh-adl-07840",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "5442 sayılı İl İdaresi Kanunu m. 8, (C) bendinden sonraki bağımsız fıkra, PDF s. 3",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.5442.pdf"
+      ],
+      "gerekce": "8. maddede (A) ve (B) dışında kalan il merkez teşkilatına bağlı memurların tayin, nakil ve tahvili ilgili idare şube başkanının inhasıyla vali tarafından yapılır.",
+      "olcmeNotu": "B tek cevap. “Kanunda belirtilen kapsam” yerine “8 inci maddenin (A) ve (B) bentleri” ifadesi sınırı daha kesin verir.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "9daa1cbc723baf8fc220cd71bee59a8c4ceee142712c41029fc8400b270722d2",
+      "guncelKayitSha256": "9daa1cbc723baf8fc220cd71bee59a8c4ceee142712c41029fc8400b270722d2"
+    },
+    {
+      "id": "eh-adl-07244",
+      "grup": "genel-ders",
+      "dosya": "gys-sorular-eh-ortak.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "1 sayılı CBK m. 7/1-ğ, konsolide PDF s. 3",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/19.5.1.pdf"
+      ],
+      "gerekce": "1 sayılı CBK m. 7/1-ğ Resmî Gazete’nin yayımlanmasını sağlamayı Hukuk ve Mevzuat Genel Müdürlüğüne verir.",
+      "olcmeNotu": "E tek cevap. Yakın birimler çeldirici olarak uygun. 2024 Genel Sekreterlik değişikliği bu görev bendini değiştirmedi.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "f383434e3160a9c3dd9daeb7db9a0cf869625439605f658cfd6be67254d8a239",
+      "guncelKayitSha256": "f383434e3160a9c3dd9daeb7db9a0cf869625439605f658cfd6be67254d8a239"
+    },
+    {
+      "id": "p15-uds-mat-004",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-parti15.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, bağıl hız",
+      "kaynaklar": [],
+      "gerekce": "Birbirlerine doğru sabit hızlarla giden araçların yaklaşma hızı 65 + 75 = 140 km/saattir. 420 km ÷ 140 km/saat = 3 saat.",
+      "olcmeNotu": "Birim ve aynı anda başlama açık. Tek sayısal cevap var.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "0ec3005ce8790c74242eac7b6a8632861cb6e512aa08554e92875d881b15de72",
+      "guncelKayitSha256": "0ec3005ce8790c74242eac7b6a8632861cb6e512aa08554e92875d881b15de72"
+    },
+    {
+      "id": "uds-konu-muh-ee-003",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-uds-konu.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Mustansiriyah University, elektrik güç sistemleri ders notu s. 6, askı zincirinin kapasitif eşdeğeri. İTÜ korona halkası çalışması.",
+      "kaynaklar": [
+        "https://uomustansiriyah.edu.iq/media/lectures/5/5_2020_10_02%2112_05_44_AM.pdf#page=6",
+        "https://polen.itu.edu.tr/entities/publication/8e4a0d9e-6156-4e5d-8bb8-96e54dc345c4"
+      ],
+      "gerekce": "Eşit disklerin seri kapasitansları ve topraklı direğe karşı parazit kapasitansları esas alındığında disklerin akımları iletken ucuna doğru artar. Bu modelde disk gerilimleri eşit değildir ve maksimum gerilim iletkene en yakın disktedir.",
+      "olcmeNotu": "B standart öğretim modelinde tek cevap. Halkasız olmak tek başına tüm olası geometri, eleman ve yüzey koşullarını belirlemez. Nicel birim sorulmuyor.",
+      "inceleyiciOnerisi": "Kökte özdeş diskler ile topraklı direğe olan parazit kapasitansların esas alındığı standart eşdeğer modeli açıkça belirt.",
+      "degisenAlanlar": [
+        "soru"
+      ],
+      "oncekiKayitSha256": "38039d7f673286caca1b6f5abf78add0e2ba71954c587b7fc061bd0dcc7532eb",
+      "guncelKayitSha256": "49b9193b8659041541b285c9b54f3dfe1cd9adcfb736d428fe0a480cd0be4843"
+    },
+    {
+      "id": "gece-mat-056",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-ozgun-matematik-02.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, öklid algoritması",
+      "kaynaklar": [],
+      "gerekce": "Kare kenarı iki pano boyutunu da tam bölmelidir. 144 = 96 + 48 ve 96 = 2 × 48 olduğundan EBOB(96,144) = 48 cm.",
+      "olcmeNotu": "48 tek cevap. EKOK olan 288 ve ortak bölen 24 ayırt edici.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "619e8714819e33fcea005b6ac669f4871a2d15affada7fc18c5b895138997357",
+      "guncelKayitSha256": "619e8714819e33fcea005b6ac669f4871a2d15affada7fc18c5b895138997357"
+    },
+    {
+      "id": "p15-uds-gp-008",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-parti15.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Pamukkale Üniversitesi, Sosyal Öğrenme Teorisi özeti, dört alt süreç",
+      "kaynaklar": [
+        "https://avesis.pa.edu.tr/yayin/44cce526-d30d-44e7-868f-ed1e595e62ab/sosyal-ogrenme-teorisi"
+      ],
+      "gerekce": "Bandura’nın gözlemsel öğrenme süreçleri dikkat, hatırda tutma, davranışı yeniden üretme ve güdülenmedir.",
+      "olcmeNotu": "E tek cevap. Bazı çeldiriciler davranışçı ve bilişsel kuram terimlerini karıştırıyor.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "abee8146aa573374a869919f3ab2ac3c16bf95363a8cd7f92cb8687a44643af8",
+      "guncelKayitSha256": "abee8146aa573374a869919f3ab2ac3c16bf95363a8cd7f92cb8687a44643af8"
+    },
+    {
+      "id": "gece-mat-018",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-ozgun-matematik-02.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, paralel çalışma hızı",
+      "kaynaklar": [],
+      "gerekce": "Sabit ve bağımsız çalışma hızlarıyla günlük toplam iş 1/6 + 1/12 = 1/4. Bir işin tamamlanma süresi 4 gün.",
+      "olcmeNotu": "Gün ve aynı iş açık. Süreleri toplayan 18 ile ortalamasını alan 9 makul çeldiriciler.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "6658b47bf43544bb21daaf8522c204fb9d728ce42d98b9a187307013696d1fa5",
+      "guncelKayitSha256": "6658b47bf43544bb21daaf8522c204fb9d728ce42d98b9a187307013696d1fa5"
+    },
+    {
+      "id": "uds-mee-02",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-uds.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "University of Michigan CTMS, Stability. UC Riverside ME120 ders notu, s. 8, kutup-sıfır iptali.",
+      "kaynaklar": [
+        "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=SystemAnalysis",
+        "https://intra.engr.ucr.edu/~enozari/teaching/ME120_Fall20/Lecture%203%20-%20Stability%2C%20Controllability%20%26%20Observability.pdf#page=8"
+      ],
+      "gerekce": "Sürekli zamanlı, uygun rasyonel kapalı çevrim giriş-çıkış transfer fonksiyonunun sadeleştirme sonrası her kutbu Re(s) < 0 olduğunda ve ancak o zaman sistem giriş-çıkış anlamında BIBO kararlıdır. İptal olmuş iç modlar giriş-çıkış kutbu sayılmaz.",
+      "olcmeNotu": "D standart rasyonel transfer fonksiyonu varsayımında tek cevap. Mevcut kök iç kararlılığın kutuplarıyla giriş-çıkış kutuplarını karıştırabilir. E ve F sanal ekseni kapsadığı için yanlıştır.",
+      "inceleyiciOnerisi": "Kökte “sadeleştirilmiş rasyonel kapalı çevrim transfer fonksiyonunun kutupları” de ve D’de “açık sol yarı düzlem (Re(s) < 0)” yaz.",
+      "degisenAlanlar": [
+        "soru",
+        "dogru"
+      ],
+      "oncekiKayitSha256": "a3c05c8cec51fde7fe47ff0a65cd1d7ca02e465129ac5cb1bd84b0125760e209",
+      "guncelKayitSha256": "bcda33a7ef39211af401838479bb849745da1666047e4632e020b6b56cb51fa1"
+    },
+    {
+      "id": "uds-konu-muh-ee-005",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-uds-konu.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "MEB Mesleki ve Teknik Anadolu Lisesi ders materyali, PDF s. 178. MEGEP, s. 58, gerilim-sarım oranı.",
+      "kaynaklar": [
+        "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YET2024MEE1002.pdf#page=178",
+        "https://megep.meb.gov.tr/mte_program_modul/moduller/Zay%C4%B1f%20Ak%C4%B1m%20Devreleri.pdf#page=58"
+      ],
+      "gerekce": "İdeal transformatör için aynı türden AC gerilim değerleriyle V₂/V₁ = N₂/N₁. 220 V × 100/1000 = 22 V.",
+      "olcmeNotu": "B standart AC yorumunda tek cevap. Primer gerilimin AC olduğu ve aynı gerilim ölçüsünün arandığı açık yazılmalı.",
+      "inceleyiciOnerisi": "Primere “etkin değeri 220 V olan alternatif gerilim” uygulandığını ve sekonderin etkin geriliminin sorulduğunu belirt.",
+      "degisenAlanlar": [
+        "soru"
+      ],
+      "oncekiKayitSha256": "c6822fbcbce18357078ac89a91a1ff56c05d669e715f0ed3ea8fadc6d87d3a46",
+      "guncelKayitSha256": "204a4e79dfba7432778296757d0f83e0b698615c3c05f05d45cd1be46b121102"
+    },
+    {
+      "id": "gece-mat-042",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-ozgun-matematik-02.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, alış maliyeti üzerinden kâr",
+      "kaynaklar": [],
+      "gerekce": "Alış fiyatının %20’si 130 TL, satış fiyatı 650 + 130 = 780 TL.",
+      "olcmeNotu": "Satış fiyatı ile kâr tutarını ayıran 130 TL çeldiricisi uygun.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "fc146ee3bee39aa35846db20d4f6275ac3f03205856f36dc69a4691ef88d1181",
+      "guncelKayitSha256": "fc146ee3bee39aa35846db20d4f6275ac3f03205856f36dc69a4691ef88d1181"
+    },
+    {
+      "id": "gece-mat-045",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-ozgun-matematik-02.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, aritmetik ortalama. TDK, kesme işareti ve sayılara ek",
+      "kaynaklar": [
+        "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html"
+      ],
+      "gerekce": "İlk dört notun toplamı 4 × 52 = 208. Beş notun toplamı 5 × 56 = 280. Fark 72 puan.",
+      "olcmeNotu": "F tek doğru. “52'tır” söyleyiş ve yazım açısından hatalı.",
+      "inceleyiciOnerisi": "“52'tır” ifadesini “52’dir” olarak düzelt.",
+      "degisenAlanlar": [
+        "soru"
+      ],
+      "oncekiKayitSha256": "46696acbbb9702e4de46ff27c02e5512d109e0e8588a791a1f5f8b5686b431e2",
+      "guncelKayitSha256": "84e78174b394e2b8965242af4a955f1456199f7522059fa60e9ff9a9c256a6d6"
+    },
+    {
+      "id": "ks-p2-011",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-kamusinav-parti2.json",
+      "inceleyici": "genelgeDers",
+      "durum": "duzeltildi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m. 4/1-a, c, ç ve m. 4/2–4, PDF s. 3–4",
+      "kaynaklar": [
+        "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6331.pdf"
+      ],
+      "gerekce": "D m. 4/2’deki işveren sorumluluğunu, F m. 4/4’teki maliyet kuralını, H m. 4/3’teki çalışan yükümlülüklerinin etkisini, I m. 4/1-ç’deki işe uygunluğu verir. Tedbirlerin güncellenmesi kaza gerçekleşmesine bağlı değildir ve risk değerlendirmesi m. 4/1-c uyarınca zorunluluktur.",
+      "olcmeNotu": "Dört doğru şıkla tekil kök uyuşmuyor. A/F ile D/G aynı kuralları karşıt biçimde verdiği için birbirine ipucu sağlıyor.",
+      "inceleyiciOnerisi": "Kökte “hangileri doğrudur” kullan veya beş seçenekli öncül birleşimine dönüştür. Maliyet ve dış hizmet çeldiricilerini doğru ifadelerin doğrudan olumsuzlanması olmaktan çıkar.",
+      "degisenAlanlar": [
+        "soru",
+        "yanlis"
+      ],
+      "oncekiKayitSha256": "37f3e91cbde0060c19b85140fc8d2d5f70c6829fe51c32a7e60be2f330df5783",
+      "guncelKayitSha256": "5a41feb758480db38fee1b9ec5662a859978277a98645293dab2348428434c21"
+    },
+    {
+      "id": "gece-mat-016",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-ozgun-matematik-02.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, paralel çalışma hızı",
+      "kaynaklar": [],
+      "gerekce": "Bir günde işin 1/10 + 1/15 = 1/6’sı biter. Sabit çalışma hızlarıyla iki memur işi 6 günde yapar.",
+      "olcmeNotu": "Gün birimi ve ortak iş açık. 25 gün iki süreyi yanlış toplamayı yakalar.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "776c4cc144e22ad8b92f77e0161ad89ad0246099b1e29aca22be90a4f480368c",
+      "guncelKayitSha256": "776c4cc144e22ad8b92f77e0161ad89ad0246099b1e29aca22be90a4f480368c"
+    },
+    {
+      "id": "p16-uds-mat-006",
+      "grup": "uds-teknik",
+      "dosya": "gys-sorular-parti16.json",
+      "inceleyici": "genelgeDers",
+      "durum": "dogrulandi",
+      "yanitUyumu": true,
+      "oncekiAktif": true,
+      "aktif": true,
+      "dayanak": "Bağımsız hesap, iki küme için içerme-dışlama",
+      "kaynaklar": [],
+      "gerekce": "En az bir klavye düzenini bilen kişi sayısı 22 + 18 − 6 = 34’tür. 36 − 34 = 2 kişi ikisini de bilmez.",
+      "olcmeNotu": "Toplam, kesişim ve istenen tümleyen açık. 6 kesişimi, 4 çift sayımı sınayan çeldiriciler.",
+      "degisenAlanlar": [],
+      "oncekiKayitSha256": "d6814cd0852c73f77bd5d19c81a77f44a61db0c51b85bad4c570cef7a3318794",
+      "guncelKayitSha256": "d6814cd0852c73f77bd5d19c81a77f44a61db0c51b85bad4c570cef7a3318794"
+    }
+  ]
+}

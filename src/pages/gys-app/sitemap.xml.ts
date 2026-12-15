@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import mufredat from '../../data/gys-mufredat.json';
-import { gysKonular, gysSinavSayfalari, gysSorular, gysUrl, konuYolu, sinavYolu, soruYolu } from '../../lib/gys-yayin';
+import { gysKonular, gysResmiArsiv, gysSinavSayfalari, gysSorular, gysUrl, konuYolu, sinavYolu, soruYolu } from '../../lib/gys-yayin';
 import { mulakatUnvanlari } from '../../lib/mulakat-unvanlari';
 
 // gys.657.com.tr site haritası. Sunucu bu dosyayı alt alan adının /sitemap.xml adresinden verir;
@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
     ...gysSinavSayfalari.map(({ kayit, kategoriler }) => sinavYolu([kayit.dugum, ...kategoriler].map((d) => d.id).join('/'))),
     ...gysKonular.map((k) => konuYolu(k.id)),
     ...gysSorular.map((s) => soruYolu(s.id)),
+    ...gysResmiArsiv.filter((s) => s.durum === 'dogrulandi').map((s) => soruYolu(s.id)),
   ];
   const satirlar = [...new Set(yollar)]
     .map((y) => `<url><loc>${gysUrl(y)}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(tarih) ? `<lastmod>${tarih}</lastmod>` : ''}</url>`)

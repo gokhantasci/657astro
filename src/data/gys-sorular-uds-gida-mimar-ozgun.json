@@ -1,0 +1,2210 @@
+[
+  {
+    "id": "uds-ozgun-gida-01-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir gıdanın yüzde 20 nem içeriği yaş bazda verilmiştir. 250 g üründeki kuru madde miktarı kaç gramdır?",
+    "dogru": [
+      "200"
+    ],
+    "yanlis": [
+      "50",
+      "150",
+      "225",
+      "230"
+    ],
+    "aciklama": "Kuru madde yaş kütlenin yüzde 80’idir. 250 × 0,80 = 200 g."
+  },
+  {
+    "id": "uds-ozgun-gida-01-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir numunede 15 g protein, 10 g yağ ve 30 g sindirilebilir karbonhidrat vardır. Atwater katsayıları 4, 9 ve 4 kcal/g alınırsa enerji kaç kcal olur?",
+    "dogru": [
+      "270"
+    ],
+    "yanlis": [
+      "240",
+      "255",
+      "285",
+      "300"
+    ],
+    "aciklama": "Protein 60, yağ 90 ve karbonhidrat 120 kcal sağlar."
+  },
+  {
+    "id": "uds-ozgun-gida-01-03",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Yakma sonrası tartımda kalan inorganik kalıntı gıda bileşimi raporunda nasıl adlandırılır?",
+    "dogru": [
+      "Kül"
+    ],
+    "yanlis": [
+      "Ham lif",
+      "Toplam kuru madde",
+      "Çözünür katı madde",
+      "Yağsız kuru madde"
+    ],
+    "aciklama": "Kül tayini, organik madde uzaklaştırıldıktan sonra kalan inorganik kalıntıya dayanır."
+  },
+  {
+    "id": "uds-ozgun-gida-01-04",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Başlangıç kütlesi 12,00 g, sabit kuru kütlesi 9,00 g olan numunenin nemi kuru bazda yüzde kaçtır?",
+    "dogru": [
+      "33,3"
+    ],
+    "yanlis": [
+      "25,0",
+      "30,0",
+      "66,7",
+      "75,0"
+    ],
+    "aciklama": "Su kütlesi 3 g, kuru madde 9 g’dır. Kuru baz nem 3/9 × 100’dür."
+  },
+  {
+    "id": "uds-ozgun-gida-01-05",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Yağ fazının damlacıklar hâlinde sürekli su fazında dağıldığı ürün aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Su içinde yağ tipi emülsiyon"
+    ],
+    "yanlis": [
+      "Yağ içinde su tipi emülsiyon",
+      "Katı-sıvı süspansiyonu",
+      "Gaz-sıvı köpüğü",
+      "Tek fazlı moleküler çözelti"
+    ],
+    "aciklama": "Emülsiyonun türünü hangi sıvının sürekli faz olduğu belirler."
+  },
+  {
+    "id": "uds-ozgun-gida-01-06",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Etiketteki protein değerinin toplam azot ölçümünden hesaplanması hangi bileşen yüzünden gerçek protein miktarını olduğundan yüksek gösterebilir?",
+    "dogru": [
+      "Protein dışı azotlu bileşikler"
+    ],
+    "yanlis": [
+      "Trigliseritler",
+      "Nişasta granülleri",
+      "Kalsiyum tuzları",
+      "Serbest su"
+    ],
+    "aciklama": "Yöntem tüm azotu ölçerse protein dışı azot da dönüşüm hesabına katılır."
+  },
+  {
+    "id": "uds-ozgun-gida-01-07",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "İki üründe toplam su kütlesi eşit olmasına rağmen birinin su aktivitesi düşüktür. Bu farkı hangi özellik açıklar?",
+    "dogru": [
+      "Suyun üründeki bileşenlerle etkileşimi"
+    ],
+    "yanlis": [
+      "Yalnız numunenin toplam kütlesi",
+      "Her iki üründeki kül yüzdesinin eşitliği",
+      "Kullanılan tartının hassasiyeti",
+      "Yağ yüzdesinin ölçüm birimi"
+    ],
+    "aciklama": "Su aktivitesi toplam suyu değil, aynı sıcaklıktaki denge buhar basıncı oranını ifade eder."
+  },
+  {
+    "id": "uds-ozgun-gida-01-08",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda maddelerinin bileşimi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
+    "kaynakKurum": "FAO, Food Composition Data",
+    "kaynakTuru": "ozgun",
+    "soru": "Kuru maddesinde yüzde 5 kül bulunan bir meyve tozu, yaş bazda yüzde 10 nemlidir. 100 g tozda kaç gram kül vardır?",
+    "dogru": [
+      "4,5"
+    ],
+    "yanlis": [
+      "5,0",
+      "5,5",
+      "9,0",
+      "10,0"
+    ],
+    "aciklama": "100 g tozda 90 g kuru madde vardır. Kül kütlesi 90 × 0,05 = 4,5 g’dır."
+  },
+  {
+    "id": "uds-ozgun-gida-02-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "İri parçacıkları sıvıdan ayırırken berrak filtrat elde etmek için kullanılan gözenekli ortamın temel işlevi nedir?",
+    "dogru": [
+      "Katı parçacıkları tutup sıvıyı geçirmek"
+    ],
+    "yanlis": [
+      "Çözünmüş tuzları buharlaştırmak",
+      "Sıvı fazı yoğunluğuna göre ikiye ayırmak",
+      "Çözeltideki bütün molekülleri tutmak",
+      "Yalnız gaz fazını uzaklaştırmak"
+    ],
+    "aciklama": "Filtrasyonda uygun gözenek boyutu askıda bulunan katıları tutar."
+  },
+  {
+    "id": "uds-ozgun-gida-02-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "İki karışmayan sıvının yoğunluk farkından yararlanarak sürekli santrifüjle ayrılmasına hangi işlem örnek verilebilir?",
+    "dogru": [
+      "Sütün krema ve yağsız süt olarak ayrılması"
+    ],
+    "yanlis": [
+      "Süt tozunun yeniden çözündürülmesi",
+      "Peynirin salamurada tuzlanması",
+      "Yoğurdun ısıl işlemden geçirilmesi",
+      "Süt yağının homojenizasyonu"
+    ],
+    "aciklama": "Santrifüj, düşük yoğunluklu krema fazının ayrılmasını hızlandırır."
+  },
+  {
+    "id": "uds-ozgun-gida-02-03",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Katı madde kaybı olmadan yüzde 10 kuru maddeli 100 kg meyve suyu yüzde 40 kuru maddeye deriştiriliyor. Son ürün kütlesi kaç kg olur?",
+    "dogru": [
+      "25"
+    ],
+    "yanlis": [
+      "10",
+      "40",
+      "50",
+      "75"
+    ],
+    "aciklama": "Başlangıçtaki 10 kg kuru madde son ürünün yüzde 40’ıdır."
+  },
+  {
+    "id": "uds-ozgun-gida-02-04",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Sabit basınç altında kaynayan bir sıvıya verilen enerji, kaynama devam ederken ağırlıklı olarak hangi iş için kullanılır?",
+    "dogru": [
+      "Sıvının buhar fazına geçmesi"
+    ],
+    "yanlis": [
+      "Sıvının özgül ısısını artırmak",
+      "Kaynayan fazın sıcaklığını sürekli yükseltmek",
+      "Kaynama basıncını kendiliğinden artırmak",
+      "Yoğuşma ısısını üründen çekmek"
+    ],
+    "aciklama": "Faz dönüşümü sırasında verilen enerji gizli buharlaşma ısısı olarak kullanılır."
+  },
+  {
+    "id": "uds-ozgun-gida-02-05",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Buharlaştırıcıda basıncın düşürülmesi sıcaklığa duyarlı bir ürün için hangi avantajı sağlar?",
+    "dogru": [
+      "Su daha düşük ürün sıcaklığında kaynar"
+    ],
+    "yanlis": [
+      "Aynı sıcaklıkta suyun buhar basıncı düşer",
+      "Kuru madde dengesi ortadan kalkar",
+      "Ürünün buharlaşma noktası yükselir",
+      "Buharlaşma ısısına gerek kalmaz"
+    ],
+    "aciklama": "Dış basınç azaldıkça buhar basıncının o değere ulaştığı sıcaklık düşer."
+  },
+  {
+    "id": "uds-ozgun-gida-02-06",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Aynı ortalama sıcaklık farkında bir plakalı eşanjörün ısı geçiş alanı iki katına çıkar. Toplam ısı geçiş katsayısı değişmezse ısı aktarım hızı nasıl değişir?",
+    "dogru": [
+      "İki katına çıkar"
+    ],
+    "yanlis": [
+      "Yarıya iner",
+      "Dört katına çıkar",
+      "Değişmez",
+      "Yüzde 25 azalır"
+    ],
+    "aciklama": "Isı aktarım hızı U × A × ΔT bağıntısında alana doğrusal bağlıdır."
+  },
+  {
+    "id": "uds-ozgun-gida-02-07",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Homojenizasyonla yağ damlacıklarının çapı küçültülürse diğer değişkenler sabitken kremalaşma eğilimi nasıl değişir?",
+    "dogru": [
+      "Azalır"
+    ],
+    "yanlis": [
+      "Artar",
+      "Yalnız suyun pH’ına bağlı olur",
+      "Damlacık çapından bağımsız kalır",
+      "Ancak yağ miktarı sıfırlanırsa azalır"
+    ],
+    "aciklama": "Küçük damlacıkların kaldırma etkisiyle yüzeye çıkış hızı düşer."
+  },
+  {
+    "id": "uds-ozgun-gida-02-08",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Aynı hız ve sıcaklıkta kurutma havasının bağıl nemi azaltılırsa başlangıçtaki kuruma itici gücü nasıl etkilenir?",
+    "dogru": [
+      "Artar"
+    ],
+    "yanlis": [
+      "Azalır",
+      "Sıfıra iner",
+      "Nemden etkilenmez",
+      "Isı geçişinden bağımsız olarak yön değiştirir"
+    ],
+    "aciklama": "Daha kuru hava, ürün yüzeyiyle hava arasındaki su buharı basıncı farkını artırır."
+  },
+  {
+    "id": "uds-ozgun-gida-02-09",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir sıvıdan yalnız çözünmüş küçük türlerin bir bölümünü geçirip iri çözünmüş proteinleri tutmak için hangi ekipman daha uygundur?",
+    "dogru": [
+      "Ultrafiltrasyon membranı"
+    ],
+    "yanlis": [
+      "Kaba elek",
+      "Siklon ayırıcı",
+      "Plakalı ısı değiştirici",
+      "Yerçekimli çöktürme tankı"
+    ],
+    "aciklama": "Ultrafiltrasyon membranı küçük bileşenlere geçiş sağlarken büyük proteinleri büyük ölçüde tutar."
+  },
+  {
+    "id": "uds-ozgun-gida-02-10",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda teknolojisinde temel işlemler",
+    "surum": "2026-12-15",
+    "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
+    "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
+    "kaynakTuru": "ozgun",
+    "soru": "Benzer geometrili gıda parçaları küçültüldüğünde kilogram ürün başına dış yüzey nasıl değişir?",
+    "dogru": [
+      "Artar"
+    ],
+    "yanlis": [
+      "Azalır",
+      "Sabit kalır",
+      "Yalnız ürünün renginden etkilenir",
+      "Ancak toplam kütle artarsa yükselir"
+    ],
+    "aciklama": "Yüzey uzunluğun karesi, kütle küpü ile ölçeklenir. Parça küçüldükçe yüzey/kütle artar."
+  },
+  {
+    "id": "uds-ozgun-gida-03-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda muhafaza yöntemleri",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
+    "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
+    "kaynakTuru": "ozgun",
+    "soru": "Soğuk zincir ile dondurarak depolamanın ortak koruma mekanizması aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Sıcaklık düşüşüyle bozulma tepkimelerini yavaşlatmak"
+    ],
+    "yanlis": [
+      "Ürünü oda sıcaklığında kararlı hâle getirmek",
+      "Gıdanın toplam kuru maddesini artırmak",
+      "Çözünmüş tuzları üründen ayırmak",
+      "Ürünün başlangıç pH’ını zorunlu olarak düşürmek"
+    ],
+    "aciklama": "Düşen sıcaklık mikrobiyal ve enzimatik süreçlerin hızını azaltır."
+  },
+  {
+    "id": "uds-ozgun-gida-03-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda muhafaza yöntemleri",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
+    "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
+    "kaynakTuru": "ozgun",
+    "soru": "Reçelde şekerin koruyucu işlevine ilişkin hangi ifade doğrudur?",
+    "dogru": [
+      "Su aktivitesinin düşmesine katkıda bulunur"
+    ],
+    "yanlis": [
+      "Yalnız ısıl iletkenliği artırır",
+      "Su aktivitesini saf su düzeyine yükseltir",
+      "Asitliği mutlaka sıfırlar",
+      "Nem ölçümünü gereksiz kılar"
+    ],
+    "aciklama": "Çözünmüş şeker suyun buhar basıncını ve ürünün su aktivitesini düşürür."
+  },
+  {
+    "id": "uds-ozgun-gida-03-03",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda muhafaza yöntemleri",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
+    "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
+    "kaynakTuru": "ozgun",
+    "soru": "Kurutulmuş gıdanın depoda yumuşayıp beklenenden kısa sürede bozulmasında hangi ambalaj özelliği önce incelenmelidir?",
+    "dogru": [
+      "Su buharı geçirgenliği"
+    ],
+    "yanlis": [
+      "Yalnız baskı mürekkebinin rengi",
+      "Yalnız görünür ışık yansıtması",
+      "Ambalajın şeffaflık yüzdesi",
+      "Etiket kağıdının beyazlığı"
+    ],
+    "aciklama": "Nem girişine izin veren ambalaj kuru ürünün su aktivitesini artırabilir."
+  },
+  {
+    "id": "uds-ozgun-gida-03-04",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda muhafaza yöntemleri",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
+    "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
+    "kaynakTuru": "ozgun",
+    "soru": "Dondurulmuş bir meyvede çözündürme sonrası fazla sıvı kaybı hangi yapısal değişimle ilişkilidir?",
+    "dogru": [
+      "Buz kristallerinin hücre yapısını zedelemesi"
+    ],
+    "yanlis": [
+      "Bütün pektinin kristal şekere dönüşmesi",
+      "Suyun tamamen dış atmosfere buharlaşması",
+      "Hücre duvarının kurutma yoluyla tamamen sertleşmesi",
+      "Su aktivitesinin çözünme sırasında sıfırlanması"
+    ],
+    "aciklama": "Doku hasarı su tutma yeteneğini düşürerek çözülme sırasında sızıntıya yol açar."
+  },
+  {
+    "id": "uds-ozgun-gida-03-05",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıda muhafaza yöntemleri",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
+    "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir ürünün hem soğutulması hem pH’ının düşürülmesi hangi muhafaza yaklaşımını örnekler?",
+    "dogru": [
+      "Birden fazla koruma engelinin birlikte kullanılması"
+    ],
+    "yanlis": [
+      "Kuru madde standardizasyonu",
+      "Yalnız fiziksel süzme",
+      "Yalnız kütle transferiyle ayırma",
+      "Analitik kör numune hazırlama"
+    ],
+    "aciklama": "Birlikte uygulanan sıcaklık ve pH engelleri farklı bozulma süreçlerini sınırlar."
+  },
+  {
+    "id": "uds-ozgun-gida-04-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Konserve teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e0q.htm",
+    "kaynakKurum": "FAO, Vegetable Specific Processing Technologies",
+    "kaynakTuru": "ozgun",
+    "soru": "Sebze konservesi hattında haşlama adımı hangi amaçla uygulanır?",
+    "dogru": [
+      "Kaliteyi bozabilen enzimlerin etkinliğini azaltmak"
+    ],
+    "yanlis": [
+      "Kapak dikişinin sızdırmazlığını ölçmek",
+      "Ambalaj üzerindeki kodu doğrulamak",
+      "Depoda oksijen geçirgenliğini belirlemek",
+      "Nihai ısıl işlemi koşulsuz olarak ikame etmek"
+    ],
+    "aciklama": "Haşlama bir ön işlemdir ve sonraki ambalaj kapatma ile ısıl işlem adımlarından ayrıdır."
+  },
+  {
+    "id": "uds-ozgun-gida-04-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Konserve teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e0q.htm",
+    "kaynakKurum": "FAO, Vegetable Specific Processing Technologies",
+    "kaynakTuru": "ozgun",
+    "soru": "Konserve kutusunun çift kenetinin üretim sırasında kontrol edilmesi öncelikle hangi özelliği güvenceye alır?",
+    "dogru": [
+      "Hermetik kapatma"
+    ],
+    "yanlis": [
+      "Ürün ile salamura arasındaki şeker oranı",
+      "Ham maddenin olgunluğu",
+      "Kutunun soğutma suyu sıcaklığı",
+      "Ürün parçalarının ortalama kütlesi"
+    ],
+    "aciklama": "Çift kenet gövde ile kapağı birleştirerek ambalaj bütünlüğünü sağlar."
+  },
+  {
+    "id": "uds-ozgun-gida-04-03",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Konserve teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e0q.htm",
+    "kaynakKurum": "FAO, Vegetable Specific Processing Technologies",
+    "kaynakTuru": "ozgun",
+    "soru": "Konserve dolumunda ürün yüzeyi ile kapak arasında ölçülen boşluk hangi terimle adlandırılır?",
+    "dogru": [
+      "Tepe boşluğu"
+    ],
+    "yanlis": [
+      "Kenet bindirmesi",
+      "Serbest drenaj",
+      "Denge nemi",
+      "Termal plato"
+    ],
+    "aciklama": "Tepe boşluğu dolum seviyesinden kapağa kalan hacimdir."
+  },
+  {
+    "id": "uds-ozgun-gida-04-04",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Konserve teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5030e/v5030e0q.htm",
+    "kaynakKurum": "FAO, Vegetable Specific Processing Technologies",
+    "kaynakTuru": "ozgun",
+    "soru": "Farklı irilikte sebze parçaları aynı kutuya doldurulmaktadır. Isıl işlemin tekrarlanabilirliği için hangi ön işlem daha doğrudan yarar sağlar?",
+    "dogru": [
+      "Parçaları benzer boyutlara sınıflandırmak"
+    ],
+    "yanlis": [
+      "Kenet kontrol sıklığını azaltmak",
+      "Yalnız etiketleme hızını artırmak",
+      "Kapakları bekletmeden etiketlemek",
+      "Depo ışık düzeyini değiştirmek"
+    ],
+    "aciklama": "Benzer parça boyutu ısı nüfuzundaki değişkenliği azaltır."
+  },
+  {
+    "id": "uds-ozgun-gida-05-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Süt teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://dairyprocessinghandbook.tetrapak.com/",
+    "kaynakKurum": "Tetra Pak, Dairy Processing Handbook",
+    "kaynakTuru": "ozgun",
+    "soru": "Yoğurt üretiminde asitlik artarken oluşan jel hangi bileşenin yapısal değişimiyle açıklanır?",
+    "dogru": [
+      "Kazein miselleri"
+    ],
+    "yanlis": [
+      "Laktoz kristalleri",
+      "Serbest mineral tuzları",
+      "Yağda çözünen vitaminler",
+      "Çözünmüş oksijen"
+    ],
+    "aciklama": "pH’ın düşmesi kazein misellerinin kararlılığını azaltır, protein ağı oluşur."
+  },
+  {
+    "id": "uds-ozgun-gida-05-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Süt teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://dairyprocessinghandbook.tetrapak.com/",
+    "kaynakKurum": "Tetra Pak, Dairy Processing Handbook",
+    "kaynakTuru": "ozgun",
+    "soru": "Yağ oranı hedefin üzerinde olan süt partisini bileşime göre ayarlamak hangi işlemdir?",
+    "dogru": [
+      "Standardizasyon"
+    ],
+    "yanlis": [
+      "Homojenizasyon",
+      "Deaerasyon",
+      "Pastörizasyon",
+      "Klarifikasyon"
+    ],
+    "aciklama": "Standardizasyon, süt bileşenlerinin belirli bir hedef orana ayarlanmasıdır."
+  },
+  {
+    "id": "uds-ozgun-gida-05-03",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Süt teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://dairyprocessinghandbook.tetrapak.com/",
+    "kaynakKurum": "Tetra Pak, Dairy Processing Handbook",
+    "kaynakTuru": "ozgun",
+    "soru": "Peynir üretiminde pıhtı kesildikten sonra ayrılan sıvı yan ürün aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Peynir altı suyu"
+    ],
+    "yanlis": [
+      "Yağsız süt",
+      "Krema",
+      "Tereyağı serumu",
+      "Süt konsantresi"
+    ],
+    "aciklama": "Pıhtının bünyesinden ayrılan sıvı peynir altı suyudur."
+  },
+  {
+    "id": "uds-ozgun-gida-06-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Şeker teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/x0209e/x0209e06.htm",
+    "kaynakKurum": "FAO, Sugar Processing",
+    "kaynakTuru": "ozgun",
+    "soru": "Şeker üretiminde kristaller ayrıldıktan sonra kalan koyu ana çözelti nasıl adlandırılır?",
+    "dogru": [
+      "Melas"
+    ],
+    "yanlis": [
+      "Ham şerbet",
+      "Filtre keki",
+      "Şeker külü",
+      "Durultulmuş şurup"
+    ],
+    "aciklama": "Melas son kristallendirme aşamasından kalan şekerli ana çözeltidir."
+  },
+  {
+    "id": "uds-ozgun-gida-06-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Şeker teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/x0209e/x0209e06.htm",
+    "kaynakKurum": "FAO, Sugar Processing",
+    "kaynakTuru": "ozgun",
+    "soru": "Şeker kristallerinin büyümesi için ana çözeltide hangi koşul gerekir?",
+    "dogru": [
+      "Sakkaroz bakımından aşırı doygunluk"
+    ],
+    "yanlis": [
+      "Kristalle aynı sıcaklıkta tam doymamışlık",
+      "Sakkarozun tamamının hidrolizi",
+      "Ana çözeltinin kuru maddesiz olması",
+      "Yalnız sıcaklık ve derişimin sabit kalması"
+    ],
+    "aciklama": "Aşırı doygun çözeltide çözünmüş sakkaroz kristal yüzeyine yerleşebilir."
+  },
+  {
+    "id": "uds-ozgun-gida-07-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bitkisel yağ teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e06.htm",
+    "kaynakKurum": "FAO, Quality assurance in cereal and oilseeds processing",
+    "kaynakTuru": "ozgun",
+    "soru": "Yağlı tohum presinden yağ ile birlikte çıkan ve katı tanecikleri içeren akımın berraklaştırılması için hangi işlem kullanılır?",
+    "dogru": [
+      "Süzme"
+    ],
+    "yanlis": [
+      "Kristallendirme",
+      "Hidrojenasyon",
+      "Emülsifikasyon",
+      "Homojenizasyon"
+    ],
+    "aciklama": "Uygun filtre askıdaki katıları tutarak yağın berraklığını artırır."
+  },
+  {
+    "id": "uds-ozgun-gida-07-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bitkisel yağ teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e06.htm",
+    "kaynakKurum": "FAO, Quality assurance in cereal and oilseeds processing",
+    "kaynakTuru": "ozgun",
+    "soru": "Ham bitkisel yağın fiziksel arıtımında yabancı kokuya neden olan uçucu maddelerin uzaklaştırılması hangi aşamanın amacıdır?",
+    "dogru": [
+      "Deodorizasyon"
+    ],
+    "yanlis": [
+      "Fosfolipit giderme",
+      "Nötralizasyon öncesi süzme",
+      "Fraksiyonlama",
+      "Mekanik presleme"
+    ],
+    "aciklama": "Deodorizasyon uçucu koku bileşiklerinin yağdan uzaklaştırılmasını hedefler."
+  },
+  {
+    "id": "uds-ozgun-gida-08-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Hububat teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e06.htm",
+    "kaynakKurum": "FAO, Quality assurance in cereal and oilseeds processing",
+    "kaynakTuru": "ozgun",
+    "soru": "Buğdayın valsli öğütülmesinde elenen kepek fraksiyonu esas olarak tanenin hangi bölümünden gelir?",
+    "dogru": [
+      "Dış katmanlarından"
+    ],
+    "yanlis": [
+      "Yalnız nişastalı endosperminden",
+      "Yalnız embriyo dokusundan",
+      "Tamamen su fazından",
+      "Eşit oranda her bölümünden"
+    ],
+    "aciklama": "Kepek taneyi çevreleyen dış katmanlarca zengindir, rafine un ağırlıklı olarak endospermden gelir."
+  },
+  {
+    "id": "uds-ozgun-gida-08-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Hububat teknolojisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e06.htm",
+    "kaynakKurum": "FAO, Quality assurance in cereal and oilseeds processing",
+    "kaynakTuru": "ozgun",
+    "soru": "Buğday öğütmeden önce tavlandığında amaçlanan temel değişiklik nedir?",
+    "dogru": [
+      "Tane neminin öğütmeye uygun biçimde ayarlanması"
+    ],
+    "yanlis": [
+      "Unun öğütme sonrasında sterilize edilmesi",
+      "Endospermin fermente edilmesi",
+      "Yağın suyla ekstrakte edilmesi",
+      "Değirmen eleklerinin sıcaklığının sabitlenmesi"
+    ],
+    "aciklama": "Tavlamada kontrollü nemlendirme ve bekletme, kepek ile endospermin ayrılmasını kolaylaştırır."
+  },
+  {
+    "id": "uds-ozgun-gida-09-01",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Kalite kontrol planında bir partiden kompozit numune alınmasının amacı nedir?",
+    "dogru": [
+      "Partinin farklı noktalarını temsil etmek"
+    ],
+    "yanlis": [
+      "Ölçüm yönteminin kalibrasyonunu kaldırmak",
+      "Doğal parti değişkenliğini fiziksel olarak yok etmek",
+      "Yalnız en iyi görünen birimi incelemek",
+      "Her birimin ayrı sonucunu saklamak"
+    ],
+    "aciklama": "Kompozit numune seçilen birimlerden alınan artımları birleştirerek parti ortalamasını temsil eder."
+  },
+  {
+    "id": "uds-ozgun-gida-09-02",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir terazinin bilinen izlenebilir kütlelerle karşılaştırılması hangi işlemdir?",
+    "dogru": [
+      "Kalibrasyon"
+    ],
+    "yanlis": [
+      "Titreşim yalıtımı",
+      "Körleme",
+      "Yeterlilik deneyi",
+      "Homojenizasyon"
+    ],
+    "aciklama": "Kalibrasyon gösterge değerini izlenebilir referansla ilişkilendirir."
+  },
+  {
+    "id": "uds-ozgun-gida-09-03",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "10,0 g tuzlu numune 200,0 g’a seyreltilmiş ve son karışım yüzde 0,40 tuz içermiştir. Tuz kaybı yoksa başlangıç numunesi kütlece yüzde kaç tuzludur?",
+    "dogru": [
+      "8,0"
+    ],
+    "yanlis": [
+      "2,0",
+      "4,0",
+      "16,0",
+      "20,0"
+    ],
+    "aciklama": "200 g karışım 0,80 g tuz içerir. 0,80 g, ilk 10 g’ın yüzde 8’idir."
+  },
+  {
+    "id": "uds-ozgun-gida-09-04",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir ölçüm yönteminin aynı numunede art arda yakın sonuçlar vermesi hangi özelliği gösterir?",
+    "dogru": [
+      "Tekrarlanabilirlik"
+    ],
+    "yanlis": [
+      "Gerçek değere yakınlık",
+      "İzlenebilirlik",
+      "Matriks etkisinin yokluğu",
+      "Seçicilik"
+    ],
+    "aciklama": "Yakın tekrarlar düşük rastgele saçılmayı gösterir. Sistematik sapma ayrıca ölçülür."
+  },
+  {
+    "id": "uds-ozgun-gida-09-05",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Laboratuvar analizinde analit eklenmeyen ve tüm işlem adımlarından geçirilen kör numune neyi incelemek için kullanılır?",
+    "dogru": [
+      "Reaktif ve işlem kaynaklı arka planı"
+    ],
+    "yanlis": [
+      "Ürünün duyusal kabul sınırını",
+      "Ürün partisinin tüketiciye ulaşma süresini",
+      "Tesisin üretim kapasitesini",
+      "Parti büyüklüğünü"
+    ],
+    "aciklama": "Kör, analit dışındaki ölçüm katkılarının saptanmasına yardım eder."
+  },
+  {
+    "id": "uds-ozgun-gida-09-06",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Üretim hattında art arda ölçümlerin ürün özelliği açısından zamana bağlı izlenmesi için hangi araç en uygundur?",
+    "dogru": [
+      "Kontrol kartı"
+    ],
+    "yanlis": [
+      "Histogram",
+      "Parti etiket listesi",
+      "Dağılım tablosu",
+      "Proses akış şeması"
+    ],
+    "aciklama": "Kontrol kartı gözlemleri zaman sırasıyla gösterir ve özel neden işaretlerinin fark edilmesini sağlar."
+  },
+  {
+    "id": "uds-ozgun-gida-09-07",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir cihazın farklı konsantrasyonlarda hazırlanmış standartlara verdiği sinyallerden analitik derişim hesaplamak için hangi grafik oluşturulur?",
+    "dogru": [
+      "Kalibrasyon eğrisi"
+    ],
+    "yanlis": [
+      "Proses akış şeması",
+      "Hata ağacı",
+      "Tahıl öğütme akış diyagramı",
+      "Duyusal sıralama kartı"
+    ],
+    "aciklama": "Kalibrasyon eğrisi, bilinen konsantrasyonlarla cihaz tepkisi arasındaki ilişkiyi gösterir."
+  },
+  {
+    "id": "uds-ozgun-gida-09-08",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "İki ürün arasında duyusal olarak algılanabilir fark bulunup bulunmadığı üçgen testle sınanıyor. Paneliste kaç farklı ürün ve kaç numune sunulur?",
+    "dogru": [
+      "İki ürün, üç numune"
+    ],
+    "yanlis": [
+      "Üç ürün, üç numune",
+      "İki ürün, dört numune",
+      "Üç ürün, altı numune",
+      "Bir ürün, üç numune"
+    ],
+    "aciklama": "Numunelerin ikisi aynı üründür, panelist farklı olanı belirler."
+  },
+  {
+    "id": "uds-ozgun-gida-09-09",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Pompalama sonrası sıvı ürünün viskozite ölçümleri vardiyalar arasında karşılaştırılamıyor. Kayma koşulları aynıysa hangi ölçüm koşulu öncelikle eşitlenmelidir?",
+    "dogru": [
+      "Numune sıcaklığı"
+    ],
+    "yanlis": [
+      "Numune kabının etiket rengi",
+      "Hazırlama kabının üreticisi",
+      "Laboratuvar tavan yüksekliği",
+      "Veri dosyasının uzantısı"
+    ],
+    "aciklama": "Viskozite sıcaklığa bağlı olduğundan karşılaştırma için ölçüm sıcaklığı kontrol edilmelidir."
+  },
+  {
+    "id": "uds-ozgun-gida-09-10",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "İşletme, ürünün raf ömrü boyunca duyusal kabul ve ölçülebilir kalite değişimini izlemek istiyor. Hangi tasarım bu amaca uygundur?",
+    "dogru": [
+      "Belirlenmiş depolama koşulunda birden çok zaman noktasında ölçüm"
+    ],
+    "yanlis": [
+      "Yalnız üretim günü tek ölçüm",
+      "Yalnız farklı ürünlerin başlangıç karşılaştırması",
+      "Numunenin her tekrarda farklı üründen seçilmesi",
+      "Tarihi kaydedilmeden tek bir son ölçüm"
+    ],
+    "aciklama": "Zaman serisi ürünün hangi hızla değiştiğini ve kabul sınırına ne zaman ulaştığını gösterir."
+  },
+  {
+    "id": "uds-ozgun-gida-09-11",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir yağ numunesinde primer oksidasyon ürünlerini takip eden kalite göstergesi hangisidir?",
+    "dogru": [
+      "Peroksit değeri"
+    ],
+    "yanlis": [
+      "Refraktometrik Briks",
+      "Kuru madde külü",
+      "Süt yağı oranı",
+      "Serbest su oranı"
+    ],
+    "aciklama": "Peroksit değeri öncelikle oksidasyonun ilk ürünleri olan hidroperoksitlere duyarlıdır."
+  },
+  {
+    "id": "uds-ozgun-gida-09-12",
+    "kanun": "uds",
+    "bolum": "uds:muh-gida",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Gıdalarda kalite kontrol",
+    "surum": "2026-12-15",
+    "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
+    "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
+    "kaynakTuru": "ozgun",
+    "soru": "Ölçüm kabul sınırını aşan bir parti için ilk kararın güvenilirliğini en çok hangi kayıt grubu artırır?",
+    "dogru": [
+      "Numune kimliği, sonuç, yöntem ve kalibrasyon durumu"
+    ],
+    "yanlis": [
+      "Yalnız ürünün pazarlama adı",
+      "Sadece ambalaj taslağı dosyası",
+      "Numune tarihi olmadan yalnız operatör adı",
+      "Yalnız sevk aracının plaka modeli"
+    ],
+    "aciklama": "Sonuç izlenebilir olduğunda numune, yöntem ve cihaz durumuyla birlikte yeniden değerlendirilebilir."
+  },
+  {
+    "id": "uds-ozgun-mimar-01-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlığa giriş",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersPlan/DersPlanDetay/179",
+    "kaynakKurum": "İTÜ, Mimarlık Lisans Ders Planı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir mimari çizimde 12 m uzunluğundaki bir duvar kâğıt üzerinde 12 cm olarak gösterilmiştir. Çizim ölçeği nedir?",
+    "dogru": [
+      "1/100"
+    ],
+    "yanlis": [
+      "1/20",
+      "1/50",
+      "1/200",
+      "1/500"
+    ],
+    "aciklama": "12 m, 1.200 cm’dir. Çizim boyunun gerçek boya oranı 12/1.200 = 1/100’dür."
+  },
+  {
+    "id": "uds-ozgun-mimar-01-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlığa giriş",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersPlan/DersPlanDetay/179",
+    "kaynakKurum": "İTÜ, Mimarlık Lisans Ders Planı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir binanın yüksekliğe göre döşeme ve mekân ilişkileri incelenmektedir. Bu ilişkileri doğrudan gösterecek ortografik çizim hangisidir?",
+    "dogru": [
+      "Düşey kesit"
+    ],
+    "yanlis": [
+      "Kat planı",
+      "Vaziyet planı",
+      "Çatı planı",
+      "Görünüş"
+    ],
+    "aciklama": "Düşey kesit iç mekânı ve kat kotlarını bir kesme düzlemi boyunca gösterir."
+  },
+  {
+    "id": "uds-ozgun-mimar-01-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlığa giriş",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersPlan/DersPlanDetay/179",
+    "kaynakKurum": "İTÜ, Mimarlık Lisans Ders Planı",
+    "kaynakTuru": "ozgun",
+    "soru": "Arazi sınırı, komşu yapılar, yol erişimi ve yapının parseldeki yeri hangi çizimde beraber okunur?",
+    "dogru": [
+      "Vaziyet planı"
+    ],
+    "yanlis": [
+      "Tavan planı",
+      "Duvar detayı",
+      "Kapı doğrama listesi",
+      "İç görünüş"
+    ],
+    "aciklama": "Vaziyet planı yapının parsel ve çevreyle ilişkisini aynı ölçekte gösterir."
+  },
+  {
+    "id": "uds-ozgun-mimar-02-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimari tasarım",
+    "surum": "2026-12-15",
+    "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
+    "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
+    "kaynakTuru": "ozgun",
+    "soru": "Mimari programda iki birimin birbirine yakın olması istenmektedir. İlk tasarım eskizinden önce bu gereksinim hangi gösterimde en açık ifade edilir?",
+    "dogru": [
+      "Mekânsal ilişki matrisi"
+    ],
+    "yanlis": [
+      "Kapı çizelgesi",
+      "Taşıyıcı sistem donatı paftası",
+      "Malzeme metrajı",
+      "Aydınlatma armatürü listesi"
+    ],
+    "aciklama": "İlişki matrisi birimler arasındaki yakınlık, ayrılık ve bağlantı ihtiyaçlarını gösterir."
+  },
+  {
+    "id": "uds-ozgun-mimar-02-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimari tasarım",
+    "surum": "2026-12-15",
+    "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
+    "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
+    "kaynakTuru": "ozgun",
+    "soru": "Ölçeksiz bir ilk yerleşim diyagramında ana mekânların büyüklük ve bağlantılarının yaklaşık dairelerle gösterilmesi hangi tekniğe örnektir?",
+    "dogru": [
+      "Balon diyagramı"
+    ],
+    "yanlis": [
+      "Nokta kesit",
+      "Cephe grid detayı",
+      "Aksonometrik montaj çizimi",
+      "Mahal listesi"
+    ],
+    "aciklama": "Balon diyagramı kesin geometri oluşmadan program öğelerinin göreli yerleşimini sınamayı sağlar."
+  },
+  {
+    "id": "uds-ozgun-mimar-02-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimari tasarım",
+    "surum": "2026-12-15",
+    "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
+    "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir merkez meydandan girişlere eş yönlü akslar dağılan tasarımda hareket hangi düzenle örgütlenir?",
+    "dogru": [
+      "Radyal"
+    ],
+    "yanlis": [
+      "Doğrusal",
+      "Izgara",
+      "Kümelenmiş",
+      "Paralel şerit"
+    ],
+    "aciklama": "Radyal düzen bir merkezden ayrılan ve çevreye yönelen akslarla tanımlanır."
+  },
+  {
+    "id": "uds-ozgun-mimar-02-04",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimari tasarım",
+    "surum": "2026-12-15",
+    "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
+    "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir kot farkı nedeniyle erişilemeyen kullanıcı girişinde tasarımın erken aşamasında hangi karar sorunu doğrudan çözer?",
+    "dogru": [
+      "Erişilebilir güzergâhı girişle aynı kotta veya uygun rampa ile bağlamak"
+    ],
+    "yanlis": [
+      "Yalnız cephe kaplamasını farklı renge boyamak",
+      "Giriş tabelasını büyütmek",
+      "Yalnız bekleme bölümünün alanını artırmak",
+      "Mekânların isimlerini değiştirmek"
+    ],
+    "aciklama": "Kot farkının erişimi engellememesi için kesintisiz erişilebilir bağlantı gerekir."
+  },
+  {
+    "id": "uds-ozgun-mimar-02-05",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimari tasarım",
+    "surum": "2026-12-15",
+    "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
+    "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
+    "kaynakTuru": "ozgun",
+    "soru": "Binanın iki farklı işlev grubunu ayrı saatlerde çalıştırabilmek için en doğrudan planlama ilkesi hangisidir?",
+    "dogru": [
+      "Giriş ve servis erişimlerini bağımsızlaştırmak"
+    ],
+    "yanlis": [
+      "Her birime aynı yüzey kaplamasını vermek",
+      "Ortak depoyu iki grup arasında kontrolsüz bırakmak",
+      "İki girişten de yalnız tek işlev grubuna geçiş sağlamak",
+      "Kapatılması gereken bölümleri ana geçiş hattına yerleştirmek"
+    ],
+    "aciklama": "Bağımsız erişim, bir grup kapalıyken diğerinin güvenli biçimde kullanılmasını sağlar."
+  },
+  {
+    "id": "uds-ozgun-mimar-02-06",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimari tasarım",
+    "surum": "2026-12-15",
+    "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
+    "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir mekâna girişte dar ve alçak bir geçişten geniş ve yüksek bir salona ulaşılması en doğrudan neyi vurgular?",
+    "dogru": [
+      "Mekânsal sıkışma ve açılma sıralamasını"
+    ],
+    "yanlis": [
+      "Birimlerin eşit alanlı oluşunu",
+      "Tekdüze kesit yüksekliğini",
+      "Doğrama modülünün tekrarlanmasını",
+      "Katların bağımsız statik davranışını"
+    ],
+    "aciklama": "Geçişteki hacim değişimi kullanıcının geniş salona giriş deneyimini vurgular."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir binayı analiz ederken giriş holü, koridor, merdiven ve asansörler hangi ortak işlev grubunda değerlendirilir?",
+    "dogru": [
+      "Dolaşım"
+    ],
+    "yanlis": [
+      "Servis depolaması",
+      "Teknik tesisat",
+      "Görsel konfor",
+      "İklim denetimi"
+    ],
+    "aciklama": "Bu elemanlar kullanıcıların yatay ve düşey hareketini sağlar."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir ofis katında net çalışma alanı 480 m², brüt alan 600 m²’dir. Net alanın brüt alana oranı yüzde kaçtır?",
+    "dogru": [
+      "80"
+    ],
+    "yanlis": [
+      "60",
+      "75",
+      "85",
+      "125"
+    ],
+    "aciklama": "Net alan/brüt alan = 480/600 = 0,80’dir."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Kütüphanede grup çalışma alanları ile sessiz okuma alanlarının bitişik olduğu projede hangi mekânsal düzenleme doğrudan yarar sağlar?",
+    "dogru": [
+      "Aralarında akustik tampon işlev gören bir ara bölge oluşturmak"
+    ],
+    "yanlis": [
+      "İki alanı ortak yansıtıcı bir boşlukta birleştirmek",
+      "Sessiz alanın girişini grup çalışma alanının ortasına almak",
+      "Ortak duvardaki bütün boşlukları açık bırakmak",
+      "Grup çalışma ile okuma masalarını aynı hat üzerinde birbirine yaklaştırmak"
+    ],
+    "aciklama": "Tampon bölge gürültü kaynağı ile hassas alan arasındaki doğrudan iletim yolunu kesintiye uğratır."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-04",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Hastanede temiz malzeme ile kirli malzeme hareketi aynı servis güzergâhında karşılaşıyor. Program tasarımının hangi kararı buna öncelikle yanıt verir?",
+    "dogru": [
+      "Temiz ve kirli akış için ayrıştırılmış güzergâhlar veya kontrollü geçişler tasarlamak"
+    ],
+    "yanlis": [
+      "Temiz ve kirli depoların levha rengini eşitlemek",
+      "Giriş alanını büyütüp servis kesişimini aynı konumda tutmak",
+      "Yalnız malzeme arabalarının boyutunu küçültmek",
+      "İki akışı tek asansör önünde bekletmek"
+    ],
+    "aciklama": "Ayrıştırma, çatışan servis süreçlerinin aynı noktada kontrolsüz karşılaşmasını önler."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-05",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir belediye hizmet binasında ilk defa gelenlerin yanlış katlara gitmesini önlemek için ana girişe yakın hangi mekân önceliklidir?",
+    "dogru": [
+      "Danışma ve yönlendirme noktası"
+    ],
+    "yanlis": [
+      "Personel soyunma odası",
+      "Yükleme rampası",
+      "Temizlik deposu",
+      "Kapalı arşiv"
+    ],
+    "aciklama": "Girişte görünür danışma ve yönlendirme noktası doğru hizmet akışını başlatır."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-06",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir konut yapısında mutfak ve banyo gibi ıslak hacimlerin katlar boyunca üst üste getirilmesi hangi sonucu kolaylaştırır?",
+    "dogru": [
+      "Düşey tesisat hatlarının kısa ve ortak bir şaftta çözülmesi"
+    ],
+    "yanlis": [
+      "Kat yüksekliğinin her katta farklı olmasını zorunlu kılması",
+      "Doğrudan doğal aydınlatmanın her hacimde aynı olması",
+      "Taşıyıcı aksların bütün katlarda iptal edilmesi",
+      "Hacimler arasında hiç ses yalıtımı gerekmemesi"
+    ],
+    "aciklama": "Islak hacimlerin istiflenmesi düşey su ve atık su hatlarının sürekliliğini sadeleştirir."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-07",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir binanın programı hazırlanırken kullanılan birimin doluluk saatlerinin belirlenmesi hangi kararı en doğrudan besler?",
+    "dogru": [
+      "Mekânların ortak kullanımı ve çalışma saatlerine göre zonlanması"
+    ],
+    "yanlis": [
+      "Kolon enkesitine yalnız renge göre karar verilmesi",
+      "Kapı numaralarının alfabetik sıralanması",
+      "Cephe modülünün ışık geçirgenliğinin ölçülmesi",
+      "Dış sıva agregasının tane dağılımı"
+    ],
+    "aciklama": "Kullanım saatleri eşzamanlı gereksinimleri ve mekân paylaşımı olasılığını gösterir."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-08",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir okul binasında mutfak teslimatının öğrenci girişinden geçtiği belirleniyor. Bu sorunu doğrudan hedefleyen düzenleme nedir?",
+    "dogru": [
+      "Teslimat ve personel için ayrı servis yaklaşımı sağlamak"
+    ],
+    "yanlis": [
+      "Öğrenci girişinin önündeki bank sayısını artırmak",
+      "Teslimatı ana girişte dar bir vestibüle almak",
+      "Servis vaktinde bütün servis arabalarını öğrenci koridoruna yönlendirmek",
+      "Mutfak içindeki tezgâh kaplamasını değiştirmek"
+    ],
+    "aciklama": "Ayrı servis yaklaşımı teslimat hareketini yoğun öğrenci dolaşımından ayırır."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-09",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir ofis binasında amacın kısa görüşmeleri ve bireysel odaklı çalışmayı beraber desteklemek olduğu durumda en uygun işlev dağılımı hangisidir?",
+    "dogru": [
+      "Ortak buluşma alanları ile akustik olarak ayrılmış odak alanlarını birlikte planlamak"
+    ],
+    "yanlis": [
+      "Tüm çalışma ve görüşme alanlarını tek yankılı hacimde toplamak",
+      "Odak alanlarını yüksek dolaşımlı lobinin ortasında çözmek",
+      "Tüm kısa görüşmeleri sessiz birimlerin kapısı önüne taşımak",
+      "Toplantı ve odak alanlarını yalnız mobilya rengiyle ayırmak"
+    ],
+    "aciklama": "Farklı ses ve mahremiyet ihtiyaçlarını ayrı ama erişilebilir mekânlar karşılar."
+  },
+  {
+    "id": "uds-ozgun-mimar-03-10",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Bina bilgisi",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
+    "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir yeniden kullanım projesi için kullanıcılarla görüşme, bina gözlemi ve mevcut dolaşımın değerlendirilmesi hangi tasarım aşamasına girdi sağlar?",
+    "dogru": [
+      "Gereksinimlerin ve mevcut koşulların analizi"
+    ],
+    "yanlis": [
+      "Şantiyede son kabul tutanağının yazımı",
+      "Donatı siparişi",
+      "Son renk örneğinin onayı",
+      "Uygulama çiziminde pafta numarası atanması"
+    ],
+    "aciklama": "Kullanımın ve mevcut yapının incelenmesi program ile kapsamı belirlemeye yarar."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Geleneksel bir döşeme-kiriş-kolon sisteminde döşemeye gelen düşey yükler hangi sırayla zemine ulaşır?",
+    "dogru": [
+      "Döşeme, kiriş, kolon, temel, zemin"
+    ],
+    "yanlis": [
+      "Döşeme, kolon, kiriş, temel, zemin",
+      "Döşeme, temel, kiriş, kolon, zemin",
+      "Döşeme, kiriş, temel, kolon, zemin",
+      "Döşeme, zemin, kolon, kiriş, temel"
+    ],
+    "aciklama": "Döşemenin yükü kirişlerden kolonlara, kolonlardan temele ve taşıyıcı zemine iner."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Yığma duvardaki pencere açıklığının üzerinde yer alan ve üstteki yükü açıklığın yanlarına aktaran eleman hangisidir?",
+    "dogru": [
+      "Lento"
+    ],
+    "yanlis": [
+      "Harpuşta",
+      "Eşik",
+      "Denizlik",
+      "Söve"
+    ],
+    "aciklama": "Lento açıklığın üzerini geçen taşıyıcı elemandır."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Çatı parapetinin üstünü yağmur suyuna karşı örten ve suyu duvar yüzeyinden uzağa damlatan eleman hangisidir?",
+    "dogru": [
+      "Harpuşta"
+    ],
+    "yanlis": [
+      "Lento",
+      "Süpürgelik",
+      "Merdiven rıhtı",
+      "Çatı mahyası"
+    ],
+    "aciklama": "Harpuşta parapet üstünü korur ve uygun detayla damlamayı duvar yüzünden uzaklaştırır."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-04",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Yağmur suyunun bir pencere altından cephe yüzeyine geri yürümesini azaltan detay hangisidir?",
+    "dogru": [
+      "Dışa eğimli denizlik ve damlalık"
+    ],
+    "yanlis": [
+      "Düz ve ters eğimli denizlik",
+      "İç mekâna eğimli söve",
+      "Yükseltilmiş iç eşik",
+      "Pencere önünde derz boşluğu"
+    ],
+    "aciklama": "Dış eğim suyu atar, damlalık suyun denizlik altına doğru izleyebileceği yolu keser."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-05",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir teras çatının su yalıtımına rağmen suyun uzun süre birikmesi ilk olarak hangi unsurun hatalı düzenlendiğini düşündürür?",
+    "dogru": [
+      "Eğim ve su tahliye noktaları"
+    ],
+    "yanlis": [
+      "İç duvar yüzeyinin yansıtıcılığı",
+      "Kapı kanadı boyu",
+      "Merdiven rıht yüksekliği",
+      "Tavan boya türü"
+    ],
+    "aciklama": "Eğim ve tahliye noktaları suyu çatı yüzeyinden alır. Membran tek başına göllenmeyi önlemez."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-06",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Üçgen biçimli kafes düzende, ideal mafsallı birleşim ve düğüm yükü varsayımıyla çubuklarda baskın iç kuvvet hangisidir?",
+    "dogru": [
+      "Eksenel çekme veya basınç"
+    ],
+    "yanlis": [
+      "Yalnız eğilme momenti",
+      "Yalnız burulma",
+      "Her zaman yalnız kesme",
+      "Yalnız yatay yer tepkisi"
+    ],
+    "aciklama": "İdeal kafes çubukları iki kuvvetli eleman kabul edilir ve eksen doğrultusunda kuvvet taşır."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-07",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "İki kolon dizisinin ayrı ayrı yer değiştirmesini sağlamak üzere bina kütleleri arasında bırakılan kesinti en uygun hangi adla ifade edilir?",
+    "dogru": [
+      "Yapısal hareket derzi"
+    ],
+    "yanlis": [
+      "Soğuk beton derzi",
+      "Yüzey çizgisi",
+      "Harç derzi",
+      "Cephe sövesi"
+    ],
+    "aciklama": "Hareket derzi, ayrılan yapı bölümlerinin göreli hareketini karşılamak üzere tasarlanır."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-08",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir merdivende toplam kot farkı 280 cm, eşit rıht sayısı 16’dır. Bir rıht yüksekliği kaç cm’dir?",
+    "dogru": [
+      "17,5"
+    ],
+    "yanlis": [
+      "16",
+      "18",
+      "19,5",
+      "20"
+    ],
+    "aciklama": "280/16 = 17,5 cm’dir. Rıht ardışık basamakların düşey kot farkıdır."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-09",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir hacmin tavanında mekânı taşımayan, tesisatı örten ve bitmiş tavan kotunu oluşturan eleman hangisidir?",
+    "dogru": [
+      "Asma tavan"
+    ],
+    "yanlis": [
+      "Kaset döşeme",
+      "Ana kiriş",
+      "Çatı aşığı",
+      "Hatıl"
+    ],
+    "aciklama": "Asma tavan taşıyıcı tavanın altında yer alan kaplama sistemidir."
+  },
+  {
+    "id": "uds-ozgun-mimar-04-10",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı elemanları",
+    "surum": "2026-12-15",
+    "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
+    "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir duvar kesitinde taşıyıcı duvar ile dış kaplama arasındaki havalandırma boşluğu hangi amaçla kullanılabilir?",
+    "dogru": [
+      "Giren yağmur suyunun drenajı ve kaplama gerisinin kuruması"
+    ],
+    "yanlis": [
+      "Düşey yükü kaplamaya aktarmak",
+      "Su buharını içeride her koşulda hapsetmek",
+      "Tüm termal hareketleri engellemek",
+      "Temel oturmalarını eşitlemek"
+    ],
+    "aciklama": "Arkadan havalandırılan cephe boşluğu drenaj ve kuruma için yol bırakır."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Betonarmede beton ve donatı çeliği olağan bir kiriş kesitinde hangi görevlere özellikle uygundur?",
+    "dogru": [
+      "Beton basıncı, çelik çekmeyi karşılar"
+    ],
+    "yanlis": [
+      "Beton çekmeyi, çelik yalnız basıncı karşılar",
+      "Beton ve çelik yalnız dış yüzey rengini belirler",
+      "Beton yalnız burulmayı, çelik yalnız büzülmeyi karşılar",
+      "Beton yalnız donatının çekmesini engeller"
+    ],
+    "aciklama": "Beton çekmede sınırlı olduğundan çekme bölgesinde donatı kullanılır."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Aynı malzemede kesit alanı 20 cm² olan çubuk 40 kN eksenel kuvvet taşıyor. Ortalama normal gerilme kaç MPa’dır?",
+    "dogru": [
+      "20"
+    ],
+    "yanlis": [
+      "2",
+      "8",
+      "40",
+      "80"
+    ],
+    "aciklama": "40.000 N / 2.000 mm² = 20 N/mm² = 20 MPa."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Çelik taşıyıcıda sıcaklık değişimi sonucu genleşme kısıtlanırsa hangi sonuç ortaya çıkabilir?",
+    "dogru": [
+      "İlave iç kuvvetler"
+    ],
+    "yanlis": [
+      "Genleşme katsayısının sıfırlanması",
+      "Çeliğin özgül ağırlığının iki katına çıkması",
+      "Yük aktarımının kesin olarak durması",
+      "Eksenel rijitliğin yok olması"
+    ],
+    "aciklama": "Serbest ısıl şekil değişikliğinin engellenmesi gerilme doğurabilir."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-04",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Ahşapta lif doğrultusu ve liflere dik doğrultuda özelliklerin farklı olması hangi malzeme davranışıdır?",
+    "dogru": [
+      "Anizotropi"
+    ],
+    "yanlis": [
+      "İzotropi",
+      "Plastisite",
+      "Tokluk",
+      "Süneklik"
+    ],
+    "aciklama": "Lifli yapı ahşabın elastik, dayanım ve nem davranışını doğrultuya bağlı kılar."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-05",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Taze beton döküldükten sonra nemin korunmasının temel nedeni nedir?",
+    "dogru": [
+      "Çimento hidratasyonunun sürmesine olanak vermek"
+    ],
+    "yanlis": [
+      "Agreganın bütün suyunu ilk saatte uzaklaştırmak",
+      "Donatı genleşmesini daima sıfırlamak",
+      "Su/çimento oranını sonradan yükseltmek",
+      "Priz başlamadan betonu tamamen kurutmak"
+    ],
+    "aciklama": "Uygun kür, hidratasyonun devamı ve hedeflenen beton özellikleri için nemi korur."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-06",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Seramik kaplama, az biçim değiştirerek kırılıyorsa bu davranış hangi terimle açıklanır?",
+    "dogru": [
+      "Gevreklik"
+    ],
+    "yanlis": [
+      "Süneklik",
+      "Sürünme",
+      "Elastik toparlanma",
+      "Yorulma dayanımı"
+    ],
+    "aciklama": "Gevrek malzemede kırılma öncesi plastik şekil değiştirme sınırlıdır."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-07",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir tuğla duvar zemine temas etmediği hâlde temel duvarı üzerinden nem çekmektedir. Sıvı hareketinin en olası açıklaması nedir?",
+    "dogru": [
+      "Gözeneklerde kılcal su yükselmesi"
+    ],
+    "yanlis": [
+      "Yalnız katı tanelerin ısı iletimi",
+      "Havada serbest su buharının doğrudan yanması",
+      "Tuğlanın tamamen erimesi",
+      "İç yüzeyin ışık yansıtması"
+    ],
+    "aciklama": "Su, bağlantılı ince gözeneklerde kılcal etkiyle yükselebilir."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-08",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir yalıtım malzemesi aynı kalınlıkta daha yüksek ısıl direnç verecekse hangi özelliğinin düşük olması beklenir?",
+    "dogru": [
+      "Isı iletkenlik katsayısı"
+    ],
+    "yanlis": [
+      "Basınç dayanımı",
+      "Su buharı difüzyon direnç katsayısı",
+      "Özgül ısı kapasitesi",
+      "Görünür ışık geçirgenliği"
+    ],
+    "aciklama": "Isıl direnç R = kalınlık/ısı iletkenliğidir. Diğer koşullar eşitken iletkenlik düştükçe direnç artar."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-09",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir malzeme üzerindeki yük sabit kaldığı hâlde zamanla şekil değişimi büyüyor. Hangi davranış gözlenmektedir?",
+    "dogru": [
+      "Sürünme"
+    ],
+    "yanlis": [
+      "Gevrek kırılma",
+      "Elastik geri dönme",
+      "Isı yansıması",
+      "Kılcal emme"
+    ],
+    "aciklama": "Sürünme, sürdürülen gerilme altında zamanla artan şekil değiştirmedir."
+  },
+  {
+    "id": "uds-ozgun-mimar-05-10",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı malzemesi",
+    "surum": "2026-12-15",
+    "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
+    "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
+    "kaynakTuru": "ozgun",
+    "soru": "Cam, ısı ve su kontrolü yanında darbe sonrası keskin parçaların dağılmasını sınırlandırmak için tabakalar arasında filmle üretiliyor. Bu ürün hangisidir?",
+    "dogru": [
+      "Lamine cam"
+    ],
+    "yanlis": [
+      "Yalnız temperli tek cam",
+      "Düz tavlanmış tek cam",
+      "Tel camlı opak panel",
+      "Güneş kırıcı metal levha"
+    ],
+    "aciklama": "Lamine camdaki ara tabaka kırılan parçaları bir arada tutmaya yardım eder."
+  },
+  {
+    "id": "uds-ozgun-mimar-06-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi",
+    "surum": "2026-12-15",
+    "kaynak": "https://textbookofarchitecture.com/styles",
+    "kaynakKurum": "Smarthistory ve The Textbook of Architecture, mimarlık tarihi",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir Orta Çağ katedralinde sivri kemer, kaburgalı tonoz ve uçan payanda aynı yapıda kullanılıyorsa hangi mimari üslup için güçlü bir kanıt oluşturur?",
+    "dogru": [
+      "Gotik"
+    ],
+    "yanlis": [
+      "Romanesk",
+      "Barok",
+      "Rönesans",
+      "Neoklasik"
+    ],
+    "aciklama": "Gotik yapılarda bu üç öğe yüksek ve daha çok açıklıklı mekânların kurulmasına birlikte hizmet eder."
+  },
+  {
+    "id": "uds-ozgun-mimar-06-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi",
+    "surum": "2026-12-15",
+    "kaynak": "https://textbookofarchitecture.com/styles",
+    "kaynakKurum": "Smarthistory ve The Textbook of Architecture, mimarlık tarihi",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir Avrupa kilisesinin kalın duvarları, yuvarlak kemerli küçük açıklıkları ve beşik tonozu hangi üslupla en güçlü biçimde ilişkilidir?",
+    "dogru": [
+      "Romanesk"
+    ],
+    "yanlis": [
+      "Rokoko",
+      "Gotik",
+      "Modernizm",
+      "Art Nouveau"
+    ],
+    "aciklama": "Romanesk mimaride yuvarlak kemer, ağır duvar ve tonoz sık görülen öğelerdir."
+  },
+  {
+    "id": "uds-ozgun-mimar-06-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi",
+    "surum": "2026-12-15",
+    "kaynak": "https://textbookofarchitecture.com/styles",
+    "kaynakKurum": "Smarthistory ve The Textbook of Architecture, mimarlık tarihi",
+    "kaynakTuru": "ozgun",
+    "soru": "Antik Roma yapılarını yeniden inceleyen ve klasik düzenler ile orantıya dayalı tasarım dili geliştiren on beşinci yüzyıl İtalya hareketi hangisidir?",
+    "dogru": [
+      "Rönesans"
+    ],
+    "yanlis": [
+      "Romanesk",
+      "Neogotik",
+      "Art Deco",
+      "Brütalizm"
+    ],
+    "aciklama": "İtalyan Rönesansı klasik antikiteyi yeni yapı türleri ve orantı anlayışıyla yeniden yorumladı."
+  },
+  {
+    "id": "uds-ozgun-mimar-06-04",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi",
+    "surum": "2026-12-15",
+    "kaynak": "https://textbookofarchitecture.com/styles",
+    "kaynakKurum": "Smarthistory ve The Textbook of Architecture, mimarlık tarihi",
+    "kaynakTuru": "ozgun",
+    "soru": "Üst yapısı kubbe ve pandantiflerle çözülen, 537’de Konstantinopolis’te ibadete açılan büyük yapı hangisidir?",
+    "dogru": [
+      "Ayasofya"
+    ],
+    "yanlis": [
+      "San Vitale",
+      "Pantheon",
+      "Selimiye Camii",
+      "Notre-Dame de Paris"
+    ],
+    "aciklama": "Ayasofya Justinianus döneminde tamamlandı ve merkezi kubbe geçişinde pandantifler kullanıldı."
+  },
+  {
+    "id": "uds-ozgun-mimar-06-05",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Mimarlık tarihi",
+    "surum": "2026-12-15",
+    "kaynak": "https://textbookofarchitecture.com/styles",
+    "kaynakKurum": "Smarthistory ve The Textbook of Architecture, mimarlık tarihi",
+    "kaynakTuru": "ozgun",
+    "soru": "Yirminci yüzyıl başında sanat, zanaat ve endüstriyel üretimi ortak bir eğitim çerçevesinde birleştiren, Walter Gropius’un kurduğu okul hangisidir?",
+    "dogru": [
+      "Bauhaus"
+    ],
+    "yanlis": [
+      "École des Beaux-Arts",
+      "Vkhutemas",
+      "Deutscher Werkbund",
+      "Ulm Tasarım Yüksekokulu"
+    ],
+    "aciklama": "Weimar’da kurulan Bauhaus, tasarım eğitimi ile atölye ve üretimi bir araya getirdi."
+  },
+  {
+    "id": "uds-ozgun-mimar-07-01",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı fiziği",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/hvac-integration-building-envelope",
+    "kaynakKurum": "WBDG, HVAC Integration of the Building Envelope",
+    "kaynakTuru": "ozgun",
+    "soru": "Yalıtımlı dış duvarda döşemenin dışa uzanan kenarı çevresinden ısı geçişi artıyor. Bu bölgesel olgu nedir?",
+    "dogru": [
+      "Isı köprüsü"
+    ],
+    "yanlis": [
+      "Isıl depolama",
+      "Güneş kazancı",
+      "Akustik yutuculuk",
+      "Kılcal emme"
+    ],
+    "aciklama": "Yalıtımın sürekliliğini kesen daha iletken yol, çevresine göre ısı akışını artırır."
+  },
+  {
+    "id": "uds-ozgun-mimar-07-02",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı fiziği",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/hvac-integration-building-envelope",
+    "kaynakKurum": "WBDG, HVAC Integration of the Building Envelope",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir cephe yüzeyinde yüzey sıcaklığı ortamdaki havanın çiy noktası sıcaklığının altına inerse hangi olay beklenir?",
+    "dogru": [
+      "Yüzeyde yoğuşma"
+    ],
+    "yanlis": [
+      "Cephe malzemesinin tamamen kuruması",
+      "Havanın her noktasında buharlaşmanın hızlanması",
+      "Yüzey ısı iletkenliğinin sıfırlanması",
+      "Pencere geçirgenliğinin otomatik artması"
+    ],
+    "aciklama": "Nemli hava yeterince soğuk yüzeyle temas ettiğinde su buharı sıvılaşabilir."
+  },
+  {
+    "id": "uds-ozgun-mimar-07-03",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı fiziği",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/hvac-integration-building-envelope",
+    "kaynakKurum": "WBDG, HVAC Integration of the Building Envelope",
+    "kaynakTuru": "ozgun",
+    "soru": "Bir konuşma salonunda konuşma bittikten sonra ses uzun süre duyuluyor. Yüzeylerin hangi özelliğini artırmak bu süreyi doğrudan azaltır?",
+    "dogru": [
+      "Ses yutuculuğunu"
+    ],
+    "yanlis": [
+      "Işık geçirgenliğini",
+      "Su buharı direncini",
+      "Isıl kütlesini",
+      "Isıl yayınımını"
+    ],
+    "aciklama": "Yutucu yüzeyler yansıyan ses enerjisini azaltır ve çınlama süresini kısaltır."
+  },
+  {
+    "id": "uds-ozgun-mimar-07-04",
+    "kanun": "uds",
+    "bolum": "uds:mimar",
+    "seviye": "orta",
+    "tur": "kavram",
+    "madde": "Yapı fiziği",
+    "surum": "2026-12-15",
+    "kaynak": "https://legacy.wbdg.org/resources/hvac-integration-building-envelope",
+    "kaynakKurum": "WBDG, HVAC Integration of the Building Envelope",
+    "kaynakTuru": "ozgun",
+    "soru": "Yatay dış gölgeleme elemanı, aynı güneş doğrultusu düzleminde hangi güneş ışınlarına karşı daha etkili olur?",
+    "dogru": [
+      "Yüksek güneş açısıyla gelen ışınlara"
+    ],
+    "yanlis": [
+      "Ufka yakın gelen ışınlara",
+      "Yalnız kuzeyden gelen dağınık ışığa",
+      "Güneş yükseklik açısından bağımsız biçimde tüm ışınlara",
+      "Yalnız duvar yüzeyine yatay gelen ışınlara"
+    ],
+    "aciklama": "Yatay saçak, yüksek açılı ışınların pencere yüzeyine erişimini daha kolay keser."
+  }
+]
