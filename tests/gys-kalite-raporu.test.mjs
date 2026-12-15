@@ -34,6 +34,7 @@ test('Çalışmayan zorunlu işlevi PASS saymaz ve yayın kapısına bildirir', 
   assert.equal(sonuc.satirlar.find(({ id }) => id === 'mobil-kontroller').durum, 'PASS');
   assert.equal(sonuc.satirlar.find(({ id }) => id === 'staging-surumu').durum, 'NOT RUN');
   assert.ok(sonuc.yayiniDurduran.some(({ id }) => id === 'staging-surumu'));
+  assert.deepEqual(sonuc.bulguTaslaklari, []);
 });
 
 test('Masaüstü sonuçları mobil WebKit gereksinimini karşılamaz', (t) => {
@@ -50,4 +51,10 @@ test('WebKit kanıtını eşleştirir ve yeniden denemede geçen kararsız sonuc
   const { sonuc } = raporla(t, specs);
   assert.equal(sonuc.satirlar.find(({ id }) => id === 'webkit-mobil').durum, 'PASS');
   assert.equal(sonuc.satirlar.find(({ id }) => id === 'mobil-kontroller').durum, 'FAIL');
+  const [bulgu] = sonuc.bulguTaslaklari;
+  assert.match(bulgu.fingerprint, /^[a-f0-9]{64}$/);
+  const { sonuc: tekrar } = raporla(t, [senaryo('gys-teslim.spec.ts', 'D5 · dört mobil genişlikte', {
+    status: 'unexpected', runs: ['failed'],
+  })]);
+  assert.equal(tekrar.bulguTaslaklari[0].fingerprint, bulgu.fingerprint);
 });

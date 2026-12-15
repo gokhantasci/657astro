@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
@@ -69,16 +70,22 @@ const toplam = Object.fromEntries(sonucSirasi.map((durum) => [durum, satirlar.fi
 const yayiniDurduran = satirlar.filter((satir) => ['P0', 'P1'].includes(satir.oncelik) && satir.durum !== 'PASS')
   .map(({ id, durum }) => ({ id, durum }));
 const git = (arg) => execFileSync('git', arg, { encoding: 'utf8' }).trim();
+const commit = git(['rev-parse', 'HEAD']);
 const surumYolu = new URL('../dist/veri/gys-etkin-surum.json', import.meta.url);
 const surum = process.env.GYS_QA_SURUM || (existsSync(surumYolu) ? oku(surumYolu).surum : null);
 const kapsanan = toplam.PASS + toplam.FAIL;
 const calistiriciHatalari = yurutmeler.flatMap(({ dosya, rapor }) => (rapor.errors ?? [])
   .map(({ message }) => ({ dosya, hata: message?.split(/\r?\n/, 1)[0] ?? 'Playwright çalıştırıcı hatası' })));
+const bulguTaslaklari = satirlar.filter(({ durum }) => durum === 'FAIL').map(({ id, oncelik, islev, testler }) => ({
+  fingerprint: createHash('sha256').update(`gys:kalite:${id}`).digest('hex'),
+  durum: 'FAIL', islev, oncelik, commit, surum,
+  kanit: testler.filter(({ durum }) => durum === 'FAIL'),
+}));
 console.log(JSON.stringify({
-  olcumTarihi: new Date().toISOString(), commit: git(['rev-parse', 'HEAD']),
+  olcumTarihi: new Date().toISOString(), commit,
   calismaAgaciDegisik: !!git(['status', '--porcelain', '--', 'tests', 'scripts', 'src', '.github', 'playwright.config.ts']), surum,
   islevSayisi: satirlar.length, toplam, kapsanan, yuzde: +(100 * kapsanan / satirlar.length).toFixed(1),
-  yayiniDurduran, calistiriciHatalari,
+  yayiniDurduran, calistiriciHatalari, bulguTaslaklari,
   kaynakRaporlar: yurutmeler.map(({ dosya, rapor }) => ({ dosya, stats: rapor.stats })), satirlar,
 }, null, 2));
 if (kapida && (yayiniDurduran.length || calistiriciHatalari.length)) process.exitCode = 1;

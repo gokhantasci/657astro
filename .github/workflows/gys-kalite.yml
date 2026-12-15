@@ -14,6 +14,33 @@ permissions:
   contents: read
 
 jobs:
+  kaynak-denetimi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Günlük kaynak ve lisans kanıtı
+        run: |
+          mkdir -p gys-kaynak
+          python -m pip install reportlab==5.1.0
+          node scripts/gys-kaynak-kabul.mjs --izle > gys-kaynak/gozlem.json
+          python scripts/gys-kaynak-gunluk.py gys-kaynak/gozlem.json gys-kaynak/gunluk.pdf
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: gys-kaynak-${{ github.sha }}
+          path: gys-kaynak/
+          if-no-files-found: warn
+          retention-days: 14
+
   yerel-kabul:
     runs-on: ubuntu-latest
     timeout-minutes: 50
