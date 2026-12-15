@@ -15,8 +15,31 @@ const { standalone = false, odak = 'sinav', activeHref = '/' } = Astro.props;
 const site = ayarlar.site.url;
 const path = '/on-parmak/';
 const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
-const title = 'On Parmak Klavye Sınavı ve Çalışma (F, Q ve E Klavye) | onparmak.657.com.tr';
-const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q/E on parmak çalışma dersleri ve değerlendirme tutanağı.`;
+const seoByOdak: Record<'sinav' | 'canli' | 'arsiv' | 'kriterler', { title: string; description: string }> = {
+  sinav: {
+    title: `Kâtiplik Klavye Sınavı Simülatörü (3 Dakika · 90 Net · ${klavyeOzet.toplamMetin} Metin) | onparmak.657.com.tr`,
+    description: `Adalet Bakanlığı zabıt kâtibi, icra kâtibi ve CTE uygulamalı klavye sınavı simülatörü. ${klavyeOzet.toplamMetin} resmî sınav metni, 3 dakika geri sayım, F/Q/E klavye ve değerlendirme tutanağı.`,
+  },
+  kriterler: {
+    title: 'Kâtiplik Klavye Sınavı Değerlendirme Kriterleri (90 Net, %25 Hata, 22 Atlama) | onparmak.657.com.tr',
+    description: 'Adalet Bakanlığı PGM, CTE ve HSK zabıt kâtipliği klavye sınavı resmî değerlendirme kriterleri: 3 dakikada 90 net kelime barajı, %25 anlam bütünlüğü sınırı ve 22 kelime atlama kuralı.',
+  },
+  arsiv: {
+    title: `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · ${klavyeOzet.toplamMetin} Metin) | onparmak.657.com.tr`,
+    description: `2019–2026 yılları arasında PGM, CTE ve HSK tarafından yayımlanan ${klavyeOzet.toplamMetin} resmî kâtiplik sınav metni arşivi.`,
+  },
+  canli: {
+    title: 'Canlı Klavye Sınavı ve Düello | onparmak.657.com.tr',
+    description: 'Gerçek zamanlı on parmak klavye düellosu ve canlı sınav uygulaması.',
+  },
+};
+
+const { title, description } = standalone
+  ? seoByOdak[odak]
+  : {
+      title: 'On Parmak Klavye Sınavı ve Çalışma (F, Q ve E Klavye) | onparmak.657.com.tr',
+      description: `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q/E on parmak çalışma dersleri ve değerlendirme tutanağı.`,
+    };
 
 const Kabuk: any = standalone ? SubdomainLayout : Layout;
 const kabukProps = standalone
