@@ -171,6 +171,11 @@ function seriHesapla(map: Record<string, number>, bugun: string): number {
 
 const AYLAR_KISA = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
+function formatTrTarih(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return d && m && y ? `${d}/${m}/${y}` : iso;
+}
+
 function renderHeatmap(scope: string) {
   const host = document.getElementById('opSayacHeatmap');
   if (!host) return;
@@ -227,7 +232,7 @@ function renderHeatmap(scope: string) {
       const v = source[d] || 0;
       const lvl = seviyeHesapla(v, max);
       const gunNo = d.slice(8, 10);
-      return `<div class="op-hm-cell" data-lvl="${lvl}" data-date="${d}" data-val="${v}" title="${d}: ${fmt(v)} ${birim}">${gunNo}</div>`;
+      return `<div class="op-hm-cell" data-lvl="${lvl}" data-date="${d}" data-val="${v}" title="${formatTrTarih(d)}: ${fmt(v)} ${birim}">${gunNo}</div>`;
     }).join('');
     host.innerHTML = `
       <div class="op-hm-head">
@@ -259,7 +264,7 @@ function renderHeatmap(scope: string) {
       if (!d) return '<div class="op-hm-cell" data-empty="1"></div>';
       const v = source[d] || 0;
       const lvl = seviyeHesapla(v, max);
-      return `<div class="op-hm-cell" data-lvl="${lvl}" data-date="${d}" data-val="${v}" title="${d}: ${fmt(v)} ${birim}"></div>`;
+      return `<div class="op-hm-cell" data-lvl="${lvl}" data-date="${d}" data-val="${v}" title="${formatTrTarih(d)}: ${fmt(v)} ${birim}"></div>`;
     }).join('');
     host.innerHTML = `
       <div class="op-hm-head">
@@ -281,7 +286,7 @@ function renderHeatmap(scope: string) {
   const infoEl = host.querySelector<HTMLElement>('[data-hm-info]');
   host.querySelectorAll<HTMLElement>('.op-hm-cell[data-date]').forEach((cell) => {
     cell.addEventListener('mouseenter', () => {
-      if (infoEl) infoEl.textContent = `${cell.dataset.date}: ${fmt(Number(cell.dataset.val || 0))} ${birim}`;
+      if (infoEl) infoEl.textContent = `${formatTrTarih(cell.dataset.date || '')}: ${fmt(Number(cell.dataset.val || 0))} ${birim}`;
     });
   });
 }
