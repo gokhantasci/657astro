@@ -1,0 +1,16 @@
+---
+import GysSinavProfili from '../../../components/GysSinavProfili.astro';
+import { gysSinavSayfalari, sinavYolu } from '../../../lib/gys-yayin';
+
+export function getStaticPaths() {
+  return gysSinavSayfalari.map(({ kayit, kategoriler }) => {
+    const yol = sinavYolu([kayit.dugum, ...kategoriler].map(({ id }) => id).join('/'));
+    if (!yol.startsWith('/adalet-bakanligi/')) throw new Error('Kadro teşkilatı kaydı eksik: ' + kayit.dugum.id);
+    return {
+      params: { profil: yol.slice('/adalet-bakanligi/'.length, -1) },
+      props: { kayit, kategoriler },
+    };
+  });
+}
+---
+<GysSinavProfili {...Astro.props} />

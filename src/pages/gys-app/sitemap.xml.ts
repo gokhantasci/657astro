@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import mufredat from '../../data/gys-mufredat.json';
+import takvim from '../../data/gys-pgm-profil-takvimi.json';
 import { gysKonular, gysResmiArsiv, gysSinavSayfalari, gysSorular, gysUrl, konuYolu, sinavYolu, soruYolu } from '../../lib/gys-yayin';
 import { mulakatUnvanlari } from '../../lib/mulakat-unvanlari';
 
@@ -9,17 +9,20 @@ import { mulakatUnvanlari } from '../../lib/mulakat-unvanlari';
 const SABIT = ['/', '/sinavlar/', '/konular/', '/sorular/', '/mulakat/', '/canli-sinav/', '/ilanlar/'];
 
 export const GET: APIRoute = () => {
-  const tarih = String((mufredat as { guncelleme?: string }).guncelleme || '').slice(0, 10);
+  const profilYollari = new Map(gysSinavSayfalari.map(({ kayit, kategoriler }) => [
+    sinavYolu([kayit.dugum, ...kategoriler].map((d) => d.id).join('/')),
+    takvim.icerikGuncelleme,
+  ]));
   const yollar = [
     ...SABIT,
     ...mulakatUnvanlari.map((unvan) => `/mulakat/${unvan.id}/`),
-    ...gysSinavSayfalari.map(({ kayit, kategoriler }) => sinavYolu([kayit.dugum, ...kategoriler].map((d) => d.id).join('/'))),
+    ...profilYollari.keys(),
     ...gysKonular.map((k) => konuYolu(k.id)),
     ...gysSorular.map((s) => soruYolu(s.id)),
     ...gysResmiArsiv.filter((s) => s.durum === 'dogrulandi').map((s) => soruYolu(s.id)),
   ];
   const satirlar = [...new Set(yollar)]
-    .map((y) => `<url><loc>${gysUrl(y)}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(tarih) ? `<lastmod>${tarih}</lastmod>` : ''}</url>`)
+    .map((y) => `<url><loc>${gysUrl(y)}</loc>${profilYollari.has(y) ? `<lastmod>${profilYollari.get(y)}</lastmod>` : ''}</url>`)
     .join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${satirlar}</urlset>`, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },

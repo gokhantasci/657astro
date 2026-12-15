@@ -35,6 +35,7 @@ interface Props {
   altNav?: SubdomainNavItem[];
   jsonLd?: Record<string, unknown>[];
   keywords?: string[];
+  noindex?: boolean;
 }
 
 const {
@@ -50,6 +51,7 @@ const {
   altNav = [],
   jsonLd = [],
   keywords = [],
+  noindex = false,
 } = Astro.props;
 
 const hedefKelimeler = keywords.map(k => k.trim()).filter(Boolean).slice(0, 3);
@@ -88,7 +90,7 @@ const navAktif = (href: string) =>
   (href !== '/' && !href.startsWith('/#') && aktifYol.startsWith(href)) ||
   (href === '/konular/' && aktifYol.startsWith('/konu/')) ||
   (href === '/sorular/' && aktifYol.startsWith('/soru/')) ||
-  (href === '/sinavlar/' && aktifYol.startsWith('/sinav/')) ||
+  (href === '/sinavlar/' && (aktifYol.startsWith('/sinav/') || (themeVariant === 'gys' && aktifYol.startsWith('/adalet-bakanligi/')))) ||
   (href === '/#konular' && aktifYol.startsWith('/konu'));
 const socialImage = 'https://657.com.tr/paylasim.png';
 ---
@@ -105,7 +107,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   <link rel="alternate" hreflang="tr" href={canonical}/>
   <link rel="alternate" hreflang="x-default" href={canonical}/>
   <link rel="preconnect" href="https://657.com.tr" crossorigin/>
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}/>
   <meta name="theme-color" content="#172D4B" media="(prefers-color-scheme: light)"/>
   <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)"/>
   <meta name="mobile-web-app-capable" content="yes"/>

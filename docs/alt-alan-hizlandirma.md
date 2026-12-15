@@ -57,11 +57,22 @@ birebir karşılığıdır:
 |---|---|
 | `/` | `/<app>/` |
 | `/sitemap.xml`, `/robots.txt` | `/<app>/sitemap.xml`, `/<app>/robots.txt` |
-| `/konu/…`, `/soru/…`, `/sinav/…` (gys) | `/<app>/konu/…` vb. |
+| `/konu/…`, `/soru/…` (gys) | `/<app>/konu/…` ve `/<app>/soru/…` |
+| `/sinav/<unvan>/…` (22 PGM profili) | Sorguyu koruyan 301 ile `/adalet-bakanligi/<gys veya uds>/<teşkilat>/<unvan>/…` |
+| `/adalet-bakanligi/<gys veya uds>/<teşkilat>/<unvan>/…` | `/gys-app/adalet-bakanligi/…` |
 | `/dersler` (onparmak) | 301 → `/dersler/` |
 | `/_astro/`, `/veri/`, `/og/`, `/fonts/`, `/assets/` | kök yolda kalır |
 | `sw.js`, manifestler, favicon, logo | kök yolda kalır |
 | diğer her şey | nginx'e bırakılır (eski davranış) |
+
+K-873 için önce statik site paketindeki canonical hedefler hazır olmalıdır. Ardından Worker giriş modülü `cloudflare/alt-alan-hizlandir.js` ve `gys-profil-yolu.mjs` bağımlılığı mevcut Worker paketine birlikte alınır. Canlı eski profil adresi `Location` başlığıyla 301, hedef adres ilk istekte 200 vermelidir. Worker devre dışı kalırsa statik eski sayfa canonical bağlantı ve HTML yönlendirmesi sunar. Canonical profilleri nginx üzerinden sunmak için `/adalet-bakanligi/` yolu da statik GYS dizinine eşlenmelidir.
+
+Worker paketini yerelde üretip sözdizimini denetlemek için aşağıdaki komutlar kullanılabilir.
+
+```sh
+npx rolldown cloudflare/alt-alan-hizlandir.js --file .astro/alt-alan-hizlandir.mjs --format esm --platform neutral
+node --check .astro/alt-alan-hizlandir.mjs
+```
 
 ### Önbellek süreleri
 

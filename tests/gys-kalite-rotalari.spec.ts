@@ -11,7 +11,7 @@ const sayfalar = [
   ['mulakat-unvan', 'gys-app/mulakat/[unvan].astro', '/gys-app/mulakat/adli-destek-muduru/'],
   ['mulakat', 'gys-app/mulakat/index.astro', '/gys-app/mulakat/'],
   ['performans', 'gys-app/performans/index.astro', '/gys-app/performans/'],
-  ['sinav-konu', 'gys-app/sinav/[...yol].astro', '/gys-app/sinav/yazi-isleri-muduru/'],
+  ['sinav-profil', 'gys-app/adalet-bakanligi/[...profil].astro', '/gys-app/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/'],
   ['sinavlar', 'gys-app/sinavlar/index.astro', '/gys-app/sinavlar/'],
   ['soru', 'gys-app/soru/[id].astro', '/gys-app/soru/eh-adl-05096/'],
   ['sorular', 'gys-app/sorular/index.astro', '/gys-app/sorular/'],
@@ -36,7 +36,7 @@ const veriler = [
 ];
 
 const gelistirmeRotalari = [
-  ['gelistirme-sinav', 'sinav/[...yol].astro', '/sinav/yazi-isleri-muduru/', '/gys-app/sinav/yazi-isleri-muduru/'],
+  ['gelistirme-sinav', 'sinav/[...yol].astro', '/sinav/yazi-isleri-muduru/', '/gys-app/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/', 301],
   ['gelistirme-sinavlar', 'sinavlar/[...yol].astro', '/sinavlar/', '/gys-app/sinavlar/'],
 ];
 
@@ -50,7 +50,7 @@ test('GYS-ENV-ROTA · kaynakta bulunan GYS rota aileleri envanterde yer alır', 
   const kaynaklar = readdirSync(new URL('../src/pages/', import.meta.url), {
     recursive: true, encoding: 'utf8',
   }).map(yol => yol.replaceAll('\\', '/'));
-  const kayitlar = [...rotalar.map(rota => rota.kaynak), ...gelistirmeRotalari.map(([, kaynak]) => kaynak)];
+  const kayitlar = [...rotalar.map(rota => rota.kaynak), ...gelistirmeRotalari.map(([, kaynak]) => kaynak), 'gys-app/sinav/[...yol].astro'];
   const uygulamaRotalari = kaynaklar.filter((yol) => /\.(astro|ts)$/.test(yol) &&
     (yol.startsWith('gys-app/') || yol.startsWith('gys/') || yol.startsWith('veri/gys-') ||
       yol === 'sinav/[...yol].astro' || yol === 'sinavlar/[...yol].astro'));
@@ -93,10 +93,10 @@ for (const { id, kaynak, yol, mime } of rotalar) {
   });
 }
 
-for (const [id, kaynak, yol, hedef] of gelistirmeRotalari) {
+for (const [id, kaynak, yol, hedef, kod] of gelistirmeRotalari) {
   test(`GYS-ROTA-${id} · ${yol}`, async ({ request }, testInfo) => {
     const derlenmis = process.env.GYS_QA_BUILD === '1';
-    const beklenen = derlenmis ? 404 : 302;
+    const beklenen = derlenmis ? 404 : Number(kod ?? 302);
     const yanit = await request.get(yol, { maxRedirects: 0 });
     await testInfo.attach('rota-kaniti', { contentType: 'application/json', body: JSON.stringify({
       id, kaynak, yol, beklenen: { http: beklenen }, gozlenen: { http: yanit.status(), hedef: yanit.headers().location },

@@ -9,6 +9,8 @@
 //
 // Kaynak: docs/alt-alan-hizlandirma.md
 
+import { gysEskiProfilHedefi, gysKanonikProfilMi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
+
 const UYGULAMALAR = {
   'onparmak.657.com.tr': '/on-parmak-app',
   'gys.657.com.tr': '/gys-app',
@@ -29,6 +31,9 @@ function hedef(host, yol) {
   if (yol === '/robots.txt') return app + '/robots.txt';
 
   if (host === 'gys.657.com.tr') {
+    const profil = gysEskiProfilHedefi(yol);
+    if (profil) return { yonlendir: profil, sorguyuKoru: true };
+    if (gysKanonikProfilMi(yol)) return yol.endsWith('/') ? app + yol : { yonlendir: yol + '/', sorguyuKoru: true };
     if (/^\/dosyalar\/gys-[^/]+\.pdf$/i.test(yol)) return yol;
     if (yol.startsWith('/konu/') || yol.startsWith('/soru/') || yol.startsWith('/sinav/')) return app + yol;
     if (GYS_DIZIN.test(yol)) return app + yol;
@@ -87,20 +92,25 @@ function temizle(ham, url, uygulamaKok) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (!UYGULAMALAR[url.hostname] || req.method !== 'GET') return fetch(req);
+    const gys = url.hostname === 'gys.657.com.tr';
+    if (!UYGULAMALAR[url.hostname] || (req.method !== 'GET' && !(gys && req.method === 'HEAD'))) return fetch(req);
 
     const yol = hedef(url.hostname, url.pathname);
     if (!yol) return fetch(req);
-    if (typeof yol === 'object') return Response.redirect(new URL(yol.yonlendir, url.origin).href, 301);
+    if (typeof yol === 'object') {
+      const hedefUrl = new URL(yol.yonlendir, url.origin);
+      if (yol.sorguyuKoru) hedefUrl.search = url.search;
+      return Response.redirect(hedefUrl, 301);
+    }
 
     const uygulamaKok = UYGULAMALAR[url.hostname];
     const hedefUrl = new URL(yol, 'https://657.com.tr');
     hedefUrl.search = url.search;
 
-    const gys = url.hostname === 'gys.657.com.tr';
     const canliSurum = gys && yol === '/veri/gys-etkin-surum.json';
     const aralik = req.headers.get('range');
-    const sure = canliSurum || aralik ? 0 : onbellekSuresi(yol);
+    const kisiselGys = gys && gysKisiselGirisMi(url.pathname, url.searchParams);
+    const sure = canliSurum || kisiselGys || req.method === 'HEAD' || aralik ? 0 : onbellekSuresi(yol);
     // Önbellek anahtarı alt alan adı URL'sidir: 657.com.tr için tanımlı Cache Rule
     // #9 ("HTML ve canlı veri — her istekte güncel") bu hostta cache:false veriyor,
     // bu yüzden 657.com.tr anahtarıyla yapılan put sessizce yok sayılıyor.
@@ -114,6 +124,7 @@ export default {
       durum = 'MISS';
       try {
         const ham = await fetch(hedefUrl.href, {
+          method: req.method,
           headers: {
             accept: req.headers.get('accept') || '*/*',
             'accept-language': req.headers.get('accept-language') || 'tr',
@@ -134,10 +145,11 @@ export default {
     }
 
     const b = new Headers(yanit.headers);
-    if (canliSurum || (gys && yanit.status >= 400)) b.set('cache-control', 'no-store');
+    if (canliSurum || kisiselGys || (gys && yanit.status >= 400)) b.set('cache-control', 'no-store');
     else if (sure === 60) b.set('cache-control', 'public, max-age=0, must-revalidate');
     else if (sure > 60) b.set('cache-control', `public, max-age=${sure}`);
     if (gys) {
+      if (kisiselGys) b.set('x-robots-tag', 'noindex, follow');
       b.set('x-content-type-options', 'nosniff');
       b.set('referrer-policy', 'strict-origin-when-cross-origin');
       b.set('x-frame-options', 'DENY');

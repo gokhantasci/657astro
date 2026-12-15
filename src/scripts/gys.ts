@@ -7,6 +7,7 @@ import { platformSayacYenile } from './platform-sayac';
 import { mulakatKayitlariniAl, mulakatPaneliniBagla } from './gys-mulakat';
 import { konuHavuzu, tamamlananKonularOku, type GysKonu } from './gys-ux';
 import { normalize } from '../lib/normalize';
+import { gysKanonikProfilMi, gysProfilYolu } from '../lib/gys-profil-yolu.mjs';
 import {
   dugumBolumleri,
   dugumBul,
@@ -322,7 +323,8 @@ async function gysKur(root: HTMLElement) {
     if (!p.get('secim') || !(p.get('yontem') || p.get('baslat')) || !document.referrer) return undefined;
     try {
       const r = new URL(document.referrer);
-      return r.origin === location.origin && /\/sinav\//.test(r.pathname) ? r.href : undefined;
+      const yol = r.pathname.startsWith('/gys-app/') ? r.pathname.slice('/gys-app'.length) : r.pathname;
+      return r.origin === location.origin && (yol.startsWith('/sinav/') || gysKanonikProfilMi(yol)) ? r.href : undefined;
     } catch {
       return undefined;
     }
@@ -385,7 +387,7 @@ async function gysKur(root: HTMLElement) {
       const yol = dugumYolu(agacKok, okumaKapsami.id);
       const unvan = yol.findIndex((dugum) => dugum.tur === 'unvan');
       if (unvan >= 0) {
-        const hedef = `${TABAN}/sinav/${yol.slice(unvan).map(({ id }) => id).join('/')}/`;
+        const hedef = TABAN + gysProfilYolu(yol[unvan].id, yol.slice(unvan + 1).map(({ id }) => id));
         if (document.referrer === new URL(hedef, location.origin).href) history.back();
         else location.replace(hedef);
         return;
@@ -683,7 +685,7 @@ async function gysKur(root: HTMLElement) {
       <div class="gys-ana-mufredat__gruplar">${gruplar.map(({ tur, ad }) => {
         const grup = unvan.cocuklar?.find((d) => d.id === `${unvan.id}-${tur}`);
         if (!grup) return '';
-        const grupYolu = `${TABAN}/sinav/${unvan.id}/${grup.id}/`;
+        const grupYolu = TABAN + gysProfilYolu(unvan.id, [grup.id]);
         const grupMuhtemel = soruSayisi(grup);
         const kartlar = (grup.cocuklar ?? []).map((konu) => {
           const ad = esc(sadeAd(konu.ad).replace(/^\d+\.\s*/, ''));

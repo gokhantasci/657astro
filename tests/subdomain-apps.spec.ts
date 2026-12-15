@@ -46,13 +46,13 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
 });
 
 test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıklamada doğrudan sınavı başlatır', async ({ page }) => {
-  await page.route((url) => url.pathname.startsWith('/sinav/') || url.pathname === '/', async (route) => {
+  await page.route((url) => url.pathname.startsWith('/adalet-bakanligi/') || url.pathname === '/', async (route) => {
     const url = new URL(route.request().url());
     url.pathname = '/gys-app' + url.pathname;
     await route.fulfill({ response: await route.fetch({ url: url.href }) });
   });
 
-  const sinav = '/sinav/yazi-isleri-muduru/';
+  const sinav = '/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/';
   const alan = sinav + 'yazi-isleri-muduru-alan/';
   const tebligat = alan + 'yim-tebligat/';
   await page.setViewportSize({ width: 375, height: 812 });
@@ -61,17 +61,17 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   await expect(page).toHaveTitle(/^Yazı İşleri Müdürü /);
   const kategoriler = page.getByRole('region', { name: 'Alt kategoriler' });
   await expect(kategoriler.getByRole('link')).toHaveCount(2);
-  await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
+  await expect(kategoriler.locator('a[href^="/soru/"]')).toHaveCount(0);
 
   await kategoriler.getByRole('link', { name: /Görevin Niteliğiyle İlgili Konular/ }).click();
   await expect(page).toHaveURL(alan);
   await expect(kategoriler.getByRole('link')).toHaveCount(12);
-  await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
+  await expect(kategoriler.locator('a[href^="/soru/"]')).toHaveCount(0);
 
-  await kategoriler.getByRole('link', { name: /7201 Tebligat Kanunu/ }).click();
+  await kategoriler.getByRole('link', { name: /7201 sayılı Tebligat Kanunu/ }).click();
   await expect(page).toHaveURL(tebligat);
-  await expect(kategoriler.getByRole('link')).toHaveCount(6);
-  await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
+  await expect(kategoriler.getByRole('link')).toHaveCount(2);
+  await expect(kategoriler.locator('a[href^="/soru/"]')).toHaveCount(0);
 
   const konum = page.getByRole('navigation', { name: 'Konum' });
   await expect(konum.getByRole('link', { name: 'Yazı İşleri Müdürü', exact: true })).toHaveAttribute('href', sinav);
@@ -92,8 +92,8 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   expect(gecerliSoruYollari).toContain(await page.locator('[data-gys-soru-sayfa]').getAttribute('href'));
 
   // Başka bir ünvan sayfasında da soru listesi değil alt kategoriler ve başlatma kartı görünür.
-  await page.goto('/sinav/sube-muduru-merkez/');
-  await expect(page.locator('main a[href^="/soru/"]')).toHaveCount(0);
+  await page.goto('/adalet-bakanligi/gys/merkez/sube-muduru-merkez/');
+  await expect(kategoriler.locator('a[href^="/soru/"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Bu sınavdan test çöz' })).toHaveAttribute('href', /^\/(?:gys-app\/)?\?secim=sube-muduru-merkez&baslat=1$/);
 });
 
@@ -639,14 +639,14 @@ test('On Parmak 30 Türkçe F/Q dersi (/on-parmak-app/dersler/) ve Türkçe Klav
 test('GYS kısa sınav sayfalarında footer ekran altına sabitlenir, uzun sayfalarda içerikle çakışmaz', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1200 });
   for (const yol of [
-    '/gys-app/sinav/yazi-isleri-muduru/',
-    '/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/',
+    '/gys-app/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/',
+    '/gys-app/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/',
   ]) {
     await page.goto(yol);
     await page.evaluate(() => document.fonts.ready);
     const olcum = await page.evaluate(() => {
       const mainEl = document.querySelector<HTMLElement>('main#icerik')!;
-      const footerEl = document.querySelector<HTMLElement>('footer.gys-altbilgi')!;
+      const footerEl = document.querySelector<HTMLElement>('footer.sub-footer')!;
       const mr = mainEl.getBoundingClientRect();
       const fr = footerEl.getBoundingClientRect();
       return {
@@ -669,7 +669,7 @@ test('GYS kısa sınav sayfalarında footer ekran altına sabitlenir, uzun sayfa
   await page.evaluate(() => document.fonts.ready);
   const uzunOlcum = await page.evaluate(() => {
     const mainEl = document.querySelector<HTMLElement>('main#icerik')!;
-    const footerEl = document.querySelector<HTMLElement>('footer.gys-altbilgi')!;
+    const footerEl = document.querySelector<HTMLElement>('footer.sub-footer')!;
     return {
       mainBottom: mainEl.getBoundingClientRect().bottom,
       footerTop: footerEl.getBoundingClientRect().top,

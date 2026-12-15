@@ -188,7 +188,7 @@ const temizBasla = async (page: Page, yol = '/gys-app/') => {
   await page.evaluate(() => localStorage.clear());
   await page.goto(yol);
 };
-const yaziIsleriYolu = '/gys-app/sinav/yazi-isleri-muduru/';
+const yaziIsleriYolu = '/gys-app/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/';
 async function hizliOnBaslat(page: Page) {
   await page.goto(yaziIsleriYolu);
   await page.getByRole('link', { name: /Hızlı 10 soru/ }).click();
@@ -315,7 +315,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     // V6 üst menüsünde ayrı 'Konular' bağlantısı yok (Bütün konular bağlantısı /konular/ sayfasına gider); eski #konular paneli adımları kaldırıldı.
     await page.goto('/gys-app/');
     await page.getByRole('link', { name: /^Atatürk İlkeleri ve İnkılâp Tarihi, Ulusal Güvenlik/ }).click();
-    await expect(page).toHaveURL(/\/sinav\/yazi-isleri-muduru\/yazi-isleri-muduru-ortak\/yazi-isleri-muduru-ortak-inkilap\/$/);
+    await expect(page).toHaveURL(/\/adalet-bakanligi\/gys\/tasra\/yazi-isleri-muduru\/yazi-isleri-muduru-ortak\/yazi-isleri-muduru-ortak-inkilap\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Atatürk İlkeleri ve İnkılâp Tarihi, Ulusal Güvenlik');
     await expect(page.getByRole('region', { name: 'Alt kategoriler' })).toHaveCount(0);
     await page.getByRole('link', { name: /^Sınavı başlat/ }).click();
@@ -323,11 +323,11 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.goto('/gys-app/?secim=zabit-katibi');
     await expect(alan.locator('li')).toHaveCount(9);
     await ortak.getByRole('link', { name: /^Ortak sınav konuları/ }).click();
-    await expect(page).toHaveURL(/\/sinav\/zabit-katibi\/zabit-katibi-ortak\/$/);
+    await expect(page).toHaveURL(/\/adalet-bakanligi\/gys\/tasra\/zabit-katibi\/zabit-katibi-ortak\/$/);
     await expect(page.getByRole('region', { name: 'Alt kategoriler' })).toBeVisible();
     await page.goto('/gys-app/');
     await alan.getByRole('link', { name: /^Görevin niteliğiyle ilgili sınav konuları/ }).click();
-    await expect(page).toHaveURL(/\/sinav\/zabit-katibi\/zabit-katibi-alan\/$/);
+    await expect(page).toHaveURL(/\/adalet-bakanligi\/gys\/tasra\/zabit-katibi\/zabit-katibi-alan\/$/);
     await expect(page.getByRole('region', { name: 'Alt kategoriler' })).toBeVisible();
   });
 
@@ -1003,8 +1003,8 @@ test.describe('GYS V6 · çalışma ekranı', () => {
   });
 
   test('kategori sayfasından soru çözülünce kategori ve üst kategori istatistikleri v2 depodan güncellenir', async ({ page }) => {
-    const anayasaYol = '/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-ortak/yazi-isleri-muduru-ortak-anayasa/';
-    const ortakYol = '/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-ortak/';
+    const ortakYol = yaziIsleriYolu + 'yazi-isleri-muduru-ortak/';
+    const anayasaYol = ortakYol + 'yazi-isleri-muduru-ortak-anayasa/';
 
     await page.goto(anayasaYol);
     await expect(page.locator('[data-gki-k-cozum]')).toHaveText('Henüz çözülmedi');

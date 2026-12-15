@@ -173,7 +173,7 @@ test.describe('gys.657.com.tr dizin sayfaları ve site haritası', () => {
     const harita = await (await request.get('/gys-app/sitemap.xml')).text();
     expect(harita).toContain('<loc>https://gys.657.com.tr/soru/t7201-01/</loc>');
     expect(harita).toContain('<loc>https://gys.657.com.tr/konu/657-dmk/</loc>');
-    expect(harita).toContain('<loc>https://gys.657.com.tr/sinav/uds-muhendis-elektrik-elektronik/</loc>');
+    expect(harita).toContain('<loc>https://gys.657.com.tr/adalet-bakanligi/uds/merkez-tasra/uds-muhendis-elektrik-elektronik/</loc>');
     expect(harita).not.toContain('/gys-app/');
     const robots = await (await request.get('/gys-app/robots.txt')).text();
     expect(robots).toContain('Sitemap: https://gys.657.com.tr/sitemap.xml');

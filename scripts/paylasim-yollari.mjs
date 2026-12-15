@@ -1,4 +1,5 @@
 import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
+import { gysEskiProfilHedefi, gysKanonikProfilMi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
 
 const ALANLAR = new Set(['maas', 'yargi', 'hukuk', 'uygulama']);
 
@@ -24,6 +25,28 @@ export function paylasimHedefi(pathname, yollar) {
 const FEED_PATTERN = /^\/(?:feed|rss|comments\/feed|feed\/atom|feed\/rss2|(?:category|tag)\/[^/]+\/feed)\/?$/i;
 const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|metin-yazdir|oyunlar|canli-sinav|zorluk-siralamasi|kriterler)(?:\/.*)?$/;
 const GYS_ALT_YOLLAR = /^\/(?:sinavlar|sinav|konular|konu|sorular|soru|mulakat|canli-sinav|performans|studyo|ilanlar)(?:\/.*)?$/;
+
+function gysProfilOnizleme(req, res, next) {
+  if (!['GET', 'HEAD'].includes(req.method)) return next();
+  const adres = req.url || '/';
+  const yol = adres.split('?', 1)[0];
+  const kok = '/gys-app';
+  const yerel = yol.startsWith(kok + '/');
+  const uygulamaYolu = yerel ? yol.slice(kok.length) : yol;
+  const kaynak = req.headers.referer && URL.parse(req.headers.referer);
+  const gysIcinden = kaynak && kaynak.host === req.headers.host && kaynak.pathname.startsWith(kok + '/');
+  if (yerel || gysIcinden) {
+    const hedef = gysEskiProfilHedefi(uygulamaYolu);
+    if (hedef) {
+      res.writeHead(301, { Location: kok + hedef + adres.slice(yol.length) });
+      return res.end();
+    }
+  }
+  if (yerel && gysKisiselGirisMi(uygulamaYolu, new URLSearchParams(adres.slice(yol.length)))) {
+    res.setHeader('X-Robots-Tag', 'noindex, follow');
+  }
+  next();
+}
 
 export function devMiddlewareKur(server) {
   const yollar = paylasimYollari();
@@ -154,7 +177,7 @@ export function devMiddlewareKur(server) {
             return;
           }
           req.url = '/gys-app' + yol + (sorgu ? '?' + sorgu : '');
-        } else if (referer.includes('/gys-app/') && !isStaticOrInternal && (yol === '/' || GYS_ALT_YOLLAR.test(yol))) {
+        } else if (referer.includes('/gys-app/') && !isStaticOrInternal && (yol === '/' || GYS_ALT_YOLLAR.test(yol) || gysKanonikProfilMi(yol))) {
           res.statusCode = 302;
           res.setHeader('Location', '/gys-app' + (yol.endsWith('/') ? yol : yol + '/') + (sorgu ? '?' + sorgu : ''));
           res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -197,9 +220,11 @@ export function paylasimPlugin() {
     name: '657-paylasim-adresleri',
     enforce: 'pre',
     configureServer(server) {
+      server.middlewares.use(gysProfilOnizleme);
       devMiddlewareKur(server);
     },
     configurePreviewServer(server) {
+      server.middlewares.use(gysProfilOnizleme);
       devMiddlewareKur(server);
       // Üretim GYS bağlantıları alt alan adında kökten açılır. Önizlemede
       // GYS sayfasından gelen bu gezinmeleri derlenmiş uygulama köküne al.
@@ -207,7 +232,7 @@ export function paylasimPlugin() {
         if (!['GET', 'HEAD'].includes(req.method) || !req.headers.referer) return next();
         const adres = req.url || '/';
         const yol = adres.split('?', 1)[0];
-        if (yol !== '/' && !GYS_ALT_YOLLAR.test(yol)) return next();
+        if (yol !== '/' && !GYS_ALT_YOLLAR.test(yol) && !gysKanonikProfilMi(yol)) return next();
         const kaynak = URL.parse(req.headers.referer);
         if (!kaynak || kaynak.host !== req.headers.host || !kaynak.pathname.startsWith('/gys-app/')) return next();
         const sonEk = yol.endsWith('/') ? yol : yol + '/';

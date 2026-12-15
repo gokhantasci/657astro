@@ -1,14 +1,16 @@
 # gys.657.com.tr yayını
 
 GYS uygulaması ana siteyle birlikte derlenir ve `657.com.tr/gys-app/` altına yazılır. Alt alan adı
-kickhex-production sunucusundaki nginx üzerinden bu dizini gösterir; sunucuda ayrı dosya tutulmaz.
+Cloudflare Worker üzerinden bu dizini gösterir. Nginx köken yapılandırması için aşağıdaki bölüm kullanılır.
 
 ## Adresler
 
 | gys.657.com.tr | Kaynak (657.com.tr) | Not |
 | --- | --- | --- |
 | `/` | `/gys-app/` | Çalışma ekranı. `?secim=<düğüm>`, `?konu=<konu>`, `?soru=<soru>`, `?ders=<kanun>`, `?baslat=1` parametreleri statik sayfalardan gelen bağlantılardır; uygulama okuduktan sonra adresten siler. |
-| `/sinavlar/`, `/sinav/<id>/` | `/gys-app/sinavlar/`, `/gys-app/sinav/<id>/` | Ağaçta soru sayısı ve süresi tanımlı her sınav düğümü bir sayfadır. |
+| `/sinavlar/` | `/gys-app/sinavlar/` | Sınav ve unvan dizini. |
+| `/adalet-bakanligi/<gys\|uds>/<kapsam>/<unvan>/` | `/gys-app/adalet-bakanligi/<gys\|uds>/<kapsam>/<unvan>/` | 22 PGM profili ve bunların alt kategorileri. |
+| `/sinav/<id>/` | `/gys-app/sinav/<id>/` | PGM profillerinin eski adresleri Worker'da sorgu parametreleri ve alt yol korunarak doğrudan 301 döner. Diğer sınav düğümleri bu adres ailesinde çalışır. |
 | `/konular/`, `/konu/<id>/` | `/gys-app/konular/`, `/gys-app/konu/<id>/` | `gys-konular.json` kayıtları. |
 | `/sorular/`, `/soru/<id>/` | `/gys-app/sorular/`, `/gys-app/soru/<id>/` | Bütün `gys-sorular*.json` soruları. Şıklar soru kimliğinden tohumlanır; her derlemede aynı sırada çıkar. |
 | `/mulakat/`, `/canli-sinav/`, `/performans/`, `/studyo/`, `/ilanlar/` | `/gys-app/<aynı>/` | Uygulamanın diğer panelleri. |
@@ -20,6 +22,8 @@ arama sonuçlarında ayrı sayfa olarak görünmez.
 Yeni soru, konu ya da sınav düğümü eklemek için yalnız veri dosyası değişir; sayfa ve site haritası derlemede üretilir.
 
 ## Sunucu kuralı
+
+PGM adres geçişi için Worker ve statik site aynı yayında güncellenir. Worker giriş dosyası ve paketleme ayrıntısı [alt alan adı yayın notunda](alt-alan-hizlandirma.md) yer alır. Aşağıdaki nginx kuralları statik kökeni gösterir. Tek adımlı 301, `gys.657.com.tr` üzerindeki Worker rotasında sınanır.
 
 Dosya: `/home/kickadmin/conf/web/gys.657.com.tr/nginx.ssl.conf_gys` (aynısı `nginx.conf_gys`). Hestia'nın
 `location /` bloğundaki uzantı kuralı `.xml`, `.txt`, `.svg`, `.webmanifest` isteklerini yerel klasöre yönlendirdiği için
@@ -36,6 +40,7 @@ location = /gys-manifest.webmanifest { proxy_pass https://657.com.tr/gys-manifes
 location = /sw.js { proxy_pass https://657.com.tr/sw.js; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 location ^~ /konu/ { proxy_pass https://657.com.tr/gys-app/konu/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 location ^~ /soru/ { proxy_pass https://657.com.tr/gys-app/soru/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
+location ^~ /adalet-bakanligi/ { proxy_pass https://657.com.tr/gys-app/adalet-bakanligi/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 location ^~ /sinav/ { proxy_pass https://657.com.tr/gys-app/sinav/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 ```
 
@@ -48,10 +53,14 @@ location ~ ^/(konular|canli-sinav|performans|studyo|ilanlar|mulakat|sinavlar|sor
 Uygulama: `nginx -t && systemctl reload nginx`. Doğrulama:
 
 ```sh
-for p in / /sinavlar/ /konular/ /sorular/ /mulakat/ /konu/657-dmk/ /soru/t7201-01/ /sinav/yazi-isleri-muduru/ /sitemap.xml /robots.txt /favicon.svg /gys-manifest.webmanifest; do
+for p in / /sinavlar/ /konular/ /sorular/ /mulakat/ /konu/657-dmk/ /soru/t7201-01/ /adalet-bakanligi/gys/tasra/yazi-isleri-muduru/ /sitemap.xml /robots.txt /favicon.svg /gys-manifest.webmanifest; do
   printf '%s ' "$p"; curl -s -o /dev/null -w '%{http_code}\n' "https://gys.657.com.tr$p"
 done
+curl -fsS -o /dev/null -L --max-redirs 1 -w '%{http_code} %{num_redirects} %{url_effective}\n' \
+  'https://gys.657.com.tr/sinav/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/?src=gecis'
 ```
+
+Son komutun HTTP `200`, yönlendirme sayısı `1` ve `?src=gecis` ile yeni Tebligat adresini yazması beklenir.
 
 ## Search Console
 

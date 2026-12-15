@@ -1,5 +1,6 @@
 [
   { "id": "rota-kapsami", "oncelik": "P1", "islev": "GYS sayfa ve veri rotalarının derlenmiş paketten açılması", "testler": [["gys-kalite-rotalari.spec.ts", "GYS-ENV-ROTA"], ["gys-kalite-rotalari.spec.ts", "GYS-ENV-PANEL"], ["gys-kalite-rotalari.spec.ts", "GYS-ENV-ONIZLEME"], ["gys-kalite-rotalari.spec.ts", "GYS-ROTA-", 26]] },
+  { "id": "sinav-profilleri", "oncelik": "P1", "islev": "Sınav profili, eski adres geçişi ve dizine eklenebilir sitemap", "testler": [["gys-profil-seo.spec.ts", "GYS-SEO ·", 4], ["gys-profil-seo.spec.ts", "GYS-SEO · Yazı İşleri Müdürlüğü mobil profili", 1, "baslar", "webkit-mobile"]] },
   { "id": "ana-sayfa", "panel": "ana", "oncelik": "P1", "islev": "Masaüstü ve mobilde çalışma ana sayfasından başlama", "testler": [["gys-v6.spec.ts", "ana sayfa: masaüstü başlatma"]] },
   { "id": "sihirbaz", "oncelik": "P1", "islev": "Kurum, sınav ve unvan seçimi ile tercihin korunması", "testler": [["gys-v6.spec.ts", "sihirbaz: adım adım seçim"], ["gys-soru-sayimi.spec.ts", "Sihirbaz kurum sayımında"]] },
   { "id": "calisma-yontemleri", "oncelik": "P1", "islev": "Çalışma yöntemleri ve seçili kategori kapsamı", "testler": [["gys-v6.spec.ts", "çalışma yöntemleri kategoriye taşınır"]] },

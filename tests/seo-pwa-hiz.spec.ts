@@ -41,7 +41,7 @@ test.describe('SEO, Sitemap, PWA ve Sayfa Hızı Denetimi — On Parmak & GYS', 
       'https://gys.657.com.tr/mulakat/',
       'https://gys.657.com.tr/canli-sinav/',
       'https://gys.657.com.tr/ilanlar/',
-      'https://gys.657.com.tr/sinav/yazi-isleri-muduru/',
+      'https://gys.657.com.tr/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/',
       'https://gys.657.com.tr/konu/6100-hmk/',
       'https://gys.657.com.tr/soru/t7201-01/',
     ]) {

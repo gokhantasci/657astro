@@ -1,0 +1,86 @@
+---
+import takvim from '../data/gys-pgm-profil-takvimi.json';
+import kayitlar from '../data/gys-sinav-kayitlari.json';
+import mufredat from '../data/gys-mufredat.json';
+import type { GysAgacDugum } from '../lib/gys-motor';
+
+interface Props {
+  sinav: GysAgacDugum;
+  tur: 'gys' | 'uds';
+  kimlik: string;
+  calismaYolu: string;
+}
+
+const { sinav, tur, kimlik, calismaYolu } = Astro.props;
+const resmiIlan = kayitlar.kaynaklar.find((kaynak) => kaynak.id === kayitlar.pgmIlanlari[tur]);
+if (!resmiIlan || !sinav.resmiEk2Url || !sinav.ilanSurumu) throw new Error('PGM profil kaynağı eksik: ' + sinav.id);
+const sozlu = takvim[tur];
+const [sozluBaslangic, sozluBitis] = sinav.id === 'yazi-isleri-muduru'
+  ? takvim.yaziIsleriSozlu : [sozlu.sozluBaslangic, sozlu.sozluBitis];
+const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const gunFarki = (bitis: string, baslangic: string) => (Date.parse(bitis) - Date.parse(baslangic)) / 86400000;
+const gecenGun = gunFarki(bugun, takvim.yazili);
+const tarih = (iso: string) => iso.split('-').reverse().join('.');
+const sonraki = takvim.sonrakiSinav as { tarih: string; url: string } | null;
+const ileriTarih = sonraki && sonraki.tarih >= bugun ? sonraki : null;
+const adimlar = [
+  { ad: 'Son yazılı sınav', tarih: takvim.yazili },
+  { ad: 'Yazılı sınav sonucu', tarih: takvim.yaziliSonuc },
+  { ad: 'Yazılı sınavın kesinleşmesi', tarih: takvim.yaziliKesin },
+  { ad: 'Sözlü sınav', tarih: sozluBaslangic, bitis: sozluBitis },
+  { ad: 'Sözlü sınav sonucu', tarih: takvim.sozluSonuc },
+  { ad: 'Kesin sözlü sınav sonucu', tarih: takvim.sozluKesin },
+];
+---
+<section class="gys-kart gys-profil" aria-labelledby="sinav-ilan-ve-takvim" data-gys-profil-kimligi={kimlik}>
+  <h2 id="sinav-ilan-ve-takvim">Resmî ilan ve sınav takvimi</h2>
+  <p>
+    <time datetime={sinav.ilanSurumu}>{tarih(sinav.ilanSurumu)}</time> tarihli
+    {sinav.ekKodu} kapsamı · {sinav.sinavSoruSayisi} soru · {sinav.sinavSureDk} dakika
+    {sinav.gecmePuani !== undefined && ` · Yazılı barajı ${sinav.gecmePuani}`}
+  </p>
+  <ul class="gys-profil__dagilim" aria-label="Resmî soru dağılımı">
+    {sinav.cocuklar?.filter(({ soruKotasi }) => soruKotasi !== undefined).map(({ ad, soruKotasi }) =>
+      <li>{ad.replace(/\s*\(\d+\s+soru\)\s*$/i, '')} <strong>{soruKotasi} soru</strong></li>)}
+  </ul>
+  <dl class="gys-profil__takvim">
+    {adimlar.map((adim) => (
+      <div>
+        <dt>{adim.ad}</dt>
+        <dd>
+          <time datetime={adim.tarih}>{tarih(adim.tarih)}</time>
+          {adim.bitis && <> – <time datetime={adim.bitis}>{tarih(adim.bitis)}</time></>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p>Son yazılı sınavın üzerinden <strong>{gecenGun} gün</strong> geçti. Hesap tarihi <time datetime={bugun}>{tarih(bugun)}</time>.</p>
+  <p>
+    Sonraki sınav
+    {ileriTarih
+      ? <> <a href={ileriTarih.url}><time datetime={ileriTarih.tarih}>{tarih(ileriTarih.tarih)}</time></a> · {gunFarki(ileriTarih.tarih, bugun)} gün kaldı.</>
+      : <> için doğrulanmış bir tarih açıklanmadı. Son kontrol <time datetime={takvim.takvimKontrolu}>{tarih(takvim.takvimKontrolu)}</time>.</>}
+  </p>
+  <p>
+    Çalışma kapsamı {sinav.ekKodu} esas alınarak gösterilir.
+    Uygulamadaki mevzuat konu dizini <time datetime={mufredat.guncelleme}>{tarih(mufredat.guncelleme)}</time> tarihinde güncellendi.
+    İlan kapsamındaki belgeler Kaynaklar bölümünde yer alır.
+  </p>
+  <ul class="gys-bag-liste">
+    <li><a href={resmiIlan.url}>PGM yazılı sınav ilanı</a></li>
+    <li><a href={sinav.resmiEk2Url}>{sinav.ekKodu} konu ve kota belgesi</a></li>
+    <li><a href={takvim.kadroKaynagi}>Kadro mahalleri ve tercih duyurusu</a></li>
+    <li><a href={sozlu.sozluDuyuru}>Sözlü sınav duyurusu</a></li>
+    <li><a href={sozlu.sonucKaynagi}>Kesin sonuç duyurusu</a></li>
+    <li><a href={takvim.kitapciklar}>ÖDSGM soru kitapçıkları ve cevap anahtarları</a></li>
+  </ul>
+  <a class="btn" href={calismaYolu}>Bu sınavla çalış</a>
+</section>
+
+<style>
+  .gys-profil { margin-block-end: 1.25rem; }
+  .gys-profil__dagilim { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-inline-start: 1.25rem; }
+  .gys-profil__takvim { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+  .gys-profil__takvim > div { border-inline-start: 2px solid var(--gys-line, currentColor); padding-inline-start: .625rem; }
+  .gys-profil__takvim dd { margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
+</style>

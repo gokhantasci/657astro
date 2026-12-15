@@ -4,6 +4,7 @@ import agacVeri from '../data/gys-agac.json';
 import konularVeri from '../data/gys-konular.json';
 import mufredat from '../data/gys-mufredat.json';
 import { resmiArsivSorulari } from './gys-resmi-arsiv';
+import { gysProfilYolu } from './gys-profil-yolu.mjs';
 import { eskiUyarlamaHakkiBekliyor, kaynakTaslagiMi } from './gys-kaynak-kabul.mjs';
 
 const soruPaketleri = import.meta.glob<GysSoru[]>('../data/gys-sorular*.json', {
@@ -73,7 +74,10 @@ export const gysAltNav = gysNav.filter((n) => ['/', '/#denemeler', '/#tekrar', '
 export const gysUrl = (yol: string) => `${GYS_KOK}${yol}`;
 export const konuYolu = (id: string) => `/konu/${id}/`;
 export const soruYolu = (id: string) => `/soru/${id}/`;
-export const sinavYolu = (id: string) => `/sinav/${id}/`;
+export function sinavYolu(id: string): string {
+  const [unvan, ...kategoriler] = id.split('/');
+  return gysProfilYolu(unvan, kategoriler);
+}
 
 const kanunHaritasi = new Map(gysKanunlar.map((k) => [k.id, k]));
 const bolumHaritasi = new Map(gysKanunlar.flatMap((k) => (k.bolumler ?? []).map((b) => [b.id, b.ad] as const)));
