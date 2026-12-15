@@ -52,11 +52,11 @@ test.describe('M5 Bilişim port modülleri — temel yükleme ve taşma kontrol�
 
 test.describe('M5 Bilişim port modülleri — etkileşim testleri', () => {
   test('On Parmak Dersleri: F/Q geçişi ve harf yazma ilerlemesi', async ({ page }) => {
-    await page.goto('/on-parmak/dersler/');
-    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
+    await page.goto('/on-parmak-app/dersler/');
+    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(33);
     await expect(page.locator('[data-d-seviyeler] .dr-sev')).toHaveCount(3);
     await page.locator('[data-d-duzen="q"]').click();
-    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
+    await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(38);
 
     const ilkHarf = await page.locator('[data-d-hedef] .dr-ch--cur').textContent();
     expect(ilkHarf).toBeTruthy();

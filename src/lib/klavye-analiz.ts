@@ -17,6 +17,8 @@ export interface TusVurusu {
   key: string;
   dtMs: number;
   sn: number;
+  beklenen?: string;
+  dogru?: boolean;
 }
 
 export interface ZamanOrnegi {

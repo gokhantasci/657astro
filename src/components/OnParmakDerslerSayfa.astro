@@ -17,8 +17,8 @@ const {
 const dersAnahtarlari = hizmetAnahtarKelimeleri('onparmak-dersler');
 
 const baslikHarita = {
-  f: 'On Parmak F Klavye Dersleri (TS 2117 · 30 Ders)',
-  q: 'On Parmak Q Klavye Dersleri (Türkçe Q · 30 Ders)',
+  f: 'On Parmak F Klavye Dersleri (TS 2117)',
+  q: 'On Parmak Q Klavye Dersleri (Türkçe Q)',
   e: 'On Parmak E Klavye Dersleri (TSE TS 13771)',
 };
 
@@ -64,7 +64,7 @@ const jsonLd = [
         <div>
           <div class="op-eyebrow">ON PARMAK EĞİTİMİ</div>
           <h1>Klavye dersleri</h1>
-          <p>Doğru teknikle, adım adım on parmak öğren.</p>
+          <p>Doğru parmakla kısa turlar yaz. İki turda %95 doğruluğa ulaşarak seviyeyi pekiştir.</p>
         </div>
         <div class="dr-duzen" role="group" aria-label="Klavye düzeni seçimi">
           <button type="button" class={`op-kb-btn ${baslangicDuzen === 'f' ? '' : 'btn--quiet'}`} data-d-duzen="f" aria-pressed={baslangicDuzen === 'f' ? 'true' : 'false'}>F Klavye</button>
@@ -86,14 +86,14 @@ const jsonLd = [
           </div>
           <div class="dr-ozet__ic">
             <div class="dr-ozet__sayilar">
-              <span><strong class="num" data-d-tamam-ders>0 / 30</strong> ders</span>
+              <span><strong class="num" data-d-tamam-ders>—</strong> ders</span>
               <span class="dr-ozet__ara">·</span>
-              <span><strong class="num" data-d-tamam-seviye>0 / 90</strong> seviye</span>
+              <span><strong class="num" data-d-tamam-seviye>—</strong> seviye</span>
             </div>
             <div class="dr-ozet__meta">
               <span>Hız: <strong class="num" data-d-ort-dks>—</strong></span>
               <span>Doğruluk: <strong class="num" data-d-ort-dogruluk>—</strong></span>
-              <span data-d-toplam-yildiz>0 / 270 ★</span>
+              <span data-d-toplam-yildiz>—</span>
             </div>
             <p class="visually-hidden" data-d-oneri-neden>İlerlemeniz bu tarayıcıda saklanır.</p>
             <div class="dr-ozet__eylem">
@@ -143,18 +143,35 @@ const jsonLd = [
             <span class="dr-metrik__sayac" data-d-sayac>Bu seviye · Bugün: 0 · Toplam: 0</span>
           </div>
         </div>
-        <div class="dr-bar"><div class="dr-bar__ic" data-d-ilerleme></div></div>
+        <div class="dr-tur">
+          <p data-d-tur></p>
+          <p data-d-odak></p>
+        </div>
+        <div class="dr-bar" role="progressbar" aria-label="Tur ilerlemesi" aria-valuenow="0"><div class="dr-bar__ic" data-d-ilerleme></div></div>
 
         <div class="dr-hedef" data-d-hedef></div>
+        <div class="dr-el-rehberi" data-d-el-rehberi hidden>
+          <div id="dr-ipucu" class="dr-el-rehberi__metin">
+            <span>Sıradaki tuş <kbd data-d-tus-ipucu></kbd></span>
+            <strong data-d-ipucu></strong>
+          </div>
+          <div class="dr-eller" aria-hidden="true">
+            {[{ ad: 'Sol el', parmaklar: [1, 2, 3, 4, 5] }, { ad: 'Sağ el', parmaklar: [5, 6, 7, 8, 9] }].map(({ ad, parmaklar }) => (
+              <div class="dr-el">
+                <div class="dr-el__parmaklar">{parmaklar.map((parmak) => <span data-parmak={parmak}></span>)}</div>
+                <span>{ad}</span>
+              </div>
+            ))}
+          </div>
+        </div>
         <div class="dr-giris-kap">
           <label class="visually-hidden" for="dr-giris">Tuş girişi</label>
-          <input id="dr-giris" class="dr-giris" data-d-giris type="text" autocomplete="off" spellcheck="false" placeholder="Buraya tıklayıp ekrandaki harflere sırayla basın..." />
+          <input id="dr-giris" class="dr-giris" data-d-giris type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="dr-ipucu" placeholder="Yazmaya başlamak için dokun" />
         </div>
 
         <div class="dr-sonuc" data-d-sonuc hidden></div>
 
-        <div class="dr-ipucu" data-d-ipucu></div>
-        <div class="op-kb" data-d-kb aria-label="Parmak rehberli sanal klavye"></div>
+        <div class="op-kb" data-d-kb aria-hidden="true"></div>
       </section>
 
       <!-- Birikmiş Parmak & Tuş Gelişim Analizi (Geniş Perspektif) -->
@@ -300,12 +317,32 @@ const jsonLd = [
 .dr-sonuc :global(p){margin:4px 0 10px;}
 .dr-sonuc :global(.dr-sonuc-eylemler){display:flex;flex-wrap:wrap;gap:8px;}
 .dr-sonuc :global(button:focus-visible){outline:2px solid var(--op-accent);outline-offset:2px;}
-.dr-ipucu{padding:8px 20px;text-align:center;font-size:12px;font-weight:550;color:var(--op-muted);border-top:1px solid var(--op-line);}
+.dr-liste :global(.dr-asama){margin:0;padding:9px 12px 5px;color:var(--op-muted);font-size:.75rem;font-weight:650;}
+.dr-tur{padding:0 20px 10px;color:var(--op-muted);font-size:.82rem;}
+.dr-tur p{margin:2px 0;}
+.dr-tur p:first-child{color:var(--op-heading);font-weight:650;}
+.dr-el-rehberi{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0 20px 12px;padding:9px 12px;background:var(--op-tint);border-radius:8px;border:1px solid var(--op-line);color:var(--op-fg);}
+.dr-el-rehberi[hidden],.op-kb[hidden]{display:none;}
+.dr-el-rehberi__metin{display:grid;gap:3px;min-width:0;font-size:.82rem;}
+.dr-el-rehberi__metin kbd{display:inline-block;min-width:1.75em;padding:1px 6px;border:1px solid var(--op-line);border-bottom-width:2px;border-radius:4px;background:var(--op-panel);color:var(--op-heading);font-family:var(--op-type-font,var(--font-body));text-align:center;}
+.dr-eller{display:flex;gap:12px;text-align:center;}
+.dr-el{font-size:.67rem;color:var(--op-muted);}
+.dr-el__parmaklar{position:relative;isolation:isolate;display:flex;align-items:flex-end;gap:2px;padding:0 3px 6px;}
+.dr-el__parmaklar::before{content:'';position:absolute;z-index:-1;inset:auto 7px 2px;height:10px;background:var(--op-panel);border:1px solid var(--op-line);border-radius:4px 4px 7px 7px;}
+.dr-el__parmaklar span{box-sizing:border-box;display:block;width:8px;height:22px;background:var(--op-panel);border:1px solid var(--op-line);border-radius:6px 6px 2px 2px;}
+.dr-el__parmaklar span:is([data-parmak="1"],[data-parmak="9"]){height:16px;}
+.dr-el__parmaklar span:is([data-parmak="3"],[data-parmak="7"]){height:27px;}
+.dr-el__parmaklar span[data-parmak="5"]{height:12px;border-radius:6px;}
+.dr-el__parmaklar span:global(.is-aktif){background:var(--op-accent);border:2px solid var(--op-heading);}
+.dr-el__parmaklar span:global(.is-yardimci){outline:2px dashed var(--op-accent);outline-offset:1px;}
+.op-kb :global(.dr-shift-sirasi){justify-content:space-between;}
+.op-kb :global(.dr-shift){width:auto;min-width:4.4em;padding:0 6px;font-size:.72rem;}
+.op-kb :global(.is-modifier){outline:2px dashed var(--op-accent);outline-offset:-2px;}
 
 .dr-bilgi summary{cursor:pointer;padding:12px 18px;font-size:13px;font-weight:600;color:var(--op-accent);}
 .dr-bilgi__ic{padding:0 18px 14px;font-size:13.5px;color:var(--op-muted);line-height:1.6;}
 .dr-bilgi__ic p{margin:0;}
 
 @media(max-width:960px){.dr-grid{grid-template-columns:minmax(0,1fr);}.dr-liste{max-height:220px;}}
-@media(max-width:640px){.dr-hedef{font-size:1.15rem;padding:16px 14px;}.dr-giris-kap{padding:0 14px 12px;}.dr-kontroller{padding:10px 14px;}}
+@media(max-width:640px){.dr-hedef{font-size:1.15rem;padding:16px 14px;}.dr-giris-kap{padding:0 14px 12px;}.dr-kontroller{padding:10px 14px;}.dr-el-rehberi{margin-inline:14px;}.dr-tur{padding-inline:14px;}}
 </style>

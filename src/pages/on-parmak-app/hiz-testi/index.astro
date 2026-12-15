@@ -52,6 +52,26 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .ht-odak ul { padding: 0; margin: 0 0 12px; list-style: none; }
   .ht-odak li { background: var(--op-bg); border: 1px solid var(--op-line); border-radius: 6px; padding: 4px 8px; overflow-wrap: anywhere; }
   .ht-odak-eylemler :focus-visible { outline: 2px solid var(--op-accent); outline-offset: 2px; }
+  .ht-pace-caret {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 1.45em;
+    border-radius: 2px;
+    background: var(--op-accent);
+    opacity: 0.52;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .ht-word--pace {
+    box-shadow: inset 0 -2px 0 var(--op-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ht-pace-caret {
+      transition: transform 140ms linear, opacity 180ms ease;
+    }
+  }
   @media (max-width: 520px) {
     .ht-sonuc-metrikler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

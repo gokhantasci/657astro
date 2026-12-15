@@ -1,6 +1,8 @@
 import { EN_SIK_TURKCE_KELIMELER } from '../lib/klavye-calisma-modlari';
 import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, PARMAK_ADLARI, type KlavyeDuzeni } from '../lib/klavye-analiz';
-import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
+import { tercihKaydet, tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo';
+import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
+import { telemetriHataOzetKaydet } from '../lib/onparmak-telemetri';
 import { platformSayacYenile } from './platform-sayac';
 import { yazmaBaslangicKaydet } from '../lib/onparmak-istatistik';
 
@@ -15,7 +17,6 @@ const TURKCE_NGRAMLAR: readonly string[] = [
 ];
 
 const REKOR_KEY = '657:onparmak:oyun-rekor';
-const ZAYIF_TUS_KEY = '657:onparmak:zayif-tuslar';
 
 const KATIPLIK_KELIMELER: readonly string[] = [
   'adalet', 'zabıt', 'katip', 'icra', 'karar', 'kanun', 'mahkeme', 'dosya', 'duruşma', 'tebligat',
@@ -75,6 +76,20 @@ if (root) {
   let dalga = 1;
   let can = 3;
   let kalanSn = 60;
+  let oyunBaslangicMs = 0;
+  let oyunDetay: { hedef: string; yazilan: string; durum: string }[] = [];
+  let oyunHataliTuslar = new Map<string, number>();
+
+  function oyunHataIsle(hedef: string, yazilan = '') {
+    if (!hedef) return;
+    oyunDetay.push({ hedef, yazilan, durum: 'yanlis' });
+    for (let i = 0; i < hedef.length; i++) {
+      if (yazilan[i] !== hedef[i]) {
+        const ch = hedef[i].toLocaleLowerCase('tr-TR');
+        if (/^[a-zçğıöşü]$/.test(ch)) oyunHataliTuslar.set(ch, (oyunHataliTuslar.get(ch) ?? 0) + 1);
+      }
+    }
+  }
 
   let rafId: number | null = null;
   let timerId: number | null = null;
@@ -201,6 +216,54 @@ if (root) {
         ? ` · Ort. tepki: ${Math.round(refleksTepkiToplam / dogruAdet)} ms`
         : '';
 
+    const gecenSn = Math.max(1, Math.round((performance.now() - (oyunBaslangicMs || performance.now())) / 1000));
+    const oyunDks = Math.round((dogruAdet / gecenSn) * 60);
+    const zayifTuslar = [...oyunHataliTuslar.entries()].map(([tus, hataSayisi]) => ({ tus, hata: hataSayisi }));
+    try {
+      if (oyunDetay.length || zayifTuslar.length) {
+        hataliCalismaKaydet(localStorage, oyunDetay, zayifTuslar, duzen);
+      }
+      if (zayifTuslar.length) {
+        telemetriHataOzetKaydet(localStorage, duzen, zayifTuslar);
+      }
+      if (toplam > 0) {
+        const oyunAdlari: Record<OyunTuru, string> = {
+          yagmur: 'Kelime Yağmuru',
+          jet: 'Hız Jeti',
+          refleks: 'Parmak Refleksi',
+          yaris: 'Kâtip Yarışı',
+          ngram: 'N-Gram Akış',
+        };
+        const hataliKelimeler = oyunDetay
+          .filter((d) => d.durum !== 'dogru')
+          .slice(0, 20)
+          .map((d) => ({ beklenen: d.hedef, yazilan: d.yazilan }));
+        const cur = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
+        cur.unshift({
+          tarih: new Date().toISOString(),
+          grup: 'Klavye Oyunları',
+          metin: oyunAdlari[aktifOyun],
+          sure: gecenSn,
+          net: Math.max(0, dogruAdet - yanlisAdet),
+          dogru: dogruAdet,
+          hatali: yanlisAdet,
+          atlanan: 0,
+          dks: oyunDks,
+          dogruluk: dogrulukPct,
+          basarili: dogrulukPct >= 85 && dogruAdet >= 5,
+          klavye: duzen,
+          stil: 'klasik',
+          tur: 'oyun',
+          imla: 'imlasiz',
+          yontem: aktifOyun,
+          hataliKelimeler,
+        });
+        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, 200)));
+      }
+    } catch {
+      /* depolama kapalıysa geç */
+    }
+
     elSonuc.innerHTML = `
       <strong>${baslik}</strong>
       <p>Puan: <b>${puan}</b> · Doğru: <b>${dogruAdet}</b> · En yüksek kombo: <b>${enYuksekKombo}x</b> · Doğruluk: <b>%${dogrulukPct}</b>${ortTepki}</p>
@@ -287,8 +350,11 @@ if (root) {
   function refleksHedefSec() {
     let zayiflar: string[] = [];
     try {
-      const m = JSON.parse(localStorage.getItem(ZAYIF_TUS_KEY) || '{}') as Record<string, number>;
-      zayiflar = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t);
+      const zayifMap = zayifTuslarV2Oku(localStorage, duzen);
+      zayiflar = Object.entries(zayifMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([t]) => t);
     } catch {
       zayiflar = [];
     }
@@ -364,6 +430,7 @@ if (root) {
         can--;
         kombo = 0;
         yanlisAdet++;
+        oyunHataIsle(k.kelime, '');
       } else {
         dusenler.push(k);
       }
@@ -391,6 +458,9 @@ if (root) {
     dalga = 1;
     can = 3;
     kalanSn = aktifOyun === 'refleks' ? 45 : 60;
+    oyunBaslangicMs = performance.now();
+    oyunDetay = [];
+    oyunHataliTuslar = new Map<string, number>();
     yagmurListesi = [];
     sonZaman = 0;
     sonEklemeMs = 0;
@@ -481,7 +551,9 @@ if (root) {
     if (aktifOyun === 'yagmur') {
       const idx = yagmurListesi.findIndex((k) => k.kelime === temiz);
       if (idx !== -1) {
+        const eslesen = yagmurListesi[idx];
         yagmurListesi.splice(idx, 1);
+        oyunDetay.push({ hedef: eslesen.kelime, yazilan: temiz, durum: 'dogru' });
         elGiris.value = '';
         dogruAdet++;
         kombo++;
@@ -497,6 +569,7 @@ if (root) {
     if (aktifOyun === 'yaris') {
       const aktif = yarisKelimeler[yarisIdx] ?? '';
       if (temiz === aktif || (ham.endsWith(' ') && temiz === aktif)) {
+        oyunDetay.push({ hedef: aktif, yazilan: temiz, durum: 'dogru' });
         elGiris.value = '';
         dogruAdet++;
         kombo++;
@@ -514,6 +587,7 @@ if (root) {
       } else if (ham.endsWith(' ') && temiz.length > 0) {
         yanlisAdet++;
         kombo = 0;
+        oyunHataIsle(aktif, temiz);
         elGiris.value = '';
       }
       yarisCiz();
@@ -524,6 +598,7 @@ if (root) {
     if (aktifOyun === 'jet' || aktifOyun === 'ngram') {
       const aktif = jetSira[jetIndeks] ?? '';
       if (temiz === aktif || (ham.endsWith(' ') && temiz === aktif)) {
+        oyunDetay.push({ hedef: aktif, yazilan: temiz, durum: 'dogru' });
         elGiris.value = '';
         dogruAdet++;
         kombo++;
@@ -533,6 +608,7 @@ if (root) {
       } else if (ham.endsWith(' ') && temiz.length > 0) {
         yanlisAdet++;
         kombo = 0;
+        oyunHataIsle(aktif, temiz);
         elGiris.value = '';
       }
       jetCiz();
@@ -544,6 +620,7 @@ if (root) {
     if (ham === refleksHedef) {
       const sureMs = performance.now() - refleksBaslangic;
       refleksTepkiToplam += sureMs;
+      oyunDetay.push({ hedef: refleksHedef, yazilan: ham, durum: 'dogru' });
       dogruAdet++;
       kombo++;
       if (kombo > enYuksekKombo) enYuksekKombo = kombo;
@@ -553,6 +630,7 @@ if (root) {
     } else if (ham && !refleksHedef.startsWith(ham)) {
       yanlisAdet++;
       kombo = 0;
+      oyunHataIsle(refleksHedef, ham);
       elGiris.value = '';
     }
     refleksCiz();

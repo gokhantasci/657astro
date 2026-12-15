@@ -1,6 +1,6 @@
 // On Parmak Klavye Sınavı alternatif metin çalışma yöntemleri ve Türkçe kelime havuzları.
 
-import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, type KlavyeDuzeni } from './klavye-analiz';
+import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, type KlavyeDuzeni } from './klavye-analiz.ts';
 
 export const HEDEF_EGZERSIZLER = {
   'turkce-harfler': { ad: 'Türkçe Harf Geçişleri', aciklama: 'Noktalı ve noktasız i ile ç, ğ, ö, ş, ü tuşlarını karşılaştır.', seviyeler: [
@@ -38,6 +38,8 @@ export type CalismaYontemi =
   | 'dikte'
   | 'sik-kelime'
   | 'zayif-tus'
+  | 'zayif-ikili'
+  | 'adaptif-koc'
   | 'hece'
   | 'hatali-kelimeler'
   | 'en-sik-200'
@@ -204,6 +206,135 @@ export function zayifTusCalismasiUret(
   }
   return sonuc.join(' ');
 }
+
+/**
+ * Intersteno & Ngram-Type yaklaşımı: Kullanıcının en yavaş/hatalı harf ikililerini (bigram)
+ * yüksek yoğunlukta içeren gerçek Türkçe ve hukuk kelimelerinden ritim dizisi üretir.
+ */
+export function zayifIkiliCalismasiUret(
+  metin: string,
+  ikililer: readonly string[],
+  hedefAdet = 100,
+): string {
+  const varsayilanIkililer = ['ar', 'la', 'le', 'an', 'in', 'de', 'da', 'er', 'ma', 'ka', 'ta', 'ya'];
+  const hedefler = (ikililer.length ? ikililer : varsayilanIkililer)
+    .map((x) => x.replace(/→/g, '').toLocaleLowerCase('tr-TR').trim())
+    .filter((x) => x.length === 2)
+    .slice(0, 8);
+
+  const adaylar = [
+    ...new Set(
+      `${metin} ${EN_SIK_TURKCE_KELIMELER.join(' ')}`
+        .toLocaleLowerCase('tr-TR')
+        .replace(/['’‘"“”.,;:!?()[\]{}\-–—/\\…*+]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2),
+    ),
+  ];
+
+  const puanli = adaylar
+    .map((w) => {
+      let puan = 0;
+      for (let i = 0; i < hedefler.length; i++) {
+        if (w.includes(hedefler[i])) puan += (hedefler.length - i) * 4;
+      }
+      return { w, puan };
+    })
+    .filter((x) => x.puan > 0)
+    .sort((a, b) => b.puan - a.puan || a.w.length - b.w.length);
+
+  const havuz = (puanli.length ? puanli.map((x) => x.w) : adaylar).slice(0, 32);
+  const sonuc: string[] = [];
+  for (let i = 0; i < hedefAdet; i++) {
+    // Her 5 kelimede bir saf ikili tekrar bloğu ekleyerek kas hafızasını kilitle
+    if (hedefler.length && i > 0 && i % 6 === 0) {
+      sonuc.push(hedefler[(i / 6) % hedefler.length]);
+    } else {
+      sonuc.push(havuz[(i * 7) % havuz.length]);
+    }
+  }
+  return sonuc.join(' ');
+}
+
+/**
+ * Keybr-tarzı adaptif koç: Zayıf harfler ve yavaş ikilileri tek akışta harmanlayarak
+ * kullanıcının güncel darboğazına özel Türkçe pratik metni oluşturur.
+ */
+export function adaptifKocCalismasiUret(
+  metin: string,
+  zayifHarfler: readonly string[],
+  yavasIkililer: readonly string[],
+  hedefAdet = 100,
+): string {
+  const harfler = (zayifHarfler.length ? zayifHarfler : ['ğ', 'ş', 'ç', 'ö', 'ü', 'ı'])
+    .slice(0, 5)
+    .map((h) => h.toLocaleLowerCase('tr-TR'));
+  const ikililer = yavasIkililer
+    .map((x) => x.replace(/→/g, '').toLocaleLowerCase('tr-TR').trim())
+    .filter((x) => x.length === 2)
+    .slice(0, 5);
+
+  const adaylar = [
+    ...new Set(
+      `${metin} ${EN_SIK_TURKCE_KELIMELER.join(' ')}`
+        .toLocaleLowerCase('tr-TR')
+        .replace(/['’‘"“”.,;:!?()[\]{}\-–—/\\…*+]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2),
+    ),
+  ];
+
+  const puanli = adaylar
+    .map((w) => {
+      let puan = 0;
+      for (let i = 0; i < harfler.length; i++) {
+        if (w.includes(harfler[i])) puan += (harfler.length - i) * 3;
+      }
+      for (let i = 0; i < ikililer.length; i++) {
+        if (w.includes(ikililer[i])) puan += (ikililer.length - i) * 5;
+      }
+      return { w, puan };
+    })
+    .filter((x) => x.puan > 0)
+    .sort((a, b) => b.puan - a.puan || a.w.length - b.w.length);
+
+  const havuz = (puanli.length ? puanli.map((x) => x.w) : adaylar).slice(0, 40);
+  const sonuc: string[] = [];
+  for (let i = 0; i < hedefAdet; i++) {
+    sonuc.push(havuz[(i * 5) % havuz.length]);
+  }
+  return sonuc.join(' ');
+}
+
+export interface TurkceAlinti {
+  kaynak: string;
+  boyut: 'kisa' | 'orta' | 'uzun';
+  metin: string;
+}
+
+/** Hız testi ve serbest yazım için özenle seçilmiş 20 Türkçe hukuk, edebiyat ve kamu alıntısı. */
+export const TURKCE_ALINTILAR: readonly TurkceAlinti[] = [
+  { kaynak: 'T.C. Anayasası m. 2', boyut: 'kisa', metin: 'Türkiye Cumhuriyeti, toplumun huzuru, millî dayanışma ve adalet anlayışı içinde, insan haklarına saygılı, Atatürk milliyetçiliğine bağlı, başlangıçta belirtilen temel ilkelere dayanan, demokratik, lâik ve sosyal bir hukuk Devletidir.' },
+  { kaynak: 'T.C. Anayasası m. 9', boyut: 'kisa', metin: 'Yargı yetkisi, Türk Milleti adına bağımsız ve tarafsız mahkemelerce kullanılır.' },
+  { kaynak: 'T.C. Anayasası m. 36', boyut: 'kisa', metin: 'Herkes, meşru vasıta ve yollardan faydalanmak suretiyle yargı mercileri önünde davacı veya davalı olarak iddia ve savunma ile adil yargılanma hakkına sahiptir.' },
+  { kaynak: 'T.C. Anayasası m. 138', boyut: 'orta', metin: 'Hâkimler, görevlerinde bağımsızdırlar; Anayasaya, kanuna ve hukuka uygun olarak vicdanî kanaatlerine göre hüküm verirler. Hiçbir organ, makam, merci veya kişi, yargı yetkisinin kullanılmasında mahkemelere ve hâkimlere emir ve talimat veremez.' },
+  { kaynak: '657 s. DMK m. 6', boyut: 'orta', metin: 'Devlet memurları, Türkiye Cumhuriyeti Anayasasına ve kanunlarına sadakatle bağlı kalmak ve milletin hizmetinde Türkiye Cumhuriyeti kanunlarını sadakatle uygulamak zorundadırlar.' },
+  { kaynak: '657 s. DMK m. 7', boyut: 'orta', metin: 'Devlet memurları siyasi partiye üye olamazlar, herhangi bir siyasi parti, kişi veya zümrenin yararını veya zararını hedef tutan bir davranışta bulunamazlar; görevlerini yerine getirirlerken dil, ırk, cinsiyet, siyasi düşünce, felsefi inanç, din ve mezhep gibi ayırım yapamazlar.' },
+  { kaynak: '5271 s. CMK m. 160', boyut: 'orta', metin: 'Cumhuriyet savcısı, ihbar veya başka bir suretle bir suçun işlendiği izlenimini veren bir hâli öğrenir öğrenmez kamu davasını açmaya yer olup olmadığına karar vermek üzere hemen işin gerçeğini araştırmaya başlar.' },
+  { kaynak: '6100 s. HMK m. 30', boyut: 'kisa', metin: 'Hâkim, yargılamanın makul süre içinde ve düzenli bir biçimde yürütülmesini ve gereksiz gider yapılmamasını sağlamakla yükümlüdür.' },
+  { kaynak: '7201 s. Tebligat K. m. 10', boyut: 'kisa', metin: 'Tebligat, tebliğ yapılacak şahsa bilinen en son adresinde yapılır. Bilinen en son adresin tebligata elverişli olmadığının anlaşılması veya tebligat yapılamaması hâlinde, muhatabın adres kayıt sisteminde bulunan yerleşim yeri adresi, bilinen en son adresi olarak kabul edilir.' },
+  { kaynak: '2577 s. İYUK m. 2', boyut: 'orta', metin: 'İdarî işlemler hakkında yetki, şekil, sebep, konu ve maksat yönlerinden biri ile hukuka aykırı olduklarından dolayı iptalleri için menfaatleri ihlâl edilenler tarafından açılan iptal davaları idarî dava türlerinin temelini oluşturur.' },
+  { kaynak: 'Mustafa Kemal Atatürk', boyut: 'kisa', metin: 'Adalet gücü bağımsız olmayan bir milletin, devlet hâlinde varlığı kabul olunamaz.' },
+  { kaynak: 'Mustafa Kemal Atatürk', boyut: 'kisa', metin: 'Bir milletin medeniyetini ölçmek istiyor musunuz? Kadınlarına nasıl muamele edildiğine bakınız. Eğitim ve bilim, milletlerin gerçek yol göstericisidir.' },
+  { kaynak: 'Mecelle Külli Kaideler', boyut: 'kisa', metin: 'Berâet-i zimmet asıldır; şüphe ile kesin bilgi ortadan kalkmaz ve zamanın değişmesi ile ahkâmın değişmesi inkâr olunamaz.' },
+  { kaynak: 'Türkçe F Klavye (TS 2117)', boyut: 'orta', metin: 'Türkçe F klavye, dilimizdeki harflerin kullanım sıklığı ve hece geçişleri bilimsel olarak analiz edilerek on parmakla en az parmak yorgunluğu ve en yüksek ritimle yazı yazılabilmesi için tasarlanmıştır.' },
+  { kaynak: 'Intersteno Hız İlkeleri', boyut: 'orta', metin: 'Klavyede kalıcı hız sıçraması rastgele hızlı basmaktan değil, önce yüzde doksan sekiz üzeri doğrulukla ritmik yazmaktan ve zor harf ikililerini tek bir refleks hareketine dönüştürmekten geçer.' },
+  { kaynak: 'Kalem Hizmetleri Disiplini', boyut: 'orta', metin: 'Duruşma tutanağı, yargılamanın aynasıdır; söylenenlerin eksiksiz, anlaşılır, imla kurallarına uygun ve hızlı biçimde kayda geçirilmesi adil yargılamanın vazgeçilmez bir parçasıdır.' },
+  { kaynak: 'Hukuk Metni Akıcılığı', boyut: 'uzun', metin: 'Mahkeme kalemlerinde görev yapan zabıt kâtipleri, duruşma sırasında hâkimin dikte ettiği beyanları, tanık anlatımlarını, bilirkişi değerlendirmelerini ve ara kararları anlık olarak UYAP ortamına aktarır. Bu görevde yalnızca yüksek vuruş hızı değil, terim doğruluğu, noktalama dikkati ve uzun süre konsantrasyonu koruyabilme becerisi belirleyici olur.' },
+  { kaynak: 'İcra ve İflas Uygulaması', boyut: 'uzun', metin: 'İcra dairelerinde takip talebinin alınması, ödeme emrinin düzenlenmesi, tebligat süreçlerinin izlenmesi ve haciz tutanaklarının mevzuata uygun biçimde yazılması büyük bir özen gerektirir. Sürelerin ve dosya numaralarının hatasız işlenmesi hem alacaklının hem borçlunun hak kaybına uğramasını önler.' },
+  { kaynak: 'Resmî Yazışma Esasları', boyut: 'uzun', metin: 'Kamu kurum ve kuruluşları arasındaki yazışmalarda tarih, sayı, konu, ilgi ve imza bloklarının standart biçimde düzenlenmesi kurumsal hafızanın temelidir. Elektronik Belge Yönetim Sistemi ve güvenli elektronik imza sayesinde evrak akışı hızlanırken, metinlerin açık, sade ve Türkçenin imla kurallarına uygun olması önemini korumaktadır.' },
+  { kaynak: 'On Parmak Biyomekaniği', boyut: 'uzun', metin: 'On parmak yazımında omuzlar serbest, bilekler nötr hizada ve parmak uçları ana sıranın üzerinde hafifçe kavisli durur. Gözler yalnızca yazılan harfe değil bir sonraki kelimeye odaklandığında beyin parmak hareketlerini önceden planlar; böylece gereksiz duraksamalar azalır ve dakikadaki net kelime sayısı istikrarlı biçimde yükselir.' },
+];
 
 /** Türkçe hece ve digram ritmi çalışması için 2–3 harfli akıcı hece dizisi üretir. */
 export function heceRitmiUret(metin: string, hedefAdet = 120): string {

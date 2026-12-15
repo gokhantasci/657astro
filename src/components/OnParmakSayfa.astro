@@ -284,6 +284,8 @@ const jsonLd = [
                   <button type="button" class="op-pill" data-op-yontem="zor" aria-pressed="false">Zor Kelimeler</button>
                   <button type="button" class="op-pill" data-op-yontem="sik-kelime" aria-pressed="false">Sık Kelime Akışı</button>
                   <button type="button" class="op-pill" data-op-yontem="zayif-tus" aria-pressed="false">Zayıf Tuşlarım</button>
+                  <button type="button" class="op-pill" data-op-yontem="zayif-ikili" aria-pressed="false">Zayıf İkililer (Bigram)</button>
+                  <button type="button" class="op-pill" data-op-yontem="adaptif-koc" aria-pressed="false">Adaptif Koç</button>
                   <button type="button" class="op-pill" data-op-yontem="hece" aria-pressed="false">Hece &amp; Ritim</button>
                   <button type="button" class="op-pill" data-op-yontem="hatasiz" aria-pressed="false">Hatasız Ritim</button>
                   <button type="button" class="op-pill" data-op-yontem="dikte" aria-pressed="false">Sesli Dikte</button>
@@ -330,6 +332,30 @@ const jsonLd = [
                     <option value="30">90 Net Barajı (30 DBK)</option>
                     <option value="40">120 Hedef (40 DBK)</option>
                     <option value="50">150 Hızlı (50 DBK)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="op-modal-ikili">
+                <div class="op-modal-blok">
+                  <label class="op-modal-etiket" for="op-metronom">Intersteno Ritim Metronomu (Vuruş/Dk)</label>
+                  <select id="op-metronom" class="op-modal-select" data-op-metronom>
+                    <option value="0" selected>Kapalı</option>
+                    <option value="150">150 BPM (~30 DKS · Temel)</option>
+                    <option value="200">200 BPM (~40 DKS · 120 Hedef)</option>
+                    <option value="250">250 BPM (~50 DKS · Hızlı)</option>
+                    <option value="300">300 BPM (~60 DKS · Yarışma)</option>
+                    <option value="350">350 BPM (~70 DKS · İleri)</option>
+                    <option value="400">400 BPM (~80 DKS · Şampiyona)</option>
+                  </select>
+                </div>
+                <div class="op-modal-blok">
+                  <label class="op-modal-etiket" for="op-ses-profil">Klavye Ses Profili</label>
+                  <select id="op-ses-profil" class="op-modal-select" data-op-ses-profil>
+                    <option value="klasik">Klasik Yumuşak</option>
+                    <option value="mekanik">Mekanik Switch (Clicky)</option>
+                    <option value="daktilo">Daktilo (Retro)</option>
+                    <option value="yumusak">Sessiz Membran</option>
                   </select>
                 </div>
               </div>

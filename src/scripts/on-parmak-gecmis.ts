@@ -1,5 +1,18 @@
-import type { KlavyeDuzeni } from '../lib/klavye-analiz';
+import {
+  KLAVYE_E,
+  KLAVYE_F,
+  KLAVYE_Q,
+  isiRengi,
+  type KlavyeDuzeni,
+} from '../lib/klavye-analiz';
 import { tercihKaydet, tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo';
+import { hataliKelimeDepoOku } from '../lib/klavye-hatali-kelimeler';
+import {
+  enYavasIkililer,
+  sinavHazirlikAnalizi,
+  telemetriOku,
+  tusGuvenPuani,
+} from '../lib/onparmak-telemetri';
 
 interface GecmisKayit {
   tarih: string;
@@ -64,6 +77,10 @@ if (root) {
   const elGrafikNot = root.querySelector<HTMLElement>('[data-g-grafik-not]');
   const elZayifKart = root.querySelector<HTMLElement>('[data-g-zayif-kart]');
   const elZayif = root.querySelector<HTMLElement>('[data-g-zayif]');
+  const elKoc = root.querySelector<HTMLElement>('[data-g-koc]');
+  const elKocSeviye = root.querySelector<HTMLElement>('[data-g-koc-seviye]');
+  const elTelemetri = root.querySelector<HTMLElement>('[data-g-telemetri]');
+  const elTelNot = root.querySelector<HTMLElement>('[data-g-tel-not]');
   const elTablo = root.querySelector<HTMLElement>('[data-g-tablo]')!;
   const elCsv = root.querySelector<HTMLButtonElement>('[data-g-csv]');
   const elJson = root.querySelector<HTMLButtonElement>('[data-g-json]');
@@ -158,7 +175,12 @@ if (root) {
   }
 
   function turEtiketi(tur?: string) {
-    return tur === 'duello' ? 'Düello' : tur === 'hiz' ? 'Hız Testi' : tur === 'sinav' ? 'Sınav' : 'Çalışma';
+    if (tur === 'duello') return 'Düello';
+    if (tur === 'hiz') return 'Hız Testi';
+    if (tur === 'sinav') return 'Sınav';
+    if (tur === 'ders') return 'Ders';
+    if (tur === 'oyun') return 'Oyun';
+    return 'Çalışma';
   }
 
   function fmtSure(sn: number) {
@@ -218,9 +240,15 @@ if (root) {
     const tekrarHref =
       r.tur === 'hiz'
         ? '/hiz-testi/'
-        : r.grupId && r.metinIdx != null
-          ? `/sinav/?grup=${encodeURIComponent(r.grupId)}&metin=${r.metinIdx}`
-          : '/sinav/';
+        : r.tur === 'ders'
+          ? '/dersler/'
+          : r.tur === 'oyun'
+            ? '/oyunlar/'
+            : r.tur === 'duello'
+              ? '/duello/'
+              : r.grupId && r.metinIdx != null
+                ? `/sinav/?grup=${encodeURIComponent(r.grupId)}&metin=${r.metinIdx}`
+                : '/sinav/';
 
     return `
       <tr class="op-g-detay-row" data-g-detay-row>
@@ -320,9 +348,112 @@ if (root) {
       elGrafik.innerHTML = `<p style="margin:0;color:var(--op-muted);font-size:13.5px">${kbEtiket} filtresi için henüz tamamlanmış çalışma yok.</p>`;
     }
 
+    // Sınava Hazırlık İndeksi + Kişisel 15 Dk Günlük Koç + Çapraz Oturum Isı Haritası
+    const hedefKb: KlavyeDuzeni = duzen === 'all' ? tercihOku().klavye : duzen;
+    const prefix = window.location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
+    const tel = typeof localStorage !== 'undefined'
+      ? telemetriOku(localStorage, hedefKb)
+      : { tuslar: {}, ikililer: {}, oturumSayisi: 0, toplamVurus: 0, guncelleme: '' };
+    const hataliSayisi = typeof localStorage !== 'undefined'
+      ? Object.keys(hataliKelimeDepoOku(localStorage).aktif).length
+      : 0;
+
+    if (elKoc) {
+      const rapor = sinavHazirlikAnalizi(tum, tel, hedefKb, hataliSayisi, prefix);
+      if (elKocSeviye) elKocSeviye.textContent = `${hedefKb.toUpperCase()} Klavye · ${rapor.seviye}`;
+      elKoc.innerHTML = `
+        <div class="op-koc-ust">
+          <div class="op-koc-skor">
+            <div><strong>${rapor.puan}</strong><small>/ 100</small></div>
+          </div>
+          <div>
+            <strong style="font-size:15px;color:var(--op-heading)">${esc(rapor.seviye)}</strong>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--op-muted)">${esc(rapor.aciklama)}</p>
+            <div class="op-koc-meta">
+              <span>Son ${rapor.degerlendirilenOturum} oturum · Ort. 3 dk eşdeğer: <strong style="color:var(--op-heading)">${rapor.ortNet} net</strong></span>
+              <span>·</span>
+              <span>Doğruluk: <strong style="color:var(--op-heading)">%${rapor.ortDogruluk}</strong></span>
+              <span>·</span>
+              <span>Baraj geçiş: <strong style="color:var(--op-heading)">%${rapor.barajGecisOrani}</strong></span>
+              <span>·</span>
+              <span>Sonraki hedef: <strong style="color:var(--op-accent)">${rapor.hedefSonrakiNet} net</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="op-koc-plan">
+          ${rapor.plan
+            .map(
+              (a) => `<article class="op-koc-kart">
+                <div>
+                  <strong>${esc(a.baslik)}</strong>
+                  <p>${esc(a.neden)}</p>
+                </div>
+                <div class="op-koc-kart__alt">
+                  <span class="op-koc-sure">~${a.sureDk} dk</span>
+                  <a class="op-kb-btn" style="text-decoration:none;font-size:12px" href="${esc(a.href)}">${esc(a.etiket)}</a>
+                </div>
+              </article>`
+            )
+            .join('')}
+        </div>`;
+    }
+
+    if (elTelemetri) {
+      const satirlar = hedefKb === 'q' ? KLAVYE_Q : hedefKb === 'e' ? KLAVYE_E : KLAVYE_F;
+      const harfSatirlari = satirlar.slice(1, 4);
+      const msDegerler = Object.values(tel.tuslar).map((v) => v.emaMs).filter((m) => m > 0);
+      const minMs = msDegerler.length ? Math.min(...msDegerler) : 120;
+      const maxMs = msDegerler.length ? Math.max(...msDegerler) : 340;
+      const yavasIkili = enYavasIkililer(tel, 10);
+      if (elTelNot) {
+        elTelNot.textContent = tel.toplamVurus > 0
+          ? `${hedefKb.toUpperCase()} Klavye · ${tel.toplamVurus.toLocaleString('tr-TR')} vuruş · ${tel.oturumSayisi} oturum`
+          : `${hedefKb.toUpperCase()} Klavye · Veri toplanıyor`;
+      }
+
+      if (tel.toplamVurus < 5) {
+        elTelemetri.innerHTML = `<p style="margin:0;font-size:13.5px;color:var(--op-muted)">
+          Sınav, Hız Testi veya Dersler modunda bir çalışma tamamladığınızda <strong>${hedefKb.toUpperCase()} klavye</strong> için çapraz oturum harf gecikme ısı haritası (ms), Keybr ustalık güveni (%) ve en yavaş 10 harf ikilisi (bigram) burada otomatik oluşur.
+        </p>`;
+      } else {
+        const kbHtml = `<div class="op-hm-kb">${harfSatirlari
+          .map(
+            (satir) => `<div class="op-hm-row">${satir
+              .filter((t) => /^[a-zçğıöşü]$/.test(t.ch))
+              .map((t) => {
+                const v = tel.tuslar[t.ch];
+                if (!v || v.dogru + v.hata === 0) {
+                  return `<span class="op-hm-key" data-hm-bos="1" title="${t.ch.toLocaleUpperCase('tr-TR')}: Henüz veri yok"><b>${esc(t.label ?? t.ch.toLocaleUpperCase('tr-TR'))}</b><small>—</small></span>`;
+                }
+                const renk = isiRengi(v.emaMs, minMs, maxMs);
+                const guven = tusGuvenPuani(v);
+                return `<span class="op-hm-key" style="--hm-bg:${renk.bg};--hm-fg:${renk.fg};border-color:${renk.border}" title="${t.ch.toLocaleUpperCase('tr-TR')} · ${v.emaMs} ms · Güven %${guven} · ${v.dogru} doğru / ${v.hata} hata"><b>${esc(t.label ?? t.ch.toLocaleUpperCase('tr-TR'))}</b><small>${v.emaMs}ms</small><small>%${guven}</small></span>`;
+              })
+              .join('')}</div>`
+          )
+          .join('')}</div>`;
+
+        const ikiliHtml = yavasIkili.length
+          ? `<div class="op-hm-ikili-baslik">
+              <strong style="font-size:13.5px;color:var(--op-heading)">En Yavaş ${yavasIkili.length} Harf İkilisi (Bigram)</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <a class="op-kb-btn" style="text-decoration:none;font-size:12px" href="${prefix}/sinav/?yontem=zayif-ikili&klavye=${hedefKb}&sure=180">Yavaş İkilileri Çalış →</a>
+                <a class="op-kb-btn" style="text-decoration:none;font-size:12px" href="${prefix}/sinav/?yontem=adaptif-koc&klavye=${hedefKb}&sure=180">Adaptif Koç Başlat →</a>
+              </div>
+            </div>
+            <div class="op-hm-ikili-list">${yavasIkili
+              .map(
+                (ik) => `<span class="op-hm-ikili"><strong>${esc(ik.ikili.toLocaleUpperCase('tr-TR'))}</strong><span>${ik.emaMs} ms (${ik.adet}×)</span>${ik.ayniParmak ? '<span class="op-hm-tag">Aynı parmak</span>' : ''}</span>`
+              )
+              .join('')}</div>`
+          : `<p style="margin:0;font-size:12.5px;color:var(--op-muted)">Bigram (ikili harf geçişi) sıralaması için en az 2 kez ölçülmüş harf geçişleri birikmeye devam ediyor.</p>`;
+
+        elTelemetri.innerHTML = kbHtml + ikiliHtml;
+      }
+    }
+
     // Zayıf tuşlar özeti
     if (elZayifKart && elZayif) {
-      const hedefKb: KlavyeDuzeni = duzen === 'all' ? 'f' : duzen;
       const zayif = typeof localStorage !== 'undefined' ? zayifTuslarV2Oku(localStorage, hedefKb) : {};
       const entries = Object.entries(zayif).slice(0, 12);
       if (entries.length) {
@@ -429,7 +560,7 @@ if (root) {
     const rows = ['Tarih,Klavye,Grup,Metin,Tur,Stil,Hiz,Net,Dogru,Hatali,Atlanan,Dogruluk,Sure'];
     liste.forEach((r) =>
       rows.push(
-        `"${r.tarih}",${r.klavye || 'f'},"${r.grup || ''}","${r.metin}",${r.tur || 'calisma'},${r.stil || 'klasik'},${r.dks},${r.net},${r.dogru},${r.hatali},${r.atlanan},${r.dogruluk},${r.sure}`
+        `"${tarihBicimle(r.tarih)}",${r.klavye || 'f'},"${r.grup || ''}","${r.metin}",${r.tur || 'calisma'},${r.stil || 'klasik'},${r.dks},${r.net},${r.dogru},${r.hatali},${r.atlanan},${r.dogruluk},${r.sure}`
       )
     );
     const a = document.createElement('a');

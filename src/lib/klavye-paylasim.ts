@@ -41,6 +41,8 @@ const YONTEM_GECERLI = new Set<CalismaYontemi>([
   'hatali-kelimeler',
   'en-sik-200',
   'en-zor-karma',
+  'zayif-ikili',
+  'adaptif-koc',
 ]);
 const EKRAN_GECERLI = new Set<PaylasilanEkranModu>([
   'klasik',
@@ -72,6 +74,8 @@ const YONTEM_KISA_AD: Record<Exclude<CalismaYontemi, keyof typeof HEDEF_EGZERSIZ
   'hatali-kelimeler': 'Hatalı Kelimelerim',
   'en-sik-200': 'En Sık 200 Kelime',
   'en-zor-karma': 'En Zor Karma Metin',
+  'zayif-ikili': 'Zayıf İkililer (Bigram)',
+  'adaptif-koc': 'Adaptif Koç (Harf + İkili)',
 };
 
 /** URL'deki `sure` parametresini (ör. `180`, `3dk`, `30sn`) desteklenen saniyeye çevirir. */

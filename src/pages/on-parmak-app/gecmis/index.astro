@@ -46,6 +46,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <option value="calisma">Çalışma</option>
           <option value="hiz">Hız Testi</option>
           <option value="duello">Düello</option>
+          <option value="ders">Dersler</option>
+          <option value="oyun">Oyunlar</option>
         </select>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -75,6 +77,22 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     </div>
 
     <div class="op-g-ozet" data-g-ozet></div>
+
+    <section class="panel" data-solid data-g-koc-panel>
+      <div class="op-ph">
+        <span>Sınava Hazırlık İndeksi &amp; Günlük 15 Dk Koç</span>
+        <small data-g-koc-seviye>Resmî 90 net / %25 hata barajı</small>
+      </div>
+      <div style="padding:16px 18px" data-g-koc></div>
+    </section>
+
+    <section class="panel" data-solid data-g-telemetri-panel>
+      <div class="op-ph">
+        <span>Çapraz Oturum Klavye Gecikme Isı Haritası &amp; Yavaş İkililer</span>
+        <small data-g-tel-not>Keybr harf güveni · Bigram (ms)</small>
+      </div>
+      <div style="padding:16px 18px" data-g-telemetri></div>
+    </section>
 
     <section class="panel" data-solid>
       <div class="op-ph"><span>Hız gelişimi</span><small data-g-grafik-not>Son 20 çalışma</small></div>
@@ -148,7 +166,37 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 :global(.op-g-tus span){font-size:11.5px;color:var(--op-muted);}
 :global(.op-g-aksiyon){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px solid var(--op-line);}
 
+:global(.op-koc-ust){display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-bottom:14px;}
+:global(.op-koc-skor){width:74px;height:74px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--op-accent);background:var(--op-tint);text-align:center;}
+:global(.op-koc-skor strong){font-size:24px;line-height:1;color:var(--op-heading);font-variant-numeric:tabular-nums;}
+:global(.op-koc-skor small){font-size:10px;color:var(--op-muted);}
+:global(.op-koc-meta){display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--op-muted);margin-top:6px;}
+:global(.op-koc-plan){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+:global(.op-koc-kart){display:grid;gap:6px;padding:12px 14px;border:1px solid var(--op-line);border-radius:8px;background:var(--op-bg);align-content:space-between;}
+:global(.op-koc-kart strong){font-size:13.5px;color:var(--op-heading);}
+:global(.op-koc-kart p){margin:0;font-size:12.5px;color:var(--op-muted);line-height:1.45;}
+:global(.op-koc-kart__alt){display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;}
+:global(.op-koc-sure){font-size:11.5px;color:var(--op-muted);font-weight:600;}
+
+:global(.op-hm-kb){display:grid;gap:6px;margin-bottom:14px;}
+:global(.op-hm-row){display:flex;gap:5px;justify-content:center;flex-wrap:wrap;}
+:global(.op-hm-key){min-width:44px;padding:6px 5px;border-radius:6px;border:1px solid var(--op-line);background:var(--hm-bg,var(--op-bg));color:var(--hm-fg,#1c1917);text-align:center;display:grid;gap:1px;font-variant-numeric:tabular-nums;}
+:global(.op-hm-key[data-hm-bos="1"]){background:var(--op-bg);color:var(--op-muted);opacity:0.75;}
+@supports (color: contrast-color(red)) {
+  :global(.op-hm-key:not([data-hm-bos="1"])) {
+    color: contrast-color(var(--hm-bg));
+  }
+}
+:global(.op-hm-key b){font-size:13px;line-height:1.1;}
+:global(.op-hm-key small){font-size:10px;opacity:0.9;line-height:1.1;}
+:global(.op-hm-ikili-baslik){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px;}
+:global(.op-hm-ikili-list){display:flex;flex-wrap:wrap;gap:8px;}
+:global(.op-hm-ikili){display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);font-size:12.5px;}
+:global(.op-hm-ikili strong){font-family:var(--font-mono,monospace);color:var(--op-heading);}
+:global(.op-hm-tag){font-size:10.5px;padding:1px 6px;border-radius:999px;background:var(--op-tint);color:var(--op-accent);font-weight:600;}
+
 @media(max-width:768px){
-  .op-g-ozet,:global(.op-g-grid){grid-template-columns:repeat(2,minmax(0,1fr));}
+  .op-g-ozet,:global(.op-g-grid),:global(.op-koc-plan){grid-template-columns:1fr;}
+  :global(.op-hm-key){min-width:34px;padding:4px 3px;}
 }
 </style>

@@ -103,3 +103,112 @@ export function kronometreSesiCal({
     /* Web Audio desteklenmiyorsa sessiz geç */
   }
 }
+
+export type SesProfili = 'kapali' | 'klasik' | 'mekanik' | 'daktilo' | 'yumusak';
+
+export const SES_PROFIL_KEY = '657:onparmak:ses-profili';
+
+export function sesProfiliOku(): SesProfili {
+  if (typeof localStorage === 'undefined') return 'klasik';
+  try {
+    const v = localStorage.getItem(SES_PROFIL_KEY);
+    if (v === 'kapali' || v === 'klasik' || v === 'mekanik' || v === 'daktilo' || v === 'yumusak') return v;
+  } catch {}
+  return 'klasik';
+}
+
+export function sesProfiliKaydet(profil: SesProfili): void {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(SES_PROFIL_KEY, profil);
+  } catch {}
+}
+
+/**
+ * Seçili mekanik/daktilo profiline göre sıfır gecikmeli Web Audio tuş vuruş sesi üretir.
+ */
+export function tusVurusSesiCal(
+  dogru: boolean,
+  profil: SesProfili = sesProfiliOku(),
+  tur: 'normal' | 'bosluk' | 'sil' = 'normal',
+): void {
+  if (profil === 'kapali') return;
+  try {
+    const ctx = sesBaglamiAl();
+    if (!ctx) return;
+    if (!dogru) {
+      tonCal(ctx, 185, 0.075, 0.06, 0, 'sawtooth');
+      return;
+    }
+    const pitchMul = tur === 'bosluk' ? 0.62 : tur === 'sil' ? 0.8 : 1;
+    const jitter = (Math.random() - 0.5) * 40;
+    if (profil === 'mekanik') {
+      tonCal(ctx, (2100 + jitter) * pitchMul, 0.014, 0.036, 0, 'square');
+      tonCal(ctx, (480 + jitter * 0.4) * pitchMul, 0.022, 0.032, 0.004, 'triangle');
+    } else if (profil === 'daktilo') {
+      tonCal(ctx, (1350 + jitter) * pitchMul, 0.02, 0.045, 0, 'sawtooth');
+      tonCal(ctx, 310 * pitchMul, 0.032, 0.045, 0.005, 'triangle');
+    } else if (profil === 'yumusak') {
+      tonCal(ctx, (340 + jitter * 0.3) * pitchMul, 0.03, 0.042, 0, 'sine');
+      tonCal(ctx, (680 + jitter * 0.3) * pitchMul, 0.014, 0.018, 0, 'triangle');
+    } else {
+      tonCal(ctx, (760 + jitter) * pitchMul, 0.022, 0.028, 0, 'triangle');
+    }
+  } catch {}
+}
+
+export interface MetronomDenetleyici {
+  baslat: (bpm: number) => void;
+  durdur: () => void;
+  bpmAyarla: (bpm: number) => void;
+  calisiyorMu: () => boolean;
+}
+
+/**
+ * Intersteno ritim metronomu: 90..500 vuruş/dk (≈18..100 DKS) aralığında
+ * her 5 vuruşta (1 standart kelime ritmi) vurgulu tempo tıkı verir.
+ */
+export function metronomOlustur(): MetronomDenetleyici {
+  let timer: number | null = null;
+  let aktifBpm = 0;
+  let vurusNo = 0;
+
+  const tik = () => {
+    try {
+      const ctx = sesBaglamiAl();
+      if (!ctx) return;
+      const vurgulu = vurusNo % 5 === 0;
+      vurusNo += 1;
+      tonCal(ctx, vurgulu ? 1120 : 780, 0.024, vurgulu ? 0.05 : 0.026, 0, 'sine');
+    } catch {}
+  };
+
+  const durdur = () => {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+    aktifBpm = 0;
+    vurusNo = 0;
+  };
+
+  const baslat = (bpm: number) => {
+    durdur();
+    const clamped = Math.max(90, Math.min(500, Math.round(bpm)));
+    if (!Number.isFinite(clamped) || clamped <= 0) return;
+    aktifBpm = clamped;
+    vurusNo = 0;
+    tik();
+    timer = window.setInterval(tik, Math.round(60000 / clamped));
+  };
+
+  return {
+    baslat,
+    durdur,
+    bpmAyarla: (bpm: number) => {
+      if (bpm <= 0) durdur();
+      else if (bpm !== aktifBpm) baslat(bpm);
+    },
+    calisiyorMu: () => timer !== null,
+  };
+}

@@ -1,4 +1,4 @@
-import { EN_SIK_TURKCE_KELIMELER } from '../lib/klavye-calisma-modlari';
+import { EN_SIK_TURKCE_KELIMELER, TURKCE_ALINTILAR } from '../lib/klavye-calisma-modlari';
 import { metinHazirla, type YazimModu } from '../lib/klavye-degerlendirme';
 import {
   KLAVYE_E,
@@ -6,6 +6,7 @@ import {
   KLAVYE_Q,
   PARMAK_ADLARI,
   type KlavyeDuzeni,
+  type TusVurusu,
 } from '../lib/klavye-analiz';
 import {
   aktifTemaOku,
@@ -18,7 +19,18 @@ import {
   type OnParmakTema,
 } from '../lib/onparmak-depo';
 import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
-import { kronometreSesiCal } from '../lib/onparmak-ses';
+import {
+  kronometreSesiCal,
+  metronomOlustur,
+  sesProfiliKaydet,
+  sesProfiliOku,
+  tusVurusSesiCal,
+  type SesProfili,
+} from '../lib/onparmak-ses';
+import {
+  telemetriVuruslariKaydet,
+  tutarlilikVePatlamaHesapla,
+} from '../lib/onparmak-telemetri';
 import {
   donemOrtalamalariHesapla,
   donemOrtalamalariKartHTML,
@@ -50,23 +62,7 @@ const STIL_LISTESI: [WritingStyle, string][] = [
 
 const stilEtiketi = (st: WritingStyle) => STIL_LISTESI.find(([k]) => k === st)?.[1] || st;
 
-const ALINTILAR = [
-  {
-    kaynak: 'T.C. Anayasası m. 2',
-    metin:
-      'Türkiye Cumhuriyeti toplumun huzuru millî dayanışma ve adalet anlayışı içinde insan haklarına saygılı Atatürk milliyetçiliğine bağlı başlangıçta belirtilen temel ilkelere dayanan demokratik lâik ve sosyal bir hukuk Devletidir.',
-  },
-  {
-    kaynak: '657 sayılı DMK m. 6',
-    metin:
-      'Devlet memurları Türkiye Cumhuriyeti Anayasasına ve kanunlarına sadakatla bağlı kalmak ve milletin hizmetinde Türkiye Cumhuriyeti kanunlarını sadakatla uygulamak zorundadırlar.',
-  },
-  {
-    kaynak: '5271 sayılı CMK m. 160',
-    metin:
-      'Cumhuriyet savcısı ihbar veya başka bir suretle bir suçun işlendiği izlenimini veren bir hâli öğrenir öğrenmez kamu davasını açmaya yer olup olmadığına karar vermek üzere hemen işin gerçeğini araştırmaya başlar.',
-  },
-];
+const ALINTILAR = TURKCE_ALINTILAR;
 
 const esc = (v: unknown) =>
   String(v ?? '').replace(/[&<>"']/g, (c) =>
@@ -77,6 +73,8 @@ const root = document.querySelector<HTMLElement>('[data-op-hiz-root]');
 if (root) {
   let arsivVeri: { metinler: string[]; gruplar: { id: string; baslik: string; ogeler: { ad: string; t: number; k: number }[] }[] } | null = null;
   const kayitli = tercihOku();
+  const metronom = metronomOlustur();
+  const kayitliSesProfili = sesProfiliOku();
   let state = {
     mode: kayitli.hizMod as SpeedMode,
     durSelect: kayitli.hizSure,
@@ -84,6 +82,7 @@ if (root) {
     cntSelect: '25',
     customCnt: 40,
     quoteIdx: 0,
+    quoteLen: 'tumu' as 'tumu' | 'kisa' | 'orta' | 'uzun',
     groupId: kayitli.grupId || 'pgm-2026',
     textIdx: kayitli.metinIdx || 0,
     customText: '',
@@ -95,6 +94,8 @@ if (root) {
     punct: false,
     turkish: true,
     sound: kayitli.ses,
+    soundProfile: (kayitliSesProfili === 'kapali' ? 'klasik' : kayitliSesProfili) as SesProfili,
+    metronomeBpm: 0,
     clockSound: kayitli.kronometreSesi,
     failMode: 'normal' as 'normal' | 'sudden' | 'master',
     paceWpm: 0,
@@ -111,6 +112,8 @@ if (root) {
     odakTekrari: false,
     hataliKelimeler: new Map<string, number>(),
     hataliTuslar: new Map<string, number>(),
+    vuruslar: [] as TusVurusu[],
+    sonVurusMs: 0,
     secBuckets: {} as Record<number, number>,
     composing: false,
     wordsState: null as { words: string[]; statuses: boolean[]; idx: number; pageStart: number; typedWords: string[] } | null,
@@ -168,21 +171,14 @@ if (root) {
       </div>`;
   }
 
-  function beep(ok: boolean) {
+  function beep(ok: boolean, tur: 'normal' | 'bosluk' | 'sil' = 'normal') {
     if (!state.sound && effectiveStyle() !== 'rehberli') return;
-    try {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AC) return;
-      if (!run.beepCtx) run.beepCtx = new AC();
-      const osc = run.beepCtx.createOscillator();
-      const g = run.beepCtx.createGain();
-      osc.frequency.value = ok ? 560 : 210;
-      g.gain.value = 0.025;
-      osc.connect(g);
-      g.connect(run.beepCtx.destination);
-      osc.start();
-      osc.stop(run.beepCtx.currentTime + 0.045);
-    } catch {}
+    tusVurusSesiCal(ok, state.soundProfile, tur);
+  }
+
+  function filtreliAlintilar() {
+    if (state.quoteLen === 'tumu') return ALINTILAR.map((q, i) => ({ ...q, idx: i }));
+    return ALINTILAR.map((q, i) => ({ ...q, idx: i })).filter((q) => q.boyut === state.quoteLen);
   }
 
   function buildTarget() {
@@ -262,12 +258,26 @@ if (root) {
                 </select>
               </div>` : (m === 'quotes' ? `
               <div class="op-alan">
-                <label for="htQuote">Alıntı</label>
-                <select id="htQuote" data-ht-set="quoteIdx">
-                  ${ALINTILAR.map((q, i) => `<option value="${i}" ${state.quoteIdx === i ? 'selected' : ''}>${esc(q.kaynak)}</option>`).join('')}
+                <label for="htQuoteLen">Alıntı uzunluğu (${filtreliAlintilar().length} alıntı)</label>
+                <select id="htQuoteLen" data-ht-set="quoteLen">
+                  <option value="tumu" ${state.quoteLen==='tumu'?'selected':''}>Tümü (${ALINTILAR.length} alıntı)</option>
+                  <option value="kisa" ${state.quoteLen==='kisa'?'selected':''}>Kısa (15–30 kelime)</option>
+                  <option value="orta" ${state.quoteLen==='orta'?'selected':''}>Orta (30–50 kelime)</option>
+                  <option value="uzun" ${state.quoteLen==='uzun'?'selected':''}>Uzun (50+ kelime)</option>
                 </select>
               </div>` : '')}
           </div>
+
+          ${m === 'quotes' ? `
+            <div class="op-alan">
+              <label for="htQuote">Alıntı seçimi (Anayasa, Mevzuat ve Türk Edebiyatı)</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <select id="htQuote" data-ht-set="quoteIdx" style="flex:1">
+                  ${filtreliAlintilar().map((q) => `<option value="${q.idx}" ${state.quoteIdx === q.idx ? 'selected' : ''}>${esc(q.kaynak)} (${q.boyut})</option>`).join('')}
+                </select>
+                <button type="button" class="op-kb-btn" data-ht-rand-quote>Rastgele</button>
+              </div>
+            </div>` : ''}
 
           ${m === 'count' ? `
             <div class="op-alan">
@@ -378,6 +388,29 @@ if (root) {
                   </select>
                 </div>
               </div>
+              <div class="op-two">
+                <div class="op-alan">
+                  <label for="htSoundProfile">Klavye ses profili</label>
+                  <select id="htSoundProfile" data-ht-set="soundProfile">
+                    <option value="klasik" ${state.soundProfile==='klasik'?'selected':''}>Klasik Yumuşak</option>
+                    <option value="mekanik" ${state.soundProfile==='mekanik'?'selected':''}>Mekanik Switch (Clicky)</option>
+                    <option value="daktilo" ${state.soundProfile==='daktilo'?'selected':''}>Daktilo (Retro)</option>
+                    <option value="yumusak" ${state.soundProfile==='yumusak'?'selected':''}>Sessiz Membran</option>
+                  </select>
+                </div>
+                <div class="op-alan">
+                  <label for="htMetronome">Intersteno ritim metronomu</label>
+                  <select id="htMetronome" data-ht-set="metronomeBpm">
+                    <option value="0" ${state.metronomeBpm===0?'selected':''}>Kapalı</option>
+                    <option value="150" ${state.metronomeBpm===150?'selected':''}>150 BPM (~30 WPM)</option>
+                    <option value="200" ${state.metronomeBpm===200?'selected':''}>200 BPM (~40 WPM)</option>
+                    <option value="250" ${state.metronomeBpm===250?'selected':''}>250 BPM (~50 WPM)</option>
+                    <option value="300" ${state.metronomeBpm===300?'selected':''}>300 BPM (~60 WPM)</option>
+                    <option value="350" ${state.metronomeBpm===350?'selected':''}>350 BPM (~70 WPM)</option>
+                    <option value="400" ${state.metronomeBpm===400?'selected':''}>400 BPM (~80 WPM)</option>
+                  </select>
+                </div>
+              </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px 18px">
                 ${showWordOpts ? `
                   <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--op-fg)"><input type="checkbox" data-ht-set="numbers" ${state.numbers?'checked':''}> Sayılar</label>
@@ -400,6 +433,7 @@ if (root) {
 
   function startRun(keep = false, tekrarMetni = '') {
     if (run.timer) window.clearInterval(run.timer);
+    metronom.durdur();
     run.active = true;
     if (!keep) {
       run.odakTekrari = Boolean(tekrarMetni);
@@ -410,6 +444,8 @@ if (root) {
     run.backspaces = 0;
     run.hataliKelimeler.clear();
     run.hataliTuslar.clear();
+    run.vuruslar = [];
+    run.sonVurusMs = 0;
     run.secBuckets = {};
     run.result = null;
     const st = effectiveStyle();
@@ -453,10 +489,11 @@ if (root) {
     if (st === 'satirici') {
       stageBody = `
         <div class="ht-inline-stage" id="htInlineStage" tabindex="0" style="position:relative;padding:16px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);cursor:text;min-height:150px;max-height:220px;overflow-y:auto">
+          <div id="htPaceCaret" class="ht-pace-caret" hidden aria-hidden="true"></div>
           <div id="htInlineTarget" style="font-family:var(--op-type-font);font-size:1.3rem;line-height:1.85"></div>
           <input id="htCapture" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Satır içi yazma alanı" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none">
         </div>
-        <small style="display:block;margin-top:6px;color:var(--op-muted)">Doğrudan metin üzerine yazın.</small>`;
+        <small style="display:block;margin-top:6px;color:var(--op-muted)">Doğrudan metin üzerine yazın.${state.paceWpm > 0 ? ` Hayalet hedef imleci: ${state.paceWpm} WPM.` : ''}</small>`;
     } else if (st === 'akis') {
       stageBody = `
         <div id="htWordStream" style="display:flex;flex-wrap:wrap;gap:6px 10px;padding:14px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);margin-bottom:12px"></div>
@@ -543,7 +580,28 @@ if (root) {
     input.addEventListener('keydown', (e: Event) => {
       const ke = e as KeyboardEvent;
       if (ke.isComposing || run.composing) return;
-      if (ke.key === 'Backspace') run.backspaces++;
+      if (ke.key === 'Backspace') {
+        run.backspaces++;
+        beep(true, 'sil');
+      }
+      if (!ke.ctrlKey && !ke.metaKey && !ke.altKey && (ke.key === ' ' || ke.key === 'Backspace' || ke.key.length === 1)) {
+        const simdi = performance.now();
+        if (run.sonVurusMs > 0) {
+          const dtMs = simdi - run.sonVurusMs;
+          if (dtMs >= 15 && dtMs <= 2000) {
+            const sn = run.started ? Math.floor((simdi - run.started) / 1000) : 0;
+            const beklenen = run.target[run.typed.length];
+            run.vuruslar.push({
+              key: ke.key,
+              dtMs,
+              sn,
+              beklenen,
+              dogru: beklenen !== undefined ? ke.key === beklenen : undefined,
+            });
+          }
+        }
+        run.sonVurusMs = simdi;
+      }
       if (st === 'akis' && run.wordsState && ke.key === ' ') {
         ke.preventDefault();
         if (!run.started) startTimer();
@@ -571,8 +629,9 @@ if (root) {
       const b = Math.floor(sn / 5);
       if (run.typed.length > prev) {
         run.secBuckets[b] = (run.secBuckets[b] || 0) + (run.typed.length - prev);
-        const sonOk = run.typed[run.typed.length - 1] === run.target[run.typed.length - 1];
-        beep(sonOk);
+        const sonChar = run.typed[run.typed.length - 1];
+        const sonOk = sonChar === run.target[run.typed.length - 1];
+        beep(sonOk, sonChar === ' ' ? 'bosluk' : 'normal');
         if (st !== 'zen' && state.failMode === 'sudden' && !sonOk) {
           finishRun();
           return;
@@ -599,6 +658,7 @@ if (root) {
     if (run.started) return;
     run.started = performance.now();
     run.sonTikSn = -1;
+    if (state.metronomeBpm > 0) metronom.baslat(state.metronomeBpm);
     run.istekId = yazmaBaslangicKaydet(hizTestiKimligi());
     const timed = hasTimeLimit();
     const limit = currentDur();
@@ -618,8 +678,34 @@ if (root) {
         });
       }
       paintLive();
+      updatePaceCaret();
       if (timed && sec >= limit) finishRun();
     }, 150);
+  }
+
+  function updatePaceCaret() {
+    if (state.paceWpm <= 0 || !run.started || !run.active) return;
+    const elapsedSec = (performance.now() - run.started) / 1000;
+    const st = effectiveStyle();
+    if (st === 'satirici') {
+      const caret = document.getElementById('htPaceCaret');
+      const stage = document.getElementById('htInlineStage');
+      if (!caret || !stage) return;
+      const charIdx = Math.min(Math.max(0, run.target.length - 1), Math.floor((elapsedSec / 60) * state.paceWpm * 5));
+      const hedefSpan = stage.querySelector<HTMLElement>(`[data-ht-ci="${charIdx}"]`);
+      if (!hedefSpan) return;
+      const x = hedefSpan.offsetLeft;
+      const y = hedefSpan.offsetTop;
+      caret.hidden = false;
+      caret.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    } else if (st === 'akis' || st === 'klasik' || st === 'rehberli') {
+      const paceWordIdx = Math.floor((elapsedSec / 60) * state.paceWpm);
+      const container = document.getElementById(st === 'akis' ? 'htWordStream' : 'htSource');
+      if (!container) return;
+      container.querySelectorAll<HTMLElement>('.ht-word--pace').forEach((el) => el.classList.remove('ht-word--pace'));
+      const hedefEl = container.querySelector<HTMLElement>(`[data-ht-wi="${paceWordIdx}"]`);
+      if (hedefEl) hedefEl.classList.add('ht-word--pace');
+    }
   }
 
   function metrics() {
@@ -659,22 +745,26 @@ if (root) {
       if (box) {
         const tw = run.target.split(' '), uw = run.typed.split(' ');
         const aw = Math.min(uw.length - 1, tw.length - 1);
+        let globalCi = 0;
         box.innerHTML = tw.map((w, wi) => {
           const u = uw[wi] || '', cur = wi === aw;
           let inner = [...w].map((ch, ci) => {
+            const idxAttr = globalCi++;
             let color = '';
             if (wi < aw) color = u[ci] === ch ? 'color:var(--op-good)' : 'color:var(--op-bad);background:rgba(200,70,85,.12)';
             else if (cur) {
               if (ci < u.length) color = u[ci] === ch ? 'color:var(--op-good)' : 'color:var(--op-bad);background:rgba(200,70,85,.12)';
               else if (ci === u.length) color = 'border-left:2px solid var(--op-accent);padding-left:1px;margin-left:-1px';
             }
-            return `<span style="${color}">${esc(ch)}</span>`;
+            return `<span data-ht-ci="${idxAttr}" style="${color}">${esc(ch)}</span>`;
           }).join('');
+          globalCi++; // space
           if ((wi < aw || cur) && u.length > w.length) {
             inner += `<span style="color:var(--op-bad);text-decoration:underline">${esc(u.slice(w.length))}</span>`;
           }
           return `<span style="display:inline-block;margin-right:.42em">${inner}</span>`;
         }).join('');
+        updatePaceCaret();
       }
     } else if (st === 'akis' && run.wordsState) {
       const ws = run.wordsState, box = document.getElementById('htWordStream');
@@ -682,8 +772,9 @@ if (root) {
         box.innerHTML = ws.words.slice(ws.pageStart, ws.pageStart + 24).map((w, j) => {
           const i = ws.pageStart + j;
           const sty = i === ws.idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent);font-weight:650' : (i < ws.idx ? (ws.statuses[i] ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
-          return `<span style="padding:2px 7px;border-radius:4px;font-size:1.25rem;${sty}">${esc(w)}</span>`;
+          return `<span data-ht-wi="${i}" style="padding:2px 7px;border-radius:4px;font-size:1.25rem;${sty}">${esc(w)}</span>`;
         }).join('');
+        updatePaceCaret();
       }
     } else if (st === 'tek-kelime') {
       const tw = run.target.split(/\s+/), uw = run.typed.split(/\s+/);
@@ -708,8 +799,9 @@ if (root) {
         const idx = Math.min(Math.max(0, uw.length - 1), tw.length - 1);
         src.innerHTML = tw.map((w, i) => {
           const sty = i === idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent);font-weight:650' : (i < idx ? (uw[i] === w ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
-          return `<span style="display:inline-block;padding:1px 4px;border-radius:4px;margin:0 1px;${sty}">${esc(w)}</span>`;
+          return `<span data-ht-wi="${i}" style="display:inline-block;padding:1px 4px;border-radius:4px;margin:0 1px;${sty}">${esc(w)}</span>`;
         }).join(' ');
+        updatePaceCaret();
       }
     }
     const vk = document.getElementById('htVk');
@@ -720,14 +812,20 @@ if (root) {
   function finishRun() {
     if (!run.active) return;
     if (run.timer) window.clearInterval(run.timer);
+    metronom.durdur();
     run.active = false;
     const m = metrics();
     const buckets = Object.keys(run.secBuckets).sort((a, b) => Number(a) - Number(b)).map((k) => Math.round((run.secBuckets[Number(k)] / 5) * 60 / 5));
     const series = buckets.length ? buckets : [m.wpm];
-    const mean = series.reduce((a, b) => a + b, 0) / series.length;
-    const sd = Math.sqrt(series.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / series.length);
-    const consistency = effectiveStyle() === 'zen' ? null : Math.max(0, Math.min(100, Math.round(100 - sd)));
+    const ritim = tutarlilikVePatlamaHesapla(series);
+    const consistency = effectiveStyle() === 'zen' ? null : ritim.tutarlilik;
+    const peakBurst = ritim.patlamaDks || m.wpm;
     const st = effectiveStyle();
+    if (run.vuruslar.length) {
+      try {
+        telemetriVuruslariKaydet(localStorage, state.kb, run.vuruslar);
+      } catch {}
+    }
     const hataliKelimeler = [...run.hataliKelimeler].sort((a, b) => b[1] - a[1]).slice(0, 12);
     const hataliTuslar = [...run.hataliTuslar].sort((a, b) => b[1] - a[1]);
     if (hataliTuslar.length) {
@@ -758,9 +856,9 @@ if (root) {
     try {
       const cur = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
       cur.unshift({
-        tarih: new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }),
+        tarih: new Date().toISOString(),
         grup: 'Hız Testi',
-        metin: run.odakTekrari ? 'Hatalı Kelime Tekrarı' : state.mode === 'free' ? 'Serbest Yazma (Zen)' : `Hız Testi (${state.mode})`,
+        metin: run.odakTekrari ? 'Hatalı Kelime Tekrarı' : state.mode === 'free' ? 'Serbest Yazma (Zen)' : state.mode === 'quotes' ? `Alıntı · ${ALINTILAR[state.quoteIdx]?.kaynak || 'Türkçe'}` : `Hız Testi (${state.mode})`,
         sure: m.sec,
         net: Math.round(m.typedText.split(/\s+/).filter(Boolean).length * ((m.acc ?? 100) / 100)),
         dogru: m.typedText.split(/\s+/).filter(Boolean).length,
@@ -779,6 +877,7 @@ if (root) {
         hataliKrk: m.wrongChars,
         geriSilme: run.backspaces,
         tutarlilik: consistency,
+        patlamaDks: peakBurst,
         hataliKelimeler: hataliKelimeler.map(([kelime]) => ({ beklenen: kelime, yazilan: '' })),
       });
       localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, 200)));
@@ -819,7 +918,12 @@ if (root) {
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Doğru Karakter</small><strong>${m.correctChars}</strong></div>
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Hatalı Karakter</small><strong>${m.wrongChars}</strong></div>
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Geri Silme</small><strong>${run.backspaces}</strong></div>
-            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Tutarlılık</small><strong>${consistency === null ? '—' : `%${consistency}`}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Tutarlılık (CV)</small><strong>${consistency === null ? '—' : `%${consistency}`}</strong></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--op-muted)">
+            <span>Tepe Patlama Hızı: <strong style="color:var(--op-heading)">${peakBurst} WPM</strong></span>
+            <span>·</span>
+            <span>Ölçülen vuruş geçişi: <strong style="color:var(--op-heading)">${run.vuruslar.length}</strong></span>
           </div>
           <svg viewBox="0 0 560 140" style="width:100%;height:135px;display:block;overflow:visible" role="img" aria-label="Hız grafiği">
             <line x1="0" y1="125" x2="540" y2="125" stroke="var(--op-line)" stroke-width="1"/>
@@ -887,8 +991,16 @@ if (root) {
     } else if (btn.hasAttribute('data-ht-odak')) {
       const kelimeler = [...run.hataliKelimeler].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([kelime]) => kelime);
       if (kelimeler.length) startRun(false, [...kelimeler, ...kelimeler, ...kelimeler].join(' '));
+    } else if (btn.hasAttribute('data-ht-rand-quote')) {
+      const liste = filtreliAlintilar();
+      if (liste.length) {
+        const sec = liste[Math.floor(Math.random() * liste.length)];
+        state.quoteIdx = sec.idx;
+        renderSetup();
+      }
     } else if (btn.hasAttribute('data-ht-back')) {
       if (run.timer) window.clearInterval(run.timer);
+      metronom.durdur();
       run.active = false;
       renderSetup();
     } else if (btn.hasAttribute('data-ht-finish')) {
@@ -928,10 +1040,20 @@ if (root) {
     }
     if (el instanceof HTMLInputElement && el.type === 'checkbox') {
       (state as any)[k] = el.checked;
-    } else if (['quoteIdx', 'textIdx', 'customDur', 'customCnt', 'paceWpm'].includes(k)) {
+    } else if (['quoteIdx', 'textIdx', 'customDur', 'customCnt', 'paceWpm', 'metronomeBpm'].includes(k)) {
       (state as any)[k] = Number(el.value);
     } else {
       (state as any)[k] = el.value;
+    }
+    if (k === 'soundProfile') {
+      sesProfiliKaydet(state.soundProfile);
+      if (state.sound) tusVurusSesiCal(true, state.soundProfile, 'normal');
+    }
+    if (k === 'quoteLen') {
+      const liste = filtreliAlintilar();
+      if (liste.length && !liste.some((q) => q.idx === state.quoteIdx)) {
+        state.quoteIdx = liste[0].idx;
+      }
     }
     if (k === 'groupId') state.textIdx = 0;
     if (k === 'mode' && state.mode === 'time' && state.durSelect === '0') state.durSelect = '60';
@@ -951,5 +1073,6 @@ if (root) {
       if (!run.active && state.mode === 'text') renderSetup();
     })
     .catch(() => {});
+  window.addEventListener('pagehide', () => metronom.durdur());
   renderSetup();
 }

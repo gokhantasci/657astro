@@ -11,6 +11,7 @@ const ROTA_KISAYOLLARI: Record<string, { yol: string; ad: string }> = {
   '5': { yol: '/egzersizler/', ad: 'Egzersizler' },
   '6': { yol: '/arsiv/', ad: 'Metin Arşivi' },
   '7': { yol: '/gecmis/', ad: 'Geçmiş' },
+  '8': { yol: '/duello/', ad: 'Canlı Düello' },
 };
 
 function yazmaAlanindaMi(el: EventTarget | null): boolean {
@@ -100,16 +101,17 @@ function initOnParmakKisayollar() {
     const sinavAktif =
       document.querySelector('[data-op-sahne]')?.getAttribute('data-oturum-modu') === 'sinav';
 
-    // Tab -> Enter (Hız Testi ve Dersler için; /sinav/ kendi yöneticisini kullanıyor)
-    if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
-      if (document.querySelector('[data-op-hiz-root], [data-op-dersler]')) {
+    // Tab -> Enter (Sınav, Hız Testi ve Dersler için tek merkezden IME güvenli hızlı yeniden başlatma)
+    if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey && !sinavAktif) {
+      if (document.querySelector('[data-op-sahne], [data-op-hiz-root], [data-dersler]')) {
         tabZaman = performance.now();
       }
       return;
     }
     if (e.key === 'Enter' && !e.altKey && !e.ctrlKey && !e.metaKey && tabZaman && performance.now() - tabZaman < 900) {
+      if (e.isComposing || e.keyCode === 229) return;
       tabZaman = 0;
-      if (tiklaIlk(['[data-ht-retry]', '[data-d-sifirla]'])) {
+      if (tiklaIlk(['[data-op-sifirla]', '[data-ht-retry]', '[data-d-sifirla]'])) {
         e.preventDefault();
         toastGoster('Yeniden başlatıldı (Tab → Enter)');
         return;

@@ -595,7 +595,7 @@ test('On Parmak kişiselleştirilmiş paylaşım bağlantısı metin ve tercihle
   }
 });
 
-test('On Parmak 30 Türkçe F/Q dersi (/on-parmak-app/dersler/) ve Türkçe Klavye Oyunları (/on-parmak-app/oyunlar/) eksiksiz çalışır', async ({ page }) => {
+test('On Parmak F/Q ders arşivi ve Türkçe klavye oyunları çalışır', async ({ page }) => {
   await page.route('**/_657-servis/api/**', (route) =>
     route.fulfill({
       contentType: 'application/json',
@@ -606,13 +606,13 @@ test('On Parmak 30 Türkçe F/Q dersi (/on-parmak-app/dersler/) ve Türkçe Klav
     })
   );
 
-  // 30 Ders müfredatı
   await page.goto('/on-parmak-app/dersler/');
-  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
+  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(33);
   await expect(page.locator('[data-d-liste]')).toContainText('Ders 25: Türkçe Tekerlemelerle Parmak Esnekliği');
   await expect(page.locator('[data-d-liste]')).toContainText('Ders 30: Ustalık Sürümü');
   await page.locator('[data-d-duzen="q"]').click();
-  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(30);
+  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(38);
+  await expect(page.locator('[data-d-liste]')).toContainText('Metinde doğruluk ve dayanıklılık');
 
   // Yazma Oyunları: Kelime Yağmuru, Hız Jeti, Parmak Refleks + mobil taşma kontrolü
   await page.goto('/on-parmak-app/oyunlar/');

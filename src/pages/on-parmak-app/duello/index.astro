@@ -524,6 +524,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
 <script>
   import { hataliCalismaKaydet } from '../../../lib/klavye-hatali-kelimeler';
+  import { telemetriHataOzetKaydet } from '../../../lib/onparmak-telemetri';
 
   const AVATARS = [
     '👨🏻‍💼', '👩🏻‍💼', '👨🏽‍💻', '👩🏼‍💻', '🧑🏻‍⚖️', '👩🏻‍⚖️', '🧔🏻', '👩🏻',
@@ -1371,6 +1372,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     try {
       const zayif = [...tusSayac.entries()].map(([tus, hata]) => ({ tus, hata }));
       hataliCalismaKaydet(localStorage, detay, zayif, klavye);
+      if (zayif.length) telemetriHataOzetKaydet(localStorage, klavye, zayif);
     } catch {}
     const record = {
       tarih: new Date().toISOString(),
