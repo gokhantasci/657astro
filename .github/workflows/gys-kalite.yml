@@ -44,7 +44,7 @@ jobs:
           GYS_QA_WEBKIT: '1'
           PLAYWRIGHT_JSON_OUTPUT_FILE: gys-kalite/webkit.json
         run: |
-          npx playwright test tests/gys-teslim.spec.ts --grep 'D5 · soru metni çalışma|D7 · çevrimdışı ve güncelliğini' --reporter=line,json --output=gys-kalite/webkit-ekleri
+          npx playwright test tests/gys-teslim.spec.ts tests/gys-pgm-2025.spec.ts --grep 'D5 · soru metni çalışma|D7 · çevrimdışı ve güncelliğini|Alan havuzu ilan kotasına eşitse' --reporter=line,json --output=gys-kalite/webkit-ekleri
       - name: İşlev kapsamı ve yayın kararı
         if: ${{ !cancelled() && (steps.chromium.outcome == 'success' || steps.chromium.outcome == 'failure') }}
         env:

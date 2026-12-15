@@ -18,6 +18,21 @@ async function seciliAc(page: Page, path = yol, tema = 'light') {
   await expect(page.locator('[data-gys-secim-ad]').first()).toContainText('Yazı İşleri Müdürü');
 }
 
+for (const dakika of [10, 20, 40]) {
+  test(`GYS-QA · süreye göre günlük çalışma ${dakika} dakika`, async ({ page }) => {
+    await seciliAc(page);
+    const rota = page.locator(`[data-gys-plan="${dakika}"]`);
+    await expect(rota).toContainText(`${dakika} dk`);
+    await rota.click();
+    await expect(page.locator('[data-gys-sira]')).toContainText(`1 / ${dakika}`);
+    await expect.poll(() => page.evaluate((anahtar) => {
+      const durum = JSON.parse(localStorage.getItem(anahtar) ?? '{}') as Depo;
+      const ids = durum.oturum?.sorular.map(({ id }) => id) ?? [];
+      return { adet: ids.length, benzersiz: new Set(ids).size };
+    }, DEPO)).toEqual({ adet: dakika, benzersiz: dakika });
+  });
+}
+
 test('GYS-QA · yerel soru ekleme, yenileme ve JSON indirme', async ({ page }) => {
   const soru = 'Yerel kalite denetimindeki örnek soru hangi listede tutulur?';
   await seciliAc(page, `${yol}studyo/`);
