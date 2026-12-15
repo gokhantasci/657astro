@@ -1,3 +1,5 @@
+import { zayifTuslarV2Kaydet } from './onparmak-depo';
+
 // Tarayıcıda hatalı yazılan kelimeleri tutma, %60+ benzer Türkçe kelimelerle tekrar üretme
 // ve tekrarlarda >%95 başarıya ulaşınca listeden otomatik çıkarma motoru.
 
@@ -278,6 +280,25 @@ export function hataliKelimeGuncelle(
     depo: { aktif, ustalasilanlar: ustalasilanlar.slice(0, 100) },
     yeniUstalasilanlar,
   };
+}
+
+/** Tüm çalışma modlarından (dersler, düello, metinler, serbest/hız testi) gelen kelime ve tuş hatalarını ortak havuza yazar. */
+export function hataliCalismaKaydet(
+  storage: Storage | null | undefined,
+  detay: readonly KelimeKarsilastirmaGirdisi[],
+  zayifTuslar?: readonly { tus: string; hata: number }[],
+  klavye: 'f' | 'q' | 'e' = 'f',
+  tarihIso = new Date().toISOString(),
+): void {
+  if (!storage) return;
+  if (detay.length) {
+    const onceki = hataliKelimeDepoOku(storage);
+    const { depo } = hataliKelimeGuncelle(onceki, detay, tarihIso);
+    hataliKelimeDepoYaz(storage, depo);
+  }
+  if (zayifTuslar?.length) {
+    zayifTuslarV2Kaydet(storage, klavye, [...zayifTuslar]);
+  }
 }
 
 /**

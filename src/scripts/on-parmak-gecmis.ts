@@ -81,10 +81,33 @@ if (root) {
 
   function gunAnahtari(raw: string): string {
     if (!raw) return '';
-    const tr = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+    const tr = raw.match(/^(\d{2})[./](\d{2})[./](\d{4})/);
     if (tr) return `${tr[3]}-${tr[2]}-${tr[1]}`;
     const iso = raw.match(/^(\d{4}-\d{2}-\d{2})/);
     return iso ? iso[1] : '';
+  }
+
+  function tarihBicimle(raw: string): string {
+    if (!raw) return '';
+    if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) {
+      const dt = new Date(raw);
+      if (!Number.isNaN(dt.getTime())) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Istanbul',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).formatToParts(dt);
+        const get = (t: string) => parts.find((p) => p.type === t)?.value || '';
+        return `${get('day')}/${get('month')}/${get('year')} ${get('hour')}:${get('minute')}`;
+      }
+    }
+    const isoOnly = raw.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+    if (isoOnly) return `${isoOnly[3]}/${isoOnly[2]}/${isoOnly[1]}${isoOnly[4]}`;
+    return raw.replace(/^(\d{2})\.(\d{2})\.(\d{4})/, '$1/$2/$3');
   }
 
   function seriHesapla(tum: GecmisKayit[]) {
@@ -289,7 +312,7 @@ if (root) {
           ${pts
             .map(
               (p) =>
-                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--op-accent)"><title>${esc(p.r.tarih)} · ${p.r.dks} hız · ${p.r.net} net · %${p.r.dogruluk || 0}</title></circle>`
+                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--op-accent)"><title>${esc(tarihBicimle(p.r.tarih))} · ${p.r.dks} hız · ${p.r.net} net · %${p.r.dogruluk || 0}</title></circle>`
             )
             .join('')}
         </svg>`;
@@ -332,9 +355,7 @@ if (root) {
         <tbody>${sirali
           .map(({ r, origIdx }) => {
             const open = acikIdx === origIdx;
-            const tarihStr = /^\d{4}-\d{2}-\d{2}T/.test(r.tarih)
-              ? new Date(r.tarih).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-              : r.tarih;
+            const tarihStr = tarihBicimle(r.tarih);
             return `<tr class="op-g-row ${open ? 'is-open' : ''}" data-g-row="${origIdx}">
               <td class="op-g-nowrap">${esc(tarihStr)}</td>
               <td class="op-g-metin"><strong>${esc(r.metin)}</strong>${r.grup && r.grup !== 'Hız Testi' ? `<small>${esc(r.grup)}</small>` : ''}</td>

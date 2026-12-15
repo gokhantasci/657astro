@@ -17,6 +17,7 @@ import {
   zayifTuslarV2Kaydet,
   type OnParmakTema,
 } from '../lib/onparmak-depo';
+import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
 import { kronometreSesiCal } from '../lib/onparmak-ses';
 import {
   donemOrtalamalariHesapla,
@@ -734,6 +735,24 @@ if (root) {
         zayifTuslarV2Kaydet(localStorage, state.kb, hataliTuslar.map(([tus, hata]) => ({ tus, hata })));
       } catch { /* depolama kapalı olsa da oturum içi tekrar çalışır */ }
     }
+    try {
+      const hataSet = new Set(hataliKelimeler.map(([k]) => k));
+      const detay = m.typedText
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((w) => ({
+          hedef: w,
+          yazilan: w,
+          durum: hataSet.has(w.toLocaleLowerCase('tr-TR')) ? 'yanlis' : 'dogru',
+        }));
+      for (const [k] of hataliKelimeler) {
+        if (!detay.some((d) => d.hedef.toLocaleLowerCase('tr-TR') === k && d.durum === 'yanlis')) {
+          detay.push({ hedef: k, yazilan: '', durum: 'yanlis' });
+        }
+      }
+      hataliCalismaKaydet(localStorage, detay, undefined, state.kb);
+    } catch {}
     const egzersizUrl = `${location.pathname.startsWith('/on-parmak-app/') ? '/on-parmak-app' : ''}/sinav/?yontem=zayif-tus&klavye=${state.kb}&sure=60`;
 
     try {
@@ -760,8 +779,9 @@ if (root) {
         hataliKrk: m.wrongChars,
         geriSilme: run.backspaces,
         tutarlilik: consistency,
+        hataliKelimeler: hataliKelimeler.map(([kelime]) => ({ beklenen: kelime, yazilan: '' })),
       });
-      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, 40)));
+      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, 200)));
     } catch {}
 
     const mid = hizTestiKimligi();

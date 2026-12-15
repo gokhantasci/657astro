@@ -1,21 +1,9 @@
 import { platformSayacYenile } from './platform-sayac';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
+import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
 import { kronometreSesiCal } from '../lib/onparmak-ses';
 import { HEDEF_EGZERSIZLER } from '../lib/klavye-calisma-modlari';
-
-interface Seviye {
-  ad: string;
-  metin: string;
-}
-
-interface Ders {
-  id: string;
-  duzen: 'f' | 'q' | 'e';
-  baslik: string;
-  aciklama: string;
-  tuslar: string;
-  seviyeler: Seviye[];
-}
+import { DOGRULUK_HEDEFI, TEMIZ_TUR_HEDEFI, dersAsamasi, dersTuru, duzeneUyarla, ileriDersler, type Ders, type KlavyeDuzeni } from '../lib/onparmak-ders-akisi';
 
 const F_DERSLER: Ders[] = [
   {
@@ -403,7 +391,7 @@ const Q_DERSLER: Ders[] = [
     ],
   },
   // Ders 9–30 her iki klavyede de ortak Türkçe/hukuk yetkinlik müfredatıdır
-  ...F_DERSLER.slice(8).map((d) => ({ ...d, id: d.id.replace(/^f-/, 'q-'), duzen: 'q' as const })),
+  ...F_DERSLER.slice(8).map((d) => duzeneUyarla(d, 'q')),
 ];
 
 const E_DERSLER: Ders[] = [
@@ -503,7 +491,7 @@ const E_DERSLER: Ders[] = [
       { ad: 'Seviye 3: Alt Sıra Akıcılık', metin: 'memur başvuru belgesini inceleyip bilirkişi cevabını ve çözüm önerisini dosyaya kaydetti' },
     ],
   },
-  ...F_DERSLER.slice(8).map((d) => ({ ...d, id: d.id.replace(/^f-/, 'e-'), duzen: 'e' as const })),
+  ...F_DERSLER.slice(8).map((d) => duzeneUyarla(d, 'e')),
 ];
 
 interface Tus { ch: string; label?: string; p: number; genis?: boolean; }
@@ -532,12 +520,22 @@ const PARMAK: Record<number, string> = {
   1: 'Sol Serçe', 2: 'Sol Yüzük', 3: 'Sol Orta', 4: 'Sol İşaret',
   5: 'Başparmak', 6: 'Sağ İşaret', 7: 'Sağ Orta', 8: 'Sağ Yüzük', 9: 'Sağ Serçe',
 };
+const KLAVYE = { f: KB_F, q: KB_Q, e: KB_E };
+KB_F[0].unshift({ ch: '+', p: 1 });
+KB_Q[0].unshift({ ch: '"', p: 1 });
+// Windows Turkish F and Q use distinct Shift layers. E symbol combinations can vary by driver.
+const SHIFT_TUSU: Partial<Record<KlavyeDuzeni, Record<string, string>>> = {
+  f: { '!': '1', '"': '2', '^': '3', '$': '4', '%': '5', '&': '6', "'": '7', '(': '8', ')': '9', '=': '0', '?': '/', '_': '-', ':': '.', ';': ',' },
+  q: { '!': '1', "'": '2', '^': '3', '+': '4', '%': '5', '&': '6', '/': '7', '(': '8', ')': '9', '=': '0', '?': '*', '_': '-', ':': '.', ';': ',' },
+};
 
 const PROG_KEY = '657:onparmak:ders-ilerleme';
 const ANALIZ_KEY = '657:onparmak:ders-analiz:v1';
 const STATS_KEY = '657:onparmak:metin-istatistik';
 const KLAVYE_API = '/_657-servis/api/klavye-istatistik';
-interface DersKaydi { yildiz: number; enIyiDks: number; dogruluk: number; deneme?: number; sonTarih?: string; }
+interface DersKaydi { yildiz: number; enIyiDks: number; dogruluk: number; deneme?: number; sonTarih?: string; temizSeri?: number; }
+const tekrarGerekir = (kayit: DersKaydi) => kayit.temizSeri === undefined
+  ? kayit.dogruluk < DOGRULUK_HEDEFI || kayit.yildiz < 3 : kayit.temizSeri < TEMIZ_TUR_HEDEFI;
 interface YerelDersSayacKaydi { id: string; gun: string; metinId: string; }
 interface TusIstatistik { dogru: number; hata: number; toplamMs: number; msAdet: number; }
 interface DuzenAnaliz {
@@ -599,11 +597,16 @@ if (root) {
   const elHedef = root.querySelector<HTMLElement>('[data-d-hedef]')!;
   const elGiris = root.querySelector<HTMLInputElement>('[data-d-giris]')!;
   const elIlerleme = root.querySelector<HTMLElement>('[data-d-ilerleme]')!;
+  const elTur = root.querySelector<HTMLElement>('[data-d-tur]')!;
+  const elOdak = root.querySelector<HTMLElement>('[data-d-odak]')!;
   const elDks = root.querySelector<HTMLElement>('[data-d-dks]')!;
   const elDogruluk = root.querySelector<HTMLElement>('[data-d-dogruluk]')!;
   const elHata = root.querySelector<HTMLElement>('[data-d-hata]')!;
   const elSayac = root.querySelector<HTMLElement>('[data-d-sayac]');
   const elIpucu = root.querySelector<HTMLElement>('[data-d-ipucu]')!;
+  const elTusIpucu = root.querySelector<HTMLElement>('[data-d-tus-ipucu]')!;
+  const elElRehberi = root.querySelector<HTMLElement>('[data-d-el-rehberi]')!;
+  const elParmakIsaretleri = [...elElRehberi.querySelectorAll<HTMLElement>('[data-parmak]')];
   const elKb = root.querySelector<HTMLElement>('[data-d-kb]')!;
   const elSonuc = root.querySelector<HTMLElement>('[data-d-sonuc]')!;
   const elSifirla = root.querySelector<HTMLButtonElement>('[data-d-sifirla]')!;
@@ -674,7 +677,7 @@ if (root) {
   function dersKlavyeDurumuUygula(acik: boolean) {
     sanalKlavyeAcik = acik;
     elKb.hidden = !acik;
-    elIpucu.hidden = !acik;
+    elElRehberi.hidden = !acik;
     if (elKbToggle) {
       elKbToggle.setAttribute('aria-pressed', String(acik));
       elKbToggle.textContent = acik ? 'Klavye: Açık' : 'Klavye: Gizli';
@@ -728,42 +731,29 @@ if (root) {
         tuslar: egzersiz.ad, seviyeler: egzersiz.seviyeler.map((seviye) => ({ ...seviye })) });
     }
   }
-  const dersListesiAl = (d: 'f' | 'q' | 'e'): Ders[] => dersler[d];
+  for (const d of ['q', 'e'] as const) dersler[d].push(...ileriDersler(d, dersler[d].length + 1));
+  const dersListesiAl = (d: KlavyeDuzeni): Ders[] => dersler[d];
   let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = dersListesiAl(duzen)[0];
   let aktifSeviyeIdx = 0;
-  function tekrarlaMetin(metin: string, minKelime = 56): string {
-    const kelimeler = metin.trim().split(/\s+/).filter(Boolean);
-    if (kelimeler.length === 0 || kelimeler.length >= minKelime) return metin.trim();
-    const out: string[] = [...kelimeler];
-    let tur = 1;
-    while (out.length < minKelime) {
-      // Her turda hafif kaydırılmış sıra ile kas hafızası tekrarı
-      const kayma = (tur * 3) % kelimeler.length;
-      for (let i = 0; i < kelimeler.length && out.length < minKelime; i++) {
-        out.push(kelimeler[(i + kayma) % kelimeler.length]);
-      }
-      tur++;
-    }
-    return out.join(' ');
-  }
-
-  let aktifMetin = tekrarlaMetin(aktifDers.seviyeler[0].metin);
+  let aktifMetin = '';
+  let ozelPratik = false;
   let konum = 0;
   let hata = 0;
+  const hataliKonumlar = new Set<number>();
   let baslangic = 0;
   let sonVurusMs = 0;
   let seviyeSayildi = false;
 
   function parmakBul(harf: string): number {
-    const kucuk = harf === ' ' ? ' ' : harf.toLocaleLowerCase('tr-TR');
-    const kb = duzen === 'q' ? KB_Q : duzen === 'e' ? KB_E : KB_F;
-    for (const row of kb) {
-      for (const tus of row) {
-        if (tus.ch === kucuk) return tus.p;
-      }
-    }
-    return 0;
+    return tusCoz(harf).tus?.p ?? 0;
+  }
+  function tusCoz(harf: string) {
+    const kucuk = harf.toLocaleLowerCase('tr-TR');
+    const shiftTabani = SHIFT_TUSU[duzen]?.[harf];
+    const tus = KLAVYE[duzen].flat().find((t) => t.ch === (shiftTabani ?? kucuk));
+    const shift = tus && (shiftTabani || kucuk !== harf) ? (tus.p < 5 ? 'sağ' : 'sol') : undefined;
+    return { tus, shift };
   }
 
   function vurusAnalizKaydet(hedefHarf: string, dogruMu: boolean, gecikmeMs: number) {
@@ -955,6 +945,7 @@ if (root) {
       });
       if (!r.ok) return;
       const data = await r.json();
+      if (ozelPratik || mid !== dersMetinKimligi()) return;
       if (data?.secili && Number(data.secili.toplam) >= yerel.toplam) {
         yaz(Number(data.secili.bugun) || 0, Number(data.secili.toplam) || 0);
       }
@@ -1005,22 +996,27 @@ if (root) {
     const tum = ilerlemeOku();
     const yildiz = dogruluk >= 96 && dks >= 25 ? 3 : dogruluk >= 90 ? 2 : 1;
     const eski = tum[key];
+    const oncekiSeri = Math.min(TEMIZ_TUR_HEDEFI, eski?.temizSeri ?? 0);
+    const temizSeri = oncekiSeri === TEMIZ_TUR_HEDEFI || dogruluk >= DOGRULUK_HEDEFI
+      ? Math.min(TEMIZ_TUR_HEDEFI, oncekiSeri + 1) : 0;
     tum[key] = {
       yildiz: Math.max(eski?.yildiz ?? 0, yildiz),
       enIyiDks: Math.max(eski?.enIyiDks ?? 0, dks),
       dogruluk: Math.max(eski?.dogruluk ?? 0, dogruluk),
       deneme: (eski?.deneme ?? 0) + 1,
       sonTarih: new Date().toISOString().slice(0, 10),
+      temizSeri,
     };
     try {
       localStorage.setItem(PROG_KEY, JSON.stringify(tum));
     } catch {
       /* geç */
     }
+    return temizSeri;
   }
 
   function kbCiz() {
-    const rows = duzen === 'q' ? KB_Q : duzen === 'e' ? KB_E : KB_F;
+    const rows = KLAVYE[duzen];
     elKb.innerHTML = '';
     for (const r of rows) {
       const div = document.createElement('div');
@@ -1034,23 +1030,34 @@ if (root) {
       }
       elKb.append(div);
     }
+    const shiftSirasi = document.createElement('div');
+    shiftSirasi.className = 'op-kb__row dr-shift-sirasi';
+    for (const taraf of ['sol', 'sağ']) {
+      const shift = document.createElement('span');
+      shift.className = 'op-kb__key dr-shift';
+      shift.dataset.shift = taraf;
+      shift.textContent = taraf === 'sol' ? 'Sol Shift' : 'Sağ Shift';
+      shiftSirasi.append(shift);
+    }
+    elKb.append(shiftSirasi);
     siradakiVurgula();
   }
 
   function siradakiVurgula() {
-    elKb.querySelectorAll('.is-next').forEach((e) => e.classList.remove('is-next'));
+    elKb.querySelectorAll('.is-next, .is-modifier').forEach((e) => e.classList.remove('is-next', 'is-modifier'));
     const ch = aktifMetin[konum];
+    elParmakIsaretleri.forEach((isaret) => isaret.classList.remove('is-aktif', 'is-yardimci'));
+    elElRehberi.hidden = !ch || !sanalKlavyeAcik;
     if (!ch) return;
-    const low = ch.toLocaleLowerCase('tr-TR');
-    const el = elKb.querySelector<HTMLElement>(`.op-kb__key[data-key="${CSS.escape(low)}"]`);
-    if (el) el.classList.add('is-next');
-    const rows = duzen === 'q' ? KB_Q : duzen === 'e' ? KB_E : KB_F;
-    const t = rows.flat().find((x) => x.ch === low);
-    if (t) {
-      elIpucu.textContent = `Sıradaki tuş: "${ch === ' ' ? 'BOŞLUK' : ch}" · Parmak: ${PARMAK[t.p]}`;
-    } else {
-      elIpucu.textContent = `Sıradaki karakter: "${ch}"`;
-    }
+    const { tus, shift } = tusCoz(ch);
+    if (tus) elKb.querySelector(`.op-kb__key[data-key="${CSS.escape(tus.ch)}"]`)?.classList.add('is-next');
+    if (shift) elKb.querySelector(`[data-shift="${shift}"]`)?.classList.add('is-modifier');
+    elParmakIsaretleri.forEach((isaret) => {
+      if (Number(isaret.dataset.parmak) === tus?.p) isaret.classList.add('is-aktif');
+      if (Number(isaret.dataset.parmak) === (shift === 'sol' ? 1 : shift === 'sağ' ? 9 : 0)) isaret.classList.add('is-yardimci');
+    });
+    elTusIpucu.textContent = ch === ' ' ? 'Boşluk' : ch;
+    elIpucu.textContent = tus ? `Parmak: ${PARMAK[tus.p]}${shift ? ` + ${shift} Shift` : ''}` : 'Bu işaretin konumu klavye düzenine göre değişebilir.';
   }
 
   function hedefCiz() {
@@ -1065,6 +1072,7 @@ if (root) {
     elHedef.replaceChildren(frag);
     const oran = aktifMetin.length ? Math.round((konum / aktifMetin.length) * 100) : 0;
     elIlerleme.style.width = `${oran}%`;
+    elIlerleme.parentElement?.setAttribute('aria-valuenow', String(oran));
   }
 
   function dersOzetiHesapla(d: Ders, prog: Record<string, DersKaydi>) {
@@ -1074,7 +1082,7 @@ if (root) {
     const ortDks = tamam ? Math.round(kayitlar.reduce((s, k) => s + (k.enIyiDks || 0), 0) / tamam) : 0;
     const ortDogruluk = tamam ? Math.round(kayitlar.reduce((s, k) => s + (k.dogruluk || 0), 0) / tamam) : 0;
     const tamBitti = tamam === d.seviyeler.length;
-    const zayif = kayitlar.some((k) => k.dogruluk < 95 || k.yildiz < 3);
+    const zayif = kayitlar.some(tekrarGerekir);
     const durum: 'tamam' | 'zayif' | 'devam' | 'yeni' =
       tamBitti && !zayif ? 'tamam' : tamBitti && zayif ? 'zayif' : tamam > 0 ? 'devam' : 'yeni';
     return { tamam, toplamYildiz, ortDks, ortDogruluk, tamBitti, zayif, durum };
@@ -1086,6 +1094,8 @@ if (root) {
     );
     const tamamSeviye = kayitliSeviyeler.filter((x) => Boolean(x.k));
     const tamamDers = liste.filter((d) => d.seviyeler.every((_, idx) => Boolean(prog[seviyeAnahtari(d, idx)]))).length;
+    const ileriBaslangic = liste.findIndex((d) => dersAsamasi(d) === 'İleri');
+    const uygulamaBaslangic = liste.findIndex((d) => dersAsamasi(d) === 'Uygulama');
     const toplamYildiz = tamamSeviye.reduce((s, x) => s + (x.k?.yildiz ?? 0), 0);
     const ortDks = tamamSeviye.length
       ? Math.round(tamamSeviye.reduce((s, x) => s + (x.k?.enIyiDks ?? 0), 0) / tamamSeviye.length)
@@ -1096,36 +1106,32 @@ if (root) {
 
     let duzey = 'Başlangıç · Ders 1 Önerilir';
     let neden = 'Henüz tamamlanmış seviye yok; Ders 1 (Temel Sıra Tuşları) ile başlamanız önerilir.';
-    if (tamamDers >= 25 && ortDks >= 45 && ortDogruluk >= 95) {
+    if (tamamDers === liste.length && ortDks >= 45 && ortDogruluk >= 95) {
       duzey = 'Sınav Hazır · 3 Dk Resmî Prova';
       neden = `${tamamDers}/${liste.length} ders, ortalama ${ortDks} DKS ve %${ortDogruluk} doğrulukla 3 dakikalık resmî sınav moduna hazırsınız.`;
-    } else if (tamamDers >= 18 && ortDogruluk >= 92) {
+    } else if (tamamDers >= ileriBaslangic && ortDogruluk >= 92) {
       duzey = 'İleri Düzey · Hız & Kâtiplik Kalıpları';
-      neden = `Ortalama ${ortDks} DKS (%${ortDogruluk} doğruluk). Ders 19–30 arası kâtiplik kalıpları ve dayanıklılık derslerine odaklanın.`;
-    } else if (tamamDers >= 10) {
+      neden = `Ortalama ${ortDks} DKS (%${ortDogruluk} doğruluk). İleri gruptaki geçiş ve dayanıklılık derslerine odaklanın.`;
+    } else if (tamamDers >= uygulamaBaslangic) {
       duzey = 'Orta Düzey · Büyük Harf & Noktalama';
-      neden = `${tamamDers} ders tamamlandı (ort. ${ortDks} DKS, %${ortDogruluk}). Ders 12–18 arasındaki büyük harf, noktalama ve sık kelimeler önerilir.`;
+      neden = `${tamamDers} ders tamamlandı (ort. ${ortDks} DKS, %${ortDogruluk}). Büyük harf, noktalama ve akıcı kelime çalışın.`;
     } else if (tamamSeviye.length > 0 && ortDogruluk < 93) {
       duzey = 'Doğruluk Odaklı Tekrar';
       neden = `Ortalama doğruluk %${ortDogruluk}; hızdan önce doğruluğu %95 üzerine çıkarmak için zayıf seviyeleri tekrar etmeniz önerilir.`;
     } else if (tamamSeviye.length > 0) {
       duzey = 'Temel Gelişim · Üst ve Alt Sıra Geçişi';
-      neden = `${tamamSeviye.length}/${liste.length * 3} seviye tamamlandı (ort. ${ortDks} DKS, %${ortDogruluk}). Eksik derslerle devam edebilirsiniz.`;
+      neden = `${tamamSeviye.length}/${kayitliSeviyeler.length} seviye tamamlandı (ort. ${ortDks} DKS, %${ortDogruluk}). Eksik derslerle devam edebilirsiniz.`;
     }
 
     if (elOzetTamamDers) elOzetTamamDers.textContent = `${tamamDers} / ${liste.length}`;
-    if (elOzetTamamSeviye) elOzetTamamSeviye.textContent = `${tamamSeviye.length} / ${liste.length * 3}`;
+    if (elOzetTamamSeviye) elOzetTamamSeviye.textContent = `${tamamSeviye.length} / ${kayitliSeviyeler.length}`;
     if (elOzetOrtDks) elOzetOrtDks.textContent = tamamSeviye.length ? `${ortDks} DKS` : '—';
     if (elOzetOrtDogruluk) elOzetOrtDogruluk.textContent = tamamSeviye.length ? `%${ortDogruluk}` : '—';
-    if (elOzetToplamYildiz) elOzetToplamYildiz.textContent = `${toplamYildiz} / ${liste.length * 9} ★`;
+    if (elOzetToplamYildiz) elOzetToplamYildiz.textContent = `${toplamYildiz} / ${kayitliSeviyeler.length * 3} ★`;
     if (elDuzeyEtiket) elDuzeyEtiket.textContent = duzey;
     if (elOneriNeden) elOneriNeden.textContent = neden;
 
-    const zayifHedef = kayitliSeviyeler.find((x) => !x.k || x.k.dogruluk < 95 || x.k.yildiz < 3);
-    if (elZayifTekrarBtn) {
-      elZayifTekrarBtn.hidden = !tamamSeviye.some((x) => (x.k?.dogruluk ?? 100) < 95 || (x.k?.yildiz ?? 3) < 3) && tamamDers === liste.length;
-      elZayifTekrarBtn.hidden = !zayifHedef || tamamSeviye.length === 0;
-    }
+    if (elZayifTekrarBtn) elZayifTekrarBtn.hidden = !tamamSeviye.some(({ k }) => k && tekrarGerekir(k));
   }
 
   function seviyeleriCiz() {
@@ -1135,11 +1141,12 @@ if (root) {
       const k = prog[seviyeAnahtari(aktifDers, idx)];
       const btn = document.createElement('button');
       btn.type = 'button';
-      const tekrar = Boolean(k && (k.dogruluk < 95 || k.yildiz < 3));
+      const tekrar = Boolean(k && tekrarGerekir(k));
       btn.className = `dr-sev${k ? (tekrar ? ' is-retry' : ' is-done') : ''}`;
       btn.setAttribute('aria-pressed', String(idx === aktifSeviyeIdx));
       btn.title = s.ad + (k ? ` · ${k.enIyiDks} DKS · %${k.dogruluk}` : '');
-      btn.textContent = `Seviye ${idx + 1}${k ? ' ✓' : ''}`;
+      btn.textContent = `Seviye ${idx + 1}${k ? (tekrar ? ' ↻' : ' ✓') : ''}`;
+      btn.setAttribute('aria-label', `Seviye ${idx + 1}${k ? (tekrar ? ', tekrar önerilir' : ', pekişti') : ''}`);
       btn.addEventListener('click', () => {
         aktifSeviyeIdx = idx;
         seviyeYukle();
@@ -1157,6 +1164,7 @@ if (root) {
     }
     const sorgu = (elDersAra?.value || '').trim().toLocaleLowerCase('tr-TR');
     elListe.innerHTML = '';
+    const tumDersler = new Map<string, HTMLElement>();
     liste.forEach((d, idx) => {
       const oz = dersOzetiHesapla(d, prog);
       if (aktifFiltre === 'tamam' && !oz.tamBitti) return;
@@ -1172,26 +1180,47 @@ if (root) {
       const kisaAd = d.baslik.replace(/^Ders\s+\d+:\s*/i, '');
       const durumIkon = oz.durum === 'tamam' ? '✓' : oz.durum === 'zayif' ? '↻' : oz.durum === 'devam' ? `${oz.tamam}/${d.seviyeler.length}` : '›';
       btn.title = `${d.baslik} · Tuşlar: ${d.tuslar}`;
+      btn.setAttribute('aria-current', d.id === aktifDers.id ? 'true' : 'false');
       btn.innerHTML = `<span class="dr-item__no" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span><span class="dr-item__ad"><span class="visually-hidden">Ders ${idx + 1}: </span>${kisaAd}</span><span class="dr-item__durum">${durumIkon}</span>`;
       btn.addEventListener('click', () => dersSec(d));
-      elListe.append(btn);
+      const asama = dersAsamasi(d);
+      if (!tumDersler.has(asama)) {
+        const grup = document.createElement('section');
+        const baslik = document.createElement('h3');
+        baslik.className = 'dr-asama';
+        baslik.textContent = asama;
+        grup.append(baslik);
+        tumDersler.set(asama, grup);
+      }
+      tumDersler.get(asama)!.append(btn);
     });
+    for (const asama of ['Temel', 'Uygulama', 'İleri']) {
+      const grup = tumDersler.get(asama);
+      if (grup) elListe.append(grup);
+    }
     if (!elListe.children.length) {
       elListe.innerHTML = '<p class="dr-aciklama" style="padding:12px;">Bu filtrede ders bulunmuyor.</p>';
     }
   }
 
-  function seviyeYukle() {
+  function seviyeYukle(odakla = true) {
     dersSaatDurdur();
     const sev = aktifDers.seviyeler[aktifSeviyeIdx] ?? aktifDers.seviyeler[0];
-    aktifMetin = tekrarlaMetin(sev.metin);
+    const kayit = ilerlemeOku()[seviyeAnahtari(aktifDers, aktifSeviyeIdx)];
+    const tur = dersTuru(aktifDers, aktifSeviyeIdx, kayit?.deneme ?? 0);
+    aktifMetin = tur.metin;
+    ozelPratik = false;
     konum = 0;
     hata = 0;
+    hataliKonumlar.clear();
     baslangic = 0;
     sonVurusMs = 0;
     seviyeSayildi = false;
-    elBaslik.textContent = `${aktifDers.baslik} — ${sev.ad}`;
-    elAciklama.textContent = `${aktifDers.aciklama} Bu seviye için doğruluk hedefi %95.`;
+    const seviyeAdi = tur.odak.length ? sev.ad.replace(/\s+\([^)]*\)$/, '') : sev.ad;
+    elBaslik.textContent = `${aktifDers.baslik} — ${seviyeAdi}`;
+    elAciklama.textContent = aktifDers.aciklama;
+    elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.length} vuruş · Pekiştirme ${kayit?.temizSeri ?? 0}/${TEMIZ_TUR_HEDEFI}`;
+    elOdak.textContent = tur.odak.length ? `Odak ${tur.odak.join(' · ')}. ${tur.yonerge}` : tur.yonerge;
     elDks.textContent = '0';
     elDogruluk.textContent = '%100';
     elHata.textContent = '0';
@@ -1202,24 +1231,26 @@ if (root) {
     hedefCiz();
     siradakiVurgula();
     void dersSayaciniGuncelle();
-    elGiris.focus();
+    if (odakla) elGiris.focus();
   }
 
-  function dersSec(d: Ders) {
+  function dersSec(d: Ders, odakla = true) {
     aktifDers = d;
     aktifSeviyeIdx = 0;
     listeCiz();
-    seviyeYukle();
+    seviyeYukle(odakla);
   }
 
-  elGiris.addEventListener('input', () => {
-    const val = elGiris.value;
+  function vurusIsle() {
+    const val = elGiris.value.normalize('NFC');
     if (!val) return;
-    if (!seviyeSayildi) void dersBaslangicSayaciKaydet();
-    const son = val[val.length - 1];
     elGiris.value = '';
+    if (elGiris.disabled || [...val].length !== 1) return;
+    if (!ozelPratik && !seviyeSayildi) void dersBaslangicSayaciKaydet();
+    const son = val;
+    const { tus } = tusCoz(son);
     const basilanTus = elKb.querySelector<HTMLElement>(
-      `.op-kb__key[data-key="${CSS.escape(son === ' ' ? ' ' : son.toLocaleLowerCase('tr-TR'))}"]`
+      `.op-kb__key[data-key="${CSS.escape(tus?.ch ?? son)}"]`
     );
     if (basilanTus) {
       basilanTus.classList.add('is-pressed');
@@ -1240,6 +1271,7 @@ if (root) {
       dersTusSesiCal(true);
     } else {
       vurusAnalizKaydet(beklenen, false, gecikmeMs);
+      hataliKonumlar.add(konum);
       hata++;
       dersTusSesiCal(false);
       elHedef.classList.add('is-shake');
@@ -1247,7 +1279,7 @@ if (root) {
     }
     const gecenDk = Math.max((performance.now() - baslangic) / 60000, 1 / 60);
     const dks = Math.round(konum / 5 / gecenDk);
-    const dogruluk = Math.max(0, Math.round((konum / Math.max(1, konum + hata)) * 100));
+    const dogruluk = Math.floor((konum / Math.max(1, konum + hata)) * 100);
     elDks.textContent = String(dks);
     elDogruluk.textContent = `%${dogruluk}`;
     elHata.textContent = String(hata);
@@ -1258,29 +1290,70 @@ if (root) {
     if (konum >= aktifMetin.length) {
       dersSaatDurdur();
       elGiris.disabled = true;
-      ilerlemeKaydet(seviyeAnahtari(aktifDers, aktifSeviyeIdx), dks, dogruluk);
+      const temizSeri = ozelPratik ? 0 : ilerlemeKaydet(seviyeAnahtari(aktifDers, aktifSeviyeIdx), dks, dogruluk);
       const aDepo = analizOku();
       aDepo[duzen].oturumSayisi += 1;
       aDepo[duzen].enYuksekDks = Math.max(aDepo[duzen].enYuksekDks, dks);
       analizYaz(aDepo);
       analizCiz();
+      try {
+        const detay: { hedef: string; yazilan: string; durum: string }[] = [];
+        const hataliKelimeler: { beklenen: string; yazilan: string }[] = [];
+        const re = /\S+/g;
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(aktifMetin)) !== null) {
+          const w = match[0];
+          const wEnd = match.index + w.length;
+          let bad = false;
+          for (let idx = match.index; idx < wEnd; idx++) {
+            if (hataliKonumlar.has(idx)) { bad = true; break; }
+          }
+          detay.push({ hedef: w, yazilan: bad ? '' : w, durum: bad ? 'yanlis' : 'dogru' });
+          if (bad && hataliKelimeler.length < 40) hataliKelimeler.push({ beklenen: w, yazilan: '(ders hatası)' });
+        }
+        hataliCalismaKaydet(localStorage, detay, undefined, duzen);
+        const gecmis = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
+        gecmis.unshift({
+          tarih: new Date().toISOString(),
+          grup: `Dersler (${duzen.toUpperCase()})`,
+          metin: `${aktifDers.baslik} · ${aktifDers.seviyeler[aktifSeviyeIdx]?.ad ?? ''}`,
+          sure: Math.max(1, Math.round((performance.now() - baslangic) / 1000)),
+          net: Math.max(0, Math.round(konum / 5) - hata),
+          dogru: Math.max(0, Math.round(konum / 5) - hata),
+          hatali: hata,
+          atlanan: 0,
+          dks,
+          dogruluk,
+          basarili: dogruluk >= DOGRULUK_HEDEFI,
+          klavye: duzen,
+          stil: 'klasik',
+          tur: 'ders',
+          imla: 'imlasiz',
+          hataliKelimeler,
+        });
+        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(gecmis.slice(0, 200)));
+      } catch {}
       const yildiz = dogruluk >= 96 && dks >= 25 ? 3 : dogruluk >= 90 ? 2 : 1;
       const sonrakiVar = aktifSeviyeIdx + 1 < aktifDers.seviyeler.length;
       const siraliDersler = dersListesiAl(duzen);
       const sonrakiDers = siraliDersler[siraliDersler.indexOf(aktifDers) + 1];
-      const hedefeUlasti = dogruluk >= 95;
+      const hedefeUlasti = dogruluk >= DOGRULUK_HEDEFI;
+      const pekisti = temizSeri === TEMIZ_TUR_HEDEFI;
+      const sonucNotu = ozelPratik ? 'Zayıf tuş oturumu analizine eklendi.' : pekisti ? 'Seviye pekişti.' : hedefeUlasti
+        ? `Bir tur daha %${DOGRULUK_HEDEFI} doğruluğa ulaş.` : `Pekiştirme için %${DOGRULUK_HEDEFI} doğrulukla tekrar yaz.`;
+      if (!ozelPratik) elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.length} vuruş · Pekiştirme ${temizSeri}/${TEMIZ_TUR_HEDEFI}`;
       elSonuc.innerHTML = `
-        <div role="status"><strong>Seviye tamamlandı ${'★'.repeat(yildiz)}${'☆'.repeat(3 - yildiz)}</strong>
+        <div role="status"><strong>${ozelPratik ? 'Özel pratik tamamlandı' : 'Tur tamamlandı'} ${'★'.repeat(yildiz)}${'☆'.repeat(3 - yildiz)}</strong>
           · ${dks} DKS · %${dogruluk} doğruluk · ${hata} hata
-          <p>${hedefeUlasti ? 'Doğruluk hedefine ulaştın.' : 'Bu seviyeyi bir kez daha, hatalı tuşlara odaklanarak yaz.'}</p>
+          <p>${sonucNotu}</p>
         </div>
         <div class="dr-sonuc-eylemler">
-          <button type="button" class="op-kb-btn" data-d-tekrar>Seviyeyi Tekrarla</button>
-          ${sonrakiVar || sonrakiDers ? `<button type="button" class="op-btn-primary" data-d-sonraki>${sonrakiVar ? 'Sonraki Seviye' : 'Sonraki Ders'}</button>` : ''}
+          <button type="button" class="${pekisti ? 'op-kb-btn' : 'op-btn-primary'}" data-d-tekrar>${ozelPratik ? 'Derse Dön' : 'Turu Tekrarla'}</button>
+          ${!ozelPratik && (sonrakiVar || sonrakiDers) ? `<button type="button" class="${pekisti ? 'op-btn-primary' : 'op-kb-btn'}" data-d-sonraki>${sonrakiVar ? 'Sonraki Seviye' : 'Sonraki Ders'}</button>` : ''}
         </div>`;
       elSonuc.hidden = false;
       const tekrar = elSonuc.querySelector<HTMLButtonElement>('[data-d-tekrar]');
-      tekrar?.addEventListener('click', seviyeYukle);
+      tekrar?.addEventListener('click', () => seviyeYukle());
       const sonraki = elSonuc.querySelector<HTMLButtonElement>('[data-d-sonraki]');
       sonraki?.addEventListener('click', () => {
         if (sonrakiVar) {
@@ -1288,11 +1361,15 @@ if (root) {
           seviyeYukle();
         } else if (sonrakiDers) dersSec(sonrakiDers);
       });
-      (hedefeUlasti && sonraki ? sonraki : tekrar)?.focus();
+      (pekisti && sonraki ? sonraki : tekrar)?.focus();
       listeCiz();
       seviyeleriCiz();
     }
+  }
+  elGiris.addEventListener('input', (olay) => {
+    if (!(olay as InputEvent).isComposing) vurusIsle();
   });
+  elGiris.addEventListener('compositionend', vurusIsle);
 
   elDuzenBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -1340,7 +1417,7 @@ if (root) {
       .map(([ch]) => ch);
     if (!zayiflar.length) return;
     const bloklar: string[] = [];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 10; i++) {
       let k = '';
       for (let j = 0; j < 4; j++) {
         k += zayiflar[(i + j * 2) % zayiflar.length];
@@ -1348,14 +1425,19 @@ if (root) {
       bloklar.push(k);
     }
     dersSaatDurdur();
+    ozelPratik = true;
     aktifMetin = bloklar.join(' ');
     konum = 0;
     hata = 0;
+    hataliKonumlar.clear();
     baslangic = 0;
     sonVurusMs = 0;
     seviyeSayildi = false;
     elBaslik.textContent = `Özel Zayıf Tuş Pratiği (${zayiflar.map((c) => c.toLocaleUpperCase('tr-TR')).join(', ')})`;
     elAciklama.textContent = 'En çok hata yaptığınız veya en yavaş bastığınız tuşlardan otomatik üretilen özel hız alıştırması.';
+    elTur.textContent = `Özel pratik · ${aktifMetin.length} vuruş`;
+    elOdak.textContent = `Odak ${zayiflar.map((harf) => harf === ' ' ? 'boşluk' : harf).join(' · ')}`;
+    if (elSayac) elSayac.textContent = 'Özel pratik';
     elDks.textContent = '0';
     elDogruluk.textContent = '%100';
     elHata.textContent = '0';
@@ -1383,7 +1465,7 @@ if (root) {
     for (const d of liste) {
       for (let sIdx = 0; sIdx < d.seviyeler.length; sIdx++) {
         const k = prog[seviyeAnahtari(d, sIdx)];
-        const uygun = yalnizZayif ? Boolean(k && (k.dogruluk < 95 || k.yildiz < 3)) || !k : !k;
+        const uygun = yalnizZayif ? Boolean(k && tekrarGerekir(k)) : !k || k.temizSeri === 1;
         if (uygun) {
           aktifDers = d;
           aktifSeviyeIdx = sIdx;
@@ -1399,6 +1481,6 @@ if (root) {
   elZayifTekrarBtn?.addEventListener('click', () => eksikDerseGit(true));
 
   kbCiz();
-  dersSec(dersListesiAl(duzen)[0]);
+  dersSec(dersListesiAl(duzen)[0], false);
   analizCiz();
 }

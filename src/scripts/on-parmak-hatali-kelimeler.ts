@@ -4,6 +4,7 @@ import {
   hataliKelimeDepoYaz,
   type HataliKelimeDepo,
 } from '../lib/klavye-hatali-kelimeler';
+import { zayifTuslarV2Oku } from '../lib/onparmak-depo';
 
 const root = document.querySelector<HTMLElement>('[data-op-hk-root]');
 if (root) {
@@ -49,10 +50,21 @@ if (root) {
 
     const toplamAktif = Object.keys(depo.aktif).length;
     const toplamHata = Object.values(depo.aktif).reduce((s, k) => s + k.hataSayisi, 0);
+    const zayifBirlesik: Record<string, number> = {};
+    for (const kb of ['f', 'q', 'e'] as const) {
+      for (const [tus, sayi] of Object.entries(zayifTuslarV2Oku(localStorage, kb))) {
+        zayifBirlesik[tus] = (zayifBirlesik[tus] || 0) + sayi;
+      }
+    }
+    const zayifTop = Object.entries(zayifBirlesik).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    const zayifHtml = zayifTop.length
+      ? `<div class="hk-stat" style="grid-column:1/-1"><small>En Çok Hata Yapılan Tuşlar (Tüm Modlar)</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${zayifTop.map(([t, n]) => `<span class="hk-usta-chip">${esc(t.toLocaleUpperCase('tr-TR'))} · ${n}</span>`).join('')}</div></div>`
+      : '';
     elOzet.innerHTML = `
       <div class="hk-stat"><small>Aktif Hatalı Kelime</small><strong>${toplamAktif}</strong></div>
       <div class="hk-stat"><small>Toplam Hata Kaydı</small><strong>${toplamHata}</strong></div>
-      <div class="hk-stat"><small>Ustalaşılan (%95+)</small><strong>${depo.ustalasilanlar.length}</strong></div>`;
+      <div class="hk-stat"><small>Ustalaşılan (%95+)</small><strong>${depo.ustalasilanlar.length}</strong></div>
+      ${zayifHtml}`;
 
     elAktifAdet.textContent = `${aktifler.length} kelime`;
     if (elCalis) elCalis.hidden = toplamAktif === 0;
@@ -66,7 +78,7 @@ if (root) {
           const oran = k.tekrarToplam > 0 ? Math.round((k.tekrarDogru / k.tekrarToplam) * 100) : 0;
           const benzer = sozluk.length ? benzerKelimeleriBul(k.kelime, sozluk, 0.6, 8) : [];
           const tarih = k.sonHata
-            ? new Date(k.sonHata).toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' })
+            ? new Date(k.sonHata).toLocaleDateString('en-GB', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric' })
             : '';
           return `<article class="hk-kart">
             <div class="hk-kart__ust">

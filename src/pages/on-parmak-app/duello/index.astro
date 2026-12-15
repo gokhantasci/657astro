@@ -523,6 +523,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </style>
 
 <script>
+  import { hataliCalismaKaydet } from '../../../lib/klavye-hatali-kelimeler';
+
   const AVATARS = [
     '👨🏻‍💼', '👩🏻‍💼', '👨🏽‍💻', '👩🏼‍💻', '🧑🏻‍⚖️', '👩🏻‍⚖️', '🧔🏻', '👩🏻',
     '👨🏼‍🎓', '👩🏽‍🎓', '👮🏻‍♂️', '👮🏻‍♀️', '🧑🏻‍🏫', '👩🏻‍🏫', '👴🏻', '👵🏻',
@@ -1344,15 +1346,32 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const expWords = String(room.text || '').trim().split(/\s+/).filter(Boolean);
     const gotWords = typed ? typed.split(/\s+/).filter(Boolean) : [];
     const hataliKelimeler: { beklenen: string; yazilan: string }[] = [];
+    const detay: { hedef: string; yazilan: string; durum: string }[] = [];
+    const tusSayac = new Map<string, number>();
     let dogruKelime = 0;
     for (let i = 0; i < gotWords.length; i++) {
       const bek = expWords[i] || '';
       const yaz = gotWords[i];
-      if (bek && yaz === bek) dogruKelime++;
-      else if (bek && hataliKelimeler.length < 40) hataliKelimeler.push({ beklenen: bek, yazilan: yaz });
+      if (bek && yaz === bek) {
+        dogruKelime++;
+        detay.push({ hedef: bek, yazilan: yaz, durum: 'dogru' });
+      } else if (bek) {
+        if (hataliKelimeler.length < 40) hataliKelimeler.push({ beklenen: bek, yazilan: yaz });
+        detay.push({ hedef: bek, yazilan: yaz, durum: 'yanlis' });
+        for (let c = 0; c < bek.length; c++) {
+          if (yaz[c] !== bek[c]) {
+            const ch = bek[c].toLocaleLowerCase('tr-TR');
+            if (/^[a-zçğıöşü]$/.test(ch)) tusSayac.set(ch, (tusSayac.get(ch) || 0) + 1);
+          }
+        }
+      }
     }
     const kbRaw = String(room.layout || 'f').toLowerCase();
-    const klavye = (kbRaw === 'q' || kbRaw === 'e') ? kbRaw : 'f';
+    const klavye: 'f' | 'q' | 'e' = (kbRaw === 'q' || kbRaw === 'e') ? kbRaw : 'f';
+    try {
+      const zayif = [...tusSayac.entries()].map(([tus, hata]) => ({ tus, hata }));
+      hataliCalismaKaydet(localStorage, detay, zayif, klavye);
+    } catch {}
     const record = {
       tarih: new Date().toISOString(),
       grup: 'Canlı Düello',
