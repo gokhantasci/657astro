@@ -8,7 +8,7 @@ import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import mufredat from '../data/gys-mufredat.json';
 import { gysKanunlar, kanunKisa } from '../lib/gys-yayin';
 import { KITAP_FONTLARI, surelerTariheGore } from '../lib/gys-belge-uretici';
-import { resmiDenemePlani, type GysAgacDugum, type GysMevzuatKapsami, type GysSoru } from '../lib/gys-motor';
+import { resmiDenemeyeUygun, resmiDenemePlani, type GysAgacDugum, type GysMevzuatKapsami, type GysSoru } from '../lib/gys-motor';
 
 interface Props {
   dugumId: string;
@@ -50,12 +50,12 @@ const paketVerisi = {
   kapak,
   dersler,
 };
-const n = sorular.length;
+const kitapcikAdedi = new Set(sorular.filter((soru) => !soru.pasif && resmiDenemeyeUygun(soru)).map((soru) => soru.id)).size;
 // Resmî soru sayısı (sınavda ya da kategoride) seçeneklere eklenir ve varsayılan olur.
-const resmiAdet = sinavSoruSayisi && sinavSoruSayisi < n ? sinavSoruSayisi : undefined;
+const resmiAdet = sinavSoruSayisi && sinavSoruSayisi <= kitapcikAdedi ? sinavSoruSayisi : undefined;
 const tamIlanPlani = denemeDugumu ? resmiDenemePlani(denemeDugumu, sorular).tam : false;
-const adetSecenekleri = [...new Set([...(resmiAdet ? [resmiAdet] : []), 10, 20, 40, 80])].filter((x) => x < n).sort((a, b) => a - b);
-const varsayilanAdet = resmiAdet ?? (n > 20 ? 20 : n);
+const adetSecenekleri = [...new Set([...(resmiAdet ? [resmiAdet] : []), 10, 20, 40, 80])].filter((x) => x < kitapcikAdedi).sort((a, b) => a - b);
+const varsayilanAdet = resmiAdet ?? Math.min(20, kitapcikAdedi);
 const ilanSureAdedi = surelerTariheGore(paketVerisi.sureler).length;
 const belgeler = [
   { id: 'mevzuat', ad: 'Kapsamdaki mevzuat', ek: `${paketVerisi.mevzuatlar.length} mevzuat`, var: !genelKonu && paketVerisi.mevzuatlar.length > 0 },
@@ -65,7 +65,7 @@ const belgeler = [
   { id: 'kartlar-indir', ad: 'Hatırlatma kartları', ek: `${paketVerisi.kartlar.length} kart`, var: paketVerisi.kartlar.length > 0 },
 ].filter((b) => b.var);
 const kartVar = paketVerisi.kartlar.length > 0;
-const ozet = [n > 0 && 'deneme kitapçığı', ...belgeler.map((b) => b.ad.toLocaleLowerCase('tr-TR'))].filter(Boolean) as string[];
+const ozet = [kitapcikAdedi > 0 && 'deneme kitapçığı', ...belgeler.map((b) => b.ad.toLocaleLowerCase('tr-TR'))].filter(Boolean) as string[];
 const baslikId = `araclar-${dugumId}`;
 ---
 
@@ -94,13 +94,13 @@ const baslikId = `araclar-${dugumId}`;
     <header class="gys-kaynak-modal__ust">
       <div>
         <h2 id={baslikId}>Kategoriye Özel İndirilebilir Kaynaklar ve PDF Araçları</h2>
-        <p>{yol} · <span class="num">{n.toLocaleString('tr-TR')}</span> soru · 20.08.2025 PGM sürümü</p>
+        <p>{yol} · <span class="num">{sorular.length.toLocaleString('tr-TR')}</span> soru · 20.08.2025 PGM sürümü</p>
       </div>
       <button type="button" class="gys-kaynak-modal__kapat" data-gys-kaynak-kapat aria-label="Kapat">×</button>
     </header>
 
     <div class="gys-kaynak-modal__govde">
-      {n > 0 && (
+      {kitapcikAdedi > 0 && (
         <section class="gys-kaynak-blok" aria-labelledby={`${baslikId}-deneme`}>
           <h3 id={`${baslikId}-deneme`}>Deneme kitapçığı</h3>
           <p class="gys-kaynak-blok__not">Sınav kitapçığı düzeninde kapak, iki sütunlu sorular ve son sayfada cevap anahtarı.</p>
@@ -112,7 +112,7 @@ const baslikId = `araclar-${dugumId}`;
                 {adetSecenekleri.map((x) => (
                   <label><input type="radio" name={`deneme-adet-${dugumId}`} value={x} checked={x === varsayilanAdet} /><span><span class="num">{x}</span>{x === resmiAdet && (tamIlanPlani ? ' · sınavdaki gibi' : ' · konu pratiği')}</span></label>
                 ))}
-                <label><input type="radio" name={`deneme-adet-${dugumId}`} value={n} checked={varsayilanAdet === n} /><span>Tümü (<span class="num">{n}</span>)</span></label>
+                <label><input type="radio" name={`deneme-adet-${dugumId}`} value={kitapcikAdedi} checked={varsayilanAdet === kitapcikAdedi} /><span>Tümü (<span class="num">{kitapcikAdedi}</span>)</span></label>
               </div>
               <label>Veya kendi soru sayınızı girin <input type="number" name="kitapcik-adet" min="1" step="1" inputmode="numeric" /></label>
             </fieldset>

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import agac from '../src/data/gys-agac.json' with { type: 'json' };
 import konular from '../src/data/gys-konular.json' with { type: 'json' };
-import { dugumBolumleri, dugumSorulari, konuSorulariniBul, soruyuHazirla, type GysSoru } from '../src/lib/gys-motor';
+import { dugumBolumleri, dugumSorulari, konuSorulariniBul, resmiDenemeyeUygun, soruyuHazirla, type GysSoru } from '../src/lib/gys-motor';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -85,10 +85,19 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     await expect(page.locator('[data-gys-kart-liste]')).toContainText('Hasan Abim Elma Sever');
     await expect(page.locator('[data-gys-kart-liste]')).toContainText('H: Havza Genelgesi → A: Amasya Genelgesi → E: Erzurum Kongresi → S: Sivas Kongresi');
 
-    // "Tümü" seçilince kategorideki bütün sorular bir kez kullanılır
-    const havuzSayi = (JSON.parse((await page.locator('[data-gys-araclar]').getAttribute('data-gys-soru-kimlikleri')) ?? '[]') as string[]).length;
+    // "Tümü" kitapçığa uygun kategori sorularını birer kez kullanır.
+    const kategoriKimlikleri = new Set<string>(JSON.parse((await page.locator('[data-gys-araclar]').getAttribute('data-gys-soru-kimlikleri')) ?? '[]'));
+    const havuzSayi = new Set(TUM_SORULAR.filter((soru) => kategoriKimlikleri.has(soru.id) &&
+      !soru.pasif && resmiDenemeyeUygun(soru)).map((soru) => soru.id)).size;
+    expect(havuzSayi).toBeGreaterThan(0);
     await page.locator('[data-gys-deneme-ac]').click();
-    await page.locator('[data-gys-deneme-form] label', { hasText: 'Tümü' }).click();
+    const form = page.locator('[data-gys-deneme-form]');
+    const tumuEtiketi = form.locator('label').filter({ hasText: 'Tümü' });
+    await expect(tumuEtiketi).toContainText(String(havuzSayi));
+    await tumuEtiketi.click();
+    const tumu = form.getByRole('radio', { name: /Tümü/ });
+    await expect(tumu).toBeChecked();
+    await expect(tumu).toHaveValue(String(havuzSayi));
     await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
     await expect(page.locator('[data-gys-belge-bilgi]')).toContainText(`${havuzSayi} soruluk deneme kitapçığı`);
     const tumuSrc = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;

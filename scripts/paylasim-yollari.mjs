@@ -201,6 +201,19 @@ export function paylasimPlugin() {
     },
     configurePreviewServer(server) {
       devMiddlewareKur(server);
+      // Üretim GYS bağlantıları alt alan adında kökten açılır. Önizlemede
+      // GYS sayfasından gelen bu gezinmeleri derlenmiş uygulama köküne al.
+      server.middlewares.use((req, res, next) => {
+        if (!['GET', 'HEAD'].includes(req.method) || !req.headers.referer) return next();
+        const adres = req.url || '/';
+        const yol = adres.split('?', 1)[0];
+        if (yol !== '/' && !GYS_ALT_YOLLAR.test(yol)) return next();
+        const kaynak = URL.parse(req.headers.referer);
+        if (!kaynak || kaynak.host !== req.headers.host || !kaynak.pathname.startsWith('/gys-app/')) return next();
+        const sonEk = yol.endsWith('/') ? yol : yol + '/';
+        res.writeHead(302, { Location: '/gys-app' + sonEk + adres.slice(yol.length) });
+        res.end();
+      });
     },
   };
 }

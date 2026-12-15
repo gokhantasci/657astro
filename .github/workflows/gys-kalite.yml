@@ -1,0 +1,63 @@
+name: GYS günlük kalite denetimi
+
+on:
+  schedule:
+    - cron: '41 2 * * *'
+  workflow_dispatch:
+    inputs:
+      yayin_kapisi:
+        description: P0/P1 kabul kapısını uygula
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  yerel-kabul:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      TZ: Europe/Istanbul
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:4322
+      GYS_QA_BUILD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/gys-kalite-raporu.test.mjs
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run build
+      - name: Masaüstü, mobil genişlikler ve çevrimdışı regresyon
+        id: chromium
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: gys-kalite/chromium.json
+        run: |
+          mkdir -p gys-kalite
+          npx playwright test 'gys-.*\.spec\.ts$' --reporter=line,json --output=gys-kalite/chromium-ekleri
+      - name: Mobil WebKit ve çevrimdışı doğrulama
+        if: ${{ !cancelled() && (steps.chromium.outcome == 'success' || steps.chromium.outcome == 'failure') }}
+        env:
+          GYS_QA_WEBKIT: '1'
+          PLAYWRIGHT_JSON_OUTPUT_FILE: gys-kalite/webkit.json
+        run: |
+          npx playwright test tests/gys-teslim.spec.ts --grep 'D5 · soru metni çalışma|D7 · çevrimdışı ve güncelliğini' --reporter=line,json --output=gys-kalite/webkit-ekleri
+      - name: İşlev kapsamı ve yayın kararı
+        if: ${{ !cancelled() && (steps.chromium.outcome == 'success' || steps.chromium.outcome == 'failure') }}
+        env:
+          YAYIN_KAPISI: ${{ inputs.yayin_kapisi }}
+        run: |
+          args=(gys-kalite/chromium.json)
+          if [[ -f gys-kalite/webkit.json ]]; then args+=(gys-kalite/webkit.json); fi
+          if [[ "$YAYIN_KAPISI" == 'true' ]]; then args+=(--gate); fi
+          node scripts/gys-kalite-raporu.mjs "${args[@]}" > gys-kalite/rapor.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: gys-kalite-${{ github.sha }}
+          path: gys-kalite/
+          if-no-files-found: warn
+          retention-days: 14

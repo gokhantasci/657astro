@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { bosDepo, bosSinavVerisi, ogrenmeCevabiKaydet, tekrarHesapla, tekrarZamaniGelenSayisi, type Depo } from '../src/lib/gys-calisma';
 
@@ -17,12 +18,61 @@ async function seciliAc(page: Page, path = yol, tema = 'light') {
   await expect(page.locator('[data-gys-secim-ad]').first()).toContainText('Yazı İşleri Müdürü');
 }
 
+test('GYS-QA · yerel soru ekleme, yenileme ve JSON indirme', async ({ page }) => {
+  const soru = 'Yerel kalite denetimindeki örnek soru hangi listede tutulur?';
+  await seciliAc(page, `${yol}studyo/`);
+  const form = page.locator('[data-gys-ekle-form]');
+  await form.locator('[data-gys-ekle-soru]').fill(soru);
+  await form.locator('[data-gys-ekle-dogru]').fill('Kişisel çalışma listesi');
+  await form.locator('[data-gys-ekle-yanlis]').fill('Sınav sözlüğü\nSonuç panosu\nİlan takvimi\nResmî kitapçık');
+  await form.locator('[data-gys-ekle-kaynak]').fill('Yerel test senaryosu');
+  await form.locator('[data-gys-ekle-aciklama]').fill('Bu sentetik sorunun kaydı tarayıcıda tutulur.');
+  await form.getByRole('button', { name: 'Kendi listeme ekle' }).click();
+  await expect(page.locator('[data-gys-ozel-liste]')).toContainText(soru);
+  await page.reload();
+  await expect(page.locator('[data-gys-ozel-liste]')).toContainText(soru);
+  const [indirme] = await Promise.all([
+    page.waitForEvent('download'), page.locator('[data-gys-ozel-indir]').click(),
+  ]);
+  expect(indirme.suggestedFilename()).toMatch(/\.json$/);
+  expect(JSON.parse(await readFile(await indirme.path(), 'utf8'))).toEqual([
+    expect.objectContaining({ soru, dogru: ['Kişisel çalışma listesi'] }),
+  ]);
+});
+
+test('GYS-QA · hata ve telif formu deneme alıcısına doğru türde veri verir', async ({ page }) => {
+  const istekler: unknown[] = [];
+  await page.route('**/_657-servis/api/gys/bildir', async (route) => {
+    expect(route.request().method()).toBe('POST');
+    istekler.push(route.request().postDataJSON());
+    await route.fulfill({ status: 201, json: { id: 'yerel-test-bildirimi' } });
+  });
+  await seciliAc(page);
+  await page.locator('[data-gys-bar-calisma]').click();
+  const form = page.locator('[data-gys-bildir-form]');
+  for (const tur of ['hata', 'telif']) {
+    await page.locator(`[data-gys-bildir-ac="${tur}"]`).click();
+    await expect(form).toBeVisible();
+    const alan = form.locator('[data-gys-bildir-metin]');
+    await expect(alan).toBeFocused();
+    const aciklama = `Yerel kalite denetimi için ${tur} test kaydı.`;
+    await alan.fill(aciklama);
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('[data-gys-bildir-durum]')).toContainText('yerel-test-bildirimi');
+    expect(istekler.at(-1)).toMatchObject({ tur, aciklama, soruId: expect.any(String), surum: expect.any(String) });
+    await expect(alan).toHaveValue('');
+    await form.locator('[data-gys-bildir-iptal]').click();
+  }
+  expect(istekler).toHaveLength(2);
+});
+
 test('D4 · ÜDS kota açığı başlamadan görünür; çalışma denemesi barajı değerlendirmez', async ({ page }) => {
+  const eksikProfil = 'uds-tekniker-bilgisayar';
   await page.addInitScript(({ depo, anahtar }) => localStorage.setItem(anahtar, JSON.stringify(depo)), {
-    depo: { ...bosDepo('uds-muhendis-gida'), seciliDugumId: 'uds-muhendis-gida', secimOnayli: true }, anahtar: DEPO,
+    depo: { ...bosDepo(eksikProfil), seciliDugumId: eksikProfil, secimOnayli: true }, anahtar: DEPO,
   });
   await page.goto(`${yol}#denemeler`);
-  await expect(page.locator('[data-gys-kapsam-eksik]')).toHaveText('Kapsamı eksik çalışma denemesi · 12 / 60 soru');
+  await expect(page.locator('[data-gys-kapsam-eksik]')).toHaveText('Kapsamı eksik çalışma denemesi · 21 / 60 soru');
   await expect(page.locator('[data-gys-deneme-bilgi]')).toContainText('Uygulanmaz');
   await page.locator('button[data-gys-deneme]').click();
   await expect(page.locator('[data-gys-deneme-ad]')).toContainText('kapsamı eksik çalışma denemesi');

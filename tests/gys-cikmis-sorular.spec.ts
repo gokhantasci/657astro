@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import agac from '../src/data/gys-agac.json' with { type: 'json' };
+import konular from '../src/data/gys-konular.json' with { type: 'json' };
 import mufredat from '../src/data/gys-mufredat.json' with { type: 'json' };
 import { dugumSorulari, resmiDenemeyeUygun, resmiDenemePlani, type GysAgacDugum, type GysSoru } from '../src/lib/gys-motor';
 import { resmiArsivSorulari } from '../src/lib/gys-resmi-arsiv';
@@ -22,10 +23,11 @@ function agacBolumleri(d: GysAgacDugum, acc = new Set<string>()) {
   return acc;
 }
 const bolumler = agacBolumleri((agac as { kok: GysAgacDugum }).kok);
+const calismaBolumleri = new Set(konular.flatMap((konu) => konu.bolumler));
 const kanunlar = new Set((mufredat as { kanunlar: { id: string }[] }).kanunlar.map((k) => k.id));
 
 test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
-  test('dosyalar ayrıştırılır, her kayıt şemaya uyar ve ağaçtaki bir konuya bağlanır', () => {
+  test('dosyalar ayrıştırılır, her kayıt şemaya uyar ve yayınlanan bir çalışma konusuna bağlanır', () => {
     expect(cikmisDosyalar).toEqual(expect.arrayContaining(['gys-sorular-cikmis-2025.json', 'gys-sorular-cikmis-2023.json']));
     for (const f of cikmisDosyalar) {
       const sorular = oku(f);
@@ -46,8 +48,8 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
         const siklar = [...s.dogru, ...s.yanlis].map((x) => x.trim().toLocaleLowerCase('tr-TR'));
         expect(new Set(siklar).size, `${yer} yinelenen şık`).toBe(siklar.length);
         expect(siklar.every((x) => x.length > 0), yer).toBe(true);
-        // Pasif (kalite nedeniyle yayından alınmış) kayıtlar ağaçta aranmaz.
-        if (!(s as { pasif?: boolean }).pasif) expect(bolumler.has(s.bolum) || bolumler.has('id:' + s.id), `${yer} bolum ${s.bolum}`).toBe(true);
+        if (!s.pasif) expect(bolumler.has(s.bolum) || bolumler.has('id:' + s.id) || calismaBolumleri.has(s.bolum),
+          `${yer} bolum ${s.bolum}`).toBe(true);
         expect(kanunlar.has(s.kanun), `${yer} kanun ${s.kanun}`).toBe(true);
         expect(s.kaynak, yer).toMatch(/https:\/\//);
         const arsiv = arsivById.get(s.id);
