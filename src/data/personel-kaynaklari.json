@@ -1,23 +1,23 @@
 {
- "kontrolTarihi": "2026-12-15T21:31:04.598Z",
+ "kontrolTarihi": "2026-12-15T22:01:24.604Z",
  "dizinler": [
   {
    "tur": "acm",
    "url": "https://adalet.gov.tr/Birimler/ACM",
-   "basarili": true,
-   "adet": 173
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "tur": "bam",
    "url": "https://adalet.gov.tr/Birimler/BAM",
-   "basarili": true,
-   "adet": 18
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "tur": "bim",
    "url": "https://adalet.gov.tr/Birimler/B%C4%B0M",
-   "basarili": true,
-   "adet": 12
+   "basarili": false,
+   "hata": "fetch failed"
   }
  ],
  "kurumlar": [
