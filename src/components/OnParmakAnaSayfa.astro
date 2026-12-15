@@ -95,6 +95,11 @@ const jsonLd = [
         <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
         <small>toplam metin</small>
       </div>
+      <div class="op-ana-sayac__kart op-ana-sayac__kart--duello">
+        <span class="op-ana-sayac__etiket">Bugün Düello</span>
+        <strong class="op-ana-sayac__deger num" id="opDuelloBugun">0</strong>
+        <small>gerçekleşen düello</small>
+      </div>
     </section>
 
     <section class="op-duello-davet panel" id="opDuelloDavet" hidden aria-label="Açık düello davetleri">
@@ -297,7 +302,7 @@ const jsonLd = [
 <style>
 .op-ana-sayac {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -327,7 +332,8 @@ const jsonLd = [
   color: var(--op-heading);
   font-variant-numeric: tabular-nums;
 }
-.op-ana-sayac__kart--toplam .op-ana-sayac__deger {
+.op-ana-sayac__kart--toplam .op-ana-sayac__deger,
+.op-ana-sayac__kart--duello .op-ana-sayac__deger {
   color: var(--op-accent);
 }
 .op-ana-sayac__kart small {
@@ -338,16 +344,10 @@ const jsonLd = [
   .op-ana-sayac {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .op-ana-sayac__kart--toplam {
-    grid-column: span 2;
-  }
 }
 @media (max-width: 560px) {
   .op-ana-sayac {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .op-ana-sayac__kart--toplam {
-    grid-column: span 2;
   }
 }
 .op-ana-gelismis summary {
@@ -406,12 +406,16 @@ const jsonLd = [
       : 'https://duello.657.com.tr';
     var sec = document.getElementById('opDuelloDavet');
     var list = document.getElementById('opDuelloDavetListe');
+    var duelloBugunEl = document.getElementById('opDuelloBugun');
     if (!sec || !list) return;
     function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
     function load() {
       fetch(api + '/api/rooms')
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          if (duelloBugunEl && d && d.stats && typeof d.stats.bugun === 'number') {
+            duelloBugunEl.textContent = d.stats.bugun.toLocaleString('tr-TR');
+          }
           if (!d || !d.ok || !Array.isArray(d.rooms) || d.rooms.length === 0) { sec.hidden = true; return; }
           sec.hidden = false;
           list.innerHTML = d.rooms.slice(0, 4).map(function (rm) {
