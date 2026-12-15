@@ -2,12 +2,12 @@
 title: "Aralık 2026 Enflasyon Beklentisi Açıklandı: Memura Ocak 2027 Döneminde %8,30 Zam Görünümü"
 description: "Aralık 2026: %0,79. Güncel TCMB ve AA Finans anketleriyle Ocak 2027 memur zammı %8,30 (%3,14 fark), SSK ve Bağ-Kur zammı %10,36 olarak hesaplanıyor."
 date: "2026-12-13"
-updated: "2026-12-15"
+updated: "2026-12-11"
 kategori: ["Ekonomi","Enflasyon","Maaş"]
 odakAnahtar: "aralik 2026 enflasyon beklentisi"
 hedefAnahtarlar: ["enflasyon beklentisi","enflasyon farkı","memur zammı"]
 etiketler: ["enflasyon farkı","emekli maaşı","toplu sözleşme"]
-kaynak: "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-085d78c0-9809-4b33-a6b6-21e0a22a6405-q9zVJXo"
+kaynak: "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Aralık 2026 enflasyon beklentisi ve Ocak 2027 maaş zammı görünümünü temsil eden 657.com.tr kapak görseli"
 ---
@@ -54,8 +54,10 @@ Açıklanan ilk **5 ay** resmî TÜİK verisi ile kalan aylara ait güncel piyas
 | Cari yıl sonu TÜFE beklentisi | %29,93 |
 | 12 ay sonrası TÜFE beklentisi | %24,11 |
 | 24 ay sonrası TÜFE beklentisi | %18,58 |
+| Cari yıl sonu ABD Doları/TL | 51,68 TL |
+| 12 ay sonrası ABD Doları/TL | 61,89 TL |
 | TCMB politika faizi beklentisi (ilk toplantı) | %36,00 |
-| Cari yıl GSYH büyüme beklentisi | %-44,40 |
+| Cari yıl GSYH büyüme beklentisi | %2,80 |
 
 ## Kendi Senaryonuzu ve Net Maaşınızı Hesaplayın
 
@@ -63,4 +65,4 @@ Güncel anket tahminlerini değiştirerek kendi beklenti senaryonuzu denemek iç
 
 ## Resmî Kaynaklar
 
-[TCMB Piyasa Katılımcıları Anketi (Aralık 2026)](https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-085d78c0-9809-4b33-a6b6-21e0a22a6405-q9zVJXo) · [AA Finans Enflasyon Beklenti Anketi (Kasım 2026)](https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463) · [TÜİK Enflasyon Verisi](https://veriportali.tuik.gov.tr/tr/press/58299)
+[TCMB Piyasa Katılımcıları Anketi (Aralık 2026)](https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES) · [AA Finans Enflasyon Beklenti Anketi (Kasım 2026)](https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463) · [TÜİK Enflasyon Verisi](https://veriportali.tuik.gov.tr/tr/press/58299)
