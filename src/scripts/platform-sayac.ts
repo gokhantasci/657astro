@@ -250,11 +250,17 @@ function renderHeatmap(scope: string) {
     const colCount = Math.ceil(padded.length / 7);
     const monthLabels: string[] = [];
     let lastM = -1;
+    let lastLabelCol = -4;
     for (let c = 0; c < colCount; c++) {
       const firstDay = padded.slice(c * 7, c * 7 + 7).find(Boolean);
       const m = firstDay ? Number(firstDay.slice(5, 7)) - 1 : -1;
       if (m >= 0 && m !== lastM) {
-        monthLabels.push(`<span>${AYLAR_KISA[m]}</span>`);
+        if (c - lastLabelCol >= 3) {
+          monthLabels.push(`<span>${AYLAR_KISA[m]}</span>`);
+          lastLabelCol = c;
+        } else {
+          monthLabels.push('<span></span>');
+        }
         lastM = m;
       } else {
         monthLabels.push('<span></span>');
