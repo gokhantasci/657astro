@@ -663,5 +663,61 @@
       "Mesnevi"
     ],
     "aciklama": "Türk kültürü kaynaklarında sav, atasözü karşılığı kullanılan bir terimdir. Sagu ve ağıt ölüm veya kayıp etrafındaki söyleyişleri ifade eder. Koşuk ve mesnevi şiir biçimleriyle ilişkilidir."
+  },
+  {
+    "id": "icra-pilot-nizamname-49",
+    "kanun": "iik-nizamname-2215",
+    "bolum": "icra:iik",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-15",
+    "maddeler": [
+      {
+        "kanun": "iik-nizamname-2215",
+        "madde": "49",
+        "fikra": "2"
+      }
+    ],
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/6022025164341%C4%B0fl%C3%A2s%20%C4%B0dare%20Memurlu%C4%9Fu%20Temel%20E%C4%9Fitimi%20Kaynak%20Kitab%C4%B1.pdf",
+    "soru": "İflâs masasına giren bir taşıt, iflâsın açıldığı yerden başka bir yargı çevresindedir. İflâsın açıldığı yerde satılması masaya ek fayda sağlamayacaktır. Nizamnamenin 49. maddesine göre satışı kim yapar?",
+    "dogru": [
+      "Taşıtın bulunduğu yerdeki icra ve iflâs dairesi"
+    ],
+    "yanlis": [
+      "Taşıtın ilk tescil edildiği yerdeki noter",
+      "İflâsın açıldığı yerdeki asliye ticaret mahkemesi",
+      "Müflisin yerleşim yerindeki belediye",
+      "Taşıtın bulunduğu yerden bağımsız olarak müflisin vergi dairesi"
+    ],
+    "aciklama": "Nizamname m. 49, başka bir yargı çevresindeki taşınırın iflâsın açıldığı yere getirilmesini o yerdeki satışın masaya daha yararlı olmasına bağlar. Bu yarar yoksa mal bulunduğu yerdeki icra ve iflâs dairesince satılır."
+  },
+  {
+    "id": "icra-pilot-iik-yonetmelik-23-c",
+    "kanun": "iik-yonetmelik-25783",
+    "bolum": "icra:iik",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-15",
+    "maddeler": [
+      {
+        "kanun": "iik-yonetmelik-25783",
+        "madde": "23",
+        "bent": "c"
+      }
+    ],
+    "kaynakTuru": "ozgun",
+    "kaynak": "https://mevzuat.adalet.gov.tr/mevzuat/113090",
+    "soru": "Bir mahkeme, kiralanan taşınmazın tahliyesine karar vermiştir. Bu ilâma göre hazırlanacak icra emrinde İcra ve İflâs Kanunu Yönetmeliğinin 23. maddesinin (c) bendi uyarınca hangi husus bildirilir?",
+    "dogru": [
+      "İlâm hükmünün gerektiğinde zorla yerine getirileceği"
+    ],
+    "yanlis": [
+      "Tahliyenin ancak borçlunun sonradan vereceği yazılı onayla yapılabileceği",
+      "İlâmın yerine getirilmesinin icra dairesi yerine belediyeden isteneceği",
+      "Sürenin sonunda yeniden tahliye davası açılmasının zorunlu olduğu",
+      "İlâmın taşınmaz tahliyesi için hiçbir zaman icraya konulamayacağı"
+    ],
+    "aciklama": "Yönetmelik m. 23/c, İİK m. 24 ve 26 uyarınca ilâm hükmünün zorla yerine getirileceği bilgisinin icra emrinde bulunmasını gerektirir."
   }
 ]

@@ -149,6 +149,19 @@
       "url": "https://mevzuat.adalet.gov.tr/mevzuat/102993?query=Madde+1"
     },
     {
+      "id": "iik-nizamname-2215-rg", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1932-10-02",
+      "url": "https://www.resmigazete.gov.tr/arsiv/2215.pdf"
+    },
+    {
+      "id": "iik-nizamname-2215-adalet-m49", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": null,
+      "url": "https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/6022025164341%C4%B0fl%C3%A2s%20%C4%B0dare%20Memurlu%C4%9Fu%20Temel%20E%C4%9Fitimi%20Kaynak%20Kitab%C4%B1.pdf",
+      "not": "Adalet Bakanlığı eğitim kitabı, 106. dipnotta Nizamname m. 49’un metnini veriyor. Resmî Gazete arşiv PDF’si bu koşuda açılamadı."
+    },
+    {
+      "id": "iik-yonetmelik-25783-uyap", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "2005-04-11",
+      "url": "https://mevzuat.adalet.gov.tr/mevzuat/113090"
+    },
+    {
       "id": "iik-2004-3890-degisiklik", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim", "tarih": "1940-07-11",
       "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d06/c013/b071/tbmm060130710006.pdf"
     },
@@ -538,6 +551,22 @@
       "konuId": "turk-kultur", "kullanim": "ozgun", "kaynakId": "icra-kultur-ktb-kutadgu", "metinSurumu": "ktb-kutadgu-bilig",
       "sorular": [
         {"soruId": "icra-pilot-turk-kultur-kutadgu", "icerikSha256": "71e403bcce11154e266f9cd00c5a0ab86430907a38d0163cb36e5b0491eb7f6d"}
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "iik", "kullanim": "ozgun", "kaynakId": "iik-nizamname-2215-adalet-m49",
+      "karsilastirmaKaynakId": "iik-nizamname-2215-rg", "metinSurumu": "RG-2215/m49", "kanun": "iik-nizamname-2215",
+      "sorular": [
+        { "soruId": "icra-pilot-nizamname-49", "madde": "49", "fikra": "2", "icerikSha256": "1b574f279d24caeed190eb07a9e76abcea65fc20f9b13b88028e623f015eb6b0" }
+      ]
+    },
+    {
+      "profiller": ["iidb-2024", "osym-2026"],
+      "konuId": "iik", "kullanim": "ozgun", "kaynakId": "iik-yonetmelik-25783-uyap",
+      "karsilastirmaKaynakId": "iik-2004-guncel", "metinSurumu": "RG-25783/m23-c", "kanun": "iik-yonetmelik-25783",
+      "sorular": [
+        { "soruId": "icra-pilot-iik-yonetmelik-23-c", "madde": "23", "bent": "c", "icerikSha256": "75c0dfc54e0a39a6b1679fa6ab068cc6ad99d31addd6c79a0475dc63578c6494" }
       ]
     }
   ],

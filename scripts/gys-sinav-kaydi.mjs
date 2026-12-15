@@ -189,11 +189,15 @@ function icraKabul(sinav, uygun) {
   };
   const adaylar = [...new Set(baglantilar.map((kayit) => kayit.soruId))].map((id) => banka.get(id));
   const plan = resmiDenemePlani(agac, adaylar);
+  const soruKumeleri = new Set();
   let tam = 0;
   for (let i = 1; i <= 100; i += 1) {
     const deneme = resmiDenemePlani(agac, adaylar, tohumluRng(i));
-    if (deneme.tam && new Set(deneme.sorular.map((soru) => soru.id)).size === sinav.soru &&
-        deneme.tabakalar.every((tabaka) => tabaka.secilen === tabaka.kota)) tam += 1;
+    const kimlikler = new Set(deneme.sorular.map((soru) => soru.id));
+    if (deneme.tam && kimlikler.size === sinav.soru && deneme.tabakalar.every((tabaka) => tabaka.secilen === tabaka.kota)) {
+      tam += 1;
+      soruKumeleri.add(JSON.stringify([...kimlikler].sort()));
+    }
   }
   return {
     uygunBenzersiz: adaylar.length,
@@ -202,6 +206,7 @@ function icraKabul(sinav, uygun) {
     eksikKotalar: plan.tabakalar.filter((tabaka) => tabaka.secilen < tabaka.kota),
     tamPlan: tam === 100,
     yerelMod: tam === 100 ? 'tam-deneme-adayi' : 'pratik',
+    farkliSoruKumeleri: soruKumeleri.size,
     tohum: { tam, toplam: 100 },
   };
 }

@@ -115,6 +115,9 @@ test('İcra ÖSYM ve İİDB profilleri on kota, süre, sonuç ve sözlü aşamal
     assert.equal(sinav.yerelMod, 'tam-deneme-adayi');
     assert.equal(sinav.durum, 'hazirlikta');
     assert.deepEqual(sinav.tohum, { tam: 100, toplam: 100 });
+    assert.ok(sinav.farkliSoruKumeleri > 1);
+    assert.ok(sinav.dogrulanmisSorular.includes('icra-pilot-nizamname-49'));
+    assert.ok(sinav.dogrulanmisSorular.includes('icra-pilot-iik-yonetmelik-23-c'));
   }
   assert.equal(secme.sozlu.cagriSiniri, 300);
   assert.equal(kurumIci.sozlu.cagriSiniri, 200);

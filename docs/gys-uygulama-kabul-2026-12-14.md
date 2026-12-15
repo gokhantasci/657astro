@@ -325,3 +325,9 @@ Genel bölüm kaynakları arasında TDK yazım kuralları, MEB matematik ve okum
 | Astro | `npm.cmd run check` 0 hata, 0 uyarı ve 17 ipucu. |
 
 Her profildeki yerel durum `tam-deneme-adayi`. Pilot havuzun 80 kimliğinin tamamı her planda kullanıldığı için tohum testi kotayı ve tekilliği kanıtlıyor. Havuz çeşitliliği ve ölçme kalitesi ayrıca değerlendirilecek. Tam blok kotası, İcra ve İflâs Kanununun Tatbikatına Dair Nizamname ve İcra ve İflâs Kanunu Yönetmeliği için ayrı doğrulanmış soru bulunduğunu göstermiyor. Daha dar bu iki belge alt kapsamı açık. ÖSYM 2026 gerçek sonuç ilanı, Dot ve operatör onayı ve yayın kanıtı bekleniyor. [ÖSYM takvimi](https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR)
+
+#### K-869 · Nizamname ve İİK Yönetmeliği kapsamı
+
+Nizamname m. 49/2 ve İcra ve İflâs Kanunu Yönetmeliği m. 23/c için iki özgün pilot soru eklendi. Nizamname hükmü Adalet Bakanlığı eğitim kaynağının 106. dipnotundaki madde metniyle doğrulandı. 2215 sayılı Resmî Gazete arşiv PDF’si iki adresten de açılamadı. Yönetmelik hükmü UYAP’taki güncel metin ve ilk yayım metniyle karşılaştırıldı. [Adalet Bakanlığı kaynak kitabı](https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/6022025164341%C4%B0fl%C3%A2s%20%C4%B0dare%20Memurlu%C4%9Fu%20Temel%20E%C4%9Fitimi%20Kaynak%20Kitab%C4%B1.pdf) · [UYAP Yönetmelik metni](https://mevzuat.adalet.gov.tr/mevzuat/113090) · [2005 ilk yayım arşivi](https://www.lexpera.com.tr/resmi-gazete/metin/icra-ve-iflas-kanunu-yonetmeligi-25783)
+
+Güncel yerel havuz 82 kimlik, 38 mevcut soru ve 44 pilot soru içeriyor. İki profil de ayrı ayrı 100/100 tam plan ve her planda 80 benzersiz kimlik üretti. Her profilde sıralama farkları hariç 67 farklı soru kümesi gözlendi. `node --test tests/gys-sinav-kaydi.test.mjs` yeniden 7/7 geçti. Bu ölçüm sınırlı alternatif havuzu gösteriyor. Soru kalitesinin bağımsız incelemesi, ÖSYM 2026 gerçek sonuç ilanı ve yayın kabulü açık.
