@@ -1,4 +1,6 @@
 ---
+import GysSikKombinasyonlari from './GysSikKombinasyonlari.astro';
+
 interface Props {
   dugumId: string;
   toplamSoru: number;
@@ -23,11 +25,7 @@ const {
   soruKotasi,
 } = Astro.props;
 
-const resmiBilgi = sinavSoruSayisi
-  ? `Gerçek sınav ${sinavSoruSayisi.toLocaleString('tr-TR')} soru${sinavSureDk ? ` · ${sinavSureDk} dk` : ''}`
-  : soruKotasi
-    ? `Resmî sınav payı: ${soruKotasi.toLocaleString('tr-TR')} soru`
-    : 'Özgün soru havuzu';
+const resmiKota = soruKotasi ?? sinavSoruSayisi;
 ---
 
 <section
@@ -41,15 +39,16 @@ const resmiBilgi = sinavSoruSayisi
 
   <div class="gys-kat-ist__grid">
     <article class="gys-kat-ist__kutu">
-      <span class="gys-kat-ist__etiket">Toplam Soru</span>
-      <strong class="gys-kat-ist__deger num">{toplamSoru.toLocaleString('tr-TR')}</strong>
-      <p class="gys-kat-ist__not">{resmiBilgi}</p>
+      <span class="gys-kat-ist__etiket">Benzersiz soru kökü</span>
+      <strong class="gys-kat-ist__deger num" data-gys-kok-adedi>{toplamSoru.toLocaleString('tr-TR')}</strong>
+      <p class="gys-kat-ist__not">Bu kapsamda etkin olan soru kayıtları.</p>
+      {toplamSoru > 0 && <GysSikKombinasyonlari klasik={toplamMuhtemel} ikili={ikiliMuhtemel} />}
     </article>
 
     <article class="gys-kat-ist__kutu">
-      <span class="gys-kat-ist__etiket">Sınav Kotası &amp; Mod</span>
-      <strong class="gys-kat-ist__deger num">{soruKotasi ? `${soruKotasi.toLocaleString('tr-TR')} soru` : (sinavSoruSayisi ? `${sinavSoruSayisi.toLocaleString('tr-TR')} soru` : 'Karma')}</strong>
-      <p class="gys-kat-ist__not">5 şıklı klasik · 2 şıklı hızlı tekrar</p>
+      <span class="gys-kat-ist__etiket">Resmî sınav kotası</span>
+      <strong class="gys-kat-ist__deger num">{resmiKota === undefined ? 'Belirtilmemiş' : `${resmiKota.toLocaleString('tr-TR')} soru`}</strong>
+      {sinavSureDk && <p class="gys-kat-ist__not">{sinavSureDk.toLocaleString('tr-TR')} dakika</p>}
     </article>
 
     <article class="gys-kat-ist__kutu">

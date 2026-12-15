@@ -1,6 +1,7 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
 import GysKategoriAraclari from '../../../components/GysKategoriAraclari.astro';
+import GysSikKombinasyonlari from '../../../components/GysSikKombinasyonlari.astro';
 import {
   SEVIYE_AD,
   bolumAd,
@@ -17,7 +18,7 @@ import {
   kisaYol,
   type GysKonuKaydi,
 } from '../../../lib/gys-yayin';
-import { dugumBolumleri } from '../../../lib/gys-motor';
+import { dugumBolumleri, havuzMuhtemelSoruSayisi } from '../../../lib/gys-motor';
 
 export function getStaticPaths() {
   return gysKonular.map((k, i) => ({
@@ -58,8 +59,12 @@ const jsonLd = [
       <section class="gys-kart gys-kart__ic">
         <div class="gys-kart__bas">
           <h2>Bu konunun soruları</h2>
-          <p class="num">{dogrudan.length} soru</p>
+          <p><span class="num" data-gys-kok-adedi>{dogrudan.length.toLocaleString('tr-TR')}</span> benzersiz soru kökü</p>
         </div>
+        {dogrudan.length > 0 && <GysSikKombinasyonlari
+          klasik={havuzMuhtemelSoruSayisi(dogrudan, 'klasik')}
+          ikili={havuzMuhtemelSoruSayisi(dogrudan, 'ikili')}
+        />}
         {dogrudan.length ? (
           <ol class="gys-bag-liste">
             {dogrudan.map((s) => (

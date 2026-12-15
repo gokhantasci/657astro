@@ -64,14 +64,14 @@ export function sihirbazKur(a: SihirbazAyar) {
       const altSayi = secilebilirCocuklar(d).length;
       const sec = yol[adim] === d.id;
       return `<button type="button" class="gys-secenek${sec ? ' is-secili' : ''}" aria-pressed="${sec}" data-sh-sec="${esc(d.id)}">
-        <span><strong>${esc(sadeAd(d.ad))}</strong><small>${altSayi ? `${altSayi} alt seçenek · ` : ''}${soruSayisi(d).toLocaleString('tr-TR')} soru${d.sinavSoruSayisi ? ` · sınav ${d.sinavSoruSayisi} soru, ${d.sinavSureDk ?? 90} dk` : ''}</small></span>
+        <span><strong>${esc(sadeAd(d.ad))}</strong><small>${altSayi ? `${altSayi} alt seçenek · ` : ''}${soruSayisi(d).toLocaleString('tr-TR')} benzersiz soru${d.sinavSoruSayisi ? ` · resmî sınav ${d.sinavSoruSayisi} soru${d.sinavSureDk ? `, ${d.sinavSureDk} dk` : ''}` : ''}</small></span>
         <span aria-hidden="true">${sec ? '✓' : '›'}</span></button>`;
     };
 
     const tamami =
       adim > 0 && !kelimeler.length
         ? `<button type="button" class="gys-secenek gys-secenek--tumu${tamamiSecili ? ' is-secili' : ''}" aria-pressed="${tamamiSecili}" data-sh-sec="${esc(ust.id)}" data-sh-tumu>
-            <span><strong>${esc(sadeAd(ust.ad))}: tamamı</strong><small>Bu seviyedeki bütün soruları birlikte çalış · ${soruSayisi(ust).toLocaleString('tr-TR')} soru</small></span><span aria-hidden="true">${tamamiSecili ? '✓' : '›'}</span></button>`
+            <span><strong>${esc(sadeAd(ust.ad))}: tamamı</strong><small>Bu seviyedeki bütün soruları birlikte çalış · ${soruSayisi(ust).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">${tamamiSecili ? '✓' : '›'}</span></button>`
         : '';
 
     const ozet = secili && (yaprak || tamamiSecili) ? yolBul(kok, secili.id).slice(1).map((d) => sadeAd(d.ad)).join(' › ') : '';
@@ -94,7 +94,7 @@ export function sihirbazKur(a: SihirbazAyar) {
             ? `<p class="gys-ipucu">Bu adımda eşleşme yok; bütün katalogdaki sonuçlar:</p>${genel
                 .map(
                   (x) =>
-                    `<button type="button" class="gys-secenek" data-sh-git="${esc(x.d.id)}"><span><strong>${esc(sadeAd(x.d.ad))}</strong><small>${esc(x.yolMetni || 'Ana kategori')} · ${soruSayisi(x.d).toLocaleString('tr-TR')} soru</small></span><span aria-hidden="true">›</span></button>`
+                    `<button type="button" class="gys-secenek" data-sh-git="${esc(x.d.id)}"><span><strong>${esc(sadeAd(x.d.ad))}</strong><small>${esc(x.yolMetni || 'Ana kategori')} · ${soruSayisi(x.d).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">›</span></button>`
                 )
                 .join('')}`
             : !gorunen.length

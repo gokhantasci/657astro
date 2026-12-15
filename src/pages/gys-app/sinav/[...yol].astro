@@ -108,7 +108,7 @@ const jsonLd = anaSayfa ? [
                 <div class="gys-kategori-bag__metin">
                   <strong>{konuAdi(kategori.ad)}</strong>
                   <small>{adet > 0
-                    ? `${adet.toLocaleString('tr-TR')} özgün soru · 5 şıklı & 2 şıklı çalışma`
+                    ? `${adet.toLocaleString('tr-TR')} benzersiz soru · 5 şıklı ve 2 şıklı çalışma`
                     : 'Henüz soru eklenmedi'}</small>
                   {adet > 0 && <span class="gys-alt-ist" data-gys-alt-ids={JSON.stringify(altSorular.map((s) => s.id))} hidden></span>}
                 </div>

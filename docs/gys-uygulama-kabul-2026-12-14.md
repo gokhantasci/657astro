@@ -331,3 +331,20 @@ Her profildeki yerel durum `tam-deneme-adayi`. Pilot havuzun 80 kimliğinin tama
 Nizamname m. 49/2 ve İcra ve İflâs Kanunu Yönetmeliği m. 23/c için iki özgün pilot soru eklendi. Nizamname hükmü Adalet Bakanlığı eğitim kaynağının 106. dipnotundaki madde metniyle doğrulandı. 2215 sayılı Resmî Gazete arşiv PDF’si iki adresten de açılamadı. Yönetmelik hükmü UYAP’taki güncel metin ve ilk yayım metniyle karşılaştırıldı. [Adalet Bakanlığı kaynak kitabı](https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/6022025164341%C4%B0fl%C3%A2s%20%C4%B0dare%20Memurlu%C4%9Fu%20Temel%20E%C4%9Fitimi%20Kaynak%20Kitab%C4%B1.pdf) · [UYAP Yönetmelik metni](https://mevzuat.adalet.gov.tr/mevzuat/113090) · [2005 ilk yayım arşivi](https://www.lexpera.com.tr/resmi-gazete/metin/icra-ve-iflas-kanunu-yonetmeligi-25783)
 
 Güncel yerel havuz 82 kimlik, 38 mevcut soru ve 44 pilot soru içeriyor. İki profil de ayrı ayrı 100/100 tam plan ve her planda 80 benzersiz kimlik üretti. Her profilde sıralama farkları hariç 67 farklı soru kümesi gözlendi. `node --test tests/gys-sinav-kaydi.test.mjs` yeniden 7/7 geçti. Bu ölçüm sınırlı alternatif havuzu gösteriyor. Soru kalitesinin bağımsız incelemesi, ÖSYM 2026 gerçek sonuç ilanı ve yayın kabulü açık.
+
+### 15 Aralık 2026 · K-870 · Benzersiz soru kökü ve şık kombinasyonu
+
+Sihirbazın kurum, sınav türü, unvan, tümü ve arama sonuçlarında; sınav ve konu dizinlerinde etkin kök sayısı `benzersiz soru` olarak etiketlendi. Konu ve sınav ayrıntılarında aynı köklerin 5 ve 2 şıklı olası kombinasyonları ayrı açıklandı. Resmî kota ve süre ayrı kaldı. Sihirbaz doğrulanmış süre alanını gösteriyor ve eksik sürede varsayılan değer göstermiyor.
+
+| Kapsam | Benzersiz kök | 5 şıklı kombinasyon | 2 şıklı kombinasyon | Resmî kota |
+| --- | ---: | ---: | ---: | ---: |
+| Yazı İşleri Müdürü, yerel | 11.271 | 512.543 | 78.124 | 80 |
+| Yazı İşleri Müdürü Tebligat, yerel | 352 | 3.269 | 2.381 | 5 |
+| Genel Tebligat Kanunu konusu, yerel | 277 | 2.825 | 1.949 | — |
+| Yazı İşleri Müdürü Tebligat, mevcut canlı | 495 | 19.642 | 3.570 | 5 |
+
+Canlı sayfadaki 495 ve 19.642 değerleri aynı HTTP 200 yanıtında görülüyor. Yerel satırlar test edilen güncel banka ve her sayfanın kaynak kapsamından hesaplandı. Genel konu ile sınav alt konusu farklı soru kümeleri kullanıyor. [Canlı Tebligat alt kategorisi](https://gys.657.com.tr/sinav/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/) · [Denetim bulgusu](https://denetim.657.com.tr/findings/fnd_f3f3e222e9b1ca10cb22afd0)
+
+- Masaüstü Chromium 8/8 geçti. Üç sayım testi, sihirbaz, üst ve alt kategoriler, yaprak kategori kartı ve genel konu dizini/ayrıntısını kapsıyor. Beş gerçek A4 indirme geçti ve kitapçığın soru kökleri tekil, cevap anahtarı aynı uzunlukta.
+- 390 px dokunmatik Chromium 3/3 geçti. `npm.cmd run check` 0 hata, 0 uyarı ve 13 ipucu verdi.
+- Yerel önizleme `http://127.0.0.1:4478/gys-app/` üzerinde test edildi. Canlı yayın kabulü ve Dot doğrulaması açık.
