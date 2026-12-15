@@ -138,27 +138,44 @@ function bindTweetPreview(): void {
   };
 
   if (nativeInterest) {
+    const syncFromInterest = (e: Event) => {
+      const ev = e as Event & { source?: HTMLElement | null; newState?: string };
+      if (e.type === 'beforetoggle' && ev.newState !== 'open') return;
+      const src = ev.source || (e.target as HTMLElement | null);
+      const trigger = src?.closest?.<HTMLElement>('[data-tweet-kart]') || activeTrigger;
+      if (!trigger) return;
+      activeTrigger = trigger;
+      populate(trigger);
+      window.requestAnimationFrame(() => {
+        if (activeTrigger === trigger) positionFallback(trigger);
+      });
+    };
+    popover.addEventListener('interest', syncFromInterest);
+    popover.addEventListener('beforetoggle', syncFromInterest);
     document.addEventListener(
-      'interest',
+      'pointerenter',
       (e) => {
-        const target = e.target as HTMLElement | null;
-        const trigger = target?.closest<HTMLElement>('[data-tweet-kart]');
+        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-tweet-kart]');
         if (!trigger) return;
         activeTrigger = trigger;
         populate(trigger);
-        window.requestAnimationFrame(() => {
-          if (activeTrigger === trigger) positionFallback(trigger);
-        });
+      },
+      true,
+    );
+    document.addEventListener(
+      'focusin',
+      (e) => {
+        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-tweet-kart]');
+        if (!trigger) return;
+        activeTrigger = trigger;
+        populate(trigger);
       },
       true,
     );
     document.addEventListener(
       'loseinterest',
-      (e) => {
-        const target = e.target as HTMLElement | null;
-        if (target?.closest('[data-tweet-kart]')) {
-          activeTrigger = null;
-        }
+      () => {
+        activeTrigger = null;
       },
       true,
     );
