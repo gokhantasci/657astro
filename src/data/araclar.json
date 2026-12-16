@@ -3073,6 +3073,20 @@
         "sgk uzun vade hizmet dökümü",
         "hizmet dökümü gün hesaplama"
       ]
+    },
+    {
+      "id": "adli-sicil",
+      "title": "Adli sicil: tekerrür ve ihbar uyarısı",
+      "category": "hukuk",
+      "path": "/adli-sicil-tekerrur/",
+      "tasindi": true,
+      "description": "Adli sicil kaydından tekerrür ve ihbar yönünden kontrol edilecek ilamları işaretler.",
+      "keywords": "adli sicil kaydı okuma, tekerrüre esas kayıt, ihbar kontrolü, sabıka kaydı tekerrür, HAGB denetim süresi",
+      "hedefAnahtarlar": [
+        "adli sicil kaydı okuma",
+        "tekerrüre esas kayıt",
+        "ihbara esas adli sicil kaydı"
+      ]
     }
   ]
 }
