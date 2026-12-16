@@ -453,8 +453,38 @@ Son paket kanıtları [Chromium](C:/Users/gokha/.codex/visualizations/2026/12/13
 
 | Kalem | Açık Koşul / Yetki Sınırı |
 | --- | --- |
-| Canlı statik yayın (`origin/main` push / GitHub Pages) | Operatör canlı yayın onayı bekleniyor (`main` yerelde `origin/main` önünde tutulur). |
-| Cloudflare Worker dağıtımı (`cloudflare/alt-alan-hizlandir.js`) | `/mulakat/<slug>` 301/200 ve yeni GYS profil yönlendirmeleri için ayrı Worker yayın yetkisi bekleniyor. |
-| Sunucu API dağıtımı (`services/oneriler`) | Yıllık/tüm zamanlar `gys_soru_gunluk.dogru` migrasyonu ve yeni `/api/gys/soru` + `/api/platform-sayac` şeması için canlı servis dağıtımı bekleniyor. |
-| Bağımsız denetçi (`Dot`) `VERIFIED` onayı | Paket 1–4 kapsamındaki 14 bulgu `IN_PROGRESS` durumunda ve yapılandırılmış kanıt yorumlarıyla açık bırakıldı; canlı dağıtım sonrası bağımsız kontrol `Dot` veya operatör tarafından yapılır. |
+| Canlı statik yayın (`origin/main` push / GitHub Pages) | `4ea8eadb` ile Paket 1–4 + P0 rota ağacı canlıya alındı (`Derle ve yayımla` koşusu `49697689950`, 16/12/2026 02:25:44Z başarılı). |
+| Cloudflare Worker dağıtımı (`cloudflare/alt-alan-hizlandir.js`) | `alt-alan-hizlandir` canlıya alındı (`etag: abef793879640871e6cb0078e15511627f329f73adc800f8f4ea8d6460550056`, 16/12/2026 02:00:37Z) ve önbellek temizlendi (`purge_cache: 200 true`). |
+| Sunucu API dağıtımı (`services/oneriler`) | Yıllık/tüm zamanlar `gys_soru_gunluk.dogru` migrasyonu ve yeni `/api/gys/soru` + `/api/platform-sayac` şeması için canlı servis dağıtımı bekleniyor (`fnd_7f836510ebbbbca7caaf5ed7` `IN_PROGRESS` tutuluyor). |
+| Bağımsız denetçi (`Dot`) `VERIFIED` onayı | P0 ve canlıya alınan statik bulgular `Dot` veya operatörün bağımsız `VERIFIED` kontrolüne hazır; hiçbir kayıt geliştirici tarafından `VERIFIED` yapılmadı. |
 | Paralel oturum ve çok fazlı genişleme kartları | `fnd_e9a5a917d2523898d9c21914` (`K-882` paralel oturum sahipliğinde), `fnd_c6c4b20d49f179cc5c2952b6` (otomatik dağıtıcı pilotu) ve Faz 2–7 / yeni kurum genişleme kartları (SGK kamusal aktivasyonu dâhil) Faz 0–1 canlı kabulü ile ayrı operatör yetkisine bağlı olarak açık bırakıldı. |
+
+### 16/12/2026 · K-884 · P0 Canlı Rota Ağacı, Worker, Nginx ve 8 Hiyerarşi Üst Dizini Kabulü
+
+Dot tarafından açılan `P0` bulgu (`fnd_a94953b34fd7fe770cddf662`) iki kök nedenden kaynaklanıyordu:
+
+1. Canlı Cloudflare Worker (`alt-alan-hizlandir`) 13/12/2026 sürümünde kaldığı için `/adalet-bakanligi/...`, `/mulakat/<unvan>/` ve `/sinav/...` 301 kurallarını içermiyordu; eşleşmeyen istekler `kickhex-production` (`204.168.163.107`) üzerindeki `gys.657.com.tr` yedek nginx katmanına düşüyor, oradaki genel root regex'i (`|adalet-bakanligi|`) istekleri `657.com.tr/adalet-bakanligi/...` (404) adresine gönderiyordu.
+2. Astro rota üreteci (`src/pages/gys-app/adalet-bakanligi/[...profil].astro`) ve Worker eşleştiricisi yalnızca 4+ segmentli unvan/konu sayfalarını üretip eşleştiriyordu; ara hiyerarşi üst dizinleri (`/adalet-bakanligi/`, `/adalet-bakanligi/gys/`, `/adalet-bakanligi/gys/merkez/`, `/adalet-bakanligi/gys/tasra/`, `/adalet-bakanligi/uds/`, `/adalet-bakanligi/uds/merkez/`, `/adalet-bakanligi/uds/tasra/`, `/adalet-bakanligi/uds/merkez-tasra/`) mevcut değildi.
+
+#### Uygulanan Değişiklikler ve Canlı Dağıtım
+
+- **Commit:** `4ea8eadb` (`origin/main` üzerinde Paket 1–4 commitleriyle birlikte: `f7abc816`, `bff299ea`, `af4628ea`, `8f0df647`, `33d6176b`, `4ea8eadb`).
+- **Kod ve Rota Ağacı:** `src/lib/gys-profil-yolu.mjs` (`GYS_HIYERARSI_DIZINLERI`, `gysHiyerarsiDiziniMi`, `gysAdaletYoluMu`), `src/components/GysHiyerarsiDizini.astro` (8 SSR üst dizin sayfası, `CollectionPage` + `ItemList` + `BreadcrumbList`), `src/pages/gys-app/adalet-bakanligi/[...profil].astro`, `src/components/GysSinavProfili.astro` (tam hiyerarşi breadcrumb'ları), `src/pages/gys-app/sitemap.xml.ts`, `scripts/paylasim-yollari.mjs`, `cloudflare/alt-alan-hizlandir.js` (canlıda bulunan `onparmak.657.com.tr/duello/` dizini korunarak), `docs/gys-yayin.md`, `tests/gys-profil-seo.spec.ts`, `tests/gys-p0-rota-agaci.test.mjs`.
+- **Cloudflare Worker (`alt-alan-hizlandir`):** Rolldown tek modül (`8.16 kB`, `node --check` geçti) canlıya yüklendi (`etag: abef793879640871e6cb0078e15511627f329f73adc800f8f4ea8d6460550056`, `16/12/2026 02:00:37Z`); öncesinde canlı sürüm yedeği alındı ve dağıtım sonrası `purge_cache` (`200 true`) çalıştırıldı.
+- **Yedek Nginx (`kickhex-production`):** `/home/kickadmin/conf/web/gys.657.com.tr/nginx.ssl.conf_gys` ve `nginx.conf_gys` dosyaları `/root/backups/gys-nginx-20261216/` altına yedeklendi; `location ^~ /adalet-bakanligi/` ve `location ^~ /mulakat/` blokları eklendi, root regex'indeki `|adalet-bakanligi|` çıkarıldı; `nginx -t && systemctl reload nginx` hatasız geçti.
+- **GitHub Pages Dağıtımı:** `Derle ve yayımla` koşusu `49697689950` (`derle` + `yayimla`) `16/12/2026 02:25:44Z` itibarıyla `success` ile tamamlandı.
+
+#### Yerel ve Canlı Doğrulama Kanıtları (16/12/2026 · 02:28:02Z)
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Yerel derleme ve testler (`astro check`, `npm.cmd run build`, Node, Playwright) | `astro check`: 678 dosya, 0 hata/0 uyarı. `npm.cmd run build`: **40.571 sayfa**, exit 0, kırık iç bağlantı kapısı PASS. `node --test tests/gys-*.test.mjs`: **39/39 PASS** (19.552 `<loc>` disk + Worker denetimi dâhil). Playwright önizleme (`gys-profil-seo` + `gys-mulakat-rotalari`): **6/6 PASS**. |
+| Canlı YİM Anayasa + 3 üst/alan URL'si (`HTTPS GET`) | **4/4 HTTP 200** (`x-alt-alan: HIT`), exact `<link rel="canonical">`, gerçek `<h1>` (`Türkiye Cumhuriyeti Anayasası`, `Yazı İşleri Müdürü`, `Ortak Sınav Konuları`, `Görevin Niteliğiyle İlgili Konular`), 0 soft-404. |
+| Canlı 8 hiyerarşi üst dizini (`HTTPS GET` + `/` yönlendirmesi) | **8/8 HTTP 200** (gerçek `<h1>` ve canonical eşleşmesi) ve son `/` olmadan **8/8 HTTP 301 → trailing slash**. |
+| Canlı tüm `/adalet-bakanligi/` rota ağacı (`sitemap.xml` tamamı) | **547/547 HTTP 200** (8 hiyerarşi üst dizini + 539 unvan/alan/konu sayfası tek tek canlı HTTPS GET ile doğrulandı; 0 adet 404, 0 soft-404, 0 canonical sapması). Ayrıca `https://gys.657.com.tr/konu/adli-yarg%C4%B1-yazi-isleri/` HTTP 200. |
+| Canlı 12 mülakat ünvan sayfası (`/mulakat/<unvan>/`) | **12/12 HTTP 200** (`infaz-koruma-memuru/` dâhil, exact canonical) ve `/mulakat/infaz-koruma-memuru` → **HTTP 301** → `/mulakat/infaz-koruma-memuru/`. |
+| Canlı eski `/sinav/...` yönlendirmeleri ve gerçek `404` kontrolü | **2/2 tek adımlı HTTP 301** (sorgu dizesi `?src=test` korunarak canonical'a). Olmayan 3 yol + karantinadaki `/soru/eh-adl-06676/` için **4/4 gerçek HTTP 404** (boş `Location`, ana sayfa yönlendirmesi yok). |
+| Canlı `sitemap.xml` ve kardeş alt alan adı + veri bütünlüğü | `https://gys.657.com.tr/sitemap.xml` HTTP 200, **19.552** benzersiz `<loc>`, 0 mükerrer, 0 eski `/sinav/`, 0 eksik hiyerarşi/mülakat rotası. `https://onparmak.657.com.tr/duello/` **HTTP 200** (regresyon yok). `https://657.com.tr/dosyalar/gys-sorular-havuz.json` HTTP 200, SHA-256 `7404916662433a1195374dad779b11ace692397bdae49c11857d0d7cdc4e8535` (birebir eşleşme); canlı Paket 1/3/4 örnek soru sayfaları **3/3 HTTP 200**. |
+
+[Merkezi P0 bulgu](https://denetim.657.com.tr/findings/fnd_a94953b34fd7fe770cddf662) · [GitHub Actions koşusu 49697689950](https://github.com/gokhantasci/657astro/actions/runs/49697689950)
+
