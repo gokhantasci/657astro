@@ -1,6 +1,6 @@
 // @657comtr otomatik Instagram yayınları.
 //   node scripts/instagram-otomasyon.mjs hikaye            → her sabah 09:00 (İstanbul): en yakın geri sayım hikâyesi
-//                                                             (+ enflasyon verisi yarın/bugünse ayrı hikâye; + Pzt/Çar/Cum hesap hikâyesi)
+//                                                             (+ enflasyon verisi yarın/bugünse ayrı hikâye; hesap hikâyeleri yalnız veri değişince)
 //   node scripts/instagram-otomasyon.mjs enflasyon         → beklenti güncellendiyse beklenti + haber özeti gönderisi, resmî veri girildiyse veri gönderisi
 //   node scripts/instagram-otomasyon.mjs tohumla           → mevcut veriyi "paylaşıldı" say (ilk kurulumda geçmişi paylaşmamak için)
 //   node scripts/instagram-otomasyon.mjs onizleme <klasör> → bütün görselleri bugünkü veriyle üretir, hiçbir şey göndermez
@@ -25,12 +25,10 @@ const DEPO = 'gokhantasci/657astro';
 const GORSEL_KLASORU = 'public/ig-ozel/otomasyon';
 const GRAPH = 'https://graph.facebook.com/v21.0';
 const BEKLENEN_KULLANICI = '657comtr';
-const HESAP_HIKAYE_GUNLERI = { 1: 'bedelli', 3: 'kira', 5: 'zabit' };   // 1=Pazartesi, 3=Çarşamba, 5=Cuma (eski haftalık; artık veri değişiminde kullanılır)
 
 // ---------- zaman (İstanbul) ----------
 const istanbulParcalar = (d = new Date()) => Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value]));
 const bugunIso = (d = new Date()) => { const p = istanbulParcalar(d); return `${p.year}-${p.month}-${p.day}`; };
-const haftaGunu = (d = new Date()) => ({ Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 })[istanbulParcalar(d).weekday];
 const gunFarki = (bugun, tarih) => Math.round((Date.parse(tarih.slice(0, 10) + 'T00:00:00Z') - Date.parse(bugun + 'T00:00:00Z')) / 864e5);
 const sayacZamani = s => new Date(s.tarih + (s.tarih.length === 16 ? ':00' : '') + '+03:00');
 
@@ -142,7 +140,7 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
 
 // ---------- iş tanımları ----------
 const etiketler = '#657 #kamupersoneli';
-function sayacIsleri(sayaclar, simdi, v) {
+function sayacIsleri(sayaclar, simdi) {
   const bugun = bugunIso(simdi), isler = [];
   const gelecek = sayaclar.filter(s => s.etkin && sayacZamani(s) > simdi).sort((a, b) => sayacZamani(a) - sayacZamani(b));
   const enflasyonMu = s => /enflasyon|tüfe/i.test(s.baslik);
@@ -153,11 +151,6 @@ function sayacIsleri(sayaclar, simdi, v) {
   if (enf && gunFarki(bugun, enf.tarih) <= 1) {
     const ay = enf.baslik.match(/(\p{L}+ \d{4})/u)?.[1];
     isler.push({ anahtar: `hikaye:${bugun}:enflasyon`, tur: 'hikaye', ad: `${bugun}-enflasyon-duyuru`, olustur: () => G.enflasyonDuyuruHikayesi({ baslik: ay ? `${ay} enflasyon verisi` : enf.baslik, ...bilgi(enf), saat: bilgi(enf).saat || '10:00' }) });
-  }
-  const hesap = HESAP_HIKAYE_GUNLERI[haftaGunu(simdi)];
-  if (hesap) {
-    const f = { bedelli: G.bedelliHikayesi, kira: G.kiraHikayesi, zabit: G.zabitHikayesi }[hesap];
-    isler.push({ anahtar: `hikaye:${bugun}:${hesap}`, tur: 'hikaye', ad: `${bugun}-${hesap}`, olustur: () => f(v, bugun) });
   }
   return isler;
 }
@@ -414,7 +407,7 @@ const haberleriOku = () => JSON.parse(readFileSync(new URL('../src/data/haberler
 const [, , komut, arg] = process.argv;
 const simdi = new Date(), bugun = bugunIso(simdi);
 try {
-  if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi, await hikayeVerisi()));
+  if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi));
   else if (komut === 'ozel-gun') await calistir(ozelGunIsleri(arg || bugun));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
@@ -466,7 +459,7 @@ try {
   } else if (komut === 'onizleme') {
     const v = await hikayeVerisi(), k = arg || 'local-inceleme/ig-otomasyon';
     mkdirSync(join(KOK, k), { recursive: true });
-    const tum = [...sayacIsleri(sayaclariOku(), simdi, v), ...enflasyonIsleri(v, bugun), ...personelIsleri(haberleriOku(), bugun), ...bbkIsleri(haberleriOku(), bugun),
+    const tum = [...sayacIsleri(sayaclariOku(), simdi), ...enflasyonIsleri(v, bugun), ...personelIsleri(haberleriOku(), bugun), ...bbkIsleri(haberleriOku(), bugun),
       { ad: 'hesap-bedelli', olustur: () => G.bedelliHikayesi(v, bugun) }, { ad: 'hesap-kira', olustur: () => G.kiraHikayesi(v, bugun) }, { ad: 'hesap-zabit', olustur: () => G.zabitHikayesi(v, bugun) }];
     for (const i of tum) { writeFileSync(join(KOK, k, `${i.ad}.jpg`), await i.olustur()); console.log('Yazıldı:', join(k, `${i.ad}.jpg`)); }
   } else { console.error('Kullanım: instagram-otomasyon.mjs hikaye | enflasyon | hikaye-degisiklik | personel | bbk | tohumla | onizleme <klasör>'); process.exitCode = 1; }

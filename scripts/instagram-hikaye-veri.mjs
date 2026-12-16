@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url';
 const oku = yol => JSON.parse(readFileSync(new URL('../src/data/' + yol, import.meta.url), 'utf8'));
 const ayEkle = ({ yil, ay }, n) => { const i = yil * 12 + (ay - 1) + n; return { yil: Math.floor(i / 12), ay: (i % 12) + 1 }; };
 
+// Beklenti gönderileri yalnız kartta görünen sayılar değişince yeniden paylaşılır. Anket bağlantısı, yayım tarihi,
+// kur ve büyüme gibi alanlar imzaya girmez.
+export const beklentiImzasi = v => v.ilkBeklenen
+  ? JSON.stringify([v.ilkBeklenen.yil, v.ilkBeklenen.ay, v.ilkBeklenen.oran, ...[v.zam.memur, v.zam.ssk, v.zam.fark].map(n => n.toFixed(2))])
+  : '';
+
 export async function hikayeVerisi() {
   const vite = await createServer({
     root: fileURLToPath(new URL('../', import.meta.url)), configFile: false,
@@ -60,7 +66,7 @@ export async function hikayeVerisi() {
     }
     // --- Değişiklik imzaları (yeni veri geldi mi?) ---
     v.imza = {
-      beklenti: JSON.stringify([anketler.tcmb, anketler.aa, bekler]),
+      beklenti: beklentiImzasi(v),
       veri: sonResmi ? `${sonResmi.yil}-${sonResmi.ay}:${sonResmi.endeks}` : '',
       bedelli: `${tahmin.mevcut.bedelli}:${tahmin.yeni.bedelli}:${tahmin.kumulatifZam}`,
       kira: `${v.kira.donem.yil}-${v.kira.donem.ay}:${v.kira.oran.toFixed(4)}:${v.kira.tahmini}:${v.kira.resmiOnceki ? `${v.kira.resmiOnceki.donem.yil}-${v.kira.resmiOnceki.donem.ay}:${v.kira.resmiOnceki.oran.toFixed(4)}` : ''}`,

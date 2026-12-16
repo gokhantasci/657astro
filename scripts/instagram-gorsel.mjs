@@ -2,6 +2,7 @@
 // Veri kaynağı: scripts/instagram-hikaye-veri.mjs. Yayın: scripts/instagram-otomasyon.mjs.
 import sharp from 'sharp';
 import { TEMALAR, kapakHazirla } from './instagram-kart-sablon.mjs';
+import { olc, satirlaraBol as sar, sigacakPunto, kirp } from './instagram-yazi-olcu.mjs';
 
 const FONT = 'DejaVu Sans, Arial, Helvetica, sans-serif';
 const SERIF = 'DejaVu Serif, Georgia, Times New Roman, serif';
@@ -30,23 +31,13 @@ export const ayDe = a => `${ayEtiket(a)}’${yilEki(a.yil)}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const t = (x, y, s, boyut, renk = C.beyaz, agirlik = 700, anchor = 'start', font = FONT) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-size="${boyut}" font-weight="${agirlik}" fill="${renk}">${esc(s)}</text>`;
-const gw = (c, p) => p * (/[A-ZÇĞİÖŞÜ0-9%]/.test(c) ? 0.72 : /[ıilIjtf.,:;()\- ]/.test(c) ? 0.36 : 0.54);
-const sar = (metin, genislik, punto) => {
-  const out = []; let satir = '', w = 0;
-  for (const k of String(metin).split(/\s+/)) {
-    const kw = [...k].reduce((a, c) => a + gw(c, punto), 0), b = satir ? gw(' ', punto) : 0;
-    if (satir && w + b + kw > genislik) { out.push(satir); satir = k; w = kw; } else { satir = satir ? satir + ' ' + k : k; w += b + kw; }
-  }
-  if (satir) out.push(satir);
-  return out;
-};
 // Künye: 657 kutusu + alan adı, altında ince çizgi ve kalın vurgu parçası (gazete başlığı).
 const beyazVurgu = () => C.kirmizi === '#ffffff';
 const logo = (x, y) => `<rect x="${x}" y="${y}" width="124" height="64" fill="${beyazVurgu() ? '#ffffff' : '#c8102e'}"/>${t(x + 62, y + 46, '657', 42, beyazVurgu() ? '#b30f22' : '#ffffff', 700, 'middle')}${t(x + 140, y + 46, '.com.tr', 42)}`;
 const kunyeCizgi = y => `<rect x="56" y="${y + 2}" width="968" height="2" fill="${C.cizgi}" opacity=".35"/><rect x="56" y="${y}" width="190" height="6" fill="${C.kirmizi}"/>`;
 const rozet = (y, metin, renk, genislik) => `<rect x="56" y="${y}" width="${genislik}" height="56" fill="${renk}"/>${t(56 + genislik / 2, y + 39, metin, 26, renk === C.yesil ? '#ffffff' : C.altinUstu, 700, 'middle')}`;
 // Rozet genişliği metne göre
-const rozetOto = (y, metin, renk) => rozet(y, metin, renk, Math.round([...metin].reduce((a, c) => a + gw(c, 26) * 1.1, 0) + 60));
+const rozetOto = (y, metin, renk) => rozet(y, metin, renk, Math.round(olc(metin, 26, 'sans') + 60));
 const jpeg = async (govde, h) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${h}" viewBox="0 0 1080 ${h}"><defs><linearGradient id="z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.zemin}"/><stop offset="1" stop-color="${C.zemin2}"/></linearGradient></defs><rect width="1080" height="${h}" fill="url(#z)"/>${govde}</svg>`)).jpeg({ quality: 92 }).toBuffer();
 const kart = (y, h, ic) => `<rect x="56" y="${y}" width="968" height="${h}" fill="${C.kart}"/><rect x="56" y="${y}" width="968" height="${h}" fill="none" stroke="${C.cizgi}" stroke-opacity=".18" stroke-width="2"/><rect x="56" y="${y}" width="14" height="${h}" fill="${C.kirmizi}"/>${ic}`;
 const baslikSatirlari = (satirlar, y = 470, boy = 70, adim = 92) => satirlar.map((l, i) => t(56, y + i * adim, l, boy, C.beyaz, 700, 'start', SERIF)).join('');
@@ -61,8 +52,10 @@ const gonderi = (tarihYazi, govde) => jpeg(logo(56, 40) + t(1024, 90, tarihYazi,
 // o: { baslik, kalan (gün), saat ('10:00' | ''), tarih (YYYY-MM-DD), bugun (YYYY-MM-DD) }
 export async function geriSayimHikayesi(o) {
   temaUygula('geri:' + o.bugun);
-  const satir = sar(o.baslik.replace(' · ', ': '), 940, 70);
-  let g = rozet(300, 'GERİ SAYIM', C.altin, 230) + baslikSatirlari(satir);
+  const baslik = o.baslik.replace(' · ', ': ');
+  const boy = sigacakPunto(baslik, 968, 70);
+  const satir = sar(baslik, 968, boy);
+  let g = rozet(300, 'GERİ SAYIM', C.altin, 230) + baslikSatirlari(satir, 470, boy);
   const y0 = 470 + satir.length * 92 + 80;
   const n = String(o.kalan);
   const ic = o.kalan > 1
@@ -187,12 +180,11 @@ export async function haberHikayesi(o) {
   const tm = temaUygula('haber:' + (o.id || o.baslik));
   const etiket = String(o.kategori || 'Haber').toLocaleUpperCase('tr-TR'), etW = Math.round(etiket.length * 23 + 54);
   const kapakVar = Boolean(o.kapak);
-  const baslikBoy = kapakVar ? 68 : 90;
-  let satir = sar(o.baslik, 968, baslikBoy * 1.12);
+  const baslikBoy = sigacakPunto(o.baslik, 968, kapakVar ? 68 : 90);
   const enFazla = kapakVar ? 5 : 7;
-  if (satir.length > enFazla) { satir = satir.slice(0, enFazla); satir[enFazla - 1] = satir[enFazla - 1].replace(/[\s.,;:]*\S*$/, '') + '…'; }
+  const satir = kirp(sar(o.baslik, 968, baslikBoy), enFazla, 968, baslikBoy);
   const adim = Math.round(baslikBoy * 1.22), y0 = kapakVar ? 930 : 460, son = y0 + (satir.length - 1) * adim;
-  const acik = o.aciklama ? sar(o.aciklama, 968, 32 * 1.1).slice(0, 3) : [];
+  const acik = o.aciklama ? sar(o.aciklama, 968, 32, 'sans').slice(0, 3) : [];
   let g = '';
   if (kapakVar) g += `<rect x="56" y="262" width="968" height="484" fill="none" stroke="${C.cizgi}" stroke-opacity=".25" stroke-width="2"/>`
     + `<rect x="56" y="746" width="${etW}" height="54" fill="${C.kirmizi}"/>` + t(56 + etW / 2, 783, etiket, 26, C.kirmiziUstu, 700, 'middle');
@@ -219,12 +211,12 @@ export async function personelHaberiGonderisi(h) {
   const kurum = h.institution || (hskMi ? 'HÂKİMLER VE SAVCILAR KURULU' : bbkMi ? 'BİLİRKİŞİLİK BÖLGE KURULU' : 'ADALET BAKANLIĞI');
   const rozetMetin = bbkMi ? 'BBK DUYURUSU' : sonucMu ? 'SONUÇ & İLAN' : (hskMi ? 'HSK DUYURUSU' : 'PERSONEL DUYURUSU');
   let s = rozetOto(155, rozetMetin, sonucMu ? C.yesil : C.altin);
-  const kurumBoy = kurum.length > 26 ? 46 : 54;
+  const kurumBoy = sigacakPunto(kurum.replace(/\s+/g, '\u00a0'), 968, kurum.length > 26 ? 46 : 54, 'sans');
   s += t(56, 294, kurum, kurumBoy, C.altin, 800);
-  let boy = 60;
-  let satir = sar(h.title, 950, boy * 1.08);
-  if (satir.length > 4) { boy = 50; satir = sar(h.title, 950, boy * 1.08); }
-  if (satir.length > 6) { satir = satir.slice(0, 6); satir[5] = satir[5].replace(/[\s.,;:]*\S*$/, '') + '…'; }
+  let boy = sigacakPunto(h.title, 968, 60);
+  let satir = sar(h.title, 968, boy);
+  if (satir.length > 4) { boy = Math.min(boy, 50); satir = sar(h.title, 968, boy); }
+  satir = kirp(satir, 6, 968, boy);
   const adim = Math.round(boy * 1.24);
   const yBaslik = 374;
   s += baslikSatirlari(satir, yBaslik, boy, adim);
@@ -235,10 +227,11 @@ export async function personelHaberiGonderisi(h) {
   s += t(56, yBaslik + satir.length * adim + 4, 'Yayınlandı', boy, yayinRenk, 800, 'start', SERIF);
   let host = 'adalet.gov.tr';
   try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
-  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : bbkMi ? 'Bilirkişilik' : 'Personel Duyurusu')).slice(0, 48);
+  const etiketYazi = (h.tags && h.tags.length ? h.tags.join(' · ') : (hskMi ? 'HSK Duyurusu' : bbkMi ? 'Bilirkişilik' : 'Personel Duyurusu'));
+  const etiketSigan = kirp(sar(etiketYazi, 660, 30, 'sans'), 1, 660, 30, 'sans')[0];
   const yK = 960;
   s += kart(yK, 240,
-    t(100, yK + 66, 'Kategori', 28, C.soluk, 400) + t(980, yK + 66, etiketYazi, 30, C.beyaz, 700, 'end')
+    t(100, yK + 66, 'Kategori', 28, C.soluk, 400) + t(980, yK + 66, etiketSigan, 30, C.beyaz, 700, 'end')
     + cizgi(yK + 95)
     + t(100, yK + 148, 'Resmî kaynak', 28, C.soluk, 400) + t(980, yK + 148, host, 30, C.altin, 700, 'end')
     + cizgi(yK + 177)
@@ -271,13 +264,14 @@ export async function ozelGunGonderisi(o) {
   let s = motif;
   const rozetRenk = o.tur === 'milli' ? C.beyaz : (o.tur === 'bayram' || o.tur === 'kandil' || o.tur === 'anma') ? C.altin : C.kirmizi;
   const rozetYaziRenk = o.tur === 'milli' ? C.kirmiziUstu : (o.tur === 'bayram' || o.tur === 'kandil' || o.tur === 'anma') ? C.altinUstu : C.kirmiziUstu;
-  const rw = Math.round([...o.rozet].reduce((a, c) => a + gw(c, 26) * 1.1, 0) + 64);
+  const rw = Math.round(olc(o.rozet, 26, 'sans') + 64);
   s += `<rect x="56" y="175" width="${rw}" height="54" fill="${rozetRenk}"/>` + t(56 + rw / 2, 211, o.rozet, 26, rozetYaziRenk, 700, 'middle');
 
   // Ana başlık (gün adı)
   let bBoy = 72;
-  let bSatir = sar(o.baslik, 940, bBoy * 1.06);
-  if (bSatir.length > 3) { bBoy = 58; bSatir = sar(o.baslik, 940, bBoy * 1.06); }
+  bBoy = sigacakPunto(o.baslik, 940, bBoy);
+  let bSatir = sar(o.baslik, 940, bBoy);
+  if (bSatir.length > 3) { bBoy = Math.min(bBoy, 58); bSatir = sar(o.baslik, 940, bBoy); }
   const bAdim = Math.round(bBoy * 1.2);
   s += baslikSatirlari(bSatir, 325, bBoy, bAdim);
   const yCizgi = 325 + (bSatir.length - 1) * bAdim + 48;
@@ -285,8 +279,8 @@ export async function ozelGunGonderisi(o) {
 
   // Tebrik / anma metni kartı
   let mBoy = 40;
-  let mSatir = sar(o.mesaj, 860, mBoy * 1.04);
-  if (mSatir.length > 5) { mBoy = 34; mSatir = sar(o.mesaj, 860, mBoy * 1.04); }
+  let mSatir = sar(o.mesaj, 860, mBoy, 'sans');
+  if (mSatir.length > 5) { mBoy = 34; mSatir = sar(o.mesaj, 860, mBoy, 'sans'); }
   if (mSatir.length > 7) mSatir = mSatir.slice(0, 7);
   const mAdim = Math.round(mBoy * 1.45);
   const yKart = Math.max(yCizgi + 55, 620);

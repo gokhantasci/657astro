@@ -2,6 +2,7 @@
 // instagram-paylas.mjs yalnız arkaSvg/kartSvg/temaSec/kapakHazirla'yı çağırır; görünüm değişikliği burada yapılır.
 // Tema, haber kimliğinden (sha1 kısaltması) türetilir: haberler arasında rastgele dağılır ama aynı haber
 // her derlemede aynı kartı üretir (Instagram'a giden görsel ile sitedeki kart tutarlı kalır).
+import { satirlaraBol, sigacakPunto, kirp } from './instagram-yazi-olcu.mjs';
 
 const SANS = 'DejaVu Sans, Arial, Helvetica, sans-serif';
 const SERIF = 'DejaVu Serif, Georgia, Times New Roman, serif';
@@ -42,6 +43,8 @@ const tarihUzun = iso => { const [y, m, d] = iso.split('-').map(Number); return 
 // DejaVu için ihtiyatlı genişlik tahmini (yedek fontlar daha dar çıkar, taşma olmaz).
 const gw = (c, p, kalin) => p * (/[A-ZÇĞİÖŞÜ]/.test(c) ? (kalin ? 0.82 : 0.72) : /[0-9]/.test(c) ? (kalin ? 0.72 : 0.64) : /[ıilIjtf.,:;()'\- ]/.test(c) ? (kalin ? 0.4 : 0.34) : /[mwMW]/.test(c) ? (kalin ? 1.0 : 0.9) : (kalin ? 0.68 : 0.58));
 function sar(metin, genislik, punto, kalin, enFazla) {
+  // Kalın metin serif başlıktır: fontun gerçek harf genişlikleriyle kırılır.
+  if (kalin) return kirp(satirlaraBol(metin, genislik, punto), enFazla || Infinity, genislik, punto);
   const out = []; let satir = '', w = 0;
   for (const k of String(metin).split(/\s+/).filter(Boolean)) {
     const kw = [...k].reduce((a, c) => a + gw(c, punto, kalin), 0), b = satir ? gw(' ', punto, kalin) : 0;
@@ -88,8 +91,8 @@ ${yazi(1024, 94, tarihUzun(h.date), 30, t.soluk, 400, 'text-anchor="end"')}
 
   let govde;
   if (kapakVar) {
-    let boy = 58, s = sar(h.title, GEN, boy, true);
-    for (const b of [54, 50, 46]) { if (s.length <= 4) break; boy = b; s = sar(h.title, GEN, b, true); }
+    let boy = sigacakPunto(h.title, GEN, 58), s = sar(h.title, GEN, boy, true);
+    for (const b of [54, 50, 46]) { if (s.length <= 4) break; boy = Math.min(boy, b); s = sar(h.title, GEN, b, true); }
     s = sar(h.title, GEN, boy, true, 4);
     const adim = Math.round(boy * 1.24), y0 = 770, son = y0 + (s.length - 1) * adim;
     const acik = sar(h.description || '', GEN, 32, false, 2), ay = son + 62;
@@ -99,8 +102,8 @@ ${yazi(KAPAK.x + etW / 2, KAPAK.y + KAPAK.h + 37, kategori, 26, t.vurguUstu, 700
 ${s.map((x, i) => yazi(56, y0 + i * adim, x, boy, t.yazi, 700, '', SERIF)).join('\n')}
 ${acik.map((x, i) => yazi(56, ay + i * 44, x, 32, t.soluk, 400)).join('\n')}`;
   } else {
-    let boy = 84, s = sar(h.title, GEN, boy, true);
-    for (const b of [76, 68, 62, 56, 52]) { if (s.length <= 5) break; boy = b; s = sar(h.title, GEN, b, true); }
+    let boy = sigacakPunto(h.title, GEN, 84), s = sar(h.title, GEN, boy, true);
+    for (const b of [76, 68, 62, 56, 52]) { if (s.length <= 5) break; boy = Math.min(boy, b); s = sar(h.title, GEN, b, true); }
     s = sar(h.title, GEN, boy, true, 6);
     const adim = Math.round(boy * 1.22), y0 = 300, son = y0 + (s.length - 1) * adim;
     const acik = sar(h.description || '', GEN, 34, false, 3), ay = son + 100;
