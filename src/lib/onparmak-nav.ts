@@ -9,6 +9,7 @@ export const ONPARMAK_NAV: SubdomainNavItem[] = [
   { href: '/dersler/', label: 'Dersler' },
   { href: '/egzersizler/', label: 'Egzersizler' },
   { href: '/arsiv/', label: 'Metin Arşivi' },
+  { href: '/siralama/', label: 'Sıralama' },
   { href: '/gecmis/', label: 'Geçmiş' },
 ];
 

@@ -1,6 +1,7 @@
 ---
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
+import OnParmakAktif from './OnParmakAktif.astro';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 
@@ -211,6 +212,7 @@ const jsonLd = [
     </details>
 
     <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Çözülen Sınav & Ders Çalışması" birim="çalışma" />
+    <OnParmakAktif />
   </div>
 
   <script>import '../scripts/on-parmak-dersler';</script>

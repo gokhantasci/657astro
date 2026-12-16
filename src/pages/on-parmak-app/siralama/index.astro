@@ -1,0 +1,73 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import OnParmakAktif from '../../../components/OnParmakAktif.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Klavye Sıralaması: günlük, haftalık, aylık | onparmak.657.com.tr';
+const description = '3 dakikalık yarışa katılın; günlük, haftalık ve aylık on parmak klavye sıralamasını görün.';
+---
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical="https://onparmak.657.com.tr/siralama/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={hizmetAnahtarKelimeleri('onparmak')}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="dir__head">
+        <h1>Klavye sıralaması</h1>
+        <p>3 dakikalık yarışta en çok doğru kelimeyi yazan üstte. Yanlış oranı %25'i geçen denemeler listeye girmez.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page ys" data-ys>
+    <OnParmakAktif />
+    <section class="panel ys-kutu" data-solid aria-label="Yarış">
+      <p data-ys-durum role="status">Başla dediğinizde süre hemen işler. Takma adınızı sistem verir.</p>
+      <button type="button" class="btn" data-ys-basla>Yarışa başla</button>
+      <div data-ys-alan hidden>
+        <p class="ys-sure num" data-ys-sure></p>
+        <div class="ys-metin" data-ys-metin tabindex="0"></div>
+        <label class="ys-etiket" for="ys-yazi">Yazı alanı</label>
+        <textarea id="ys-yazi" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-ys-yazi></textarea>
+      </div>
+    </section>
+
+    <section class="panel ys-kutu" data-solid aria-labelledby="ys-liste-baslik">
+      <h2 id="ys-liste-baslik">Liste</h2>
+      <div class="ys-donem" role="group" aria-label="Dönem">
+        <button type="button" class="btn btn--quiet btn--kucuk" data-ys-donem="gun" aria-pressed="true">Bugün</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-ys-donem="hafta" aria-pressed="false">Bu hafta</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-ys-donem="ay" aria-pressed="false">Bu ay</button>
+      </div>
+      <table class="grid grid--sayi">
+        <thead><tr><th>Sıra</th><th>Takma ad</th><th>Doğru</th><th>Yanlış</th></tr></thead>
+        <tbody data-ys-liste><tr><td colspan="4">Yükleniyor…</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    import '../../../scripts/on-parmak-siralama';
+  </script>
+</SubdomainLayout>
+
+<style>
+  .ys { display: grid; gap: var(--space-lg); }
+  .ys-kutu { display: grid; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); }
+  .ys-kutu > button { justify-self: start; }
+  .ys-metin { max-height: 9rem; overflow-y: auto; line-height: 1.8; user-select: none; margin-block-end: var(--space-sm); }
+  .ys-sure { font-size: 1.4rem; font-weight: 700; margin: 0; }
+  .ys-etiket { font-size: var(--text-xs); color: var(--color-muted); }
+  .ys textarea { width: 100%; font: inherit; }
+  .ys-donem { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ys-donem [aria-pressed='true'] { font-weight: 700; text-decoration: underline; }
+</style>

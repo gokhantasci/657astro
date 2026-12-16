@@ -5,7 +5,7 @@ from urllib.request import urlopen
 from urllib.parse import urljoin,urlsplit
 from concurrent.futures import ThreadPoolExecutor
 import json,re,hashlib
-import fitz
+import pymupdf as fitz
 root=Path('artifacts/hsk-20261104')
 rehber=json.loads((root/'adli-ve-idari-yargi-listesi.json').read_text(encoding='utf-8'))
 names={'Ağır Ceza Merkezleri':'adli-rehber','Cumhuriyet Başsavcılıkları':'bassavcilik','BAM Merkezleri Haritası':'bam-harita','İdari Yargı Merkezleri':'idari-rehber','BİM Merkezleri Haritası':'bim-harita'}

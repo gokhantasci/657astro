@@ -124,5 +124,6 @@ def register_klavye_metrics(app, db, limited):
             secili=secili,
             enZorMetinler=en_zor[:15],
             toplamYazim=sum(x['toplam'] for x in en_zor),
+            metinler=metinler if request.args.get('tum') == '1' else None,
             saatDilimi='Europe/Istanbul',
         )

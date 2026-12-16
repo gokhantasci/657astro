@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
+import OnParmakAktif from './OnParmakAktif.astro';
 import veri from '../data/klavye-zorluk-ve-sik-200.json';
 import { ZORLUK_KRITERLERI } from '../lib/klavye-zorluk';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
@@ -49,6 +50,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
 
   <div class="container page zr-sayfa" data-zorluk-sayfa>
     <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Zorluk & Hız Çalışmaları" birim="çalışma" />
+    <OnParmakAktif />
 
     <!-- En Sık 200 Kelime + En Zor 5 Karma Metin -->
     <div class="zr-ikili">
@@ -130,6 +132,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
       <div class="panel__head">
         <div>
           <h2 id="zr-liste-baslik">Yukarıdan Aşağıya Metin Zorluk Sıralaması ({veri.siraliMetinler.length} Resmî Metin)</h2>
+          <p class="zr-alt">Bir metinde en az 30 çalışma birikince puana kullanıcıların net hızı ve hata oranı da katılır.</p>
           <p class="zr-alt" data-zr-durum>{veri.siraliMetinler.length} metin en zordan en kolaya sıralı gösteriliyor.</p>
         </div>
       </div>
@@ -184,6 +187,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
             {veri.siraliMetinler.map((m, idx) => (
               <tr
                 data-zr-satir
+                data-metin-id={m.metinId}
                 data-sira={String(idx + 1)}
                 data-ad={m.ad}
                 data-puan={String(m.puan)}
@@ -204,7 +208,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
                 <td>
                   <span class={`zr-rozet zr-rozet--${m.seviye === 'Çok Zor' ? 'cok-zor' : m.seviye === 'Zor' ? 'zor' : m.seviye === 'Orta' ? 'orta' : 'kolay'}`}>{m.seviye}</span>
                 </td>
-                <td class="num"><strong>{m.puan}</strong></td>
+                <td class="num"><strong data-zr-puan>{m.puan}</strong><small class="zr-alt" data-zr-kullanici hidden style="display:block;"></small></td>
                 <td class="num">{m.ortUzunluk}</td>
                 <td class="num">%{m.uzunOran}</td>
                 <td class="num">%{m.ozelHarfOran}</td>
@@ -220,6 +224,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
 </Kabuk>
 
 <script>
+  import { harmanZorlukPuani, zorlukSeviyesiEtiketi, type MetinIstatistigi } from '../lib/klavye-zorluk';
   const kok = document.querySelector<HTMLElement>('[data-zorluk-sayfa]');
   if (kok) {
     const ara = kok.querySelector<HTMLInputElement>('[data-zr-ara]')!;
@@ -248,6 +253,37 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
     };
 
     ara.addEventListener('input', uygula);
+
+    // Yeterli çalışma biriken metinlerde sabit puan kullanıcı performansıyla harmanlanır.
+    const rozetSinifi: Record<string, string> = { 'Çok Zor': 'cok-zor', Zor: 'zor', Orta: 'orta', Kolay: 'kolay' };
+    void fetch('/_657-servis/api/klavye-istatistik?tum=1')
+      .then((y) => (y.ok ? y.json() : null))
+      .then((v: { metinler?: Record<string, MetinIstatistigi> } | null) => {
+        const hepsi = Object.values(v?.metinler ?? {});
+        const toplam = hepsi.reduce((t, m) => t + m.toplam, 0);
+        if (!toplam) return;
+        const genel = (alan: 'ortalamaNet' | 'ortalamaHataOrani') => hepsi.reduce((t, m) => t + m[alan] * m.toplam, 0) / toplam;
+        const genelNet = genel('ortalamaNet');
+        const genelHata = genel('ortalamaHataOrani');
+        for (const tr of satirlar) {
+          const metin = v!.metinler![tr.dataset.metinId!];
+          if (!metin) continue;
+          const sabit = Number(tr.dataset.puan);
+          const puan = harmanZorlukPuani(sabit, metin, genelNet, genelHata);
+          const not = tr.querySelector<HTMLElement>('[data-zr-kullanici]')!;
+          not.textContent = `${metin.toplam} çalışma, ort. ${metin.ortalamaNet} net`;
+          not.hidden = false;
+          const seviye = zorlukSeviyesiEtiketi(puan);
+          tr.dataset.puan = String(puan);
+          tr.dataset.seviye = seviye;
+          tr.querySelector('[data-zr-puan]')!.textContent = String(puan);
+          const rozet = tr.querySelector<HTMLElement>('.zr-rozet')!;
+          rozet.textContent = seviye;
+          rozet.className = `zr-rozet zr-rozet--${rozetSinifi[seviye]}`;
+        }
+        uygula();
+      })
+      .catch(() => {});
     sev.addEventListener('change', uygula);
     kurum.addEventListener('change', uygula);
     yil.addEventListener('change', uygula);

@@ -1,5 +1,5 @@
 from review import *
-import secrets,time,sys,fitz
+import secrets,time,sys,pymupdf as fitz
 PGM='https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf'
 L='619bf1f24418325e2f60c909c086f897d8b5ddfd6116bf70b684dd50a73a5cc8'
 G='faa05d7c4c88dc5323321542863261a2bd7ac9420f3436aadb778e56b7c72153'

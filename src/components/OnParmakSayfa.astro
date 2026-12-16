@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { yerelYol } from '../lib/site-yolu';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
+import OnParmakAktif from './OnParmakAktif.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
@@ -620,6 +621,7 @@ const jsonLd = [
     </section>
 
     <PlatformSayacSeridi tur="onparmak" baslik="On Parmak Platformu — Çözülen Sınav & Metin İstatistikleri" birim="sınav" />
+    <OnParmakAktif />
 
     <dialog class="op-tamekran-onay op-mod-dialog" data-op-tamekran-onay aria-labelledby="op-tamekran-baslik">
       <div class="op-mod-dialog__ust">

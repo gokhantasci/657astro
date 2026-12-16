@@ -1,0 +1,162 @@
+"""On Parmak: canlı çalışan sayısı ve sunucuda puanlanan 3 dakikalık yarış.
+
+Metni ve süreyi sunucu verir, puanı sunucu hesaplar; istemciden puan kabul edilmez.
+Takma adı sistem üretir (serbest metin yok). Bu önlemler otomatik yazan bir botu
+tamamen engelleyemez; hız sınırı ve tek kullanımlık yarış kimliği işi zorlaştırır.
+"""
+import hashlib
+import hmac
+import json
+import os
+import random
+import re
+import secrets
+import time
+from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
+from pathlib import Path
+
+from flask import abort, jsonify, request
+
+SURE = 180
+ERKEN_PAY = 3
+GEC_PAY = 30
+AZAMI_HIZ = 15  # saniyedeki karakter; dünya düzeyi yazım bunun altında kalır
+NABIZ_SURESI = 90
+TR = timezone(timedelta(hours=3))
+KIMLIK_RE = re.compile(r'^[A-Za-z0-9-]{16,64}$')
+
+SIFATLAR = ('Çevik', 'Sakin', 'Dikkatli', 'Kararlı', 'Hızlı', 'Usta', 'Azimli', 'Titiz',
+            'Neşeli', 'Sabırlı', 'Keskin', 'Parlak', 'Güçlü', 'Zarif', 'Atak', 'Bilge')
+ADLAR = ('Turna', 'Atmaca', 'Sincap', 'Kartal', 'Ceylan', 'Yunus', 'Martı', 'Leylek',
+         'Kirpi', 'Tay', 'Kumru', 'Vaşak', 'Serçe', 'Baykuş', 'Karaca', 'Şahin')
+
+
+def takma_ad(ozet):
+    b = bytes.fromhex(ozet[:8])
+    return f'{SIFATLAR[b[0] % len(SIFATLAR)]} {ADLAR[b[1] % len(ADLAR)]} {(b[2] * 256 + b[3]) % 90 + 10}'
+
+
+def puanla(metin, yazilan):
+    """Sırayı koruyarak doğru kelimeleri sayar; atlanan kelime sonrasını bozmaz."""
+    kelimeler = yazilan.split()
+    hedef = metin.split()[:len(kelimeler) + 60]
+    dogru = sum(b.size for b in SequenceMatcher(None, hedef, kelimeler, autojunk=False).get_matching_blocks())
+    return dogru, len(kelimeler) - dogru
+
+
+def donem_baslangici(donem, simdi):
+    gun = datetime.fromtimestamp(simdi, TR).replace(hour=0, minute=0, second=0, microsecond=0)
+    if donem == 'hafta':
+        gun -= timedelta(days=gun.weekday())
+    elif donem == 'ay':
+        gun = gun.replace(day=1)
+    return gun.timestamp()
+
+
+def register_klavye_yaris(app, db, limited):
+    burasi = Path(__file__).resolve()
+    adaylar = [os.getenv('ONERI_KLAVYE_METINLERI'), burasi.parent / 'klavye-metinleri.json']
+    if len(burasi.parents) > 2:
+        adaylar.append(burasi.parents[2] / 'public' / 'veri' / 'klavye-metinleri.json')
+    metinler = []
+    for aday in adaylar:
+        if aday and Path(aday).is_file():
+            metinler = json.loads(Path(aday).read_text(encoding='utf-8'))['metinler']
+            break
+
+    with db() as conn:
+        conn.executescript('''
+            CREATE TABLE IF NOT EXISTS klavye_nabiz (kimlik TEXT PRIMARY KEY, ag TEXT NOT NULL, t REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS klavye_yaris (id TEXT PRIMARY KEY, kimlik TEXT NOT NULL, t0 REAL NOT NULL, metin TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS klavye_skor (kimlik TEXT NOT NULL, dogru INTEGER NOT NULL, yanlis INTEGER NOT NULL, t REAL NOT NULL);
+            CREATE INDEX IF NOT EXISTS klavye_skor_zaman ON klavye_skor(t);''')
+
+    def ozet(deger):
+        return hmac.new(app.secret_key.encode(), deger.encode(), hashlib.sha256).hexdigest()
+
+    def govde():
+        if request.headers.get('Origin') not in app.config['ORIGINS']:
+            abort(403)
+        veri = request.get_json(silent=True)
+        if not isinstance(veri, dict) or not KIMLIK_RE.match(str(veri.get('kimlik', ''))):
+            abort(400)
+        return veri, ozet('klavye:' + veri['kimlik'])
+
+    @app.route('/api/klavye/nabiz', methods=['GET', 'POST', 'OPTIONS'])
+    def klavye_nabiz():
+        if request.method == 'OPTIONS':
+            return '', 204
+        simdi = time.time()
+        if request.method == 'POST':
+            _, kimlik = govde()
+            limited('klavye-nabiz', 600, 60)
+        with db() as conn:
+            conn.execute('DELETE FROM klavye_nabiz WHERE t < ?', (simdi - NABIZ_SURESI,))
+            if request.method == 'POST':
+                conn.execute('INSERT OR REPLACE INTO klavye_nabiz VALUES (?, ?, ?)',
+                             (kimlik, ozet('ag:' + str(request.remote_addr)), simdi))
+            # Aynı ağdan en çok 50 kişi sayılır (kurum ağları paylaşımlıdır).
+            aktif = conn.execute('SELECT COALESCE(SUM(MIN(n, 50)), 0) FROM '
+                                 '(SELECT COUNT(*) n FROM klavye_nabiz GROUP BY ag)').fetchone()[0]
+        return jsonify(aktif=aktif)
+
+    @app.route('/api/klavye/yaris/basla', methods=['POST', 'OPTIONS'])
+    def klavye_basla():
+        if request.method == 'OPTIONS':
+            return '', 204
+        _, kimlik = govde()
+        limited('klavye-basla', 120, 600)
+        if not metinler:
+            abort(503)
+        karisik = random.sample(metinler, len(metinler))
+        metin = ''
+        for parca in karisik:
+            metin = f'{metin} {parca}'.strip()
+            if len(metin) >= AZAMI_HIZ * SURE:
+                break
+        yaris = secrets.token_urlsafe(24)
+        simdi = time.time()
+        with db() as conn:
+            conn.execute('DELETE FROM klavye_yaris WHERE t0 < ? OR kimlik = ?', (simdi - SURE - GEC_PAY, kimlik))
+            conn.execute('INSERT INTO klavye_yaris VALUES (?, ?, ?, ?)', (yaris, kimlik, simdi, metin))
+        return jsonify(id=yaris, metin=metin, sure=SURE, ad=takma_ad(kimlik))
+
+    @app.route('/api/klavye/yaris/bitir', methods=['POST', 'OPTIONS'])
+    def klavye_bitir():
+        if request.method == 'OPTIONS':
+            return '', 204
+        veri, kimlik = govde()
+        limited('klavye-bitir', 120, 600)
+        yazilan = veri.get('yazilan')
+        if not isinstance(yazilan, str) or len(yazilan) > AZAMI_HIZ * SURE:
+            abort(400)
+        simdi = time.time()
+        with db() as conn:
+            conn.execute('BEGIN IMMEDIATE')
+            satir = conn.execute('SELECT t0, metin FROM klavye_yaris WHERE id = ? AND kimlik = ?',
+                                 (str(veri.get('id', '')), kimlik)).fetchone()
+            if not satir or not SURE - ERKEN_PAY <= simdi - satir['t0'] <= SURE + GEC_PAY:
+                return jsonify(hata='Yarış süresi doğrulanamadı.'), 409
+            conn.execute('DELETE FROM klavye_yaris WHERE id = ?', (veri['id'],))
+            dogru, yanlis = puanla(satir['metin'], yazilan)
+            # Kâtiplik ölçütündeki gibi yanlış oranı %25'i geçen sonuç listeye girmez.
+            listede = dogru >= 10 and yanlis * 4 <= dogru + yanlis
+            conn.execute('DELETE FROM klavye_skor WHERE t < ?', (simdi - 62 * 86400,))
+            if listede:
+                conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi))
+        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=takma_ad(kimlik))
+
+    @app.route('/api/klavye/liderlik', methods=['GET', 'OPTIONS'])
+    def klavye_liderlik():
+        donem = request.args.get('donem', 'gun')
+        if donem not in ('gun', 'hafta', 'ay'):
+            abort(400)
+        with db() as conn:
+            # MAX(dogru * 1000000 - yanlis): kişinin en iyi denemesi (çok doğru, sonra az yanlış).
+            satirlar = conn.execute(
+                'SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS s, dogru, yanlis FROM klavye_skor '
+                'WHERE t >= ? GROUP BY kimlik ORDER BY s DESC LIMIT 20',
+                (donem_baslangici(donem, time.time()),)).fetchall()
+        return jsonify(donem=donem, liste=[
+            {'ad': takma_ad(r['kimlik']), 'dogru': r['dogru'], 'yanlis': r['yanlis']} for r in satirlar])

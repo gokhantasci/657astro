@@ -1,6 +1,7 @@
 ---
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
+import OnParmakAktif from './OnParmakAktif.astro';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
@@ -69,6 +70,7 @@ const jsonLd = [
   </header>
 
   <div class="container page" data-op-ana>
+    <OnParmakAktif />
     <div class="op-sayac-wrap" id="opSayacWrap">
       <section class="op-ana-sayac" data-platform-sayac="onparmak" aria-label="Yazılan metin istatistikleri">
         <div class="op-ana-sayac__kart" data-heatmap-scope="bugun" tabindex="0">

@@ -1,0 +1,12 @@
+---
+// Şu an çalışan sayısı. Servis yanıt vermezse satır hiç görünmez.
+---
+<p class="op-aktif" data-op-aktif hidden aria-live="polite">Şu an <strong class="num" data-op-aktif-sayi></strong> kişi çalışıyor</p>
+
+<script>
+  import '../scripts/on-parmak-aktif';
+</script>
+
+<style>
+  .op-aktif { margin: 0; font-size: var(--text-xs); color: var(--color-muted); }
+</style>

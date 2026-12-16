@@ -91,3 +91,22 @@ export function kelimeZorlukPuani(w: string): number {
   const ozel = (w.match(/[ğçşöüıjzv]/g) ?? []).length;
   return w.length * 2 + ozel * 4 + (w.length >= 10 ? 6 : 0);
 }
+
+export interface MetinIstatistigi {
+  toplam: number;
+  ortalamaNet: number;
+  ortalamaHataOrani: number;
+}
+
+export const KULLANICI_PUANI_ESIGI = 30;
+
+/**
+ * Metnin kullanıcı performansına göre puanı: genel ortalamadan düşük net ve yüksek hata
+ * metni zorlaştırır. Ağırlık çalışma sayısıyla artar, en çok %60 olur.
+ */
+export function harmanZorlukPuani(sabit: number, metin: MetinIstatistigi, genelNet: number, genelHata: number): number {
+  if (metin.toplam < KULLANICI_PUANI_ESIGI || genelNet <= 0) return sabit;
+  const kullanici = 50 + ((genelNet - metin.ortalamaNet) / genelNet) * 100 + (metin.ortalamaHataOrani - genelHata) * 2;
+  const agirlik = Math.min(1, metin.toplam / 200) * 0.6;
+  return Math.round((1 - agirlik) * sabit + agirlik * Math.min(100, Math.max(0, kullanici)));
+}
