@@ -1,5 +1,5 @@
 import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
-import { gysEskiProfilHedefi, gysKanonikProfilMi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
+import { gysAdaletYoluMu, gysEskiProfilHedefi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
 
 const ALANLAR = new Set(['maas', 'yargi', 'hukuk', 'uygulama']);
 
@@ -177,7 +177,7 @@ export function devMiddlewareKur(server) {
             return;
           }
           req.url = '/gys-app' + yol + (sorgu ? '?' + sorgu : '');
-        } else if (referer.includes('/gys-app/') && !isStaticOrInternal && (yol === '/' || GYS_ALT_YOLLAR.test(yol) || gysKanonikProfilMi(yol))) {
+        } else if (referer.includes('/gys-app/') && !isStaticOrInternal && (yol === '/' || GYS_ALT_YOLLAR.test(yol) || gysAdaletYoluMu(yol))) {
           res.statusCode = 302;
           res.setHeader('Location', '/gys-app' + (yol.endsWith('/') ? yol : yol + '/') + (sorgu ? '?' + sorgu : ''));
           res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -232,7 +232,7 @@ export function paylasimPlugin() {
         if (!['GET', 'HEAD'].includes(req.method) || !req.headers.referer) return next();
         const adres = req.url || '/';
         const yol = adres.split('?', 1)[0];
-        if (yol !== '/' && !GYS_ALT_YOLLAR.test(yol) && !gysKanonikProfilMi(yol)) return next();
+        if (yol !== '/' && !GYS_ALT_YOLLAR.test(yol) && !gysAdaletYoluMu(yol)) return next();
         const kaynak = URL.parse(req.headers.referer);
         if (!kaynak || kaynak.host !== req.headers.host || !kaynak.pathname.startsWith('/gys-app/')) return next();
         const sonEk = yol.endsWith('/') ? yol : yol + '/';

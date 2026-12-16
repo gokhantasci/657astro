@@ -9,7 +9,7 @@
 //
 // Kaynak: docs/alt-alan-hizlandirma.md
 
-import { gysEskiProfilHedefi, gysKanonikProfilMi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
+import { gysAdaletYoluMu, gysEskiProfilHedefi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
 
 const UYGULAMALAR = {
   'onparmak.657.com.tr': '/on-parmak-app',
@@ -17,7 +17,7 @@ const UYGULAMALAR = {
 };
 
 const GYS_DIZIN = /^\/(konular|mulakat|canli-sinav|performans|studyo|ilanlar|sinavlar|sorular)\/?$/;
-const ONPARMAK_DIZIN = /^\/(sinav|hiz-testi|egzersizler|oyunlar|arsiv|metin-yazdir|zorluk-siralamasi|gecmis|hatali-kelimeler|canli-sinav|kriterler)\/?$/;
+const ONPARMAK_DIZIN = /^\/(sinav|duello|hiz-testi|egzersizler|oyunlar|arsiv|metin-yazdir|zorluk-siralamasi|gecmis|hatali-kelimeler|canli-sinav|kriterler)\/?$/;
 const KOK_ON_EK = /^\/(?:_astro\/|veri\/|og\/|fonts\/|assets\/)/;
 const KOK_AD = /^\/(?:favicon[^/]*|logo[^/]*|bayrak[^/]*|sw\.js|manifest\.webmanifest|onparmak-manifest\.webmanifest|gys-manifest\.webmanifest|on-parmak[^/]*|araclar[^/]*|yazilar[^/]*|adalet-bakanligi[^/]*|cte-kurum[^/]*|gys[^/]*)$/;
 
@@ -33,7 +33,7 @@ function hedef(host, yol) {
   if (host === 'gys.657.com.tr') {
     const profil = gysEskiProfilHedefi(yol);
     if (profil) return { yonlendir: profil, sorguyuKoru: true };
-    if (gysKanonikProfilMi(yol)) return yol.endsWith('/') ? app + yol : { yonlendir: yol + '/', sorguyuKoru: true };
+    if (gysAdaletYoluMu(yol)) return yol.endsWith('/') ? app + yol : { yonlendir: yol + '/', sorguyuKoru: true };
     if (/^\/dosyalar\/gys-[^/]+\.pdf$/i.test(yol)) return yol;
     if (/^\/mulakat\/[a-z0-9-]+$/i.test(yol)) return { yonlendir: yol + '/', sorguyuKoru: true };
     if (yol.startsWith('/konu/') || yol.startsWith('/soru/') || yol.startsWith('/sinav/') || yol.startsWith('/mulakat/')) return app + yol;

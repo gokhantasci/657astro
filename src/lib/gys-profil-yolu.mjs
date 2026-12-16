@@ -30,10 +30,33 @@ export function gysEskiProfilHedefi(yol) {
   return gysProfilYolu(eslesme[1], eslesme[2].split('/').filter(Boolean));
 }
 
+export const GYS_HIYERARSI_DIZINLERI = [
+  '/adalet-bakanligi/',
+  '/adalet-bakanligi/gys/',
+  '/adalet-bakanligi/gys/merkez/',
+  '/adalet-bakanligi/gys/tasra/',
+  '/adalet-bakanligi/uds/',
+  '/adalet-bakanligi/uds/merkez/',
+  '/adalet-bakanligi/uds/tasra/',
+  '/adalet-bakanligi/uds/merkez-tasra/',
+];
+
+const hiyerarsiSeti = new Set(GYS_HIYERARSI_DIZINLERI);
+
+export function gysHiyerarsiDiziniMi(yol) {
+  if (!yol) return false;
+  const normal = yol.endsWith('/') ? yol : yol + '/';
+  return hiyerarsiSeti.has(normal);
+}
+
 export function gysKanonikProfilMi(yol) {
   const eslesme = /^\/adalet-bakanligi\/(gys|uds)\/(merkez|tasra|merkez-tasra)\/([a-z0-9-]+)((?:\/[a-z0-9-]+)*)\/?$/.exec(yol);
   return !!eslesme && gysProfilKapsami(eslesme[3]) === eslesme[2] &&
     (eslesme[3].startsWith('uds-') ? 'uds' : 'gys') === eslesme[1];
+}
+
+export function gysAdaletYoluMu(yol) {
+  return gysHiyerarsiDiziniMi(yol) || gysKanonikProfilMi(yol);
 }
 
 export function gysKisiselGirisMi(yol, sorgu) {

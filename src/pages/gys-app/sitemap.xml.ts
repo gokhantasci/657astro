@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import takvim from '../../data/gys-pgm-profil-takvimi.json';
+import { GYS_HIYERARSI_DIZINLERI } from '../../lib/gys-profil-yolu.mjs';
 import { gysKonular, gysResmiArsiv, gysSinavSayfalari, gysSorular, gysUrl, konuYolu, sinavYolu, soruYolu } from '../../lib/gys-yayin';
 import { mulakatUnvanlari } from '../../lib/mulakat-unvanlari';
 
@@ -9,10 +10,13 @@ import { mulakatUnvanlari } from '../../lib/mulakat-unvanlari';
 const SABIT = ['/', '/sinavlar/', '/konular/', '/sorular/', '/mulakat/', '/canli-sinav/', '/ilanlar/'];
 
 export const GET: APIRoute = () => {
-  const profilYollari = new Map(gysSinavSayfalari.map(({ kayit, kategoriler }) => [
-    sinavYolu([kayit.dugum, ...kategoriler].map((d) => d.id).join('/')),
-    takvim.icerikGuncelleme,
-  ]));
+  const profilYollari = new Map([
+    ...GYS_HIYERARSI_DIZINLERI.map((yol) => [yol, takvim.icerikGuncelleme] as const),
+    ...gysSinavSayfalari.map(({ kayit, kategoriler }) => [
+      sinavYolu([kayit.dugum, ...kategoriler].map((d) => d.id).join('/')),
+      takvim.icerikGuncelleme,
+    ] as const),
+  ]);
   const yollar = [
     ...SABIT,
     ...mulakatUnvanlari.map((unvan) => `/mulakat/${unvan.id}/`),

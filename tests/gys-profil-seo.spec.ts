@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import worker from '../cloudflare/alt-alan-hizlandir.js';
-import { gysEskiProfilHedefi, gysProfilKapsami, gysProfilYolu } from '../src/lib/gys-profil-yolu.mjs';
+import { GYS_HIYERARSI_DIZINLERI, gysEskiProfilHedefi, gysHiyerarsiDiziniMi, gysProfilKapsami, gysProfilYolu } from '../src/lib/gys-profil-yolu.mjs';
 import { pgmSinavKayitlari, sinavKimligi } from '../src/lib/gys-sinav-kaydi';
 import { type GysAgacDugum } from '../src/lib/gys-motor';
 import mufredat from '../src/data/gys-mufredat.json' with { type: 'json' };
@@ -95,8 +95,21 @@ test('GYS-SEO · sitemap her canonical profili ve alt kategoriyi tek kayıtla i�
   expect(adresler).not.toContain(site + '/studyo/');
   expect(adresler.every((adres) => new URL(adres).origin === site && !new URL(adres).search)).toBe(true);
   expect(xml).toContain('<loc>' + site + ornek + '</loc><lastmod>2026-12-15</lastmod>');
-  const kanonikler = adresler.filter((adres) => adres.startsWith(site + '/adalet-bakanligi/'));
+  const adaletYollari = adresler.filter((adres) => adres.startsWith(site + '/adalet-bakanligi/'));
+  const hiyerarsiYollari = adaletYollari.filter((adres) => gysHiyerarsiDiziniMi(new URL(adres).pathname));
+  const kanonikler = adaletYollari.filter((adres) => !gysHiyerarsiDiziniMi(new URL(adres).pathname));
+  expect(hiyerarsiYollari).toHaveLength(GYS_HIYERARSI_DIZINLERI.length);
   expect(kanonikler.length).toBeGreaterThan(22);
+  for (const adres of hiyerarsiYollari) {
+    const yol = new URL(adres).pathname;
+    const sayfa = await request.get(gys + yol, { maxRedirects: 0 });
+    expect(sayfa.status(), adres).toBe(200);
+    const html = await sayfa.text();
+    expect(html).toContain('rel="canonical" href="' + adres + '"');
+    expect(html).not.toContain('content="noindex, follow"');
+    expect(html).toContain('<h1');
+    await sayfa.dispose();
+  }
   for (let i = 0; i < kanonikler.length; i += 8) {
     await Promise.all(kanonikler.slice(i, i + 8).map(async (adres) => {
       const yol = new URL(adres).pathname;
@@ -130,10 +143,11 @@ test('GYS-SEO · kenarda eski URL doğrudan 301 ve ada göre kapsam ayrımı', a
     expect(yanit.status).toBe(301);
     expect(yanit.headers.get('location')).toBe(site + ornek + derin + '?src=eski');
   }
-  for (const yol of ['/sinav/yazi-isleri-muduru', ornek.slice(0, -1)]) {
+  for (const yol of ['/sinav/yazi-isleri-muduru', ornek.slice(0, -1), '/adalet-bakanligi', '/adalet-bakanligi/gys', '/adalet-bakanligi/gys/tasra']) {
     const yanit = await worker.fetch(new Request(site + yol + '?src=eski'), {}, {});
-    expect(yanit.status).toBe(301);
-    expect(yanit.headers.get('location')).toBe(site + ornek + '?src=eski');
+    expect(yanit.status, yol).toBe(301);
+    const beklenen = yol.startsWith('/sinav/') ? ornek : (yol.endsWith('/') ? yol : yol + '/');
+    expect(yanit.headers.get('location'), yol).toBe(site + beklenen + '?src=eski');
   }
 
   const orijinalFetch = globalThis.fetch;

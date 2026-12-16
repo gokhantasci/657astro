@@ -68,6 +68,9 @@ const sayfaYollari = new Set(gysSinavSayfalari.filter((x) => x.kayit.dugum.id ==
   .map((x) => sinavYolu([x.kayit.dugum, ...x.kategoriler].map((y) => y.id).join('/'))));
 const iz = [
   { ad: 'Sınavlar', yol: '/sinavlar/' },
+  { ad: 'Adalet Bakanlığı', yol: '/adalet-bakanligi/' },
+  { ad: tur === 'gys' ? 'GYS' : 'ÜDS', yol: `/adalet-bakanligi/${tur}/` },
+  ...(kapsam ? [{ ad: kapsamAdi, yol: `/adalet-bakanligi/${tur}/${kapsam}/` }] : []),
   { ad, yol: sinavYoluKoku },
   ...kategoriler.map((kategori, i) => ({
     ad: kategori.ad,

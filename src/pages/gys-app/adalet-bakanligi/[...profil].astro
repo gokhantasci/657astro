@@ -1,16 +1,42 @@
 ---
+import GysHiyerarsiDizini from '../../../components/GysHiyerarsiDizini.astro';
 import GysSinavProfili from '../../../components/GysSinavProfili.astro';
-import { gysSinavSayfalari, sinavYolu } from '../../../lib/gys-yayin';
+import { gysSinavSayfalari, sinavYolu, type SinavSayfasi } from '../../../lib/gys-yayin';
+
+type DizinProps = {
+  sayfaTuru: 'dizin';
+  tur?: 'gys' | 'uds';
+  kapsam?: 'merkez' | 'tasra' | 'merkez-tasra';
+};
+type ProfilProps = SinavSayfasi & { sayfaTuru: 'profil' };
+type Props = DizinProps | ProfilProps;
 
 export function getStaticPaths() {
-  return gysSinavSayfalari.map(({ kayit, kategoriler }) => {
+  const dizinler: { params: { profil: string | undefined }; props: DizinProps }[] = [
+    { params: { profil: undefined }, props: { sayfaTuru: 'dizin' } },
+    { params: { profil: 'gys' }, props: { sayfaTuru: 'dizin', tur: 'gys' } },
+    { params: { profil: 'gys/merkez' }, props: { sayfaTuru: 'dizin', tur: 'gys', kapsam: 'merkez' } },
+    { params: { profil: 'gys/tasra' }, props: { sayfaTuru: 'dizin', tur: 'gys', kapsam: 'tasra' } },
+    { params: { profil: 'uds' }, props: { sayfaTuru: 'dizin', tur: 'uds' } },
+    { params: { profil: 'uds/merkez' }, props: { sayfaTuru: 'dizin', tur: 'uds', kapsam: 'merkez' } },
+    { params: { profil: 'uds/tasra' }, props: { sayfaTuru: 'dizin', tur: 'uds', kapsam: 'tasra' } },
+    { params: { profil: 'uds/merkez-tasra' }, props: { sayfaTuru: 'dizin', tur: 'uds', kapsam: 'merkez-tasra' } },
+  ];
+
+  const profiller = gysSinavSayfalari.map(({ kayit, kategoriler }) => {
     const yol = sinavYolu([kayit.dugum, ...kategoriler].map(({ id }) => id).join('/'));
     if (!yol.startsWith('/adalet-bakanligi/')) throw new Error('Kadro teşkilatı kaydı eksik: ' + kayit.dugum.id);
     return {
       params: { profil: yol.slice('/adalet-bakanligi/'.length, -1) },
-      props: { kayit, kategoriler },
+      props: { sayfaTuru: 'profil' as const, kayit, kategoriler },
     };
   });
+
+  return [...dizinler, ...profiller];
 }
+
+const props = Astro.props as Props;
 ---
-<GysSinavProfili {...Astro.props} />
+{props.sayfaTuru === 'dizin'
+  ? <GysHiyerarsiDizini tur={props.tur} kapsam={props.kapsam} />
+  : <GysSinavProfili kayit={props.kayit} kategoriler={props.kategoriler} />}

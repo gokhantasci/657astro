@@ -9,7 +9,8 @@ Cloudflare Worker üzerinden bu dizini gösterir. Nginx köken yapılandırması
 | --- | --- | --- |
 | `/` | `/gys-app/` | Çalışma ekranı. `?secim=<düğüm>`, `?konu=<konu>`, `?soru=<soru>`, `?ders=<kanun>`, `?baslat=1` parametreleri statik sayfalardan gelen bağlantılardır; uygulama okuduktan sonra adresten siler. |
 | `/sinavlar/` | `/gys-app/sinavlar/` | Sınav ve unvan dizini. |
-| `/adalet-bakanligi/<gys\|uds>/<kapsam>/<unvan>/` | `/gys-app/adalet-bakanligi/<gys\|uds>/<kapsam>/<unvan>/` | 22 PGM profili ve bunların alt kategorileri. |
+| `/adalet-bakanligi/`, `/adalet-bakanligi/<gys\|uds>/`, `/adalet-bakanligi/<gys\|uds>/<kapsam>/` | `/gys-app/adalet-bakanligi/...` | 8 hiyerarşi üst dizin sayfası (kurum, sınav türü ve teşkilat). |
+| `/adalet-bakanligi/<gys\|uds>/<kapsam>/<unvan>/` | `/gys-app/adalet-bakanligi/<gys\|uds>/<kapsam>/<unvan>/` | 22 PGM profili ve bunların alt kategorileri (539 sayfa). |
 | `/sinav/<id>/` | `/gys-app/sinav/<id>/` | PGM profillerinin eski adresleri Worker'da sorgu parametreleri ve alt yol korunarak doğrudan 301 döner. Diğer sınav düğümleri bu adres ailesinde çalışır. |
 | `/konular/`, `/konu/<id>/` | `/gys-app/konular/`, `/gys-app/konu/<id>/` | `gys-konular.json` kayıtları. |
 | `/sorular/`, `/soru/<id>/` | `/gys-app/sorular/`, `/gys-app/soru/<id>/` | Bütün `gys-sorular*.json` soruları. Şıklar soru kimliğinden tohumlanır; her derlemede aynı sırada çıkar. |
@@ -41,6 +42,7 @@ location = /sw.js { proxy_pass https://657.com.tr/sw.js; proxy_ssl_server_name o
 location ^~ /konu/ { proxy_pass https://657.com.tr/gys-app/konu/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 location ^~ /soru/ { proxy_pass https://657.com.tr/gys-app/soru/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 location ^~ /adalet-bakanligi/ { proxy_pass https://657.com.tr/gys-app/adalet-bakanligi/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
+location ^~ /mulakat/ { proxy_pass https://657.com.tr/gys-app/mulakat/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 location ^~ /sinav/ { proxy_pass https://657.com.tr/gys-app/sinav/; proxy_ssl_server_name on; proxy_set_header Host 657.com.tr; }
 ```
 

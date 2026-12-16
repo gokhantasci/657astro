@@ -1,0 +1,172 @@
+---
+import GysIcerik from './GysIcerik.astro';
+import { gysProfilKapsami } from '../lib/gys-profil-yolu.mjs';
+import { gysSinavlar, gysUrl, sadeAd, sinavYolu, type SinavKaydi } from '../lib/gys-yayin';
+
+interface Props {
+  tur?: 'gys' | 'uds';
+  kapsam?: 'merkez' | 'tasra' | 'merkez-tasra';
+}
+
+const { tur, kapsam } = Astro.props;
+
+const TUR_AD: Record<'gys' | 'uds', string> = {
+  gys: 'Görevde Yükselme Sınavı (GYS)',
+  uds: 'Ünvan Değişikliği Sınavı (ÜDS)',
+};
+const TUR_KISA: Record<'gys' | 'uds', string> = {
+  gys: 'GYS',
+  uds: 'ÜDS',
+};
+const KAPSAM_AD: Record<'merkez' | 'tasra' | 'merkez-tasra', string> = {
+  merkez: 'Merkez Teşkilatı',
+  tasra: 'Taşra Teşkilatı',
+  'merkez-tasra': 'Merkez ve Taşra Teşkilatı',
+};
+
+const eslesenSinavlar: SinavKaydi[] = gysSinavlar.filter((s) => {
+  const sTur = s.dugum.id.startsWith('uds-') ? 'uds' : 'gys';
+  const sKapsam = gysProfilKapsami(s.dugum.id);
+  if (!sKapsam) return false;
+  if (tur && sTur !== tur) return false;
+  if (kapsam && sKapsam !== kapsam) return false;
+  return true;
+});
+
+const path = [
+  '/adalet-bakanligi',
+  ...(tur ? [tur] : []),
+  ...(kapsam ? [kapsam] : []),
+].join('/') + '/';
+
+const iz: { ad: string; yol: string }[] = [
+  { ad: 'Sınavlar', yol: '/sinavlar/' },
+  { ad: 'Adalet Bakanlığı', yol: '/adalet-bakanligi/' },
+];
+if (tur) iz.push({ ad: TUR_KISA[tur], yol: `/adalet-bakanligi/${tur}/` });
+if (tur && kapsam) iz.push({ ad: KAPSAM_AD[kapsam], yol: `/adalet-bakanligi/${tur}/${kapsam}/` });
+
+const h1 = tur && kapsam
+  ? `Adalet Bakanlığı ${TUR_KISA[tur]} · ${KAPSAM_AD[kapsam]}`
+  : tur
+    ? `Adalet Bakanlığı ${TUR_AD[tur]}`
+    : 'Adalet Bakanlığı Görevde Yükselme ve Ünvan Değişikliği Sınavları';
+
+const giris = tur && kapsam
+  ? `2025 PGM ${TUR_AD[tur]} kapsamında ${KAPSAM_AD[kapsam].toLocaleLowerCase('tr-TR')} kadrolarına ait ${eslesenSinavlar.length} resmî sınav profili, konu kotaları ve benzersiz çalışma havuzları.`
+  : tur
+    ? `2025 PGM ${TUR_AD[tur]} kapsamında ${eslesenSinavlar.length} resmî unvan profili; teşkilat ayrımı, soru dağılımı ve çalışma bağlantıları.`
+    : `Adalet Bakanlığı Personel Genel Müdürlüğü 2025 GYS (10 unvan · 80 soru) ve ÜDS (12 unvan · 60 soru) kapsamında toplam ${eslesenSinavlar.length} resmî sınav profili.`;
+
+const title = `${h1} | 657.com.tr | GYS`;
+const description = `${giris} Resmî PGM Ek-2 kapsamı, soru sayıları, süreler ve kanonik çalışma sayfaları.`;
+
+interface AltDizin {
+  ad: string;
+  yol: string;
+  ozet: string;
+  adet: number;
+}
+
+const altDizinler: AltDizin[] = !tur
+  ? [
+      {
+        ad: 'Görevde Yükselme Sınavı (GYS)',
+        yol: '/adalet-bakanligi/gys/',
+        ozet: '80 soru · 100 dakika · Merkez ve Taşra teşkilatı kadroları',
+        adet: gysSinavlar.filter((s) => !s.dugum.id.startsWith('uds-') && gysProfilKapsami(s.dugum.id)).length,
+      },
+      {
+        ad: 'Ünvan Değişikliği Sınavı (ÜDS)',
+        yol: '/adalet-bakanligi/uds/',
+        ozet: '60 soru · 75 dakika · Mühendis, Mimar, Tekniker, Psikolog, Pedagog, Sosyal Çalışmacı',
+        adet: gysSinavlar.filter((s) => s.dugum.id.startsWith('uds-') && gysProfilKapsami(s.dugum.id)).length,
+      },
+    ]
+  : !kapsam
+    ? (tur === 'gys'
+        ? (['merkez', 'tasra'] as const)
+        : (['merkez', 'tasra', 'merkez-tasra'] as const)
+      ).map((k) => {
+        const grup = eslesenSinavlar.filter((s) => gysProfilKapsami(s.dugum.id) === k);
+        return {
+          ad: `${TUR_KISA[tur]} · ${KAPSAM_AD[k]}`,
+          yol: `/adalet-bakanligi/${tur}/${k}/`,
+          ozet: grup.map((s) => sadeAd(s.dugum.ad)).slice(0, 4).join(', ') + (grup.length > 4 ? ' ve diğerleri' : ''),
+          adet: grup.length,
+        };
+      })
+    : [];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: h1,
+    description,
+    url: gysUrl(path),
+    inLanguage: 'tr-TR',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: eslesenSinavlar.length,
+      itemListElement: eslesenSinavlar.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: gysUrl(sinavYolu(s.dugum.id)),
+        name: sadeAd(s.dugum.ad),
+      })),
+    },
+  },
+];
+---
+<GysIcerik title={title} description={description} path={path} h1={h1} giris={giris} iz={iz} jsonLd={jsonLd}>
+  {altDizinler.length > 0 && (
+    <section class="gys-kategori-dizini" aria-labelledby="alt-dizin-baslik" style="margin-bottom:var(--space-lg);">
+      <div class="gys-kategori-dizini__bas">
+        <h2 id="alt-dizin-baslik">Sınav grupları</h2>
+        <span>{altDizinler.length} grup</span>
+      </div>
+      <div class="gys-kategori-dizini__izgara">
+        {altDizinler.map((grup) => (
+          <a class="gys-bag-kart gys-kategori-bag" href={grup.yol}>
+            <div class="gys-kategori-bag__metin">
+              <strong>{grup.ad}</strong>
+              <small>{grup.ozet}</small>
+            </div>
+            <div class="gys-kategori-bag__yan">
+              <span class="gys-kategori-bag__kota num">{grup.adet} unvan</span>
+              <span class="gys-kategori-bag__eylem">Aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="gys-kart" aria-labelledby="unvan-listesi-baslik">
+    <h2 class="gys-grup-baslik" id="unvan-listesi-baslik">
+      Sınav profilleri <small>· {eslesenSinavlar.length} unvan</small>
+    </h2>
+    <ul class="gys-dizin">
+      {eslesenSinavlar.map((s) => {
+        const sTur = s.dugum.id.startsWith('uds-') ? 'ÜDS' : 'GYS';
+        const sKapsam = gysProfilKapsami(s.dugum.id);
+        const kapsamEtiket = sKapsam ? KAPSAM_AD[sKapsam as keyof typeof KAPSAM_AD] : '';
+        const hedef = sinavYolu(s.dugum.id);
+        return (
+          <li>
+            <span class="gys-dizin__no" aria-hidden="true">›</span>
+            <span class="gys-dizin__ad">
+              <a href={hedef}>{sadeAd(s.dugum.ad)}</a>
+              <small>{[sTur, kapsamEtiket, `${s.dugum.sinavSoruSayisi} soru`, `${s.dugum.sinavSureDk} dk`, `baraj ${s.dugum.gecmePuani}`].filter(Boolean).join(' · ')}</small>
+            </span>
+            <span class="gys-dizin__sag">
+              <span class="gys-sayac num">{s.sorular.length.toLocaleString('tr-TR')} benzersiz soru</span>
+              <a class="btn btn--quiet btn--kucuk" href={`/?secim=${s.dugum.id}`}>Bu sınavla çalış</a>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</GysIcerik>
