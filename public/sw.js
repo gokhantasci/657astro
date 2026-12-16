@@ -34,6 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Belge işleyen beta araç: servis çalışanı isteklerine dokunmaz, önbelleğe almaz.
+  if (url.pathname.startsWith('/adli-sicil-tekerrur/')) return;
   if (url.pathname.startsWith('/_657-servis/') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/modeller/')) {
     return;
   }

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "tur.traineddata.gz",
+    "source": "https://registry.npmjs.org/@tesseract.js-data/tur/-/tur-1.0.0.tgz",
+    "source_path": "4.0.0_best_int/tur.traineddata.gz",
+    "sha256": "384ba0dc28040451b7818d7d60e0a88df0d3003fa5a01d713a468779bc3d8c04",
+    "bytes": 2141291
+  },
+  {
+    "name": "eng.traineddata.gz",
+    "source": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz",
+    "source_path": "4.0.0_best_int/eng.traineddata.gz",
+    "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "bytes": 2952873
+  },
+  {
+    "name": "tesseract-worker.min.js",
+    "source": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-6.0.1.tgz",
+    "version": "6.0.1",
+    "sha256": "38645599043239c0eb6db08a6504a92dcdc292200535f3e9339cd77c4443b842",
+    "bytes": 111162
+  },
+  {
+    "name": "tesseract-core-lstm.wasm.js",
+    "source": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-6.1.2.tgz",
+    "version": "6.1.2",
+    "sha256": "775a35df6f2ae100e02609443e6bd5cafcd07983dd6175454ca4a432a7730687",
+    "bytes": 3954181
+  }
+]
