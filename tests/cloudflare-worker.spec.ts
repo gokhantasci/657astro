@@ -29,7 +29,7 @@ test('Worker: 410, besleme, Yoast, etiket, paylaşım adresi ve meta-refresh →
     expect(y.status, yol).toBe(301);
     expect(y.headers.get('location'), yol).toBe('https://657.com.tr' + hedef);
   }
-  for (const yol of ['/_657-servis/oneriler', '/modeller/piper/hazir.json', '/dosyalar/uygulamalar/a.exe', '/denetimtutanagi.docx', '/wp-admin/', '/wp-json/wp/v2/posts']) {
+  for (const yol of ['/_657-servis/oneriler', '/bamupdate/latest.json', '/bamupdate/gunluk.php', '/modeller/piper/hazir.json', '/dosyalar/uygulamalar/a.exe', '/denetimtutanagi.docx', '/wp-admin/', '/wp-json/wp/v2/posts']) {
     await al(yol);
     expect(sonAyar?.cf?.resolveOverride, yol).toBe('kaynak.657.com.tr');
   }
