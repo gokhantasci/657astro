@@ -107,9 +107,9 @@
     "sure": "1 ay / 6 ay",
     "birim": "Ay",
     "baslangic": "Fiilin işlendiğinin öğrenildiği tarihten itibaren",
-    "istisna": "Uyarma–kademe durdurmada 1 ay, çıkarmada 6 ay soruşturma; genel ceza verme üst sınırı 2 yıl. Yargı kararıyla iptalde kalan süre veya en geç 6 ayda yeniden tesis (7573 s.K.).",
+    "istisna": "Uyarma, kınama, aylıktan kesme ve kademe durdurmada 1 ay; memurluktan çıkarmada 6 ay içinde soruşturmaya başlanmalıdır. Genel ceza verme üst sınırı fiil tarihinden 2 yıldır. Disiplin cezasının yargı kararıyla iptalinde kararın idareye ulaştığı tarihten itibaren kalan zamanaşımı süresi içinde, süre dolmuş veya 6 aydan az kalmışsa en geç 6 ay içinde karar gerekçesi dikkate alınarak yeniden ceza tesis edilebilir (7573 s.K. m.3, RG 29.01.2026/33152).",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2025-08-20",
+    "surum": "2026-01-29",
     "guven": 91
   },
   {
@@ -372,7 +372,9 @@
   },
   {
     "id": "sur-5395-9-uzman-raporu",
-    "bolumler": ["5395:cocuk-koruma"],
+    "bolumler": [
+      "5395:cocuk-koruma"
+    ],
     "kanun": "5395",
     "madde": "5395 m. 9/4, 7593 m. 10 ve 16/b",
     "konu": "Uzman hekim raporunun düzenlenmesi",
@@ -387,7 +389,9 @@
   },
   {
     "id": "sur-5395-9-hakime-basvuru",
-    "bolumler": ["5395:cocuk-koruma"],
+    "bolumler": [
+      "5395:cocuk-koruma"
+    ],
     "kanun": "5395",
     "madde": "5395 m. 9/4, 7593 m. 10 ve 16/b",
     "konu": "Sağlık kurumunun çocuk hâkimine başvurması",
@@ -402,7 +406,9 @@
   },
   {
     "id": "sur-5395-9-kurul-raporu",
-    "bolumler": ["5395:cocuk-koruma"],
+    "bolumler": [
+      "5395:cocuk-koruma"
+    ],
     "kanun": "5395",
     "madde": "5395 m. 9/4, 7593 m. 10 ve 16/b",
     "konu": "Sağlık kurulu raporunun mahkemeye sunulması",
@@ -417,7 +423,9 @@
   },
   {
     "id": "sur-5395-9-hakim-karari",
-    "bolumler": ["5395:cocuk-koruma"],
+    "bolumler": [
+      "5395:cocuk-koruma"
+    ],
     "kanun": "5395",
     "madde": "5395 m. 9/5, 7593 m. 10 ve 16/b",
     "konu": "Çocuk hâkiminin acil korunma talebini karara bağlaması",
@@ -2627,7 +2635,8 @@
   {
     "id": "sur-oto-5271-m127-1",
     "bolumler": [
-      "5271:koruma-arama", "5271:yakalama-arama"
+      "5271:koruma-arama",
+      "5271:yakalama-arama"
     ],
     "kanun": "5271",
     "madde": "5271 sayılı CMK m. 127/3",
@@ -2643,7 +2652,8 @@
   {
     "id": "sur-oto-5271-m127-2",
     "bolumler": [
-      "5271:koruma-arama", "5271:yakalama-arama"
+      "5271:koruma-arama",
+      "5271:yakalama-arama"
     ],
     "kanun": "5271",
     "madde": "5271 sayılı CMK m. 127/3",
@@ -5426,5 +5436,38 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
     "guven": 90
+  },
+  {
+    "id": "sur-657-104a",
+    "bolumler": [
+      "657:temel"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.104/A (7578 s.K. m.2)",
+    "konu": "Analık izni, çoğul gebelik ek süresi, evlat edinme ve koruyucu aile izni",
+    "sure": "8+16 hafta / 8 hafta / 10 gün",
+    "birim": "Hafta / Gün",
+    "baslangic": "Beklenen doğum tarihinden 8 hafta önce (çoğulda 10 hafta önce); evlat edinme ve koruyucu ailede çocuğun teslim tarihinden itibaren",
+    "istisna": "7578 s.K. m.2 (RG 01.05.2026/33240): Tekil gebelikte doğum öncesi 8 + doğum sonrası 16 = 24 hafta; çoğul gebelikte doğum öncesine +2 hafta (toplam 26 hafta). Sağlık raporuyla doğumdan önceki 2 haftaya kadar çalışılabilir. Üç yaşını doldurmamış çocuğu evlat edinene 8 hafta, koruyucu aile olan memura isteği üzerine 10 gün izin verilir.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260501-1.htm",
+    "surum": "2026-05-01",
+    "guven": 98
+  },
+  {
+    "id": "sur-657-104f-ek43",
+    "bolumler": [
+      "657:temel"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.104/F ve Ek m.43",
+    "konu": "Doğum sonrası günlük yarım gün izin (m.104/F) vs haftalık yarım zamanlı çalışma (Ek m.43)",
+    "sure": "2 / 4 / 6 ay (m.104/F) · İlköğretim çağına kadar (Ek m.43)",
+    "birim": "Ay / Dönem",
+    "baslangic": "Doğum sonrası analık izninin bitiminden itibaren (m.104/F); analık izni veya m.104/F bitiminden çocuğun mecburi ilköğretim çağının başladığı tarihi takip eden ay başına kadar (Ek m.43)",
+    "istisna": "m.104/F GÜNLÜK çalışma süresinin yarısıdır (1. doğum 2 ay, 2. doğum 4 ay, sonraki 6 ay; çoğul +1 ay, engelli 12 ay; çocuğun hayatta olması ve istek şartıyla). Ek m.43 HAFTALIK çalışma süresinin yarısıdır (mali haklar ve derece/kademe süreleri yarım). Her ikisinde de ayrıca süt izni verilmez.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-05-01",
+    "guven": 98
   }
 ]

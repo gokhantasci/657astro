@@ -2,28 +2,28 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-15
-Son test koşusu: K-867 ÜDS alan sorusu ve yerel yayın paketi.
+Son üretim: 2026-12-16
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37136**
-- Benzersiz etkin soru kimliği: **18436**
-- Aktif (`pasif` değil): **18436**
-- Pasif (karantina/bekleyen dâhil): **18700**
+- Toplam kayıt (dosyalar arası kopya dahil): **37137**
+- Benzersiz etkin soru kimliği: **18226**
+- Aktif (`pasif` değil): **18226**
+- Pasif (karantina/bekleyen dâhil): **18911**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18436 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18226 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
-| `ham-kaynak-resmi-dogrulama-bekliyor` | 14199 |
-| `(belirtilmemiş)` | 1606 |
+| `ham-kaynak-resmi-dogrulama-bekliyor` | 14176 |
+| `(belirtilmemiş)` | 1597 |
 | `guven-esigi-altinda` | 1078 |
 | `yeniden-inceleme-bekliyor` | 361 |
 | `sistemde-tekrar` | 355 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
+| `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 150 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `tebligat-yonetmeligi-kaynak-incelemede` | 142 |
@@ -34,19 +34,27 @@ Son test koşusu: K-867 ÜDS alan sorusu ve yerel yayın paketi.
 | `sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 36 |
 | `mukerrer-soru` | 28 |
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
+| `kapsam-disi-2828-dogrulama-bekliyor` | 23 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
 | `dusuk-guven-incelemede` | 16 |
+| `dot-soru-denetim-duzenleme-gerekli-104f` | 13 |
+| `dot-soru-denetim-karantina-1cbk-mulga-iptal` | 11 |
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
 | `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
+| `dot-soru-denetim-duzenleme-gerekli-5442-5393` | 6 |
 | `mukerrer-soru-koku-yeniden-yazim-bekliyor` | 6 |
 | `sik-uzunlugu-ipucu-yeniden-yazim-bekliyor` | 6 |
 | `kural-denetimi-bekliyor` | 6 |
+| `dot-soru-denetim-karantina-7573` | 5 |
+| `dot-soru-denetim-duzenleme-gerekli-7573` | 4 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
 | `sistemde-tekrar: aynı soru kökü başka kayıtta` | 2 |
+| `dot-soru-denetim-duzenleme-gerekli-7578` | 1 |
+| `hatali-madde-atfi-ek43-ek8` | 1 |
 | `pilot-bagimsiz-arsiv-cetveli-birlesik-hucre` | 1 |
 | `pilot-resmi-kaynak-mukerrer` | 1 |
 | `pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz` | 1 |
@@ -90,19 +98,20 @@ Son test koşusu: K-867 ÜDS alan sorusu ve yerel yayın paketi.
 | Dosya | Toplam | Aktif | Pasif | ajan_kuyruk |
 |---|---|---|---|---|
 | `gys-sorular-adalet-alan.json` | 38 | 7 | 31 | 0 |
-| `gys-sorular-akdeniz-657-uyarlanmis.json` | 40 | 40 | 0 | 0 |
+| `gys-sorular-akdeniz-657-uyarlanmis.json` | 40 | 38 | 2 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
-| `gys-sorular-cikmis-ortak.json` | 110 | 68 | 42 | 0 |
+| `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
-| `gys-sorular-eh-657.json` | 1243 | 1136 | 107 | 0 |
+| `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1114 | 129 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 737 | 72 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 949 | 810 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1695 | 207 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
-| `gys-sorular-eh-ortak.json` | 1984 | 1791 | 193 | 0 |
+| `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 95 | 106 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
 | `gys-sorular-eh-yargi.json` | 2531 | 2249 | 282 | 0 |
@@ -114,21 +123,21 @@ Son test koşusu: K-867 ÜDS alan sorusu ve yerel yayın paketi.
 | `gys-sorular-genelge-bigm.json` | 35 | 24 | 11 | 0 |
 | `gys-sorular-genelgeler.json` | 8 | 3 | 5 | 0 |
 | `gys-sorular-icra.json` | 15 | 13 | 2 | 0 |
-| `gys-sorular-kamusinav-657-anayasa.json` | 50 | 50 | 0 | 0 |
-| `gys-sorular-kamusinav-kanitli.json` | 9 | 2 | 7 | 0 |
+| `gys-sorular-kamusinav-657-anayasa.json` | 50 | 0 | 50 | 0 |
+| `gys-sorular-kamusinav-kanitli.json` | 9 | 0 | 9 | 0 |
 | `gys-sorular-kamusinav-ozgun-parti-01.json` | 17 | 17 | 0 | 0 |
-| `gys-sorular-kamusinav-parti2.json` | 40 | 39 | 1 | 0 |
-| `gys-sorular-kamusinav-parti3.json` | 40 | 40 | 0 | 0 |
+| `gys-sorular-kamusinav-parti2.json` | 40 | 0 | 40 | 0 |
+| `gys-sorular-kamusinav-parti3.json` | 40 | 0 | 40 | 0 |
 | `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 222 | 70 | 0 |
 | `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 79 | 2 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
 | `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
 | `gys-sorular-kamusinav-verified.json` | 1 | 1 | 0 | 0 |
-| `gys-sorular-kamusinav-yargi-tebligat.json` | 50 | 48 | 2 | 0 |
+| `gys-sorular-kamusinav-yargi-tebligat.json` | 50 | 0 | 50 | 0 |
 | `gys-sorular-kurum-cikmis-uyarlanmis.json` | 22 | 20 | 2 | 0 |
 | `gys-sorular-mali-uds-derin.json` | 135 | 44 | 91 | 0 |
 | `gys-sorular-meb8-inkilap-uyarlanmis.json` | 45 | 45 | 0 | 0 |
-| `gys-sorular-mevzuat-detay.json` | 1306 | 249 | 1057 | 0 |
+| `gys-sorular-mevzuat-detay.json` | 1306 | 257 | 1049 | 0 |
 | `gys-sorular-mevzuat-ozgun.json` | 406 | 340 | 66 | 0 |
 | `gys-sorular-ortak.json` | 41 | 11 | 30 | 0 |
 | `gys-sorular-ozgun-icra-iik-a.json` | 137 | 137 | 0 | 0 |

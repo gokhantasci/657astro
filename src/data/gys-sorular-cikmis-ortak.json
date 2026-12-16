@@ -2613,26 +2613,23 @@
     "id": "co-086",
     "kanun": "657",
     "bolum": "657:temel",
-    "seviye": "kolay",
-    "tur": "cikmis-benzeri",
-    "madde": "657 s.K. m. 102, m. 104",
-    "surum": "2025-08-20",
-    "kaynak": "657 sayılı Devlet Memurları Kanunu m.102, m.104",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "madde": "657 m.102, m.104/A-B",
+    "surum": "2026-12-15",
+    "kaynak": "657 m.102, m.104/A-B; 7578 m.2 (RG 01.05.2026/33240) https://www.resmigazete.gov.tr/eskiler/2026/05/20260501-1.htm",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "**657 sayılı Devlet Memurları Kanunu’na göre yıllık izin ve mazeret izinleriyle ilgili aşağıdakilerden hangileri doğrudur?**",
+    "soru": "Yıllık izin hesabına esas toplam hizmet süresi tam on yıl olan memurun yıllık izni, tekil gebeliği olan kadın memurun normal analık izni ve doğum yapan eşi nedeniyle babalık izni isteyen bir memurun izin süreleri incelenmektedir.\n**657 sayılı Devlet Memurları Kanunu’na göre bu üç süre sırasıyla hangisidir?**",
     "dogru": [
-      "Hizmeti 10 yıldan fazla olan memurlara 30 gün yıllık izin verilir; zorunlu hâllerde gidiş ve dönüş için en çok ikişer gün eklenebilir",
-      "Memura, eşinin doğum yapması hâlinde isteği üzerine 10 gün babalık izni verilir",
-      "Memura kendisinin veya çocuğunun evlenmesi ya da eşinin, çocuğunun, kendisinin veya eşinin ana, baba ve kardeşinin ölümü hâllerinde isteği üzerine 7 gün izin verilir",
-      "Kadın memura doğumdan önce 8 ve doğumdan sonra 16 hafta olmak üzere toplam 24 hafta analık izni verilir"
+      "20 gün; doğumdan önce 8 ve sonra 16 hafta; 10 gün"
     ],
     "yanlis": [
-      "Babalık izni süresi 5 gün, evlilik ve ölüm izni süreleri ise 3 gündür",
-      "Birbirini izleyen üç yılın yıllık izni toplu olarak bir arada kullandırılır",
-      "Kadın memura çocuğunu emzirmesi için ilk altı ayda günde 1,5 saat süt izni verilir",
-      "Hizmeti 10 yıldan fazla olanlara verilen yıllık izin süresi 40 gündür"
+      "30 gün; doğumdan önce 8 ve sonra 16 hafta; 10 gün",
+      "20 gün; doğumdan önce 8 ve sonra 8 hafta; 10 gün",
+      "20 gün; doğumdan önce 8 ve sonra 16 hafta; 7 gün",
+      "30 gün; doğumdan önce 10 ve sonra 16 hafta; 7 gün"
     ],
-    "aciklama": "m.102 gereği 10+ yıl hizmette yıllık izin 30 gündür (+2+2 zorunlu hâl) ve birbirini izleyen 2 yılın izni bir arada verilebilir. m.104 gereği analık izni doğumdan önce 8, doğumdan sonra 16 hafta olmak üzere toplam 24 haftadır; babalık izni 10 gün, evlilik/ölüm izni 7 gün, süt izni ilk 6 ay 3 saat, ikinci 6 ay 1,5 saattir.",
+    "aciklama": "m.102: hizmeti bir yıldan on yıla kadar (on yıl dâhil) 20 gün; on yıldan fazla ise 30 gün. m.104/A: 1 Mayıs 2026 tarihinde yayımlanan 7578 sayılı Kanun m.2 ile analık izni tekil gebelikte normal olarak doğum öncesi 8 ve doğum sonrası 16 hafta, toplam 24 hafta oldu; çoğul gebelikte doğum öncesine 2 hafta eklenir. m.104/B: eşinin doğum yapması üzerine isteğiyle babalık izni 10 gündür. Evlilik ve belirtilen ölüm hâlleri için 7 gün ile karıştırılmamalıdır.",
     "maddeler": [
       {
         "kanun": "657",
@@ -2640,16 +2637,12 @@
       },
       {
         "kanun": "657",
-        "madde": "103"
-      },
-      {
-        "kanun": "657",
         "madde": "104"
       }
     ],
-    "guven": 56,
-    "pasif": true,
-    "mevzuatAlinti": "m.104/A: Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. B) Memura, eşinin doğum yapması hâlinde, isteği üzerine on gün babalık izni; kendisinin veya çocuğunun evlenmesi ya da eşinin, çocuğunun, kendisinin veya eşinin ana, baba ve kardeşinin ölümü hâllerinde isteği üzerine yedi gün izin verilir."
+    "guven": 97,
+    "mevzuatAlinti": "m.102: Devlet memurlarının yıllık izin süresi, hizmeti 1 yıldan on yıla kadar (On yıl dahil) olanlar için yirmi gün, hizmeti on yıldan fazla olanlar için 30 gündür. 7578 m.2: 104/A ilk cümlede “doğumdan sonra sekiz” ibaresi “doğumdan sonra onaltı”, “toplam onaltı” ibaresi “toplam yirmidört” olarak değiştirilmiştir. m.104/B: Memura, eşinin doğum yapması hâlinde, isteği üzerine on gün babalık izni verilir.",
+    "denetimDurumu": "onayli"
   },
   {
     "id": "co-087",

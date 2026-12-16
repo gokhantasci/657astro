@@ -833,7 +833,10 @@
       "Günde iki saattir ve saatleri amir belirler."
     ],
     "aciklama": "İlk altı ayda günlük üç saat, ikinci altı ayda bir buçuk saat süt izni verilir. Saatleri ve kullanım sıklığını memur tercih eder.",
-    "guven": 95
+    "guven": 86,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "akdeniz-657-066",
@@ -1294,7 +1297,10 @@
       "14 hafta"
     ],
     "aciklama": "Güncel kurala göre doğum sonrası temel süre 16 haftadır. Raporla doğumdan önce fiilen çalışılan altı hafta eklenince toplam 22 hafta olur.",
-    "guven": 94
+    "guven": 87,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "akdeniz-657-095",

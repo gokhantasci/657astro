@@ -712,7 +712,8 @@
       "4/D kapsamında sürekli ve geçici işçiler düzenlenir."
     ],
     "aciklama": "657 sayılı Kanun m. 4’ün (A), (B) ve (D) hükümleri uygulanır. (C) fıkrası 696 sayılı KHK m. 17 ile kaldırılmıştır. Geçici işçi 4/D kapsamındadır. Eski 4/C geçici personel statüsü ayrı bir düzenlemeydi.",
-    "guven": 87
+    "guven": 92,
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-05081",
@@ -1005,7 +1006,8 @@
       "4/D kapsamındaki işçiler hakkında 657 sayılı Kanun hükümleri uygulanmaz."
     ],
     "aciklama": "4/B kapsamındaki sözleşmeli personel, işçi sayılmayan kamu hizmeti görevlisidir. 4/D işçileri ayrı bir statüdür. Eski 4/C hükmü 696 sayılı KHK’nin 17. maddesiyle kaldırılmıştır.",
-    "guven": 90
+    "guven": 94,
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-05096",
@@ -1037,7 +1039,8 @@
       "I, II ve III"
     ],
     "aciklama": "657 sayılı Kanun m. 4’ün (A), (B) ve (D) hükümleri uygulanır. (C) fıkrası 696 sayılı KHK m. 17 ile kaldırılmıştır. I, 4/A’daki memur tanımına, II, 4/B’deki sözleşmeli personel tanımına uygundur. III mülga statüye dayanır. IV’ün aksine, 4/D işçileri hakkında Kanun hükümleri uygulanmaz.",
-    "guven": 91
+    "guven": 96,
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-05098",
@@ -10363,18 +10366,19 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 56 – (Değişik: 23/1/2026 - 7573/1 md.) Adaylık süresi içinde; temel ve hazırlayıcı eğitim ve staj devrelerinin herhangi birinde başarısız olanlar, birden fazla uyarma ve/veya kınama cezası almış olanlar ile aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almış olanların disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişikleri kesilir. İlişikleri kesilenler ilgili kurumlarca derhal Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, adaylık süresi içinde memuriyetle bağdaşmayacak hal ve hareketleri tespit edilen aday memur hakkında uygulanacak usul aşağıdakilerden hangisidir?",
+    "soru": "**657 sayılı Devlet Memurları Kanununun 56 ncı maddesine göre, adaylık süresi içinde eğitim ve stajını başarıyla tamamlayan bir memura bir uyarma ve bir kınama cezası verilmiştir. Buna göre hangi işlem uygulanır?**",
     "dogru": [
       "Disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişiği kesilir."
     ],
     "yanlis": [
-      "Kendiliğinden başka kuruma nakledilir.",
-      "Sınav sonucu geçersiz sayılır fakat görevde kalır.",
-      "Yalnız başarı listesindeki sırası değiştirilir.",
-      "Adaylık süresi tamamlanmadan hiçbir işlem yapılamaz."
+      "Birden fazla uyarma cezası bulunmadığı için adaylık hiçbir işlem yapılmadan devam eder.",
+      "Yalnız kınama cezası sayılarak adaylık en çok bir yıl uzatılır.",
+      "İlişiğin kesilmesi için ayrıca aylıktan kesme cezası alması beklenir.",
+      "Eğitim ve stajda başarılı olduğu için doğrudan asli memurluğa atanır."
     ],
-    "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde hal ve hareketlerinde memuriyetle bağdaşmayacak durumları tespit edilenlerin disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişikleri kesilir.\nNeden doğru: A seçeneği adaylıkta memuriyetle bağdaşmayan davranışın sonucunu doğru ifade eder.\nNerede karışır: Bu durum yalnız eğitim başarısızlığı değildir; adayın hal ve hareketleri de adaylıkta değerlendirilir.\nAklında kalsın: Adaylıkta davranış da eğitim kadar önemlidir.",
-    "guven": 91
+    "aciklama": "7573 sayılı Kanunun 1 inci maddesiyle değişen 657 m56, adaylıkta birden fazla uyarma ve/veya kınama cezası alınmasını ilişik kesme sebepleri arasında sayar. Bir uyarma ve bir kınama toplam iki cezadır. Eğitim ve staj başarısı bu ayrı disiplin koşulunu ortadan kaldırmaz. İlişik kesme disiplin amirlerinin teklifi ve atamaya yetkili amirin onayıyla yapılır.",
+    "guven": 98,
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-05394",
@@ -10395,23 +10399,24 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 56 – (Değişik: 23/1/2026 - 7573/1 md.)\nAdaylık süresi içinde; temel ve hazırlayıcı eğitim ve staj devrelerinin herhangi birinde başarısız olanlar, birden fazla uyarma ve/veya kınama cezası almış olanlar ile aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almış olanların disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişikleri kesilir. İlişikleri kesilenler ilgili kurumlarca derhal Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.\nBu madde hükümlerine göre ilişikleri kesilenler (sağlık nedenleri hariç) üç yıl süre ile Devlet memurluğuna alınmazlar.",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, adaylık süresi içinde ilişiği kesilenlerin ilgili kuruma bildirilmesi bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "**657 sayılı Devlet Memurları Kanununun 56 ncı maddesine göre, adaylık süresi içinde ilişiği kesilenler ilgili kurumlarca hangi mercie ve ne zaman bildirilir?**",
     "dogru": [
-      "İlişik kesilenler ilgili kurumlarca derhal Devlet Personel Başkanlığına bildirilir."
+      "Kamu Personel Bilgi Sisteminin bulunduğu kuruma derhal."
     ],
     "yanlis": [
-      "İlişik kesme işlemi yalnız adayın görev yaptığı birimde saklanır.",
-      "İlişik kesme işlemi yalnız adaylık süresi sonunda topluca bildirilir.",
-      "İlişik kesilenler yalnız sınav komisyonuna bildirilir.",
-      "İlişik kesilenler yalnız engelli kontenjanı varsa bildirilir."
+      "Kamu Personel Bilgi Sisteminin bulunduğu kuruma bir ay içinde.",
+      "Sınav komisyonuna adaylık süresi sonunda.",
+      "Hazine ve Maliye Bakanlığına on beş gün içinde.",
+      "İlgili kurumun disiplin kuruluna karar tarihinden bir ay sonra."
     ],
-    "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde ilişiği kesilenler ilgili kurumlarca derhal Devlet Personel Başkanlığına bildirilir.\nNeden doğru: C seçeneği ilişik kesme sonrası bildirim merciini ve zamanını doğru gösterir.\nNerede karışır: Atama bildirimi gibi ilişik kesme bildirimi de geciktirilen veya yalnız kurum içinde tutulan bir işlem değildir.\nAklında kalsın: Adaylıkta ilişik kesme derhal Devlet Personel Başkanlığına bildirilir.",
-    "guven": 88,
+    "aciklama": "7573 sayılı Kanun m1 ile değişen 657 m56 uyarınca ilişiği kesilenler, ilgili kurumlarca Kamu Personel Bilgi Sisteminin bulunduğu kuruma derhal bildirilir. Kanunun önceki metninde geçen Devlet Personel Başkanlığına bildirim ibaresi artık güncel hüküm değildir.",
+    "guven": 99,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.778,
     "alintiKapsamYeni": 0.889,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-05395",
@@ -10432,7 +10437,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 56 – (Değişik: 23/1/2026 - 7573/1 md.) Adaylık süresi içinde; temel ve hazırlayıcı eğitim ve staj devrelerinin herhangi birinde başarısız olanlar, birden fazla uyarma ve/veya kınama cezası almış olanlar ile aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almış olanların disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişikleri kesilir. İlişikleri kesilenler ilgili kurumlarca derhal Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, adaylık süresi içinde ilişikleri kesilenlerin belirli süreyle Devlet memurluğuna alınmaması bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "657 sayılı Devlet Memurları Kanununa göre, 56 ncı madde hükümleri uyarınca sağlık nedenleri dışında ilişiği kesilenler ne kadar süreyle Devlet memurluğuna alınmaz?",
     "dogru": [
       "Üç yıl süreyle Devlet memurluğuna alınmazlar."
     ],
@@ -10442,8 +10447,11 @@
       "Beş yıl süreyle Devlet memurluğuna alınmazlar.",
       "Süresiz olarak Devlet memurluğuna alınmazlar."
     ],
-    "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde ilişikleri kesilenler belirli istisnalar dışında üç yıl süreyle Devlet memurluğuna alınmazlar.\nNeden doğru: C seçeneği adaylıkta ilişik kesmenin tekrar memurluğa giriş bakımından doğurduğu süre sonucunu doğru verir.\nNerede karışır: Bu sonuç süresiz yasak değildir; ayrıca sağlık nedenleriyle ilişik kesilme gibi istisnalar farklı değerlendirilir.\nAklında kalsın: Adaylıkta ilişik kesilirse genel sonuç üç yıl beklemedir.",
-    "guven": 87
+    "aciklama": "657 m56/2 gereğince ilişiği kesilenler sağlık nedenleri hariç üç yıl süreyle Devlet memurluğuna alınmazlar. 7573 m1 güncel düzenlemedir.",
+    "guven": 76,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-7573"
   },
   {
     "id": "eh-adl-05396",
@@ -10615,7 +10623,7 @@
     "bolum": "657:temel",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-16",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "657 m. 56",
     "maddeler": [
@@ -10637,7 +10645,7 @@
       "Her ikisinde de Devlet Personel Başkanlığı doğrudan atama yapar.",
       "Her ikisinde de adayın başka kuruma nakli zorunludur."
     ],
-    "aciklama": "İlgili madde: Madde 56 ve Madde 58.\nHükmün özü: Adaylıkta başarısızlık veya memuriyetle bağdaşmayan durum nedeniyle ilişik kesmede de, adayın asli memurluğa atanmasında da disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı önemlidir.\nNeden doğru: C seçeneği iki farklı sonucun ortak usul unsurunu doğru yakalar.\nNerede karışır: Biri olumsuz sonuç, diğeri olumlu sonuçtur; ancak ikisinde de teklif ve onay mekanizması yer alır.\nAklında kalsın: Adaylıkta kritik usul: disiplin amiri teklifi + atamaya yetkili amir onayı.",
+    "aciklama": "İlgili madde: 657 s.K. Madde 56 (7573 s.K. m.1 ile değişik) ve Madde 58.\nHükmün özü: Adaylık süresinde eğitim veya staj başarısızlığı ya da 56 ncı maddede sayılan disiplin cezaları nedeniyle ilişik kesmede de, eğitimde başarılı olan adayın asli memurluğa atanmasında da disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı gerekir.\nNeden doğru: Her iki işlemde de disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ortak usul unsurudur.\nNerede karışır: Biri olumsuz sonuç, diğeri olumlu sonuçtur; ancak ikisinde de teklif ve onay mekanizması yer alır.\nAklında kalsın: Adaylıkta kritik usul: disiplin amiri teklifi + atamaya yetkili amir onayı.",
     "guven": 90
   },
   {
@@ -10659,18 +10667,19 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 56 – (Değişik: 23/1/2026 - 7573/1 md.) Adaylık süresi içinde; temel ve hazırlayıcı eğitim ve staj devrelerinin herhangi birinde başarısız olanlar, birden fazla uyarma ve/veya kınama cezası almış olanlar ile aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almış olanların disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişikleri kesilir. İlişikleri kesilenler ilgili kurumlarca derhal Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, aday memurun ilişiğinin kesilmesine yol açabilecek hâller aşağıdakilerden hangisinde birlikte verilmiştir?",
+    "soru": "**657 sayılı Devlet Memurları Kanununun 56 ncı maddesine göre, adaylık süresinde aşağıdaki durumlardan hangisindeki iki olgu, ayrı ayrı ilişik kesme sebebi olarak sayılmıştır?**",
     "dogru": [
-      "Adaylık eğitim veya stajında başarısızlık ile memuriyetle bağdaşmayan hal ve hareketlerin tespiti"
+      "Hazırlayıcı eğitimde başarısız olmak ve aylıktan kesme cezası almış olmak."
     ],
     "yanlis": [
-      "Başvuru şartlarını taşıması ve sınavı kazanması",
-      "Adaylık eğitiminde başarılı olması ve asli memurluk için teklif edilmesi",
-      "Sınav sonuçlarının müteakip sınava kadar geçerli olması ve kadro yetersizliği",
-      "Engelli kontenjanına yerleşmesi ve adaylık süresinin başlaması"
+      "Hazırlayıcı eğitimde başarılı olmak ve tek uyarma cezası almış olmak.",
+      "Stajda başarısız olmak ve tek kınama cezası almış olmak.",
+      "Temel eğitimde başarısız olmak ve adaylıkta başka kuruma nakil istemek.",
+      "Temel eğitimde başarılı olmak ve kademe ilerlemesinin durdurulması cezası almış olmak."
     ],
-    "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Temel eğitim, hazırlayıcı eğitim veya stajda başarısızlık ile adaylık süresi içinde memuriyetle bağdaşmayacak hal ve hareketlerin tespiti ilişik kesme sebebidir.\nNeden doğru: D seçeneği ilişik kesmeye yol açabilecek iki temel sebep grubunu doğru verir.\nNerede karışır: Sınavı kazanma veya kadro yetersizliği nedeniyle atanamama adaylıkta ilişik kesme sebebi değildir.\nAklında kalsın: Adaylıkta ilişik kesmenin iki ana nedeni: başarısızlık ve memuriyetle bağdaşmayan davranış.",
-    "guven": 87
+    "aciklama": "7573 m1 ile değişen 657 m56, temel ve hazırlayıcı eğitim veya staj devrelerinin herhangi birinde başarısızlığı; birden fazla uyarma ve/veya kınama cezasını; aylıktan kesme veya kademe ilerlemesinin durdurulması cezasını ilişik kesme sebebi olarak sayar. Tek uyarma veya tek kınama, eğitim başarısı veya nakil istemi tek başına bu maddedeki bağımsız sebep değildir.",
+    "guven": 98,
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-05403",
@@ -11831,7 +11840,10 @@
       "Aday yalnız temel eğitime yeniden alınır."
     ],
     "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde hal ve hareketlerinde memuriyetle bağdaşmayacak durumları tespit edilenlerin ilişikleri disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile kesilir.\nNeden doğru: D seçeneği adayın davranışları nedeniyle uygulanacak ilişik kesme usulünü doğru gösterir.\nNerede karışır: Bu hüküm yalnız eğitim başarısızlığına ilişkin değildir; adayın hal ve hareketleri de değerlendirilir.\nAklında kalsın: Adaylıkta başarı kadar memuriyetle bağdaşan davranış da aranır.",
-    "guven": 87
+    "guven": 44,
+    "denetimDurumu": "karantina",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-karantina-7573"
   },
   {
     "id": "eh-adl-05438",
@@ -11863,12 +11875,15 @@
       "Devamsızlık yalnız başka kurumlara nakil yasağını kaldırır."
     ],
     "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde devamsızlığı tespit edilen aday memurların ilişikleri disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile kesilir.\nNeden doğru: E seçeneği devamsızlığın adaylıkta ilişik kesme sebebi olabileceğini doğru ifade eder.\nNerede karışır: Devamsızlık yalnız disiplin yönüyle değil, adaylık statüsünün devamı bakımından da sonuç doğurur.\nAklında kalsın: Adaylıkta devamsızlık ilişik kesme sonucuna gidebilir.",
-    "guven": 91,
+    "guven": 42,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.25,
     "alintiKapsamYeni": 0.375,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "denetimDurumu": "karantina",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-karantina-7573"
   },
   {
     "id": "eh-adl-05439",
@@ -11900,12 +11915,15 @@
       "Yalnız adayın talebi üzerine bildirilir."
     ],
     "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde ilişiği kesilenler ilgili kurumlarca derhal Devlet Personel Başkanlığına bildirilir.\nNeden doğru: A seçeneği ilişik kesme sonrası bildirim merciini ve zamanını doğru verir.\nNerede karışır: Bildirim adaylık sonunda, sınav komisyonuna veya yalnız kurum dosyasına bırakılan bir işlem değildir.\nAklında kalsın: Adaylıkta ilişik kesme derhal Devlet Personel Başkanlığına bildirilir.",
-    "guven": 88,
+    "guven": 46,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.714,
     "alintiKapsamYeni": 0.857,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-7573"
   },
   {
     "id": "eh-adl-05440",
@@ -11937,7 +11955,10 @@
       "Süresiz"
     ],
     "aciklama": "İlgili madde: Madde 56.\nHükmün özü: Adaylık süresi içinde ilişikleri kesilenler, sağlık nedenleri hariç olmak üzere üç yıl süreyle Devlet memurluğuna alınmazlar.\nNeden doğru: C seçeneği yeniden memurluğa alınmama süresini doğru verir.\nNerede karışır: Bu sonuç süresiz yasak değildir; sağlık nedenleri ise ayrıca istisna tutulmuştur.\nAklında kalsın: Adaylıkta ilişik kesmenin genel bekleme süresi üç yıldır.",
-    "guven": 90
+    "guven": 79,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-7573"
   },
   {
     "id": "eh-adl-05441",
@@ -12001,7 +12022,10 @@
       "Aday memur yalnız hazırlayıcı eğitime yeniden alınır."
     ],
     "aciklama": "İlgili madde: Madde 57.\nHükmün özü: Adaylık süresi sonunda kademe ilerlemesinin durdurulması cezası almış olanların ilişikleri disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile kesilir.\nNeden doğru: B seçeneği adaylık sonunda belirli ağır disiplin cezası hâlinde ilişik kesme sonucunu doğru verir.\nNerede karışır: Bu hüküm eğitim başarısızlığı dışındaki adaylık sonu disiplin cezası durumunu düzenler.\nAklında kalsın: Adaylık sonunda kademe ilerlemesinin durdurulması cezası ilişik kesmeye götürür.",
-    "guven": 88
+    "guven": 40,
+    "denetimDurumu": "karantina",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-karantina-7573"
   },
   {
     "id": "eh-adl-05443",
@@ -12033,7 +12057,10 @@
       "Aday memur kazanılmış hak aylığı bakımından bir üst dereceye çıkarılır."
     ],
     "aciklama": "İlgili madde: Madde 57.\nHükmün özü: Adaylık süresi sonunda aylıktan kesme cezası almış olanların ilişikleri disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile kesilir.\nNeden doğru: C seçeneği aylıktan kesme cezasının adaylık sonundaki sonucunu doğru ifade eder.\nNerede karışır: Adaylıkta her disiplin cezası aynı sonuç doğurmaz; burada aylıktan kesme ve kademe ilerlemesinin durdurulması özellikle önemlidir.\nAklında kalsın: Adaylık sonunda aylıktan kesme cezası ilişik kesme sebebidir.",
-    "guven": 91
+    "guven": 37,
+    "denetimDurumu": "karantina",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-karantina-7573"
   },
   {
     "id": "eh-adl-05444",
@@ -12065,7 +12092,10 @@
       "Uyarma ve hizmet içi eğitim"
     ],
     "aciklama": "İlgili madde: Madde 57.\nHükmün özü: Adaylık süresi sonunda aylıktan kesme veya kademe ilerlemesinin durdurulması cezası almış olanların ilişikleri usulüne göre kesilir.\nNeden doğru: C seçeneği adaylık sonu ilişik kesme sonucunu doğurabilecek iki disiplin cezasını doğru verir.\nNerede karışır: Uyarma veya kınama bu hükümde ilişik kesme sebebi olarak sayılmamıştır.\nAklında kalsın: Adaylık sonunda kritik disiplin cezaları: aylıktan kesme ve kademe ilerlemesinin durdurulması.",
-    "guven": 87
+    "guven": 37,
+    "denetimDurumu": "karantina",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-karantina-7573"
   },
   {
     "id": "eh-adl-05445",
@@ -12106,7 +12136,7 @@
     "bolum": "657:temel",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-16",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "657 m. 56",
     "maddeler": [
@@ -12128,7 +12158,7 @@
       "Her iki işlem de başarı listesinde boş kadro kalmasına bağlıdır.",
       "Her iki işlem de yalnız Devlet Personel Başkanlığının doğrudan atamasıyla yapılır."
     ],
-    "aciklama": "İlgili madde: Madde 56, Madde 57 ve Madde 58.\nHükmün özü: Adaylıkta ilişik kesme ile asli memurluğa atanma farklı sonuçlar doğursa da her ikisinde de disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı mekanizması yer alır.\nNeden doğru: B seçeneği adaylık sürecindeki olumlu ve olumsuz sonuçlarda ortak usul unsurunu doğru yakalar.\nNerede karışır: Biri ilişik kesme, diğeri asli memurluk sonucudur; ortak olan teklif ve onay mekanizmasıdır.\nAklında kalsın: Adaylıkta kritik usul: disiplin amiri teklifi + atamaya yetkili amir onayı.",
+    "aciklama": "İlgili madde: 657 s.K. Madde 56 (7573 s.K. m.1 ile değişik) ve Madde 58 (Not: Madde 57, 7573 s.K. m.2 ile yürürlükten kaldırılmıştır).\nHükmün özü: Adaylıkta ilişik kesme ile asli memurluğa atanma farklı sonuçlar doğursa da her ikisinde de disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı mekanizması yer alır.\nNeden doğru: Adaylık sürecindeki olumlu ve olumsuz sonuçlarda ortak usul unsuru disiplin amirlerinin teklifi ile atamaya yetkili amirin onayıdır.\nNerede karışır: Biri ilişik kesme, diğeri asli memurluk sonucudur; ortak olan teklif ve onay mekanizmasıdır.\nAklında kalsın: Adaylıkta kritik usul: disiplin amiri teklifi + atamaya yetkili amir onayı.",
     "guven": 90
   },
   {
@@ -18938,7 +18968,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, kadın memura çocuğunu emzirmesi için doğum sonrası analık izni bitiminden itibaren ilk altı ayda günlük ne kadar süt izni verilir?",
+    "soru": "**657 sayılı Kanunun 104/D fıkrasına göre**, doğum sonrası analık izni bitiminden itibaren ilk altı ayda kadın memura günlük ne kadar süt izni verilir?",
     "dogru": [
       "Günde üç saat"
     ],
@@ -18948,8 +18978,8 @@
       "Günde iki saat",
       "Günde dört saat"
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Kadın memura doğum sonrası analık izninin bitiminden itibaren ilk altı ayda günde üç saat süt izni verilir.\nNeden doğru: D seçeneği ilk altı ay için süt izni süresini doğru belirtir.\nNerede karışır: İkinci altı ayda süt izni süresi günde bir buçuk saattir; ilk altı ayda üç saattir.\nAklında kalsın: Süt izni ilk 6 ay günde 3 saat.",
-    "guven": 87,
+    "aciklama": "İlk altı ay günde üç saat, ikinci altı ay günde bir buçuk saat; saat ve sıklık kadın memurun tercihine göre belirlenir.",
+    "guven": 84,
     "kaynakSorularTxtIds": [
       "1616",
       "4019",
@@ -18960,7 +18990,10 @@
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05957",
@@ -18981,7 +19014,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, kadın memura çocuğunu emzirmesi için ikinci altı ayda günlük ne kadar süt izni verilir?",
+    "soru": "**657 sayılı Kanunun 104/D fıkrasına göre**, doğum sonrası analık izni bitiminden itibaren ikinci altı ayda kadın memura günlük ne kadar süt izni verilir?",
     "dogru": [
       "Günde bir buçuk saat"
     ],
@@ -18991,8 +19024,11 @@
       "Günde üç saat",
       "Günde beş saat"
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Kadın memura ikinci altı ayda günde bir buçuk saat süt izni verilir.\nNeden doğru: C seçeneği ikinci altı ay için süt izni süresini doğru verir.\nNerede karışır: İlk altı ayda üç saat, ikinci altı ayda bir buçuk saat süt izni vardır.\nAklında kalsın: Süt izni ikinci 6 ay günde 1,5 saattir.",
-    "guven": 87
+    "aciklama": "İkinci altı ay günde bir buçuk saattir; ilk altı ay günde üç saat.",
+    "guven": 83,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05958",
@@ -19013,7 +19049,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, süt izninin hangi saatler arasında ve günde kaç kez kullanılacağına kim karar verir?",
+    "soru": "**657 sayılı Kanunun 104/D fıkrasına göre**, süt izninin hangi saatlerde ve günde kaç kez kullanılacağını kim belirler?",
     "dogru": [
       "Kadın memurun kendisi"
     ],
@@ -19023,14 +19059,17 @@
       "Disiplin amiri",
       "İl sağlık müdürlüğü"
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Süt izninin hangi saatler arasında ve günde kaç kez kullanılacağı kadın memurun tercihine bırakılır.\nNeden doğru: D seçeneği süt izninin kullanım zamanının belirlenmesinde kadın memurun tercih hakkını doğru gösterir.\nNerede karışır: Süt izni süresi Kanunla belirlenmiştir; kullanım saatleri ve kaç kez kullanılacağı ise kadın memurun tercihine bağlıdır.\nAklında kalsın: Süt izninin kullanım şeklini kadın memur belirler.",
-    "guven": 90,
+    "aciklama": "Süt izninde saatlerin ve günlük kullanım sayısının belirlenmesinde kadın memurun tercihi esastır.",
+    "guven": 79,
     "kaynakSorularTxtIds": [
       "30532"
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05959",
@@ -19051,7 +19090,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, doğum sonrası analık izni bitiminden sonra yarım gün çalışma hakkı kullanıldığında süt izni bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "**657 sayılı Kanunun 104/F fıkrasındaki** doğum sonrası yarım gün izin hakkını kullanan kadın memurun ayrıca süt izni kullanması konusunda hangisi doğrudur?",
     "dogru": [
       "Süt izni verilmez."
     ],
@@ -19061,8 +19100,11 @@
       "Süt izni yalnız ilk altı ay için verilir.",
       "Süt izni yıllık izinden düşülür."
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Doğum sonrası analık izni bitiminden sonra yarım gün çalışma hakkını kullanan memura ayrıca süt izni verilmez.\nNeden doğru: D seçeneği yarım gün çalışma ile süt izninin birlikte uygulanmayacağını doğru ifade eder.\nNerede karışır: Süt izni ve yarım çalışma aynı döneme ilişkin iki farklı kolaylıktır; yarım çalışma tercih edilirse ayrıca süt izni verilmez.\nAklında kalsın: Yarım çalışma varsa ayrıca süt izni yoktur.",
-    "guven": 90
+    "aciklama": "104/F yarım gün çalışma hakkı kapsamında ayrıca süt izni verilmez. Bu, Ek43 haftalık yarım zamanlı haktan ayrı bir düzenlemedir.",
+    "guven": 82,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05960",
@@ -19083,7 +19125,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, doğum sonrası analık izni bitiminden sonra birinci doğumda yarım gün çalışma hakkı ne kadar süreyle kullanılabilir?",
+    "soru": "Çocuğu hayatta olan ve engellilik istisnası bulunmayan kadın memur birinci tekil doğumundan sonra analık iznini tamamlamıştır. **657 sayılı Kanun m.104/F uyarınca isteği hâlinde günlük çalışma süresinin yarısı kadar kaç ay çalışabilir?**",
     "dogru": [
       "İki ay"
     ],
@@ -19093,8 +19135,11 @@
       "Altı ay",
       "On iki ay"
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Doğum sonrası analık izni bitiminden sonra birinci doğumda iki ay süreyle yarım gün çalışma hakkı kullanılabilir.\nNeden doğru: B seçeneği birinci doğum için yarım gün çalışma süresini doğru verir.\nNerede karışır: İkinci doğumda dört ay, sonraki doğumlarda altı ay uygulanır; birinci doğum iki aydır.\nAklında kalsın: Yarım çalışma: birinci doğumda 2 ay.",
-    "guven": 90
+    "aciklama": "Normal süre iki aydır. Çoğul doğumda bu süreye bir ay ilave edilir; çocuğun engelli doğması veya doğumdan sonraki on iki ay içinde engelliliğinin tespiti hâlinde süre on iki aydır. İzin analık izni bitiminde başlar; bu dönemde ayrıca süt izni verilmez.",
+    "guven": 83,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05961",
@@ -19115,7 +19160,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, doğum sonrası analık izni bitiminden sonra ikinci doğumda yarım gün çalışma hakkı ne kadar süreyle kullanılabilir?",
+    "soru": "Çocuğu hayatta olan ve engellilik istisnası bulunmayan kadın memur ikinci tekil doğumundan sonra analık iznini tamamlamıştır. **657 sayılı Kanun m.104/F uyarınca isteği hâlinde günlük çalışma süresinin yarısı kadar kaç ay çalışabilir?**",
     "dogru": [
       "Dört ay"
     ],
@@ -19127,8 +19172,11 @@
       "bir ay",
       "beş ay"
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Doğum sonrası analık izni bitiminden sonra ikinci doğumda dört ay süreyle yarım gün çalışma hakkı kullanılabilir.\nNeden doğru: C seçeneği ikinci doğum için yarım gün çalışma süresini doğru gösterir.\nNerede karışır: Birinci doğum iki ay, ikinci doğum dört ay, sonraki doğumlar altı ay olarak ayrılır.\nAklında kalsın: Yarım çalışma: ikinci doğumda 4 ay.",
-    "guven": 90
+    "aciklama": "Normal süre dört aydır. Çoğul doğumda bu süreye bir ay ilave edilir; çocuğun engelli doğması veya doğumdan sonraki on iki ay içinde engelliliğinin tespiti hâlinde süre on iki aydır. İzin analık izni bitiminde başlar; bu dönemde ayrıca süt izni verilmez.",
+    "guven": 83,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05962",
@@ -19149,7 +19197,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.) A) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğu",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, doğum sonrası analık izni bitiminden sonra üçüncü ve sonraki doğumlarda yarım gün çalışma hakkı ne kadar süreyle kullanılabilir?",
+    "soru": "Çocuğu hayatta olan ve engellilik istisnası bulunmayan kadın memur üçüncü veya sonraki tekil doğumundan sonra analık iznini tamamlamıştır. **657 sayılı Kanun m.104/F uyarınca isteği hâlinde günlük çalışma süresinin yarısı kadar kaç ay çalışabilir?**",
     "dogru": [
       "Altı ay"
     ],
@@ -19161,8 +19209,11 @@
       "bir ay",
       "üç ay"
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Üçüncü ve sonraki doğumlarda altı ay süreyle yarım gün çalışma hakkı kullanılabilir.\nNeden doğru: C seçeneği üçüncü ve sonraki doğumlarda uygulanacak süreyi doğru belirtir.\nNerede karışır: Bu süre ikinci doğumdaki dört ay ve engelli çocuk halinde uygulanabilecek on iki ay ile karıştırılmamalıdır.\nAklında kalsın: Yarım çalışma: üçüncü ve sonraki doğumlarda 6 ay.",
-    "guven": 90
+    "aciklama": "Normal süre altı aydır. Çoğul doğumda bu süreye bir ay ilave edilir; çocuğun engelli doğması veya doğumdan sonraki on iki ay içinde engelliliğinin tespiti hâlinde süre on iki aydır. İzin analık izni bitiminde başlar; bu dönemde ayrıca süt izni verilmez.",
+    "guven": 83,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05964",
@@ -19230,8 +19281,11 @@
       "Süt izninin hangi saatlerde kullanılacağı kadın memurun tercihine bırakılır.",
       "Yarım gün çalışma hakkı kullanılırsa ayrıca süt izni verilmez."
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Doğum sonrası analık izni bitiminden sonra yarım gün çalışma hakkını kullanan memura ayrıca süt izni verilmez.\nNeden doğru: E seçeneği yanlıştır; yarım gün çalışma ile süt izninin birlikte ve tam olarak uygulanacağını söylemektedir.\nNerede karışır: Süt izni ve yarım gün çalışma aynı döneme ilişkin iki ayrı kolaylıktır; birlikte tam olarak uygulanmaz.\nAklında kalsın: Yarım gün çalışma varsa süt izni yoktur.",
-    "guven": 90
+    "aciklama": "104/D ilk altı ay üç, ikinci altı ay bir buçuk saat; saat tercihi kadına aittir. 104/F yarım gün izin döneminde ayrıca süt izni verilmez; bunun aksini söyleyen seçenek yanlıştır.",
+    "guven": 84,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05967",
@@ -19262,13 +19316,16 @@
       "Genel mazeret izni yıllık izinden düşülmez; ikinci mazeret izni öğretmenlere de aynı şekilde verilir; süt izninin kullanım saatlerini amir belirler.",
       "Yarım gün çalışma birinci doğumda altı ay, ikinci doğumda iki ay, üçüncü doğumda dört ay olarak uygulanır."
     ],
-    "aciklama": "İlgili madde: Madde 104.\nHükmün özü: Genel mazeret izni 10 gün olup zarurette öğretmenler hariç 10 gün daha verilebilir ve ikinci izin yıllık izinden düşülür; süt izni ilk altı ay 3 saat, ikinci altı ay 1,5 saattir; yarım gün çalışma varsa ayrıca süt izni verilmez.\nNeden doğru: A seçeneği bu bloktaki üç ana izin sistemini doğru zincirde verir.\nNerede karışır: 10 gün, 3 saat, 1,5 saat, 2/4/6 ay ve 12 ay süreleri aynı maddede geçtiği için sık karıştırılır.\nAklında kalsın: Mazeret 10+10; süt 3/1,5 saat; yarım çalışmada süt izni yok.",
-    "guven": 97,
+    "aciklama": "104/C: yetkili merci tarafından birim amirinin muvafakatiyle yılda on güne kadar; zaruret halinde öğretmenler hariç ek on gün yıllık izinden düşülür. 104/D süt izni ilk altı ay üç, ikinci altı ay bir buçuk saat; 104/F yarım gün hakkı kullanılırken ayrıca süt izni verilmez.",
+    "guven": 72,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.056,
     "alintiKapsamYeni": 0.889,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-05988",
@@ -19831,7 +19888,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 108 – (Değişik: 13/2/2011 - 6111/108 md.) A) Memura, 105 inci maddenin son fıkrası uyarınca verilen iznin bitiminden itibaren, sağlık kurulu raporuyla belgelendirilmesi şartıyla, istekleri üzerine onsekiz aya kadar aylıksız izin verilebilir.",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, doğum yapan memura analık izni süresinin bitiminden itibaren isteği üzerine ne kadar süreyle aylıksız izin verilebilir?",
+    "soru": "Doğum yapan memur, doğum sonrası analık iznini tamamlamış ve 104/F iznini kullanmamıştır. **657 sayılı Kanunun 108/B fıkrasına göre isteği üzerine en fazla ne kadar aylıksız izin verilir?**",
     "dogru": [
       "Yirmi dört aya kadar"
     ],
@@ -19841,15 +19898,18 @@
       "Altı aya kadar",
       "Üç aya kadar"
     ],
-    "aciklama": "İlgili madde: Madde 108.\nHükmün özü: Doğum yapan memura analık izni süresinin bitiminden itibaren isteği üzerine yirmi dört aya kadar aylıksız izin verilebilir.\nNeden doğru: B seçeneği doğum sonrası aylıksız izin süresini doğru ifade eder.\nNerede karışır: Bu süre süt izni, yarım gün çalışma veya refakat sonrası aylıksız izin süreleriyle karıştırılmamalıdır.\nAklında kalsın: Doğum sonrası aylıksız izin 24 aya kadardır.",
-    "guven": 87,
+    "aciklama": "Analık izninin veya kullanılmışsa 104/F izninin bitiminden itibaren istek üzerine en çok 24 ay aylıksız izin verilir. Eşi doğum yapan memur için başlangıç doğum tarihidir.",
+    "guven": 82,
     "kaynakSorularTxtIds": [
       "6846",
       "30215"
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-06011",
@@ -20271,7 +20331,10 @@
       "Beş hizmet yılına bağlı aylıksız izin her yıl bir yıl olarak yenilenir; muvazzaf askerlik memuriyeti kendiliğinden sona erdirir."
     ],
     "aciklama": "İlgili madde: 657 sayılı Kanun m. 102, m. 104 (7578 s.K. m. 2 ile değişik), m. 105 ve m. 108.\nHükmün özü: Yıllık izin 1–10 yıl için 20 gün, 10 yıldan fazla hizmet için 30 gündür. 7578 sayılı Kanun m. 2 (1/5/2026) ile güncellenen m. 104/A uyarınca kadın memura tekil gebelikte doğumdan önce 8, doğumdan sonra 16 hafta olmak üzere toplam 24 hafta analık izni verilir; çoğul gebelikte doğum öncesi süreye 2 hafta eklenerek toplam 26 hafta olur. Refakat izni 3 ay + 3 ay, aylıksız izin sebebi kalktığında göreve dönüş süresi 10 gündür.\nNerede karışır: Eski 8+8=16 hafta kuralı 7578 sayılı Kanun ile doğumdan sonra 16 haftaya (toplam 24 hafta) çıkarılmıştır.\nAklında kalsın: Yıllık 20/30 gün; analık 8+16=24 hafta (çoğul +2=26); süt ilk 6 ay 3, ikinci 6 ay 1,5 saat; refakat 3+3 ay; aylıksız dönüş 10 gün.",
-    "guven": 95
+    "guven": 76,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-7578"
   },
   {
     "id": "eh-adl-06028",
@@ -35629,18 +35692,19 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 56 – (Değişik: 23/1/2026 - 7573/1 md.) Adaylık süresi içinde; temel ve hazırlayıcı eğitim ve staj devrelerinin herhangi birinde başarısız olanlar, birden fazla uyarma ve/veya kınama cezası almış olanlar ile aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almış olanların disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile ilişikleri kesilir. İlişikleri kesilenler ilgili kurumlarca derhal Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.",
-    "soru": "Devlet Memurları Kanunu’na göre aşağıdakilerden hangisi adaylık devresi içinde göreve son verme sebeplerinden biri __değildir?__",
+    "soru": "**657 sayılı Devlet Memurları Kanununun 56 ncı maddesine göre, aşağıdaki durumlardan hangisi aday memurun ilişiğinin kesilmesi için sayılan maddi sebeplerden biri __değildir__?**",
     "dogru": [
-      "Adaylık süresi içinde başka kuruma nakil isteminde bulunmak"
+      "Adaylık süresi içinde başka kuruma nakil isteminde bulunmak."
     ],
     "yanlis": [
-      "Temel, hazırlayıcı eğitim veya staj devrelerinin herhangi birinde başarısız olmak",
-      "Birden fazla uyarma ve/veya kınama cezası almış olmak",
-      "Aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almış olmak",
-      "Disiplin amirinin teklifi ve atamaya yetkili amirin onayı ile işlem tesis edilmesi"
+      "Temel eğitim devresinde başarısız olmak.",
+      "Hazırlayıcı eğitim devresinde başarısız olmak.",
+      "Birden fazla uyarma cezası almış olmak.",
+      "Kademe ilerlemesinin durdurulması cezası almış olmak."
     ],
-    "aciklama": "İlgili madde: Madde 56\nHükmün özü: Kanun, adaylık süresi içinde ilişik kesme sebeplerini sınırlı biçimde saymıştır.\nEğitim veya staj devrelerinden herhangi birinde başarısız olmak, birden fazla uyarma ve/veya kınama cezası almak ya da aylıktan kesme veya kademe ilerlemesinin durdurulması cezası almak bu sebepler arasındadır.\nNeden doğru: “Başka kuruma nakil isteminde bulunmak” madde 56’da ilişik kesme sebebi olarak sayılmamıştır.\nNerede karışır: Nakil yasağı madde 54’te yer aldığı için bazı adaylar bunu otomatik ilişik kesme sebebi sanabilir.\nAncak madde 56’daki ilişik kesme sebepleri ayrı ve sınırlıdır.\nAklında kalsın: Nakil yasağı başka; ilişik kesme sebepleri başka düzenlenmiştir.\nMadde 56’da sayılan nedenler sınırlıdır.",
-    "guven": 90
+    "aciklama": "657 m56, 7573 m1 ile değiştirilmiştir. Adaylık eğitim veya staj devrelerinin herhangi birinde başarısız olmak, birden fazla uyarma ve/veya kınama, aylıktan kesme ya da kademe ilerlemesinin durdurulması cezası almak maddi sebeplerdir. Nakil isteminde bulunmak bunlar arasında yer almaz. Teklif ve onay ise ilişkinin kesilmesinin usulü olup maddi sebep değildir.",
+    "guven": 97,
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-06512",
@@ -35666,15 +35730,16 @@
       "3 yıl"
     ],
     "yanlis": [
-      "1 yıl",
-      "2 yıl",
-      "4 yıl",
-      "5 yıl",
-      "bir yıl",
-      "iki yıl"
+      "Bir yıl",
+      "İki yıl",
+      "Dört yıl",
+      "Beş yıl"
     ],
-    "aciklama": "İlgili madde: Madde 56\nHükmün özü: Kanun, adaylık devresinde belirli nedenlerle ilişiği kesilenler hakkında sadece görevden ayırma sonucu doğurmamış; ayrıca yeniden Devlet memurluğuna alınma bakımından da süreli bir yasak öngörmüştür.\nNeden doğru: Madde metnine göre bu şekilde ilişiği kesilenler, sağlık nedenleri hariç olmak üzere üç yıl süre ile Devlet memurluğuna alınmazlar.\nNerede karışır: Bir yıllık ve iki yıllık süreler başka memuriyet hükümleriyle karıştırılabilir.\nBuradaki açık süre üç yıldır.\nAklında kalsın: Adaylıkta ilişik kesmenin ikinci sonucu “3 yıl memuriyete dönüş yasağı”dır.",
-    "guven": 90
+    "aciklama": "7573 sayılı Kanun m1 ile değişen 657 m56/2 gereğince bu madde hükümlerine göre ilişikleri kesilenler sağlık nedenleri hariç üç yıl süreyle Devlet memurluğuna alınmazlar.",
+    "guven": 78,
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-7573"
   },
   {
     "id": "eh-adl-06513",
@@ -37223,7 +37288,7 @@
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "Devlet Memurları Kanunu’na göre süt izni, özel mazeret izni ve yarım zamanlı çalışma hakkı birlikte değerlendirildiğinde aşağıdaki önermelerden hangileri birlikte doğrudur?\nI. Doğum sonrası analık izni bitiminden itibaren ilk altı ay için günde üç saat, ikinci altı ay için günde bir buçuk saat süt izni verilir.\nII. Süt izninin hangi saatler arasında ve günde kaç kez kullanılacağını kadın memur belirler.\nIII. En az yüzde yetmiş oranında engelli ya da süreğen hastalığı olan çocuğun hastalanması hâlinde şartları varsa ana veya babadan sadece biri bir yıl içinde toptan veya bölümler hâlinde on güne kadar mazeret izni kullanabilir.\n**IV. Yarım zamanlı çalışma hakkı kullanılırken ayrıca süt izni de verilir.**",
+    "soru": "Devlet Memurları Kanunu’na göre süt izni, özel mazeret izni ve 104/F yarım gün izin hakkı birlikte değerlendirildiğinde aşağıdaki önermelerden hangileri birlikte doğrudur?\nI. Doğum sonrası analık izni bitiminden itibaren ilk altı ay için günde üç saat, ikinci altı ay için günde bir buçuk saat süt izni verilir.\nII. Süt izninin hangi saatler arasında ve günde kaç kez kullanılacağını kadın memur belirler.\nIII. En az yüzde yetmiş oranında engelli ya da süreğen hastalığı olan çocuğun hastalanması hâlinde şartları varsa ana veya babadan sadece biri bir yıl içinde toptan veya bölümler hâlinde on güne kadar mazeret izni kullanabilir.\n**IV. 104/F yarım gün izin hakkı kullanılırken ayrıca süt izni de verilir.**",
     "dogru": [
       "I, II ve III"
     ],
@@ -37233,8 +37298,8 @@
       "I, III ve IV",
       "II, III ve IV"
     ],
-    "aciklama": "İlgili madde: 104\nHükmün özü: Madde; süt izninin sürelerini, kullanım tercihinde kadın memurun esas alınacağını, özel çocuk mazeret izninde tek ebeveyn kullanımını ve yarım zamanlı çalışmanın ayrıca süt izni verilmeksizin uygulanacağını düzenler.\nNeden doğru: C seçeneği doğrudur.\nI, II ve III doğru; IV yanlıştır.\nÇünkü yarım zamanlı çalışma hakkı, ayrıca süt izni verilmeksizin uygulanır.\nAklında kalsın: Bu alanda küçük görünen ayrıntılar belirleyicidir; özellikle “sadece biri” ve “ayrıca süt izni verilmeksizin” ifadeleri sonucu değiştirir.",
-    "guven": 90,
+    "aciklama": "104/D uyarınca ilk altı ay üç saat, ikinci altı ay bir buçuk saat süt izni; saat ve sıklık kadın memurun tercihi. 104/E için en az %70 engelli ya da süreğen hastalığı olan çocuğun hastalanması, evli çocukta eşinin de en az %70 engelli olması, hastalık raporu, ana/babadan yalnız biri ve yılda en fazla on gün koşulları vardır. 104/F döneminde ayrıca süt izni verilmez.",
+    "guven": 82,
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.)\nA) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğum öncesinde bu rapora dayanarak fiilen çalıştığı süreler doğum sonrası analık izni süresine eklenir. Doğumun erken gerçekleşmesi sebebiyle, doğum öncesi analık izninin kullanılamayan bölümü de doğum sonrası analık izni süresine ilave edilir. (Ek cümle: 29/1/2016 - 6663/6 md.) Doğum öncesi analık izninin başlaması gereken tarihten önce gerçekleşen doğumlarda ise doğum tarihi ile analık izninin başlaması gereken tarih arasındaki süre doğum sonrası analık iznine ilave edilir. Doğumda veya doğum sonrasında analık izni kullanılırken annenin ölümü hâlinde, isteği üzerine memur olan babaya anne için öngörülen süre kadar izin verilir. (Ek cümleler: 29/1/2016 - 6663/6 md.) Üç yaşını doldurmamış bir çocuğu eşiyle birlikte veya münferit olarak evlat edinen memurlar ile memur olmayan eşin münferit olarak evlat edinmesi hâlinde memur olan eşlerine, çocuğun teslim edildiği tarihten itibaren sekiz hafta süre ile izin verilir. Bu izin evlatlık kararı verilmeden önce çocuğun fiilen teslim edildiği durumlarda da uygulanır. (Ek cümle:22/4/2026-7578/2 md.) Bir veya daha fazla çocuğa eşiyle birlikte veya münferit olarak koruyucu aile olan memura çocuğun koruyucu aile yanına teslim edildiği tarihten sonra isteği üzerine on gün izin verilir.\nE) (Ek: 20/2/2014 - 6525/7 md.) Memurlara; en az yüzde 70 oranında engelli ya da süreğen hastalığı olan çocuğunun (çocuğun evli olması durumunda eşinin de en az yüzde 70 oranında engelli olması kaydıyla) hastalanması hâlinde hastalık raporuna dayalı olarak ana veya babadan sadece biri tarafından kullanılması kaydıyla bir yıl içinde toptan veya bölümler hâlinde on güne kadar mazeret izni verilir.\nF) (Ek: 29/1/2016 - 6663/6 md.) Doğum sonrası analık izni süresi sonunda kadın memur, isteği hâlinde çocuğun hayatta olması kaydıyla analık izni bitiminde başlamak üzere ayrıca süt izni verilmeksizin birinci doğumda iki ay, ikinci doğumda dört ay, sonraki doğumlarda ise altı ay süreyle günlük çalışma süresinin yarısı kadar çalışabilir. Çoğul doğumlarda bu sürelere birer ay ilave edilir. Çocuğun engelli doğması veya doğumdan sonraki on iki ay içinde çocuğun engellilik durumunun tespiti hâllerinde bu süreler on iki ay olarak uygulanır. Üç yaşını doldurmamış bir çocuğu eşiyle birlikte veya münferit olarak evlat edinen memurlar ile memur olmayan eşin münferit olarak evlat edinmesi hâlinde memur olan eşleri de, istekleri üzerine (A) fıkrası uyarınca verilen sekiz haftalık iznin bitiminden itibaren bu haktan aynı esaslar çerçevesinde yararlanır. Memurun ça",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
@@ -37244,7 +37309,10 @@
         "madde": "104"
       }
     ],
-    "madde": "657 m. 104"
+    "madde": "657 m. 104",
+    "denetimDurumu": "duzenleme-gerekli",
+    "pasif": true,
+    "pasifNeden": "dot-soru-denetim-duzenleme-gerekli-104f"
   },
   {
     "id": "eh-adl-06569",
@@ -37363,7 +37431,7 @@
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "Devlet Memurları Kanunu’na göre doğum sonrası yarım zamanlı çalışma hakkı bakımından aşağıdaki önermelerden hangileri birlikte doğrudur?\nI. Kadın memur, doğum sonrası analık izni süresinin bitiminden itibaren isteği hâlinde birinci doğumda iki ay, ikinci doğumda dört ay, sonraki doğumlarda altı ay süreyle haftalık çalışma süresinin yarısı kadar çalışabilir.\nII. Çoğul doğum hâlinde bu sürelere bir ay eklenir.\nIII. Çocuğun engelli doğması veya doğumdan itibaren on iki ay içinde engellilik durumunun tespiti hâlinde bu süre on iki ay olarak uygulanır.\n**IV. Bu hak kullanılırken ayrıca süt izni de verilir.**",
+    "soru": "**657 sayılı Devlet Memurları Kanunu m.104/F uyarınca doğum sonrası yarım gün izin hakkı hakkında aşağıdaki önermelerden hangileri doğrudur?**\nI. Kadın memur, doğum sonrası analık izni sonunda isteği hâlinde çocuğun hayatta olması kaydıyla birinci doğumda iki ay, ikinci doğumda dört ay, sonraki doğumlarda altı ay süreyle günlük çalışma süresinin yarısı kadar çalışabilir.\nII. Çoğul doğumlarda bu sürelere birer ay ilave edilir.\nIII. Çocuğun engelli doğması veya doğumdan sonraki on iki ay içinde engellilik durumunun tespiti hâllerinde bu süreler on iki ay olarak uygulanır.\nIV. Bu hak kullanılırken ayrıca süt izni verilir.",
     "dogru": [
       "I, II ve III"
     ],
@@ -37373,8 +37441,8 @@
       "I, III ve IV",
       "II, III ve IV"
     ],
-    "aciklama": "İlgili madde: 104\nHükmün özü: Doğum sonrası yarım zamanlı çalışma hakkı; doğum sayısına göre değişen süreler, çoğul doğum ve engellilik hâline bağlı ek düzenlemeler içerir.\nBu hak, ayrıca süt izni verilmeksizin uygulanır.\nNeden doğru: C seçeneği doğrudur.\nI, II ve III doğrudur.\nIV yanlıştır; çünkü hüküm bu hakkın “ayrıca süt izni verilmeksizin” uygulanacağını açıkça belirtir.\nAklında kalsın: Bu hakta belirleyici olan üçlü yapı doğum sayısı, çoğul doğum ve engellilik hâlidir; süt izni ise bu rejime ayrıca eklenmez.",
-    "guven": 90,
+    "aciklama": "I, II ve III doğrudur. 104/F günlük çalışma süresinin yarısı kadar çalışma hakkıdır; kadın memurun istemi ve çocuğun hayatta olması koşuluyla analık izni bitiminde başlar. Süreler doğum sayısına göre 2, 4, 6 ay; çoğulda +1 ay, engellilik hâlinde 12 aydır. IV yanlıştır; ayrıca süt izni verilmez. Ek 43 düzenlemesindeki haftalık çalışma süresinin yarısı ile karıştırılmamalıdır.",
+    "guven": 97,
     "mevzuatAlinti": "Madde 104 – (Değişik: 13/2/2011 - 6111/106 md.)\nA) Kadın memura; doğumdan önce sekiz, doğumdan sonra onaltı hafta olmak üzere toplam yirmidört hafta süreyle analık izni verilir. Çoğul gebelik durumunda, doğum öncesi sekiz haftalık analık izni süresine iki hafta eklenir. Ancak beklenen doğum tarihinden sekiz hafta öncesine kadar sağlık durumunun çalışmaya uygun olduğunu tabip raporuyla belgeleyen kadın memur, isteği hâlinde doğumdan önceki iki haftaya kadar kurumunda çalışabilir. Bu durumda, doğum öncesinde bu rapora dayanarak fiilen çalıştığı süreler doğum sonrası analık izni süresine eklenir. Doğumun erken gerçekleşmesi sebebiyle, doğum öncesi analık izninin kullanılamayan bölümü de doğum sonrası analık izni süresine ilave edilir. (Ek cümle: 29/1/2016 - 6663/6 md.) Doğum öncesi analık izninin başlaması gereken tarihten önce gerçekleşen doğumlarda ise doğum tarihi ile analık izninin başlaması gereken tarih arasındaki süre doğum sonrası analık iznine ilave edilir. Doğumda veya doğum sonrasında analık izni kullanılırken annenin ölümü hâlinde, isteği üzerine memur olan babaya anne için öngörülen süre kadar izin verilir. (Ek cümleler: 29/1/2016 - 6663/6 md.) Üç yaşını doldurmamış bir çocuğu eşiyle birlikte veya münferit olarak evlat edinen memurlar ile memur olmayan eşin münferit olarak evlat edinmesi hâlinde memur olan eşlerine, çocuğun teslim edildiği tarihten itibaren sekiz hafta süre ile izin verilir. Bu izin evlatlık kararı verilmeden önce çocuğun fiilen teslim edildiği durumlarda da uygulanır. (Ek cümle:22/4/2026-7578/2 md.) Bir veya daha fazla çocuğa eşiyle birlikte veya münferit olarak koruyucu aile olan memura çocuğun koruyucu aile yanına teslim edildiği tarihten sonra isteği üzerine on gün izin verilir.\nE) (Ek: 20/2/2014 - 6525/7 md.) Memurlara; en az yüzde 70 oranında engelli ya da süreğen hastalığı olan çocuğunun (çocuğun evli olması durumunda eşinin de en az yüzde 70 oranında engelli olması kaydıyla) hastalanması hâlinde hastalık raporuna dayalı olarak ana veya babadan sadece biri tarafından kullanılması kaydıyla bir yıl içinde toptan veya bölümler hâlinde on güne kadar mazeret izni verilir.\nF) (Ek: 29/1/2016 - 6663/6 md.) Doğum sonrası analık izni süresi sonunda kadın memur, isteği hâlinde çocuğun hayatta olması kaydıyla analık izni bitiminde başlamak üzere ayrıca süt izni verilmeksizin birinci doğumda iki ay, ikinci doğumda dört ay, sonraki doğumlarda ise altı ay süreyle günlük çalışma süresinin yarısı kadar çalışabilir. Çoğul doğumlarda bu sürelere birer ay ilave edilir. Çocuğun engelli doğması veya doğumdan sonraki on iki ay içinde çocuğun engellilik durumunun tespiti hâllerinde bu süreler on iki ay olarak uygulanır. Üç yaşını doldurmamış bir çocuğu eşiyle birlikte veya münferit olarak evlat edinen memurlar ile memur olmayan eşin münferit olarak evlat edinmesi hâlinde memur olan eşleri de, istekleri üzerine (A) fıkrası uyarınca verilen sekiz haftalık iznin bitiminden itibaren bu haktan aynı esaslar çerçevesinde yararlanır. Memurun ça",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
@@ -37384,7 +37452,8 @@
         "madde": "104"
       }
     ],
-    "madde": "657 m. 104"
+    "madde": "657 m.104/F",
+    "denetimDurumu": "onayli"
   },
   {
     "id": "eh-adl-06576",
@@ -40576,7 +40645,9 @@
       "Süre sınırı yoktur."
     ],
     "aciklama": "Akademi Çözümü:Memurun asıl kadrosundan uzaklaşmaması için geçici görevlendirme bir yılda toplam 6 ayla sınırlandırılmıştır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "hatali-madde-atfi-ek43-ek8"
   },
   {
     "id": "eh-adl-06677",

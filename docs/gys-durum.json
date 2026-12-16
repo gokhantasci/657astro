@@ -1,23 +1,28 @@
 {
-  "tarih": "2026-12-15",
-  "testNotu": "K-867 ÜDS alan sorusu ve yerel yayın paketi.",
+  "tarih": "2026-12-16",
+  "testNotu": null,
   "toplam": {
-    "toplam": 37136,
-    "aktif": 18436,
-    "pasif": 18700,
+    "toplam": 37137,
+    "aktif": 18226,
+    "pasif": 18911,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18436
+    "benzersizAktif": 18226
   },
   "paketDogrulama": {
-    "aktif": 18436,
-    "kaynakSha256": "bce04c8933ff76805cd382549c3b32c0d184a0b4ddd23fe1803af26eb5707def",
-    "paketSha256": "bce04c8933ff76805cd382549c3b32c0d184a0b4ddd23fe1803af26eb5707def"
+    "aktif": 18226,
+    "kaynakSha256": "7082444b0e208dd3830cb335330707daeab12d78f81310233f3fb878f08a7fb6",
+    "paketSha256": "7082444b0e208dd3830cb335330707daeab12d78f81310233f3fb878f08a7fb6"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
-    "(belirtilmemiş)": 1606,
+    "(belirtilmemiş)": 1597,
+    "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "kapsam-disi": 150,
     "sistemde-tekrar": 355,
+    "dot-soru-denetim-duzenleme-gerekli-7573": 4,
+    "dot-soru-denetim-karantina-7573": 5,
+    "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+    "hatali-madde-atfi-ek43-ek8": 1,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
     "resmi-madde-eslesmesi-bekliyor": 21,
     "gecici-madde-guncellik-denetimi-bekliyor": 2,
@@ -32,9 +37,13 @@
     "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1,
     "pilot-resmi-kaynak-mukerrer": 1,
     "aciklama-yer-tutucu-incelemede": 3,
+    "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
+    "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6,
     "tebligat-yonetmeligi-kaynak-incelemede": 142,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14199,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
+    "kapsam-disi-2828-dogrulama-bekliyor": 23,
+    "kaynak-yeniden-kullanim-izni-bekliyor": 179,
     "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
     "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
     "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.": 1,
@@ -96,10 +105,12 @@
     {
       "dosya": "gys-sorular-akdeniz-657-uyarlanmis.json",
       "toplam": 40,
-      "aktif": 40,
-      "pasif": 0,
+      "aktif": 38,
+      "pasif": 2,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "dot-soru-denetim-duzenleme-gerekli-104f": 2
+      }
     },
     {
       "dosya": "gys-sorular-cikmis-2023.json",
@@ -125,11 +136,11 @@
     {
       "dosya": "gys-sorular-cikmis-ortak.json",
       "toplam": 110,
-      "aktif": 68,
-      "pasif": 42,
+      "aktif": 69,
+      "pasif": 41,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 41,
+        "(belirtilmemiş)": 40,
         "kapsam-disi": 1
       }
     },
@@ -144,14 +155,27 @@
       }
     },
     {
+      "dosya": "gys-sorular-dot-uretim.json",
+      "toplam": 1,
+      "aktif": 1,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
+    },
+    {
       "dosya": "gys-sorular-eh-657.json",
       "toplam": 1243,
-      "aktif": 1136,
-      "pasif": 107,
+      "aktif": 1114,
+      "pasif": 129,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 39,
-        "guven-esigi-altinda": 68
+        "guven-esigi-altinda": 68,
+        "dot-soru-denetim-duzenleme-gerekli-7573": 4,
+        "dot-soru-denetim-karantina-7573": 5,
+        "dot-soru-denetim-duzenleme-gerekli-104f": 11,
+        "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+        "hatali-madde-atfi-ek43-ek8": 1
       }
     },
     {
@@ -237,12 +261,14 @@
     {
       "dosya": "gys-sorular-eh-ortak.json",
       "toplam": 1984,
-      "aktif": 1791,
-      "pasif": 193,
+      "aktif": 1774,
+      "pasif": 210,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 156,
-        "sistemde-tekrar": 37
+        "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
+        "sistemde-tekrar": 37,
+        "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6
       }
     },
     {
@@ -319,7 +345,8 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14199
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
+        "kapsam-disi-2828-dogrulama-bekliyor": 23
       }
     },
     {
@@ -365,19 +392,22 @@
     {
       "dosya": "gys-sorular-kamusinav-657-anayasa.json",
       "toplam": 50,
-      "aktif": 50,
-      "pasif": 0,
+      "aktif": 0,
+      "pasif": 50,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "kaynak-yeniden-kullanim-izni-bekliyor": 50
+      }
     },
     {
       "dosya": "gys-sorular-kamusinav-kanitli.json",
       "toplam": 9,
-      "aktif": 2,
-      "pasif": 7,
+      "aktif": 0,
+      "pasif": 9,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 7
+        "(belirtilmemiş)": 7,
+        "kaynak-yeniden-kullanim-izni-bekliyor": 2
       }
     },
     {
@@ -391,20 +421,23 @@
     {
       "dosya": "gys-sorular-kamusinav-parti2.json",
       "toplam": 40,
-      "aktif": 39,
-      "pasif": 1,
+      "aktif": 0,
+      "pasif": 40,
       "ajanKuyruk": 0,
       "pasifNedenler": {
+        "kaynak-yeniden-kullanim-izni-bekliyor": 39,
         "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1
       }
     },
     {
       "dosya": "gys-sorular-kamusinav-parti3.json",
       "toplam": 40,
-      "aktif": 40,
-      "pasif": 0,
+      "aktif": 0,
+      "pasif": 40,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "kaynak-yeniden-kullanim-izni-bekliyor": 40
+      }
     },
     {
       "dosya": "gys-sorular-kamusinav-resmi-eslesme.json",
@@ -496,10 +529,11 @@
     {
       "dosya": "gys-sorular-kamusinav-yargi-tebligat.json",
       "toplam": 50,
-      "aktif": 48,
-      "pasif": 2,
+      "aktif": 0,
+      "pasif": 50,
       "ajanKuyruk": 0,
       "pasifNedenler": {
+        "kaynak-yeniden-kullanim-izni-bekliyor": 48,
         "(belirtilmemiş)": 2
       }
     },
@@ -535,11 +569,11 @@
     {
       "dosya": "gys-sorular-mevzuat-detay.json",
       "toplam": 1306,
-      "aktif": 249,
-      "pasif": 1057,
+      "aktif": 257,
+      "pasif": 1049,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 934,
+        "(belirtilmemiş)": 926,
         "kapsam-disi": 115,
         "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
       }
