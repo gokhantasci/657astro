@@ -45,11 +45,14 @@ interface Props {
   citations?: string[];
   sayacIcerikte?: boolean;
   keywords?: string[];
+  // Kişisel veri işleyen sayfalarda ölçüm betikleri hiç yüklenmez.
+  analitiksiz?: boolean;
 }
-const { title, description, path, jsonLd = [], type = 'website', image, noindex = false, published, citations = [], sayacIcerikte = false, keywords } = Astro.props;
+const { title, description, path, jsonLd = [], type = 'website', image, noindex = false, published, citations = [], sayacIcerikte = false, keywords, analitiksiz = false } = Astro.props;
 // Hesap araçlarında seçimler paylaşılabilir alt yola yazılır (scripts/paylasim-adresi.ts).
-const paylasimKoku=paylasimYollari(araclar).includes(path)?path:undefined;
-const analitik = ayarlar.site.analitik;
+// Kişisel veri sayfalarında girilen değerler (suç tarihi vb.) adrese yazılmaz.
+const paylasimKoku=!Astro.props.analitiksiz&&paylasimYollari(araclar).includes(path)?path:undefined;
+const analitik = analitiksiz ? { ...ayarlar.site.analitik, gtm: '', ga4: '' } : ayarlar.site.analitik;
 // Derleme saatinde geçmiş sayaçlar düşer; tarayıcı betiği kalanları canlı sayar ve süresi dolanı gizler.
 const sayaclar = gelecekSayaclar();
 const site = ayarlar.site.url;
@@ -249,7 +252,7 @@ const ld = [
 
   <main id="main" data-paylas-kok={paylasimKoku&&yerelYol(paylasimKoku)}>
    <slot/>
-   {veriTarihi&&arac&&<p class="container veri-tarihi">{arac.category==='maas'?'Hesapta kullanılan son katsayı dönemi':'Hesapta kullanılan son harç ve vekâlet tarifesi'} <time datetime={veriTarihi}>{gun(veriTarihi)}</time> tarihinden itibaren geçerlidir.</p>}
+   {veriTarihi&&arac&&path!=='/adli-sicil-tekerrur/'&&<p class="container veri-tarihi">{arac.category==='maas'?'Hesapta kullanılan son katsayı dönemi':'Hesapta kullanılan son harç ve vekâlet tarifesi'} <time datetime={veriTarihi}>{gun(veriTarihi)}</time> tarihinden itibaren geçerlidir.</p>}
    {(kullanimSayaci || (!sayacIcerikte && path !== '/')) && (
     <div class="container sayfa-sayac-alt">
      <div class="sayfa-sayac-alt__ic">
@@ -278,7 +281,7 @@ const ld = [
    </aside>
   )}
 
-  <aside class="ig-davet" role="dialog" aria-labelledby="ig-davet-baslik" aria-modal="false" data-ig-davet hidden>
+  {!Astro.props.analitiksiz && (<aside class="ig-davet" role="dialog" aria-labelledby="ig-davet-baslik" aria-modal="false" data-ig-davet hidden>
    <div class="ig-davet__ic">
     <button class="ig-davet__x" type="button" data-ig-kapat aria-label="Kapat"><Icon name="close" size={18}/></button>
     <div class="ig-davet__ust">
@@ -296,7 +299,7 @@ const ld = [
      <button class="btn btn--quiet btn--kucuk" type="button" data-ig-kapat>Daha sonra</button>
     </div>
    </div>
-  </aside>
+  </aside>)}
 
   <footer class="footer">
    <div class="container footer__bar">

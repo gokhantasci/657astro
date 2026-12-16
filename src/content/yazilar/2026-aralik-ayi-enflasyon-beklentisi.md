@@ -2,7 +2,7 @@
 title: "Aralık 2026 Enflasyon Beklentisi Açıklandı: Memura Ocak 2027 Döneminde %8,30 Zam Görünümü"
 description: "Aralık 2026: %0,79. Güncel TCMB ve AA Finans anketleriyle Ocak 2027 memur zammı %8,30 (%3,14 fark), SSK ve Bağ-Kur zammı %10,36 olarak hesaplanıyor."
 date: "2026-12-13"
-updated: "2026-12-15"
+updated: "2026-12-16"
 kategori: ["Ekonomi","Enflasyon","Maaş"]
 odakAnahtar: "aralik 2026 enflasyon beklentisi"
 hedefAnahtarlar: ["enflasyon beklentisi","enflasyon farkı","memur zammı"]
@@ -55,7 +55,7 @@ Açıklanan ilk **5 ay** resmî TÜİK verisi ile kalan aylara ait güncel piyas
 | 12 ay sonrası TÜFE beklentisi | %24,11 |
 | 24 ay sonrası TÜFE beklentisi | %18,58 |
 | TCMB politika faizi beklentisi (ilk toplantı) | %36,00 |
-| Cari yıl GSYH büyüme beklentisi | %-44,40 |
+| Cari yıl GSYH büyüme beklentisi | %2,80 |
 
 ## Kendi Senaryonuzu ve Net Maaşınızı Hesaplayın
 

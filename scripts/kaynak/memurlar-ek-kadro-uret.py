@@ -41,7 +41,7 @@ for key,v in data.items():
 families={};titles={}
 for (slug,condition,variant,code),rules in groups.items():
  family='memurlar-'+slug+'-'+variant;education=2 if re.search(r'lise|ortaokul|ilkokul',condition,re.I) and not re.search(r'lisans|yüksek',condition,re.I) else 1
- families[family]={'dereceler':dict(sorted(rules.items(),key=lambda x:int(x[0]))),'adalet':False,'mezuniyet':education,'aciklama':'Memurlar.net ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.'}
+ families[family]={'dereceler':dict(sorted(rules.items(),key=lambda x:int(x[0]))),'adalet':False,'mezuniyet':education,'aciklama':'Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.'}
  if slug not in titles:titles[slug]={'id':'memurlar-'+slug,'ad':names[slug],'kod':code,'aile':family,'varyantlar':[],'dusuk':{'derece':str(max(map(int,rules)))+'/1','hizmetYili':0,'mezuniyet':education}}
  titles[slug]['varyantlar'].append({'id':variant,'ad':condition or 'Standart görev','aile':family})
 out={'kaynak':'https://www.memurlar.net/maas/','gozlemTarihi':'2026-10-30','aileler':families,'unvanlar':list(titles.values())}

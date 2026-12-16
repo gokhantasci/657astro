@@ -15,4 +15,4 @@ gorselAlt: "657.com.tr kamu personeli rehberleri ve dijital araçlarını temsil
 <p>Cumhurbaşkanlığı İdari İşler Başkanlığı Elektronik Ortamda Üretilen Belgelerin Çıktısının Alınmaması ve e-İmza Kullanımının yaygınlaştırılması konusunda tüm kamu idarelerine uyarıda bulundu.</p>
 <p>Cumhurbaşkanlığı Destek ve Mali Hizmetler Genel Müdürlüğü’nün 19/03/2024 tarih ve E-67915368-805.01-213492 sayılı yazısı aşağıya eklenmiştir.</p>
 
-<p>Kaynak : https://www.memurlar.net/haber/1096069/cumhurbaskanligi-uyardi-elektronik-belgenin-fiziki-arsivini-yapmayin.html</p>
+

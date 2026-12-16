@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'Adli sicil kaydında tekerrür ve ihbar ön incelemesi (test) | 657.com.tr';
+const description = 'Adli sicil kaydını PDF ya da fotoğraf olarak yükleyin; tekerrür ve ihbar yönünden sonucu tek bakışta görün. Belge cihazınızda işlenir.';
+---
+<Layout title={title} description={description} path="/adli-sicil-tekerrur/" noindex analitiksiz>
+  <header class="portal-sayfa-basligi"><div class="container">
+    <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#yargi">Yargı araçları</a></nav>
+    <div class="portal-sayfa-basligi__satir"><div class="dir__head">
+      <h1>Adli sicil: tekerrür ve ihbar</h1>
+      <p>Deneme sürümü. Suç tarihini girip kaydın PDF'ini ya da fotoğrafını yükleyin. Belge cihazınızdan çıkmaz; sonuç ön incelemedir, ilamdan doğrulayın.</p>
+    </div></div>
+  </div></header>
+
+  <div class="container page as">
+    <section class="panel as-giris">
+      <label>İncelenen suçun tarihi <input type="date" id="as-tarih" autocomplete="off"></label>
+      <label>Bu suç <select id="as-nitelik"><option value="intentional">kasıtlı</option><option value="negligent">taksirli</option></select></label>
+      <label class="as-dugme as-ana">PDF / fotoğraf yükle<input type="file" id="as-dosya" data-birak="kapali" class="visually-hidden" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp"></label>
+      <button type="button" id="as-kamera" class="as-dugme" hidden>Kamerayla okut</button>
+      <input type="file" id="as-cek" data-birak="kapali" accept="image/*" capture="environment" hidden>
+      <p class="as-alt"><label><input type="checkbox" id="as-ses" checked> Sesli işaret</label><button type="button" id="as-ornek" class="as-bag">Örnekle dene</button><button type="button" id="as-temizle" class="as-bag">Temizle</button></p>
+    </section>
+    <p id="as-durum" role="status"></p>
+    <div id="as-cekim" hidden>
+      <video id="as-video" playsinline muted></video>
+      <canvas id="as-kare" hidden></canvas>
+      <p><button type="button" id="as-tekrar" class="as-dugme" hidden>Sonraki sayfayı okut</button> <button type="button" id="as-kapat" class="as-dugme">Kamerayı kapat</button></p>
+    </div>
+
+    <section id="as-sonuc" aria-live="polite" hidden></section>
+
+    <details class="panel as-bilgi">
+      <summary>Kayıttaki tarihler ne anlatır?</summary>
+      <dl>
+        <dt>Suç tarihi</dt><dd>Fiilin işlendiği gün; satırdaki ilk tarih.</dd>
+        <dt>Karar tarihi</dt><dd>Mahkemenin hükmü verdiği gün.</dd>
+        <dt>Kesinleşme</dt><dd>Satırın sonundaki tarih. Tekerrür için yeni suç bundan sonra olmalı (<a href="/mevzuat/5237/#m58" data-madde="5237:58">TCK 58</a>).</dd>
+        <dt>İnfaz</dt><dd>Y (yerine getirme) fişinin son tarihi. 3 ve 5 yıllık süreler bu günden başlar.</dd>
+        <dt>C, Y, T</dt><dd>Ceza, yerine getirme ve tâli karar fişi (<a href="/mevzuat/5352/">5352 sayılı Kanun</a>).</dd>
+      </dl>
+    </details>
+    <p><a href="/adli-sicil-kaydi-nasil-okunur/">Adli sicil kaydı nasıl okunur?</a> · <a href="/adli-sicil-tekerrur-ihbar-araci-nasil-kullanilir/">Araç nasıl kullanılır, uyarılar ne demek?</a></p>
+    <div id="as-ipucu" role="tooltip" hidden></div>
+  </div>
+  <script is:inline type="module" src="/adli-sicil-tekerrur/arayuz.mjs"></script>
+</Layout>
+
+<style is:global>
+  .as { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); align-content: start; }
+  .as [hidden] { display: none !important; }
+  .as-giris { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); padding: var(--space-md); }
+  .as-giris > label:not(.as-dugme) { display: grid; gap: var(--space-3xs); font-size: .85rem; color: var(--color-muted); }
+  .as input[type=date] { padding: .55rem .8rem; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-sheet); color: var(--color-ink); font: inherit; }
+  .as-dugme { padding: .65rem 1.2rem; border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-sheet); color: var(--color-ink); font-weight: 700; cursor: pointer; }
+  .as-ana { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+  .as-dugme:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .as-alt { display: flex; gap: var(--space-md); margin: 0 0 0 auto; font-size: .85rem; align-items: center; }
+  .as-bag { border: 0; background: none; padding: 0; color: var(--color-accent-text); text-decoration: underline; cursor: pointer; font: inherit; }
+  #as-durum { margin: 0; font-weight: 500; }
+  #as-durum:empty { display: none; }
+  #as-cekim video, #as-cekim canvas { width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--radius-card); background: #000; }
+  .as-tekerrur { --ton: #c62828; } .as-ihbar { --ton: #e8710a; } .as-kontrol { --ton: #b58900; } .as-yok { --ton: #6b7280; } .as-temiz { --ton: #2e7d32; }
+  .as-karar { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-md); }
+  .as-kart { border: 1px solid var(--color-rule); border-top: 6px solid var(--ton); border-radius: var(--radius-card); background: var(--color-sheet); padding: var(--space-md); }
+  .as-kart h2 { margin: 0; font-size: 1.5rem; color: var(--ton); }
+  .as-kart p { margin: var(--space-xs) 0 0; }
+  .as-buyuk { font-size: 1.15rem; font-weight: 700; }
+  .as-uyari { border-left: 6px solid #c62828; background: var(--color-sheet); padding: var(--space-xs) var(--space-md); margin: var(--space-md) 0 0; font-weight: 500; }
+  .as-metinler { padding: var(--space-md); margin-top: var(--space-md); min-width: 0; }
+  .as-secimler { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: 0; }
+  .as-secimler label { display: grid; gap: var(--space-3xs); font-size: .85rem; max-width: 100%; }
+  .as-secimler select { max-width: 100%; }
+  .as-metin h3 { margin: var(--space-md) 0 var(--space-xs); font-size: 1rem; }
+  .as-metin textarea { display: block; box-sizing: border-box; width: 100%; margin-bottom: var(--space-xs); padding: var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-entry); background: var(--color-sheet); color: var(--color-ink); font: inherit; line-height: 1.6; resize: vertical; }
+  .as-ilam { border: 1px solid var(--color-rule); border-left: 8px solid var(--ton); border-radius: var(--radius-card); background: var(--color-sheet); margin-top: var(--space-xs); }
+  .as-ilam > summary { cursor: pointer; display: grid; grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: var(--space-sm); padding: var(--space-sm) var(--space-md); align-items: center; }
+  .as-ilam > summary span { font-variant-numeric: tabular-nums; }
+  .as-ilam > summary small { display: block; color: var(--color-muted); font-size: .75rem; }
+  .as .as-kunye-kart { font-weight: 700; }
+  .as .as-yer { font-size: .8rem; font-weight: 500; color: var(--color-ink); }
+  .as-ilam > summary strong { color: var(--ton); }
+  .as-ic { border-top: 1px solid var(--color-rule); padding: var(--space-sm) var(--space-md); }
+  .as-ic ul { margin: 0; padding-left: 1.1rem; }
+  .as-digerleri > summary, .as-bilgi > summary { cursor: pointer; font-weight: 700; padding: var(--space-sm) 0; }
+  .as-bilgi { padding: 0 var(--space-md); }
+  .as-bilgi dt { font-weight: 700; margin-top: var(--space-xs); }
+  .as-bilgi dd { margin: 0; }
+  #as-ipucu { position: fixed; z-index: 50; max-width: min(360px, 90vw); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-banner); color: var(--color-banner-ink); font-size: .85rem; box-shadow: 0 8px 24px #0004; pointer-events: none; }
+  #as-ipucu.as-genis { max-width: min(760px, 94vw); max-height: 70vh; overflow: hidden; }
+  #as-ipucu p { margin: var(--space-3xs) 0 0; }
+  .as .as-satir { margin: var(--space-xs) 0 0; font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
+  @media (hover: none) { #as-ipucu.as-genis { display: none; } }
+  @media (max-width: 760px) {
+    .as-ilam > summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .as-ilam > summary > :first-child, .as-ilam > summary > :last-child { grid-column: 1 / -1; }
+    .as-giris { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+    .as-giris > label:not(.as-dugme) { min-width: 0; }
+    .as-giris input[type=date], .as-giris select, .as-giris .secim { box-sizing: border-box; width: 100%; min-width: 0; }
+    .as-giris .as-dugme { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; min-height: 52px; margin: 0; }
+    #as-cekim .as-dugme:not([hidden]) { display: block; width: 100%; min-height: 52px; margin: var(--space-sm) 0 0; }
+    .as-alt { grid-column: 1 / -1; margin: 0; justify-content: space-between; flex-wrap: wrap; }
+  }
+</style>

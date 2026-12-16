@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import {
   aaFinansHtmlCoz,
@@ -159,4 +160,12 @@ test('enflasyon farki robotu ve otomatik beklenti haberi canli anketlerle uyumlu
   await expect(page.locator('h1')).toContainText('Enflasyon Beklentisi');
   await expect(page.locator('article.article')).toContainText('AA Finans Enflasyon Beklenti Anketi');
   await expect(page.locator('article.article')).toContainText('TCMB Piyasa Katılımcıları Anketi');
+});
+
+test('TCMB PKA: sunucudaki pdftotext sütun sırasında cari açık büyüme sanılmaz', () => {
+  const metin = readFileSync('tests/fixtures-tcmb-pka-202612.txt', 'utf8');
+  const s = tcmbPkaMetniniCoz(metin, 'https://www.tcmb.gov.tr/pka.pdf', '2026-12-15', 'abc');
+  expect([s.buyumeCariYil, s.buyumeGelecekYil]).toEqual([2.8, 3.8]);
+  expect([s.dolarCariAy, s.dolarYilSonu, s.dolar12Ay]).toEqual([51.6805, 51.6805, 61.8865]);
+  expect([s.cariAy, s.cariYilSonu, s.onIkiAySonra, s.politikaFaizi, s.repoFaizi]).toEqual([0.79, 29.93, 24.11, 36, 39]);
 });

@@ -76,7 +76,7 @@ export function createOcr(onProgress=()=>{}){
     if(data.status==='resolve')resolve(data.data);
     else reject(Error('OCR_ENGINE'));
   };
-  function send(action,payload,time=45000,transfer=[]){
+  function send(action,payload,time=120000,transfer=[]){
     return new Promise((resolve,reject)=>{
       if(ended||waiting){reject(Error('OCR_BUSY'));return}
       const id=String(++seq), timer=setTimeout(abort,time);
@@ -93,7 +93,7 @@ export function createOcr(onProgress=()=>{}){
   return {ready,abort,async read(canvas,includeBoxes=false){
     await ready;
     const bytes=await asBytes(canvas);
-    const r=await send('recognize',{image:bytes,options:{},output:{text:true,blocks:includeBoxes}},65000,[bytes.buffer]);
+    const r=await send('recognize',{image:bytes,options:{},output:{text:true,blocks:includeBoxes}},180000,[bytes.buffer]);
     return {text:typeof r?.text==='string'?r.text.slice(0,200001):'',confidence:Number.isFinite(r?.confidence)?Math.round(r.confidence):null,blocks:includeBoxes&&Array.isArray(r?.blocks)?r.blocks:null};
   }};
 }

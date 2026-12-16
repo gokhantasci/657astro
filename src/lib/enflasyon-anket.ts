@@ -202,6 +202,12 @@ export function tcmbPkaMetniniCoz(
         )
       : [];
 
+  // pdftotext sütunları sürüme göre farklı sırayla verir: dolar kurları kendi başlığından önce
+  // (TÜFE değerlerinin ardından), cari denge ile GSYH değerleri ise tek blokta gelebilir.
+  const dolar = dolarSayilar.length >= 3 ? dolarSayilar : tufeSayilar.slice(8, 11);
+  // Dört değer varsa ilk ikisi cari denge (milyar USD), son ikisi büyümedir (%).
+  const buyume = gsyhSayilar.length >= 4 ? gsyhSayilar.slice(2, 4) : gsyhSayilar;
+
   const sonYayin =
     yayinTarihi && /^\d{4}-\d{2}-\d{2}$/.test(yayinTarihi)
       ? yayinTarihi
@@ -225,13 +231,13 @@ export function tcmbPkaMetniniCoz(
     gelecekYilSonu,
     yirmiDortAySonra,
     besYilSonra,
-    dolarCariAy: dolarSayilar[0] ?? null,
-    dolarYilSonu: dolarSayilar[1] ?? null,
-    dolar12Ay: dolarSayilar[2] ?? null,
+    dolarCariAy: dolar[0] ?? null,
+    dolarYilSonu: dolar[1] ?? null,
+    dolar12Ay: dolar[2] ?? null,
     repoFaizi: repoSayilar[0] ?? null,
     politikaFaizi: politikaSayilar[0] ?? null,
-    buyumeCariYil: gsyhSayilar[0] ?? null,
-    buyumeGelecekYil: gsyhSayilar[1] ?? null,
+    buyumeCariYil: buyume[0] ?? null,
+    buyumeGelecekYil: buyume[1] ?? null,
   };
 }
 

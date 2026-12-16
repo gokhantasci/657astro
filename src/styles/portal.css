@@ -50,7 +50,7 @@ h1,h2,h3{font-style:normal;line-height:1.2;overflow-wrap:anywhere;}
 .sayfa-sayac-alt{margin-top:20px;margin-bottom:var(--space-md);}
 .sayfa-sayac-alt__ic{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px 16px;background:color-mix(in srgb,var(--color-paper-2) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--color-rule) 85%,transparent);border-radius:10px;}
 .sayfa-sayac-alt .sayfa-sayac-alt__ic .hesap-sayac-serit{flex:1 1 420px;margin:0;padding:0;background:transparent;border:0;border-radius:0;font-size:var(--text-xs);color:var(--color-ink-2);}
-.sayfa-sayac-alt__ic .sayfa-okunma-bandi{flex:0 0 auto;background:transparent;border:0;padding:0;margin:0;max-width:none;}
+.sayfa-sayac-alt__ic .sayfa-okunma-bandi{flex:0 1 auto;min-width:0;background:transparent;border:0;padding:0;margin:0;max-width:none;}
 .sayfa-sayac-alt__ic .sayfa-okunma{padding:0;margin:0;gap:6px;}
 .sayfa-sayac-alt__ic .sayfa-okunma__rozet{padding:0;border:0;background:transparent;border-radius:0;}
 .page{padding-block:28px 56px;}

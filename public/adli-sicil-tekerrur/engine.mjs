@@ -51,6 +51,9 @@ export function parseText(pages) {
       const longArchive=/^(?:[A-Z0-9 .’']{0,65}\s+)?(?:ADLI SICIL )?ARSIV KAYDI(?: VARDIR| BULUNMAKTADIR|(?: OLAN)? BILGILERI(?: ASAGIDADIR)?)?\s*[:.]?$/u.test(head)&&!/(?:SICIL VE|YOKTUR|BULUNMAMAKTADIR)/.test(head);
       const sicilHeading=/^ADLI SICIL KAYDI(?:\s*:)?$/u.test(head);
       if(archiveHeading||longArchive||sicilHeading){section=archiveHeading||longArchive?'archive':'sicil';continue}
+      // Belgenin kapanış yazıları açık fişi bitirir; sayfa alt/üst bilgisi fişe eklenmez.
+      if(/^(?:\+-{3,}|NOT\s*:|DUZENLEYEN )/u.test(head)){if(pending){result.push(pending);pending=null}continue}
+      if(/^\d{4}-\d{4}-\d{6,}\s*\/\s*\d{1,2}:\d{2}$/.test(head))continue;
       const m = line.match(typeRE);
       if (m) {
         if (pending) result.push(pending);
@@ -58,7 +61,7 @@ export function parseText(pages) {
         pending = { ordinal:result.length+1,page:i+1,kind:m[2].toUpperCase(),sourceOrdinal:Number(m[1]),section,parts:[m[3]] };
       } else if (pending && !labels.test(line) && pending.parts.length < 8 && line.length <= 1200) {
         // Keep continuation only until the existing terminal date/asterisks pattern.
-        const last = pending.parts.at(-1);
+        const last = pending.kind==='T' ? pending.parts.at(-1) : pending.parts.join(' ');
         if (!/\b\d{4}\/\d{1,7}\s+\d{4}\/\d{1,7}\s+(?:\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}|\*{3,})\s*$/.test(last)) pending.parts.push(line);
       }
     }
@@ -66,7 +69,7 @@ export function parseText(pages) {
   if (pending) result.push(pending);
   const rows = result.map(({ordinal,page,kind,sourceOrdinal,section,parts}) => {
     const compact=(raw)=>raw.replace(/(^[A-Z0-9.\/-]{5,40}\s+|(?:\bH\.|\bA?P\.?|\bTL\s+ADLI\s+P\.?|\bTL)\s+|\b\d{2,4}\/\d{1,7}\s+\d{2,4}\/\d{1,7}\s+)(\d{2})(\d{2})(\d{4})(?=\s|$)/giu,(whole,p,d,m,y)=>valid(y+'-'+m+'-'+d)?p+d+'.'+m+'.'+y:whole);
-    const line = compact(parts.join(' ').replace(/\s+/g,' ').replace(/\b(\d{2,4}\/\d{1,7})\s*E\.?\s+(\d{2,4}\/\d{1,7})\s*K\.?(?=\s|$)/gi,'$1 $2'));
+    const line = compact(parts.join(' ').replace(/\s+/g,' ').replace(/\b(5237\s*SA)\s*;\s*CK\s*:/gi,'$1 ').replace(/(\d{2}\.\d{2}\.\d{4}\s+)CK\s*:/i,'$15237SA ').replace(/\b(\d{2,4}\/\d{1,7})\s*E\.?\s+(\d{2,4}\/\d{1,7})\s*K\.?(?=\s|$)/gi,'$1 $2'));
     const allDates = [...line.matchAll(dateRE)];
     const dates = allDates.map(iso);
     const leading=line.match(/^([A-Z0-9.\/-]{5,40})\s+\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b/iu);
@@ -78,8 +81,8 @@ export function parseText(pages) {
     const tokens = law ? (law[2].trim().match(/^(?:\d{1,3}(?:\/[0-9A-Za-zÇĞİÖŞÜçğıöşü,-]+)?\s*){1,16}/)?.[0].trim() || '').split(/\s+/).filter(Boolean) : [];
     const prevTitle = offenseTitle(law?.[1], tokens);
     const caseMatches = [...line.matchAll(/\b\d{4}\/\d{1,7}\b/g)];
-    let cases='', court='', judgement=null, finality=null;
-    const end = line.match(/\b(\d{2,4}\/\d{1,7})\s+(\d{2,4}\/\d{1,7})\s+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}|\*{3,})\s*$/);
+    let cases='', court='', courtRaw='', judgement=null, finality=null;
+    const end = line.match(/\b(\d{2,4}\/\d{1,7})\s+((?:\d{2,4}\/)?\d{1,7})\s+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}|\*{3,})\s*$/);
     if (end && allDates.length >= 2) {
       // Keep short years for linking only; do not guess century or pre-fill draft reference.
       cases=end[1]+' '+end[2];
@@ -89,6 +92,7 @@ export function parseText(pages) {
       if (mid.length===1) {
         const text = line.slice(firstEnd,mid[0].index).replace(/\s+\d[\d.,]*\s*(?:TL\s+ADL[İI]\s+P(?:ARA)?|A?P|TL)\s*\.?\s*$/iu,'');
         const cm = text.match(/([\p{L}\d\s]{1,70})\s*;\s*([\p{L}\d\s.]{1,90})/u);
+        courtRaw=cm ? cm[1].trim()+';'+cm[2].split(/\s+\d+\s*[YAG](?=\d|\s|$)/iu)[0].trim() : '';
         court=cm ? cap(cm[1].trim().replace(/^(?:SK|SA|SAYILI KANUN)\b\s*/iu,'')+';'+cm[2].split(/\s+\d+\s*[YAG](?=\d|\s|$)/iu)[0].trim()).replace(/\s+/g,' ') : '';
       }
     }
@@ -105,7 +109,9 @@ export function parseText(pages) {
     const hagbHint=kind==='T'&&!hagb&&/\bCMU?K\s*[:;]?\s*231\s*\/\s*8\b/.test(upper);
     const special191=hagb&&/\b191\s*\/\s*8\b/.test(upper);
     const noticeType = kind==='T' ? (hagb ? (special191?'hagb191':'hagb') : /KAMU DAVASININ ACILMASININ ERTELENMESI/.test(upper) ? (/\b191(?:\/\d+)?\b/.test(upper)?'tck191':'cmk171') : /HAPIS CEZASININ ERTELENMESI/.test(upper)?'tck51':'') : '';
-    return {ordinal,page,kind,sourceOrdinal,sourceId:id,fineAmount,section,noticeType,hagbHint,law:law?.[1]||'',articles:tokens.slice(0,16),title:prevTitle,first:dates[0]||'',judgement:judgement||'',last:finality||'',dates:dates.filter(Boolean),cases,court,caseCount:caseMatches.length,penalty,hagb,durations};
+    const ksM=upper.match(/KOSULLU SALIVERILME\s+(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
+    const ks=ksM?iso(ksM)||'':'', geriAlma=/SALIVERILMENIN GERI ALINMASI/.test(upper);
+    return {ks,geriAlma,ordinal,page,kind,sourceOrdinal,sourceId:id,fineAmount,section,noticeType,hagbHint,law:law?.[1]||'',articles:tokens.slice(0,16),title:prevTitle,first:dates[0]||'',judgement:judgement||'',last:finality||'',dates:dates.filter(Boolean),cases,court,courtRaw,satir:parts.join(' ').replace(/\s+/g,' '),caseCount:caseMatches.length,penalty,hagb,durations};
   });
   for (const row of rows) {
     const same = other=>row.cases && other.cases===row.cases && row.court && other.court===row.court && (/^\d{4}\//.test(row.cases)||(!!row.first&&row.first===other.first&&!!row.judgement&&row.judgement===other.judgement));
@@ -118,12 +124,18 @@ export function parseText(pages) {
     }
   }
   // Matching material never leaves working memory; do not expose it to UI or serialization.
-  return rows.map(({cases,court,caseCount,sourceId,fineAmount,...r})=>{
+  return rows.map(({satir,courtRaw,cases,court,caseCount,sourceId,fineAmount,...r})=>{
     const signature=JSON.stringify([r.kind,court,cases,r.law,r.articles,r.dates,r.penalty,r.durations,fineAmount,r.hagb,r.noticeType]);
     const evidence=!!(r.first && cases && court && (r.kind==='T'||r.law&&r.articles.length));
-    recordSecrets.set(r,{sourceId,signature,evidence,cases,court});
+    recordSecrets.set(r,{sourceId,signature,evidence,cases,court,courtRaw,satir,fineAmount});
     return r;
   });
+}
+// Mahkeme ve dosya numaraları yalnız kullanıcının kendi ekranında gösterilir.
+export function recordRef(row){
+  const s=recordSecrets.get(row);
+  const [esas='',karar='']=(s?.cases||'').split(' ');
+  return {court:(s?.court||'').replace(/;/g,' '),courtRaw:s?.courtRaw||'',satir:s?.satir||'',esas,karar,fineAmount:s?.fineAmount||''};
 }
 export function compareReadRecord(a,b){
   const x=recordSecrets.get(a),y=recordSecrets.get(b);
