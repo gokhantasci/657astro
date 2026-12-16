@@ -1,6 +1,6 @@
 import {draftRecidivism,draftAllNotices,rankEligible} from './drafts.mjs';
 import {makeBands,linkBands,rearOnly,rearStream,stopTracks} from './camera.mjs';
-import {parseText,evaluate,articleLabel,valid,pairCandidates,screenNotice,compareReadRecord,provisionalPrior,possibleDraftRef} from './engine.mjs';
+import {parseText,evaluate,articleLabel,valid,pairCandidates,screenNotice,compareReadRecord,provisionalPrior,possibleDraftRef,diagnosticSummary} from './engine.mjs';
 const byId=id=>document.getElementById(id);
 const status=byId('status');
 const list=byId('records');
@@ -9,7 +9,8 @@ const nextFields=['new-date','new-nature','new-age','new-judgment','new-191'];
 let rows=[], contextVersion=0, activeTask=null;
 let ocrTools=null, ocrEngine=null, ocrReady=false, ocrBusy=false, ocrLoading=false, pdfApi=null, pdfWorker=null;
 let cameraStream=null,cameraPending=false,cameraBands=[],cameraConfidence=null;
-let scanLog=[], pendingCase=null, demoCase=false;
+let scanLog=[], pendingCase=null, demoCase=false, summaryFilter='';
+const diagnostics=diagnosticSummary();
 let draftEligible=new Map(), noticeEligible=new Map(), noticeForms=new Map(), draftReady={rec:false,notice:false};
 function casePrompt(pending){
   pendingCase=pending;
@@ -20,10 +21,12 @@ function casePrompt(pending){
   }
 }
 function drawScanLog(){
+  byId('upload-step').classList.toggle('has-document',scanLog.length>0);
+  if(!scanLog.length)byId('document-details').open=false;
   byId('case-status').textContent=rows.length+' fiş · '+scanLog.length+' okuma · '+scanLog.reduce((s,x)=>s+x.pages,0)+' sayfa. Yalnız bu sekmenin belleğinde.';
   byId('case-pages').replaceChildren(...scanLog.map((m,i)=>el('li','Okuma '+(i+1)+' · '+m.source+' · '+m.pages+' sayfa · '+m.added+' yeni fiş'+(m.duplicates?' · '+m.duplicates+' tekrar eklenmedi':'')+(m.conflicts?' · '+m.conflicts+' çelişki korundu':''))));
 }
-function cameraButton(){byId('camera-start').disabled=!ocrReady||ocrBusy||cameraPending||!!cameraStream}
+function cameraButton(){const b=byId('camera-start');b.disabled=ocrLoading||ocrBusy||cameraPending||!!cameraStream;b.textContent=ocrReady?'Arka kamerayı aç':'Kamerayla tara';byId('camera-state').hidden=!ocrReady&&!cameraStream}
 function stopCamera(clearFrame=true){
   const s=cameraStream;cameraStream=null;cameraPending=false;
   const video=byId('camera-video');video.pause();video.srcObject=null;
@@ -41,7 +44,7 @@ function resetOcr(){
   const p=pdfWorker;pdfWorker=null;try{p?.destroy()}catch{}
   byId('ocr-enable').disabled=false;byId('ocr-rotation-wrap').hidden=true;byId('ocr-force-wrap').hidden=true;
   byId('ocr-force').checked=false;byId('ocr-rotation').value='0';
-  byId('file-action').textContent='PDF seç';file.accept='application/pdf,.pdf';file.disabled=false;
+  byId('file-action').textContent='PDF yükle';file.accept='application/pdf,.pdf';file.disabled=false;
   byId('ocr-status').textContent='Fotoğraf okumak için önce cihaz içi okuyucuyu hazırlayın.';
   byId('camera-state').textContent='Önce tarama okuyucusunu hazırlayın.';cameraButton();
 }
@@ -50,10 +53,11 @@ async function pdfModule(){
   pdfApi.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',import.meta.url).href;
   return pdfApi;
 }
-byId('ocr-enable').addEventListener('click',async()=>{
+byId('ocr-enable').addEventListener('click',()=>{if(ocrReady){byId('photo-file').click();return}void prepOcr()});
+async function prepOcr(){
   if(ocrLoading||ocrReady||activeTask)return;
   if(navigator.serviceWorker?.controller){status.textContent='Yalıtım doğrulanmadı: Bu sayfayı bir servis çalışanı denetliyor. Dosya seçimi kapalı.';file.disabled=true;return}
-  ocrLoading=true;file.disabled=true;byId('ocr-enable').disabled=true;
+  ocrLoading=true;cameraButton();byId('upload-step').classList.add('ocr-requested');file.disabled=true;byId('ocr-enable').disabled=true;
   byId('ocr-status').textContent='Yerel dil modelleri ve PDF okuyucu hazırlanıyor; henüz dosya seçilmedi…';
   const version=contextVersion;
   try{
@@ -66,15 +70,15 @@ byId('ocr-enable').addEventListener('click',async()=>{
     await Promise.all([oe.ready,pdfWorker.promise]);
     if(version!==contextVersion)throw Error('CANCELLED');
     if(pdfWorker.port?.constructor?.name!=='Worker')throw Error('OCR_PDF_WORKER');
-    ocrReady=true;file.accept='application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png,image/webp,.webp';
-    file.disabled=false;byId('file-action').textContent='PDF veya fotoğraf seç';
+    ocrReady=true;file.accept='application/pdf,.pdf';
+    file.disabled=false;byId('ocr-enable').disabled=false;
     byId('ocr-rotation-wrap').hidden=false;byId('ocr-force-wrap').hidden=false;
     byId('ocr-status').textContent='Cihaz içi Türkçe ve İngilizce OCR hazır. Dosya seçtikten sonra ağ bağlantısı gerekmez.';
     byId('camera-state').textContent='Arka kamera hazır olduğunda izin isteyecektir. İzin yoksa fotoğraf seçin.';cameraButton();
   }catch{
     if(version===contextVersion){resetOcr();byId('ocr-status').textContent='Yerel OCR hazırlanamadı. Fotoğraf seçimi kapalı; metinli PDF veya elle giriş kullanılabilir.'}
-  }finally{if(version===contextVersion)ocrLoading=false}
-});
+  }finally{if(version===contextVersion){ocrLoading=false;cameraButton()}}
+}
 const synthetic=[
  'ADLİ SİCİL KAYDI — KURGUSAL DENEME\n1 C : SENTETIK-C01 01.01.2018 5237SK 141/1 62/1 ÖRNEK;3. ASLİYE CEZA 1Y2A17G H. 01.09.2018 2018/120 2018/250 01.10.2018\n2 Y : SENTETIK-Y01 01.01.2018 5237SK 141/1 62/1 ÖRNEK;3. ASLİYE CEZA 1Y2A17G H. 01.09.2018 2018/120 2018/250 01.04.2020',
  '3 T : SENTETIK-T01 02.02.2019 ***** HÜKMÜN AÇIKLANMASININ GERİ BIRAKILMASI ÖRNEK;1. ASLİYE CEZA CMK;231/8:5Y 01.11.2019 2019/12 2019/113 ***',
@@ -95,6 +99,8 @@ function nextRead(dropOcr=false) {
 function fresh(dropOcr=false) {
   nextRead(dropOcr);
   for (const id of nextFields) byId(id).value='';
+  diagnostics.clear();byId('diag-text').value='';byId('diag-text').hidden=true;byId('diag-status').textContent='';
+  summaryFilter='';byId('audio-hint').checked=false;byId('audio-state').textContent='';stopBeeps(true);
   rows=[]; scanLog=[]; demoCase=false; list.replaceChildren();
   byId('comparison-source').replaceChildren(el('option','Elle girilen yeni fiil'));
   byId('comparison-source').options[0].value='';
@@ -102,11 +108,63 @@ function fresh(dropOcr=false) {
   byId('manual-offense').hidden=false;byId('comparison-note').textContent='';
   byId('targeted-note').textContent='';
   for(const id of ['need-nature','need-age','need-judgment','need-191'])byId(id).hidden=true;
-  drawScanLog();resetDrafts();
+  byId('upload-step').classList.remove('ocr-requested');drawScanLog();resetDrafts();drawOverview();drawSummary();
 }
 function beginRead(){if(demoCase)fresh();else nextRead()}
+let beepContext=null, beeped=new Set(), beepAt=-Infinity;
+function stopBeeps(clear=false){
+ const ctx=beepContext;beepContext=null;if(ctx)void ctx.close().catch(()=>{});
+ if(clear){beeped.clear();beepAt=-Infinity;}
+}
+function cameraBeep(kind,ordinal){
+ if(!byId('audio-hint').checked||beepContext?.state!=='running')return;
+ const id=kind+':'+ordinal, now=performance.now();
+ if(beeped.has(id)||now-beepAt<1100)return;
+ try{
+   const ctx=beepContext, t=ctx.currentTime+0.015;
+   const parts=kind==='notice'?[[0,.09],[.18,.09]]:[[0,.30]];
+   for(const [offset,duration] of parts){
+      const osc=ctx.createOscillator(), gain=ctx.createGain();osc.type='sine';osc.frequency.value=kind==='notice'?660:440;
+      osc.connect(gain);gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0,t+offset);gain.gain.linearRampToValueAtTime(.055,t+offset+.015);
+      gain.gain.linearRampToValueAtTime(0,t+offset+duration);
+      osc.start(t+offset);osc.stop(t+offset+duration);
+      osc.onended=()=>{osc.disconnect();gain.disconnect()};
+   }
+   beeped.add(id);beepAt=now;
+ }catch{byId('audio-state').textContent='Bip kullanılamadı. Görsel işaretler aynı şekilde görünür.'}
+}
+byId('audio-hint').addEventListener('change',async e=>{
+ if(!e.target.checked){stopBeeps();byId('audio-state').textContent='';return}
+ try{
+   const Audio=window.AudioContext||window.webkitAudioContext,ctx=beepContext=new Audio();
+   await ctx.resume();
+   if(beepContext===ctx&&ctx.state==='running')byId('audio-state').textContent='Bip açık: bir uzun tekerrür adayı, iki kısa ihbar adayı. Konuşma yok.';
+ }catch{stopBeeps();byId('audio-state').textContent='Bip kullanılamadı. Görsel uyarılar kullanılacak.';}
+});
+byId('diag-copy').addEventListener('click',async()=>{
+ const output=byId('diag-text'), status=byId('diag-status'), version=contextVersion;
+ output.value=diagnostics.json();output.hidden=false;
+ try{
+   await navigator.clipboard.writeText(output.value);
+   if(version===contextVersion)status.textContent='Anonim teknik özet kopyalandı. Hiçbir yere gönderilmedi.';
+ }catch{
+   if(version!==contextVersion)return;
+   output.focus();output.select();status.textContent='Özet seçildi. Cihazınızın Kopyala komutunu kullanabilirsiniz.';
+ }
+});
 function parsePages(pages,title,meta=[],source='PDF'){
   const incoming=parseText(pages);
+  byId('diag-text').value='';byId('diag-text').hidden=true;byId('diag-status').textContent='';
+  if(!incoming.length)diagnostics.add('UNKNOWN_FORMAT');
+  else{
+    const anchors=pages.reduce((sum,p)=>sum+(p.match(/^\s*\d{1,4}[.)]?\s+[CYT](?=\s|:)/gim)||[]).length,0);
+    if(anchors>incoming.length)diagnostics.add('UNREADABLE_LINE',anchors-incoming.length);
+    diagnostics.add('DATE_AMBIGUOUS',incoming.filter(r=>r.kind!=='T'&&(!r.first||!r.judgement||!r.last)).length);
+    diagnostics.add('C_Y_NO_MATCH',incoming.filter(r=>r.kind==='C'&&r.reviewLink&&!r.relatedY).length);
+    diagnostics.add('UNKNOWN_LAW',incoming.filter(r=>r.kind==='C'&&(!r.law||!r.articles.length||!articleLabel(r.law,r.articles).title)).length);
+  }
+  diagnostics.add('OCR_LOW_CONFIDENCE',meta.filter(m=>m.low||m.confidence==null||m.confidence<70).length);
   const quality=byId('ocr-quality');quality.replaceChildren();
   if(meta.length){
     const summary=el('p','OCR güveni yalnız okumaya ilişkin tahmindir. Tarih, madde, ceza veya bütün fiş atlanabilir; görüntü ve ilâmla karşılaştırın. Bu rapor sicil yokluğu tespiti değildir.','ocr-warning');
@@ -145,6 +203,7 @@ function parsePages(pages,title,meta=[],source='PDF'){
   refreshChoices();drawScanLog();updateAll();
   const conflictText=newConflicts.size?' '+newConflicts.size+' çelişkili fiş incelemede.':'';
   status.textContent=incoming.length?title+' '+incoming.length+' fiş bulundu (C '+(counts.C||0)+', Y '+(counts.Y||0)+', T '+(counts.T||0)+'). Olası eşleşmeleri ve tarihleri ilâmdan doğrulayın.'+(duplicates?' '+duplicates+' tekrar eklenmedi.':'')+conflictText:'Bu okumada tanıdığımız C/Y/T fiş biçimi bulunmadı. Bu, sicil kaydı olmadığı anlamına gelmez; belgeyi elle kontrol edin.';
+  if(newRows.length&&source!=='Kamera'){const h=byId('records-title');h.focus({preventScroll:true});h.scrollIntoView({block:'start'});}
   return frameMap;
 }
 function fields(container,key,label,type,value='',options=[]) {
@@ -196,11 +255,11 @@ function linkControls(a,row,container) {
 function noticeControls(a,row){
   const badge=el('span',null,'badge');const reason=el('p');reason.setAttribute('aria-live','polite');
   a.append(el('h4','İhbar / ihlal yönü · tekerrürden ayrı'),badge,reason);
-  const details=el('details');details.append(el('summary','Denetim / erteleme bilgilerini doğrula'));
+  const details=el('details',null,'notice-detail');details.append(el('summary','Denetim / erteleme bilgilerini doğrula'));
   if(!row.page)details.open=true;
   const grid=el('div',null,'grid');
   const x={};const f=(k,l,t,v,o)=>x[k]=fields(grid,k,l,t,v,o);
-  f('type','Karar türü','select',row.noticeType||'',unknown([['hagb','HAGB · CMK 231'],['cmk171','Kamu davasının açılmasının ertelenmesi · CMK 171'],['tck191','Kamu davasının açılmasının ertelenmesi · TCK 191'],['tck51','Hapis cezasının ertelenmesi · TCK 51']]));
+  f('type','Karar türü','select',row.noticeType||'',unknown([['hagb','HAGB · CMK 231'],['hagb191','Özel HAGB · TCK 191/8 (elle inceleme)'],['cmk171','Kamu davasının açılmasının ertelenmesi · CMK 171'],['tck191','Kamu davasının açılmasının ertelenmesi · TCK 191'],['tck51','Hapis cezasının ertelenmesi · TCK 51']]));
   f('reported','Bu fiil daha önce ihbar veya incelemeye konu oldu mu?','select','',unknown([['yes','Evet, önceki işlem var'],['no','Hayır, dosyadan doğrulandı']]));
   f('state','Kararın ve dosyanın durumu','select','',unknown([['active','İncelemeye açık, güncel durum belgeli'],['closed','Düşme / KYOK / kaldırma / önceki karar'],['unknown','Belgeler eksik veya belirsiz']]));
   f('finality','Kararın kesinleşme tarihi','date','');
@@ -220,31 +279,76 @@ function noticeControls(a,row){
   };
   grid.addEventListener('input',()=>{box.checked=false;updateAll()});box.addEventListener('change',updateAll);
 }
+const lawRefs={
+ '5237':['https://657.com.tr/mevzuat/5237/','https://mevzuat.adalet.gov.tr/mevzuat/103228/'],
+ '5271':['https://657.com.tr/mevzuat/5271/','https://mevzuat.adalet.gov.tr/mevzuat/102946/'],
+ '1632':['https://657.com.tr/mevzuat/','https://mevzuat.adalet.gov.tr/mevzuat/103426']
+};
+const concepts={
+ '5237/89':'Taksirli suç: fiil ve ilâmın niteliğini kontrol edin.',
+ '5237/85':'Taksirli suç: fiil ve ilâmın niteliğini kontrol edin.',
+ '5237/86':'Kasten yaralama. Nitelikli hâl ve neticeyi ilâmdan okuyun.',
+ '5237/141':'Hırsızlık. Kast/taksir ve olay vasfı ilâmla teyit edilir.',
+ '5237/188':'Uyuşturucu veya uyarıcı madde imal ve ticareti; TCK 191 ile ayrı değerlendirilir.',
+ '5237/191':'Kullanmak için satın alma, kabul, bulundurma veya kullanma. Tarih ve uyarlama önemlidir.',
+ '5237/50':'Hapis cezasına seçenek yaptırım; ayrı bir suç değildir.',
+ '5237/51':'Hapis cezasının ertelenmesi; HAGB veya ayrı suç değildir.',
+ '5237/53':'Belli hakları kullanmaktan yoksun bırakılma; ayrı suç değildir.',
+ '5237/58':'Suçta tekerrür ve özel infaz hükümleri; ayrı bir suç değildir.',
+ '5237/62':'Takdirî indirim; ayrı bir suç değildir.',
+ '5271/231':'HAGB ve hükmün açıklanması; mahkûmiyet olarak okunmaz.'
+};
+function citationDetails(node,law,codes){
+ node.replaceChildren();
+ if(!/^[0-9]{3,5}$/.test(law)||!codes)return;
+ for(const code of codes.split(/\s+/).slice(0,16)){
+    const number=code.split(/[/-]/)[0], info=articleLabel(law,[code]);
+    const d=el('details',null,'cite'), label=el('summary',code+(info.title?' · '+info.title:''));
+    const body=el('p',concepts[law+'/'+number]||(info.kind==='repealed'?'Mülga madde. Uygulanacak tarihsel metni ve ilâmı doğrulayın.':'Başlık suçun tipi, maddî olay veya sonucu tek başına kanıtlamaz. İlâmdaki fıkra ve nitelemeyi açın.'));
+    d.append(label,body);
+    const refs=lawRefs[law]||['https://657.com.tr/mevzuat/','https://mevzuat.adalet.gov.tr/'];
+    const fixedHash={'5237/58':'#m58','5237/188':'#m188','5237/191':'#m191','5271/231':'#m231'}[law+'/'+number]||'';
+    for(const [title,href] of [['657 Mevzuat',refs[0]+fixedHash],['Resmî kaynak',refs[1]]]){
+      const a=el('a',title);a.href=href;a.target='_blank';a.rel='noopener noreferrer';d.append(a);
+    }
+    node.append(d);
+ }
+}
+function datesFor(row){
+ const out=el('dl',null,'record-dates');
+ const fields=row.kind==='C'?[['Suç',row.first],['Karar',row.judgement],['Kesinleşme',row.last]]:
+ row.kind==='Y'?[['Suç',row.first],['Karar',row.judgement],['Yerine getirme',row.last]]:
+ (row.dates||[]).map((date,i)=>['Tâli fişte okunan '+(i+1)+'. tarih',date]);
+ for(const [label,value] of fields){const col=el('div');col.append(el('dt',label),el('dd',value?dt(value):'Okunamadı'));out.append(col)}
+ if(out.children.length)out.setAttribute('aria-label','Okunan aday tarihler; ilâmdan doğrulayın');
+ return out;
+}
 function renderRow(row) {
   const a=el('article');a.row=row;a.id='fis-'+row.ordinal; a.append(el('h3','Fiş '+row.ordinal+' · '+ty[row.kind]+(row.page?' · Sayfa '+row.page:'')));
   if(row.section)a.append(el('p',row.section==='archive'?'Arşiv bölümünde okundu · tek başına geçerli/geçersiz kararı değildir.':'Adlî sicil bölümünde okundu.','small'));
   if(row.ocr)a.append(el('p','Görüntüden okundu · tarih, madde, ceza ve fiş türü elle doğrulanmalı.','ocr-warning'));
   if(row.hagbHint)a.append(el('p','CMK/CMUK biçiminde 231/8 benzeri kod okundu; karar türünü ilâmdan doğrulayın. Kod tek başına HAGB tespiti değildir.','small'));
-  const info=el('p',null,'small');
+  const info=el('p',null,'small'), citations=el('div',null,'citations');
   const showOffense=(law,articles)=>{
     const meta=articleLabel(law,articles);
     const prefix={offense:'Olası suç başlığı',heading:'Mevzuat başlığı (suç niteliği doğrulanmadı)',repealed:'Mülga olarak işaretlenen madde'};
+    citationDetails(citations,law,articles);
     info.textContent=(meta.title?prefix[meta.kind]+': '+meta.title+' · ':'')+(law&&articles?law+' sayılı Kanun: '+articles+(meta.title?'':' · Başlığı elle doğrulayın.'):'Madde güvenle okunamadı.');
   };
-  showOffense(row.law||'',row.articles?.join(' ')||'');a.append(info);
+  showOffense(row.law||'',row.articles?.join(' ')||'');a.append(info,datesFor(row),citations);
   if(row.kind!=='C') {
     a.append(el('p',row.hagb?'HAGB ibaresi okundu. Sonradan açıklanan ayrı kesin mahkûmiyet varsa o ilâm incelemeye alınır.':'Bu fiş kendi başına mahkûmiyet değildir. Değişiklik veya infaz bilgisi, ilgili ceza fişiyle ilâm üzerinden kontrol edilir.'));
-    if(row.dates?.length) a.append(el('p','Okunan tarihler (rolü doğrulanmadı): '+row.dates.map(dt).join(' · '),'small'));
+
     linkControls(a,row,a);
     if(row.kind==='T'||row.kind==='notice')noticeControls(a,row);
     return a;
   }
   const badge=el('span','','badge'); const reason=el('p',''); reason.setAttribute('aria-live','polite');
   a.append(badge,reason);
-  if(row.judgement) a.append(el('p','Okunan olası karar tarihi: '+dt(row.judgement),'small'));
+
   if(row.relatedY) a.append(el('p','Olası Y bağlantısı: fiş '+row.relatedY+'. İnfaz bitiş tarihi otomatik doldurulmaz; her iki fişi ve dayanak ilâmı kontrol edin.','small'));
   if(row.relatedT?.length || (!row.relatedY && row.reviewLink)) a.append(el('p','Bu dosyaya benzer Y/T fişi var. Eşleşme kesin değil; ilâmı ve tâli kararı ayrıca kontrol edin.','small'));
-  const details=el('details');details.open=row.ordinal===1||!row.page; details.append(el('summary','İlâm ve infaz bilgilerini doğrula'));
+  const details=el('details',null,'conviction-detail');details.open=!row.page; details.append(el('summary','İlâm ve infaz bilgilerini doğrula'));
   const controls=el('div','','grid');details.append(controls); a.append(details);
   const x={}; const f=(key,label,type,value,opts)=>x[key]=fields(controls,key,label,type,value,opts);
   f('conflictReviewed','Çelişkili okumalar ilâmdan giderildi mi?','select','',unknown([['yes','Evet, bu fişin alanları ilâmdan doğrulandı']]));
@@ -252,11 +356,14 @@ function renderRow(row) {
   f('displayLaw','Kanun numarası','text',row.law||'');x.displayLaw.inputMode='numeric';x.displayLaw.maxLength=5;
   f('displayArticles','Madde ve fıkralar (yalnız kodlar)','text',row.articles?.join(' ')||'');x.displayArticles.maxLength=100;
   f('first','Önceki suç tarihi (ilâmdan)','date',row.first);
+  f('judgement','Hüküm tarihi (kanun yolu eşiği için)','date',row.judgement||'');
   f('finality','Kesinleşme tarihi (ilâmdan)','date',row.last);
   f('status','Kesin mahkûmiyetin hukuki durumu','select','',unknown([['valid','Geçerli kesin mahkûmiyet'],['not-conviction','Geçerli kesin mahkûmiyet değil'],['special','Tâli karar / erteleme / belirsiz']]));
   f('age','Önceki suç tarihinde yaş','select','',unknown([['adult','18 yaş ve üzeri'],['under18','18 yaşından küçük']]));
-  f('nature','Önceki fiilin niteliği','select','',unknown([['intentional','Kasıtlı'],['negligent','Taksirli'],['military','Sırf askerî']]));
+  f('nature','Önceki fiilin niteliği','select','',unknown([['intentional','Kasıtlı'],['possibleIntent','Olası kast'],['negligent','Taksirli'],['consciousNegligence','Bilinçli taksir'],['military','Sırf askerî olduğu ilâmdan doğrulandı']]));
   f('regime','Mahkemenin ülkesi','select','',unknown([['domestic','Türkiye'],['foreign','Yabancı ilâm / uyarlama']]));
+  f('foreignCategory','Yabancı ilâmın TCK m.58/4 kapsamı','select','',unknown([['listed','Kanundaki istisna listesinde; eşdeğerlik incelenecek'],['excluded','İstisna listesi dışında olduğu ilâmdan doğrulandı']]));
+  f('adapt191','Eski TCK 191: 6545 geçişi ve uyarlama','select','',unknown([['yes','İlâm ve gerekli uyarlama/geçiş uygulaması doğrulandı'],['no','Uyarlama veya geçiş durumu belirsiz']]));
   f('recStatus','Önceki hükümde tekerrür uygulaması','select','',unknown([['applied58-6-7','İlâmda m.58/6–7 gerçekten uygulanmış'],['only58-9','Yalnız m.58/9 / özel infaz rejimi'],['none','Uygulanmamış']]));
   f('chainVerified','İkinci tekerrür için önceki zincir','select','',unknown([['yes','Önceki ilâmlar ve kesinleşme sırası ayrı doğrulandı'],['no','Zincir verisi belirsiz veya uygun değil']]));
   f('fineAmount','Doğrulanmış adlî para cezası (ağırlık karşılaştırması, Örn. 1.250,50)','text','');
@@ -265,7 +372,8 @@ function renderRow(row) {
   f('penalty','Cezanın türü','select',row.penalty,unknown([['prison','Süreli hapis'],['fine','Adlî para cezası'],['other','Diğer / birden çok yaptırım']]));
   for(const [k,l] of [['years','Yıl'],['months','Ay'],['days','Gün']]) f(k,'Hapis süresi: '+l,'number',row.penalty==='prison'?String(row.durations[k]):'');
   f('fineBasis','Para cezası nasıl kuruldu?','select','',unknown([['direct','Doğrudan para cezası'],['converted','Hapisten çevrilen adlî para cezası']]));
-  f('fineUnappealable','CMK 272/3: doğrudan kesin adlî para cezası','select','',unknown([['yes','Evet, ilâmdan doğrulandı'],['no','Hayır, ilâmdan doğrulandı']]));
+  f('fineUnappealable','Para cezasında kanun yolu (ilâmdan)','select','',unknown([['yes','Kanunen kesin olduğu doğrulandı'],['no','Kanun yoluna açık olduğu doğrulandı'],['actual-appeal','Başvuru / kanun yolu kararı belgelendi'] ]));
+  f('fineSpecial','Özel durum: eski usul, bozma/yeni hüküm veya birden fazla yaptırım','select','',unknown([['yes','Var / uzman incelemesi gerekir'],['no','Yok, ilâmdan doğrulandı']]));
   f('execution','Yeni suç tarihindeki infaz durumu','select','',unknown([['completed','Tam infaz tarihi belgeli'],['not-complete','Yeni fiilde infaz tamamlanmamış, belgeli']]));
   f('executionCheckedOn','Tamamlanmamış infazın doğrulandığı yeni fiil tarihi','date','');
   f('executed','Tam infaz bitişi (Y fişi / belge)','date','');
@@ -281,13 +389,19 @@ function renderRow(row) {
   const update=()=>{
     const act=getAct();
     x.conflictReviewed.parentElement.hidden=!row.dataConflict;
-    x.fineAmount.parentElement.hidden=x.penalty.value!=='fine';
+    const tag191=x.displayLaw.value==='5237'&&/(?:^|\s)191(?:[/,\s]|$)/.test(x.displayArticles.value);
+    for(const f of ['fineAmount','fineBasis','fineUnappealable','fineSpecial']) x[f].parentElement.hidden=x.penalty.value!=='fine';
+    x.judgement.parentElement.hidden=x.penalty.value!=='fine'&&!tag191;
+    x.adapt191.parentElement.hidden=!tag191||(valid(x.judgement.value)&&x.first.value>='2014-06-28'&&x.judgement.value>='2014-06-28');
+    x.foreignCategory.parentElement.hidden=x.regime.value!=='foreign';
+    for(const f of ['years','months','days'])x[f].parentElement.hidden=x.penalty.value!=='prison';
+    x.executionCheckedOn.parentElement.hidden=x.execution.value!=='not-complete';x.executed.parentElement.hidden=x.execution.value!=='completed';
     x.chainVerified.parentElement.hidden=x.recStatus.value!=='applied58-6-7';
     const p=readPrior();
     const verdict=act.id===row.ordinal?{level:'review',reason:'Bu fiş karşılaştırmada sonraki fiil olarak seçildi; kendi kendisine dayanak olmaz.'}:priorVerdict(p,act);
     if(!p.confirmed&&verdict.next)details.querySelector('summary').textContent='Sıradaki doğrulama: '+verdict.next;
     else details.querySelector('summary').textContent='İlâm ve infaz bilgilerini doğrula';
-    badge.textContent=verdict.provisional&&verdict.level==='no'?'Okunan tarihe göre dayanak görünmüyor':level[verdict.level];badge.className='badge '+verdict.level;reason.textContent=verdict.reason+(verdict.end?' Sınır tarihi: '+dt(verdict.end)+'.':'')+(verdict.secondReview?' İkinci tekerrür yönünden yalnız ilâm incelemesi gerekli; sonuç hesaplanmaz.':'');
+    badge.textContent=verdict.provisional&&verdict.level==='no'?'Okunan tarihe göre dayanak görünmüyor':level[verdict.level];badge.className='badge '+verdict.level;reason.textContent=verdict.reason+(verdict.end?' Sınır tarihi: '+dt(verdict.end)+'.':'')+(verdict.secondReview?' İkinci tekerrür zinciri belgelendi; derece ayrıca incelenir.':verdict.secondEvidenceMissing?' İkinci tekerrür işareti var, ancak önceki ilâm zinciri doğrulanmadı. İkinci derece önerilmez.':'');
   };
   controls.addEventListener('input',()=>{
     x.fineAmount.value=x.fineAmount.value.replace(/[^0-9.,]/g,'');
@@ -317,7 +431,7 @@ function drawTargeted(articles,act){
   });
   const notices=articles.map(a=>a.readNotice?.()).filter(d=>d&&d.type);
   const noticeInRange=notices.some(d=>d.confirmed&&d.state==='active'&&valid(d.start)&&valid(d.end)&&d.start<act.date&&d.end>act.date);
-  byId('need-nature').hidden=!date||(!plausible&&!noticeInRange);
+  byId('need-nature').hidden=!!act.id;
   byId('need-age').hidden=!date||!plausible;
   byId('need-judgment').hidden=!date||!noticeInRange;
   byId('need-191').hidden=!date||!notices.some(d=>d.type==='tck191'&&d.confirmed&&valid(d.start)&&valid(d.end)&&d.start<act.date&&d.end>act.date);
@@ -325,7 +439,8 @@ function drawTargeted(articles,act){
 }
 function drawOverview(){
   const articles=[...list.children], act=getAct();
-  byId('manual-offense').hidden=!!act.id;drawTargeted(articles,act);
+  byId('selected-date-tr').textContent=valid(byId('new-date').value)?'Seçilen tarih: '+dt(byId('new-date').value):'Gün.Ay.Yıl (GG.AA.YYYY)';
+  byId('new-date').parentElement.hidden=!!act.id;byId('manual-offense').hidden=!!act.id;drawTargeted(articles,act);
   byId('comparison-note').textContent=act.id?(act.date?'Seçilen sonraki C fişi '+act.id+' · '+dt(act.date)+'.':'Sonraki C fişi '+act.id+' için doğrulanmış ilâm bilgileri bekleniyor.'):'Elle girilen fiil için kasten yeni suç incelemesinde kesinleşme statüsünü de belirtin.';
   const linked=new Map(articles.map(a=>[a.row.ordinal,a.readLink?.()]).filter(([,id])=>id));
   const timeline=byId('chronology');
@@ -353,11 +468,60 @@ function drawOverview(){
   const ul=el('ul',null,'pairlist');
   for(const p of relevant){
     const v=priorVerdict(p,act),li=el('li'),a=el('a','C fişi '+p.ordinal);a.href='#fis-'+p.ordinal;
-    li.append(a,document.createTextNode(' · '+level[v.level]+' · '+v.reason+(v.secondReview?' İkinci tekerrür yönünden ilâm incelemesi gerekir.':'')));ul.append(li);
+    li.append(a,document.createTextNode(' · '+level[v.level]+' · '+v.reason+(v.secondReview?' İkinci tekerrür zinciri belgelendi; derece ayrıca incelenir.':v.secondEvidenceMissing?' İkinci tekerrür için önceki ilâm zinciri henüz doğrulanmadı.':'')));ul.append(li);
   }
   pairs.append(ul);
 }
-function updateAll(){drawOverview();for(const a of list.children)a.updateVerdict?.();drawBands();refreshDrafts()}
+function drawSummary(){
+ const act=getAct(), articles=[...list.children], bins={possible:[],notice:[],review:[],no:[],prePossible:[],preNotice:[]};
+ const add=(key,a,v,notice=false)=>bins[key].push({n:a.row.ordinal,v,notice,key});
+ for(const a of articles){
+   const p=a.readPrior?.(), n=a.readNotice?.();
+   if(p&&p.ordinal!==act.id){
+     const v=priorVerdict(p,act);
+     add(v.level==='no'&&!v.provisional?'no':v.level==='possible'&&!v.provisional?'possible':v.dateCandidate?'prePossible':'review',a,v);
+   }
+   if(n){
+     const v=screenNotice(n,act), row=a.row;
+     const provisionalHagb=v.level==='review'&&n.type==='hagb'&&n.reported!=='yes'&&n.state!=='closed'&&valid(act.date)&&
+       ((valid(n.start)&&valid(n.end)&&n.start<act.date&&act.date<n.end)||(!n.confirmed&&row.hagb&&valid(row.judgement)&&row.judgement<act.date));
+     if(v.level==='possible')add('notice',a,v,true);
+     else add(v.level==='no'?'no':provisionalHagb?'preNotice':'review',a,provisionalHagb?{level:'review',reason:'HAGB kaydı okundu. İhbar için kesinleşme, denetim dönemi ve yeni hüküm doğrulanmalı.'}:v,true);
+   }
+ }
+ const cards=byId('overview-counts'), labels={possible:'Tekerrür adayı',notice:'İhbar adayı',review:'İnceleme'};
+ if(!cards.children.length)for(const [k,label] of Object.entries(labels)){
+   const item=el('button',null,'metric '+k);item.type='button';item.dataset.bucket=k;
+   item.append(el('strong','0'),el('span',label),el('small',null,'pre-count'));item.addEventListener('click',()=>{summaryFilter=summaryFilter===k?'':k;drawSummary()});cards.append(item);
+ }
+ const provisional={possible:bins.prePossible,notice:bins.preNotice,review:[]};
+ for(const item of cards.children){
+   const k=item.dataset.bucket, pending=provisional[k].length;
+   item.firstElementChild.textContent=String(bins[k].length+pending);
+   item.lastElementChild.textContent=(k==='review'||!pending)?'':(bins[k].length+' teyitli · '+pending+(k==='possible'?' tarih adayı':' HAGB kontrolü'));
+   item.classList.toggle('with-provisional',!!pending);
+   item.setAttribute('aria-pressed',String(summaryFilter===k));
+ }
+ const renderReasons=(target,cases,empty)=>{
+   target.replaceChildren();
+   if(!cases.length){target.append(el('p',empty,'small'));return}
+   const ul=el('ul',null,'overview-list');
+   for(const r of cases){
+     const label=r.key==='prePossible'?'Tarih adayı · doğrulanmadı':r.key==='preNotice'?'HAGB kaydı · ihbar kontrolü':r.notice?'İhbar incelemesi':(r.v.provisional&&r.v.level==='no'?'Tarih doğrulaması':level[r.v.level]||'İnceleme');
+     const li=el('li'),link=el('a',`Fiş ${r.n} · ${label}`);link.href='#fis-'+r.n;
+     const reason=r.v.next?'Sıradaki kontrol: '+r.v.next+'. '+r.v.reason:r.v.reason;
+     li.append(link,document.createTextNode(' · '+reason));ul.append(li);
+   }
+   target.append(ul);
+ };
+ const reasonTarget=byId('overview-reasons'), selected=summaryFilter?[...bins[summaryFilter],...provisional[summaryFilter]]:[...bins.possible,...bins.notice,...bins.prePossible,...bins.preNotice,...bins.review].slice(0,4);
+ renderReasons(reasonTarget,selected,articles.length?'Bu grupta gösterilecek kayıt yok.':'Belge okunduğunda özet burada görünür.');
+ byId('excluded-wrap').hidden=!bins.no.length;
+ byId('excluded-title').textContent='Elenen kayıtlar ve gerekçeleri ('+bins.no.length+')';
+ renderReasons(byId('excluded-reasons'),bins.no,'Doğrulamayla elenen kayıt yok.');
+ return bins;
+}
+function updateAll(){drawOverview();drawSummary();for(const a of list.children)a.updateVerdict?.();drawBands();refreshDrafts()}
 function render(){list.replaceChildren(...rows.map(renderRow));refreshChoices();updateAll()}
 for(const id of nextFields)byId(id).addEventListener('input',()=>{
  if(['new-date','new-nature'].includes(id)){byId('new-judgment').value='';byId('new-191').value=''}
@@ -422,8 +586,9 @@ async function pdfPages(doc,version,meta,force,rotation) {
   }
   return pages;
 }
-file.addEventListener('change',()=>{
-  const selected=file.files?.[0];
+for(const picker of [file,byId('photo-file')])picker.addEventListener('change',()=>{
+  const selected=picker.files?.[0];
+  if(picker!==file)picker.value='';
   if(!selected)return;
   if((rows.length||scanLog.length)&&!demoCase){casePrompt({file:selected});return;}
   void readFile(selected);
@@ -506,15 +671,21 @@ function drawBands(){
     const r=rows.find(x=>x.ordinal===b.ordinal);
     let state='no', suffix='kayıt';
     const weak=b.confidence==null||b.confidence<65||cameraConfidence==null||cameraConfidence<65;
-    if(!r||weak){state='review';suffix='satırı doğrula'}
-    else if(b.kind==='C'){
+    if(!r||weak)continue; // no guessed frame on sparse/uncertain OCR
+    if(b.kind==='C'){
       if(act.id===r.ordinal){state='no';suffix='sonraki fiil'}
       else{
         const p=getPrior(r.ordinal), verdict=p?priorVerdict(p,act):{level:'review'};
         state=verdict.level;
-        suffix=state==='possible'?'inceleme adayı':verdict.dateCandidate?'tarih ön adayı':state==='review'?'elle incele':'dayanak görünmüyor';
+        suffix=state==='possible'?'tekerrür adayı':verdict.dateCandidate?'tarih ön adayı':state==='review'?'elle incele':'dayanak görünmüyor';
+        if(state==='possible'&&!verdict.provisional)cameraBeep('possible',r.ordinal);
       }
-    }else suffix=b.kind==='Y'?'yerine getirme':'tâli karar';
+    }else if(b.kind==='T'){
+      const card=[...list.children].find(a=>a.row.ordinal===r.ordinal);
+      const d=card?.readNotice?.(), verdict=d?screenNotice(d,act):null;
+      if(verdict?.level==='possible'){state='notice';suffix='ihbar adayı';cameraBeep('notice',r.ordinal)}
+      else{state='review';suffix='tâli karar · doğrula'}
+    }else suffix='yerine getirme';
     const label=b.kind+' · '+suffix;
     const node=svg(r?'a':'g',{class:state,'aria-label':label+(r?' · fiş '+r.ordinal:'')});
     if(r)node.setAttribute('href','#fis-'+r.ordinal);
@@ -652,16 +823,25 @@ for(const kind of ['rec','notice','all'])byId('draft-'+kind+'-copy').addEventLis
     output.focus();output.select();state.textContent='Otomatik kopyalama kullanılamadı; metin seçildi. Cihazınızın Kopyala komutunu kullanın.';
   }
 });
+function cameraDate(){
+ const input=byId('new-date');
+ if(valid(input.value)&&!input.parentElement.hidden)return true;
+ status.textContent='Kamerayı açmadan önce yeni suç tarihini girin. Karşılaştırma kaynağı elle girilen fiil olmalı.';
+ if(!input.parentElement.hidden)input.focus();return false;
+}
 byId('camera-start').addEventListener('click',()=>{
+ if(!cameraDate())return;
+ if(!ocrReady){void prepOcr();return}
  if((rows.length||scanLog.length)&&!demoCase){casePrompt({camera:true});return}
  void startCamera();
 });
 async function startCamera(){
-  if(!ocrReady||ocrBusy||cameraPending||cameraStream||activeTask)return;
+  if(!cameraDate()||!ocrReady||ocrBusy||cameraPending||cameraStream||activeTask)return;
   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||navigator.serviceWorker?.controller){
     byId('camera-state').textContent='Arka kamera burada kullanılamıyor. Fotoğraf dosyası seçebilirsiniz.';return;
   }
-  beginRead();const version=contextVersion;cameraPending=true;cameraButton();
+  const date=byId('new-date').value,nature=byId('new-nature').value;
+  beginRead();byId('new-date').value=date;byId('new-nature').value=nature;const version=contextVersion;cameraPending=true;cameraButton();
   byId('camera-frame').hidden=false;byId('camera-state').textContent='Arka kamera izni bekleniyor. Mikrofon kullanılmaz.';
   let stream=null;
   try{
@@ -714,6 +894,7 @@ byId('camera-freeze').addEventListener('click',async()=>{
   }
 });
 document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&beepContext){byId('audio-hint').checked=false;byId('audio-state').textContent='Arka planda ses kapatıldı.';stopBeeps();}
   if(document.hidden&&(cameraStream||cameraPending||!byId('camera-frozen').hidden)){
     nextRead(true);byId('camera-state').textContent='Sayfa arka plana geçti; kamera kapandı ve görüntü temizlendi.';
   }
@@ -722,3 +903,5 @@ navigator.serviceWorker?.addEventListener('controllerchange',()=>{
   if(navigator.serviceWorker.controller){fresh(true);file.disabled=true;byId('ocr-enable').disabled=true;status.textContent='Yalıtım doğrulanmadı: Servis çalışanı etkinleşti. Oturum temizlendi.'}
 });
 window.addEventListener('pagehide',()=>fresh(true));
+updateAll();
+cameraButton();

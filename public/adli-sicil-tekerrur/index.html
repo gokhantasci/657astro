@@ -7,14 +7,138 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Adlî Sicil ve Tekerrür Ön İncelemesi | 657</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=v3r2">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-<main>
-  <aside role="note" class="note beta-notice" aria-label="Test sürümü"><strong>TEST SÜRÜMÜ (BETA)</strong> · Gerçek belge veya gerçek kişiye ait veri yüklemeyin; yalnız kurgusal örneklerle deneyin. Bu araç hukuki karar veya ihbar işlemi yapmaz.</aside>
-  <header><p class="eyebrow">657 · MESLEKİ ARAÇLAR</p><h1>Adlî Sicil ve Tekerrür Ön İncelemesi</h1><p>Metin içeren sicil PDF’sindeki ceza, yerine getirme ve tâli karar fişlerini ayırın. Doğrulanan alanlarla TCK m. 58 açısından ön inceleme yapın.</p></header>
-  <section class="note" aria-labelledby="privacy"><h2 id="privacy">Belge cihazınızda kalır</h2><p>PDF ve sonuç tarayıcı belleğinde işlenir. Belge yükleme servisi, kayıt, analiz çerezi veya dış model yoktur. Ad, kimlik numarası, dosya numarası ve ham sicil metni gösterilmez. Yalnız yetkili olduğunuz belgeleri, özel ve güvenli bir cihazda açın. Sonuç, hukuki karar veya infaz hesabı değildir.</p></section>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<nav class="site-nav" aria-label="657 menüsü"><div><a class="brand" href="https://657.com.tr/">657.com.tr</a><a href="https://657.com.tr/araclar/">Araçlar</a><a href="https://657.com.tr/bolum/teftis/">Teftiş</a><a href="https://657.com.tr/bolum/tarifeler/">Tarifeler</a></div></nav>
+<main id="icerik">
+  <nav class="crumbs" aria-label="Konum"><a href="https://657.com.tr/">Anasayfa</a><span aria-hidden="true">/</span><a href="https://657.com.tr/araclar/">Bütün araçlar</a><span aria-hidden="true">/</span><span aria-current="page">Adlî sicil</span></nav>
+  <aside role="note" class="note beta-notice" aria-label="Test sürümü"><strong>TEST SÜRÜMÜ (BETA)</strong> · Gerçek belge veya gerçek kişiye ait veri yüklemeyin. Yalnız kurgusal örneklerle deneyin.</aside>
+  <header><p class="eyebrow">657 · MESLEKİ ARAÇLAR</p><h1>Adlî Sicil ve Tekerrür Ön İncelemesi</h1><p>Tekerrür ve ihbar için ön inceleme. Karar veya gönderim yapmaz.</p></header>
+  <section id="upload-step" aria-labelledby="upload-title"><h2 id="upload-title"><span class="step">1</span> Suç tarihi ve belge</h2>      <label>Yeni suç tarihi<input id="new-date" type="date" lang="tr" aria-describedby="selected-date-tr" autocomplete="off"><output id="selected-date-tr" for="new-date" class="small">GG.AA.YYYY</output></label><p class="small">PDF, fotoğraf veya kamera. Önce tarihi girin, sonra belgeyi seçin.</p>
+    <label id="need-nature">Yeni suçun niteliği <span class="small">(isteğe bağlı)</span><select id="new-nature" autocomplete="off"><option value="">Bilinmiyor</option><option value="intentional">Kasıtlı</option><option value="possibleIntent">Olası kast</option><option value="negligent">Taksirli</option><option value="consciousNegligence">Bilinçli taksir</option><option value="military">Sırf askerî olduğu doğrulandı</option></select></label>
+    <div class="input-choices">
+      <button id="camera-start" type="button" class="primary">Kamerayla tara</button>
+      <label class="button" for="pdf" id="file-action">PDF yükle</label><input id="pdf" type="file" accept="application/pdf,.pdf">
+    </div>
+    <div class="actions supplemental">
+      <button id="ocr-enable" type="button">Fotoğraf seç</button><input id="photo-file" hidden type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+      <button id="demo" type="button">Örnekle dene</button>
+      <button id="clear" type="button">Yeni dosya</button>
+    </div>
+    <label class="confirm audio-toggle"><input type="checkbox" id="audio-hint" autocomplete="off"> Bip uyarısı <span class="small">(isteğe bağlı, konuşma yok)</span></label>
+    <p id="audio-state" class="small" role="status"></p>
+    <details class="guide tools-options"><summary>Tarama ayarları</summary>
+      <label for="ocr-rotation" id="ocr-rotation-wrap" hidden>Görüntüyü döndür <select id="ocr-rotation"><option value="0">Döndürme yok</option><option value="90">90° sağa</option><option value="180">180°</option><option value="270">270° sola</option></select></label>
+      <label id="ocr-force-wrap" class="confirm" hidden><input id="ocr-force" type="checkbox"> PDF’nin bütün sayfalarını görüntüden oku</label>
+      <p class="small">Tarama hazır olduğunda dönüş ve görüntü katmanı ayarları görünür.</p>
+    </details>
+    <div id="case-prompt" class="case-prompt" hidden>
+      <p id="case-prompt-label">Belge henüz okunmadı. Bu sayfa açık dosyanın aynı kişisine mi ait?</p>
+      <div class="actions"><button type="button" id="case-append">Mevcut dosyaya ekle</button><button type="button" id="case-new">Yeni dosya aç</button><button type="button" id="case-cancel">Vazgeç</button></div>
+    </div>
+    <p id="ocr-status" class="small" role="status">Fotoğraf okumak için önce statik Türkçe ve İngilizce motoru hazırlayın. Seçilen resim sunucuya gönderilmez.</p>
+    <p id="status" class="status" role="status" aria-live="polite">Belge seçilmedi.</p>
+    <details id="document-details" class="guide"><summary>Belge ayrıntıları</summary>
+    <div aria-label="Oturumdaki belgeler">
+      <p id="case-status" class="small" role="status">Bu dosyada kayıt yok.</p>
+      <ol id="case-pages" class="small"></ol>
+    </div>
+    <div id="ocr-quality" class="small" aria-live="polite"></div>
+      <details class="guide"><summary>Anonim teknik özet</summary>
+        <p class="small">Yalnız program sürümü ve sınırlı hata sayıları. Kimlik, dosya, tarih, görüntü, metin veya konum yok. Kendiniz paylaşmadıkça hiçbir yere gitmez.</p>
+        <button id="diag-copy" type="button">Anonim teknik özeti kopyala</button>
+        <textarea id="diag-text" rows="5" readonly hidden aria-label="Anonim teknik özet"></textarea>
+        <p id="diag-status" role="status" class="small"></p>
+      </details>
+    </details>
+    <div class="camera" aria-labelledby="camera-title">
+      <h3 id="camera-title">Kamerada satırları işaretle</h3>
+      <p id="camera-state" class="small" role="status" hidden></p>
+      <div id="camera-frame" class="camera-frame" hidden>
+        <div id="camera-live" class="camera-live" hidden>
+          <video id="camera-video" autoplay playsinline muted aria-label="Cihaz içi kamera önizlemesi"></video>
+          <div class="camera-guide" aria-hidden="true"></div>
+        </div>
+        <div id="camera-frozen" class="camera-frozen" hidden>
+          <canvas id="camera-canvas" aria-label="Cihazda tutulan dondurulmuş belge görüntüsü"></canvas>
+          <svg id="camera-overlay" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="OCR ile işaretlenen C, Y ve T satırları"></svg>
+        </div>
+        <div class="actions">
+          <button id="camera-freeze" type="button" hidden>Dondur ve işle</button>
+          <a href="#records-title" class="button">Sonuçlara git</a>
+          <button id="camera-stop" type="button">Kamerayı kapat ve görüntüyü temizle</button>
+        </div>
+        <p class="small camera-legend">Gri / kesik çizgi: kayıt veya elle inceleme. Turuncu: ihbar adayı (iki kısa bip). Kırmızı: tekerrür adayı (bir uzun bip). Kesin karar değildir. Güven düşükse kutu çizilmez. Fiş kutusuna dokunarak belge doğrulama alanına gidebilirsiniz.</p>
+      </div>
+
+    </div>
+  </section>
+  <section aria-labelledby="records-title"><h2 id="records-title" tabindex="-1"><span class="step">2</span> Ön inceleme</h2>
+    <div id="overview-counts" class="overview-counts" aria-label="Sonuçları filtrele"></div><div id="overview-reasons" role="region" aria-label="Seçili sonuçların gerekçeleri" aria-live="polite"></div>
+    <details id="excluded-wrap" class="guide" hidden><summary id="excluded-title">Elenen kayıtlar ve gerekçeleri</summary><div id="excluded-reasons"></div></details>
+    <details class="guide"><summary>Yeni fiil bilgileri ve karşılaştırma</summary>
+    <p>Referans olarak yeni fiilin işlendiği tarihi elle girin veya sicildeki daha sonraki bir ceza fişini seçin. Karar tarihi veya bugünün tarihi fiil tarihi yerine geçmez. Kayıt seçilirse fiilin bilgileri ancak ilâm doğrulandıktan sonra karşılaştırmada kullanılır.</p>
+    <div class="grid">
+      <label>Karşılaştırma kaynağı<select id="comparison-source"><option value="">Elle girilen yeni fiil</option></select></label>
+    </div>
+    <div class="grid" id="manual-offense">
+
+
+      <label id="need-age" hidden>Yeni suç tarihinde yaş<select id="new-age"><option value="">Doğrulanmadı</option><option value="adult">18 yaş ve üzeri</option><option value="under18">18 yaşından küçük</option></select></label>
+      <label id="need-judgment" hidden>Yeni mahkûmiyetin durumu<select id="new-judgment"><option value="">Doğrulanmadı</option><option value="allegation">İddia / henüz kesinleşmedi</option><option value="final">Kesinleşmiş mahkûmiyet doğrulandı</option></select></label>
+    </div>
+    <div class="grid">
+      <label id="need-191" hidden>TCK 191 incelemesi için yeni olay<select id="new-191"><option value="">Doğrulanmadı / kapsam dışı</option><option value="repeat191">191/1 kapsamındaki tekrar fiili belgeli</option><option value="other">Farklı bir fiil olduğu doğrulandı</option><option value="duty">Yükümlülükte ısrar iddiası</option></select></label>
+    </div>
+    <p id="targeted-note" class="small" role="status"></p>
+    <p id="comparison-note" class="small" role="status"></p>
+  </details>
+  <details class="guide"><summary>Kronoloji ve kayıt eşleşmeleri</summary>
+    <p>Fişler ayrı tutulur. Bağ yalnız belgeyle doğrulandığında görünür; fiş numarası veya E/K eşitliği birleşme sebebi değildir. Aynı güne ve eksik tarihe sahip kayıtlar elle incelenir.</p>
+    <ol id="chronology"></ol><div id="pairs"></div>
+  </details>
+  <div class="heading"><h3>Fişler ve doğrulama</h3><div class="actions"><button id="manual" type="button">Elle ceza fişi ekle</button><button id="manual-notice" type="button">Elle denetim kararı ekle</button></div></div>
+    <p>PDF’den okunan alanlar öneridir. Ceza fişinin alanlarını ilâm ve infaz belgesiyle karşılaştırın. Birden çok fiş, farklı mahkûmiyet ve bağlantılar ayrı ayrı kontrol edilmelidir.</p>
+    <div id="records"></div>
+  </section>
+  <section aria-labelledby="draft-title">
+    <h2 id="draft-title"><span class="step">3</span> Taslak ve kopyala</h2>
+    <p class="note">TASLAK · Mahkeme kararı değildir. UYAP’a veya başka bir mercie gönderilmez. Bir metin yalnız doğrulanan alanlardan hazırlanır; kopyalama sizin düğmeye basmanızla olur. Pano, cihazınızın kendi panosudur.</p>
+    <details id="draft-rec-panel" class="guide">
+      <summary>Tekerrür hüküm fıkrası taslağı</summary>
+      <p>Önce elverişlilik, sonra aynı türde en ağır doğrulanmış sonuç ceza. Önceki tüm fiş adaylarını kontrol edin. Dosya içindeki farklı cezalar toplanmaz, en yeni ilâm kendiliğinden seçilmez.</p>
+      <div class="grid" id="rec-draft-inputs">
+        <label>Doğrulanan tekerrür derecesi<select id="draft-degree"><option value="">Seçilmedi</option><option value="first">İlk tekerrür</option><option value="second">İkinci tekerrür · zincir ayrıca doğrulandı</option></select></label>
+        <label>En ağır önceki ilâmı açıkça seçin<select id="draft-prior"><option value="">Seçilmedi</option></select></label>
+        <label>Bu dosyada hükmolunan ceza<select id="draft-prison"><option value="">Doğrulanmadı</option><option value="yes">Hapis cezası</option><option value="no">Hapis cezası değil / belirsiz</option></select></label>
+        <label>İlâmı veren mahkeme<input id="draft-court" type="text" autocomplete="off" maxlength="100" placeholder="Örn. Kurgusal Asliye Ceza Mahkemesi"></label>
+        <label>Esas numarası<input id="draft-esas" type="text" autocomplete="off" maxlength="13" placeholder="2020/1"></label>
+        <label>Karar numarası<input id="draft-karar" type="text" autocomplete="off" maxlength="13" placeholder="2020/2"></label>
+      </div>
+      <p id="draft-rank" class="small" role="status">Derece ve doğrulanmış fişler bekleniyor.</p>
+      <label id="draft-second-wrap" class="confirm" hidden><input id="draft-confirm-second" type="checkbox" autocomplete="off">İkinci tekerrürü gerektiren önceki m.58/6–7 ilâmını, kesinleşme sırasını ve zinciri inceledim.</label>
+      <label class="confirm"><input id="draft-confirm-rec" type="checkbox" autocomplete="off">Seçilen en ağır ilâmı, mahkeme ve dosya numaralarını ve hüküm türünü doğruladım.</label>
+      <div class="actions"><button id="draft-rec-build" type="button">Tekerrür taslağını hazırla</button><button id="draft-rec-copy" type="button" disabled>Tekerrürü kopyala</button></div>
+      <label>Tekerrür taslağı<textarea id="draft-rec-output" rows="6" spellcheck="false" autocomplete="off"></textarea></label>
+      <p id="draft-rec-state" class="small" role="status"></p>
+    </details>
+    <details id="draft-notice-panel" class="guide">
+      <summary>Toplu ihbar / bildirim taslağı</summary>
+      <p>Yalnız doğrulanmış ve daha önce bildirilmediği kontrol edilen HAGB, TCK 51 ve TCK 191 adayları dahil edilir. Türler ayrı fıkra, çıktı tek metindir. CMK 171 ve belirsiz kayıtlar dosya incelemesinde kalır.</p>
+      <div id="notice-draft-refs"></div>
+      <label class="confirm"><input id="draft-confirm-notices" type="checkbox" autocomplete="off">Hazırlanacak dosyaları, kurum ve numaraları ilâmlardan kontrol ettim.</label>
+      <div class="actions"><button id="draft-notice-build" type="button">Toplu ihbar taslağını hazırla</button><button id="draft-notice-copy" type="button" disabled>Tüm ihbarları kopyala</button></div>
+      <label>Toplu ihbar taslağı<textarea id="draft-notice-output" rows="7" spellcheck="false" autocomplete="off"></textarea></label>
+      <p id="draft-notice-state" class="small" role="status"></p><ul id="draft-omitted" class="small"></ul>
+    </details>
+    <details class="guide"><summary>Birleşik taslak</summary><div class="actions"><button id="draft-all-copy" type="button" disabled>Hazır taslakların tümünü kopyala</button></div>
+    <label>Birleşik taslak (pano seçeneği)<textarea id="draft-all-output" rows="4" readonly autocomplete="off"></textarea></label>
+    <p id="draft-all-state" class="small" role="status"></p></details>
+  </section>
+  <details class="guide reference"><summary>Sicil fişleri, içtihatlar ve gizlilik</summary>  <section class="note" aria-labelledby="privacy"><h2 id="privacy">Belge cihazınızda kalır</h2><p>Kurgusal PDF ve sonuç, bu aracın yalıtılmış çalışmasında tarayıcı belleğinde işlenir. Belge yükleme servisi, kayıt, analiz çerezi veya dış model yoktur. Kimlik numarası ve ham sicil metni gösterilmez; taslakta yalnız sizin ayrıca doğruladığınız mahkeme ve dosya bilgisi kullanılır. Bu test sürümünde yalnız kurgusal belgeler kullanın. Sonuç, hukuki karar veya infaz hesabı değildir.</p></section>
   <section aria-labelledby="guide-title">
     <h2 id="guide-title">Sicil fişlerini okumayı öğrenin</h2>
     <p>C, Y ve T aynı dosyada farklı şeyler anlatır. Aşağıdaki örnekler kurgusaldır; gerçek kişi ve dosya bilgisi içermez.</p>
@@ -96,113 +220,26 @@
       </ol>
     </details>
   </section>
-  <section aria-labelledby="upload-title"><h2 id="upload-title">1. Sicil fişlerini oku</h2><p>Tek dosya, en fazla 10 MB, 30 sayfa ve 250 fiş. Önce isteğe bağlı fotoğraf/tarama okuyucusunu hazırlayın; JPG, PNG, WebP ve metinsiz PDF sayfalarını cihaz içinde okur. Parolalı PDF desteklenmez.</p>
-    <div class="actions">
-      <button id="ocr-enable" type="button">Fotoğraf ve tarama okuyucusunu hazırla</button>
-      <label class="button primary" for="pdf" id="file-action">PDF seç</label><input id="pdf" type="file" accept="application/pdf,.pdf">
-      <label for="ocr-rotation" id="ocr-rotation-wrap" hidden>Görüntüyü döndür <select id="ocr-rotation"><option value="0">Döndürme yok</option><option value="90">90° sağa</option><option value="180">180°</option><option value="270">90° sola</option></select></label>
-      <button id="camera-start" type="button" disabled>Arka kamerayı aç</button>
-      <button id="demo" type="button">Kurgusal örneği aç</button>
-      <button id="clear" type="button">Yeni dosya / oturumu temizle</button>
-    </div>
-    <label id="ocr-force-wrap" class="confirm" hidden><input id="ocr-force" type="checkbox"> PDF’de bozuk metin katmanı varsa tüm sayfaları görüntüden oku</label>
-    <div id="case-prompt" class="case-prompt" hidden>
-      <p id="case-prompt-label">Belge henüz okunmadı. Bu sayfa açık dosyanın aynı kişisine mi ait?</p>
-      <div class="actions"><button type="button" id="case-append">Mevcut dosyaya ekle</button><button type="button" id="case-new">Yeni dosya aç</button><button type="button" id="case-cancel">Vazgeç</button></div>
-    </div>
-    <p id="ocr-status" class="small" role="status">Fotoğraf okumak için önce statik Türkçe ve İngilizce motoru hazırlayın. Seçilen resim sunucuya gönderilmez.</p>
-    <p id="status" class="status" role="status" aria-live="polite">Belge seçilmedi.</p>
-    <div aria-label="Oturumdaki belgeler">
-      <p id="case-status" class="small" role="status">Bu dosyada kayıt yok.</p>
-      <ol id="case-pages" class="small"></ol>
-    </div>
-    <div id="ocr-quality" class="small" aria-live="polite"></div>
-    <div class="camera" aria-labelledby="camera-title">
-      <h3 id="camera-title">Kamerada satırları işaretle</h3>
-      <p id="camera-state" class="small" role="status">Önce tarama okuyucusunu hazırlayın. Arka kamera yalnız düğmeyle açılır, mikrofon kullanılmaz.</p>
-      <div id="camera-frame" class="camera-frame" hidden>
-        <div id="camera-live" class="camera-live" hidden>
-          <video id="camera-video" autoplay playsinline muted aria-label="Cihaz içi kamera önizlemesi"></video>
-          <div class="camera-guide" aria-hidden="true"></div>
-        </div>
-        <div id="camera-frozen" class="camera-frozen" hidden>
-          <canvas id="camera-canvas" aria-label="Cihazda tutulan dondurulmuş belge görüntüsü"></canvas>
-          <svg id="camera-overlay" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="OCR ile işaretlenen C, Y ve T satırları"></svg>
-        </div>
-        <div class="actions">
-          <button id="camera-freeze" type="button" hidden>Dondur ve işle</button>
-          <button id="camera-stop" type="button">Kamerayı kapat ve görüntüyü temizle</button>
-        </div>
-        <p class="small camera-legend">Gri: C/Y/T kaydı veya dayanak görünmüyor. Kehribar: elle inceleme. Kırmızı: tekerrür açısından inceleme adayı, kesin karar değildir. İhbar ayrı bölümde. Fiş kutusuna dokunarak belge doğrulama alanına gidebilirsiniz.</p>
-      </div>
-      <p class="small">Belgeyi düz ve çerçeve içinde tutun. Kamera açıksa yalnız önizleme gösterilir; sürekli tarama yapılmaz. Dondurma düğmesi arka kamerayı kapatır ve tek kareyi yerel olarak okur. İzin yoksa fotoğraf dosyası seçilebilir.</p>
-    </div>
-  </section>
-  <section aria-labelledby="offense-title"><h2 id="offense-title">2. İncelenen yeni fiili tanımla</h2>
-    <p>Referans olarak yeni fiilin işlendiği tarihi elle girin veya sicildeki daha sonraki bir ceza fişini seçin. Karar tarihi veya bugünün tarihi fiil tarihi yerine geçmez. Kayıt seçilirse fiilin bilgileri ancak ilâm doğrulandıktan sonra karşılaştırmada kullanılır.</p>
-    <div class="grid">
-      <label>Karşılaştırma kaynağı<select id="comparison-source"><option value="">Elle girilen yeni fiil</option></select></label>
-    </div>
-    <div class="grid" id="manual-offense">
-      <label>Yeni suç tarihi<input id="new-date" type="date" autocomplete="off"></label>
-      <label id="need-nature" hidden>Yeni fiilin niteliği<select id="new-nature"><option value="">Doğrulanmadı</option><option value="intentional">Kasıtlı</option><option value="negligent">Taksirli</option><option value="military">Sırf askerî</option></select></label>
-      <label id="need-age" hidden>Yeni suç tarihinde yaş<select id="new-age"><option value="">Doğrulanmadı</option><option value="adult">18 yaş ve üzeri</option><option value="under18">18 yaşından küçük</option></select></label>
-      <label id="need-judgment" hidden>Yeni mahkûmiyetin durumu<select id="new-judgment"><option value="">Doğrulanmadı</option><option value="allegation">İddia / henüz kesinleşmedi</option><option value="final">Kesinleşmiş mahkûmiyet doğrulandı</option></select></label>
-    </div>
-    <div class="grid">
-      <label id="need-191" hidden>TCK 191 incelemesi için yeni olay<select id="new-191"><option value="">Doğrulanmadı / kapsam dışı</option><option value="repeat191">191/1 kapsamındaki tekrar fiili belgeli</option><option value="other">Farklı bir fiil olduğu doğrulandı</option><option value="duty">Yükümlülükte ısrar iddiası</option></select></label>
-    </div>
-    <p id="targeted-note" class="small" role="status"></p>
-    <p id="comparison-note" class="small" role="status"></p>
-  </section>
-  <section aria-labelledby="chronology-title"><h2 id="chronology-title">3. Kronoloji ve karşılaştırma</h2>
-    <p>Fişler ayrı tutulur. Bağ yalnız belgeyle doğrulandığında görünür; fiş numarası veya E/K eşitliği birleşme sebebi değildir. Aynı güne ve eksik tarihe sahip kayıtlar elle incelenir.</p>
-    <ol id="chronology"></ol><div id="pairs"></div>
-  </section>
-  <section aria-labelledby="records-title"><div class="heading"><h2 id="records-title">4. Fişler ve ön değerlendirme</h2><div class="actions"><button id="manual" type="button">Elle ceza fişi ekle</button><button id="manual-notice" type="button">Elle denetim kararı ekle</button></div></div>
-    <p>PDF’den okunan alanlar öneridir. Ceza fişinin alanlarını ilâm ve infaz belgesiyle karşılaştırın. Birden çok fiş, farklı mahkûmiyet ve bağlantılar ayrı ayrı kontrol edilmelidir.</p>
-    <div id="records"></div>
-  </section>
-  <section aria-labelledby="draft-title">
-    <h2 id="draft-title">5. Kopyalanabilir hüküm ve ihbar taslakları</h2>
-    <p class="note">TASLAK · Mahkeme kararı değildir. UYAP’a veya başka bir mercie gönderilmez. Bir metin yalnız doğrulanan alanlardan hazırlanır; kopyalama sizin düğmeye basmanızla olur. Pano, cihazınızın kendi panosudur.</p>
-    <details id="draft-rec-panel" class="guide">
-      <summary>Tekerrür hüküm fıkrası taslağı</summary>
-      <p>Önce elverişlilik, sonra aynı türde en ağır doğrulanmış sonuç ceza. Önceki tüm fiş adaylarını kontrol edin. Dosya içindeki farklı cezalar toplanmaz, en yeni ilâm kendiliğinden seçilmez.</p>
-      <div class="grid" id="rec-draft-inputs">
-        <label>Doğrulanan tekerrür derecesi<select id="draft-degree"><option value="">Seçilmedi</option><option value="first">İlk tekerrür</option><option value="second">İkinci tekerrür · zincir ayrıca doğrulandı</option></select></label>
-        <label>En ağır önceki ilâmı açıkça seçin<select id="draft-prior"><option value="">Seçilmedi</option></select></label>
-        <label>Bu dosyada hükmolunan ceza<select id="draft-prison"><option value="">Doğrulanmadı</option><option value="yes">Hapis cezası</option><option value="no">Hapis cezası değil / belirsiz</option></select></label>
-        <label>İlâmı veren mahkeme<input id="draft-court" type="text" autocomplete="off" maxlength="100" placeholder="Örn. Kurgusal Asliye Ceza Mahkemesi"></label>
-        <label>Esas numarası<input id="draft-esas" type="text" autocomplete="off" maxlength="13" placeholder="2020/1"></label>
-        <label>Karar numarası<input id="draft-karar" type="text" autocomplete="off" maxlength="13" placeholder="2020/2"></label>
-      </div>
-      <p id="draft-rank" class="small" role="status">Derece ve doğrulanmış fişler bekleniyor.</p>
-      <label id="draft-second-wrap" class="confirm" hidden><input id="draft-confirm-second" type="checkbox" autocomplete="off">İkinci tekerrürü gerektiren önceki m.58/6–7 ilâmını, kesinleşme sırasını ve zinciri inceledim.</label>
-      <label class="confirm"><input id="draft-confirm-rec" type="checkbox" autocomplete="off">Seçilen en ağır ilâmı, mahkeme ve dosya numaralarını ve hüküm türünü doğruladım.</label>
-      <div class="actions"><button id="draft-rec-build" type="button">Tekerrür taslağını hazırla</button><button id="draft-rec-copy" type="button" disabled>Tekerrürü kopyala</button></div>
-      <label>Tekerrür taslağı<textarea id="draft-rec-output" rows="6" spellcheck="false" autocomplete="off"></textarea></label>
-      <p id="draft-rec-state" class="small" role="status"></p>
-    </details>
-    <details id="draft-notice-panel" class="guide">
-      <summary>Toplu ihbar / bildirim taslağı</summary>
-      <p>Yalnız doğrulanmış ve daha önce bildirilmediği kontrol edilen HAGB, TCK 51 ve TCK 191 adayları dahil edilir. Türler ayrı fıkra, çıktı tek metindir. CMK 171 ve belirsiz kayıtlar dosya incelemesinde kalır.</p>
-      <div id="notice-draft-refs"></div>
-      <label class="confirm"><input id="draft-confirm-notices" type="checkbox" autocomplete="off">Hazırlanacak dosyaları, kurum ve numaraları ilâmlardan kontrol ettim.</label>
-      <div class="actions"><button id="draft-notice-build" type="button">Toplu ihbar taslağını hazırla</button><button id="draft-notice-copy" type="button" disabled>Tüm ihbarları kopyala</button></div>
-      <label>Toplu ihbar taslağı<textarea id="draft-notice-output" rows="7" spellcheck="false" autocomplete="off"></textarea></label>
-      <p id="draft-notice-state" class="small" role="status"></p><ul id="draft-omitted" class="small"></ul>
-    </details>
-    <div class="actions"><button id="draft-all-copy" type="button" disabled>Hazır taslakların tümünü kopyala</button></div>
-    <label>Birleşik taslak (pano seçeneği)<textarea id="draft-all-output" rows="4" readonly autocomplete="off"></textarea></label>
-    <p id="draft-all-state" class="small" role="status"></p>
-  </section>
+  <section aria-labelledby="sicil-5352"><details class="guide">
+    <summary id="sicil-5352">5352 sayılı Kanun, arşiv ve uygulama genelgeleri</summary>
+    <ul>
+      <li><strong>Sicil ayrı, infaz ayrı (m. 4–5).</strong> Kesin mahkûmiyet, koşullu salıverme ve geri alınması, infazın tamamlanması farklı bildirimlerdir. İdarî para cezası, disiplin veya sırf askerî suçlara ilişkin hükümler ve disiplin/tazyik hapsi normal sicile alınmaz. Bir fişin görünmemesi, ilâm veya infaz olgusu hakkında tek başına ispat değildir.</li>
+      <li><strong>HAGB ve kamu davasının açılmasının ertelenmesi (m. 6).</strong> Bu kayıtlar yetkili merci ve soruşturma/kovuşturma bağlantılı erişim rejimine tabidir. Normal sicilde görünmemesi, kararın yokluğunu göstermez; kayıt, kendi başına mahkûmiyet de değildir.</li>
+      <li><strong>Arşive geçiş, tam silinme ve tekerrür farklıdır (m. 9, m. 12; TCK m. 58/2).</strong> Arşivde olmak, bir ilâmı kendiliğinden tekerrür dışında bırakmaz; sicilden çıkarılıp arşive alınma ile arşivden tamamen silinme de aynı işlem değildir. m. 12’de 5 yıl, yasaklanmış hakların geri verilmesi kararıyla 15 yıl veya bu karar olmaksızın 30 yıl farklı şartlarla uygulanır. Suç olmaktan çıkarma, kesinleşmiş beraat/ceza verilmesine yer olmadığı gibi hâller ayrıca incelenir. Bu araç, arşivden silme süresi hesaplamaz veya buna ilişkin işlem yapmaz.</li>
+      <li><strong>Geçiş hükümleri.</strong> 01.06.2005 öncesi fiillerde 5352 Geçici m. 2, önceki 3682 rejimi ve sonraki 6290 değişikliği birlikte değerlendirilir. Eski tarih otomatik silinme, geçersizlik veya tekerrür engeli değildir; uzman incelemesi gerekir.</li>
+      <li><strong>Bildirme fişleri ve genelgeler.</strong> Yönetmelik m. 3, 7 ile Ek-1–3 fişlerin tür ve alanlarını tarif eder. Kesinleşme, karar, fiş düzenleme/teslim ve tam infaz tarihlerini aynı kabul etmeyin. Genelge 140 TCK m. 51 yönünden denetim süresinin dolmasının tek başına infaz kanıtı olmadığını gösterir: iyi hâl, yükümlülükler ve yerine getirme belgesi kontrol edilir. Tarihsel m. 191 örnekleri güncel kanunun yerine kullanılmaz. Genelge 54 sicil uygulaması için yardımcı idarî kaynaktır; güncel kanun ve Yönetmelik üstündür.</li>
+      <li><strong>Yetki ve gizlilik (m. 10–11, 13; KVKK m. 6).</strong> Arşiv erişimi ve resmî sorgu yetkisi kanunla sınırlıdır; bilgi amacı dışında kullanılamaz. Ceza mahkûmiyeti ve güvenlik tedbiri bilgileri özel niteliklidir. Cihaz içinde işleme, erişim ya da paylaşım yetkisi vermez. Bu sayfa bir resmî sicil sorgulama hizmeti değildir. Testte gerçek kişiye ait veri kullanmayın.</li>
+    </ul>
+    <p><a href="https://adlisicil.adalet.gov.tr/Resimler/SayfaDokuman/7012025102149332020130339adli%20sicil%20kanunu.pdf" target="_blank" rel="noopener noreferrer">5352 sayılı Kanun</a> · <a href="https://adlisicil.adalet.gov.tr/Home/SayfaDetay/adli-sicil-yonetmeligi" target="_blank" rel="noopener noreferrer">Adlî Sicil Yönetmeliği</a> · <a href="https://adlisicil.adalet.gov.tr/Home/SayfaDetay/adli-sicil-hizmetleri" target="_blank" rel="noopener noreferrer">Adlî Sicil GM uygulama notları</a> · <a href="https://adlisicil.adalet.gov.tr/Resimler/SayfaDokuman/1982019154817genelge%20140.pdf#page=2" target="_blank" rel="noopener noreferrer">Genelge 140</a> · <a href="https://adlisicil.adalet.gov.tr/Resimler/SayfaDokuman/1982019155008Genelge%2054.pdf" target="_blank" rel="noopener noreferrer">Genelge 54</a> · <a href="https://www.kvkk.gov.tr/Icerik/8184/Ozel-Nitelikli-Kisisel-Verilerin-Islenmesine-Iliskin-Rehber" target="_blank" rel="noopener noreferrer">KVKK rehberi</a></p>
+  </details></section>
   <footer><h2>Dayanak ve kapsam</h2><ul>
     <li><a href="https://mevzuat.adalet.gov.tr/mevzuat/103228" target="_blank" rel="noopener noreferrer">5237 sayılı TCK m. 58</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/1233264300" target="_blank" rel="noopener noreferrer">Yargıtay: kesinleşme ve infaz süreleri</a></li>
     <li><a href="https://mevzuat.adalet.gov.tr/mevzuat/102946?query=Madde+272" target="_blank" rel="noopener noreferrer">5271 sayılı CMK m. 272</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/1144463300" target="_blank" rel="noopener noreferrer">Yargıtay: kesin adlî para cezası</a></li>
     <li><a href="https://mevzuat.adalet.gov.tr/mevzuat/102946" target="_blank" rel="noopener noreferrer">CMK m. 171 ve 231</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/926331000" target="_blank" rel="noopener noreferrer">HAGB ihbarında kesinleşme</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/1124944500" target="_blank" rel="noopener noreferrer">TCK m. 191 tebliğ ve kesinleşme</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/1176255800" target="_blank" rel="noopener noreferrer">TCK m. 51 incelemesi</a></li>
     <li><a href="https://mevzuat.adalet.gov.tr/ictihat/1234429800" target="_blank" rel="noopener noreferrer">En ağır elverişli ilâm</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/16578400" target="_blank" rel="noopener noreferrer">Aynı tür yaptırımları kıyaslama</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/1054022200" target="_blank" rel="noopener noreferrer">Ayrı cezalar toplanmaz</a></li>
     <li><a href="https://adlisicil.adalet.gov.tr/Home/SayfaDetay/adli-sicil-yonetmeligi" target="_blank" rel="noopener noreferrer">Adlî Sicil Yönetmeliği</a> ve <a href="https://www.kvkk.gov.tr/Icerik/2051/Ozel-Nitelikli-Kisisel-Veriler" target="_blank" rel="noopener noreferrer">KVKK: özel nitelikli kişisel veriler</a></li>
-  </ul><p>Bu prototip ikinci tekerrür, yabancı ilâm istisnaları, özel infaz rejimleri ve lehe kanun karşılaştırması konusunda otomatik karar vermez. Kaynak bağlantıları yalnız tıklandığında yeni sekmede açılır; belge içeriği bağlantıya eklenmez.</p></footer>
+    <li>Aynı suç maddesi şart değildir. Olası kast kast, bilinçli taksir taksir kapsamındadır. Sırf askerî suç, yabancı ilâm istisnaları ve eski TCK 191 ayrı incelenir. <a href="https://mevzuat.adalet.gov.tr/ictihat/967191100" target="_blank" rel="noopener noreferrer">Kast/taksir</a> · <a href="https://mevzuat.adalet.gov.tr/mevzuat/103426" target="_blank" rel="noopener noreferrer">Askerî Ceza Kanunu</a> · <a href="https://mevzuat.adalet.gov.tr/ictihat/1221372200" target="_blank" rel="noopener noreferrer">TCK 191 ve uyarlama</a></li>
+    <li>Parasal kesinlik ve tarihsel kanun yolları: <a href="https://www.resmigazete.gov.tr/eskiler/2004/07/20040721.htm" target="_blank" rel="noopener noreferrer">5219</a>, <a href="https://mevzuat.adalet.gov.tr/ictihat/16903900" target="_blank" rel="noopener noreferrer">1412 m.305 ve 647 ayrımı (Yargıtay CGK)</a>, <a href="https://normkararlarbilgibankasi.anayasa.gov.tr/kbb/ND/2009/114" target="_blank" rel="noopener noreferrer">AYM K.2009/114</a>, <a href="https://cdn.tbmm.gov.tr/KKBSPublicFile/D23/Y5/T1/KanunMetni/6f4f8f42-c61b-401d-b6f2-6c4747195940.html" target="_blank" rel="noopener noreferrer">6217</a>, <a href="https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/2528#page=128" target="_blank" rel="noopener noreferrer">7242</a>, <a href="https://mevzuat.adalet.gov.tr/mevzuat/222327" target="_blank" rel="noopener noreferrer">7499</a>. Eşik hüküm tarihine göre ön uyarı verir; kanun yolu ilâmdan doğrulanır.</li>
+  </ul><p>Bu prototip ikinci tekerrür, yabancı ilâm istisnaları, özel infaz rejimleri ve lehe kanun karşılaştırması konusunda otomatik karar vermez. Kaynak bağlantıları yalnız tıklandığında yeni sekmede açılır; belge içeriği bağlantıya eklenmez.</p></footer></details>
 </main>
 </body></html>

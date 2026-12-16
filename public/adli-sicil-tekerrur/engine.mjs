@@ -1,3 +1,4 @@
+import {parseFineAmount} from './drafts.mjs';
 import {headings} from './headings.mjs';
 const dateRE = /\b(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})\b/g;
 export function valid(s) {
@@ -45,9 +46,11 @@ export function parseText(pages) {
     for (const line of page.split(/[\r\n]+/).map(fold)) {
       if (!line) continue;
       const head=cap(line).trim();
+      if(/^(?:SAYFA(?:\s+(?:NO|NUMARASI))?\s*[:.]?\s*)?\d{1,3}\s*(?:\/|OF)\s*\d{1,3}\s*$|^SAYFA(?:\s+(?:NO|NUMARASI))?\s*[:.]?\s*\d{1,3}$/u.test(head))continue;
       const archiveHeading=/^(?:ADLI )?SICIL ARSIV KAYDI(?:\s*:)?$|^ARSIV KAYDI(?:\s*:)?$/u.test(head);
+      const longArchive=/^(?:[A-Z0-9 .’']{0,65}\s+)?(?:ADLI SICIL )?ARSIV KAYDI(?: VARDIR| BULUNMAKTADIR|(?: OLAN)? BILGILERI(?: ASAGIDADIR)?)?\s*[:.]?$/u.test(head)&&!/(?:SICIL VE|YOKTUR|BULUNMAMAKTADIR)/.test(head);
       const sicilHeading=/^ADLI SICIL KAYDI(?:\s*:)?$/u.test(head);
-      if(archiveHeading||sicilHeading){section=archiveHeading?'archive':'sicil';continue}
+      if(archiveHeading||longArchive||sicilHeading){section=archiveHeading||longArchive?'archive':'sicil';continue}
       const m = line.match(typeRE);
       if (m) {
         if (pending) result.push(pending);
@@ -62,7 +65,8 @@ export function parseText(pages) {
   }
   if (pending) result.push(pending);
   const rows = result.map(({ordinal,page,kind,sourceOrdinal,section,parts}) => {
-    const line = parts.join(' ').replace(/\s+/g,' ');
+    const compact=(raw)=>raw.replace(/(^[A-Z0-9.\/-]{5,40}\s+|(?:\bH\.|\bA?P\.?|\bTL\s+ADLI\s+P\.?|\bTL)\s+|\b\d{2,4}\/\d{1,7}\s+\d{2,4}\/\d{1,7}\s+)(\d{2})(\d{2})(\d{4})(?=\s|$)/giu,(whole,p,d,m,y)=>valid(y+'-'+m+'-'+d)?p+d+'.'+m+'.'+y:whole);
+    const line = compact(parts.join(' ').replace(/\s+/g,' ').replace(/\b(\d{2,4}\/\d{1,7})\s*E\.?\s+(\d{2,4}\/\d{1,7})\s*K\.?(?=\s|$)/gi,'$1 $2'));
     const allDates = [...line.matchAll(dateRE)];
     const dates = allDates.map(iso);
     const leading=line.match(/^([A-Z0-9.\/-]{5,40})\s+\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b/iu);
@@ -70,19 +74,20 @@ export function parseText(pages) {
     const id = sourceId&&/[0-9]/.test(sourceId)?sourceId:'';
     const firstEnd = allDates[0] ? allDates[0].index+allDates[0][0].length : 0;
     const spans = line.slice(firstEnd);
-    const law = spans.match(/^\s*(\d{3,5})\s*(?:SAYILI(?:\s+KANUN)?|S\.?\s*[AK]\.?)\s*[:;]?\s*([^.;]{1,150})/iu);
+    const law = spans.match(/^\s*(\d{3,5})(?!\d)\s*(?:SAYILI(?:\s+KANUN)?|S\.?\s*[AK]\.?|T?C\.?\s*K\.?)\s*[:;]?\s*([^.;]{1,150})/iu)||spans.match(/^\s*(5237)\s+(?=\d{1,3}(?:\/|\s))([^.;]{1,150})/u);
     const tokens = law ? (law[2].trim().match(/^(?:\d{1,3}(?:\/[0-9A-Za-zÇĞİÖŞÜçğıöşü,-]+)?\s*){1,16}/)?.[0].trim() || '').split(/\s+/).filter(Boolean) : [];
     const prevTitle = offenseTitle(law?.[1], tokens);
     const caseMatches = [...line.matchAll(/\b\d{4}\/\d{1,7}\b/g)];
     let cases='', court='', judgement=null, finality=null;
-    const end = line.match(/\b(\d{4}\/\d{1,7})\s+(\d{4}\/\d{1,7})\s+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}|\*{3,})\s*$/);
+    const end = line.match(/\b(\d{2,4}\/\d{1,7})\s+(\d{2,4}\/\d{1,7})\s+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}|\*{3,})\s*$/);
     if (end && allDates.length >= 2) {
+      // Keep short years for linking only; do not guess century or pre-fill draft reference.
       cases=end[1]+' '+end[2];
       const mid = allDates.filter(x=>x.index>firstEnd && x.index<end.index);
       if (mid.length===1) judgement=iso(mid[0]);
       if (judgement && dates.length===3) finality=dates[2];
       if (mid.length===1) {
-        const text = line.slice(firstEnd,mid[0].index);
+        const text = line.slice(firstEnd,mid[0].index).replace(/\s+\d[\d.,]*\s*(?:TL\s+ADL[İI]\s+P(?:ARA)?|A?P|TL)\s*\.?\s*$/iu,'');
         const cm = text.match(/([\p{L}\d\s]{1,70})\s*;\s*([\p{L}\d\s.]{1,90})/u);
         court=cm ? cap(cm[1].trim().replace(/^(?:SK|SA|SAYILI KANUN)\b\s*/iu,'')+';'+cm[2].split(/\s+\d+\s*[YAG](?=\d|\s|$)/iu)[0].trim()).replace(/\s+/g,' ') : '';
       }
@@ -92,16 +97,18 @@ export function parseText(pages) {
     const durations = { years:0,months:0,days:0 };
     if (sanc) for (const [,n,u] of sanc[1].matchAll(/(\d+)\s*([YAG])/gi)) durations[{Y:'years',A:'months',G:'days'}[u.toUpperCase()]]=Number(n);
     const upper=cap(line);
-    const fineAmount=upper.match(/(?:^|\s)(\d[\d.,]*)\s*(?:A?P|TL)\s*\.?\s*(?=\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b)/)?.[1]||'';
-    const fineMark = /\bADLI PARA\b|(?:^|\s)\d[\d.,]*\s*(?:A?P|TL)\s*\.?\s*(?=\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b)/.test(upper);
+    if(court)court=court.replace(/\bASLCM\b/g,'ASLIYE CEZA MAHKEMESI').replace(/\bACM\b/g,'AGIR CEZA MAHKEMESI').replace(/\bSCM\b/g,'SULH CEZA MAHKEMESI');
+    const fineAmount=upper.match(/(?:^|\s)(\d[\d.,]*)\s*(?:TL\s+ADLI\s+P(?:ARA)?|A?P|TL)\s*\.?\s*(?=\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b)/)?.[1]||'';
+    const fineMark = /\bADLI PARA\b|(?:^|\s)\d[\d.,]*\s*(?:TL\s+ADLI\s+P(?:ARA)?|A?P|TL)\s*\.?\s*(?=\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b)/.test(upper);
     const penalty = kind==='C' ? sanc&&!fineMark ? 'prison' : !sanc&&fineMark ? 'fine' : '' : '';
     const hagb = kind==='T' && /HUKMUN\s+ACIKLANMASININ\s+GERI\s+BIRAKILMASI|\bHAGB\b/.test(upper);
     const hagbHint=kind==='T'&&!hagb&&/\bCMU?K\s*[:;]?\s*231\s*\/\s*8\b/.test(upper);
-    const noticeType = kind==='T' ? (hagb ? 'hagb' : /KAMU DAVASININ ACILMASININ ERTELENMESI/.test(upper) ? (/\b191(?:\/\d+)?\b/.test(upper)?'tck191':'cmk171') : /HAPIS CEZASININ ERTELENMESI/.test(upper)?'tck51':'') : '';
+    const special191=hagb&&/\b191\s*\/\s*8\b/.test(upper);
+    const noticeType = kind==='T' ? (hagb ? (special191?'hagb191':'hagb') : /KAMU DAVASININ ACILMASININ ERTELENMESI/.test(upper) ? (/\b191(?:\/\d+)?\b/.test(upper)?'tck191':'cmk171') : /HAPIS CEZASININ ERTELENMESI/.test(upper)?'tck51':'') : '';
     return {ordinal,page,kind,sourceOrdinal,sourceId:id,fineAmount,section,noticeType,hagbHint,law:law?.[1]||'',articles:tokens.slice(0,16),title:prevTitle,first:dates[0]||'',judgement:judgement||'',last:finality||'',dates:dates.filter(Boolean),cases,court,caseCount:caseMatches.length,penalty,hagb,durations};
   });
   for (const row of rows) {
-    const same = other=>row.cases && other.cases===row.cases && row.court && other.court===row.court;
+    const same = other=>row.cases && other.cases===row.cases && row.court && other.court===row.court && (/^\d{4}\//.test(row.cases)||(!!row.first&&row.first===other.first&&!!row.judgement&&row.judgement===other.judgement));
     if (row.kind==='C') {
       const siblings=rows.filter(x=>x.kind==='C'&&same(x));
       const execs=rows.filter(x=>x.kind==='Y'&&same(x));
@@ -127,7 +134,7 @@ export function compareReadRecord(a,b){
 }
 export function possibleDraftRef(row){
   const s=recordSecrets.get(row);
-  if(!s?.court||!s.cases||row.ocr&&(!(row.ocr.confidence>=85)||row.ocr.low))return null;
+  if(!s?.court||!s.cases||!/^(?:19|20)\d{2}\/\d+ (?:19|20)\d{2}\/\d+$/.test(s.cases)||row.ocr&&(!(row.ocr.confidence>=85)||row.ocr.low))return null;
   const court=s.court.trim();
   if(!/^[\p{L}\d .;()’'\-]{8,100}$/u.test(court)||!/(?:MAHKEMESI|CEZA DAIRESI)$/.test(court)||/BIRAKILMASI|ERTELENMESI|\bCMK\b|TCK/.test(court))return null;
   const [esas,karar]=s.cases.split(' ');
@@ -151,10 +158,38 @@ function afterYears(s,n) {
   const day=Math.min(d,last);
   return {value:[ny,String(m).padStart(2,'0'),String(day).padStart(2,'0')].join('-'),clamped:day!==d};
 }
+// Thresholds are screening prompts, not legal findings. Use the judgment date.
+export function fineAppealScreen(p){
+ const d=p.judgement, amount=parseFineAmount(p.fineAmount), b=p.fineBasis;
+ if(!valid(d))return {level:'review',reason:'Para cezasının hüküm tarihi eksik. Kesinleşme tarihi eşik tarihi değildir.'};
+ if(p.finality&&valid(p.finality)&&d>p.finality)return {level:'review',reason:'Hüküm ve kesinleşme tarihi sırası çelişkili; ilâmı inceleyin.'};
+ if(d<'2004-07-21'||p.fineSpecial==='yes'||p.displayLaw==='765'||(p.first&&p.first<'2005-06-01'&&b==='converted'))
+   return {level:'review',reason:'Eski 765/647, kanun yolu veya yeniden hüküm istisnası: ilâm ve uygulanacak usul ayrıca incelenmeli.'};
+ const threshold=d<'2010-10-07'?(d<'2005-06-01'&&b==='converted'?0:2000):d<'2011-04-14'?0:b==='converted'?0:d<'2024-06-01'?3000:15000;
+ const source=d<'2010-10-07'?'1412 CMUK m.305 ve 5219':d<'2011-04-14'?'AYM E.2006/65, K.2009/114':d<'2016-07-20'?'6217 ve 5320 geçici m.2':d<'2024-06-01'?'CMK m.272/3 ve 7242':'CMK m.272/3 ve 7499';
+ const below=threshold>0&&amount!==null&&amount<=threshold*100;
+ const prompt=threshold>0?source+' · dönemsel '+threshold+' TL eşiği (dâhil). İlâmdaki kanun yolunu doğrulayın.':source+' · bu ceza türü için bu tabloda parasal kesinlik eşiği yok. Başka usul nedeni varsa ayrıca inceleyin.';
+ if(threshold>0&&amount===null)return {level:'review',reason:'Doğrulanmış ceza tutarı eksik. '+prompt};
+ if(p.fineUnappealable==='actual-appeal'||(p.fineUnappealable==='no'&&below)||(p.fineUnappealable==='yes'&&!below))return {level:'review',reason:'Kanun yolu bilgisi ile dönemsel kural çelişkili veya fiilî kanun yolu başvurusu/kararı var. '+prompt};
+ if(p.fineUnappealable==='yes'&&below)return {level:'no',reason:'İlâmdan kanunen kesin olduğu doğrulanan para cezası tekerrüre esas olmaz. '+source+'.'};
+ if(p.fineUnappealable==='no'&&p.fineSpecial==='no')return {level:'continue',reason:prompt};
+ if(p.fineUnappealable==='no')return {level:'review',reason:'Eski usul, yeniden hüküm veya birden fazla yaptırım ihtimalini ilâmdan doğrulayın. '+prompt};
+ return {level:'review',reason:prompt+' Başvuru yapılmamış olması kanunen kesin olduğu anlamına gelmez.'};
+}
+export const natureClass=n=>({intentional:'intentional',possibleIntent:'intentional',negligent:'negligent',consciousNegligence:'negligent',military:'military'})[n]||'';
+export function militaryRegime(code,article,militaryPerson){
+ if(String(code)!=='1632'||militaryPerson!=='yes')return 'review';
+ return [60,62,65,66,67,68,70,79,81,82,85,87,88,89,90,91,97,98,100,101,102,136].includes(Number(article))?'solely-military':'not-verified-solely-military';
+}
+export function drug191NeedsReview(p){
+ return String(p.displayLaw)==='5237'&&/(?:^|\s)191(?:[/,\s]|$)/.test(p.displayArticles||'')&&(!valid(p.judgement)||p.first<'2014-06-28'||p.judgement<'2014-06-28')&&p.adapt191!=='yes';
+}
 export function evaluate(prior,newOffense) {
   const no = reason => ({level:'no',reason});
   const wait = reason => ({level:'review',reason});
-  const yes = (reason,end='')=>({level:'possible',reason,end,secondReview:prior.recStatus==='applied58-6-7'});
+  const marker=prior.recStatus==='applied58-6-7';
+  const documented=prior.predicateDocumented!==false&&(prior.chainVerified==='yes'||prior.predicateDocumented===true);
+  const yes = (reason,end='')=>({level:'possible',reason,end,secondReview:marker&&documented,secondEvidenceMissing:marker&&!documented});
   if (prior.kind!=='C') return no(prior.hagb?'HAGB kaydı tek başına kesin mahkûmiyet değildir.':'Y/T fişi bağımsız mahkûmiyet değildir.');
   if (prior.conflict&&!prior.conflictReviewed)return wait('Aynı fişin çelişkili okumasını ilâmdan çözmeden değerlendirme yapılamaz.');
   if (!prior.confirmed) return wait('Önce ilâm, infaz bilgisi ve varsa Y/T ilişkisini belgeyle doğrulayın.');
@@ -163,17 +198,20 @@ export function evaluate(prior,newOffense) {
   const {first,finality,executed}=prior;
   const next=newOffense.date;
   if (![first,finality,next].every(valid)) return wait('Önceki suç ve kesinleşme ile yeni suç tarihleri gerekli.');
-  if (first<'2005-06-01'||next<'2005-06-01') return wait('Eski kanun ve lehe kanun karşılaştırması gerekir.');
+  if (first<'2005-06-01'||next<'2005-06-01'||prior.displayLaw==='765') return wait('Eski kanun ve lehe kanun karşılaştırması gerekir. İlk suçun 01.06.2005 öncesi olması tek başına engel değildir; çevrilmiş ceza için 647 m.4 ve kanun yolu incelenmeli.');
   if (first>finality || first>=next) return wait('Tarih sırası tutarsız veya aynı gün; kaynak belgeleri kontrol edin.');
   if (next<finality) return no('Yeni fiil, önceki hükmün kesinleşmesinden önce.');
   if (next===finality) return wait('Aynı gün: fiil ve kesinleşme sırası ayrıca doğrulanmalı.');
   if (prior.age==='under18'||newOffense.age==='under18') return no('Suç tarihinde 18 yaşından küçük olma engeli (m.58/5).');
   if (prior.age!=='adult'||newOffense.age!=='adult') return wait('Her iki suç bakımından suç tarihindeki 18 yaş durumu gerekli.');
-  if (prior.regime!=='domestic' || prior.lawVersion!=='current') return wait('Yabancı ilâm istisnaları veya önceki/özel kanun için ayrıca hukuki kontrol.');
-  if (!prior.nature||!newOffense.nature) return wait('Her iki suçun kast/taksir ve askerî niteliği doğrulanmalı.');
-  if ((prior.nature==='military') !== (newOffense.nature==='military')) return no('Sırf askerî suç ile diğer suç arasında tekerrür uygulanmaz (m.58/4).');
-  if (prior.nature==='military'||newOffense.nature==='military') return wait('Sırf askerî suçlar bakımından uzman incelemesi gerekir.');
-  if (prior.nature!==newOffense.nature) return no('Kasıtlı suç ile taksirli suç arasında tekerrür uygulanmaz (m.58/4).');
+  if (prior.regime==='foreign' && prior.foreignCategory==='excluded')return no('Doğrulanan yabancı ilâm, TCK m.58/4’teki suç istisnaları dışında.');
+  if (prior.regime!=='domestic' || prior.lawVersion!=='current') return wait('Yabancı ilâm istisnaları/eşdeğerliği veya önceki/özel kanun için ayrıca hukuki kontrol.');
+  if(drug191NeedsReview(prior))return wait('Eski TCK m.191 ilâmında 6545 değişikliği, geçiş rejimi ve uyarlama ilâmı doğrulanmalı.');
+  const a=natureClass(prior.nature), b=natureClass(newOffense.nature);
+  if (!a||!b) return wait('Her iki suçun kast/taksir ve askerî niteliği doğrulanmalı.');
+  if ((a==='military') !== (b==='military')) return no('Sırf askerî suç ile diğer suç arasında tekerrür uygulanmaz (m.58/4).');
+  if (a==='military'||b==='military') return wait('Sırf askerî suçlar ve AsCK özel rejimi uzman incelemesi gerektirir.');
+  if (a!==b) return no('Kasıtlı suç ile taksirli suç arasında tekerrür uygulanmaz (m.58/4).');
   let n=3;
   if (prior.penalty==='prison') {
     const values=[prior.years,prior.months,prior.days];
@@ -183,9 +221,8 @@ export function evaluate(prior,newOffense) {
     if (y>5||(y===5&&(m>0||d>0))) n=5;
   } else if (prior.penalty==='fine') {
     if(!['direct','converted'].includes(prior.fineBasis))return wait('Adlî para cezası doğrudan mı verildi, hapisten mi çevrildi? Hüküm fıkrasından doğrulayın.');
-    if (prior.fineBasis==='converted'&&prior.fineUnappealable==='yes')return wait('Çevrilen adlî para cezası ve doğrudan kesin ceza işaretleri çelişiyor; hüküm fıkrasını doğrulayın.');
-    if (prior.fineUnappealable==='yes') return no('İlâmdan doğrulanan CMK 272/3 kapsamındaki doğrudan kesin adlî para cezası tekerrüre esas olmaz.');
-    if (prior.fineUnappealable!=='no') return wait('Adlî para cezasının kanun yolu ve CMK 272/3 durumu ilâmla doğrulanmalı; miktardan çıkarım yapılmaz.');
+    const appeal=fineAppealScreen(prior);
+    if(appeal.level!=='continue')return appeal;
   } else return wait('Kesinleşmiş cezanın türü ve özel infaz durumu incelenmeli.');
   if (prior.execution==='not-complete' && prior.executionCheckedOn!==next) return wait('İnfazın tamamlanmadığı bilgisi bu yeni suç tarihi için ayrıca doğrulanmalı.');
   if (prior.execution==='not-complete') return yes('İnfaz yeni suç tarihinde tamamlanmamış olarak doğrulandı. m.58/1 uyarınca infazın tamamlanması şart değil. Nihai değerlendirme yetkili mercie aittir.');
@@ -214,6 +251,7 @@ export function screenNotice(d,act) {
   const candidate=reason=>({level:'possible',reason});
   if (d.kind!=='T'&&d.kind!=='notice') return review('Bu denetim için ayrı bir tâli karar / denetim kaydı gerekir.');
   if (!d.confirmed) return review('Karar türü, kararın usulüne uygun kesinleşmesi, denetim aralığı ve dosyanın durumu belgelerle doğrulanmalı.');
+  if (d.type==='hagb191')return review('TCK 191/8 özel HAGB: CMK 231’in genel yeni suç filtresi uygulanmaz; dosya ve özel erteleme hükümleri ayrı incelenmeli.');
   if (!['hagb','cmk171','tck191','tck51'].includes(d.type)) return review('Tâli kararın türü ve dayanağı belirsiz.');
   if (d.reported==='yes')return review('Daha önce ihbar/inceleme yapılmış. Mükerrer bildirim önerilmez; önceki dosya işlemini ve sonucu kontrol edin.');
   if (d.state==='closed') return review('Düşme, kovuşturmaya yer olmadığı, kaldırma veya önceki ihbar kararı varsa etkisi ve kesinleşmesi ayrıca denetlenmeli.');
@@ -228,12 +266,29 @@ export function screenNotice(d,act) {
     if(d.reported!=='no')return review('Önceki ihbar/inceleme veya ihlal kaydını doğrulayın; mükerrer bildirim önerilmez.');
     return candidate('İlk tekrar ve TCK 191/1 kapsamındaki fiil belgeli aralığa düşüyor. m.191/4-b,c ve 191/5 ihlal yönü yetkili merci tarafından incelenebilir; ayrı soruşturma veya mahkûmiyet sayılmaz.');
   }
-  if (!act.nature||act.nature==='military') return review('Fiilin kasıt/taksir niteliği ayrıca doğrulanmalı.');
-  if (act.nature==='negligent') return no('Doğrulanan fiil taksirli; kasten yeni suç dalı açısından işaretlenmedi. Başka ihlal nedenleri incelenmedi.');
-  if (act.nature!=='intentional') return review('Fiilin niteliği doğrulanmalı.');
+  const nature=natureClass(act.nature);
+  if (!nature||nature==='military') return review('Fiilin kasıt/taksir niteliği ayrıca doğrulanmalı.');
+  if (nature==='negligent') return no('Doğrulanan fiil taksirli; kasten yeni suç dalı açısından işaretlenmedi. Başka ihlal nedenleri incelenmedi.');
+  if (nature!=='intentional') return review('Fiilin niteliği doğrulanmalı.');
   if (act.judgment!=='final') return review('Yeni fiil süre içinde görünüyor; kesinleşmiş mahkûmiyet doğrulanmadan kasten yeni suç nedeniyle ihbar/sonuç önerilmez.');
   if (d.reported!=='no')return review('İlgili fiil bu denetim dosyasında daha önce ihbar veya inceleme konusu olmuş mu?');
   if(d.type==='tck51') return candidate('Doğrulanmış kasten yeni fiil TCK 51 denetim aralığında. İnfaz hâkimliği incelemesine aday; erteleme kendiliğinden kalkmış sayılmaz. Yükümlülükte ısrar dalı ayrıca incelenir.');
   if(d.type==='cmk171')return review('CMK 171 kapsamındaki genel erteleme bakımından doğrulanan kasıtlı fiil süre içinde görünüyor; karar, geçiş hükümleri ve dosya durumu Cumhuriyet savcılığınca ayrıca incelenmeli.');
   return candidate(d.type==='hagb'?'Doğrulanmış kasten yeni fiil denetim aralığında; CMK 231 bakımından ihbar yönü yetkili merci tarafından incelenebilir. Hüküm açıklanmış sayılmaz.':'Doğrulanmış kasten yeni fiil erteleme aralığında; CMK 171 yönünden Cumhuriyet savcılığının incelemesine aday. Kamu davası açılmış sayılmaz.');
+}
+
+// Diagnostics contain no document content or timestamps. No generic metadata input is serialised.
+const diagnosticCodes=['UNREADABLE_LINE','DATE_AMBIGUOUS','C_Y_NO_MATCH','UNKNOWN_FORMAT','UNKNOWN_LAW','OCR_LOW_CONFIDENCE'];
+export function diagnosticSummary(initial={}){
+ const counts=Object.create(null);
+ const add=(code,n=1)=>{
+   if(!diagnosticCodes.includes(code)||!Number.isSafeInteger(n)||n<0)return;
+   counts[code]=Math.min(250,(counts[code]||0)+n);
+ };
+ for(const code of diagnosticCodes)if(Object.hasOwn(initial,code))add(code,initial[code]);
+ return {
+   add,
+   json:()=>JSON.stringify({version:'657-sicil-v3',counts:Object.fromEntries(diagnosticCodes.filter(k=>counts[k]>0).map(k=>[k,counts[k]]))},null,2),
+   clear:()=>{for(const code of diagnosticCodes)delete counts[code]}
+ };
 }
