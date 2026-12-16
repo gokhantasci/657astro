@@ -35,7 +35,8 @@ function hedef(host, yol) {
     if (profil) return { yonlendir: profil, sorguyuKoru: true };
     if (gysKanonikProfilMi(yol)) return yol.endsWith('/') ? app + yol : { yonlendir: yol + '/', sorguyuKoru: true };
     if (/^\/dosyalar\/gys-[^/]+\.pdf$/i.test(yol)) return yol;
-    if (yol.startsWith('/konu/') || yol.startsWith('/soru/') || yol.startsWith('/sinav/')) return app + yol;
+    if (/^\/mulakat\/[a-z0-9-]+$/i.test(yol)) return { yonlendir: yol + '/', sorguyuKoru: true };
+    if (yol.startsWith('/konu/') || yol.startsWith('/soru/') || yol.startsWith('/sinav/') || yol.startsWith('/mulakat/')) return app + yol;
     if (GYS_DIZIN.test(yol)) return app + yol;
   } else {
     if (yol === '/dersler') return { yonlendir: '/dersler/' };

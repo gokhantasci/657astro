@@ -40,6 +40,7 @@ interface Props {
 const { initialTab = 'sinav', activeHref = '/', mulakatUnvanId } = Astro.props;
 const seciliMulakatUnvani = mulakatUnvaniBul(mulakatUnvanId);
 const mulakatKategoriSayilari = new Map(mulakatUnvanlari.map((u) => [u.id, mulakatTestSorulari.filter((s) => soruUnvanlari(s).includes(u.id)).length]));
+const seciliMulakatSoruSayisi = (seciliMulakatUnvani ? (mulakatKategoriSayilari.get(seciliMulakatUnvani.id) ?? 0) : mulakatTestSorulari.length).toLocaleString('tr-TR');
 const mulakatKoku = import.meta.env.DEV ? '/gys-app/mulakat' : '/mulakat';
 // Eski panel adları yeni görünümlere eşlenir.
 const ESKI_PANEL: Record<string, string> = { sinav: 'ana', hatalar: 'tekrar', kitapcik: 'konular' };
@@ -94,7 +95,7 @@ if (initialTab === 'mulakat' && seciliMulakatUnvani) {
 const yolMeta = {
   ana: { yol: '/', title: sayfa.sinav.title },
   performans: { yol: '/performans/', title: sayfa.performans.title },
-  mulakat: { yol: '/mulakat/', title: sayfa.mulakat.title },
+  mulakat: { yol: seciliMulakatUnvani ? `/mulakat/${seciliMulakatUnvani.id}/` : '/mulakat/', title: sayfa.mulakat.title },
   canli: { yol: '/canli-sinav/', title: sayfa.canli.title },
   ekle: { yol: '/studyo/', title: sayfa.ekle.title },
   takvim: { yol: '/ilanlar/', title: sayfa.takvim.title },
@@ -377,6 +378,9 @@ const jsonLd = [
         </div>
       </div>
       <nav class="gys-izgara mul-unvanlar" aria-label="Mülakat ünvan kategorileri">
+        <a class:list={['gys-bag-kart', { 'is-aktif': !seciliMulakatUnvani }]} href={`${mulakatKoku}/`} aria-current={!seciliMulakatUnvani ? 'page' : undefined}>
+          <strong>Tüm mülakat soruları</strong><small>{mulakatSoruSayisi} soru</small>
+        </a>
         {mulakatUnvanlari.map((unvan) => (
           <a class:list={['gys-bag-kart', { 'is-aktif': unvan.id === seciliMulakatUnvani?.id }]} href={`${mulakatKoku}/${unvan.id}/`} aria-current={unvan.id === seciliMulakatUnvani?.id ? 'page' : undefined}>
             <strong>{unvan.ad}</strong><small>{mulakatKategoriSayilari.get(unvan.id)?.toLocaleString('tr-TR')} soru</small>
@@ -396,7 +400,8 @@ const jsonLd = [
       </form>
       <div class="gys-satir">
         <button type="button" class="btn btn--quiet btn--kucuk" data-mul-cek>Üç soruluk mülakat çek</button>
-        <span class="gys-toplam-rozet num" data-mul-sayi>{mulakatSoruSayisi} soru</span>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-mul-deste>Kart destesiyle çalış</button>
+        <span class="gys-toplam-rozet num" data-mul-sayi>{seciliMulakatSoruSayisi} soru</span>
       </div>
       <div data-mul-kart-alan hidden></div>
       <div class="gys-konu-filtre-bar">

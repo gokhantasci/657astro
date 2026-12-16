@@ -78,6 +78,7 @@ export interface Oturum {
   ad: string;
   anahtar: string;
   dugumId: string;
+  mulakatUnvan?: string;
   mod: SinavModu;
   sorular: PaketSoru[];
   /** Soru sırası → verilen cevap ("A", "A,C" ya da süre dolunca ""). Denemede null = boş. */

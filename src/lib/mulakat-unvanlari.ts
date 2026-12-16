@@ -20,6 +20,7 @@ export const mulakatUnvanlari: MulakatUnvani[] = [
   { id: 'sef-merkez', ad: 'Şef (Merkez Teşkilat)', kisaAd: 'Şef (Merkez)', desenler: [/şef.*merkez|merkez teşkilat|personel yönet|iş bölümü/i] },
   { id: 'bilgi-islem-muduru-tasra', ad: 'Bilgi İşlem Müdürü (Taşra)', kisaAd: 'Bilgi İşlem Müdürü', desenler: [/bilgi işlem|bilişim|siber|bilgi güvenli|donanım|yazılım|veri tabanı|elektronik imza|uyap/i] },
   { id: 'sef-bilgi-islem-tasra', ad: 'Şef (Bilgi İşlem) (Taşra)', kisaAd: 'Şef (Bilgi İşlem)', desenler: [/bilgi işlem|bilişim|siber|bilgi güvenli|donanım|yazılım|veri tabanı|elektronik imza|uyap/i] },
+  { id: 'infaz-koruma-memuru', ad: 'İnfaz ve Koruma Memuru (İKM)', kisaAd: 'İKM', desenler: [/infaz.*koruma|ceza.*infaz.*kurum|5275|hükümlü|tutuklu|cezaevi|koğuş|\bcte\b/i] },
 ];
 
 const tumKimlikler = mulakatUnvanlari.map((u) => u.id);

@@ -57,7 +57,7 @@ birebir karşılığıdır:
 |---|---|
 | `/` | `/<app>/` |
 | `/sitemap.xml`, `/robots.txt` | `/<app>/sitemap.xml`, `/<app>/robots.txt` |
-| `/konu/…`, `/soru/…` (gys) | `/<app>/konu/…` ve `/<app>/soru/…` |
+| `/konu/…`, `/soru/…`, `/mulakat/…` (gys) | `/<app>/konu/…`, `/<app>/soru/…` ve `/<app>/mulakat/…` (eğik çizgisiz `/mulakat/<unvan>` → 301 `/mulakat/<unvan>/`) |
 | `/sinav/<unvan>/…` (22 PGM profili) | Sorguyu koruyan 301 ile `/adalet-bakanligi/<gys veya uds>/<teşkilat>/<unvan>/…` |
 | `/adalet-bakanligi/<gys veya uds>/<teşkilat>/<unvan>/…` | `/gys-app/adalet-bakanligi/…` |
 | `/dersler` (onparmak) | 301 → `/dersler/` |

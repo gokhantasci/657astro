@@ -104,6 +104,8 @@ interface TestSecenek {
   mod?: SinavModu;
   /** İstatistiğin yazılacağı kova (varsayılan seçili sınav). */
   anahtar?: string;
+  /** Mülakat ünvanına özgü oturum izi (başka ünvan sayfasına sızmayı engeller). */
+  mulakatUnvan?: string;
 }
 
 const OZEL_STORE_KEY = '657:gys:ozel-sorular';
@@ -978,6 +980,7 @@ async function gysKur(root: HTMLElement) {
       puan: 0,
       yanlislar: [],
       havuz: sonsuzIds,
+      ...(secenek.mulakatUnvan ? { mulakatUnvan: secenek.mulakatUnvan } : {}),
       ...(baslangicParcasi !== undefined && { baslangicParcasi, soruSurumu: agac.havuzSurumu }),
       baslangic: Date.now(),
       guncelleme: Date.now(),
@@ -2024,31 +2027,39 @@ async function gysKur(root: HTMLElement) {
   // Doğru şık sorunun kendi cevabı, yanlış şık başka bir mülakat sorusunun cevabıdır.
   // ===================================================================
   let mulakatHavuz: GysSoru[] | null = null;
-  async function mulakatSorulari(): Promise<GysSoru[]> {
-    if (mulakatHavuz) return mulakatHavuz;
-    const ham = await mulakatKayitlariniAl();
-    const gecerli = ham.filter((x) => x && x.s && x.c && x.c.trim().length >= 1 && !/:$/.test(x.c.trim()));
-    const celdiriciler = mulakatCeldiricileriUret(gecerli, 8);
-    mulakatHavuz = gecerli.map((x, i) => {
-      const dogruCevap = x.c.replace(/\s+/g, ' ').trim();
-      const id = mulakatSoruKimligi(x.id);
-      const soruObj: GysSoru = {
-        id,
-        kanun: 'mulakat',
-        bolum: 'mulakat:genel',
-        seviye: 'orta' as Zorluk,
-        tur: 'mulakat',
-        soru: x.s.trim(),
-        dogru: x.k && x.k.length ? x.k.map((k) => k.replace(/\s+/g, ' ').trim()) : [dogruCevap],
-        yanlis: celdiriciler[i],
-        kaynak: 'Sözlü mülakat soruları',
-        aciklama: dogruCevap,
-        sayfaYolu: new URL(`/${x.id}/`, 'https://657.com.tr').href,
-      };
-      soruMap.set(id, soruObj);
-      return soruObj;
+  let mulakatUnvanHaritasi: Map<string, string[]> | null = null;
+  async function mulakatSorulari(unvanId?: string): Promise<GysSoru[]> {
+    if (!mulakatHavuz) {
+      const ham = await mulakatKayitlariniAl();
+      const gecerli = ham.filter((x) => x && x.s && x.c && x.c.trim().length >= 1 && !/:$/.test(x.c.trim()));
+      const celdiriciler = mulakatCeldiricileriUret(gecerli, 8);
+      mulakatUnvanHaritasi = new Map();
+      mulakatHavuz = gecerli.map((x, i) => {
+        const dogruCevap = x.c.replace(/\s+/g, ' ').trim();
+        const id = mulakatSoruKimligi(x.id);
+        if (Array.isArray(x.u)) mulakatUnvanHaritasi!.set(id, x.u);
+        const soruObj: GysSoru = {
+          id,
+          kanun: 'mulakat',
+          bolum: 'mulakat:genel',
+          seviye: 'orta' as Zorluk,
+          tur: 'mulakat',
+          soru: x.s.trim(),
+          dogru: x.k && x.k.length ? x.k.map((k) => k.replace(/\s+/g, ' ').trim()) : [dogruCevap],
+          yanlis: celdiriciler[i],
+          kaynak: 'Sözlü mülakat soruları',
+          aciklama: dogruCevap,
+          sayfaYolu: new URL(`/${x.id}/`, 'https://657.com.tr').href,
+        };
+        soruMap.set(id, soruObj);
+        return soruObj;
+      });
+    }
+    if (!unvanId) return mulakatHavuz;
+    return mulakatHavuz.filter((s) => {
+      const unvanlar = mulakatUnvanHaritasi?.get(s.id);
+      return !unvanlar || unvanlar.includes(unvanId);
     });
-    return mulakatHavuz;
   }
   async function mulakatBaslat() {
     try {
@@ -2276,6 +2287,28 @@ async function gysKur(root: HTMLElement) {
       if (gorunum === 'performans') performansCiz();
       void genelIstatistikGonder(soruId, bildim);
     },
+    testBaslat: async ({ ids, adet, unvanId, unvanAd }) => {
+      try {
+        const tumu = await mulakatSorulari(unvanId || undefined);
+        const izinli = new Set(ids.map(mulakatSoruKimligi));
+        const secili = tumu.filter((s) => izinli.has(s.id));
+        if (!secili.length) {
+          bilgiGoster('Seçili ünvan ve filtre için 5 şıklı test sorusu bulunamadı.');
+          return;
+        }
+        await testiBaslat({
+          ozelSorular: secili,
+          hedefAdet: adet,
+          ad: unvanAd ? `${unvanAd} mülakat testi` : 'Mülakat 5 şıklı test',
+          tur: 'mulakat',
+          mod: 'klasik',
+          anahtar: MULAKAT_ANAHTARI,
+          mulakatUnvan: unvanId || undefined,
+        });
+      } catch {
+        bilgiGoster('Mülakat soruları yüklenemedi. Bağlantını kontrol edip yeniden dene.');
+      }
+    },
   });
   const canliYukle = canliSinavBagla($('[data-gys-canli-root]'), 'gys');
   window.addEventListener('storage', (event) => {
@@ -2364,20 +2397,24 @@ async function gysKur(root: HTMLElement) {
     await testiBaslat({ dugum: secimDugumu, ad: `${secimAdi(secimDugumu)} testi` });
     basladi = true;
   }
-  if (!basladi && !derinBag && root.dataset.gysInitialTab === 'mulakat' && !location.hash) {
+  if (!basladi && !derinBag && root.dataset.gysInitialTab === 'mulakat' && !root.dataset.mulUnvan && !location.hash) {
     void mulakatBaslat();
     basladi = true;
   }
   // Yenilemeden sonra odak adresindeysek kaldığı çalışmaya döner.
   if (!basladi && !derinBag) {
     const h = location.hash;
+    const aktifMulUnvan = root.dataset.mulUnvan || '';
+    const baskaMulakatOturumu = Boolean(
+      aktifMulUnvan && depo.oturum && (depo.oturum.tur !== 'mulakat' || depo.oturum.mulakatUnvan !== aktifMulUnvan),
+    );
     // Odak kaydı uygulama içinde açılmışsa (history.state yenilemede korunur) önceki kayıt uygulamanın bir
     // görünümüdür: aynı kayıt yeniden kullanılır, geri tuşu oraya döner (kullanıcı isteği 02.12.2026).
     // Doğrudan açılan adreste kök kaydı yazılır; geri tuşu çalışma alanına döner.
     const odakKaydiniHazirla = () => {
       if (!history.state?.gysOdak) history.replaceState(null, '', location.pathname);
     };
-    if ((h === '#soru' || h === '#deneme') && depo.oturum) {
+    if ((h === '#soru' || h === '#deneme') && depo.oturum && !baskaMulakatOturumu) {
       odakKaydiniHazirla();
       basladi = await devamEt();
     } else if (/^#oku-(kart|not|sifre)$/.test(h)) {
