@@ -6,7 +6,8 @@
     "osym": "Ölçme, Seçme ve Yerleştirme Merkezi",
     "meb": "Millî Eğitim Bakanlığı",
     "gsb": "Gençlik ve Spor Bakanlığı",
-    "icisleri": "İçişleri Bakanlığı"
+    "icisleri": "İçişleri Bakanlığı",
+    "sgk": "Sosyal Güvenlik Kurumu Başkanlığı"
   },
   "pgmIlanlari": { "gys": "pgm-gys-2025", "uds": "pgm-uds-2025" },
   "kaynaklar": [
@@ -253,6 +254,18 @@
       "id": "anayasa-2709-m2", "tur": "mevzuat", "izin": "mevzuattan-ozgun-uretim",
       "tarih": "1982-11-09", "yururluk": "1982-11-09",
       "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa"
+    },
+    {
+      "id": "sgk-2026-gys-ilani", "tur": "ilan", "izin": "resmi-baglanti",
+      "tarih": "2026-10-20",
+      "url": "https://sinop.sgk.gov.tr/Download/DownloadFile?d=ea282857-f3e8-4060-9df6-a157e4249e13&f=c9c38fd5-8eaf-42c1-be4f-39eb8854f50e.pdf",
+      "not": "SGK Personel Daire Başkanlığı 20/10/2026 tarihli Görevde Yükselme Sınav Duyurusu (Ek-1..Ek-4: Şef 1.280, Memur 250; 100 soru, 135 dk, 30/09/2026 mevzuat kesimi, yazılı baraj 60, sözlü baraj 70, 2 katı aday)."
+    },
+    {
+      "id": "sgk-2026-gys-gazi-kayit", "tur": "duyuru", "izin": "resmi-baglanti",
+      "tarih": "2026-11-24",
+      "url": "https://www.sgk.gov.tr/Download/DownloadFile?d=2fc9a313-c80f-4a98-8010-42f7020f1e15&f=8b1dc366-356a-4706-93c6-8ff3221cab09.pdf",
+      "not": "SGK Personel Daire Başkanlığı 24/11/2026 duyurusu: GAZİÖDM protokolü, 16/12/2026–29/12/2026 AİS kayıt ve 1.250 TL sınav ücreti, 23/01/2027 Cumartesi 10:15 yazılı sınav. Aday listesi eki kişisel veri içerdiğinden işlenmez."
     }
   ],
   "icraKonuPlani": [
@@ -642,6 +655,103 @@
       "faz": null, "durum": "hazirlikta", "yontem": null, "soru": null, "sureDk": null,
       "baraj": null, "puanlama": null, "adayHedefi": "İçişleri Bakanlığı merkez ve taşra personeli",
       "basvuruSayisi": null, "atamaKontenjani": null, "kaynakIds": ["icisleri-2026-ilan"], "konular": []
+    },
+    {
+      "kurum": "sgk", "tur": "gys", "donem": "2026-2027", "unvan": "sef", "ilanTarihi": "2026-10-20",
+      "kapsamSurumu": "2026-10-20/ilan-ek4", "ad": "SGK görevde yükselme yazılı sınavı · Şef",
+      "faz": null, "durum": "hazirlikta", "yontem": "coktan-secmeli", "soru": 100, "sureDk": 135,
+      "baraj": 60, "puanlama": "100 tam puan üzerinden en az 60 yazılı barajı, sözlüde en az 70; başarı puanı yazılı ve sözlü aritmetik ortalamasıdır. İptal edilen soru puanı diğer sorulara eşit dağıtılır.",
+      "adayHedefi": "SGK Personeli GYS/ÜDS Yönetmeliği ve 20/10/2026 ilanındaki özel şartları taşıyan kurum personeli (aday memur ve sözleşmeliler hariç)",
+      "basvuruSayisi": null, "atamaKontenjani": 1280,
+      "kaynakIds": ["sgk-2026-gys-ilani", "sgk-2026-gys-gazi-kayit"],
+      "sinavTarihi": "2027-01-23", "sinavSaati": "10:15", "mevzuatKesimi": "2026-09-30",
+      "yurutucu": "GAZİÖDM (Gazi Üniversitesi Ölçme ve Değerlendirme Uygulama ve Araştırma Merkezi)",
+      "basvuruTakvimi": { "baslangic": "2026-10-26", "bitis": "2026-11-06", "kanal": "Personel Intra" },
+      "gaziKayitTakvimi": { "baslangic": "2026-12-16", "bitis": "2026-12-29", "ucretTl": 1250, "adres": "https://ais.gazi.edu.tr/" },
+      "sinavGirisBelgesiTarihi": "2027-01-18",
+      "sinavMerkezleri": ["Ankara", "Antalya", "Adana", "İstanbul Avrupa", "İstanbul Anadolu", "Bursa", "İzmir", "Diyarbakır", "Samsun", "Erzurum", "Trabzon"],
+      "sozlu": { "yurutucu": "Sosyal Güvenlik Kurumu Başkanlığı", "cagriKati": 2, "cagriSiniri": 2560, "baraj": 70, "esitPuanDahil": true },
+      "ayriSinavNotu": "Kurum içi SGK Görevde Yükselme Sınavı, 2026 SGK Müfettiş Yardımcılığı Giriş Sınavından tamamen ayrıdır; konu, kota veya aday kapsamı aktarılmaz.",
+      "yayinKapisi": "Operatör ve bağımsız denetçi (Dot) kabulüne dek kamusal yeni sınav aktivasyonu yok; doğrulanmış havuz kapsam iddiası üretilmez.",
+      "bilinmeyenler": ["Toplam kesin aday sayısı (Ek-1 aday listesi kişisel veri içerdiğinden işlenmez)", "Sınav soru kitapçığı şık sayısı ve yanlış-doğru götürme kuralı (ilanda belirtilmemiştir)"],
+      "ortakHavuzKesisimi": ["anayasa", "inkilap", "resmi-yazisma", "657", "4483", "5018", "4982", "6331", "6698", "7201"],
+      "acikBosluklar": ["6183", "4734", "5510-ve-diger", "3201", "2925", "5434", "4cbk-5502", "4857", "4447", "genel-kultur"],
+      "konular": [
+        {
+          "id": "sgk-sef-genel", "ad": "Genel Konular (%30)", "kota": 30,
+          "alt": [
+            { "id": "anayasa", "ad": "T.C. Anayasası", "kota": 2 },
+            { "id": "inkilap", "ad": "Atatürk ilkeleri ve inkılâp tarihi", "kota": 2 },
+            { "id": "resmi-yazisma", "ad": "Resmî yazışma kuralları", "kota": 3 },
+            { "id": "genel-kultur", "ad": "Genel kültür", "kota": 2 },
+            { "id": "657", "ad": "657 sayılı Devlet Memurları Kanunu", "kota": 5 },
+            { "id": "4483", "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun", "kota": 1 },
+            { "id": "5018", "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu", "kota": 3 },
+            { "id": "6183", "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun", "kota": 4 },
+            { "id": "4982", "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu", "kota": 1 },
+            { "id": "4734", "ad": "4734 sayılı Kamu İhale Kanunu", "kota": 2 },
+            { "id": "6331", "ad": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu", "kota": 2 },
+            { "id": "6698", "ad": "6698 sayılı Kişisel Verilerin Korunması Kanunu", "kota": 2 },
+            { "id": "7201", "ad": "7201 sayılı Tebligat Kanunu", "kota": 1 }
+          ]
+        },
+        {
+          "id": "sgk-sef-alan", "ad": "Kurumun Görev Alanına Giren Konular (%70)", "kota": 70,
+          "alt": [
+            { "id": "5510-ve-diger", "ad": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu ve ilgili diğer mevzuat (Yönetmelik, Tebliğ, Genelgeler)", "kota": 47 },
+            { "id": "3201", "ad": "3201 sayılı Yurt Dışında Geçen Sürelerin Sosyal Güvenlikleri Bakımından Değerlendirilmesi Hakkında Kanun", "kota": 3 },
+            { "id": "2925", "ad": "2925 sayılı Tarım İşçileri Sosyal Sigortalar Kanunu (yürürlükteki hükümler)", "kota": 2 },
+            { "id": "5434", "ad": "5434 sayılı T.C. Emekli Sandığı Kanunu (yürürlükteki hükümler)", "kota": 5 },
+            { "id": "4cbk-5502", "ad": "4 sayılı CBK Otuzuncu Bölüm ve 5502 sayılı SGK Kanunu", "kota": 7 },
+            { "id": "4857", "ad": "4857 sayılı İş Kanunu", "kota": 4 },
+            { "id": "4447", "ad": "4447 sayılı İşsizlik Sigortası Kanunu", "kota": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "kurum": "sgk", "tur": "gys", "donem": "2026-2027", "unvan": "memur", "ilanTarihi": "2026-10-20",
+      "kapsamSurumu": "2026-10-20/ilan-ek4", "ad": "SGK görevde yükselme yazılı sınavı · Memur",
+      "faz": null, "durum": "hazirlikta", "yontem": "coktan-secmeli", "soru": 100, "sureDk": 135,
+      "baraj": 60, "puanlama": "100 tam puan üzerinden en az 60 yazılı barajı, sözlüde en az 70; başarı puanı yazılı ve sözlü aritmetik ortalamasıdır. İptal edilen soru puanı diğer sorulara eşit dağıtılır.",
+      "adayHedefi": "SGK Personeli GYS/ÜDS Yönetmeliği ve 20/10/2026 ilanındaki özel şartları taşıyan kurum personeli (en az lise mezunu ve kurumda en az 1 yıl hizmet)",
+      "basvuruSayisi": null, "atamaKontenjani": 250,
+      "kaynakIds": ["sgk-2026-gys-ilani", "sgk-2026-gys-gazi-kayit"],
+      "sinavTarihi": "2027-01-23", "sinavSaati": "10:15", "mevzuatKesimi": "2026-09-30",
+      "yurutucu": "GAZİÖDM (Gazi Üniversitesi Ölçme ve Değerlendirme Uygulama ve Araştırma Merkezi)",
+      "basvuruTakvimi": { "baslangic": "2026-10-26", "bitis": "2026-11-06", "kanal": "Personel Intra" },
+      "gaziKayitTakvimi": { "baslangic": "2026-12-16", "bitis": "2026-12-29", "ucretTl": 1250, "adres": "https://ais.gazi.edu.tr/" },
+      "sinavGirisBelgesiTarihi": "2027-01-18",
+      "sinavMerkezleri": ["Ankara", "Antalya", "Adana", "İstanbul Avrupa", "İstanbul Anadolu", "Bursa", "İzmir", "Diyarbakır", "Samsun", "Erzurum", "Trabzon"],
+      "sozlu": { "yurutucu": "Sosyal Güvenlik Kurumu Başkanlığı", "cagriKati": 2, "cagriSiniri": 500, "baraj": 70, "esitPuanDahil": true },
+      "ayriSinavNotu": "Kurum içi SGK Görevde Yükselme Sınavı, 2026 SGK Müfettiş Yardımcılığı Giriş Sınavından tamamen ayrıdır; konu, kota veya aday kapsamı aktarılmaz.",
+      "yayinKapisi": "Operatör ve bağımsız denetçi (Dot) kabulüne dek kamusal yeni sınav aktivasyonu yok; doğrulanmış havuz kapsam iddiası üretilmez.",
+      "bilinmeyenler": ["Toplam kesin aday sayısı (Ek-1 aday listesi kişisel veri içerdiğinden işlenmez)", "Sınav soru kitapçığı şık sayısı ve yanlış-doğru götürme kuralı (ilanda belirtilmemiştir)"],
+      "ortakHavuzKesisimi": ["anayasa", "inkilap", "resmi-yazisma", "657", "4483", "4982", "6331"],
+      "acikBosluklar": ["5510-ve-diger", "4cbk-5502", "4857", "genel-kultur"],
+      "konular": [
+        {
+          "id": "sgk-memur-genel", "ad": "Genel Konular (%30)", "kota": 30,
+          "alt": [
+            { "id": "anayasa", "ad": "T.C. Anayasası", "kota": 5 },
+            { "id": "inkilap", "ad": "Atatürk ilkeleri ve inkılâp tarihi", "kota": 3 },
+            { "id": "resmi-yazisma", "ad": "Resmî yazışma kuralları", "kota": 5 },
+            { "id": "genel-kultur", "ad": "Genel kültür", "kota": 3 },
+            { "id": "657", "ad": "657 sayılı Devlet Memurları Kanunu", "kota": 5 },
+            { "id": "4483", "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun", "kota": 3 },
+            { "id": "4982", "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu", "kota": 3 },
+            { "id": "6331", "ad": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu", "kota": 3 }
+          ]
+        },
+        {
+          "id": "sgk-memur-alan", "ad": "Kurumun Görev Alanına Giren Konular (%70)", "kota": 70,
+          "alt": [
+            { "id": "5510-ve-diger", "ad": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu ve ilgili diğer mevzuat (Yönetmelik, Tebliğ, Genelgeler)", "kota": 55 },
+            { "id": "4cbk-5502", "ad": "4 sayılı CBK Otuzuncu Bölüm ve 5502 sayılı SGK Kanunu", "kota": 10 },
+            { "id": "4857", "ad": "4857 sayılı İş Kanunu", "kota": 5 }
+          ]
+        }
+      ]
     }
   ],
   "ortakSorular": [

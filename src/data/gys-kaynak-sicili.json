@@ -51,6 +51,12 @@
       "id": "openstax", "ad": "OpenStax", "tur": "egitim", "karar": "metadata-only",
       "erisim": { "durum": "kismi", "soru": "bilinmiyor", "cevap": "bilinmiyor", "kontrol": "2026-12-15", "not": "Yalnız lisans açıklaması incelendi. Her kitabın ve ek kaynağın koşulu ayrıca değerlendirilmeli." },
       "kanit": "https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks", "hakGerekcesi": "Kitaplara göre lisans değişebilir. CC BY-NC-SA gibi farklı lisansları veya site genelini otomatik izin olarak kabul etme."
+    },
+    {
+      "id": "sgk", "ad": "Sosyal Güvenlik Kurumu Başkanlığı", "tur": "ilan", "karar": "metadata-only",
+      "erisim": { "durum": "kamusal", "soru": "hayir", "cevap": "hayir", "kontrol": "2026-12-16", "not": "20/10/2026 tarihli Görevde Yükselme Sınav Duyurusu (Ek-1..Ek-4) ve 24/11/2026 GAZİÖDM kayıt duyurusu; aday listesi eki kişisel veri içerdiğinden işlenmez." },
+      "kanit": "https://www.sgk.gov.tr/Download/DownloadFile?d=2fc9a313-c80f-4a98-8010-42f7020f1e15&f=8b1dc366-356a-4706-93c6-8ff3221cab09.pdf",
+      "hakGerekcesi": "Yalnız resmî duyuru, takvim ve Ek-3/Ek-4 konu-kota kapsamı referans alınır; operatör ve bağımsız denetçi kabulüne dek kamusal yeni sınav aktivasyonu yapılmaz."
     }
   ]
 }
