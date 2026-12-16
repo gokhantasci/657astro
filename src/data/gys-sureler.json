@@ -187,11 +187,12 @@
     "konu": "Yabancı ülkedeki Türk vatandaşına konsolosluk/elçilik tebligatı",
     "sure": "30",
     "birim": "Gün",
-    "baslangic": "Bildirimin o ülke mevzuatına göre muhataba tebliğ edildiğinin belgelendirildiği tarihten itibaren",
-    "istisna": "30 gün içinde başvurulmazsa 30. günün bitiminde; başvurup evrakı almaktan kaçınılırsa düzenlenen tutanak tarihinde tebliğ yapılmış sayılır.",
+    "baslangic": "Bildirimin o ülkenin mevzuatına göre muhataba tebliğ edildiği tarihten itibaren (tebliğin belgelendirilmesi koşuluyla)",
+    "istisna": "Bildirimin tebliğ edildiği belgelendirildiğinde süre, belgelendirme tarihinden değil bildirimin tebliğ tarihinden başlar (ör. 1 Aralık tebliğ, 5 Aralık belgelendirme ise 30 gün 1 Aralık’tan işler) ve 30. günün bitiminde tebliğ yapılmış sayılır. Başvurup almaktan kaçınılırsa tutanak tarihinde tebliğ yapılmış sayılır (7201 m.25/a, Yönetmelik m.43/4).",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20",
-    "guven": 90
+    "surum": "2026-12-16",
+    "guven": 98,
+    "kaynak": "7201 s.K. m.25/a (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3); Tebligat Yönetmeliği m.43/4 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15828&MevzuatTur=7&MevzuatTertip=5)"
   },
   {
     "id": "sur-7201-31",
@@ -5468,6 +5469,58 @@
     "istisna": "m.104/F GÜNLÜK çalışma süresinin yarısıdır (1. doğum 2 ay, 2. doğum 4 ay, sonraki 6 ay; çoğul +1 ay, engelli 12 ay; çocuğun hayatta olması ve istek şartıyla). Ek m.43 HAFTALIK çalışma süresinin yarısıdır (mali haklar ve derece/kademe süreleri yarım). Her ikisinde de ayrıca süt izni verilmez.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-05-01",
+    "guven": 98
+  },
+  {
+    "id": "sur-7201-35-son",
+    "bolumler": [
+      "7201:ozel",
+      "7201:usul"
+    ],
+    "kanun": "7201",
+    "madde": "7201 s.K. m.35/son",
+    "konu": "Yurt dışı adresini değiştirmeyi bildirmeyen Türk vatandaşına eski yurt dışı adresinde tebligat",
+    "sure": "30",
+    "birim": "Gün",
+    "baslangic": "Elçilik veya konsoloslukça m.25/a’ya göre önceki yurt dışı adresine gönderilen bildirimin adrese ulaştığının belgelendiği tarihten itibaren",
+    "istisna": "m.25/a genel kuralından farklı başlangıç taşır: daha önce yurt dışındaki adresine tebligat yapılmış Türk vatandaşı adres değişikliğini bildirmez ve AKS’de yerleşim yeri tespit edilemezse, eski yurt dışı adresine gönderilen bildirimin adrese ulaştığının belgelendiği tarihten itibaren 30 gün sonra tebligat yapılmış sayılır.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "7201 s.K. m.35/son (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3)",
+    "surum": "2026-12-16",
+    "guven": 98
+  },
+  {
+    "id": "sur-tebligat-yon-33-saklama",
+    "bolumler": [
+      "7201:usul"
+    ],
+    "kanun": "7201",
+    "madde": "Tebligat Yönetmeliği m.33/1 (m.29/2 ve m.31)",
+    "konu": "Muhtar, ihtiyar heyeti üyesi veya kolluğa teslim edilen tebliğ evrakını saklama süresi",
+    "sure": "3",
+    "birim": "Ay",
+    "baslangic": "Tebliğ evrakının m.29/2 veya m.31 uyarınca teslim edildiği tarihten itibaren",
+    "istisna": "Tebliğ evrakının belirli bir süre içermesi durumunda, evrak içerdiği sürenin bitiminden itibaren 3 ay daha saklanır. Bu süre 7201 Kanun m.33’te değil, Tebligat Yönetmeliği m.33/1’de düzenlenmiştir.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15828&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik m.33/1, m.29/2, m.31 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15828&MevzuatTur=7&MevzuatTertip=5)",
+    "surum": "2026-12-16",
+    "guven": 98
+  },
+  {
+    "id": "sur-tebligat-yon-33-ihbarname",
+    "bolumler": [
+      "7201:usul"
+    ],
+    "kanun": "7201",
+    "madde": "Tebligat Yönetmeliği m.33/2 (m.29 ve m.31)",
+    "konu": "Kapıya yapıştırılan tebligat ihbarnamesinin kapıda kalma süresi",
+    "sure": "10",
+    "birim": "Gün",
+    "baslangic": "İhbarnamenin gösterilen adresin kapısına yapıştırıldığı tarihten itibaren",
+    "istisna": "Yönetmelik m.29 ve m.31 gereğince kapıya yapıştırılan ihbarname 10 gün süreyle kapıda kalır. Evrakın teslim edildiği makamca saklanma süresi (3 ay) ile karıştırılmamalıdır.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15828&MevzuatTur=7&MevzuatTertip=5",
+    "kaynak": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik m.33/2, m.29, m.31 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15828&MevzuatTur=7&MevzuatTertip=5)",
+    "surum": "2026-12-16",
     "guven": 98
   }
 ]

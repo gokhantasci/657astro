@@ -368,6 +368,82 @@ class OneriTest(unittest.TestCase):
             result = self.client.get(endpoint).json
             self.assertEqual((result['bugun'], result['toplamCozum']), ({'t7201-02': 1}, 2))
 
+    def test_gys_yearly_and_alltime_stats_with_istanbul_year_boundary(self):
+        import sqlite3
+        from contextlib import closing
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            instant = datetime(2025, 12, 31, 20, 59, tzinfo=timezone.utc)
+
+            @classmethod
+            def now(cls, tz):
+                return cls.instant.astimezone(tz)
+
+        headers = {'Origin': 'http://127.0.0.1:4321'}
+        # 60 geçmiş yıl cevabı (36 doğru, 24 yanlış) doğrudan önceki yıl kayıtları + 5 önceki yıl TSİ 23:59 + 2 yeni yıl TSİ 00:00 ayrımı
+        with closing(sqlite3.connect(self.config['DATABASE'])) as conn, conn:
+            conn.execute('INSERT INTO gys_soru_stats VALUES (?, ?, ?, ?)', ('t7201-01', 60, 36, 24))
+            conn.execute('INSERT INTO gys_soru_gunluk (gun, soru_id, cozum, dogru) VALUES (?, ?, ?, ?)', ('2025-11-15', 't7201-01', 60, 36))
+
+        with patch('gys_metrics.datetime', Clock), patch('app.datetime', Clock):
+            # 2026 yılına geçiş (2025-12-31T21:00Z = 2026-01-01T00:00+03:00 Europe/Istanbul)
+            Clock.instant = datetime(2025, 12, 31, 21, 0, tzinfo=timezone.utc)
+            for idx, ok in enumerate([True, True, True, True, False]):
+                res = self.client.post(
+                    '/api/gys/soru',
+                    json=dict(istekId=str(uuid.uuid4()), soruId='t7201-01' if idx < 4 else 't7201-02', dogru=ok, surum='a1b2c3d4e5f6'),
+                    headers=headers,
+                )
+                self.assertEqual(res.status_code, 200)
+
+            ps = self.client.get('/api/platform-sayac').json['gys']
+            self.assertEqual(ps['yil'], 2026)
+            self.assertEqual(ps['buYil'], 5)
+            self.assertEqual(ps['buYilDogru'], 4)
+            self.assertEqual(ps['buYilOran'], 80.0)
+            self.assertEqual(ps['toplam'], 65)
+            self.assertEqual(ps['toplamDogru'], 40)
+            self.assertEqual(ps['toplamOran'], round(40 * 100.0 / 65, 1))
+
+            soru_resp = self.client.get('/api/gys/soru').json
+            self.assertEqual(soru_resp['yil'], 2026)
+            self.assertEqual(soru_resp['saatDilimi'], 'Europe/Istanbul')
+            self.assertEqual(soru_resp['buYilToplamCozum'], 5)
+            self.assertEqual(soru_resp['toplamCozum'], 65)
+            self.assertEqual(soru_resp['buYilSorular']['t7201-01']['cozum'], 4)
+            self.assertEqual(soru_resp['buYilSorular']['t7201-01']['dogru'], 4)
+            self.assertEqual(soru_resp['buYilSorular']['t7201-02']['cozum'], 1)
+            self.assertEqual(soru_resp['buYilSorular']['t7201-02']['dogru'], 0)
+
+    def test_gys_utc_vs_istanbul_year_boundary_5_prev_2_curr(self):
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            instant = datetime(2025, 12, 31, 20, 55, tzinfo=timezone.utc)
+
+            @classmethod
+            def now(cls, tz):
+                return cls.instant.astimezone(tz)
+
+        headers = {'Origin': 'http://127.0.0.1:4321'}
+        with patch('gys_metrics.datetime', Clock), patch('app.datetime', Clock):
+            for _ in range(5):
+                self.assertEqual(
+                    self.client.post('/api/gys/soru', json=dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=True, surum='a1b2c3d4e5f6'), headers=headers).status_code,
+                    200,
+                )
+            # UTC hâlâ 2025-12-31 21:05 iken Europe/Istanbul 2026-01-01 00:05
+            Clock.instant = datetime(2025, 12, 31, 21, 5, tzinfo=timezone.utc)
+            for ok in (True, False):
+                self.assertEqual(
+                    self.client.post('/api/gys/soru', json=dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=ok, surum='a1b2c3d4e5f6'), headers=headers).status_code,
+                    200,
+                )
+            ps = self.client.get('/api/platform-sayac').json['gys']
+            self.assertEqual((ps['yil'], ps['buYil'], ps['buYilDogru'], ps['buYilOran'], ps['toplam'], ps['toplamDogru']),
+                             (2026, 2, 1, 50.0, 7, 6))
+
     def test_gys_option_stats_count_first_answers_by_option_text(self):
         endpoint='/api/gys/sik';headers={'Origin':'http://127.0.0.1:4321'}
         empty=self.client.get(endpoint,query_string={'soruId':'t7201-01'}).json

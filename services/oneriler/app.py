@@ -329,8 +329,22 @@ def create_app(overrides=None):
                     'toplam': int(row[4] or 0),
                 }
             gys = ozet('gys_soru_gunluk', 'gun', 'cozum')
-            gys_toplam_stat = conn.execute('SELECT COALESCE(SUM(cozum), 0) FROM gys_soru_stats').fetchone()[0]
-            gys['toplam'] = max(gys['toplam'], int(gys_toplam_stat or 0))
+            gys_yil_dogru = int(conn.execute(
+                'SELECT COALESCE(SUM(dogru), 0) FROM gys_soru_gunluk WHERE gun >= ?',
+                (year_start,),
+            ).fetchone()[0] or 0)
+            gys_stat_row = conn.execute(
+                'SELECT COALESCE(SUM(cozum), 0), COALESCE(SUM(dogru), 0) FROM gys_soru_stats'
+            ).fetchone()
+            gys_toplam_stat = int(gys_stat_row[0] or 0)
+            gys_toplam_dogru = int(gys_stat_row[1] or 0)
+            gys['toplam'] = max(gys['toplam'], gys_toplam_stat)
+            gys['buYilDogru'] = min(gys['buYil'], gys_yil_dogru)
+            gys['buYilOran'] = round(gys['buYilDogru'] * 100.0 / gys['buYil'], 1) if gys['buYil'] > 0 else None
+            gys['toplamDogru'] = min(gys['toplam'], max(gys_toplam_dogru, gys['buYilDogru']))
+            gys['toplamOran'] = round(gys['toplamDogru'] * 100.0 / gys['toplam'], 1) if gys['toplam'] > 0 else None
+            gys['yil'] = today.year
+            gys['saatDilimi'] = 'Europe/Istanbul'
             onparmak = ozet('klavye_daily', 'day', 'yazim')
             onparmak_rows = conn.execute(
                 'SELECT day, COALESCE(SUM(yazim), 0) FROM klavye_daily WHERE day >= ? GROUP BY day ORDER BY day',

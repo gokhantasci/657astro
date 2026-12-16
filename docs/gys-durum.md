@@ -7,11 +7,11 @@ Son üretim: 2026-12-16
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37137**
-- Benzersiz etkin soru kimliği: **18226**
-- Aktif (`pasif` değil): **18226**
-- Pasif (karantina/bekleyen dâhil): **18911**
+- Benzersiz etkin soru kimliği: **18227**
+- Aktif (`pasif` değil): **18227**
+- Pasif (karantina/bekleyen dâhil): **18910**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18226 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18227 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -26,7 +26,7 @@ Son üretim: 2026-12-16
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 150 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
-| `tebligat-yonetmeligi-kaynak-incelemede` | 142 |
+| `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
 | `sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 64 |
 | `sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor` | 46 |
@@ -112,7 +112,7 @@ Son üretim: 2026-12-16
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1695 | 207 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
-| `gys-sorular-eh-tebligat.json` | 201 | 95 | 106 | 0 |
+| `gys-sorular-eh-tebligat.json` | 201 | 96 | 105 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
 | `gys-sorular-eh-yargi.json` | 2531 | 2249 | 282 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |

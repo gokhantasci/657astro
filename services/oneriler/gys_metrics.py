@@ -75,6 +75,7 @@ def register_gys_metrics(app, db, limited, admin):
                 gun TEXT NOT NULL,
                 soru_id TEXT NOT NULL,
                 cozum INTEGER NOT NULL,
+                dogru INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (gun, soru_id)
             );
             CREATE TABLE IF NOT EXISTS gys_community_questions(
@@ -120,6 +121,9 @@ def register_gys_metrics(app, db, limited, admin):
                 created REAL NOT NULL
             );"""
         )
+        cols = {r[1] for r in conn.execute('PRAGMA table_info(gys_soru_gunluk)').fetchall()}
+        if 'dogru' not in cols:
+            conn.execute('ALTER TABLE gys_soru_gunluk ADD COLUMN dogru INTEGER NOT NULL DEFAULT 0')
         if conn.execute("INSERT OR IGNORE INTO gys_schema_migrations VALUES ('editoryal-onay-v1')").rowcount:
             # Önceki otomatik kararları editörün yeniden incelemesine sun.
             conn.execute("UPDATE gys_community_questions SET durum='bekliyor' WHERE durum IN ('onayli','reddedildi')")
@@ -172,9 +176,11 @@ def register_gys_metrics(app, db, limited, admin):
                         (soru_id, 1 if dogru else 0, 0 if dogru else 1),
                     )
                     conn.execute(
-                        """INSERT INTO gys_soru_gunluk VALUES (?, ?, 1)
-                           ON CONFLICT(gun, soru_id) DO UPDATE SET cozum = cozum + 1""",
-                        (gun, soru_id),
+                        """INSERT INTO gys_soru_gunluk (gun, soru_id, cozum, dogru) VALUES (?, ?, 1, ?)
+                           ON CONFLICT(gun, soru_id) DO UPDATE SET
+                             cozum = cozum + 1,
+                             dogru = dogru + excluded.dogru""",
+                        (gun, soru_id, 1 if dogru else 0),
                     )
                     conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
                                  ((bugun - timedelta(days=400)).isoformat(),))
@@ -198,8 +204,33 @@ def register_gys_metrics(app, db, limited, admin):
                 for r in rows
             }
             gunluk = conn.execute('SELECT soru_id, cozum FROM gys_soru_gunluk WHERE gun = ?', (gun,))
-            return jsonify(sorular=sorular, toplamCozum=sum(r['cozum'] for r in rows),
-                           gun=gun, bugun={r['soru_id']: r['cozum'] for r in gunluk})
+            yil_basi = bugun.replace(month=1, day=1).isoformat()
+            yil_rows = conn.execute(
+                'SELECT soru_id, COALESCE(SUM(cozum), 0) AS cozum, COALESCE(SUM(dogru), 0) AS dogru '
+                'FROM gys_soru_gunluk WHERE gun >= ? GROUP BY soru_id',
+                (yil_basi,),
+            ).fetchall()
+            bu_yil_sorular = {
+                r['soru_id']: {
+                    'cozum': int(r['cozum'] or 0),
+                    'dogru': int(r['dogru'] or 0),
+                    'yanlis': max(0, int(r['cozum'] or 0) - int(r['dogru'] or 0)),
+                    'oran': round(int(r['dogru'] or 0) * 100.0 / int(r['cozum']), 1) if int(r['cozum'] or 0) > 0 else None,
+                }
+                for r in yil_rows
+                if int(r['cozum'] or 0) > 0
+            }
+            return jsonify(
+                sorular=sorular,
+                buYilSorular=bu_yil_sorular,
+                toplamCozum=sum(r['cozum'] for r in rows),
+                buYilToplamCozum=sum(v['cozum'] for v in bu_yil_sorular.values()),
+                gun=gun,
+                yil=bugun.year,
+                buYilBaslangic=yil_basi,
+                saatDilimi='Europe/Istanbul',
+                bugun={r['soru_id']: r['cozum'] for r in gunluk},
+            )
 
     # Şık bazlı topluluk dağılımı. Şıklar her gösterimde havuzdan yeniden üretildiği için harf değil şık metninin
     # kimliği (istemcide FNV-1a) sayılır. İstemci her soru için yalnız bu tarayıcıdan verilen ilk cevabı gönderir;

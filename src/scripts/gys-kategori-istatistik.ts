@@ -1,4 +1,9 @@
 import type { HataKaydi, SoruKisiselIstatistik } from '../lib/gys-motor';
+import {
+  kategoriToplulukOzetiHesapla,
+  type PlatformGysSayac,
+  type ToplulukSoruVeri,
+} from '../lib/gys-topluluk-istatistik';
 
 const DEPO_KEY = '657:gys:v2';
 const V1_STORE_KEY = '657:gys:durum';
@@ -18,21 +23,6 @@ interface V2SinavVerisi {
 interface V2Depo {
   surum?: number;
   sinavlar?: Record<string, V2SinavVerisi>;
-}
-
-interface ToplulukSoruVeri {
-  cozum: number;
-  dogru: number;
-  yanlis: number;
-  oran?: number | null;
-}
-
-interface PlatformGysSayac {
-  bugun: number;
-  buHafta: number;
-  buAy: number;
-  buYil: number;
-  toplam: number;
 }
 
 const fmt = (n: number) => (Number.isFinite(n) ? n.toLocaleString('tr-TR') : '0');
@@ -125,9 +115,12 @@ function kategoriOzetiHesapla(
     }
     const g = genelSorular?.[id];
     if (g && g.cozum > 0) {
-      tCozum += Number(g.cozum) || 0;
-      tDogru += Number(g.dogru) || 0;
-      tYanlis += Number(g.yanlis) || 0;
+      const c = Number(g.cozum) || 0;
+      const d = Math.min(c, Math.max(0, Number(g.dogru) || 0));
+      const y = g.yanlis !== undefined ? Math.max(0, Number(g.yanlis) || 0) : Math.max(0, c - d);
+      tCozum += c;
+      tDogru += d;
+      tYanlis += y;
     }
   }
 
@@ -237,43 +230,41 @@ async function kategoriIstatistikleriniYukle() {
     }),
     fetch(GYS_SORU_API, { cache: 'no-store', signal: AbortSignal.timeout(6000) }).then(async (r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return (await r.json()) as { sorular?: Record<string, ToplulukSoruVeri> };
+      return (await r.json()) as {
+        sorular?: Record<string, ToplulukSoruVeri>;
+        buYilSorular?: Record<string, ToplulukSoruVeri>;
+        yil?: number;
+      };
     }),
   ]);
 
   const elYil = kok.querySelector<HTMLElement>('[data-gki-t-yil]');
   const elKategori = kok.querySelector<HTMLElement>('[data-gki-t-kategori]');
   const elDonem = kok.querySelector<HTMLElement>('[data-gki-t-donem]');
-  let herhangiBasarili = false;
 
-  if (sayacSonuc.status === 'fulfilled' && sayacSonuc.value?.gys) {
-    herhangiBasarili = true;
-    const gys = sayacSonuc.value.gys;
-    if (elYil) elYil.textContent = `${fmt(gys.buYil)} bu yıl`;
-    if (elDonem) {
-      elDonem.textContent = `Bugün ${fmt(gys.bugun)} · Hafta ${fmt(gys.buHafta)} · Ay ${fmt(gys.buAy)} · Toplam ${fmt(gys.toplam)}`;
-    }
-  } else if (elYil) {
-    elYil.textContent = 'Yerel takip aktif';
-  }
+  const platformYuklendi = sayacSonuc.status === 'fulfilled' && Boolean(sayacSonuc.value?.gys);
+  const soruYuklendi =
+    soruSonuc.status === 'fulfilled' && Boolean(soruSonuc.value?.sorular && typeof soruSonuc.value.sorular === 'object');
 
-  if (soruSonuc.status === 'fulfilled' && soruSonuc.value?.sorular && typeof soruSonuc.value.sorular === 'object') {
-    herhangiBasarili = true;
+  if (soruYuklendi) {
     sonGenelSorular = soruSonuc.value.sorular;
     const guncelDurum = yerelDurumOku(depoAnahtari);
-    const ozet = kategoriOzetiHesapla(soruIds, guncelDurum, sonGenelSorular);
-    if (elKategori) {
-      elKategori.textContent =
-        ozet.tCozum > 0
-          ? `Bu kategoride ${fmt(ozet.tCozum)} çözüm · %${ozet.tOran} doğru`
-          : 'Bu kategoride henüz topluluk verisi yok';
-    }
     altKartlariCiz(guncelDurum, sonGenelSorular);
-  } else if (elKategori) {
-    elKategori.textContent = herhangiBasarili
-      ? 'Kategori bazlı topluluk verisi alınamadı'
-      : 'Canlı topluluk istatistiği şu an alınamadı.';
   }
+
+  const ozet = kategoriToplulukOzetiHesapla({
+    soruIds,
+    soruYuklendi,
+    tumZamanlarSorular: soruYuklendi ? soruSonuc.value.sorular : null,
+    buYilSorular: soruYuklendi ? soruSonuc.value.buYilSorular : null,
+    platformYuklendi,
+    platformGys: platformYuklendi ? sayacSonuc.value.gys : null,
+    yil: soruYuklendi ? soruSonuc.value.yil : platformYuklendi ? sayacSonuc.value.gys?.yil : undefined,
+  });
+
+  if (elKategori) elKategori.textContent = ozet.kategoriMetni;
+  if (elYil) elYil.textContent = ozet.yillikMetni;
+  if (elDonem) elDonem.textContent = ozet.platformMetni;
 }
 
 if (typeof window !== 'undefined' && document.querySelector('[data-gys-kat-ist]')) {

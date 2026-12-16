@@ -751,14 +751,14 @@
       "7201:genel"
     ],
     "kanun": "7201",
-    "baslik": "Aynı Konutta Oturanlara ve İşyerinde Tebliğ Usulü",
-    "ipucu": "Konutta: Aynı çatı altında oturan/hizmetçi · İşyerinde: Daimi memur",
-    "acilim": "Muhatap adresinde bulunmazsa tebliğ aynı konutta oturan kişiye veya hizmetçiye yapılır (m.16). İşyerindeyse yerine daimi memur veya müstahdeme verilir (m.17).",
-    "sinir": "m.22 gereği tebliğ alacak kişi görünüşüne göre 18 yaşından aşağı olmamalı ve bariz ehliyetsiz bulunmamalıdır.",
+    "baslik": "Aynı Konutta Oturanlar ve Meslek/Sanat Yerinde Tebligat (m.16–17)",
+    "ipucu": "Konutta: muhatap yoksa birlikte oturan/hizmetçi · İşyerinde: devamlı meslek + muhatap yoksa daimi memur",
+    "acilim": "Muhatap adresinde bulunmazsa tebliğ aynı konutta oturan kişiye veya hizmetçiye yapılır (m.16). Belli bir yerde devamlı olarak meslek veya sanatını icra edenler o yerde bulunmadıkları takdirde tebliğ aynı yerdeki daimi memur veya müstahdemlerinden birine yapılır (m.17).",
+    "sinir": "Meslek veya sanatını evinde icra edenlerin memur/müstahdemi bulunmazsa aynı konutta oturanlara veya hizmetçiye verilir (m.17). Teslim alacak kişi görünüşüne göre 18 yaşından küçük ve bariz ehliyetsiz olmamalıdır (m.22).",
     "kaynak": "7201 sayılı Tebligat Kanunu m.16, m.17, m.22",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20",
-    "guven": 87
+    "surum": "2026-12-16",
+    "guven": 97
   },
   {
     "id": "krt-7201-m21",
@@ -766,14 +766,14 @@
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "Tebliğ İmkânsızlığı ile MERNİS Kapıya Yapıştırma Farkı",
-    "ipucu": "m.21/1: Muhtara ver, kapıya as, komşuya bildir · m.21/2: MERNİS → Doğrudan as",
-    "acilim": "m.21/1'de muhtar ve kapıya yapıştırma sonrası haber verme gerekir; yapıştırma tarihi tebliğ sayılır. m.21/2'de MERNİS şerhli tebliğ doğrudan kapıya asılıp muhtara verilir.",
-    "sinir": "m.21/2'de komşuya bildirim şartı aranmaz; ihbarnamenin kapıya yapıştırıldığı tarih tebliğ sayılır.",
+    "baslik": "Tebliğ İmkânsızlığı (m.21/1) ile MERNİS Şerhli Tebligat (m.21/2) Farkı",
+    "ipucu": "m.21/1: Muhtar/aza/kolluk + kapıya as + adreste bulunmamada mümkün oldukça komşuya bildir",
+    "acilim": "m.21/1’de adreste bulunmama veya tebellüğden kaçınma hâlinde evrak muhtar, ihtiyar heyeti azası yahut zabıta amir/memuruna imza karşılığı teslim edilip ihbarname kapıya yapıştırılır. En yakın komşuya, varsa yönetici veya kapıcıya haber verme yalnız adreste bulunmama hâlinde ve mümkün oldukça yapılır.",
+    "sinir": "m.21/2’de MERNİS (AKS) adresinde hiç oturmamış veya sürekli ayrılmış olsa dahi evrak muhtar/aza/kolluğa verilir ve ihbarname kapıya yapıştırılır; komşuya haber verme aranmaz. İhbarnamenin yapıştırıldığı tarih tebliğ tarihidir.",
     "kaynak": "7201 sayılı Tebligat Kanunu m.21",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20",
-    "guven": 89
+    "surum": "2026-12-16",
+    "guven": 97
   },
   {
     "id": "krt-7201-tuzel-vekil",
@@ -782,14 +782,14 @@
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "7201 Tüzel Kişi & Vekile Tebligat Zorunluluğu",
-    "ipucu": "Vekil varsa TEBLİGAT VEKİLE (m.11) · Asile tebliğ GEÇERSİZ",
-    "acilim": "Vekil vasıtasıyla takip edilen işlerde tebligat mutlak surette vekile yapılır (m.11). Tüzel kişilerde yetkili temsilciye, yoksa oradaki memur veya müstahdeme yapılır.",
-    "sinir": "Birden çok vekil varsa birine tebliğ yeter; hepsine yapılırsa ilkine yapılan tarih esas alınır (m.11).",
+    "baslik": "7201 m.11–13: Vekile, Kanuni Mümessile ve Tüzel Kişiye Tebligat",
+    "ipucu": "Vekil varsa tebligat vekile (m.11) · CMK’da kararların sanığa tebliği saklı",
+    "acilim": "Vekil vasıtasıyla takip edilen işlerde tebligat vekile yapılır; birden çok vekilden birine tebliğ yeter, hepsine yapılırsa ilkine yapılan tarih esastır. Ancak ceza yargılamasında kararların sanıklara tebliğine ilişkin özel hükümler saklıdır (m.11/1). Avukat bürosunda tebligat resmî çalışma gün ve saatlerinde yapılır (m.11/2).",
+    "sinir": "Kanuni mümessili bulunanlara, kanunen bizzat yapılması gerekmedikçe mümessile tebliğ yapılır (m.11/3); tüzel kişilerde yetkili temsilciye, yoksa oradaki memur veya müstahdeme verilir (m.12–13).",
     "kaynak": "7201 sayılı Tebligat Kanunu m.11, m.12, m.13",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20",
-    "guven": 94
+    "surum": "2026-12-16",
+    "guven": 97
   },
   {
     "id": "krt-7201-resmi-gun-ceza",
@@ -831,14 +831,14 @@
       "7201:usul"
     ],
     "kanun": "7201",
-    "baslik": "Tebliğ Mazbatası Zorunlu Kayıtları ve Çelişkili Tarih Kuralı",
-    "ipucu": "Mazbata memurun resmî tutanağıdır · Farklı tarihlerde muhatap lehine yorum",
-    "acilim": "Mazbata çıkaran merci, muhatap adres, tebliğ tarih-saati, verildiği kişi ve imzaları taşır. Tebliğ edilen evrakta iki farklı tarih varsa muhatabın lehine olan geçerlidir.",
-    "sinir": "İmza atamayanda komşu (yoksa muhtar/zabıta) huzurunda sol başparmak bastırılır (m.24).",
-    "kaynak": "7201 sayılı Tebligat Kanunu m.23–25",
+    "baslik": "Tebliğ Mazbatası Zorunlu Kayıtları ve İmza Atamayana Tebligat (m.23–24)",
+    "ipucu": "Mazbata resmî belgedir (m.23) · Birden fazla adres yazılamaz (Yön. m.35/5)",
+    "acilim": "Tebliğ bir mazbata ile belgelenir (m.23): çıkaran merci, isteyen taraf, muhatap, konu, kime yapıldığı (başkasına ise ehliyet kaydı), yer-tarih-saat, m.21 ve AKS kayıtları ile imzalar yer alır. Yönetmelik m.35/5 gereği mazbatada muhatabın birden fazla adresine yer verilemez; aksi hâlde iade edilir.",
+    "sinir": "İmza atamayana okuryazar komşu (yoksa/imtinada muhtar, ihtiyar heyeti azası veya zabıta memuru) huzurunda sol el başparmağı bastırılır; iki eli yoksa evrak verilir ve durum mazbataya yazılır (m.24).",
+    "kaynak": "7201 sayılı Tebligat Kanunu m.23–24 ve Tebligat Yönetmeliği m.35",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "surum": "2025-08-20",
-    "guven": 90
+    "surum": "2026-12-16",
+    "guven": 96
   },
   {
     "id": "krt-cmk-tutuklama-sure",

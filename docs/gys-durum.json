@@ -3,15 +3,15 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37137,
-    "aktif": 18226,
-    "pasif": 18911,
+    "aktif": 18227,
+    "pasif": 18910,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18226
+    "benzersizAktif": 18227
   },
   "paketDogrulama": {
-    "aktif": 18226,
-    "kaynakSha256": "7082444b0e208dd3830cb335330707daeab12d78f81310233f3fb878f08a7fb6",
-    "paketSha256": "7082444b0e208dd3830cb335330707daeab12d78f81310233f3fb878f08a7fb6"
+    "aktif": 18227,
+    "kaynakSha256": "4c8e05c77b2347d1319574b51609225726a4d87e9750a6ebb6a6a550875eef79",
+    "paketSha256": "4c8e05c77b2347d1319574b51609225726a4d87e9750a6ebb6a6a550875eef79"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
@@ -39,7 +39,7 @@
     "aciklama-yer-tutucu-incelemede": 3,
     "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
     "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6,
-    "tebligat-yonetmeligi-kaynak-incelemede": 142,
+    "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
@@ -274,12 +274,12 @@
     {
       "dosya": "gys-sorular-eh-tebligat.json",
       "toplam": 201,
-      "aktif": 95,
-      "pasif": 106,
+      "aktif": 96,
+      "pasif": 105,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
-        "tebligat-yonetmeligi-kaynak-incelemede": 97,
+        "tebligat-yonetmeligi-kaynak-incelemede": 96,
         "sistemde-tekrar": 4
       }
     },

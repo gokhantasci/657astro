@@ -418,7 +418,15 @@ function yerelYedekUygula() {
     turUygula('onparmak', yerelOnparmakDonem());
   }
   if (document.querySelector('[data-platform-sayac="gys"]')) {
-    turUygula('gys', yerelGysDonem());
+    const yerel = yerelGysDonem();
+    if (yerel.toplam > 0) {
+      turUygula('gys', yerel);
+    } else {
+      document.querySelectorAll<HTMLElement>('[data-platform-sayac="gys"] [data-ps-bugun], [data-platform-sayac="gys"] [data-ps-hafta], [data-platform-sayac="gys"] [data-ps-ay], [data-platform-sayac="gys"] [data-ps-yil], [data-platform-sayac="gys"] [data-ps-toplam]')
+        .forEach((el) => {
+          el.textContent = 'Bilinmiyor';
+        });
+    }
   }
 }
 
