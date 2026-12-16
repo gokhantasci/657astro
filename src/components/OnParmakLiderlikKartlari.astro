@@ -1,0 +1,20 @@
+---
+const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['tum', 'Tüm zamanlar']];
+---
+<div class="op-liderlik-kartlar">
+  {donemler.map(([id, ad]) => (
+    <section class="op-liderlik-kart" aria-label={ad}>
+      <h3>{ad}</h3>
+      <p data-ml-bos={id}>Henüz sonuç yok.</p>
+      <ol data-ml-donem={id} hidden></ol>
+    </section>
+  ))}
+</div>
+<style>
+  .op-liderlik-kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+  .op-liderlik-kart { padding: 14px 16px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 8px; background: var(--op-panel, var(--color-paper-2)); overflow-wrap: anywhere; }
+  .op-liderlik-kart:last-child { border-color: color-mix(in srgb, var(--op-accent, var(--color-ink)) 40%, var(--op-line, var(--color-rule))); background: var(--op-tint, var(--color-paper-2)); }
+  h3 { margin: 0; font-size: .75rem; font-weight: 600; color: var(--op-muted, var(--color-ink)); text-transform: uppercase; letter-spacing: .03em; }
+  p, ol { margin-block: .5rem 0; }
+  ol { padding-inline-start: 1.2rem; }
+</style>

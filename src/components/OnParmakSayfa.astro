@@ -1,4 +1,5 @@
 ---
+import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
 import Layout from '../layouts/Layout.astro';
 import { yerelYol } from '../lib/site-yolu';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
@@ -549,6 +550,7 @@ const jsonLd = [
           <button type="button" class="btn btn--kucuk" data-op-baslat>Başlat</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-duraklat disabled>Duraklat</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-bitir disabled>Bitir</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-liderlik-ac aria-haspopup="dialog">Metin sıralaması</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-sifirla>Sıfırla</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-ses-btn aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-saat-ses-btn aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
@@ -778,6 +780,7 @@ const jsonLd = [
   </div>
 
   <script>import '../scripts/on-parmak';</script>
+  <OnParmakMetinLiderlik />
 </Kabuk>
 
 <style>

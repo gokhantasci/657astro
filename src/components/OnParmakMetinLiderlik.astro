@@ -1,0 +1,29 @@
+---
+import OnParmakLiderlikKartlari from './OnParmakLiderlikKartlari.astro';
+---
+<dialog class="op-liderlik" data-op-liderlik aria-labelledby="op-liderlik-baslik">
+  <header>
+    <h2 id="op-liderlik-baslik">Metin sıralaması</h2>
+    <button type="button" class="btn btn--quiet" data-ml-kapat autofocus>Kapat</button>
+  </header>
+  <p data-ml-metin></p>
+  <OnParmakLiderlikKartlari />
+  <p data-ml-durum role="status"></p>
+  <button type="button" class="btn" data-ml-basla>3 dakikalık sıralama denemesini başlat</button>
+  <div data-ml-alan hidden>
+    <p data-ml-sure aria-label="Kalan süre"></p>
+    <p class="op-liderlik-metin" data-ml-hedef></p>
+    <label for="op-liderlik-yazi">Metni buraya yazın</label>
+    <textarea id="op-liderlik-yazi" data-ml-yazi rows="4" spellcheck="false" autocomplete="off"></textarea>
+  </div>
+</dialog>
+<script>import '../scripts/on-parmak-metin-liderlik';</script>
+<style>
+  .op-liderlik { width: min(52rem, calc(100% - 2rem)); max-height: 88vh; overflow: auto; box-sizing: border-box; padding: 1rem; border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-paper); color: var(--color-ink); }
+  .op-liderlik::backdrop { background: rgb(0 0 0 / .58); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  h2 { margin: 0; }
+  .op-liderlik-metin { max-height: 9rem; overflow: auto; white-space: pre-wrap; }
+  textarea { display: block; box-sizing: border-box; width: 100%; margin-top: .4rem; }
+  button { min-height: 44px; }
+</style>

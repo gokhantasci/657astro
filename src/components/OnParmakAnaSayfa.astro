@@ -1,4 +1,6 @@
 ---
+import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
+import OnParmakLiderlikKartlari from './OnParmakLiderlikKartlari.astro';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
 import OnParmakAktif from './OnParmakAktif.astro';
@@ -245,7 +247,11 @@ const jsonLd = [
           <div class="op-card-foot">
             <small class="op-ana-not">Ücretsiz · Tarayıcıda saklanır</small>
             <button type="button" class="op-btn-primary" data-ana-baslat>Çalışmayı başlat →</button>
+            <button type="button" class="btn btn--quiet" data-op-liderlik-ac aria-haspopup="dialog">Metin sıralaması</button>
           </div>
+          <section data-ml-onizleme aria-label="Seçili metnin sıralaması">
+            <OnParmakLiderlikKartlari />
+          </section>
         </div>
       </section>
 
@@ -303,6 +309,7 @@ const jsonLd = [
   </div>
 
   <script>import '../scripts/on-parmak-ana';</script>
+  <OnParmakMetinLiderlik />
   <script>import '../scripts/platform-sayac';</script>
 </SubdomainLayout>
 

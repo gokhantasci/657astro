@@ -1176,6 +1176,16 @@ if (root) {
     return ozelHamMetin !== null ? 'ozel-calisma:1' : `${aktifGrupId}:${aktifMetinIdx + 1}`;
   }
 
+  root.querySelector('[data-op-liderlik-ac]')?.addEventListener('click', () => {
+    const oge = ozelHamMetin === null
+      ? veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx]
+      : undefined;
+    document.dispatchEvent(new CustomEvent('op:metin-liderlik', {
+      detail: { idx: oge?.t, ad: oge ? metinEtiketi(oge, aktifMetinIdx, veri?.metinler[oge.t] ?? '') : '',
+        sadeceGor: durum !== 'bitti' && durum !== 'hazir' }
+    }));
+  });
+
   function istanbulBugun(): string {
     try {
       return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
@@ -3518,6 +3528,7 @@ if (root) {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (document.querySelector('[data-op-liderlik][open]')) return;
       if (oturumModu === 'sinav') {
         sinavModundanCik();
         return;

@@ -93,6 +93,10 @@ function temizle(ham, url, uygulamaKok) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.hostname === 'onparmak.657.com.tr' && /^\/siralama\/?$/.test(url.pathname)
+        && ['GET', 'HEAD'].includes(req.method)) {
+      return Response.redirect(new URL('/', url.origin), 301);
+    }
     const gys = url.hostname === 'gys.657.com.tr';
     if (!UYGULAMALAR[url.hostname] || (req.method !== 'GET' && !(gys && req.method === 'HEAD'))) return fetch(req);
 

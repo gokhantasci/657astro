@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -51,6 +52,33 @@ class KlavyeYarisTest(unittest.TestCase):
         self.assertEqual(self.post('nabiz', 1_800_000_000).get_json()['aktif'], 1)
         with patch('klavye_yaris.time.time', return_value=1_800_000_200):
             self.assertEqual(self.client.get('/api/klavye/nabiz').get_json()['aktif'], 0)
+
+    def test_text_leaders_merge_duplicate_content_and_notify_only_the_top_ten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hedef = ' '.join(f'kelime{i}' for i in range(70))
+            katalog = Path(tmp) / 'metinler.json'
+            katalog.write_text(json.dumps({'metinler': [hedef, '  ' + hedef.replace(' ', '\n'), 'Başka metin']}), encoding='utf-8')
+            with patch.dict('os.environ', {'ONERI_KLAVYE_METINLERI': str(katalog)}):
+                self.client = create_app(dict(TESTING=True, LOCAL=True, SECRET_KEY='test-fixture',
+                    DATABASE=str(Path(tmp) / 'text.sqlite3'), ORIGINS=[ORIGIN])).test_client()
+            simdi = 1_800_000_000
+            for i in range(11):
+                kimlik = f'fixture-kimlik-{i:04d}'
+                yaris = self.post('yaris/basla', simdi, kimlik=kimlik, metinIdx=i % 2).get_json()
+                sonuc = self.post('yaris/bitir', simdi + 180, kimlik=kimlik, id=yaris['id'],
+                                  yazilan=' '.join(hedef.split()[:40 - i])).get_json()
+                self.assertEqual(len(sonuc['ilk10']), 4 if i < 10 else 0)
+            with patch('klavye_yaris.time.time', return_value=simdi + 200):
+                a = self.client.get('/api/klavye/metin-liderlik?metinIdx=0').get_json()['donemler']
+                b = self.client.get('/api/klavye/metin-liderlik?metinIdx=1').get_json()['donemler']
+                c = self.client.get('/api/klavye/metin-liderlik?metinIdx=2').get_json()['donemler']
+                self.assertEqual(a, b)
+                self.assertTrue(all(not liste for liste in c.values()))
+                self.assertEqual([x['dogru'] for x in a['tum']], [40, 39, 38])
+            with patch('klavye_yaris.time.time', return_value=simdi + 90 * 86400):
+                d = self.client.get('/api/klavye/metin-liderlik?metinIdx=0').get_json()['donemler']
+                self.assertEqual(d['gun'], [])
+                self.assertEqual(d['tum'], a['tum'])
 
 
 if __name__ == '__main__':

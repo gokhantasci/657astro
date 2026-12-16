@@ -74,7 +74,16 @@ if (root) {
   function araSenkronla() {
     const s = secenekler.find((x) => x.idx === aktifMetinIdx);
     elAra.value = s ? s.etiket : '';
+    const oge = veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx];
+    if (oge) document.dispatchEvent(new CustomEvent('op:liderlik-onizleme', { detail: oge.t }));
   }
+
+  root.querySelector('[data-op-liderlik-ac]')?.addEventListener('click', () => {
+    const oge = veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx];
+    document.dispatchEvent(new CustomEvent('op:metin-liderlik', {
+      detail: { idx: oge?.t, ad: elAra.value, sadeceGor: false }
+    }));
+  });
 
   function listeKapat(senkronla = true) {
     elListe.hidden = true;
