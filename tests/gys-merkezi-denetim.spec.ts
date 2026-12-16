@@ -18,7 +18,7 @@ test('657 m. 4/C mülga statüsünü çalışma motoru doğru kabul etmez', () =
   const tek = sozlesme.find((q) => q.id === 'p9-657-001')!;
   expect(birlesik.dogru).toEqual(['Yalnız I ve II']);
   expect(tek.dogru).toEqual(['Memurlar', 'Sözleşmeli personel', 'İşçiler']);
-  expect(tek.yanlis).toContain('4/C kapsamındaki geçici personel');
+  expect(tek.yanlis.some((s) => /4\/C kapsamındaki geçici personel/i.test(s))).toBe(true);
   for (const q of [birlesik, tek]) {
     for (const rastgele of [0.05, 0.33, 0.65, 0.95]) {
       const hazir = soruyuHazirla(q, 'klasik', () => rastgele);

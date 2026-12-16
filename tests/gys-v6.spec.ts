@@ -489,6 +489,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.keyboard.press(await yanlisHarf(page));
     await page.keyboard.press('Enter');
     await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 2 / 10');
+    await expect.poll(async () => (await depoOku(page)).oturum?.idx).toBe(1);
 
     // Sayfa yenilense de aynı soruda kalır.
     await page.reload();
