@@ -1,0 +1,944 @@
+{
+  "counts": {
+    "files": 4,
+    "found": 191788,
+    "parsed": 191784,
+    "failed": 4,
+    "distinctStems": 180948,
+    "exactRepeated": 10836,
+    "nearBlocked": 22423,
+    "duplicate": 33259,
+    "existingMatch": 15660,
+    "unique": 142865,
+    "classified": 39503,
+    "conflictingAnswers": 122,
+    "rightsHold": 180948,
+    "needsSource": 180948,
+    "rewritten": 10,
+    "enriched": 10,
+    "choiceCheck": 10,
+    "reviewed": 10,
+    "correct": 10,
+    "ready": 0,
+    "rejected": 0,
+    "activeWrites": 0
+  },
+  "files": [
+    {
+      "name": "ADALET_BAKANLIGI_MASTER_ICERIK_DRIVE_WORDPRESS_YENIDEN_TARAMA_2026-10-04.json",
+      "sha256": "dc7b7546b22052fa3478473fa7ac8ab3e700de52c4b419126af69deb6a603c57",
+      "bytes": 4630728,
+      "format": ".json",
+      "rights": "HOLD/discovery only",
+      "found": 0,
+      "errors": 0,
+      "exam": "GYS/ÜD scope unconfirmed",
+      "topics": {
+        "adalet_1_sayili_cumhurbaskanligi_kararnamesi_adalet_bakanligi_haric": 2,
+        "adalet_1_sayili_cumhurbaskanligi_kararnamesi_adalet_bakanligi_ilgili_kisimlar": 2,
+        "adalet_2576_sayili_kanun": 2,
+        "kanun_2577_iyuk": 2,
+        "kanun_3071_dilekce": 1,
+        "kanun_4982_bilgi_edinme": 2,
+        "kanun_5070_elektronik_imza": 1,
+        "adalet_5235_sayili_kanun": 3,
+        "adalet_5271_sayili_ceza_muhakemesi_kanunu": 8,
+        "adalet_5275_sayili_ceza_ve_guvenlik_tedbirlerinin_infazi_hakkinda_kanun": 2,
+        "adalet_6100_sayili_hukuk_muhakemeleri_kanunu": 8,
+        "kanun_657_dmk": 14,
+        "adalet_adalet_bakanligi_disiplin_yonetmeligi": 2,
+        "adalet_adalet_bakanligi_gorevde_yukselme_yonetmeligi": 1,
+        "adalet_adalet_bakanligi_memur_sinav_atama_ve_nakil_yonetmeligi": 2,
+        "gk_ataturk_inkilap": 3,
+        "gk_ataturk_ulusal_guvenlik": 3,
+        "adalet_bam_yonetmelik_tamami": 4,
+        "adalet_bam_yonetmelik_ilgili_kisimlar": 2,
+        "kanun_5393_belediye": 4,
+        "adalet_bim_yonetmelik_tamami": 4,
+        "adalet_bim_yonetmelik_ilgili_kisimlar": 1,
+        "adalet_elektronik_tebligat_yonetmeligi": 1,
+        "adalet_etik_davranis_ilkeleri": 3,
+        "adalet_halkla_iliskiler": 3,
+        "kanun_6245_harcirah": 2,
+        "adalet_harclar_kanunu_ilgili_kisimlar": 1,
+        "kanun_5018_kmykk": 5,
+        "kanun_4734_kamu_ihale": 1,
+        "kanun_4735_ihale_sozlesmeleri": 1,
+        "yonetmelik_resmi_yazisma": 6,
+        "adalet_segbis_ve_e_durusma": 1,
+        "kanun_7201_tebligat": 3,
+        "adalet_tebligat_kanunu_yonetmeligi": 1,
+        "gk_anayasa": 5,
+        "gy_turkce": 3,
+        "adalet_ulusal_yargi_agi_bilisim_sistemi_uyap": 1,
+        "kanun_5302_il_ozel_idaresi": 3,
+        "kanun_5442_il_idaresi": 3,
+        "adalet_admhm_yonetmeligi": 3,
+        "adalet_5395_cocuk_koruma_kanunu": 4,
+        "adalet_cocuk_koruma_usul_esaslar_yonetmeligi": 3,
+        "adalet_koruyucu_destekleyici_tedbir_yonetmeligi": 2,
+        "adalet_cocuk_teslimi_kisisel_iliski_yonetmeligi": 2,
+        "adalet_4787_aile_mahkemeleri_kanunu": 1,
+        "adalet_6284_kanun": 2,
+        "adalet_6284_uygulama_yonetmeligi": 2,
+        "adalet_sonim_yonetmeligi": 1,
+        "adalet_2802_onuncu_kisim": 1,
+        "adalet_1136_onikinci_kisim": 1,
+        "adalet_2828_dorduncu_bolum": 1,
+        "adalet_ic_kontrol_on_mali_kontrol": 1,
+        "adalet_3717_yol_gideri_tazminat": 1,
+        "adalet_genelge_176": 1,
+        "adalet_genelge_170_1": 1,
+        "adalet_genelge_154_2": 1,
+        "adalet_genelge_2012_20": 1,
+        "adalet_genelge_168": 1,
+        "adalet_genelge_138_1": 1,
+        "adalet_genelge_149": 1,
+        "adalet_genelge_124_1": 2,
+        "adalet_genelge_127": 1,
+        "adalet_genelge_128_1": 1,
+        "adalet_genelge_129": 1,
+        "adalet_genelge_123": 1,
+        "adalet_genelge_125": 1,
+        "adalet_genelge_145": 1,
+        "adalet_genelge_150": 1,
+        "adalet_genelge_25_1": 1,
+        "adalet_genelge_79": 1,
+        "adalet_bam_uyap_madde5": 1,
+        "adalet_bim_uyap_madde5": 1,
+        "adalet_63_sayili_cbk": 2,
+        "adalet_6284_teknik_takip_yonetmeligi": 1,
+        "adalet_5510_madde_102_103": 1,
+        "adalet_tck_birinci_kitap": 4,
+        "adalet_tmk_baslangic_kisiler": 1,
+        "adalet_tmk_mulkiyet_683_687": 1,
+        "adalet_mimar__mimarlik_giris": 2,
+        "adalet_mimar__mimari_tasarim": 3,
+        "adalet_mimar__bina_bilgisi": 5,
+        "adalet_mimar__yapi_elemanlari": 4,
+        "adalet_mimar__yapi_malzemeleri": 7,
+        "adalet_mimar__mimarlik_tarihi": 4,
+        "adalet_mimar__yapi_fizigi": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_temel_kavramlar_olcme": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_devre_analizi": 4,
+        "adalet_muhendis_elektrik_elektronik__eem_guc_analizi": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_enerji_uretim_iletim_dagitim": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_yuksek_gerilim": 0,
+        "adalet_muhendis_elektrik_elektronik__eem_elektrik_makineleri": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_guc_elektronigi": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_elektromanyetik_alanlar": 4,
+        "adalet_muhendis_elektrik_elektronik__eem_sinyaller_sistemler": 4,
+        "adalet_muhendis_elektrik_elektronik__eem_elektronik_devreler_sayisal": 5,
+        "adalet_muhendis_elektrik_elektronik__eem_kontrol_otomasyon": 7,
+        "adalet_muhendis_elektrik_elektronik__eem_isg": 0,
+        "adalet_muhendis_elektrik_elektronik__eem_matematik": 0,
+        "adalet_muhendis_insaat__insaat_yapi_mekanik": 9,
+        "adalet_muhendis_insaat__insaat_geoteknik_temel": 5,
+        "adalet_muhendis_insaat__insaat_hidrolik_su": 3,
+        "adalet_muhendis_insaat__yapi_malzemeleri": 7,
+        "adalet_muhendis_insaat__insaat_ulastirma": 3,
+        "adalet_muhendis_insaat__insaat_yapi_bilgisi_elemanlari": 3,
+        "adalet_muhendis_insaat__insaat_yapi_yonetimi_mevzuat": 4,
+        "adalet_muhendis_insaat__insaat_fizik": 0,
+        "adalet_muhendis_insaat__insaat_santiye": 0,
+        "adalet_muhendis_insaat__insaat_isg": 0,
+        "adalet_muhendis_insaat__insaat_matematik": 0,
+        "adalet_muhendis_makine__makine_akiskanlar_mekanigi": 3,
+        "adalet_muhendis_makine__makine_isi_transferi": 4,
+        "adalet_muhendis_makine__makine_mekanizma": 3,
+        "adalet_muhendis_makine__makine_statik_mukavemet": 5,
+        "adalet_muhendis_makine__makine_elemanlari": 5,
+        "adalet_muhendis_makine__makine_imalat": 6,
+        "adalet_muhendis_makine__makine_konstruksiyon": 3,
+        "adalet_muhendis_makine__makine_takim_tezgahlari": 3,
+        "adalet_muhendis_makine__makine_malzeme_bilgisi": 5,
+        "adalet_muhendis_makine__makine_olcme_kontrol": 3,
+        "adalet_muhendis_makine__makine_teknik_servis": 0,
+        "adalet_muhendis_makine__makine_isg": 0,
+        "adalet_muhendis_makine__makine_matematik": 0
+      },
+      "profiles": 17
+    },
+    {
+      "name": "ADALET_BAKANLIGI_MASTER_SORULAR_FINAL_SORU_URETIMI_TAMAMLANDI.json",
+      "sha256": "4206976f2edda18e34933efcc259518038d7e4ae855c87436331b32c40f77a15",
+      "bytes": 30517991,
+      "format": ".json",
+      "rights": "HOLD/discovery only",
+      "found": 14473,
+      "errors": 0,
+      "exam": "GYS/ÜD scope unconfirmed",
+      "topics": {
+        "adalet_bam_yonetmelik_ilgili_kisimlar": 130,
+        "adalet_bim_yonetmelik_ilgili_kisimlar": 39,
+        "adalet_2576_sayili_kanun": 134,
+        "kanun_7201_tebligat": 71,
+        "adalet_tebligat_kanunu_yonetmeligi": 107,
+        "adalet_elektronik_tebligat_yonetmeligi": 51,
+        "adalet_1_sayili_cumhurbaskanligi_kararnamesi_adalet_bakanligi_ilgili_kisimlar": 235,
+        "adalet_5235_sayili_kanun": 260,
+        "kanun_5070_elektronik_imza": 80,
+        "adalet_segbis_ve_e_durusma": 60,
+        "kanun_3071_dilekce": 40,
+        "adalet_adalet_bakanligi_disiplin_yonetmeligi": 180,
+        "adalet_adalet_bakanligi_gorevde_yukselme_yonetmeligi": 140,
+        "adalet_adalet_bakanligi_memur_sinav_atama_ve_nakil_yonetmeligi": 220,
+        "adalet_bam_yonetmelik_tamami": 320,
+        "adalet_bim_yonetmelik_tamami": 280,
+        "adalet_harclar_kanunu_ilgili_kisimlar": 80,
+        "adalet_5271_sayili_ceza_muhakemesi_kanunu": 959,
+        "adalet_6100_sayili_hukuk_muhakemeleri_kanunu": 822,
+        "kanun_2577_iyuk": 200,
+        "adalet_5275_sayili_ceza_ve_guvenlik_tedbirlerinin_infazi_hakkinda_kanun": 250,
+        "gk_anayasa": 625,
+        "kanun_657_dmk": 1321,
+        "adalet_ulusal_yargi_agi_bilisim_sistemi_uyap": 95,
+        "gk_ataturk_inkilap": 224,
+        "yonetmelik_resmi_yazisma": 65,
+        "kanun_5018_kmykk": 167,
+        "gk_ataturk_ulusal_guvenlik": 60,
+        "adalet_1_sayili_cumhurbaskanligi_kararnamesi_adalet_bakanligi_haric": 160,
+        "kanun_5393_belediye": 440,
+        "kanun_5442_il_idaresi": 340,
+        "kanun_5302_il_ozel_idaresi": 320,
+        "gy_turkce": 280,
+        "adalet_halkla_iliskiler": 180,
+        "adalet_etik_davranis_ilkeleri": 118,
+        "kanun_4982_bilgi_edinme": 45,
+        "kanun_6245_harcirah": 128,
+        "kanun_4734_kamu_ihale": 186,
+        "kanun_4735_ihale_sozlesmeleri": 32,
+        "adalet_admhm_yonetmeligi": 185,
+        "adalet_5395_cocuk_koruma_kanunu": 243,
+        "adalet_cocuk_koruma_usul_esaslar_yonetmeligi": 165,
+        "adalet_koruyucu_destekleyici_tedbir_yonetmeligi": 150,
+        "adalet_cocuk_teslimi_kisisel_iliski_yonetmeligi": 160,
+        "adalet_4787_aile_mahkemeleri_kanunu": 120,
+        "adalet_6284_kanun": 180,
+        "adalet_6284_uygulama_yonetmeligi": 200,
+        "adalet_sonim_yonetmeligi": 180,
+        "adalet_2802_onuncu_kisim": 120,
+        "adalet_1136_onikinci_kisim": 120,
+        "adalet_2828_dorduncu_bolum": 160,
+        "adalet_ic_kontrol_on_mali_kontrol": 220,
+        "adalet_3717_yol_gideri_tazminat": 90,
+        "adalet_genelge_176": 70,
+        "adalet_genelge_170_1": 90,
+        "adalet_genelge_154_2": 150,
+        "adalet_genelge_2012_20": 80,
+        "adalet_genelge_168": 100,
+        "adalet_genelge_138_1": 90,
+        "adalet_genelge_149": 60,
+        "adalet_genelge_124_1": 140,
+        "adalet_genelge_127": 80,
+        "adalet_genelge_128_1": 200,
+        "adalet_genelge_129": 100,
+        "adalet_genelge_123": 120,
+        "adalet_genelge_125": 100,
+        "adalet_genelge_145": 140,
+        "adalet_genelge_150": 100,
+        "adalet_genelge_25_1": 70,
+        "adalet_genelge_79": 80,
+        "adalet_bam_uyap_madde5": 120,
+        "adalet_bim_uyap_madde5": 100,
+        "adalet_63_sayili_cbk": 180,
+        "adalet_6284_teknik_takip_yonetmeligi": 180,
+        "adalet_tmk_baslangic_kisiler": 94,
+        "adalet_tmk_mulkiyet_683_687": 12,
+        "adalet_5510_madde_102_103": 100,
+        "adalet_tck_birinci_kitap": 180
+      }
+    },
+    {
+      "name": "kamusinav_sorular.txt",
+      "sha256": "8829d668b8d732667875fba3f85d41b7637382cc2ba3a130647a028e92d7db04",
+      "bytes": 26690407,
+      "format": ".txt",
+      "rights": "HOLD/discovery only",
+      "found": 54464,
+      "errors": 2,
+      "exam": "unknown",
+      "topics": {
+        "?": 47269,
+        "Atatürk": 247,
+        "Türkçe": 60,
+        "Anayasa": 395,
+        "657": 2801,
+        "Halkla ilişkiler": 172,
+        "Tebligat": 627,
+        "HMK": 1024,
+        "CMK": 576,
+        "TCK": 809,
+        "İcra": 473,
+        "Matematik": 9
+      }
+    },
+    {
+      "name": "sorular.txt",
+      "sha256": "2d6c9bc0923ee322b09e3b50dd392d18d43da3da49be2f0cff39642a5162b122",
+      "bytes": 47931651,
+      "format": ".txt",
+      "rights": "HOLD/discovery only",
+      "found": 122851,
+      "errors": 2,
+      "exam": "unknown",
+      "topics": {
+        "?": 101994,
+        "Anayasa": 972,
+        "657": 1934,
+        "HMK": 2679,
+        "Halkla ilişkiler": 1005,
+        "Türkçe": 3083,
+        "Atatürk": 2802,
+        "CMK": 2051,
+        "Tebligat": 1839,
+        "TCK": 1579,
+        "Matematik": 566,
+        "İcra": 2345
+      }
+    }
+  ],
+  "bank": {
+    "sig": "df57fb87794ffeed0d2209d68a1e610358aacca29e4844ba7d5f1c7d5d4a9dc9",
+    "bank": "37137",
+    "packages": "95"
+  },
+  "materials": 1292,
+  "errors": [
+    [
+      "kamusinav_sorular.txt",
+      1108,
+      "short/encoding"
+    ],
+    [
+      "kamusinav_sorular.txt",
+      1156,
+      "short/encoding"
+    ],
+    [
+      "sorular.txt",
+      57314,
+      "short/encoding"
+    ],
+    [
+      "sorular.txt",
+      57351,
+      "short/encoding"
+    ]
+  ],
+  "scope": [
+    [
+      "İcra",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "CTE",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "Hâkim-savcı yardımcılığı",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "HMGS",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "İYÖS",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "Kaymakamlık",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "Uzmanlık",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "GYS",
+      "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "CHECK_LATEST"
+    ],
+    [
+      "ÜD",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "Mülakat",
+      null,
+      "CHECK_LATEST"
+    ],
+    [
+      "Diğer",
+      null,
+      "CHECK_LATEST"
+    ]
+  ],
+  "pilot": [
+    {
+      "question": "İl müdürlüğünde çalışan ve öğretmen olmayan bir memur, yıl içinde genel mazeret izninin on gününü kullanmıştır. Yeni bir zorunluluk doğduğunda birim amiri de uygun görüş vermiştir. Ek izin nasıl karara bağlanır?",
+      "options": [
+        "Atamaya yetkili amir beş gün vermek zorundadır.",
+        "Vali on gün daha verir, yıllık izin değişmez.",
+        "Birim amiri tek başına on gün daha verebilir.",
+        "Vali on gün daha verebilir, ek süre yıllık izinden düşülür.",
+        "Kaymakam on gün daha verir, yıllık izin değişmez."
+      ],
+      "category": "657:temel",
+      "reference": "104/C",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 3,
+      "explanation": "İlde yetki validedir. Zaruret hâlinde ikinci on gün takdire bağlıdır ve yıllık izne mahsup edilir.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 91,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 3,
+        "score": 91,
+        "rubric": [
+          33,
+          22,
+          22,
+          14
+        ],
+        "note": "657 DMK 104/C: İlde mazeret iznini vali verir. Zaruret hâlinde öğretmen olmayan memura, birim amirinin muvafakatiyle on gün daha verilebilir ve bu ek süre yıllık izinden düşülür. Tek doğru cevap var. B ile E bilinçli kurulmuş çeldiricilerdir."
+      },
+      "ref": "ADL_05950",
+      "id": "9046a3fe6f94164dbf580f0a2dbf1bba1e73ac5365da29aa98d68ece979c0b02",
+      "improvement": "bank:657-disiplin-0593-d7b9f1f0",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:657-disiplin-0593-d7b9f1f0"
+    },
+    {
+      "question": "İkisi de memur olan ebeveynlerin evli olmayan çocuklarının engel oranı %70’tir. Çocuk hastalanmış ve hastalık raporu alınmıştır. Bu yıl ilk kez başvurduklarında hangi plan kanuna uygundur?",
+      "options": [
+        "Her ebeveyn aynı günlerde beşer gün kullanır.",
+        "Yalnız anne tek seferde on beş gün kullanır.",
+        "Ebeveynlerden biri yıl içinde altı ve dört günlük iki bölüm kullanır.",
+        "Anne on gün kullandıktan sonra baba ayrıca on gün kullanır.",
+        "Baba raporsuz olarak on gün kullanır."
+      ],
+      "category": "657:temel",
+      "reference": "104/E",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 2,
+      "explanation": "Yüzde 70 sınırı dâhildir. Raporla, yalnız bir ebeveyn yılda en çok on günü bölerek kullanabilir.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 88,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 2,
+        "score": 88,
+        "rubric": [
+          33,
+          20,
+          22,
+          13
+        ],
+        "note": "657 DMK 104/E: İzni ana veya babadan yalnız biri kullanır. Hastalık raporu gerekir ve yılda on güne kadar, toptan ya da bölümler hâlinde kullanılabilir. 6+4 bölümlemesi kanuna uygundur. Kökteki 'çocuklarının' ifadesi tekil olmalı. Çocuk evli olmadığı için eş şartı devreye girmez. Tek doğru cevap var."
+      },
+      "ref": "ADL_05955",
+      "id": "62eaf5a54bd80fe0ce6e8cbb3998fe51368c9190ef1693ff7001f3e0992988bb",
+      "improvement": "bank:657-disiplin-0598-225f8a8f",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:657-disiplin-0598-225f8a8f"
+    },
+    {
+      "question": "Doğum sonrası analık izni beş ay önce biten memur tam zamanlı çalışmaktadır. Bebeğini emzirmek için iznini gün içinde ikiye bölmek ister. Birim hangi uygulamayı benimsemelidir?",
+      "options": [
+        "Günde toplam üç saati memurun seçtiği iki dilimde kullandırmalıdır.",
+        "Günde iki saat verip saatleri kendisi belirlemelidir.",
+        "Üç saati yalnız mesai sonunda kullandırmalıdır.",
+        "Üç saati yalnız öğle arasında kullandırmalıdır.",
+        "İki dilime bölünürse toplam süreyi doksan dakikaya indirmelidir."
+      ],
+      "category": "657:temel",
+      "reference": "104/D",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 0,
+      "explanation": "İlk altı ay analık izninin bitiminden hesaplanır. Günlük üç saatin zamanını ve kaç kez kullanılacağını kadın memur seçer.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 92,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 0,
+        "score": 92,
+        "rubric": [
+          34,
+          23,
+          21,
+          14
+        ],
+        "note": "657 DMK 104/D: Analık izni bitiminden sonraki ilk altı ayda süt izni günde üç saattir. Saat ve bölme sayısını kadın memur seçer. Beşinci ay ilk altı aya girer. Tek doğru cevap var. E şıkkı zayıf bir çeldiricidir."
+      },
+      "ref": "ADL_05956",
+      "id": "929879d60da5ec09cbf8c1b2991f04a2bcc1bf515ced881daf825179d1b2be61",
+      "improvement": "bank:657-disiplin-0599-fcfecc27",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:eh-adl-05956"
+    },
+    {
+      "question": "Personel birimi aynı ay içinde yıllık izin ve mazeret izni kullanan bir memurun bordrosunu hazırlıyor. Hangi ödeme grubu her iki izin için de 104. maddedeki korumanın dışında kalır?",
+      "options": [
+        "Fiilen çalışılması koşuluna bağlı ödemeler",
+        "Kademe esaslı aylığın tamamı",
+        "Tüm sosyal yardımlar",
+        "Fiilî çalışmaya bağlı olmayan tüm mali haklar",
+        "Sadece aile yardımı"
+      ],
+      "category": "657:temel",
+      "reference": "104/G",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 0,
+      "explanation": "İzin sırasında mali haklar ve sosyal yardımlar korunur. Fiilî çalışmaya bağlı ödemeler istisnadır.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 91,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 0,
+        "score": 91,
+        "rubric": [
+          34,
+          22,
+          21,
+          14
+        ],
+        "note": "657 DMK 104/G: Yıllık ve mazeret izinlerinde, fiilî çalışmaya bağlı ödemeler dışındaki mali haklar ile sosyal yardımlara dokunulmaz. Tek doğru cevap var. D şıkkı doğru cevabın tersidir ve etkili bir çeldiricidir."
+      },
+      "ref": "ADL_05965",
+      "id": "fa2f0f9947b808839c9d86c4ce7506fcac7e4c2b38e2f6cb16207353c0bdd52d",
+      "improvement": "bank:657-disiplin-0608-7f23ceef",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:657-disiplin-0608-7f23ceef"
+    },
+    {
+      "question": "Sağlık raporunda uzun süreli tedavi ihtiyacı belirtilen kanser hastası bir memur için ilk hastalık izni planlanıyor. Süre uzatımı gündemde değilken hangi sınır ve hak rejimi geçerlidir?",
+      "options": [
+        "En çok altı ay, yalnız aylık korunur.",
+        "En çok on sekiz ay, yalnız özlük hakları korunur.",
+        "En çok yirmi dört ay, aylık ve özlük hakları korunur.",
+        "En çok on sekiz ay, aylık ve özlük hakları korunur.",
+        "En çok on iki ay, aylık ve özlük hakları korunur."
+      ],
+      "category": "657:temel",
+      "reference": "105/1",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 3,
+      "explanation": "Kanser uzun tedavi gerektiren hastalıklar arasındadır. Raporun gerektirdiği ilk izin on sekiz ayı aşamaz, her iki hak da korunur.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 94,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 3,
+        "score": 94,
+        "rubric": [
+          34,
+          23,
+          23,
+          14
+        ],
+        "note": "657 DMK 105/1: Kanser gibi uzun süreli tedavi gerektiren hastalıklarda, aylık ve özlük hakları korunarak on sekiz aya kadar izin verilir. B (yalnız özlük hakları) ve E (on iki ay) güçlü çeldiricilerdir. Tek doğru cevap var."
+      },
+      "ref": "ADL_05988",
+      "id": "c2167e84b02ce83f29e7e2a14c395f7bfbab099567fdd8986647372d99116811",
+      "improvement": "bank:eh-adl-05988",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:eh-adl-05988"
+    },
+    {
+      "question": "Uzun süreli tedavi grubuna girmeyen tek bir hastalık için memur iki ay hastanede yatmış, ardından dört ay evde raporlu kalmıştır. İlk izin üst sınırına göre raporla kullanılabilecek en fazla kaç ay kalır?",
+      "options": [
+        "On iki ay",
+        "On ay",
+        "Sekiz ay",
+        "Dört ay",
+        "Altı ay"
+      ],
+      "category": "657:temel",
+      "reference": "105/1,105/2",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 4,
+      "explanation": "Diğer hastalıklarda ilk üst sınır on iki aydır. Yatarak tedavi de sayılır. On iki aydan toplam altı ay düşülür.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 85,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 4,
+        "score": 85,
+        "rubric": [
+          30,
+          21,
+          22,
+          12
+        ],
+        "note": "657 DMK 105/1 ve 105/2 (verilen metne göre): Diğer hastalıklarda üst sınır on iki aydır. Verilen metinde yatarak tedavi süresinin hesaba katıldığı belirtiliyor, buna göre 12-2-4=6 ay kalır. Cevap tamamen 105/2 metninin bu okunuşuna bağlıdır, bu yüzden metnin güncel resmî hâliyle teyit edilmesi önerilir. Sekiz ay şıkkı, yatarak tedaviyi saymayanları yakalayan iyi bir çeldiricidir."
+      },
+      "ref": "ADL_05990",
+      "id": "7b989ff411d95b83aaed40d4962d75bd73bf507541cf27cebcf1c0007ca48572",
+      "improvement": "bank:657-disiplin-0613-67963e25",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:657-disiplin-0613-67963e25"
+    },
+    {
+      "question": "Bir memurun kardeşi ağır kaza geçirmiştir. Memur refakat etmezse kardeşinin hayatının tehlikeye gireceği ve kaza sağlık kurulu raporuyla belgelenmiştir. İlk refakat izni nasıl düzenlenir?",
+      "options": [
+        "Aylık kesilerek on sekiz aya kadar",
+        "Aylık ve özlük hakları korunarak doğrudan altı ay",
+        "Aylık ve özlük hakları korunarak üç aya kadar",
+        "Aylık kesilerek üç aya kadar",
+        "Aylık ve özlük hakları korunarak en çok on gün"
+      ],
+      "category": "657:temel",
+      "reference": "105/7",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 2,
+      "explanation": "Kardeş de kapsamdadır. İlk izin üç aya kadardır. Gerektiğinde uzatma ayrıca değerlendirilir.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 92,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 2,
+        "score": 92,
+        "rubric": [
+          34,
+          22,
+          22,
+          14
+        ],
+        "note": "657 DMK 105 son fıkra (girdide 105/7 olarak etiketlenmiş): Kardeşin ağır kazası ve hayati tehlike sağlık kurulu raporuyla belgelenmişse, aylık ve özlük hakları korunarak üç aya kadar refakat izni verilir. Uzatma 'gerektiğinde' yapılır, bu yüzden B yanlıştır. Tek doğru cevap var."
+      },
+      "ref": "ADL_05996",
+      "id": "fce17f67f3321649c547e78679c6f65f6cfa3f4dc0912f6fd47b6a78324e030b",
+      "improvement": "bank:eh-adl-05996",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:eh-adl-05996"
+    },
+    {
+      "question": "Memur, babası için hakları korunarak kullandığı refakat iznini uzatma dâhil tüketmiştir. Bakım ihtiyacı yeni sağlık kurulu raporuyla belgelenmiş ve memur izin istemiştir. Hangi işlem mümkündür?",
+      "options": [
+        "İzin bitiminden itibaren on sekiz aya kadar aylıksız izin verilebilir.",
+        "İlk iznin başından itibaren yirmi dört ay aylıksız izin zorunludur.",
+        "İzin bitiminden itibaren üç ay daha aylıklı izin zorunludur.",
+        "İzin bitiminden itibaren on iki ay aylıklı izin verilebilir.",
+        "İzin bitiminden itibaren on sekiz ay aylıklı izin zorunludur."
+      ],
+      "category": "657:temel",
+      "reference": "105/7,108/A",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 0,
+      "explanation": "Refakat izninin ardından rapor ve istek üzerine ayrı bir aylıksız izin değerlendirilebilir. Üst sınır on sekiz aydır.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 90,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 0,
+        "score": 90,
+        "rubric": [
+          33,
+          22,
+          22,
+          13
+        ],
+        "note": "657 DMK 105 son fıkra ve 108/A: Hakları korunarak verilen refakat izni bittikten sonra, sağlık kurulu raporu ve istek üzerine on sekiz aya kadar aylıksız izin verilebilir. Bu izin zorunlu değildir. İz notu: 105/7 etiketi ile 108/A'daki 'son fıkra' atfı arasında tutarlılık sağlanmalı. Tek doğru cevap var."
+      },
+      "ref": "ADL_06008",
+      "id": "5905a319b214bf3d0217a5a0d7f2e53038517abeaf299264d43ec4b3c871ff03",
+      "improvement": "bank:657-disiplin-0630-886b8887",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:657-disiplin-0630-886b8887"
+    },
+    {
+      "question": "Aylıksız izinli memurun iznine gerekçe olan durum, planlanan dönüşünden iki ay önce sona ermiştir. Memur henüz kuruma dönmemiştir. Hangi süreyi esas almalıdır?",
+      "options": [
+        "Sebebin ortadan kalkmasından itibaren on gün",
+        "Kurumun yazılı çağrısından itibaren yedi gün",
+        "Sebebin ortadan kalkmasından itibaren on beş gün",
+        "Planlanan bitişten itibaren on gün",
+        "Planlanan bitişten itibaren bir ay"
+      ],
+      "category": "657:temel",
+      "reference": "108/F",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 0,
+      "explanation": "Mazeret erken kalktığında göreve dönüş için on günlük süre sebebin ortadan kalkmasıyla başlar.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 91,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 0,
+        "score": 91,
+        "rubric": [
+          34,
+          22,
+          21,
+          14
+        ],
+        "note": "657 DMK 108/F: Mazeret, aylıksız izin bitmeden sona ererse göreve dönüş süresi, sebebin ortadan kalktığı tarihten itibaren on gündür. D şıkkı iyi bir çeldiricidir. Tek doğru cevap var."
+      },
+      "ref": "ADL_06009",
+      "id": "471b2b1e6382a9f8ed3a57152eec050406703a14ebae5fc709d71deba27f18f6",
+      "improvement": "bank:657-disiplin-0631-9bb8a460",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:eh-adl-06009"
+    },
+    {
+      "question": "Refakat sonrası aylıksız izin kullanan bir memurun mazereti izin bitimine üç ay kala kalkmıştır. İlgili, bunu izleyen on gün içinde de göreve dönmemiştir. 108. maddeye göre sonuç nedir?",
+      "options": [
+        "Yalnız aylıktan kesme cezası uygulanır.",
+        "Memuriyetten çekilmiş sayılır.",
+        "İlk izin kararındaki tarihe kadar izinli sayılır.",
+        "Yeni bir refakat izni başlamış sayılır.",
+        "İzni kendiliğinden yıllık izne dönüşür."
+      ],
+      "category": "657:temel",
+      "reference": "108/A,108/F",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+      "snapshot": "2026-12-10",
+      "correct": 1,
+      "explanation": "Refakat sonrası aylıksız izin de dönüş kuralına tabidir. Mazeretin kalkmasını izleyen on günde dönülmezse çekilmiş sayılma sonucu doğar.",
+      "producer": "codex",
+      "active": false,
+      "confidence": 88,
+      "review": {
+        "provider": "Claude Pro",
+        "answer": 1,
+        "score": 88,
+        "rubric": [
+          34,
+          22,
+          18,
+          14
+        ],
+        "note": "657 DMK 108/A ve 108/F: Mazeretin kalkmasını izleyen on gün içinde göreve dönmeyen memur, memuriyetten çekilmiş sayılır. D ve E zayıf çeldiricilerdir. Tek doğru cevap var."
+      },
+      "ref": "ADL_06020",
+      "id": "535ba94be47a6587f5a48c0542c38354ac1bd1e77f4fca67b3df35fb7daba58d",
+      "improvement": "bank:eh-adl-06020",
+      "k17": true,
+      "rights": "DISCOVERY_ONLY",
+      "scope": "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf",
+      "originalMatch": "bank:eh-adl-06020"
+    }
+  ],
+  "provider": {
+    "provider": "Claude Pro",
+    "selected": "opus",
+    "effective": [
+      "claude-opus-5-5"
+    ],
+    "usageUSD": 0.12122299999999998,
+    "billing": "subscription; CLI estimate is not invoice",
+    "request": "e08e3a9bf5063c182aca2556a3ff823a90efa004db19650e6e4e7cbfc9247499",
+    "batch": "f9992d9285743faae3dfbf16a1c11f75c7b01cc5a065a9169953573c1d63e711",
+    "scores": [
+      [
+        3,
+        33,
+        22,
+        22,
+        14,
+        "657 DMK 104/C: İlde mazeret iznini vali verir. Zaruret hâlinde öğretmen olmayan memura, birim amirinin muvafakatiyle on gün daha verilebilir ve bu ek süre yıllık izinden düşülür. Tek doğru cevap var. B ile E bilinçli kurulmuş çeldiricilerdir."
+      ],
+      [
+        2,
+        33,
+        20,
+        22,
+        13,
+        "657 DMK 104/E: İzni ana veya babadan yalnız biri kullanır. Hastalık raporu gerekir ve yılda on güne kadar, toptan ya da bölümler hâlinde kullanılabilir. 6+4 bölümlemesi kanuna uygundur. Kökteki 'çocuklarının' ifadesi tekil olmalı. Çocuk evli olmadığı için eş şartı devreye girmez. Tek doğru cevap var."
+      ],
+      [
+        0,
+        34,
+        23,
+        21,
+        14,
+        "657 DMK 104/D: Analık izni bitiminden sonraki ilk altı ayda süt izni günde üç saattir. Saat ve bölme sayısını kadın memur seçer. Beşinci ay ilk altı aya girer. Tek doğru cevap var. E şıkkı zayıf bir çeldiricidir."
+      ],
+      [
+        0,
+        34,
+        22,
+        21,
+        14,
+        "657 DMK 104/G: Yıllık ve mazeret izinlerinde, fiilî çalışmaya bağlı ödemeler dışındaki mali haklar ile sosyal yardımlara dokunulmaz. Tek doğru cevap var. D şıkkı doğru cevabın tersidir ve etkili bir çeldiricidir."
+      ],
+      [
+        3,
+        34,
+        23,
+        23,
+        14,
+        "657 DMK 105/1: Kanser gibi uzun süreli tedavi gerektiren hastalıklarda, aylık ve özlük hakları korunarak on sekiz aya kadar izin verilir. B (yalnız özlük hakları) ve E (on iki ay) güçlü çeldiricilerdir. Tek doğru cevap var."
+      ],
+      [
+        4,
+        30,
+        21,
+        22,
+        12,
+        "657 DMK 105/1 ve 105/2 (verilen metne göre): Diğer hastalıklarda üst sınır on iki aydır. Verilen metinde yatarak tedavi süresinin hesaba katıldığı belirtiliyor, buna göre 12-2-4=6 ay kalır. Cevap tamamen 105/2 metninin bu okunuşuna bağlıdır, bu yüzden metnin güncel resmî hâliyle teyit edilmesi önerilir. Sekiz ay şıkkı, yatarak tedaviyi saymayanları yakalayan iyi bir çeldiricidir."
+      ],
+      [
+        2,
+        34,
+        22,
+        22,
+        14,
+        "657 DMK 105 son fıkra (girdide 105/7 olarak etiketlenmiş): Kardeşin ağır kazası ve hayati tehlike sağlık kurulu raporuyla belgelenmişse, aylık ve özlük hakları korunarak üç aya kadar refakat izni verilir. Uzatma 'gerektiğinde' yapılır, bu yüzden B yanlıştır. Tek doğru cevap var."
+      ],
+      [
+        0,
+        33,
+        22,
+        22,
+        13,
+        "657 DMK 105 son fıkra ve 108/A: Hakları korunarak verilen refakat izni bittikten sonra, sağlık kurulu raporu ve istek üzerine on sekiz aya kadar aylıksız izin verilebilir. Bu izin zorunlu değildir. İz notu: 105/7 etiketi ile 108/A'daki 'son fıkra' atfı arasında tutarlılık sağlanmalı. Tek doğru cevap var."
+      ],
+      [
+        0,
+        34,
+        22,
+        21,
+        14,
+        "657 DMK 108/F: Mazeret, aylıksız izin bitmeden sona ererse göreve dönüş süresi, sebebin ortadan kalktığı tarihten itibaren on gündür. D şıkkı iyi bir çeldiricidir. Tek doğru cevap var."
+      ],
+      [
+        1,
+        34,
+        22,
+        18,
+        14,
+        "657 DMK 108/A ve 108/F: Mazeretin kalkmasını izleyen on gün içinde göreve dönmeyen memur, memuriyetten çekilmiş sayılır. D ve E zayıf çeldiricilerdir. Tek doğru cevap var."
+      ]
+    ]
+  },
+  "lawHash": "619bf1f24418325e2f60c909c086f897d8b5ddfd6116bf70b684dd50a73a5cc8",
+  "pgmHash": "faa05d7c4c88dc5323321542863261a2bd7ac9420f3436aadb778e56b7c72153",
+  "postPilot": [
+    {
+      "rule": "104/B",
+      "stage": "DRAFT_PENDING_INDEPENDENT_REVIEW",
+      "receipt": {
+        "reference": "104/B",
+        "category": "657:temel",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+        "snapshot": "2026-12-10",
+        "active": false,
+        "confidence": null,
+        "correct": "A",
+        "explanation": "657 sayılı Kanun m. 104/B hükmüne göre memura eşinin kardeşinin ölümü hâlinde de isteği üzerine yedi gün izin verilir.",
+        "question": "Devlet memuru Ayşe Hanım'ın eşinin kardeşinin vefatı üzerine talep ettiği mazeret iznine ilişkin vaka sorusu.",
+        "wrong": [
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "provider": {
+          "status": "PASSED",
+          "selectedModel": "gemini-4-hydrogen-low",
+          "effectiveModel": null,
+          "outputTokens": 1340,
+          "receiptSha256": "cb36577670932df6066cb01c4e1eef87e756f484a874b6a9fccf44b8a1b9ea05"
+        },
+        "bankMatches": [],
+        "archiveExact": false
+      }
+    },
+    {
+      "rule": "104/B",
+      "stage": "BLIND_FOLLOWUP",
+      "receipt": {
+        "answer": -1,
+        "rubric": [
+          30,
+          8,
+          0,
+          4
+        ],
+        "note": "Verilen 657/104-B hükmü vakayı açıkça karşılıyor: 'kendisinin veya eşinin ana, baba ve kardeşinin ölümü' ifadesi eşin kardeşini kapsar. Bu nedenle Ayşe Hanım'a isteği üzerine yedi gün mazeret izni verilir. Ancak seçenekler yalnızca 'A, E, C, B, D' harf etiketlerinden oluşuyor ve hiçbirinin içeriği yok. Yedi gün iznin hangi seçeneğe karşılık geldiği belirlenemediği için tek doğru seçenek saptanamıyor. Soru kökü de gerçek bir soru cümlesi değil; yalnızca vakanın özetinden ibaret. Talebin kime, hangi tarihte, hangi süreyle yapıldığı ve sorunun neyi ölçtüğü belirtilmemiş. Çeldiriciler içeriksiz olduğundan değerlendirilemiyor. Seçeneklerin sırası da karışık ve anlamsız. Mevzuat puanı, hükmün vakaya doğrudan ve doğru uygulanabilir olmasına dayanıyor. Diğer kriterler içerik eksikliği nedeniyle düşük kaldı.",
+        "provider": "Claude Pro",
+        "selected": "opus",
+        "effective": [
+          "claude-opus-5-5"
+        ],
+        "usageUSD": 0.033207,
+        "score": 42,
+        "request": "6587b312a0bc7a9b187f7c4d4d8d82d048cdd992eff3bc964f17fdf55a78861d",
+        "correctIndex": 0
+      }
+    }
+  ],
+  "worker": {
+    "at": 1797382208,
+    "paused": false,
+    "screened": 60,
+    "jobs": [
+      [
+        "104/B",
+        "REVISION",
+        "BLIND_FOLLOWUP"
+      ]
+    ],
+    "next": "30 min / max 2 calls per rolling 24h",
+    "leases": []
+  },
+  "preliminaryLocalLabels": {
+    "Anayasa": 23,
+    "HOLD": 37
+  },
+  "snapshotHistory": [
+    [
+      "2bd4c7b8eb9286a7b238db2dc4aab52111dd7217785b23e3dc5edc3bfadf9940"
+    ],
+    [
+      "df57fb87794ffeed0d2209d68a1e610358aacca29e4844ba7d5f1c7d5d4a9dc9"
+    ]
+  ]
+}

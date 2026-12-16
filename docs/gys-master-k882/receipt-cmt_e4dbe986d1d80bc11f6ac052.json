@@ -1,0 +1,419 @@
+{
+  "comment": "cmt_e4dbe986d1d80bc11f6ac052",
+  "receiptSHA256": "468410fdedf8b63d598f95b03144b9219d601ed2eb41089183aa1970c5ca142c",
+  "counters": {
+    "at": "2026-12-16T18:17:36.315751+00:00",
+    "categorized": 141215,
+    "distinct": 180948,
+    "error": null,
+    "errors": 4,
+    "exact": 10836,
+    "existing": 15660,
+    "imported": 191784,
+    "jobs": [
+      [
+        "104/B",
+        "HOLD",
+        "BLIND_FOLLOWUP",
+        96
+      ],
+      [
+        "104/F",
+        "HOLD",
+        "BLIND_FOLLOWUP",
+        98
+      ]
+    ],
+    "last": [
+      "e3314d7764f157f34feb5d3f4805a8f08fc14d76b93157fe386c77b8af29d0db",
+      "2026-12-16T18:15:40+00:00",
+      "BLIND_FOLLOWUP"
+    ],
+    "leases": [],
+    "near": 22423,
+    "next": "2026-12-17T00:48:06+00:00",
+    "paused": false,
+    "reviewEvents": 13,
+    "reviewed": 12,
+    "revised": 1,
+    "screened": 180948,
+    "snapshot": "ed13b563561b6b4f6b35e11c201abc8ea5f1f40fa9205df83da6de65735e8344",
+    "states": {
+      "DUPLICATE": 22423,
+      "HOLD": 12,
+      "IMPROVE": 15648,
+      "INVENTORY": 142865
+    },
+    "unresolved": 39733
+  },
+  "packages": 95,
+  "bank": 37137,
+  "bankDelta": {
+    "gys-sorular-akdeniz-657-uyarlanmis.json": [
+      "60a2623fbac65532ac79c8e340d861c790fa763c9a36449a69342c853deca1c9",
+      "f1f72b4a3a5cfe0c796394f10b6370860bfaf3531ee033845fec96b7b6c416b1"
+    ],
+    "gys-sorular-cikmis-2025.json": [
+      "6765e01fb8ae037d3f19e69133bde7314dd1235752f692b21242816b794086df",
+      "532ed0570e801d2a79a7acda97b35ca6fc8784742da66d05eda18e97878c21a1"
+    ],
+    "gys-sorular-cikmis-ortak.json": [
+      "c13dbc5d179021ff4e777e6492cdac185a87d7ff9685fd235e329197a88427ac",
+      "6c3bfed69fe1172a528e72342abd8ae6a0e0dcfbcebc8f792faf97bad34ce6ec"
+    ],
+    "gys-sorular-dot-uretim.json": [
+      null,
+      "6657bc5f613824d315bfb4c812315da962bece5e1a50aa947d463177b7cd6157"
+    ],
+    "gys-sorular-eh-657.json": [
+      "6109898bf46b17e087a4f5d974397896874d2f515542b337607d618d9efea322",
+      "dd1c380340fe2a9903d917ece7a7a941de6402573800c06b6d18025ae235c0ff"
+    ],
+    "gys-sorular-eh-magdur-aile.json": [
+      "3056c9a8719fefa3c25c81d04bbc2c1aaded030d95061e5469deb7bbd054a2b5",
+      "d7fe0625b9d73f2c4489d136719b4ffbb28f1cedaf48e44fc3a08d8bdd79b041"
+    ],
+    "gys-sorular-eh-ortak.json": [
+      "d6380d43407ef4c125f5cd51b294938790c90dabab041f2b11223072ebffd61d",
+      "414f2e229f29021f289a345ace0e61db0346503f1c788641a7959165917531d8"
+    ],
+    "gys-sorular-eh-tebligat.json": [
+      "db269a08960e1a4c37b914232bdf8629a792bf3f48d9ecc32d292ac25ba22c22",
+      "c553d3c98060045fa6a911a2371f1eea2d5847bd66fb49c6cd6cf5ade65a506a"
+    ],
+    "gys-sorular-eski-havuz-imported.json": [
+      "a15701135382e88378dbe64387a631f432fcbb0efec4c707d9bcecbc273ddf01",
+      "1e28bf1314abb143308509e219b7a42f3341a1e552f893b8dad069523b432f0c"
+    ],
+    "gys-sorular-mevzuat-detay.json": [
+      "38bb260cda9da241c4b8f9ff0bc4b720055c090739ec09a3d64bbb6c8d47f3f1",
+      "6357bbdb626b1f3b615745214fe7d5b88694d1346c9504651987f3dbd6f96d4a"
+    ],
+    "gys-sorular-mevzuat-ozgun.json": [
+      "602315da184b670e24b21ee2be8bdbc941cef613947713d9a432ef1c7f95db7a",
+      "c5847b872373739516e901d2fc1ba937b90b9930a43e32b40ad9924a48e89893"
+    ],
+    "gys-sorular-ozgun-kapsam-a.json": [
+      "73156757f35ebcc95445387ada6773f778dc6d7bc8bea6ca2abffe1aa12adc83",
+      "af3add47a96c77c8e1d3566803a9f4677e8ddd9356b3480f2b58a7fc28ea60bb"
+    ],
+    "gys-sorular-ozgun-mevzuat-c-02.json": [
+      "6efd0de8dfecb907cb2f5a117f46fbca9b923e643c1aa98dbaffc7a40cc9ebea",
+      "a07f7e627ddac2f226c448fccfc214154ca66d7646c80d2d09f58b7df389ff8a"
+    ],
+    "gys-sorular-ozgun-mevzuat-g-02.json": [
+      "70510bdf736d55ec173a90d5e2d58f5fb626fc23711cfb41ac109703fef294ba",
+      "8c392c594f3a3be350da4234115fa7f52cf24e739ed9bfcbce15c3936d50f59c"
+    ],
+    "gys-sorular-parti6.json": [
+      "05be51a84cded09c93ca4a990e2abca262262fea86b0d79957720847b8cc056e",
+      "403a4a39462b24dc6bb0304f8fb79df203b245fa4208bd386024e2a124100973"
+    ],
+    "gys-sorular-parti9.json": [
+      "be183af40735abda71100cf8afcb43be31372f0f7287160c47ff9f70983e7fa7",
+      "0080fa867593974bf9c1315a9002da2a9a77d3b937a653326dd1afffdb079631"
+    ],
+    "gys-sorular-sorutxt-mevzuat.json": [
+      "84ac4ee30082ea4a11532ae3fa1482d50cd26569eb616af415c056e22b922bfc",
+      "4fe7205052602b07b55f33b111ba7f878d691b6a58d393323c80fc7f575c2a2e"
+    ],
+    "gys-sorular-yargi-derin.json": [
+      "48f47b075ad066b79521a1600e160f872b05935332d36f848471a691c815c6f6",
+      "8840b86c05eb10c895dcf52123bad467b326c0d42e6b80f5ef20291104ea0324"
+    ]
+  },
+  "lawHash": "619bf1f24418325e2f60c909c086f897d8b5ddfd6116bf70b684dd50a73a5cc8",
+  "pgmHash": "faa05d7c4c88dc5323321542863261a2bd7ac9420f3436aadb778e56b7c72153",
+  "sources": {
+    "ADALET_BAKANLIGI_MASTER_ICERIK_DRIVE_WORDPRESS_YENIDEN_TARAMA_2026-10-04.json": "dc7b7546b22052fa3478473fa7ac8ab3e700de52c4b419126af69deb6a603c57",
+    "ADALET_BAKANLIGI_MASTER_SORULAR_FINAL_SORU_URETIMI_TAMAMLANDI.json": "4206976f2edda18e34933efcc259518038d7e4ae855c87436331b32c40f77a15",
+    "kamusinav_sorular.txt": "8829d668b8d732667875fba3f85d41b7637382cc2ba3a130647a028e92d7db04",
+    "sorular.txt": "2d6c9bc0923ee322b09e3b50dd392d18d43da3da49be2f0cff39642a5162b122"
+  },
+  "localMethods": [
+    [
+      "local-rule",
+      42624,
+      3303
+    ],
+    [
+      "source-unit",
+      98409,
+      98409
+    ],
+    [
+      "unit-conflict",
+      412,
+      0
+    ]
+  ],
+  "events": [
+    {
+      "id": "9046a3fe6f94164dbf580f0a2dbf1bba1e73ac5365da29aa98d68ece979c0b02",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0593-d7b9f1f0",
+      "draftSHA256": "bb6d884cd1964d0d0be8575f8675ec46a8f3eb5429693a82e069d0da206ae382",
+      "score": 91,
+      "rubric": [
+        33,
+        22,
+        22,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "ddffa4ab992997810841d188f16aee7440a791730953d19f5c8601deb40a59cd"
+    },
+    {
+      "id": "62eaf5a54bd80fe0ce6e8cbb3998fe51368c9190ef1693ff7001f3e0992988bb",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0598-225f8a8f",
+      "draftSHA256": "7e3383341696ca6864a5c9700e1f5d9a7add06487847ca8ad32275bb1ec0cf25",
+      "score": 88,
+      "rubric": [
+        33,
+        20,
+        22,
+        13
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "0256f3fb71e0cc83e904be47ea4dabd6d77633a7d2c69b3f469e866f93e7e15e"
+    },
+    {
+      "id": "929879d60da5ec09cbf8c1b2991f04a2bcc1bf515ced881daf825179d1b2be61",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0599-fcfecc27",
+      "draftSHA256": "21c8ead7ee77a7f510fd62f42b2d227fd3ecc6a766e80f438a79dac95f4334b6",
+      "score": 92,
+      "rubric": [
+        34,
+        23,
+        21,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "8cbf4d2c165cd4267a92ef7e965a966116839b12ebc1722ff8360347b6e82ecf"
+    },
+    {
+      "id": "fa2f0f9947b808839c9d86c4ce7506fcac7e4c2b38e2f6cb16207353c0bdd52d",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0608-7f23ceef",
+      "draftSHA256": "e0ad911179ec482d7d8aab2770084b474f745eead633723cfdd46cde96bf965a",
+      "score": 91,
+      "rubric": [
+        34,
+        22,
+        21,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "e9bb77e0c957a43a5bbc2013232c98de3aea6486253d7e03319e28cac4bf37ee"
+    },
+    {
+      "id": "c2167e84b02ce83f29e7e2a14c395f7bfbab099567fdd8986647372d99116811",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:eh-adl-05988",
+      "draftSHA256": "a1f2c81713b4d030be1db9b3dbe85825f68055f1ac0022d0a8593b84a3cc6acc",
+      "score": 94,
+      "rubric": [
+        34,
+        23,
+        23,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "4dbeee2ec85b8a09f283d0f89ae089e60c6f67620e8681f9c1d53cb777f4f7f2"
+    },
+    {
+      "id": "7b989ff411d95b83aaed40d4962d75bd73bf507541cf27cebcf1c0007ca48572",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0613-67963e25",
+      "draftSHA256": "7824f718c3f631b2c51afcdca0446fb1db5ea045a66cd8a64615135da8fed662",
+      "score": 85,
+      "rubric": [
+        30,
+        21,
+        22,
+        12
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "7876bcc256df6a72be834e44b12adacc0dd30d1a68806f781d12e054197eabda"
+    },
+    {
+      "id": "fce17f67f3321649c547e78679c6f65f6cfa3f4dc0912f6fd47b6a78324e030b",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:eh-adl-05996",
+      "draftSHA256": "fa18f4d04ce0f113c090c28416ddfc48efedd079939e33f8e29cca4791c68a10",
+      "score": 92,
+      "rubric": [
+        34,
+        22,
+        22,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "fc1a9b6730eabcb6a0df270db47276532520b480e52b5b4234112f560ef29c45"
+    },
+    {
+      "id": "5905a319b214bf3d0217a5a0d7f2e53038517abeaf299264d43ec4b3c871ff03",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0630-886b8887",
+      "draftSHA256": "091da6700774a4f70541e46a7103c6529ce500ed3cb4317ed9248d17e1eec353",
+      "score": 90,
+      "rubric": [
+        33,
+        22,
+        22,
+        13
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "278ea7571813a0717efab5e44f9706df0a2b1a1cabaae1fff032db4aa9673c76"
+    },
+    {
+      "id": "471b2b1e6382a9f8ed3a57152eec050406703a14ebae5fc709d71deba27f18f6",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:657-disiplin-0631-9bb8a460",
+      "draftSHA256": "919176fd1b0f98c30c5af3f8e8c26d8b2c7fcedc4ea30ace00e9f1239098bc37",
+      "score": 91,
+      "rubric": [
+        34,
+        22,
+        21,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "294a001c0445ea4a0dcbb00e299fbe049582d3827b2f2bdf32a90f4a9d35792b"
+    },
+    {
+      "id": "535ba94be47a6587f5a48c0542c38354ac1bd1e77f4fca67b3df35fb7daba58d",
+      "revision": 8,
+      "time": "2026-12-16T00:45:27+00:00",
+      "stage": "PILOT",
+      "currentState": "HOLD",
+      "currentTarget": "bank:eh-adl-06020",
+      "draftSHA256": "6b3a4f9e1f6b4cd9509a76676feebb9ad8e181440bfba514c5c021764671e6ae",
+      "score": 88,
+      "rubric": [
+        34,
+        22,
+        18,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": null,
+      "reviewSHA256": "62bd1102f08feec4d539cd91e3a850d018424fbc7755f944dd49697294487fd5"
+    },
+    {
+      "id": "e3314d7764f157f34feb5d3f4805a8f08fc14d76b93157fe386c77b8af29d0db",
+      "revision": 3,
+      "time": "2026-12-16T00:50:06+00:00",
+      "stage": "BLIND_FOLLOWUP",
+      "currentState": "HOLD",
+      "currentTarget": "bank:eh-adl-05948",
+      "draftSHA256": "754d43d94be75161bed00493983273eb87a37720745106d83c66c11055164904",
+      "score": 42,
+      "rubric": [
+        30,
+        8,
+        0,
+        4
+      ],
+      "answerMatch": false,
+      "provider": "Claude Pro",
+      "effective": [
+        "claude-opus-5-5"
+      ],
+      "reviewSHA256": "69d5ef73e658bd8dcb90bd97fef17a6ccb5e9377bbf72afe9248bcdabadac625"
+    },
+    {
+      "id": "fcf965e36c60489631342bf81700d380f28d0b89218614b71419fcf2c2650bf5",
+      "revision": 3,
+      "time": "2026-12-16T10:49:01+00:00",
+      "stage": "BLIND_FOLLOWUP",
+      "currentState": "HOLD",
+      "currentTarget": "bank:eh-adl-05949",
+      "draftSHA256": "0d2755124573691d55f45182f91bb5f33e520b3756dc59cb85e8332b8f0c8f80",
+      "score": 98,
+      "rubric": [
+        35,
+        25,
+        24,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": [
+        "claude-opus-5-5"
+      ],
+      "reviewSHA256": "35218d5d1e2e0c02c17f71e2e8b9b2b5606c7a108e555664e9badc033030a98d"
+    },
+    {
+      "id": "e3314d7764f157f34feb5d3f4805a8f08fc14d76b93157fe386c77b8af29d0db",
+      "revision": 5,
+      "time": "2026-12-16T18:15:40+00:00",
+      "stage": "BLIND_FOLLOWUP",
+      "currentState": "HOLD",
+      "currentTarget": "bank:eh-adl-05948",
+      "draftSHA256": "f350975970db330335579256a64e69b66e659ac778134dd7ad036dbd5a23dd4f",
+      "score": 96,
+      "rubric": [
+        35,
+        24,
+        23,
+        14
+      ],
+      "answerMatch": true,
+      "provider": "Claude Pro",
+      "effective": [
+        "claude-opus-5-5"
+      ],
+      "reviewSHA256": "ffa7bbf5f0d81db6e04b2f4c50dbd100a1640c46538475c69a2083df4b98f861"
+    }
+  ],
+  "scope": "Local passive registry only. No API bank synchronization or publication."
+}

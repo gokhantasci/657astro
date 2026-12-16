@@ -1,0 +1,435 @@
+{
+  "snapshots": [
+    {
+      "at": "2026-12-16T18:24:09.0991094+00:00",
+      "apiDirtyCount": 487,
+      "passiveExcluded": 452,
+      "center": 50,
+      "live": 18227,
+      "build": "cc18f3b2df59",
+      "hash": "7404916662433a1195374dad779b11ace692397bdae49c11857d0d7cdc4e8535",
+      "checks": [
+        {
+          "id": "eh-adl-07300",
+          "apiRevision": 3,
+          "fields": [],
+          "liveExplanation": "0f45f36e19a6a3654125145a4331625a18bd5f0813fd25ed7a1e52c0c22b2f50",
+          "apiExplanation": "0f45f36e19a6a3654125145a4331625a18bd5f0813fd25ed7a1e52c0c22b2f50",
+          "html": "8f2592792582d90e8b899c8272511b324c42bd922e1caca0ad63a34c86c1e276"
+        },
+        {
+          "id": "eh-adl-07314",
+          "apiRevision": 3,
+          "fields": [],
+          "liveExplanation": "4acece8d47169cc1d71a43aa6e12457a8a0a2e3d0bb4e1faf0b3c994df7f5933",
+          "apiExplanation": "4acece8d47169cc1d71a43aa6e12457a8a0a2e3d0bb4e1faf0b3c994df7f5933",
+          "html": "44a4d5ea0bc2ace58380bfb9316c90fad67e9cfad84e10a82b726a609ae835a4"
+        },
+        {
+          "id": "eh-adl-07355",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "maddeler",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "fbb8172ae215f66502299642f04ecd93f1c6aafbac7b7ee1ec5f7137a4408ca6",
+          "apiExplanation": "cb9c0ad7de0bdbf2d5630bd82d146c4c9bfabf8a075f9afc064622a46b6a4d63",
+          "html": "84cf65c1c71cd6d85d1a5de69eee25bcde3a7a732f59b26a3f67c2989d0a023f"
+        },
+        {
+          "id": "eh-adl-07356",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "maddeler",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "f2bc28a2919718994499fcad90260b4f1ca29ca895bf03602ca2c980dbf75ee5",
+          "apiExplanation": "1c28a85f334039f722a30579fd7e0343f78a854d70bbbfe1b3967eac38b266bd",
+          "html": "e2f1e18dd89248e249bbe2284ce167b45838c82d7ade9affd90b525ea91de9bc"
+        },
+        {
+          "id": "eh-adl-07357",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "maddeler",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "952361837ef530e8c9cdba24b0009c27194db87d207a9a84f574d578fe83c0d9",
+          "apiExplanation": "e3d3d8f2800a2b2af3271c09bed63f0e22d0fe85f7cfd76595e8b58524e808f3",
+          "html": "9f1c543a2b224ed6a1862d053acab3fae5e97124d11bd20da52eb7d803a6f728"
+        },
+        {
+          "id": "eh-adl-07358",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "1a3f225a4b27b5ab2deacd01f867b80ae01c90d685aafe31d1d4253e431fc537",
+          "apiExplanation": "6e86d49caf8fca324eb1d21d1530ec411beca7eb1accecd143be6113b225f627",
+          "html": "c1b4f044d2642ea4bcb24afe417cc5008839fdff0f6e7b6a13660dca572ce800"
+        },
+        {
+          "id": "eh-adl-07359",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "707424486941963bc4a7433158bc801d1c49049b4846ecd2da8abbb57a4ff0f3",
+          "apiExplanation": "0b4e246f062cfd5a0446a7a1b859f4a791437fcac022c6ee66139f33fec31b12",
+          "html": "6b049306843af55dfdffb23040f79e502b38857ab5938bc431bdf17da7e4d612"
+        },
+        {
+          "id": "eh-adl-07360",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "3e3ae1ff30eff8d0e5219b262a2720c41495564f41f27f4fed85edc996e31ab2",
+          "apiExplanation": "44532c0a3217008d2418cf4062f2d8aae91ccba451a05e70fa6fe0098543eb6f",
+          "html": "3cb9403619430a7a7792ad995553afa4d7120b50fe1e67467741e5ee79f4d13d"
+        },
+        {
+          "id": "eh-adl-07361",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "ef4718b0c4d2bb560314c6779df1277f38422e9c75cad5ae6b15e96ee23d8aae",
+          "apiExplanation": "729873bd40cc0dc904845c6068c987e750cb000fd84d3476aefd34d9e144fe91",
+          "html": "626f3960af1fe7bb7d20fbea2da53036f13b032ec76261ccbbcbefcc471baa57"
+        },
+        {
+          "id": "eh-adl-07362",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "449afc0a5d84064719282ebbdaf1f84e210073767c073635a7ee9eeefe6ec27e",
+          "apiExplanation": "ee3a6067fcbfd799288896054e9b60baf15276183c566f29baf04de271c0615b",
+          "html": "15b8b4209577867621feece05a7f65c08d1c4b551c6e0a12a2829f09e1e45382"
+        },
+        {
+          "id": "eh-adl-07363",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "e5fc3c1c99047e7d3bfa4a5d86a8f4ea0bcb6ad70781cffa0aa7dc51f2f4b857",
+          "apiExplanation": "f17c471da4d0bfe67c2ad9d7cfb3dfce776fe3de946a28b1a92fc36ad5d8c64f",
+          "html": "400280405168ec405343b3ca3123fa4c416e05943f7a38f2d9707406306ef3c9"
+        },
+        {
+          "id": "eh-adl-07364",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "dfd57d9ce11e156083fc27449c12c3a651a3b418d70d4398933d07ba3987a855",
+          "apiExplanation": "d39d48cd35b93481892d1b58b8b7841fda43b25395f6fd0dbbb27a8687787c1f",
+          "html": "c9fea7eec20f85107e9ecdfb87b89a2d248503b1517bbf21a54f7940e7c4e593"
+        },
+        {
+          "id": "eh-adl-07365",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "3f08272dbab6d6a8cdd424c89b3e6e930cf1e4913c2bfa80e069d4e0330c9c47",
+          "apiExplanation": "cb61e0cadfb755f019158aceeabbdd0e93220fdeef5af8fcd1616beb3c9c98e7",
+          "html": "b52352644d26cc2eb6cb281ad66bc801609481d696c68d3dcfe74cc4330b04bd"
+        },
+        {
+          "id": "eh-adl-07366",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "1a258826c440e1f4e3a4b2dedb6306c197ffd75fd2772dc62f2cf80cd8227b84",
+          "apiExplanation": "324a0ea05e790289cedbfa497928a40d590b22a584081a389af00df5aa2abfd7",
+          "html": "f2cb8a23c293e0ff1f92d0ad046a94515e704b533be8a02ab24036ccc055632a"
+        },
+        {
+          "id": "eh-adl-07367",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "cde19e3c54a65d6c7f2666ce3a37b433af419c170bf5826bfd4d0df17e3244f1",
+          "apiExplanation": "3d28fc8c014958f37629dba8817e89e426063291e884972e36b3ff0f7dd13129",
+          "html": "98ba5a9f0ef32d352f89f25cb638bde88db6f2732f6f4f5aae766d9bfe39c890"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T18:24:36.2311641+00:00",
+      "apiDirtyCount": 487,
+      "passiveExcluded": 452,
+      "center": 50,
+      "live": 18227,
+      "build": "cc18f3b2df59",
+      "hash": "7404916662433a1195374dad779b11ace692397bdae49c11857d0d7cdc4e8535",
+      "checks": [
+        {
+          "id": "eh-adl-07300",
+          "apiRevision": 3,
+          "fields": [],
+          "liveExplanation": "0f45f36e19a6a3654125145a4331625a18bd5f0813fd25ed7a1e52c0c22b2f50",
+          "apiExplanation": "0f45f36e19a6a3654125145a4331625a18bd5f0813fd25ed7a1e52c0c22b2f50",
+          "html": "6840c99471879677ba82a2421f42e15f6bad7c92b9b2c1a39f4876cd52a72f89"
+        },
+        {
+          "id": "eh-adl-07314",
+          "apiRevision": 3,
+          "fields": [],
+          "liveExplanation": "4acece8d47169cc1d71a43aa6e12457a8a0a2e3d0bb4e1faf0b3c994df7f5933",
+          "apiExplanation": "4acece8d47169cc1d71a43aa6e12457a8a0a2e3d0bb4e1faf0b3c994df7f5933",
+          "html": "99c4e9033db767c17d0f3152f2b0343d79a843cc141a54179d004551227da92b"
+        },
+        {
+          "id": "eh-adl-07355",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "maddeler",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "fbb8172ae215f66502299642f04ecd93f1c6aafbac7b7ee1ec5f7137a4408ca6",
+          "apiExplanation": "cb9c0ad7de0bdbf2d5630bd82d146c4c9bfabf8a075f9afc064622a46b6a4d63",
+          "html": "ede62eed54fa1793dc20e93181a95f4079847a414481c06850b2d6475abdbbb8"
+        },
+        {
+          "id": "eh-adl-07356",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "maddeler",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "f2bc28a2919718994499fcad90260b4f1ca29ca895bf03602ca2c980dbf75ee5",
+          "apiExplanation": "1c28a85f334039f722a30579fd7e0343f78a854d70bbbfe1b3967eac38b266bd",
+          "html": "83e336d2b775f2a7cb1536b92991bd652f2c9ceaadfdf86d634893cfaa2031d4"
+        },
+        {
+          "id": "eh-adl-07357",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "maddeler",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "952361837ef530e8c9cdba24b0009c27194db87d207a9a84f574d578fe83c0d9",
+          "apiExplanation": "e3d3d8f2800a2b2af3271c09bed63f0e22d0fe85f7cfd76595e8b58524e808f3",
+          "html": "63023117a1fecd76647eb20dc0db99d5d38dca7759bf51d3e6d995b20e7ffb12"
+        },
+        {
+          "id": "eh-adl-07358",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "1a3f225a4b27b5ab2deacd01f867b80ae01c90d685aafe31d1d4253e431fc537",
+          "apiExplanation": "6e86d49caf8fca324eb1d21d1530ec411beca7eb1accecd143be6113b225f627",
+          "html": "a7368ab272ffd50e252715cf721169730f71ca9b0aec3c157d367b2d440f10f2"
+        },
+        {
+          "id": "eh-adl-07359",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "707424486941963bc4a7433158bc801d1c49049b4846ecd2da8abbb57a4ff0f3",
+          "apiExplanation": "0b4e246f062cfd5a0446a7a1b859f4a791437fcac022c6ee66139f33fec31b12",
+          "html": "49dcb2bc0109272b824605978ada8aa9f33699f9ad091b4e85c918485987e918"
+        },
+        {
+          "id": "eh-adl-07360",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "3e3ae1ff30eff8d0e5219b262a2720c41495564f41f27f4fed85edc996e31ab2",
+          "apiExplanation": "44532c0a3217008d2418cf4062f2d8aae91ccba451a05e70fa6fe0098543eb6f",
+          "html": "7cc98a1e967035ff96278d7e3df8ff262f4e3e050fa7cec32320371ce2bc4ad7"
+        },
+        {
+          "id": "eh-adl-07361",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "ef4718b0c4d2bb560314c6779df1277f38422e9c75cad5ae6b15e96ee23d8aae",
+          "apiExplanation": "729873bd40cc0dc904845c6068c987e750cb000fd84d3476aefd34d9e144fe91",
+          "html": "3f6c84b87609511e61dcf7508c2b7016cadc4c571223264b9a059cf34c9039d3"
+        },
+        {
+          "id": "eh-adl-07362",
+          "apiRevision": 3,
+          "fields": [
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "449afc0a5d84064719282ebbdaf1f84e210073767c073635a7ee9eeefe6ec27e",
+          "apiExplanation": "ee3a6067fcbfd799288896054e9b60baf15276183c566f29baf04de271c0615b",
+          "html": "f083a7769ce2d96ed19746530bf94d1d0791b35fb7abe5ab3e069ec34e526b24"
+        },
+        {
+          "id": "eh-adl-07363",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "e5fc3c1c99047e7d3bfa4a5d86a8f4ea0bcb6ad70781cffa0aa7dc51f2f4b857",
+          "apiExplanation": "f17c471da4d0bfe67c2ad9d7cfb3dfce776fe3de946a28b1a92fc36ad5d8c64f",
+          "html": "ec887754fe6d8df6e541723c199f46fccf4c483bd772de6a45d06cf48c32b4df"
+        },
+        {
+          "id": "eh-adl-07364",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "dfd57d9ce11e156083fc27449c12c3a651a3b418d70d4398933d07ba3987a855",
+          "apiExplanation": "d39d48cd35b93481892d1b58b8b7841fda43b25395f6fd0dbbb27a8687787c1f",
+          "html": "1cd257e458f47f2f8f9a10b0d61d05f4e2f0f9d0fd8a862d4b672c2057cd1eb2"
+        },
+        {
+          "id": "eh-adl-07365",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "3f08272dbab6d6a8cdd424c89b3e6e930cf1e4913c2bfa80e069d4e0330c9c47",
+          "apiExplanation": "cb61e0cadfb755f019158aceeabbdd0e93220fdeef5af8fcd1616beb3c9c98e7",
+          "html": "d0841b455462e136ff4cfedb5b6a491ccc29dc60c0ecbeb958b3e3c893f409dc"
+        },
+        {
+          "id": "eh-adl-07366",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "1a258826c440e1f4e3a4b2dedb6306c197ffd75fd2772dc62f2cf80cd8227b84",
+          "apiExplanation": "324a0ea05e790289cedbfa497928a40d590b22a584081a389af00df5aa2abfd7",
+          "html": "e3c0dbce49efb2f495fb0bff0da88fc7c7d608e4ed32625aa83c1ce814b33dc4"
+        },
+        {
+          "id": "eh-adl-07367",
+          "apiRevision": 3,
+          "fields": [
+            "soru",
+            "aciklama",
+            "guven",
+            "denetimDurumu"
+          ],
+          "liveExplanation": "cde19e3c54a65d6c7f2666ce3a37b433af419c170bf5826bfd4d0df17e3244f1",
+          "apiExplanation": "3d28fc8c014958f37629dba8817e89e426063291e884972e36b3ff0f7dd13129",
+          "html": "afc318b7bce376f0c19156b30e29addf0f4a46733079fff232ea90d10776f9dc"
+        }
+      ]
+    }
+  ],
+  "passive": [
+    "eh-adl-07822",
+    "eh-adl-07820",
+    "eh-adl-07824",
+    "eh-adl-07660",
+    "eh-adl-07821",
+    "eh-adl-07777",
+    "eh-adl-06027",
+    "akdeniz-657-090",
+    "eh-adl-05960",
+    "eh-adl-05961",
+    "eh-adl-05962",
+    "eh-adl-05957",
+    "eh-adl-05959",
+    "eh-adl-05958",
+    "eh-adl-05956",
+    "eh-adl-06009",
+    "eh-adl-05966",
+    "eh-adl-05967",
+    "akdeniz-657-065",
+    "eh-adl-06568",
+    "eh-adl-05437",
+    "eh-adl-05443",
+    "eh-adl-05442",
+    "eh-adl-05438",
+    "eh-adl-05439",
+    "eh-adl-05440",
+    "eh-adl-05444",
+    "eh-adl-06512",
+    "eh-adl-05395",
+    "eh-adl-07247",
+    "eh-adl-07259",
+    "eh-adl-07287",
+    "eh-adl-07288",
+    "eh-adl-07289",
+    "eh-adl-07290",
+    "eh-adl-07368",
+    "eh-adl-07369",
+    "eh-adl-07370",
+    "eh-adl-07371",
+    "eh-adl-07372"
+  ],
+  "patchHash": "5737bebef37d0c5238a61e8b10afb6b520e18375a386b90229b49de343417916"
+}

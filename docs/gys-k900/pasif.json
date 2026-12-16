@@ -1,0 +1,2211 @@
+{
+  "finding": "fnd_42bf8d223c32101c7cdc79f6",
+  "dot": "cmt_7853b9a64cefd4584bf874bd",
+  "groupCounts": {
+    "CMK": 4,
+    "AY": 24,
+    "TR": 22
+  },
+  "states": {
+    "HOLD": 46,
+    "QUARANTINE": 2,
+    "DUPLICATE": 2
+  },
+  "sources": {
+    "2709.json": "67b7e6050671be7cd7d565ce96302d835b3b2f6581426e9a031eb339243c037b",
+    "5271.json": "97b9d1410a3ff4d957de467a02b80ab992124bbcdfbb936c3b4a78bb312cb4dc",
+    "5237.json": "0c0752c8c7f67a1537b90aa2b7378d2949df1f344f911717b0cb5d280f973b2a",
+    "aym.html": "329f5ec6e9feb491398bb76f7331a75702bea072a4b6a83f3137369e06bdd12d",
+    "04-sayilarin-yazilisi.html": "df1a00dfae74f1e925114004cc451d5c616630467f1d9ead4228a926ec3140ee",
+    "05-buyuk-harflerin-kullanildigi-yerler.html": "3d960fd55197c44a1f5ee53200cfa0918fca436cd5de9688ae9fb51c743526c0",
+    "09-noktalama-isaretleri.html": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da"
+  },
+  "items": [
+    {
+      "id": "5271-korumaarama-0412-fd593063",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "5271:koruma-arama",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:28.827Z",
+      "priorScore": 58,
+      "priorDecision": "needs_fix",
+      "reviewHash": "3963cae3b6bcb7a71f21e7d70413e3eeec30d0cdaac47fc28672552c988fa698",
+      "originHash": "27934e75e1d58bd26f7f49ec5105bf6044d4a1dce645990313a294153371416f",
+      "sourceHash": "fea0b89cb884726ed1ecdf12d7b19b1c564a955aa13c0e240282bc2f47a0e9c4",
+      "apiHash": "1e0e28f97245a3ba826353079c68cc915cea206cdf26fae6b92f3e7441d44000",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [
+        {
+          "kanun": "5237",
+          "madde": "220"
+        },
+        {
+          "kanun": "5237",
+          "madde": "314"
+        }
+      ],
+      "newScore": null,
+      "skill": "Müdafilikten yasaklama",
+      "draft": {
+        "question": "TCK m.314 kapsamında yargılanan sanığın müdafii hakkında da CMK m.151/3 kapsamındaki bir suçtan kovuşturma vardır. Hangi değerlendirme doğrudur?",
+        "choices": [
+          "Yasak kararı yalnız baro tarafından verilebilir.",
+          "Hüküm sadece CMK m.314 kapsamındaki suçları düzenler.",
+          "Kanuni koşullarla müdafilikten yasaklama kararı verilebilir.",
+          "Müdafi hakkında ihbar bulunması tek başına yeterlidir.",
+          "Yalnız sanığın suçlanması müdafiliği kendiliğinden bitirir."
+        ],
+        "correct": 2,
+        "explanation": "CMK m.151/3 atfı TCK m.220 ve 314 ile terör suçlarına ilişkindir. Avukat hakkında da kapsamdaki suçtan kovuşturma aranır. Yasaklama kendiliğinden doğmaz."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "5271",
+      "rule": "151/3",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+      "maddeler": [
+        {
+          "kanun": "5271",
+          "madde": "151",
+          "fikra": "3"
+        }
+      ],
+      "bolum": "5271:yazi-isleri-kapsam",
+      "near": []
+    },
+    {
+      "id": "5271-korumaarama-0682-d6eb4f2f",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "5271:koruma-arama",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:28.869Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "126ab6bdc2978b6cbc43d563258cfb502dfe5481cb2c1ead2cbc3ab1fe4acdce",
+      "originHash": "9dc19319fd13a84b22f101a3018a9bc2095160da82d7c03a205d43f47539b5f2",
+      "sourceHash": "b5afca1b9bc147c9f826960fbc9cba7a07fea132fcd56fe6c47e1a6a99f11e12",
+      "apiHash": "2110f46de344d70e5d93f0d7b3f502eaa1187ad6123d47dd968b8250f673a6ec",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Yoklukta duruşma",
+      "draft": {
+        "question": "Kendi talebiyle bağışık tutulmayan ve müdafi aracılığıyla temsil yetkisini kullanmayan sanığa yokluğunda yapılan duruşmanın kararları tebliğ edilmiştir. CMK m.198’deki özel istem süresi nedir?",
+        "choices": [
+          "Tebliğden itibaren üç gün",
+          "Kesinleşmeden itibaren on gün",
+          "Öğrenmeden itibaren iki hafta",
+          "Tebliğden itibaren bir hafta",
+          "Duruşmadan itibaren yedi gün"
+        ],
+        "correct": 3,
+        "explanation": "Kanuni nedenlere dayalı eski hâle getirme isteminde özel süre tebliğden başlar. İstemle bağışıklık veya temsil yetkisinin kullanılması bu yolu kapatır. Sorgu sonrası bağışıklık ile mahkemenin hazır bulunmayı istemesi farklı hususlardır."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "5271",
+      "rule": "196/1,197,198/1,198/2,199",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+      "maddeler": [
+        {
+          "kanun": "5271",
+          "madde": "196",
+          "fikra": "1"
+        },
+        {
+          "kanun": "5271",
+          "madde": "197"
+        },
+        {
+          "kanun": "5271",
+          "madde": "198",
+          "fikra": "1"
+        },
+        {
+          "kanun": "5271",
+          "madde": "198",
+          "fikra": "2"
+        },
+        {
+          "kanun": "5271",
+          "madde": "199"
+        }
+      ],
+      "bolum": "5271:yazi-isleri-kapsam",
+      "near": []
+    },
+    {
+      "id": "5271-korumaarama-0745-d9ebf223",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "5271:koruma-arama",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:28.878Z",
+      "priorScore": 60,
+      "priorDecision": "needs_fix",
+      "reviewHash": "a13f26b2de81a6ec13ee4e09a5ccb32d8b94e2b261406580247ab57a71442086",
+      "originHash": "58fd1548aa5af9eba35d3901fd9439550a90401079233100d4ccf36c012e2664",
+      "sourceHash": "5de7c43a9f7828b446648f71d0ff5e9ccd274e00aceac73b3df94afbba18c813",
+      "apiHash": "9141c2000238d263ee331bf7e6ff3d566b30aa58e8386aec4451568752013baa",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Müzakere ve oylama",
+      "draft": {
+        "question": "Mahkeme başkanı mahkemesinde staj yapan bir avukat adayına müzakerede hazır bulunma izni vermiştir. Adayın konumu nedir?",
+        "choices": [
+          "Kıdemsiz üyeden önce oy verir.",
+          "Yalnız oy eşitliğinde oy verir.",
+          "Müzakereye katılır ancak oyunu başkana bildirir.",
+          "Hazır bulunabilir ancak müzakereye katılıp oy kullanamaz.",
+          "Başkanın izni olsa da salonda bulunamaz."
+        ],
+        "correct": 3,
+        "explanation": "Müzakereye yalnız hükme katılacak hâkimler katılır. Yardımcılar ve ilgili stajyerler izinle hazır bulunabilir. Oylar kıdemsiz üyeden başlayarak toplanır, başkan son oyunu verir. Karşı oyun gerekçesi tutanakta gösterilir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "5271",
+      "rule": "224/2,227/1,227/2,229/1",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+      "maddeler": [
+        {
+          "kanun": "5271",
+          "madde": "224",
+          "fikra": "2"
+        },
+        {
+          "kanun": "5271",
+          "madde": "227",
+          "fikra": "1"
+        },
+        {
+          "kanun": "5271",
+          "madde": "227",
+          "fikra": "2"
+        },
+        {
+          "kanun": "5271",
+          "madde": "229",
+          "fikra": "1"
+        }
+      ],
+      "bolum": "5271:yazi-isleri-kapsam",
+      "near": []
+    },
+    {
+      "id": "5271-korumaarama-0869-27827410",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "5271:koruma-arama",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:28.761Z",
+      "priorScore": 70,
+      "priorDecision": "needs_fix",
+      "reviewHash": "0debd186681b25af2e12f1fc082e3f645bcef4b421afdc0f1ef16400587eec06",
+      "originHash": "08abce681fc05bc35bf4ae23a5885406942a0e273f362684f85e8086d4277cc7",
+      "sourceHash": "bef040f27291a7f6c74e9482b010fed232730ec89af876cdddf849be92b1e512",
+      "apiHash": "e972c2b746a4de28fe7b0952d562a990940947a9b2baff4bf3fa86f57c878328",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "İtiraz usulü",
+      "draft": {
+        "question": "Özel hüküm bulunmayan bir durumda ilgilinin itiraz süresi ile itirazı yerinde görmeyen mahkemenin dosyayı yetkili mercie gönderme süresi sırasıyla nedir?",
+        "choices": [
+          "Tebliğden itibaren bir hafta ve en çok üç gün",
+          "Öğrenmeden itibaren bir ay ve en çok beş gün",
+          "Öğrenmeden itibaren iki hafta ve en çok yedi gün",
+          "Karardan itibaren üç gün ve en çok iki hafta",
+          "Öğrenmeden itibaren iki hafta ve en çok üç gün"
+        ],
+        "correct": 4,
+        "explanation": "M.268 başvuru ile gönderme sürelerini ayırır. İtiraz kendiliğinden infazı durdurmaz. Karşı tarafa bildirim mümkündür. Kanuni istisna dışında karar duruşmasız verilir, gerektiğinde savcı ve ardından müdafi veya vekil dinlenir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "5271",
+      "rule": "267,268/1,268/2,269,270,271",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+      "maddeler": [
+        {
+          "kanun": "5271",
+          "madde": "267"
+        },
+        {
+          "kanun": "5271",
+          "madde": "268",
+          "fikra": "1"
+        },
+        {
+          "kanun": "5271",
+          "madde": "268",
+          "fikra": "2"
+        },
+        {
+          "kanun": "5271",
+          "madde": "269"
+        },
+        {
+          "kanun": "5271",
+          "madde": "270"
+        },
+        {
+          "kanun": "5271",
+          "madde": "271"
+        }
+      ],
+      "bolum": "5271:yazi-isleri-kapsam",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0064-77ebe0a9",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:28.887Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "879207d06c182039f013b765a59adc69a00d1c6cb57c4045fdee32071308b520",
+      "originHash": "ae8b8493b0b3fec91664b2e5574b12233df75fe45de9bf76cc8a4b6dd67bec34",
+      "sourceHash": "55556e9aa418cbb05b8bf9239968fcfc272172515bf53b1ecfe6a57f759e1b57",
+      "apiHash": "876c5056985b00667fab23cfbf8897feeaf68db124a9e7174f6a90323768212f",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Sınırlama güvencesi",
+      "draft": {
+        "question": "Bir müdürlük yalnız kendi genelgesine dayanarak bir temel hakkın kullanımını daraltmaktadır. Anayasa’nın 13. maddesi bakımından ilk eksiklik hangisidir?",
+        "choices": [
+          "Sınırlamanın kanuna dayanmaması",
+          "Kararın yargı organınca hazırlanmaması",
+          "Genelgenin süreli olması",
+          "Önceden halkoylaması yapılmaması",
+          "Kararın oy birliğiyle alınmaması"
+        ],
+        "correct": 0,
+        "explanation": "Temel hakların niteliği m.12’de düzenlenir. M.13 sınırlamanın kanunla yapılmasını gerektirir. Kanuni dayanak bulunsa bile hakkın özü ve ölçülülük ayrıca korunur."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "12,13",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "12"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "13"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0070-377bc26c",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:42.212Z",
+      "priorScore": 68,
+      "priorDecision": "needs_fix",
+      "reviewHash": "830c59746b3727c19e625280806392ebc6112c6820cae1c0a46cec0357624fa7",
+      "originHash": "96040131f91aa57f5326774f778b6238213982e3dfe9d6191e442b213cb9f17f",
+      "sourceHash": "ea297206ebff3f5d676b7cd8c123cd7a5fc4f0a78f4cc1bd06f7953f500fa857",
+      "apiHash": "e94492e710ed1ab009f36e76290d8e52bdc882ab694a7213678f7734df871317",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Yabancıların hakları",
+      "draft": {
+        "question": "Yalnız yabancılar için öngörülen bir temel hak sınırlamasında Anayasa m.16 hangi iki koşulu birlikte arar?",
+        "choices": [
+          "Genelge ve yabancının rızası",
+          "Yönetmelik ve karşılıklılık",
+          "Cumhurbaşkanlığı kararnamesi ve süre sınırı",
+          "Kanun ve milletlerarası hukuka uygunluk",
+          "İdari karar ve diplomatik bildirim"
+        ],
+        "correct": 3,
+        "explanation": "Yabancılar bakımından özel hüküm, kanunla düzenleme ile milletlerarası hukuka uygunluğu birlikte arar."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "16",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "16"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0090-165c8673",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:42.227Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "5d1dd901c263dbebe79b9be7b45af2add1180d5a8f1b79f8c469c405f6830009",
+      "originHash": "f57e48f6459b778d95136bbb3f963372d5fa85b52164c267ed7983897bcb8789",
+      "sourceHash": "807f3ca9c873e3abc5a5a1240b9391b8553a23c55402eec0689194c9aa6da0b0",
+      "apiHash": "13d1affe6dae40df8dcfcd3bc070097ffaeb74d6e6dc2092feb905da83078279",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Kişisel güvenceler",
+      "draft": {
+        "question": "Bir derneğin üyesinin işlediği suç nedeniyle diğer üyelere yalnız üyelik temelinde ceza verilmek isteniyor. Hangi güvence doğrudan buna engeldir?",
+        "choices": [
+          "Toplantı düzenleme özgürlüğü",
+          "Sendikaya üye olmama hakkı",
+          "Dernek kurmada önceden izin aranmaması",
+          "Ceza sorumluluğunun şahsiliği",
+          "Duruşmaların açıklığı"
+        ],
+        "correct": 3,
+        "explanation": "M.38 ceza sorumluluğunu kişiye bağlar. M.33 ve 34 kapsamındaki izin güvenceleri örgütlenme ve toplantı düzenlemeyle ilgilidir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "33,34,38",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "33"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "34"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "38"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0098-71168b6a",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:42.185Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "12b663009a2debdaeea3b87d8b3c8057e9070f6cee2a893344246ff433bd4245",
+      "originHash": "fd2398d38acadc408fcef47698dca53bec9dcb66351a81229df8798fe7e0703b",
+      "sourceHash": "5adf357bf4f15f9ac0ce86219a092fd1762f9287cd9a304f8446b2534b84cdfc",
+      "apiHash": "51e1e0e1c0a3901605bdecf7962f6252cf70abd2836aea2fe8de7306f5aaf040",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Çalışma koşulları",
+      "draft": {
+        "question": "Bir işveren iş dağılımında çalışanların yaşını ve gücünü dikkate almamayı öneriyor. Bu öneriye karşı hangi anayasal kural doğrudan uygulanır?",
+        "choices": [
+          "Çalışma saatleri yalnız sendika tarafından belirlenir.",
+          "Kimse yaşına ve gücüne uymayan işte çalıştırılamaz.",
+          "İş dağılımında tek ölçüt kıdemdir.",
+          "Her iş değişikliği halkoyuna sunulur.",
+          "Her iş için meslek kuruluşunun onayı alınır."
+        ],
+        "correct": 1,
+        "explanation": "M.50 yaşa, cinsiyete ve güce uygunluğu korur. Çalışma hakkı m.49’da, sendika kurma hakkı m.51’de düzenlenir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "49,50,51",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "49"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "50"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "51"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0109-7954bcf8",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:42.164Z",
+      "priorScore": 70,
+      "priorDecision": "needs_fix",
+      "reviewHash": "a9037dedbe176401fd31e872bd1511b5da91928e45ee3cf74222967e5f9ecca2",
+      "originHash": "c7079f44d9d7bd091989c59e16ad67fbdd8be44900ad0511d53b4bd0c6ca3a8b",
+      "sourceHash": "28dae8b530d4eaa22c465f3811d80622afe1369d024ecae8894e81c304579f26",
+      "apiHash": "5cc3ca9ced45f5afa920e9cf55d86dba351acb375d49b533b7463e128d92dfad",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Verginin kanuniliği",
+      "draft": {
+        "question": "Yeni bir vergi ihdas etmek isteyen idare, mevcut bir kanundaki oran değiştirme yetkisini dayanak gösteriyor. Hangi değerlendirme doğrudur?",
+        "choices": [
+          "Yeni vergi kanunla konur, oran değiştirme yetkisi bunun yerine geçmez.",
+          "Bakanlık genelgesi yeni verginin konulması için yeterlidir.",
+          "Vergi yalnız bütçe uygulama talimatıyla konur.",
+          "Oran yetkisi yeni verginin konulmasına da yeter.",
+          "Oran değişikliği yetkisi hiçbir koşulda verilemez."
+        ],
+        "correct": 0,
+        "explanation": "Vergi koyma kanun gerektirir. Kanunun belirttiği alt ve üst sınırlar içinde oran gibi belirli unsurları değiştirme yetkisi Cumhurbaşkanına verilebilir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "73/3,73/4",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "73",
+          "fikra": "3"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "73",
+          "fikra": "4"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0130-d33af638",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:42.2Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "bdc38c888eb78d1be1cf22ad46fa12a90f16fcba1ca89b1d89a7704510e57e31",
+      "originHash": "3559fe3f5e693e1403b822797a988518051beb86f6f60eed4131a0e70cd2945a",
+      "sourceHash": "7786755d4da248763362850993fe107ea3b682bdc24410cae9b801be61464238",
+      "apiHash": "d62fd06704db14a17bf8875bef93ba5cfbd6926e9b730daaeda5860f3cb65867",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Ara seçim",
+      "draft": {
+        "question": "Genel seçimden 18 ay sonra boş üyelikler üye tamsayısının yüzde beşine ulaşmıştır. Genel seçime bir yıldan fazla vardır. Ara seçim bakımından hangi yol izlenir?",
+        "choices": [
+          "Otuz ayın dolması her durumda beklenir.",
+          "Üç ay içinde ara seçim yapılmasına karar verilir.",
+          "Boş üyelikler sonraki genel seçime kadar doldurulamaz.",
+          "Boşluk yüzde ona ulaşmadan karar alınamaz.",
+          "Cumhurbaşkanı tek başına yeni milletvekili atar."
+        ],
+        "correct": 1,
+        "explanation": "Yüzde beş boşalma, otuz aylık genel kurala istisnadır. Hiç üyesi kalmayan il veya seçim çevresi için başka bir özel kural vardır. Seçim denetimi YSK’ya aittir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "78,79",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "78"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "79"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0150-342dfb68",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:55.416Z",
+      "priorScore": 70,
+      "priorDecision": "needs_fix",
+      "reviewHash": "ef6e6847d55c19a19aa35f86e3fef18eeb57d7dad5f5842414e019149d0978cb",
+      "originHash": "7f7f3dfbc66277c0811e8baf69402302252f4a5fbfbd715ab83c78e65ea835c6",
+      "sourceHash": "8c05dce0a0fa05f82f34f07e5bb19d99a64c97c3fe59c3946e1b17c64078b3ef",
+      "apiHash": "5072c20f3480488ad913ec8508e4622ed8c0c2e84600bcd541188ce1dc1dd8d8",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Bağdaşmayan görev",
+      "draft": {
+        "question": "Milletvekilliğiyle bağdaşmayan bir görevi sürdürmekte ısrar ettiği yetkili komisyon raporuyla belirlenen üye hakkında üyeliğin düşmesine kim, nasıl karar verir?",
+        "choices": [
+          "Anayasa Mahkemesi ilk elden",
+          "TBMM Genel Kurulu gizli oyla",
+          "Yetkili komisyon salt çoğunlukla",
+          "TBMM Başkanlık Divanı açık oyla",
+          "YSK kesin kararla"
+        ],
+        "correct": 1,
+        "explanation": "M.84/3 komisyon raporundan sonra Genel Kurulun gizli oyunu arar. M.85 kapsamındaki Anayasa Mahkemesi başvurusu bu ilk kararın yerini tutmaz."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "84/3,85",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "84",
+          "fikra": "3"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "85"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0169-0ed82e8d",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:55.361Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "443b59749bf06ac2b79dd7923d1de310ccd6a7899ae5c2fa2ec7963fd8625d43",
+      "originHash": "c8a4b5ca2fe2363969ae26736d15a957e110be3da124887de5ffa1a6c27dc982",
+      "sourceHash": "2b0df1656732630dade0c8bf90d50633076928f089a817cf542120e7478785c4",
+      "apiHash": "af13f54a25c64a784bf2313c4ced25bde4195f4593324c4ea73d973ae411987d",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Toplantı yeter sayısı",
+      "draft": {
+        "question": "600 üyeli TBMM’de olağan bir kanun görüşmesi için 199 üye hazırdır. Oturumun açık olması yeterli midir?",
+        "choices": [
+          "Hayır, her toplantıda en az 301 üye gerekir.",
+          "Hayır, her kanun için 360 üye gerekir.",
+          "Evet, görüşmeler açıksa toplantı sayısı aranmaz.",
+          "Hayır, toplantı için en az 200 üye gerekir.",
+          "Evet, karar alt sınırı olan 151 toplantıya da yeter."
+        ],
+        "correct": 3,
+        "explanation": "Toplantı yeter sayısı üye tamsayısının üçte biridir. Karar yeter sayısı ve görüşmelerin açıklığı ayrı kurallardır."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "96/1,97",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "96",
+          "fikra": "1"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "97"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0170-ad00fdaf",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:55.442Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "b6f84398638a58cbc00f13dcb54d35c72fe2ad63485ca1bf61329e0285f510ae",
+      "originHash": "e05876eca84cbc8fd22fa3420d7fbfef5a6a60fe6980c0a8fc41175a610881f3",
+      "sourceHash": "8e8cf60d123712133b785e8c232efe9e1d9c00cd13f4b69124376a5c3e441182",
+      "apiHash": "35be26714184914e45970acf27e0915fa3666bcecf08eb01462cd073dc2cbf61",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Kanunun geri gönderilmesi",
+      "draft": {
+        "question": "Cumhurbaşkanlığına olağan bir kanunla birlikte bütçe kanunu gönderiliyor. Yeniden görüşülmek üzere geri gönderme yetkisi bakımından hangi ifade doğrudur?",
+        "choices": [
+          "Geri gönderme için önce Anayasa Mahkemesi kararı gerekir.",
+          "Sadece bütçe kanunu geri gönderilebilir.",
+          "Olağan kanun on beş gün içinde geri gönderilebilir, bütçe kanunu istisnadır.",
+          "Olağan kanun için süre otuz gündür.",
+          "İki kanun da on beş gün içinde geri gönderilebilir."
+        ],
+        "correct": 2,
+        "explanation": "M.89 olağan kanunlar için on beş günlük süre öngörür. Bütçe kanunları geri gönderme hükmünün dışındadır."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "89",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "89"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0190-200ef75b",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:55.429Z",
+      "priorScore": 74,
+      "priorDecision": "needs_fix",
+      "reviewHash": "8a8c05b5943d88a8b6136f3e09bf7aa37e50a3a26d57a21558f0f2a1756ac9b7",
+      "originHash": "e62ba3e6301e3adba8100cd33739ccedd0c69013dbecc169177dac283a64379b",
+      "sourceHash": "fa3989a0872ccdc67eef70f5cd87f93bd93fa9f222df48f6e726644afe65fd43",
+      "apiHash": "d93c2bb08dea8d6dc5e503d3d199b552f8dac04295ec5f59a7eea088510ccb86",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Görev suçu soruşturması",
+      "draft": {
+        "question": "600 üyeli Mecliste bir bakanın görev suçu iddiasıyla Yüce Divana sevki oylanıyor. Hangi oy sayısı ve yöntem gerekir?",
+        "choices": [
+          "En az 400 gizli oy",
+          "En az 360 gizli oy",
+          "En az 360 açık oy",
+          "En az 301 açık oy",
+          "En az 301 gizli oy"
+        ],
+        "correct": 0,
+        "explanation": "Önerge için salt çoğunluk, soruşturma açılması için beşte üç gizli oy gerekir. Sevk aşamasında eşik üçte iki gizli oydur."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "106",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "106"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0250-76fa5a1e",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:43:55.403Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "bebdc8710b681297216f26f1382e13907cfd0ff04f7f4931a8a99919fdbca60b",
+      "originHash": "d13512d1635fa695ed864942edb83e70ddca632cc7a87e6448c1179ca423d8ba",
+      "sourceHash": "a3ff1d7a03393c4a5e146d07b263b1394c2ab3f905e880be33ce09760063b474",
+      "apiHash": "c77b02c31da9ab8cb8a7b94b219beb77e81c870eb4168780326f637b53078c8e",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Seçimlerin yenilenmesi",
+      "draft": {
+        "question": "TBMM’de seçimlerin yenilenmesi için 359 kabul oyu çıkıyor. Üye tamsayısı 600 olduğuna göre hangi değerlendirme doğrudur?",
+        "choices": [
+          "Meclis kararı oluşmaz, Cumhurbaşkanının kendi yenileme yetkisi saklıdır.",
+          "Eşik 400 olduğu için Cumhurbaşkanı da karar alamaz.",
+          "Salt çoğunluk sağlandığı için karar oluşur.",
+          "Karar yalnız milletvekili seçimini yeniler.",
+          "Eksik oy MGK kararıyla tamamlanabilir."
+        ],
+        "correct": 0,
+        "explanation": "TBMM için beşte üç, yani 360 oy gerekir. Cumhurbaşkanının ayrıca karar yetkisi vardır. İki seçim birlikte yapılır."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "116",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "116"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0309-8e4e471a",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:09.118Z",
+      "priorScore": 62,
+      "priorDecision": "needs_fix",
+      "reviewHash": "2dd43d5a004c82a025cd0ad3179bcb1bf1910be1d3e828e4e0c18b05b964d23a",
+      "originHash": "a5710e5d7885ec75bc732349b0afbf8403c7b47664917b3b28cb2f6b6c49a3d2",
+      "sourceHash": "0d664d909573dbc0402c0cb7434a719cf1191a0dfa07b73c430f178670833fd4",
+      "apiHash": "d2a05667471951c52b56082cefdc0ac9eb04cb421724f7746d4e626bff026385",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Askerî mahkemeler",
+      "draft": {
+        "question": "Barış zamanında disiplin mahkemeleri dışında yeni bir askerî mahkeme kurulması teklif ediliyor. Anayasa m.142/2 bakımından sonuç nedir?",
+        "choices": [
+          "Kurulamaz, savaş hâlindeki sınırlı istisna uygulanmaz.",
+          "Kurulamaz, savaş hâlinde de hiçbir istisna yoktur.",
+          "Kurulabilir, her asker kişi için ayrı mahkeme zorunludur.",
+          "Kurulabilir, yalnız mahkemenin adı önemlidir.",
+          "Kurulabilir, disiplin mahkemeleri de aynı yetkiyi verir."
+        ],
+        "correct": 0,
+        "explanation": "Disiplin mahkemeleri ayrı tutulur. Savaş hâlinde asker kişilerin görevleriyle ilgili suçlarına bakmak üzere askerî mahkeme kurulabilmesi özel istisnadır."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "142/2",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "142",
+          "fikra": "2"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0310-3c0426c1",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:09.136Z",
+      "priorScore": 73,
+      "priorDecision": "needs_fix",
+      "reviewHash": "921a15d069302f66b9aff1ae8257794d58bd19825f86e10caeb6575fb5e92d04",
+      "originHash": "321a6bf8aaa74d694bf3aa262f1f41e8c1fc544682416b0e800d0614d2c5c5aa",
+      "sourceHash": "410f58e8983e5452ad7bdabc5b967fb09b7c625233df8294e05eb65d9f88ba09",
+      "apiHash": "f1f37683c74b09b6c40aab92ffa74bc95caf201a7606b1d2dd6b2c24d9fc3dbd",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Yargı kararının uygulanması",
+      "draft": {
+        "question": "Bir idare kendisine yöneltilen mahkeme kararını uygun gördüğü biçimde değiştirip uygulamayı ertelemek istiyor. Anayasal yükümlülüğü nedir?",
+        "choices": [
+          "Yalnız açık duruşmada verilmiş kararları uygulamalıdır.",
+          "Kararın sonucunu kurum içi kararla değiştirebilir.",
+          "Karara uymalı, onu değiştirmemeli ve yerine getirilmesini geciktirmemelidir.",
+          "Yasama organı görüş verene kadar beklemelidir.",
+          "Kararın yalnız gerekçesine uymalıdır."
+        ],
+        "correct": 2,
+        "explanation": "M.138/4 idarenin kararı değiştirmesini ve uygulamayı geciktirmesini yasaklar. Duruşmanın açıklığı ve gerekçelendirme m.141’in konusudur."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "138/4,141",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "138",
+          "fikra": "4"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "141"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0369-1ade697e",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:09.182Z",
+      "priorScore": 48,
+      "priorDecision": "needs_fix",
+      "reviewHash": "dbde124e06f5bd76ba081aabd14b100ee2be9067d91526a101adf438c40f2e58",
+      "originHash": "4df4992e5d80fab98d39dca64a3b8d7707e619cef0f8b892bcb2f289dfb7e372",
+      "sourceHash": "3296ff3c391afb15ebfef41e1331d069e2311e2464019db6f247357751847ab9",
+      "apiHash": "fa6114d0d6dcee8910bf03e4e3a4e1727b3bb6eef8193ec2f222866e3064365a",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Son inceleme istisnası",
+      "draft": {
+        "question": "Bir kanun, belirli adli ve idari kararların son incelemesini kendi yargı kollarındaki başka mercilere bırakmıştır. Yargıtay ve Danıştay hakkında hangi yorum doğrudur?",
+        "choices": [
+          "İki yargı kolunda da istisna tanınmamıştır.",
+          "Her iki yüksek mahkemenin genel son inceleme görevi de bu istisnayı içerir.",
+          "İstisna yalnız Yargıtay için geçerlidir.",
+          "İstisna yalnız idarî bir genelgeyle kurulabilir.",
+          "İstisna yalnız Danıştay için geçerlidir."
+        ],
+        "correct": 1,
+        "explanation": "M.154 ve 155’teki görev, kanunun başka bir adli veya idari yargı merciine bırakmadığı karar ve hükümlerle sınırlıdır."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "154/1,155/1",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "154",
+          "fikra": "1"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "155",
+          "fikra": "1"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0370-d8b6e378",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:09.194Z",
+      "priorScore": 53,
+      "priorDecision": "needs_fix",
+      "reviewHash": "1f7c4f6fa109fe5637238eb926f6fe018a3151aaaf0fa44aad383bae3e73c8a1",
+      "originHash": "9eed77c658d0ae3de318de113b5fefe0f082ef90de79f26676b76143d2e2a383",
+      "sourceHash": "fd91b90a5ffe6dca74b7ca4cea49c2d90ab05495c2e83e76be1737f195dda178",
+      "apiHash": "98479fbb9bc8c2a73db9c3d07abd6161cf55a3bb99554cc5ae7f31dd1d9aeb39",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Kararların bağlayıcılığı",
+      "draft": {
+        "question": "Bir kamu kurumu, Anayasa Mahkemesi kararının yalnız davanın taraflarını bağladığını ileri sürüyor. Hangi cevap doğrudur?",
+        "choices": [
+          "Bağlayıcılık için Danıştay onayı gerekir.",
+          "Bağlayıcılık için Yargıtay onayı gerekir.",
+          "Karar yalnız yasama organını bağlar.",
+          "Karar yalnız adli yargıyı bağlar.",
+          "Karar idare makamlarını da bağlar."
+        ],
+        "correct": 4,
+        "explanation": "M.153 uyarınca idare de bağlıdır. Yargıtay ve Danıştayın kanunla başka mercilere bırakılmayan kararlar üzerindeki son inceleme görevi, AYM kararlarını onaylama yetkisi vermez."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "153,154/1,155/1",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "153"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "154",
+          "fikra": "1"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "155",
+          "fikra": "1"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0390-06007707",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:09.127Z",
+      "priorScore": 59,
+      "priorDecision": "needs_fix",
+      "reviewHash": "2e0b6cffa2258e15a52236dec7a82d458fc216eef65d5861790dd10feb56d079",
+      "originHash": "287fb4534df247edb900e9306dbf3b2cad9260f1940961da19ebc9e592dd8481",
+      "sourceHash": "adbe08e3482eaa4a4a9c6d600a9e655ae78a1997ac9e5b49c681343f5046aefe",
+      "apiHash": "dbe3a2293ab01464dcd1346aa8c8195c1d0f754784cc26eb6a88c797121c7bfb",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Sayıştay denetimi",
+      "draft": {
+        "question": "Merkezî yönetim bütçesi kapsamındaki bir idarenin gelir, gider ve mallarının TBMM adına denetlenmesi hangi kuruma aittir?",
+        "choices": [
+          "Uyuşmazlık Mahkemesi",
+          "Hâkimler ve Savcılar Kurulu",
+          "Yargıtay",
+          "Danıştay",
+          "Sayıştay"
+        ],
+        "correct": 4,
+        "explanation": "M.160 bu denetimi Sayıştaya verir. Sosyal güvenlik kurumları da ilk fıkrada belirtilir. Soru adli veya idari son incelemeyi konu almaz."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "160/1",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "160",
+          "fikra": "1"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0397-b3866a3a",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:22.402Z",
+      "priorScore": 59,
+      "priorDecision": "needs_fix",
+      "reviewHash": "977a1585fc7e2a2753380c80d15d9932c58cdc9e0759b58d5ba161dd53cdcf9d",
+      "originHash": "5a72b096a99c31d37d9b340c8390be5717312ab5e0a20a96ad18ab3445e193c4",
+      "sourceHash": "208d3534037069cca44fa6e99143c6205d7baa51b319b0c0c6119153e5f622b2",
+      "apiHash": "b8fadbe9377c066259711c12a9bf6448ce743dab6c970b4fa0896b99d6c6ae1a",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Sınırlama ve durdurma",
+      "draft": {
+        "question": "Bir hukukçu yalnız Anayasa’nın 13. ve 15. maddelerinin lafzını karşılaştırıyor. Hangi koşul m.15’te açıkça yer alır ve m.13’te aynı ifadeyle sayılmaz?",
+        "choices": [
+          "Demokratik toplum düzeninin gereklerine uyma",
+          "Laik Cumhuriyetin gereklerine uyma",
+          "Milletlerarası hukuktan doğan yükümlülükleri ihlal etmeme",
+          "Hakkın özüne dokunmama",
+          "Ölçülülük ilkesine aykırı olmama"
+        ],
+        "correct": 2,
+        "explanation": "M.15 olağanüstü dönemlerde milletlerarası yükümlülüklere açıkça yer verir. Bu lafız farkı olağan dönemde uluslararası yükümlülüklerin ortadan kalktığı anlamına gelmez."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "13,15",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "13"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "15"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0400-0b6ed6f9",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:22.426Z",
+      "priorScore": 67,
+      "priorDecision": "needs_fix",
+      "reviewHash": "3d7e6ed1a79927eb887b508c5327c6531e0a60d0a3576c493e366835f156d1a5",
+      "originHash": "b65b9906b6991b2b49b4d69be3a1e9ccf7b46f1ce86af2e15ea69b4370ffafb9",
+      "sourceHash": "9a23fd7cbfe8619e70aa5b6015b2a0628b3161b67be21979e90626376dacc839",
+      "apiHash": "e1085a1f92c6f57140eaf2531f8b2ca370ba44dfa285071c4a4e6d803f2267eb",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Kötüye kullanma yasağı",
+      "draft": {
+        "question": "Temel hakların kötüye kullanılması yasağına aykırı faaliyetin yaptırımlarının hangi normla belirleneceği tartışılıyor. M.14 hangi kaynağı gösterir?",
+        "choices": [
+          "Kurum yönergesi",
+          "Bakanlık genelgesi",
+          "Kanun",
+          "Mahallî idare kararı",
+          "Meclis İçtüzüğü"
+        ],
+        "correct": 2,
+        "explanation": "M.14 yasağı tanımlar ve aykırı faaliyette bulunanlar hakkında uygulanacak yaptırımların kanunla düzenlenmesini öngörür."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "14",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "14"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0407-d03fd4ec",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:22.439Z",
+      "priorScore": 73,
+      "priorDecision": "needs_fix",
+      "reviewHash": "cadcb64880150ee2a661d77b0518bd078d4018a70464752bcfcef299f10985e8",
+      "originHash": "21d9b1fcc74790530ab6c08884f6e982a0585b55e54b7311f0a4bb295a9617d1",
+      "sourceHash": "35b148bb91c5b4876ba613d8478cb02aab63275622f1f11379ad5d0a636c626d",
+      "apiHash": "ce05c96914e05c783bcb1a0a860079d0405314cf7480a515220a60d857b6c4e0",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Bilim ve sanatı yayma",
+      "draft": {
+        "question": "Bilim ve sanatı yayma hakkı bakımından Anayasa’nın 27. maddesindeki özel amaç yasağı hangisidir?",
+        "choices": [
+          "Anayasa’nın ilk üç maddesini değiştirmeyi amaçlamak",
+          "Araştırma sonuçlarını halka açıklamak",
+          "Yabancı bir bilim dergisine yazı göndermek",
+          "Bir eseri başka bir dile çevirmek",
+          "Bilimsel bir yöntemi eleştirmek"
+        ],
+        "correct": 0,
+        "explanation": "İkinci fıkra yayma hakkının ilk üç maddeyi değiştirme amacıyla kullanılmasını yasaklar. Bilimsel çalışmanın paylaşılması tek başına bu amaç anlamına gelmez."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "27/2",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "27",
+          "fikra": "2"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0420-e4a97ec0",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:22.391Z",
+      "priorScore": 73,
+      "priorDecision": "needs_fix",
+      "reviewHash": "0893cbcfe27ba50f0da9209950c86cdf60ae8dbe725aabb209d0559d9892ef4f",
+      "originHash": "f6650feab788711839f2c19e0b67a13b62ba5e6426470b753c87f5b9892ef1f9",
+      "sourceHash": "84db1a31c6c0b1ebd5c930b9ab652cd374dab1b8334a861c304feb689f29e6d1",
+      "apiHash": "36db610ac4a8455efde202767579194de2dc936e235f88ed914d77a8b4d8271b",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Mülkiyetin sınırlandırılması",
+      "draft": {
+        "question": "Bir belediye yalnız iç talimatıyla mülkiyet hakkına sınırlama getirmek istiyor. M.35/2 hangi iki unsuru arar?",
+        "choices": [
+          "Kurum kararı ve yerel teamül",
+          "Hizmet kolaylığı ve genelge",
+          "Özel yarar ve yönetmelik",
+          "Kamu yararı amacı ve kanun",
+          "Bütçe gerekçesi ve talimat"
+        ],
+        "correct": 3,
+        "explanation": "Mülkiyet ve miras hakları ancak kamu yararı amacıyla kanunla sınırlanabilir. İdari talimat tek başına yeterli değildir."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "35/2",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "35",
+          "fikra": "2"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0440-9a9bf9b4",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:22.413Z",
+      "priorScore": 69,
+      "priorDecision": "needs_fix",
+      "reviewHash": "6b974bf606ea1b08f79e4f1fe0428eb71f68cd9f121533ba8383a054f0d2c779",
+      "originHash": "483ea1b6803875299b81fe186521b5dcbd89a68d65de454f815408f7984c89a4",
+      "sourceHash": "12e3da3251915c85d0a7ff11d037a0600f2258df3358d8bb6aa07836f3e6d6c5",
+      "apiHash": "748edcaa3a05dfde4bc6531e7365a069ee4fb9e90889899bd491197c9c71a7a7",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Çalışmanın niteliği",
+      "draft": {
+        "question": "Bir eğitim notunda çalışma yalnız ekonomik bir serbestlik olarak tanımlanmıştır. Anayasa’nın 49. maddesinin ilk fıkrasındaki iki yönlü niteleme hangisidir?",
+        "choices": [
+          "Sadece devletin görevi",
+          "Yalnız işverenin hakkı",
+          "Herkesin hakkı ve ödevi",
+          "Sadece çalışanların yetkisi",
+          "Yalnız vatandaşların ödevi"
+        ],
+        "correct": 2,
+        "explanation": "M.49 çalışmayı herkes için hem hak hem ödev olarak tanımlar. Bu tanım yalnız kamu hizmetine girişi kapsamaz."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "49/1",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "49",
+          "fikra": "1"
+        }
+      ],
+      "bolum": "anayasa:temel",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0455-c834654f",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:36.212Z",
+      "priorScore": 62,
+      "priorDecision": "needs_fix",
+      "reviewHash": "5dc0023eaf8976c011ddfdf2ebab4b3c75ca5e1d68d6c394b6059b5d9db90227",
+      "originHash": "8c8ad3a09cc164d068c5654c9d40defb6d0ed98aff6a1f6fe96344ba5dea12c4",
+      "sourceHash": "3a2572e49477b293537da0da88913016df36782da599d914ecbad631beb72a56",
+      "apiHash": "fe2e4aaba7efae70f9e958d5a3096f2fc11dfe7828fdc4a58fa88e52a204f24a",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Dokunulmazlık ve üyelik",
+      "draft": {
+        "question": "TBMM bir milletvekilinin yasama dokunulmazlığını kaldırmıştır. Başka işlem veya karar bulunmadığına göre üyelik hakkında ne söylenebilir?",
+        "choices": [
+          "Üyelik ancak yeni bir seçimle geri gelir.",
+          "Üyelik ertesi gün kendiliğinden düşer.",
+          "Üyelik oylama anında düşer.",
+          "Bu işlem tek başına üyeliği düşürmez.",
+          "Üyelik savcılığın talebiyle askıya alınır."
+        ],
+        "correct": 3,
+        "explanation": "Dokunulmazlığın kaldırılması ile üyeliğin düşmesi farklı kurumlardır. M.84 istifa, kesin hüküm veya kısıtlanma, bağdaşmayan görevde ısrar ve devamsızlığı ayrı usullere bağlar."
+      },
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "83,84",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "83"
+        },
+        {
+          "kanun": "anayasa",
+          "madde": "84"
+        }
+      ],
+      "bolum": "anayasa:organlar",
+      "near": []
+    },
+    {
+      "id": "anayasa-genelesaslar-0468-2c2b298f",
+      "state": "QUARANTINE",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:36.185Z",
+      "priorScore": 40,
+      "priorDecision": "quarantine",
+      "reviewHash": "cd42c8c48cfabf52cfb5f46bfaa8a0b533e81c95f22881bddcaac6bedd55a551",
+      "originHash": "ee8b8f636386b1507cfac991e704e4a3a753e474e3c4351f35857cd412479604",
+      "sourceHash": "d3c429838a83d90bfbfc9c287ead08138f774c2ef66affcd0780571e6fa66bf9",
+      "apiHash": "b7c9d216b3cd45a7b67bade680203d29e741e992fa7e92431edb3f2a6b70235a",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "reason": "100 mülga. Eski soruşturma kuralı kullanılamaz.",
+      "skill": "Yasama",
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "100",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "100"
+        }
+      ],
+      "bolum": "anayasa:organlar"
+    },
+    {
+      "id": "anayasa-genelesaslar-0508-290fad65",
+      "state": "QUARANTINE",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "anayasa:genel-esaslar",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:36.144Z",
+      "priorScore": 45,
+      "priorDecision": "quarantine",
+      "reviewHash": "9745d6ce8477e9176058fa7ea2586c3e457f0178d8734e370f4e14f12250c59c",
+      "originHash": "a5ebedd8c92af3b6a270120c7ba25bcdccaa1c66c749a293e90c8bc28bebbcd1",
+      "sourceHash": "a6ef4c7168e151acebfe68341fe752b576c5c192c673e7b072176de92f2585ee",
+      "apiHash": "3a33b10a21ebc8a35811294aae332a639fcdd00b653d5e37e816624a181f7fb5",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "reason": "104/17 yürütme sınırı, saklı kanun alanı ve mevcut kanunlarla çatışma denetlenmeli.",
+      "skill": "Yürütme",
+      "version": "2026-12-10",
+      "sourceKind": "2709",
+      "rule": "104/17",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/",
+      "maddeler": [
+        {
+          "kanun": "anayasa",
+          "madde": "104",
+          "fikra": "17"
+        }
+      ],
+      "bolum": "anayasa:organlar"
+    },
+    {
+      "id": "ortak-5302ilozel-0236-71810bb0",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:36.197Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "d2f0d5f1b3c3ed3ff90f4c235deecde59b5614638f0f9ce7d5e684a15c6c17da",
+      "originHash": "a1be206b0e95502b6ecd93aa4c1be256cfec583c725a7943eb4166991ead5f83",
+      "sourceHash": "8da53da87831ba70a9f69d3c4797e9514f6ad461961c4005e9d12be2accc7564",
+      "apiHash": "53f010ecff0b0d505f22179b255b2fc8e8d882c6cdffaea7d75aeab3b29a0e5b",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Doğrudan aktarma",
+      "draft": {
+        "question": "Bir tutanakta görevlinin bağımsız cümlesi aynen aktarılacak. Hangi yazım doğrudur?",
+        "choices": [
+          "Görevli “Dosya hazır.” dedi.",
+          "Görevli “Dosya hazır”. dedi.",
+          "Görevli “dosya hazır”. dedi.",
+          "Görevli “dosya hazır.” dedi.",
+          "Görevli “Dosya hazır” dedi."
+        ],
+        "correct": 0,
+        "explanation": "Tam cümle büyük harfle başlar. Cümleyi bitiren nokta kapanış tırnağından önce gelir."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0244-5834dfbf",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:36.226Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "d86eedcd82fd5ef906c7ca8ef12c60f70f22d4ab37eea80f40848a40d5466d0c",
+      "originHash": "1343f66df0179f1c919182a7daa31a0608270189deb341ad16682f1a2fc05535",
+      "sourceHash": "17f590c3623c168699e963ce0badcd33cca9ffa1c9dbe286f9845ad32b77079e",
+      "apiHash": "616f0c17afab1962f9db376b514b5bf35b41f69d2e18e3cb25706be8e2fdce0e",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Belirli tarih",
+      "draft": {
+        "question": "Bir duyuruda hangi tarih ifadesi yazım kuralına uygundur?",
+        "choices": [
+          "Her Salı görüşme yapılacak.",
+          "Görüşme 12 Mayıs salı günü yapılacak.",
+          "Görüşme 12 Mayıs Salı günü yapılacak.",
+          "Her yıl Mayıs ayında görüşme yapılacak.",
+          "Görüşme 12 mayıs Salı günü yapılacak."
+        ],
+        "correct": 2,
+        "explanation": "Belirli bir tarihi gösteren ay ve gün adları büyük harfle başlar. Genel tekrar bildiren ay ve gün adları küçük yazılır."
+      },
+      "version": "3d960fd55197c44a1f5ee53200cfa0918fca436cd5de9688ae9fb51c743526c0",
+      "sourceKind": "TDK",
+      "rule": "05-buyuk-harflerin-kullanildigi-yerler",
+      "url": "https://yazim.tdk.gov.tr/content/05-buyuk-harflerin-kullanildigi-yerler.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0304-c0046050",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:49.832Z",
+      "priorScore": 73,
+      "priorDecision": "needs_fix",
+      "reviewHash": "4cdc5be8704be320a415da86a7b6877d5549b5f659e02b61713a5cbdd7c0b43f",
+      "originHash": "ae73c9b0eb53e8b38211646be1784ada45f3c631e548de2630356a440d3147dc",
+      "sourceHash": "240c20d4c593b0daeb5f48f356107a27edee2420a75407b0126dbc136b650059",
+      "apiHash": "b79c3104934b793c7558de2a0f71c8daec4e5a3c983be844e217678484ce3bd8",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Saat",
+      "draft": {
+        "question": "Davetiyede saat ve ek birlikte nasıl yazılmalıdır?",
+        "choices": [
+          "Toplantı 14.30’da başlayacak.",
+          "Toplantı 14,30’da başlayacak.",
+          "Toplantı 14:30’da başlayacak.",
+          "Toplantı 14.30 da başlayacak.",
+          "Toplantı 14.30’ta başlayacak."
+        ],
+        "correct": 0,
+        "explanation": "Saat ile dakikayı nokta ayırır. Ek kesmeyle ayrılır ve otuz sözcüğünün söylenişine uyar."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0305-f81650de",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:49.852Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "501c88c6e6521ef73e563e344da878cb5c8157d7477b21ac615c7ea7427902ac",
+      "originHash": "86f43b6a9ba0c9b17297767520d192e00020de3a91371164457a629580e6ab94",
+      "sourceHash": "712b1ac9c2587133a7a3627805620f68c359c0635ba5da8e64e6cfa445ef7157",
+      "apiHash": "373452807f4e409af4937af1594267810975a228b69b0ee34ae1b80aa42951f8",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Sıra sayısı",
+      "draft": {
+        "question": "Bir yarışma sonucunda sıra sayısının rakamla gösterimi hangisinde doğrudur?",
+        "choices": [
+          "Takımımız 6’ıncı oldu.",
+          "Takımımız 6.’ncı oldu.",
+          "Takımımız 6.ncı oldu.",
+          "Takımımız 6’ncı oldu.",
+          "Takımımız 6 ncı oldu."
+        ],
+        "correct": 3,
+        "explanation": "Altıncı sözcüğü rakamla gösterilirken ya nokta kullanılır ya da kesmeyle sıra eki getirilir. İkisi birlikte kullanılmaz."
+      },
+      "version": "df1a00dfae74f1e925114004cc451d5c616630467f1d9ead4228a926ec3140ee",
+      "sourceKind": "TDK",
+      "rule": "04-sayilarin-yazilisi",
+      "url": "https://yazim.tdk.gov.tr/content/04-sayilarin-yazilisi.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0306-d36b10a7",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:49.822Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "ec619c1056cfb8a8f0c692f7f971d681c567ff0672f6e37a1d2918be9361ac1e",
+      "originHash": "88f30796611e8c8712040bc42e9e893e5b108830b2a1afff423b0882b27eaffb",
+      "sourceHash": "e4958f7ac1de09a94e445ce5781f15a0ec89c2ecabc1cc51ffbd66e08f54264b",
+      "apiHash": "0cd10105b2563044e0c40aa77d5207e25acc2960d2cf4b27bbe6e9aaae1c20df",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Eş görevli sözcükler",
+      "draft": {
+        "question": "Depoda üç farklı gereç bulunduğunu bildiren hangi liste doğru noktalanmıştır?",
+        "choices": [
+          "Kalem silgi ve cetvel aldık.",
+          "Kalem, silgi ve, cetvel aldık.",
+          "Kalem, silgi ve cetvel aldık.",
+          "Kalem, silgi, ve cetvel aldık.",
+          "Kalem; silgi ve cetvel aldık."
+        ],
+        "correct": 2,
+        "explanation": "Eş görevli ilk iki ad virgülle ayrılır. Son iki adı bağlayan ve sözcüğünün önüne ya da arkasına virgül konmaz."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0307-6876bd40",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:49.842Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "437db5e6181ea9c06dc09f52e39b8cea1dbd6087393a2101806e306af29d366d",
+      "originHash": "7d813894d23aa805ece6d0b82506ea50c937872632b774dd227511923ebe67d4",
+      "sourceHash": "e1b8fd750679570094ab001397bab985fe589f90c090c974f0aa6051e82c4c2e",
+      "apiHash": "6df4c9573a2ffeb7e9d592afed1d1e0e77164d4b2242b7dcbdd4d8bc3a12f060",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Sıralı cümleler",
+      "draft": {
+        "question": "Hangi cümlede virgül iki ayrı yargıyı birbirinden ayırır?",
+        "choices": [
+          "Zil çaldı, kapılar açıldı.",
+          "İzmir, Aydın ve Muğla güzergâhtaydı.",
+          "Sayın Başkan, söz istiyorum.",
+          "Evet, rapor hazır.",
+          "Kardeşim, ailenin en küçüğü, geldi."
+        ],
+        "correct": 0,
+        "explanation": "Çaldı ve açıldı ayrı yüklemlerdir. Diğer örneklerde liste, onay sözü, hitap veya ara söz vardır."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0308-d122d5e9",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:44:49.778Z",
+      "priorScore": 67,
+      "priorDecision": "needs_fix",
+      "reviewHash": "3134024bcac0004a7330ade324752307e19a03457f581929dbc6404bab94a4a2",
+      "originHash": "e82d8ba7d32f7d2ce1be3048bdeb7e99453377af94298fdbb66a29b5ed806910",
+      "sourceHash": "dfc1a4cf399b5bffa75305a14a19a1fa18a36d2cb346b509e735c6eb42be85b0",
+      "apiHash": "3e8fc0be296fc0ce0ca79e528341471a643756e7b87db75fa8fce9a337c8cfd2",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Anlam karışıklığı",
+      "draft": {
+        "question": "“Genç, doktorun sözünü kesmedi.” cümlesinde virgülün temel işlevi nedir?",
+        "choices": [
+          "Bir alıntının bittiğini göstermek",
+          "Sıralı iki yargıyı ayırmak",
+          "Bir hitabı belirtmek",
+          "Genç sözcüğünün doktoru nitelediği yönündeki yanlış okumayı önlemek",
+          "Birden çok sıfatı ayırmak"
+        ],
+        "correct": 3,
+        "explanation": "Genç burada eylemi yapan kişidir. Virgül, genç doktor biçiminde bir sıfat tamlaması okunmasını önler."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0310-fd964c2a",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:05.508Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "60af6c6200161ba7f149b94d4a74c9e61fe6a3258c60d794aba70ed01e11b0b2",
+      "originHash": "6627a3d273f226834d1197e94ea84c300470604f94c8aab0fabc7cd735e64cdc",
+      "sourceHash": "ebe65364c670ac76ca8c9f015ccf40917dd87b2c2a8167b35a36cab65a2b2513",
+      "apiHash": "263a9df233656d93c0b38c08bf4a1ac6dd297254e17f447fd841033989e69f22",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Ara söz",
+      "draft": {
+        "question": "Özneyi açıklayan ara söz hangi cümlede iki sınırıyla doğru gösterilmiştir?",
+        "choices": [
+          "Ece, ekip sorumlumuz başvuruyu iletti.",
+          "Ece, ekip sorumlumuz, başvuruyu iletti.",
+          "Ece, ekip sorumlumuz; başvuruyu iletti.",
+          "Ece ekip sorumlumuz, başvuruyu iletti.",
+          "Ece; ekip sorumlumuz, başvuruyu iletti."
+        ],
+        "correct": 1,
+        "explanation": "Ekip sorumlumuz açıklaması çıkarıldığında temel cümle korunur. Araya giren bu açıklamanın iki yanına virgül konur."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0311-1afef6dd",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:05.492Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "f57cfb94f1af2fc05f15a2f30e32c89cee14e04b1d2e95980e6aa7cc03c21f4f",
+      "originHash": "02f52eac41ac30f2377eecdd518a663a9bcb5a2b435bd57fd48cebf046a99ba8",
+      "sourceHash": "b3e9d88d763397225fa201cf1c600b235db853cae3b92ffd79ba700c55f4bb06",
+      "apiHash": "236ac95d2deb4c791292eb06d8d5b8d53e6dfbea9ccc9d53c6a33f50009244d6",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Tırnaksız aktarma",
+      "draft": {
+        "question": "Hangi örnekte virgül tırnak içine alınmamış bir aktarma sözünün sonunu gösterir?",
+        "choices": [
+          "Sabah oldu, yola çıktık.",
+          "Yarın erkenden dönerim, dedi.",
+          "Defter, kitap ve dosya getirdi.",
+          "Arkadaşlar, sıra bizde.",
+          "Hayır, toplantı bitmedi."
+        ],
+        "correct": 1,
+        "explanation": "Dönerim sözü doğrudan aktarılmıştır. Tırnak kullanılmadığında aktarılan sözden sonra virgül gelir."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0313-596f4d07",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:05.481Z",
+      "priorScore": 64,
+      "priorDecision": "needs_fix",
+      "reviewHash": "c3c8b14be862411de408d419d0f4644d2aa84fd5f1c1d17313feab3c7dabae77",
+      "originHash": "a7e38a92a777d3e91fc4c3d96d3ec5f5ee5741df0793a0b0199f66d09c61b3ed",
+      "sourceHash": "ba8966afe2b76abb4a932cd6279be1a115e07685d3ab56786ebc421b696461ad",
+      "apiHash": "e19f9869627821caa008d5d09247805eb865ab504c048d45e5914ebe0d168240",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Uzun özne",
+      "draft": {
+        "question": "“Geçen yıl üç farklı şehirde araştırma yapan genç uzman, raporunu sundu.” cümlesinde virgül hangi görevdedir?",
+        "choices": [
+          "Bir aktarmayı bitirme",
+          "Yüklemden uzak düşmüş özneyi belirginleştirme",
+          "Tekrarlanan sözcükleri ayırma",
+          "Hitabı ayırma",
+          "Eş görevli iki yüklemi ayırma"
+        ],
+        "correct": 1,
+        "explanation": "Virgül, uzman sözcüğüyle sona eren uzun özne grubunun sınırını gösterir. Soru işaretin işlevini ölçer."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0319-efb42cf4",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:05.452Z",
+      "priorScore": 66,
+      "priorDecision": "needs_fix",
+      "reviewHash": "28a4e075cc43833b892803a64be572c61cbd69cde26f4ef9f4e5077d4008934f",
+      "originHash": "26195a278c2b3a6bd64fee1f4600b70a3639fc6abd308956368370828b017811",
+      "sourceHash": "9bc533d06e3b4a7a668336fa6d5bbce2439588b7d7dd59e1a46b124003e34b99",
+      "apiHash": "9cc98cc3c339f72b456d4c43ddcd9f944966449345b11ad337be1454a460fece",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Saat ve soru",
+      "draft": {
+        "question": "Bir yolcu hareket saatini teyit etmek istiyor. Hangi cümlede saat ve soru işareti doğru yazılmıştır?",
+        "choices": [
+          "Tren 08.15’te mi kalkıyor ?",
+          "Tren 08.15 te mi kalkıyor?",
+          "Tren 08.15’te mi kalkıyor?",
+          "Tren 08.15’te mi kalkıyor.",
+          "Tren 08:15’te mi kalkıyor?"
+        ],
+        "correct": 2,
+        "explanation": "Saat ile dakika noktayla ayrılır. On beş söylenişine uygun ek kesmeyle ayrılır. Soru işareti son sözcüğe bitişir."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0328-cd882e05",
+      "state": "DUPLICATE",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:05.467Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "3596c48470644d6847ce4e291d6cb56da87cd9d0a7f8728edef06c06ff146b2f",
+      "originHash": "723547b29f68639a1c494bd5529ae2b023a220b823f9cfd81f4f2b2768afe46d",
+      "sourceHash": "2b17fd2832042d819dbe214b4fa85d7eed0814ec1144e2110be47f3e2b4f65dd",
+      "apiHash": "b840801d956032e62e25eca1a7ac92fbfc792151e1d8997fcc30e6a41920b42f",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "alias": "ortak-5302ilozel-0310-fd964c2a",
+      "reason": "Aynı kazanım ve yakın soru kalıbı",
+      "skill": "Ara söz",
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma"
+    },
+    {
+      "id": "ortak-5302ilozel-0329-d61bf4be",
+      "state": "DUPLICATE",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:19.137Z",
+      "priorScore": 70,
+      "priorDecision": "needs_fix",
+      "reviewHash": "5fc6414957ffbb9befeef69ec81da3a525cca47cd018dd4c8fbb855d56d61c08",
+      "originHash": "89dfff5d62148a1c89d33e16418c4e2776bec35d0c70d3ce3bbb9e0e4be132a8",
+      "sourceHash": "e0aaf324038dda4f8e1ad8344e4d8a1ada2dde9fe9b967f7187980aa8b612ede",
+      "apiHash": "c5c15e4490c593d7dd51154e67ee5ac2c3c21f8acca5e90b2bc6ff96b73407fd",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "alias": "ortak-5302ilozel-0311-1afef6dd",
+      "reason": "Aynı kazanım ve yakın soru kalıbı",
+      "skill": "Tırnaksız aktarma",
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma"
+    },
+    {
+      "id": "ortak-5302ilozel-0340-9cbb82ca",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:19.087Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "c2981272f2cdb3eec8c47dc2537ee5043d7d1d6630a8f4bb9600cd1d5d04df55",
+      "originHash": "aeff0783b7125b92528e0f220e3f71556cc33f4de6b54beb4d8ef4c7955727d1",
+      "sourceHash": "bd2edf08df2f40145ad5b26bfe2b64f720f71e70809fc86fbd41f25697972ef4",
+      "apiHash": "a2a88084e09eefd1a6be9a7690c9194ddd5fb7e8ef649ddacf1726b4e2c4322e",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Örnek listesi",
+      "draft": {
+        "question": "“Başvuru için üç belge gerekiyor (…) kimlik, dilekçe ve dekont.” cümlesinde örnekleri başlatan yere ne gelmelidir?",
+        "choices": [
+          "Virgül",
+          "Üç nokta",
+          "İki nokta",
+          "Noktalı virgül",
+          "Kısa çizgi"
+        ],
+        "correct": 2,
+        "explanation": "Tamamlanmış bir cümleden sonra örnek veya liste sunulacaksa iki nokta kullanılır."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0341-43943a42",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:19.065Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "f9adb82e9078f1f8fcd8bfa601028f9d093f4688217af8ca1711e5fb488c0775",
+      "originHash": "b3556ca4501ecd94f079f81d6c8c73d3372023d80ec7c6b4e1217a7e0363c011",
+      "sourceHash": "860aa455e02fade68872a7e36f007e08d7a83fa8e9ed374e2341abde71b52bc5",
+      "apiHash": "c40ddc0f127825c6e77308f3de3f49d6bca27a110ea1730fcc28faecd82e057a",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Grupları ayırma",
+      "draft": {
+        "question": "“İlk ekipte Eda, Cem ve Ali (…) ikinci ekipte Ada, Can ve Ela var.” cümlesinde iki ekip listesini ayırmak için hangi işaret kullanılır?",
+        "choices": [
+          "Noktalı virgül",
+          "Kesme işareti",
+          "Üç nokta",
+          "Kısa çizgi",
+          "İki nokta"
+        ],
+        "correct": 0,
+        "explanation": "İçlerinde virgül bulunan iki sözcük grubu birbirinden noktalı virgülle ayrılır."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0343-0fe74f70",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:19.129Z",
+      "priorScore": 68,
+      "priorDecision": "needs_fix",
+      "reviewHash": "7b24f4ae306e58193fe8c710e92f3c36b33cbd8000661e34a98c62792e929b78",
+      "originHash": "8ae3123d5d8675dfa86a0cc7c456c915ed7fb6c799dc460d2017f4c9df21878e",
+      "sourceHash": "b057fb16a3110cf30334b7580c79b2806a40d72a3a6a4bd6d5af901a2a3e746b",
+      "apiHash": "5ffb36c53ae69ba980eb8a8a055e04fb9027c5851d6d4148fcc80e42d60490d4",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Açıklama",
+      "draft": {
+        "question": "“Toplantının ertelenmesinin tek bir nedeni vardı: Salon su altında kalmıştı.” cümlesinde iki nokta hangi ilişkiyi kurar?",
+        "choices": [
+          "Karşılıklı konuşmada konuşanı değiştirir.",
+          "Sıralı sayıları ayırır.",
+          "Bir sözün eksik bırakıldığını gösterir.",
+          "Bir ara sözün sınırlarını belirler.",
+          "Önceki yargının açıklamasını başlatır."
+        ],
+        "correct": 4,
+        "explanation": "İkinci cümle, ilkinde belirtilen nedenin ne olduğunu açıklar. Bir örnek listesi ya da alıntı yoktur."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0360-7f291949",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:19.109Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "3501247634144474eb88857f2835095c7bf479cb34d9631f300cdb4b4269e442",
+      "originHash": "31688a40acf8f519a8bce34dc9357f3c441b367bacc95052c7f96eeaad991420",
+      "sourceHash": "8449a61afb9344554818547fe4fec0f5bd51fcf0970b98507602dce55cc90e1c",
+      "apiHash": "10eb8a4ef69248ac860ce4a167617f738ae322f97fa9eef4cdddf1434c9ce7b9",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Ardışık soru unsurları",
+      "draft": {
+        "question": "“Toplantının nerede, ne zaman, kimlerle yapılacağını biliyor musun?” cümlesinde neden yalnız sonda soru işareti vardır?",
+        "choices": [
+          "Soru eki önceki sözcükleri alıntıya dönüştürür.",
+          "İlk iki soru sözcüğü anlamını yitirmiştir.",
+          "Soru unsurları tek bir cümleye bağlıdır.",
+          "Yer bildiren sorularda işaret kullanılmaz.",
+          "Virgüller her zaman soru işaretinin yerine geçer."
+        ],
+        "correct": 2,
+        "explanation": "Aynı cümle içinde art arda sıralanan soru unsurları için soru işareti cümlenin sonunda yer alır."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0363-6a0937ea",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:33.245Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "8b1e3e62fd58552e446a2e6712a154fff980620aff0a509996d92c41218fa902",
+      "originHash": "b2c03d81cbf3e1a2fcc115c9fac3659efb3fb4161cd2e80c0e6d26d3f00fd40b",
+      "sourceHash": "97bb37b82cdf775c179be6e09170cf973f051fff4477e10cdea6157ce351a4f9",
+      "apiHash": "421ef5f48db91a9ae4b99c8cf5cfcc5b02257c4aee348b0ad44a1294eb66c8c0",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "İroni",
+      "draft": {
+        "question": "“O kadar dakikti (!) ki tören bittikten sonra geldi.” cümlesinde yay ayraç içindeki ünlem neyi gösterir?",
+        "choices": [
+          "Bir sözcüğün yabancı kökenli olduğunu",
+          "Bir kaynağın gösterildiğini",
+          "Bir tarihin kesin olmadığını",
+          "Bir bölümün çıkarıldığını",
+          "Söylenen sözün alay amacıyla kullanıldığını"
+        ],
+        "correct": 4,
+        "explanation": "Dakik nitelemesi ile geç kalma davranışı çelişir. Ayraç içindeki ünlem alay anlamını belirtir."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0364-4820ffb3",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:33.26Z",
+      "priorScore": 71,
+      "priorDecision": "needs_fix",
+      "reviewHash": "30323aa3f51c289029e7fe136f216d5d14a6f9ba173a4ab4053a3b9eb03d0417",
+      "originHash": "b222435552862362cf736aa35941754672db252bf22a5a0abf4cde3730d565e8",
+      "sourceHash": "5f1923df07e996906ee093c860dbb6a9edf0731aac58631bd5aa89936841fad4",
+      "apiHash": "933a7b0c0e58f6b42fed9ec8034f2bc3a83a07512d1a4dd340621f56bfc5c136",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Yıl aralığı",
+      "draft": {
+        "question": "Bir serginin 2018 ile 2022 arasındaki dönemi kapsadığını göstermek için hangi yazım uygundur?",
+        "choices": [
+          "2018 - 2022 dönemi",
+          "2018/2022 dönemi",
+          "2018,2022 dönemi",
+          "2018-2022 dönemi",
+          "2018:2022 dönemi"
+        ],
+        "correct": 3,
+        "explanation": "İki yıl arasında aralık anlamı veren kısa çizgi, her iki sayıya bitişik yazılır."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0365-34ac60f6",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:33.275Z",
+      "priorScore": 70,
+      "priorDecision": "needs_fix",
+      "reviewHash": "47bd9cbd95213d32274b6f7e859638a8c81d863e41d2a9a66d4957b9ac711481",
+      "originHash": "dd23a293541104ff12e8eab411aa5748e07cddaf5c275fb28cd6e9a0c405a323",
+      "sourceHash": "c0e39da4ac8c79870d8ba2d571d3ddde4dd9236a84f3cefb35c8470f3ac9b28c",
+      "apiHash": "822fa0730fbcdeca63b4301bf9abf10ce33c74d5af40b6b8b6f0522ebdb1eae4",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Çizgili ara söz",
+      "draft": {
+        "question": "“Salonun ortasında -pencerenin hemen önünde- küçük bir masa duruyordu.” cümlesinde kısa çizgiler neyi gösterir?",
+        "choices": [
+          "İki konuşmacının sözlerini",
+          "Yer bildiren bir ara açıklamanın sınırlarını",
+          "Bir tarih aralığını",
+          "Eksik bırakılan bir yargıyı",
+          "Bir sözcüğün hecelerini"
+        ],
+        "correct": 1,
+        "explanation": "Çizgiler arasındaki açıklama çıkarıldığında asıl cümle tamamdır. İki çizgi ara sözü sınırlar."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0367-1bd4924f",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:33.308Z",
+      "priorScore": 65,
+      "priorDecision": "needs_fix",
+      "reviewHash": "a6f8a3c7050a2c39fbee98722d9cd966a0c844233a0ffd196aa57130220f32ce",
+      "originHash": "7ce171147a2775c2e99a96ba9e6fa5f98752df124be02dc38dbe3401353ad31d",
+      "sourceHash": "cc9deb2c4171ee72fdec2349c1e48bb3f81e3214f33751f3484f568e8bd2c066",
+      "apiHash": "5b621e6c6aaff6639928d5dd344fa6aa12e9a148bb4cf2fdfbec030416ccc0ea",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Alıntıda soru",
+      "draft": {
+        "question": "Bir görevlinin sorduğu soru tırnak içinde aktarılıyor. Hangi yazım doğrudur?",
+        "choices": [
+          "Görevli “Adresiniz değişti mi”? diye sordu.",
+          "Görevli “adresiniz değişti mi?” diye sordu.",
+          "Görevli “Adresiniz değişti mi” diye sordu?",
+          "Görevli “Adresiniz değişti mi.” diye sordu.",
+          "Görevli “Adresiniz değişti mi?” diye sordu."
+        ],
+        "correct": 4,
+        "explanation": "Soru, aktarılan kişinin cümlesine aittir. Soru işareti kapanış tırnağından önce, aktarma cümlesinin noktası sonda yer alır."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    },
+    {
+      "id": "ortak-5302ilozel-0368-4a5a8bde",
+      "state": "HOLD",
+      "pasif": true,
+      "sourceFile": "gys-sorular-eski-havuz-imported.json",
+      "oldCategory": "ortak:5302-il-ozel",
+      "revision": 2,
+      "reviewedAt": "2026-12-16T04:45:33.267Z",
+      "priorScore": 72,
+      "priorDecision": "needs_fix",
+      "reviewHash": "cd1a3dab665371968fb2076914241f9f4bf8d8893ca1dca5370e71b5f44f657b",
+      "originHash": "bb4e7ef04c9506a25c2d5a6ca640836eef6878a8476b0379060ce5f9d7745795",
+      "sourceHash": "7f69d89726330d887831cdc0977c6ab4ca1e725a293b464f96b734bed0d25759",
+      "apiHash": "481f7b0ff047e71078ef53b2b94b6da5fc5761e52add6b1c9e252a6a10b9a96a",
+      "rights": "DISCOVERY_ONLY",
+      "approval": null,
+      "crossRefs": [],
+      "newScore": null,
+      "skill": "Eser adına ek",
+      "draft": {
+        "question": "Tırnak içindeki kitap adına getirilen ek hangi örnekte doğru yazılmıştır?",
+        "choices": [
+          "“Yaban”’ı okudum.",
+          "“Yaban” ı okudum.",
+          "“Yaban”-ı okudum.",
+          "“Yaban”ı okudum.",
+          "“Yaban’ı” okudum."
+        ],
+        "correct": 3,
+        "explanation": "Tırnak içine alınan eser adının eki kapanış tırnağına bitişik yazılır ve ayrıca kesme işareti kullanılmaz."
+      },
+      "version": "9fdb2d2afee084dd200e1f7c927ae5c9f9a6809ebf0c3eb67e9d617eb8c0d8da",
+      "sourceKind": "TDK",
+      "rule": "09-noktalama-isaretleri",
+      "url": "https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html",
+      "maddeler": [],
+      "bolum": "ortak:turkce-yazisma",
+      "near": []
+    }
+  ]
+}

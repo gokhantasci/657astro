@@ -1,0 +1,40 @@
+{
+  "finding": "fnd_42bf8d223c32101c7cdc79f6",
+  "sha256": {
+    "pasif.json": "83faa7eea6152d53bcf64216c7d43069a7afd42dd248d9cc4a52f8289450d074",
+    "devam.json": "79c389c1e85686157275c32e4c8f1d239dcf701c79aabfa3f7f0763676a71297",
+    "gys-sorular-havuz.json": "7404916662433a1195374dad779b11ace692397bdae49c11857d0d7cdc4e8535"
+  },
+  "windows": [
+    {
+      "start": "2026-12-16T18:38:33.3898793+00:00",
+      "end": "2026-12-16T18:38:44.2999172+00:00",
+      "checked": 150
+    },
+    {
+      "start": "2026-12-16T18:48:29.0023757+00:00",
+      "end": "2026-12-16T18:48:40.1890443+00:00",
+      "checked": 150
+    }
+  ],
+  "changed": 0,
+  "registryMatched": 200,
+  "active": 18227,
+  "activeOverlap": 0,
+  "combined": {
+    "HOLD": 148,
+    "QUARANTINE": 34,
+    "DUPLICATE": 13,
+    "NEEDS_SOURCE": 3,
+    "ARCHIVE": 1,
+    "CONFLICT": 1
+  },
+  "continuation": {
+    "HOLD": 102,
+    "QUARANTINE": 32,
+    "DUPLICATE": 11,
+    "NEEDS_SOURCE": 3,
+    "ARCHIVE": 1,
+    "CONFLICT": 1
+  }
+}

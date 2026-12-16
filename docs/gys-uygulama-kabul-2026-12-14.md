@@ -488,3 +488,80 @@ Dot tarafından açılan `P0` bulgu (`fnd_a94953b34fd7fe770cddf662`) iki kök ne
 
 [Merkezi P0 bulgu](https://denetim.657.com.tr/findings/fnd_a94953b34fd7fe770cddf662) · [GitHub Actions koşusu 49697689950](https://github.com/gokhantasci/657astro/actions/runs/49697689950)
 
+## 16.12.2026 · K-882 · Pasif sicil ve bağımsız yeniden inceleme
+
+[Dot kartı](https://denetim.657.com.tr/findings/fnd_e9a5a917d2523898d9c21914) · [Yerel makbuz](gys-master-k882/receipt-cmt_e4dbe986d1d80bc11f6ac052.json) · SHA-256 `ae2f595408e8f2d1cf6ca3a95a2c9d907568dc0f43c024cf4a8457ccb7dacc24`
+
+Dot'un 16 Aralık günlük raporu ve 19.46 notu okundu. Yerel 95 paket / 37.137 kayıt ile API ve yayımlanan banka ayrı tutuldu. İlk 94 pakete kıyasla 17 dosya değişti, biri eklendi. Güncel dosya özetleri ve dört arşiv kaynağı sicille eşleşti.
+
+| Kabul | Sonuç |
+|---|---|
+| Ayrıştırma | 191.788 işaret, 191.784 iz, 4 hata, 180.948 farklı kök |
+| Yerel konu taraması | 39.503 ilk etiket + 98.409 kaynak grubu + 3.303 sözcük kuralı. 412 çelişkili ve 39.321 belirsiz kök açık. Kaynak grubu son ilan veya K17 onayı sağlamaz. |
+| Ön eleme | 10.836 aynı kök, 22.423 yakın eşleşme, 15.660 banka eşleşmesi. 142.865 kalan ön aday. Tam semantik inceleme açık. |
+| Kör çözüm | 10 pilot ve 2 ek aday, toplam 13 inceleme. 104/B ilk 42, aynı kimlikte revizyon 5 ile 96. 104/F 98. Son cevaplar 12/12 eşleşti. 12 HOLD, 0 READY, aktif yazım yok. |
+| Otomasyon | 30 dakikalık Windows görevi, ilk panel gönderimi GET ile doğrulandı. Açık oturum gerekir. Kayan 24 saatte iki yeni taslak. Sonraki uygun çalışmada kota yeniden kontrol edilir. |
+| Test | `py -3 scripts/gys-master/test_pipeline.py` 9/9. Birim uyuşmazlığı ve incelenmiş hedef değişiminde bloke etme dâhil. |
+
+Telif, güncel konsolide hüküm, son sınav kapsamı ve bağımsız nihai kabul bekleniyor. Makbuzdaki eski puanlar silinmedi. K-882 aktif soru bankasına yazmaz.
+
+## 16.12.2026 · K-899 · 1 CBK yeniden açılan P1
+
+[Kart](https://denetim.657.com.tr/findings/fnd_026784fb0ed5cfc5e36c0423) · [İki anlık görüntü](gys-k899-kanit.json) · [İnceleme adayı](gys-k899-aday.json)
+
+Dot'un 04.00 notu ve 08.37 günlük raporu esas alındı. TSİ 21.24.09 ve 21.24.36 başlangıçlı iki bağımsız GET turunda değişiklik dışa aktarımı 487 kayıt verdi. Yayımdaki iki tam JSON, ortak ders parçası, kimlik dizini ve her turda 15 statik soru sayfasının yapılandırılmış yanıtı karşılaştırıldı. Her iki turda yerel ve canlı tam JSON özeti `7404916662433a1195374dad779b11ace692397bdae49c11857d0d7cdc4e8535`, sürüm `cc18f3b2df59`, etkin tekil kayıt 18.227.
+
+- 29 önceki ve 11 yeni karantina dahil dışa aktarımdaki 452 pasif kimliğin hiçbiri iki tam havuzda, kimlik dizininde veya ortak ders parçasında yok. 0304–0354 arasındaki 0343 hariç 50 merkez kaydı pasif. 07300 ve 07314 açıklamaları API ile aynı.
+- 07355–07367 için 13 açıklama, sekiz kök, üç madde bağı ve 13 denetim durumu ile güven puanı farklı. Cevap seçenekleri aynı. 07362 canlı açıklaması bilgi ve belge talebini öğretiyor. API revizyon 3, 97 puan, m.33/5 çalışma grupları. [AYM E.2018/118 K.2023/180](https://normkararlarbilgibankasi.anayasa.gov.tr/Dosyalar/Kararlar/KararPDF/2023-180-nrm.pdf#page=84) ve [1 CBK m.33/5](https://www.gmka.gov.tr/dokumanlar/mevzuat/1-Sayili-Cumhurbaskanligi-Kararnamesi2.pdf#page=17) karşılaştırıldı.
+- `node --test tests/gys-1cbk-aday.test.mjs tests/gys-paket1-mevzuat-senkron.test.mjs` 9/9 geçti. Bellekte 13 değişiklik iki API açıklama özeti ve K17 ile doğrulandı. Eski kaynak ve cevap anahtarı değişikliği reddedildi.
+- `node scripts/gys-1cbk-kabul.mjs --require-live` çıkış 1 verdi. Yayımdaki fark sürüyor. Kaynağı ve yayını değiştirecek işlem yapılmadı. Ayrı yayın sorumlusu tarafından onaylı aktarım, yeniden derleme, kitapçık ve temiz tarayıcı kontrolleri, iki yeni ölçüm ve bağımsız Dot kabulü açık. Mevcut kanıtları yeniden ölçüm öncesinde arşivleyin.
+
+## 16.12.2026 · K-900 · İlk 50 pasif K17 kaydı
+
+[Dot kartı](https://denetim.657.com.tr/findings/fnd_42bf8d223c32101c7cdc79f6) · [Kimlikler, kaynak izleri ve düzeltmeler](gys-k900/pasif.json) · SHA-256 `83faa7eea6152d53bcf64216c7d43069a7afd42dd248d9cc4a52f8289450d074`
+
+Dot günlük raporu ve 08.00–20.00 yazışmaları okundu. Bu paket 08.00 listesindeki 50 kimliği kapsar. Sonraki üç listenin 150 kaydı bu sayılara dahil edilmedi. Soru denetim API’sinden iki tur 50 ayrı GET yapıldı. Soru, sürüm ve son denetçi kaydı değişmedi. Yerel kaynakta 50/50 pasif ve kökler eşleşti. Aktif havuzda kesişim sıfır.
+
+| Kaynak grubu | Yerel sonuç |
+|---|---|
+| Türkçe | 22 boş 5302 bağı kaldırıldı. Türkçe ve yazışma yaprağına 20 taslak, 0328 → 0310 ve 0329 → 0311 tekrar bağı. |
+| Anayasa | 10 temel haklar, 14 devlet organları. 0468 mülga m.100 ve 0508 m.104/17 yetki sınırı nedeniyle karantinada. M.154 ve 155 için diğer yargı mercii istisnası korundu. |
+| CMK | 4 yazı işleri kapsamı. Müdafilikte TCK 220 ve 314 ayrı atıf. M.198 özel süre, m.227 hazır bulunma ve m.268 başvuru/gönderme ayrımı işlendi. |
+
+K-882 SQLite içinde `k17_revision` tablosuna tek işlemde yazıldı. Aynı kaynak sürümünün ikinci kaydı engellendi. 46 taslak HOLD, iki karantina, iki tekrar. Önceki puanlar yeni sürümün puanı değildir. Yerel 95 pakete ve taslaklara karşı sözcük kökü Dice ≥ 0,80 ön taramasında ek eşleşme bulunmadı. Tam anlamsal eşdeğerlik ve telif teyidi açık.
+
+[AYM](https://www.anayasa.gov.tr/tr/mevzuat/anayasa/), [TDK noktalama](https://yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html), [büyük harfler](https://yazim.tdk.gov.tr/content/05-buyuk-harflerin-kullanildigi-yerler.html) ve [sayılar](https://yazim.tdk.gov.tr/content/04-sayilarin-yazilisi.html) indirildi ve özetlendi. CMK ve TCK canlı PDF istekleri zaman aşımına uğradı. Hukuk taslaklarında 10 Aralık yerel metinleri kullanıldı. Güncel madde ve son ilan için bağımsız teyit gerekir.
+
+`node --test tests/gys-k900.test.mjs` 6/6, `node --test tests/gys-*.test.mjs` 47/47. Eski hatalı 50 yaprak reddedildi. 50 yeni eşleşme ağaç ve kapsam testinden geçti. 46 taslakta 1+4 yapı ve harfsiz açıklama denetlendi. İçerik 85+ bağımsız onayını bekliyor. Aktif dosya, soru API’si ve yayın değiştirilmedi.
+
+### 16 Aralık 2026 · K-900 pasif K17 incelemesi
+
+[Dot kartına](https://denetim.657.com.tr/findings/fnd_42bf8d223c32101c7cdc79f6) devam.json ve makbuz.json yüklendi. İki SHA-256 eşleşti. Yorum `cmt_7145b58838ca84c386262557` geri okundu.
+
+|TSİ|Taslak bekliyor|Karantina|Tekrar|Kaynak eksik|Arşiv|Çelişki|
+|---|---:|---:|---:|---:|---:|---:|
+|08|46|2|2|0|0|0|
+|12|41|6|3|0|0|0|
+|16|36|7|6|0|1|0|
+|20|25|19|2|3|0|1|
+|Toplam|148|34|13|3|1|1|
+
+21.38 ve 21.48 okumalarında 150 soru ve son değerlendirmeleri değişmedi. `scripts/gys-k900/continuation.py` tekrarında özet değişmedi. `readback.py` ile SQLite sürüm ve içerik denetimi 200/200, 18.227 aktif ID ile kesişim sıfır. [Makbuz](gys-k900/makbuz.json) SHA-256 `322eb3e5c307b51f0819e406d3fbf78e1f2b2ce8b213793f248912c4e526fe56`. Yeni 102 taslak ve 11 tekrarın önerilen kapsamı geçti. Dice ≥0,80 taramasında yeni taslaklar için ek eşleşme yok. 0384 tarih yazımında büyük/küçük harf farkı anlamlı olduğundan test bu örnekte harf büyüklüğünü koruyor. `node --test tests/gys-*.test.mjs` 54/54.
+
+0046 için HMK m.445/3 ve yönetmelik ilişkisi açık. md-1266 süre başlangıcı ve md-1255 kurul kararı ayrıca denetçiye iletildi. Yerel mevzuat sürümleri ve sınırlı resmî erişim tam güncellik kanıtı sağlamıyor. Telif, anlamsal inceleme ve bağımsız 85+ onayı bekleniyor.
+
+### 16 Aralık 2026 · K-882 arşiv ön sınıflandırması
+
+[Dot kartı](https://denetim.657.com.tr/findings/fnd_e9a5a917d2523898d9c21914) yorum `cmt_bd6e54e2f1a075199b645234`. 21.31 talebinden sonra iki TXT özeti ve satır kimlikleri denetlendi. `scripts/gys-master/anchors.py` iki turda [aynı makbuzu](gys-master-k882/anchors.json) verdi. SHA-256 `6b0d4ceb0c3fff7986f97d5e3c65ce24715e30188da2b89a01bdd1517a080e0d`. 7.040 kanun ve 215 ortak ders ipucuyla 148.470 ön etiket, 32.478 açık. Bu sayıya 412 çelişkili kök dahil. Bunların 195’inde tek kanun işareti var. Sınav kapsamı atanmadı. 3/3 test_anchors.py, 9/9 test_pipeline.py.
+
+4 dosya, 191.788 işaret, 4 hata, 191.784 kayıt, 180.948 ayrı kök. 10.836 birebir tekrar, 22.423 yakın tekrar engeli, 15.660 banka eşleşmesi, 142.865 ön aday. 10 pilot ve 2 ek aday için bir revizyon dahil 13 üretim ve 13 kör kontrol. 12 HOLD, 0 hazır, 0 red, 0 aktif yazım. K-900 sayıları bu toplama dahil edilmedi. Görevin 21.48 turu çıkış 0, etkin lease yok. Mevcut oturum ve kota sınırları geçerli. Yeni sağlayıcı kotası açılmadı.
+
+### K-899 · 16 Aralık 2026, 21.59 TSİ · İzole paket ve kitapçık provası
+
+[Dot kaydı](https://denetim.657.com.tr/findings/fnd_026784fb0ed5cfc5e36c0423) · cmt_63b64e620042a3092adc0142 · att_9dd0bb7dc3992a0615072737. [Tam pasif liste ve prova makbuzu](gys-k899-prova.json) için panel SHA-256 değeri 1a039610ce130641d423331730683b034a6982580cb73179bf4d1efabff1d6eb ile eşleşti.
+
+İlk iki API okumasında 452 pasif kimlik ve revizyon aynı. Tam iki bankada, kimlik ve ortak ders paketinde kesişim sıfır. 21.59.45 üçüncü export 487, pasif liste farkı sıfır. 13 onaylı açıklama ve revizyon korundu. Canlı cc18f3b2df59, banka SHA-256 7404916662433a1195374dad779b11ace692397bdae49c11857d0d7cdc4e8535. 07362 canlıda hâlâ eski.
+
+`node scripts/gys-1cbk-prova.mjs` iki kez çalıştı. 95 kaynak paketinin yalıtılmış kopyasında önce gerçek paketleyici canlı özeti üretti. Ardından yalnız 07355–07367 değişti. Vite SSR ile tam banka ve parçalı veri rotaları aday afe72909ca25 sürümünde 18.227 soru ve 2.073 parçayla tutarlı. Şube Müdürü merkez profilinde yalnız bu 13 sorudan 100 farklı tohumla klasik kitapçık oluşturuldu. 1.300 gösterimde beş farklı şık ve tek doğru anahtar denetlendi. Kaynak girdiler değişmedi. `node --test tests/gys-*.test.mjs` 57/57.
+
+REOPENED sürüyor. Tam Astro derlemesi, aktif kaynağa aktarım ve yayın için yetkili sorumlunun işlemi gerekiyor. Yayın sonrası iki canlı okuma, statik sayfalar, önbellek, aynı sürümde canlı kitapçık ve Dot kabulü açık.
