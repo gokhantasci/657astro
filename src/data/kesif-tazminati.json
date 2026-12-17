@@ -1,0 +1,36 @@
+{
+  "kaynak": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3717.pdf",
+  "yururluk": "2010-08-01",
+  "damgaBinde": { "yil": 2026, "oran": 7.59 },
+  "enYuksekAylikGostergesi": 9500,
+  "gorevler": [
+    { "id": "hakim-savci", "ad": "Hâkim, Cumhuriyet savcısı", "gosterge": 275 },
+    { "id": "icra-muduru", "ad": "İcra müdürü, müdür yardımcısı, icra memuru", "gosterge": 275 },
+    { "id": "adli-tabip", "ad": "Adli tabip", "gosterge": 275 },
+    { "id": "sosyal-calismaci", "ad": "Sosyal çalışmacı, psikolog, pedagog (hâkim veya savcı kararıyla)", "gosterge": 275 },
+    { "id": "hazine-avukati", "ad": "Hazine avukatı ve davaları takibe yetkili daire amiri", "gosterge": 275 },
+    { "id": "kadastro", "ad": "3402 sayılı Kadastro Kanununa göre yetkili kılınanlar", "gosterge": 275 },
+    { "id": "yazi-isleri", "ad": "Yazı işleri müdürü", "gosterge": 200 },
+    { "id": "katip", "ad": "Zabıt kâtibi", "gosterge": 200 },
+    { "id": "diger", "ad": "Diğer adli ve idari yargı personeli (ceza infaz kurumu personeli hariç)", "gosterge": 200 },
+    { "id": "mubasir", "ad": "Mübaşir", "gosterge": 150 },
+    { "id": "hizmetli", "ad": "Hizmetli", "gosterge": 150 }
+  ],
+  "eskiKatsayilar": {
+    "kaynak": "https://personeldb.ankara.edu.tr/memur-maas-hesabinda-kullanilan-katsayilar/",
+    "donemler": [
+      { "baslangic": "2010-08-01", "bitis": "2010-12-31", "aylik": 0.059445 },
+      { "baslangic": "2011-01-01", "bitis": "2011-06-30", "aylik": 0.061954 },
+      { "baslangic": "2011-07-01", "bitis": "2011-12-31", "aylik": 0.06446 },
+      { "baslangic": "2012-01-01", "bitis": "2012-06-30", "aylik": 0.068835 },
+      { "baslangic": "2012-07-01", "bitis": "2012-12-31", "aylik": 0.071589 },
+      { "baslangic": "2013-01-01", "bitis": "2013-06-30", "aylik": 0.073837 },
+      { "baslangic": "2013-07-01", "bitis": "2013-12-31", "aylik": 0.076791 },
+      { "baslangic": "2014-01-01", "bitis": "2014-12-31", "aylik": 0.076998 },
+      { "baslangic": "2015-01-01", "bitis": "2015-06-30", "aylik": 0.079308 },
+      { "baslangic": "2015-07-01", "bitis": "2015-12-31", "aylik": 0.083084 },
+      { "baslangic": "2016-01-01", "bitis": "2016-06-30", "aylik": 0.088817 },
+      { "baslangic": "2016-07-01", "bitis": "2016-12-31", "aylik": 0.093259 }
+    ]
+  }
+}

@@ -5,7 +5,7 @@ import {yargiHaritasiVerisi} from '../src/lib/yargi-haritasi-veri';
 import {adliKayitlar} from '../src/lib/adlicevre';
 
 test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılır',()=>{
- expect(tarifeler).toHaveLength(15);
+ expect(tarifeler).toHaveLength(16);
  for(const t of tarifeler){for(const year of [2024,2025,2026])expect(yilinKayitlari(t,year).length,t.slug+' '+year).toBeGreaterThan(0);for(const r of t.kayitlar)expect(r.kalemler.length,t.slug+' '+r.baslangic).toBeGreaterThan(0);}
  const bil=tarifeler.find(t=>t.slug==='bilirkisilik-asgari')!;
  expect(bil.kayitlar.map(r=>r.kalemler.find(k=>k.ad==='Ağır ceza')!.tutar)).toEqual([2200,3200,4100]);

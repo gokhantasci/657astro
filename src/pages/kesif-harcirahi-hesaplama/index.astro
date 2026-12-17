@@ -1,0 +1,95 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Alan from '../../components/MaasAlan.astro';
+import { ayarlar } from '../../lib/settings';
+import { donem } from '../../lib/maas-veri';
+import { kesif, kesifDonemleri, damgaBinde } from '../../lib/kesif-veri';
+import { kesifTazminati } from '../../lib/kesif-tazminati';
+import { tl, katsayi, yuzde, donemAraligi } from '../../lib/bicim';
+
+const site = ayarlar.site.url;
+const path = '/kesif-harcirahi-hesaplama/';
+const title = 'Keşif harcırahı (yol tazminatı) hesaplama';
+const description = 'Hâkim, savcı, icra müdürü, zabıt kâtibi ve mübaşir keşif harcırahını görevinize ve döneme göre hesaplayın. 2010’dan bugüne memur aylık katsayısıyla yıl yıl tutarlar.';
+const guncel = kesifDonemleri.find(d => d.baslangic === donem.baslangic) ?? kesifDonemleri.at(-1)!;
+const secili = kesif.gorevler.find(g => g.id === 'katip')!;
+const hesap = (gosterge: number, d: typeof guncel, adet = 1) => kesifTazminati(gosterge, d.aylik, adet, kesif.enYuksekAylikGostergesi, damgaBinde(d.baslangic));
+const r = hesap(secili.gosterge, guncel);
+const tersten = [...kesifDonemleri].reverse();
+const istemci = { gorevler: kesif.gorevler, donemler: kesifDonemleri.map(d => ({ baslangic: d.baslangic, aylik: d.aylik, damga: damgaBinde(d.baslangic) })), enYuksek: kesif.enYuksekAylikGostergesi };
+const binde = String(kesif.damgaBinde.oran).replace('.', ',');
+const sorular = [
+  ['Keşif harcırahı nasıl hesaplanır?', `Göreve göre belirlenen gösterge rakamı memur aylık katsayısıyla çarpılır. Hâkim, savcı ve icra müdürü için 275, zabıt kâtibi ve yazı işleri müdürü için 200, mübaşir ve hizmetli için 150 gösterge uygulanır. ${donemAraligi(guncel)} döneminde katsayı ${katsayi(guncel.aylik)}’dir.`],
+  ['Zabıt kâtibi keşif başına ne kadar alır?', `${donemAraligi(guncel)} döneminde brüt ${tl(r.brut)}; damga vergisi sonrası ${tl(r.net!)}.`],
+  ['Keşif harcırahında aylık üst sınır var mı?', 'Var. Bir kişinin aylık yol tazminatı, en yüksek Devlet memuru aylığının ek gösterge dahil iki katını geçemez.'],
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Harç ve yargılama gideri', item: `${site}/araclar/#yargi` },
+    { '@type': 'ListItem', position: 3, name: title, item: `${site}${path}` },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url: `${site}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true, description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sorular.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+];
+---
+<Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#yargi">Harç ve yargılama gideri</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>Görevinizi ve dönemi seçin. Tutar, gösterge rakamı ile memur aylık katsayısının çarpımıdır.</p></div></div></div></header>
+ <div class="container page" data-kesif><p><a href="/tarifeler/kesif-yol-tazminati/">Dönem arşivi ve değişim grafiği</a></p>
+  <div class="arac">
+   <section class="panel" aria-labelledby="kesif-girdi" data-solid>
+    <div class="panel__head"><h2 id="kesif-girdi">Görev ve dönem</h2><button class="btn btn--quiet btn--kucuk" type="button" data-kesif-sifirla>Sıfırla</button></div>
+    <form class="maas-form" id="kesif-form">
+     <Alan id="gorev" label="Görev" value={secili.id} options={kesif.gorevler.map(g => ({ value: g.id, label: `${g.ad} (${g.gosterge})` }))}/>
+     <div class="maas-form__grid">
+      <Alan id="donem" label="Dönem" value={guncel.baslangic} options={tersten.map(d => ({ value: d.baslangic, label: donemAraligi(d) }))}/>
+      <Alan id="adet" label="Aydaki keşif sayısı" value={1} min={1} max={500}/>
+     </div>
+     <p class="arac__hata" role="alert" data-kesif-hata hidden></p>
+     <button class="btn" type="submit">Hesapla</button>
+     <noscript><p>Seçiminize göre hesaplamak için JavaScript'i etkinleştirin. Bütün dönemlerin tutarları aşağıdaki tabloda yer alır.</p></noscript>
+    </form>
+   </section>
+   <section class="panel sonuc" aria-labelledby="kesif-sonuc" data-solid>
+    <div class="panel__head"><h2 id="kesif-sonuc">Sonuç</h2></div>
+    <div class="sonuc__ana" role="status" aria-live="polite">
+     <p class="sonuc__etiket">Ödenecek brüt yol tazminatı</p>
+     <p class="sonuc__deger num" data-kesif-cikti="brut">{tl(r.brut)}</p>
+     <p class="sonuc__aciklama" data-kesif-cikti="aciklama">{secili.ad} · {secili.gosterge} gösterge · 1 keşif</p>
+    </div>
+    <dl class="sonuc__satirlar">
+     <div><dt>Gösterge × aylık katsayısı</dt><dd class="num" data-kesif-cikti="formul">{secili.gosterge} × {katsayi(guncel.aylik)}</dd></div>
+     <div><dt>Keşif başına</dt><dd class="num" data-kesif-cikti="birim">{tl(r.birim)}</dd></div>
+     <div><dt>Damga vergisi (binde {binde})</dt><dd class="num" data-kesif-cikti="damga">{tl(r.damga!)}</dd></div>
+     <div><dt>Damga sonrası</dt><dd class="num" data-kesif-cikti="net">{tl(r.net!)}</dd></div>
+     <div><dt>Aylık üst sınır</dt><dd class="num" data-kesif-cikti="tavan">{tl(r.tavan)}</dd></div>
+    </dl>
+    <p class="kesif-not" data-kesif-cikti="uyari" hidden></p>
+   </section>
+  </div>
+  <section class="panel" aria-labelledby="kesif-tablo" data-solid>
+   <div class="panel__head"><h2 id="kesif-tablo">Yıllara göre keşif başına yol tazminatı</h2><span class="panel__not">Brüt, TL</span></div>
+   <div class="maas-tablo">
+    <table class="grid grid--sayi" data-tablo>
+     <thead><tr><th scope="col">Dönem</th><th scope="col">Aylık katsayı</th><th scope="col">Hâkim, savcı, icra (275)</th><th scope="col">Kâtip, yazı işleri (200)</th><th scope="col">Mübaşir, hizmetli (150)</th><th scope="col">Artış</th></tr></thead>
+     <tbody>
+      {tersten.map((d, i) => { const onceki = tersten[i + 1]; return (
+       <tr><th scope="row">{donemAraligi(d)}</th><td class="num">{katsayi(d.aylik)}</td>{[275, 200, 150].map(g => <td class="num">{tl(hesap(g, d).birim)}</td>)}<td class="num">{onceki ? yuzde((d.aylik / onceki.aylik - 1) * 100) : '—'}</td></tr>
+      ); })}
+     </tbody>
+    </table>
+   </div>
+  </section>
+  <section class="panel" data-solid><div class="panel__head"><h2>Hesap hakkında</h2></div><div class="prose prose--kisa">
+   <p>Dayanak, <a href={kesif.kaynak}>3717 sayılı Kanunun 2. maddesidir</a>. Gösterge usulü 01.08.2010 tarihinden beri uygulanıyor. Daire dışında yapılan her keşif ve icra işlemi için yol tazminatı ödenir; ödeme ay sonunda yapılır ve ayrıca yevmiye verilmez. Tazminattan damga vergisi dışında vergi kesilmez.</p>
+   <p>Aylık üst sınır, en yüksek Devlet memuru aylığının ek gösterge dahil iki katıdır; burada {kesif.enYuksekAylikGostergesi.toLocaleString('tr-TR')} gösterge (1.500 + 8.000 ek gösterge) üzerinden hesaplanır. Yol gideri (araç ücreti) tazminattan ayrıdır ve ilgili kişilerce karşılanır.</p>
+   <p>2017 ve sonrası katsayılar sitenin ortak katsayı kaydından, 2010-2016 katsayıları <a href={kesif.eskiKatsayilar.kaynak}>Ankara Üniversitesi Personel Daire Başkanlığı tablosundan</a> alınmıştır. Damga vergisi {kesif.damgaBinde.yil} ve sonrası dönemlerde gösterilir; eski dönemlerde yalnız brüt tutar hesaplanır.</p>
+   <p>Sonuçlar bilgilendirme amaçlıdır; ödeme, kurumunuzun tahakkukuna göre yapılır.</p>
+  </div></section>
+ </div>
+ <script type="application/json" id="kesif-veri" set:html={JSON.stringify(istemci).replace(/</g, '\\u003c')}/>
+</Layout>
+<script>import '../../scripts/kesif-tazminati';</script>
+<style>
+.kesif-not{margin:var(--space-sm) 0 0;font-size:var(--text-sm);color:var(--color-ink-2);}
+</style>
