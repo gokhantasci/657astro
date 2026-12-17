@@ -8,26 +8,40 @@ hedefAnahtarlar: ["tekerrür hesaplama", "adli sicil kaydı okuma", "HAGB ihbar"
 etiketler: ["adli sicil", "tekerrür", "ihbar", "uygulama rehberi"]
 ---
 
-[Adli sicil tekerrür ve ihbar aracı](/adli-sicil-tekerrur/), kayıttaki satırları ilam bazında toplayıp hangilerine bakmanız gerektiğini öne çıkarır. **Deneme sürümüdür ve kesin hüküm vermez.** Belge tarayıcınızda işlenir; sunucuya gönderilmez.
+[Adli sicil tekerrür ve ihbar aracı](/adli-sicil-tekerrur/), kayıttaki satırları ilam bazında toplayıp hangilerine bakmanız gerektiğini öne çıkarır. **Deneme sürümüdür ve kesin hüküm vermez.**
+
+> **Gerçek adli sicil belgesi yüklemeyin.** Aracın gizlilik ve güvenlik denetimi henüz tamamlanmadı. Sayfa sitenin ortak altyapısıyla sunulur; okunamayan satırların, hukuk terimleri dışındaki kelimeleri ve rakamları gizlenmiş kalıbı da tarayıcınızda saklanabilir. Aracı yalnız kurgusal örneklerle deneyin. Hazır örnek için **Örnekle dene** düğmesini kullanabilirsiniz.
 
 Aşağıdaki görüntüler kurgusal örnek kayıtla alınmıştır.
 
 ## Üç adımda kullanım
 
 1. **İncelenen suçun tarihini** girin ve suçun kasıtlı mı taksirli mi olduğunu seçin. Sonuç bu tarihe göre değişir.
-2. **PDF / fotoğraf yükle** ile adli sicil ya da arşiv kaydını seçin. PDF, fotoğraftan daha güvenilir okunur.
+2. **PDF / fotoğraf yükle** ile kurgusal kaydı seçin ya da **Örnekle dene** düğmesine basın. PDF, fotoğraftan daha güvenilir okunur.
 3. Önce üstteki iki karta, sonra ilam listesine bakın.
 
 ![Kurgusal örnek kayıtta tekerrür ve ihbar sonuç kartları](./gorseller/adli-sicil-araci-sonuc.png)
 
 ## Uyarılar ne demek?
 
-| Uyarı | Anlamı |
-|---|---|
-| Tekerrür: VAR görünüyor | Suç tarihine göre esas alınabilecek ilam var; en ağır olanı gösterilir |
-| İhbar: bakılmalı | Erteleme, HAGB, koşullu salıverilme gibi bir süre bu suç tarihini kapsıyor olabilir |
-| Elle bakın | Satır eksik ya da belirsiz okundu; belgeden kontrol edin |
-| Tekerrüre esas değil | Gerekçesi ilamın yanında yazar (süre dolmuş, kesinleşme suçtan sonra, kesin nitelikte para cezası gibi) |
+Hiçbir uyarı kesin sonuç değildir; her biri belgeden ve dosyadan doğrulanacak bir işaret olarak okunmalıdır.
+
+| Uyarı | Anlamı | Ne yapılmalı? |
+|---|---|---|
+| Tekerrür: VAR görünüyor | Suç tarihine göre esas alınabilecek ilam var; en ağır olanı gösterilir | Kesinleşme ve infaz tarihini ilamdan doğrulayın |
+| İhbar: bakılmalı | Erteleme, HAGB, koşullu salıverilme gibi bir süre bu suç tarihini kapsıyor olabilir | Kararın kesinleşme tarihini ve denetim süresini doğrulayın |
+| Elle bakın | Satır eksik ya da belirsiz okundu | Satırı belgeden okuyun |
+| Tekerrüre esas değil | Gerekçesi ilamın yanında yazar (süre dolmuş, kesinleşme suçtan sonra, kesin nitelikte para cezası gibi) | Gerekçedeki tarihi ve tutarı kontrol edin |
+
+## Görüntüdeki örnek hesap
+
+Aşağıdaki ilam kurgusaldır:
+
+- Kesinleşme **01.10.2019**: incelenen suçtan önce.
+- Ceza **1 yıl 8 ay hapis**: beş yıl veya daha az olduğu için süre üç yıl.
+- İnfaz **15.06.2023**: süre **15.06.2026** gününe kadar sürer.
+
+İncelenen suç tarihi bu süre içinde olduğu için araç ilamı "tekerrüre esas olabilir" diye işaretler. Suç tarihini 15.06.2026'dan sonraya alırsanız sonuç değişir. Süre kuralları ve diğer örnekler [adli sicil kaydı nasıl okunur](/adli-sicil-kaydi-nasil-okunur/) yazısındadır.
 
 ## Belgede yerini bulmak
 
@@ -37,7 +51,12 @@ Her ilamda mahkeme, esas ve karar numarası ile kayıttaki **sıra ve sayfa** ya
 
 ## Karar metni taslağı
 
-Sonuç çıktığında mükerrirlik ve ihbar fıkraları için taslak metin hazırlanır. Kopyalamadan önce ilamı, tekerrürün kaçıncı kez uygulandığını ve tarihleri kontrol edin.
+Sonuç çıktığında mükerrirlik ve ihbar fıkraları için taslak metin hazırlanır. Kopyalamadan önce şunları kontrol edin:
+
+1. Mahkeme adı, esas ve karar numarası ilamla aynı mı?
+2. Kesinleşme ve infaz tarihleri ilamdan doğrulandı mı?
+3. Tekerrür kaçıncı kez uygulanıyor?
+4. HAGB ya da erteleme için denetim süresi gerçekten başlamış mı?
 
 ## Sınırlar
 

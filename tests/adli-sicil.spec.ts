@@ -59,3 +59,15 @@ test('adli sicil: yüklenen fotoğraf okunur', async ({ page }) => {
   await expect(page.locator('#as-sonuc .as-karar').first()).toBeVisible({ timeout: 90_000 });
   await expect(page.locator('#as-durum')).not.toContainText('okunamadı');
 });
+
+test('adli sicil: mahkeme adına madde numarası, karar türü ve kanun karışmaz', async ({ page }) => {
+  await page.goto('/adli-sicil-tekerrur/');
+  await page.getByRole('button', { name: 'Örnekle dene' }).click();
+  const sonuc = page.locator('#as-sonuc');
+  await expect(sonuc).toContainText('Tekerrür: VAR görünüyor');
+  const metin = await sonuc.innerText();
+  expect(metin).not.toMatch(/\d +ORNEK/i);
+  expect(metin).not.toMatch(/BIRAKILMASI ORNEK/i);
+  expect(metin).not.toMatch(/Mahkemesi CMK/);
+  expect(metin).toContain('Ornek 3. Asliye Ceza Mahkemesi · E. 2023/12');
+});

@@ -92,8 +92,12 @@ export function parseText(pages) {
       if (mid.length===1) {
         const text = line.slice(firstEnd,mid[0].index).replace(/\s+\d[\d.,]*\s*(?:TL\s+ADL[İI]\s+P(?:ARA)?|A?P|TL)\s*\.?\s*$/iu,'');
         const cm = text.match(/([\p{L}\d\s]{1,70})\s*;\s*([\p{L}\d\s.]{1,90})/u);
-        courtRaw=cm ? cm[1].trim()+';'+cm[2].split(/\s+\d+\s*[YAG](?=\d|\s|$)/iu)[0].trim() : '';
-        court=cm ? cap(cm[1].trim().replace(/^(?:SK|SA|SAYILI KANUN)\b\s*/iu,'')+';'+cm[2].split(/\s+\d+\s*[YAG](?=\d|\s|$)/iu)[0].trim()).replace(/\s+/g,' ') : '';
+        // Yer adının önüne önceki madde numarası ("62/1"in "1"i) ya da karar türü, mahkemenin
+        // ardına da kanun kısaltması ("CMK;231/8") karışmamalı.
+        const yer=cm ? cm[1].trim().replace(/^.*(?:BIRAKILMASI|ERTELENMES[Iİ]|GER[Iİ] ALINMASI)\s+/iu,'').replace(/^(?:(?:\d+|SK|SA|SAYILI KANUN)(?=\s)\s*)+/iu,'') : '';
+        const mahkeme=cm ? cm[2].split(/\s+\d+\s*[YAG](?=\d|\s|$)|\s+(?:CMU?K|TCK)(?=\s|$)/iu)[0].trim() : '';
+        courtRaw=cm ? yer+';'+mahkeme : '';
+        court=cm ? cap(courtRaw).replace(/\s+/g,' ') : '';
       }
     }
     // Use final sanction marker to infer candidate duration only, not final legal metadata.
