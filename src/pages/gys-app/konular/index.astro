@@ -1,7 +1,11 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
-import { gysKonular, gysUrl, kanunKisa, konuSorulari, konuYolu } from '../../../lib/gys-yayin';
+import { gysKonular, gysUrl, kanunKisa, konuSorulari, konuYolu, gysSinavlar, sadeAd } from '../../../lib/gys-yayin';
 
+import { dugumSorulari } from '../../../lib/gys-motor';
+import { gysProfilYolu } from '../../../lib/gys-profil-yolu.mjs';
+
+const profiller = gysSinavlar.filter(({ dugum }) => dugum.tur === 'unvan');
 const gruplar = [
   { id: 'ortak', ad: 'Ortak konular', konular: gysKonular.filter((k) => k.grup === 'ortak') },
   { id: 'alan', ad: 'Alan konuları', konular: gysKonular.filter((k) => k.grup === 'alan') },
@@ -20,6 +24,34 @@ const jsonLd = [
 ];
 ---
 <GysIcerik title={title} description={description} path="/konular/" h1={`Bütün konular (${gysKonular.length})`} giris="Sınav ilanındaki konu sırası. Bitirdiğiniz konuları işaretleyin; işaretleriniz bu tarayıcıda saklanır." iz={[{ ad: 'Konular', yol: '/konular/' }]} jsonLd={jsonLd}>
+  <div class="gys-kart gys-konu-kapsam-secim" data-gys-konular-secim hidden>
+    <button type="button" class="btn btn--quiet" data-gys-kapsam="sinav" aria-pressed="false">Sınavım</button>
+    <button type="button" class="btn btn--quiet" data-gys-kapsam="tum" aria-pressed="true">Tüm konular</button>
+    <span data-gys-konular-unvan></span>
+  </div>
+  <div data-gys-sinavim-konu hidden></div>
+  {profiller.map(({ dugum, sorular }) => (
+    <template data-gys-konu-profili={dugum.id} data-gys-konu-unvan={sadeAd(dugum.ad)}>
+      {(dugum.cocuklar ?? []).filter(g => g.tur === 'alan').map(grup => (
+        <section class="gys-kart">
+          <h2 class="gys-grup-baslik">{sadeAd(grup.ad)}</h2>
+          <ul class="gys-dizin">
+            {(grup.cocuklar ?? []).map((k, i) => (
+              <li>
+                <span class="gys-dizin__no num">{i + 1}</span>
+                <span class="gys-dizin__ad">
+                  <a href={gysProfilYolu(dugum.id, [grup.id, k.id])}>{sadeAd(k.ad)}</a>
+                  <small>{k.soruKotasi === undefined ? 'Sınav kotası belirtilmemiş' : `Sınavda ${k.soruKotasi.toLocaleString('tr-TR')} soru`} · bankada {dugumSorulari(k, sorular).length.toLocaleString('tr-TR')} soru</small>
+                </span>
+                <a class="btn btn--quiet btn--kucuk" href={gysProfilYolu(dugum.id, [grup.id, k.id])}>Konuyu aç</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </template>
+  ))}
+  <div data-gys-tum-konular>
   <section class="gys-kart gys-kart__ic" style="display:grid;gap:var(--space-md);" data-gys-konular>
     <div class="gys-dizin-ara">
       <label for="gys-konu-ara">Konu ara</label>
@@ -51,10 +83,37 @@ const jsonLd = [
       </ul>
     </section>
   ))}
+  </div>
 </GysIcerik>
 <script>
   import { normalize } from '../../../lib/normalize';
   import { tamamlananKonularKaydet, tamamlananKonularOku } from '../../../scripts/gys-ux';
+
+  const secim = document.querySelector<HTMLElement>('[data-gys-konular-secim]');
+  const sinavim = document.querySelector<HTMLElement>('[data-gys-sinavim-konu]');
+  const tumu = document.querySelector<HTMLElement>('[data-gys-tum-konular]');
+  if (secim && sinavim && tumu) {
+    try {
+      const depo = JSON.parse(localStorage.getItem('657:gys:v2') || 'null');
+      const profiller = Array.from(document.querySelectorAll<HTMLTemplateElement>('template[data-gys-konu-profili]'));
+      const profil = depo?.secimOnayli && profiller.find(p => p.dataset.gysKonuProfili === depo.seciliDugumId);
+      if (profil) {
+        sinavim.append(profil.content.cloneNode(true));
+        secim.hidden = false;
+        secim.querySelector<HTMLElement>('[data-gys-konular-unvan]')!.textContent = profil.dataset.gysKonuUnvan || '';
+        const dugmeler = Array.from(secim.querySelectorAll<HTMLButtonElement>('[data-gys-kapsam]'));
+        const goster = (sinav: boolean) => {
+          sinavim.hidden = !sinav;
+          tumu.hidden = sinav;
+          dugmeler.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.gysKapsam === 'sinav') === sinav)));
+          const baslik = document.querySelector('main h1');
+          if (baslik) baslik.textContent = sinav ? (profil.dataset.gysKonuUnvan || '') + ' — Sınav konuları' : 'Bütün konular (' + document.querySelectorAll('[data-gys-konu]').length + ')';
+        };
+        dugmeler.forEach(b => b.addEventListener('click', () => goster(b.dataset.gysKapsam === 'sinav')));
+        goster(true);
+      }
+    } catch {}
+  }
 
   const kutu = document.querySelector<HTMLElement>('[data-gys-konular]');
   if (kutu) {
@@ -98,3 +157,11 @@ const jsonLd = [
     ozetYaz();
   }
 </script>
+
+<style>
+  .gys-konu-kapsam-secim { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; padding:1rem; }
+  .gys-konu-kapsam-secim[hidden], [data-gys-sinavim-konu][hidden], [data-gys-tum-konular][hidden] { display:none; }
+  .gys-konu-kapsam-secim button[aria-pressed="true"] { font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  [data-gys-sinavim-konu] { display:grid; gap:1rem; }
+  [data-gys-sinavim-konu] .gys-dizin__ad { min-width:0; overflow-wrap:anywhere; }
+</style>

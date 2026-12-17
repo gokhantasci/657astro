@@ -103,7 +103,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await page.reload();
     await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
-    await page.locator('[data-gys-baslat-ana]').click();
+    await page.locator('[data-gys-hizli-test]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await expect(page).toHaveTitle(/^Soru 1 \/ \d+, .*Yazı İşleri Müdürü testi/);
 

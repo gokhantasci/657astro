@@ -605,12 +605,10 @@ async function gysKur(root: HTMLElement) {
   function gunSayaciCiz(bugun: number) {
     const kutu = $('[data-gys-gun-sayac]')!;
     const hedef = depo.gunlukHedef || 50;
-    const adet = Math.min(20, hedef);
     const seri = gunlukSeri(toplamVeri(), bugunIstanbul());
     kutu.hidden = !depo.secimOnayli;
-    kutu.innerHTML = `<strong>${bugun >= hedef ? `Bugün ${sayiTr(bugun)} soru, hedef tamam` : bugun ? `Bugün ${sayiTr(bugun)} soru, ${sayiTr(hedef - bugun)} kaldı` : `Bugünkü hedef ${sayiTr(hedef)} soru`}</strong>
-      <div class="gys-sayac-bal" aria-hidden="true">${Array.from({ length: adet }, (_, i) => bal((bugun / hedef) * adet - i)).join('')}</div>
-      <p>${seri > 1 ? `${seri} gündür aralıksız çalışıyorsunuz.` : bugun ? 'Yarın da çalışırsanız seriniz başlar.' : 'Her cevap bir baloncuk doldurur.'}</p>`;
+    kutu.innerHTML = `<strong>Bugün <span class="num">${sayiTr(bugun)} / ${sayiTr(hedef)}</span> soru</strong>
+      <p>${bugun >= hedef ? 'Günlük hedef tamamlandı.' : seri > 1 ? `${seri} gündür aralıksız çalışıyorsunuz.` : 'Günlük çalışma hedefi.'}</p>`;
   }
 
   // ---- Manşet: yarım kalan testin sıradaki sorusu ya da yeni bir soru doğrudan ana sayfada cevaplanır.
@@ -643,7 +641,7 @@ async function gysKur(root: HTMLElement) {
       }
       const item = paketAc(paket, soruBul);
       if (!guncel() || depo.oturum !== kayit || !item || !kisaSoru(item.soru)) return;
-      kutu.innerHTML = mansetSoruHtml(kanunKisa(item.soru.kanun), item, `<button type="button" class="gys-yazi-dug" data-gys-devam-et>Kaldığınız test: Soru ${kayit.tur === 'sonsuz' ? kayit.cozulen + 1 : `${kayit.idx + 1} / ${kayit.sorular.length}`}</button>`);
+      kutu.innerHTML = mansetSoruHtml(kanunKisa(item.soru.kanun), item, `<button type="button" class="btn gys-btn-buyuk" data-gys-devam-et>Devam et</button><span>${esc(kayit.ad)} · Soru ${kayit.tur === 'sonsuz' ? kayit.cozulen + 1 : `${kayit.idx + 1} / ${kayit.sorular.length}`}</span>`);
       return;
     }
     if (!depo.secimOnayli) {
@@ -719,18 +717,21 @@ async function gysKur(root: HTMLElement) {
   function kurucuCiz() {
     const t = depo.tercih;
     const sec = (ad: string, etiket: string, liste: [string, string][], deger: string) =>
-      `<select name="${ad}" aria-label="${etiket}">${liste.map(([d, m]) => `<option value="${esc(d)}"${d === deger ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select>`;
+      `<label><span>${esc(etiket)}</span><select name="${ad}">${liste.map(([d, m]) => `<option value="${esc(d)}"${d === deger ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select></label>`;
     const adetler: [string, string][] = [['10', '10'], ['20', '20'], ['40', '40'], ['80', '80'], ['0', 'Sınırsız']];
     if (!adetler.some(([d]) => d === t.adet)) adetler.splice(-1, 0, [t.adet, t.adet]);
     const konu = kurucuKonusu();
-    $('[data-gys-kurucu-cumle]')!.innerHTML = `${sec('adet', 'Soru sayısı', adetler, t.adet)} soru çözmek istiyorum. Konusu <select name="konu" aria-label="Konu"><option value="">karışık</option>${unvanKonulari()
-      .map((g) => `<optgroup label="${g.ad}">${g.konular.filter((k) => soruSayisi(k.dugum)).map((k) => `<option value="${esc(k.dugum.id)}"${k.dugum.id === konu ? ' selected' : ''}>${esc(k.ad)}</option>`).join('')}</optgroup>`)
-      .join('')}<optgroup label="Sözlü sınav"><option value="mulakat"${konu === 'mulakat' ? ' selected' : ''}>Mülakat soruları</option></optgroup></select>, zorluğu ${sec('seviye', 'Zorluk', [['', 'karışık'], ...ZORLUK_AD], t.seviye)}, her soruda ${sec('mod', 'Şık sayısı', [['klasik', '5'], ['dortlu', '4'], ['uclu', '3'], ['ikili', '2']], t.mod)} şık olsun.`;
+    $('[data-gys-kurucu-cumle]')!.innerHTML = `${sec('adet', 'Soru sayısı', adetler, t.adet)}
+      <label><span>Konu</span><select name="konu"><option value="">Karışık</option>${unvanKonulari()
+        .map((g) => `<optgroup label="${esc(g.ad)}">${g.konular.filter((k) => soruSayisi(k.dugum)).map((k) => `<option value="${esc(k.dugum.id)}"${k.dugum.id === konu ? ' selected' : ''}>${esc(k.ad)}</option>`).join('')}</optgroup>`)
+        .join('')}<optgroup label="Sözlü sınav"><option value="mulakat"${konu === 'mulakat' ? ' selected' : ''}>Mülakat soruları</option></optgroup></select></label>
+      ${sec('seviye', 'Zorluk', [['', 'Karışık'], ...ZORLUK_AD], t.seviye)}
+      ${sec('mod', 'Şık sayısı', [['klasik', '5'], ['dortlu', '4'], ['uclu', '3'], ['ikili', '2']], t.mod)}`;
     kurucuEtiketi();
     $<HTMLInputElement>('[data-gys-gecis-tik]')!.checked = depo.otomatikGecis;
   }
   function kurucuEtiketi() {
-    $('[data-gys-baslat-ana]')!.textContent = depo.tercih.adet === '0' ? 'Soru çözmeye başla' : `${depo.tercih.adet} soru çöz`;
+    $('[data-gys-baslat-ana]')!.textContent = 'Ayarlara göre çöz';
     // Mülakat sorularında zorluk derecesi yoktur.
     kurucuForm.querySelector<HTMLSelectElement>('select[name="seviye"]')!.disabled = kurucuKonusu() === 'mulakat';
   }
@@ -750,6 +751,9 @@ async function gysKur(root: HTMLElement) {
     }
     return testiBaslat({ dugum, ozelSorular: uygun, sonsuz: !adet, hedefAdet: adet || undefined, ad: ad ?? `${secimAdi(dugum)} testi`, tur: !adet ? 'sonsuz' : konu ? 'konu' : 'test' });
   }
+  $('[data-gys-hizli-test]')!.addEventListener('click', () => {
+    void testiBaslat({ dugum: aktifDugum(), hedefAdet: 20, mod: 'klasik' });
+  });
   kurucuForm.addEventListener('submit', (e) => {
     e.preventDefault();
     void kurucuBaslat();
@@ -944,8 +948,8 @@ async function gysKur(root: HTMLElement) {
     const toplam = unvan.sinavSoruSayisi ?? gruplar.reduce((n, g) => n + (g.grup.soruKotasi ?? 0), 0);
     kutu.innerHTML = `<div class="gys-ana-mufredat__form">
       <div class="gys-ana-mufredat__ust">
-        <div><h2>${toplam ? `${toplam} soru hangi konudan geliyor?` : 'Sınav konuları'}</h2><p>Her baloncuk sınavdaki bir sorudur. Konudan doğru yaptığınız her üç farklı soru bir baloncuğu doldurur.</p></div>
-        <p class="gys-ana-mufredat__say"><b class="num" data-gys-form-dolu>0</b> / ${toplam} baloncuk dolu</p>
+        <div><h2>${toplam ? `${toplam} soru hangi konudan geliyor?` : 'Sınav konuları'}</h2><p>Aynı konuda doğru yanıtladığınız her üç farklı soru, sınav kapsamındaki bir soru kadar ilerleme sağlar.</p></div>
+        <p class="gys-ana-mufredat__say">Sınav kapsamı <b class="num" data-gys-form-dolu>0 / ${toplam}</b></p>
       </div>
       <search class="gys-konu-aramasi">
         <label for="gys-konu-ara">Sınav konularında ara</label>
@@ -961,11 +965,11 @@ async function gysKur(root: HTMLElement) {
         const kartlar = konular.map((konu) => {
           const kota = konu.dugum.soruKotasi ?? 0;
           return `<li class="gys-ana-konu-kart" data-gys-konu-kart>
-            <a href="${esc(`${grupYolu}${konu.dugum.id}/`)}"><h4><span class="gys-ana-konu-kart__ad" data-gys-konu-ad>${esc(konu.ad)}</span> <span class="gys-ana-konu-kart__havuz num">(${sayiTr(soruSayisi(konu.dugum))} soru)</span></h4><span class="gys-ana-konu-kart__kota" data-gys-kota="${esc(konu.dugum.id)}"><span class="visually-hidden">Sınavda ${kota} soru</span>${Array.from({ length: kota }, () => bal(0)).join('')}</span></a>
+            <a href="${esc(`${grupYolu}${konu.dugum.id}/`)}"><h4><span class="gys-ana-konu-kart__ad" data-gys-konu-ad>${esc(konu.ad)}</span></h4><span class="gys-ana-konu-kart__kota">Sınavda ${sayiTr(kota)} soru · bankada ${sayiTr(soruSayisi(konu.dugum))} soru</span><small data-gys-kota="${esc(konu.dugum.id)}">İlerleme 0 / ${sayiTr(kota)}</small></a>
           </li>`;
         }).join('');
         return `<section class="gys-ana-mufredat__grup" data-gys-konu-grubu="${tur}" aria-labelledby="gys-ana-grup-${tur}">
-          <a class="gys-ana-mufredat__grup-bas" href="${esc(grupYolu)}"><h3 id="gys-ana-grup-${tur}">${ad} <span class="gys-ana-konu-kart__havuz num">(${sayiTr(soruSayisi(grup))} soru)</span></h3><span class="num">${grup.soruKotasi === undefined ? '' : `${grup.soruKotasi} soru`}</span></a>
+          <a class="gys-ana-mufredat__grup-bas" href="${esc(grupYolu)}"><h3 id="gys-ana-grup-${tur}">${ad} <span class="gys-ana-konu-kart__havuz num">Bankada ${sayiTr(soruSayisi(grup))} soru</span></h3><span class="num">${grup.soruKotasi === undefined ? '' : `Sınavda ${grup.soruKotasi} soru`}</span></a>
           <ul>${kartlar}</ul>
           <p class="gys-ana-mufredat__bos" data-gys-konu-ara-bos hidden>Eşleşen konu yok.</p>
         </section>`;
@@ -995,9 +999,11 @@ async function gysKur(root: HTMLElement) {
     const sayac = kutu.querySelector('[data-gys-form-dolu]');
     if (!sayac) return;
     const durum = formDurumu();
-    sayac.textContent = String(Math.floor(durum.dolu));
+    const tamamlanan = durum.konular.reduce((sum, k) => sum + Math.floor(k.dolu), 0);
+    sayac.textContent = `${sayiTr(tamamlanan)} / ${sayiTr(kapsam().sinavSoruSayisi ?? durum.toplam)}`;
     for (const k of durum.konular) {
-      kutu.querySelectorAll<HTMLElement>(`[data-gys-kota="${CSS.escape(k.id)}"] .gys-bal`).forEach((b, i) => b.style.setProperty('--d', Math.max(0, Math.min(1, k.dolu - i)).toFixed(2)));
+      const satir = kutu.querySelector(`[data-gys-kota="${CSS.escape(k.id)}"]`);
+      if (satir) satir.textContent = `İlerleme ${sayiTr(Math.floor(k.dolu))} / ${sayiTr(k.kota)}`;
     }
   }
 
@@ -1354,7 +1360,6 @@ async function gysKur(root: HTMLElement) {
     elSoruMetin.focus({ preventScroll: true });
   }
 
-  const elSerit = $('[data-gys-serit]')!;
   const elOptik = $('[data-gys-optik]')!;
   const elTesvik = $('[data-gys-tesvik]')!;
   /** Soru yerine göre durum: doğru, yanlış ya da henüz boş. */
@@ -1362,17 +1367,12 @@ async function gysKur(root: HTMLElement) {
     const c = o?.cevaplar[String(i)];
     return c === undefined ? '' : cevapDogruMu(hazir[i], c) ? 'dogru' : 'yanlis';
   };
-  /** Üstteki ince şerit ve geniş ekranda sağdaki cevap kâğıdı aynı bilgiyi gösterir; kâğıttan soruya gidilir. */
+  /** Cevap kâğıdı durum gösterir ve soru seçmeye yarar. */
   function cevapKagidiCiz() {
     if (!o) return;
-    const serit = o.tur !== 'sonsuz' && hazir.length > 1;
-    elSerit.hidden = !serit;
-    elOptik.hidden = !serit || o.tur === 'yaris';
-    if (!serit) return;
-    const { idx, cevaplar } = o;
-    elSerit.classList.toggle('gys-serit--sik', hazir.length > 30);
-    elSerit.innerHTML = hazir.map((_, i) => `<i class="${[soruDurumu(i) && `is-${soruDurumu(i)}`, i === idx && 'is-simdi'].filter(Boolean).join(' ')}"></i>`).join('');
+    elOptik.hidden = o.tur === 'sonsuz' || o.tur === 'yaris' || hazir.length <= 1;
     if (elOptik.hidden) return;
+    const { idx, cevaplar } = o;
     elOptik.innerHTML = hazir
       .map((x, i) => {
         const durum = soruDurumu(i);

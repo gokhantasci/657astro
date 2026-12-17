@@ -182,11 +182,13 @@ const jsonLd = [
       </GysBaslik>
 
       <form class="gys-cumle" data-gys-kurucu aria-label="Testinizi kurun">
-        <p data-gys-kurucu-cumle></p>
-        <div class="gys-cumle__eylem">
-          <button type="submit" class="btn gys-btn-buyuk" data-gys-baslat-ana>Soru çözmeye başla</button>
+        <button type="button" class="btn btn--quiet gys-btn-buyuk" data-gys-hizli-test>20 karışık soru çöz</button>
+        <details class="gys-test-ayarlari">
+          <summary>Test ayarları</summary>
+          <div data-gys-kurucu-cumle class="gys-test-ayarlari__alanlar"></div>
           <label class="gys-tik"><input type="checkbox" data-gys-gecis-tik /> Doğru cevapta kendiliğinden ilerle</label>
-        </div>
+          <button type="submit" class="btn btn--quiet" data-gys-baslat-ana>Ayarlara göre çöz</button>
+        </details>
       </form>
 
       <div class="gys-ana-iki">
@@ -645,7 +647,6 @@ const jsonLd = [
         </div>
       </div>
       <div class="gys-ilerleme-ray" aria-hidden="true"><div class="gys-ilerleme-dolgu" data-gys-ilerleme-dolgu style="width:0%"></div></div>
-      <div class="gys-serit" data-gys-serit aria-hidden="true" hidden></div>
       <div class="gys-soru-duzen">
       <div class="gys-odak__govde">
         <div class="gys-topluluk-uyari" data-gys-topluluk-uyari hidden>

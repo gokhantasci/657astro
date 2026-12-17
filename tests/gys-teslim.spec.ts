@@ -63,7 +63,7 @@ test('GYS-QA · hata ve telif formu deneme alıcısına doğru türde veri verir
     await route.fulfill({ status: 201, json: { id: 'yerel-test-bildirimi' } });
   });
   await seciliAc(page);
-  await page.locator('[data-gys-baslat-ana]').click();
+  await page.locator('[data-gys-hizli-test]').click();
   const form = page.locator('[data-gys-bildir-form]');
   for (const tur of ['hata', 'telif']) {
     await page.locator(`[data-gys-bildir-ac="${tur}"]`).click();
@@ -152,7 +152,7 @@ test('D5 · klavye odağı, ilk seçim, soru geçişi ve sınav onayı', async (
   await page.keyboard.press('Enter');
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('[data-gys-baslat-ana]').click();
+  await page.locator('[data-gys-hizli-test]').click();
   const soru = page.locator('[data-gys-soru-metin]');
   await expect(soru).toBeFocused();
   await page.locator('[data-gys-siklar] button.gys-sik').first().click();
@@ -180,7 +180,7 @@ test('D5 · dört mobil genişlikte ana kontroller taşmaz ve 44 px dokunma hede
   for (const width of [320, 375, 414, 768, 1280]) {
     await page.setViewportSize({ width, height: 860 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    for (const selector of ['[data-gys-secim-ac]', '[data-gys-baslat-ana]']) {
+    for (const selector of ['[data-gys-secim-ac]', '[data-gys-hizli-test]']) {
       const r = await page.locator(selector).first().boundingBox();
       expect(r).not.toBeNull();
       expect(r!.height).toBeGreaterThanOrEqual(44);
@@ -195,7 +195,7 @@ test('D5 · soru metni çalışma ve denemede şıklarla aynı genişliği kulla
   const measurements = [];
   await page.setViewportSize({ width: widths[0], height: 820 });
   await seciliAc(page);
-  await page.locator('[data-gys-baslat-ana]').click();
+  await page.locator('[data-gys-hizli-test]').click();
 
   for (const [screen, question, answers] of [
     ['Çalışma', '[data-gys-soru-metin]', '[data-gys-siklar]'],
@@ -305,7 +305,7 @@ test.describe('D6 · kayıtlı kısa çalışma', () => {
   for (const durum of ['paket bilgisi kayıtlı', 'eski oturum', 'küçük paket erişilemez']) {
     test(`${durum}: aynı soru, şıklar ve ilerleme açılır`, async ({ page }) => {
       await seciliAc(page);
-      await page.locator('[data-gys-baslat-ana]').click();
+      await page.locator('[data-gys-hizli-test]').click();
       await page.locator('[data-gys-siklar] .gys-sik').first().click();
       await page.locator('[data-gys-sonraki]').click();
       await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 2 / 20');

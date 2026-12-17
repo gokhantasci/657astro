@@ -341,7 +341,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(page.locator('[data-gys-ana-olcu], [data-gys-hedef]')).toHaveCount(0);
     await expect(page.getByRole('banner').getByRole('link', { name: 'Sınavlar' })).toHaveCount(0);
     await expect(page.locator('[data-gys-manset-sik]')).toHaveCount(5);
-    await page.locator('[data-gys-baslat-ana]').click();
+    await page.locator('[data-gys-hizli-test]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await page.keyboard.press(await yanlisHarf(page));
     await page.goBack();
