@@ -29,7 +29,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test tests/personel-haberleri.node.mjs tests/haber-url.node.mjs tests/instagram-kart.node.mjs
+      - run: node --test tests/personel-haberleri.node.mjs tests/haber-url.node.mjs tests/instagram-kart.node.mjs tests/kesif-donem.node.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -95,6 +95,8 @@ jobs:
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
           git add src/data/arac-kullanim-sirasi.json src/data/haberler.json src/data/haber-akisi.json src/data/personel-kaynaklari.json src/data/gundem.json src/data/hsk-yargi-cevresi-izleme.json src/data/okunma.json src/data/maas-arsivleri src/data/vergi-arsivleri src/data/enflasyon-arsivi.json src/content/yazilar/*enflasyon-verileri.md src/content/yazilar/*enflasyon-ozeti.md src/content/yazilar/*-kadrolu-memur-maaslari.md src/content/yazilar/*-sozlesmeli-personel-maaslari.md src/content/yazilar/*-emekli-memur-maaslari.md src/content/yazilar/*-gelir-vergisi-dilimleri-ve-asgari-ucret-istisnasi.md src/content/yazilar/*-yargi-harclari-basvuru-istinaf-ve-temyiz-harclari.md src/content/yazilar/*-harcirah-ve-yolluk-gundelikleri-h-cetveli.md src/content/yazilar/*-cmk-mudafi-ve-vekil-ucret-tarifesi.md src/content/yazilar/*-avukatlik-asgari-ucret-tarifesi-aaut.md src/content/yazilar/*-tapu-harci-ve-doner-sermaye-ucreti.md
+          # Yeni katsayı döneminde üretilen keşif haberi ve kapağı (dosya yoksa hata sayılmaz).
+          git add src/content/yazilar/*-adliye-kesif-harcirahi.md src/content/yazilar/gorseller/kapak-kesif-donem-*.webp 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Veri güncellemesi: haberler ve arşivler [skip ci]"
           if ! git pull --rebase --autostash -X theirs origin main; then git rebase --abort 2>/dev/null || true; fi
           git push || echo "Veri gönderilemedi; bir sonraki çalışmada yeniden denenecek."

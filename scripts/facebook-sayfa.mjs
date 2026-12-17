@@ -30,6 +30,14 @@ export async function facebookaGonder({ gorsel, mesaj }, token) {
   return g(`/${id}/photos`, token, { url: gorsel, message: mesaj, published: 'true' });
 }
 
+// Sayfa hikâyesi: fotoğraf önce yayımlanmadan yüklenir, sonra hikâye olarak yayımlanır (Page Stories API).
+export async function facebookaHikaye({ gorsel }, token) {
+  if (process.env.FB_KAPALI === '1') return null;
+  const id = await sayfayiBul(token);
+  const foto = await g(`/${id}/photos`, token, { url: gorsel, published: 'false' });
+  return g(`/${id}/photo_stories`, token, { photo_id: foto.id });
+}
+
 // Sayfadaki tüm gönderileri sayfalayarak listeler (yalnız okuma).
 export async function sayfaGonderileri(token) {
   const id = await sayfayiBul(token);

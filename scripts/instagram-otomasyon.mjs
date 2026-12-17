@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
-import { facebookaGonder } from './facebook-sayfa.mjs';
+import { facebookaGonder, facebookaHikaye } from './facebook-sayfa.mjs';
+import { yeniDonem, donemVerisi, haberBasligi, haberOzeti } from './kesif-donem-haberi.mjs';
 import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
 import { pgmBekleyenCarouselVerisi, pgmBugunCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
@@ -124,10 +125,14 @@ async function calistir(isler, { onizlemeKlasoru } = {}) {
         }
         if (!tamam) throw new Error('Görsel adresi hazır olmadı: ' + u);
       }
-      const yay = await instagramaGonder({ ...i, gorsel, gorseller }, kullanici, token);
+      // hedef 'facebook': yalnız Sayfaya gider; kendi anahtarıyla izlendiği için hata olursa sonraki turda yeniden denenir.
+      const yay = i.hedef === 'facebook'
+        ? await (i.tur === 'hikaye' ? facebookaHikaye({ gorsel }, token) : facebookaGonder({ gorsel, mesaj: i.aciklama }, token))
+        : await instagramaGonder({ ...i, gorsel, gorseller }, kullanici, token);
+      if (!yay) continue;   // Facebook kapalıysa (FB_KAPALI) kayıt düşülmez
       durum.yayinlanan.push(i.anahtar); durumYaz(durum);   // her paylaşımdan sonra kaydedilir
-      console.log(`Paylaşıldı: ${i.ad} (${yay.id})`);
-      if (i.tur === 'gonderi') {
+      console.log(`Paylaşıldı: ${i.ad} (${yay.post_id || yay.id})`);
+      if (i.tur === 'gonderi' && !i.hedef) {
         try { const fb = await facebookaGonder({ gorsel, mesaj: i.aciklama }, token); if (fb) console.log(`Facebook'a da gönderildi: ${i.ad} (${fb.post_id || fb.id})`); }
         catch (e) { console.warn(`UYARI: Facebook'a gönderilemedi: ${i.ad} → ${e.message}`); }
       }
@@ -401,6 +406,30 @@ function ozelGunIsleri(bugun) {
   }];
 }
 
+// ---------- 10) Yeni katsayı döneminde adliye keşif harcırahı: Instagram ve Facebook, gönderi ve hikâye ----------
+const KESIF_PAYLASIM_GUNU = 14;   // haber bu kadar günden eskiyse paylaşılmaz (kayıt kırpılsa da yeniden gitmez)
+export async function kesifDonemIsleri(bugun, { ayarlar, klasor, yayindaMi } = {}) {
+  const secim = yeniDonem(ayarlar || JSON.parse(readFileSync(new URL('../src/data/ayarlar.json', import.meta.url), 'utf8')), bugun);
+  if (!secim) return [];
+  const v = donemVerisi(secim);
+  const haber = join(klasor || join(KOK, 'src/content/yazilar'), `${v.slug}.md`);
+  if (!existsSync(haber)) return [];
+  const tarih = readFileSync(haber, 'utf8').match(/^date: "(\d{4}-\d{2}-\d{2})"/m)?.[1];
+  if (!tarih || gunFarki(tarih, bugun) > KESIF_PAYLASIM_GUNU) return [];
+  const url = `https://657.com.tr/${v.slug}/`;
+  if (yayindaMi && !(await yayindaMi(url))) { console.log('Keşif harcırahı haberi henüz yayında değil; sonraki turda denenecek.'); return []; }
+  const aciklama = `${haberBasligi(v)}\n\n${haberOzeti(v)}\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#keşifharcırahı #adliye #zabıtkatibi ${etiketler}`;
+  const gonderiOlustur = () => G.kesifDonemGonderisi(v, tarih), hikayeOlustur = () => G.kesifDonemHikayesi(v, tarih);
+  // hedef verilen iş yalnız oraya gider (Instagram gönderisi ayrıca Facebook'a iletilmez).
+  const is = (ek, tur, olustur, metin, hedef = 'instagram') => ({ anahtar: `kesif-donem:${v.donem}:${ek}`, tur, hedef, ad: `${v.donem}-kesif-${ek}`, olustur, aciklama: metin });
+  return [
+    is('gonderi', 'gonderi', gonderiOlustur, aciklama),
+    is('hikaye', 'hikaye', hikayeOlustur),
+    is('facebook-gonderi', 'gonderi', gonderiOlustur, `${haberBasligi(v)}\n\n${haberOzeti(v)}\n\nHaberin tamamı: ${url}`, 'facebook'),
+    is('facebook-hikaye', 'hikaye', hikayeOlustur, undefined, 'facebook'),
+  ];
+}
+
 // ---------- komutlar ----------
 const sayaclariOku = () => JSON.parse(readFileSync(new URL('../src/data/sayaclar.json', import.meta.url), 'utf8')).sayaclar;
 const haberleriOku = () => JSON.parse(readFileSync(new URL('../src/data/haberler.json', import.meta.url), 'utf8'));
@@ -408,6 +437,7 @@ const [, , komut, arg] = process.argv;
 const simdi = new Date(), bugun = bugunIso(simdi);
 try {
   if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi));
+  else if (komut === 'kesif-donem') await calistir(await kesifDonemIsleri(arg || bugun, { yayindaMi: process.env.IG_DENEME ? null : async u => (await fetch(u, { method: 'HEAD' }).catch(() => null))?.ok }));
   else if (komut === 'ozel-gun') await calistir(ozelGunIsleri(arg || bugun));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));

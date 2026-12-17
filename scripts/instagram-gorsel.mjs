@@ -2,6 +2,7 @@
 // Veri kaynağı: scripts/instagram-hikaye-veri.mjs. Yayın: scripts/instagram-otomasyon.mjs.
 import sharp from 'sharp';
 import { TEMALAR, kapakHazirla } from './instagram-kart-sablon.mjs';
+import { GRUP_ADI } from './kesif-donem-haberi.mjs';
 import { olc, satirlaraBol as sar, sigacakPunto, kirp } from './instagram-yazi-olcu.mjs';
 
 const FONT = 'DejaVu Sans, Arial, Helvetica, sans-serif';
@@ -20,6 +21,7 @@ export function temaUygula(anahtar, zorla) {
 temaUygula('varsayilan', 0);
 export const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 export const virgul = (n, o = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: o, maximumFractionDigits: o });
+const tlf2 = n => virgul(n) + ' TL';
 export const tlf = n => Math.round(n).toLocaleString('tr-TR') + ' TL';
 export const tarihTR = iso => iso.slice(0, 10).split('-').reverse().join('.');
 export const ayEkle = ({ yil, ay }, n) => { const i = yil * 12 + (ay - 1) + n; return { yil: Math.floor(i / 12), ay: (i % 12) + 1 }; };
@@ -172,6 +174,32 @@ export async function zabitHikayesi(v, bugun) {
   g += satir(700, 'EN DÜŞÜK', z.dusukProfil, z.mevcutDusuk, z.dusuk) + satir(1060, 'EN YÜKSEK', z.yuksekProfil, z.mevcutYuksek, z.yuksek);
   g += t(56, 1460, `%${virgul(z.oran)} zam görünümüyle net maaş. Aile yardımı ve`, 30, C.soluk, 400) + t(56, 1505, 'kişisel kesintiler tutarı değiştirir.', 30, C.soluk, 400);
   return hikaye(tarihTR(bugun), g, 'Maaş hesaplama: 657.com.tr');
+}
+
+// ---------- Yeni katsayı döneminde adliye keşif harcırahı (gönderi ve hikâye) ----------
+// v: scripts/kesif-donem-haberi.mjs → donemVerisi
+const kesifKartlari = (v, y0, boy, adim) => v.gruplar.map((g, i) => {
+  const y = y0 + i * adim, ad = GRUP_ADI[g.gosterge] || `${g.gosterge} gösterge`;
+  return kart(y, boy, t(100, y + 52, ad, 32, C.altin) + t(100, y + boy - 44, tlf2(g.yeni), 84)
+    + t(990, y + boy - 76, `${g.gosterge} gösterge`, 28, C.soluk, 400, 'end') + t(990, y + boy - 36, 'önceki ' + tlf2(g.eski), 28, C.soluk, 400, 'end'));
+}).join('');
+
+export async function kesifDonemGonderisi(v, tarih) {
+  temaUygula('kesif:' + v.donem);
+  let g = rozet(160, 'ADLİYE', C.altin, 190) + t(56, 312, 'Keşif harcırahı', 90, C.beyaz, 700, 'start', SERIF)
+    + t(56, 372, `${v.donemAdi} · keşif başına brüt`, 34, C.soluk, 400)
+    + kesifKartlari(v, 420, 230, 258)
+    + t(56, 1250, `Aylık üst sınır: ${tlf2(v.tavan)}`, 30, C.soluk, 400) + t(56, 1300, 'Hesaplama: 657.com.tr/kesif-harcirahi-hesaplama', 28, C.soluk, 400);
+  return gonderi(tarihTR(tarih), g);
+}
+
+export async function kesifDonemHikayesi(v, tarih) {
+  temaUygula('kesif:' + v.donem);
+  let g = rozet(300, 'ADLİYE', C.altin, 190) + baslikSatirlari(['Keşif harcırahı', 'ne kadar oldu?'], 470, 84, 104)
+    + t(56, 650, `${v.donemAdi} · keşif başına brüt`, 36, C.soluk, 400)
+    + kesifKartlari(v, 700, 270, 306)
+    + t(56, 1660, `Aylık üst sınır: ${tlf2(v.tavan)}`, 32, C.soluk, 400);
+  return hikaye(tarihTR(tarih), g, 'Haber ve hesaplama: 657.com.tr');
 }
 
 // ---------- 9) Haber hikâyesi (personel, HSK vb. yeni haber için genel şablon) ----------
