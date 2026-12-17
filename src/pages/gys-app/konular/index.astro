@@ -19,7 +19,7 @@ const jsonLd = [
   },
 ];
 ---
-<GysIcerik title={title} description={description} path="/konular/" h1={`Bütün konular (${gysKonular.length})`} giris="Sınav ilanındaki konu sırası. Bitirdiğin konuları işaretle; işaretlerin bu tarayıcıda saklanır." iz={[{ ad: 'Konular', yol: '/konular/' }]} jsonLd={jsonLd}>
+<GysIcerik title={title} description={description} path="/konular/" h1={`Bütün konular (${gysKonular.length})`} giris="Sınav ilanındaki konu sırası. Bitirdiğiniz konuları işaretleyin; işaretleriniz bu tarayıcıda saklanır." iz={[{ ad: 'Konular', yol: '/konular/' }]} jsonLd={jsonLd}>
   <section class="gys-kart gys-kart__ic" style="display:grid;gap:var(--space-md);" data-gys-konular>
     <div class="gys-dizin-ara">
       <label for="gys-konu-ara">Konu ara</label>
@@ -40,7 +40,7 @@ const jsonLd = [
             <span class="gys-dizin__no num">{k.no}</span>
             <span class="gys-dizin__ad">
               <a href={konuYolu(k.id)}>{k.ad}</a>
-              <small>{k.kisa} · {sayilar.get(k.id) ? `${sayilar.get(k.id)!.toLocaleString('tr-TR')} benzersiz soru` : 'konuya özel soru henüz yok'}</small>
+              <small>{k.kisa}, {sayilar.get(k.id) ? `${sayilar.get(k.id)!.toLocaleString('tr-TR')} benzersiz soru` : 'konuya özel soru henüz yok'}</small>
             </span>
             <span class="gys-dizin__sag">
               <label class="gys-tamam-cek"><input type="checkbox" data-gys-konu-tamam={k.id} /> Bitirdim</label>

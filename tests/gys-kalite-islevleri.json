@@ -31,6 +31,7 @@
   { "id": "kitapcik-arama", "oncelik": "P1", "islev": "Resmî arşiv kitapçığını yıl, unvan ve sınav türüne göre arama", "testler": [["gys-cikmis-sorular.spec.ts", "kitapçık araması yılı"]] },
   { "id": "arsiv-soru", "oncelik": "P1", "islev": "Çalışma varyantı ve resmî A/B kitapçık anahtarı", "testler": [["gys-cikmis-sorular.spec.ts", "eski çalışma URL’si arşiv"]] },
   { "id": "soru-studyosu", "oncelik": "P2", "islev": "Soru yazım şablonu ve önizleme", "testler": [["gys-cikmis-sorular.spec.ts", "soru stüdyosu yazım kalıbını"]] },
+  { "id": "kitapcik", "panel": "kitapcik", "oncelik": "P1", "islev": "Seçilen konulardan ve mülakat sorularından basılı deneme ve soru cevap kitapçığı, PDF", "testler": [["gys-kitapcik.spec.ts", "kitapçık: seçilen tek konudan"], ["gys-kitapcik.spec.ts", "kitapçık: PDF iner"], ["gys-kitapcik.spec.ts", "mülakat: kitapçığı soru ve cevap"]] },
   { "id": "soru-ekle", "panel": "ekle", "oncelik": "P2", "islev": "Kişisel soru ekleme, yenilemeden sonra liste ve JSON dışa aktarımı", "testler": [["gys-teslim.spec.ts", "GYS-QA · yerel soru ekleme"]] },
   { "id": "takvim", "panel": "takvim", "oncelik": "P1", "islev": "ÖSYM aday erişimi, açık kitapçık ve planlanan sonuç tarihleri", "testler": [["gys-merkezi-denetim.spec.ts", "ÖSYM aday erişimi"]] },
   { "id": "hata-ve-telif", "oncelik": "P1", "islev": "Hata ve telif formu doğrulaması ve hizmete iletim", "neden": "Güvenli test kaydı kabul eden staging alıcısı gerekli." },

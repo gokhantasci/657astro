@@ -41,6 +41,30 @@ function tarihBicim(iso: string): string {
   }
 }
 
+/** "24 Kasım 23.29 ile 9 Aralık 00.29 arasında" */
+function aralik(s: Etkinlik): string {
+  const yaz = (iso: string) => new Date(iso).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+  return `${yaz(s.baslangic)} ile ${yaz(s.bitis)} arasında`;
+}
+
+function gysEtkinlikHtml(s: GysEtkinlik): string {
+  return `<article class="cs-kart">
+    <h3>${esc(s.baslik)}</h3>
+    <p class="cs-zaman">${s.durum === 'aktif' ? 'Şu an sürüyor, ' : ''}${esc(aralik(s))}</p>
+    ${s.aciklama ? `<p class="cs-aciklama">${esc(s.aciklama)}</p>` : ''}
+    ${s.durum === 'bitti' ? topluDagilim(s) : ''}
+    ${s.durum === 'aktif' ? '<button type="button" class="btn btn--kucuk" data-cs-hafta-coz>Haftanın sınavını çöz</button>' : ''}
+  </article>`;
+}
+
+/** Süren ve yaklaşan etkinlikler açık, bitenler kapalı listede durur. */
+function gysEtkinlikleriCiz(hepsi: GysEtkinlik[]): string {
+  const sira = (a: Etkinlik, b: Etkinlik) => Date.parse(a.baslangic) - Date.parse(b.baslangic);
+  const gelen = hepsi.filter((s) => s.durum !== 'bitti').sort(sira);
+  const biten = hepsi.filter((s) => s.durum === 'bitti').sort((a, b) => sira(b, a));
+  return `${gelen.map(gysEtkinlikHtml).join('')}${biten.length ? `<details class="cs-gecmis"><summary>Geçmiş etkinlikler (${biten.length})</summary>${biten.map(gysEtkinlikHtml).join('')}</details>` : ''}`;
+}
+
 function topluDagilim(s: GysEtkinlik): string {
   const d = s.dagilim;
   if (s.durum !== 'bitti' || !d || !Number.isSafeInteger(d.katilimci) || d.katilimci < 10 || !Number.isFinite(d.ortalamaPuan)) {
@@ -72,15 +96,24 @@ export function canliSinavBagla(
       const data = (await r.json()) as { sinavlar: CanliSinavKayit[] };
       const etkinlikler = (data.sinavlar ?? []).filter((s) => s.tur === tur);
       ciz(etkinlikler);
-      if (durumEl) durumEl.textContent = `${etkinlikler.length} ${tur === 'gys' ? 'çalışma etkinliği' : 'zamanlı sınav'} listelendi.`;
+      if (durumEl) {
+        const gelen = etkinlikler.filter((s) => s.durum !== 'bitti').length;
+        durumEl.textContent = tur === 'klavye'
+          ? `${etkinlikler.length} zamanlı sınav listelendi.`
+          : gelen ? '' : 'Şu an duyurulmuş bir etkinlik yok. Yenisi açıklandığında günü ve saati burada yazar.';
+      }
     } catch {
       if (durumEl) durumEl.textContent = tur === 'gys' ? 'Etkinlik takvimine şu an ulaşılamıyor.' : 'Canlı sınav servisine şu an ulaşılamıyor; birazdan tekrar deneyin.';
     }
   }
 
   function ciz(sinavlar: CanliSinavKayit[]) {
+    if (tur === 'gys') {
+      listeEl!.innerHTML = gysEtkinlikleriCiz(sinavlar as GysEtkinlik[]);
+      return;
+    }
     if (!sinavlar.length) {
-      listeEl!.innerHTML = `<p class="cs-bos">${tur === 'gys' ? 'Henüz planlanmış çalışma etkinliği yok.' : 'Henüz planlanmış canlı sınav bulunmuyor.'}</p>`;
+      listeEl!.innerHTML = '<p class="cs-bos">Henüz planlanmış canlı sınav bulunmuyor.</p>';
       return;
     }
     listeEl!.innerHTML = sinavlar

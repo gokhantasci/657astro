@@ -101,7 +101,7 @@ export function kartlarKur(a: KartlarAyar) {
           })()
         : '';
     const arka = `${k.ipucu ? `<p class="gys-fkart__ipucu">${esc(k.ipucu)}</p>` : ''}${k.acilim ? `<p>${esc(k.acilim)}</p>` : ''}${k.sinir ? `<p class="gys-fkart__sinir"><strong>Dikkat:</strong> ${esc(k.sinir)}</p>` : ''}
-      <p class="gys-fkart__kaynak">${esc(k.kaynak ?? '')}${k.surum ? ` · Sürüm: ${esc(k.surum)}` : ''}${k.mevzuatUrl ? ` · <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Resmî metin ↗</a>` : ''}</p>`;
+      <p class="gys-fkart__kaynak">${esc(k.kaynak ?? '')}${k.surum ? `. Sürüm: ${esc(k.surum)}` : ''}${k.mevzuatUrl ? `, <a href="${esc(k.mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Resmî metin</a>` : ''}</p>`;
     return `<div class="gys-fkart-deste">
       <article class="gys-fkart${goster ? ' is-acik' : ''}" data-kt-kart tabindex="0" role="group" aria-roledescription="kart" aria-label="${esc(k.baslik)}">
         <div class="gys-fkart__on">
@@ -114,7 +114,7 @@ export function kartlarKur(a: KartlarAyar) {
     </div>
     ${fsrsHtml}
     <div class="gys-fkart__eylem">
-      <button type="button" class="gys-metin-btn" data-kt-tekrar aria-pressed="${tekrarda}">${tekrarda ? 'Tekrar listemde · Çıkar' : 'Tekrar listeme ekle'}</button>
+      <button type="button" class="gys-metin-btn" data-kt-tekrar aria-pressed="${tekrarda}">${tekrarda ? 'Tekrar listesinden çıkar' : 'Tekrar listeme ekle'}</button>
       <button type="button" class="gys-metin-btn" data-kt-gizle>${gizli ? 'Desteye geri al' : 'Bu kartı gizle'}</button>
     </div>`;
   }
@@ -128,7 +128,7 @@ export function kartlarKur(a: KartlarAyar) {
     const sesYok = a.ayar.ses && konusma && !turkceSes();
     el.innerHTML = `
       <div class="gys-odak__ust">
-        <button type="button" class="gys-odak__cik" data-kt-cik>← Çık</button>
+        <button type="button" class="gys-odak__cik" data-kt-cik>Çık</button>
         <div class="gys-odak__baslik"><strong>${zamaniGelen ? 'Tekrar zamanı gelen kartlar' : 'Hatırlatma kartları'}</strong><span class="num">${n ? `${idx + 1} / ${n}` : '0 kart'}</span></div>
         <button type="button" class="btn btn--kucuk${oynuyor ? '' : ' btn--quiet'}" data-kt-oynat aria-pressed="${oynuyor}">${oynuyor ? '❚❚ Durdur' : '▶ Otomatik oynat'}</button>
       </div>
@@ -149,14 +149,14 @@ export function kartlarKur(a: KartlarAyar) {
       <div class="gys-odak__govde gys-okuma__govde" aria-live="polite">${
         k
           ? kartHtml(k)
-          : `<p class="gys-ipucu">${gizlileriGoster ? 'Gizlenen kart yok.' : zamaniGelen ? 'Bugün bu süzgeçte tekrar bekleyen kart yok.' : yalnizTekrar ? 'Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.' : a.kategoriyeOzel() && !a.kartlar().length ? 'Bu kategoriye henüz uygun kart eklenmedi.' : 'Bu süzgeçle kart bulunamadı.'}</p>`
+          : `<p class="gys-ipucu">${gizlileriGoster ? 'Gizlenen kart yok.' : zamaniGelen ? 'Bugün bu süzgeçte tekrar bekleyen kart yok.' : yalnizTekrar ? 'Tekrar listenizde kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsiniz.' : a.kategoriyeOzel() && !a.kartlar().length ? 'Bu kategoriye henüz uygun kart eklenmedi.' : 'Bu süzgeçle kart bulunamadı.'}</p>`
       }</div>
       <div class="gys-odak__alt">
-        <button type="button" class="btn btn--quiet" data-kt-onceki ${idx === 0 ? 'disabled' : ''}>← Önceki</button>
+        <button type="button" class="btn btn--quiet" data-kt-onceki ${idx === 0 ? 'disabled' : ''}>Önceki</button>
         ${a.ayar.cevapAcik ? '' : `<button type="button" class="btn btn--quiet" data-kt-cevir ${k ? '' : 'disabled'}>${k && cevapGorunur(k) ? 'Cevabı gizle' : 'Cevabı göster'}</button>`}
-        <button type="button" class="btn" data-kt-sonraki ${n ? '' : 'disabled'}>${idx >= n - 1 ? 'Başa dön' : 'Sonraki →'}</button>
+        <button type="button" class="btn" data-kt-sonraki ${n ? '' : 'disabled'}>${idx >= n - 1 ? 'Başa dön' : 'Sonraki'}</button>
       </div>
-      <p class="gys-kisayol-not">Kısayollar: <kbd>←</kbd> <kbd>→</kbd> kart · ${a.ayar.cevapAcik ? '' : '<kbd>Boşluk</kbd> çevir · '}<kbd>P</kbd> oynat/durdur · <kbd>H</kbd> gizle. Telefonda kartı sağa ya da sola kaydır.</p>`;
+      <p class="gys-kisayol-not">Kısayollar: <kbd>←</kbd> <kbd>→</kbd> kart, ${a.ayar.cevapAcik ? '' : '<kbd>Boşluk</kbd> çevir, '}<kbd>P</kbd> oynat/durdur, <kbd>H</kbd> gizle. Telefonda kartı sağa ya da sola kaydır.</p>`;
     kaydirmaBagla();
   }
 

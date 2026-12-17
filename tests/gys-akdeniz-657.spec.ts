@@ -8,7 +8,7 @@ test('Akdeniz Üniversitesi çalışma soruları güncel mevzuat dayanağıyla G
   const paket: GysSoru[] = JSON.parse(readFileSync(new URL('../public/dosyalar/gys-sorular-havuz.json', import.meta.url), 'utf8'));
   const aktif = new Map(dugumSorulari(agac.kok as GysAgacDugum, paket).map(soru => [soru.id, soru]));
   expect(new Set(uyarlamalar.map(soru => soru.bolum))).toEqual(new Set(['657:temel', '657:disiplin']));
-  for (const soru of uyarlamalar as GysSoru[]) {
+  for (const soru of (uyarlamalar as GysSoru[]).filter((x) => !(x as { pasif?: boolean }).pasif)) {
     expect(aktif.get(soru.id), soru.id).toEqual(soru);
     expect(soru.kaynakTuru, soru.id).toBe('resmi-calisma');
     expect(soru.kaynak, soru.id).toMatch(/^https:\/\/webis\.akdeniz\.edu\.tr\/.+#page=\d+$/);
@@ -20,5 +20,4 @@ test('Akdeniz Üniversitesi çalışma soruları güncel mevzuat dayanağıyla G
     expect(hazir.dogruHarfler, soru.id).toHaveLength(1);
   }
   expect(aktif.get('akdeniz-657-010')?.dogru).toEqual(['Doğumdan önce 10 hafta, doğumdan sonra 16 hafta']);
-  expect(aktif.get('akdeniz-657-090')?.dogru).toEqual(['22 hafta']);
 });

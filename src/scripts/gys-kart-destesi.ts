@@ -80,11 +80,11 @@ export function kartDestesiKur(sec: DesteSecenekleri) {
           <div class="gys-deste__bitti-rozet">🎉 Deste Tamamlandı</div>
           <h3>${esc(baslik)}</h3>
           <p class="gys-deste__bitti-ozet">
-            <strong>${oturumBildim}</strong> kartı bildin (aralıklı tekrar takvimine alındı),
-            <strong>${oturumTekrar}</strong> kartı tekrar listesine ayırdın · İsabet: <strong>%${yuzde}</strong>
+            <strong>${oturumBildim}</strong> kartı bildiniz (aralıklı tekrar takvimine alındı),
+            <strong>${oturumTekrar}</strong> kartı tekrar listesine ayırdınız. İsabet: <strong>%${yuzde}</strong>
           </p>
           <div class="gys-deste__eylemler">
-            <button type="button" class="btn btn--kucuk" data-deste-yeniden>Desteyi Yeniden Başlat</button>
+            <button type="button" class="btn btn--kucuk" data-deste-yeniden>Desteyi yeniden başlat</button>
             ${gecmis.length > 0 ? '<button type="button" class="btn btn--quiet btn--kucuk" data-deste-geri>↶ Son Kartı Geri Al</button>' : ''}
             ${onKapat ? '<button type="button" class="btn btn--quiet btn--kucuk" data-deste-kapat>Kapat</button>' : ''}
           </div>
@@ -117,7 +117,7 @@ export function kartDestesiKur(sec: DesteSecenekleri) {
         <div class="gys-deste__ust">
           <div class="gys-deste__baslik">
             <strong>${esc(baslik)}</strong>
-            <span class="num">${idx + 1} / ${toplam} · ${esc(srsEtiket)}</span>
+            <span class="num">${idx + 1} / ${toplam}, ${esc(srsEtiket)}</span>
           </div>
           <div class="gys-deste__sayaclar">
             <span class="gys-deste__hap gys-deste__hap--tekrar" data-deste-tekrar-say>↻ ${oturumTekrar}</span>
@@ -139,7 +139,7 @@ export function kartDestesiKur(sec: DesteSecenekleri) {
               <div class="gys-deste__yuz gys-deste__yuz--on">
                 <div class="gys-deste__kart-ust">
                   ${kart.etiket ? `<span class="gys-deste__etiket">${esc(kart.etiket)}</span>` : '<span></span>'}
-                  <span class="gys-deste__ipucu-yuz">Ön Yüz · Çevirmek için tıkla veya Boşluk</span>
+                  <span class="gys-deste__ipucu-yuz">Ön yüz. Çevirmek için tıklayın ya da Boşluk tuşuna basın</span>
                 </div>
                 <div class="gys-deste__metin">${esc(kart.on)}</div>
                 ${kart.ipucu ? `<p class="gys-deste__alt-ipucu">💡 ${esc(kart.ipucu)}</p>` : ''}
@@ -147,7 +147,7 @@ export function kartDestesiKur(sec: DesteSecenekleri) {
               <div class="gys-deste__yuz gys-deste__yuz--arka">
                 <div class="gys-deste__kart-ust">
                   <span class="gys-deste__etiket gys-deste__etiket--cevap">Cevap &amp; Açıklama</span>
-                  <span class="gys-deste__ipucu-yuz">Sağa at: Bildim · Sola at: Tekrar</span>
+                  <span class="gys-deste__ipucu-yuz">Sağa: bildim, sola: tekrar</span>
                 </div>
                 <div class="gys-deste__cevap">${esc(kart.arka)}</div>
                 ${kart.dayanak ? `<p class="gys-deste__dayanak">📘 Dayanak: ${esc(kart.dayanak)}</p>` : ''}
@@ -157,13 +157,13 @@ export function kartDestesiKur(sec: DesteSecenekleri) {
         </div>
 
         <div class="gys-deste__eylemler">
-          <button type="button" class="btn btn--quiet gys-deste__btn-sol" data-deste-sol title="Tekrar listesine al (Sol Ok)">← Tekrar Et</button>
+          <button type="button" class="btn btn--quiet gys-deste__btn-sol" data-deste-sol title="Tekrar listesine al (Sol Ok)">Tekrar et</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-deste-geri ${gecmis.length === 0 ? 'disabled' : ''} title="Son kartı geri al (Z)">↶ Geri Al</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-deste-cevir title="Kartı çevir (Boşluk)">↻ Çevir</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-deste-ses title="Kartı sesli dinle (Türkçe)">🔊 Dinle</button>
-          <button type="button" class="btn gys-deste__btn-sag" data-deste-sag title="Bildim, aralıklı tekrara al (Sağ Ok)">Bildim →</button>
+          <button type="button" class="btn gys-deste__btn-sag" data-deste-sag title="Bildim, aralıklı tekrara al (Sağ Ok)">Bildim</button>
         </div>
-        <p class="gys-deste__kisayol">Sürükle-bırak: <strong>Sağa at</strong> = Bildim (SM-2) · <strong>Sola at</strong> = Tekrar · <strong>Tıkla / Boşluk</strong> = Cevabı gör · <strong>Z</strong> = Geri al</p>
+        <p class="gys-deste__kisayol">Kartı <strong>sağa</strong> sürükleyin: bildim. <strong>Sola</strong> sürükleyin: tekrar. <strong>Boşluk</strong> cevabı gösterir, <strong>Z</strong> geri alır.</p>
       </div>
     `;
 

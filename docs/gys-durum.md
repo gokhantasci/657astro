@@ -2,7 +2,7 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-16
+Son üretim: 2026-12-17
 
 ## Özet
 

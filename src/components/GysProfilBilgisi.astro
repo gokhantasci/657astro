@@ -35,9 +35,9 @@ const adimlar = [
 <section class="gys-kart gys-profil" aria-labelledby="sinav-ilan-ve-takvim" data-gys-profil-kimligi={kimlik}>
   <h2 id="sinav-ilan-ve-takvim">Resmî ilan ve sınav takvimi</h2>
   <p>
-    <time datetime={sinav.ilanSurumu}>{tarih(sinav.ilanSurumu)}</time> tarihli
-    {sinav.ekKodu} kapsamı · {sinav.sinavSoruSayisi} soru · {sinav.sinavSureDk} dakika
-    {sinav.gecmePuani !== undefined && ` · Yazılı barajı ${sinav.gecmePuani}`}
+    <time datetime={sinav.ilanSurumu}>{tarih(sinav.ilanSurumu)}</time> tarihli{' '}
+    {sinav.ekKodu} kapsamı, {sinav.sinavSoruSayisi} soru, {sinav.sinavSureDk} dakika
+    {sinav.gecmePuani !== undefined && `, Yazılı barajı ${sinav.gecmePuani}`}
   </p>
   <ul class="gys-profil__dagilim" aria-label="Resmî soru dağılımı">
     {sinav.cocuklar?.filter(({ soruKotasi }) => soruKotasi !== undefined).map(({ ad, soruKotasi }) =>
@@ -58,7 +58,7 @@ const adimlar = [
   <p>
     Sonraki sınav
     {ileriTarih
-      ? <> <a href={ileriTarih.url}><time datetime={ileriTarih.tarih}>{tarih(ileriTarih.tarih)}</time></a> · {gunFarki(ileriTarih.tarih, bugun)} gün kaldı.</>
+      ? <> <a href={ileriTarih.url}><time datetime={ileriTarih.tarih}>{tarih(ileriTarih.tarih)}</time></a>, {gunFarki(ileriTarih.tarih, bugun)} gün kaldı.</>
       : <> için doğrulanmış bir tarih açıklanmadı. Son kontrol <time datetime={takvim.takvimKontrolu}>{tarih(takvim.takvimKontrolu)}</time>.</>}
   </p>
   <p>
@@ -79,7 +79,7 @@ const adimlar = [
 
 <style>
   .gys-profil { margin-block-end: 1.25rem; }
-  .gys-profil__dagilim { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-inline-start: 1.25rem; }
+  .gys-profil__dagilim { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; list-style: none; }
   .gys-profil__takvim { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
   .gys-profil__takvim > div { border-inline-start: 2px solid var(--gys-line, currentColor); padding-inline-start: .625rem; }
   .gys-profil__takvim dd { margin: .25rem 0 0; font-variant-numeric: tabular-nums; }

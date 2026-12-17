@@ -22,7 +22,7 @@ for (const dakika of [10, 20, 40]) {
   test(`GYS-QA · süreye göre günlük çalışma ${dakika} dakika`, async ({ page }) => {
     await seciliAc(page);
     const rota = page.locator(`[data-gys-plan="${dakika}"]`);
-    await expect(rota).toContainText(`${dakika} dk`);
+    await expect(rota).toContainText(`${dakika} dakikam var`);
     await rota.click();
     await expect(page.locator('[data-gys-sira]')).toContainText(`1 / ${dakika}`);
     await expect.poll(() => page.evaluate((anahtar) => {
@@ -63,7 +63,7 @@ test('GYS-QA · hata ve telif formu deneme alıcısına doğru türde veri verir
     await route.fulfill({ status: 201, json: { id: 'yerel-test-bildirimi' } });
   });
   await seciliAc(page);
-  await page.locator('[data-gys-bar-calisma]').click();
+  await page.locator('[data-gys-baslat-ana]').click();
   const form = page.locator('[data-gys-bildir-form]');
   for (const tur of ['hata', 'telif']) {
     await page.locator(`[data-gys-bildir-ac="${tur}"]`).click();
@@ -87,7 +87,7 @@ test('D4 · ÜDS kota açığı başlamadan görünür; çalışma denemesi bara
     depo: { ...bosDepo(eksikProfil), seciliDugumId: eksikProfil, secimOnayli: true }, anahtar: DEPO,
   });
   await page.goto(`${yol}#denemeler`);
-  await expect(page.locator('[data-gys-kapsam-eksik]')).toHaveText('Kapsamı eksik çalışma denemesi · 21 / 60 soru');
+  await expect(page.locator('[data-gys-kapsam-eksik]')).toHaveText('Kapsamı eksik çalışma denemesi, 21 / 60 soru');
   await expect(page.locator('[data-gys-deneme-bilgi]')).toContainText('Uygulanmaz');
   await page.locator('button[data-gys-deneme]').click();
   await expect(page.locator('[data-gys-deneme-ad]')).toContainText('kapsamı eksik çalışma denemesi');
@@ -152,7 +152,7 @@ test('D5 · klavye odağı, ilk seçim, soru geçişi ve sınav onayı', async (
   await page.keyboard.press('Enter');
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('[data-gys-bar-calisma]').click();
+  await page.locator('[data-gys-baslat-ana]').click();
   const soru = page.locator('[data-gys-soru-metin]');
   await expect(soru).toBeFocused();
   await page.locator('[data-gys-siklar] button.gys-sik').first().click();
@@ -180,7 +180,7 @@ test('D5 · dört mobil genişlikte ana kontroller taşmaz ve 44 px dokunma hede
   for (const width of [320, 375, 414, 768, 1280]) {
     await page.setViewportSize({ width, height: 860 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    for (const selector of ['[data-gys-secim-ac]', '[data-gys-bar-calisma]:visible, [data-gys-baslat-ana]:visible']) {
+    for (const selector of ['[data-gys-secim-ac]', '[data-gys-baslat-ana]']) {
       const r = await page.locator(selector).first().boundingBox();
       expect(r).not.toBeNull();
       expect(r!.height).toBeGreaterThanOrEqual(44);
@@ -204,7 +204,7 @@ test('D5 · soru metni çalışma ve denemede şıklarla aynı genişliği kulla
     if (screen === 'Deneme') {
       await page.locator('[data-gys-cik]').click();
       await expect(page.locator('[data-gys-sahne]')).toBeHidden();
-      await page.getByRole('link', { name: 'Denemeler', exact: true }).click();
+      await page.locator('.gys-altnav a', { hasText: 'Sınav' }).click();
       await page.locator('button[data-gys-deneme]').click();
     }
 
@@ -255,17 +255,18 @@ test('D6 · soru gövdesi pasif rotalarda yüklenmez, ilk çalışma paketinin g
   await expect(page.locator('[data-gys-perf-ogrenme]')).toContainText('yeterli veri yok');
   await page.goto(`${yol}ilanlar/`);
   await expect(page.locator('[data-gys-secim-ad]').first()).toContainText('Yazı İşleri Müdürü');
-  await page.goto(yol);
   expect(istekler.filter((p) => /gys-havuz\/|gys-soru-havuzu/.test(p))).toEqual([]);
   await page.route('**/veri/gys-havuz/baslangic-*.json*', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 500));
     await route.continue();
   });
+  // Ana sayfa bir soruyla açılır; yalnız küçük başlangıç paketi iner, aynı paketle test sürer.
   const parca = page.waitForResponse((r) => /gys-havuz\/baslangic-/.test(r.url()));
-  await page.locator('[data-gys-bar-calisma]').click();
+  await page.goto(yol);
   const bayt = gzipSync(await (await parca).body()).byteLength;
   console.log(`İlk çalışma paketi gzip ${bayt} bayt`);
   expect(bayt).toBeLessThan(220_000);
+  await page.locator('[data-gys-manset-sik]').first().click();
   await expect(page.locator('[data-gys-soru-metin]')).not.toBeEmpty();
   expect(istekler.filter((p) => /gys-havuz\/(baslangic|ders)-|gys-soru-havuzu/.test(p))).toHaveLength(1);
 });
@@ -304,10 +305,10 @@ test.describe('D6 · kayıtlı kısa çalışma', () => {
   for (const durum of ['paket bilgisi kayıtlı', 'eski oturum', 'küçük paket erişilemez']) {
     test(`${durum}: aynı soru, şıklar ve ilerleme açılır`, async ({ page }) => {
       await seciliAc(page);
-      await page.locator('[data-gys-bar-calisma]').click();
+      await page.locator('[data-gys-baslat-ana]').click();
       await page.locator('[data-gys-siklar] .gys-sik').first().click();
       await page.locator('[data-gys-sonraki]').click();
-      await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 2 / 20');
+      await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 2 / 20');
 
       const depoOku = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!) as Depo, DEPO);
       await expect.poll(async () => (await depoOku()).oturum?.idx).toBe(1);
@@ -326,10 +327,7 @@ test.describe('D6 · kayıtlı kısa çalışma', () => {
           localStorage.setItem(key, JSON.stringify(depo));
         }, DEPO);
       }
-      await page.goto(yol);
-      await page.reload();
-      const devam = page.getByRole('banner').getByRole('button', { name: 'Devam et', exact: true });
-      await expect(devam).toBeVisible();
+      await page.goto('about:blank');
       if (durum === 'küçük paket erişilemez') {
         await page.route('**/veri/gys-havuz/baslangic-*.json*', (route) => route.fulfill({ status: 503 }));
       }
@@ -337,11 +335,15 @@ test.describe('D6 · kayıtlı kısa çalışma', () => {
       const boyutlar: Promise<number>[] = [];
       page.on('request', (r) => {
         const { pathname } = new URL(r.url());
-        if (pathname.startsWith('/veri/gys-havuz/')) istekler.push(pathname);
+        // kimlik ve bolum dizinleri ana sayfadaki konu formu içindir, soru gövdesi taşımaz.
+        if (/^\/veri\/gys-havuz\/(baslangic|ders)-/.test(pathname)) istekler.push(pathname);
       });
       page.on('response', (r) => {
         if (r.ok() && r.url().includes('/gys-havuz/baslangic-')) boyutlar.push(r.body().then((v) => gzipSync(v).byteLength));
       });
+      await page.goto(yol);
+      const devam = page.locator('[data-gys-devam-et]');
+      await expect(devam).toBeVisible();
 
       await devam.click();
       await expect(soruMetni).toHaveText(metin, { useInnerText: true });
@@ -366,6 +368,7 @@ test('D6 · mülakat paneli ile test tek veri isteğini paylaşır', async ({ pa
   let adet = 0;
   page.on('request', (r) => { if (r.url().includes('/veri/gys-mulakat.json')) adet++; });
   await seciliAc(page, `${yol}mulakat/`);
+  await page.locator('[data-mul-test]').click();
   await expect(page.locator('[data-gys-soru-metin]')).not.toBeEmpty();
   await page.locator('[data-gys-cik]').click();
   await expect(page.locator('[data-mul-liste] summary').first()).toBeVisible();
@@ -426,16 +429,16 @@ test('D7 · deneme ilerlemesi, kayıt kilidi bırakılınca görünür ve yenile
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('c');
     expect.soft(await position.textContent()).toBe('Soru 1 / 80');
-    expect.soft(await summary.textContent()).toBe('0 cevaplı · 80 boş · 0 işaretli');
+    expect.soft(await summary.textContent()).toBe('0 cevaplı, 80 boş, 0 işaretli');
   } finally {
     await page.evaluate(() => window.dispatchEvent(new Event('gys-test-kayit-serbest')));
   }
 
   await expect(position).toHaveText('Soru 2 / 80');
-  await expect(summary).toHaveText('1 cevaplı · 79 boş · 0 işaretli');
+  await expect(summary).toHaveText('1 cevaplı, 79 boş, 0 işaretli');
   await page.reload();
   await expect(position).toHaveText('Soru 2 / 80');
-  await expect(summary).toHaveText('1 cevaplı · 79 boş · 0 işaretli');
+  await expect(summary).toHaveText('1 cevaplı, 79 boş, 0 işaretli');
 });
 
 test('D7 · çevrimdışı ve güncelliğini yitiren denemede puan üretilmez', async ({ page, context }) => {
@@ -508,7 +511,7 @@ test('D8 · sabit saatle tekrar, ilk cevap ve tekrar paydası, günlük öneride
     await page.locator('[data-gys-sonraki]').click();
   }
   await page.locator('[data-gys-yanlis-tekrar]').click();
-  await expect(page.locator('[data-gys-dugum-baslik]')).toHaveText('Yanlışlarım');
+  await expect(page.locator('[data-gys-dugum-baslik]')).toHaveText('Yanlışlarınız');
   await page.locator('[data-gys-cik]').click();
   await page.goto(`${yol}performans/`);
   await expect(page.locator('[data-gys-perf-ogrenme]')).toContainText('Yetersiz veri');

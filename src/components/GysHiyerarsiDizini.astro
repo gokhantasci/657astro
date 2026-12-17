@@ -56,7 +56,7 @@ const giris = tur && kapsam
   ? `2025 PGM ${TUR_AD[tur]} kapsamında ${KAPSAM_AD[kapsam].toLocaleLowerCase('tr-TR')} kadrolarına ait ${eslesenSinavlar.length} resmî sınav profili, konu kotaları ve benzersiz çalışma havuzları.`
   : tur
     ? `2025 PGM ${TUR_AD[tur]} kapsamında ${eslesenSinavlar.length} resmî unvan profili; teşkilat ayrımı, soru dağılımı ve çalışma bağlantıları.`
-    : `Adalet Bakanlığı Personel Genel Müdürlüğü 2025 GYS (10 unvan · 80 soru) ve ÜDS (12 unvan · 60 soru) kapsamında toplam ${eslesenSinavlar.length} resmî sınav profili.`;
+    : `Adalet Bakanlığı Personel Genel Müdürlüğü 2025 GYS (10 unvan, 80 soru) ve ÜDS (12 unvan, 60 soru) kapsamında toplam ${eslesenSinavlar.length} resmî sınav profili.`;
 
 const title = `${h1} | 657.com.tr | GYS`;
 const description = `${giris} Resmî PGM Ek-2 kapsamı, soru sayıları, süreler ve kanonik çalışma sayfaları.`;
@@ -73,13 +73,13 @@ const altDizinler: AltDizin[] = !tur
       {
         ad: 'Görevde Yükselme Sınavı (GYS)',
         yol: '/adalet-bakanligi/gys/',
-        ozet: '80 soru · 100 dakika · Merkez ve Taşra teşkilatı kadroları',
+        ozet: '80 soru, 100 dakika, Merkez ve Taşra teşkilatı kadroları',
         adet: gysSinavlar.filter((s) => !s.dugum.id.startsWith('uds-') && gysProfilKapsami(s.dugum.id)).length,
       },
       {
         ad: 'Ünvan Değişikliği Sınavı (ÜDS)',
         yol: '/adalet-bakanligi/uds/',
-        ozet: '60 soru · 75 dakika · Mühendis, Mimar, Tekniker, Psikolog, Pedagog, Sosyal Çalışmacı',
+        ozet: '60 soru, 75 dakika, Mühendis, Mimar, Tekniker, Psikolog, Pedagog, Sosyal Çalışmacı',
         adet: gysSinavlar.filter((s) => s.dugum.id.startsWith('uds-') && gysProfilKapsami(s.dugum.id)).length,
       },
     ]
@@ -135,7 +135,7 @@ const jsonLd = [
             </div>
             <div class="gys-kategori-bag__yan">
               <span class="gys-kategori-bag__kota num">{grup.adet} unvan</span>
-              <span class="gys-kategori-bag__eylem">Aç <span aria-hidden="true">→</span></span>
+              <span class="gys-kategori-bag__eylem">Aç</span>
             </div>
           </a>
         ))}
@@ -158,7 +158,7 @@ const jsonLd = [
             <span class="gys-dizin__no" aria-hidden="true">›</span>
             <span class="gys-dizin__ad">
               <a href={hedef}>{sadeAd(s.dugum.ad)}</a>
-              <small>{[sTur, kapsamEtiket, `${s.dugum.sinavSoruSayisi} soru`, `${s.dugum.sinavSureDk} dk`, `baraj ${s.dugum.gecmePuani}`].filter(Boolean).join(' · ')}</small>
+              <small>{[sTur, kapsamEtiket, `${s.dugum.sinavSoruSayisi} soru`, `${s.dugum.sinavSureDk} dk`, `baraj ${s.dugum.gecmePuani}`].filter(Boolean).join(', ')}</small>
             </span>
             <span class="gys-dizin__sag">
               <span class="gys-sayac num">{s.sorular.length.toLocaleString('tr-TR')} benzersiz soru</span>

@@ -28,41 +28,42 @@
   --color-warning:#f3cc79;--color-warning-soft:#332b1b;--color-info:#8ed4f3;--color-info-soft:#142f40;
   --tag-ink-l:78%;--tag-ink-c:.12;--tag-soft-l:29%;--tag-soft-c:.055;
  }
-/* gys.657.com.tr · V6 tasarım paleti (02.12.2026). Ortak kabuk genişliği 1060 px: header, menü, içerik ve footer aynı hizada. */
+/* gys.657.com.tr · "optik cevap formu" kimliği (kullanıcı onayı 17.12.2026). Zemin, yazı, doğru, yanlış ve mavi On Parmak ile aynıdır.
+   --r-*: kâğıt üstündeki mürekkep, --f-*: düz baskı zemini. Bölümler body[data-b] ile seçilir (styles/gys-optik.css). */
 :root[data-sub-tema="gys"] {
- --container:1060px;--gutter:22px;
- /* V6 prototipi: sistem yazı tipi (kullanıcı tercihi, Red Hat yerine), 15px / 1.55 gövde. */
- --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font-display:var(--font-body);--display-weight:700;--tracking-display:normal;
- --text-xs:.75rem;--text-sm:.8125rem;--text-md:.9375rem;--text-lg:1.0625rem;--text-xl:1.375rem;
- --radius-card:9px;--radius-entry:7px;--radius-pill:7px;
- --color-paper:#f5f7fb;--color-paper-2:#ffffff;--color-paper-3:#eef3fc;--color-ink:#172d4b;--color-ink-2:#33475f;--color-muted:#576981;--color-rule:#dce4ee;
- --color-banner:#172d4b;--color-banner-2:#203a5e;--color-banner-ink:#ffffff;--color-banner-muted:#b9c6d8;--color-banner-hover:#284360;--color-banner-rule:#536c88;
- --color-accent:#3564c5;--color-accent-strong:#2855ad;--color-accent-ink:#ffffff;--color-accent-text:#2f5bb5;--color-accent-soft:#e7edfc;--color-focus:#3564c5;
- --color-green:#238469;--color-green-soft:#e5f5ee;--color-error:#ad3549;--color-success:#238469;--color-warning:#a66c16;--color-warning-soft:#fff0d9;
- --gys-marka:#172d4b;--gys-marka-vurgu:#70d8be;--gys-yuzey-mavi:#eaf0fc;--gys-cizgi-guclu:#c4d3ea;
- --gys-dogru:#238469;--gys-dogru-soft:#e5f5ee;--gys-dogru-cizgi:#b7dfcd;
- --gys-hata:#ad3549;--gys-hata-soft:#fce9ed;--gys-hata-cizgi:#efc0c9;
- --gys-konu:#238469;--gys-konu-soft:#e5f5ee;
- --gys-kart:#087f98;--gys-kart-soft:#def3f7;
- --gys-deneme:#7947a9;--gys-deneme-soft:#f0e8fa;
- --gys-kritik:#a66c16;--gys-kritik-soft:#fff0d9;
- --gys-golge:0 10px 40px color-mix(in srgb,#172d4b 14%,transparent);
- --gys-zemin:linear-gradient(155deg,#f1f5fa,#f8fafc 55%,#eef5f3);
+ --container:75rem;--gutter:1.5rem;--yan:max(1.5rem,calc(50vw - 37.5rem));
+ --display-weight:700;--tracking-display:-.015em;
+ --text-xs:.84rem;--text-sm:.94rem;--text-md:1rem;--text-lg:1.12rem;--text-xl:1.35rem;
+ --radius-card:0px;--radius-entry:4px;--radius-pill:999px;
+ --sayfa:#ffffff;--kagit:#ffffff;--kagit2:#eef2f6;--ink:#1a202c;--ink2:#5e6b7d;--cizgi:#d5dce5;--kenar:#8391a3;--kursun:#2d3748;--kursun-yazi:#ffffff;
+ --r-c:#0f7ba6;--r-s:#c8102e;--r-t:#8a5a00;--r-m:#0b6b4f;--r-k:#27374f;
+ --f-c:#0f7ba6;--f-s:#c8102e;--f-t:#f7b500;--f-m:#0b6b4f;--f-k:#27374f;--y-t:#1f1600;
+ --gys-dogru:#166534;--gys-dogru-soft:#e8f8f0;--gys-hata:#b91c1c;--gys-hata-soft:#fdecec;--gys-kritik:#92400e;--gys-kritik-soft:#fef6e6;
 }
 :root[data-sub-tema="gys"][data-theme="dark"] {
- /* Koyu tema (kullanıcı isteği 02.12.2026): siyaha çok yakın, nötr gri; mavi tonlu zemin ve geçiş yok. */
- --color-paper:#0a0a0a;--color-paper-2:#121212;--color-paper-3:#1a1a1a;--color-ink:#ededed;--color-ink-2:#cfcfcf;--color-muted:#9a9a9a;--color-rule:#262626;
- --color-banner:#000000;--color-banner-2:#0d0d0d;--color-banner-ink:#f2f2f2;--color-banner-muted:#a0a0a0;--color-banner-hover:#161616;--color-banner-rule:#2e2e2e;
- --color-accent:#8fb0f0;--color-accent-strong:#a9c3f5;--color-accent-ink:#0a0a0a;--color-accent-text:#a9c3f5;--color-accent-soft:#171c26;--color-focus:#a9c3f5;
- --color-green:#7cc9a6;--color-green-soft:#111a15;--color-error:#ec8f9c;--color-success:#7cc9a6;--color-warning:#e0b765;--color-warning-soft:#1c170c;
- --gys-marka:#000000;--gys-marka-vurgu:#7cc9a6;--gys-yuzey-mavi:#141619;--gys-cizgi-guclu:#333333;
- --gys-dogru:#7cc9a6;--gys-dogru-soft:#111a15;--gys-dogru-cizgi:#244536;
- --gys-hata:#ec8f9c;--gys-hata-soft:#1d1012;--gys-hata-cizgi:#4d262c;
- --gys-konu:#7cc9a6;--gys-konu-soft:#111a15;
- --gys-kart:#79c3d2;--gys-kart-soft:#0f1819;
- --gys-deneme:#b9a0dc;--gys-deneme-soft:#17131c;
- --gys-kritik:#e0b765;--gys-kritik-soft:#1c170c;
- --gys-golge:0 10px 40px rgba(0,0,0,.7);
- --gys-zemin:#0a0a0a;
+ --sayfa:#1d1d1f;--kagit:#252527;--kagit2:#2c2c2f;--ink:#f5f5f6;--ink2:#a8a8ae;--cizgi:#414145;--kenar:#7c7c84;--kursun:#d1d1d6;--kursun-yazi:#1d1d1f;
+ --r-c:#58c7f3;--r-s:#ff8f98;--r-t:#f2c14e;--r-m:#5fd6a8;--r-k:#aabbd8;
+ --f-c:#0c5a7a;--f-s:#9c1529;--f-t:#c48f00;--f-m:#0b5a43;--f-k:#33455f;
+ --gys-dogru:#48c78e;--gys-dogru-soft:#173026;--gys-hata:#f87171;--gys-hata-soft:#3a2022;--gys-kritik:#e8b04a;--gys-kritik-soft:#362815;
 }
-@media (max-width:700px){:root[data-sub-tema="gys"]{--gutter:14px}}
+:root[data-sub-tema="gys"][data-theme="nord"] {
+ --sayfa:#2e3440;--kagit:#3b4252;--kagit2:#434c5e;--ink:#eceff4;--ink2:#d8dee9;--cizgi:#4c566a;--kenar:#8e9ab0;--kursun:#e5e9f0;--kursun-yazi:#2e3440;
+ --r-c:#88c0d0;--r-s:#e9a3aa;--r-t:#ebcb8b;--r-m:#a3be8c;--r-k:#c3cfe0;
+ --f-c:#4c6f99;--f-s:#944652;--f-t:#d8b76a;--f-m:#446351;--f-k:#4c566a;
+ --gys-dogru:#a3be8c;--gys-dogru-soft:#35443c;--gys-hata:#f0a3a8;--gys-hata-soft:#4b3a44;--gys-kritik:#ebcb8b;--gys-kritik-soft:#484031;
+}
+/* Ortak bileşenlerin kullandığı adlar aynı mürekkeplere bağlanır. */
+:root[data-sub-tema="gys"],:root[data-sub-tema="gys"][data-theme] {
+ --color-paper:var(--sayfa);--color-paper-2:var(--kagit);--color-paper-3:var(--kagit2);--color-ink:var(--ink);--color-ink-2:var(--ink);--color-muted:var(--ink2);--color-rule:var(--cizgi);
+ --color-banner:var(--sayfa);--color-banner-2:var(--kagit2);--color-banner-ink:var(--ink);--color-banner-muted:var(--ink2);--color-banner-hover:var(--kagit2);--color-banner-rule:var(--cizgi);
+ --color-green:var(--gys-dogru);--color-green-soft:var(--gys-dogru-soft);--color-success:var(--gys-dogru);--color-error:var(--gys-hata);
+ --color-warning:var(--gys-kritik);--color-warning-soft:var(--gys-kritik-soft);--color-info:var(--ink);--color-info-soft:var(--kagit2);
+ --gys-marka:var(--ink);--gys-zemin:var(--sayfa);--gys-cizgi-guclu:var(--kenar);--gys-golge:none;--shadow-lift:none;
+ --gys-dogru-cizgi:var(--gys-dogru);--gys-hata-cizgi:var(--gys-hata);--gys-deneme:var(--ink);--gys-deneme-soft:var(--kagit2);--gys-konu:var(--gys-dogru);--gys-konu-soft:var(--gys-dogru-soft);
+}
+@media (max-width:620px){:root[data-sub-tema="gys"]{--gutter:1.1rem;--yan:1.1rem}}
+/* Cihaz yüksek karşıtlık isterse mürekkep koyulaşır. */
+@media (prefers-contrast:more){
+ :root[data-sub-tema="gys"]:not([data-theme="dark"],[data-theme="nord"]){--ink:#000;--ink2:#2d3748;--cizgi:#5e6b7d;--kenar:#1a202c;--gys-dogru:#0d4a25;--gys-hata:#8f1111;--gys-kritik:#6b2d06;--r-c:#075673;--r-s:#8f1111;--r-t:#5c3b00;--r-m:#0a4a36;--r-k:#16233a;--f-c:#075673;--f-s:#8f1111;--f-t:#ffc933;--f-m:#0a4a36;--f-k:#16233a;--y-t:#000}
+ :root[data-sub-tema="gys"]:is([data-theme="dark"],[data-theme="nord"]){--ink:#fff;--ink2:#e4e4e8;--cizgi:#a8a8ae;--kenar:#fff}
+}

@@ -1,0 +1,9 @@
+---
+// Soru listelerindeki satır: düz metin soru, altında dayanak ve zorluk.
+import type { GysSoru } from '../lib/gys-motor';
+import { soruDuzMetin } from '../lib/gys-soru-bicim';
+import { SEVIYE_AD, kisalt, soruDayanak, soruYolu } from '../lib/gys-yayin';
+
+const { soru } = Astro.props as { soru: GysSoru };
+---
+<li><a href={soruYolu(soru.id)}>{kisalt(soruDuzMetin(soru.soru).replace(/\s+/g, ' '), 170)}</a><small>{soruDayanak(soru)}, {(SEVIYE_AD[soru.seviye] ?? soru.seviye).toLocaleLowerCase('tr-TR')}</small></li>

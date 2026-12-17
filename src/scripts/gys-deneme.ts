@@ -85,7 +85,7 @@ export function denemeKur(a: DenemeAyar) {
     q<HTMLElement>('[data-gys-deneme-ilerleme]').style.width = `${(cevapli / n) * 100}%`;
     const isaret = q<HTMLButtonElement>('[data-gys-deneme-isaret]');
     isaret.setAttribute('aria-pressed', String(isaretli.has(o.idx)));
-    isaret.textContent = isaretli.has(o.idx) ? 'İşaretli · Kaldır' : 'Soruyu işaretle';
+    isaret.textContent = isaretli.has(o.idx) ? 'İşareti kaldır' : 'Soruyu işaretle';
     q('[data-gys-deneme-metin]').innerHTML = soruMetniHtml(h.soru.soru);
     q('[data-gys-deneme-siklar]').innerHTML =
       (h.cokluSecim ? `<p class="gys-ipucu">Birden fazla doğru şıkkı işaretle (${h.dogruHarfler.length} doğru şık).</p>` : '') +
@@ -96,7 +96,7 @@ export function denemeKur(a: DenemeAyar) {
         )
         .join('');
     q<HTMLButtonElement>('[data-gys-deneme-temizle]').hidden = !secili.size;
-    q('[data-gys-deneme-harita-ozet]').textContent = `${cevapli} cevaplı · ${n - cevapli} boş · ${isaretli.size} işaretli`;
+    q('[data-gys-deneme-harita-ozet]').textContent = `${cevapli} cevaplı, ${n - cevapli} boş, ${isaretli.size} işaretli`;
     q('[data-gys-deneme-harita]').innerHTML = hazir
       .map((_, i) => {
         const durum = [cevap(i) ? 'is-cevapli' : 'is-bos', isaretli.has(i) ? 'is-isaretli' : '', i === o!.idx ? 'is-aktif' : ''].join(' ');
@@ -112,7 +112,7 @@ export function denemeKur(a: DenemeAyar) {
       onay.innerHTML = `<p><strong>Sınavı bitirmek istiyor musun?</strong> ${n - cevapli} boş, ${isaretli.size} işaretli soru var. Bitirdikten sonra cevaplar değiştirilemez.</p>
         <div class="gys-satir"><button type="button" class="btn" data-gys-deneme-bitir-onay>Sınavı bitir</button><button type="button" class="btn btn--quiet" data-gys-deneme-bitir-vazgec>Sınava dön</button></div>`;
     }
-    a.baslik(`Deneme · Soru ${o.idx + 1} / ${n}`);
+    a.baslik(`Deneme, soru ${o.idx + 1} / ${n}`);
     saatYaz();
   }
 
@@ -153,7 +153,7 @@ export function denemeKur(a: DenemeAyar) {
         onayAcik = true;
         const onay = q('[data-gys-deneme-onay]');
         onay.hidden = false;
-        onay.innerHTML = '<p role="status">Etkin soru sürümü doğrulanamadı. Cevapların saklanıyor. Bağlantıyı kontrol edip yeniden dene.</p><button type="button" class="btn" data-gys-deneme-bitir-onay>Yeniden dene</button>';
+        onay.innerHTML = '<p role="status">Etkin soru sürümü doğrulanamadı. Cevaplarınız saklanıyor. Bağlantıyı kontrol edip yeniden deneyin.</p><button type="button" class="btn" data-gys-deneme-bitir-onay>Yeniden dene</button>';
         onay.querySelector('button')?.focus();
       }
       return;
@@ -212,7 +212,7 @@ export function denemeKur(a: DenemeAyar) {
             <summary><span class="gys-dsonuc__isaret" aria-hidden="true">${isaret}</span><span><b class="num">${i + 1}.</b> ${esc(duzSoru.length > 150 ? `${duzSoru.slice(0, 150)}…` : duzSoru)}</span></summary>
             <div class="gys-dsonuc__icerik">
               <p class="gys-soru-metin">${soruMetniHtml(h.soru.soru)}</p>
-              <p><strong>Cevabın:</strong> ${c ? metin(c) : 'Boş bırakıldı'}</p>
+              <p><strong>Cevabınız:</strong> ${c ? metin(c) : 'Boş bırakıldı'}</p>
               <p><strong>Doğru cevap:</strong> ${metin(h.dogruHarfler.join(','))}</p>
               ${a.aciklamaHtml(h, c)}
               <div data-gys-dsonuc-topluluk></div>
@@ -221,7 +221,7 @@ export function denemeKur(a: DenemeAyar) {
       })
       .join('');
     sonucEl.innerHTML = `
-      <div class="gys-odak__ust"><button type="button" class="gys-odak__cik" data-gys-dsonuc-cik>← Çalışma alanı</button><div class="gys-odak__baslik"><h2 class="gys-odak-baslik" tabindex="-1" data-gys-dsonuc-baslik>Deneme sonucu</h2><span>${esc(biten.ad)}</span></div></div>
+      <div class="gys-odak__ust"><button type="button" class="gys-odak__cik" data-gys-dsonuc-cik>Çalışma alanı</button><div class="gys-odak__baslik"><h2 class="gys-odak-baslik" tabindex="-1" data-gys-dsonuc-baslik>Deneme sonucu</h2><span>${esc(biten.ad)}</span></div></div>
       <div class="gys-odak__govde">
         ${sureDoldu ? '<p class="gys-uyari" role="status">Süre doldu; deneme otomatik olarak bitirildi.</p>' : ''}
         <div class="gys-olcu gys-olcu--sonuc">

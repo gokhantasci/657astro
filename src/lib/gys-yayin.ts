@@ -56,20 +56,56 @@ const gysHamSorular = Object.keys(soruPaketleri)
 export const gysSorular = gysHamSorular.filter((s) => !s?.pasif);
 export const gysResmiArsiv = resmiArsivSorulari(gysHamSorular);
 
-/** Üst menü: her GYS sayfası aynı listeyi kullanır. */
-// V6 menüsü. Karma adresli görünümler (#…) çalışma ekranının içindedir; diğer yollar ayrı sayfadır.
-export const gysNav = [
-  { href: '/', label: 'Çalış', ikon: '⌂' },
-  { href: '/#denemeler', label: 'Denemeler', ikon: '◷' },
-  { href: '/#tekrar', label: 'Tekrar', ikon: '↻' },
-  // Mülakat ayrı bir ana kategoridir: tıklayınca bütün unvanlarda ortak 2 şıklı test başlar.
-  { href: '/mulakat/', label: 'Mülakat', ikon: '◎' },
-  { href: '/performans/', label: 'Gelişim', ikon: '▧' },
-  { href: '/konular/', label: 'Konular', ikon: '≡' },
-  { href: '/sorular/', label: 'Soru Bankası', ikon: '⚖' },
+/**
+ * Dört bölüm, dört mürekkep (optik form tasarımı, kullanıcı onayı 17.12.2026). Üst menü ve mobil alt menü bölümleri,
+ * sayfa başındaki şerit o bölümün sayfalarını gösterir. Karma adresli görünümler (#…) çalışma ekranının içindedir.
+ * Mülakat ayrı bölüm değildir: her unvanın konu listesinde bir ders olarak durur (kullanıcı kararı 17.12.2026).
+ */
+export type GysBolumId = 'c' | 's' | 't' | 'k';
+export interface GysBolum {
+  id: GysBolumId;
+  ad: string;
+  href: string;
+  sayfalar: { href: string; ad: string }[];
+}
+export const gysBolumler: GysBolum[] = [
+  { id: 'c', ad: 'Çalış', href: '/', sayfalar: [
+    { href: '/', ad: 'Soru çöz' },
+    { href: '/konular/', ad: 'Konular' },
+    { href: '/performans/', ad: 'Gelişim' },
+  ] },
+  { id: 's', ad: 'Sınav', href: '/#denemeler', sayfalar: [
+    { href: '/#denemeler', ad: 'Denemeler' },
+    { href: '/#kitapcik', ad: 'Kitapçık hazırla' },
+    { href: '/sinavlar/', ad: 'Bütün sınavlar' },
+    { href: '/canli-sinav/', ad: 'Haftanın sınavı' },
+  ] },
+  { id: 't', ad: 'Tekrar', href: '/#tekrar', sayfalar: [
+    { href: '/#tekrar', ad: 'Yanlışlar ve kayıtlar' },
+    { href: '/#oku-kart', ad: 'Kartlar' },
+    { href: '/#oku-not', ad: 'Kritik süreler' },
+    { href: '/#oku-sifre', ad: 'Şifreler' },
+  ] },
+  { id: 'k', ad: 'Kaynak', href: '/sorular/', sayfalar: [
+    { href: '/sorular/', ad: 'Soru bankası' },
+    { href: '/ilanlar/', ad: 'İlanlar ve mevzuat' },
+    { href: '/studyo/', ad: 'Soru hazırla' },
+  ] },
 ];
-/** Mobil alt menü: en sık kullanılan beş görünüm. */
-export const gysAltNav = gysNav.filter((n) => ['/', '/#denemeler', '/#tekrar', '/performans/'].includes(n.href));
+/** Sayfa yolunun bölümü: konu ve soru ayrıntıları kendi dizinlerinin bölümünde sayılır. */
+export function gysBolumBul(yol: string): GysBolumId {
+  if (/^\/(sinavlar|sinav|canli-sinav|adalet-bakanligi)\//.test(yol)) return 's';
+  if (/^\/(sorular|soru|ilanlar|studyo)\//.test(yol)) return 'k';
+  return 'c';
+}
+/** Şeritte işaretlenecek sayfa (ayrıntı sayfaları üst dizinini işaretler). */
+export function gysAktifSayfa(yol: string): string {
+  if (/^\/(konu|mulakat)\//.test(yol)) return '/konular/';
+  if (yol.startsWith('/soru/')) return '/sorular/';
+  if (/^\/(sinav|adalet-bakanligi)\//.test(yol)) return '/sinavlar/';
+  return yol;
+}
+export const gysNav = gysBolumler.map((b) => ({ href: b.href, label: b.ad, bolum: b.id }));
 
 export const gysUrl = (yol: string) => `${GYS_KOK}${yol}`;
 export const konuYolu = (id: string) => `/konu/${id}/`;
@@ -199,6 +235,7 @@ export const kisaYol = (yol: GysAgacDugum[]) =>
 export const sadeAd = (ad: string) => ad
   .replace(/^\s*Ek-\d+(?:\/[A-Za-z0-9]+)?\s*[·:\-–—]\s*/i, '')
   .replace(/\s*\([^)]*\d[^)]*\)\s*$/, '')
+  .replaceAll(' · ', ', ')
   .trim();
 
 export function soruSinavlari(s: GysSoru): SinavKaydi[] {

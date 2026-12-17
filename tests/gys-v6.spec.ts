@@ -172,6 +172,7 @@ async function dogruHarf(page: Page): Promise<string> {
   return (await depoOku(page)).oturum.sorular[idx].dogruHarf;
 }
 async function yanlisHarf(page: Page): Promise<string> {
+  await expect.poll(async () => Boolean((await depoOku(page)).oturum)).toBe(true);
   const d = await depoOku(page);
   const s = d.oturum.sorular[d.oturum.idx];
   return s.siklar.find((x: { dogru: boolean }) => !x.dogru).harf;
@@ -221,14 +222,17 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(anayasaYol);
-    const alt = page.getByRole('region', { name: 'Alt kategoriler' });
+    const alt = page.getByRole('region', { name: 'Sınav konuları' });
     const yontemler = page.getByRole('region', { name: 'Çalışma yöntemleri' });
     // "Özel test" ve "Zayıf dersim" kaldırıldı; hata ve kayıtlı soru bu kategoride olduğu için iki koşullu yöntem görünür.
     await expect(yontemler.getByRole('link')).toHaveCount(6);
     await expect(yontemler.locator('[data-gys-kategori-yontem="zayif"]')).toHaveCount(0);
-    // Sol sütun (alt kategoriler + içerik) ve sağ sütun (özet, yöntemler, kaynaklar) bağımsız akar; üstleri hizalıdır.
-    expect((await yontemler.boundingBox())!.x).toBeGreaterThan((await alt.boundingBox())!.x);
-    expect((await page.locator('.gys-kategori-yan').boundingBox())!.y).toBe((await alt.boundingBox())!.y);
+    // Sayfa tek sütunda akar: başlangıç kutusu, sınav konuları, çalışma yöntemleri (kullanıcı isteği 17.12.2026).
+    const basla = (await page.locator('.gys-basla').boundingBox())!;
+    const konular = (await alt.boundingBox())!;
+    expect(basla.y).toBeLessThan(konular.y);
+    expect((await yontemler.boundingBox())!.y).toBeGreaterThan(konular.y + konular.height);
+    expect(basla.x).toBe(konular.x);
     const ids = new Set<string>(JSON.parse((await page.locator('[data-gys-kat-veri]').textContent())!).soruIds);
     expect(ids.has(anayasaSorusu.id)).toBe(true);
     expect(ids.has(disSoru.id)).toBe(false);
@@ -270,18 +274,17 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(alan.locator('li')).toHaveCount(12);
     const kart = ortak.locator('li').first();
     await expect(kart.getByRole('heading')).toHaveText(/^Türkiye Cumhuriyeti Anayasası \([\d.]+ soru\)$/);
-    await expect(kart.locator('.gys-ana-konu-kart__kota')).toHaveText(/6 Soru/);
+    await expect(kart.locator('.gys-ana-konu-kart__kota')).toHaveText(/Sınavda 6 soru/);
     await expect(kart).not.toContainText(/Havuzda|Bugün çözülen/);
     expect((await kart.locator('.gys-ana-konu-kart__kota').boundingBox())!.x)
-      .toBeLessThan((await kart.getByRole('heading').boundingBox())!.x);
+      .toBeGreaterThan((await kart.getByRole('heading').boundingBox())!.x);
     expect((await ortak.boundingBox())!.x).toBeLessThan((await alan.boundingBox())!.x);
 
     const ara = page.getByRole('searchbox', { name: 'Sınav konularında ara' });
     await expect(page.getByRole('link', { name: 'Resmî sınav eki' })).toBeHidden();
     const aramaSiniri = (await ara.boundingBox())!;
-    const konuSiniri = (await page.locator('.gys-ana-mufredat__gruplar').boundingBox())!;
-    expect(aramaSiniri.x).toBe(konuSiniri.x);
-    expect(aramaSiniri.width).toBe(konuSiniri.width);
+    // Arama kutusu, altındaki grup başlığının yazısıyla aynı hizada başlar.
+    expect(Math.abs(aramaSiniri.x - (await ortak.locator('h3').boundingBox())!.x)).toBeLessThanOrEqual(1);
     await ara.fill('yargi');
     await expect(ortak.locator('li:visible')).not.toHaveCount(0);
     await expect(alan.locator('li:visible')).not.toHaveCount(0);
@@ -317,35 +320,34 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.getByRole('link', { name: /^Atatürk İlkeleri ve İnkılâp Tarihi, Ulusal Güvenlik/ }).click();
     await expect(page).toHaveURL(/\/adalet-bakanligi\/gys\/tasra\/yazi-isleri-muduru\/yazi-isleri-muduru-ortak\/yazi-isleri-muduru-ortak-inkilap\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Atatürk İlkeleri ve İnkılâp Tarihi, Ulusal Güvenlik');
-    await expect(page.getByRole('region', { name: 'Alt kategoriler' })).toHaveCount(0);
-    await page.getByRole('link', { name: /^Sınavı başlat/ }).click();
+    await expect(page.getByRole('region', { name: 'Sınav konuları' })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Bu kategoriden test çöz' }).click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await page.goto('/gys-app/?secim=zabit-katibi');
     await expect(alan.locator('li')).toHaveCount(9);
-    await ortak.getByRole('link', { name: /^Ortak sınav konuları/ }).click();
+    await ortak.getByRole('link', { name: /^Ortak konular/ }).click();
     await expect(page).toHaveURL(/\/adalet-bakanligi\/gys\/tasra\/zabit-katibi\/zabit-katibi-ortak\/$/);
-    await expect(page.getByRole('region', { name: 'Alt kategoriler' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Sınav konuları' })).toBeVisible();
     await page.goto('/gys-app/');
-    await alan.getByRole('link', { name: /^Görevin niteliğiyle ilgili sınav konuları/ }).click();
+    await alan.getByRole('link', { name: /^Göreve özel konular/ }).click();
     await expect(page).toHaveURL(/\/adalet-bakanligi\/gys\/tasra\/zabit-katibi\/zabit-katibi-alan\/$/);
-    await expect(page.getByRole('region', { name: 'Alt kategoriler' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Sınav konuları' })).toBeVisible();
   });
 
   test('ana sayfa: masaüstü başlatma, sıfır göstergeler ve mobil çalışma kartı', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await depoylaAc(page, seciliDepo());
-    const baslat = page.getByRole('banner').getByRole('button', { name: 'İlk çalışmana başla' });
-    // Kişisel özet kutuları ve günlük hedef ana sayfadan kaldırıldı (kullanıcı kararı, 02.12.2026).
+    // Kişisel özet kutuları ana sayfada yoktur (kullanıcı kararı, 02.12.2026); ana sayfa bir soruyla açılır.
     await expect(page.locator('[data-gys-ana-olcu], [data-gys-hedef]')).toHaveCount(0);
     await expect(page.getByRole('banner').getByRole('link', { name: 'Sınavlar' })).toHaveCount(0);
-    await baslat.click();
+    await expect(page.locator('[data-gys-manset-sik]')).toHaveCount(5);
+    await page.locator('[data-gys-baslat-ana]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await page.keyboard.press(await yanlisHarf(page));
     await page.goBack();
     await expect(page.locator('[data-gys-ana-olcu], [data-gys-hedef]')).toHaveCount(0);
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('[data-gys-bar-calisma]')).toBeHidden();
     await expect(page.locator('[data-gys-devam-et]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
@@ -382,7 +384,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(sh.locator('.gys-sihirbaz__ozet')).toContainText('Yazı İşleri Müdürü');
     await sh.locator('[data-sh-devam]').click();
     await expect(sh).toBeHidden();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Yazı İşleri Müdürü');
+    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
 
     // Bir soru çöz: istatistik bu sınava yazılır.
     await hizliOnBaslat(page);
@@ -395,10 +397,10 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
     await page.reload();
     await expect(sh).toBeHidden();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Yazı İşleri Müdürü');
+    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
 
     // Başka sınava geçince istatistik karışmaz.
-    await page.locator('[data-gys-secim-ac]').click();
+    await page.locator('[data-gys-secim-ac]').first().click();
     await expect(sh.locator('h2')).toHaveText('Unvan seçin');
     await sh.locator('[data-sh-ara]').fill('yazı');
     await sh.getByRole('button', { name: 'Seçimi sıfırla' }).click();
@@ -406,20 +408,20 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(sh.locator('[data-sh-ara]')).toHaveValue('');
     await expect(sh.locator('[data-sh-sec="adalet-bakanligi"]')).toBeFocused();
     await sh.locator('[data-sh-kapat]').click();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Yazı İşleri Müdürü');
-    await page.locator('[data-gys-secim-ac]').click();
+    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
+    await page.locator('[data-gys-secim-ac]').first().click();
     await sh.locator('[data-sh-geri="1"]').click();
     await sh.locator('[data-sh-devam]').click();
     await sh.locator('[data-sh-sec="mubasir"]').click();
     await sh.locator('[data-sh-devam]').click();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Mübaşir');
+    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Mübaşir');
     expect(Object.entries((await depoOku(page)).sinavlar).filter(([k]) => k.endsWith('/mubasir')).every(([, v]) => v.cozum === 0)).toBeTruthy();
-    await page.locator('[data-gys-secim-ac]').click();
+    await page.locator('[data-gys-secim-ac]').first().click();
     await sh.locator('[data-sh-geri="1"]').click();
     await sh.locator('[data-sh-devam]').click();
     await sh.locator('[data-sh-sec="yazi-isleri-muduru"]').click();
     await sh.locator('[data-sh-devam]').click();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Yazı İşleri Müdürü');
+    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
     const depo = await depoOku(page);
     expect(depo.sinavlar[YIM].cozum).toBe(1);
     expect(Object.keys(depo.sinavlar)).toContain(YIM);
@@ -431,7 +433,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.reload();
     await hizliOnBaslat(page);
     await expect(page).toHaveURL(/#soru$/);
-    await expect(page.locator('.sub-bar')).toBeHidden();
+    await expect(page.locator('.gys-ust')).toBeHidden();
     await expect(page.locator('[data-gys-soru-istatistik]')).toBeEmpty();
     await expect(page.locator('[data-gys-sonraki]')).toBeDisabled();
 
@@ -442,16 +444,16 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(page.locator('[data-gys-aciklama]')).toContainText('Doğru cevap');
     await expect(page.locator('[data-gys-aciklama]')).toContainText('Mevzuat metni');
     await page.waitForTimeout(3600);
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 1 / 10');
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 1 / 10');
 
     // Enter ile sonraki; doğru cevapta 3 sn sonra otomatik geçer, metinde tebrik yok.
     await page.keyboard.press('Enter');
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 2 / 10');
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 2 / 10');
     await page.keyboard.press(await dogruHarf(page));
     await expect(page.locator('[data-gys-oto-durum]')).toContainText('saniye sonra sonraki soru');
     const metin = (await page.locator('[data-gys-sahne]').innerText()).toLocaleLowerCase('tr');
     for (const yasak of ['tebrik', 'harika', 'mükemmel', 'süper', 'bravo']) expect(metin).not.toContain(yasak);
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 3 / 10', { timeout: 6000 });
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 3 / 10', { timeout: 6000 });
 
     // Soru çözerken ayarlar: 2 şıka geçiş cevaplanmamış soruya hemen uygulanır.
     await page.locator('[data-gys-ayar-ac]').click();
@@ -467,11 +469,11 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.keyboard.press(await dogruHarf(page));
     await page.locator('[data-gys-oto-bekle]').click();
     await page.waitForTimeout(3600);
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 3 / 10');
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 3 / 10');
     await page.keyboard.press('k');
     await expect(page.locator('[data-gys-kaydet]')).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 2 / 10');
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 2 / 10');
     await expect(page.locator('[data-gys-siklar] .gys-sik').first()).toBeDisabled();
     const d = await depoOku(page);
     expect(d.sinavlar[YIM].cozum).toBe(3);
@@ -488,20 +490,19 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     const ilkSiklar = await sikMetni();
     await page.keyboard.press(await yanlisHarf(page));
     await page.keyboard.press('Enter');
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 2 / 10');
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 2 / 10');
     await expect.poll(async () => (await depoOku(page)).oturum?.idx).toBe(1);
 
     // Sayfa yenilense de aynı soruda kalır.
     await page.reload();
-    await expect(page.locator('[data-gys-sira]')).toHaveText('SORU 2 / 10');
+    await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 2 / 10');
     // Geri tuşu testin açıldığı kategori sayfasına döner (yenilemeden sonra da); devam kartı çalışma alanındadır.
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(yaziIsleriYolu + '$'));
     await page.goto('/gys-app/');
     await expect(page.locator('[data-gys-sahne]')).toBeHidden();
-    await expect(page.locator('[data-gys-devam]')).toContainText('Çalışmana devam et');
     await expect(page.locator('[data-gys-devam]')).toContainText('Soru 2 / 10');
-    await page.getByRole('banner').getByRole('button', { name: 'Devam et', exact: true }).click();
+    await page.locator('[data-gys-devam-et]').click();
     await page.locator('[data-gys-onceki]').click();
     await expect.poll(async () => sade((await page.locator('[data-gys-soru-metin]').textContent()) ?? '')).toBe(sade(ilkMetin));
     expect(await sikMetni()).toEqual(ilkSiklar);
@@ -527,7 +528,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await grup.locator('[data-gys-grup-coz]').click();
     await page.keyboard.press(await dogruHarf(page));
     await page.locator('[data-gys-sonraki]').click();
-    await expect(page.locator('[data-gys-sonuc]')).toContainText('tekrar listesinden çıktı');
+    await expect(page.locator('[data-gys-sonuc]')).toContainText('tekrar listenizden çıktı');
     await page.locator('[data-gys-sonuc] [data-gys-ayarlara]').click();
     await expect(page).toHaveURL(/#tekrar$/);
     await expect(liste.locator('.gys-grup')).toHaveCount(1);
@@ -563,11 +564,11 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.keyboard.press('m');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('c');
-    await expect(page.locator('[data-gys-deneme-harita-ozet]')).toHaveText('2 cevaplı · 78 boş · 1 işaretli');
+    await expect(page.locator('[data-gys-deneme-harita-ozet]')).toHaveText('2 cevaplı, 78 boş, 1 işaretli');
 
     await page.reload();
     await expect(page.locator('[data-gys-deneme-sira]')).toHaveText('Soru 2 / 80');
-    await expect(page.locator('[data-gys-deneme-harita-ozet]')).toHaveText('2 cevaplı · 78 boş · 1 işaretli');
+    await expect(page.locator('[data-gys-deneme-harita-ozet]')).toHaveText('2 cevaplı, 78 boş, 1 işaretli');
 
     await page.locator('[data-gys-deneme-bitir]').click();
     await expect(page.locator('[data-gys-deneme-onay]')).toContainText('78 boş');
@@ -599,7 +600,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
       ['Kısa notlar', '[data-ok-kanun]', '[data-ok-cik]'],
       ['Şifreler', '[data-ok-kanun]', '[data-ok-cik]'],
     ] as const) {
-      await okuma.getByRole('link', { name: ad, exact: true }).click();
+      await okuma.getByRole('link', { name: ad }).click();
       const konu = page.locator(secici);
       await expect(konu).toBeVisible();
       const degerler = () => konu.locator('option').evaluateAll((secenekler) => secenekler.map((o) => (o as HTMLOptionElement).value));
@@ -688,16 +689,18 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect.poll(async () => (await depoOku(page)).okuma.konum['ozet:tebligat-7201-tam-ozet']).toBe(5);
   });
 
-  test('mülakat ayrı ana kategoridir: tıklayınca bütün unvanlarda ortak 2 şıklı test başlar', async ({ page }) => {
+  test('mülakat unvanın dersidir: menüde yoktur, test ayrı kovada tutulur ve toplamlara yansır', async ({ page }) => {
     await depoylaAc(page, seciliDepo());
-    await page.locator('.gys-ustnav [data-gys-nav="/mulakat/"]').click();
+    await expect(page.locator('.gys-ustnav [data-gys-nav="/mulakat/"]')).toHaveCount(0);
+    await page.locator('[data-gys-mulakat-baslat]').first().click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
-    await expect(page.locator('[data-gys-dugum-baslik]')).toHaveText('Mülakat soruları');
-    await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(2);
-    await expect(page.locator('[data-gys-aktif-mod]')).toHaveText('2 şık');
+    await expect(page.locator('[data-gys-dugum-baslik]')).toHaveText('Yazı İşleri Müdürü mülakat testi');
+    await expect(page.locator('[data-gys-siklar] .gys-sik')).toHaveCount(5);
+    await expect(page.locator('[data-gys-aktif-mod]')).toHaveText('5 şık');
     await expect(page.locator('[data-gys-soru-sayfa]')).toHaveAttribute('href', /^https:\/\/657\.com\.tr\/[a-z0-9-]+\/$/);
     await page.keyboard.press(await yanlisHarf(page));
     await expect(page.locator('[data-gys-aciklama]')).toContainText('Doğru cevap');
+    await expect.poll(async () => (await depoOku(page)).sinavlar['ortak/mulakat']?.cozum).toBe(1);
     const d = await depoOku(page);
     // Unvandan bağımsız ortak kova; seçili sınavın istatistiğine karışmaz.
     expect(d.sinavlar['ortak/mulakat'].cozum).toBe(1);
@@ -710,10 +713,9 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(perf.nth(0)).toContainText('Bugün');
     await expect(perf.nth(0).locator('td').first()).toHaveText('1');
     await expect(perf.nth(3).locator('td').first()).toHaveText('1');
-    // Doğrudan /mulakat/ adresi de testi açar; çıkınca liste ve arama araçları panelde kalır.
+    // /mulakat/ adresi soruları ve arama araçlarını gösterir, testi kendiliğinden başlatmaz.
     await page.goto('/gys-app/mulakat/');
-    await expect(page.locator('[data-gys-sahne]')).toBeVisible();
-    await page.locator('[data-gys-cik]').click();
+    await expect(page.locator('[data-gys-sahne]')).toBeHidden();
     await expect(page.locator('[data-gys-panel="mulakat"]')).toBeVisible();
     await expect(page.locator('[data-mul-ara]')).toBeVisible();
     // Liste/kart değerlendirmesi de çözülen soru sayılır; aynı kart ikinci kez sayılmaz.
@@ -727,7 +729,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
   test('tekrar sekmesi hatalı mülakat sorularını da listeler', async ({ page }) => {
     await depoylaAc(page, seciliDepo());
-    await page.locator('.gys-ustnav [data-gys-nav="/mulakat/"]').click();
+    await page.locator('[data-gys-mulakat-baslat]').first().click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
     await page.keyboard.press(await yanlisHarf(page));
     await expect(page.locator('[data-gys-aciklama]')).toContainText('Doğru cevap');
@@ -800,7 +802,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     }, soru.id);
     await page.reload();
     await expect(page.locator('[data-gys-sihirbaz]')).toBeHidden();
-    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('GYS · Mübaşir');
+    await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Mübaşir');
     expect(Object.entries((await depoOku(page)).sinavlar).find(([k]) => k.endsWith('/mubasir'))?.[1].cozum).toBe(7);
     // V6 ekranında hata/kayıtlı sayacı yok; aktarılan kayıt kişisel depoda aranır.
     expect(JSON.stringify(await depoOku(page))).toContain(soru.id);
@@ -812,7 +814,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await depoYaz(page, seciliDepo());
     await page.reload();
     const kenarlar = await page.evaluate(() =>
-      ['.sub-bar__inner', '.gys-ustnav__ic', '.gys-sayfa', '.sub-footer .container'].map((s) => {
+      ['.gys-ust__ic', '[data-gys-panel="ana"] .gys-altmenu', '.gys-cumle', '.sub-footer .container'].map((s) => {
         const el = document.querySelector(s)!;
         const r = el.getBoundingClientRect();
         const st = getComputedStyle(el);
@@ -1000,7 +1002,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(page.locator('main')).toContainText('Akın Gürlek');
 
     await page.goto('/cikmis-mulakat-sorulari/');
-    await expect(page.locator('header.portal-sayfa-basligi')).toContainText('2.287');
+    await expect(page.locator('header.portal-sayfa-basligi')).toContainText(/2\.\d{3} kart/);
   });
 
   test('kategori sayfasından soru çözülünce kategori ve üst kategori istatistikleri v2 depodan güncellenir', async ({ page }) => {
@@ -1024,7 +1026,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
     await page.goto(ortakYol);
     await expect(page.locator('[data-gki-k-cozum]')).toHaveText('1 çözüm');
-    await expect(page.locator('a[href*="yazi-isleri-muduru-ortak-anayasa"] [data-gys-alt-ids]')).toContainText('Sen: 1 çözüm');
+    await expect(page.locator('a[href*="yazi-isleri-muduru-ortak-anayasa"] [data-gys-alt-ids]')).toContainText('Siz: 1 çözüm');
   });
 
   test('soruMetniHtml ve soruDuzMetin ÖDSGM resmî tipografisini XSS-güvenli uygular', () => {

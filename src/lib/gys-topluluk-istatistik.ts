@@ -91,7 +91,7 @@ export function kategoriToplulukOzetiHesapla(girdi: {
     kategoriMetni = 'Kategori (tüm zamanlar): Bilinmiyor (ağ hatası)';
   } else if (kategoriTumZamanlar.cozum > 0) {
     const payda = kategoriTumZamanlar.dogru + kategoriTumZamanlar.yanlis || kategoriTumZamanlar.cozum;
-    kategoriMetni = `Kategori tüm zamanlar: ${fmt(kategoriTumZamanlar.cozum)} çözüm · %${kategoriTumZamanlar.oran ?? 0} doğru (${fmt(kategoriTumZamanlar.dogru)}/${fmt(payda)})`;
+    kategoriMetni = `Kategori tüm zamanlar: ${fmt(kategoriTumZamanlar.cozum)} çözüm, %${kategoriTumZamanlar.oran ?? 0} doğru (${fmt(kategoriTumZamanlar.dogru)}/${fmt(payda)})`;
   } else {
     kategoriMetni = 'Kategori tüm zamanlar: henüz çözüm yok';
   }
@@ -101,7 +101,7 @@ export function kategoriToplulukOzetiHesapla(girdi: {
     yillikMetni = 'Bilinmiyor';
   } else if (kategoriBuYil !== null) {
     if (kategoriBuYil.cozum > 0) {
-      yillikMetni = `Kategori (${yil}): ${fmt(kategoriBuYil.cozum)} çözüm · %${kategoriBuYil.oran ?? 0} doğru`;
+      yillikMetni = `Kategori (${yil}): ${fmt(kategoriBuYil.cozum)} çözüm, %${kategoriBuYil.oran ?? 0} doğru`;
     } else {
       yillikMetni = `Kategori (${yil}): 0 çözüm`;
     }
@@ -120,10 +120,10 @@ export function kategoriToplulukOzetiHesapla(girdi: {
     const altSinir = girdi.soruYuklendi ? kategoriTumZamanlar.cozum : 0;
     if (altSinir > 0 && p.toplam < altSinir) {
       tutarsizPlatformToplami = true;
-      platformMetni = `Tüm GYS platformu (${yil}, TSİ): Bu yıl ${fmt(p.buYil)} · Bugün ${fmt(p.bugun)} · Hafta ${fmt(p.buHafta)} · Ay ${fmt(p.buAy)} · Tüm zamanlar bilinmiyor (senkron bekliyor)`;
+      platformMetni = `Tüm GYS platformu (${yil}, TSİ): Bu yıl ${fmt(p.buYil)}, Bugün ${fmt(p.bugun)}, Hafta ${fmt(p.buHafta)}, Ay ${fmt(p.buAy)}, Tüm zamanlar bilinmiyor (senkron bekliyor)`;
     } else {
       const yilOran = typeof p.buYilOran === 'number' ? ` (%${Math.round(p.buYilOran)})` : '';
-      platformMetni = `Tüm GYS platformu (${yil}, TSİ): Bu yıl ${fmt(p.buYil)}${yilOran} · Bugün ${fmt(p.bugun)} · Hafta ${fmt(p.buHafta)} · Ay ${fmt(p.buAy)} · Tüm zamanlar ${fmt(p.toplam)}`;
+      platformMetni = `Tüm GYS platformu (${yil}, TSİ): Bu yıl ${fmt(p.buYil)}${yilOran}, Bugün ${fmt(p.bugun)}, Hafta ${fmt(p.buHafta)}, Ay ${fmt(p.buAy)}, Tüm zamanlar ${fmt(p.toplam)}`;
     }
   }
 

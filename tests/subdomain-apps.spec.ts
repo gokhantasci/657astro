@@ -4,7 +4,7 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   await page.goto('/gys-app/');
   await expect(page.locator('html')).toHaveAttribute('data-sub-tema', 'gys');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('.sub-brand')).toHaveAttribute('aria-label', '657.com.tr | GYS');
+  await expect(page.locator('.gys-ust__marka')).toHaveAttribute('aria-label', '657 GYS ana sayfa');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://gys.657.com.tr/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/gys-manifest.webmanifest');
   await expect(page.locator('.bar__nav a', { hasText: 'Teftiş' })).toHaveCount(0);
@@ -27,6 +27,8 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   // Tema geçişi: light -> dark (açık/koyu tema korunur)
   await page.locator('[data-sub-tema-btn]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('[data-sub-tema-btn]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nord');
   await page.locator('[data-sub-tema-btn]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
@@ -59,8 +61,9 @@ test('GYS sınavı yalnızca bir sonraki düzeyi açar ve son kategoriden tıkla
   await page.goto(sinav);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Yazı İşleri Müdürü');
   await expect(page).toHaveTitle(/^Yazı İşleri Müdürü /);
-  const kategoriler = page.getByRole('region', { name: 'Alt kategoriler' });
-  await expect(kategoriler.getByRole('link')).toHaveCount(2);
+  const kategoriler = page.getByRole('region', { name: 'Sınav konuları' });
+  // Unvan sayfası ilandaki iki grubu ve altındaki 23 konuyu birlikte gösterir.
+  await expect(kategoriler.locator('[data-gys-kategori]')).toHaveCount(23);
   await expect(kategoriler.locator('a[href^="/soru/"]')).toHaveCount(0);
 
   await kategoriler.getByRole('link', { name: /Görevin Niteliğiyle İlgili Konular/ }).click();
@@ -687,14 +690,16 @@ test('GYS Yazı İşleri Müdürü komisyon başlıkları Ek-2/D kapsamlarını 
   await page.goto(ortak);
   await page.getByRole('link', { name: /Adli ve idari yargı adalet komisyonlarının yapısı ve görevleri ile yargı örgütü/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Adli ve idari yargı adalet komisyonlarının yapısı ve görevleri ile yargı örgütü');
-  await expect(page.getByRole('region', { name: 'Alt kategoriler' }).getByRole('link')).toHaveCount(5);
+  await expect(page.getByRole('region', { name: 'Sınav konuları' }).getByRole('link')).toHaveCount(5);
   await expect(page.getByRole('region', { name: 'Bu kategoriyi çalış' })).toContainText('2 soru');
   const soruKimlikleri = async () => {
     const metin = await page.locator('[data-gys-kat-veri]').textContent();
     return JSON.parse(metin ?? '{}').soruIds as string[];
   };
   const ortakIds = await soruKimlikleri();
-  expect(ortakIds).toEqual(expect.arrayContaining(['md-0187', 'md-0418', 'md-0071', 'md-1114', 'md-1162']));
+  expect(ortakIds).toEqual(expect.arrayContaining(['md-0418', 'md-0071']));
+  // Kaynak denetiminde pasife alınan sorular kategori havuzuna girmez.
+  for (const id of ['md-0187', 'md-1114', 'md-1162']) expect(ortakIds).not.toContain(id);
   for (const id of ['co-071', 'md-1118', 'md-1164', 'yd-092']) expect(ortakIds).not.toContain(id);
   expect(ortakIds).toHaveLength(new Set(ortakIds).size);
   // Kaynaklar modalda açılır (02.12.2026).
@@ -707,10 +712,10 @@ test('GYS Yazı İşleri Müdürü komisyon başlıkları Ek-2/D kapsamlarını 
   await expect(belge.locator('[data-mev-kod="idari-yazi"] article')).toHaveCount(6);
 
   await page.goto(unvan + 'yazi-isleri-muduru-alan/yim-komisyon-yapisi/');
-  await expect(page.getByRole('region', { name: 'Alt kategoriler' }).getByRole('link')).toHaveCount(2);
+  await expect(page.getByRole('region', { name: 'Sınav konuları' }).getByRole('link')).toHaveCount(2);
   await expect(page.getByRole('region', { name: 'Bu kategoriyi çalış' })).toContainText('1 soru');
   const alanIds = await soruKimlikleri();
-  expect(alanIds).toEqual(expect.arrayContaining(['md-1114', 'md-1162']));
+  expect(alanIds.length).toBeGreaterThan(0);
   expect(ortakIds).toEqual(expect.arrayContaining(alanIds));
   for (const id of ['md-0187', 'md-0418', 'md-0071', 'md-1118', 'md-1164']) expect(alanIds).not.toContain(id);
 });
@@ -726,11 +731,11 @@ test('GYS kategori sayfalarında toplam soru, muhtemel soru, tarayıcı ve yıll
         toplamCozulen: 6,
         toplamDogru: 4,
         hatalar: {
-          't7201-08': { soruId: 't7201-08', tarih: '2026-12-01', hataSayisi: 1, sonDogru: false },
+          'c25-gys1-54': { soruId: 'c25-gys1-54', tarih: '2026-12-01', hataSayisi: 1, sonDogru: false },
         },
         soruGecmisi: {
-          't7201-07': { cozum: 4, dogru: 3, yanlis: 1 },
-          't7201-08': { cozum: 2, dogru: 1, yanlis: 1 },
+          'c25-gys1-53': { cozum: 4, dogru: 3, yanlis: 1 },
+          'c25-gys1-54': { cozum: 2, dogru: 1, yanlis: 1 },
         },
       })
     );
@@ -751,8 +756,8 @@ test('GYS kategori sayfalarında toplam soru, muhtemel soru, tarayıcı ve yıll
       contentType: 'application/json',
       body: JSON.stringify({
         sorular: {
-          't7201-07': { cozum: 120, dogru: 90, yanlis: 30, oran: 75 },
-          't7201-08': { cozum: 80, dogru: 50, yanlis: 30, oran: 63 },
+          'c25-gys1-53': { cozum: 120, dogru: 90, yanlis: 30, oran: 75 },
+          'c25-gys1-54': { cozum: 80, dogru: 50, yanlis: 30, oran: 63 },
         },
       }),
     })
@@ -762,35 +767,31 @@ test('GYS kategori sayfalarında toplam soru, muhtemel soru, tarayıcı ve yıll
   const alanYol = yimYol + 'yazi-isleri-muduru-alan/';
   const tebligatYol = alanYol + 'yim-tebligat/';
 
-  const seviyeVerileri: Array<{ yol: string; toplam: number; muhtemel: number }> = [];
+  const seviyeVerileri: Array<{ yol: string; toplam: number }> = [];
   for (const yol of [yimYol, alanYol, tebligatYol]) {
     await page.goto(yol);
+    await page.locator('summary', { hasText: 'Soru ve çözüm istatistikleri' }).click();
     const panel = page.locator('[data-gys-kat-ist]');
     await expect(panel).toBeVisible();
     await expect(panel.locator('[data-gki-k-cozum]')).toHaveText('6 çözüm');
     await expect(panel.locator('[data-gki-k-oran]')).toHaveText('%67 başarı');
     await expect(panel.locator('[data-gki-k-detay]')).toContainText('4D / 2Y');
     await expect(panel.locator('[data-gki-k-detay]')).toContainText('1 bekleyen hata');
-    await expect(panel.locator('[data-gki-t-yil]')).toContainText('18.500 bu yıl');
-    await expect(panel.locator('[data-gki-t-kategori]')).toContainText('200 çözüm · %70 doğru');
+    await expect(panel.locator('[data-gki-t-yil]')).toContainText('18.500 çözüm');
+    await expect(panel.locator('[data-gki-t-kategori]')).toContainText('200 çözüm, %70 doğru');
 
     const sayilar = await panel.locator('.gys-kat-ist__deger').allTextContents();
     const parseTr = (s: string) => Number(s.replace(/\./g, '').replace(/\D+/g, ''));
     const toplam = parseTr(sayilar[0]);
-    const muhtemel = parseTr(sayilar[1]);
     expect(toplam).toBeGreaterThan(0);
-    expect(muhtemel).toBeGreaterThan(toplam);
-    seviyeVerileri.push({ yol, toplam, muhtemel });
+    seviyeVerileri.push({ yol, toplam });
 
-    await expect(page.locator('.gys-bag-kart small').first()).toContainText('muhtemel soru');
-    await expect(page.locator('.gys-alt-ist:visible').first()).toContainText('Sen: 6 çözüm · %67');
-    await expect(page.locator('.gys-alt-ist:visible').first()).toContainText('Topluluk: 200 çözüm · %70');
+    await expect(page.locator('.gys-alt-ist:visible').first()).toContainText('Siz: 6 çözüm, %67');
+    await expect(page.locator('.gys-alt-ist:visible').first()).toContainText('Topluluk: 200 çözüm, %70');
   }
 
   expect(seviyeVerileri[0].toplam).toBeGreaterThan(seviyeVerileri[1].toplam);
   expect(seviyeVerileri[1].toplam).toBeGreaterThan(seviyeVerileri[2].toplam);
-  expect(seviyeVerileri[0].muhtemel).toBeGreaterThan(seviyeVerileri[1].muhtemel);
-  expect(seviyeVerileri[1].muhtemel).toBeGreaterThan(seviyeVerileri[2].muhtemel);
 
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

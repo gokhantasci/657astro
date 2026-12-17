@@ -12,6 +12,8 @@ for (const soru of gysSorular) {
 }
 
 export const gysSoruKimlikleri = Object.fromEntries(gysSorular.map((s) => [s.id, s.kanun]));
+/** Soru → mevzuat bölümü: konu başına ilerleme, soru metni indirilmeden sayılır. */
+export const gysSoruBolumleri = Object.fromEntries(gysSorular.map((s) => [s.id, s.bolum]));
 export const gysBaslangicParcalari = new Map<string, GysSoru[]>();
 
 export interface GysKapsamOzeti {

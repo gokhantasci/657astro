@@ -1,9 +1,11 @@
 ---
 // gys.657.com.tr statik içerik sayfalarının (sınav, konu, soru dizinleri) ortak kabuğu.
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
-import { GYS_MARKA, breadcrumbLd, gysAltNav, gysNav, gysUrl } from '../lib/gys-yayin';
+import GysBaslik from './GysBaslik.astro';
+import { GYS_MARKA, breadcrumbLd, gysAktifSayfa, gysBolumBul, gysNav, gysUrl } from '../lib/gys-yayin';
 import '../styles/gys.css';
 import '../styles/gys-v6.css';
+import '../styles/gys-optik.css';
 
 interface Props {
   title: string;
@@ -17,6 +19,7 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
 }
 const { title, description, path, h1, giris, uzunBaslik = false, iz = [], jsonLd = [] } = Astro.props;
+const bolum = gysBolumBul(path);
 const izTam = [{ ad: 'GYS', yol: '/' }, ...iz];
 const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
 ---
@@ -29,11 +32,11 @@ const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
   themeVariant="gys"
   manifest="/gys-manifest.webmanifest"
   nav={gysNav}
-  altNav={gysAltNav}
+  bolum={bolum}
   jsonLd={ld}
 >
   <div class="gys-sayfa">
-    <header class:list={['gys-baslik', { 'gys-baslik--uzun': uzunBaslik }]}>
+    <GysBaslik bolum={bolum} aktif={gysAktifSayfa(path)} class={uzunBaslik ? 'gys-baslik gys-baslik--uzun' : 'gys-baslik'}>
       {iz.length > 0 && (
         <nav aria-label="Konum">
           <ol class="gys-iz">
@@ -43,7 +46,7 @@ const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
       )}
       <h1>{h1}</h1>
       {giris && <p>{giris}</p>}
-    </header>
+    </GysBaslik>
     <slot />
   </div>
 </SubdomainLayout>

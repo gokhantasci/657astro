@@ -214,8 +214,8 @@ test('kitapçık araması yılı, unvanı ve sınav türünü birlikte süzer', 
 
   await ara.fill('2025 yazi isleri muduru');
   await expect(arsiv.getByRole('status')).toHaveText('1 arşiv kaydı');
-  await expect(ilkOturum.getByRole('link', { name: /Yazı İşleri Müdürü · A kitapçığı/ })).toBeVisible();
-  await expect(ilkOturum.getByRole('link', { name: /Şube Müdürü · A kitapçığı/ })).toBeHidden();
+  await expect(ilkOturum.getByRole('link', { name: /Yazı İşleri Müdürü, A kitapçığı/ })).toBeVisible();
+  await expect(ilkOturum.getByRole('link', { name: /Şube Müdürü, A kitapçığı/ })).toBeHidden();
 
   await ara.fill('eşleşmeyen unvan');
   await expect(arsiv.getByRole('status')).toHaveText('Aramanıza uygun kitapçık bulunamadı.');

@@ -1,0 +1,19 @@
+---
+// Bir konunun ya da sorunun geçtiği sınavlar; aynı unvan taşrada ve merkezde ayrı sınavsa yanında yazar.
+import { sadeAd, sinavYolu, type SinavKaydi } from '../lib/gys-yayin';
+import { gysProfilKapsami } from '../lib/gys-profil-yolu.mjs';
+
+const { baslik, sinavlar } = Astro.props as { baslik: string; sinavlar: SinavKaydi[] };
+const KAPSAM: Record<string, string> = { merkez: 'merkez', tasra: 'taşra', 'merkez-tasra': 'merkez ve taşra' };
+---
+{sinavlar.length > 0 && (
+  <details class="gys-kapali">
+    <summary>{baslik} <small>{sinavlar.length} sınav</small></summary>
+    <ul class="gys-sinav-liste">
+      {sinavlar.map((s) => {
+        const kapsam = KAPSAM[gysProfilKapsami(s.dugum.id) ?? ''];
+        return <li><a href={sinavYolu(s.dugum.id)}>{sadeAd(s.dugum.ad)}</a>{kapsam && <small>{' '}{kapsam}</small>}</li>;
+      })}
+    </ul>
+  </details>
+)}

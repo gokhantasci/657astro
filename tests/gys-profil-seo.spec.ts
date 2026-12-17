@@ -44,7 +44,7 @@ test('GYS-SEO · 22 resmî PGM profilinin canonical yolu, kaynağı, kimliği ve
     expect(html).toContain('href="' + ilan?.url + '"');
     expect(html).toContain(String(profil.soru) + ' soru');
     expect(html).toContain(String(profil.sureDk) + ' dakika');
-    expect(html).toContain('benzersiz soru');
+    expect(html).toMatch(/Havuzda [\d.]+ soru var|henüz soru eklenmedi/);
     expect(html).toContain('Bu sınavla çalış');
     expect(html).not.toContain('content="noindex, follow"');
   }
@@ -63,6 +63,8 @@ test.describe('GYS profili mobil ve SSR', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Yazı İşleri Müdürü' })).toBeVisible();
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site + ornek);
     await expect(page.locator('nav[aria-label=Konum] [aria-current=page]')).toHaveText('Yazı İşleri Müdürü');
+    // İlan ayrıntısı kapalı bölümdedir; betik olmadan da açılır.
+    await page.locator('summary', { hasText: 'Resmî ilan ve sınav takvimi' }).click();
     const bolum = page.getByRole('region', { name: 'Resmî ilan ve sınav takvimi' });
     await expect(bolum).toContainText('80 soru');
     await expect(bolum).toContainText('100 dakika');

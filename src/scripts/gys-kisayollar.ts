@@ -45,16 +45,14 @@
   function rotaGit(yol: string) {
     const prefix = window.location.pathname.startsWith('/gys-app') ? '/gys-app' : '';
     const hedef = `${prefix}${yol}`;
-    if (window.location.pathname !== hedef) {
-      window.location.href = hedef;
-    }
+    if (window.location.pathname + window.location.hash !== hedef) window.location.href = hedef;
   }
 
   const SAYFALAR: Record<string, { yol: string; ad: string }> = {
     '1': { yol: '/', ad: 'Çalış' },
     '2': { yol: '/sinavlar/', ad: 'Sınavlar' },
     '3': { yol: '/konular/', ad: 'Konular' },
-    '4': { yol: '/mulakat/', ad: 'Mülakat' },
+    '4': { yol: '/#kitapcik', ad: 'Kitapçık hazırla' },
     '5': { yol: '/performans/', ad: 'Performans' },
     '6': { yol: '/studyo/', ad: 'Stüdyo' },
   };

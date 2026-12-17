@@ -1,8 +1,9 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { gysBaslangicParcalari, gysHavuzSurumu, gysSoruKimlikleri, gysSoruParcalari } from '../../../lib/gys-havuz-yayini';
+import { gysBaslangicParcalari, gysHavuzSurumu, gysSoruBolumleri, gysSoruKimlikleri, gysSoruParcalari } from '../../../lib/gys-havuz-yayini';
 
 export const getStaticPaths: GetStaticPaths = () => [
   { params: { parca: 'kimlik' }, props: { veri: gysSoruKimlikleri } },
+  { params: { parca: 'bolum' }, props: { veri: gysSoruBolumleri } },
   ...[...gysSoruParcalari].map(([id, veri]) => ({ params: { parca: `ders-${id}` }, props: { veri } })),
   ...[...gysBaslangicParcalari].map(([id, veri]) => ({ params: { parca: `baslangic-${id}` }, props: { veri } })),
 ];

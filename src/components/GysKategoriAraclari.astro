@@ -94,7 +94,7 @@ const baslikId = `araclar-${dugumId}`;
     <header class="gys-kaynak-modal__ust">
       <div>
         <h2 id={baslikId}>Kategoriye Özel İndirilebilir Kaynaklar ve PDF Araçları</h2>
-        <p>{yol} · <span class="num">{sorular.length.toLocaleString('tr-TR')}</span> soru · 20.08.2025 PGM sürümü</p>
+        <p>{yol}, <span class="num">{sorular.length.toLocaleString('tr-TR')}</span> soru, 20.08.2025 PGM sürümü</p>
       </div>
       <button type="button" class="gys-kaynak-modal__kapat" data-gys-kaynak-kapat aria-label="Kapat">×</button>
     </header>
@@ -103,14 +103,14 @@ const baslikId = `araclar-${dugumId}`;
       {kitapcikAdedi > 0 && (
         <section class="gys-kaynak-blok" aria-labelledby={`${baslikId}-deneme`}>
           <h3 id={`${baslikId}-deneme`}>Deneme kitapçığı</h3>
-          <p class="gys-kaynak-blok__not">Sınav kitapçığı düzeninde kapak, iki sütunlu sorular ve son sayfada cevap anahtarı.</p>
+          <p class="gys-kaynak-blok__not">Sınav kitapçığı düzeninde kapak, iki sütunlu sorular ve son sorudan sonraki sayfada cevap anahtarı.</p>
           <button type="button" class="btn" data-gys-deneme-ac aria-expanded="false">Bu kategoriden deneme kitapçığı oluştur</button>
           <form class="gys-adet-sor" data-gys-deneme-form hidden>
             <fieldset>
               <legend>Kaç soruluk kitapçık olsun?</legend>
               <div class="gys-adet-sor__secenek">
                 {adetSecenekleri.map((x) => (
-                  <label><input type="radio" name={`deneme-adet-${dugumId}`} value={x} checked={x === varsayilanAdet} /><span><span class="num">{x}</span>{x === resmiAdet && (tamIlanPlani ? ' · sınavdaki gibi' : ' · konu pratiği')}</span></label>
+                  <label><input type="radio" name={`deneme-adet-${dugumId}`} value={x} checked={x === varsayilanAdet} /><span><span class="num">{x}</span>{x === resmiAdet && (tamIlanPlani ? ', sınavdaki gibi' : ', konu pratiği')}</span></label>
                 ))}
                 <label><input type="radio" name={`deneme-adet-${dugumId}`} value={kitapcikAdedi} checked={varsayilanAdet === kitapcikAdedi} /><span>Tümü (<span class="num">{kitapcikAdedi}</span>)</span></label>
               </div>
@@ -171,7 +171,7 @@ const baslikId = `araclar-${dugumId}`;
           <div class="gys-kitap-ayar__satir">
             <label class="gys-kitap-ayar__etiket" for={`${baslikId}-font`}>Önizleme ve yazdırma yazı tipi:</label>
             <select id={`${baslikId}-font`} class="gys-kitap-font" data-gys-kitap-font>
-              {KITAP_FONTLARI.map((f) => <option value={f.id}>{f.ad} · {f.not}</option>)}
+              {KITAP_FONTLARI.map((f) => <option value={f.id}>{f.ad}, {f.not}</option>)}
             </select>
           </div>
           <div class="gys-kitap-ayar__mevzuat" data-gys-mevzuat-sec-kutu hidden>

@@ -81,8 +81,8 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     const onay = page.locator('[data-gys-coklu-onay]');
     if (await onay.count()) await onay.click();
     await page.locator('[data-gys-bitir]').click();
-    await expect(page.locator('[data-gys-sonuc]')).toContainText('Alıştırma doğruluğu');
-    await expect(page.locator('[data-gys-sonuc]')).not.toContainText('barajın üzerindesin');
+    await expect(page.locator('[data-gys-sonuc]')).toContainText('Doğruluk oranınız');
+    await expect(page.locator('[data-gys-sonuc]')).not.toContainText('barajın üzerinde');
   });
 
   test('D03: kaynaklar modalı, genelKonu gizleme, Hasan Abim Elma Sever kartı ve deneme kitapçığı soru sayısı', async ({ page }) => {

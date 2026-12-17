@@ -1,6 +1,6 @@
 import { karistir } from '../lib/gys-motor';
 import { mulakatSoruKimligi } from '../lib/gys-calisma';
-import { gysPdfOlustur } from '../lib/gys-belge-pdf';
+import { mulakatBolumle, mulakatKonusu } from '../lib/gys-mulakat-konu';
 import { kartDestesiKur, type DesteKarti } from './gys-kart-destesi';
 
 export type MulakatKaydi = { id: string; s: string; c: string; m: number; u?: string[]; k?: string[]; y?: string[] };
@@ -41,19 +41,6 @@ function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
 }
 
-function bugunGgAaYyyy(): string {
-  try {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date());
-    const d = parts.find((p) => p.type === 'day')?.value ?? '01';
-    const m = parts.find((p) => p.type === 'month')?.value ?? '01';
-    const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
-    return `${d}/${m}/${y}`;
-  } catch {
-    const now = new Date();
-    return `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-  }
-}
-
 function dosyaIndir(blob: Blob, ad: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -84,6 +71,7 @@ export function mulakatPaneliniBagla(
   const elDesteBtn = panel.querySelector<HTMLButtonElement>('[data-mul-deste]');
   const elTestBtn = panel.querySelector<HTMLButtonElement>('[data-mul-test]');
   const elKitapBtn = panel.querySelector<HTMLButtonElement>('[data-mul-kitap]');
+  const elKonu = panel.querySelector<HTMLSelectElement>('[data-mul-konu]');
   const elAdet = panel.querySelector<HTMLSelectElement>('[data-mul-adet]');
   const elUreticiDurum = panel.querySelector<HTMLElement>('[data-mul-uretici-durum]');
   const elKartAlan = panel.querySelector<HTMLElement>('[data-mul-kart-alan]');
@@ -92,11 +80,10 @@ export function mulakatPaneliniBagla(
   const filtreler = Array.from(panel.querySelectorAll<HTMLButtonElement>('[data-mul-filtre]'));
 
   let veriler: MulakatKaydi[] | null = null;
-  let yukleniyor = false;
-  let filtre: 'tumu' | 'mevzuat' | 'mulakat' | 'tekrar' | 'bildim' = 'tumu';
+  let yukleme: Promise<void> | null = null;
+  let filtre: 'tumu' | 'mulakat' | 'tekrar' | 'bildim' = 'tumu';
   let limit = 25;
   let aktifDeste: { yokEt: () => void } | null = null;
-  const MEVZUAT_RE = /kanun|madde|anayasa|hsk|cmk|hmk|tck|tebligat|icra|iflas|657|mahkeme|savcı|hâkim|hakim|adalet|bakanlı|yönetmelik|disiplin|memur|uyap|kalem|infaz|ceza|dava|itiraz|temyiz|istinaf|harç|vesayet|miras|velayet|kamu|idare|danıştay|yargıtay|sayıştay|türkiye büyük millet/i;
   const durum = durumOku();
   const bildimSet = new Set(durum.bildim);
   const tekrarSet = new Set(durum.tekrar);
@@ -113,7 +100,7 @@ export function mulakatPaneliniBagla(
     const temel = unvanHavuzu();
     const q = (elAra?.value || '').trim().toLocaleLowerCase('tr-TR');
     return temel.filter((x) => {
-      if (filtre === 'mevzuat' && !MEVZUAT_RE.test(x.s + ' ' + x.c)) return false;
+      if (elKonu?.value && mulakatKonusu(x.s).id !== elKonu.value) return false;
       if (filtre === 'mulakat' && x.m !== 1) return false;
       if (filtre === 'tekrar' && !tekrarSet.has(x.id)) return false;
       if (filtre === 'bildim' && !bildimSet.has(x.id)) return false;
@@ -148,13 +135,13 @@ export function mulakatPaneliniBagla(
       if (btn) btn.disabled = bos;
     }
     if (bos && elUreticiDurum) {
-      elUreticiDurum.textContent = 'Bu ünvana tanımlı doğrulanmış mülakat sorusu bulunamadı.';
+      elUreticiDurum.textContent = 'Bu unvan için mülakat sorusu bulunamadı.';
     }
   }
 
-  async function yukle() {
-    if (veriler || yukleniyor) return;
-    yukleniyor = true;
+  // Yükleme sürerken düğmeye basan da aynı isteğin bitmesini bekler.
+  const yukle = (): Promise<void> => (veriler ? Promise.resolve() : (yukleme ??= veriyiAl()));
+  async function veriyiAl() {
     if (elListe) elListe.innerHTML = '<p class="gys-ipucu">Mülakat soruları yükleniyor…</p>';
     try {
       veriler = await mulakatKayitlariniAl();
@@ -165,7 +152,7 @@ export function mulakatPaneliniBagla(
       if (elListe) elListe.innerHTML = '<p class="gys-ipucu">Mülakat soruları yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>';
       if (elUreticiDurum) elUreticiDurum.textContent = 'Mülakat veri kaynağı yüklenemedi.';
     } finally {
-      yukleniyor = false;
+      yukleme = null;
     }
   }
 
@@ -176,13 +163,13 @@ export function mulakatPaneliniBagla(
 
     const eslesen = eslesenKayitlar();
     if (!eslesen.length) {
-      if (elUreticiDurum) elUreticiDurum.textContent = 'Kart destesi oluşturmak için seçili filtrede soru bulunamadı.';
+      if (elUreticiDurum) elUreticiDurum.textContent = 'Bu seçimde soru yok. Konuyu ya da listedeki süzgeci değiştirin.';
       return;
     }
 
     const kartlar: DesteKarti[] = karistir(eslesen).slice(0, 40).map((x) => ({
       id: `mul:${x.id}`,
-      etiket: aktifUnvanAd ? `${aktifUnvanAd} · ${x.m === 1 ? 'Mülakatta Çıkan' : 'Sözlü'}` : x.m === 1 ? 'Mülakatta Çıkan Soru' : 'Sözlü Mülakat',
+      etiket: mulakatKonusu(x.s).ad,
       on: x.s,
       arka: x.c,
     }));
@@ -191,7 +178,7 @@ export function mulakatPaneliniBagla(
     aktifDeste = kartDestesiKur({
       kapsayici: elKartAlan,
       kartlar,
-      baslik: `${aktifUnvanAd ? `${aktifUnvanAd} · ` : ''}Mülakat Kart Destesi (Sağa: Bildim · Sola: Tekrar)`,
+      baslik: `${aktifUnvanAd ? `${aktifUnvanAd}, ` : ''}mülakat kartları. Bildiğinizi sağa, tekrar edeceğinizi sola kaydırın.`,
       onKarar: (kart, bildim) => {
         const hamId = kart.id.replace(/^mul:/, '');
         degerlendir(hamId, bildim);
@@ -225,7 +212,7 @@ export function mulakatPaneliniBagla(
     elKartAlan.hidden = false;
     elKartAlan.innerHTML = `<div class="mul-komisyon">
       <div class="mul-komisyon__ust">
-        <strong>3 Soruluk Sözlü Mülakat Komisyonu Simülasyonu${aktifUnvanAd ? ` · ${esc(aktifUnvanAd)}` : ''}</strong>
+        <h2>Komisyon soruyor</h2>
         <button type="button" class="btn btn--quiet btn--kucuk" data-mul-kapat>Kapat</button>
       </div>
       ${secim
@@ -234,11 +221,11 @@ export function mulakatPaneliniBagla(
             <div class="mul-kart__no">Soru ${i + 1} / ${secim.length}</div>
             <h3>${esc(q.s)}</h3>
             <details class="mul-kart__cevap">
-              <summary class="btn btn--quiet btn--kucuk">Cevabı Göster</summary>
+              <summary class="btn btn--quiet btn--kucuk">Cevabı göster</summary>
               <p>${esc(q.c)}</p>
               <div class="mul-kart__eylem">
-                <button type="button" class="btn btn--kucuk" data-mul-isaret="bildim" data-id="${esc(q.id)}">✓ Bildim</button>
-                <button type="button" class="btn btn--quiet btn--kucuk" data-mul-isaret="tekrar" data-id="${esc(q.id)}">↻ Tekrar Et</button>
+                <button type="button" class="btn btn--kucuk" data-mul-isaret="bildim" data-id="${esc(q.id)}">Bildim</button>
+                <button type="button" class="btn btn--quiet btn--kucuk" data-mul-isaret="tekrar" data-id="${esc(q.id)}">Tekrar et</button>
               </div>
             </details>
           </article>`,
@@ -254,85 +241,71 @@ export function mulakatPaneliniBagla(
         const id = btn.dataset.id || '';
         const bildim = btn.dataset.mulIsaret === 'bildim';
         degerlendir(id, bildim);
-        btn.textContent = bildim ? '✓ Kaydedildi' : '↻ Tekrar Listesinde';
+        btn.textContent = bildim ? 'Bildiklerinize eklendi' : 'Tekrar listenize eklendi';
         kaydet();
       });
     });
   }
 
-  function kitapBelgesiHtml(secim: MulakatKaydi[], tarih: string): string {
-    const baslik = aktifUnvanAd ? `${aktifUnvanAd} Sözlü Mülakat Kitabı` : 'Sözlü Mülakat Soru-Cevap Kitabı';
-    return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${esc(baslik)}</title></head><body>
-      <h1>${esc(baslik)}</h1>
-      <p>${secim.length.toLocaleString('tr-TR')} soru · Hazırlanma tarihi: ${esc(tarih)} · Kaynak: gys.657.com.tr</p>
-      ${secim
-        .map(
-          (q, i) => `<article class="kart">
-            <h3>${i + 1}. ${esc(q.s)}</h3>
-            <p><strong>Cevap:</strong> ${esc(q.c)}</p>
-          </article>`,
-        )
-        .join('')}
-    </body></html>`;
-  }
-
-  function kitapOlustur() {
+  /** Kitap aynı sayfada açılır: A4 sayfaları, yazdırma ve PDF kitapçık ekranıyla ortaktır. */
+  async function kitapOlustur() {
     if (!veriler || !elKartAlan) return;
     aktifDeste?.yokEt();
     aktifDeste = null;
     const eslesen = eslesenKayitlar();
     if (!eslesen.length) {
-      if (elUreticiDurum) elUreticiDurum.textContent = 'Kitap oluşturmak için seçili filtrede soru bulunamadı.';
+      if (elUreticiDurum) elUreticiDurum.textContent = 'Bu seçimde soru yok. Konuyu ya da listedeki süzgeci değiştirin.';
       return;
     }
+    if (elUreticiDurum) elUreticiDurum.textContent = 'Kitap hazırlanıyor…';
     const secilenAdet = Number(elAdet?.value ?? '20');
-    const secim = secilenAdet > 0 ? eslesen.slice(0, secilenAdet) : eslesen;
-    const tarih = bugunGgAaYyyy();
-    const baslik = aktifUnvanAd ? `${aktifUnvanAd} Yazdırılabilir Mülakat Kitabı` : 'Yazdırılabilir Mülakat Kitabı';
-    const html = kitapBelgesiHtml(secim, tarih);
+    const secim = secilenAdet > 0 ? karistir(eslesen).slice(0, secilenAdet) : eslesen;
+    const [{ soruCevapKitapcigiHtml }, { bugunTarih, htmlYazdir, qrSvgUret }, { kitapHtml, kitapOnizle }] = await Promise.all([
+      import('../lib/gys-belge-uretici'), import('./gys-belge-ortak'), import('./gys-kitap-sayfa'),
+    ]);
+    const testUrl = `https://gys.657.com.tr/mulakat/${aktifUnvanId ? `${aktifUnvanId}/` : ''}`;
+    const tarih = bugunTarih();
+    const html = soruCevapKitapcigiHtml(
+      mulakatBolumle(secim, (x) => x.s).map(({ kayit, grup }) => ({ grup: elKonu?.value ? mulakatKonusu(kayit.s).ad : grup, soru: kayit.s, cevap: kayit.c })),
+      { baslik: aktifUnvanAd || 'Adalet Bakanlığı', tur: 'Sözlü Mülakat Kitabı', tarih, qrSvg: await qrSvgUret(testUrl), testUrl },
+    );
 
     elKartAlan.hidden = false;
-    elKartAlan.innerHTML = `<div class="mul-komisyon mul-kitap" data-mul-kitap-gorunum>
-      <div class="mul-komisyon__ust">
-        <strong>${esc(baslik)} (${secim.length.toLocaleString('tr-TR')} soru · ${esc(tarih)})</strong>
-        <div class="gys-satir">
-          <button type="button" class="btn btn--kucuk" data-mul-pdf-indir>PDF indir</button>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-mul-kapat>Kapat</button>
+    elKartAlan.innerHTML = `<section class="gys-kagit mul-kitap" data-mul-kitap-gorunum aria-labelledby="mul-kitap-baslik">
+      <div class="gys-kitapcik__bas">
+        <div><h2 id="mul-kitap-baslik" tabindex="-1">Mülakat kitabınız hazır</h2><p data-mul-kitap-bilgi></p></div>
+        <div class="gys-kitapcik__eylem">
+          <button type="button" class="btn" data-mul-kitap-yazdir>Yazdır</button>
+          <button type="button" class="btn btn--quiet" data-mul-pdf-indir>PDF indir</button>
+          <button type="button" class="btn btn--quiet" data-mul-kapat>Kapat</button>
         </div>
       </div>
-      <ol class="mul-kitap__liste">
-        ${secim
-          .slice(0, 50)
-          .map(
-            (q, i) => `<li class="mul-kart">
-              <div class="mul-kart__no">Soru ${i + 1} / ${secim.length}</div>
-              <h3>${esc(q.s)}</h3>
-              <p>${esc(q.c)}</p>
-            </li>`,
-          )
-          .join('')}
-      </ol>
-      ${secim.length > 50 ? `<p class="gys-ipucu">Önizlemede ilk 50 soru gösteriliyor; PDF dosyasında ${secim.length.toLocaleString('tr-TR')} sorunun tamamı yer alır.</p>` : ''}
-    </div>`;
+      <iframe title="Mülakat kitabı önizlemesi"></iframe>
+    </section>`;
+    const cerceve = elKartAlan.querySelector('iframe')!;
+    const ozet = await kitapOnizle(cerceve, html);
+    elKartAlan.querySelector('[data-mul-kitap-bilgi]')!.textContent = `${aktifUnvanAd || 'Bütün unvanlar'}, ${secim.length.toLocaleString('tr-TR')} soru ve cevabı, ${ozet.sayfa.toLocaleString('tr-TR')} sayfa.`;
+    if (elUreticiDurum) elUreticiDurum.textContent = '';
+    const baslik = elKartAlan.querySelector<HTMLElement>('#mul-kitap-baslik')!;
+    baslik.focus({ preventScroll: true });
+    baslik.scrollIntoView({ block: 'start' });
 
-    if (elUreticiDurum) {
-      elUreticiDurum.textContent = `${secim.length.toLocaleString('tr-TR')} soruluk kitap görünümü hazır (${tarih}).`;
-    }
-
-    elKartAlan.querySelector('[data-mul-kapat]')?.addEventListener('click', () => {
+    elKartAlan.querySelector('[data-mul-kapat]')!.addEventListener('click', () => {
       elKartAlan.hidden = true;
+      elKartAlan.innerHTML = '';
     });
-    const pdfBtn = elKartAlan.querySelector<HTMLButtonElement>('[data-mul-pdf-indir]');
-    pdfBtn?.addEventListener('click', async () => {
+    elKartAlan.querySelector('[data-mul-kitap-yazdir]')!.addEventListener('click', () => {
+      if (!htmlYazdir(kitapHtml(cerceve)) && elUreticiDurum) elUreticiDurum.textContent = 'Yazdırma penceresi açılamadı. PDF indirmeyi deneyin.';
+    });
+    const pdfBtn = elKartAlan.querySelector<HTMLButtonElement>('[data-mul-pdf-indir]')!;
+    pdfBtn.addEventListener('click', async () => {
       pdfBtn.disabled = true;
       pdfBtn.textContent = 'PDF hazırlanıyor…';
       try {
-        const blob = await gysPdfOlustur(html, tarih, 9.5);
-        const slugTarih = tarih.split('/').reverse().join('-');
-        dosyaIndir(blob, `657-gys-mulakat-${aktifUnvanId || 'tumu'}-${slugTarih}.pdf`);
-        if (elUreticiDurum) elUreticiDurum.textContent = `A4 PDF indirildi (${secim.length.toLocaleString('tr-TR')} soru).`;
+        const { kitapPdfOlustur } = await import('./gys-kitap-pdf');
+        dosyaIndir(await kitapPdfOlustur(cerceve.contentDocument!), `657-gys-mulakat-${aktifUnvanId || 'tumu'}-${tarih}.pdf`);
       } catch {
-        if (elUreticiDurum) elUreticiDurum.textContent = 'PDF oluşturulamadı; tekrar deneyin.';
+        if (elUreticiDurum) elUreticiDurum.textContent = 'PDF hazırlanamadı. Yeniden deneyin ya da Yazdır düğmesini kullanın.';
       } finally {
         pdfBtn.disabled = false;
         pdfBtn.textContent = 'PDF indir';
@@ -345,7 +318,7 @@ export function mulakatPaneliniBagla(
     const eslesen = eslesenKayitlar();
     if (elSayi) elSayi.textContent = `${eslesen.length.toLocaleString('tr-TR')} soru`;
     if (!eslesen.length) {
-      elListe.innerHTML = '<p class="gys-ipucu">Seçili filtre veya aramaya uyan mülakat sorusu bulunamadı.</p>';
+      elListe.innerHTML = '<p class="gys-ipucu">Bu seçime uyan soru yok. Aramayı temizleyin ya da başka bir süzgeç seçin.</p>';
       if (elDaha) elDaha.hidden = true;
       return;
     }
@@ -357,13 +330,12 @@ export function mulakatPaneliniBagla(
         return `<details class="mul-satir${b ? ' is-bildim' : t ? ' is-tekrar' : ''}">
           <summary>
             <span>${esc(x.s)}</span>
-            ${x.m ? '<em class="mul-rozet">Mülakat</em>' : ''}
           </summary>
           <div class="mul-satir__ic">
             <p>${esc(x.c)}</p>
             <div class="mul-kart__eylem">
-              <button type="button" class="btn btn--kucuk" data-mul-l-isaret="bildim" data-id="${esc(x.id)}">${b ? '✓ Bildim' : 'Bildim'}</button>
-              <button type="button" class="btn btn--quiet btn--kucuk" data-mul-l-isaret="tekrar" data-id="${esc(x.id)}">${t ? '↻ Tekrar Listesinde' : 'Tekrar Et'}</button>
+              <button type="button" class="btn btn--kucuk" data-mul-l-isaret="bildim" data-id="${esc(x.id)}">${b ? 'Bildiklerinizde' : 'Bildim'}</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-mul-l-isaret="tekrar" data-id="${esc(x.id)}">${t ? 'Tekrar listenizde' : 'Tekrar et'}</button>
             </div>
           </div>
         </details>`;
@@ -381,7 +353,7 @@ export function mulakatPaneliniBagla(
 
     if (elDaha) {
       elDaha.hidden = eslesen.length <= limit;
-      elDaha.textContent = `Daha fazla göster (${Math.min(limit, eslesen.length)} / ${eslesen.length})`;
+      elDaha.textContent = `Sonraki sorular (${Math.min(limit, eslesen.length)} / ${eslesen.length})`;
     }
   }
 
@@ -389,6 +361,13 @@ export function mulakatPaneliniBagla(
     limit = 25;
     ciz();
   });
+  elKonu?.addEventListener('change', () => {
+    limit = 25;
+    ciz();
+  });
+  const elUnvanSec = panel.querySelector<HTMLSelectElement>('[data-mul-unvan-sec]');
+  elUnvanSec?.addEventListener('change', () => location.assign(elUnvanSec.value));
+  panel.querySelector('[data-mul-uretici]')?.addEventListener('submit', (e) => e.preventDefault());
   elDaha?.addEventListener('click', () => {
     limit += 30;
     ciz();
@@ -405,13 +384,13 @@ export function mulakatPaneliniBagla(
     await yukle();
     const eslesen = eslesenKayitlar();
     if (!eslesen.length) {
-      if (elUreticiDurum) elUreticiDurum.textContent = '5 şıklı test oluşturmak için seçili filtrede soru bulunamadı.';
+      if (elUreticiDurum) elUreticiDurum.textContent = 'Bu seçimde soru yok. Konuyu ya da listedeki süzgeci değiştirin.';
       return;
     }
     const adet = Number(elAdet?.value ?? '20');
     if (elUreticiDurum) {
       const hedef = adet > 0 ? Math.min(adet, eslesen.length) : eslesen.length;
-      elUreticiDurum.textContent = `${hedef.toLocaleString('tr-TR')} soruluk 5 şıklı test başlatılıyor…`;
+      elUreticiDurum.textContent = `${hedef.toLocaleString('tr-TR')} soruluk test hazırlanıyor…`;
     }
     await secenek.testBaslat?.({
       ids: eslesen.map((x) => x.id),
@@ -422,7 +401,14 @@ export function mulakatPaneliniBagla(
   });
   elKitapBtn?.addEventListener('click', async () => {
     await yukle();
-    kitapOlustur();
+    elKitapBtn.disabled = true;
+    try {
+      await kitapOlustur();
+    } catch {
+      if (elUreticiDurum) elUreticiDurum.textContent = 'Kitap hazırlanamadı. Bağlantınızı kontrol edip yeniden deneyin.';
+    } finally {
+      elKitapBtn.disabled = false;
+    }
   });
   filtreler.forEach((b) => {
     b.addEventListener('click', () => {

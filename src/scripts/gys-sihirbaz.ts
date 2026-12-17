@@ -64,21 +64,21 @@ export function sihirbazKur(a: SihirbazAyar) {
       const altSayi = secilebilirCocuklar(d).length;
       const sec = yol[adim] === d.id;
       return `<button type="button" class="gys-secenek${sec ? ' is-secili' : ''}" aria-pressed="${sec}" data-sh-sec="${esc(d.id)}">
-        <span><strong>${esc(sadeAd(d.ad))}</strong><small>${altSayi ? `${altSayi} alt seçenek · ` : ''}${soruSayisi(d).toLocaleString('tr-TR')} benzersiz soru${d.sinavSoruSayisi ? ` · resmî sınav ${d.sinavSoruSayisi} soru${d.sinavSureDk ? `, ${d.sinavSureDk} dk` : ''}` : ''}</small></span>
+        <span><strong>${esc(sadeAd(d.ad))}</strong><small>${altSayi ? `${altSayi} alt seçenek, ` : ''}${soruSayisi(d).toLocaleString('tr-TR')} benzersiz soru${d.sinavSoruSayisi ? `, resmî sınav ${d.sinavSoruSayisi} soru${d.sinavSureDk ? `, ${d.sinavSureDk} dk` : ''}` : ''}</small></span>
         <span aria-hidden="true">${sec ? '✓' : '›'}</span></button>`;
     };
 
     const tamami =
       adim > 0 && !kelimeler.length
         ? `<button type="button" class="gys-secenek gys-secenek--tumu${tamamiSecili ? ' is-secili' : ''}" aria-pressed="${tamamiSecili}" data-sh-sec="${esc(ust.id)}" data-sh-tumu>
-            <span><strong>${esc(sadeAd(ust.ad))}: tamamı</strong><small>Bu seviyedeki bütün soruları birlikte çalış · ${soruSayisi(ust).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">${tamamiSecili ? '✓' : '›'}</span></button>`
+            <span><strong>${esc(sadeAd(ust.ad))}: tamamı</strong><small>Bu seviyedeki bütün soruları birlikte çalışın, ${soruSayisi(ust).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">${tamamiSecili ? '✓' : '›'}</span></button>`
         : '';
 
     const ozet = secili && (yaprak || tamamiSecili) ? yolBul(kok, secili.id).slice(1).map((d) => sadeAd(d.ad)).join(' › ') : '';
 
     ic.innerHTML = `
       <div class="gys-sihirbaz__ust">
-        <span class="gys-ust-etiket">SINAV SEÇİMİ · AŞAMA ${adim + 1}</span>
+        <span class="gys-ust-etiket">Sınav seçimi, ${adim + 1}. aşama</span>
         <button type="button" class="gys-metin-btn" data-sh-kapat>${kapatilabilir ? 'Kapat' : 'Sınav seçmeden göz at'}</button>
       </div>
       <h2 id="gys-sihirbaz-baslik">${esc(etiket)} seçin</h2>
@@ -94,19 +94,19 @@ export function sihirbazKur(a: SihirbazAyar) {
             ? `<p class="gys-ipucu">Bu adımda eşleşme yok; bütün katalogdaki sonuçlar:</p>${genel
                 .map(
                   (x) =>
-                    `<button type="button" class="gys-secenek" data-sh-git="${esc(x.d.id)}"><span><strong>${esc(sadeAd(x.d.ad))}</strong><small>${esc(x.yolMetni || 'Ana kategori')} · ${soruSayisi(x.d).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">›</span></button>`
+                    `<button type="button" class="gys-secenek" data-sh-git="${esc(x.d.id)}"><span><strong>${esc(sadeAd(x.d.ad))}</strong><small>${esc(x.yolMetni || 'Ana kategori')}, ${soruSayisi(x.d).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">›</span></button>`
                 )
                 .join('')}`
             : !gorunen.length
-              ? '<p class="gys-ipucu">Eşleşen seçenek yok. Daha kısa bir sözcük dene.</p>'
+              ? '<p class="gys-ipucu">Eşleşen seçenek yok. Daha kısa bir sözcük deneyin.</p>'
               : ''
         }
       </div>
       ${ozet ? `<div class="gys-sihirbaz__ozet" role="status">${esc(ozet)}</div>` : ''}
       <div class="gys-sihirbaz__alt">
-        <button type="button" class="btn btn--quiet" data-sh-onceki ${adim === 0 ? 'disabled' : ''}>← Geri</button>
+        <button type="button" class="btn btn--quiet" data-sh-onceki ${adim === 0 ? 'disabled' : ''}>Geri</button>
         ${adim > 0 ? '<button type="button" class="gys-metin-btn" data-sh-sifirla>Seçimi sıfırla</button>' : ''}
-        <button type="button" class="btn" data-sh-devam ${yol[adim] ? '' : 'disabled'}>${yaprak || tamamiSecili ? 'Seçimi tamamla' : 'Devam →'}</button>
+        <button type="button" class="btn" data-sh-devam ${yol[adim] ? '' : 'disabled'}>${yaprak || tamamiSecili ? 'Seçimi tamamla' : 'Devam'}</button>
       </div>`;
 
     const ara = ic.querySelector<HTMLInputElement>('[data-sh-ara]')!;

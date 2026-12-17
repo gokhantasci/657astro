@@ -80,8 +80,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await page.goto('/gys-app/');
     await page.evaluate(() => localStorage.clear());
     await page.reload();
-    await expect(page.locator('h1')).toHaveText('Çalışma alanım');
-    await expect(page.locator('[data-gys-secim-yol]')).toContainText('Adalet Bakanlığı 2025 PGM');
+    await expect(page.locator('h1')).toHaveText('Adalet Bakanlığı görevde yükselme sınavı');
     const ilkBaslik = await page.title();
 
     // Kurum → sınav türü → ünvan (sihirbaz)
@@ -94,7 +93,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
 
     // Bütün katalogda arama
-    await page.locator('[data-gys-secim-ac]').click();
+    await page.locator('[data-gys-secim-ac]').first().click();
     await secici.locator('[data-sh-ara]').fill('bilgi işlem');
     await expect(secici.locator('[data-sh-git], [data-sh-sec]').first()).toContainText('Bilgi İşlem');
     await page.keyboard.press('Escape');
@@ -104,9 +103,9 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     await page.reload();
     await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
-    await page.locator('[data-gys-bar-calisma]').click();
+    await page.locator('[data-gys-baslat-ana]').click();
     await expect(page.locator('[data-gys-sahne]')).toBeVisible();
-    await expect(page).toHaveTitle(/^Soru 1 \/ \d+ · .*Yazı İşleri Müdürü testi/);
+    await expect(page).toHaveTitle(/^Soru 1 \/ \d+, .*Yazı İşleri Müdürü testi/);
 
     await page.locator('[data-gys-siklar] .gys-sik').first().click();
     await expect(page.locator('[data-gys-aciklama]')).toBeVisible();
@@ -120,7 +119,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
 
     await page.locator('[data-gys-bitir]').click();
     // Şıklar rastgele karıştığından ilk şıkkın doğru olup olmadığı belli değil; yalnız cevaplanan sayı kesin.
-    await expect(page).toHaveTitle(/^Sonuç [01]\/1 · /);
+    await expect(page).toHaveTitle(/^Sonuç [01]\/1, /);
     await page.locator('[data-gys-ayarlara]').click();
     await expect(page).toHaveTitle(ilkBaslik);
     await expect(page).toHaveURL(/\/gys-app\/$/);
@@ -133,7 +132,7 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
     // Sınav sayfasında resmî soru sayısı (80) varsayılandır.
     await expect(page.locator('[data-gys-deneme-form] input:checked')).toHaveValue('80');
     await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
-    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('80 soruluk deneme kitapçığı · 100 dakika');
+    await expect(page.locator('[data-gys-belge-bilgi]')).toContainText('80 soruluk deneme kitapçığı, 100 dakika');
     expect(await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')).toContain('657.com.tr | GYS');
 
     await page.goto('/gys-app/?konu=657-dmk');
@@ -168,7 +167,7 @@ test.describe('gys.657.com.tr dizin sayfaları ve site haritası', () => {
 
     await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
     await expect(page.locator('h1')).toContainText('Yazı İşleri Müdürü');
-    await expect(page.locator('aside a[href$="/?secim=yazi-isleri-muduru&baslat=1"]')).toBeVisible();
+    await expect(page.locator('.gys-basla a[href$="/?secim=yazi-isleri-muduru&baslat=1"]')).toBeVisible();
 
     const harita = await (await request.get('/gys-app/sitemap.xml')).text();
     expect(harita).toContain('<loc>https://gys.657.com.tr/soru/t7201-01/</loc>');

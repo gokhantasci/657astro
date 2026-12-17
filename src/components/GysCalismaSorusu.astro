@@ -1,7 +1,9 @@
 ---
 import GysIcerik from './GysIcerik.astro';
+import GysSinavListesi from './GysSinavListesi.astro';
 import type { GysSoru } from '../lib/gys-motor';
 import { soruDuzMetin } from '../lib/gys-soru-bicim';
+import { aciklamaHtml, aciklamaMetni } from '../lib/gys-aciklama';
 import {
   SEVIYE_AD,
   bolumAd,
@@ -9,15 +11,12 @@ import {
   kanunKisa,
   kisalt,
   konuYolu,
-  sadeAd,
-  sinavYolu,
   soruDayanak,
   soruKonulari,
   soruMevzuatUrl,
   soruSinavlari,
   soruYolu,
   statikSoru,
-  kisaYol,
 } from '../lib/gys-yayin';
 
 const { soru, onceki, sonraki, sira, toplam, resmiYol } = Astro.props as {
@@ -42,7 +41,7 @@ const duzSoru = soruDuzMetin(soru.soru);
 const kisaBaslik = kisalt(duzSoru, 64);
 
 const title = `${kisaBaslik} | ${ders} GYS Sorusu`;
-const description = kisalt(`${duzSoru} Cevap: ${dogruSik.metin}. ${soru.aciklama}`, 158);
+const description = kisalt(`${duzSoru} Cevap: ${dogruSik.metin}. ${aciklamaMetni(soru.aciklama, dogruSik.harf).replace(/\s+/g, ' ')}`, 158);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -60,74 +59,75 @@ const jsonLd = [
         encodingFormat: 'text/plain',
         citation: { '@type': 'CreativeWork', name: dayanak, url: mevzuatUrl },
         suggestedAnswer: hazir.siklar.filter((s) => !s.dogru).map((s, i) => ({ '@type': 'Answer', position: i, text: s.metin })),
-        acceptedAnswer: { '@type': 'Answer', position: 0, text: dogruSik.metin, answerExplanation: { '@type': 'Comment', text: soru.aciklama } },
+        acceptedAnswer: { '@type': 'Answer', position: 0, text: dogruSik.metin, answerExplanation: { '@type': 'Comment', text: aciklamaMetni(soru.aciklama, dogruSik.harf) } },
       },
     ],
   },
 ];
 ---
-<GysIcerik title={title} description={description} path={soruYolu(soru.id)} h1={duzSoru} uzunBaslik giris={`${ders} · ${sira}. soru · ${SEVIYE_AD[soru.seviye] ?? soru.seviye}`} iz={[{ ad: 'Soru bankası', yol: '/sorular/' }, { ad: `${ders} ${sira}`, yol: soruYolu(soru.id) }]} jsonLd={jsonLd}>
-  <div class="gys-ikili">
-    <div style="display:grid;gap:var(--space-lg);min-width:0;">
-      <article class="gys-kart gys-kart__ic">
-        {resmiYol && (
-          <p data-gys-calisma-varyanti data-gys-varyant-surumu={soru.varyantSurumu}>
-            Çalışma varyantı · <a href={resmiYol}>Resmî arşiv kaydı</a>
-          </p>
+<GysIcerik title={title} description={description} path={soruYolu(soru.id)} h1={duzSoru} uzunBaslik giris={`${ders}, ${sira}. soru, ${SEVIYE_AD[soru.seviye] ?? soru.seviye}`} iz={[{ ad: 'Soru bankası', yol: '/sorular/' }, { ad: `${ders} ${sira}`, yol: soruYolu(soru.id) }]} jsonLd={jsonLd}>
+  <article class="gys-soru-sayfa" data-gys-statik-soru>
+    <ol class="gys-statik-siklar">
+      {hazir.siklar.map((s) => (
+        <li><button type="button" data-gys-statik-sik={s.dogru ? 'dogru' : 'yanlis'}><strong>{s.harf}</strong><span>{s.metin}</span></button></li>
+      ))}
+    </ol>
+    <details class="gys-cevap">
+      <summary><span class="gys-cevap__kapali">Cevabı ve açıklamayı göster</span><span class="gys-cevap__acik">Cevap ve açıklama</span></summary>
+      <div class="gys-cevap__ic">
+        <p class="gys-cevap__dogru" role="status" data-gys-statik-sonuc>Doğru cevap: {dogruSik.harf}) {dogruSik.metin}</p>
+        <div set:html={aciklamaHtml(soru.aciklama, dogruSik.harf)} />
+        {soru.dogru.length > 1 && (
+          <>
+            <p>Bu soru sınav ekranında değişen şıklarla sorulur. Doğru kabul edilen bütün cevaplar:</p>
+            <ul>{soru.dogru.map((d) => <li>{d}</li>)}</ul>
+          </>
         )}
-        {soru.kaynakTuru === 'cikmis-uyarlanmis' && <p>Kaynağına göre uyarlanmış çalışma sorusu</p>}
-        <ol class="gys-statik-siklar" style="margin-top:0;">
-          {hazir.siklar.map((s) => <li><strong>{s.harf}</strong><span>{s.metin}</span></li>)}
-        </ol>
-        <details class="gys-cevap">
-          <summary>Cevabı ve açıklamayı göster</summary>
-          <div class="gys-cevap__ic">
-            <p><strong>Doğru cevap: {dogruSik.harf}) {dogruSik.metin}</strong></p>
-            <p>{soru.aciklama}</p>
-            {soru.dogru.length > 1 && (
-              <>
-                <p>Bu soru sınav ekranında değişen şıklarla sorulur. Doğru kabul edilen bütün cevaplar:</p>
-                <ul>{soru.dogru.map((d) => <li>{d}</li>)}</ul>
-              </>
-            )}
-            <p>Dayanak: {dayanak} · <a href={mevzuatUrl} target="_blank" rel="noopener">{kaynakBaglantiAdi} ↗</a></p>
-          </div>
-        </details>
-        <div class="gys-baslat">
-          <a class="btn" href={`/?soru=${soru.id}`}>Bu soruyla test başlat</a>
-          <a class="btn btn--quiet" href={`/?ders=${soru.kanun}`}>{ders} testine geç</a>
-        </div>
-      </article>
-      <nav class="gys-onceki-sonraki" aria-label="Aynı dersteki diğer sorular">
-        {onceki ? <a href={soruYolu(onceki.id)}>← {kisalt(soruDuzMetin(onceki.soru), 70)}</a> : <span></span>}
-        {sonraki && <a href={soruYolu(sonraki.id)}>{kisalt(soruDuzMetin(sonraki.soru), 70)} →</a>}
-      </nav>
+        <p>Dayanak: {dayanak}, <a href={mevzuatUrl} target="_blank" rel="noopener">{kaynakBaglantiAdi}</a></p>
+      </div>
+    </details>
+    <div class="gys-soru-sayfa__eylem">
+      {sonraki && <a class="btn" href={soruYolu(sonraki.id)} rel="next">Sonraki soru</a>}
+      {onceki && <a class="btn btn--quiet" href={soruYolu(onceki.id)} rel="prev">Önceki soru</a>}
+      <a class="gys-metin-btn" href={`/?soru=${soru.id}`}>Bu soruyla test başlat</a>
+      <a class="gys-metin-btn" href={`/?ders=${soru.kanun}`}>{ders} testine geç</a>
     </div>
-    <aside class="gys-yan">
-      <section class="gys-kart gys-kart__ic">
-        <dl class="gys-olgular">
-          <div><dt>Ders</dt><dd>{kanunAd(soru.kanun)}</dd></div>
-          <div><dt>Bölüm</dt><dd>{bolumAd(soru.bolum)}</dd></div>
-          <div><dt>Zorluk</dt><dd>{SEVIYE_AD[soru.seviye] ?? soru.seviye}</dd></div>
-          <div><dt>Dersteki sırası</dt><dd class="num">{sira} / {toplam}</dd></div>
-        </dl>
-      </section>
-      {konular.length > 0 && (
-        <section class="gys-kart gys-kart__ic">
-          <div class="gys-kart__bas"><h2 style="font-size:var(--text-md);">Konular</h2></div>
-          <ul class="gys-bag-liste">
-            {konular.map((k) => <li><a href={konuYolu(k.id)}>{k.no}. {k.kisa}</a></li>)}
-          </ul>
-        </section>
+  </article>
+
+  <section class="gys-kagit" aria-labelledby="soru-bilgisi">
+    <h2 id="soru-bilgisi">Soru bilgisi</h2>
+    <dl class="gys-olgular gys-olgular--satir">
+      <div><dt>Ders</dt><dd>{kanunAd(soru.kanun)}</dd></div>
+      {bolumAd(soru.bolum) !== kanunAd(soru.kanun) && <div><dt>Bölüm</dt><dd>{bolumAd(soru.bolum)}</dd></div>}
+      {konular.length > 0 && <div><dt>{konular.length > 1 ? 'Konular' : 'Konu'}</dt><dd>{konular.map((k, i) => <>{i > 0 && ', '}<a href={konuYolu(k.id)}>{k.kisa}</a></>)}</dd></div>}
+      <div><dt>Zorluk</dt><dd>{SEVIYE_AD[soru.seviye] ?? soru.seviye}</dd></div>
+      <div><dt>Dersteki sırası</dt><dd class="num">{sira} / {toplam}</dd></div>
+      {(resmiYol || soru.kaynakTuru === 'cikmis-uyarlanmis') && (
+        <div data-gys-calisma-varyanti={resmiYol ? '' : undefined} data-gys-varyant-surumu={resmiYol ? soru.varyantSurumu : undefined}>
+          <dt>Kaynak</dt>
+          <dd>{soru.kaynakTuru === 'cikmis-uyarlanmis' && 'Kaynağına göre uyarlanmış çalışma sorusu'}{resmiYol && <>{soru.kaynakTuru === 'cikmis-uyarlanmis' ? ', ' : 'Çalışma varyantı, '}<a href={resmiYol}>Resmî arşiv kaydı</a></>}</dd>
+        </div>
       )}
-      {sinavlar.length > 0 && (
-        <section class="gys-kart gys-kart__ic">
-          <div class="gys-kart__bas"><h2 style="font-size:var(--text-md);">Çıkabileceği sınavlar</h2></div>
-          <ul class="gys-bag-liste">
-            {sinavlar.map((s) => <li><a href={sinavYolu(s.dugum.id)}>{sadeAd(s.dugum.ad)}</a><small>{kisaYol(s.yol)}</small></li>)}
-          </ul>
-        </section>
-      )}
-    </aside>
-  </div>
+    </dl>
+    <GysSinavListesi baslik="Çıkabileceği sınavlar" sinavlar={sinavlar} />
+  </section>
 </GysIcerik>
+
+<script>
+  // Şıkka dokunan adaya sonucu gösterir ve açıklamayı açar; betik çalışmazsa "Cevabı göster" aynı işi görür.
+  const kok = document.querySelector<HTMLElement>('[data-gys-statik-soru]');
+  const sonuc = kok?.querySelector<HTMLElement>('[data-gys-statik-sonuc]');
+  const dogruMetin = sonuc?.textContent ?? '';
+  kok?.addEventListener('click', (e) => {
+    const secilen = (e.target as Element).closest<HTMLButtonElement>('[data-gys-statik-sik]');
+    if (!secilen || !sonuc) return;
+    const dogru = secilen.dataset.gysStatikSik === 'dogru';
+    kok.querySelectorAll<HTMLButtonElement>('[data-gys-statik-sik]').forEach((b) => {
+      b.classList.toggle('is-dogru', b.dataset.gysStatikSik === 'dogru');
+      b.classList.toggle('is-yanlis', b === secilen && !dogru);
+      b.setAttribute('aria-pressed', String(b === secilen));
+    });
+    sonuc.textContent = dogru ? `Doğru bildiniz. ${dogruMetin}` : `Bu kez olmadı. ${dogruMetin}`;
+    kok.querySelector('details')!.open = true;
+  });
+</script>

@@ -18,8 +18,8 @@ import { ayarlar } from '../lib/settings';
 export interface SubdomainNavItem {
   href: string;
   label: string;
-  /** Mobil alt menüde kullanılan kısa simge (GYS). */
-  ikon?: string;
+  /** GYS bölümü: mürekkep rengi bu kimlikten gelir. */
+  bolum?: string;
 }
 
 interface Props {
@@ -32,8 +32,8 @@ interface Props {
   manifest: string;
   nav: SubdomainNavItem[];
   moreNav?: SubdomainNavItem[];
-  /** Mobil alt menü (GYS); odak ekranlarında gizlenir. */
-  altNav?: SubdomainNavItem[];
+  /** Sayfanın GYS bölümü; gövdeye `data-b` olarak yazılır. */
+  bolum?: string;
   jsonLd?: Record<string, unknown>[];
   keywords?: string[];
   noindex?: boolean;
@@ -49,7 +49,7 @@ const {
   manifest,
   nav,
   moreNav = [],
-  altNav = [],
+  bolum,
   jsonLd = [],
   keywords = [],
   noindex = false,
@@ -157,30 +157,41 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   )}
   <script is:inline>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});</script>
  </head>
- <body>
+ <body data-b={bolum}>
   <a class="skip" href="#icerik">İçeriğe geç</a>
+  {themeVariant === 'gys' ? (
+   <header class="gys-ust">
+    <div class="gys-ust__ic">
+     <a class="gys-ust__marka" href="/" aria-label="657 GYS ana sayfa"><b>657</b>GYS</a>
+     <nav class="gys-ustnav" aria-label="Uygulama menüsü">
+      {nav.map(item => <a href={item.href} data-b={item.bolum} data-gys-nav={item.href} aria-current={item.bolum === bolum ? (item.href === aktifYol ? 'page' : 'true') : undefined}><i aria-hidden="true"></i>{item.label}</a>)}
+     </nav>
+     <div class="gys-ust__sag">
+      <a class="gys-ust__dug gys-ust__ara" href="/sorular/#gys-soru-ara" aria-label="Sorularda ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><span>Ara</span></a>
+      <slot name="bar-eylem"/>
+      <button class="gys-ust__dug gys-ust__kisayol" type="button" data-gys-kisayol-btn aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)"><kbd aria-hidden="true">?</kbd></button>
+      <button class="gys-ust__dug" type="button" data-sub-tema-btn data-simge aria-label="Açık tema · Tema değiştir" title="Tema değiştir (Alt+T)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+     </div>
+    </div>
+   </header>
+  ) : (
   <header class="bar sub-bar">
    <div class="container bar__inner sub-bar__inner">
-    <a class="wordmark sub-brand" href="/" aria-label={themeVariant === 'gys' ? undefined : brand}>
+    <a class="wordmark sub-brand" href="/" aria-label={brand}>
      <span class="sub-brand__badge visually-hidden" aria-hidden="true">{brandTag}</span>
-     <span class="op-brand-mark">657<span class="op-brand-dot">.com.tr</span><small>{themeVariant === 'gys' ? 'gys' : 'onparmak'}</small></span>
+     <span class="op-brand-mark">657<span class="op-brand-dot">.com.tr</span><small>onparmak</small></span>
     </a>
     <div class="sub-bar__eylem">
      <slot name="bar-eylem"/>
      <a class="pill sub-ana-link" href="https://657.com.tr/" rel="noopener">657.com.tr ↗</a>
-     <button class="tema op-kisayol-btn" type="button" data-op-kisayol-btn={themeVariant === 'onparmak' ? '' : undefined} data-gys-kisayol-btn={themeVariant === 'gys' ? '' : undefined} aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)">⌨</button>
+     <button class="tema op-kisayol-btn" type="button" data-op-kisayol-btn aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)">⌨</button>
      <button class="tema" type="button" data-sub-tema-btn aria-label="Açık tema · Tema değiştir" title="Tema değiştir (Alt+T)">◐ Açık</button>
     </div>
    </div>
   </header>
+  )}
 
-  {themeVariant === 'gys' ? (
-   <div class="gys-ustnav">
-    <nav class="container gys-ustnav__ic" aria-label="Uygulama menüsü">
-     {nav.map(item => <a href={item.href} data-gys-nav={item.href} aria-current={navAktif(item.href) ? 'page' : undefined}>{item.label}</a>)}
-    </nav>
-   </div>
-  ) : (
+  {themeVariant === 'onparmak' && (
    <div class="op-tabnav">
     <div class="container">
      <nav class="op-tabnav__wrap" aria-label="Uygulama menüsü">
@@ -216,11 +227,9 @@ const socialImage = 'https://657.com.tr/paylasim.png';
    <slot/>
   </main>
 
-  {altNav.length > 0 && (
+  {themeVariant === 'gys' && (
    <nav class="gys-altnav" aria-label="Hızlı menü">
-    {altNav.map(item => (
-     <a href={item.href} data-gys-nav={item.href} aria-current={navAktif(item.href) ? 'page' : undefined}><b aria-hidden="true">{item.ikon}</b>{item.label}</a>
-    ))}
+    {nav.map(item => <a href={item.href} data-b={item.bolum} data-gys-nav={item.href} aria-current={item.bolum === bolum ? (item.href === aktifYol ? 'page' : 'true') : undefined}><i aria-hidden="true"></i>{item.label}</a>)}
    </nav>
   )}
 
@@ -281,17 +290,17 @@ const socialImage = 'https://657.com.tr/paylasim.png';
     <dialog id="gys-kisayol-modal" class="op-kisayol-modal" aria-labelledby="gys-kisayol-baslik">
      <div class="op-kisayol-modal__ust">
       <div>
-       <h2 id="gys-kisayol-baslik">Klavye Kısayolları</h2>
+       <h2 id="gys-kisayol-baslik">Klavye kısayolları</h2>
        <p>Test çözerken, kart kaydırırken veya sayfalar arasında gezerken hız kazanın.</p>
       </div>
       <button type="button" class="btn btn--quiet btn--kucuk" data-op-kisayol-kapat aria-label="Kapat">✕</button>
      </div>
      <div class="op-kisayol-modal__grid">
       <div class="op-kisayol-grup">
-       <h3>Test &amp; Kart Destesi</h3>
+       <h3>Test ve kart destesi</h3>
        <dl>
         <div><dt><kbd>A</kbd>–<kbd>E</kbd> / <kbd>1</kbd>–<kbd>5</kbd></dt><dd>Şık işaretle</dd></div>
-        <div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Sonraki / Önceki soru (Kartta: Sağa Bildim / Sola Tekrar)</dd></div>
+        <div><dt><kbd>→</kbd> / <kbd>←</kbd></dt><dd>Sonraki ya da önceki soru (kartta sağ: bildim, sol: tekrar)</dd></div>
         <div><dt><kbd>Boşluk</kbd></dt><dd>Kart destesinde kartı çevir (Ön / Arka)</dd></div>
         <div><dt><kbd>K</kbd></dt><dd>Soruyu kaydet / işaretle</dd></div>
         <div><dt><kbd>Z</kbd></dt><dd>Kart destesinde son kaydırmayı geri al</dd></div>
@@ -301,7 +310,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
        <h3>Site Geneli &amp; Tercihler</h3>
        <dl>
         <div><dt><kbd>Alt</kbd> + <kbd>T</kbd></dt><dd>Tema değiştir (Açık → Koyu → Nord)</dd></div>
-        <div><dt><kbd>Alt</kbd> + <kbd>1</kbd> … <kbd>6</kbd></dt><dd>Çalış, Sınavlar, Konular, Mülakat, Performans, Stüdyo</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>1</kbd> … <kbd>6</kbd></dt><dd>Çalış, Sınavlar, Konular, Kitapçık hazırla, Gelişimim, Soru stüdyosu</dd></div>
         <div><dt><kbd>?</kbd> veya <kbd>Alt</kbd> + <kbd>H</kbd></dt><dd>Bu kısayol rehberini aç / kapat</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>Açık pencereyi veya seçiciyi kapat</dd></div>
        </dl>
@@ -319,7 +328,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
     function guncelle(){
      var t=document.documentElement.dataset.theme||'light';
      var lbl=t==='nord'?'❄ Nord':(t==='dark'?'☀ Koyu':'◐ Açık');
-     if(btn){btn.textContent=lbl;btn.setAttribute('aria-label',lbl+' tema · Tema değiştir');}
+     if(btn){if(btn.dataset.simge===undefined)btn.textContent=lbl;btn.setAttribute('aria-label',lbl+' tema · Tema değiştir');}
      var mc=document.querySelector('meta[name="color-scheme"]');
      if(mc)mc.content=t==='light'?'light':'dark';
     }

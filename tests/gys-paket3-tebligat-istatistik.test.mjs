@@ -98,8 +98,8 @@ test('fnd_7f836510: isolated fixture 60 past + 5 current (4 correct) => yearly 5
   assert.equal(out.kategoriTumZamanlar.cozum, 65);
   assert.equal(out.kategoriTumZamanlar.dogru, 40);
   assert.equal(out.kategoriTumZamanlar.oran, 62);
-  assert.match(out.yillikMetni, /Kategori \(2026\): 5 çözüm · %80 doğru/);
-  assert.match(out.kategoriMetni, /Kategori tüm zamanlar: 65 çözüm · %62 doğru \(40\/65\)/);
+  assert.match(out.yillikMetni, /Kategori \(2026\): 5 çözüm, %80 doğru/);
+  assert.match(out.kategoriMetni, /Kategori tüm zamanlar: 65 çözüm, %62 doğru \(40\/65\)/);
   assert.match(out.platformMetni, /Tüm GYS platformu \(2026, TSİ\): Bu yıl 5 \(%80\).*Tüm zamanlar 65/);
   assert.equal(out.tutarsizPlatformToplami, false);
 

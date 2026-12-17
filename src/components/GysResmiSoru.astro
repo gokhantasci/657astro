@@ -11,14 +11,14 @@ interface Props {
 }
 
 const { soru, onceki, sonraki } = Astro.props;
-const baslik = `${soru.unvan} · ${soru.formlar[0].no}. soru`;
+const baslik = `${soru.unvan}, ${soru.formlar[0].no}. soru`;
 const pdfYolu = (url: string, sayfa?: number) => sayfa ? `${url}#page=${sayfa}` : url;
 ---
 <GysIcerik title={`${baslik} | Resmî GYS arşivi`} description="ÖDSGM kitapçığı, yayımlanan cevap anahtarı ve doğrulama durumu." path={soruYolu(soru.id)} h1={baslik} giris="Resmî kitapçık arşivi" iz={[{ ad: 'Resmî kitapçıklar', yol: '/sorular/#resmi-kitapciklar' }]}>
-  <article class="gys-kart gys-kart__ic" data-gys-resmi-kayit={soru.id}>
-    <dl class="gys-olgular">
+  <article class="gys-soru-sayfa gys-arsiv-soru" data-gys-resmi-kayit={soru.id}>
+    <dl class="gys-olgular gys-olgular--satir">
       <div><dt>Kurum</dt><dd>{soru.kurum} / MEB ÖDSGM</dd></div>
-      <div><dt>Sınav</dt><dd><time datetime={soru.tarih}>{soru.tarih.split('-').reverse().join('.')}</time> · {soru.tur} · {soru.grup}. grup</dd></div>
+      <div><dt>Sınav</dt><dd><time datetime={soru.tarih}>{soru.tarih.split('-').reverse().join('.')}</time>, {soru.tur}, {soru.grup}. grup</dd></div>
       <div><dt>Unvan</dt><dd>{soru.unvan}</dd></div>
     </dl>
     {soru.durum === 'iptal' ? (
@@ -33,8 +33,8 @@ const pdfYolu = (url: string, sayfa?: number) => sayfa ? `${url}#page=${sayfa}` 
     <h2>Kitapçıklar ve cevap anahtarı</h2>
     {soru.formlar.map((form) => (
       <section data-gys-arsiv-form={form.kitapcik}>
-        <h3>{form.kitapcik} kitapçığı · {form.no}. soru</h3>
-        <p><a href={pdfYolu(form.url, form.sayfa)}>Resmî PDF{form.sayfa ? ` · sayfa ${form.sayfa}` : ''}</a></p>
+        <h3>{form.kitapcik} kitapçığı, {form.no}. soru</h3>
+        <p><a href={pdfYolu(form.url, form.sayfa)}>Resmî PDF{form.sayfa ? `, sayfa ${form.sayfa}` : ''}</a></p>
         {form.siklar.length > 0 && (
           <ol class="gys-statik-siklar" role="list">
             {form.siklar.map((sik) => <li data-gys-sik-id={sik.id}><strong>{sik.harf}</strong><span>{sik.metin}</span></li>)}
@@ -49,8 +49,8 @@ const pdfYolu = (url: string, sayfa?: number) => sayfa ? `${url}#page=${sayfa}` 
   </article>
   {(onceki || sonraki) && (
     <nav class="gys-onceki-sonraki" aria-label="Bu gruptaki diğer arşiv soruları">
-      {onceki ? <a href={soruYolu(onceki.id)}>← {onceki.formlar[0].no}. arşiv sorusu</a> : <span></span>}
-      {sonraki && <a href={soruYolu(sonraki.id)}>{sonraki.formlar[0].no}. arşiv sorusu →</a>}
+      {onceki ? <a href={soruYolu(onceki.id)} rel="prev"><small>Önceki soru</small><span>{onceki.formlar[0].no}. arşiv sorusu</span></a> : <span></span>}
+      {sonraki && <a href={soruYolu(sonraki.id)} rel="next"><small>Sonraki soru</small><span>{sonraki.formlar[0].no}. arşiv sorusu</span></a>}
     </nav>
   )}
 </GysIcerik>

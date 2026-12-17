@@ -109,14 +109,14 @@ export function okumaKur(a: OkumaAyar) {
   }
 
   function kaynakSatiri(x: { mevzuatUrl?: string; surum?: string; kaynak?: string; madde?: string }) {
-    const parca = [x.madde || x.kaynak ? esc(x.madde || x.kaynak || '') : '', x.surum ? `Sürüm: ${esc(x.surum)}` : ''].filter(Boolean).join(' · ');
-    return `<p class="gys-okuma__kaynak">${parca}${x.mevzuatUrl ? `${parca ? ' · ' : ''}<a href="${esc(x.mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Resmî mevzuat metni ↗</a>` : ''}</p>`;
+    const parca = [x.madde || x.kaynak ? esc(x.madde || x.kaynak || '') : '', x.surum ? `Sürüm: ${esc(x.surum)}` : ''].filter(Boolean).join(', ');
+    return `<p class="gys-okuma__kaynak">${parca}${x.mevzuatUrl ? `${parca ? ', ' : ''}<a href="${esc(x.mevzuatUrl)}" target="_blank" rel="noopener noreferrer">Resmî mevzuat metni</a>` : ''}</p>`;
   }
 
   function govde(liste: ReturnType<typeof ogeler>): string {
     if (!liste.length) {
-      if (tur === 'kart' && yalnizListem) return '<p class="gys-ipucu">Tekrar listende kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsin.</p>';
-      if (tur === 'not' && yalnizListem) return '<p class="gys-ipucu">Kaydettiğin not yok.</p>';
+      if (tur === 'kart' && yalnizListem) return '<p class="gys-ipucu">Tekrar listenizde kart yok. Kart okurken “Tekrar listeme ekle” ile ekleyebilirsiniz.</p>';
+      if (tur === 'not' && yalnizListem) return '<p class="gys-ipucu">Kaydettiğiniz not yok.</p>';
       const mesaj = a.kapsamId() && !sorgu && !kanun
         ? 'Bu kategoriye henüz uygun içerik eklenmedi.'
         : 'Bu süzgeçle içerik bulunamadı.';
@@ -130,19 +130,19 @@ export function okumaKur(a: OkumaAyar) {
         .map((x, i) => `<li><button type="button" class="gys-metin-btn${i === idx ? ' is-aktif' : ''}" data-ok-git="${i}">${esc(x.baslik)}</button></li>`)
         .join('');
       const son = idx === liste.length - 1;
-      return `<details class="gys-icindekiler"><summary>İçindekiler · ${kitap.maddeler.length} bölüm</summary><ol>${icindekiler}</ol></details>
+      return `<details class="gys-icindekiler"><summary>İçindekiler (${kitap.maddeler.length} bölüm)</summary><ol>${icindekiler}</ol></details>
         <article class="gys-okuma__metin"><h1>${esc(m.baslik)}</h1>${m.ozet
           .split(/\n+/)
           .filter(Boolean)
           .map((p) => `<p>${esc(p)}</p>`)
           .join('')}</article>
-        ${son ? `<div class="gys-okuma__son"><p class="gys-ipucu">Özetin sonuna geldin.</p><button type="button" class="btn" data-ok-soru="${esc(kitap.kanun)}">Bu dersten soru çöz</button></div>` : ''}`;
+        ${son ? `<div class="gys-okuma__son"><p class="gys-ipucu">Özetin sonuna geldiniz.</p><button type="button" class="btn" data-ok-soru="${esc(kitap.kanun)}">Bu dersten soru çöz</button></div>` : ''}`;
     }
     if (tur === 'not') {
       const s = o as SureKaydi;
       const kayitli = a.notKayitli().has(s.id);
       return `<article class="gys-not">
-        <div class="gys-okuma__meta"><span class="gys-etiket">${esc(a.kanunKisa(s.kanun))}</span><button type="button" class="gys-metin-btn" data-ok-kaydet aria-pressed="${kayitli}">${kayitli ? 'Kaydedildi · Kaldır' : 'Notu kaydet'}</button></div>
+        <div class="gys-okuma__meta"><span class="gys-etiket">${esc(a.kanunKisa(s.kanun))}</span><button type="button" class="gys-metin-btn" data-ok-kaydet aria-pressed="${kayitli}">${kayitli ? 'Kaydı kaldır' : 'Notu kaydet'}</button></div>
         <h1>${esc(s.konu)}</h1>
         <p class="gys-not__sure"><strong class="num">${esc(s.sure)}</strong> ${esc(s.birim ?? '')}</p>
         <dl class="gys-not__dl">
@@ -167,7 +167,7 @@ export function okumaKur(a: OkumaAyar) {
     const gosterildi = acilanlar.has(idx);
     const tekrarda = a.kartTekrar().has(k.id);
     return `<article class="gys-hkart">
-      <div class="gys-okuma__meta"><span class="gys-etiket">${esc(a.kanunKisa(k.kanun))}</span><button type="button" class="gys-metin-btn" data-ok-tekrar aria-pressed="${tekrarda}">${tekrarda ? 'Tekrar listemde · Çıkar' : 'Tekrar listeme ekle'}</button></div>
+      <div class="gys-okuma__meta"><span class="gys-etiket">${esc(a.kanunKisa(k.kanun))}</span><button type="button" class="gys-metin-btn" data-ok-tekrar aria-pressed="${tekrarda}">${tekrarda ? 'Tekrar listesinden çıkar' : 'Tekrar listeme ekle'}</button></div>
       <h1>${esc(k.baslik)}</h1>
       ${
         gosterildi
@@ -194,15 +194,15 @@ export function okumaKur(a: OkumaAyar) {
     const liste_ = tur === 'kart' || tur === 'not' ? `<label class="gys-okuma__kutu"><input type="checkbox" data-ok-liste ${yalnizListem ? 'checked' : ''} /> <span>${tur === 'kart' ? 'Yalnız tekrar listem' : 'Yalnız kaydettiklerim'}</span></label>` : '';
     el.innerHTML = `
       <div class="gys-odak__ust">
-        <button type="button" class="gys-odak__cik" data-ok-cik>← Çık</button>
+        <button type="button" class="gys-odak__cik" data-ok-cik>Çık</button>
         <div class="gys-odak__baslik"><strong>${esc(baslik)}</strong><span class="num">${toplam ? `${idx + 1} / ${toplam}` : '0'}</span></div>
       </div>
       <div class="gys-ilerleme-ray" aria-hidden="true"><div class="gys-ilerleme-dolgu" style="width:${toplam ? ((idx + 1) / toplam) * 100 : 0}%"></div></div>
       ${kanunSec || ara || liste_ ? `<div class="gys-okuma__araclar">${kanunSec}${ara}${liste_}</div>` : ''}
       <div class="gys-odak__govde gys-okuma__govde">${govde(liste)}</div>
       <div class="gys-odak__alt">
-        <button type="button" class="btn btn--quiet" data-ok-onceki ${idx === 0 ? 'disabled' : ''}>← Önceki</button>
-        <button type="button" class="btn" data-ok-sonraki ${toplam ? '' : 'disabled'}>${idx >= toplam - 1 ? 'Bitir' : 'Sonraki →'}</button>
+        <button type="button" class="btn btn--quiet" data-ok-onceki ${idx === 0 ? 'disabled' : ''}>Önceki</button>
+        <button type="button" class="btn" data-ok-sonraki ${toplam ? '' : 'disabled'}>${idx >= toplam - 1 ? 'Bitir' : 'Sonraki'}</button>
       </div>`;
     const input = el.querySelector<HTMLInputElement>('[data-ok-ara]');
     input?.addEventListener('input', () => {

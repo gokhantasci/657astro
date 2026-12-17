@@ -81,7 +81,7 @@ test('elkoyma ve teknik takip süreleri, norm ve işlem bazında ayrı kayıtlar
 
 test('ÖSYM aday erişimi, açık kitapçık ve planlanan sonuç tarihi ayrı gösterilir', async ({ page }) => {
   await page.goto('/gys-app/performans/');
-  const duyuru = page.getByRole('complementary', { name: '2026-İcra · ÖSYM aday duyurusu' });
+  const duyuru = page.getByRole('complementary', { name: '2026-İcra ÖSYM aday duyurusu' });
   await expect(duyuru.locator('time').nth(0)).toHaveAttribute('datetime', '2026-12-15T23:59:00+03:00');
   await expect(duyuru.getByRole('link', { name: 'ÖSYM AİS' })).toHaveAttribute('href', 'https://ais.osym.gov.tr/IslemTakvimi');
   await expect(duyuru.locator('time').nth(1)).toHaveAttribute('datetime', '2026-12-25');

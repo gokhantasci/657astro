@@ -75,7 +75,7 @@ test('mevzuat kitabı: basım yazı tipi seçilir, hatırlanır ve kitap belgesi
   await expect(page.locator('[data-gys-kitap-font]')).toHaveValue('palatino');
 });
 
-test('deneme kitapçığı: ders başlığı ilk soruyla kalır ve sütuna sığan sorular bölünmez', async ({ page, browser }) => {
+test('deneme kitapçığı: ders başlığı ilk soruyla kalır ve sütuna sığan sorular bölünmez', async ({ page }) => {
   await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
   await page.locator('[data-gys-kaynak-ac]').click();
   await page.locator('[data-gys-deneme-ac]').click();
@@ -90,38 +90,23 @@ test('deneme kitapçığı: ders başlığı ilk soruyla kalır ve sütuna sığ
   await page.getByRole('button', { name: 'Kitapçığı oluştur', exact: true }).click();
   await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain('dk-soru');
   const html = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
-  // Yalnız ilk ders başlığı tüm genişliktedir; sonrakiler ilk sorunun içindedir (sayfa sonunda tek başına kalmaz).
+  // Her ders başlığı ilk sorusunun içindedir (sayfa sonunda tek başına kalmaz).
   const ayri = (html.match(/<h2 class="dk-ders">/g) ?? []).length;
   const icte = (html.match(/<div class="dk-soru"><h2 class="dk-ders">/g) ?? []).length;
-  expect(ayri - icte).toBe(1);
+  expect(ayri - icte).toBe(0);
   expect(icte).toBeGreaterThan(0);
   // Kapakta soru çözme karekodu ve yönlendirme metni.
   expect(html).toMatch(/<div class="dk-qr"><svg/);
   expect(html).toContain('Bu konulardan test çözmek için karekodu taratınız');
   expect(html).toContain('gys.657.com.tr/?secim=');
 
-  // Bir sütundan uzun soruların devamı sonraki sütunda kalabilir.
-  const sayfa = await browser.newPage({ viewport: { width: 900, height: 1100 } });
-  await sayfa.setContent(html);
-  await sayfa.addStyleTag({ content: 'main.dk-sorular{width:190mm;height:240mm;column-count:2;column-fill:auto;column-gap:12mm;}' });
-  const sutunaSigdigiHaldeBolunen = await sayfa.locator('.dk-sorular').evaluate((sayfalar) => {
-    const sutunYuksekligi = sayfalar.clientHeight;
-    return Array.from(sayfalar.querySelectorAll<HTMLElement>('.dk-soru')).flatMap((soru, sira) => {
-      const parcalar = Array.from(soru.getClientRects()).filter((parca) => parca.height > 0);
-      if (parcalar.length < 2) return [];
-      const olcum = soru.cloneNode(true) as HTMLElement;
-      Object.assign(olcum.style, {
-        position: 'absolute',
-        visibility: 'hidden',
-        width: `${parcalar[0].width}px`,
-      });
-      document.body.append(olcum);
-      const yukseklik = olcum.getBoundingClientRect().height;
-      olcum.remove();
-      return yukseklik <= sutunYuksekligi ? [sira + 1] : [];
-    });
-  });
-  expect(sutunaSigdigiHaldeBolunen).toEqual([]);
-  await expect(sayfa.locator('.dk-soru')).toHaveCount(80);
-  await sayfa.close();
+  // Önizlemedeki A4 sayfalarında hiçbir soru bölünmez, sütundan ya da sayfadan taşmaz.
+  const kitap = page.frameLocator('[data-gys-belge-onizleme]');
+  await expect(kitap.locator('.sayfa .dk-soru')).toHaveCount(80);
+  const tasan = await kitap.locator('.dk-soru').evaluateAll((sorular) => sorular.flatMap((soru, sira) => {
+    const s = soru.getBoundingClientRect();
+    const sayfa = soru.closest('.sayfa')!.getBoundingClientRect();
+    return soru.getClientRects().length === 1 && s.top >= sayfa.top && s.bottom <= sayfa.bottom && s.right <= sayfa.right ? [] : [sira + 1];
+  }));
+  expect(tasan).toEqual([]);
 });

@@ -55,7 +55,7 @@ for (const soru of gysResmiArsiv) {
     )}
     {oturumlar.map((oturum) => (
       <details class="gys-kitapcik-oturum" open={Boolean(kategori)} data-gys-kitapcik-oturum>
-        <summary><time datetime={oturum.tarih}>{tarihYaz(oturum.tarih)}</time> · {oturum.kurum}</summary>
+        <summary><time datetime={oturum.tarih}>{tarihYaz(oturum.tarih)}</time>, {oturum.kurum}</summary>
         {Object.entries(turler).map(([tur, baslik]) => {
           const gruplar = oturum.gruplar.filter((grup) => grup.tur === tur);
           return gruplar.length > 0 && (
@@ -71,15 +71,15 @@ for (const soru of gysResmiArsiv) {
                     tur, baslik, grup.grup ? `${grup.grup}. grup` : '', grup.ad,
                     ...(grup.kategoriler ?? []).map((id) => unvanAdlari.get(id) ?? ''),
                   ].join(' ') : undefined}>
-                    <span>{grup.grup && `${grup.grup}. Grup · `}{grup.ad}</span>
+                    <span>{grup.grup && `${grup.grup}. Grup, `}{grup.ad}</span>
                     <div class="gys-kitapcik-baglar">
                       {Object.entries(grup.dosyalar).map(([bicim, url]) => (
-                        <a href={url} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad} · ${dosyaAdi(bicim)}`}>
+                        <a href={url} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad}, ${dosyaAdi(bicim)}`}>
                           {dosyaAdi(bicim)}
                         </a>
                       ))}
                       {!kategori && grup.kategori && <a href={`${import.meta.env.DEV ? '/gys-app' : ''}${sinavYolu(grup.kategori)}#resmi-kitapciklar`}>Kategoriye git</a>}
-                      {arsivSoruYolu && <a href={arsivSoruYolu} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad} · Arşiv sorularını gör`}>Arşiv sorularını gör</a>}
+                      {arsivSoruYolu && <a href={arsivSoruYolu} aria-label={`${tarihYaz(oturum.tarih)} ${grup.ad}, Arşiv sorularını gör`}>Arşiv sorularını gör</a>}
                     </div>
                   </li>
                   );

@@ -21,6 +21,8 @@ export interface Tercihler {
   dersler: string[];
   /** Seçilen alt başlıklar (bölüm kimlikleri); bir dersten hiç seçilmemişse o dersin tamamı. */
   bolumler: string[];
+  /** Ana sayfadaki test cümlesinin konusu: konu düğümü kimliği, `mulakat` ya da boş (karışık). */
+  konu: string;
 }
 
 export interface DenemeOzeti {
@@ -150,13 +152,17 @@ export interface Depo {
   tercih: Tercihler;
   gunlukHedef: number;
   otomatikGecis: boolean;
+  /** Kullanıcının yazdığı sınav günü (YYYY-AA-GG); kalan gün ve günlük pay bununla hesaplanır. */
+  sinavTarihi?: string;
+  /** false ise cevaptan sonraki teşvik satırı gösterilmez. */
+  tesvik?: false;
   sinavlar: Record<string, SinavVerisi>;
   oturum: Oturum | null;
   okuma: OkumaDurumu;
   goc?: { kaynak: 'v1'; tarih: string; anahtar: string };
 }
 
-export const VARSAYILAN_TERCIH: Tercihler = { adet: '20', mod: 'klasik', seviye: '', kanun: '', dersler: [], bolumler: [] };
+export const VARSAYILAN_TERCIH: Tercihler = { adet: '20', mod: 'klasik', seviye: '', kanun: '', dersler: [], bolumler: [], konu: '' };
 
 export function bosSinavVerisi(): SinavVerisi {
   return { cozum: 0, dogru: 0, hatalar: {}, gecmis: {}, kayitli: [], gunluk: {}, denemeler: [], testler: {} };
@@ -206,6 +212,7 @@ export function tercihTemizle(v: unknown): Tercihler {
     // Eski tek ders tercihi çoklu seçime taşınır.
     dersler: Array.isArray(t.dersler) ? metinler(t.dersler) : typeof t.kanun === 'string' && t.kanun ? [t.kanun] : [],
     bolumler: metinler(t.bolumler),
+    konu: typeof t.konu === 'string' ? t.konu : '',
   };
 }
 
@@ -306,6 +313,8 @@ export function depoTemizle(ham: unknown, kokId: string, gecerliDugum: (id: stri
     tercih: tercihTemizle(d.tercih),
     gunlukHedef: sayi(d.gunlukHedef) > 0 && sayi(d.gunlukHedef) <= 1000 ? sayi(d.gunlukHedef) : VARSAYILAN_HEDEF,
     otomatikGecis: Boolean(d.otomatikGecis),
+    ...(typeof d.sinavTarihi === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.sinavTarihi) ? { sinavTarihi: d.sinavTarihi } : {}),
+    ...(d.tesvik === false ? { tesvik: false as const } : {}),
     sinavlar,
     oturum: Array.isArray(oturum.sorular) && oturum.sorular.length && typeof oturum.anahtar === 'string' ? (oturum as Oturum) : null,
     okuma: {

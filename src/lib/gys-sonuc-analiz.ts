@@ -188,8 +188,8 @@ export function sonucAnalizEt(
     const eksikMetni = eksikMetniOlustur(g.yanlis, g.bos);
     const maddeMetni = maddeler.slice(0, 4).join(', ');
     const mesaj = maddeler.length
-      ? `${g.kanunAd} → ${g.bolumAd} bölümünde ${eksikMetni} (${g.toplam} soruda). Özellikle ${maddeMetni} maddelerini gözden geçirip bu bölümün sorularını tekrar çöz.`
-      : `${g.kanunAd} → ${g.bolumAd} bölümünde ${eksikMetni} (${g.toplam} soruda). Önce bu bölümün konu özetini inceleyip ardından bölüm testini çöz.`;
+      ? `${g.kanunAd}, ${g.bolumAd} bölümünde ${eksikMetni} (${g.toplam} soruda). Özellikle ${maddeMetni} maddelerini gözden geçirip bu bölümün sorularını tekrar çözün.`
+      : `${g.kanunAd}, ${g.bolumAd} bölümünde ${eksikMetni} (${g.toplam} soruda). Önce bu bölümün konu özetini inceleyip ardından bölüm testini çözün.`;
 
     tavsiyeler.push({
       kanun: g.kanun,
@@ -217,17 +217,17 @@ export function sonucAnalizEt(
   const cevaplananSayisi = dogruSayisi + yanlisSayisi;
   let genelTavsiye = '';
   if (sorular.length === 0 || (cevaplananSayisi === 0 && bosSayisi === 0)) {
-    genelTavsiye = 'Değerlendirme ve tekrar tavsiyesi için en az bir soru cevaplamalısın.';
+    genelTavsiye = 'Değerlendirme ve tekrar tavsiyesi için en az bir soru cevaplamalısınız.';
   } else if (tavsiyeler.length === 0) {
     genelTavsiye =
-      'Cevaplanan bütün sorular doğru. Bu konulardaki hızını korumak için farklı bölümlerden karma test veya süreli deneme çözebilirsin.';
+      'Cevaplanan bütün sorular doğru. Bu konulardaki hızınızı korumak için farklı bölümlerden karma test veya süreli deneme çözebilirsiniz.';
   } else if (tavsiyeler.length === 1) {
     const ilk = tavsiyeler[0];
-    genelTavsiye = `Öncelikle ${ilk.kanunAd} (${ilk.bolumAd}) bölümünü tekrar etmen önerilir.`;
+    genelTavsiye = `Öncelikle ${ilk.kanunAd} (${ilk.bolumAd}) bölümünü tekrar etmeniz önerilir.`;
   } else {
     const ilk = tavsiyeler[0];
     const ikinci = tavsiyeler[1];
-    genelTavsiye = `Öncelikle ${ilk.kanunAd} (${ilk.bolumAd}) ve ${ikinci.kanunAd} (${ikinci.bolumAd}) bölümlerini tekrar etmen önerilir.`;
+    genelTavsiye = `Öncelikle ${ilk.kanunAd} (${ilk.bolumAd}) ve ${ikinci.kanunAd} (${ikinci.bolumAd}) bölümlerini tekrar etmeniz önerilir.`;
   }
 
   return {

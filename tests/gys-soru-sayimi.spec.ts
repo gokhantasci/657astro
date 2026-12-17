@@ -27,6 +27,7 @@ test('Yazı İşleri ve Tebligat kategorilerinde kök, seçenek birleşimleri ve
     const dugum = dugumBul(kok, id)!;
     const sorular = dugumSorulari(dugum, havuz);
     await page.goto(yol);
+    await page.locator('summary', { hasText: 'Soru ve çözüm istatistikleri' }).click();
     const istatistik = page.locator('[data-gys-kat-ist]');
     await expect(istatistik.locator('[data-gys-kok-adedi]')).toHaveText(format(new Set(sorular.map((soru) => soru.id)).size));
     await expect(istatistik.locator('[data-gys-klasik-kombinasyon]')).toHaveText(format(havuzMuhtemelSoruSayisi(sorular, 'klasik')));
@@ -36,8 +37,8 @@ test('Yazı İşleri ve Tebligat kategorilerinde kök, seçenek birleşimleri ve
   await page.goto(alan + 'yim-tebligat/');
   const alt = dugumBul(kok, 'yim-7201-kanun-yon')!;
   const altAdet = dugumSorulari(alt, havuz).length;
-  const kart = page.locator('.gys-kategori-bag').filter({ hasText: 'Tebligat Kanunu ve Uygulama Yönetmeliği' });
-  await expect(kart).toContainText(format(altAdet) + ' benzersiz soru');
+  const kart = page.locator('[data-gys-kategori="yim-7201-kanun-yon"]');
+  await expect(kart).toContainText('Havuzda ' + format(altAdet) + ' soru');
   await expect(kart).toContainText('Sınavda 3 soru');
 });
 

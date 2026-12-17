@@ -11,49 +11,37 @@ const { calismaYolu, soruVar, depoAnahtari } = Astro.props;
 // kayıtlı soru varsa görünür (kullanıcı kararı 02.12.2026). Durum tarayıcıdaki kayıttan okunur.
 const kosullu = new Set(['hata', 'kayitli']);
 const yontemler = [
-  { id: 'hizli', ikon: '10', ton: 'konu', ad: 'Hızlı 10 soru', aciklama: 'Karışık tekrar' },
-  { id: 'deneme', ikon: '◷', ton: 'deneme', ad: 'Süreli deneme', aciklama: 'Kategoriye özel' },
-  { id: 'sonsuz', ikon: '∞', ton: 'konu', ad: 'Sınırsız soru', aciklama: 'Kendi hızında' },
-  { id: 'hata', ikon: '↻', ton: 'hata', ad: 'Hatalarımı çöz', aciklama: 'Yanlışların' },
-  { id: 'kayitli', ikon: '▤', ton: 'deneme', ad: 'Kaydettiklerim', aciklama: 'Kayıtlı sorular' },
-  { id: 'yaris', ikon: '60', ton: 'kritik', ad: '60 saniye yarışı', aciklama: 'Soru başına 60 sn' },
+  { id: 'hizli', ad: 'Hızlı 10 soru', aciklama: 'Karışık kısa tekrar' },
+  { id: 'deneme', ad: 'Süreli deneme', aciklama: 'Süre işler, sonuç sonda görünür' },
+  { id: 'sonsuz', ad: 'Sınırsız soru', aciklama: 'Siz bitirene kadar sürer' },
+  { id: 'yaris', ad: '60 saniye yarışı', aciklama: 'Her soruya 60 saniye' },
+  { id: 'hata', ad: 'Hatalarınızı çözün', aciklama: 'Yanlış yaptığınız sorular' },
+  { id: 'kayitli', ad: 'Kaydettikleriniz', aciklama: 'İşaretlediğiniz sorular' },
 ];
 const okuma = [
-  { id: 'oku-kart', ikon: '▤', ton: 'konu', ad: 'Bilgi kartları', href: `${calismaYolu}&yontem=oku-kart` },
-  { id: 'oku-not', ikon: '≡', ton: 'konu', ad: 'Kısa notlar', href: `${calismaYolu}&yontem=oku-not` },
-  { id: 'oku-sifre', ikon: 'Aa', ton: 'konu', ad: 'Şifreler', href: `${calismaYolu}&yontem=oku-sifre` },
-  { id: 'oku-sorular', ikon: '⚖', ton: 'konu', ad: 'Soru bankası', href: '/sorular/' },
+  { ad: 'Bilgi kartları', aciklama: 'Ön yüzde soru, arkada cevap', href: `${calismaYolu}&yontem=oku-kart` },
+  { ad: 'Kısa notlar', aciklama: 'Konunun özeti', href: `${calismaYolu}&yontem=oku-not` },
+  { ad: 'Şifreler', aciklama: 'Akılda tutma ipuçları', href: `${calismaYolu}&yontem=oku-sifre` },
+  { ad: 'Soru bankası', aciklama: 'Bütün sorular ve cevapları', href: '/sorular/' },
 ];
 ---
-<div class="gys-kategori-yontemler">
-<section class="gys-kart gys-kategori-yontem" aria-labelledby="gys-yontem-baslik">
-  <div class="gys-cas-ph"><h2 id="gys-yontem-baslik">Çalışma yöntemleri</h2></div>
-  <div class="gys-kategori-yontem__body">
-  {soruVar ? (
-    <div class="gys-karolar" data-gys-yontem-depo={depoAnahtari}>
-      {yontemler.map(({ id, ikon, ton, ad, aciklama }) => (
-        <a class="gys-karo" href={`${calismaYolu}&yontem=${id}`} data-gys-kategori-yontem={id} hidden={kosullu.has(id)}>
-          <span class={`gys-ikon gys-ikon--${ton}`} aria-hidden="true">{ikon}</span>
-          <span><b>{ad}</b><small>{aciklama}</small></span>
-        </a>
-      ))}
-    </div>
-  ) : <p class="gys-ipucu">Bu kategoriye henüz soru eklenmedi.</p>}
-  </div>
-</section>
-<section class="gys-kart gys-kategori-yontem" aria-labelledby="gys-kategori-okuma-baslik">
-  <div class="gys-cas-ph"><h2 id="gys-kategori-okuma-baslik">Okuma ve tekrar</h2></div>
-  <div class="gys-kategori-yontem__body">
-  <div class="gys-karolar">
-    {okuma.map(({ ikon, ton, ad, href }) => (
-      <a class="gys-karo" href={href}>
-        <span class={`gys-ikon gys-ikon--${ton}`} aria-hidden="true">{ikon}</span>
-        <b>{ad}</b>
-      </a>
-    ))}
-  </div>
-  </div>
-</section>
+<div class="gys-yollar">
+  <section class="gys-kagit" aria-labelledby="gys-yontem-baslik">
+    <h2 id="gys-yontem-baslik">Çalışma yöntemleri</h2>
+    {soruVar ? (
+      <ul class="gys-yol-liste" data-gys-yontem-depo={depoAnahtari}>
+        {yontemler.map(({ id, ad, aciklama }) => (
+          <li><a href={`${calismaYolu}&yontem=${id}`} data-gys-kategori-yontem={id} hidden={kosullu.has(id)}><b>{ad}</b><small>{aciklama}</small></a></li>
+        ))}
+      </ul>
+    ) : <p class="gys-ipucu">Bu kategoriye henüz soru eklenmedi.</p>}
+  </section>
+  <section class="gys-kagit" aria-labelledby="gys-kategori-okuma-baslik">
+    <h2 id="gys-kategori-okuma-baslik">Okuma ve tekrar</h2>
+    <ul class="gys-yol-liste">
+      {okuma.map(({ ad, aciklama, href }) => <li><a href={href}><b>{ad}</b><small>{aciklama}</small></a></li>)}
+    </ul>
+  </section>
 </div>
 
 <script>
@@ -88,25 +76,3 @@ const okuma = [
     if (e.key === '657:gys:v2' || e.key === null) yontemleriGuncelle();
   });
 </script>
-
-<style>
-  .gys-kategori-yontem .gys-karo[hidden] { display: none; }
-  .gys-kategori-yontemler { display: grid; gap: var(--space-md); min-inline-size: 0; }
-  .gys-kategori-yontem { padding: 0; overflow: hidden; min-inline-size: 0; }
-  .gys-cas-ph { padding: 10px 14px; background: var(--gys-kart-soft); border-bottom: 1px solid var(--color-rule); }
-  .gys-cas-ph h2 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--color-accent-text); }
-  .gys-kategori-yontem__body { padding: 12px; }
-  .gys-kategori-yontem .gys-karo {
-    align-items: start;
-    flex-direction: column;
-    gap: 5px;
-    padding: 10px;
-    min-inline-size: 0;
-    height: 100%;
-  }
-  .gys-kategori-yontem .gys-karo b { white-space: nowrap; font-size: 13px; }
-    min-block-size: 76px;
-    overflow-wrap: anywhere;
-  }
-  .gys-kategori-yontem .gys-ikon { width: 24px; height: 24px; font-size: var(--text-xs); background: var(--gys-kart-soft) !important; color: var(--color-accent-text) !important; }
-</style>

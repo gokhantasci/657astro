@@ -3,6 +3,7 @@ import type { GysSoru } from '../lib/gys-motor';
 export function gysHavuzKur(surum: string, sorular: Map<string, GysSoru>) {
   const parcalar = new Map<string, Promise<GysSoru[]>>();
   let kimlikler: Promise<Record<string, string>> | undefined;
+  let bolumler: Promise<Record<string, string>> | undefined;
 
   async function al<T>(ad: string): Promise<T> {
     const r = await fetch(`/veri/gys-havuz/${encodeURIComponent(ad)}.json?v=${encodeURIComponent(surum)}`);
@@ -34,6 +35,14 @@ export function gysHavuzKur(surum: string, sorular: Map<string, GysSoru>) {
     });
   }
 
+  /** Soru kimliği → mevzuat bölümü (konu ilerlemesi için). */
+  function bolumDizini() {
+    return bolumler ??= al<Record<string, string>>('bolum').catch((hata) => {
+      bolumler = undefined;
+      throw hata;
+    });
+  }
+
   async function dersleriAl(dersler: string[]) {
     await Promise.all([...new Set(dersler)].map((ders) => parca(`ders-${ders}`)));
   }
@@ -59,5 +68,5 @@ export function gysHavuzKur(surum: string, sorular: Map<string, GysSoru>) {
     if (veri.surum !== surum) throw Error('Soru havuzu güncellendi.');
   }
 
-  return { dizin, dersleriAl, sorulariAl, etkinSurumuDogrula, baslangic };
+  return { dizin, bolumDizini, dersleriAl, sorulariAl, etkinSurumuDogrula, baslangic };
 }

@@ -20,7 +20,7 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
       <select id="gys-soru-ders"><option value="">Bütün dersler</option>{gruplar.map((g) => <option value={g.kanun}>{g.ad}</option>)}</select>
       <label for="gys-soru-kaynak">Soru türü</label>
       <select id="gys-soru-kaynak"><option value="">Bütün türler</option><option value="varyant">Çıkmış soru varyantı</option><option value="calisma">Hazırlık sorusu</option></select>
-      <small role="status" data-gys-soru-sonuc>{gysSorular.length} soru · Her dersten ilk {ILK_GOSTERIM} soru gösteriliyor.</small>
+      <small role="status" data-gys-soru-sonuc>{gysSorular.length} soru. Her dersten ilk {ILK_GOSTERIM} soru gösteriliyor.</small>
     </div>
     <ul class="gys-cipler" style="list-style:none;margin:var(--space-md) 0 0;padding:0;">
       {gruplar.map((g) => <li><a class="gys-cip" href={`#ders-${g.kanun}`}>{g.ad} <span class="num">{g.sorular.length}</span></a></li>)}
@@ -40,14 +40,14 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
     const kalan = g.sorular.length - ilk.length;
     return (
       <section class="gys-kart" id={`ders-${g.kanun}`} aria-labelledby={`dh-${g.kanun}`} data-gys-soru-grup={g.kanun}>
-        <h2 class="gys-grup-baslik" id={`dh-${g.kanun}`}>{g.ad} <small>· {g.sorular.length} soru · <a href={`/?ders=${g.kanun}`}>bu dersten test çöz</a></small></h2>
+        <h2 class="gys-grup-baslik" id={`dh-${g.kanun}`}>{g.ad} <small>{g.sorular.length} soru, <a href={`/?ders=${g.kanun}`}>bu dersten test çöz</a></small></h2>
         <ol class="gys-dizin" data-gys-grup-liste={g.kanun}>
           {ilk.map((s, i) => (
             <li>
               <span class="gys-dizin__no num">{i + 1}</span>
               <span class="gys-dizin__ad">
                 <a href={soruYolu(s.id)}>{kisalt(temiz(s.soru), 200)}</a>
-                <small>{soruDayanak(s)} · {SEVIYE_AD[s.seviye] ?? s.seviye}</small>
+                <small>{soruDayanak(s)}, {SEVIYE_AD[s.seviye] ?? s.seviye}</small>
               </span>
               <span></span>
             </li>
@@ -56,7 +56,7 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
         {kalan > 0 && (
           <div style="padding:12px 16px;border-top:1px solid var(--color-rule);display:flex;justify-content:center;">
             <button type="button" class="btn btn--quiet btn--kucuk" data-gys-daha-fazla={g.kanun} data-gys-yuklenen={ilk.length}>
-              Daha fazla göster (+50 / {kalan} kaldı)
+              {Math.min(50, kalan)} soru daha göster ({kalan} kaldı)
             </button>
           </div>
         )}
@@ -89,7 +89,7 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
 
     const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const satirHtml = ([id, metin, alt]: IndeksSoru, no: number, ders?: string) =>
-      `<li><span class="gys-dizin__no num">${no}</span><span class="gys-dizin__ad"><a href="/soru/${encodeURIComponent(id)}/">${esc(metin.length > 200 ? `${metin.slice(0, 200)}…` : metin)}</a><small>${ders ? `${esc(ders)} · ` : ''}${esc(alt)}</small></span><span></span></li>`;
+      `<li><span class="gys-dizin__no num">${no}</span><span class="gys-dizin__ad"><a href="/soru/${encodeURIComponent(id)}/">${esc(metin.length > 200 ? `${metin.slice(0, 200)}…` : metin)}</a><small>${ders ? `${esc(ders)}, ` : ''}${esc(alt)}</small></span><span></span></li>`;
 
     async function indeksAl(id: string, signal?: AbortSignal) {
       if (dizinler.has(id)) return dizinler.get(id)!;
@@ -129,7 +129,7 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
         aramaKutu.hidden = true;
         aramaListe.replaceChildren();
         grupBolumleri.forEach((g) => { g.hidden = false; });
-        sonuc.textContent = `${kutu!.dataset.toplam} soru · Her dersten ilk 15 soru gösteriliyor.`;
+        sonuc.textContent = `${kutu!.dataset.toplam} soru. Her dersten ilk 15 soru gösteriliyor.`;
         aramaKutu.removeAttribute('aria-busy');
         aramaListe.inert = false;
         durumYaz();
@@ -157,7 +157,7 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
         sayfaNo.textContent = `${sayfa} / ${toplamSayfa}`;
         onceki.disabled = sayfa <= 1;
         sonraki.disabled = sayfa >= toplamSayfa;
-        sonuc.textContent = eslesen.length ? `${eslesen.length} soru bulundu · Sayfa ${sayfa} / ${toplamSayfa}` : 'Filtrelere uyan soru bulunamadı.';
+        sonuc.textContent = eslesen.length ? `${eslesen.length} soru bulundu, sayfa ${sayfa} / ${toplamSayfa}` : 'Filtrelere uyan soru bulunamadı.';
         durumYaz();
       } catch {
         if (!controller.signal.aborted) {
@@ -208,9 +208,9 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
         btn.dataset.gysYuklenen = String(bitis);
         const kalan = grup.sorular.length - bitis;
         if (kalan <= 0) btn.parentElement?.remove();
-        else btn.textContent = `Daha fazla göster (+${Math.min(50, kalan)} / ${kalan} kaldı)`;
+        else btn.textContent = `${Math.min(50, kalan)} soru daha göster (${kalan} kaldı)`;
         } catch {
-          btn.textContent = 'Yüklenemedi · Tekrar dene';
+          btn.textContent = 'Yüklenemedi, tekrar dene';
         } finally {
           btn.disabled = false;
         }

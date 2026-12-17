@@ -151,8 +151,8 @@ function kisiselCiz(kok: HTMLElement, soruIds: readonly string[], durum: YerelDu
   }
   if (elDetay) {
     if (ozet.kCozum > 0) {
-      const hataNotu = ozet.kBekleyenHata > 0 ? ` · ${fmt(ozet.kBekleyenHata)} bekleyen hata` : '';
-      elDetay.textContent = `${fmt(ozet.kBenzersiz)} / ${fmt(soruIds.length)} soru (%${ozet.kKapsam}) · ${fmt(ozet.kDogru)}D / ${fmt(ozet.kYanlis)}Y${hataNotu}`;
+      const hataNotu = ozet.kBekleyenHata > 0 ? `, ${fmt(ozet.kBekleyenHata)} bekleyen hata` : '';
+      elDetay.textContent = `${fmt(ozet.kBenzersiz)} / ${fmt(soruIds.length)} soru (%${ozet.kKapsam}), ${fmt(ozet.kDogru)}D / ${fmt(ozet.kYanlis)}Y${hataNotu}`;
     } else {
       elDetay.textContent = 'Bu tarayıcıda bu kategoriden henüz soru çözülmedi.';
     }
@@ -174,15 +174,19 @@ function altKartlariCiz(durum: YerelDurum, genelSorular?: Record<string, Toplulu
     }
 
     const ozet = kategoriOzetiHesapla(ids, durum, genelSorular);
+    // Satırdaki baloncuklar, havuzda çözülen soru oranı kadar soldan sağa dolar.
+    const baloncuklar = [...(el.closest('a')?.querySelectorAll<HTMLElement>('.gys-bal') ?? [])];
+    const dolu = Math.min(1, ozet.kCozum / ids.length) * baloncuklar.length;
+    baloncuklar.forEach((b, i) => b.style.setProperty('--d', Math.max(0, Math.min(1, dolu - i)).toFixed(2)));
     const parcalar: string[] = [];
     if (ozet.kCozum > 0) {
-      parcalar.push(`Sen: ${fmt(ozet.kCozum)} çözüm · %${ozet.kOran}`);
+      parcalar.push(`Siz: ${fmt(ozet.kCozum)} çözüm, %${ozet.kOran}`);
     }
     if (genelSorular && ozet.tCozum > 0) {
-      parcalar.push(`Topluluk: ${fmt(ozet.tCozum)} çözüm · %${ozet.tOran}`);
+      parcalar.push(`Topluluk: ${fmt(ozet.tCozum)} çözüm, %${ozet.tOran}`);
     }
     if (parcalar.length > 0) {
-      el.textContent = parcalar.join(' · ');
+      el.textContent = parcalar.join(', ');
       el.hidden = false;
     } else {
       el.textContent = '';

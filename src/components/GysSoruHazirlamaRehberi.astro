@@ -17,7 +17,7 @@ for (const { soru } of cikmisSorular) {
     <p class="gys-ipucu">2023 ve 2025’ten sistemde kayıtlı {cikmisSorular.length} soru incelendi. Bir soru birden fazla kalıba girebilir.</p>
     <label for="gys-yazim-kalip">Kalıp seç</label>
     <select id="gys-yazim-kalip">
-      {soruKaliplari.map(({ id, ad }) => <option value={id}>{ad} · {sayilar.get(id) ?? 0} soru</option>)}
+      {soruKaliplari.map(({ id, ad }) => <option value={id}>{ad}, {sayilar.get(id) ?? 0} soru</option>)}
     </select>
     {soruKaliplari.map(({ id, ipucu, ornek }) => (
       <div class="gys-rehber-ornek" data-gys-ornek={id} hidden={id !== 'dogrudan'}>
@@ -68,7 +68,7 @@ for (const { soru } of cikmisSorular) {
       if (d[0]) secenekler.splice(2, 0, d[0]);
       const turler = soruKaliplariniBelirle(soru.value);
       etiket.textContent = soru.value.trim()
-        ? soruKaliplari.filter(({ id }) => turler.includes(id)).map(({ ad }) => ad).join(' · ')
+        ? soruKaliplari.filter(({ id }) => turler.includes(id)).map(({ ad }) => ad).join(', ')
         : 'Önizlemek için soru metnini yazın.';
       kok.innerHTML = soruMetniHtml(soru.value);
       liste(siklar, secenekler);

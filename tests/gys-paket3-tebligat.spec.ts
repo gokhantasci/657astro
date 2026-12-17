@@ -68,8 +68,8 @@ test.describe('Paket 3: Tebligat kitapçığı, kartlar, süreler ve topluluk is
 
     const resp = await page.goto('/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/');
     expect(resp?.status()).toBe(200);
-    await expect(page.locator('[data-gki-t-yil]')).toContainText('Kategori (2026): 5 çözüm · %80 doğru');
-    await expect(page.locator('[data-gki-t-kategori]')).toContainText('Kategori tüm zamanlar: 65 çözüm · %62 doğru (40/65)');
+    await expect(page.locator('[data-gki-t-yil]')).toContainText('Kategori (2026): 5 çözüm, %80 doğru');
+    await expect(page.locator('[data-gki-t-kategori]')).toContainText('Kategori tüm zamanlar: 65 çözüm, %62 doğru (40/65)');
     await expect(page.locator('[data-gki-t-donem]')).toContainText('Tüm GYS platformu (2026, TSİ)');
     await expect(page.locator('[data-gki-t-donem]')).toContainText('Tüm zamanlar 65');
 

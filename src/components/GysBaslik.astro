@@ -1,0 +1,21 @@
+---
+// Düz baskı başlık: bölümün mürekkebiyle basılan zemin, bölüm sayfaları şeridi ve sayfa başlığı.
+import { gysBolumler, type GysBolumId } from '../lib/gys-yayin';
+
+interface Props {
+  bolum: GysBolumId;
+  /** Şeritte işaretlenen sayfa. */
+  aktif?: string;
+  class?: string;
+}
+const { bolum, aktif, class: sinif } = Astro.props;
+const { ad, sayfalar } = gysBolumler.find((b) => b.id === bolum)!;
+---
+<header class:list={['gys-sel', sinif]}>
+  {sayfalar.length > 1 && (
+    <nav class="gys-altmenu" aria-label={`${ad} sayfaları`}>
+      {sayfalar.map((s) => <a href={s.href} data-gys-nav={s.href} aria-current={s.href === aktif ? 'page' : undefined}>{s.ad}</a>)}
+    </nav>
+  )}
+  <slot />
+</header>

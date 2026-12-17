@@ -82,7 +82,7 @@ export function toplulukHtml(
   yedek: GenelOran | undefined,
   kisisel: { cozum: number; dogru: number; yanlis: number } | undefined
 ): string {
-  const kisiselMetin = kisisel && kisisel.cozum ? `Sen bu soruyu ${kisisel.cozum} kez cevapladın: ${kisisel.dogru} doğru, ${kisisel.yanlis} yanlış.` : '';
+  const kisiselMetin = kisisel && kisisel.cozum ? `Bu soruyu ${kisisel.cozum} kez cevapladınız: ${kisisel.dogru} doğru, ${kisisel.yanlis} yanlış.` : '';
   if (d && d.ilkCevap > 0) {
     const yuzde = Math.round((d.dogru / d.ilkCevap) * 100);
     const zorluk = toplulukZorlugu(d.ilkCevap, d.dogru);
@@ -90,16 +90,16 @@ export function toplulukHtml(
       .map((s) => {
         const k = d.siklar[sikKimligi(s.metin)];
         const o = k && k.gosterim ? Math.round((k.secim / k.gosterim) * 100) : null;
-        return `<div class="gys-dagilim__satir${s.dogru ? ' is-dogru' : ''}"><span>${s.harf}${s.dogru ? ' · doğru şık' : ''}</span><b class="num">${o === null ? '—' : `%${o}`}</b><i style="width:${o ?? 0}%"></i></div>`;
+        return `<div class="gys-dagilim__satir${s.dogru ? ' is-dogru' : ''}"><span>${s.harf}${s.dogru ? ' (doğru şık)' : ''}</span><b class="num">${o === null ? '—' : `%${o}`}</b><i style="width:${o ?? 0}%"></i></div>`;
       })
       .join('');
-    return `<details class="gys-topluluk"><summary><b>Topluluk doğru oranı: %${yuzde}</b> · ${d.ilkCevap.toLocaleString('tr-TR')} ilk cevap${zorluk ? ` · ${zorluk}` : ''}</summary>
+    return `<details class="gys-topluluk"><summary><b>Topluluk doğru oranı: %${yuzde}</b>, ${d.ilkCevap.toLocaleString('tr-TR')} ilk cevap${zorluk ? `, ${zorluk}` : ''}</summary>
       <div class="gys-dagilim">${satirlar}</div>
       <p class="gys-topluluk__not">Her tarayıcının bu soruya verdiği ilk cevap sayılır; sayı kişi sayısı değildir. Şıklar her gösterimde yeniden seçildiğinden oran, o şıkkın gösterildiği cevaplar içinde seçilme oranıdır.${kisiselMetin ? ` ${esc(kisiselMetin)}` : ''}</p>
     </details>`;
   }
   if (yedek && yedek.cozum > 0) {
-    return `<details class="gys-topluluk"><summary><b>Topluluk doğru oranı: %${Math.round((yedek.dogru / yedek.cozum) * 100)}</b> · ${yedek.cozum.toLocaleString('tr-TR')} cevap</summary>
+    return `<details class="gys-topluluk"><summary><b>Topluluk doğru oranı: %${Math.round((yedek.dogru / yedek.cozum) * 100)}</b>, ${yedek.cozum.toLocaleString('tr-TR')} cevap</summary>
       <p class="gys-topluluk__not">Bütün cevaplar sayılır (tekrar cevaplar dahil). Şık dağılımı yeterli veri oluşunca görünür.${kisiselMetin ? ` ${esc(kisiselMetin)}` : ''}</p></details>`;
   }
   return kisiselMetin ? `<p class="gys-topluluk__not">${esc(kisiselMetin)}</p>` : '';

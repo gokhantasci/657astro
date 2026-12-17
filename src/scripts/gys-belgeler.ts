@@ -13,6 +13,8 @@ import {
   type MevzuatKaydi,
   type SureKaydi,
 } from '../lib/gys-belge-uretici';
+import { bugunTarih, htmlYazdir, qrSvgUret } from './gys-belge-ortak';
+import { kitapHtml, kitapMi as sayfaliMi, kitapOnizle } from './gys-kitap-sayfa';
 import { karistir, kitapcikOlustur, resmiDenemeyeUygun, resmiDenemePlani, soruyuHazirla, type GysAgacDugum, type GysMevzuatKapsami, type GysSoru, type GysUnvan } from '../lib/gys-motor';
 
 interface BelgeVeriPaketi {
@@ -29,47 +31,12 @@ interface BelgeVeriPaketi {
   dersler: { kanun: string; ad: string }[];
 }
 
-/** Soru çözme adresini QR koda çevirir (bwip-js yalnız kitap açılırken yüklenir; adres yoksa ya da üretilemezse kapakta barkod yer almaz). */
-const qrOnbellek = new Map<string, string>();
-async function qrSvgUret(adres?: string): Promise<string | undefined> {
-  if (!adres) return undefined;
-  const var_ = qrOnbellek.get(adres);
-  if (var_) return var_;
-  try {
-    const bwipjs = (await import('@bwip-js/browser')).default;
-    const svg = bwipjs.toSVG({ bcid: 'qrcode', text: adres, scale: 4, eclevel: 'M', paddingwidth: 2, paddingheight: 2 } as Parameters<typeof bwipjs.toSVG>[0]);
-    qrOnbellek.set(adres, svg);
-    return svg;
-  } catch {
-    return undefined;
-  }
-}
-
 const esc = (s: string) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-
-function htmlYazdir(html: string) {
-  if (!html) return;
-  const w = window.open('', '_blank', 'width=960,height=800');
-  if (!w) return;
-  w.document.open();
-  w.document.write(html);
-  w.document.close();
-  w.focus();
-  setTimeout(() => w.print(), 250);
-}
-
-function bugunTarih(): string {
-  try {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
-  } catch {
-    return new Date().toISOString().slice(0, 10);
-  }
-}
 
 function veriTabaniKoku(): string {
   return location.hostname === 'gys.657.com.tr' ? 'https://657.com.tr/dosyalar/' : '/dosyalar/';
@@ -212,7 +179,7 @@ export function kategoriAraclariniBagla() {
       belgeGoster(
         mevzuatKitapcikHtml(suzulen, baglam(qrSvg)),
         `657-gys-mevzuat-${aktifId}.html`,
-        `${aktifAd}: ${suzulen.length} mevzuat · ${toplamMadde.toLocaleString('tr-TR')} ${mevzuatKapsami ? 'kapsam içi madde' : 'madde tam metni'} · ${kitapBoyutPt} pt`,
+        `${aktifAd}: ${suzulen.length} mevzuat, ${toplamMadde.toLocaleString('tr-TR')} ${mevzuatKapsami ? 'kapsam içi madde' : 'madde tam metni'}, ${kitapBoyutPt} pt`,
         true
       );
     }
@@ -254,7 +221,7 @@ export function kategoriAraclariniBagla() {
             <strong>${esc(k.baslik)}</strong>
             <div class="gys-hatirlatma-ipucu">${esc(k.ipucu)}</div>
             <p>${esc(k.acilim)}</p>
-            <small>${esc(k.sinir)} · <em>${esc(k.kaynak)}</em></small>
+            <small>${esc(k.sinir)}, <em>${esc(k.kaynak)}</em></small>
           </article>`
         )
         .join('');
@@ -273,9 +240,12 @@ export function kategoriAraclariniBagla() {
       if (!kitapMi) kitapTamListe = null;
       if (elKitapAyar) elKitapAyar.hidden = !kitapMi;
       if (elSonucBilgi) elSonucBilgi.textContent = bilgiMetni;
-      if (elOnizleme) elOnizleme.srcdoc = html;
+      if (elSonucKutu) elSonucKutu.hidden = false;
+      if (elOnizleme) {
+        if (sayfaliMi(html)) void kitapOnizle(elOnizleme, html);
+        else elOnizleme.srcdoc = html;
+      }
       if (elSonucKutu) {
-        elSonucKutu.hidden = false;
         elSonucKutu.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
@@ -439,7 +409,7 @@ export function kategoriAraclariniBagla() {
       const havuz = [...new Map(kategoriHavuzu.filter((s) => !s.pasif && resmiDenemeyeUygun(s)).map((s) => [s.id, s])).values()];
       gonder.disabled = false;
       if (!havuz.length) {
-        durumGoster(kategoriHavuzu.length ? 'Bu kitapçığın sınav planına uygun soru havuzu boş.' : 'Bu kategorinin soru havuzu yüklenemedi. Bağlantını kontrol edip yeniden dene.');
+        durumGoster(kategoriHavuzu.length ? 'Bu kitapçığın sınav planına uygun soru havuzu boş.' : 'Bu kategorinin soru havuzu yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.');
         return;
       }
       const adet = Math.min(istenen, havuz.length);
@@ -475,11 +445,11 @@ export function kategoriAraclariniBagla() {
       belgeGoster(
         html,
         `657-gys-deneme-kitapcigi-${aktifId}-${sorular.length}.html`,
-        `${aktifAd}: ${sorular.length} soruluk deneme kitapçığı · ${sureDk} dakika${bilgi ? `. ${bilgi}` : ''}`
+        `${aktifAd}: ${sorular.length} soruluk deneme kitapçığı, ${sureDk} dakika${bilgi ? `. ${bilgi}` : ''}`
       );
     });
 
-    btnYazdir?.addEventListener('click', () => htmlYazdir(sonHtml));
+    btnYazdir?.addEventListener('click', () => htmlYazdir(elOnizleme && sayfaliMi(sonHtml) ? kitapHtml(elOnizleme) : sonHtml));
 
     btnIndir?.addEventListener('click', async () => {
       if (!sonHtml || btnIndir.disabled) return;
@@ -489,8 +459,9 @@ export function kategoriAraclariniBagla() {
       durumGoster('PDF hazırlanıyor…');
       try {
         if (!pdfAdres) {
-          const { gysPdfOlustur } = await import('../lib/gys-belge-pdf');
-          const blob = await gysPdfOlustur(html, bugunTarih(), pdfBoyut);
+          const blob = elOnizleme && sayfaliMi(html)
+            ? await (await import('./gys-kitap-pdf')).kitapPdfOlustur(elOnizleme.contentDocument!)
+            : await (await import('../lib/gys-belge-pdf')).gysPdfOlustur(html, bugunTarih(), pdfBoyut);
           if (html !== sonHtml) return;
           pdfAdres = URL.createObjectURL(blob);
         }
