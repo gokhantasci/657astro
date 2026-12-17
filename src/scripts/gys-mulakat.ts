@@ -284,6 +284,8 @@ export function mulakatPaneliniBagla(
     </section>`;
     const cerceve = elKartAlan.querySelector('iframe')!;
     const ozet = await kitapOnizle(cerceve, html);
+    // Bu sırada yeni bir önizleme istendiyse eski sonuç yazılmaz.
+    if (!ozet) return;
     elKartAlan.querySelector('[data-mul-kitap-bilgi]')!.textContent = `${aktifUnvanAd || 'Bütün unvanlar'}, ${secim.length.toLocaleString('tr-TR')} soru ve cevabı, ${ozet.sayfa.toLocaleString('tr-TR')} sayfa.`;
     if (elUreticiDurum) elUreticiDurum.textContent = '';
     const baslik = elKartAlan.querySelector<HTMLElement>('#mul-kitap-baslik')!;
