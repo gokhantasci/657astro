@@ -50,6 +50,11 @@
     document.head.append(stylesheet);
   }
 
+  function hasOpenOverlay() {
+    return Array.from(document.querySelectorAll('[data-cerez]:not([hidden]), dialog[open], [aria-modal="true"]:not([hidden])'))
+      .some(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+  }
+
   function attempt() {
     if (document.querySelector('[data-instagram657]')) return true;
     try {
@@ -59,7 +64,7 @@
         now - Number(localStorage.getItem(item.key) || (item.legacy && localStorage.getItem(item.legacy)) || 0) >= week * 1000);
       if (!channel) return true;
       if (document.hidden ||
-          document.querySelector('[data-cerez]:not([hidden]), dialog[open], [aria-modal="true"]:not([hidden])') ||
+          hasOpenOverlay() ||
           document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) return false;
       document.cookie = channel.key + '=1; Max-Age=' + week + '; Path=/; SameSite=Lax' + domain
         + (location.protocol === 'https:' ? '; Secure' : '');
