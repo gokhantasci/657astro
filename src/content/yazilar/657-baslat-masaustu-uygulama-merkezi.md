@@ -1,5 +1,5 @@
 ---
-title: "657 Başlat v1.1.1: Tüm Masaüstü Uygulamaları Tek Merkezde"
+title: "657 Başlat v1.1.3: Tüm Masaüstü Uygulamaları Tek Merkezde"
 description: "Dikte, Barkod, Terfi Cetveli, Yargılama Gideri, Kesinleşme, Ceza Hesap, Mevzuat 657, Derdest, Dolap ve jRobot 657 uygulamalarını tek pencereden başlatan ve SHA-256 doğrulamalı güncelleyen uygulama merkezi."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
@@ -16,12 +16,12 @@ kaynak: "https://657.com.tr/dosyalar/"
 | Bilgi | Değer |
 |---|---|
 | Ürün | 657 Başlat |
-| Güncel sürüm | **v1.1.1** |
-| Dosya boyutu | **0,82 MiB** (`857.088 bayt`) |
+| Güncel sürüm | **v1.1.3** |
+| Dosya boyutu | **0,82 MiB** (`861.184 bayt`) |
 | Gereksinim | Windows 10 / 11 (.NET Framework 4.6.2) |
-| İndirme | [657-baslat.exe indir](https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe) |
+| İndirme | [657-baslat.exe indir](https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.1.3) |
 | Uygulama manifest'i | [manifest.json](https://657.com.tr/dosyalar/uygulamalar/manifest.json) |
-| SHA-256 | `996d087127ecfd79faf1ce96803cf41395b8eff4d2cd3bf70e02ef6dc042ad51` |
+| SHA-256 | `6df4eda3802d90dfde501a05f9d2e3f346a0bc4e4a0d2f06837a1b62856e0fa3` |
 
 ## Öne Çıkan Özellikler
 
@@ -45,6 +45,6 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## Hızlı Başlangıç
 
-1. [657-baslat.exe](https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe) dosyasını indirip çalıştırın.
+1. [657-baslat.exe](https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.1.3) dosyasını indirip çalıştırın.
 2. İstediğiniz uygulamanın kartındaki **İndir ve Kur** düğmesine basın.
 3. Kurulan uygulamalar doğrudan **Aç** düğmesiyle başlatılır; güncelleme geldiğinde sarı **Güncelle** rozeti görünür.
