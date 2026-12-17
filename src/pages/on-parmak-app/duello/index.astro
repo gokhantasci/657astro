@@ -118,12 +118,24 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           </div>
 
           <div class="op-alan du-field">
+            <label for="duStartIn">Başlangıç</label>
+            <select id="duStartIn">
+              <option value="0" selected>Kurucu başlatınca</option>
+              <option value="120">2 dakika sonra</option>
+              <option value="300">5 dakika sonra</option>
+              <option value="600">10 dakika sonra</option>
+              <option value="900">15 dakika sonra</option>
+              <option value="1800">30 dakika sonra</option>
+            </select>
+          </div>
+          <div class="op-alan du-field">
             <label>Kurallar</label>
             <div class="du-checks-row">
               <label class="du-check-chip"><input type="checkbox" id="duPunct" /> İmlalı</label>
               <label class="du-check-chip"><input type="checkbox" id="duAutoStart" checked /> Dolunca başlat</label>
               <label class="du-check-chip"><input type="checkbox" id="duShowLive" checked /> Anlık ilerlemeyi göster</label>
               <label class="du-check-chip"><input type="checkbox" id="duShowColors" checked /> Doğru/hatalı renk göster</label>
+              <label class="du-check-chip"><input type="checkbox" id="duTeams" /> Takım yarışı (A – B)</label>
             </div>
           </div>
 
@@ -342,6 +354,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <div id="pbTrack" class="du-track" style="margin-bottom:14px"></div>
           <div id="pbChart" class="du-chart-box" style="margin-bottom:14px" hidden></div>
           <p class="du-sonuc-not" data-du-sonuc-not></p>
+          <p class="du-takim-sonuc" data-du-takim-sonuc hidden></p>
           <div style="overflow-x:auto">
             <table class="du-table">
               <thead><tr><th>Sıra</th><th>Oyuncu</th><th>Toplam Kelime</th><th>Yanlış Kelime</th><th>Net Kelime/Dk</th><th>Ham</th><th>Doğruluk</th><th>Harf Hatası</th><th>İlerleme</th></tr></thead>
@@ -355,6 +368,11 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </SubdomainLayout>
 
 <style is:global>
+  .du-takim { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .du-takim--a { color: #1389B8; }
+  .du-takim--b { color: #B45309; }
+  .du-root .du-takim-sonuc { display: grid; gap: 4px; margin: 0 0 12px; font-size: 13px; }
+  .du-root .du-takim-sonuc[hidden] { display: none; }
   .du-mode-pill { font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--op-line); background: var(--color-paper-3); color: var(--op-muted); align-self: center; white-space: nowrap; }
   .du-root .du-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   .du-root .du-side { display: grid; gap: 16px; }
@@ -810,6 +828,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       punctuation: Boolean(s.punctuation),
       showLive: s.showLive !== false,
       showColors: s.showColors !== false,
+      teams: Boolean(s.teams),
+      startAt: s.startAt || null,
       text: s.text || '',
       startedAt: srv.startedAt || null,
       endsAt: srv.endsAt || null,
@@ -818,7 +838,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         id: p.id, name: p.name, avatar: p.avatar, color: p.color || '#1389B8',
         isBot: Boolean(p.isBot), progress: p.progress || 0, wpm: p.wpm || 0,
         rawWpm: p.rawWpm || 0, acc: p.acc ?? 100, errors: p.errors || 0, words: p.words || 0, wrongWords: p.wrongWords ?? null,
-        timeline: p.timeline || [],
+        timeline: p.timeline || [], team: p.team || null,
       })),
       chat: srv.chat || [],
     };
@@ -1004,7 +1024,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   });
 
   // Düello Motoru (tam özellik: canlı oda, bot, sohbet, canlı pist, playback, analiz)
-  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; wrongWords?: number | null; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
+  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; wrongWords?: number | null; team?: string | null; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
   let room: any = null;
   let tickTimer: number | null = null;
   let pbTimer: number | null = null;
@@ -1019,6 +1039,16 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     (document.getElementById('lsShowColors') as HTMLInputElement).checked = room.showColors !== false;
     (document.getElementById('lsText') as HTMLTextAreaElement).value = room.text || '';
   }
+
+  const takimRozeti = (p: Player) => (room?.teams && p.team ? ` <span class="du-takim du-takim--${p.team === 'B' ? 'b' : 'a'}">Takım ${p.team === 'B' ? 'B' : 'A'}</span>` : '');
+  document.getElementById('rmTrack')?.addEventListener('click', async (e) => {
+    if (!(e.target as HTMLElement).closest('[data-du-takim]') || !room) return;
+    try {
+      const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/team`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId: myPlayerId }) });
+      const data = await r.json();
+      if (r.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); }
+    } catch { /* sıradaki eşitlemede güncellenir */ }
+  });
 
   function renderRoom() {
     if (!room) return;
@@ -1037,6 +1067,11 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     if (liveSettings) liveSettings.hidden = !isHost || room.status !== 'waiting';
     if (guestNotice) guestNotice.hidden = isHost || room.status !== 'waiting';
     document.getElementById('rmStatus')!.textContent = room.status === 'waiting' ? 'Bekleniyor' : room.status === 'countdown' ? `Başlıyor (${room.countdownLeft})` : room.status === 'racing' ? 'Yarış sürüyor' : 'Tamamlandı';
+    if (room.status === 'waiting' && room.startAt && room.startAt > Date.now()) {
+      const kalan = Math.ceil((room.startAt - Date.now()) / 1000);
+      const saat = new Date(room.startAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('rmStatus')!.textContent = `Planlı başlangıç ${saat} (${Math.floor(kalan / 60)}:${String(kalan % 60).padStart(2, '0')})`;
+    }
     document.getElementById('rmRaceBox')!.hidden = room.status !== 'racing';
     document.getElementById('rmResultBox')!.hidden = room.status !== 'finished';
     document.getElementById('rmRoomLayout')?.classList.toggle('is-racing', room.status === 'racing');
@@ -1048,7 +1083,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       return `
       <div class="du-lane">
         <div class="du-lane__top">
-          <span class="du-lane__player">${avBadge(p.avatar, p.color)}<strong>${esc(p.name)}</strong>${p.id === room.hostId ? ' <span class="du-muted">(kurucu)</span>' : ''}${p.isBot ? ' <span class="du-muted">(bot)</span>' : ''}${p.id === myPlayerId ? ' <span class="du-muted">(siz)</span>' : ''}</span>
+          <span class="du-lane__player">${avBadge(p.avatar, p.color)}<strong>${esc(p.name)}</strong>${takimRozeti(p)}${p.id === myPlayerId && room.teams && isRemoteRoom && room.status === 'waiting' ? ' <button type="button" class="btn btn--quiet btn--kucuk" data-du-takim>Takım değiştir</button>' : ''}${p.id === room.hostId ? ' <span class="du-muted">(kurucu)</span>' : ''}${p.isBot ? ' <span class="du-muted">(bot)</span>' : ''}${p.id === myPlayerId ? ' <span class="du-muted">(siz)</span>' : ''}</span>
           <span>${hiddenRival ? '<em class="du-muted">Gizli (yarış sonu açıklanır)</em>' : `<strong>${p.wpm}</strong> Klm/Dk · %${p.acc} · %${p.progress}`}</span>
         </div>
         <div class="du-bar"><i style="width:${hiddenRival ? 0 : p.progress}%"></i></div>
@@ -1084,6 +1119,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         showLive: (document.getElementById('duShowLive') as HTMLInputElement).checked,
         showColors: (document.getElementById('duShowColors') as HTMLInputElement).checked,
         autoCloseSec: Number((document.getElementById('duAutoClose') as HTMLSelectElement).value),
+        teams: (document.getElementById('duTeams') as HTMLInputElement).checked,
+        startInSec: Number((document.getElementById('duStartIn') as HTMLSelectElement).value),
         textTitle: selectedTextTitle,
         text,
       },
@@ -1456,10 +1493,26 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const sorted = [...room.players].sort((a: Player, b: Player) => b.wpm - a.wpm);
     saveDuelToHistory(sorted);
     document.getElementById('rmResultBody')!.innerHTML = sorted.map((p: Player, i: number) => `
-      <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}</td><td>${p.words}</td><td>${p.words ? p.wrongWords ?? '—' : 0}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
+      <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}${takimRozeti(p)}</td><td>${p.words}</td><td>${p.words ? p.wrongWords ?? '—' : 0}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
     document.querySelector('[data-du-sonuc-not]')!.textContent = `Yarış süresi: ${String(Math.round((Number(room.durationSec) || 180) / 6) / 10).replace('.', ',')} dk. Net Kelime/Dk her 5 vuruşu bir kelime sayar; Toplam Kelime yazılan gerçek kelime sayısıdır.`;
+    takimSonucuCiz(sorted);
     renderPlayback(0);
     renderReplayChart(sorted);
+  }
+
+  // Takım puanı: üyelerin doğru kelime toplamı; eşitlikte ortalama net kelime/dk bakılır.
+  function takimSonucuCiz(oyuncular: Player[]) {
+    const kutu = document.querySelector<HTMLElement>('[data-du-takim-sonuc]')!;
+    kutu.hidden = !room?.teams || !oyuncular.some((p) => p.team);
+    if (kutu.hidden) return;
+    const takim = (t: string) => {
+      const uye = oyuncular.filter((p) => p.team === t);
+      return { t, uye: uye.length, dogru: uye.reduce((a, p) => a + Math.max(0, p.words - (p.wrongWords ?? 0)), 0), net: uye.length ? Math.round(uye.reduce((a, p) => a + p.wpm, 0) / uye.length) : 0 };
+    };
+    const [a, b] = [takim('A'), takim('B')];
+    const fark = a.dogru - b.dogru || a.net - b.net;
+    const satir = (x: typeof a) => `<span><strong>Takım ${x.t}</strong> (${x.uye} kişi): ${x.dogru} doğru kelime · ortalama ${x.net} net kelime/dk</span>`;
+    kutu.innerHTML = `<strong>${fark === 0 ? 'Berabere' : `Kazanan: Takım ${fark > 0 ? 'A' : 'B'}`}</strong>${satir(a)}${satir(b)}`;
   }
 
   function finishLocalRace() {
