@@ -4,13 +4,21 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {idariYargiKaynagi} from '../../lib/idari-yargi';
 import {yargiHaritasiVerisi} from '../../lib/yargi-haritasi-veri';
-import bekleyenKararlar from '../../data/adli-teskilat-bekleyen-kararlar.json' with {type:'json'};
+import {adliKayitlar,adliSlug,bekleyenKararlar} from '../../lib/adlicevre';
+import {gun} from '../../lib/bicim';
 const yargiVerisi=yargiHaritasiVerisi();
 
 const svgPath = resolve('src/data/tr-yargi.svg');
 const svgRaw = readFileSync(svgPath, 'utf8').replace(/<g id="il-(\d{2})"[^>]*>/g,(tag,plaka)=>{
  const il=yargiVerisi.iller[plaka as keyof typeof yargiVerisi.iller];
  return il?tag.replace(/style="[^"]*"/,`style="--il-renk: ${il.bamColor};"`):tag;
+// İlçelerin adliye işareti çizim dosyasından değil, tarihli HSK kararlarını uygulayan kayıttan gelir.
+}).replace(/<g id="ilce-[^>]*>/g,tag=>{
+ const oku=(ad:string)=>tag.match(new RegExp(`${ad}="([^"]*)"`))?.[1];
+ const ilce=yargiVerisi.iller[oku('data-plaka') as keyof typeof yargiVerisi.iller]?.ilceler.find(d=>d.ad===oku('data-ad'));
+ // Merkez ilçelere il adliyesi bakar; kendi faal kaydı olmayan ilçenin işareti çizimdeki gibi kalır.
+ if(!ilce||!adliKayitlar.some(k=>k.kaynak?.durum==='Faal'&&k.kaynak.mahal===ilce.ad&&adliSlug(k.kaynak.il)===adliSlug(yargiVerisi.iller[oku('data-plaka') as keyof typeof yargiVerisi.iller].ad)))return tag;
+ return tag.replace(/class="[^"]*"/,`class="yargi-ilce${ilce.has_adliye?' yargi-ilce--adliyeli':''}"`).replace(/data-has-adliye="[^"]*"/,`data-has-adliye="${ilce.has_adliye?1:0}"`).replace(/data-teskilat="[^"]*"/,`data-teskilat="${ilce.teskilat??''}"`);
 });
 
 const title = 'Türkiye Yargı Haritası: BAM, BİM, Adliye ve İdare Mahkemeleri | 657.com.tr';
@@ -150,8 +158,8 @@ const jsonLd = [
       <div class="panel__head"><h2>Uygulaması beklenen HSK kararları</h2></div>
       <div class="prose">
         {bekleyenKararlar.map(karar => <details>
-          <summary>{karar.mahal} ({karar.il}) · {karar.uygulama}</summary>
-          <p>{karar.ozet} Açılış tarihi kararlarda belirtilmedi.</p>
+          <summary>{karar.mahal} ({karar.il}): {gun(karar.faaliyetTarihi)} tarihinde faaliyete geçecek</summary>
+          <p>{karar.ozet}</p>
           <ul>{karar.kararlar.map(belge => <li><a href={belge.kaynak}>{belge.no} sayılı HSK kararı</a></li>)}</ul>
         </details>)}
       </div>

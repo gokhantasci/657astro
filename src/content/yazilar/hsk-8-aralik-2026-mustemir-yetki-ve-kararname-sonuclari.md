@@ -2,6 +2,7 @@
 title: "HSK’dan 8 Aralık Duyuruları: 4 ve 5. Bölge Müstemir Yetkileri ile 25 Kasım Kararnamesi Yeniden İnceleme Sonuçları Açıklandı"
 description: "HSK Birinci Dairesi, adli yargı 4 ve 5. bölge hâkimlerinin müstemir yetki kararlarını yayımladı; 25.11.2026 Adlî ve İdari Yargı kararnamelerine ilişkin yeniden inceleme taleplerinin sonuçlarını erişime açtı."
 date: "2026-12-08"
+updated: "2026-12-18"
 kategori: ["Haberler", "Personel"]
 odakAnahtar: "HSK müstemir yetki ve yeniden inceleme"
 hedefAnahtarlar: ["HSK müstemir yetki kararı", "25 Kasım kararname yeniden inceleme", "HSK 8 Aralık duyuruları"]
@@ -35,6 +36,8 @@ Karar ile birlikte 2 ayrı adliyede toplam **5 mahkeme** faaliyete geçiriliyor:
 | **Acıgöl** | **Asliye Hukuk Mahkemesi** | 21.12.2026 | Yeni faaliyete geçiyor |
 | **Acıgöl** | **Sulh Hukuk Mahkemesi** | 21.12.2026 | Yeni faaliyete geçiyor |
 | **Acıgöl** | **Sulh Ceza Hâkimliği** | 21.12.2026 | Yeni faaliyete geçiyor |
+
+Acıgöl Adliyesi **21 Aralık 2026** tarihinde faaliyete geçiyor. Adliye 4. bölge olacak, mahkemeleri ilçe sınırlarına bakacak; ağır ceza yönünden Nevşehir Ağır Ceza Mahkemesinin yargı çevresinde kalacak. Ayrıntılar [Acıgöl adli çevre kaydında](/adlicevre/acigol-adliyesi-yargi-cevresi/) ve [bölge derecesi ile yargı çevresi haberinde](/hsk-acigol-adliyesi-bolge-derecesi-yargi-cevresi/) yer alıyor.
 
 ### Faaliyeti Durdurulan (Kapatılan) Mahkemeler
 

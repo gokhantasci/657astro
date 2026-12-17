@@ -1,7 +1,8 @@
 ---
 title: "HSK, Acıgöl Adliyesinin bölge derecesini ve yargı çevresini belirledi"
-description: "HSK’nın 1715 ve 1716 sayılı kararlarına göre Acıgöl Adliyesi 4. bölge olacak. İlçe ağır ceza yönünden Nevşehir’e bağlı kalacak."
+description: "HSK’nın 1715 ve 1716 sayılı kararlarına göre Acıgöl Adliyesi 4. bölge olacak, 21.12.2026’da faaliyete geçecek. İlçe ağır ceza yönünden Nevşehir’e bağlı kalacak."
 date: "2026-12-04"
+updated: "2026-12-18"
 kategori: ["Kararnameler"]
 odakAnahtar: "Acıgöl Adliyesi"
 hedefAnahtarlar: ["Acıgöl Adliyesi", "Acıgöl yargı çevresi", "Nevşehir ağır ceza"]
@@ -25,6 +26,8 @@ Ağır ceza yönünden Acıgöl, **Nevşehir Ağır Ceza Mahkemelerinin** yargı
 
 ## Kararlar ne zaman uygulanacak?
 
-**İki düzenleme de Acıgöl Adliyesinin faaliyete geçtiği tarihte uygulanacak.** Kararlarda açılış için bir takvim günü belirtilmedi. [HSK duyurusu](https://hsk.gov.tr/acigol-bolge-derecesi-ve-yargi-cevresine-iliskin-duyuru) · [4 Aralık 2026 tarihli Resmî Gazete](https://www.resmigazete.gov.tr/eskiler/2026/12/20261204.pdf#page=6)
+**İki düzenleme de Acıgöl Adliyesinin faaliyete geçtiği tarihte uygulanacak.** HSK Birinci Dairesinin 8 Aralık 2026 tarihli ve 2397 sayılı kararıyla Acıgöl Asliye Ceza, Asliye Hukuk ve Sulh Hukuk Mahkemeleri ile Sulh Ceza Hâkimliğinin **21 Aralık 2026** tarihinde faaliyete geçirilmesi kararlaştırıldı. Bu tarihe kadar Acıgöl için yetkili adliye Nevşehir Adliyesidir.
 
-[Acıgöl Adli Çevre kaydı](/adlicevre/acigol-adliyesi-yargi-cevresi/) · [Nevşehir Adli Çevre kaydı](/adlicevre/nevsehir-adliyesi-yargi-cevresi/) · [Yargı Haritası](/yargi-haritasi/#uygulamasi-beklenen-kararlar)
+Kaynaklar: [2397 sayılı karar](https://www.hsk.gov.tr/Eklentiler/0812202614384-ve-5-bolge-kararpdf.pdf), [HSK duyurusu](https://hsk.gov.tr/acigol-bolge-derecesi-ve-yargi-cevresine-iliskin-duyuru), [4 Aralık 2026 tarihli Resmî Gazete](https://www.resmigazete.gov.tr/eskiler/2026/12/20261204.pdf#page=6)
+
+İlgili sayfalar: [Acıgöl adli çevre kaydı](/adlicevre/acigol-adliyesi-yargi-cevresi/), [Nevşehir adli çevre kaydı](/adlicevre/nevsehir-adliyesi-yargi-cevresi/), [Yargı Haritası](/yargi-haritasi/)

@@ -1,20 +1,29 @@
 import { test, expect } from '@playwright/test';
 
-test('Acıgöl kararları açılış beklerken Nevşehir bağlantısı ve faal adliye sayısı korunur', async ({ page }) => {
+// Acıgöl Adliyesi 21.12.2026'da faaliyete geçer; kayıt o gün kendiliğinden değişir (HSK 1715, 1716 ve 2397 sayılı kararlar).
+const acigolFaal = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date()) >= '2026-12-21';
+
+test('Acıgöl Adliyesi açılış gününe kadar Nevşehir’e bağlı, o günden sonra faaldir', async ({ page }) => {
   await page.goto('/adlicevre/acigol-adliyesi-yargi-cevresi/');
-  await expect(page.locator('.adli-olgular')).toContainText('Faaliyete geçiş bekleniyor');
-  await expect(page.locator('.adli-olgular')).toContainText('Nevşehir Adliyesi');
-  await expect(page.getByRole('link', { name: '1715 sayılı HSK kararı' })).toBeVisible();
-  await expect(page.getByRole('link', { name: '1716 sayılı HSK kararı' })).toBeVisible();
+  const olgular = page.locator('.adli-olgular');
+  await expect(olgular).toContainText(acigolFaal ? 'Acıgöl Adliyesi' : '21.12.2026 tarihinde faaliyete geçecek');
+  await expect(olgular).toContainText(acigolFaal ? '4. bölge' : 'Nevşehir Adliyesi');
+  for (const no of ['1715', '1716', '2397']) {
+    if (acigolFaal) await expect(page.locator('.prose').first()).toContainText(`${no} sayılı HSK kararı`);
+    else await expect(page.getByRole('link', { name: `${no} sayılı HSK kararı` })).toBeVisible();
+  }
 
   await page.goto('/yargi-haritasi/');
   const data = await page.locator('#yargi-veri-kutusu').textContent();
   const nevsehir = JSON.parse(data!).iller['50'];
-  expect(nevsehir.adliyeler.map((a: { mahal: string }) => a.mahal)).not.toContain('Acıgöl');
+  expect(nevsehir.adliyeler.some((a: { mahal: string }) => a.mahal === 'Acıgöl')).toBe(acigolFaal);
   expect(nevsehir.ilceler.find((i: { ad: string }) => i.ad === 'Acıgöl')).toMatchObject({
-    has_adliye: false, bagli_adliye: 'Nevşehir', bagli_acm: 'Nevşehir', uygulamasiBeklenenKarar: true,
+    has_adliye: acigolFaal, bagli_adliye: acigolFaal ? 'Acıgöl' : 'Nevşehir', bagli_acm: 'Nevşehir',
+    ...(acigolFaal ? {} : { faaliyetTarihi: '21.12.2026' }),
   });
+  await expect(page.locator('[id="ilce-50-acıgöl"]')).toHaveAttribute('data-has-adliye', acigolFaal ? '1' : '0');
   const bekleyen = page.locator('#uygulamasi-beklenen-kararlar');
+  if (acigolFaal) return expect(bekleyen).toHaveCount(0);
   await bekleyen.locator('summary').click();
   await expect(bekleyen.getByRole('link', { name: '1716 sayılı HSK kararı' })).toBeVisible();
 });
