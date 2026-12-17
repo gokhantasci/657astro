@@ -1,3 +1,4 @@
+import { gunlukTemizle } from '../lib/onparmak-gunluk';
 import {
   KLAVYE_E,
   KLAVYE_F,
@@ -575,7 +576,11 @@ if (root) {
   });
 
   elJson?.addEventListener('click', () => {
-    const liste = oku();
+    const liste = oku().map(kayit => {
+      const kopya = { ...kayit } as GecmisKayit & { gunlukOlcumeEklendi?: boolean };
+      delete kopya.gunlukOlcumeEklendi;
+      return kopya;
+    });
     const tarih = new Date().toISOString().slice(0, 10);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(liste, null, 2)], { type: 'application/json;charset=utf-8' }));
@@ -629,9 +634,12 @@ if (root) {
   });
 
   elTemizle?.addEventListener('click', () => {
+    if (!window.confirm('Bu tarayıcıdaki çalışma geçmişi ve günlük ölçümler silinsin mi?')) return;
     try {
       localStorage.removeItem(STORAGE_KEY);
+      gunlukTemizle(localStorage);
     } catch {}
+    window.dispatchEvent(new Event('op-gunluk-temizlendi'));
     acikIdx = null;
     ciz();
   });

@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test';
+
+test('mobil geçmişte günlük değerler görünür ve dünkü özet bir kez açılır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  // Geliştirme sunucusunun dosya değişiminde sayfayı tekrar yüklemesini engeller.
+  await page.routeWebSocket('ws://127.0.0.1:*/**', socket => socket.close());
+  await page.addInitScript(() => {
+    if (localStorage.getItem('op-gunluk-test')) return;
+    localStorage.setItem('op-gunluk-test', '1');
+    const simdi = Date.now();
+    const gun = new Date(simdi + 3 * 3_600_000 - 86_400_000).toISOString().slice(0, 10);
+    localStorage.setItem('657:onparmak:gunluk:v1:' + gun, JSON.stringify({
+      tus: 42, dogruTus: 38, yanlisTus: 3, bilinmeyenTus: 1, gorunurMs: 480_000,
+    }));
+    localStorage.setItem('657:onparmak:gecmis', JSON.stringify([
+      { tarih: new Date(simdi - 86_400_000).toISOString(), tur: 'calisma', dogru: 24, hatali: 2 },
+      { tarih: new Date(simdi - 2 * 86_400_000).toISOString(), tur: 'sinav', dogru: 16, hatali: 6 },
+    ]));
+  });
+  await page.goto('/on-parmak-app/gecmis/');
+  const ozet = page.getByRole('region', { name: 'Dünkü çalışman' });
+  await expect(ozet).toContainText('Dün 42 tuşa bastın, 24 doğru ve 2 yanlış kelime yazdın, OnParmak\'ta 8 dk geçirdin.');
+  const region = page.getByRole('region', { name: 'Kaydırılabilir günlük ölçüm tablosu' });
+  await expect(region.getByRole('row').filter({ hasText: '8 dk' }).getByRole('cell')).toHaveText(['42', '38', '3', '24', '2', '8 dk']);
+  const eski = region.getByRole('row').filter({ has: page.getByRole('cell', { name: '16', exact: true }) });
+  await expect(eski.getByRole('cell')).toHaveText(['—', '—', '—', '16', '6', '—']);
+  expect(await region.evaluate(el => el.scrollWidth > el.clientWidth)).toBeTruthy();
+  await ozet.getByRole('button').click();
+  await expect(ozet).toBeHidden();
+  await page.reload();
+  await expect(ozet).toBeHidden();
+  await expect(region.getByRole('table')).toBeVisible();
+});

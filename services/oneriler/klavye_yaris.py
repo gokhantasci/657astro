@@ -46,6 +46,16 @@ def puanla(metin, yazilan):
     return dogru, len(kelimeler) - dogru
 
 
+NOKTALAMA = re.compile(r'[\'’‘"“”.,;:!?()\[\]{}\-–—/\\…*+]')
+
+
+def duz(metin):
+    """Resmî sınav biçimi (küçük harf, noktalamasız, şapkasız); sitedeki `metinHazirla` ile aynıdır."""
+    kucuk = metin.replace('I', 'ı').replace('İ', 'i').lower()
+    sade = kucuk.translate(str.maketrans('âîû', 'aiu'))
+    return ' '.join(NOKTALAMA.sub(' ', sade).split())
+
+
 def donem_baslangici(donem, simdi):
     if donem == 'tum':
         return 0
@@ -168,14 +178,32 @@ def register_klavye_yaris(app, db, limited):
             conn.execute('BEGIN IMMEDIATE')
             satir = conn.execute('SELECT t0, metin FROM klavye_yaris WHERE id = ? AND kimlik = ?',
                                  (str(veri.get('id', '')), kimlik)).fetchone()
-            if not satir or not SURE - ERKEN_PAY <= simdi - satir['t0'] <= SURE + GEC_PAY:
+            if not satir or simdi - satir['t0'] > SURE + GEC_PAY:
                 return jsonify(hata='Yarış süresi doğrulanamadı.'), 409
             kayit = conn.execute('SELECT kod FROM klavye_metin_oturum WHERE id = ?', (veri['id'],)).fetchone()
+            gecen = simdi - satir['t0']
+            hedef = satir['metin']
+            if kayit:
+                # Metin sıralaması resmî biçimde karşılaştırılır; yazım modu sonucu bozmaz.
+                hedef, yazilan = duz(hedef), duz(yazilan)
+            erken = gecen < SURE - ERKEN_PAY
+            if erken:
+                # Metnin tamamı 3 dakikadan önce bittiyse kabul edilir. İstemcinin bildirdiği süre
+                # yalnız uzatmak için kullanılır; puanı hiçbir zaman yükseltemez.
+                bildirilen = veri.get('sure')
+                if type(bildirilen) in (int, float):
+                    gecen = max(gecen, min(bildirilen, SURE))
+                if (not kayit or gecen < 5 or len(yazilan.split()) < len(hedef.split())
+                        or len(yazilan) > AZAMI_HIZ * gecen):
+                    return jsonify(hata='Yarış süresi doğrulanamadı.'), 409
             conn.execute('DELETE FROM klavye_yaris WHERE id = ?', (veri['id'],))
             conn.execute('DELETE FROM klavye_metin_oturum WHERE id = ?', (veri['id'],))
-            dogru, yanlis = puanla(satir['metin'], yazilan)
+            dogru, yanlis = puanla(hedef, yazilan)
             # Kâtiplik ölçütündeki gibi yanlış oranı %25'i geçen sonuç listeye girmez.
             listede = dogru >= 10 and yanlis * 4 <= dogru + yanlis
+            if erken:
+                # Erken biten metin 3 dakikalık eşdeğerine çevrilir.
+                dogru, yanlis = round(dogru * SURE / gecen), round(yanlis * SURE / gecen)
             conn.execute('DELETE FROM klavye_skor WHERE t < ?', (simdi - 62 * 86400,))
             ilk10 = []
             if listede and kayit:
@@ -201,6 +229,35 @@ def register_klavye_yaris(app, db, limited):
                         for r in metin_liderleri(conn, kod, donem, simdi)[:3]]
                 for donem in donemler
             })
+
+    @app.route('/api/klavye/metin-liderlik/ben', methods=['POST'])
+    def klavye_metin_siram():
+        veri, kimlik = govde()
+        limited('klavye-metin-siram', 120, 60)
+        kod = metin_kodu(secili_metin(veri.get('metinIdx')))
+        simdi = time.time()
+        siralar = {}
+        with db() as conn:
+            for donem in donemler:
+                t0 = donem_baslangici(donem, simdi)
+                puan = conn.execute('''
+                    SELECT MAX(dogru * 1000000 - yanlis) FROM klavye_metin_skor
+                    WHERE kod = ? AND t >= ? AND kimlik = ?
+                ''', (kod, t0, kimlik)).fetchone()[0]
+                if puan is None:
+                    siralar[donem] = None
+                    continue
+                onceki = conn.execute('''
+                    SELECT COUNT(*) FROM (
+                        SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS puan
+                        FROM klavye_metin_skor WHERE kod = ? AND t >= ?
+                        GROUP BY kimlik HAVING puan > ? OR (puan = ? AND kimlik < ?)
+                    )
+                ''', (kod, t0, puan, puan, kimlik)).fetchone()[0]
+                siralar[donem] = {'sira': onceki + 1, 'dogru': (puan + 999999) // 1000000}
+        yanit = jsonify(ad=takma_ad(kimlik), siralar=siralar)
+        yanit.headers['Cache-Control'] = 'private, no-store'
+        return yanit
 
     @app.route('/api/klavye/liderlik', methods=['GET', 'OPTIONS'])
     def klavye_liderlik():

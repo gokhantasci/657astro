@@ -1,4 +1,6 @@
 import { canliSinavBagla } from './canli-sinav';
+import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
+import { SIRALAMA_SURESI, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
 import {
   kronometreSesiCal,
@@ -111,6 +113,8 @@ interface VeriPaketi {
 }
 interface GecmisKaydi {
   tarih: string;
+  gunlukOlcumeEklendi?: boolean;
+  yazilanKelime?: number;
   grup: string;
   grupId?: string;
   metinIdx?: number;
@@ -1176,15 +1180,20 @@ if (root) {
     return ozelHamMetin !== null ? 'ozel-calisma:1' : `${aktifGrupId}:${aktifMetinIdx + 1}`;
   }
 
-  root.querySelector('[data-op-liderlik-ac]')?.addEventListener('click', () => {
-    const oge = ozelHamMetin === null
-      ? veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx]
-      : undefined;
+  function siralanabilirMetin() {
+    if (ozelHamMetin !== null) return;
+    return veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx];
+  }
+
+  function metinSiralamasiniAc() {
+    const oge = siralanabilirMetin();
     document.dispatchEvent(new CustomEvent('op:metin-liderlik', {
       detail: { idx: oge?.t, ad: oge ? metinEtiketi(oge, aktifMetinIdx, veri?.metinler[oge.t] ?? '') : '',
         sadeceGor: durum !== 'bitti' && durum !== 'hazir' }
     }));
-  });
+  }
+
+  root.querySelector('[data-op-liderlik-ac]')?.addEventListener('click', metinSiralamasiniAc);
 
   function istanbulBugun(): string {
     try {
@@ -1805,6 +1814,49 @@ if (root) {
     }
   }
 
+  // Metin sıralaması: normal 3 dakikalık arşiv metni çalışması kendiliğinden işlenir.
+  let siralamaDenemesi: SiralamaDenemesi | null = null;
+  let siralamaNotu = '';
+
+  function siralamaUygunlugu(): number | string {
+    const oge = siralanabilirMetin();
+    if (!oge) return 'Sıralama yalnızca arşiv metinlerinde tutulur.';
+    if (sureSaniye !== SIRALAMA_SURESI) return 'Sıralama 3 dakikalık çalışmalarda tutulur.';
+    if (calismaYontemi !== 'standart' || hedefMetin !== tamKaynakMetin) return 'Sıralama standart yöntemde tutulur.';
+    return oge.t;
+  }
+
+  function siralamayaGonder(yazilan: string, gecenSn: number) {
+    const deneme = siralamaDenemesi;
+    siralamaDenemesi = null;
+    const alan = elSonuc.querySelector<HTMLElement>('[data-op-siralama-durum]');
+    if (!alan) return;
+    if (!deneme) {
+      alan.textContent = siralamaNotu;
+      return;
+    }
+    const kelimeSayisi = (s: string) => s.split(/\s+/).filter(Boolean).length;
+    if (gecenSn < SIRALAMA_SURESI && kelimeSayisi(yazilan) < kelimeSayisi(hedefMetin)) {
+      alan.textContent = 'Sıralamaya işlenmesi için 3 dakikayı tamamlayın ya da metni bitirin.';
+      return;
+    }
+    alan.textContent = 'Sonucunuz sıralamaya işleniyor…';
+    void siralamaDenemesiGonder(deneme, yazilan, gecenSn).then((s) => {
+      if (!s) {
+        alan.textContent = 'Sonuç sıralamaya gönderilemedi. Bağlantınızı kontrol edip yeniden çalışabilirsiniz.';
+        return;
+      }
+      const donemAdlari = { gun: 'Bugün', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' };
+      const siralar = s.ilk10.map((x) => `${donemAdlari[x.donem]} ${x.sira}. sıra`);
+      alan.textContent = !s.listede
+        ? 'Sıralamaya en az 10 doğru kelime ve en çok %25 yanlışla girilir.'
+        : siralar.length
+          ? `Sıralamaya işlendi (${s.ad}). İlk 10’dasınız: ${siralar.join(', ')}.`
+          : `Sıralamaya işlendi (${s.ad}). En iyi sonucunuz sıralamada tutulur.`;
+      document.dispatchEvent(new CustomEvent('op:siralama-sonucu', { detail: { idx: deneme.idx, ilk10: siralar.length > 0 } }));
+    });
+  }
+
   function calismayiBaslat() {
     if (durum === 'calisiyor') return;
     const duraklatmadanDonus = durum === 'duraklatildi';
@@ -1812,6 +1864,11 @@ if (root) {
     durum = 'calisiyor';
     baslangicZamani = performance.now();
     if (duraklatmadanDonus) sonVurusZamani = 0;
+    else {
+      const uygun = siralamaUygunlugu();
+      siralamaDenemesi = typeof uygun === 'number' ? siralamaDenemesiAc(uygun) : null;
+      siralamaNotu = typeof uygun === 'string' ? uygun : '';
+    }
     elGiris.disabled = false;
     elGiris.focus();
     elBaslat.disabled = true;
@@ -1872,6 +1929,9 @@ if (root) {
       metronom.durdur();
       durum = 'duraklatildi';
       sonVurusZamani = 0;
+      // Süre sunucuda da işlediği için duraklatılan çalışma sıralamaya girmez.
+      if (siralamaDenemesi) siralamaNotu = 'Duraklatılan çalışma sıralamaya işlenmez.';
+      siralamaDenemesi = null;
       elGiris.disabled = true;
       elDuraklat.textContent = 'Devam et';
     } else if (durum === 'duraklatildi') {
@@ -1889,6 +1949,8 @@ if (root) {
     metronom.durdur();
     elGeriSayimPerde.hidden = true;
     durum = 'hazir';
+    siralamaDenemesi = null;
+    siralamaNotu = '';
     kalanSaniye = calismaYontemi === 'tamamla' ? 0 : sureSaniye;
     gecenMs = 0;
     blokGecmisiYazilan = [];
@@ -2055,6 +2117,7 @@ if (root) {
       net: sonuc.netKelime,
       dogru: sonuc.dogruKelime,
       hatali: sonuc.hataliKelime,
+      yazilanKelime: sonuc.toplamYazilan,
       atlanan: sonuc.atlananKelime,
       dks: sonuc.dks,
       dogruluk: sonuc.dogrulukYuzdesi,
@@ -2069,8 +2132,10 @@ if (root) {
       patlamaDks,
       hataliKelimeler,
     };
-    const yeni = [kayit, ...mevcut].slice(0, 200);
     try {
+      const yanlisKelime = Math.max(0, sonuc.toplamYazilan - sonuc.dogruKelime);
+      kayit.gunlukOlcumeEklendi = gunlukKelimeSay(localStorage, kayit.dogru, yanlisKelime, Date.parse(kayit.tarih));
+      const yeni = [kayit, ...mevcut].slice(0, 200);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(yeni));
     } catch {
       /* depolama doluysa geç */
@@ -2176,6 +2241,7 @@ if (root) {
     hataliPaneliGuncelle(guncelKelimeSonuc.depo);
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
+    siralamayaGonder(tamYazilanMetniAl(), gecenSn);
     void cikisSozu.finally(() => {
       requestAnimationFrame(() => {
         elSonuc.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2359,7 +2425,7 @@ if (root) {
 
   <div class="foot">
     <span>657.com.tr | onparmak — Tarayıcı içi resmî değerlendirme çıktısı</span>
-    <span>Kişisel veriler sunucuya gönderilmez.</span>
+    <span>Bu çıktı tarayıcınızda hazırlanmıştır.</span>
   </div>
 </body>
 </html>`;
@@ -2605,12 +2671,14 @@ if (root) {
       <div class="panel__head">
         <h2>Uygulama Sonuç Tutanağı</h2>
         <div class="op-sonuc__eylem">
+          ${siralanabilirMetin() ? '<button type="button" class="btn btn--quiet btn--kucuk" data-op-sonuc-siralama aria-haspopup="dialog">Bu metnin sıralamasını aç</button>' : ''}
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-sonuc-paylas>Bu Ayarlarla Link Paylaş 🔗</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-yazdir>Tutanağı yazdır</button>
           <button type="button" class="btn btn--kucuk" data-op-tekrar>Aynı metinle tekrar dene</button>
         </div>
       </div>
       <div class="op-sonuc__govde">
+        ${siralanabilirMetin() ? '<p>Bu sonuç çalışma geçmişinize kaydedildi.</p><p data-op-siralama-durum role="status"></p>' : ''}
         <div class="op-durum-bant ${s.basarili ? 'op-durum-bant--ok' : 'op-durum-bant--err'}">
           <strong>${s.basarili ? 'BAŞARILI · Resmî baraj ve anlam bütünlüğü sağlandı' : 'BAŞARISIZ · Resmî kriterler sağlanamadı'}</strong>
           ${s.basarisizlikNedeni.length ? `<ul>${s.basarisizlikNedeni.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
@@ -2727,6 +2795,7 @@ if (root) {
 
     elSonuc.hidden = false;
 
+    elSonuc.querySelector('[data-op-sonuc-siralama]')?.addEventListener('click', metinSiralamasiniAc);
     elSonuc.querySelector('[data-op-tekrar]')?.addEventListener('click', () => sifirla(true));
     elSonuc.querySelector('[data-op-yazdir]')?.addEventListener('click', () => tutanagiYazdir(s, gecenSn));
     elSonuc.querySelector('[data-op-sonuc-paylas]')?.addEventListener('click', (ev) => {
@@ -3660,6 +3729,7 @@ if (root) {
       }
     }
   });
+  gunlukMetinGirisiniOlc(elGiris, () => durum === 'calisiyor' || durum === 'hazir', () => hedefMetin);
 
   // Başlangıç yüklemesi
   sesDurumunuUygula(sesAcik);

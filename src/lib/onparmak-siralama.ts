@@ -1,0 +1,61 @@
+import { klavyeKimligi, KLAVYE_SERVIS } from './klavye-kimlik';
+
+/**
+ * Normal 3 dakikalık çalışmayı metin sıralamasına kendiliğinden işler.
+ * Çalışma başlarken sunucuda deneme açılır (süreyi sunucu tutar), bitince yazılan gönderilir
+ * ve puanı sunucu hesaplar. Kullanıcının ayrıca bir şey yapması gerekmez.
+ */
+export const SIRALAMA_SURESI = 180;
+
+export type SiralamaDenemesi = {
+  idx: number;
+  /** Sunucu yanıtının geldiği an; sunucudaki başlangıç bundan önce olamaz. */
+  acildi: Promise<{ id: string; alindi: number } | null>;
+};
+
+export type SiralamaSonucu = {
+  dogru: number;
+  yanlis: number;
+  listede: boolean;
+  ad: string;
+  ilk10: { donem: 'gun' | 'hafta' | 'ay' | 'tum'; sira: number }[];
+};
+
+async function gonder(yol: string, veri: object) {
+  const yanit = await fetch(`${KLAVYE_SERVIS}/yaris/${yol}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kimlik: klavyeKimligi(), ...veri }),
+  });
+  if (!yanit.ok) throw new Error(String(yanit.status));
+  return yanit.json();
+}
+
+export function siralamaDenemesiAc(idx: number): SiralamaDenemesi {
+  return {
+    idx,
+    acildi: gonder('basla', { metinIdx: idx }).then(
+      (y: { id: string }) => ({ id: y.id, alindi: performance.now() }),
+      () => null,
+    ),
+  };
+}
+
+export async function siralamaDenemesiGonder(
+  deneme: SiralamaDenemesi,
+  yazilan: string,
+  gecenSn: number,
+): Promise<SiralamaSonucu | null> {
+  const acik = await deneme.acildi;
+  if (!acik) return null;
+  // Süre dolunca gönderirken sunucu 177 saniyeden kısa süreyi reddeder; yavaş bağlantıda kısa bir süre beklenir.
+  if (gecenSn >= SIRALAMA_SURESI) {
+    const kalan = acik.alindi + (SIRALAMA_SURESI - 3) * 1000 - performance.now();
+    if (kalan > 0) await new Promise((r) => setTimeout(r, kalan));
+  }
+  try {
+    return await gonder('bitir', { id: acik.id, yazilan, sure: gecenSn });
+  } catch {
+    return null;
+  }
+}

@@ -1,0 +1,16 @@
+<section class="op-dun container" data-op-dun hidden aria-labelledby="op-dun-baslik">
+  <div>
+    <h2 id="op-dun-baslik">Dünkü çalışman</h2>
+    <p data-op-dun-veri></p>
+    <p>Bugün de düzenli çalışmaya devam et. Kendini iyi hissediyorsan dünkü sürene birkaç dakika eklemeyi dene.</p>
+    <a href="/gecmis/">Günlük geçmişimi aç</a>
+  </div>
+  <button type="button" class="btn btn--quiet" data-op-dun-kapat aria-label="Dünkü çalışma özetini kapat">Kapat</button>
+</section>
+<script>import '../scripts/on-parmak-gunluk';</script>
+<style>
+  .op-dun { display: flex; align-items: flex-start; gap: 1rem; justify-content: space-between; padding-block: .85rem; border-block-end: 1px solid var(--color-rule); }
+  .op-dun[hidden] { display: none; }
+  h2 { margin: 0; font-size: 1.05rem; }
+  p { margin-block: .35rem; }
+</style>

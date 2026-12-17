@@ -1,4 +1,5 @@
 import { platformSayacYenile } from './platform-sayac';
+import { gunlukTusSay } from '../lib/onparmak-gunluk';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
 import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
 import { kronometreSesiCal, sesProfiliOku, tusVurusSesiCal } from '../lib/onparmak-ses';
@@ -1278,6 +1279,7 @@ if (root) {
     sonVurusMs = simdiMs;
 
     const beklenen = aktifMetin[konum];
+    gunlukTusSay(localStorage, beklenen === undefined ? undefined : son === beklenen);
     if (gecikmeMs >= 15 && gecikmeMs <= 2000 && beklenen) {
       dersVuruslar.push({
         key: son,

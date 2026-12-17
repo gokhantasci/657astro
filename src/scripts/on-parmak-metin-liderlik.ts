@@ -4,31 +4,23 @@ const dialog = document.querySelector<HTMLDialogElement>('[data-op-liderlik]');
 const donemAdlari = { gun: 'Bugün', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' } as const;
 type Donem = keyof typeof donemAdlari;
 type Lider = { ad: string; dogru: number };
+type KisiselSiralama = { ad: string; siralar: Record<Donem, { sira: number; dogru: number } | null> };
 
 if (dialog) {
   const modal = dialog;
   const bul = <T extends HTMLElement>(secici: string) => modal.querySelector<T>(secici)!;
   const metin = bul('[data-ml-metin]');
   const durum = bul('[data-ml-durum]');
-  const basla = bul<HTMLButtonElement>('[data-ml-basla]');
-  const alan = bul('[data-ml-alan]');
-  const giris = bul<HTMLTextAreaElement>('[data-ml-yazi]');
+  const kisisel = bul('[data-ml-kisisel]');
   let idx: number | undefined;
   let nesil = 0;
-  let tik: number | undefined;
-  let gonderiliyor = false;
+  let seciliDonem: Donem = 'tum';
+  let kisiselSonuc: KisiselSiralama | undefined;
   const onizleme = document.querySelector<HTMLElement>('[data-ml-onizleme]');
   let onizlemeIdx: number | undefined;
   let onizlemeIstek: AbortController | undefined;
 
-  const gonder = async (yol: string, veri: object, signal?: AbortSignal) => {
-    const yanit = await fetch(`${KLAVYE_SERVIS}/yaris/${yol}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
-      body: JSON.stringify({ kimlik: klavyeKimligi(), ...veri }),
-    });
-    if (!yanit.ok) throw new Error('Sıralama servisi yanıt vermedi.');
-    return yanit.json();
-  };
+  const puanYazisi = (dogru: number) => `${Math.round(dogru / 3)} DBK · ${dogru} doğru kelime`;
 
   function kartlariCiz(donemler?: Partial<Record<Donem, Lider[]>>, mesaj = 'Henüz sonuç yok.', hedef: HTMLElement = modal) {
     for (const donem of Object.keys(donemAdlari) as Donem[]) {
@@ -39,14 +31,53 @@ if (dialog) {
         const satir = document.createElement('li');
         const ad = document.createElement('span');
         const kelime = document.createElement('strong');
+        const ayrac = document.createElement('span');
+        ayrac.className = 'ml-ayrac';
+        ayrac.textContent = ' · ';
         ad.textContent = lider.ad;
-        kelime.textContent = `${lider.dogru} doğru kelime`;
-        satir.append(ad, ' · ', kelime);
+        kelime.textContent = puanYazisi(lider.dogru);
+        satir.append(ad, ayrac, kelime);
         return satir;
       }));
       liste.hidden = !kayitlar.length;
       bos.hidden = !!kayitlar.length;
       bos.textContent = mesaj;
+    }
+  }
+
+  // Pencerede bir dönem görünür; liste her açılışta tüm zamanlarla başlar.
+  function donemSec(secilen: string) {
+    if (!(secilen in donemAdlari)) return;
+    seciliDonem = secilen as Donem;
+    for (const d of modal.querySelectorAll<HTMLButtonElement>('[data-ml-sekme]')) d.setAttribute('aria-pressed', String(d.dataset.mlSekme === secilen));
+    for (const p of modal.querySelectorAll<HTMLElement>('[data-ml-panel]')) p.hidden = p.dataset.mlPanel !== secilen;
+    kisiselCiz();
+  }
+  for (const d of modal.querySelectorAll<HTMLButtonElement>('[data-ml-sekme]')) d.addEventListener('click', () => donemSec(d.dataset.mlSekme!));
+
+  function kisiselCiz() {
+    if (!kisiselSonuc) return;
+    const kayit = kisiselSonuc.siralar[seciliDonem];
+    kisisel.textContent = kayit
+      ? `Takma adınız: ${kisiselSonuc.ad} · Sizin sıranız: ${kayit.sira}. · ${puanYazisi(kayit.dogru)}`
+      : `Takma adınız: ${kisiselSonuc.ad} · Bu dönemde sıralama kaydınız yok.`;
+  }
+
+  async function kisiselSiraYukle(oAn: number) {
+    if (idx === undefined) return;
+    try {
+      const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik/ben`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kimlik: klavyeKimligi(), metinIdx: idx }),
+      });
+      if (!yanit.ok) throw new Error();
+      const sonuc: KisiselSiralama = await yanit.json();
+      if (typeof sonuc.ad !== 'string' || !sonuc.siralar) throw new Error();
+      if (oAn !== nesil || !modal.open) return;
+      kisiselSonuc = sonuc;
+      kisiselCiz();
+    } catch {
+      if (oAn === nesil && modal.open) kisisel.textContent = 'Kişisel sıranız şu anda alınamıyor.';
     }
   }
 
@@ -95,7 +126,7 @@ if (dialog) {
       parca.setAttribute('aria-hidden', 'true');
       Object.assign(parca.style, { position: 'fixed', top: '20%', left: `${24 + Math.random() * 52}%`,
         pointerEvents: 'none', width: '7px', height: '11px', background: renkler[i % renkler.length] });
-      modal.append(parca);
+      document.body.append(parca);
       const animasyon = parca.animate([
         { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
         { transform: `translate(${Math.random() * 180 - 90}px, 55vh) rotate(520deg)`, opacity: 0 }
@@ -108,70 +139,34 @@ if (dialog) {
     if (modal.open) return;
     const secim = (event as CustomEvent<{ idx?: number; ad: string; sadeceGor: boolean }>).detail;
     idx = secim.idx;
+    kisiselSonuc = undefined;
+    kisisel.textContent = idx === undefined ? '' : 'Kişisel sıra yükleniyor…';
     metin.textContent = secim.ad || 'Sıralama resmî arşiv metinleri için kullanılabilir.';
     durum.textContent = secim.sadeceGor && idx !== undefined ? 'Çalışma süreniz işlemeye devam eder.' : '';
-    basla.hidden = idx === undefined || secim.sadeceGor;
-    basla.disabled = false;
-    alan.hidden = true;
     kartlariCiz(undefined, idx === undefined ? 'Metin seçilmedi.' : 'Yükleniyor…');
+    donemSec('tum');
     modal.showModal();
-    void yenile(++nesil);
+    const oAn = ++nesil;
+    void yenile(oAn);
+    void kisiselSiraYukle(oAn);
   });
 
   bul('[data-ml-kapat]').addEventListener('click', () => modal.close());
   modal.addEventListener('close', () => {
     nesil++;
-    clearInterval(tik);
-    gonderiliyor = false;
   });
-  for (const olay of ['paste', 'drop'] as const) giris.addEventListener(olay, e => e.preventDefault());
 
-  basla.addEventListener('click', async () => {
-    if (idx === undefined) return;
-    const oAn = nesil;
-    basla.disabled = true;
-    durum.textContent = 'Sıralama denemesi hazırlanıyor…';
-    try {
-      const yaris = await gonder('basla', { metinIdx: idx });
-      if (!modal.open || oAn !== nesil) return;
-      bul('[data-ml-hedef]').textContent = yaris.metin;
-      alan.hidden = false;
-      giris.disabled = false;
-      giris.value = '';
-      giris.focus();
-      durum.textContent = `Takma adınız: ${yaris.ad}`;
-      const bitis = performance.now() + yaris.sure * 1000;
-      const sayac = bul('[data-ml-sure]');
-      sayac.textContent = '3:00';
-      tik = window.setInterval(async () => {
-        const kalan = Math.max(0, Math.ceil((bitis - performance.now()) / 1000));
-        sayac.textContent = `${Math.floor(kalan / 60)}:${String(kalan % 60).padStart(2, '0')}`;
-        if (kalan || gonderiliyor) return;
-        clearInterval(tik);
-        gonderiliyor = true;
-        giris.disabled = true;
-        try {
-          const s = await gonder('bitir', { id: yaris.id, yazilan: giris.value });
-          if (!modal.open || oAn !== nesil) return;
-          const siralar = (s.ilk10 as { donem: Donem; sira: number }[]).map(x => `${donemAdlari[x.donem]} ${x.sira}. sıra`);
-          durum.textContent = `${s.dogru} doğru, ${s.yanlis} yanlış kelime.` +
-            (siralar.length ? ` İlk 10’a girdiniz! ${siralar.join(', ')}.` : s.listede ? '' : ' Sonuç sıralamaya alınmadı.');
-          if (siralar.length) konfeti();
-          void yenile(oAn);
-        } catch {
-          if (oAn === nesil) durum.textContent = 'Sonuç gönderilemedi.';
-        } finally {
-          if (oAn === nesil) {
-            basla.disabled = false;
-            gonderiliyor = false;
-          }
-        }
-      }, 200);
-    } catch {
-      if (oAn === nesil) {
-        durum.textContent = 'Deneme başlatılamadı.';
-        basla.disabled = false;
-      }
+  // Normal çalışma sıralamaya işlendiğinde sayfadaki ve penceredeki listeler yenilenir.
+  document.addEventListener('op:siralama-sonucu', event => {
+    const { idx: islenen, ilk10 } = (event as CustomEvent<{ idx: number; ilk10: boolean }>).detail;
+    if (ilk10) konfeti();
+    if (onizleme && onizlemeIdx === islenen) {
+      onizlemeIdx = undefined;
+      document.dispatchEvent(new CustomEvent('op:liderlik-onizleme', { detail: islenen }));
+    }
+    if (modal.open && idx === islenen) {
+      void yenile(nesil);
+      void kisiselSiraYukle(nesil);
     }
   });
 }

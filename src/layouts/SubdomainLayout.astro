@@ -12,6 +12,7 @@ import '../styles/base.css';
 import '../styles/global.css';
 import '../styles/portal.css';
 import '../styles/onparmak-tasarim.css';
+import OnParmakDunOzeti from '../components/OnParmakDunOzeti.astro';
 import { ayarlar } from '../lib/settings';
 
 export interface SubdomainNavItem {
@@ -211,6 +212,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
   )}
 
   <main id="icerik" tabindex="-1">
+   {themeVariant === 'onparmak' && <OnParmakDunOzeti />}
    <slot/>
   </main>
 

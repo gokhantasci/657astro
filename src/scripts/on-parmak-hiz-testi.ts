@@ -1,4 +1,5 @@
 import { EN_SIK_TURKCE_KELIMELER, TURKCE_ALINTILAR } from '../lib/klavye-calisma-modlari';
+import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { metinHazirla, type YazimModu } from '../lib/klavye-degerlendirme';
 import {
   KLAVYE_E,
@@ -577,6 +578,11 @@ if (root) {
     }
     input.addEventListener('compositionstart', () => { run.composing = true; });
     input.addEventListener('compositionend', () => { run.composing = false; onInput(); });
+    gunlukMetinGirisiniOlc(input, () => !input.disabled && !run.composing, () => {
+      if (st === 'zen') return '';
+      const kelime = run.wordsState?.words[run.wordsState.idx];
+      return kelime === undefined ? run.target : kelime + ' ';
+    });
     input.addEventListener('keydown', (e: Event) => {
       const ke = e as KeyboardEvent;
       if (ke.isComposing || run.composing) return;

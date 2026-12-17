@@ -48,6 +48,30 @@ class KlavyeYarisTest(unittest.TestCase):
         self.headers = {'Origin': 'https://example.invalid'}
         self.assertEqual(self.post('yaris/basla', 1_800_000_200).status_code, 403)
 
+    def test_text_run_is_compared_in_official_form_and_early_finish_is_scaled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hedef = ' '.join(['Şeyh İsmail, "Kâğıt" verdi.'] * 8)  # 32 kelime
+            katalog = Path(tmp) / 'metinler.json'
+            katalog.write_text(json.dumps({'metinler': [hedef]}), encoding='utf-8')
+            with patch.dict('os.environ', {'ONERI_KLAVYE_METINLERI': str(katalog)}):
+                self.client = create_app(dict(TESTING=True, LOCAL=True, SECRET_KEY='test-fixture',
+                    DATABASE=str(Path(tmp) / 'erken.sqlite3'), ORIGINS=[ORIGIN])).test_client()
+            tam = ' '.join(['şeyh ismail kağıt verdi'] * 8)
+            t0 = 1_800_000_000
+            # Yarım kalan metin erken gönderilemez.
+            y = self.post('yaris/basla', t0, metinIdx=0).get_json()
+            yarim = ' '.join(tam.split()[:20])
+            self.assertEqual(self.post('yaris/bitir', t0 + 60, id=y['id'], yazilan=yarim, sure=60).status_code, 409)
+            # Tamamı 60 saniyede biten metin 3 dakikalık eşdeğerine çevrilir.
+            s = self.post('yaris/bitir', t0 + 60, id=y['id'], yazilan=tam, sure=60).get_json()
+            self.assertEqual((s['dogru'], s['yanlis'], s['listede']), (96, 0, True))
+            # Bildirilen uzun süre puanı yalnız düşürür; insan üstü hız reddedilir.
+            y = self.post('yaris/basla', t0 + 300, metinIdx=0).get_json()
+            s = self.post('yaris/bitir', t0 + 330, id=y['id'], yazilan=tam, sure=90).get_json()
+            self.assertEqual(s['dogru'], 64)
+            y = self.post('yaris/basla', t0 + 600, metinIdx=0).get_json()
+            self.assertEqual(self.post('yaris/bitir', t0 + 606, id=y['id'], yazilan=tam, sure=6).status_code, 409)
+
     def test_active_count_expires(self):
         self.assertEqual(self.post('nabiz', 1_800_000_000).get_json()['aktif'], 1)
         with patch('klavye_yaris.time.time', return_value=1_800_000_200):
@@ -68,6 +92,12 @@ class KlavyeYarisTest(unittest.TestCase):
                 sonuc = self.post('yaris/bitir', simdi + 180, kimlik=kimlik, id=yaris['id'],
                                   yazilan=' '.join(hedef.split()[:40 - i])).get_json()
                 self.assertEqual(len(sonuc['ilk10']), 4 if i < 10 else 0)
+            kendi = self.post('metin-liderlik/ben', simdi + 200, kimlik='fixture-kimlik-0010', metinIdx=1)
+            self.assertEqual(kendi.status_code, 200)
+            self.assertIn('no-store', kendi.headers['Cache-Control'])
+            self.assertEqual(kendi.get_json()['siralar']['tum'], {'sira': 11, 'dogru': 30})
+            bos = self.post('metin-liderlik/ben', simdi + 200, metinIdx=1).get_json()
+            self.assertTrue(all(sira is None for sira in bos['siralar'].values()))
             with patch('klavye_yaris.time.time', return_value=simdi + 200):
                 a = self.client.get('/api/klavye/metin-liderlik?metinIdx=0').get_json()['donemler']
                 b = self.client.get('/api/klavye/metin-liderlik?metinIdx=1').get_json()['donemler']

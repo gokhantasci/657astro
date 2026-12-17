@@ -32,6 +32,16 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   </header>
 
   <div class="container page" style="display:grid;gap:18px" data-op-gecmis-root>
+    <section class="panel" data-solid aria-labelledby="op-gunluk-baslik">
+      <div class="panel__head"><h2 id="op-gunluk-baslik">Günlük çalışma ve site süresi</h2></div>
+      <p class="op-gunluk-not" id="op-gunluk-not">İstanbul saatine göre son 90 gün. Süre, OnParmak sekmesi görünür ve odaktayken ölçülür. Toplam tuşa silme gibi doğruluğu değerlendirilemeyen vuruşlar dahildir. Kelime sayıları tamamlanan çalışma ve sınavlardan gelir. Çizgi, ölçüm kaydı bulunmadığını gösterir.</p>
+      <div class="op-gunluk-kap" role="region" tabindex="0" aria-label="Kaydırılabilir günlük ölçüm tablosu">
+        <table aria-describedby="op-gunluk-not">
+          <thead><tr><th scope="col">Gün</th><th scope="col">Toplam tuş</th><th scope="col">Doğru tuş</th><th scope="col">Hatalı tuş</th><th scope="col">Doğru kelime</th><th scope="col">Yanlış kelime</th><th scope="col">Site süresi</th></tr></thead>
+          <tbody data-op-gunluk-satirlar><tr><td colspan="7">Henüz günlük kayıt yok.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <div class="op-kb-row" role="group" aria-label="Klavye düzeni" style="margin:0">
@@ -120,6 +130,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </SubdomainLayout>
 
 <style>
+  .op-gunluk-not { margin: 1rem; color: var(--op-muted); }
+  .op-gunluk-kap { overflow-x: auto; margin: 0 1rem 1rem; }
+  .op-gunluk-kap table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .op-gunluk-kap :global(th), .op-gunluk-kap :global(td) { padding: .7rem .8rem; text-align: right; white-space: nowrap; }
+  .op-gunluk-kap :global(th:first-child), .op-gunluk-kap :global(td:first-child) { text-align: left; }
+  .op-gunluk-kap thead { border-bottom: 1px solid var(--op-line); }
+  .op-gunluk-kap tbody :global(tr + tr) { border-top: 1px solid var(--op-line); }
 .op-g-ozet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
 .op-g-streak{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--op-line);border-radius:10px;background:var(--op-panel);}
 .op-g-streak__left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;}
