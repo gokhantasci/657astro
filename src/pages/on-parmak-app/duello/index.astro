@@ -339,9 +339,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         <div class="du-body">
           <div id="pbTrack" class="du-track" style="margin-bottom:14px"></div>
           <div id="pbChart" class="du-chart-box" style="margin-bottom:14px" hidden></div>
+          <p class="du-sonuc-not" data-du-sonuc-not></p>
           <div style="overflow-x:auto">
             <table class="du-table">
-              <thead><tr><th>Sıra</th><th>Oyuncu</th><th>Net Kelime/Dk</th><th>Ham</th><th>Doğruluk</th><th>Hata</th><th>İlerleme</th></tr></thead>
+              <thead><tr><th>Sıra</th><th>Oyuncu</th><th>Toplam Kelime</th><th>Yanlış Kelime</th><th>Net Kelime/Dk</th><th>Ham</th><th>Doğruluk</th><th>Harf Hatası</th><th>İlerleme</th></tr></thead>
               <tbody id="rmResultBody"></tbody>
             </table>
           </div>
@@ -492,6 +493,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-chat-form { display: flex; align-items: center; gap: 6px; padding: 8px; border-top: 1px solid var(--op-line); }
   .du-root .du-chat-form input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); font-size: 12.5px; box-sizing: border-box; }
   .du-root .du-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .du-root .du-sonuc-not { margin: 0 0 8px; font-size: 12px; color: var(--op-muted); }
   .du-root .du-table th, .du-root .du-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-line); text-align: left; }
   .du-root .du-mini-select { border: 1px solid var(--op-line); background: var(--op-panel); color: var(--op-ink); border-radius: 6px; height: 26px; padding: 0 8px; font-size: 11.5px; }
   .du-root .du-live-settings { border: 1px solid var(--op-line); border-radius: 8px; padding: 8px 12px; background: var(--color-paper-3); }
@@ -524,6 +526,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
 <script>
   import { hataliCalismaKaydet } from '../../../lib/klavye-hatali-kelimeler';
+  import { yanlisKelimeSayisi } from '../../../lib/klavye-kelime-gruplari';
   import { telemetriHataOzetKaydet } from '../../../lib/onparmak-telemetri';
 
   const AVATARS = [
@@ -812,7 +815,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       players: (srv.players || []).map((p: any) => ({
         id: p.id, name: p.name, avatar: p.avatar, color: p.color || '#1389B8',
         isBot: Boolean(p.isBot), progress: p.progress || 0, wpm: p.wpm || 0,
-        rawWpm: p.rawWpm || 0, acc: p.acc ?? 100, errors: p.errors || 0, words: p.words || 0,
+        rawWpm: p.rawWpm || 0, acc: p.acc ?? 100, errors: p.errors || 0, words: p.words || 0, wrongWords: p.wrongWords ?? null,
         timeline: p.timeline || [],
       })),
       chat: srv.chat || [],
@@ -999,7 +1002,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   });
 
   // Düello Motoru (tam özellik: canlı oda, bot, sohbet, canlı pist, playback, analiz)
-  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
+  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; wrongWords?: number | null; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
   let room: any = null;
   let tickTimer: number | null = null;
   let pbTimer: number | null = null;
@@ -1120,7 +1123,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       showColors: payload.settings.showColors,
       text,
       countdownLeft: 3,
-      players: [{ id: 'me', name: nm, avatar: myAvatar, color: myColor, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [] }],
+      players: [{ id: 'me', name: nm, avatar: myAvatar, color: myColor, isBot: false, progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, wrongWords: 0, timeline: [] }],
       chat: [{ name: 'Sistem', avatar: 'ℹ️', text: 'Oda yerel modda oluşturuldu. Bot ekleyip düelloyu başlatabilirsiniz.' }],
     };
     syncLiveSettingsInputs();
@@ -1145,7 +1148,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       room.players.push({
         id: 'bot_' + Math.random().toString(36).slice(2, 7),
         name: `Bot (${tier})`, avatar: ['⚡','🦅','🎯','🚀'][room.players.length % 4], color: '#475569',
-        isBot: true, botWpm: map[tier], progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, timeline: [],
+        isBot: true, botWpm: map[tier], progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, wrongWords: 0, timeline: [],
       });
       renderRoom();
     });
@@ -1274,6 +1277,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         p.rawWpm = p.wpm + 2;
         p.acc = 96;
         p.errors = Math.max(0, Math.round(chars * 0.02));
+        p.wrongWords = Math.min(p.errors, p.words);
         p.timeline.push({ t: Math.round(elapsed * 10) / 10, pos: p.progress, wpm: p.wpm, err: p.errors, acc: p.acc });
       }
       const me = room.players.find((p: Player) => p.id === myPlayerId) || room.players[0];
@@ -1316,6 +1320,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     me.progress = Math.min(100, Math.round((val.length / room.text.length) * 100));
     me.errors = err;
     me.words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    me.wrongWords = yanlisKelimeSayisi(String(room.text || ''), val);
     me.rawWpm = Math.round((val.length / 5) / elapsedMin);
     me.acc = val.length ? Math.max(0, Math.round(((val.length - err) / val.length) * 1000) / 10) : 100;
     me.wpm = Math.round(me.rawWpm * (me.acc / 100));
@@ -1326,7 +1331,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       lastProgressSent = Date.now();
       fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/progress`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ playerId: myPlayerId, progress: me.progress, wpm: me.wpm, rawWpm: me.rawWpm, acc: me.acc, errors: me.errors, words: me.words }),
+        body: JSON.stringify({ playerId: myPlayerId, progress: me.progress, wpm: me.wpm, rawWpm: me.rawWpm, acc: me.acc, errors: me.errors, words: me.words, wrongWords: me.wrongWords }),
       }).catch(() => {});
     }
     if (!isRemoteRoom && me.progress >= 100) finishLocalRace();
@@ -1449,7 +1454,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const sorted = [...room.players].sort((a: Player, b: Player) => b.wpm - a.wpm);
     saveDuelToHistory(sorted);
     document.getElementById('rmResultBody')!.innerHTML = sorted.map((p: Player, i: number) => `
-      <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
+      <tr><td><strong>#${i + 1}</strong></td><td>${avBadge(p.avatar, p.color)}${esc(p.name)}</td><td>${p.words}</td><td>${p.words ? p.wrongWords ?? '—' : 0}</td><td><strong>${p.wpm}</strong></td><td>${p.rawWpm}</td><td>%${p.acc}</td><td>${p.errors}</td><td>%${p.progress}</td></tr>`).join('');
+    document.querySelector('[data-du-sonuc-not]')!.textContent = `Yarış süresi: ${String(Math.round((Number(room.durationSec) || 180) / 6) / 10).replace('.', ',')} dk. Net Kelime/Dk her 5 vuruşu bir kelime sayar; Toplam Kelime yazılan gerçek kelime sayısıdır.`;
     renderPlayback(0);
     renderReplayChart(sorted);
   }

@@ -1,4 +1,5 @@
 import { EN_SIK_TURKCE_KELIMELER, TURKCE_ALINTILAR } from '../lib/klavye-calisma-modlari';
+import { KELIME_GRUPLARI, grupAkisi, kelimeGrubu, yanlisKelimeSayisi } from '../lib/klavye-kelime-gruplari';
 import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { metinHazirla, type YazimModu } from '../lib/klavye-degerlendirme';
 import {
@@ -39,7 +40,7 @@ import {
   yazmaSonucGuncelle,
 } from '../lib/onparmak-istatistik';
 
-type SpeedMode = 'time' | 'count' | 'quotes' | 'text' | 'custom' | 'free';
+type SpeedMode = 'time' | 'count' | 'grup' | 'quotes' | 'text' | 'custom' | 'free';
 type WritingStyle =
   | 'klasik'
   | 'satirici'
@@ -82,6 +83,7 @@ if (root) {
     customDur: 90,
     cntSelect: '25',
     customCnt: 40,
+    wordGroup: kelimeGrubu(kayitli.hizGrup).id,
     quoteIdx: 0,
     quoteLen: 'tumu' as 'tumu' | 'kisa' | 'orta' | 'uzun',
     groupId: kayitli.grupId || 'pgm-2026',
@@ -127,6 +129,7 @@ if (root) {
   function hizTestiKimligi(): string {
     if (run.odakTekrari) return `hiz-odak-tekrari:${state.kb}`;
     if (state.mode === 'text') return `hiz-metin:${state.groupId}:${state.textIdx + 1}`;
+    if (state.mode === 'grup') return `hiz-grup:${state.wordGroup}:${state.durSelect}`;
     if (state.mode === 'quotes') return `hiz-alinti:${state.quoteIdx + 1}`;
     return `hiz-${state.mode}:${state.durSelect}`;
   }
@@ -185,6 +188,10 @@ if (root) {
   function buildTarget() {
     if (effectiveStyle() === 'zen') return '';
     if (state.mode === 'custom') return metinHazirla(state.customText.trim() || 'Lütfen kendi metninizi yazın.', state.imla);
+    if (state.mode === 'grup') {
+      const adet = Math.max(70, (currentDur() || 60) * 2);
+      return metinHazirla(grupAkisi(kelimeGrubu(state.wordGroup).kelimeler, adet), state.imla);
+    }
     if (state.mode === 'quotes') return metinHazirla((ALINTILAR[state.quoteIdx] || ALINTILAR[0]).metin, state.imla);
     if (state.mode === 'text' && arsivVeri) {
       const grp = arsivVeri.gruplar.find((g) => g.id === state.groupId) || arsivVeri.gruplar[0];
@@ -243,6 +250,7 @@ if (root) {
               <select id="htMode" data-ht-set="mode">
                 <option value="time" ${m === 'time' ? 'selected' : ''}>Süreli (kelime akışı)</option>
                 <option value="count" ${m === 'count' ? 'selected' : ''}>Kelime sayısı</option>
+                <option value="grup" ${m === 'grup' ? 'selected' : ''}>Kelime grubu</option>
                 <option value="quotes" ${m === 'quotes' ? 'selected' : ''}>Alıntılar</option>
                 <option value="text" ${m === 'text' ? 'selected' : ''}>Arşivden metin</option>
                 <option value="custom" ${m === 'custom' ? 'selected' : ''}>Özel metin</option>
@@ -257,7 +265,13 @@ if (root) {
                   <option value="karma" ${state.diff==='karma'?'selected':''}>Karma (Önerilen)</option>
                   <option value="zor" ${state.diff==='zor'?'selected':''}>Zor kelimeler</option>
                 </select>
-              </div>` : (m === 'quotes' ? `
+              </div>` : (m === 'grup' ? `
+              <div class="op-alan">
+                <label for="htWordGroup">Kelime grubu</label>
+                <select id="htWordGroup" data-ht-set="wordGroup">
+                  ${KELIME_GRUPLARI.map((g) => `<option value="${g.id}" ${state.wordGroup === g.id ? 'selected' : ''}>${esc(g.ad)}</option>`).join('')}
+                </select>
+              </div>` : m === 'quotes' ? `
               <div class="op-alan">
                 <label for="htQuoteLen">Alıntı uzunluğu (${filtreliAlintilar().length} alıntı)</label>
                 <select id="htQuoteLen" data-ht-set="quoteLen">
@@ -821,6 +835,11 @@ if (root) {
     metronom.durdur();
     run.active = false;
     const m = metrics();
+    const yazilanKelime = m.typedText.split(/\s+/).filter(Boolean).length;
+    // Kelime akışı stilinde her kelime boşlukla onaylanır; onaylananlar kendi sonucuyla sayılır.
+    const yanlisKelime = m.acc === null ? null : run.wordsState
+      ? run.wordsState.statuses.filter((dogru) => !dogru).length + (run.typed && !(run.wordsState.words[run.wordsState.idx] || '').startsWith(run.typed) ? 1 : 0)
+      : yanlisKelimeSayisi(run.target, run.typed);
     const buckets = Object.keys(run.secBuckets).sort((a, b) => Number(a) - Number(b)).map((k) => Math.round((run.secBuckets[Number(k)] / 5) * 60 / 5));
     const series = buckets.length ? buckets : [m.wpm];
     const ritim = tutarlilikVePatlamaHesapla(series);
@@ -864,11 +883,11 @@ if (root) {
       cur.unshift({
         tarih: new Date().toISOString(),
         grup: 'Hız Testi',
-        metin: run.odakTekrari ? 'Hatalı Kelime Tekrarı' : state.mode === 'free' ? 'Serbest Yazma (Zen)' : state.mode === 'quotes' ? `Alıntı · ${ALINTILAR[state.quoteIdx]?.kaynak || 'Türkçe'}` : `Hız Testi (${state.mode})`,
+        metin: run.odakTekrari ? 'Hatalı Kelime Tekrarı' : state.mode === 'free' ? 'Serbest Yazma (Zen)' : state.mode === 'grup' ? `Kelime Grubu · ${kelimeGrubu(state.wordGroup).ad}` : state.mode === 'quotes' ? `Alıntı · ${ALINTILAR[state.quoteIdx]?.kaynak || 'Türkçe'}` : `Hız Testi (${state.mode})`,
         sure: m.sec,
         net: Math.round(m.typedText.split(/\s+/).filter(Boolean).length * ((m.acc ?? 100) / 100)),
-        dogru: m.typedText.split(/\s+/).filter(Boolean).length,
-        hatali: 0,
+        dogru: yazilanKelime - (yanlisKelime ?? 0),
+        hatali: yanlisKelime ?? 0,
         atlanan: 0,
         dks: m.wpm,
         dogruluk: m.acc ?? 0,
@@ -920,6 +939,12 @@ if (root) {
             <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Karakter/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.cpm}</strong></div>
             <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Doğruluk</small><strong data-ht-res-acc style="display:block;font-size:24px;color:var(--op-heading)">${m.acc === null ? '—' : `%${m.acc}`}</strong></div>
           </div>
+          <div class="ht-sonuc-metrikler" data-ht-res-kelime>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Toplam Kelime</small><strong data-ht-res-toplam>${yazilanKelime}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Doğru Kelime</small><strong data-ht-res-dogru>${yanlisKelime === null ? '—' : yazilanKelime - yanlisKelime}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Yanlış Kelime</small><strong data-ht-res-yanlis>${yanlisKelime ?? '—'}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Süre</small><strong data-ht-res-sure>${fmt(m.sec)}</strong></div>
+          </div>
           <div class="ht-sonuc-metrikler">
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Doğru Karakter</small><strong>${m.correctChars}</strong></div>
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Hatalı Karakter</small><strong>${m.wrongChars}</strong></div>
@@ -966,6 +991,7 @@ if (root) {
       hizMod: state.mode,
       hizSure: state.durSelect,
       hizZorluk: state.diff,
+      hizGrup: state.wordGroup,
       hizVk: state.vk,
     });
   }

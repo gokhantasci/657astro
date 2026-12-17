@@ -25,7 +25,8 @@ export interface OnParmakTercihler {
   ses: boolean;
   kronometreSesi: boolean;
   sanalKlavye: boolean;
-  hizMod: 'time' | 'count' | 'quotes' | 'text' | 'custom' | 'free';
+  hizMod: 'time' | 'count' | 'grup' | 'quotes' | 'text' | 'custom' | 'free';
+  hizGrup: string;
   hizSure: string;
   hizZorluk: 'temel' | 'karma' | 'zor';
   hizVk: 'auto' | 'always' | 'off';
@@ -44,6 +45,7 @@ export const VARSAYILAN_TERCIHLER: OnParmakTercihler = {
   kronometreSesi: true,
   sanalKlavye: true,
   hizMod: 'time',
+  hizGrup: 'hukuk',
   hizSure: '60',
   hizZorluk: 'karma',
   hizVk: 'auto',
@@ -79,7 +81,8 @@ export function tercihOku(storage?: Storage | null): OnParmakTercihler {
       ses: Boolean(raw?.ses),
       kronometreSesi: raw?.kronometreSesi === false ? false : true,
       sanalKlavye: raw?.sanalKlavye === false ? false : true,
-      hizMod: ['time', 'count', 'quotes', 'text', 'custom', 'free'].includes(raw?.hizMod)
+      hizGrup: typeof raw?.hizGrup === 'string' && raw.hizGrup ? raw.hizGrup : 'hukuk',
+      hizMod: ['time', 'count', 'grup', 'quotes', 'text', 'custom', 'free'].includes(raw?.hizMod)
         ? raw.hizMod
         : 'time',
       hizSure: typeof raw?.hizSure === 'string' && raw.hizSure ? raw.hizSure : '60',
