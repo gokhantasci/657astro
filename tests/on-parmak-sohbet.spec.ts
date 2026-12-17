@@ -49,3 +49,9 @@ test('sunucu yoksa sohbet bölümü görünmez', async ({ page }) => {
   await page.waitForTimeout(500);
   await expect(page.locator('[data-genel-sohbet]')).toBeHidden();
 });
+
+test('hiç mesaj yokken boş durum yazısı görünür', async ({ page }) => {
+  await page.route('http://127.0.0.1:3025/**', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ ok: true, mesajlar: [], rooms: [], stats: {} }) }));
+  await page.goto('/on-parmak-app/duello/');
+  await expect(page.locator('[data-gs-liste] li')).toHaveText('Henüz mesaj yok. İlk selamı siz verin.');
+});

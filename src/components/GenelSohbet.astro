@@ -34,7 +34,7 @@
     }
 
     type Mesaj = { id: string; ad: string; metin: string; at: number };
-    let son = '';
+    let son: string | null = null; // ilk çizimde boş liste de yazılır
     const ciz = (mesajlar: Mesaj[]) => {
       const imza = mesajlar.map((m) => m.id).join();
       if (imza === son) return;
@@ -65,7 +65,6 @@
         bos.className = 'gs-bos';
         bos.textContent = 'Henüz mesaj yok. İlk selamı siz verin.';
         liste.append(bos);
-        son = '';
       }
       if (altta) liste.scrollTop = liste.scrollHeight;
     };
