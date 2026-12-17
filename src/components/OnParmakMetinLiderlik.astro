@@ -37,13 +37,13 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
   .op-liderlik-liste > p { display: grid; place-content: center; min-height: 9.5rem; margin: 0; border: 1px dashed var(--op-line, var(--color-rule)); border-radius: 8px; color: var(--op-muted, var(--color-ink)); }
   .op-liderlik-liste > p[hidden] { display: none; }
   .op-liderlik-liste ol { margin: 0; padding: 0; list-style: none; counter-reset: sira; }
-  .op-liderlik-liste li { display: flex; align-items: center; gap: 12px; min-height: 3rem; border-bottom: 1px solid var(--op-line, var(--color-rule)); counter-increment: sira; }
-  .op-liderlik-liste li:last-child { border-bottom: 0; }
-  .op-liderlik-liste li::before { content: counter(sira); display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--op-line, var(--color-rule)); font-weight: 700; font-size: var(--text-sm); }
-  .op-liderlik-liste li:first-child::before { border-color: var(--op-accent, var(--color-ink)); background: var(--op-tint, var(--color-paper-3)); }
-  .op-liderlik-liste li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-  .op-liderlik-liste .ml-ayrac { display: none; }
-  .op-liderlik-liste li strong { margin-inline-start: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .op-liderlik-liste :global(li) { display: flex; align-items: center; gap: 12px; min-height: 3rem; border-bottom: 1px solid var(--op-line, var(--color-rule)); counter-increment: sira; }
+  .op-liderlik-liste :global(li:last-child) { border-bottom: 0; }
+  .op-liderlik-liste :global(li::before) { content: counter(sira); display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--op-line, var(--color-rule)); font-weight: 700; font-size: var(--text-sm); }
+  .op-liderlik-liste :global(li:first-child::before) { border-color: var(--op-accent, var(--color-ink)); background: var(--op-tint, var(--color-paper-3)); }
+  .op-liderlik-liste :global(.ml-ad) { min-width: 0; overflow-wrap: anywhere; }
+  .op-liderlik-liste :global(.ml-kelime) { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .op-liderlik-liste :global(.ml-hiz) { white-space: nowrap; color: var(--op-muted, var(--color-ink)); font-size: .8rem; }
   .op-liderlik-durum { margin: 0 0 8px; }
   .op-liderlik-durum:empty { display: none; }
 </style>
