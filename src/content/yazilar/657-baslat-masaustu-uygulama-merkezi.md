@@ -32,7 +32,7 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## Merkezdeki Uygulamalar
 
-1. **Dikte 657** (`v1.2.9`) — Telefondan bilgisayara güvenli dikte aktarımı ve çevrimdışı Whisper STT
+1. **Dikte 657** (`v1.3.0`) — Telefondan bilgisayara güvenli dikte aktarımı ve çevrimdışı Whisper STT
 2. **Barkod 657** (`v2.1.9`) — Telefon kamerasından anlık barkod okutma
 3. **Terfi Cetveli Sihirbazı** (`v1.3.1`) — 12 adımda hâkim terfi iş cetveli
 4. **Yargılama Gideri** (`v3.4.5`) — Dönem bazlı tebligat, e-tebligat, KEP ve harç hesabı
