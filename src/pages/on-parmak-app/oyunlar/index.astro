@@ -6,7 +6,7 @@ import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
 
 const anahtarlar = hizmetAnahtarKelimeleri('onparmak-dersler');
 const title = 'Türkçe Klavye Oyunları (Kelime Yağmuru, Hız Jeti, Parmak Refleks) | onparmak.657.com.tr';
-const description = 'F ve Q klavye hızınızı ve reflekslerinizi geliştiren yalnızca Türkçe mini klavye oyunları: Kelime Yağmuru, Hız Jeti ve Parmak Refleks.';
+const description = 'F ve Q klavye hızınızı ve reflekslerinizi geliştiren yalnızca Türkçe mini klavye oyunları: Kelime Yağmuru, Hız Jeti, Parmak Refleks ve 21 seviyeli kelime oyunu.';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -38,7 +38,7 @@ const jsonLd = [
     <div class="container">
       <div class="dir__head">
         <h1>Türkçe On Parmak Yazma Oyunları</h1>
-        <p>Zabıt kâtipliği sınavlarına hazırlanırken parmak refleksinizi ve kelime tanıma hızınızı artıran üç Türkçe mini klavye oyunu.</p>
+        <p>Zabıt kâtipliği sınavlarına hazırlanırken parmak refleksinizi ve kelime tanıma hızınızı artıran Türkçe mini klavye oyunları.</p>
       </div>
     </div>
   </header>
@@ -53,6 +53,7 @@ const jsonLd = [
         <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="refleks" aria-pressed="false">Parmak Refleks</button>
         <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="yaris" aria-pressed="false">Kâtip Yarışı (Düello)</button>
         <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="ngram" aria-pressed="false">N-Gram Akış</button>
+        <button type="button" class="btn btn--kucuk oyun-sekme" data-oyun-sec="seviye" aria-pressed="false">Seviye Oyunu (21 Seviye)</button>
       </div>
 
       <div class="oyun-ayar-satir">
@@ -124,6 +125,9 @@ const jsonLd = [
   .oyun-havuz-alan { display: grid; gap: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--color-muted); flex: 1 1 220px; }
   .oyun-havuz-alan select { min-block-size: 40px; }
   .oyun-duzen-alan, .oyun-aksiyon { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .oyun-sayfa :global(.oyun-seviyeler) { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .oyun-sayfa :global(.oyun-seviyeler .btn) { min-inline-size: 2.75rem; }
+  .oyun-sayfa :global(.oyun-seviyeler .btn:disabled) { opacity: .4; }
   .oyun-aciklama { margin: 0; font-size: var(--text-sm); color: var(--color-muted); max-inline-size: none; }
 
   .oyun-pano { padding: var(--space-md) var(--space-lg); display: grid; gap: var(--space-md); }

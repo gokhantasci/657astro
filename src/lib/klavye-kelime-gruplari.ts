@@ -54,6 +54,11 @@ export function yanlisKelimeSayisi(beklenen: string, yazilan: string): number {
   return kelimeler.filter((k, i) => k !== hedef[i] && !(yarimSon && i === kelimeler.length - 1 && hedef[i]?.startsWith(k))).length;
 }
 
+/** Seviye oyunu: her seviye 3 dakika (uygulama sınavı süresi); hedef her seviyede 10 kelime artar, 7. seviye 90 kelimedir. */
+export const SEVIYE_SAYISI = 21;
+export const SEVIYE_SURE_SN = 180;
+export const seviyeHedefi = (seviye: number) => 30 + (seviye - 1) * 10;
+
 export const kelimeGrubu = (id: string) => KELIME_GRUPLARI.find(g => g.id === id) || KELIME_GRUPLARI[0];
 
 /** Aynı kelime art arda gelmeden rastgele bir akış üretir. */

@@ -1,3 +1,4 @@
+import { SEVIYE_SAYISI, SEVIYE_SURE_SN, seviyeHedefi } from '../lib/klavye-kelime-gruplari';
 import { EN_SIK_TURKCE_KELIMELER } from '../lib/klavye-calisma-modlari';
 import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, PARMAK_ADLARI, type KlavyeDuzeni } from '../lib/klavye-analiz';
 import { tercihKaydet, tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo';
@@ -6,7 +7,7 @@ import { telemetriHataOzetKaydet } from '../lib/onparmak-telemetri';
 import { platformSayacYenile } from './platform-sayac';
 import { yazmaBaslangicKaydet } from '../lib/onparmak-istatistik';
 
-type OyunTuru = 'yagmur' | 'jet' | 'refleks' | 'yaris' | 'ngram';
+type OyunTuru = 'yagmur' | 'jet' | 'refleks' | 'yaris' | 'ngram' | 'seviye';
 type HavuzTuru = 'katiplik' | 'sik-turkce' | 'zor-turkce';
 
 const TURKCE_NGRAMLAR: readonly string[] = [
@@ -75,6 +76,8 @@ if (root) {
   let yanlisAdet = 0;
   let dalga = 1;
   let can = 3;
+  // Açık olan son seviyeden devam edilir.
+  let seviye = Math.min(SEVIYE_SAYISI, rekorlariOku().seviye + 1);
   let kalanSn = 60;
   let oyunBaslangicMs = 0;
   let oyunDetay: { hedef: string; yazilan: string; durum: string }[] = [];
@@ -127,14 +130,15 @@ if (root) {
     refleks: 'F/Q/E klavye parmak rehberiyle tek harf ve kısa Türkçe hece hedeflerine gecikmeden basın (Enter veya Boşluk gerekmez).',
     yaris: 'TypeRacer & Kâtip Düellosu tarzı: 30 kelimelik Türkçe parkurda 3 farklı hızdaki rakip kâtip botuna karşı canlı yarışın.',
     ngram: 'Ngram Type tarzı: Türkçenin en sık ikili/üçlü harf ve ek kalıplarını arka arkaya yüksek ritimle yazarak parmak geçişlerini hızlandırın.',
+    seviye: '21 seviyeli kelime yarışı: her seviyede 3 dakikada hedeflenen sayıda kelimeyi doğru yazın. 7. seviye, uygulama sınavındaki 90 kelimeye denktir.',
   };
 
   function rekorlariOku(): Record<OyunTuru, number> {
     try {
       const r = JSON.parse(localStorage.getItem(REKOR_KEY) || '{}') as Partial<Record<OyunTuru, number>>;
-      return { yagmur: r.yagmur ?? 0, jet: r.jet ?? 0, refleks: r.refleks ?? 0, yaris: r.yaris ?? 0, ngram: r.ngram ?? 0 };
+      return { yagmur: r.yagmur ?? 0, jet: r.jet ?? 0, refleks: r.refleks ?? 0, yaris: r.yaris ?? 0, ngram: r.ngram ?? 0, seviye: r.seviye ?? 0 };
     } catch {
-      return { yagmur: 0, jet: 0, refleks: 0, yaris: 0, ngram: 0 };
+      return { yagmur: 0, jet: 0, refleks: 0, yaris: 0, ngram: 0, seviye: 0 };
     }
   }
 
@@ -178,12 +182,14 @@ if (root) {
     elPuan.textContent = String(puan);
     elKombo.textContent = `${kombo}x`;
     elRekor.textContent = String(rekorlariOku()[aktifOyun]);
+    elRekor.previousElementSibling!.textContent = aktifOyun === 'seviye' ? 'Geçilen Seviye' : 'En Yüksek Skor';
     const toplam = dogruAdet + yanlisAdet;
     elDogruluk.textContent = `%${toplam > 0 ? Math.round((dogruAdet / toplam) * 100) : 100}`;
     if (aktifOyun === 'yagmur') {
       elCanSureEtiket.textContent = `Can · Dalga ${dalga}`;
       elCanSureDeger.textContent = '♥'.repeat(Math.max(0, can)) || '0';
     } else {
+      // Seviye oyununda rekor, geçilen en yüksek seviyedir.
       elCanSureEtiket.textContent = 'Kalan Süre';
       elCanSureDeger.textContent = `${kalanSn} sn`;
     }
@@ -206,7 +212,13 @@ if (root) {
     elGiris.disabled = true;
     elBaslatBtn.disabled = false;
     elDurdurBtn.disabled = true;
-    rekorKaydet(aktifOyun, puan);
+    const oynananSeviye = seviye;
+    const seviyeGecildi = aktifOyun === 'seviye' && dogruAdet >= seviyeHedefi(seviye);
+    if (aktifOyun !== 'seviye') rekorKaydet(aktifOyun, puan);
+    else if (seviyeGecildi) {
+      rekorKaydet('seviye', seviye);
+      seviye = Math.min(SEVIYE_SAYISI, seviye + 1);
+    }
     hudGuncelle();
 
     const toplam = dogruAdet + yanlisAdet;
@@ -233,6 +245,7 @@ if (root) {
           refleks: 'Parmak Refleksi',
           yaris: 'Kâtip Yarışı',
           ngram: 'N-Gram Akış',
+          seviye: `Seviye Oyunu · ${oynananSeviye}. seviye`,
         };
         const hataliKelimeler = oyunDetay
           .filter((d) => d.durum !== 'dogru')
@@ -250,7 +263,7 @@ if (root) {
           atlanan: 0,
           dks: oyunDks,
           dogruluk: dogrulukPct,
-          basarili: dogrulukPct >= 85 && dogruAdet >= 5,
+          basarili: aktifOyun === 'seviye' ? seviyeGecildi : dogrulukPct >= 85 && dogruAdet >= 5,
           klavye: duzen,
           stil: 'klasik',
           tur: 'oyun',
@@ -266,9 +279,9 @@ if (root) {
 
     elSonuc.innerHTML = `
       <strong>${baslik}</strong>
-      <p>Puan: <b>${puan}</b> · Doğru: <b>${dogruAdet}</b> · En yüksek kombo: <b>${enYuksekKombo}x</b> · Doğruluk: <b>%${dogrulukPct}</b>${ortTepki}</p>
+      <p>Puan: <b>${puan}</b> · Doğru: <b>${dogruAdet}</b>${aktifOyun === 'seviye' ? ` / ${seviyeHedefi(oynananSeviye)} · Yanlış: <b>${yanlisAdet}</b>` : ''} · En yüksek kombo: <b>${enYuksekKombo}x</b> · Doğruluk: <b>%${dogrulukPct}</b>${ortTepki}</p>
       <div class="oyun-sonuc__eylem">
-        <button type="button" class="btn btn--kucuk" data-oyun-tekrar>Tekrar Oyna</button>
+        <button type="button" class="btn btn--kucuk" data-oyun-tekrar>${seviyeGecildi && seviye > oynananSeviye ? `${seviye}. Seviyeye Geç` : 'Tekrar Oyna'}</button>
         <a class="btn btn--quiet btn--kucuk" href="/">3 Dk Resmî Sınava Geç →</a>
       </div>
     `;
@@ -392,11 +405,13 @@ if (root) {
       refleks: 'Parmak Refleks Oyunu',
       yaris: 'Kâtip Yarışı (Bot Düellosu)',
       ngram: 'N-Gram Akış (Bigram & Trigram)',
+      seviye: 'Seviye Oyunu',
     };
     elSahne.innerHTML = `
       <div class="oyun-bekleme">
         <strong>${etiketler[aktifOyun]}</strong>
         <p>${ACIKLAMALAR[aktifOyun]}</p>
+        ${aktifOyun === 'seviye' ? seviyeSecimi() : ''}
         <p><small>Başlamak için yukarıdaki “Oyunu Başlat” düğmesine basın.</small></p>
       </div>
     `;
@@ -446,6 +461,35 @@ if (root) {
     rafId = requestAnimationFrame(yagmurKare);
   }
 
+  function seviyeSecimi() {
+    const acik = Math.min(SEVIYE_SAYISI, rekorlariOku().seviye + 1);
+    const dugmeler = Array.from({ length: SEVIYE_SAYISI }, (_, i) => i + 1).map((n) =>
+      `<button type="button" class="btn btn--kucuk${n === seviye ? '' : ' btn--quiet'}" data-seviye="${n}" aria-pressed="${n === seviye}" ${n > acik ? 'disabled' : ''} title="${seviyeHedefi(n)} kelime">${n}</button>`
+    ).join('');
+    return `<div class="oyun-seviyeler" role="group" aria-label="Seviye seçimi">${dugmeler}</div>
+      <p><strong>${seviye}. seviye:</strong> 3 dakikada ${seviyeHedefi(seviye)} doğru kelime</p>`;
+  }
+
+  function seviyeCiz() {
+    const hedef = seviyeHedefi(seviye);
+    elSahne.innerHTML = `
+      <div class="oyun-jet-alan" data-oyun-tur="seviye">
+        <div class="oyun-jet-pist"><span>${seviye}. seviye · ${dogruAdet} / ${hedef} kelime</span>
+          <div class="oyun-jet-pist__ray"><div class="oyun-jet-pist__dolgu" style="width:${Math.min(100, (dogruAdet / hedef) * 100)}%"></div></div>
+        </div>
+        <div class="oyun-jet-hedef" data-oyun-hedef>${jetSira[jetIndeks] ?? ''}</div>
+        <div class="oyun-jet-kuyruk">${jetSira.slice(jetIndeks + 1, jetIndeks + 7).map((k) => `<span>${k}</span>`).join('')}</div>
+      </div>`;
+  }
+
+  function seviyeKelimeleri() {
+    const havuz = havuzKelimeleri();
+    const sira: string[] = [];
+    // Hedefin iki katı kelime hazır dursun; yanlış yazılan kelime de sıradan düşer.
+    while (sira.length < seviyeHedefi(seviye) * 2) sira.push(...karistir(havuz));
+    return sira;
+  }
+
   function oyunuBaslat() {
     donguyuDurdur();
     calisiyor = true;
@@ -457,7 +501,7 @@ if (root) {
     yanlisAdet = 0;
     dalga = 1;
     can = 3;
-    kalanSn = aktifOyun === 'refleks' ? 45 : 60;
+    kalanSn = aktifOyun === 'refleks' ? 45 : aktifOyun === 'seviye' ? SEVIYE_SURE_SN : 60;
     oyunBaslangicMs = performance.now();
     oyunDetay = [];
     oyunHataliTuslar = new Map<string, number>();
@@ -514,7 +558,11 @@ if (root) {
       return;
     }
 
-    if (aktifOyun === 'ngram') {
+    if (aktifOyun === 'seviye') {
+      jetSira = seviyeKelimeleri();
+      jetIndeks = 0;
+      seviyeCiz();
+    } else if (aktifOyun === 'ngram') {
       jetSira = [...karistir([...TURKCE_NGRAMLAR]), ...karistir([...TURKCE_NGRAMLAR])];
       jetIndeks = 0;
       kalanSn = 60;
@@ -616,6 +664,30 @@ if (root) {
       return;
     }
 
+    if (aktifOyun === 'seviye') {
+      const aktif = jetSira[jetIndeks] ?? '';
+      if (temiz === aktif) {
+        oyunDetay.push({ hedef: aktif, yazilan: temiz, durum: 'dogru' });
+        dogruAdet++;
+        kombo++;
+        if (kombo > enYuksekKombo) enYuksekKombo = kombo;
+        puan += aktif.length * 3 + kombo * 2;
+      } else if (ham.endsWith(' ') && temiz.length > 0) {
+        yanlisAdet++;
+        kombo = 0;
+        oyunHataIsle(aktif, temiz);
+      } else {
+        return;
+      }
+      elGiris.value = '';
+      jetIndeks++;
+      if (jetIndeks >= jetSira.length) jetSira.push(...karistir(havuzKelimeleri()));
+      seviyeCiz();
+      hudGuncelle();
+      if (dogruAdet >= seviyeHedefi(seviye)) oyunuBitir('Seviye Geçildi!');
+      return;
+    }
+
     // Parmak Refleks: harf/hece tam eşleştiğinde otomatik geç
     if (ham === refleksHedef) {
       const sureMs = performance.now() - refleksBaslangic;
@@ -652,6 +724,13 @@ if (root) {
     })
   );
 
+  elSahne.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-seviye]');
+    if (!btn || calisiyor) return;
+    seviye = Number(btn.dataset.seviye);
+    beklemeEkraniniCiz();
+  });
+
   elHavuzSec.addEventListener('change', () => {
     aktifHavuz = (elHavuzSec.value as HavuzTuru) || 'katiplik';
   });
@@ -671,7 +750,7 @@ if (root) {
 
   // URL parametresi ile doğrudan oyun seçimi (?oyun=yaris | ?oyun=ngram)
   const qOyun = new URLSearchParams(window.location.search).get('oyun') as OyunTuru | null;
-  if (qOyun && ['yagmur', 'jet', 'refleks', 'yaris', 'ngram'].includes(qOyun)) {
+  if (qOyun && ['yagmur', 'jet', 'refleks', 'yaris', 'ngram', 'seviye'].includes(qOyun)) {
     aktifOyun = qOyun;
     elOyunBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.oyunSec === aktifOyun)));
   }
