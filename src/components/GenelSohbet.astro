@@ -1,0 +1,121 @@
+---
+// Düello sayfasındaki küçük genel sohbet. Sunucu yanıt vermezse bölüm hiç görünmez.
+---
+<div class="panel du-card gs" data-genel-sohbet hidden>
+  <div class="op-ph"><span>Genel Sohbet</span><small>Üyelik yok · mesajlar kaydedilmez</small></div>
+  <div class="du-body">
+    <ul class="gs-liste" data-gs-liste aria-live="polite" aria-label="Sohbet mesajları"></ul>
+    <form class="gs-form" data-gs-form>
+      <label class="visually-hidden" for="gs-metin">Mesajınız</label>
+      <input id="gs-metin" type="text" maxlength="200" autocomplete="off" placeholder="Mesaj yazın…" />
+      <button type="submit" class="btn btn--kucuk">Gönder</button>
+    </form>
+    <p class="gs-hata" data-gs-hata role="alert" hidden></p>
+    <p class="gs-not">Hakaret, reklam, bağlantı ve telefon gibi kişisel bilgiler engellenir. Uygunsuz bulduğunuz mesajı “Bildir” ile işaretleyin.</p>
+  </div>
+</div>
+
+<script>
+  const kutu = document.querySelector<HTMLElement>('[data-genel-sohbet]');
+  if (kutu) {
+    const API = location.hostname === '127.0.0.1' || location.hostname === 'localhost'
+      ? 'http://127.0.0.1:3025/api/sohbet'
+      : 'https://duello.657.com.tr/api/sohbet';
+    const liste = kutu.querySelector<HTMLUListElement>('[data-gs-liste]')!;
+    const form = kutu.querySelector<HTMLFormElement>('[data-gs-form]')!;
+    const giris = form.querySelector('input')!;
+    const hata = kutu.querySelector<HTMLElement>('[data-gs-hata]')!;
+
+    let kimlik = '';
+    try { kimlik = localStorage.getItem('657:sohbet:kimlik') || ''; } catch { /* depolama kapalı */ }
+    if (kimlik.length < 8) {
+      kimlik = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      try { localStorage.setItem('657:sohbet:kimlik', kimlik); } catch { /* depolama kapalı */ }
+    }
+
+    type Mesaj = { id: string; ad: string; metin: string; at: number };
+    let son = '';
+    const ciz = (mesajlar: Mesaj[]) => {
+      const imza = mesajlar.map((m) => m.id).join();
+      if (imza === son) return;
+      son = imza;
+      const altta = liste.scrollHeight - liste.scrollTop - liste.clientHeight < 40;
+      liste.replaceChildren(...mesajlar.map((m) => {
+        const li = document.createElement('li');
+        const ad = document.createElement('strong');
+        ad.textContent = m.ad;
+        const saat = document.createElement('time');
+        saat.textContent = new Date(m.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        const metin = document.createElement('span');
+        metin.textContent = m.metin;
+        const bildir = document.createElement('button');
+        bildir.type = 'button';
+        bildir.className = 'gs-bildir';
+        bildir.textContent = 'Bildir';
+        bildir.addEventListener('click', () => {
+          bildir.disabled = true;
+          bildir.textContent = 'Bildirildi';
+          void fetch(`${API}/${encodeURIComponent(m.id)}/bildir`, { method: 'POST' }).catch(() => {});
+        });
+        li.append(ad, saat, metin, bildir);
+        return li;
+      }));
+      if (!mesajlar.length) {
+        const bos = document.createElement('li');
+        bos.className = 'gs-bos';
+        bos.textContent = 'Henüz mesaj yok. İlk selamı siz verin.';
+        liste.append(bos);
+        son = '';
+      }
+      if (altta) liste.scrollTop = liste.scrollHeight;
+    };
+
+    const yenile = async () => {
+      // Sayfa arka plandayken ya da odadayken (bölüm görünmüyorken) istek atılmaz.
+      if (document.hidden || (!kutu.hidden && !kutu.offsetParent)) return;
+      try {
+        const r = await fetch(API);
+        if (!r.ok) return;
+        const veri = await r.json();
+        kutu.hidden = false;
+        ciz(veri.mesajlar);
+      } catch { /* sunucu yoksa bölüm gizli kalır */ }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const metin = giris.value.trim();
+      if (!metin) return;
+      hata.hidden = true;
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kimlik, metin }) });
+        const veri = await r.json();
+        if (!r.ok) { hata.textContent = veri.error || 'Mesaj gönderilemedi.'; hata.hidden = false; return; }
+        giris.value = '';
+        ciz(veri.mesajlar);
+        liste.scrollTop = liste.scrollHeight;
+      } catch {
+        hata.textContent = 'Sohbet sunucusuna ulaşılamadı.';
+        hata.hidden = false;
+      }
+    });
+
+    void yenile();
+    window.setInterval(yenile, 6000);
+  }
+</script>
+
+<style is:global>
+  .gs { grid-column: 1 / -1; }
+  .gs[hidden] { display: none; }
+  .gs-liste { list-style: none; margin: 0; padding: 0; max-block-size: 260px; overflow-y: auto; display: grid; gap: 6px; align-content: start; }
+  .gs-liste li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 13px; overflow-wrap: anywhere; }
+  .gs-liste time { font-size: 11px; color: var(--op-muted); }
+  .gs-liste li > span { flex: 1 1 12rem; }
+  .gs-bildir { border: 0; background: none; padding: 2px 4px; font: inherit; font-size: 11px; color: var(--op-muted); cursor: pointer; }
+  .gs-bos { color: var(--op-muted); }
+  .gs-form { display: flex; gap: 8px; }
+  .gs-form input { flex: 1; min-width: 0; min-height: 38px; padding: 0 12px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--op-ink); }
+  .gs-hata { margin: 0; font-size: 12.5px; color: #b91c1c; }
+  .gs-not { margin: 0; font-size: 11.5px; color: var(--op-muted); }
+</style>
