@@ -1,0 +1,38 @@
+[data-instagram657] {
+  --social-bg: #fff;
+  --social-text: #251f24;
+  --social-line: #d9d0d6;
+  --social-hover: #f4e8ef;
+  --social-link: #86133e;
+  --social-button: #86133e;
+  color: var(--social-text);
+  font: 14px/1.5 system-ui,sans-serif;
+}
+:root:is([data-theme="dark"],[data-theme="nord"],.dark) [data-instagram657] {
+  --social-bg: #25252a;
+  --social-text: #f5f1f4;
+  --social-line: #55505a;
+  --social-hover: #38313b;
+  --social-link: #ffb6d4;
+  --social-button: #a02255;
+}
+.social657-shortcuts { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 18px; padding:6px 12px; }
+.social657-shortcuts button, .social657-close { appearance:none; font:inherit; cursor:pointer; color:inherit; background:transparent; border:0; }
+.social657-shortcuts button { min-height:36px; padding:4px 8px; color:var(--social-link); text-decoration:underline; text-underline-offset:3px; }
+.social657-shortcuts button:hover, .social657-shortcuts button[aria-expanded="true"], .social657-close:hover { background:var(--social-hover); border-radius:6px; }
+.social657-panel {
+  position:fixed; inset-inline-end:clamp(8px,2vw,24px); inset-block-end:max(10px,env(safe-area-inset-bottom));
+  z-index:70; box-sizing:border-box; inline-size:min(26rem,calc(100% - 24px));
+  max-block-size:calc(100dvh - 24px); overflow:auto; padding:13px;
+  background:var(--social-bg); color:var(--social-text); border:1px solid var(--social-line);
+  border-radius:10px; box-shadow:0 10px 30px #0004;
+}
+.social657-panel[hidden] { display:none; }
+.social657-panel header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-block-end:8px; }
+.social657-panel h2 { margin:0; font:700 1rem/1.35 system-ui,sans-serif; color:inherit; }
+.social657-close { min-width:36px; min-height:36px; font-size:23px; line-height:1; }
+.social657-content { display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:center; }
+.social657-content img { inline-size:clamp(82px,29vw,124px); block-size:auto; background:#fff; border-radius:4px; }
+.social657-content p { margin:0 0 8px; color:inherit; }
+.social657-content a { display:inline-flex; min-block-size:40px; align-items:center; border-radius:6px; padding:0 8px; background:var(--social-button); color:#fff; font-weight:700; text-decoration:none; }
+[data-instagram657] :focus-visible { outline:2px solid #6594ff; outline-offset:2px; }
