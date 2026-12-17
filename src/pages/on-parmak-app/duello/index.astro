@@ -542,6 +542,17 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .du-root .du-countdown-sub { margin: 0; font-size: 13.5px; color: var(--op-muted); }
   @keyframes duPop { 0% { transform: scale(1); } 25% { transform: scale(1.06); } 100% { transform: scale(1); } }
   @media (max-width: 900px) { .du-root .du-grid, .du-root .du-row2, .du-root .du-row3, .du-root .du-room-layout { grid-template-columns: 1fr; } }
+  /* Genel sohbet görünür dursun: genişte sağ sütunda davetlerin altında, telefonda formun üstünde. */
+  .du-root #duLobbyView { grid-template-rows: auto 1fr; }
+  .du-root #duLobbyView > .du-card:first-child { grid-column: 1; grid-row: 1 / span 2; }
+  .du-root #duLobbyView > .du-side { grid-column: 2; grid-row: 1; }
+  .du-root #duLobbyView > .gs { grid-column: 2; grid-row: 2; }
+  @media (max-width: 900px) {
+    .du-root #duLobbyView { grid-template-rows: none; }
+    .du-root #duLobbyView > * { grid-column: 1; grid-row: auto; }
+    .du-root #duLobbyView > .du-card:first-child, .du-root #duLobbyView > .du-side { grid-column: 1; grid-row: auto; }
+    .du-root #duLobbyView > .gs { grid-column: 1; grid-row: auto; order: -1; }
+  }
 </style>
 
 <script>

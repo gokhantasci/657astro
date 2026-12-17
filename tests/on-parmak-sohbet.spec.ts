@@ -55,3 +55,17 @@ test('hiç mesaj yokken boş durum yazısı görünür', async ({ page }) => {
   await page.goto('/on-parmak-app/duello/');
   await expect(page.locator('[data-gs-liste] li')).toHaveText('Henüz mesaj yok. İlk selamı siz verin.');
 });
+
+test('sohbet kaydırmadan bulunur: genişte davetlerin altında, telefonda formun üstünde', async ({ page }) => {
+  await page.route('http://127.0.0.1:3025/**', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ ok: true, mesajlar: [], rooms: [], stats: {} }) }));
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/on-parmak-app/duello/');
+  const sohbet = page.locator('[data-genel-sohbet]'), form = page.locator('#duLobbyView > .du-card').first(), yan = page.locator('#duLobbyView > .du-side');
+  await expect(sohbet).toBeVisible();
+  let s = (await sohbet.boundingBox())!, f = (await form.boundingBox())!, y = (await yan.boundingBox())!;
+  expect(s.x).toBeGreaterThan(f.x + f.width);              // sağ sütun
+  expect(s.y - (y.y + y.height)).toBeLessThanOrEqual(20);  // davetlerin hemen altı
+  await page.setViewportSize({ width: 390, height: 844 });
+  s = (await sohbet.boundingBox())!; f = (await form.boundingBox())!;
+  expect(s.y + s.height).toBeLessThanOrEqual(f.y);         // formun üstü
+});
