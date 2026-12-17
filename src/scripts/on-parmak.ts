@@ -3079,6 +3079,28 @@ if (root) {
     if (durum !== 'bitti' && durum !== 'gerisayim') elGiris.focus();
   });
 
+  // Sınav modunda bu iki çalışma seçeneği uygulanmaz.
+  const elHataKilitChk = root.querySelector<HTMLInputElement>('[data-op-hata-kilit-chk]');
+  const elYaziGizleChk = root.querySelector<HTMLInputElement>('[data-op-yazi-gizle-chk]');
+  const yaziGizlemeUygula = () => {
+    elGiris.classList.toggle('op-yazi-gizli', Boolean(elYaziGizleChk?.checked) && oturumModu !== 'sinav');
+  };
+  elYaziGizleChk?.addEventListener('change', yaziGizlemeUygula);
+  elGiris.addEventListener('focus', yaziGizlemeUygula);
+  // beforeinput mobil klavyelerde de boşluğu yakalar.
+  elGiris.addEventListener('beforeinput', (e) => {
+    const olay = e as InputEvent;
+    if (!elHataKilitChk?.checked || oturumModu === 'sinav') return;
+    if (olay.data !== ' ' && olay.inputType !== 'insertLineBreak') return;
+    if (/\s$/.test(elGiris.value)) return;
+    const kelimeler = elGiris.value.split(/\s+/).filter(Boolean);
+    const sira = kelimeler.length - 1;
+    if (sira >= 0 && hedefKelimeler[sira] !== undefined && kelimeler[sira] !== hedefKelimeler[sira]) {
+      e.preventDefault();
+      bilgiBadgeGuncelle('Kelime hatalı: düzeltmeden sıradaki kelimeye geçilmez');
+    }
+  });
+
   elSilmeKilitChk?.addEventListener('change', () => {
     kullaniciAyarDegistirdi = true;
     silmeKilitli = elSilmeKilitChk.checked;
@@ -3413,6 +3435,11 @@ if (root) {
     if (elMetronomSec) elMetronomSec.value = '0';
     silmeKilitli = false;
     if (elSilmeKilitChk) elSilmeKilitChk.checked = false;
+    const hataKilit = root!.querySelector<HTMLInputElement>('[data-op-hata-kilit-chk]');
+    const yaziGizle = root!.querySelector<HTMLInputElement>('[data-op-yazi-gizle-chk]');
+    if (hataKilit) hataKilit.checked = false;
+    if (yaziGizle) yaziGizle.checked = false;
+    elGiris.classList.remove('op-yazi-gizli');
     elGeriSayimChk.checked = true;
     elHataGosterChk.checked = true;
     sanalKlavyeDurumunuUygula(true);
@@ -3554,6 +3581,8 @@ if (root) {
       if (elCalismaTamEkranChk?.checked) {
         void tamEkranaGir();
       }
+      // Pencere kapanınca odak kutuya kendiliğinden döner ama imleç oluşmaz; yazılanlar düşmez.
+      elGiris.blur();
       elGiris.focus();
       return;
     }

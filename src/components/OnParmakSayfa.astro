@@ -499,6 +499,8 @@ const jsonLd = [
                   <label class="op-chk"><input type="checkbox" data-op-ses-chk /> <span>Klavye sesi</span></label>
             <label class="op-chk"><input type="checkbox" data-op-saat-ses-chk checked /> <span>Kronometre saati sesi</span></label>
                   <label class="op-chk"><input type="checkbox" data-op-silme-kilit-chk /> <span>Silmeyi (Backspace) kilitle</span></label>
+                  <label class="op-chk"><input type="checkbox" data-op-hata-kilit-chk /> <span>Hatalı kelimeyi düzeltmeden geçme</span></label>
+                  <label class="op-chk"><input type="checkbox" data-op-yazi-gizle-chk /> <span>Yazdığım metni gizle</span></label>
                 </div>
               </div>
             </div>
@@ -1176,4 +1178,5 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
   .op-kb :global(.op-kb__key){min-width:28px;height:34px;font-size:var(--text-xs);padding:0 4px;}
   .op-kb :global(.op-kb__key--space){min-width:160px;}
 }
+  :global(textarea.op-yazi-gizli) { color: transparent !important; text-shadow: none !important; caret-color: var(--op-ink); }
 </style>
