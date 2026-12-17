@@ -334,7 +334,6 @@ html.gys-modal-acik { overflow: hidden; }
 .gys-ana-mufredat__ust h2 { margin: 0; font-size: var(--text-xl); }
 .gys-ana-mufredat__kaynak { margin-block: 4px 12px; color: var(--color-muted); font-size: var(--text-sm); }
 .gys-ana-mufredat .gys-ana-mufredat__kaynak { display: none; }
-}
 .gys-gun-plani { display: grid; gap: 10px; }
 .gys-gun-plani__ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .gys-seri-rozet {
