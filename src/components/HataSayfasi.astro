@@ -23,6 +23,7 @@ const etiketHedefi=yerelYol('/yazilar/');
   <title>{kod} · {baslik} | 657.com.tr</title>
   <link rel="icon" href="data:,"/>
   {paylasim.length>0&&<script is:inline define:vars={{yollar:paylasim,etiketHedefi}}>(function(){try{var y=decodeURIComponent(location.pathname);if(/\.[a-z0-9]{1,8}$/i.test(y))return;var e=y.match(/\/tag\/([^/]+)\/?(?:page\/\d+\/?)?$/);if(e){location.replace(etiketHedefi+'?q='+encodeURIComponent(e[1].replace(/-/g,' ')));return;}var k=yollar.find(function(p){return y.indexOf(p)===0&&y.length>p.length;});if(!k)return;document.documentElement.style.visibility='hidden';fetch(k,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){document.open();document.write(h);document.close();}).catch(function(){document.documentElement.style.visibility='';});}catch(e){}})();</script>}
+  {kod===404&&!onizleme&&<script is:inline>setTimeout(function(){try{fetch('/_657-servis/api/kayip-sayfa',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({yol:location.pathname,kaynak:document.referrer.split(/[?#]/)[0]})}).catch(function(){})}catch(e){}},1500)</script>}
   <script is:inline>try{const t=localStorage.getItem('657:tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}</script>
   <style is:inline set:html={tokens}/>
   <style is:inline>

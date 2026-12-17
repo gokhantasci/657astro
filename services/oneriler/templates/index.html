@@ -1,5 +1,6 @@
 {% extends 'base.html' %}{% block content %}
 <h1>Gelen öneriler</h1>
+<p><a href="{{ url_for('kayip_sayfalar') }}">Bulunamayan (404) adresler</a></p>
 {% if local %}<p>Yerel önizleme: bu yönetim ekranına yalnızca bu bilgisayardan erişilir.</p>{% else %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Çıkış yap</button></form>{% endif %}
 {% if not yayin %}<p role="status">Öneriler kaydediliyor. GitHub yayın anahtarı henüz tanımlı değil; onaylanan içeriğin gönderilmesi için sunucu ayarı tamamlanmalı.</p>{% endif %}
 <p>En son 100 kayıt gösterilir. Onayladığınız içerik herkese açık GitHub deposuna gönderilir; başarılı site derlemesinden sonra yayımlanır. Gönderen adı depoya gönderilmez.</p>

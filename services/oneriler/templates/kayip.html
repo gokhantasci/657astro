@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Bulunamayan adresler · {{ gun }}</h1>
+<p><a href="{{ url_for('index') }}">Öneri yönetimine dön</a></p>
+<p>Ziyaretçilerin açıp bulamadığı adresler. Yönlendirme ya da düzeltme için “Nereden gelindi” sütunundaki sayfaya bakın. Kayıtlar 90 gün tutulur.</p>
+{% if gunler %}<p>{% for g in gunler %}<a href="{{ url_for('kayip_sayfalar', gun=g.gun) }}">{{ g.gun }} ({{ g.toplam }})</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% if adresler %}
+<table>
+  <thead><tr><th>Bulunamayan adres</th><th>Kez</th><th>Nereden gelindi</th></tr></thead>
+  <tbody>
+    {% for a in adresler %}<tr><td>{{ a.yol }}</td><td>{{ a.toplam }}</td><td>{% for ad, sayi in a.kaynaklar[:5] %}{{ ad }} ({{ sayi }}){% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% else %}<p>Bu gün için kayıt yok.</p>{% endif %}
+{% endblock %}
