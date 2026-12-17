@@ -6,6 +6,8 @@ import { normalize } from '../lib/normalize';
 const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!;
 const protoIndex = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex')!;
 let sayac = 0;
+// Sayfadan kalkan seçim kutularının listesi ve pencere dinleyicileri de kalkar.
+const kurulu = new Map<HTMLSelectElement, () => void>();
 let acikSecim:{kutu:HTMLElement;liste:HTMLElement;kapat:()=>void}|null=null;
 document.addEventListener('pointerdown',event=>{const target=event.target as Node;if(acikSecim&&!acikSecim.kutu.contains(target)&&!acikSecim.liste.contains(target))acikSecim.kapat();});
 
@@ -14,6 +16,8 @@ function kur(select: HTMLSelectElement) {
   const id = select.id || `secim-${++sayac}`;
   select.id = id;
   select.dataset.secim = '1';
+  const odakli = document.activeElement === select;
+  const iptal = new AbortController();
   const listeId = `${id}-liste`;
 
   const kutu = document.createElement('div');
@@ -32,6 +36,11 @@ function kur(select: HTMLSelectElement) {
   const etiket = document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(id)}"]`);
   if (etiket) { etiket.id ||= `${id}-etiket`; giris.setAttribute('aria-labelledby', etiket.id); }
   else if (select.getAttribute('aria-label')) giris.setAttribute('aria-label', select.getAttribute('aria-label')!);
+  else {
+    // Etiket seçimi sarıyorsa ad, seçim dışındaki etiket metnidir.
+    const ad = [...(select.closest('label')?.childNodes ?? [])].filter(n => !n.contains(select)).map(n => n.textContent?.trim()).filter(Boolean).join(' ');
+    if (ad) giris.setAttribute('aria-label', ad);
+  }
   const liste = document.createElement('ul');
   liste.className = 'secim__liste';
   liste.id = listeId;
@@ -47,12 +56,14 @@ function kur(select: HTMLSelectElement) {
   const duyuru=document.createElement('span');duyuru.className='visually-hidden';duyuru.setAttribute('role','status');duyuru.setAttribute('aria-live','polite');kutu.append(duyuru);
   // Panel transform/contain/isolation kuralları fixed listeyi de örtebilir.
   // Listeyi belge köküne taşıyarak bütün panellerden bağımsız tutuyoruz.
-  document.body.append(liste);
+  // Açık <dialog> en üst katmandadır; içindeki seçimin listesi de orada durmalıdır.
+  (select.closest('dialog') ?? document.body).append(liste);
 
   const secenekler = () => [...select.options];
   const kapali=(o:HTMLOptionElement|undefined)=>Boolean(o?.disabled||(o?.parentElement instanceof HTMLOptGroupElement&&o.parentElement.disabled));
   const eslestir = () => {
     giris.value = select.selectedOptions[0]?.text ?? ''; giris.disabled = select.disabled;
+    giris.style.setProperty('--harf', String(giris.value.length));
     for(const attr of ['aria-describedby','aria-invalid','aria-errormessage']){const value=select.getAttribute(attr);if(value!==null)giris.setAttribute(attr,value);else giris.removeAttribute(attr);}
     giris.setAttribute('aria-required',String(select.required));
     if(select.disabled&&!liste.hidden)kapat();
@@ -104,23 +115,26 @@ function kur(select: HTMLSelectElement) {
   const konumla = () => {
     if (liste.hidden) return;
     const r = giris.getBoundingClientRect();
+    const en = Math.min(innerWidth - 16, Math.max(r.width, Number(select.dataset.secimEn) || 224));
     // Sabit çerez şeridi alttaki seçeneklerin tıklanmasını engellemesin.
     const cerez = document.querySelector<HTMLElement>('[data-cerez]')?.getBoundingClientRect();
     const gorunenAlt=visualViewport?visualViewport.height+visualViewport.offsetTop:innerHeight;
     const altSinir = cerez && cerez.height > 0 && cerez.top > 0 ? Math.min(gorunenAlt, cerez.top) : gorunenAlt;
     const alt = altSinir - r.bottom, yukari = alt < 220 && r.top > alt;
-    liste.style.left = `${Math.max(8, Math.min(r.left, innerWidth - Math.max(r.width, 224) - 8))}px`;
-    liste.style.width = `${Math.min(innerWidth - 16, Math.max(r.width, 224))}px`;
+    liste.style.left = `${Math.max(8, Math.min(r.left, innerWidth - en - 8))}px`;
+    liste.style.width = `${en}px`;
     liste.style.maxHeight = `${Math.max(44, Math.min(320, (yukari ? r.top : alt) - 16))}px`;
     liste.style.top = yukari ? '' : `${r.bottom + 4}px`;
     liste.style.bottom = yukari ? `${innerHeight - r.top + 4}px` : '';
   };
-  addEventListener('scroll', konumla, { passive: true, capture: true });
-  addEventListener('resize', konumla, { passive: true });
-  visualViewport?.addEventListener('resize',konumla,{passive:true});
-  const goster = () => { if(acikSecim?.kutu!==kutu)acikSecim?.kapat();acikSecim={kutu,liste,kapat};liste.hidden = false; giris.setAttribute('aria-expanded', 'true'); kutu.classList.add('is-acik'); konumla(); };
+  addEventListener('scroll', konumla, { passive: true, capture: true, signal: iptal.signal });
+  addEventListener('resize', konumla, { passive: true, signal: iptal.signal });
+  visualViewport?.addEventListener('resize',konumla,{passive:true,signal:iptal.signal});
+  const goster = () => { if(acikSecim?.kutu!==kutu)acikSecim?.kapat();acikSecim={kutu,liste,kapat};liste.hidden = false; giris.setAttribute('aria-expanded', 'true'); kutu.classList.add('is-acik');
+    // İçeriğe göre genişleyen kutu, arama yazılırken oynamasın.
+    giris.style.width = `${giris.offsetWidth}px`; konumla(); };
   const ac = () => { if (giris.disabled) return; ciz(''); goster(); };
-  const kapat = () => { liste.hidden = true; giris.setAttribute('aria-expanded', 'false'); giris.removeAttribute('aria-activedescendant'); kutu.classList.remove('is-acik'); eslestir(); };
+  const kapat = () => { liste.hidden = true; giris.setAttribute('aria-expanded', 'false'); giris.removeAttribute('aria-activedescendant'); kutu.classList.remove('is-acik'); giris.style.width = ''; eslestir(); };
   const sec = (o: HTMLOptionElement) => {
     if (kapali(o)) return;
     const degisti = !o.selected;
@@ -140,6 +154,9 @@ function kur(select: HTMLSelectElement) {
     ciz(giris.value);
     if (liste.hidden) goster();
   });
+  // Yazılan arama metninin kendi change olayı da forma gitmez.
+  giris.addEventListener('change', e => e.stopPropagation());
+  giris.addEventListener('pointerenter', () => { giris.title = giris.scrollWidth > giris.clientWidth ? giris.value : ''; });
   giris.addEventListener('keydown', e => {
     if(e.isComposing)return;
     const n = gorunen.length;
@@ -156,11 +173,14 @@ function kur(select: HTMLSelectElement) {
   });
   giris.addEventListener('blur', () => { if (!liste.hidden) kapat(); });
   eslestir();
+  if (odakli) giris.focus();
+  kurulu.set(select, () => { if (acikSecim?.kutu === kutu) acikSecim = null; iptal.abort(); liste.remove(); });
 }
 
 document.querySelectorAll('select').forEach(s => kur(s as HTMLSelectElement));
 // Sonradan eklenen seçim kutuları da dönüştürülür.
 new MutationObserver(kayitlar => {
+  if (kayitlar.some(k => k.removedNodes.length)) for (const [select, kaldir] of kurulu) if (!select.isConnected) { kaldir(); kurulu.delete(select); }
   for (const k of kayitlar) k.addedNodes.forEach(n => {
     if (n instanceof HTMLSelectElement) kur(n);
     else if (n instanceof HTMLElement) n.querySelectorAll('select').forEach(s => kur(s));

@@ -2,6 +2,7 @@
 // dosya önizleme ve yazdırma ile aynıdır, metni seçilebilir ve aranabilir kalır.
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import { yerelYol } from '../lib/site-yolu';
+import { kitapOnizle } from './gys-kitap-sayfa';
 
 const YAZILAR = ['LiberationSans-Regular.ttf', 'LiberationSans-Bold.ttf'];
 const A4 = { w: 595.28, h: 841.89 };
@@ -47,12 +48,14 @@ function sayfaCiz(sayfa: HTMLElement, pencere: Window & typeof globalThis): Cont
     const st = pencere.getComputedStyle(el);
     const r = el.getBoundingClientRect();
     if (st.display === 'none' || !r.width || !r.height) continue;
-    const w = r.width * oran;
-    const h = r.height * oran;
-    const konum = { x: x(r.left), y: y(r.top) };
     const zemin = renk(st.backgroundColor);
     const kalin = (k: string) => parseFloat(k) * yazi;
     const [ust, sag, alt, sol] = [st.borderTopWidth, st.borderRightWidth, st.borderBottomWidth, st.borderLeftWidth].map(kalin);
+    // Satıra bölünen satır içi işaret (mark) her satırda kendi kutusuyla çizilir.
+    for (const kutu of st.display === 'inline' ? el.getClientRects() : [r]) {
+    const w = kutu.width * oran;
+    const h = kutu.height * oran;
+    const konum = { x: x(kutu.left), y: y(kutu.top) };
     if (st.borderTopLeftRadius === '50%') {
       cikti.push({ canvas: [{ type: 'ellipse', x: w / 2, y: h / 2, r1: (w - ust) / 2, r2: (h - ust) / 2, lineWidth: ust || 0, ...(ust ? { lineColor: renk(st.borderTopColor) } : {}), ...(zemin ? { color: zemin } : {}) }], absolutePosition: konum });
     } else {
@@ -64,6 +67,7 @@ function sayfaCiz(sayfa: HTMLElement, pencere: Window & typeof globalThis): Cont
         sag && { x: w - sag, y: 0, w: sag, h, color: renk(st.borderRightColor) },
       ].filter((k) => k && k.color) as { x: number; y: number; w: number; h: number; color: string }[];
       if (kutular.length) cikti.push({ canvas: kutular.map((k) => ({ type: 'rect', lineWidth: 0, ...k })), absolutePosition: konum });
+    }
     }
 
     for (const dugum of el.childNodes) {
@@ -94,6 +98,8 @@ function sayfaCiz(sayfa: HTMLElement, pencere: Window & typeof globalThis): Cont
       // Tarayıcı satır kutusunun üst payını tam piksele yuvarlar, PDF yuvarlamaz.
       const pay = (Math.round(boyut * 0.905) - boyut * 0.905) * yazi;
       const adres = el.closest('a')?.getAttribute('href');
+      // İçindekiler satırı PDF'te kendi sayfasına gider.
+      const hedefSayfa = Number(el.closest('[data-hedef]')?.querySelector('[data-no]')?.textContent);
       for (const s of satirlar) {
         cikti.push({
           text: s.metin,
@@ -103,12 +109,31 @@ function sayfaCiz(sayfa: HTMLElement, pencere: Window & typeof globalThis): Cont
           noWrap: true,
           ...(st.textDecorationLine.includes('underline') ? { decoration: 'underline' as const } : {}),
           ...(adres && /^https?:/.test(adres) ? { link: adres } : {}),
+          ...(hedefSayfa ? { linkToPage: hedefSayfa } : {}),
           absolutePosition: { x: x(s.sol), y: y(s.ust) + pay },
         });
       }
     }
   }
   return cikti;
+}
+
+/**
+ * Mevzuat kitabının PDF'i. Önizlemedeki yazı tipi bilgisayarınkidir ve dosyaya gömülemez; belge, gömülen yazı tipiyle
+ * görünmeyen bir çerçevede yeniden sayfalanır. İçindekiler numaraları bu yüzden her zaman PDF'in kendi sayfalarıdır.
+ */
+export async function mevzuatPdfOlustur(html: string): Promise<{ blob: Blob; sayfa: number }> {
+  const cerceve = document.createElement('iframe');
+  cerceve.setAttribute('aria-hidden', 'true');
+  cerceve.tabIndex = -1;
+  cerceve.style.cssText = 'position:fixed;left:-3000px;top:0;width:900px;height:1200px;visibility:hidden;border:0';
+  document.body.append(cerceve);
+  try {
+    const ozet = await kitapOnizle(cerceve, html.replace('</style>', ':root{--kitap-font:GysKitap;}.mev-fikra{text-align:left;hyphens:manual;}</style>'));
+    return { blob: await kitapPdfOlustur(cerceve.contentDocument!), sayfa: ozet?.sayfa ?? 0 };
+  } finally {
+    cerceve.remove();
+  }
 }
 
 export async function kitapPdfOlustur(belge: Document): Promise<Blob> {

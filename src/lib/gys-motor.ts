@@ -70,6 +70,8 @@ export interface GysAgacDugum {
   soruKotasi?: number;
   sinavSoruSayisi?: number;
   sinavSureDk?: number;
+  /** Resmî takvimde açıklanan yazılı sınav günü (YYYY-AA-GG). Alt düğümler devralır; varken kullanıcı değiştiremez. */
+  sinavTarihi?: string;
   gecmePuani?: number;
   bolumler?: string[];
   /** Kaynak araçları için bölüm kapsamı. Soru havuzunu genişletmez. */
@@ -386,6 +388,17 @@ export function dugumBul(kok: GysAgacDugum, id: string): GysAgacDugum | undefine
     if (bulunan) return bulunan;
   }
   return undefined;
+}
+
+/**
+ * Çalışma planının sınav günü. Açıklanmış ve geçmemiş resmî tarih kilitlidir; yoksa kullanıcının tarihi,
+ * o da yoksa gelecek yılın son günü kullanılır.
+ */
+export function planSinavTarihi(yol: GysAgacDugum[], kayitli: string | undefined, bugun: string): { tarih: string; tur: 'resmi' | 'kullanici' | 'varsayilan' } {
+  const resmi = yol.map((d) => d.sinavTarihi).filter(Boolean).at(-1);
+  if (resmi && resmi >= bugun) return { tarih: resmi, tur: 'resmi' };
+  if (kayitli && kayitli >= bugun) return { tarih: kayitli, tur: 'kullanici' };
+  return { tarih: `${Number(bugun.slice(0, 4)) + 1}-12-31`, tur: 'varsayilan' };
 }
 
 export function dugumYolu(kok: GysAgacDugum, id: string): GysAgacDugum[] {

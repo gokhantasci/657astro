@@ -37,6 +37,40 @@ test('mevzuat kitabı: içindekiler madde aralıklarıyla, mevzuat sonunda notla
   expect(html.indexOf('class="mev-ek"')).toBeGreaterThan(html.indexOf('class="kitap-metin"'));
 });
 
+test('mevzuat kitabı: 11 punto açılır, kapak, içindekiler ve metin ayrı sayfadadır, içindekiler sayfa numarası verir', async ({ page }) => {
+  await page.goto(IYUK);
+  await page.locator('[data-gys-kaynak-ac]').click();
+  await page.locator('[data-gys-belge="mevzuat"]').click();
+  await expect(page.locator('[data-gys-boyut-etiket]')).toHaveText('11 pt');
+  const bilgi = page.locator('[data-gys-belge-bilgi]');
+  await expect(bilgi).toContainText(/11 pt, \d+ sayfa/);
+  const kitap = page.frameLocator('[data-gys-belge-onizleme]');
+  const denetle = () => kitap.locator('body').evaluate((govde) => {
+    const no = (el: Element | null | undefined) => el?.closest<HTMLElement>('.sayfa')?.dataset.no;
+    const satirlar = [...govde.querySelectorAll<HTMLElement>('[data-hedef]')];
+    return {
+      kapak: no(govde.querySelector('.mk-kapak')),
+      icindekiler: no(govde.querySelector('.mk-icindekiler-ad')),
+      metin: no(govde.querySelector('#bolum-1')),
+      satir: satirlar.length,
+      yanlis: satirlar.filter((s) => !no(s.ownerDocument.getElementById(s.dataset.hedef!)) || s.querySelector('[data-no]')!.textContent !== no(s.ownerDocument.getElementById(s.dataset.hedef!))).length,
+      tasan: [...govde.querySelectorAll('.sayfa__sutun')].filter((s) => (s.lastElementChild?.getBoundingClientRect().bottom ?? 0) > s.closest('.sayfa__govde')!.getBoundingClientRect().bottom + 4).length,
+    };
+  });
+  const ilk = await denetle();
+  expect(ilk).toMatchObject({ kapak: '1', icindekiler: '2', metin: '3', yanlis: 0, tasan: 0 });
+  expect(ilk.satir).toBeGreaterThan(3);
+
+  // Art arda boyut değişiminde yalnız son boyut sayfalanır; numaralar yeniden hesaplanır.
+  for (let i = 0; i < 3; i++) await page.locator('[data-gys-boyut-artir]').click();
+  await expect(bilgi).toContainText(/12,5 pt|12\.5 pt/);
+  await expect(bilgi).toContainText(/\d+ sayfa/);
+  expect(await denetle()).toMatchObject({ kapak: '1', metin: '3', yanlis: 0, tasan: 0 });
+
+  const [dosya] = await Promise.all([page.waitForEvent('download'), page.locator('[data-gys-belge-indir]').click()]);
+  expect(dosya.suggestedFilename()).toMatch(/\.pdf$/);
+});
+
 test('mevzuat kitabı: konu sayfasında barkod soru çözme adresine gider, kota yazılmaz', async ({ page }) => {
   await page.goto('/gys-app/sinav/yazi-isleri-muduru/');
   await page.locator('[data-gys-kaynak-ac]').click();
@@ -61,14 +95,9 @@ test('mevzuat kitabı: basım yazı tipi seçilir, hatırlanır ve kitap belgesi
   await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain('--kitap-font:Georgia');
   await sec.selectOption('palatino');
   await expect.poll(async () => (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc')) ?? '').toContain("--kitap-font:'Palatino Linotype'");
-  const html = (await page.locator('[data-gys-belge-onizleme]').getAttribute('srcdoc'))!;
-  // Belgenin kendi araç çubuğunda da yazı tipi seçici var ve seçili değer Palatino
-  expect(html).toMatch(/<option value="palatino" selected>/);
-  expect(await page.evaluate(() => localStorage.getItem('657:gys:kitap-font'))).toBe('palatino');
-  // Belge içindeki seçici yazı tipini anında değiştirir
   const kare = page.frameLocator('[data-gys-belge-onizleme]');
-  await kare.locator('#k-font').selectOption('verdana');
-  expect(await kare.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Verdana');
+  await expect.poll(() => kare.locator('.mev-fikra').first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Palatino');
+  expect(await page.evaluate(() => localStorage.getItem('657:gys:kitap-font'))).toBe('palatino');
   // Sayfa yenilenince seçim korunur
   await page.reload();
   await page.locator('[data-gys-kaynak-ac]').click();

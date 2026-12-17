@@ -127,12 +127,20 @@ html[data-sub-tema="gys"] {
   .gys-test-ayarlari > button { margin-block-start: .7rem; }
 
   .gys-cumle > p { margin: 0; max-width: none; color: var(--ink); font: 700 1.65rem/1.75 var(--font-display); letter-spacing: -.01em; }
-  .gys-cumle select {
-    width: auto; max-width: 100%; height: 1.75em; min-height: 0; padding: 0 1.6em 0 .55em; field-sizing: content; border: 0; border-bottom: 3px solid var(--r); border-radius: 0; background-color: var(--r2); color: var(--ink);
-    font: inherit; line-height: 1.2; text-overflow: ellipsis; cursor: pointer; appearance: none;
-    background-image: linear-gradient(45deg, transparent 50%, var(--r) 50%), linear-gradient(-45deg, transparent 50%, var(--r) 50%); background-size: .3em .3em; background-position: right .75em center, right .46em center; background-repeat: no-repeat;
-  }
-  .gys-cumle :is(option, optgroup) { font: 500 1rem var(--font-body); color: var(--ink); background: var(--kagit); }
+  /* Test ayarlarındaki seçimler alanı doldurur. */
+  .gys-cumle .secim { display: block; width: 100%; }
+  .gys-cumle .secim__giris { width: 100%; field-sizing: fixed; }
+
+  /* ---- aranabilir seçim kutusu (scripts/secim.ts): kutu seçilen metin kadar yer tutar */
+  .secim__giris { field-sizing: content; }
+  @supports not (field-sizing: content) { .secim__giris { width: calc(var(--harf, 8) * .58em + 3.2em); max-width: 100%; } }
+  .secim::after { border-color: var(--ink); }
+  .secim__liste { border: 1.5px solid var(--kenar); border-radius: 4px; background: var(--kagit); box-shadow: none; }
+  .secim__liste [role="option"] { display: flex; align-items: center; min-height: 2.75rem; border-radius: 2px; color: var(--ink); font-size: 1rem; line-height: 1.35; }
+  .secim__liste [role="option"].is-aktif { background: color-mix(in srgb, var(--ink) 9%, var(--kagit)); }
+  .secim__liste [role="option"][aria-selected="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 3px 0 0 var(--ink); }
+  .secim__grup { color: var(--ink); font-size: .9rem; font-weight: 700; }
+  .secim__bilgi { display: none; }
   .gys-cumle__eylem { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.1rem; }
 
   /* ---- düğmeler ve alanlar */

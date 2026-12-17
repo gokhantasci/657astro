@@ -7,7 +7,7 @@ import kartlar from '../data/gys-kartlar.json';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import mufredat from '../data/gys-mufredat.json';
 import { gysKanunlar, kanunKisa } from '../lib/gys-yayin';
-import { KITAP_FONTLARI, surelerTariheGore } from '../lib/gys-belge-uretici';
+import { KITAP_FONTLARI, KITAP_PUNTO, surelerTariheGore } from '../lib/gys-belge-uretici';
 import { resmiDenemeyeUygun, resmiDenemePlani, type GysAgacDugum, type GysMevzuatKapsami, type GysSoru } from '../lib/gys-motor';
 
 interface Props {
@@ -163,7 +163,7 @@ const baslikId = `araclar-${dugumId}`;
             <span class="gys-kitap-ayar__etiket">Harf boyutu:</span>
             <div class="gys-kitap-boyut">
               <button type="button" class="btn btn--kucuk" data-gys-boyut-azalt aria-label="Harf boyutunu küçült">A−</button>
-              <strong class="num" data-gys-boyut-etiket>9 pt</strong>
+              <strong class="num" data-gys-boyut-etiket>{KITAP_PUNTO} pt</strong>
               <button type="button" class="btn btn--kucuk" data-gys-boyut-artir aria-label="Harf boyutunu büyült">A+</button>
               <button type="button" class="gys-metin-btn" data-gys-boyut-sifirla>Sıfırla</button>
             </div>
@@ -175,7 +175,7 @@ const baslikId = `araclar-${dugumId}`;
             </select>
           </div>
           <div class="gys-kitap-ayar__mevzuat" data-gys-mevzuat-sec-kutu hidden>
-            <span class="gys-kitap-ayar__etiket">Kitaptaki mevzuatlar (çıkarmak istediklerinin işaretini kaldır):</span>
+            <span class="gys-kitap-ayar__etiket">Kitaptaki mevzuatlar (çıkarmak istediklerinizin işaretini kaldırın):</span>
             <div class="gys-kitap-secenekler" data-gys-mevzuat-sec></div>
           </div>
         </div>

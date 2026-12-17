@@ -16,6 +16,7 @@ import {
   dugumBul,
   dugumSorulari,
   dugumYolu,
+  planSinavTarihi,
   guvenliRastgele,
   karistir,
   resmiDenemePlani,
@@ -722,7 +723,7 @@ async function gysKur(root: HTMLElement) {
     if (!adetler.some(([d]) => d === t.adet)) adetler.splice(-1, 0, [t.adet, t.adet]);
     const konu = kurucuKonusu();
     $('[data-gys-kurucu-cumle]')!.innerHTML = `${sec('adet', 'Soru sayısı', adetler, t.adet)}
-      <label><span>Konu</span><select name="konu"><option value="">Karışık</option>${unvanKonulari()
+      <label><span>Konu</span><select name="konu" data-secim-en="448"><option value="">Karışık</option>${unvanKonulari()
         .map((g) => `<optgroup label="${esc(g.ad)}">${g.konular.filter((k) => soruSayisi(k.dugum)).map((k) => `<option value="${esc(k.dugum.id)}"${k.dugum.id === konu ? ' selected' : ''}>${esc(k.ad)}</option>`).join('')}</optgroup>`)
         .join('')}<optgroup label="Sözlü sınav"><option value="mulakat"${konu === 'mulakat' ? ' selected' : ''}>Mülakat soruları</option></optgroup></select></label>
       ${sec('seviye', 'Zorluk', [['', 'Karışık'], ...ZORLUK_AD], t.seviye)}
@@ -859,7 +860,8 @@ async function gysKur(root: HTMLElement) {
         return `<li class="gys-halka${g.cozum ? ' is-dolu' : ''}${g.cozum >= hedef ? ' is-hedef' : ''}${g.tarih === bugun ? ' is-bugun' : ''}"><i style="--d:${Math.min(1, g.cozum / hedef).toFixed(2)}" aria-hidden="true"></i><span>${gunAdi}<span class="visually-hidden">: ${g.cozum} soru</span></span></li>`;
       })
       .join('');
-    const sinavaGun = depo.sinavTarihi && depo.sinavTarihi >= bugun ? Math.round((Date.parse(depo.sinavTarihi) - Date.parse(bugun)) / 864e5) : null;
+    const sinav = planSinavTarihi(dugumYolu(agacKok, kapsam().id), depo.sinavTarihi, bugun);
+    const sinavaGun = Math.round((Date.parse(sinav.tarih) - Date.parse(bugun)) / 864e5);
     const form = sinavaGun && (bolumDizin || !veri().cozum) ? formDurumu() : null;
     const gunluk = form && sinavaGun && form.toplam > form.dolu ? Math.max(1, Math.ceil(((form.toplam - form.dolu) * BALONCUK_SORU) / sinavaGun)) : 0;
     kutu.hidden = false;
@@ -869,9 +871,12 @@ async function gysKur(root: HTMLElement) {
       </div>
       <ul class="gys-hafta-halkalar" aria-label="Son 7 günlük çalışma durumu">${halkalar}</ul>
       <div class="gys-gun-plani__gun">
-        ${sinavaGun === null ? '' : `<strong class="num">${sinavaGun ? `${sayiTr(sinavaGun)} gün kaldı` : 'Sınavınız bugün'}</strong>`}
-        <label>Sınav tarihiniz <input type="date" data-gys-sinav-tarihi value="${esc(depo.sinavTarihi ?? '')}" min="${bugun}" /></label>
+        <strong class="num">${sinavaGun ? `${sayiTr(sinavaGun)} gün kaldı` : 'Sınavınız bugün'}</strong>
+        ${sinav.tur === 'resmi'
+          ? `<span data-gys-sinav-resmi>Sınav tarihi <b class="num">${sinav.tarih.split('-').reverse().join('.')}</b></span>`
+          : `<label>Sınav tarihiniz <input type="date" data-gys-sinav-tarihi value="${esc(sinav.tarih)}" min="${bugun}" required /></label>`}
       </div>
+      ${sinav.tur === 'kullanici' ? '' : `<p class="gys-ipucu">${sinav.tur === 'resmi' ? 'Tarih resmî sınav takviminden alındı, değiştirilemez.' : 'Resmî sınav takvimi henüz açıklanmadı. Tarihi kendinize göre değiştirebilirsiniz.'}</p>`}
       ${gunluk ? `<p class="gys-ipucu">Baloncukların hepsini doldurmak için günde ${gunluk} yeni doğru yeter.</p>` : ''}
       <div class="gys-gun-plani__butonlar" role="group" aria-label="Süreye göre test">
         ${[10, 20, 40].map((n) => `<button type="button" class="btn btn--quiet btn--kucuk" data-gys-plan="${n}">${n} dakikam var</button>`).join('')}
@@ -1986,6 +1991,14 @@ async function gysKur(root: HTMLElement) {
   // ===================================================================
   let kitapcik: ReturnType<typeof import('./gys-kitapcik').kitapcikKur> | undefined;
   let kitapcikOnSecimi: KitapcikOnSecimi | undefined;
+  // Modül inerken basılan "Kitapçığı hazırla" boşa gitmez; modül kurulunca form yeniden gönderilir.
+  const kitapcikForm = $<HTMLFormElement>('form[data-gys-kitapcik]')!;
+  kitapcikForm.addEventListener('submit', (e) => {
+    if (kitapcik) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    void kitapcikAc().then(() => kitapcik && kitapcikForm.requestSubmit());
+  });
   async function kitapcikAc() {
     if (!kitapcik) {
       const modul = await veriBekle(() => import('./gys-kitapcik'));

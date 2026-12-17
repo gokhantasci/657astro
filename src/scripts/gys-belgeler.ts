@@ -4,6 +4,7 @@ import {
   kartlarKitapcikHtml,
   mevzuatKitapcikHtml,
   KITAP_FONTLARI,
+  KITAP_PUNTO,
   maddeBasliklariniDuzelt,
   surelerTariheGore,
   surelerTablosuHtml,
@@ -123,10 +124,9 @@ export function kategoriAraclariniBagla() {
     let sonHtml = '';
     let sonDosyaAd = '657-gys-belge.html';
     let pdfAdres = '';
-    let pdfBoyut: number | undefined;
     let kitapTamListe: MevzuatKaydi[] | null = null;
     let seciliKodlar = new Set<string>();
-    let kitapBoyutPt = 9;
+    let kitapBoyutPt = KITAP_PUNTO;
     const FONT_ANAHTAR = '657:gys:kitap-font';
     let kitapFont = KITAP_FONTLARI[0].id;
     try {
@@ -236,13 +236,14 @@ export function kategoriAraclariniBagla() {
       }
       sonHtml = html;
       sonDosyaAd = dosyaAd;
-      pdfBoyut = kitapMi ? kitapBoyutPt : undefined;
       if (!kitapMi) kitapTamListe = null;
       if (elKitapAyar) elKitapAyar.hidden = !kitapMi;
       if (elSonucBilgi) elSonucBilgi.textContent = bilgiMetni;
       if (elSonucKutu) elSonucKutu.hidden = false;
       if (elOnizleme) {
-        if (sayfaliMi(html)) void kitapOnizle(elOnizleme, html);
+        if (sayfaliMi(html)) void kitapOnizle(elOnizleme, html).then((o) => {
+          if (kitapMi && o && elSonucBilgi && html === sonHtml) elSonucBilgi.textContent = `${bilgiMetni}, ${o.sayfa.toLocaleString('tr-TR')} sayfa`;
+        });
         else elOnizleme.srcdoc = html;
       }
       if (elSonucKutu) {
@@ -250,17 +251,24 @@ export function kategoriAraclariniBagla() {
       }
     }
 
+    // Art arda basışlarda kitap yalnız son boyutla yeniden sayfalanır.
+    let boyutZamani = 0;
+    const boyutDegisti = () => {
+      if (elBoyutEtiket) elBoyutEtiket.textContent = `${kitapBoyutPt} pt`;
+      clearTimeout(boyutZamani);
+      boyutZamani = window.setTimeout(() => void kitapYenile(), 300);
+    };
     btnBoyutAzalt?.addEventListener('click', () => {
       kitapBoyutPt = Math.max(7.5, Math.round((kitapBoyutPt - 0.5) * 10) / 10);
-      kitapYenile();
+      boyutDegisti();
     });
     btnBoyutArtir?.addEventListener('click', () => {
       kitapBoyutPt = Math.min(13, Math.round((kitapBoyutPt + 0.5) * 10) / 10);
-      kitapYenile();
+      boyutDegisti();
     });
     btnBoyutSifirla?.addEventListener('click', () => {
-      kitapBoyutPt = 9;
-      kitapYenile();
+      kitapBoyutPt = KITAP_PUNTO;
+      boyutDegisti();
     });
 
     btnMevzuat?.addEventListener('click', async () => {
@@ -459,9 +467,11 @@ export function kategoriAraclariniBagla() {
       durumGoster('PDF hazırlanıyor…');
       try {
         if (!pdfAdres) {
-          const blob = elOnizleme && sayfaliMi(html)
-            ? await (await import('./gys-kitap-pdf')).kitapPdfOlustur(elOnizleme.contentDocument!)
-            : await (await import('../lib/gys-belge-pdf')).gysPdfOlustur(html, bugunTarih(), pdfBoyut);
+          const blob = !elOnizleme || !sayfaliMi(html)
+            ? await (await import('../lib/gys-belge-pdf')).gysPdfOlustur(html, bugunTarih())
+            : kitapTamListe
+              ? (await (await import('./gys-kitap-pdf')).mevzuatPdfOlustur(html)).blob
+              : await (await import('./gys-kitap-pdf')).kitapPdfOlustur(elOnizleme.contentDocument!);
           if (html !== sonHtml) return;
           pdfAdres = URL.createObjectURL(blob);
         }

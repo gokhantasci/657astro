@@ -211,6 +211,7 @@ export function kitapcikKur(panel: HTMLElement, a: Araclar) {
         );
     elSonuc.hidden = false;
     const ozet = await kitapOnizle(cerceve, html);
+    if (!ozet) return;
     belge = { anahtar: ozet.anahtar, dosya: `657-gys-${kitapTuru === 'cevapli' ? 'soru-cevap' : 'deneme'}-${b.id}-${sirali.length}-soru.pdf` };
     $('[data-gys-kitapcik-bilgi]').textContent = `${soruDuzMetin(ad)}, ${tr(sirali.length)} soru${kitapTuru === 'cevapli' ? ' ve cevabı' : `, ${s.sureDk} dakika`}, ${tr(ozet.sayfa)} sayfa.${ozet.anahtar ? ` Cevap anahtarı ${ozet.anahtar}. sayfada.` : ''}`;
     $('[data-gys-kitapcik-anahtar]').hidden = !ozet.anahtar;
