@@ -26,7 +26,11 @@ for id,ad in members:
  assert checks,id
  rows={x[0]:x[1:] for x in checks[-1][0]['rows'] if len(x)==3}
  for label,key in [('Ek Gösterge Aylığı','ekGosterge'),('Yan Ödeme Aylığı','yanOdeme'),('Özel Hizmet Tazminatı','ozelHizmet'),('Ek Ödeme','ekOdeme')]:assert number(rows[label][0])==family['8'][key],id
-out={'kaynak':'https://www.memurlar.net/maas/','gozlemTarihi':'2026-10-29','aileler':{'teknik-lisans':{'dereceler':family,'adalet':False,'mezuniyet':1}},'unvanlar':[{'id':id,'ad':ad,'kod':1001+i,'aile':'teknik-lisans','dusuk':{'derece':'8/1','hizmetYili':0,'mezuniyet':1}} for i,(id,ad) in enumerate(members)]}
+# K-982: Bölge plancısının yan ödemesi Zam ve Tazminat Kararı I sayılı cetvel (B) sıra 3'tedir (775+975); kaynak robot mühendis
+# puanını (800+975) verir. Ek gösterge ve özel hizmet mühendis grubuyla aynıdır.
+bolge={k:{**v,'yanOdeme':1750} for k,v in family.items()}
+aile_of=lambda id:'teknik-bolge-plancisi' if id=='bolge-plancisi' else 'teknik-lisans'
+out={'kaynak':'https://www.memurlar.net/maas/','gozlemTarihi':'2026-10-29','aileler':{'teknik-lisans':{'dereceler':family,'adalet':False,'mezuniyet':1},'teknik-bolge-plancisi':{'dereceler':bolge,'adalet':False,'mezuniyet':1}},'unvanlar':[{'id':id,'ad':ad,'kod':1001+i,'aile':aile_of(id),'dusuk':{'derece':'8/1','hizmetYili':0,'mezuniyet':1}} for i,(id,ad) in enumerate(members)]}
 if (root/'unvan-ek-kurallari.json').exists():
  previous=json.loads((root/'unvan-ek-kurallari.json').read_text('utf-8'))
  out['aileler']={**previous['aileler'],**out['aileler']}

@@ -5,7 +5,7 @@ import hamSecenekler from '../data/memur-maas-secenekler.json' with { type: 'jso
 import type { DereceSatiri, MaasKatsayilari, MaasGirdi } from './memur-maas';
 import {donemAylari} from './maas-donemi';
 import {vergiTarifesi} from './vergi-veri';
-import {ekUnvanVerisi,unvanKurallari,kistasGostergeleri} from './unvan-ek-veri';
+import {ekUnvanVerisi,unvanKurallari,kistasGostergeleri,kistasBilesenleri} from './unvan-ek-veri';
 
 const dereceAlanlari = ['gosterge','ek_gosterge_uni','ek_gosterge_digerleri','ek_gosterge_mudur',
  'ek_odeme_ayligi_mudur','ek_odeme_ayligi_mubasir','ek_odeme_ayligi_katip',
@@ -15,7 +15,7 @@ const dereceAlanlari = ['gosterge','ek_gosterge_uni','ek_gosterge_digerleri','ek
 export const dereceler = z.array(z.object({derece:z.string().regex(/^\d+\/\d+$/)}).catchall(z.number().nonnegative())).parse(hamDereceler) as unknown as DereceSatiri[];
 for (const d of dereceler) for (const k of dereceAlanlari) if (!(k in d)) throw new Error(`Eksik derece alanı: ${k}`);
 if (new Set(dereceler.map(d=>d.derece)).size !== dereceler.length) throw new Error('Yinelenen derece/kademe.');
-const secenek = z.object({kod:z.number().int().nonnegative(),ad:z.string().min(1)});
+const secenek = z.object({kod:z.number().int().nonnegative(),ad:z.string().min(1),uyari:z.string().optional()});
 export const secenekler = z.object({
   kaynak:z.string(), unvanlar:z.array(secenek), ogretmen_alt_gorev:z.array(secenek), ogretmen_alan:z.array(secenek),
   sablonlar:z.array(z.object({id:z.string(),ad:z.string(),unvan:z.number().int(),profil:z.enum(['en-dusuk-memur','en-dusuk-mudur','en-yuksek'])})),
@@ -23,10 +23,18 @@ export const secenekler = z.object({
 // Eski sitede aynı kodu paylaşan adlar, doğrulandıkça bağımsız kurala ayrılır.
 for(const u of ekUnvanVerisi.unvanlar){
  const mevcut=secenekler.unvanlar.find(s=>s.ad===u.ad);
- if(mevcut)mevcut.kod=u.kod;else secenekler.unvanlar.push({kod:u.kod,ad:u.ad});
+ // Kaynak uyarısı olan unvan seçildiğinde form uyarıyı gösterir (K-982).
+ const uyari=u.kaynakUyarisi?u.uyari:undefined;
+ if(mevcut){mevcut.kod=u.kod;if(uyari)mevcut.uyari=uyari;}else secenekler.unvanlar.push({kod:u.kod,ad:u.ad,...(uyari?{uyari}:{})});
+}
+// 375 KHK ek 10 hâli ayrı unvandır; klasik 657 hâli seçildiğinde kullanıcı doğru rejime yönlendirilir (K-982).
+const EK10=' (375 KHK ek 10)';
+for(const u of ekUnvanVerisi.unvanlar)if(u.ad.endsWith(EK10)){
+ const klasik=secenekler.unvanlar.find(s=>s.ad===u.ad.slice(0,-EK10.length));
+ if(klasik&&!klasik.uyari)klasik.uyari=`Bu hesap klasik 657 sayılı Kanun aylığıdır (belediye, üniversite ve ek 10 dışındaki kurumlar). Bakanlık, bağlı ve ilgili kuruluşlarda bu kadro 375 sayılı KHK ek 10 ile ücret ve tazminat göstergesinden ödenir; o durumda "${u.ad}" unvanını seçin.`;
 }
 secenekler.unvanlar.sort((a,b)=>a.ad.localeCompare(b.ad,'tr-TR'));
-export const parametreler = {...ayarlar.maas_parametreleri,seyyanen_zam_gosterge:ayarlar.sabitler.seyyanen_zam_gosterge,unvanKurallari,kistasGostergeleri};
+export const parametreler = {...ayarlar.maas_parametreleri,seyyanen_zam_gosterge:ayarlar.sabitler.seyyanen_zam_gosterge,unvanKurallari,kistasGostergeleri,kistasBilesenleri};
 export const donem = [...ayarlar.donemler].sort((a,b)=>b.baslangic.localeCompare(a.baslangic))[0];
 export function maasKatsayilari(d:Donem, kip:MaasGirdi['kip']):MaasKatsayilari {
   const vergi=vergiTarifesi(Number(d.baslangic.slice(0,4)));

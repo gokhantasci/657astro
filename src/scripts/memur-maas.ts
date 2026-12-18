@@ -16,12 +16,13 @@ if (form) {
   kucuk: { paylasKalip: '{}-kucuk-cocuklu' }, buyuk: { paylasKalip: '{}-cocuklu' }, engelliKucuk: { paylasKalip: '{}-engelli-kucuk-cocuklu' }, engelliBuyuk: { paylasKalip: '{}-engelli-cocuklu' },
   sendika: { paylasHerZaman: '', paylasDegerler: JSON.stringify({ 1: ['sendika-uyesi', 'sendikali'], 0: ['sendikasiz', 'sendika-yok'] }) },
   sablon: { paylasDisi: '' },
+  teknikBesYil: { paylasDegerler: JSON.stringify({ 1: ['teknik-5-yil-ve-ustu'], 0: ['teknik-5-yildan-az'] }) },
  };
  for (const [ad, veri] of Object.entries(ipucu)) { const el = form.elements.namedItem(ad) as HTMLElement | null; if (el) Object.assign(el.dataset, veri); }
  const data = JSON.parse(document.querySelector('#maas-veri')!.textContent!) as {
   girdi: MaasGirdi; parametreler: MaasParametreleri; dereceler: DereceSatiri[];
   donemler: { baslangic: string; bitis: string; label?: string; tahmini?: boolean; varsayilanZam?: number; maas: MaasKatsayilari; fark14: MaasKatsayilari | null }[];
-  secenekler: { unvanlar: { kod: number; ad: string }[]; sablonlar: { id: string; unvan: number; girdi?: MaasGirdi }[] };
+  secenekler: { unvanlar: { kod: number; ad: string; uyari?: string }[]; sablonlar: { id: string; unvan: number; girdi?: MaasGirdi }[] };
  };
  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
  const value = (name: string) => field(name).value;
@@ -80,6 +81,7 @@ if (form) {
    };
    Object.assign(g, vergiAlanlari, { hacizHarcEkle: bool('hacizHarcEkle'), besOran, ay: num('ay'), engellilikDerecesi: num('engellilikDerecesi'), unvanKosulu: value('unvanKosulu'), dilKurumYararlaniyor: bool('dilKurumYararlaniyor') });
    if (value('gelirVergisiOrani') !== '') g.gelirVergisiOrani = num('gelirVergisiOrani');
+   if (!out('teknik').hidden && value('teknikBesYil') !== '') g.teknikBesYil = value('teknikBesYil') === '1';
 
    const d = data.donemler.find(d => d.baslangic === value('donem'))!;
    toggleTahmin(!!d.tahmini);
@@ -161,11 +163,22 @@ if (form) {
   const varyantlar = Object.entries(kural?.varyantlar ?? {});
   select.replaceChildren(...(varyantlar.length ? [...(kural?.legacyDefault ? [new Option('Mevcut profil (görev yeri seçimiyle)', '')] : []), ...varyantlar.map(([id, v]) => new Option(v.ad, id))] : [new Option('Standart profil', '')]));
   out('kosul').hidden = !varyantlar.length;
+  const uyari = data.secenekler.unvanlar[num('unvan')].uyari;
+  out('unvan-uyari').hidden = !uyari; out('unvan-uyari-metin').textContent = uyari ?? '';
+  teknikGorunurlugu();
  }
 
+ const seciliKural = () => {
+  const ana = data.parametreler.unvanKurallari?.[data.secenekler.unvanlar[num('unvan')].kod];
+  return ana?.legacyDefault && !value('unvanKosulu') ? undefined : ana?.varyantlar?.[value('unvanKosulu')] ?? ana;
+ };
+ // Teknik hizmetler sınıfında 5 yıl kuralı olan unvanlarda süre seçimi görünür (K-982).
+ function teknikGorunurlugu() { out('teknik').hidden = !seciliKural()?.teknikBesYilArtis; }
+
  function girisiGuncelle() {
-  const ana = data.parametreler.unvanKurallari?.[data.secenekler.unvanlar[num('unvan')].kod], kural = ana?.legacyDefault && !value('unvanKosulu') ? undefined : ana?.varyantlar?.[value('unvanKosulu')] ?? ana;
+  const kural = seciliKural();
   if (kural) { field('mezuniyet').value = String(kural.mezuniyet); if (!kural.dereceler[value('derece').split('/')[0]]) field('derece').value = `${Math.max(...Object.keys(kural.dereceler).map(Number))}/1`; }
+  teknikGorunurlugu();
  }
 
  field('sablon').addEventListener('change', () => {

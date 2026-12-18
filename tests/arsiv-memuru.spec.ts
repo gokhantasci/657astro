@@ -12,7 +12,8 @@ for(const f of fixtures)test(`Arşiv ${f.kosul} ${f.derece}: taban kalemleri ve 
  const r=hesap(f.derece,f.kosul,f.mezuniyet as 1|2);if(r.eksik)throw new Error(r.eksikNedeni);
  const source=(ad:string)=>Math.abs(Number(f.kaynakSatirlar.find(s=>s[0]===ad)![2].replace(/[^0-9.\-]/g,'')));
  for(const [local,remote] of [['Gösterge aylığı',`Gösterge Aylığı (${f.derece})`],['Ek gösterge aylığı','Ek Gösterge Aylığı'],['Taban aylığı','Taban Aylığı'],['Yan ödeme aylığı','Yan Ödeme Aylığı'],['Ek ödeme','Ek Ödeme'],['375 SK ek madde 40 (seyyanen)','İlave Seyyanen Ödenek']])expect(r.gelirler.find(s=>s.ad===local)?.tutar??0).toBe(f.kaynakSatirlar.some(s=>s[0]===remote)?source(remote):0);
- const artis=9500*maasKatsayilari(donem,'maas').aylik*.10;
+ // M65 +10 puan; 1-4. derecede ayrıca II sayılı cetvel GRUP-17 (%55) kaynağın III-G 49 oranının yerine geçer (K-982).
+ const puan=Number(f.derece.split('/')[0])<=4?16:10,artis=9500*maasKatsayilari(donem,'maas').aylik*puan/100;
  expect(Math.abs(r.gelir-f.gelir-artis)).toBeLessThanOrEqual(.020001);
  expect(Math.abs(r.gelirler.find(s=>s.ad==='Özel hizmet tazminatı')!.tutar-source('Özel Hizmet Tazminatı')-artis)).toBeLessThanOrEqual(.010001);
 });

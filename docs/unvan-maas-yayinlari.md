@@ -24,6 +24,8 @@ Her yılın listesi `/unvan-maaslari/2026/` biçimindedir. Ayrıntı sayfaları 
 
 Memurlar.net listesinde olup motorda bulunmayan unvanlar `src/data/memurlar-ayri-kurallari.json` (kaynak bordrosuyla kuruşu kuruşuna sağlanmış) ve `src/data/ayri-rejim.json` (kanun metninden kurulan) dosyalarından gelir. Motor kuralı yeni alanları da taşır: `ekKalemler` (gösterge ya da kıstas yüzdesi; `vergili`, `yalnizDamga`, `prim`), `aylikYok`, `primGosterge` + `primTaban`, `yalniz5510`. 5434 matrahı doğrulanmayan bu unvanlarda yüksek örnek 5510 ile hesaplanır, emekli örneği üretilmez. Kıstas aylık kullanan unvanlar o yılın `kistasGostergeleri` kaydı yoksa hesaplanmaz. Yeni yıl başında kıstas göstergesi yeniden doğrulanıp eklenmelidir. Kıyas raporu ve bekleyenler: `docs/unvan-eksikleri.md`, `src/data/unvan-eksikleri.json`.
 
+K-982 eklemeleri: Hâkim ve Savcı (11 koşul, `kistasBilesenleri`), kaldırılan müsteşar kadroları ve 375 KHK ek 10 kadroları kaynak uyarısıyla yayımlanır. Uyarılı unvan (`kaynakUyarisi: true`) seçildiğinde form "bildirmeniz hâlinde düzeltilebilecektir" notunu ve iletişim bağlantısını gösterir. Teknik Hizmetler Sınıfı yan ödemesi 5 yıl kuralıyla (`src/data/teknik-hizmet-bes-yil.json`) yayın profilinin hizmet yılına göre hesaplanır. Dış kaynak kıyası: `docs/maas-capraz-kiyas.md`.
+
 Kaynakta “en yüksek” tutarın düşük tutardan küçük olduğu Terzi/Hizmetli gibi kayıtlar aynen korunur ve bu çelişki sayfada açıklanır. Tutarlar sessizce yer değiştirmez.
 
 ## Profilin anlamı

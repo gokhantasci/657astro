@@ -13,6 +13,8 @@ for r in data['observations']:
  assert f['_Salary_Grade']=='1' and f['_Salary_TotalYears']=='0' and f['_Salary_Bes']=='false'
  variant,edu,entry=conditions[r['condition']]
  rule={key:num(rows[label][0]) if label in rows else 0 for key,label in [('ekGosterge','Ek Gösterge Aylığı'),('yanOdeme','Yan Ödeme Aylığı'),('ozelHizmet','Özel Hizmet Tazminatı'),('ekOdeme','Ek Ödeme')]}
+ # II sayılı cetvel GRUP-17: 1-16. gruplarda sayılmayan GİH 1-4. derece kadrolarına %55 (kaynak III-G 49 uygular; K-982, MAHEP 65 ile uyumlu).
+ if int(degree)<=4:rule['ozelHizmet']=max(rule['ozelHizmet'],55)
  rule['ozelHizmet']+=10
  families.setdefault(variant,{})[degree]=rule
  cases[(variant,degree)]={'kod':1010,'kosul':variant,'mezuniyet':edu,'derece':dk,'gelir':num(rows['İstihaklar Toplamı'][1]),'net':num(rows['Net Maaş'][1]),'damga':abs(num(rows['Damga Vergisi'][1])),'kaynakSatirlar':r['rows']}

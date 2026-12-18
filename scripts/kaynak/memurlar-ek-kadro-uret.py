@@ -16,6 +16,9 @@ path=KOK/'artifacts/kaynak-onbellek/memurlar-ek-tum-dereceler.json'
 if path.exists():data.update(json.loads(path.read_text(encoding='utf-8'))['profiller'])
 settings=read('src/data/ayarlar.json');k=next(x for x in settings['donemler'] if x['baslangic']=='2026-07-01');a,b,y=k['memur_maas_aylik_katsayi'],k['taban_aylik_katsayi'],k['yan_odeme_katsayi'];mh=settings['maas_parametreleri']['maas_hesaplama_gosterge'];r=lambda x:round(x+1e-8,2)
 groups=defaultdict(dict);fixtures=[];pending=[]
+THS_TABAN={'istidlalci':1675}
+# II sayılı cetvel GRUP-17 (K-982): 1-16. gruplarda sayılmayan GİH 1-4. derece kadrolarına %55; kaynak III-G (b-2) 49 uyguluyor.
+GRUP17={'evlendirme-memuru','yoklama-memuru'}  # 700 iş güçlüğü + 975 temininde güçlük (I sayılı cetvel (B) sıra 4, 5 yıla kadar)
 labels={'Gösterge Aylığı','Ek Gösterge Aylığı','Taban Aylığı','Yan Ödeme Aylığı','Özel Hizmet Tazminatı','Ek Ödeme','İlave Seyyanen Ödenek'}
 for key,v in data.items():
  slug,condition,degree=key.split('|')
@@ -36,8 +39,14 @@ for key,v in data.items():
  if any(abs(amount-val(label))>.011 for label,amount in expected.items()) or abs(gross-val('İstihaklar Toplamı'))>.021 or abs(r(prim*.09)-val('M.Y.Ö. Sigortası'))>.011 or abs(r(prim*.05)-val('G.S.S. Primi'))>.011:
   pending.append({'key':key,'ad':names[slug],'neden':'gelir-veya-prim-uyusmuyor'});continue
  code=100000000+zlib.crc32(slug.encode());variant='m'+str(zlib.crc32(condition.encode()))
+ # Teknik Hizmetler 5 yıl kuralı (K-982): kaynak bazı derecelerde 0 yıllık profile 5 yıl üstü temininde güçlüğünü veriyor.
+ # Kural taban puanı saklar; artış motorda teknik-hizmet-bes-yil.json ile uygulanır, bordro sağlaması teknikBesYil ile yapılır.
+ besYil=rule['yanOdeme']!=THS_TABAN.get(slug,rule['yanOdeme'])
+ if besYil:rule['yanOdeme']=THS_TABAN[slug]
+ kaynakOht=rule['ozelHizmet'] if slug in GRUP17 and int(degree)<=4 and rule['ozelHizmet']<55 else None
+ if kaynakOht is not None:rule['ozelHizmet']=55
  groups[(slug,condition,variant,code)][degree]=rule
- fixtures.append({'key':key,'kod':code,'kosul':variant,'derece':degree+'/1','gelir':val('İstihaklar Toplamı'),'emKes':val('M.Y.Ö. Sigortası'),'gss':val('G.S.S. Primi'),'damga':val('Damga Vergisi'),'gv':val('Gelir Vergisi'),'net':val('Net Maaş')})
+ fixtures.append({'key':key,'kod':code,'kosul':variant,'derece':degree+'/1','gelir':val('İstihaklar Toplamı'),'emKes':val('M.Y.Ö. Sigortası'),'gss':val('G.S.S. Primi'),'damga':val('Damga Vergisi'),'gv':val('Gelir Vergisi'),'net':val('Net Maaş'),**({'teknikBesYil':True} if besYil else {}),**({'kaynakOzelHizmet':kaynakOht} if kaynakOht is not None else {})})
 families={};titles={}
 for (slug,condition,variant,code),rules in groups.items():
  family='memurlar-'+slug+'-'+variant;education=2 if re.search(r'lise|ortaokul|ilkokul',condition,re.I) and not re.search(r'lisans|yüksek',condition,re.I) else 1

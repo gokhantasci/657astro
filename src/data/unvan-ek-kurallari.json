@@ -56,6 +56,61 @@
    "adalet": false,
    "mezuniyet": 1
   },
+  "teknik-bolge-plancisi": {
+   "dereceler": {
+    "8": {
+     "ekGosterge": 1450.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 152.0,
+     "ekOdeme": 170.0
+    },
+    "7": {
+     "ekGosterge": 1550.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 152.0,
+     "ekOdeme": 170.0
+    },
+    "6": {
+     "ekGosterge": 1750.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 152.0,
+     "ekOdeme": 170.0
+    },
+    "5": {
+     "ekGosterge": 1900.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 152.0,
+     "ekOdeme": 170.0
+    },
+    "4": {
+     "ekGosterge": 2200.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 160.0,
+     "ekOdeme": 180.0
+    },
+    "3": {
+     "ekGosterge": 2800.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 160.0,
+     "ekOdeme": 180.0
+    },
+    "2": {
+     "ekGosterge": 3600.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 160.0,
+     "ekOdeme": 190.0
+    },
+    "1": {
+     "ekGosterge": 4200.0,
+     "yanOdeme": 1750,
+     "ozelHizmet": 160.0,
+     "ekOdeme": 190.0
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Bölge plancısı: ek gösterge (657 ek gösterge cetveli II-a) ve özel hizmet tazminatı (Zam ve Tazminat Kararı II sayılı cetvel (E)-1-b) mühendis grubuyla aynıdır; yan ödeme I sayılı cetvel (B) sıra 3'tedir (775 iş güçlüğü + 975 temininde güçlük)."
+  },
   "istatistikci": {
    "dereceler": {
     "8": {
@@ -999,25 +1054,25 @@
     "4": {
      "ekGosterge": 1250.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 100.0
     },
     "3": {
      "ekGosterge": 1400.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 100.0
     },
     "2": {
      "ekGosterge": 1700.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 110.0
     },
     "1": {
      "ekGosterge": 2100.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 110.0
     }
    },
@@ -1060,25 +1115,25 @@
     "4": {
      "ekGosterge": 1400.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 100.0
     },
     "3": {
      "ekGosterge": 1700.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 100.0
     },
     "2": {
      "ekGosterge": 2200.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 110.0
     },
     "1": {
      "ekGosterge": 2800.0,
      "yanOdeme": 500.0,
-     "ozelHizmet": 59.0,
+     "ozelHizmet": 65.0,
      "ekOdeme": 110.0
     }
    },
@@ -1136,7 +1191,7 @@
    "id": "bolge-plancisi",
    "ad": "Bölge Plancısı",
    "kod": 1005,
-   "aile": "teknik-lisans",
+   "aile": "teknik-bolge-plancisi",
    "dusuk": {
     "derece": "8/1",
     "hizmetYili": 0,

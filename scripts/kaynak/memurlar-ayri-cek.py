@@ -50,7 +50,8 @@ for slug in hedef:
             t = getir(slug, {**m.TEMEL, 'Salary_Condition': kosul, 'Salary_Degree': d, 'Salary_Grade': '1'})
             if not t: continue
             sec = {'Salary_Position': slug, 'Salary_Condition': secili(t, 'Salary_Condition'), 'Salary_Degree': secili(t, 'Salary_Degree')}
-            if sec['Salary_Condition'] != kosul or sec['Salary_Degree'] != d: continue
+            # Seçenek değeri çift boşluk taşıyabilir; sonuç sayfası boşlukları tekleştirir.
+            if sec['Salary_Condition'] != ' '.join(kosul.split()) or sec['Salary_Degree'] != d: continue
             cikti['profiller'][f'{slug}|{kosul}|{d}'] = {'secimler': sec, 'sonuclar': m.satirlar(t)}
     print(slug, len(kosullar), flush=True)
 cikti_yolu.write_text(json.dumps(cikti, ensure_ascii=False), encoding='utf-8')

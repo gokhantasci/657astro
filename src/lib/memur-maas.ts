@@ -13,13 +13,20 @@ export interface DereceSatiri {
   ozel_hizmet_tazminat_mudur: number; ozel_hizmet_tazminat_katip: number; ozel_hizmet_tazminat_mubasir: number;
   ozel_hizmet_tazminat_memur: number; ozel_hizmet_tazminat_ikm: number; ozel_hizmet_guvenlik: number;
 }
-export interface UnvanOdemeKurali {dereceler:Record<string,{ekGosterge:number;yanOdeme:number;ozelHizmet:number;ekOdeme:number;denetim?:number;ekTazminat?:number;netEkOdeme?:boolean;saglik209?:number;saglik209Sendika?:number;universite?:number;egitimOgretim?:number;yuksekogretim?:number;fazlaMesai?:number;tayin?:number;makamGorev?:number;temsil?:number;temsilNominal?:number;tazminatPrimGostergesi?:number;ekKalemler?:EkKalem[];aylikYok?:boolean;primGosterge?:number;primTaban?:boolean;yalniz5510?:boolean}>;adalet:boolean;mezuniyet:1|2;aciklama?:string;}
+export interface UnvanOdemeKurali {dereceler:Record<string,{ekGosterge:number;yanOdeme:number;ozelHizmet:number;ekOdeme:number;denetim?:number;ekTazminat?:number;netEkOdeme?:boolean;saglik209?:number;saglik209Sendika?:number;universite?:number;egitimOgretim?:number;yuksekogretim?:number;fazlaMesai?:number;tayin?:number;makamGorev?:number;temsil?:number;temsilNominal?:number;tazminatPrimGostergesi?:number;ekKalemler?:EkKalem[];aylikYok?:boolean;primGosterge?:number;primTaban?:boolean;yalniz5510?:boolean}>;adalet:boolean;mezuniyet:1|2;aciklama?:string;
+  /** Teknik Hizmetler Sınıfı: kendi ihtisas dalında 5 yıl ve fazlası hizmette eklenen temininde güçlük puanı
+   * (Zam ve Tazminat Kararı I sayılı cetvel (B) sıra 2–8, NOT 1). Yan ödeme puanı 5 yıl altındaki değerdir. */
+  teknikBesYilArtis?:number;}
 /** Kaynak bordroda ayrı adla gelen kalem (K-975). Tutar: gösterge × aylık katsayı ya da kıstas aylığın yüzdesi.
  * vergili: gelir vergisi matrahına girer; yalnizDamga: 2802 m.106 gibi damga dışı vergi ve kesintiye girmez; prim: 5510 matrahına girer. */
-export interface EkKalem {ad:string;gosterge?:number;kistasOrani?:number;vergili?:boolean;yalnizDamga?:boolean;prim?:boolean}
+/** kistasVergi/kistasPrim: kalem kıstas aylığın oranıdır; vergiye ve prime yalnız kıstasın o yıl vergiye/prime tabi
+ * bileşenlerinin aynı oranı girer (2802 m.103 son fıkra). Bileşenler kistasBilesenleri'nden okunur. */
+export interface EkKalem {ad:string;gosterge?:number;kistasOrani?:number;vergili?:boolean;yalnizDamga?:boolean;prim?:boolean;kistasVergi?:boolean;kistasPrim?:boolean}
 export interface MaasParametreleri {
   /** 2802 m.102 kıstas aylığın gösterge karşılığı, yıl anahtarıyla (src/data/ayri-rejim.json). */
   kistasGostergeleri?:Record<string,number>;
+  /** Kıstas aylığın gelir vergisine tabi gösterge karşılığı ile prim matrahı (gösterge + isteğe bağlı taban aylığı), yıl anahtarıyla. */
+  kistasBilesenleri?:Record<string,{vergili:number;prim:number;primTaban?:boolean}>;
   unvanKurallari?:Record<number,UnvanOdemeKurali & {legacyDefault?:boolean;varyantlar?:Record<string,UnvanOdemeKurali & {ad:string}>}>;
   es_yardimi_gosterge: number; sendika_uye_gosterge: number; tasinir_yetkili_gosterge: number; taban_ayligi_gosterge: number;
   maas_hesaplama_gosterge: number; seyyanen_zam_gosterge: number; kidem_ayligi_gosterge: number;
@@ -43,6 +50,8 @@ export interface MaasGirdi {
   unvanKosulu?:string;
   derece: string;                  // "13/3"
   hizmetYili: number;
+  /** Teknik hizmetler sınıfında 5 yıl ve fazla hizmet; verilmezse hizmet yılından (≥ 5) çıkarılır. */
+  teknikBesYil?: boolean;
   mezuniyet: 1 | 2;                // 1: önlisans/lisans, 2: lise ve diğer
   esCalismiyor: boolean;
   cocuk: { kucuk: number; buyuk: number; engelliKucuk: number; engelliBuyuk: number };
@@ -73,6 +82,8 @@ export function netEkOdemeBrutu(nominal:number,matrah:number,onceki:number,damga
  return r2((alt+ust)/2);
 }
 const dereceNo = (d: string) => Number(d.split('/')[0]);
+/** "5 yıla kadar" / "5 yıl ve daha fazla hizmeti olanlar": 5. yıl dolunca artış başlar. */
+export const teknikBesYilDolu = (g: Pick<MaasGirdi, 'teknikBesYil' | 'hizmetYili'>) => g.teknikBesYil ?? g.hizmetYili >= 5;
 const sayiYaz = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/\.?0+$/, '')).replace('.', ',');
 
 // Unvan ve kadro derecesine göre ek gösterge. Emekli hesabı da aynı kuralı kullanır (diger-maas.ts).
@@ -134,8 +145,15 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
   if(g.kanun===5434&&(ekKural?.yalniz5510||ekKural?.primGosterge!==undefined||aylikYok))return {eksik:true as const,eksikNedeni:'Bu unvanın 5434 emekli keseneği matrahı doğrulanmadı. 5510 seçerek hesaplayın.'};
   const kistasG=p.kistasGostergeleri?.[String(kat.vergi?.yil??'')];
   if(ekKural?.ekKalemler?.some(k=>k.kistasOrani!==undefined)&&!kistasG)return {eksik:true as const,eksikNedeni:'Bu yılın kıstas aylığı göstergesi doğrulanmadı.'};
-  const ekKalemTutar=(ekKural?.ekKalemler??[]).map(k=>({...k,tutar:k.kistasOrani!==undefined?r2(aylik*kistasG!*k.kistasOrani/100):r2(aylik*(k.gosterge??0))}));
-  const ekKalemToplam=ekKalemTutar.reduce((s,k)=>s+k.tutar,0),ekKalemVergili=ekKalemTutar.filter(k=>k.vergili&&!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0),ekKalemPrim=ekKalemTutar.filter(k=>k.prim&&!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0),ekKalemSendika=ekKalemTutar.filter(k=>!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0);
+  const kistasB=p.kistasBilesenleri?.[String(kat.vergi?.yil??'')];
+  if(ekKural?.ekKalemler?.some(k=>k.kistasVergi||k.kistasPrim)&&!kistasB)return {eksik:true as const,eksikNedeni:'Bu yılın kıstas aylığı vergi ve prim bileşenleri doğrulanmadı.'};
+  const ekKalemTutar=(ekKural?.ekKalemler??[]).map(k=>{
+    const tutar=k.kistasOrani!==undefined?r2(aylik*kistasG!*k.kistasOrani/100):r2(aylik*(k.gosterge??0)),o=(k.kistasOrani??0)/100;
+    const vergiTutar=k.kistasVergi?r2(aylik*kistasB!.vergili*o):k.vergili&&!k.yalnizDamga?tutar:0;
+    const primTutar=k.kistasPrim?r2(aylik*kistasB!.prim*o)+(kistasB!.primTaban?r2(p.taban_ayligi_gosterge*tabanK*o):0):k.prim&&!k.yalnizDamga?tutar:0;
+    return {...k,tutar,vergiTutar,primTutar};
+  });
+  const ekKalemToplam=ekKalemTutar.reduce((s,k)=>s+k.tutar,0),ekKalemVergili=ekKalemTutar.reduce((s,k)=>s+k.vergiTutar,0),ekKalemPrim=ekKalemTutar.reduce((s,k)=>s+k.primTutar,0),ekKalemSendika=ekKalemTutar.filter(k=>!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0);
   const gostergeTutar = aylikYok?0:r2(aylik * d.gosterge);
   const hacizMiktar = g.haciz > 0 ? r2(g.haciz * (g.hacizHarcEkle===false?1:1+p.haciz_damga_oran/100)) : 0;
   const ekGosterge = unvanEkGostergesi(g, p, dereceler)!;
@@ -211,7 +229,7 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
   } else if (u === 8 || u === 9) {
     oh = d.ozel_hizmet_guvenlik; eo = d.ek_odeme_ayligi_mubasir + 23 + (u === 9 ? 5 : 0); yo = d.yan_odeme_mubasir - 25;
   }
-  if(ekKural){oh=ekKural.ozelHizmet;eo=ekKural.ekOdeme;yo=ekKural.yanOdeme;}
+  if(ekKural){oh=ekKural.ozelHizmet;eo=ekKural.ekOdeme;yo=ekKural.yanOdeme+(ekUnvan?.teknikBesYilArtis&&teknikBesYilDolu(g)?ekUnvan.teknikBesYilArtis:0);}
   if (oh === undefined || eo === undefined || yo === undefined) return { eksik: true as const,eksikNedeni:'Bu unvanın ödeme oranları kaynak veride eksik. Maaş hesaplanamıyor.' };
   if (tasinir > 0) yo += tasinir;
 

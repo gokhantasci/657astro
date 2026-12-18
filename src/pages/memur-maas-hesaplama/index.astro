@@ -73,6 +73,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
 <details class="maas-bolum " open><summary><span class="maas-bolum__no">1</span><span><strong>Kadro ve dönem</strong><small data-maas-bolum-ozet="1">Unvan, derece, hizmet, aile, sendika, görev yeri ve BES</small></span></summary><div class="maas-bolum__icerik">
      <div class="maas-form__grid">
       <div class="maas-tam"><Alan id="unvan" label="Unvan" value={ilkUnvan} options={unvanlar}/></div>
+      <div class="maas-tahmin-uyari" role="note" data-m-unvan-uyari hidden style="grid-column: 1 / -1;"><p class="maas-not" data-m-unvan-uyari-metin></p><a class="maas-not" href="/iletisim/">Bordronuzdaki farkı bildirin</a></div>
       <div class="maas-tahmin-uyari" data-m-tahmin-uyari hidden style="grid-column: 1 / -1;">
        <div class="maas-tahmin-uyari__baslik"><span class="chip chip--tahmin">Tahmini Veri</span><strong>{tahminiBaslangicEtiket} katsayıları henüz resmîleşmemiştir</strong></div>
        <p>Bu hesaplama resmî genelgeye değil, <strong>TCMB Piyasa Katılımcıları Anketi</strong> ve enflasyon senaryosuna (%{tahmin.kumulatifZam.toLocaleString('tr-TR')} kümülatif zam) dayanır. Resmî veriler açıklandığında HMB genelge katsayılarıyla güncellenecektir.</p>
@@ -87,6 +88,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
       </div>
       <Alan id="derece" label="Derece / kademe" value={g.derece} options={dereceler.map(d=>({value:d.derece,label:d.derece}))}/>
       <Alan id="hizmetYili" label="Hizmet yılı" value={g.hizmetYili} min={0} max={60}/>
+      <div data-m-teknik hidden><Alan id="teknikBesYil" label="Teknik hizmetler sınıfındaki süre" value="" options={[{value:'',label:'Hizmet yılına göre'},{value:'0',label:'5 yıldan az'},{value:'1',label:'5 yıl ve daha fazla'}]}/></div>
       <div class="maas-bes-satir"><div data-m-kosul hidden><Alan id="unvanKosulu" label="Unvanın öğrenim / kurum koşulu" value="" options={[{value:'',label:'Standart profil'}]}/></div><Alan id="esCalismiyor" label="Eş yardımı alıyor musunuz?" value={g.esCalismiyor?1:0} options={evetHayir}/></div>
       <div class="maas-bes-satir"><Alan id="kucuk" label="72 aydan küçük çocuk" value={g.cocuk.kucuk} options={sayilar}/><Alan id="buyuk" label="72 ay ve üzeri çocuk" value={g.cocuk.buyuk} options={sayilar}/></div>
       <div class="maas-bes-satir"><Alan id="engelliKucuk" label="72 aydan küçük engelli çocuk" value={g.cocuk.engelliKucuk} options={sayilar}/><Alan id="engelliBuyuk" label="72 ay ve üzeri engelli çocuk" value={g.cocuk.engelliBuyuk} options={sayilar}/></div>

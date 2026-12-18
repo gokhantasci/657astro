@@ -2,6 +2,38 @@
  "kaynak": "https://www.memurlar.net/maas/",
  "gozlemTarihi": "2026-10-30",
  "aileler": {
+  "memurlar-ayri-ek10-1-hukuk-musaviri-m0": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 56580,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 41000
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 54142.37
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
   "memurlar-ayri-arama-kurtarma-teknisyeni-m1718368799": {
    "dereceler": {
     "1": {
@@ -49,6 +81,31 @@
    "mezuniyet": 1,
    "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
   },
+  "memurlar-ayri-basbakanlik-mustesari-m0": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 345.0,
+     "ekOdeme": 0,
+     "makamGorev": 7500,
+     "fazlaMesai": 35.0,
+     "ekKalemler": [
+      {
+       "ad": "Sözleşme ücreti",
+       "gosterge": 56400,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 40275
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
   "memurlar-ayri-baskanlik-musaviri-m508248026": {
    "dereceler": {
     "1": {
@@ -67,7 +124,7 @@
        "gosterge": 25775
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -75,6 +132,102 @@
      "yalniz5510": true,
      "aylikYok": true,
      "primGosterge": 36017.4
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-basmufettis-m3491231365": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48730,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 25560
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51667.33
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-basmufettis-m1052982479": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48730,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 25560
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 53092.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-bolge-muduru-m1238340163": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 53030,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 33950
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 50592.38
     }
    },
    "adalet": false,
@@ -177,6 +330,38 @@
    "mezuniyet": 1,
    "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
   },
+  "memurlar-ayri-ek10-daire-baskani-m3511401797": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 54180,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 34575
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51192.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
   "memurlar-ayri-daire-baskani-kit-musavir-m0": {
    "dereceler": {
     "1": {
@@ -210,7 +395,7 @@
        "gosterge": 25560
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -277,7 +462,7 @@
        "gosterge": 34575
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -334,6 +519,38 @@
    "mezuniyet": 1,
    "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
   },
+  "memurlar-ayri-ek10-genel-mudur-m3525533304": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 69580,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 52750
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 76642.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
   "memurlar-ayri-genel-mudur-bakan-musaviri-m0": {
    "dereceler": {
     "1": {
@@ -352,7 +569,7 @@
        "gosterge": 41000
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -360,6 +577,38 @@
      "yalniz5510": true,
      "aylikYok": true,
      "primGosterge": 57542.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-genel-mudur-yardimcisi-m3525533304": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 56580,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 41000
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 54142.37
     }
    },
    "adalet": false,
@@ -392,6 +641,294 @@
      "makamGorev": 2000,
      "temsil": 6400,
      "tazminatPrimGostergesi": 8400
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-emniyet-muduru-m1630290281": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 53030,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 33950
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 61367.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-emniyet-muduru-m3873786785": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 49130,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 30775
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 55767.38
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-emniyet-muduru-m657245518": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48080,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 29200
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 54867.35
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-muduru-m2895608799": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 53030,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 33950
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 42192.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-muduru-m1438855773": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 53030,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 33950
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51092.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-muduru-m3696579573": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 49130,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 30775
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 40292.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-muduru-m223145495": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 49130,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 30775
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 48392.35
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-muduru-m3713379729": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48080,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 29200
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 37917.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-il-muduru-m3919591844": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48080,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 29200
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 45117.37
     }
    },
    "adalet": false,
@@ -442,7 +979,7 @@
        "gosterge": 25560
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -450,6 +987,298 @@
      "yalniz5510": true,
      "aylikYok": true,
      "primGosterge": 51667.33
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-mali-hizmetler-uzman-yardimcisi-m2357684729": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 28155,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 14225
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 30422.39
+    },
+    "9": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 28155,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 14225
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 29722.37
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-mali-hizmetler-uzmani-m2357684729": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 39530,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 20500
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 39342.38
+    },
+    "7": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 32530,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 16650
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 36152.38
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-mufettis-m3491231365": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48730,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 25560
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51667.33
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-mufettis-m1052982479": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48730,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 25560
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 53092.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-mufettis-yardimcisi-m3491231365": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 32855,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 16800
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 34267.4
+    },
+    "9": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 32855,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 16800
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 30767.39
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-mufettis-yardimcisi-m1052982479": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 32855,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 16800
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 35692.35
+    },
+    "9": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 32855,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 16800
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 32192.39
     }
    },
    "adalet": false,
@@ -488,6 +1317,38 @@
    "mezuniyet": 1,
    "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
   },
+  "memurlar-ayri-mustesar-m3525533304": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 79730,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 54900
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 85292.38
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
   "memurlar-ayri-musavir-m161833998": {
    "dereceler": {
     "1": {
@@ -506,7 +1367,7 @@
        "gosterge": 30000
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -538,7 +1399,7 @@
        "gosterge": 30000
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -570,7 +1431,7 @@
        "gosterge": 41000
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -627,7 +1488,7 @@
        "gosterge": 37050
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -659,7 +1520,7 @@
        "gosterge": 54750
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -691,7 +1552,7 @@
        "gosterge": 37050
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -751,7 +1612,7 @@
        "gosterge": 57100
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -783,7 +1644,7 @@
        "gosterge": 16800
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -808,7 +1669,7 @@
        "gosterge": 16800
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -882,7 +1743,7 @@
        "gosterge": 54900
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -1289,7 +2150,7 @@
        "gosterge": 33950
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -1321,7 +2182,7 @@
        "gosterge": 30775
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -1353,7 +2214,7 @@
        "gosterge": 29200
       },
       {
-       "ad": "Taban aylık i̇lave ödemesi",
+       "ad": "Taban aylık ilave ödemesi",
        "gosterge": 721,
        "vergili": true
       }
@@ -1398,9 +2259,253 @@
    "adalet": false,
    "mezuniyet": 1,
    "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-mustesar-yardimcisi-m3393753634": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 69580,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 52750
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 76642.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-daire-baskani-m1827661220": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 56580,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 41000
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 53942.4
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-bolge-muduru-m1361964471": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 49130,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 30775
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 50592.38
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-bolge-muduru-m2141618760": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48080,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 29200
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 50592.38
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-bolge-muduru-m2436619355": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 53030,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 33950
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51192.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-bolge-muduru-m2598878873": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 49130,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 30775
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51192.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
+  },
+  "memurlar-ayri-ek10-bolge-muduru-m2285736335": {
+   "dereceler": {
+    "1": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "ekKalemler": [
+      {
+       "ad": "Ücret göstergesi",
+       "gosterge": 48080,
+       "vergili": true
+      },
+      {
+       "ad": "Tazminat göstergesi",
+       "gosterge": 29200
+      },
+      {
+       "ad": "Taban aylık ilave ödemesi",
+       "gosterge": 721,
+       "vergili": true
+      }
+     ],
+     "yalniz5510": true,
+     "aylikYok": true,
+     "primGosterge": 51192.36
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir."
   }
  },
  "unvanlar": [
+  {
+   "id": "memurlar-ayri-ek10-1-hukuk-musaviri",
+   "ad": "1. Hukuk Müşaviri (375 KHK ek 10)",
+   "kod": 1901741063,
+   "aile": "memurlar-ayri-ek10-1-hukuk-musaviri-m0",
+   "varyantlar": [
+    {
+     "id": "m0",
+     "ad": "Standart görev",
+     "aile": "memurlar-ayri-ek10-1-hukuk-musaviri-m0"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
   {
    "id": "memurlar-ayri-arama-kurtarma-teknisyeni",
    "ad": "Arama Kurtarma Teknisyeni",
@@ -1435,6 +2540,26 @@
    }
   },
   {
+   "id": "memurlar-ayri-basbakanlik-mustesari",
+   "ad": "Başbakanlık Müsteşarı",
+   "kod": 4237426528,
+   "aile": "memurlar-ayri-basbakanlik-mustesari-m0",
+   "varyantlar": [
+    {
+     "id": "m0",
+     "ad": "Standart görev",
+     "aile": "memurlar-ayri-basbakanlik-mustesari-m0"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "Başbakanlık 703 sayılı KHK ile 2018’de kaldırıldı; bu kadroya güncel atama yapılmaz. Tutar, kaynakta eski müsteşar ödemeleriyle (sözleşme ücreti 56.400 gösterge, özel hizmet %345, fazla mesai %35, makam tazminatı) güncel katsayıyla hesaplanmış hâlidir; bu ödemeler bugün 375 sayılı KHK ek 34 ile Cumhurbaşkanlığı İdari İşler Başkanına yapılır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
    "id": "memurlar-ayri-baskanlik-musaviri",
    "ad": "Başkanlık Müşaviri",
    "kod": 3341903115,
@@ -1451,6 +2576,76 @@
     "hizmetYili": 0,
     "mezuniyet": 1
    }
+  },
+  {
+   "id": "memurlar-ayri-ek10-basmufettis",
+   "ad": "Başmüfettiş (375 KHK ek 10)",
+   "kod": 4305755762,
+   "aile": "memurlar-ayri-ek10-basmufettis-m3491231365",
+   "varyantlar": [
+    {
+     "id": "m3491231365",
+     "ad": "Diğer Kurumlar",
+     "aile": "memurlar-ayri-ek10-basmufettis-m3491231365"
+    },
+    {
+     "id": "m1052982479",
+     "ad": "Maliye, Hazine, Gümrük Bakanlığı",
+     "aile": "memurlar-ayri-ek10-basmufettis-m1052982479"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
+   "id": "memurlar-ayri-ek10-bolge-muduru",
+   "ad": "Bölge Müdürü (375 KHK ek 10)",
+   "kod": 4040231377,
+   "aile": "memurlar-ayri-ek10-bolge-muduru-m1238340163",
+   "varyantlar": [
+    {
+     "id": "m1238340163",
+     "ad": "Lisans Mezunu - Bağlı kuruluşlar - Ankara, İstanbul, İzmir",
+     "aile": "memurlar-ayri-ek10-bolge-muduru-m1238340163"
+    },
+    {
+     "id": "m1361964471",
+     "ad": "Lisans Mezunu - Bağlı kuruluşlar - Diğer Büyükşehiler",
+     "aile": "memurlar-ayri-ek10-bolge-muduru-m1361964471"
+    },
+    {
+     "id": "m2141618760",
+     "ad": "Lisans Mezunu - Bağlı kuruluşlar - Diğer İller",
+     "aile": "memurlar-ayri-ek10-bolge-muduru-m2141618760"
+    },
+    {
+     "id": "m2436619355",
+     "ad": "Lisans Mezunu - Bakanlık - Ankara, İstanbul, İzmir",
+     "aile": "memurlar-ayri-ek10-bolge-muduru-m2436619355"
+    },
+    {
+     "id": "m2598878873",
+     "ad": "Lisans Mezunu - Bakanlık - Diğer Büyükşehiler",
+     "aile": "memurlar-ayri-ek10-bolge-muduru-m2598878873"
+    },
+    {
+     "id": "m2285736335",
+     "ad": "Lisans Mezunu - Bakanlık - Diğer İller",
+     "aile": "memurlar-ayri-ek10-bolge-muduru-m2285736335"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
   },
   {
    "id": "memurlar-ayri-cumhurbaskanligi-3-nolu-cbk",
@@ -1494,6 +2689,31 @@
     "hizmetYili": 0,
     "mezuniyet": 1
    }
+  },
+  {
+   "id": "memurlar-ayri-ek10-daire-baskani",
+   "ad": "Daire Başkanı (375 KHK ek 10)",
+   "kod": 1526680031,
+   "aile": "memurlar-ayri-ek10-daire-baskani-m3511401797",
+   "varyantlar": [
+    {
+     "id": "m3511401797",
+     "ad": "Bakanlıklar ve Bağlı ve Kuruluşları",
+     "aile": "memurlar-ayri-ek10-daire-baskani-m3511401797"
+    },
+    {
+     "id": "m1827661220",
+     "ad": "Müstakil",
+     "aile": "memurlar-ayri-ek10-daire-baskani-m1827661220"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
   },
   {
    "id": "memurlar-ayri-daire-baskani-kit-musavir",
@@ -1672,6 +2892,26 @@
    }
   },
   {
+   "id": "memurlar-ayri-ek10-genel-mudur",
+   "ad": "Genel Müdür (375 KHK ek 10)",
+   "kod": 2754719604,
+   "aile": "memurlar-ayri-ek10-genel-mudur-m3525533304",
+   "varyantlar": [
+    {
+     "id": "m3525533304",
+     "ad": "Lisans Mezunu",
+     "aile": "memurlar-ayri-ek10-genel-mudur-m3525533304"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
    "id": "memurlar-ayri-genel-mudur-bakan-musaviri",
    "ad": "Genel Müdür Bakan Müşaviri",
    "kod": 1877198442,
@@ -1688,6 +2928,26 @@
     "hizmetYili": 0,
     "mezuniyet": 1
    }
+  },
+  {
+   "id": "memurlar-ayri-ek10-genel-mudur-yardimcisi",
+   "ad": "Genel Müdür Yardımcısı (375 KHK ek 10)",
+   "kod": 1577765080,
+   "aile": "memurlar-ayri-ek10-genel-mudur-yardimcisi-m3525533304",
+   "varyantlar": [
+    {
+     "id": "m3525533304",
+     "ad": "Lisans Mezunu",
+     "aile": "memurlar-ayri-ek10-genel-mudur-yardimcisi-m3525533304"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
   },
   {
    "id": "memurlar-ayri-genel-sekreter",
@@ -1767,6 +3027,96 @@
    }
   },
   {
+   "id": "memurlar-ayri-ek10-mali-hizmetler-uzman-yardimcisi",
+   "ad": "Mali Hizmetler Uzman Yardımcısı (375 KHK ek 10)",
+   "kod": 3743624994,
+   "aile": "memurlar-ayri-ek10-mali-hizmetler-uzman-yardimcisi-m2357684729",
+   "varyantlar": [
+    {
+     "id": "m2357684729",
+     "ad": "4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan)",
+     "aile": "memurlar-ayri-ek10-mali-hizmetler-uzman-yardimcisi-m2357684729"
+    }
+   ],
+   "dusuk": {
+    "derece": "9/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
+   "id": "memurlar-ayri-ek10-mali-hizmetler-uzmani",
+   "ad": "Mali Hizmetler Uzmanı (375 KHK ek 10)",
+   "kod": 3976104592,
+   "aile": "memurlar-ayri-ek10-mali-hizmetler-uzmani-m2357684729",
+   "varyantlar": [
+    {
+     "id": "m2357684729",
+     "ad": "4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan)",
+     "aile": "memurlar-ayri-ek10-mali-hizmetler-uzmani-m2357684729"
+    }
+   ],
+   "dusuk": {
+    "derece": "7/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
+   "id": "memurlar-ayri-ek10-mufettis",
+   "ad": "Müfettiş (375 KHK ek 10)",
+   "kod": 3268244599,
+   "aile": "memurlar-ayri-ek10-mufettis-m3491231365",
+   "varyantlar": [
+    {
+     "id": "m3491231365",
+     "ad": "Diğer Kurumlar",
+     "aile": "memurlar-ayri-ek10-mufettis-m3491231365"
+    },
+    {
+     "id": "m1052982479",
+     "ad": "Maliye, Hazine, Gümrük Bakanlığı",
+     "aile": "memurlar-ayri-ek10-mufettis-m1052982479"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
+   "id": "memurlar-ayri-ek10-mufettis-yardimcisi",
+   "ad": "Müfettiş Yardımcısı (375 KHK ek 10)",
+   "kod": 4030954741,
+   "aile": "memurlar-ayri-ek10-mufettis-yardimcisi-m3491231365",
+   "varyantlar": [
+    {
+     "id": "m3491231365",
+     "ad": "Diğer Kurumlar",
+     "aile": "memurlar-ayri-ek10-mufettis-yardimcisi-m3491231365"
+    },
+    {
+     "id": "m1052982479",
+     "ad": "Maliye, Hazine, Gümrük Bakanlığı",
+     "aile": "memurlar-ayri-ek10-mufettis-yardimcisi-m1052982479"
+    }
+   ],
+   "dusuk": {
+    "derece": "9/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
    "id": "memurlar-ayri-muftu",
    "ad": "Müftü",
    "kod": 3559294247,
@@ -1821,6 +3171,46 @@
     "hizmetYili": 0,
     "mezuniyet": 1
    }
+  },
+  {
+   "id": "memurlar-ayri-mustesar",
+   "ad": "Müsteşar",
+   "kod": 3214899632,
+   "aile": "memurlar-ayri-mustesar-m3525533304",
+   "varyantlar": [
+    {
+     "id": "m3525533304",
+     "ad": "Lisans Mezunu",
+     "aile": "memurlar-ayri-mustesar-m3525533304"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "Bakanlık müsteşarlığı 703 sayılı KHK ile 2018’de kaldırıldı; yerini bakan yardımcılığı aldı. Tutar, kaynakta ücret göstergesi ve tazminat göstergesi rejimiyle 1. derece için hesaplanmış hâlidir. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
+   "id": "memurlar-ayri-mustesar-yardimcisi",
+   "ad": "Müsteşar Yardımcısı",
+   "kod": 4038340818,
+   "aile": "memurlar-ayri-mustesar-yardimcisi-m3393753634",
+   "varyantlar": [
+    {
+     "id": "m3393753634",
+     "ad": "Lisans Mezunu - Diğer",
+     "aile": "memurlar-ayri-mustesar-yardimcisi-m3393753634"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "Bakanlık müsteşar yardımcılığı 703 sayılı KHK ile 2018’de kaldırıldı. Tutar, kaynakta ücret göstergesi ve tazminat göstergesi rejimiyle 1. derece için hesaplanmış hâlidir. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
   },
   {
    "id": "memurlar-ayri-musavir",
@@ -2072,6 +3462,81 @@
     "hizmetYili": 0,
     "mezuniyet": 1
    }
+  },
+  {
+   "id": "memurlar-ayri-ek10-il-emniyet-muduru",
+   "ad": "İl Emniyet Müdürü (375 KHK ek 10)",
+   "kod": 2258506177,
+   "aile": "memurlar-ayri-ek10-il-emniyet-muduru-m1630290281",
+   "varyantlar": [
+    {
+     "id": "m1630290281",
+     "ad": "Lisans Mezunu - Ankara, İstanbul, İzmir",
+     "aile": "memurlar-ayri-ek10-il-emniyet-muduru-m1630290281"
+    },
+    {
+     "id": "m3873786785",
+     "ad": "Lisans Mezunu - Diğer Büyükşehirler",
+     "aile": "memurlar-ayri-ek10-il-emniyet-muduru-m3873786785"
+    },
+    {
+     "id": "m657245518",
+     "ad": "Lisans Mezunu - Diğer İller",
+     "aile": "memurlar-ayri-ek10-il-emniyet-muduru-m657245518"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
+  },
+  {
+   "id": "memurlar-ayri-ek10-il-muduru",
+   "ad": "İl Müdürü (375 KHK ek 10)",
+   "kod": 3483334058,
+   "aile": "memurlar-ayri-ek10-il-muduru-m2895608799",
+   "varyantlar": [
+    {
+     "id": "m2895608799",
+     "ad": "Ankara, İstanbul, İzmir",
+     "aile": "memurlar-ayri-ek10-il-muduru-m2895608799"
+    },
+    {
+     "id": "m1438855773",
+     "ad": "Ankara, İstanbul, İzmir - İl İdare Kurulu Üyesi",
+     "aile": "memurlar-ayri-ek10-il-muduru-m1438855773"
+    },
+    {
+     "id": "m3696579573",
+     "ad": "Diğer Büyükşehirler",
+     "aile": "memurlar-ayri-ek10-il-muduru-m3696579573"
+    },
+    {
+     "id": "m223145495",
+     "ad": "Diğer Büyükşehirler - İl İdare Kurulu Üyesi",
+     "aile": "memurlar-ayri-ek10-il-muduru-m223145495"
+    },
+    {
+     "id": "m3713379729",
+     "ad": "Diğer İller",
+     "aile": "memurlar-ayri-ek10-il-muduru-m3713379729"
+    },
+    {
+     "id": "m3919591844",
+     "ad": "Diğer İller, İl İdare Kurulu Üyesi",
+     "aile": "memurlar-ayri-ek10-il-muduru-m3919591844"
+    }
+   ],
+   "dusuk": {
+    "derece": "1/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir.",
+   "kaynakUyarisi": true
   }
  ]
 }

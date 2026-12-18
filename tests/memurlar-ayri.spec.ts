@@ -66,3 +66,43 @@ test('Memurlar.net listesindeki her unvan motorda ya da gerekçeli bekleyen list
  const kayip=liste.unvanlar.filter(u=>!bizde.has(n(u.ad))&&!bizde.has(es[n(u.ad)]??'')&&!acik.has(n(u.ad))).map(u=>u.ad);
  expect(kayip).toEqual([]);
 });
+
+// K-982: 2802 m.103 kıstas aylık oranları; vergili ve prim bileşenleri ayri-rejim.json kistasBilesenleri (2026: 84.600 / 77.775 + taban).
+test('Hâkim ve Savcı: birinci sınıfa ayrılmış (%65) elle türetilmiş ve başkan (%100) prim matrahı',()=>{
+ const kat=maasKatsayilari(donem,'maas'),h=(unvanKosulu:string)=>memurMaas({...baslangicGirdi,unvan:1130982790,unvanKosulu,derece:'1/4',mezuniyet:1,hizmetYili:10,kanun:5510,ay:10,bes:false},kat,parametreler,dereceler);
+ const r=h('ayrilmis');if(r.eksik)throw new Error(r.eksikNedeni);
+ expect(r.gelir).toBeCloseTo(212137.76,2);expect(r.vergiMatrahi).toBeCloseTo(73139.33,2);
+ expect(r.kesintiler.find(x=>x.ad==='GSS primi')?.tutar).toBe(4820.74);expect(r.kesintiler.find(x=>x.ad==='Emekli keseneği')?.tutar).toBe(8677.33);
+ const b=h('baskan');if(b.eksik)throw new Error(b.eksikNedeni);
+ const prim=yuvarla(77775*kat.aylik)+yuvarla(1000*kat.taban);
+ expect(b.kesintiler.find(x=>x.ad==='GSS primi')?.tutar).toBe(yuvarla(prim*.05));expect(b.kesintiler.find(x=>x.ad==='Emekli keseneği')?.tutar).toBe(yuvarla(prim*.09));
+ expect(b.gelir).toBeGreaterThan(r.gelir);
+});
+
+test('Kıstas bileşenleri yılı yoksa hâkim ve savcı hesaplanmaz',()=>{
+ const r=memurMaas({...baslangicGirdi,unvan:1130982790,unvanKosulu:'ayrilmis',derece:'1/4',mezuniyet:1,hizmetYili:10,kanun:5510},maasKatsayilari(donem,'maas'),{...parametreler,kistasBilesenleri:{}},dereceler);
+ expect(r.eksik).toBe(true);
+});
+
+// K-982: 375 KHK ek 10 kadroları; (II) cetvel sıra 4 Genel Müdür 67.300 + 2.280 (2025/1 HK m.19) ücret, 37.050 + 15.700 (ek 38) tazminat göstergesi.
+test('Genel Müdür (375 KHK ek 10): aylık yerine ücret ve tazminat göstergesi, klasik hâl yönlendirilir',async()=>{
+ const {secenekler}=await import('../src/lib/maas-veri');
+ const ek10=secenekler.unvanlar.find(u=>u.ad==='Genel Müdür (375 KHK ek 10)')!,klasik=secenekler.unvanlar.find(u=>u.ad==='Genel Müdür')!;
+ expect(ek10.uyari).toContain('ek madde 10');expect(klasik.uyari).toContain('Genel Müdür (375 KHK ek 10)');
+ const kat=maasKatsayilari(donem,'maas'),k=parametreler.unvanKurallari[ek10.kod];
+ const r=memurMaas({...baslangicGirdi,unvan:ek10.kod,unvanKosulu:Object.keys(k.varyantlar!)[0],derece:'1/1',mezuniyet:1,hizmetYili:10,kanun:5510,ay:10,bes:false},kat,parametreler,dereceler);
+ if(r.eksik)throw new Error(r.eksikNedeni);
+ expect(r.gelirler.some(s=>s.ad.startsWith('Gösterge aylığı'))).toBe(false);
+ expect(r.gelirler.find(s=>s.ad.startsWith('Ücret göstergesi'))?.tutar).toBe(yuvarla(69580*kat.aylik));
+ expect(r.gelirler.find(s=>s.ad.startsWith('Tazminat göstergesi'))?.tutar).toBe(yuvarla(52750*kat.aylik));
+ expect(unvanlar.some(u=>u.ad==='Genel Müdür (375 KHK ek 10)')).toBe(true);
+});
+
+test('Kaynak uyarılı unvan seçilince formda uyarı ve bildirim bağlantısı görünür',async({page})=>{
+ await page.goto('/memur-maas-hesaplama/');
+ await expect(page.locator('[data-m-unvan-uyari]')).toBeHidden();
+ await page.locator('#unvan').selectOption({label:'Hâkim ve Savcı Yardımcısı'});
+ await expect(page.locator('[data-m-unvan-uyari]')).toBeVisible();
+ await expect(page.locator('[data-m-unvan-uyari-metin]')).toContainText('bildirmeniz');
+ await expect(page.locator('[data-m-unvan-uyari] a[href="/iletisim/"]')).toBeVisible();
+});
