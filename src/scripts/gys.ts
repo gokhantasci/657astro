@@ -606,10 +606,12 @@ async function gysKur(root: HTMLElement) {
   function gunSayaciCiz(bugun: number) {
     const kutu = $('[data-gys-gun-sayac]')!;
     const hedef = depo.gunlukHedef || 50;
+    const adet = Math.min(20, hedef);
     const seri = gunlukSeri(toplamVeri(), bugunIstanbul());
     kutu.hidden = !depo.secimOnayli;
     kutu.innerHTML = `<strong>Bugün <span class="num">${sayiTr(bugun)} / ${sayiTr(hedef)}</span> soru</strong>
-      <p>${bugun >= hedef ? 'Günlük hedef tamamlandı.' : seri > 1 ? `${seri} gündür aralıksız çalışıyorsunuz.` : 'Günlük çalışma hedefi.'}</p>`;
+      <div class="gys-sayac-bal" aria-hidden="true">${Array.from({ length: adet }, (_, i) => bal((bugun / hedef) * adet - i)).join('')}</div>
+      <p>${bugun >= hedef ? 'Günlük hedef tamamlandı.' : seri > 1 ? `${seri} gündür aralıksız çalışıyorsunuz.` : bugun ? 'Yarın da çalışırsanız seriniz başlar.' : 'Her cevap bir baloncuk doldurur.'}</p>`;
   }
 
   // ---- Manşet: yarım kalan testin sıradaki sorusu ya da yeni bir soru doğrudan ana sayfada cevaplanır.
@@ -953,8 +955,8 @@ async function gysKur(root: HTMLElement) {
     const toplam = unvan.sinavSoruSayisi ?? gruplar.reduce((n, g) => n + (g.grup.soruKotasi ?? 0), 0);
     kutu.innerHTML = `<div class="gys-ana-mufredat__form">
       <div class="gys-ana-mufredat__ust">
-        <div><h2>${toplam ? `${toplam} soru hangi konudan geliyor?` : 'Sınav konuları'}</h2><p>Aynı konuda doğru yanıtladığınız her üç farklı soru, sınav kapsamındaki bir soru kadar ilerleme sağlar.</p></div>
-        <p class="gys-ana-mufredat__say">Sınav kapsamı <b class="num" data-gys-form-dolu>0 / ${toplam}</b></p>
+        <div><h2>${toplam ? `${toplam} soru hangi konudan geliyor?` : 'Sınav konuları'}</h2><p>Her baloncuk sınavdaki bir sorudur. Konudan doğru yaptığınız her üç farklı soru bir baloncuğu doldurur.</p></div>
+        <p class="gys-ana-mufredat__say"><b class="num" data-gys-form-dolu>0 / ${toplam}</b> baloncuk dolu</p>
       </div>
       <search class="gys-konu-aramasi">
         <label for="gys-konu-ara">Sınav konularında ara</label>
@@ -970,7 +972,7 @@ async function gysKur(root: HTMLElement) {
         const kartlar = konular.map((konu) => {
           const kota = konu.dugum.soruKotasi ?? 0;
           return `<li class="gys-ana-konu-kart" data-gys-konu-kart>
-            <a href="${esc(`${grupYolu}${konu.dugum.id}/`)}"><h4><span class="gys-ana-konu-kart__ad" data-gys-konu-ad>${esc(konu.ad)}</span></h4><span class="gys-ana-konu-kart__kota">Sınavda ${sayiTr(kota)} soru · bankada ${sayiTr(soruSayisi(konu.dugum))} soru</span><small data-gys-kota="${esc(konu.dugum.id)}">İlerleme 0 / ${sayiTr(kota)}</small></a>
+            <a href="${esc(`${grupYolu}${konu.dugum.id}/`)}"><h4><span class="gys-ana-konu-kart__ad" data-gys-konu-ad>${esc(konu.ad)}</span></h4><span class="gys-ana-konu-kart__kota" data-gys-kota="${esc(konu.dugum.id)}">${Array.from({ length: kota }, () => bal(0)).join('')}</span><small class="gys-ana-konu-kart__sayi">Sınavda ${sayiTr(kota)} soru · bankada ${sayiTr(soruSayisi(konu.dugum))} soru</small></a>
           </li>`;
         }).join('');
         return `<section class="gys-ana-mufredat__grup" data-gys-konu-grubu="${tur}" aria-labelledby="gys-ana-grup-${tur}">
@@ -1007,8 +1009,10 @@ async function gysKur(root: HTMLElement) {
     const tamamlanan = durum.konular.reduce((sum, k) => sum + Math.floor(k.dolu), 0);
     sayac.textContent = `${sayiTr(tamamlanan)} / ${sayiTr(kapsam().sinavSoruSayisi ?? durum.toplam)}`;
     for (const k of durum.konular) {
-      const satir = kutu.querySelector(`[data-gys-kota="${CSS.escape(k.id)}"]`);
-      if (satir) satir.textContent = `İlerleme ${sayiTr(Math.floor(k.dolu))} / ${sayiTr(k.kota)}`;
+      const satir = kutu.querySelector<HTMLElement>(`[data-gys-kota="${CSS.escape(k.id)}"]`);
+      if (!satir) continue;
+      satir.querySelectorAll<HTMLElement>('.gys-bal').forEach((b, i) => b.style.setProperty('--d', Math.max(0, Math.min(1, k.dolu - i)).toFixed(2)));
+      satir.title = `${sayiTr(Math.floor(k.dolu))} / ${sayiTr(k.kota)} baloncuk dolu`;
     }
   }
 

@@ -87,19 +87,22 @@ test('Kitapçık modülü geç inse de ilk tıklama kitapçığı hazırlar', as
   await expect(panel.locator('[data-gys-kitapcik-bilgi]')).toContainText('Cevap anahtarı', { timeout: 45000 });
 });
 
-test('Konu kartlarında ilerleme satırı ad sütunundan başlar ve tek satırdır', async ({ page }) => {
+test('Konu kartlarında ilerleme baloncuklarla gösterilir, sayı satırı ad sütunundan başlar', async ({ page }) => {
   for (const en of [390, 1366]) {
     await page.setViewportSize({ width: en, height: 900 });
     await ac(page);
-    const satir = page.locator('[data-gys-konu-kart] [data-gys-kota]').first();
-    await expect(satir).toContainText(/İlerleme \d+ \/ \d+/);
-    const olcu = await satir.evaluate((s) => {
+    const kart = page.locator('[data-gys-konu-kart]').first();
+    await expect(kart.locator('[data-gys-kota] .gys-bal')).toHaveCount(6);
+    await expect(page.locator('[data-gys-gun-sayac] .gys-sayac-bal .gys-bal')).toHaveCount(20);
+    const sayi = kart.locator('.gys-ana-konu-kart__sayi');
+    await expect(sayi).toHaveText(/^Sınavda 6 soru · bankada [\d.]+ soru$/);
+    const olcu = await sayi.evaluate((s) => {
       const r = s.getBoundingClientRect(), ad = s.closest('a')!.querySelector('h4')!.getBoundingClientRect();
-      return { genislik: r.width, yukseklik: r.height, solFark: Math.abs(r.left - ad.left), satirYuk: parseFloat(getComputedStyle(s).lineHeight) || 20 };
+      return { genislik: r.width, solFark: Math.abs(r.left - ad.left) };
     });
     expect(olcu.genislik).toBeGreaterThan(80);
     expect(olcu.solFark).toBeLessThan(2);
-    expect(olcu.yukseklik).toBeLessThan(olcu.satirYuk * 1.6);
     await page.evaluate(() => localStorage.removeItem('657:gys:v2'));
   }
 });
+

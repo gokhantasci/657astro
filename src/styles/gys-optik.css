@@ -228,8 +228,8 @@ html[data-sub-tema="gys"] {
   .gys-ana-konu-kart a:hover::before { width: .85rem; }
   .gys-ana-konu-kart a:focus-visible { outline-offset: -3px; }
   .gys-ana-konu-kart__kota { display: flex; flex-wrap: wrap; gap: .22rem; }
-  /* İlerleme satırı işaret sütununa düşmez: ad sütunundan satır sonuna uzanır. */
-  .gys-ana-konu-kart [data-gys-kota] { grid-column: 2 / -1; margin-top: -.45rem; color: var(--ink2); font-size: .85rem; white-space: nowrap; }
+  /* Sayı satırı işaret sütununa düşmez: ad sütunundan satır sonuna uzanır. */
+  .gys-ana-konu-kart__sayi { grid-column: 2 / -1; margin-top: -.45rem; color: var(--ink2); font-size: .85rem; }
   .gys-ana-konu-kart a:hover .gys-ana-konu-kart__ad { text-decoration: underline; text-underline-offset: .2em; }
   .gys-ana-mufredat__bos { margin: 0; padding: .9rem 1.25rem; border-top: 1px solid var(--cz); color: var(--ink2); }
   .gys-ana-mufredat__kaynak, .gys-ana-mufredat .gys-ana-mufredat__kaynak { display: block; margin: 0; padding: .6rem 1.25rem; border-top: 1px solid var(--cz); font-size: .94rem; }
@@ -695,7 +695,7 @@ html.gys-odak[data-sub-tema="gys"] {
     .gys-ana-mufredat__ust { grid-template-columns: minmax(0, 1fr); }
     .gys-ana-konu-kart a { grid-template-columns: .7rem minmax(0, 1fr); row-gap: .3rem; padding-right: 1rem; }
     /* Dar ekranda kota ve ilerleme adın altında birer satırdır. */
-    .gys-ana-konu-kart :is(.gys-ana-konu-kart__kota, [data-gys-kota]) { grid-column: 2 / -1; margin-top: 0; font-size: .85rem; color: var(--ink2); }
+    .gys-ana-konu-kart :is(.gys-ana-konu-kart__kota, .gys-ana-konu-kart__sayi) { grid-column: 2 / -1; margin-top: 0; }
     .gys-oneri li { display: grid; gap: .7rem; }
     .gys-oneri .btn { justify-self: start; }
     .gys-ust__secim { max-width: 9rem; }

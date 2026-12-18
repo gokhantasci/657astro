@@ -273,10 +273,10 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await expect(ortak.locator('li')).toHaveCount(11);
     await expect(alan.locator('li')).toHaveCount(12);
     const kart = ortak.locator('li').first();
-    // K-969: başlık yalnız konu adıdır; sayılar kota satırında, ilerleme ayrı satırdadır.
+    // Başlık yalnız konu adıdır; ilerleme kota kadar baloncuk, sayılar alt satırdadır.
     await expect(kart.getByRole('heading')).toHaveText('Türkiye Cumhuriyeti Anayasası');
-    await expect(kart.locator('.gys-ana-konu-kart__kota')).toHaveText(/Sınavda 6 soru · bankada [\d.]+ soru/);
-    await expect(kart.locator('[data-gys-kota]')).toHaveText('İlerleme 0 / 6');
+    await expect(kart.locator('.gys-ana-konu-kart__kota .gys-bal')).toHaveCount(6);
+    await expect(kart.locator('.gys-ana-konu-kart__sayi')).toHaveText(/Sınavda 6 soru · bankada [\d.]+ soru/);
     await expect(kart).not.toContainText(/Havuzda|Bugün çözülen/);
     expect((await kart.locator('.gys-ana-konu-kart__kota').boundingBox())!.x)
       .toBeGreaterThan((await kart.getByRole('heading').boundingBox())!.x);
