@@ -54,6 +54,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Derlemenin PDF bağımlılığını kur
+        run: python -m pip install reportlab==5.1.0
       - run: npm ci
       - run: node --test tests/gys-kalite-raporu.test.mjs
       - run: npx playwright install --with-deps chromium webkit
@@ -71,7 +76,7 @@ jobs:
           GYS_QA_WEBKIT: '1'
           PLAYWRIGHT_JSON_OUTPUT_FILE: gys-kalite/webkit.json
         run: |
-          npx playwright test tests/gys-teslim.spec.ts tests/gys-pgm-2025.spec.ts tests/gys-profil-seo.spec.ts --grep 'D5 · soru metni çalışma|D7 · çevrimdışı ve güncelliğini|Alan havuzu ilan kotasına eşitse|Yazı İşleri Müdürlüğü mobil profili' --reporter=line,json --output=gys-kalite/webkit-ekleri
+          npx playwright test tests/gys-teslim.spec.ts tests/gys-pgm-2025.spec.ts tests/gys-profil-seo.spec.ts tests/seo-pwa-hiz.spec.ts --grep 'D5 · dört mobil|D5 · soru metni çalışma|D7 · deneme ilerlemesi|D7 · çevrimdışı ve güncelliğini|D7 · yeni servis çalışanı|Alan havuzu ilan kotasına eşitse|Yazı İşleri Müdürlüğü mobil profili|PWA manifestleri' --reporter=line,json --output=gys-kalite/webkit-ekleri
       - name: İşlev kapsamı ve yayın kararı
         if: ${{ !cancelled() && (steps.chromium.outcome == 'success' || steps.chromium.outcome == 'failure') }}
         env:
