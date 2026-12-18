@@ -1,0 +1,53 @@
+{
+  "name": "657-urun-indirmeleri",
+  "main": "urun-indirmeleri.js",
+  "compatibility_date": "2026-08-06",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/657-baslat.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "dikte.657.com.tr/downloads/dikte.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "barkod.657.com.tr/downloads/barkod.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/terfi-cetveli-sihirbazi.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/yargilama-gideri.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/kesinlesme.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/ceza-hesap.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/mevzuat-657.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/derdest.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/dolap.exe*",
+      "zone_name": "657.com.tr"
+    },
+    {
+      "pattern": "657.com.tr/dosyalar/uygulamalar/jrobot-657.exe*",
+      "zone_name": "657.com.tr"
+    }
+  ]
+}

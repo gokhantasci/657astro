@@ -506,6 +506,30 @@ class OneriTest(unittest.TestCase):
             self.assertEqual(conn.execute('SELECT count(*) FROM gys_moderasyon').fetchone()[0], 2)
             self.assertEqual(conn.execute('SELECT count(*) FROM gys_reports WHERE id=?', ('rep-fixture',)).fetchone()[0], 0)
 
+    def test_download_receipt_counts_once_and_preserves_launcher(self):
+        key = 'dikte-657-masaustu-uygulamasi'
+        read = '/api/indirme?id=' + key
+        delivery = '/api/indirme/teslim'
+        receipt = {'id': key, 'makbuz': str(uuid.uuid4())}
+        issuer = {'Authorization': 'Bearer test-receipt-key'}
+        web = {'Origin': 'http://127.0.0.1:4322', 'Sec-Fetch-Site': 'same-origin'}
+        launcher = {'Origin': 'http://127.0.0.1:4322'}
+        with patch.dict('os.environ', {'INDIRME_MAKBUZ_ANAHTARI': 'test-receipt-key', 'INDIRME_AKIS_AKTIF': '0'}):
+            self.assertEqual(self.client.post(delivery, json=receipt, headers=issuer).status_code, 204)
+            self.assertEqual(self.client.get(read).json, {'sayi': 0, 'aktarim': False})
+        with patch.dict('os.environ', {'INDIRME_MAKBUZ_ANAHTARI': 'test-receipt-key', 'INDIRME_AKIS_AKTIF': '1'}):
+            self.assertEqual(self.client.get(read).json, {'sayi': 0, 'aktarim': True})
+            self.assertEqual(self.client.post(delivery, json=receipt).status_code, 403)
+            self.assertEqual(self.client.post(delivery, json={**receipt, 'makbuz': 'bad'}, headers=issuer).status_code, 400)
+            self.assertEqual(self.client.post(delivery, json={**receipt, 'id': 'unknown-asset'}, headers=issuer).status_code, 400)
+            for _ in range(2):
+                self.assertEqual(self.client.post(delivery, json=receipt, headers=issuer).status_code, 204)
+            self.assertEqual(self.client.post('/api/indirme', json={'id': key}, headers=web).json['sayi'], 1)
+            self.assertEqual(self.client.post('/api/indirme', json={'id': key}, headers=launcher).json['sayi'], 2)
+            direct = {**receipt, 'makbuz': str(uuid.uuid4())}
+            self.assertEqual(self.client.post(delivery, json=direct, headers=issuer).status_code, 204)
+            self.assertEqual(self.client.get(read).json, {'sayi': 3, 'aktarim': True})
+
     def test_download_counter(self):
         key='kesinlesme-hesaplama'
         self.assertEqual(self.client.get('/api/indirme?id='+key).json['sayi'],0)

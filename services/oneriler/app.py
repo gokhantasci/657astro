@@ -167,7 +167,8 @@ def create_app(overrides=None):
             CREATE TABLE IF NOT EXISTS limits (fingerprint TEXT, created REAL);
             CREATE INDEX IF NOT EXISTS limit_time ON limits(created);
             CREATE TABLE IF NOT EXISTS okunma (path TEXT PRIMARY KEY, sayi INTEGER NOT NULL DEFAULT 0);
-            CREATE TABLE IF NOT EXISTS indirme (id TEXT PRIMARY KEY, sayi INTEGER NOT NULL DEFAULT 0);''')
+            CREATE TABLE IF NOT EXISTS indirme (id TEXT PRIMARY KEY, sayi INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS indirme_makbuzu (makbuz TEXT PRIMARY KEY);''')
         conn.executescript('''CREATE TABLE IF NOT EXISTS hesaplama_gunluk (
             tur TEXT NOT NULL, gun TEXT NOT NULL, sayi INTEGER NOT NULL DEFAULT 0,
             PRIMARY KEY(tur,gun));
@@ -488,6 +489,38 @@ def create_app(overrides=None):
         return jsonify(sayi=count[0] if count else 0, bugun=today[0] if today else 0,
                        gun=day,baslangic=start,saatDilimi='Europe/Istanbul')
 
+    def dosya_kimlikleri():
+        return json.loads((Path(__file__).parent/'dosya-kimlikleri.json').read_text(encoding='utf-8'))
+
+    def indirilen_artir(conn, key):
+        conn.execute('INSERT INTO indirme(id,sayi) VALUES (?,1) ON CONFLICT(id) DO UPDATE SET sayi=sayi+1', (key,))
+
+    @app.route('/api/indirme/teslim', methods=['POST'])
+    def file_download_receipt():
+        secret = os.getenv('INDIRME_MAKBUZ_ANAHTARI', '')
+        if not secret or not hmac.compare_digest(request.headers.get('Authorization', '').encode(), ('Bearer '+secret).encode()):
+            abort(403)
+        if not request.is_json:
+            abort(415)
+        data = request.get_json()
+        key = data.get('id') if isinstance(data, dict) else None
+        receipt = data.get('makbuz') if isinstance(data, dict) else None
+        if not isinstance(key, str) or key not in dosya_kimlikleri() or not isinstance(receipt, str):
+            abort(400)
+        try:
+            parsed = uuid.UUID(receipt)
+        except ValueError:
+            abort(400)
+        if parsed.version != 4 or str(parsed) != receipt:
+            abort(400)
+        if os.getenv('INDIRME_AKIS_AKTIF') != '1':
+            return '', 204
+        with db() as conn:
+            inserted = conn.execute('INSERT OR IGNORE INTO indirme_makbuzu(makbuz) VALUES (?)', (receipt,)).rowcount
+            if inserted:
+                indirilen_artir(conn, key)
+        return '', 204
+
     @app.route('/api/indirme', methods=['GET', 'POST', 'OPTIONS'])
     def file_download():
         if request.method != 'GET' and request.headers.get('Origin') not in app.config['ORIGINS']:
@@ -500,15 +533,19 @@ def create_app(overrides=None):
         key = data.get('id', '') if isinstance(data, dict) or request.method == 'GET' else ''
         if not isinstance(key, str) or not re.fullmatch('[a-z0-9-]{1,100}', key):
             return jsonify(error='Geçersiz dosya kimliği.'), 400
-        allowed = json.loads((Path(__file__).parent/'dosya-kimlikleri.json').read_text(encoding='utf-8'))
+        allowed = dosya_kimlikleri()
         if key not in allowed and not re.fullmatch('dosya-[a-f0-9]{32}', key):
             abort(404)
         limited('indirme', 60, 60)
+        uygulama = key == '657-baslat-hub' or key.endswith('-masaustu-uygulamasi')
+        aktarim = uygulama and os.getenv('INDIRME_AKIS_AKTIF') == '1' and bool(os.getenv('INDIRME_MAKBUZ_ANAHTARI'))
         with db() as conn:
-            if request.method == 'POST':
-                conn.execute('INSERT INTO indirme(id,sayi) VALUES (?,1) ON CONFLICT(id) DO UPDATE SET sayi=sayi+1', (key,))
+            # Önceki web betikleri dosya tıklamasını POST edebilir.
+            # Başlat ise doğrulanmış kurulumdan sonra, tarayıcı meta başlıkları olmadan bildirir.
+            if request.method == 'POST' and not (aktarim and request.headers.get('Sec-Fetch-Site')):
+                indirilen_artir(conn, key)
             row = conn.execute('SELECT sayi FROM indirme WHERE id=?', (key,)).fetchone()
-        return jsonify(sayi=row[0] if row else 0)
+        return jsonify(sayi=row[0] if row else 0, aktarim=aktarim)
 
     @app.route('/api/mevzuat/cek', methods=['GET', 'OPTIONS'])
     def mevzuat_cek():

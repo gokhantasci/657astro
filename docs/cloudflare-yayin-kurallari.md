@@ -105,3 +105,16 @@ Cloudflare değişikliği doğrudan canlı ayardır; site derlemesi gerektirmez.
 Önbellek değişikliğini geri alma: `artifacts/cloudflare-cache-before-20261105.json` içindeki eski HTML kuralını aynı kimlikle eski konumuna ve parametrelerine döndürün; `657 public freshness headers` adlı response-header ruleset'indeki ilgili kuralı kaldırın. Mevcut durumda HTML'i tekrar önbelleğe almak eski yayınların görünmesine yol açabilir.
 
 Geri alma: kök A kayıtlarını tek kayda (eski sunucu IP'si) döndürmek ve `657.com.tr/*` Worker rotalarını silmek yeterlidir. WordPress sunucusunda hiçbir şey değiştirilmedi.
+
+
+## Uygulama indirmelerinin ortak sayacı
+
+`node scripts/cloudflare-indirme-worker.mjs` komutu, `src/data/dosyalar.json` içinde listelenen EXE’lerin Worker ve Wrangler dosyalarını üretir. Rotalar yalnız bu dosya adlarına bağlanır. Sürüm parametresi rota eşleşmesini değiştirmez. Aynı önekteki SHA-256 dosyaları ve diğer yanıtlar sayım yapmadan mevcut kaynaktan döner.
+
+1. Canlı `657-oneri` kaynak farklarını ve mevcut sayaç veritabanını koruyarak servis yamasını dağıtın. Yalnız Worker ve servis arasında kullanılacak aynı `INDIRME_MAKBUZ_ANAHTARI` sırrını tanımlayın. `INDIRME_AKIS_AKTIF=0` iken web sayacı mevcut yöntemle çalışır.
+2. Başlat manifestindeki uygulama URL’lerine eklenen `kaynak=657-baslat` parametresini hem depoda hem `/opt/657-dosyalar/uygulamalar/manifest.json` kaynak dosyasında yayımlayın. Canlı HTTPS manifestinde parametreyi ve mevcut sürüm/SHA değerlerini doğrulayın. Kurulumdan sonra 657 Başlat 1.1.3 ve üzeri ortak sayacı çağırır. Başlat’ın kendi EXE bağlantısı normal yoldan sayılır.
+3. Ayrı `657-urun-indirmeleri` Worker’ını `cloudflare/urun-indirmeleri.wrangler.json` ile dağıtın. Tam dosya ve SHA-256 erişimini, HEAD ve Range yanıtlarını test edin. Rotalar ana 657 yönlendirme Worker’ını değiştirmez.
+4. Manifest ve rotalar doğrulandıktan sonra hizmette `INDIRME_AKIS_AKTIF=1` açın. Tam indirilen dosya için bir makbuz yazılır. Başarısız ve kısmi HTTP aktarımları artış yapmaz. Geçiş sırasında önbellekten açılan eski sayfaların tıklama bildirimleri ikinci artışa yol açmaz.
+5. Dikte veya Barkod ürün sayfası, ana site doğrudan EXE ve Başlat doğrulanmış kurulum bildirimini aynı uygulama sayaçlarında ölçün. Kesintide önce `INDIRME_AKIS_AKTIF=0` ile eski sayımı geri alın, ardından ayrı Worker rotalarını kaldırın.
+
+`node --test tests/indirme-akisi.test.mjs` üretim rotalarını, biten ve yarım kalan transferleri, HEAD ve Range davranışını denetler. `services/oneriler` altında `python -m unittest test_app` servis ve makbuz tekrarlarını çalıştırır.
