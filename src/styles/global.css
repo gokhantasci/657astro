@@ -276,7 +276,7 @@ html:not(.js) [data-news-filter], html:not(.js) .news__more { display: none; }
 .footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 .footer__links a, .footer__links .footer__dugme { color: var(--color-banner-ink); white-space: nowrap; }
 .footer__links a:hover, .footer__links .footer__dugme:hover { color: var(--color-on-dark); text-decoration: underline; }
-.footer__legal-inline { margin: 0; color: var(--color-banner-ink); white-space: nowrap; }
+.footer__legal-inline { margin: 0; color: var(--color-banner-ink); }
 
 /* ── Araç dizini (uygulama ekranı) ── */
 .dir { padding-block: var(--space-xl) var(--section-gap-s); }
