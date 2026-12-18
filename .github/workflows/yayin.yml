@@ -1,6 +1,4 @@
-# Derleme ve GitHub Pages yayını. Her saat başı kurum haberlerini (scripts/haberler.mjs) ve
-# yayından sonraki okunma sayılarını (scripts/okunma.mjs) yeniler, siteyi derleyip yayımlar.
-# Değişen veri dosyaları (haberler, okunma, maaş/vergi arşivleri) depoya geri yazılır.
+# Kurum haberi verilerini haberler.yml kaydeder. Yayın işi kaydedilmiş akışı derler.
 name: Derle ve yayımla
 
 on:
@@ -38,11 +36,6 @@ jobs:
           python -m pip install -r services/oneriler/requirements.txt reportlab==5.1.0
           cd services/oneriler
           python -m unittest -v test_app
-      - name: Kurum haberleri
-        run: node scripts/haberler.mjs
-        continue-on-error: true
-        env:
-          X_HABER_FEED_URL: https://kickhex.net/657-x-feed.json
       - name: Okunma sayıları (GA4)
         run: node scripts/okunma.mjs
         continue-on-error: true
@@ -94,7 +87,7 @@ jobs:
         run: |
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
-          git add src/data/arac-kullanim-sirasi.json src/data/haberler.json src/data/haber-akisi.json src/data/personel-kaynaklari.json src/data/gundem.json src/data/hsk-yargi-cevresi-izleme.json src/data/okunma.json src/data/maas-arsivleri src/data/vergi-arsivleri src/data/enflasyon-arsivi.json src/content/yazilar/*enflasyon-verileri.md src/content/yazilar/*enflasyon-ozeti.md src/content/yazilar/*-kadrolu-memur-maaslari.md src/content/yazilar/*-sozlesmeli-personel-maaslari.md src/content/yazilar/*-emekli-memur-maaslari.md src/content/yazilar/*-gelir-vergisi-dilimleri-ve-asgari-ucret-istisnasi.md src/content/yazilar/*-yargi-harclari-basvuru-istinaf-ve-temyiz-harclari.md src/content/yazilar/*-harcirah-ve-yolluk-gundelikleri-h-cetveli.md src/content/yazilar/*-cmk-mudafi-ve-vekil-ucret-tarifesi.md src/content/yazilar/*-avukatlik-asgari-ucret-tarifesi-aaut.md src/content/yazilar/*-tapu-harci-ve-doner-sermaye-ucreti.md
+          git add src/data/arac-kullanim-sirasi.json src/data/gundem.json src/data/hsk-yargi-cevresi-izleme.json src/data/okunma.json src/data/maas-arsivleri src/data/vergi-arsivleri src/data/enflasyon-arsivi.json src/content/yazilar/*enflasyon-verileri.md src/content/yazilar/*enflasyon-ozeti.md src/content/yazilar/*-kadrolu-memur-maaslari.md src/content/yazilar/*-sozlesmeli-personel-maaslari.md src/content/yazilar/*-emekli-memur-maaslari.md src/content/yazilar/*-gelir-vergisi-dilimleri-ve-asgari-ucret-istisnasi.md src/content/yazilar/*-yargi-harclari-basvuru-istinaf-ve-temyiz-harclari.md src/content/yazilar/*-harcirah-ve-yolluk-gundelikleri-h-cetveli.md src/content/yazilar/*-cmk-mudafi-ve-vekil-ucret-tarifesi.md src/content/yazilar/*-avukatlik-asgari-ucret-tarifesi-aaut.md src/content/yazilar/*-tapu-harci-ve-doner-sermaye-ucreti.md
           # Yeni katsayı döneminde üretilen keşif haberi ve kapağı (dosya yoksa hata sayılmaz).
           git add src/content/yazilar/*-adliye-kesif-harcirahi.md src/content/yazilar/gorseller/kapak-kesif-donem-*.webp 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Veri güncellemesi: haberler ve arşivler [skip ci]"
