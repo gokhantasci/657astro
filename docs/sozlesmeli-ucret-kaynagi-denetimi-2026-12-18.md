@@ -4,11 +4,15 @@
 
 657 sayılı Kanun m.4/B ve 7/15754 sayılı Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar m.3 uyarınca ücretin belirlenmesinde pozisyon unvanı, unvana ilişkin öğrenim ve kamu kurum/kuruluşlarındaki aynı kadro veya pozisyon unvanında geçen hizmet süresi dikkate alınır. Pilotlar için mevzuatta ayrıca özel sektör hizmeti istisnası bulunur. Bir kişinin tüm SGK hizmet süresi kendiliğinden bu ücret kıdemi değildir. Ücret, kurumun yetkili makamınca sözleşmede ve vize edilmiş pozisyon çerçevesinde belirlenir. Kurumlar arası aynı unvan tutarının birebir eşit olacağını gösteren kapsayıcı güncel açık brüt ücret cetveli bulunamadı.
 
+2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi m.8/2-a kapsamındaki pozisyonların ihdasında ücret ve süre de belirlenir. m.9 ve ekli cetveller unvanların çerçevesini gösterir; bunlar bütün unvanlar için güncel brüt ücret listesi değildir. Ayrıca 375 sayılı KHK ek 7. maddesinin yıllık devam hükmünde, eski vizeli pozisyonun yeni mali yılda kullanılabildiği ve devamı uygun görülen personelin sözleşmesinin mevcut ücrete mevzuat artışlarını ekleyerek yenilendiği düzenlenmiştir. Bu hükümler, yıllık ücretin sıfırdan hesaplanmadığına ilişkin doğrudan hukuki dayanaktır.
+
 HMB genelgesi sözleşme taban/tavanlarını ve mevcut brüt sözleşme ücret artışını ilan eder. 2012/2665 sayılı Karar ekindeki unvan, öğrenim ve hizmet basamakları ise ek ödeme yüzdesini belirler. HMB'nin KBS referans tablosu XIV ek ödeme oranları için merkezden güncellenir; kişi bazındaki sözleşme ücretleri ve mutemet onayı KBS'de yürür. HMB 2026 uygulama kılavuzu A.2.4, A.2.5 ve A.5 bunu doğrular. Kurumun bordrosu/sözleşmesi veya vize edilmiş gerçek ücret yetkisi dışında bir genel unvan örneğinin kesin ücret olarak sunulması doğru değildir.
 
 KİT 399 sayılı KHK II sayılı cetvel, belediye 5393 m.49, 375 sayılı KHK ek 6 bilişim, kısmi zamanlı ve proje süreli istihdam ayrı ücret rejimleridir. 2026 ikinci yarı 399 KHK tavanı 86.231,60 TL; olağan 4/B aylık brüt ücret tavanı 76.873,55 TL. 375 ek 6 kapsamındaki kamu bilişim ilanlarında olağan 4/B tavanının katları uygulanabilmektedir; genel robot bunu varsaymamalıdır. Belediye net ücret genelgeleri olağan 4/B brüt tarifesi için kaynak değildir.
 
 - [Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.715754.htm), madde 3 ve ek 8.
+- [2 sayılı Cumhurbaşkanlığı Kararnamesi, m.8 ve 9](https://www.mevzuat.gov.tr/MevzuatMetin/19.5.2.pdf#page=3).
+- [375 sayılı KHK, ek 7](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=375&mevzuatTertip=5&mevzuatTur=KHK#page=5).
 - [2012/2665 ek ödeme kararı ve cetveli](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=20122665&MevzuatTertip=5&MevzuatTur=21).
 - [2026 KBS yeni yıl işlemleri kılavuzu](https://ms.hmb.gov.tr/uploads/sites/3/2026/01/2026-Yeni-Yil-Islemleri-Uygulama-Kilavuzu-bf4b1bdbe3281e96.pdf), sayfa 6–7 ve 10.
 - [2026 Adalet Bakanlığı bilişim personeli ilanı](https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516).
@@ -57,6 +61,8 @@ Oranlar bir önceki dönemin brüt ücretine bileşik uygulanır; her dönemde k
 | Programcı A/B | 14.050,73 | 43.423,30 |
 | Programcı C | 13.350,08 | 41.257,97 |
 | Programcı D | 12.999,78 | 40.175,38 |
+
+İkincil kurumsal örnek olarak [AFAD 2021 arama ve kurtarma teknisyeni ilanı](https://www.afad.gov.tr/kurumlar/afad.gov.tr/Duyurular/2021/Kasim/EK_1-So%CC%88zles%CC%A7meli-AKT-Alim-I%CC%87lani.pdf#page=3) beş brüt hizmet bandı yayımlar; tabloda ücretin kaynak dönemi ayrıca yazılmadığından güncel robot tarifesine aktarılmadı.
 
 Hizmet bantlarında ortak başlangıç yılını yeni banda dahil ettik; son basamak kaynaktaki “20 yıldan fazla” veya programcıda “5 yıldan fazla” ifadesine göre 21/6 tam yılda başlar. Sınırdaki kesin kurum uygulaması mutemetçe teyit edilmelidir. Ücret ve ek ödeme kıdem bantları farklıdır.
 
