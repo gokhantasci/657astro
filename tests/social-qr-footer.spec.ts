@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 
 const assets = new URL('../public/instagram-657/', import.meta.url);
 const types: Record<string, string> = {
-  'davet-v3.js': 'text/javascript',
-  'davet-v3.css': 'text/css',
+  'davet-v3.js': 'text/javascript; charset=utf-8',
+  'davet-v3.css': 'text/css; charset=utf-8',
   'qr.png': 'image/png',
   'youtube.png': 'image/png',
 };
@@ -17,7 +17,7 @@ test('haftalık ayrı davetler kapanınca footer ve sayfa akışı temiz kalır'
     } else {
       await route.fulfill({
         contentType: 'text/html; charset=utf-8',
-        body: '<!doctype html><html data-theme="dark"><meta name="viewport" content="width=device-width,initial-scale=1"><body><div hidden><section aria-modal="true"></section></div><footer>Altbilgi</footer><script defer src="/instagram-657/davet-v3.js"></script></body></html>',
+        body: '<!doctype html><html data-theme="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><div hidden><section aria-modal="true"></section></div><footer>Altbilgi</footer><script defer src="/instagram-657/davet-v3.js"></script></body></html>',
       });
     }
   });
@@ -42,3 +42,4 @@ test('haftalık ayrı davetler kapanınca footer ve sayfa akışı temiz kalır'
     await expect(page.locator('.social657-shortcuts')).toHaveCount(0);
   }
 });
+
