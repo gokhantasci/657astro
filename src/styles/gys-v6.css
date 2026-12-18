@@ -231,9 +231,11 @@ html.gys-modal-acik { overflow: hidden; }
 /* Sınav seçim sihirbazı */
 .gys-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 20px var(--gutter); overflow-y: auto; background: color-mix(in srgb, var(--gys-marka) 55%, transparent); }
 .gys-modal[hidden] { display: none; }
-.gys-sihirbaz-pencere { width: min(100% - 2 * var(--gutter), 680px); max-height: calc(100dvh - 40px); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
-.gys-sihirbaz-pencere::backdrop { background: color-mix(in srgb, var(--color-ink) 52%, transparent); }
-.gys-sihirbaz-pencere .gys-sihirbaz { width: 100%; box-sizing: border-box; }
+.gys-sihirbaz-pencere { width: min(100% - 2 * var(--gutter), 680px); max-height: calc(100dvh - 40px); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem 4.5rem; padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
+.gys-sihirbaz-pencere::backdrop { background: color-mix(in srgb, var(--color-ink) 52%, transparent); overflow: hidden; overscroll-behavior: contain; }
+.gys-sihirbaz-pencere .gys-sihirbaz { width: 100%; box-sizing: border-box; min-height: 0; max-height: none; overflow: visible; }
+.gys-sihirbaz-pencere .gys-sihirbaz__ust { position: sticky; top: 0; z-index: 1; background: inherit; padding-block: 6px; }
+.gys-sihirbaz-pencere .gys-sihirbaz__alt { bottom: 0; z-index: 1; }
 .gys-sihirbaz { width: min(100%, 680px); max-height: calc(100dvh - 40px); overflow: auto; display: grid; gap: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: var(--gys-golge); }
 .gys-sihirbaz h2 { margin: 0; font-size: var(--text-xl); }
 .gys-sihirbaz__ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--text-xs); color: var(--color-muted); font-weight: 600; }

@@ -358,6 +358,46 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     await page.setViewportSize({ width: 1366, height: 900 });
   });
 
+  for (const viewport of [{ width: 785, height: 784 }, { width: 390, height: 844 }]) {
+    test(`sihirbaz: uzun unvan listesinde tek kaydırma alanı (${viewport.width}px)`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await temizBasla(page);
+      const sh = page.locator('[data-gys-sihirbaz]');
+      await sh.locator('[data-sh-devam]').click();
+      await sh.locator('[data-sh-sec="adalet-pgm-gys"]').click();
+      await sh.locator('[data-sh-devam]').click();
+      await expect(sh.locator('h2')).toHaveText('Unvan seçin');
+
+      const pageY = await page.evaluate(() => window.scrollY);
+      const dimensions = await sh.evaluate((dialog) => {
+        const content = dialog.querySelector<HTMLElement>('[data-gys-sihirbaz-ic]')!;
+        return {
+          outerScroll: dialog.scrollHeight > dialog.clientHeight,
+          innerOverflow: getComputedStyle(content).overflowY,
+          innerScroll: content.scrollHeight > content.clientHeight,
+          horizontalOverflow: dialog.scrollWidth > dialog.clientWidth,
+        };
+      });
+      expect(dimensions).toEqual({
+        outerScroll: true, innerOverflow: 'visible', innerScroll: false, horizontalOverflow: false,
+      });
+
+      await sh.evaluate((dialog) => { dialog.scrollTop = dialog.scrollHeight; });
+      await expect(sh.locator('[data-sh-kapat]')).toBeInViewport();
+      await expect(sh.locator('[data-sh-devam]')).toBeInViewport();
+      expect(await page.evaluate(() => window.scrollY)).toBe(pageY);
+      await sh.locator('[data-sh-sec="yazi-isleri-muduru"]').click();
+      await sh.locator('[data-sh-devam]').click();
+      await expect(sh).toBeHidden();
+      await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
+
+      await page.locator('[data-gys-secim-ac]').first().click();
+      await sh.evaluate((dialog) => { dialog.scrollTop = dialog.scrollHeight; });
+      await sh.locator('[data-sh-kapat]').click();
+      await expect(sh).toBeHidden();
+    });
+  }
+
   test('sihirbaz: adım adım seçim, arama, geri dönüş, hatırlama ve sınava göre ayrı istatistik', async ({ page }) => {
     await temizBasla(page);
     const sh = page.locator('[data-gys-sihirbaz]');
