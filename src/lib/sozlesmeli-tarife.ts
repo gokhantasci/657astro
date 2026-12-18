@@ -1,9 +1,9 @@
 /** Tam ay 4/B ücret cetveli. Kaynakta bulunmayan yıl/koşul için ücret uydurulmaz. */
 export interface SozlesmeliUcret {ucret:number;ekOdemeOran:number}
-export interface SozlesmeliVaryant {id:string;ad:string;yillar:(SozlesmeliUcret|null)[];kaynakAylik?:number;kaynakNotu?:string;kaynakUrl?:string}
+export interface SozlesmeliVaryant {id:string;ad:string;yillar:(SozlesmeliUcret|null)[];kaynakAylik?:number;kaynakNotu?:string;kaynakUrl?:string;gorevYeriArtis?:number}
 export interface SozlesmeliUnvan {id:string;ad:string;varyantlar:SozlesmeliVaryant[];otomatikEngel?:string}
 // HMB mali ve sosyal haklar genelgelerindeki brüt sözleşme ücreti artışları.
-const donemler=[{aylik:0.509796,artis:1},{aylik:0.760871,artis:1.4925},{aylik:0.907796,artis:1.1931},{aylik:1.012556,artis:1.1154},{aylik:1.170211,artis:1.1557},{aylik:1.387871,artis:1.1860},{aylik:1.575512,artis:1.1352}];
+const donemler=[{aylik:0.333603,artis:1},{aylik:0.433684,artis:1.30},{aylik:0.509796,artis:1.1755},{aylik:0.760871,artis:1.4925},{aylik:0.907796,artis:1.1931},{aylik:1.012556,artis:1.1154},{aylik:1.170211,artis:1.1557},{aylik:1.387871,artis:1.1860},{aylik:1.575512,artis:1.1352}];
 const kurus=(tutar:number)=>Math.round((tutar+Number.EPSILON)*100)/100;
 export function sozlesmeliUcretiDonemeTasi(ucret:number,kaynak:number,hedef:number):number{
  if(!(kaynak>0&&hedef>0))throw new Error('Sözleşmeli ücret katsayısı bulunamadı.');

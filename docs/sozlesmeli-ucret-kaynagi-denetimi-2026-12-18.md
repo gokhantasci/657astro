@@ -23,7 +23,9 @@ KİT 399 sayılı KHK II sayılı cetvel, belediye 5393 m.49, 375 sayılı KHK e
 
 | Başlangıç | Aylık katsayı | Brüt sözleşme ücret artışı |
 |---|---:|---:|
-| Temmuz 2023 | 0,509796 | Kaynak dönemi |
+| Temmuz 2022 | 0,333603 | Danıştay kaynak dönemi |
+| Ocak 2023 | 0,433684 | %30 (13 Ocak ikinci genelge) |
+| Temmuz 2023 | 0,509796 | %17,55 |
 | Ocak 2024 | 0,760871 | %49,25 |
 | Temmuz 2024 | 0,907796 | %19,31 |
 | Ocak 2025 | 1,012556 | %11,54 |
@@ -33,6 +35,8 @@ KİT 399 sayılı KHK II sayılı cetvel, belediye 5393 m.49, 375 sayılı KHK e
 
 Oranlar bir önceki dönemin brüt ücretine bileşik uygulanır; her dönemde kuruşa yuvarlanır. Örneğin Aralık 2025 brüt 30.000 TL, Ocak 2026'da 35.580 TL, Temmuz 2026'da 40.390,42 TL. Yıllık toplam artış %34,63472. 2023 Temmuzdan 2026 Temmuza yaklaşık 3,0904663 kat. HMB yüzdeleri yayımlanmış dönemlerde hesapta doğrudan kullanılır. Varsayımsal gelecek dönemlerde katsayı değişimine göre öngörü yapılabilir. Kaynak tutarı dönem içinde değişmişse gerçek tutar önceliklidir.
 
+- [2023 Ocak HMB nihai genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2024/06/2023-Yili-Ocak-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-Sira-No-4.pdf)
+- [2023 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/2023/07/2023-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge.pdf)
 - [2024 Ocak HMB genelgesi](https://www.hmb.gov.tr/duyuru/2024-yili-ocak-ayina-ait-mali-ve-sosyal-haklara-iliskin-genelge)
 - [2024 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2024/07/2024-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge.pdf)
 - [2025 Ocak HMB genelgesi](https://ms.hmb.gov.tr/uploads/2025/01/2025-Yili-Ocak-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge.pdf)
@@ -65,6 +69,22 @@ Oranlar bir önceki dönemin brüt ücretine bileşik uygulanır; her dönemde k
 İkincil kurumsal örnek olarak [AFAD 2021 arama ve kurtarma teknisyeni ilanı](https://www.afad.gov.tr/kurumlar/afad.gov.tr/Duyurular/2021/Kasim/EK_1-So%CC%88zles%CC%A7meli-AKT-Alim-I%CC%87lani.pdf#page=3) beş brüt hizmet bandı yayımlar; tabloda ücretin kaynak dönemi ayrıca yazılmadığından güncel robot tarifesine aktarılmadı.
 
 Hizmet bantlarında ortak başlangıç yılını yeni banda dahil ettik; son basamak kaynaktaki “20 yıldan fazla” veya programcıda “5 yıldan fazla” ifadesine göre 21/6 tam yılda başlar. Sınırdaki kesin kurum uygulaması mutemetçe teyit edilmelidir. Ücret ve ek ödeme kıdem bantları farklıdır.
+
+### Danıştay zabıt kâtibi — ikinci resmî kurum kaynağı
+
+[Danıştay Başkanlığı 20.12.2022 alım ilanı, bölüm V](https://www.danistay.gov.tr/assets/pdf/upload/2022-12-20-03-40-0002226.pdf#page=5), 2022 Temmuz brüt ücretlerini doğrudan yayımlar. Başlangıç tutarları 2023 Ocak nihai %30 ve Temmuz %17,55 artışıyla İçişleri 2023 başlangıçlarıyla kuruşuna kadar eşleşmektedir. 2026 Temmuz için aşağıdaki sonuçlar ayrı kurum kaynağı olarak hesaplanır:
+
+| Pozisyon | 2022 Temmuz TL | 2023 Temmuz TL | 2026 Temmuz TL |
+|---|---:|---:|---:|
+| Zabıt kâtibi, en az önlisans | 7.494,79 | 11.453,17 | 35.395,64 |
+| Zabıt kâtibi, lise ve dengi | 7.351,46 | 11.234,14 | 34.718,73 |
+| Mübaşir | 7.351,46 | 11.234,14 | 34.718,73 |
+| Programcı A/B | 9.194,64 | 14.050,79 | 43.423,48 |
+| Programcı C | 8.736,11 | 13.350,08 | 41.257,97 |
+| Programcı D | 8.506,92 | 12.999,85 | 40.175,60 |
+| Destek personeli | 7.028,76 | 10.741,00 | 33.194,69 |
+
+İki zabıt kâtibi seçeneği robotta Danıştay olarak ayrı sunulur. Ankara'da görev yapıldığı için Büro hizmet kolu m.22 ve III sayılı cetvel F kapsamındaki 15 puan ilavesi ayrıca uygulanır. Diğer satırlar ücret kaynağı arşivinde yer alır; kuruma özel ödeme koşulları doğrulanmadan yeni net profiller eklenmedi. Danıştay lise tutarı ile Sakarya gerçek bordrosu 34.718,60 TL arasında yalnız 0,13 TL fark vardır; bu ilişki, Adalet Bakanlığı için aynı bütçe tarifesinin uygulandığını kesinleştirmez. Önlisans/lisans Danıştay brüt projeksiyonu 35.395,64 TL iken Memurlar.net Adalet örneği 30.697,90 TL'dir (4.697,74 TL fark). Bu üç kaynağı birleştirmek yerine ayrı kurum/örnek olarak saklamak gerekir. [Danıştay'ın 2021 ilanı](https://danistay.gov.tr/assets/pdf/upload/2021-08-03-02-20-5064395.pdf#page=7) ayrıca eski döneme ait öğrenim ayrımını doğrular.
 
 ## 4. Diğer bağımsız hesaplayıcılar
 
@@ -121,4 +141,5 @@ Yeni HMB genelgesi geldiğinde yayımlanmış brüt artış oranı, kaynak tarih
 - Astro check: 710 dosya, 0 hata.
 - İlk Playwright kabul turu: 30/30 başarılı, 320–1440 px açık/koyu tema, statik sayfa/robot tutarlılığı, kaynak engeli ve tavan dahil.
 - Son kabul turu: 32/32 başarılı; ayrıca Sakarya KBS bordrosunun birebir kalem/maaş kontrolü, iki Adalet kaynak seçeneği ve yeni güvenlik oranları doğrulandı.
-- Tam üretim derlemesi başlatıldı; Astro check geçildi, statik sayfaların üretimi sürüyor.
+- İlk üretim paketi tam `npm run build`: 40.687 sayfa başarıyla derlendi (12 dakika 2 saniye).
+- Danıştay kaynak seçeneği eklendikten sonra Astro check 710 dosya, 0 hata; 32/32 Playwright testi tekrar başarılı.

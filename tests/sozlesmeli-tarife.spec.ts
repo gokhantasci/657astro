@@ -73,6 +73,8 @@ test('HMB oranları ve resmî İçişleri Ek-3 kaynakları',()=>{
  const katip=unvanlar.find(u=>u.id==='58')!;
  expect(sozlesmeliTarife(katip,'1',0,k.aylik,raw.aylikKatsayi).ucret).toBe(34718.60);
  expect(sozlesmeliTarife(katip,'memurlar-lisans',0,k.aylik,raw.aylikKatsayi).ucret).toBe(30697.90);
+ expect(sozlesmeliTarife(katip,'danistay-onlisans',0,k.aylik,raw.aylikKatsayi).ucret).toBe(35395.64);
+ expect(sozlesmeliTarife(katip,'danistay-lise',0,k.aylik,raw.aylikKatsayi).ucret).toBe(34718.73);
  const m=unvanlar.find(u=>u.id==='36')!;
  expect(sozlesmeliTarife(m,'icisleri-standart',0,k.aylik,raw.aylikKatsayi).ucret).toBeCloseTo(59286.98,2);
  expect(sozlesmeliTarife(m,'icisleri-standart',20,k.aylik,raw.aylikKatsayi).ucret).toBeLessThan(sozlesmeliTarife(m,'icisleri-standart',21,k.aylik,raw.aylikKatsayi).ucret);
@@ -83,6 +85,9 @@ test('kurum seçimi, kaynak linki, 721 ödeme ve tavan',async({page})=>{
  await expect(page.locator('[data-d-ucret-kaynagi]')).toContainText('İçişleri Ek-3');
  await expect(page.locator('[data-d-ucret-kaynak-link]')).toHaveAttribute('href',/icisleri.gov.tr/);
  await expect(page.locator('[data-d-satirlar]')).toContainText('721 gösterge');
+ await page.locator('#unvan').selectOption('58');await page.locator('#varyant').selectOption('danistay-lise');
+ await expect(page.locator('#ucret')).toHaveValue('34718,73');await expect(page.locator('[data-d-adalet]')).toBeHidden();
+ await expect(page.locator('[data-d-satirlar]')).toContainText('%100');
  await page.locator('#unvan').selectOption('22');await expect(page.locator('[data-d-net]')).toHaveText('—');
  await page.locator('#ucretYontemi').selectOption('elle');await page.locator('#ucret').fill('80000');await page.locator('#ekOdemeOran').fill('70');await expect(page.locator('[data-d-hata]')).toContainText('tavanını aşmamalıdır');
  await page.locator('#ucret').fill('40000');await expect(page.locator('[data-d-hata]')).toBeHidden();

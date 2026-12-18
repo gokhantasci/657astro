@@ -90,7 +90,7 @@ Kurumun gerçek sözleşme ücreti farklı olabilir. Doğrulanamayan ücretlere 
 | [Uzman](/sozlesmeli-uzman-maasi-2026/) | 70.347,82 TL | 74.110,77 TL |
 | [Veteriner Hekim](/sozlesmeli-veteriner-hekim-maasi-2026/) | 91.153,31 TL | 94.124,06 TL |
 | [Yurt Yönetim Memuru](/sozlesmeli-yurt-yonetim-memuru-maasi-2026/) | 65.304,22 TL | 70.720,60 TL |
-| [Zabıt Katibi](/sozlesmeli-zabit-katibi-maasi-2026/) | 63.439,56 TL | 73.322,13 TL |
+| [Zabıt Katibi](/sozlesmeli-zabit-katibi-maasi-2026/) | 63.439,56 TL | 74.371,62 TL |
 
 ## Diğer Statü Maaşları (Temmuz–Aralık 2026)
 

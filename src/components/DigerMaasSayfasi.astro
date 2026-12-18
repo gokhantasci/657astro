@@ -19,7 +19,7 @@ interface Props { tur:'sozlesmeli'|'emekli' }
 const {tur}=Astro.props;
 const soz=tur==='sozlesmeli';
 const ucretSemasi=z.object({ucret:z.number().nonnegative(),ekOdemeOran:z.number().nonnegative()});
-const unvanlar=z.array(z.object({id:z.string(),ad:z.string().min(1),adalet:z.boolean().optional(),varsayilanVaryant:z.string().optional(),otomatikEngel:z.string().optional(),varyantlar:z.array(z.object({id:z.string(),ad:z.string(),kaynakAylik:z.number().positive().optional(),kaynakNotu:z.string().optional(),kaynakUrl:z.string().url().optional(),yillar:z.array(ucretSemasi.nullable()).length(26)})).min(1)})).parse(sozlesmeliKurumVaryantlari(raw.unvanlar)).sort((a,b)=>a.ad.localeCompare(b.ad,'tr-TR'));
+const unvanlar=z.array(z.object({id:z.string(),ad:z.string().min(1),adalet:z.boolean().optional(),varsayilanVaryant:z.string().optional(),otomatikEngel:z.string().optional(),varyantlar:z.array(z.object({id:z.string(),ad:z.string(),kaynakAylik:z.number().positive().optional(),kaynakNotu:z.string().optional(),kaynakUrl:z.string().url().optional(),gorevYeriArtis:z.number().nonnegative().optional(),yillar:z.array(ucretSemasi.nullable()).length(26)})).min(1)})).parse(sozlesmeliKurumVaryantlari(raw.unvanlar)).sort((a,b)=>a.ad.localeCompare(b.ad,'tr-TR'));
 const title=soz?'Sözleşmeli memur maaş hesaplama':'Emekli memur maaş hesaplama';
 const path=soz?'/sozlesmeli-memur-maas-hesaplama/':'/emekli-memur-maas-hesaplama/';
 const description=soz?'Sözleşme ücreti, ek ödeme, aile yardımları ve kesintilere göre sözleşmeli personel maaşı hesabı.':'5434’e göre emekli aylığı ve ikramiye, 5510 kapsamındaki 4/C sigortalıları için prime esas kazanç ve günlere göre tahmini yaşlılık aylığı.';
