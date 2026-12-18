@@ -6681,6 +6681,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "legacyDefault": true,
      "varyantlar": {
       "k175111": {
@@ -6731,6 +6732,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Diğer"
       },
       "k175112": {
@@ -7061,7 +7063,8 @@
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "teknikBesYilArtis": 425
     },
     "1002": {
      "dereceler": {
@@ -7115,7 +7118,8 @@
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "teknikBesYilArtis": 425
     },
     "1003": {
      "dereceler": {
@@ -7169,7 +7173,8 @@
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "teknikBesYilArtis": 425
     },
     "1004": {
      "dereceler": {
@@ -7223,61 +7228,64 @@
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "teknikBesYilArtis": 425
     },
     "1005": {
      "dereceler": {
       "1": {
        "ekGosterge": 4200,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 160,
        "ekOdeme": 190
       },
       "2": {
        "ekGosterge": 3600,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 160,
        "ekOdeme": 190
       },
       "3": {
        "ekGosterge": 2800,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 160,
        "ekOdeme": 180
       },
       "4": {
        "ekGosterge": 2200,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 160,
        "ekOdeme": 180
       },
       "5": {
        "ekGosterge": 1900,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 152,
        "ekOdeme": 170
       },
       "6": {
        "ekGosterge": 1750,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 152,
        "ekOdeme": 170
       },
       "7": {
        "ekGosterge": 1550,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 152,
        "ekOdeme": 170
       },
       "8": {
        "ekGosterge": 1450,
-       "yanOdeme": 1775,
+       "yanOdeme": 1750,
        "ozelHizmet": 152,
        "ekOdeme": 170
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "aciklama": "Bölge plancısı: ek gösterge (657 ek gösterge cetveli II-a) ve özel hizmet tazminatı (Zam ve Tazminat Kararı II sayılı cetvel (E)-1-b) mühendis grubuyla aynıdır; yan ödeme I sayılı cetvel (B) sıra 3'tedir (775 iş güçlüğü + 975 temininde güçlük).",
+     "teknikBesYilArtis": 425
     },
     "1006": {
      "dereceler": {
@@ -7331,7 +7339,8 @@
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "teknikBesYilArtis": 425
     },
     "1007": {
      "dereceler": {
@@ -7391,7 +7400,8 @@
       }
      },
      "adalet": false,
-     "mezuniyet": 1
+     "mezuniyet": 1,
+     "teknikBesYilArtis": 425
     },
     "1008": {
      "dereceler": {
@@ -7459,6 +7469,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Tekniker: 2 Yıllık Yüksek Öğrenim Mezunu.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "onlisans": {
        "dereceler": {
@@ -7526,6 +7537,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Tekniker: 2 Yıllık Yüksek Öğrenim Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "2 Yıllık Yüksek Öğrenim Mezunu"
       },
       "dort-yil": {
@@ -7588,6 +7600,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Tekniker: 4 Yıllık Yüksek Öğrenim Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "4 Yıllık Yüksek Öğrenim Mezunu"
       },
       "lisans": {
@@ -7650,6 +7663,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Tekniker: Lisans Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "muhendis": {
@@ -7706,6 +7720,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Tekniker: Mesleki üst öğrenim (Mühendis mezunu).",
+       "teknikBesYilArtis": 425,
        "ad": "Mesleki üst öğrenim (Mühendis mezunu)"
       },
       "teknik-ogretmen": {
@@ -7768,6 +7783,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Tekniker: Mesleki üst öğrenim (Teknik Öğretmen).",
+       "teknikBesYilArtis": 425,
        "ad": "Mesleki üst öğrenim (Teknik Öğretmen)"
       },
       "onlisans-mezunu": {
@@ -7836,6 +7852,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Tekniker: Önlisans Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       }
      }
@@ -7906,6 +7923,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Programcı: 2 Yıllık Yüksek Öğrenim Mezunu.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "onlisans": {
        "dereceler": {
@@ -7973,6 +7991,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Programcı: 2 Yıllık Yüksek Öğrenim Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "2 Yıllık Yüksek Öğrenim Mezunu"
       },
       "dort-yil": {
@@ -8035,6 +8054,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Programcı: 4 Yıllık Yüksek Öğrenim Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "4 Yıllık Yüksek Öğrenim Mezunu"
       },
       "lisans": {
@@ -8097,6 +8117,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Programcı: Lisans Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "muhendis": {
@@ -8153,6 +8174,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Programcı: Mesleki üst öğrenim (Mühendis mezunu).",
+       "teknikBesYilArtis": 425,
        "ad": "Mesleki üst öğrenim (Mühendis mezunu)"
       },
       "teknik-ogretmen": {
@@ -8215,6 +8237,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Programcı: Mesleki üst öğrenim (Teknik Öğretmen).",
+       "teknikBesYilArtis": 425,
        "ad": "Mesleki üst öğrenim (Teknik Öğretmen)"
       },
       "onlisans-mezunu": {
@@ -8283,6 +8306,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Programcı: Önlisans Mezunu.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       }
      }
@@ -8292,25 +8316,25 @@
       "1": {
        "ekGosterge": 2100,
        "yanOdeme": 500,
-       "ozelHizmet": 59,
+       "ozelHizmet": 65,
        "ekOdeme": 110
       },
       "2": {
        "ekGosterge": 1700,
        "yanOdeme": 500,
-       "ozelHizmet": 59,
+       "ozelHizmet": 65,
        "ekOdeme": 110
       },
       "3": {
        "ekGosterge": 1400,
        "yanOdeme": 500,
-       "ozelHizmet": 59,
+       "ozelHizmet": 65,
        "ekOdeme": 100
       },
       "4": {
        "ekGosterge": 1250,
        "yanOdeme": 500,
-       "ozelHizmet": 59,
+       "ozelHizmet": 65,
        "ekOdeme": 100
       },
       "5": {
@@ -8371,25 +8395,25 @@
         "1": {
          "ekGosterge": 2100,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 110
         },
         "2": {
          "ekGosterge": 1700,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 110
         },
         "3": {
          "ekGosterge": 1400,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 100
         },
         "4": {
          "ekGosterge": 1250,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 100
         },
         "5": {
@@ -8451,25 +8475,25 @@
         "1": {
          "ekGosterge": 2800,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 110
         },
         "2": {
          "ekGosterge": 2200,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 110
         },
         "3": {
          "ekGosterge": 1700,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 100
         },
         "4": {
          "ekGosterge": 1400,
          "yanOdeme": 500,
-         "ozelHizmet": 59,
+         "ozelHizmet": 65,
          "ekOdeme": 100
         },
         "5": {
@@ -13120,6 +13144,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k32111": {
        "dereceler": {
@@ -13181,6 +13206,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (MTYÖ)"
       },
       "k32112": {
@@ -13267,6 +13293,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lisans Mezunu (MTYÖ Olmayan)"
       },
       "k32113": {
@@ -13329,6 +13356,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Mühendis)"
       },
       "k32114": {
@@ -13391,6 +13419,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Teknik Öğretmen)"
       },
       "k32115": {
@@ -13453,6 +13482,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Mühendis ve Teknik Öğretmen)"
       },
       "k32116": {
@@ -13515,6 +13545,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Fizikçi,Kimyager,İstatistikçi vb.)"
       },
       "k32117": {
@@ -13583,6 +13614,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu (MTYÖ)"
       },
       "k32118": {
@@ -13669,6 +13701,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Önlisans Mezunu (MTYÖ Olmayan)"
       },
       "k32119": {
@@ -13755,6 +13788,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lise Mezunu (MTL)"
       },
       "k32120": {
@@ -13847,6 +13881,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Ortaokul Mezunu"
       }
      }
@@ -30024,6 +30059,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 100,
      "varyantlar": {
       "k117111": {
        "dereceler": {
@@ -30085,6 +30121,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lisans"
       },
       "k117112": {
@@ -30147,6 +30184,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Yüksek Lisans Derecesi Bulunan"
       },
       "k117113": {
@@ -30209,6 +30247,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Doktora Derecesi Bulunan"
       }
      }
@@ -38040,6 +38079,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38095,6 +38135,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Jeolog"
       }
      }
@@ -38153,6 +38194,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38208,6 +38250,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Hidrolog"
       }
      }
@@ -38266,6 +38309,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38321,6 +38365,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Jeomorfolog"
       }
      }
@@ -38379,6 +38424,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38434,6 +38480,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Jeofizikçi"
       }
      }
@@ -38498,6 +38545,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38559,6 +38607,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Fizikçi"
       }
      }
@@ -38623,6 +38672,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38684,6 +38734,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Matematikçi"
       }
      }
@@ -38742,6 +38793,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38797,6 +38849,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Kimyager (TH)"
       }
      }
@@ -38861,6 +38914,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -38922,6 +38976,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Kütüphaneci"
       }
      }
@@ -38986,6 +39041,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k190111": {
        "dereceler": {
@@ -39047,6 +39103,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Diğer"
       },
       "k190112": {
@@ -39109,6 +39166,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Kültür ve Turizm Bakanlığı"
       }
      }
@@ -39167,6 +39225,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -39222,6 +39281,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Folklor Araştırmacısı"
       }
      }
@@ -39280,6 +39340,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -39335,6 +39396,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Sosyolog"
       }
      }
@@ -39399,6 +39461,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -39460,6 +39523,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Kitap Patoloğu"
       }
      }
@@ -39518,6 +39582,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -39573,6 +39638,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Şehir Bölge Plancısı"
       }
      }
@@ -42475,6 +42541,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k211111": {
        "dereceler": {
@@ -42536,6 +42603,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k211112": {
@@ -42598,6 +42666,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Matematik)"
       },
       "k211113": {
@@ -42660,6 +42729,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Mühendis)"
       },
       "k211114": {
@@ -42722,6 +42792,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Teknik Öğretmen)"
       },
       "k211115": {
@@ -42790,6 +42861,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "2 Yıllık Mes. Yük. Ok. Mezunu"
       }
      }
@@ -42854,6 +42926,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k212111": {
        "dereceler": {
@@ -42915,6 +42988,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k212112": {
@@ -42983,6 +43057,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       }
      }
@@ -43047,6 +43122,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k213111": {
        "dereceler": {
@@ -43108,6 +43184,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k213112": {
@@ -43176,6 +43253,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       }
      }
@@ -43240,6 +43318,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -43301,6 +43380,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Grafiker"
       }
      }
@@ -43365,6 +43445,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k215111": {
        "dereceler": {
@@ -43426,6 +43507,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k215112": {
@@ -43494,6 +43576,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       }
      }
@@ -43558,6 +43641,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k216111": {
        "dereceler": {
@@ -43619,6 +43703,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k216112": {
@@ -43687,6 +43772,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       },
       "k216113": {
@@ -43773,6 +43859,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lise Mezunu (MTL)"
       }
      }
@@ -43837,6 +43924,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -43898,6 +43986,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Kaptan"
       }
      }
@@ -43962,6 +44051,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k218111": {
        "dereceler": {
@@ -44023,6 +44113,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k218112": {
@@ -44091,6 +44182,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       },
       "k218113": {
@@ -44177,6 +44269,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lise Mezunu (MTL)"
       }
      }
@@ -44241,6 +44334,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -44302,6 +44396,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Restoratör"
       }
      }
@@ -44366,6 +44461,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k220111": {
        "dereceler": {
@@ -44427,6 +44523,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k220112": {
@@ -44513,6 +44610,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lise Mezunu (MTL)"
       }
      }
@@ -44577,6 +44675,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k221111": {
        "dereceler": {
@@ -44638,6 +44737,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       },
       "k221112": {
@@ -44706,6 +44806,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu"
       },
       "k221113": {
@@ -44792,6 +44893,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lise Mezunu (MTL)"
       }
      }
@@ -46368,6 +46470,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -46429,6 +46532,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Pilot"
       }
      }
@@ -47000,6 +47104,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "kstandart": {
        "dereceler": {
@@ -47061,6 +47166,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Hidrobiyolog"
       }
      }
@@ -47125,6 +47231,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k238111": {
        "dereceler": {
@@ -47186,6 +47293,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Diğer"
       },
       "k238112": {
@@ -47248,6 +47356,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Kültür ve Turizm Bakanlığı"
       },
       "k238113": {
@@ -47310,6 +47419,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Yerel Yönetimler"
       }
      }
@@ -50980,6 +51090,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "k267111": {
        "dereceler": {
@@ -51041,6 +51152,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (MTYÖ)"
       },
       "k267112": {
@@ -51127,6 +51239,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lisans Mezunu (MTYÖ Olmayan)"
       },
       "k267113": {
@@ -51189,6 +51302,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Mühendis)"
       },
       "k267114": {
@@ -51251,6 +51365,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Teknik Öğretmen)"
       },
       "k267115": {
@@ -51313,6 +51428,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu (Fizikçi,Kimyager,İstatistikçi vb.)"
       },
       "k267116": {
@@ -51381,6 +51497,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Önlisans Mezunu (MTYÖ)"
       },
       "k267117": {
@@ -51467,6 +51584,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Önlisans Mezunu (MTYÖ Olmayan)"
       },
       "k267118": {
@@ -51553,6 +51671,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 325,
        "ad": "Lise Mezunu (Mesleki Teknik Kurs Gören)"
       },
       "k267119": {
@@ -51639,6 +51758,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Lise Mezunu (MTL)"
       },
       "k267120": {
@@ -51731,6 +51851,7 @@
        "adalet": false,
        "mezuniyet": 2,
        "aciklama": "MAHEP ödeme ve prim kalemleriyle doğrulanmış standart profil. Kaynakta ayrı ödeme kalemi bulunan koşullar ayrıca incelenir.",
+       "teknikBesYilArtis": 100,
        "ad": "Ortaokul Mezunu"
       }
      }
@@ -52156,7 +52277,7 @@
          "gosterge": 37050
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -52188,7 +52309,7 @@
            "gosterge": 37050
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -52210,25 +52331,25 @@
       "1": {
        "ekGosterge": 2100,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 115
       },
       "2": {
        "ekGosterge": 1700,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 115
       },
       "3": {
        "ekGosterge": 1400,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 105
       },
       "4": {
        "ekGosterge": 1250,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 105
       },
       "5": {
@@ -52307,25 +52428,25 @@
         "1": {
          "ekGosterge": 2100,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 115
         },
         "2": {
          "ekGosterge": 1700,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 115
         },
         "3": {
          "ekGosterge": 1400,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 105
         },
         "4": {
          "ekGosterge": 1250,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 105
         },
         "5": {
@@ -52730,6 +52851,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "m2864398444": {
        "dereceler": {
@@ -52785,6 +52907,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "teknikBesYilArtis": 425,
        "ad": "4 Yıllık Yüksek Öğrenim Mezunu"
       }
      }
@@ -52866,6 +52989,784 @@
       }
      }
     },
+    "1130982790": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 55,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 5.5,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "2": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 53,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 5.3,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "3": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 51,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 5.1,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "4": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 49,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 4.9,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "5": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 47,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 4.7,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "6": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 45,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 4.5,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "7": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 43,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 4.3,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      },
+      "8": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Kıstas aylığı (2802 m.103)",
+         "kistasOrani": 41,
+         "kistasVergi": true,
+         "kistasPrim": true
+        },
+        {
+         "ad": "Yargı ödeneği (aylığın %10'u)",
+         "kistasOrani": 4.1,
+         "yalnizDamga": true
+        },
+        {
+         "ad": "Ek tazminat (2802 m.106)",
+         "gosterge": 22500,
+         "yalnizDamga": true
+        }
+       ],
+       "aylikYok": true,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+     "varyantlar": {
+      "diger": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 55,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 5.5,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "2": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 53,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 5.3,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "3": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 51,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 5.1,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "4": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 49,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 4.9,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "5": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 47,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 4.7,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "6": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 45,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 4.5,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "7": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 43,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 4.3,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        },
+        "8": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 41,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 4.1,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 22500,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Hâkim ve savcı (1.–8. derece)"
+      },
+      "ayrilmis": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 65,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 6.5,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 26000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Birinci sınıfa ayrılmış hâkim ve savcı"
+      },
+      "birinci-79": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 79,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 7.9,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 30000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Birinci sınıf hâkim ve savcı"
+      },
+      "birinci-81": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 81,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 8.1,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 30000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Birinci sınıf hâkim ve savcı (3 yıl, +2 puan)"
+      },
+      "birinci-83": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 83,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 8.3,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 30000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Birinci sınıf hâkim ve savcı (6 yıl, +4 puan)"
+      },
+      "birinci-85": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 85,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 8.5,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 30000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Birinci sınıf hâkim ve savcı (9 yıl, +6 puan)"
+      },
+      "birinci-86": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 86,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 8.6,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 35000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Birinci sınıf hâkim ve savcı (aylık oranı %86)"
+      },
+      "mufettis": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 79,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 7.9,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Müfettiş ek ödemesi (aylığın %5'i)",
+           "kistasOrani": 3.95,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 35000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Adalet Bakanlığı / HSK Teftiş Kurulu müfettişi (birinci sınıf)"
+      },
+      "uye": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 86,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 8.6,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 40000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Yargıtay ve Danıştay üyesi"
+      },
+      "baskanvekili": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 90,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 9,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 40000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Yargıtay ve Danıştay birinci başkanvekili, daire başkanı, Yargıtay Cumhuriyet Başsavcıvekili"
+      },
+      "baskan": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Kıstas aylığı (2802 m.103)",
+           "kistasOrani": 100,
+           "kistasVergi": true,
+           "kistasPrim": true
+          },
+          {
+           "ad": "Yargı ödeneği (aylığın %10'u)",
+           "kistasOrani": 10,
+           "yalnizDamga": true
+          },
+          {
+           "ad": "Ek tazminat (2802 m.106)",
+           "gosterge": 40000,
+           "yalnizDamga": true
+          }
+         ],
+         "aylikYok": true,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "2802 m.103 kıstas aylık oranı, m.106 yargı ödeneği (%10) ve ek tazminat; 375 sayılı KHK ödemeleri yapılmaz, m.106 ödemeleri yalnız damga vergisine tabidir.",
+       "ad": "Yargıtay ve Danıştay Başkanı, Yargıtay ve Danıştay başsavcısı"
+      }
+     }
+    },
     "1251417714": {
      "dereceler": {
       "7": {
@@ -52919,37 +53820,37 @@
      "dereceler": {
       "1": {
        "ekGosterge": 2800,
-       "yanOdeme": 2100,
+       "yanOdeme": 1675,
        "ozelHizmet": 100,
        "ekOdeme": 110
       },
       "2": {
        "ekGosterge": 2200,
-       "yanOdeme": 2100,
+       "yanOdeme": 1675,
        "ozelHizmet": 100,
        "ekOdeme": 110
       },
       "3": {
        "ekGosterge": 2100,
-       "yanOdeme": 2100,
+       "yanOdeme": 1675,
        "ozelHizmet": 100,
        "ekOdeme": 100
       },
       "4": {
        "ekGosterge": 1700,
-       "yanOdeme": 2100,
+       "yanOdeme": 1675,
        "ozelHizmet": 100,
        "ekOdeme": 100
       },
       "5": {
        "ekGosterge": 0,
-       "yanOdeme": 2100,
+       "yanOdeme": 1675,
        "ozelHizmet": 93,
        "ekOdeme": 90
       },
       "6": {
        "ekGosterge": 0,
-       "yanOdeme": 2100,
+       "yanOdeme": 1675,
        "ozelHizmet": 93,
        "ekOdeme": 90
       },
@@ -52975,42 +53876,43 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "m3525533304": {
        "dereceler": {
         "1": {
          "ekGosterge": 2800,
-         "yanOdeme": 2100,
+         "yanOdeme": 1675,
          "ozelHizmet": 100,
          "ekOdeme": 110
         },
         "2": {
          "ekGosterge": 2200,
-         "yanOdeme": 2100,
+         "yanOdeme": 1675,
          "ozelHizmet": 100,
          "ekOdeme": 110
         },
         "3": {
          "ekGosterge": 2100,
-         "yanOdeme": 2100,
+         "yanOdeme": 1675,
          "ozelHizmet": 100,
          "ekOdeme": 100
         },
         "4": {
          "ekGosterge": 1700,
-         "yanOdeme": 2100,
+         "yanOdeme": 1675,
          "ozelHizmet": 100,
          "ekOdeme": 100
         },
         "5": {
          "ekGosterge": 0,
-         "yanOdeme": 2100,
+         "yanOdeme": 1675,
          "ozelHizmet": 93,
          "ekOdeme": 90
         },
         "6": {
          "ekGosterge": 0,
-         "yanOdeme": 2100,
+         "yanOdeme": 1675,
          "ozelHizmet": 93,
          "ekOdeme": 90
         },
@@ -53036,6 +53938,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Lisans Mezunu"
       }
      }
@@ -53094,6 +53997,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "m1478367570": {
        "dereceler": {
@@ -53149,7 +54053,108 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Teknik Hizmetler Sınıfı"
+      }
+     }
+    },
+    "1526680031": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 54180,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 34575
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 51192.36,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3511401797": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 54180,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 34575
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51192.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Bakanlıklar ve Bağlı ve Kuruluşları"
+      },
+      "m1827661220": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 56580,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 41000
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 53942.4,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Müstakil"
       }
      }
     },
@@ -53314,6 +54319,73 @@
       }
      }
     },
+    "1577765080": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 56580,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 41000
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 54142.37,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3525533304": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 56580,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 41000
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 54142.37,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu"
+      }
+     }
+    },
     "1642756165": {
      "dereceler": {
       "1": {
@@ -53332,7 +54404,7 @@
          "gosterge": 54900
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -53364,7 +54436,7 @@
            "gosterge": 54900
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -53399,7 +54471,7 @@
          "gosterge": 57100
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -53431,7 +54503,7 @@
            "gosterge": 57100
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -53466,7 +54538,7 @@
          "gosterge": 41000
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -53498,13 +54570,80 @@
            "gosterge": 41000
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
          ],
          "aylikYok": true,
          "primGosterge": 57542.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Standart görev"
+      }
+     }
+    },
+    "1901741063": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 56580,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 41000
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 54142.37,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m0": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 56580,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 41000
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 54142.37,
          "yalniz5510": true
         }
        },
@@ -53783,6 +54922,139 @@
        "mezuniyet": 1,
        "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
        "ad": "Yüksek Öğrenim Mezunu"
+      }
+     }
+    },
+    "2258506177": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 53030,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 33950
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 61367.39,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m1630290281": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 53030,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 33950
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 61367.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Ankara, İstanbul, İzmir"
+      },
+      "m3873786785": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 49130,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 30775
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 55767.38,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Diğer Büyükşehirler"
+      },
+      "m657245518": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48080,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 29200
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 54867.35,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Diğer İller"
       }
      }
     },
@@ -54184,7 +55456,7 @@
          "gosterge": 30000
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -54216,7 +55488,7 @@
            "gosterge": 30000
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -54249,7 +55521,7 @@
            "gosterge": 30000
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -54282,7 +55554,7 @@
            "gosterge": 41000
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -54296,6 +55568,73 @@
        "mezuniyet": 1,
        "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
        "ad": "Müsteşarlık Müşaviri"
+      }
+     }
+    },
+    "2754719604": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 69580,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 52750
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 76642.36,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3525533304": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 69580,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 52750
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 76642.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu"
       }
      }
     },
@@ -54403,6 +55742,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "m0": {
        "dereceler": {
@@ -54422,6 +55762,7 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Standart görev"
       }
      }
@@ -55071,7 +56412,7 @@
          "gosterge": 34575
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55103,7 +56444,7 @@
            "gosterge": 34575
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55138,7 +56479,7 @@
          "gosterge": 54750
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55170,7 +56511,7 @@
            "gosterge": 54750
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55184,6 +56525,173 @@
        "mezuniyet": 1,
        "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
        "ad": "Standart görev"
+      }
+     }
+    },
+    "3214899632": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 79730,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 54900
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 85292.38,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3525533304": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 79730,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 54900
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 85292.38,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu"
+      }
+     }
+    },
+    "3268244599": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 48730,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 25560
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 51667.33,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3491231365": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48730,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 25560
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51667.33,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer Kurumlar"
+      },
+      "m1052982479": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48730,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 25560
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 53092.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Maliye, Hazine, Gümrük Bakanlığı"
       }
      }
     },
@@ -55530,7 +57038,7 @@
          "gosterge": 25775
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55562,7 +57070,7 @@
            "gosterge": 25775
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55597,7 +57105,7 @@
          "gosterge": 37050
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55629,7 +57137,7 @@
            "gosterge": 37050
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55695,6 +57203,238 @@
       }
      }
     },
+    "3483334058": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 53030,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 33950
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 42192.39,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m2895608799": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 53030,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 33950
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 42192.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Ankara, İstanbul, İzmir"
+      },
+      "m1438855773": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 53030,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 33950
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51092.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Ankara, İstanbul, İzmir - İl İdare Kurulu Üyesi"
+      },
+      "m3696579573": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 49130,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 30775
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 40292.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer Büyükşehirler"
+      },
+      "m223145495": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 49130,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 30775
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 48392.35,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer Büyükşehirler - İl İdare Kurulu Üyesi"
+      },
+      "m3713379729": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48080,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 29200
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 37917.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer İller"
+      },
+      "m3919591844": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48080,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 29200
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 45117.37,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer İller, İl İdare Kurulu Üyesi"
+      }
+     }
+    },
     "3533151559": {
      "dereceler": {
       "1": {
@@ -55713,7 +57453,7 @@
          "gosterge": 16800
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55738,7 +57478,7 @@
          "gosterge": 16800
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55770,7 +57510,7 @@
            "gosterge": 16800
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55795,7 +57535,7 @@
            "gosterge": 16800
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55874,7 +57614,7 @@
          "gosterge": 33950
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -55906,7 +57646,7 @@
            "gosterge": 33950
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55939,7 +57679,7 @@
            "gosterge": 30775
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -55972,7 +57712,7 @@
            "gosterge": 29200
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -56124,6 +57864,7 @@
      "adalet": false,
      "mezuniyet": 1,
      "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "teknikBesYilArtis": 425,
      "varyantlar": {
       "m1478367570": {
        "dereceler": {
@@ -56179,7 +57920,125 @@
        "adalet": false,
        "mezuniyet": 1,
        "aciklama": "Ödeme kalemleri ve prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "teknikBesYilArtis": 425,
        "ad": "Teknik Hizmetler Sınıfı"
+      }
+     }
+    },
+    "3743624994": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 28155,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 14225
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 30422.39,
+       "yalniz5510": true
+      },
+      "9": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 28155,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 14225
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 29722.37,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m2357684729": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 28155,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 14225
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 30422.39,
+         "yalniz5510": true
+        },
+        "9": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 28155,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 14225
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 29722.37,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan)"
       }
      }
     },
@@ -56201,7 +58060,7 @@
          "gosterge": 25560
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -56233,7 +58092,7 @@
            "gosterge": 25560
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
@@ -56255,25 +58114,25 @@
       "1": {
        "ekGosterge": 2100,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 110
       },
       "2": {
        "ekGosterge": 1700,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 110
       },
       "3": {
        "ekGosterge": 1400,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 100
       },
       "4": {
        "ekGosterge": 1250,
        "yanOdeme": 500,
-       "ozelHizmet": 49,
+       "ozelHizmet": 55,
        "ekOdeme": 100
       },
       "5": {
@@ -56334,25 +58193,25 @@
         "1": {
          "ekGosterge": 2100,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 110
         },
         "2": {
          "ekGosterge": 1700,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 110
         },
         "3": {
          "ekGosterge": 1400,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 100
         },
         "4": {
          "ekGosterge": 1250,
          "yanOdeme": 500,
-         "ozelHizmet": 49,
+         "ozelHizmet": 55,
          "ekOdeme": 100
         },
         "5": {
@@ -56844,6 +58703,123 @@
       }
      }
     },
+    "3976104592": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 39530,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 20500
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 39342.38,
+       "yalniz5510": true
+      },
+      "7": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 32530,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 16650
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 36152.38,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m2357684729": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 39530,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 20500
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 39342.38,
+         "yalniz5510": true
+        },
+        "7": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 32530,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 16650
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 36152.38,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan)"
+      }
+     }
+    },
     "4020619278": {
      "dereceler": {
       "1": {
@@ -56893,6 +58869,480 @@
        "mezuniyet": 1,
        "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
        "ad": "Üniversite"
+      }
+     }
+    },
+    "4030954741": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 32855,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 16800
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 34267.4,
+       "yalniz5510": true
+      },
+      "9": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 32855,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 16800
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 30767.39,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3491231365": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 32855,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 16800
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 34267.4,
+         "yalniz5510": true
+        },
+        "9": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 32855,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 16800
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 30767.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer Kurumlar"
+      },
+      "m1052982479": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 32855,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 16800
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 35692.35,
+         "yalniz5510": true
+        },
+        "9": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 32855,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 16800
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 32192.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Maliye, Hazine, Gümrük Bakanlığı"
+      }
+     }
+    },
+    "4038340818": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 69580,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 52750
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 76642.36,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3393753634": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 69580,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 52750
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 76642.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Diğer"
+      }
+     }
+    },
+    "4040231377": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 53030,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 33950
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 50592.38,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m1238340163": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 53030,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 33950
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 50592.38,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Bağlı kuruluşlar - Ankara, İstanbul, İzmir"
+      },
+      "m1361964471": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 49130,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 30775
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 50592.38,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Bağlı kuruluşlar - Diğer Büyükşehiler"
+      },
+      "m2141618760": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48080,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 29200
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 50592.38,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Bağlı kuruluşlar - Diğer İller"
+      },
+      "m2436619355": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 53030,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 33950
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51192.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Bakanlık - Ankara, İstanbul, İzmir"
+      },
+      "m2598878873": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 49130,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 30775
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51192.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Bakanlık - Diğer Büyükşehiler"
+      },
+      "m2285736335": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48080,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 29200
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51192.36,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Lisans Mezunu - Bakanlık - Diğer İller"
       }
      }
     },
@@ -57034,7 +59484,7 @@
          "gosterge": 25560
         },
         {
-         "ad": "Taban aylık i̇lave ödemesi",
+         "ad": "Taban aylık ilave ödemesi",
          "gosterge": 721,
          "vergili": true
         }
@@ -57066,13 +59516,66 @@
            "gosterge": 25560
           },
           {
-           "ad": "Taban aylık i̇lave ödemesi",
+           "ad": "Taban aylık ilave ödemesi",
            "gosterge": 721,
            "vergili": true
           }
          ],
          "aylikYok": true,
          "primGosterge": 51667.33,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Standart görev"
+      }
+     }
+    },
+    "4237426528": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 345,
+       "ekOdeme": 0,
+       "makamGorev": 7500,
+       "fazlaMesai": 35,
+       "ekKalemler": [
+        {
+         "ad": "Sözleşme ücreti",
+         "gosterge": 56400,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 40275,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m0": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 345,
+         "ekOdeme": 0,
+         "makamGorev": 7500,
+         "fazlaMesai": 35,
+         "ekKalemler": [
+          {
+           "ad": "Sözleşme ücreti",
+           "gosterge": 56400,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 40275,
          "yalniz5510": true
         }
        },
@@ -57397,11 +59900,118 @@
        "ad": "Önlisans veya Lisans Mezunu"
       }
      }
+    },
+    "4305755762": {
+     "dereceler": {
+      "1": {
+       "ekGosterge": 0,
+       "yanOdeme": 0,
+       "ozelHizmet": 0,
+       "ekOdeme": 0,
+       "ekKalemler": [
+        {
+         "ad": "Ücret göstergesi",
+         "gosterge": 48730,
+         "vergili": true
+        },
+        {
+         "ad": "Tazminat göstergesi",
+         "gosterge": 25560
+        },
+        {
+         "ad": "Taban aylık ilave ödemesi",
+         "gosterge": 721,
+         "vergili": true
+        }
+       ],
+       "aylikYok": true,
+       "primGosterge": 51667.33,
+       "yalniz5510": true
+      }
+     },
+     "adalet": false,
+     "mezuniyet": 1,
+     "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+     "varyantlar": {
+      "m3491231365": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48730,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 25560
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 51667.33,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Diğer Kurumlar"
+      },
+      "m1052982479": {
+       "dereceler": {
+        "1": {
+         "ekGosterge": 0,
+         "yanOdeme": 0,
+         "ozelHizmet": 0,
+         "ekOdeme": 0,
+         "ekKalemler": [
+          {
+           "ad": "Ücret göstergesi",
+           "gosterge": 48730,
+           "vergili": true
+          },
+          {
+           "ad": "Tazminat göstergesi",
+           "gosterge": 25560
+          },
+          {
+           "ad": "Taban aylık ilave ödemesi",
+           "gosterge": 721,
+           "vergili": true
+          }
+         ],
+         "aylikYok": true,
+         "primGosterge": 53092.39,
+         "yalniz5510": true
+        }
+       },
+       "adalet": false,
+       "mezuniyet": 1,
+       "aciklama": "Makam, temsil, fazla mesai ve benzeri kalemleri ile iki prim matrahı denetlenmiş 657 profili. Yalnız kaydedilen dereceler desteklenir.",
+       "ad": "Maliye, Hazine, Gümrük Bakanlığı"
+      }
+     }
     }
    },
    "kistasGostergeleri": {
     "2025": 128200,
     "2026": 129625
+   },
+   "kistasBilesenleri": {
+    "2026": {
+     "vergili": 84600,
+     "prim": 77775,
+     "primTaban": true
+    }
    }
   },
   "dereceler": [
@@ -60568,7 +63178,7 @@
   {
    "unvanId": "arkeolog",
    "dusuk": 80941.74,
-   "yuksek": 97416.52,
+   "yuksek": 97490.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -60640,12 +63250,12 @@
      "kullanilanDvIstisna": 0,
      "hacizHarcEkle": false,
      "engellilikDerecesi": 0,
-     "unvanKosulu": "k175112"
+     "unvanKosulu": "k175111"
     }
    },
    "varsayimlar": [
     "Düşük örnek: 9/1, önlisans/lisans, 0 yıl, 5510; bekâr, çocuksuz, sendika yok.",
-    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5434 · Kültür ve Turizm Bakanlığı; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5434 · Diğer; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
     "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
@@ -60654,7 +63264,7 @@
   {
    "unvanId": "arsiv-memuru",
    "dusuk": 68206.06,
-   "yuksek": 81737.44,
+   "yuksek": 82624.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -66878,7 +69488,7 @@
   {
    "unvanId": "muhendis",
    "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "yuksek": 109714.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -66963,7 +69573,7 @@
   {
    "unvanId": "mimar",
    "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "yuksek": 109714.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67048,7 +69658,7 @@
   {
    "unvanId": "ic-mimar",
    "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "yuksek": 109714.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67133,7 +69743,7 @@
   {
    "unvanId": "peyzaj-mimari",
    "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "yuksek": 109714.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67217,8 +69827,8 @@
   },
   {
    "unvanId": "bolge-plancisi",
-   "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "dusuk": 95546.18,
+   "yuksek": 109701.84,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67303,7 +69913,7 @@
   {
    "unvanId": "sehir-plancisi",
    "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "yuksek": 109714.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67388,7 +69998,7 @@
   {
    "unvanId": "istatistikci",
    "dusuk": 82290.76,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67473,7 +70083,7 @@
   {
    "unvanId": "tekniker",
    "dusuk": 75531.25,
-   "yuksek": 99510.03,
+   "yuksek": 99719.71,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67560,7 +70170,7 @@
   {
    "unvanId": "programci",
    "dusuk": 77016.63,
-   "yuksek": 99510.03,
+   "yuksek": 99719.71,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -67730,6 +70340,93 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "1-hukuk-musaviri-375-khk-ek-10",
+   "dusuk": 159756.79,
+   "yuksek": 164855.14,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1901741063,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m0"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1901741063,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m0"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Standart görev; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Standart görev; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "arama-kurtarma-teknisyeni",
@@ -68169,7 +70866,7 @@
   {
    "unvanId": "astronom",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -68689,6 +71386,93 @@
    "uyari": null
   },
   {
+   "unvanId": "basbakanlik-mustesari",
+   "dusuk": 165226.15,
+   "yuksek": 170313.13,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4237426528,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m0"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4237426528,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m0"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Standart görev; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Standart görev; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "Başbakanlık 703 sayılı KHK ile 2018’de kaldırıldı; bu kadroya güncel atama yapılmaz. Tutar, kaynakta eski müsteşar ödemeleriyle (sözleşme ücreti 56.400 gösterge, özel hizmet %345, fazla mesai %35, makam tazminatı) güncel katsayıyla hesaplanmış hâlidir; bu ödemeler bugün 375 sayılı KHK ek 34 ile Cumhurbaşkanlığı İdari İşler Başkanına yapılır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "baskanlik-musaviri",
    "dusuk": 129462.02,
    "yuksek": 134712.21,
@@ -68948,6 +71732,93 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "basmufettis-375-khk-ek-10",
+   "dusuk": 125393.65,
+   "yuksek": 130915.12,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4305755762,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m1052982479"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4305755762,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3491231365"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Maliye, Hazine, Gümrük Bakanlığı; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Diğer Kurumlar; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "basmuhendis",
@@ -69820,6 +72691,93 @@
    "uyari": null
   },
   {
+   "unvanId": "bolge-muduru-375-khk-ek-10",
+   "dusuk": 130578.51,
+   "yuksek": 149856.99,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4040231377,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m2285736335"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4040231377,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m1238340163"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Lisans Mezunu - Bakanlık - Diğer İller; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Lisans Mezunu - Bağlı kuruluşlar - Ankara, İstanbul, İzmir; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "cezaevi-muduru-ozel-13-p",
    "dusuk": null,
    "yuksek": null,
@@ -70183,7 +73141,7 @@
   {
    "unvanId": "cozumleyici",
    "dusuk": 65151.38,
-   "yuksek": 99510.03,
+   "yuksek": 99719.71,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -70353,6 +73311,93 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "daire-baskani-375-khk-ek-10",
+   "dusuk": 147078.7,
+   "yuksek": 164892.63,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1526680031,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3511401797"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1526680031,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m1827661220"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Bakanlıklar ve Bağlı ve Kuruluşları; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Müstakil; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "daire-baskani-kit-musavir",
@@ -70705,7 +73750,7 @@
   {
    "unvanId": "dekorator",
    "dusuk": 63666,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -71053,7 +74098,7 @@
   {
    "unvanId": "denizcilik-sorvey-muhendisi",
    "dusuk": 110412.34,
-   "yuksek": 124283.43,
+   "yuksek": 124493.1,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -71140,7 +74185,7 @@
   {
    "unvanId": "desinator",
    "dusuk": 63666,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -72445,7 +75490,7 @@
   {
    "unvanId": "ekonomist",
    "dusuk": 69724.93,
-   "yuksek": 94263,
+   "yuksek": 94312.33,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -72793,7 +75838,7 @@
   {
    "unvanId": "evlendirme-memuru",
    "dusuk": 67666.21,
-   "yuksek": 80804.42,
+   "yuksek": 81691.15,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -72880,7 +75925,7 @@
   {
    "unvanId": "fizikci",
    "dusuk": 82290.76,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -73141,7 +76186,7 @@
   {
    "unvanId": "folklor-arastirmacisi",
    "dusuk": 75636.62,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -73487,6 +76532,93 @@
    "uyari": null
   },
   {
+   "unvanId": "genel-mudur-375-khk-ek-10",
+   "dusuk": 191164.07,
+   "yuksek": 196096.69,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 2754719604,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3525533304"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 2754719604,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3525533304"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Lisans Mezunu; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Lisans Mezunu; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "genel-mudur-bakan-musaviri",
    "dusuk": 156093.25,
    "yuksek": 161206.87,
@@ -73661,6 +76793,93 @@
    "uyari": null
   },
   {
+   "unvanId": "genel-mudur-yardimcisi-375-khk-ek-10",
+   "dusuk": 159756.79,
+   "yuksek": 164855.14,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1577765080,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3525533304"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1577765080,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3525533304"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Lisans Mezunu; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Lisans Mezunu; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "genel-sekreter",
    "dusuk": 122554.33,
    "yuksek": 172613.75,
@@ -73750,7 +76969,7 @@
   {
    "unvanId": "grafiker",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -73922,6 +77141,93 @@
    "uyari": null
   },
   {
+   "unvanId": "hakim-ve-savci",
+   "dusuk": 140903,
+   "yuksek": 282480.03,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1130982790,
+     "derece": "8/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "diger"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 1130982790,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "baskan"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 8/1, önlisans/lisans, 0 yıl, 5510 · Hâkim ve savcı (1.–8. derece); bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Yargıtay ve Danıştay Başkanı, Yargıtay ve Danıştay başsavcısı; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "Aylık, 2802 sayılı Kanun m.103 gereği kıstas aylığın sınıf ve dereceye göre oranıdır; yargı ödeneği ve ek tazminat m.106 gereği yalnız damga vergisine tabidir. Kıstas aylığın vergiye tabi kısmı en yüksek Devlet memurunun ücret ve ikramiyesinden, prim matrahı kaynak bordrolardan türetildi; resmî bordro örneğiyle doğrulanmadı. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "hakim-ve-savci-yardimcisi",
    "dusuk": 98702.25,
    "yuksek": 105339.97,
@@ -74004,7 +77310,7 @@
     "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
-   "uyari": "Ek ödeme 2802 sayılı Kanun m.106 gereği kıstas aylığın %25'idir; yalnız damga vergisine tabidir, gelir vergisi ve emekli keseneği matrahına girmez. Kıstas aylığın gösterge karşılığı (2026 için 129.625) en yüksek Devlet memurunun ödemelerinden türetilmiştir. Yan ödeme, özel hizmet tazminatı ve 375 sayılı KHK ek ödemesi bu kadroya ödenmez."
+   "uyari": "Ek ödeme 2802 sayılı Kanun m.106 gereği kıstas aylığın %25'idir; yalnız damga vergisine tabidir, gelir vergisi ve emekli keseneği matrahına girmez. Kıstas aylığın gösterge karşılığı (2026 için 129.625) en yüksek Devlet memurunun ödemelerinden türetilmiştir. Yan ödeme, özel hizmet tazminatı ve 375 sayılı KHK ek ödemesi bu kadroya ödenmez. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "hastabakici",
@@ -74270,7 +77576,7 @@
   {
    "unvanId": "heykeltras",
    "dusuk": 63666,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -74357,7 +77663,7 @@
   {
    "unvanId": "hidrobiyolog",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -74444,7 +77750,7 @@
   {
    "unvanId": "hidrojeolog",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -74531,7 +77837,7 @@
   {
    "unvanId": "hidrolog",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -75138,6 +78444,93 @@
    "uyari": null
   },
   {
+   "unvanId": "il-emniyet-muduru-375-khk-ek-10",
+   "dusuk": 129889.5,
+   "yuksek": 147836.83,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 2258506177,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m657245518"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 2258506177,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m1630290281"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Lisans Mezunu - Diğer İller; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Lisans Mezunu - Ankara, İstanbul, İzmir; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "il-mudur-yardimcisi",
    "dusuk": 97974.26,
    "yuksek": 113507.59,
@@ -75310,6 +78703,93 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "il-muduru-375-khk-ek-10",
+   "dusuk": 131717.49,
+   "yuksek": 151431.87,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3483334058,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3919591844"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3483334058,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m2895608799"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Diğer İller, İl İdare Kurulu Üyesi; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Ankara, İstanbul, İzmir; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "il-muftu-yardimcisi",
@@ -77311,7 +80791,7 @@
   {
    "unvanId": "jeofizikci",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -77398,7 +80878,7 @@
   {
    "unvanId": "jeolog",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -77485,7 +80965,7 @@
   {
    "unvanId": "jeomorfolog",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -77572,7 +81052,7 @@
   {
    "unvanId": "kadastro-teknisyeni",
    "dusuk": 63666,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -77659,7 +81139,7 @@
   {
    "unvanId": "kaptan",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -78181,7 +81661,7 @@
   {
    "unvanId": "kimyager-th",
    "dusuk": 84224.66,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -78355,7 +81835,7 @@
   {
    "unvanId": "kitap-patologu",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -78616,7 +82096,7 @@
   {
    "unvanId": "kontrol-memuru",
    "dusuk": 70994.05,
-   "yuksek": 99510.03,
+   "yuksek": 99719.71,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -79312,7 +82792,7 @@
   {
    "unvanId": "kutuphaneci",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -79660,7 +83140,7 @@
   {
    "unvanId": "makinist",
    "dusuk": 63666,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -80006,6 +83486,93 @@
    "uyari": null
   },
   {
+   "unvanId": "mali-hizmetler-uzman-yardimcisi-375-khk-ek-10",
+   "dusuk": 84744.62,
+   "yuksek": 90081.34,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3743624994,
+     "derece": "9/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m2357684729"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3743624994,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m2357684729"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 9/1, önlisans/lisans, 0 yıl, 5510 · 4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan); bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · 4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan); çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "mali-hizmetler-uzmani",
    "dusuk": 90306.65,
    "yuksek": 101640.12,
@@ -80091,6 +83658,93 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "mali-hizmetler-uzmani-375-khk-ek-10",
+   "dusuk": 93137.31,
+   "yuksek": 113199.3,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3976104592,
+     "derece": "7/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m2357684729"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3976104592,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m2357684729"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 7/1, önlisans/lisans, 0 yıl, 5510 · 4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan); bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · 4 Yıllık Yüksek Öğrenim Mezunu (Merkez Teşkilatında çalışan); çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "matbaaci-gih",
@@ -80269,7 +83923,7 @@
   {
    "unvanId": "matematikci",
    "dusuk": 82290.76,
-   "yuksek": 96886.85,
+   "yuksek": 97096.53,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -81746,6 +85400,93 @@
    "uyari": null
   },
   {
+   "unvanId": "mufettis-375-khk-ek-10",
+   "dusuk": 125393.65,
+   "yuksek": 130915.12,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3268244599,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m1052982479"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3268244599,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3491231365"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Maliye, Hazine, Gümrük Bakanlığı; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Diğer Kurumlar; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
    "unvanId": "mufettis-yardimcisi",
    "dusuk": 93704.76,
    "yuksek": 105187.25,
@@ -81831,6 +85572,93 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "mufettis-yardimcisi-375-khk-ek-10",
+   "dusuk": 94545.63,
+   "yuksek": 99575.87,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4030954741,
+     "derece": "9/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m1052982479"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4030954741,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3491231365"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 9/1, önlisans/lisans, 0 yıl, 5510 · Maliye, Hazine, Gümrük Bakanlığı; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Diğer Kurumlar; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "375 sayılı KHK ek madde 10 kapsamındaki kadrolar (bakanlıklar, bağlı ve ilgili kuruluşlar, Cumhurbaşkanlığına bağlı başkanlıklar, TBMM, SGK, YÖK, ÖSYM vb.) aylık, ek gösterge, zam ve tazminat yerine (II) veya (III) sayılı cetveldeki ücret göstergesi ile tazminat göstergesini alır; göstergeler ek madde 38 ve 2025/1 Hakem Kurulu Kararı 19. madde artışlarını içerir. Belediye, üniversite ve kapsam dışı kurumlarda aynı kadro klasik 657 hesabıyla ödenir; onun için unvanın ek 10 ibaresi olmayan hâlini seçin. Koşul ve tutarlar Memurlar.net bordrosuyla kalem kalem sağlanmıştır. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "muftu",
@@ -82005,6 +85833,180 @@
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
    "uyari": null
+  },
+  {
+   "unvanId": "mustesar",
+   "dusuk": 206375.31,
+   "yuksek": 211225.58,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3214899632,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3525533304"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 3214899632,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3525533304"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Lisans Mezunu; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Lisans Mezunu; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "Bakanlık müsteşarlığı 703 sayılı KHK ile 2018’de kaldırıldı; yerini bakan yardımcılığı aldı. Tutar, kaynakta ücret göstergesi ve tazminat göstergesi rejimiyle 1. derece için hesaplanmış hâlidir. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
+  },
+  {
+   "unvanId": "mustesar-yardimcisi",
+   "dusuk": 191164.07,
+   "yuksek": 196096.69,
+   "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
+   "girdiler": {
+    "dusuk": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4038340818,
+     "derece": "1/1",
+     "hizmetYili": 0,
+     "mezuniyet": 1,
+     "esCalismiyor": false,
+     "cocuk": {
+      "kucuk": 0,
+      "buyuk": 0,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": false,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3393753634"
+    },
+    "yuksek": {
+     "kip": "maas",
+     "ay": 7,
+     "unvan": 4038340818,
+     "derece": "1/4",
+     "hizmetYili": 30,
+     "mezuniyet": 1,
+     "esCalismiyor": true,
+     "cocuk": {
+      "kucuk": 1,
+      "buyuk": 1,
+      "engelliKucuk": 0,
+      "engelliBuyuk": 0
+     },
+     "sendika": true,
+     "polsan": false,
+     "ilksan": false,
+     "tasinirYetkili": false,
+     "bes": false,
+     "gorevYeri": "diger",
+     "yabanciDil": "",
+     "kanun": 5510,
+     "haciz": 0,
+     "ogretmen": {
+      "kariyer": 1,
+      "belletici": false,
+      "altGorev": 0,
+      "alan": 0
+     },
+     "oncekiMatrah": 0,
+     "kullanilanGvIstisna": 0,
+     "kullanilanDvIstisna": 0,
+     "hacizHarcEkle": false,
+     "engellilikDerecesi": 0,
+     "unvanKosulu": "m3393753634"
+    }
+   },
+   "varsayimlar": [
+    "Düşük örnek: 1/1, önlisans/lisans, 0 yıl, 5510 · Lisans Mezunu - Diğer; bekâr, çocuksuz, sendika yok.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5510 · Lisans Mezunu - Diğer; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
+    "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
+   ],
+   "uyari": "Bakanlık müsteşar yardımcılığı 703 sayılı KHK ile 2018’de kaldırıldı. Tutar, kaynakta ücret göstergesi ve tazminat göstergesi rejimiyle 1. derece için hesaplanmış hâlidir. Bu unvanın maaşı mevzuat ve erişilebilen kaynaklara göre bu şekilde hesaplanıyor. Bordronuzla farklılık varsa bildirmeniz hâlinde düzeltilebilecektir."
   },
   {
    "unvanId": "musavir",
@@ -82183,7 +86185,7 @@
   {
    "unvanId": "muze-arastirmacisi",
    "dusuk": 75582.89,
-   "yuksek": 92071.22,
+   "yuksek": 92280.9,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -82966,7 +86968,7 @@
   {
    "unvanId": "pilot",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -83488,7 +87490,7 @@
   {
    "unvanId": "restorator",
    "dusuk": 75582.89,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -84010,7 +88012,7 @@
   {
    "unvanId": "sanat-tarihcisi",
    "dusuk": 75582.89,
-   "yuksek": 92071.22,
+   "yuksek": 92280.9,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -84083,12 +88085,12 @@
      "kullanilanDvIstisna": 0,
      "hacizHarcEkle": false,
      "engellilikDerecesi": 0,
-     "unvanKosulu": "k238113"
+     "unvanKosulu": "k238112"
     }
    },
    "varsayimlar": [
     "Düşük örnek: 9/1, önlisans/lisans, 0 yıl, 5510 · Diğer; bekâr, çocuksuz, sendika yok.",
-    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5434 · Yerel Yönetimler; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
+    "Yüksek örnek: 1/4, önlisans/lisans, 30 yıl, 5434 · Kültür ve Turizm Bakanlığı; çalışmayan eş, biri 72 ay altında iki çocuk, sendika var.",
     "BES, yabancı dil, taşınır yetkisi, engellilik ve diğer özel görev artırımları yok. Düşük örnekte genel öğrenim giriş derece/kademesi, kadronun doğrulanmış derece aralığıyla birlikte değerlendirilir. Özel meslek intibakı ve kadroya ilk atama koşulları belirlenmez; yasal maaş sınırı değildir.",
     "7. ay istisnası; önceki kümülatif matrah ve bu ay kullanılan istisnalar sıfır."
    ],
@@ -85054,7 +89056,7 @@
   {
    "unvanId": "sosyolog",
    "dusuk": 75636.62,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -85315,7 +89317,7 @@
   {
    "unvanId": "sehir-bolge-plancisi",
    "dusuk": 95558.58,
-   "yuksek": 109504.5,
+   "yuksek": 109714.17,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -86185,7 +90187,7 @@
   {
    "unvanId": "teknik-ogretmen-ths",
    "dusuk": 77834.64,
-   "yuksek": 93192.12,
+   "yuksek": 93401.8,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -86272,7 +90274,7 @@
   {
    "unvanId": "teknik-ressam",
    "dusuk": 71033.3,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -86359,7 +90361,7 @@
   {
    "unvanId": "teknisyen",
    "dusuk": 70994.05,
-   "yuksek": 99510.03,
+   "yuksek": 99719.71,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -86794,7 +90796,7 @@
   {
    "unvanId": "topograf",
    "dusuk": 63666,
-   "yuksek": 90593.33,
+   "yuksek": 90803.01,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
@@ -88708,7 +92710,7 @@
   {
    "unvanId": "yoklama-memuru",
    "dusuk": 66930.22,
-   "yuksek": 80065.47,
+   "yuksek": 80952.2,
    "kaynak": "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf",
    "girdiler": {
     "dusuk": {
