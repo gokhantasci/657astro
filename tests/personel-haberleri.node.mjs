@@ -36,3 +36,11 @@ test('kaynak hata yönlendirmesi ve resmî alan dışına yönlendirme izlenmez'
   let count=0;await assert.rejects(personelGetir(kurum.url,{},async()=>{count++;return new Response('',{status:302,headers:{location}});}),/hata sayfasına veya geçersiz/);assert.equal(count,1);
  }
 });
+
+test('Personel bağlantı hatasında güvenli neden kodu kayda geçer', async () => {
+ const cause = Object.assign(new Error('ayrıntılı taşıma hatası'), { code: 'ECONNRESET' });
+ await assert.rejects(
+  personelGetir(kurum.url, {}, async () => { throw new TypeError('fetch failed', { cause }); }),
+  { message: 'fetch failed (ECONNRESET)' },
+ );
+});

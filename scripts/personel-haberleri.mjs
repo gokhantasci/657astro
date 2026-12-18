@@ -57,6 +57,8 @@ export async function personelGetir(url,options={},fetcher=fetch){
   }
   throw new Error('Kaynak sitede yönlendirme döngüsü');
  }catch(e){last=e;if(e.name==='KaynakHatasi')break;}
+ const code=last?.cause?.code;
+ if(typeof code==='string'&&/^[A-Z][A-Z0-9_]{1,50}$/.test(code))throw new Error(`${last.message} (${code})`,{cause:last});
  throw last;
 }
 export async function kurumArsiviniTara(kurum,{sinirTarih,fetcher=fetch,maxSayfa=40}={}){
