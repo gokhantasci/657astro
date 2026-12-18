@@ -1,0 +1,121 @@
+{
+ "uretim": "scripts/gys-dot-adaylar/kabul.ts",
+ "adaylar": [
+  {
+   "dosya": "icra-tbk-073.json",
+   "id": "icra-tbk-073",
+   "sha256": "15c742464c98d0a4a7686a8d525fb77f146a77b1c68241c1003319172b2e8f95",
+   "dogru": 4,
+   "yanlis": 7,
+   "modlar": {
+    "ikili": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 28
+    },
+    "uclu": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 84
+    },
+    "dortlu": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 140
+    },
+    "klasik": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 140
+    }
+   },
+   "hatalar": []
+  },
+  {
+   "dosya": "sorutxt-resmi-492-3.json",
+   "id": "sorutxt-resmi-492-3",
+   "sha256": "8ec84905bf6ae023f1089038a0399cde3d055a33c559edd228be77fe3937015f",
+   "dogru": 4,
+   "yanlis": 6,
+   "modlar": {
+    "ikili": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 24
+    },
+    "uclu": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 60
+    },
+    "dortlu": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 80
+    },
+    "klasik": {
+     "tohum": 256,
+     "kusur": 0,
+     "celiski": 0,
+     "dogruDagilimi": [
+      73,
+      66,
+      54,
+      63
+     ],
+     "kombinasyon": 60
+    }
+   },
+   "hatalar": []
+  }
+ ]
+}

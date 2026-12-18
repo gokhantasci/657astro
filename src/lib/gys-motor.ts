@@ -44,6 +44,12 @@ export interface GysSoru {
   kaynakTuru?: 'resmi-cikmis' | 'cikmis-varyant' | 'cikmis-uyarlanmis' | 'resmi-calisma' | 'ozgun';
   /** Şık kümesi ve kökü değiştiğinde çalışma varyantının içerik sürümü değişir. */
   varyantSurumu?: string;
+  /**
+   * Doğru şık metni → aynı gösterimde yer almaması gereken yanlış şık metinleri.
+   * Aynı kuralın açık olumsuzu doğruyla yan yana gelip cevabı ele vermesin diye kullanılır.
+   * Yoksa şık seçimi ve rastgele sayı tüketimi değişmez.
+   */
+  celisenYanlislar?: Record<string, string[]>;
 }
 
 export function resmiDenemeyeUygun(soru: GysSoru): boolean {
@@ -77,6 +83,12 @@ export interface GysAgacDugum {
   /** Kaynak araçları için bölüm kapsamı. Soru havuzunu genişletmez. */
   belgeBolumleri?: string[];
   soruKimlikleri?: string[];
+  /**
+   * Bölüm → bu düğümde kabul edilen soru dayanakları (`maddeler[].kanun`). Aynı bölüm kanun ve
+   * yönetmelik sorularını birlikte taşıdığında resmî kotayı mevzuat türüne göre ayırır (ör. UETS).
+   * Kayıt yoksa bölümün bütün soruları alınır.
+   */
+  bolumMevzuati?: Record<string, string[]>;
   mevzuatKapsami?: GysMevzuatKapsami;
   cocuklar?: GysAgacDugum[];
 }
@@ -175,6 +187,15 @@ export function havuzMuhtemelSoruSayisi(sorular: readonly GysSoru[], mod: SinavM
  * Bir sorudan seçilen moda göre (klasik: 1 doğru + 4 yanlış, ikili: 1 doğru + 1 yanlış)
  * rastgele şık kombinasyonu üretir.
  */
+/** Seçilen doğrularla çelişen yanlışları çıkarır; yeterli yanlış kalmazsa havuzun tamamı kullanılır. */
+function yanlisHavuzu(soru: GysSoru, dogrular: readonly string[], adet: number): readonly string[] {
+  if (!soru.celisenYanlislar) return soru.yanlis;
+  const disla = new Set(dogrular.flatMap((d) => soru.celisenYanlislar![d] ?? []));
+  if (!disla.size) return soru.yanlis;
+  const kalan = soru.yanlis.filter((y) => !disla.has(y));
+  return kalan.length >= adet ? kalan : soru.yanlis;
+}
+
 export function soruyuHazirla(
   soru: GysSoru,
   mod: SinavModu = 'klasik',
@@ -182,7 +203,7 @@ export function soruyuHazirla(
 ): HazirSoru {
   const { dogruAdet, yanlisAdet } = sikAdetleri(soru, mod);
   const secilenDogrular = karistir(soru.dogru, rng).slice(0, dogruAdet);
-  const secilenYanlislar = karistir(soru.yanlis, rng).slice(0, yanlisAdet);
+  const secilenYanlislar = karistir(yanlisHavuzu(soru, secilenDogrular, yanlisAdet), rng).slice(0, yanlisAdet);
 
   const ham = karistir(
     [
@@ -317,15 +338,26 @@ export function dugumBolumleri(dugum: GysAgacDugum): Set<string> {
 
 /** Bir düğümün (ve alt düğümlerinin) tek soru havuzundaki benzersiz sorularını döndürür. */
 export function dugumSorulari(dugum: GysAgacDugum, tumSorular: readonly GysSoru[]): GysSoru[] {
-  const bolumler = new Set<string>();
+  // Bölüm → izinli dayanaklar; null bölümün tamamı demektir (alt düğümlerin birleşimi).
+  const bolumler = new Map<string, Set<string> | null>();
   const kimlikler = new Set<string>();
   function kapsamiTopla(d: GysAgacDugum) {
-    d.bolumler?.forEach((bolum) => bolumler.add(bolum));
+    d.bolumler?.forEach((bolum) => {
+      const suzgec = d.bolumMevzuati?.[bolum];
+      const onceki = bolumler.get(bolum);
+      if (!suzgec || onceki === null) bolumler.set(bolum, null);
+      else bolumler.set(bolum, new Set([...(onceki ?? []), ...suzgec]));
+    });
     d.soruKimlikleri?.forEach((id) => kimlikler.add(id));
     d.cocuklar?.forEach(kapsamiTopla);
   }
   kapsamiTopla(dugum);
-  return tumSorular.filter((s) => !s.pasif && (bolumler.has(s.bolum) || kimlikler.has(s.id)));
+  const bolumde = (s: GysSoru) => {
+    if (!bolumler.has(s.bolum)) return false;
+    const izinli = bolumler.get(s.bolum);
+    return !izinli || (s.maddeler ?? []).some((m) => izinli.has(m.kanun));
+  };
+  return tumSorular.filter((s) => !s.pasif && (bolumde(s) || kimlikler.has(s.id)));
 }
 
 export function resmiDenemePlani(dugum: GysAgacDugum, tumSorular: readonly GysSoru[], rng?: () => number) {

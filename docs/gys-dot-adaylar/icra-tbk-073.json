@@ -1,0 +1,48 @@
+{
+ "id": "icra-tbk-073",
+ "kanun": "6098",
+ "bolum": "icra:ttk-tbk",
+ "seviye": "orta",
+ "tur": "madde",
+ "surum": "2026-12-18",
+ "kaynakTuru": "ozgun",
+ "madde": "6098 s. Türk Borçlar Kanunu m. 147",
+ "maddeler": [
+  {
+   "kanun": "6098",
+   "madde": "147"
+  }
+ ],
+ "kaynak": "6098 sayılı Türk Borçlar Kanunu (6098 s. Türk Borçlar Kanunu m. 147); yerel resmî metin: https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
+ "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
+ "mevzuatAlinti": "Aşağıdaki alacaklar için beş yıllık zamanaşımı uygulanır: 1. Kira bedelleri, anapara faizleri ve ücret gibi diğer dönemsel edimler. 2. Otel, motel, pansiyon ve tatil köyü gibi yerlerdeki konaklama bedelleri ile lokanta ve benzeri yerlerdeki yeme içme bedelleri. 3. Küçük sanat işlerinden ve küçük çapta perakende satışlardan doğan alacaklar. 4. Bir ortaklıkta, ortaklık sözleşmesinden doğan ve ortakların birbirleri veya kendileri ile ortaklık arasındaki; bir ortaklığın müdürleri, temsilcileri, denetçileri ile ortaklık veya ortaklar arasındaki alacaklar. 5. Vekâlet, komisyon ve acentalık sözleşmelerinden, ticari simsarlık ücreti alacağı dışında, simsarlık sözleşmesinden doğan alacaklar. 6. Yüklenicinin yükümlülüklerini ağır kusuruyla hiç ya da gereği gibi ifa etmemesi dışında, eser sözleşmesinden doğan alacaklar.",
+ "soru": "6098 sayılı Türk Borçlar Kanunu’na göre, aşağıdaki alacaklardan hangisi beş yıllık zamanaşımına tabidir?",
+ "dogru": [
+  "Kira bedelleri",
+  "Otel ve pansiyonlardaki konaklama bedelleri",
+  "Küçük sanat işlerinden doğan alacaklar",
+  "Vekâlet sözleşmesinden doğan alacaklar"
+ ],
+ "yanlis": [
+  "Küçük çapta perakende niteliği taşımayan, tek seferlik olağan bir satıştan doğan bedel alacağı",
+  "Ödünç sözleşmesinden doğan anapara alacakları",
+  "Haksız fiil tazminat alacakları",
+  "Sebepsiz zenginleşme alacakları",
+  "Ticari simsarlık ücreti alacağı",
+  "Bağışlamadan doğan alacaklar",
+  "Yüklenicinin yükümlülüğünü ağır kusuruyla hiç ifa etmemesinden doğan eser sözleşmesi alacakları"
+ ],
+ "aciklama": "TBK m. 147 uyarınca kira bedelleri, anapara faizleri ve ücret gibi dönemsel edimler; konaklama ve yeme içme bedelleri; küçük sanat işleri ve küçük çaplı perakende satışlardan doğan alacaklar; ortaklık ilişkisinden doğan alacaklar; vekâlet, komisyon, acentalık ve simsarlık sözleşmelerinden doğan alacaklar ile eser sözleşmesinden doğan alacaklar beş yıllık zamanaşımına tabidir.\nİstisnalar: Ticari simsarlık ücreti alacağı ve yüklenicinin yükümlülüklerini ağır kusuruyla hiç ya da gereği gibi ifa etmemesinden doğan alacaklar beş yıllık süreye girmez. Küçük çapta perakende niteliği taşımayan olağan bir satışın bedeli de m.146'daki genel on yıllık süreye tabidir; haksız fiil ve sebepsiz zenginleşmede kendi özel süreleri uygulanır.",
+ "guven": 95,
+ "yanlisGerekceler": {
+  "Küçük çapta perakende niteliği taşımayan, tek seferlik olağan bir satıştan doğan bedel alacağı": "m.147/3 yalnız küçük çapta perakende satışları beş yıla bağlar; bu nitelikte olmayan olağan satış bedeli genel on yıllık süreye (m.146) tabidir.",
+  "Ödünç sözleşmesinden doğan anapara alacakları": "Anapara faizi dönemsel edim olarak beş yıllıktır; anaparanın kendisi genel on yıllık süreye tabidir.",
+  "Haksız fiil tazminat alacakları": "Haksız fiilden doğan tazminat için m.72'deki özel süreler uygulanır.",
+  "Sebepsiz zenginleşme alacakları": "Sebepsiz zenginleşmede m.82'deki özel süreler uygulanır.",
+  "Ticari simsarlık ücreti alacağı": "m.147/5 ticari simsarlık ücreti alacağını beş yıllık süreden açıkça ayrık tutar.",
+  "Bağışlamadan doğan alacaklar": "Bağışlamadan doğan alacak m.147'de sayılmaz; genel on yıllık süreye tabidir.",
+  "Yüklenicinin yükümlülüğünü ağır kusuruyla hiç ifa etmemesinden doğan eser sözleşmesi alacakları": "m.147/6 yüklenicinin ağır kusuruyla hiç ya da gereği gibi ifa etmemesi hâlini beş yıllık süreden ayrık tutar."
+ },
+ "varyantSurumu": "2026-12-18-dot-fnd_4bd231de",
+ "denetimDurumu": "pasif-aday"
+}

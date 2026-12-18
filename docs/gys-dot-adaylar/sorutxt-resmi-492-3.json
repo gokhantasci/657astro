@@ -1,0 +1,79 @@
+{
+ "id": "sorutxt-resmi-492-3",
+ "kaynakSorularTxtIds": [
+  "53109",
+  "105540",
+  "105567",
+  "110537"
+ ],
+ "kaynakSoruIds": [
+  "99605",
+  "99944"
+ ],
+ "kaynakHavuzlari": [
+  "sorular.txt",
+  "kamusinav_sorular.txt"
+ ],
+ "kanun": "492",
+ "bolum": "492:harclar",
+ "seviye": "orta",
+ "tur": "madde",
+ "surum": "2026-12-18",
+ "kaynakTuru": "sorular-txt-resmi-madde-uretim",
+ "madde": "492 m. 3 · Hakem kararları",
+ "maddeler": [
+  {
+   "kanun": "492",
+   "madde": "3"
+  }
+ ],
+ "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+ "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=5",
+ "mevzuatAlinti": "Madde 3 – Hakem kararlarının infazı lazım geldiğine dair mahkeme başkanı veya hakim tarafından verilen şerhlerden, hakem kararının mahiyetine göre, karar ve ilam harcı alınır.\nYabancı hakem kararları ile, kanun gereğince tahkim yolu ile halli mecburi olan davalardan da aynı suretle harç alınır.",
+ "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/492.json",
+ "mevzuatAlintiSurum": "2026-12-10",
+ "soru": "**492 sayılı Harçlar Kanunu m. 3’e göre hakem kararlarına ilişkin harç bakımından aşağıdakilerden hangisi doğrudur?**",
+ "dogru": [
+  "Hakem kararının infazı gerektiğine dair mahkeme başkanı veya hâkimin verdiği şerhten karar ve ilam harcı alınır.",
+  "İnfaz şerhinden alınacak karar ve ilam harcı, hakem kararının niteliğine göre belirlenir.",
+  "Yabancı hakem kararlarından da aynı usulle karar ve ilam harcı alınır.",
+  "Kanun gereğince tahkim yoluyla çözülmesi zorunlu davalardan da aynı usulle harç alınır."
+ ],
+ "yanlis": [
+  "İnfaz şerhinden karar ve ilam harcı yerine yalnız başvurma harcı alınır.",
+  "İnfaz şerhinden alınan karar ve ilam harcı, hakem kararının niteliğine bakılmaksızın maktudur.",
+  "Yabancı hakem kararlarında 3. maddedeki harç usulü uygulanmaz.",
+  "Kanun gereğince tahkim yoluyla çözülmesi zorunlu davalar harçtan muaftır.",
+  "Karar ve ilam harcı alınabilmesi için infaz şerhini hakem kurulunun vermesi gerekir.",
+  "İnfaz şerhinden alınacak harç türü, tahkimin ihtiyari ya da zorunlu olmasına göre değişir."
+ ],
+ "aciklama": "İlgili madde: 492 m. 3 (Hakem kararları).\nHükmün özü: Hakem kararının infazı gerektiğine dair mahkeme başkanı veya hâkimin verdiği şerhten, hakem kararının mahiyetine göre karar ve ilam harcı alınır. Yabancı hakem kararları ile kanunen tahkim yoluyla çözülmesi zorunlu davalardan da aynı suretle harç alınır.\nNeden doğru: Doğru şık, şerhi kimin verdiği, alınan harcın türü ve niteliğe göre belirlenmesi ile yabancı ve zorunlu tahkime genişleyen kapsam bakımından maddeyle örtüşür.\nNerede karışır: Yanlış şıklar aynı maddenin unsurlarını değiştirir: başvurma harcı, maktu harç, hakem kurulunun şerhi, yabancı karar veya zorunlu tahkim için istisna ya da muafiyet.\nAklında kalsın: Şerh hâkimden, harç karar ve ilam harcı, ölçü kararın mahiyeti; yabancı ve zorunlu tahkimde de aynı usul.",
+ "guven": 92,
+ "dogrulama": "resmi-madde-unsur-denetimi",
+ "denetimDurumu": "pasif-aday",
+ "celisenYanlislar": {
+  "Hakem kararının infazı gerektiğine dair mahkeme başkanı veya hâkimin verdiği şerhten karar ve ilam harcı alınır.": [
+   "İnfaz şerhinden karar ve ilam harcı yerine yalnız başvurma harcı alınır.",
+   "Karar ve ilam harcı alınabilmesi için infaz şerhini hakem kurulunun vermesi gerekir."
+  ],
+  "İnfaz şerhinden alınacak karar ve ilam harcı, hakem kararının niteliğine göre belirlenir.": [
+   "İnfaz şerhinden alınan karar ve ilam harcı, hakem kararının niteliğine bakılmaksızın maktudur."
+  ],
+  "Yabancı hakem kararlarından da aynı usulle karar ve ilam harcı alınır.": [
+   "Yabancı hakem kararlarında 3. maddedeki harç usulü uygulanmaz."
+  ],
+  "Kanun gereğince tahkim yoluyla çözülmesi zorunlu davalardan da aynı usulle harç alınır.": [
+   "Kanun gereğince tahkim yoluyla çözülmesi zorunlu davalar harçtan muaftır.",
+   "İnfaz şerhinden alınacak harç türü, tahkimin ihtiyari ya da zorunlu olmasına göre değişir."
+  ]
+ },
+ "yanlisGerekceler": {
+  "İnfaz şerhinden karar ve ilam harcı yerine yalnız başvurma harcı alınır.": "Madde, infaz şerhinden karar ve ilam harcı alınacağını söyler; başvurma harcıyla yetinilmez.",
+  "İnfaz şerhinden alınan karar ve ilam harcı, hakem kararının niteliğine bakılmaksızın maktudur.": "Harç hakem kararının mahiyetine göre alınır; konusu değerle ölçülebilen kararlarda nispi harç söz konusu olabilir.",
+  "Yabancı hakem kararlarında 3. maddedeki harç usulü uygulanmaz.": "Madde yabancı hakem kararlarından da aynı suretle harç alınacağını açıkça düzenler.",
+  "Kanun gereğince tahkim yoluyla çözülmesi zorunlu davalar harçtan muaftır.": "Kanunen tahkim yoluyla çözülmesi zorunlu davalardan da aynı suretle harç alınır; muafiyet yoktur.",
+  "Karar ve ilam harcı alınabilmesi için infaz şerhini hakem kurulunun vermesi gerekir.": "İnfaz şerhini mahkeme başkanı veya hâkim verir, hakem kurulu değil.",
+  "İnfaz şerhinden alınacak harç türü, tahkimin ihtiyari ya da zorunlu olmasına göre değişir.": "İhtiyari tahkim ile kanunen zorunlu tahkim arasında harç usulü bakımından fark yoktur; ikisinde de aynı suretle harç alınır."
+ },
+ "varyantSurumu": "2026-12-18-dot-fnd_716c47b6"
+}
