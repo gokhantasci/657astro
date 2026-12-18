@@ -19,6 +19,7 @@ const yazilar = defineCollection({
     etiketler: z.array(z.string()).default([]),
     kaynak: z.url().optional(),
     kurumDuyuruAdresleri: z.array(z.url()).default([]),
+    anasayfaOneCikanSon: z.iso.date().optional(),
     gorsel: image().optional(),
     gorselAlt: z.string().optional(),
     taslak: z.boolean().default(false),

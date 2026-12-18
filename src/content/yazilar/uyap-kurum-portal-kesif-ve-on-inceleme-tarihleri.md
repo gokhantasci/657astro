@@ -2,6 +2,7 @@
 title: "UYAP Kurum Portal’da keşif ve ön inceleme tarihleri artık sorgulanabiliyor"
 description: "UYAP Kurum Portal kullanıcıları, Duruşma Sorgula menüsünden duruşmaların yanı sıra keşif ve ön inceleme tarihlerini de görebiliyor."
 date: "2026-12-18"
+anasayfaOneCikanSon: "2026-12-25"
 kategori: ["Haberler", "Adalet", "UYAP"]
 odakAnahtar: "UYAP Kurum Portal keşif ve ön inceleme"
 hedefAnahtarlar: ["UYAP Kurum Portal keşif ve ön inceleme", "UYAP duruşma sorgula", "ön inceleme tarihi sorgulama"]

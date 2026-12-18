@@ -14,7 +14,13 @@ import {bultenGorusYolu,bultenMetni} from '../../lib/dpb-bulten';
 const duz = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 export const GET: APIRoute = async () => {
   const belgeMetinleri=new Map((await getCollection('belgeler')).map(b=>[b.data.sha256,markdownSayfalari(b.body??'').map(p=>p.metin).join(' ')]));
+  const yazilar = (await getCollection('yazilar', (y) => !y.data.taslak))
+    .sort((a, b) => +b.data.date - +a.data.date);
   const satirlar: [string, string, string, string, string][] = [
+    ...yazilar.map(({ id, data }): [string, string, string, string, string] => [
+      'Yazılar', data.title, `/${id}/`, data.description,
+      [data.odakAnahtar, ...data.hedefAnahtarlar, ...data.etiketler, ...data.kategori].filter(Boolean).join(' '),
+    ]),
     ...(await getCollection('dpbBulten')).map(g=>['DPB görüşü',g.data.title,bultenGorusYolu(g.id),g.data.kategori,bultenMetni(g.body??'').slice(0,600)] as [string,string,string,string,string]),
     ...genelgeler.map(g=>['Genelge',g.baslik,genelgeYol(g),g.grup,(belgeMetinleri.get(g.sha256)??'').slice(0,600)] as [string,string,string,string,string]),
     ...adliKayitlar.map(k => ['Adli çevre', k.baslik, adliHref(k), kisa(duz(k.ozet), 140), duz(k.icerik).slice(0, 600)] as [string, string, string, string, string]),

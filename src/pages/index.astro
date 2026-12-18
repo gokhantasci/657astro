@@ -20,9 +20,13 @@ const description = `Memur maaş hesaplama, enflasyon farkı, yargı harcı, vek
 const kat = guncelKatsayilar();
 const tarih = (v: string | Date) => gun(new Date(v).toISOString());
 
-// Öne çıkan 3 yazı (en güncel)
+const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const oneCikan = (son?: string) => Boolean(son && son >= bugun);
 const sonYazilar = (await getCollection('yazilar', (y) => !y.data.taslak))
-  .sort((a, b) => +b.data.date - +a.data.date)
+  .sort((a, b) =>
+    Number(oneCikan(b.data.anasayfaOneCikanSon)) - Number(oneCikan(a.data.anasayfaOneCikanSon)) ||
+    +b.data.date - +a.data.date
+  )
   .slice(0, 3);
 
 // Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 satır
@@ -81,7 +85,7 @@ const jsonLd = [
           aria-autocomplete="list"
           aria-expanded="false"
           aria-controls="portal-ara-liste"
-          placeholder="Araç ara: memur maaşı, kesinleşme, ıslah harcı, yolluk…"
+          placeholder="Araç veya yazı ara…"
         />
         <kbd aria-hidden="true">/</kbd>
         <div id="portal-ara-liste" class="portal-oneri" role="listbox" aria-label="Arama önerileri" data-home-arama-liste hidden></div>

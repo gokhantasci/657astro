@@ -229,3 +229,33 @@ test('kurum haberleri: arama tüm arşivde süzer, temizlenince sayfalı liste d
  await expect(sayfaListe.first()).toBeVisible();
  expect(errors).toEqual([]);
 });
+
+test('anasayfa UYAP haberi: öne çıkan kart, arama önerisi ve tüm sonuçlar', async ({ page }) => {
+  const yol = '/uyap-kurum-portal-kesif-ve-on-inceleme-tarihleri/';
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const kart = page.locator('#yazilar').getByRole('link', { name: /UYAP Kurum Portal.*keşif/i });
+    const istanbulGunu = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+    if (istanbulGunu <= '2026-12-25') {
+      await expect(kart).toHaveAttribute('href', yol);
+      await expect(page.locator('#yazilar .sade-art')).toHaveCount(3);
+    }
+
+    const arama = page.getByRole('combobox', { name: 'Araçlarda ve yazılarda ara' });
+    await arama.fill('uyap kurum portal kesif');
+    const oneri = page.getByRole('listbox', { name: 'Arama önerileri' })
+      .getByRole('option', { name: /UYAP Kurum Portal.*keşif/i });
+    await expect(oneri).toHaveAttribute('href', yol);
+    await expect(oneri).toContainText('Yazılar');
+    await oneri.click();
+    await expect(page).toHaveURL(new RegExp(yol + '$'));
+  }
+
+  await page.goto('/');
+  const arama = page.getByRole('combobox', { name: 'Araçlarda ve yazılarda ara' });
+  await arama.fill('uyap durusma sorgula');
+  await arama.press('Enter');
+  await expect(page.locator('[data-dir-yazilar]').locator(`a[href="${yol}"]`)).toBeVisible();
+  await expect(page.locator('[data-dir-icerik]').locator(`a[href="${yol}"]`)).toHaveCount(0);
+});

@@ -17,7 +17,7 @@ if (kokBul) {
   let yukleniyor: Promise<void> | null = null;
   const yukle = () => yukleniyor ??= fetch(yerelYol('/araclar/arama.json'))
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Satir[]>; })
-    .then(d => { dizin = d.map(s => ({ s, n: normalize(`${s[1]} ${s[3]} ${s[4]}`) })); })
+    .then(d => { dizin = d.filter(([tur]) => tur !== 'Yazılar').map(s => ({ s, n: normalize(`${s[1]} ${s[3]} ${s[4]}`) })); })
     .catch(() => { yukleniyor = null; });
 
   let son = '';
