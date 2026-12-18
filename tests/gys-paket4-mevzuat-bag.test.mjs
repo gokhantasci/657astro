@@ -52,6 +52,8 @@ test('fnd_6f1f9f16: tüm 427 aktif 5395 yönetmelik sorusu ve 7 çıkmış 2025 
   ];
   let toplam = 0;
   for (const [onek, izinliKanunlar, urlRe, beklenenAdet] of gruplar) {
+    const mevzuat = oku(`public/dosyalar/gys-mevzuat/${izinliKanunlar[0]}.json`);
+    const kaynakMaddeleri = new Set(mevzuat.maddeler.filter((m) => m.fikralar.length).map((m) => m.no));
     const aktifler = magdur.filter((q) => !q.pasif && q.id.startsWith(onek));
     assert.equal(aktifler.length, beklenenAdet, onek);
     toplam += aktifler.length;
@@ -61,6 +63,7 @@ test('fnd_6f1f9f16: tüm 427 aktif 5395 yönetmelik sorusu ve 7 çıkmış 2025 
       assert.match(q.mevzuatUrl || '', urlRe, q.id);
       assert.ok(Array.isArray(q.maddeler) && q.maddeler.length > 0, q.id);
       assert.ok(q.maddeler.every((m) => izinliKanunlar.includes(m.kanun)), `${q.id} -> ${JSON.stringify(q.maddeler)}`);
+      assert.ok(q.maddeler.every((m) => kaynakMaddeleri.has(m.madde)), q.id);
     }
   }
   assert.equal(toplam, 427);
