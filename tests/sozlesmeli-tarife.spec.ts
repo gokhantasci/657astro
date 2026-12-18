@@ -1,8 +1,9 @@
 import {test,expect} from '@playwright/test';
 import raw from '../src/data/sozlesmeli-unvanlar.json' with {type:'json'};
 import fixtures from './fixtures/sozlesmeli-maas.json' with {type:'json'};
-import {sozlesmeliTarife,sozlesmeliUcretiDonemeTasi} from '../src/lib/sozlesmeli-tarife';
+import {sozlesmeliTarife,sozlesmeliArsivReferansi,sozlesmeliUcretiDonemeTasi} from '../src/lib/sozlesmeli-tarife';
 import {sozlesmeliKurumVaryantlari} from '../src/lib/sozlesmeli-kaynak';
+import {sozlesmeliArsivSatirlari} from '../src/lib/sozlesmeli-ucret-arsivi';
 import {sozlesmeliMaas,sozlesmeliOncekiMatrah} from '../src/lib/diger-maas';
 import {donem,maasKatsayilari,parametreler} from '../src/lib/maas-veri';
 const k=maasKatsayilari(donem,'maas');
@@ -45,7 +46,8 @@ test('unvan, öğrenim, hizmet yılı, elle ücret ve sıfırlama',async({page})
  await page.goto('/sozlesmeli-memur-maas-hesaplama/');await page.evaluate(()=>document.querySelectorAll('details.maas-bolum').forEach(d=>{d.open=true;}));
  await expect(page.locator('#unvan')).toHaveValue('58');
  await expect(page.locator('#varyant')).toHaveValue('1');await expect(page.locator('#ucret')).toHaveValue('34718,6');
- await page.locator('#varyant').selectOption('0');await expect(page.locator('#ucret')).toHaveValue('27155,2');
+ await expect(page.locator('[data-d-ucret-kaynak-kutu]')).toBeHidden();
+ await page.locator('#varyant').selectOption('0');await expect(page.locator('[data-d-ucret-kaynak-kutu]')).toBeVisible();await expect(page.locator('#ucret')).toHaveValue('27155,2');
  await page.locator('#unvan').selectOption('4');const ilk=await page.locator('#ucret').inputValue();
  await page.locator('#hizmetYili').fill('15');await expect(page.locator('#ucret')).not.toHaveValue(ilk);
  await expect(page.locator('#ekOdemeOran')).toHaveValue('140');
@@ -91,4 +93,36 @@ test('kurum seçimi, kaynak linki, 721 ödeme ve tavan',async({page})=>{
  await page.locator('#unvan').selectOption('22');await expect(page.locator('[data-d-net]')).toHaveText('—');
  await page.locator('#ucretYontemi').selectOption('elle');await page.locator('#ucret').fill('80000');await page.locator('#ekOdemeOran').fill('70');await expect(page.locator('[data-d-hata]')).toContainText('tavanını aşmamalıdır');
  await page.locator('#ucret').fill('40000');await expect(page.locator('[data-d-hata]')).toBeHidden();
+});
+
+test('4/B arşivi belge tutarını ve resmî artış referansını ayırır',()=>{
+ const rows=sozlesmeliArsivSatirlari(new Map(raw.unvanlar.map(u=>[u.id,u.ad])));
+ expect(rows).toHaveLength(188);
+ expect(rows.every(r=>r.brut>0&&r.kaynak.startsWith('https://'))).toBe(true);
+ const asdep=rows.find(r=>r.unvanIds.includes('1')&&r.brut===5344.20);
+ expect(asdep).toMatchObject({tarih:'2021-01-01',referans:50786.29,hizmet:'5 yıldan az'});
+ expect(rows.find(r=>r.brut===39635.88)).toMatchObject({tarih:'2026-07-01',referans:null});
+ expect(rows.find(r=>r.brut===2620)).toMatchObject({tarih:'2019-07-01',referans:null});
+ expect(sozlesmeliArsivReferansi(5344.20,.165786,1.6)).toBeNull();
+ expect(sozlesmeliArsivReferansi(5344.20,null,1.575512)).toBeNull();
+});
+
+test('4/B arşivi mobilde filtrelenir, eski bordro notu gösterilmez',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/sozlesmeli-memur-maas-hesaplama/');
+ const archive=page.locator('#sozlesme-ucreti-arsivi');
+ await expect(page.locator('#ucret')).toHaveValue('34718,6');
+ await expect(page.locator('[data-d-ucret-kaynak-kutu]')).toBeHidden();
+ await page.getByRole('link',{name:'Kurumların yayımladığı brüt ücretlere bak'}).click();
+ await expect(archive.locator('[data-arsiv-sayi]')).toHaveText('4 ücret kaydı');
+ await archive.locator('[data-arsiv-unvan]').selectOption('1');
+ await expect(archive.locator('[data-arsiv-sayi]')).toHaveText('5 ücret kaydı');
+ const row=archive.getByRole('row').filter({hasText:'50.786,29 TL'});
+ await expect(row).toContainText('5.344,20 TL');
+ await expect(row.getByRole('link')).toHaveAttribute('href',/aile\.gov\.tr/);
+ await archive.locator('[data-arsiv-yil]').selectOption('2026');
+ await expect(archive.locator('[data-arsiv-sayi]')).toHaveText('Bu unvan ve yıl için arşivde ücret kaydı bulunamadı.');
+ await archive.locator('[data-arsiv-unvan]').selectOption('31');
+ await expect(archive.getByRole('cell',{name:'39.635,88 TL',exact:true}).first()).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

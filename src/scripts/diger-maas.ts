@@ -25,7 +25,8 @@ if(form){
   const kaynak=out('ucret-kaynagi'),link=out('ucret-kaynak-link') as HTMLAnchorElement;
   kaynak.textContent=otomatik?(unvan().otomatikEngel??varyant?.kaynakNotu??'Memurlar.net karşılaştırma örneği, resmî kurum ücret cetveliyle doğrulanmış değildir.'):'Kurum sözleşmenizdeki güncel brüt ücret ve ek ödeme oranı kullanılır.';
   link.href=varyant?.kaynakUrl??'https://www.memurlar.net/maas/sozlesmeli/';
-  link.hidden=!otomatik;
+  out('ucret-kaynak-kutu').hidden=kaynak.textContent==='';
+  link.hidden=!otomatik||kaynak.textContent==='';
   if(otomatik){
    field('ucret').value='';field('ekOdemeOran').value='';
    const t=sozlesmeliTarife(unvan(),val('varyant'),num('hizmetYili'),d.k.aylik,d.kaynakAylik);

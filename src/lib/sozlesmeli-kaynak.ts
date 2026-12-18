@@ -23,7 +23,7 @@ function bant(y:number,adet:number):number{
 }
 export function sozlesmeliKurumVaryantlari<T extends SozlesmeliUnvan>(unvanlar:T[],yil=2026):(Omit<T,'varyantlar'>&SozlesmeliUnvan)[]{
  return unvanlar.map(u=>({...u,varyantlar:[...u.varyantlar.map(v=>{
-  if(u.id==='58'&&v.id==='1')return {...v,ad:'Önlisans veya lisans · Adalet Bakanlığı (KBS bordro örneği)',kaynakNotu:'Ekim 2026 Sakarya Adliyesi KBS bordrosunda gözlenen 34.718,60 TL. Hizmet yılı tablosu doğrulanmadığı için aynı sözleşme tutarıyla örnek hesaplanır.'};
+  if(u.id==='58'&&v.id==='1')return {...v,ad:'Önlisans veya lisans · Adalet Bakanlığı (KBS bordro örneği)',kaynakNotu:''};
   if(yil<2026||!['31','32','60'].includes(u.id))return v;
   const silahli=v.id==='0',yeniArtis=silahli?21:13;
   return {...v,kaynakNotu:'Brüt ücret Memurlar.net karşılaştırma örneğidir. Ek ödeme 2025/1 Hakem Kurulu kararı m.29 uyarınca güncellendi.',kaynakUrl:'https://www.csgb.gov.tr/Media/azfbgoou/2025-1-say%C4%B1l%C4%B1-kamu-g%C3%B6revlileri-hakem-kurulu-karar%C4%B1.pdf',yillar:v.yillar.map((s,y)=>s&&({...s,ekOdemeOran:(y>=17?90:y>=8?80:70)+yeniArtis}))};

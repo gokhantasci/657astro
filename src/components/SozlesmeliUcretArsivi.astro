@@ -1,0 +1,113 @@
+---
+import { tl } from '../lib/bicim';
+import { sozlesmeliArsivSatirlari } from '../lib/sozlesmeli-ucret-arsivi';
+
+interface Props {
+  unvanlar: { id: string; ad: string }[];
+  varsayilanUnvan: string;
+}
+
+const { unvanlar, varsayilanUnvan } = Astro.props;
+const adlar = new Map(unvanlar.map(u => [u.id, u.ad]));
+const satirlar = sozlesmeliArsivSatirlari(adlar);
+const arsivUnvanlari = new Map(satirlar.flatMap(s => s.unvanIds.map(id => [id, adlar.get(id) ?? s.unvan] as const)));
+const secenekler = [...arsivUnvanlari].sort((a, b) => a[1].localeCompare(b[1], 'tr'));
+const yillar = [...new Set(satirlar.map(s => s.tarih.slice(0, 4)))];
+const ilkSayi = satirlar.filter(s => s.unvanIds.includes(varsayilanUnvan)).length;
+const donemAdi = (tarih: string) => `${tarih.slice(5, 7) === '07' ? 'Temmuz' : 'Ocak'} ${tarih.slice(0, 4)}`;
+---
+<section class="panel ucret-arsivi" id="sozlesme-ucreti-arsivi" data-solid aria-labelledby="ucret-arsivi-baslik">
+  <div class="panel__head"><h2 id="ucret-arsivi-baslik">Resmî sözleşme ücreti arşivi</h2></div>
+  <div class="ucret-arsivi__icerik">
+    <p>Kurum cetvellerindeki aylık brüt sözleşme ücretlerini dönem, unvan ve hizmet yılına göre karşılaştırın. Temmuz 2026 referansı, eski tutarın Hazine ve Maliye Bakanlığının dönemsel artışlarıyla hesaplanmış karşılığıdır. Güncel ücret için kurumunuzun sözleşmesini esas alın.</p>
+    <div class="ucret-arsivi__filtreler">
+      <label for="ucret-arsivi-unvan">Arşiv unvanı
+        <select id="ucret-arsivi-unvan" data-arsiv-unvan>
+          <option value="">Bütün unvanlar</option>
+          {secenekler.map(([id, ad]) => <option value={id} selected={id === varsayilanUnvan}>{ad}</option>)}
+        </select>
+      </label>
+      <label for="ucret-arsivi-yil">Belge dönemi
+        <select id="ucret-arsivi-yil" data-arsiv-yil>
+          <option value="">Bütün yıllar</option>
+          {yillar.map(yil => <option>{yil}</option>)}
+        </select>
+      </label>
+    </div>
+    <p role="status" class="maas-not" data-arsiv-sayi>{ilkSayi} ücret kaydı</p>
+    <div class="maas-tablo ucret-arsivi__tablo" data-arsiv-tablo role="region" aria-label="Brüt ücret kayıtları" tabindex="0">
+      <table class="grid grid--sayi">
+        <thead>
+          <tr>
+            <th scope="col">Kurum ve kaynak</th>
+            <th scope="col">Ücret dönemi</th>
+            <th scope="col">Unvan ve koşul</th>
+            <th scope="col">Hizmet</th>
+            <th scope="col" class="num">Belgedeki brüt</th>
+            <th scope="col" class="num">Temmuz 2026 referansı</th>
+          </tr>
+        </thead>
+        <tbody>
+          {satirlar.map(s => (
+            <tr data-arsiv-satir={s.unvanIds.join('|')} data-yil={s.tarih.slice(0, 4)} hidden={!s.unvanIds.includes(varsayilanUnvan)}>
+              <th scope="row">
+                <a href={s.kaynak} target="_blank" rel="noopener noreferrer">{s.kurum}<span class="visually-hidden"> kaynak belgesi</span></a>
+                {s.not && <small>{s.not}</small>}
+              </th>
+              <td>{s.donem ?? donemAdi(s.tarih)}</td>
+              <td>{s.unvan}{s.kosul && <small>{s.kosul}</small>}</td>
+              <td>{s.hizmet ?? '—'}</td>
+              <td class="num">{tl(s.brut)}</td>
+              <td class="num">{s.referans === null ? '—' : tl(s.referans)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ucret-arsivi { scroll-margin-top: 5rem; }
+  .ucret-arsivi__icerik { padding: var(--space-md); display: grid; gap: var(--space-sm); }
+  .ucret-arsivi__icerik p { margin: 0; }
+  .ucret-arsivi__filtreler { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+  .ucret-arsivi__filtreler label { display: grid; gap: var(--space-xs); max-width: 100%; }
+  .ucret-arsivi__filtreler select { max-width: 100%; }
+  .ucret-arsivi__tablo { overflow-x: auto; }
+  .ucret-arsivi__tablo table { min-width: 46rem; }
+  .ucret-arsivi__tablo small { display: block; font-weight: 400; }
+  .ucret-arsivi__tablo .num { white-space: nowrap; }
+</style>
+
+<script>
+  const archive = document.querySelector('#sozlesme-ucreti-arsivi');
+  const title = archive?.querySelector<HTMLSelectElement>('[data-arsiv-unvan]');
+  const year = archive?.querySelector<HTMLSelectElement>('[data-arsiv-yil]');
+  const status = archive?.querySelector<HTMLElement>('[data-arsiv-sayi]');
+  const table = archive?.querySelector<HTMLElement>('[data-arsiv-tablo]');
+  if (title && year && status && table) {
+    const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>('[data-arsiv-satir]'));
+    const calculatorTitle = document.querySelector<HTMLSelectElement>('#unvan');
+    const filter = () => {
+      let count = 0;
+      for (const row of rows) {
+        const matchesTitle = !title.value || row.dataset.arsivSatir?.split('|').includes(title.value);
+        row.hidden = !matchesTitle || Boolean(year.value && row.dataset.yil !== year.value);
+        if (!row.hidden) count++;
+      }
+      table.hidden = count === 0;
+      status.textContent = count ? `${count} ücret kaydı` : 'Bu unvan ve yıl için arşivde ücret kaydı bulunamadı.';
+    };
+    const followCalculatorTitle = () => {
+      if (calculatorTitle && Array.from(title.options).some(option => option.value === calculatorTitle.value)) {
+        title.value = calculatorTitle.value;
+        filter();
+      }
+    };
+    title.addEventListener('change', filter);
+    year.addEventListener('change', filter);
+    document.querySelector('[data-arsiv-baglanti]')?.addEventListener('click', followCalculatorTitle);
+    followCalculatorTitle();
+  }
+</script>

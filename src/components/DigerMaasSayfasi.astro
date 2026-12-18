@@ -12,6 +12,7 @@ import raw from '../data/sozlesmeli-unvanlar.json';
 import {sozlesmeliKurumVaryantlari} from '../lib/sozlesmeli-kaynak';
 import { tl, katsayi, donemAraligi, gun } from '../lib/bicim';
 import MaasTahmini from './MaasTahmini.astro';
+import SozlesmeliUcretArsivi from './SozlesmeliUcretArsivi.astro';
 import Emekli5510 from './Emekli5510.astro';
 import {varsayilanMaasTahmini as tahmin} from '../lib/maas-tahmini-veri';
 import {tahminKatsayilari,tahminVergiGirdisi} from '../lib/maas-tahmini';
@@ -46,6 +47,7 @@ const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,a
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/?alan=maas">Maaş ve yolluk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{description}</p></div></div></div></header>
  <div class="container page">
   {!soz && <p class="emekli-5434-not">Bu araç <strong>5434 sayılı Kanun</strong> kapsamındaki emekli aylığı ve ikramiyeyi hesaplar. 5510 (4/C) hesabı henüz doğrulanmamış olduğundan burada aktif değildir.</p>}
+  {soz && <p><a href="#sozlesme-ucreti-arsivi" data-arsiv-baglanti>Kurumların yayımladığı brüt ücretlere bak</a></p>}
   <div class="arac">
    <section id={!soz ? 'emekli-5434' : undefined} class="panel" data-solid><div class="panel__head"><h2>{soz?'Hesap bilgileri':'5434 kapsamında hesap bilgileri'}</h2><button type="button" class="btn btn--quiet btn--kucuk" data-d-sifirla>Sıfırla</button></div>
     <form id="diger-maas-form" class="maas-form maas-form--bolumlu">
@@ -63,7 +65,7 @@ const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,a
         <div class="maas-tam" data-d-adalet hidden={!ilkUnvan.adalet}><Alan id="gorevYeri" label="Adliyenin bulunduğu il (ek ödeme artışı)" value="buyuksehir" options={[{value:'istanbul',label:`İstanbul / Ankara / İzmir (+${parametreler.gorev_yeri_istanbul_oran} puan)`},{value:'buyuksehir',label:`Diğer büyükşehirler (+${parametreler.gorev_yeri_buyuksehir_oran} puan)`},{value:'diger',label:`Diğer iller (+${parametreler.gorev_yeri_diger_oran} puan)`}]}/></div>
         <div class="maas-bes-satir"><Alan id="hizmetYili" label="Hizmet yılı" value={0} min={0} max={50}/><Alan id="sendika" label="Sendika üyeliği" value={0} options={evetHayir}/></div>
         <div class="maas-bes-satir"><Alan id="ucret" label="Brüt sözleşme ücreti (TL)" type="text" value={String(sg.ucret).replace('.',',')}/><Alan id="ekOdemeOran" label="Ek ödeme oranı (%)" type="text" value={sg.ekOdemeOran}/></div>
-        <div class="maas-tam"><p class="maas-not" data-d-ucret-kaynagi>{ilkVaryant.kaynakNotu??'Adalet Bakanlığı örnek sözleşme ücreti. Kurumunuzun sözleşme tutarı farklı olabilir.'}</p><a data-d-ucret-kaynak-link href={raw.kaynak} target="_blank" rel="noopener">Ücret karşılaştırma kaynağı</a></div>
+        <div class="maas-tam" data-d-ucret-kaynak-kutu hidden={ilkVaryant.kaynakNotu===''}><p class="maas-not" data-d-ucret-kaynagi>{ilkVaryant.kaynakNotu??'Adalet Bakanlığı örnek sözleşme ücreti. Kurumunuzun sözleşme tutarı farklı olabilir.'}</p><a data-d-ucret-kaynak-link href={raw.kaynak} target="_blank" rel="noopener">Ücret karşılaştırma kaynağı</a></div>
         <Alan id="esCalismiyor" label="Eş yardımı alıyor musunuz?" value={0} options={evetHayir}/>
         <div class="maas-bes-satir"><Alan id="kucuk" label="72 aydan küçük çocuk" value={0} options={sayilar}/><Alan id="buyuk" label="72 ay ve üzeri çocuk" value={0} options={sayilar}/></div>
         <div class="maas-bes-satir"><Alan id="engelliKucuk" label="72 aydan küçük engelli çocuk" value={0} options={sayilar}/><Alan id="engelliBuyuk" label="72 ay ve üzeri engelli çocuk" value={0} options={sayilar}/></div>
@@ -130,6 +132,7 @@ const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,a
    <MaasTahmini net={gelecek.net} ikramiye={'ikramiye' in gelecek?gelecek.ikramiye:undefined} vergi={soz} not={soz?'Sözleşme ücreti katsayıyla aynı oranda artırılmıştır.':'Aylık ve ikramiye aynı hizmet bilgileriyle yeniden hesaplanır.'}/></div>
   </div>
   <section class="panel" data-solid><div class="panel__head"><h2>{soz?'Gelir ve kesinti dökümü':'Emekli aylığı dökümü (bağlama oranı uygulanmış)'}</h2></div><div class="maas-tablo"><table class="grid grid--sayi"><thead><tr><th scope="col">Kalem</th><th scope="col">Oran</th><th scope="col">Tutar</th></tr></thead><tbody data-d-satirlar>{r.satirlar.map(s=><tr><th scope="row">{s.ad}</th><td class="num">{s.oran||'—'}</td><td class="num">{tl(s.tutar)}</td></tr>)}</tbody></table></div></section>
+  {soz && <SozlesmeliUcretArsivi unvanlar={unvanlar} varsayilanUnvan={ilkUnvan.id} />}
   <section class="panel" data-solid><div class="panel__head"><h2>Hesap hakkında</h2></div><div class="prose prose--kisa">
    <p>Katsayı dönemi: {donemAraligi(donem)}. Kaynak: {donem.kaynak}.</p>
    {soz&&<p>Seyyanen ilave ve aylık sendika ikramiyesi damga vergisine tabidir; seçili yüzde aidatın matrahında da yer alır. 2026–2027 aylık sendika ikramiyesi 707 göstergedir.</p>}

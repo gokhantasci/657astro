@@ -23,7 +23,10 @@ KİT 399 sayılı KHK II sayılı cetvel, belediye 5393 m.49, 375 sayılı KHK e
 
 | Başlangıç | Aylık katsayı | Brüt sözleşme ücret artışı |
 |---|---:|---:|
-| Temmuz 2022 | 0,333603 | Danıştay kaynak dönemi |
+| Ocak 2021 | 0,165786 | Aile Bakanlığı kaynak dönemi |
+| Temmuz 2021 | 0,179797 | %8,45 |
+| Ocak 2022 | 0,235445 | %30,95 (nihai genelge) |
+| Temmuz 2022 | 0,333603 | %41,69 (Danıştay kaynak dönemi) |
 | Ocak 2023 | 0,433684 | %30 (13 Ocak ikinci genelge) |
 | Temmuz 2023 | 0,509796 | %17,55 |
 | Ocak 2024 | 0,760871 | %49,25 |
@@ -35,6 +38,9 @@ KİT 399 sayılı KHK II sayılı cetvel, belediye 5393 m.49, 375 sayılı KHK e
 
 Oranlar bir önceki dönemin brüt ücretine bileşik uygulanır; her dönemde kuruşa yuvarlanır. Örneğin Aralık 2025 brüt 30.000 TL, Ocak 2026'da 35.580 TL, Temmuz 2026'da 40.390,42 TL. Yıllık toplam artış %34,63472. 2023 Temmuzdan 2026 Temmuza yaklaşık 3,0904663 kat. HMB yüzdeleri yayımlanmış dönemlerde hesapta doğrudan kullanılır. Varsayımsal gelecek dönemlerde katsayı değişimine göre öngörü yapılabilir. Kaynak tutarı dönem içinde değişmişse gerçek tutar önceliklidir.
 
+- [2021 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2024/06/Mali-Ve-Sosyal-Haklar-Temmuz.pdf)
+- [2022 Ocak HMB nihai genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2024/06/2022-Yili-Ocak-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-2.pdf)
+- [2022 Temmuz HMB genelgesi, ESOGÜ resmî kopyası](https://strateji.ogu.edu.tr/Storage/Strateji/Uploads/2022-Mali-Y%C4%B1l%C4%B1-ve-Sosyal-Haklara-%C4%B0li%C5%9Fkin-Genelge-%28Memur-Maa%C5%9F-Katsay%C4%B1lar%C4%B1-2022-2.Yar%C4%B1y%C4%B1l-G%C3%B6stergeleri%29.pdf)
 - [2023 Ocak HMB nihai genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2024/06/2023-Yili-Ocak-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-Sira-No-4.pdf)
 - [2023 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/2023/07/2023-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge.pdf)
 - [2024 Ocak HMB genelgesi](https://www.hmb.gov.tr/duyuru/2024-yili-ocak-ayina-ait-mali-ve-sosyal-haklara-iliskin-genelge)
@@ -124,7 +130,7 @@ Kaynak örnekleri, İçişleri projeksiyonu ve İsim/öğrenim koşulu farkını
 
 ## 5. Önemli doğrulama ve uygulanan düzeltmeler
 
-- **ASDEP** mevcut örnek 5.344,20 TL (2021 tarihli ücret ihtilafındaki tutarla aynı): güncel kurumsal brüt ücret teyit edilmedi. Otomatik net kapalı, kurum sözleşme ücreti elle girilebilir. [Tarihsel KDK değerlendirmesini aktaran kaynak](https://malimevzuat.com.tr/ek-odeme-oraninin-belirlenmesinde-aile-sosyal-destek-personelinin-pozisyonunun-cetvelde-yer-almamasi-ve-70-puan-uzerinden-odeme-yapilmasinin-hukuka-uygunlugu-degerlendirmesi-kdk/).
+- **ASDEP** mevcut örnek 5.344,20 TL, Bakanlığın Ocak 2021 resmî cetvelinin 5 yıldan az hizmet satırıyla ve 2021 tarihli ücret ihtilafıyla aynıdır. Güncel kurumsal brüt ücret teyit edilmedi. Otomatik net kapalı, kurum sözleşme ücreti elle girilebilir. [Tarihsel KDK değerlendirmesini aktaran kaynak](https://malimevzuat.com.tr/ek-odeme-oraninin-belirlenmesinde-aile-sosyal-destek-personelinin-pozisyonunun-cetvelde-yer-almamasi-ve-70-puan-uzerinden-odeme-yapilmasinin-hukuka-uygunlugu-degerlendirmesi-kdk/).
 - **Gümrük muhafaza memuru** mevcut örnek 4.558,69 TL. Güncel resmî brüt teyit yok. Ayrıca 4458 m.221'de döner sermaye ek ödeme koşulu özel. Otomatik net kapalı. Elle girerken gerçek ek ödeme oranı kullanılmalı.
 - **Bilişim uzmanı** mevcut örnek 147.979,56 TL; olağan 4/B tavanından yüksek ve 375 ek 6 rejimi ile karıştırılma olasılığı var. Olağan robotta otomatik sonuç iptal edildi, özel rejimin ayrı hesaplanması gerekir.
 - **Olağan 4/B tavanı** 2026 Ocak 67.718,06 TL, Temmuz 76.873,55 TL. Elle giriş ve otomatik hesapta uygulanır. Genel 4/B tam zamanlı örnek dışındaki ödeme rejimleri için kapsam ayrı ele alınmalıdır.
@@ -143,3 +149,49 @@ Yeni HMB genelgesi geldiğinde yayımlanmış brüt artış oranı, kaynak tarih
 - Son kabul turu: 32/32 başarılı; ayrıca Sakarya KBS bordrosunun birebir kalem/maaş kontrolü, iki Adalet kaynak seçeneği ve yeni güvenlik oranları doğrulandı.
 - İlk üretim paketi tam `npm run build`: 40.687 sayfa başarıyla derlendi (12 dakika 2 saniye).
 - Danıştay kaynak seçeneği eklendikten sonra Astro check 710 dosya, 0 hata; 32/32 Playwright testi tekrar başarılı.
+
+## 7. Diğer sayıların ikinci tur doğrulaması
+
+### 2026 döneminde doğrudan yayımlanmış iki tutar
+
+Danıştay Başkanlığının 24 Temmuz 2026 tarihli 4/B personel alım ilanı 1 Temmuz–31 Aralık 2026 dönemi için silahlı koruma ve güvenlik görevlisine **39.635,88 TL**, temizlik hizmetlisi, bulaşıkçı ve aşçı destek pozisyonlarına **33.194,69 TL** aylık brüt sözleşme ücreti yazıyor. İkisi de İçişleri 2023 tabanından HMB yüzdeleriyle hesaplanan ilgili başlangıç tutarlarıyla kuruşuna kadar eşleşiyor. Bu belge Danıştay'ın ilan edilen pozisyonları için güncel doğrudan teyittir. İçişlerinin bütün hizmet basamaklarına ve başka kurumların bordrolarına genellenmez. [Resmî Gazete 24.07.2026, bölüm V, s.5](https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/07/20260724-4-1.pdf#page=5).
+
+### Aile Bakanlığının 2021 cetveli ve 2026 dönemine taşınması
+
+Üç sayfalık Bakanlık cetveli 20 unvanı içeriyor. PDF SHA-256 `7c24604ddf7572a89f73b1251c7a755ad94b50015e33e683d1a3f4051933b464`. Kaynak 01.01.2021 yürürlük tarihini açıkça veriyor. Temmuz 2026 referansları, PDF'de yazan rakama 11 yayımlanmış HMB oranı uygulanıp her adım kuruşa yuvarlanarak hesaplandı. Aşağıdaki sonuçlar 2026 Temmuz **brüt referanslarıdır**. Kaynakla aynı pozisyon/öğrenim/kıdem koşulunun ve kurum tarifesinin devam ettiği varsayılmıştır. [Bakanlığın yayımladığı cetvel](https://www.aile.gov.tr/media/68640/4b-li-sozlesmeli-personel-ucretleri-2021-ocak-04-03-2021.pdf).
+
+| Unvan/öğrenim | 5 yıldan az, Ocak 2021 | 5 yıldan az, Temmuz 2026 | 5–9 yıl | 10–14 yıl | 15–20 yıl | 20 yıldan fazla |
+|---|---:|---:|---:|---:|---:|---:|
+| ASDEP | 5.344,20 | 50.786,29 | 52.885,37 | 54.694,91 | 56.516,50 | 58.736,01 |
+| Büro personeli — en az önlisans | 3.724,44 | 35.393,65 | 36.913,56 | 38.373,21 | 39.881,18 | 41.582,07 |
+| Büro personeli — diğer | 3.653,35 | 34.718,12 | 35.731,33 | 36.744,72 | 38.035,48 | 40.062,15 |
+| Destek personeli | 3.493,41 | 33.198,10 | 33.704,78 | 34.211,41 | 34.718,12 | 35.224,67 |
+| Sosyal çalışmacı, psikolog, çocuk gelişimcisi, fizyoterapist ve diyetisyen | 4.737,43 | 45.020,14 | 45.599,30 | 46.503,91 | 47.818,76 | 49.507,60 |
+| Öğretmen | 4.554,63 | 43.283,05 | 44.947,74 | 46.769,33 | 49.507,60 | 52.246,06 |
+| Hemşire, sağlık memuru ve diğer sağlık personeli — mesleki lise | 4.124,31 | 39.193,54 | 39.555,52 | 40.098,32 | 41.051,28 | 41.992,33 |
+| Hemşire, sağlık memuru ve diğer sağlık personeli — önlisans | 4.519,30 | 42.947,26 | 43.309,25 | 44.153,58 | 45.396,23 | 47.084,95 |
+| Hemşire, sağlık memuru ve diğer sağlık personeli — lisans | 4.737,43 | 45.020,14 | 45.599,30 | 46.503,91 | 47.818,76 | 49.507,60 |
+| Sosyolog ve en az önlisans mezunu çocuk eğiticisi | 3.723,30 | 35.382,87 | 36.905,78 | 38.359,59 | 39.868,62 | 41.568,88 |
+| Çocuk eğiticisi — diğer | 3.652,11 | 34.706,23 | 35.723,99 | 36.737,02 | 38.025,35 | 40.052,41 |
+| Mühendis ve mimar | 6.239,26 | 59.292,20 | 60.634,89 | 61.977,53 | 63.331,59 | 65.015,62 |
+| Avukat | 5.699,28 | 54.160,70 | 55.514,67 | 56.766,33 | 58.108,90 | 59.792,88 |
+
+Mütercim için üç hizmet bandı 2026 Temmuzda sırasıyla **46.947,34, 52.978,05, 55.776,89 TL**. İşaret dili tercümanı için yükseköğrenim **35.977,63 TL**, lise ve dengi **31.841,47 TL**. Din görevlisi **41.063,15 TL**. [Cetvelin 3. sayfası](https://www.aile.gov.tr/media/68640/4b-li-sozlesmeli-personel-ucretleri-2021-ocak-04-03-2021.pdf#page=3).
+
+**ASDEP kararı.** Eski rakamın dönemi doğrudan kesinleşti. 5.344,20 TL, Ocak 2021 ücretidir. Zincirle Temmuz 2026 başlangıç referansı 50.786,29 TL, en yüksek kaynak hizmet basamağı 58.736,01 TL'dir. 2026 Bakanlık alım ilanında ASDEP pozisyonu bulunuyor ancak brüt ücret cetveli yayımlanmamış. Ayrıca 2025'te 4/D ASDEP çalışanlarının belirli şartlarla 4/B pozisyonlarına geçişi düzenlendi. Güncel statü ve brüt sözleşme tutarı bordro veya vize cetveliyle teyit edilene kadar otomatik net hesabı kapalı tutuldu. [2026 alım ilanı](https://www.aile.gov.tr/pgm/duyurular/aile-ve-sosyal-hizmetler-bakanligi-680-sozlesmeli-personel-alim-ilani/) · [2025 geçiş duyurusu](https://www.aile.gov.tr/bingol/duyurular/4-d-asdep-personeli-hakkinda/).
+
+**Büro, mimar ve tekniker.** Bir dış hesaplayıcı 2026 ikinci yarısı Aile Bakanlığı cetvelini kaynak göstererek 35.395,64, 59.286,98 ve 44.719,99 TL yayımlıyor. Üçü de İçişleri 2023 projeksiyonuyla örtüşüyor. Sayfadaki bağlantılar güncel Aile ücret cetvelinin kendisine ulaşmıyor. Bu karşılaştırma destekleyici veri olarak ayrı tutuldu. [Büro](https://saffetcelik.com.tr/blog/buro-personeli-4b-maasi-2026) · [Mimar](https://saffetcelik.com.tr/blog/mimar-4b-maasi-2026) · [Tekniker](https://saffetcelik.com.tr/blog/tekniker-4b-maasi-2026).
+
+**Gümrük muhafaza.** Ticaret Bakanlığının ilanı ve 2026 uygulama duyurusu, kadronun 657/4-B statüsünde alımını doğruluyor. Açılan ilanlar 2026 aylık brüt sözleşme ücretini vermiyor. Mevcut 4.558,69 TL için güncel dayanak bulunmadı, otomatik sonuç kapalı. [Ticaret Bakanlığı ilanı](https://personel.ticaret.gov.tr/duyurular/sozlesmeli-personel-alim-ilani) · [2026 Bakanlık duyurusu](https://egitim.ticaret.gov.tr/haberler/sozlesmeli-muhafaza-memuru-oryantasyon-egitimi-basladi-2026-4-grup).
+
+**Bilişim.** Adalet Bakanlığının güncel 375 ek 6 ilanı grup bazlı ücret tavanının hesaplanabildiğini, kurumun bu sınıra kadar ödeme yapabileceğini açıkça gösteriyor. İlanda belirtilen tavan, imzalanacak aylık sözleşme tutarını belirlemiyor. Genel 4/B robotu 147.979,56 TL'yi otomatik önermiyor. [Adalet Bakanlığının Aralık 2026 ilanı](https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516).
+
+Güncel doğrudan teyit için istenecek belge, kurum ve ücret dönemi belli 4/B pozisyon ücret cetveli veya kimlik bilgileri kapatılmış KBS bordrosu/sözleşmesidir. Sözleşme ücreti satırına ek olarak unvan, kurum, öğrenim, aynı unvanda hizmet bandı ve dönem görülmelidir. Bu bilgiler gelene kadar tablodaki tarihsel projeksiyonlar ve aynı dönemdeki ilan tutarları ayrı statüde tutulur.
+
+## 8. Robot içindeki 4/B ücret arşivi
+
+Arşiv, 2019, 2021, 2022, 2023, 2024 ve 2026 dönemlerinden sekiz kurumun 188 yayımlanmış brüt ücret kaydını unvan ve yıl filtresiyle sunar. Temmuz 2023 İçişleri Ek-3 verisindeki 72 kademe aynen kullanılır. Kalan 116 kayıt kurum cetvellerinden ve alım ilanlarından alınmıştır. Kaynağın aslına ulaşılamadığında ilgili kurum ilanının arşiv kopyası açıkça belirtilir. Hitit ilanlarındaki daha düşük sözleşme yapabilme koşulu cetvelle birlikte görünür.
+
+Temmuz 2026 referansı yalnızca bilinen HMB artış zincirinin kapsadığı eski ücretler için hesaplanır. Eski tutar ücret girdisine otomatik yazılmaz. 2019 Sayıştay tutarları özgün değerleriyle gösterilir. 2020 ve 2025 için bu pakete alınacak 4/B kurum ücreti doğrulanamadı. 375 sayılı KHK ek 6 bilişim tavanları, bireysel 4/B sözleşme ücreti olarak arşive eklenmedi.
+
+Zabıt kâtibi için Ekim 2026 KBS bordrosundaki **34.718,60 TL** brüt ücret girdisinde kullanılır. Kullanıcının isteğiyle bu seçeneğin açıklaması ve karşılaştırma bağlantısı formdan ve ilgili unvan sayfasındaki kaynak kartından çıkarıldı. Bordro görseli ve kişisel bilgiler sisteme aktarılmadı.
