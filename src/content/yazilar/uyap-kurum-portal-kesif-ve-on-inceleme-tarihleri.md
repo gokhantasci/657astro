@@ -7,6 +7,7 @@ odakAnahtar: "UYAP Kurum Portal keşif ve ön inceleme"
 hedefAnahtarlar: ["UYAP Kurum Portal keşif ve ön inceleme", "UYAP duruşma sorgula", "ön inceleme tarihi sorgulama"]
 etiketler: ["uyap", "kurum portal", "keşif", "ön inceleme", "adalet bakanlığı"]
 kaynak: "https://uyap.gov.tr/kesif-ve-on-inceleme-tarihleri-artik-uyap-kurum-portal-da"
+kurumDuyuruAdresleri: ["https://x.com/abbilgiislem/status/2133897279203393715"]
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "657.com.tr adalet haberleri için kullanılan temsili kapak görseli"
 ---

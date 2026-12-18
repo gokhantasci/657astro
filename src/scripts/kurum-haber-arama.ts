@@ -28,8 +28,10 @@ if (kok) {
       sonucEl.replaceChildren(...uygun.slice(0, 100).map(k => {
         const li = document.createElement('li');
         const a = document.createElement('a');
-        a.href = k[3]; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        if (k[0].startsWith('X · ')) {
+        const dahili = k[3].startsWith('/') && !k[3].startsWith('//');
+        a.href = dahili ? yerelYol(k[3]) : k[3];
+        if (!dahili) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        if (!dahili && k[0].startsWith('X · ')) {
           a.setAttribute('interestfor', 'tweet-onizleme');
           a.setAttribute('aria-describedby', 'tweet-onizleme');
           a.dataset.tweetKart = '';

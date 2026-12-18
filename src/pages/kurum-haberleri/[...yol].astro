@@ -3,14 +3,16 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import TweetOnizleme from '../../components/TweetOnizleme.astro';
 import { haberArsivleri, haberArsivYolu, haberKaynaklari, xKaynagiMi } from '../../lib/kurum-haberleri';
+import { kurumHaberiYazilari } from '../../lib/kurum-haberi-yazilari';
 import { kaynakSinifi } from '../../lib/personel-etiket';
 import { gun, tarihSaat } from '../../lib/bicim';
 import akis from '../../data/haber-akisi.json';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const yaziyiBul = await kurumHaberiYazilari();
   return haberArsivleri.map((a) => ({
     params: { yol: a.path.slice('/kurum-haberleri/'.length).replace(/\/$/, '') || undefined },
-    props: { a },
+    props: { a: { ...a, haberler: a.haberler.map(h => ({ ...h, yazi: yaziyiBul(h.url) })) } },
   }));
 }
 
@@ -28,8 +30,8 @@ const jsonLd = [
       itemListElement: a.haberler.map((h, i) => ({
         '@type': 'ListItem',
         position: (a.sayfa - 1) * 30 + i + 1,
-        name: h.title,
-        url: h.url,
+        name: h.yazi?.title ?? h.title,
+        url: new URL(h.yazi?.url ?? h.url, Astro.site).href,
       })),
     },
   },
@@ -58,7 +60,7 @@ const jsonLd = [
       <div class="portal-sayfa-basligi__satir">
         <div class="dir__head">
           <h1>{baslik}</h1>
-          <p>Başlığı seçerek duyurunun yayımlandığı resmî kuruma ulaşın.</p>
+          <p>Başlığa tıklayarak 657’deki haberi veya kurumun resmî duyurusunu açın.</p>
         </div>
         <div class="portal-sayfa-basligi__eylem">
           <span class="chip num">{a.adet.toLocaleString('tr-TR')} haber</span>
@@ -106,13 +108,13 @@ const jsonLd = [
       </div>
       <ul class="haber-liste">
         {a.haberler.map((h) => {
-          const tw = xKaynagiMi(h.source);
+          const tw = !h.yazi && xKaynagiMi(h.source);
           return (
             <li>
               <a
-                href={h.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={h.yazi?.url ?? h.url}
+                target={h.yazi ? undefined : "_blank"}
+                rel={h.yazi ? undefined : "noopener noreferrer"}
                 {...(tw ? {
                   interestfor: 'tweet-onizleme',
                   'aria-describedby': 'tweet-onizleme',
@@ -133,8 +135,8 @@ const jsonLd = [
                     <span class="haber-satir__tag">{t}</span>
                   ))}
                 </span>
-                <span class="haber-satir__baslik">{h.title}</span>
-                <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>
+                <span class="haber-satir__baslik">{h.yazi?.title ?? h.title}</span>
+                {!h.yazi && <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>}
               </a>
             </li>
           );
