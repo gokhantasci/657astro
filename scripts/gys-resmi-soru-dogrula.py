@@ -39,7 +39,10 @@ def order_key(stem, options):
 
 
 def read_book(path):
-    raw = path.read_bytes()
+    return read_book_bytes(path.read_bytes())
+
+
+def read_book_bytes(raw):
     questions = {}
     answers = {}
     with pymupdf.open(stream=raw, filetype='pdf') as document:
