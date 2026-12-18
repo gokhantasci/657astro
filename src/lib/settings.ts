@@ -61,7 +61,8 @@ export const ayarlarSchema = z.object({
     // Siteyi geliştiren kuruluş: alt bilgide bağlantı ve WebSite.creator olarak yayımlanır.
     gelistirici: z.object({ ad: z.string().min(1), url: z.url() }),
     // Kurucu ve sitenin yazarı: Organization.founder ve araç sayfalarında yazar.
-    kurucu: z.object({ ad: z.string().min(1), imza: z.string().min(1), yol: z.string().startsWith('/') }),
+    kurucu: z.object({ ad: z.string().min(1), imza: z.string().min(1).optional(), yol: z.string().startsWith('/') })
+      .transform((kurucu) => ({ ...kurucu, imza: kurucu.imza ?? kurucu.ad })),
     aciklama: z.string().min(40),
     // GTM tanımlıysa GA4 etiketi canlıdaki gibi konteynerden yüklenir; ga4 yalnızca GTM yoksa doğrudan kullanılır.
     analitik: z.object({gtm: z.string().regex(/^GTM-[A-Z0-9]+$/).optional(), ga4: z.string().regex(/^G-[A-Z0-9]+$/).optional(),
