@@ -17,6 +17,10 @@ export async function getStaticPaths() {
 }
 
 const { a } = Astro.props;
+const kaynakSonuclari = akis.kaynaklar.filter((kaynak) =>
+  !a.kaynak || (xKaynagiMi(a.kaynak) ? xKaynagiMi(kaynak.kaynak) : kaynak.kaynak === a.kaynak),
+);
+const basariliKaynak = kaynakSonuclari.filter((kaynak) => kaynak.basarili).length;
 const baslik = a.kaynak ? `${a.kaynak} haberleri ve duyuruları` : 'Kurum haberleri ve duyuruları';
 const jsonLd = [
   {
@@ -159,8 +163,13 @@ const jsonLd = [
           </a>
         )}
       </nav>
-      <p class="haber-kontrol-not">
-        Son kaynak kontrolü: {tarihSaat(akis.kontrolTarihi)}. Erişim hatasında önceki kayıtlar korunur.
+      <p class="haber-kontrol-not" data-haber-tarama={akis.kontrolTarihi}>
+        Son kaynak kontrolü: {tarihSaat(akis.kontrolTarihi)}.
+        {kaynakSonuclari.length > 0
+          ? ` ${kaynakSonuclari.length} kaynağın ${basariliKaynak} tanesi başarıyla tarandı.`
+          : ' Bu bölüm için tarama sonucu kaydedilmemiş.'}
+        {basariliKaynak < kaynakSonuclari.length && ' Başarısız taranan kaynakların önceki kayıtları gösteriliyor.'}
+        <span data-haber-tarama-gecikme hidden> Bu sayfadaki tarama iki saatten eski.</span>
       </p>
     </div>
   </div>

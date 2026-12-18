@@ -3,6 +3,15 @@ import { gun } from '../lib/bicim';
 import { yerelYol } from '../lib/site-yolu';
 
 type Kayit = [kaynak: string, tarih: string, baslik: string, url: string, kurum: string, etiketler: string[], personel: 0 | 1];
+const tarama = document.querySelector<HTMLElement>('[data-haber-tarama]');
+const gecikme = tarama?.querySelector<HTMLElement>('[data-haber-tarama-gecikme]');
+if (tarama && gecikme) {
+  const zaman = Date.parse(tarama.dataset.haberTarama ?? '');
+  const guncelle = () => { gecikme.hidden = !(Number.isFinite(zaman) && Date.now() - zaman > 2 * 60 * 60 * 1000); };
+  guncelle();
+  window.setInterval(guncelle, 60_000);
+}
+
 const kok = document.querySelector<HTMLElement>('[data-haber-arama]');
 if (kok) {
   const girdi = kok.querySelector<HTMLInputElement>('input')!;

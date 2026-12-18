@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import haberlerVeri from '../src/data/haberler.json' with { type: 'json' };
+import sonTarama from '../src/data/haber-akisi.json' with { type: 'json' };
 
 type Haber={source:string;date:string;title:string;url:string;institution?:string};
 const akis=(sira=0)=>({kontrolTarihi:new Date(Date.now()+60000+sira*1000).toISOString(),kaynaklar:[{basarili:true}],haberler:Array.from({length:8},(_,i):Haber=>({source:i<5?'Bakanlık':'PGM',date:'2026-11-05',title:`Güncel kurum haberi ${sira}-${i}`,url:`https://adalet.gov.tr/haber-${sira}-${i}`}))});
@@ -25,6 +26,29 @@ test('yenile düğmesi yeni haberleri alır ve güvenilmeyen bağlantıları gö
  await page.locator('[data-news-yenile]').click();
  await expect(page.locator('.news')).toContainText('Güncel kurum haberi 1-0');
  await expect(page.locator('.news')).not.toContainText('Güvenilmeyen haber');
+});
+
+test('kurum haberlerinde eski tarama uyarısı iki saat eşiğinde açılır', async ({ page }) => {
+  const zaman = Date.parse(sonTarama.kontrolTarihi);
+  await page.clock.install({ time: new Date(zaman + 119 * 60_000) });
+  await page.goto('/kurum-haberleri/');
+  const gecikme = page.locator('[data-haber-tarama-gecikme]');
+  await expect(gecikme).toBeAttached();
+  await expect(gecikme).toBeHidden();
+  await page.clock.fastForward(121_000);
+  await expect(gecikme).toBeVisible();
+  await expect(page.locator('.haber-liste').first()).toBeVisible();
+});
+
+test('statik kurum haberleri taramanın gerçek kaynak sayısını gösterir', async ({ request }) => {
+  const response = await request.get('/kurum-haberleri/');
+  expect(response.ok()).toBe(true);
+  const basarili = sonTarama.kaynaklar.filter(kaynak => kaynak.basarili).length;
+  const html = await response.text();
+  expect(html).toContain(`${sonTarama.kaynaklar.length} kaynağın ${basarili} tanesi başarıyla tarandı.`);
+  if (basarili < sonTarama.kaynaklar.length) {
+    expect(html).toContain('Başarısız taranan kaynakların önceki kayıtları gösteriliyor.');
+  }
 });
 
 test('akışa erişilemezse mevcut haberler silinmez',async({page})=>{
