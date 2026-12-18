@@ -1,12 +1,13 @@
 import { unvanEkGostergesi, emekliOzelHizmetOrani, type MaasKatsayilari, type MaasParametreleri, type DereceSatiri, type Satir } from './memur-maas';
 import {aylikVergi,vergiIstisnasi,yuvarla} from './vergi';
+import {sozlesmeliUcretiDonemeTasi} from './sozlesmeli-tarife';
 export type DigerParametreler=MaasParametreleri & {
  sozlesmeli_sendika_ikramiye_gosterge:number;sozlesmeli_emekli_kesenek_oran:number;sozlesmeli_gss_oran:number;sozlesmeli_sgk_tavan_kat:number;sozlesmeli_ek_taban_gosterge:number;gorev_yeri_istanbul_oran:number;gorev_yeri_buyuksehir_oran:number;gorev_yeri_diger_oran:number;
  emekli_yolluk_tazminat_gosterge:number;emekli_ek_odeme_oran:number;emekli_ek_7456_oran:number;
 };
 const r2=(n:number)=>Number(n.toFixed(2));
 export interface SozlesmeliGirdi { ucret:number;ekOdemeOran:number;esCalismiyor:boolean;sendika:boolean;kucuk:number;buyuk:number;engelliKucuk:number;engelliBuyuk:number;ay?:number;istisnaBaslangicAyi?:number;oncekiMatrah?:number;kullanilanGv?:number;kullanilanDv?:number;besOran?:number;ilksan?:0|1|2;engellilikDerecesi?:number;digerKesinti?:number;
- /** Adalet Bakanlığı büro kadrosu: ek taban aylığı (gösterge) ve görev yerine göre ek ödeme artışı (puan). */
+ /** Hakem Kurulu 2025/1 madde 66 ek taban aylığı (gösterge) ve görev yerine göre ek ödeme artışı (puan). */
  ekTabanGosterge?:number;ekOdemeArtis?:number; }
 export function sozlesmeliMaas(g:SozlesmeliGirdi,k:MaasKatsayilari,p:DigerParametreler){
  if([g.ucret,g.ekOdemeOran,g.besOran??0,g.digerKesinti??0].some(n=>!Number.isFinite(n)||n<0)||(g.besOran??0)>100)throw new Error('Ücret, oran ve kesintileri kontrol edin.');
@@ -48,7 +49,7 @@ export function sozlesmeliOncekiMatrah(g:SozlesmeliGirdi,baslangicAy:number,k:Ma
  for(let ay=baslangicAy;ay<son;ay++){
   const onceki=aylar.find(a=>a.ay===ay)?.k;
   if(!onceki)throw new Error('Önceki ayların katsayıları eksik. Önceki kümülatif matrahı bordronuzdan elle girin.');
-  const r=sozlesmeliMaas({...g,ay,ucret:r2(g.ucret*onceki.aylik/k.aylik),oncekiMatrah:matrah},onceki,p);
+  const r=sozlesmeliMaas({...g,ay,ucret:sozlesmeliUcretiDonemeTasi(g.ucret,k.aylik,onceki.aylik),oncekiMatrah:matrah},onceki,p);
   matrah=r2(matrah+r.vergiMatrahi);
  }
  return matrah;

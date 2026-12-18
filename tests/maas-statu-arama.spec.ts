@@ -2,10 +2,11 @@ import {test,expect} from '@playwright/test';
 import {sozlesmeliYazilari,emekliYazilari,sozlesmeliOrnekleri,emekliOrnekleri,statuBaglantilari,statuYili} from '../src/lib/maas-statu-yayin';
 import raw from '../src/data/sozlesmeli-unvanlar.json' with {type:'json'};
 import {unvanlar} from '../src/lib/maas-yazilari';
+import {sozlesmeliKurumVaryantlari} from '../src/lib/sozlesmeli-kaynak';
 
 test('bütün cetvel unvanları üretilir; kaynakta olmayan sözleşmeli tutar doldurulmaz',()=>{
  expect(sozlesmeliYazilari).toHaveLength(raw.unvanlar.length);expect(emekliYazilari).toHaveLength(unvanlar.length);
- for(const u of raw.unvanlar){const r=sozlesmeliOrnekleri(u.id);expect(r).toHaveLength(u.varyantlar.length);for(const [i,v]of r.entries())for(const o of v.ornekler){expect(Boolean(o.sonuc)).toBe(Boolean(u.varyantlar[i].yillar[o.hizmetYili]));if(o.sonuc)expect(Number.isFinite(o.sonuc.net)).toBe(true);}}
+ for(const u of sozlesmeliKurumVaryantlari(raw.unvanlar)){const r=sozlesmeliOrnekleri(u.id);expect(r).toHaveLength(u.varyantlar.length);for(const [i,v]of r.entries())for(const o of v.ornekler){expect(Boolean(o.sonuc)).toBe(!u.otomatikEngel&&Boolean(u.varyantlar[i].yillar[o.hizmetYili]));if(o.sonuc)expect(Number.isFinite(o.sonuc.net)).toBe(true);}}
  for(const u of unvanlar)for(const o of emekliOrnekleri(u.id)){expect(o.girdi.unvan).toBe(u.kod);expect(o.sonuc.net).toBeGreaterThan(0);}
  expect(statuBaglantilari('Zabıt Katibi').map(x=>x.ad)).toEqual(['Kadrolu','Sözleşmeli','Emekli']);
 });

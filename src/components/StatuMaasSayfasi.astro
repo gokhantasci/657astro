@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import {sozlesmeliOrnekleri,emekliOrnekleri,statuHesapYolu,statuBaglantilari,statuDonemi,sozlesmeliKaynak,type StatuYazisi} from '../lib/maas-statu-yayin';
+import {sozlesmeliOrnekleri,emekliOrnekleri,statuHesapYolu,statuBaglantilari,statuDonemi,type StatuYazisi} from '../lib/maas-statu-yayin';
 import {parametreler} from '../lib/maas-veri';
 import {tl,donemAraligi,gun} from '../lib/bicim';
 interface Props {yazi:StatuYazisi}
@@ -19,10 +19,10 @@ const path=`/${yazi.slug}/`,description=soz?`${yazi.baslik}: öğrenim ve kurum 
     <nav class="maas-statu-nav" aria-label="İstihdam ve emeklilik seçenekleri">{statuBaglantilari(yazi.ad,yazi.yil).map(b=><a href={b.href} aria-current={b.href===path?'page':undefined}>{b.ad}</a>)}</nav>
     {soz?<>
      <h2>Sözleşmeli {yazi.ad.toLocaleLowerCase('tr')} maaş örnekleri</h2>
-     <p>Her öğrenim, kurum veya görev koşulu ayrı gösterilir. Örnekler tam ay, bekâr/çocuksuz ve sendikasız personel içindir; BES, İLKSAN ve diğer kişisel kesintiler yoktur. Ödeme ayı katsayı döneminin ilk ayıdır. Önceki kümülatif vergi matrahı, ocaktan itibaren aynı sözleşmenin sürdüğü ve ücretin katsayıyla değiştiği varsayımıyla hesaplanır.</p>
-     {sozOrnek.map(v=><section><h3>{v.ad}</h3><div class="maas-tablo"><table class="grid grid--sayi"><thead><tr><th scope="col">Hizmet süresi</th><th scope="col">Brüt sözleşme ücreti</th><th scope="col">Net aylık örneği</th></tr></thead><tbody>{v.ornekler.map(o=><tr><th scope="row">{o.hizmetYili} yıl</th><td class="num">{o.girdi?tl(o.girdi.ucret):'Kaynakta yok'}</td><td class="num">{o.sonuc?tl(o.sonuc.net):'Tutar üretilmez'}</td></tr>)}</tbody></table></div><p><a href={statuHesapYolu(yazi,v.id)}>Bu koşulla hesapla</a></p></section>)}
+     <p>Her öğrenim, kurum veya görev koşulu ayrı gösterilir. Örnekler tam ay, bekâr/çocuksuz ve sendikasız personel içindir; BES, İLKSAN ve diğer kişisel kesintiler yoktur. Ödeme ayı katsayı döneminin ilk ayıdır. Önceki kümülatif vergi matrahı, ocaktan itibaren aynı sözleşmenin sürdüğü ve ücretin HMB genelgesindeki oranla değiştiği varsayımıyla hesaplanır.</p>
+     {sozOrnek.map(v=><section><h3>{v.ad||'Genel örnek'}</h3><p>{v.kaynakNotu} <a href={v.kaynakUrl}>Ücret kaynağı</a>.</p><div class="maas-tablo"><table class="grid grid--sayi"><thead><tr><th scope="col">Hizmet süresi</th><th scope="col">Brüt sözleşme ücreti</th><th scope="col">Net aylık örneği</th></tr></thead><tbody>{v.ornekler.map(o=><tr><th scope="row">{o.hizmetYili} yıl</th><td class="num">{o.girdi?tl(o.girdi.ucret):'Kaynakta yok'}</td><td class="num">{o.sonuc?tl(o.sonuc.net):'Tutar üretilmez'}</td></tr>)}</tbody></table></div><p><a href={statuHesapYolu(yazi,v.id)}>Bu koşulla hesapla</a></p></section>)}
      <h2>Tutar neden kişiden kişiye değişir?</h2><p>Sözleşme ücreti ve ek ödeme oranı; unvan, öğrenim/kurum koşulu ve hizmet yılına bağlıdır. Aile yardımları, önceki vergi matrahı ve kişisel kesintiler net aylığı değiştirir. Kişisel sözleşmeniz farklıysa hesaplama aracında ücret ve oranı elle girebilirsiniz. Cetvelde bulunmayan birleşimler için tutar tahmin edilmez.</p>
-     <p>Tutarlar kaynak cetvelin aylık katsayısıyla seçili dönem katsayısının oranına göre güncellenir. Sonuç resmî bordro yerine geçmez.</p>
+     <p>Tutarlar bilinen dönemlerde Hazine ve Maliye Bakanlığının yayımladığı brüt sözleşme ücreti artışlarıyla güncellenir. Sonuç resmî bordro yerine geçmez.</p>
     </>:<>
      <h2>5434 kapsamında emekli aylığı ve ikramiye örnekleri</h2>
      <p>Bu hesap 5434 kapsamındaki standart ödeme unsurları içindir. 5510 kapsamında kişisel prim kazançlarına dayanan aylığı hesaplamaz. Emekli aylığı, çalışırken alınan net maaşın bir yüzdesi olarak üretilmez.</p>

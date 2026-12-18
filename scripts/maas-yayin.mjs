@@ -136,7 +136,7 @@ const sozSatirlar = sozlesmeliYazilari.map((s) => {
 });
 
 const sozBody = [
-  `**${etiket}** katsayılarına göre 657 sayılı Kanun'un 4/B maddesi kapsamındaki **${sozlesmeliYazilari.length} sözleşmeli personel ünvanı** için 0 yıl (en düşük) ve 25 yıl (en yüksek) net maaş örnekleri güncellendi.`,
+  `**${etiket}** katsayılarına göre 657 sayılı Kanun'un 4/B maddesi kapsamındaki **${sozlesmeliYazilari.length} sözleşmeli personel ünvanı** için 0 ve 25 yıl hizmet için kaynaklı net maaş örnekleri güncellendi.`,
   '',
   'Kendi sözleşme ücretiniz, hizmet yılınız ve aile bilgilerinize göre hesap yapmak için [Sözleşmeli Memur Maaş Hesaplama](/sozlesmeli-memur-maas-hesaplama/) aracını kullanabilirsiniz.',
   '',
@@ -144,7 +144,9 @@ const sozBody = [
   '',
   `## ${etiket} 4/B Sözleşmeli Personel Maaşları (${sozlesmeliYazilari.length} Ünvan — Alfabetik)`,
   '',
-  '| Sözleşmeli Ünvan | En Düşük Net (0 Yıl) | En Yüksek Net (25 Yıl) |',
+  'Kurumun gerçek sözleşme ücreti farklı olabilir. Doğrulanamayan ücretlere otomatik net tutar verilmez.',
+  '',
+  '| Sözleşmeli Ünvan | Örnek Net (Alt Değer) | Örnek Net (Üst Değer) |',
   '|---|---:|---:|',
   ...sozSatirlar.map(({ s, minNet, maxNet }) => `| [${s.ad}](/${s.slug}/) | ${tl(minNet)} | ${tl(maxNet)} |`),
   '',
@@ -156,8 +158,8 @@ const sozBody = [
 
 await yaz(
   `${yil}-${donemSlug}-sozlesmeli-personel-maaslari`,
-  `${etiket} 4/B Sözleşmeli Personel Maaşları: ${sozlesmeliYazilari.length} Ünvan En Düşük ve En Yüksek Tablosu`,
-  `${etiket} dönemi katsayılarına göre ${sozlesmeliYazilari.length} adet 4/B sözleşmeli personel ünvanının 0 yıl en düşük ve 25 yıl en yüksek net maaş tablosu.`,
+  `${etiket} 4/B Sözleşmeli Personel Maaşları: ${sozlesmeliYazilari.length} Ünvan Net Maaş Örnekleri`,
+  `${etiket} dönemi katsayılarına göre ${sozlesmeliYazilari.length} adet 4/B sözleşmeli personel ünvanının 0 ve 25 yıl net maaş örnekleri.`,
   sozBody
 );
 

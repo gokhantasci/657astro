@@ -1,3 +1,5 @@
+> 18.12.2026 güncellemesi: Aşağıdaki tarihsel çalışma, [yeni 4/B kaynak denetimi](sozlesmeli-ucret-kaynagi-denetimi-2026-12-18.md) ile güncellendi. 721 gösterge uygun tam zamanlı 4/B personeli için uygulanıyor; bilinen dönemlerde HMB brüt artış yüzdeleri kullanılıyor. Yeni raporda güncel kurum kaynağı, üç şüpheli kayıt ve 239 karşılaştırma kaydı bulunmaktadır.
+
 # Sözleşmeli maaş cetveli
 
 29-10-2026 tarihinde [Memurlar.net 4/B formundaki](https://www.memurlar.net/maas/sozlesmeli/) 58 unvanın 91 öğrenim/kurum/görev koşulu incelendi. Her koşul için 0–25 hizmet yılları ayrı ayrı sorgulandı; 50 yıl sorgusu son basamağın 25 yıl olduğunu doğruladı. Sayfadaki 60 seçim, bu 58 unvana ek olarak önceki silahlı/silahsız güvenlik görevlisi seçimlerinin korunmasından oluşur. Proje Uzmanı eklendi.

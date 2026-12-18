@@ -3,6 +3,7 @@ import {unvanlar,guncelYayin,maasYayinlari,maasHref} from './maas-yazilari';
 import {donem,parametreler,dereceler,maasKatsayilari} from './maas-veri';
 import {unvanEkGostergesi} from './memur-maas';
 import {sozlesmeliTarife} from './sozlesmeli-tarife';
+import {sozlesmeliKurumVaryantlari} from './sozlesmeli-kaynak';
 import {sozlesmeliMaas,sozlesmeliOncekiMatrah,emekliMaas,type EmekliGirdi} from './diger-maas';
 import {normalize} from './normalize';
 import {ayarlar,type Donem} from './settings';
@@ -34,10 +35,10 @@ export function statuBaglantilari(ad:string,yil:number=statuYili){
 }
 export function sozlesmeliOrnekleri(id:string,yil:number=statuYili){
  const d=statuDonemi(yil),k=maasKatsayilari(d,'maas'),ayKatsayilari=yilAyKatsayilari(yil);
- const u=raw.unvanlar.find(u=>u.id===id)!;
- return u.varyantlar.map(v=>({id:v.id,ad:v.ad,ornekler:[0,25].map(hizmetYili=>{
-  if(!v.yillar[hizmetYili])return {hizmetYili,sonuc:null};
-  const g={...sozlesmeliTarife(u,v.id,hizmetYili,k.aylik,raw.aylikKatsayi),...((u as {adalet?:boolean}).adalet?{ekTabanGosterge:parametreler.sozlesmeli_ek_taban_gosterge,ekOdemeArtis:parametreler.gorev_yeri_buyuksehir_oran}:{}),ay:Number(d.baslangic.slice(5,7)),esCalismiyor:false,sendika:false,kucuk:0,buyuk:0,engelliKucuk:0,engelliBuyuk:0,oncekiMatrah:0};
+ const u=sozlesmeliKurumVaryantlari(raw.unvanlar,yil).find(u=>u.id===id)!;
+ return u.varyantlar.filter(v=>!v.kaynakAylik||yil>=2026).map(v=>({id:v.id,ad:v.ad,kaynakNotu:u.otomatikEngel??v.kaynakNotu??'Memurlar.net karşılaştırma örneği; resmî kurum ücreti olarak doğrulanmadı.',kaynakUrl:v.kaynakUrl??raw.kaynak,ornekler:[0,25].map(hizmetYili=>{
+  if(u.otomatikEngel||!v.yillar[hizmetYili])return {hizmetYili,sonuc:null};
+  const g={...sozlesmeliTarife(u,v.id,hizmetYili,k.aylik,raw.aylikKatsayi),...(yil>=2026?{ekTabanGosterge:parametreler.sozlesmeli_ek_taban_gosterge}:{}),...((u as {adalet?:boolean}).adalet?{ekOdemeArtis:parametreler.gorev_yeri_buyuksehir_oran}:{}),ay:Number(d.baslangic.slice(5,7)),esCalismiyor:false,sendika:false,kucuk:0,buyuk:0,engelliKucuk:0,engelliBuyuk:0,oncekiMatrah:0};
   g.oncekiMatrah=sozlesmeliOncekiMatrah(g,1,k,ayKatsayilari,parametreler);
   return {hizmetYili,sonuc:sozlesmeliMaas(g,k,parametreler),girdi:g};
  })}));

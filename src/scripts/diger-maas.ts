@@ -1,6 +1,6 @@
 import {aracSonucu,otomatikHesapla} from './arac-kullanim';
 import { sozlesmeliMaas, sozlesmeliOncekiMatrah, emekliMaas, type SozlesmeliGirdi, type DigerParametreler } from '../lib/diger-maas';
-import {sozlesmeliTarife,type SozlesmeliUnvan} from '../lib/sozlesmeli-tarife';
+import {sozlesmeliTarife,sozlesmeliUcretTavani,type SozlesmeliUnvan} from '../lib/sozlesmeli-tarife';
 import type { MaasKatsayilari, DereceSatiri } from '../lib/memur-maas';
 import { tl, sayiOku, katsayi } from '../lib/bicim';
 import {maasTahmininiGuncelle,maasTahmininiTemizle} from './maas-tahmini';
@@ -21,13 +21,20 @@ if(form){
   const artis={istanbul:d.parametreler.gorev_yeri_istanbul_oran,buyuksehir:d.parametreler.gorev_yeri_buyuksehir_oran,diger:d.parametreler.gorev_yeri_diger_oran}[val('gorevYeri') as 'istanbul'|'buyuksehir'|'diger']??0;
   for(const id of ['ucret','ekOdemeOran'])(field(id) as HTMLInputElement).readOnly=otomatik;
   (field('oncekiMatrah') as HTMLInputElement).readOnly=val('matrahYontemi')==='otomatik';
+  const varyant=unvan().varyantlar.find(v=>v.id===val('varyant'));
+  const kaynak=out('ucret-kaynagi'),link=out('ucret-kaynak-link') as HTMLAnchorElement;
+  kaynak.textContent=otomatik?(unvan().otomatikEngel??varyant?.kaynakNotu??'Memurlar.net karşılaştırma örneği, resmî kurum ücret cetveliyle doğrulanmış değildir.'):'Kurum sözleşmenizdeki güncel brüt ücret ve ek ödeme oranı kullanılır.';
+  link.href=varyant?.kaynakUrl??'https://www.memurlar.net/maas/sozlesmeli/';
+  link.hidden=!otomatik;
   if(otomatik){
    field('ucret').value='';field('ekOdemeOran').value='';
    const t=sozlesmeliTarife(unvan(),val('varyant'),num('hizmetYili'),d.k.aylik,d.kaynakAylik);
    field('ucret').value=String(t.ucret).replace('.',',');field('ekOdemeOran').value=String(t.ekOdemeOran).replace('.',',');
   }
   if(['ucret','ekOdemeOran','oncekiMatrah','kullanilanGv','kullanilanDv','digerKesinti'].some(s=>val(s).trim()===''||!Number.isFinite(num(s))||num(s)<0))throw new Error('Ücret, oran ve kesintiler için sıfır veya pozitif sayı girin.');
-  const g:SozlesmeliGirdi={ucret:num('ucret'),ekOdemeOran:num('ekOdemeOran'),esCalismiyor:val('esCalismiyor')==='1',sendika:val('sendika')==='1',kucuk:num('kucuk'),buyuk:num('buyuk'),engelliKucuk:num('engelliKucuk'),engelliBuyuk:num('engelliBuyuk'),ay:num('ay'),istisnaBaslangicAyi:num('sozlesmeAyi'),oncekiMatrah:num('oncekiMatrah'),kullanilanGv:num('kullanilanGv'),kullanilanDv:num('kullanilanDv'),besOran:num('besOran'),ilksan:num('ilksan') as 0|1|2,engellilikDerecesi:num('engellilikDerecesi'),digerKesinti:num('digerKesinti'),...(adalet?{ekTabanGosterge:d.parametreler.sozlesmeli_ek_taban_gosterge,ekOdemeArtis:artis}:{})};
+  const tavan=sozlesmeliUcretTavani(d.k.aylik);
+  if(num('ucret')<=0||(tavan!==undefined&&num('ucret')>tavan))throw new Error(`Olağan 4/B brüt sözleşme ücreti sıfırdan büyük olmalı${tavan===undefined?'':` ve ${tl(tavan)} tavanını aşmamalıdır`}.`);
+  const g:SozlesmeliGirdi={ucret:num('ucret'),ekOdemeOran:num('ekOdemeOran'),esCalismiyor:val('esCalismiyor')==='1',sendika:val('sendika')==='1',kucuk:num('kucuk'),buyuk:num('buyuk'),engelliKucuk:num('engelliKucuk'),engelliBuyuk:num('engelliBuyuk'),ay:num('ay'),istisnaBaslangicAyi:num('sozlesmeAyi'),oncekiMatrah:num('oncekiMatrah'),kullanilanGv:num('kullanilanGv'),kullanilanDv:num('kullanilanDv'),besOran:num('besOran'),ilksan:num('ilksan') as 0|1|2,engellilikDerecesi:num('engellilikDerecesi'),digerKesinti:num('digerKesinti'),ekTabanGosterge:d.parametreler.sozlesmeli_ek_taban_gosterge,...(adalet?{ekOdemeArtis:artis}:{})};
   if(val('matrahYontemi')==='otomatik'){
    g.oncekiMatrah=sozlesmeliOncekiMatrah(g,num('sozlesmeAyi'),d.k,d.ayKatsayilari,d.parametreler);
    field('oncekiMatrah').value=String(g.oncekiMatrah).replace('.',',');

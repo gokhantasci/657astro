@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test';
 import raw from '../src/data/sozlesmeli-unvanlar.json' with {type:'json'};
 import fixtures from './fixtures/sozlesmeli-maas.json' with {type:'json'};
-import {sozlesmeliTarife} from '../src/lib/sozlesmeli-tarife';
+import {sozlesmeliTarife,sozlesmeliUcretiDonemeTasi} from '../src/lib/sozlesmeli-tarife';
+import {sozlesmeliKurumVaryantlari} from '../src/lib/sozlesmeli-kaynak';
 import {sozlesmeliMaas,sozlesmeliOncekiMatrah} from '../src/lib/diger-maas';
 import {donem,maasKatsayilari,parametreler} from '../src/lib/maas-veri';
 const k=maasKatsayilari(donem,'maas');
@@ -21,7 +22,8 @@ test('bütün sözleşmeli unvan ve alt koşullarının başlangıç cetveli var
  expect(new Set(raw.unvanlar.map(u=>u.kaynakUnvan)).size).toBe(58);
  for(const u of raw.unvanlar)for(const v of u.varyantlar){
   expect(v.yillar).toHaveLength(26);
-  expect(sozlesmeliTarife(u,v.id,0,k.aylik,raw.aylikKatsayi).ucret).toBeGreaterThan(0);
+  if((u as {otomatikEngel?:string}).otomatikEngel)expect(()=>sozlesmeliTarife(u,v.id,0,k.aylik,raw.aylikKatsayi)).toThrow();
+  else expect(sozlesmeliTarife(u,v.id,0,k.aylik,raw.aylikKatsayi).ucret).toBeGreaterThan(0);
  }
  const u=raw.unvanlar.find(u=>u.id==='2')!;
  expect(()=>sozlesmeliTarife(u,u.varyantlar[0].id,10,k.aylik,raw.aylikKatsayi)).toThrow('kaynakta ücret bulunamadı');
@@ -55,8 +57,33 @@ test('unvan, öğrenim, hizmet yılı, elle ücret ve sıfırlama',async({page})
  await page.locator('#ucretYontemi').selectOption('otomatik');await expect(page.locator('[data-d-hata]')).toBeHidden();
  await page.getByRole('button',{name:'Sıfırla',exact:true}).click();
  await expect(page.locator('#unvan')).toHaveValue('58');await expect(page.locator('#varyant')).toHaveValue('1');await expect(page.locator('#ucret')).toHaveValue('34718,6');
- for(const u of raw.unvanlar){await page.locator('#unvan').selectOption(u.id);await expect(page.locator('[data-d-hata]')).toBeHidden();}
+ for(const u of raw.unvanlar){await page.locator('#unvan').selectOption(u.id);if((u as {otomatikEngel?:string}).otomatikEngel){await expect(page.locator('[data-d-hata]')).toBeVisible();await expect(page.locator('[data-d-net]')).toHaveText('—');}else await expect(page.locator('[data-d-hata]')).toBeHidden();}
  await page.locator('#unvan').selectOption('2');await page.locator('#hizmetYili').fill('10');await expect(page.locator('[data-d-net]')).toHaveText('—');
  await expect(page.locator('#ucret')).toHaveValue('');
  await page.locator('#ucretYontemi').selectOption('elle');await page.locator('#ucret').fill('50000');await page.locator('#ekOdemeOran').fill('20');await expect(page.locator('[data-d-hata]')).toBeHidden();
+});
+
+test('HMB oranları ve resmî İçişleri Ek-3 kaynakları',()=>{
+ expect(sozlesmeliUcretiDonemeTasi(30000,1.170211,1.575512)).toBe(40390.42);
+ const unvanlar=sozlesmeliKurumVaryantlari(raw.unvanlar);
+ expect(unvanlar.flatMap(u=>u.varyantlar.filter(v=>v.id.startsWith('icisleri-')))).toHaveLength(15);
+ const guvenlik=unvanlar.find(u=>u.id==='60')!;
+ expect(sozlesmeliTarife(guvenlik,'0',0,k.aylik,raw.aylikKatsayi).ekOdemeOran).toBe(91);
+ expect(sozlesmeliTarife(guvenlik,'1',0,k.aylik,raw.aylikKatsayi).ekOdemeOran).toBe(83);
+ const katip=unvanlar.find(u=>u.id==='58')!;
+ expect(sozlesmeliTarife(katip,'1',0,k.aylik,raw.aylikKatsayi).ucret).toBe(34718.60);
+ expect(sozlesmeliTarife(katip,'memurlar-lisans',0,k.aylik,raw.aylikKatsayi).ucret).toBe(30697.90);
+ const m=unvanlar.find(u=>u.id==='36')!;
+ expect(sozlesmeliTarife(m,'icisleri-standart',0,k.aylik,raw.aylikKatsayi).ucret).toBeCloseTo(59286.98,2);
+ expect(sozlesmeliTarife(m,'icisleri-standart',20,k.aylik,raw.aylikKatsayi).ucret).toBeLessThan(sozlesmeliTarife(m,'icisleri-standart',21,k.aylik,raw.aylikKatsayi).ucret);
+});
+test('kurum seçimi, kaynak linki, 721 ödeme ve tavan',async({page})=>{
+ await page.goto('/sozlesmeli-memur-maas-hesaplama/');await page.evaluate(()=>document.querySelectorAll('details.maas-bolum').forEach(d=>{d.open=true;}));
+ await page.locator('#unvan').selectOption('36');await page.locator('#varyant').selectOption('icisleri-standart');
+ await expect(page.locator('[data-d-ucret-kaynagi]')).toContainText('İçişleri Ek-3');
+ await expect(page.locator('[data-d-ucret-kaynak-link]')).toHaveAttribute('href',/icisleri.gov.tr/);
+ await expect(page.locator('[data-d-satirlar]')).toContainText('721 gösterge');
+ await page.locator('#unvan').selectOption('22');await expect(page.locator('[data-d-net]')).toHaveText('—');
+ await page.locator('#ucretYontemi').selectOption('elle');await page.locator('#ucret').fill('80000');await page.locator('#ekOdemeOran').fill('70');await expect(page.locator('[data-d-hata]')).toContainText('tavanını aşmamalıdır');
+ await page.locator('#ucret').fill('40000');await expect(page.locator('[data-d-hata]')).toBeHidden();
 });

@@ -1,0 +1,118 @@
+# 657/4-B sözleşme ücreti kaynak denetimi — 18 Aralık 2026
+
+## 1. Hukuki çerçeve ve doğru ücret kavramı
+
+657 sayılı Kanun m.4/B ve 7/15754 sayılı Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar m.3 uyarınca ücretin belirlenmesinde pozisyon unvanı, unvana ilişkin öğrenim ve kamu kurum/kuruluşlarındaki aynı kadro veya pozisyon unvanında geçen hizmet süresi dikkate alınır. Pilotlar için mevzuatta ayrıca özel sektör hizmeti istisnası bulunur. Bir kişinin tüm SGK hizmet süresi kendiliğinden bu ücret kıdemi değildir. Ücret, kurumun yetkili makamınca sözleşmede ve vize edilmiş pozisyon çerçevesinde belirlenir. Kurumlar arası aynı unvan tutarının birebir eşit olacağını gösteren kapsayıcı güncel açık brüt ücret cetveli bulunamadı.
+
+HMB genelgesi sözleşme taban/tavanlarını ve mevcut brüt sözleşme ücret artışını ilan eder. 2012/2665 sayılı Karar ekindeki unvan, öğrenim ve hizmet basamakları ise ek ödeme yüzdesini belirler. HMB'nin KBS referans tablosu XIV ek ödeme oranları için merkezden güncellenir; kişi bazındaki sözleşme ücretleri ve mutemet onayı KBS'de yürür. HMB 2026 uygulama kılavuzu A.2.4, A.2.5 ve A.5 bunu doğrular. Kurumun bordrosu/sözleşmesi veya vize edilmiş gerçek ücret yetkisi dışında bir genel unvan örneğinin kesin ücret olarak sunulması doğru değildir.
+
+KİT 399 sayılı KHK II sayılı cetvel, belediye 5393 m.49, 375 sayılı KHK ek 6 bilişim, kısmi zamanlı ve proje süreli istihdam ayrı ücret rejimleridir. 2026 ikinci yarı 399 KHK tavanı 86.231,60 TL; olağan 4/B aylık brüt ücret tavanı 76.873,55 TL. 375 ek 6 kapsamındaki kamu bilişim ilanlarında olağan 4/B tavanının katları uygulanabilmektedir; genel robot bunu varsaymamalıdır. Belediye net ücret genelgeleri olağan 4/B brüt tarifesi için kaynak değildir.
+
+- [Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.715754.htm), madde 3 ve ek 8.
+- [2012/2665 ek ödeme kararı ve cetveli](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=20122665&MevzuatTertip=5&MevzuatTur=21).
+- [2026 KBS yeni yıl işlemleri kılavuzu](https://ms.hmb.gov.tr/uploads/sites/3/2026/01/2026-Yeni-Yil-Islemleri-Uygulama-Kilavuzu-bf4b1bdbe3281e96.pdf), sayfa 6–7 ve 10.
+- [2026 Adalet Bakanlığı bilişim personeli ilanı](https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516).
+- [5393 sayılı Belediye Kanunu m.49](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=5393&MevzuatTertip=5&MevzuatTur=1).
+- [399 sayılı KHK](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=399&MevzuatTertip=5&MevzuatTur=4).
+
+## 2. Dönemsel artış zinciri
+
+| Başlangıç | Aylık katsayı | Brüt sözleşme ücret artışı |
+|---|---:|---:|
+| Temmuz 2023 | 0,509796 | Kaynak dönemi |
+| Ocak 2024 | 0,760871 | %49,25 |
+| Temmuz 2024 | 0,907796 | %19,31 |
+| Ocak 2025 | 1,012556 | %11,54 |
+| Temmuz 2025 | 1,170211 | %15,57 |
+| Ocak 2026 | 1,387871 | %18,60 |
+| Temmuz 2026 | 1,575512 | %13,52 |
+
+Oranlar bir önceki dönemin brüt ücretine bileşik uygulanır; her dönemde kuruşa yuvarlanır. Örneğin Aralık 2025 brüt 30.000 TL, Ocak 2026'da 35.580 TL, Temmuz 2026'da 40.390,42 TL. Yıllık toplam artış %34,63472. 2023 Temmuzdan 2026 Temmuza yaklaşık 3,0904663 kat. HMB yüzdeleri yayımlanmış dönemlerde hesapta doğrudan kullanılır. Varsayımsal gelecek dönemlerde katsayı değişimine göre öngörü yapılabilir. Kaynak tutarı dönem içinde değişmişse gerçek tutar önceliklidir.
+
+- [2024 Ocak HMB genelgesi](https://www.hmb.gov.tr/duyuru/2024-yili-ocak-ayina-ait-mali-ve-sosyal-haklara-iliskin-genelge)
+- [2024 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2024/07/2024-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge.pdf)
+- [2025 Ocak HMB genelgesi](https://ms.hmb.gov.tr/uploads/2025/01/2025-Yili-Ocak-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge.pdf)
+- [2025 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/2025/07/2025-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-99bbb75c96c50568.pdf)
+- [2026 Ocak HMB genelgesi](https://ms.hmb.gov.tr/uploads/2026/01/2026-Yili-Ocak-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-f65182d63c880a4c.pdf)
+- [2026 Temmuz HMB genelgesi](https://ms.hmb.gov.tr/uploads/sites/23/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-8c09eafa597c3878.pdf), 1. madde ç, d ve e.
+
+## 3. Resmî kurum cetveli
+
+[İçişleri Bakanlığı 2024 personel alım ilanı Ek-3](https://www.icisleri.gov.tr/kurumlar/Merkez/Haberler/2024/01-02-03/Sozlesmeli-Personel-Alimi-2024.pdf#page=4), 2023 Temmuz tarihli brüt ücretleri 11 pozisyon grubunda açıkça yayımlamıştır. 15 öğrenim/görev/dil varyantındaki 72 bedel (`src/data/sozlesmeli-icisleri-ek3-2023.json`) orijinal döneminde saklanır ve HMB oranlarıyla ileri taşınır. Aşağıdaki yeni başlayan örnekleri 2026 Temmuz projeksiyonudur; yeni bir 2026 İçişleri vize cetveli bulunmuş anlamına gelmez.
+
+| Unvan ve koşul | Temmuz 2023, TL | Temmuz 2026, TL |
+|---|---:|---:|
+| Büro en az önlisans | 11.453,17 | 35.395,64 |
+| Büro diğer | 11.234,14 | 34.718,73 |
+| Mühendis | 19.183,83 | 59.286,98 |
+| Avukat | 17.526,59 | 54.165,34 |
+| Teknisyen | 12.034,99 | 37.193,73 |
+| Destek personeli | 10.741,00 | 33.194,69 |
+| Tekniker | 14.470,30 | 44.719,99 |
+| Mimar | 19.183,83 | 59.286,98 |
+| Arşiv uzmanı | 11.452,83 | 35.394,61 |
+| Koruma/güvenlik | 12.825,21 | 39.635,88 |
+| Çağrı, önlisans | 11.452,26 | 35.392,83 |
+| Çağrı, diğer | 11.234,41 | 34.719,57 |
+| Programcı A/B | 14.050,73 | 43.423,30 |
+| Programcı C | 13.350,08 | 41.257,97 |
+| Programcı D | 12.999,78 | 40.175,38 |
+
+Hizmet bantlarında ortak başlangıç yılını yeni banda dahil ettik; son basamak kaynaktaki “20 yıldan fazla” veya programcıda “5 yıldan fazla” ifadesine göre 21/6 tam yılda başlar. Sınırdaki kesin kurum uygulaması mutemetçe teyit edilmelidir. Ücret ve ek ödeme kıdem bantları farklıdır.
+
+## 4. Diğer bağımsız hesaplayıcılar
+
+### Memurlar.net
+
+18.12.2026 sorguları, Aralık ayı, bekâr/çocuksuz, BES ve sendika yok, yeni matrah senaryosu. 58 kaynak unvanın 91 koşulu için 239 örnek sorgu. Her yanıtın koşul adı doğrulandı (ISO-8859-9 kodlaması ve boşluk normalizasyonu), SHA-256 kaydı oluşturuldu. Mevcut 29.10.2026 veri tablosuyla **218 birebir**, **5 farklı**, **16 kaynakta hesap sonucu yok**. 5 farkın tamamı aynı Adalet önlisans/lisans zabıt katibi koşulundan geliyor: yerel KBS örneği 34.718,60 TL, Memurlar.net 30.697,90 TL (0, 5, 10, 20, 25 yıl). 4.020,70 TL fark bir kurum bordrosuyla gözlemlenmiş tutar farkıdır. İki örnek ayrı tutuldu; kurum taban cetveli elde edilmediğinden KBS tutarı tüm kıdemlerde sabit bir senaryo olarak etiketlendi. Kaynak ayağı bulunamayan satırlar tamamlanmış sayılmaz.
+
+Kaynak örnekleri, İçişleri projeksiyonu ve İsim/öğrenim koşulu farkının etkisi:
+
+| Unvan | Memurlar.net kaynak, TL | İçişleri projeksiyonu, TL |
+|---|---:|---:|
+| Mühendis | 59.632,71 | 59.286,98 |
+| Büro yükseköğrenim | 35.596,63 | 35.395,64 |
+| Teknisyen | 35.805,08 | 37.193,73 |
+| Destek | 31.956,57 | 33.194,69 |
+| Tekniker | 43.041,63 | 44.719,99 |
+| Arşiv uzmanı | 34.072,10 | 35.394,61 |
+| Silahlı güvenlik | 39.803,44 | 39.635,88 |
+| Çağrı yükseköğrenim | 33.115,15 | 35.392,83 |
+| Programcı A/B | 41.738,06 | 43.423,30 |
+
+[Memurlar.net 4/B aracı](https://www.memurlar.net/maas/sozlesmeli/) ve [mühendis](https://www.memurlar.net/maas/sozlesmeli/muhendis/), [büro](https://www.memurlar.net/maas/sozlesmeli/buro-personeli/), [zabıt katibi](https://www.memurlar.net/maas/sozlesmeli/zabit-katibi/) sayfaları. Bu veri eşleşmesi kurumsal resmî ücret teyidi sayılmaz. 239 kaydın denetim makbuzu `sozlesmeli-ucret-karsilastirma-2026-12-18.json`, ham JSONL SHA-256 `C65480A2B58F82EE10CDB918A6E942BD8B485108E9A7FAC28DC2BA8D058FAD2F`.
+
+### ÖzkanSoft 4B MAHEP
+
+[4B MAHEP v0.3a](https://www.ozkansoft.com/4bmahep.php) doğrudan brüt sözleşme ücretini ister ve unvan tablosu sunmaz. 2026 Temmuz-Aralık, Aralık ödeme başlangıcı, bekâr ve kişisel kesinti yok, 15% gelir vergisi seçiminde üç gerçek hesap yapıldı. Girdi değiştirildiğinde 9.728,79 TL ek ödeme (65 puan) sabit kaldı. Arayüzde ek ödeme oranını değiştiren bir alan görülmedi. 721 gösterge ayrı satır olarak görünmedi. Bu nedenle bu üç hesap genel unvan maaşlarıyla birebir karşılaştırılamaz; brüt ücret prim/vergisi ve 375 ek 40 kalemi için kıyas olarak kullanıldı.
+
+| Girdi brüt, TL | SGK kişi, TL | GV matrahı, TL | 375 ek 40, TL | MAHEP net, TL |
+|---|---:|---:|---:|---:|
+| 59.632,71 | 8.348,58 | 51.284,13 | 25.153,05 | 82.218,01 |
+| 35.596,63 | 4.983,53 | 30.613,10 | 25.153,05 | 64.830,07 |
+| 34.718,60 | 4.860,60 | 29.858,00 | 25.153,05 | 64.194,90 |
+
+### Diğer hesaplayıcılar
+
+[hesapLab](https://hesaplab.net/memurlar/sozlesmeli-personel-maasi-hesaplama) kullanıcıdan brüt sözleşme ücreti ister, ek ödeme oranını 2012/2665'e göre önerebilir ve bordro oranıyla değiştirmeye izin verir. Döner sermaye seçeneği kurum farklılığını gösterir. [MemuRobotu](https://memurobotu.com/maas-hesaplama) ve [memurhesap](https://memurhesap.com/memur-maas-hesaplama) genel ücret tablosu bulunmayan 4/B için kişisel ücret gerekliliğini açıklar. [hesapmakinesi.com](https://hesapmakinesi.com/memur-maasi-hesaplama.html) arama özetinde İçişleri ilanı ve dönemsel artış yaklaşımına atıf bulunur; doğrudan sayfaya erişim başarısız oldu, sayısal test yapılmadı.
+
+## 5. Önemli doğrulama ve uygulanan düzeltmeler
+
+- **ASDEP** mevcut örnek 5.344,20 TL (2021 tarihli ücret ihtilafındaki tutarla aynı): güncel kurumsal brüt ücret teyit edilmedi. Otomatik net kapalı, kurum sözleşme ücreti elle girilebilir. [Tarihsel KDK değerlendirmesini aktaran kaynak](https://malimevzuat.com.tr/ek-odeme-oraninin-belirlenmesinde-aile-sosyal-destek-personelinin-pozisyonunun-cetvelde-yer-almamasi-ve-70-puan-uzerinden-odeme-yapilmasinin-hukuka-uygunlugu-degerlendirmesi-kdk/).
+- **Gümrük muhafaza memuru** mevcut örnek 4.558,69 TL. Güncel resmî brüt teyit yok. Ayrıca 4458 m.221'de döner sermaye ek ödeme koşulu özel. Otomatik net kapalı. Elle girerken gerçek ek ödeme oranı kullanılmalı.
+- **Bilişim uzmanı** mevcut örnek 147.979,56 TL; olağan 4/B tavanından yüksek ve 375 ek 6 rejimi ile karıştırılma olasılığı var. Olağan robotta otomatik sonuç iptal edildi, özel rejimin ayrı hesaplanması gerekir.
+- **Olağan 4/B tavanı** 2026 Ocak 67.718,06 TL, Temmuz 76.873,55 TL. Elle giriş ve otomatik hesapta uygulanır. Genel 4/B tam zamanlı örnek dışındaki ödeme rejimleri için kapsam ayrı ele alınmalıdır.
+- **721 göstergeli ilave ödeme** 2025/1 Hakem Kurulu kararının 66. maddesi ve HMB Ocak 2026 genelgesinin 2. maddesi üzerine 2026'da uygulanır. Ocak tutarı 1.000,65 TL, temmuz tutarı 1.135,94 TL. Önce sadece Adalet zabıt katibi seçeneğinde hesaplanıyordu. Standart bir yıllık, tam zamanlı ve memuriyet taban aylığı almayan 4/B örneklerinin tamamına eklendi. GVM, PEK ve DV dahil etme yöntemi Sakarya örnek KBS bordrosuyla doğrulanmıştır. Bir yıldan az/kısmi/proje süreli veya geçici hizmet için kapsam farklıdır.
+- **Silahlı/silahsız güvenlik** Hakem Kurulu m.29, 13 puan genel ve fiilen silahlı görevde 8 puan ek. Önceki 85/80 başlangıç oranı yükseköğrenim için 91/83 olarak düzeltildi. 112 İçişleri seçeneklerinde Büro hizmet kolu md.19 uyarınca 15 puan artış uygulandı. İçişleri avukatı için m.54 koşulları dahilinde 25 puan uygulandı. Genel sağlık/teknik ek ödeme artışları için m.38/m.52 kapsamına göre kurum/emsal/döner sermaye şartı aranmalıdır; kesin kurum bilgisi olmadan tüm unvanlara eklenmedi.
+- Kaynağı belirsiz otomatik ücretlere güvenilir tutar etiketi verilmez. Kaynak görünür, manuel tutar uygulanabilir. Statik unvan yazılarında şüpheli üç ücret için net sonuç kaldırıldı. Toplu yazıda gerçek en düşük/en yüksek maaş iddiası yerine örnek aralığı belirtilir.
+
+[2025/1 Kamu Görevlileri Hakem Kurulu kararı m.29, 38, 51, 52, 54, 66](https://www.csgb.gov.tr/Media/azfbgoou/2025-1-say%C4%B1l%C4%B1-kamu-g%C3%B6revlileri-hakem-kurulu-karar%C4%B1.pdf), [8. Dönem hizmet kolları toplu sözleşmesi](https://csgb.gov.tr/Media/ee2fssa0/hizmet-kollar%C4%B1na-y%C3%B6nelik-mali-ve-sosyal-haklara-ili%C5%9Fkin-2026-ve-2027-y%C4%B1llar%C4%B1n%C4%B1-kapsayan-8-d%C3%B6nem-toplu-s%C3%B6zle%C5%9Fme.pdf).
+
+## 6. Süreklilik ve doğrulama
+
+Yeni HMB genelgesi geldiğinde yayımlanmış brüt artış oranı, kaynak tarih/katsayı ve tavan birlikte güncellenmelidir. Yeni kurum cetveli veya anonim KBS örneği edinildiğinde kurum, unvan, öğrenim, hizmet bandı ve yürürlük dönemi kayda alınır. Bir tek bordro diğer tüm hizmet basamaklarını doğrulamaz. Ek ödeme ve toplu sözleşme artışları ayrı kontrol edilir. Özel ücret rejimleri kendi hukuki profili ve doğrulanmış bordro örneği olmadan olağan 4/B hesabına dahil edilmemelidir.
+
+- Astro check: 710 dosya, 0 hata.
+- İlk Playwright kabul turu: 30/30 başarılı, 320–1440 px açık/koyu tema, statik sayfa/robot tutarlılığı, kaynak engeli ve tavan dahil.
+- Son kabul turu: 32/32 başarılı; ayrıca Sakarya KBS bordrosunun birebir kalem/maaş kontrolü, iki Adalet kaynak seçeneği ve yeni güvenlik oranları doğrulandı.
+- Tam üretim derlemesi başlatıldı; Astro check geçildi, statik sayfaların üretimi sürüyor.
