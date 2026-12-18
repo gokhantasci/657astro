@@ -1,5 +1,28 @@
 const POPOVER_ID = 'tweet-onizleme';
 
+function mediaCandidates(source: string): string[] {
+  if (!/^https:\/\//i.test(source)) return [];
+  try {
+    const url = new URL(source);
+    if (url.hostname !== 'pbs.twimg.com' || !url.pathname.startsWith('/media/')) return [url.href];
+    // Some X CDN originals return 404 even though the preview size is available.
+    const preview = new URL(url);
+    const extension = preview.pathname.match(/\.(jpe?g|png|webp)$/i);
+    if (extension) {
+      preview.pathname = preview.pathname.slice(0, -extension[0].length);
+      if (!preview.searchParams.has('format')) {
+        preview.searchParams.set('format', extension[1].toLowerCase().replace('jpeg', 'jpg'));
+      }
+    }
+    preview.searchParams.set('name', 'medium');
+    const direct = new URL(url);
+    direct.searchParams.delete('name');
+    return [...new Set([preview.href, direct.href, url.href])];
+  } catch {
+    return [];
+  }
+}
+
 function bindTweetPreview(): void {
   const popover = document.getElementById(POPOVER_ID) as (HTMLElement & {
     showPopover?: (opts?: { source?: HTMLElement }) => void;
@@ -18,6 +41,7 @@ function bindTweetPreview(): void {
   const nativeInterest = 'interestForElement' in HTMLButtonElement.prototype;
   const nativeAnchor = typeof CSS !== 'undefined' && CSS.supports('position-area', 'block-end');
   let activeTrigger: HTMLElement | null = null;
+  let activeMedia = '';
   let openTimer: number | null = null;
   let closeTimer: number | null = null;
 
@@ -54,14 +78,32 @@ function bindTweetPreview(): void {
     tarihEl.hidden = !tarih;
     metinEl.textContent = ozet;
 
-    if (gorsel && /^https:\/\//i.test(gorsel)) {
-      gorselEl.src = gorsel;
-      gorselEl.alt = kurum ? `${kurum} paylaşım görseli` : 'X paylaşım görseli';
+    if (gorsel === activeMedia) return;
+    activeMedia = gorsel;
+    gorselEl.hidden = true;
+    gorselEl.onload = null;
+    gorselEl.onerror = null;
+    gorselEl.removeAttribute('src');
+    const candidates = mediaCandidates(gorsel);
+    if (!candidates.length) return;
+    gorselEl.alt = kurum ? `${kurum} paylaşım görseli` : 'X paylaşım görseli';
+    let index = 0;
+    gorselEl.onload = () => {
+      if (activeMedia !== gorsel || !gorselEl.naturalWidth) return;
       gorselEl.hidden = false;
-    } else {
-      gorselEl.removeAttribute('src');
-      gorselEl.hidden = true;
-    }
+      if (activeTrigger && isOpen()) positionFallback(activeTrigger);
+    };
+    gorselEl.onerror = () => {
+      if (activeMedia !== gorsel) return;
+      index++;
+      if (index < candidates.length) {
+        gorselEl.src = candidates[index];
+      } else {
+        gorselEl.hidden = true;
+        gorselEl.removeAttribute('src');
+      }
+    };
+    gorselEl.src = candidates[index];
   };
 
   const positionFallback = (trigger: HTMLElement) => {
