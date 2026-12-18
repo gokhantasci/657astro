@@ -8,7 +8,7 @@ async function ac(page: Page, duzen: string) {
   await expect(page.locator('[data-d-el-rehberi]')).toBeVisible();
 }
 
-test('her düzenin tüm dersleri kısa oynanabilir turlara ve sıralı aşamalara sahip', async ({ page }) => {
+test('her düzenin tüm dersleri en az 30 grup ve 150 vuruştan oluşuyor', async ({ page }) => {
   test.setTimeout(90_000);
   for (const [duzen, toplam] of [['f', 33], ['q', 38], ['e', 38]] as const) {
     await ac(page, duzen);
@@ -24,8 +24,8 @@ test('her düzenin tüm dersleri kısa oynanabilir turlara ve sıralı aşamalar
       for (let s = 0; s < 3; s++) {
         await seviyeler.nth(s).click();
         const metin = await page.locator('[data-d-hedef]').textContent();
-        expect(metin?.length).toBeGreaterThan(10);
-        expect(metin?.length).toBeLessThanOrEqual(168);
+        expect(metin?.length).toBeGreaterThanOrEqual(150);
+        expect(metin?.split(/\s+/).length).toBeGreaterThanOrEqual(30);
         await expect(page.locator('[data-d-hedef] .dr-ch--cur')).toHaveCount(1);
       }
     }
@@ -33,6 +33,7 @@ test('her düzenin tüm dersleri kısa oynanabilir turlara ve sıralı aşamalar
 });
 
 test('yanlış vuruş beklenen tuşta kalır, iki temiz tur aynı seviyeyi pekiştirir', async ({ page }) => {
+  await page.clock.install();
   await ac(page, 'f');
   const metin = page.locator('[data-d-hedef]');
   const giris = page.locator('[data-d-giris]');
@@ -43,12 +44,18 @@ test('yanlış vuruş beklenen tuşta kalır, iki temiz tur aynı seviyeyi peki�
   await expect(metin.locator('.dr-ch--cur')).toHaveText(birinci[0]);
   await expect(page.locator('[data-d-hata]')).toHaveText('1');
   await giris.pressSequentially(birinci);
+  await expect(page.getByRole('button', { name: 'Turu Tekrarla' })).toHaveCount(0);
+  await expect.poll(async () => (await metin.textContent())!.length).toBeGreaterThan(birinci.length);
+  await page.clock.fastForward(61_000);
+  await giris.pressSequentially((await metin.textContent())!.slice(birinci.length));
   await expect(page.locator('[data-d-tur]')).toContainText('1/2');
   await expect(page.getByRole('button', { name: 'Turu Tekrarla' })).toBeFocused();
   await page.getByRole('button', { name: 'Turu Tekrarla' }).click();
   const ikinci = (await metin.textContent())!;
   expect(ikinci).not.toBe(birinci);
-  await giris.pressSequentially(ikinci);
+  await giris.pressSequentially(ikinci[0]);
+  await page.clock.fastForward(61_000);
+  await giris.pressSequentially(ikinci.slice(1));
   await expect(page.locator('[data-d-tur]')).toContainText('2/2');
   await expect(page.getByRole('button', { name: 'Sonraki Seviye' })).toBeFocused();
   await page.reload();

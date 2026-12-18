@@ -19,12 +19,14 @@ test('kişi ilk üçün dışında kalan sırasını seçili dönemle birlikte g
       ] },
     } });
   });
+  await page.addInitScript(() => { Math.random = () => 0; });
   await page.goto('/on-parmak-app/');
   await page.waitForFunction(() => Boolean((document.querySelector('[data-ana-metin-ara]') as HTMLInputElement)?.value));
   await page.getByRole('button', { name: 'Metin sıralaması', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Metin sıralaması' });
   const kisisel = dialog.locator('[data-ml-kisisel]');
-  await expect(kisisel).toContainText('Sakin Kumru 41');
+  await expect(dialog.locator('[data-ml-rumuz]')).toHaveText('Sakin Kumru 41');
+  await expect(page.locator('[data-ml-kimlik]')).toContainText('Sakin Kumru 41');
   await expect(kisisel).toContainText('Sizin sıranız: 11.');
   await expect(dialog.locator('[data-ml-donem="tum"] li')).toHaveCount(3);
   await dialog.getByRole('button', { name: 'Bu hafta', exact: true }).click();
@@ -56,7 +58,7 @@ test('3 dakikadan kısa çalışma sıralamaya işlenmez', async ({ page }) => {
     const gun = new Date(Date.now() + 3 * 3_600_000).toISOString().slice(0, 10);
     return JSON.parse(localStorage.getItem('657:onparmak:gunluk:v1:' + gun) || '{}');
   });
-  expect(gunluk).toMatchObject({ tus: 4, bilinmeyenTus: 1 });
+  expect(gunluk).toMatchObject({ tus: 4, backspaceTus: 1, bilinmeyenTus: 0 });
   expect(gunluk.dogruTus + gunluk.yanlisTus).toBe(3);
   expect(Number.isInteger(gunluk.dogruKelime)).toBeTruthy();
   await sonuc.getByRole('button', { name: 'Bu metnin sıralamasını aç' }).click();

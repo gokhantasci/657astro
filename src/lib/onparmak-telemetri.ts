@@ -35,6 +35,7 @@ export interface DuzenTelemetri {
   ikililer: Record<string, IkiliTelemetri>;
   oturumSayisi: number;
   toplamVurus: number;
+  backspace?: { adet: number; emaMs: number; olculen: number };
   guncelleme: string;
 }
 
@@ -129,6 +130,9 @@ export function telemetriDepoOku(storage: Pick<Storage, 'getItem'> | null | unde
         ikililer: d.ikililer && typeof d.ikililer === 'object' ? d.ikililer : {},
         oturumSayisi: Number(d.oturumSayisi) || 0,
         toplamVurus: Number(d.toplamVurus) || 0,
+        ...(d.backspace && Number.isSafeInteger(d.backspace.adet) && d.backspace.adet >= 0 ? {
+          backspace: { adet: d.backspace.adet, emaMs: Number(d.backspace.emaMs) || 0, olculen: Number(d.backspace.olculen) || 0 },
+        } : {}),
         guncelleme: typeof d.guncelleme === 'string' ? d.guncelleme : '',
       };
     }
@@ -175,6 +179,17 @@ export function telemetriVuruslariKaydet(
   let oncekiParmak = -1;
 
   for (const v of vuruslar) {
+    if (klavyeTusunuNormalizeEt(v.key) === 'backspace') {
+      const duzeltme = hedef.backspace ??= { adet: 0, emaMs: 0, olculen: 0 };
+      duzeltme.adet++;
+      if (Number.isFinite(v.dtMs) && v.dtMs >= MIN_DT && v.dtMs <= MAX_DT) {
+        duzeltme.emaMs = duzeltme.olculen ? Math.round(duzeltme.emaMs * (1 - EMA_ALPHA) + v.dtMs * EMA_ALPHA) : Math.round(v.dtMs);
+        duzeltme.olculen++;
+      }
+      oncekiTus = '';
+      oncekiParmak = -1;
+      continue;
+    }
     const ch = klavyeTusunuNormalizeEt(v.beklenen ?? v.key);
     const dogruMu = v.dogru !== false;
     if (!ch || !/^[a-zçğıöşü]$/.test(ch)) {
@@ -304,6 +319,13 @@ export function tusUstalikListesi(telemetri: DuzenTelemetri, duzen: KlavyeDuzeni
       };
     })
     .sort((a, b) => a.guven - b.guven || b.hata - a.hata || b.emaMs - a.emaMs);
+}
+
+export function enYavasHarfler(telemetri: DuzenTelemetri, limit = 5): string[] {
+  return Object.entries(telemetri.tuslar)
+    .filter(([tus, v]) => /^[a-zçğıöşü]$/.test(tus) && v.emaMs > 0 && v.dogru + v.hata >= 3)
+    .sort((a, b) => b[1].emaMs - a[1].emaMs || (b[1].dogru + b[1].hata) - (a[1].dogru + a[1].hata) || a[0].localeCompare(b[0], 'tr-TR'))
+    .slice(0, limit).map(([tus]) => tus);
 }
 
 export function enYavasIkililer(telemetri: DuzenTelemetri, limit = 10): YavasIkiliOzet[] {

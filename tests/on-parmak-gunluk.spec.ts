@@ -10,7 +10,7 @@ test('mobil geçmişte günlük değerler görünür ve dünkü özet bir kez a�
     const simdi = Date.now();
     const gun = new Date(simdi + 3 * 3_600_000 - 86_400_000).toISOString().slice(0, 10);
     localStorage.setItem('657:onparmak:gunluk:v1:' + gun, JSON.stringify({
-      tus: 42, dogruTus: 38, yanlisTus: 3, bilinmeyenTus: 1, gorunurMs: 480_000,
+      tus: 42, dogruTus: 38, yanlisTus: 3, backspaceTus: 1, bilinmeyenTus: 0, tusSurumu: 2, gorunurMs: 480_000,
     }));
     localStorage.setItem('657:onparmak:gecmis', JSON.stringify([
       { tarih: new Date(simdi - 86_400_000).toISOString(), tur: 'calisma', dogru: 24, hatali: 2 },
@@ -21,9 +21,9 @@ test('mobil geçmişte günlük değerler görünür ve dünkü özet bir kez a�
   const ozet = page.getByRole('region', { name: 'Dünkü çalışman' });
   await expect(ozet).toContainText('Dün 42 tuşa bastın, 24 doğru ve 2 yanlış kelime yazdın, OnParmak\'ta 8 dk geçirdin.');
   const region = page.getByRole('region', { name: 'Kaydırılabilir günlük ölçüm tablosu' });
-  await expect(region.getByRole('row').filter({ hasText: '8 dk' }).getByRole('cell')).toHaveText(['42', '38', '3', '24', '2', '8 dk']);
+  await expect(region.getByRole('row').filter({ hasText: '8 dk' }).getByRole('cell')).toHaveText(['42', '38', '3', '1', '0', '24', '2', '8 dk']);
   const eski = region.getByRole('row').filter({ has: page.getByRole('cell', { name: '16', exact: true }) });
-  await expect(eski.getByRole('cell')).toHaveText(['—', '—', '—', '16', '6', '—']);
+  await expect(eski.getByRole('cell')).toHaveText(['—', '—', '—', '—', '—', '16', '6', '—']);
   expect(await region.evaluate(el => el.scrollWidth > el.clientWidth)).toBeTruthy();
   await ozet.getByRole('button').click();
   await expect(ozet).toBeHidden();

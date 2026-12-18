@@ -42,6 +42,7 @@ if (root) {
   let veri: VeriPaketi | null = null;
   let aktifGrupId = kayitli.grupId || elGrup.value || 'pgm-2026';
   let aktifMetinIdx = kayitli.metinIdx || 0;
+  let grupKullaniciSecti = false;
   let aktifKb: KlavyeDuzeni = kayitli.klavye;
   let secenekler: { idx: number; etiket: string; arama: string }[] = [];
   let vurgu = -1;
@@ -142,6 +143,7 @@ if (root) {
   }
 
   elGrup.addEventListener('change', () => {
+    grupKullaniciSecti = true;
     aktifGrupId = elGrup.value;
     aktifMetinIdx = 0;
     tercihKaydet({ grupId: aktifGrupId, metinIdx: 0 });
@@ -296,14 +298,31 @@ if (root) {
     });
   })();
 
+  elBaslat.disabled = true;
   fetch('/veri/klavye-metin-onizlemeleri.json')
     .then((r) => (r.ok ? r.json() : null))
     .then((paket: VeriPaketi | null) => {
       if (!paket) return;
       veri = paket;
+      if (!grupKullaniciSecti) {
+        const secilebilir = new Set([...elGrup.options].map(o => o.value));
+        const gruplar = paket.gruplar.filter(g => g.ogeler.length > 0 && secilebilir.has(g.id));
+        const params = new URLSearchParams(window.location.search);
+        const dogrudan = gruplar.find(g => g.id === params.get('grup'));
+        const metinNo = Number(params.get('metin'));
+        const grup = dogrudan ?? gruplar[Math.floor(Math.random() * gruplar.length)];
+        if (grup) {
+          aktifGrupId = grup.id;
+          aktifMetinIdx = dogrudan && Number.isInteger(metinNo) && metinNo > 0 && metinNo <= grup.ogeler.length
+            ? metinNo - 1
+            : Math.floor(Math.random() * grup.ogeler.length);
+          elGrup.value = aktifGrupId;
+        }
+      }
       grupDoldur();
     })
     .catch(() => {
       /* metin paketi yüklenemezse varsayılan başlık kalır */
-    });
+    })
+    .finally(() => { elBaslat.disabled = false; });
 }

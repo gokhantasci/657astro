@@ -6,7 +6,7 @@ import { kronometreSesiCal, sesProfiliOku, tusVurusSesiCal } from '../lib/onparm
 import { telemetriVuruslariKaydet } from '../lib/onparmak-telemetri';
 import type { TusVurusu } from '../lib/klavye-analiz';
 import { HEDEF_EGZERSIZLER } from '../lib/klavye-calisma-modlari';
-import { DOGRULUK_HEDEFI, TEMIZ_TUR_HEDEFI, dersAsamasi, dersTuru, duzeneUyarla, ileriDersler, type Ders, type KlavyeDuzeni } from '../lib/onparmak-ders-akisi';
+import { DOGRULUK_HEDEFI, TEMIZ_TUR_HEDEFI, DERS_MIN_SURE_MS, dersAsamasi, dersTuru, duzeneUyarla, ileriDersler, type Ders, type KlavyeDuzeni } from '../lib/onparmak-ders-akisi';
 
 const F_DERSLER: Ders[] = [
   {
@@ -726,6 +726,7 @@ if (root) {
   let baslangic = 0;
   let sonVurusMs = 0;
   let seviyeSayildi = false;
+  let turUzantisi = 0;
   let dersVuruslar: TusVurusu[] = [];
   let analizOnbellek: ReturnType<typeof analizOku> | null = null;
   let bekleyenZayifTuslar = new Map<string, number>();
@@ -1222,6 +1223,7 @@ if (root) {
     const kayit = ilerlemeOku()[seviyeAnahtari(aktifDers, aktifSeviyeIdx)];
     const tur = dersTuru(aktifDers, aktifSeviyeIdx, kayit?.deneme ?? 0);
     aktifMetin = tur.metin;
+    turUzantisi = kayit?.deneme ?? 0;
     ozelPratik = false;
     konum = 0;
     hata = 0;
@@ -1233,7 +1235,7 @@ if (root) {
     const seviyeAdi = tur.odak.length ? sev.ad.replace(/\s+\([^)]*\)$/, '') : sev.ad;
     elBaslik.textContent = `${aktifDers.baslik} — ${seviyeAdi}`;
     elAciklama.textContent = aktifDers.aciklama;
-    elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.length} vuruş · Pekiştirme ${kayit?.temizSeri ?? 0}/${TEMIZ_TUR_HEDEFI}`;
+    elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.split(/\s+/).length} grup · En az 1 dk · Pekiştirme ${kayit?.temizSeri ?? 0}/${TEMIZ_TUR_HEDEFI}`;
     elOdak.textContent = tur.odak.length ? `Odak ${tur.odak.join(' · ')}. ${tur.yonerge}` : tur.yonerge;
     elDks.textContent = '0';
     elDogruluk.textContent = '%100';
@@ -1307,6 +1309,10 @@ if (root) {
     elDks.textContent = String(dks);
     elDogruluk.textContent = `%${dogruluk}`;
     elHata.textContent = String(hata);
+    if (!ozelPratik && konum >= aktifMetin.length && performance.now() - baslangic < DERS_MIN_SURE_MS) {
+      aktifMetin += ` ${dersTuru(aktifDers, aktifSeviyeIdx, ++turUzantisi).metin}`;
+      elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.split(/\s+/).length} grup · En az 1 dk · Devam et`;
+    }
     hedefCiz();
     siradakiVurgula();
     if (konum % 5 === 0 || son !== beklenen) analizCiz();
@@ -1372,7 +1378,7 @@ if (root) {
       const pekisti = temizSeri === TEMIZ_TUR_HEDEFI;
       const sonucNotu = ozelPratik ? 'Zayıf tuş oturumu analizine eklendi.' : pekisti ? 'Seviye pekişti.' : hedefeUlasti
         ? `Bir tur daha %${DOGRULUK_HEDEFI} doğruluğa ulaş.` : `Pekiştirme için %${DOGRULUK_HEDEFI} doğrulukla tekrar yaz.`;
-      if (!ozelPratik) elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.length} vuruş · Pekiştirme ${temizSeri}/${TEMIZ_TUR_HEDEFI}`;
+      if (!ozelPratik) elTur.textContent = `${dersAsamasi(aktifDers)} · ${aktifMetin.split(/\s+/).length} grup · Pekiştirme ${temizSeri}/${TEMIZ_TUR_HEDEFI}`;
       elSonuc.innerHTML = `
         <div role="status"><strong>${ozelPratik ? 'Özel pratik tamamlandı' : 'Tur tamamlandı'} ${'★'.repeat(yildiz)}${'☆'.repeat(3 - yildiz)}</strong>
           · ${dks} DKS · %${dogruluk} doğruluk · ${hata} hata

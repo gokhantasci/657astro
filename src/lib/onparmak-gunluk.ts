@@ -5,7 +5,7 @@ const HISTORY = '657:onparmak:gecmis';
 const OZET = '657:onparmak:dun-gosterildi:v1';
 type Depo = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>;
 type Olcum = {
-  tus?: number; dogruTus?: number; yanlisTus?: number; bilinmeyenTus?: number; gorunurMs?: number;
+  tus?: number; dogruTus?: number; yanlisTus?: number; backspaceTus?: number; bilinmeyenTus?: number; eskiTus?: number; tusSurumu?: number; gorunurMs?: number;
   dogruKelime?: number; yanlisKelime?: number;
 };
 export type Gunluk = Olcum & { gun: string };
@@ -25,14 +25,22 @@ function oku(depo: Depo, anahtar: string): unknown {
 function olcumOku(depo: Depo, gun: string): Olcum {
   const ham = oku(depo, PREFIX + gun) as Record<string, unknown> | null;
   const sonuc: Olcum = {};
-  for (const alan of ['tus', 'dogruTus', 'yanlisTus', 'bilinmeyenTus', 'gorunurMs', 'dogruKelime', 'yanlisKelime'] as const) {
+  for (const alan of ['tus', 'dogruTus', 'yanlisTus', 'backspaceTus', 'bilinmeyenTus', 'eskiTus', 'tusSurumu', 'gorunurMs', 'dogruKelime', 'yanlisKelime'] as const) {
     if (sayi(ham?.[alan])) sonuc[alan] = ham[alan];
   }
   return sonuc;
 }
 
-function ekle(depo: Depo, gun: string, fark: Olcum) {
+function ekle(depo: Depo, gun: string, fark: Olcum, tusOlcumu = false) {
   const sonuc = olcumOku(depo, gun);
+  if (tusOlcumu && sonuc.tusSurumu !== 2) {
+    if (sonuc.tus) sonuc.eskiTus = sonuc.tus;
+    delete sonuc.dogruTus;
+    delete sonuc.yanlisTus;
+    delete sonuc.bilinmeyenTus;
+    delete sonuc.backspaceTus;
+    sonuc.tusSurumu = 2;
+  }
   for (const anahtar of Object.keys(fark) as (keyof Olcum)[]) {
     sonuc[anahtar] = (sonuc[anahtar] ?? 0) + (fark[anahtar] ?? 0);
   }
@@ -44,23 +52,54 @@ function ekle(depo: Depo, gun: string, fark: Olcum) {
   }
 }
 
-export function gunlukTusSay(depo: Depo, dogru: boolean | undefined, an = Date.now()) {
+type TusSinifi = boolean | 'backspace' | undefined;
+
+export function gunlukTusSay(depo: Depo, dogru: TusSinifi, an = Date.now()) {
   ekle(depo, gunKimligi(an), {
     tus: 1, dogruTus: dogru === true ? 1 : 0, yanlisTus: dogru === false ? 1 : 0,
-    bilinmeyenTus: dogru === undefined ? 1 : 0,
-  });
+    backspaceTus: dogru === 'backspace' ? 1 : 0, bilinmeyenTus: dogru === undefined ? 1 : 0,
+  }, true);
+}
+
+/** Hatalı kelime boyu sonraki kelimenin harf konumunu kaydırmamalı. */
+export function tusSinifiniBelirle(yazilan: string, konum: number, tus: string, hedef: string): TusSinifi {
+  if (tus === 'Backspace') return 'backspace';
+  const onceki = yazilan.slice(0, konum);
+  const kelimeler = onceki.match(/\S+/g) ?? [];
+  const ayrildi = /\s$/.test(onceki);
+  const tamamlanan = ayrildi ? kelimeler : kelimeler.slice(0, -1);
+  const parca = ayrildi ? '' : kelimeler.at(-1) ?? '';
+  const hedefler = hedef.trim().match(/\S+/g) ?? [];
+  if (!hedefler.length) return undefined;
+  let kelimeIdx = 0;
+  for (let i = 0; i < tamamlanan.length && kelimeIdx < hedefler.length; i++) {
+    const kelime = tamamlanan[i];
+    if (kelime === hedefler[kelimeIdx]) {
+      kelimeIdx++;
+      continue;
+    }
+    const atlama = hedefler.slice(kelimeIdx + 1, kelimeIdx + 4).indexOf(kelime);
+    if (atlama >= 0) kelimeIdx += atlama + 2;
+    else if (tamamlanan[i + 1] !== hedefler[kelimeIdx]) kelimeIdx++;
+  }
+  const beklenen = hedefler[kelimeIdx];
+  if (!beklenen) return false;
+  if (/\s/.test(tus)) return parca.length > 0 && parca.length === beklenen.length && (kelimeIdx < hedefler.length - 1 || /\s$/.test(hedef));
+  return tus === beklenen[parca.length];
 }
 
 export function gunlukMetinGirisiniOlc(
   alan: HTMLInputElement | HTMLTextAreaElement,
   etkin: () => boolean,
   hedef: () => string,
+  vurus?: (tus: string, sinif: TusSinifi) => void,
 ) {
   let fiziksel = false;
   function say(tus: string) {
     const konum = alan.selectionStart ?? alan.value.length;
-    const beklenen = tus === 'Backspace' ? undefined : hedef()[konum];
-    try { gunlukTusSay(localStorage, beklenen === undefined ? undefined : tus === beklenen); } catch { /* Yerel depolama kapalı. */ }
+    const sinif = tusSinifiniBelirle(alan.value, konum, tus, hedef());
+    try { gunlukTusSay(localStorage, sinif); } catch { /* Yerel depolama kapalı. */ }
+    vurus?.(tus, sinif);
   }
   alan.addEventListener('keydown', ham => {
     const olay = ham as KeyboardEvent;
@@ -69,7 +108,7 @@ export function gunlukMetinGirisiniOlc(
     if (olay.key !== 'Backspace' && [...olay.key].length !== 1) return;
     fiziksel = true;
     setTimeout(() => { fiziksel = false; }, 0);
-    if (!olay.repeat) say(olay.key);
+    say(olay.key);
   });
   alan.addEventListener('beforeinput', ham => {
     const olay = ham as InputEvent;
@@ -103,6 +142,13 @@ export function gunlukOku(depo: Depo, simdi = Date.now()): Gunluk[] {
     let kayit = gunler.get(gun);
     if (!kayit) {
       kayit = { gun, ...olcumOku(depo, gun) };
+      if (kayit.tusSurumu !== 2 && kayit.tus !== undefined) {
+        kayit.eskiTus = kayit.tus;
+        delete kayit.dogruTus;
+        delete kayit.yanlisTus;
+        delete kayit.bilinmeyenTus;
+        delete kayit.backspaceTus;
+      }
       gunler.set(gun, kayit);
     }
     return kayit;

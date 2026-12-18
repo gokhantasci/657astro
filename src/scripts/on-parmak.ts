@@ -12,6 +12,7 @@ import {
 } from '../lib/onparmak-ses';
 import {
   enYavasIkililer,
+  enYavasHarfler,
   telemetriOku,
   telemetriVuruslariKaydet,
   tusUstalikListesi,
@@ -64,6 +65,7 @@ import {
   sikKelimeAkisiUret,
   tempoHedefKelimeIdx,
   zayifIkiliCalismasiUret,
+  yavasHarfCalismasiUret,
   zayifTusCalismasiUret,
   zorKelimelerCikar,
   type CalismaYontemi,
@@ -570,6 +572,7 @@ if (root) {
       'sik-kelime': 'Sık Kelime Akışı',
       'zayif-tus': 'Zayıf Tuşlarım',
       'zayif-ikili': 'Zayıf İkililer (Bigram)',
+      'yavas-harf': 'Yavaş Harflerim',
       'adaptif-koc': 'Adaptif Koç',
       hece: 'Hece & Ritim',
       hatasiz: 'Hatasız Ritim',
@@ -878,6 +881,7 @@ if (root) {
       'sik-kelime': 'Sık Kelime Akışı (10FastFingers Tarzı)',
       'zayif-tus': 'Zayıf Tuşlarım (Adaptif Pratik)',
       'zayif-ikili': 'Zayıf İkililer (N-gram / Bigram Gecikme Odak)',
+      'yavas-harf': 'Yavaş harflerin yoğun olduğu Türkçe kelimeler',
       'adaptif-koc': 'Adaptif Koç (Keybr Harf Güveni + Bigram)',
       hece: 'Hece & Digram Ritmi',
       hatasiz: 'Hatasız Ritim (Doğru tuş beklenir)',
@@ -1062,7 +1066,7 @@ if (root) {
             return `<div class="op-hk-kart">
               <div class="op-hk-kart__ust">
                 <strong>${k.kelime}</strong>
-                <span class="op-hk-oran">${k.hataSayisi} hata · Tekrar: ${k.tekrarDogru}/${k.tekrarToplam} (%${oran})</span>
+                <span class="op-hk-oran"><span>${k.hataSayisi} hata</span><span>Tekrar: ${k.tekrarDogru}/${k.tekrarToplam} (%${oran})</span></span>
               </div>
               <div class="op-hk-benzer">Benzer (≥%60): ${benzer.length ? benzer.join(', ') : 'ekleniyor'}</div>
             </div>`;
@@ -1143,6 +1147,13 @@ if (root) {
       hedefMetin = sikKelimeAkisiUret(tamKaynakMetin, 120);
     } else if (oturumModu !== 'sinav' && calismaYontemi === 'zayif-tus') {
       hedefMetin = zayifTusCalismasiUret(tamKaynakMetin, zayifTuslariOku(), 100);
+    } else if (oturumModu !== 'sinav' && calismaYontemi === 'yavas-harf') {
+      const harfler = enYavasHarfler(telemetriOku(localStorage, klavyeDuzeni));
+      const arsivHavuz = veri?.metinler.join(' ') ?? tamKaynakMetin;
+      hedefMetin = yavasHarfCalismasiUret(arsivHavuz, harfler, 100);
+      bilgi = harfler.length
+        ? `Yavaş harflerim: ${harfler.map(h => h.toLocaleUpperCase('tr-TR')).join(' · ')}`
+        : 'Yavaş harf ölçümü için yeterli veri yok · genel Türkçe kelime çalışması';
     } else if (oturumModu !== 'sinav' && calismaYontemi === 'zayif-ikili') {
       const tel = telemetriOku(localStorage, klavyeDuzeni);
       const ikililer = enYavasIkililer(tel, 6).map((x) => x.ham);
@@ -1173,6 +1184,8 @@ if (root) {
     bilgiBadgeGuncelle();
     paylasimKutusuGuncelle(kullaniciAyarDegistirdi);
     void metinSayaciniGuncelle();
+    const siralamaMetni = siralanabilirMetin();
+    if (siralamaMetni) document.dispatchEvent(new CustomEvent('op:liderlik-kimlik', { detail: siralamaMetni.t }));
   }
 
   function aktifMetinKimligi(): string {
@@ -3733,19 +3746,7 @@ if (root) {
       else if (e.key === 'Backspace') klavyeSesiCal('sil');
       else if (e.key.length === 1) klavyeSesiCal('normal');
 
-      if (e.key === ' ' || e.key === 'Backspace' || e.key.length === 1) {
-        const simdi = performance.now();
-        if (durum === 'calisiyor' || durum === 'hazir') {
-          if (durum === 'calisiyor' && sonVurusZamani > 0) {
-            const dtMs = simdi - sonVurusZamani;
-            if (dtMs >= 15 && dtMs <= 2000) {
-              const gecenSn = aktifGecenSnAl();
-              tusVuruslari.push({ key: e.key, dtMs, sn: gecenSn });
-            }
-          }
-          sonVurusZamani = simdi;
-        }
-      }
+
     }
     if (!elSanalKlavye.hidden) {
       const k = e.key === ' ' ? ' ' : e.key.toLocaleLowerCase('tr-TR');
@@ -3758,7 +3759,16 @@ if (root) {
       }
     }
   });
-  gunlukMetinGirisiniOlc(elGiris, () => durum === 'calisiyor' || durum === 'hazir', () => hedefMetin);
+  gunlukMetinGirisiniOlc(elGiris, () => durum === 'calisiyor' || durum === 'hazir', () => hedefMetin, (key, sinif) => {
+    const simdi = performance.now();
+    if (durum === 'calisiyor') {
+      const dtMs = sonVurusZamani > 0 ? simdi - sonVurusZamani : 0;
+      if ((dtMs >= 15 && dtMs <= 2000) || key === 'Backspace') {
+        tusVuruslari.push({ key, dtMs, sn: aktifGecenSnAl(), dogru: typeof sinif === 'boolean' ? sinif : undefined });
+      }
+    }
+    sonVurusZamani = simdi;
+  });
 
   // Başlangıç yüklemesi
   sesDurumunuUygula(sesAcik);

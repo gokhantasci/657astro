@@ -83,7 +83,7 @@ if (root) {
           return `<article class="hk-kart">
             <div class="hk-kart__ust">
               <strong>${esc(k.kelime)}</strong>
-              <span class="hk-kart__meta">${k.hataSayisi} hata · Tekrar: ${k.tekrarDogru}/${k.tekrarToplam} (%${oran})</span>
+              <span class="hk-kart__meta"><span>${k.hataSayisi} hata</span><span>Tekrar: ${k.tekrarDogru}/${k.tekrarToplam} (%${oran})</span></span>
             </div>
             <div class="hk-kart__benzer">
               <span style="color:var(--op-muted)">Benzer (≥%60):</span>

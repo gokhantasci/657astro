@@ -218,6 +218,7 @@ const jsonLd = [
                     <option value="zor">Zor Kelimeler</option>
                     <option value="sik-kelime">Sık Kelime Akışı</option>
                     <option value="zayif-tus">Zayıf Tuşlarım</option>
+                    <option value="yavas-harf">Yavaş Harflerim</option>
                     <option value="zayif-ikili">Zayıf İkililer (Bigram)</option>
                     <option value="adaptif-koc">Adaptif Koç (Harf + İkili)</option>
                     <option value="hece">Hece &amp; Ritim</option>
@@ -249,6 +250,7 @@ const jsonLd = [
             <button type="button" class="op-btn-primary" data-ana-baslat>Çalışmayı başlat →</button>
             <button type="button" class="btn btn--quiet" data-op-liderlik-ac aria-haspopup="dialog">Metin sıralaması</button>
           </div>
+          <p data-ml-kimlik hidden aria-live="polite"></p>
           <section data-ml-onizleme aria-label="Seçili metnin sıralaması">
             <OnParmakLiderlikKartlari />
           </section>

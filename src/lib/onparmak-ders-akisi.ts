@@ -1,5 +1,20 @@
 export const TEMIZ_TUR_HEDEFI = 2;
 export const DOGRULUK_HEDEFI = 95;
+export const DERS_MIN_GRUP = 30;
+export const DERS_MIN_VURUS = 150;
+export const DERS_MIN_SURE_MS = 60_000;
+
+function turuUzunlastir(gruplar: string[]) {
+  if (!gruplar.length) return '';
+  const sonuc: string[] = [];
+  let vurus = 0;
+  while (sonuc.length < DERS_MIN_GRUP || vurus < DERS_MIN_VURUS) {
+    const grup = gruplar[sonuc.length % gruplar.length];
+    vurus += grup.length + (sonuc.length ? 1 : 0);
+    sonuc.push(grup);
+  }
+  return sonuc.join(' ');
+}
 
 export type KlavyeDuzeni = 'f' | 'q' | 'e';
 export interface Seviye { ad: string; metin: string; }
@@ -46,27 +61,12 @@ export function dersTuru(ders: Ders, seviye: number, deneme: number) {
     const uygulama = ham.filter((kelime) => [...kelime].every((harf) => izinli.has(harf)));
     const donus = [...new Set(uygulama)].slice(deneme % Math.max(uygulama.length, 1));
     const pratik = [...donus, ...uygulama, ...diziler].slice(0, 9);
-    return { metin: [...diziler, ...pratik].join(' '), odak: [...odak], yonerge: 'Önce yeni tuşları dene, sonra tanıdığın tuşlarla birleştir.' };
+    return { metin: turuUzunlastir([...diziler, ...pratik]), odak: [...odak], yonerge: 'Önce yeni tuşları dene, sonra tanıdığın tuşlarla birleştir.' };
   }
 
-  // Long passages use consecutive windows, keeping their sentence order on repeat.
-  const uzunluk = dersAsamasi(ders) === 'İleri' ? 168 : 112;
-  const pencereler: string[] = [];
-  let parca = '';
-  for (const kelime of ham) {
-    if (parca && parca.length + kelime.length + 1 > uzunluk) {
-      pencereler.push(parca);
-      parca = '';
-    }
-    parca += parca ? ` ${kelime}` : kelime;
-  }
-  if (parca.length < 28 && pencereler.length) {
-    const onceki = pencereler.at(-1)!.split(' ');
-    while (parca.length < 28 && onceki.length > 1) parca = `${onceki.pop()} ${parca}`;
-    pencereler[pencereler.length - 1] = onceki.join(' ');
-  }
-  if (parca) pencereler.push(parca);
-  const metin = pencereler[deneme % pencereler.length] ?? sev.metin.trim();
+  // Dönüşler metnin kelime sırasını korur ve yeterli uzunluk sağlanır.
+  const baslangic = ham.length ? (deneme * DERS_MIN_GRUP) % ham.length : 0;
+  const metin = turuUzunlastir([...ham.slice(baslangic), ...ham.slice(0, baslangic)]);
   return { metin, odak: [], yonerge: 'Ritmini koru ve zorlandığın tuşlara parmak rehberinden bak.' };
 }
 

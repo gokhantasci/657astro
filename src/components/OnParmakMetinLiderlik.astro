@@ -7,7 +7,7 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
     <button type="button" class="btn btn--quiet" data-ml-kapat autofocus>Kapat</button>
   </header>
   <p class="op-liderlik-ad" data-ml-metin></p>
-  <p data-ml-kisisel role="status"></p>
+  <div class="op-liderlik-kisisel"><span class="op-liderlik-kisisel-etiket">Sıralama adınız</span><strong data-ml-rumuz>Yükleniyor…</strong><p data-ml-kisisel role="status"></p></div>
   <p class="op-liderlik-ad">Bu metinde yaptığınız 3 dakikalık çalışmalar kendiliğinden sıralamaya işlenir; en iyi sonucunuz tutulur. Yazdıklarınız puanlama için sunucuya gönderilir, yalnızca doğru ve yanlış kelime sayısı otomatik takma adla saklanır. Duraklatılan çalışma sayılmaz.</p>
   <div class="op-liderlik-sekmeler" role="group" aria-label="Dönem">
     {donemler.map(([id, ad]) => (
@@ -37,13 +37,25 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
   .op-liderlik-liste > p { display: grid; place-content: center; min-height: 9.5rem; margin: 0; border: 1px dashed var(--op-line, var(--color-rule)); border-radius: 8px; color: var(--op-muted, var(--color-ink)); }
   .op-liderlik-liste > p[hidden] { display: none; }
   .op-liderlik-liste ol { margin: 0; padding: 0; list-style: none; counter-reset: sira; }
-  .op-liderlik-liste :global(li) { display: flex; align-items: center; gap: 12px; min-height: 3rem; border-bottom: 1px solid var(--op-line, var(--color-rule)); counter-increment: sira; }
-  .op-liderlik-liste :global(li:last-child) { border-bottom: 0; }
-  .op-liderlik-liste :global(li::before) { content: counter(sira); display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--op-line, var(--color-rule)); font-weight: 700; font-size: var(--text-sm); }
-  .op-liderlik-liste :global(li:first-child::before) { border-color: var(--op-accent, var(--color-ink)); background: var(--op-tint, var(--color-paper-3)); }
-  .op-liderlik-liste :global(.ml-ad) { min-width: 0; overflow-wrap: anywhere; }
-  .op-liderlik-liste :global(.ml-kelime) { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
-  .op-liderlik-liste :global(.ml-hiz) { white-space: nowrap; color: var(--op-muted, var(--color-ink)); font-size: .8rem; }
+  .op-liderlik-liste li { display: flex; align-items: center; gap: 12px; min-height: 3rem; border-bottom: 1px solid var(--op-line, var(--color-rule)); counter-increment: sira; }
+  .op-liderlik-liste li:last-child { border-bottom: 0; }
+  .op-liderlik-liste li::before { content: counter(sira); display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--op-line, var(--color-rule)); font-weight: 700; font-size: var(--text-sm); }
+  .op-liderlik-liste li:first-child::before { border-color: var(--op-accent, var(--color-ink)); background: var(--op-tint, var(--color-paper-3)); }
+  .op-liderlik-liste .ml-ad { min-width: 0; overflow-wrap: anywhere; }
+  .op-liderlik-liste .ml-kelime { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .op-liderlik-liste .ml-hiz { white-space: nowrap; color: var(--op-muted, var(--color-ink)); font-size: .8rem; }
+  .op-liderlik-kisisel { display:grid;gap:4px;margin:8px 0 12px;padding:12px;border:1px solid var(--op-line,var(--color-rule));border-radius:8px;background:var(--op-tint,var(--color-paper-2)); }
+  .op-liderlik-kisisel-etiket { font-size:.75rem;color:var(--op-muted,var(--color-ink)); }
+  .op-liderlik-kisisel strong { color:var(--op-accent,var(--color-ink)); }
+  .op-liderlik-kisisel p { margin:0;font-size:.85rem; }
+  .op-liderlik-liste li { display:grid;grid-template-columns:1.75rem minmax(0,1fr) max-content;gap:2px 10px;padding:9px 5px; }
+  .op-liderlik-liste li::before { grid-row:span 2; }
+  .op-liderlik-liste .ml-ad { grid-column:2 / -1;font-weight:650; }
+  .op-liderlik-liste .ml-kelime { grid-column:2;margin:0;font-size:.85rem; }
+  .op-liderlik-liste .ml-hiz { grid-column:3; }
+  .op-liderlik-liste li[data-ml-kendi] { background:var(--op-tint,var(--color-paper-2));border-radius:6px; }
+  [data-ml-kimlik] { color:var(--op-accent,var(--color-accent-text));font-size:var(--text-sm);font-weight:600;overflow-wrap:anywhere; }
+  [data-ml-kimlik][hidden] { display:none; }
   .op-liderlik-durum { margin: 0 0 8px; }
   .op-liderlik-durum:empty { display: none; }
 </style>

@@ -12,6 +12,9 @@ if (dialog) {
   const metin = bul('[data-ml-metin]');
   const durum = bul('[data-ml-durum]');
   const kisisel = bul('[data-ml-kisisel]');
+  const rumuz = bul('[data-ml-rumuz]');
+  let bilinenAd = '';
+  let kimlikIstek: Promise<void> | undefined;
   let idx: number | undefined;
   let nesil = 0;
   let seciliDonem: Donem = 'tum';
@@ -27,7 +30,7 @@ if (dialog) {
       const liste = hedef.querySelector<HTMLOListElement>(`[data-ml-donem="${donem}"]`)!;
       const bos = hedef.querySelector<HTMLElement>(`[data-ml-bos="${donem}"]`)!;
       const kayitlar = donemler?.[donem] ?? [];
-      liste.replaceChildren(...kayitlar.slice(0, 3).map(lider => {
+      liste.replaceChildren(...kayitlar.slice(0, hedef === modal ? 10 : 3).map(lider => {
         const satir = document.createElement('li');
         const ad = document.createElement('span');
         const kelime = document.createElement('strong');
@@ -46,6 +49,7 @@ if (dialog) {
       bos.hidden = !!kayitlar.length;
       bos.textContent = mesaj;
     }
+    if (hedef === modal) kendiSatiriniIsaretle();
   }
 
   // Pencerede bir dönem görünür; liste her açılışta tüm zamanlarla başlar.
@@ -61,21 +65,55 @@ if (dialog) {
   function kisiselCiz() {
     if (!kisiselSonuc) return;
     const kayit = kisiselSonuc.siralar[seciliDonem];
+    kimlikCiz(kisiselSonuc.ad);
     kisisel.textContent = kayit
-      ? `Takma adınız: ${kisiselSonuc.ad} · Sizin sıranız: ${kayit.sira}. · ${puanYazisi(kayit.dogru)}`
-      : `Takma adınız: ${kisiselSonuc.ad} · Bu dönemde sıralama kaydınız yok.`;
+      ? `Sizin sıranız: ${kayit.sira}. · ${puanYazisi(kayit.dogru)}`
+      : 'Bu dönemde sıralama kaydınız yok.';
+    kendiSatiriniIsaretle();
   }
+
+  function kimlikCiz(ad: string) {
+    bilinenAd = ad;
+    rumuz.textContent = ad;
+    document.querySelectorAll<HTMLElement>('[data-ml-kimlik]').forEach(el => {
+      el.hidden = false;
+      el.textContent = `Sıralama adınız: ${ad}`;
+    });
+  }
+
+  function kendiSatiriniIsaretle() {
+    const kayit = kisiselSonuc?.siralar[seciliDonem];
+    modal.querySelectorAll('[data-ml-kendi]').forEach(el => { el.removeAttribute('data-ml-kendi'); el.removeAttribute('aria-label'); });
+    if (!kayit || !kisiselSonuc) return;
+    const satir = modal.querySelector(`[data-ml-donem="${seciliDonem}"] li:nth-child(${kayit.sira})`);
+    if (satir?.querySelector('.ml-ad')?.textContent === kisiselSonuc.ad &&
+        satir.querySelector('.ml-kelime')?.textContent === `${kayit.dogru} doğru kelime`) {
+      satir.setAttribute('data-ml-kendi', '');
+      satir.setAttribute('aria-label', `${kayit.sira}. sıra, ${kisiselSonuc.ad}, sizin sonucunuz, ${puanYazisi(kayit.dogru)}`);
+    }
+  }
+
+  async function kisiselVeri(metinIdx: number): Promise<KisiselSiralama> {
+    const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik/ben`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kimlik: klavyeKimligi(), metinIdx }),
+    });
+    if (!yanit.ok) throw new Error();
+    const sonuc: KisiselSiralama = await yanit.json();
+    if (typeof sonuc.ad !== 'string' || !sonuc.siralar) throw new Error();
+    return sonuc;
+  }
+
+  function kimlikYukle(metinIdx: number) {
+    if (bilinenAd || kimlikIstek) return;
+    kimlikIstek = kisiselVeri(metinIdx).then(sonuc => kimlikCiz(sonuc.ad)).catch(() => {}).finally(() => { kimlikIstek = undefined; });
+  }
+  document.addEventListener('op:liderlik-kimlik', event => kimlikYukle((event as CustomEvent<number>).detail));
 
   async function kisiselSiraYukle(oAn: number) {
     if (idx === undefined) return;
     try {
-      const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik/ben`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kimlik: klavyeKimligi(), metinIdx: idx }),
-      });
-      if (!yanit.ok) throw new Error();
-      const sonuc: KisiselSiralama = await yanit.json();
-      if (typeof sonuc.ad !== 'string' || !sonuc.siralar) throw new Error();
+      const sonuc = await kisiselVeri(idx);
       if (oAn !== nesil || !modal.open) return;
       kisiselSonuc = sonuc;
       kisiselCiz();
@@ -85,8 +123,9 @@ if (dialog) {
   }
 
   document.addEventListener('op:liderlik-onizleme', async event => {
-    if (!onizleme) return;
     const yeni = (event as CustomEvent<number>).detail;
+    kimlikYukle(yeni);
+    if (!onizleme) return;
     if (yeni === onizlemeIdx) return;
     onizlemeIdx = yeni;
     onizlemeIstek?.abort();
@@ -143,6 +182,7 @@ if (dialog) {
     const secim = (event as CustomEvent<{ idx?: number; ad: string; sadeceGor: boolean }>).detail;
     idx = secim.idx;
     kisiselSonuc = undefined;
+    rumuz.textContent = bilinenAd || 'Yükleniyor…';
     kisisel.textContent = idx === undefined ? '' : 'Kişisel sıra yükleniyor…';
     metin.textContent = secim.ad || 'Sıralama resmî arşiv metinleri için kullanılabilir.';
     durum.textContent = secim.sadeceGor && idx !== undefined ? 'Çalışma süreniz işlemeye devam eder.' : '';

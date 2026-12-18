@@ -34,10 +34,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   <div class="container page" style="display:grid;gap:18px" data-op-gecmis-root>
     <section class="panel" data-solid aria-labelledby="op-gunluk-baslik">
       <div class="panel__head"><h2 id="op-gunluk-baslik">Günlük çalışma ve site süresi</h2></div>
-      <p class="op-gunluk-not" id="op-gunluk-not">İstanbul saatine göre son 90 gün. Süre, OnParmak sekmesi görünür ve odaktayken ölçülür. Toplam tuşa silme gibi doğruluğu değerlendirilemeyen vuruşlar dahildir. Kelime sayıları tamamlanan çalışma ve sınavlardan gelir. Çizgi, ölçüm kaydı bulunmadığını gösterir.</p>
+      <p class="op-gunluk-not" id="op-gunluk-not">İstanbul saatine göre son 90 gün. Süre, OnParmak sekmesi görünür ve odaktayken ölçülür. Toplam tuş, doğru ve hatalı tuşlar ile Backspace ve diğer ölçümleri içerir. Eski doğruluk yöntemiyle sayılan tuşlar “Ölçülmemiş” sütununda korunur. Kelime sayıları tamamlanan çalışma ve sınavlardan gelir. Çizgi, ölçüm kaydı bulunmadığını gösterir.</p>
       <div class="op-gunluk-kap" role="region" tabindex="0" aria-label="Kaydırılabilir günlük ölçüm tablosu">
         <table aria-describedby="op-gunluk-not">
-          <thead><tr><th scope="col">Gün</th><th scope="col">Toplam tuş</th><th scope="col">Doğru tuş</th><th scope="col">Hatalı tuş</th><th scope="col">Doğru kelime</th><th scope="col">Yanlış kelime</th><th scope="col">Site süresi</th></tr></thead>
+          <thead><tr><th scope="col">Gün</th><th scope="col">Toplam tuş</th><th scope="col">Doğru tuş</th><th scope="col">Hatalı tuş</th><th scope="col">Backspace</th><th scope="col">Ölçülmemiş / diğer</th><th scope="col">Doğru kelime</th><th scope="col">Yanlış kelime</th><th scope="col">Site süresi</th></tr></thead>
           <tbody data-op-gunluk-satirlar><tr><td colspan="7">Henüz günlük kayıt yok.</td></tr></tbody>
         </table>
       </div>
@@ -204,7 +204,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     color: contrast-color(var(--hm-bg));
   }
 }
-:global(.op-hm-key b){font-size:13px;line-height:1.1;}
+  :global(.op-hm-duzeltme){display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:8px 12px;border:1px solid var(--op-line);border-radius:6px;color:var(--op-muted);font-size:13px;}
+  :global(.op-hm-duzeltme strong){color:var(--op-heading);}
+  :global(.op-hm-key b){font-size:13px;line-height:1.1;}
 :global(.op-hm-key small){font-size:10px;opacity:0.9;line-height:1.1;}
 :global(.op-hm-ikili-baslik){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px;}
 :global(.op-hm-ikili-list){display:flex;flex-wrap:wrap;gap:8px;}

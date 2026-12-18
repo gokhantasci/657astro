@@ -596,32 +596,22 @@ if (root) {
       if (st === 'zen') return '';
       const kelime = run.wordsState?.words[run.wordsState.idx];
       return kelime === undefined ? run.target : kelime + ' ';
+    }, (tus, sinif) => {
+      const simdi = performance.now();
+      const dtMs = run.sonVurusMs > 0 ? simdi - run.sonVurusMs : 0;
+      const sn = run.started ? Math.floor((simdi - run.started) / 1000) : 0;
+      if (tus === 'Backspace') {
+        run.backspaces++;
+        beep(true, 'sil');
+        run.vuruslar.push({ key: tus, dtMs: dtMs >= 15 && dtMs <= 2000 ? dtMs : 0, sn });
+      } else if (dtMs >= 15 && dtMs <= 2000) {
+        run.vuruslar.push({ key: tus, dtMs, sn, dogru: typeof sinif === 'boolean' ? sinif : undefined });
+      }
+      run.sonVurusMs = simdi;
     });
     input.addEventListener('keydown', (e: Event) => {
       const ke = e as KeyboardEvent;
       if (ke.isComposing || run.composing) return;
-      if (ke.key === 'Backspace') {
-        run.backspaces++;
-        beep(true, 'sil');
-      }
-      if (!ke.ctrlKey && !ke.metaKey && !ke.altKey && (ke.key === ' ' || ke.key === 'Backspace' || ke.key.length === 1)) {
-        const simdi = performance.now();
-        if (run.sonVurusMs > 0) {
-          const dtMs = simdi - run.sonVurusMs;
-          if (dtMs >= 15 && dtMs <= 2000) {
-            const sn = run.started ? Math.floor((simdi - run.started) / 1000) : 0;
-            const beklenen = run.target[run.typed.length];
-            run.vuruslar.push({
-              key: ke.key,
-              dtMs,
-              sn,
-              beklenen,
-              dogru: beklenen !== undefined ? ke.key === beklenen : undefined,
-            });
-          }
-        }
-        run.sonVurusMs = simdi;
-      }
       if (st === 'akis' && run.wordsState && ke.key === ' ') {
         ke.preventDefault();
         if (!run.started) startTimer();

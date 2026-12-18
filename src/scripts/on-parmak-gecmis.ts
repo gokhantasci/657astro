@@ -406,16 +406,19 @@ if (root) {
       const minMs = msDegerler.length ? Math.min(...msDegerler) : 120;
       const maxMs = msDegerler.length ? Math.max(...msDegerler) : 340;
       const yavasIkili = enYavasIkililer(tel, 10);
+      const yavasHarfButonu = `<a class="op-kb-btn" style="text-decoration:none;font-size:12px" href="${prefix}/sinav/?yontem=yavas-harf&klavye=${hedefKb}&sure=180">Yavaş Harfleri Çalış →</a>`;
       if (elTelNot) {
         elTelNot.textContent = tel.toplamVurus > 0
           ? `${hedefKb.toUpperCase()} Klavye · ${tel.toplamVurus.toLocaleString('tr-TR')} vuruş · ${tel.oturumSayisi} oturum`
           : `${hedefKb.toUpperCase()} Klavye · Veri toplanıyor`;
       }
 
+      const duzeltme = tel.backspace;
+      const backspaceHtml = `<div class="op-hm-duzeltme"><strong>Backspace</strong><span>${duzeltme ? `${duzeltme.adet.toLocaleString('tr-TR')} kullanım${duzeltme.olculen ? ` · ${duzeltme.emaMs} ms` : ''}` : 'Henüz ölçüm yok'}</span></div>`;
       if (tel.toplamVurus < 5) {
         elTelemetri.innerHTML = `<p style="margin:0;font-size:13.5px;color:var(--op-muted)">
           Sınav, Hız Testi veya Dersler modunda bir çalışma tamamladığınızda <strong>${hedefKb.toUpperCase()} klavye</strong> için çapraz oturum harf gecikme ısı haritası (ms), Keybr ustalık güveni (%) ve en yavaş 10 harf ikilisi (bigram) burada otomatik oluşur.
-        </p>`;
+        </p>` + backspaceHtml;
       } else {
         const kbHtml = `<div class="op-hm-kb">${harfSatirlari
           .map(
@@ -449,7 +452,7 @@ if (root) {
               .join('')}</div>`
           : `<p style="margin:0;font-size:12.5px;color:var(--op-muted)">Bigram (ikili harf geçişi) sıralaması için en az 2 kez ölçülmüş harf geçişleri birikmeye devam ediyor.</p>`;
 
-        elTelemetri.innerHTML = kbHtml + ikiliHtml;
+        elTelemetri.innerHTML = kbHtml + backspaceHtml + `<div class="op-hm-ikili-baslik">${yavasHarfButonu}</div>` + ikiliHtml;
       }
     }
 

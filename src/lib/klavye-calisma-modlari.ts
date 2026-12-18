@@ -38,6 +38,7 @@ export type CalismaYontemi =
   | 'dikte'
   | 'sik-kelime'
   | 'zayif-tus'
+  | 'yavas-harf'
   | 'zayif-ikili'
   | 'adaptif-koc'
   | 'hece'
@@ -205,6 +206,20 @@ export function zayifTusCalismasiUret(
     sonuc.push(havuz[i % havuz.length]);
   }
   return sonuc.join(' ');
+}
+
+/** Yoğunluğu ve tekrar adedini birlikte puanlayan, farklı gerçek kelimelerden alıştırma. */
+export function yavasHarfCalismasiUret(metin: string, yavasHarfler: readonly string[], hedefAdet = 100): string {
+  const harfler = [...new Set(yavasHarfler.filter(h => /^[a-zçğıöşü]$/.test(h)))].slice(0, 5);
+  const adaylar = [...new Set(`${metin} ${EN_SIK_TURKCE_KELIMELER.join(' ')}`.toLocaleLowerCase('tr-TR').match(/[a-zçğıöşü]+/g)?.filter(kelime => kelime.length >= 3 && kelime.length <= 18) ?? [])];
+  const puanli = adaylar.map(kelime => {
+    const adetler = harfler.map(harf => [...kelime].filter(c => c === harf).length);
+    const adet = adetler.reduce((a, b) => a + b, 0);
+    const agirlik = adetler.reduce((toplam, sayi, idx) => toplam + sayi * (harfler.length - idx), 0);
+    return { kelime, adet, puan: agirlik + 3 * adet / kelime.length };
+  }).filter(x => x.adet > 0).sort((a, b) => b.puan - a.puan || a.kelime.localeCompare(b.kelime, 'tr-TR'));
+  const havuz = (puanli.length ? puanli.map(x => x.kelime) : adaylar).slice(0, Math.max(hedefAdet, 1));
+  return Array.from({ length: hedefAdet }, (_, i) => havuz[i % havuz.length]).join(' ');
 }
 
 /**

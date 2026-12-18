@@ -26,7 +26,8 @@ function tabloyuGuncelle() {
       gun.scope = 'row';
       gun.append(zaman);
       row.append(gun);
-      for (const deger of [yaz(kayit.tus), yaz(kayit.dogruTus), yaz(kayit.yanlisTus),
+      const diger = kayit.tus === undefined ? undefined : (kayit.bilinmeyenTus ?? 0) + (kayit.eskiTus ?? 0);
+      for (const deger of [yaz(kayit.tus), yaz(kayit.dogruTus), yaz(kayit.yanlisTus), yaz(kayit.backspaceTus), yaz(diger),
         yaz(kayit.dogruKelime), yaz(kayit.yanlisKelime), sure(kayit.gorunurMs)]) {
         row.insertCell().textContent = deger;
       }
@@ -35,7 +36,7 @@ function tabloyuGuncelle() {
     if (!satirlar.length) {
       const row = document.createElement('tr');
       const cell = row.insertCell();
-      cell.colSpan = 7;
+      cell.colSpan = 9;
       cell.textContent = 'Henüz günlük kayıt yok.';
       satirlar.push(row);
     }
