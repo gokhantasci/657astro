@@ -1,0 +1,47 @@
+{
+  "kapsamSurumu": "pgm-sozlu-ilan-karsilastirma-2026-12-17",
+  "konular": {
+    "kalem-ve-genel-hukuk": { "ad": "Genel hukuk ve kalem mevzuatı", "puan": 40, "soru": null },
+    "muhendislik-teknik-bilgi": { "ad": "Başvurulan mühendislik pozisyonunun teknik bilgisi", "puan": 40, "soru": null },
+    "ataturk-ilkeleri-ve-inkilap": { "ad": "Atatürk ilkeleri ve inkılâp tarihi", "puan": 20, "soru": null },
+    "genel-kultur": { "ad": "Genel kültür", "puan": 20, "soru": null, "ornekSoruId": "sorutxt-resmi-2709-2" },
+    "kavrama-ve-ifade": { "ad": "Bir konuyu kavrama ve ifade yeteneği", "puan": 20, "soru": null },
+    "bilisim-pozisyon-kodu": { "ad": "Pozisyon kodunun genel, özel ve tercih edilen nitelikleri", "puan": null, "soru": null }
+  },
+  "ilanlar": [
+    {
+      "id": "pgm-2026-adli-idari-tasra",
+      "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2026sozlesmelitasra",
+      "kaynakBolumu": "VI",
+      "basvuruBaslangici": "2026-06-07",
+      "basvuruSonu": "2026-06-22T23:59:59+03:00",
+      "azamiGrup": null,
+      "profiller": [
+        { "unvan": "zabit-katibi", "konular": ["kalem-ve-genel-hukuk", "ataturk-ilkeleri-ve-inkilap", "genel-kultur", "kavrama-ve-ifade"] },
+        { "unvan": "mubasir", "konular": ["kalem-ve-genel-hukuk", "ataturk-ilkeleri-ve-inkilap", "genel-kultur", "kavrama-ve-ifade"] }
+      ]
+    },
+    {
+      "id": "pgm-2026-sozlesmeli-muhendis",
+      "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2026-yili-sozlesmeli-muhendis-alimi-ilani14122026041148",
+      "kaynakBolumu": "VI",
+      "basvuruBaslangici": "2026-12-15",
+      "basvuruSonu": "2026-12-29T23:59:59+03:00",
+      "azamiGrup": 1,
+      "profiller": [
+        { "unvan": "sozlesmeli-muhendis", "konular": ["muhendislik-teknik-bilgi", "ataturk-ilkeleri-ve-inkilap", "genel-kultur", "kavrama-ve-ifade"] }
+      ]
+    },
+    {
+      "id": "pgm-2026-sozlesmeli-bilisim",
+      "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516",
+      "kaynakBolumu": "VII",
+      "basvuruBaslangici": "2026-12-15",
+      "basvuruSonu": "2026-12-29T23:59:59+03:00",
+      "azamiGrup": 2,
+      "profiller": [
+        { "unvan": "sozlesmeli-bilisim", "konular": ["bilisim-pozisyon-kodu"] }
+      ]
+    }
+  ]
+}

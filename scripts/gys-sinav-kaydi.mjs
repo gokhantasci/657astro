@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import {
-  dugumBul, dugumSorulari, resmiDenemeyeUygun, resmiDenemePlani,
+  dugumBul, dugumSorulari, resmiDenemeyeUygun, resmiDenemePlani, soruyuHazirla,
 } from '../src/lib/gys-motor.ts';
 import {
-  kaynakFarki, ortakSoru, pgmSinavKayitlari, sinavKimligi,
+  kaynakFarki, ortakNormluSoru, pgmAlimSozluKapsami, pgmSinavKayitlari, sinavKimligi,
 } from '../src/lib/gys-sinav-kaydi.ts';
 
 const oku = async (url) => JSON.parse(await readFile(url, 'utf8'));
@@ -189,14 +189,26 @@ function icraKabul(sinav, uygun) {
   };
   const adaylar = [...new Set(baglantilar.map((kayit) => kayit.soruId))].map((id) => banka.get(id));
   const plan = resmiDenemePlani(agac, adaylar);
-  const soruKumeleri = new Set();
+  const soruKumeleri = new Map();
   let tam = 0;
+  let gosterim = 0;
   for (let i = 1; i <= 100; i += 1) {
     const deneme = resmiDenemePlani(agac, adaylar, tohumluRng(i));
     const kimlikler = new Set(deneme.sorular.map((soru) => soru.id));
     if (deneme.tam && kimlikler.size === sinav.soru && deneme.tabakalar.every((tabaka) => tabaka.secilen === tabaka.kota)) {
+      const secenekRng = tohumluRng(i);
+      for (const soru of deneme.sorular) {
+        const hazir = soruyuHazirla(soru, 'klasik', secenekRng);
+        assert.ok(hazir, soru.id);
+        assert.equal(new Set(hazir.siklar.map(sik => sik.metin)).size, 5, soru.id);
+        const dogru = hazir.siklar.filter(sik => sik.dogru);
+        assert.deepEqual(dogru.map(sik => sik.harf), [hazir.dogruHarf], soru.id);
+        assert.deepEqual(dogru.map(sik => sik.metin), soru.dogru, soru.id);
+        gosterim += 1;
+      }
       tam += 1;
-      soruKumeleri.add(JSON.stringify([...kimlikler].sort()));
+      const kimlikListesi = JSON.stringify([...kimlikler].sort());
+      if (!soruKumeleri.has(kimlikListesi)) soruKumeleri.set(kimlikListesi, { tohum: i, soruKumesiSha256: hash(kimlikListesi) });
     }
   }
   return {
@@ -207,6 +219,8 @@ function icraKabul(sinav, uygun) {
     tamPlan: tam === 100,
     yerelMod: tam === 100 ? 'tam-deneme-adayi' : 'pratik',
     farkliSoruKumeleri: soruKumeleri.size,
+    ornekKitapciklar: [...soruKumeleri.values()].slice(0, 2),
+    dogrulanmisKitapcikGosterimi: gosterim,
     tohum: { tam, toplam: 100 },
   };
 }
@@ -214,6 +228,19 @@ function icraKabul(sinav, uygun) {
 async function kabul() {
   const banka = await oku(repo('public/dosyalar/gys-sorular-havuz.json'));
   const uygun = banka.filter((soru) => !soru.pasif && resmiDenemeyeUygun(soru));
+  const uygunBanka = new Map(uygun.map(soru => [soru.id, soru]));
+  const alimlar = await oku(repo('src/data/gys-pgm-sozlu-alimlari.json'));
+  const alimSozluKapsamlari = alimlar.ilanlar.flatMap(ilan => ilan.profiller.map(({ unvan }) => {
+    const kapsam = pgmAlimSozluKapsami(ilan.id, unvan, 'sozlu', uygunBanka);
+    assert.ok(kapsam, ilan.id + ' ' + unvan);
+    return {
+      ...kapsam,
+      konular: kapsam.konular.map(({ ornekSoru, ...konu }) => {
+        if ('ornekSoruId' in konu) assert.equal(ornekSoru?.id, konu.ornekSoruId);
+        return konu;
+      }),
+    };
+  }));
   const icraPilot = await oku(repo('src/data/gys-icra-pilot-sorular.json'));
   const bankaKimlikleri = new Set(banka.map((soru) => soru.id));
   assert.equal(new Set(icraPilot.map((soru) => soru.id)).size, icraPilot.length, 'Yinelenen İcra pilot kimliği');
@@ -221,18 +248,23 @@ async function kabul() {
     'İcra yerel pilot sorusu yayın bankasıyla çakışıyor veya kullanıma uygun değil');
   const icraHavuzu = [...uygun, ...icraPilot];
   const ortaklar = veri.ortakSorular.map((kayit) => {
-    const baglantilar = kayit.baglantilar.map(({ sinav, konu, tarih }) => {
+    const canonical = kayit.dayanaklar ? kayit : {
+      ...kayit, anaKaynakId: kayit.kaynakId, dayanaklar: [kayit],
+    };
+    const baglantilar = kayit.baglantilar.map(({ sinav, konu, tarih, normlar }) => {
       const profil = pgm.find((kayit) => kayit.pgmDugumId === sinav);
       const dugum = dugumBul(dugumBul(kok, profil.pgmDugumId), konu);
       const kapsam = new Map(dugumSorulari(dugum, uygun).map((soru) => [soru.id, soru]));
-      const kaynak = kaynaklar.get(kayit.kaynakId);
-      const soru = ortakSoru(kayit, kayit.norm, tarih, kaynak, kapsam);
+      const hedef = normlar ?? (kayit.norm ? [kayit.norm] : []);
+      const soru = ortakNormluSoru(canonical, hedef, tarih, kaynaklar, kapsam);
       assert.ok(soru, 'Konu ve norm için uygun ortak soru bulunamadı: ' + konu);
-      assert.equal(ortakSoru(kayit, { ...kayit.norm, surum: 'farkli-surum' }, tarih, kaynak, kapsam), undefined);
-      return { sinav, konu, tarih, soru };
+      const hataliHedef = [{ ...hedef[0], surum: hedef[0].surum + '-farkli' }, ...hedef.slice(1)];
+      assert.equal(ortakNormluSoru(canonical, hataliHedef, tarih, kaynaklar, kapsam), undefined);
+      return { sinav, konu, tarih, normlar, soru };
     });
     assert.equal(new Set(baglantilar.map((baglanti) => baglanti.soru)).size, 1, 'Tek banka kaydı kullanılmalıdır');
-    return { soruId: kayit.soruId, norm: kayit.norm, baglantilar: baglantilar.map(({ sinav, konu, tarih }) => ({ sinav, konu, tarih })) };
+    const dayanaklar = kayit.dayanaklar;
+    return { soruId: kayit.soruId, norm: kayit.norm, dayanaklar, baglantilar: baglantilar.map(({ soru, ...baglanti }) => baglanti) };
   });
 
   const pilotlar = new Set(ortaklar.flatMap((ortak) => ortak.baglantilar.map((baglanti) => baglanti.sinav)));
@@ -256,7 +288,7 @@ async function kabul() {
     }
     return { ...sinav, uygunBenzersiz: new Set(adaylar.map((soru) => soru.id)).size, eksikKotalar, tamPlan: plan.tam, tohum };
   });
-  return { kurumlar: veri.kurumlar, kaynaklar: [...kaynaklar.values()], ortaklar, icraArsivi: veri.icraArsivi, matris };
+  return { kurumlar: veri.kurumlar, kaynaklar: [...kaynaklar.values()], ortaklar, alimSozluKapsamlari, icraArsivi: veri.icraArsivi, matris };
 }
 
 const [, , komut, girdi] = process.argv;

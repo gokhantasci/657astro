@@ -1,4 +1,25 @@
 import type { GysAgacDugum, GysSoru } from './gys-motor';
+import pgmSozluAlimlari from '../data/gys-pgm-sozlu-alimlari.json' with { type: 'json' };
+
+/** Alım kapsamı yalnızca ilandaki unvan ve sözlü sınav aşamasıyla eşleşir. */
+export function pgmAlimSozluKapsami(
+  ilanId: string, unvan: string, asama: string, ortakBanka: ReadonlyMap<string, GysSoru>,
+) {
+  if (asama !== 'sozlu') return undefined;
+  const ilan = pgmSozluAlimlari.ilanlar.find(kayit => kayit.id === ilanId);
+  const profil = ilan?.profiller.find(kayit => kayit.unvan === unvan);
+  if (!ilan || !profil) return undefined;
+  const konular = profil.konular.map(id => {
+    const konu = pgmSozluAlimlari.konular[id as keyof typeof pgmSozluAlimlari.konular];
+    const soruId = 'ornekSoruId' in konu ? konu.ornekSoruId : undefined;
+    return { id, ...konu, ornekSoru: soruId ? ortakBanka.get(soruId) : undefined };
+  });
+  return {
+    ilanId: ilan.id, unvan, asama, kapsamSurumu: pgmSozluAlimlari.kapsamSurumu,
+    kaynak: ilan.url, kaynakBolumu: ilan.kaynakBolumu, basvuruBaslangici: ilan.basvuruBaslangici,
+    basvuruSonu: ilan.basvuruSonu, azamiGrup: ilan.azamiGrup, konular,
+  };
+}
 
 export interface SinavKimligi {
   kurum: string;
@@ -104,42 +125,71 @@ export interface NormSurumu {
   sonGun?: string;
 }
 
-export interface OrtakSoruKaydi {
-  soruId: string;
+interface OrtakNormDayanagi {
   norm: NormSurumu;
   kaynakId: string;
   izin: 'mevzuattan-ozgun-uretim' | 'acik-izin';
+}
+
+export interface OrtakSoruKaydi extends OrtakNormDayanagi {
+  soruId: string;
   zorluk: GysSoru['seviye'];
+}
+
+interface OrtakNormluSoruKaydi {
+  soruId: string;
+  zorluk: GysSoru['seviye'];
+  anaKaynakId: string;
+  dayanaklar: readonly OrtakNormDayanagi[];
+}
+
+function maddeKimligi(madde: NonNullable<GysSoru['maddeler']>[number] & { bent?: string }): string {
+  return JSON.stringify([madde.kanun, madde.madde, madde.fikra ?? null, madde.bent ?? null]);
 }
 
 function normKimligi(norm: NormSurumu): string {
   return JSON.stringify([
-    norm.kanun, norm.madde, norm.fikra ?? null, norm.bent ?? null,
-    norm.kapsam, norm.surum, norm.yururluk, norm.sonGun ?? null,
+    maddeKimligi(norm), norm.kapsam, norm.surum, norm.yururluk, norm.sonGun ?? null,
   ]);
+}
+
+/** Her dayanak, hedef profilin sürümü ve soru kaydındaki maddeyle birebir eşleşmelidir. */
+export function ortakNormluSoru(
+  kayit: OrtakNormluSoruKaydi, normlar: readonly NormSurumu[], tarih: string,
+  kaynaklar: ReadonlyMap<string, ResmiKaynak>, kapsamSorulari: ReadonlyMap<string, GysSoru>,
+): GysSoru | undefined {
+  const soru = kapsamSorulari.get(kayit.soruId);
+  const anaKaynak = kaynaklar.get(kayit.anaKaynakId);
+  if (!soru || soru.pasif || soru.seviye !== kayit.zorluk || !anaKaynak ||
+      soru.kaynak.replace(/\/$/, '') !== anaKaynak.url.replace(/\/$/, '') ||
+      !kayit.dayanaklar.some(dayanak => dayanak.kaynakId === kayit.anaKaynakId)) return;
+  if (soru.dogru.length < 1 || new Set(soru.yanlis).size < 4 ||
+      soru.dogru.some(dogru => soru.yanlis.includes(dogru))) return;
+
+  const maddeler = new Set(soru.maddeler?.map(maddeKimligi));
+  const hedefler = new Set(normlar.map(normKimligi));
+  if (!soru.maddeler?.length || maddeler.size !== soru.maddeler.length ||
+      maddeler.size !== kayit.dayanaklar.length || maddeler.size !== normlar.length ||
+      hedefler.size !== normlar.length) return;
+
+  for (const { norm, kaynakId, izin } of kayit.dayanaklar) {
+    const kaynak = kaynaklar.get(kaynakId);
+    if (!maddeler.delete(maddeKimligi(norm)) || !hedefler.delete(normKimligi(norm)) ||
+        norm.kapsam !== soru.bolum || tarih < norm.yururluk || (norm.sonGun && tarih > norm.sonGun) ||
+        kaynak?.id !== kaynakId || kaynak.izin !== izin ||
+        (izin === 'mevzuattan-ozgun-uretim' && kaynak.tur !== 'mevzuat')) return;
+  }
+  return soru;
 }
 
 export function ortakSoru(
   kayit: OrtakSoruKaydi, norm: NormSurumu, tarih: string, kaynak: ResmiKaynak | undefined,
   kapsamSorulari: ReadonlyMap<string, GysSoru>,
 ): GysSoru | undefined {
-  if (normKimligi(kayit.norm) !== normKimligi(norm) || tarih < norm.yururluk ||
-      (norm.sonGun && tarih > norm.sonGun) || kaynak?.id !== kayit.kaynakId ||
-      kaynak.izin !== kayit.izin || (kayit.izin === 'mevzuattan-ozgun-uretim' && kaynak.tur !== 'mevzuat')) {
-    return;
-  }
-  const soru = kapsamSorulari.get(kayit.soruId);
-  if (!soru || soru.pasif || soru.seviye !== kayit.zorluk || soru.bolum !== norm.kapsam ||
-      soru.kaynak.replace(/\/$/, '') !== kaynak.url.replace(/\/$/, '')) return;
-  if (soru.dogru.length < 1 || new Set(soru.yanlis).size < 4 ||
-      soru.dogru.some((dogru) => soru.yanlis.includes(dogru))) return;
-
-  // Birden çok dayanağı olan soru için her normun bağımsız sürüm eşlemesi gerekir.
-  if (soru.maddeler?.length !== 1) return;
-  const [madde] = soru.maddeler;
-  const bent = 'bent' in madde ? madde.bent : undefined;
-  return madde.kanun === norm.kanun && madde.madde === norm.madde &&
-    madde.fikra === norm.fikra && bent === norm.bent ? soru : undefined;
+  return ortakNormluSoru(
+    { soruId: kayit.soruId, zorluk: kayit.zorluk, anaKaynakId: kayit.kaynakId, dayanaklar: [kayit] },
+    [norm], tarih, kaynak ? new Map([[kaynak.id, kaynak]]) : new Map(), kapsamSorulari,
+  );
 }
 
 export interface KaynakAnlikGoruntu {
