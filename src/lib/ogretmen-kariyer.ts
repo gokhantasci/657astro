@@ -28,6 +28,7 @@ export interface KariyerDonemi {
   /** Hizmet süresinin hesaplandığı tarih (bu tarih dâhil). */
   sureTarihi: string;
   takvim: TakvimAdimi[];
+  bakanlikDisiTakvim?: TakvimAdimi[];
 }
 
 /** Bakanlığa bağlı resmî ve özel öğretim kurumları için EK-1 takvimleri (en yeni önce). */
@@ -40,6 +41,7 @@ export const DONEMLER: KariyerDonemi[] = [
     sureTarihi: '2026-12-31',
     takvim: [
       { ad: 'MEBBİS kayıtlarının güncellenmesi', bas: '2026-08-31', bit: '2026-09-09' },
+      { ad: 'İl değerlendirme komisyonunun oluşturulması', bas: '2026-08-31', bit: '2026-08-31' },
       { ad: 'Eğitim programına başvuru (MEBBİS)', bas: '2026-09-01', bit: '2026-09-09' },
       { ad: 'Başvuruların değerlendirilmesi ve onayı', bas: '2026-09-01', bit: '2026-09-11' },
       { ad: 'Eğitimler (ÖBA)', bas: '2026-09-04', bit: '2026-12-18' },
@@ -47,6 +49,14 @@ export const DONEMLER: KariyerDonemi[] = [
       { ad: 'Ek başvuruların değerlendirilmesi ve onayı', bas: '2026-11-02', bit: '2026-11-11' },
       { ad: 'Ek başvuru sahiplerinin eğitimleri (ÖBA)', bas: '2026-11-03', bit: '2026-12-18' },
       { ad: 'Sertifikaların düzenlenmesi', bas: '2026-09-04', bit: '2027-01-29' },
+    ],
+    bakanlikDisiTakvim: [
+      { ad: 'Eğitime katılacakların listesinin MEB’e gönderilmesi', bas: '2026-09-01', bit: '2026-09-11' },
+      { ad: 'Eğitimler (ÖBA)', bas: '2026-09-04', bit: '2026-12-18' },
+      { ad: 'Ek başvuru listesinin MEB’e gönderilmesi', bas: '2026-11-02', bit: '2026-11-11' },
+      { ad: 'Ek başvuru sahiplerinin eğitimleri (ÖBA)', bas: '2026-11-03', bit: '2026-12-18' },
+      { ad: 'Sertifika alacakların listesinin MEB’e gönderilmesi', bas: '2026-09-04', bit: '2027-01-29' },
+      { ad: 'Sertifikaların düzenlenmesi', bas: '2026-09-04', bit: '2027-02-12' },
     ],
   },
   {

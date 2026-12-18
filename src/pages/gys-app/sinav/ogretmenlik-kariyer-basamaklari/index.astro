@@ -10,6 +10,15 @@ const path = '/sinav/ogretmenlik-kariyer-basamaklari/';
 const bugun = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10); // Türkiye saati
 const [guncel, ...arsiv] = DONEMLER;
 const acik = acikBasvuruDonemi(bugun);
+const takvimler = [
+  { id: 'ek1', ad: 'MEB resmî ve özel öğretim kurumları', not: 'Süreci MEBBİS üzerinden takip edin.', adimlar: guncel.takvim },
+  ...(guncel.bakanlikDisiTakvim ? [{
+    id: 'ek2',
+    ad: 'Bakanlık dışındaki kamu kurum ve kuruluşları',
+    not: 'Listeleri kurumunuz MEB’e gönderir. Şartları sağlayanlar sertifikalarını e-Devlet üzerinden alabilir.',
+    adimlar: guncel.bakanlikDisiTakvim,
+  }] : []),
+];
 const durumAdi = { bitti: 'Bitti', suruyor: 'Sürüyor', gelecek: 'Başlamadı' } as const;
 const aralik = (bas: string, bit: string) => (bas === bit ? gun(bas) : `${gun(bas)} ile ${gun(bit)} arası`);
 
@@ -43,9 +52,15 @@ const jsonLd = [
         <p><b>{acik.ad}</b> başvurusu açık ya da yakında açılacak. Tarihleri aşağıdaki takvimden izleyin.</p>
       ) : (
         <p>
-          <b>Şu anda açık başvuru dönemi yok.</b> {guncel.ad} başvuruları bitti; eğitimlerin son günü {gun(guncel.takvim.find((a) => a.ad === 'Eğitimler (ÖBA)')!.bit)}, sertifikalar {gun(guncel.takvim.at(-1)!.bit)} tarihine kadar düzenlenir. Yeni dönemin tarihleri MEB Personel Genel Müdürlüğü kılavuzuyla duyurulur.
+          <b>Şu anda açık başvuru dönemi yok.</b> {guncel.ad} ÖBA eğitiminin son günü {gun(guncel.takvim.find((a) => a.ad === 'Eğitimler (ÖBA)')!.bit)}. Sertifika düzenleme son günü kurum türüne göre değişir.
         </p>
       )}
+      <ul class="okb-son-tarihler" aria-label="Kurum türüne göre sertifika düzenleme son günleri">
+        {takvimler.map(({ ad, adimlar }) => (
+          <li>{ad} <b>{gun(adimlar.find(({ ad }) => ad === 'Sertifikaların düzenlenmesi')!.bit)}</b></li>
+        ))}
+      </ul>
+      <p class="gys-ipucu">Yeni dönemin tarihleri MEB Personel Genel Müdürlüğü kılavuzuyla duyurulur.</p>
       <p class="gys-ipucu">Bilgiler {guncel.ad} kılavuzuna ({guncel.kilavuzAyi}) göredir. Bu sayfa {gun(bugun)} tarihinde derlendi.</p>
     </div>
     <div class="gys-basla__eylem">
@@ -100,19 +115,25 @@ const jsonLd = [
 
   <section class="gys-kagit" aria-labelledby="okb-takvim">
     <h2 id="okb-takvim">{guncel.ad} takvimi</h2>
-    <p class="gys-ipucu">Bakanlığa bağlı resmî ve özel öğretim kurumlarında görev yapanlar için (kılavuz EK-1). Bakanlık dışındaki kurumlarda görev yapanların başvurusu kendi kurumları üzerinden alınır.</p>
-    <ol class="okb-takvim">
-      {guncel.takvim.map((a) => {
-        const d = adimDurumu(a, bugun);
-        return (
-          <li data-okb-adim data-bas={a.bas} data-bit={a.bit} data-durum={d}>
-            <span class="okb-takvim__ad">{a.ad}</span>
-            <span class="okb-takvim__tarih num">{aralik(a.bas, a.bit)}</span>
-            <span class="okb-takvim__durum" data-okb-adim-durum>{durumAdi[d]}</span>
-          </li>
-        );
-      })}
-    </ol>
+    <p class="gys-ipucu">Hizmet süresi hesabında {gun(guncel.sureTarihi)} dâhil olmak üzere bu tarihe kadar geçen süre dikkate alınır.</p>
+    {takvimler.map(({ id, ad, not, adimlar }) => (
+      <section class="okb-kurum" aria-labelledby={`okb-${id}`} data-okb-kurum={id}>
+        <h3 id={`okb-${id}`}>{ad} ({id === 'ek1' ? 'EK-1' : 'EK-2'})</h3>
+        <p class="gys-ipucu">{not}</p>
+        <ol class="okb-takvim">
+          {adimlar.map((a) => {
+            const d = adimDurumu(a, bugun);
+            return (
+              <li data-okb-adim data-bas={a.bas} data-bit={a.bit} data-durum={d}>
+                <span class="okb-takvim__ad">{a.ad}</span>
+                <span class="okb-takvim__tarih num">{aralik(a.bas, a.bit)}</span>
+                <span class="okb-takvim__durum" data-okb-adim-durum>{durumAdi[d]}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
   </section>
 
   <section class="gys-kagit" aria-labelledby="okb-haklar">
@@ -232,6 +253,8 @@ const jsonLd = [
   .okb-sonuc { margin-top: 1rem; padding: .9rem 1rem; border-left: 4px solid var(--r, var(--color-accent)); }
   .okb-sonuc[data-uygun='true'] { border-left-color: var(--color-success, #1b7a3a); }
   .okb-sonuc__baslik { font-weight: 700; margin: 0 0 .4rem; }
+  .okb-son-tarihler { margin-block: .5rem; padding-inline-start: 1.25rem; }
+  .okb-kurum + .okb-kurum { margin-top: 1.5rem; }
   .okb-takvim { list-style: none; padding: 0; margin: 0; }
   .okb-takvim li { display: grid; grid-template-columns: 1fr auto auto; gap: .25rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--cizgi, var(--color-border)); }
   .okb-takvim__durum { font-weight: 700; }
