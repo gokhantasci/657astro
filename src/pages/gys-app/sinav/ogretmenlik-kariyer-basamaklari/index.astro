@@ -1,0 +1,252 @@
+---
+// Uzman öğretmenlik ve başöğretmenlik rehberi (Dot fnd_69cdd0ad, K-983). Sınav değil, eğitim ve şart rehberidir:
+// 7528 sayılı Kanun m.20 ve Geçici m.3 ile kariyer basamaklarında yazılı sınav yoktur.
+// Adres /sinav/ altındadır çünkü gys.657.com.tr nginx kuralı bu öneki zaten statik köke yönlendirir (docs/gys-yayin.md).
+import GysIcerik from '../../../../components/GysIcerik.astro';
+import { DONEMLER, KAYNAKLAR, KANUN_YURURLUK, acikBasvuruDonemi, adimDurumu } from '../../../../lib/ogretmen-kariyer';
+import { gun } from '../../../../lib/bicim';
+
+const path = '/sinav/ogretmenlik-kariyer-basamaklari/';
+const bugun = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10); // Türkiye saati
+const [guncel, ...arsiv] = DONEMLER;
+const acik = acikBasvuruDonemi(bugun);
+const durumAdi = { bitti: 'Bitti', suruyor: 'Sürüyor', gelecek: 'Başlamadı' } as const;
+const aralik = (bas: string, bit: string) => (bas === bit ? gun(bas) : `${gun(bas)} ile ${gun(bit)} arası`);
+
+const title = 'Uzman Öğretmenlik ve Başöğretmenlik 2026: Şartlar, Eğitim ve Takvim | 657.com.tr | GYS';
+const description =
+  'Uzman öğretmen ve başöğretmen unvanı için 7528 sayılı Kanun m.20 ve Geçici m.3 şartları, 80 ders saatlik ÖBA eğitimi, 2026/3 dönem takvimi ve uygunluk hesabı. Yazılı sınav yoktur.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Uzman öğretmenlik ve başöğretmenlik: şartlar, eğitim ve takvim',
+    inLanguage: 'tr',
+    isAccessibleForFree: true,
+    dateModified: guncel.takvim[0].bas,
+    citation: [KAYNAKLAR.kanun, KAYNAKLAR.kilavuz20263, KAYNAKLAR.kilavuz2026],
+  },
+];
+---
+<GysIcerik
+  title={title}
+  description={description}
+  path={path}
+  h1="Uzman öğretmenlik ve başöğretmenlik"
+  giris="Öğretmenlik kariyer basamaklarında yazılı sınav yoktur. Unvan; hizmet süresi, ceza durumu ve Millî Eğitim Akademisinin 80 ders saatlik uzaktan eğitimini tamamlamakla alınır."
+  iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }, { ad: 'Öğretmenlik kariyer basamakları', yol: path }]}
+  jsonLd={jsonLd}
+>
+  <section class="gys-basla okb-durum" aria-label="Dönem durumu" data-okb-durum>
+    <div>
+      {acik ? (
+        <p><b>{acik.ad}</b> başvurusu açık ya da yakında açılacak. Tarihleri aşağıdaki takvimden izleyin.</p>
+      ) : (
+        <p>
+          <b>Şu anda açık başvuru dönemi yok.</b> {guncel.ad} başvuruları bitti; eğitimlerin son günü {gun(guncel.takvim.find((a) => a.ad === 'Eğitimler (ÖBA)')!.bit)}, sertifikalar {gun(guncel.takvim.at(-1)!.bit)} tarihine kadar düzenlenir. Yeni dönemin tarihleri MEB Personel Genel Müdürlüğü kılavuzuyla duyurulur.
+        </p>
+      )}
+      <p class="gys-ipucu">Bilgiler {guncel.ad} kılavuzuna ({guncel.kilavuzAyi}) göredir. Bu sayfa {gun(bugun)} tarihinde derlendi.</p>
+    </div>
+    <div class="gys-basla__eylem">
+      <a class="btn gys-btn-buyuk" href="#okb-hesap">Uygunluğunuzu kontrol edin</a>
+      <a class="btn btn--quiet" href={guncel.kaynak} target="_blank" rel="noopener">MEB kılavuzunu açın</a>
+      <button class="btn btn--quiet" type="button" data-okb-yazdir>A4 özet yazdırın</button>
+    </div>
+  </section>
+
+  <section class="gys-kagit" aria-labelledby="okb-sartlar">
+    <h2 id="okb-sartlar">Şartlar</h2>
+    <div class="table-wrap">
+      <table class="grid okb-tablo">
+        <thead><tr><th scope="col">Şart</th><th scope="col">Uzman öğretmen</th><th scope="col">Başöğretmen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Görev</th><td data-etiket="Uzman öğretmen">Hâlen öğretmen olmak</td><td data-etiket="Başöğretmen">Hâlen uzman öğretmen olmak</td></tr>
+          <tr><th scope="row">Hizmet süresi</th><td data-etiket="Uzman öğretmen">Öğretmenlikte en az 10 yıl</td><td data-etiket="Başöğretmen">Uzman öğretmenlikte en az 10 yıl</td></tr>
+          <tr><th scope="row">Ceza</th><td colspan="2" data-etiket="İki unvan için">Kademe ilerlemesinin durdurulması cezası bulunmamak; ceza özlük dosyasından silinince başvurulabilir</td></tr>
+          <tr><th scope="row">Eğitim</th><td data-etiket="Uzman öğretmen">80 ders saatlik Uzman Öğretmenlik Eğitim Programı (ÖBA, program kodu 3.03.01.02.008)</td><td data-etiket="Başöğretmen">80 ders saatlik Başöğretmenlik Eğitim Programı (ÖBA, program kodu 3.03.01.02.009)</td></tr>
+          <tr><th scope="row">Dayanak</th><td data-etiket="Uzman öğretmen">7528 s. Kanun m.20/2 ve m.20/4</td><td data-etiket="Başöğretmen">7528 s. Kanun m.20/3 ve m.20/4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Geçiş hükmü: 20 yıl kuralı</h3>
+    <p>
+      Kanunun yürürlüğe girdiği {gun(KANUN_YURURLUK)} tarihinde görevde olan öğretmen ve uzman öğretmenler, öğretmenlik ve uzman öğretmenlikte toplam 20 yılı doldurduklarında uzman öğretmenlikte 10 yıl şartı aranmadan başöğretmenlik eğitimine başvurabilir. Ceza şartı ve eğitimi tamamlama şartı bu yolda da aranır (7528 s. Kanun Geçici m.3).
+    </p>
+    <p>Hizmet süresi {guncel.ad} için <b>{gun(guncel.sureTarihi)}</b> tarihi itibarıyla hesaplanır (bu tarih dâhil).</p>
+  </section>
+
+  <section class="gys-kagit" aria-labelledby="okb-hesap-baslik" id="okb-hesap">
+    <h2 id="okb-hesap-baslik">Uygunluk hesabı</h2>
+    <p class="gys-ipucu">Yıllarınızı {gun(guncel.sureTarihi)} tarihine göre girin. Sonuç bilgilendirme amaçlıdır; kesin değerlendirmeyi il değerlendirme komisyonu MEBBİS kayıtlarınıza göre yapar.</p>
+    <form class="okb-form" data-okb-form>
+      <label>Şu anki unvanınız
+        <select name="unvan">
+          <option value="ogretmen">Öğretmen</option>
+          <option value="uzman">Uzman öğretmen</option>
+        </select>
+      </label>
+      <label>Öğretmenlik ve uzman öğretmenlikte toplam yıl
+        <input name="ogretmenlikYili" type="number" min="0" max="50" step="1" value="10" inputmode="numeric" />
+      </label>
+      <label data-okb-uzman hidden>Uzman öğretmenlikte geçen yıl
+        <input name="uzmanlikYili" type="number" min="0" max="50" step="1" value="0" inputmode="numeric" />
+      </label>
+      <label class="okb-onay"><input name="kanunTarihindeGorevde" type="checkbox" checked /> {gun(KANUN_YURURLUK)} tarihinde öğretmen ya da uzman öğretmen olarak görevdeydim</label>
+      <label class="okb-onay"><input name="kademeCezasi" type="checkbox" /> Özlük dosyamda silinmemiş kademe ilerlemesinin durdurulması cezası var</label>
+    </form>
+    <div class="okb-sonuc" data-okb-sonuc aria-live="polite"></div>
+  </section>
+
+  <section class="gys-kagit" aria-labelledby="okb-takvim">
+    <h2 id="okb-takvim">{guncel.ad} takvimi</h2>
+    <p class="gys-ipucu">Bakanlığa bağlı resmî ve özel öğretim kurumlarında görev yapanlar için (kılavuz EK-1). Bakanlık dışındaki kurumlarda görev yapanların başvurusu kendi kurumları üzerinden alınır.</p>
+    <ol class="okb-takvim">
+      {guncel.takvim.map((a) => {
+        const d = adimDurumu(a, bugun);
+        return (
+          <li data-okb-adim data-bas={a.bas} data-bit={a.bit} data-durum={d}>
+            <span class="okb-takvim__ad">{a.ad}</span>
+            <span class="okb-takvim__tarih num">{aralik(a.bas, a.bit)}</span>
+            <span class="okb-takvim__durum" data-okb-adim-durum>{durumAdi[d]}</span>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <section class="gys-kagit" aria-labelledby="okb-haklar">
+    <h2 id="okb-haklar">Unvanla gelen haklar</h2>
+    <ul>
+      <li>Sertifikanın düzenlendiği tarihi izleyen ay başından itibaren unvan için öngörülen eğitim öğretim tazminatı ödenir.</li>
+      <li>Uzman öğretmen ve başöğretmen unvanlarının her biri için ayrı ayrı bir derece verilir (7528 s. Kanun m.20/6).</li>
+      <li>Unvanın yararı sertifikanın düzenlendiği tarihten başlar (m.20/5). Sertifika tarihi, bütün şartların sağlandığı gündür.</li>
+      <li>Şartlardan birini taşımadığı sonradan anlaşılanların unvanı iptal edilir.</li>
+    </ul>
+    <h3>Örnek: sertifika tarihi</h3>
+    <p>Hizmet süresini 5 Eylül 2025'te dolduran, eğitimi 13 Ocak 2026'da bitiren ve 14 Ocak 2026'da değerlendirilen öğretmenin sertifika tarihi 13 Ocak 2026'dır. Süreyi 10 Mart 2026'da dolduran, eğitimi 9 Ocak 2026'da bitiren öğretmenin sertifika tarihi ise 10 Mart 2026'dır.</p>
+  </section>
+
+  <section class="gys-kagit" aria-labelledby="okb-ayri">
+    <h2 id="okb-ayri">Bu sayfanın kapsamı dışındaki sınavlar</h2>
+    <p>Okul müdürlüğü görevlendirmesi için Eğitim Kurumlarına Yönetici Görevlendirme Sınavı (EKYS), öğretmen adaylığı için Millî Eğitim Akademisi Giriş Sınavı (AGS) ve alan bilgisi sınavları ayrı sınavlardır. Kariyer basamaklarına başvuru bu sınavların puanına bağlı değildir.</p>
+  </section>
+
+  <details class="gys-kapali">
+    <summary>Hizmet süresinden sayılan süreler</summary>
+    <ul>
+      <li>Aday öğretmenlikte geçen süreler.</li>
+      <li>Eğitim kurumu müdürlüğü, müdür başyardımcılığı ve müdür yardımcılığında geçen süreler.</li>
+      <li>657 s. Kanun 4/B kapsamında sözleşmeli öğretmenlikte geçen süreler.</li>
+      <li>Öğretmen iken temel askerlik eğitimi dışında öğretmen olarak yapılan askerlik süreleri.</li>
+      <li>Bakanlıkta öğretmen iken diğer hizmet sınıflarına atanıp yeniden öğretmen olanların o sınıflarda geçen süreleri.</li>
+      <li>657 s. Kanun m.102 ile m.105 arasındaki izinler ve 4688 s. Kanun kapsamındaki sendikal aylıksız izinler.</li>
+      <li>Özel öğretim kurumlarında yönetici, öğretmen ya da lisans mezunu uzman öğretici olarak geçen süreler.</li>
+    </ul>
+    <p class="gys-ipucu">Tam liste ve istisnalar kılavuzun 3.5 numaralı bölümündedir.</p>
+  </details>
+
+  <details class="gys-kapali">
+    <summary>Başvuru, ret ve itiraz</summary>
+    <p>Başvuru MEBBİS Kariyer Basamakları Modülünden yapılır. Okul ve ilçe onayından sonra il değerlendirme komisyonu şartları inceler. Başvurusu reddedilen ya da şartları taşıdığı hâlde başvuru yapamayan kişi beş iş günü içinde il değerlendirme komisyonuna itiraz edebilir; itiraz beş iş günü içinde sonuçlandırılır. MEBBİS'teki süre ve ceza bilgilerinizin doğruluğundan siz sorumlusunuz; hataları başvuru süresi içinde düzelttirin.</p>
+  </details>
+
+  <details class="gys-kapali">
+    <summary>Önceki dönemler (arşiv)</summary>
+    {arsiv.map((d) => (
+      <div class="okb-arsiv">
+        <h3>{d.ad} ({d.kilavuzAyi} kılavuzu, süre tarihi {gun(d.sureTarihi)})</h3>
+        <ul>{d.takvim.map((a) => <li>{a.ad}: <span class="num">{aralik(a.bas, a.bit)}</span></li>)}</ul>
+        <p><a href={d.kaynak} target="_blank" rel="noopener">Kılavuzu açın</a></p>
+      </div>
+    ))}
+    <p>2022 ve 2023 dönemlerinde kariyer basamakları için yazılı sınav uygulanmıştı. 7528 sayılı Kanunla bu sınav kaldırıldı; o dönemlerin soruları bu sitede yayımlanmaz ve güncel hazırlık için kullanılmamalıdır.</p>
+  </details>
+
+  <details class="gys-kapali">
+    <summary>Kaynaklar</summary>
+    <ul>
+      <li><a href={KAYNAKLAR.kanun} target="_blank" rel="noopener">7528 sayılı Öğretmenlik Mesleği Kanunu (Resmî Gazete, 18.10.2024, sayı 32696)</a></li>
+      <li>Aday Öğretmenlik ve Öğretmenlik Mesleği Kariyer Basamakları Yönetmeliği (Resmî Gazete, 21.12.2024, sayı 32759)</li>
+      <li><a href={KAYNAKLAR.kilavuz20263} target="_blank" rel="noopener">2026/3 Öğretmenlik Mesleği Kariyer Basamaklarında İlerlemeye İlişkin Kılavuz (MEB Personel GM)</a></li>
+      <li><a href={KAYNAKLAR.duyuru20263} target="_blank" rel="noopener">MEB duyurusu, 31.08.2026</a></li>
+      <li><a href={KAYNAKLAR.kilavuz2026} target="_blank" rel="noopener">2026 Yılı Öğretmenlik Mesleği Kariyer Basamaklarında İlerlemeye İlişkin Kılavuz (Aralık 2025)</a></li>
+    </ul>
+    <p class="gys-ipucu">Bu sayfa ücretsizdir. Yeni kılavuz yayımlandığında takvim ve şartlar karşılaştırılarak güncellenir; fark görürseniz <a href="https://657.com.tr/iletisim/">bize bildirin</a>.</p>
+  </details>
+</GysIcerik>
+
+<script>
+  import { adimDurumu, uygunluk, type UygunlukGirdisi } from '../../../../lib/ogretmen-kariyer';
+
+  const ad = { bitti: 'Bitti', suruyor: 'Sürüyor', gelecek: 'Başlamadı' } as const;
+  const bugun = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-okb-adim]').forEach((li) => {
+    const d = adimDurumu({ ad: '', bas: li.dataset.bas!, bit: li.dataset.bit! }, bugun);
+    li.dataset.durum = d;
+    li.querySelector('[data-okb-adim-durum]')!.textContent = ad[d];
+  });
+
+  const form = document.querySelector<HTMLFormElement>('[data-okb-form]');
+  const sonuc = document.querySelector<HTMLElement>('[data-okb-sonuc]');
+  const uzmanAlan = document.querySelector<HTMLElement>('[data-okb-uzman]');
+  const hedefAdi = { uzman: 'Uzman Öğretmenlik Eğitim Programı', basogretmen: 'Başöğretmenlik Eğitim Programı' } as const;
+  function hesapla() {
+    if (!form || !sonuc) return;
+    const v = new FormData(form);
+    const g: UygunlukGirdisi = {
+      unvan: v.get('unvan') === 'uzman' ? 'uzman' : 'ogretmen',
+      ogretmenlikYili: Math.max(0, Number(v.get('ogretmenlikYili')) || 0),
+      uzmanlikYili: Math.max(0, Number(v.get('uzmanlikYili')) || 0),
+      kanunTarihindeGorevde: v.get('kanunTarihindeGorevde') === 'on',
+      kademeCezasi: v.get('kademeCezasi') === 'on',
+    };
+    if (uzmanAlan) uzmanAlan.hidden = g.unvan !== 'uzman';
+    const r = uygunluk(g);
+    const baslik = document.createElement('p');
+    baslik.className = 'okb-sonuc__baslik';
+    baslik.textContent = r.uygun && r.hedef ? `${hedefAdi[r.hedef]} başvurusuna uygunsunuz.` : `${r.hedef ? hedefAdi[r.hedef] : 'Bir sonraki basamak'} için şartlar henüz sağlanmıyor.`;
+    const liste = document.createElement('ul');
+    r.gerekce.forEach((m) => {
+      const li = document.createElement('li');
+      li.textContent = m;
+      liste.append(li);
+    });
+    sonuc.dataset.uygun = String(r.uygun);
+    sonuc.replaceChildren(baslik, liste);
+  }
+  form?.addEventListener('input', hesapla);
+  form?.addEventListener('change', hesapla);
+  hesapla();
+  document.querySelector('[data-okb-yazdir]')?.addEventListener('click', () => {
+    document.querySelectorAll<HTMLDetailsElement>('details.gys-kapali').forEach((d) => (d.open = true));
+    window.print();
+  });
+</script>
+
+<style>
+  .okb-tablo th[scope='row'] { white-space: nowrap; }
+  .okb-form { display: grid; gap: var(--space-3, .75rem); max-width: 34rem; }
+  .okb-form label { display: grid; gap: .3rem; font-weight: 600; }
+  .okb-form .okb-onay { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+  .okb-sonuc { margin-top: 1rem; padding: .9rem 1rem; border-left: 4px solid var(--r, var(--color-accent)); }
+  .okb-sonuc[data-uygun='true'] { border-left-color: var(--color-success, #1b7a3a); }
+  .okb-sonuc__baslik { font-weight: 700; margin: 0 0 .4rem; }
+  .okb-takvim { list-style: none; padding: 0; margin: 0; }
+  .okb-takvim li { display: grid; grid-template-columns: 1fr auto auto; gap: .25rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--cizgi, var(--color-border)); }
+  .okb-takvim__durum { font-weight: 700; }
+  .okb-takvim li[data-durum='bitti'] { color: var(--color-muted, #5b6270); }
+  .okb-takvim li[data-durum='suruyor'] .okb-takvim__durum { color: var(--color-success, #1b7a3a); }
+  @media (max-width: 40rem) {
+    .okb-tablo td[data-etiket]::before { content: attr(data-etiket); display: block; font-size: var(--text-xs, .75rem); font-weight: 600; color: var(--color-muted, #5b6270); }
+    .okb-takvim li { grid-template-columns: 1fr auto; }
+    .okb-takvim__tarih { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media print {
+    :global(.gys-ust), :global(.sub-bar), :global(nav), :global(footer), .gys-basla__eylem, #okb-hesap { display: none !important; }
+    :global(.gys-sel) { background: none !important; color: inherit !important; }
+    :global(.gys-sel *) { color: inherit !important; }
+    :global(body) { font-size: 10.5pt; }
+    .gys-kagit, :global(details.gys-kapali) { break-inside: avoid; }
+  }
+</style>
