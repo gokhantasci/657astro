@@ -435,6 +435,10 @@ ${bolumler}${artanHtml}
 
 export function surelerTablosuHtml(sureler: SureKaydi[], baglam: BelgeBaglam): string {
   const liste = surelerTariheGore(sureler, baglam.mevzuatTarihi);
+  if (baglam.mevzuatTarihi && !baglam.surumNotu) {
+    const tarih = baglam.mevzuatTarihi.split('-').reverse().join('.');
+    baglam = { ...baglam, surumNotu: `${tarih} itibarıyla güncel süreler` };
+  }
   if (!liste.length) {
     return kabuk(`${baglam.kategoriAd} — Süreler Tablosu`, baglam, `<div class="uyari">Seçili kategori kapsamında tanımlı süre kaydı bulunmamaktadır.</div>`);
   }

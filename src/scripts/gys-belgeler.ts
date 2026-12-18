@@ -352,13 +352,8 @@ export function kategoriAraclariniBagla() {
     function surelerBelgesiniGoster(guncel: boolean) {
       const mevzuatTarihi = guncel ? bugunTarih() : undefined;
       const liste = surelerTariheGore(paket.sureler, mevzuatTarihi);
-      const baglamVerisi = baglam();
-      if (mevzuatTarihi) {
-        baglamVerisi.mevzuatTarihi = mevzuatTarihi;
-        baglamVerisi.surumNotu = `${mevzuatTarihi.split('-').reverse().join('.')} itibarıyla güncel süreler`;
-      }
       belgeGoster(
-        surelerTablosuHtml(liste, baglamVerisi),
+        surelerTablosuHtml(liste, { ...baglam(), mevzuatTarihi }),
         `657-gys-sureler${guncel ? '-guncel' : ''}-${aktifId}.html`,
         `${aktifAd}: ${liste.length} süre kaydı`
       );
