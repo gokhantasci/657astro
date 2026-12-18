@@ -315,6 +315,7 @@ def create_app(overrides=None):
         month_start = today.replace(day=1).isoformat()
         year_start = today.replace(month=1, day=1).isoformat()
         with db() as conn:
+            conn.execute('BEGIN')
             def ozet(tablo, tarih_kol, adet_kol):
                 row = conn.execute(
                     f'SELECT '
@@ -334,20 +335,28 @@ def create_app(overrides=None):
                     'toplam': int(row[4] or 0),
                 }
             gys = ozet('gys_soru_gunluk', 'gun', 'cozum')
-            gys_yil_dogru = int(conn.execute(
-                'SELECT COALESCE(SUM(dogru), 0) FROM gys_soru_gunluk WHERE gun >= ?',
+            gys_yil_dogru, gys_yil_bilinen = conn.execute(
+                'SELECT COALESCE(SUM(dogru), 0), COALESCE(SUM(bilinen), 0) '
+                'FROM gys_gunluk_dogruluk_ozeti WHERE gun >= ?',
                 (year_start,),
-            ).fetchone()[0] or 0)
+            ).fetchone()
             gys_stat_row = conn.execute(
                 'SELECT COALESCE(SUM(cozum), 0), COALESCE(SUM(dogru), 0) FROM gys_soru_stats'
             ).fetchone()
             gys_toplam_stat = int(gys_stat_row[0] or 0)
             gys_toplam_dogru = int(gys_stat_row[1] or 0)
             gys['toplam'] = max(gys['toplam'], gys_toplam_stat)
+            gys['buYilSonucuBilinmeyen'] = gys['buYil'] - gys_yil_bilinen
             gys['buYilDogru'] = min(gys['buYil'], gys_yil_dogru)
-            gys['buYilOran'] = round(gys['buYilDogru'] * 100.0 / gys['buYil'], 1) if gys['buYil'] > 0 else None
-            gys['toplamDogru'] = min(gys['toplam'], max(gys_toplam_dogru, gys['buYilDogru']))
-            gys['toplamOran'] = round(gys['toplamDogru'] * 100.0 / gys['toplam'], 1) if gys['toplam'] > 0 else None
+            gys['buYilOran'] = (
+                round(gys['buYilDogru'] * 100.0 / gys['buYil'], 1)
+                if gys['buYil'] > 0 and gys['buYilSonucuBilinmeyen'] == 0 else None
+            )
+            gys['toplamDogru'] = min(gys_toplam_stat, gys_toplam_dogru)
+            gys['toplamOran'] = (
+                round(gys['toplamDogru'] * 100.0 / gys_toplam_stat, 1)
+                if gys_toplam_stat > 0 and gys_toplam_stat == gys['toplam'] else None
+            )
             gys['yil'] = today.year
             gys['saatDilimi'] = 'Europe/Istanbul'
             onparmak = ozet('klavye_daily', 'day', 'yazim')

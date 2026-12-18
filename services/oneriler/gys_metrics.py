@@ -75,7 +75,13 @@ def register_gys_metrics(app, db, limited, admin):
                 gun TEXT NOT NULL,
                 soru_id TEXT NOT NULL,
                 cozum INTEGER NOT NULL,
-                dogru INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (gun, soru_id)
+            );
+            CREATE TABLE IF NOT EXISTS gys_soru_gunluk_dogruluk(
+                gun TEXT NOT NULL,
+                soru_id TEXT NOT NULL,
+                dogru INTEGER NOT NULL,
+                bilinen INTEGER NOT NULL,
                 PRIMARY KEY (gun, soru_id)
             );
             CREATE TABLE IF NOT EXISTS gys_community_questions(
@@ -121,9 +127,20 @@ def register_gys_metrics(app, db, limited, admin):
                 created REAL NOT NULL
             );"""
         )
+        conn.execute('BEGIN IMMEDIATE')
         cols = {r[1] for r in conn.execute('PRAGMA table_info(gys_soru_gunluk)').fetchall()}
-        if 'dogru' not in cols:
-            conn.execute('ALTER TABLE gys_soru_gunluk ADD COLUMN dogru INTEGER NOT NULL DEFAULT 0')
+        # Eski servis günlük tabloya sütun adı vermeden yazar. Tablo biçimini koru.
+        eski_dogru = 'gunluk.dogru' if 'dogru' in cols else '0'
+        eski_bilinen = 'gunluk.dogrulugu_bilinen' if 'dogrulugu_bilinen' in cols else '0'
+        conn.execute('DROP VIEW IF EXISTS gys_gunluk_dogruluk_ozeti')
+        conn.execute(f'''
+            CREATE VIEW gys_gunluk_dogruluk_ozeti AS
+            SELECT gunluk.gun, gunluk.soru_id, gunluk.cozum,
+                   MIN(gunluk.cozum, {eski_dogru} + COALESCE(dogruluk.dogru, 0)) AS dogru,
+                   MIN(gunluk.cozum, MAX({eski_bilinen}, {eski_dogru}) + COALESCE(dogruluk.bilinen, 0)) AS bilinen
+            FROM gys_soru_gunluk AS gunluk
+            LEFT JOIN gys_soru_gunluk_dogruluk AS dogruluk USING (gun, soru_id)
+        ''')
         if conn.execute("INSERT OR IGNORE INTO gys_schema_migrations VALUES ('editoryal-onay-v1')").rowcount:
             # Önceki otomatik kararları editörün yeniden incelemesine sun.
             conn.execute("UPDATE gys_community_questions SET durum='bekliyor' WHERE durum IN ('onayli','reddedildi')")
@@ -176,17 +193,25 @@ def register_gys_metrics(app, db, limited, admin):
                         (soru_id, 1 if dogru else 0, 0 if dogru else 1),
                     )
                     conn.execute(
-                        """INSERT INTO gys_soru_gunluk (gun, soru_id, cozum, dogru) VALUES (?, ?, 1, ?)
+                        """INSERT INTO gys_soru_gunluk (gun, soru_id, cozum) VALUES (?, ?, 1)
                            ON CONFLICT(gun, soru_id) DO UPDATE SET
-                             cozum = cozum + 1,
-                             dogru = dogru + excluded.dogru""",
+                             cozum = cozum + 1""",
+                        (gun, soru_id),
+                    )
+                    conn.execute(
+                        """INSERT INTO gys_soru_gunluk_dogruluk (gun, soru_id, dogru, bilinen)
+                           VALUES (?, ?, ?, 1)
+                           ON CONFLICT(gun, soru_id) DO UPDATE SET
+                             dogru = dogru + excluded.dogru, bilinen = bilinen + 1""",
                         (gun, soru_id, 1 if dogru else 0),
                     )
-                    conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?',
-                                 ((bugun - timedelta(days=400)).isoformat(),))
+                    eski_sinir = (bugun - timedelta(days=400)).isoformat()
+                    conn.execute('DELETE FROM gys_soru_gunluk WHERE gun < ?', (eski_sinir,))
+                    conn.execute('DELETE FROM gys_soru_gunluk_dogruluk WHERE gun < ?', (eski_sinir,))
 
         req_id = data['soruId'] if request.method == 'POST' else request.args.get('soruId', '')
         with db() as conn:
+            conn.execute('BEGIN')
             if req_id and SORU_ID_RE.match(req_id):
                 row = conn.execute('SELECT soru_id, cozum, dogru, yanlis FROM gys_soru_stats WHERE soru_id = ?', (req_id,)).fetchone()
                 if not row:
@@ -206,19 +231,20 @@ def register_gys_metrics(app, db, limited, admin):
             gunluk = conn.execute('SELECT soru_id, cozum FROM gys_soru_gunluk WHERE gun = ?', (gun,))
             yil_basi = bugun.replace(month=1, day=1).isoformat()
             yil_rows = conn.execute(
-                'SELECT soru_id, COALESCE(SUM(cozum), 0) AS cozum, COALESCE(SUM(dogru), 0) AS dogru '
-                'FROM gys_soru_gunluk WHERE gun >= ? GROUP BY soru_id',
+                'SELECT soru_id, SUM(cozum) AS cozum, SUM(dogru) AS dogru, '
+                'SUM(bilinen) AS bilinen FROM gys_gunluk_dogruluk_ozeti '
+                'WHERE gun >= ? GROUP BY soru_id HAVING SUM(cozum) > 0',
                 (yil_basi,),
             ).fetchall()
             bu_yil_sorular = {
                 r['soru_id']: {
-                    'cozum': int(r['cozum'] or 0),
-                    'dogru': int(r['dogru'] or 0),
-                    'yanlis': max(0, int(r['cozum'] or 0) - int(r['dogru'] or 0)),
-                    'oran': round(int(r['dogru'] or 0) * 100.0 / int(r['cozum']), 1) if int(r['cozum'] or 0) > 0 else None,
+                    'cozum': r['cozum'],
+                    'dogru': r['dogru'],
+                    'yanlis': max(0, r['bilinen'] - r['dogru']),
+                    'sonucuBilinmeyen': r['cozum'] - r['bilinen'],
+                    'oran': round(r['dogru'] * 100.0 / r['cozum'], 1) if r['bilinen'] == r['cozum'] else None,
                 }
                 for r in yil_rows
-                if int(r['cozum'] or 0) > 0
             }
             return jsonify(
                 sorular=sorular,

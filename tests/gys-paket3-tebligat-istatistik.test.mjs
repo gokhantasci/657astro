@@ -134,3 +134,22 @@ test('fnd_7f836510: isolated fixture 60 past + 5 current (4 correct) => yearly 5
   assert.equal(istanbulTarihBilgisi(new Date('2025-12-31T21:00:00Z')).yil, 2026);
   assert.equal(istanbulTarihBilgisi(new Date('2025-12-31T21:00:00Z')).gun, '2026-01-01');
 });
+
+test('Eski çözüm adedi korunur ve eksik doğruluk yüzdesi gösterilmez', () => {
+  const out = kategoriToplulukOzetiHesapla({
+    soruIds: ['t7201-01'],
+    soruYuklendi: true,
+    tumZamanlarSorular: { 't7201-01': { cozum: 52, dogru: 33, yanlis: 19 } },
+    buYilSorular: { 't7201-01': { cozum: 52, dogru: 1, yanlis: 1, sonucuBilinmeyen: 50, oran: null } },
+    platformYuklendi: true,
+    platformGys: {
+      bugun: 2, buHafta: 52, buAy: 52, buYil: 52, buYilDogru: 1, buYilOran: null,
+      buYilSonucuBilinmeyen: 50, toplam: 52, toplamDogru: 33, toplamOran: 63.5, yil: 2026,
+    },
+    yil: 2026,
+  });
+  assert.deepEqual(out.kategoriBuYil, { cozum: 52, dogru: 1, yanlis: 1, oran: null });
+  assert.equal(out.yillikMetni, 'Kategori (2026): 52 çözüm · doğruluk verisi eksik');
+  assert.match(out.platformMetni, /Bu yıl 52 \(doğruluk verisi eksik\)/);
+  assert.match(out.kategoriMetni, /52 çözüm · %63 doğru \(33\/52\)/);
+});

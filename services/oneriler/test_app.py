@@ -384,7 +384,8 @@ class OneriTest(unittest.TestCase):
         # 60 geçmiş yıl cevabı (36 doğru, 24 yanlış) doğrudan önceki yıl kayıtları + 5 önceki yıl TSİ 23:59 + 2 yeni yıl TSİ 00:00 ayrımı
         with closing(sqlite3.connect(self.config['DATABASE'])) as conn, conn:
             conn.execute('INSERT INTO gys_soru_stats VALUES (?, ?, ?, ?)', ('t7201-01', 60, 36, 24))
-            conn.execute('INSERT INTO gys_soru_gunluk (gun, soru_id, cozum, dogru) VALUES (?, ?, ?, ?)', ('2025-11-15', 't7201-01', 60, 36))
+            conn.execute('INSERT INTO gys_soru_gunluk VALUES (?, ?, ?)', ('2025-11-15', 't7201-01', 60))
+            conn.execute('INSERT INTO gys_soru_gunluk_dogruluk VALUES (?, ?, ?, ?)', ('2025-11-15', 't7201-01', 36, 60))
 
         with patch('gys_metrics.datetime', Clock), patch('app.datetime', Clock):
             # 2026 yılına geçiş (2025-12-31T21:00Z = 2026-01-01T00:00+03:00 Europe/Istanbul)
@@ -415,6 +416,68 @@ class OneriTest(unittest.TestCase):
             self.assertEqual(soru_resp['buYilSorular']['t7201-01']['dogru'], 4)
             self.assertEqual(soru_resp['buYilSorular']['t7201-02']['cozum'], 1)
             self.assertEqual(soru_resp['buYilSorular']['t7201-02']['dogru'], 0)
+
+    def test_gys_upgrade_preserves_old_counts_without_inventing_accuracy(self):
+        import sqlite3
+        from contextlib import closing
+        from datetime import datetime, timezone
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz):
+                return datetime(2026, 12, 17, 10, tzinfo=timezone.utc).astimezone(tz)
+
+        headers = {'Origin': 'http://127.0.0.1:4321'}
+        for ara_surum in (False, True):
+            with self.subTest(ara_surum=ara_surum), patch('gys_metrics.datetime', Clock), patch('app.datetime', Clock):
+                db_file = Path(self.tmp.name) / f'migration-{ara_surum}.sqlite'
+                with closing(sqlite3.connect(db_file)) as conn, conn:
+                    dogru_sutunu = ', dogru INTEGER NOT NULL DEFAULT 0' if ara_surum else ''
+                    conn.execute(
+                        'CREATE TABLE gys_soru_gunluk(gun TEXT NOT NULL, soru_id TEXT NOT NULL, '
+                        f'cozum INTEGER NOT NULL{dogru_sutunu}, PRIMARY KEY (gun, soru_id))'
+                    )
+                    degerler = ('2026-12-17', 't7201-01', 50, 30) if ara_surum else ('2026-12-17', 't7201-01', 50)
+                    conn.execute(f'INSERT INTO gys_soru_gunluk VALUES ({",".join("?" for _ in degerler)})', degerler)
+                    conn.execute('CREATE TABLE gys_soru_stats(soru_id TEXT PRIMARY KEY, cozum INTEGER, dogru INTEGER, yanlis INTEGER)')
+                    conn.execute('INSERT INTO gys_soru_stats VALUES (?, ?, ?, ?)', ('t7201-01', 50, 32, 18))
+                config = {**self.config, 'DATABASE': str(db_file)}
+                client = create_app(config).test_client()
+                for dogru in (True, False):
+                    olay = dict(istekId=str(uuid.uuid4()), soruId='t7201-01', dogru=dogru, surum='a1b2c3d4e5f6')
+                    for _ in range(2):
+                        self.assertEqual(client.post('/api/gys/soru', json=olay, headers=headers).status_code, 200)
+
+                client = create_app(config).test_client()
+                soru = client.get('/api/gys/soru').json
+                bilinen_dogru, bilinmeyen = (31, 20) if ara_surum else (1, 50)
+                self.assertEqual(soru['buYilSorular']['t7201-01'], {
+                    'cozum': 52, 'dogru': bilinen_dogru, 'yanlis': 1,
+                    'sonucuBilinmeyen': bilinmeyen, 'oran': None,
+                })
+                self.assertEqual(soru['toplamCozum'], 52)
+                self.assertEqual(soru['sorular']['t7201-01']['dogru'], 33)
+                platform = client.get('/api/platform-sayac').json['gys']
+                self.assertEqual((platform['buYil'], platform['buYilDogru'], platform['buYilSonucuBilinmeyen'],
+                                  platform['buYilOran'], platform['toplamOran']),
+                                 (52, bilinen_dogru, bilinmeyen, None, 63.5))
+                if not ara_surum:
+                    with closing(sqlite3.connect(db_file)) as conn, conn:
+                        # Canlı öncesi Flask sürümünün sütun isimleri kullanılmayan INSERT'i.
+                        conn.execute('''
+                            INSERT INTO gys_soru_gunluk VALUES (?, ?, 1)
+                            ON CONFLICT(gun, soru_id) DO UPDATE SET cozum = cozum + 1
+                        ''', ('2026-12-17', 't7201-01'))
+                        conn.execute("UPDATE gys_soru_stats SET cozum = cozum + 1, yanlis = yanlis + 1 WHERE soru_id = 't7201-01'")
+                    son = create_app(config).test_client().get('/api/gys/soru').json['buYilSorular']['t7201-01']
+                    self.assertEqual(son, {
+                        'cozum': 53, 'dogru': 1, 'yanlis': 1, 'sonucuBilinmeyen': 51, 'oran': None,
+                    })
+                with closing(sqlite3.connect(db_file)) as conn, conn:
+                    conn.execute('DELETE FROM gys_soru_stats')
+                platform = client.get('/api/platform-sayac').json['gys']
+                self.assertEqual(platform['toplam'], 52 if ara_surum else 53)
+                self.assertIsNone(platform['toplamOran'])
 
     def test_gys_utc_vs_istanbul_year_boundary_5_prev_2_curr(self):
         from datetime import datetime, timezone

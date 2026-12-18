@@ -8,6 +8,7 @@ const aktifSorular = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/dosyalar
 const tebligatSorular = aktifSorular.filter((q: { kanun: string }) => q.kanun === '7201');
 const kartlar = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/gys-kartlar.json'), 'utf8'));
 const sureler = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/gys-sureler.json'), 'utf8'));
+const tebligatSayfasi = '/gys-app/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/';
 
 test.describe('Paket 3: Tebligat kitapçığı, kartlar, süreler ve topluluk istatistik tutarlılığı', () => {
   test('fnd_46d51880 + fnd_2c794cde: 5/10/20/40/80/tümü kitapçık, kart ve süre tablosu baskı eşitliği', async () => {
@@ -66,7 +67,7 @@ test.describe('Paket 3: Tebligat kitapçığı, kartlar, süreler ve topluluk is
       }),
     );
 
-    const resp = await page.goto('/gys-app/sinav/yazi-isleri-muduru/yazi-isleri-muduru-alan/yim-tebligat/');
+    const resp = await page.goto(tebligatSayfasi);
     expect(resp?.status()).toBe(200);
     await expect(page.locator('[data-gki-t-yil]')).toContainText('Kategori (2026): 5 çözüm, %80 doğru');
     await expect(page.locator('[data-gki-t-kategori]')).toContainText('Kategori tüm zamanlar: 65 çözüm, %62 doğru (40/65)');
@@ -81,5 +82,29 @@ test.describe('Paket 3: Tebligat kitapçığı, kartlar, süreler ve topluluk is
     await expect(page.locator('[data-gki-t-yil]')).toContainText('Bilinmiyor');
     await expect(page.locator('[data-gki-t-kategori]')).toContainText(/Bilinmiyor/i);
     await expect(page.locator('[data-gki-t-donem]')).toContainText(/Bilinmiyor/i);
+  });
+
+  test('Tebligat sayfası eski çözüm sayısını korur ve eksik doğruluk oranını açıklar', async ({ page }) => {
+    const id = tebligatSorular[0].id;
+    await page.route('**/_657-servis/api/platform-sayac', route => route.fulfill({
+      json: {
+        gys: {
+          bugun: 2, buHafta: 52, buAy: 52, buYil: 52, buYilDogru: 1, buYilOran: null,
+          buYilSonucuBilinmeyen: 50, toplam: 52, toplamDogru: 33, toplamOran: 63.5, yil: 2026,
+        },
+      },
+    }));
+    await page.route('**/_657-servis/api/gys/soru', route => route.fulfill({
+      json: {
+        yil: 2026, sorular: { [id]: { cozum: 52, dogru: 33, yanlis: 19 } },
+        buYilSorular: { [id]: { cozum: 52, dogru: 1, yanlis: 1, sonucuBilinmeyen: 50, oran: null } },
+      },
+    }));
+
+    const response = await page.goto(tebligatSayfasi);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('[data-gki-t-yil]')).toHaveText('Kategori (2026): 52 çözüm · doğruluk verisi eksik');
+    await expect(page.locator('[data-gki-t-kategori]')).toContainText('52 çözüm · %63 doğru (33/52)');
+    await expect(page.locator('[data-gki-t-donem]')).toContainText('Bu yıl 52 (doğruluk verisi eksik)');
   });
 });

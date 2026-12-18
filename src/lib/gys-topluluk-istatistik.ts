@@ -3,6 +3,7 @@ export interface ToplulukSoruVeri {
   dogru: number;
   yanlis?: number;
   oran?: number | null;
+  sonucuBilinmeyen?: number;
 }
 
 export interface PlatformGysSayac {
@@ -12,6 +13,7 @@ export interface PlatformGysSayac {
   buYil: number;
   buYilDogru?: number;
   buYilOran?: number | null;
+  buYilSonucuBilinmeyen?: number;
   toplam: number;
   toplamDogru?: number;
   toplamOran?: number | null;
@@ -51,20 +53,23 @@ export function soruKumesiTopla(
   let cozum = 0;
   let dogru = 0;
   let yanlis = 0;
+  let sonucuBilinmeyen = 0;
   if (kaynak && typeof kaynak === 'object') {
     for (const id of soruIds) {
       const g = kaynak[id];
       if (!g || !(Number(g.cozum) > 0)) continue;
       const c = Number(g.cozum) || 0;
       const d = Math.min(c, Math.max(0, Number(g.dogru) || 0));
-      const y = g.yanlis !== undefined ? Math.max(0, Number(g.yanlis) || 0) : Math.max(0, c - d);
+      const bilinmeyen = Math.min(c - d, Math.max(0, Number(g.sonucuBilinmeyen) || 0));
+      const y = g.yanlis !== undefined ? Math.max(0, Number(g.yanlis) || 0) : c - d - bilinmeyen;
       cozum += c;
       dogru += d;
       yanlis += y;
+      sonucuBilinmeyen += bilinmeyen;
     }
   }
   const payda = dogru + yanlis || cozum;
-  const oran = payda > 0 ? Math.round((dogru / payda) * 100) : null;
+  const oran = payda > 0 && sonucuBilinmeyen === 0 ? Math.round((dogru / payda) * 100) : null;
   return { cozum, dogru, yanlis, oran };
 }
 
@@ -101,7 +106,8 @@ export function kategoriToplulukOzetiHesapla(girdi: {
     yillikMetni = 'Bilinmiyor';
   } else if (kategoriBuYil !== null) {
     if (kategoriBuYil.cozum > 0) {
-      yillikMetni = `Kategori (${yil}): ${fmt(kategoriBuYil.cozum)} çözüm, %${kategoriBuYil.oran ?? 0} doğru`;
+      const oran = kategoriBuYil.oran === null ? 'doğruluk verisi eksik' : `%${kategoriBuYil.oran} doğru`;
+      yillikMetni = `Kategori (${yil}): ${fmt(kategoriBuYil.cozum)} çözüm, ${oran}`;
     } else {
       yillikMetni = `Kategori (${yil}): 0 çözüm`;
     }
@@ -122,7 +128,8 @@ export function kategoriToplulukOzetiHesapla(girdi: {
       tutarsizPlatformToplami = true;
       platformMetni = `Tüm GYS platformu (${yil}, TSİ): Bu yıl ${fmt(p.buYil)}, Bugün ${fmt(p.bugun)}, Hafta ${fmt(p.buHafta)}, Ay ${fmt(p.buAy)}, Tüm zamanlar bilinmiyor (senkron bekliyor)`;
     } else {
-      const yilOran = typeof p.buYilOran === 'number' ? ` (%${Math.round(p.buYilOran)})` : '';
+      const yilOran = typeof p.buYilOran === 'number' ? ` (%${Math.round(p.buYilOran)})`
+        : p.buYilSonucuBilinmeyen ? ' (doğruluk verisi eksik)' : '';
       platformMetni = `Tüm GYS platformu (${yil}, TSİ): Bu yıl ${fmt(p.buYil)}${yilOran}, Bugün ${fmt(p.bugun)}, Hafta ${fmt(p.buHafta)}, Ay ${fmt(p.buAy)}, Tüm zamanlar ${fmt(p.toplam)}`;
     }
   }
