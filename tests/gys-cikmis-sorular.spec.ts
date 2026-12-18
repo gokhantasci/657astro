@@ -112,15 +112,16 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
     }
   });
 
-  test('pilot arşiv metni ve kitapçık sırası çalışma düzenlemesinden etkilenmez', () => {
+  test('pilot arşivinin resmî anahtarı doğrulanır ve izinsiz metin sunulmaz', () => {
     const id = 'c25-uds11-38';
     const calisma = oku('gys-sorular-cikmis-2025.json').find((s) => s.id === id)!;
     const arsiv = arsivById.get(id)!;
     expect(calisma.dogru).toEqual(['CE işareti']);
-    expect(arsiv.soru).not.toBe(calisma.soru);
+    expect(arsiv.soru).toBeUndefined();
     expect(arsiv.durum).toBe('dogrulandi');
     expect(arsiv.formlar[0].ilkAnahtar).toBe('A');
-    expect(arsiv.formlar[0].siklar).toHaveLength(5);
+    expect(arsiv.formlar[0].metinYayinIzinli).toBe(false);
+    expect(arsiv.formlar[0].siklar).toHaveLength(0);
   });
 
   test('doğru şık, PDF son sayfasındaki cevap anahtarıyla eşleşir (örnekler)', () => {
@@ -150,20 +151,19 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
     expect(iptal?.calismaId).toBeUndefined();
   });
 
-  test('özgün kitapçık sırası ve ilk anahtar varyanttan ayrı doğrulanır', () => {
+  test('kitapçık kaydı doğrulanır ve izin belgesi olmadan metin çıkmaz', () => {
     const arsiv = new Map(resmiArsivSorulari(tumSorular).map((s) => [s.eskiId, s]));
     const a23 = arsiv.get('c23-gys1-12')!;
     expect(a23).toMatchObject({ id: 'c23-gys1-12-resmi', calismaId: 'c23-gys1-12', durum: 'dogrulandi', itiraz: 'sonuc-teyitsiz' });
     expect(a23.formlar[0]).toMatchObject({ kitapcik: 'A', sayfa: 5, no: 12, ilkAnahtar: 'C' });
-    expect(a23.formlar[0].siklar.map(({ metin }) => metin)).toEqual(['Romanya', 'Yunanistan', 'Bulgaristan', 'Yugoslavya', 'İtalya']);
+    expect(a23.formlar[0]).toMatchObject({ metinYayinIzinli: false, siklar: [] });
 
     const a25 = arsiv.get('c25-gys1-6')!;
     expect(a25.formlar.map(({ kitapcik, no, sayfa, ilkAnahtar }) => [kitapcik, no, sayfa, ilkAnahtar]))
       .toEqual([['A', 6, 2, 'D'], ['B', 15, 4, 'D']]);
     const q25 = tumSorular.find((q) => q.id === a25.calismaId)!;
-    expect(a25.formlar[0].siklar.map(({ metin }) => metin)).toEqual([...q25.yanlis.slice(0, 3), q25.dogru[0], q25.yanlis[3]]);
-    expect(a25.formlar[0].siklar.map(({ id }) => id)).not.toEqual(a25.formlar[1].siklar.map(({ id }) => id));
-    expect(a25.formlar[0].siklar.some(({ metin }) => metin.includes('altı ay'))).toBe(false);
+    expect(a25.soru).toBeUndefined();
+    expect(a25.formlar.every((form) => !form.metinYayinIzinli && form.siklar.length === 0)).toBe(true);
 
     const degisen = resmiArsivSorulari([{ ...q25, soru: `${q25.soru} (düzenlendi)` }]).find((s) => s.eskiId === q25.id)!;
     expect(degisen.durum).toBe('incelemede');
@@ -177,12 +177,17 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
   });
 });
 
-test('eski çalışma URL’si arşiv kaydına bağlanır ve arşiv sabit şıkları gösterir', async ({ page, request }) => {
-  await page.goto('/gys-app/soru/c25-gys1-6/');
+test('eski çalışma URL’si arşiv kaydına bağlanır ve metadata gösterilir', async ({ page, request }) => {
+  await page.goto('/gys-app/soru/c25-uds11-38/');
   await expect(page.locator('[data-gys-calisma-varyanti]')).toContainText('Çalışma varyantı');
   await page.getByRole('link', { name: 'Resmî arşiv kaydı' }).click();
-  await expect(page).toHaveURL(/\/soru\/c25-gys1-6-resmi\/$/);
-  await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-sik-id]')).toHaveCount(5);
+  await expect(page).toHaveURL(/\/soru\/c25-uds11-38-resmi\/$/);
+  await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-sik-id]')).toHaveCount(0);
+  await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-arsiv-izin="metadata-only"]')).toBeVisible();
+  await page.goto('/gys-app/soru/c25-gys1-6-resmi/');
+  await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-sik-id]')).toHaveCount(0);
+  await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-arsiv-izin="metadata-only"]')).toBeVisible();
+  await expect(page.locator('[data-gys-arsiv-form="A"]').getByRole('link', { name: 'Resmî PDF · sayfa 2' })).toBeVisible();
   await expect(page.locator('[data-gys-arsiv-form="B"] [data-gys-arsiv-anahtar]')).toHaveText('D');
   await expect(page.getByText('Kesinleşmiş itiraz sonucu teyit edilmedi.', { exact: false })).toBeVisible();
   await page.goto('/gys-app/soru/c23-uds1-9/');
@@ -192,7 +197,7 @@ test('eski çalışma URL’si arşiv kaydına bağlanır ve arşiv sabit şıkl
   const bank = await request.get('/veri/gys-soru-havuzu.json');
   expect(bank.ok()).toBe(true);
   const published = await bank.json() as GysSoru[];
-  expect(published.some((s) => s.id === 'c25-gys1-6' && s.kaynakTuru === 'cikmis-varyant')).toBe(true);
+  expect(published.some((s) => s.id === 'c25-uds11-38' && s.kaynakTuru === 'cikmis-varyant')).toBe(true);
   expect(published.some((s) => s.id.endsWith('-resmi') || s.id === 'c23-uds1-9')).toBe(false);
 });
 

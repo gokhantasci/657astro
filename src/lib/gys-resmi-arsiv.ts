@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import kitapciklar from '../data/gys-resmi-kitapciklar.json' with { type: 'json' };
 import dogrulamalar from '../data/gys-resmi-soru-dogrulama.json' with { type: 'json' };
 import arsivMetinleri from '../data/gys-resmi-arsiv-metinleri.json' with { type: 'json' };
+import kaynakSicili from '../data/gys-kaynak-sicili.json' with { type: 'json' };
+import { kaynakIzinKarari } from './gys-kaynak-kabul.mjs';
 import type { GysSoru } from './gys-motor';
 
 const HARFLER = ['A', 'B', 'C', 'D', 'E'] as const;
@@ -37,6 +39,7 @@ interface ArsivFormu {
   no: number;
   sayfa?: number;
   ilkAnahtar?: Anahtar;
+  metinYayinIzinli: boolean;
   siklar: { id: string; harf: Harf; metin: string }[];
 }
 
@@ -60,8 +63,9 @@ export interface ResmiArsivSorusu {
 const kanitlar: Readonly<Record<string, Dogrulama>> = dogrulamalar as Record<string, Dogrulama>;
 const sabitMetinler: Readonly<Partial<Record<string, { soru: string; siklar: string[] }>>> = arsivMetinleri;
 const oturumlar: readonly KitapcikOturumu[] = kitapciklar;
+const odsgm = kaynakSicili.kaynaklar.find((kaynak) => kaynak.id === 'odsgm');
 
-export function resmiArsivSorulari(sorular: readonly GysSoru[]): ResmiArsivSorusu[] {
+export function resmiArsivSorulari(sorular: readonly GysSoru[], kontrolTarihi = new Date().toISOString().slice(0, 10)): ResmiArsivSorusu[] {
   const kaynaklar = new Map(sorular.filter((soru) => soru.kaynakTuru === 'cikmis-varyant').map((soru) => [soru.id, soru]));
   const ids = new Set([...kaynaklar.keys(), ...Object.keys(kanitlar).filter((id) => kanitlar[id].A.anahtar === 'iptal')]);
   const arsiv: ResmiArsivSorusu[] = [];
@@ -89,20 +93,24 @@ export function resmiArsivSorulari(sorular: readonly GysSoru[]): ResmiArsivSorus
       if (!url) continue;
       const pdf = kanit?.[kitapcik];
       if (kitapcik === 'B' && !pdf) continue;
+      const metinYayinIzinli = odsgm?.izin?.tur === 'yazili-izin' &&
+        kaynakIzinKarari(odsgm, url, kontrolTarihi, 'resmi-soru-yayin') === 'allow';
       const sira = dogruSurum && !iptal ? pdf?.sira : undefined;
       const secenekler = sira?.length === 5 && new Set(sira).size === 5 && sira.every((i) => siklar[i])
         ? sira.map((i, j) => ({ id: `${id}-${kitapcik}-${HARFLER[j]}`, harf: HARFLER[j], metin: siklar[i] }))
         : [];
       formlar.push({
         kitapcik, url, belgeSha256: pdf?.sha256, no: pdf?.no ?? Number(soruNo),
-        sayfa: pdf?.sayfa, ilkAnahtar: pdf?.anahtar, siklar: secenekler,
+        sayfa: pdf?.sayfa, ilkAnahtar: pdf?.anahtar, metinYayinIzinli,
+        siklar: metinYayinIzinli ? secenekler : [],
       });
     }
-    const dogrulandi = Boolean(formlar[0]?.siklar.length);
+    const ilkSira = dogruSurum && !iptal ? kanit?.A.sira : undefined;
+    const dogrulandi = Boolean(ilkSira?.length === 5 && new Set(ilkSira).size === 5 && ilkSira.every((i) => siklar[i]));
     arsiv.push({
       id, eskiId, calismaId: q && !q.pasif ? q.id : undefined,
       kurum: oturum.kurum, tarih: oturum.tarih, tur, grup: Number(grupNo), unvan: grup.ad, duyuru: oturum.duyuru,
-      soru: dogrulandi ? metin?.soru : undefined,
+      soru: dogrulandi && formlar.some((form) => form.siklar.length > 0) ? metin?.soru : undefined,
       durum: iptal ? 'iptal' : dogrulandi ? 'dogrulandi' : 'incelemede',
       itiraz: iptal ? 'iptal-belgeli' : 'sonuc-teyitsiz',
       varyant: q ? (q.dogru.length === 1 && q.yanlis.length === 4 ? 'standart-yapi' : 'secenek-yapisi-farkli') : 'yok',

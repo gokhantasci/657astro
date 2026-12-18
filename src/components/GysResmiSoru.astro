@@ -35,6 +35,7 @@ const pdfYolu = (url: string, sayfa?: number) => sayfa ? `${url}#page=${sayfa}` 
       <section data-gys-arsiv-form={form.kitapcik}>
         <h3>{form.kitapcik} kitapçığı, {form.no}. soru</h3>
         <p><a href={pdfYolu(form.url, form.sayfa)}>Resmî PDF{form.sayfa ? `, sayfa ${form.sayfa}` : ''}</a></p>
+        {!form.metinYayinIzinli && <p data-gys-arsiv-izin="metadata-only">Soru ve seçenekleri resmî PDF’de görebilirsiniz.</p>}
         {form.siklar.length > 0 && (
           <ol class="gys-statik-siklar" role="list">
             {form.siklar.map((sik) => <li data-gys-sik-id={sik.id}><strong>{sik.harf}</strong><span>{sik.metin}</span></li>)}
