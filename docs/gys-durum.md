@@ -2,7 +2,8 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-17
+Son üretim: 2026-12-18
+Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak maddesi çözümlendi.
 
 ## Özet
 

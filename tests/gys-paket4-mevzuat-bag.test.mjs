@@ -20,6 +20,8 @@ test('fnd_36464788: tüm 458 aktif 6284 yönetmelik sorusu ayrı yönetmelik nor
   ];
   let toplam = 0;
   for (const [onek, beklenenKanun, beklenenAdet] of gruplar) {
+    const mevzuat = oku(`public/dosyalar/gys-mevzuat/${beklenenKanun}.json`);
+    const kaynakMaddeleri = new Set(mevzuat.maddeler.filter((m) => m.fikralar.length).map((m) => m.no));
     const aktifler = magdur.filter((q) => !q.pasif && q.id.startsWith(onek));
     assert.equal(aktifler.length, beklenenAdet, onek);
     toplam += aktifler.length;
@@ -28,9 +30,9 @@ test('fnd_36464788: tüm 458 aktif 6284 yönetmelik sorusu ayrı yönetmelik nor
       assert.doesNotMatch(q.kaynak || '', /MevzuatNo=6284&MevzuatTur=1/, q.id);
       assert.match(q.mevzuatUrl || '', /^https:\/\/magdur\.adalet\.gov\.tr\/.*#page=\d+$/, q.id);
       assert.doesNotMatch(q.mevzuatAlinti || '', /harç, vergi, resim ve damga vergisi/i, q.id);
-      if (Array.isArray(q.maddeler) && q.maddeler.length > 0) {
-        assert.ok(q.maddeler.every((m) => m.kanun === beklenenKanun), `${q.id} -> ${JSON.stringify(q.maddeler)}`);
-      }
+      assert.ok(Array.isArray(q.maddeler) && q.maddeler.length > 0, q.id);
+      assert.ok(q.maddeler.every((m) => m.kanun === beklenenKanun), `${q.id} -> ${JSON.stringify(q.maddeler)}`);
+      assert.ok(q.maddeler.every((m) => kaynakMaddeleri.has(m.madde)), q.id);
     }
   }
   assert.equal(toplam, 458);
