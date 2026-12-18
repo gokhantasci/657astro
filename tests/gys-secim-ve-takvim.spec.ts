@@ -86,3 +86,20 @@ test('Kitapçık modülü geç inse de ilk tıklama kitapçığı hazırlar', as
   await panel.getByRole('button', { name: 'Kitapçığı hazırla' }).click();
   await expect(panel.locator('[data-gys-kitapcik-bilgi]')).toContainText('Cevap anahtarı', { timeout: 45000 });
 });
+
+test('Konu kartlarında ilerleme satırı ad sütunundan başlar ve tek satırdır', async ({ page }) => {
+  for (const en of [390, 1366]) {
+    await page.setViewportSize({ width: en, height: 900 });
+    await ac(page);
+    const satir = page.locator('[data-gys-konu-kart] [data-gys-kota]').first();
+    await expect(satir).toContainText(/İlerleme \d+ \/ \d+/);
+    const olcu = await satir.evaluate((s) => {
+      const r = s.getBoundingClientRect(), ad = s.closest('a')!.querySelector('h4')!.getBoundingClientRect();
+      return { genislik: r.width, yukseklik: r.height, solFark: Math.abs(r.left - ad.left), satirYuk: parseFloat(getComputedStyle(s).lineHeight) || 20 };
+    });
+    expect(olcu.genislik).toBeGreaterThan(80);
+    expect(olcu.solFark).toBeLessThan(2);
+    expect(olcu.yukseklik).toBeLessThan(olcu.satirYuk * 1.6);
+    await page.evaluate(() => localStorage.removeItem('657:gys:v2'));
+  }
+});
