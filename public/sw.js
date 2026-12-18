@@ -92,16 +92,26 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 3) HTML sayfaları ve diğer istekler: Network-First + çevrimdışı önbellek yedeği
+  const gysSoru = req.mode === 'navigate' && (
+    (self.location.hostname.startsWith('gys.') && url.pathname.startsWith('/soru/')) ||
+    url.pathname.startsWith('/gys-app/soru/')
+  );
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok && req.mode === 'navigate') {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+    fetch(req, gysSoru ? { cache: 'no-cache' } : undefined).then(async (res) => {
+      if (gysSoru && (res.status === 404 || res.status === 410)) {
+        await caches.open(CACHE_NAME)
+          .then((cache) => cache.delete(req, { ignoreSearch: true }))
+          .catch(() => {});
+      }
+      if (res.ok && req.mode === 'navigate') {
+        const clone = res.clone();
+        const kaydet = caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        if (gysSoru) {
+          await kaydet;
         }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('/')))
+      }
+      return res;
+    }, () => caches.match(req).then((cached) => cached || caches.match('/')))
   );
 });
 

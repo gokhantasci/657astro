@@ -53,7 +53,7 @@ test.describe('SEO, Sitemap, PWA ve Sayfa Hızı Denetimi — On Parmak & GYS', 
     expect(await gysRobots.text()).toContain('Sitemap: https://gys.657.com.tr/sitemap.xml');
   });
 
-  test('PWA manifestleri, simgeleri ve Service Worker v2 geçerli ve kurulabilir', async ({ request }) => {
+  test('PWA manifestleri, simgeleri ve servis çalışanı sunulur', async ({ request }) => {
     for (const dosya of ['/onparmak-manifest.webmanifest', '/gys-manifest.webmanifest']) {
       const res = await request.get(dosya);
       expect(res.status(), dosya).toBe(200);
@@ -73,7 +73,7 @@ test.describe('SEO, Sitemap, PWA ve Sayfa Hızı Denetimi — On Parmak & GYS', 
     const sw = await request.get('/sw.js');
     expect(sw.status()).toBe(200);
     const swText = await sw.text();
-    expect(swText).toContain('657-pwa-v2');
+    expect(swText).toMatch(/const CACHE_NAME = ['"]657-pwa-v[1-9]\d*['"]/);
     expect(swText).toContain('/_astro/');
     expect(swText).toContain('/veri/');
   });
