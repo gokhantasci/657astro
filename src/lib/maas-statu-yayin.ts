@@ -48,6 +48,9 @@ export function emekliOrnekleri(unvanId:string,yil:number=statuYili){
  const kayitGirdi=guncelYayin.kayitlar.find(x=>x.unvanId===unvanId)?.girdiler?.yuksek;
  const g=kayitGirdi??(unvanEkGostergesi({unvan:u.kod,derece:'1/4',mezuniyet:1},parametreler,dereceler)!==null?{derece:'1/4',mezuniyet:1 as const,unvanKosulu:undefined}:undefined);
  if(!g)return [];
+ // Ayrı ödeme rejimlerinde (kıstas, ücret göstergesi) 5434 emekli aylığı matrahı doğrulanmadı: örnek üretilmez.
+ const kural=parametreler.unvanKurallari[u.kod],varyant=g.unvanKosulu?kural?.varyantlar?.[g.unvanKosulu]:kural,dk=varyant?.dereceler[g.derece.split('/')[0]];
+ if(dk&&(dk.aylikYok||dk.primGosterge!==undefined||dk.yalniz5510||dk.ekKalemler?.length))return [];
  // Doğrulanmış kıdemli profilin kadro/öğrenim koşulu korunur; tutar aktif maaştan türetilmez.
  return [25,30].map(hizmetYili=>{
   const girdi:EmekliGirdi={unvan:u.kod,unvanKosulu:g.unvanKosulu,kadroDerece:g.derece,derece:g.derece,mezuniyet:g.mezuniyet,hizmetYili,hizmetAyi:0,kidemYili:25,ikramiyeYili:hizmetYili};

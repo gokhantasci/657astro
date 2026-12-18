@@ -1,6 +1,6 @@
 {
-  "sonKontrolTarihi": "2026-12-14T23:55:48.989Z",
-  "sonUnvanKiyaslamaTarihi": "2026-12-02T03:24:00.482Z",
+  "sonKontrolTarihi": "2026-12-18T14:16:22.908Z",
+  "sonUnvanKiyaslamaTarihi": "2026-12-18T14:16:22.908Z",
   "periyot": {
     "haftalik": "Her Pazartesi 09:00 (Europe/Istanbul)",
     "aylikUnvanKiyaslama": "Her ayın 1. günü 09:30 (Europe/Istanbul)"
@@ -184,7 +184,7 @@
   ],
   "unvanKiyaslama": {
     "kadrolu": {
-      "bizdeToplam": 308,
+      "bizdeToplam": 338,
       "kaynakToplam": 270,
       "eslesen": 270,
       "eksikSayisi": 0,
@@ -196,6 +196,17 @@
       "eslesen": 0,
       "eksikSayisi": 0,
       "eksikUnvanlar": []
+    },
+    "memurlar": {
+      "kaynakToplam": 240,
+      "eksikSayisi": 4,
+      "gerekceliBekleyen": [
+        "Başbakanlık Müsteşarı",
+        "Hakim",
+        "Müsteşar",
+        "Müsteşar Yardımcısı"
+      ],
+      "yeniEksik": []
     }
   }
 }

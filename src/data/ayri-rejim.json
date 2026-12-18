@@ -1,0 +1,75 @@
+{
+ "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2802&MevzuatTur=1&MevzuatTertip=5",
+ "gozlemTarihi": "2026-12-18",
+ "aciklama": "657 cetvelleri dışında kanunla belirlenen ödeme rejimleri (K-975). Hâkim ve savcı yardımcıları: 2802 sayılı Kanun m.106/3 kıstas aylığın %25'i oranında ek ödeme; m.106/5 375 sayılı KHK ödemeleri (yan ödeme, özel hizmet, ek ödeme) yapılmaz, taban aylığı ödenmeye devam eder; m.106/7 bu ödemeler damga vergisi dışında vergi ve kesintiye tabi değildir. Kıstas aylık (m.102/a) en yüksek Devlet memuruna fiilen yapılan ödemelerin brüt toplamıdır; gösterge karşılığı 2025 ve 2026'nın dört katsayı döneminde Memurlar.net hâkim yardımcısı dökümleriyle kuruşu kuruşuna tutan değerdir ve yıl başında yeniden doğrulanır.",
+ "kistasKaynak": "2025 Ocak, 2025 Temmuz, 2026 Ocak ve 2026 Temmuz dönemleri: Memurlar.net Hâkim Adayı dökümünde Kıstas Aylığı %25 satırı / aylık katsayı. Yeni yıl girilmeden kıstas kullanan unvanlar hesaplanmaz.",
+ "kistasGostergeleri": {
+  "2025": 128200,
+  "2026": 129625
+ },
+ "aileler": {
+  "hakim-savci-yardimcisi": {
+   "dereceler": {
+    "7": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "yalniz5510": true,
+     "ekKalemler": [
+      {
+       "ad": "Ek ödeme (2802 m.106, kıstas aylığın %25'i)",
+       "kistasOrani": 25,
+       "yalnizDamga": true
+      }
+     ]
+    },
+    "8": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "yalniz5510": true,
+     "ekKalemler": [
+      {
+       "ad": "Ek ödeme (2802 m.106, kıstas aylığın %25'i)",
+       "kistasOrani": 25,
+       "yalnizDamga": true
+      }
+     ]
+    },
+    "9": {
+     "ekGosterge": 0,
+     "yanOdeme": 0,
+     "ozelHizmet": 0,
+     "ekOdeme": 0,
+     "yalniz5510": true,
+     "ekKalemler": [
+      {
+       "ad": "Ek ödeme (2802 m.106, kıstas aylığın %25'i)",
+       "kistasOrani": 25,
+       "yalnizDamga": true
+      }
+     ]
+    }
+   },
+   "adalet": false,
+   "mezuniyet": 1,
+   "aciklama": "2802 m.106: 375 sayılı KHK ödemeleri yapılmaz; kıstas aylığın %25'i ek ödeme yalnız damga vergisine tabidir. Hâkim yardımcılığı lisans girişli 9. dereceden başlar; 7–9. dereceler desteklenir."
+  }
+ },
+ "unvanlar": [
+  {
+   "id": "hakim-savci-yardimcisi",
+   "ad": "Hâkim ve Savcı Yardımcısı",
+   "kod": 1251417714,
+   "aile": "hakim-savci-yardimcisi",
+   "dusuk": {
+    "derece": "9/1",
+    "hizmetYili": 0,
+    "mezuniyet": 1
+   },
+   "uyari": "Ek ödeme 2802 sayılı Kanun m.106 gereği kıstas aylığın %25'idir; yalnız damga vergisine tabidir, gelir vergisi ve emekli keseneği matrahına girmez. Kıstas aylığın gösterge karşılığı (2026 için 129.625) en yüksek Devlet memurunun ödemelerinden türetilmiştir. Yan ödeme, özel hizmet tazminatı ve 375 sayılı KHK ek ödemesi bu kadroya ödenmez."
+  }
+ ]
+}

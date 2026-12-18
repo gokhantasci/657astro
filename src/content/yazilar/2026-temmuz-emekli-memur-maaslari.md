@@ -1,6 +1,6 @@
 ---
-title: "Temmuz–Aralık 2026 Emekli Memur Maaşları ve İkramiyeleri: 308 Ünvan 25 ve 30 Yıl Tablosu"
-description: "Temmuz–Aralık 2026 dönemi katsayılarına göre 308 memur ünvanının 25 yıl ve 30 yıl emekli aylığı ile emekli ikramiyesi tablosu."
+title: "Temmuz–Aralık 2026 Emekli Memur Maaşları ve İkramiyeleri: 325 Ünvan 25 ve 30 Yıl Tablosu"
+description: "Temmuz–Aralık 2026 dönemi katsayılarına göre 325 memur ünvanının 25 yıl ve 30 yıl emekli aylığı ile emekli ikramiyesi tablosu."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
 odakAnahtar: "2026 memur maaşı hesaplama"
@@ -12,7 +12,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsi
 ---
 <!-- 657:maas-otomatik -->
 
-**Temmuz–Aralık 2026** katsayılarına göre 5434 sayılı Kanun kapsamındaki **308 memur ünvanı** için 25 yıl ve 30 yıl hizmet üzerinden emekli aylığı ve emekli ikramiyesi örnekleri güncellendi.
+**Temmuz–Aralık 2026** katsayılarına göre 5434 sayılı Kanun kapsamındaki **325 memur ünvanı** için 25 yıl ve 30 yıl hizmet üzerinden emekli aylığı ve emekli ikramiyesi örnekleri güncellendi.
 
 Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama yapmak için [Emekli Memur Maaş Hesaplama](/emekli-memur-maas-hesaplama/) aracını kullanabilirsiniz.
 
@@ -25,7 +25,7 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | Yan Ödeme Katsayısı | 0.499649 |
 | Yürürlük Dönemi | 2026-07-01 – 2026-12-31 |
 
-## Temmuz–Aralık 2026 Emekli Memur Maaşları ve İkramiyeleri (308 Ünvan — Alfabetik)
+## Temmuz–Aralık 2026 Emekli Memur Maaşları ve İkramiyeleri (325 Ünvan — Alfabetik)
 
 | Ünvan | 25 Yıl Aylık | 25 Yıl İkramiye | 30 Yıl Aylık | 30 Yıl İkramiye |
 |---|---:|---:|---:|---:|
@@ -75,6 +75,7 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Cezaevi Müdürü (Özel +13 P)](/emekli-cezaevi-muduru-ozel-13-p-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Cezaevi Tabibi](/emekli-cezaevi-tabibi-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Cezaevi Vaizi](/emekli-cezaevi-vaizi-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
+| [Cumhurbaşkanlığı Birim Başkanları](/emekli-cumhurbaskanligi-birim-baskanlari-maasi-2026/) | 61.416,75 TL | 1.851.124,26 TL | 65.511,20 TL | 2.221.349,10 TL |
 | [Çağrı Karşılama Memuru](/emekli-cagri-karsilama-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Çarşı ve Mahalle Bekçisi](/emekli-carsi-ve-mahalle-bekcisi-maasi-2026/) | 33.581,66 TL | 1.012.164,12 TL | 35.820,44 TL | 1.214.596,93 TL |
 | [Çocuk Bakıcısı](/emekli-cocuk-bakicisi-maasi-2026/) | 31.621,44 TL | 953.082,42 TL | 33.729,54 TL | 1.143.698,89 TL |
@@ -84,15 +85,19 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Çözümleyici](/emekli-cozumleyici-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Dağıtıcı](/emekli-dagitici-maasi-2026/) | 31.621,44 TL | 953.082,42 TL | 33.729,54 TL | 1.143.698,89 TL |
 | [Daire Başkanı](/emekli-daire-baskani-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
+| [Daire Başkanı Kit Müşavir](/emekli-daire-baskani-kit-musavir-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Daire Tabibi](/emekli-daire-tabibi-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Daktilograf](/emekli-daktilograf-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Defterdarlık Uzman Yardımcısı](/emekli-defterdarlik-uzman-yardimcisi-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Defterdarlık Uzmanı](/emekli-defterdarlik-uzmani-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Dekoratör](/emekli-dekorator-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
+| [Denetmen](/emekli-denetmen-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
+| [Denetmen Yardımcısı](/emekli-denetmen-yardimcisi-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Denizcilik Sörvey Mühendisi](/emekli-denizcilik-sorvey-muhendisi-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Desinatör](/emekli-desinator-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Dil ve Konuşma Terapisti](/emekli-dil-ve-konusma-terapisti-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Din Görevlisi](/emekli-din-gorevlisi-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
+| [Diş Protez Teknisyeni](/emekli-dis-protez-teknisyeni-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Diş Tabibi](/emekli-dis-tabibi-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Diyetisyen](/emekli-diyetisyen-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Doçent](/emekli-docent-maasi-2026/) | 51.550,32 TL | 1.553.746,37 TL | 54.987,00 TL | 1.864.495,63 TL |
@@ -106,6 +111,7 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Ekonomist](/emekli-ekonomist-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Emanet Memuru](/emekli-emanet-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Emniyet Amiri](/emekli-emniyet-amiri-maasi-2026/) | 48.283,29 TL | 1.455.276,86 TL | 51.502,18 TL | 1.746.332,23 TL |
+| [Emniyet Müdürü](/emekli-emniyet-muduru-maasi-2026/) | 48.283,29 TL | 1.455.276,86 TL | 51.502,18 TL | 1.746.332,23 TL |
 | [Enformasyon Memuru](/emekli-enformasyon-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Enstitü Sekreteri](/emekli-enstitu-sekreteri-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Evlendirme Memuru](/emekli-evlendirme-memuru-maasi-2026/) | 33.581,66 TL | 1.012.164,12 TL | 35.820,44 TL | 1.214.596,93 TL |
@@ -122,6 +128,7 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Gemi Adamı](/emekli-gemi-adami-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Genel Müdür](/emekli-genel-mudur-maasi-2026/) | 57.365,63 TL | 1.729.022,07 TL | 61.190,01 TL | 2.074.826,48 TL |
 | [Genel Müdür Yardımcısı](/emekli-genel-mudur-yardimcisi-maasi-2026/) | 47.760,56 TL | 1.439.521,74 TL | 50.944,60 TL | 1.727.426,09 TL |
+| [Genel Sekreter](/emekli-genel-sekreter-maasi-2026/) | 57.365,63 TL | 1.729.022,07 TL | 61.190,01 TL | 2.074.826,48 TL |
 | [Gişe Memuru](/emekli-gise-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Grafiker](/emekli-grafiker-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Hademe](/emekli-hademe-maasi-2026/) | 31.621,44 TL | 953.082,42 TL | 33.729,54 TL | 1.143.698,89 TL |
@@ -188,9 +195,11 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Kaptan](/emekli-kaptan-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Kaymakam](/emekli-kaymakam-maasi-2026/) | 48.021,93 TL | 1.447.399,31 TL | 51.223,39 TL | 1.736.879,16 TL |
 | [Kaymakam Adayı](/emekli-kaymakam-adayi-maasi-2026/) | 48.021,93 TL | 1.447.399,31 TL | 51.223,39 TL | 1.736.879,16 TL |
+| [Kısım Amiri](/emekli-kisim-amiri-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Kimyager](/emekli-kimyager-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Kimyager (SH)](/emekli-kimyager-sh-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Kimyager (TH)](/emekli-kimyager-th-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
+| [Kit Müşaviri](/emekli-kit-musaviri-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Kitap Patoloğu](/emekli-kitap-patologu-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Komiser](/emekli-komiser-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Komiser Yardımcısı](/emekli-komiser-yardimcisi-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
@@ -238,13 +247,16 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Müezzin-Kayyım](/emekli-muezzin-kayyim-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Müfettiş](/emekli-mufettis-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Müfettiş Yardımcısı](/emekli-mufettis-yardimcisi-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
+| [Müftü](/emekli-muftu-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Mühendis](/emekli-muhendis-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
+| [Mülkiye Müfettişi](/emekli-mulkiye-mufettisi-maasi-2026/) | 48.021,93 TL | 1.447.399,31 TL | 51.223,39 TL | 1.736.879,16 TL |
 | [Mütercim](/emekli-mutercim-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Müze Araştırmacısı](/emekli-muze-arastirmacisi-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Müze Memuru](/emekli-muze-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Nüfus Müdürü](/emekli-nufus-muduru-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Odyolog](/emekli-odyolog-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Orman Muhafaza Memuru](/emekli-orman-muhafaza-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
+| [Öğretim Görevlisi](/emekli-ogretim-gorevlisi-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Öğretim Görevlisi/Okutman](/emekli-ogretim-gorevlisi-okutman-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Öğretmen](/emekli-ogretmen-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Ölçü ve Ayar Memuru](/emekli-olcu-ve-ayar-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
@@ -291,9 +303,12 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Şube Müdürü](/emekli-sube-muduru-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Tabip](/emekli-tabip-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Tahsildar](/emekli-tahsildar-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
+| [Tapu Kadastro Denetmen Yardımcısı](/emekli-tapu-kadastro-denetmen-yardimcisi-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
+| [Tapu Kadastro Denetmeni](/emekli-tapu-kadastro-denetmeni-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Tapu Müdürü](/emekli-tapu-muduru-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Tapu Sicil Müdür Yardımcısı](/emekli-tapu-sicil-mudur-yardimcisi-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Tebligat Memuru](/emekli-tebligat-memuru-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
+| [Teknik Öğretmen (THS)](/emekli-teknik-ogretmen-ths-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Teknik Ressam](/emekli-teknik-ressam-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Tekniker](/emekli-tekniker-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
 | [Teknisyen](/emekli-teknisyen-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |
@@ -313,9 +328,11 @@ Kendi kadro dereceniz, emekliliğe esas dereceniz ve hizmet sürenizle hesaplama
 | [Uzman İmam-Hatip](/emekli-uzman-imam-hatip-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Uzman Tabip](/emekli-uzman-tabip-maasi-2026/) | 47.499,21 TL | 1.431.644,19 TL | 50.665,82 TL | 1.717.973,02 TL |
 | [Uzman Vaiz](/emekli-uzman-vaiz-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
+| [Uzman Yardımcısı (Kariyer)](/emekli-uzman-yardimcisi-kariyer-maasi-2026/) | 30.837,36 TL | 929.449,74 TL | 32.893,18 TL | 1.115.339,68 TL |
 | [Üniversite Genel Sekreter Yard.](/emekli-universite-genel-sekreter-yard-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Üniversite Genel Sekreteri](/emekli-universite-genel-sekreteri-maasi-2026/) | 47.760,56 TL | 1.439.521,74 TL | 50.944,60 TL | 1.727.426,09 TL |
 | [Vaiz](/emekli-vaiz-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
+| [Vali Yardımcısı](/emekli-vali-yardimcisi-maasi-2026/) | 52.857,13 TL | 1.593.134,16 TL | 56.380,94 TL | 1.911.760,99 TL |
 | [Vergi Dairesi Müdür Yardımcısı](/emekli-vergi-dairesi-mudur-yardimcisi-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Vergi Dairesi Müdürü](/emekli-vergi-dairesi-muduru-maasi-2026/) | 46.715,12 TL | 1.408.011,50 TL | 49.829,46 TL | 1.689.613,80 TL |
 | [Veri Hazırlama ve Kontrol İşletmeni](/emekli-veri-hazirlama-ve-kontrol-isletmeni-maasi-2026/) | 38.220,85 TL | 1.151.990,80 TL | 40.768,91 TL | 1.382.388,96 TL |

@@ -9,7 +9,11 @@ const KADROLU_DOSYALAR = [
   new URL('../src/data/unvan-ek-kurallari.json', import.meta.url),
   new URL('../src/data/standart-kadro-kurallari.json', import.meta.url),
   new URL('../src/data/memurlar-ek-kurallari.json', import.meta.url),
+  new URL('../src/data/memurlar-ayri-kurallari.json', import.meta.url),
+  new URL('../src/data/ayri-rejim.json', import.meta.url),
 ];
+const MEMURLAR_LISTE = new URL('../src/data/memurlar-unvan-listesi.json', import.meta.url);
+const UNVAN_EKSIKLERI = new URL('../src/data/unvan-eksikleri.json', import.meta.url);
 const SOZLESMELI_DOSYA = new URL('../src/data/sozlesmeli-unvanlar.json', import.meta.url);
 
 const AYLIK = process.argv.includes('--aylik');
@@ -118,11 +122,10 @@ function unvanKiyasla(bizimListe, disListe) {
       eslesen++;
       continue;
     }
-    // Kısmi / kök eşleşmesi (ör: "Zabıt Katibi (Adliye)" vs "Zabıt Katibi")
+    // Kısmi eşleşme yalnız kaynağın bütün kelimeleri bizdeki bir unvanda varsa sayılır (ör. "Zabıt Katibi (Adliye)").
+    // K-975: ters yön ("Hakim" ⊂ "Hakim Adayı" gibi) eksik unvanları eşleşmiş gösteriyordu; kaldırıldı.
     const disTok = n.split(' ').filter((w) => w.length > 2);
-    const varMi =
-      disTok.length > 0 &&
-      bizimTokenlar.some((bt) => disTok.every((t) => bt.has(t)) || [...bt].every((t) => disTok.includes(t)));
+    const varMi = disTok.length > 0 && bizimTokenlar.some((bt) => disTok.every((t) => bt.has(t)));
     if (varMi) {
       eslesen++;
     } else {
@@ -205,8 +208,33 @@ async function main() {
   const aylikGerekli = AYLIK || !onceki?.unvanKiyaslama || Date.now() - sonAylikMs >= 28 * 86400000;
 
   let unvanKiyaslama = onceki?.unvanKiyaslama ?? null;
+  let memurlarUnvan = onceki?.unvanKiyaslama?.memurlar ?? null;
   let sonUnvanKiyaslamaTarihi = onceki?.sonUnvanKiyaslamaTarihi ?? null;
 
+  if (aylikGerekli) {
+    // Memurlar.net kadrolu unvan listesiyle birebir kıyas (K-975); liste dosyası yenilenir, eş adlar korunur.
+    try {
+      // Sayfa UTF-8'dir ama başlığında 1254 geçebilir: önce katı UTF-8, olmazsa Windows-1254.
+      const ham = new Uint8Array(await (await fetch('https://www.memurlar.net/maas/', { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0 Safari/537.36' }, signal: AbortSignal.timeout(25000) })).arrayBuffer());
+      let mn;
+      try { mn = new TextDecoder('utf-8', { fatal: true }).decode(ham); } catch { mn = new TextDecoder('windows-1254').decode(ham); }
+      if (/\uFFFD/.test(mn)) throw new Error('Memurlar.net listesi çözülemedi');
+      const sel = mn.match(/<select[^>]*name="Salary_Position"[^>]*>([\s\S]*?)<\/select>/i)?.[1] ?? '';
+      const liste = [...sel.matchAll(/<option[^>]*value="([^"]+)"[^>]*>([\s\S]*?)<\/option>/gi)].map((o) => ({ slug: o[1], ad: coz(o[2]).replace(/\s+/g, ' ').trim() })).filter((u) => u.ad);
+      const eski = JSON.parse(await readFile(MEMURLAR_LISTE, 'utf8'));
+      if (liste.length >= 100) await writeFile(MEMURLAR_LISTE, JSON.stringify({ ...eski, gozlemTarihi: simdi.slice(0, 10), unvanlar: liste }, null, 1) + '\n', 'utf8');
+      const bizim = new Set();
+      for (const dosya of KADROLU_DOSYALAR) for (const u of JSON.parse(await readFile(dosya, 'utf8')).unvanlar ?? []) bizim.add(norm(typeof u === 'string' ? u : u.ad));
+      const es = Object.fromEntries(Object.entries(eski.esAdlar ?? {}).map(([k, v]) => [norm(k), norm(v)]));
+      const bekleyen = new Set(JSON.parse(await readFile(UNVAN_EKSIKLERI, 'utf8')).unvanlar.map((u) => norm(u.ad)));
+      const yok = (liste.length >= 100 ? liste : eski.unvanlar).filter((u) => !bizim.has(norm(u.ad)) && !bizim.has(es[norm(u.ad)] ?? ''));
+      memurlarUnvan = { kaynakToplam: (liste.length >= 100 ? liste : eski.unvanlar).length, eksikSayisi: yok.length,
+        gerekceliBekleyen: yok.filter((u) => bekleyen.has(norm(u.ad))).map((u) => u.ad),
+        yeniEksik: yok.filter((u) => !bekleyen.has(norm(u.ad))).map((u) => u.ad) };
+    } catch (e) {
+      memurlarUnvan = { hata: String(e.message || e) };
+    }
+  }
   if (aylikGerekli && (mahepHtml || soz4bHtml)) {
     const kadroluSet = new Set();
     for (const dosya of KADROLU_DOSYALAR) {
@@ -227,6 +255,7 @@ async function main() {
     unvanKiyaslama = {
       kadrolu: unvanKiyasla(bizimKadrolu, ozkKadrolu),
       sozlesmeli4b: unvanKiyasla(bizimSoz, ozkSoz),
+      memurlar: memurlarUnvan,
     };
     sonUnvanKiyaslamaTarihi = simdi;
   }
@@ -247,6 +276,8 @@ async function main() {
   await writeFile(HEDEF, JSON.stringify(rapor, null, 2) + '\n', 'utf8');
   console.log(`Ozkansoft: ${robotSonuclari.filter((r) => r.erisim).length}/${robotSonuclari.length} robot okundu.`);
   console.log(`Memurlar.net: ${memurlarHaberler.length} maaş robotu haberi.`);
+  if (unvanKiyaslama && memurlarUnvan) unvanKiyaslama.memurlar = memurlarUnvan;
+  if (memurlarUnvan?.yeniEksik?.length) console.log(`Memurlar.net'te olup bizde olmayan yeni unvan: ${memurlarUnvan.yeniEksik.join(', ')}`);
   if (unvanKiyaslama) {
     console.log(
       `Kadrolu ünvanlar: 657=${unvanKiyaslama.kadrolu.bizdeToplam}, Ozkansoft=${unvanKiyaslama.kadrolu.kaynakToplam}, eşleşen=${unvanKiyaslama.kadrolu.eslesen}, eksik=${unvanKiyaslama.kadrolu.eksikSayisi}`

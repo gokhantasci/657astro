@@ -13,8 +13,13 @@ export interface DereceSatiri {
   ozel_hizmet_tazminat_mudur: number; ozel_hizmet_tazminat_katip: number; ozel_hizmet_tazminat_mubasir: number;
   ozel_hizmet_tazminat_memur: number; ozel_hizmet_tazminat_ikm: number; ozel_hizmet_guvenlik: number;
 }
-export interface UnvanOdemeKurali {dereceler:Record<string,{ekGosterge:number;yanOdeme:number;ozelHizmet:number;ekOdeme:number;denetim?:number;ekTazminat?:number;netEkOdeme?:boolean;saglik209?:number;saglik209Sendika?:number;universite?:number;egitimOgretim?:number;yuksekogretim?:number;fazlaMesai?:number;tayin?:number;makamGorev?:number;temsil?:number;temsilNominal?:number;tazminatPrimGostergesi?:number}>;adalet:boolean;mezuniyet:1|2;aciklama?:string;}
+export interface UnvanOdemeKurali {dereceler:Record<string,{ekGosterge:number;yanOdeme:number;ozelHizmet:number;ekOdeme:number;denetim?:number;ekTazminat?:number;netEkOdeme?:boolean;saglik209?:number;saglik209Sendika?:number;universite?:number;egitimOgretim?:number;yuksekogretim?:number;fazlaMesai?:number;tayin?:number;makamGorev?:number;temsil?:number;temsilNominal?:number;tazminatPrimGostergesi?:number;ekKalemler?:EkKalem[];aylikYok?:boolean;primGosterge?:number;primTaban?:boolean;yalniz5510?:boolean}>;adalet:boolean;mezuniyet:1|2;aciklama?:string;}
+/** Kaynak bordroda ayrı adla gelen kalem (K-975). Tutar: gösterge × aylık katsayı ya da kıstas aylığın yüzdesi.
+ * vergili: gelir vergisi matrahına girer; yalnizDamga: 2802 m.106 gibi damga dışı vergi ve kesintiye girmez; prim: 5510 matrahına girer. */
+export interface EkKalem {ad:string;gosterge?:number;kistasOrani?:number;vergili?:boolean;yalnizDamga?:boolean;prim?:boolean}
 export interface MaasParametreleri {
+  /** 2802 m.102 kıstas aylığın gösterge karşılığı, yıl anahtarıyla (src/data/ayri-rejim.json). */
+  kistasGostergeleri?:Record<string,number>;
   unvanKurallari?:Record<number,UnvanOdemeKurali & {legacyDefault?:boolean;varyantlar?:Record<string,UnvanOdemeKurali & {ad:string}>}>;
   es_yardimi_gosterge: number; sendika_uye_gosterge: number; tasinir_yetkili_gosterge: number; taban_ayligi_gosterge: number;
   maas_hesaplama_gosterge: number; seyyanen_zam_gosterge: number; kidem_ayligi_gosterge: number;
@@ -125,13 +130,19 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
   const MH = p.maas_hesaplama_gosterge;
 
   // ── Gelirler ──
-  const gostergeTutar = r2(aylik * d.gosterge);
+  const aylikYok=!!ekKural?.aylikYok;
+  if(g.kanun===5434&&(ekKural?.yalniz5510||ekKural?.primGosterge!==undefined||aylikYok))return {eksik:true as const,eksikNedeni:'Bu unvanın 5434 emekli keseneği matrahı doğrulanmadı. 5510 seçerek hesaplayın.'};
+  const kistasG=p.kistasGostergeleri?.[String(kat.vergi?.yil??'')];
+  if(ekKural?.ekKalemler?.some(k=>k.kistasOrani!==undefined)&&!kistasG)return {eksik:true as const,eksikNedeni:'Bu yılın kıstas aylığı göstergesi doğrulanmadı.'};
+  const ekKalemTutar=(ekKural?.ekKalemler??[]).map(k=>({...k,tutar:k.kistasOrani!==undefined?r2(aylik*kistasG!*k.kistasOrani/100):r2(aylik*(k.gosterge??0))}));
+  const ekKalemToplam=ekKalemTutar.reduce((s,k)=>s+k.tutar,0),ekKalemVergili=ekKalemTutar.filter(k=>k.vergili&&!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0),ekKalemPrim=ekKalemTutar.filter(k=>k.prim&&!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0),ekKalemSendika=ekKalemTutar.filter(k=>!k.yalnizDamga).reduce((s,k)=>s+k.tutar,0);
+  const gostergeTutar = aylikYok?0:r2(aylik * d.gosterge);
   const hacizMiktar = g.haciz > 0 ? r2(g.haciz * (g.hacizHarcEkle===false?1:1+p.haciz_damga_oran/100)) : 0;
   const ekGosterge = unvanEkGostergesi(g, p, dereceler)!;
-  const ekGostergeTutar = r2(ekGosterge * aylik);
-  const tabanTutar = r2(p.taban_ayligi_gosterge * tabanK);
+  const ekGostergeTutar = aylikYok?0:r2(ekGosterge * aylik);
+  const tabanTutar = aylikYok?0:r2(p.taban_ayligi_gosterge * tabanK);
   const hizmet = Math.min(g.hizmetYili, 25);
-  const kidemTutar = r2(p.kidem_ayligi_gosterge * hizmet * aylik);
+  const kidemTutar = aylikYok?0:r2(p.kidem_ayligi_gosterge * hizmet * aylik);
 
   let oh: number | undefined, eo: number | undefined, yo: number | undefined, ekTazminat = 0;
   if ([1, 4, 5, 12, 17].includes(u)) {
@@ -238,21 +249,22 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
     ekOdemeTutar=netEkOdemeBrutu(ekOdemeTutar,matrah,g.oncekiMatrah??0,p.damga_vergisi_oran_binde,kat.vergi,g.gelirVergisiOrani);
   }
   const gelir = fazlaMesai + tayin + dilTutar + sendikaIkramiye + ilAdaletTutar + ekOdemeTutar + ozelHizmetTutar + cocukTutar + esTutar
-    + yanOdemeTutar + kidemTutar + tabanTutar + ekGostergeTutar + gostergeTutar + seyyanen + ekTazminatTutar + denetimTutar + akademikToplam + saglik209Tutar + tazminatToplam;
+    + yanOdemeTutar + kidemTutar + tabanTutar + ekGostergeTutar + gostergeTutar + seyyanen + ekTazminatTutar + denetimTutar + akademikToplam + saglik209Tutar + tazminatToplam + ekKalemToplam;
 
   // ── Kesintiler ──
   const saglikSendikaMatrah=r2(r2(MH*aylik*(ekKural?.saglik209Sendika??0)/100)*(1-p.damga_vergisi_oran_binde/1000));
   const sendikaKesinti = g.sendika ? r2((gostergeTutar + ekGostergeTutar + tabanTutar + kidemTutar + yanOdemeTutar + ozelHizmetTutar
-    + sendikaIkramiye + ekOdemeTutar + ilAdaletTutar + fazlaMesai + tayin + seyyanen + dilTutar + denetimTutar + akademikToplam + ekTazminatTutar + saglikSendikaMatrah + tazminatToplam) * (p.sendika_kesinti_oran / 100)) : 0;
+    + sendikaIkramiye + ekOdemeTutar + ilAdaletTutar + fazlaMesai + tayin + seyyanen + dilTutar + denetimTutar + akademikToplam + ekTazminatTutar + saglikSendikaMatrah + tazminatToplam + ekKalemSendika) * (p.sendika_kesinti_oran / 100)) : 0;
   // Eski 657 hesabındaki koşulsuz gelir vergisi sıfırlaması kaldırıldı.
   // Gelir vergisi emekli/GSS kesintilerinden sonra aşağıda hesaplanır; artık sıfırlanmaz.
   const damgaHam = r2(dvIstisna - (gostergeTutar + ekGostergeTutar + tabanTutar + kidemTutar + yanOdemeTutar + ozelHizmetTutar + ekOdemeTutar
-    + ilAdaletTutar + sendikaIkramiye + seyyanen + fazlaMesai + tayin + ekTazminatTutar + dilTutar + denetimTutar + akademikToplam + saglik209Tutar + tazminatToplam) * (p.damga_vergisi_oran_binde / 1000));
+    + ilAdaletTutar + sendikaIkramiye + seyyanen + fazlaMesai + tayin + ekTazminatTutar + dilTutar + denetimTutar + akademikToplam + saglik209Tutar + tazminatToplam + ekKalemToplam) * (p.damga_vergisi_oran_binde / 1000));
   const damga = damgaHam > 0 ? 0 : -damgaHam;
   const ohEmekli = emekliOzelHizmetOrani(ekGosterge, p) / 100;
   let emKes = 0, gss = 0, bes = 0, ilksan = 0, primMatrahi = 0;
   if (g.kanun === 5510) {
-    const m = gostergeTutar + ekGostergeTutar + tabanTutar + kidemTutar + ozelHizmetTutar + ilAdaletTutar + denetimTutar + universiteTutar + tazminatPrim;
+    // primGosterge: kaynak bordrodaki GSS ve MYÖ'den çözülen sabit matrah (ayrı ücret rejimleri).
+    const m = ekKural?.primGosterge!==undefined ? r2(aylik*ekKural.primGosterge)+(ekKural.primTaban?r2(p.taban_ayligi_gosterge*tabanK):0) : gostergeTutar + ekGostergeTutar + tabanTutar + kidemTutar + ozelHizmetTutar + ilAdaletTutar + denetimTutar + universiteTutar + tazminatPrim + ekKalemPrim;
     primMatrahi = m;
     emKes = r2(m * (p.memur_emekli_kesenek_5510_oran / 100));
     ilksan = r2(m * (p.ilksan_oran / 100));
@@ -267,7 +279,7 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
   }
   const polsan = g.polsan ? emKes : 0;
   if (!g.ilksan) ilksan = 0;
-  const vergiMatrahi=r2(Math.max(0,gostergeTutar+ekGostergeTutar+tabanTutar+kidemTutar+yanOdemeTutar+(ekKural?.netEkOdeme?ekOdemeTutar:0)+saglik209Tutar-emKes-gss-sendikaKesinti-(kat.vergi?.engellilikIndirimleri[g.engellilikDerecesi??0]??0)));
+  const vergiMatrahi=r2(Math.max(0,gostergeTutar+ekGostergeTutar+tabanTutar+kidemTutar+yanOdemeTutar+ekKalemVergili+(ekKural?.netEkOdeme?ekOdemeTutar:0)+saglik209Tutar-emKes-gss-sendikaKesinti-(kat.vergi?.engellilikIndirimleri[g.engellilikDerecesi??0]??0)));
   const gvHam=g.gelirVergisiOrani!==undefined?r2(vergiMatrahi*g.gelirVergisiOrani/100):kat.vergi?aylikVergi(vergiMatrahi,g.oncekiMatrah??0,kat.vergi):r2(vergiMatrahi*p.gelir_vergisi_oran/100);
   const gvKullanilanIstisna=r2(Math.min(gvHam,Math.max(0,istisna.gelir-(g.kullanilanGvIstisna??0))*oran14));
   const gelirVergisi=Math.max(0,r2(gvHam-gvKullanilanIstisna));
@@ -295,6 +307,7 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
     { ad: 'Fazla mesai', oran: '', tutar: fazlaMesai },
     { ad: 'Tayin bedeli', oran: '', tutar: tayin },
     { ad: 'Ek tazminat', oran: '', tutar: ekTazminatTutar },
+    ...ekKalemTutar.map(k=>({ad:k.ad,oran:k.kistasOrani!==undefined?`Kıstas ${yuzde(k.kistasOrani)}`:sayiYaz(k.gosterge??0),tutar:k.tutar})),
     { ad: 'İl adalet hizmetleri tazminatı', oran: yuzde(gorevOran), tutar: ilAdaletTutar },
     { ad: 'Toplu sözleşme ikramiyesi', oran: sayiYaz(p.memur_sendika_ikramiye_gosterge * sendikaUye), tutar: sendikaIkramiye },
     { ad: 'Dil tazminatı', oran: dil ? sayiYaz(dil) : '', tutar: dilTutar },

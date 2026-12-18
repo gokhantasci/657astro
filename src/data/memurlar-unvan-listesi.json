@@ -1,0 +1,972 @@
+{
+ "kaynak": "https://www.memurlar.net/maas/",
+ "gozlemTarihi": "2026-12-18",
+ "aciklama": "Memurlar.net maaş robotundaki kadrolu unvan listesi (Salary_Position). Yalnız kıyaslama içindir; ödeme oranı kaynağı değildir. scripts/maas-robot-izleme.mjs --aylik ile yenilenir.",
+ "esAdlar": {
+  "Baş Komiser": "Başkomiser",
+  "Polis, Başpolis, Kıdemli Başpolis": "Polis, Başpolis, Kıdemli Başpolis Memuru",
+  "Hakim Adayı": "Hâkim ve Savcı Yardımcısı"
+ },
+ "unvanlar": [
+  {
+   "slug": "1-hukuk-musaviri",
+   "ad": "1. Hukuk Müşaviri"
+  },
+  {
+   "slug": "ambar-memuru",
+   "ad": "Ambar Memuru"
+  },
+  {
+   "slug": "antrenor",
+   "ad": "Antrenör"
+  },
+  {
+   "slug": "arama-kurtarma-teknisyeni",
+   "ad": "Arama Kurtarma Teknisyeni"
+  },
+  {
+   "slug": "arastirma-gorevlisi",
+   "ad": "Araştırma Görevlisi"
+  },
+  {
+   "slug": "arastirmaci",
+   "ad": "Araştırmacı"
+  },
+  {
+   "slug": "arkeolog",
+   "ad": "Arkeolog"
+  },
+  {
+   "slug": "arsiv-memuru",
+   "ad": "Arşiv Memuru"
+  },
+  {
+   "slug": "asistan",
+   "ad": "Asistan"
+  },
+  {
+   "slug": "asker-ogretmen",
+   "ad": "Asker Öğretmen"
+  },
+  {
+   "slug": "astronom",
+   "ad": "Astronom"
+  },
+  {
+   "slug": "asci",
+   "ad": "Aşçı"
+  },
+  {
+   "slug": "avukat",
+   "ad": "Avukat"
+  },
+  {
+   "slug": "ayniyat-saymani",
+   "ad": "Ayniyat Saymanı"
+  },
+  {
+   "slug": "bahcivan",
+   "ad": "Bahçıvan"
+  },
+  {
+   "slug": "basin-ve-halkla-iliskiler-musaviri",
+   "ad": "Basın ve Halkla İlişkiler Müşaviri"
+  },
+  {
+   "slug": "bas-komiser",
+   "ad": "Baş Komiser"
+  },
+  {
+   "slug": "basasistan",
+   "ad": "Başasistan"
+  },
+  {
+   "slug": "basbakanlik-mustesari",
+   "ad": "Başbakanlık Müsteşarı"
+  },
+  {
+   "slug": "baskanlik-musaviri",
+   "ad": "Başkanlık Müşaviri"
+  },
+  {
+   "slug": "basmufettis",
+   "ad": "Başmüfettiş"
+  },
+  {
+   "slug": "basmuhendis",
+   "ad": "Başmühendis"
+  },
+  {
+   "slug": "belediye-baskan-yardimcisi",
+   "ad": "Belediye Başkan Yardımcısı"
+  },
+  {
+   "slug": "berber",
+   "ad": "Berber"
+  },
+  {
+   "slug": "bilgisayar-isletmeni",
+   "ad": "Bilgisayar İşletmeni"
+  },
+  {
+   "slug": "biolog",
+   "ad": "Biolog"
+  },
+  {
+   "slug": "bolge-mudur-yardimcisi",
+   "ad": "Bölge Müdür Yardımcısı"
+  },
+  {
+   "slug": "bolge-muduru",
+   "ad": "Bölge Müdürü"
+  },
+  {
+   "slug": "bolge-plancisi",
+   "ad": "Bölge Plancısı"
+  },
+  {
+   "slug": "cezaevi-katibi",
+   "ad": "Cezaevi Katibi"
+  },
+  {
+   "slug": "cezaevi-muduru",
+   "ad": "Cezaevi Müdürü"
+  },
+  {
+   "slug": "cezaevi-vaizi",
+   "ad": "Cezaevi Vaizi"
+  },
+  {
+   "slug": "cumhurbaskanligi-3-nolu-cbk",
+   "ad": "Cumhurbaşkanlığı Birim Başkanları"
+  },
+  {
+   "slug": "carsi-ve-mahalle-bekcisi",
+   "ad": "Çarşı ve Mahalle Bekçisi"
+  },
+  {
+   "slug": "cocuk-egiticisi",
+   "ad": "Çocuk Eğiticisi"
+  },
+  {
+   "slug": "cocuk-gelisimcisi",
+   "ad": "Çocuk Gelişimcisi"
+  },
+  {
+   "slug": "cozumleyici",
+   "ad": "Çözümleyici"
+  },
+  {
+   "slug": "dagitici",
+   "ad": "Dağıtıcı"
+  },
+  {
+   "slug": "daire-baskani",
+   "ad": "Daire Başkanı"
+  },
+  {
+   "slug": "daire-baskani-kit-musavir",
+   "ad": "Daire Başkanı Kit Müşavir"
+  },
+  {
+   "slug": "daire-tabibi",
+   "ad": "Daire Tabibi"
+  },
+  {
+   "slug": "daktilograf",
+   "ad": "Daktilograf"
+  },
+  {
+   "slug": "defterdarlik-uzman-yardimcisi",
+   "ad": "Defterdarlık Uzman Yardımcısı"
+  },
+  {
+   "slug": "defterdarlik-uzmani",
+   "ad": "Defterdarlık Uzmanı"
+  },
+  {
+   "slug": "denetci-basdenetci",
+   "ad": "Denetçi-Başdenetçi"
+  },
+  {
+   "slug": "denetmen",
+   "ad": "Denetmen"
+  },
+  {
+   "slug": "denetmen-yardimcisi",
+   "ad": "Denetmen Yardımcısı"
+  },
+  {
+   "slug": "denizcilik-sorvey-muhendisi",
+   "ad": "Denizcilik Sörvey Mühendisi"
+  },
+  {
+   "slug": "destek-hizmetleri-daire-baskani",
+   "ad": "Destek Hizmetleri Daire Başkanı"
+  },
+  {
+   "slug": "dis-protez-teknisyeni",
+   "ad": "Diş Protez Teknisyeni"
+  },
+  {
+   "slug": "dis-tabibi",
+   "ad": "Diş Tabibi"
+  },
+  {
+   "slug": "diyetisyen",
+   "ad": "Diyetisyen"
+  },
+  {
+   "slug": "docent",
+   "ad": "Doçent"
+  },
+  {
+   "slug": "doktor-ogretim-uyesi",
+   "ad": "Doktor Öğretim Üyesi"
+  },
+  {
+   "slug": "ebe",
+   "ad": "Ebe"
+  },
+  {
+   "slug": "eczaci",
+   "ad": "Eczacı"
+  },
+  {
+   "slug": "egitim-gorevlisi",
+   "ad": "Eğitim Görevlisi"
+  },
+  {
+   "slug": "egitim-uzmani",
+   "ad": "Eğitim Uzmanı"
+  },
+  {
+   "slug": "ekonomist",
+   "ad": "Ekonomist"
+  },
+  {
+   "slug": "emanet-memuru",
+   "ad": "Emanet Memuru"
+  },
+  {
+   "slug": "emniyet-amiri",
+   "ad": "Emniyet Amiri"
+  },
+  {
+   "slug": "emniyet-muduru",
+   "ad": "Emniyet Müdürü"
+  },
+  {
+   "slug": "enformasyon-memuru",
+   "ad": "Enformasyon Memuru"
+  },
+  {
+   "slug": "enstitu-sekreteri",
+   "ad": "Enstitü Sekreteri"
+  },
+  {
+   "slug": "evlendirme-memuru",
+   "ad": "Evlendirme Memuru"
+  },
+  {
+   "slug": "fakulte-sekreteri",
+   "ad": "Fakülte Sekreteri"
+  },
+  {
+   "slug": "fizikci",
+   "ad": "Fizikçi"
+  },
+  {
+   "slug": "fizyoterapist",
+   "ad": "Fizyoterapist"
+  },
+  {
+   "slug": "garson",
+   "ad": "Garson"
+  },
+  {
+   "slug": "gassal",
+   "ad": "Gassal"
+  },
+  {
+   "slug": "gelir-uzman-yardimcisi",
+   "ad": "Gelir Uzman Yardımcısı"
+  },
+  {
+   "slug": "gelir-uzmani",
+   "ad": "Gelir Uzmanı"
+  },
+  {
+   "slug": "gemi-adami",
+   "ad": "Gemi Adamı"
+  },
+  {
+   "slug": "genel-mudur",
+   "ad": "Genel Müdür"
+  },
+  {
+   "slug": "genel-mudur-bakan-musaviri",
+   "ad": "Genel Müdür Bakan Müşaviri"
+  },
+  {
+   "slug": "genel-mudur-yardimcisi",
+   "ad": "Genel Müdür Yardımcısı"
+  },
+  {
+   "slug": "genel-sekreter",
+   "ad": "Genel Sekreter"
+  },
+  {
+   "slug": "grafiker",
+   "ad": "Grafiker"
+  },
+  {
+   "slug": "hademe",
+   "ad": "Hademe"
+  },
+  {
+   "slug": "hakim",
+   "ad": "Hakim"
+  },
+  {
+   "slug": "hakim-adayi",
+   "ad": "Hakim Adayı"
+  },
+  {
+   "slug": "hastabakici",
+   "ad": "Hastabakıcı"
+  },
+  {
+   "slug": "hazine-avukati",
+   "ad": "Hazine Avukatı"
+  },
+  {
+   "slug": "hemsire",
+   "ad": "Hemşire"
+  },
+  {
+   "slug": "hidrojeolog",
+   "ad": "Hidrojeolog"
+  },
+  {
+   "slug": "hidrolog",
+   "ad": "Hidrolog"
+  },
+  {
+   "slug": "hizmetli",
+   "ad": "Hizmetli"
+  },
+  {
+   "slug": "hukuk-musaviri",
+   "ad": "Hukuk Müşaviri"
+  },
+  {
+   "slug": "icra-katibi",
+   "ad": "İcra Katibi"
+  },
+  {
+   "slug": "icra-memuru",
+   "ad": "İcra Memuru"
+  },
+  {
+   "slug": "icra-mudur-yardimcisi",
+   "ad": "İcra Müdür Yardımcısı"
+  },
+  {
+   "slug": "icra-muduru",
+   "ad": "İcra Müdürü"
+  },
+  {
+   "slug": "ic-denetci",
+   "ad": "İç Denetçi"
+  },
+  {
+   "slug": "ic-mimar",
+   "ad": "İç Mimar"
+  },
+  {
+   "slug": "idare-memuru",
+   "ad": "İdare Memuru"
+  },
+  {
+   "slug": "il-emniyet-mudur-yardimcisi",
+   "ad": "İl Emniyet Müdür Yardımcısı"
+  },
+  {
+   "slug": "il-emniyet-muduru",
+   "ad": "İl Emniyet Müdürü"
+  },
+  {
+   "slug": "il-mudur-yardimcisi",
+   "ad": "İl Müdür Yardımcısı"
+  },
+  {
+   "slug": "il-muduru",
+   "ad": "İl Müdürü"
+  },
+  {
+   "slug": "il-nufus-ve-vatandaslik-muduru",
+   "ad": "İl Nüfus ve Vatandaşlık Müdürü"
+  },
+  {
+   "slug": "ilce-emniyet-mudur-yardimcisi",
+   "ad": "İlçe Emniyet Müdür Yardımcısı"
+  },
+  {
+   "slug": "ilce-emniyet-muduru",
+   "ad": "İlçe Emniyet Müdürü"
+  },
+  {
+   "slug": "ilce-muduru",
+   "ad": "İlçe Müdürü"
+  },
+  {
+   "slug": "imam-hatip",
+   "ad": "İmam-Hatip"
+  },
+  {
+   "slug": "infaz-ve-koruma-basmemuru",
+   "ad": "İnfaz ve Koruma Başmemuru"
+  },
+  {
+   "slug": "infaz-ve-koruma-memuru",
+   "ad": "İnfaz ve Koruma Memuru"
+  },
+  {
+   "slug": "istatistikci",
+   "ad": "İstatistikçi"
+  },
+  {
+   "slug": "istidlalci",
+   "ad": "İstidlalci"
+  },
+  {
+   "slug": "is-ve-meslek-danismani",
+   "ad": "İş ve Meslek Danışmanı"
+  },
+  {
+   "slug": "isletme-mudur-yardimcisi",
+   "ad": "İşletme Müdür Yardımcısı"
+  },
+  {
+   "slug": "isletme-muduru",
+   "ad": "İşletme Müdürü"
+  },
+  {
+   "slug": "itfaiyeci",
+   "ad": "İtfaiyeci"
+  },
+  {
+   "slug": "jeofizikci",
+   "ad": "Jeofizikçi"
+  },
+  {
+   "slug": "jeolog",
+   "ad": "Jeolog"
+  },
+  {
+   "slug": "jeomorfolog",
+   "ad": "Jeomorfolog"
+  },
+  {
+   "slug": "kaloriferci",
+   "ad": "Kaloriferci"
+  },
+  {
+   "slug": "kameraman",
+   "ad": "Kameraman"
+  },
+  {
+   "slug": "kaptan",
+   "ad": "Kaptan"
+  },
+  {
+   "slug": "kaymakam",
+   "ad": "Kaymakam"
+  },
+  {
+   "slug": "kaymakam-adayi",
+   "ad": "Kaymakam Adayı"
+  },
+  {
+   "slug": "kisim-amiri",
+   "ad": "Kısım Amiri"
+  },
+  {
+   "slug": "kimyager",
+   "ad": "Kimyager"
+  },
+  {
+   "slug": "kit-musaviri",
+   "ad": "Kit Müşaviri"
+  },
+  {
+   "slug": "komiser",
+   "ad": "Komiser"
+  },
+  {
+   "slug": "komiser-yardimcisi",
+   "ad": "Komiser Yardımcısı"
+  },
+  {
+   "slug": "kontrolor-baskontrolor",
+   "ad": "Kontrolör-Başkontrolör"
+  },
+  {
+   "slug": "koruma-ve-guvenlik-gorevlisi",
+   "ad": "Koruma ve Güvenlik Görevlisi"
+  },
+  {
+   "slug": "koruma-ve-guvenlik-sefi",
+   "ad": "Koruma ve Güvenlik Şefi"
+  },
+  {
+   "slug": "kuran-kursu-ogreticisi",
+   "ad": "Kuran Kursu Öğreticisi"
+  },
+  {
+   "slug": "kutuphaneci",
+   "ad": "Kütüphaneci"
+  },
+  {
+   "slug": "laborant",
+   "ad": "Laborant"
+  },
+  {
+   "slug": "liman-baskan-yardimcisi",
+   "ad": "Liman Başkan Yardımcısı"
+  },
+  {
+   "slug": "mal-muduru",
+   "ad": "Mal Müdürü"
+  },
+  {
+   "slug": "mali-hizmetler-uzman-yardimcisi",
+   "ad": "Mali Hizmetler Uzman Yardımcısı"
+  },
+  {
+   "slug": "mali-hizmetler-uzmani",
+   "ad": "Mali Hizmetler Uzmanı"
+  },
+  {
+   "slug": "matbaaci",
+   "ad": "Matbaacı"
+  },
+  {
+   "slug": "matematikci",
+   "ad": "Matematikçi"
+  },
+  {
+   "slug": "memur",
+   "ad": "Memur"
+  },
+  {
+   "slug": "milli-emlak-denetmen-yardimcisi",
+   "ad": "Milli Emlak Denetmen Yardımcısı"
+  },
+  {
+   "slug": "milli-emlak-denetmeni",
+   "ad": "Milli Emlak Denetmeni"
+  },
+  {
+   "slug": "milli-emlak-mudur-yardimcisi",
+   "ad": "Milli Emlak Müdür Yardımcısı"
+  },
+  {
+   "slug": "milli-emlak-muduru",
+   "ad": "Milli Emlak Müdürü"
+  },
+  {
+   "slug": "milli-emlak-uzmani",
+   "ad": "Milli Emlak Uzmanı"
+  },
+  {
+   "slug": "mimar",
+   "ad": "Mimar"
+  },
+  {
+   "slug": "muayene-memuru",
+   "ad": "Muayene Memuru"
+  },
+  {
+   "slug": "muhabir",
+   "ad": "Muhabir"
+  },
+  {
+   "slug": "muhafaza-memuru",
+   "ad": "Muhafaza Memuru"
+  },
+  {
+   "slug": "muhasebeci",
+   "ad": "Muhasebeci"
+  },
+  {
+   "slug": "murakip",
+   "ad": "Murakıp"
+  },
+  {
+   "slug": "musahhih",
+   "ad": "Musahhih"
+  },
+  {
+   "slug": "mutemet",
+   "ad": "Mutemet"
+  },
+  {
+   "slug": "mubasir",
+   "ad": "Mübaşir"
+  },
+  {
+   "slug": "mudur",
+   "ad": "Müdür"
+  },
+  {
+   "slug": "mudur-yardimcisi",
+   "ad": "Müdür Yardımcısı"
+  },
+  {
+   "slug": "muezzin-kayyim",
+   "ad": "Müezzin Kayyım"
+  },
+  {
+   "slug": "mufettis",
+   "ad": "Müfettiş"
+  },
+  {
+   "slug": "mufettis-yardimcisi",
+   "ad": "Müfettiş Yardımcısı"
+  },
+  {
+   "slug": "muftu",
+   "ad": "Müftü"
+  },
+  {
+   "slug": "muhendis",
+   "ad": "Mühendis"
+  },
+  {
+   "slug": "mulkiye-mufettisi",
+   "ad": "Mülkiye Müfettişi"
+  },
+  {
+   "slug": "mustesar",
+   "ad": "Müsteşar"
+  },
+  {
+   "slug": "mustesar-yardimcisi",
+   "ad": "Müsteşar Yardımcısı"
+  },
+  {
+   "slug": "musavir",
+   "ad": "Müşavir"
+  },
+  {
+   "slug": "mutercim",
+   "ad": "Mütercim"
+  },
+  {
+   "slug": "muze-arastirmacisi",
+   "ad": "Müze Araştırmacısı"
+  },
+  {
+   "slug": "nufus-muduru",
+   "ad": "Nüfus Müdürü"
+  },
+  {
+   "slug": "odyolog",
+   "ad": "Odyolog"
+  },
+  {
+   "slug": "orman-muhafaza-memuru",
+   "ad": "Orman Muhafaza Memuru"
+  },
+  {
+   "slug": "ogretim-gorevlisi",
+   "ad": "Öğretim Görevlisi"
+  },
+  {
+   "slug": "ogretmen",
+   "ad": "Öğretmen"
+  },
+  {
+   "slug": "ozel-kalem-muduru",
+   "ad": "Özel Kalem Müdürü"
+  },
+  {
+   "slug": "pedagog",
+   "ad": "Pedagog"
+  },
+  {
+   "slug": "peyzaj-mimari",
+   "ad": "Peyzaj Mimarı"
+  },
+  {
+   "slug": "polis-baspolis-kidemli-baspolis",
+   "ad": "Polis, Başpolis, Kıdemli Başpolis"
+  },
+  {
+   "slug": "profesor",
+   "ad": "Profesör"
+  },
+  {
+   "slug": "programci",
+   "ad": "Programcı"
+  },
+  {
+   "slug": "psikolog",
+   "ad": "Psikolog"
+  },
+  {
+   "slug": "saglik-fizikcisi",
+   "ad": "Sağlık Fizikçisi"
+  },
+  {
+   "slug": "saglik-memuru",
+   "ad": "Sağlık Memuru"
+  },
+  {
+   "slug": "saglik-teknikeri",
+   "ad": "Sağlık Teknikeri"
+  },
+  {
+   "slug": "saglik-teknisyen-yardimcisi",
+   "ad": "Sağlık Teknisyen Yardımcısı"
+  },
+  {
+   "slug": "saglik-teknisyeni",
+   "ad": "Sağlık Teknisyeni"
+  },
+  {
+   "slug": "santral-memuru",
+   "ad": "Santral Memuru"
+  },
+  {
+   "slug": "sayman",
+   "ad": "Sayman"
+  },
+  {
+   "slug": "saymanlik-mudur-yardimcisi",
+   "ad": "Saymanlık Müdür Yardımcısı"
+  },
+  {
+   "slug": "saymanlik-muduru",
+   "ad": "Saymanlık Müdürü"
+  },
+  {
+   "slug": "secim-muduru",
+   "ad": "Seçim Müdürü"
+  },
+  {
+   "slug": "sekreter",
+   "ad": "Sekreter"
+  },
+  {
+   "slug": "sivil-savunma-uzmani",
+   "ad": "Sivil Savunma Uzmanı"
+  },
+  {
+   "slug": "sosyal-calismaci",
+   "ad": "Sosyal Çalışmacı"
+  },
+  {
+   "slug": "sosyal-guvenlik-kurumu-baskan-yardimcisi",
+   "ad": "Sosyal Güvenlik Kurumu Başkan Yardımcısı"
+  },
+  {
+   "slug": "sosyal-guvenlik-kurumu-baskani",
+   "ad": "Sosyal Güvenlik Kurumu Başkanı"
+  },
+  {
+   "slug": "sosyal-guvenlik-merkezi-mudur-yardimcisi",
+   "ad": "Sosyal Güvenlik Merkezi Müdür Yardımcısı"
+  },
+  {
+   "slug": "sosyal-guvenlik-merkezi-muduru",
+   "ad": "Sosyal Güvenlik Merkezi Müdürü"
+  },
+  {
+   "slug": "sosyolog",
+   "ad": "Sosyolog"
+  },
+  {
+   "slug": "sportif-egitim-uzmani",
+   "ad": "Sportif Eğitim Uzmanı"
+  },
+  {
+   "slug": "strateji-gelistirme-baskani",
+   "ad": "Strateji Geliştirme Başkanı"
+  },
+  {
+   "slug": "sef",
+   "ad": "Şef"
+  },
+  {
+   "slug": "sehir-plancisi",
+   "ad": "Şehir Plancısı"
+  },
+  {
+   "slug": "sofor",
+   "ad": "Şoför"
+  },
+  {
+   "slug": "sube-muduru",
+   "ad": "Şube Müdürü"
+  },
+  {
+   "slug": "tabip",
+   "ad": "Tabip"
+  },
+  {
+   "slug": "tahsildar",
+   "ad": "Tahsildar"
+  },
+  {
+   "slug": "tapu-kadastro-denetmen-yardimcisi",
+   "ad": "Tapu Kadastro Denetmen Yardımcısı"
+  },
+  {
+   "slug": "tapu-kadastro-denetmeni",
+   "ad": "Tapu Kadastro Denetmeni"
+  },
+  {
+   "slug": "tapu-muduru",
+   "ad": "Tapu Müdürü"
+  },
+  {
+   "slug": "tapu-sicil-mudur-yardimcisi",
+   "ad": "Tapu Sicil Müdür Yardımcısı"
+  },
+  {
+   "slug": "tbmm-genel-sekreteri",
+   "ad": "TBMM Genel Sekreteri"
+  },
+  {
+   "slug": "teknik-ogretmen",
+   "ad": "Teknik Öğretmen (THS)"
+  },
+  {
+   "slug": "teknik-ressam",
+   "ad": "Teknik Ressam"
+  },
+  {
+   "slug": "tekniker",
+   "ad": "Tekniker"
+  },
+  {
+   "slug": "teknisyen",
+   "ad": "Teknisyen"
+  },
+  {
+   "slug": "teknisyen-yardimcisi",
+   "ad": "Teknisyen Yardımcısı"
+  },
+  {
+   "slug": "terzi",
+   "ad": "Terzi"
+  },
+  {
+   "slug": "tibbi-teknolog",
+   "ad": "Tıbbi Teknolog"
+  },
+  {
+   "slug": "turizm-arastirmacisi",
+   "ad": "Turizm Araştırmacısı"
+  },
+  {
+   "slug": "tuketici-hakem-heyeti-raportoru",
+   "ad": "Tüketici Hakem Heyeti Raportörü"
+  },
+  {
+   "slug": "usta-ogretici",
+   "ad": "Usta Öğretici"
+  },
+  {
+   "slug": "uzman",
+   "ad": "Uzman"
+  },
+  {
+   "slug": "uzman-kariyer",
+   "ad": "Uzman (Kariyer)"
+  },
+  {
+   "slug": "uzman-yardimcisi-kariyer",
+   "ad": "Uzman Yardımcısı (Kariyer)"
+  },
+  {
+   "slug": "universite-genel-sekreteri",
+   "ad": "Üniversite Genel Sekreteri"
+  },
+  {
+   "slug": "vaiz",
+   "ad": "Vaiz"
+  },
+  {
+   "slug": "vali",
+   "ad": "Vali"
+  },
+  {
+   "slug": "vali-yardimcisi",
+   "ad": "Vali Yardımcısı"
+  },
+  {
+   "slug": "vergi-dairesi-mudur-yardimcisi",
+   "ad": "Vergi Dairesi Müdür Yardımcısı"
+  },
+  {
+   "slug": "vergi-dairesi-muduru",
+   "ad": "Vergi Dairesi Müdürü"
+  },
+  {
+   "slug": "veri-hazirlama-ve-kontrol-isletmeni",
+   "ad": "Veri Hazırlama ve Kontrol İşletmeni"
+  },
+  {
+   "slug": "veteriner-hekim",
+   "ad": "Veteriner Hekim"
+  },
+  {
+   "slug": "veteriner-saglik-teknikeri",
+   "ad": "Veteriner Sağlık Teknikeri"
+  },
+  {
+   "slug": "veteriner-saglik-teknisyeni",
+   "ad": "Veteriner Sağlık Teknisyeni"
+  },
+  {
+   "slug": "veznedar",
+   "ad": "Veznedar"
+  },
+  {
+   "slug": "yazi-isleri-muduru",
+   "ad": "Yazı İşleri Müdürü"
+  },
+  {
+   "slug": "yoklama-memuru",
+   "ad": "Yoklama Memuru"
+  },
+  {
+   "slug": "yurt-mudur-yardimcisi",
+   "ad": "Yurt Müdür Yardımcısı"
+  },
+  {
+   "slug": "yurt-muduru",
+   "ad": "Yurt Müdürü"
+  },
+  {
+   "slug": "yurt-yonetim-memuru",
+   "ad": "Yurt Yönetim Memuru"
+  },
+  {
+   "slug": "yuksekokul-sekreteri",
+   "ad": "Yüksekokul Sekreteri"
+  },
+  {
+   "slug": "zabit-katibi",
+   "ad": "Zabıt Katibi"
+  },
+  {
+   "slug": "zabita",
+   "ad": "Zabıta"
+  }
+ ]
+}

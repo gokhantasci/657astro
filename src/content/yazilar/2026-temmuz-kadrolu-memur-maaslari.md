@@ -1,6 +1,6 @@
 ---
-title: "Temmuz–Aralık 2026 Kadrolu Memur Maaşları: 308 Ünvan En Düşük ve En Yüksek Tablosu"
-description: "Temmuz–Aralık 2026 dönemi HMB katsayılarına göre 308 kadrolu memur ünvanının en düşük ve en yüksek net maaş tablosu ve ünvan sayfaları."
+title: "Temmuz–Aralık 2026 Kadrolu Memur Maaşları: 338 Ünvan En Düşük ve En Yüksek Tablosu"
+description: "Temmuz–Aralık 2026 dönemi HMB katsayılarına göre 338 kadrolu memur ünvanının en düşük ve en yüksek net maaş tablosu ve ünvan sayfaları."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
 odakAnahtar: "2026 memur maaşı hesaplama"
@@ -12,7 +12,7 @@ gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsi
 ---
 <!-- 657:maas-otomatik -->
 
-**Temmuz–Aralık 2026** katsayılarına göre **308 kadrolu memur ünvanı** için en düşük (bekâr, çocuksuz, yeni başlayan) ve en yüksek (30 yıl kıdemli, çalışmayan eş, iki çocuk, sendikalı) net maaş örnekleri otomatik olarak güncellendi (307 doğrulanmış ünvan).
+**Temmuz–Aralık 2026** katsayılarına göre **338 kadrolu memur ünvanı** için en düşük (bekâr, çocuksuz, yeni başlayan) ve en yüksek (30 yıl kıdemli, çalışmayan eş, iki çocuk, sendikalı) net maaş örnekleri otomatik olarak güncellendi (337 doğrulanmış ünvan).
 
 Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu [Memur Maaş Hesaplama Robotu](/memur-maas-hesaplama/) üzerinden hesaplayabilir; tüm dönem arşivine [Ünvan Maaşları](/unvan-maaslari/) dizininden ulaşabilirsiniz.
 
@@ -25,7 +25,7 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | Yan Ödeme Katsayısı | 0.499649 |
 | Yürürlük Dönemi | 2026-07-01 – 2026-12-31 |
 
-## Temmuz–Aralık 2026 Kadrolu Ünvan Maaşları (308 Ünvan — Alfabetik)
+## Temmuz–Aralık 2026 Kadrolu Ünvan Maaşları (338 Ünvan — Alfabetik)
 
 | Ünvan | En Düşük Net Maaş | En Yüksek Net Maaş |
 |---|---:|---:|
@@ -33,6 +33,7 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Ambar Memuru](/ambar-memuru-maasi-2026/) | 67.208,64 TL | 82.907,86 TL |
 | [Anketör](/anketor-maasi-2026/) | 68.306,79 TL | 82.624,17 TL |
 | [Antrenör](/antrenor-maasi-2026/) | 69.406,75 TL | 85.284,37 TL |
+| [Arama Kurtarma Teknisyeni](/arama-kurtarma-teknisyeni-maasi-2026/) | 71.163,61 TL | 98.988,85 TL |
 | [Araştırma Görevlisi](/arastirma-gorevlisi-maasi-2026/) | 98.015,78 TL | 109.416,99 TL |
 | [Araştırmacı](/arastirmaci-maasi-2026/) | 70.963,57 TL | 84.620,10 TL |
 | [Arkeolog](/arkeolog-maasi-2026/) | 80.941,74 TL | 97.416,52 TL |
@@ -52,6 +53,7 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Basın ve Halkla İlişkiler Müşaviri](/basin-ve-halkla-iliskiler-musaviri-maasi-2026/) | 88.088,01 TL | 115.593,77 TL |
 | [Başasistan](/basasistan-maasi-2026/) | 103.326,52 TL | 116.008,10 TL |
 | [Başimam-Hatip](/basimam-hatip-maasi-2026/) | 77.071,03 TL | 89.619,63 TL |
+| [Başkanlık Müşaviri](/baskanlik-musaviri-maasi-2026/) | 129.462,02 TL | 134.712,21 TL |
 | [Başkomiser](/baskomiser-maasi-2026/) | 92.378,76 TL | 105.466,52 TL |
 | [Başmüezzin](/basmuezzin-maasi-2026/) | 73.243,52 TL | 85.924,90 TL |
 | [Başmüfettiş](/basmufettis-maasi-2026/) | 108.883,02 TL | 129.679,05 TL |
@@ -75,6 +77,7 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Cezaevi Müdürü (Özel +13 P)](/cezaevi-muduru-ozel-13-p-maasi-2026/) | Özel koşul | Özel koşul |
 | [Cezaevi Tabibi](/cezaevi-tabibi-maasi-2026/) | 93.749,15 TL | 109.125,42 TL |
 | [Cezaevi Vaizi](/cezaevi-vaizi-maasi-2026/) | 73.046,08 TL | 84.668,81 TL |
+| [Cumhurbaşkanlığı Birim Başkanları](/cumhurbaskanligi-birim-baskanlari-maasi-2026/) | 118.365,29 TL | 151.721,21 TL |
 | [Çağrı Karşılama Memuru](/cagri-karsilama-memuru-maasi-2026/) | 69.429,71 TL | 84.226,50 TL |
 | [Çarşı ve Mahalle Bekçisi](/carsi-ve-mahalle-bekcisi-maasi-2026/) | 77.504,13 TL | 87.752,84 TL |
 | [Çocuk Bakıcısı](/cocuk-bakicisi-maasi-2026/) | 65.568,39 TL | 76.041,03 TL |
@@ -84,15 +87,21 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Çözümleyici](/cozumleyici-maasi-2026/) | 65.151,38 TL | 99.510,03 TL |
 | [Dağıtıcı](/dagitici-maasi-2026/) | 65.568,39 TL | 76.041,03 TL |
 | [Daire Başkanı](/daire-baskani-maasi-2026/) | 109.624,09 TL | 139.678,95 TL |
+| [Daire Başkanı Kit Müşavir](/daire-baskani-kit-musavir-maasi-2026/) | 109.884,57 TL | 118.452,27 TL |
 | [Daire Tabibi](/daire-tabibi-maasi-2026/) | 93.749,15 TL | 107.645,34 TL |
 | [Daktilograf](/daktilograf-maasi-2026/) | 66.923,52 TL | 82.624,17 TL |
 | [Defterdarlık Uzman Yardımcısı](/defterdarlik-uzman-yardimcisi-maasi-2026/) | 83.349,06 TL | 94.299,96 TL |
 | [Defterdarlık Uzmanı](/defterdarlik-uzmani-maasi-2026/) | 90.666,16 TL | 102.195,16 TL |
 | [Dekoratör](/dekorator-maasi-2026/) | 63.666,00 TL | 90.593,33 TL |
+| [Denetçi-Başdenetçi](/denetci-basdenetci-maasi-2026/) | 125.660,82 TL | 130.915,12 TL |
+| [Denetmen](/denetmen-maasi-2026/) | 96.658,78 TL | 102.195,16 TL |
+| [Denetmen Yardımcısı](/denetmen-yardimcisi-maasi-2026/) | 83.349,06 TL | 94.299,96 TL |
 | [Denizcilik Sörvey Mühendisi](/denizcilik-sorvey-muhendisi-maasi-2026/) | 110.412,34 TL | 124.283,43 TL |
 | [Desinatör](/desinator-maasi-2026/) | 63.666,00 TL | 90.593,33 TL |
+| [Destek Hizmetleri Daire Başkanı](/destek-hizmetleri-daire-baskani-maasi-2026/) | 147.097,45 TL | 152.254,90 TL |
 | [Dil ve Konuşma Terapisti](/dil-ve-konusma-terapisti-maasi-2026/) | 79.741,53 TL | 92.315,97 TL |
 | [Din Görevlisi](/din-gorevlisi-maasi-2026/) | 69.163,54 TL | 80.013,34 TL |
+| [Diş Protez Teknisyeni](/dis-protez-teknisyeni-maasi-2026/) | 72.412,95 TL | 92.083,55 TL |
 | [Diş Tabibi](/dis-tabibi-maasi-2026/) | 100.209,27 TL | 109.513,19 TL |
 | [Diyetisyen](/diyetisyen-maasi-2026/) | 78.100,29 TL | 92.315,97 TL |
 | [Doçent](/docent-maasi-2026/) | 106.421,36 TL | 125.047,91 TL |
@@ -106,6 +115,7 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Ekonomist](/ekonomist-maasi-2026/) | 69.724,93 TL | 94.263,00 TL |
 | [Emanet Memuru](/emanet-memuru-maasi-2026/) | 68.649,26 TL | 84.127,18 TL |
 | [Emniyet Amiri](/emniyet-amiri-maasi-2026/) | 93.786,84 TL | 108.637,99 TL |
+| [Emniyet Müdürü](/emniyet-muduru-maasi-2026/) | 106.522,96 TL | 114.919,12 TL |
 | [Enformasyon Memuru](/enformasyon-memuru-maasi-2026/) | 73.105,62 TL | 86.811,83 TL |
 | [Enstitü Sekreteri](/enstitu-sekreteri-maasi-2026/) | 86.580,23 TL | 107.749,03 TL |
 | [Evlendirme Memuru](/evlendirme-memuru-maasi-2026/) | 67.666,21 TL | 80.804,42 TL |
@@ -121,10 +131,13 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Gelir Uzmanı](/gelir-uzmani-maasi-2026/) | 90.653,76 TL | 101.960,81 TL |
 | [Gemi Adamı](/gemi-adami-maasi-2026/) | 68.306,79 TL | 82.624,17 TL |
 | [Genel Müdür](/genel-mudur-maasi-2026/) | 157.324,03 TL | 169.953,55 TL |
+| [Genel Müdür Bakan Müşaviri](/genel-mudur-bakan-musaviri-maasi-2026/) | 156.093,25 TL | 161.206,87 TL |
 | [Genel Müdür Yardımcısı](/genel-mudur-yardimcisi-maasi-2026/) | 126.593,20 TL | 135.941,36 TL |
+| [Genel Sekreter](/genel-sekreter-maasi-2026/) | 122.554,33 TL | 172.613,75 TL |
 | [Gişe Memuru](/gise-memuru-maasi-2026/) | 68.306,79 TL | 82.624,17 TL |
 | [Grafiker](/grafiker-maasi-2026/) | 75.582,89 TL | 90.593,33 TL |
 | [Hademe](/hademe-maasi-2026/) | 64.185,11 TL | 74.563,13 TL |
+| [Hâkim ve Savcı Yardımcısı](/hakim-ve-savci-yardimcisi-maasi-2026/) | 98.702,25 TL | 105.339,97 TL |
 | [Hastabakıcı](/hastabakici-maasi-2026/) | 65.717,15 TL | 76.189,04 TL |
 | [Hayvan Bakıcısı](/hayvan-bakicisi-maasi-2026/) | 64.185,11 TL | 76.712,60 TL |
 | [Hayvan Kesicisi](/hayvan-kesicisi-maasi-2026/) | 65.568,39 TL | 76.041,03 TL |
@@ -188,13 +201,16 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Kaptan](/kaptan-maasi-2026/) | 75.582,89 TL | 90.593,33 TL |
 | [Kaymakam](/kaymakam-maasi-2026/) | 104.305,40 TL | 152.238,87 TL |
 | [Kaymakam Adayı](/kaymakam-adayi-maasi-2026/) | 95.130,31 TL | 105.012,56 TL |
+| [Kısım Amiri](/kisim-amiri-maasi-2026/) | 79.093,52 TL | 84.200,73 TL |
 | [Kimyager](/kimyager-maasi-2026/) | 77.133,88 TL | 91.172,19 TL |
 | [Kimyager (SH)](/kimyager-sh-maasi-2026/) | 78.100,29 TL | 94.531,85 TL |
 | [Kimyager (TH)](/kimyager-th-maasi-2026/) | 84.224,66 TL | 96.886,85 TL |
+| [Kit Müşaviri](/kit-musaviri-maasi-2026/) | 98.603,53 TL | 105.384,58 TL |
 | [Kitap Patoloğu](/kitap-patologu-maasi-2026/) | 75.582,89 TL | 90.593,33 TL |
 | [Komiser](/komiser-maasi-2026/) | 91.345,70 TL | 104.124,09 TL |
 | [Komiser Yardımcısı](/komiser-yardimcisi-maasi-2026/) | 90.057,48 TL | 103.225,02 TL |
 | [Kontrol Memuru](/kontrol-memuru-maasi-2026/) | 70.994,05 TL | 99.510,03 TL |
+| [Kontrolör-Başkontrolör](/kontrolor-baskontrolor-maasi-2026/) | 125.660,82 TL | 130.915,12 TL |
 | [Koruma ve Güvenlik (Silahlı)](/koruma-ve-guvenlik-silahli-maasi-2026/) | 71.856,85 TL | 86.159,01 TL |
 | [Koruma ve Güvenlik (Silahsız)](/koruma-ve-guvenlik-silahsiz-maasi-2026/) | 71.114,16 TL | 85.420,06 TL |
 | [Koruma ve Güvenlik Amiri](/koruma-ve-guvenlik-amiri-maasi-2026/) | 71.677,51 TL | 85.974,21 TL |
@@ -238,13 +254,17 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Müezzin-Kayyım](/muezzin-kayyim-maasi-2026/) | 70.648,91 TL | 81.491,22 TL |
 | [Müfettiş](/mufettis-maasi-2026/) | 104.026,59 TL | 129.679,05 TL |
 | [Müfettiş Yardımcısı](/mufettis-yardimcisi-maasi-2026/) | 93.704,76 TL | 105.187,25 TL |
+| [Müftü](/muftu-maasi-2026/) | 103.771,45 TL | 109.793,20 TL |
 | [Mühendis](/muhendis-maasi-2026/) | 95.558,58 TL | 109.504,50 TL |
+| [Mülkiye Müfettişi](/mulkiye-mufettisi-maasi-2026/) | 135.409,69 TL | 145.562,80 TL |
+| [Müşavir](/musavir-maasi-2026/) | 142.932,67 TL | 165.230,11 TL |
 | [Mütercim](/mutercim-maasi-2026/) | 70.782,78 TL | 86.565,59 TL |
 | [Müze Araştırmacısı](/muze-arastirmacisi-maasi-2026/) | 75.582,89 TL | 92.071,22 TL |
 | [Müze Memuru](/muze-memuru-maasi-2026/) | 68.306,79 TL | 82.624,17 TL |
 | [Nüfus Müdürü](/nufus-muduru-maasi-2026/) | 86.827,66 TL | 107.650,36 TL |
 | [Odyolog](/odyolog-maasi-2026/) | 79.741,53 TL | 92.315,97 TL |
 | [Orman Muhafaza Memuru](/orman-muhafaza-memuru-maasi-2026/) | 68.385,30 TL | 82.809,19 TL |
+| [Öğretim Görevlisi](/ogretim-gorevlisi-maasi-2026/) | 92.373,06 TL | 107.791,31 TL |
 | [Öğretim Görevlisi/Okutman](/ogretim-gorevlisi-okutman-maasi-2026/) | 96.381,87 TL | 107.791,31 TL |
 | [Öğretmen](/ogretmen-maasi-2026/) | 71.527,87 TL | 83.914,18 TL |
 | [Ölçü ve Ayar Memuru](/olcu-ve-ayar-memuru-maasi-2026/) | 71.082,88 TL | 91.012,69 TL |
@@ -279,10 +299,13 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Sekreter](/sekreter-maasi-2026/) | 68.306,79 TL | 82.624,17 TL |
 | [Sivil Savunma Uzmanı](/sivil-savunma-uzmani-maasi-2026/) | 71.725,44 TL | 89.915,66 TL |
 | [Sosyal Çalışmacı](/sosyal-calismaci-maasi-2026/) | 79.646,81 TL | 92.315,97 TL |
+| [Sosyal Güvenlik Kurumu Başkan Yardımcısı](/sosyal-guvenlik-kurumu-baskan-yardimcisi-maasi-2026/) | 166.616,27 TL | 171.654,02 TL |
+| [Sosyal Güvenlik Kurumu Başkanı](/sosyal-guvenlik-kurumu-baskani-maasi-2026/) | 200.659,41 TL | 205.545,49 TL |
 | [Sosyal Güvenlik Merkezi Müdür Yardımcısı](/sosyal-guvenlik-merkezi-mudur-yardimcisi-maasi-2026/) | 98.464,17 TL | 103.782,95 TL |
 | [Sosyal Güvenlik Merkezi Müdürü](/sosyal-guvenlik-merkezi-muduru-maasi-2026/) | 101.932,07 TL | 107.650,36 TL |
 | [Sosyolog](/sosyolog-maasi-2026/) | 75.636,62 TL | 90.593,33 TL |
 | [Sportif Eğitim Uzmanı](/sportif-egitim-uzmani-maasi-2026/) | 69.687,73 TL | 88.733,08 TL |
+| [Strateji Geliştirme Başkanı](/strateji-gelistirme-baskani-maasi-2026/) | 166.616,27 TL | 171.654,02 TL |
 | [Şef](/sef-maasi-2026/) | 70.039,07 TL | 95.802,53 TL |
 | [Şef (VHKİ ve Bilgisayar İşletmeni)](/sef-vhki-ve-bilgisayar-isletmeni-maasi-2026/) | 70.807,65 TL | 84.965,44 TL |
 | [Şehir Bölge Plancısı](/sehir-bolge-plancisi-maasi-2026/) | 95.558,58 TL | 109.504,50 TL |
@@ -291,9 +314,13 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Şube Müdürü](/sube-muduru-maasi-2026/) | 86.802,87 TL | 115.138,49 TL |
 | [Tabip](/tabip-maasi-2026/) | 94.436,66 TL | 113.312,26 TL |
 | [Tahsildar](/tahsildar-maasi-2026/) | 70.659,57 TL | 84.497,19 TL |
+| [Tapu Kadastro Denetmen Yardımcısı](/tapu-kadastro-denetmen-yardimcisi-maasi-2026/) | 87.028,82 TL | 93.117,65 TL |
+| [Tapu Kadastro Denetmeni](/tapu-kadastro-denetmeni-maasi-2026/) | 96.020,86 TL | 101.456,21 TL |
 | [Tapu Müdürü](/tapu-muduru-maasi-2026/) | 86.802,87 TL | 107.650,36 TL |
 | [Tapu Sicil Müdür Yardımcısı](/tapu-sicil-mudur-yardimcisi-maasi-2026/) | 84.685,17 TL | 103.782,95 TL |
+| [TBMM Genel Sekreteri](/tbmm-genel-sekreteri-maasi-2026/) | 213.896,99 TL | 218.707,43 TL |
 | [Tebligat Memuru](/tebligat-memuru-maasi-2026/) | 70.114,14 TL | 83.954,50 TL |
+| [Teknik Öğretmen (THS)](/teknik-ogretmen-ths-maasi-2026/) | 77.834,64 TL | 93.192,12 TL |
 | [Teknik Ressam](/teknik-ressam-maasi-2026/) | 71.033,30 TL | 90.593,33 TL |
 | [Tekniker](/tekniker-maasi-2026/) | 75.531,25 TL | 99.510,03 TL |
 | [Teknisyen](/teknisyen-maasi-2026/) | 70.994,05 TL | 99.510,03 TL |
@@ -313,9 +340,12 @@ Kendi derece, kademe, hizmet yılı ve aile bilgilerinize göre kesin bordronuzu
 | [Uzman İmam-Hatip](/uzman-imam-hatip-maasi-2026/) | 77.310,09 TL | 85.924,90 TL |
 | [Uzman Tabip](/uzman-tabip-maasi-2026/) | 115.903,95 TL | 127.476,08 TL |
 | [Uzman Vaiz](/uzman-vaiz-maasi-2026/) | 76.020,79 TL | 91.418,00 TL |
+| [Uzman Yardımcısı (Kariyer)](/uzman-yardimcisi-kariyer-maasi-2026/) | 83.299,48 TL | 91.368,33 TL |
 | [Üniversite Genel Sekreter Yard.](/universite-genel-sekreter-yard-maasi-2026/) | 108.818,30 TL | 115.335,84 TL |
 | [Üniversite Genel Sekreteri](/universite-genel-sekreteri-maasi-2026/) | 122.201,41 TL | 130.924,29 TL |
 | [Vaiz](/vaiz-maasi-2026/) | 73.469,12 TL | 87.723,27 TL |
+| [Vali](/vali-maasi-2026/) | 206.933,09 TL | 211.783,36 TL |
+| [Vali Yardımcısı](/vali-yardimcisi-maasi-2026/) | 148.504,92 TL | 192.210,91 TL |
 | [Vergi Dairesi Müdür Yardımcısı](/vergi-dairesi-mudur-yardimcisi-maasi-2026/) | 84.832,38 TL | 104.029,63 TL |
 | [Vergi Dairesi Müdürü](/vergi-dairesi-muduru-maasi-2026/) | 91.048,75 TL | 107.872,39 TL |
 | [Veri Hazırlama ve Kontrol İşletmeni](/veri-hazirlama-ve-kontrol-isletmeni-maasi-2026/) | 69.174,54 TL | 83.487,55 TL |

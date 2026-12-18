@@ -5,7 +5,7 @@ import hamSecenekler from '../data/memur-maas-secenekler.json' with { type: 'jso
 import type { DereceSatiri, MaasKatsayilari, MaasGirdi } from './memur-maas';
 import {donemAylari} from './maas-donemi';
 import {vergiTarifesi} from './vergi-veri';
-import {ekUnvanVerisi,unvanKurallari} from './unvan-ek-veri';
+import {ekUnvanVerisi,unvanKurallari,kistasGostergeleri} from './unvan-ek-veri';
 
 const dereceAlanlari = ['gosterge','ek_gosterge_uni','ek_gosterge_digerleri','ek_gosterge_mudur',
  'ek_odeme_ayligi_mudur','ek_odeme_ayligi_mubasir','ek_odeme_ayligi_katip',
@@ -26,7 +26,7 @@ for(const u of ekUnvanVerisi.unvanlar){
  if(mevcut)mevcut.kod=u.kod;else secenekler.unvanlar.push({kod:u.kod,ad:u.ad});
 }
 secenekler.unvanlar.sort((a,b)=>a.ad.localeCompare(b.ad,'tr-TR'));
-export const parametreler = {...ayarlar.maas_parametreleri,seyyanen_zam_gosterge:ayarlar.sabitler.seyyanen_zam_gosterge,unvanKurallari};
+export const parametreler = {...ayarlar.maas_parametreleri,seyyanen_zam_gosterge:ayarlar.sabitler.seyyanen_zam_gosterge,unvanKurallari,kistasGostergeleri};
 export const donem = [...ayarlar.donemler].sort((a,b)=>b.baslangic.localeCompare(a.baslangic))[0];
 export function maasKatsayilari(d:Donem, kip:MaasGirdi['kip']):MaasKatsayilari {
   const vergi=vergiTarifesi(Number(d.baslangic.slice(0,4)));
