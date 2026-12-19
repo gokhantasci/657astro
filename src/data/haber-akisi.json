@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-19T14:45:05.618Z",
+ "kontrolTarihi": "2026-12-19T17:50:07.444Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -202,20 +202,20 @@
   {
    "kaynak": "CİGM",
    "url": "https://cigm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "HİGM",
    "url": "https://higm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "MGM",
    "url": "https://mgm.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2
   },
   {
    "kaynak": "Adli Sicil",
@@ -268,8 +268,8 @@
   {
    "kaynak": "İç Denetim",
    "url": "https://icdenetim.adalet.gov.tr/Home/TumHaberler/1",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 6
   },
   {
    "kaynak": "İYDB",
@@ -286,8 +286,8 @@
   {
    "kaynak": "Basın",
    "url": "https://basin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 20
   },
   {
    "kaynak": "ADB",
@@ -332,12 +332,9 @@
    "kaynak": "Personel",
    "kurum": "ADANA ADLİYESİ",
    "tur": "acm",
-   "url": "https://adana.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://adana.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 13,
-   "taranan": 39,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -353,7 +350,10 @@
    "tur": "bim",
    "url": "https://adanabim.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 3,
+   "taranan": 42,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -384,10 +384,11 @@
    "kurum": "AKHİSAR ADLİYESİ",
    "tur": "acm",
    "url": "https://akhisar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 12,
-   "taranan": 31,
-   "sayfa": 2
+   "taranan": 23,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -395,31 +396,40 @@
    "tur": "acm",
    "url": "https://aksaray.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 16,
+   "taranan": 50,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "AKŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://aksehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 8,
+   "taranan": 86,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ALANYA ADLİYESİ",
    "tur": "acm",
    "url": "https://alanya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 16,
+   "taranan": 97,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
    "kurum": "ALAŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://alasehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 34,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -427,7 +437,10 @@
    "tur": "acm",
    "url": "https://amasya.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 12,
+   "taranan": 31,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -442,8 +455,10 @@
    "kurum": "ANKARA ADLİYESİ",
    "tur": "acm",
    "url": "https://ankara.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 45,
+   "taranan": 242,
+   "sayfa": 5
   },
   {
    "kaynak": "Personel",
@@ -474,8 +489,10 @@
    "kurum": "ANTALYA ADLİYESİ",
    "tur": "acm",
    "url": "https://antalya.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 12,
+   "taranan": 94,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -483,15 +500,20 @@
    "tur": "bam",
    "url": "https://antalyabam.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 0,
+   "taranan": 39,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "ANTALYA BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
    "url": "https://antalyabim.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 2,
+   "taranan": 20,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -520,16 +542,20 @@
    "kurum": "AYDIN ADLİYESİ",
    "tur": "acm",
    "url": "https://aydin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 22,
+   "taranan": 193,
+   "sayfa": 4
   },
   {
    "kaynak": "Personel",
    "kurum": "BAFRA ADLİYESİ",
    "tur": "acm",
    "url": "https://bafra.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "basarili": true,
+   "adet": 14,
+   "taranan": 53,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -537,7 +563,10 @@
    "tur": "acm",
    "url": "https://bakirkoy.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 28,
+   "taranan": 49,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -561,7 +590,10 @@
    "tur": "acm",
    "url": "https://bartin.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 6,
+   "taranan": 34,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -608,10 +640,11 @@
    "kurum": "BİLECİK ADLİYESİ",
    "tur": "acm",
    "url": "https://bilecik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "basarili": false,
    "adet": 19,
-   "taranan": 63,
-   "sayfa": 2
+   "taranan": 40,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -651,11 +684,9 @@
    "kaynak": "Personel",
    "kurum": "BODRUM ADLİYESİ",
    "tur": "acm",
-   "url": "https://bodrum.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": true,
-   "adet": 18,
-   "taranan": 79,
-   "sayfa": 2
+   "url": "https://bodrum.adalet.gov.tr/Arsiv/tumu",
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -679,20 +710,15 @@
    "tur": "acm",
    "url": "https://bolvadin.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 20,
-   "taranan": 42,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "BOYABAT ADLİYESİ",
    "tur": "acm",
    "url": "https://boyabat.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 13,
-   "taranan": 92,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -724,7 +750,10 @@
    "tur": "bam",
    "url": "https://bursabam.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 2,
+   "taranan": 35,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -755,10 +784,11 @@
    "kurum": "ÇANAKKALE ADLİYESİ",
    "tur": "acm",
    "url": "https://canakkale.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 14,
-   "taranan": 130,
-   "sayfa": 3
+   "basarili": false,
+   "adet": 10,
+   "taranan": 48,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -766,20 +796,15 @@
    "tur": "acm",
    "url": "https://cankiri.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 15,
-   "taranan": 50,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇARŞAMBA ADLİYESİ",
    "tur": "acm",
    "url": "https://carsamba.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 92,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -793,39 +818,40 @@
    "kaynak": "Personel",
    "kurum": "ÇEŞME ADLİYESİ",
    "tur": "acm",
-   "url": "https://cesme.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://cesme.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 6,
+   "taranan": 27,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇORLU ADLİYESİ",
    "tur": "acm",
-   "url": "https://corlu.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://corlu.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
    "adet": 18,
-   "taranan": 64,
-   "sayfa": 2
+   "taranan": 26,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "ÇORUM ADLİYESİ",
    "tur": "acm",
    "url": "https://corum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 18,
-   "taranan": 130,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DENİZLİ ADLİYESİ",
    "tur": "acm",
-   "url": "https://denizli.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
+   "url": "https://denizli.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": false,
    "adet": 20,
-   "taranan": 180,
-   "sayfa": 6
+   "taranan": 46,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -840,30 +866,24 @@
    "kurum": "DEVELİ ADLİYESİ",
    "tur": "acm",
    "url": "https://develi.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 3,
-   "taranan": 82,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DİNAR ADLİYESİ",
    "tur": "acm",
    "url": "https://dinar.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 99,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DİYARBAKIR ADLİYESİ",
    "tur": "acm",
    "url": "https://diyarbakir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 32,
-   "taranan": 143,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -887,20 +907,15 @@
    "tur": "acm",
    "url": "https://dogubayazit.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 11,
-   "taranan": 41,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "DÖRTYOL ADLİYESİ",
    "tur": "acm",
    "url": "https://dortyol.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 67,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -922,19 +937,20 @@
    "kaynak": "Personel",
    "kurum": "ELAZIĞ ADLİYESİ",
    "tur": "acm",
-   "url": "https://elazig.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://elazig.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 7,
+   "taranan": 50,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "ELBİSTAN ADLİYESİ",
    "tur": "acm",
-   "url": "https://elbistan.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 27,
-   "sayfa": 1
+   "url": "https://elbistan.adalet.gov.tr/Arsiv/tumu",
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -948,19 +964,19 @@
    "kaynak": "Personel",
    "kurum": "ERBAA ADLİYESİ",
    "tur": "acm",
-   "url": "https://erbaa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://erbaa.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 9,
+   "taranan": 16,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
    "kurum": "ERCİŞ ADLİYESİ",
    "tur": "acm",
    "url": "https://ercis.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 7,
-   "taranan": 89,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -975,20 +991,16 @@
    "kurum": "ERGANİ ADLİYESİ",
    "tur": "acm",
    "url": "https://ergani.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 62,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "ERMENEK ADLİYESİ",
    "tur": "acm",
    "url": "https://ermenek.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 10,
-   "taranan": 58,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1003,10 +1015,8 @@
    "kurum": "ERZURUM ADLİYESİ",
    "tur": "acm",
    "url": "https://erzurum.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 20,
-   "taranan": 179,
-   "sayfa": 4
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1029,20 +1039,16 @@
    "kurum": "ESKİŞEHİR ADLİYESİ",
    "tur": "acm",
    "url": "https://eskisehir.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 40,
-   "taranan": 149,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "FATSA ADLİYESİ",
    "tur": "acm",
    "url": "https://fatsa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 8,
-   "taranan": 107,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1050,20 +1056,15 @@
    "tur": "acm",
    "url": "https://fethiye.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 18,
-   "taranan": 48,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "GAZİANTEP ADLİYESİ",
    "tur": "acm",
    "url": "https://gaziantep.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 19,
-   "taranan": 143,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1102,10 +1103,8 @@
    "kurum": "GEMLİK ADLİYESİ",
    "tur": "acm",
    "url": "https://gemlik.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 5,
-   "taranan": 32,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1120,10 +1119,8 @@
    "kurum": "GÜMÜŞHANE ADLİYESİ",
    "tur": "acm",
    "url": "https://gumushane.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 4,
-   "taranan": 74,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1131,20 +1128,15 @@
    "tur": "acm",
    "url": "https://hakkari.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 13,
-   "taranan": 41,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "HATAY ADLİYESİ",
    "tur": "acm",
    "url": "https://hatay.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 22,
-   "taranan": 123,
-   "sayfa": 3
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1152,10 +1144,7 @@
    "tur": "acm",
    "url": "https://hinis.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 5,
-   "taranan": 42,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1179,10 +1168,7 @@
    "tur": "acm",
    "url": "https://inebolu.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 8,
-   "taranan": 29,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1190,20 +1176,15 @@
    "tur": "acm",
    "url": "https://inegol.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 6,
-   "taranan": 33,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "İSKENDERUN ADLİYESİ",
    "tur": "acm",
    "url": "https://iskenderun.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 12,
-   "taranan": 72,
-   "sayfa": 2
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1217,9 +1198,12 @@
    "kaynak": "Personel",
    "kurum": "İSTANBUL ADLİYESİ",
    "tur": "acm",
-   "url": "https://istanbul.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://istanbul.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 25,
+   "taranan": 49,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1265,11 +1249,9 @@
    "kaynak": "Personel",
    "kurum": "İZMİR BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://izmirbim.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 91,
-   "sayfa": 2
+   "url": "https://izmirbim.adalet.gov.tr/Arsiv/tumu",
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1301,10 +1283,7 @@
    "tur": "acm",
    "url": "https://karabuk.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 8,
-   "taranan": 50,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1336,26 +1315,29 @@
    "tur": "acm",
    "url": "https://karsiyaka.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 6,
+   "taranan": 44,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "KASTAMONU ADLİYESİ",
    "tur": "acm",
-   "url": "https://kastamonu.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://kastamonu.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 21,
+   "taranan": 35,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "KAYSERİ ADLİYESİ",
    "tur": "acm",
-   "url": "https://kayseri.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://kayseri.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 9,
-   "taranan": 39,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1377,9 +1359,11 @@
    "kaynak": "Personel",
    "kurum": "KEŞAN ADLİYESİ",
    "tur": "acm",
-   "url": "https://kesan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://kesan.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 5,
+   "taranan": 22,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -1393,9 +1377,11 @@
    "kaynak": "Personel",
    "kurum": "KIRIKKALE ADLİYESİ",
    "tur": "acm",
-   "url": "https://kirikkale.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://kirikkale.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 16,
+   "taranan": 20,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -1475,10 +1461,7 @@
    "tur": "acm",
    "url": "https://kutahya.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 17,
-   "taranan": 48,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1516,12 +1499,9 @@
    "kaynak": "Personel",
    "kurum": "MANİSA ADLİYESİ",
    "tur": "acm",
-   "url": "https://manisa.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://manisa.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 10,
-   "taranan": 47,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1545,10 +1525,7 @@
    "tur": "acm",
    "url": "https://mersin.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 8,
-   "taranan": 48,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1572,7 +1549,10 @@
    "tur": "acm",
    "url": "https://milas.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 7,
+   "taranan": 46,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1580,20 +1560,15 @@
    "tur": "acm",
    "url": "https://mugla.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 20,
-   "taranan": 42,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "MUSTAFAKEMALPAŞA ADLİYESİ",
    "tur": "acm",
    "url": "https://mustafakemalpasa.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 6,
-   "taranan": 25,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1625,10 +1600,7 @@
    "tur": "acm",
    "url": "https://nigde.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 24,
-   "taranan": 47,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1659,18 +1631,18 @@
    "kurum": "ORTACA ADLİYESİ",
    "tur": "acm",
    "url": "https://ortaca.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 0,
-   "taranan": 1,
-   "sayfa": 1
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
    "kurum": "OSMANİYE ADLİYESİ",
    "tur": "acm",
-   "url": "https://osmaniye.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://osmaniye.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 11,
+   "taranan": 86,
+   "sayfa": 2
   },
   {
    "kaynak": "Personel",
@@ -1694,10 +1666,7 @@
    "tur": "acm",
    "url": "https://polatli.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 4,
-   "taranan": 31,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1735,12 +1704,9 @@
    "kaynak": "Personel",
    "kurum": "SALİHLİ ADLİYESİ",
    "tur": "acm",
-   "url": "https://salihli.adalet.gov.tr/Arsiv/duyuru",
+   "url": "https://salihli.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "adet": 5,
-   "taranan": 38,
-   "sayfa": 1,
-   "hata": "fetch failed; önceki kayıtlar korundu"
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1762,11 +1728,9 @@
    "kaynak": "Personel",
    "kurum": "SAMSUN BÖLGE İDARE MAHKEMESİ",
    "tur": "bim",
-   "url": "https://samsunbim.adalet.gov.tr/Arsiv/duyuru",
-   "basarili": true,
-   "adet": 2,
-   "taranan": 39,
-   "sayfa": 1
+   "url": "https://samsunbim.adalet.gov.tr/Arsiv/tumu",
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "Personel",
@@ -1788,10 +1752,10 @@
    "kaynak": "Personel",
    "kurum": "SİİRT ADLİYESİ",
    "tur": "acm",
-   "url": "https://siirt.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://siirt.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "adet": 24,
-   "taranan": 46,
+   "adet": 17,
+   "taranan": 38,
    "sayfa": 1,
    "hata": "fetch failed; önceki kayıtlar korundu"
   },
@@ -1849,7 +1813,10 @@
    "tur": "acm",
    "url": "https://soke.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 9,
+   "taranan": 46,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -1903,9 +1870,11 @@
    "kaynak": "Personel",
    "kurum": "TATVAN ADLİYESİ",
    "tur": "acm",
-   "url": "https://tatvan.adalet.gov.tr/Arsiv/tumu",
-   "basarili": false,
-   "hata": "fetch failed"
+   "url": "https://tatvan.adalet.gov.tr/Arsiv/duyuru",
+   "basarili": true,
+   "adet": 5,
+   "taranan": 11,
+   "sayfa": 1
   },
   {
    "kaynak": "Personel",
@@ -1945,15 +1914,21 @@
    "tur": "acm",
    "url": "https://torbali.adalet.gov.tr/Arsiv/tumu",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 8,
+   "taranan": 43,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
    "kurum": "TRABZON ADLİYESİ",
    "tur": "acm",
-   "url": "https://trabzon.adalet.gov.tr/Arsiv/tumu",
+   "url": "https://trabzon.adalet.gov.tr/Arsiv/duyuru",
    "basarili": false,
-   "hata": "fetch failed"
+   "adet": 2,
+   "taranan": 40,
+   "sayfa": 1,
+   "hata": "fetch failed; önceki kayıtlar korundu"
   },
   {
    "kaynak": "Personel",
@@ -2087,16 +2062,14 @@
    "kurum": "T.C. Adalet Bakanlığı (@adalet_bakanlik)",
    "url": "https://x.com/adalet_bakanlik",
    "basarili": true,
-   "adet": 6,
-   "hata": "HTTP 404"
+   "adet": 6
   },
   {
    "kaynak": "X · HSK",
    "kurum": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
    "url": "https://x.com/HSKKurumsal",
    "basarili": true,
-   "adet": 4,
-   "hata": "tweet metni boş"
+   "adet": 3
   },
   {
    "kaynak": "X · PGM",
@@ -2110,16 +2083,14 @@
    "kurum": "Ceza ve Tevkifevleri Genel Müdürlüğü (@ctekurumsal)",
    "url": "https://x.com/ctekurumsal",
    "basarili": true,
-   "adet": 8,
-   "hata": "tweet metni boş"
+   "adet": 8
   },
   {
    "kaynak": "X · İİDB",
    "kurum": "Adalet Bakanlığı İcra İşleri Dairesi Başkanlığı (@iidb_adalet)",
    "url": "https://x.com/iidb_adalet",
    "basarili": true,
-   "adet": 3,
-   "hata": "tweet metni boş"
+   "adet": 3
   },
   {
    "kaynak": "X · CİGM",
@@ -2133,8 +2104,7 @@
    "kurum": "T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü (@Higm_Adalet)",
    "url": "https://x.com/Higm_Adalet",
    "basarili": true,
-   "adet": 5,
-   "hata": "tweet metni boş"
+   "adet": 5
   },
   {
    "kaynak": "X · Teftiş",
@@ -2148,8 +2118,7 @@
    "kurum": "Eğitim Dairesi Başkanlığı (@EDBKurumsal)",
    "url": "https://x.com/EDBKurumsal",
    "basarili": true,
-   "adet": 7,
-   "hata": "tweet metni boş"
+   "adet": 7
   },
   {
    "kaynak": "X · Bilirkişilik",
@@ -2170,16 +2139,14 @@
    "kurum": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
    "url": "https://x.com/AdaletAkademisi",
    "basarili": true,
-   "adet": 14,
-   "hata": "tweet metni boş"
+   "adet": 14
   },
   {
    "kaynak": "X · Mağdur",
    "kurum": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
    "url": "https://x.com/magdurhaklari",
    "basarili": true,
-   "adet": 4,
-   "hata": "tweet metni boş"
+   "adet": 4
   },
   {
    "kaynak": "X · İNHAK",
@@ -2249,16 +2216,14 @@
    "kurum": "Yozgat Personel Eğitim Merkezi (@yozgatpem)",
    "url": "https://x.com/yozgatpem",
    "basarili": true,
-   "adet": 21,
-   "hata": "tweet metni boş"
+   "adet": 21
   },
   {
    "kaynak": "X · Başsavcılık",
    "kurum": "Ankara Cumhuriyet Başsavcılığı (@ankaracbs)",
    "url": "https://x.com/ankaracbs",
-   "basarili": false,
-   "adet": 0,
-   "hata": "tweet metni boş"
+   "basarili": true,
+   "adet": 0
   },
   {
    "kaynak": "X · Yargıtay",
@@ -2272,8 +2237,7 @@
    "kurum": "Anayasa Mahkemesi (@AYMBASKANLIGI)",
    "url": "https://x.com/AYMBASKANLIGI",
    "basarili": true,
-   "adet": 6,
-   "hata": "tweet metni boş"
+   "adet": 6
   },
   {
    "kaynak": "X · TBB",
@@ -2287,29 +2251,28 @@
    "kurum": "Harita Genel Müdürlüğü (@harita_turkiye)",
    "url": "https://x.com/harita_turkiye",
    "basarili": true,
-   "adet": 45
+   "adet": 40
   },
   {
    "kaynak": "X · Kurumlar",
    "kurum": "Cumhurbaşkanlığı Hukuk Politikaları Kurulu (@TCCBHPK)",
    "url": "https://x.com/TCCBHPK",
    "basarili": true,
-   "adet": 44
+   "adet": 40
   },
   {
    "kaynak": "X · Kurumlar",
    "kurum": "T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (@cbsbb)",
    "url": "https://x.com/cbsbb",
    "basarili": true,
-   "adet": 45
+   "adet": 40
   },
   {
    "kaynak": "X · Kurumlar",
    "kurum": "Bankacılık Düzenleme ve Denetleme Kurumu (@BDDKResmi)",
    "url": "https://x.com/BDDKResmi",
    "basarili": true,
-   "adet": 44,
-   "hata": "tweet metni boş"
+   "adet": 40
   },
   {
    "kaynak": "X · Kurumlar",
@@ -2337,58 +2300,56 @@
    "kurum": "Akın Gürlek (@abakingurlek)",
    "url": "https://x.com/abakingurlek",
    "basarili": true,
-   "adet": 41
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Turan KULOĞLU (@turankuloglu)",
    "url": "https://x.com/turankuloglu",
    "basarili": true,
-   "adet": 43,
-   "hata": "tweet metni boş"
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Erdinç AVŞAR (@ErdincAvsar_60)",
    "url": "https://x.com/ErdincAvsar_60",
    "basarili": true,
-   "adet": 45
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Günay Albayrak (@galbayrak1969)",
    "url": "https://x.com/galbayrak1969",
    "basarili": true,
-   "adet": 43,
-   "hata": "tweet metni boş"
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Cahit Cihad SARI (@CahitCihadSari)",
    "url": "https://x.com/CahitCihadSari",
    "basarili": true,
-   "adet": 44
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Sedat Ayyıldız (@avsedatayyldz)",
    "url": "https://x.com/avsedatayyldz",
    "basarili": true,
-   "adet": 45
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Burak Ceyhan (@ceyhanburakab)",
    "url": "https://x.com/ceyhanburakab",
    "basarili": true,
-   "adet": 43
+   "adet": 40
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
    "url": "https://x.com/AbdullhAydgdu",
    "basarili": true,
-   "adet": 43
+   "adet": 40
   }
  ],
  "haberler": [
@@ -13059,15 +13020,6 @@
    "url": "https://bigm.adalet.gov.tr/Home/SayfaDetay/genel-mudurumuz-sayin-mehmet-murat-tuzcu-ozbekistan-da-gerceklestirilen-adli-bilisim-kriminal-inceleme-ve-yapay-zekan-toplantisina-katildi24112026103624"
   },
   {
-   "source": "Bilirkişilik",
-   "date": "2026-11-24",
-   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
-   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/bilirkisilik-kanununun-10-yili-sempozyumu25112026035929",
-   "tags": [
-    "Bilirkişi & Uzlaştırmacı"
-   ]
-  },
-  {
    "source": "Personel",
    "institution": "BİTLİS ADLİYESİ",
    "institutionType": "acm",
@@ -13219,6 +13171,15 @@
     "Personel Alımı",
     "Sınav & Mülakat",
     "Sonuç & İlan"
+   ]
+  },
+  {
+   "source": "HİGM",
+   "date": "2026-11-24",
+   "title": "Bilirkişilik Kanununun 10. Yılı Sempozyumu",
+   "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/bilirkisilik-kanununun-10-yili-sempozyumu25112026035929",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
    ]
   },
   {
@@ -16962,19 +16923,19 @@
    ]
   },
   {
-   "source": "Bilirkişilik",
+   "source": "CİGM",
+   "date": "2026-10-05",
+   "title": "\"SUÇTAN KAYNAKLANAN MALVARLIĞI DEĞERLERİNİ AKLAMA VE TERÖRİZMİN FİNANSMANI SUÇLARI DEĞERLENDİRME TOPLANTISI\" 1-2 Ekim 2026",
+   "url": "https://cigm.adalet.gov.tr/Home/SayfaDetay/suctan-kaynaklanan-malvarligi-degerlerini-aklama-ve-terorizmin-finansmani-suclari-degerlendirme-toplantisi-1-2-ekim-202608102026024558"
+  },
+  {
+   "source": "HİGM",
    "date": "2026-10-05",
    "title": "Erzurum Bilirkişilik Bölge Kurulu Yemin Töreni ve “Bilirkişilik Kanunu’nun 10. Yılında Hedefler, Kazanımlar ve Gelecek Vizyonu” Paneli",
    "url": "https://higm.adalet.gov.tr/Home/SayfaDetay/erzurum-bilirkisilik-bolge-kurulu-yemin-toreni-ve-bilirkisilik-kanunu-nun-10-yilinda-hedefler-kazanimlar-ve-gelecek-vizyonu-paneli05102026050633",
    "tags": [
     "Bilirkişi & Uzlaştırmacı"
    ]
-  },
-  {
-   "source": "CİGM",
-   "date": "2026-10-05",
-   "title": "\"SUÇTAN KAYNAKLANAN MALVARLIĞI DEĞERLERİNİ AKLAMA VE TERÖRİZMİN FİNANSMANI SUÇLARI DEĞERLENDİRME TOPLANTISI\" 1-2 Ekim 2026",
-   "url": "https://cigm.adalet.gov.tr/Home/SayfaDetay/suctan-kaynaklanan-malvarligi-degerlerini-aklama-ve-terorizmin-finansmani-suclari-degerlendirme-toplantisi-1-2-ekim-202608102026024558"
   },
   {
    "source": "İYDB",
@@ -17478,7 +17439,7 @@
    "url": "https://uyap.gov.tr/avukat-ve-muvekkil-artik-daha-yakin"
   },
   {
-   "source": "Bilirkişilik",
+   "source": "HİGM",
    "date": "2026-09-12",
    "title": "Konkordato Komiserliği İstişare Toplantısı",
    "url": "https://bilirkisilik.adalet.gov.tr/Home/SayfaDetay/konkordato-komiserligi-istisare-toplantisi14092026120140"
