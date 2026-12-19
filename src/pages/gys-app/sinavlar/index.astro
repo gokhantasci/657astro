@@ -20,6 +20,10 @@ const jsonLd = [
 ---
 <GysIcerik title={title} description={description} path="/sinavlar/" h1="Bakanlık ve ünvana göre sınavlar" giris="Hazırlandığınız sınavı bulun; soru sayısını, süresini, barajını ve derslerini görün, o sınavla çalışmaya başlayın." iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }]} jsonLd={jsonLd}>
   <div class="gys-sinavlar-ust"><a class="btn btn--quiet btn--kucuk" href={`${import.meta.env.DEV ? '/gys-app' : ''}/sorular/#resmi-kitapciklar`}>Resmî çıkmış sınav kitapçıkları ve cevap anahtarları</a></div>
+  <section class="gys-kart gys-kart__ic" aria-labelledby="ortak-gys-rehber">
+    <h2 id="ortak-gys-rehber">Diğer bakanlıklar</h2>
+    <a href={`${import.meta.env.DEV ? '/gys-app' : ''}/sinav/diger-bakanlik-ortak/`}>Ortak GYS mevzuat rehberi</a>
+  </section>
   {bakanliklar.map(({ b, sinavlar }) => (
     <section class="gys-kart" aria-labelledby={`b-${b.id}`}>
       <h2 class="gys-grup-baslik" id={`b-${b.id}`}>{b.ad} <small>· {sinavlar.length} sınav</small></h2>

@@ -1,0 +1,49 @@
+---
+import GysIcerik from '../../../../components/GysIcerik.astro';
+
+const baslik = 'Diğer bakanlıklar ortak GYS mevzuatı';
+const yol = '/sinav/diger-bakanlik-ortak/';
+const mevzuat = (no: number, tur = 1, tertip = 5) => `https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=${no}&MevzuatTertip=${tertip}&MevzuatTur=${tur}`;
+const kaynaklar = [
+  { ad: 'Anayasa', konular: 'Temel hak ve ödevler, yasama, yürütme ve yargı.', baglantilar: [{ ad: '2709 sayılı Türkiye Cumhuriyeti Anayasası', url: mevzuat(2709) }] },
+  { ad: 'Devlet memurları', konular: 'Ödev ve sorumluluklar, haklar, disiplin, izin ve özlük hükümleri.', baglantilar: [{ ad: '657 sayılı Devlet Memurları Kanunu', url: mevzuat(657) }] },
+  { ad: 'Kamu malî yönetimi', konular: 'Bütçe, kamu kaynağı kullanımı, harcama süreci ve malî kontrol.', baglantilar: [{ ad: '5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu', url: mevzuat(5018) }] },
+  { ad: 'İhale, sözleşme ve harcırah', konular: 'İhale usulleri, kamu sözleşmeleri ve görev yolluğu.', baglantilar: [{ ad: '4734 sayılı Kamu İhale Kanunu', url: mevzuat(4734) }, { ad: '4735 sayılı Kamu İhale Sözleşmeleri Kanunu', url: mevzuat(4735) }, { ad: '6245 sayılı Harcırah Kanunu', url: mevzuat(6245, 1, 3) }] },
+  { ad: 'Resmî yazışma', konular: 'Belge düzeni, imza, sayı, tarih, konu ve muhatap kuralları.', baglantilar: [{ ad: 'Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik', url: mevzuat(2646, 21) }] },
+  { ad: 'Kamu etiği', konular: 'Etik ilkeler, tarafsızlık ve kamu hizmetinde davranış kuralları.', baglantilar: [{ ad: '5176 sayılı Kanun', url: mevzuat(5176) }, { ad: 'Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği', url: mevzuat(8044, 7) }] },
+  { ad: 'Türkçe', konular: 'Yazım, noktalama ve kelimelerin anlamı.', baglantilar: [{ ad: 'Türk Dil Kurumu Güncel Türkçe Sözlük', url: 'https://sozluk.gov.tr/' }, { ad: 'TDK Yazım Kuralları', url: 'https://yazim.tdk.gov.tr/' }] },
+  { ad: 'Atatürk ilkeleri ve inkılap tarihi', konular: 'Cumhuriyet tarihi, Atatürk ilkeleri ve inkılaplar.', baglantilar: [{ ad: 'Atatürk Araştırma Merkezi – Atatürk Devrimleri', url: 'https://atam.gov.tr/ataturk-devrimleri/' }] },
+];
+---
+<GysIcerik title={`${baslik} | 657.com.tr`} description="Tarım, Çevre, Şehircilik ve İklim Değişikliği, Aile ve diğer kamu kurumlarının görevde yükselme hazırlığında kullanılabilecek ortak konuların resmî kaynak rehberi." path={yol} h1={baslik} giris="Kamu kurumlarının görevde yükselme ve unvan değişikliği sınavlarına hazırlanırken ortak mevzuat başlıklarını resmî kaynaklarından çalışın." iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }, { ad: 'Ortak GYS mevzuatı', yol }]}>
+  <section class="gys-kart gys-kart__ic" aria-labelledby="ortak-kapsam">
+    <h2 id="ortak-kapsam">Kurumunuzun sınav kapsamını kontrol edin</h2>
+    <p>Tarım ve Orman, Çevre, Şehircilik ve İklim Değişikliği, Aile ve Sosyal Hizmetler ile diğer kamu kurumlarında sınavın konusu, soru dağılımı, süresi ve başvuru koşulları ilgili kurumun düzenlemesine ve ilanına göre belirlenir. Aşağıdaki başlıkları kendi ilanınızla karşılaştırarak bir çalışma planı oluşturabilirsiniz.</p>
+    <ul>
+      <li><a href={mevzuat(9912647, 21)}>Kamu Kurum ve Kuruluşlarında Görevde Yükselme ve Unvan Değişikliği Esaslarına Dair Genel Yönetmelik</a></li>
+      <li><a href="https://kariyerkapisi.gov.tr/">Kariyer Kapısı – resmî ilanlar</a></li>
+      <li><a href="https://personel.csb.gov.tr/unvan-degisikligi-sinav-duyurusu-duyuru-467622">Çevre, Şehircilik ve İklim Değişikliği Bakanlığı – unvan değişikliği sınav duyurusu (Aralık 2025 arşivi)</a></li>
+    </ul>
+  </section>
+  <section class="gys-kart" aria-labelledby="ortak-kaynaklar">
+    <h2 class="gys-grup-baslik" id="ortak-kaynaklar">Ortak çalışma konuları ve resmî kaynaklar</h2>
+    <div class="gys-kart__ic">
+      {kaynaklar.map(({ ad, konular, baglantilar }) => (
+        <article>
+          <h3>{ad}</h3>
+          <p>{konular}</p>
+          <ul>{baglantilar.map(({ ad, url }) => <li><a href={url}>{ad}</a></li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="gys-kart gys-kart__ic" aria-labelledby="ortak-plan">
+    <h2 id="ortak-plan">Çalışma sırası</h2>
+    <ol>
+      <li>Kurumunuzun güncel ilanından unvanınıza ayrılan ortak ve alan konularını belirleyin.</li>
+      <li>İlana dâhil olan ortak başlıkların yürürlükteki metinlerini okuyup önemli madde ve istisnaları not edin.</li>
+      <li>Alan mevzuatını ayrı çalışın; sınav süresini ve hedefinizi kendi ilanınızdaki ölçülere göre ayarlayın.</li>
+    </ol>
+    <p>Diğer kurumlar için bağımsız doğrulanmış sınav profili ve konu kotası hazır olduğunda ilgili profil sınavlar kataloğunda yayımlanacak.</p>
+  </section>
+</GysIcerik>

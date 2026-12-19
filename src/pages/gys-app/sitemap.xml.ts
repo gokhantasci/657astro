@@ -7,7 +7,7 @@ import { mulakatUnvanlari } from '../../lib/mulakat-unvanlari';
 // gys.657.com.tr site haritası. Sunucu bu dosyayı alt alan adının /sitemap.xml adresinden verir;
 // Search Console'da gys.657.com.tr mülküne bu adres eklenir. Ana sitenin haritasına girmez.
 // Kişisel araç sayfaları (/performans/, /studyo/) içerik taşımadığı için listelenmez.
-const SABIT = ['/', '/sinavlar/', '/konular/', '/sorular/', '/mulakat/', '/canli-sinav/', '/ilanlar/', '/sinav/ogretmenlik-kariyer-basamaklari/'];
+const SABIT = ['/', '/sinavlar/', '/konular/', '/sorular/', '/mulakat/', '/canli-sinav/', '/ilanlar/', '/sinav/ogretmenlik-kariyer-basamaklari/', '/sinav/diger-bakanlik-ortak/'];
 
 export const GET: APIRoute = () => {
   const profilYollari = new Map([
