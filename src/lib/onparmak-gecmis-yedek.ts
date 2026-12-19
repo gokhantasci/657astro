@@ -103,7 +103,8 @@ function kayitOku(deger: unknown): GecmisKayit {
     kayit[alan] = girdi;
   }
   if (deger.hataOrani !== undefined) {
-    if (!sayi(deger.hataOrani, 100)) throw new Error('Geçersiz OnParmak hata oranı.');
+    // Fazla boşluk hataları kelime hatalarına eklenir; oran %100'ü aşabilir.
+    if (!sayi(deger.hataOrani)) throw new Error('Geçersiz OnParmak hata oranı.');
     kayit.hataOrani = deger.hataOrani;
   }
   if (deger.tutarlilik !== undefined) {
