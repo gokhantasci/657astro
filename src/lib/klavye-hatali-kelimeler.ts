@@ -234,7 +234,7 @@ export function hataliKelimeGuncelle(
   const yeniUstalasilanlar: string[] = [];
 
   for (const d of detay) {
-    if (d.durum === 'atlanan') continue;
+    if (d.durum === 'atlanan' || d.durum === 'eksik-son-kelime') continue;
     const w = kelimeTemizle(d.hedef);
     if (w.length < 2 || d.hedef.includes(' ')) continue;
 

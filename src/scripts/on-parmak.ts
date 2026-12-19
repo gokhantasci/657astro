@@ -171,7 +171,13 @@ const HATA_ETIKETLERI: Record<string, string> = {
   'kelime-birlestirme': 'Kelime birleştirme hatası',
   karisik: 'Karışık hata',
   atlanan: 'Atlanan kelime',
+  'eksik-son-kelime': 'Süre dolduğunda yarım kalan son kelime (puan dışı)',
 };
+
+const htmlKac = (v: unknown) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c)
+  );
 
 const STORAGE_KEY = '657:onparmak:gecmis';
 const STATS_KEY = '657:onparmak:metin-istatistik';
@@ -1760,9 +1766,15 @@ if (root) {
     return calismaYontemi === 'blok' && tamKaynakMetin ? tamKaynakMetin : hedefMetin;
   }
 
-  function canliMetrikleriGuncelle() {
+  function canliMetrikleriGuncelle(sureDoldu = false) {
     const gecenSn = aktifGecenSnAl();
-    const deger = sinavDegerlendir(tamHedefMetniAl(), tamYazilanMetniAl(), gecenSn, calismaYontemi === 'tamamla' ? gecenSn : sureSaniye);
+    const deger = sinavDegerlendir(
+      tamHedefMetniAl(),
+      tamYazilanMetniAl(),
+      gecenSn,
+      calismaYontemi === 'tamamla' ? gecenSn : sureSaniye,
+      sureDoldu
+    );
     if (oturumModu !== 'sinav' || durum === 'bitti') {
       const zenAktif = oturumModu !== 'sinav' && gorunumModu === 'zen';
       elCanliDogru.textContent = String(deger.dogruKelime);
@@ -1828,7 +1840,7 @@ if (root) {
 
     if (toplamGecenSn >= sonHizKayitSn + 5 || (calismaYontemi !== 'tamamla' && toplamGecenSn === sureSaniye)) {
       sonHizKayitSn = toplamGecenSn;
-      const d = canliMetrikleriGuncelle();
+      const d = canliMetrikleriGuncelle(calismaYontemi !== 'tamamla' && kalanSaniye <= 0);
       const hamDbk = Math.round((d.toplamYazilan / Math.max(1, toplamGecenSn)) * 60);
       const yeniHata = Math.max(0, d.hataliKelime - sonOrnekHatali);
       sonOrnekHatali = d.hataliKelime;
@@ -1836,7 +1848,7 @@ if (root) {
     }
 
     if (calismaYontemi !== 'tamamla' && kalanSaniye <= 0) {
-      sinaviBitir();
+      sinaviBitir(true);
     }
   }
 
@@ -2130,7 +2142,7 @@ if (root) {
         ? ozelBaslik
         : veri?.gruplar.find((g) => g.id === aktifGrupId)?.ogeler[aktifMetinIdx]?.ad ?? 'Metin';
     const hataliKelimeler = (sonuc.detay || [])
-      .filter((s) => s.durum !== 'dogru' && s.hedef)
+      .filter((s) => s.durum !== 'dogru' && s.durum !== 'eksik-son-kelime' && s.hedef)
       .slice(0, 12)
       .map((s) => ({ beklenen: s.hedef, yazilan: s.yazilan }));
     const kayit: GecmisKaydi = {
@@ -2215,7 +2227,7 @@ if (root) {
       </div>`;
   }
 
-  function sinaviBitir() {
+  function sinaviBitir(sureDoldu = false) {
     if (durum === 'bitti') return;
     if (zamanlayici) window.clearInterval(zamanlayici);
     if (geriSayimId) window.clearInterval(geriSayimId);
@@ -2242,7 +2254,7 @@ if (root) {
         ? Math.max(1, hamGecenSn)
         : Math.max(1, Math.min(sureSaniye, hamGecenSn || sureSaniye));
     const referansSure = calismaYontemi === 'tamamla' ? gecenSn : sureSaniye;
-    const sonuc = sinavDegerlendir(tamHedefMetniAl(), tamYazilanMetniAl(), gecenSn, referansSure);
+    const sonuc = sinavDegerlendir(tamHedefMetniAl(), tamYazilanMetniAl(), gecenSn, referansSure, sureDoldu);
     sonSonuc = sonuc;
     const sonOrnek = hizGecmisi[hizGecmisi.length - 1];
     if (!sonOrnek || sonOrnek.sn !== gecenSn) {
@@ -2257,7 +2269,7 @@ if (root) {
     const ritim = tutarlilikVePatlamaHesapla(hizGecmisi.map((h) => h.netDbk));
     telemetriVuruslariKaydet(localStorage, klavyeDuzeni, tusVuruslari);
 
-    canliMetrikleriGuncelle();
+    canliMetrikleriGuncelle(sureDoldu);
     gecmisKaydet(sonuc, ritim.tutarlilik, ritim.patlamaDks);
     if (sonuc.toplamYazilan > 0) void aracKullanildi('on-parmak');
     zayifTuslariKaydet(sonuc.zayifTuslar);
@@ -2301,10 +2313,6 @@ if (root) {
   }
 
   function tutanagiYazdir(s: DegerlendirmeSonucu, gecenSn: number) {
-    const htmlKac = (v: unknown) =>
-      String(v ?? '').replace(/[&<>"']/g, (c) =>
-        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c)
-      );
     const grupAd =
       ozelHamMetin !== null
         ? 'Özel Metin'
@@ -2332,6 +2340,7 @@ if (root) {
       'fazla-bosluk': 'Fazla boşluk',
       karisik: 'Karışık hata',
       atlanan: 'Atlanan kelime',
+      'eksik-son-kelime': HATA_ETIKETLERI['eksik-son-kelime'],
     };
     const hataliSatirlar = s.detay.filter((d) => d.durum !== 'dogru');
     const metinAkisi = s.detay
@@ -2339,6 +2348,9 @@ if (root) {
         if (d.durum === 'dogru') return `<span>${htmlKac(d.hedef)}</span>`;
         if (d.durum === 'atlanan') {
           return `<span class="w-skip" title="Atlandı">[${htmlKac(d.hedef)}]</span>`;
+        }
+        if (d.durum === 'eksik-son-kelime') {
+          return `<span title="${HATA_ETIKETLERI[d.durum]}">${htmlKac(d.yazilan)}…</span>`;
         }
         return `<span class="w-err"><del>${htmlKac(d.yazilan || '—')}</del> <b>(${htmlKac(d.hedef)})</b></span>`;
       })
@@ -2384,7 +2396,7 @@ if (root) {
   <div class="head">
     <div>
       <h1>UYGULAMALI KLAVYE SINAVI DEĞERLENDİRME TUTANAĞI</h1>
-      <small>Adalet Bakanlığı PGM / CTE Resmî Değerlendirme Kriterleri (90 Net Barajı · %25 Anlam Bütünlüğü · 22 Atlama Sınırı)</small>
+      <small>PGM 2026 değerlendirme ölçütlerine göre prova (90 Net Barajı · %25 Anlam Bütünlüğü · 22 Atlama Sınırı)</small>
     </div>
     <small><strong>657.com.tr | onparmak</strong><br>${htmlKac(tarihStr)}</small>
   </div>
@@ -2647,7 +2659,7 @@ if (root) {
     const hataliHedefKelimeler = [
       ...new Set(
         s.detay
-          .filter((d) => d.durum !== 'dogru' && d.durum !== 'atlanan' && d.hedef.length >= 3)
+          .filter((d) => d.hataSayisi > 0 && d.hedef.length >= 3)
           .map((d) => d.hedef.toLocaleLowerCase('tr-TR'))
       ),
     ];
@@ -2684,13 +2696,19 @@ if (root) {
     const detayHtml = s.detay
       .map((d) => {
         if (d.durum === 'dogru') {
-          return `<span class="op-d op-d--ok">${d.yazilan}</span>`;
+          return `<span class="op-d op-d--ok">${htmlKac(d.yazilan)}</span>`;
         }
         if (d.durum === 'atlanan') {
-          return `<span class="op-d op-d--skip" title="Atlanan kelime">${d.hedef}</span>`;
+          return `<span class="op-d op-d--skip" title="Atlanan kelime">${htmlKac(d.hedef)}</span>`;
         }
         const label = HATA_ETIKETLERI[d.durum] || 'Hata';
-        return `<span class="op-d op-d--err" title="${label} · Doğrusu: ${d.hedef}">${d.yazilan || '∅'}<small> (${d.hedef})</small></span>`;
+        const hedef = htmlKac(d.hedef);
+        const yazilan = htmlKac(d.yazilan);
+        if (d.durum === 'eksik-son-kelime') {
+          return `<span class="op-d op-d--partial" title="${label}">${yazilan}… <small>(puan dışı)</small></span>`;
+        }
+        const dogrusu = hedef ? ` · Doğrusu: ${hedef}` : '';
+        return `<span class="op-d op-d--err" title="${label}${dogrusu}">${yazilan || '∅'}${hedef ? `<small> (${hedef})</small>` : ''}</span>`;
       })
       .join(' ');
 

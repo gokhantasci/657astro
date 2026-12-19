@@ -55,6 +55,66 @@ test.describe('Resmî Adalet Bakanlığı değerlendirme motoru birim testleri',
     expect(butunluk.basarili).toBe(false);
   });
 
+  const benzersizKelimeler = Array.from({ length: 1_000 }, (_, i) =>
+    'kel' + String.fromCharCode(97 + Math.floor(i / 676), 97 + Math.floor(i / 26) % 26, 97 + i % 26)
+  );
+  const puanla = (yazilan: string[], hedef = benzersizKelimeler.slice(0, 145)) =>
+    sinavDegerlendir(hedef.join(' '), yazilan.join(' '), 180);
+
+  for (const atlama of [10, 11, 21, 22]) {
+    test('ardışık atlamalar sonrasındaki doğru kelimeler sayılır (' + atlama + ')', () => {
+      const yazilan = benzersizKelimeler.slice(0, 20).concat(benzersizKelimeler.slice(20 + atlama, 90 + atlama));
+      expect(puanla(yazilan)).toMatchObject({
+        dogruKelime: 90, hataliKelime: 0, atlananKelime: atlama, basarili: atlama < 22,
+      });
+    });
+  }
+  test('ayrı ayrı toplam 22 atlama sınırı tetikler', () => {
+    const yazilan = benzersizKelimeler.slice(0, 112).filter((_, i) => i % 5 !== 2);
+    expect(puanla(yazilan)).toMatchObject({ dogruKelime: 90, hataliKelime: 0, atlananKelime: 22, basarili: false });
+  });
+  test('fazladan yazılan kelime ve tekil hata sonraki eşleşmeleri kaydırmaz', () => {
+    const tekHata = benzersizKelimeler.slice(0, 91);
+    tekHata[20] += 'x';
+    expect(puanla(tekHata)).toMatchObject({ dogruKelime: 90, hataliKelime: 1, atlananKelime: 0, basarili: true });
+    const tekrar = benzersizKelimeler.slice(0, 90);
+    tekrar.splice(20, 0, tekrar[19]);
+    expect(puanla(tekrar)).toMatchObject({ dogruKelime: 90, hataliKelime: 1, atlananKelime: 0, basarili: true });
+    expect(puanla(['ve', 've', 'adalet'], ['ve', 've', 'adalet'])).toMatchObject({ dogruKelime: 3, hataliKelime: 0 });
+  });
+  test('çok uzun metinlerde tekrar ve atlamadan sonra hizalama korunur', () => {
+    const yazilan = benzersizKelimeler.slice(0, 750).flatMap((kelime, i) =>
+      i === 10 ? [kelime, kelime, 'fazladan'] : i >= 100 && i < 122 ? [] : [kelime]
+    );
+    expect(puanla(yazilan, benzersizKelimeler)).toMatchObject({
+      dogruKelime: 728, hataliKelime: 2, atlananKelime: 22, basarili: false,
+    });
+  });
+  test('89/90 net ve %25 hata eşiklerinde karar doğru verilir', () => {
+    const ilk90 = benzersizKelimeler.slice(0, 90);
+    expect(puanla(ilk90.slice(0, 89)).basarili).toBe(false);
+    expect(puanla(ilk90).basarili).toBe(true);
+    const sinirdaki = benzersizKelimeler.slice(0, 120).map((kelime, i) => i % 4 === 1 ? kelime + 'x' : kelime);
+    expect(puanla(sinirdaki)).toMatchObject({ hataOrani: 25, basarili: true });
+    expect(puanla([...sinirdaki, 'ters'])).toMatchObject({ hataliKelime: 31, anlamButunlugu: false, basarili: false });
+  });
+  test('yalnız süre dolunca açık kalan son kelime hata dışında bırakılır', () => {
+    const hedef = benzersizKelimeler.slice(0, 145).join(' ');
+    const sinirdaki = benzersizKelimeler.slice(0, 120).map((kelime, i) => i % 4 === 1 ? kelime + 'x' : kelime);
+    const girdi = [...sinirdaki, benzersizKelimeler[120].slice(0, -1)].join(' ');
+    const sureDoldu = sinavDegerlendir(hedef, girdi, 180, 180, true);
+    expect(sureDoldu).toMatchObject({ dogruKelime: 90, hataliKelime: 30, basarili: true });
+    expect(sureDoldu.detay.at(-1)).toMatchObject({ durum: 'eksik-son-kelime', hataSayisi: 0 });
+    expect(sinavDegerlendir(hedef, girdi, 180, 180, false)).toMatchObject({ hataliKelime: 31, basarili: false });
+    expect(sinavDegerlendir(hedef, girdi + ' ', 180)).toMatchObject({ hataliKelime: 31, basarili: false });
+    expect(puanla([...sinirdaki, 'ters']).detay.at(-1)?.hataSayisi).toBe(1);
+  });
+  test('yanlış bölünen kelimenin parçaları ayrı hata sayılır', () => {
+    const sonuc = puanla(['ada', 'al', 'et', 'bakanlığı'], ['adalet', 'bakanlığı']);
+    expect(sonuc).toMatchObject({ dogruKelime: 1, hataliKelime: 3 });
+    expect(sonuc.hataDagilimi.kelimeBolme).toBe(3);
+  });
+
   test('tuş, parmak ve ikili vuruş hız analizini F klavyeye göre doğru hesaplar', () => {
     const vuruslar = [
       // F klavyede: a (4 - sol işaret), d (6 - sağ işaret), e (3 - sol orta), ' ' (5 - başparmak), f (1 - sol serçe), u (1 - sol serçe)

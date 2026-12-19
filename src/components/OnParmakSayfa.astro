@@ -24,7 +24,7 @@ const seoByOdak: Record<'sinav' | 'canli' | 'arsiv' | 'kriterler', { title: stri
   },
   kriterler: {
     title: 'Kâtiplik Klavye Sınavı Değerlendirme Kriterleri (90 Net, %25 Hata, 22 Atlama) | onparmak.657.com.tr',
-    description: 'Adalet Bakanlığı PGM, CTE ve HSK zabıt kâtipliği klavye sınavı resmî değerlendirme kriterleri: 3 dakikada 90 net kelime barajı, %25 anlam bütünlüğü sınırı ve 22 kelime atlama kuralı.',
+    description: 'Adalet Bakanlığı PGM 2026 sözleşmeli zabıt kâtipliği klavye sınavının değerlendirme ölçütleri: 3 dakikada 90 net kelime barajı, %25 anlam bütünlüğü sınırı ve 22 kelime atlama kuralı.',
   },
   arsiv: {
     title: `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · ${klavyeOzet.toplamMetin} Metin) | onparmak.657.com.tr`,
@@ -65,7 +65,7 @@ const sss = [
   },
   {
     soru: 'Anlam bütünlüğü ve atlanan kelime kuralları nasıl uygulanır?',
-    cevap: '2025–2026 resmî değerlendirme kriterlerine göre yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranı %25’i aşarsa anlam bütünlüğü şartı sağlanmamış sayılır. Ayrıca ayrı ayrı veya peş peşe toplamda 22 ve üzeri kelime atlanması halinde aday başarısız sayılır.',
+    cevap: '2026 PGM sözleşmeli zabıt kâtibi sınavının değerlendirme ölçütlerine göre yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranı %25’i aşarsa anlam bütünlüğü şartı sağlanmamış sayılır. Ayrıca ayrı ayrı veya peş peşe toplamda 22 ve üzeri kelime atlanması halinde aday başarısız sayılır.',
   },
   {
     soru: 'Sınavda F klavye mi Q klavye mi kullanılmalıdır?',
@@ -754,18 +754,21 @@ const jsonLd = [
     <!-- Resmî Değerlendirme Kriterleri Özeti -->
     <section class="panel op-kriterler" id="op-kriterler" data-solid aria-labelledby="op-kriter-baslik">
       <div class="panel__head">
-        <h2 id="op-kriter-baslik">Adalet Bakanlığı Uygulamalı Sınav Değerlendirme Kriterleri</h2>
+        <h2 id="op-kriter-baslik">2026 PGM Uygulamalı Sınav Değerlendirme Ölçütleri</h2>
       </div>
       <div class="prose op-kriterler__ic">
-        <p>Uygulamalı sınav sonuç tutanağında hem kelime bazlı hem vuruş bazlı sonuç yer alır; değerlendirmede <strong>kelime bazlı sonuç</strong> esas alınır:</p>
+        <p>Sözleşmeli zabıt kâtibi uygulamalı sınavının sonuç tutanağında hem kelime hem vuruş bazlı sonuç yer alır; değerlendirmede <strong>kelime bazlı sonuç</strong> esas alınır:</p>
         <ul>
           <li><strong>Süre ve Baraj:</strong> 3 dakika (180 saniye) içinde yanlışsız ve tekrarsız en az <strong>90 net kelime</strong>.</li>
           <li><strong>Anlam Bütünlüğü:</strong> Yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranı <strong>%25’ten fazla</strong> ise anlam bütünlüğü şartı sağlanmamış sayılır.</li>
           <li><strong>Atlanan Kelime Sınırı:</strong> Ayrı ayrı veya peş peşe toplamda <strong>22 ve üzeri kelime</strong> atlanması halinde yazılan kelime sayısına bakılmaksızın sınav başarısız sayılır.</li>
+          <li><strong>Son Kelime:</strong> Süre dolduğunda yazımı devam eden eksik son kelime tutanakta işaretlenir ve hata sayısına eklenmez.</li>
+          <li><strong>İmla ve değerlendirme:</strong> 2026 alım ilanında büyük/küçük harf ve noktalamanın değerlendirmede dikkate alınmayacağı belirtilir. Aynı yıl yayımlanan uygulama ölçütleri ise hedef metne fazladan işaret, rakam ve harf eklenmesini hata örnekleriyle gösterir. OnParmak’ın imlasız prova değerlendirmesi ayrıntılı uygulama ölçütlerini esas alır. <a href="https://pgm.adalet.gov.tr/Home/SayfaDetay/2026sozlesmelitasra">2026 alım ilanı</a> · <a href="https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/130720261202105092025151355De%C4%9Ferlendirme%20Kriterleri.pdf">Uygulama ölçütleri (PDF)</a></li>
           <li><strong>Hata Türleri:</strong> Fazla vuruş, eksik vuruş, harf yer değiştirme, karakter hatası, kelime bölme, kelime birleştirme, fazla boşluk ve karışık hata ayrı ayrı tespit edilir.</li>
           <li><strong>Yargıtay, Danıştay ve HSK (İmlalı Sınav):</strong> Yargıtay, Danıştay ve HSK Personeli Sınav, Atama ve Nakil Yönetmelikleri gereği uygulama sınavlarında <strong>imla kurallarına ve noktalama işaretlerine uyulmak suretiyle (İmlalı)</strong> 3 dakikada yanlışsız en az <strong>90 doğru kelime</strong> şartı aranabilir. Sistemimiz <strong>İmlalı</strong> modda büyük-küçük harf ve tüm noktalama işaretlerini birebir denetler.</li>
         </ul>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <a class="btn btn--kucuk" href="https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-zabit-katibi-uygulamali-sinav-metinleri-ve-degerlendirme-kriterleri13072026120135">2026 PGM resmî metinleri ve ölçütleri</a>
           <a class="btn btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=danistay-idari' : '/on-parmak/?mod=imlali&sure=180&grup=danistay-idari'}>İmlalı Sınav Başlat (Yargıtay / Danıştay) →</a>
           <a class="btn btn--quiet btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=hsk-2022' : '/on-parmak/?mod=imlali&sure=180&grup=hsk-2022'}>HSK VHKİ (İmlalı) →</a>
         </div>
@@ -1100,6 +1103,7 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-sonuc :global(.op-karsilastirma__metin){padding:var(--space-md);background:var(--color-paper-3);border:1px solid var(--color-rule);border-radius:var(--radius-pill);line-height:1.9;max-height:260px;overflow-y:auto;}
 .op-sonuc :global(.op-d){display:inline-block;padding:1px 4px;border-radius:4px;margin:1px;}
 .op-sonuc :global(.op-d--ok){color:var(--color-green);}
+.op-sonuc :global(.op-d--partial){color:var(--color-muted);text-decoration:underline dotted;}
 .op-sonuc :global(.op-d--err){background:var(--color-accent-soft);color:var(--color-accent-text);}
 .op-sonuc :global(.op-d--skip){background:var(--color-warning-soft);color:var(--color-warning);text-decoration:underline dotted;}
 .op-sonuc :global(.op-ozet-ikili){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);}

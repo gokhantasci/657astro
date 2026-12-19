@@ -12,7 +12,8 @@ export type HataTuru =
   | 'kelime-bolme'
   | 'kelime-birlestirme'
   | 'karisik'
-  | 'atlanan';
+  | 'atlanan'
+  | 'eksik-son-kelime';
 
 export interface KelimeKarsilastirma {
   hedef: string;
@@ -28,8 +29,8 @@ export interface DegerlendirmeSonucu {
   netKelime: number;
   atlananKelime: number;
   fazlaBoslukHatasi: number;
-  hataOrani: number; // % (0-100)
-  anlamButunlugu: boolean; // hataOrani <= 25
+  hataOrani: number; // Yazılan kelime başına hata yüzdesi. Fazla boşluklarla %100'ü aşabilir.
+  anlamButunlugu: boolean; // Yuvarlanmamış hata oranı en çok %25.
   atlamaSiniriAsildi: boolean; // atlananKelime >= 22
   basarili: boolean; // 3dk için net >= 90 && anlamButunlugu && !atlamaSiniriAsildi
   basarisizlikNedeni: string[];
@@ -155,7 +156,8 @@ export function sinavDegerlendir(
   hedefMetin: string,
   yazilanHam: string,
   gecenSaniye: number,
-  sinavSuresiSaniye = 180
+  sinavSuresiSaniye = 180,
+  sureDoldu = gecenSaniye >= sinavSuresiSaniye
 ): DegerlendirmeSonucu {
   // Fazla boşluk hatası: art arda 2+ boşluk veya satır sonu sayısı (her ardışık boşluk grubu 1 hata)
   const kirpilmis = yazilanHam.trim();
@@ -165,29 +167,42 @@ export function sinavDegerlendir(
   const hedefKelimeler = hedefMetin.trim() ? hedefMetin.trim().split(/\s+/) : [];
   const yazilanKelimeler = kirpilmis ? kirpilmis.split(/\s+/) : [];
 
-  // Dizi hizalama tablosu: ardışık 22+ atlama ve son eksik kelimeleri doğru ayırır.
   const T = hedefKelimeler.length;
   const U = yazilanKelimeler.length;
+  const sonKelimeAdayi = sureDoldu && !/\s$/.test(yazilanHam) ? yazilanKelimeler[U - 1] : undefined;
+  const eksikSonKelimeMi = (hedef: string, yazilanIndex: number) =>
+    sonKelimeAdayi !== undefined && yazilanIndex === U - 1
+    && hedef.length > sonKelimeAdayi.length && hedef.startsWith(sonKelimeAdayi);
+
+  // Hizalama ağırlıkları. Tam sayı maliyetler eşit yolların tutarlı seçilmesini sağlar.
+  const atlamaMaliyeti = 9;
+  const hataMaliyeti = 24;
+  const bolmeBirlesmeMaliyeti = 20;
   const stride = U + 1;
-  let dp: Float32Array | null = null;
+  let dp: Uint32Array | null = null;
   if ((T + 1) * (U + 1) <= 400_000) {
-    dp = new Float32Array((T + 1) * (U + 1));
+    dp = new Uint32Array((T + 1) * (U + 1));
     for (let j = 0; j < U; j++) {
-      dp[T * stride + j] = (U - j) * 1.2;
+      dp[T * stride + j] = (U - j) * hataMaliyeti;
     }
     for (let i = T - 1; i >= 0; i--) {
       for (let j = U - 1; j >= 0; j--) {
-        let best = 0.45 + dp[(i + 1) * stride + j]; // hedef[i] atlama
-        const sub = (hedefKelimeler[i] === yazilanKelimeler[j] ? 0 : 1.2) + dp[(i + 1) * stride + (j + 1)];
-        if (sub < best) best = sub;
-        if (i + 1 < T && hedefKelimeler[i] + hedefKelimeler[i + 1] === yazilanKelimeler[j]) {
-          const m = 1.0 + dp[(i + 2) * stride + (j + 1)];
-          if (m < best) best = m;
+        const hedef = hedefKelimeler[i];
+        const yazilan = yazilanKelimeler[j];
+        const atlama = atlamaMaliyeti + dp[(i + 1) * stride + j];
+        const fazladan = hataMaliyeti + dp[i * stride + (j + 1)];
+        const eslesme = (hedef === yazilan ? 0 : hataMaliyeti)
+          + dp[(i + 1) * stride + (j + 1)];
+        let best = Math.min(atlama, fazladan, eslesme);
+        if (i + 1 < T && hedef + hedefKelimeler[i + 1] === yazilan) {
+          best = Math.min(best, bolmeBirlesmeMaliyeti + dp[(i + 2) * stride + (j + 1)]);
         }
-        for (let span = 2; span <= 4 && j + span <= U; span++) {
-          if (yazilanKelimeler.slice(j, j + span).join('') === hedefKelimeler[i]) {
-            const s = 1.0 + dp[(i + 1) * stride + (j + span)];
-            if (s < best) best = s;
+        let birlesik = yazilan;
+        for (let son = j + 1; son < U && son < j + 4; son++) {
+          birlesik += yazilanKelimeler[son];
+          if (birlesik.length > hedef.length) break;
+          if (birlesik === hedef) {
+            best = Math.min(best, bolmeBirlesmeMaliyeti + dp[(i + 1) * stride + (son + 1)]);
             break;
           }
         }
@@ -217,7 +232,16 @@ export function sinavDegerlendir(
   let dogruVurus = 0;
   let yanlisVurus = 0;
 
-  while (ui < yazilanKelimeler.length && ti < hedefKelimeler.length) {
+  const fazladanYazilanKelimeyiIsle = () => {
+    const yazilan = yazilanKelimeler[ui];
+    detay.push({ hedef: '', yazilan, durum: 'karisik', hataSayisi: 1 });
+    hataDagilimi.karisik++;
+    hataliKelime++;
+    yanlisVurus += yazilan.length;
+    ui++;
+  };
+
+  while (ui < U && ti < T) {
     const tWord = hedefKelimeler[ti];
     const uWord = yazilanKelimeler[ui];
 
@@ -231,6 +255,16 @@ export function sinavDegerlendir(
       continue;
     }
 
+    if (eksikSonKelimeMi(tWord, ui)) {
+      detay.push({ hedef: tWord, yazilan: uWord, durum: 'eksik-son-kelime', hataSayisi: 0 });
+      ui++;
+      break;
+    }
+    // Bir kelimenin ikinci yazımı, sıradaki hedef zaten takip ediyorsa tek fazla kelimedir.
+    if (uWord === hedefKelimeler[ti - 1] && yazilanKelimeler[ui + 1] === tWord) {
+      fazladanYazilanKelimeyiIsle();
+      continue;
+    }
     // 2. Kelime birleştirme kontrolü (tWord + tNext ≈ uWord)
     if (ti + 1 < hedefKelimeler.length) {
       const birlesik = tWord + hedefKelimeler[ti + 1];
@@ -309,11 +343,14 @@ export function sinavDegerlendir(
     // 4. Atlanan kelime kontrolü (gerçek dizi hizalaması ile; DP tablosu yoksa 50 kelimelik ileri bakış)
     let atlamaMesafesi = -1;
     if (dp) {
-      const skipCost = 0.45 + dp[(ti + 1) * stride + ui];
-      const subCost = 1.2 + dp[(ti + 1) * stride + (ui + 1)];
-      if (skipCost < subCost) {
-        atlamaMesafesi = 1;
+      const atlama = atlamaMaliyeti + dp[(ti + 1) * stride + ui];
+      const degistirme = hataMaliyeti + dp[(ti + 1) * stride + (ui + 1)];
+      const fazladan = hataMaliyeti + dp[ti * stride + (ui + 1)];
+      if (fazladan < degistirme && fazladan <= atlama) {
+        fazladanYazilanKelimeyiIsle();
+        continue;
       }
+      if (atlama < degistirme) atlamaMesafesi = 1;
     } else {
       for (let look = 1; look <= 50 && ti + look < hedefKelimeler.length; look++) {
         if (hedefKelimeler[ti + look] === uWord) {
@@ -327,6 +364,17 @@ export function sinavDegerlendir(
           }
         }
       }
+      // Büyük metinlerde, puan tablosu yerine yazılan dizide de kısa bir eşleşme ara.
+      for (let look = 1; look <= 50 && ui + look < U; look++) {
+        if (atlamaMesafesi > 0 && look >= atlamaMesafesi) break;
+        if (yazilanKelimeler[ui + look] !== tWord) continue;
+        if (look <= 2 || yazilanKelimeler[ui + look + 1] === hedefKelimeler[ti + 1]) {
+          for (let k = 0; k < look; k++) fazladanYazilanKelimeyiIsle();
+          atlamaMesafesi = 0;
+          break;
+        }
+      }
+      if (atlamaMesafesi === 0) continue;
     }
     if (atlamaMesafesi > 0) {
       for (let k = 0; k < atlamaMesafesi; k++) {
@@ -355,18 +403,12 @@ export function sinavDegerlendir(
   }
 
   // Hedef metin bittiyse fazladan yazılan kelimeler karışık hata sayılır
-  while (ui < yazilanKelimeler.length) {
-    detay.push({ hedef: '', yazilan: yazilanKelimeler[ui], durum: 'karisik', hataSayisi: 1 });
-    hataDagilimi.karisik++;
-    hataliKelime++;
-    yanlisVurus += yazilanKelimeler[ui].length;
-    ui++;
-  }
+  while (ui < U) fazladanYazilanKelimeyiIsle();
 
   const toplamYazilan = yazilanKelimeler.length;
   const netKelime = Math.max(0, dogruKelime - fazlaBoslukHatasi);
   const hataOrani = toplamYazilan > 0 ? Number(((hataliKelime / toplamYazilan) * 100).toFixed(2)) : 0;
-  const anlamButunlugu = toplamYazilan > 0 ? hataOrani <= 25 : true;
+  const anlamButunlugu = hataliKelime * 4 <= toplamYazilan;
   const atlamaSiniriAsildi = atlananKelime >= 22;
 
   const sureDakika = Math.max(gecenSaniye, 1) / 60;
