@@ -1,4 +1,5 @@
 import { aracKullanildi } from './hesaplama-sayaci';
+import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { SEVIYE_SAYISI, SEVIYE_SURE_SN, seviyeHedefi } from '../lib/klavye-kelime-gruplari';
 import { EN_SIK_TURKCE_KELIMELER } from '../lib/klavye-calisma-modlari';
 import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, PARMAK_ADLARI, type KlavyeDuzeni } from '../lib/klavye-analiz';
@@ -273,7 +274,7 @@ if (root) {
           yontem: aktifOyun,
           hataliKelimeler,
         });
-        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, 200)));
+        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, GECMIS_KAYIT_SINIRI)));
       }
     } catch {
       /* depolama kapalıysa geç */

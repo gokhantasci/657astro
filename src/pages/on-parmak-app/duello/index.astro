@@ -556,6 +556,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </style>
 
 <script>
+  import { GECMIS_KAYIT_SINIRI } from '../../../lib/onparmak-gecmis-yedek';
   import { hataliCalismaKaydet } from '../../../lib/klavye-hatali-kelimeler';
   import { yanlisKelimeSayisi } from '../../../lib/klavye-kelime-gruplari';
   import { telemetriHataOzetKaydet } from '../../../lib/onparmak-telemetri';
@@ -1456,7 +1457,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     try {
       const list = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
       list.unshift(record);
-      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(list.slice(0, 200)));
+      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(list.slice(0, GECMIS_KAYIT_SINIRI)));
     } catch {}
   }
 

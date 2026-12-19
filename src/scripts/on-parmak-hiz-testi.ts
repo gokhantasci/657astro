@@ -1,4 +1,5 @@
 import { aracKullanildi } from './hesaplama-sayaci';
+import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { EN_SIK_TURKCE_KELIMELER, TURKCE_ALINTILAR } from '../lib/klavye-calisma-modlari';
 import { KELIME_GRUPLARI, grupAkisi, kelimeGrubu, yanlisKelimeSayisi } from '../lib/klavye-kelime-gruplari';
 import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
@@ -897,7 +898,7 @@ if (root) {
         patlamaDks: peakBurst,
         hataliKelimeler: hataliKelimeler.map(([kelime]) => ({ beklenen: kelime, yazilan: '' })),
       });
-      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, 200)));
+      localStorage.setItem('657:onparmak:gecmis', JSON.stringify(cur.slice(0, GECMIS_KAYIT_SINIRI)));
     } catch {}
 
     const mid = hizTestiKimligi();

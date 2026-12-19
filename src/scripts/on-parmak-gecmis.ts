@@ -15,35 +15,10 @@ import {
   tusGuvenPuani,
 } from '../lib/onparmak-telemetri';
 
-interface GecmisKayit {
-  tarih: string;
-  grup: string;
-  grupId?: string;
-  metinIdx?: number;
-  metin: string;
-  sure: number;
-  net: number;
-  dogru: number;
-  hatali: number;
-  atlanan: number;
-  dks: number;
-  dogruluk: number;
-  hataOrani?: number;
-  basarili: boolean;
-  klavye?: KlavyeDuzeni;
-  stil?: string;
-  tur?: string;
-  imla?: string;
-  yontem?: string;
-  hataliKelimeler?: { beklenen: string; yazilan: string }[];
-  rawWpm?: number;
-  cpm?: number;
-  dogruKrk?: number;
-  hataliKrk?: number;
-  geriSilme?: number;
-  tutarlilik?: number | null;
-}
-
+import {
+  GECMIS_KAYIT_SINIRI, GECMIS_YEDEK_BOYUTU, gecmisYedegiOlustur, gecmisYedegiOku, yeniGecmisKayitlari,
+  type GecmisKayit,
+} from '../lib/onparmak-gecmis-yedek';
 const STORAGE_KEY = '657:onparmak:gecmis';
 const root = document.querySelector<HTMLElement>('[data-op-gecmis-root]');
 
@@ -579,63 +554,59 @@ if (root) {
   });
 
   elJson?.addEventListener('click', () => {
-    const liste = oku().map(kayit => {
-      const kopya = { ...kayit } as GecmisKayit & { gunlukOlcumeEklendi?: boolean };
-      delete kopya.gunlukOlcumeEklendi;
-      return kopya;
-    });
-    const tarih = new Date().toISOString().slice(0, 10);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(liste, null, 2)], { type: 'application/json;charset=utf-8' }));
-    a.download = `657-onparmak-yedek-${tarih}.json`;
-    a.click();
+    try {
+      const yedek = gecmisYedegiOlustur(oku());
+      const tarih = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([yedek], { type: 'application/json;charset=utf-8' }));
+      a.href = url;
+      a.download = `657-onparmak-yedek-${tarih}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    } catch {
+      alert('Geçmiş geçerli bir JSON yedeğine dönüştürülemedi.');
+    }
   });
-
   elImport?.addEventListener('click', () => elImportFile?.click());
   elImportFile?.addEventListener('change', async () => {
     const file = elImportFile.files?.[0];
     if (!file) return;
     try {
-      const incoming = JSON.parse(await file.text());
-      if (!Array.isArray(incoming)) throw new Error();
-      const mevcut = oku();
-      const oncekiSayi = mevcut.length;
-      const MAX_KAYIT = 500;
-      const seen = new Set(mevcut.map((x) => `${x.tarih}|${x.metin}|${x.dks}`));
-      const yeniAdaylar: GecmisKayit[] = [];
-      for (const item of incoming) {
-        if (!item || typeof item !== 'object' || typeof item.tarih !== 'string' || typeof item.metin !== 'string') continue;
-        const k = `${item.tarih}|${item.metin}|${item.dks}`;
-        if (!seen.has(k)) {
-          yeniAdaylar.push(item as GecmisKayit);
-          seen.add(k);
+      if (file.size > GECMIS_YEDEK_BOYUTU) throw new Error();
+      const yedek = gecmisYedegiOku(await file.text());
+      let eklenecek: GecmisKayit[];
+      let kapasiteAsimi: number;
+      try {
+        const hamGecmis = localStorage.getItem(STORAGE_KEY);
+        const mevcut: GecmisKayit[] = hamGecmis === null ? [] : JSON.parse(hamGecmis);
+        if (!Array.isArray(mevcut)) throw new Error();
+        const yeniAdaylar = yeniGecmisKayitlari(mevcut, yedek);
+        const bosYer = Math.max(0, GECMIS_KAYIT_SINIRI - mevcut.length);
+        eklenecek = yeniAdaylar.slice(0, bosYer);
+        kapasiteAsimi = yeniAdaylar.length - eklenecek.length;
+        if (eklenecek.length) {
+          const yeniGecmis = JSON.stringify([...mevcut, ...eklenecek]);
+          localStorage.setItem(STORAGE_KEY, yeniGecmis);
+          if (localStorage.getItem(STORAGE_KEY) !== yeniGecmis) throw new Error();
         }
-      }
-      const bosYer = Math.max(0, MAX_KAYIT - oncekiSayi);
-      const eklenecek = yeniAdaylar.slice(0, bosYer);
-      const kapasiteAsimi = yeniAdaylar.length - eklenecek.length;
-      const sonraki = [...mevcut, ...eklenecek];
-      if (!kaydet(sonraki)) {
-        alert('Depolama alanı dolu veya yazma reddedildi; hiçbir kayıt eklenmedi ve önceki geçmiş korundu.');
+      } catch {
+        alert('Geçmiş depolaması okunamadı veya yeni kayıtlar doğrulanamadı.');
         return;
       }
-      const kaliciSayi = oku().length;
-      const gercekEklenen = Math.max(0, kaliciSayi - oncekiSayi);
       ciz();
-      if (gercekEklenen === 0 && kapasiteAsimi > 0) {
-        alert(`Geçmiş ${MAX_KAYIT} kayıt sınırında olduğu için yeni kayıt eklenemedi (${kapasiteAsimi} kayıt atlandı).`);
-      } else if (kapasiteAsimi > 0) {
-        alert(`${gercekEklenen} yeni kayıt geri yüklendi. ${MAX_KAYIT} kayıt sınırı nedeniyle ${kapasiteAsimi} kayıt eklenemedi.`);
+      if (kapasiteAsimi > 0) {
+        alert(`${eklenecek.length} yeni kayıt geri yüklendi. ${GECMIS_KAYIT_SINIRI} kayıt sınırı nedeniyle ${kapasiteAsimi} kayıt eklenemedi.`);
+      } else if (eklenecek.length) {
+        alert(`${eklenecek.length} yeni kayıt başarıyla geri yüklendi.`);
       } else {
-        alert(`${gercekEklenen} yeni kayıt başarıyla geri yüklendi.`);
+        alert('Yedekte eklenecek yeni kayıt bulunamadı.');
       }
     } catch {
-      alert('Geçerli bir 657 OnParmak JSON yedeği seçin.');
+      alert('Geçerli bir 657 OnParmak JSON yedeği seçin. Geçmişiniz değişmedi.');
     } finally {
       elImportFile.value = '';
     }
   });
-
   elTemizle?.addEventListener('click', () => {
     if (!window.confirm('Bu tarayıcıdaki çalışma geçmişi ve günlük ölçümler silinsin mi?')) return;
     try {

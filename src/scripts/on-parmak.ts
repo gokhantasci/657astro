@@ -1,5 +1,6 @@
 import { aracKullanildi } from './hesaplama-sayaci';
 import { yerindeListe } from './arama-konumu';
+import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { SIRALAMA_SURESI, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
@@ -2160,7 +2161,7 @@ if (root) {
     try {
       const yanlisKelime = Math.max(0, sonuc.toplamYazilan - sonuc.dogruKelime);
       kayit.gunlukOlcumeEklendi = gunlukKelimeSay(localStorage, kayit.dogru, yanlisKelime, Date.parse(kayit.tarih));
-      const yeni = [kayit, ...mevcut].slice(0, 200);
+      const yeni = [kayit, ...mevcut].slice(0, GECMIS_KAYIT_SINIRI);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(yeni));
     } catch {
       /* depolama doluysa geç */

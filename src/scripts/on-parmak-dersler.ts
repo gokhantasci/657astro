@@ -1,4 +1,5 @@
 import { aracKullanildi } from './hesaplama-sayaci';
+import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { platformSayacYenile } from './platform-sayac';
 import { gunlukTusSay } from '../lib/onparmak-gunluk';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
@@ -1374,7 +1375,7 @@ if (root) {
           imla: 'imlasiz',
           hataliKelimeler,
         });
-        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(gecmis.slice(0, 200)));
+        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(gecmis.slice(0, GECMIS_KAYIT_SINIRI)));
       } catch {}
       const yildiz = dogruluk >= 96 && dks >= 25 ? 3 : dogruluk >= 90 ? 2 : 1;
       const sonrakiVar = aktifSeviyeIdx + 1 < aktifDers.seviyeler.length;
