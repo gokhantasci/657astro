@@ -786,6 +786,51 @@ const veri = {
       </div>
     </div>
 
+    <!-- Geçmiş ve Gelecek Terfi Takvimi -->
+    <section class="panel" aria-labelledby="dk-takvim-baslik" data-solid>
+      <div class="panel__head">
+        <div>
+          <h2 id="dk-takvim-baslik">Derece ve Kademe İlerleme Takvimi</h2>
+          <p class="panel__not" data-dk-takvim-sayac>
+            {ilkSonuc.gecmis.length} geçmiş ilerleme · {ilkSonuc.gelecek.length} gelecek terfi
+          </p>
+        </div>
+        <div class="dk-hizli-butonlar">
+          <div class="seg seg--small" role="group" aria-label="Takvim görünümü">
+            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-takvim-sekme="hepsi" aria-pressed="true">Tümü</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-takvim-sekme="gelecek" aria-pressed="false">Gelecek terfiler</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-takvim-sekme="gecmis" aria-pressed="false">Geçmiş</button>
+          </div>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-dk-csv>CSV İndir</button>
+        </div>
+      </div>
+
+      <div class="maas-tablo" role="region" tabindex="0" aria-labelledby="dk-takvim-baslik">
+        <table class="grid grid--sayi veri-tablo veri-tablo--metin">
+          <thead>
+            <tr>
+              <th scope="col">Tarih</th>
+              <th scope="col">Durum</th>
+              <th scope="col">Derece / kademe</th>
+              <th scope="col">Gösterge</th>
+              <th scope="col">Açıklama</th>
+            </tr>
+          </thead>
+          <tbody data-dk-takvim-tbody>
+            {[...ilkSonuc.gecmis, ...ilkSonuc.gelecek].map((satir) => (
+              <tr class={satir.gelecek ? 'dk-satir-gelecek' : undefined}>
+                <th scope="row">{tarihTr(satir.tarih)}</th>
+                <td data-etiket="Durum">{satir.gelecek ? 'Gelecek' : 'Tamamlandı'}</td>
+                <td class="num" data-etiket="Derece / kademe">{satir.derece}/{satir.kademe}</td>
+                <td class="num" data-etiket="Gösterge">{satir.gosterge}</td>
+                <td data-etiket="Açıklama">{satir.aciklama}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Ünvan Bazlı Önceki / Sonraki Derece-Kademe Gösterge, Ek Gösterge ve Canlı Maaş Farkı -->
     <section class="panel" aria-labelledby="dk-maas-baslik" data-dk-maas-panel data-solid>
       <div class="panel__head">
@@ -921,51 +966,6 @@ const veri = {
                 <td class="num" data-etiket="Etki / değer">{a.deger}</td>
                 <td data-etiket="Yasal dayanak">{a.dayanak}</td>
                 <td data-etiket="Açıklama">{a.aciklama}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Geçmiş ve Gelecek Terfi Takvimi -->
-    <section class="panel" aria-labelledby="dk-takvim-baslik" data-solid>
-      <div class="panel__head">
-        <div>
-          <h2 id="dk-takvim-baslik">Derece ve Kademe İlerleme Takvimi</h2>
-          <p class="panel__not" data-dk-takvim-sayac>
-            {ilkSonuc.gecmis.length} geçmiş ilerleme · {ilkSonuc.gelecek.length} gelecek terfi
-          </p>
-        </div>
-        <div class="dk-hizli-butonlar">
-          <div class="seg seg--small" role="group" aria-label="Takvim görünümü">
-            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-takvim-sekme="hepsi" aria-pressed="true">Tümü</button>
-            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-takvim-sekme="gelecek" aria-pressed="false">Gelecek terfiler</button>
-            <button type="button" class="btn btn--quiet btn--kucuk" data-dk-takvim-sekme="gecmis" aria-pressed="false">Geçmiş</button>
-          </div>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-dk-csv>CSV İndir</button>
-        </div>
-      </div>
-
-      <div class="maas-tablo" role="region" tabindex="0" aria-labelledby="dk-takvim-baslik">
-        <table class="grid grid--sayi veri-tablo veri-tablo--metin">
-          <thead>
-            <tr>
-              <th scope="col">Tarih</th>
-              <th scope="col">Durum</th>
-              <th scope="col">Derece / kademe</th>
-              <th scope="col">Gösterge</th>
-              <th scope="col">Açıklama</th>
-            </tr>
-          </thead>
-          <tbody data-dk-takvim-tbody>
-            {[...ilkSonuc.gecmis, ...ilkSonuc.gelecek].map((satir) => (
-              <tr class={satir.gelecek ? 'dk-satir-gelecek' : undefined}>
-                <th scope="row">{tarihTr(satir.tarih)}</th>
-                <td data-etiket="Durum">{satir.gelecek ? 'Gelecek' : 'Tamamlandı'}</td>
-                <td class="num" data-etiket="Derece / kademe">{satir.derece}/{satir.kademe}</td>
-                <td class="num" data-etiket="Gösterge">{satir.gosterge}</td>
-                <td data-etiket="Açıklama">{satir.aciklama}</td>
               </tr>
             ))}
           </tbody>

@@ -109,6 +109,10 @@ test('/derece-kademe-hesaplama/ arayüzü standart/gelişmiş akışı, 4/B geç
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/derece-kademe-hesaplama/');
 
+  // İlerleme takvimi maaş farkı panelinin hemen önünde yer almalı.
+  const takvimVeMaas = page.locator('section[aria-labelledby="dk-takvim-baslik"] + section[data-dk-maas-panel]');
+  await expect(takvimVeMaas).toBeVisible();
+
   // Açılışta sade standart profil: Bölüm 1 açık, Bölüm 2 ve 3 kapalı (6/1, gösterge 760)
   await expect(page.locator('[data-dk-bolum="1"]')).toHaveAttribute('open', '');
   await expect(page.locator('[data-dk-bolum="2"]')).not.toHaveAttribute('open', '');
