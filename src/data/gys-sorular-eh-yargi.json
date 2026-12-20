@@ -24255,7 +24255,10 @@
       "İmzadan çekinme hâlinde susma hakkı ortadan kalkar."
     ],
     "aciklama": "5271 m. 147 hükmüne göre doğru seçenek: İmzadan çekinmenin nedenleri tutanağa geçirilir..",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tekrar-eden-soru-k1114",
+    "tekrarAsliId": "eh-adl-03726"
   },
   {
     "id": "eh-adl-02727",
@@ -73511,7 +73514,10 @@
       "Ceza infaz kurumlarının personel atama usullerini belirlemek"
     ],
     "aciklama": "İlgili madde: 5275 sayılı Kanun m.1.\nHükmün özü: Kanunun amacı, ceza ve güvenlik tedbirlerinin infazına ilişkin usul ve esasları düzenlemektir.\nNeden doğru: A seçeneği Kanunun amaç hükmünü doğrudan ve doğru biçimde vermektedir.\nNerede karışır: Bu Kanun ceza soruşturmasını veya mahkemelerin görev-yetki sistemini değil, kesinleşmiş ceza ve güvenlik tedbirlerinin infaz usulünü düzenler.\nAklında kalsın: 5275 sayılı Kanun infaz aşamasının ana kanunudur.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "tekrar-eden-soru-k1114",
+    "tekrarAsliId": "oz-b13-5275-infaz-001"
   },
   {
     "id": "eh-adl-04315",
