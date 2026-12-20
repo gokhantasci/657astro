@@ -32,9 +32,7 @@ export const kurumHaberleri: KurumHaberi[] = [
         };
         const tekillikAnahtari = h.source === 'Personel'
           ? h.url
-          : h.source === 'BBK'
-            ? `${h.source}\u0000${h.institution ?? ''}\u0000${h.url}`
-            : h.title;
+          : `${h.source}\u0000${h.institution ?? ''}\u0000${h.url}`;
         return [tekillikAnahtari, kayit] as const;
       }),
   ).values(),
