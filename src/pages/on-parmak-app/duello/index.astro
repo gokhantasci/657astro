@@ -195,7 +195,27 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             <strong id="rmTitle">Düello Odası</strong>
             <span class="du-code" id="rmCode">------</span>
             <span class="du-players-badge" id="rmPlayersBadge">👥 1 / 6 kişi</span>
-            <button type="button" class="du-ph-btn" id="rmShareBtn" title="Oda davet bağlantısını kopyala">🔗 Linki Kopyala</button>
+            <button type="button" class="du-ph-btn" id="rmShareBtn" hidden>Linki kopyala</button>
+            <button type="button" class="du-ph-btn" id="rmInviteBtn" aria-haspopup="dialog" hidden>QR ile davet et ve paylaş</button>
+            <dialog class="du-invite" id="rmInvite" aria-labelledby="rmInviteTitle">
+              <div class="du-invite-heading">
+                <strong id="rmInviteTitle">Düelloya davet et</strong>
+                <form method="dialog"><button type="submit" class="du-ph-btn" autofocus>Kapat</button></form>
+              </div>
+              <p>Telefonun kamerasıyla QR kodu okut. Oda kodu otomatik doldurulur.</p>
+              <canvas id="rmQr" role="img" aria-label="Odaya katılım bağlantısının QR kodu"></canvas>
+              <p id="rmInvitePin" hidden>Bu oda PIN korumalı. PIN’i katılımcılara ayrı iletin.</p>
+              <input id="rmInviteLink" readonly aria-label="Odaya katılım bağlantısı" />
+              <div class="du-invite-actions">
+                <button type="button" class="du-ph-btn" id="rmInviteCopy">Bağlantıyı kopyala</button>
+                <button type="button" class="du-ph-btn" id="rmNative">Cihazda paylaş</button>
+                <a id="rmWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a id="rmTelegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a id="rmX" target="_blank" rel="noopener noreferrer">X</a>
+                <a id="rmFacebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+              </div>
+              <div role="status" id="rmInviteNotice"></div>
+            </dialog>
             <span class="du-lock" id="rmPinBadge" hidden>🔒 PIN Korumalı</span>
           </div>
           <div class="du-ph-right">
@@ -448,6 +468,17 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     color: var(--op-ink); font-size: 11.5px; font-weight: 600; line-height: 1;
     cursor: pointer; white-space: nowrap; transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
   }
+  .du-root .du-ph-btn[hidden], .du-invite [hidden], .du-invite:not([open]) { display: none; }
+  .du-root #rmInviteBtn { color: var(--op-accent); background: var(--op-tint); min-height: 36px; }
+  .du-root .du-invite { margin: auto; width: min(420px, 94vw); padding: 18px; max-height: 92dvh; overflow: auto; box-sizing: border-box; border-radius: 14px; border: 1px solid var(--op-line); color: var(--op-ink); background: var(--op-panel); white-space: normal; }
+  .du-invite::backdrop { background: rgb(0 0 0 / 55%); }
+  .du-invite-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; }
+  .du-invite p, .du-invite [role="status"] { font-size: 13px; line-height: 1.5; margin: 10px 0; }
+  .du-invite canvas { display: block; background: white; padding: 16px; width: min(220px, 100%); height: auto; image-rendering: pixelated; box-sizing: border-box; border-radius: 10px; margin: 12px auto; }
+  .du-invite input { width: 100%; box-sizing: border-box; padding: 9px; color: var(--op-ink); background: var(--op-tint); border: 1px solid var(--op-line); border-radius: 6px; }
+  .du-invite-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .du-root .du-invite button, .du-invite a { display: flex; min-height: 44px; height: auto; align-items: center; justify-content: center; font: inherit; font-size: 13px; font-weight: 650; border: 1px solid var(--op-line); border-radius: 8px; text-align: center; text-decoration: none; white-space: normal; color: var(--op-ink); }
+  .du-invite a:hover, .du-invite #rmWhatsApp { color: var(--op-accent); background: var(--op-tint); }
   .du-root .du-ph-btn:hover { border-color: var(--op-accent); color: var(--op-accent); background: var(--op-tint); }
   .du-root .du-ph-btn--danger:hover { border-color: #dc2626; color: #b91c1c; background: rgba(239, 68, 68, 0.08); }
   .du-root .du-code { font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--op-tint); color: var(--op-accent); display: inline-flex; align-items: center; line-height: 1; }
@@ -1021,17 +1052,74 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     }
   }
 
-  document.getElementById('rmShareBtn')?.addEventListener('click', async () => {
-    if (!room) return;
-    const shareUrl = `${location.origin}${location.pathname}?code=${encodeURIComponent(room.code)}`;
-    const btn = document.getElementById('rmShareBtn') as HTMLButtonElement;
+  const invite = document.getElementById('rmInvite') as HTMLDialogElement;
+  const inviteBtn = document.getElementById('rmInviteBtn') as HTMLButtonElement;
+  const copyBtn = document.getElementById('rmShareBtn') as HTMLButtonElement;
+  const inviteLink = document.getElementById('rmInviteLink') as HTMLInputElement;
+  const notice = document.getElementById('rmInviteNotice')!;
+  const nativeBtn = document.getElementById('rmNative') as HTMLButtonElement;
+  const qr = document.getElementById('rmQr') as HTMLCanvasElement;
+  const invitation = 'OnParmak’ta klavye düellosuna katıl!';
+  function joinUrl() {
+    if (!room || !isRemoteRoom || room.status !== 'waiting' || !/^[A-Z0-9]{4,8}$/i.test(room.code)) return '';
+    const url = new URL('/duello/', 'https://onparmak.657.com.tr');
+    url.searchParams.set('code', room.code);
+    return url.href;
+  }
+  function updateInvite() {
+    const url = joinUrl();
+    copyBtn.hidden = inviteBtn.hidden = !url;
+    if (invite.open && url !== inviteLink.value) invite.close();
+    document.getElementById('rmInvitePin')!.hidden = !(room?.pin || room?.hasPin);
+  }
+  async function openInvite() {
+    const url = joinUrl();
+    if (!url) return;
+    inviteLink.value = url;
+    notice.textContent = '';
+    nativeBtn.hidden = typeof navigator.share !== 'function';
+    const targets: Record<string, string> = {
+      rmWhatsApp: 'https://wa.me/?text=' + encodeURIComponent(invitation + ' ' + url),
+      rmTelegram: 'https://t.me/share/url?' + new URLSearchParams({url, text: invitation}),
+      rmX: 'https://twitter.com/intent/tweet?' + new URLSearchParams({url, text: invitation}),
+      rmFacebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url),
+    };
+    for (const [id, href] of Object.entries(targets)) (document.getElementById(id) as HTMLAnchorElement).href = href;
+    qr.hidden = true;
+    invite.showModal();
     try {
-      await navigator.clipboard.writeText(shareUrl);
-      const old = btn.textContent;
-      btn.textContent = '✓ Kopyalandı';
-      window.setTimeout(() => { btn.textContent = old || '🔗 Linki Kopyala'; }, 1800);
+      const { qrcode } = await import('@bwip-js/browser');
+      if (!invite.open || joinUrl() !== url) return;
+      qrcode(qr, {bcid: 'qrcode', text: url, scale: 4, backgroundcolor: 'FFFFFF'});
+      qr.hidden = false;
+    } catch { notice.textContent = 'QR kodu yüklenemedi. Bağlantıyı paylaşabilirsiniz.'; }
+  }
+  inviteBtn.addEventListener('click', openInvite);
+  async function copyInvite() {
+    const url = joinUrl();
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (invite.open) notice.textContent = 'Bağlantı kopyalandı.';
+      else {
+        copyBtn.textContent = 'Kopyalandı';
+        window.setTimeout(() => { copyBtn.textContent = 'Linki kopyala'; }, 1800);
+      }
     } catch {
-      window.prompt('Oda davet bağlantısı:', shareUrl);
+      if (!invite.open) await openInvite();
+      if (!invite.open) return;
+      inviteLink.select();
+      notice.textContent = 'Otomatik kopyalama yapılamadı. Seçili bağlantıyı kopyalayın.';
+    }
+  }
+  copyBtn.addEventListener('click', copyInvite);
+  document.getElementById('rmInviteCopy')!.addEventListener('click', copyInvite);
+  nativeBtn.addEventListener('click', async () => {
+    const url = joinUrl();
+    if (!url) return;
+    try { await navigator.share({ title: 'OnParmak Düello', text: invitation, url }); }
+    catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) notice.textContent = 'Bağlantıyı kopyalayıp gönderebilirsiniz.';
     }
   });
 
@@ -1066,6 +1154,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     if (!room) return;
     document.getElementById('duLobbyView')!.hidden = true;
     document.getElementById('duRoomView')!.hidden = false;
+    updateInvite();
     document.getElementById('rmTitle')!.textContent = room.title;
     document.getElementById('rmCode')!.textContent = room.code;
     document.getElementById('rmPinBadge')!.hidden = !(room.pin || room.hasPin);
@@ -1568,6 +1657,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     }
     isRemoteRoom = false;
     room = null;
+    updateInvite();
     document.getElementById('duRoomView')!.hidden = true;
     document.getElementById('duLobbyView')!.hidden = false;
     refreshRooms();
