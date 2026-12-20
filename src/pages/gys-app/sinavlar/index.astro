@@ -1,29 +1,34 @@
 ---
 import GysIcerik from '../../../components/GysIcerik.astro';
+import digerKurumlar from '../../../data/gys-diger-kurumlar.json';
 import { gysKok, gysSinavlar, gysUrl, sadeAd, sinavYolu } from '../../../lib/gys-yayin';
 
+const prefix = import.meta.env.DEV ? '/gys-app' : '';
 const bakanliklar = (gysKok.cocuklar ?? []).map((b) => ({
   b,
   sinavlar: gysSinavlar.filter((s) => s.yol.some((d) => d.id === b.id)),
 }));
+const yaklasan = digerKurumlar.filter((k) => k.grup === 'guncel');
+const surecte = digerKurumlar.filter((k) => k.grup === 'surecte');
+const arsiv = digerKurumlar.filter((k) => k.grup === 'arsiv');
+const rehberler = digerKurumlar.filter((k) => k.grup === 'rehber');
 
-const title = 'Adalet Bakanlığı 2025 PGM Görevde Yükselme ve Ünvan Değişikliği Sınavları | 657.com.tr | GYS';
-const description = `20.08.2025 Adalet Bakanlığı PGM Görevde Yükselme (10 grup, 80 soru) ve Ünvan Değişikliği (12 grup, 60 soru) kapsamında ${gysSinavlar.length} sınav grubu: konu dağılımları, soru kotaları ve yazdırılabilir mevzuat/süre/ceza belgeleri.`;
+const title = 'Tüm Bakanlık ve Kurumlara Göre GYS, ÜDS ve Kariyer Sınavları | 657.com.tr | GYS';
+const description = `Adalet Bakanlığı PGM (22 sınav) ile SGK, TKGM, MEB-EKYS, DSİ, İçişleri, GSB, Gazi Üni., Uludağ Üni., GİB, MPİ, HMB, Ticaret, Sağlık, CTE, HMGS/İYÖS ve diğer kurum GYS/ÜDS rehberleri.`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Görevde yükselme sınavları',
-    itemListElement: gysSinavlar.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: gysUrl(sinavYolu(s.dugum.id)), name: sadeAd(s.dugum.ad) })),
+    name: 'Görevde yükselme ve kamu sınavları',
+    itemListElement: [
+      ...gysSinavlar.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: gysUrl(sinavYolu(s.dugum.id)), name: sadeAd(s.dugum.ad) })),
+      ...digerKurumlar.map((k, i) => ({ '@type': 'ListItem', position: gysSinavlar.length + i + 1, url: gysUrl(`/sinav/diger-kurumlar/${k.id}/`), name: k.baslik })),
+    ],
   },
 ];
 ---
-<GysIcerik title={title} description={description} path="/sinavlar/" h1="Bakanlık ve ünvana göre sınavlar" giris="Hazırlandığınız sınavı bulun; soru sayısını, süresini, barajını ve derslerini görün, o sınavla çalışmaya başlayın." iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }]} jsonLd={jsonLd}>
-  <div class="gys-sinavlar-ust"><a class="btn btn--quiet btn--kucuk" href={`${import.meta.env.DEV ? '/gys-app' : ''}/sorular/#resmi-kitapciklar`}>Resmî çıkmış sınav kitapçıkları ve cevap anahtarları</a></div>
-  <section class="gys-kart gys-kart__ic" aria-labelledby="ortak-gys-rehber">
-    <h2 id="ortak-gys-rehber">Diğer bakanlıklar</h2>
-    <a href={`${import.meta.env.DEV ? '/gys-app' : ''}/sinav/diger-bakanlik-ortak/`}>Ortak GYS mevzuat rehberi</a>
-  </section>
+<GysIcerik title={title} description={description} path="/sinavlar/" h1="Bakanlık ve ünvana göre sınavlar" giris="Hazırlandığınız sınavı bulun; soru sayısını, süresini, barajını, takvimini ve doğrulanmış ortak derslerini görün, hemen çalışmaya başlayın." iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }]} jsonLd={jsonLd}>
+  <div class="gys-sinavlar-ust"><a class="btn btn--quiet btn--kucuk" href={`${prefix}/sorular/#resmi-kitapciklar`}>Resmî çıkmış sınav kitapçıkları ve cevap anahtarları</a></div>
   {bakanliklar.map(({ b, sinavlar }) => (
     <section class="gys-kart" aria-labelledby={`b-${b.id}`}>
       <h2 class="gys-grup-baslik" id={`b-${b.id}`}>{b.ad} <small>· {sinavlar.length} sınav</small></h2>
@@ -49,16 +54,98 @@ const jsonLd = [
       </ul>
     </section>
   ))}
-  <section class="gys-kart" aria-labelledby="b-kariyer">
-    <h2 class="gys-grup-baslik" id="b-kariyer">Millî Eğitim Bakanlığı <small>kariyer rehberi</small></h2>
+
+  <section class="gys-kart" aria-labelledby="b-yaklasan">
+    <h2 class="gys-grup-baslik" id="b-yaklasan">Yaklaşan ve güncel kurum sınavları (2027) <small>· {yaklasan.length} sınav</small></h2>
+    <ul class="gys-dizin">
+      {yaklasan.map((k) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}/sinav/diger-kurumlar/${k.id}/`}>{k.baslik}</a>
+            <small>{k.sinavTarihi} · {k.durum}</small>
+          </span>
+          <span class="gys-dizin__sag">
+            <span class="gys-sayac">{k.ortakKonular.length} ortak konu</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gys-kart" aria-labelledby="b-surecte">
+    <h2 class="gys-grup-baslik" id="b-surecte">Sözlü, sonuç ve eğitim aşamasındaki sınavlar (2026) <small>· {surecte.length} sınav</small></h2>
+    <ul class="gys-dizin">
+      {surecte.map((k) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}/sinav/diger-kurumlar/${k.id}/`}>{k.baslik}</a>
+            <small>{k.sinavTarihi} · {k.durum}</small>
+          </span>
+          <span class="gys-dizin__sag">
+            <span class="gys-sayac">{k.ortakKonular.length} ortak konu</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gys-kart" aria-labelledby="b-rehberler">
+    <h2 class="gys-grup-baslik" id="b-rehberler">Kariyer, ortak mevzuat ve faz rehberleri <small>· {rehberler.length + 4} rehber</small></h2>
     <ul class="gys-dizin">
       <li>
         <span class="gys-dizin__no" aria-hidden="true">›</span>
         <span class="gys-dizin__ad">
-          <a href={`${import.meta.env.DEV ? "/gys-app" : ""}/sinav/ogretmenlik-kariyer-basamaklari/`}>Uzman öğretmenlik ve başöğretmenlik</a>
+          <a href={`${prefix}/sinav/diger-bakanlik-ortak/`}>Diğer bakanlıklar ortak GYS mevzuat rehberi</a>
+          <small>Tarım, ÇŞİDB, Aile ve diğer kamu kurumları için ortak mevzuat kaynakları</small>
+        </span>
+      </li>
+      <li>
+        <span class="gys-dizin__no" aria-hidden="true">›</span>
+        <span class="gys-dizin__ad">
+          <a href={`${prefix}/sinav/saglik-gys-unvan/`}>Sağlık Bakanlığı GYS ve Ünvan Değişikliği rehberi</a>
+          <small>YHGM geçmiş dönem özeti ve doğrulanmış ortak mevzuat başlıkları</small>
+        </span>
+      </li>
+      <li>
+        <span class="gys-dizin__no" aria-hidden="true">›</span>
+        <span class="gys-dizin__ad">
+          <a href={`${prefix}/sinav/meb-sube-sef/`}>MEB taşra şube müdürlüğü ve şef GYS rehberi</a>
+          <small>2026 geçmiş dönem (450 kadro, 60 yazılı soru) ve ortak mevzuat başlıkları</small>
+        </span>
+      </li>
+      <li>
+        <span class="gys-dizin__no" aria-hidden="true">›</span>
+        <span class="gys-dizin__ad">
+          <a href={`${prefix}/sinav/ogretmenlik-kariyer-basamaklari/`}>Uzman öğretmenlik ve başöğretmenlik</a>
           <small>Yazılı sınav yoktur; şartlar, 80 ders saatlik ÖBA eğitimi, dönem takvimi ve uygunluk hesabı</small>
         </span>
       </li>
+      {rehberler.map((k) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}/sinav/diger-kurumlar/${k.id}/`}>{k.baslik}</a>
+            <small>{k.sinavTarihi} · {k.durum}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gys-kart" aria-labelledby="b-arsiv">
+    <h2 class="gys-grup-baslik" id="b-arsiv">Tamamlanmış dönem arşivleri <small>· {arsiv.length} kayıt</small></h2>
+    <ul class="gys-dizin">
+      {arsiv.map((k) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}/sinav/diger-kurumlar/${k.id}/`}>{k.baslik}</a>
+            <small>{k.sinavTarihi} · {k.durum}</small>
+          </span>
+        </li>
+      ))}
     </ul>
   </section>
 </GysIcerik>

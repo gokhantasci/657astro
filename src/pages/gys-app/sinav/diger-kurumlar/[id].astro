@@ -1,0 +1,111 @@
+---
+import GysIcerik from '../../../../components/GysIcerik.astro';
+import kurumlar from '../../../../data/gys-diger-kurumlar.json';
+import { gysKonular, konuYolu } from '../../../../lib/gys-yayin';
+
+export function getStaticPaths() {
+  return kurumlar.map((k) => ({ params: { id: k.id }, props: { kurum: k } }));
+}
+
+const { kurum } = Astro.props;
+const prefix = import.meta.env.DEV ? '/gys-app' : '';
+const path = `/sinav/diger-kurumlar/${kurum.id}/`;
+const konular = kurum.ortakKonular
+  .map((id: string) => gysKonular.find((k) => k.id === id))
+  .filter(Boolean);
+
+const title = `${kurum.baslik} | 657.com.tr | GYS`;
+const description = `${kurum.kurum} — ${kurum.durum}. ${kurum.ozet}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: kurum.baslik,
+    inLanguage: 'tr',
+    isAccessibleForFree: true,
+    about: kurum.kurum,
+    citation: kurum.kaynaklar.map((x: { url: string }) => x.url).filter((u: string) => u.startsWith('http')),
+  },
+];
+---
+<GysIcerik
+  title={title}
+  description={description}
+  path={path}
+  h1={kurum.baslik}
+  giris={kurum.ozet}
+  iz={[
+    { ad: 'Sınavlar', yol: '/sinavlar/' },
+    { ad: kurum.kurum, yol: path },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="gys-basla dk-ozet" aria-label="Sınav durumu">
+    <div>
+      <p><span class={`dk-rozet dk-rozet--${kurum.durumKod}`}>{kurum.durum}</span></p>
+      <p><b>Kurum:</b> {kurum.kurum}</p>
+      <p><b>Tarih / dönem:</b> {kurum.sinavTarihi}</p>
+      <p class="gys-ipucu">{kurum.not}</p>
+    </div>
+    <div class="gys-basla__eylem">
+      <a class="btn gys-btn-buyuk" href="#dk-ortak">Ortak konuları çalış</a>
+      <a class="btn btn--quiet" href={`${prefix}/sinavlar/`}>Tüm sınavlar</a>
+    </div>
+  </section>
+
+  <section class="gys-kagit" aria-labelledby="dk-detay">
+    <h2 id="dk-detay">Doğrulanmış kapsam ve takvim bilgileri</h2>
+    <dl class="dk-liste">
+      {kurum.ayrintilar.map((a: { etiket: string; deger: string }) => (
+        <div>
+          <dt>{a.etiket}</dt>
+          <dd>{a.deger}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="gys-kart" id="dk-ortak" aria-labelledby="dk-ortak-baslik">
+    <h2 class="gys-grup-baslik" id="dk-ortak-baslik">Çalışılabilir doğrulanmış ortak konular <small>· {konular.length} başlık</small></h2>
+    <p class="gys-ipucu dk-pad">Kuruma özgü özel mevzuat dışındaki ortak başlıklar mevcut doğrulanmış 657.com.tr soru ve mevzuat havuzundan doğrudan çalışılabilir.</p>
+    <ul class="gys-dizin">
+      {konular.map((k: any) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}${konuYolu(k.id)}`}>{k.ad}</a>
+            <small>{k.aciklama || 'Mevzuat özeti ve doğrulanmış çalışma soruları'}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gys-kart gys-kart__ic" aria-labelledby="dk-kaynaklar">
+    <h2 id="dk-kaynaklar">Resmî kaynaklar ve bağlantılar</h2>
+    <ul>
+      {kurum.kaynaklar.map((x: { ad: string; url: string }) => (
+        <li>
+          <a href={x.url.startsWith('/') ? `${prefix}${x.url}` : x.url} {...(x.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{x.ad}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="gys-ipucu">Bu rehber ücretsizdir. Kuruma özgü yeni ilan veya kılavuz yayımlandığında kapsam güncellenir; fark görürseniz <a href="https://657.com.tr/iletisim/">bize bildirin</a>.</p>
+  </section>
+</GysIcerik>
+
+<style>
+  .dk-rozet { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--color-surface-2, #eef1f5); color: var(--color-text, #1a1f29); }
+  .dk-rozet--yaklasan { background: #e6f4ea; color: #137333; }
+  .dk-rozet--surecte { background: #e8f0fe; color: #1967d2; }
+  .dk-rozet--arsiv { background: #f1f3f4; color: #5f6368; }
+  .dk-rozet--rehber { background: #fef7e0; color: #b06000; }
+  .dk-liste { display: grid; gap: .6rem; margin: 0; }
+  .dk-liste div { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: .25rem 1rem; padding: .5rem 0; border-bottom: 1px solid var(--cizgi, var(--color-border)); }
+  .dk-liste dt { font-weight: 700; color: var(--color-muted, #4b5563); }
+  .dk-liste dd { margin: 0; }
+  .dk-pad { padding: 0 1.1rem .5rem; }
+  @media (max-width: 40rem) {
+    .dk-liste div { grid-template-columns: 1fr; }
+  }
+</style>

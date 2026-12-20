@@ -1,0 +1,58 @@
+---
+import GysIcerik from '../../../../components/GysIcerik.astro';
+import { gysKonular, konuYolu } from '../../../../lib/gys-yayin';
+
+const prefix = import.meta.env.DEV ? '/gys-app' : '';
+const path = '/sinav/meb-sube-sef/';
+const konuIdleri = [
+  '2709-anayasa',
+  '657-dmk',
+  '5018-kmykk',
+  '4734-4735-6245-mali',
+  '5442-il-idaresi',
+  '4982-bilgi-edinme',
+  '3071-dilekce-hakki',
+  'resmi-yazisma-yonetmeligi',
+  'etik-davranis-ilkeleri',
+  'turkce-dil-bilgisi',
+  'ataturk-inkilap-ulusal-guvenlik',
+  'halkla-iliskiler',
+];
+const konular = konuIdleri.map((id) => gysKonular.find((k) => k.id === id)).filter(Boolean);
+const title = 'MEB Taşra Şube Müdürlüğü ve Şef GYS Rehberi | 657.com.tr | GYS';
+const description = 'MEB taşra teşkilatı şube müdürlüğü (2026, 450 kadro, 60 yazılı soru geçmiş dönem) ve şef görevde yükselme ortak mevzuat rehberi.';
+---
+<GysIcerik
+  title={title}
+  description={description}
+  path={path}
+  h1="MEB Taşra Şube Müdürlüğü ve Şef GYS Rehberi"
+  giris="Millî Eğitim Bakanlığı taşra teşkilatı şube müdürlüğü (450 kadro, 60 yazılı soru — 2026 geçmiş dönem) ve ortak kamu mevzuatı çalışma rehberi."
+  iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }, { ad: 'MEB Taşra Şube Müdürlüğü / Şef', yol: path }]}
+>
+  <section class="gys-kart gys-kart__ic" aria-labelledby="meb-durum">
+    <h2 id="meb-durum">Dönem ve ayrım notu (Faz 6)</h2>
+    <p>2026 MEB taşra şube müdürlüğü görevde yükselme sürecinde 450 kadro ve 60 yazılı soru yer almıştır (resmî kılavuz F.1). Bu kayıt geçmiş dönem olarak etiketlenmiştir; güncel sözlü ve atama duyurularını MEB Personel Genel Müdürlüğünden izleyebilirsiniz.</p>
+    <p>Okul yöneticisi görevlendirmesi (MEB-EKYS 2027) ve öğretmenlik kariyer basamakları (uzman/başöğretmenlik) bu sayfadan ayrı süreçlerdir.</p>
+    <ul>
+      <li><a href={`${prefix}/sinav/diger-kurumlar/meb-ekys-2027/`}>MEB-EKYS 2027 (21 Şubat 2027) rehberi</a></li>
+      <li><a href={`${prefix}/sinav/ogretmenlik-kariyer-basamaklari/`}>Uzman öğretmenlik ve başöğretmenlik rehberi</a></li>
+      <li><a href="https://personel.meb.gov.tr/" target="_blank" rel="noopener">MEB Personel Genel Müdürlüğü</a></li>
+    </ul>
+  </section>
+
+  <section class="gys-kart" aria-labelledby="meb-ortak">
+    <h2 class="gys-grup-baslik" id="meb-ortak">Doğrulanmış ortak mevzuat konuları <small>· {konular.length} başlık</small></h2>
+    <ul class="gys-dizin">
+      {konular.map((k: any) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}${konuYolu(k.id)}`}>{k.ad}</a>
+            <small>{k.aciklama || 'Mevzuat özeti ve doğrulanmış çalışma soruları'}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</GysIcerik>

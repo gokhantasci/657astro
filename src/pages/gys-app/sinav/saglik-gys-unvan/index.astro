@@ -1,0 +1,55 @@
+---
+import GysIcerik from '../../../../components/GysIcerik.astro';
+import { gysKonular, konuYolu } from '../../../../lib/gys-yayin';
+
+const prefix = import.meta.env.DEV ? '/gys-app' : '';
+const path = '/sinav/saglik-gys-unvan/';
+const konuIdleri = [
+  '2709-anayasa',
+  '657-dmk',
+  '5018-kmykk',
+  '4734-4735-6245-mali',
+  '4982-bilgi-edinme',
+  '3071-dilekce-hakki',
+  'resmi-yazisma-yonetmeligi',
+  'etik-davranis-ilkeleri',
+  'turkce-dil-bilgisi',
+  'ataturk-inkilap-ulusal-guvenlik',
+];
+const konular = konuIdleri.map((id) => gysKonular.find((k) => k.id === id)).filter(Boolean);
+const title = 'Sağlık Bakanlığı GYS ve Ünvan Değişikliği Rehberi | 657.com.tr | GYS';
+const description = 'Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü (YHGM) GYS/ÜDS geçmiş dönem özeti ve doğrulanmış ortak mevzuat çalışma bağlantıları.';
+---
+<GysIcerik
+  title={title}
+  description={description}
+  path={path}
+  h1="Sağlık Bakanlığı GYS ve Ünvan Değişikliği"
+  giris="Sağlık Bakanlığı YHGM görevde yükselme ve unvan değişikliği süreçleri için arşiv özeti ve tüm kamu kurumlarında ortak olan doğrulanmış mevzuat başlıkları."
+  iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }, { ad: 'Sağlık Bakanlığı GYS/ÜDS', yol: path }]}
+>
+  <section class="gys-kart gys-kart__ic" aria-labelledby="sg-durum">
+    <h2 id="sg-durum">Güncel kapsam ve dönem notu</h2>
+    <p>Sağlık Bakanlığı 2025 yılı GYS kapsamında Memur ve VHKİ kadroları ile ayrı ÜDS dalları yer almıştır; Aralık 2026 dönemindeki Avukat sözlü süreci önceki yazılı sınavın devamıdır, yeni genel başvuru ilanı değildir.</p>
+    <p>Adalet Bakanlığına özgü mevzuat bu sayfaya taşınmaz. Kuruma özgü sağlık mevzuatı dışındaki ortak kamu mevzuatı başlıklarını aşağıdan çalışabilirsiniz.</p>
+    <ul>
+      <li><a href="https://yhgm.saglik.gov.tr/" target="_blank" rel="noopener">Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü (YHGM)</a></li>
+      <li><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=9912647&MevzuatTertip=5&MevzuatTur=21" target="_blank" rel="noopener">Kamu Kurum ve Kuruluşlarında Görevde Yükselme Genel Yönetmeliği</a></li>
+    </ul>
+  </section>
+
+  <section class="gys-kart" aria-labelledby="sg-ortak">
+    <h2 class="gys-grup-baslik" id="sg-ortak">Doğrulanmış ortak mevzuat konuları <small>· {konular.length} başlık</small></h2>
+    <ul class="gys-dizin">
+      {konular.map((k: any) => (
+        <li>
+          <span class="gys-dizin__no" aria-hidden="true">›</span>
+          <span class="gys-dizin__ad">
+            <a href={`${prefix}${konuYolu(k.id)}`}>{k.ad}</a>
+            <small>{k.aciklama || 'Mevzuat özeti ve doğrulanmış çalışma soruları'}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</GysIcerik>
