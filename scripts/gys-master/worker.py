@@ -1,6 +1,6 @@
 from pipeline import *
-from followup import audit_next
-import traceback
+from followup import audit_next, reviewable
+from checks import scan
 RULES=['104/B','104/F','105/5','108/E','108/G','103/1','102/1','99/1','101/1','21/1','22/1','23/1','26/1','27/1','28/1','29/1','30/1','31/1','94/1','94/2','97/1']
 def inputs(c):
     evidence()
@@ -38,6 +38,7 @@ def reserve(c,files):
             if not key or c.execute('select 1 from jobs where rule=? or id=?',(rule,key)).fetchone():continue
             if c.execute("select count(*) from jobs where ts>unixepoch()-86400").fetchone()[0]>=2:break
             if c.execute("select 1 from jobs where ts>unixepoch()-1800").fetchone():break
+            if rule=='97/1':continue  # opening sentence is split from its conditions
             text=paragraph(rule)
             if len(text)<45 or 'mülga' in text.lower():continue
             job=claim(c,key,'local-gys-worker')
@@ -53,8 +54,9 @@ def complete(d):
         and isinstance(d.get('wrong'),list) and len(d['wrong'])==4
         and all(isinstance(x,str) and len(norm(x))>2 for x in [d.get('correct')]+d['wrong'])
         and valid_choices([d['correct']],d['wrong']))
-def tick(c):
+def tick(c,*,allow_generation=False):
     if (OUT/'PAUSE').exists():return
+    if not allow_generation:return
     try:files=inputs(c)
     except RuntimeError as e:
         if str(e)!='bank drift':raise
@@ -63,12 +65,21 @@ def tick(c):
         files=inputs(c)
     from coverage import batch_local
     batch_local(c)
-    audit_next(c)
     for key, in c.execute("select id from candidate where owner='local-gys-worker' and lease<=unixepoch()").fetchall():
         j=claim(c,key,'local-gys-worker')
         if j:checkpoint(c,j,'INTERRUPTED','Check last receipt before retry','HOLD')
+    if reviewable(c):
+        audit_next(c)
+        return
+    if not due(c):return
+    available=json.loads(subprocess.check_output(['node',str(P(__file__).with_name('generate.mjs')),'--check-only'],
+        cwd=ROOT,timeout=45,stderr=subprocess.DEVNULL))
+    if available.get('status')!='CONNECTED':
+        raise ProviderUnavailable()
     plan=reserve(c,files)
-    if not plan:return
+    if not plan:
+        c.execute("insert or replace into meta(k,v) values('providerRetryAt',?)",(str(int(time.time())+1800),))
+        return
     job,rule,text=plan
     try:
         q=dict(reference=rule,category='657:temel',url=law['mevzuatUrl'],snapshot=law['surum'],active=False,confidence=None)
@@ -76,7 +87,9 @@ def tick(c):
         checkpoint(c,job,'PUBLIC_RULE',q)
         # Only the hash-pinned public provision crosses the provider boundary.
         raw=subprocess.check_output(['node',str(P(__file__).with_name('generate.mjs'))],input=(rule+' '+text).encode(),timeout=200,cwd=ROOT,stderr=subprocess.DEVNULL)
-        result=json.loads(raw);d=result.pop('data')
+        result=json.loads(raw)
+        if result.get('status')!='PASSED':raise ProviderUnavailable()
+        d=result.pop('data')
         if not complete(d):
             checkpoint(c,job,'INCOMPLETE_CHOICES',result,'REVISION')
             return
@@ -89,21 +102,65 @@ def tick(c):
                 if 2*len(other&ws)>=.86*(len(other)+len(ws)):matches.append(a['id'])
         q['bankMatches']=matches
         q['archiveExact']=bool(c.execute('select 1 from candidate where id=?',(sha(stem),)).fetchone())
-        checkpoint(c,job,'DRAFT_PENDING_INDEPENDENT_REVIEW',q,'HOLD')
+        suspect=matches or q['archiveExact']
+        checkpoint(c,job,'DUPLICATE_CHECK' if suspect else 'DRAFT_PENDING_INDEPENDENT_REVIEW',q,'HOLD')
     except Exception as e:
         checkpoint(c,job,'FAILED',type(e).__name__,'HOLD')
-        (OUT/'PAUSE').write_text('Provider or validation failure. Inspect local log.','utf8')
+        # A failed provider must not stop local checks or the independent review queue.
         raise
-if __name__=='__main__':
+class ProviderUnavailable(RuntimeError):pass
+
+def due(c):
+    if reviewable(c):return True
+    if c.execute("select 1 from candidate where owner='local-gys-worker' and lease<=unixepoch()").fetchone():return True
+    if c.execute("select 1 from jobs where ts>unixepoch()-1800").fetchone():return False
+    backoff=c.execute("select v from meta where k='providerRetryAt'").fetchone()
+    if backoff and int(backoff[0])>time.time():return False
+    return c.execute("select count(*) from jobs where ts>unixepoch()-86400").fetchone()[0]<2
+
+def run(*,allow_generation=False):
     c=db();setup(c)
     from progress import summary,publish
     error=None
-    try:tick(c)
+    panel={}
+    try:
+        if not (OUT/'PAUSE').exists():
+            scan(c)
+            if allow_generation and due(c):
+                try:tick(c,allow_generation=True)
+                except (ProviderUnavailable,subprocess.SubprocessError):
+                    c.execute("insert or replace into meta(k,v) values('providerRetryAt',?)",(str(int(time.time())+1800),))
+                    raise
+            # Refresh an existing read-only panel snapshot without blocking local checks on an outage.
+            queue=OUT/'queues.json'
+            if queue.exists():
+                from queues import refresh
+                attempt=OUT/'queues-last-attempt'
+                if not attempt.exists() or time.time()-attempt.stat().st_mtime>=900:
+                    attempt.touch()
+                    try:
+                        refresh()
+                        attempt.write_text('ok','utf8')
+                    except Exception as e:
+                        attempt.write_text(type(e).__name__,'utf8')
+                panel=dict(ageSeconds=int(time.time()-queue.stat().st_mtime),
+                    lastAttempt=attempt.read_text('utf8') if attempt.exists() else 'unknown')
     except Exception as e:
         error=type(e).__name__+(' drift' if 'drift' in str(e) else '')
         raise
     finally:
         result=summary(c,error)
-        (OUT/'worker.json').write_text(json.dumps(result,ensure_ascii=False),'utf8')
-        publish(c,result)
+        result['mode']='production' if allow_generation else 'checks-only'
+        result['panel']=panel
+        if not allow_generation:result['next']='generation disabled'
+        tmp=OUT/('worker-'+str(os.getpid())+'.tmp')
+        tmp.write_text(json.dumps(result,ensure_ascii=False),'utf8')
+        tmp.replace(OUT/'worker.json')
+        if allow_generation:publish(c,result)
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--allow-generation',action='store_true')
+    run(allow_generation=parser.parse_args().allow_generation)
 

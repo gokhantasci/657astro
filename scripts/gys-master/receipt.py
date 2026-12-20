@@ -2,6 +2,15 @@
 from worker import *
 from progress import stamp
 
+def reviewed_draft(c,row,review):
+    rev=review.get('draftRevision',row['rev']-1)
+    if type(rev)!=int or not 0<rev<row['rev']:raise ValueError('invalid draft revision')
+    src=c.execute("select rev,payload from audit where id=? and rev<? and stage='DRAFT_PENDING_INDEPENDENT_REVIEW' order by rev desc limit 1",
+        (row['id'],row['rev'])).fetchone()
+    if not src or src[0]!=rev or ('draftHash' in review and review['draftHash']!=sha(src[1])):
+        raise ValueError('draft mismatch')
+    return src[1]
+
 def receipt(c):
     files=inputs(c)
     pulse=c.execute('select comment,receipt from pulse order by slot desc limit 1').fetchone()
@@ -19,8 +28,7 @@ def receipt(c):
             result=q['review'];correct=q['correct'];draft=q['question']
         else:
             result=q;correct=q['correctIndex']
-            draft=c.execute("select payload from audit where id=? and rev=? and stage='DRAFT_PENDING_INDEPENDENT_REVIEW'",(row['id'],row['rev']-1)).fetchone()[0]
-            if 'draftHash' in q and q['draftHash']!=sha(draft):raise ValueError('draft mismatch')
+            draft=reviewed_draft(c,row,q)
         cases.append(dict(id=row['id'],revision=row['rev'],time=stamp(row['ts']),stage=row['stage'],
             currentState=row['status'],currentTarget=row['match'],draftSHA256=sha(draft),
             score=result['score'],rubric=result['rubric'],answerMatch=result['answer']==correct,

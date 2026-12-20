@@ -7,7 +7,15 @@ pilot=P(__file__).with_name('pilot.json')
 batch=json.loads(pilot.read_text('utf8'))
 def paragraph(key):
     art,i=key.split('/')
-    return sections[art][int(i) if i.isdigit() else ord(i)-64]
+    if not i.isdigit():
+        part=sections[art][ord(i)-64]
+        if not part.startswith(i+')'):raise ValueError('clause drift')
+        return part
+    # In this pinned snapshot some articles include the first paragraph on the heading line.
+    if art in {'23','27','29','30','94','103'}:
+        part=sections[art][int(i)-1]
+        return part.split(' – ',1)[1] if i=='1' else part
+    return sections[art][int(i)]
 def draft(row):
     ref,rule,stem,*tail=row
     options=tail[:-1]
@@ -24,7 +32,7 @@ def review():
     with tempfile.TemporaryDirectory() as d:
         auth=json.loads(subprocess.check_output([cli,'auth','status'],cwd=d))
         if auth.get('subscriptionType')!='pro' or auth.get('authMethod')!='claude.ai':raise RuntimeError('subscription only')
-        r=subprocess.run([cli,'-p','--model','opus','--tools','','--no-session-persistence','--output-format','json','--setting-sources',''],input=prompt,encoding='utf8',capture_output=True,cwd=d,timeout=300)
+        r=subprocess.run([cli,'-p','--model','opus','--tools=','--no-session-persistence','--output-format','json','--setting-sources='],input=prompt,encoding='utf8',capture_output=True,cwd=d,timeout=300)
         if r.returncode:raise RuntimeError(r.stderr[:180] or r.stdout[:120])
         r=json.loads(r.stdout)
         if r.get('is_error'):raise RuntimeError('CLI failed')

@@ -28,13 +28,24 @@ def summary(c,error=None):
           from jobs join candidate a using(id) join audit h using(id) where h.rev=a.rev order by rule""")],
         leases=[list(r) for r in c.execute("select owner,lease from candidate where owner is not null")])
     cutoff=one('select case when count(*)>=2 then min(ts)+86400 end from jobs where ts>unixepoch()-86400')
-    stats['next']=stamp(cutoff) if cutoff else 'next eligible tick'
+    gap=one('select max(ts)+1800 from jobs where ts>unixepoch()-1800')
+    retry=one("select cast(v as integer) from meta where k='providerRetryAt'")
+    wait=max(cutoff or 0,gap or 0,retry if retry and retry>time.time() else 0)
+    stats['next']='PAUSED' if stats['paused'] else stamp(wait) if wait else 'quota available'
+    if one("select count(*) from sqlite_master where name='bank_check'"):
+        from checks import counts
+        stats['checks']=counts(c)
     return stats
+def changed(previous,s):
+    return any(previous.get(k)!=s.get(k) for k in
+        ('error','paused','snapshot','states','last','jobs','categorized','reviewEvents','errors'))
 def publish(c,s):
     # Never transmit paths, original questions or provider responses.
     c.execute('create table if not exists pulse(slot integer primary key,comment text,receipt text)')
     slot=int(time.time())//1800
     if c.execute('select 1 from pulse where slot=?',(slot,)).fetchone():return
+    last=c.execute('select receipt from pulse order by slot desc limit 1').fetchone()
+    if last and not changed(json.loads(last[0]),s):return
     token=json.loads((ROOT.parent/'.secrets/denetim-merkezi-credentials.json').read_text('utf-8-sig'))['agents']['dev657']['apiKey']
     def call(path='',body=None):
         req=urllib.request.Request(LINK+path,data=json.dumps(body).encode() if body else None,
@@ -49,7 +60,7 @@ def publish(c,s):
       f"Revize {s['revised']}, bağımsız inceleme {s['reviewed']} aday / {s['reviewEvents']} işlem. "
       f"Durum {s['states']}, parse hatası {s['errors']}, tur hatası {s['error']}, duraklatma {s['paused']}. "
       f"Ek partiler {s['jobs']}. Son aday {s['last']}. Aktif lease {len(s['leases'])}. Kota açılışı {s['next']}. "
-      f"API denetim sayıları hariç. Aktif bankaya yazım yok. SHA-256 {receipt}")
+      f"Yerel yapısal kontrol {s.get('checks',{})}. Dot onayı ve aktif bankaya yazım yok. SHA-256 {receipt}")
     old=next((x for x in f['comments'] if x['body'].startswith(tag)),None)
     result=old or call('/comments',{'body':text})['comment']
     c.execute('insert or ignore into pulse values(?,?,?)',(slot,result['id'],json.dumps(s,sort_keys=True)))
