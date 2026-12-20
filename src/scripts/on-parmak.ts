@@ -1063,12 +1063,20 @@ if (root) {
             const oran =
               k.tekrarToplam > 0 ? Math.round((k.tekrarDogru / k.tekrarToplam) * 100) : 0;
             const benzer = benzerKelimeleriBul(k.kelime, sozluk, 0.6, 5);
+            const metin = (deger: string) =>
+              deger.replace(/[&<>]/g, (isaret) =>
+                isaret === '&' ? '&amp;' : isaret === '<' ? '&lt;' : '&gt;',
+              );
             return `<div class="op-hk-kart">
-              <div class="op-hk-kart__ust">
-                <strong>${k.kelime}</strong>
-                <span class="op-hk-oran"><span>${k.hataSayisi} hata</span><span>Tekrar: ${k.tekrarDogru}/${k.tekrarToplam} (%${oran})</span></span>
+              <strong class="op-hk-kelime">${metin(k.kelime)}</strong>
+              <div class="op-hk-oran">
+                <span>${k.hataSayisi} hata</span>
+                <span>Tekrar: ${k.tekrarToplam > 0 ? `${k.tekrarDogru}/${k.tekrarToplam} (%${oran})` : 'henüz yok'}</span>
               </div>
-              <div class="op-hk-benzer">Benzer (≥%60): ${benzer.length ? benzer.join(', ') : 'ekleniyor'}</div>
+              <div class="op-hk-benzer">
+                <span>Benzer kelimeler (≥ %60)</span>
+                ${benzer.length ? `<ul>${benzer.map((kelime) => `<li>${metin(kelime)}</li>`).join('')}</ul>` : '<span>Henüz öneri yok.</span>'}
+              </div>
             </div>`;
           })
           .join('')}</div>
