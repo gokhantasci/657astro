@@ -17,4 +17,6 @@ Mevcut 657-GYS-K882-Passive görevinin tetik aralığı bir dakika. Çakışan t
 
 ## Devir
 
+23.21 TSİ güncellemesi. 23.13–23.19 arası görev, kota bekleme satırı henüz yokken durum dosyasını yazamadı. Sağlık kontrolü WORKER_STALE üretti. Yerel denetim ilerlemesi SQLite içinde korunmuştu. Eksik satır artık bekleme olmadığı anlamına geliyor. Gerçek durum dosyasına iki kez yazma ve boş kota kaydı testleriyle 34/34 test geçti. 23.20.13 ve 23.21.13 otomatik turları 0 çıkış kodu verdi. Kontrol toplamları 3.600 ve 3.720, üretim kayıt sayısı iki turda da dört, kip checks-only, panel okuması başarılı. 3.720 kontrolün 3.212'si yerelde etkin, 260 tanesi inceleme işaretli. Sağlık alarmı kalmadı.
+
 Kuyruk 15 dakikalık aralıkla yenilenir. Bağımsız denetçi yalnız FIXED kartı yeniden okuyup kanıtı sınadıktan sonra karar verir. Kart sahipliği, içerik onayı ve yayın ayrı kalır. İşçi geri alınacaksa önce Windows görevini devre dışı bırakın. Önceki görev tanımı K1099-schedule-before.xml ve sicil yedeği K1099-before.sqlite yerel sicil dizininde tutuluyor. Eski sürümde otomatik üretim varsayılan olduğu için görev yeniden etkinleştirilmeden önce kapsam kontrol edilir.

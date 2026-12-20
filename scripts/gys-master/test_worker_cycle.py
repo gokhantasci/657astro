@@ -11,6 +11,7 @@ class Cycle(TestCase):
         s=ExitStack()
         self.addCleanup(s.close)
         root=Path(s.enter_context(tempfile.TemporaryDirectory()))
+        self.root=root
         self.c=sqlite3.connect(':memory:',isolation_level=None)
         s.callback(self.c.close)
         self.c.row_factory=sqlite3.Row
@@ -65,3 +66,22 @@ class Cycle(TestCase):
         self.output.return_value=b'{"status":"PROVIDER_UNAVAILABLE"}'
         with self.assertRaises(ProviderUnavailable):tick(self.c,allow_generation=True)
         self.assertEqual(tuple(self.c.execute("select status,checkpoint,owner from candidate").fetchone()),('HOLD','INTERRUPTED',None))
+    def test_real_status_file_twice_without_provider_or_network(self):
+        from worker import run
+        from checks import scan
+        self.c.executescript("""alter table candidate add column topic;
+            alter table candidate add column match;
+            create table trace(id,answer_hash);create table errors(id);
+            insert into meta values('sig','empty-bank');""")
+        (self.root/'gys-sorular-fixture.json').write_text(json.dumps([dict(id='a'),dict(id='b')]))
+        with patch('worker.db',return_value=self.c),patch('progress.OUT',self.root),patch('progress.publish') as publish,patch(
+                'worker.scan',side_effect=lambda c:scan(c,self.root,limit=1)):
+            for i in (1,2):
+                run()
+                state=json.loads((self.root/'worker.json').read_text('utf8'))
+                self.assertEqual(state['checks']['checked'],i)
+                self.assertEqual(state['mode'],'checks-only')
+                self.assertIsNone(state['error'])
+                self.assertEqual(state['next'],'generation disabled')
+            self.output.assert_not_called()
+            publish.assert_not_called()

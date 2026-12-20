@@ -4,6 +4,10 @@ import time,datetime,urllib.request
 LINK='https://denetim.657.com.tr/api/v1/findings/fnd_e9a5a917d2523898d9c21914'
 def stamp(ts):
     return datetime.datetime.fromtimestamp(ts,datetime.timezone.utc).isoformat()
+def retry_at(c):
+    row=c.execute("select v from meta where k='providerRetryAt'").fetchone()
+    return int(row[0]) if row else 0
+
 def summary(c,error=None):
     one=lambda s:c.execute(s).fetchone()[0]
     has=one("select count(*) from sqlite_master where name='local_subject'")
@@ -29,7 +33,7 @@ def summary(c,error=None):
         leases=[list(r) for r in c.execute("select owner,lease from candidate where owner is not null")])
     cutoff=one('select case when count(*)>=2 then min(ts)+86400 end from jobs where ts>unixepoch()-86400')
     gap=one('select max(ts)+1800 from jobs where ts>unixepoch()-1800')
-    retry=one("select cast(v as integer) from meta where k='providerRetryAt'")
+    retry=retry_at(c)
     wait=max(cutoff or 0,gap or 0,retry if retry and retry>time.time() else 0)
     stats['next']='PAUSED' if stats['paused'] else stamp(wait) if wait else 'quota available'
     if one("select count(*) from sqlite_master where name='bank_check'"):

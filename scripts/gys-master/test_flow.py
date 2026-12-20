@@ -87,3 +87,9 @@ class Flow(unittest.TestCase):
             inputs.assert_not_called()
             audit.assert_not_called()
             reserve.assert_not_called()
+    def test_new_registry_no_retry_timestamp(self):
+        from progress import retry_at
+        self.c.execute("create table meta(k text primary key,v text)")
+        self.assertEqual(retry_at(self.c),0)
+        self.c.execute("insert into meta values('providerRetryAt','12345')")
+        self.assertEqual(retry_at(self.c),12345)

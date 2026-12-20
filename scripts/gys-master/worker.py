@@ -114,8 +114,8 @@ def due(c):
     if reviewable(c):return True
     if c.execute("select 1 from candidate where owner='local-gys-worker' and lease<=unixepoch()").fetchone():return True
     if c.execute("select 1 from jobs where ts>unixepoch()-1800").fetchone():return False
-    backoff=c.execute("select v from meta where k='providerRetryAt'").fetchone()
-    if backoff and int(backoff[0])>time.time():return False
+    from progress import retry_at
+    if retry_at(c)>time.time():return False
     return c.execute("select count(*) from jobs where ts>unixepoch()-86400").fetchone()[0]<2
 
 def run(*,allow_generation=False):
