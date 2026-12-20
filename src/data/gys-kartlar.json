@@ -2072,7 +2072,7 @@
     "acilim": "Hâkim ve savcıların makam odalarında ve duruşma salonlarında dizüstü bilgisayar kullanılır, masaüstü bilgisayar veya monitör konulmaz. Dizüstü bilgisayar haftada en az bir defa tam şarj edilir. Adalet etki alanı ve UYAP portalı giriş şifresi hiçbir şekilde başkalarına verilmez; sorumluluk kullanıcıya aittir. Masaüstü bilgisayar ve monitörler en az haftada bir defa temizlenir.",
     "sinir": "Lisanssız program yüklenmez, oyun gibi hizmetle ilgisi olmayan programlar kurulmaz ve arızalara kişisel müdahale yapılmaz, teknik personele bildirilir. Dizüstü bilgisayarlar emeklilik, istifa veya kurum değiştirmede tutanakla iade edilir.",
     "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/123.pdf",
-    "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
+    "mevzuatUrl": "https://rayp.adalet.gov.tr/Resimler/pdf/123.pdf",
     "surum": "2025-08-20",
     "guven": 91
   },
@@ -2135,7 +2135,7 @@
     "acilim": "SEGBİS kullanımı CMK 52/3 (ilk cümle) ve 219/1’de ihtiyari, 52/3 (a) ve (b), 58/3, 147/1 (h), 180/5 ve 196/4’te zorunludur. SEGBİS ile ifade alınması istinabe sayılmaz. Dinleme sırasında ceza infaz kurumundaki kişilerde ceza infaz kurumu görevlisi, mazeretli ve tedavi kurumundaki kişilerde kolluk görevlisi, yargı çevresi dışındakilerde görevlendirilecek personel hazır bulunur.",
     "sinir": "Tutanak dinleme sırasında hazır bulunan tüm ilgililerce imzalanır. Fiziki tutanak taranıp elektronik imzalanarak UYAP’a katılır ve \"ekteki tutanak aslı ile aynıdır\" ibareli üst yazıyla gönderilir; asıllar mahallinde saklanır. Yol tutuklamasının mağduriyetini önlemek için şüpheli veya sanığın SEGBİS ile dinlenmesi sağlanır.",
     "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/segbis.pdf",
-    "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5",
     "surum": "2025-08-20",
     "guven": 86
   },
@@ -2166,7 +2166,7 @@
     "acilim": "Adliye binası içinde ve duruşma başladıktan sonra duruşma salonunda sesli veya görüntülü kayıt ve nakil olanağı sağlayan aletler CMK 180/5 ve 196/4 hâlleri dışında kullanılamaz. Duruşmanın düzenini mahkeme başkanı veya hâkim sağlar. Düzeni bozan kişi salondan çıkarılır; direnç gösterirse yakalanır ve dört güne kadar disiplin hapsine konulabilir.",
     "sinir": "Disiplin hapsi avukatlar hariç kişilere uygulanır; çocuklar hakkında uygulanmaz. Kapalı duruşmanın içeriği hiçbir iletişim aracıyla yayımlanamaz. Adliye binalarında bina içinde ve dışında gerekli güvenlik önlemleri alınır.",
     "kaynak": "https://rayp.adalet.gov.tr/Resimler/pdf/27.pdf",
-    "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2025-08-20",
     "guven": 86
   },
@@ -2249,5 +2249,216 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-04",
     "guven": 95
+  },
+  {
+    "id": "krt-k1115-anayasa-ozet",
+    "bolumler": [
+      "anayasa:temel",
+      "anayasa:genel-esaslar"
+    ],
+    "kanun": "anayasa",
+    "baslik": "Anayasa Süreleri: Gözaltı ve Müdahale Onayı",
+    "ipucu": "Anayasa’ya göre gözaltı en çok 48 saat (toplu suçta 4 gün); arama/el koyma onayı 24 saatte sunulur, hâkim 48 saatte karar verir.",
+    "acilim": "Anayasa m.19’da hâkim önüne çıkarma bireysel suçta en çok 48 saat, toplu suçta en çok 4 gündür. m.20–22’de (özel hayat, konut, haberleşme) yazılı emir 24 saatte hâkime sunulur, hâkim kararını 48 saatte açıklar.",
+    "sinir": "Yol süresi 48 saatlik gözaltı tavanına dâhil değildir. Hâkim 48 saat içinde kararını açıklamazsa el koyma/karar kendiliğinden kalkar.",
+    "kaynak": "2709 sayılı Anayasa m.19, m.20, m.21, m.22",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-1cbk-devlet",
+    "bolumler": [
+      "ortak:1-cbk-devlet"
+    ],
+    "kanun": "1cbk",
+    "baslik": "1 Sayılı CBK: Cumhurbaşkanlığı Teşkilatı ve Kurullar",
+    "ipucu": "1 s. CBK’ya göre yürütme yetkisi Cumhurbaşkanındadır; yetki devri yazılı yapılır, kurullar öneri geliştirir (karar Cumhurbaşkanının).",
+    "acilim": "m.1’de Cumhurbaşkanı yetkilerini sınırlarını yazılı belirterek astlarına devredebilir ama gerekirse kendisi de kullanır. m.8’de Personel ve Prensipler GM vekâlet ve atama işlemlerini yürütür. m.20’de politika kurulları (CK 183 ile güncel Sağlık, Sosyal ve Gençlik, Tarım ve Gıda dâhil) sayılır.",
+    "sinir": "CK 183 (28.03.2025) ile güncellenen kurul adlarına dikkat et; politika kurulları icraî karar organı değil, politika öneri kuruludur.",
+    "kaynak": "1 sayılı CBK m.1, m.8, m.20, m.22",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-1cbk-adalet",
+    "bolumler": [
+      "1cbk:adalet-merkez"
+    ],
+    "kanun": "1cbk",
+    "baslik": "1 Sayılı CBK: Adalet Bakanlığı Merkez Birimleri",
+    "ipucu": "1 s. CBK’ya göre kanun yararına bozma Ceza İşlerinde; hâkim-savcı atama PGM’de; bina kiralama Destek Hizmetlerindedir.",
+    "acilim": "m.38–40’ta Adalet Bakanlığının görevleri ve hizmet birimleri sıralanır. m.41’de Ceza İşleri GM kamu davası/kanun yararına bozma, m.45’te Dış İlişkiler ve AB GM uluslararası adli işler, m.46’da Personel GM atama-izin, m.52’de Destek Hizmetleri araç-bina işlerini yürütür.",
+    "sinir": "Hukuk İşleri GM bilirkişilik ve arabuluculuk görevlerini yürütür; Ceza İşleri GM ile görevleri sınavda sıkça karıştırılır.",
+    "kaynak": "1 sayılı CBK m.38, m.40, m.41, m.45, m.46, m.52",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-turkce-yazim",
+    "bolumler": [
+      "ortak:turkce-yazisma"
+    ],
+    "kanun": "ortak",
+    "baslik": "Türkçe Yazım: Kesme İşareti ve Ayrı/Bitişik",
+    "ipucu": "Kurum adlarına gelen ek kesmeyle ayrılmaz (Adalet Bakanlığına); bağlaç de/ki ve “şey” daima ayrı yazılır.",
+    "acilim": "Kurum, kuruluş ve kurul adlarına gelen çekim ekleri kesme işaretiyle ayrılmaz (Türkiye Büyük Millet Meclisine). Kısaltmalara gelen ekler ayrılır (TBMM’ye). Bağlaç olan “da/de” ve “ki” ile “her şey, bir şey, pek çok” sözcükleri ayrı yazılır.",
+    "sinir": "Bulunma eki “-de/-da” ve sıfat yapan “-ki” bitişik yazılır. “Hiçbir, biraz, birkaç” belgisiz sözcükleri bitişik yazılır.",
+    "kaynak": "Türkçe Dil Bilgisi ve Yazım Kuralları (mevzuat dışı ders konusu)",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-turkce-noktalama",
+    "bolumler": [
+      "ortak:turkce-yazisma"
+    ],
+    "kanun": "ortak",
+    "baslik": "Türkçe Noktalama: Saat, Noktalı Virgül ve İki Nokta",
+    "ipucu": "Saat ile dakika arasına iki nokta değil tek nokta konur (09.30); açıklama ve örnek öncesine iki nokta konur.",
+    "acilim": "Türkçede saat ve dakika gösteriminde tek nokta kullanılır (14.30). Ögeleri arasında virgül bulunan sıralı cümleler veya tür/takım ayırmaları noktalı virgülle (;) ayrılır. Kendisinden sonra örnek ya da açıklama verilecek cümlenin sonuna iki nokta (:) konur.",
+    "sinir": "Dijital saatlerdeki iki nokta (09:30) yazım kuralı bakımından yanlıştır. İki noktadan sonra örnekler özel ad değilse küçük harfle başlar.",
+    "kaynak": "Türkçe Dil Bilgisi ve Noktalama Kuralları (mevzuat dışı ders konusu)",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-halkla-iletisim",
+    "bolumler": [
+      "ortak:halkla-iliskiler"
+    ],
+    "kanun": "ortak",
+    "baslik": "Halkla İlişkiler: 4 Adım ve İki Yönlü İletişim",
+    "ipucu": "Halkla ilişkiler 4 adımı: Araştırma → Planlama → Uygulama → Değerlendirme; propaganda tek yönlü, halkla ilişkiler çift yönlüdür.",
+    "acilim": "Kamu yönetiminde halkla ilişkiler; kurum ile vatandaş arasında karşılıklı anlayış ve güven oluşturmak için bilgi toplar, plan yapar, iletişim kurar ve sonucu ölçer. Vatandaştan gelen dilekçe ve geri bildirim iki yönlü simetrik iletişimi sağlar.",
+    "sinir": "Reklam doğrudan satış/ticari ikna hedefler; propaganda ise tek yönlü etkileme ve yönlendirme amaçlar. Halkla ilişkiler şeffaflığa dayanır.",
+    "kaynak": "Kamu Yönetiminde Halkla İlişkiler (mevzuat dışı ders konusu)",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-63cbk-adm",
+    "bolumler": [
+      "adli-destek:yonetmelik",
+      "63cbk:suctan-magdurlar"
+    ],
+    "kanun": "magdur-cocuk-aile",
+    "baslik": "63 Sayılı CBK: Adli Destek ve Mağdur Hizmetleri",
+    "ipucu": "63 s. CBK’ya göre adli destek müdürlüğü adalet komisyonu olan yerde kurulur; başsavcılık gözetiminde Bakanlığa bağlıdır.",
+    "acilim": "m.4’te mağdurlar kolluk veya müdürlükçe gecikmeksizin bilgilendirilir. m.6’da ağır suç mağdurlarının şüpheliyle temasını önleyici tedbirler alınır. m.10’da adalet komisyonu bulunan yerlerde müdürlük kurulur; diğer yerlerde Bakanlık onayıyla büro açılabilir.",
+    "sinir": "Müdürlükler mağdura hukuki temsil/avukatlık yapmaz; bilgilendirme, yönlendirme ve psiko-sosyal destek sunar (m.11).",
+    "kaynak": "63 sayılı CBK m.4, m.6, m.10, m.11",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=63&MevzuatTur=19&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-adm-subeler",
+    "bolumler": [
+      "adli-destek:yonetmelik"
+    ],
+    "kanun": "magdur-cocuk-aile",
+    "baslik": "Adli Destek Yönetmeliği: 7 Şube Müdürlüğü",
+    "ipucu": "ADM Başkanlığı şubeleri: Adli Yardım · Çocuk · Kadın · Tanık/Mağdur · Taşra · İdari/Mali · Çocuk Teslimi.",
+    "acilim": "Adli Destek ve Mağdur Hizmetleri Yönetmeliği m.10’a göre Başkanlık yedi şube müdürlüğünden oluşur. Çocuk Teslimi ve Çocukla Kişisel İlişki Hizmetleri Şube Müdürlüğü 2022 değişikliğiyle eklenmiştir. AGO esaslarını Taşra Teşkilatı Şube Müdürlüğü belirler (m.15).",
+    "sinir": "Şube adlarında icra müdürlüğü yoktur; çocuk teslimi artık icra dairelerinden alınıp adli destek sistemine bağlanmıştır.",
+    "kaynak": "Adli Destek ve Mağdur Hizmetleri Yönetmeliği m.10, m.15",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38565&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-adli-yazi-uyap",
+    "bolumler": [
+      "adli:yazi-isleri-yonetmeligi",
+      "genelge:hukuk-uyap"
+    ],
+    "kanun": "yazi-isleri",
+    "baslik": "Adli Yazı İşleri: UYAP Zorunluluğu ve İş Listesi",
+    "ipucu": "Adli Yazı İşleri m.5’e göre her türlü kayıt, dosya ve belge UYAP’ta tutulur; iş listesi günlük kontrol edilir.",
+    "acilim": "Bölge Adliye ve Adli Yargı Yazı İşleri Yönetmeliği m.5 uyarınca veri, belge akışı, saklama ve arşiv işlemleri UYAP’ta yürütülür; kullanıcılar iş listesini her gün kontrol edip eksiksiz işlem yapmak zorundadır. m.42 ve m.160’ta ayrılan dosyaya yeni esas numarası verilir.",
+    "sinir": "Dava ayrılınca (tefrik) eski ve yeni esas numaraları düşünceler sütununa karşılıklı işlenir; yalnız eski numarayla devam edilmez.",
+    "kaynak": "Adli Yargı Yazı İşleri Hizmetleri Yönetmeliği m.5, m.42, m.160",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-resmi-yazisma-ozet",
+    "bolumler": [
+      "ortak:yazisma"
+    ],
+    "kanun": "ortak",
+    "baslik": "Resmî Yazışma: İlgi, OLUR ve Sayfa Numarası",
+    "ipucu": "Resmî Yazışma’ya göre “İlgi:” muhataptan 2 satır altta başlar; “OLUR” ortalanır, sayfa numarası altta ortadadır.",
+    "acilim": "m.15’te “Sayı”, “Konu” ve “İlgi” yan başlıklarından sonra iki nokta konur; İlgi muhatap son satırından iki satır aşağıda soldan başlar. m.20’de olur sunumunda ortada büyük harfle “OLUR” yazılır. m.27’de çok sayfalı belgelerde sayfa numarası iletişim bilgilerinin altında ortada verilir.",
+    "sinir": "Tek sayfalı resmî yazılara sayfa numarası verilmez; sayfa numarası toplam sayfa sayısını gösterecek şekilde yazılır (ör. 1/3).",
+    "kaynak": "Resmî Yazışma Yönetmeliği m.15, m.20, m.27",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2646&MevzuatTur=21&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-5018-mali-ozet",
+    "bolumler": [
+      "5018:mali"
+    ],
+    "kanun": "5018",
+    "baslik": "5018 KMYKK: Ödenek Üstü Harcama ve Zamanaşımı",
+    "ipucu": "5018’e göre ödenek üstü harcama cezası en çok 2 aylık net ödeme; kamu zararı zamanaşımı 10 yıl; emanet 5 yılda gelir yazılır.",
+    "acilim": "m.34’te ödenemeyen emanet tutarları 5. yılın sonunda bütçeye gelir kaydedilir. m.70 ve m.71’de ödenek üstü harcama veya gerçek dışı belge cezası bir aylık net ödemeler toplamının 2 katına kadardır. m.73’te cezayı üst yönetici verir, aylık net ödemeden 1/4 kesilir. m.74’te zamanaşımı 10 yıldır.",
+    "sinir": "m.70 ödenek üstü harcama cezası kamu zararı oluşmasa bile verilebilir; zamanaşımı fiilin işlendiği yılı izleyen mali yıl başında başlar.",
+    "kaynak": "5018 sayılı KMYKK m.34, m.70, m.71, m.73, m.74",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-4734-ozet",
+    "bolumler": [
+      "4734:kamu-ihale",
+      "4735:ihale-sozlesme"
+    ],
+    "kanun": "4734",
+    "baslik": "4734/4735 İhale: İlan Süreleri ve Yasaklama",
+    "ipucu": "4734 eşik üstü ilan: açık ihale 40 gün · pazarlık 25 gün · ön yeterlik 14 gün; yasak fiil cezası 1–2 yıl ihale yasağı.",
+    "acilim": "4734 m.13’te eşik değer üstü ilanlar ihaleden en az 40 gün (açık), 25 gün (pazarlık) veya son başvurudan 14 gün (ön yeterlik) önce yapılır. 4734 m.58’de yasak fiil 1–2 yıl, mücbir sebepsiz sözleşme yapmama 6 ay–1 yıl yasaklamadır. 4735 m.12 ek kesin teminat %6’dır.",
+    "sinir": "4735 m.20’de gecikme nedeniyle fesihten önce en az 10 gün süreli ve gerekçeli ihtar verilmesi zorunludur.",
+    "kaynak": "4734 s.K. m.13, m.58 ve 4735 s.K. m.12, m.20, m.26",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-6245-ozet",
+    "bolumler": [
+      "6245:harcirah"
+    ],
+    "kanun": "6245",
+    "baslik": "6245 Harcırah: 90+90=180 Gün · 6 Ay · 15 Gün",
+    "ipucu": "6245’e göre yurt içi geçici görev gündeliği en çok 180 gün (ilk 90 tam, sonraki 90 2/3); müracaat 6 ay; hareketsizlik iadesi 15 gün.",
+    "acilim": "m.42 uyarınca aynı yerde, aynı iş için bir yılda en fazla 180 gün gündelik ödenir; ara vermeler bu süreyi artırmaz. m.56’da harcırah başvurusu 6 ay içinde yapılır. m.59’da peşin/avans alan memur şahsi sebeple 15 gün içinde hareket etmezse aldığı parayı derhâl iade eder.",
+    "sinir": "Yurt dışında ilk 180 gün tam, sonraki günler 2/3 oranında ödenir; yurt içi ve yurt dışı oranları karıştırılmamalıdır.",
+    "kaynak": "6245 sayılı Harcırah Kanunu m.42, m.56, m.59",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "krt-k1115-6331-ozet",
+    "bolumler": [
+      "uds:isg"
+    ],
+    "kanun": "6331",
+    "baslik": "6331 İSG: İş Kazası ve Meslek Hastalığı Bildirimi",
+    "ipucu": "6331 m.14’e göre işveren iş kazasını 3 iş günü, sağlık sunucusu ise en geç 10 gün içinde SGK’ya bildirir.",
+    "acilim": "m.14/2’ye göre işveren iş kazalarını kazadan sonraki 3 iş günü, bildirilen meslek hastalıklarını öğrendiğinden itibaren 3 iş günü içinde SGK’ya bildirir. m.14/4’e göre sağlık hizmeti sunucuları iş kazasını, yetkilendirilenler meslek hastalığı tanısını en geç 10 gün içinde SGK’ya bildirir.",
+    "sinir": "İşveren süresi “iş günü” (3 iş günü), sağlık hizmeti sunucusu süresi ise takvim günü olarak “en geç 10 gün”dür.",
+    "kaynak": "6331 sayılı İSG Kanunu m.14",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
   }
 ]

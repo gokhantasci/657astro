@@ -1788,46 +1788,55 @@
   {
     "id": "cez-oz-gen-27-203",
     "bolumler": [
-      "genelge:arsiv"
+      "genelge:arsiv",
+      "5271:yazi-isleri-kapsam"
     ],
-    "kanun": "genelge",
-    "madde": "27 No’lu Genelge (CMK m.203)",
-    "fiil": "Duruşma salonundan çıkarılırken direnç göstermek veya karışıklıklara neden olmak",
-    "kosul": "Duruşmanın düzenini bozan kişinin salondan çıkarılması sırasında direnç göstermesi veya karışıklıklara neden olması",
+    "kanun": "5271",
+    "madde": "CMK m.203/3 (27 No’lu Genelge)",
+    "fiil": "Duruşmadan çıkarılırken direnç göstermenin cezası: 4 güne kadar disiplin hapsi",
+    "kosul": "Duruşma düzenini bozan kişinin çıkarılmasına direnç göstermesi veya karışıklık çıkarması hâli.",
     "yaptirimTuru": "Disiplin hapsi",
-    "altUstSinir": "Dört güne kadar disiplin hapsi",
-    "birlikteAlternatif": "Avukatlar hariçtir; çocuklar hakkında disiplin hapsi uygulanmaz",
-    "mevzuatUrl": "https://657.com.tr/adalet-bakanligi-genelgeleri/",
-    "surum": "2025-08-20",
-    "guven": 86
+    "altUstSinir": "En çok 4 gün disiplin hapsi",
+    "birlikteAlternatif": "Avukatlar ve çocuklar hariç uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
   },
   {
     "id": "cez-5188-19a",
     "kanun": "guvenlik",
-    "madde": "5188 sayılı Kanun m. 19/a",
-    "fiil": "Özel güvenlik izni almadan özel güvenlik görevlisi istihdam etmek",
+    "madde": "5188 s.K. m.19/a",
+    "fiil": "5188 s.K.’ya göre izinsiz özel güvenlik görevlisi çalıştırmanın cezası: 3 ay–1 yıl hapis veya adli para cezası",
     "ceza": "3 aydan 1 yıla kadar hapis veya adlî para cezası",
-    "kosul": "İstihdam eden kişiler veya kuruluşların yöneticileri hakkında uygulanır.",
+    "kosul": "m.3 özel güvenlik iznini almadan görevli istihdam eden kişi veya kuruluş yöneticilerine uygulanır.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2026-12-08",
+    "surum": "2026-12-21",
     "guven": 100,
     "bolumler": [
       "5188:ozel-guvenlik"
-    ]
+    ],
+    "yaptirimTuru": "Hapis veya adli para cezası",
+    "altUstSinir": "3 ay – 1 yıl hapis veya adli para cezası",
+    "birlikteAlternatif": "Alternatif (hapis veya adli para)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5"
   },
   {
     "id": "cez-5188-19c",
     "kanun": "guvenlik",
-    "madde": "5188 sayılı Kanun m. 19/c",
-    "fiil": "Çalışma izni verilmeyen kişiyi özel güvenlik görevlisi olarak istihdam etmek",
+    "madde": "5188 s.K. m.19/c",
+    "fiil": "5188 s.K.’ya göre çalışma izni olmayanı özel güvenlikte çalıştırmanın cezası: 3 ay–1 yıl hapis",
     "ceza": "3 aydan 1 yıla kadar hapis (silahlı çalıştırılmışsa 1 kat artırılır)",
-    "kosul": "Kişi, kurum, kuruluş veya şirket yetkilileri hakkında uygulanır.",
+    "kosul": "m.11 çalışma izni bulunmayan kişiyi istihdam eden yetkililere; silahlı çalıştırılırsa ceza bir kat artırılır.",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
-    "surum": "2026-12-08",
+    "surum": "2026-12-21",
     "guven": 100,
     "bolumler": [
       "5188:ozel-guvenlik"
-    ]
+    ],
+    "yaptirimTuru": "Hapis cezası",
+    "altUstSinir": "3 ay – 1 yıl hapis (silahlıysa 1 kat artırım)",
+    "birlikteAlternatif": "Tek yaptırım (+ tüzel kişiye güvenlik tedbiri)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5"
   },
   {
     "id": "cez-5237-49",
@@ -1892,5 +1901,282 @@
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "surum": "2026-12-08",
     "guven": 90
+  },
+  {
+    "id": "cez-k1115-657-125a",
+    "bolumler": [
+      "657:disiplin",
+      "adalet:disiplin-yonetmeligi"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.125/A",
+    "fiil": "657 m.125/A’ya göre görevde kayıtsızlık, geç gelme veya usulsüz müracaatın cezası: Uyarma",
+    "kosul": "Görev ve davranışlarda daha dikkatli olunmasının yazı ile bildirilmesidir; disiplin amirince verilir.",
+    "yaptirimTuru": "Disiplin cezası (Uyarma)",
+    "altUstSinir": "Yazılı bildirim · 5 yıl sonra silinme başvurusu",
+    "birlikteAlternatif": "Tek disiplin cezası (tekerrürde bir üstü uygulanır)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-657-125b",
+    "bolumler": [
+      "657:disiplin",
+      "adalet:disiplin-yonetmeligi"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.125/B",
+    "fiil": "657 m.125/B’ye göre görevde kusurlu davranma veya resmî aracı özel işte kullanmanın cezası: Kınama",
+    "kosul": "Görev ve davranışlarında kusurlu olduğunun yazı ile bildirilmesidir; disiplin amirince verilir.",
+    "yaptirimTuru": "Disiplin cezası (Kınama)",
+    "altUstSinir": "Yazılı bildirim · 5 yıl sonra silinme başvurusu",
+    "birlikteAlternatif": "Tek disiplin cezası (tekerrürde bir üstü uygulanır)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-657-125c",
+    "bolumler": [
+      "657:disiplin",
+      "adalet:disiplin-yonetmeligi"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.125/C",
+    "fiil": "657 m.125/C’ye göre özürsüz 1–2 gün işe gelmeme veya kasıtlı görevi savsaklamanın cezası: Aylıktan kesme",
+    "kosul": "Memurun brüt aylığından kesinti yapılır; disiplin amirince verilir ve takip eden aybaşında uygulanır.",
+    "yaptirimTuru": "Disiplin cezası (Aylıktan kesme)",
+    "altUstSinir": "Brüt aylıktan 1/30 – 1/8 kesinti (10 yılda silinir)",
+    "birlikteAlternatif": "Tek yaptırım (+ 5 yıl bazı yönetici kadrolara atanamama)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-657-125d",
+    "bolumler": [
+      "657:disiplin",
+      "adalet:disiplin-yonetmeligi"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.125/D",
+    "fiil": "657 m.125/D’ye göre göreve sarhoş gelme veya özürsüz 3–9 gün gelmemenin cezası: Kademe durdurma",
+    "kosul": "Disiplin kurulunun kararı alındıktan sonra atamaya yetkili amirce (il kurulunda valice) verilir.",
+    "yaptirimTuru": "Disiplin cezası (Kademe ilerlemesinin durdurulması)",
+    "altUstSinir": "1 – 3 yıl durdurma (10 yılda silinir)",
+    "birlikteAlternatif": "Tek yaptırım (+ 10 yıl bazı yönetici kadrolara atanamama)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-657-125e",
+    "bolumler": [
+      "657:disiplin",
+      "adalet:disiplin-yonetmeligi"
+    ],
+    "kanun": "657",
+    "madde": "657 s.K. m.125/E",
+    "fiil": "657 m.125/E’ye göre boykot, işgal veya memurluk sıfatıyla bağdaşmayan yüz kızartıcı fiilin cezası: Çıkarma",
+    "kosul": "Disiplin amirlerinin isteği üzerine kurumun yüksek disiplin kurulu kararıyla verilir.",
+    "yaptirimTuru": "Disiplin cezası (Devlet memurluğundan çıkarma)",
+    "altUstSinir": "Bir daha memurluğa atanmamak üzere çıkarma (silinmez)",
+    "birlikteAlternatif": "Tek yaptırım (cezai takibat saklıdır)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-5018-70",
+    "bolumler": [
+      "5018:mali"
+    ],
+    "kanun": "5018",
+    "madde": "5018 s.K. m.70 & m.73",
+    "fiil": "5018 m.70’e göre ödenek üstü harcama talimatının cezası: 1 aylık net ödemenin 2 katına kadar para cezası",
+    "kosul": "Kamu zararı oluşmasa bile ödenek miktarını aşan talimat veren harcama yetkililerine üst yönetici tarafından verilir.",
+    "yaptirimTuru": "İdari para cezası",
+    "altUstSinir": "1 aylık net ödemeler toplamının 2 katına kadar",
+    "birlikteAlternatif": "Aylıktan 1/4 oranında kesilerek tahsil edilir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-5018-71",
+    "bolumler": [
+      "5018:mali"
+    ],
+    "kanun": "5018",
+    "madde": "5018 s.K. m.71 & m.73",
+    "fiil": "5018 m.71’e göre gerçek dışı belgeyle kamu zararına yol açmanın cezası: TCK + 2 kat aylık net ödeme",
+    "kosul": "Alınmamış mal/hizmeti alınmış gibi gösteren belgeyi bilerek düzenleyen, imzalayan veya onaylayanlara uygulanır.",
+    "yaptirimTuru": "Adli ceza + idari para cezası",
+    "altUstSinir": "TCK hükümleri + 1 aylık net ödemenin 2 katına kadar",
+    "birlikteAlternatif": "Birlikte uygulanır (+ zarar faiziyle tahsil)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-4734-58a",
+    "bolumler": [
+      "4734:kamu-ihale"
+    ],
+    "kanun": "4734",
+    "madde": "4734 s.K. m.58",
+    "fiil": "4734 m.58’e göre ihalede yasak fiil veya davranışta bulunmanın cezası: 1–2 yıl ihaleden yasaklama",
+    "kosul": "m.17’deki yasak fiil/davranışları tespit edilenler bütün kamu kurumlarının ihalelerinden yasaklanır.",
+    "yaptirimTuru": "İhalelere katılmaktan yasaklama",
+    "altUstSinir": "1 yıl – 2 yıl yasaklama",
+    "birlikteAlternatif": "Tek idari yaptırım (istisna ihaleler dâhil)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-4734-58b",
+    "bolumler": [
+      "4734:kamu-ihale"
+    ],
+    "kanun": "4734",
+    "madde": "4734 s.K. m.58",
+    "fiil": "4734 m.58’e göre mücbir sebep olmadan sözleşme yapmamanın cezası: 6 ay–1 yıl ihaleden yasaklama",
+    "kosul": "Üzerine ihale yapıldığı hâlde usulüne göre sözleşme imzalamayan istekliye uygulanır.",
+    "yaptirimTuru": "İhalelere katılmaktan yasaklama",
+    "altUstSinir": "6 ay – 1 yıl yasaklama",
+    "birlikteAlternatif": "Geçici teminat da gelir kaydedilir (m.44)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-4735-26",
+    "bolumler": [
+      "4735:ihale-sozlesme"
+    ],
+    "kanun": "4735",
+    "madde": "4735 s.K. m.26",
+    "fiil": "4735 m.26’ya göre sözleşmede yasak fiil veya davranışın cezası: 1–2 yıl ihaleden yasaklama",
+    "kosul": "m.25’teki yasak fiil/davranışları tespit edilen yükleniciler hakkında tüm kamu ihalelerinde uygulanır.",
+    "yaptirimTuru": "İhalelere katılmaktan yasaklama",
+    "altUstSinir": "1 yıl – 2 yıl yasaklama",
+    "birlikteAlternatif": "Sözleşme ihtarsız feshedilir (m.20/b)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-5188-19b",
+    "bolumler": [
+      "5188:ozel-guvenlik"
+    ],
+    "kanun": "guvenlik",
+    "madde": "5188 s.K. m.19/b",
+    "fiil": "5188 m.19/b’ye göre izinsiz özel güvenlik şirketi/birimi/eğitiminin cezası: 3 ay–1 yıl hapis ve adli para",
+    "kosul": "m.5 faaliyet izni, m.3 birim izni veya m.14 eğitim izni olmadan faaliyet gösteren yöneticilere uygulanır.",
+    "yaptirimTuru": "Hapis + adli para cezası",
+    "altUstSinir": "3 ay – 1 yıl hapis ve 5.000 güne kadar adli para",
+    "birlikteAlternatif": "Birlikte uygulanır (+ kurucu/yönetici olamama)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-5188-19d",
+    "bolumler": [
+      "5188:ozel-guvenlik"
+    ],
+    "kanun": "guvenlik",
+    "madde": "5188 s.K. m.19/d",
+    "fiil": "5188 m.19/d’ye göre mali sorumluluk sigortasız özel güvenlik çalıştırmanın cezası: 150 gün adli para",
+    "kosul": "m.21 özel güvenlik mali sorumluluk sigortası yaptırmadan istihdam edilen her bir kişi için ayrı ayrı uygulanır.",
+    "yaptirimTuru": "Adli para cezası",
+    "altUstSinir": "İstihdam edilen her kişi için 150 gün adli para",
+    "birlikteAlternatif": "Tek yaptırım (kişi başına uygulanır)",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-5188-19e",
+    "bolumler": [
+      "5188:ozel-guvenlik"
+    ],
+    "kanun": "guvenlik",
+    "madde": "5188 s.K. m.19/e",
+    "fiil": "5188 m.19/e’ye göre izinsiz özel güvenlik ilanı/reklamı yapmanın cezası: 6 aya kadar hapis ve en az 50 gün adli para",
+    "kosul": "Faaliyet izni olmadan özel güvenlik hizmeti veya eğitimi verdiğini ilan/reklam eden yetkililere uygulanır.",
+    "yaptirimTuru": "Hapis + adli para cezası",
+    "altUstSinir": "6 aya kadar hapis ve en az 50 gün adli para",
+    "birlikteAlternatif": "Birlikte uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-5188-20a",
+    "bolumler": [
+      "5188:ozel-guvenlik"
+    ],
+    "kanun": "guvenlik",
+    "madde": "5188 s.K. m.20/a",
+    "fiil": "5188 m.20/a’ya göre özel güvenlik kimlik kartını başkasına kullandırmanın cezası: 3.000 TL (baz) + kart iptali",
+    "kosul": "Kartı başkasına kullandıran yönetici ve görevlinin kartı valilikçe iptal edilir; bir daha bu alanda çalışamazlar.",
+    "yaptirimTuru": "İdari para cezası + kart iptali",
+    "altUstSinir": "3.000 TL (kanuni baz, yeniden değerlemeye tabi) + sürekli yasak",
+    "birlikteAlternatif": "Birlikte uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5188&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-6100-329",
+    "bolumler": [
+      "6100:usul"
+    ],
+    "kanun": "6100",
+    "madde": "6100 s.K. m.329/2",
+    "fiil": "HMK m.329’a göre kötüniyetle veya haksız dava açmanın cezası: 500–5.000 TL (baz) disiplin para cezası",
+    "kosul": "Kötüniyetli davalı veya hiçbir hakkı olmadığı hâlde dava açan taraf hakkında mahkemece takdir edilir.",
+    "yaptirimTuru": "Disiplin para cezası",
+    "altUstSinir": "500 TL – 5.000 TL (kanuni baz tutar)",
+    "birlikteAlternatif": "Yargılama gideri ve karşı vekâlet ücretine eklenir",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-6331-26a",
+    "bolumler": [
+      "uds:isg"
+    ],
+    "kanun": "6331",
+    "madde": "6331 s.K. m.26/1-a",
+    "fiil": "6331 m.26’ya göre İSG genel yükümlülüğünü yerine getirmemenin cezası: her biri için 2.000 TL (baz)",
+    "kosul": "m.4/1-a ve b bentlerindeki risk önleme ve denetim yükümlülüğünü ihlal eden işverene uygulanır.",
+    "yaptirimTuru": "İdari para cezası",
+    "altUstSinir": "Her yükümlülük için 2.000 TL (kanuni baz; yıllık yeniden değerlenir)",
+    "birlikteAlternatif": "Her bir yükümlülük için ayrı ayrı uygulanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
+  },
+  {
+    "id": "cez-k1115-6331-26b",
+    "bolumler": [
+      "uds:isg"
+    ],
+    "kanun": "6331",
+    "madde": "6331 s.K. m.26/1-b",
+    "fiil": "6331 m.26’ya göre İSG uzmanı veya işyeri hekimi görevlendirmemenin cezası: her kişi için 5.000 TL/ay (baz)",
+    "kosul": "m.6/1 gereği görevlendirme yapmayan işverene aykırılığın devam ettiği her ay için yeniden uygulanır.",
+    "yaptirimTuru": "İdari para cezası",
+    "altUstSinir": "Kişi başına aylık 5.000 TL (kanuni baz; yıllık yeniden değerlenir)",
+    "birlikteAlternatif": "Her kişi ve her ay için tekrarlanır",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
+    "surum": "2026-12-21",
+    "guven": 100
   }
 ]
