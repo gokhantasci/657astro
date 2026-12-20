@@ -62,6 +62,22 @@ if (dialog) {
   }
   for (const d of modal.querySelectorAll<HTMLButtonElement>('[data-ml-sekme]')) d.addEventListener('click', () => donemSec(d.dataset.mlSekme!));
 
+  // Ana sayfa önizlemesi tek ince liste olarak açılır; varsayılan Bugün.
+  function onizlemeDonemSec(secilen: string) {
+    if (!onizleme || !(secilen in donemAdlari)) return;
+    for (const d of onizleme.querySelectorAll<HTMLButtonElement>('[data-ml-onizleme-sekme]')) {
+      d.setAttribute('aria-pressed', String(d.dataset.mlOnizlemeSekme === secilen));
+    }
+    for (const p of onizleme.querySelectorAll<HTMLElement>('[data-ml-onizleme-panel]')) {
+      p.hidden = p.dataset.mlOnizlemePanel !== secilen;
+    }
+  }
+  if (onizleme) {
+    for (const d of onizleme.querySelectorAll<HTMLButtonElement>('[data-ml-onizleme-sekme]')) {
+      d.addEventListener('click', () => onizlemeDonemSec(d.dataset.mlOnizlemeSekme!));
+    }
+  }
+
   function kisiselCiz() {
     if (!kisiselSonuc) return;
     const kayit = kisiselSonuc.siralar[seciliDonem];

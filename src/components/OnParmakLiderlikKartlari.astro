@@ -1,26 +1,44 @@
 ---
 const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['tum', 'Tüm zamanlar']];
 ---
-<div class="op-liderlik-kartlar">
+<div class="op-liderlik-tek" data-ml-tek>
+  <div class="op-liderlik-sekmeler" role="group" aria-label="Sıralama dönemi">
+    {donemler.map(([id, ad]) => (
+      <button
+        type="button"
+        class="op-liderlik-sekme"
+        data-ml-onizleme-sekme={id}
+        aria-pressed={id === 'gun' ? 'true' : 'false'}
+      >
+        {ad}
+      </button>
+    ))}
+  </div>
   {donemler.map(([id, ad]) => (
-    <section class="op-liderlik-kart" aria-label={ad}>
-      <h3>{ad}</h3>
+    <section
+      class="op-liderlik-panel"
+      data-ml-onizleme-panel={id}
+      aria-label={ad}
+      hidden={id !== 'gun'}
+    >
       <p data-ml-bos={id}>Henüz sonuç yok.</p>
       <ol data-ml-donem={id} role="list" hidden></ol>
     </section>
   ))}
 </div>
 <style>
-  .op-liderlik-kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
-  .op-liderlik-kart { padding: 14px 16px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 8px; background: var(--op-panel, var(--color-paper-2)); overflow-wrap: anywhere; }
-  .op-liderlik-kart:last-child { border-color: color-mix(in srgb, var(--op-accent, var(--color-ink)) 40%, var(--op-line, var(--color-rule))); background: var(--op-tint, var(--color-paper-2)); }
-  h3 { margin: 0; font-size: .75rem; font-weight: 600; color: var(--op-muted, var(--color-ink)); text-transform: uppercase; letter-spacing: .03em; }
-  p, ol { margin-block: .5rem 0; }
+  .op-liderlik-tek { display: grid; gap: .5rem; padding: 10px 14px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 8px; background: var(--op-panel, var(--color-paper-2)); }
+  .op-liderlik-sekmeler { display: flex; flex-wrap: wrap; gap: 4px; }
+  .op-liderlik-sekme { padding: 4px 10px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 6px; background: transparent; color: var(--op-muted, var(--color-ink)); font-size: .78rem; font-weight: 600; cursor: pointer; }
+  .op-liderlik-sekme[aria-pressed="true"] { border-color: var(--op-accent, var(--color-accent, var(--color-ink))); background: var(--op-tint, var(--color-paper-3)); color: var(--color-ink); }
+  .op-liderlik-panel { overflow-wrap: anywhere; }
+  p, ol { margin: 0; }
+  p { padding-block: .25rem; font-size: .82rem; color: var(--op-muted, var(--color-ink)); }
   ol { padding: 0; list-style: none; counter-reset: sira; }
-  ol :global(li) { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: 1px 8px; align-items: baseline; padding-block: .5rem; counter-increment: sira; }
+  ol :global(li) { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding-block: .35rem; counter-increment: sira; }
   ol :global(li + li) { border-top: 1px solid var(--op-line, var(--color-rule)); }
-  ol :global(li::before) { content: counter(sira); grid-row: span 2; font-variant-numeric: tabular-nums; text-align: center; color: var(--op-muted, var(--color-ink)); border-radius: 4px; background: var(--color-paper-3); }
-  ol :global(.ml-ad) { grid-column: 2 / -1; font-weight: 650; }
-  ol :global(.ml-kelime) { grid-column: 2; color: var(--color-ink); font-size: .82rem; }
-  ol :global(.ml-hiz) { grid-column: 3; font-size: .75rem; white-space: nowrap; color: var(--op-muted, var(--color-ink)); font-variant-numeric: tabular-nums; }
+  ol :global(li::before) { content: counter(sira); font-size: .78rem; font-variant-numeric: tabular-nums; text-align: center; color: var(--op-muted, var(--color-ink)); border-radius: 4px; background: var(--color-paper-3); }
+  ol :global(.ml-ad) { font-size: .85rem; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  ol :global(.ml-kelime) { display: none; }
+  ol :global(.ml-hiz) { font-size: .8rem; font-weight: 600; white-space: nowrap; color: var(--op-muted, var(--color-ink)); font-variant-numeric: tabular-nums; }
 </style>
