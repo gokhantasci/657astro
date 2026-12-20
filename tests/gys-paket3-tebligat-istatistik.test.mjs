@@ -149,7 +149,7 @@ test('Eski çözüm adedi korunur ve eksik doğruluk yüzdesi gösterilmez', () 
     yil: 2026,
   });
   assert.deepEqual(out.kategoriBuYil, { cozum: 52, dogru: 1, yanlis: 1, oran: null });
-  assert.equal(out.yillikMetni, 'Kategori (2026): 52 çözüm · doğruluk verisi eksik');
+  assert.equal(out.yillikMetni, 'Kategori (2026): 52 çözüm, doğruluk verisi eksik');
   assert.match(out.platformMetni, /Bu yıl 52 \(doğruluk verisi eksik\)/);
-  assert.match(out.kategoriMetni, /52 çözüm · %63 doğru \(33\/52\)/);
+  assert.match(out.kategoriMetni, /52 çözüm, %63 doğru \(33\/52\)/);
 });
