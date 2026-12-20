@@ -3,6 +3,7 @@
 // 'ab' ayrıştırıcısıyla okunuyordu ve sonuç vermiyordu; iki sayfa da tablo yapısında olduğu için burada tabloyla okunur.
 // GitHub Actions'ta zamanlanmış çalışır (.github/workflows/yayin.yml); elle: node scripts/haberler.mjs
 // Bir kaynak hata verirse o kaynağın önceki haberleri korunur; hiçbir kaynak okunamazsa dosya değişmez.
+import { BAGLANTI_SINIRI, kaynakKontrol, tekrarDene, yanitDogrula } from './haber-tarama.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parse, ELEMENT_NODE, TEXT_NODE } from 'ultrahtml';
 import { querySelectorAll, querySelector } from 'ultrahtml/selector';
@@ -213,15 +214,12 @@ export function ayristir(html, kaynak, sinir=KAYNAK_BASINA) {
 // HSK arşiv sayfası büyük ve yavaştır; her kaynak bir kez yeniden denenir.
 // Kaynaklar sınırlı eşzamanlı taranır; tek bir erişilemeyen adalet.gov.tr alt alanı
 // bütün yayın zincirini dakikalarca sırada bekletmez.
-async function getir(url, deneme = 2) {
-  try {
+async function getir(url) {
+  return tekrarDene(async () => {
     const r = await fetch(url, { headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (compatible; 657.com.tr haber okuyucu; +https://657.com.tr/)' }, signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    await yanitDogrula(r);
     return await r.text();
-  } catch (e) {
-    if (deneme > 1) return getir(url, deneme - 1);
-    throw e;
-  }
+  });
 }
 
 async function esZamanli(liste, sinir, islem) {
@@ -242,10 +240,11 @@ async function main() {
   const onceki = JSON.parse(await readFile(HEDEF, 'utf8'));
   const sinirTarih = new Date(Date.now() - SAKLA_GUN * 864e5).toISOString().slice(0, 10);
   const sonuc = new Map();
-  let basarili = 0;
+  const sonAkis = JSON.parse(await readFile(AKIS, 'utf8'));
+  let yeniKatalog;
   const durumlar = [];
   const ayniKaynak = (h, k) => h.source === k.ad && (!k.kurum || h.institution === k.kurum);
-  const taramalar = await esZamanli(KAYNAKLAR, 6, async (k) => {
+  const taramalar = await esZamanli(KAYNAKLAR, BAGLANTI_SINIRI, async (k) => {
     try {
       const liste = ayristir(await getir(k.url), k, k.sinir ?? KAYNAK_BASINA);
       if (!liste.length) throw new Error('haber bulunamadı (sayfa yapısı değişmiş olabilir)');
@@ -261,7 +260,6 @@ async function main() {
       liste.forEach(h => sonuc.set(h.url, h));
       // Kaynak sayfası yalnız son haberleri gösterir; önceki çalıştırmalardaki haberler düşmesin diye korunur.
       onceki.filter(h => ayniKaynak(h, k) && !sonuc.has(h.url)).forEach(h => sonuc.set(h.url, h));
-      basarili++;
       durumlar.push({kaynak:k.ad,...(k.kurum?{kurum:k.kurum}:{}),url:k.url,basarili:true,adet:liste.length});
       console.log(`${(k.kurum ?? k.ad).padEnd(38)} ${liste.length} haber  ${k.url}`);
     } else {
@@ -273,10 +271,9 @@ async function main() {
   }
   try{
     const katalog=await readFile(PERSONEL_KAYNAKLARI,'utf8').then(JSON.parse).catch(()=>({kurumlar:[]}));
-    const personel=await personelHaberleriniTara({onceki,katalog,sinirTarih,eszamanli:18});
+    const personel=await personelHaberleriniTara({onceki,katalog,sinirTarih});
     personel.haberler.forEach(h=>sonuc.set(h.url,h));durumlar.push(...personel.durumlar);
-    basarili+=personel.durumlar.filter(d=>d.kaynak==='Personel'&&d.basarili).length;
-    await writeFile(PERSONEL_KAYNAKLARI,JSON.stringify(personel.katalog,null,1)+'\n');
+    yeniKatalog = personel.katalog;
   }catch(e){
     durumlar.push({kaynak:'Personel',basarili:false,hata:e.message});
     onceki.filter(h=>h.source==='Personel').forEach(h=>sonuc.set(h.url,h));
@@ -288,14 +285,12 @@ async function main() {
       const xSonuc = await xHaberleriniTara({ onceki, kaynaklar: xKaynaklar, sinirTarih });
       xSonuc.haberler.forEach((h) => sonuc.set(h.url, h));
       durumlar.push(...xSonuc.durumlar);
-      basarili += xSonuc.durumlar.filter((d) => d.basarili).length;
     }
   } catch (e) {
     durumlar.push({ kaynak: 'X', basarili: false, hata: e.message });
     onceki.filter((h) => h.source.startsWith('X · ')).forEach((h) => sonuc.set(h.url, h));
     console.warn(`X kaynakları okunamadı: ${e.message}`);
   }
-  if (!basarili) { console.error('Hiçbir kaynak okunamadı; haberler.json değiştirilmedi.'); process.exitCode = 1; return; }
   const sirali = [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih).sort((a, b) => b.date.localeCompare(a.date) || (a.institution??a.source).localeCompare(b.institution??b.source, 'tr')||a.url.localeCompare(b.url));
   const sayac = new Map();
   const liste = sirali
@@ -310,8 +305,21 @@ async function main() {
       const { personel, tags } = personelEtiketle(h.title, h.source);
       return { ...h, ...(personel ? { personel: true } : {}), ...(tags.length ? { tags } : {}) };
     });
-  await writeFile(HEDEF, JSON.stringify(liste, null, 1) + '\n');
-  await writeFile(AKIS, JSON.stringify({kontrolTarihi:new Date().toISOString(),kaynaklar:durumlar,haberler:liste},null,1)+'\n');
+  await akisiKaydet({ durumlar, onceki:sonAkis.kaynaklar, liste, yeniKatalog });
+}
+
+export async function akisiKaydet({ durumlar, onceki, liste, yeniKatalog }, yaz=writeFile) {
+  const kontrol = kaynakKontrol(durumlar, onceki);
+  console.log(`Hatasız kaynak: ${kontrol.adet}/${kontrol.toplam}`);
+  if (!kontrol.uygun || liste.length < 5) {
+    throw new Error('Kaynak başarısı %95 altında veya akış eksik. Son sağlıklı duyurular ve kurum listesi korundu.');
+  }
+  const kontrolTarihi = new Date().toISOString();
+  if (yeniKatalog) await yaz(PERSONEL_KAYNAKLARI, JSON.stringify(yeniKatalog,null,1)+'\n');
+  await yaz(HEDEF, JSON.stringify(liste, null, 1) + '\n');
+  await yaz(AKIS, JSON.stringify({kontrolTarihi,kaynaklar:durumlar,haberler:liste},null,1)+'\n');
+  await yaz(new URL('../src/data/duyuru-ozeti.json', import.meta.url),
+    JSON.stringify({kontrolTarihi, ...kontrol, haberler:liste.slice(0,5)})+'\n');
   console.log(`${liste.length} haber yazıldı.`);
 }
 

@@ -191,7 +191,7 @@ const jsonLd = [
         </div>
         <a class="sade-more" href="/kurum-haberleri/">Tüm duyurular →</a>
       </div>
-      <div class="sade-notices">
+      <div class="sade-notices" data-son-tarama={haberAkisi.kontrolTarihi}>
         {sonDuyurular.map((h) => {
           const tw = xKaynagiMi(h.source);
           return (
@@ -674,7 +674,7 @@ const jsonLd = [
     border-radius: 10px;
     overflow: hidden;
   }
-  .sade-notice {
+  .sade-notices :global(.sade-notice) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -685,15 +685,15 @@ const jsonLd = [
     color: inherit;
     transition: background 120ms ease;
   }
-  .sade-notice:last-child { border-bottom: 0; }
-  .sade-notice:hover { background: var(--color-paper-3); }
-  .sade-notice__left {
+  .sade-notices :global(.sade-notice:last-child) { border-bottom: 0; }
+  .sade-notices :global(.sade-notice:hover) { background: var(--color-paper-3); }
+  .sade-notices :global(.sade-notice__left) {
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
   }
-  .sade-badge {
+  .sade-notices :global(.sade-badge) {
     flex-shrink: 0;
     min-width: 64px;
     text-align: center;
@@ -705,19 +705,19 @@ const jsonLd = [
     color: var(--color-ink-2);
     border: 1px solid var(--color-rule);
   }
-  .sade-notice__title {
+  .sade-notices :global(.sade-notice__title) {
     font-size: 14px;
     font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .sade-notice__kurum {
+  .sade-notices :global(.sade-notice__kurum) {
     font-weight: 700;
     color: var(--color-ink);
   }
-  .sade-notice:hover .sade-notice__title { color: var(--color-accent-text); }
-  .sade-notice__date {
+  .sade-notices :global(.sade-notice:hover .sade-notice__title) { color: var(--color-accent-text); }
+  .sade-notices :global(.sade-notice__date) {
     flex-shrink: 0;
     font-size: 12px;
     color: var(--color-muted);
@@ -736,9 +736,9 @@ const jsonLd = [
     .sade-art-grid,
     .sade-plat-grid { grid-template-columns: 1fr; }
     .sade-head p { display: none; }
-    .sade-notice { flex-direction: column; align-items: flex-start; gap: 4px; }
-    .sade-notice__title { white-space: normal; }
-    .sade-notice__date { padding-left: 76px; }
+    .sade-notices :global(.sade-notice) { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .sade-notices :global(.sade-notice__title) { white-space: normal; }
+    .sade-notices :global(.sade-notice__date) { padding-left: 76px; }
   }
 </style>
 
@@ -802,6 +802,7 @@ const jsonLd = [
 
 <script>
   import '../scripts/anasayfa-arama';
+  import '../scripts/duyuru-guncelle';
   import '../scripts/canli-sayac-satir';
 
   const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';

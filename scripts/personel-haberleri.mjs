@@ -1,3 +1,4 @@
+import { BAGLANTI_SINIRI, tekrarDene, yanitDogrula } from './haber-tarama.mjs';
 // Resmî kurum dizinlerinden bulunan ACM/BAM/BİM arşivleri. Yalnız başlık,
 // yayın tarihi ve özgün bağlantı alınır; aday listeleri/PDF içerikleri alınmaz.
 import {parse} from 'parse5';
@@ -42,28 +43,32 @@ export function arsiviAyristir(html,kurum,{parca=false}={}){
 
 const headers={Accept:'text/html,application/json','User-Agent':'657.com.tr personel duyuru okuyucu (+https://657.com.tr/iletisim/)'};
 export async function personelGetir(url,options={},fetcher=fetch){
- let last;for(let i=0;i<2;i++)try{
+ try { return await tekrarDene(async () => {
   let current=url,request={...options};
   for(let hop=0;hop<6;hop++){
    const r=await fetcher(current,{...request,redirect:'manual',headers:{...headers,...request.headers},signal:AbortSignal.timeout(20000)});
    if([301,302,303,307,308].includes(r.status)){
+    await r.body?.cancel();
     const location=r.headers.get('location'),next=location&&resmiAdres(location,current);
     if(!next||/^\/hata(?:\/|$)/i.test(next.pathname)){
      const e=new Error('Kaynak site hata sayfasına veya geçersiz adrese yönlendiriyor');e.name='KaynakHatasi';throw e;
     }
     current=next.href;if(r.status===303||([301,302].includes(r.status)&&request.method==='POST'))request={...request,method:'GET',body:undefined};continue;
    }
-   if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.text();
+   await yanitDogrula(r);return await r.text();
   }
   throw new Error('Kaynak sitede yönlendirme döngüsü');
- }catch(e){last=e;if(e.name==='KaynakHatasi')break;}
+ }); }catch(last){
  const code=last?.cause?.code;
  if(typeof code==='string'&&/^[A-Z][A-Z0-9_]{1,50}$/.test(code))throw new Error(`${last.message} (${code})`,{cause:last});
  throw last;
+ }
 }
 export async function kurumArsiviniTara(kurum,{sinirTarih,fetcher=fetch,maxSayfa=40}={}){
  let archive=new URL('/Arsiv/tumu',kurum.url).href;
- let first;try{first=arsiviAyristir(await personelGetir(archive,{},fetcher),kurum);}catch{
+ let first;try{first=arsiviAyristir(await personelGetir(archive,{},fetcher),kurum);}catch(e){
+  // Bağlantı kesildiyse farklı yol aynı sunucuyu tekrar zorlamasın.
+  if(e.cause || e.name==='TimeoutError' || e.name==='TypeError' || e.status===429 || e.status>=500)throw e;
   archive=new URL('/Arsiv/duyuru',kurum.url).href;
   first=arsiviAyristir(await personelGetir(archive,{},fetcher),kurum);
  }
@@ -82,7 +87,7 @@ export async function kurumArsiviniTara(kurum,{sinirTarih,fetcher=fetch,maxSayfa
  }
  return {haberler:[...all.values()].filter(h=>(!sinirTarih||h.date>=sinirTarih)&&personelBasligi(h.title)),adet:all.size,sayfa:pages,tamamlandi:complete,hata,url:archive};
 }
-export async function personelHaberleriniTara({onceki=[],katalog={kurumlar:[]},sinirTarih,fetcher=fetch,eszamanli=6,log=console.log}={}){
+export async function personelHaberleriniTara({onceki=[],katalog={kurumlar:[]},sinirTarih,fetcher=fetch,eszamanli=BAGLANTI_SINIRI,log=console.log}={}){
  const kurumlar=new Map((katalog.kurumlar??[]).map(k=>[k.url,k])),dizinler=[];
  for(const d of PERSONEL_DIZINLERI)try{
   const rows=kurumlariAyristir(await personelGetir(d.url,{},fetcher),d);
@@ -92,7 +97,7 @@ export async function personelHaberleriniTara({onceki=[],katalog={kurumlar:[]},s
  if(!kurumlar.size)throw new Error('Personel kaynak listesine ulaşılamadı');
  const rows=[...kurumlar.values()].sort((a,b)=>a.tur.localeCompare(b.tur)||a.ad.localeCompare(b.ad,'tr'));
  const durumlar=[],haberler=new Map(onceki.filter(h=>h.source==='Personel').map(h=>[h.url,h]));let next=0;
- await Promise.all(Array.from({length:eszamanli},async()=>{for(let k;(k=rows[next++]);){
+ await Promise.all(Array.from({length:Math.min(eszamanli,BAGLANTI_SINIRI)},async()=>{for(let k;(k=rows[next++]);){
   try{const r=await kurumArsiviniTara(k,{sinirTarih,fetcher});for(const h of r.haberler)haberler.set(h.url,h);
    durumlar.push({kaynak:'Personel',kurum:k.ad,tur:k.tur,url:r.url,basarili:r.tamamlandi,adet:r.haberler.length,taranan:r.adet,sayfa:r.sayfa,...(!r.tamamlandi?{hata:r.hata+'; önceki kayıtlar korundu'}:{})});
    log(`Personel ${k.ad}: ${r.haberler.length} haber (${r.sayfa} sayfa)`);

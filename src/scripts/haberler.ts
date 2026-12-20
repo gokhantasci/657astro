@@ -102,6 +102,8 @@ if(panel){
    for(const url of urls)try{
     const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;
     const data=await r.json(),tarih=Date.parse(data.kontrolTarihi);if(!Number.isFinite(tarih)||!Array.isArray(data.haberler)||tarih<sonKontrol)continue;
+    if (!Array.isArray(data.kaynaklar) || !data.kaynaklar.length ||
+        data.kaynaklar.filter((k:{basarili:boolean;hata?:string})=>k.basarili&&!k.hata).length*100 < data.kaynaklar.length*95) continue;
     const tekil=new Map<string,Haber>();for(const h of data.haberler.filter(gecerli).map(zenginlestir).sort((a:Haber,b:Haber)=>b.date.localeCompare(a.date)) as Haber[]){const key=h.source==='Personel'?h.url:h.title;if(!tekil.has(key))tekil.set(key,h);}
     if(!tekil.size)continue;
     if(personelBilgi&&Array.isArray(data.kaynaklar)){const kaynaklar=data.kaynaklar.filter((k:{kaynak?:string})=>k.kaynak==='Personel'),basarili=kaynaklar.filter((k:{basarili:boolean})=>k.basarili).length;personelBilgi.textContent=`${kaynaklar.length} kurum izleniyor · ${basarili} kaynağa ulaşıldı${basarili<kaynaklar.length?` · ${kaynaklar.length-basarili} kaynak yeniden denenecek`:''}. Sınav, mülakat, sözlü, sonuç ve aday duyuruları.`;}

@@ -110,6 +110,10 @@ const jsonLd = [
           {a.adet.toLocaleString('tr-TR')} kayıt · {a.sayfa} / {a.toplam}
         </span>
       </div>
+      {a.sayfa === 1 && <>
+        <h3 class="panel__head" hidden>Yeni duyurular</h3>
+        <ul class="haber-liste" data-yeni-duyurular hidden></ul>
+      </>}
       <ul class="haber-liste">
         {a.haberler.map((h) => {
           const tw = !h.yazi && xKaynagiMi(h.source);
@@ -286,13 +290,13 @@ const jsonLd = [
     margin: 0;
     padding: 0;
   }
-  .haber-liste li {
+  .haber-liste :global(li) {
     border-top: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
   }
-  .haber-liste li:first-child {
+  .haber-liste :global(li:first-child) {
     border-top: 0;
   }
-  .haber-liste a {
+  .haber-liste :global(a) {
     display: grid;
     gap: 5px;
     padding: 14px 20px;
@@ -300,13 +304,13 @@ const jsonLd = [
     color: inherit;
     transition: background 120ms ease;
   }
-  .haber-liste a:hover {
+  .haber-liste :global(a:hover) {
     background: color-mix(in srgb, var(--color-accent) 4%, transparent);
   }
-  .haber-liste a:hover .haber-satir__baslik {
+  .haber-liste :global(a:hover .haber-satir__baslik) {
     color: var(--color-accent-text);
   }
-  .haber-satir__meta {
+  .haber-liste :global(.haber-satir__meta) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -314,18 +318,18 @@ const jsonLd = [
     font-size: 12px;
     color: var(--color-muted);
   }
-  .haber-satir__kurum {
+  .haber-liste :global(.haber-satir__kurum) {
     color: var(--color-ink-2);
     font-weight: 500;
   }
-  .haber-satir__tag {
+  .haber-liste :global(.haber-satir__tag) {
     font-size: 11px;
     padding: 1px 7px;
     border-radius: 999px;
     background: var(--color-paper-3);
     color: var(--color-muted);
   }
-  .haber-satir__baslik {
+  .haber-liste :global(.haber-satir__baslik) {
     font-size: 14.5px;
     font-weight: 400;
     line-height: 1.45;
@@ -356,7 +360,7 @@ const jsonLd = [
       padding-bottom: 4px;
       scrollbar-width: thin;
     }
-    .haber-liste a {
+    .haber-liste :global(a) {
       padding: 12px 16px;
     }
   }
@@ -364,4 +368,5 @@ const jsonLd = [
 
 <script>
   import '../../scripts/kurum-haber-arama';
+  import '../../scripts/duyuru-guncelle';
 </script>

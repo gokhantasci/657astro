@@ -1,3 +1,4 @@
+import { tekrarDene, yanitDogrula } from './haber-tarama.mjs';
 // Seçili resmî X/Twitter hesaplarının duyurularını api.fxtwitter.com ve isteğe bağlı X_HABER_FEED_URL üzerinden çeker.
 // Bir hesap veya ağ isteği başarısız olursa haberler.json içindeki önceki kayıtlar korunur.
 
@@ -41,12 +42,14 @@ function ozetCikar(metin) {
 async function beslemeIdleriniAl(feedUrl) {
   if (!feedUrl) return new Map();
   try {
-    const r = await fetch(feedUrl, {
-      headers: { Accept: 'application/json', 'User-Agent': '657.com.tr x-haberler' },
-      signal: AbortSignal.timeout(10000),
+    const veri = await tekrarDene(async () => {
+      const r = await fetch(feedUrl, {
+        headers: { Accept: 'application/json', 'User-Agent': '657.com.tr x-haberler' },
+        signal: AbortSignal.timeout(10000),
+      });
+      await yanitDogrula(r);
+      return r.json();
     });
-    if (!r.ok) return new Map();
-    const veri = await r.json();
     const harita = new Map();
     if (veri && typeof veri === 'object' && veri.handles && typeof veri.handles === 'object') {
       for (const [handle, ids] of Object.entries(veri.handles)) {
@@ -62,12 +65,14 @@ async function beslemeIdleriniAl(feedUrl) {
 }
 
 async function tweetDetayGetir(handle, id) {
-  const r = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(handle)}/status/${encodeURIComponent(id)}`, {
-    headers: { Accept: 'application/json', 'User-Agent': '657.com.tr haber okuyucu' },
-    signal: AbortSignal.timeout(10000),
+  const veri = await tekrarDene(async () => {
+    const r = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(handle)}/status/${encodeURIComponent(id)}`, {
+      headers: { Accept: 'application/json', 'User-Agent': '657.com.tr haber okuyucu' },
+      signal: AbortSignal.timeout(10000),
+    });
+    await yanitDogrula(r);
+    return r.json();
   });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const veri = await r.json();
   const t = veri?.tweet;
   if (!t || !t.text) throw new Error('tweet metni boş');
   const title = baslikCikar(t.text);
@@ -87,6 +92,7 @@ async function tweetDetayGetir(handle, id) {
 
 export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih = '2000-01-01', feedUrl = process.env.X_HABER_FEED_URL } = {}) {
   const beslemeHarita = await beslemeIdleriniAl(feedUrl);
+  if (feedUrl && !beslemeHarita.size) throw new Error('X duyuru akışı alınamadı');
   const haberler = [];
   const durumlar = [];
 

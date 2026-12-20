@@ -6,8 +6,10 @@ type Kayit = [kaynak: string, tarih: string, baslik: string, url: string, kurum:
 const tarama = document.querySelector<HTMLElement>('[data-haber-tarama]');
 const gecikme = tarama?.querySelector<HTMLElement>('[data-haber-tarama-gecikme]');
 if (tarama && gecikme) {
-  const zaman = Date.parse(tarama.dataset.haberTarama ?? '');
-  const guncelle = () => { gecikme.hidden = !(Number.isFinite(zaman) && Date.now() - zaman > 2 * 60 * 60 * 1000); };
+  const guncelle = () => {
+    const zaman = Date.parse(tarama.dataset.haberTarama ?? '');
+    gecikme.hidden = !(Number.isFinite(zaman) && Date.now() - zaman > 2 * 60 * 60 * 1000);
+  };
   guncelle();
   window.setInterval(guncelle, 60_000);
 }
@@ -19,6 +21,7 @@ if (kok) {
   const durum = kok.querySelector<HTMLElement>('[data-haber-durum]')!;
   const kaynak = kok.dataset.kaynak ?? '';
   const gizlenecek = [...document.querySelectorAll<HTMLElement>('[data-haber-liste]')];
+  let ekler: (Kayit & { arama: string })[] = [];
   let veri: Promise<(Kayit & { arama: string })[]> | null = null;
   const yukle = () => veri ??= fetch(yerelYol('/kurum-haberleri/arama.json')).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then((d: Kayit[]) => d.map(k => ({ ...k, arama: normalize(`${k[2]} ${k[0]} ${k[4]} ${k[5].join(' ')}`) }) as Kayit & { arama: string }));
@@ -30,7 +33,7 @@ if (kok) {
       const tum = await yukle();
       if (normalize(girdi.value.trim()) !== q) return;
       const terimler = q.split(/\s+/);
-      const uygun = tum.filter(k => (!kaynak || (kaynak === 'Personel' ? (k[0] === 'Personel' || k[6] === 1) : kaynak === 'X' ? (k[0] === 'X' || k[0].startsWith('X · ')) : k[0] === kaynak)) && terimler.every(t => k.arama.includes(t)));
+      const uygun = [...ekler,...tum].filter(k => (!kaynak || (kaynak === 'Personel' ? (k[0] === 'Personel' || k[6] === 1) : kaynak === 'X' ? (k[0] === 'X' || k[0].startsWith('X · ')) : k[0] === kaynak)) && terimler.every(t => k.arama.includes(t)));
       gizlenecek.forEach(e => { e.hidden = true; });
       sonucEl.hidden = false;
       durum.textContent = uygun.length ? `${uygun.length.toLocaleString('tr-TR')} sonuç${uygun.length > 100 ? ' (ilk 100 gösteriliyor)' : ''}` : 'Eşleşen haber bulunamadı.';
@@ -62,6 +65,14 @@ if (kok) {
       }));
     } catch { durum.textContent = 'Arama verisi yüklenemedi; sayfayı yenileyin.'; }
   };
+  document.addEventListener('657:duyurular', (e) => {
+    const yeni: import('../lib/kurum-haberleri').KurumHaberi[] = (e as CustomEvent).detail;
+    ekler = yeni.map(h => {
+      const k: Kayit = [h.source,h.date,h.title,h.url,h.institution ?? '',h.tags ?? [],h.personel ? 1 : 0];
+      return Object.assign(k, { arama: normalize([k[2],k[0],k[4],...k[5]].join(' ')) });
+    });
+    if (girdi.value) void ciz();
+  });
   girdi.addEventListener('focus', () => { void yukle(); }, { once: true });
   girdi.addEventListener('input', ciz);
   kok.querySelector('form')?.addEventListener('submit', e => e.preventDefault());
