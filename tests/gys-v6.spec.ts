@@ -363,6 +363,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
       await page.setViewportSize(viewport);
       await temizBasla(page);
       const sh = page.locator('[data-gys-sihirbaz]');
+      await sh.locator('[data-sh-sec="adalet-bakanligi"]').click();
       await sh.locator('[data-sh-devam]').click();
       await sh.locator('[data-sh-sec="adalet-pgm-gys"]').click();
       await sh.locator('[data-sh-devam]').click();
@@ -403,7 +404,8 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     const sh = page.locator('[data-gys-sihirbaz]');
     await expect(sh).toBeVisible();
     await expect(sh.locator('h2')).toHaveText('Kurum seçin');
-    // Tek seçenekli adım hazır işaretlenir.
+    // Çoklu kurum kataloğunda kullanıcı kurumunu seçer.
+    await sh.locator('[data-sh-sec="adalet-bakanligi"]').click();
     await expect(sh.locator('[data-sh-sec="adalet-bakanligi"]')).toHaveAttribute('aria-pressed', 'true');
     await sh.locator('[data-sh-devam]').click();
     await expect(sh.locator('h2')).toHaveText('Sınav türü seçin');

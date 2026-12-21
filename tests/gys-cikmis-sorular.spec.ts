@@ -187,7 +187,7 @@ test('eski çalışma URL’si arşiv kaydına bağlanır ve metadata gösterili
   await page.goto('/gys-app/soru/c25-gys1-6-resmi/');
   await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-sik-id]')).toHaveCount(0);
   await expect(page.locator('[data-gys-arsiv-form="A"] [data-gys-arsiv-izin="metadata-only"]')).toBeVisible();
-  await expect(page.locator('[data-gys-arsiv-form="A"]').getByRole('link', { name: 'Resmî PDF · sayfa 2' })).toBeVisible();
+  await expect(page.locator('[data-gys-arsiv-form="A"]').getByRole('link', { name: 'Resmî PDF, sayfa 2' })).toBeVisible();
   await expect(page.locator('[data-gys-arsiv-form="B"] [data-gys-arsiv-anahtar]')).toHaveText('D');
   await expect(page.getByText('Kesinleşmiş itiraz sonucu teyit edilmedi.', { exact: false })).toBeVisible();
   await page.goto('/gys-app/soru/c23-uds1-9/');

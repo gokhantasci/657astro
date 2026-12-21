@@ -103,8 +103,8 @@ test.describe('Paket 3: Tebligat kitapçığı, kartlar, süreler ve topluluk is
 
     const response = await page.goto(tebligatSayfasi);
     expect(response?.status()).toBe(200);
-    await expect(page.locator('[data-gki-t-yil]')).toHaveText('Kategori (2026): 52 çözüm · doğruluk verisi eksik');
-    await expect(page.locator('[data-gki-t-kategori]')).toContainText('52 çözüm · %63 doğru (33/52)');
+    await expect(page.locator('[data-gki-t-yil]')).toHaveText('Kategori (2026): 52 çözüm, doğruluk verisi eksik');
+    await expect(page.locator('[data-gki-t-kategori]')).toContainText('52 çözüm, %63 doğru (33/52)');
     await expect(page.locator('[data-gki-t-donem]')).toContainText('Bu yıl 52 (doğruluk verisi eksik)');
   });
 });

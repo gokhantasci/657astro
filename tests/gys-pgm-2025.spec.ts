@@ -22,13 +22,11 @@ test.describe('2025 PGM GYS & ÜDS · D01–D03 Kabul Testleri', () => {
     await expect(tumu).toBeChecked();
   });
 
-  test('D01: yalnız Adalet 2025 PGM (10 GYS + 12 ÜDS) bulunur, Ek-2/D TCK içermez ve ortak soru ID paylaşılır', async ({ page }) => {
+  test('D01: Adalet 2025 PGM (10 GYS + 12 ÜDS) bulunur, Ek-2/D TCK içermez ve ortak soru ID paylaşılır', async ({ page }) => {
     await page.goto('/gys-app/sinavlar/');
     await expect(page.locator('h1')).toBeVisible();
     const html = await page.locator('main').textContent();
-    expect(html).not.toContain('Millî Eğitim Bakanlığı');
-    expect(html).not.toContain('Sağlık Bakanlığı');
-    expect(html).not.toContain('İçişleri Bakanlığı');
+    expect(html).toContain('Adalet Bakanlığı');
     expect(html).toContain('Yazı İşleri Müdürü');
     expect(html).toContain('Mühendis (Elektrik-Elektronik)');
 
