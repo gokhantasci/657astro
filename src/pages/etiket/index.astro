@@ -1,0 +1,515 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { ayarlar } from '../../lib/settings';
+import tanexData from '../../data/tanex-sablonlar.json';
+
+const site = ayarlar.site.url;
+const path = '/etiket/';
+const title = 'Sıralı Dosya Etiketi Oluşturucu (Tanex Şablon · Word & Yazdır) | 657.com.tr';
+const description = `Tanex etiket kodunu girin, ${tanexData.count} şablondan (özellikle 8'li A4 TW-2008, TW-2208, TW-2374) birebir milimetrik ölçülerle sıralı dosya numarası etiketi (2026/1–500) oluşturun, Word (.docx) indirin veya doğrudan yazdırın.`;
+
+const quickCodes = ['TW-2008', 'TW-2208', 'TW-2374', 'TW-2408', 'TW-2308', 'TW-2010', 'TW-2014', 'TW-2016'];
+const templates = tanexData.templates;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '657.com.tr Sıralı Dosya Etiketi Oluşturucu',
+    description,
+    url: new URL(path, site).href,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+  },
+];
+---
+<Layout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/">Araçlar</a><span aria-hidden="true">/</span><span aria-current="page">Dosya Etiketi Oluşturucu</span></nav>
+      <div class="dir__head">
+        <h1>Sıralı Dosya Etiketi Oluşturucu</h1>
+        <p>Tanex etiket kodunu seçin; <strong>{tanexData.docxVerifiedCount} resmî Word şablonundan</strong> çekilen birebir milimetrik ölçülerle sıralı dosya numaraları (ör. <code>2026/1–500</code>) hazırlayın. İşlem tamamen tarayıcınızda çalışır; verileriniz sunucuya gönderilmez.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page etiket-app" data-etiket-app>
+    <div class="etiket-grid">
+      <section class="panel etiket-form-panel" data-solid aria-labelledby="etiket-ayar-baslik">
+        <div class="panel__head">
+          <h2 id="etiket-ayar-baslik">Şablon ve Etiket Ayarları</h2>
+          <button type="button" class="btn btn--quiet btn--sm" data-etiket-reset>Varsayılana Dön</button>
+        </div>
+
+        <form class="etiket-form" data-etiket-form aria-labelledby="etiket-ayar-baslik" novalidate>
+          <!-- 1. Şablon Seçimi -->
+          <fieldset class="etiket-fs">
+            <legend>1. Tanex Etiket Şablonu</legend>
+
+            <div class="etiket-quick" role="group" aria-label="Sık kullanılan şablonlar (8'li A4 öncelikli)">
+              {quickCodes.map((code) => {
+                const t = templates.find((x) => x.displayCode === code || x.code === code);
+                if (!t) return null;
+                return (
+                  <button type="button" class="etiket-chip" data-quick-code={t.displayCode} aria-pressed={code === 'TW-2008' ? 'true' : 'false'}>
+                    <strong>{t.displayCode}</strong>
+                    <span>{t.perSheet}'li · {t.labelW.toFixed(0)}×{t.labelH.toFixed(0)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div class="etiket-row-2">
+              <div class="etiket-alan">
+                <label for="et-code-search">Etiket Kodu Ara (yazarak seçin)</label>
+                <span class="etiket-hint" id="et-code-hint">Örn: TW-2008, TW-2208, 99.1, 8'li</span>
+                <input
+                  id="et-code-search"
+                  name="codeSearch"
+                  type="search"
+                  list="tanex-kodlar"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="et-code-hint"
+                  data-in="codeSearch"
+                  value="TW-2008"
+                />
+                <datalist id="tanex-kodlar">
+                  {templates.map((t) => <option value={t.displayCode}>{t.label}</option>)}
+                </datalist>
+              </div>
+
+              <div class="etiket-alan">
+                <label for="et-template-select">Tüm Şablonlar ({templates.length})</label>
+                <span class="etiket-hint">Katalogdan doğrudan seçin</span>
+                <select id="et-template-select" name="templateSelect" data-in="templateSelect">
+                  {templates.map((t) => (
+                    <option value={t.code} selected={t.code === 'TW-2008'}>{t.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <p class="etiket-tpl-info" data-tpl-info role="status"></p>
+            <p class="etiket-tpl-links">
+              <a href="https://www.tanexlabel.com/sablonlar-ve-olculer/" target="_blank" rel="noopener">Tanex Şablonlar ve Ölçüler</a>
+              <span aria-hidden="true">·</span>
+              <a href="#" target="_blank" rel="noopener" data-tpl-source hidden>Orijinal Word şablonu</a>
+            </p>
+          </fieldset>
+
+          <!-- 2. Etiket İçeriği ve Sıralı Numara -->
+          <fieldset class="etiket-fs">
+            <legend>2. Etiket Metinleri ve Sıralama</legend>
+
+            <div class="etiket-alan">
+              <label for="et-line1">Satır 1 (Üst Başlık / Birim Adı)</label>
+              <input id="et-line1" name="line1" type="text" data-in="line1" value="SAKARYA 1. ASLİYE CEZA MAHKEMESİ" />
+            </div>
+
+            <div class="etiket-alan">
+              <label for="et-line2">Satır 2 (Ara Satır — boş bırakılabilir)</label>
+              <span class="etiket-hint" id="et-l2-hint">Boş bırakılırsa yukarıdaki ve aşağıdaki satırlar dikeyde dengeli ortalanır.</span>
+              <input id="et-line2" name="line2" type="text" data-in="line2" aria-describedby="et-l2-hint" placeholder="Örn: ESAS veya SORUŞTURMA" />
+            </div>
+
+            <div class="etiket-check">
+              <input id="et-seq" name="sequential" type="checkbox" data-in="sequential" checked />
+              <label for="et-seq">Satır 3’te sıralı dosya numarası üret</label>
+            </div>
+
+            <div class="etiket-seq-grid" data-seq-fields>
+              <div class="etiket-alan">
+                <label for="et-prefix">Önek (Yıl / Seri)</label>
+                <input id="et-prefix" name="prefix" type="text" data-in="prefix" value="2026/" spellcheck="false" />
+              </div>
+              <div class="etiket-alan">
+                <label for="et-start">Başlangıç No</label>
+                <input id="et-start" name="startNum" type="number" min="0" max="999999" step="1" data-in="startNum" value="1" required />
+              </div>
+              <div class="etiket-alan">
+                <label for="et-end">Bitiş No</label>
+                <input id="et-end" name="endNum" type="number" min="0" max="999999" step="1" data-in="endNum" value="500" required />
+              </div>
+              <div class="etiket-alan">
+                <label for="et-suffix">Sonek (isteğe bağlı)</label>
+                <input id="et-suffix" name="suffix" type="text" data-in="suffix" placeholder="Örn:  E." spellcheck="false" />
+              </div>
+              <div class="etiket-alan">
+                <label for="et-pad">Sıfır Dolgu</label>
+                <select id="et-pad" name="padDigits" data-in="padDigits">
+                  <option value="0" selected>Yok (2026/1)</option>
+                  <option value="2">2 hane (2026/01)</option>
+                  <option value="3">3 hane (2026/001)</option>
+                  <option value="4">4 hane (2026/0001)</option>
+                  <option value="5">5 hane (2026/00001)</option>
+                </select>
+              </div>
+              <div class="etiket-alan">
+                <label for="et-copies">Her Numaradan Kopya</label>
+                <input id="et-copies" name="copies" type="number" min="1" max="50" step="1" data-in="copies" value="1" />
+              </div>
+            </div>
+
+            <div class="etiket-alan" data-fixed-field hidden>
+              <label for="et-line3-fixed">Satır 3 (Sabit Metin)</label>
+              <input id="et-line3-fixed" name="line3Fixed" type="text" data-in="line3Fixed" value="2026/1" />
+            </div>
+
+            <div class="etiket-alan">
+              <label for="et-start-slot">İlk Sayfada Başlangıç Etiketi (yarım yaprak için)</label>
+              <span class="etiket-hint" id="et-slot-hint">Daha önce kullanılmış bir yaprakta kaldığınız etiketten devam edebilirsiniz. Önizlemedeki bir kutuya da tıklayabilirsiniz.</span>
+              <input id="et-start-slot" name="startSlot" type="number" min="1" max="8" step="1" data-in="startSlot" aria-describedby="et-slot-hint" value="1" />
+            </div>
+          </fieldset>
+
+          <!-- 3. Yazı Tipi ve Tasarım -->
+          <fieldset class="etiket-fs">
+            <legend>3. Yazı Tipi, Boyut ve Hizalama</legend>
+
+            <div class="etiket-row-3">
+              <div class="etiket-alan">
+                <label for="et-font">Yazı Tipi</label>
+                <select id="et-font" name="font" data-in="font">
+                  <option value="Arial" selected>Arial</option>
+                  <option value="Calibri">Calibri</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Tahoma">Tahoma</option>
+                  <option value="Verdana">Verdana</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Consolas">Consolas</option>
+                  <option value="Red Hat Display">Red Hat Display (Önizleme)</option>
+                </select>
+              </div>
+              <div class="etiket-alan">
+                <label for="et-line-gap">Satır Aralığı (pt)</label>
+                <input id="et-line-gap" name="lineGapPt" type="number" min="0" max="24" step="0.5" data-in="lineGapPt" value="3" />
+              </div>
+              <div class="etiket-alan">
+                <label for="et-pad-mm">İç Boşluk (mm)</label>
+                <input id="et-pad-mm" name="padMm" type="number" min="0" max="15" step="0.5" data-in="padMm" value="3" />
+              </div>
+            </div>
+
+            <div class="etiket-size-grid">
+              <div class="etiket-size-item">
+                <label for="et-size1">Satır 1 Punto</label>
+                <input id="et-size1" name="size1" type="number" min="6" max="48" step="0.5" data-in="size1" value="12" />
+                <label class="etiket-inline-chk"><input type="checkbox" name="bold1" data-in="bold1" checked /> Kalın</label>
+              </div>
+              <div class="etiket-size-item">
+                <label for="et-size2">Satır 2 Punto</label>
+                <input id="et-size2" name="size2" type="number" min="6" max="48" step="0.5" data-in="size2" value="11" />
+                <label class="etiket-inline-chk"><input type="checkbox" name="bold2" data-in="bold2" /> Kalın</label>
+              </div>
+              <div class="etiket-size-item">
+                <label for="et-size3">Satır 3 Punto</label>
+                <input id="et-size3" name="size3" type="number" min="6" max="72" step="0.5" data-in="size3" value="18" />
+                <label class="etiket-inline-chk"><input type="checkbox" name="bold3" data-in="bold3" checked /> Kalın</label>
+              </div>
+            </div>
+
+            <div class="etiket-row-2">
+              <fieldset class="etiket-radio-fs">
+                <legend>Yatay Hizalama</legend>
+                <label><input type="radio" name="hAlign" value="left" /> Sol</label>
+                <label><input type="radio" name="hAlign" value="center" checked /> Orta</label>
+                <label><input type="radio" name="hAlign" value="right" /> Sağ</label>
+              </fieldset>
+              <fieldset class="etiket-radio-fs">
+                <legend>Dikey Hizalama</legend>
+                <label><input type="radio" name="vAlign" value="top" /> Üst</label>
+                <label><input type="radio" name="vAlign" value="center" checked /> Orta</label>
+                <label><input type="radio" name="vAlign" value="bottom" /> Alt</label>
+              </fieldset>
+            </div>
+
+            <div class="etiket-checks-row">
+              <label class="etiket-inline-chk"><input type="checkbox" name="showGuideScreen" data-in="showGuideScreen" checked /> Önizlemede kesim çizgilerini göster</label>
+              <label class="etiket-inline-chk"><input type="checkbox" name="printBorder" data-in="printBorder" /> Word ve yazdırmada ince deneme kenarlığı çiz</label>
+            </div>
+          </fieldset>
+
+          <!-- 4. Gelişmiş Ölçü & Kalibrasyon -->
+          <details class="etiket-details">
+            <summary>Ölçüleri elle ince ayar yap / Yazıcı kaydırma (mm)</summary>
+            <div class="etiket-details__ic">
+              <p class="etiket-hint">Yazıcınız etiketleri 1–2 mm sağa/aşağı kaydırıyorsa aşağıdaki kaydırma değerleriyle milimetrik kalibrasyon yapabilirsiniz.</p>
+              <div class="etiket-row-3">
+                <div class="etiket-alan"><label for="et-off-x">Yatay Kaydırma (mm)</label><input id="et-off-x" type="number" min="-20" max="20" step="0.5" data-in="offsetX" value="0" /></div>
+                <div class="etiket-alan"><label for="et-off-y">Dikey Kaydırma (mm)</label><input id="et-off-y" type="number" min="-20" max="20" step="0.5" data-in="offsetY" value="0" /></div>
+                <div class="etiket-alan"><label for="et-m-top">Üst Kenar (mm)</label><input id="et-m-top" type="number" min="0" max="80" step="0.1" data-in="marginTop" value="14.01" /></div>
+                <div class="etiket-alan"><label for="et-m-left">Sol Kenar (mm)</label><input id="et-m-left" type="number" min="0" max="80" step="0.1" data-in="marginLeft" value="5.01" /></div>
+                <div class="etiket-alan"><label for="et-cols">Sütun Sayısı</label><input id="et-cols" type="number" min="1" max="20" step="1" data-in="cols" value="2" /></div>
+                <div class="etiket-alan"><label for="et-rows">Satır Sayısı</label><input id="et-rows" type="number" min="1" max="50" step="1" data-in="rows" value="4" /></div>
+                <div class="etiket-alan"><label for="et-lw">Etiket Genişliği (mm)</label><input id="et-lw" type="number" min="5" max="210" step="0.1" data-in="labelW" value="99.11" /></div>
+                <div class="etiket-alan"><label for="et-lh">Etiket Yüksekliği (mm)</label><input id="et-lh" type="number" min="5" max="297" step="0.1" data-in="labelH" value="67.72" /></div>
+                <div class="etiket-alan"><label for="et-cgap">Sütun Arası (mm)</label><input id="et-cgap" type="number" min="0" max="50" step="0.1" data-in="colGap" value="2.7" /></div>
+                <div class="etiket-alan"><label for="et-rgap">Satır Arası (mm)</label><input id="et-rgap" type="number" min="0" max="50" step="0.1" data-in="rowGap" value="0" /></div>
+                <div class="etiket-alan"><label for="et-pw">Sayfa Genişliği (mm)</label><input id="et-pw" type="number" min="50" max="420" step="0.5" data-in="pageW" value="210" /></div>
+                <div class="etiket-alan"><label for="et-ph">Sayfa Yüksekliği (mm)</label><input id="et-ph" type="number" min="50" max="594" step="0.5" data-in="pageH" value="297" /></div>
+              </div>
+            </div>
+          </details>
+
+          <p class="etiket-error" data-etiket-error role="alert" hidden></p>
+
+          <div class="etiket-actions">
+            <button type="submit" class="btn" data-etiket-docx>
+              <Icon name="download" size={18} />
+              <span>Word (.docx) İndir</span>
+            </button>
+            <button type="button" class="btn btn--quiet" data-etiket-print>
+              <Icon name="print" size={18} />
+              <span>Doğrudan Yazdır</span>
+            </button>
+          </div>
+          <p class="etiket-status" data-etiket-status role="status"></p>
+        </form>
+      </section>
+
+      <!-- Önizleme -->
+      <aside class="panel etiket-preview-panel" data-solid aria-labelledby="etiket-onizleme-baslik">
+        <div class="panel__head">
+          <h2 id="etiket-onizleme-baslik">A4 Önizleme</h2>
+          <div class="etiket-pager">
+            <button type="button" class="btn btn--quiet btn--sm" data-page-prev aria-label="Önceki sayfa">«</button>
+            <span class="etiket-page-label" data-page-label>Sayfa 1 / 63</span>
+            <button type="button" class="btn btn--quiet btn--sm" data-page-next aria-label="Sonraki sayfa">»</button>
+            <label class="visually-hidden" for="et-page-jump">Sayfaya git</label>
+            <input id="et-page-jump" class="etiket-jump" type="number" min="1" max="63" value="1" data-page-jump aria-label="Sayfa numarası" />
+          </div>
+        </div>
+        <div class="etiket-preview-body">
+          <p class="etiket-preview-meta" data-preview-meta></p>
+          <div class="etiket-sheet-wrap">
+            <div data-preview-sheet></div>
+          </div>
+          <p class="etiket-print-tip">
+            <strong>Yazdırma ipucu:</strong> Etiket kâğıdına basmadan önce düz A4 kâğıda <em>“ince deneme kenarlığı”</em> açıkken tek sayfa bastırıp ışığa tutarak kontrol edin. Ölçeği mutlaka <strong>%100 / Gerçek boyut</strong> (sığdırmasız) seçin.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>import '../../scripts/etiket';</script>
+</Layout>
+
+<style is:global>
+.etiket-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .etiket-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.etiket-form { padding: var(--space-lg); display: grid; gap: var(--space-lg); }
+.etiket-fs {
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md, 10px);
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.etiket-fs > legend {
+  padding-inline: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.etiket-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.etiket-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6px 10px;
+  min-height: 44px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  line-height: 1.25;
+}
+.etiket-chip:hover { background: var(--color-paper-3); }
+.etiket-chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: color-mix(in oklab, var(--color-accent) 12%, var(--color-paper-2));
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.etiket-chip strong { font-size: var(--text-sm); }
+.etiket-chip span { color: var(--color-muted); }
+
+.etiket-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.etiket-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+.etiket-seq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+.etiket-size-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+@media (max-width: 640px) {
+  .etiket-row-2, .etiket-row-3, .etiket-seq-grid, .etiket-size-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.etiket-alan { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.etiket-alan label, .etiket-size-item > label:first-child {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.etiket-hint { font-size: 0.78rem; color: var(--color-muted); line-height: 1.3; }
+.etiket-alan input, .etiket-alan select, .etiket-size-item input[type="number"], .etiket-jump {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-grid-strong);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: max(1rem, 0.95em);
+}
+.etiket-alan input:user-invalid { border-color: #c53030; }
+.etiket-size-item { display: grid; gap: 6px; }
+.etiket-check, .etiket-inline-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.etiket-check input, .etiket-inline-chk input, .etiket-radio-fs input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+.etiket-radio-fs {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm, 6px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.etiket-radio-fs > legend { font-size: var(--text-xs); font-weight: 600; color: var(--color-muted); padding-inline: 4px; }
+.etiket-radio-fs label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); cursor: pointer; }
+.etiket-checks-row { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 4px; }
+
+.etiket-tpl-info { font-size: var(--text-xs); color: var(--color-ink); background: var(--color-paper-2); padding: 8px 10px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--color-rule); }
+.etiket-tpl-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--text-xs); color: var(--color-muted); }
+.etiket-tpl-links a { color: var(--color-accent-text); }
+
+.etiket-details {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md, 10px);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper-2);
+}
+.etiket-details > summary { cursor: pointer; font-weight: 600; font-size: var(--text-sm); padding-block: 4px; }
+.etiket-details__ic { padding-top: var(--space-sm); display: grid; gap: var(--space-sm); }
+
+.etiket-error {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: #fde8e8;
+  color: #9b1c1c;
+  border: 1px solid #f8b4b4;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.etiket-error.is-warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.etiket-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.etiket-actions .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; }
+.btn--sm { padding: 6px 10px; min-height: 36px; font-size: var(--text-xs); }
+.etiket-status { font-size: var(--text-xs); color: var(--color-muted); min-height: 1.2em; }
+
+/* Preview Panel */
+.etiket-preview-panel { position: sticky; top: 84px; }
+@media (max-width: 960px) { .etiket-preview-panel { position: static; } }
+.etiket-pager { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.etiket-page-label { font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.etiket-jump { width: 64px; min-height: 36px; padding: 4px 6px; font-size: var(--text-xs); }
+.etiket-preview-body { padding: var(--space-md); display: grid; gap: var(--space-sm); }
+.etiket-preview-meta { font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.etiket-sheet-wrap {
+  width: 100%;
+  background: var(--color-paper-3);
+  padding: 12px;
+  border-radius: var(--radius-sm, 6px);
+  display: grid;
+  justify-items: center;
+}
+[data-preview-sheet] { width: 100%; max-width: 460px; }
+
+.etiket-sheet--preview {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.etiket-cell {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: transparent;
+  border: 0;
+  color: #000000;
+  line-height: 1.15;
+  cursor: default;
+}
+button.etiket-cell { cursor: pointer; }
+button.etiket-cell:hover { background: rgba(15, 123, 166, 0.08); }
+button.etiket-cell:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; z-index: 2; }
+.etiket-sheet--preview.has-guide .etiket-cell {
+  border: 1px dashed rgba(100, 116, 139, 0.55);
+}
+.etiket-sheet--preview .etiket-cell.is-empty { background: rgba(148, 163, 184, 0.08); }
+.etiket-bos-not { font-size: 2.2cqw; color: #94a3b8; text-align: center; width: 100%; }
+.etiket-satir { display: block; width: 100%; overflow-wrap: break-word; }
+.etiket-print-tip { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.45; }
+
+/* Print Mode */
+.etiket-print-root { display: none; }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body[data-etiket-yazdir] > :not(#etiket-print-root) { display: none !important; }
+  body[data-etiket-yazdir] #etiket-print-root { display: block !important; margin: 0; padding: 0; }
+  .etiket-sheet--print {
+    position: relative;
+    background: #fff;
+    color: #000;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+    margin: 0;
+  }
+  .etiket-sheet--print:last-of-type { break-after: auto; page-break-after: auto; }
+  .etiket-sheet--print.has-border .etiket-cell {
+    border: 0.25pt dashed #888;
+  }
+  .etiket-sheet--print .etiket-cell {
+    background: transparent;
+  }
+}
+</style>

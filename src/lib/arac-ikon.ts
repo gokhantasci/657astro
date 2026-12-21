@@ -104,6 +104,7 @@ const ARAC_IKON: Record<string, string> = {
   'udf-goruntuleyici': 'eye',
   'udf-editor': 'document',
   'udf-birlestirme': 'layers',
+  'etiket-olusturucu': 'print',
   'derdest': 'table',
   'sgk-hizmet': 'table',
   'hukuk-tam-kabul': 'check',
