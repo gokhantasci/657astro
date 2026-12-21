@@ -1,0 +1,423 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CanliBilgiSekmeleri from '../../components/CanliBilgiSekmeleri.astro';
+import turkiyeIller from '../../data/turkiye-iller.json';
+import namazVeri from '../../data/namaz-vakitleri.json';
+
+const baslik = 'Namaz Vakitleri — 81 İl Diyanet Ezan Saatleri ve Kıble Yönü';
+const aciklama = 'Diyanet İşleri Başkanlığı verileriyle 81 il ve ilçeleri için günlük ve aylık namaz vakitleri, sıradaki vakte canlı geri sayım, hicri takvim, Cuma vakti ve kıble pusulası.';
+const baslangicVeri = {
+  guncelleme: namazVeri.guncelleme,
+  kaynak: namazVeri.kaynak,
+  iller: turkiyeIller,
+  vakitler: namazVeri.vakitler,
+};
+const hizliPlakalar = ['34', '06', '35', '54', '16', '07', '42', '01', '27', '61', '65'];
+const hizliIller = hizliPlakalar
+  .map((p) => turkiyeIller.find((x) => x.plaka === p))
+  .filter((x): x is (typeof turkiyeIller)[number] => Boolean(x));
+---
+<Layout title={`${baslik} | 657.com.tr`} description={aciklama} path="/namaz-vakitleri/">
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span>/</span><span aria-current="page">Namaz Vakitleri</span>
+      </nav>
+      <CanliBilgiSekmeleri aktif="namaz" />
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>Namaz Vakitleri</h1>
+          <p>Diyanet İşleri Başkanlığı esaslı · 81 il ve ilçe · Tüm saatler TSİ (UTC+3)</p>
+        </div>
+        <div class="nmz-durum-bar">
+          <span class="nmz-pill" data-nmz-durum>Diyanet verisi</span>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-nmz-konum>Konumumu kullan</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page nmz-page">
+    <!-- İl / İlçe seçimi -->
+    <section class="panel nmz-secim-panel" data-solid aria-label="Konum seçimi">
+      <div class="nmz-secim-grid">
+        <label class="nmz-alan">
+          <span>İl</span>
+          <select data-nmz-il>
+            {turkiyeIller.map((il) => (
+              <option value={il.plaka} selected={il.plaka === '06'}>{il.plaka} · {il.ad}</option>
+            ))}
+          </select>
+        </label>
+        <label class="nmz-alan">
+          <span>İlçe</span>
+          <select data-nmz-ilce>
+            <option value="">İl merkezi</option>
+          </select>
+        </label>
+        <div class="nmz-hizli-wrap">
+          <span class="nmz-hizli-lbl">Hızlı seçim</span>
+          <div class="nmz-hizli-chip">
+            {hizliIller.map((il) => (
+              <button type="button" class="nmz-chip" data-nmz-chip={il.plaka}>{il.ad}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıradaki vakit geri sayım + tarih -->
+    <section class="panel nmz-hero" data-solid aria-live="polite">
+      <div class="nmz-hero__sol">
+        <div class="nmz-hero__ust">
+          <strong class="nmz-hero__yer" data-nmz-yer>Ankara</strong>
+          <span class="nmz-hero__tarih" data-nmz-tarih>—</span>
+        </div>
+        <div class="nmz-hero__vakit-satir">
+          <div>
+            <span class="nmz-hero__etiket" data-nmz-sonraki-ad>Sıradaki vakit</span>
+            <strong class="nmz-hero__saat num" data-nmz-sonraki-saat>--:--</strong>
+          </div>
+          <div class="nmz-geri-sayim">
+            <span class="nmz-hero__etiket">Kalan süre</span>
+            <strong class="nmz-geri-deger num" data-nmz-kalan>--:--:--</strong>
+          </div>
+        </div>
+        <div class="nmz-progress" aria-hidden="true">
+          <div class="nmz-progress__fill" data-nmz-ilerleme></div>
+        </div>
+      </div>
+      <div class="nmz-hero__sag">
+        <div class="nmz-mini">
+          <span>Hicri tarih</span>
+          <strong data-nmz-hicri>—</strong>
+        </div>
+        <div class="nmz-mini">
+          <span>Cuma vakti</span>
+          <strong class="num" data-nmz-cuma>—</strong>
+        </div>
+        <div class="nmz-mini">
+          <span>Yarın İmsak</span>
+          <strong class="num" data-nmz-yarin-imsak>—</strong>
+        </div>
+        <div class="nmz-mini">
+          <span>Yarın Akşam</span>
+          <strong class="num" data-nmz-yarin-aksam>—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Günlük 6 vakit -->
+    <section class="nmz-vakit-grid" aria-label="Bugünün namaz vakitleri" data-nmz-kartlar></section>
+
+    <!-- Kıble + Hızlı bilgi -->
+    <div class="nmz-alt-grid">
+      <section class="panel" data-solid aria-labelledby="nmz-kible-baslik">
+        <div class="panel__head">
+          <h2 id="nmz-kible-baslik">Kıble Yönü ve Pusula</h2>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-nmz-pusula-btn>Canlı pusula (mobil)</button>
+        </div>
+        <div class="nmz-kible">
+          <div class="nmz-pusula-wrap">
+            <svg viewBox="0 0 180 180" class="nmz-pusula" role="img" aria-label="Kıble yönü pusulası">
+              <circle cx="90" cy="90" r="80" class="nmz-pusula-halka" />
+              <circle cx="90" cy="90" r="64" class="nmz-pusula-ic" />
+              <g data-nmz-kadran>
+                <text x="90" y="24" text-anchor="middle" class="nmz-yon-kuzey">K</text>
+                <text x="90" y="166" text-anchor="middle" class="nmz-yon">G</text>
+                <text x="160" y="94" text-anchor="middle" class="nmz-yon">D</text>
+                <text x="20" y="94" text-anchor="middle" class="nmz-yon">B</text>
+              </g>
+              <g data-nmz-igne transform="rotate(160 90 90)">
+                <polygon points="90,26 98,90 90,82 82,90" class="nmz-igne-kible" />
+                <polygon points="90,154 96,90 90,98 84,90" class="nmz-igne-arka" />
+              </g>
+              <circle cx="90" cy="90" r="6" class="nmz-merkez" />
+            </svg>
+          </div>
+          <div class="nmz-kible-bilgi">
+            <div class="nmz-kible-satir">
+              <span>Kıble açısı (kuzeyden)</span>
+              <strong class="num" data-nmz-kible-aci>—</strong>
+            </div>
+            <div class="nmz-kible-satir">
+              <span>Pusula yönü</span>
+              <strong data-nmz-kible-yon>—</strong>
+            </div>
+            <div class="nmz-kible-satir">
+              <span>Kâbe’ye kuş uçuşu</span>
+              <strong class="num" data-nmz-kabe-km>—</strong>
+            </div>
+            <div class="nmz-kible-satir">
+              <span>Kıble saati (Diyanet)</span>
+              <strong class="num" data-nmz-kible-saati>—</strong>
+            </div>
+            <p class="nmz-pusula-not" data-nmz-pusula-not>İl merkezi koordinatına göre büyük daire açısı hesaplanır.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" data-solid aria-labelledby="nmz-ozet-baslik">
+        <div class="panel__head">
+          <h2 id="nmz-ozet-baslik">Kaynak ve Hesaplama Bilgisi</h2>
+        </div>
+        <div class="nmz-bilgi-kutu">
+          <p>
+            <strong>Vakit kaynağı:</strong>{' '}
+            <a href="https://namazvakitleri.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">Diyanet İşleri Başkanlığı Namaz Vakitleri</a>.
+            81 il merkezi verileri resmî Diyanet takviminden periyodik olarak yenilenir ve çevrimdışı/anında açılış için sayfada önbelleklenir.
+          </p>
+          <p>
+            <strong>İlçe ve yedek hesaplama:</strong> İlçe seçildiğinde vakitler canlı çekilir; bağlantı sorunu olursa Diyanet hesaplama yöntemini kullanan{' '}
+            <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">AlAdhan API (method=13)</a>{' '}
+            yedek olarak devreye girer.
+          </p>
+          <p>
+            <strong>Ayet ve hadis kaynakları:</strong>{' '}
+            <a href="https://kuran.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">kuran.diyanet.gov.tr</a>{' '}
+            ve{' '}
+            <a href="https://hadislerleislam.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">Hadislerle İslam</a>.
+          </p>
+          <p class="nmz-muted" data-nmz-guncel></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Aylık tablo -->
+    <section class="panel" data-solid aria-labelledby="nmz-aylik-baslik">
+      <div class="panel__head">
+        <h2 id="nmz-aylik-baslik">Aylık Namaz Vakitleri</h2>
+        <span class="nmz-muted" data-nmz-tablo-ozet>—</span>
+      </div>
+      <div class="nmz-tablo-sar">
+        <table class="nmz-tablo">
+          <thead>
+            <tr>
+              <th scope="col">Miladi Tarih</th>
+              <th scope="col">Hicri Tarih</th>
+              <th scope="col" class="num">İmsak</th>
+              <th scope="col" class="num">Güneş</th>
+              <th scope="col" class="num">Öğle</th>
+              <th scope="col" class="num">İkindi</th>
+              <th scope="col" class="num">Akşam</th>
+              <th scope="col" class="num">Yatsı</th>
+            </tr>
+          </thead>
+          <tbody data-nmz-tablo-govde></tbody>
+        </table>
+      </div>
+      <p class="nmz-not">
+        Veri kaynakları:{' '}
+        <a href="https://namazvakitleri.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">T.C. Diyanet İşleri Başkanlığı</a>{' '}
+        · Yedek:{' '}
+        <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">AlAdhan (method=13)</a>.
+        Miladi ve hicri tarihler ile vakitler Diyanet esaslarına göredir.
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="nmaz-baslangic" set:html={JSON.stringify(baslangicVeri)} />
+</Layout>
+
+<style>
+  .nmz-page { display: grid; gap: 20px; }
+  .nmz-page .panel { padding: 18px 20px; }
+  .nmz-page .panel__head {
+    padding: 0 0 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--color-rule);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nmz-durum-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .nmz-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: color-mix(in srgb, #16a34a 15%, transparent);
+    color: light-dark(#15803d, #86efac);
+  }
+  .nmz-pill[data-durum="yedek"] {
+    background: color-mix(in srgb, #d97706 16%, transparent);
+    color: light-dark(#92400e, #fcd34d);
+  }
+  .nmz-muted { margin: 0; font-size: 12.5px; color: var(--color-ink-2); }
+
+  .nmz-secim-grid {
+    display: grid;
+    grid-template-columns: minmax(190px, 230px) minmax(180px, 220px) minmax(0, 1fr);
+    gap: 14px;
+    align-items: end;
+  }
+  @media (max-width: 900px) { .nmz-secim-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .nmz-secim-grid { grid-template-columns: 1fr; } }
+  .nmz-alan { display: grid; gap: 4px; font-size: 12.5px; color: var(--color-ink-2); }
+  .nmz-alan select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  .nmz-hizli-wrap { display: grid; gap: 5px; }
+  .nmz-hizli-lbl { font-size: 12.5px; color: var(--color-ink-2); }
+  .nmz-hizli-chip { display: flex; flex-wrap: wrap; gap: 6px; }
+  :global(.nmz-chip) {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+  }
+  :global(.nmz-chip:hover), :global(.nmz-chip[aria-pressed="true"]) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 14%, var(--color-paper));
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .nmz-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 20px;
+    background: linear-gradient(135deg, #132036 0%, #1d3254 100%) !important;
+    color: #f8fafc;
+    border-color: #1e3a5f !important;
+    padding: 22px 24px !important;
+  }
+  @media (max-width: 860px) { .nmz-hero { grid-template-columns: 1fr; } }
+  .nmz-hero__ust { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 14px; }
+  .nmz-hero__yer { font-size: 22px; font-weight: 700; color: #fff; }
+  .nmz-hero__tarih { font-size: 13.5px; color: #cbd5e1; }
+  .nmz-hero__vakit-satir { display: flex; flex-wrap: wrap; gap: 20px 36px; align-items: flex-end; }
+  .nmz-hero__etiket { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
+  .nmz-hero__saat { font-size: 38px; line-height: 1; font-weight: 700; color: #fff; }
+  .nmz-geri-deger { font-size: 38px; line-height: 1; font-weight: 700; color: #7dd3fc; font-variant-numeric: tabular-nums; }
+  .nmz-progress { margin-top: 18px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+  .nmz-progress__fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; transition: width 0.6s ease; }
+
+  .nmz-hero__sag {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-content: center;
+  }
+  .nmz-mini {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    gap: 3px;
+  }
+  .nmz-mini span { font-size: 12px; color: #cbd5e1; }
+  .nmz-mini strong { font-size: 16px; color: #fff; font-weight: 700; }
+
+  .nmz-vakit-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 980px) { .nmz-vakit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .nmz-vakit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  :global(.nmz-vakit-kart) {
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    display: grid;
+    gap: 6px;
+    text-align: center;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  :global(.nmz-vakit-kart__ad) { font-size: 13px; font-weight: 600; color: var(--color-ink-2); }
+  :global(.nmz-vakit-kart__saat) { font-size: 26px; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  :global(.nmz-vakit-kart__rozet) { font-size: 11px; font-weight: 700; color: var(--color-ink-2); min-height: 16px; }
+  :global(.nmz-vakit-kart[data-durum="sonraki"]) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 9%, var(--color-paper));
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+  :global(.nmz-vakit-kart[data-durum="sonraki"] .nmz-vakit-kart__rozet) { color: var(--color-accent); }
+  :global(.nmz-vakit-kart[data-durum="aktif"]) {
+    border-color: light-dark(#16a34a, #22c55e);
+  }
+  :global(.nmz-vakit-kart[data-durum="aktif"] .nmz-vakit-kart__rozet) { color: light-dark(#15803d, #86efac); }
+
+  .nmz-alt-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .nmz-alt-grid { grid-template-columns: 1fr; } }
+
+  .nmz-kible { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .nmz-pusula-wrap { flex: none; }
+  .nmz-pusula { width: 172px; height: 172px; display: block; }
+  .nmz-pusula-halka { fill: var(--color-paper-2); stroke: var(--color-rule); stroke-width: 2; }
+  .nmz-pusula-ic { fill: none; stroke: var(--color-rule); stroke-width: 1; stroke-dasharray: 4 4; }
+  .nmz-yon-kuzey { fill: #dc2626; font-size: 13px; font-weight: 700; }
+  .nmz-yon { fill: var(--color-ink-2); font-size: 12px; font-weight: 600; }
+  .nmz-igne-kible { fill: #15803d; }
+  .nmz-igne-arka { fill: #94a3b8; }
+  .nmz-merkez { fill: var(--color-ink); }
+  .nmz-kible-bilgi { flex: 1; min-width: 210px; display: grid; gap: 8px; }
+  .nmz-kible-satir {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 13.5px;
+  }
+  .nmz-kible-satir span { color: var(--color-ink-2); }
+  .nmz-pusula-not { margin: 4px 0 0; font-size: 12px; color: var(--color-ink-2); }
+
+  .nmz-bilgi-kutu { display: grid; gap: 10px; font-size: 13.5px; line-height: 1.55; color: var(--color-ink-2); }
+  .nmz-bilgi-kutu p { margin: 0; }
+  .nmz-bilgi-kutu strong { color: var(--color-ink); }
+
+  .nmz-tablo-sar { overflow-x: auto; border: 1px solid var(--color-rule); border-radius: 10px; background: var(--color-paper); }
+  .nmz-tablo { width: 100%; border-collapse: collapse; font-family: var(--font-body, 'Red Hat Text', system-ui, sans-serif); font-size: 13.5px; color: var(--color-ink); }
+  .nmz-tablo thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    background: var(--color-paper-3);
+    border-bottom: 1px solid var(--color-rule);
+    white-space: nowrap;
+  }
+  .nmz-tablo thead th.num { text-align: right; }
+  :global(.nmz-tablo tbody td) { padding: 10px 14px; border-bottom: 1px solid var(--color-rule); white-space: nowrap; }
+  :global(.nmz-tablo tbody tr:last-child td) { border-bottom: 0; }
+  :global(.nmz-tablo tbody td.num) { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+  :global(.nmz-tablo tbody tr[data-bugun="1"]) {
+    background: color-mix(in srgb, var(--color-accent) 11%, var(--color-paper));
+    box-shadow: inset 3px 0 0 var(--color-accent);
+    font-weight: 700;
+  }
+  :global(.nmz-tablo tbody tr[data-cuma="1"] td:first-child) {
+    color: light-dark(#15803d, #86efac);
+    font-weight: 600;
+  }
+  .nmz-not { margin: 14px 0 0; font-size: 12.5px; color: var(--color-ink-2); line-height: 1.5; }
+</style>
+
+<script>
+  import '../../scripts/namaz-vakitleri';
+</script>

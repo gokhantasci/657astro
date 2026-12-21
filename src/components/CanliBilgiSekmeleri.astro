@@ -1,0 +1,52 @@
+---
+interface Props {
+  aktif: 'deprem' | 'namaz' | 'hava';
+}
+const { aktif } = Astro.props;
+const ogeler = [
+  { id: 'deprem', href: '/deprem/', label: 'Son Depremler' },
+  { id: 'namaz', href: '/namaz-vakitleri/', label: 'Namaz Vakitleri' },
+  { id: 'hava', href: '/hava-durumu/', label: 'Hava Durumu' },
+] as const;
+---
+<nav class="canli-sekmeler" aria-label="Canlı bilgi sayfaları">
+  {ogeler.map((o) => (
+    <a
+      class="canli-sekme"
+      href={o.href}
+      aria-current={aktif === o.id ? 'page' : undefined}
+    >
+      {o.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .canli-sekmeler {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+  }
+  .canli-sekme {
+    padding: 6px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+    text-decoration: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  .canli-sekme:hover {
+    color: var(--color-ink);
+    background: var(--color-paper-2);
+  }
+  .canli-sekme[aria-current="page"] {
+    background: var(--color-accent);
+    color: var(--color-accent-ink, #fff);
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CanliBilgiSekmeleri from '../../components/CanliBilgiSekmeleri.astro';
 import trHarita from '../../data/tr-iller-harita.json';
 import sonDepremler from '../../data/son-depremler.json';
 
@@ -19,6 +20,7 @@ const baslangicVeri = {
       <nav class="crumbs" aria-label="Konum">
         <a href="/">Anasayfa</a><span>/</span><span aria-current="page">Son Depremler</span>
       </nav>
+      <CanliBilgiSekmeleri aktif="deprem" />
       <div class="portal-sayfa-basligi__satir">
         <div class="dir__head">
           <h1>Son Depremler</h1>

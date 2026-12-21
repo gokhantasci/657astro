@@ -1,0 +1,474 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CanliBilgiSekmeleri from '../../components/CanliBilgiSekmeleri.astro';
+import trHarita from '../../data/tr-iller-harita.json';
+import havaVeri from '../../data/hava-durumu-81.json';
+
+const baslik = 'Hava Durumu — 81 İl Canlı Tahmin, Saatlik Grafik ve Harita';
+const aciklama = 'Open-Meteo verileriyle Türkiye 81 il ve ilçeleri için anlık hava durumu, hissedilen sıcaklık, nem, rüzgâr, basınç, UV indeksi, hava kalitesi, 24 saatlik ve 7 günlük tahmin.';
+const baslangicVeri = {
+  guncelleme: havaVeri.guncelleme,
+  kaynak: havaVeri.kaynak,
+  iller: havaVeri.iller,
+  proj: trHarita.proj,
+};
+const hizliPlakalar = ['34', '06', '35', '54', '16', '07', '42', '01', '27', '61', '65'];
+const hizliIller = hizliPlakalar
+  .map((p) => havaVeri.iller.find((x) => x.plaka === p))
+  .filter((x): x is (typeof havaVeri.iller)[number] => Boolean(x));
+---
+<Layout title={`${baslik} | 657.com.tr`} description={aciklama} path="/hava-durumu/">
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span>/</span><span aria-current="page">Hava Durumu</span>
+      </nav>
+      <CanliBilgiSekmeleri aktif="hava" />
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>Hava Durumu</h1>
+          <p>81 il ve ilçe araması · Saatlik, 7 günlük tahmin ve hava kalitesi · Tüm saatler TSİ (UTC+3)</p>
+        </div>
+        <div class="hv-durum-bar">
+          <span class="hv-pill" data-hv-durum>Anlık görüntü hazır</span>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-hv-konum>Konumumu kullan</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page hv-page">
+    <!-- İl seçici + İlçe / yer arama -->
+    <section class="panel" data-solid aria-label="Konum seçimi">
+      <div class="hv-secim-grid">
+        <label class="hv-alan">
+          <span>İl</span>
+          <select data-hv-il>
+            {havaVeri.iller.map((il) => (
+              <option value={il.plaka} selected={il.plaka === '06'}>{il.plaka} · {il.ad}</option>
+            ))}
+          </select>
+        </label>
+        <div class="hv-alan hv-ara-wrap">
+          <label for="hv-ara-input">İlçe veya yer ara</label>
+          <input id="hv-ara-input" type="search" placeholder="Örn: Adapazarı, Çankaya, Bodrum…" autocomplete="off" data-hv-ara />
+          <div class="hv-ara-sonuc" role="listbox" data-hv-ara-sonuc hidden></div>
+        </div>
+        <div class="hv-hizli-wrap">
+          <span class="hv-hizli-lbl">Hızlı seçim</span>
+          <div class="hv-hizli-chip">
+            {hizliIller.map((il) => (
+              <button type="button" class="hv-chip" data-hv-chip={il.plaka}>{il.ad}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anlık hava kartı -->
+    <section class="panel hv-hero" data-solid aria-live="polite">
+      <div class="hv-hero__sol">
+        <div class="hv-hero__ikon" data-hv-ikon aria-hidden="true"></div>
+        <div>
+          <div class="hv-hero__yer" data-hv-yer>Ankara</div>
+          <div class="hv-hero__sicaklik-satir">
+            <strong class="hv-hero__derece num" data-hv-sicaklik>—°</strong>
+            <div>
+              <strong class="hv-hero__durum" data-hv-durum-ad>—</strong>
+              <p class="hv-hero__alt" data-hv-hissedilen-ozet>—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hv-hero__sag">
+        <div class="hv-mini">
+          <span>Bugün en düşük / yüksek</span>
+          <strong class="num" data-hv-minmax>—</strong>
+        </div>
+        <div class="hv-mini">
+          <span>Gündoğumu / Günbatımı</span>
+          <strong class="num" data-hv-gun>—</strong>
+        </div>
+        <div class="hv-mini">
+          <span>Gün uzunluğu</span>
+          <strong class="num" data-hv-gun-uzun>—</strong>
+        </div>
+        <div class="hv-mini">
+          <span>Hava kalitesi (AQI)</span>
+          <strong data-hv-aqi>Yükleniyor…</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne çıkan KPI'lar -->
+    <section class="hv-kpi-grid" aria-label="Hava ayrıntıları">
+      <div class="panel hv-kpi" data-solid>
+        <span class="hv-kpi__etiket">Nem</span>
+        <strong class="hv-kpi__deger num" data-hv-nem>—</strong>
+        <span class="hv-kpi__alt" data-hv-nem-alt>bağıl nem</span>
+      </div>
+      <div class="panel hv-kpi" data-solid>
+        <span class="hv-kpi__etiket">Hissedilen</span>
+        <strong class="hv-kpi__deger num" data-hv-hissedilen>—</strong>
+        <span class="hv-kpi__alt">rüzgâr ve nem etkili</span>
+      </div>
+      <div class="panel hv-kpi" data-solid>
+        <span class="hv-kpi__etiket">Rüzgâr</span>
+        <strong class="hv-kpi__deger num" data-hv-ruzgar>—</strong>
+        <span class="hv-kpi__alt" data-hv-ruzgar-yon>—</span>
+      </div>
+      <div class="panel hv-kpi" data-solid>
+        <span class="hv-kpi__etiket">Basınç</span>
+        <strong class="hv-kpi__deger num" data-hv-basinc>—</strong>
+        <span class="hv-kpi__alt">yüzey basıncı (hPa)</span>
+      </div>
+      <div class="panel hv-kpi" data-solid>
+        <span class="hv-kpi__etiket">Bulutluluk</span>
+        <strong class="hv-kpi__deger num" data-hv-bulut>—</strong>
+        <span class="hv-kpi__alt" data-hv-gorus>Görüş: —</span>
+      </div>
+      <div class="panel hv-kpi" data-solid>
+        <span class="hv-kpi__etiket">UV İndeksi</span>
+        <strong class="hv-kpi__deger num" data-hv-uv>—</strong>
+        <span class="hv-kpi__alt" data-hv-uv-alt>günlük en yüksek</span>
+      </div>
+    </section>
+
+    <!-- 24 Saatlik Grafik -->
+    <section class="panel" data-solid aria-labelledby="hv-saat-baslik">
+      <div class="panel__head">
+        <h2 id="hv-saat-baslik">Yaklaşan Saatler (24 Saat)</h2>
+        <span class="hv-muted" data-hv-aqi-detay>Hava kalitesi modeli bekleniyor…</span>
+      </div>
+      <svg id="hv-saat-svg" viewBox="0 0 880 150" class="hv-saat-svg" role="img" aria-label="24 saatlik sıcaklık grafiği"></svg>
+      <div class="hv-saat-serit" data-hv-saat-serit></div>
+    </section>
+
+    <!-- 7 Günlük Tahmin -->
+    <section class="panel" data-solid aria-labelledby="hv-hafta-baslik">
+      <div class="panel__head">
+        <h2 id="hv-hafta-baslik">7 Günlük Tahmin</h2>
+        <span class="hv-muted" data-hv-hafta-ozet>Günlük en düşük – en yüksek ve yağış olasılığı</span>
+      </div>
+      <div class="hv-tablo-sar">
+        <table class="hv-tablo">
+          <thead>
+            <tr>
+              <th scope="col">Gün</th>
+              <th scope="col">Durum</th>
+              <th scope="col" class="num">Yağış</th>
+              <th scope="col">Sıcaklık Aralığı</th>
+              <th scope="col" class="num">UV Max</th>
+              <th scope="col" class="num">Gün Doğumu / Batımı</th>
+            </tr>
+          </thead>
+          <tbody data-hv-hafta-govde></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tam genişlik 81 il sıcaklık haritası -->
+    <section class="panel" data-solid aria-labelledby="hv-harita-baslik">
+      <div class="panel__head">
+        <h2 id="hv-harita-baslik">Türkiye 81 İl Sıcaklık Haritası</h2>
+        <div class="hv-legend" aria-label="Sıcaklık ölçeği">
+          <span><i style="background:#1d4ed8"></i>&lt;0°</span>
+          <span><i style="background:#0284c7"></i>0–5°</span>
+          <span><i style="background:#0d9488"></i>6–12°</span>
+          <span><i style="background:#65a30d"></i>13–18°</span>
+          <span><i style="background:#d97706"></i>19–25°</span>
+          <span><i style="background:#dc2626"></i>26°+</span>
+        </div>
+      </div>
+      <div class="hv-harita-wrap" data-hv-harita-wrap>
+        <div class="hv-zoom-bar" role="group" aria-label="Harita yakınlaştırma kontrolleri">
+          <button type="button" class="hv-zoom-btn" data-hv-zoom-in aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
+          <button type="button" class="hv-zoom-btn hv-zoom-btn--reset" data-hv-zoom-reset aria-label="Görünümü sıfırla" title="Yakınlaştırmayı sıfırla" disabled>1×</button>
+          <button type="button" class="hv-zoom-btn" data-hv-zoom-out aria-label="Uzaklaştır" title="Uzaklaştır (−)" disabled>−</button>
+        </div>
+        <svg id="hv-svg" viewBox={trHarita.viewBox} role="img" aria-label="Türkiye 81 il sıcaklık haritası">
+          <g class="hv-iller">
+            {trHarita.iller.map((il) => (
+              <path d={il.d} data-plaka={il.p} data-il-ad={il.ad} class="hv-il">
+                <title>{il.ad}</title>
+              </path>
+            ))}
+          </g>
+          <g id="hv-etiketler"></g>
+        </svg>
+        <span class="hv-harita-ipucu" aria-hidden="true">İle tıklayarak tahmini aç · +/− veya Ctrl+tekerlek ile yakınlaştır</span>
+      </div>
+      <p class="hv-not">
+        Veri kaynağı:{' '}
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>{' '}
+        tahmin ve hava kalitesi modeli. Değerler model tahminidir; resmî ölçüm istasyonu verisi değildir.
+        Resmî meteorolojik uyarılar için{' '}
+        <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener noreferrer">Meteoroloji Genel Müdürlüğü (MGM)</a>{' '}
+        esas alınır. <span data-hv-guncel></span>
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="hv-baslangic" set:html={JSON.stringify(baslangicVeri)} />
+</Layout>
+
+<style>
+  .hv-page { display: grid; gap: 20px; }
+  .hv-page .panel { padding: 18px 20px; }
+  .hv-page .panel__head {
+    padding: 0 0 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--color-rule);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hv-durum-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .hv-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: color-mix(in srgb, #16a34a 15%, transparent);
+    color: light-dark(#15803d, #86efac);
+  }
+  .hv-muted { margin: 0; font-size: 12.5px; color: var(--color-ink-2); }
+
+  .hv-secim-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 220px) minmax(210px, 280px) minmax(0, 1fr);
+    gap: 14px;
+    align-items: end;
+  }
+  @media (max-width: 960px) { .hv-secim-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .hv-secim-grid { grid-template-columns: 1fr; } }
+  .hv-alan { display: grid; gap: 4px; font-size: 12.5px; color: var(--color-ink-2); }
+  .hv-alan select, .hv-alan input {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  .hv-ara-wrap { position: relative; }
+  .hv-ara-sonuc {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+  }
+  :global(.hv-ara-oge) {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule);
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  :global(.hv-ara-oge:last-child) { border-bottom: 0; }
+  :global(.hv-ara-oge:hover) { background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper)); }
+  :global(.hv-ara-oge span) { color: var(--color-ink-2); font-size: 12px; }
+
+  .hv-hizli-wrap { display: grid; gap: 5px; }
+  .hv-hizli-lbl { font-size: 12.5px; color: var(--color-ink-2); }
+  .hv-hizli-chip { display: flex; flex-wrap: wrap; gap: 6px; }
+  :global(.hv-chip) {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  :global(.hv-chip:hover), :global(.hv-chip[aria-pressed="true"]) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 14%, var(--color-paper));
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .hv-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 20px;
+    background: linear-gradient(135deg, #132036 0%, #1c3a5f 100%) !important;
+    color: #f8fafc;
+    border-color: #1e3a5f !important;
+    padding: 22px 24px !important;
+  }
+  @media (max-width: 860px) { .hv-hero { grid-template-columns: 1fr; } }
+  .hv-hero__sol { display: flex; align-items: center; gap: 18px; }
+  .hv-hero__ikon { width: 72px; height: 72px; flex: none; display: grid; place-items: center; }
+  .hv-hero__yer { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .hv-hero__sicaklik-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .hv-hero__derece { font-size: 48px; line-height: 1; font-weight: 700; color: #fff; }
+  .hv-hero__durum { display: block; font-size: 18px; color: #e2e8f0; }
+  .hv-hero__alt { margin: 3px 0 0; font-size: 13.5px; color: #94a3b8; }
+  .hv-hero__sag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
+  .hv-mini { padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 3px; }
+  .hv-mini span { font-size: 12px; color: #cbd5e1; }
+  .hv-mini strong { font-size: 15px; color: #fff; font-weight: 700; }
+
+  .hv-kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1020px) { .hv-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hv-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hv-kpi { display: grid; gap: 4px; }
+  .hv-kpi__etiket { font-size: 12px; color: var(--color-ink-2); font-weight: 500; }
+  .hv-kpi__deger { font-size: 22px; line-height: 1.15; color: var(--color-ink); }
+  .hv-kpi__alt { font-size: 12px; color: var(--color-ink-2); }
+
+  .hv-saat-svg { width: 100%; height: auto; display: block; margin-bottom: 10px; }
+  .hv-saat-serit { display: grid; grid-template-columns: repeat(8, minmax(84px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  :global(.hv-saat-kart) {
+    padding: 10px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    text-align: center;
+    display: grid;
+    gap: 3px;
+    font-size: 12.5px;
+  }
+  :global(.hv-saat-kart strong) { font-size: 16px; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  :global(.hv-saat-kart small) { font-size: 11.5px; color: var(--color-ink-2); }
+
+  .hv-tablo-sar { overflow-x: auto; border: 1px solid var(--color-rule); border-radius: 10px; background: var(--color-paper); }
+  .hv-tablo { width: 100%; border-collapse: collapse; font-family: var(--font-body, 'Red Hat Text', system-ui, sans-serif); font-size: 13.5px; color: var(--color-ink); }
+  .hv-tablo thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    background: var(--color-paper-3);
+    border-bottom: 1px solid var(--color-rule);
+    white-space: nowrap;
+  }
+  .hv-tablo thead th.num { text-align: right; }
+  :global(.hv-tablo tbody td) { padding: 11px 14px; border-bottom: 1px solid var(--color-rule); vertical-align: middle; white-space: nowrap; }
+  :global(.hv-tablo tbody tr:last-child td) { border-bottom: 0; }
+  :global(.hv-tablo tbody td.num) { text-align: right; font-variant-numeric: tabular-nums; }
+  :global(.hv-aralik) { display: flex; align-items: center; gap: 8px; min-width: 170px; font-variant-numeric: tabular-nums; font-size: 13px; }
+  :global(.hv-aralik-iz) { flex: 1; height: 8px; border-radius: 999px; background: var(--color-paper-3); position: relative; overflow: hidden; }
+  :global(.hv-aralik-dolu) { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #f59e0b); }
+
+  .hv-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--color-ink-2); }
+  .hv-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .hv-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  .hv-harita-wrap {
+    position: relative;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    padding: 8px;
+    background: light-dark(#f1f5f9, #0f172a);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .hv-harita-wrap[data-zoomed="1"] { cursor: grab; touch-action: none; }
+  .hv-harita-wrap[data-dragging="1"] { cursor: grabbing; }
+  .hv-zoom-bar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 9px;
+    border: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+  }
+  .hv-zoom-btn {
+    min-width: 34px;
+    height: 32px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .hv-zoom-btn--reset {
+    font-size: 11px;
+    font-weight: 600;
+    height: 26px;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    border-radius: 0;
+  }
+  .hv-zoom-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-accent); }
+  .hv-zoom-btn:disabled { opacity: 0.4; cursor: default; }
+  .hv-harita-ipucu {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 1;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--color-ink-2);
+    background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+    pointer-events: none;
+  }
+  @media (max-width: 640px) { .hv-harita-ipucu { display: none; } }
+  #hv-svg { width: 100%; height: auto; display: block; }
+  :global(.hv-il) {
+    stroke: light-dark(#ffffff, #0f172a);
+    stroke-width: 1.3;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  :global(.hv-il:hover) { opacity: 0.85; }
+  :global(.hv-il[data-secili="1"]) { stroke: #111827; stroke-width: 2.6; }
+  :global(.hv-pin-txt) {
+    font-family: var(--font-body, 'Red Hat Text', sans-serif);
+    font-weight: 700;
+    fill: #ffffff;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: rgba(15, 23, 42, 0.55);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .hv-not { margin: 14px 0 0; font-size: 12.5px; color: var(--color-ink-2); line-height: 1.5; }
+</style>
+
+<script>
+  import '../../scripts/hava-durumu';
+</script>

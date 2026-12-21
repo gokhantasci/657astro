@@ -1,0 +1,40 @@
+name: Namaz vakitleri ve hava durumu snapshot güncelleme
+
+on:
+  schedule:
+    # Günde 2 kez (TSİ ~06:23 ve 18:23) yedek statik anlık görüntüleri günceller
+    - cron: '23 3,15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: namaz-hava-guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Namaz vakitleri ve 81 il hava durumunu güncelle
+        run: node scripts/namaz-hava-guncelle.mjs
+      - name: Kaydet
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/hava-durumu-81.json src/data/namaz-vakitleri.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git commit -m "Veri güncellemesi: namaz vakitleri ve hava durumu anlık görüntüsü [skip ci]"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main

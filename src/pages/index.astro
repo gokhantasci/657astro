@@ -9,6 +9,8 @@ import TweetOnizleme from '../components/TweetOnizleme.astro';
 import { kurumHaberleri, xKaynagiMi } from '../lib/kurum-haberleri';
 import haberAkisi from '../data/haber-akisi.json';
 import sonDepremlerVeri from '../data/son-depremler.json';
+import namazVeri from '../data/namaz-vakitleri.json';
+import havaVeri81 from '../data/hava-durumu-81.json';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
 import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
 import { kategoriIkonu } from '../lib/arac-ikon';
@@ -40,6 +42,12 @@ const enBuyukDeprem = (sonDepremlerVeri.afad?.length ? sonDepremlerVeri.afad : s
 );
 const saatTsi = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const depremSinif = (m: number) => m >= 4 ? 'm4' : m >= 3 ? 'm3' : m >= 2 ? 'm2' : 'm1';
+const homeHavaIller = ['54', '34', '06', '35']
+  .map((p) => havaVeri81.iller.find((x) => x.plaka === p))
+  .filter((x): x is (typeof havaVeri81.iller)[number] => Boolean(x));
+const homeWmo = (c: number) => c === 0 ? 'Açık' : c <= 2 ? 'Parçalı bulutlu' : c === 3 ? 'Kapalı' : c === 45 || c === 48 ? 'Sisli' : [51,53,55,61,63,65,80,81,82].includes(c) ? 'Yağışlı' : [71,73,75,77,85,86].includes(c) ? 'Karlı' : [95,96,99].includes(c) ? 'Sağanak' : 'Değişken';
+const homeNamazAnkara = (namazVeri.vakitler as Record<string, { il: string; gunler: { iso?: string; miladi: string; hicri: string; imsak: string; gunes: string; ogle: string; ikindi: string; aksam: string; yatsi: string }[] }>)['06'];
+const homeNamazBugun = homeNamazAnkara?.gunler?.find((g) => g.iso === bugun) ?? homeNamazAnkara?.gunler?.[0];
 const kurumKisa = (ad?: string): string => {
   if (!ad) return '';
   const s = ad.trim();
@@ -265,6 +273,46 @@ const jsonLd = [
         </div>
       </section>
     )}
+
+    <section class="home-canli-grid" aria-label="Namaz vakitleri ve hava durumu özeti">
+      <div class="home-canli-kart">
+        <div class="home-deprem-head">
+          <div class="home-deprem-title">
+            <h2>Namaz Vakitleri</h2>
+            {homeNamazBugun && <span class="home-canli-rozet">Ankara · {homeNamazBugun.hicri}</span>}
+          </div>
+          <a class="sade-more" href="/namaz-vakitleri/">81 il ve kıble →</a>
+        </div>
+        {homeNamazBugun && (
+          <div class="home-namaz-row">
+            <span><small>İmsak</small><strong class="num">{homeNamazBugun.imsak}</strong></span>
+            <span><small>Güneş</small><strong class="num">{homeNamazBugun.gunes}</strong></span>
+            <span><small>Öğle</small><strong class="num">{homeNamazBugun.ogle}</strong></span>
+            <span><small>İkindi</small><strong class="num">{homeNamazBugun.ikindi}</strong></span>
+            <span><small>Akşam</small><strong class="num">{homeNamazBugun.aksam}</strong></span>
+            <span><small>Yatsı</small><strong class="num">{homeNamazBugun.yatsi}</strong></span>
+          </div>
+        )}
+      </div>
+      <div class="home-canli-kart">
+        <div class="home-deprem-head">
+          <div class="home-deprem-title">
+            <h2>Hava Durumu</h2>
+            <span class="home-canli-rozet">Open-Meteo</span>
+          </div>
+          <a class="sade-more" href="/hava-durumu/">81 il haritası →</a>
+        </div>
+        <div class="home-hava-row">
+          {homeHavaIller.map((il) => (
+            <a class="home-hava-oge" href="/hava-durumu/">
+              <strong>{il.ad}</strong>
+              <span class="num home-hava-deg">{Math.round(il.anlik.temperature_2m)}°</span>
+              <small>{homeWmo(il.anlik.weather_code)}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 </Layout>
 
@@ -1054,6 +1102,69 @@ const jsonLd = [
     flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 5px 10px;
     border-radius: 6px; background: #1389b8; color: #fff; white-space: nowrap;
   }
+  .home-canli-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (max-width: 900px) { .home-canli-grid { grid-template-columns: 1fr; } }
+  .home-canli-kart {
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-paper);
+    padding: 14px 16px;
+    display: grid;
+    gap: 12px;
+  }
+  .home-canli-kart h2 { margin: 0; font-size: 16px; color: var(--color-ink); }
+  .home-canli-rozet {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink-2);
+  }
+  .home-namaz-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .home-namaz-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .home-namaz-row span {
+    display: grid;
+    gap: 2px;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+  }
+  .home-namaz-row small { font-size: 11px; color: var(--color-ink-2); }
+  .home-namaz-row strong { font-size: 14px; color: var(--color-ink); }
+  .home-hava-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .home-hava-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .home-hava-oge {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.12s ease;
+  }
+  .home-hava-oge:hover { border-color: var(--color-accent); }
+  .home-hava-oge strong { font-size: 12.5px; color: var(--color-ink); }
+  .home-hava-deg { font-size: 18px; font-weight: 700; color: var(--color-ink); line-height: 1.1; }
+  .home-hava-oge small { font-size: 11px; color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 
 <script>
