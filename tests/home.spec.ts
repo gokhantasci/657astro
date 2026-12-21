@@ -549,7 +549,7 @@ test('Ana sayfa birleşik canlı şerit ekonomi, deprem, namaz ve il seçimini g
   await expect(serit).toContainText('Altın');
   await expect(serit).toContainText('Petrol');
   await expect(serit).toContainText('NASDAQ');
-  await expect(serit).toContainText('BTC/USDT');
+  await expect(serit).toContainText('BTC');
   await expect(serit).toContainText('SOL/USDT');
   await expect(serit).toContainText('XRP/USDT');
   await expect(serit.locator('[data-cs-yakit]')).toContainText('Benzin');

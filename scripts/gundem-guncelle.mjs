@@ -117,7 +117,7 @@ try {
   else if (prevMap.has('nasdaq')) kalemler.push(prevMap.get('nasdaq'));
 
   const kriptoAdlar = [
-    ['BTCUSDT', 'btc', 'BTC/USDT', 0, 'BTC-USD'],
+    ['BTCUSDT', 'btc', 'BTC', 0, 'BTC-USD'],
     ['SOLUSDT', 'sol', 'SOL/USDT', 2, 'SOL-USD'],
     ['XRPUSDT', 'xrp', 'XRP/USDT', 4, 'XRP-USD'],
   ];
