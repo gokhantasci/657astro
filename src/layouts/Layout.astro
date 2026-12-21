@@ -20,6 +20,7 @@ import '../styles/hatirlatma.css';
 import Icon from '../components/Icon.astro';
 import SayfaOkunmaRozeti from '../components/SayfaOkunmaRozeti.astro';
 import HaberSeridi from '../components/HaberSeridi.astro';
+import PiyasaSeridi from '../components/PiyasaSeridi.astro';
 import {metaBaslik} from '../lib/seo-baslik';
 import { kurumsal } from '../lib/kurumsal-baglantilar';
 import AnaAltbilgi from '../components/AnaAltbilgi.astro';
@@ -227,6 +228,7 @@ const ld = [
     </div>
    </div>
   </header>
+  {path === '/' && <PiyasaSeridi />}
 
   {sayaclar.length > 0 && (
    <aside class="sayac" aria-label="Geri sayım" data-sayac hidden>

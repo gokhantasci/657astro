@@ -1,6 +1,6 @@
 {
  "yakit": {
-  "guncelleme": "2026-12-21T20:13:47.780Z",
+  "guncelleme": "2026-12-21T20:54:33.181Z",
   "kaynak": "https://www.shell.com.tr/suruculer/shell-yakitlari/akaryakit-pompa-satis-fiyatlari.html",
   "gecerliTarih": "2026-12-21",
   "urunler": [
@@ -6349,43 +6349,88 @@
   ]
  },
  "doviz": {
-  "guncelleme": "2026-12-21T20:13:47.780Z",
+  "guncelleme": "2026-12-21T20:54:33.181Z",
   "tarih": "2026-12-21",
   "alis": 51.3481,
   "satis": 51.4406,
+  "eurSatis": 54.9999,
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-21T20:13:47.780Z",
+  "guncelleme": "2026-12-21T20:54:33.181Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-21T23:00",
+    "time": "2026-12-21T23:45",
     "interval": 900,
-    "temperature_2m": 11.2,
-    "weather_code": 3
+    "temperature_2m": 11.4,
+    "weather_code": 1
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-21T23:00",
+    "time": "2026-12-21T23:45",
     "interval": 900,
-    "temperature_2m": 12,
+    "temperature_2m": 11.7,
     "weather_code": 0
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-21T23:00",
+    "time": "2026-12-21T23:45",
     "interval": 900,
-    "temperature_2m": 0.9,
+    "temperature_2m": 0.7,
     "weather_code": 1
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-21T23:00",
+    "time": "2026-12-21T23:45",
     "interval": 900,
-    "temperature_2m": 12.7,
+    "temperature_2m": 13.6,
     "weather_code": 3
+   }
+  ]
+ },
+ "piyasa": {
+  "guncelleme": "2026-12-21T20:54:33.181Z",
+  "kaynaklar": [
+   "https://www.tcmb.gov.tr/kurlar/today.xml",
+   "https://finance.yahoo.com/"
+  ],
+  "kalemler": [
+   {
+    "id": "bist",
+    "ad": "BIST",
+    "deger": 11098,
+    "birim": "",
+    "degisim": 0.8
+   },
+   {
+    "id": "dolar",
+    "ad": "Dolar",
+    "deger": 51.4364,
+    "birim": "₺",
+    "degisim": 0.06
+   },
+   {
+    "id": "euro",
+    "ad": "Euro",
+    "deger": 55.0547,
+    "birim": "₺",
+    "degisim": -0.24
+   },
+   {
+    "id": "altin",
+    "ad": "Altın",
+    "deger": 6008.79,
+    "birim": "₺",
+    "degisim": -1.21
+   },
+   {
+    "id": "petrol",
+    "ad": "Petrol",
+    "deger": 88.65,
+    "birim": "$",
+    "degisim": -1.52
    }
   ]
  }

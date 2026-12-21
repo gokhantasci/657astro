@@ -537,41 +537,24 @@ test('vitrin çizimleri her uygulamayla birlikte değişir', async ({page}) => {
   expect(seen.size).toBe(n);
 });
 
-test('Son Depremler yenilenirken ana sayfa tipografisini korur', async ({page}) => {
+test('Ana sayfa birleşik canlı şerit ekonomi, deprem, namaz ve il seçimini gösterir', async ({page}) => {
   await page.addInitScript(() => localStorage.setItem('657:cerez', 'ret'));
-  let yanitla!: () => void;
-  const bekle = new Promise<void>(resolve => { yanitla = resolve; });
-  await page.route('**/api/deprem?*', async route => {
-    await bekle;
-    await route.fulfill({json:{kayitlar:[{
-      id:'test-yer',yer:'Yeni yer (İl)',buyukluk:2.5,tarih:'2026-12-21T14:00:00Z',derinlik:7,tip:'MW',
-    }]}});
-  });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  const kontrol = async () => {
-    const stil = (secici:string) => page.locator(secici).first().evaluate(el => {
-      const s = getComputedStyle(el);
-      return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight,s.letterSpacing,s.color];
-    });
-    await expect(page.locator('.home-deprem-item').first()).toHaveCSS('display','flex');
-    for (const [kart,ornek] of [
-      ['.home-deprem-title h2','.portal-araclar .sade-head h2'],
-      ['.home-deprem-meta h3','.portal-araclar .sade-cat h3'],
-      ['.home-deprem-meta .num','.portal-araclar .sade-cat__count'],
-      ['.home-deprem-head .sade-more','.portal-araclar .sade-more'],
-    ]) expect(await stil(kart), kart).toEqual(await stil(ornek));
-    expect(await page.locator('[data-home-deprem]').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  };
-  await kontrol();
-  yanitla();
-  await expect(page.locator('.home-deprem-item')).toHaveCount(1);
-  await expect(page.locator('.home-deprem-meta h3')).toHaveText('Yeni yer (İl)');
-  await expect(page.locator('.home-deprem-item')).toHaveAttribute('href','/deprem/?id=test-yer');
-  await expect(page.locator('.home-deprem-mag--m2.home-deprem-mag')).toHaveText('2,5');
-  await kontrol();
-  await page.evaluate(() => document.documentElement.dataset.theme = 'dark');
-  await page.setViewportSize({width: 360,height: 800});
-  await page.waitForTimeout(350);
-  await kontrol();
+  const serit = page.locator('[data-canli-serit]');
+  await expect(serit).toBeVisible();
+  await expect(serit).toContainText('BIST');
+  await expect(serit).toContainText('Dolar');
+  await expect(serit).toContainText('Euro');
+  await expect(serit).toContainText('Altın');
+  await expect(serit).toContainText('Petrol');
+  await expect(serit.locator('[data-cs-deprem]')).toHaveAttribute('href', /^\/deprem\//);
+  await expect(serit.locator('[data-cs-namaz]')).toHaveAttribute('href', '/namaz-vakitleri/');
+  await expect(serit.locator('[data-cs-hava]')).toHaveAttribute('href', '/hava-durumu/');
+  await expect(page.locator('[data-home-deprem]')).toHaveCount(0);
+  await expect(page.locator('[data-home-canli]')).toHaveCount(0);
+  await serit.locator('[data-cs-il-sec]').selectOption('54');
+  await expect(serit.locator('[data-cs-hava]')).toHaveAttribute('title', /Sakarya/);
+  await page.setViewportSize({width: 360, height: 800});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
