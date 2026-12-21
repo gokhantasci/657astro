@@ -197,7 +197,7 @@ function bindTweetPreview(): void {
     document.addEventListener(
       'pointerenter',
       (e) => {
-        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-tweet-kart]');
+        const trigger = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-tweet-kart]');
         if (!trigger) return;
         activeTrigger = trigger;
         populate(trigger);
@@ -207,7 +207,7 @@ function bindTweetPreview(): void {
     document.addEventListener(
       'focusin',
       (e) => {
-        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-tweet-kart]');
+        const trigger = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-tweet-kart]');
         if (!trigger) return;
         activeTrigger = trigger;
         populate(trigger);
@@ -236,7 +236,7 @@ function bindTweetPreview(): void {
         }
         return;
       }
-      const trigger = target?.closest<HTMLElement>('[data-tweet-kart]');
+      const trigger = target?.closest?.<HTMLElement>('[data-tweet-kart]');
       if (!trigger) return;
       scheduleShow(trigger);
     },
@@ -254,7 +254,7 @@ function bindTweetPreview(): void {
         scheduleHide();
         return;
       }
-      const trigger = target?.closest<HTMLElement>('[data-tweet-kart]');
+      const trigger = target?.closest?.<HTMLElement>('[data-tweet-kart]');
       if (!trigger) return;
       if (related && (trigger.contains(related) || popover.contains(related))) return;
       scheduleHide();
@@ -263,14 +263,14 @@ function bindTweetPreview(): void {
   );
 
   document.addEventListener('focusin', (e) => {
-    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-tweet-kart]');
+    const trigger = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-tweet-kart]');
     if (!trigger) return;
     clearTimers();
     showFor(trigger);
   });
 
   document.addEventListener('focusout', (e) => {
-    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-tweet-kart]');
+    const trigger = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-tweet-kart]');
     if (!trigger) return;
     const related = e.relatedTarget as Node | null;
     if (related && trigger.contains(related)) return;

@@ -1,4 +1,5 @@
 ---
+import MaasMenu from './MaasMenu.astro';
 import {donemAylari} from '../lib/maas-donemi';
 import Layout from '../layouts/Layout.astro';
 import Alan from './MaasAlan.astro';
@@ -49,6 +50,7 @@ const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,a
   {!soz && <p class="emekli-5434-not">Bu araç <strong>5434 sayılı Kanun</strong> kapsamındaki emekli aylığı ve ikramiyeyi hesaplar. 5510 (4/C) hesabı henüz doğrulanmamış olduğundan burada aktif değildir.</p>}
   {soz && <p><a href="#sozlesme-ucreti-arsivi" data-arsiv-baglanti>Kurumların yayımladığı brüt ücretlere bak</a></p>}
   <div class="arac">
+    <MaasMenu path={path} />
    <section id={!soz ? 'emekli-5434' : undefined} class="panel" data-solid><div class="panel__head"><h2>{soz?'Hesap bilgileri':'5434 kapsamında hesap bilgileri'}</h2><button type="button" class="btn btn--quiet btn--kucuk" data-d-sifirla>Sıfırla</button></div>
     <form id="diger-maas-form" class="maas-form maas-form--bolumlu">
      {soz ? <>

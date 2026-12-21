@@ -1,0 +1,49 @@
+---
+const { path } = Astro.props;
+const links = [
+  ['Memur maaşı','memur-maas-hesaplama','M3 4h18v16H3z M7 9h10 M7 14h6'],
+  ['4/B sözleşmeli','sozlesmeli-memur-maas-hesaplama','M5 2h10l4 4v16H5z M9 10h6 M9 15h5'],
+  ['Emekli maaşı','emekli-memur-maas-hesaplama','M12 3a9 9 0 1 0 .1 0 M12 7v5l3 2'],
+  ['Derece ve kademe','derece-kademe-hesaplama','M2 20h6v-6h6V8h6V2'],
+  ['Enflasyon farkı','enflasyon-farki-hesaplama-robotu','M3 19l6-7 4 3 8-11 M15 4h6v6'],
+  ['Sürekli yolluk','surekli-gorev-yollugu','M12 22s8-8 8-13a8 8 0 0 0-16 0c0 5 8 13 8 13 M12 6a3 3 0 1 0 .1 0'],
+  ['Keşif harcırahı','kesif-harcirahi-hesaplama','M3 20h18 M6 17v-7 M12 17V7 M18 17v-7 M2 7l10-5 10 5z'],
+  ['Katsayılar','memur-maas-katsayilari','M4 3h16v18H4z M8 7h8 M8 12h1 M14 12h1 M8 16h1 M14 16h1']
+];
+---
+<details class="maas-menu" open>
+  <summary>İlgili araçlar <span>({links.length})</span></summary>
+  <nav aria-label="Maaş ve yolluk araçları">
+    {links.map(([name, slug, icon]) => <a href={`/${slug}/`} aria-current={path === `/${slug}/` ? 'page' : undefined}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d={icon}/></svg>{name}
+    </a>)}
+  </nav>
+</details>
+<style>
+  details { align-self:start; border:1px solid var(--color-rule); background:var(--color-paper-2); border-radius:12px; padding:6px; min-width:0; }
+  summary { cursor:pointer; font-weight:700; color:var(--color-ink-2); padding:10px; font-size:14px; }
+  a { display:flex; gap:9px; align-items:center; padding:12px 9px; font-size:15px; line-height:1.3; color:var(--color-ink); border-radius:7px; text-decoration:none; }
+  a:hover,a[aria-current] { background:color-mix(in srgb,#1389b8 12%, var(--color-paper-2)); color:light-dark(#095b84,#7bdafe); }
+  a[aria-current] { font-weight:700; }
+  @media(min-width:1360px) {
+    :global(.container.page:has(> .arac > .maas-menu)) { width:calc(100% - 48px);max-width:1310px;padding-inline:0; }
+    :global(.arac:has(> .maas-menu)) { display:grid; grid-template-columns:214px minmax(0,1fr) 340px; gap:24px; }
+    summary { text-transform:uppercase; font-size:13px; }
+    summary span { display:none; }
+  }
+  @media(min-width:1360px) and (min-height:650px) {
+    details { position:sticky; top:100px; }
+  }
+  @media(max-width:1359px) {
+    details { grid-column:1/-1; width:100%; padding:1px 6px; }
+    nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+  }
+</style>
+<script>
+ const mq = matchMedia('(min-width:1360px)');
+ const menu = document.querySelector<HTMLDetailsElement>('.maas-menu');
+ if (menu) {
+   menu.open = mq.matches;
+   mq.addEventListener('change', () => { menu.open = mq.matches; });
+ }
+</script>

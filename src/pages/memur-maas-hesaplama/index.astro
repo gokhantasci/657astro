@@ -1,4 +1,5 @@
 ---
+import MaasMenu from '../../components/MaasMenu.astro';
 import {donemAylari} from '../../lib/maas-donemi';
 import Layout from '../../layouts/Layout.astro';
 import Alan from '../../components/MaasAlan.astro';
@@ -62,6 +63,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
  </div></header>
  <div class="container page" data-maas>
   <div class="arac">
+    <MaasMenu path="/memur-maas-hesaplama/" />
 <form id="maas-form" class="maas-form maas-form--bolumlu"><details class="maas-bolum maas-bolum--hesap"><summary><span class="maas-bolum__no" aria-hidden="true">≡</span><span><strong>Hesaplama seçenekleri</strong><small data-maas-bolum-ozet="0">Hızlı seçim, hesaplama türü ve katsayı dönemi</small></span></summary><div class="maas-bolum__icerik">
      <div class="maas-form__grid">
       <Alan id="sablon" label="Hızlı seçim" value="" options={[{value:'',label:'Seçiniz'},...sablonlar.map(s=>({value:s.id,label:s.ad+(s.disabled?' — hesap tamamlanmadı':''),disabled:s.disabled}))]}/>
