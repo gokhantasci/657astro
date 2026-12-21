@@ -9,7 +9,21 @@ concurrency:
   group: haberler
   cancel-in-progress: false
 jobs:
-  haberler:
+  ilk:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/kurum-tara.yml
+  yedek:
+    needs: ilk
+    if: needs.ilk.outputs.sonuc == 'failure'
+    uses: ./.github/workflows/kurum-tara.yml
+    with:
+      son: true
+  personel:
+    needs: [ilk, yedek]
+    if: >-
+      ${{ !cancelled() && needs.ilk.result == 'success' &&
+      (needs.ilk.outputs.sonuc == 'success' ||
+      (needs.yedek.result == 'success' && needs.yedek.outputs.sonuc == 'success')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,25 +34,21 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test tests/personel-haberleri.node.mjs tests/haber-tarama.node.mjs tests/x-haberler.node.mjs
-      - id: tara
-        run: node scripts/haberler.mjs
-        env:
-          X_HABER_FEED_URL: https://kickhex.net/657-x-feed.json
       - name: Git kimliği
         run: |
           git config user.name "657 yayın"
           git config user.email "gokhan@657.com.tr"
-      - name: Yeni personel haberlerini Instagram'a gönder
+      - id: instagram
+        name: Yeni personel haberlerini Instagram'a gönder
         run: node scripts/instagram-otomasyon.mjs personel
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-      - name: Haber akışını kaydet
-        if: ${{ !cancelled() && steps.tara.outcome == 'success' }}
+      - name: Instagram gönderim kaydını sakla
+        if: ${{ !cancelled() && steps.instagram.outcome != 'skipped' }}
         run: |
-          git add -A src/data/haberler.json src/data/haber-akisi.json src/data/duyuru-ozeti.json src/data/personel-kaynaklari.json src/data/instagram-otomasyon.json
+          git add -A src/data/instagram-otomasyon.json
           if [ -d public/ig-ozel/otomasyon ] || [ -n "$(git ls-files public/ig-ozel/otomasyon)" ]; then git add -A public/ig-ozel/otomasyon; fi
-          git diff --cached --quiet || git commit -m "Kurum haberlerini yenile [skip ci]"
+          git diff --cached --quiet || git commit -m "Personel gönderim kaydı [skip ci]"
           git pull --rebase origin main
           git push
