@@ -6356,35 +6356,35 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-21T01:08:22.858Z",
+  "guncelleme": "2026-12-21T01:35:39.299Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-21T04:00",
+    "time": "2026-12-21T04:30",
     "interval": 900,
-    "temperature_2m": 10.7,
-    "weather_code": 1
+    "temperature_2m": 10.5,
+    "weather_code": 0
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-21T04:00",
+    "time": "2026-12-21T04:30",
     "interval": 900,
     "temperature_2m": 12.7,
-    "weather_code": 2
+    "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-21T04:00",
+    "time": "2026-12-21T04:30",
     "interval": 900,
-    "temperature_2m": -0.7,
-    "weather_code": 2
+    "temperature_2m": -0.8,
+    "weather_code": 3
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-21T04:00",
+    "time": "2026-12-21T04:30",
     "interval": 900,
-    "temperature_2m": 12.7,
+    "temperature_2m": 12.4,
     "weather_code": 3
    }
   ]
