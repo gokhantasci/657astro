@@ -20,11 +20,16 @@ test('mobil geçmişte günlük değerler görünür ve dünkü özet bir kez a�
   await page.goto('/on-parmak-app/gecmis/');
   const ozet = page.getByRole('region', { name: 'Dünkü çalışman' });
   await expect(ozet).toContainText('Dün 42 tuşa bastın, 24 doğru ve 2 yanlış kelime yazdın, OnParmak\'ta 8 dk geçirdin.');
-  const region = page.getByRole('region', { name: 'Kaydırılabilir günlük ölçüm tablosu' });
+  const region = page.getByRole('region', { name: 'Günlük ölçüm tablosu' });
   await expect(region.getByRole('row').filter({ hasText: '8 dk' }).getByRole('cell')).toHaveText(['42', '38', '3', '1', '0', '24', '2', '8 dk']);
-  const eski = region.getByRole('row').filter({ has: page.getByRole('cell', { name: '16', exact: true }) });
+  const eski = region.getByRole('row').filter({ has: page.getByRole('cell', { name: 'Doğru kelime 16', exact: true }) });
   await expect(eski.getByRole('cell')).toHaveText(['—', '—', '—', '—', '—', '16', '6', '—']);
-  expect(await region.evaluate(el => el.scrollWidth > el.clientWidth)).toBeTruthy();
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await region.evaluate(el => el.scrollWidth <= el.clientWidth + 1), `width=${width}`).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `page width=${width}`).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await ozet.getByRole('button').click();
   await expect(ozet).toBeHidden();
   await page.reload();
