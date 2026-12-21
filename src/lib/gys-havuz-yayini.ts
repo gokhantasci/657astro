@@ -35,8 +35,10 @@ function gysKapsamOzetleri(): Record<string, GysKapsamOzeti> {
       tam: plan.tam,
       eksikler: plan.tabakalar.filter((t) => t.secilen < t.kota).map(({ ad, secilen, kota }) => ({ ad, secilen, kota })),
     } }) };
-    // Havuzun farklı noktalarından kısa bir başlangıç seçkisi. Daha geniş oturumlar ders paketlerini kullanır.
-    const adet = Math.min(30, sorular.length);
+    // Başlangıç seçkisi yalnızca üst dallar ve sınav profilleri için üretilir (Pages 2,2 GB sınırı);
+    // alt ünite/alan düğümleri gerektiğinde ders paketlerini (/veri/gys-havuz/ders-*.json) yükler.
+    const baslangicUygun = ['kok', 'kurum', 'sinav', 'unvan'].includes(dugum.tur) || Boolean(dugum.sinavSoruSayisi);
+    const adet = baslangicUygun ? Math.min(30, sorular.length) : 0;
     if (adet) {
       const cesit = Math.min(3, Math.floor(sorular.length / adet));
       for (let sira = 0; sira < cesit; sira++) {
