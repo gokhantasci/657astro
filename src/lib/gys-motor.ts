@@ -76,6 +76,8 @@ export interface GysAgacDugum {
   alanKota?: number;
   soruKotasi?: number;
   sinavSoruSayisi?: number;
+  /** Konu kotası dolsa da bağımsız kapsam kabulü beklenen çalışma profili. */
+  sadeceCalisma?: boolean;
   sinavSureDk?: number;
   /** Resmî takvimde açıklanan yazılı sınav günü (YYYY-AA-GG). Alt düğümler devralır; varken kullanıcı değiştiremez. */
   sinavTarihi?: string;
@@ -408,7 +410,7 @@ export function resmiDenemePlani(dugum: GysAgacDugum, tumSorular: readonly GysSo
   });
   return {
     resmiAdet,
-    tam: resmiAdet > 0 && slotlar.length === resmiAdet && sorular.length === resmiAdet,
+    tam: !dugum.sadeceCalisma && resmiAdet > 0 && slotlar.length === resmiAdet && sorular.length === resmiAdet,
     sorular: resmiAdet ? sorular.slice(0, resmiAdet) : [],
     tabakalar: tabakalar.map(({ id, grup, ad, kota, adaylar }) => ({ id, grup, ad, kota, uygun: adaylar.length, secilen: gerceklesen.get(id) ?? 0 })),
   };
