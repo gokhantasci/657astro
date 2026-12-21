@@ -240,7 +240,11 @@ export const sadeAd = (ad: string) => ad
   .trim();
 
 export function soruSinavlari(s: GysSoru): SinavKaydi[] {
-  return gysSinavlar.filter((x) => dugumBolumleri(x.dugum).has(s.bolum) && ilanSurumuneUygun(s, x.dugum.ilanSurumu));
+  return gysSinavlar.filter(
+    (x) => dugumBolumleri(x.dugum).has(s.bolum)
+      && ilanSurumuneUygun(s, x.dugum.ilanSurumu)
+      && !(s.haricSinavIdleri?.includes(x.dugum.id)),
+  );
 }
 
 export interface SinavSayfasi {
