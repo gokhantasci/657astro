@@ -59,6 +59,31 @@ export function devMiddlewareKur(server) {
         const rawUrl = req.url || '/';
         const [yol, sorgu] = rawUrl.split('?');
 
+        // Windows'ta başka sürücüye bağlı node_modules için Vite bazen sürücü harfini atlar.
+        const font = yol.match(/\/node_modules\/@fontsource\/(red-hat-(?:text|display|mono))\/files\/(\1-[a-z0-9-]+\.woff2?)$/);
+        if (font && req.method === 'GET') {
+          const file = new URL('../node_modules/@fontsource/' + font[1] + '/files/' + font[2], import.meta.url);
+          if (existsSync(file)) {
+            res.setHeader('Content-Type', font[2].endsWith('.woff2') ? 'font/woff2' : 'font/woff');
+            return res.end(readFileSync(file));
+          }
+        }
+
+        // Geliştirmede yalnız herkese açık özetleri oku. İstek başlıklarını ve çerezleri aktarma.
+        if (req.method === 'GET' && (yol === '/_657-servis/api/platform-sayac' ||
+            (yol === '/_657-servis/api/okunma/siralama' && sorgu === 'donem=bugun'))) {
+          const path = yol.endsWith('/siralama') ? yol + '?donem=bugun' : yol;
+          fetch('https://657.com.tr' + path, { signal: AbortSignal.timeout(3500), redirect: 'error' })
+            .then(r => r.ok ? r.json() : null)
+            .catch(() => null)
+            .then(data => {
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Cache-Control', data ? 'max-age=60' : 'no-store');
+              res.end(JSON.stringify(data ?? {}));
+            });
+          return;
+        }
+
         if (yol === '/_657-servis/api/mevzuat/cek' && req.method === 'GET') {
           const p = new URLSearchParams(sorgu);
           const no = p.get('no') || '';

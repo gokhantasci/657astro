@@ -124,6 +124,7 @@ const jsonLd = [
       <div class="home-duello-list" id="homeDuelloList"></div>
     </section>
 
+    <!-- Ana sayfa sözleşmesi: docs/anasayfa-tasarim.md -->
     <div class="portal-split">
       <div class="gundem" data-gundem>
         <nav class="gundem-tabs" aria-label="Gündem">
@@ -134,9 +135,13 @@ const jsonLd = [
           <div class="manset" tabindex="0" role="group" aria-label="Manşetler" aria-roledescription="kaydırmalı haberler">
             {sonYazilar.map((y, i) => (
               <a class="sade-art" href={`/${y.id}/`}>
-                {y.data.gorsel && <Image class="manset-kapak" src={y.data.gorsel} alt={y.data.gorselAlt ?? ''}
+                {/* Windows'ta yerel Astro /_image, /@fs/C:/ yolunu çözemiyor. */}
+                {y.data.gorsel && (import.meta.env.DEV
+                  ? <img class="manset-kapak" src={y.data.gorsel.src} width={y.data.gorsel.width} height={y.data.gorsel.height}
+                      alt={y.data.gorselAlt ?? ''} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+                  : <Image class="manset-kapak" src={y.data.gorsel} alt={y.data.gorselAlt ?? ''}
                   widths={[...new Set([480, 768, 1080].map(n => Math.min(n,y.data.gorsel!.width)))]}
-                  sizes="(max-width: 900px) 94vw, 526px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />}
+                  sizes="(max-width: 900px) 94vw, 526px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />)}
                 <div class="manset-metin">
                   <div class="sade-art__meta">
                     <span class="sade-tag">{y.data.kategori?.find((k: string) => k !== 'Haberler') ?? 'Haber'}</span>
@@ -569,7 +574,7 @@ const jsonLd = [
   }
 
   .sade-main {
-    padding-block: 40px 64px;
+    padding-block: var(--space-lg) var(--space-xl);
     max-width: 1120px;
   }
   .sade-block { margin-bottom: 44px; scroll-margin-top: 84px; }

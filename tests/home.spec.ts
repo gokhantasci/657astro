@@ -2,26 +2,53 @@ import { tumSiteHaritasi } from './site-haritasi';
 import { test, expect } from '@playwright/test';
 import {araclar} from '../src/lib/tools';
 
-test('anasayfa: beş duyuru, solda yazı sliderı ve sağda bakanlık haberleri', async ({ page }) => {
+test('ana sayfa düzeni düello şeridiyle birlikte gündem ve araçları korur', async ({ page }) => {
+ await page.addInitScript(() => localStorage.setItem('657:cerez', 'ret'));
  const errors: string[] = [];
  page.on('pageerror', error => errors.push(error.message));
  await page.goto('/');
- await expect(page.locator('.apps .app')).toHaveCount(0);
- await expect(page.locator('#duyurular .home-duyuru')).toHaveCount(5);
- const left = await page.locator('[data-slider]').boundingBox();
- const right = await page.locator('.home__right').boundingBox();
- expect(left!.x).toBeLessThan(right!.x);
- const news = page.locator('.news li:visible');
- await expect(news).toHaveCount(5);
- const ilk=await news.first().textContent();
- await page.locator('[data-news-next]').click();
- await expect(news).toHaveCount(5);
- expect(await news.first().textContent()).not.toBe(ilk);
- await expect(page.locator('[data-news-status]')).toContainText('2 /');
- await page.locator('label[for="kaynak-cte"]').click();
- for (const chip of await news.locator('.chip').allTextContents()) expect(chip).toBe('CTE');
- await expect(page.locator('[data-slide]')).toHaveCount(10);
+ await expect(page.locator('#homeDuelloStrip #homeDuelloAll')).toHaveCount(1);
+ await expect(page.locator('main > .sade-hero + .sade-main > .portal-split')).toHaveCount(1);
+ await expect(page.locator('.sade-main > #homeDuelloStrip + .portal-split')).toHaveCount(1);
+ await expect(page.locator('[data-home-arama-form]')).toBeVisible();
+ await expect(page.locator('.sade-chips a')).toHaveCount(6);
+ await expect(page.locator('[data-sade-sayaclar]')).toHaveCount(1);
+ await expect(page.locator('.portal-araclar .sade-cat')).toHaveCount(6);
+ for (const key of ['vitrin', 'web', 'plat']) await expect(page.locator(`[data-${key}-sonraki]:visible`).first()).toBeVisible();
+ const news = page.locator('.manset .sade-art');
+ await expect(news).toHaveCount(3);
+ await expect(news.first().locator('img')).toHaveJSProperty('complete', true);
+ await expect.poll(() => news.first().locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ const left = await page.locator('.gundem').boundingBox();
+ const right = await page.locator('.portal-araclar').boundingBox();
+ if (page.viewportSize()!.width > 900) {
+   expect(Math.abs(left!.width - right!.width)).toBeLessThan(2);
+   expect(left!.x + left!.width).toBeLessThan(right!.x);
+ } else expect(left!.y + left!.height).toBeLessThanOrEqual(right!.y);
+ await page.locator('[data-gecis] button').last().click();
+ await expect(news.nth(1)).toBeInViewport({ratio:0.5});
+ await page.locator('#duyurular-baslik').click();
+ await expect(page.locator('#duyurular .sade-notice:visible')).toHaveCount(5);
+ await page.locator('#yazilar-baslik').click();
+ await expect(page.locator('[data-gecis] button[aria-current]')).toHaveText('2');
+ expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
  expect(errors).toEqual([]);
+});
+
+test('ana sayfa düzeni bekleyen düelloyu gösterir ve boş şeridi gizler', async ({ page }) => {
+ await page.addInitScript(() => localStorage.setItem('657:cerez', 'ret'));
+ const room = { status: 'waiting', title: 'Deneme odası', layout: 'F', code: 'D123', playerCount: 1, maxPlayers: 4 };
+ let rooms = [room, { ...room, status: 'finished', code: 'D234' }];
+ await page.route('**/api/rooms', route => route.fulfill({ json: { ok: true, rooms }, headers: { 'access-control-allow-origin': '*' } }));
+ await page.goto('/');
+ await expect(page.locator('#homeDuelloCount')).toHaveText('1 oda');
+ await expect(page.locator('.home-duello-card')).toHaveAttribute('href', /duello\/\?code=D123$/);
+ await expect(page.locator('#homeDuelloAll')).toBeVisible();
+ rooms = [];
+ const response = page.waitForResponse(res => res.url().endsWith('/api/rooms'));
+ await page.reload();
+ await response;
+ await expect(page.locator('#homeDuelloStrip')).toBeHidden();
 });
 
 test('"/" kısayolu araç dizinindeki aramaya götürür', async ({ page }) => {
