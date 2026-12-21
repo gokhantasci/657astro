@@ -75,63 +75,68 @@ const baslangicVeri = {
       </div>
     </section>
 
-    <!-- Harita + Analiz -->
-    <div class="dep-split">
-      <section class="panel dep-harita-panel" data-solid aria-labelledby="dep-harita-baslik">
-        <div class="panel__head">
-          <h2 id="dep-harita-baslik">Türkiye Deprem Haritası</h2>
-          <div class="dep-legend" aria-label="Büyüklük renkleri">
-            <span><i class="dep-dot dep-dot--m1"></i>&lt;2,0</span>
-            <span><i class="dep-dot dep-dot--m2"></i>2,0–2,9</span>
-            <span><i class="dep-dot dep-dot--m3"></i>3,0–3,9</span>
-            <span><i class="dep-dot dep-dot--m4"></i>4,0+</span>
-          </div>
+    <!-- Tam genişlik Harita -->
+    <section class="panel dep-harita-panel" data-solid aria-labelledby="dep-harita-baslik">
+      <div class="panel__head">
+        <h2 id="dep-harita-baslik">Türkiye Deprem Haritası</h2>
+        <div class="dep-legend" aria-label="Büyüklük renkleri">
+          <span><i class="dep-dot dep-dot--m1"></i>&lt;2,0</span>
+          <span><i class="dep-dot dep-dot--m2"></i>2,0–2,9</span>
+          <span><i class="dep-dot dep-dot--m3"></i>3,0–3,9</span>
+          <span><i class="dep-dot dep-dot--m4"></i>4,0+</span>
         </div>
-        <div class="dep-harita-wrap">
-          <svg
-            id="dep-svg"
-            viewBox={trHarita.viewBox}
-            role="img"
-            aria-label="Türkiye 81 il deprem haritası"
-          >
-            <g class="dep-iller">
-              {trHarita.iller.map(il => (
-                <path
-                  d={il.d}
-                  data-il-ad={il.ad}
-                  class="dep-il"
-                >
-                  <title>{il.ad}</title>
-                </path>
-              ))}
-            </g>
-            <g id="dep-pinler"></g>
-          </svg>
+      </div>
+      <div class="dep-harita-wrap" data-dep-harita-wrap>
+        <div class="dep-zoom-bar" role="group" aria-label="Harita yakınlaştırma kontrolleri">
+          <button type="button" class="dep-zoom-btn" data-dep-zoom-in aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
+          <button type="button" class="dep-zoom-btn dep-zoom-btn--reset" data-dep-zoom-reset aria-label="Görünümü sıfırla" title="Yakınlaştırmayı sıfırla (%100)" disabled>1×</button>
+          <button type="button" class="dep-zoom-btn" data-dep-zoom-out aria-label="Uzaklaştır" title="Uzaklaştır (−)" disabled>−</button>
         </div>
-        <div class="dep-secili" data-dep-secili>
-          <p class="dep-secili__bos">Bir depreme veya ile tıklayarak ayrıntıları ve koordinat bağlantılarını görebilirsiniz.</p>
-        </div>
+        <svg
+          id="dep-svg"
+          viewBox={trHarita.viewBox}
+          role="img"
+          aria-label="Türkiye 81 il deprem haritası"
+        >
+          <g class="dep-iller">
+            {trHarita.iller.map(il => (
+              <path
+                d={il.d}
+                data-il-ad={il.ad}
+                class="dep-il"
+              >
+                <title>{il.ad}</title>
+              </path>
+            ))}
+          </g>
+          <g id="dep-pinler"></g>
+        </svg>
+        <span class="dep-harita-ipucu" aria-hidden="true">+/− veya Ctrl+tekerlek ile yakınlaştır · yakınken sürükle</span>
+      </div>
+      <div class="dep-secili" data-dep-secili>
+        <p class="dep-secili__bos">Bir depreme veya ile tıklayarak ayrıntıları ve koordinat bağlantılarını görebilirsiniz.</p>
+      </div>
+    </section>
+
+    <!-- Harita altı 3'lü analiz satırı -->
+    <div class="dep-analiz-grid">
+      <section class="panel" data-solid aria-labelledby="dep-dagilim-baslik">
+        <div class="panel__head"><h2 id="dep-dagilim-baslik">Büyüklük Dağılımı</h2></div>
+        <div class="dep-bars" data-dep-dagilim></div>
       </section>
 
-      <div class="dep-analiz-sutun">
-        <section class="panel" data-solid aria-labelledby="dep-dagilim-baslik">
-          <div class="panel__head"><h2 id="dep-dagilim-baslik">Büyüklük Dağılımı</h2></div>
-          <div class="dep-bars" data-dep-dagilim></div>
-        </section>
+      <section class="panel" data-solid aria-labelledby="dep-iller-baslik">
+        <div class="panel__head">
+          <h2 id="dep-iller-baslik">En Hareketli İller</h2>
+          <small class="dep-muted">Tıklayınca süzülür</small>
+        </div>
+        <div class="dep-top-iller" data-dep-top-iller></div>
+      </section>
 
-        <section class="panel" data-solid aria-labelledby="dep-iller-baslik">
-          <div class="panel__head">
-            <h2 id="dep-iller-baslik">En Hareketli İller</h2>
-            <small class="dep-muted">Tıklayınca süzülür</small>
-          </div>
-          <div class="dep-top-iller" data-dep-top-iller></div>
-        </section>
-
-        <section class="panel" data-solid aria-labelledby="dep-saat-baslik">
-          <div class="panel__head"><h2 id="dep-saat-baslik">Saatlik Deprem Sayısı (Son 24 Saat)</h2></div>
-          <svg id="dep-saat-svg" viewBox="0 0 360 110" class="dep-saat-svg" role="img" aria-label="Saatlik deprem sayısı grafiği"></svg>
-        </section>
-      </div>
+      <section class="panel" data-solid aria-labelledby="dep-saat-baslik">
+        <div class="panel__head"><h2 id="dep-saat-baslik">Saatlik Deprem Sayısı (24 Saat)</h2></div>
+        <svg id="dep-saat-svg" viewBox="0 0 360 110" class="dep-saat-svg" role="img" aria-label="Saatlik deprem sayısı grafiği"></svg>
+      </section>
     </div>
 
     <!-- Filtreler ve Liste -->
@@ -151,16 +156,17 @@ const baslangicVeri = {
         <label class="dep-alan">
           <span>Kaynak</span>
           <select data-dep-kaynak>
-            <option value="afad">AFAD</option>
-            <option value="kandilli">Kandilli (KOERI)</option>
+            <option value="birlesik" selected>Birleşik (AFAD + Kandilli)</option>
+            <option value="afad">Yalnız AFAD</option>
+            <option value="kandilli">Yalnız Kandilli (KOERI)</option>
           </select>
         </label>
         <label class="dep-alan">
           <span>Süre</span>
           <select data-dep-saat>
             <option value="24">Son 24 saat</option>
-            <option value="72">Son 3 gün (AFAD)</option>
-            <option value="168">Son 7 gün (AFAD)</option>
+            <option value="72">Son 3 gün</option>
+            <option value="168">Son 7 gün</option>
           </select>
         </label>
         <label class="dep-alan">
@@ -188,19 +194,33 @@ const baslangicVeri = {
         <button type="button" class="btn btn--quiet btn--kucuk dep-temizle" data-dep-temizle>Temizle</button>
       </div>
 
-      <div class="tablo-sar dep-tablo-sar">
-        <table class="dokum dep-tablo">
+      <div class="dep-tablo-sar">
+        <table class="dep-tablo">
           <thead>
             <tr>
-              <th scope="col">Tarih / Saat (TSİ)</th>
-              <th scope="col" class="num">Büyüklük</th>
-              <th scope="col">Yer / İl</th>
-              <th scope="col" class="num">Derinlik</th>
-              <th scope="col">Harita</th>
+              <th scope="col" class="dep-col-saat">Saat (TSİ)</th>
+              <th scope="col" class="dep-col-mag">Büyüklük</th>
+              <th scope="col" class="dep-col-yer">Yer / İl</th>
+              <th scope="col" class="dep-col-der">Derinlik</th>
+              <th scope="col" class="dep-col-harita">Konum</th>
             </tr>
           </thead>
           <tbody data-dep-govde></tbody>
         </table>
+      </div>
+      <div class="dep-pager-bar" data-dep-pager-bar>
+        <div class="dep-pager-bilgi">
+          <span data-dep-pager-ozet>—</span>
+          <label class="dep-boyut-label">
+            <span>Sayfa başı</span>
+            <select data-dep-sayfa-boyu>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+        </div>
+        <nav class="dep-pager" aria-label="Tablo sayfaları" data-dep-pager></nav>
       </div>
       <p class="dep-not">
         Veri kaynakları:{' '}
@@ -290,14 +310,84 @@ const baslangicVeri = {
   .dep-kpi__deger { font-size: 26px; line-height: 1.1; color: var(--color-ink); }
   .dep-kpi__alt { font-size: 12px; color: var(--color-ink-2); }
 
-  .dep-split {
+  .dep-analiz-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
   }
-  @media (max-width: 980px) { .dep-split { grid-template-columns: 1fr; } }
-  .dep-analiz-sutun { display: grid; gap: 16px; }
+  @media (max-width: 980px) { .dep-analiz-grid { grid-template-columns: 1fr; } }
+
+  .dep-pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 13px;
+    color: var(--color-ink-2);
+  }
+  .dep-pager-bilgi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .dep-boyut-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dep-boyut-label select {
+    min-height: 32px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+  }
+  .dep-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  :global(.dep-sayfa-btn) {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.dep-sayfa-btn:hover:not(:disabled)) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  :global(.dep-sayfa-btn[aria-current="page"]) {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-accent-ink, #ffffff);
+    font-weight: 700;
+  }
+  :global(.dep-sayfa-btn:disabled) {
+    opacity: 0.45;
+    cursor: default;
+  }
+  :global(.dep-sayfa-nokta) {
+    padding: 0 4px;
+    color: var(--color-ink-2);
+  }
 
   .dep-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--color-ink-2); }
   .dep-legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -308,32 +398,112 @@ const baslangicVeri = {
   .dep-dot--m4 { background: #dc2626; }
 
   .dep-harita-wrap {
+    position: relative;
     border: 1px solid var(--color-rule);
     border-radius: 10px;
     padding: 8px;
     background: light-dark(#f1f5f9, #0f172a);
     overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .dep-harita-wrap[data-zoomed="1"] {
+    cursor: grab;
+    touch-action: none;
+  }
+  .dep-harita-wrap[data-dragging="1"] {
+    cursor: grabbing;
+  }
+  .dep-zoom-bar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 9px;
+    border: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+  }
+  .dep-zoom-btn {
+    min-width: 34px;
+    height: 32px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .dep-zoom-btn--reset {
+    font-size: 11px;
+    font-weight: 600;
+    height: 26px;
+    font-variant-numeric: tabular-nums;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    border-radius: 0;
+  }
+  .dep-zoom-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    color: var(--color-accent);
+  }
+  .dep-zoom-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .dep-harita-ipucu {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 1;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--color-ink-2);
+    background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+    pointer-events: none;
+  }
+  @media (max-width: 640px) {
+    .dep-harita-ipucu { display: none; }
+    .dep-zoom-bar { top: 10px; right: 10px; }
   }
   #dep-svg { width: 100%; height: auto; display: block; }
   :global(.dep-il) {
     fill: light-dark(#ffffff, #1e293b);
     stroke: light-dark(#cbd5e1, #334155);
-    stroke-width: 1.2;
+    stroke-width: 1.1;
+    vector-effect: non-scaling-stroke;
     cursor: pointer;
     transition: fill 0.15s ease;
   }
+  .dep-harita-wrap[data-zoomed="1"] :global(.dep-il) { cursor: inherit; }
   :global(.dep-il:hover) {
     fill: light-dark(#e0f2fe, #26354d);
   }
   :global(.dep-pin) {
     cursor: pointer;
     stroke: #ffffff;
-    stroke-width: 1.5;
-    transition: r 0.15s ease, opacity 0.15s ease;
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 0.15s ease;
   }
   :global(.dep-pin--secili) {
     stroke: #111827;
-    stroke-width: 3;
+    stroke-width: 2.8;
+    vector-effect: non-scaling-stroke;
   }
 
   .dep-secili {
@@ -395,12 +565,13 @@ const baslangicVeri = {
   .dep-auto-label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--color-ink-2); cursor: pointer; }
   .dep-filtreler {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+    grid-template-columns: minmax(215px, 1.45fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) minmax(120px, 0.85fr) minmax(185px, 1.25fr) auto;
     gap: 10px;
     align-items: end;
     margin-bottom: 14px;
   }
-  @media (max-width: 980px) { .dep-filtreler { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .dep-filtreler { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .dep-filtreler { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .dep-filtreler { grid-template-columns: 1fr; } }
   .dep-alan { display: grid; gap: 4px; font-size: 12.5px; color: var(--color-ink-2); }
   .dep-alan select, .dep-alan input {
@@ -415,25 +586,209 @@ const baslangicVeri = {
   }
   .dep-temizle { min-height: 38px; }
 
-  .dep-tablo-sar { overflow-x: auto; }
-  .dep-tablo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  :global(.dep-tablo tr[data-id]) { cursor: pointer; }
-  :global(.dep-tablo tr[data-id]:hover) { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
-  :global(.dep-tablo tr[data-secili="1"]) { background: color-mix(in srgb, var(--color-accent) 13%, transparent); }
-  :global(.dep-mag-pill) {
-    display: inline-block;
-    min-width: 44px;
-    text-align: center;
-    padding: 3px 7px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 13px;
+  .dep-tablo-sar {
+    overflow-x: auto;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper);
   }
-  :global(.dep-mag-pill--m1) { background: color-mix(in srgb, #64748b 16%, transparent); color: light-dark(#334155, #cbd5e1); }
-  :global(.dep-mag-pill--m2) { background: color-mix(in srgb, #0284c7 16%, transparent); color: light-dark(#075985, #7dd3fc); }
-  :global(.dep-mag-pill--m3) { background: color-mix(in srgb, #d97706 18%, transparent); color: light-dark(#92400e, #fcd34d); }
-  :global(.dep-mag-pill--m4) { background: color-mix(in srgb, #dc2626 18%, transparent); color: light-dark(#991b1b, #fca5a5); }
-  :global(.dep-goreli) { display: block; font-size: 11.5px; color: var(--color-ink-2); }
+  .dep-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body, 'Red Hat Text', system-ui, sans-serif);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  .dep-tablo thead th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    background: var(--color-paper-3);
+    border-bottom: 1px solid var(--color-rule);
+    white-space: nowrap;
+  }
+  .dep-tablo thead th.dep-col-der,
+  .dep-tablo thead th.dep-col-harita {
+    text-align: right;
+  }
+  .dep-tablo thead th.dep-col-mag { text-align: left; min-width: 240px; }
+  .dep-tablo thead th.dep-col-saat { width: 120px; }
+  .dep-tablo thead th.dep-col-der { width: 110px; }
+  .dep-tablo thead th.dep-col-harita { width: 116px; }
+  :global(.dep-tablo tbody td) {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: middle;
+  }
+  :global(.dep-tablo tbody tr:last-child td) { border-bottom: 0; }
+  :global(.dep-tablo tbody tr[data-id]) {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+  :global(.dep-tablo tbody tr[data-id]:nth-child(even)) {
+    background: color-mix(in srgb, var(--color-ink) 2%, transparent);
+  }
+  :global(.dep-tablo tbody tr[data-id]:hover) {
+    background: color-mix(in srgb, var(--color-accent) 8%, var(--color-paper));
+  }
+  :global(.dep-tablo tbody tr[data-secili="1"]) {
+    background: color-mix(in srgb, var(--color-accent) 13%, var(--color-paper)) !important;
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  :global(.dep-tablo tbody tr.dep-gun-satir td) {
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink-2);
+    background: var(--color-paper-2);
+    border-bottom: 1px solid var(--color-rule);
+    letter-spacing: 0.01em;
+  }
+  :global(.dep-saat-hucre) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.dep-saat-ana) {
+    display: block;
+    font-weight: 600;
+    color: var(--color-ink);
+    font-size: 14px;
+  }
+  :global(.dep-goreli) {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-ink-2);
+  }
+  :global(.dep-mag-hucre) { text-align: left; white-space: nowrap; }
+  :global(.dep-mag-satir) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 6px;
+  }
+  :global(.dep-kaynak-etiket) {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    border: 1px solid transparent;
+  }
+  :global(.dep-kaynak-etiket--afad) {
+    background: color-mix(in srgb, #0284c7 12%, var(--color-paper));
+    border-color: color-mix(in srgb, #0284c7 26%, transparent);
+    color: light-dark(#0369a1, #7dd3fc);
+  }
+  :global(.dep-kaynak-etiket--kandilli) {
+    background: color-mix(in srgb, #7c3aed 12%, var(--color-paper));
+    border-color: color-mix(in srgb, #7c3aed 26%, transparent);
+    color: light-dark(#5b21b6, #c4b5fd);
+  }
+  :global(.dep-alt-kaynak) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.3;
+    border: 1px dashed var(--color-rule);
+    background: var(--color-paper-2);
+    color: var(--color-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.dep-alt-kaynak strong) {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  :global(.dep-secili__kaynaklar) {
+    display: grid;
+    gap: 3px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--color-ink-2);
+  }
+  :global(.dep-mag-pill) {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    min-width: 68px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid transparent;
+  }
+  :global(.dep-mag-tip) {
+    font-size: 10.5px;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+  :global(.dep-mag-pill--m1) {
+    background: color-mix(in srgb, #64748b 12%, var(--color-paper));
+    border-color: color-mix(in srgb, #64748b 24%, transparent);
+    color: light-dark(#334155, #cbd5e1);
+  }
+  :global(.dep-mag-pill--m2) {
+    background: color-mix(in srgb, #0284c7 13%, var(--color-paper));
+    border-color: color-mix(in srgb, #0284c7 28%, transparent);
+    color: light-dark(#075985, #7dd3fc);
+  }
+  :global(.dep-mag-pill--m3) {
+    background: color-mix(in srgb, #d97706 15%, var(--color-paper));
+    border-color: color-mix(in srgb, #d97706 32%, transparent);
+    color: light-dark(#92400e, #fcd34d);
+  }
+  :global(.dep-mag-pill--m4) {
+    background: color-mix(in srgb, #dc2626 15%, var(--color-paper));
+    border-color: color-mix(in srgb, #dc2626 35%, transparent);
+    color: light-dark(#991b1b, #fca5a5);
+  }
+  :global(.dep-yer-ana) {
+    display: block;
+    font-weight: 600;
+    color: var(--color-ink);
+    font-size: 14px;
+  }
+  :global(.dep-der-hucre) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--color-ink-2);
+  }
+  :global(.dep-harita-hucre) { text-align: right; white-space: nowrap; }
+  :global(.dep-harita-btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+  }
+  :global(.dep-harita-btn:hover) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper));
+    color: var(--color-accent);
+  }
 
   .dep-not {
     margin: 14px 0 0;
