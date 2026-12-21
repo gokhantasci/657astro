@@ -37265,9 +37265,9 @@
     "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-17",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5271 m. 253",
+    "madde": "5271 m.253/3",
     "maddeler": [
       {
         "kanun": "5271",
@@ -37275,20 +37275,22 @@
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.pdf#page=102",
     "mevzuatAlinti": "Madde 253 – (Değişik: 6/12/2006-5560/24 md.) (1) Aşağıdaki suçlarda, şüpheli ile mağdur veya suçtan zarar gören gerçek veya özel hukuk tüzel kişisinin uzlaştırılması girişiminde bulunulur:",
-    "soru": "5271 sayılı Ceza Muhakemesi Kanunu’na göre, uzlaştırma kapsamına giren bir suçun, bu kapsama girmeyen başka bir suçla birlikte aynı mağdura karşı işlenmesi hâlinde ne olur?",
+    "soru": "Tek bir olayda aynı mağdura karşı iki suçun birlikte işlendiği belirleniyor. Dosyadaki suçlardan biri uzlaştırmaya, diğeri önödemeye tabi. Başka bir engel bulunmadığına göre uzlaştırma bakımından dosya nasıl ele alınır?",
     "dogru": [
-      "Uzlaşma hükümleri uygulanmaz."
+      "Uzlaştırmaya tabi suç için uzlaştırma hükümleri uygulanır, önödemeye tabi suç bu kapsama alınmaz."
     ],
     "yanlis": [
-      "Uzlaşma hükümleri yalnız kapsama giren suç bakımından uygulanır.",
-      "Uzlaşma hükümleri tüm suçlar bakımından uygulanır.",
-      "Dosya doğrudan müsadere usulüne gönderilir.",
-      "Mahkeme zorunlu olarak HAGB kararı verir."
+      "Önödemeye tabi suç da diğer suçla birlikte uzlaştırmaya alınır.",
+      "Birlikte işlenme nedeniyle iki suç için de uzlaştırma hükümleri uygulanamaz.",
+      "İki suçtan hangisine uzlaştırma uygulanacağı mağdurun seçimine bırakılır.",
+      "Önödeme bedeli yatırılıncaya kadar uzlaştırma ancak mahkeme kararıyla yapılabilir."
     ],
-    "aciklama": "İlgili madde: CMK m.253/3.\nHükmün özü: Uzlaştırma kapsamına giren bir suç, bu kapsama girmeyen başka bir suçla birlikte aynı mağdura karşı işlenmişse uzlaşma hükümleri uygulanmaz.\nNeden doğru: C seçeneği aynı mağdura karşı birlikte işlenen kapsam dışı suçun uzlaştırmaya etkisini doğru göstermektedir.\nNerede karışır: “Kapsama giren suç ayrılıp uzlaştırılır” düşüncesi bu durumda doğru değildir; aynı mağdura karşı birlikte işlenme hâli uzlaştırmayı kapatır.\nAklında kalsın: Aynı mağdur + biri kapsam dışı suç = uzlaştırma yok.",
-    "guven": 87
+    "aciklama": "Aynı mağdura karşı birlikte işlenen kapsam dışı suç normalde engeldir. Diğer suç önödemeye tabi ise son cümledeki istisna, uzlaştırma kapsamındaki suç yönünden uzlaştırmaya izin verir. Bu istisna 7571 sayılı Kanunun 24. maddesiyle eklendi.",
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "k955-cmk-253-3-bagimsiz-kabul-bekliyor"
   },
   {
     "id": "eh-adl-03125",
