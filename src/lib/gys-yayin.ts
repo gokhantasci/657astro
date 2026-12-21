@@ -12,7 +12,6 @@ const soruPaketleri = import.meta.glob<GysSoru[]>('../data/gys-sorular*.json', {
   import: 'default',
 });
 import {
-  dugumBolumleri,
   dugumSorulari,
   dugumYolu,
   ilanSurumuneUygun,
@@ -239,10 +238,21 @@ export const sadeAd = (ad: string) => ad
   .replaceAll(' · ', ', ')
   .trim();
 
+// Dersin tamamı yerine madde veya soru kimliği ile sınırlı profiller de var.
+// Soru sayfasını, seçicinin kullandığı gerçek üyeliklerden üret.
+const sinavlarBySoru = new Map<string, SinavKaydi[]>();
+for (const sinav of gysSinavlar) {
+  for (const soru of sinav.sorular) {
+    const grup = sinavlarBySoru.get(soru.id);
+    if (grup) grup.push(sinav);
+    else sinavlarBySoru.set(soru.id, [sinav]);
+  }
+}
+
 export function soruSinavlari(s: GysSoru): SinavKaydi[] {
-  return gysSinavlar.filter(
-    (x) => dugumBolumleri(x.dugum).has(s.bolum)
-      && ilanSurumuneUygun(s, x.dugum.ilanSurumu)
+  if (s.pasif) return [];
+  return (sinavlarBySoru.get(s.id) ?? []).filter(
+    (x) => ilanSurumuneUygun(s, x.dugum.ilanSurumu)
       && !(s.haricSinavIdleri?.includes(x.dugum.id)),
   );
 }

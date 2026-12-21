@@ -126,6 +126,11 @@ const OTO_SN = 3;
 const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 /** "Yazı İşleri Müdürü (80 Soru: …)" gibi adlardaki açıklama parantezini ve Ek-2 önekini atar. */
 const sadeAd = (ad: string) => ad.replace(/\s*\([^)]*\d[^)]*\)\s*$/, '').replace(/^\s*Ek-\d+(?:\/[A-Za-z0-9]+)?\s*[·:\-–—]\s*/, '').trim();
+const sinavOzeti = (d: GysAgacDugum) => [
+  d.sinavSoruSayisi && `${d.sinavSoruSayisi} soru`,
+  d.sinavSureDk && `${d.sinavSureDk} dakika`,
+  d.gecmePuani != null && `geçme puanı ${d.gecmePuani}`,
+].filter(Boolean).join(', ') + '.';
 const sayiTr = (n: number) => n.toLocaleString('tr-TR');
 const bal = (d?: number, ek = '', harf = '') => `<span class="gys-bal${ek ? ` ${ek}` : ''}"${d === undefined ? '' : ` style="--d:${Math.max(0, Math.min(1, d)).toFixed(2)}"`} aria-hidden="true">${harf}</span>`;
 const ZORLUK_AD: [string, string][] = [['kolay', 'kolay'], ['orta', 'orta'], ['zor', 'zor'], ['akademik', 'akademik'], ['dip', 'madde ayrıntısı']];
@@ -186,7 +191,7 @@ async function gysKur(root: HTMLElement) {
   const aktifAnahtar = () => anahtarBul(depo.seciliDugumId);
   const veri = (anahtar = aktifAnahtar()): SinavVerisi => sinavVerisi(depo, anahtar);
   const eskiDeneme = (oturum: Oturum | null) => oturum?.motor === 'deneme' && oturum.soruSurumu !== agac.havuzSurumu;
-  const secimAdi = (d: GysAgacDugum) => (d.id === agacKok.id ? 'Adalet Bakanlığı 2025 PGM' : sadeAd(d.ad));
+  const secimAdi = (d: GysAgacDugum) => sadeAd(d.ad);
   /** Çözülen sayıları, günlük özet ve performans: seçili sınav + ortak mülakat çalışması. */
   const toplamVeri = (anahtar = aktifAnahtar()): SinavVerisi => mulakatliToplam(veri(anahtar), depo.sinavlar[MULAKAT_ANAHTARI]);
   const havuz = (d: GysAgacDugum = aktifDugum()) => dugumSorulari(d, tumSorular());
@@ -371,7 +376,7 @@ async function gysKur(root: HTMLElement) {
     $('[data-cs-hafta-no]')!.textContent = `${hafta.no}. hafta sınavı`;
     $('[data-cs-hafta-unvan]')!.textContent = hazir ? secimAdi(k) : 'Hangi unvana hazırlanıyorsunuz?';
     $('[data-cs-hafta-kural]')!.textContent = hazir
-      ? `${k.sinavSoruSayisi} soru, ${k.sinavSureDk ?? 90} dakika. Geçme puanı ${k.gecmePuani ?? 60}.`
+      ? sinavOzeti(k)
       : 'Unvanınızı seçin; soru sayısı, süre ve konular ilandaki sınava göre gelsin.';
     const sonuc = $('[data-cs-hafta-sonuc]')!;
     sonuc.hidden = !bu;
@@ -526,6 +531,7 @@ async function gysKur(root: HTMLElement) {
     kok: agacKok,
     sadeAd,
     soruSayisi,
+    tamDeneme: (d) => agac.ozet[d.id]?.deneme?.tam ?? false,
     secildi: (id) => dugumSec(id),
   });
   herYerde('[data-gys-secim-ac]').forEach((b) => b.addEventListener('click', () => sihirbaz.ac(depo.seciliDugumId, depo.secimOnayli)));
@@ -572,7 +578,7 @@ async function gysKur(root: HTMLElement) {
     const secildi = depo.secimOnayli && k.id !== agacKok.id;
     yaz('[data-gys-sinav-ad]', secildi ? (k.tur === 'unvan' ? `${secimAdi(k)} sınavı` : secimAdi(k)) : 'Adalet Bakanlığı görevde yükselme sınavı');
     yaz('[data-gys-sinav-ozet]', secildi && k.sinavSoruSayisi
-      ? `${k.sinavSoruSayisi} soru, ${k.sinavSureDk ?? 90} dakika, geçme puanı ${k.gecmePuani ?? 60}.`
+      ? sinavOzeti(k)
       : `Havuzda ${sayiTr(soruSayisi(k))} soru var.`);
     yaz('[data-gys-secim-degistir]', secildi ? 'Değiştir' : 'Unvanınızı seçin');
     gunSayaciCiz(bugun);
@@ -1712,6 +1718,7 @@ async function gysKur(root: HTMLElement) {
     if (!biten.cozulen) not = 'Testi istediğiniz zaman yeniden başlatabilirsiniz.';
     else if (biten.tur === 'sonsuz' || biten.anahtar === MULAKAT_ANAHTARI) not = `Doğruluk oranınız %${puan}.`;
     else if (eksik) not = `Doğruluk oranınız %${puan}. ${biteHazir.length} soruluk testin ${biteHazir.length - biten.cozulen} sorusunu boş bıraktınız.`;
+    else if (dugum.sadeceCalisma || !dugum.sinavSoruSayisi) not = `Doğruluk oranınız %${puan}. Bu çalışma için geçme puanı karşılaştırması yapılmadı.`;
     else if (kismi) not = `Doğruluk oranınız %${puan}. Gerçek sınav ${resmiAdet} sorudur, bu yüzden geçme puanıyla karşılaştırma yapılmadı.`;
     else not = puan >= baraj ? `Puanınız ${puan}. Geçme puanı ${baraj}, bu testte geçtiniz.` : `Puanınız ${puan}. Geçme puanı ${baraj}, ${baraj - puan} puan eksik kaldı.`;
     // Tekrar oturumunda hâlâ bekleyen hatalar: doğru yapılana kadar yeniden çözülebilir.
@@ -2137,8 +2144,8 @@ async function gysKur(root: HTMLElement) {
     $('[data-gys-deneme-bilgi]')!.innerHTML = `<dl class="gys-bilgi-liste">
       <div><dt>Sınav</dt><dd>${esc(secimMetni())}</dd></div>
       <div><dt>Soru sayısı</dt><dd class="num">${adet}${resmi && adet < resmi ? ` (resmî sınav ${resmi})` : ''}</dd></div>
-      <div><dt>Süre</dt><dd class="num">${k.sinavSureDk ?? 90} dakika</dd></div>
-      <div><dt>Baraj</dt><dd class="num">${plan?.tam ? k.gecmePuani ?? 60 : 'Uygulanmaz'}</dd></div></dl>
+      <div><dt>${k.sinavSureDk ? 'Süre' : 'Çalışma süresi'}</dt><dd class="num">${k.sinavSureDk ?? 90} dakika</dd></div>
+      <div><dt>Baraj</dt><dd class="num">${plan?.tam && k.gecmePuani != null ? k.gecmePuani : 'Uygulanmaz'}</dd></div></dl>
       ${!resmi ? '<p class="gys-ipucu">Bu seçim birden fazla unvanı kapsıyor. Resmî sınav planı için unvan seçin.</p>' : plan && !plan.tam ? `<p class="gys-ipucu" data-gys-kapsam-eksik>Kapsamı eksik çalışma denemesi, ${adet} / ${resmi} soru</p>${plan.eksikler.length ? `<details><summary>Eksik konuları göster</summary><ul>${plan.eksikler.map((t) => `<li>${esc(t.ad)}, ${t.secilen}/${t.kota}</li>`).join('')}</ul></details>` : ''}` : ''}`;
     const o2 = depo.oturum;
     const devam = o2?.motor === 'deneme' && !eskiDeneme(o2);

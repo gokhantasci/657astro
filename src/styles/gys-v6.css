@@ -521,3 +521,12 @@ html[data-theme="dark"] .gys-sik strong { background: var(--color-paper-3); }
   .gys-fkart { transition: none; }
   .gys-fkart__arka { animation: none; }
 }
+
+.gys-kapsam-onizle { min-width: 0; overflow-wrap: anywhere; padding: 8px 14px 14px; border-inline-start: 3px solid var(--color-accent-text); }
+.gys-kapsam-onizle summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+.gys-kapsam-onizle ul { margin: 0; padding: 0; list-style: none; }
+.gys-kapsam-onizle li { border-top: 1px solid var(--color-rule); padding-top: 8px; margin-top: 8px; font-size: var(--text-sm); }
+.gys-kapsam-onizle li > ul { margin-inline-start: 12px; }
+.gys-kapsam-onizle small { display: block; color: var(--color-muted); margin-block: 3px; }
+.gys-kapsam-onizle li:has(> ul) > span { font-weight: 700; }
+.gys-sihirbaz .gys-secenekler { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
