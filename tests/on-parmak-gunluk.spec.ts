@@ -26,6 +26,12 @@ test('mobil geçmişte günlük değerler görünür ve dünkü özet bir kez a�
   await expect(eski.getByRole('cell')).toHaveText(['—', '—', '—', '—', '—', '16', '6', '—']);
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
+    const rect = await ozet.boundingBox();
+    expect(rect).toBeTruthy();
+    expect(rect!.x).toBeGreaterThanOrEqual(0);
+    expect(rect!.x + rect!.width).toBeLessThanOrEqual(width);
+    expect(rect!.y).toBeLessThan(48);
+    expect(await ozet.evaluate(el => getComputedStyle(el).position)).toBe('fixed');
     expect(await region.evaluate(el => el.scrollWidth <= el.clientWidth + 1), `width=${width}`).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `page width=${width}`).toBe(true);
   }
@@ -35,4 +41,26 @@ test('mobil geçmişte günlük değerler görünür ve dünkü özet bir kez a�
   await page.reload();
   await expect(ozet).toBeHidden();
   await expect(region.getByRole('table')).toBeVisible();
+});
+
+test('Bildirim klavye odağını çalmaz, Escape odağı geri verir', async ({ page }) => {
+  await page.routeWebSocket('ws://127.0.0.1:*/**', socket => socket.close());
+  await page.addInitScript(() => {
+    const gun = new Date(Date.now() + 3 * 3600000 - 86400000).toISOString().slice(0, 10);
+    localStorage.setItem('657:onparmak:gunluk:v1:' + gun, JSON.stringify({ gorunurMs: 360000 }));
+  });
+  await page.goto('/on-parmak-app/gecmis/');
+  const box = page.locator('[data-op-dun]');
+  await expect(box).toBeVisible();
+  await expect(box).toContainText('6 dk');
+  await expect(box).not.toContainText('0 tuşa');
+  expect(await box.evaluate(el => el.contains(document.activeElement))).toBeFalsy();
+  const main = page.locator('main#icerik');
+  await main.focus();
+  await box.getByRole('button').focus();
+  await page.keyboard.press('Escape');
+  await expect(box).toBeHidden();
+  await expect(main).toBeFocused();
+  await page.reload();
+  await expect(box).toBeHidden();
 });
