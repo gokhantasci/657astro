@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import {yaziListesi,yaziKategorileri} from '../lib/yazi-kategorileri';
 import {arsivEtiketleri,etiketSlug} from '../lib/yazi-etiketleri';
 import {ayarlar} from '../lib/settings';
+import YaziKapagi from './YaziKapagi.astro';
 import YaziSiralamalari from './YaziSiralamalari.astro';
 import {gun} from '../lib/bicim';
 import {hizmetAnahtarKelimeleri} from '../lib/seo-strateji';
@@ -45,10 +46,12 @@ const dizinAnahtarlari=selectedEtiket?[selectedEtiket.ad,'memur ve adalet haberl
    {rows.map((r,idx)=>(
     <li data-yazi-kaydi data-sira={idx} data-yol={r.yol} data-tur={r.tur} data-taban={r.tabanOkunma} data-okuma={r.okumaSuresi ?? 0} data-metin={[r.baslik,r.aciklama,r.odakAnahtar??'',...r.etiketler].join(' ')}>
      <article>
-      {r.gorsel&&<a href={r.yol} tabindex="-1" aria-hidden="true"><img src={r.gorsel} alt="" width="600" height="300" loading="lazy"/></a>}
+      <a class="yazi-kapak" href={r.yol} tabindex={r.gorsel ? -1 : undefined} aria-hidden={r.gorsel ? "true" : undefined}>
+       {r.gorsel ? <img src={r.gorsel} alt="" width="600" height="300" loading="lazy"/> : <YaziKapagi baslik={r.baslik}/>}
+      </a>
       <div class="yazi-ozet">
        <p class="etiket"><span class="chip">{r.tur}</span> {r.kategoriler.map(k=>yaziKategorileri.find(x=>x.id===k)?.ad).join(', ')}</p>
-       <h3><a href={r.yol}>{r.baslik}</a></h3>
+       {r.gorsel && <h3><a href={r.yol}>{r.baslik}</a></h3>}
        <p class="yazi-aciklama">{r.aciklama}</p>
        <p class="etiket yazi-alt-meta">
         {r.tarih&&<><time datetime={r.tarih}>{gun(r.tarih)}</time><span aria-hidden="true">·</span></>}
@@ -78,6 +81,8 @@ const dizinAnahtarlari=selectedEtiket?[selectedEtiket.ad,'memur ve adalet haberl
 .yazi-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:var(--space-lg);margin:0;gap:var(--space-lg);}
 [data-yazi-kaydi]{border:1px solid var(--color-grid);border-radius:var(--radius-card);overflow:hidden;}
 [data-yazi-kaydi] article{display:flex;flex-direction:column;height:100%;}
+.yazi-kapak{display:block;container-type:inline-size;text-decoration:none;}
+.yazi-kapak :global(.manset-yedek){min-height:12rem;aspect-ratio:auto;}
 [data-yazi-kaydi] img{display:block;width:100%;height:12rem;object-fit:cover;}
 .yazi-ozet{padding:var(--space-md);display:flex;flex-direction:column;gap:var(--space-sm);flex:1;min-inline-size:0;}
 [data-yazi-kaydi] h3{font-size:var(--text-lg);margin:0;line-height:1.4;overflow-wrap:anywhere;}

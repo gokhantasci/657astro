@@ -1,3 +1,4 @@
+import { aracSonucu, aracSonucuIptal, otomatikHesapla } from './arac-kullanim';
 import {
   MAZERET_IZIN_SURELERI,
   hesaplaAdaylikAsalet,
@@ -68,7 +69,7 @@ if (form && veriEl) {
     }
   }
 
-  function hesapla() {
+  const hesapla = () => {
     try {
       hataEl.hidden = true;
       const k = ctx.aylikKatsayi;
@@ -316,12 +317,15 @@ if (form && veriEl) {
           ]);
           break;
         }
+        default: return;
       }
+      aracSonucu(form);
     } catch (e) {
+      aracSonucuIptal();
       hataEl.textContent = e instanceof Error ? e.message : 'Bilgileri kontrol edin.';
       hataEl.hidden = false;
     }
-  }
+  };
 
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -333,5 +337,5 @@ if (form && veriEl) {
     form.reset();
     hesapla();
   });
-  hesapla();
+  otomatikHesapla(form, hesapla);
 }

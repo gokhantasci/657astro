@@ -1,3 +1,5 @@
+import { seciliIlOku, seciliIlKaydet, SECILI_IL_OLAY, type SeciliIl } from '../lib/secili-il';
+
 interface IlKayit {
   plaka: string;
   ad: string;
@@ -43,7 +45,6 @@ if (el) {
   const init = JSON.parse(el.textContent || '{}') as BaslangicVeri;
   const KABE_LAT = 21.422487;
   const KABE_LON = 39.826206;
-  const LS_KEY = '657:namaz-il';
   const CACHE_PREFIX = '657:namaz-cache:';
 
   const ilSel = document.querySelector<HTMLSelectElement>('[data-nmz-il]')!;
@@ -77,13 +78,11 @@ if (el) {
   let aktifPaket: IlVakitPaketi | null = null;
   let aktifKibleAci = 160;
 
-  try {
-    const kayitli = localStorage.getItem(LS_KEY);
-    if (kayitli) {
-      const bulun = init.iller.find((x) => x.plaka === kayitli);
-      if (bulun) aktifIl = bulun;
-    }
-  } catch {}
+  const kayitliIl = seciliIlOku();
+  if (kayitliIl) {
+    const bulun = init.iller.find((x) => x.plaka === kayitliIl.plaka);
+    if (bulun) aktifIl = bulun;
+  }
 
   const trIsoBugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const trSaatSaniye = () => {
@@ -377,7 +376,7 @@ if (el) {
     if (!bulun) return;
     aktifIl = bulun;
     ilSel.value = plaka;
-    try { localStorage.setItem(LS_KEY, plaka); } catch {}
+    seciliIlKaydet(plaka);
 
     const hedefIlce = ozelIlceId || bulun.ilceId;
     const hedefAd = ozelIlceAd || bulun.merkezIlce;
@@ -476,6 +475,11 @@ if (el) {
     pusulaAcik = true;
     pusulaBtn.textContent = 'Pusulayı kapat';
     pusulaNotEl.textContent = 'Telefonunuzu yatay tutun; yeşil ok Kâbe yönünü gösterir.';
+  });
+
+  window.addEventListener(SECILI_IL_OLAY, (e) => {
+    const yeni = (e as CustomEvent<SeciliIl>).detail;
+    if (yeni?.plaka && yeni.plaka !== aktifIl.plaka) ilSec(yeni.plaka);
   });
 
   ilSec(aktifIl.plaka);

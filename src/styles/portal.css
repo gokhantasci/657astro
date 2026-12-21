@@ -4,7 +4,7 @@ body{background:radial-gradient(960px 420px at 50% -140px,color-mix(in srgb,var(
 h1,h2,h3{font-style:normal;line-height:1.2;overflow-wrap:anywhere;}
 .cell-cursor{display:none;}
 .bar{background:color-mix(in srgb,var(--color-paper-2) 78%,transparent);color:var(--color-ink);border-bottom:1px solid color-mix(in srgb,var(--color-rule) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);}
-.bar__inner{max-width:1120px;margin-inline:auto;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.bar__inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .bar .wordmark{color:var(--color-ink);font-weight:700;flex:none;}
 .bar .wordmark__rest{color:var(--color-muted);font-weight:500;}
 .bar .wordmark__mark{background:linear-gradient(145deg,#d81b38,var(--color-accent));color:#ffffff;border-radius:9px;box-shadow:0 4px 12px color-mix(in srgb,var(--color-accent) 28%,transparent);}
@@ -15,7 +15,8 @@ h1,h2,h3{font-style:normal;line-height:1.2;overflow-wrap:anywhere;}
 .bar :is(.pill,.tema,.menu summary){background:color-mix(in srgb,var(--color-paper-2) 85%,transparent);color:var(--color-ink-2);border-color:var(--color-rule);box-shadow:none;}
 .bar .tema{height:36px;width:auto;min-width:36px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;border-radius:8px;font-size:13px;font-weight:500;}
 .bar .tema::after{content:"Koyu";}
-:root[data-theme="dark"] .bar .tema::after{content:"Açık";}
+:root[data-theme="dark"] .bar .tema::after{content:"Soluk";}
+:root[data-theme="desaturate"] .bar .tema::after{content:"Açık";}
 .bar :is(.pill,.tema,.menu summary):hover{background:var(--color-paper-3);color:var(--color-ink);}
 .bar kbd{background:var(--color-paper-3);color:var(--color-muted);border-color:var(--color-rule);}
 .bar__bayrak{max-height:30px;height:30px;border:0;border-radius:0;box-shadow:none;}
@@ -26,8 +27,9 @@ h1,h2,h3{font-style:normal;line-height:1.2;overflow-wrap:anywhere;}
 .menu__panel a{color:var(--color-ink);}
 .menu__panel a[aria-current=page]{background:var(--color-accent-soft);color:var(--color-accent-text);}
 .sayac{background:color-mix(in srgb,var(--color-accent-soft) 62%,transparent);color:var(--color-ink-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--color-accent) 20%,var(--color-rule));}
-.sayac__ic{max-width:1120px;margin-inline:auto;justify-content:center;}
-.footer__grid,.footer__legal{max-width:1120px;margin-inline:auto;}
+:root[data-theme="dark"] .sayac {background:var(--color-paper-3);border-color:var(--color-rule)}
+.sayac__ic{justify-content:center;}
+.footer__grid,.footer__legal{max-width:var(--container);margin-inline:auto;}
 .sayac__metin{align-items:center;justify-content:center;gap:6px 10px;}
 .sayac__metin strong{color:var(--color-accent-text);}
 .sayac__sure{background:transparent;color:var(--color-accent-text);padding:0;font-weight:700;}
@@ -324,12 +326,6 @@ pre.dokum--belge {
 .ig-davet__takip{text-align:center;text-decoration:none;background:var(--color-accent);color:var(--color-accent-ink);}
 @keyframes ig-davet-giris{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
 @media (min-width: 769px){.ig-davet{display:none !important;}}
-
-/* Geniş araç sayfalarında (page--genis) alttaki kartlar da aracın genişliğini alır. */
-main:has(.page--genis) > .container.sayfa-sayac-alt,
-main:has(.page--genis) > .container.sss,
-main:has(.page--genis) > .container.ilgili,
-main:has(.page--genis) > .container.veri-tarihi { max-width: 1800px; padding-inline: clamp(var(--space-md), 2vw, var(--space-xl)); }
 
 /* 08.11.2026 · Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
 .article__head h1{line-height:1.2;max-width:42ch;}

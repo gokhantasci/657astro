@@ -1,6 +1,7 @@
 export {};
 
 import { aracSonucu } from './arac-kullanim';
+import { seciliIlKaydet, seciliIlOku } from '../lib/secili-il';
 
 interface Tesis {
   ad: string;
@@ -141,6 +142,7 @@ if (root) {
 
     const sec = () => {
       seciliPlaka = plaka;
+      seciliIlKaydet(plaka);
       elAra.value = '';
       guncelle();
     };
@@ -175,6 +177,9 @@ if (root) {
   const qIl = new URLSearchParams(window.location.search).get('il')?.toLocaleLowerCase('tr-TR');
   if (qIl && ilBySlug.has(qIl)) {
     seciliPlaka = ilBySlug.get(qIl)!.plaka;
+  } else {
+    const kayitli = seciliIlOku();
+    if (kayitli && ilByPlaka.has(kayitli.plaka)) seciliPlaka = kayitli.plaka;
   }
   guncelle();
 }

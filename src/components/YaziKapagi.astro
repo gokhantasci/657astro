@@ -1,0 +1,17 @@
+---
+interface Props { baslik: string }
+const { baslik } = Astro.props;
+---
+<div class="manset-yedek">
+  <span aria-hidden="true"><b>657</b> .com.tr</span>
+  <h3>{baslik}</h3>
+</div>
+<style>
+  .manset-yedek {
+    aspect-ratio:2/1; width:100%; padding:4cqi 6cqi; display:flex; flex-direction:column; gap:3cqi;
+    color:var(--color-banner-ink); background:linear-gradient(125deg,transparent 60%,#ffffff0b 60% 78%,transparent 78%),var(--color-banner);
+  }
+  .manset-yedek span { font:var(--display-weight) clamp(12px,3cqi,16px)/1.25 var(--font-display); }
+  .manset-yedek b { display:inline-block; background:#c80036; color:white; padding:2px 6px; border-radius:5px; }
+  .manset-yedek h3 { margin:auto 0; overflow-wrap:anywhere; font-family:var(--font-display); font-weight:var(--display-weight); color:inherit; font-size:clamp(15px,4.9cqi,30px); line-height:1.17; text-wrap:balance; }
+</style>

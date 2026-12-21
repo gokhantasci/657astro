@@ -1,3 +1,4 @@
+import { aracSonucu, aracSonucuIptal, otomatikHesapla } from './arac-kullanim';
 import { ekHesapBul } from '../lib/ek-hesaplar/index';
 
 const form = document.querySelector<HTMLFormElement>('#ek-hesap-form');
@@ -38,7 +39,9 @@ if (form) {
         tr.append(th, td);
         dokumEl.append(tr);
       }
+      aracSonucu(form);
     } catch (err) {
+      aracSonucuIptal();
       hataEl.textContent = err instanceof Error ? err.message : 'Hesaplama sırasında bir hata oluştu.';
       hataEl.hidden = false;
     }
@@ -54,5 +57,5 @@ if (form) {
     form.reset();
     hesapla();
   });
-  hesapla();
+  otomatikHesapla(form, hesapla);
 }

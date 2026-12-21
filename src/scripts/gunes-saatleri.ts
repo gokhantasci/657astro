@@ -6,6 +6,7 @@ import {
   type IlKoordinat,
 } from '../lib/gunes-saatleri';
 import { aracKullanildi, aracSorgulandi } from './arac-kullanim';
+import { ilSlug, seciliIlKaydet, seciliIlOku } from '../lib/secili-il';
 
 const AYLAR = [
   'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
@@ -200,6 +201,7 @@ if (root) {
 
   ilSec.addEventListener('change', () => {
     const il = ilBySlug.get(ilSec.value) ?? ilKoordinatlari[0];
+    seciliIlKaydet(il.name);
     ilceleriDoldur(il);
     guncelle(true, true);
   });
@@ -302,7 +304,12 @@ if (root) {
   const pIl = params.get('il') ?? '';
   const pIlce = params.get('ilce') ?? '';
   const pTarih = params.get('tarih') ?? '';
-  const basIl = ilBySlug.get(pIl) ?? ilBySlug.get('ankara') ?? ilKoordinatlari[0];
+  const kayitliIl = !pIl ? seciliIlOku() : null;
+  const basIl =
+    ilBySlug.get(pIl) ??
+    (kayitliIl ? ilBySlug.get(ilSlug(kayitliIl.ad)) : undefined) ??
+    ilBySlug.get('ankara') ??
+    ilKoordinatlari[0];
   ilSec.value = basIl.slug;
   ilceleriDoldur(basIl, pIlce);
   tarihGiris.value = gecerliParcala(pTarih) ? pTarih : bugunIso();

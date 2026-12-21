@@ -1,0 +1,134 @@
+---
+interface Props {
+  tur: 'hub' | 'dikte' | 'barkod' | 'terfi' | 'yargilama' | 'kesinlesme' | 'ceza' | 'mevzuat' | 'derdest' | 'dolap' | 'jrobot' | 'staj' | 'udf';
+}
+const { tur } = Astro.props;
+---
+<svg viewBox="0 0 220 120" data-vitrin-cizim={tur} aria-hidden="true" fill="none"
+     stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="109" cy="108" rx="72" ry="5" fill="currentColor" opacity=".09" stroke="none"/>
+  <path class="isaret" d="M13 42h10m-5-5v10m173-6h8m-4-4v8"/>
+  {tur === 'hub' && <g>
+    <rect class="zemin" x="49" y="12" width="117" height="90" rx="17"/>
+    <path d="M50 32h115M61 22h1m7 0h1m7 0h1"/>
+    <rect class="renk" x="66" y="43" width="20" height="18" rx="4"/>
+    <rect x="97" y="43" width="20" height="18" rx="4"/>
+    <rect class="ton" x="128" y="43" width="20" height="18" rx="4"/>
+    <circle cx="76" cy="80" r="9"/><path d="M99 80h16m-8-8v16"/>
+    <path class="renk" d="m126 67 51 14-20 7 11 15-10 6-11-16-12 12z"/>
+  </g>}
+  {tur === 'dikte' && <g>
+    <path class="isaret" stroke-width="5" d="M42 51v9m10-20v30m10-42v56m10-38v20m76-20v20m10-38v56m10-44v30m10-19v9"/>
+    <rect class="renk" x="91" y="10" width="38" height="62" rx="19"/>
+    <path class="beyaz" d="M93 31h10m-10 10h10m-10 10h10m14-20h10m-10 10h10m-10 10h10"/>
+    <path stroke-width="4" d="M81 51a29 33 0 0 0 58 0m-29 33v19m-16 0h32"/>
+  </g>}
+  {tur === 'barkod' && <g>
+    <rect class="zemin" x="49" y="25" width="122" height="68" rx="8"/>
+    <path stroke-width="4" d="M60 36v46m6-46v46m17-46v46m15-46v46m6-46v46m19-46v46m18-46v46m18-46v46"/>
+    <path stroke-width="8" d="M75 36v46m16-46v46m23-46v46m18-46v46m18-46v46"/>
+    <path class="isaret" stroke-width="4" d="M39 32V15h18m106 0h18v17M39 86v17h18m106 0h18V86"/>
+    <path stroke="#fa3654" stroke-width="4" d="M35 59h150"/>
+  </g>}
+  {tur === 'terfi' && <g>
+    <path class="ton" d="M45 102V78h25v24m8 0V61h25v41m8 0V42h25v60z"/>
+    <path d="M40 102h123"/>
+    <path class="isaret" stroke-width="5" d="m44 61 30-25 13 7 39-31m-20 2 21-3-4 19"/>
+    <path class="renk" d="m139 73-9 31 14-5 8 9 6-22 12 18 4-12 12 1-20-30z"/>
+    <circle class="zemin" cx="152" cy="61" r="24"/>
+    <path class="renk" d="m152 45 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+  </g>}
+  {tur === 'yargilama' && <g>
+    <path class="zemin" d="M57 102V13l10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5v89l-10-5-10 5-10-5-10 5-10-5-10 5-10-5z"/>
+    <path d="M72 33h26m13 0h10M72 45h29m10 0h10M72 57h20m19 0h10M72 70h39"/>
+    <path class="isaret" stroke-width="5" d="M72 83h24"/>
+    <circle class="renk" cx="144" cy="75" r="30"/>
+    <circle class="beyaz" cx="144" cy="75" r="24" opacity=".5"/>
+    <path class="beyaz" stroke-width="3.6" d="M138 60v30q18-2 19-17m-25 0 16-7m-16 14 16-7"/>
+  </g>}
+  {tur === 'kesinlesme' && <g>
+    <rect class="zemin" x="46" y="18" width="113" height="82" rx="10"/>
+    <path class="renk" d="M46 42V28q0-10 10-10h93q10 0 10 10v14z"/>
+    <path stroke-width="5" d="M70 10v17m32-17v17m32-17v17"/>
+    {[56,71,86].map(y => <path class="isaret" stroke-width="6" d={`M62 ${y}h5m14 0h5m14 0h5m14 0h5`}/>)}
+    <circle class="renk" cx="151" cy="79" r="29"/>
+    <path class="beyaz" stroke-width="6" d="m136 79 10 10 20-21"/>
+  </g>}
+  {tur === 'ceza' && <g>
+    <rect class="zemin" x="55" y="9" width="79" height="97" rx="11"/>
+    <rect class="ton" x="65" y="19" width="58" height="21" rx="4"/>
+    <path d="M97 26v7m8-7v7m8-7v7"/>
+    {[54,71,88].map(y => <path stroke-width="8" d={`M69 ${y}h5m15 0h5m15 0h5`}/>)}
+    <circle class="renk" cx="147" cy="68" r="32"/>
+    <g class="beyaz" stroke-width="4"><path d="m135 83 24-30"/><circle cx="136" cy="58" r="5"/><circle cx="158" cy="78" r="5"/></g>
+  </g>}
+  {tur === 'mevzuat' && <g>
+    <path class="renk" d="M35 29h139v70h-55l-7 6H98l-7-6H35z"/>
+    <path class="zemin" d="M43 19q35-10 62 5 30-15 61-5v71q-34-9-61 5-32-14-62-5z"/>
+    <path d="M105 24v69m-48-60q16-4 33 1M57 46q16-4 33 1M57 59q16-4 33 1M57 72q9-2 18-1"/>
+    <path class="renk" d="M116 13h15v30l-8-6-7 6z"/>
+    <path stroke-width="9" d="m164 82 20 19"/>
+    <circle class="ton" cx="145" cy="64" r="26"/>
+    <path d="M151 50c-7-8-19 0-10 7l9 7c8 7-2 13-8 8l-4-3c-7-6 3-14 9-8m-7 10c-8 7 6 16 12 8"/>
+  </g>}
+  {tur === 'derdest' && <g>
+    <path class="ton" d="M40 91V24q0-6 6-6h37l12 13h56q7 0 7 8v52z"/>
+    <rect class="zemin" x="55" y="36" width="91" height="60" rx="5"/>
+    <path d="M68 46h39"/>
+    <path class="renk" d="M41 99 30 54h123l10 45z"/>
+    <path class="beyaz" stroke-width="4" d="M51 68h29m-26 9h15"/>
+    <circle class="zemin" cx="151" cy="74" r="32"/>
+    <path d="M151 49v3m0 44v3m-25-25h3m44 0h3"/>
+    <path class="isaret" stroke-width="4" d="M151 58v16l12 7"/>
+  </g>}
+  {tur === 'dolap' && <g>
+    <path class="ton" d="M53 103V23l19-13h94v79l-18 14z"/>
+    <path d="M53 23h95v80m0-80 18-13"/>
+    <rect class="zemin" x="60" y="30" width="81" height="26" rx="4"/>
+    <path stroke-width="5" d="M91 42h19"/>
+    <path class="renk" d="M61 88V62h79v26z"/>
+    <path class="zemin" d="M53 85V58h26l7 8h45v19z"/>
+    <path class="ton" d="M48 84V71h53l6-6h18v19z"/>
+    <path class="renk" d="M42 106V78h86l13-11v27l-13 12zm86-28v28"/>
+    <path class="beyaz" stroke-width="5" d="M76 91h19"/>
+  </g>}
+  {tur === 'jrobot' && <g>
+    <path d="M110 20v13"/>
+    <circle class="renk" cx="110" cy="14" r="7"/>
+    <rect class="renk" x="53" y="52" width="114" height="26" rx="8"/>
+    <rect class="zemin" x="63" y="31" width="94" height="68" rx="22"/>
+    <rect class="renk" x="74" y="45" width="72" height="32" rx="14"/>
+    <path class="beyaz" stroke-width="6" d="M95 57v8m30-8v8"/>
+    <path d="M101 86q9 7 18 0"/>
+    <path class="isaret" stroke-width="4" d="M48 35q-9 0-9 12t-8 12q8 0 8 12t9 12m124-48q9 0 9 12t8 12q-8 0-8 12t-9 12"/>
+  </g>}
+  {tur === 'staj' && <g>
+    <rect class="renk" x="58" y="16" width="86" height="91" rx="7"/>
+    <rect class="zemin" x="52" y="11" width="85" height="91" rx="7"/>
+    <path stroke-width="4" d="M46 27h13m-13 16h13m-13 16h13m-13 16h13m-13 16h13"/>
+    <path d="M75 31h44M75 46h36M75 61h40M75 76h24"/>
+    <g transform="rotate(33 143 60)">
+      <path class="renk" d="M133 17h20v74l-10 17-10-17z"/>
+      <path class="zemin" d="M133 91h20l-10 17zM133 27h20v8h-20z"/>
+      <path class="beyaz" d="M140 44v38"/>
+    </g>
+  </g>}
+  {tur === 'udf' && <g>
+    <path class="zemin" d="M69 10h63l23 23v72H69z"/>
+    <path class="ton" d="M132 10v23h23z"/>
+    <rect class="renk" x="47" y="37" width="89" height="40" rx="7"/>
+    <path class="beyaz" stroke-width="4" d="M61 47v13a7 7 0 0 0 14 0V47m10 0v20h5a10 10 0 0 0 0-20zm25 20V47h13m-13 10h10"/>
+    <path class="isaret" d="M86 96q22-24 17-10l-4 10q16-15 15-4l22-3"/>
+    <circle class="renk" cx="158" cy="78" r="20"/>
+    <path class="beyaz" d="m148 78 7 7 13-15"/>
+  </g>}
+</svg>
+
+<style>
+  svg { --boya: color-mix(in srgb, var(--vitrin-vurgu) 78%, currentColor); }
+  .isaret { stroke: var(--boya); }
+  .renk { fill: var(--vitrin-vurgu); }
+  .ton { fill: color-mix(in srgb, var(--vitrin-vurgu) 28%, var(--color-paper-2)); }
+  .zemin { fill: var(--color-paper-2); }
+  .beyaz { stroke: white; }
+</style>

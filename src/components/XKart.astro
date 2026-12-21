@@ -1,0 +1,104 @@
+---
+import type { KurumHaberi } from '../lib/kurum-haberleri';
+import { gun } from '../lib/bicim';
+import { xAvatar, xGorseli, xHesap, xSayi, xZaman, xMetni } from '../lib/x-gorsel';
+interface Props { h: Omit<KurumHaberi,'personel' | 'tags'>; }
+const { h } = Astro.props;
+const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
+const avatar = xAvatar(h.avatar);
+const src = xGorseli(h.media);
+---
+<x-gonderi class="x-kart" role="article">
+  <span class="x-meta">
+    <span class="x-avatar" aria-hidden="true"><span>{harf}</span>{avatar && <img alt="" src={avatar} loading="lazy" referrerpolicy="no-referrer" />}</span>
+    <span class="x-kimlik"><strong>{isim}</strong><span>{kullanici}</span></span>
+    <time datetime={h.date}>{gun(h.date)}</time>
+  </span>
+  <span class="x-metin">{xMetni(h)}</span>
+  <button type="button" class="x-daha" aria-haspopup="dialog" hidden>Daha</button>
+  {src && <img data-x-gorsel={h.media} src={src} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+  <span class="x-alt">
+    <span class="x-rt" hidden={!xSayi(h.retweets)} title="Yeniden paylaşım">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 4-4 4 4M6 5v11q0 3 3 3h4m9-3-4 4-4-4m4 3V8q0-3-3-3h-4"/></svg>
+      <span class="visually-hidden">Yeniden paylaşım</span><span>{xSayi(h.retweets)}</span>
+    </span>
+    <span class="x-begeni" hidden={!xSayi(h.likes)} title="Beğeni">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 14 19 12 21Z"/></svg>
+      <span class="visually-hidden">Beğeni</span><span>{xSayi(h.likes)}</span>
+    </span>
+    <small title="Etkileşimlerin son ölçümü">{xZaman(h.metricsAt)}</small>
+    <a class="x-ac" href={h.url} target="_blank" rel="noopener noreferrer">X’te aç ↗</a>
+  </span>
+</x-gonderi>
+<script>import '../scripts/x-detay';</script>
+<style is:global>
+  .x-kart {
+    display:flex; flex-direction:column; min-width:0; padding:18px; gap:12px;
+    color:var(--color-ink); text-decoration:none; overflow-wrap:anywhere;
+  }
+  .x-kart .x-meta { display:flex; align-items:center; gap:10px; }
+  .x-kart .x-avatar {
+    position:relative; display:grid; place-items:center; width:44px; height:44px; flex:none;
+    border-radius:50%; overflow:hidden; background:var(--color-rule); font-weight:700;
+  }
+  .x-kart .x-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .x-kart .x-kimlik { display:grid; font-size:14px; line-height:1.4; }
+  .x-kart .x-kimlik span, .x-kart time, .x-kart small { font-size:12px; color:var(--color-muted); }
+  .x-kart time { margin-left:auto; white-space:nowrap; }
+  .x-kart .x-metin { font-size:15px; line-height:1.5; white-space:pre-line; }
+  .x-kart img[data-x-gorsel] { width:100%; object-fit:contain; max-height:330px; background:transparent; border-radius:8px; }
+  .x-kart .x-alt {
+    margin-top:auto; display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; padding-top:10px;
+    border-top:1px solid var(--color-rule); font-size:13px; font-variant-numeric:tabular-nums;
+  }
+  .x-alt > span { display:inline-flex; align-items:center; gap:5px; }
+  .x-alt svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .x-rt svg { color:light-dark(#087954,#4bd6a0); }
+  .x-begeni svg { color:var(--color-accent-text); }
+  x-gonderi.x-kart {position:relative;box-sizing:border-box}
+  :is(.x-arsiv,[data-x-arsiv]) x-gonderi.x-kart {height:29rem}
+  x-gonderi .x-meta, x-gonderi .x-alt {flex:none}
+  x-gonderi .x-kimlik {min-width:0}
+  x-gonderi .x-kimlik strong {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  x-gonderi .x-metin {flex:none;max-height:11lh;overflow:hidden}
+  x-gonderi:has([data-x-gorsel]) .x-metin {max-height:4lh}
+  :is(.x-arsiv,[data-x-arsiv]) x-gonderi img[data-x-gorsel] {
+    flex:1 1 0;height:0;min-height:0;max-height:none;object-fit:contain
+  }
+  .x-kart .x-alt .x-ac {
+    display:inline-flex; margin-left:auto; padding:0; font-weight:700;
+    text-decoration:none; color:inherit; background:none; white-space:nowrap;
+  }
+  x-gonderi .x-ac::after {content:"";position:absolute;inset:0;border-radius:inherit}
+  .x-kart .x-alt .x-ac:hover {text-decoration:underline}
+  .x-daha:not([hidden]), .x-detay button {
+    position:relative;z-index:1;flex:none;align-self:flex-start;cursor:pointer;
+    font:inherit;font-weight:600;font-size:14px;line-height:1.4;
+    padding:6px 14px;background:var(--color-paper-3);color:var(--color-ink);
+    border:1px solid var(--color-rule);border-radius:8px
+  }
+  .x-daha:not([hidden]) {margin-top:-4px;color:var(--color-accent-text)}
+  .x-daha:hover,.x-detay button:hover {border-color:var(--color-accent-text)}
+  .x-detay {
+    width:min(620px,calc(100vw - 28px));max-height:90dvh;margin:auto;padding:0;
+    border:1px solid var(--color-rule);border-radius:16px;overscroll-behavior:contain;
+    background:var(--color-paper-2);color:var(--color-ink)
+  }
+  .x-detay::backdrop {background:rgb(0 0 0 / .64)}
+  html:has(.x-detay[open]) {overflow:hidden}
+  .x-detay header {
+    position:sticky;top:0;z-index:2;background:var(--color-paper-2);border-bottom:1px solid var(--color-rule);
+    display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-weight:600
+  }
+  .x-detay .x-kart img[data-x-gorsel] {max-height:56dvh;height:auto}
+  .x-detay .x-kart .x-metin {white-space:pre-line;line-height:1.6;font-size:16px}
+
+  @media(max-width:540px) {
+    .x-kart { padding:12px; gap:10px; }
+    .x-kart .x-avatar { width:34px; height:34px; }
+    .x-kart .x-meta { gap:7px; }
+    .x-kart .x-kimlik { font-size:13px; }
+    .x-kart .x-alt { gap:6px 10px; }
+    .x-alt small { order:1; width:100%; }
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import { DUYURULAR, X_KAYNAK, kaynakEslesir } from '../../lib/haber-kaynagi';
+import XKart from '../../components/XKart.astro';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import TweetOnizleme from '../../components/TweetOnizleme.astro';
@@ -18,10 +20,11 @@ export async function getStaticPaths() {
 
 const { a } = Astro.props;
 const kaynakSonuclari = akis.kaynaklar.filter((kaynak) =>
-  !a.kaynak || (xKaynagiMi(a.kaynak) ? xKaynagiMi(kaynak.kaynak) : kaynak.kaynak === a.kaynak),
+  kaynakEslesir(a.kaynak, kaynak.kaynak),
 );
 const basariliKaynak = kaynakSonuclari.filter((kaynak) => kaynak.basarili).length;
-const baslik = a.kaynak ? `${a.kaynak} haberleri ve duyuruları` : 'Kurum haberleri ve duyuruları';
+const xArsivi = a.kaynak === X_KAYNAK;
+const baslik = xArsivi ? 'X gönderileri' : a.kaynak === DUYURULAR ? 'Resmî kurum duyuruları' : a.kaynak ? `${a.kaynak} haberleri ve duyuruları` : 'Kurum haberleri ve duyuruları';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -64,16 +67,16 @@ const jsonLd = [
       <div class="portal-sayfa-basligi__satir">
         <div class="dir__head">
           <h1>{baslik}</h1>
-          <p>Başlığa tıklayarak 657’deki haberi veya kurumun resmî duyurusunu açın.</p>
+          <p>{xArsivi ? 'Kurum ve yetkililerin paylaşımlarını inceleyin. Gönderiye tıklayarak X’te açabilirsiniz.' : 'Başlığa tıklayarak 657’deki haberi veya kurumun resmî duyurusunu açın.'}</p>
         </div>
         <div class="portal-sayfa-basligi__eylem">
-          <span class="chip num">{a.adet.toLocaleString('tr-TR')} haber</span>
+          <span class="chip num">{a.adet.toLocaleString('tr-TR')} {xArsivi ? 'gönderi' : 'haber'}</span>
         </div>
       </div>
     </div>
   </header>
 
-  <div class="container page haber-sayfa">
+  <div class:list={['container page haber-sayfa', {'x-arsiv': xArsivi}]}>
     <div class="haber-kontroller">
       <form class="haber-arama" role="search" data-haber-arama data-kaynak={a.kaynak}>
         <div class="haber-search">
@@ -82,7 +85,7 @@ const jsonLd = [
           <input
             id="haber-ara"
             type="search"
-            placeholder={`${a.kaynak || 'Tüm kaynaklarda'} haberlerde ara…`}
+            placeholder={xArsivi ? 'X gönderilerinde ara…' : (a.kaynak || 'Tüm kaynaklarda') + ' haberlerinde ara…'}
             autocomplete="off"
           />
         </div>
@@ -91,13 +94,13 @@ const jsonLd = [
       </form>
 
       <nav class="haber-kaynaklar" aria-label="Haber kaynağı">
-        {['', ...haberKaynaklari].map((k) => (
+        {['', DUYURULAR, ...haberKaynaklari].map((k) => (
           <a
             class="haber-chip"
             href={haberArsivYolu(k)}
             aria-current={k === a.kaynak ? 'page' : undefined}
           >
-            {k || 'Tümü'}
+            {k === X_KAYNAK ? 'X gönderileri' : k || 'Tümü'}
           </a>
         ))}
       </nav>
@@ -105,7 +108,7 @@ const jsonLd = [
 
     <section class="panel haber-panel" data-solid data-haber-liste>
       <div class="panel__head">
-        <h2>{a.kaynak || 'Tüm kaynaklar'}</h2>
+        <h2>{xArsivi ? 'Gönderiler' : a.kaynak || 'Tüm kaynaklar'}</h2>
         <span class="haber-sayfa-bilgi num">
           {a.adet.toLocaleString('tr-TR')} kayıt · {a.sayfa} / {a.toplam}
         </span>
@@ -116,7 +119,8 @@ const jsonLd = [
       </>}
       <ul class="haber-liste">
         {a.haberler.map((h) => {
-          const tw = !h.yazi && xKaynagiMi(h.source);
+          if (xArsivi) return <li><XKart h={h} /></li>;
+            const tw = !h.yazi && xKaynagiMi(h.source);
           return (
             <li>
               <a
@@ -180,6 +184,16 @@ const jsonLd = [
 </Layout>
 
 <style>
+  .x-arsiv :is(.haber-liste,.haber-sonuc):not([hidden]) {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+    gap:16px; padding:16px; list-style:none;
+  }
+  .x-arsiv :is(.haber-liste,.haber-sonuc) :global(li) {
+    min-width:0; border:1px solid var(--color-rule); border-radius:12px; background:var(--color-paper-2);
+  }
+  .x-arsiv :is(.haber-liste,.haber-sonuc) :global(x-gonderi.x-kart) {
+    border-radius:inherit;
+  }
   .haber-sayfa {
     display: grid;
     gap: 18px;

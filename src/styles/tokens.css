@@ -1,4 +1,6 @@
 /* 657 Hizmet portalı · kullanıcıya ait B tasarım örneklerinden ortak değerler. */
+/* Ana portalda 1310 px içerik ve iki yanda 24 px boşluk. */
+:root[data-portal] { --container:1358px; }
 :root {
  color-scheme:light;
  --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;--space-4xl:144px;
@@ -28,6 +30,14 @@
   --color-warning:#f3cc79;--color-warning-soft:#332b1b;--color-info:#8ed4f3;--color-info-soft:#142f40;
   --tag-ink-l:78%;--tag-ink-c:.12;--tag-soft-l:29%;--tag-soft-c:.055;
  }
+/* Ana portalın koyu zemini ve kartları nötr. Alt uygulamaların kendi paletleri korunur. */
+:root[data-portal][data-theme="dark"] {
+  --color-paper:#000; --color-paper-2:#141414; --color-paper-3:#222;
+  --color-ink:#f5f5f5; --color-ink-2:#d4d4d4; --color-muted:#b3b3b3; --color-rule:#353535;
+  --color-banner:#0b0b0b; --color-banner-2:#191919; --color-banner-ink:#fafafa;
+  --color-banner-muted:#bababa; --color-banner-hover:#292929; --color-banner-rule:#404040;
+  --color-lead:#090909;
+}
 /* gys.657.com.tr · "optik cevap formu" kimliği (kullanıcı onayı 17.12.2026). Zemin, yazı, doğru, yanlış ve mavi On Parmak ile aynıdır.
    --r-*: kâğıt üstündeki mürekkep, --f-*: düz baskı zemini. Bölümler body[data-b] ile seçilir (styles/gys-optik.css). */
 :root[data-sub-tema="gys"] {

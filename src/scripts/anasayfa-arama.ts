@@ -1,4 +1,4 @@
-import { normalize } from '../lib/normalize';
+import { normalize, aramaMetni } from '../lib/normalize';
 import { yerelYol } from '../lib/site-yolu';
 
 type AracKaydi = { t: string; h: string; k: string; d: string; kw: string };
@@ -9,6 +9,50 @@ const form = document.querySelector<HTMLFormElement>('[data-home-arama-form]');
 const input = document.querySelector<HTMLInputElement>('#portal-ara');
 const liste = document.querySelector<HTMLElement>('[data-home-arama-liste]');
 if (form && input && liste) {
+  // Örnekler yalnızca yer tutucuda görünür. Aramayı ve öneri isteklerini tetiklemez.
+  const iller = ['Sakarya','Kocaeli','Ankara','Bursa','İzmir','Van','Edirne','Adana','Konya','Samsun','Hatay','Ordu','Sinop','Denizli','Muğla','Bolu'];
+  const kelimeler: string[] = JSON.parse(input.dataset.terimler || '[]');
+  const ornekler = ['', 'Enflasyon Farkı', 'Maaş Hesapla', 'Sözlük', 'Bedelli Askerlik', 'UDF Editör', 'Onparmak Klavye', 'Dikte', 'Barkod', 'Programlar', 'Yargı Haritası', 'THH ücretleri'];
+  if (kelimeler.length) ornekler.splice(4, 0, kelimeler[Math.floor(Math.random() * kelimeler.length)] + ' ne demek?');
+  const varsayilan = input.placeholder;
+  const azalt = matchMedia('(prefers-reduced-motion: reduce)');
+  let il = Math.floor(Math.random() * iller.length);
+  let sira = 0;
+  let zamanlayici: number;
+  const baslat = () => {
+    clearTimeout(zamanlayici);
+    input.placeholder = varsayilan;
+    if (azalt.matches || document.hidden || input.value || input.matches(':focus')) return;
+    let uzunluk = 0;
+    let sil = false;
+    const adim = () => {
+      if (input.value || input.matches(':focus')) return;
+      const metin = ornekler[sira] || iller[il] + ' Adliyesi Nereye Bağlı?';
+      uzunluk += sil ? -1 : 1;
+      input.placeholder = metin.slice(0, uzunluk);
+      let bekle = sil ? 32 : 78;
+      if (uzunluk === metin.length) {
+        sil = true;
+        bekle = 1650;
+      } else if (uzunluk === 0) {
+        sira = (sira + 1) % ornekler.length;
+        if (sira === 0) {
+          il = (il + 1 + Math.floor(Math.random() * (iller.length - 1))) % iller.length;
+          if (kelimeler.length) ornekler[4] = kelimeler[Math.floor(Math.random() * kelimeler.length)] + ' ne demek?';
+        }
+        sil = false;
+        bekle = 230;
+      }
+      zamanlayici = window.setTimeout(adim, bekle);
+    };
+    adim();
+  };
+  input.addEventListener('focus', baslat);
+  input.addEventListener('blur', baslat);
+  document.addEventListener('visibilitychange', baslat);
+  azalt.addEventListener('change', baslat);
+  baslat();
+
   // Araç önerileri ilk HTML'i büyütmesin diye ayrı uçtan ilk odakta yüklenir (pages/araclar/oneri.json.ts).
   let aracOnerileri: Oneri[] = [];
   let aracYukleniyor: Promise<void> | null = null;
@@ -71,7 +115,7 @@ if (form && input && liste) {
 
   function ciz(q: string) {
     const temiz = q.trim();
-    const tam = normalize(temiz);
+    const tam = aramaMetni(temiz);
     const terimler = tam.split(/\s+/).filter((t) => t.length > 0);
     if (!terimler.length) {
       kapat();

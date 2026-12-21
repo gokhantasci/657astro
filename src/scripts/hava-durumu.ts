@@ -1,3 +1,5 @@
+import { seciliIlOku, seciliIlKaydet, ilBul, SECILI_IL_OLAY, type SeciliIl } from '../lib/secili-il';
+
 interface HavaIl {
   plaka: string;
   ad: string;
@@ -37,7 +39,6 @@ interface BaslangicVeri {
 const el = document.querySelector('#hv-baslangic');
 if (el) {
   const init = JSON.parse(el.textContent || '{}') as BaslangicVeri;
-  const LS_KEY = '657:hava-il';
 
   const ilSel = document.querySelector<HTMLSelectElement>('[data-hv-il]')!;
   const araInput = document.querySelector<HTMLInputElement>('[data-hv-ara]')!;
@@ -121,10 +122,11 @@ if (el) {
 
   let seciliPlaka = '06';
   let seciliAd = 'Ankara';
-  try {
-    const kayitli = localStorage.getItem(LS_KEY);
-    if (kayitli && init.iller.some((x) => x.plaka === kayitli)) seciliPlaka = kayitli;
-  } catch {}
+  const kayitliIl = seciliIlOku();
+  if (kayitliIl && init.iller.some((x) => x.plaka === kayitliIl.plaka)) {
+    seciliPlaka = kayitliIl.plaka;
+    seciliAd = kayitliIl.ad;
+  }
 
   // Harita zoom & pan durumu
   const vbParcalar = (hvSvg.getAttribute('viewBox') || '0 0 1436 629').trim().split(/\s+/).map(Number);
@@ -376,7 +378,7 @@ if (el) {
     seciliPlaka = plaka;
     seciliAd = il.ad;
     ilSel.value = plaka;
-    try { localStorage.setItem(LS_KEY, plaka); } catch {}
+    seciliIlKaydet(plaka);
     document.querySelectorAll<HTMLButtonElement>('[data-hv-chip]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.hvChip === plaka));
     });
@@ -412,6 +414,8 @@ if (el) {
             araSonucEl.hidden = true;
             araInput.value = item.name;
             seciliAd = item.admin1 ? `${item.name} (${item.admin1})` : item.name;
+            const eslesenIl = ilBul(item.admin1 || item.name);
+            if (eslesenIl) seciliIlKaydet(eslesenIl.plaka);
             canliYukle(item.latitude, item.longitude, seciliAd);
           });
           araSonucEl.append(btn);
@@ -491,6 +495,11 @@ if (el) {
       () => { konumBtn.textContent = 'Konum izni verilmedi'; },
       { timeout: 8000 },
     );
+  });
+
+  window.addEventListener(SECILI_IL_OLAY, (e) => {
+    const yeni = (e as CustomEvent<SeciliIl>).detail;
+    if (yeni?.plaka && yeni.plaka !== seciliPlaka) ilSec(yeni.plaka);
   });
 
   ilSec(seciliPlaka);

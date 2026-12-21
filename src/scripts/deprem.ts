@@ -1,3 +1,5 @@
+import { seciliIlKaydet } from '../lib/secili-il';
+
 interface DepremKayit {
   id: string;
   kaynak: string;
@@ -345,6 +347,18 @@ if (el) {
     gm.rel = 'noopener noreferrer';
     gm.textContent = 'Google Haritalar ↗';
     links.append(osm, gm);
+    const kaldirBtn = document.createElement('button');
+    kaldirBtn.type = 'button';
+    kaldirBtn.className = 'btn btn--quiet btn--kucuk';
+    kaldirBtn.textContent = 'Seçimi sıfırla';
+    kaldirBtn.addEventListener('click', () => {
+      seciliId = '';
+      haritaZoom = 1;
+      vb = { ...vbTaban };
+      haritaGorunumUygula();
+      ciz();
+    });
+    links.append(kaldirBtn);
     row.append(info, links);
     seciliEl.append(row);
   }
@@ -451,7 +465,9 @@ if (el) {
       st.textContent = String(adet);
       btn.append(nm, st);
       btn.onclick = () => {
-        araInput.value = aktifQ === norm(il) ? '' : il;
+        const yeniDeger = aktifQ === norm(il) ? '' : il;
+        araInput.value = yeniDeger;
+        if (yeniDeger) seciliIlKaydet(yeniDeger);
         aktifSayfa = 1;
         ciz();
       };
@@ -806,12 +822,14 @@ if (el) {
   depSvg.addEventListener('pointerup', suruklemeBitir);
   depSvg.addEventListener('pointercancel', suruklemeBitir);
 
-  // Haritada il tıklanınca filtrele
+  // Haritada il tıklanınca filtrele ve site genelinde ili kaydet
   document.querySelectorAll<SVGPathElement>('.dep-il').forEach(p => {
     p.addEventListener('click', () => {
       if (suruklemeTikIptal) return;
       const ad = p.dataset.ilAd || '';
-      araInput.value = norm(araInput.value) === norm(ad) ? '' : ad;
+      const yeniDeger = norm(araInput.value) === norm(ad) ? '' : ad;
+      araInput.value = yeniDeger;
+      if (yeniDeger) seciliIlKaydet(yeniDeger);
       aktifSayfa = 1;
       ciz();
     });
@@ -843,6 +861,9 @@ if (el) {
     siralaSel.value = 'tarih';
     araInput.value = '';
     seciliId = '';
+    haritaZoom = 1;
+    vb = { ...vbTaban };
+    haritaGorunumUygula();
     aktifSayfa = 1;
     ciz();
   });

@@ -154,9 +154,6 @@ const items = dosyalar.map(parseItem);
     border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
     padding: 34px 0 28px;
   }
-  .dos-hero__ic {
-    max-width: 1120px;
-  }
   .dos-hero h1 {
     margin: 10px 0 6px;
     font-family: var(--font-display);
@@ -223,8 +220,7 @@ const items = dosyalar.map(parseItem);
     font-size: 14px;
   }
   .dos-main {
-    max-width: 1120px;
-    padding: 28px 0 46px;
+    padding-block: 28px 46px;
   }
   .dos-grid {
     display: grid;
@@ -408,6 +404,11 @@ const items = dosyalar.map(parseItem);
   .dos-extra a:hover {
     color: var(--color-accent-text);
     text-decoration: underline;
+  }
+  @media (min-width: 1100px) {
+    .dos-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   @media (max-width: 780px) {
     .dos-grid {

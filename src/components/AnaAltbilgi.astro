@@ -1,0 +1,57 @@
+---
+import { ayarlar } from '../lib/settings';
+import { kurumsal } from '../lib/kurumsal-baglantilar';
+interface Props { hata?: boolean }
+const { hata = false } = Astro.props;
+const groups = [
+  ['Gündem', [['Son haberler','/yazilar/kategori/haberler/'],['Kurum duyuruları','/kurum-haberleri/'],['Son depremler','/deprem/'],['Tüm yazılar','/yazilar/'],['Tüm sayfalar','/tum-sayfalar/']]],
+  ['Maaş ve yolluk', [['Memur maaşı','/memur-maas-hesaplama/'],['Sözleşmeli maaşı','/sozlesmeli-memur-maas-hesaplama/'],['Emekli maaşı','/emekli-memur-maas-hesaplama/'],['Enflasyon farkı','/enflasyon-farki-hesaplama-robotu/']]],
+  ['Araçlar', [['Tüm araçlar','/araclar/'],['Teftiş kontrolleri','/bolum/teftis/'],['Yargılama gideri','/yargilamagideri/'],['Kesinleşme','/kesinlesme/']]],
+  ['Mevzuat', [['Hukuk sözlüğü','/hukuk-sozlugu/'],['Tarifeler','/bolum/tarifeler/'],['DPB görüşleri','/devlet-personel-baskanligi-mutalaalari/'],['Adalet genelgeleri','/adalet-bakanligi-genelgeleri/']]],
+  ['Sınav ve eğitim', [['GYS','https://gys.657.com.tr/'],['OnParmak','https://onparmak.657.com.tr/'],['Mülakat soruları','/cikmis-mulakat-sorulari/'],['Asistan','/asistan/']]],
+  ['Uygulamalar', [['Dosyalar','/dosyalar/'],['UDF Editör','https://udf.657.com.tr/'],['Dikte 657','https://dikte.657.com.tr/'],['Barkod 657','https://barkod.657.com.tr/']]]
+] as const;
+const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>href)));
+---
+<footer class="footer alt-portal">
+  <div class="band">
+    <div class="container mast">
+      <a class="wordmark" href="/" aria-label="657.com.tr ana sayfa"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
+      <nav aria-label="Sosyal medya">
+        <a href="https://www.instagram.com/657comtr/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#d63378" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".5"/></svg>Instagram</a>
+        <a href="https://www.youtube.com/@657Mulakat" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="0" y="4" width="24" height="16" rx="5" fill="#ed1631"/><path d="M10 8l6 4-6 4z" fill="white"/></svg>YouTube</a>
+      </nav>
+    </div>
+  </div>
+  <nav class="container groups" aria-label="Site">
+    {groups.map(([title,items])=><section><h3>{title}</h3>{items.map(([name,href])=><a href={href}>{name}</a>)}</section>)}
+  </nav>
+  <div class="line"><nav class="container links" aria-label="Kurumsal bağlantılar">
+    {kurumsal.filter(l=>!grouped.has(l.href)).map(l=><a href={l.href}>{l.label}</a>)}
+    {hata ? <a href="/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/#cerezler">Çerez tercihi</a> : <button type="button" data-cerez-ac>Çerez tercihi</button>}
+  </nav></div>
+  <p class="credit">© {new Date().getFullYear()} <a href={ayarlar.site.kurucu.yol}>{ayarlar.site.kurucu.imza}</a> · <a href={ayarlar.site.gelistirici.url} rel="noopener">{ayarlar.site.gelistirici.ad}</a></p>
+</footer>
+<style>
+  :global(body:has(> .alt-portal)) { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+  :global(body:has(> .alt-portal) > *) { flex-shrink:0; }
+  .footer.alt-portal { flex:1 0 auto; padding:0 0 env(safe-area-inset-bottom, 0px); margin:0; border-top:1px solid var(--color-rule); background:var(--color-paper-2); color:var(--color-ink); font-size:var(--text-sm); }
+  .container { max-width:var(--container); margin-inline:auto; padding-inline:var(--gutter); }
+  .band { background:color-mix(in srgb,var(--color-rule) 48%,var(--color-paper-2)); }
+  .mast,.mast nav,.mast nav a,.links { display:flex; align-items:center; gap:var(--space-lg); flex-wrap:wrap; }
+  .mast { justify-content:space-between; padding-block:15px; }
+  .mast nav a { gap:7px; font-weight:600; }
+  svg { width:20px; height:20px; }
+  .groups { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:22px; padding-block:28px; }
+  .groups section { display:grid; align-content:start; gap:9px; }
+  h3 { font-size:var(--text-sm); margin-bottom:5px; line-height:1.4; }
+  .alt-portal a:not(.wordmark),button { color:var(--color-ink-2); text-decoration:none; }
+  .alt-portal .wordmark { color:var(--color-ink); }
+  .alt-portal a:hover:not(.wordmark),button:hover { color:var(--color-accent-text); text-decoration:underline; }
+  .line { border-block:1px solid var(--color-rule); }
+  .links { justify-content:space-between; gap:12px 18px; padding-block:17px; font-size:var(--text-xs); font-weight:600; }
+  button { font:inherit; cursor:pointer; padding:0; border:0; background:none; }
+  .credit { text-align:center; margin:0; padding:21px 16px; color:var(--color-muted); font-size:var(--text-xs); }
+  @media(max-width:980px){.groups{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:600px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.mast,.mast nav{gap:12px}.mast nav{font-size:var(--text-xs)}.groups a{padding-block:3px}}
+</style>

@@ -1,6 +1,6 @@
 // Araç dizini araması; araç ve yazıların yanında adli çevre, sözlük, mülakat ve DPB görüşlerinde de arar.
 // Dizin (/araclar/arama.json) yalnız ilk aramada yüklenir.
-import { normalize } from '../lib/normalize';
+import { normalize, aramaMetni } from '../lib/normalize';
 import { yerelYol } from '../lib/site-yolu';
 
 const kokBul = document.querySelector<HTMLElement>('[data-dir-icerik]');
@@ -23,7 +23,7 @@ if (kokBul) {
   let son = '';
   async function ara(q: string) {
     son = q;
-    const terimler = normalize(q.trim()).split(/\s+/).filter(t => t.length > 1);
+    const terimler = aramaMetni(q).split(/\s+/).filter(t => t.length > 1);
     if (!terimler.length) { kok.hidden = true; gruplar.replaceChildren(); return; }
     if (!dizin) { kok.hidden = false; sayi.textContent = 'Aranıyor…'; await yukle(); }
     if (son !== q) return;
