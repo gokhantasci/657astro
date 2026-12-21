@@ -1,16 +1,45 @@
-<section class="op-dun container" data-op-dun hidden aria-labelledby="op-dun-baslik">
-  <div>
+<section class="op-dun" data-op-dun popover="manual" hidden aria-labelledby="op-dun-baslik">
+  <header>
+    <span class="op-dun-simge" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a3 3 0 0 0 4 0"/>
+      </svg>
+    </span>
     <h2 id="op-dun-baslik">Dünkü çalışman</h2>
-    <p data-op-dun-veri></p>
-    <p>Bugün de düzenli çalışmaya devam et. Kendini iyi hissediyorsan dünkü sürene birkaç dakika eklemeyi dene.</p>
-    <a href="/gecmis/">Günlük geçmişimi aç</a>
-  </div>
-  <button type="button" class="btn btn--quiet" data-op-dun-kapat aria-label="Dünkü çalışma özetini kapat">Kapat</button>
+    <button type="button" data-op-dun-kapat aria-label="Dünkü çalışma özetini kapat" title="Kapat (Esc)">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+    </button>
+  </header>
+  <p data-op-dun-veri role="status" aria-atomic="true"></p>
+  <p class="op-dun-ipucu">Bugün de ritmini koru. Kendini hazır hissediyorsan birkaç dakika daha çalışmayı dene.</p>
+  <a href="/gecmis/#op-gunluk-baslik">Günlük geçmişimi aç <span aria-hidden="true">→</span></a>
 </section>
 <script>import '../scripts/on-parmak-gunluk';</script>
 <style>
-  .op-dun { display: flex; align-items: flex-start; gap: 1rem; justify-content: space-between; padding-block: .85rem; border-block-end: 1px solid var(--color-rule); }
-  .op-dun[hidden] { display: none; }
-  h2 { margin: 0; font-size: 1.05rem; }
-  p { margin-block: .35rem; }
+  .op-dun[hidden] { display: none !important; }
+  .op-dun {
+    position: fixed; z-index: 1100; inset: max(1.2rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) auto auto;
+    box-sizing: border-box; margin: 0; width: min(24rem,100vw - 2rem); max-height: calc(100dvh - 3rem); overflow: auto;
+    color: var(--op-fg); background: var(--op-panel); border: 1px solid var(--op-line); border-top: 4px solid var(--op-accent);
+    border-radius: 16px; padding: 12px 18px 10px; box-shadow: 0 12px 44px #06172b38,0 2px 8px #06172b1a;
+    text-align: start; font-size: 15px; line-height: 1.5;
+  }
+  .op-dun header { display: flex; gap: .65rem; align-items: center; }
+  .op-dun-simge { display:grid; place-items:center; width:36px; height:36px; background:var(--op-tint); color:var(--op-q-fg); border-radius:50%; }
+  .op-dun h2 { margin: 0; color: var(--op-heading); font-size: 1.08rem; font-weight: 750; }
+  .op-dun button { margin-inline: auto -8px; display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; color:var(--op-muted); background:transparent; cursor:pointer; }
+  .op-dun button:hover { background:var(--op-tint); }
+  .op-dun p { margin: .55rem 0 0; color:inherit; font-weight:650; }
+  .op-dun .op-dun-ipucu { color:var(--op-muted); font-size:.9rem; margin-top:.35rem; font-weight:400; }
+  .op-dun a { display:inline-flex; gap:.5rem; align-items:center; min-height:44px; margin-top:4px; color:var(--op-q-fg); font-weight:700; text-decoration:none; }
+  .op-dun a:hover { text-decoration:underline; }
+  .op-dun :focus-visible { outline:2px solid var(--op-accent); outline-offset:2px; }
+  @media(max-width: 540px) {
+    .op-dun { inset: max(12px,env(safe-area-inset-top)) 12px auto; width:auto; max-width:none; padding: 9px 15px 7px; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .op-dun:not([hidden]) { animation: op-bildirim .22s ease-out; }
+    @keyframes op-bildirim { from { opacity: 0; transform: translateY(-12px); } }
+  }
+  @media print { .op-dun { display:none !important; } }
 </style>
