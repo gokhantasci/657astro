@@ -158,9 +158,9 @@ async function depoOku(page: Page) {
 async function sihirbazlaSec(page: Page, ...ids: string[]) {
   const sh = page.locator('[data-gys-sihirbaz]');
   await expect(sh).toBeVisible();
-  for (const id of ids) {
+  for (const id of ['kurum-adalet', ...ids]) {
     await sh.locator(`[data-sh-sec="${id}"]`).click();
-    await sh.locator('[data-sh-devam]').click();
+    if (id === ids.at(-1)) await sh.locator('[data-sh-devam]').click();
   }
   await expect(sh).toBeHidden();
 }
@@ -363,9 +363,9 @@ test.describe('GYS V6 · çalışma ekranı', () => {
       await page.setViewportSize(viewport);
       await temizBasla(page);
       const sh = page.locator('[data-gys-sihirbaz]');
-      await sh.locator('[data-sh-devam]').click();
+      await sh.locator('[data-sh-sec="kurum-adalet"]').click();
+      await sh.locator('[data-sh-sec="adalet-bakanligi"]').click();
       await sh.locator('[data-sh-sec="adalet-pgm-gys"]').click();
-      await sh.locator('[data-sh-devam]').click();
       await expect(sh.locator('h2')).toHaveText('Unvan seçin');
 
       const pageY = await page.evaluate(() => window.scrollY);
@@ -384,7 +384,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
       await sh.evaluate((dialog) => { dialog.scrollTop = dialog.scrollHeight; });
       await expect(sh.locator('[data-sh-kapat]')).toBeInViewport();
-      await expect(sh.locator('[data-sh-devam]')).toBeInViewport();
+      await expect(sh.locator('[data-sh-onceki]')).toBeInViewport();
       expect(await page.evaluate(() => window.scrollY)).toBe(pageY);
       await sh.locator('[data-sh-sec="yazi-isleri-muduru"]').click();
       await sh.locator('[data-sh-devam]').click();
@@ -403,27 +403,29 @@ test.describe('GYS V6 · çalışma ekranı', () => {
     const sh = page.locator('[data-gys-sihirbaz]');
     await expect(sh).toBeVisible();
     await expect(sh.locator('h2')).toHaveText('Kurum seçin');
-    // Tek seçenekli adım hazır işaretlenir.
-    await expect(sh.locator('[data-sh-sec="adalet-bakanligi"]')).toHaveAttribute('aria-pressed', 'true');
-    await sh.locator('[data-sh-devam]').click();
+    await expect(sh.locator('.sh-kurum')).toHaveCount(15);
+    await expect(sh.locator('.sh-logo img')).toHaveCount(15);
+    await sh.locator('.sh-logo img').evaluateAll(els=>Promise.all(els.map(el=>(el as HTMLImageElement).decode())));
+    await sh.locator('[data-sh-sec="kurum-adalet"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(sh.locator('[data-sh-sec]')).toHaveCount(4);
+    await sh.locator('[data-sh-sec="adalet-bakanligi"]').click();
     await expect(sh.locator('h2')).toHaveText('Sınav türü seçin');
     await sh.locator('[data-sh-sec="adalet-pgm-uds"]').click();
-    await sh.locator('[data-sh-devam]').click();
     await expect(sh.locator('h2')).toHaveText('Unvan seçin');
-    // Adım içinde arama; eşleşme yoksa bütün katalogda arar.
+    // Bir kurumda arama, başka bir sınava atlatmaz.
     await sh.locator('[data-sh-ara]').fill('psikolog');
     await expect(sh.locator('[data-sh-sec]')).toHaveCount(1);
     await sh.locator('[data-sh-ara]').fill('yazı işleri');
-    await expect(sh.locator('[data-sh-git="yazi-isleri-muduru"]')).toBeVisible();
+    await expect(sh.locator('[data-sh-git="yazi-isleri-muduru"]')).toHaveCount(0);
     await sh.locator('[data-sh-ara]').fill('');
     // Önceki adımı değiştirince alt seçim temizlenir.
     await sh.locator('[data-sh-sec="uds-psikolog"]').click();
-    await sh.locator('[data-sh-geri="1"]').click();
+    await sh.locator('[data-sh-geri="2"]').click();
     await sh.locator('[data-sh-sec="adalet-pgm-gys"]').click();
-    await sh.locator('[data-sh-devam]').click();
     await expect(sh.locator('[aria-pressed="true"]')).toHaveCount(0);
     await sh.locator('[data-sh-sec="yazi-isleri-muduru"]').click();
-    await expect(sh.locator('.gys-sihirbaz__ozet')).toContainText('Yazı İşleri Müdürü');
+    await expect(sh.locator('.sh-sonuc')).toContainText('Yazı İşleri Müdürü');
     await sh.locator('[data-sh-devam]').click();
     await expect(sh).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
@@ -443,24 +445,24 @@ test.describe('GYS V6 · çalışma ekranı', () => {
 
     // Başka sınava geçince istatistik karışmaz.
     await page.locator('[data-gys-secim-ac]').first().click();
+    await expect(sh.locator('h2')).toHaveText('Seçiminizi inceleyin');
+    await sh.locator('[data-sh-onceki]').click();
     await expect(sh.locator('h2')).toHaveText('Unvan seçin');
     await sh.locator('[data-sh-ara]').fill('yazı');
-    await sh.getByRole('button', { name: 'Seçimi sıfırla' }).click();
+    await sh.getByRole('button', { name: 'Kurum değiştir' }).click();
     await expect(sh.locator('h2')).toHaveText('Kurum seçin');
     await expect(sh.locator('[data-sh-ara]')).toHaveValue('');
-    await expect(sh.locator('[data-sh-sec="adalet-bakanligi"]')).toBeFocused();
+    await expect(sh.locator('h2')).toBeFocused();
     await sh.locator('[data-sh-kapat]').click();
     await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');
     await page.locator('[data-gys-secim-ac]').first().click();
-    await sh.locator('[data-sh-geri="1"]').click();
-    await sh.locator('[data-sh-devam]').click();
+    await sh.locator('[data-sh-onceki]').click();
     await sh.locator('[data-sh-sec="mubasir"]').click();
     await sh.locator('[data-sh-devam]').click();
     await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Mübaşir');
     expect(Object.entries((await depoOku(page)).sinavlar).filter(([k]) => k.endsWith('/mubasir')).every(([, v]) => v.cozum === 0)).toBeTruthy();
     await page.locator('[data-gys-secim-ac]').first().click();
-    await sh.locator('[data-sh-geri="1"]').click();
-    await sh.locator('[data-sh-devam]').click();
+    await sh.locator('[data-sh-onceki]').click();
     await sh.locator('[data-sh-sec="yazi-isleri-muduru"]').click();
     await sh.locator('[data-sh-devam]').click();
     await expect(page.locator('[data-gys-secim-ad]')).toHaveText('Yazı İşleri Müdürü');

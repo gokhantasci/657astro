@@ -14,6 +14,7 @@ test('Sihirbaz kurum sayımında yalnız etkin soru köklerini sayar', async ({ 
   const adalet = dugumBul(kok, 'adalet-bakanligi')!;
   const adet = new Set(dugumSorulari(adalet, havuz).map(({ id }) => id)).size;
   await page.goto('/gys-app/');
+  await page.locator('[data-gys-sihirbaz] [data-sh-sec="kurum-adalet"]').click();
   await expect(page.locator('[data-gys-sihirbaz] [data-sh-sec="adalet-bakanligi"] small'))
     .toContainText(format(adet) + ' benzersiz soru');
 });

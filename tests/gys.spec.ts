@@ -85,15 +85,16 @@ test.describe('gys.657.com.tr çalışma ekranı', () => {
 
     // Kurum → sınav türü → ünvan (sihirbaz)
     const secici = page.locator('[data-gys-sihirbaz]');
-    for (const id of ['adalet-bakanligi', 'adalet-pgm-gys', 'yazi-isleri-muduru']) {
+    for (const id of ['kurum-adalet', 'adalet-bakanligi', 'adalet-pgm-gys', 'yazi-isleri-muduru']) {
       await secici.locator(`[data-sh-sec="${id}"]`).click();
-      await secici.locator('[data-sh-devam]').click();
+      if (id === 'yazi-isleri-muduru') await secici.locator('[data-sh-devam]').click();
     }
     await expect(secici).toBeHidden();
     await expect(page.locator('[data-gys-secim-ad]')).toContainText('Yazı İşleri Müdürü');
 
     // Bütün katalogda arama
     await page.locator('[data-gys-secim-ac]').first().click();
+    await secici.locator('[data-sh-sifirla]').click();
     await secici.locator('[data-sh-ara]').fill('bilgi işlem');
     await expect(secici.locator('[data-sh-git], [data-sh-sec]').first()).toContainText('Bilgi İşlem');
     await page.keyboard.press('Escape');

@@ -82,6 +82,9 @@ export interface GysAgacDugum {
   sinavSureDk?: number;
   /** Resmî takvimde açıklanan yazılı sınav günü (YYYY-AA-GG). Alt düğümler devralır; varken kullanıcı değiştiremez. */
   sinavTarihi?: string;
+  sinavTakvimi?: string[];
+  /** İlan edilmişse TSİ, HH:mm. */
+  sinavSaati?: string;
   gecmePuani?: number;
   bolumler?: string[];
   /** Kaynak araçları için bölüm kapsamı. Soru havuzunu genişletmez. */
@@ -426,15 +429,33 @@ export function dugumBul(kok: GysAgacDugum, id: string): GysAgacDugum | undefine
   return undefined;
 }
 
-/**
- * Çalışma planının sınav günü. Açıklanmış ve geçmemiş resmî tarih kilitlidir; yoksa kullanıcının tarihi,
- * o da yoksa gelecek yılın son günü kullanılır.
- */
-export function planSinavTarihi(yol: GysAgacDugum[], kayitli: string | undefined, bugun: string): { tarih: string; tur: 'resmi' | 'kullanici' | 'varsayilan' } {
-  const resmi = yol.map((d) => d.sinavTarihi).filter(Boolean).at(-1);
-  if (resmi && resmi >= bugun) return { tarih: resmi, tur: 'resmi' };
-  if (kayitli && kayitli >= bugun) return { tarih: kayitli, tur: 'kullanici' };
-  return { tarih: `${Number(bugun.slice(0, 4)) + 1}-12-31`, tur: 'varsayilan' };
+function gecerliTarih(t: string | undefined): t is string {
+  if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return false;
+  const d = new Date(t);
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === t;
+}
+
+/** Yalnız seçilen yolun en özel ilanı geçerli. Kardeş sınavın tarihi devralınmaz. */
+export function planSinavTarihi(yol: GysAgacDugum[], kayitli: string | undefined, bugun: string, simdi = Date.now()) {
+  const ilan = yol.filter(d => d.sinavTarihi || d.sinavTakvimi?.length).at(-1);
+  const resmi = [...(ilan?.sinavTakvimi ?? []), ilan?.sinavTarihi]
+    .filter((t): t is string => gecerliTarih(t) && t >= bugun).sort()[0];
+  const saat = ilan?.sinavSaati;
+  if (gecerliTarih(resmi) && resmi >= bugun) {
+    const zaman = saat && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(saat) ? saat : undefined;
+    if (!zaman || Date.parse(resmi + 'T' + zaman + ':00+03:00') > simdi) {
+      return { tarih: resmi, tur: 'resmi' as const, saat: zaman };
+    }
+  }
+  if (gecerliTarih(kayitli) && kayitli >= bugun) return { tarih: kayitli, tur: 'kullanici' as const };
+  return { tarih: '', tur: 'yok' as const };
+}
+
+export function sayacMetni(plan: ReturnType<typeof planSinavTarihi>, bugun: string) {
+  if (!plan.tarih) return 'Aktif sınav tarihi yok';
+  const gun = (Date.parse(plan.tarih) - Date.parse(bugun)) / 864e5;
+  if (plan.tur === 'kullanici') return gun ? 'Hedefinize ' + gun + ' gün kaldı' : 'Hedef gününüz bugün';
+  return gun ? 'Sınava ' + gun + ' gün kaldı' : 'Sınavınız bugün';
 }
 
 export function dugumYolu(kok: GysAgacDugum, id: string): GysAgacDugum[] {

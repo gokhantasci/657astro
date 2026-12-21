@@ -47,16 +47,24 @@ test('GYS seçim kutularında yazarak arama yapılır', async ({ page }) => {
   expect(await page.evaluate(() => [...document.querySelectorAll('.secim__liste')].filter((l) => !document.querySelector(`[aria-controls="${l.id}"]`)).length)).toBe(0);
 });
 
-test('Sınav tarihi takvim yokken gelecek yılın son günüdür ve değiştirilebilir', async ({ page }) => {
+test('İlan yokken tarih boştur ve kişisel hedef unvana özel saklanır', async ({ page }) => {
   await ac(page);
   const yil = Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Istanbul', year: 'numeric' }).format(new Date())) + 1;
   const tarih = page.locator('[data-gys-sinav-tarihi]');
-  await expect(tarih).toHaveValue(`${yil}-12-31`);
-  await expect(page.locator('[data-gys-gun-plani]')).toContainText('gün kaldı');
+  await expect(tarih).toHaveValue('');
+  await expect(page.locator('[data-gys-gun-plani]')).toContainText('Aktif sınav tarihi yok');
   await tarih.fill(`${yil}-06-15`);
   await tarih.dispatchEvent('change');
   await page.reload();
   await expect(tarih).toHaveValue(`${yil}-06-15`);
+  await expect(page.locator('[data-gys-gun-plani]')).toContainText('Hedefinize');
+  await page.locator('[data-gys-secim-ac]:visible').first().click();
+  const sh = page.locator('[data-gys-sihirbaz]');
+  await sh.locator('[data-sh-sifirla]').click();
+  await sh.locator('[data-sh-ara]').fill('mübaşir');
+  await sh.locator('[data-sh-git="mubasir"]').click();
+  await sh.locator('[data-sh-devam]').click();
+  await expect(tarih).toHaveValue('');
 });
 
 test('Resmî sınav takvimi varsa tarih kilitlidir', async ({ page }) => {
