@@ -372,7 +372,7 @@ export function dugumSorulari(dugum: GysAgacDugum, tumSorular: readonly GysSoru[
     const izinli = bolumler.get(s.bolum);
     return !izinli || (s.maddeler ?? []).some((m) => izinli.has(m.kanun));
   };
-  return tumSorular.filter((s) => !s.pasif && (bolumde(s) || kimlikler.has(s.id)));
+  return tumSorular.filter((s) => !s.pasif && !(s.haricSinavIdleri?.includes(dugum.id)) && (bolumde(s) || kimlikler.has(s.id)));
 }
 
 export function resmiDenemePlani(dugum: GysAgacDugum, tumSorular: readonly GysSoru[], rng?: () => number) {

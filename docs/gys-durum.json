@@ -1,17 +1,17 @@
 {
   "tarih": "2026-12-21",
-  "testNotu": "K-1151 ve K-1152 · 40.000 motor seçimi ve 20 tarayıcı kontrolü geçti. 39 teknik takip tekrarı pasif ve asılları etkin.",
+  "testNotu": null,
   "toplam": {
-    "toplam": 37137,
-    "aktif": 18154,
-    "pasif": 18983,
+    "toplam": 37140,
+    "aktif": 18156,
+    "pasif": 18984,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18154
+    "benzersizAktif": 18156
   },
   "paketDogrulama": {
-    "aktif": 18154,
-    "kaynakSha256": "5a81da214fcf4ef8af88623e4add1297c45ff56eab7d755f8bedaafe6db5dbe6",
-    "paketSha256": "5a81da214fcf4ef8af88623e4add1297c45ff56eab7d755f8bedaafe6db5dbe6"
+    "aktif": 18156,
+    "kaynakSha256": "d010d6c42995e4b7133e117eeb4c72617ed75fcb28c7db821427e30ce37b15be",
+    "paketSha256": "d010d6c42995e4b7133e117eeb4c72617ed75fcb28c7db821427e30ce37b15be"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
@@ -43,6 +43,7 @@
     "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6,
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
+    "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
@@ -305,15 +306,16 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2247,
-      "pasif": 284,
+      "aktif": 2246,
+      "pasif": 285,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
         "sistemde-tekrar": 46,
         "guven-esigi-altinda": 230,
         "aciklama-yer-tutucu-incelemede": 2,
-        "tekrar-eden-soru-k1114": 2
+        "tekrar-eden-soru-k1114": 2,
+        "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1
       }
     },
     {
@@ -1015,8 +1017,8 @@
     },
     {
       "dosya": "gys-sorular-uds-konu.json",
-      "toplam": 42,
-      "aktif": 19,
+      "toplam": 45,
+      "aktif": 22,
       "pasif": 23,
       "ajanKuyruk": 0,
       "pasifNedenler": {

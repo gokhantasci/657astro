@@ -5233,10 +5233,7 @@
                           "c25-uds11-53",
                           "c25-uds11-54",
                           "c25-uds11-55",
-                          "uds-konu-makine-ortak-036",
-                          "uds-cad-ozgun-001",
-                          "uds-cad-ozgun-002",
-                          "uds-cad-ozgun-003"
+                          "uds-konu-makine-ortak-036"
                         ],
                         "genelKonu": true
                       },
@@ -11962,7 +11959,10 @@
             "sinavSoruSayisi": 120,
             "sinavSureDk": 155,
             "gecmePuani": 70,
-            "sinavTakvimi": ["2027-04-25", "2027-09-26"],
+            "sinavTakvimi": [
+              "2027-04-25",
+              "2027-09-26"
+            ],
             "sinavTarihi": "2026-09-27",
             "aciklama": "120 soru, 155 dk, 70 puan barajı; yanlış cevaplar doğruyu götürmez. 20 hukuk dersi resmî ağırlıklarıyla listelenmiştir.",
             "kapsamKaynakUrl": "https://dokuman.osym.gov.tr/web/2026/8/2026-hmgs-yos-basvuru-kilavuzu-cgu7rr-10132141.pdf",
@@ -12249,7 +12249,9 @@
             "sinavSoruSayisi": 120,
             "sinavSureDk": 155,
             "gecmePuani": 70,
-            "sinavTakvimi": ["2027-09-26"],
+            "sinavTakvimi": [
+              "2027-09-26"
+            ],
             "sinavTarihi": "2026-09-27",
             "aciklama": "ÖSYM 2026 İYÖS kılavuzuna göre 20 ayrı alan. Sorusu olan konularda çalışılabilir. Eksik alanlar tamamlanana kadar tam deneme kapalıdır.",
             "kapsamKaynakUrl": "https://dokuman.osym.gov.tr/web/2026/8/2026-hmgs-yos-basvuru-kilavuzu-cgu7rr-10132141.pdf",

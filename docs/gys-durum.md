@@ -3,16 +3,15 @@
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
 Son üretim: 2026-12-21
-Son test koşusu: K-1151 ve K-1152 · 40.000 motor seçimi ve 20 tarayıcı kontrolü geçti. 39 teknik takip tekrarı pasif ve asılları etkin.
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37137**
-- Benzersiz etkin soru kimliği: **18154**
-- Aktif (`pasif` değil): **18154**
-- Pasif (karantina/bekleyen dâhil): **18983**
+- Toplam kayıt (dosyalar arası kopya dahil): **37140**
+- Benzersiz etkin soru kimliği: **18156**
+- Aktif (`pasif` değil): **18156**
+- Pasif (karantina/bekleyen dâhil): **18984**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18154 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18156 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -61,6 +60,7 @@ Son test koşusu: K-1151 ve K-1152 · 40.000 motor seçimi ve 20 tarayıcı kont
 | `hatali-madde-atfi-ek43-ek8` | 1 |
 | `pilot-bagimsiz-arsiv-cetveli-birlesik-hucre` | 1 |
 | `pilot-resmi-kaynak-mukerrer` | 1 |
+| `k955-cmk-253-3-bagimsiz-kabul-bekliyor` | 1 |
 | `pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz` | 1 |
 | `guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.` | 1 |
 | `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.` | 1 |
@@ -118,7 +118,7 @@ Son test koşusu: K-1151 ve K-1152 · 40.000 motor seçimi ve 20 tarayıcı kont
 | `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 96 | 105 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2247 | 284 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2246 | 285 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
@@ -192,7 +192,7 @@ Son test koşusu: K-1151 ve K-1152 · 40.000 motor seçimi ve 20 tarayıcı kont
 | `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 940 | 48 | 0 |
 | `gys-sorular-uds-gida-mimar-ozgun.json` | 96 | 96 | 0 | 0 |
 | `gys-sorular-uds-insan-hizmetleri-ozgun.json` | 98 | 98 | 0 | 0 |
-| `gys-sorular-uds-konu.json` | 42 | 19 | 23 | 0 |
+| `gys-sorular-uds-konu.json` | 45 | 22 | 23 | 0 |
 | `gys-sorular-uds.json` | 20 | 12 | 8 | 0 |
 | `gys-sorular-yargi-derin.json` | 110 | 5 | 105 | 0 |
 | `gys-sorular.json` | 57 | 30 | 27 | 0 |
