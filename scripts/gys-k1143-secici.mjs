@@ -75,4 +75,44 @@ if(process.argv[2]){
     assert.equal(ozet[v.cocuklar[1].id].adet,0);
   }
 }
+for(const [code,size] of [['saglik-gys',2],['saglik-uds',49]]){
+  const exam=ids.get(code);
+  assert.equal(exam.sinavSoruSayisi,50);
+  assert.ok(exam.sadeceCalisma && !exam.sinavSureDk);
+  assert.equal(titles(exam).length,size);
+  assert.equal(new Set(titles(exam).map(t=>t.ad)).size,size);
+  for(const t of titles(exam)) {
+    assert.deepEqual(t.cocuklar.map(n=>n.soruKotasi),[5,5,5,35]);
+    assert.ok(t.sadeceCalisma && new URL(t.kapsamKaynakUrl).hostname==='dosyasb.saglik.gov.tr');
+    if(size===2) assert.equal(leaves(t).length,16);
+  }
+}
+assert.equal(titles(ids.get('saglik-uds')).reduce((s,t)=>s+leaves(t).length-3,0),475);
+assert.equal(leaves(ids.get('sb-uds-2025-16')).length,13);
+assert.equal(leaves(ids.get('sb-uds-2025-18')).length,18);
+assert.equal(leaves(ids.get('hmb-vhki-gys')).length,9);
+assert.ok(!ids.get('hmb-vhki-gys').sinavSoruSayisi && ids.get('hmb-vhki-gys').profilSayfasi);
+if(process.argv[2]){
+ const {ozet}=JSON.parse(readFileSync(process.argv[2],'utf8'));
+ for(const t of titles(ids.get('saglik-bakanligi'))){
+   assert.equal(ozet[t.cocuklar[0].id].adet,12,t.id);
+   assert.ok(!ozet[t.id].deneme?.tam,t.id);
+ }
+}
+for(const [id,n] of [['meb-tasra-sube-sef-gys',23],['meb-sef-2023',17],['meb-memur-2023',14],['meb-sayman-2023',23],['meb-sube-2023',23]]){
+ const t=ids.get(id);
+ assert.deepEqual([t.cocuklar.length,sum(t.cocuklar),t.sinavSureDk,t.sadeceCalisma],[n,60,75,true],id);
+ assert.equal(new URL(t.kapsamKaynakUrl).hostname,'personel.meb.gov.tr');
+}
+const dsi=ids.get('dsi-uds-2027');
+assert.deepEqual(dsi.cocuklar.map(d=>titles(d).length),[19,12,5]);
+assert.equal(dsi.sinavSoruSayisi,50);
+for(const t of titles(dsi))assert.deepEqual(t.cocuklar.map(n=>n.soruKotasi),[20,30]);
+assert.deepEqual(titles(ids.get('mpi-gys-uds-gys')).map(t=>leaves(t).length),[26,26,26,21,21]);
+assert.deepEqual(titles(ids.get('mpi-gys-uds-uds')).map(t=>leaves(t).length),[15,20,20,20,20,20,14,16]);
+if(process.argv[2]){
+ const {ozet}=JSON.parse(readFileSync(process.argv[2],'utf8'));
+ assert.equal(ozet[dsi.id].adet,0);
+ for(const t of titles(ids.get('kurum-mpi-gys-uds')))assert.ok(!ozet[t.id].deneme?.tam);
+}
 console.log(JSON.stringify(result));

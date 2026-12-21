@@ -48,7 +48,7 @@ const jsonLd = [
       <p class="gys-ipucu">{kurum.not}</p>
     </div>
     <div class="gys-basla__eylem">
-      <a class="btn gys-btn-buyuk" href="#dk-ortak">Ortak konuları çalış</a>
+      <a class="btn gys-btn-buyuk" href={konular.length ? '#dk-ortak' : '#dk-kaynaklar'}>{konular.length ? 'Ortak konuları çalış' : 'Sınav kaynaklarını gör'}</a>
       <a class="btn btn--quiet" href={`${prefix}/sinavlar/`}>Tüm sınavlar</a>
     </div>
   </section>
@@ -65,7 +65,7 @@ const jsonLd = [
     </dl>
   </section>
 
-  <section class="gys-kart" id="dk-ortak" aria-labelledby="dk-ortak-baslik">
+  {konular.length > 0 && <section class="gys-kart" id="dk-ortak" aria-labelledby="dk-ortak-baslik">
     <h2 class="gys-grup-baslik" id="dk-ortak-baslik">Çalışılabilir doğrulanmış ortak konular <small>· {konular.length} başlık</small></h2>
     <p class="gys-ipucu dk-pad">Kuruma özgü özel mevzuat dışındaki ortak başlıklar mevcut doğrulanmış 657.com.tr soru ve mevzuat havuzundan doğrudan çalışılabilir.</p>
     <ul class="gys-dizin">
@@ -79,7 +79,7 @@ const jsonLd = [
         </li>
       ))}
     </ul>
-  </section>
+  </section>}
 
   <section class="gys-kart gys-kart__ic" aria-labelledby="dk-kaynaklar">
     <h2 id="dk-kaynaklar">Resmî kaynaklar ve bağlantılar</h2>
