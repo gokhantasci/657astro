@@ -1,0 +1,47 @@
+name: Kariyer Kapısı ilanlarını tara ve haberleştir
+
+on:
+  schedule:
+    # Her 2 saatte bir (Europe/Istanbul 07–23 arası ve gece kontrolü)
+    - cron: '11 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kariyer-kapisi
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kariyer Kapısı birim testleri
+        run: node --test tests/kariyer-kapisi.node.mjs
+      - name: Yeni kamu alım ilanlarını kontrol et
+        run: node scripts/kariyer-kapisi.mjs --sinir 5
+      - name: Yeni haber ve durum dosyasını kaydet
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/kariyer-kapisi-durum.json src/content/yazilar/
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          if git diff --cached --name-only | grep -q '^src/content/yazilar/'; then
+            # Yeni haber yazıldıysa yayin.yml tetiklenmelidir ([skip ci] kullanılmaz).
+            git commit -m "haber: Kariyer Kapısı yeni kamu alım ilanı"
+          else
+            git commit -m "Kariyer Kapısı kontrol durumu [skip ci]"
+          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
