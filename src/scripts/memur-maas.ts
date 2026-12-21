@@ -120,6 +120,9 @@ if (form) {
    out('etiket').textContent = d.tahmini ? (g.kip === 'maas' ? `Tahmini net aylık maaş (${d.baslangic.slice(5,7)==='01'?'Ocak':'Temmuz'} ${d.baslangic.slice(0,4)})` : 'Tahmini net 14 günlük fark') : (g.kip === 'maas' ? 'Net aylık maaş' : 'Net 14 günlük fark');
    const kosul = data.parametreler.unvanKurallari?.[u.kod]?.varyantlar?.[g.unvanKosulu ?? ''];
    const ozet = maasOzeti(g, kosul?.ad);
+   if (value('kip') === 'maas+fark14' && g.ay === 1) {
+    ozet.push(`Ocak ayı GV istisna katkısı: ${tl(r.gvKullanilanIstisna)} (14 günlük fark istisnasız)`);
+   }
    out('aciklama').textContent = ozet.join(' · ');
    document.querySelector<HTMLElement>('main')?.setAttribute('data-paylas-baslik', `${u.ad} maaşı ${g.derece}, ${ozet.slice(2).join(', ')}`.replace(/, $/, ''));
    renderBordro(bordroOlustur(r, g, data.parametreler, { unvanAd: u.ad, yil: Number(d.baslangic.slice(0, 4)), ayAd: (field('ay') as HTMLSelectElement).selectedOptions[0]?.textContent ?? '' }));

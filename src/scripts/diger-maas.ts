@@ -84,7 +84,8 @@ if(form){
       // Farkın brüt tahminine tek seferlik toplu sözleşme ikramiyesi girmez.
       const gelir=(ucret:number,k:MaasKatsayilari)=>sozlesmeliMaas({...sg,ucret,sendika:false},k,d.parametreler).gelir;
       const fark=yuvarla((gelir(sg.ucret,d.k)-gelir(onceki,eski.k))*14/farkPaydasi(sg.ay));
-      not.textContent=`Tahmini brüt 14 günlük fark ${tl(fark)} (14/${farkPaydasi(sg.ay)}). Peşin ödemede sözleşme ücretinin katsayıyla orantılı değiştiği varsayılır. Net maaşa eklenmedi.`;
+      const istisnaNot = sg.ay === 1 ? ` · Ocak ayında yeni yıl vergi dilimi sıfırlanır; asgari ücret GV istisnasının maaşa katkısı: ${tl(r.gvKullanilanIstisna)} (14 günlük fark istisnasızdır).` : '';
+      not.textContent=`Tahmini brüt 14 günlük fark ${tl(fark)} (14/${farkPaydasi(sg.ay)}). Peşin ödemede sözleşme ücretinin katsayıyla orantılı değiştiği varsayılır. Net maaşa eklenmedi.${istisnaNot}`;
      }
     }
    }
@@ -119,6 +120,10 @@ if(form){
   const ay=field('ay') as HTMLSelectElement;
   ay.replaceChildren(...donem.aylar.map(x=>new Option(x.label,String(x.value))));
   ay.value=String(secim.ay);
+  if(donem.id.endsWith('-01-01')){
+   for(const id of ['oncekiMatrah','kullanilanGv','kullanilanDv'])field(id).value='0';
+   field('sozlesmeAyi').value='1';
+  }
   field('kip').value=secim===hedef?'maas+fark14':'maas';
  }
  donemSec();

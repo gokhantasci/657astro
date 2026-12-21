@@ -18,9 +18,10 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
     <div class="container mast">
       <a class="wordmark" href="/" aria-label="657.com.tr ana sayfa"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
       <picture class="mast-bayrak-kap"><source srcset="/bayrak.webp" type="image/webp"/><img class="mast-bayrak" src="/bayrak.png" width="200" height="98" alt="Atatürk ve Türk bayrağı" decoding="async" loading="lazy"/></picture>
-      <nav aria-label="Sosyal medya">
-        <a href="https://www.instagram.com/657comtr/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#d63378" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".5"/></svg>Instagram</a>
-        <a href="https://www.youtube.com/@657Mulakat" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="0" y="4" width="24" height="16" rx="5" fill="#ed1631"/><path d="M10 8l6 4-6 4z" fill="white"/></svg>YouTube</a>
+      <nav class="sosyal-ikonlar" aria-label="Sosyal medya">
+        <a href="https://www.facebook.com/657comtr" rel="noopener noreferrer" target="_blank" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M16.671 15.469l.533-3.469h-3.329V9.749c0-.949.465-1.874 1.956-1.874h1.513V4.922s-1.374-.234-2.687-.234c-2.742 0-4.534 1.662-4.534 4.671V12H7.078v3.469h3.045V23.854a12.1 12.1 0 0 0 3.752 0v-8.385h2.796z" fill="#fff"/></svg></a>
+        <a href="https://www.instagram.com/657comtr/" rel="noopener noreferrer" target="_blank" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><defs><radialGradient id="ig-renk" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-renk)"/><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.15" fill="#fff"/></svg></a>
+        <a href="https://www.youtube.com/@657Mulakat" rel="noopener noreferrer" target="_blank" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#fff"/></svg></a>
       </nav>
     </div>
   </div>
@@ -43,8 +44,10 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
   .mast { justify-content:space-between; padding-block:12px; gap:var(--space-lg); }
   .mast-bayrak-kap { display:contents; }
   .mast-bayrak { display:block; width:auto; height:42px; flex:none; }
-  .mast nav a { gap:7px; font-weight:600; }
-  svg { width:20px; height:20px; }
+  .mast .sosyal-ikonlar { gap:8px; flex-wrap:nowrap; }
+  .mast .sosyal-ikonlar a { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; transition:transform .15s ease, opacity .15s ease; }
+  .mast .sosyal-ikonlar a:hover { transform:translateY(-1px); opacity:.88; text-decoration:none; }
+  svg { width:24px; height:24px; display:block; }
   .groups { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-block:28px; }
   .groups section { display:grid; align-content:start; gap:9px; min-width:0; }
   .groups a, .groups h3 { white-space:nowrap; }
@@ -57,5 +60,5 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
   button { font:inherit; cursor:pointer; padding:0; border:0; background:none; }
   .credit { text-align:center; margin:0; padding:21px 16px; color:var(--color-muted); font-size:var(--text-xs); }
   @media(max-width:980px){.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}.groups a,.groups h3{white-space:normal;}}
-  @media(max-width:600px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.mast,.mast nav{gap:12px}.mast nav{font-size:var(--text-xs)}.mast-bayrak{height:30px}.groups a{padding-block:3px}}
+  @media(max-width:600px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.mast{gap:12px}.mast .sosyal-ikonlar{gap:6px}.mast .sosyal-ikonlar a{width:32px;height:32px}.mast-bayrak{height:30px}.groups a{padding-block:3px}}
 </style>
