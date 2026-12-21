@@ -85,6 +85,7 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
 const yil = new Date().getFullYear();
 
 const webAraclar: WebAracVitrin[] = [
+  { etiket: 'Web Aracı', ad: 'Hukuk Sözlüğü', ozet: 'Hukuk terimlerini ve anlamlarını arayın.', url: '/hukuk-sozlugu/', vurgu: '#0f7ba6' },
   { etiket: 'Web Aracı', ad: 'Memur Maaş Hesapla', ozet: 'Güncel katsayılarla brüt ve net memur maaşı.', url: '/memur-maas-hesaplama/', vurgu: '#0f7ba6' },
   { etiket: 'Web Aracı', ad: 'Sözleşmeli Memur Maaş Hesapla', ozet: '4/B sözleşmeli personel maaş hesabı.', url: '/sozlesmeli-memur-maas-hesaplama/', vurgu: '#0f7ba6' },
   { etiket: 'Web Aracı', ad: 'Emekli Memur Maaş Hesapla', ozet: '5434 sayılı Kanuna göre emekli maaşı ve ikramiye.', url: '/emekli-memur-maas-hesaplama/', vurgu: '#0e7490' },
@@ -480,7 +481,7 @@ const platformlar: WebAracVitrin[] = [
     root.addEventListener('mouseleave', () => { hovered = false; });
     const api = {
       next: () => { if (cards.length > 1) show(current + 1); },
-      isHovered: () => hovered,
+      isHovered: () => hovered || root.matches(':focus-within'),
     };
     root.querySelectorAll<HTMLButtonElement>(btnSel).forEach((btn) => {
       btn.addEventListener('click', () => { api.next(); });
@@ -492,12 +493,13 @@ const platformlar: WebAracVitrin[] = [
   const mid = makeRotator('[data-web-vitrin]', '[data-web-kart]', '[data-web-sonraki]');
   const right = makeRotator('[data-plat-vitrin]', '[data-plat-kart]', '[data-plat-sonraki]');
 
-  // Tek seferde sadece biri döner: sol → orta → sağ → sol (her 4 saniyede bir adım)
-  const order = [left, mid, right];
+  // Masaüstü uygulamaları dosya kataloğunun tamamını sırayla gösterir.
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let step = 0;
   window.setInterval(() => {
-    const cur = order[step % order.length];
-    if (cur && !cur.isHovered()) cur.next();
-    step++;
-  }, 4000);
+    if (document.hidden || motion.matches) return;
+    if (left && !left.isHovered()) left.next();
+    const other = step++ % 2 ? right : mid;
+    if (other && !other.isHovered()) other.next();
+  }, 5000);
 </script>

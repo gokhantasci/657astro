@@ -11,12 +11,19 @@ test('ana sayfa düzeni düello şeridiyle birlikte gündem ve araçları korur'
  await expect(page.locator('main > .sade-hero + .sade-main > .portal-split')).toHaveCount(1);
  await expect(page.locator('.sade-main > #homeDuelloStrip + .portal-split')).toHaveCount(1);
  await expect(page.locator('[data-home-arama-form]')).toBeVisible();
- await expect(page.locator('.sade-chips a')).toHaveCount(6);
+ await expect(page.locator('.sade-chips a:not(.tum-sayfalar)')).toHaveCount(8);
  await expect(page.locator('[data-sade-sayaclar]')).toHaveCount(1);
  await expect(page.locator('.portal-araclar .sade-cat')).toHaveCount(6);
  for (const key of ['vitrin', 'web', 'plat']) await expect(page.locator(`[data-${key}-sonraki]:visible`).first()).toBeVisible();
  const news = page.locator('.manset .sade-art');
- await expect(news).toHaveCount(3);
+ await expect(news).toHaveCount(10);
+ await expect(page.locator('[data-gecis] button:nth-child(11) + [data-tum-haberler]')).toHaveText('T');
+ await expect(page.locator('.manset .manset-yedek, .manset img')).toHaveCount(10);
+ await expect(page.locator('[data-web-kart] a[href="/hukuk-sozlugu/"]')).toHaveCount(1);
+ const controlBox = await page.locator('[data-gecis] button').last().boundingBox();
+ const cardBox = await page.locator('.gundem').boundingBox();
+ expect(controlBox!.x + controlBox!.width).toBeLessThan(cardBox!.x + cardBox!.width);
+ await expect(page.locator('.manset-metin p').first()).toHaveCSS('text-align','justify');
  await expect(news.first().locator('img')).toHaveJSProperty('complete', true);
  await expect.poll(() => news.first().locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  const left = await page.locator('.gundem').boundingBox();
@@ -24,6 +31,8 @@ test('ana sayfa düzeni düello şeridiyle birlikte gündem ve araçları korur'
  if (page.viewportSize()!.width > 900) {
    expect(Math.abs(left!.width - right!.width)).toBeLessThan(2);
    expect(left!.x + left!.width).toBeLessThan(right!.x);
+   const last = await page.locator('.sade-cat').last().boundingBox();
+   expect(Math.abs(left!.y+left!.height-last!.y-last!.height)).toBeLessThan(2);
  } else expect(left!.y + left!.height).toBeLessThanOrEqual(right!.y);
  await page.locator('[data-gecis] button').last().click();
  await expect(news.nth(1)).toBeInViewport({ratio:0.5});
@@ -285,4 +294,42 @@ test('anasayfa UYAP haberi: öne çıkan kart, arama önerisi ve tüm sonuçlar'
   await arama.press('Enter');
   await expect(page.locator('[data-dir-yazilar]').locator(`a[href="${yol}"]`)).toBeVisible();
   await expect(page.locator('[data-dir-icerik]').locator(`a[href="${yol}"]`)).toHaveCount(0);
+});
+
+test('portal 657 ortak altbilgi ve ilgili araçların sekiz hedefi', async ({page}) => {
+ test.setTimeout(80000);
+ await page.addInitScript(() => localStorage.setItem('657:cerez','ret'));
+ await page.goto('/');
+ const links = await page.locator('.alt-portal a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+ expect(links.length).toBeGreaterThan(25);
+ await page.goto('/memur-maas-hesaplama/');
+ const targets = await page.locator('.maas-menu a').evaluateAll(els=>els.map(e=>e.getAttribute('href')!));
+ expect(targets).toHaveLength(8);
+ for (const url of [...targets, '/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/']) {
+   const resp = await page.goto(url,{waitUntil:'domcontentloaded'});
+   expect(resp?.status(),url).toBe(200);
+   expect(await page.locator('.alt-portal a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),url).toEqual(links);
+   if(!targets.includes(url)) continue;
+   await expect(page.locator('.maas-menu a[aria-current="page"]')).toHaveAttribute('href',url);
+   await expect(page.locator('.maas-menu a')).toHaveCount(8);
+   const sizes=await page.locator('main > .container:visible').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().width));
+   expect(Math.max(...sizes)-Math.min(...sizes),url).toBeLessThan(2);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),url).toBeLessThan(2);
+ }
+});
+test('portal 657 manşet klavyesi ve aranabilir tümü', async ({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('657:cerez','ret'));
+ await page.goto('/');
+ const input=page.locator('#portal-ara');
+ await input.press('t');
+ await expect(input).toHaveValue('t');
+ await page.locator('#yazilar-baslik').press('t');
+ await expect(page).toHaveURL(/yazilar\/kategori\/haberler\//);
+ await page.goto('/');
+ await page.locator('.tum-sayfalar').click();
+ await expect(page.locator('#sayfa-listesi li')).toHaveCount(100,{timeout:30000});
+ await page.locator('#daha').click();
+ await expect(page.locator('#sayfa-listesi li')).toHaveCount(200);
+ await page.locator('#sayfa-bul').fill('kesinlesme');
+ await expect(page.locator('#sayfa-listesi a[href="/kesinlesme/"]')).toHaveCount(1);
 });

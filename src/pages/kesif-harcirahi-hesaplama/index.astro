@@ -1,4 +1,5 @@
 ---
+import MaasMenu from '../../components/MaasMenu.astro';
 import Layout from '../../layouts/Layout.astro';
 import Alan from '../../components/MaasAlan.astro';
 import { ayarlar } from '../../lib/settings';
@@ -37,6 +38,7 @@ const jsonLd = [
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#yargi">Harç ve yargılama gideri</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>Görevinizi ve dönemi seçin. Tutar, gösterge rakamı ile memur aylık katsayısının çarpımıdır.</p></div></div></div></header>
  <div class="container page" data-kesif><p><a href="/tarifeler/kesif-yol-tazminati/">Dönem arşivi ve değişim grafiği</a></p>
   <div class="arac">
+    <MaasMenu path="/kesif-harcirahi-hesaplama/" />
    <section class="panel" aria-labelledby="kesif-girdi" data-solid>
     <div class="panel__head"><h2 id="kesif-girdi">Görev ve dönem</h2><button class="btn btn--quiet btn--kucuk" type="button" data-kesif-sifirla>Sıfırla</button></div>
     <form class="maas-form" id="kesif-form">

@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {sonSira} from '../../lib/sayfa-sirasi';
+---
+<Layout path="/tum-sayfalar/" title="Tüm sayfalar | 657.com.tr" description="657.com.tr sayfalarını toplam görüntülenme sayısına göre inceleyin ve başlıkta veya adreste arayın.">
+  <div class="container page dizin">
+    <a href="/">← Ana sayfa</a>
+    <h1>Tüm sayfalar</h1>
+    <label for="sayfa-bul">Başlık veya adres ara</label>
+    <input id="sayfa-bul" type="search" placeholder="Örneğin maaş, yolluk, teftiş" autocomplete="off"/>
+    <p role="status" id="sayfa-durum">En çok ziyaret edilen sayfalar</p>
+    <ol id="sayfa-listesi">{sonSira.map(([url,isim]) => <li><a href={url}>{isim}</a></li>)}</ol>
+    <button class="btn" type="button" id="daha" hidden>Sonraki 100 sayfayı göster</button>
+  </div>
+</Layout>
+<script>
+  import {normalize} from '../../lib/normalize';
+  import {sayfaSirasi} from '../../lib/sayfa-sirasi';
+  const arama = document.querySelector<HTMLInputElement>('#sayfa-bul')!;
+  const liste = document.querySelector<HTMLOListElement>('#sayfa-listesi')!;
+  const durum = document.getElementById('sayfa-durum')!;
+  const daha = document.getElementById('daha')!;
+  const fmt = new Intl.NumberFormat('tr-TR');
+  const collator = new Intl.Collator('tr',{numeric:true});
+  durum.textContent = 'Sayfalar yükleniyor…';
+  Promise.all([
+    fetch('/tum-sayfalar/dizin.json').then(res=>res.json() as Promise<[string,string][]>),
+    sayfaSirasi().catch(()=>new Map<string,number>())
+  ]).then(([kayitlar,sayilar])=>{
+    const tumu = kayitlar.map(([url,name])=>({url,name,n:sayilar.get(url)??0,key:normalize(name+' '+url.replaceAll('-',' '))}))
+      .sort((a,b)=>b.n-a.n || collator.compare(a.name,b.name));
+    let rows = tumu;
+    let next = 0;
+    function ekle(){
+      const fragment = document.createDocumentFragment();
+      for(const row of rows.slice(next,next+100)){
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = row.url; a.textContent = row.name;
+        const sayi = document.createElement('span');
+        sayi.textContent = row.n ? fmt.format(row.n)+' görüntüleme' : '—';
+        a.append(sayi); li.append(a); fragment.append(li);
+      }
+      liste.append(fragment);
+      next=liste.childElementCount;
+      daha.hidden=next>=rows.length;
+      durum.textContent = rows.length ? fmt.format(rows.length)+' sayfa · '+(sayilar.size?'Toplam görüntülenmeye göre · Ölçüm bulunmayanlar en sonda':'Sayaç alınamadı, alfabetik sıra gösteriliyor') : 'Aramanızla eşleşen sayfa bulunamadı.';
+    }
+    function filtrele(){
+      const terms = normalize(arama.value.trim()).split(/\s+/);
+      rows = tumu.filter(row=>terms.every(t=>row.key.includes(t)));
+      liste.replaceChildren(); next=0; ekle();
+    }
+    arama.addEventListener('input',filtrele);
+    daha.addEventListener('click',ekle);
+    filtrele();
+  }).catch(()=>{durum.textContent='Dizin alınamadı. İlk sekiz sayfayı görüntülüyorsunuz.'; arama.disabled=true;});
+</script>
+<style>
+  .dizin { max-width:900px; }
+  h1 { margin:18px 0 24px; }
+  label { display:block; font-weight:600; margin-bottom:7px; }
+  input { width:100%; border-radius:10px; border:1px solid var(--color-rule); color:var(--color-ink); background:var(--color-paper-2); font:inherit; padding:13px; }
+  p { font-size:var(--text-sm); color:var(--color-muted); }
+  ol { list-style-position:outside; padding-left:3.2rem; background:var(--color-paper-2); border:1px solid var(--color-rule); border-radius:12px; }
+  ol:empty { display:none; }
+  ol :global(li) { padding:14px 16px 14px 4px; border-bottom:1px solid var(--color-rule); }
+  ol :global(a) { display:flex; justify-content:space-between; gap:10px; color:var(--color-ink); font-weight:600; text-decoration:none; overflow-wrap:anywhere; }
+  ol :global(a:hover) { color:var(--color-accent-text); }
+  ol :global(span) { color:var(--color-muted); font-size:var(--text-xs); font-weight:400; white-space:nowrap; }
+  @media(max-width:550px){ol :global(a){flex-direction:column; gap:4px}}
+</style>

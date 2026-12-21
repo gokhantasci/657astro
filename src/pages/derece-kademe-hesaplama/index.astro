@@ -1,4 +1,5 @@
 ---
+import MaasMenu from '../../components/MaasMenu.astro';
 import Layout from '../../layouts/Layout.astro';
 import SayfaOkunmaRozeti from '../../components/SayfaOkunmaRozeti.astro';
 import {
@@ -182,6 +183,7 @@ const veri = {
 
   <div class="container page" data-dk-sayfa>
     <div class="arac">
+    <MaasMenu path="/derece-kademe-hesaplama/" />
       <section class="panel" aria-labelledby="dk-form-baslik" data-solid>
         <div class="panel__head">
           <h2 id="dk-form-baslik">Hizmet ve Öğrenim Bilgileri</h2>

@@ -21,6 +21,8 @@ import Icon from '../components/Icon.astro';
 import SayfaOkunmaRozeti from '../components/SayfaOkunmaRozeti.astro';
 import HaberSeridi from '../components/HaberSeridi.astro';
 import {metaBaslik} from '../lib/seo-baslik';
+import { kurumsal } from '../lib/kurumsal-baglantilar';
+import AnaAltbilgi from '../components/AnaAltbilgi.astro';
 import HesaplamaSayaci from '../components/HesaplamaSayaci.astro';
 import {ARAC_SAYACLARI} from '../lib/hesaplama-sayaclari';
 import { gun } from '../lib/bicim';
@@ -106,20 +108,6 @@ const ana = [
 const aktifAlan=araclar.find(a=>a.path===path)?.category;
 const aktifMenu=(href:string)=>href===path||(href==='/dosyalar/'&&path.startsWith('/dosyalar/'))||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/mevzuat/'&&path.startsWith('/mevzuat/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
 // WordPress adresleri korunur.
-const kurumsal = [
-  { href: '/kurum-haberleri/', label: 'Duyurular' },
-  { href: '/iletisim/', label: 'İletişim' },
-  { href: '/oneri/', label: 'Terim ve soru önerin' },
-  { href: '/dosyalar/', label: 'Dosyalar' },
-  { href: '/devlet-personel-baskanligi-mutalaalari/', label: 'DPB görüşleri' },
-  { href: 'https://onparmak.657.com.tr/', label: 'On Parmak Klavye Sınavı' },
-  { href: 'https://gys.657.com.tr/', label: 'GYS Sınav Platformu' },
-  { href: '/adalet-bakanligi-genelgeleri/', label: 'Adalet Bakanlığı genelgeleri' },
-  { href: '/rakamlarla-657/', label: 'Rakamlarla 657.com.tr' },
-  { href: '/icerik-kaynaklari/', label: 'İçerik kaynakları' },
-  { href: '/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/', label: 'Gizlilik ve KVKK' },
-  { href: '/hizmet-sartlari-ve-kullanim-kosullari-2/', label: 'Kullanım koşulları' },
-];
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#kurulus`, name: ayarlar.site.name, url: `${site}/`, logo: `${site}/logo.png`, description: ayarlar.site.aciklama, email: ayarlar.site.eposta,
     knowsAbout: seoStrateji.siteGeneli.konuKümeleri,
@@ -282,16 +270,7 @@ const ld = [
   )}
 
 
-  <footer class="footer">
-   <div class="container footer__bar">
-    <a class="wordmark" href="/"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
-    <nav class="footer__links" aria-label="Site">
-     {kurumsal.map(l => <a href={l.href}>{l.label}</a>)}
-     <button class="footer__dugme" type="button" data-cerez-ac>Çerez tercihi</button>
-    </nav>
-    <p class="footer__legal-inline">© 2026 <a href={ayarlar.site.kurucu.yol}>{ayarlar.site.kurucu.imza}</a> · <a href={ayarlar.site.gelistirici.url} rel="noopener">{ayarlar.site.gelistirici.ad}</a></p>
-   </div>
-  </footer>
+  <AnaAltbilgi/>
   <script>import '../scripts/site';import '../scripts/paylasim-adresi';</script>
   {!Astro.props.analitiksiz && <script is:inline defer src="/instagram-657/davet-v3.js"></script>}
  </body>

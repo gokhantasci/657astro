@@ -1,4 +1,5 @@
 ---
+import { sonSira } from '../lib/sayfa-sirasi';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
@@ -21,14 +22,9 @@ const description = `Memur maaş hesaplama, enflasyon farkı, yargı harcı, vek
 const kat = guncelKatsayilar();
 const tarih = (v: string | Date) => gun(new Date(v).toISOString());
 
-const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
-const oneCikan = (son?: string) => Boolean(son && son >= bugun);
-const sonYazilar = (await getCollection('yazilar', (y) => !y.data.taslak && y.data.kategori?.includes('Haberler')))
-  .sort((a, b) =>
-    Number(oneCikan(b.data.anasayfaOneCikanSon)) - Number(oneCikan(a.data.anasayfaOneCikanSon)) ||
-    +b.data.date - +a.data.date
-  )
-  .slice(0, 3);
+const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data.kategori?.includes('Haberler')))
+  .sort((a,b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id,'tr'))
+  .slice(0, 10);
 
 // Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 satır
 const sonDuyurular = kurumHaberleri.slice(0, 5);
@@ -92,13 +88,9 @@ const jsonLd = [
         <div id="portal-ara-liste" class="portal-oneri" role="listbox" aria-label="Arama önerileri" data-home-arama-liste hidden></div>
       </form>
 
-      <nav class="sade-chips" aria-label="Sık kullanılan araçlar">
-        <a href="/memur-maas-hesaplama/">Memur Maaşı</a>
-        <a href="/enflasyon-farki-hesaplama-robotu/">Enflasyon Farkı</a>
-        <a href="/kesinlesme/">Kesinleşme</a>
-        <a href="/yargilamagideri/">Yargılama Gideri</a>
-        <a href="/surekli-gorev-yollugu/">Yolluk</a>
-        <a href="/udf-editor/">UDF Editör</a>
+      <nav class="sade-chips" aria-label="En çok ziyaret edilen sayfalar">
+        {sonSira.map(([href, label]) => <a href={href}>{label}</a>)}
+        <a class="tum-sayfalar" href="/tum-sayfalar/">Tümü →</a>
       </nav>
 
       <nav class="sade-recent" aria-label="Son ziyaret edilen veya bugün en çok okunan sayfalar" data-son-ziyaretler hidden></nav>
@@ -142,12 +134,16 @@ const jsonLd = [
                   : <Image class="manset-kapak" src={y.data.gorsel} alt={y.data.gorselAlt ?? ''}
                   widths={[...new Set([480, 768, 1080].map(n => Math.min(n,y.data.gorsel!.width)))]}
                   sizes="(max-width: 900px) 94vw, 526px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />)}
+                {!y.data.gorsel && <div class="manset-yedek">
+                  <span aria-hidden="true"><b>657</b> .com.tr</span>
+                  <h3>{y.data.title}</h3>
+                </div>}
                 <div class="manset-metin">
                   <div class="sade-art__meta">
                     <span class="sade-tag">{y.data.kategori?.find((k: string) => k !== 'Haberler') ?? 'Haber'}</span>
                     <time datetime={y.data.date.toISOString()}>{tarih(y.data.date)}</time>
                   </div>
-                  <h3>{y.data.title}</h3>
+                  {y.data.gorsel && <h3>{y.data.title}</h3>}
                   <p>{y.data.description}</p>
                 </div>
               </a>
@@ -157,9 +153,9 @@ const jsonLd = [
             {sonYazilar.length > 1 && <div data-gecis hidden>
               <button type="button" aria-label="Önceki haber">‹</button>
               {sonYazilar.map((_,i) => <button type="button" aria-label={`${i + 1}. haber`}>{i + 1}</button>)}
+              <a href="/yazilar/kategori/haberler/" aria-keyshortcuts="T" aria-label="Tüm haberler" title="Tüm haberler (T)" data-tum-haberler>T</a>
               <button type="button" aria-label="Sonraki haber">›</button>
             </div>}
-            <a class="sade-more" href="/yazilar/">Tüm haberler →</a>
           </div>
         </section>
         <section id="duyurular" aria-labelledby="duyurular-baslik">
@@ -244,6 +240,31 @@ const jsonLd = [
     const controls = root.querySelector<HTMLElement>('[data-gecis]');
     const buttons = [...(controls?.querySelectorAll('button') ?? [])];
     let current = 0;
+    const archive = root.querySelector<HTMLAnchorElement>('[data-tum-haberler]')!;
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.key.toLowerCase() !== 't') return;
+      if (document.querySelector('dialog[open], [aria-modal="true"]:not([hidden]):not(dialog)') || (e.target instanceof HTMLElement &&
+          (e.target.isContentEditable || e.target.closest('input, textarea, select, [role="textbox"], [role="combobox"]')))) return;
+      archive.click();
+    });
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+    let auto: number;
+    function schedule() {
+      clearTimeout(auto);
+      if (!controls || paused || motion.matches || document.hidden || panels[0].hidden || track.matches(':focus-within')) return;
+      auto = window.setTimeout(() => show(current + 1), 5000);
+    }
+    motion.addEventListener('change', schedule);
+    track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { paused = true; schedule(); } });
+    track.addEventListener('pointerleave', () => { paused = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    track.addEventListener('focusin', schedule);
+    track.addEventListener('focusout', () => requestAnimationFrame(schedule));
+    track.addEventListener('touchstart', () => clearTimeout(auto), {passive:true});
+    track.addEventListener('touchend', schedule, {passive:true});
+    track.addEventListener('touchcancel', schedule);
+    schedule();
     function select(i: number) {
       current = i;
       cards.forEach((card, n) => {
@@ -255,7 +276,9 @@ const jsonLd = [
     function show(i: number) {
       if (!cards.length) return;
       select((i + cards.length) % cards.length);
-      track.scrollTo({left: current * track.clientWidth});
+      const wrap = Math.abs(track.scrollLeft - current * track.clientWidth) > 1.5 * track.clientWidth;
+      track.scrollTo({left: current * track.clientWidth, behavior: wrap ? 'instant' : 'auto'});
+      schedule();
     }
     function activate(i: number) {
       tabs.forEach((a, n) => {
@@ -263,7 +286,7 @@ const jsonLd = [
         a.tabIndex = i === n ? 0 : -1;
         panels[n].hidden = n !== i;
       });
-      if (!i) show(current);
+      if (!i) show(current); else schedule();
     }
     nav.setAttribute('role','tablist');
     tabs.forEach((a, i) => {
@@ -459,6 +482,7 @@ const jsonLd = [
     text-decoration: none;
     transition: border-color 140ms ease, color 140ms ease;
   }
+  .sade-chips a.tum-sayfalar { color:var(--color-accent-text); font-weight:700; }
   .sade-chips a:hover {
     border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-rule));
     color: var(--color-accent-text);
@@ -767,28 +791,49 @@ const jsonLd = [
     .sade-search kbd { display: none; }
     .sade-head p { display: none; }
   }
-  .portal-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
-  .gundem { min-width:0; border:1px solid var(--color-rule); border-radius:14px; background:var(--color-paper-2); }
+  .portal-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch; }
+  .gundem { display:flex; flex-direction:column; min-width:0; border:1px solid var(--color-rule); border-radius:14px; background:var(--color-paper-2); }
   .gundem-tabs { display:flex; padding-inline:16px; gap:22px; border-bottom:1px solid var(--color-rule); }
-  .gundem-tabs a { font:700 15px/1.3 var(--font-display); color:var(--color-muted); padding:16px 0 13px; text-decoration:none; border-bottom:3px solid transparent; }
+  .gundem-tabs a { font-size:var(--text-sm); font-weight:var(--display-weight); line-height:1.3; color:var(--color-muted); padding:16px 0 13px; text-decoration:none; border-bottom:3px solid transparent; }
   .gundem-tabs a[aria-selected=true] { border-color:var(--color-accent); color:var(--color-accent-text); }
   .gundem section { scroll-margin-top:140px }
   .gundem [hidden] { display:none !important; }
+  .gundem > section:not([hidden]) { display:flex; flex-direction:column; flex:1; min-width:0; }
+  .gundem .manset-alt { margin-top:auto; }
+  .portal-araclar { display:flex; flex-direction:column; }
+  .portal-araclar > .sade-block { flex:1; display:flex; flex-direction:column; margin-bottom:0; }
+  .portal-araclar .sade-cat-grid { flex:1; }
   .manset { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
   .manset:focus-visible,.sade-art:focus-visible { outline:3px solid var(--color-accent); outline-offset:-4px }
   .sade-art { flex:0 0 100%; min-width:0; scroll-snap-align:start; text-decoration:none; color:var(--color-ink); }
   .manset-kapak { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; display:block; }
+  .manset { container-type:inline-size; }
+  .manset-yedek {
+    aspect-ratio:2/1; width:100%; padding:4cqi 6cqi; display:flex; flex-direction:column; gap:3cqi;
+    color:var(--color-banner-ink); background:linear-gradient(125deg,transparent 60%,#ffffff0b 60% 78%,transparent 78%),var(--color-banner);
+  }
+  .manset-yedek span { font:var(--display-weight) clamp(12px,3cqi,16px)/1.25 var(--font-display); }
+  .manset-yedek b { display:inline-block; background:#c80036; color:white; padding:2px 6px; border-radius:5px; }
+  .sade-art .manset-yedek h3 { margin-block:auto; color:inherit; font-size:clamp(15px,4.9cqi,30px); line-height:1.17; text-wrap:balance; }
   .manset-metin { padding:16px 18px 12px; }
-  .sade-art h3 { font:750 clamp(20px,2vw,25px)/1.2 var(--font-display); letter-spacing:-.025em; margin:0; text-wrap:pretty; }
-  .sade-art:hover h3 { color:var(--color-accent-text); }
-  .sade-art p { font-size:14px; line-height:1.5; margin:9px 0 0; color:var(--color-ink-2); }
-  .manset-alt { display:flex; align-items:center; gap:8px; padding:12px 16px; flex-wrap:wrap; }
-  [data-gecis] { display:flex; gap:5px; }
-  [data-gecis] button { cursor:pointer; font:700 14px var(--font-display); color:var(--color-ink); width:39px; height:39px; padding:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); }
+  .sade-art h3 { max-width:none; line-height:1.25; text-wrap:pretty; }
+  .sade-art:hover .manset-metin h3 { color:var(--color-accent-text); }
+  .manset-metin :is(h3,p) { text-align:justify; text-align-last:start; }
+  .sade-art p { font-size:var(--text-sm); margin:9px 0 0; color:var(--color-ink-2); }
+  .manset-alt { box-sizing:border-box; width:100%; min-width:0; display:flex; align-items:center; gap:8px; padding:12px 16px; flex-wrap:wrap; }
+  [data-gecis]:not([hidden]) { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:3px; width:100%; min-width:0; }
+  .gundem [data-gecis] > :is(button,a) { box-sizing:border-box; min-width:0; width:100%; margin:0; padding:0; }
+  [data-gecis] [data-tum-haberler] { display:grid; place-items:center; flex:1; min-width:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); font-size:var(--text-sm); font-weight:700; color:var(--color-ink); text-decoration:none; }
+  [data-gecis] [data-tum-haberler]:hover { border-color:var(--color-accent); color:var(--color-accent-text); }
+  @media(max-width:520px) {
+    [data-gecis]:not([hidden]) { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1fr); }
+    [data-gecis] [data-tum-haberler] { grid-column:span 2; width:100%; }
+  }
+  [data-gecis] button { cursor:pointer; font:inherit; font-size:var(--text-sm); font-weight:600; color:var(--color-ink); width:100%; height:39px; padding:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); }
   [data-gecis] button:is(:first-child,:last-child) { font-size:21px; }
   [data-gecis] button[aria-current] { border-color:var(--color-accent); color:var(--color-accent-text); background:var(--color-accent-soft); }
   [data-gecis] button:hover { border-color:var(--color-accent); }
-  .manset-alt a { margin-left:auto; }
+  .manset-alt .sade-more { margin-left:auto; }
   @media (prefers-reduced-motion:no-preference) { .manset { scroll-behavior:smooth; } }
   .portal-araclar { min-width:0; }
   .portal-araclar .sade-head { align-items:center; margin:18px 0 10px; gap:8px; }
@@ -821,10 +866,18 @@ const jsonLd = [
   @media(max-width:540px) {
     .gundem-tabs { gap:14px; padding-inline:12px; }
     .gundem-tabs a { font-size:14px; }
-    .manset-metin { padding:13px 13px 8px; }
+    .manset { container-type:inline-size; }
+  .manset-yedek {
+    aspect-ratio:2/1; width:100%; padding:4cqi 6cqi; display:flex; flex-direction:column; gap:3cqi;
+    color:var(--color-banner-ink); background:linear-gradient(125deg,transparent 60%,#ffffff0b 60% 78%,transparent 78%),var(--color-banner);
+  }
+  .manset-yedek span { font:var(--display-weight) clamp(12px,3cqi,16px)/1.25 var(--font-display); }
+  .manset-yedek b { display:inline-block; background:#c80036; color:white; padding:2px 6px; border-radius:5px; }
+  .sade-art .manset-yedek h3 { margin-block:auto; color:inherit; font-size:clamp(15px,4.9cqi,30px); line-height:1.17; text-wrap:balance; }
+  .manset-metin { padding:13px 13px 8px; }
     .manset-alt { padding:10px; }
     [data-gecis] { gap:3px; }
-    [data-gecis] button { width:34px; }
+    [data-gecis] button { width:100%; }
     .portal-araclar .sade-cat { padding:10px; grid-template-columns:1fr; }
     .portal-araclar .sade-cat__ico { display:none; }
     .portal-araclar .sade-cat h3,.portal-araclar .sade-cat__count { grid-column:1; }
@@ -903,6 +956,15 @@ const jsonLd = [
 
 <script>
   import '../scripts/anasayfa-arama';
+  import { ad, sayfaSirasi } from '../lib/sayfa-sirasi';
+  sayfaSirasi().then(sira => {
+    if (sira.size < 8) return;
+    const urls = [...sira.keys()].slice(0,8);
+    document.querySelectorAll<HTMLAnchorElement>('.sade-chips a:not(.tum-sayfalar)').forEach((a,i) => {
+      a.href = urls[i];
+      a.textContent = ad(urls[i]);
+    });
+  }).catch(() => { /* Sunucuda oluşturulan sekiz kısayol korunur. */ });
   import '../scripts/duyuru-guncelle';
   import '../scripts/canli-sayac-satir';
 
