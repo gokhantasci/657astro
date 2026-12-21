@@ -1,3 +1,4 @@
+import { farkPaydasi } from './maas-donemi';
 // Memur maaşı hesabı. Canlıdaki assets/js/memur-maas-2025.js → yenimaashesapla() fonksiyonunun DOM'dan
 // arındırılmış ilk aktarımı temel alır. 2026 düzeltmeleri docs/maas-saglama.md'de kayıtlıdır.
 // Bilinçli farklar:
@@ -115,8 +116,9 @@ export function memurMaas(g: MaasGirdi, kat: MaasKatsayilari, p: MaasParametrele
   if(g.gelirVergisiOrani!==undefined&&![15,20,27,35,40].includes(g.gelirVergisiOrani))throw new Error('Gelir vergisi oranı geçersiz.');
   const besOran=g.besOran??p.bes_oran;
   if(!Number.isFinite(besOran)||besOran<0||besOran>100)throw new Error('BES oranını 0–100 arasında girin.');
-  const oran14 = g.kip === 'fark14' ? 14 / 30 : 1;
-  const aylik = (g.kip === 'fark14' ? kat.aylik / 30 * 14 : kat.aylik), tabanK = (g.kip === 'fark14' ? kat.taban / 30 * 14 : kat.taban), yanK = (g.kip === 'fark14' ? kat.yanOdeme / 30 * 14 : kat.yanOdeme);
+  const gun = farkPaydasi(g.ay);
+  const oran14 = g.kip === 'fark14' ? 14 / gun : 1;
+  const aylik = (g.kip === 'fark14' ? kat.aylik / gun * 14 : kat.aylik), tabanK = (g.kip === 'fark14' ? kat.taban / gun * 14 : kat.taban), yanK = (g.kip === 'fark14' ? kat.yanOdeme / gun * 14 : kat.yanOdeme);
   const istisna=g.kip==='fark14'?{gelir:0,damga:0}:kat.vergi?vergiIstisnasi(g.ay??7,kat.vergi):{gelir:kat.gelirVergisiIstisna,damga:kat.damgaVergisiIstisna};
   // DV istisnası önce kuruşa yuvarlanmaz: (vergiye tabi tutar - asgari brüt) × binde 7,59.
   const dvHamIstisna=kat.vergi && g.kip==='maas'?kat.vergi.asgariBrut*p.damga_vergisi_oran_binde/1000:istisna.damga;

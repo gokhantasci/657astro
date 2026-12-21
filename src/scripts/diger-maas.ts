@@ -1,3 +1,6 @@
+import {farkDonemi,farkPaydasi,odemeDonemi} from '../lib/maas-donemi';
+import {vergiSenaryosu} from '../lib/maas-tahmini';
+import {sozlesmeliUcretiDonemeTasi} from '../lib/sozlesmeli-tarife';
 import {aracSonucu,otomatikHesapla} from './arac-kullanim';
 import { sozlesmeliMaas, sozlesmeliOncekiMatrah, emekliMaas, type SozlesmeliGirdi, type DigerParametreler } from '../lib/diger-maas';
 import {sozlesmeliTarife,sozlesmeliUcretTavani,type SozlesmeliUnvan} from '../lib/sozlesmeli-tarife';
@@ -8,7 +11,7 @@ import {tahminKatsayilari,tahminVergiGirdisi} from '../lib/maas-tahmini';
 import {yuvarla} from '../lib/vergi';
 const form=document.querySelector<HTMLFormElement>('#diger-maas-form');
 if(form){
- const d=JSON.parse(document.querySelector('#diger-maas-veri')!.textContent!) as {tur:string;k:MaasKatsayilari;parametreler:DigerParametreler;dereceler:DereceSatiri[];unvanlar:(SozlesmeliUnvan&{adalet?:boolean;varsayilanVaryant?:string})[];kaynakAylik:number;ayKatsayilari:{ay:number;k:MaasKatsayilari}[];donemler:{id:string;k:MaasKatsayilari;aylar:{value:number;label:string}[]}[]};
+ const d=JSON.parse(document.querySelector('#diger-maas-veri')!.textContent!) as {tur:string;tahminId:string;k:MaasKatsayilari;parametreler:DigerParametreler;dereceler:DereceSatiri[];unvanlar:(SozlesmeliUnvan&{adalet?:boolean;varsayilanVaryant?:string})[];kaynakAylik:number;ayKatsayilari:{ay:number;k:MaasKatsayilari}[];donemler:{id:string;k:MaasKatsayilari;aylar:{value:number;label:string}[]}[]};
  const field=(s:string)=>form.elements.namedItem(s) as HTMLInputElement|HTMLSelectElement;
  const val=(s:string)=>field(s).value;
  const num=(s:string)=>sayiOku(val(s));
@@ -46,6 +49,14 @@ if(form){
  function hesapla(){
   try{
    const donem=d.donemler.find(x=>x.id===val('butceDonemi'))!;d.k=donem.k;
+   if(d.tur==='sozlesmeli'){
+    const tahmin=donem.id===d.tahminId;
+    out('tahmin').hidden=!tahmin;
+    out('net-etiket').textContent=tahmin?'Tahmini net aylık maaş':'Net aylık maaş';
+    out('fark').hidden=true;
+    out('gvist').textContent='—';
+    if(tahmin)d.k=vergiSenaryosu(donem.k,Number(donem.id.slice(0,4)),(field('asgariSenaryo')?.value??''));
+   }
    out('katsayi').textContent=katsayi(d.k.aylik);
    if(d.tur==='sozlesmeli'){
     const ay=field('ay') as HTMLSelectElement;
@@ -60,14 +71,30 @@ if(form){
    const r=sg?sozlesmeliMaas(sg,d.k,d.parametreler):emekliMaas(eg!,d.k,d.parametreler,d.dereceler);
    if(!Number.isFinite(r.net))throw new Error('Bilgileri kontrol edin.');
    out('hata').hidden=true;out('net').textContent=tl(r.net);out('gelir').textContent=tl(r.gelir);
-   if('kesinti'in r)out('kesinti').textContent=tl(r.kesinti);
+   if('kesinti'in r){
+    out('kesinti').textContent=tl(r.kesinti);
+    out('gvist').textContent=tl(r.gvKullanilanIstisna);
+    if(sg && val('kip')==='maas+fark14'){
+     const eski=d.donemler.filter(x=>x.id<donem.id).sort((a,b)=>b.id.localeCompare(a.id))[0];
+     const not=out('fark');
+     not.hidden=false;
+     if(!eski || ![1,7].includes(sg.ay!))not.textContent='14 günlük fark için eski ve yeni katsayısı bulunan ocak veya temmuz dönemini seçin.';
+     else{
+      const onceki=sozlesmeliUcretiDonemeTasi(sg.ucret,d.k.aylik,eski.k.aylik);
+      // Farkın brüt tahminine tek seferlik toplu sözleşme ikramiyesi girmez.
+      const gelir=(ucret:number,k:MaasKatsayilari)=>sozlesmeliMaas({...sg,ucret,sendika:false},k,d.parametreler).gelir;
+      const fark=yuvarla((gelir(sg.ucret,d.k)-gelir(onceki,eski.k))*14/farkPaydasi(sg.ay));
+      not.textContent=`Tahmini brüt 14 günlük fark ${tl(fark)} (14/${farkPaydasi(sg.ay)}). Peşin ödemede sözleşme ücretinin katsayıyla orantılı değiştiği varsayılır. Net maaşa eklenmedi.`;
+     }
+    }
+   }
    else{
     out('baglama').textContent=`%${(r.baglama*100).toLocaleString('tr-TR',{maximumFractionDigits:2})}`;out('ekGosterge').textContent=`${r.ekGosterge} · %${r.ozelHizmetOrani}`;
     for(const s of ['ikramiye','ikramiyeAylik','ikramiyeTaban','ikramiyeKidem','yolluk'] as const)out(s).textContent=tl(r[s]);
    }
    out('satirlar').replaceChildren(...r.satirlar.map(s=>{const tr=document.createElement('tr');for(const [i,v]of[s.ad,s.oran||'—',tl(s.tutar)].entries()){const td=document.createElement(i===0?'th':'td');if(i===0)td.setAttribute('scope','row');else td.className='num';td.textContent=v;tr.append(td);}return tr;}));
    maasTahmininiGuncelle(t=>{
-    const kt=tahminKatsayilari(d.k,t);
+    const kt=vergiSenaryosu(tahminKatsayilari(d.k,t),t.hedefYil,sg && donem.id===d.tahminId ? (field('asgariSenaryo')?.value??'') : '');
     if(sg)return {net:sozlesmeliMaas({...tahminVergiGirdisi(sg,t,d.k.vergi!.yil),istisnaBaslangicAyi:t.hedefYil!==d.k.vergi!.yil?1:sg.istisnaBaslangicAyi,ucret:yuvarla(sg.ucret*kt.aylik/d.k.aylik)},kt,d.parametreler).net,not:'Sözleşme ücreti katsayı artışıyla aynı oranda artırılmıştır.'};
     const n=emekliMaas(eg!,kt,d.parametreler,d.dereceler);return {net:n.net,ikramiye:n.ikramiye};
    });
@@ -81,9 +108,39 @@ if(form){
  // Yalnız tanımlı seçenekler kabul edilir; URL'den ücret veya sonuç alınmaz.
  const q=new URLSearchParams(location.search);
  const sec=(id:string)=>{const s=field(id);if(s instanceof HTMLSelectElement&&Array.from(s.options).some(o=>o.value===q.get(id)))s.value=q.get(id)!;};
+ function donemSec(){
+  if(d.tur!=='sozlesmeli')return;
+  if(['butceDonemi','kip','ay'].some(k=>q.has(k)))return;
+  const hedef=farkDonemi();
+  const secim=hedef && d.donemler.some(x=>x.id===hedef.baslangic) ? hedef : odemeDonemi();
+  const donem=d.donemler.find(x=>x.id===secim.baslangic);
+  if(!donem || !donem.aylar.some(x=>x.value===secim.ay))return;
+  field('butceDonemi').value=donem.id;
+  const ay=field('ay') as HTMLSelectElement;
+  ay.replaceChildren(...donem.aylar.map(x=>new Option(x.label,String(x.value))));
+  ay.value=String(secim.ay);
+  field('kip').value=secim===hedef?'maas+fark14':'maas';
+ }
+ donemSec();
  sec('butceDonemi');sec('unvan');
- if(d.tur==='sozlesmeli'){varyantlariYenile();sec('varyant');sec('ay');}
+ if(d.tur==='sozlesmeli'){
+  varyantlariYenile();sec('varyant');sec('kip');
+  const donem=d.donemler.find(x=>x.id===val('butceDonemi'))!;
+  if(q.has('ay')){
+   (field('ay') as HTMLSelectElement).replaceChildren(...donem.aylar.map(x=>new Option(x.label,String(x.value))));
+   sec('ay');
+  }
+  field('ay').addEventListener('input',()=>{
+   if(![1,7].includes(num('ay')))field('kip').value='maas';
+  });
+  field('butceDonemi').addEventListener('input',()=>{
+   if(val('butceDonemi').endsWith('-01-01')){
+    for(const id of ['oncekiMatrah','kullanilanGv','kullanilanDv'])field(id).value='0';
+    field('sozlesmeAyi').value='1';
+   }
+  });
+ }
  else {emekliKosullariYenile();for(const id of ['unvanKosulu','kadroDerece','derece','mezuniyet'])sec(id);}
- form.addEventListener('input',hesapla);form.addEventListener('submit',e=>{e.preventDefault();hesapla();});out('sifirla').addEventListener('click',()=>{form.reset();if(d.tur==='sozlesmeli')varyantlariYenile();else emekliKosullariYenile();hesapla();});
+ form.addEventListener('input',hesapla);form.addEventListener('submit',e=>{e.preventDefault();hesapla();});out('sifirla').addEventListener('click',()=>{form.reset();donemSec();if(d.tur==='sozlesmeli')varyantlariYenile();else emekliKosullariYenile();hesapla();});
  otomatikHesapla(form,hesapla);
 }
