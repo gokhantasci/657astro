@@ -12,10 +12,10 @@ const sinavKayitlari = oku('src/data/gys-sinav-kayitlari.json');
 const kaynakSicili = oku('src/data/gys-kaynak-sicili.json');
 const havuz = oku('public/dosyalar/gys-sorular-havuz.json');
 
-test('fnd_36464788: tüm 458 aktif 6284 yönetmelik sorusu ayrı yönetmelik normu ve PDF sayfasına bağlıdır', () => {
+test('fnd_36464788: 6284 yönetmeliklerinde 419 etkin ve 39 pasif klonun kaynak bağı korunur', () => {
   const gruplar = [
     ['eh-adl-6284-uygulama-ckkstd40', '6284-uygulama-yon', 159],
-    ['eh-adl-6284tt-det', '6284-teknik-takip-yon', 119],
+    ['eh-adl-6284tt-det', '6284-teknik-takip-yon', 80],
     ['eh-adl-sonim-ckkstd40', '6284-sonim-yon', 180],
   ];
   let toplam = 0;
@@ -24,8 +24,18 @@ test('fnd_36464788: tüm 458 aktif 6284 yönetmelik sorusu ayrı yönetmelik nor
     const kaynakMaddeleri = new Set(mevzuat.maddeler.filter((m) => m.fikralar.length).map((m) => m.no));
     const aktifler = magdur.filter((q) => !q.pasif && q.id.startsWith(onek));
     assert.equal(aktifler.length, beklenenAdet, onek);
-    toplam += aktifler.length;
-    for (const q of aktifler) {
+    const klonlar = magdur.filter((q) => q.id.startsWith(onek) && q.pasifNeden === 'tekrar-eden-ayrim-klonu-k1114');
+    assert.equal(klonlar.length, onek === 'eh-adl-6284tt-det' ? 39 : 0);
+    const yayinda = new Set(havuz.map((q) => q.id));
+    for (const q of aktifler) assert.ok(yayinda.has(q.id), q.id);
+    for (const q of klonlar) {
+      const asil = aktifler.find((a) => a.id === q.tekrarAsliId);
+      assert.ok(q.pasif && !yayinda.has(q.id) && asil, q.id);
+      assert.deepEqual(q.dogru, asil.dogru, q.id);
+      assert.deepEqual(q.maddeler, asil.maddeler, q.id);
+    }
+    toplam += aktifler.length + klonlar.length;
+    for (const q of [...aktifler, ...klonlar]) {
       assert.doesNotMatch(q.mevzuatUrl || '', /MevzuatNo=6284&MevzuatTur=1/, q.id);
       assert.doesNotMatch(q.kaynak || '', /MevzuatNo=6284&MevzuatTur=1/, q.id);
       assert.match(q.mevzuatUrl || '', /^https:\/\/magdur\.adalet\.gov\.tr\/.*#page=\d+$/, q.id);
@@ -36,6 +46,19 @@ test('fnd_36464788: tüm 458 aktif 6284 yönetmelik sorusu ayrı yönetmelik nor
     }
   }
   assert.equal(toplam, 458);
+
+  for (const [onek, numaralar] of [
+    ['eh-adl-6284-uygulama-ckkstd40', [1, 2, 3]],
+    ['eh-adl-sonim-ckkstd40', [3, 4]],
+    ['eh-adl-6284tt-det', [1, 3, 7, 8, 9]],
+  ]) {
+    for (const no of numaralar) {
+      const id = onek + '-' + String(no).padStart(4, '0');
+      const etkin = havuz.find((q) => q.id === id);
+      assert.ok(etkin && !etkin.pasif, id);
+      assert.deepEqual(etkin.dogru, magdur.find((q) => q.id === id).dogru, id);
+    }
+  }
 
   // Dot'un 10 referans kaydı ve özel m. 20/3 teknik takip anahtarı korunur
   const m20 = magdur.find((q) => q.id === 'eh-adl-6284tt-det-0001');
@@ -117,7 +140,21 @@ test('fnd_c236e904: PGM ağacında p15-uds-sc/ped-001 yalnız Ek-2 F/G/H yaprakl
       if (v && typeof v === 'object') walk(v, cur);
     }
   }
-  walk(agac.kok);
+  // İcra artık bağımsız bir kurum. PGM kontrollerini yalnız bu dalda yürüt.
+  const pgm = agac.kok.cocuklar.filter((n) => n.id === 'adalet-bakanligi');
+  assert.equal(pgm.length, 1);
+  assert.deepEqual(pgm[0].cocuklar.map((n) => n.id).sort(), ['adalet-pgm-gys', 'adalet-pgm-uds']);
+  walk(pgm[0], [agac.kok.id]);
+  function* altDugumler(dugum) {
+    yield dugum;
+    for (const alt of dugum.cocuklar ?? []) yield* altDugumler(alt);
+  }
+  for (const kurum of agac.kok.cocuklar) {
+    if (kurum === pgm[0]) continue;
+    for (const dugum of altDugumler(kurum)) {
+      assert.ok(!dugum.soruKimlikleri?.some((id) => /^p15-uds-(?:sc|ped)-001$/.test(id)), dugum.id);
+    }
+  }
 
   // p15-uds-sc-001 ve p15-uds-ped-001 yalnız 3 ÜDS unvanında (F/G/H) bulunur (3 unvan × 2 ID = 6 eşleşme)
   assert.equal(p15Nodes.length, 6);
@@ -135,7 +172,20 @@ test('fnd_c236e904: PGM ağacında p15-uds-sc/ped-001 yalnız Ek-2 F/G/H yaprakl
   ].includes(q.bolum));
   const udsGenel = unlinked.filter((q) => q.bolum.startsWith('uds:'));
   assert.equal(icra.length + aileCocuk.length + ilanDisiMevzuat.length + udsGenel.length, unlinked.length);
-  assert.equal(icra.length, 1413);
+  // K-1112: Eski 1.413 sorudan biri ortak 492 havuzundaki sorunun tekrarı.
+  const kopya = oku('src/data/gys-sorular-ozgun-mevzuat-a-02.json').find((q) => q.id === 'gece-a-492-006');
+  const asil = havuz.find((q) => q.id === 'oz-b12-492-harclar-003');
+  assert.ok(kopya?.pasif && kopya.pasifNeden === 'tekrar-eden-kok-k1112' && asil && !asil.pasif);
+  assert.ok(!havuz.some((q) => q.id === kopya.id));
+  const sade = (s) => s.replace(/[^\p{L}\d]/gu, '');
+  assert.equal(sade(kopya.soru), sade(asil.soru));
+  assert.deepEqual(kopya.dogru, asil.dogru);
+  assert.equal(icra.length, 1412);
+  assert.equal(havuz.filter((q) => !q.pasif && q.bolum.startsWith('icra:')).length, icra.length);
+  const icraKurumu = agac.kok.cocuklar.find((n) => n.id === 'adalet-iidb-icra');
+  assert.ok(icraKurumu);
+  const icraBolumleri = new Set([...altDugumler(icraKurumu)].flatMap((n) => n.bolumler ?? []));
+  for (const bolum of new Set(icra.map((q) => q.bolum))) assert.ok(icraBolumleri.has(bolum), bolum);
 });
 
 test('fnd_2000c0a4: SGK 23 Ocak 2027 GYS profilleri pasif hazırlıkta, takvim/kota doğru ve aktivasyon kapılıdır', () => {
