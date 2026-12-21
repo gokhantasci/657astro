@@ -920,7 +920,7 @@
       "Şirketlerin iflas etmesi halinde resmi kayıt adresleri kendiliğinden meçhul adres sayılır ve ilan yoluna gidilir.",
       "Tüzel kişilere ait tebligatlarda kapıya asma işlemi sadece şirket genel müdürünün şahsi konut kapısına yapılabilir."
     ],
-    "aciklama": "İlgili madde: Madde 35 fıkra 4.\nHükmün özü: Tüzel kişilerin resmi sicil ve kayıtlarda yer alan kurumsal adreslerinin mutlak bağlayıcılığı ilkesi uyarınca, gerçek kişilerde aranan 'daha önce usulüne uygun tebligat yapılmış olma' ön şartını tüzel kişiler için devredışı bırakan emredici kuraldır.\nNeden doğru: Kanunun 35. maddesinin dördüncü fıkrasında açık ve net olarak; 'Daha önce tebligat yapılmamış olsa bile, tüzel kişiler bakımından resmî kayıtlardaki adresleri esas alınır ve bu madde hükümleri uygulanır.' kuralı emredilmiştir. Bu durum kurumsal muhatapların resmi adreslerini güncel tutma zorunluluğunun net bir sonucudur.\nNerede karışır: Bir şirkete 35. maddeye göre (eski adrese asma usulüyle) tebligat yapılabilmesi için, o şirkete dava sürecinde daha önce mutlaka en az bir kez 'usulüne uygun elden tebligat' yapılmış olması gerektiği ezberi gerçek kişilerle karıştırılmaktadır.\nAklında kalsın: Gerçek kişiye 35 uygulamak için geçmişte 'en az 1 kez başarılı tebliğ' şarttır; ancak muhatap şirket/tüzel kişiyse geçmişe bakılmaz, resmi kayıttaki adrese ilk evrak gelse ve şirket taşınmış olsa bile doğrudan kapıya asılır ve tebliğ kesinleşir.",
+    "aciklama": "7201 sayılı Tebligat Kanunu m.35/4 uyarınca, 'Daha önce tebligat yapılmamış olsa bile, tüzel kişiler bakımından resmî kayıtlardaki adresleri esas alınır ve bu madde hükümleri uygulanır.' Bu hüküm, gerçek kişiler için aranan 'daha önce usulüne uygun tebligat yapılmış olma' ön şartını tüzel kişiler bakımından kaldırmaktadır. Bununla birlikte m.35/4, 7201 m.7/a kapsamındaki zorunlu elektronik tebligat uygulamasını veya fiilî fizikî teslim imkânını ortadan kaldıran mutlak bir ilk işlem emri değildir; yalnızca m.35 şartları oluştuğunda tüzel kişinin resmî kayıt adresine önceki tebligat aranmadan m.35 usulünün uygulanabileceğini düzenler.",
     "guven": 97,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/7201.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
@@ -1286,17 +1286,20 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "mevzuatAlinti": "Madde 59 – Kanunun 1 İnci maddesinde yazılı mercilerden çıkarılacak tebliğ evrakı, tebliğ mazbatalı kapalı bir zarf içinde gönderilir. (Değişik: 19/3/2003-4829/16 md.) Davetiye, basit usulü muhakeme davetiyesi, yemin davetiyesi bu zarfın içine konmadan da gönderilebilir.",
-    "soru": "7201 sayılı Tebligat Kanunu’nun 59 ncu maddesinde yer alan 'Kanunun 1 inci maddesinde yazılı mercilerden çıkarılacak tebliğ evrakı, tebliğ mazbatalı kapalı bir zarf içinde gönderilir' genel kuralının, aynı maddede açıkça düzenlenen 'zarfa konulma muafiyeti (istisnaları)' arasında aşağıdakilerden hangisi __yer almaz?__",
+    "soru": "7201 sayılı Tebligat Kanunu’nun 59 uncu maddesine göre, aşağıdakilerden hangisi tebliğ mazbatalı kapalı zarf içine konulmadan da gönderilebilen evrak arasında __yer alır?__",
     "dogru": [
-      "Dava dilekçesinin bizzat kendisi ve eki olan bilirkişi raporları"
+      "Davetiye",
+      "Basit usulü muhakeme davetiyesi",
+      "Yemin davetiyesi"
     ],
     "yanlis": [
-      "Rutin duruşma davetiyeleri",
-      "Basit usulü muhakeme davetiyesi",
-      "Yemin davetiyesi",
-      "Kanunda sayılan davetiye, basit usulü muhakeme davetiyesi ve yemin davetiyelerinin tamamı zarfsız gönderilebilir."
+      "Dava dilekçesi ve ekleri",
+      "Bilirkişi raporu",
+      "Gerekçeli karar",
+      "İcra ödeme emri",
+      "İstinaf veya temyiz ilamı"
     ],
-    "aciklama": "İlgili madde: Madde 59.\nHükmün özü: Tebliğ evraklarının kapalı zarf içinde gönderilmesi ana kuralına karşı, pratiklik ve usul kolaylığı amacıyla getirilen zarfa konulma muafiyetlerinin (istisnai davetiye türlerinin) sınırlı listesidir.\nNeden doğru: Kanunun 59 ncu maddesinin ikinci fıkrasına göre; 'Davetiye, basit usulü muhakeme davetiyesi, yemin davetiyesi bu zarfın içine konmadan da gönderilebilir.' Bu üçü haricinde yer alan dava dilekçeleri ve ekleri (D şıkkı) gizlilik ve bütünlük gereği mutlak surette kapalı zarf içinde gönderilmek zorundadır, muafiyet kapsamında değildir.\nNerede karışır: Mahkemeden çıkan her türlü evrakın, dava dilekçeleri de dahil olmak üzere, arkasına tebliğ mazbatası basılarak zarfsız açık gönderilebileceği yönündeki hatalı kalem alışkanlıkları resmi mevzuatta geçerli değildir.\nAklında kalsın: Tebligat kural olarak kapalı zarfla gider; zarfsız, açık gönderilebilecek istisnalar sadece 3 tanedir: Standart davetiye, basit usul davetiyesi ve yemin davetiyesidir.",
+    "aciklama": "7201 sayılı Tebligat Kanunu m.59/1 uyarınca Kanunun 1 inci maddesinde yazılı mercilerden çıkarılacak tebliğ evrakı kural olarak tebliğ mazbatalı kapalı bir zarf içinde gönderilir. m.59/2 uyarınca ise yalnızca şu üç tür evrak zarfın içine konmadan da gönderilebilir: davetiye, basit usulü muhakeme davetiyesi ve yemin davetiyesi. Buradaki 'gönderilebilir' ifadesi ihtiyarî (seçimlik) bir kolaylıktır; bu üçü dışındaki dava dilekçesi, bilirkişi raporu, gerekçeli karar gibi evrak kapalı zarfla gönderilir.",
     "guven": 87
   },
   {

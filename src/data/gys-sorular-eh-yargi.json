@@ -1662,11 +1662,21 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "2576 m. 3/A",
+    "madde": "2576 m. 3/A, m. 5/1-c, m. 6/a",
     "maddeler": [
       {
         "kanun": "2576",
         "madde": "3/A"
+      },
+      {
+        "kanun": "2576",
+        "madde": "5",
+        "fikra": "1-c"
+      },
+      {
+        "kanun": "2576",
+        "madde": "6",
+        "fikra": "a"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&MevzuatTur=1&MevzuatTertip=5",
@@ -1683,7 +1693,7 @@
       "Yargı çevresindeki idare ve vergi mahkemeleri arasında çıkan yetki uyuşmazlıklarını kesin karara bağlamak",
       "Diğer kanunlarla verilen görevleri yapmak"
     ],
-    "aciklama": "İlgili madde: MADDE 3/A ve MADDE 6.\nHükmün özü: Bölge idare mahkemeleri istinaf başvurularını, görev-yetki uyuşmazlıklarını ve diğer kanunlarla verilen görevleri yapar. Vergi, resim ve harç davaları ise vergi mahkemelerinin görev alanındadır.\nNeden doğru: Doğru seçenek bölge idare mahkemesinin değil, vergi mahkemesinin görev alanını ifade eder.\nNerede karışır: Bölge idare mahkemesi üst derece ve görev-yetki uyuşmazlığı çözüm merciidir; vergi mahkemesi ise mali yükümlülük uyuşmazlıklarında ilk derece mahkemesidir.\nAklında kalsın: Vergi-resim-harç = vergi mahkemesi; istinaf ve görev-yetki uyuşmazlığı = bölge idare mahkemesi.",
+    "aciklama": "2576 sayılı Kanun m.3/A uyarınca bölge idare mahkemeleri istinaf başvurularını inceler, yargı çevresindeki idare ve vergi mahkemeleri arasındaki görev ve yetki uyuşmazlıklarını kesin karara bağlar ve diğer kanunlarla verilen görevleri yapar. Bölge idare mahkemesi görevine girmeyen iki ilk derece dava türü vardır: (1) Genel bütçeye, il özel idarelerine, belediye ve köylere ait vergi, resim ve harçlar ile benzeri malî yükümlerin davaları m.6/a gereği vergi mahkemelerinin görevidir; (2) Tahkim yolu öngörülen imtiyaz şartlaşma ve sözleşmelerinden doğan uyuşmazlıklar hariç, kamu hizmetlerinden birinin yürütülmesi için yapılan idarî sözleşmelerden doğan davalar m.5/1-c gereği idare mahkemelerinin görevidir.",
     "guven": 90,
     "kaynakSorularTxtIds": [
       "37296",
