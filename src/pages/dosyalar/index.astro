@@ -405,6 +405,11 @@ const items = dosyalar.map(parseItem);
     color: var(--color-accent-text);
     text-decoration: underline;
   }
+  @media (min-width: 1100px) {
+    .dos-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 780px) {
     .dos-grid {
       grid-template-columns: 1fr;
