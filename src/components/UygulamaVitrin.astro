@@ -10,7 +10,7 @@ interface VitrinUygulama {
   yazi: string;
   boyut: string;
   vurgu: string;
-  tur: 'hub' | 'dikte' | 'barkod' | 'terfi' | 'yargilama' | 'kesinlesme' | 'ceza';
+  tur: 'hub' | 'dikte' | 'barkod' | 'terfi' | 'yargilama' | 'kesinlesme' | 'ceza' | 'mevzuat' | 'derdest' | 'dolap' | 'jrobot' | 'staj' | 'udf';
 }
 
 interface WebAracVitrin {
@@ -40,15 +40,35 @@ const apps: VitrinUygulama[] = dosyalar.map((d) => {
             ? 'kesinlesme'
             : d.id.includes('ceza')
               ? 'ceza'
-              : 'terfi';
-  const vurgu =
-    tur === 'hub' ? '#1389b8'
-      : tur === 'dikte' ? '#0f7ba6'
-        : tur === 'barkod' ? '#be123c'
-          : tur === 'yargilama' ? '#6d28d9'
-            : tur === 'kesinlesme' ? '#0e7490'
-              : tur === 'ceza' ? '#b45309'
-                : '#1a7f53';
+              : d.id.includes('mevzuat')
+                ? 'mevzuat'
+                : d.id.includes('derdest')
+                  ? 'derdest'
+                  : d.id.includes('dolap')
+                    ? 'dolap'
+                    : d.id.includes('jrobot')
+                      ? 'jrobot'
+                      : d.id.includes('staj')
+                        ? 'staj'
+                        : d.id.includes('udf')
+                          ? 'udf'
+                          : 'terfi';
+  const vurguMap: Record<VitrinUygulama['tur'], string> = {
+    hub: '#1389b8',
+    dikte: '#0f7ba6',
+    barkod: '#be123c',
+    terfi: '#1a7f53',
+    yargilama: '#6d28d9',
+    kesinlesme: '#0e7490',
+    ceza: '#b45309',
+    mevzuat: '#1389b8',
+    derdest: '#0f7ba6',
+    dolap: '#1389b8',
+    jrobot: '#0f7ba6',
+    staj: '#0f766e',
+    udf: '#1e40af',
+  };
+  const vurgu = vurguMap[tur];
   return {
     id: d.id,
     ad,
@@ -153,7 +173,7 @@ const platformlar: WebAracVitrin[] = [
                 <rect x="24" y="58" width="172" height="4" rx="2" fill="var(--vitrin-vurgu)"/>
               </svg>
             )}
-            {(app.tur === 'terfi' || app.tur === 'yargilama' || app.tur === 'kesinlesme' || app.tur === 'ceza') && (
+            {(app.tur !== 'hub' && app.tur !== 'dikte' && app.tur !== 'barkod') && (
               <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="10" y="10" width="200" height="100" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
                 <rect x="26" y="26" width="168" height="16" rx="4" fill="var(--vitrin-vurgu)" fill-opacity="0.22"/>

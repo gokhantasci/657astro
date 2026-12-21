@@ -8,14 +8,47 @@ const parseItem = (d: (typeof dosyalar)[number]) => {
   const m = d.baslik.match(/\(v([\d.]+)\)/);
   const surum = m ? `v${m[1]}` : '';
   const ad = d.baslik.split(':')[0].replace(/\s*\(v[\d.]+\)/, '').trim();
-  const tur = d.id.includes('dikte')
-    ? 'dikte'
-    : d.id.includes('barkod')
-      ? 'barkod'
-      : d.id.includes('yargilama')
-        ? 'yargilama'
-        : 'terfi';
-  const vurgu = tur === 'dikte' ? '#0f7ba6' : tur === 'barkod' ? '#be123c' : tur === 'yargilama' ? '#6d28d9' : '#1a7f53';
+  const tur = d.id.includes('baslat')
+    ? 'hub'
+    : d.id.includes('dikte')
+      ? 'dikte'
+      : d.id.includes('barkod')
+        ? 'barkod'
+        : d.id.includes('terfi')
+          ? 'terfi'
+          : d.id.includes('yargilama')
+            ? 'yargilama'
+            : d.id.includes('kesinlesme')
+              ? 'kesinlesme'
+              : d.id.includes('ceza')
+                ? 'ceza'
+                : d.id.includes('mevzuat')
+                  ? 'mevzuat'
+                  : d.id.includes('derdest')
+                    ? 'derdest'
+                    : d.id.includes('dolap')
+                      ? 'dolap'
+                      : d.id.includes('jrobot')
+                        ? 'jrobot'
+                        : d.id.includes('staj')
+                          ? 'staj'
+                          : 'udf';
+  const vurguMap: Record<string, string> = {
+    hub: '#1389b8',
+    dikte: '#0f7ba6',
+    barkod: '#be123c',
+    terfi: '#1a7f53',
+    yargilama: '#6d28d9',
+    kesinlesme: '#0e7490',
+    ceza: '#b45309',
+    mevzuat: '#1389b8',
+    derdest: '#0f7ba6',
+    dolap: '#1389b8',
+    jrobot: '#0f7ba6',
+    staj: '#0f766e',
+    udf: '#1e40af',
+  };
+  const vurgu = vurguMap[tur] ?? '#1389b8';
   return { ...d, ad, surum, tur, vurgu, boyutMetin: fmtMib(d.boyut) };
 };
 
@@ -24,7 +57,7 @@ const items = dosyalar.map(parseItem);
 
 <Layout
   title="Dosyalar ve Windows uygulamaları | 657.com.tr"
-  description="657.com.tr güncel Windows uygulamalarını indirin: Dikte 657, Barkod 657, Terfi Cetveli Sihirbazı ve Yargılama Gideri. SHA-256 doğrulama ve tarayıcı karşılıkları."
+  description="657.com.tr güncel Windows uygulamalarını indirin: 657 Başlat, Dikte 657, Barkod 657, Terfi Cetveli, Yargılama Gideri, Kesinleşme, Ceza Hesap, Mevzuat, Derdest, Dolap, jRobot, Staj Defteri Oluşturma ve UDF Belge Stüdyosu."
   path="/dosyalar/"
 >
   <section class="dos-hero">
@@ -40,7 +73,7 @@ const items = dosyalar.map(parseItem);
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="dosSearchInput" type="search" placeholder="Uygulama veya dosya ara: dikte, barkod, terfi, yargılama…" autocomplete="off" />
+          <input id="dosSearchInput" type="search" placeholder="Uygulama veya dosya ara: staj, udf, dikte, barkod, terfi, yargılama…" autocomplete="off" />
         </label>
         <span id="dosSearchCount" class="dos-search-count">{items.length} uygulama</span>
       </div>
@@ -53,10 +86,19 @@ const items = dosyalar.map(parseItem);
         <article class="dos-card" data-dos-card data-arama={`${d.ad} ${d.baslik} ${d.aciklama} ${d.dosya}`.toLocaleLowerCase('tr-TR')} style={`--dos-vurgu: ${d.vurgu}`}>
           <div class="dos-card__top">
             <div class="dos-card__icon" aria-hidden="true">
+              {d.tur === 'hub' && <span>⊞</span>}
               {d.tur === 'dikte' && <span>🎙</span>}
               {d.tur === 'barkod' && <span>║▌</span>}
               {d.tur === 'terfi' && <span>▦</span>}
               {d.tur === 'yargilama' && <span>₺</span>}
+              {d.tur === 'kesinlesme' && <span>◷</span>}
+              {d.tur === 'ceza' && <span>§</span>}
+              {d.tur === 'mevzuat' && <span>¶</span>}
+              {d.tur === 'derdest' && <span>≡</span>}
+              {d.tur === 'dolap' && <span>▣</span>}
+              {d.tur === 'jrobot' && <span>◈</span>}
+              {d.tur === 'staj' && <span>▤</span>}
+              {d.tur === 'udf' && <span>◫</span>}
             </div>
             <div class="dos-card__meta">
               {d.surum && <span class="dos-pill">{d.surum}</span>}

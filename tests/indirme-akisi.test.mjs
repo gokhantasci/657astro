@@ -47,7 +47,7 @@ const packet = (body = transfer, options = {}) => new Response(body, {
   headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(transfer.byteLength), ...options.headers },
 });
 
-test('11 uygulama, çıplak dosya URL’si ve Başlat manifesti aynı kanonik kimlikleri kullanır', async (t) => {
+test('13 uygulama, çıplak dosya URL’si ve Başlat manifesti aynı kanonik kimlikleri kullanır', async (t) => {
   relayStub(t, (_request, options) => {
     if (options) assert.equal(options.cf.resolveOverride, 'kaynak.657.com.tr');
     return packet();
@@ -56,7 +56,7 @@ test('11 uygulama, çıplak dosya URL’si ve Başlat manifesti aynı kanonik ki
   const routes = json('cloudflare/urun-indirmeleri.wrangler.json');
   assert.deepEqual(routes, urunIndirmeWorkerAyari());
   assert.equal(routes.routes.length, apps.length);
-  assert.equal(apps.length, 11);
+  assert.equal(apps.length, 13);
   const byId = new Map(manifest.apps.map((a) => [a.id, a]));
   for (const a of apps) {
     const asset = new URL(a.indirme);
@@ -85,7 +85,7 @@ test('11 uygulama, çıplak dosya URL’si ve Başlat manifesti aynı kanonik ki
       assert.equal(manifest.hubSha256, a.sha256);
     }
   }
-  assert.equal(tickets.length, 22);
+  assert.equal(tickets.length, 26);
   assert.equal(new Set(tickets.map((event) => event.makbuz)).size, tickets.length);
 });
 
