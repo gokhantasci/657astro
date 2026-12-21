@@ -1,4 +1,4 @@
-import { aciklamaMetni } from './gys-aciklama';
+import { aciklamaMetni, gorunenYanlisGerekceleri } from './gys-aciklama';
 import { karistir, soruyuHazirla, type GysSoru, type HazirSoru } from './gys-motor';
 import { soruMetniHtml } from './gys-soru-bicim';
 import { maddeMetniBicimle } from './mevzuat-bicim';
@@ -583,7 +583,8 @@ export function resmiTestKitapcigiHtml(sorular: HazirSoru[], a: ResmiKitapcikAya
   const gerekceler = sorular
     .map((item, i) => {
       const dayanak = (item.soru.madde || item.soru.kaynak || '').replace(/https?:\/\/\S+/gi, '').replace(/\s{2,}/g, ' ').trim();
-      return `<p><b>${i + 1}. ${item.dogruHarfler.join(',')}</b>${dayanak ? ` (${esc(dayanak)})` : ''} ${esc(aciklamaMetni(item.soru.aciklama || '', item.dogruHarf))}</p>`;
+      const yanlislar = gorunenYanlisGerekceleri(item).map(({ harf, metin }) => harf + ") " + metin).join(" ");
+      return `<p><b>${i + 1}. ${item.dogruHarfler.join(',')}</b>${dayanak ? ` (${esc(dayanak)})` : ''} ${esc(aciklamaMetni(item.soru.aciklama || '', item.dogruHarf))}${yanlislar ? ' <b>Diğer şıklar neden yanlış?</b> ' + esc(yanlislar) : ''}</p>`;
     })
     .join('');
   return `<!DOCTYPE html>
@@ -930,7 +931,8 @@ export function denemeKitapcigiHtml(girdi: HazirSoru[], a: DenemeKitapcikAyar): 
   const aciklamalar = sorular
     .map((item, i) => {
       const dayanak = (item.soru.madde || '').replace(/https?:\/\/\S+/gi, '').replace(/\s{2,}/g, ' ').trim();
-      return `<p><b>${i + 1}. ${item.dogruHarfler.join(',')}</b>${dayanak ? ` (${esc(dayanak)})` : ''} ${esc(aciklamaMetni(item.soru.aciklama || '', item.dogruHarf))}</p>`;
+      const yanlislar = gorunenYanlisGerekceleri(item).map(({ harf, metin }) => harf + ") " + metin).join(" ");
+      return `<p><b>${i + 1}. ${item.dogruHarfler.join(',')}</b>${dayanak ? ` (${esc(dayanak)})` : ''} ${esc(aciklamaMetni(item.soru.aciklama || '', item.dogruHarf))}${yanlislar ? ' <b>Diğer şıklar neden yanlış?</b> ' + esc(yanlislar) : ''}</p>`;
     })
     .join('');
   const ust = (a.yol || a.baslik).replaceAll(' · ', ', ').toLocaleUpperCase('tr-TR');
