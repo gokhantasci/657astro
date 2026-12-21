@@ -1300,5 +1300,377 @@
     "id": "etiket-olusturucu",
     "baslik": "Etiket tasarım stüdyosu",
     "yol": "/etiket/"
+  },
+  {
+    "anahtar": "memur-olum-yardimi",
+    "id": "memur-olum-yardimi",
+    "baslik": "Memur ölüm yardımı",
+    "yol": "/memur-olum-yardimi-hesaplama/"
+  },
+  {
+    "anahtar": "bedelli-askerlik-ucreti",
+    "id": "bedelli-askerlik-ucreti",
+    "baslik": "Bedelli askerlik ücreti",
+    "yol": "/bedelli-askerlik-ucreti-hesaplama/"
+  },
+  {
+    "anahtar": "yabanci-dil-tazminati",
+    "id": "yabanci-dil-tazminati",
+    "baslik": "Yabancı dil tazminatı",
+    "yol": "/yabanci-dil-tazminati-hesaplama/"
+  },
+  {
+    "anahtar": "disiplin-cezasi-kesintisi",
+    "id": "disiplin-cezasi-kesintisi",
+    "baslik": "Disiplin cezası kesintisi",
+    "yol": "/disiplin-cezasi-kesintisi-hesaplama/"
+  },
+  {
+    "anahtar": "sendika-aidati-ikramiye",
+    "id": "sendika-aidati-ikramiye",
+    "baslik": "Sendika aidatı ve ikramiye",
+    "yol": "/sendika-aidati-ve-toplu-sozlesme-ikramiyesi-hesaplama/"
+  },
+  {
+    "anahtar": "maas-haczi",
+    "id": "maas-haczi",
+    "baslik": "Maaş haczi",
+    "yol": "/maas-haczi-hesaplama/"
+  },
+  {
+    "anahtar": "dogum-yardimi",
+    "id": "dogum-yardimi",
+    "baslik": "Doğum yardımı",
+    "yol": "/dogum-yardimi-hesaplama/"
+  },
+  {
+    "anahtar": "dogum-izni",
+    "id": "dogum-izni",
+    "baslik": "Doğum ve süt izni",
+    "yol": "/dogum-izni-hesaplama/"
+  },
+  {
+    "anahtar": "mazeret-izni",
+    "id": "mazeret-izni",
+    "baslik": "Mazeret izni",
+    "yol": "/mazeret-izni-hesaplama/"
+  },
+  {
+    "anahtar": "hastalik-izni",
+    "id": "hastalik-izni",
+    "baslik": "Hastalık izni (rapor)",
+    "yol": "/hastalik-izni-hesaplama/"
+  },
+  {
+    "anahtar": "memur-rapor-kesintisi",
+    "id": "memur-rapor-kesintisi",
+    "baslik": "Memur rapor kesintisi",
+    "yol": "/memur-rapor-kesintisi-hesaplama/"
+  },
+  {
+    "anahtar": "memur-fazla-calisma",
+    "id": "memur-fazla-calisma",
+    "baslik": "Memur fazla çalışma ücreti",
+    "yol": "/memur-fazla-calisma-ucreti-hesaplama/"
+  },
+  {
+    "anahtar": "vekalet-ayligi",
+    "id": "vekalet-ayligi",
+    "baslik": "Vekâlet aylığı",
+    "yol": "/vekalet-ayligi-hesaplama/"
+  },
+  {
+    "anahtar": "adaylik-asalet-tarihi",
+    "id": "adaylik-asalet-tarihi",
+    "baslik": "Adaylık ve asalet tarihi",
+    "yol": "/adaylik-asalet-tarihi-hesaplama/"
+  },
+  {
+    "anahtar": "yillik-izin-ucreti",
+    "id": "yillik-izin-ucreti",
+    "baslik": "İşçi yıllık izin ücreti",
+    "yol": "/yillik-izin-ucreti-hesaplama/"
+  },
+  {
+    "anahtar": "resmi-tatil-takvimi",
+    "id": "resmi-tatil-takvimi",
+    "baslik": "Resmî tatiller takvimi",
+    "yol": "/resmi-tatil-hesaplama/"
+  },
+  {
+    "anahtar": "yas-hesaplama",
+    "id": "yas-hesaplama",
+    "baslik": "Yaş hesaplama",
+    "yol": "/yas-hesaplama/"
+  },
+  {
+    "anahtar": "egitim-ogretim-odenegi",
+    "id": "egitim-ogretim-odenegi",
+    "baslik": "Eğitim öğretim ödeneği",
+    "yol": "/egitim-ogretim-odenegi-hesaplama/"
+  },
+  {
+    "anahtar": "askerlik-dogum-borclanmasi",
+    "id": "askerlik-dogum-borclanmasi",
+    "baslik": "Askerlik/doğum borçlanması",
+    "yol": "/askerlik-dogum-borclanmasi-hesaplama/"
+  },
+  {
+    "anahtar": "dul-yetim-ayligi",
+    "id": "dul-yetim-ayligi",
+    "baslik": "Dul ve yetim aylığı",
+    "yol": "/dul-yetim-ayligi-hesaplama/"
+  },
+  {
+    "anahtar": "emekli-maasi",
+    "id": "emekli-maasi",
+    "baslik": "SSK / Bağ-Kur emekli maaşı",
+    "yol": "/emekli-maasi-hesaplama/"
+  },
+  {
+    "anahtar": "emeklilik-yasi",
+    "id": "emeklilik-yasi",
+    "baslik": "SSK emeklilik yaşı",
+    "yol": "/emeklilik-yasi-hesaplama/"
+  },
+  {
+    "anahtar": "memur-emeklilik-yasi",
+    "id": "memur-emeklilik-yasi",
+    "baslik": "Memur emeklilik yaşı",
+    "yol": "/memur-emeklilik-yasi-hesaplama/"
+  },
+  {
+    "anahtar": "engel-orani",
+    "id": "engel-orani",
+    "baslik": "Engel oranı (Balthazard)",
+    "yol": "/engel-orani-hesaplama/"
+  },
+  {
+    "anahtar": "engelli-ve-yasli-ayligi",
+    "id": "engelli-ve-yasli-ayligi",
+    "baslik": "Engelli / 65 yaş aylığı",
+    "yol": "/engelli-ve-yasli-ayligi-hesaplama/"
+  },
+  {
+    "anahtar": "evde-bakim-maasi",
+    "id": "evde-bakim-maasi",
+    "baslik": "Evde bakım maaşı",
+    "yol": "/evde-bakim-maasi-hesaplama/"
+  },
+  {
+    "anahtar": "gss-gelir-testi-prim",
+    "id": "gss-gelir-testi-prim",
+    "baslik": "GSS gelir testi / prim",
+    "yol": "/gss-gelir-testi-prim-hesaplama/"
+  },
+  {
+    "anahtar": "kisa-calisma-odenegi",
+    "id": "kisa-calisma-odenegi",
+    "baslik": "Kısa çalışma ödeneği",
+    "yol": "/kisa-calisma-odenegi-hesaplama/"
+  },
+  {
+    "anahtar": "malulluk-ayligi",
+    "id": "malulluk-ayligi",
+    "baslik": "Malullük aylığı",
+    "yol": "/malulluk-ayligi-hesaplama/"
+  },
+  {
+    "anahtar": "rapor-parasi",
+    "id": "rapor-parasi",
+    "baslik": "Rapor parası (SGK)",
+    "yol": "/rapor-parasi-hesaplama/"
+  },
+  {
+    "anahtar": "sehit-yakini-gazi-ayligi",
+    "id": "sehit-yakini-gazi-ayligi",
+    "baslik": "Şehit yakını ve gazi aylığı",
+    "yol": "/sehit-yakini-gazi-ayligi-hesaplama/"
+  },
+  {
+    "anahtar": "yarim-calisma-odenegi",
+    "id": "yarim-calisma-odenegi",
+    "baslik": "Yarım çalışma ödeneği",
+    "yol": "/yarim-calisma-odenegi-hesaplama/"
+  },
+  {
+    "anahtar": "yipranma-payi",
+    "id": "yipranma-payi",
+    "baslik": "Yıpranma payı (FHZ)",
+    "yol": "/yipranma-payi-hesaplama/"
+  },
+  {
+    "anahtar": "arac-muayene-ucreti",
+    "id": "arac-muayene-ucreti",
+    "baslik": "Araç muayene ücreti",
+    "yol": "/arac-muayene-ucreti-hesaplama/"
+  },
+  {
+    "anahtar": "arac-otv",
+    "id": "arac-otv",
+    "baslik": "Araç ÖTV hesaplama",
+    "yol": "/arac-otv-hesaplama/"
+  },
+  {
+    "anahtar": "engelli-tasit-otv",
+    "id": "engelli-tasit-otv",
+    "baslik": "Engelli taşıt ÖTV",
+    "yol": "/engelli-tasit-otv-hesaplama/"
+  },
+  {
+    "anahtar": "motorlu-tasit-vergisi",
+    "id": "motorlu-tasit-vergisi",
+    "baslik": "MTV hesaplama",
+    "yol": "/motorlu-tasit-vergisi-hesaplama/"
+  },
+  {
+    "anahtar": "trafik-cezasi",
+    "id": "trafik-cezasi",
+    "baslik": "Trafik cezası",
+    "yol": "/trafik-cezasi-hesaplama/"
+  },
+  {
+    "anahtar": "pasaport-ehliyet-harci",
+    "id": "pasaport-ehliyet-harci",
+    "baslik": "Pasaport / ehliyet harcı",
+    "yol": "/pasaport-ehliyet-harci-hesaplama/"
+  },
+  {
+    "anahtar": "deger-artis-kazanci-vergisi",
+    "id": "deger-artis-kazanci-vergisi",
+    "baslik": "Değer artış kazancı",
+    "yol": "/deger-artis-kazanci-vergisi-hesaplama/"
+  },
+  {
+    "anahtar": "kira-geliri-vergisi",
+    "id": "kira-geliri-vergisi",
+    "baslik": "Kira geliri vergisi",
+    "yol": "/kira-geliri-vergisi-hesaplama/"
+  },
+  {
+    "anahtar": "kredi-karti-asgari-odeme",
+    "id": "kredi-karti-asgari-odeme",
+    "baslik": "Kredi kartı asgari ödeme",
+    "yol": "/kredi-karti-asgari-odeme-hesaplama/"
+  },
+  {
+    "anahtar": "kredi-karti-taksit-siniri",
+    "id": "kredi-karti-taksit-siniri",
+    "baslik": "Kredi kartı taksit sınırı",
+    "yol": "/kredi-karti-taksit-siniri-hesaplama/"
+  },
+  {
+    "anahtar": "kyk-borcu",
+    "id": "kyk-borcu",
+    "baslik": "KYK borcu hesaplama",
+    "yol": "/kyk-borcu-hesaplama/"
+  },
+  {
+    "anahtar": "yasam-maliyeti",
+    "id": "yasam-maliyeti",
+    "baslik": "Yaşam maliyeti",
+    "yol": "/yasam-maliyeti-hesaplama/"
+  },
+  {
+    "anahtar": "ags-puan",
+    "id": "ags-puan",
+    "baslik": "AGS puan hesaplama",
+    "yol": "/ags-puan-hesaplama/"
+  },
+  {
+    "anahtar": "lgs-net",
+    "id": "lgs-net",
+    "baslik": "LGS net hesaplama",
+    "yol": "/lgs-net-hesaplama/"
+  },
+  {
+    "anahtar": "yks-puan",
+    "id": "yks-puan",
+    "baslik": "YKS puan hesaplama",
+    "yol": "/yks-puan-hesaplama/"
+  },
+  {
+    "anahtar": "ydus-puan",
+    "id": "ydus-puan",
+    "baslik": "YDUS puan hesaplama",
+    "yol": "/ydus-puan-hesaplama/"
+  },
+  {
+    "anahtar": "akademik-tesvik",
+    "id": "akademik-tesvik",
+    "baslik": "Akademik teşvik",
+    "yol": "/akademik-tesvik-hesaplama/"
+  },
+  {
+    "anahtar": "asker-maasi",
+    "id": "asker-maasi",
+    "baslik": "Asker maaşı hesaplama",
+    "yol": "/asker-maasi-hesaplama/"
+  },
+  {
+    "anahtar": "er-harcligi",
+    "id": "er-harcligi",
+    "baslik": "Er harçlığı",
+    "yol": "/er-harcligi-hesaplama/"
+  },
+  {
+    "anahtar": "sozlesmeli-er-maasi",
+    "id": "sozlesmeli-er-maasi",
+    "baslik": "Sözleşmeli er maaşı",
+    "yol": "/sozlesmeli-er-maasi-hesaplama/"
+  },
+  {
+    "anahtar": "ayliksiz-izin-terfi",
+    "id": "ayliksiz-izin-terfi",
+    "baslik": "Aylıksız izin / terfi",
+    "yol": "/ayliksiz-izin-terfi-hesaplama/"
+  },
+  {
+    "anahtar": "nobet-ucreti",
+    "id": "nobet-ucreti",
+    "baslik": "Nöbet ücreti",
+    "yol": "/nobet-ucreti-hesaplama/"
+  },
+  {
+    "anahtar": "ogretmen-hizmet-puani",
+    "id": "ogretmen-hizmet-puani",
+    "baslik": "Öğretmen hizmet puanı",
+    "yol": "/ogretmen-hizmet-puani-hesaplama/"
+  },
+  {
+    "anahtar": "ozel-hizmet-tazminati",
+    "id": "ozel-hizmet-tazminati",
+    "baslik": "Özel hizmet tazminatı",
+    "yol": "/ozel-hizmet-tazminati-hesaplama/"
+  },
+  {
+    "anahtar": "sinav-gorev-ucreti",
+    "id": "sinav-gorev-ucreti",
+    "baslik": "Sınav görev ücreti",
+    "yol": "/sinav-gorev-ucreti-hesaplama/"
+  },
+  {
+    "anahtar": "yurtdisi-gundelik",
+    "id": "yurtdisi-gundelik",
+    "baslik": "Yurt dışı gündeliği",
+    "yol": "/yurtdisi-gundelik-hesaplama/"
+  },
+  {
+    "anahtar": "kurban-bayrami-tatili",
+    "id": "kurban-bayrami-tatili",
+    "baslik": "Kurban Bayramı tatili",
+    "yol": "/kurban-bayrami-tatili-hesaplama/"
+  },
+  {
+    "anahtar": "ramazan-bayrami-tatili",
+    "id": "ramazan-bayrami-tatili",
+    "baslik": "Ramazan Bayramı tatili",
+    "yol": "/ramazan-bayrami-tatili-hesaplama/"
+  },
+  {
+    "anahtar": "yilbasi-tatili",
+    "id": "yilbasi-tatili",
+    "baslik": "Yılbaşı tatili",
+    "yol": "/yilbasi-tatili-hesaplama/"
   }
 ]

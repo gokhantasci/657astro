@@ -1,0 +1,142 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ekHesapBul } from '../lib/ek-hesaplar/index';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const tanim = ekHesapBul(id);
+if (!tanim) throw new Error('Ek hesap bulunamadı: ' + id);
+
+const ilkDegerler = Object.fromEntries(tanim.alanlar.map(a => [a.id, a.varsayilan]));
+let ilkSonuc = { ana: '—', etiket: tanim.kisa, not: '', satirlar: [] as [string, string][] };
+try {
+  const s = tanim.hesapla(ilkDegerler);
+  ilkSonuc = { ana: s.ana, etiket: s.etiket ?? tanim.kisa, not: s.not ?? '', satirlar: s.satirlar ?? [] };
+} catch {
+  // İlk görünümde kullanıcı girdisi bekleniyor olabilir.
+}
+---
+<Layout title={`${tanim.baslik} | 657.com.tr`} description={tanim.aciklama} path={tanim.yol}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span>/</span><a href="/araclar/">Araçlar</a><span>/</span><span aria-current="page">{tanim.kisa}</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>{tanim.baslik}</h1>
+          <p>{tanim.aciklama}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <div class="arac ek-arac">
+      <section class="panel" data-solid>
+        <div class="panel__head">
+          <h2>Hesap bilgileri</h2>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-eh-sifirla>Sıfırla</button>
+        </div>
+        <form class="maas-form" id="ek-hesap-form" data-eh-id={tanim.id}>
+          {tanim.alanlar.map(a => (
+            <div class="maas-alan">
+              <label for={a.id}>{a.label}</label>
+              {a.tip === 'select' ? (
+                <select id={a.id} name={a.id}>
+                  {(a.options ?? []).map(([val, lbl]) => (
+                    <option value={val} selected={val === a.varsayilan}>{lbl}</option>
+                  ))}
+                </select>
+              ) : a.tip === 'date' ? (
+                <input id={a.id} name={a.id} type="date" value={a.varsayilan} required={!a.istegeBagli} />
+              ) : (
+                <input
+                  id={a.id}
+                  name={a.id}
+                  type="text"
+                  inputmode={a.tip === 'number' ? 'decimal' : 'text'}
+                  value={a.varsayilan}
+                  placeholder={a.placeholder}
+                  required={!a.istegeBagli}
+                />
+              )}
+              {a.ipucu && <small class="ek-ipucu">{a.ipucu}</small>}
+            </div>
+          ))}
+          <p class="arac__hata" data-eh-hata role="alert" hidden></p>
+          <button class="btn" type="submit">Hesapla</button>
+        </form>
+      </section>
+
+      <section class="panel sonuc" data-solid>
+        <div class="panel__head"><h2>Sonuç</h2></div>
+        <div class="sonuc__ana" role="status" aria-live="polite">
+          <p class="sonuc__etiket" data-eh-etiket>{ilkSonuc.etiket}</p>
+          <p class="sonuc__deger" data-eh-ana>{ilkSonuc.ana}</p>
+          <p class="sonuc__not" data-eh-not>{ilkSonuc.not}</p>
+        </div>
+        <div class="tablo-sar">
+          <table class="dokum">
+            <tbody data-eh-dokum>
+              {ilkSonuc.satirlar.map(([k, v]) => (
+                <tr><th scope="row">{k}</th><td class="num">{v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="ek-aciklama">
+          <h3>Yöntem ve Mevzuat Notu</h3>
+          <p>{tanim.yontem}</p>
+          <p><strong>Örnek:</strong> {tanim.ornek}</p>
+          <p class="ek-sinir"><strong>Sınırlar ve Uyarı:</strong> {tanim.sinir}</p>
+          <p class="ek-dayanak">
+            <strong>Dayanak:</strong> {tanim.dayanak} · <a href={tanim.kaynakUrl} rel="noopener noreferrer" target="_blank">{tanim.kaynakEtiket}</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .ek-arac {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .ek-arac { grid-template-columns: 1fr; }
+  }
+  .ek-ipucu {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--color-ink-3, var(--color-ink-2));
+    line-height: 1.4;
+  }
+  .ek-aciklama {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+  .ek-aciklama h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: var(--color-ink);
+  }
+  .ek-aciklama p { margin: 0 0 8px; }
+  .ek-sinir { opacity: 0.92; }
+  .ek-dayanak { margin-bottom: 0; }
+</style>
+
+<script>
+  import '../scripts/ek-hesap';
+</script>

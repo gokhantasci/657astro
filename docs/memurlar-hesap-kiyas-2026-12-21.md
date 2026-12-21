@@ -43,10 +43,12 @@ Tarih: 21 Aralık 2026 · Kart: `K-1195` · Depo: `657astro`
 17. `/yas-hesaplama/` (Tam yaş + 35 yaş sınırı)
 18. `/egitim-ogretim-odenegi-hesaplama/` (657 ek m.32)
 
-## 4. Bilerek Sonraki Faza Bırakılan Kalan 44 Başlık
+## 4. Faz 2: Port Edilen Kalan 44 Başlık (`src/lib/ek-hesaplar/`)
 
-Aşağıdaki başlıklar ya güncel yıllık Cumhurbaşkanı Kararı / Bakanlık genelgesi / vergi-prim cetveli ya da ayrı SGK/ÖSYM veri kaynağı gerektirdiği için tahmini sabit sayı uydurmamak adına bu ilk fazda port edilmedi:
-- **Sınav puanları:** AGS, LGS, YKS, YDUS.
-- **Araç / vergi / trafik:** Araç muayene, ÖTV, engelli taşıt ÖTV, MTV, trafik cezası, pasaport-ehliyet-kimlik harçları, değer artış kazancı, kira geliri vergisi.
-- **SGK / özel statü / sosyal yardım:** SSK/Bağ-Kur emekli maaşı ve yaşı, askerlik/doğum borçlanması, dul-yetim, malullük, şehit/gazi aylığı, engel oranı, engelli/65 yaş aylığı, evde bakım, GSS gelir testi, rapor parası, kısa çalışma, yarım çalışma, yıpranma payı (FHZ), asker/sözleşmeli er/er harçlığı.
-- **Diğer:** Akademik teşvik, öğretmen hizmet puanı, özel hizmet tazminatı tam cetveli, yurt dışı gündelik tam ülke cetveli, sınav görev ücreti, nöbet ücreti, aylıksız izin terfi, kredi kartı asgari/taksit, KYK borcu, yaşam maliyeti, yılbaşı/ramazan/kurban özel sayfaları (`/resmi-tatil-hesaplama/` içinde birleştirildi).
+Kalan **44** başlığın tamamı (`98/98 = %100` kapsam, `219 → 281` araç) üç modüler dosyada `ayarlar.json`, `vergi.json`, `yi-ufe-endeks.json` ve `tatiller.json` kaynaklarına bağlı olarak port edildi ve `services/oneriler/arac-sayaclari.json` ile eşitlendi:
+
+- **SGK, emeklilik ve sosyal yardım (`sgk-sosyal.ts`, 15 araç):** `askerlik-dogum-borclanmasi`, `dul-yetim-ayligi`, `emekli-maasi`, `emeklilik-yasi`, `memur-emeklilik-yasi`, `engel-orani` (Balthazard), `engelli-ve-yasli-ayligi` (2022 SK.), `evde-bakim-maasi` (2828 SK.), `gss-gelir-testi-prim`, `kisa-calisma-odenegi`, `malulluk-ayligi`, `rapor-parasi` (7537 SK. son 12 ay), `sehit-yakini-gazi-ayligi`, `yarim-calisma-odenegi`, `yipranma-payi` (5510 m.40).
+- **Araç, vergi ve finans (`vergi-arac-finans.ts`, 12 araç):** `arac-muayene-ucreti`, `arac-otv` (31.07.2026 + 7590 SK. asgari 100.000 TL), `engelli-tasit-otv` (2.873.900 TL üst sınır), `motorlu-tasit-vergisi`, `trafik-cezasi`, `pasaport-ehliyet-harci`, `deger-artis-kazanci-vergisi` (TÜİK `yi-ufe-endeks.json`), `kira-geliri-vergisi` (58.000 TL istisna), `kredi-karti-asgari-odeme` (BDDK 11605 + TCMB 1 Ara 2026), `kredi-karti-taksit-siniri` (30 grup), `kyk-borcu`, `yasam-maliyeti`.
+- **Sınav, kamu, yurt dışı ve tatil (`kamu-egitim-tatil.ts`, 17 araç):** `ags-puan`, `lgs-net`, `yks-puan`, `ydus-puan`, `akademik-tesvik`, `asker-maasi`, `er-harcligi`, `sozlesmeli-er-maasi`, `ayliksiz-izin-terfi`, `nobet-ucreti` (657 ek m.33), `ogretmen-hizmet-puani`, `ozel-hizmet-tazminati` (657 m.152), `sinav-gorev-ucreti`, `yurtdisi-gundelik` (10928 CBK), `kurban-bayrami-tatili`, `ramazan-bayrami-tatili`, `yilbasi-tatili` (`tatiller.json`).
+
+**Teyit notu:** `emekli-maasi` (2000 öncesi gösterge), `asker-maasi` (yan ödeme puanı/birlik tazminatı), `motorlu-tasit-vergisi` (2018+ değer dilimleri) ve `yasam-maliyeti` (ilçe/semt farkı) araçları tahmini/referans hesap olarak açıkça etiketlenmiştir; kesin tahakkuklar için ilgili resmî kurum (SGK, GİB, ÖSYM, MEB) belgeleri esas alınır.
