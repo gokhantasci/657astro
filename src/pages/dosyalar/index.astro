@@ -2,7 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import dosyalar from '../../data/dosyalar.json';
 
-const fmtMib = (b: number) => `${(b / (1024 * 1024)).toFixed(2).replace('.', ',')} MiB`;
+const fmtMib = (b: number) =>
+  b < 1024 * 1024
+    ? `${(b / 1024).toFixed(1).replace('.', ',')} KiB`
+    : `${(b / (1024 * 1024)).toFixed(2).replace('.', ',')} MiB`;
 
 const parseItem = (d: (typeof dosyalar)[number]) => {
   const m = d.baslik.match(/\(v([\d.]+)\)/);
@@ -32,7 +35,9 @@ const parseItem = (d: (typeof dosyalar)[number]) => {
                         ? 'jrobot'
                         : d.id.includes('staj')
                           ? 'staj'
-                          : 'udf';
+                          : d.id.includes('uyap-menu')
+                            ? 'uyapjar'
+                            : 'udf';
   const vurguMap: Record<string, string> = {
     hub: '#1389b8',
     dikte: '#0f7ba6',
@@ -46,10 +51,12 @@ const parseItem = (d: (typeof dosyalar)[number]) => {
     dolap: '#1389b8',
     jrobot: '#0f7ba6',
     staj: '#0f766e',
+    uyapjar: '#1d4ed8',
     udf: '#1e40af',
   };
   const vurgu = vurguMap[tur] ?? '#1389b8';
-  return { ...d, ad, surum, tur, vurgu, boyutMetin: fmtMib(d.boyut) };
+  const platform = d.dosya.endsWith('.jar') ? 'Java 8+ JAR' : 'Windows';
+  return { ...d, ad, surum, tur, vurgu, platform, boyutMetin: fmtMib(d.boyut) };
 };
 
 const items = dosyalar.map(parseItem);
@@ -98,11 +105,12 @@ const items = dosyalar.map(parseItem);
               {d.tur === 'dolap' && <span>▣</span>}
               {d.tur === 'jrobot' && <span>◈</span>}
               {d.tur === 'staj' && <span>▤</span>}
+              {d.tur === 'uyapjar' && <span>☕</span>}
               {d.tur === 'udf' && <span>◫</span>}
             </div>
             <div class="dos-card__meta">
               {d.surum && <span class="dos-pill">{d.surum}</span>}
-              <span class="dos-size">{d.boyutMetin} · Windows</span>
+              <span class="dos-size">{d.boyutMetin} · {d.platform}</span>
             </div>
           </div>
 
@@ -128,7 +136,7 @@ const items = dosyalar.map(parseItem);
           </div>
 
           <div class="dos-card__foot">
-            <span class="dos-count" data-indirme-sayi={d.id}>Windows tek EXE</span>
+            <span class="dos-count" data-indirme-sayi={d.id}>{d.dosya.endsWith('.jar') ? 'Bağımsız Java JAR' : 'Windows tek EXE'}</span>
             <details class="dos-hash-details">
               <summary>SHA-256</summary>
               <code class="dos-hash">{d.sha256}</code>
