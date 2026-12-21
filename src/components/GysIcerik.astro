@@ -2,7 +2,7 @@
 // gys.657.com.tr statik içerik sayfalarının (sınav, konu, soru dizinleri) ortak kabuğu.
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import GysBaslik from './GysBaslik.astro';
-import { GYS_MARKA, breadcrumbLd, gysAktifSayfa, gysBolumBul, gysNav, gysUrl, gysSinavlar, sadeAd } from '../lib/gys-yayin';
+import { GYS_MARKA, breadcrumbLd, gysAktifSayfa, gysBolumBul, gysNav, gysUrl } from '../lib/gys-yayin';
 import '../styles/gys.css';
 import '../styles/gys-v6.css';
 import '../styles/gys-optik.css';
@@ -21,7 +21,6 @@ interface Props {
 const { title, description, path, h1, giris, uzunBaslik = false, iz = [], jsonLd = [] } = Astro.props;
 const bolum = gysBolumBul(path);
 const izTam = [{ ad: 'GYS', yol: '/' }, ...iz];
-const unvanlar = Object.fromEntries(gysSinavlar.map(({ dugum }) => [dugum.id, sadeAd(dugum.ad)]));
 const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
 ---
 <SubdomainLayout
@@ -37,16 +36,23 @@ const ld = izTam.length > 1 ? [...jsonLd, breadcrumbLd(izTam)] : jsonLd;
   jsonLd={ld}
 >
   <a slot="bar-eylem" class="gys-ust__dug gys-ust__secim" href="/" data-gys-stat-secim><span>Sınav seçin</span></a>
-  <script is:inline define:vars={{ unvanlar }}>
-    const alan = document.querySelector('[data-gys-stat-secim]');
-    try {
-      const depo = JSON.parse(localStorage.getItem('657:gys:v2') || 'null');
-      const unvan = depo?.secimOnayli && unvanlar[depo.seciliDugumId];
-      if (unvan && alan) {
-        alan.querySelector('span').textContent = unvan;
+  <script>
+    async function secimiGoster() {
+      const alan = document.querySelector<HTMLAnchorElement>('[data-gys-stat-secim]');
+      const etiket = alan?.querySelector('span');
+      if (!alan || !etiket) return;
+      try {
+        const depo = JSON.parse(localStorage.getItem('657:gys:v2') || 'null');
+        if (!depo?.secimOnayli || !depo.seciliDugumId) return;
+        const yanit = await fetch('/veri/gys-secim-adlari.json');
+        if (!yanit.ok) return;
+        const unvan = (await yanit.json())[depo.seciliDugumId];
+        if (typeof unvan !== 'string' || !unvan) return;
+        etiket.textContent = unvan;
         alan.title = 'Seçili sınav: ' + unvan + ' · Çalışma alanına dön';
-      }
-    } catch {}
+      } catch { /* Depo veya ağ yoksa Sınav seçin bağlantısı kullanılabilir. */ }
+    }
+    void secimiGoster();
   </script>
   <div class="gys-sayfa">
     <GysBaslik bolum={bolum} aktif={gysAktifSayfa(path)} class={uzunBaslik ? 'gys-baslik gys-baslik--uzun' : 'gys-baslik'}>
