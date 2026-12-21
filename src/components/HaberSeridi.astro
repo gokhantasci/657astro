@@ -78,7 +78,7 @@ const items: TickerItem[] = [...sonYazilar, ...enCok];
   }
   :global(html[data-theme="dark"]) .haber-serit,
   :global(html.dark) .haber-serit {
-    background: color-mix(in srgb, #181c24 92%, transparent);
+    background: var(--color-paper-2, #141414);
     border-bottom-color: rgba(255, 255, 255, 0.08);
   }
   .haber-serit__ic {

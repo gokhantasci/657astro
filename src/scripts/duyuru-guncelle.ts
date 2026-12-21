@@ -1,3 +1,5 @@
+import { kaynakEslesir, X_KAYNAK, xKaynagiMi } from '../lib/haber-kaynagi';
+import { xKarti } from './x-gorsel';
 import { gun, tarihSaat } from '../lib/bicim';
 import { kaynakSinifi } from '../lib/personel-etiket';
 import { yerelYol } from '../lib/site-yolu';
@@ -10,7 +12,7 @@ const aralik = 300_000;
 const saat = document.querySelector<HTMLElement>('[data-haber-tarama]');
 const ana = document.querySelector<HTMLElement>('#duyurular .sade-notices');
 const arsiv = document.querySelector<HTMLUListElement>('[data-yeni-duyurular]');
-let son = Date.parse(saat?.dataset.haberTarama ?? ana?.dataset.sonTarama ?? '');
+let son = Date.parse(saat?.dataset.haberTarama ?? ana?.dataset.sonTarama ?? document.querySelector<HTMLElement>('[data-x-arsiv]')?.dataset.xArsiv ?? '');
 let calisiyor = false;
 let dizin: Set<string> | undefined;
 
@@ -41,7 +43,7 @@ function baglanti(h: Haber) {
   a.href = h.url;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
-  if (h.source === 'X' || h.source.startsWith('X · ')) {
+  if (xKaynagiMi(h.source)) {
     a.setAttribute('interestfor', 'tweet-onizleme');
     a.setAttribute('aria-describedby', 'tweet-onizleme');
     Object.assign(a.dataset, {tweetKart:'', tweetKaynak:h.source, tweetKurum:h.institution ?? '',
@@ -63,8 +65,12 @@ function anasayfaSatiri(h: Haber) {
   return a;
 }
 
-function arsivSatiri(h: Haber) {
+function arsivSatiri(h: Haber, xArsivi: boolean) {
   const li = document.createElement('li');
+  if (xArsivi) {
+    li.append(xKarti(h));
+    return li;
+  }
   const a = baglanti(h);
   const meta = metin('span', 'haber-satir__meta', '');
   meta.append(metin('span', 'chip chip--' + kaynakSinifi(h.source), h.source));
@@ -78,11 +84,18 @@ function arsivSatiri(h: Haber) {
   return li;
 }
 
-async function arsiviGuncelle(ozet: Ozet, tur: number) {
-  // Eski sayfaların sırasını ve 657 yazılarına yönlenen kayıtları koru.
-  const akis = await oku(taban + 'haber-akisi.json?v=' + tur);
-  if (akis.kontrolTarihi !== ozet.kontrolTarihi || !Array.isArray(akis.haberler) ||
-      !akis.haberler.length || !akis.haberler.every(uygun)) return false;
+function anasayfaGuncelle(haberler: Haber[]) {
+  const duyurular = haberler.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
+  if (duyurular.length === 5) ana?.replaceChildren(...duyurular.map(anasayfaSatiri));
+  const track = document.querySelector<HTMLElement>('#x-gonderileri [data-x-serit]');
+  const son = haberler.filter(h => xKaynagiMi(h.source)).slice(0, 10);
+  if (!track || son.length !== track.children.length) return;
+  const items = son.map(xKarti);
+  track.replaceChildren(...items);
+  track.dispatchEvent(new Event('657:x-yenilendi'));
+}
+
+async function arsiviGuncelle(ozet: Ozet, akis: {haberler: Haber[]}) {
   if (!dizin) {
     const rows: string[][] = await oku(yerelYol('/kurum-haberleri/arama.json'));
     dizin = new Set(rows.map(k => k[7] || k[3]));
@@ -92,9 +105,8 @@ async function arsiviGuncelle(ozet: Ozet, tur: number) {
   const haberler = [...yeni.values()];
   const kaynak = document.querySelector<HTMLElement>('[data-haber-arama]')?.dataset.kaynak;
   if (arsiv) {
-    const uygunlar = haberler.filter(h => !kaynak || h.source === kaynak ||
-      (kaynak === 'X' && h.source.startsWith('X · ')) || (kaynak === 'Personel' && h.personel));
-    arsiv.replaceChildren(...uygunlar.map(arsivSatiri));
+    const uygunlar = haberler.filter(h => kaynakEslesir(kaynak ?? '',h.source,h.personel));
+    arsiv.replaceChildren(...uygunlar.map(h => arsivSatiri(h, kaynak === X_KAYNAK)));
     arsiv.hidden = !uygunlar.length;
     arsiv.previousElementSibling?.toggleAttribute('hidden', !uygunlar.length);
   }
@@ -120,14 +132,26 @@ async function yenile() {
       !Number.isInteger(ozet.toplam) || !Number.isInteger(ozet.adet) || ozet.toplam < 1 ||
       ozet.adet > ozet.toplam || ozet.adet * 100 < ozet.toplam * 95 ||
       !Array.isArray(ozet.haberler) || ozet.haberler.length !== 5 || !ozet.haberler.every(uygun)) return;
-    if (ana) ana.replaceChildren(...ozet.haberler.map(anasayfaSatiri));
-    if (saat && !await arsiviGuncelle(ozet, tur)) return;
+    // Beş satırlık özet iki sekmeyi doldurmaz. Sadece yeni sağlıklı taramada tam listeyi al.
+    const akis = await oku(taban + 'haber-akisi.json?v=' + tur);
+    if (akis.kontrolTarihi !== ozet.kontrolTarihi || !Array.isArray(akis.haberler) ||
+        !akis.haberler.length || !akis.haberler.every(uygun)) return;
+    if (ana) anasayfaGuncelle(akis.haberler);
+    const bolum = document.querySelector<HTMLElement>('#x-haberleri [data-x-serit], [data-x-arsiv]');
+    if (bolum && Array.isArray(akis.xHaberleri)) {
+      const liste: Haber[] = akis.xHaberleri.slice(0,bolum.hasAttribute('data-x-serit') ? 10 : 80);
+      if (liste.length >= 10 && liste.every(h => uygun(h) && /^https:\/\/x\.com\/\w+\/status\/\d+$/.test(h.url))) {
+        bolum.replaceChildren(...liste.map(xKarti));
+        bolum.dispatchEvent(new Event('657:x-yenilendi'));
+      }
+    }
+    if (saat) await arsiviGuncelle(ozet, akis);
     son = zaman;
   } catch { /* Erişim kesilirse görünen son liste korunur. */ }
   finally { calisiyor = false; }
 }
 
-if (ana || saat) {
+if (ana || saat || document.querySelector('[data-x-arsiv]')) {
   void yenile();
   window.setInterval(yenile, aralik);
   document.addEventListener('visibilitychange', yenile);

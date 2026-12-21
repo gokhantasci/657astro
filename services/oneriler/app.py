@@ -275,6 +275,20 @@ def create_app(overrides=None):
         starts = {'bugun': today, 'hafta': today-timedelta(days=today.weekday()),
                   'ay': today.replace(day=1), 'yil': today.replace(month=1, day=1)}
         period = request.args.get('donem', 'bugun')
+        if period == '24saat':
+            # Tekilleştirilmiş olayların zamanları 48 saat tutulur. Kimlikler istemciye çıkmaz.
+            bitis = time.time()
+            aralik = (bitis - 86400, bitis)
+            with db() as conn:
+                araclar = conn.execute('''SELECT tur, count(*) AS sayi FROM hesaplama_istek
+                    WHERE created > ? AND created <= ? GROUP BY tur''', aralik).fetchall()
+                okunan = conn.execute('''SELECT path, count(*) AS sayi FROM okunma_istek
+                    WHERE created > ? AND created <= ? GROUP BY path''', aralik).fetchall()
+            response = jsonify(donem=period, baslangic=aralik[0], bitis=bitis,
+                araclar={r['tur']: r['sayi'] for r in araclar if r['tur'] in ARAC_SAYACLARI},
+                okunmalar=[dict(path=r['path'], sayi=r['sayi']) for r in okunan])
+            response.headers['Cache-Control'] = 'public, max-age=60'
+            return response
         if period not in starts and period != 'toplam':
             return jsonify(error='Geçerli bir dönem seçin.'), 400
         desenler, _ = okunma_kapsami(request.args.get('kapsam'))

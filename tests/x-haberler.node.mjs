@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { xHaberleriniTara } from '../scripts/x-haberler.mjs';
+import { xHaberleriniTara, haberSec } from '../scripts/x-haberler.mjs';
 
 test('xHaberleriniTara mevcut kayıtları korur ve geçersiz hesapta diğerlerini bozmaz', async () => {
   const onceki = [
@@ -27,4 +27,14 @@ test('xHaberleriniTara mevcut kayıtları korur ve geçersiz hesapta diğerlerin
   assert.equal(res.haberler.length, 1);
   assert.equal(res.haberler[0].source, 'X · BİGM');
   assert.equal(res.durumlar[0].basarili, true);
+});
+
+test('X haberleri yalnız tanımlı haber hesaplarını alır, tekilleştirir ve gönderi numarasına göre sıralar', () => {
+  const medya = { ad:'X · AA', handle:'AAcanli', grup:'haber' };
+  const kurum = { ad:'X · Kurum', handle:'kurum' };
+  const ilk = { source:medya.ad, url:'https://x.com/AACanli/status/2135031168554652060', date:'2026-12-21' };
+  const son = { ...ilk, url:'https://x.com/AACanli/status/2135031168554652061' };
+  const baska = { ...ilk, url:'https://x.com/kurum/status/2135031168554652062' };
+  assert.deepEqual(haberSec([ilk,son,ilk,baska,{...baska,source:kurum.ad}], [medya,kurum], '2026-12-20'), [son,ilk]);
+  assert.deepEqual(haberSec([ilk], [medya], '2026-12-22'), []);
 });

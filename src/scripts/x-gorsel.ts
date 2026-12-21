@@ -1,0 +1,55 @@
+import { mediaCandidates, xGorseli, xAvatar, xHesap, xSayi, xZaman, xMetni } from '../lib/x-gorsel';
+import { gun } from '../lib/bicim';
+import type { KurumHaberi } from '../lib/kurum-haberleri';
+
+// Canlı güncellemeler ve arama aynı sunucu kartını kullanır.
+export function xKarti(h: Partial<KurumHaberi> & Pick<KurumHaberi,'url'|'date'|'title'|'source'>) {
+  const a = document.querySelector<HTMLAnchorElement>('a.x-kart')!.cloneNode(true) as HTMLAnchorElement;
+  a.href = h.url;
+  const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
+  const set = (sel: string, text: string) => { a.querySelector(sel)!.textContent = text; };
+  set('.x-avatar span', harf);
+  set('.x-kimlik strong', isim);
+  set('.x-kimlik span', kullanici);
+  set('time', gun(h.date));
+  a.querySelector('time')!.dateTime = h.date;
+  set('.x-metin', xMetni(h));
+  set('.x-alt small', xZaman(h.metricsAt));
+  for (const [sel, n] of [['.x-rt', h.retweets], ['.x-begeni', h.likes]] as const) {
+    const el = a.querySelector<HTMLElement>(sel)!;
+    el.hidden = !xSayi(n);
+    el.lastElementChild!.textContent = xSayi(n);
+  }
+  a.querySelectorAll('img').forEach(img => img.remove());
+  const avatar = xAvatar(h.avatar);
+  const src = xGorseli(h.media);
+  function image(url: string) {
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.src = url;
+    return img;
+  }
+  if (avatar) a.querySelector('.x-avatar')!.append(image(avatar));
+  if (src) {
+    const img = image(src);
+    img.dataset.xGorsel = h.media;
+    a.querySelector('.x-metin')!.after(img);
+  }
+  return a;
+}
+
+function yenidenDene(img: HTMLImageElement) {
+  if (!img.dataset.xGorsel) { img.remove(); return; }
+  const urls = mediaCandidates(img.dataset.xGorsel || '');
+  const next = urls[urls.indexOf(img.src) + 1];
+  if (next) img.src = next;
+  else img.remove();
+}
+document.addEventListener('error', e => {
+  if (e.target instanceof HTMLImageElement && e.target.closest('.x-kart')) yenidenDene(e.target);
+}, true);
+document.querySelectorAll<HTMLImageElement>('.x-kart img').forEach(img => {
+  if (img.complete && !img.naturalWidth) yenidenDene(img);
+});

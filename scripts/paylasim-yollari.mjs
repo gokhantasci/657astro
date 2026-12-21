@@ -71,7 +71,7 @@ export function devMiddlewareKur(server) {
 
         // Geliştirmede yalnız herkese açık özetleri oku. İstek başlıklarını ve çerezleri aktarma.
         if (req.method === 'GET' && (yol === '/_657-servis/api/platform-sayac' ||
-            (yol === '/_657-servis/api/okunma/siralama' && ['donem=bugun','donem=toplam'].includes(sorgu)))) {
+            (yol === '/_657-servis/api/okunma/siralama' && ['donem=bugun','donem=toplam','donem=24saat'].includes(sorgu)))) {
           const path = yol.endsWith('/siralama') ? yol + '?' + sorgu : yol;
           fetch('https://657.com.tr' + path, { signal: AbortSignal.timeout(3500), redirect: 'error' })
             .then(r => r.ok ? r.json() : null)

@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import sayaclar from '../../services/oneriler/arac-sayaclari.json';
 import AnaAltbilgi from './AnaAltbilgi.astro';
 import tokens from '../styles/tokens.css?raw';
 import {yerelYol} from '../lib/site-yolu';
@@ -8,6 +10,8 @@ import {araclar} from '../lib/tools';
 interface Props {kod:HataKodu;onizleme?:boolean}
 const {kod,onizleme=false}=Astro.props;
 const hata=hataBilgisi(kod),{baslik,aciklama,arama,tekrar}=hata;
+const haberler = kod === 404 ? (await getCollection('yazilar', y => !y.data.taslak && y.data.kategori?.includes('Haberler')))
+ .sort((a,b) => +b.data.date - +a.data.date).map(y=>['/'+y.id+'/',y.data.title]) : [];
 const istemci=kod==='4xx'||typeof kod==='number'&&kod<500;
 // GitHub Pages yeniden yazma yapamaz: paylaşılan hesap adresi 404'e düşerse araç sayfası aynı adreste açılır.
 // GitHub Pages proje yolunda da çalışsın diye kökler taban yoluyla verilir.
@@ -31,7 +35,16 @@ const etiketHedefi=yerelYol('/yazilar/');
    /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · existing site tokens */
    *{box-sizing:border-box;}html,body{margin:0;min-width:0;overflow-x:clip;}
    body{min-height:100svh;background:var(--color-paper);color:var(--color-ink);font:var(--text-md)/1.65 var(--font-body);}
-   .hata{width:100%;max-width:var(--container);margin:auto;padding:var(--space-xl) var(--gutter);}
+   body .footer.alt-portal{flex:0 0 auto;}
+   .oneriler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px;}
+   .oneriler h2{font-size:var(--text-md);margin:0 0 8px;color:var(--color-ink);}
+   .oneriler ol{padding:0;margin:0;list-style:none;counter-reset:sira}
+   .oneriler li{counter-increment:sira;border-top:1px solid var(--color-rule)}
+   .oneriler a{display:flex;align-items:baseline;gap:10px;padding:10px 0;text-decoration:none;font-size:var(--text-sm);color:var(--color-ink);}
+   .oneriler a:before{content:counter(sira,decimal-leading-zero);font-weight:700;color:var(--color-accent-text);}
+   .oneriler a:hover{text-decoration:underline;}
+   @media(max-width:720px){.oneriler{grid-template-columns:1fr;gap:14px;}}
+   .hata{width:100%;max-width:var(--container);margin:0 auto auto;padding:var(--space-xl) var(--gutter);}
    @media(max-width:40rem){:root{--gutter:16px;}}
    a{color:var(--color-accent-text);text-underline-offset:4px;}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;}
    .marka{display:inline-flex;align-items:center;gap:var(--space-2xs);font:600 var(--text-xl)/1 var(--font-display);color:var(--color-ink);text-decoration:none;white-space:nowrap;}
@@ -61,7 +74,36 @@ const etiketHedefi=yerelYol('/yazilar/');
       <a class="dugme" href={yerelYol('/araclar/')}>Bütün araçlar</a>
       {tekrar&&<a class="dugme" href={yerelYol('/')}>Anasayfa</a>}
      </nav>
-     {arama&&<form action={yerelYol('/yazilar/')} method="get" role="search"><label for="hata-ara">Yazılarda ve araçlarda ara</label><div class="arama"><input type="search" name="q" id="hata-ara" placeholder="Örneğin: maaş, kesinleşme, sözlük" required maxlength="200"/><button class="dugme" type="submit">Ara</button></div></form>}
+     {arama&&<form action={yerelYol('/araclar/')} method="get" role="search"><label for="hata-ara">Yazılarda ve araçlarda ara</label><div class="arama"><input type="search" name="q" id="hata-ara" placeholder="Örneğin: maaş, kesinleşme, sözlük" required maxlength="200"/><button class="dugme" type="submit">Ara</button></div></form>}
+     {kod === 404 && arama && <div class="oneriler" data-oneriler>
+       <section><h2>Öne çıkan araçlar</h2><ol>{sayaclar.slice(0,3).map(a=><li><a href={a.yol}>{a.baslik}</a></li>)}</ol></section>
+       <section><h2>Son haberler</h2><ol>{haberler.slice(0,3).map(([url,ad])=><li><a href={url}>{ad}</a></li>)}</ol></section>
+       <script is:inline define:vars={{araclar:sayaclar.map(a=>[a.anahtar,a.yol,a.baslik]),haberler}}>
+        (async () => {
+          const panels = document.querySelectorAll('[data-oneriler] section');
+          function goster(i, baslik, satirlar) {
+            const ilk = satirlar.filter(s=>Number.isSafeInteger(s[2]) && s[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,3);
+            if (!ilk.length) return;
+            panels[i].querySelector('h2').textContent = baslik;
+            panels[i].querySelector('ol').replaceChildren(...ilk.map(([yol,ad])=>{
+              const li=document.createElement('li'), link=document.createElement('a');
+              link.href=yol; link.textContent=ad; li.append(link); return li;
+            }));
+          }
+          async function al(yol) {
+            const r=await fetch('/_657-servis/api/'+yol,{credentials:'omit',signal:AbortSignal.timeout(4500)});
+            return r.ok ? r.json() : {};
+          }
+          const d=await al('okunma/siralama?donem=24saat').catch(()=>({}));
+          const yeni=d.donem==='24saat' && d.bitis-d.baslangic===86400;
+          const etiket=yeni ? 'Son 24 saatte' : 'Bugün';
+          const [a,h]=yeni ? [d,d] : await Promise.all([al('hesaplama').catch(()=>({})),al('okunma/siralama?donem=bugun').catch(()=>({}))]);
+          goster(0,etiket+' en çok kullanılan araçlar',araclar.map(([id,url,ad])=>[url,ad,yeni?a.araclar?.[id]:a.sayaclar?.[id]?.bugun]));
+          const okunma=new Map((h.okunmalar||[]).map(o=>[o.path,o.sayi]));
+          goster(1,etiket+' en çok okunan haberler',haberler.map(([url,ad])=>[url,ad,okunma.get(url)]));
+        })();
+       </script>
+     </div>}
     </div>
    </main>
    <p class="hata-son">657.com.tr · {tekrar?'Bu sayfayı daha sonra yeniden açabilirsiniz.':'Herkese açık araçlara anasayfadan ulaşabilirsiniz.'}</p>

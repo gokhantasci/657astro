@@ -79,6 +79,8 @@ async function tweetDetayGetir(handle, id) {
   if (!title) throw new Error('başlık üretilemedi');
   const tsMs = t.created_timestamp ? Number(t.created_timestamp) * 1000 : Date.parse(t.created_at || '');
   const date = Number.isFinite(tsMs) ? TR_TARIH.format(new Date(tsMs)) : new Date().toISOString().slice(0, 10);
+  if (String(t.id) !== id || t.author?.screen_name?.toLowerCase() !== handle.toLowerCase())
+    throw new Error('X gönderisi veya hesap eşleşmedi');
   const summary = ozetCikar(t.text);
   const media = t.media?.photos?.[0]?.url || t.media?.videos?.[0]?.thumbnail_url || '';
   return {
@@ -86,6 +88,10 @@ async function tweetDetayGetir(handle, id) {
     title,
     ...(summary && summary !== title ? { summary } : {}),
     ...(media ? { media } : {}),
+    ...(/^https:\/\/pbs\.twimg\.com\/profile_images\//.test(t.author.avatar_url) ? { avatar: t.author.avatar_url } : {}),
+    ...(Number.isSafeInteger(t.likes) && t.likes >= 0 ? { likes: t.likes } : {}),
+    ...(Number.isSafeInteger(t.retweets) && t.retweets >= 0 ? { retweets: t.retweets } : {}),
+    metricsAt: new Date().toISOString(),
     url: `https://x.com/${handle}/status/${id}`,
   };
 }
@@ -109,28 +115,27 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
 
     const tazeListe = [];
     let hata = null;
+    // Her taramada hesap başına en fazla bir eski kaydın etkileşimlerini yenile.
+    let yenilendi = false;
     for (const id of idKumesi) {
       const url = `https://x.com/${handle}/status/${id}`;
       const varOlan = mevcutlar.find((h) => h.url === url);
-      if (varOlan) {
+      if (varOlan && (yenilendi || Date.now() - Date.parse(varOlan.metricsAt) < 6 * 3600_000)) {
         tazeListe.push(varOlan);
         continue;
       }
       try {
+        if (varOlan) yenilendi = true;
         const detay = await tweetDetayGetir(handle, id);
         if (detay.date >= sinirTarih) {
           tazeListe.push({
             source: ad,
             institution: kurum,
-            date: detay.date,
-            title: detay.title,
-            ...(detay.summary ? { summary: detay.summary } : {}),
-            ...(detay.media ? { media: detay.media } : {}),
-            url: detay.url,
+            ...detay,
           });
         }
       } catch (e) {
-        hata = e.message;
+        if (!varOlan) hata = e.message;
       }
     }
 
@@ -151,4 +156,16 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
   }
 
   return { haberler, durumlar };
+}
+
+// Aynı gün içindeki X gönderi numaraları kronolojiktir. Sayıya çevirince hassasiyet kaybolur.
+export function haberSec(kayitlar, kaynaklar, sinir) {
+  const hesaplar = new Map(kaynaklar.filter(k => k.grup === 'haber').map(k => [k.ad,k.handle.toLowerCase()]));
+  const tekil = new Map();
+  for (const h of kayitlar) {
+    const m = /^https:\/\/x\.com\/(\w+)\/status\/(\d{15,22})$/.exec(h.url);
+    if (!m || !h.date || h.date < sinir || hesaplar.get(h.source) !== m[1].toLowerCase()) continue;
+    tekil.set(m[2], h);
+  }
+  return [...tekil].sort(([a],[b]) => b.length - a.length || b.localeCompare(a)).slice(0,80).map(([,h])=>h);
 }

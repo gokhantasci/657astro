@@ -12,6 +12,21 @@ from app import create_app, github_publish
 
 
 class OneriTest(unittest.TestCase):
+    def test_son_24_saat_sinir_ve_kimlik(self):
+        import sqlite3
+        import time
+        now = time.time()
+        from contextlib import closing
+        with closing(sqlite3.connect(self.config['DATABASE'])) as conn, conn:
+            for i, age in enumerate((10, 86399, 86400, 90000, -60)):
+                conn.execute('INSERT INTO hesaplama_istek VALUES (?,?,?)', (str(i), 'maas', now-age))
+                conn.execute('INSERT INTO okunma_istek VALUES (?,?,?)', ('ozel-id-'+str(i), '/haber/', now-age))
+        with patch('app.time.time', return_value=now):
+            result = self.client.get('/api/okunma/siralama?donem=24saat')
+        self.assertEqual(result.json['araclar'], {'maas': 2})
+        self.assertEqual(result.json['okunmalar'], [{'path':'/haber/', 'sayi':2}])
+        self.assertNotIn('ozel-id',result.get_data(as_text=True))
+
     def test_source_pdf_is_same_origin_immutable_and_supports_ranges(self):
         import hashlib
         folder=Path(self.tmp.name)/'belgeler';folder.mkdir()

@@ -101,11 +101,9 @@ html:not(.js) .pin { visibility: hidden; }
 .tema:disabled { opacity: 0.55; cursor: not-allowed; }
 .tema .tema__gunes,
 .tema .tema__solgun { display: none; }
-:root[data-theme="dark"] .tema .tema__ay { display: none; }
-:root[data-theme="dark"] .tema .tema__gunes { display: block; }
-:root[data-theme="desaturate"] .tema .tema__ay { display: none; }
-:root[data-theme="desaturate"] .tema .tema__gunes { display: none; }
-:root[data-theme="desaturate"] .tema .tema__solgun { display: block; }
+:root:is([data-theme="dark"],[data-theme="desaturate"]) .tema .tema__ay { display:none; }
+:root[data-theme="dark"] .tema .tema__solgun,
+:root[data-theme="desaturate"] .tema .tema__gunes { display:block; }
 :root[data-theme="desaturate"] { filter: grayscale(1); }
 html:not(.js) .tema { display: none; }
 /* PGM'deki gibi başlığın en sağında Atatürk ve bayrak; yalnızca geniş ekranda. */

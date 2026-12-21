@@ -8,7 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parse, ELEMENT_NODE, TEXT_NODE } from 'ultrahtml';
 import { querySelectorAll, querySelector } from 'ultrahtml/selector';
 import {personelHaberleriniTara} from './personel-haberleri.mjs';
-import { xHaberleriniTara } from './x-haberler.mjs';
+import { xHaberleriniTara, haberSec } from './x-haberler.mjs';
 import { personelEtiketle } from '../src/lib/personel-etiket.ts';
 
 const HEDEF = new URL('../src/data/haberler.json', import.meta.url);
@@ -241,6 +241,7 @@ async function main() {
   const sinirTarih = new Date(Date.now() - SAKLA_GUN * 864e5).toISOString().slice(0, 10);
   const sonuc = new Map();
   const sonAkis = JSON.parse(await readFile(AKIS, 'utf8'));
+  let xHaberleri = sonAkis.xHaberleri ?? [];
   let yeniKatalog;
   const durumlar = [];
   const ayniKaynak = (h, k) => h.source === k.ad && (!k.kurum || h.institution === k.kurum);
@@ -282,9 +283,20 @@ async function main() {
   try {
     const xKaynaklar = await readFile(X_KAYNAKLARI, 'utf8').then(JSON.parse).catch(() => []);
     if (Array.isArray(xKaynaklar) && xKaynaklar.length) {
-      const xSonuc = await xHaberleriniTara({ onceki, kaynaklar: xKaynaklar, sinirTarih });
+      const kurumlar = xKaynaklar.filter(k => k.grup !== 'haber');
+      const xSonuc = await xHaberleriniTara({ onceki, kaynaklar: kurumlar, sinirTarih });
       xSonuc.haberler.forEach((h) => sonuc.set(h.url, h));
       durumlar.push(...xSonuc.durumlar);
+      // Ayrı haber kanalı kurum kapsamını, başarı oranını veya sosyal yayın listesini değiştirmez.
+      const medya = xKaynaklar.filter(k => k.grup === 'haber');
+      if (medya.length) {
+        try {
+          const veri = await xHaberleriniTara({ onceki:xHaberleri, kaynaklar:medya, sinirTarih });
+          const yeni = haberSec(veri.haberler, medya, sinirTarih);
+          if (yeni.length) xHaberleri = yeni;
+          console.log('X haberleri, kaydı olan hesap sayısı',new Set(yeni.map(h=>h.source)).size);
+        } catch { console.warn('X haberleri alınamadı, son liste korundu.'); }
+      }
     }
   } catch (e) {
     durumlar.push({ kaynak: 'X', basarili: false, hata: e.message });
@@ -305,10 +317,10 @@ async function main() {
       const { personel, tags } = personelEtiketle(h.title, h.source);
       return { ...h, ...(personel ? { personel: true } : {}), ...(tags.length ? { tags } : {}) };
     });
-  await akisiKaydet({ durumlar, onceki:sonAkis.kaynaklar, liste, yeniKatalog });
+  await akisiKaydet({ durumlar, onceki:sonAkis.kaynaklar, liste, xHaberleri, yeniKatalog });
 }
 
-export async function akisiKaydet({ durumlar, onceki, liste, yeniKatalog }, yaz=writeFile) {
+export async function akisiKaydet({ durumlar, onceki, liste, xHaberleri, yeniKatalog }, yaz=writeFile) {
   const kontrol = kaynakKontrol(durumlar, onceki);
   console.log(`Hatasız kaynak: ${kontrol.adet}/${kontrol.toplam}`);
   if (!kontrol.uygun || liste.length < 5) {
@@ -317,7 +329,7 @@ export async function akisiKaydet({ durumlar, onceki, liste, yeniKatalog }, yaz=
   const kontrolTarihi = new Date().toISOString();
   if (yeniKatalog) await yaz(PERSONEL_KAYNAKLARI, JSON.stringify(yeniKatalog,null,1)+'\n');
   await yaz(HEDEF, JSON.stringify(liste, null, 1) + '\n');
-  await yaz(AKIS, JSON.stringify({kontrolTarihi,kaynaklar:durumlar,haberler:liste},null,1)+'\n');
+  await yaz(AKIS, JSON.stringify({kontrolTarihi,kaynaklar:durumlar,haberler:liste,xHaberleri},null,1)+'\n');
   await yaz(new URL('../src/data/duyuru-ozeti.json', import.meta.url),
     JSON.stringify({kontrolTarihi, ...kontrol, haberler:liste.slice(0,5)})+'\n');
   console.log(`${liste.length} haber yazıldı.`);

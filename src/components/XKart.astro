@@ -1,0 +1,66 @@
+---
+import type { KurumHaberi } from '../lib/kurum-haberleri';
+import { gun } from '../lib/bicim';
+import { xAvatar, xGorseli, xHesap, xSayi, xZaman, xMetni } from '../lib/x-gorsel';
+interface Props { h: Omit<KurumHaberi,'personel' | 'tags'>; }
+const { h } = Astro.props;
+const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
+const avatar = xAvatar(h.avatar);
+const src = xGorseli(h.media);
+---
+<a class="x-kart" href={h.url} target="_blank" rel="noopener noreferrer">
+  <span class="x-meta">
+    <span class="x-avatar" aria-hidden="true"><span>{harf}</span>{avatar && <img alt="" src={avatar} loading="lazy" referrerpolicy="no-referrer" />}</span>
+    <span class="x-kimlik"><strong>{isim}</strong><span>{kullanici}</span></span>
+    <time datetime={h.date}>{gun(h.date)}</time>
+  </span>
+  <span class="x-metin">{xMetni(h)}</span>
+  {src && <img data-x-gorsel={h.media} src={src} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+  <span class="x-alt">
+    <span class="x-rt" hidden={!xSayi(h.retweets)} title="Yeniden paylaşım">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 4-4 4 4M6 5v11q0 3 3 3h4m9-3-4 4-4-4m4 3V8q0-3-3-3h-4"/></svg>
+      <span class="visually-hidden">Yeniden paylaşım</span><span>{xSayi(h.retweets)}</span>
+    </span>
+    <span class="x-begeni" hidden={!xSayi(h.likes)} title="Beğeni">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 14 19 12 21Z"/></svg>
+      <span class="visually-hidden">Beğeni</span><span>{xSayi(h.likes)}</span>
+    </span>
+    <small title="Etkileşimlerin son ölçümü">{xZaman(h.metricsAt)}</small>
+    <strong>X’te aç ↗</strong>
+  </span>
+</a>
+<style is:global>
+  a.x-kart {
+    display:flex; flex-direction:column; min-width:0; padding:18px; gap:12px;
+    color:var(--color-ink); text-decoration:none; overflow-wrap:anywhere;
+  }
+  .x-kart .x-meta { display:flex; align-items:center; gap:10px; }
+  .x-kart .x-avatar {
+    position:relative; display:grid; place-items:center; width:44px; height:44px; flex:none;
+    border-radius:50%; overflow:hidden; background:var(--color-rule); font-weight:700;
+  }
+  .x-kart .x-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .x-kart .x-kimlik { display:grid; font-size:14px; line-height:1.4; }
+  .x-kart .x-kimlik span, .x-kart time, .x-kart small { font-size:12px; color:var(--color-muted); }
+  .x-kart time { margin-left:auto; white-space:nowrap; }
+  .x-kart .x-metin { font-size:15px; line-height:1.5; white-space:pre-line; }
+  .x-kart img[data-x-gorsel] { width:100%; object-fit:contain; max-height:330px; background:transparent; border-radius:8px; }
+  .x-kart .x-alt {
+    margin-top:auto; display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; padding-top:10px;
+    border-top:1px solid var(--color-rule); font-size:13px; font-variant-numeric:tabular-nums;
+  }
+  .x-alt > span { display:inline-flex; align-items:center; gap:5px; }
+  .x-alt svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .x-rt svg { color:light-dark(#087954,#4bd6a0); }
+  .x-begeni svg { color:var(--color-accent-text); }
+  .x-alt strong { margin-left:auto; }
+  .x-kart:hover .x-alt strong { text-decoration:underline; }
+  @media(max-width:540px) {
+    a.x-kart { padding:12px; gap:10px; }
+    .x-kart .x-avatar { width:34px; height:34px; }
+    .x-kart .x-meta { gap:7px; }
+    .x-kart .x-kimlik { font-size:13px; }
+    .x-kart .x-alt { gap:6px 10px; }
+    .x-alt small { order:1; width:100%; }
+  }
+</style>

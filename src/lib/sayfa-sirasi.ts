@@ -7,12 +7,13 @@ export const sonSira = [
   ['/sozlesmeli-memur-maas-hesaplama/', 'Sözleşmeli Maaşı'],
   ['/bolum/teftis/', 'Teftiş'],
   ['/enflasyon-farki-hesaplama-robotu/', 'Enflasyon Farkı'],
-  ['/yazilar/', 'Yazılar']
+  ['/yazilar/', 'Yazılar'],
+  ['/cikmis-mulakat-sorulari/', 'Mülakat Soruları'],
+  ['/bolum/hesaplamalar/', 'Hesaplamalar'],
+  ['/tuketici-hakem-heyeti-raportoru-maasi-2026/', 'Raportör Maaşı'],
+  ['/memur-maas-hesaplama/', 'Memur Maaşı']
 ];
 export const adlar = new Map<string,string>(sonSira.map(([url,ad]) => [url,ad]));
-adlar.set('/cikmis-mulakat-sorulari/','Mülakat Soruları');
-adlar.set('/memur-maas-hesaplama/','Memur Maaşı');
-adlar.set('/bolum/hesaplamalar/','Hesaplamalar');
 adlar.set('/kurum-haberleri/','Kurum Duyuruları');
 export function ad(url:string) {
   return adlar.get(url) ?? decodeURIComponent(url.split('/').filter(Boolean).pop() ?? '').replaceAll('-', ' ')

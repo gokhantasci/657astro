@@ -1,6 +1,6 @@
 import './haberler';
 import {aracSorgulandi} from './arac-kullanim';
-import { normalize } from '../lib/normalize';
+import { normalize, aramaMetni } from '../lib/normalize';
 import { gosterilecekSayaclar } from '../lib/sayac-gorunumu';
 import {yerelYol} from '../lib/site-yolu';
 import './tablo';
@@ -127,7 +127,7 @@ function puan(row: HTMLElement, terimler: string[]) {
   const ilk = terimler[0];
   return baslik.startsWith(ilk) ? 3 : baslik.includes(ilk) ? 2 : 1;
 }
-const terimlereAyir = (v: string) => normalize(v.trim()).split(/\s+/).filter(Boolean);
+const terimlereAyir = (v: string) => aramaMetni(v).split(/\s+/).filter(Boolean);
 
 // Kurum haberleri: otomatik veri yenileme, filtre ve sayfalama.
 // ── Araç dizini ──
@@ -148,6 +148,7 @@ if (dir) {
   if (!radios.some(r => r.checked)) radios[0].checked = true;
 
   const uygula = () => {
+    dir.toggleAttribute('data-aranan', !!input.value.trim());
     const terimler = terimlereAyir(input.value);
     const alan = radios.find(r => r.checked)?.value ?? '';
     let n = 0;
@@ -254,7 +255,7 @@ if (temaBtn) {
   };
   const etiketler: Record<Tema, string> = {
     light: 'Koyu temaya geç',
-    dark: 'Solgunlaştırma moduna geç',
+    dark: 'Soluk temaya geç',
     desaturate: 'Açık temaya geç',
   };
   const etiket = () => {

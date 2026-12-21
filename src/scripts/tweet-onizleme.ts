@@ -1,27 +1,6 @@
-const POPOVER_ID = 'tweet-onizleme';
+import { mediaCandidates } from '../lib/x-gorsel';
 
-function mediaCandidates(source: string): string[] {
-  if (!/^https:\/\//i.test(source)) return [];
-  try {
-    const url = new URL(source);
-    if (url.hostname !== 'pbs.twimg.com' || !url.pathname.startsWith('/media/')) return [url.href];
-    // Some X CDN originals return 404 even though the preview size is available.
-    const preview = new URL(url);
-    const extension = preview.pathname.match(/\.(jpe?g|png|webp)$/i);
-    if (extension) {
-      preview.pathname = preview.pathname.slice(0, -extension[0].length);
-      if (!preview.searchParams.has('format')) {
-        preview.searchParams.set('format', extension[1].toLowerCase().replace('jpeg', 'jpg'));
-      }
-    }
-    preview.searchParams.set('name', 'medium');
-    const direct = new URL(url);
-    direct.searchParams.delete('name');
-    return [...new Set([preview.href, direct.href, url.href])];
-  } catch {
-    return [];
-  }
-}
+const POPOVER_ID = 'tweet-onizleme';
 
 function bindTweetPreview(): void {
   const popover = document.getElementById(POPOVER_ID) as (HTMLElement & {

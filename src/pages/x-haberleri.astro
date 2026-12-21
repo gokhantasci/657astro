@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import XKart from '../components/XKart.astro';
+import akis from '../data/haber-akisi.json';
+import kaynaklar from '../data/x-kaynaklari.json';
+const hesaplar = kaynaklar.filter(k => k.grup === 'haber');
+---
+<Layout title="X haberleri" description="Haber ajansları ve afet kurumlarından son X gönderileri." path="/x-haberleri/">
+ <header class="portal-sayfa-basligi">
+  <div class="container">
+   <nav class="crumbs" aria-label="Konum"><a href="/#x-haberleri">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">X haberleri</span></nav>
+   <h1>X haberleri</h1>
+   <nav class="hesaplar" aria-label="Kaynak hesaplar">
+    {hesaplar.map(k => <a href={`https://x.com/${k.handle}`} target="_blank" rel="noopener noreferrer">@{k.handle}</a>)}
+   </nav>
+  </div>
+ </header>
+ <div class="container">
+  <div class="akis" data-x-arsiv={akis.kontrolTarihi}>
+   {akis.xHaberleri.map(h => <XKart h={h}/>)}
+  </div>
+ </div>
+</Layout>
+<script>import '../scripts/duyuru-guncelle';</script>
+<style>
+ .hesaplar {display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:var(--text-sm)}
+ .hesaplar a {color:var(--color-accent-text);text-decoration:none}
+ .hesaplar a:hover {text-decoration:underline}
+ .akis {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:16px;padding-block:24px}
+ .akis :global(.x-kart) {background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:14px}
+ .akis :global(.x-kart:hover) {border-color:var(--color-accent)}
+ .akis :global([data-x-gorsel]) {width:100%;object-fit:contain;max-height:330px}
+</style>
