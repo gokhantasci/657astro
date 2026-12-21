@@ -200,11 +200,11 @@ export interface SinavKaydi {
   sorular: GysSoru[];
 }
 
-/** Soru sayısı ve süresi tanımlı (seçilebilir) sınav düğümleri; ağaç sırasıyla. */
+/** Soru sayısı belirli sınavlar ve açıkça işaretlenmiş sınav rehberleri; ağaç sırasıyla. */
 export const gysSinavlar: SinavKaydi[] = (() => {
   const liste: SinavKaydi[] = [];
   const gez = (d: GysAgacDugum) => {
-    if (d.sinavSoruSayisi) {
+    if (d.sinavSoruSayisi || d.profilSayfasi) {
       liste.push({ dugum: d, yol: dugumYolu(gysKok, d.id), sorular: dugumSorulari(d, gysSorular) });
     }
     for (const c of d.cocuklar ?? []) {

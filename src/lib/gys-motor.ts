@@ -80,6 +80,7 @@ export interface GysAgacDugum {
   ilanSurumu?: string;
   resmiEk2Url?: string;
   kapsamKaynakUrl?: string;
+  profilSayfasi?: boolean;
   ortakKota?: number;
   alanKota?: number;
   soruKotasi?: number;
