@@ -70,8 +70,8 @@ export async function antetliPdf(root:HTMLElement){
  const baslik=root.dataset.belgeBaslik??document.title,kurum=root.dataset.belgeKurum??'',kaynak=root.dataset.belgeKaynak??'';
  const doc:TDocumentDefinitions={
   info:{title:baslik,author:'657.com.tr',subject:kurum+' - arşiv nüshası'},pageSize:'A4',pageMargins:[42,106,42,48],defaultStyle:{font:'Noto',fontSize:11,color:'#132036'},
-  header:()=>({margin:[42,26,42,0],stack:[{columns:[{image:'data:image/png;base64,'+logo,width:36,height:36},{width:'*',stack:[{text:'657.com.tr',fontSize:19,color:'#132036'},{text:'Belge arşivi',fontSize:9,color:'#59657a'}],margin:[10,0,0,0]},{text:kurum,fontSize:9,color:'#59657a',alignment:'right',width:155,margin:[0,12,0,0]}]},{canvas:[{type:'line',x1:0,y1:12,x2:511,y2:12,lineWidth:1.5,lineColor:'#c8102e'}]}]}),
-  content:[{text:baslik,fontSize:14,lineHeight:1.2,margin:[0,0,0,12]},{text:[{text:'Kaynak: '+kurum+'  ·  ',color:'#59657a'},{text:'Özgün PDF',link:kaynak,color:'#b00d27'}],fontSize:8,margin:[0,0,0,18]},...antetIcerigi(source,images)],
+  header:()=>({margin:[42,26,42,0],stack:[{columns:[{image:'data:image/png;base64,'+logo,width:36,height:36},{width:'*',stack:[{text:'657.com.tr',fontSize:19,color:'#132036'},{text:'Belge arşivi',fontSize:9,color:'#59657a'}],margin:[10,0,0,0]},{text:kurum,fontSize:9,color:'#59657a',alignment:'right',width:155,margin:[0,12,0,0]}]},{canvas:[{type:'line',x1:0,y1:12,x2:511,y2:12,lineWidth:1.5,lineColor:'#8e1b30'}]}]}),
+  content:[{text:baslik,fontSize:14,lineHeight:1.2,margin:[0,0,0,12]},{text:[{text:'Kaynak: '+kurum+'  ·  ',color:'#59657a'},{text:'Özgün PDF',link:kaynak,color:'#8e1b30'}],fontSize:8,margin:[0,0,0,18]},...antetIcerigi(source,images)],
   footer:(page,total)=>({columns:[{text:'657.com.tr · Belge arşivi',alignment:'left'},{text:`${page} / ${total}`,alignment:'right'}],fontSize:8,color:'#59657a',margin:[42,16,42,0]})
  };
  return pdf.createPdf(doc).getBlob();

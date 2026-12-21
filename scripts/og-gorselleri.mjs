@@ -45,8 +45,8 @@ function svg(baslik, alt) {
   const s = satirlar(baslik, 30, 4);
   const boy = s.length > 3 ? 60 : 68, y0 = 300 - ((s.length - 1) * boy * 1.18) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#132036"/><rect y="618" width="1200" height="12" fill="#c8102e"/>
-<rect x="72" y="64" width="112" height="60" rx="8" fill="#c8102e"/>
+<rect width="1200" height="630" fill="#132036"/><rect y="618" width="1200" height="12" fill="#8e1b30"/>
+<rect x="72" y="64" width="112" height="60" rx="8" fill="#8e1b30"/>
 <text x="128" y="107" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#ffffff">657</text>
 <text x="198" y="107" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#ffffff">.com.tr</text>
 <text x="72" y="190" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#aab6c9">${esc(alt)}</text>

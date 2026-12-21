@@ -53,7 +53,7 @@ const jsonLd = [
 
   <div class="container page" data-ds-root>
     <div class="panel ds-filtre" data-solid>
-      <input id="ds-ara" type="search" class="ds-ara" placeholder="Dilekçe ara (Örn: boşanma protokolü, veraset, icra itiraz, kira tespit, suç duyurusu...)" autocomplete="off" />
+      <input id="ds-ara" type="search" class="ds-ara" aria-label="Dilekçe şablonu ara" placeholder="Dilekçe ara (Örn: boşanma protokolü, veraset, icra itiraz, kira tespit, suç duyurusu...)" autocomplete="off" />
       <div class="ds-alanlar" role="group" aria-label="Hukuk alanı">
         <button type="button" class="btn btn--kucuk is-aktif" data-ds-alan="">Tümü ({dilekceSablonlari.length})</button>
         {dilekceAlanlari.map((alan) => (

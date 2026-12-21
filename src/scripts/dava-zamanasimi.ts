@@ -52,7 +52,7 @@ if (root) {
     row.innerHTML = `
       <select class="dz-inp" data-f="tur" aria-label="Kesme nedeni">${turOptions}</select>
       <input class="dz-inp" type="date" data-f="tarih" aria-label="İşlem tarihi" value="${esc(k.tarih ?? '')}" />
-      <input class="dz-inp" type="text" data-f="aciklama" placeholder="Kısa not (opsiyonel)" value="${esc(k.aciklama ?? '')}" />
+      <input class="dz-inp" type="text" data-f="aciklama" aria-label="Kesme işlemi kısa notu" placeholder="Kısa not (opsiyonel)" value="${esc(k.aciklama ?? '')}" />
       <button type="button" class="btn btn--quiet btn--kucuk dz-sil" aria-label="Satırı sil">Sil</button>
     `;
     row.querySelector('.dz-sil')!.addEventListener('click', () => {
@@ -75,7 +75,7 @@ if (root) {
       <select class="dz-inp" data-f="tur" aria-label="Durma nedeni">${turOptions}</select>
       <input class="dz-inp" type="date" data-f="baslangic" aria-label="Durma başlangıcı" value="${esc(d.baslangic ?? '')}" />
       <input class="dz-inp" type="date" data-f="bitis" aria-label="Yeniden başlama tarihi" value="${esc(d.bitis ?? '')}" />
-      <input class="dz-inp" type="text" data-f="aciklama" placeholder="Açıklama (opsiyonel)" value="${esc(d.aciklama ?? '')}" />
+      <input class="dz-inp" type="text" data-f="aciklama" aria-label="Durma dönemi açıklaması" placeholder="Açıklama (opsiyonel)" value="${esc(d.aciklama ?? '')}" />
       <button type="button" class="btn btn--quiet btn--kucuk dz-sil" aria-label="Satırı sil">Sil</button>
     `;
     row.querySelector('.dz-sil')!.addEventListener('click', () => {
@@ -98,7 +98,7 @@ if (root) {
       <select class="dz-inp" data-f="tur" aria-label="Etkisiz işlem türü">${turOptions}</select>
       <input class="dz-inp" type="date" data-f="tarih" aria-label="İşlem / başlangıç tarihi" value="${esc(e.tarih ?? '')}" />
       <input class="dz-inp" type="date" data-f="bitis" aria-label="Bitiş tarihi (varsa)" value="${esc(e.bitis ?? '')}" />
-      <input class="dz-inp" type="text" data-f="aciklama" placeholder="Not (opsiyonel)" value="${esc(e.aciklama ?? '')}" />
+      <input class="dz-inp" type="text" data-f="aciklama" aria-label="Bilgi satırı notu" placeholder="Not (opsiyonel)" value="${esc(e.aciklama ?? '')}" />
       <button type="button" class="btn btn--quiet btn--kucuk dz-sil" aria-label="Satırı sil">Sil</button>
     `;
     row.querySelector('.dz-sil')!.addEventListener('click', () => {

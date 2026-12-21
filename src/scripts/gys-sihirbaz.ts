@@ -159,7 +159,12 @@ export function sihirbazKur(a: SihirbazAyar) {
       ${ilk ? '' : `<div class="gys-sihirbaz__alt">
         <button type="button" class="btn btn--quiet" data-sh-onceki>Geri</button>
         <button type="button" class="gys-metin-btn" data-sh-sifirla>Kurum değiştir</button>
-        ${son ? `<button type="button" class="btn" data-sh-devam ${soruSayisi(secili) ? '' : 'disabled'}>${soruSayisi(secili) ? 'Seçimi tamamla' : 'Hazırlanıyor'}</button>` : ''}
+        ${son ? (soruSayisi(secili)
+          ? `<button type="button" class="btn" data-sh-devam>Seçimi tamamla</button>`
+          : `<button type="button" data-sh-devam hidden disabled></button><button type="button" class="btn" data-sh-kapat>Tamam, kapat</button>`) : ''}
+      </div>
+      ${son && !soruSayisi(secili) ? `<p class="gys-ipucu" role="status">Bu sınavın soruları henüz eklenmedi. Konuları ve resmî kaynağı yukarıda inceleyebilirsiniz.</p>` : ''}
+      <div hidden>
       </div>`}`;
 
     const ara = ic.querySelector<HTMLInputElement>('[data-sh-ara]');

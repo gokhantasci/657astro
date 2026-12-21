@@ -30,9 +30,9 @@ dialog.gys-sihirbaz-pencere {
 .sh-kurum:is(:hover,:focus-visible,[aria-pressed=true]) { background:var(--r2); border-color:var(--r); }
 .sh-kurum:focus-visible, .sh-iz button:focus-visible {outline: 3px solid var(--r);outline-offset:2px}
 .sh-logo,.sh-iz img {background:white;border-radius:50%;flex:none;display:grid;place-items:center;box-sizing:content-box;color:#165578}
-.sh-logo {width:44px;height:44px;padding:3px}
-.sh-logo img,.sh-iz img {object-fit:contain}
-.sh-iz img {padding:3px;}
+.sh-logo {width:46px;height:46px;padding:0;overflow:hidden;box-shadow:0 0 0 1px var(--cz)}
+.sh-logo img {display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.sh-iz img {object-fit:cover;padding:0;overflow:hidden;box-shadow:0 0 0 1px var(--cz)}
 .sh-kurum strong,.sh-kurum small {display:block;overflow-wrap:anywhere;}
 .sh-kurum strong {font:650 1rem/1.25 var(--font-body)}
 .sh-kurum small {font:500 .825rem/1.35 var(--font-body);margin-top:4px;color:var(--ink2)}
@@ -55,7 +55,6 @@ dialog.gys-sihirbaz-pencere {
   .sh-kurum {min-height:70px;padding:10px;gap:12px}
   .sh-kurum::after {content:'›';margin-left:auto;color:var(--ink2);font-size:1.2rem}
   .sh-kurum strong {font-size:.97rem}
-  .sh-logo {padding:1px}
   .gys-sihirbaz-pencere .gys-sihirbaz__alt {gap:6px}
   .gys-sihirbaz-pencere .gys-sihirbaz__alt .btn {padding-inline:10px;font-size:.875rem}
   .gys-sihirbaz-pencere .gys-sihirbaz__alt .gys-metin-btn {font-size:.825rem}

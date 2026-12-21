@@ -825,7 +825,7 @@ const DENEME_CSS = `${kitapCss('#1d8fd1', '#7cc4ec')}
 .dk-tur b{font-size:30pt;line-height:1;}
 .dk-grup{font-size:9pt;line-height:1.25;}
 .dk-marka{text-align:center;font-weight:700;font-size:10pt;line-height:1.35;}
-.dk-marka b{display:block;font-size:13pt;color:#c8102e;}
+.dk-marka b{display:block;font-size:13pt;color:#8e1b30;}
 .dk-ad{text-align:center;color:#1d8fd1;font-weight:700;margin:16mm 0 6mm;}
 .dk-ad p{margin:0;font-size:12pt;}
 .dk-ad .dk-tarih{font-size:14pt;margin-top:1mm;}

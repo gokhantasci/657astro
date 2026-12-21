@@ -42,7 +42,7 @@ html[data-sub-tema="gys"] {
   .gys-ust { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--sayfa); }
   .gys-ust__ic { display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding: .5rem var(--yan); }
   .gys-ust__marka { display: flex; align-items: center; gap: .45rem; flex: none; min-height: 2.75rem; color: var(--ink); font: 700 1.25rem/1 var(--font-display); text-decoration: none; }
-  .gys-ust__marka b { background: #c8102e; color: #fff; padding: .28em .4em; font-weight: inherit; }
+  .gys-ust__marka b { background: #8e1b30; color: #fff; padding: .28em .4em; font-weight: inherit; }
   .gys-ustnav { display: flex; gap: .25rem; margin: 0 0 0 1rem; padding: 0; background: none; border: 0; }
   .gys-ustnav a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .8rem; color: var(--ink); font-weight: 600; text-decoration: none; }
   .gys-ustnav i { width: 1.05rem; height: 1.05rem; border: 2px solid var(--r); border-radius: 50%; background: linear-gradient(var(--r), var(--r)) bottom / 100% 0 no-repeat; transition: background-size .2s; }
@@ -681,7 +681,7 @@ html.gys-odak[data-sub-tema="gys"] {
     .gys-sel--iki { padding-top: 1.2rem; }
     .gys-altmenu { flex-wrap: nowrap; gap: 0 1.2rem; margin-bottom: .7rem; overflow-x: auto; scrollbar-width: none; }
     .gys-altmenu a { flex: none; }
-    .gys-manset__yan :is(h1, .gys-gorunum-baslik) { font-size: 1.25rem; }
+    .gys-manset__yan :is(h1, .gys-gorunum-baslik) { font-size: 1.4rem; }
     .gys-manset__yan p { margin-top: .1rem; font-size: .92rem; }
     .gys-manset__gun p { display: none; }
     .gys-sayac-bal { grid-template-columns: repeat(20, 1fr); gap: .2rem; margin: .35rem 0 .2rem; }
