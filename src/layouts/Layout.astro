@@ -241,11 +241,11 @@ const ld = [
   <main id="main" data-paylas-kok={paylasimKoku&&yerelYol(paylasimKoku)}>
    <slot/>
    {veriTarihi&&arac&&path!=='/adli-sicil-tekerrur/'&&<p class="container veri-tarihi">{arac.category==='maas'?'Hesapta kullanılan son katsayı dönemi':'Hesapta kullanılan son harç ve vekâlet tarifesi'} <time datetime={veriTarihi}>{gun(veriTarihi)}</time> tarihinden itibaren geçerlidir.</p>}
-   {(kullanimSayaci || (!sayacIcerikte && path !== '/')) && (
+   {(kullanimSayaci || !sayacIcerikte) && (
     <div class="container sayfa-sayac-alt">
      <div class="sayfa-sayac-alt__ic">
       {kullanimSayaci&&<HesaplamaSayaci tur={kullanimSayaci.anahtar}/>}
-      {!sayacIcerikte && path !== '/' && <div class="sayfa-okunma-bandi"><SayfaOkunmaRozeti path={path} icerde={true}/></div>}
+      {!sayacIcerikte && <div class="sayfa-okunma-bandi"><SayfaOkunmaRozeti path={path} icerde={true}/></div>}
      </div>
     </div>
    )}

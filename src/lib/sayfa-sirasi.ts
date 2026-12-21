@@ -15,6 +15,9 @@ export const sonSira = [
 ];
 export const adlar = new Map<string,string>(sonSira.map(([url,ad]) => [url,ad]));
 adlar.set('/kurum-haberleri/','Kurum Duyuruları');
+adlar.set('/kurum-haberleri/duyurular/','Resmî kurum duyuruları');
+adlar.set('/kurum-haberleri/x/','Kurum X gönderileri');
+adlar.set('/x-haberleri/','X haberleri');
 export function ad(url:string) {
   return adlar.get(url) ?? decodeURIComponent(url.split('/').filter(Boolean).pop() ?? '').replaceAll('-', ' ')
     .replace(/(^| )\p{L}/gu, c=>c.toLocaleUpperCase('tr-TR'));

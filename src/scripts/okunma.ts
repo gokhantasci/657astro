@@ -1,6 +1,6 @@
 import {yerelYol} from '../lib/site-yolu';
 import {takvimTarihi} from '../lib/bicim';
-type Sayac={sayi:number;bugun:number;baslangic:string};
+type Sayac={sayi:number;bugun:number;baslangic:string;yerel?:boolean};
 const requests=new Map<string,Promise<Sayac>>();
 const API=import.meta.env.PUBLIC_OKUNMA_API||yerelYol('/_657-servis/api/okunma');
 async function kaydet(path:string,api:string):Promise<Sayac>{
@@ -26,9 +26,12 @@ export function okunmayiGoster(el:HTMLElement,path:string,taban=0){
  requests.get(path)!.then(d=>{
   if(el.dataset.okunmaPath!==path)return;
   bugun.textContent=`Bugün: ${d.bugun.toLocaleString('tr-TR')}`;
-  toplam.textContent=`Toplam: ${(taban+d.sayi).toLocaleString('tr-TR')} kez okundu`;
+  toplam.textContent=`Toplam: ${((d.yerel ? 0 : taban)+d.sayi).toLocaleString('tr-TR')} kez okundu`;
   el.title=`Toplam: arşiv tabanı + ortak servis. Günlük ölçüm başlangıcı: ${takvimTarihi(d.baslangic)} (Türkiye saati).`;
-  durum.textContent='';durum.hidden=true;
+  if (d.yerel) {
+   el.title='Yerel önizleme sunucusu yeniden başladığında sıfırlanır.';
+   durum.textContent=' · Yerel önizleme'; durum.hidden=false;
+  } else {durum.textContent='';durum.hidden=true;}
  }).catch(()=>{
   if(el.dataset.okunmaPath!==path)return;
   durum.textContent=taban ? ' · Canlı sayaç okunamadı; toplam arşiv değeridir.' : ' · Canlı sayaç okunamadı.';

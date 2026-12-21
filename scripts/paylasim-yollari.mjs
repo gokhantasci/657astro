@@ -1,3 +1,4 @@
+import { yerelOkunma } from './yerel-okunma.mjs';
 import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
 import { gysAdaletYoluMu, gysEskiProfilHedefi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
 
@@ -49,6 +50,7 @@ function gysProfilOnizleme(req, res, next) {
 }
 
 export function devMiddlewareKur(server) {
+  const okunma = yerelOkunma();
   const yollar = paylasimYollari();
 
   const wrapTrailingSlash = () => {
@@ -58,6 +60,7 @@ export function devMiddlewareKur(server) {
       server.middlewares.stack[origIdx].handle = function devTrailingSlashWrapper(req, res, next) {
         const rawUrl = req.url || '/';
         const [yol, sorgu] = rawUrl.split('?');
+        if (yol === '/_657-servis/api/okunma' && req.method === 'POST') return okunma(req, res);
 
         // Windows'ta başka sürücüye bağlı node_modules için Vite bazen sürücü harfini atlar.
         const font = yol.match(/\/node_modules\/@fontsource\/(red-hat-(?:text|display|mono))\/files\/(\1-[a-z0-9-]+\.woff2?)$/);
