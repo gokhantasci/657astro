@@ -519,3 +519,20 @@ test('portal 657 X arşivlerinde kart boyu sabit, Daha yalnız taşan metni aça
   }
   expect(hatalar).toEqual([]);
 });
+
+test('vitrin çizimleri her uygulamayla birlikte değişir', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 960});
+  await page.goto('/');
+  const cards = page.locator('[data-vitrin-kart]');
+  const active = cards.filter({visible:true});
+  const seen = new Set<string | null>();
+  const n = await cards.count();
+  expect(n).toBeGreaterThanOrEqual(13);
+  for (let i = 0; i < n; i++) {
+    const svg = active.locator('svg[data-vitrin-cizim]');
+    await expect(svg).toBeVisible();
+    seen.add(await svg.getAttribute('data-vitrin-cizim'));
+    await active.locator('[data-vitrin-sonraki]').click();
+  }
+  expect(seen.size).toBe(n);
+});
