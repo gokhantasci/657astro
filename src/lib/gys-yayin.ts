@@ -12,7 +12,6 @@ const soruPaketleri = import.meta.glob<GysSoru[]>('../data/gys-sorular*.json', {
   import: 'default',
 });
 import {
-  dugumBolumleri,
   dugumSorulari,
   dugumYolu,
   konuSorulariniBul,
@@ -200,11 +199,11 @@ export interface SinavKaydi {
   sorular: GysSoru[];
 }
 
-/** Soru sayısı ve süresi tanımlı (seçilebilir) sınav düğümleri; ağaç sırasıyla. */
+/** Soru sayısı belirli sınavlar ve açıkça işaretlenmiş sınav rehberleri; ağaç sırasıyla. */
 export const gysSinavlar: SinavKaydi[] = (() => {
   const liste: SinavKaydi[] = [];
   const gez = (d: GysAgacDugum) => {
-    if (d.sinavSoruSayisi) {
+    if (d.sinavSoruSayisi || d.profilSayfasi) {
       liste.push({ dugum: d, yol: dugumYolu(gysKok, d.id), sorular: dugumSorulari(d, gysSorular) });
     }
     for (const c of d.cocuklar ?? []) {
@@ -238,8 +237,19 @@ export const sadeAd = (ad: string) => ad
   .replaceAll(' · ', ', ')
   .trim();
 
+// Dersin tamamı yerine madde veya soru kimliği ile sınırlı profiller de var.
+// Soru sayfasını, seçicinin kullandığı gerçek üyeliklerden üret.
+const sinavlarBySoru = new Map<string, SinavKaydi[]>();
+for (const sinav of gysSinavlar) {
+  for (const soru of sinav.sorular) {
+    const grup = sinavlarBySoru.get(soru.id);
+    if (grup) grup.push(sinav);
+    else sinavlarBySoru.set(soru.id, [sinav]);
+  }
+}
+
 export function soruSinavlari(s: GysSoru): SinavKaydi[] {
-  return gysSinavlar.filter((x) => dugumBolumleri(x.dugum).has(s.bolum));
+  return [...(sinavlarBySoru.get(s.id) ?? [])];
 }
 
 export interface SinavSayfasi {

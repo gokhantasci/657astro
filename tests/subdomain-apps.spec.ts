@@ -13,13 +13,13 @@ test('GYS bağımsız subdomain sitesi (/gys-app/): light varsayılan tema, çal
   const secici = page.locator('[data-gys-sihirbaz]');
   await expect(secici).toBeVisible();
   await expect(secici).toContainText('Adalet Bakanlığı');
+  await expect(secici).toContainText('Millî Eğitim Bakanlığı');
+  await secici.locator('[data-sh-sec="kurum-adalet"]').click();
   await expect(secici).not.toContainText('Millî Eğitim Bakanlığı');
   await secici.locator('[data-sh-sec="adalet-bakanligi"]').click();
-  await secici.locator('[data-sh-devam]').click();
   await expect(secici).toContainText('Görevde Yükselme Sınavı');
   await expect(secici).toContainText('Ünvan Değişikliği Sınavı');
   await secici.locator('[data-sh-sec="adalet-pgm-gys"]').click();
-  await secici.locator('[data-sh-devam]').click();
   await secici.locator('[data-sh-sec="zabit-katibi"]').click();
   await secici.locator('[data-sh-devam]').click();
   await expect(secici).toBeHidden();

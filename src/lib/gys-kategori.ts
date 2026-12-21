@@ -95,3 +95,20 @@ export function agaciDogrula(kok: GysAgacDugum): string[] {
   })(kok, kok.id);
   return hatalar;
 }
+
+/** Uzlaştırmacı profili sadece kendi doğrulanmış alan havuzunu kullanır. */
+export const UZLASTIRMACI_PROFIL_ID = 'uzlastirmaci-sinavi';
+
+export function calismaKonuGruplari(unvan: GysAgacDugum) {
+  return (unvan.cocuklar ?? []).filter((d) => d.tur === 'alan').map((grup) => {
+    const ortak = grup.id === `${unvan.id}-ortak`;
+    return { tur: ortak ? 'ortak' : 'alan', ad: ortak ? 'Ortak konular' : unvan.id === UZLASTIRMACI_PROFIL_ID ? 'Uzlaştırma dersleri' : 'Göreve özel konular', grup };
+  });
+}
+
+/** Eski oturumun kayıtlarını silmeden seçilen sınava yabancı oturumu gizler. */
+export function kapsamaGoreOturumMu(kok: GysAgacDugum, secilenId: string, kayitId: string): boolean {
+  const secilen = kapsamDugumu(kok, secilenId).id;
+  const kayit = kapsamDugumu(kok, kayitId).id;
+  return (secilen !== UZLASTIRMACI_PROFIL_ID && kayit !== UZLASTIRMACI_PROFIL_ID) || secilen === kayit;
+}

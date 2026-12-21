@@ -1,17 +1,17 @@
 {
-  "tarih": "2026-12-18",
-  "testNotu": "K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak maddesi çözümlendi.",
+  "tarih": "2026-12-21",
+  "testNotu": null,
   "toplam": {
     "toplam": 37137,
-    "aktif": 18227,
-    "pasif": 18910,
+    "aktif": 18153,
+    "pasif": 18984,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18227
+    "benzersizAktif": 18153
   },
   "paketDogrulama": {
-    "aktif": 18227,
-    "kaynakSha256": "68ae81fb1ada49c7002783ee36f54ca86dcd9552e945f0f64349a67375197136",
-    "paketSha256": "68ae81fb1ada49c7002783ee36f54ca86dcd9552e945f0f64349a67375197136"
+    "aktif": 18153,
+    "kaynakSha256": "fc9e609d1d1f1b4b1defe44511ec1d51c90f8749c7ff2bce29e9d5f2fc741081",
+    "paketSha256": "fc9e609d1d1f1b4b1defe44511ec1d51c90f8749c7ff2bce29e9d5f2fc741081"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
@@ -24,6 +24,7 @@
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
     "hatali-madde-atfi-ek43-ek8": 1,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
+    "tekrar-eden-soru-k1114": 6,
     "resmi-madde-eslesmesi-bekliyor": 21,
     "gecici-madde-guncellik-denetimi-bekliyor": 2,
     "mukerrer-soru": 28,
@@ -36,11 +37,13 @@
     "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36,
     "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1,
     "pilot-resmi-kaynak-mukerrer": 1,
+    "tekrar-eden-ayrim-klonu-k1114": 63,
     "aciklama-yer-tutucu-incelemede": 3,
     "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
     "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6,
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
+    "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
@@ -87,6 +90,7 @@
     "dusuk-guven-incelemede": 16,
     "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8,
     "sik-uzunlugu-ipucu-yeniden-yazim-bekliyor": 6,
+    "tekrar-eden-kok-k1112": 4,
     "pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi": 1,
     "kural-denetimi-bekliyor": 6
   },
@@ -181,13 +185,14 @@
     {
       "dosya": "gys-sorular-eh-adalet-personel.json",
       "toplam": 809,
-      "aktif": 737,
-      "pasif": 72,
+      "aktif": 736,
+      "pasif": 73,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 42,
         "kaynak-cevap-anlam-denetimi-bekliyor": 2,
-        "guven-esigi-altinda": 28
+        "guven-esigi-altinda": 28,
+        "tekrar-eden-soru-k1114": 1
       }
     },
     {
@@ -237,14 +242,15 @@
     {
       "dosya": "gys-sorular-eh-magdur-aile.json",
       "toplam": 1902,
-      "aktif": 1695,
-      "pasif": 207,
+      "aktif": 1632,
+      "pasif": 270,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "mukerrer-soru": 1,
         "guven-esigi-altinda": 201,
         "sistemde-tekrar": 4,
-        "pilot-resmi-kaynak-mukerrer": 1
+        "pilot-resmi-kaynak-mukerrer": 1,
+        "tekrar-eden-ayrim-klonu-k1114": 63
       }
     },
     {
@@ -300,14 +306,16 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2249,
-      "pasif": 282,
+      "aktif": 2246,
+      "pasif": 285,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
         "sistemde-tekrar": 46,
         "guven-esigi-altinda": 230,
-        "aciklama-yer-tutucu-incelemede": 2
+        "aciklama-yer-tutucu-incelemede": 2,
+        "tekrar-eden-soru-k1114": 2,
+        "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1
       }
     },
     {
@@ -442,8 +450,8 @@
     {
       "dosya": "gys-sorular-kamusinav-resmi-eslesme.json",
       "toplam": 292,
-      "aktif": 222,
-      "pasif": 70,
+      "aktif": 219,
+      "pasif": 73,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
@@ -469,6 +477,7 @@
         "guven-esigi-altinda: Bilim, Sanayi ve Teknoloji Bakanlığı adı Sanayi ve Teknoloji Bakanlığına dönüştü; güncellik kanıtlanamadı.": 1,
         "guven-esigi-altinda: \"Bağlı olduğu meslek odasına\" çeldiricisi m.27 uyarınca da doğru (meslek sicili için odalara bildirilir); çoklu doğru riski, #71 ile yinelenen.": 1,
         "guven-esigi-altinda: m.46 Devlet Personel Başkanlığı kurumunun güncel durumu şüpheli (CBK sonrası); 'Cumhurbaşkanlığı' çeldiricisi tartışmalı": 1,
+        "tekrar-eden-soru-k1114": 3,
         "guven-esigi-altinda: 'tasvip' = onay; 'İçişleri Bakanlığının onayı ile' içeren çeldiriciler doğru sayılabilir; bucak sistemi güncelliği şüpheli": 1,
         "guven-esigi-altinda: Cumhurbaşkanı onayı içeren çeldiriciler (teklif+onay) doğru sayılabilir; bucak hükmünün güncelliği şüpheli": 1,
         "guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)": 7,
@@ -715,10 +724,12 @@
     {
       "dosya": "gys-sorular-ozgun-mevzuat-a-02.json",
       "toplam": 70,
-      "aktif": 70,
-      "pasif": 0,
+      "aktif": 69,
+      "pasif": 1,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "tekrar-eden-kok-k1112": 1
+      }
     },
     {
       "dosya": "gys-sorular-ozgun-mevzuat-b-02.json",
@@ -757,10 +768,12 @@
     {
       "dosya": "gys-sorular-ozgun-mevzuat-f-02.json",
       "toplam": 124,
-      "aktif": 124,
-      "pasif": 0,
+      "aktif": 121,
+      "pasif": 3,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "tekrar-eden-kok-k1112": 3
+      }
     },
     {
       "dosya": "gys-sorular-ozgun-mevzuat-g-02.json",

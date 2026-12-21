@@ -158,7 +158,7 @@ const jsonLd = [
             <span class="gys-dizin__no" aria-hidden="true">›</span>
             <span class="gys-dizin__ad">
               <a href={hedef}>{sadeAd(s.dugum.ad)}</a>
-              <small>{[sTur, kapsamEtiket, `${s.dugum.sinavSoruSayisi} soru`, `${s.dugum.sinavSureDk} dk`, `baraj ${s.dugum.gecmePuani}`].filter(Boolean).join(', ')}</small>
+              <small>{[sTur, kapsamEtiket, `${s.dugum.sinavSoruSayisi} soru`, s.dugum.sinavSureDk && `${s.dugum.sinavSureDk} dk`, s.dugum.gecmePuani != null && `baraj ${s.dugum.gecmePuani}`].filter(Boolean).join(', ')}</small>
             </span>
             <span class="gys-dizin__sag">
               <span class="gys-sayac num">{s.sorular.length.toLocaleString('tr-TR')} benzersiz soru</span>

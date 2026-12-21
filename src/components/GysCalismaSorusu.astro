@@ -3,7 +3,7 @@ import GysIcerik from './GysIcerik.astro';
 import GysSinavListesi from './GysSinavListesi.astro';
 import type { GysSoru } from '../lib/gys-motor';
 import { soruDuzMetin } from '../lib/gys-soru-bicim';
-import { aciklamaHtml, aciklamaMetni } from '../lib/gys-aciklama';
+import { aciklamaHtml, aciklamaMetni, gorunenYanlisGerekceleri } from '../lib/gys-aciklama';
 import {
   SEVIYE_AD,
   bolumAd,
@@ -29,6 +29,7 @@ const { soru, onceki, sonraki, sira, toplam, resmiYol } = Astro.props as {
 };
 const hazir = statikSoru(soru);
 const dogruSik = hazir.siklar.find((s) => s.dogru)!;
+const yanlisGerekceleri = gorunenYanlisGerekceleri(hazir);
 const sinavlar = soruSinavlari(soru);
 const konular = soruKonulari(soru);
 const dayanak = soruDayanak(soru);
@@ -77,6 +78,11 @@ const jsonLd = [
       <div class="gys-cevap__ic">
         <p class="gys-cevap__dogru" role="status" data-gys-statik-sonuc>Doğru cevap: {dogruSik.harf}) {dogruSik.metin}</p>
         <div set:html={aciklamaHtml(soru.aciklama, dogruSik.harf)} />
+        {yanlisGerekceleri.length > 0 && (
+          <details><summary>Diğer şıklar neden yanlış?</summary><ul>
+            {yanlisGerekceleri.map(({ harf, metin }) => <li><strong>{harf})</strong> {metin}</li>)}
+          </ul></details>
+        )}
         {soru.dogru.length > 1 && (
           <>
             <p>Bu soru sınav ekranında değişen şıklarla sorulur. Doğru kabul edilen bütün cevaplar:</p>

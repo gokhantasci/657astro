@@ -2,17 +2,16 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-18
-Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak maddesi çözümlendi.
+Son üretim: 2026-12-21
 
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37137**
-- Benzersiz etkin soru kimliği: **18227**
-- Aktif (`pasif` değil): **18227**
-- Pasif (karantina/bekleyen dâhil): **18910**
+- Benzersiz etkin soru kimliği: **18153**
+- Aktif (`pasif` değil): **18153**
+- Pasif (karantina/bekleyen dâhil): **18984**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18227 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18153 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -30,6 +29,7 @@ Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak m
 | `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
 | `sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 64 |
+| `tekrar-eden-ayrim-klonu-k1114` | 63 |
 | `sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor` | 46 |
 | `sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 43 |
 | `sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 36 |
@@ -43,12 +43,14 @@ Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak m
 | `dot-soru-denetim-karantina-1cbk-mulga-iptal` | 11 |
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
 | `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
+| `tekrar-eden-soru-k1114` | 6 |
 | `dot-soru-denetim-duzenleme-gerekli-5442-5393` | 6 |
 | `mukerrer-soru-koku-yeniden-yazim-bekliyor` | 6 |
 | `sik-uzunlugu-ipucu-yeniden-yazim-bekliyor` | 6 |
 | `kural-denetimi-bekliyor` | 6 |
 | `dot-soru-denetim-karantina-7573` | 5 |
 | `dot-soru-denetim-duzenleme-gerekli-7573` | 4 |
+| `tekrar-eden-kok-k1112` | 4 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
@@ -58,6 +60,7 @@ Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak m
 | `hatali-madde-atfi-ek43-ek8` | 1 |
 | `pilot-bagimsiz-arsiv-cetveli-birlesik-hucre` | 1 |
 | `pilot-resmi-kaynak-mukerrer` | 1 |
+| `k955-cmk-253-3-bagimsiz-kabul-bekliyor` | 1 |
 | `pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz` | 1 |
 | `guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.` | 1 |
 | `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; çeldirici Cumhurbaşkanlığı da güncel uygulamada doğru sayılabilir, güncellik şüpheli.` | 1 |
@@ -106,16 +109,16 @@ Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak m
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
 | `gys-sorular-eh-657.json` | 1243 | 1114 | 129 | 0 |
-| `gys-sorular-eh-adalet-personel.json` | 809 | 737 | 72 | 0 |
+| `gys-sorular-eh-adalet-personel.json` | 809 | 736 | 73 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 949 | 810 | 0 |
-| `gys-sorular-eh-magdur-aile.json` | 1902 | 1695 | 207 | 0 |
+| `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 96 | 105 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2249 | 282 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2246 | 285 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
@@ -129,7 +132,7 @@ Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak m
 | `gys-sorular-kamusinav-ozgun-parti-01.json` | 17 | 17 | 0 | 0 |
 | `gys-sorular-kamusinav-parti2.json` | 40 | 0 | 40 | 0 |
 | `gys-sorular-kamusinav-parti3.json` | 40 | 0 | 40 | 0 |
-| `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 222 | 70 | 0 |
+| `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 219 | 73 | 0 |
 | `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 79 | 2 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
 | `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
@@ -155,12 +158,12 @@ Son test koşusu: K-980: iki 6284 yapılandırılmış dayanak; 458/458 kaynak m
 | `gys-sorular-ozgun-kapsam-ttk1.json` | 198 | 198 | 0 | 0 |
 | `gys-sorular-ozgun-kapsam-ttk2.json` | 168 | 168 | 0 | 0 |
 | `gys-sorular-ozgun-matematik-02.json` | 90 | 90 | 0 | 0 |
-| `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 70 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-a-02.json` | 70 | 69 | 1 | 0 |
 | `gys-sorular-ozgun-mevzuat-b-02.json` | 100 | 100 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-c-02.json` | 48 | 47 | 1 | 0 |
 | `gys-sorular-ozgun-mevzuat-d-02.json` | 92 | 92 | 0 | 0 |
 | `gys-sorular-ozgun-mevzuat-e-02.json` | 123 | 123 | 0 | 0 |
-| `gys-sorular-ozgun-mevzuat-f-02.json` | 124 | 124 | 0 | 0 |
+| `gys-sorular-ozgun-mevzuat-f-02.json` | 124 | 121 | 3 | 0 |
 | `gys-sorular-ozgun-mevzuat-g-02.json` | 92 | 92 | 0 | 0 |
 | `gys-sorular-parti10.json` | 30 | 30 | 0 | 0 |
 | `gys-sorular-parti11.json` | 24 | 24 | 0 | 0 |

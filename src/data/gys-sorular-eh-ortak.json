@@ -18183,19 +18183,17 @@
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5393 sayılı Belediye Kanunu’na göre, belediye başkanı ve meclis üyelerinin belediye ve bağlı kuruluşlarına karşı taahhüde girme, komisyonculuk ve temsilcilik yapma yasağı görevlerinin sona ermesinden itibaren ne kadar süre devam eder?",
+    "soru": "5393 sayılı Belediye Kanunu’nun 28. maddesine göre, belediye ve bağlı kuruluşlarına karşı taahhüde girme, komisyonculuk ve temsilcilik yapma yasağı görev sona erdikten sonra belediye başkanı ve belediye meclisi üyesi için sırasıyla ne kadar devam eder?",
     "dogru": [
-      "Üç yıl"
+      "Başkan: iki yıl; meclis üyesi: bir yıl."
     ],
     "yanlis": [
-      "Altı ay",
-      "Bir yıl",
-      "İki yıl",
-      "Beş yıl",
-      "dört yıl",
-      "altı yıl"
+      "Başkan: bir yıl; meclis üyesi: bir yıl.",
+      "Başkan: bir yıl; meclis üyesi: iki yıl.",
+      "Başkan: iki yıl; meclis üyesi: iki yıl.",
+      "Başkan: üç yıl; meclis üyesi: bir yıl."
     ],
-    "aciklama": "İlgili madde: Başkan ve meclis üyelerinin yükümlülükleri.\nHükmün özü: Belediye başkanı ve meclis üyeleri, görevleri süresince ve görevlerinin sona ermesinden itibaren üç yıl süreyle belediye ve bağlı kuruluşlarına karşı doğrudan veya dolaylı olarak taahhüde giremez, komisyonculuk ve temsilcilik yapamaz.\nNeden doğru: D seçeneği görev sonrası devam eden yasağın süresini doğru verir.\nNerede karışır: Bu üç yıllık yasak, meclis üyeliğinin dönem süresi veya toplantı süreleriyle karıştırılmamalıdır.\nAklında kalsın: Belediye ile çıkar ilişkisi yasağı görev bitiminden sonra 3 yıl sürer.",
+    "aciklama": "İlgili madde: 5393 sayılı Belediye Kanunu, m. 28.\nHükmün özü: Belediye başkanı ve belediye meclisi üyeleri, görevleri boyunca belediye ve bağlı kuruluşlarına karşı doğrudan veya dolaylı olarak taahhüde giremez, komisyonculuk ve temsilcilik yapamaz.\nNeden doğru: Yasağın görev sonrası süresi, görev sona erdiği tarihten başlayarak belediye başkanı için iki yıl, belediye meclisi üyesi için bir yıldır.\nNerede karışır: Yasak görev bitince başlamaz; görev sırasında da uygulanır. Görev sonrası süre iki görev için aynı değildir.\nAklında kalsın: Görev boyunca her ikisine de yasak; görevden sonra başkana iki, meclis üyesine bir yıl.",
     "guven": 90,
     "mevzuatAlinti": "Madde 28 – Belediye başkanı görevi süresince ve görevinin sona ermesinden itibaren iki yıl süreyle, meclis üyeleri ise görevleri süresince ve görevlerinin sona ermesinden itibaren bir yıl süreyle, belediye ve bağlı kuruluşlarına karşı doğrudan doğruya veya dolaylı olarak taahhüde giremez, komisyonculuk ve temsilcilik yapamaz.",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5393.json",
@@ -18219,17 +18217,17 @@
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5393 sayılı Belediye Kanunu’na göre, mazeretsiz ve kesintisiz olarak kaç birleşim günü veya kaç toplantıya katılmayan üyenin üyeliğinin düşmesine karar verilir?",
+    "soru": "5393 sayılı Belediye Kanunu’nun 29. maddesine göre, belediye meclisi üyesinin özürsüz veya izinsiz devamsızlığı nedeniyle üyeliğinin düşmesine karar verilebilmesi için kanunda yer alan iki alternatif devamsızlık ölçütü hangileridir?",
     "dogru": [
-      "Üç birleşim günü veya üç toplantı"
+      "Arka arkaya üç birleşim gününe veya bir yıl içinde yapılan toplantıların yarısına katılmamak."
     ],
     "yanlis": [
-      "Bir birleşim günü veya bir toplantı",
-      "İki birleşim günü veya iki toplantı",
-      "Dört birleşim günü veya dört toplantı",
-      "Beş birleşim günü veya beş toplantı"
+      "Arka arkaya iki birleşim gününe veya bir yıl içinde yapılan toplantıların yarısına katılmamak.",
+      "Arka arkaya üç birleşim gününe veya bir yıl içinde yapılan toplantıların üçte birine katılmamak.",
+      "Birbirini izlemeyen üç birleşim gününe veya bir yıl içinde yapılan toplantıların yarısına katılmamak.",
+      "Arka arkaya üç birleşim gününe veya altı ay içinde yapılan toplantıların yarısına katılmamak."
     ],
-    "aciklama": "İlgili madde: Meclis üyeliğinin sona ermesi.\nHükmün özü: Mazeretsiz ve kesintisiz olarak üç birleşim günü veya bir yıl içinde yapılan toplantıların yarısına katılmayan üyenin üyeliğinin düşmesine karar verilir.\nNeden doğru: C seçeneği kesintisiz devamsızlık bakımından aranan üç birleşim günü ölçütünü doğru verir.\nNerede karışır: Diğer ölçüt, bir yıl içinde yapılan toplantıların yarısına katılmamaktır; iki ölçüt alternatifli değerlendirilir.\nAklında kalsın: Devamsızlıkta kritik sayı: kesintisiz 3 birleşim günü.",
+    "aciklama": "İlgili madde: 5393 sayılı Belediye Kanunu, m. 29/2.\nHükmün özü: Özürsüz veya izinsiz devamsızlıkta kanun iki alternatif ölçüt koyar: arka arkaya üç birleşim gününe katılmamak veya bir yıl içinde yapılan toplantıların yarısına katılmamak.\nNeden doğru: Bu ölçütlerden birinin gerçekleşmesi yeterlidir; ancak üyelik kendiliğinden sona ermez. Üyenin savunması alındıktan sonra belediye meclisi, üye tam sayısının salt çoğunluğuyla üyeliğin düşmesine karar verir.\nNerede karışır: Üç, toplantı sayısı değil, art arda gelen birleşim günlerinin sayısıdır. Yıllık ölçütte toplantıların yarısı aranır ve devamsızlıkların art arda olması şartı yoktur.\nAklında kalsın: Üç ardışık birleşim günü veya bir yıldaki toplantıların yarısı; ardından savunma ve üye tam sayısının salt çoğunluğu.",
     "guven": 90,
     "mevzuatAlinti": "Madde 29 – Meclis üyeliği, ölüm ve istifa durumunda kendiliğinden sona erer. Meclis üyeliğinden istifa dilekçesi belediye başkanlığına verilir ve başkan tarafından meclisin bilgisine sunulur.\nÖzürsüz veya izinsiz olarak arka arkaya üç birleşim günü veya bir yıl içinde yapılan toplantıların yarısına katılmayan üyenin üyeliğinin düşmesine, savunması alındıktan sonra üye tam sayısının salt çoğunluğuyla karar verilir.\nBelediye meclisi üyeliğine seçilme yeterliğinin kaybedilmesi durumunda, valinin bildirmesi üzerine Danıştay tarafından üyeliğin düşmesine karar verilir.",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5393.json",
@@ -56063,7 +56061,13 @@
       "Kurulun yalnız eğitim faaliyeti yapıp somut iddiaları inceleyememesini",
       "Kurulun yalnız mahkeme kararıyla başlatılan dosyalarda görev almasını"
     ],
-    "aciklama": "Doğru cevap: B\nKural: Kurul, etik davranış ilkelerinin ihlal edildiği iddiasıyla yapılan başvuruları veya kendiliğinden ele aldığı konuları inceleyebilir.\nNeden doğru: B seçeneği hem başvuru üzerine hem de resen inceleme imkânını doğru verir.\nDiğer seçenekler neden değil: A Kurulu disiplin uygulayıcısı gibi gösterir. C görev alanını aşırı genişletir. D inceleme yetkisini yok sayar. E incelemeyi yalnız mahkeme kararına bağlar.\nAkılda kalsın: Resen inceleme, Kurulun kendiliğinden ele aldığı konuyu inceleyebilmesidir.",
+    "aciklama": "Kural: Kurul, etik davranış ilkelerinin ihlal edildiği iddialarını başvuru üzerine veya kendiliğinden inceler ve sonucu ilgili makamlara bildirir.\nNeden doğru: Doğru seçenek iki inceleme yolunu da gösterir.\nAklınızda kalsın: Resen, başvuru beklemeden demektir.",
+    "yanlisGerekceler": {
+      "Kurulun yalnız kurum amirlerinden gelen disiplin emirlerini uygulamasını": "Kurulun buradaki yetkisi disiplin emrini uygulamak değil, etik iddiayı inceleyip sonucu ilgili makama bildirmektir.",
+      "Kurulun kamu görevlilerinin tüm personel işlemlerini doğrudan denetlemesini": "Bu yetki bütün personel işlemlerinin denetimi değil, etik ilke ihlali iddialarının incelenmesidir.",
+      "Kurulun yalnız eğitim faaliyeti yapıp somut iddiaları inceleyememesini": "Kurul, etik kültürüne ilişkin çalışmaların yanı sıra etik ihlali iddialarını da inceler.",
+      "Kurulun yalnız mahkeme kararıyla başlatılan dosyalarda görev almasını": "Kurulun incelemeye başlaması için mahkeme kararı gerekmez; başvuru üzerine veya kendiliğinden inceleyebilir."
+    },
     "guven": 91,
     "madde": "5176 sayılı Kanun m. 3",
     "maddeler": [
