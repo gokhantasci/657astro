@@ -257,7 +257,7 @@ const jsonLd = [
       let auto: number;
       function schedule() {
         clearTimeout(auto);
-        if (!controls || cards.length < 2 || paused || motion.matches || document.hidden || panel.hidden || track.matches(':focus-within')) return;
+        if (!controls || cards.length < 2 || paused || motion.matches || document.hidden || panel.hidden || document.querySelector('.x-detay[open]') || track.matches(':focus-within')) return;
         auto = window.setTimeout(() => show(current + 1), 5000);
       }
       motion.addEventListener('change', schedule);
@@ -273,6 +273,8 @@ const jsonLd = [
         current = i;
         cards.forEach((card, n) => {
           card.tabIndex = n === i ? 0 : -1;
+          const daha = card.closest('x-gonderi')?.querySelector<HTMLButtonElement>('.x-daha');
+          if (daha) daha.tabIndex = card.tabIndex;
           if (n === i) buttons[n + 1]?.setAttribute('aria-current', 'true');
           else buttons[n + 1]?.removeAttribute('aria-current');
         });
@@ -815,7 +817,7 @@ const jsonLd = [
   .gundem-tabs a[aria-selected=true] { border-color:var(--color-accent); color:var(--color-accent-text); }
   .gundem section { scroll-margin-top:140px }
   .gundem [hidden] { display:none !important; }
-  /* Üç panel aynı satırı ölçer. Sekme değişince içerik ve alt kenar sıçramaz. */
+  /* Dört panel aynı satırı ölçer. Sekme değişince içerik ve alt kenar sıçramaz. */
   .gundem:has([role=tablist]) { display:grid; grid-template: auto 1fr / minmax(0,1fr); }
   .gundem > section { display:flex; flex-direction:column; min-width:0; }
   .gundem > [role=tabpanel] { grid-area:2 / 1; }
@@ -914,7 +916,7 @@ const jsonLd = [
   .gundem .sade-notices :global(.sade-notice__date) { position:absolute; top:14px; right:16px; padding:0; }
 
   [data-x-serit] :global(.x-kart .x-metin) {white-space:normal}
-  [data-x-serit] :global(.x-kart:has([data-x-gorsel]) .x-metin) {display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  [data-x-serit] :global(.x-kart:has([data-x-gorsel]) .x-metin) {max-height:5lh}
   @media(max-width:470px), (min-width:901px) and (max-width:1050px) {
     .gundem .gundem-tabs {display:grid;grid-template-columns:1fr 1.45fr;gap:0 6px;padding:4px 8px}
     .gundem .gundem-tabs a {padding:9px 0;font-size:13px}

@@ -427,9 +427,9 @@ test('portal 657 X ve duyurular ayrıdır, sekme ve manşet geçişinde yüksekl
  await expect(page.locator('.x-kart img[data-x-gorsel]').first()).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await buttons.locator('a').click();
  await expect(page).toHaveURL(/\/kurum-haberleri\/x\//);
- await expect(page.locator('.x-arsiv a.x-kart').first()).toBeVisible();
+ await expect(page.locator('.x-arsiv .x-kart .x-ac').first()).toBeVisible();
  await page.locator('[data-haber-arama] input').fill('Adalet');
- await expect(page.locator('[data-haber-sonuc] a.x-kart').first()).toBeVisible();
+ await expect(page.locator('[data-haber-sonuc] .x-kart .x-ac').first()).toBeVisible();
  await page.goto('/kurum-haberleri/duyurular/');
  await expect(page.locator('.haber-liste li').first()).toBeVisible();
  await expect(page.locator('.haber-liste a[href*="x.com/"]')).toHaveCount(0);
@@ -448,7 +448,7 @@ test('portal 657 X haberleri ayrı bir kaynak kümesi ve kendi arşivini kullan�
   await page.goto('/#x-haberleri');
   const panel=page.locator('#x-haberleri');
   await expect(panel).toBeVisible();
-  const kartlar=panel.locator('.x-kart');
+  const kartlar=panel.locator('.x-kart .x-ac');
   await expect(kartlar).toHaveCount(10);
   await panel.getByRole('button',{name:'2. gönderi',exact:true}).click();
   await expect(kartlar.nth(1)).toHaveAttribute('tabindex','0');
@@ -480,4 +480,42 @@ test('portal 657 yazı kartlarında tek başlık ve görsel ya da manşet kapağ
   expect(await page.locator('[data-yazi-kaydi] article').evaluateAll(rows=>rows.every(r=>
     r.querySelectorAll('.yazi-kapak img,.yazi-kapak .manset-yedek').length===1 && r.querySelectorAll('h3').length===1
   ))).toBeTruthy();
+});
+
+test('portal 657 X arşivlerinde kart boyu sabit, Daha yalnız taşan metni açar',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('657:cerez','ret'));
+  const hatalar: string[]=[];
+  page.on('pageerror', e=>hatalar.push(e.message));
+  for (const yol of ['/x-haberleri/','/kurum-haberleri/x/']) {
+    await page.goto(yol);
+    await page.evaluate(()=>document.fonts.ready);
+    const kartlar=page.locator('x-gonderi');
+    const kart=page.locator('x-gonderi:has(.x-daha:not([hidden]))').first();
+    await expect(kart).toBeVisible();
+    const yukseklikler=await kartlar.evaluateAll(rows=>rows.map(row=>row.getBoundingClientRect().height));
+    expect(new Set(yukseklikler).size).toBe(1);
+    await expect.poll(()=>kartlar.evaluateAll(rows=>rows.every(row=>{
+      const yazi=row.querySelector<HTMLElement>('.x-metin')!;
+      const dugme=row.querySelector<HTMLButtonElement>('.x-daha')!;
+      return dugme.hidden === (yazi.scrollHeight <= yazi.clientHeight+1)
+        && row.scrollHeight<=row.clientHeight+1;
+    }))).toBe(true);
+    const metin=await kart.locator('.x-metin').textContent();
+    const url=await kart.locator('.x-ac').getAttribute('href');
+    const daha=kart.getByRole('button',{name:'Daha'});
+    const ayrinti=page.getByRole('dialog',{name:'Gönderi ayrıntısı'});
+    await daha.focus();
+    await daha.press('Enter');
+    await expect(ayrinti).toBeVisible();
+    await expect(ayrinti.locator('.x-metin')).toHaveText(metin!);
+    await expect(ayrinti.locator('.x-ac')).toHaveAttribute('href',url!);
+    expect(await ayrinti.locator('.x-metin').evaluate(e=>e.scrollHeight-e.clientHeight)).toBeLessThanOrEqual(1);
+    await page.keyboard.press('Escape');
+    await expect(ayrinti).toBeHidden();
+    await expect(daha).toBeFocused();
+    await daha.click();
+    await ayrinti.getByRole('button',{name:'Kapat'}).click();
+    await expect(ayrinti).toBeHidden();
+  }
+  expect(hatalar).toEqual([]);
 });

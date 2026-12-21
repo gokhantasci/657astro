@@ -38,3 +38,13 @@ test('X haberleri yalnız tanımlı haber hesaplarını alır, tekilleştirir ve
   assert.deepEqual(haberSec([ilk,son,ilk,baska,{...baska,source:kurum.ad}], [medya,kurum], '2026-12-20'), [son,ilk]);
   assert.deepEqual(haberSec([ilk], [medya], '2026-12-22'), []);
 });
+
+test('Daha penceresi için X metni 700 karakterde kesilmez', async t => {
+  const id='2132044588051206404';
+  const text='Uzun gönderi. '.repeat(100)+'Son satır.';
+  t.mock.method(globalThis,'fetch',async ()=> Response.json({tweet:{
+    id,text,author:{screen_name:'test'},created_timestamp:1780000000
+  }}));
+  const sonuc=await xHaberleriniTara({feedUrl:'',kaynaklar:[{handle:'test',durumIds:[id]}]});
+  assert.equal(sonuc.haberler[0]?.summary,text);
+});

@@ -28,3 +28,5 @@ Yerel Astro sunucusunda masaüstü ve mobil boyutlarda `tests/home.spec.ts` içi
 - Uygulama kartı dosya kataloğunun tamamını dolaşır. Web araçlarına Hukuk Sözlüğü dahildir.
 - İlgili araçlar menüsü sekiz hedefte korunur. Form alanı, sayaçlar ve bilgi kartlarının kenarları hizalanır.
 - Koyu tema siyah üzerine nötr gri yüzeyler kullanır. Görsel ve işlem renklerini kaldıran seçenek Soluk adını taşır. Tema düğmesi sıradaki seçeneği gösterir.
+
+- X haberleri ve kurum X arşivinde kartlar 29 rem yüksekliktedir. Metin sığmadığında Daha düğmesi gönderiyi görseliyle aynı sayfada açar. Manşet şeritleri de aynı pencereyi kullanır.

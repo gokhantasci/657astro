@@ -33,10 +33,7 @@ function ozetCikar(metin) {
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-  if (!temiz || temiz.length <= 700) return temiz;
-  const kisalt = temiz.slice(0, 697);
-  const bosluk = kisalt.lastIndexOf(' ');
-  return `${(bosluk > 400 ? kisalt.slice(0, bosluk) : kisalt).trim()}…`;
+  return temiz;
 }
 
 async function beslemeIdleriniAl(feedUrl) {

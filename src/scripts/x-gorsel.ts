@@ -4,8 +4,9 @@ import type { KurumHaberi } from '../lib/kurum-haberleri';
 
 // Canlı güncellemeler ve arama aynı sunucu kartını kullanır.
 export function xKarti(h: Partial<KurumHaberi> & Pick<KurumHaberi,'url'|'date'|'title'|'source'>) {
-  const a = document.querySelector<HTMLAnchorElement>('a.x-kart')!.cloneNode(true) as HTMLAnchorElement;
-  a.href = h.url;
+  const a = document.querySelector('x-gonderi.x-kart')!.cloneNode(true) as HTMLElement;
+  a.querySelector<HTMLAnchorElement>('.x-ac')!.href = h.url;
+  a.querySelector<HTMLButtonElement>('.x-daha')!.hidden = true;
   const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
   const set = (sel: string, text: string) => { a.querySelector(sel)!.textContent = text; };
   set('.x-avatar span', harf);
@@ -35,7 +36,7 @@ export function xKarti(h: Partial<KurumHaberi> & Pick<KurumHaberi,'url'|'date'|'
   if (src) {
     const img = image(src);
     img.dataset.xGorsel = h.media;
-    a.querySelector('.x-metin')!.after(img);
+    a.querySelector('.x-daha')!.after(img);
   }
   return a;
 }
