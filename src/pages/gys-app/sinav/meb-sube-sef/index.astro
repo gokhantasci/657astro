@@ -19,22 +19,29 @@ const konuIdleri = [
   'halkla-iliskiler',
 ];
 const konular = konuIdleri.map((id) => gysKonular.find((k) => k.id === id)).filter(Boolean);
-const title = 'MEB Taşra Şube Müdürlüğü ve Şef GYS Rehberi | 657.com.tr | GYS';
-const description = 'MEB taşra teşkilatı şube müdürlüğü (2026, 450 kadro, 60 yazılı soru geçmiş dönem) ve şef görevde yükselme ortak mevzuat rehberi.';
+const title = 'MEB Taşra Şube Müdürlüğü GYS Rehberi (Sözlü: 22–28 Aralık 2026) | 657.com.tr | GYS';
+const description = 'MEB taşra teşkilatı şube müdürlüğü (2026, 450 kadro; yazılı 07.02.2026 60 soru/75 dk tamamlandı, sözlü 22–28.12.2026 Ankara) ortak mevzuat rehberi.';
 ---
 <GysIcerik
   title={title}
   description={description}
   path={path}
-  h1="MEB Taşra Şube Müdürlüğü ve Şef GYS Rehberi"
-  giris="Millî Eğitim Bakanlığı taşra teşkilatı şube müdürlüğü (450 kadro, 60 yazılı soru — 2026 geçmiş dönem) ve ortak kamu mevzuatı çalışma rehberi."
-  iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }, { ad: 'MEB Taşra Şube Müdürlüğü / Şef', yol: path }]}
+  h1="MEB Taşra Şube Müdürlüğü GYS Rehberi (2026)"
+  giris="Millî Eğitim Bakanlığı taşra teşkilatı şube müdürlüğü görevde yükselme süreci: 450 kadro, yazılı sınav 07.02.2026'da tamamlandı (60 soru, 75 dakika; Şef/VHKİ değildir), sözlü sınav 22–28 Aralık 2026'da Ankara'dadır."
+  iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }, { ad: 'MEB Taşra Şube Müdürlüğü (2026)', yol: path }]}
 >
   <section class="gys-kart gys-kart__ic" aria-labelledby="meb-durum">
-    <h2 id="meb-durum">Dönem ve ayrım notu (Faz 6)</h2>
-    <p>2026 MEB taşra şube müdürlüğü görevde yükselme sürecinde 450 kadro ve 60 yazılı soru yer almıştır (resmî kılavuz F.1). Bu kayıt geçmiş dönem olarak etiketlenmiştir; güncel sözlü ve atama duyurularını MEB Personel Genel Müdürlüğünden izleyebilirsiniz.</p>
-    <p>Okul yöneticisi görevlendirmesi (MEB-EKYS 2027) ve öğretmenlik kariyer basamakları (uzman/başöğretmenlik) bu sayfadan ayrı süreçlerdir.</p>
+    <h2 id="meb-durum">Güncel süreç ve sözlü sınav takvimi (2026)</h2>
+    <p><strong>Yazılı tamamlandı; sözlü 22–28 Aralık 2026 (Ankara).</strong> Resmî fotoğraflı sözlü sınav giriş belgeleri 15.12.2026'da yayımlanmıştır. Adayların kişisel sınav saatinden <strong>en az 30 dakika önce</strong> fotoğraflı giriş belgesiyle sınav yerinde bulunması gerekir.</p>
     <ul>
+      <li><strong>Kapsam ve kadro:</strong> Yalnız <strong>450 Şube Müdürü</strong> kadrosudur (Şef / VHKİ değildir). Yazılı sınav 07.02.2026 10.00'da 60 soru, 5 şık ve <strong>75 dakika</strong> olarak uygulanmıştır (geçme puanı 60).</li>
+      <li><strong>Sözlü çağrı ve başarı:</strong> Bu çevrimde çağrı alt puanı 80,00 (1.462 aday; eşitler dâhil), sözlü başarı puanı 70'tir.</li>
+      <li><strong>Sonuç takvimi (plan):</strong> Sözlü sonuç 08.01.2027, itiraz 11–13.01.2027, itiraz kararı 22.01.2027 (sonuç doğrudan atama değildir).</li>
+    </ul>
+    <p>Okul yöneticisi görevlendirmesi (MEB-EKYS 2027) ve öğretmenlik kariyer basamakları (uzman/başöğretmenlik) bu süreçten tamamen ayrıdır.</p>
+    <ul>
+      <li><a href="https://odsgm.meb.gov.tr/www/2026-yili-tasra-teskilati-sube-mudurlugu-icin-gorevde-yukselme-sozlu-sinavi-giris-belgeleri-yayimlandi/icerik/1797" target="_blank" rel="noopener">MEB ÖDSGM · 2026 Sözlü Sınav Giriş Belgeleri Duyurusu (Resmî)</a></li>
+      <li><a href="https://bursa.meb.gov.tr/meb_iys_dosyalar/2026_02/6985ea1123911889969984_MEB_TASRA_TESKILATI_SUBE_MUDURLUGU_I%C3%87IN_GOREVDE_YUKSELME_YAZILI_SINAVI__Sinav_Uygulama_Kilavuzu.pdf#page=3" target="_blank" rel="noopener">Yazılı Sınav Uygulama Kılavuzu (75 dk, 60 soru — Resmî PDF)</a></li>
       <li><a href={`${prefix}/sinav/diger-kurumlar/meb-ekys-2027/`}>MEB-EKYS 2027 (21 Şubat 2027) rehberi</a></li>
       <li><a href={`${prefix}/sinav/ogretmenlik-kariyer-basamaklari/`}>Uzman öğretmenlik ve başöğretmenlik rehberi</a></li>
       <li><a href="https://personel.meb.gov.tr/" target="_blank" rel="noopener">MEB Personel Genel Müdürlüğü</a></li>
@@ -42,14 +49,15 @@ const description = 'MEB taşra teşkilatı şube müdürlüğü (2026, 450 kadr
   </section>
 
   <section class="gys-kart" aria-labelledby="meb-ortak">
-    <h2 class="gys-grup-baslik" id="meb-ortak">Doğrulanmış ortak mevzuat konuları <small>· {konular.length} başlık</small></h2>
+    <h2 class="gys-grup-baslik" id="meb-ortak">Ortak mevzuat konuları <small>· {konular.length} başlık (tam 23 başlık / 60 soru kota denemesi değildir)</small></h2>
+    <p style="padding: 0 1rem; font-size: 0.9rem;">Not: Aşağıdaki <code>4734 / 4735 / 6245</code> ortak başlığından MEB F.1 yazılı kapsamında yalnız <strong>4734 (2 soru)</strong> ve <strong>4735 (1 soru)</strong> yer alır; <strong>6245 sayılı Harcırah Kanunu</strong> bu yazılı kapsamda değildir.</p>
     <ul class="gys-dizin">
       {konular.map((k: any) => (
         <li>
           <span class="gys-dizin__no" aria-hidden="true">›</span>
           <span class="gys-dizin__ad">
             <a href={`${prefix}${konuYolu(k.id)}`}>{k.ad}</a>
-            <small>{k.aciklama || 'Mevzuat özeti ve doğrulanmış çalışma soruları'}</small>
+            <small>{k.id === '4734-4735-6245-mali' ? 'Ortak başlık — MEB F.1 yazılı kapsamında yalnız 4734 (2) ve 4735 (1) vardır; 6245 kapsam dışıdır.' : (k.aciklama || 'Mevzuat özeti ve doğrulanmış çalışma soruları')}</small>
           </span>
         </li>
       ))}

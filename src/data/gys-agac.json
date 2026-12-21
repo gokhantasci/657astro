@@ -11087,7 +11087,7 @@
           },
           {
             "id": "meb-tasra-sube-sef-gys",
-            "ad": "MEB Taşra Şube Müdürü ve Şef (GYS)",
+            "ad": "MEB Taşra Şube Müdürü (GYS — 2026)",
             "tur": "unvan",
             "cocuklar": [
               {
@@ -11157,13 +11157,12 @@
                   },
                   {
                     "id": "meb-gys-o-mali",
-                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "ad": "5018 Malî Yönetim ve 4734/4735 İhale (6245 kapsam dışı)",
                     "tur": "unite",
                     "bolumler": [
                       "5018:mali",
                       "4734:kamu-ihale",
-                      "4735:ihale-sozlesme",
-                      "6245:harcirah"
+                      "4735:ihale-sozlesme"
                     ]
                   },
                   {
@@ -11178,9 +11177,10 @@
               }
             ],
             "sinavSoruSayisi": 60,
-            "sinavSureDk": 90,
+            "sinavSureDk": 75,
             "gecmePuani": 60,
-            "aciklama": "2026 geçmiş dönem 450 kadro, 60 yazılı soru referansı."
+            "kapsamKaynakUrl": "https://odsgm.meb.gov.tr/www/2026-yili-tasra-teskilati-sube-mudurlugu-icin-gorevde-yukselme-sozlu-sinavi-giris-belgeleri-yayimlandi/icerik/1797",
+            "aciklama": "Yazılı sınav 07.02.2026 tarihinde tamamlandı (60 soru, 75 dakika, 450 Şube Müdürü kadrosu; Şef/VHKİ değildir). Sözlü sınav 22–28.12.2026 Ankara; giriş belgeleri 15.12.2026'da yayımlandı. Bu profil ortak mevzuat çalışma havuzudur; 23 resmî başlık ve 60 soru kotalı tam deneme henüz doğrulanmamıştır."
           },
           {
             "id": "meb-uzman-basogretmen",
