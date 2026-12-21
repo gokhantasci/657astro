@@ -50,4 +50,29 @@ if(process.argv[2]) {
   result.full = titles(kok).filter(t=>ozet[t.id].deneme?.tam).length;
   assert.equal(result.full,15);
 }
+const tic=ids.get('ticaret-gys');
+assert.deepEqual(tic.cocuklar.map(n=>titles(n).length),[41,19,3]);
+assert.deepEqual([tic.sinavSoruSayisi,tic.sinavSureDk,tic.sadeceCalisma],[80,120,true]);
+for(const group of tic.cocuklar){
+  assert.equal(new Set(group.cocuklar.map(v=>v.ad)).size,group.cocuklar.length);
+  for(const v of group.cocuklar){
+    assert.deepEqual(v.cocuklar.map(c=>c.soruKotasi),[32,48]);
+    assert.equal(v.cocuklar[0].cocuklar.length,20);
+    assert.ok(v.cocuklar[1].cocuklar.length>=13 && v.sadeceCalisma);
+    assert.equal(new URL(v.kapsamKaynakUrl).hostname,'personel.ticaret.gov.tr');
+  }
+}
+assert.equal(new Set(titles(tic).map(v=>JSON.stringify(v.cocuklar[1].cocuklar.map(x=>x.ad)))).size,27);
+const vhki = ids.get('gib-vhki-gys');
+assert.deepEqual(vhki.cocuklar.map(n=>leaves(n).length),[5,3]);
+assert.ok(vhki.profilSayfasi && vhki.sadeceCalisma && !vhki.sinavSoruSayisi && !vhki.sinavSureDk);
+assert.deepEqual(leaves(vhki).flatMap(v=>v.bolumler??[]),['657:temel','657:disiplin']);
+if(process.argv[2]){
+  const {ozet}=JSON.parse(readFileSync(process.argv[2],'utf8'));
+  assert.equal(ozet[tic.id].deneme.tam,false);
+  for(const v of titles(tic)){
+    assert.equal(ozet[v.id].adet,ozet[v.cocuklar[0].id].adet);
+    assert.equal(ozet[v.cocuklar[1].id].adet,0);
+  }
+}
 console.log(JSON.stringify(result));
