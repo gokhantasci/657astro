@@ -441,7 +441,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
     baslik: 'Akademik Teşvik Ödeneği Hesaplama',
     kisa: 'Akademik teşvik',
     aciklama: 'Akademik Teşvik Ödeneği Yönetmeliği uyarınca unvan oranı (Prof %100 – Öğr. Gör. %70) ve toplam puana (30–100) göre 2026 aylık brüt/net teşvik ödemesini hesaplar.',
-    yontem: 'Teşvik = En yüksek Devlet memuru aylığı (9.500 × katsayı = 14.967,36 TL) × Unvan oranı × (Toplam puan ÷ 100). Eşik 30, üst sınır 100 puandır; yalnız damga vergisi kesilir.',
+    yontem: `Teşvik = En yüksek Devlet memuru aylığı (${SABIT_2026.maasGosterge.toLocaleString('tr-TR')} × katsayı = ${tl(r2(SABIT_2026.enYuksekMemur))}) × Unvan oranı × (Toplam puan ÷ 100). Eşik 30, üst sınır 100 puandır; yalnız damga vergisi kesilir.`,
     ornek: 'Doçent (%90) ve 52 puanla aylık yaklaşık 4.245,94 TL (baz tutar hesabı) — güncel brüt katsayısıyla net tutar gösterilir.',
     sinir: 'Yönetmelikte ödeme tutarı ayrıca ilgili kadro derecesindeki gösterge/ek gösterge brütüyle bağlı olabilir; kesin bordro üniversite strateji daire başkanlığınca hesaplanır.',
     dayanak: 'Akademik Teşvik Ödeneği Yönetmeliği Tablo 4',
@@ -490,7 +490,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
     baslik: 'Asker Maaşı Hesaplama (Subay, Astsubay, Uzman Erbaş)',
     kisa: 'Asker maaşı hesaplama',
     aciklama: '926 sayılı TSK Personel Kanunu ve 3269 sayılı Kanun kapsamında Tem–Ara 2026 katsayılarıyla rütbe bazlı tahmini brüt ve net asker maaşını hesaplar.',
-    yontem: 'Gösterge + Ek gösterge + Kıdem + Taban aylık + Hizmet tazminatı (% × 9.500) + Ek ödeme (375 KHK ek m.9) + İlave (15.965) + Tayın (2.400) − SGK (%14) − OYAK (%10) − vergi tahminleri.',
+    yontem: `Gösterge + Ek gösterge + Kıdem + Taban aylık + Hizmet tazminatı (% × ${SABIT_2026.maasGosterge.toLocaleString('tr-TR')}) + Ek ödeme (375 KHK ek m.9) + İlave (${SABIT_2026.seyyanenGosterge.toLocaleString('tr-TR')}) + Tayın (${SABIT_2026.tayinGosterge.toLocaleString('tr-TR')}) − SGK (%14) − OYAK (%10) − vergi tahminleri.`,
     ornek: 'Teğmen (8/1) için Tem–Ara 2026 brüt aylık kalemleri toplamı ve tahmini net maaş dökümü gösterilir.',
     sinir: 'Yan ödeme puanı, görev/uçuş/terör tazminatı (375 KHK m.28) ve aile yardımı kuruma/birliğe göre değişir; bu araç referans bordro tahmini üretir.',
     dayanak: '926 s. TSK Personel Kanunu · 3269 s.K. · 375 KHK ek m.9',
@@ -511,17 +511,17 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
       const k = SABIT_2026.aylikKatsayi;
       const gosterge = r2(r[2] * k);
       const ekGosterge = r2(r[3] * k);
-      const kidem = r2(Math.min(yil, 25) * 20 * k);
-      const taban = r2(1000 * SABIT_2026.tabanKatsayi);
+      const kidem = r2(Math.min(yil, 25) * SABIT_2026.kidemGosterge * k);
+      const taban = r2(SABIT_2026.tabanGosterge * SABIT_2026.tabanKatsayi);
       const hizmetTazm = r2(SABIT_2026.enYuksekMemur * (r[4] / 100));
       const ekOdeme = r2(SABIT_2026.enYuksekMemur * (r[5] / 100));
-      const seyyanen = r2(15965 * k);
-      const tayin = r2(2400 * k);
+      const seyyanen = r2(SABIT_2026.seyyanenGosterge * k);
+      const tayin = r2(SABIT_2026.tayinGosterge * k);
       const toplamBrut = r2(gosterge + ekGosterge + kidem + taban + hizmetTazm + ekOdeme + seyyanen + tayin + ekTaz);
       const sgkMatrah = gosterge + ekGosterge + kidem + taban + hizmetTazm;
       const sgk = r2(sgkMatrah * 0.14);
       const oyak = r2((gosterge + ekGosterge + taban) * 0.10);
-      const damga = Math.max(0, r2(toplamBrut * SABIT_2026.damgaBinde / 1000 - 250.7));
+      const damga = Math.max(0, r2(toplamBrut * SABIT_2026.damgaBinde / 1000 - SABIT_2026.damgaIstisna));
       const net = r2(toplamBrut - sgk - oyak - damga);
       return {
         ana: tl(net),
@@ -533,8 +533,8 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
           ['Taban aylık (1.000)', tl(taban)],
           [`Hizmet tazminatı (${yuzde(r[4], 0)})`, tl(hizmetTazm)],
           [`Ek ödeme 375 KHK (${yuzde(r[5], 0)})`, tl(ekOdeme)],
-          ['İlave (seyyanen) ödeme (15.965)', tl(seyyanen)],
-          ['Tayın bedeli (2.400)', tl(tayin)],
+          [`İlave (seyyanen) ödeme (${SABIT_2026.seyyanenGosterge.toLocaleString('tr-TR')})`, tl(seyyanen)],
+          [`Tayın bedeli (${SABIT_2026.tayinGosterge.toLocaleString('tr-TR')})`, tl(tayin)],
           ['SGK (%14) + OYAK (%10) + Damga', `−${tl(r2(sgk + oyak + damga))}`],
         ],
       };
@@ -625,7 +625,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
       const carpan = Number(v.yer || '1');
       const taban = 15330 * SABIT_2026.aylikKatsayi;
       const brut = r2(taban * y.oran * carpan);
-      const damga = Math.max(0, r2(brut * SABIT_2026.damgaBinde / 1000 - 250.7));
+      const damga = Math.max(0, r2(brut * SABIT_2026.damgaBinde / 1000 - SABIT_2026.damgaIstisna));
       const tahminiSgk = 5708.92; // Temmuz-Aralık 2026 emsal uzman onbaşı SGK+GSS referansı
       const net = r2(brut - damga - tahminiSgk);
       const ikramiyeBrut = r2(taban * y.ikramiyeKat);
@@ -698,7 +698,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
     baslik: 'Sağlık Personeli Nöbet Ücreti Hesaplama',
     kisa: 'Nöbet ücreti',
     aciklama: '657 sayılı Kanun ek m.33 uyarınca Tem–Ara 2026 normal, acil/yoğun bakım/112 (+%50) ve icap nöbeti (%40) saat ve toplam ücretlerini hesaplar.',
-    yontem: 'Saat ücreti = unvan göstergesi × memur aylık katsayısı (1,575512). Acil/yoğun bakım/112 × 1,5; icap × 0,4. Yalnız binde 7,59 damga vergisi kesilir.',
+    yontem: `Saat ücreti = unvan göstergesi × memur aylık katsayısı (${SABIT_2026.katsayiFmt}). Acil/yoğun bakım/112 × 1,5; icap × 0,4. Yalnız binde ${SABIT_2026.damgaBindeFmt} damga vergisi kesilir.`,
     ornek: 'Hemşire/ebe (90 gösterge) için 24 saatlik normal nöbet brüt 3.403,11 TL, net 3.377,28 TL’dir.',
     sinir: 'AYM 8/9/2026 kararıyla 6 saat kesintisiz şartı ve 26/11/2025 kararıyla aylık üst sınır iptal edilmiştir. İzinle karşılanan nöbet için ücret ödenmez.',
     dayanak: '657 sayılı DMK ek m.33 · AYM E.2026/129',
@@ -799,7 +799,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
     baslik: 'Özel Hizmet Tazminatı Hesaplama',
     kisa: 'Özel hizmet tazminatı',
     aciklama: '657 sayılı Kanun m.152 ve II/III sayılı cetveller kapsamında kadro/derece oranına göre Tem–Ara 2026 net özel hizmet tazminatını hesaplar.',
-    yontem: 'Brüt = 9.500 × memur aylık katsayısı (14.967,36 TL) × Oran%. Gelir vergisi ve SGK kesilmez; yalnız binde 7,59 damga vergisi düşülür.',
+    yontem: `Brüt = ${SABIT_2026.maasGosterge.toLocaleString('tr-TR')} × memur aylık katsayısı (${tl(r2(SABIT_2026.enYuksekMemur))}) × Oran%. Gelir vergisi ve SGK kesilmez; yalnız binde ${SABIT_2026.damgaBindeFmt} damga vergisi düşülür.`,
     ornek: '1–4. derece memur/VHKİ (%55) için Tem–Ara 2026 net 8.169,57 TL, 1–4. derece mühendis (%160) için 23.766,02 TL’dir.',
     sinir: 'Kuruma/görev yerine göre ek özel hizmet tazminatı (kalkınmada öncelikli yöre vb.) ayrıca ödenebilir.',
     dayanak: '657 s. DMK m.152 · Zam ve Tazminatlar Kararı II–III',
@@ -838,7 +838,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
     baslik: 'Sınav Görev Ücreti Hesaplama (MEB / ÖSYM)',
     kisa: 'Sınav görev ücreti',
     aciklama: '2017/10383 sayılı Karar göstergeleriyle Tem–Ara 2026 MEB/e-Sınav/MTSK görev ücretlerini gelir vergisi (%15–%40) ve damga vergisi sonrası net olarak hesaplar.',
-    yontem: 'Brüt = Gösterge × memur aylık katsayısı (1,575512) × oturum sayısı. Net = Brüt − (Brüt × GV%) − (Brüt × 7,59‰).',
+    yontem: `Brüt = Gösterge × memur aylık katsayısı (${SABIT_2026.katsayiFmt}) × oturum sayısı. Net = Brüt − (Brüt × GV%) − (Brüt × ${SABIT_2026.damgaBindeFmt}‰).`,
     ornek: 'Gözetmen (1.600 gösterge) 1 oturumda brüt 2.520,82 TL, %15 diliminde net 2.123,56 TL alır.',
     sinir: 'ÖSYM ücretleri kurum içi katsayı/kararlarla küçük farklılıklar gösterebilir; resmi bordro esas alınır.',
     dayanak: '2017/10383 sayılı Bakanlar Kurulu Kararı',

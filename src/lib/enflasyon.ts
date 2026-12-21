@@ -1,6 +1,8 @@
 // Enflasyon farkı hesabı. Saf fonksiyon: derlemede (betiksiz sonuç için) ve tarayıcıda aynı kod çalışır.
 // Mantık canlı sitedeki assets/js/enflasyon-farki.js ile aynıdır; tek fark aşağıdaki "farkUygulanan" notudur.
 
+import vergi from '../data/vergi.json' with { type: 'json' };
+
 export interface EnflasyonGirdi {
   bazEndeks: number;          // Dönemden önceki ayın endeksi (ör. Haziran 2026)
   topluSozlesmeZam: number;   // Dönem başında yapılan zam, %
@@ -46,7 +48,7 @@ export function enflasyonFarki(g: EnflasyonGirdi, k: KatsayiSeti, s: Sabitler) {
   const carpan = 1 + yukariYuvarla(kumulatifZam, 2) / 100;
   const aylik = k.memur_maas_aylik_katsayi;
   const yeniAylik=Number((aylik*carpan).toFixed(6)),yeniTaban=Number((k.taban_aylik_katsayi*carpan).toFixed(6)),yeniYan=Number((k.yan_odeme_katsayi*carpan).toFixed(6));
-  const muhtarNet=(a:number)=>{const brut=Math.round(s.muhtar_gosterge*a*100)/100;return brut-Math.round(brut*(k.damga_orani_binde??7.59)/1000*100)/100;};
+  const muhtarNet=(a:number)=>{const brut=Math.round(s.muhtar_gosterge*a*100)/100;return brut-Math.round(brut*(k.damga_orani_binde??vergi.damgaOrani)/1000*100)/100;};
   return {
     sonEndeks: endeks,
     aylikEndeksler,

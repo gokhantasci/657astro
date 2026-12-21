@@ -1,5 +1,6 @@
 // 4857 sayılı İş Kanunu ve 1475 sayılı Kanun m. 14 kapsamında kapsamlı işçilik alacakları
 // (kıdem, ihbar, yıllık izin, fazla çalışma, UBGT, hafta tatili, hakkaniyet indirimi, netleştirme ve kalem bazlı faiz) motoru.
+import vergi from '../data/vergi.json' with { type: 'json' };
 import { ihbarHaftasi, sure, type Tavan } from './kidem-ihbar';
 import { faizHesap, mevduatFaiziHesapla, type FaizVeri, type MevduatFaizVeri } from './mali-hesap';
 
@@ -31,8 +32,8 @@ export const FESIH_NEDENLERI: readonly FesihNedeniBilgi[] = [
 
 export const SGK_ISCI_ORANI = 0.14;
 export const ISSIZLIK_ISCI_ORANI = 0.01;
-export const ILK_DILIM_GV_ORANI = 0.15;
-export const DAMGA_ORANI = 0.00759;
+export const ILK_DILIM_GV_ORANI = vergi.dilimler[0].oran / 100;
+export const DAMGA_ORANI = vergi.damgaOrani / 1000;
 
 const para = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 

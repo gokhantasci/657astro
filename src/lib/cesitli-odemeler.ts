@@ -1,3 +1,6 @@
+import ayarlar from '../data/ayarlar.json' with { type: 'json' };
+import vergi from '../data/vergi.json' with { type: 'json' };
+
 export type CesitliAracTuru =
   | 'aile-cocuk'
   | 'tazminat-5510'
@@ -16,12 +19,15 @@ export interface DonemKatsayi {
   taban: number;
 }
 
-export const DAMGA_ORANI = 0.00759;
-export const MAAS_GOSTERGE = 9500;
-export const AILE_GOSTERGE = 2273;
-export const COCUK_KUCUK_GOSTERGE = 500;
-export const COCUK_BUYUK_GOSTERGE = 250;
-export const EMEKLI_YOLLUGU_GOSTERGE = 13558;
+const mp = ayarlar.maas_parametreleri;
+export const DAMGA_ORANI = vergi.damgaOrani / 1000;
+export const MAAS_GOSTERGE = mp.maas_hesaplama_gosterge;
+export const AILE_GOSTERGE = mp.es_yardimi_gosterge;
+export const COCUK_KUCUK_GOSTERGE = mp.cocuk_0_6_gosterge;
+export const COCUK_BUYUK_GOSTERGE = mp.cocuk_6_ust_gosterge;
+export const ENGELLI_COCUK_KUCUK_GOSTERGE = mp.engelli_cocuk_0_6_gosterge;
+export const ENGELLI_COCUK_BUYUK_GOSTERGE = mp.engelli_cocuk_6_ust_gosterge;
+export const EMEKLI_YOLLUGU_GOSTERGE = mp.emekli_yolluk_tazminat_gosterge;
 
 export function katsayiBul(liste: DonemKatsayi[], yil: number, ay: number): DonemKatsayi | undefined {
   const donem: 1 | 2 = ay <= 6 ? 1 : 2;
@@ -41,8 +47,8 @@ export function hesaplaAileCocuk(g: {
     g.aylikKatsayi *
     (g.kucukCocuk * COCUK_KUCUK_GOSTERGE +
       g.buyukCocuk * COCUK_BUYUK_GOSTERGE +
-      (g.engelliKucuk ?? 0) * 800 +
-      (g.engelliBuyuk ?? 0) * 400);
+      (g.engelliKucuk ?? 0) * ENGELLI_COCUK_KUCUK_GOSTERGE +
+      (g.engelliBuyuk ?? 0) * ENGELLI_COCUK_BUYUK_GOSTERGE);
   return { aile, cocuk, net: aile + cocuk };
 }
 
@@ -89,10 +95,10 @@ export function hesaplaTazminatFarki(
 
   if (kip === '5510') {
     const matrah = ekGosterge + ozelHizmet;
-    const gssDevlet = matrah * 0.075;
-    const emekliDevlet = matrah * 0.12;
-    const gssKisi = matrah * 0.05;
-    const emekliKisi = matrah * 0.09;
+    const gssDevlet = matrah * ((mp.memur_gss_devlet_5510_oran ?? 7.5) / 100);
+    const emekliDevlet = matrah * ((mp.memur_emekli_karsiligi_5510_oran ?? 12) / 100);
+    const gssKisi = matrah * (mp.memur_gss_5510_oran / 100);
+    const emekliKisi = matrah * (mp.memur_emekli_kesenek_5510_oran / 100);
     const toplamPrim = gssDevlet + emekliDevlet + gssKisi + emekliKisi;
     const gelirVergisi = ekGosterge * g.vergiOrani;
     const net = brut - gssKisi - emekliKisi - damga - gelirVergisi;
@@ -114,9 +120,9 @@ export function hesaplaTazminatFarki(
   }
 
   // 5434 öncesi
-  const emekliDevlet = ekGosterge * 0.2;
-  const gssDevlet = ekGosterge * 0.12;
-  const emekliKisi = ekGosterge * 0.16;
+  const emekliDevlet = ekGosterge * ((mp.memur_emekli_karsiligi_5434_oran ?? 20) / 100);
+  const gssDevlet = ekGosterge * ((mp.memur_emekli_karsiligi_5510_oran ?? 12) / 100);
+  const emekliKisi = ekGosterge * (mp.memur_emekli_kesenek_5434_oran / 100);
   const toplamPrim = emekliDevlet + gssDevlet + emekliKisi;
   const gelirVergisi = 0;
   const net = brut - emekliKisi - damga - gelirVergisi;

@@ -1,5 +1,7 @@
 import { aracSonucu } from './arac-kullanim';
 import {
+  AILE_GOSTERGE,
+  EMEKLI_YOLLUGU_GOSTERGE,
   katsayiBul,
   hesaplaAileCocuk,
   hesaplaTazminatFarki,
@@ -51,7 +53,7 @@ if (root) {
       row.innerHTML = `
         <label>Yıl<select data-f="yil">${yilOpts(y)}</select></label>
         <label>Ay<select data-f="ay">${ayOpts(a)}</select></label>
-        <label>Aile yardımı<select data-f="aile"><option value="1" selected>Evet (2.273)</option><option value="0">Hayır</option></select></label>
+        <label>Aile yardımı<select data-f="aile"><option value="1" selected>Evet (${AILE_GOSTERGE.toLocaleString('tr-TR')})</option><option value="0">Hayır</option></select></label>
         <label>0–6 yaş çocuk<input type="number" min="0" max="10" data-f="kucuk" value="${ilk ? 1 : 0}"/></label>
         <label>6+ yaş çocuk<input type="number" min="0" max="10" data-f="buyuk" value="${ilk ? 1 : 0}"/></label>
         <button type="button" class="btn btn--quiet btn--kucuk co-sil">Sil</button>
@@ -94,7 +96,7 @@ if (root) {
       row.innerHTML = `
         <label>Yıl<select data-f="yil">${yilOpts(y)}</select></label>
         <label>Ay<select data-f="ay">${ayOpts(a)}</select></label>
-        <label>Gösterge<input type="number" step="1" data-f="gosterge" value="13558"/></label>
+        <label>Gösterge<input type="number" step="1" data-f="gosterge" value="${EMEKLI_YOLLUGU_GOSTERGE}"/></label>
         <button type="button" class="btn btn--quiet btn--kucuk co-sil">Sil</button>
       `;
     } else if (tur === 'alacak-faizi') {
@@ -192,7 +194,7 @@ if (root) {
       } else if (tur === 'emekli-yollugu') {
         const r = hesaplaEmekliYollugu({
           aylikKatsayi: k.aylik,
-          gosterge: num(row.querySelector('[data-f="gosterge"]'), 13558),
+          gosterge: num(row.querySelector('[data-f="gosterge"]'), EMEKLI_YOLLUGU_GOSTERGE),
         });
         topBrut += r.brut;
         topDamga += r.damga;

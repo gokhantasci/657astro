@@ -91,7 +91,7 @@ if (form && veriEl) {
           const ay = num('yoklamaAy');
           const r = hesaplaBedelliAskerlik(g, k, ay);
           anaEl.textContent = tl(r.toplam);
-          notEl.textContent = ay > 0 ? `Ana bedel + ${Math.floor(ay)} ay yoklama kaçağı/bakaya ek bedeli` : '300.000 gösterge × memur aylık katsayısı (7577 SK.)';
+          notEl.textContent = ay > 0 ? `Ana bedel + ${Math.floor(ay)} ay yoklama kaçağı/bakaya ek bedeli` : `${g.toLocaleString('tr-TR')} gösterge × memur aylık katsayısı (7577 SK.)`;
           satirlarYaz([
             ['Gösterge rakamı', g.toLocaleString('tr-TR')],
             ['Memur aylık katsayısı', k.toFixed(6).replace('.', ',')],

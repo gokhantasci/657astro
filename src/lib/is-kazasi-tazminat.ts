@@ -2,6 +2,8 @@
 // Dayanak: TBK m. 54–55, 5510 sayılı Kanun m. 19–21, TRH 2010 Ulusal Mortalite Tablosu,
 // Yargıtay 4. HD 27.01.2025 (2023/2514 E., 2025/1018 K.) ve 10. HD 06.04.2026 (2025/13802 E., 2026/3872 K.).
 
+import vergi from '../data/vergi.json' with { type: 'json' };
+
 export interface AsgariUcretDonemi {
   bas: string;
   brut: number;
@@ -35,8 +37,8 @@ export const TRH_2010: Record<'erkek' | 'kadin', readonly number[]> = {
   ],
 };
 
-/** 2014'ten günümüze yürürlükteki brüt aylık asgari ücret dönemleri. */
-export const ASGARI_UCRET_TARIHCE: readonly AsgariUcretDonemi[] = [
+/** 2014'ten günümüze yürürlükteki brüt aylık asgari ücret dönemleri (güncel yıl vergi.json'dan otomatik eklenir/güncellenir). */
+const GECMIS_ASGARI_UCRET: AsgariUcretDonemi[] = [
   { bas: '2014-01-01', brut: 1071 },
   { bas: '2014-07-01', brut: 1134 },
   { bas: '2015-01-01', brut: 1201.5 },
@@ -53,8 +55,12 @@ export const ASGARI_UCRET_TARIHCE: readonly AsgariUcretDonemi[] = [
   { bas: '2023-07-01', brut: 13414.5 },
   { bas: '2024-01-01', brut: 20002.5 },
   { bas: '2025-01-01', brut: 26005.5 },
-  { bas: '2026-01-01', brut: 33030 },
 ];
+const guncelAsgariBas = `${vergi.yil}-01-01`;
+const guncelAsgariIdx = GECMIS_ASGARI_UCRET.findIndex((d) => d.bas === guncelAsgariBas);
+if (guncelAsgariIdx >= 0) GECMIS_ASGARI_UCRET[guncelAsgariIdx] = { bas: guncelAsgariBas, brut: vergi.asgariBrut };
+else GECMIS_ASGARI_UCRET.push({ bas: guncelAsgariBas, brut: vergi.asgariBrut });
+export const ASGARI_UCRET_TARIHCE: readonly AsgariUcretDonemi[] = GECMIS_ASGARI_UCRET.sort((a, b) => a.bas.localeCompare(b.bas));
 
 export const NET_ORANI_VERGILI = 0.71491;
 export const VERGI_ISTISNASI_ORANI = 0.13509;

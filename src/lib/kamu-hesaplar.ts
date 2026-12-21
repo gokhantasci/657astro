@@ -3,6 +3,8 @@
 // kanun hükümlerinden (657 SK., 7578 SK., 7577 SK., 7179 SK., 2004 SK., 4688 SK., 4857 SK., 375 KHK,
 // 633 KHK) okunur. Kişisel veri tutulmaz veya sunucuya gönderilmez.
 
+import vergi from '../data/vergi.json' with { type: 'json' };
+
 export interface KatsayiDonemi {
   baslangic: string;
   bitis: string;
@@ -322,7 +324,7 @@ export const YABANCI_DIL_GOSTERGELER = {
   diger: { 'A1': 750, 'A2': 750, 'B': 500, 'C': 250 } as Record<string, number>,
 };
 // Not: 657astro mevcut ayarlar.json ile de kıyaslanmak üzere kurum içi yararlanma (1300/1000/700/400? veya 1200/900/600/300) seçilebilir.
-export function hesaplaYabanciDil(duzey: 'A1' | 'A2' | 'B' | 'C', yararlaniliyor: boolean, aylikKatsayi: number, damgaBinde = 7.59, ozelGosterge?: number) {
+export function hesaplaYabanciDil(duzey: 'A1' | 'A2' | 'B' | 'C', yararlaniliyor: boolean, aylikKatsayi: number, damgaBinde = vergi.damgaOrani, ozelGosterge?: number) {
   const gosterge = ozelGosterge ?? (yararlaniliyor ? YABANCI_DIL_GOSTERGELER.yararlanilan[duzey] : YABANCI_DIL_GOSTERGELER.diger[duzey]);
   const brut = r2(gosterge * aylikKatsayi);
   const damga = r2(brut * damgaBinde / 1000);
@@ -338,7 +340,7 @@ export function hesaplaDisiplinKesintisi(brutAylik: number, oran: 30 | 8 | 10 | 
 }
 
 /** 5) Sendika Aidatı & Toplu Sözleşme İkramiyesi — 4688 m.25 & 375 KHK ek m.4 */
-export function hesaplaSendika(damgaTabiBrut: number, aidatBinde: number, ikramiyeGosterge: number, aylikKatsayi: number, damgaBinde = 7.59) {
+export function hesaplaSendika(damgaTabiBrut: number, aidatBinde: number, ikramiyeGosterge: number, aylikKatsayi: number, damgaBinde = vergi.damgaOrani) {
   if (!Number.isFinite(damgaTabiBrut) || damgaTabiBrut <= 0) throw new Error('Geçerli brüt gelir tutarı girin.');
   const altSinir = r2(damgaTabiBrut * 0.004); // binde 4
   const ustSinir = r2(damgaTabiBrut / 30);    // 1/30
@@ -432,7 +434,7 @@ export function hesaplaRaporKesintisi(aylikZamTazminat: number, oncekiGun: numbe
 }
 
 /** 12) Memur Fazla Çalışma Ücreti — K Cetveli */
-export function hesaplaMemurFazlaCalisma(saatUcreti: number, saatSayisi: number, damgaBinde = 7.59) {
+export function hesaplaMemurFazlaCalisma(saatUcreti: number, saatSayisi: number, damgaBinde = vergi.damgaOrani) {
   if (saatUcreti < 0 || saatSayisi < 0) throw new Error('Negatif değer girilemez.');
   const brut = r2(saatUcreti * saatSayisi);
   const damga = r2(brut * damgaBinde / 1000);
@@ -440,7 +442,7 @@ export function hesaplaMemurFazlaCalisma(saatUcreti: number, saatSayisi: number,
 }
 
 /** 13) Vekâlet Aylığı — 657 m.86 / m.175 */
-export function hesaplaVekaletAyligi(kadroGostergesi: number, ekGosterge: number, aylikKatsayi: number, gunSayisi = 30, damgaBinde = 7.59) {
+export function hesaplaVekaletAyligi(kadroGostergesi: number, ekGosterge: number, aylikKatsayi: number, gunSayisi = 30, damgaBinde = vergi.damgaOrani) {
   const aylikBrut = r2(((kadroGostergesi + ekGosterge) * aylikKatsayi) / 3);
   const donemBrut = r2(aylikBrut * Math.max(1, Math.min(30, gunSayisi)) / 30);
   const damga = r2(donemBrut * damgaBinde / 1000);
@@ -457,7 +459,7 @@ export function hesaplaAdaylikAsalet(baslangic: string) {
 }
 
 /** 15) İşçi Yıllık İzin Ücreti — 4857 m.59 */
-export function hesaplaYillikIzinUcreti(aylikBrut: number, gunSayisi: number, gvOran = 15, damgaBinde = 7.59) {
+export function hesaplaYillikIzinUcreti(aylikBrut: number, gunSayisi: number, gvOran = vergi.dilimler[0].oran, damgaBinde = vergi.damgaOrani) {
   if (aylikBrut <= 0 || gunSayisi < 0) throw new Error('Geçerli brüt ücret ve gün sayısı girin.');
   const brut = r2((aylikBrut / 30) * gunSayisi);
   const sgk = r2(brut * 0.14);
@@ -490,7 +492,7 @@ export function hesaplaYas(dogum: string, bugun: string) {
 }
 
 /** 17) Eğitim Öğretim Ödeneği — 657 Ek m.32 */
-export function hesaplaEgitimOgretimOdenegi(brutTutar: number, damgaBinde = 7.59) {
+export function hesaplaEgitimOgretimOdenegi(brutTutar: number, damgaBinde = vergi.damgaOrani) {
   const damga = r2(brutTutar * damgaBinde / 1000);
   return { brut: r2(brutTutar), damga, net: r2(brutTutar - damga) };
 }
