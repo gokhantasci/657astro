@@ -623,6 +623,10 @@ if (root) {
   const elKbToggle = root.querySelector<HTMLButtonElement>('[data-d-kb-toggle]');
   const elSesToggle = root.querySelector<HTMLButtonElement>('[data-d-ses-toggle]');
   const elSaatToggle = root.querySelector<HTMLButtonElement>('[data-d-saat-toggle]');
+  const elSahne = root.querySelector<HTMLElement>('[data-d-sahne]')!;
+  const elTamEkranBtn = root.querySelector<HTMLButtonElement>('[data-d-tamekran]');
+  let fallbackTamEkran = false;
+  let tamEkranaGiren = false;
   const kayitliTercih = tercihOku();
   let sanalKlavyeAcik = kayitliTercih.sanalKlavye;
   let dersSesAcik = kayitliTercih.ses;
@@ -1520,6 +1524,78 @@ if (root) {
 
   elSiradakiEksikBtn?.addEventListener('click', () => eksikDerseGit(false));
   elZayifTekrarBtn?.addEventListener('click', () => eksikDerseGit(true));
+
+  function tamEkranAktifMi(): boolean {
+    return document.fullscreenElement === elSahne || fallbackTamEkran;
+  }
+
+  function tamEkranArayuzGuncelle() {
+    const aktif = tamEkranAktifMi();
+    elSahne.classList.toggle('is-tamekran', fallbackTamEkran);
+    if (elTamEkranBtn) {
+      elTamEkranBtn.setAttribute('aria-pressed', String(aktif));
+      elTamEkranBtn.classList.toggle('dr-tamekran-btn--aktif', aktif);
+      elTamEkranBtn.textContent = aktif ? '✕ Tam Ekrandan Çık (Esc)' : 'Tam ekran';
+      elTamEkranBtn.title = aktif ? 'Tam ekrandan çık (Esc)' : 'Ders alanını tam ekranda aç';
+    }
+  }
+
+  async function tamEkranaGir() {
+    tamEkranaGiren = true;
+    if (elSahne.requestFullscreen) {
+      try {
+        await elSahne.requestFullscreen();
+        tamEkranArayuzGuncelle();
+        elGiris.focus();
+        return;
+      } catch {
+        /* Tarayıcı engellediyse CSS tam ekran moduna geç (ör. iOS veya kısıtlı ortam) */
+      }
+    }
+    fallbackTamEkran = true;
+    tamEkranArayuzGuncelle();
+    elGiris.focus();
+  }
+
+  async function tamEkrandanCik(odakDondur = true) {
+    const cikiliyor = tamEkranAktifMi();
+    fallbackTamEkran = false;
+    if (document.fullscreenElement === elSahne) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        /* geç */
+      }
+    }
+    tamEkranArayuzGuncelle();
+    if (cikiliyor && odakDondur) elTamEkranBtn?.focus();
+    tamEkranaGiren = false;
+  }
+
+  elTamEkranBtn?.addEventListener('click', () => {
+    if (tamEkranAktifMi()) void tamEkrandanCik();
+    else void tamEkranaGir();
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement !== elSahne) {
+      fallbackTamEkran = false;
+      tamEkranArayuzGuncelle();
+      if (tamEkranaGiren) {
+        tamEkranaGiren = false;
+        elTamEkranBtn?.focus();
+      }
+    } else {
+      tamEkranArayuzGuncelle();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && fallbackTamEkran) {
+      e.preventDefault();
+      void tamEkrandanCik();
+    }
+  });
 
   kbCiz();
   dersSec(dersListesiAl(duzen)[0], false);

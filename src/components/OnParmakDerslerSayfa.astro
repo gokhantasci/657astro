@@ -121,16 +121,17 @@ const jsonLd = [
 
       <!-- Sağ sütun: Odaklı İnteraktif Ders Alanı -->
       <div class="dr-sag">
-      <section class="panel dr-sahne" data-solid aria-label="İnteraktif ders alanı">
+      <section class="panel dr-sahne" data-d-sahne data-solid aria-label="İnteraktif ders alanı">
         <div class="dr-sahne__ust">
           <div class="dr-sahne__baslik">
             <h2 data-d-baslik>Ders 1: Temel Sıra Tuşları</h2>
             <p class="dr-aciklama" data-d-aciklama></p>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <div class="dr-sahne__eylem">
             <button type="button" class="op-kb-btn" data-d-ses-toggle aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
             <button type="button" class="op-kb-btn" data-d-saat-toggle aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
             <button type="button" class="op-kb-btn" data-d-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
+            <button type="button" class="op-kb-btn dr-tamekran-btn" data-d-tamekran aria-pressed="false" title="Ders alanını tam ekranda aç">Tam ekran</button>
             <button type="button" class="op-kb-btn dr-sifirla-btn" data-d-sifirla>Sıfırla</button>
           </div>
         </div>
@@ -288,9 +289,25 @@ const jsonLd = [
 .dr-liste :global(.dr-item.is-weak .dr-item__durum){color:var(--op-ex-fg);font-weight:700;}
 
 .dr-sahne__ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px;border-bottom:1px solid var(--op-line);}
+.dr-sahne__eylem{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .dr-sahne__baslik h2{margin:0;font-size:18px;color:var(--op-heading);line-height:1.3;}
 .dr-aciklama{margin:4px 0 0;font-size:13px;color:var(--op-muted);}
 .dr-sifirla-btn{padding:6px 12px;font-size:13px;flex-shrink:0;}
+.dr-tamekran-btn{min-block-size:32px;white-space:nowrap;}
+.dr-tamekran-btn:focus-visible{outline:2px solid var(--op-accent);outline-offset:2px;}
+.dr-tamekran-btn--aktif{background:var(--op-accent) !important;border-color:var(--op-accent) !important;color:#fff !important;font-weight:700;}
+.dr-tamekran-btn--aktif:hover{filter:brightness(1.06);}
+
+.dr-sahne:fullscreen,.dr-sahne.is-tamekran{position:fixed;inset:0;z-index:999;box-sizing:border-box;display:flex;flex-direction:column;width:100%;max-width:none;height:100dvh;margin:0;padding:0 0 20px;border:0;border-radius:0;background:var(--op-panel);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;}
+.dr-sahne:fullscreen .dr-sahne__ust,.dr-sahne.is-tamekran .dr-sahne__ust{position:sticky;top:0;z-index:30;background:var(--op-panel);box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.dr-sahne:fullscreen .dr-kontroller,.dr-sahne.is-tamekran .dr-kontroller,.dr-sahne:fullscreen .dr-tur,.dr-sahne.is-tamekran .dr-tur,.dr-sahne:fullscreen .dr-hedef,.dr-sahne.is-tamekran .dr-hedef,.dr-sahne:fullscreen .dr-el-rehberi,.dr-sahne.is-tamekran .dr-el-rehberi,.dr-sahne:fullscreen .dr-giris-kap,.dr-sahne.is-tamekran .dr-giris-kap,.dr-sahne:fullscreen .dr-sonuc,.dr-sahne.is-tamekran .dr-sonuc{width:100%;max-width:1120px;margin-inline:auto;box-sizing:border-box;}
+.dr-sahne:fullscreen .dr-bar,.dr-sahne.is-tamekran .dr-bar{width:100%;flex-shrink:0;}
+.dr-sahne:fullscreen .dr-hedef,.dr-sahne.is-tamekran .dr-hedef{flex:1 1 auto;min-height:110px;padding-block:24px;font-size:clamp(1.25rem,2.3vw,1.8rem);line-height:1.9;overflow-y:auto;}
+.dr-sahne:fullscreen .dr-tur,.dr-sahne.is-tamekran .dr-tur{padding-top:12px;}
+.dr-sahne:fullscreen .dr-giris,.dr-sahne.is-tamekran .dr-giris{min-height:52px;font-size:1.05rem;}
+.dr-sahne:fullscreen .op-kb,.dr-sahne.is-tamekran .op-kb{width:100%;max-width:1080px;margin:auto auto 0;box-sizing:border-box;flex-shrink:0;}
+.dr-sahne:fullscreen .op-kb[hidden],.dr-sahne.is-tamekran .op-kb[hidden]{display:none;}
+@media(max-width:640px){.dr-sahne__ust{flex-direction:column;padding:12px 14px;}.dr-sahne:fullscreen .dr-hedef,.dr-sahne.is-tamekran .dr-hedef{padding:14px;font-size:1.15rem;}.dr-sahne:fullscreen .dr-el-rehberi,.dr-sahne.is-tamekran .dr-el-rehberi,.dr-sahne:fullscreen .dr-sonuc,.dr-sahne.is-tamekran .dr-sonuc{width:calc(100% - 28px);margin-inline:14px;}}
 
 .dr-kontroller{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--op-line);background:var(--op-bg);}
 .dr-seviyeler{display:flex;flex-wrap:wrap;gap:6px;}
