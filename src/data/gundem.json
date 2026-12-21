@@ -1,8 +1,8 @@
 {
  "yakit": {
-  "guncelleme": "2026-12-21T01:08:22.858Z",
+  "guncelleme": "2026-12-21T05:23:47.251Z",
   "kaynak": "https://www.shell.com.tr/suruculer/shell-yakitlari/akaryakit-pompa-satis-fiyatlari.html",
-  "gecerliTarih": "2026-12-20",
+  "gecerliTarih": "2026-12-21",
   "urunler": [
    {
     "kod": "37",
@@ -6349,43 +6349,43 @@
   ]
  },
  "doviz": {
-  "guncelleme": "2026-12-21T01:08:22.858Z",
+  "guncelleme": "2026-12-21T05:23:47.251Z",
   "tarih": "2026-12-18",
   "alis": 51.2318,
   "satis": 51.3241,
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-21T01:35:39.299Z",
+  "guncelleme": "2026-12-21T05:23:47.251Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-21T04:30",
+    "time": "2026-12-21T08:15",
     "interval": 900,
-    "temperature_2m": 10.5,
-    "weather_code": 0
+    "temperature_2m": 9.9,
+    "weather_code": 3
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-21T04:30",
+    "time": "2026-12-21T08:15",
     "interval": 900,
     "temperature_2m": 12.7,
     "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-21T04:30",
+    "time": "2026-12-21T08:15",
     "interval": 900,
-    "temperature_2m": -0.8,
-    "weather_code": 3
+    "temperature_2m": -1.3,
+    "weather_code": 2
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-21T04:30",
+    "time": "2026-12-21T08:15",
     "interval": 900,
-    "temperature_2m": 12.4,
-    "weather_code": 3
+    "temperature_2m": 9.5,
+    "weather_code": 1
    }
   ]
  }
