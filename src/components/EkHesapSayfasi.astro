@@ -79,8 +79,8 @@ try {
           <p class="sonuc__deger" data-eh-ana>{ilkSonuc.ana}</p>
           <p class="sonuc__not" data-eh-not>{ilkSonuc.not}</p>
         </div>
-        <div class="tablo-sar">
-          <table class="dokum">
+        <div class="eh-tablo-sar">
+          <table class="eh-tablo">
             <tbody data-eh-dokum>
               {ilkSonuc.satirlar.map(([k, v]) => (
                 <tr><th scope="row">{k}</th><td class="num">{v}</td></tr>
@@ -109,6 +109,18 @@ try {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
+  .ek-arac .panel { padding: 18px 20px; }
+  .ek-arac .panel__head { padding: 0 0 12px; margin-bottom: 14px; border-bottom: 1px solid var(--color-rule); }
+  .ek-arac .panel.sonuc { padding: 0; overflow: hidden; }
+  .ek-arac .sonuc > .panel__head {
+    background: var(--color-banner);
+    color: var(--color-banner-muted);
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding: 16px 20px 0;
+  }
+  .ek-arac .sonuc > .panel__head h2 { color: var(--color-on-dark, #fff); }
+  .ek-arac .sonuc__ana .sonuc__not { color: var(--color-banner-muted); }
   @media (max-width: 900px) {
     .ek-arac { grid-template-columns: 1fr; }
   }
@@ -120,7 +132,7 @@ try {
     line-height: 1.4;
   }
   .ek-aciklama {
-    margin-top: 18px;
+    margin: 18px 20px 20px;
     padding-top: 14px;
     border-top: 1px solid var(--color-rule);
     font-size: 13.5px;
@@ -135,6 +147,12 @@ try {
   .ek-aciklama p { margin: 0 0 8px; }
   .ek-sinir { opacity: 0.92; }
   .ek-dayanak { margin-bottom: 0; }
+  .eh-tablo-sar { overflow-x: auto; margin: 16px 20px 0; border: 1px solid var(--color-rule); border-radius: 9px; background: var(--color-paper); }
+  .eh-tablo { width: 100%; border-collapse: collapse; font-family: var(--font-body, 'Red Hat Text', system-ui, sans-serif); font-size: 13.5px; color: var(--color-ink); }
+  :global(.eh-tablo th), :global(.eh-tablo td) { padding: 10px 14px; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: middle; }
+  :global(.eh-tablo tr:last-child th), :global(.eh-tablo tr:last-child td) { border-bottom: 0; }
+  :global(.eh-tablo th) { font-weight: 500; color: var(--color-ink-2); }
+  :global(.eh-tablo td.num) { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 </style>
 
 <script>
