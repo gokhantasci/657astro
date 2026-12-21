@@ -1,910 +1,1363 @@
-import tanexData from '../data/tanex-sablonlar.json';
 import { aracSonucu } from './arac-kullanim';
+import {
+  FONTS,
+  computeTotalLabelCount,
+  createPresetDesign,
+  defaultTanex,
+  formatCounterValue,
+  isDesignDynamic,
+  makeBarcodeEl,
+  makeCounterEl,
+  makeImageEl,
+  makeQrEl,
+  makeShapeEl,
+  makeTextEl,
+  parseCsvText,
+  sanitizeImportedDesign,
+  sheetFromTanex,
+  templates,
+  type BarcodeElement,
+  type CounterElement,
+  type ImageElement,
+  type LabelElement,
+  type QrElement,
+  type ShapeElement,
+  type StudioDesign,
+  type TanexTemplate,
+  type TextElement,
+} from './etiket-types';
+import { buildLabelDom } from './etiket-render';
+import {
+  buildSlotSequence,
+  downloadSingleLabelPng,
+  downloadTemplateJson,
+  exportDocx,
+  printAllSheetsVector,
+} from './etiket-export';
 
-export interface TanexTemplate {
-  code: string;
-  displayCode: string;
-  declaredSize: string;
-  file: string;
-  docxUrl: string;
-  pageW: number;
-  pageH: number;
-  marginTop: number;
-  marginLeft: number;
-  marginRight: number;
-  marginBottom: number;
-  cols: number;
-  rows: number;
-  perSheet: number;
-  labelW: number;
-  labelH: number;
-  colGap: number;
-  rowGap: number;
-  uniform: boolean;
-  sourceType: string;
-  label: string;
+const STORAGE_ACTIVE = '657-etiket-studio-active-v2';
+const STORAGE_LIB = '657-etiket-studio-library-v2';
+
+interface SavedLibraryItem {
+  id: string;
+  name: string;
+  savedAt: string;
+  design: StudioDesign;
 }
 
-interface LabelState {
-  code: string;
-  pageW: number;
-  pageH: number;
-  marginTop: number;
-  marginLeft: number;
-  cols: number;
-  rows: number;
-  labelW: number;
-  labelH: number;
-  colGap: number;
-  rowGap: number;
-  offsetX: number;
-  offsetY: number;
-  line1: string;
-  line2: string;
-  line3Fixed: string;
-  sequential: boolean;
-  prefix: string;
-  suffix: string;
-  startNum: number;
-  endNum: number;
-  padDigits: number;
-  copies: number;
-  startSlot: number;
-  font: string;
-  size1: number;
-  bold1: boolean;
-  size2: number;
-  bold2: boolean;
-  size3: number;
-  bold3: boolean;
-  lineGapPt: number;
-  hAlign: 'left' | 'center' | 'right';
-  vAlign: 'top' | 'center' | 'bottom';
-  padMm: number;
-  showGuideScreen: boolean;
-  printBorder: boolean;
-}
-
-interface LabelContent {
-  l1: string;
-  l2: string;
-  l3: string;
-  numLabel: string;
-  empty: boolean;
-}
-
-const STORAGE_KEY = '657-etiket-ayarlari-v1';
-const TWIPS_PER_MM = 1440 / 25.4;
-const mmToTwip = (mm: number) => Math.max(0, Math.round(mm * TWIPS_PER_MM));
-
-const templates = (tanexData.templates as TanexTemplate[]);
-const byCode = new Map<string, TanexTemplate>();
-for (const t of templates) {
-  byCode.set(t.code.toUpperCase(), t);
-  byCode.set(t.displayCode.toUpperCase(), t);
-}
-
-const root = document.querySelector<HTMLElement>('[data-etiket-app]');
+const root = document.querySelector<HTMLElement>('[data-etiket-studio]');
 if (root) {
-  const form = root.querySelector<HTMLFormElement>('[data-etiket-form]')!;
-  const elCodeSearch = root.querySelector<HTMLInputElement>('[data-in="codeSearch"]')!;
-  const elTemplateSelect = root.querySelector<HTMLSelectElement>('[data-in="templateSelect"]')!;
-  const elTplInfo = root.querySelector<HTMLElement>('[data-tpl-info]')!;
-  const elTplSource = root.querySelector<HTMLAnchorElement>('[data-tpl-source]')!;
+  const byCode = new Map<string, TanexTemplate>();
+  for (const t of templates) {
+    byCode.set(t.code.toUpperCase(), t);
+    byCode.set(t.displayCode.toUpperCase(), t);
+  }
+
+  let design: StudioDesign = loadActiveDesign() ?? createPresetDesign('classic', sheetFromTanex(defaultTanex));
+  let selectedId: string | null = design.elements[0]?.id ?? null;
+  let currentPage = 0;
+  let previewSeqIdx = 0;
+  let undoStack: string[] = [];
+  let redoStack: string[] = [];
+
+  // DOM refs
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const elDesignName = $<HTMLInputElement>('[data-in="designName"]');
+  const elCodeSearch = $<HTMLInputElement>('[data-in="codeSearch"]');
+  const elTplSelect = $<HTMLSelectElement>('[data-in="templateSelect"]');
+  const elTplInfo = $<HTMLElement>('[data-tpl-info]');
+  const elTplSource = $<HTMLAnchorElement>('[data-tpl-source]');
   const elQuickChips = [...root.querySelectorAll<HTMLButtonElement>('[data-quick-code]')];
+  const elPresetSelect = $<HTMLSelectElement>('[data-in="presetSelect"]');
+  const elPresetApply = $<HTMLButtonElement>('[data-act="applyPreset"]');
+  const elQuickPresets = [...root.querySelectorAll<HTMLButtonElement>('[data-quick-preset]')];
 
-  const numIn = (key: string) => root.querySelector<HTMLInputElement>(`[data-in="${key}"]`)!;
-  const chkIn = (key: string) => root.querySelector<HTMLInputElement>(`[data-in="${key}"]`)!;
-  const selIn = (key: string) => root.querySelector<HTMLSelectElement>(`[data-in="${key}"]`)!;
+  // Sheet calibration inputs
+  const elPageW = $<HTMLInputElement>('[data-in="pageW"]');
+  const elPageH = $<HTMLInputElement>('[data-in="pageH"]');
+  const elMarginTop = $<HTMLInputElement>('[data-in="marginTop"]');
+  const elMarginLeft = $<HTMLInputElement>('[data-in="marginLeft"]');
+  const elCols = $<HTMLInputElement>('[data-in="cols"]');
+  const elRows = $<HTMLInputElement>('[data-in="rows"]');
+  const elLabelW = $<HTMLInputElement>('[data-in="labelW"]');
+  const elLabelH = $<HTMLInputElement>('[data-in="labelH"]');
+  const elColGap = $<HTMLInputElement>('[data-in="colGap"]');
+  const elRowGap = $<HTMLInputElement>('[data-in="rowGap"]');
+  const elOffsetX = $<HTMLInputElement>('[data-in="offsetX"]');
+  const elOffsetY = $<HTMLInputElement>('[data-in="offsetY"]');
 
-  const elLine1 = numIn('line1');
-  const elLine2 = numIn('line2');
-  const elSeq = chkIn('sequential');
-  const elSeqFields = root.querySelector<HTMLElement>('[data-seq-fields]')!;
-  const elFixedField = root.querySelector<HTMLElement>('[data-fixed-field]')!;
-  const elPrefix = numIn('prefix');
-  const elSuffix = numIn('suffix');
-  const elStartNum = numIn('startNum');
-  const elEndNum = numIn('endNum');
-  const elPadDigits = selIn('padDigits');
-  const elCopies = numIn('copies');
-  const elStartSlot = numIn('startSlot');
-  const elLine3Fixed = numIn('line3Fixed');
+  // Data mode controls
+  const elDataModeRadios = [...root.querySelectorAll<HTMLInputElement>('input[name="dataMode"]')];
+  const elSeqBox = $<HTMLElement>('[data-box="sequential"]');
+  const elListBox = $<HTMLElement>('[data-box="list"]');
+  const elCsvBox = $<HTMLElement>('[data-box="csv"]');
+  const elRangeByEnd = $<HTMLInputElement>('[data-in="rangeByEnd"]');
+  const elEndNum = $<HTMLInputElement>('[data-in="endNum"]');
+  const elTotalLabels = $<HTMLInputElement>('[data-in="totalLabels"]');
+  const elEndNumWrap = $<HTMLElement>('[data-wrap="endNum"]');
+  const elTotalWrap = $<HTMLElement>('[data-wrap="totalLabels"]');
+  const elStartSlot = $<HTMLInputElement>('[data-in="startSlot"]');
+  const elListText = $<HTMLTextAreaElement>('[data-in="listText"]');
+  const elCsvPaste = $<HTMLTextAreaElement>('[data-in="csvPaste"]');
+  const elCsvPickBtn = $<HTMLButtonElement>('[data-act="pickCsvFile"]');
+  const elCsvApply = $<HTMLButtonElement>('[data-act="applyCsv"]');
+  const elCsvInfo = $<HTMLElement>('[data-csv-info]');
 
-  const elFont = selIn('font');
-  const elSize1 = numIn('size1');
-  const elBold1 = chkIn('bold1');
-  const elSize2 = numIn('size2');
-  const elBold2 = chkIn('bold2');
-  const elSize3 = numIn('size3');
-  const elBold3 = chkIn('bold3');
-  const elLineGapPt = numIn('lineGapPt');
-  const elPadMm = numIn('padMm');
-  const elGuideScreen = chkIn('showGuideScreen');
-  const elPrintBorder = chkIn('printBorder');
+  // Output / View controls
+  const elSnapMm = $<HTMLSelectElement>('[data-in="snapMm"]');
+  const elGuideScreen = $<HTMLInputElement>('[data-in="showGuideScreen"]');
+  const elPrintBorder = $<HTMLInputElement>('[data-in="printBorder"]');
+  const elDocxMode = $<HTMLSelectElement>('[data-in="exportDocxMode"]');
+  const elExportDpi = $<HTMLSelectElement>('[data-in="exportDpi"]');
+  const elUndoBtn = $<HTMLButtonElement>('[data-act="undo"]');
+  const elRedoBtn = $<HTMLButtonElement>('[data-act="redo"]');
 
-  const elPageW = numIn('pageW');
-  const elPageH = numIn('pageH');
-  const elMarginTop = numIn('marginTop');
-  const elMarginLeft = numIn('marginLeft');
-  const elCols = numIn('cols');
-  const elRows = numIn('rows');
-  const elLabelW = numIn('labelW');
-  const elLabelH = numIn('labelH');
-  const elColGap = numIn('colGap');
-  const elRowGap = numIn('rowGap');
-  const elOffsetX = numIn('offsetX');
-  const elOffsetY = numIn('offsetY');
+  // Layers & Canvas & Inspector
+  const elLayers = $<HTMLElement>('[data-layers]');
+  const elCanvasStage = $<HTMLElement>('[data-designer-stage]');
+  const elCanvasLabel = $<HTMLElement>('[data-designer-label]');
+  const elSnapLineX = $<HTMLElement>('[data-snap-x]');
+  const elSnapLineY = $<HTMLElement>('[data-snap-y]');
+  const elDesignerMeta = $<HTMLElement>('[data-designer-meta]');
+  const elInspector = $<HTMLElement>('[data-inspector]');
+  const elInspectorTitle = $<HTMLElement>('[data-inspector-title]');
+  const elLibSelect = $<HTMLSelectElement>('[data-in="libSelect"]');
+  const elLibSaveBtn = $<HTMLButtonElement>('[data-act="libSave"]');
+  const elLibLoadBtn = $<HTMLButtonElement>('[data-act="libLoad"]');
+  const elLibDelBtn = $<HTMLButtonElement>('[data-act="libDel"]');
 
-  const elPreviewSheet = root.querySelector<HTMLElement>('[data-preview-sheet]')!;
-  const elPreviewMeta = root.querySelector<HTMLElement>('[data-preview-meta]')!;
-  const elPageLabel = root.querySelector<HTMLElement>('[data-page-label]')!;
-  const elPageJump = root.querySelector<HTMLInputElement>('[data-page-jump]')!;
-  const elPrevBtn = root.querySelector<HTMLButtonElement>('[data-page-prev]')!;
-  const elNextBtn = root.querySelector<HTMLButtonElement>('[data-page-next]')!;
-  const elStatus = root.querySelector<HTMLElement>('[data-etiket-status]')!;
-  const elDocxBtn = root.querySelector<HTMLButtonElement>('[data-etiket-docx]')!;
-  const elPrintBtn = root.querySelector<HTMLButtonElement>('[data-etiket-print]')!;
-  const elResetBtn = root.querySelector<HTMLButtonElement>('[data-etiket-reset]')!;
-  const elFormError = root.querySelector<HTMLElement>('[data-etiket-error]')!;
+  // A4 Preview
+  const elSheetHost = $<HTMLElement>('[data-preview-sheet]');
+  const elPreviewMeta = $<HTMLElement>('[data-preview-meta]');
+  const elPageLabel = $<HTMLElement>('[data-page-label]');
+  const elPageJump = $<HTMLInputElement>('[data-page-jump]');
+  const elPrevBtn = $<HTMLButtonElement>('[data-page-prev]');
+  const elNextBtn = $<HTMLButtonElement>('[data-page-next]');
+  const elPreviewSeqSlider = $<HTMLInputElement>('[data-in="previewSeq"]');
+  const elPreviewSeqLbl = $<HTMLElement>('[data-preview-seq-lbl]');
 
-  // One polite live region for screen-reader error/state announcements
+  // Actions & Status
+  const elStatus = $<HTMLElement>('[data-etiket-status]');
+  const elDocxBtn = $<HTMLButtonElement>('[data-act="exportDocx"]');
+  const elPrintBtn = $<HTMLButtonElement>('[data-act="printAll"]');
+  const elPngBtn = $<HTMLButtonElement>('[data-act="exportPng"]');
+  const elSaveJsonBtn = $<HTMLButtonElement>('[data-act="exportJson"]');
+  const elLoadJsonBtn = $<HTMLButtonElement>('[data-act="importJson"]');
+
   const announcer = document.createElement('div');
   announcer.setAttribute('aria-live', 'polite');
   announcer.className = 'visually-hidden';
   document.body.appendChild(announcer);
   let announceTimer: number | undefined;
-
-  const announce = (msg: string) => {
-    window.clearTimeout(announceTimer);
-    announcer.textContent = '';
-    announceTimer = window.setTimeout(() => { announcer.textContent = msg; }, 350);
+  const notify = (msg: string, speak = false) => {
+    elStatus.textContent = msg;
+    if (speak) {
+      window.clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announceTimer = window.setTimeout(() => { announcer.textContent = msg; }, 200);
+    }
   };
 
-  let currentPage = 0;
+  // Transient file picker — avoids global dosya-birak.ts wrapping hidden inputs in giant dropzones
+  function pickFile(accept: string, onFile: (file: File) => void) {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = accept;
+    inp.addEventListener('change', () => {
+      const f = inp.files?.[0];
+      if (f) onFile(f);
+    });
+    inp.click();
+  }
 
-  function findTemplate(query: string): TanexTemplate | undefined {
+  function handleImageFile(file: File, replaceId?: string) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const rawUrl = String(reader.result || '');
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 700;
+        let w = img.naturalWidth || 300;
+        let h = img.naturalHeight || 300;
+        if (Math.max(w, h) > maxSide) {
+          const r = maxSide / Math.max(w, h);
+          w = Math.round(w * r);
+          h = Math.round(h * r);
+        }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d')!.drawImage(img, 0, 0, w, h);
+        const compressed = cv.toDataURL('image/png');
+        pushUndo();
+        if (replaceId) {
+          const existing = design.elements.find((x) => x.id === replaceId && x.type === 'image') as ImageElement | undefined;
+          if (existing) { existing.src = compressed; selectedId = existing.id; renderAll(); notify('Görsel güncellendi.'); return; }
+        }
+        const sz = Math.min(20, Math.round(design.sheet.labelH * 0.35));
+        const ratio = w / Math.max(1, h);
+        const iw = ratio >= 1 ? sz : +(sz * ratio).toFixed(1);
+        const ih = ratio >= 1 ? +(sz / ratio).toFixed(1) : sz;
+        const nel = makeImageEl(compressed, { wMm: iw, hMm: ih, xMm: 5, yMm: 5, name: file.name.slice(0, 22) });
+        design.elements.push(nel);
+        selectedId = nel.id;
+        renderAll();
+        notify(`"${file.name}" etikete eklendi.`, true);
+      };
+      img.onerror = () => notify('Görsel okunamadı (PNG/JPG/WebP/SVG seçin).');
+      img.src = rawUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadActiveDesign(): StudioDesign | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_ACTIVE);
+      if (!raw) return null;
+      return sanitizeImportedDesign(JSON.parse(raw));
+    } catch { return null; }
+  }
+
+  function saveActiveDesign() {
+    try {
+      localStorage.setItem(STORAGE_ACTIVE, JSON.stringify(design));
+    } catch {
+      notify('Uyarı: Tarayıcı depolama alanı doldu (çok büyük logo varsa küçültün veya Şablon İndir ile saklayın).');
+    }
+  }
+
+  function pushUndo() {
+    undoStack.push(JSON.stringify(design));
+    if (undoStack.length > 40) undoStack.shift();
+    redoStack = [];
+    updateHistoryButtons();
+  }
+
+  function updateHistoryButtons() {
+    elUndoBtn.disabled = undoStack.length === 0;
+    elRedoBtn.disabled = redoStack.length === 0;
+  }
+
+  function doUndo() {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify(design));
+    design = sanitizeImportedDesign(JSON.parse(undoStack.pop()!));
+    if (selectedId && !design.elements.some((e) => e.id === selectedId)) selectedId = design.elements[0]?.id ?? null;
+    syncAllInputs();
+    renderAll();
+    updateHistoryButtons();
+    notify('Son işlem geri alındı.', true);
+  }
+
+  function doRedo() {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify(design));
+    design = sanitizeImportedDesign(JSON.parse(redoStack.pop()!));
+    if (selectedId && !design.elements.some((e) => e.id === selectedId)) selectedId = design.elements[0]?.id ?? null;
+    syncAllInputs();
+    renderAll();
+    updateHistoryButtons();
+    notify('İşlem yinelendi.', true);
+  }
+
+  function findTanex(query: string): TanexTemplate | undefined {
     const raw = query.trim().toUpperCase();
     if (!raw) return undefined;
     if (byCode.has(raw)) return byCode.get(raw);
-    const codeHead = raw.split(/[\s·]+/)[0];
-    if (byCode.has(codeHead)) return byCode.get(codeHead);
+    const head = raw.split(/[\s·]+/)[0];
+    if (byCode.has(head)) return byCode.get(head);
     const norm = raw.replace(/\s+/g, '');
-    return templates.find((t) =>
-      t.displayCode.toUpperCase() === norm ||
-      t.code.toUpperCase() === norm ||
-      t.displayCode.toUpperCase().replace('-', '') === norm.replace('-', '')
-    );
+    return templates.find((t) => t.displayCode.toUpperCase().replace('-', '') === norm.replace('-', ''));
   }
 
-  function applyTemplate(t: TanexTemplate, keepOffsets = true) {
-    elCodeSearch.value = t.displayCode;
-    elTemplateSelect.value = t.code;
-    elPageW.value = String(t.pageW);
-    elPageH.value = String(t.pageH);
-    elMarginTop.value = String(t.marginTop);
-    elMarginLeft.value = String(t.marginLeft);
-    elCols.value = String(t.cols);
-    elRows.value = String(t.rows);
-    elLabelW.value = String(t.labelW);
-    elLabelH.value = String(t.labelH);
-    elColGap.value = String(t.colGap);
-    elRowGap.value = String(t.rowGap);
-    if (!keepOffsets) {
-      elOffsetX.value = '0';
-      elOffsetY.value = '0';
-    }
-    const maxSlot = Math.max(1, t.cols * t.rows);
-    elStartSlot.max = String(maxSlot);
-    if (Number(elStartSlot.value) > maxSlot) elStartSlot.value = '1';
+  function getSelected(): LabelElement | undefined {
+    return design.elements.find((e) => e.id === selectedId);
+  }
 
-    const srcNote = t.sourceType === 'tanex-docx'
-      ? 'Resmî Tanex .docx şablonundan birebir çekilen ölçü'
-      : 'Tanex kataloğu mm ölçülerinden hesaplanan tahmini düzen — gerekirse ince ayar yapın';
-    elTplInfo.textContent = `${t.displayCode} · ${t.labelW}×${t.labelH} mm · ${t.cols} sütun × ${t.rows} satır = ${t.perSheet} etiket/sayfa · ${srcNote}`;
-    elTplSource.href = t.docxUrl;
-    elTplSource.textContent = `${t.displayCode} orijinal Word şablonu`;
-    elTplSource.hidden = false;
+  function snap(val: number): number {
+    const s = design.snapMm || 0;
+    if (s <= 0) return Math.round(val * 10) / 10;
+    return Math.round(val / s) * s;
+  }
+
+  function syncSheetInputs() {
+    const sh = design.sheet;
+    elCodeSearch.value = sh.code;
+    const hit = findTanex(sh.code);
+    if (hit) {
+      elTplSelect.value = hit.code;
+      const srcNote = hit.sourceType === 'tanex-docx'
+        ? 'Resmî Tanex .docx ölçüsü'
+        : 'Katalogdan tahmini ölçü';
+      elTplInfo.textContent = `${hit.displayCode} · ${sh.labelW}×${sh.labelH} mm · ${sh.cols}×${sh.rows} = ${sh.cols * sh.rows} etiket/sayfa · ${srcNote}`;
+      elTplSource.href = hit.docxUrl;
+      elTplSource.textContent = `${hit.displayCode} orijinal Word`;
+      elTplSource.hidden = false;
+    } else {
+      elTplInfo.textContent = `Özel ölçü · ${sh.labelW}×${sh.labelH} mm · ${sh.cols}×${sh.rows} = ${sh.cols * sh.rows} etiket/sayfa`;
+      elTplSource.hidden = true;
+    }
     elQuickChips.forEach((btn) => {
-      const active = btn.dataset.quickCode?.toUpperCase() === t.displayCode.toUpperCase()
-        || btn.dataset.quickCode?.toUpperCase() === t.code.toUpperCase();
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', btn.dataset.quickCode?.toUpperCase() === sh.code.toUpperCase() ? 'true' : 'false');
+    });
+    elPageW.value = String(sh.pageW);
+    elPageH.value = String(sh.pageH);
+    elMarginTop.value = String(sh.marginTop);
+    elMarginLeft.value = String(sh.marginLeft);
+    elCols.value = String(sh.cols);
+    elRows.value = String(sh.rows);
+    elLabelW.value = String(sh.labelW);
+    elLabelH.value = String(sh.labelH);
+    elColGap.value = String(sh.colGap);
+    elRowGap.value = String(sh.rowGap);
+    elOffsetX.value = String(sh.offsetX);
+    elOffsetY.value = String(sh.offsetY);
+    elStartSlot.max = String(Math.max(1, sh.cols * sh.rows));
+  }
+
+  function syncDataInputs() {
+    elDesignName.value = design.name;
+    elDataModeRadios.forEach((r) => { r.checked = r.value === design.dataMode; });
+    elSeqBox.hidden = design.dataMode !== 'sequential';
+    elListBox.hidden = design.dataMode !== 'list';
+    elCsvBox.hidden = design.dataMode !== 'csv';
+
+    const hasCounter = design.elements.some((e) => e.type === 'counter' && e.visible && e.enabled);
+    elRangeByEnd.checked = hasCounter && design.rangeByEnd;
+    elRangeByEnd.disabled = !hasCounter;
+    elEndNum.value = String(design.endNum);
+    elTotalLabels.value = String(design.totalLabels);
+    elEndNumWrap.hidden = !(hasCounter && design.rangeByEnd);
+    elTotalWrap.hidden = hasCounter && design.rangeByEnd;
+    elStartSlot.value = String(design.startSlot);
+    elListText.value = design.listText;
+    elCsvInfo.textContent = design.csvRows.length
+      ? `${design.csvRows.length} satır yüklü · Sütunlar: ${design.csvHeaders.map((h) => `{{${h}}}`).join(', ')}`
+      : 'Henüz CSV / Excel yüklenmedi. İlk satır sütun başlığı olmalı.';
+
+    elSnapMm.value = String(design.snapMm);
+    elGuideScreen.checked = design.showGuideScreen;
+    elPrintBorder.checked = design.printBorder;
+    elDocxMode.value = design.exportDocxMode;
+    elExportDpi.value = String(design.exportDpi);
+  }
+
+  function syncAllInputs() {
+    syncSheetInputs();
+    syncDataInputs();
+    refreshLibrarySelect();
+    updateHistoryButtons();
+  }
+
+  // Library persistence
+  function loadLibrary(): SavedLibraryItem[] {
+    try {
+      const raw = localStorage.getItem(STORAGE_LIB);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function saveLibrary(items: SavedLibraryItem[]) {
+    localStorage.setItem(STORAGE_LIB, JSON.stringify(items));
+  }
+
+  function refreshLibrarySelect() {
+    const items = loadLibrary();
+    elLibSelect.replaceChildren();
+    if (!items.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Henüz kayıtlı şablon yok';
+      elLibSelect.appendChild(opt);
+      elLibLoadBtn.disabled = elLibDelBtn.disabled = true;
+      return;
+    }
+    items.forEach((it) => {
+      const opt = document.createElement('option');
+      opt.value = it.id;
+      opt.textContent = `${it.name} (${it.design.sheet.code})`;
+      elLibSelect.appendChild(opt);
+    });
+    elLibLoadBtn.disabled = elLibDelBtn.disabled = false;
+  }
+
+  // Layers list
+  function typeBadge(t: LabelElement['type']): string {
+    return { text: 'METİN', counter: 'SAYAÇ', qr: 'QR', barcode: 'BARKOD', image: 'LOGO', shape: 'ŞEKİL' }[t];
+  }
+
+  function renderLayers() {
+    elLayers.replaceChildren();
+    if (!design.elements.length) {
+      const p = document.createElement('p');
+      p.className = 'et-hint';
+      p.textContent = 'Etikette henüz öğe yok. Yukarıdan metin, sayaç, QR, barkod, logo veya çerçeve ekleyin.';
+      elLayers.appendChild(p);
+      return;
+    }
+    // Display top layer first (reverse z-order)
+    [...design.elements].reverse().forEach((el) => {
+      const row = document.createElement('div');
+      row.className = 'et-layer-row' + (el.id === selectedId ? ' is-active' : '');
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'et-layer-pick';
+      const badge = document.createElement('span');
+      badge.className = `et-badge et-badge--${el.type}`;
+      badge.textContent = typeBadge(el.type);
+      const name = document.createElement('span');
+      name.className = 'et-layer-name';
+      name.textContent = el.name + (el.type === 'counter' && !el.enabled ? ' (sabit)' : '');
+      pick.append(badge, name);
+      pick.addEventListener('click', () => {
+        selectedId = el.id;
+        renderDesigner();
+        renderLayers();
+        renderInspector();
+      });
+
+      const mkMini = (lbl: string, title: string, onClick: () => void, pressed?: boolean) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'et-layer-btn';
+        b.textContent = lbl;
+        b.title = title;
+        b.setAttribute('aria-label', `${el.name}: ${title}`);
+        if (pressed !== undefined) b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        b.addEventListener('click', onClick);
+        return b;
+      };
+
+      const acts = document.createElement('div');
+      acts.className = 'et-layer-acts';
+      acts.append(
+        mkMini(el.visible ? '◉' : '○', el.visible ? 'Gizle' : 'Göster', () => {
+          pushUndo(); el.visible = !el.visible; syncDataInputs(); renderAll();
+        }, !el.visible),
+        mkMini(el.locked ? '🔒' : '🔓', el.locked ? 'Kilidi aç' : 'Kilitle', () => {
+          pushUndo(); el.locked = !el.locked; renderAll();
+        }, el.locked),
+        mkMini('↑', 'Öne al', () => {
+          const idx = design.elements.findIndex((x) => x.id === el.id);
+          if (idx < design.elements.length - 1) {
+            pushUndo();
+            [design.elements[idx], design.elements[idx + 1]] = [design.elements[idx + 1], design.elements[idx]];
+            renderAll();
+          }
+        }),
+        mkMini('↓', 'Arkaya al', () => {
+          const idx = design.elements.findIndex((x) => x.id === el.id);
+          if (idx > 0) {
+            pushUndo();
+            [design.elements[idx], design.elements[idx - 1]] = [design.elements[idx - 1], design.elements[idx]];
+            renderAll();
+          }
+        }),
+      );
+      row.append(pick, acts);
+      elLayers.appendChild(row);
     });
   }
 
-  function readRadio(name: string, fallback: string): string {
-    return root?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? fallback;
+  // Designer Canvas + Pointer Drag/Resize
+  function renderDesigner() {
+    const { labelW, labelH } = design.sheet;
+    const total = Math.max(1, computeTotalLabelCount(design));
+    if (previewSeqIdx >= total) previewSeqIdx = Math.max(0, total - 1);
+
+    elCanvasLabel.style.aspectRatio = `${labelW} / ${labelH}`;
+    elCanvasLabel.style.maxWidth = labelW >= labelH ? '560px' : `${Math.round(560 * (labelW / labelH))}px`;
+    elCanvasLabel.classList.toggle('has-grid', design.snapMm > 0);
+    if (design.snapMm > 0) {
+      elCanvasLabel.style.setProperty('--grid-x', `${(design.snapMm / labelW) * 100}%`);
+      elCanvasLabel.style.setProperty('--grid-y', `${(design.snapMm / labelH) * 100}%`);
+    }
+
+    const dom = buildLabelDom(design, previewSeqIdx, total, {
+      unitMode: 'cqw',
+      showOuterGuide: true,
+      selectedId,
+      interactive: true,
+    });
+    dom.style.width = '100%';
+    dom.style.height = '100%';
+    elCanvasLabel.replaceChildren(dom, elSnapLineX, elSnapLineY);
+
+    elPreviewSeqSlider.max = String(Math.max(1, total));
+    elPreviewSeqSlider.value = String(previewSeqIdx + 1);
+    elPreviewSeqLbl.textContent = `Örnek #${previewSeqIdx + 1} / ${total}`;
+
+    const sel = getSelected();
+    elDesignerMeta.textContent = sel
+      ? `${labelW}×${labelH} mm · Seçili: ${sel.name} (X:${sel.xMm.toFixed(1)} Y:${sel.yMm.toFixed(1)} G:${sel.wMm.toFixed(1)} Y:${sel.hMm.toFixed(1)} mm) · Ok tuşlarıyla kaydırın, Shift=0.2mm`
+      : `${labelW}×${labelH} mm · Etiket arka planı seçili. Bir öğeye tıklayıp sürükleyin.`;
   }
 
-  function setRadio(name: string, value: string) {
-    const el = root?.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
-    if (el) el.checked = true;
-  }
+  let dragState: {
+    mode: 'move' | 'resize';
+    elId: string;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+    origW: number;
+    origH: number;
+    rect: DOMRect;
+    pushed: boolean;
+  } | null = null;
 
-  const numVal = (el: HTMLInputElement, fallback: number) => {
-    const n = Number(el.value.replace(',', '.'));
-    return Number.isFinite(n) ? n : fallback;
-  };
-
-  function readState(): LabelState {
-    const cols = Math.max(1, Math.min(20, Math.round(numVal(elCols, 2))));
-    const rows = Math.max(1, Math.min(50, Math.round(numVal(elRows, 4))));
-    const perSheet = cols * rows;
-    return {
-      code: elTemplateSelect.value || elCodeSearch.value.trim() || 'Özel',
-      pageW: Math.max(50, numVal(elPageW, 210)),
-      pageH: Math.max(50, numVal(elPageH, 297)),
-      marginTop: Math.max(0, numVal(elMarginTop, 14.01)),
-      marginLeft: Math.max(0, numVal(elMarginLeft, 5.01)),
-      cols,
-      rows,
-      labelW: Math.max(5, numVal(elLabelW, 99.11)),
-      labelH: Math.max(5, numVal(elLabelH, 67.72)),
-      colGap: Math.max(0, numVal(elColGap, 2.7)),
-      rowGap: Math.max(0, numVal(elRowGap, 0)),
-      offsetX: Math.max(-20, Math.min(20, numVal(elOffsetX, 0))),
-      offsetY: Math.max(-20, Math.min(20, numVal(elOffsetY, 0))),
-      line1: elLine1.value,
-      line2: elLine2.value,
-      line3Fixed: elLine3Fixed.value,
-      sequential: elSeq.checked,
-      prefix: elPrefix.value,
-      suffix: elSuffix.value,
-      startNum: Math.max(0, Math.round(numVal(elStartNum, 1))),
-      endNum: Math.max(0, Math.round(numVal(elEndNum, 500))),
-      padDigits: Math.max(0, Math.min(8, Number(elPadDigits.value) || 0)),
-      copies: Math.max(1, Math.min(50, Math.round(numVal(elCopies, 1)))),
-      startSlot: Math.max(1, Math.min(perSheet, Math.round(numVal(elStartSlot, 1)))),
-      font: elFont.value || 'Arial',
-      size1: Math.max(6, Math.min(48, numVal(elSize1, 12))),
-      bold1: elBold1.checked,
-      size2: Math.max(6, Math.min(48, numVal(elSize2, 11))),
-      bold2: elBold2.checked,
-      size3: Math.max(6, Math.min(72, numVal(elSize3, 18))),
-      bold3: elBold3.checked,
-      lineGapPt: Math.max(0, Math.min(24, numVal(elLineGapPt, 3))),
-      hAlign: readRadio('hAlign', 'center') as LabelState['hAlign'],
-      vAlign: readRadio('vAlign', 'center') as LabelState['vAlign'],
-      padMm: Math.max(0, Math.min(15, numVal(elPadMm, 3))),
-      showGuideScreen: elGuideScreen.checked,
-      printBorder: elPrintBorder.checked,
+  elCanvasLabel.addEventListener('pointerdown', (e) => {
+    const target = e.target as HTMLElement;
+    const resizeFor = target.dataset.resizeFor;
+    const elNode = target.closest<HTMLElement>('[data-el-id]');
+    if (!resizeFor && !elNode) {
+      selectedId = null;
+      renderDesigner();
+      renderLayers();
+      renderInspector();
+      return;
+    }
+    const id = resizeFor || elNode!.dataset.elId!;
+    const item = design.elements.find((x) => x.id === id);
+    if (!item) return;
+    selectedId = id;
+    renderLayers();
+    renderInspector();
+    if (item.locked) {
+      renderDesigner();
+      notify(`${item.name} kilitli — taşımak için kilidi açın.`);
+      return;
+    }
+    dragState = {
+      mode: resizeFor ? 'resize' : 'move',
+      elId: id,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: item.xMm,
+      origY: item.yMm,
+      origW: item.wMm,
+      origH: item.hMm,
+      rect: elCanvasLabel.getBoundingClientRect(),
+      pushed: false,
     };
-  }
+    elCanvasLabel.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
 
-  function saveState(st: LabelState) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        code: st.code,
-        line1: st.line1,
-        line2: st.line2,
-        prefix: st.prefix,
-        suffix: st.suffix,
-        padDigits: st.padDigits,
-        font: st.font,
-        size1: st.size1,
-        bold1: st.bold1,
-        size2: st.size2,
-        bold2: st.bold2,
-        size3: st.size3,
-        bold3: st.bold3,
-        lineGapPt: st.lineGapPt,
-        hAlign: st.hAlign,
-        vAlign: st.vAlign,
-        padMm: st.padMm,
-        offsetX: st.offsetX,
-        offsetY: st.offsetY,
-        showGuideScreen: st.showGuideScreen,
-        printBorder: st.printBorder,
-      }));
-    } catch { /* quota/private mode */ }
-  }
+  elCanvasLabel.addEventListener('pointermove', (e) => {
+    if (!dragState) return;
+    const item = design.elements.find((x) => x.id === dragState!.elId);
+    if (!item) return;
+    if (!dragState.pushed) { pushUndo(); dragState.pushed = true; }
 
-  function loadSavedPrefs() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const p = JSON.parse(raw) as Partial<LabelState>;
-      if (p.code) {
-        const tpl = findTemplate(p.code);
-        if (tpl) applyTemplate(tpl, false);
-      }
-      if (typeof p.line1 === 'string') elLine1.value = p.line1;
-      if (typeof p.line2 === 'string') elLine2.value = p.line2;
-      if (typeof p.prefix === 'string') elPrefix.value = p.prefix;
-      if (typeof p.suffix === 'string') elSuffix.value = p.suffix;
-      if (typeof p.padDigits === 'number') elPadDigits.value = String(p.padDigits);
-      if (typeof p.font === 'string') elFont.value = p.font;
-      if (typeof p.size1 === 'number') elSize1.value = String(p.size1);
-      if (typeof p.bold1 === 'boolean') elBold1.checked = p.bold1;
-      if (typeof p.size2 === 'number') elSize2.value = String(p.size2);
-      if (typeof p.bold2 === 'boolean') elBold2.checked = p.bold2;
-      if (typeof p.size3 === 'number') elSize3.value = String(p.size3);
-      if (typeof p.bold3 === 'boolean') elBold3.checked = p.bold3;
-      if (typeof p.lineGapPt === 'number') elLineGapPt.value = String(p.lineGapPt);
-      if (p.hAlign) setRadio('hAlign', p.hAlign);
-      if (p.vAlign) setRadio('vAlign', p.vAlign);
-      if (typeof p.padMm === 'number') elPadMm.value = String(p.padMm);
-      if (typeof p.offsetX === 'number') elOffsetX.value = String(p.offsetX);
-      if (typeof p.offsetY === 'number') elOffsetY.value = String(p.offsetY);
-      if (typeof p.showGuideScreen === 'boolean') elGuideScreen.checked = p.showGuideScreen;
-      if (typeof p.printBorder === 'boolean') elPrintBorder.checked = p.printBorder;
-    } catch { /* ignore */ }
-  }
+    const dxMm = ((e.clientX - dragState.startX) / dragState.rect.width) * design.sheet.labelW;
+    const dyMm = ((e.clientY - dragState.startY) / dragState.rect.height) * design.sheet.labelH;
 
-  function validateRange(st: LabelState): string | null {
-    if (st.sequential) {
-      if (st.endNum < st.startNum) {
-        return 'Bitiş numarası başlangıç numarasından küçük olamaz.';
+    let snapX = false;
+    let snapY = false;
+    if (dragState.mode === 'move') {
+      let nx = snap(dragState.origX + dxMm);
+      let ny = snap(dragState.origY + dyMm);
+      // Smart center snap (±1.2 mm)
+      const cx = nx + item.wMm / 2;
+      const cy = ny + item.hMm / 2;
+      if (Math.abs(cx - design.sheet.labelW / 2) < 1.2) {
+        nx = (design.sheet.labelW - item.wMm) / 2;
+        snapX = true;
       }
-      const total = (st.endNum - st.startNum + 1) * st.copies;
-      if (total > 5000) {
-        return `Tek seferde en fazla 5.000 etiket üretilebilir (şu an ${total.toLocaleString('tr-TR')}). Aralığı bölün.`;
+      if (Math.abs(cy - design.sheet.labelH / 2) < 1.2) {
+        ny = (design.sheet.labelH - item.hMm) / 2;
+        snapY = true;
       }
-    }
-    const maxW = st.marginLeft + st.offsetX + st.cols * st.labelW + (st.cols - 1) * st.colGap;
-    if (maxW > st.pageW + 3) {
-      return `UYARI: Etiket genişliği sayfa genişliğini aşıyor (${maxW.toFixed(1)} mm > ${st.pageW} mm). Kenar boşluğu veya şablonu kontrol edin.`;
-    }
-    return null;
-  }
-
-  function buildItems(st: LabelState): LabelContent[] {
-    const items: LabelContent[] = [];
-    for (let i = 1; i < st.startSlot; i++) {
-      items.push({ l1: '', l2: '', l3: '', numLabel: '', empty: true });
-    }
-    const l1 = st.line1.trim();
-    const l2 = st.line2.trim();
-    if (st.sequential) {
-      if (st.endNum < st.startNum) return items;
-      const count = (st.endNum - st.startNum + 1) * st.copies;
-      if (count > 5000) return items;
-      for (let n = st.startNum; n <= st.endNum; n++) {
-        const numStr = st.padDigits > 0 ? String(n).padStart(st.padDigits, '0') : String(n);
-        const l3 = `${st.prefix}${numStr}${st.suffix}`;
-        for (let c = 0; c < st.copies; c++) {
-          items.push({ l1, l2, l3, numLabel: numStr, empty: false });
-        }
-      }
+      item.xMm = Math.round(nx * 10) / 10;
+      item.yMm = Math.round(ny * 10) / 10;
     } else {
-      const l3 = st.line3Fixed.trim();
-      for (let c = 0; c < st.copies; c++) {
-        items.push({ l1, l2, l3, numLabel: 'sabit', empty: false });
+      item.wMm = Math.max(4, Math.round(snap(dragState.origW + dxMm) * 10) / 10);
+      item.hMm = Math.max(2, Math.round(snap(dragState.origH + dyMm) * 10) / 10);
+    }
+
+    elSnapLineX.hidden = !snapX;
+    elSnapLineY.hidden = !snapY;
+    renderDesigner();
+    renderA4Preview();
+    syncInspectorGeometry();
+    saveActiveDesign();
+  });
+
+  elCanvasLabel.addEventListener('pointerup', (e) => {
+    if (!dragState) return;
+    try { elCanvasLabel.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    dragState = null;
+    elSnapLineX.hidden = true;
+    elSnapLineY.hidden = true;
+  });
+
+  // Keyboard shortcuts when canvas or stage focused
+  elCanvasStage.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); doUndo(); return; }
+    if ((mod && e.key.toLowerCase() === 'y') || (mod && e.shiftKey && e.key.toLowerCase() === 'z')) { e.preventDefault(); doRedo(); return; }
+    const sel = getSelected();
+    if (!sel) return;
+    if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateSelected(); return; }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelected(); return; }
+    if (sel.locked) return;
+    const step = e.shiftKey ? 0.2 : (design.snapMm > 0 ? design.snapMm : 1);
+    let moved = true;
+    if (e.key === 'ArrowLeft') sel.xMm = +(sel.xMm - step).toFixed(1);
+    else if (e.key === 'ArrowRight') sel.xMm = +(sel.xMm + step).toFixed(1);
+    else if (e.key === 'ArrowUp') sel.yMm = +(sel.yMm - step).toFixed(1);
+    else if (e.key === 'ArrowDown') sel.yMm = +(sel.yMm + step).toFixed(1);
+    else moved = false;
+    if (moved) {
+      e.preventDefault();
+      renderDesigner();
+      renderA4Preview();
+      syncInspectorGeometry();
+      saveActiveDesign();
+    }
+  });
+
+  function duplicateSelected() {
+    const sel = getSelected();
+    if (!sel) return;
+    pushUndo();
+    const copy = JSON.parse(JSON.stringify(sel)) as LabelElement;
+    copy.id = `${copy.type}_${Math.random().toString(36).slice(2, 7)}`;
+    copy.name = `${copy.name} (kopya)`;
+    copy.xMm = +(copy.xMm + 3).toFixed(1);
+    copy.yMm = +(copy.yMm + 3).toFixed(1);
+    if (copy.type === 'counter') {
+      const nextNum = design.elements.filter((x) => x.type === 'counter').length + 1;
+      copy.key = `sayac_${nextNum}`;
+    }
+    design.elements.push(copy);
+    selectedId = copy.id;
+    syncDataInputs();
+    renderAll();
+    notify('Öğe kopyalandı.');
+  }
+
+  function deleteSelected() {
+    const sel = getSelected();
+    if (!sel) return;
+    pushUndo();
+    design.elements = design.elements.filter((e) => e.id !== sel.id);
+    selectedId = design.elements[design.elements.length - 1]?.id ?? null;
+    syncDataInputs();
+    renderAll();
+    notify(`${sel.name} silindi.`);
+  }
+
+  function syncInspectorGeometry() {
+    const sel = getSelected();
+    if (!sel) return;
+    const set = (k: string, v: number) => {
+      const inp = elInspector.querySelector<HTMLInputElement>(`[data-prop="${k}"]`);
+      if (inp && document.activeElement !== inp) inp.value = String(v);
+    };
+    set('xMm', sel.xMm);
+    set('yMm', sel.yMm);
+    set('wMm', sel.wMm);
+    set('hMm', sel.hMm);
+  }
+
+  // Inspector builder (safe DOM construction — zero innerHTML XSS)
+  function mkField(labelTxt: string, input: HTMLElement, full = false): HTMLElement {
+    const wrap = document.createElement('label');
+    wrap.className = 'et-field' + (full ? ' et-field--full' : '');
+    const sp = document.createElement('span');
+    sp.textContent = labelTxt;
+    wrap.append(sp, input);
+    return wrap;
+  }
+
+  function mkText(prop: string, val: string, onChange: (v: string) => void, placeholder = ''): HTMLInputElement {
+    const i = document.createElement('input');
+    i.type = 'text';
+    i.value = val;
+    i.placeholder = placeholder;
+    i.dataset.prop = prop;
+    i.addEventListener('input', () => { onChange(i.value); afterPropChange(false); });
+    return i;
+  }
+
+  function mkTextarea(prop: string, val: string, onChange: (v: string) => void, rows = 2): HTMLTextAreaElement {
+    const ta = document.createElement('textarea');
+    ta.rows = rows;
+    ta.value = val;
+    ta.dataset.prop = prop;
+    ta.addEventListener('input', () => { onChange(ta.value); afterPropChange(false); });
+    return ta;
+  }
+
+  function mkNum(prop: string, val: number, step: number, min: number | null, max: number | null, onChange: (v: number) => void): HTMLInputElement {
+    const i = document.createElement('input');
+    i.type = 'number';
+    i.step = String(step);
+    if (min !== null) i.min = String(min);
+    if (max !== null) i.max = String(max);
+    i.value = String(val);
+    i.dataset.prop = prop;
+    i.addEventListener('input', () => {
+      const n = Number(i.value.replace(',', '.'));
+      if (Number.isFinite(n)) { onChange(n); afterPropChange(false); }
+    });
+    return i;
+  }
+
+  function mkColor(prop: string, val: string, allowTransparent: boolean, onChange: (v: string) => void): HTMLElement {
+    const box = document.createElement('div');
+    box.className = 'et-color-row';
+    const c = document.createElement('input');
+    c.type = 'color';
+    c.value = /^#[0-9a-f]{6}$/i.test(val) ? val : '#000000';
+    c.dataset.prop = prop;
+    c.addEventListener('input', () => { onChange(c.value); afterPropChange(false); });
+    box.appendChild(c);
+    if (allowTransparent) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'et-mini-btn';
+      btn.textContent = val ? 'Şeffaf' : 'Renkli';
+      btn.addEventListener('click', () => {
+        pushUndo();
+        const next = val ? '' : '#ffffff';
+        onChange(next);
+        renderInspector();
+        afterPropChange(false);
+      });
+      box.appendChild(btn);
+    }
+    return box;
+  }
+
+  function mkSelect(prop: string, val: string, opts: { v: string; l: string }[], onChange: (v: string) => void): HTMLSelectElement {
+    const s = document.createElement('select');
+    s.dataset.prop = prop;
+    opts.forEach((o) => {
+      const opt = document.createElement('option');
+      opt.value = o.v;
+      opt.textContent = o.l;
+      if (o.v === val) opt.selected = true;
+      s.appendChild(opt);
+    });
+    s.addEventListener('change', () => { pushUndo(); onChange(s.value); afterPropChange(true); });
+    return s;
+  }
+
+  function mkChk(labelTxt: string, checked: boolean, onChange: (v: boolean) => void): HTMLElement {
+    const lbl = document.createElement('label');
+    lbl.className = 'et-inline-chk';
+    const i = document.createElement('input');
+    i.type = 'checkbox';
+    i.checked = checked;
+    i.addEventListener('change', () => { pushUndo(); onChange(i.checked); afterPropChange(true); });
+    lbl.append(i, document.createTextNode(' ' + labelTxt));
+    return lbl;
+  }
+
+  function afterPropChange(syncData: boolean) {
+    if (syncData) syncDataInputs();
+    renderDesigner();
+    renderLayers();
+    renderA4Preview();
+    saveActiveDesign();
+  }
+
+  function renderInspector() {
+    elInspector.replaceChildren();
+    const sel = getSelected();
+
+    // Label background / outer frame inspector when nothing selected
+    if (!sel) {
+      elInspectorTitle.textContent = 'Etiket Arka Planı ve Çerçevesi';
+      const grid = document.createElement('div');
+      grid.className = 'et-prop-grid';
+      const ls = design.labelStyle;
+      grid.append(
+        mkField('Arka Plan Rengi', mkColor('lBg', ls.bgColor, false, (v) => { ls.bgColor = v; })),
+        mkField('Köşe Yuvarlama (mm)', mkNum('lRad', ls.borderRadiusMm, 0.5, 0, 20, (v) => { ls.borderRadiusMm = v; })),
+        mkField('Dış Çerçeve Stili', mkSelect('lBStyle', ls.borderStyle, [
+          { v: 'none', l: 'Yok' }, { v: 'solid', l: 'Düz Çizgi' }, { v: 'dashed', l: 'Kesikli' }, { v: 'dotted', l: 'Noktalı' }, { v: 'double', l: 'Çift Çizgi' },
+        ], (v) => { ls.borderStyle = v as typeof ls.borderStyle; })),
+        mkField('Çerçeve Kalınlığı (pt)', mkNum('lBW', ls.borderWidthPt, 0.5, 0, 12, (v) => { ls.borderWidthPt = v; })),
+        mkField('Çerçeve Rengi', mkColor('lBCol', ls.borderColor, false, (v) => { ls.borderColor = v; }), true),
+      );
+      const hint = document.createElement('p');
+      hint.className = 'et-hint';
+      hint.textContent = 'İpucu: Bir öğeyi düzenlemek için tuvalden veya Katmanlar listesinden seçin.';
+      elInspector.append(grid, hint);
+      return;
+    }
+
+    elInspectorTitle.textContent = `${typeBadge(sel.type)} · ${sel.name}`;
+
+    // Quick align + duplicate + delete bar
+    const qbar = document.createElement('div');
+    qbar.className = 'et-qbar';
+    const mkQ = (txt: string, title: string, fn: () => void, danger = false) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'et-mini-btn' + (danger ? ' is-danger' : '');
+      b.textContent = txt;
+      b.title = title;
+      b.addEventListener('click', fn);
+      return b;
+    };
+    const sh = design.sheet;
+    qbar.append(
+      mkQ('◧', 'Sola yasla', () => { pushUndo(); sel.xMm = 2; afterPropChange(false); syncInspectorGeometry(); }),
+      mkQ('◫', 'Yatay ortala', () => { pushUndo(); sel.xMm = +((sh.labelW - sel.wMm) / 2).toFixed(1); afterPropChange(false); syncInspectorGeometry(); }),
+      mkQ('◨', 'Sağa yasla', () => { pushUndo(); sel.xMm = +(sh.labelW - sel.wMm - 2).toFixed(1); afterPropChange(false); syncInspectorGeometry(); }),
+      mkQ('⬒', 'Üste yasla', () => { pushUndo(); sel.yMm = 2; afterPropChange(false); syncInspectorGeometry(); }),
+      mkQ('⬓', 'Dikey ortala', () => { pushUndo(); sel.yMm = +((sh.labelH - sel.hMm) / 2).toFixed(1); afterPropChange(false); syncInspectorGeometry(); }),
+      mkQ('Tam', 'Tam genişliğe yay', () => { pushUndo(); sel.xMm = 3; sel.wMm = +(sh.labelW - 6).toFixed(1); afterPropChange(false); syncInspectorGeometry(); }),
+      mkQ('Kopyala', 'Çoğalt (Ctrl+D)', duplicateSelected),
+      mkQ('Sil', 'Öğeyi sil (Delete)', deleteSelected, true),
+    );
+    elInspector.appendChild(qbar);
+
+    // Common geometry
+    const gCommon = document.createElement('div');
+    gCommon.className = 'et-prop-grid';
+    gCommon.append(
+      mkField('Öğe Adı', mkText('name', sel.name, (v) => { sel.name = v; }), true),
+      mkField('X (mm)', mkNum('xMm', sel.xMm, 0.5, -50, 300, (v) => { sel.xMm = v; })),
+      mkField('Y (mm)', mkNum('yMm', sel.yMm, 0.5, -50, 300, (v) => { sel.yMm = v; })),
+      mkField('Genişlik (mm)', mkNum('wMm', sel.wMm, 0.5, 2, 300, (v) => { sel.wMm = v; })),
+      mkField('Yükseklik (mm)', mkNum('hMm', sel.hMm, 0.5, 1, 300, (v) => { sel.hMm = v; })),
+      mkField('Döndürme', mkSelect('rot', String(sel.rotation || 0), [
+        { v: '0', l: '0° (Yatay)' }, { v: '90', l: '90° (Sırt - Dikey)' }, { v: '180', l: '180° (Ters)' }, { v: '270', l: '270° (Ters Dikey)' },
+      ], (v) => { sel.rotation = Number(v); })),
+      mkField('Saydamlık', mkNum('op', sel.opacity ?? 1, 0.1, 0.1, 1, (v) => { sel.opacity = Math.max(0.1, Math.min(1, v)); })),
+    );
+    elInspector.appendChild(gCommon);
+
+    const tokenHintText = 'Kullanılabilir dinamik etiketler: {{sayac_1}}, {{metin_1}}, {{sira}}, {{toplam}}, {{tarih}}, {{yil}}, {{satir}}'
+      + (design.csvHeaders.length ? ', ' + design.csvHeaders.map((h) => `{{${h}}}`).join(', ') : '');
+
+    if (sel.type === 'counter') {
+      const ce = sel as CounterElement;
+      const gCnt = document.createElement('fieldset');
+      gCnt.className = 'et-sub-fs';
+      const lg = document.createElement('legend');
+      lg.textContent = 'Sayaç / Artırma Kuralı';
+      gCnt.appendChild(lg);
+      gCnt.appendChild(mkChk('Bu alanı oluştururken artır (kapalıysa sabit kalır)', ce.enabled, (v) => { ce.enabled = v; }));
+      const gg = document.createElement('div');
+      gg.className = 'et-prop-grid';
+      gg.append(
+        mkField('Önek', mkText('prefix', ce.prefix, (v) => { ce.prefix = v; }, '2026/')),
+        mkField('Sonek', mkText('suffix', ce.suffix, (v) => { ce.suffix = v; }, ' E.')),
+        mkField('Başlangıç No', mkNum('start', ce.start, 1, -999999, 9999999, (v) => { ce.start = Math.round(v); })),
+        mkField('Artış Şekli', mkSelect('stepMode', ce.stepMode, [
+          { v: 'step', l: 'Özel adım (1, 2, 5...)' },
+          { v: 'odd', l: 'Yalnız TEK (1, 3, 5...)' },
+          { v: 'even', l: 'Yalnız ÇİFT (2, 4, 6...)' },
+        ], (v) => { ce.stepMode = v as CounterElement['stepMode']; renderInspector(); })),
+        ...(ce.stepMode === 'step' ? [mkField('Artış Adımı', mkNum('step', ce.step, 1, -1000, 1000, (v) => { ce.step = v === 0 ? 1 : Math.round(v); }))] : []),
+        mkField('Sıfır Dolgu', mkSelect('padDigits', String(ce.padDigits), [
+          { v: '0', l: 'Yok (1)' }, { v: '2', l: '2 hane (01)' }, { v: '3', l: '3 hane (001)' }, { v: '4', l: '4 hane (0001)' }, { v: '5', l: '5 hane (00001)' }, { v: '6', l: '6 hane (000001)' },
+        ], (v) => { ce.padDigits = Number(v); })),
+        mkField('Aynı Sayıdan Kopya', mkNum('rep', ce.repeatEach, 1, 1, 100, (v) => { ce.repeatEach = Math.max(1, Math.round(v)); })),
+        mkField('Biçim', mkSelect('fmt', ce.format, [
+          { v: 'normal', l: 'Normal (1234)' }, { v: 'tr_group', l: 'Noktalı (1.234)' }, { v: 'alpha_upper', l: 'Harf (A, B, C...)' },
+        ], (v) => { ce.format = v as CounterElement['format']; })),
+        mkField('Değişken Adı (QR için)', mkText('key', ce.key, (v) => { ce.key = v.replace(/\s+/g, '_'); }, 'sayac_1')),
+      );
+      const sample = document.createElement('p');
+      sample.className = 'et-hint';
+      sample.textContent = `İlk 5 değer: ${[0, 1, 2, 3, 4].map((i) => formatCounterValue(ce, i)).join(', ')}`;
+      gCnt.append(gg, sample);
+      elInspector.appendChild(gCnt);
+    }
+
+    if (sel.type === 'text' || sel.type === 'counter') {
+      const te = sel as TextElement | CounterElement;
+      const gTxt = document.createElement('fieldset');
+      gTxt.className = 'et-sub-fs';
+      const lg = document.createElement('legend');
+      lg.textContent = 'Yazı Tipi, Renk ve Kutu';
+      gTxt.appendChild(lg);
+
+      if (sel.type === 'text') {
+        const tx = sel as TextElement;
+        gTxt.appendChild(mkField('Metin (çok satır + {{değişken}} destekli)', mkTextarea('text', tx.text, (v) => { tx.text = v; }, 3), true));
+        const th = document.createElement('p');
+        th.className = 'et-hint';
+        th.textContent = tokenHintText;
+        gTxt.appendChild(th);
+        gTxt.appendChild(mkChk('Türkçe BÜYÜK HARF', tx.uppercaseTr, (v) => { tx.uppercaseTr = v; }));
       }
+
+      const gg = document.createElement('div');
+      gg.className = 'et-prop-grid';
+      gg.append(
+        mkField('Yazı Tipi', mkSelect('font', te.font, FONTS.map((f) => ({ v: f, l: f })), (v) => { te.font = v; }), true),
+        mkField('Boyut (pt)', mkNum('fontSizePt', te.fontSizePt, 0.5, 4, 96, (v) => { te.fontSizePt = v; })),
+        mkField('Yatay Hiza', mkSelect('hAlign', te.hAlign, [
+          { v: 'left', l: 'Sol' }, { v: 'center', l: 'Orta' }, { v: 'right', l: 'Sağ' },
+        ], (v) => { te.hAlign = v as typeof te.hAlign; })),
+        mkField('Dikey Hiza', mkSelect('vAlign', te.vAlign, [
+          { v: 'top', l: 'Üst' }, { v: 'center', l: 'Orta' }, { v: 'bottom', l: 'Alt' },
+        ], (v) => { te.vAlign = v as typeof te.vAlign; })),
+        mkField('İç Boşluk (mm)', mkNum('padMm', te.padMm, 0.5, 0, 15, (v) => { te.padMm = v; })),
+        mkField('Yazı Rengi', mkColor('color', te.color, false, (v) => { te.color = v; })),
+        mkField('Arka Plan', mkColor('bgColor', te.bgColor, true, (v) => { te.bgColor = v; })),
+        mkField('Çerçeve Stili', mkSelect('stStyle', te.strokeStyle, [
+          { v: 'none', l: 'Yok' }, { v: 'solid', l: 'Düz' }, { v: 'dashed', l: 'Kesikli' }, { v: 'dotted', l: 'Noktalı' },
+        ], (v) => { te.strokeStyle = v as typeof te.strokeStyle; })),
+        mkField('Çerçeve (pt)', mkNum('stW', te.strokeWidthPt, 0.5, 0, 10, (v) => { te.strokeWidthPt = v; })),
+        mkField('Çerçeve Rengi', mkColor('stCol', te.strokeColor, false, (v) => { te.strokeColor = v; })),
+        mkField('Köşe (mm)', mkNum('bRad', te.borderRadiusMm, 0.5, 0, 20, (v) => { te.borderRadiusMm = v; })),
+      );
+      const flags = document.createElement('div');
+      flags.className = 'et-flags';
+      flags.append(
+        mkChk('Kalın', te.bold, (v) => { te.bold = v; }),
+        mkChk('İtalik', te.italic, (v) => { te.italic = v; }),
+        mkChk('Altı çizili', te.underline, (v) => { te.underline = v; }),
+      );
+      gTxt.append(gg, flags);
+      elInspector.appendChild(gTxt);
     }
-    return items;
+
+    if (sel.type === 'qr') {
+      const qe = sel as QrElement;
+      const gQr = document.createElement('fieldset');
+      gQr.className = 'et-sub-fs';
+      const lg = document.createElement('legend');
+      lg.textContent = 'QR Kod İçeriği ve Stili';
+      gQr.appendChild(lg);
+      gQr.appendChild(mkField('Veri Kaynağı (sabit veya {{alan}})', mkTextarea('dataTemplate', qe.dataTemplate, (v) => { qe.dataTemplate = v; }, 2), true));
+      const th = document.createElement('p'); th.className = 'et-hint'; th.textContent = tokenHintText; gQr.appendChild(th);
+      const gg = document.createElement('div'); gg.className = 'et-prop-grid';
+      gg.append(
+        mkField('Hata Düzeltme', mkSelect('ecc', qe.ecc, [
+          { v: 'L', l: 'L (%7)' }, { v: 'M', l: 'M (%15)' }, { v: 'Q', l: 'Q (%25)' }, { v: 'H', l: 'H (%30)' },
+        ], (v) => { qe.ecc = v as QrElement['ecc']; })),
+        mkField('QR Rengi', mkColor('fgColor', qe.fgColor, false, (v) => { qe.fgColor = v; })),
+        mkField('Zemin Rengi', mkColor('bgColor', qe.bgColor, true, (v) => { qe.bgColor = v; })),
+      );
+      gQr.appendChild(gg);
+      elInspector.appendChild(gQr);
+    }
+
+    if (sel.type === 'barcode') {
+      const be = sel as BarcodeElement;
+      const gBar = document.createElement('fieldset');
+      gBar.className = 'et-sub-fs';
+      const lg = document.createElement('legend');
+      lg.textContent = 'Barkod İçeriği ve Türü';
+      gBar.appendChild(lg);
+      gBar.appendChild(mkField('Veri Kaynağı (sabit veya {{alan}})', mkText('dataTemplate', be.dataTemplate, (v) => { be.dataTemplate = v; }, '{{sayac_1}}'), true));
+      const th = document.createElement('p'); th.className = 'et-hint'; th.textContent = tokenHintText; gBar.appendChild(th);
+      const gg = document.createElement('div'); gg.className = 'et-prop-grid';
+      gg.append(
+        mkField('Barkod Türü', mkSelect('symbology', be.symbology, [
+          { v: 'code128', l: 'Code 128 (En uyumlu)' },
+          { v: 'code39', l: 'Code 39' },
+          { v: 'ean13', l: 'EAN-13 (12-13 rakam)' },
+          { v: 'itf14', l: 'ITF-14 (Koli)' },
+          { v: 'datamatrix', l: 'DataMatrix (2D)' },
+          { v: 'pdf417', l: 'PDF417 (2D)' },
+        ], (v) => { be.symbology = v as BarcodeElement['symbology']; })),
+        mkField('Çizgi Rengi', mkColor('fgColor', be.fgColor, false, (v) => { be.fgColor = v; })),
+        mkField('Zemin Rengi', mkColor('bgColor', be.bgColor, true, (v) => { be.bgColor = v; })),
+      );
+      gBar.append(gg, mkChk('Barkod altında metni göster', be.includeText, (v) => { be.includeText = v; }));
+      elInspector.appendChild(gBar);
+    }
+
+    if (sel.type === 'shape') {
+      const se = sel as ShapeElement;
+      const gSh = document.createElement('fieldset');
+      gSh.className = 'et-sub-fs';
+      const lg = document.createElement('legend');
+      lg.textContent = 'Şekil / Çerçeve Özellikleri';
+      gSh.appendChild(lg);
+      const gg = document.createElement('div'); gg.className = 'et-prop-grid';
+      gg.append(
+        mkField('Tür', mkSelect('shapeKind', se.shapeKind, [
+          { v: 'rect', l: 'Kutu / Çerçeve' }, { v: 'line', l: 'Yatay Çizgi' }, { v: 'ellipse', l: 'Oval / Rozet' },
+        ], (v) => { se.shapeKind = v as ShapeElement['shapeKind']; })),
+        mkField('Çizgi Stili', mkSelect('stStyle', se.strokeStyle, [
+          { v: 'solid', l: 'Düz' }, { v: 'dashed', l: 'Kesikli' }, { v: 'dotted', l: 'Noktalı' }, { v: 'double', l: 'Çift Çizgi' }, { v: 'none', l: 'Yok' },
+        ], (v) => { se.strokeStyle = v as ShapeElement['strokeStyle']; })),
+        mkField('Çizgi Kalınlığı (pt)', mkNum('stW', se.strokeWidthPt, 0.5, 0, 16, (v) => { se.strokeWidthPt = v; })),
+        mkField('Köşe (mm)', mkNum('bRad', se.borderRadiusMm, 0.5, 0, 30, (v) => { se.borderRadiusMm = v; })),
+        mkField('Çizgi Rengi', mkColor('stCol', se.strokeColor, false, (v) => { se.strokeColor = v; })),
+        mkField('Dolgu Rengi', mkColor('fillCol', se.fillColor, true, (v) => { se.fillColor = v; })),
+      );
+      gSh.appendChild(gg);
+      elInspector.appendChild(gSh);
+    }
+
+    if (sel.type === 'image') {
+      const ie = sel as ImageElement;
+      const gIm = document.createElement('fieldset');
+      gIm.className = 'et-sub-fs';
+      const lg = document.createElement('legend');
+      lg.textContent = 'Logo / Görsel';
+      gIm.appendChild(lg);
+      const gg = document.createElement('div'); gg.className = 'et-prop-grid';
+      gg.append(
+        mkField('Sığdırma', mkSelect('fit', ie.fit, [
+          { v: 'contain', l: 'Orantıyı Koru (Sığdır)' }, { v: 'cover', l: 'Alanı Doldur (Kırp)' },
+        ], (v) => { ie.fit = v as ImageElement['fit']; })),
+        mkField('Köşe (mm)', mkNum('bRad', ie.borderRadiusMm, 0.5, 0, 30, (v) => { ie.borderRadiusMm = v; })),
+      );
+      const btnRep = document.createElement('button');
+      btnRep.type = 'button';
+      btnRep.className = 'btn btn--quiet btn--sm';
+      btnRep.textContent = 'Görseli Değiştir';
+      btnRep.addEventListener('click', () => pickFile('image/png,image/jpeg,image/webp,image/svg+xml', (f) => handleImageFile(f, ie.id)));
+      gIm.append(gg, btnRep);
+      elInspector.appendChild(gIm);
+    }
   }
 
-  function toggleSeqMode() {
-    const seq = elSeq.checked;
-    elSeqFields.hidden = !seq;
-    elFixedField.hidden = seq;
-  }
-
-  function createSheetDom(st: LabelState, items: LabelContent[], pageIdx: number, mode: 'preview' | 'print'): HTMLElement {
-    const perSheet = st.cols * st.rows;
-    const sheet = document.createElement('div');
-    sheet.className = mode === 'preview' ? 'etiket-sheet etiket-sheet--preview' : 'etiket-sheet etiket-sheet--print';
-    if (mode === 'preview') {
-      sheet.style.aspectRatio = `${st.pageW} / ${st.pageH}`;
-      if (st.showGuideScreen) sheet.classList.add('has-guide');
-    } else {
-      sheet.style.width = `${st.pageW}mm`;
-      sheet.style.height = `${st.pageH}mm`;
-      if (st.printBorder) sheet.classList.add('has-border');
-    }
-
-    const startX = Math.max(0, st.marginLeft + st.offsetX);
-    const startY = Math.max(0, st.marginTop + st.offsetY);
-    const vJustify = st.vAlign === 'top' ? 'flex-start' : st.vAlign === 'bottom' ? 'flex-end' : 'center';
-    const fontCss = st.font === 'Red Hat Display' ? "'Red Hat Display', Arial, sans-serif" : `'${st.font}', sans-serif`;
-
-    for (let r = 0; r < st.rows; r++) {
-      for (let c = 0; c < st.cols; c++) {
-        const slotIdx = r * st.cols + c;
-        const item = items[pageIdx * perSheet + slotIdx];
-        const xMm = startX + c * (st.labelW + st.colGap);
-        const yMm = startY + r * (st.labelH + st.rowGap);
-
-        const cell = document.createElement(mode === 'preview' && pageIdx === 0 ? 'button' : 'div');
-        if (cell instanceof HTMLButtonElement) {
-          cell.type = 'button';
-          cell.title = `${slotIdx + 1}. etiket konumundan başlat`;
-          cell.setAttribute('aria-label', `${slotIdx + 1}. etiketten başlat`);
-          cell.addEventListener('click', () => {
-            elStartSlot.value = String(slotIdx + 1);
-            render();
-            announce(`İlk sayfa başlangıç etiketi ${slotIdx + 1} olarak ayarlandı.`);
-          });
-        }
-        cell.className = 'etiket-cell';
-        if (!item || item.empty) cell.classList.add('is-empty');
-        if (mode === 'preview') {
-          cell.style.left = `${(xMm / st.pageW) * 100}%`;
-          cell.style.top = `${(yMm / st.pageH) * 100}%`;
-          cell.style.width = `${(st.labelW / st.pageW) * 100}%`;
-          cell.style.height = `${(st.labelH / st.pageH) * 100}%`;
-          cell.style.padding = `${(st.padMm / st.pageW) * 100}%`;
-        } else {
-          cell.style.left = `${xMm}mm`;
-          cell.style.top = `${yMm}mm`;
-          cell.style.width = `${st.labelW}mm`;
-          cell.style.height = `${st.labelH}mm`;
-          cell.style.padding = `${st.padMm}mm`;
-        }
-        cell.style.justifyContent = vJustify;
-        cell.style.textAlign = st.hAlign;
-        cell.style.fontFamily = fontCss;
-        cell.style.gap = mode === 'preview'
-          ? `${(st.lineGapPt * 0.3528 / st.pageH) * 100}%`
-          : `${st.lineGapPt}pt`;
-
-        if (item && !item.empty) {
-          // Preview sheet renders proportionally to actual printed A4 width via cqw!
-          const addLine = (txt: string, pt: number, bold: boolean, cls: string) => {
-            if (!txt) return;
-            const span = document.createElement('span');
-            span.className = `etiket-satir ${cls}`;
-            span.textContent = txt;
-            span.style.fontWeight = bold ? '700' : '400';
-            if (mode === 'preview') {
-              // 1pt = 0.352778mm; relative to sheet width (pageW mm) in container query width units
-              span.style.fontSize = `${((pt * 0.352778) / st.pageW) * 100}cqw`;
-            } else {
-              span.style.fontSize = `${pt}pt`;
-            }
-            cell.appendChild(span);
-          };
-          addLine(item.l1, st.size1, st.bold1, 'etiket-satir--1');
-          addLine(item.l2, st.size2, st.bold2, 'etiket-satir--2');
-          addLine(item.l3, st.size3, st.bold3, 'etiket-satir--3');
-        } else if (mode === 'preview') {
-          const hint = document.createElement('span');
-          hint.className = 'etiket-bos-not';
-          hint.textContent = pageIdx === 0 && slotIdx < st.startSlot - 1 ? 'Atlandı' : 'Boş';
-          cell.appendChild(hint);
-        }
-
-        sheet.appendChild(cell);
-      }
-    }
-    return sheet;
-  }
-
-  function render() {
-    toggleSeqMode();
-    const st = readState();
-    const perSheet = st.cols * st.rows;
-    elStartSlot.max = String(perSheet);
-
-    const errMsg = validateRange(st);
-    const isHardError = Boolean(errMsg && !errMsg.startsWith('UYARI:'));
-    if (errMsg) {
-      elFormError.textContent = errMsg;
-      elFormError.hidden = false;
-      elFormError.classList.toggle('is-warn', !isHardError);
-    } else {
-      elFormError.hidden = true;
-      elFormError.textContent = '';
-    }
-
-    const items = buildItems(st);
-    const realCount = items.filter((x) => !x.empty).length;
-    const totalPages = Math.max(1, Math.ceil(items.length / perSheet));
+  // A4 Sheet Preview
+  function renderA4Preview() {
+    const sh = design.sheet;
+    const perSheet = Math.max(1, sh.cols * sh.rows);
+    const total = computeTotalLabelCount(design);
+    const slots = buildSlotSequence(design);
+    const totalPages = Math.max(1, Math.ceil(slots.length / perSheet));
     if (currentPage >= totalPages) currentPage = totalPages - 1;
     if (currentPage < 0) currentPage = 0;
 
-    elPreviewSheet.replaceChildren(createSheetDom(st, items, currentPage, 'preview'));
+    const sheetEl = document.createElement('div');
+    sheetEl.className = 'et-a4-preview';
+    sheetEl.style.aspectRatio = `${sh.pageW} / ${sh.pageH}`;
+    const startX = Math.max(0, sh.marginLeft + sh.offsetX);
+    const startY = Math.max(0, sh.marginTop + sh.offsetY);
+
+    for (let r = 0; r < sh.rows; r++) {
+      for (let c = 0; c < sh.cols; c++) {
+        const slotIdx = r * sh.cols + c;
+        const seqIdx = slots[currentPage * perSheet + slotIdx];
+        const isSkipped = currentPage === 0 && slotIdx < design.startSlot - 1;
+        const wrap = document.createElement(currentPage === 0 ? 'button' : 'div');
+        wrap.className = 'et-a4-slot';
+        if (wrap instanceof HTMLButtonElement) {
+          wrap.type = 'button';
+          wrap.title = `${slotIdx + 1}. etiketten başlat`;
+          wrap.addEventListener('click', () => {
+            pushUndo();
+            design.startSlot = slotIdx + 1;
+            syncDataInputs();
+            renderA4Preview();
+            saveActiveDesign();
+            notify(`İlk sayfa başlangıç etiketi ${slotIdx + 1} olarak ayarlandı.`, true);
+          });
+        }
+        wrap.style.left = `${((startX + c * (sh.labelW + sh.colGap)) / sh.pageW) * 100}%`;
+        wrap.style.top = `${((startY + r * (sh.labelH + sh.rowGap)) / sh.pageH) * 100}%`;
+        wrap.style.width = `${(sh.labelW / sh.pageW) * 100}%`;
+        wrap.style.height = `${(sh.labelH / sh.pageH) * 100}%`;
+
+        const inner = buildLabelDom(design, seqIdx ?? null, Math.max(1, total), {
+          unitMode: 'cqw',
+          showOuterGuide: design.showGuideScreen,
+          isSkipped,
+        });
+        inner.style.width = '100%';
+        inner.style.height = '100%';
+        wrap.appendChild(inner);
+        sheetEl.appendChild(wrap);
+      }
+    }
+
+    elSheetHost.replaceChildren(sheetEl);
     elPageLabel.textContent = `Sayfa ${currentPage + 1} / ${totalPages}`;
     elPageJump.max = String(totalPages);
     elPageJump.value = String(currentPage + 1);
     elPrevBtn.disabled = currentPage <= 0;
     elNextBtn.disabled = currentPage >= totalPages - 1;
 
-    const firstReal = items.find((x) => !x.empty);
-    const lastReal = [...items].reverse().find((x) => !x.empty);
-    const rangeSummary = firstReal && lastReal
-      ? (firstReal.l3 === lastReal.l3 ? firstReal.l3 : `${firstReal.l3} – ${lastReal.l3}`)
-      : '—';
-    elPreviewMeta.textContent = `${perSheet} etiket/sayfa · ${realCount.toLocaleString('tr-TR')} etiket · ${totalPages} sayfa ${st.pageW}×${st.pageH} mm · ${rangeSummary}`;
-
-    elDocxBtn.disabled = isHardError || realCount === 0;
-    elPrintBtn.disabled = isHardError || realCount === 0;
-    saveState(st);
+    const dynTxt = isDesignDynamic(design) ? 'Dinamik / sıralı' : 'Sabit (tüm kopyalar aynı)';
+    elPreviewMeta.textContent = `${perSheet} etiket/sayfa · ${total.toLocaleString('tr-TR')} etiket · ${totalPages} sayfa ${sh.pageW}×${sh.pageH} mm · ${dynTxt}`;
+    elDocxBtn.disabled = elPrintBtn.disabled = total <= 0;
   }
 
-  async function downloadDocx() {
-    const st = readState();
-    const errMsg = validateRange(st);
-    if (errMsg && !errMsg.startsWith('UYARI:')) {
-      elFormError.textContent = errMsg;
-      elFormError.hidden = false;
-      announce(errMsg);
-      return;
-    }
-    const items = buildItems(st);
-    const realCount = items.filter((x) => !x.empty).length;
-    if (!realCount) return;
-
-    elDocxBtn.disabled = true;
-    const origText = elDocxBtn.textContent;
-    elDocxBtn.textContent = 'Word hazırlanıyor…';
-    elStatus.textContent = `${realCount.toLocaleString('tr-TR')} etiket için Word (.docx) oluşturuluyor…`;
-
-    try {
-      const {
-        Document,
-        Packer,
-        Paragraph,
-        TextRun,
-        Table,
-        TableRow,
-        TableCell,
-        WidthType,
-        HeightRule,
-        AlignmentType,
-        VerticalAlign,
-        BorderStyle,
-        TableLayoutType,
-        LineRuleType,
-        SectionType,
-      } = await import('docx');
-
-      const perSheet = st.cols * st.rows;
-      const totalPages = Math.ceil(items.length / perSheet);
-      const pgW = mmToTwip(st.pageW);
-      const pgH = mmToTwip(st.pageH);
-      const mTop = mmToTwip(Math.max(0, st.marginTop + st.offsetY));
-      const mLeft = mmToTwip(Math.max(0, st.marginLeft + st.offsetX));
-      const lw = mmToTwip(st.labelW);
-      const lh = mmToTwip(st.labelH);
-      const cGap = st.colGap > 0.2 ? mmToTwip(st.colGap) : 0;
-      const rGap = st.rowGap > 0.2 ? mmToTwip(st.rowGap) : 0;
-      const padTw = mmToTwip(st.padMm);
-      const gapPtTw = Math.round(st.lineGapPt * 20);
-
-      const columnWidths: number[] = [];
-      for (let c = 0; c < st.cols; c++) {
-        columnWidths.push(lw);
-        if (cGap > 0 && c < st.cols - 1) columnWidths.push(cGap);
-      }
-      const totalTableW = columnWidths.reduce((a, b) => a + b, 0);
-      // Right margin keeps remaining space without triggering Word auto-shrink wrap
-      const mRight = Math.max(0, pgW - mLeft - totalTableW);
-
-      const alignMap = {
-        left: AlignmentType.LEFT,
-        center: AlignmentType.CENTER,
-        right: AlignmentType.RIGHT,
-      };
-      const vAlignMap = {
-        top: VerticalAlign.TOP,
-        center: VerticalAlign.CENTER,
-        bottom: VerticalAlign.BOTTOM,
-      };
-      const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
-      const guideBorder = { style: BorderStyle.DASHED, size: 4, color: '999999' };
-      const cellBorders = st.printBorder
-        ? { top: guideBorder, bottom: guideBorder, left: guideBorder, right: guideBorder }
-        : { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
-      const emptyBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
-
-      // Her yaprak ayrı Word bölümü (NEXT_PAGE) olarak üretilir; böylece tablolar arasında
-      // boş paragraf/yükseklik birikmez ve her sayfa birebir marginTop konumundan başlar.
-      const sections: {
-        properties: {
-          type?: (typeof SectionType)[keyof typeof SectionType];
-          page: {
-            size: { width: number; height: number };
-            margin: { top: number; right: number; bottom: number; left: number; header: number; footer: number; gutter: number };
-          };
-        };
-        children: (InstanceType<typeof Table> | InstanceType<typeof Paragraph>)[];
-      }[] = [];
-
-      for (let p = 0; p < totalPages; p++) {
-        const tblRows: InstanceType<typeof TableRow>[] = [];
-        for (let r = 0; r < st.rows; r++) {
-          const cells: InstanceType<typeof TableCell>[] = [];
-          for (let c = 0; c < st.cols; c++) {
-            const item = items[p * perSheet + r * st.cols + c];
-            const paras: InstanceType<typeof Paragraph>[] = [];
-
-            if (item && !item.empty) {
-              const lines: { text: string; size: number; bold: boolean }[] = [];
-              if (item.l1) lines.push({ text: item.l1, size: st.size1, bold: st.bold1 });
-              if (item.l2) lines.push({ text: item.l2, size: st.size2, bold: st.bold2 });
-              if (item.l3) lines.push({ text: item.l3, size: st.size3, bold: st.bold3 });
-
-              lines.forEach((ln, idx) => {
-                paras.push(new Paragraph({
-                  alignment: alignMap[st.hAlign],
-                  spacing: {
-                    before: 0,
-                    after: idx < lines.length - 1 ? gapPtTw : 0,
-                    line: Math.round(ln.size * 20 * 1.15),
-                    lineRule: LineRuleType.AT_LEAST,
-                  },
-                  children: [
-                    new TextRun({
-                      text: ln.text,
-                      font: st.font === 'Red Hat Display' ? 'Arial' : st.font,
-                      size: Math.round(ln.size * 2), // OpenXML half-points
-                      bold: ln.bold,
-                      color: '000000',
-                    }),
-                  ],
-                }));
-              });
-            }
-            if (!paras.length) {
-              paras.push(new Paragraph({
-                spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT },
-                children: [new TextRun({ text: '', size: 2 })],
-              }));
-            }
-
-            cells.push(new TableCell({
-              width: { size: lw, type: WidthType.DXA },
-              verticalAlign: vAlignMap[st.vAlign],
-              borders: cellBorders,
-              // Word OpenXML'de HeightRule.EXACT satırlarında top/bottom cellMar yüksekliği aşağı kaydırır;
-              // yalnız left/right iç boşluk bırakılır (dikey boşluk vAlign + line spacing ile sağlanır).
-              margins: { top: 0, bottom: 0, left: padTw, right: padTw },
-              children: paras,
-            }));
-
-            if (cGap > 0 && c < st.cols - 1) {
-              cells.push(new TableCell({
-                width: { size: cGap, type: WidthType.DXA },
-                borders: emptyBorders,
-                margins: { top: 0, bottom: 0, left: 0, right: 0 },
-                children: [new Paragraph({
-                  spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT },
-                  children: [new TextRun({ text: '', size: 2 })],
-                })],
-              }));
-            }
-          }
-
-          tblRows.push(new TableRow({
-            cantSplit: true,
-            height: { value: lh, rule: HeightRule.EXACT },
-            children: cells,
-          }));
-
-          if (rGap > 0 && r < st.rows - 1) {
-            const gapCells: InstanceType<typeof TableCell>[] = columnWidths.map((cw) => new TableCell({
-              width: { size: cw, type: WidthType.DXA },
-              borders: emptyBorders,
-              margins: { top: 0, bottom: 0, left: 0, right: 0 },
-              children: [new Paragraph({
-                spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT },
-                children: [new TextRun({ text: '', size: 2 })],
-              })],
-            }));
-            tblRows.push(new TableRow({
-              cantSplit: true,
-              height: { value: rGap, rule: HeightRule.EXACT },
-              children: gapCells,
-            }));
-          }
-        }
-
-        const sheetTable = new Table({
-          width: { size: totalTableW, type: WidthType.DXA },
-          layout: TableLayoutType.FIXED,
-          columnWidths,
-          borders: {
-            top: emptyBorders.top,
-            bottom: emptyBorders.bottom,
-            left: emptyBorders.left,
-            right: emptyBorders.right,
-            insideHorizontal: emptyBorders.top,
-            insideVertical: emptyBorders.left,
-          },
-          rows: tblRows,
-        });
-
-        sections.push({
-          properties: {
-            ...(p > 0 ? { type: SectionType.NEXT_PAGE } : {}),
-            page: {
-              size: { width: pgW, height: pgH },
-              margin: { top: mTop, right: mRight, bottom: 0, left: mLeft, header: 0, footer: 0, gutter: 0 },
-            },
-          },
-          children: [
-            sheetTable,
-            new Paragraph({
-              spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT },
-              children: [new TextRun({ text: '', size: 2 })],
-            }),
-          ],
-        });
-      }
-
-      const doc = new Document({
-        creator: '657.com.tr',
-        title: `Etiketler - ${st.code} (${st.prefix}${st.startNum}-${st.endNum})`,
-        styles: {
-          default: {
-            document: {
-              // Tabloların arkasındaki zorunlu boş paragrafın sayfa taşırmaması için varsayılan 1pt
-              run: { font: st.font === 'Red Hat Display' ? 'Arial' : st.font, size: 2 },
-              paragraph: { spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT } },
-            },
-          },
-        },
-        sections,
-      });
-
-      const blob = await Packer.toBlob(doc);
-      const safeCode = st.code.replace(/[^A-Za-z0-9_-]/g, '');
-      const rangePart = st.sequential ? `${st.startNum}-${st.endNum}` : 'sabit';
-      const fileName = `657-Etiket-${safeCode}-${rangePart}.docx`;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-      aracSonucu(root!, [st.code, st.startNum, st.endNum, realCount, totalPages]);
-      const msg = `${fileName} indirildi (${realCount.toLocaleString('tr-TR')} etiket, ${totalPages} sayfa). Yazdırırken ölçeği %100 (Gerçek boyut) seçin.`;
-      elStatus.textContent = msg;
-      announce(msg);
-    } catch (err) {
-      const msg = `Word dosyası oluşturulamadı: ${(err as Error).message}`;
-      elStatus.textContent = msg;
-      announce(msg);
-    } finally {
-      elDocxBtn.textContent = origText;
-      elDocxBtn.disabled = false;
-    }
+  function renderAll() {
+    renderLayers();
+    renderDesigner();
+    renderInspector();
+    renderA4Preview();
+    saveActiveDesign();
   }
 
-  function printAllSheets() {
-    const st = readState();
-    const errMsg = validateRange(st);
-    if (errMsg && !errMsg.startsWith('UYARI:')) return;
-    const items = buildItems(st);
-    const realCount = items.filter((x) => !x.empty).length;
-    if (!realCount) return;
-
-    const perSheet = st.cols * st.rows;
-    const totalPages = Math.ceil(items.length / perSheet);
-    if (totalPages > 200 && !window.confirm(`${totalPages} sayfa tarayıcı yazdırma penceresine gönderilecek. Çok büyük işlerde Word (.docx) indirmeniz önerilir. Devam edilsin mi?`)) {
-      return;
-    }
-
-    document.getElementById('etiket-print-root')?.remove();
-    const printRoot = document.createElement('div');
-    printRoot.id = 'etiket-print-root';
-    printRoot.className = 'etiket-print-root';
-    for (let p = 0; p < totalPages; p++) {
-      printRoot.appendChild(createSheetDom(st, items, p, 'print'));
-    }
-    // Dynamic @page size matching custom/A4 sheet
-    const pageStyle = document.createElement('style');
-    pageStyle.textContent = `@page { size: ${st.pageW}mm ${st.pageH}mm; margin: 0; }`;
-    printRoot.appendChild(pageStyle);
-    document.body.appendChild(printRoot);
-    document.body.setAttribute('data-etiket-yazdir', '1');
-
-    const cleanup = () => {
-      document.body.removeAttribute('data-etiket-yazdir');
-      document.getElementById('etiket-print-root')?.remove();
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup);
-    elStatus.textContent = `Yazdırma ekranı açıldı (${totalPages} sayfa). Kenar boşluklarını "Yok" ve ölçeği "%100" seçin.`;
-    aracSonucu(root!, [st.code, st.startNum, st.endNum, realCount, 'print']);
-    window.setTimeout(() => window.print(), 60);
-  }
-
-  // Wire code search / select / quick chips
-  elCodeSearch.addEventListener('change', () => {
-    const t = findTemplate(elCodeSearch.value);
-    if (t) {
-      applyTemplate(t, true);
-      currentPage = 0;
-      render();
-      announce(`${t.displayCode} şablonu yüklendi: ${t.cols}×${t.rows} = ${t.perSheet} etiket/sayfa.`);
-    }
-  });
-  elCodeSearch.addEventListener('input', () => {
-    const t = findTemplate(elCodeSearch.value);
-    if (t && elCodeSearch.value.trim().toUpperCase() === t.displayCode.toUpperCase()) {
-      applyTemplate(t, true);
-      currentPage = 0;
-      render();
-    }
-  });
-
-  elTemplateSelect.addEventListener('change', () => {
-    const t = findTemplate(elTemplateSelect.value);
-    if (t) {
-      applyTemplate(t, true);
-      currentPage = 0;
-      render();
-    }
-  });
-
-  elQuickChips.forEach((btn) => {
+  // Add-element buttons
+  root.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const code = btn.dataset.quickCode || '';
-      const t = findTemplate(code);
-      if (t) {
-        applyTemplate(t, true);
-        currentPage = 0;
-        render();
-        announce(`${t.displayCode} seçildi.`);
+      const kind = btn.dataset.add!;
+      if (kind === 'image') {
+        pickFile('image/png,image/jpeg,image/webp,image/svg+xml', (f) => handleImageFile(f));
+        return;
       }
+      pushUndo();
+      const { labelW, labelH } = design.sheet;
+      let newEl: LabelElement;
+      if (kind === 'text') {
+        newEl = makeTextEl({ wMm: +(labelW - 10).toFixed(1), xMm: 5, yMm: 6, hMm: 14 });
+      } else if (kind === 'counter') {
+        const n = design.elements.filter((x) => x.type === 'counter').length + 1;
+        newEl = makeCounterEl({ wMm: +(labelW - 10).toFixed(1), xMm: 5, yMm: +(labelH / 2 - 10).toFixed(1), hMm: 20 }, n);
+      } else if (kind === 'qr') {
+        const sz = Math.min(22, Math.max(12, Math.round(labelH * 0.34)));
+        newEl = makeQrEl({ wMm: sz, hMm: sz, xMm: +(labelW - sz - 5).toFixed(1), yMm: +(labelH - sz - 5).toFixed(1) });
+      } else if (kind === 'barcode') {
+        newEl = makeBarcodeEl({ wMm: +(labelW * 0.72).toFixed(1), hMm: Math.max(12, Math.round(labelH * 0.25)), xMm: +(labelW * 0.14).toFixed(1), yMm: +(labelH - 18).toFixed(1) });
+      } else if (kind === 'frame') {
+        newEl = makeShapeEl({ xMm: 2.5, yMm: 2.5, wMm: +(labelW - 5).toFixed(1), hMm: +(labelH - 5).toFixed(1), shapeKind: 'rect' });
+        design.elements.unshift(newEl);
+        selectedId = newEl.id;
+        syncDataInputs();
+        renderAll();
+        notify('Çerçeve arka plana eklendi.');
+        return;
+      } else {
+        newEl = makeShapeEl({ name: 'Ayırıcı Çizgi', xMm: 5, yMm: +(labelH / 2).toFixed(1), wMm: +(labelW - 10).toFixed(1), hMm: 2, shapeKind: 'line', strokeWidthPt: 1 });
+      }
+      design.elements.push(newEl);
+      selectedId = newEl.id;
+      syncDataInputs();
+      renderAll();
+      notify(`${newEl.name} eklendi — tuvalde sürükleyerek konumlandırın.`, true);
     });
   });
 
-  elPrevBtn.addEventListener('click', () => {
-    if (currentPage > 0) { currentPage--; render(); }
-  });
-  elNextBtn.addEventListener('click', () => {
-    currentPage++;
-    render();
-  });
-  elPageJump.addEventListener('change', () => {
-    const p = Math.max(1, Math.round(Number(elPageJump.value) || 1));
-    currentPage = p - 1;
-    render();
-  });
+  // (imageUpload handled dynamically via pickFile/handleImageFile)
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    void downloadDocx();
-  });
-  elPrintBtn.addEventListener('click', printAllSheets);
-
-  elResetBtn.addEventListener('click', () => {
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
-    const def = findTemplate(tanexData.defaultCode) ?? templates[0];
-    applyTemplate(def, false);
-    elLine1.value = 'SAKARYA 1. ASLİYE CEZA MAHKEMESİ';
-    elLine2.value = '';
-    elSeq.checked = true;
-    elPrefix.value = '2026/';
-    elSuffix.value = '';
-    elStartNum.value = '1';
-    elEndNum.value = '500';
-    elPadDigits.value = '0';
-    elCopies.value = '1';
-    elStartSlot.value = '1';
-    elLine3Fixed.value = '2026/1';
-    elFont.value = 'Arial';
-    elSize1.value = '12';
-    elBold1.checked = true;
-    elSize2.value = '11';
-    elBold2.checked = false;
-    elSize3.value = '18';
-    elBold3.checked = true;
-    elLineGapPt.value = '3';
-    elPadMm.value = '3';
-    setRadio('hAlign', 'center');
-    setRadio('vAlign', 'center');
-    elGuideScreen.checked = true;
-    elPrintBorder.checked = false;
+  // Template / Sheet wiring
+  const applyTanex = (t: TanexTemplate) => {
+    pushUndo();
+    design.sheet = sheetFromTanex(t, design.sheet.offsetX, design.sheet.offsetY);
     currentPage = 0;
-    render();
-    elStatus.textContent = 'Varsayılan ayarlara dönüldü (TW-2008 · 8\'li A4).';
+    syncSheetInputs();
+    renderAll();
+    notify(`${t.displayCode} şablonu uygulandı (${t.labelW}×${t.labelH} mm, ${t.perSheet}'li).`, true);
+  };
+
+  elCodeSearch.addEventListener('change', () => { const t = findTanex(elCodeSearch.value); if (t) applyTanex(t); });
+  elTplSelect.addEventListener('change', () => { const t = findTanex(elTplSelect.value); if (t) applyTanex(t); });
+  elQuickChips.forEach((b) => b.addEventListener('click', () => { const t = findTanex(b.dataset.quickCode || ''); if (t) applyTanex(t); }));
+
+  const loadPresetById = (id: string) => {
+    pushUndo();
+    design = createPresetDesign(id, design.sheet);
+    selectedId = design.elements[0]?.id ?? null;
+    currentPage = 0;
+    previewSeqIdx = 0;
+    elPresetSelect.value = id;
+    elQuickPresets.forEach((b) => b.setAttribute('aria-pressed', b.dataset.quickPreset === id ? 'true' : 'false'));
+    syncAllInputs();
+    renderAll();
+    notify(`"${design.name}" hazır şablonu yüklendi.`, true);
+  };
+
+  elPresetApply.addEventListener('click', () => loadPresetById(elPresetSelect.value));
+  elQuickPresets.forEach((b) => b.addEventListener('click', () => loadPresetById(b.dataset.quickPreset || 'classic')));
+
+  const bindNumSheet = (inp: HTMLInputElement, key: keyof StudioDesign['sheet'], min = 0) => {
+    inp.addEventListener('change', () => {
+      const v = Number(inp.value.replace(',', '.'));
+      if (!Number.isFinite(v)) return;
+      pushUndo();
+      (design.sheet as unknown as Record<string, number>)[key] = key === 'offsetX' || key === 'offsetY' ? v : Math.max(min, v);
+      syncSheetInputs();
+      renderAll();
+    });
+  };
+  bindNumSheet(elPageW, 'pageW', 30);
+  bindNumSheet(elPageH, 'pageH', 30);
+  bindNumSheet(elMarginTop, 'marginTop', 0);
+  bindNumSheet(elMarginLeft, 'marginLeft', 0);
+  bindNumSheet(elCols, 'cols', 1);
+  bindNumSheet(elRows, 'rows', 1);
+  bindNumSheet(elLabelW, 'labelW', 5);
+  bindNumSheet(elLabelH, 'labelH', 5);
+  bindNumSheet(elColGap, 'colGap', 0);
+  bindNumSheet(elRowGap, 'rowGap', 0);
+  bindNumSheet(elOffsetX, 'offsetX', -20);
+  bindNumSheet(elOffsetY, 'offsetY', -20);
+
+  // Data controls
+  elDesignName.addEventListener('input', () => { design.name = elDesignName.value; saveActiveDesign(); });
+  elDataModeRadios.forEach((r) => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    pushUndo();
+    design.dataMode = r.value as StudioDesign['dataMode'];
+    currentPage = 0;
+    syncDataInputs();
+    renderAll();
+  }));
+  elRangeByEnd.addEventListener('change', () => { design.rangeByEnd = elRangeByEnd.checked; syncDataInputs(); renderAll(); });
+  elEndNum.addEventListener('input', () => { design.endNum = Math.round(Number(elEndNum.value) || 0); renderA4Preview(); renderDesigner(); saveActiveDesign(); });
+  elTotalLabels.addEventListener('input', () => { design.totalLabels = Math.max(1, Math.min(5000, Math.round(Number(elTotalLabels.value) || 1))); renderA4Preview(); renderDesigner(); saveActiveDesign(); });
+  elStartSlot.addEventListener('input', () => { design.startSlot = Math.max(1, Math.round(Number(elStartSlot.value) || 1)); renderA4Preview(); saveActiveDesign(); });
+  elListText.addEventListener('input', () => { design.listText = elListText.value; renderA4Preview(); renderDesigner(); saveActiveDesign(); });
+
+  elCsvApply.addEventListener('click', () => {
+    const parsed = parseCsvText(elCsvPaste.value);
+    if (!parsed.rows.length) { notify('Yapıştırılan metinde veri satırı bulunamadı.'); return; }
+    pushUndo();
+    design.csvHeaders = parsed.headers;
+    design.csvRows = parsed.rows.slice(0, 5000);
+    design.dataMode = 'csv';
+    currentPage = 0;
+    syncDataInputs();
+    renderAll();
+    notify(`${design.csvRows.length} satır CSV verisi yüklendi.`, true);
   });
 
-  root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((el) => {
-    if (el === elCodeSearch || el === elTemplateSelect || el === elPageJump) return;
-    el.addEventListener('input', () => render());
-    el.addEventListener('change', () => render());
+  elCsvPickBtn.addEventListener('click', () => pickFile('.csv,.tsv,.txt,.xlsx,.xls', async (f) => {
+    try {
+      if (/\.(xlsx|xls)$/i.test(f.name)) {
+        const XLSX = await import('xlsx');
+        const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rowsObj = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws, { defval: '' });
+        if (!rowsObj.length) { notify('Excel sayfasında satır bulunamadı.'); return; }
+        pushUndo();
+        design.csvHeaders = Object.keys(rowsObj[0]);
+        design.csvRows = rowsObj.slice(0, 5000).map((r) =>
+          Object.fromEntries(Object.entries(r).map(([k, v]) => [k, String(v ?? '')]))
+        );
+      } else {
+        const parsed = parseCsvText(await f.text());
+        if (!parsed.rows.length) { notify('CSV dosyasında veri bulunamadı.'); return; }
+        pushUndo();
+        design.csvHeaders = parsed.headers;
+        design.csvRows = parsed.rows.slice(0, 5000);
+      }
+      design.dataMode = 'csv';
+      currentPage = 0;
+      syncDataInputs();
+      renderAll();
+      notify(`"${f.name}" dosyasından ${design.csvRows.length} satır yüklendi.`, true);
+    } catch (err) {
+      notify(`Dosya okunamadı: ${(err as Error).message}`);
+    }
+  }));
+
+  // View & export options
+  elSnapMm.addEventListener('change', () => { design.snapMm = Number(elSnapMm.value) || 0; renderDesigner(); saveActiveDesign(); });
+  elGuideScreen.addEventListener('change', () => { design.showGuideScreen = elGuideScreen.checked; renderA4Preview(); saveActiveDesign(); });
+  elPrintBorder.addEventListener('change', () => { design.printBorder = elPrintBorder.checked; saveActiveDesign(); });
+  elDocxMode.addEventListener('change', () => { design.exportDocxMode = elDocxMode.value as StudioDesign['exportDocxMode']; saveActiveDesign(); });
+  elExportDpi.addEventListener('change', () => { design.exportDpi = Number(elExportDpi.value) || 300; saveActiveDesign(); });
+
+  elUndoBtn.addEventListener('click', doUndo);
+  elRedoBtn.addEventListener('click', doRedo);
+  elPreviewSeqSlider.addEventListener('input', () => { previewSeqIdx = Math.max(0, Number(elPreviewSeqSlider.value) - 1); renderDesigner(); });
+
+  elPrevBtn.addEventListener('click', () => { if (currentPage > 0) { currentPage--; renderA4Preview(); } });
+  elNextBtn.addEventListener('click', () => { currentPage++; renderA4Preview(); });
+  elPageJump.addEventListener('change', () => { currentPage = Math.max(0, (Number(elPageJump.value) || 1) - 1); renderA4Preview(); });
+
+  // Library & JSON import/export
+  elLibSaveBtn.addEventListener('click', () => {
+    const suggested = design.name || `${design.sheet.code} Tasarımı`;
+    const nm = window.prompt('Bu tasarımı tarayıcıda hangi adla saklayalım?', suggested)?.trim();
+    if (!nm) return;
+    design.name = nm;
+    const list = loadLibrary();
+    const entry: SavedLibraryItem = { id: `lib_${Date.now()}`, name: nm, savedAt: new Date().toISOString(), design: JSON.parse(JSON.stringify(design)) };
+    list.unshift(entry);
+    try {
+      saveLibrary(list.slice(0, 25));
+      refreshLibrarySelect();
+      syncDataInputs();
+      notify(`"${nm}" tarayıcı şablon kütüphanesine kaydedildi.`, true);
+    } catch {
+      notify('Tarayıcı alanı doldu; lütfen "Şablon İndir (.json)" ile bilgisayara kaydedin.');
+    }
+  });
+  elLibLoadBtn.addEventListener('click', () => {
+    const id = elLibSelect.value;
+    const hit = loadLibrary().find((x) => x.id === id);
+    if (!hit) return;
+    pushUndo();
+    design = sanitizeImportedDesign(hit.design);
+    selectedId = design.elements[0]?.id ?? null;
+    currentPage = 0;
+    syncAllInputs();
+    renderAll();
+    notify(`"${hit.name}" yüklendi.`, true);
+  });
+  elLibDelBtn.addEventListener('click', () => {
+    const id = elLibSelect.value;
+    const items = loadLibrary();
+    const hit = items.find((x) => x.id === id);
+    if (!hit || !window.confirm(`"${hit.name}" kayıtlı şablonunu silmek istiyor musunuz?`)) return;
+    saveLibrary(items.filter((x) => x.id !== id));
+    refreshLibrarySelect();
+    notify(`"${hit.name}" silindi.`);
   });
 
-  // Boot with TW-2008 (8-label A4) or saved preferences
-  const defTpl = findTemplate(tanexData.defaultCode) ?? templates[0];
-  applyTemplate(defTpl, false);
-  loadSavedPrefs();
-  render();
+  elSaveJsonBtn.addEventListener('click', () => {
+    const fn = downloadTemplateJson(design);
+    notify(`Şablon "${fn}" olarak indirildi. Başka bilgisayara yükleyebilirsiniz.`, true);
+  });
+  elLoadJsonBtn.addEventListener('click', () => pickFile('.json,application/json', async (f) => {
+    try {
+      const parsed = sanitizeImportedDesign(JSON.parse(await f.text()));
+      pushUndo();
+      design = parsed;
+      selectedId = design.elements[0]?.id ?? null;
+      currentPage = 0;
+      syncAllInputs();
+      renderAll();
+      notify(`"${f.name}" şablonu yüklendi (${design.elements.length} öğe).`, true);
+    } catch (err) {
+      notify(`Şablon yüklenemedi: ${(err as Error).message}`);
+    }
+  }));
+
+  // Exports
+  elDocxBtn.addEventListener('click', async () => {
+    const labelSpan = elDocxBtn.querySelector('span');
+    const origLabel = labelSpan ? labelSpan.textContent : '';
+    elDocxBtn.disabled = true;
+    try {
+      const res = await exportDocx(design, (m) => notify(m));
+      aracSonucu(root, [design.sheet.code, res.count, res.pages, design.exportDocxMode]);
+      notify(`${res.fileName} indirildi (${res.count} etiket, ${res.pages} sayfa). Yazdırırken ölçeği %100 seçin.`, true);
+    } catch (err) {
+      notify(`Word oluşturulamadı: ${(err as Error).message}`, true);
+    } finally {
+      if (labelSpan) labelSpan.textContent = origLabel;
+      elDocxBtn.disabled = false;
+    }
+  });
+
+  elPrintBtn.addEventListener('click', () => {
+    try {
+      const res = printAllSheetsVector(design);
+      if (res.count > 0) {
+        aracSonucu(root, [design.sheet.code, res.count, res.pages, 'print']);
+        notify(`Yazdırma açıldı (${res.count} etiket, ${res.pages} sayfa). Kenar boşluğu "Yok", ölçek "%100" seçin.`, true);
+      }
+    } catch (err) {
+      notify((err as Error).message, true);
+    }
+  });
+
+  elPngBtn.addEventListener('click', async () => {
+    try {
+      const fn = await downloadSingleLabelPng(design, previewSeqIdx);
+      notify(`Tek etiket görseli "${fn}" (300 DPI) indirildi.`, true);
+    } catch (err) {
+      notify((err as Error).message);
+    }
+  });
+
+  // Boot!
+  syncAllInputs();
+  renderAll();
 }
