@@ -241,6 +241,16 @@ const jsonLd = anaSayfa ? [
         <GysProfilBilgisi sinav={sinav} tur={tur} kimlik={profilKimligi} calismaYolu={calismaYolu} />
       </details>
     )}
+    {anaSayfa && !kapsam && sinav.kapsamKaynakUrl && (
+      <details class="gys-kapali">
+        <summary>Resmî kapsam kaynağı</summary>
+        <p class="gys-ipucu">
+          Bu sınavın kapsamı ve konu başlıkları
+          {' '}<a href={sinav.kapsamKaynakUrl} target="_blank" rel="noopener noreferrer">resmî kılavuz / duyuru belgesi</a>
+          {' '}esas alınarak hazırlanmıştır.
+        </p>
+      </details>
+    )}
     {anaSayfa && cikmisKitapcikVar && (
       <details class="gys-kapali">
         <summary>Çıkmış sınav kitapçıkları</summary>

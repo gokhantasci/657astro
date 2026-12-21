@@ -8142,8 +8142,6 @@
                           "c25-uds11-37",
                           "c25-uds11-38",
                           "c25-uds11-39",
-                          "c25-uds11-42",
-                          "c25-uds11-43",
                           "c25-uds11-44",
                           "c25-uds11-52",
                           "c25-uds11-53",
@@ -8217,7 +8215,9 @@
                         "soruKimlikleri": [
                           "uds-konu-makine-ortak-037",
                           "uds-konu-makine-ortak-038",
-                          "uds-konu-makine-ortak-039"
+                          "uds-konu-makine-ortak-039",
+                          "c25-uds11-42",
+                          "c25-uds11-43"
                         ],
                         "genelKonu": true
                       },
@@ -9612,13 +9612,12 @@
                   },
                   {
                     "id": "hmgs-iyuk",
-                    "ad": "İdari Yargılama Usulü (2577 & 2576)",
+                    "ad": "İdari Yargılama Usulü",
                     "tur": "unite",
                     "soruKotasi": 3,
                     "bolumler": [
                       "2577:birinci-bolum",
-                      "2577:ikinci-ucuncu-bolum",
-                      "2576:bim-idare-vergi"
+                      "2577:ikinci-ucuncu-bolum"
                     ]
                   },
                   {
@@ -9642,7 +9641,7 @@
                   },
                   {
                     "id": "hmgs-vergi",
-                    "ad": "Vergi ve Harçlar Hukuku",
+                    "ad": "Vergi Hukuku",
                     "tur": "unite",
                     "soruKotasi": 3,
                     "bolumler": [
@@ -9696,20 +9695,28 @@
                     "ad": "Borçlar Hukuku (6098 TBK)",
                     "tur": "unite",
                     "soruKotasi": 12,
-                    "aciklama": "TBK/TTK ortak soru havuzu bağlıdır; salt TBK ayrımı faz-2'dedir.",
                     "bolumler": [
                       "icra:ttk-tbk"
-                    ]
+                    ],
+                    "bolumMevzuati": {
+                      "icra:ttk-tbk": [
+                        "6098"
+                      ]
+                    }
                   },
                   {
                     "id": "hmgs-ticaret",
                     "ad": "Ticaret Hukuku (6102 TTK)",
                     "tur": "unite",
                     "soruKotasi": 12,
-                    "aciklama": "TBK/TTK ortak soru havuzu bağlıdır; salt TTK ayrımı faz-2'dedir.",
                     "bolumler": [
                       "icra:ttk-tbk"
-                    ]
+                    ],
+                    "bolumMevzuati": {
+                      "icra:ttk-tbk": [
+                        "6102"
+                      ]
+                    }
                   },
                   {
                     "id": "hmgs-hmk",
@@ -9781,7 +9788,8 @@
             "sinavSureDk": 155,
             "gecmePuani": 70,
             "sinavTarihi": "2026-09-27",
-            "aciklama": "120 soru, 155 dk, 70 puan barajı; yanlış cevaplar doğruyu götürmez. 20 hukuk dersi resmî ağırlıklarıyla listelenmiştir."
+            "aciklama": "120 soru, 155 dk, 70 puan barajı; yanlış cevaplar doğruyu götürmez. 20 hukuk dersi resmî ağırlıklarıyla listelenmiştir.",
+            "kapsamKaynakUrl": "https://dokuman.osym.gov.tr/web/2026/8/2026-hmgs-yos-basvuru-kilavuzu-cgu7rr-10132141.pdf"
           },
           {
             "id": "iyos",
@@ -9790,13 +9798,15 @@
             "cocuklar": [
               {
                 "id": "iyos-alan",
-                "ad": "İdari Yargı ve Kamu Hukuku",
+                "ad": "İYÖS · 20 alan",
                 "tur": "alan",
+                "soruKotasi": 120,
                 "cocuklar": [
                   {
                     "id": "iyos-anayasa",
-                    "ad": "Anayasa Hukuku ve Anayasa Yargısı",
+                    "ad": "Anayasa Hukuku",
                     "tur": "unite",
+                    "soruKotasi": 9,
                     "bolumler": [
                       "anayasa:genel-esaslar",
                       "anayasa:temel",
@@ -9804,19 +9814,105 @@
                     ]
                   },
                   {
-                    "id": "iyos-iyuk",
-                    "ad": "2577 İYUK ve 2576 Yargı Örgütü",
+                    "id": "iyos-anayasa-yargi",
+                    "ad": "Anayasa Yargısı",
                     "tur": "unite",
-                    "bolumler": [
-                      "2577:birinci-bolum",
-                      "2577:ikinci-ucuncu-bolum",
-                      "2576:bim-idare-vergi"
+                    "soruKotasi": 3,
+                    "soruKimlikleri": [
+                      "ana-org-03",
+                      "anayasa-01",
+                      "anayasa-02",
+                      "c23-gys1-51",
+                      "c25-uds1-1",
+                      "eh-adl-04969",
+                      "eh-adl-04970",
+                      "eh-adl-04971",
+                      "eh-adl-04972",
+                      "eh-adl-04973",
+                      "eh-adl-04974",
+                      "eh-adl-04975",
+                      "eh-adl-04976",
+                      "eh-adl-04977",
+                      "eh-adl-04978",
+                      "eh-adl-04979",
+                      "eh-adl-04980",
+                      "eh-adl-04981",
+                      "eh-adl-04982",
+                      "eh-adl-04983",
+                      "eh-adl-04984",
+                      "eh-adl-04985",
+                      "eh-adl-04986",
+                      "eh-adl-04987",
+                      "eh-adl-04988",
+                      "eh-adl-04989",
+                      "eh-adl-04990",
+                      "eh-adl-04991",
+                      "eh-adl-04992",
+                      "eh-adl-04993",
+                      "eh-adl-04994",
+                      "eh-adl-04995",
+                      "eh-adl-04996",
+                      "eh-adl-04997",
+                      "eh-adl-04998",
+                      "eh-adl-04999",
+                      "eh-adl-05000",
+                      "eh-adl-05001",
+                      "eh-adl-05002",
+                      "eh-adl-05003",
+                      "eh-adl-05004",
+                      "eh-adl-05005",
+                      "eh-adl-05006",
+                      "eh-adl-05007",
+                      "eh-adl-05008",
+                      "eh-adl-05009",
+                      "eh-adl-05010",
+                      "eh-adl-05011",
+                      "eh-adl-05012",
+                      "eh-adl-05013",
+                      "eh-adl-05014",
+                      "eh-adl-05015",
+                      "eh-adl-05016",
+                      "eh-adl-05017",
+                      "eh-adl-05018",
+                      "eh-adl-05028",
+                      "eh-adl-05048",
+                      "eh-adl-06871",
+                      "eh-adl-06879",
+                      "eh-adl-06880",
+                      "eh-adl-06881",
+                      "eh-adl-06882",
+                      "eh-adl-06883",
+                      "eh-adl-06884",
+                      "eh-adl-06885",
+                      "eh-adl-06886",
+                      "eh-adl-06887",
+                      "eh-adl-06888",
+                      "eh-adl-06889",
+                      "eh-adl-06890",
+                      "eh-adl-06891",
+                      "eh-adl-06892",
+                      "eh-adl-06893",
+                      "eh-adl-06914",
+                      "eh-adl-06915",
+                      "eh-adl-06919",
+                      "eh-adl-06921",
+                      "ks-anayasa-005",
+                      "oz-b07-anayasa-organlar-015",
+                      "oz-b07-anayasa-organlar-016",
+                      "oz-b08-yargi-komisyon-orgut-025",
+                      "sorutxt-resmi-2709-146",
+                      "sorutxt-resmi-2709-147",
+                      "sorutxt-resmi-2709-148",
+                      "sorutxt-resmi-2709-149",
+                      "sorutxt-resmi-2709-152",
+                      "sorutxt-resmi-2709-153"
                     ]
                   },
                   {
                     "id": "iyos-idare",
-                    "ad": "İdare Hukuku ve 657 DMK",
+                    "ad": "İdare Hukuku",
                     "tur": "unite",
+                    "soruKotasi": 12,
                     "bolumler": [
                       "ortak:1-cbk-devlet",
                       "ortak:5442-il-idaresi",
@@ -9826,22 +9922,148 @@
                     ]
                   },
                   {
-                    "id": "iyos-mali",
-                    "ad": "Mali Hukuk, Vergi ve 5018 KMYKK",
+                    "id": "iyos-teskilat",
+                    "ad": "Türk İdari Teşkilatı",
                     "tur": "unite",
+                    "soruKotasi": 6,
                     "bolumler": [
-                      "5018:mali",
+                      "ortak:1-cbk-devlet",
+                      "ortak:5442-il-idaresi",
+                      "ortak:5302-il-ozel",
+                      "ortak:5393-belediye"
+                    ]
+                  },
+                  {
+                    "id": "iyos-iyuk",
+                    "ad": "İdari Yargılama Usulü",
+                    "tur": "unite",
+                    "soruKotasi": 9,
+                    "bolumler": [
+                      "2577:birinci-bolum",
+                      "2577:ikinci-ucuncu-bolum"
+                    ]
+                  },
+                  {
+                    "id": "iyos-medeni",
+                    "ad": "Medeni Hukuk",
+                    "tur": "unite",
+                    "soruKotasi": 9,
+                    "bolumler": [
+                      "4721:baslangic-kisiler",
+                      "4721:mulkiyet-683-687"
+                    ]
+                  },
+                  {
+                    "id": "iyos-borclar",
+                    "ad": "Borçlar Hukuku · Genel Hükümler",
+                    "tur": "unite",
+                    "soruKotasi": 9,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-ticaret",
+                    "ad": "Ticari İşletme ve Şirketler Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-hmk",
+                    "ad": "Hukuk Yargılama Usulü",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "6100:usul"
+                    ]
+                  },
+                  {
+                    "id": "iyos-ceza",
+                    "ad": "Ceza Hukuku · Genel Hükümler",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "5237:birinci-kitap"
+                    ]
+                  },
+                  {
+                    "id": "iyos-cmk",
+                    "ad": "Ceza Yargılama Usulü",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "bolumler": [
+                      "5271:yazi-isleri-kapsam",
+                      "5271:koruma-arama"
+                    ]
+                  },
+                  {
+                    "id": "iyos-vergi",
+                    "ad": "Vergi Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 12,
+                    "bolumler": [
                       "icra:vergi-harc",
                       "492:harclar"
                     ]
                   },
                   {
-                    "id": "iyos-ozel-ek",
-                    "ad": "Türkçe, İnkılap ve Ortak Mevzuat",
+                    "id": "iyos-vuk",
+                    "ad": "Vergi Usul Hukuku",
                     "tur": "unite",
+                    "soruKotasi": 6,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-mali",
+                    "ad": "Maliye ve Ekonomi",
+                    "tur": "unite",
+                    "soruKotasi": 9,
                     "bolumler": [
-                      "ortak:turkce-yazisma",
-                      "ortak:inkilap-guvenlik"
+                      "5018:mali"
+                    ],
+                    "aciklama": "Kamu mali yönetimine ilişkin kısmi çalışma."
+                  },
+                  {
+                    "id": "iyos-imar",
+                    "ad": "İmar ve Çevre Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-felsefe",
+                    "ad": "Hukuk Felsefesi ve Sosyolojisi",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-mil-kamu",
+                    "ad": "Milletlerarası Hukuk",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-mohuk",
+                    "ad": "Milletlerarası Özel Hukuk",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-genel-kamu",
+                    "ad": "Genel Kamu Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "iyos-sosyal",
+                    "ad": "Sosyal Güvenlik Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "bolumler": [
+                      "5510:idari-para-cezalari"
                     ]
                   }
                 ]
@@ -9851,7 +10073,8 @@
             "sinavSureDk": 155,
             "gecmePuani": 70,
             "sinavTarihi": "2026-09-27",
-            "aciklama": "Hâkim/savcı yardımcılığı öncesi ayrı ön koşul sınavıdır (120 soru, 155 dk, 70 baraj, yanlış doğruyu götürmez)."
+            "aciklama": "ÖSYM 2026 İYÖS kılavuzuna göre 20 ayrı alan. Sorusu olan konularda çalışılabilir. Eksik alanlar tamamlanana kadar tam deneme kapalıdır.",
+            "kapsamKaynakUrl": "https://dokuman.osym.gov.tr/web/2026/8/2026-hmgs-yos-basvuru-kilavuzu-cgu7rr-10132141.pdf"
           },
           {
             "id": "hakim-savci-adli",
@@ -10036,14 +10259,14 @@
             "cocuklar": [
               {
                 "id": "uz-alan",
-                "ad": "Ceza Uzlaştırma, İletişim ve Müzakere",
+                "ad": "Uzlaştırma · çalışma başlıkları",
                 "tur": "alan",
                 "cocuklar": [
                   {
                     "id": "uz-cmk",
-                    "ad": "CMK m.253–255 Uzlaştırma ve Onarıcı Adalet",
+                    "ad": "CMK 253–255 · Uzlaştırma hükümleri",
                     "tur": "unite",
-                    "aciklama": "25 doğrulanmış aktif CMK m.253–255 sorusu. Arabuluculukla karışmaz.",
+                    "aciklama": "Güncel madde çalışması. Arşiv sınavının soru dağılımı değildir.",
                     "soruKimlikleri": [
                       "eh-adl-03118",
                       "eh-adl-03119",
@@ -10073,20 +10296,40 @@
                     ]
                   },
                   {
-                    "id": "uz-etik-iletisim",
-                    "ad": "İletişim, Etik İlkeler ve Halkla İlişkiler (Ortak)",
+                    "id": "uz-adalet",
+                    "ad": "Ceza adaleti, onarıcı adalet ve uygulama örnekleri",
                     "tur": "unite",
-                    "aciklama": "Resmî uzlaştırma müfredatındaki iletişim ve etik ortak konuları.",
-                    "bolumler": [
-                      "ortak:etik",
-                      "ortak:halkla-iliskiler"
-                    ]
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "uz-sartlar",
+                    "ad": "Taraflara ve suça ilişkin koşullar",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "uz-surec",
+                    "ad": "Soruşturma ve kovuşturmada uzlaştırma süreci",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "uz-sonuc",
+                    "ad": "Uzlaşmanın sonuçları ve rapor",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "uz-etik-iletisim",
+                    "ad": "Uzlaştırmacı seçimi, etik, eğitim, ücret ve giderler",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
                   },
                   {
                     "id": "uz-muzakere",
-                    "ad": "Müzakere Teknikleri ve Raporlama",
+                    "ad": "İletişim ve müzakere çalışması",
                     "tur": "unite",
-                    "aciklama": "Özel müzakere teknikleri ve uzlaştırma raporu havuzu hazırlanıyor."
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
                   }
                 ]
               }
@@ -10094,7 +10337,8 @@
             "sinavSoruSayisi": 100,
             "sinavSureDk": 150,
             "gecmePuani": 70,
-            "aciklama": "Arşiv referansı: 30.05.2021 Anadolu Üni. (100 soru, 150 dk, 70 baraj, yanlış doğruyu götürmez). 7531 s.K. m.16 hukuk fakültesi şartı güncel kılavuzdan izlenir."
+            "aciklama": "30 Mayıs 2021 sınavı arşivi · 100 soru, 150 dakika. Çalışma başlıklarına resmî alt kota atanmamıştır.",
+            "kapsamKaynakUrl": "https://alternatifcozumler.adalet.gov.tr/Resimler/SayfaDokuman/275202116275905%20%C5%9EUBAT%202021%20TAR%C4%B0HL%C4%B0%20DUYURU%20PDF.pdf"
           },
           {
             "id": "arabuluculuk-sinavi",
@@ -10102,61 +10346,112 @@
             "tur": "unvan",
             "cocuklar": [
               {
-                "id": "arab-alan",
-                "ad": "Arabuluculuk Mevzuatı, Süreç ve İlkeler",
+                "id": "arab-temel",
+                "ad": "Temel kavramlar ve ilkeler",
                 "tur": "alan",
+                "soruKotasi": 8,
+                "cocuklar": [
+                  {
+                    "id": "arab-catisma",
+                    "ad": "Çatışma kuramı",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-kavram",
+                    "ad": "Arabuluculuğun tanımı ve işlevi",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-ilke",
+                    "ad": "Sürecin temel ilkeleri",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-arabulucu",
+                    "ad": "Arabulucunun rolü",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  }
+                ]
+              },
+              {
+                "id": "arab-surec",
+                "ad": "Süreç ve uygulama",
+                "tur": "alan",
+                "soruKotasi": 14,
+                "cocuklar": [
+                  {
+                    "id": "arab-asama",
+                    "ad": "Aşamalara genel bakış",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-hazirlik",
+                    "ad": "Hazırlık",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-baslangic",
+                    "ad": "Başlangıç",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-inceleme",
+                    "ad": "İnceleme",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-muzakere",
+                    "ad": "Müzakere",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-anlasma",
+                    "ad": "Sonuç ve anlaşma",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  },
+                  {
+                    "id": "arab-uygulama",
+                    "ad": "Uygulama eğitimi",
+                    "tur": "unite",
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  }
+                ]
+              },
+              {
+                "id": "arab-mevzuat-ek",
+                "ad": "Arabuluculuk mevzuatı",
+                "tur": "alan",
+                "soruKotasi": 36,
                 "cocuklar": [
                   {
                     "id": "arab-6325",
-                    "ad": "6325 sayılı Arabuluculuk Kanunu ve Özel Hükümler",
+                    "ad": "6325 sayılı Kanun ve Yönetmelik · TTK 5/A, İş Mahkemeleri Kanunu 3, TKHK 73/A",
                     "tur": "unite",
-                    "aciklama": "16 aktif arabuluculuk eşleşmeli soru. Uzlaştırma sorularından kesin olarak ayrılmıştır.",
-                    "soruKimlikleri": [
-                      "eh-adl-00318",
-                      "eh-adl-03677",
-                      "eh-adl-03685",
-                      "eh-adl-03687",
-                      "eh-adl-03708",
-                      "eh-adl-03710",
-                      "eh-adl-03931",
-                      "eh-adl-04596",
-                      "eh-adl-04610",
-                      "eh-adl-6284-uygulama-ckkstd40-0032",
-                      "eh-adl-6284-uygulama-ckkstd40-0116",
-                      "eh-adl-6284-uygulama-ckkstd40-0125",
-                      "eh-adl-6284-uygulama-ckkstd40-0158",
-                      "eh-adl-sonim-ckkstd40-0082",
-                      "eh-adl-sonim-ckkstd40-0091",
-                      "gece-e-c1-008"
-                    ]
-                  },
-                  {
-                    "id": "arab-temel",
-                    "ad": "Temel Kavramlar, İlkeler ve Süreç Aşamaları",
-                    "tur": "unite",
-                    "soruKotasi": 22,
-                    "aciklama": "2022 ÖSYM arşivi: 8 temel kavram + 14 süreç/uygulama. Özel 6325 havuzu hazırlanıyor."
-                  },
-                  {
-                    "id": "arab-mevzuat-ek",
-                    "ad": "İlgili Usul ve Mevzuat (Ortak: HMK / TTK / TBK)",
-                    "tur": "unite",
-                    "soruKotasi": 36,
-                    "aciklama": "Dava şartı arabuluculukla bağlantılı HMK, TTK ve TBK ortak mevzuat soruları.",
-                    "bolumler": [
-                      "6100:usul",
-                      "icra:ttk-tbk"
-                    ]
-                  },
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
+                  }
+                ]
+              },
+              {
+                "id": "arab-etik-alan",
+                "ad": "Meslek etiği",
+                "tur": "alan",
+                "soruKotasi": 2,
+                "cocuklar": [
                   {
                     "id": "arab-etik",
-                    "ad": "İletişim, Çatışma Çözümü ve Etik (Ortak)",
+                    "ad": "Arabuluculukta etik",
                     "tur": "unite",
-                    "soruKotasi": 2,
-                    "bolumler": [
-                      "ortak:etik",
-                      "ortak:halkla-iliskiler"
-                    ]
+                    "aciklama": "Konu kapsamda. Bu alanda onaylı soru henüz yok."
                   }
                 ]
               }
@@ -10164,7 +10459,8 @@
             "sinavSoruSayisi": 60,
             "sinavSureDk": 90,
             "gecmePuani": 70,
-            "aciklama": "Son resmî genel ÖSYM sınavı: 04.12.2022 (60 soru, 90 dk, 70 puan barajı; 7531 m.27 ile 20 yıl kıdem muafiyeti ayrıdır)."
+            "aciklama": "ÖSYM 2022 arşivi · 60 soru, 90 dakika. Her dört yanlış bir doğruyu götürür. Konu dağılımı arşiv dönemine aittir.",
+            "kapsamKaynakUrl": "https://dokuman.osym.gov.tr/pdfdokuman/2022/ARABULUCULUK/kilavuz19102022.pdf"
           }
         ]
       },
@@ -10172,7 +10468,7 @@
         "id": "mtsk-ehliyet",
         "ad": "MTS / MTSK · Motorlu Taşıt Sürücüleri (Ehliyet e-Sınavı)",
         "tur": "kurum",
-        "aciklama": "MEB Temmuz 2026 güncel MTSK e-Sınav kılavuzu (Tablo-1). GYS/ÜDS dışı bağımsız ücretsiz ehliyet sınavı ailesidir.",
+        "aciklama": "Millî Eğitim Bakanlığı · MTSK e-Sınavı 2026 kılavuzu, Tablo 1.",
         "cocuklar": [
           {
             "id": "mtsk-esina",
@@ -10189,28 +10485,28 @@
                     "ad": "1. İlk Yardım Bilgisi",
                     "tur": "unite",
                     "soruKotasi": 12,
-                    "aciklama": "MEB Temmuz 2026 Tablo-1: 12 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                    "aciklama": "MEB 2026, Tablo 1. Soru paketi bağımsız incelemede."
                   },
                   {
                     "id": "mtsk-trafik",
                     "ad": "2. Trafik ve Çevre Bilgisi",
                     "tur": "unite",
                     "soruKotasi": 23,
-                    "aciklama": "MEB Temmuz 2026 Tablo-1: 23 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                    "aciklama": "MEB 2026, Tablo 1. Soru paketi bağımsız incelemede."
                   },
                   {
                     "id": "mtsk-arac-teknigi",
                     "ad": "3. Araç Tekniği (Motor)",
                     "tur": "unite",
                     "soruKotasi": 9,
-                    "aciklama": "MEB Temmuz 2026 Tablo-1: 9 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                    "aciklama": "MEB 2026, Tablo 1. Soru paketi bağımsız incelemede."
                   },
                   {
                     "id": "mtsk-trafik-adabi",
                     "ad": "4. Trafik Adabı",
                     "tur": "unite",
                     "soruKotasi": 6,
-                    "aciklama": "MEB Temmuz 2026 Tablo-1: 6 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                    "aciklama": "MEB 2026, Tablo 1. Soru paketi bağımsız incelemede."
                   }
                 ],
                 "soruKotasi": 50
@@ -10219,7 +10515,8 @@
             "sinavSoruSayisi": 50,
             "sinavSureDk": 45,
             "gecmePuani": 70,
-            "aciklama": "50 soru, 45 dk (+15 dk işitme engelli adaylar için işaret dili betimleme), 70 puan (35 doğru) barajı, yanlış cevaplar doğruyu götürmez."
+            "aciklama": "50 soru, 45 dk (+15 dk işitme engelli adaylar için işaret dili betimleme), 70 puan (35 doğru) barajı, yanlış cevaplar doğruyu götürmez.",
+            "kapsamKaynakUrl": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_05/6a07252ed890d659363391_MTSK_e-S%C4%B1nav_K%C4%B1lavuzu_2026.pdf"
           }
         ]
       },

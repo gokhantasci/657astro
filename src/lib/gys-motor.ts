@@ -71,6 +71,7 @@ export interface GysAgacDugum {
   ekKodu?: string;
   ilanSurumu?: string;
   resmiEk2Url?: string;
+  kapsamKaynakUrl?: string;
   ortakKota?: number;
   alanKota?: number;
   soruKotasi?: number;
