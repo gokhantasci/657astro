@@ -1,0 +1,47 @@
+name: Adalet E-İmza ve UYAP Editör sürüm izleyici
+
+on:
+  schedule:
+    # Günde 4 kez (TSİ ~08.23, 14.23, 20.23, 02.23)
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uyap-surum-izle
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sürüm izleme birim testleri
+        run: node --test tests/uyap-surum-izle.node.mjs
+      - name: E-İmza ve UYAP Editör sürümlerini kontrol et
+        run: node scripts/uyap-surum-izle.mjs
+      - name: Yeni haber ve durum dosyasını kaydet
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          git add src/data/uyap-surum-durum.json src/content/yazilar/
+          if git diff --cached --quiet; then
+            echo "Yeni sürüm yok."
+            exit 0
+          fi
+          if git diff --cached --name-only | grep -q '^src/content/yazilar/'; then
+            # Yeni sürüm haberi yazıldıysa yayin.yml tetiklenir ([skip ci] kullanılmaz).
+            git commit -m "haber: Adalet E-İmza / UYAP Editör sürüm güncellemesi"
+          else
+            git commit -m "UYAP sürüm izleme durumu [skip ci]"
+          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
