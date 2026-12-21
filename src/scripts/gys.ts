@@ -17,6 +17,7 @@ import {
   dugumSorulari,
   dugumYolu,
   planSinavTarihi,
+  sayacMetni,
   guvenliRastgele,
   karistir,
   resmiDenemePlani,
@@ -850,6 +851,21 @@ async function gysKur(root: HTMLElement) {
       .join('')}</ul>`;
   }
 
+  // Askıdan dönüldüğünde veya TSİ gün/sınav sınırı geçildiğinde tarihi tazele.
+  let planZamani = '';
+  const zamanAnahtari = () => {
+    const gun = bugunIstanbul();
+    const plan = planSinavTarihi(dugumYolu(agacKok, kapsam().id), depo.sinavTarihleri[kapsam().id], gun);
+    return [gun, plan.tur, plan.tarih].join('/');
+  };
+  const takvimiTazele = () => {
+    if (document.hidden || !depo.secimOnayli || !planZamani) return;
+    if (zamanAnahtari() !== planZamani) gunPlaniCiz();
+  };
+  document.addEventListener('visibilitychange', takvimiTazele);
+  window.addEventListener('pageshow', takvimiTazele);
+  window.setInterval(takvimiTazele, 60_000);
+
   function gunPlaniCiz() {
     const kutu = $('[data-gys-gun-plani]');
     if (!kutu) return;
@@ -868,8 +884,9 @@ async function gysKur(root: HTMLElement) {
         return `<li class="gys-halka${g.cozum ? ' is-dolu' : ''}${g.cozum >= hedef ? ' is-hedef' : ''}${g.tarih === bugun ? ' is-bugun' : ''}"><i style="--d:${Math.min(1, g.cozum / hedef).toFixed(2)}" aria-hidden="true"></i><span>${gunAdi}<span class="visually-hidden">: ${g.cozum} soru</span></span></li>`;
       })
       .join('');
-    const sinav = planSinavTarihi(dugumYolu(agacKok, kapsam().id), depo.sinavTarihi, bugun);
-    const sinavaGun = Math.round((Date.parse(sinav.tarih) - Date.parse(bugun)) / 864e5);
+    const sinav = planSinavTarihi(dugumYolu(agacKok, kapsam().id), depo.sinavTarihleri[kapsam().id], bugun);
+    planZamani = [bugun, sinav.tur, sinav.tarih].join('/');
+    const sinavaGun = sinav.tarih ? (Date.parse(sinav.tarih) - Date.parse(bugun)) / 864e5 : 0;
     const form = sinavaGun && (bolumDizin || !veri().cozum) ? formDurumu() : null;
     const gunluk = form && sinavaGun && form.toplam > form.dolu ? Math.max(1, Math.ceil(((form.toplam - form.dolu) * BALONCUK_SORU) / sinavaGun)) : 0;
     kutu.hidden = false;
@@ -879,12 +896,12 @@ async function gysKur(root: HTMLElement) {
       </div>
       <ul class="gys-hafta-halkalar" aria-label="Son 7 günlük çalışma durumu">${halkalar}</ul>
       <div class="gys-gun-plani__gun">
-        <strong class="num">${sinavaGun ? `${sayiTr(sinavaGun)} gün kaldı` : 'Sınavınız bugün'}</strong>
+        <strong class="num">${sayacMetni(sinav, bugun)}</strong>
         ${sinav.tur === 'resmi'
-          ? `<span data-gys-sinav-resmi>Sınav tarihi <b class="num">${sinav.tarih.split('-').reverse().join('.')}</b></span>`
-          : `<label>Sınav tarihiniz <input type="date" data-gys-sinav-tarihi value="${esc(sinav.tarih)}" min="${bugun}" required /></label>`}
+          ? `<span data-gys-sinav-resmi>Sınav tarihi <b class="num">${sinav.tarih.split('-').reverse().join('.')}${sinav.saat ? ' · ' + sinav.saat + ' TSİ' : ''}</b></span>`
+          : `<label>Kişisel hedef tarihiniz <input type="date" data-gys-sinav-tarihi value="${esc(sinav.tarih)}" min="${bugun}" /></label>`}
       </div>
-      ${sinav.tur === 'kullanici' ? '' : `<p class="gys-ipucu">${sinav.tur === 'resmi' ? 'Tarih resmî sınav takviminden alındı, değiştirilemez.' : 'Resmî sınav takvimi henüz açıklanmadı. Tarihi kendinize göre değiştirebilirsiniz.'}</p>`}
+      ${sinav.tur === 'kullanici' ? '' : `<p class="gys-ipucu">${sinav.tur === 'resmi' ? 'Tarih resmî sınav takviminden alındı, değiştirilemez.' : 'Bu seçim için yaklaşan bir sınav tarihi bulunmuyor. İsterseniz kişisel hedef belirleyin.'}</p>`}
       ${gunluk ? `<p class="gys-ipucu">Baloncukların hepsini doldurmak için günde ${gunluk} yeni doğru yeter.</p>` : ''}
       <div class="gys-gun-plani__butonlar" role="group" aria-label="Süreye göre test">
         ${[10, 20, 40].map((n) => `<button type="button" class="btn btn--quiet btn--kucuk" data-gys-plan="${n}">${n} dakikam var</button>`).join('')}
@@ -2383,8 +2400,9 @@ async function gysKur(root: HTMLElement) {
       return;
     }
     if (hedef instanceof HTMLInputElement && hedef.matches('[data-gys-sinav-tarihi]')) {
-      if (hedef.value) depo.sinavTarihi = hedef.value;
-      else delete depo.sinavTarihi;
+      if (!hedef.validity.valid) return;
+      if (hedef.value) depo.sinavTarihleri[kapsam().id] = hedef.value;
+      else delete depo.sinavTarihleri[kapsam().id];
       kaydet();
       gunPlaniCiz();
       $('[data-gys-sinav-tarihi]')?.focus();

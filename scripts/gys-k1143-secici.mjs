@@ -107,6 +107,18 @@ for(const [id,n] of [['meb-tasra-sube-sef-gys',23],['meb-sef-2023',17],['meb-mem
 const dsi=ids.get('dsi-uds-2027');
 assert.deepEqual(dsi.cocuklar.map(d=>titles(d).length),[19,12,5]);
 assert.equal(dsi.sinavSoruSayisi,50);
+for (const [index,level] of dsi.cocuklar.entries()) {
+  for (const role of titles(level)) {
+    const [common,field]=role.cocuklar;
+    assert.deepEqual(common.cocuklar.map(x=>x.soruKotasi),[2,2,5,1,2,2,2,2,1,1]);
+    assert.equal(field.cocuklar.length,[19,18,15][index]);
+    assert.equal(sum(field.cocuklar),30);
+    assert.equal(field.cocuklar.find(x=>x.ad.startsWith('6331 ')).soruKotasi,index+2);
+    assert.equal(field.cocuklar.some(x=>x.ad.startsWith('4734 ')),index===0);
+    assert.ok(common.kapsamKaynakUrl.endsWith('ek2_ortak_sinav_konu_basliklari_ve_soru_dagilimi.pdf'));
+    assert.ok(field.kapsamKaynakUrl.endsWith('ek3_ogrenim_duzeyine_gore_sinav_konu_basliklari_ve_soru_dagilimi.pdf'));
+  }
+}
 for(const t of titles(dsi))assert.deepEqual(t.cocuklar.map(n=>n.soruKotasi),[20,30]);
 assert.deepEqual(titles(ids.get('mpi-gys-uds-gys')).map(t=>leaves(t).length),[26,26,26,21,21]);
 assert.deepEqual(titles(ids.get('mpi-gys-uds-uds')).map(t=>leaves(t).length),[15,20,20,20,20,20,14,16]);

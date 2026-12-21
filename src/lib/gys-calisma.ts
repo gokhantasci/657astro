@@ -153,7 +153,7 @@ export interface Depo {
   gunlukHedef: number;
   otomatikGecis: boolean;
   /** Kullanıcının yazdığı sınav günü (YYYY-AA-GG); kalan gün ve günlük pay bununla hesaplanır. */
-  sinavTarihi?: string;
+  sinavTarihleri: Record<string, string>;
   /** false ise cevaptan sonraki teşvik satırı gösterilmez. */
   tesvik?: false;
   sinavlar: Record<string, SinavVerisi>;
@@ -174,6 +174,7 @@ export function bosDepo(kokId: string): Depo {
     seciliDugumId: kokId,
     secimOnayli: false,
     tercih: { ...VARSAYILAN_TERCIH },
+    sinavTarihleri: {},
     gunlukHedef: VARSAYILAN_HEDEF,
     otomatikGecis: false,
     sinavlar: {},
@@ -313,7 +314,11 @@ export function depoTemizle(ham: unknown, kokId: string, gecerliDugum: (id: stri
     tercih: tercihTemizle(d.tercih),
     gunlukHedef: sayi(d.gunlukHedef) > 0 && sayi(d.gunlukHedef) <= 1000 ? sayi(d.gunlukHedef) : VARSAYILAN_HEDEF,
     otomatikGecis: Boolean(d.otomatikGecis),
-    ...(typeof d.sinavTarihi === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.sinavTarihi) ? { sinavTarihi: d.sinavTarihi } : {}),
+    // Eski tek tarih yalnız kayıtlı tercihe taşınır.
+    sinavTarihleri: Object.fromEntries(Object.entries({
+      ...(typeof d.sinavTarihi === 'string' ? { [secili]: d.sinavTarihi } : {}),
+      ...nesne(d.sinavTarihleri),
+    }).filter((x): x is [string, string] => typeof x[1] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x[1]) && gecerliDugum(x[0]))),
     ...(d.tesvik === false ? { tesvik: false as const } : {}),
     sinavlar,
     oturum: Array.isArray(oturum.sorular) && oturum.sorular.length && typeof oturum.anahtar === 'string' ? (oturum as Oturum) : null,
