@@ -548,6 +548,11 @@ test('Ana sayfa birleşik canlı şerit ekonomi, deprem, namaz ve il seçimini g
   await expect(serit).toContainText('Euro');
   await expect(serit).toContainText('Altın');
   await expect(serit).toContainText('Petrol');
+  await expect(serit).toContainText('NASDAQ');
+  await expect(serit).toContainText('BTC/USDT');
+  await expect(serit).toContainText('SOL/USDT');
+  await expect(serit).toContainText('XRP/USDT');
+  await expect(serit.locator('[data-cs-yakit]')).toContainText('Benzin');
   await expect(serit.locator('[data-cs-deprem]')).toHaveAttribute('href', /^\/deprem\//);
   await expect(serit.locator('[data-cs-namaz]')).toHaveAttribute('href', '/namaz-vakitleri/');
   await expect(serit.locator('[data-cs-hava]')).toHaveAttribute('href', '/hava-durumu/');
@@ -555,6 +560,7 @@ test('Ana sayfa birleşik canlı şerit ekonomi, deprem, namaz ve il seçimini g
   await expect(page.locator('[data-home-canli]')).toHaveCount(0);
   await serit.locator('[data-cs-il-sec]').selectOption('54');
   await expect(serit.locator('[data-cs-hava]')).toHaveAttribute('title', /Sakarya/);
+  await expect(serit.locator('[data-cs-yakit-il]')).toContainText('Sakarya');
   await page.setViewportSize({width: 360, height: 800});
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

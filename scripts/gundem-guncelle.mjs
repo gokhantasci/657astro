@@ -83,12 +83,14 @@ async function yfChart(sym) {
 
 try {
   const prevMap = new Map((data.piyasa?.kalemler || []).map((k) => [k.id, k]));
-  const [bist, usd, eur, ons, petrol] = await Promise.allSettled([
+  const [bist, usd, eur, ons, petrol, nasdaq, binance] = await Promise.allSettled([
     yfChart('XU100.IS'),
     yfChart('USDTRY=X'),
     yfChart('EURTRY=X'),
     yfChart('GC=F'),
     yfChart('BZ=F'),
+    yfChart('^IXIC'),
+    get('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["BTCUSDT","SOLUSDT","XRPUSDT"]'), { Accept: 'application/json' }).then((r) => r.json()),
   ]);
 
   const usdVal = usd.status === 'fulfilled' ? usd.value.price : (tcmbUsd ?? prevMap.get('dolar')?.deger);
@@ -111,16 +113,83 @@ try {
   if (petrol.status === 'fulfilled') kalemler.push({ id: 'petrol', ad: 'Petrol', deger: Number(petrol.value.price.toFixed(2)), birim: '$', degisim: Number(petrol.value.degisim.toFixed(2)) });
   else if (prevMap.has('petrol')) kalemler.push(prevMap.get('petrol'));
 
+  if (nasdaq.status === 'fulfilled') kalemler.push({ id: 'nasdaq', ad: 'NASDAQ', deger: Math.round(nasdaq.value.price), birim: '', degisim: Number(nasdaq.value.degisim.toFixed(2)) });
+  else if (prevMap.has('nasdaq')) kalemler.push(prevMap.get('nasdaq'));
+
+  const kriptoAdlar = [
+    ['BTCUSDT', 'btc', 'BTC/USDT', 0, 'BTC-USD'],
+    ['SOLUSDT', 'sol', 'SOL/USDT', 2, 'SOL-USD'],
+    ['XRPUSDT', 'xrp', 'XRP/USDT', 4, 'XRP-USD'],
+  ];
+  const binMap = new Map(
+    (binance.status === 'fulfilled' && Array.isArray(binance.value) ? binance.value : []).map((x) => [x.symbol, x]),
+  );
+  for (const [sym, id, ad, hane, yfSym] of kriptoAdlar) {
+    const bx = binMap.get(sym);
+    if (bx && Number(bx.lastPrice) > 0) {
+      kalemler.push({
+        id,
+        ad,
+        deger: Number(Number(bx.lastPrice).toFixed(hane)),
+        birim: '$',
+        degisim: Number(Number(bx.priceChangePercent || 0).toFixed(2)),
+      });
+    } else {
+      try {
+        const yx = await yfChart(yfSym);
+        kalemler.push({ id, ad, deger: Number(yx.price.toFixed(hane)), birim: '$', degisim: Number(yx.degisim.toFixed(2)) });
+      } catch {
+        if (prevMap.has(id)) kalemler.push(prevMap.get(id));
+      }
+    }
+  }
+
   if (kalemler.length >= 3) {
     data.piyasa = {
       guncelleme: now,
-      kaynaklar: ['https://www.tcmb.gov.tr/kurlar/today.xml', 'https://finance.yahoo.com/'],
+      kaynaklar: ['https://www.tcmb.gov.tr/kurlar/today.xml', 'https://finance.yahoo.com/', 'https://api.binance.com/'],
       kalemler,
     };
     changed++;
   }
 } catch (e) { console.warn('Piyasa şeridi yenilenemedi; önceki kayıt korunuyor:', e.message); }
 
+// Petrol Ofisi 81 il benzin / motorin (dizel) / LPG fiyatları
+try {
+  const html = await (await get('https://www.petrolofisi.com.tr/akaryakit-fiyatlari', { Accept: 'text/html' })).text();
+  const iller = {};
+  for (const m of html.matchAll(/<tr[^>]*data-disctrict-id="(\d{5})"[^>]*data-disctrict-name="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const did = m[1];
+    const plaka = did.slice(1, 3);
+    if (!/^\d{2}$/.test(plaka)) continue;
+    // İstanbul için Avrupa yakası (03431) öncelikli; diğerlerinde zaten tek satır var
+    if (plaka === '34' && iller['34'] && did !== '03431') continue;
+    const tds = [...m[3].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((x) => {
+      const tax = x[1].match(/class="with-tax"[^>]*>([^<]+)</i);
+      return tax ? tax[1].trim() : x[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    });
+    if (tds.length < 7) continue;
+    const toNum = (s) => {
+      const n = Number(String(s).replace(',', '.'));
+      return Number.isFinite(n) && n > 0 ? Number(n.toFixed(2)) : null;
+    };
+    const benzin = toNum(tds[1]);
+    const dizel = toNum(tds[2]);
+    const lpg = toNum(tds[6]);
+    if (benzin && dizel) iller[plaka] = { benzin, dizel, ...(lpg ? { lpg } : {}) };
+  }
+  if (Object.keys(iller).length >= 75) {
+    data.akaryakitPo = {
+      guncelleme: now,
+      kaynak: 'https://www.petrolofisi.com.tr/akaryakit-fiyatlari',
+      iller,
+    };
+    changed++;
+  } else {
+    throw Error(`Yetersiz il satırı: ${Object.keys(iller).length}`);
+  }
+} catch (e) { console.warn('Petrol Ofisi yenilenemedi; önceki kayıt korunuyor:', e.message); }
+
 if (changed) await writeFile(target, JSON.stringify(data, null, 1) + '\n');
 else process.exitCode = 1;
-console.log(`${changed}/4 gündem kaynağı yenilendi.`);
+console.log(`${changed}/5 gündem kaynağı yenilendi.`);
