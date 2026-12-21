@@ -556,6 +556,147 @@ def create_app(overrides=None):
             row = conn.execute('SELECT sayi FROM indirme WHERE id=?', (key,)).fetchone()
         return jsonify(sayi=row[0] if row else 0, aktarim=aktarim)
 
+    deprem_cache = {}
+    deprem_lock = Lock()
+
+    def _afad_cek(saat):
+        end = datetime.now(timezone.utc)
+        start = end - timedelta(hours=saat)
+        qs = urllib.parse.urlencode({
+            'start': start.strftime('%Y-%m-%dT%H:%M:%S'),
+            'end': end.strftime('%Y-%m-%dT%H:%M:%S'),
+            'orderby': 'timedesc',
+            'limit': '300',
+        })
+        req = urllib.request.Request(
+            f'https://deprem.afad.gov.tr/apiv2/event/filter?{qs}',
+            headers={'User-Agent': 'curl/8.0', 'Accept': 'application/json'},
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            raw = resp.read().decode('utf-8', errors='replace')
+        if not raw.lstrip().startswith('['):
+            raise ValueError('AFAD JSON döndürmedi')
+        out = []
+        for e in json.loads(raw):
+            try:
+                t_raw = str(e.get('date') or '').strip().replace(' ', 'T')
+                if t_raw and not (t_raw.endswith('Z') or re.search(r'[+-]\d{2}:\d{2}$', t_raw)):
+                    t_raw += 'Z'
+                yer = str(e.get('location') or '').strip()
+                il = str(e.get('province') or '').strip()
+                if not il:
+                    m = re.search(r'\(([^)]+)\)\s*$', yer)
+                    il = m.group(1).strip() if m else ''
+                out.append({
+                    'id': f"afad-{e.get('eventID')}",
+                    'kaynak': 'AFAD',
+                    'tarih': t_raw,
+                    'enlem': float(e['latitude']),
+                    'boylam': float(e['longitude']),
+                    'derinlik': float(e.get('depth') or 0),
+                    'buyukluk': float(e['magnitude']),
+                    'tip': str(e.get('type') or 'ML'),
+                    'yer': yer,
+                    'il': il,
+                    'ilce': str(e.get('district') or '').strip(),
+                })
+            except (KeyError, TypeError, ValueError):
+                continue
+        return out
+
+    def _kandilli_cek():
+        req = urllib.request.Request(
+            'http://www.koeri.boun.edu.tr/scripts/lst1.asp',
+            headers={'User-Agent': 'Mozilla/5.0'},
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html_text = resp.read().decode('windows-1254', errors='replace')
+        m = re.search(r'<pre>([\s\S]*?)</pre>', html_text, re.I)
+        if not m:
+            raise ValueError('KOERI <pre> yok')
+        pat = re.compile(
+            r'^(\d{4})\.(\d{2})\.(\d{2})\s+(\d{2}:\d{2}:\d{2})\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(.+?)(?:\s{2,}(?:İlksel|REVIZE\S*))?\s*$'
+        )
+        out = []
+        for line in m.group(1).splitlines():
+            rm = pat.match(line)
+            if not rm:
+                continue
+            y, mo, d, hms, lat, lon, depth, md, ml, mw, yer = rm.groups()
+            tip = 'MW' if mw != '-.-' else 'ML' if ml != '-.-' else 'MD'
+            mag_s = mw if mw != '-.-' else ml if ml != '-.-' else md
+            try:
+                mag = float(mag_s)
+                dt = datetime.strptime(f'{y}-{mo}-{d} {hms}', '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone(timedelta(hours=3)))
+                il_m = re.search(r'\(([^)]+)\)\s*$', yer.strip())
+                out.append({
+                    'id': f"kandilli-{y}{mo}{d}{hms.replace(':', '')}",
+                    'kaynak': 'Kandilli',
+                    'tarih': dt.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                    'enlem': float(lat),
+                    'boylam': float(lon),
+                    'derinlik': float(depth),
+                    'buyukluk': mag,
+                    'tip': tip,
+                    'yer': yer.strip(),
+                    'il': il_m.group(1).strip() if il_m else '',
+                    'ilce': '',
+                })
+            except ValueError:
+                continue
+        return out[:300]
+
+    @app.route('/api/deprem', methods=['GET', 'OPTIONS'])
+    def deprem_api():
+        if request.method == 'OPTIONS':
+            return '', 204
+        kaynak = (request.args.get('kaynak') or 'afad').strip().lower()
+        if kaynak not in ('afad', 'kandilli'):
+            return jsonify(error='Geçersiz kaynak parametresi.'), 400
+        try:
+            saat = int(request.args.get('saat') or '24')
+        except ValueError:
+            return jsonify(error='Geçersiz saat parametresi.'), 400
+        if saat not in (24, 72, 168):
+            return jsonify(error='Saat 24, 72 veya 168 olmalıdır.'), 400
+        limited('deprem', 45, 60)
+        key = (kaynak, saat)
+        now = time.monotonic()
+        with deprem_lock:
+            cached = deprem_cache.get(key)
+            if cached and (now - cached[0]) < 60:
+                resp = jsonify(cached[1])
+                resp.headers['Cache-Control'] = 'public, max-age=30'
+                return resp
+        kayitlar = []
+        aktif_kaynak = 'AFAD' if kaynak == 'afad' else 'Kandilli'
+        try:
+            if kaynak == 'afad':
+                kayitlar = _afad_cek(saat)
+            else:
+                kayitlar = _kandilli_cek()
+        except Exception:
+            try:
+                if kaynak == 'afad':
+                    kayitlar = _kandilli_cek()
+                    aktif_kaynak = 'Kandilli'
+                else:
+                    kayitlar = _afad_cek(saat)
+                    aktif_kaynak = 'AFAD'
+            except Exception:
+                return jsonify(error='Deprem veri kaynaklarına şu an ulaşılamıyor.'), 502
+        payload = {
+            'kaynak': aktif_kaynak,
+            'saat': saat,
+            'guncelleme': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'kayitlar': kayitlar,
+        }
+        with deprem_lock:
+            deprem_cache[key] = (now, payload)
+        resp = jsonify(payload)
+        resp.headers['Cache-Control'] = 'public, max-age=30'
+        return resp
+
     @app.route('/api/mevzuat/cek', methods=['GET', 'OPTIONS'])
     def mevzuat_cek():
         if request.method == 'OPTIONS':
