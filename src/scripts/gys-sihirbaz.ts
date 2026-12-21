@@ -64,7 +64,7 @@ export function sihirbazKur(a: SihirbazAyar) {
       const kota = n.soruKotasi ? `Sınavda ${n.soruKotasi} soru · ` : '';
       return `<li><span>${esc(n.ad)}</span><small>${kota}${icerik(n)}</small>${n.kapsamKaynakUrl ? kaynak(n) : ''}${detay}</li>`;
     };
-    const durum = !soruSayisi(d) ? 'Şimdilik yalnızca konu listesini inceleyebilirsiniz.'
+    const durum = !soruSayisi(d) ? (d.id === 'mtsk-esina' ? '657 soru paketi incelemede. MEB denemesini yeni sekmede açabilirsiniz.' : 'Şimdilik yalnızca konu listesini inceleyebilirsiniz.')
       : d.sadeceCalisma || a.tamDeneme?.(d) === false ? 'Konu çalışması yapılabilir. Tam deneme henüz hazır değil.' : '';
     return `<details open class="gys-kapsam-onizle" data-sh-konular>
       <summary>Sınav konuları (${tumu.filter((x) => !x.cocuklar?.length).length})</summary>
@@ -135,6 +135,7 @@ export function sihirbazKur(a: SihirbazAyar) {
         : '';
 
     const son = secili && (yaprak || tamamiSecili);
+    const mebDeneme = son && secili.id === 'mtsk-esina' && !soruSayisi(secili);
     const baslik = son ? 'Seçiminizi inceleyin' : etiket + ' seçin';
     const ipucu = ilk ? 'Kurumunuzu seçin veya doğrudan sınav, unvan ya da konu arayın.' : '';
     const gorsel = !ilk && kurum && logo(kurum.id);
@@ -156,16 +157,15 @@ export function sihirbazKur(a: SihirbazAyar) {
           `<button type="button" class="gys-secenek" data-sh-git="${esc(x.d.id)}"><span><strong>${esc(sadeAd(x.d.ad))}</strong><small>${esc(x.yolMetni)}${secilebilirCocuklar(x.d).length ? '' : ' · '+icerik(x.d)}</small></span><span aria-hidden="true">›</span></button>`
         ).join('') : !gorunen.length ? '<p class="gys-ipucu" role="status">Eşleşme bulunamadı. Daha kısa bir ad deneyin.</p>' : ''}
       </div>` }
-      ${ilk ? '' : `<div class="gys-sihirbaz__alt">
+      ${ilk ? '' : `<div class="gys-sihirbaz__alt" ${son ? 'data-sh-son' : ''}>
         <button type="button" class="btn btn--quiet" data-sh-onceki>Geri</button>
         <button type="button" class="gys-metin-btn" data-sh-sifirla>Kurum değiştir</button>
-        ${son ? (soruSayisi(secili)
+        ${mebDeneme ? '<a class="btn" href="https://esinavdeneme.meb.gov.tr/" target="_blank" rel="noopener noreferrer">MEB denemesini aç ↗</a>' : son ? (soruSayisi(secili)
           ? `<button type="button" class="btn" data-sh-devam>Seçimi tamamla</button>`
-          : `<button type="button" data-sh-devam hidden disabled></button><button type="button" class="btn" data-sh-kapat>Tamam, kapat</button>`) : ''}
+          : `<button type="button" class="btn" data-sh-kapat>Tamam, kapat</button>`) : ''}
       </div>
-      ${son && !soruSayisi(secili) ? `<p class="gys-ipucu" role="status">Bu sınavın soruları henüz eklenmedi. Konuları ve resmî kaynağı yukarıda inceleyebilirsiniz.</p>` : ''}
-      <div hidden>
-      </div>`}`;
+      ${son && !mebDeneme && !soruSayisi(secili) ? `<p class="gys-ipucu" role="status">Bu sınavın soruları henüz eklenmedi. Konuları ve resmî kaynağı yukarıda inceleyebilirsiniz.</p>` : ''}
+      `}`;
 
     const ara = ic.querySelector<HTMLInputElement>('[data-sh-ara]');
     if (!ara) return;
@@ -180,7 +180,7 @@ export function sihirbazKur(a: SihirbazAyar) {
   }
 
   function sec(id: string) {
-    if (ic.querySelector('[data-sh-devam]') && id === yol[adim]) {
+    if (ic.querySelector('[data-sh-son]') && id === yol[adim]) {
       yol = yol.slice(0, adim);
       adimiAc();
       return;
@@ -222,7 +222,7 @@ export function sihirbazKur(a: SihirbazAyar) {
       sorgu = '';
       adimiAc();
     } else if (t.dataset.shGeri !== undefined || t.hasAttribute('data-sh-onceki')) {
-      const son = !!ic.querySelector('[data-sh-devam]');
+      const son = !!ic.querySelector('[data-sh-son]');
       adim = t.dataset.shGeri !== undefined ? Number(t.dataset.shGeri) : Math.max(0, adim - (son ? 0 : 1));
       yol = yol.slice(0,adim);
       sorgu = '';

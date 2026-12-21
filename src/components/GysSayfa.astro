@@ -9,6 +9,7 @@ import GysSoruHazirlamaRehberi from './GysSoruHazirlamaRehberi.astro';
 import mufredat from '../data/gys-mufredat.json';
 import agac from '../data/gys-agac.json';
 import konular from '../data/gys-konular.json';
+import GysTakvim from './GysTakvim.astro';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import resmiKitapciklar from '../data/gys-resmi-kitapciklar.json';
 import GysBaslik from './GysBaslik.astro';
@@ -83,7 +84,7 @@ const sayfa: Record<string, { title: string; description: string; h1: string; al
   },
   takvim: {
     title: 'GYS İlanları, Sınav Takvimi ve Resmî Mevzuat Listesi | 657.com.tr | GYS',
-    description: 'Adalet Bakanlığı, CTE ve ÖSYM görevde yükselme sınav ilanları, ekleri, sınav takvimi ve mevzuat.gov.tr bağlantıları.',
+    description: 'Kamu kurumlarının yaklaşan ve geçmiş sınav tarihlerini, ilanlarını ve sonuçlarını kuruma göre inceleyin. Resmî kaynaklar ve ilgili mevzuat.',
     h1: 'İlanlar ve mevzuat',
     alt: 'Resmî duyurular, sınav takvimi ve çalışılacak mevzuatın resmî bağlantıları.',
   },
@@ -499,6 +500,7 @@ const jsonLd = [
     <div class="gys-panel gys-panel--yigin" id="gys-takvim" data-gys-panel="takvim" hidden={baslangic !== 'takvim'}>
       <script id="gys-mevzuat-veri" type="application/json" set:html={JSON.stringify(ilanlarMevzuat)}></script>
       <GysBaslik bolum="k" aktif="/ilanlar/">{baslangic === 'takvim' ? <h1>{sayfa.takvim.h1}</h1> : <h2 class="gys-gorunum-baslik">{sayfa.takvim.h1}</h2>}<p>{sayfa.takvim.alt}</p></GysBaslik>
+      <GysTakvim />
       <section class="gys-kutu">
         <div class="gys-kutu__bas"><h2>Resmî sınav ilanları</h2></div>
         <div class="gys-izgara">

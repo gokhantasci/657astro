@@ -1,0 +1,125 @@
+---
+import agac from '../data/gys-agac.json';
+import diger from '../data/gys-diger-kurumlar.json';
+import kayit from '../data/gys-sinav-kayitlari.json';
+import { ilanlar } from '../data/gys-ilanlar-mevzuat.json';
+import { kurumAgaci } from '../scripts/gys-kurum';
+import type { GysAgacDugum } from '../lib/gys-motor';
+
+const kurumlar = kurumAgaci(agac.kok as GysAgacDugum).cocuklar!;
+const osym = 'https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR';
+const adalet = 'kurum-adalet', meb = 'kurum-meb';
+const satirlar: {kurum:string; ad:string; tur:string; gun:string; url:string; saat:string; son:string}[] = [];
+function ekle(kurum:string, ad:string, tur:string, gun:string, url:string, saat='', son='') {
+  if (!kurumlar.some(k=>k.id===kurum)) throw new Error('Takvimde kurum bulunamadı: '+kurum);
+  satirlar.push({kurum,ad,tur,gun,url,saat,son});
+}
+const rehber = (id:string) => diger.find(d=>d.id===id)!;
+function tara(kurum:string,d:GysAgacDugum) {
+  const url = d.kapsamKaynakUrl || (d.id==='afad-gys' ? rehber('afad-2025').kaynaklar[0].url : '');
+  if (d.sinavTarihi) ekle(kurum,d.ad,'Sınav',d.sinavTarihi,url || (['meb-ekys-2027','kaymakamlik-2027'].includes(d.id)?osym:''),d.sinavSaati);
+  for (const gun of d.sinavTakvimi || []) if (gun!==d.sinavTarihi) ekle(kurum,d.ad,'Sınav',gun,osym);
+  for (const alt of d.cocuklar || []) tara(kurum,alt);
+}
+for (const k of kurumlar) tara(k.id,k);
+for (const x of ilanlar) {
+  if (/^\d{2}\.\d{2}\.\d{4}$/.test(x.tarih)) ekle(x.id.startsWith('meb-') ? meb : adalet,x.baslik,'İlan',x.tarih.split('.').reverse().join('-'),x.resmiUrl);
+  if (x.id==='pgm-meb-gecmis-arsiv') for (const ek of x.ekler) {
+    for (const [tarih] of ek.ad.matchAll(/\d{2}\.\d{2}\.\d{4}/g)) {
+      const itiraz = ek.ad.includes('İtiraz');
+      ekle(adalet,itiraz ? ek.ad.slice(11) : 'PGM · Görevde yükselme ve unvan değişikliği',itiraz?'Sonuç':'Sınav',tarih.split('.').reverse().join('-'),ek.url);
+    }
+  }
+}
+const bag:Record<string,string>={sgk:'sgk',iidb:adalet,osym:adalet,cte:adalet,gsb:'gsb',meb,icisleri:'icisleri-bakanligi'};
+for (const x of kayit.sinavlar) {
+  if (!x.ilanTarihi) continue;
+  const url=kayit.kaynaklar.find(k=>k.id===x.kaynakIds[0])?.url || '';
+  const ad=x.ad+(x.kurum==='sgk'?' · '+(x.unvan==='sef'?'Şef':'Memur'):'');
+  ekle(bag[x.kurum],ad,'İlan',x.ilanTarihi,url);
+}
+for (const x of kayit.icraArsivi) {
+  if(x.sinavTarihi<'2024-12-08') ekle(adalet,'ÖSYM · İcra müdürü ve müdür yardımcısı seçme sınavı','Sınav',x.sinavTarihi,x.kitapcik);
+}
+// Rehberlerde serbest metinle tutulan sınav aralıkları. İlan gününden sınav tarihi türetilmez.
+const donemler = [
+  ['icisleri-bakanligi','icisleri-2026','2026-11-28','','Yazılı'],
+  ['gsb','gsb-2026','2026-04-26','','Yazılı'],
+  ['gsb','gsb-2026','2026-12-01','2026-12-11','Sözlü'],
+  ['kurum-gazi-uni-gys-uds','gazi-uni-2026','2026-09-20','','Yazılı'],
+  ['kurum-gazi-uni-gys-uds','gazi-uni-2026','2026-12-15','','Sonuç'],
+  ['kurum-uludag-uni-gys-uds','uludag-uni-2026','2026-10-10','','Yazılı'],
+  ['kurum-uludag-uni-gys-uds','uludag-uni-2026','2026-12-15','2026-12-16','Sözlü'],
+  [adalet,'hakim-savci-yardimciligi','2025-12-20','2025-12-21','Yazılı'],
+];
+for (const [kurum,id,gun,son,tur] of donemler) {
+  const r=rehber(id);
+  ekle(kurum,r.baslik,tur,gun,r.kaynaklar[0].url,'',son);
+}
+ekle(meb,'Taşra teşkilatı şube müdürlüğü · Ankara','Sözlü','2026-12-22',ilanlar.find(x=>x.id==='meb-2026-tasra-sube-sozlu')!.resmiUrl,'','2026-12-28');
+const fmt = new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Istanbul'});
+const tarih = (gun:string)=>fmt.format(new Date(gun));
+const bugun = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+satirlar.sort((a,b)=>((a.son||a.gun)<bugun ? 1 : 0)-((b.son||b.gun)<bugun ? 1 : 0) || ((a.son||a.gun)<bugun?-1:1)*a.gun.localeCompare(b.gun));
+---
+<section class="gys-kutu takvim" aria-labelledby="tk-ad" data-takvim>
+  <header><h2 id="tk-ad">Sınav ve ilan takvimi</h2><span>{kurumlar.length} kurum · TSİ</span></header>
+  <div class="filtre">
+    <label>Kurum<select data-kurum><option value="">Tüm kurumlar</option>{kurumlar.map(k=><option value={k.id}>{k.ad}</option>)}</select></label>
+    <label>Dönem<select data-zaman><option value="">Tüm tarihler</option><option value="aktif">Bugün ve sonrası</option><option value="eski">Geçmiş</option></select></label>
+    <label>Tür<select data-tur><option value="">Tüm kayıtlar</option><option>Sınav</option><option>İlan</option><option>Sonuç</option></select></label>
+  </div>
+  <p class="bilgi" role="status" data-adet>{satirlar.length} kayıt</p>
+  <ol>
+    {satirlar.map(x=><li data-yer={x.kurum} data-son={x.son||x.gun} data-tipi={['Yazılı','Sözlü'].includes(x.tur)?'Sınav':x.tur}>
+      <div class="zaman"><time datetime={x.gun}>{tarih(x.gun)}</time>{x.son && <> – <time datetime={x.son}>{tarih(x.son)}</time></>}{x.saat && ' · '+x.saat}<small>{x.tur} · <span data-durum>{(x.son||x.gun)<bugun?'Geçmiş':x.gun<=bugun?'Bugün':'Yaklaşan'}</span></small></div>
+      <div><strong>{kurumlar.find(k=>k.id===x.kurum)!.ad}</strong><div>{x.ad}</div></div>
+      {x.url && <a href={x.url} rel="noopener noreferrer" target="_blank" aria-label={x.ad+' için resmî kaynak'}>Kaynak ↗</a>}
+    </li>)}
+  </ol>
+  <button class="btn btn--quiet" type="button" data-fazla hidden>Daha fazla göster</button>
+  <p class="bilgi">Tarihi belirlenmemiş ve kişiye özel randevuyla yapılan sınavlar listelenmez. Tarih değişikliklerinde kurumun duyurusu esas alınır.</p>
+</section>
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-takvim]');
+  if (panel) {
+    const satirlar = [...panel.querySelectorAll<HTMLElement>('li[data-yer]')];
+    const fazla = panel.querySelector<HTMLButtonElement>('[data-fazla]')!;
+    let limit = 12;
+    function filtrele() {
+      const bugun = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+      const secim=(ad:string)=>panel!.querySelector<HTMLSelectElement>('[data-'+ad+']')!.value;
+      const yer=secim('kurum'), donem=secim('zaman'), tur=secim('tur');
+      let n=0;
+      const tarih=(el:HTMLElement)=>el.querySelector('time')!.dateTime;
+      const eski=(el:HTMLElement)=>el.dataset.son! < bugun;
+      satirlar.sort((a,b)=>Number(eski(a))-Number(eski(b)) || (eski(a)?-1:1)*tarih(a).localeCompare(tarih(b)));
+      for(const el of satirlar) {
+        el.querySelector('[data-durum]')!.textContent=eski(el)?'Geçmiş':tarih(el)<=bugun?'Bugün':'Yaklaşan';
+        el.hidden=!!((yer && el.dataset.yer!==yer) || (donem && eski(el)!==(donem==='eski')) || (tur && el.dataset.tipi!==tur)) || ++n>limit;
+      }
+      panel!.querySelector('ol')!.append(...satirlar);
+      panel!.querySelector('[data-adet]')!.textContent=n ? Math.min(n,limit)+' / '+n+' kayıt' : 'Seçiminize uygun tarih bulunamadı.';
+      fazla.hidden=n<=limit;
+    }
+    panel.addEventListener('change',()=>{limit=12;filtrele()});
+    fazla.addEventListener('click',()=>{limit+=12;filtrele()});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden) filtrele()});
+    filtrele();
+  }
+</script>
+<style>
+.takvim{padding:clamp(14px,2vw,24px);min-width:0}
+header,.filtre{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+h2{margin:0;font-size:1.18rem}
+header span,.bilgi,small{font-size:.86rem;color:var(--soluk);display:block}
+.filtre{margin-top:16px}
+label{flex:1 1 150px;min-width:0;font-size:.875rem;font-weight:600}
+label:first-child{flex-grow:2;flex-basis:240px}
+select{display:block;width:100%;font:inherit;font-size:1rem;color:inherit;background:var(--kagit);border:1px solid var(--cz);border-radius:8px;padding:8px;min-height:44px;margin-top:5px}
+ol{padding:0;list-style:none}
+li:not([hidden]){display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--cz);font-size:.95rem;overflow-wrap:anywhere}
+.zaman,a{font-weight:600;color:var(--r)}
+a{padding:10px 0}
+@media(max-width:700px){li:not([hidden]){grid-template-columns:1fr;gap:4px}small{display:inline;margin-left:8px}a{justify-self:start}}
+</style>
