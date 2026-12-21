@@ -17,6 +17,7 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
   <div class="band">
     <div class="container mast">
       <a class="wordmark" href="/" aria-label="657.com.tr ana sayfa"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
+      <picture class="mast-bayrak-kap"><source srcset="/bayrak.webp" type="image/webp"/><img class="mast-bayrak" src="/bayrak.png" width="200" height="98" alt="Atatürk ve Türk bayrağı" decoding="async" loading="lazy"/></picture>
       <nav aria-label="Sosyal medya">
         <a href="https://www.instagram.com/657comtr/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#d63378" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".5"/></svg>Instagram</a>
         <a href="https://www.youtube.com/@657Mulakat" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="0" y="4" width="24" height="16" rx="5" fill="#ed1631"/><path d="M10 8l6 4-6 4z" fill="white"/></svg>YouTube</a>
@@ -39,7 +40,9 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
   .container { max-width:var(--container); margin-inline:auto; padding-inline:var(--gutter); }
   .band { background:color-mix(in srgb,var(--color-rule) 48%,var(--color-paper-2)); }
   .mast,.mast nav,.mast nav a,.links { display:flex; align-items:center; gap:var(--space-lg); flex-wrap:wrap; }
-  .mast { justify-content:space-between; padding-block:15px; }
+  .mast { justify-content:space-between; padding-block:12px; gap:var(--space-lg); }
+  .mast-bayrak-kap { display:contents; }
+  .mast-bayrak { display:block; width:auto; height:42px; flex:none; }
   .mast nav a { gap:7px; font-weight:600; }
   svg { width:20px; height:20px; }
   .groups { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-block:28px; }
@@ -54,5 +57,5 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
   button { font:inherit; cursor:pointer; padding:0; border:0; background:none; }
   .credit { text-align:center; margin:0; padding:21px 16px; color:var(--color-muted); font-size:var(--text-xs); }
   @media(max-width:980px){.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}.groups a,.groups h3{white-space:normal;}}
-  @media(max-width:600px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.mast,.mast nav{gap:12px}.mast nav{font-size:var(--text-xs)}.groups a{padding-block:3px}}
+  @media(max-width:600px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.mast,.mast nav{gap:12px}.mast nav{font-size:var(--text-xs)}.mast-bayrak{height:30px}.groups a{padding-block:3px}}
 </style>

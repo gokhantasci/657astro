@@ -3,26 +3,29 @@
 body{background:radial-gradient(960px 420px at 50% -140px,color-mix(in srgb,var(--color-accent) 7%,transparent),transparent 72%),var(--color-paper);background-attachment:scroll;}
 h1,h2,h3{font-style:normal;line-height:1.2;overflow-wrap:anywhere;}
 .cell-cursor{display:none;}
-.bar{background:color-mix(in srgb,var(--color-paper-2) 78%,transparent);color:var(--color-ink);border-bottom:1px solid color-mix(in srgb,var(--color-rule) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);}
-.bar__inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.bar .wordmark{color:var(--color-ink);font-weight:700;flex:none;}
-.bar .wordmark__rest{color:var(--color-muted);font-weight:500;}
-.bar .wordmark__mark{background:linear-gradient(145deg,#d81b38,var(--color-accent));color:#ffffff;border-radius:9px;box-shadow:0 4px 12px color-mix(in srgb,var(--color-accent) 28%,transparent);}
+.bar{background:var(--color-accent);color:#ffffff;border-top:3px solid var(--color-accent-strong);border-bottom:1px solid color-mix(in srgb,#000000 18%,var(--color-accent-strong));backdrop-filter:none;-webkit-backdrop-filter:none;}
+:root[data-theme="dark"] .bar{background:#5c1221;border-top-color:#8e1b30;border-bottom-color:#420c17;}
+.bar__inner{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.bar .wordmark{color:#ffffff;font-weight:700;flex:none;}
+.bar .wordmark__rest{color:rgba(255,255,255,0.92);font-weight:500;}
+.bar .wordmark__mark{background:#ffffff;color:#8e1b30;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.16);}
+:root[data-theme="dark"] .bar .wordmark__mark{background:#f5f5f5;color:#701425;}
 .bar__nav{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 auto;}
-.bar__nav a{color:var(--color-ink-2);font-size:14px;font-weight:500;padding:7px 12px;border-radius:7px;white-space:nowrap;}
-.bar__nav a:hover,.bar__nav a[aria-current="page"]{color:var(--color-ink);background:var(--color-paper-3);box-shadow:none;border-radius:7px;}
+.bar__inner:has(> .pill) .bar__nav{margin:0;}
+.bar .pill{flex:1 1 auto;min-width:140px;max-width:none;height:36px;min-height:36px;justify-content:flex-start;}
+.bar .pill span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.bar__nav a{color:rgba(255,255,255,0.92);font-size:14px;font-weight:500;padding:7px 12px;border-radius:7px;white-space:nowrap;}
+.bar__nav a:hover{color:#ffffff;background:rgba(255,255,255,0.16);box-shadow:none;border-radius:7px;}
+.bar__nav a[aria-current="page"]{color:#ffffff;background:rgba(255,255,255,0.2);box-shadow:inset 0 -2px 0 #ffffff;border-radius:7px;}
 .bar__actions{display:flex;align-items:center;gap:10px;flex:none;}
-.bar :is(.pill,.tema,.menu summary){background:color-mix(in srgb,var(--color-paper-2) 85%,transparent);color:var(--color-ink-2);border-color:var(--color-rule);box-shadow:none;}
-.bar .tema{height:36px;width:auto;min-width:36px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;border-radius:8px;font-size:13px;font-weight:500;}
-.bar .tema::after{content:"Koyu";}
-:root[data-theme="dark"] .bar .tema::after{content:"Soluk";}
-:root[data-theme="desaturate"] .bar .tema::after{content:"Açık";}
-.bar :is(.pill,.tema,.menu summary):hover{background:var(--color-paper-3);color:var(--color-ink);}
-.bar kbd{background:var(--color-paper-3);color:var(--color-muted);border-color:var(--color-rule);}
+.bar :is(.pill,.tema,.menu summary){background:rgba(255,255,255,0.14);color:#ffffff;border-color:rgba(255,255,255,0.28);box-shadow:none;}
+.bar .tema{width:36px;height:36px;min-width:36px;padding:0;display:grid;place-items:center;border-radius:8px;}
+.bar :is(.pill,.tema,.menu summary):hover{background:rgba(255,255,255,0.24);color:#ffffff;border-color:rgba(255,255,255,0.4);}
+.bar kbd{background:rgba(255,255,255,0.18);color:#ffffff;border-color:rgba(255,255,255,0.3);}
 .bar__bayrak{max-height:30px;height:30px;border:0;border-radius:0;box-shadow:none;}
 /* <picture> sarmalayıcı esnek öğe olmasın; img gizlenince fazladan boşluk bırakmaz. */
 .bar__bayrak-kap{display:contents;}
-.bar :focus-visible{outline-color:var(--color-focus);}
+.bar :focus-visible{outline-color:#ffffff;}
 .menu__panel{border:1px solid var(--color-rule);}
 .menu__panel a{color:var(--color-ink);}
 .menu__panel a[aria-current=page]{background:var(--color-accent-soft);color:var(--color-accent-text);}

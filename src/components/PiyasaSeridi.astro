@@ -137,6 +137,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
           <span class="cs-etiket">Deprem</span>
           <strong class="cs-deprem-mag num" data-cs-dep-mag>{sonDeprem.buyukluk.toFixed(1).replace('.', ',')}</strong>
           <span class="cs-deprem-yer" data-cs-dep-yer>{sonDeprem.il || sonDeprem.yer}</span>
+          <span class="cs-dep-zaman num" data-cs-dep-zaman hidden></span>
           <span class="cs-dep-sayac num" data-cs-dep-sayac>1/{depremRotasyon.length}</span>
         </a>
       )}
@@ -277,11 +278,15 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
   .cs-yakit-oge small { font-size: 11.5px; font-weight: 600; color: var(--color-muted); }
   .cs-yakit-oge span { font-weight: 600; color: var(--color-ink); }
 
-  /* Sabit genişlik: son 10 deprem dönerken namaz saati asla oynamaz */
+  /* Sabit genişlik: son 10 deprem ve saat etiketi dönerken namaz saati asla oynamaz */
   .cs-deprem {
+    width: 258px;
+    min-width: 258px;
+    overflow: hidden;
+  }
+  .cs-deprem[data-zaman-yok="1"] {
     width: 186px;
     min-width: 186px;
-    overflow: hidden;
   }
   .cs-deprem[data-gecis="1"] { opacity: 0.35; }
   .cs-deprem-mag {
@@ -303,6 +308,13 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .cs-dep-zaman {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-muted);
+    flex: none;
+    white-space: nowrap;
   }
   .cs-dep-sayac { font-size: 10.5px; font-weight: 600; color: var(--color-muted); flex: none; }
 
@@ -379,6 +391,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     const depLink = root.querySelector<HTMLAnchorElement>('[data-cs-deprem]');
     const depMag = root.querySelector<HTMLElement>('[data-cs-dep-mag]');
     const depYer = root.querySelector<HTMLElement>('[data-cs-dep-yer]');
+    const depZaman = root.querySelector<HTMLElement>('[data-cs-dep-zaman]');
     const depSayac = root.querySelector<HTMLElement>('[data-cs-dep-sayac]');
     const nmzAd = root.querySelector<HTMLElement>('[data-cs-namaz-ad]');
     const nmzSaat = root.querySelector<HTMLElement>('[data-cs-namaz-saat]');
@@ -549,18 +562,37 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     let depDurdu = false;
     const cls = (m: number) => m >= 4 ? 'm4' : m >= 3 ? 'm3' : m >= 2 ? 'm2' : 'm1';
     const saatTsi = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    const trIsoTarih = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+    const ayniGunGoreli = (iso: string) => {
+      const ms = Date.parse(iso);
+      if (!Number.isFinite(ms)) return '';
+      if (trIsoTarih(iso) !== trIsoBugun()) return '';
+      const dk = Math.floor((Date.now() - ms) / 60000);
+      if (dk < 0) return '';
+      if (dk < 1) return 'az önce';
+      if (dk < 60) return `${dk} dk önce`;
+      return `${Math.floor(dk / 60)} saat önce`;
+    };
 
     const depremGoster = (idx: number, anim = false) => {
       if (!depLink || !depMag || !depYer || !depSayac || !depremler.length) return;
       depIdx = ((idx % depremler.length) + depremler.length) % depremler.length;
       const d = depremler[depIdx];
       const yaz = () => {
+        const goreli = ayniGunGoreli(d.tarih);
         depLink.href = `/deprem/?id=${encodeURIComponent(d.id)}`;
         depLink.className = `cs-oge cs-link cs-deprem cs-deprem--${cls(d.buyukluk)}`;
         depMag.textContent = d.buyukluk.toFixed(1).replace('.', ',');
         depYer.textContent = d.il || d.yer;
+        if (depZaman) {
+          depZaman.textContent = goreli;
+          depZaman.hidden = !goreli;
+        }
+        const herhangiBugun = depremler.some((x) => Boolean(ayniGunGoreli(x.tarih)));
+        if (herhangiBugun) delete depLink.dataset.zamanYok;
+        else depLink.dataset.zamanYok = '1';
         depSayac.textContent = `${depIdx + 1}/${depremler.length}`;
-        depLink.title = `(${depIdx + 1}/${depremler.length}) ${d.buyukluk.toFixed(1).replace('.', ',')} ${d.tip} · ${d.yer} · ${saatTsi(d.tarih)} TSİ`;
+        depLink.title = `(${depIdx + 1}/${depremler.length}) ${d.buyukluk.toFixed(1).replace('.', ',')} ${d.tip} · ${d.yer} · ${saatTsi(d.tarih)} TSİ${goreli ? ` (${goreli})` : ''}`;
         delete depLink.dataset.gecis;
       };
       if (anim && !motion.matches) {
