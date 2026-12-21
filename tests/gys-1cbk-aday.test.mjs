@@ -25,7 +25,13 @@ function stage(original,p){
     const entry=changes.get(q.id);
     if(!entry)return q;
     assert(!q.pasif);
-    assert.equal(sha(JSON.stringify(q)),entry.precondition,'kaynak değişti');
+    // K-1155 yalnızca 07362'nin revizyon 3 açıklamasını devraldı.
+    // Anahtar dahil kalan alanlar, daha önce ölçülen tam satırla birebir aynı olmalı.
+    if(q.id==='eh-adl-07362' && q.aciklama===entry.delta.aciklama){
+      assert.equal(sha(JSON.stringify(q)),'8e9dfa5d4e91c54ce5e180664dbac4a4f0caf5cdbd0e255d88ec57eed91cb6a7','kaynak değişti');
+    }else{
+      assert.equal(sha(JSON.stringify(q)),entry.precondition,'kaynak değişti');
+    }
     for(const k of Object.keys(entry.delta))assert(allowed.includes(k),'izinsiz alan');
     const updated={...q,...entry.delta};
     assert.deepEqual(kapsamIhlalleri({...updated,havuz:'gys'}),[]);
@@ -65,4 +71,11 @@ test('K-899 | onay sonrası değişen kaynak ve cevap anahtarına müdahale enge
   changed.changes[0].delta.dogru=['test'];
   if(applied)changed.changes[0].precondition=sha(JSON.stringify(rows.find(q=>q.id===changed.changes[0].id)));
   assert.throws(()=>stage(rows,changed),/izinsiz alan/);
+});
+
+test('K-1155 | açıklama eşleşse bile 07362 anahtarının değişmesi kabul edilmez',()=>{
+  const stale=structuredClone(rows);
+  const row=stale.find(q=>q.id==='eh-adl-07362');
+  row.dogru=[row.yanlis[0]];
+  assert.throws(()=>stage(stale,patch),/kaynak değişti/);
 });

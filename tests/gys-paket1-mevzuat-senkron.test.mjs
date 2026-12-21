@@ -41,6 +41,19 @@ test('fnd_06d79ea4 + fnd_026784fb: all 40 API passive/quarantined IDs and eh-adl
   }
 });
 
+test('K-1155: 07362 gerekçesi değişken şık harfine değil m.33/5 hükmüne bağlı', () => {
+  const id = 'eh-adl-07362';
+  const source = tumById.get(id);
+  const active = aktifById.get(id);
+  assert.equal(source.madde, '1-cbk m. 33/5');
+  assert.equal(source.dogru.length, 1);
+  assert.ok(source.mevzuatAlinti.includes(source.dogru[0]));
+  assert.equal(active.aciklama, source.aciklama);
+  assert.match(active.aciklama, /33\/5.*çalışma grupları oluşturabilir/);
+  assert.match(active.aciklama, /33\/3.*2023\/180.*iptal edilmiştir/);
+  assert.doesNotMatch(active.aciklama, /öncelikle|[A-E] seçeneği/i);
+});
+
 test('fnd_026784fb: 1CBK CK 183 explanation updates (07300, 07314) active and all 1cbk-adaletmerkez records remain passive', () => {
   const q7300 = aktifById.get('eh-adl-07300');
   const q7314 = aktifById.get('eh-adl-07314');
