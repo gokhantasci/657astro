@@ -56,7 +56,7 @@ export function sihirbazKur(a: SihirbazAyar) {
       return `<li><span>${esc(n.ad)}</span><small>${kota}${icerik(n)}</small>${detay}</li>`;
     };
     const durum = !soruSayisi(d) ? 'Şimdilik yalnızca konu listesini inceleyebilirsiniz.'
-      : a.tamDeneme?.(d) === false ? 'Konu çalışması yapılabilir. Tam deneme henüz hazır değil.' : '';
+      : d.sadeceCalisma || a.tamDeneme?.(d) === false ? 'Konu çalışması yapılabilir. Tam deneme henüz hazır değil.' : '';
     return `<details open class="gys-kapsam-onizle" data-sh-konular>
       <summary>Sınav konuları (${tumu.filter((x) => !x.cocuklar?.length).length})</summary>
       ${durum ? `<p class="gys-ipucu">${durum}</p>` : ''}
@@ -111,7 +111,7 @@ export function sihirbazKur(a: SihirbazAyar) {
     };
 
     const tamami =
-      adim > 0 && ust.tur === 'sinav' && secenekler.length > 1 && soruSayisi(ust) > 0 && !kelimeler.length
+      adim > 0 && ust.tur === 'sinav' && !ust.sadeceCalisma && secenekler.length > 1 && soruSayisi(ust) > 0 && !kelimeler.length
         ? `<button type="button" class="gys-secenek gys-secenek--tumu${tamamiSecili ? ' is-secili' : ''}" aria-pressed="${tamamiSecili}" data-sh-sec="${esc(ust.id)}" data-sh-tumu>
             <span><strong>${esc(sadeAd(ust.ad))}: tamamı</strong><small>Bu seviyedeki bütün soruları birlikte çalışın, ${soruSayisi(ust).toLocaleString('tr-TR')} benzersiz soru</small></span><span aria-hidden="true">${tamamiSecili ? '✓' : '›'}</span></button>`
         : '';

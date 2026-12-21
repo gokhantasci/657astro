@@ -113,25 +113,46 @@
     "sinavTarihi": "27 Mart 2027 · 10.00",
     "ozet": "DSİ Genel Müdürlüğü ve ANKUZEF iş birliğiyle düzenlenen 6 unvan ailesine yönelik kurum içi unvan değişikliği yazılı sınavı.",
     "ayrintilar": [
-      { "etiket": "Sınav yeri / uygulayıcı", "deger": "Ankara · ANKUZEF" },
-      { "etiket": "Kapsam", "deger": "6 unvan ailesi (kurum içi ÜDS; GYS veya dış alım değildir)" },
-      { "etiket": "Ön başvuru", "deger": "1–11 Aralık 2026 (tamamlandı)" },
-      { "etiket": "ANKUZEF kılavuzu", "deger": "16 Şubat 2027" },
-      { "etiket": "Kayıt ve ödeme", "deger": "22 Şubat – 5 Mart 2027 · 3.650 TL" },
-      { "etiket": "Yazılı sınav", "deger": "27 Mart 2027 · 10.00" }
+      {
+        "etiket": "Sınav yeri / uygulayıcı",
+        "deger": "Ankara · ANKUZEF"
+      },
+      {
+        "etiket": "Kapsam",
+        "deger": "6 unvan ailesi (kurum içi ÜDS; GYS veya dış alım değildir)"
+      },
+      {
+        "etiket": "Ön başvuru",
+        "deger": "1–11 Aralık 2026 (tamamlandı)"
+      },
+      {
+        "etiket": "ANKUZEF kılavuzu",
+        "deger": "16 Şubat 2027"
+      },
+      {
+        "etiket": "Kayıt ve ödeme",
+        "deger": "22 Şubat – 5 Mart 2027 · 3.650 TL"
+      },
+      {
+        "etiket": "Yazılı sınav",
+        "deger": "27 Mart 2027 · 10.00"
+      }
     ],
-    "not": "ANKUZEF kılavuzu yayımlandığında unvan bazlı konu dağılımları yeniden doğrulanacaktır. Teknik ve ortak alanlar için mevcut doğrulanmış konulara aşağıdan geçebilirsiniz.",
-    "ortakKonular": [
-      "uds-muhendislik-mimarlik",
-      "uds-matematik",
-      "uds-isg-6331",
-      "2709-anayasa",
-      "657-dmk",
-      "turkce-dil-bilgisi"
-    ],
+    "not": "DSİ ilanının 5.2 maddesinde yirmi ortak soru ve öğrenim düzeyine göre otuz soru yer alıyor. Ek-2 ve Ek-3 konu cetvelleri henüz doğrulanmadı.",
+    "ortakKonular": [],
     "kaynaklar": [
-      { "ad": "DSİ Resmî Duyurular", "url": "https://www.dsi.gov.tr/" },
-      { "ad": "Ankara Üniversitesi ANKUZEF / ASYM", "url": "https://asym.ankara.edu.tr/" }
+      {
+        "ad": "DSİ Resmî Duyurular",
+        "url": "https://www.dsi.gov.tr/"
+      },
+      {
+        "ad": "Ankara Üniversitesi ANKUZEF / ASYM",
+        "url": "https://asym.ankara.edu.tr/"
+      },
+      {
+        "ad": "DSİ unvan değişikliği sınav duyurusu",
+        "url": "https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/425/DosyaGaleri/10511/ilan_metni.pdf"
+      }
     ],
     "denetimRef": "fnd_4be0c94e2cea3d822211c0ba"
   },
@@ -279,6 +300,7 @@
     "not": "Yeni başvuru dönemi değildir; ÖSYM 2027 DGUY ve GUY sınavlarıyla karıştırılmamalıdır.",
     "ortakKonular": ["657-dmk"],
     "kaynaklar": [
+      {"ad": "Görevde yükselme sınav duyurusu", "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2025%2FGIB_Per_Gor_Yuk_Sin_Ilani03122025.pdf"},
       { "ad": "GİB Resmî Duyurular", "url": "https://www.gib.gov.tr/" }
     ],
     "denetimRef": "fnd_424911d48ed96d9f6ba8d33c"
@@ -291,24 +313,35 @@
     "durum": "Yazılı yapıldı / sonuç bekleniyor",
     "durumKod": "surecte",
     "sinavTarihi": "12 Aralık 2026 · 10.00 (Ankara)",
-    "ozet": "Merkez ve taşra 4/A kadroları için 47 GYS ve 16 ÜDS unvanını kapsayan kurum içi sınav.",
+    "ozet": "2026 kurum içi sınavında 47 görevde yükselme ve 16 unvan değişikliği kadrosu ilan edildi. Bu rakamlar kadro sayısıdır.",
     "ayrintilar": [
-      { "etiket": "Kadro", "deger": "47 GYS + 16 ÜDS (4/A merkez/taşra)" },
-      { "etiket": "Kayıt / yazılı", "deger": "16–23 Kasım kayıt · 12 Aralık 2026 10.00 yazılı ilanı" }
+      {
+        "etiket": "Kadro",
+        "deger": "47 GYS + 16 ÜDS (4/A merkez/taşra)"
+      },
+      {
+        "etiket": "Kayıt / yazılı",
+        "deger": "16–23 Kasım kayıt · 12 Aralık 2026 10.00 yazılı ilanı"
+      }
     ],
     "not": "Fiilî sonuç ve sözlü tarihi kamuya açık duyurularla doğrulanacaktır.",
     "ortakKonular": [
-      "2709-anayasa",
       "657-dmk",
-      "5018-kmykk",
-      "4734-4735-6245-mali",
-      "resmi-yazisma-yonetmeligi",
-      "etik-davranis-ilkeleri",
-      "turkce-dil-bilgisi",
-      "ataturk-inkilap-ulusal-guvenlik"
+      "turkce-dil-bilgisi"
     ],
     "kaynaklar": [
-      { "ad": "MPİ Resmî Sitesi", "url": "https://www.mpi.gov.tr/" }
+      {
+        "ad": "MPİ Resmî Sitesi",
+        "url": "https://www.mpi.gov.tr/"
+      },
+      {
+        "ad": "Kadro ilanı",
+        "url": "https://www.mpi.gov.tr/files/SınavDuyurusu.pdf"
+      },
+      {
+        "ad": "Ek-2 · Unvanlara göre konular",
+        "url": "https://www.mpi.gov.tr/files/Konubasliklari.pdf"
+      }
     ],
     "denetimRef": "fnd_21a0636b72beab98eb77dde6"
   },
@@ -326,17 +359,9 @@
       { "etiket": "Takvim", "deger": "17.02.2026 yazılı · 06–07.04 sözlü · 21.04.2026 sonuç" }
     ],
     "not": "Bu kayıt geçmiş dönem bilgisidir; 2027 için yeni bir ilan doğrulanmamıştır. Ortak mevzuat hazırlığına aşağıdan ulaşabilirsiniz.",
-    "ortakKonular": [
-      "2709-anayasa",
-      "657-dmk",
-      "5018-kmykk",
-      "4734-4735-6245-mali",
-      "4982-bilgi-edinme",
-      "3071-dilekce-hakki",
-      "resmi-yazisma-yonetmeligi",
-      "turkce-dil-bilgisi"
-    ],
+    "ortakKonular": ["2577-iyuk", "657-dmk", "etik-davranis-ilkeleri", "3071-dilekce-hakki", "4982-bilgi-edinme", "resmi-yazisma-yonetmeligi"],
     "kaynaklar": [
+      {"ad": "Görevde yükselme sınav duyurusu", "url": "https://ms.hmb.gov.tr/uploads/2025/11/Gorevde-Yukselme-Sinavi-Duyurusu-56ec95f67ec51eca.pdf"},
       { "ad": "Hazine ve Maliye Bakanlığı Resmî Sitesi", "url": "https://www.hmb.gov.tr/" }
     ],
     "denetimRef": "fnd_686448135864c4a3c967059b"
@@ -351,8 +376,14 @@
     "sinavTarihi": "2025 (mevzuat kesimi 16.09.2025)",
     "ozet": "Tamamlanmış 2025 kurum içi GYS dönemi için 80 soru / 120 dk (32 ortak + 48 alan) kapsam özeti.",
     "ayrintilar": [
-      { "etiket": "Sınav biçimi", "deger": "80 soru · 120 dakika · 32 ortak + 48 alan" },
-      { "etiket": "Mevzuat kesim tarihi", "deger": "16 Eylül 2025" }
+      {
+        "etiket": "Sınav biçimi",
+        "deger": "80 soru · 120 dakika · 32 ortak + 48 alan"
+      },
+      {
+        "etiket": "Mevzuat kesim tarihi",
+        "deger": "16 Eylül 2025"
+      }
     ],
     "not": "Yeni başvuru veya sınav duyurusu değildir; ortak mevzuat tekrarları için doğrulanmış konular aşağıdadır.",
     "ortakKonular": [
@@ -367,7 +398,14 @@
       "turkce-dil-bilgisi"
     ],
     "kaynaklar": [
-      { "ad": "Ticaret Bakanlığı Resmî Sitesi", "url": "https://ticaret.gov.tr/" }
+      {
+        "ad": "Ticaret Bakanlığı Resmî Sitesi",
+        "url": "https://ticaret.gov.tr/"
+      },
+      {
+        "ad": "Ticaret Bakanlığı 2025 ilanı ve ekleri",
+        "url": "https://personel.ticaret.gov.tr/duyurular/2025-yili-gorevde-yukselme-sinav-ilani-19-09-2025"
+      }
     ],
     "denetimRef": "fnd_0bbe2544940ad81407e57982"
   },
