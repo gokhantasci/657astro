@@ -1,0 +1,98 @@
+---
+interface Props { path: string }
+const { path } = Astro.props;
+const links = [
+  ['Kullanım koşulları', '/hizmet-sartlari-ve-kullanim-kosullari-2/', 'M6 3h12l3 3v15H3V3z M8 10h8 M8 14h8 M8 18h5'],
+  ['Gizlilik ve KVKK', '/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/', 'M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z M9.5 12.5l1.7 1.7 3.8-4'],
+  ['İçerik kaynakları', '/icerik-kaynaklari/', 'M4 5a2 2 0 0 1 2-2h6v18H6a2 2 0 0 1-2-2z M20 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z'],
+  ['Rakamlarla 657', '/rakamlarla-657/', 'M4 20h16 M7 16v-5 M12 16V6 M17 16v-8'],
+  ['Veri güncelleme', '/veri-guncelleme/', 'M4 12a8 8 0 0 1 13.7-5.7L20 8.5 M20 4v4.5h-4.5 M20 12a8 8 0 0 1-13.7 5.7L4 15.5 M4 20v-4.5h4.5'],
+  ['Kurucu profili', '/gokhan-tasci-profil/', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0'],
+  ['Terim ve soru öner', '/oneri/', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+  ['İletişim', '/iletisim/', 'M4 6h16v12H4z M4 7l8 6 8-6'],
+  ['Tüm sayfalar', '/tum-sayfalar/', 'M4 6h16 M4 12h16 M4 18h16'],
+] as const;
+---
+<details class="kurumsal-menu" open>
+  <summary>Site işleyişi <span>({links.length})</span></summary>
+  <nav aria-label="Site işlevi ve kurumsal sayfalar">
+    {links.map(([name, href, icon]) => (
+      <a href={href} aria-current={path === href ? 'page' : undefined}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d={icon}/></svg>
+        <span>{name}</span>
+      </a>
+    ))}
+  </nav>
+</details>
+
+<style>
+  details.kurumsal-menu {
+    align-self: start;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    border-radius: 12px;
+    padding: 6px;
+    min-width: 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-ink-2);
+    padding: 10px 10px 8px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  nav {
+    display: grid;
+    gap: 2px;
+  }
+  a {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding: 10px 9px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--color-ink);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  a svg { flex: none; opacity: 0.85; }
+  a:hover, a[aria-current="page"] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
+  a[aria-current="page"] {
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+  :global(.kurumsal-duzen) {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  :global(.kurumsal-duzen > *) { min-width: 0; }
+  @media (min-width: 960px) {
+    summary { text-transform: uppercase; font-size: 12px; letter-spacing: 0.04em; }
+    summary span { display: none; }
+  }
+  @media (min-width: 960px) and (min-height: 620px) {
+    details.kurumsal-menu { position: sticky; top: 88px; }
+  }
+  @media (max-width: 959px) {
+    :global(.kurumsal-duzen) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    details.kurumsal-menu { width: 100%; padding: 2px 6px 6px; }
+    nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+  }
+</style>
+
+<script>
+  const mq = matchMedia('(min-width:960px)');
+  const menu = document.querySelector<HTMLDetailsElement>('.kurumsal-menu');
+  if (menu) {
+    menu.open = mq.matches;
+    mq.addEventListener('change', () => { menu.open = mq.matches; });
+  }
+</script>

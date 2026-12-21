@@ -304,7 +304,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
   .cs-deprem-yer {
     color: var(--color-ink);
     font-weight: 500;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -316,7 +316,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     flex: none;
     white-space: nowrap;
   }
-  .cs-dep-sayac { font-size: 10.5px; font-weight: 600; color: var(--color-muted); flex: none; }
+  .cs-dep-sayac { font-size: 10.5px; font-weight: 600; color: var(--color-muted); flex: none; margin-left: auto; }
 
   .cs-namaz { flex: none; gap: 5px; }
   .cs-namaz-saat { font-weight: 700; color: var(--color-ink); }
@@ -562,13 +562,11 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     let depDurdu = false;
     const cls = (m: number) => m >= 4 ? 'm4' : m >= 3 ? 'm3' : m >= 2 ? 'm2' : 'm1';
     const saatTsi = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
-    const trIsoTarih = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
     const ayniGunGoreli = (iso: string) => {
       const ms = Date.parse(iso);
       if (!Number.isFinite(ms)) return '';
-      if (trIsoTarih(iso) !== trIsoBugun()) return '';
       const dk = Math.floor((Date.now() - ms) / 60000);
-      if (dk < 0) return '';
+      if (dk < 0 || dk >= 1440) return '';
       if (dk < 1) return 'az önce';
       if (dk < 60) return `${dk} dk önce`;
       return `${Math.floor(dk / 60)} saat önce`;

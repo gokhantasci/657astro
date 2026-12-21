@@ -104,11 +104,12 @@ const ana = [
   { href: '/yazilar/', label: 'Yazılar' },
   { href: '/kurum-haberleri/', label: 'Duyurular' },
   { href: '/deprem/', label: 'Deprem' },
+  { href: '/kamu-misafirhaneleri/', label: 'Misafirhaneler' },
   { href: '/dosyalar/', label: 'Dosyalar' },
   { href: '/asistan/', label: 'Asistan' },
 ];
 const aktifAlan=araclar.find(a=>a.path===path)?.category;
-const aktifMenu=(href:string)=>href===path||(href==='/deprem/'&&(path.startsWith('/deprem/')||path.startsWith('/namaz-vakitleri/')||path.startsWith('/hava-durumu/')))||(href==='/dosyalar/'&&path.startsWith('/dosyalar/'))||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/mevzuat/'&&path.startsWith('/mevzuat/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
+const aktifMenu=(href:string)=>href===path||(href==='/kamu-misafirhaneleri/'&&path.startsWith('/kamu-misafirhaneleri/'))||(href==='/deprem/'&&(path.startsWith('/deprem/')||path.startsWith('/namaz-vakitleri/')||path.startsWith('/hava-durumu/')))||(href==='/dosyalar/'&&path.startsWith('/dosyalar/'))||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/mevzuat/'&&path.startsWith('/mevzuat/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
 // WordPress adresleri korunur.
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#kurulus`, name: ayarlar.site.name, url: `${site}/`, logo: `${site}/logo.png`, description: ayarlar.site.aciklama, email: ayarlar.site.eposta,
@@ -195,7 +196,7 @@ const ld = [
   {ld.map(item => <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g,'\\u003c')}/>)}
   <script is:inline>
    document.documentElement.classList.add('js');
-   try { const t = localStorage.getItem('657:tema'); if (t === 'dark' || t === 'light' || t === 'desaturate') document.documentElement.dataset.theme = t; } catch {}
+   try { const t = localStorage.getItem('657:tema'); document.documentElement.dataset.theme = (t === 'dark' || t === 'light' || t === 'desaturate') ? t : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
   </script>
  </head>
  <body>

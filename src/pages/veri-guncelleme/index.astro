@@ -1,21 +1,253 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import KurumsalMenu from '../../components/KurumsalMenu.astro';
 import VeriKontrolListesi from '../../components/VeriKontrolListesi.astro';
-const repo='https://github.com/gokhantasci/657astro/edit/main/';
-const files=[
- ['Açıklanan aylık TÜFE ve resmî endeks','src/data/enflasyon.json','Ayın degisim ve endeks değerlerini, kaynak URL’sini ve kayıt tarihini girin. Endeks, TÜİK genel endeks tablosundaki resmî değerdir.'],
- ['Ortak aylık enflasyon beklentileri','src/data/enflasyon-beklentileri.json','Yalnız henüz açıklanmayan aylar için degisim değerlerini doldurun; kaynak ve tarihi ekleyin. null beklenti girilmediğini gösterir. Maaş araçları bunu senaryo olarak kullanır.'],
- ['Maaş katsayıları ve ortak göstergeler','src/data/ayarlar.json','Yeni dönem için başlangıç/bitiş, aylık, taban aylık ve yan ödeme katsayılarını resmî genelgeyle ekleyin. Önceki dönemleri silmeyin.'],
- ['AAÜT ve yargı harçları','src/data/hukuk-tarifeleri.json','Yeni tarifeyi başlangıç tarihiyle ekleyin, öncekinin bitişini bir önceki gün yapın. Harç ve vekâlet tarifesi tarihleri birbirinden bağımsızdır.'],
- ['CMK görevlendirme ücretleri','src/data/cmk-tarifeleri.json','Resmî yıl tarifesini kaynak URL’siyle ekleyin. Eski yıllar arşivde kalır.'],
- ['Adli teşkilat ana kaydı','src/data/adli-teskilat.json','All Import biçimindeki ana JSON’u yenileyin. Tarihli HSK düzeltmeleri ayrıca uygulanır.'],
- ['HSK kararları / alan değişiklikleri','src/data/adli-teskilat-degisiklikleri.json','Kararın kapsamını ve yürürlük tarihini doğrulayarak mahal veya il bazında değişen alanları girin. Özel mahkeme çevreleri adli-ozel-cevreler.json dosyasındadır.'],
- ['Anasayfa bağlantıları ve dört duyuru','src/data/anasayfa.json','Bağlantı, başlık ve açıklamaları değiştirin.'],
- ['Kutlama ve anma mesajları','src/data/ozel-gun-mesajlari.json','Millî ve özel günlerin mesajlarını, bayram/kandil şablonlarını düzenleyin.']
-];
+import { ayarlar } from '../../lib/settings';
+import vergi from '../../data/vergi.json';
+import enflasyon from '../../data/enflasyon.json';
+import kidem from '../../data/kidem-tavanlari.json';
+import mali from '../../data/mali-kurallar.json';
+import yolluk from '../../data/yolluk.json';
+
+const repo = 'https://github.com/gokhantasci/657astro/edit/main/';
+const sonDonem = [...ayarlar.donemler].sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
+const sonKidem = [...kidem.tavanlar].sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
+const sonTcmb = [...mali.faiz.tcmb].sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
+const sonTufe = [...enflasyon.aylar].filter((a) => typeof a.degisim === 'number').at(-1);
+const fmtTl = (n: number) => `${n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL`;
+
+const parametreler = [
+  ['Memur aylık katsayısı', sonDonem.memur_maas_aylik_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
+  ['Taban aylık katsayısı', sonDonem.taban_aylik_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
+  ['Yan ödeme katsayısı', sonDonem.yan_odeme_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
+  ['Kıdem tazminatı tavanı', fmtTl(sonKidem.tutar), `${sonKidem.baslangic} – ${sonKidem.bitis}`, 'src/data/kidem-tavanlari.json', 'HMB 03.07.2026 Genelgesi', 'Güncel'],
+  ['Asgari ücret (brüt / net)', `${fmtTl(vergi.asgariBrut)} / ${fmtTl(sonDonem.asgari_ucret)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'Asgari Ücret Tespit Komisyonu', 'Güncel'],
+  ['Damga vergisi / istisnası', `binde ${String(vergi.damgaOrani).replace('.', ',')} · ${fmtTl(sonDonem.damga_vergisi_istisna)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'GİB / 488 s. DVK', 'Güncel'],
+  ['Ücret GV ilk dilim & tavan', `%${vergi.dilimler[0].oran} (${vergi.dilimler[0].sinir?.toLocaleString('tr-TR')} TL) → %${vergi.dilimler.at(-1)?.oran}`, `${vergi.yil}`, 'src/data/vergi.json', 'GİB / 193 s. GVK m.103', 'Güncel'],
+  ['Son resmî TÜFE (aylık)', sonTufe ? `%${String(sonTufe.degisim).replace('.', ',')} (endeks ${String(sonTufe.endeks).replace('.', ',')})` : '—', sonTufe ? `${sonTufe.ay}.${sonTufe.yil}` : '—', 'src/data/enflasyon.json', 'TÜİK (2025=100)', 'Güncel'],
+  ['TCMB reeskont / avans faizi', `%${String(sonTcmb.reeskont).replace('.', ',')} / %${String(sonTcmb.avans).replace('.', ',')}`, `${sonTcmb.baslangic} itibarıyla`, 'src/data/mali-kurallar.json', 'TCMB Tebliği · 17.12.2026 RG 33463', 'Güncellendi'],
+  ['Yurtiçi gündelik (H cetveli)', `${fmtTl(yolluk.gundelikler[0].tutar)} – ${fmtTl(yolluk.gundelikler.at(-1)!.tutar)}`, `${yolluk.yil}`, 'src/data/yolluk.json', '2026 Bütçe Kanunu H Cetveli', 'Güncel'],
+] as const;
+
+const files = [
+  ['Açıklanan aylık TÜFE ve resmî endeks', 'src/data/enflasyon.json', 'Ayın degisim ve endeks değerlerini, kaynak URL’sini ve kayıt tarihini girin. Endeks, TÜİK genel endeks tablosundaki resmî değerdir.'],
+  ['Ortak aylık enflasyon beklentileri', 'src/data/enflasyon-beklentileri.json', 'Yalnız henüz açıklanmayan aylar için degisim değerlerini doldurun; kaynak ve tarihi ekleyin. null beklenti girilmediğini gösterir.'],
+  ['Maaş katsayıları ve ortak göstergeler', 'src/data/ayarlar.json', 'Yeni dönem için başlangıç/bitiş, aylık, taban aylık ve yan ödeme katsayılarını resmî genelgeyle ekleyin. Önceki dönemleri silmeyin.'],
+  ['Vergi dilimleri ve asgari brüt', 'src/data/vergi.json', 'Yıllık GİB gelir vergisi dilimleri, brüt asgari ücret ve damga vergisi oranını güncelleyin. Tüm bağlı hesaplayıcılar otomatik yenilenir.'],
+  ['Kıdem tazminatı tavanı', 'src/data/kidem-tavanlari.json', 'Her Ocak ve Temmuz HMB genelgesiyle yeni tavan satırını ekleyin; eski dönemleri silmeyin.'],
+  ['TCMB reeskont / avans & TTK faiz', 'src/data/mali-kurallar.json', 'Resmî Gazete tebliğ tarihli yeni faiz oranını tcmb listesine ekleyin ve veriSonu tarihini ilerletin.'],
+  ['AAÜT ve yargı harçları', 'src/data/hukuk-tarifeleri.json', 'Yeni tarifeyi başlangıç tarihiyle ekleyin, öncekinin bitişini bir önceki gün yapın.'],
+  ['CMK görevlendirme ücretleri', 'src/data/cmk-tarifeleri.json', 'Resmî yıl tarifesini kaynak URL’siyle ekleyin. Eski yıllar arşivde kalır.'],
+  ['Adli teşkilat ana kaydı', 'src/data/adli-teskilat.json', 'All Import biçimindeki ana JSON’u yenileyin. Tarihli HSK düzeltmeleri ayrıca uygulanır.'],
+  ['HSK kararları / alan değişiklikleri', 'src/data/adli-teskilat-degisiklikleri.json', 'Kararın kapsamını ve yürürlük tarihini doğrulayarak mahal veya il bazında değişen alanları girin.'],
+  ['Anasayfa bağlantıları ve duyurular', 'src/data/anasayfa.json', 'Bağlantı, başlık ve açıklamaları değiştirin.'],
+  ['Kutlama ve anma mesajları', 'src/data/ozel-gun-mesajlari.json', 'Millî ve özel günlerin mesajlarını, bayram/kandil şablonlarını düzenleyin.'],
+] as const;
+
+const sayacOrnek = JSON.stringify(
+  { baslik: 'Duyurudaki sınav veya başvuru adı', tarih: '2027-01-15T17:30', etkin: false, kaynak: 'https://pgm.adalet.gov.tr/', kaynakTarihi: '2027-01-01' },
+  null,
+  2,
+);
 ---
 <Layout title="Ortak verileri güncelleme | 657.com.tr" description="Enflasyon, maaş katsayıları, tarifeler ve site duyurularının tek yerden güncellenmesi." path="/veri-guncelleme/" noindex>
-<header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><span>Veri güncelleme</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Ortak verileri güncelleme</h1><p>Bu sayfa düzenleme yerlerini gösterir. GitHub’da yetkili hesabınızla kaydettiğiniz değişikliklerden sonra yayın iş akışı siteyi yeniden oluşturur.</p></div></div></div></header>
-<div class="container page"><VeriKontrolListesi/>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><span aria-current="page">Veri güncelleme</span></nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>Ortak verileri güncelleme</h1>
+          <p>Tekil kaynak dosyalar, yürürlükteki resmî değerlerin denetimi ve dönem güncelleme kontrol listesi. GitHub’da kaydettiğiniz değişiklikler yayın iş akışıyla tüm hesap araçlarına otomatik yansır.</p>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<section class="panel"><div class="prose"><h2>Mevcut veri düzenleme rehberi</h2><table><thead><tr><th scope="col">Veri</th><th scope="col">Güncelleme</th><th scope="col">Yöntem</th></tr></thead><tbody>{files.map(([title,path,help])=><tr><th scope="row">{title}</th><td><a href={repo+path}>GitHub’da düzenle</a><br/><code>{path}</code></td><td>{help}</td></tr>)}</tbody></table><h2>Enflasyon girişi neyi değiştirir?</h2><p>Resmî ay kaydı eklenince maaş tahminleri, enflasyon robotu, aylık ayrıntılı haber ve yarıyıl özeti aynı veriden hazırlanır. Temmuzdan sonra önceki Ocak–Haziran kaydı arşivde korunur. Beklenti dosyası resmî kayda ve açıklanmış aylara karışmaz.</p><h2>TÜİK Excel tablosu</h2><p>Güncel resmî tabloyu docs klasörüne koyduktan sonra proje klasöründe <code>node scripts/tuik-endeks-aktar.mjs</code> komutuyla endeks ve aylık oranlar aktarılır. Dosya bütünlüğü ve kaynak izi kaydedilir.</p><h2>Hava, döviz ve akaryakıt</h2><p>Yayın iş akışı kaynakları saatlik kontrol eder; okunamayan kaynakta eski kaydın tarihi korunur. Arayüz eskimiş önbelleği belirtir. <a href="/ozel-gunler/">2026–2031 özel günler ve mesajları</a>.</p><h2>Geri sayım sayacına tarih ve kaynak girme</h2><p><a href="https://github.com/gokhantasci/657astro/edit/main/src/data/sayaclar.json">src/data/sayaclar.json dosyasını düzenleyin</a>. Her olay için <code>sayaclar</code> dizisine başlık, tarih, etkinlik durumu ve resmî duyurunun tam bağlantısını ekleyin. <code>kaynakTarihi</code> duyurunun yayın günüdür. Aşağıdaki kayıt yalnız biçim örneğidir; tarih ve bağlantıyı gerçek duyuruyla değiştirin.</p><pre><code>{JSON.stringify({baslik:'Duyurudaki sınav veya başvuru adı',tarih:'2027-01-15T17:30',etkin:false,kaynak:'https://pgm.adalet.gov.tr/',kaynakTarihi:'2027-01-01'},null,2)}</code></pre><p><code>tarih</code> Türkiye saatiyle <code>YYYY-AA-GGTSŞ:DD</code> biçimindedir; saat dilimi eklemeyin. <code>etkin: true</code> gelecekteki sayacı görünür yapar; geçmiş tarihler kendiliğinden gizlenir. Kaynak olarak PGM, Adalet Bakanlığı, ÖSYM veya ilgili yetkili kurumun duyuru sayfasını kullanın. Ana sayfa yerine mümkün olduğunda duyurunun tam adresini yazın. Erteleme veya iptal halinde tarih ve kaynak birlikte güncellenmeli; iptal edilen kayıt <code>etkin: false</code> yapılmalıdır. Sayaç şeridindeki “Resmî duyuru” bağlantısı bu kaynağı açar. Eski, kaynaksız arşiv sayaçları otomatik olarak doğrulanmış sayılmaz.</p><h2>Yeni tarife ve haber ekleme sırası</h2><ol><li>Resmî Gazete veya yetkili kurum belgesindeki yayım ve yürürlük tarihini ayrı kaydedin; bütün ek cetvelleri inceleyin.</li><li>Hesap motorunun ortak JSON dosyasına yeni dönem ekleyin. Eski kaydın bitişini yeni başlangıcın bir önceki günü yapın; geçmiş kayıtları silmeyin. AAÜT ve CMK arşivleri ortak hesaplama verisini doğrudan okur.</li><li>Diğer tarifeleri <code>src/data/tarife-arsivi.json</code> dosyasında <code>kayitlar</code> listesine ekleyin. <code>baslangic</code>, <code>bitis</code>, <code>kaynak</code>, <code>kalemler</code> ve uygulama koşullarını içeren <code>notu</code> alanlarını doldurun. Bir kalemin adı dönemler arasında aynı tutulursa karşılaştırma grafiğine katılır.</li><li><code>src/content/yazilar/</code> altında haber ekleyin. <code>date</code> resmî yayım günü, <code>updated</code> gerçek düzenleme günü, <code>kaynak</code> resmî belge URL’si olmalıdır. Geçmiş haber arşive sonradan ekleniyorsa bunu içerikte belirtin; yürürlük tarihini yayım tarihi yerine kullanmayın.</li><li>Örnek hesapları ve önceki dönemi doğrulayın; <code>npm run build</code> ve ilgili testler başarılı olunca yayını kontrol edin. Dönem kontrol kutusunu kaynak karşılaştırması bittikten sonra işaretleyin.</li></ol><p>Gösterge, oran, ücret ve yürürlük tarihleri resmî belgeyle uyuşmuyorsa önce ortak veri düzeltilir; aynı yanlış tutarı taşıyan haberler de güncellenir. Tahmini yayın tarihi, resmî ilan veya kesin sayaç tarihi yerine kullanılmaz.</p><h2>Okunma sayaçları</h2><p>Sözlük maddeleri, soru sayfaları ve mülakat kartları aynı kalıcı servisi kullanır: <code>/_657-servis/api/okunma</code>. Bugün değeri Türkiye saatinde gece yarısında yeni güne geçer. Günlük ölçüm 06.11.2026 tarihinde başladı; daha eski günler için günlük sayı üretilmez. Toplam, <code>src/data/okunma.json</code> arşiv tabanı ve serviste biriken yeni görüntülemelerin toplamıdır. Eski toplamlar korunur. Sayıları elle artırmayın; aynı görüntülemeleri GA’dan ikinci kez eklemeyin. Servis erişilemiyorsa günlük sayı —, toplam ise açıkça arşiv değeri olarak gösterilir.</p><h2>Asistanın model depolaması</h2><p>Model yüklenirken kota hatası oluşursa yalnız bu modelin dosyaları hedeflenir; kontrol listesi ve diğer site verileri korunur. Desteklenen tarayıcıda alternatif dosya depolaması bir kez denenir. Cihazda alan yetersizse indirme başlatılmaz; disk alanı açıldıktan sonra yeniden denenebilir. Site araması ve maaş/süre hesapları model indirmeden kullanılabilir. Model kaynağı <code>src/data/asistan-modeli.json</code>, depolama denetimi <code>src/lib/asistan-depolama.ts</code> dosyasındadır.</p></div></section></div></Layout>
+  <div class="container page vg-page">
+    <div class="kurumsal-duzen">
+      <KurumsalMenu path="/veri-guncelleme/" />
+      <div class="vg-icerik">
+        <!-- 4 Canlı KPI -->
+        <section class="vg-kpi-grid" aria-label="Yürürlükteki temel göstergeler">
+          <div class="panel vg-kpi" data-solid>
+            <span class="vg-kpi__etiket">Aylık katsayı</span>
+            <strong class="vg-kpi__deger num">{sonDonem.memur_maas_aylik_katsayi.toFixed(6).replace('.', ',')}</strong>
+            <span class="vg-kpi__alt">Tem–Ara 2026 · HMB Sıra 5</span>
+          </div>
+          <div class="panel vg-kpi" data-solid>
+            <span class="vg-kpi__etiket">Kıdem tavanı</span>
+            <strong class="vg-kpi__deger num">{fmtTl(sonKidem.tutar)}</strong>
+            <span class="vg-kpi__alt">Tem–Ara 2026</span>
+          </div>
+          <div class="panel vg-kpi" data-solid>
+            <span class="vg-kpi__etiket">Son TÜFE (aylık)</span>
+            <strong class="vg-kpi__deger num">{sonTufe ? `%${String(sonTufe.degisim).replace('.', ',')}` : '—'}</strong>
+            <span class="vg-kpi__alt">{sonTufe ? `${sonTufe.ay}.${sonTufe.yil} · endeks ${String(sonTufe.endeks).replace('.', ',')}` : '—'}</span>
+          </div>
+          <div class="panel vg-kpi" data-solid>
+            <span class="vg-kpi__etiket">TCMB Reeskont / Avans</span>
+            <strong class="vg-kpi__deger num">{`%${String(sonTcmb.reeskont).replace('.', ',')} / %${String(sonTcmb.avans).replace('.', ',')}`}</strong>
+            <span class="vg-kpi__alt">17.12.2026 · RG 33463</span>
+          </div>
+        </section>
+
+        <!-- Resmî Kaynak Denetim Özeti -->
+        <section class="panel vg-panel" data-solid aria-labelledby="vg-denetim-baslik">
+          <div class="panel__head">
+            <h2 id="vg-denetim-baslik">Yürürlükteki ortak parametreler (Resmî kaynak denetimi)</h2>
+            <span class="vg-tarih">Son denetim: 22.12.2026</span>
+          </div>
+          <div class="vg-tablo-sar">
+            <table class="vg-tablo">
+              <thead>
+                <tr>
+                  <th scope="col">Parametre</th>
+                  <th scope="col">Güncel Değer</th>
+                  <th scope="col">Dönem / Yürürlük</th>
+                  <th scope="col">Tekil Kaynak</th>
+                  <th scope="col">Durum</th>
+                </tr>
+              </thead>
+              <tbody>
+                {parametreler.map(([ad, deger, donem, dosya, dayanak, durum]) => (
+                  <tr>
+                    <th scope="row">{ad}<small>{dayanak}</small></th>
+                    <td class="num vg-deger">{deger}</td>
+                    <td>{donem}</td>
+                    <td><code class="vg-kod">{dosya}</code></td>
+                    <td><span class={durum === 'Güncellendi' ? 'vg-rozet vg-rozet--yeni' : 'vg-rozet'}>{durum}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="vg-not"><strong>Not:</strong> 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları bu denetimde <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir. 2026 Temmuz–Aralık memur katsayıları, kıdem tavanı, asgari ücret, vergi dilimleri, damga oranı, H cetveli gündelikleri ve Kasım 2026 TÜFE verisi resmî kaynaklarla birebir uyumludur.</p>
+        </section>
+
+        <!-- Dönem Güncelleme Kontrol Listesi -->
+        <VeriKontrolListesi />
+
+        <!-- GitHub Düzenleme Rehberi -->
+        <section class="panel vg-panel" data-solid aria-labelledby="vg-rehber-baslik">
+          <div class="panel__head">
+            <h2 id="vg-rehber-baslik">Tekil veri dosyaları ve düzenleme rehberi</h2>
+            <span class="vg-tarih">{files.length} dosya</span>
+          </div>
+          <div class="vg-tablo-sar">
+            <table class="vg-tablo">
+              <thead>
+                <tr>
+                  <th scope="col">Veri</th>
+                  <th scope="col">Dosya</th>
+                  <th scope="col">Yöntem</th>
+                </tr>
+              </thead>
+              <tbody>
+                {files.map(([title, path, help]) => (
+                  <tr>
+                    <th scope="row">{title}</th>
+                    <td>
+                      <a class="vg-link" href={repo + path} target="_blank" rel="noopener noreferrer">GitHub’da düzenle ↗</a>
+                      <code class="vg-kod vg-kod--alt">{path}</code>
+                    </td>
+                    <td>{help}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- İşleyiş ve Teknik Kılavuz Kartları -->
+        <div class="vg-kart-grid">
+          <section class="panel vg-panel" data-solid>
+            <h3>Enflasyon girişi ve TÜİK Excel</h3>
+            <p>Resmî ay kaydı eklenince maaş tahminleri, enflasyon robotu, aylık ayrıntılı haber ve yarıyıl özeti aynı veriden hazırlanır. Temmuzdan sonra önceki Ocak–Haziran kaydı arşivde korunur.</p>
+            <p>Güncel resmî Excel tablosunu <code>docs</code> klasörüne koyduktan sonra <code>node scripts/tuik-endeks-aktar.mjs</code> komutuyla endeks ve aylık oranlar aktarılır.</p>
+          </section>
+
+          <section class="panel vg-panel" data-solid>
+            <h3>Hava, döviz, akaryakıt ve özel günler</h3>
+            <p>Yayın iş akışı kaynakları saatlik kontrol eder; okunamayan kaynakta eski kaydın tarihi korunur. Arayüz eskimiş önbelleği açıkça belirtir.</p>
+            <p><a class="vg-link" href="/ozel-gunler/">2026–2031 özel günler ve mesajları →</a></p>
+          </section>
+
+          <section class="panel vg-panel" data-solid>
+            <h3>Okunma sayaçları</h3>
+            <p>Sözlük maddeleri, soru sayfaları ve mülakat kartları <code>/_657-servis/api/okunma</code> servisini kullanır. Günlük ölçüm 06.11.2026’da başladı; toplam, <code>src/data/okunma.json</code> arşiv tabanı ile canlı birikimin toplamıdır.</p>
+          </section>
+
+          <section class="panel vg-panel" data-solid>
+            <h3>Asistanın model depolaması</h3>
+            <p>Kota hatasında yalnız model dosyaları hedeflenir; kontrol listesi ve site verileri korunur. Model kaynağı <code>src/data/asistan-modeli.json</code>, depolama denetimi <code>src/lib/asistan-depolama.ts</code> dosyasındadır.</p>
+          </section>
+        </div>
+
+        <!-- Geri sayım sayacı ve Yeni tarife sırası -->
+        <section class="panel vg-panel" data-solid>
+          <div class="panel__head">
+            <h2>Geri sayım sayacına tarih ve kaynak girme</h2>
+            <a class="btn btn--quiet btn--kucuk" href={repo + 'src/data/sayaclar.json'} target="_blank" rel="noopener noreferrer">sayaclar.json ↗</a>
+          </div>
+          <p class="vg-p">Her olay için <code>sayaclar</code> dizisine başlık, Türkiye saatiyle <code>YYYY-AA-GGTSŞ:DD</code> tarih, etkinlik durumu ve resmî duyurunun tam bağlantısını ekleyin:</p>
+          <pre class="vg-pre"><code>{sayacOrnek}</code></pre>
+        </section>
+
+        <section class="panel vg-panel" data-solid>
+          <div class="panel__head">
+            <h2>Yeni tarife ve haber ekleme sırası</h2>
+          </div>
+          <ol class="vg-liste">
+            <li>Resmî Gazete veya yetkili kurum belgesindeki yayım ve yürürlük tarihini ayrı kaydedin; bütün ek cetvelleri inceleyin.</li>
+            <li>Hesap motorunun ortak JSON dosyasına yeni dönem ekleyin. Eski kaydın bitişini yeni başlangıcın bir önceki günü yapın; geçmiş kayıtları silmeyin.</li>
+            <li>Diğer tarifeleri <code>src/data/tarife-arsivi.json</code> dosyasında <code>kayitlar</code> listesine ekleyin.</li>
+            <li><code>src/content/yazilar/</code> altında haber ekleyin; <code>date</code> yayım günü, <code>kaynak</code> resmî belge URL’si olmalıdır.</li>
+            <li><code>npm run build</code> ve ilgili testleri çalıştırın; yayın sonrası kontrol kutusunu işaretleyin.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .vg-page { display: grid; gap: 20px; }
+  .vg-icerik { display: grid; gap: 20px; min-width: 0; }
+  .vg-panel { padding: 18px 20px; }
+  .vg-panel .panel__head { padding: 0 0 12px; margin-bottom: 14px; border-bottom: 1px solid var(--color-rule); gap: 10px; flex-wrap: wrap; }
+  .vg-panel h3 { margin: 0 0 8px; font-size: 16px; color: var(--color-ink); }
+  .vg-panel p, .vg-p, .vg-not { margin: 0 0 10px; max-width: none; font-size: 13.5px; line-height: 1.55; color: var(--color-ink-2); }
+  .vg-panel p:last-child, .vg-not { margin-bottom: 0; }
+  .vg-not { margin-top: 12px; }
+  .vg-tarih { font-size: 12.5px; color: var(--color-ink-2); font-weight: 500; }
+
+  .vg-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1120px) { .vg-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .vg-kpi-grid { grid-template-columns: 1fr; } }
+  .vg-kpi { padding: 16px 18px; display: grid; gap: 4px; min-width: 0; }
+  .vg-kpi__etiket { font-size: 12px; color: var(--color-ink-2); font-weight: 600; }
+  .vg-kpi__deger { font-size: 20px; line-height: 1.2; color: var(--color-ink); overflow-wrap: anywhere; }
+  .vg-kpi__alt { font-size: 11.5px; color: var(--color-ink-2); }
+
+  .vg-tablo-sar { overflow-x: auto; border: 1px solid var(--color-rule); border-radius: 10px; background: var(--color-paper); }
+  .vg-tablo { width: 100%; border-collapse: collapse; font-family: var(--font-body, 'Red Hat Text', system-ui, sans-serif); font-size: 13.5px; color: var(--color-ink); }
+  .vg-tablo thead th { padding: 11px 14px; text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-ink-2); background: var(--color-paper-3); border-bottom: 1px solid var(--color-rule); white-space: nowrap; }
+  .vg-tablo tbody th, .vg-tablo tbody td { padding: 11px 14px; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: top; }
+  .vg-tablo tbody tr:last-child th, .vg-tablo tbody tr:last-child td { border-bottom: 0; }
+  .vg-tablo tbody th { font-weight: 600; color: var(--color-ink); }
+  .vg-tablo tbody th small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: var(--color-ink-2); }
+  .vg-deger { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vg-kod { font-size: 12px; padding: 2px 6px; border-radius: 5px; background: var(--color-paper-3); color: var(--color-ink); }
+  .vg-kod--alt { display: inline-block; margin-top: 4px; }
+  .vg-link { font-weight: 600; color: var(--color-accent-text); text-decoration: none; white-space: nowrap; }
+  .vg-link:hover { text-decoration: underline; }
+
+  .vg-rozet { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: color-mix(in srgb, #16a34a 15%, transparent); color: light-dark(#15803d, #86efac); }
+  .vg-rozet--yeni { background: var(--color-accent-soft); color: var(--color-accent-text); }
+
+  .vg-kart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 780px) { .vg-kart-grid { grid-template-columns: 1fr; } }
+
+  .vg-pre { margin: 10px 0 0; padding: 14px; border-radius: 9px; border: 1px solid var(--color-rule); background: var(--color-paper); overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
+  .vg-liste { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.55; color: var(--color-ink-2); }
+</style>

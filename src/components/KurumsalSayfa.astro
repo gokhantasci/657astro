@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import KurumsalMenu from './KurumsalMenu.astro';
 import { ayarlar } from '../lib/settings';
 import { gun } from '../lib/bicim';
 // İletişim, gizlilik ve kullanım koşulları gibi tek metinli site sayfaları.
@@ -18,12 +19,18 @@ const jsonLd = [
 <Layout title={`${baslik} | 657.com.tr`} description={description} path={path} jsonLd={jsonLd}>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">{baslik}</span></nav>
-  <article class="article panel" data-solid>
-   <header class="article__head">
-    {yururluk && <div class="news__meta"><span>Son güncelleme: <time datetime={yururluk}>{gun(yururluk)}</time></span></div>}
-    <h1>{baslik}</h1>
-   </header>
-   <div class="prose"><slot/></div>
-  </article>
+  <div class="kurumsal-duzen">
+   <KurumsalMenu path={path}/>
+   <article class="article panel" data-solid>
+    <header class="article__head">
+     {yururluk && <div class="news__meta"><span>Son güncelleme: <time datetime={yururluk}>{gun(yururluk)}</time></span></div>}
+     <h1>{baslik}</h1>
+    </header>
+    <div class="prose"><slot/></div>
+   </article>
+  </div>
  </div>
 </Layout>
+<style>
+  .article > .prose :where(h2, h3, p, ul, ol, li) { max-width: none; }
+</style>

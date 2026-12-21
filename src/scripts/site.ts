@@ -244,11 +244,18 @@ if (sozluk) {
 
 masaGuncelle();
 
-// ── Açık / koyu / solgunlaştırma tema döngüsü: varsayılan açık (light) temadır ──
+// ── Açık / koyu / solgunlaştırma tema döngüsü: kayıtlı seçim yoksa sistem tercihini izler ──
 const temaBtn = $<HTMLButtonElement>('[data-tema]');
 if (temaBtn) {
   type Tema = 'light' | 'dark' | 'desaturate';
   const sira: Tema[] = ['light', 'dark', 'desaturate'];
+  const sistemKoyu = window.matchMedia('(prefers-color-scheme: dark)');
+  const kayitliTema = (): Tema | null => {
+    try {
+      const t = localStorage.getItem('657:tema');
+      return t === 'dark' || t === 'light' || t === 'desaturate' ? t : null;
+    } catch { return null; }
+  };
   const etkin = (): Tema => {
     const t = document.documentElement.dataset.theme;
     return t === 'dark' || t === 'desaturate' ? t : 'light';
@@ -263,6 +270,12 @@ if (temaBtn) {
     temaBtn.setAttribute('aria-label', lbl);
     temaBtn.setAttribute('title', lbl);
   };
+  const sistemUygula = () => {
+    if (!kayitliTema()) {
+      document.documentElement.dataset.theme = sistemKoyu.matches ? 'dark' : 'light';
+      etiket();
+    }
+  };
   temaBtn.addEventListener('click', () => {
     const cur = etkin();
     const yeni = sira[(sira.indexOf(cur) + 1) % sira.length];
@@ -270,6 +283,8 @@ if (temaBtn) {
     try { localStorage.setItem('657:tema', yeni); } catch { /* seçim bu oturumda geçerli kalır */ }
     etiket();
   });
+  sistemKoyu.addEventListener('change', sistemUygula);
+  sistemUygula();
   etiket();
 }
 
