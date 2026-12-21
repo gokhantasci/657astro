@@ -57,6 +57,9 @@ for (const [kurum,id,gun,son,tur] of donemler) {
   ekle(kurum,r.baslik,tur,gun,r.kaynaklar[0].url,'',son);
 }
 ekle(meb,'Taşra teşkilatı şube müdürlüğü · Ankara','Sözlü','2026-12-22',ilanlar.find(x=>x.id==='meb-2026-tasra-sube-sozlu')!.resmiUrl,'','2026-12-28');
+ekle(adalet,'CTE · GYS ve ÜDS yazılı sonuçlarının yayımlanması','Sonuç','2025-12-29','https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarinin-kesinlesmesi-ve-sozlu-sina21012026044745');
+ekle(adalet,'CTE · GYS ve ÜDS yazılı sonuçlarının kesinleşmesi','Sonuç','2026-01-16','https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarinin-kesinlesmesi-ve-sozlu-sina21012026044745');
+ekle(adalet,'CTE · Yazılı sonuçlar ve sözlü sınav duyurusu','İlan','2026-01-21','https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarinin-kesinlesmesi-ve-sozlu-sina21012026044745');
 const fmt = new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Istanbul'});
 const tarih = (gun:string)=>fmt.format(new Date(gun));
 const bugun = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
@@ -112,7 +115,7 @@ satirlar.sort((a,b)=>((a.son||a.gun)<bugun ? 1 : 0)-((b.son||b.gun)<bugun ? 1 : 
 .takvim{padding:clamp(14px,2vw,24px);min-width:0}
 header,.filtre{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
 h2{margin:0;font-size:1.18rem}
-header span,.bilgi,small{font-size:.86rem;color:var(--soluk);display:block}
+header span,.bilgi,small{font-size:.86rem;color:var(--ink2);display:block}
 .filtre{margin-top:16px}
 label{flex:1 1 150px;min-width:0;font-size:.875rem;font-weight:600}
 label:first-child{flex-grow:2;flex-basis:240px}

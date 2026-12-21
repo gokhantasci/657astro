@@ -1006,7 +1006,7 @@ async function gysKur(root: HTMLElement) {
           const kota = konu.dugum.soruKotasi ?? 0;
           const banka = soruSayisi(konu.dugum);
           return `<li class="gys-ana-konu-kart" data-gys-konu-kart>
-            <a href="${esc(`${grupYolu}${konu.dugum.id}/`)}"><h4><span class="gys-ana-konu-kart__ad" data-gys-konu-ad>${esc(konu.ad)}</span></h4><span class="gys-ana-konu-kart__kota" data-gys-kota="${esc(konu.dugum.id)}">${Array.from({ length: kota }, () => bal(0)).join('')}</span><small class="gys-ana-konu-kart__sayi">${kota ? `Sınavda ${sayiTr(kota)} soru · ` : ''}${banka ? `Bankada ${sayiTr(banka)} soru` : 'Sorular hazırlanıyor'}</small></a>
+            <a href="${esc(`${grupYolu}${konu.dugum.id}/`)}"><h4><span class="gys-ana-konu-kart__ad" data-gys-konu-ad>${esc(konu.ad)}</span></h4><span class="gys-ana-konu-kart__kota" data-gys-kota="${esc(konu.dugum.id)}">${Array.from({ length: kota }, () => bal(0)).join('')}</span><small class="gys-ana-konu-kart__sayi">${kota ? `Sınavda ${sayiTr(kota)} soru · ` : ''}${banka ? `${kota ? 'bankada' : 'Bankada'} ${sayiTr(banka)} soru` : 'Sorular hazırlanıyor'}</small></a>
           </li>`;
         }).join('');
         return `<section class="gys-ana-mufredat__grup" data-gys-konu-grubu="${tur}" aria-labelledby="gys-ana-grup-${esc(grup.id)}">
