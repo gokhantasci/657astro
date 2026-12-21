@@ -50,6 +50,12 @@ export interface GysSoru {
    * Yoksa şık seçimi ve rastgele sayı tüketimi değişmez.
    */
   celisenYanlislar?: Record<string, string[]>;
+  /** Hükmün yürürlük/değişiklik tarihi (YYYY-MM-DD). Daha eski ilanSurumu profillerinde doğrudan eşleşmez. */
+  mevzuatDegisiklikTarihi?: string;
+}
+
+export function ilanSurumuneUygun(soru: GysSoru, ilanSurumu?: string): boolean {
+  return !ilanSurumu || !soru.mevzuatDegisiklikTarihi || soru.mevzuatDegisiklikTarihi <= ilanSurumu;
 }
 
 export function resmiDenemeyeUygun(soru: GysSoru): boolean {
@@ -362,7 +368,7 @@ export function dugumSorulari(dugum: GysAgacDugum, tumSorular: readonly GysSoru[
 }
 
 export function resmiDenemePlani(dugum: GysAgacDugum, tumSorular: readonly GysSoru[], rng?: () => number) {
-  const uygun = tumSorular.filter((s) => !s.pasif && resmiDenemeyeUygun(s));
+  const uygun = tumSorular.filter((s) => !s.pasif && resmiDenemeyeUygun(s) && ilanSurumuneUygun(s, dugum.ilanSurumu));
   const resmiAdet = dugum.sinavSoruSayisi ?? 0;
   const tabakalar: { id: string; grup: string; ad: string; kota: number; adaylar: GysSoru[] }[] = [];
 

@@ -15,6 +15,7 @@ import {
   dugumBolumleri,
   dugumSorulari,
   dugumYolu,
+  ilanSurumuneUygun,
   konuSorulariniBul,
   soruyuHazirla,
   type GysAgacDugum,
@@ -239,7 +240,7 @@ export const sadeAd = (ad: string) => ad
   .trim();
 
 export function soruSinavlari(s: GysSoru): SinavKaydi[] {
-  return gysSinavlar.filter((x) => dugumBolumleri(x.dugum).has(s.bolum));
+  return gysSinavlar.filter((x) => dugumBolumleri(x.dugum).has(s.bolum) && ilanSurumuneUygun(s, x.dugum.ilanSurumu));
 }
 
 export interface SinavSayfasi {

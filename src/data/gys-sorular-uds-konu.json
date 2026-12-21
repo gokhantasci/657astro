@@ -1029,5 +1029,80 @@
     "aciklama": "CAM, CAD modelinden takım yolları ve G kodu üreterek CNC üretimini hazırlar.",
     "guven": 77,
     "pasif": true
+  },
+  {
+    "id": "uds-cad-ozgun-001",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "kaynakTuru": "ozgun",
+    "madde": "Bilgisayar destekli tasarım · geometrik kısıtlar (2025 Ek-2/L sıra 9)",
+    "surum": "2026-12-21",
+    "kaynak": "Bilgisayar destekli tasarım (CAD) — geometrik eskiz kısıtları (https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/20082025134405Ek-2L%20Tekniker%20%28makine%29%20%28ta%C5%9Fra%29.pdf#page=2)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Parametrik 2B bilgisayar destekli tasarım (CAD) eskiz ortamında bir doğru ile bir dairenin tek bir noktada yumuşak biçimde temas etmesini sağlamak için kullanılan geometrik kısıt aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Teğet (Tangent)"
+    ],
+    "yanlis": [
+      "Eş merkezli (Concentric)",
+      "Çakışık (Coincident)",
+      "Paralel (Parallel)",
+      "Dik (Perpendicular)",
+      "Simetrik (Symmetric)"
+    ],
+    "aciklama": "CAD yazılımlarında Teğet (Tangent) kısıtı bir doğrunun daireye veya yaya tek noktada ve kesmeden temas etmesini sağlar. Eş merkezli daire merkezlerini birleştirir, Çakışık noktaları/köşeleri üst üste getirir, Paralel ve Dik iki doğrunun açısal ilişkisini sabitler.",
+    "guven": 95
+  },
+  {
+    "id": "uds-cad-ozgun-002",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "orta",
+    "tur": "kavram",
+    "kaynakTuru": "ozgun",
+    "madde": "Bilgisayar destekli tasarım · 3B katı modelleme (2025 Ek-2/L sıra 9)",
+    "surum": "2026-12-21",
+    "kaynak": "Bilgisayar destekli tasarım (CAD) — geçişli katı/yüzey modelleme (https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/20082025134405Ek-2L%20Tekniker%20%28makine%29%20%28ta%C5%9Fra%29.pdf#page=2)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "Üç boyutlu CAD modelleme yazılımlarında, farklı düzlemlerde bulunan iki veya daha fazla kapalı 2B kesit profilini birbirine yumuşak geçişle bağlayarak katı ya da yüzey model oluşturan komut aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Loft"
+    ],
+    "yanlis": [
+      "Revolve",
+      "Extrude",
+      "Shell",
+      "Mirror",
+      "Chamfer"
+    ],
+    "aciklama": "Loft komutu farklı düzlemlerdeki birden çok kesit profilini yumuşak bir geçişle birleştirerek değişken kesitli katı veya yüzey model oluşturur. Revolve tek profili eksen etrafında döndürür, Extrude doğrusal uzatır, Shell iç boşaltma/kabuk oluşturur, Mirror aynalar, Chamfer pah kırar.",
+    "guven": 95
+  },
+  {
+    "id": "uds-cad-ozgun-003",
+    "kanun": "uds",
+    "bolum": "uds:makine-ortak",
+    "seviye": "kolay",
+    "tur": "kavram",
+    "kaynakTuru": "ozgun",
+    "madde": "Bilgisayar destekli tasarım · 3B montaj ilişkileri (2025 Ek-2/L sıra 9)",
+    "surum": "2026-12-21",
+    "kaynak": "Bilgisayar destekli tasarım (CAD) — montaj ilişkileri (https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/20082025134405Ek-2L%20Tekniker%20%28makine%29%20%28ta%C5%9Fra%29.pdf#page=2)",
+    "mevzuatUrl": "https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-unvan-degisikligi-yazili-sinav-ilani20082025013447",
+    "soru": "3B CAD montaj (assembly) ortamında bir mil ile deliğe ait iki silindirik yüzeyin merkez eksenlerini aynı doğru üzerinde çakıştırmak için kullanılan temel montaj ilişkisi (mate) aşağıdakilerden hangisidir?",
+    "dogru": [
+      "Eş merkezli (Concentric)"
+    ],
+    "yanlis": [
+      "Paralel (Parallel)",
+      "Dik (Perpendicular)",
+      "Teğet (Tangent)",
+      "Mesafe (Distance)",
+      "Açı (Angle)"
+    ],
+    "aciklama": "Eş merkezli (Concentric) montaj ilişkisi, iki dairesel veya silindirik geometrinin merkez eksenlerini ortak bir eksen üzerinde hizalar; cıvata-delik ve mil-yatak montajlarında temel ilişkidir. Teğet dıştan/içten temas, Paralel ve Dik açısal konum, Mesafe ve Açı sabit ofset tanımlar.",
+    "guven": 95
   }
 ]

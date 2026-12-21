@@ -108,6 +108,12 @@ const jsonLd = [
           <dd>{soru.kaynakTuru === 'cikmis-uyarlanmis' && 'Kaynağına göre uyarlanmış çalışma sorusu'}{resmiYol && <>{soru.kaynakTuru === 'cikmis-uyarlanmis' ? ', ' : 'Çalışma varyantı, '}<a href={resmiYol}>Resmî arşiv kaydı</a></>}</dd>
         </div>
       )}
+      {soru.mevzuatDegisiklikTarihi && (
+        <div data-gys-surum-ayrimi={soru.mevzuatDegisiklikTarihi}>
+          <dt>Sürüm ayrımı</dt>
+          <dd>Güncel mevzuat ({soru.mevzuatDegisiklikTarihi.split('-').reverse().join('.')} tarihli değişiklik): daha eski ilan kesitli (ör. 20.08.2025) sınav profillerine ve denemelerine doğrudan bağlanmaz.</dd>
+        </div>
+      )}
     </dl>
     <GysSinavListesi baslik="Çıkabileceği sınavlar" sinavlar={sinavlar} />
   </section>
