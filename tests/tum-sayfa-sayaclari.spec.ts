@@ -11,6 +11,12 @@ for(const path of paths)test(`${path}: tek sayfa sayacı ve tek görüntüleme i
  await expect(counter.locator('[data-okunma-bugun]')).toHaveText('Bugün: 3');
  const base=Number(await counter.getAttribute('data-okunma-taban'));
  await expect(counter.locator('[data-okunma-toplam]')).toHaveText(`Toplam: ${(base+9).toLocaleString('tr-TR')} kez okundu`);
+ if(path==='/x-haberleri/'){
+   await page.locator('.x-daha:visible').first().click();
+   await expect(page.locator('dialog[open]')).toBeVisible();
+   await page.keyboard.press('Escape');
+   await expect(page.locator('dialog[open]')).toHaveCount(0);
+ }
  expect(seen.filter(p=>p===path)).toHaveLength(1);
 });
 

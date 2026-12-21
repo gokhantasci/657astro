@@ -1,5 +1,5 @@
 import { yerelOkunma } from './yerel-okunma.mjs';
-import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, mkdirSync, statSync} from 'node:fs';
 import { gysAdaletYoluMu, gysEskiProfilHedefi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
 
 const ALANLAR = new Set(['maas', 'yargi', 'hukuk', 'uygulama']);
@@ -50,6 +50,7 @@ function gysProfilOnizleme(req, res, next) {
 }
 
 export function devMiddlewareKur(server) {
+  const yerelIstekler = new Set();
   const okunma = yerelOkunma();
   const yollar = paylasimYollari();
 
@@ -141,7 +142,14 @@ export function devMiddlewareKur(server) {
           const sayacOku = () => {
             try {
               if (!existsSync(sayacDosya)) { mkdirSync(new URL('../.astro/', import.meta.url), {recursive: true}); writeFileSync(sayacDosya, readFileSync(kaynakDosya, 'utf8'), 'utf8'); }
-              return JSON.parse(readFileSync(sayacDosya, 'utf8')); }
+              const veri = JSON.parse(readFileSync(sayacDosya, 'utf8'));
+              veri.baslangic ??= statSync(sayacDosya).birthtime.toISOString();
+              const kayitlar = new URL('../services/oneriler/arac-sayaclari.json', import.meta.url);
+              for (const {anahtar} of JSON.parse(readFileSync(kayitlar, 'utf8'))) {
+                veri.sayaclar[anahtar] ??= {bugun: 0, buHafta: 0, buYil: 0, toplam: 0};
+              }
+              return veri;
+            }
             catch { return { sayaclar: {} }; }
           };
 
@@ -150,18 +158,28 @@ export function devMiddlewareKur(server) {
             req.on('data', parca => { govde += parca; });
             req.on('end', () => {
               try {
-                const { tur } = JSON.parse(govde || '{}');
+                const { tur, istekId } = JSON.parse(govde || '{}');
+                const istek = istekId && tur + ':' + istekId;
                 const veri = sayacOku();
-                if (veri.sayaclar && veri.sayaclar[tur]) {
+                if (!Object.hasOwn(veri.sayaclar, tur)) {
+                  res.statusCode = 400;
+                  res.end(JSON.stringify({ hata: 'Bilinmeyen araç' }));
+                  return;
+                }
+                if (!istek || !yerelIstekler.has(istek)) {
                   veri.sayaclar[tur].bugun = (veri.sayaclar[tur].bugun || 0) + 1;
                   veri.sayaclar[tur].buHafta = (veri.sayaclar[tur].buHafta || 0) + 1;
                   veri.sayaclar[tur].buYil = (veri.sayaclar[tur].buYil || 0) + 1;
                   veri.sayaclar[tur].toplam = (veri.sayaclar[tur].toplam || 0) + 1;
                   writeFileSync(sayacDosya, JSON.stringify(veri, null, 2), 'utf8');
+                  if (istek) {
+                    if (yerelIstekler.size >= 1000) yerelIstekler.delete(yerelIstekler.values().next().value);
+                    yerelIstekler.add(istek);
+                  }
                 }
                 const toplam = Object.values(veri.sayaclar || {}).reduce((acc, s) => acc + (s.toplam || 0), 0);
                 res.statusCode = 200;
-                res.end(JSON.stringify({ basarili: true, toplam, sayaclar: veri.sayaclar }));
+                res.end(JSON.stringify({ basarili: true, toplam, baslangic: veri.baslangic, sayaclar: veri.sayaclar }));
               } catch (e) {
                 res.statusCode = 400;
                 res.end(JSON.stringify({ hata: 'Geçersiz istek' }));
@@ -173,7 +191,7 @@ export function devMiddlewareKur(server) {
           const veri = sayacOku();
           const toplam = Object.values(veri.sayaclar || {}).reduce((acc, s) => acc + (s.toplam || 0), 0);
           res.statusCode = 200;
-          res.end(JSON.stringify({ basarili: true, toplam, sayaclar: veri.sayaclar }));
+          res.end(JSON.stringify({ basarili: true, toplam, baslangic: veri.baslangic, sayaclar: veri.sayaclar }));
           return;
         }
 
