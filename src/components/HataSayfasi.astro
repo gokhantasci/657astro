@@ -15,7 +15,7 @@ const paylasim=kod===404?paylasimYollari(araclar).map((y:string)=>yerelYol(y)):[
 const etiketHedefi=yerelYol('/yazilar/');
 ---
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-portal>
  <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -31,7 +31,8 @@ const etiketHedefi=yerelYol('/yazilar/');
    /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · existing site tokens */
    *{box-sizing:border-box;}html,body{margin:0;min-width:0;overflow-x:clip;}
    body{min-height:100svh;background:var(--color-paper);color:var(--color-ink);font:var(--text-md)/1.65 var(--font-body);}
-   .hata{max-width:920px;margin:auto;padding:var(--space-xl) var(--space-lg);}
+   .hata{width:100%;max-width:var(--container);margin:auto;padding:var(--space-xl) var(--gutter);}
+   @media(max-width:40rem){:root{--gutter:16px;}}
    a{color:var(--color-accent-text);text-underline-offset:4px;}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;}
    .marka{display:inline-flex;align-items:center;gap:var(--space-2xs);font:600 var(--text-xl)/1 var(--font-display);color:var(--color-ink);text-decoration:none;white-space:nowrap;}
    .marka span{background:var(--color-accent);color:var(--color-accent-ink);padding:var(--space-2xs) var(--space-xs);border-radius:var(--radius-pill);}

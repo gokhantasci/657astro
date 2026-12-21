@@ -133,7 +133,7 @@ const jsonLd = [
                       alt={y.data.gorselAlt ?? ''} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
                   : <Image class="manset-kapak" src={y.data.gorsel} alt={y.data.gorselAlt ?? ''}
                   widths={[...new Set([480, 768, 1080].map(n => Math.min(n,y.data.gorsel!.width)))]}
-                  sizes="(max-width: 900px) 94vw, 526px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />)}
+                  sizes="(max-width: 900px) 94vw, (max-width: 1358px) calc(50vw - 34px), 645px" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />)}
                 {!y.data.gorsel && <div class="manset-yedek">
                   <span aria-hidden="true"><b>657</b> .com.tr</span>
                   <h3>{y.data.title}</h3>
@@ -347,10 +347,6 @@ const jsonLd = [
     border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 75%, transparent);
     padding: 26px 0 28px;
     text-align: center;
-  }
-  .sade-hero__ic {
-    max-width: 1120px;
-    margin-inline: auto;
   }
   .sade-period {
     margin: 0 0 12px;
@@ -599,7 +595,6 @@ const jsonLd = [
 
   .sade-main {
     padding-block: var(--space-lg) var(--space-xl);
-    max-width: 1120px;
   }
   .sade-block { margin-bottom: 44px; scroll-margin-top: 84px; }
   .sade-block:last-child { margin-bottom: 0; }

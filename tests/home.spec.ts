@@ -333,3 +333,30 @@ test('portal 657 manşet klavyesi ve aranabilir tümü', async ({page})=>{
  await page.locator('#sayfa-bul').fill('kesinlesme');
  await expect(page.locator('#sayfa-listesi a[href="/kesinlesme/"]')).toHaveCount(1);
 });
+
+test('portal 657 üst menü, içerik ve altbilgi aynı kenarlara oturur', async ({page}) => {
+ test.setTimeout(90000);
+ await page.addInitScript(() => localStorage.setItem('657:cerez','ret'));
+ for (const url of ['/memur-maas-hesaplama/', '/tum-sayfalar/', '/', '/dosyalar/', '/etiket/', '/yargilamagideri/', '/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/', '/404/']) {
+  const response = await page.goto(url, {waitUntil:'domcontentloaded'});
+  expect(response?.status(), url).toBe(url === '/404/' ? 404 : 200);
+  for (const width of [1510, 1280, 390]) {
+   await page.setViewportSize({width, height:850});
+   const result = await page.evaluate(() => {
+    const margin = Math.max(innerWidth <= 640 ? 16 : 24, (innerWidth - 1310) / 2);
+    const nodes = document.querySelectorAll<HTMLElement>('.bar__inner, .alt-portal .container, main > .container, main > header > .container, .hata, #sayfa-listesi, #sayfa-bul');
+    const bad = Array.from(nodes).filter(el => {
+     const rect = el.getBoundingClientRect();
+     const css = getComputedStyle(el);
+     const outer = el.matches('#sayfa-listesi, #sayfa-bul');
+     const left = rect.left + (outer ? 0 : parseFloat(css.paddingLeft));
+     const right = innerWidth - rect.right + (outer ? 0 : parseFloat(css.paddingRight));
+     return rect.height > 0 && (Math.abs(left - margin) > 1 || Math.abs(right - margin) > 1 || el.scrollWidth > el.clientWidth + 1);
+    });
+    return {count: nodes.length, bad: bad.map(el => el.id || el.className)};
+   });
+   expect(result.count,url).toBeGreaterThanOrEqual(url === '/404/' ? 4 : 5);
+   expect(result.bad, url + ' ' + width).toEqual([]);
+  }
+ }
+});

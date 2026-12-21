@@ -593,7 +593,6 @@ button.kesin-chip.kesin-chip--aktif { border-color: var(--color-accent); backgro
 .arama-yazilar { list-style:none; padding:var(--space-lg); display:grid; gap:var(--space-md); }
 .arama-yazilar p { font-size:var(--text-sm); color:var(--color-muted); }
 .maas-kesinti, .grid tr.maas-kesinti :is(th,td) { color: var(--color-accent-text); }
-.container.page--genis { width:100%; max-width:1800px; padding-inline:clamp(var(--space-md),2vw,var(--space-xl)); }
 .teftis-calisma { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,340px); grid-template-areas:'kayit yukle' 'aciklama yukle'; gap:var(--space-lg); align-items:start; }
 .teftis-calisma > section:nth-child(1) { grid-area:yukle; }
 .teftis-calisma > section:nth-child(2) { grid-area:kayit; min-width:0; }

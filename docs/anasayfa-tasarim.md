@@ -11,7 +11,7 @@ Ortak menü, etkin geri sayım, haber şeridi ve site altbilgisi Layout içinde 
 
 ## Davranış ve görünüm
 
-- İçerik 1072 piksele kadar genişler. Sütunlar arasında 20 piksel bırakılır. 900 piksel ve altında önce gündem, ardından araçlar gelir.
+- Ana sitede üst menü, içerik ve altbilgi aynı kenarlara hizalanır. İçerik en fazla 1310 piksel genişler. Ortak kapsayıcı 1358 pikseldir. Yan boşluklar 24 piksel, 40 rem ve altında 16 pikseldir. Sütunlar arasında 20 piksel bırakılır. 900 piksel ve altında önce gündem, ardından araçlar gelir.
 - Ortak yazı tipleri ve renk değişkenleri kullanılır. Etkin sekmeyi vurgu rengi ve alt çizgi belirtir. Klavye odağı görünür kalır.
 - Son on haberin kapakları, başlıkları, tarihleri ve özetleri içerikten gelir. Dokunarak, yön tuşlarıyla ve numaralı düğmelerle gezilir. Duyurulardan dönüşte son manşet korunur. Hareket azaltma tercihi dikkate alınır.
 - Resmî kaynaklardan son beş duyuru ve arşiv bağlantısı gösterilir. Sağdaki üç kartın değiştirme, indirme ve açma eylemleri korunur.
