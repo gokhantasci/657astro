@@ -29,7 +29,8 @@ test('kaloriferci atanma şartları yazısında kadrolu, sözleşmeli, emekli ma
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/2026-yili-adalet-bakanligi-destek-personeli-kaloriferci-atanmak-icin-sartlar-nelerdir/');
 
-  const ozet = page.locator('[data-yazi-maas-ozet]');
+  // Geri dönüşte sonsuz akış başka bir unvanın maaş bağlantılarını da yükleyebilir.
+  const ozet = page.locator('#guncel-maas-ve-hesaplama[data-yazi-maas-ozet]');
   await expect(ozet).toBeVisible();
   await expect(ozet).toContainText('Kadrolu (4/A)');
   await expect(ozet).toContainText('Sözleşmeli (4/B)');
@@ -66,7 +67,7 @@ test('kaloriferci atanma şartları yazısında kadrolu, sözleşmeli, emekli ma
   await page.goBack();
   await Promise.all([
     page.waitForURL(/\/sozlesmeli-memur-maas-hesaplama\/\?.*unvan=12/),
-    page.locator('[data-yazi-maas-ozet]').getByRole('link', { name: 'Sözleşmeli (4/B) Hesapla' }).click(),
+    ozet.getByRole('link', { name: 'Sözleşmeli (4/B) Hesapla' }).click(),
   ]);
   await expect(page.locator('#unvan')).toHaveValue('12');
   await expect(page.locator('[data-d-net]')).toContainText('TL');
@@ -75,7 +76,7 @@ test('kaloriferci atanma şartları yazısında kadrolu, sözleşmeli, emekli ma
   await page.goBack();
   await Promise.all([
     page.waitForURL(/\/emekli-memur-maas-hesaplama\/\?.*unvan=27/),
-    page.locator('[data-yazi-maas-ozet]').getByRole('link', { name: 'Emekli Maaşı ve İkramiye Hesapla' }).click(),
+    ozet.getByRole('link', { name: 'Emekli Maaşı ve İkramiye Hesapla' }).click(),
   ]);
   await expect(page.locator('#unvan')).toHaveValue('27');
   await expect(page.locator('[data-d-net]')).toContainText('TL');

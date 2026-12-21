@@ -5,7 +5,7 @@ import Alan from '../../components/MaasAlan.astro';
 import { memurMaas } from '../../lib/memur-maas';
 import { formGirdisi as g, donem, dereceler, secenekler, parametreler, maasKatsayilari } from '../../lib/maas-veri';
 import { ayarlar } from '../../lib/settings';
-import { tl, katsayi, donemAraligi } from '../../lib/bicim';
+import { tl, katsayi, donemAraligi, ondalik } from '../../lib/bicim';
 import MaasTahmini from '../../components/MaasTahmini.astro';
 import {varsayilanMaasTahmini as tahmin} from '../../lib/maas-tahmini-veri';
 import {tahminKatsayilari,tahminVergiGirdisi,oranIleFarkKatsayilari} from '../../lib/maas-tahmini';
@@ -78,10 +78,12 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
        <div class="maas-tahmin-uyari__baslik"><span class="chip chip--tahmin">Tahmini Veri</span><strong>{tahminiBaslangicEtiket} katsayıları henüz resmîleşmemiştir</strong></div>
        <p>Bu hesaplama resmî genelgeye değil, <strong>TCMB Piyasa Katılımcıları Anketi</strong> ve enflasyon senaryosuna (%{tahmin.kumulatifZam.toLocaleString('tr-TR')} kümülatif zam) dayanır. Resmî veriler açıklandığında HMB genelge katsayılarıyla güncellenecektir.</p>
        <div class="maas-tahmin-uyari__ayar">
+         {tahmin.vergiYili!==tahmin.hedefYil && <div><p>{tahmin.hedefYil} vergi verileri henüz doğrulanmadı. Hesapta {tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.</p>
+        <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret tahmini (TL, isteğe bağlı)'} type="text" value=""/></div>}
         <label for="senaryo-zam-orani">Öngörülen kümülatif memur zammı (%):</label>
         <div class="maas-tahmin-uyari__girdi-grup">
-         <input type="text" id="senaryo-zam-orani" data-m-senaryo-zam value={String(tahmin.kumulatifZam).replace('.',',')} inputmode="decimal" />
-         <button type="button" class="btn btn--quiet" data-m-senaryo-sifirla>Varsayılana dön (%{String(tahmin.kumulatifZam).replace('.',',')})</button>
+         <input type="text" id="senaryo-zam-orani" data-m-senaryo-zam value={ondalik(tahmin.kumulatifZam)} inputmode="decimal" />
+         <button type="button" class="btn btn--quiet" data-m-senaryo-sifirla>Varsayılana dön (%{ondalik(tahmin.kumulatifZam)})</button>
          <a href="/enflasyon-farki-hesaplama-robotu/" class="maas-not" target="_blank" rel="noopener">Aylık enflasyon robotunda düzenle ↗</a>
         </div>
        </div>
@@ -144,7 +146,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
    <p class="maas-not maas-dokum-not">Bordro düzeninde devletin ödediği emekli keseneği karşılığı ile genel sağlık sigortası devlet payı hem gelire hem kesintiye yazılır; net maaşı etkilemez. İl adalet tazminatı özel hizmet tazminatı satırının içinde gösterilir.</p>
   </section>
   <section class="panel" data-solid><div class="panel__head"><h2>Hesap hakkında</h2></div><div class="prose prose--kisa">
-   <p>Katsayılar Hazine ve Maliye Bakanlığı genelgesinden alınır. Kıdem aylığı en fazla 25 yıl üzerinden hesaplanır. 14 günlük fark, yeni ve önceki dönemin katsayı farklarının 14/30'u üzerinden hesaplanır.</p>
+   <p>Katsayılar Hazine ve Maliye Bakanlığı genelgesinden alınır. Kıdem aylığı en fazla 25 yıl üzerinden hesaplanır. Peşin aylıkta 1–14 Ocak farkı 14/31, 1–14 Temmuz farkı 14/30 oranıyla hesaplanır. 15–17 Haziran ve 15–17 Aralık tarihlerinde gelecek ödeme dönemi önceden seçilir.</p>
    <p>Kurum bordrolarında işveren primleri hem gelir hem kesinti toplamına eklenebilir. Burada çalışana ait gelir ve kesintiler gösterilir; bu sunum farkı net tutarı değiştirmez.</p>
    <p>Gelir vergisi seçilen dönemin yılına ait ücret tarifesiyle kümülatif hesaplanır; seçilen ayın asgari ücret istisnası düşülür. Önceki matrahı sıfır bırakmak, yıl içindeki vergi dilimi etkisini hesaba katmaz. Bu ay ek ders gibi başka ödemelerde kullanılan vergi istisnalarını gelişmiş seçeneklere girin.</p>
    <p>2026–2027 ortak ödemelerinde <a href="https://www.csgb.gov.tr/Media/azfbgoou/2025-1-say%C4%B1l%C4%B1-kamu-g%C3%B6revlileri-hakem-kurulu-karar%C4%B1.pdf">2025/1 sayılı Hakem Kurulu Kararı</a> esas alınır: aylık sendika ikramiyesi 707 gösterge, engelli çocuk yardımı %60 artırımlı, yabancı dil göstergesi 100 puan ilavelidir. Yabancı dil için kurumca yararlanma onayını ve tazminata hak kazandıran geçerli sınav puanını esas alın.</p>

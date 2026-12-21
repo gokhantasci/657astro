@@ -41,7 +41,9 @@ const kt=tahminKatsayilari(k,tahmin);
 const gelecek=soz?sozlesmeliMaas({...tahminVergiGirdisi(sg,tahmin,Number(donem.baslangic.slice(0,4))),ucret:Math.round(sg.ucret*kt.aylik/k.aylik*100)/100},kt,parametreler):emekliMaas(eg,kt,parametreler,dereceler);
 const sayilar=Array.from({length:11},(_,value)=>({value,label:String(value)}));
 const evetHayir=[{value:0,label:'Hayır'},{value:1,label:'Evet'}];
-const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,ayKatsayilari,donemler};
+const tahminId=`${tahmin.hedefYil}-${tahmin.hedefAy===1?'01':'07'}-01`;
+if(soz && !donemler.some(x=>x.id===tahminId))donemler.push({id:tahminId,ad:`${tahmin.hedefAy===1?'Ocak':'Temmuz'} ${tahmin.hedefYil} (Tahmini)`,aylar:[{value:tahmin.hedefAy,label:tahmin.hedefAy===1?'Ocak':'Temmuz'}],k:kt});
+const veri={tur,k,tahminId,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,ayKatsayilari,donemler};
 ---
 <Layout title={`${title} | 657.com.tr`} description={description} path={path} jsonLd={[{'@context':'https://schema.org','@type':'WebApplication',name:title,description,url:new URL(path,Astro.site).href,applicationCategory:'FinanceApplication',operatingSystem:'Tarayıcı',inLanguage:'tr-TR',isAccessibleForFree:true}]}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/?alan=maas">Maaş ve yolluk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{description}</p></div></div></div></header>
@@ -54,7 +56,13 @@ const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,a
      {soz ? <>
       <Bolum no={0} baslik="Hesaplama seçenekleri" aciklama="Katsayı dönemi ve ücret yöntemi" alanlar={['butceDonemi','ucretYontemi']}>
        <div class="maas-form__grid">
+        <Alan id="kip" label="Hesaplama" value="maas" options={[{value:'maas',label:'Aylık maaş'},{value:'maas+fark14',label:'Maaş + 14 günlük fark'}]}/>
         <Alan id="butceDonemi" label="Bütçe / katsayı dönemi" value={donem.baslangic} options={donemler.map(d=>({value:d.id,label:d.ad}))}/>
+        <div class="maas-tam" data-d-tahmin hidden>
+          <p class="maas-not">Tahmini dönem. Sözleşme ücreti için katsayı oranında artış varsayılır.</p>
+          {tahmin.vergiYili!==tahmin.hedefYil && <><p>Yeni yıl verileri doğrulanana kadar {tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.</p>
+          <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret tahmini (TL, isteğe bağlı)'} type="text" value=""/></>}
+        </div>
         <Alan id="ucretYontemi" label="Ücret ve ek ödeme" value="otomatik" options={[{value:'otomatik',label:'Kaynak cetvelden örnek ücret getir'},{value:'elle',label:'Sözleşmedeki ücret ve oranı elle gir'}]}/>
        </div>
       </Bolum>
@@ -116,8 +124,10 @@ const veri={tur,k,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylikKatsayi,a
     </form>
    </section>
    <div class="maas-ozet-grubu"><section class="panel sonuc" data-solid><div class="panel__head"><h2>Sonuç</h2></div>
-    <div class="sonuc__ana" role="status" aria-live="polite"><p class="sonuc__etiket">{soz?'Net aylık maaş':'Emekli aylığı'}</p><p class="sonuc__deger num" data-d-net>{tl(r.net)}</p></div>
+    <div class="sonuc__ana" role="status" aria-live="polite"><p class="sonuc__etiket" data-d-net-etiket>{soz?'Net aylık maaş':'Emekli aylığı'}</p><p class="sonuc__deger num" data-d-net>{tl(r.net)}</p></div>
+    {soz && <p data-d-fark hidden class="maas-not"></p>}
     <dl class="sonuc__satirlar">
+    {soz && <div><dt>Faydalanılan GV istisnası</dt><dd class="num" data-d-gvist>—</dd></div>}
      <div><dt>{soz?'Gelirler toplamı':'Bağlama öncesi toplam'}</dt><dd class="num" data-d-gelir>{tl(r.gelir)}</dd></div>
      {soz ? <div><dt>Kesintiler toplamı</dt><dd class="num" data-d-kesinti>{tl('kesinti' in r?r.kesinti:0)}</dd></div> : <>
       <div><dt>Aylık bağlama oranı</dt><dd class="num" data-d-baglama>%{(er.baglama*100).toLocaleString('tr-TR',{maximumFractionDigits:2})}</dd></div>

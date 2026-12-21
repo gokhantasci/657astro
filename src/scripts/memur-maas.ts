@@ -1,6 +1,8 @@
+import { farkDonemi, odemeDonemi } from '../lib/maas-donemi';
+import { vergiSenaryosu } from '../lib/maas-tahmini';
 import { memurMaas, type MaasGirdi, type MaasKatsayilari, type MaasParametreleri, type DereceSatiri } from '../lib/memur-maas';
 import { donemAylari } from '../lib/maas-donemi';
-import { tl, katsayi, sayiOku } from '../lib/bicim';
+import { tl, katsayi, sayiOku, ondalik } from '../lib/bicim';
 import { maasTahmininiGuncelle, maasTahmininiTemizle } from './maas-tahmini';
 import { tahminKatsayilari, tahminVergiGirdisi, oranIleTahminKatsayilari, oranIleFarkKatsayilari, maasTahmini } from '../lib/maas-tahmini';
 import { maasOzeti } from '../lib/maas-ozeti';
@@ -93,7 +95,10 @@ if (form) {
      const okunan = sayiOku(senaryoInput.value);
      if (Number.isFinite(okunan) && okunan >= -50 && okunan <= 200) zam = okunan;
     }
-    d.maas = oranIleTahminKatsayilari(baz.maas, zam);
+    const yil = Number(d.baslangic.slice(0,4));
+    const vergi = ilkTahminVergisi ?? baz.maas.vergi;
+    const brut = document.querySelector<HTMLInputElement>('#asgariSenaryo')?.value ?? '';
+    d.maas = vergiSenaryosu({ ...oranIleTahminKatsayilari(baz.maas, zam), vergi }, yil, brut);
     d.fark14 = oranIleFarkKatsayilari(baz.maas, d.maas);
    }
 
@@ -106,13 +111,13 @@ if (form) {
    // "Maaş + 14 günlük fark": ana sonuç aylık maaştır; fark ayrı satırda, fark katsayılarıyla hesaplanır.
    const farkSatir = out('fark-satir');
    if (value('kip') === 'maas+fark14' && d.fark14) {
-    const f = memurMaas({ ...g, kip: 'fark14' }, d.fark14, data.parametreler, data.dereceler);
+    const f = memurMaas({ ...g, kip: 'fark14', oncekiMatrah:(g.oncekiMatrah??0)+r.vergiMatrahi }, d.fark14, data.parametreler, data.dereceler);
     if (!f.eksik && Number.isFinite(f.net)) { out('fark').textContent = tl(f.net); farkSatir.hidden = false; } else farkSatir.hidden = true;
    } else farkSatir.hidden = true;
    out('net').textContent = tl(r.net); out('gelir').textContent = tl(r.gelir); out('kesinti').textContent = tl(r.kesinti);
    out('katsayi').textContent = d.tahmini ? `${katsayi(k.aylik)} (Tahmini)` : katsayi(k.aylik);
    out('vergiMatrahi').textContent = tl(r.vergiMatrahi); out('gelirVergisi').textContent = tl(r.gelirVergisi); out('gvKullanilanIstisna').textContent = tl(r.gvKullanilanIstisna);
-   out('etiket').textContent = d.tahmini ? (g.kip === 'maas' ? 'Tahmini net aylık maaş (Ocak 2027)' : 'Tahmini net 14 günlük fark') : (g.kip === 'maas' ? 'Net aylık maaş' : 'Net 14 günlük fark');
+   out('etiket').textContent = d.tahmini ? (g.kip === 'maas' ? `Tahmini net aylık maaş (${d.baslangic.slice(5,7)==='01'?'Ocak':'Temmuz'} ${d.baslangic.slice(0,4)})` : 'Tahmini net 14 günlük fark') : (g.kip === 'maas' ? 'Net aylık maaş' : 'Net 14 günlük fark');
    const kosul = data.parametreler.unvanKurallari?.[u.kod]?.varyantlar?.[g.unvanKosulu ?? ''];
    const ozet = maasOzeti(g, kosul?.ad);
    out('aciklama').textContent = ozet.join(' · ');
@@ -120,14 +125,15 @@ if (form) {
    renderBordro(bordroOlustur(r, g, data.parametreler, { unvanAd: u.ad, yil: Number(d.baslangic.slice(0, 4)), ayAd: (field('ay') as HTMLSelectElement).selectedOptions[0]?.textContent ?? '' }));
    maasTahmininiGuncelle(t => {
     const baz = [...data.donemler].filter(x => !x.tahmini).sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
-    const yeni = memurMaas({ ...tahminVergiGirdisi(g, t, Number(baz.baslangic.slice(0, 4))), kip: 'maas' }, tahminKatsayilari(baz.maas, t), data.parametreler, data.dereceler);
+    const yeniK = vergiSenaryosu(tahminKatsayilari(baz.maas, t), t.hedefYil, d.tahmini ? (document.querySelector<HTMLInputElement>('#asgariSenaryo')?.value ?? '') : '');
+    const yeni = memurMaas({ ...tahminVergiGirdisi(g, t, Number(baz.baslangic.slice(0, 4))), kip: 'maas' }, yeniK, data.parametreler, data.dereceler);
     if (yeni.eksik) throw Error(yeni.eksikNedeni);
-    const yeniK = tahminKatsayilari(baz.maas, t);
-    const fark = memurMaas({ ...g, kip: 'fark14', ay: t.hedefAy }, { ...yeniK, aylik: yeniK.aylik - baz.maas.aylik, taban: yeniK.taban - baz.maas.taban, yanOdeme: yeniK.yanOdeme - baz.maas.yanOdeme }, data.parametreler, data.dereceler);
+    const fark = memurMaas({ ...tahminVergiGirdisi(g, t, Number(baz.baslangic.slice(0, 4))), kip: 'fark14', oncekiMatrah: (t.hedefYil!==Number(baz.baslangic.slice(0,4)) ? 0 : g.oncekiMatrah??0) + yeni.vergiMatrahi }, { ...yeniK, aylik: yeniK.aylik - baz.maas.aylik, taban: yeniK.taban - baz.maas.taban, yanOdeme: yeniK.yanOdeme - baz.maas.yanOdeme }, data.parametreler, data.dereceler);
     return { net: yeni.net, ...(t.tam && !fark.eksik ? { fark14: fark.net } : {}), not: t.tam ? 'Altı ayın resmî verileri veya girdiğiniz tahminler kullanıldı. 14 günlük fark katsayı farkı üzerinden hesaplanmıştır; dönem başındaki kişisel bordro/vergi koşulları sonucu değiştirebilir.' : '' };
    });
    aracSonucu(form!);
   } catch (e) {
+   out('fark-satir').hidden = true;
    maasTahmininiTemizle(); hata.textContent = (e as Error).message; hata.hidden = false;
    for (const s of ['net', 'gelir', 'kesinti', 'vergiMatrahi', 'gelirVergisi', 'gvKullanilanIstisna']) out(s).textContent = '—';
    out('aciklama').textContent = 'Hesaplama tamamlanamadı.'; out('gelir-kalemleri').replaceChildren(); out('kesinti-kalemleri').replaceChildren(); out('b-personel').replaceChildren(); out('b-vergi').replaceChildren();
@@ -144,9 +150,11 @@ if (form) {
  function aylariGuncelle() {
   const d = data.donemler.find(d => d.baslangic === value('donem'))!, ay = field('ay') as HTMLSelectElement, onceki = ay.value;
   ay.replaceChildren(...donemAylari(d).map(a => new Option(a.label, String(a.value))));
+  if (ay.value === '1') {
+   for (const key of ['oncekiMatrah','kullanilanGvIstisna','kullanilanDvIstisna']) field(key).value = '0';
+  }
   if (d.tahmini) {
-   ay.value = '1';
-   field('oncekiMatrah').value = '0';
+   ay.value = String(Number(d.baslangic.slice(5,7)));
   } else if (Array.from(ay.options).some(o => o.value === onceki)) {
    ay.value = onceki;
   }
@@ -203,9 +211,16 @@ if (form) {
  });
  form.addEventListener('submit', e => { e.preventDefault(); hesapla(); });
 
+ const ilkTahminVergisi = data.donemler.find(x => x.tahmini)?.maas.vergi;
  const buAy = () => {
-  const ay = field('ay') as HTMLSelectElement, v = String(new Date().getMonth() + 1), d = data.donemler.find(d => d.baslangic === value('donem'))!;
-  if (new Date().getFullYear() === Number(d.baslangic.slice(0, 4)) && Array.from(ay.options).some(o => o.value === v) && ay.value !== v) { ay.value = v; return true; } return false;
+  const params = new URLSearchParams(location.search);
+  if (['donem','ay','kip'].some(x => params.has(x))) return;
+  const hedef = farkDonemi();
+  const secim = hedef && data.donemler.some(x => x.baslangic === hedef.baslangic && x.fark14) ? hedef : odemeDonemi();
+  if (!data.donemler.some(x => x.baslangic === secim.baslangic && (hedef || !x.tahmini))) return;
+  field('donem').value = secim.baslangic;
+  aylariGuncelle();
+  field('ay').value = String(secim.ay);
  };
 
  out('sifirla').addEventListener('click', () => { form.reset(); aylariGuncelle(); buAy(); kipiAyaGore(); kosullariGuncelle(); out('profil').hidden = true; hesapla(); });
@@ -215,7 +230,7 @@ if (form) {
  document.querySelector('[data-m-senaryo-sifirla]')?.addEventListener('click', () => {
   const d = data.donemler.find(d => d.baslangic === value('donem'));
   if (d && senaryoInput) {
-   senaryoInput.value = String(d.varsayilanZam ?? 8.56).replace('.', ',');
+   senaryoInput.value = ondalik(d.varsayilanZam ?? 8.56);
    hesapla();
   }
  });
@@ -228,7 +243,7 @@ if (form) {
    const kayit = JSON.parse(localStorage.getItem(`657:enflasyon-tahmin:${tv.donem}`) ?? '{}') ?? {};
    if (Object.keys(kayit).length > 0) {
     const t = maasTahmini(JSON.parse(el.textContent!), kayit);
-    if (Number.isFinite(t.kumulatifZam)) senaryoInput.value = String(t.kumulatifZam).replace('.', ',');
+    if (Number.isFinite(t.kumulatifZam)) senaryoInput.value = ondalik(t.kumulatifZam);
    }
   }
  } catch { /* varsayılan oran korunur */ }
@@ -249,5 +264,7 @@ if (form) {
   else if (/^\d{1,3}$/.test(v)) el.value = v;
  }
  kipiAyaGore();
+ const kipParam = query.get('kip');
+ if (kipParam==='maas' || ((kipParam==='maas+fark14'||kipParam==='fark14') && data.donemler.find(x=>x.baslangic===value('donem'))?.fark14)) field('kip').value=kipParam;
  otomatikHesapla(form,hesapla);
 }

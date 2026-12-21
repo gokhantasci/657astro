@@ -39,7 +39,7 @@ export function sozlesmeliMaas(g:SozlesmeliGirdi,k:MaasKatsayilari,p:DigerParame
  const gelir=r2(brutUcret+sendika+es+cocuk+ek+seyyanen),kesinti=r2(gv+damga+emekli+gss+sendikaKes+bes+ilksan+diger);
  const satirlar:Satir[]=[{ad:'Sözleşme ücreti',oran:'',tutar:g.ucret},{ad:'Aile yardımı (eş)',oran:'',tutar:es},{ad:'Aile yardımı (çocuk)',oran:'',tutar:cocuk},{ad:'Ek taban aylık',oran:`${g.ekTabanGosterge??0} gösterge`,tutar:ekTaban},{ad:'Ek ödeme',oran:`%${oran}`,tutar:ek},{ad:'Seyyanen ödeme',oran:'',tutar:seyyanen},{ad:'Sendika ikramiyesi',oran:'',tutar:sendika},{ad:'Gelir vergisi',oran:'',tutar:-r2(gv)},{ad:'Damga vergisi',oran:'',tutar:-damga},{ad:'Emekli keseneği',oran:'',tutar:-emekli},{ad:'GSS primi',oran:'',tutar:-gss},{ad:'Sendika kesintisi',oran:'',tutar:-sendikaKes}];
  satirlar.push({ad:'BES kesintisi',oran:`%${g.besOran??0}`,tutar:-bes},{ad:'İLKSAN aidatı',oran:g.ilksan===2?'Çift aidat':'Tek aidat',tutar:-ilksan},{ad:'Diğer kesinti',oran:'',tutar:-diger});
- return {gelir,kesinti,net:r2(gelir-kesinti),vergiMatrahi,pek,satirlar:satirlar.filter(s=>s.tutar!==0)};
+ return {gelir,kesinti,net:r2(gelir-kesinti),vergiMatrahi,pek,gvKullanilanIstisna:yuvarla(hamGv-gv),satirlar:satirlar.filter(s=>s.tutar!==0)};
 }
 /** Aynı sözleşme ve kişisel bilgilerle, sözleşme başlangıcından ödeme ayına kadar matrah. */
 export function sozlesmeliOncekiMatrah(g:SozlesmeliGirdi,baslangicAy:number,k:MaasKatsayilari,aylar:{ay:number;k:MaasKatsayilari}[],p:DigerParametreler){
