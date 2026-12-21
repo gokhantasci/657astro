@@ -1,0 +1,438 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import trHarita from '../../data/tr-iller-harita.json';
+import sonDepremler from '../../data/son-depremler.json';
+
+const baslik = 'Son Depremler — Türkiye Canlı Deprem Listesi ve Haritası';
+const aciklama = 'AFAD ve Kandilli Rasathanesi (KOERI) kaynaklarından Türkiye ve yakın çevresindeki son depremler, etkileşimli 81 il haritası, büyüklük dağılımı ve saatlik grafik.';
+const baslangicVeri = {
+  guncelleme: sonDepremler.guncelleme,
+  kaynak: sonDepremler.kaynak,
+  afad: sonDepremler.afad,
+  kandilli: sonDepremler.kandilli,
+  proj: trHarita.proj,
+};
+---
+<Layout title={`${baslik} | 657.com.tr`} description={aciklama} path="/deprem/">
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span>/</span><span aria-current="page">Son Depremler</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>Son Depremler</h1>
+          <p>AFAD ve Kandilli (KOERI) kayıtları · Türkiye ve yakın çevresi · Tüm saatler TSİ (UTC+3)</p>
+        </div>
+        <div class="dep-durum-bar">
+          <span class="dep-live-pill" data-dep-durum>Snapshot hazır</span>
+          <span class="dep-guncel" data-dep-guncel></span>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-dep-yenile>Yenile</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page dep-page">
+    <!-- Son 24 saatin en büyüğü -->
+    <section class="panel dep-enbuyuk" data-solid aria-live="polite" data-dep-enbuyuk-kart hidden>
+      <div class="dep-enbuyuk__sol">
+        <div class="dep-enbuyuk__etiket">Son 24 saatin en büyük depremi</div>
+        <div class="dep-enbuyuk__baslik">
+          <span class="dep-enbuyuk__mag num" data-dep-enbuyuk-mag>—</span>
+          <div>
+            <strong data-dep-enbuyuk-yer>—</strong>
+            <p data-dep-enbuyuk-detay>—</p>
+          </div>
+        </div>
+      </div>
+      <div class="dep-enbuyuk__sag">
+        <button type="button" class="btn btn--quiet" data-dep-enbuyuk-odak>Haritada göster</button>
+      </div>
+    </section>
+
+    <!-- 4 özet kart -->
+    <section class="dep-kpi-grid" aria-label="Deprem özeti">
+      <div class="panel dep-kpi" data-solid>
+        <span class="dep-kpi__etiket">Toplam deprem</span>
+        <strong class="dep-kpi__deger num" data-dep-kpi-toplam>0</strong>
+        <span class="dep-kpi__alt" data-dep-kpi-sure>seçili aralık</span>
+      </div>
+      <div class="panel dep-kpi" data-solid>
+        <span class="dep-kpi__etiket">3,0 ve üzeri</span>
+        <strong class="dep-kpi__deger num" data-dep-kpi-3ust>0</strong>
+        <span class="dep-kpi__alt" data-dep-kpi-3oran>%0 oranında</span>
+      </div>
+      <div class="panel dep-kpi" data-solid>
+        <span class="dep-kpi__etiket">Son deprem</span>
+        <strong class="dep-kpi__deger num" data-dep-kpi-son>—</strong>
+        <span class="dep-kpi__alt" data-dep-kpi-son-goreli>—</span>
+      </div>
+      <div class="panel dep-kpi" data-solid>
+        <span class="dep-kpi__etiket">Ort. derinlik</span>
+        <strong class="dep-kpi__deger num" data-dep-kpi-derinlik>—</strong>
+        <span class="dep-kpi__alt">kilometre</span>
+      </div>
+    </section>
+
+    <!-- Harita + Analiz -->
+    <div class="dep-split">
+      <section class="panel dep-harita-panel" data-solid aria-labelledby="dep-harita-baslik">
+        <div class="panel__head">
+          <h2 id="dep-harita-baslik">Türkiye Deprem Haritası</h2>
+          <div class="dep-legend" aria-label="Büyüklük renkleri">
+            <span><i class="dep-dot dep-dot--m1"></i>&lt;2,0</span>
+            <span><i class="dep-dot dep-dot--m2"></i>2,0–2,9</span>
+            <span><i class="dep-dot dep-dot--m3"></i>3,0–3,9</span>
+            <span><i class="dep-dot dep-dot--m4"></i>4,0+</span>
+          </div>
+        </div>
+        <div class="dep-harita-wrap">
+          <svg
+            id="dep-svg"
+            viewBox={trHarita.viewBox}
+            role="img"
+            aria-label="Türkiye 81 il deprem haritası"
+          >
+            <g class="dep-iller">
+              {trHarita.iller.map(il => (
+                <path
+                  d={il.d}
+                  data-il-ad={il.ad}
+                  class="dep-il"
+                >
+                  <title>{il.ad}</title>
+                </path>
+              ))}
+            </g>
+            <g id="dep-pinler"></g>
+          </svg>
+        </div>
+        <div class="dep-secili" data-dep-secili>
+          <p class="dep-secili__bos">Bir depreme veya ile tıklayarak ayrıntıları ve koordinat bağlantılarını görebilirsiniz.</p>
+        </div>
+      </section>
+
+      <div class="dep-analiz-sutun">
+        <section class="panel" data-solid aria-labelledby="dep-dagilim-baslik">
+          <div class="panel__head"><h2 id="dep-dagilim-baslik">Büyüklük Dağılımı</h2></div>
+          <div class="dep-bars" data-dep-dagilim></div>
+        </section>
+
+        <section class="panel" data-solid aria-labelledby="dep-iller-baslik">
+          <div class="panel__head">
+            <h2 id="dep-iller-baslik">En Hareketli İller</h2>
+            <small class="dep-muted">Tıklayınca süzülür</small>
+          </div>
+          <div class="dep-top-iller" data-dep-top-iller></div>
+        </section>
+
+        <section class="panel" data-solid aria-labelledby="dep-saat-baslik">
+          <div class="panel__head"><h2 id="dep-saat-baslik">Saatlik Deprem Sayısı (Son 24 Saat)</h2></div>
+          <svg id="dep-saat-svg" viewBox="0 0 360 110" class="dep-saat-svg" role="img" aria-label="Saatlik deprem sayısı grafiği"></svg>
+        </section>
+      </div>
+    </div>
+
+    <!-- Filtreler ve Liste -->
+    <section class="panel dep-liste-panel" data-solid aria-labelledby="dep-liste-baslik">
+      <div class="panel__head dep-liste-head">
+        <div>
+          <h2 id="dep-liste-baslik">Deprem Listesi</h2>
+          <p class="dep-muted" data-dep-liste-ozet>Yükleniyor…</p>
+        </div>
+        <label class="dep-auto-label">
+          <input type="checkbox" checked data-dep-oto />
+          <span>60 sn otomatik yenile</span>
+        </label>
+      </div>
+
+      <div class="dep-filtreler" role="search" aria-label="Deprem filtreleri">
+        <label class="dep-alan">
+          <span>Kaynak</span>
+          <select data-dep-kaynak>
+            <option value="afad">AFAD</option>
+            <option value="kandilli">Kandilli (KOERI)</option>
+          </select>
+        </label>
+        <label class="dep-alan">
+          <span>Süre</span>
+          <select data-dep-saat>
+            <option value="24">Son 24 saat</option>
+            <option value="72">Son 3 gün (AFAD)</option>
+            <option value="168">Son 7 gün (AFAD)</option>
+          </select>
+        </label>
+        <label class="dep-alan">
+          <span>En az büyüklük</span>
+          <select data-dep-min>
+            <option value="0">Tümü</option>
+            <option value="2">2,0 ve üzeri</option>
+            <option value="3">3,0 ve üzeri</option>
+            <option value="4">4,0 ve üzeri</option>
+            <option value="5">5,0 ve üzeri</option>
+          </select>
+        </label>
+        <label class="dep-alan">
+          <span>Sıralama</span>
+          <select data-dep-sirala>
+            <option value="tarih">En yeni</option>
+            <option value="buyukluk">En büyük</option>
+            <option value="derinlik">En sığ</option>
+          </select>
+        </label>
+        <label class="dep-alan dep-alan--ara">
+          <span>İl veya yer ara</span>
+          <input type="search" placeholder="Örn: Van, Malatya, Sakarya…" data-dep-ara />
+        </label>
+        <button type="button" class="btn btn--quiet btn--kucuk dep-temizle" data-dep-temizle>Temizle</button>
+      </div>
+
+      <div class="tablo-sar dep-tablo-sar">
+        <table class="dokum dep-tablo">
+          <thead>
+            <tr>
+              <th scope="col">Tarih / Saat (TSİ)</th>
+              <th scope="col" class="num">Büyüklük</th>
+              <th scope="col">Yer / İl</th>
+              <th scope="col" class="num">Derinlik</th>
+              <th scope="col">Harita</th>
+            </tr>
+          </thead>
+          <tbody data-dep-govde></tbody>
+        </table>
+      </div>
+      <p class="dep-not">
+        Veri kaynakları:
+        <a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">AFAD Deprem Dairesi</a> ve
+        <a href="http://www.koeri.boun.edu.tr/scripts/lst1.asp" target="_blank" rel="noopener noreferrer">Boğaziçi Ü. Kandilli Rasathanesi (KOERI)</a>.
+        Gösterilen değerler bilgilendirme amaçlıdır; resmî açıklama ve acil durum uyarılarında AFAD esas alınır.
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="dep-baslangic" set:html={JSON.stringify(baslangicVeri)} />
+</Layout>
+
+<style>
+  .dep-page { display: grid; gap: 20px; }
+  .dep-durum-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .dep-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: color-mix(in srgb, #16a34a 15%, transparent);
+    color: light-dark(#15803d, #86efac);
+  }
+  .dep-live-pill[data-durum="hata"] {
+    background: color-mix(in srgb, #d97706 16%, transparent);
+    color: light-dark(#92400e, #fcd34d);
+  }
+  .dep-guncel { font-size: 12.5px; color: var(--color-ink-2); }
+  .dep-muted { margin: 0; font-size: 12.5px; color: var(--color-ink-2); }
+
+  .dep-enbuyuk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 4px solid #dc2626;
+  }
+  .dep-enbuyuk__etiket {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-2);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .dep-enbuyuk__baslik { display: flex; align-items: center; gap: 14px; }
+  .dep-enbuyuk__mag {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: color-mix(in srgb, #dc2626 16%, transparent);
+    color: light-dark(#991b1b, #fca5a5);
+  }
+  .dep-enbuyuk__baslik strong { font-size: 18px; color: var(--color-ink); }
+  .dep-enbuyuk__baslik p { margin: 2px 0 0; font-size: 13.5px; color: var(--color-ink-2); }
+
+  .dep-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 820px) { .dep-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dep-kpi { display: grid; gap: 4px; }
+  .dep-kpi__etiket { font-size: 12.5px; color: var(--color-ink-2); font-weight: 500; }
+  .dep-kpi__deger { font-size: 26px; line-height: 1.1; color: var(--color-ink); }
+  .dep-kpi__alt { font-size: 12px; color: var(--color-ink-2); }
+
+  .dep-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .dep-split { grid-template-columns: 1fr; } }
+  .dep-analiz-sutun { display: grid; gap: 16px; }
+
+  .dep-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--color-ink-2); }
+  .dep-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dep-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+  .dep-dot--m1 { background: #64748b; }
+  .dep-dot--m2 { background: #0284c7; }
+  .dep-dot--m3 { background: #d97706; }
+  .dep-dot--m4 { background: #dc2626; }
+
+  .dep-harita-wrap {
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    padding: 8px;
+    background: light-dark(#f1f5f9, #0f172a);
+    overflow: hidden;
+  }
+  #dep-svg { width: 100%; height: auto; display: block; }
+  :global(.dep-il) {
+    fill: light-dark(#ffffff, #1e293b);
+    stroke: light-dark(#cbd5e1, #334155);
+    stroke-width: 1.2;
+    cursor: pointer;
+    transition: fill 0.15s ease;
+  }
+  :global(.dep-il:hover) {
+    fill: light-dark(#e0f2fe, #26354d);
+  }
+  :global(.dep-pin) {
+    cursor: pointer;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    transition: r 0.15s ease, opacity 0.15s ease;
+  }
+  :global(.dep-pin--secili) {
+    stroke: #111827;
+    stroke-width: 3;
+  }
+
+  .dep-secili {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    font-size: 13.5px;
+  }
+  .dep-secili__bos { margin: 0; color: var(--color-ink-2); }
+  :global(.dep-secili__satir) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  :global(.dep-secili__linkler) { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; }
+
+  .dep-bars { display: grid; gap: 9px; }
+  :global(.dep-bar-row) {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 46px;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+  }
+  :global(.dep-bar-track) {
+    height: 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    overflow: hidden;
+  }
+  :global(.dep-bar-fill) { height: 100%; border-radius: 999px; }
+
+  .dep-top-iller { display: flex; flex-wrap: wrap; gap: 8px; }
+  :global(.dep-il-chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  :global(.dep-il-chip:hover), :global(.dep-il-chip[aria-pressed="true"]) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, var(--color-paper));
+  }
+  :global(.dep-il-chip strong) { font-variant-numeric: tabular-nums; }
+
+  .dep-saat-svg { width: 100%; height: auto; display: block; }
+
+  .dep-liste-head { align-items: center; gap: 12px; flex-wrap: wrap; }
+  .dep-auto-label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--color-ink-2); cursor: pointer; }
+  .dep-filtreler {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 980px) { .dep-filtreler { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .dep-filtreler { grid-template-columns: 1fr; } }
+  .dep-alan { display: grid; gap: 4px; font-size: 12.5px; color: var(--color-ink-2); }
+  .dep-alan select, .dep-alan input {
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 13.5px;
+  }
+  .dep-temizle { min-height: 38px; }
+
+  .dep-tablo-sar { overflow-x: auto; }
+  .dep-tablo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  :global(.dep-tablo tr[data-id]) { cursor: pointer; }
+  :global(.dep-tablo tr[data-id]:hover) { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+  :global(.dep-tablo tr[data-secili="1"]) { background: color-mix(in srgb, var(--color-accent) 13%, transparent); }
+  :global(.dep-mag-pill) {
+    display: inline-block;
+    min-width: 44px;
+    text-align: center;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  :global(.dep-mag-pill--m1) { background: color-mix(in srgb, #64748b 16%, transparent); color: light-dark(#334155, #cbd5e1); }
+  :global(.dep-mag-pill--m2) { background: color-mix(in srgb, #0284c7 16%, transparent); color: light-dark(#075985, #7dd3fc); }
+  :global(.dep-mag-pill--m3) { background: color-mix(in srgb, #d97706 18%, transparent); color: light-dark(#92400e, #fcd34d); }
+  :global(.dep-mag-pill--m4) { background: color-mix(in srgb, #dc2626 18%, transparent); color: light-dark(#991b1b, #fca5a5); }
+  :global(.dep-goreli) { display: block; font-size: 11.5px; color: var(--color-ink-2); }
+
+  .dep-not {
+    margin: 14px 0 0;
+    font-size: 12.5px;
+    color: var(--color-ink-2);
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  import '../../scripts/deprem';
+</script>

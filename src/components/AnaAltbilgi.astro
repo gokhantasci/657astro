@@ -4,7 +4,7 @@ import { kurumsal } from '../lib/kurumsal-baglantilar';
 interface Props { hata?: boolean }
 const { hata = false } = Astro.props;
 const groups = [
-  ['Gündem', [['Son haberler','/yazilar/kategori/haberler/'],['Kurum duyuruları','/kurum-haberleri/'],['Tüm yazılar','/yazilar/'],['Tüm sayfalar','/tum-sayfalar/']]],
+  ['Gündem', [['Son haberler','/yazilar/kategori/haberler/'],['Kurum duyuruları','/kurum-haberleri/'],['Son depremler','/deprem/'],['Tüm yazılar','/yazilar/'],['Tüm sayfalar','/tum-sayfalar/']]],
   ['Maaş ve yolluk', [['Memur maaşı','/memur-maas-hesaplama/'],['Sözleşmeli maaşı','/sozlesmeli-memur-maas-hesaplama/'],['Emekli maaşı','/emekli-memur-maas-hesaplama/'],['Enflasyon farkı','/enflasyon-farki-hesaplama-robotu/']]],
   ['Araçlar', [['Tüm araçlar','/araclar/'],['Teftiş kontrolleri','/bolum/teftis/'],['Yargılama gideri','/yargilamagideri/'],['Kesinleşme','/kesinlesme/']]],
   ['Mevzuat', [['Hukuk sözlüğü','/hukuk-sozlugu/'],['Tarifeler','/bolum/tarifeler/'],['DPB görüşleri','/devlet-personel-baskanligi-mutalaalari/'],['Adalet genelgeleri','/adalet-bakanligi-genelgeleri/']]],

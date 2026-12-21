@@ -6,7 +6,7 @@ import unittest
 import uuid
 import subprocess
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from app import create_app, github_publish
 
@@ -222,6 +222,32 @@ class OneriTest(unittest.TestCase):
         self.assertEqual(restarted['baslangic'],old.json['baslangic'])
         self.assertEqual(self.client.get(endpoint,query_string={'path':'/../yanlis/'}).status_code,400)
         self.assertEqual(self.client.get(endpoint,query_string={'path':'/yeni/'}).json['bugun'],0)
+
+    def test_deprem_endpoint_validates_and_normalizes(self):
+        self.assertEqual(self.client.get('/api/deprem?kaynak=hatali').status_code, 400)
+        self.assertEqual(self.client.get('/api/deprem?kaynak=afad&saat=12').status_code, 400)
+        sample_afad = json.dumps([{
+            'eventID': '999001',
+            'date': '2026-12-21T12:40:36',
+            'latitude': '38.97083',
+            'longitude': '43.70767',
+            'depth': '13.73',
+            'magnitude': '5.4',
+            'type': 'MW',
+            'location': 'Muradiye (Van)',
+            'province': 'Van',
+            'district': 'Muradiye',
+        }]).encode('utf-8')
+        mock_resp = MagicMock()
+        mock_resp.__enter__.return_value.read.return_value = sample_afad
+        with patch('app.urllib.request.urlopen', return_value=mock_resp):
+            r = self.client.get('/api/deprem?kaynak=afad&saat=24')
+            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r.json['kaynak'], 'AFAD')
+            self.assertEqual(len(r.json['kayitlar']), 1)
+            ev = r.json['kayitlar'][0]
+            self.assertEqual((ev['id'], ev['il'], ev['buyukluk']), ('afad-999001', 'Van', 5.4))
+            self.assertEqual(ev['tarih'], '2026-12-21T12:40:36Z')
 
     def test_read_counter_istanbul_midnight(self):
         from datetime import datetime, timezone

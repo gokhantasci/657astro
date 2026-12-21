@@ -102,11 +102,12 @@ const ana = [
   { href: '/mevzuat/', label: 'Mevzuat' },
   { href: '/yazilar/', label: 'Yazılar' },
   { href: '/kurum-haberleri/', label: 'Duyurular' },
+  { href: '/deprem/', label: 'Deprem' },
   { href: '/dosyalar/', label: 'Dosyalar' },
   { href: '/asistan/', label: 'Asistan' },
 ];
 const aktifAlan=araclar.find(a=>a.path===path)?.category;
-const aktifMenu=(href:string)=>href===path||(href==='/dosyalar/'&&path.startsWith('/dosyalar/'))||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/mevzuat/'&&path.startsWith('/mevzuat/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
+const aktifMenu=(href:string)=>href===path||(href==='/deprem/'&&path.startsWith('/deprem/'))||(href==='/dosyalar/'&&path.startsWith('/dosyalar/'))||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/mevzuat/'&&path.startsWith('/mevzuat/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
 // WordPress adresleri korunur.
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#kurulus`, name: ayarlar.site.name, url: `${site}/`, logo: `${site}/logo.png`, description: ayarlar.site.aciklama, email: ayarlar.site.eposta,

@@ -11,6 +11,7 @@ import YaziKapagi from '../components/YaziKapagi.astro';
 import XKart from '../components/XKart.astro';
 import { kurumHaberleri, xKaynagiMi } from '../lib/kurum-haberleri';
 import haberAkisi from '../data/haber-akisi.json';
+import sonDepremlerVeri from '../data/son-depremler.json';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
 import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
 import { kategoriIkonu } from '../lib/arac-ikon';
@@ -32,6 +33,13 @@ const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data
 const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
 const xHaberleri = haberAkisi.xHaberleri.slice(0,10);
 const sonGonderiler = kurumHaberleri.filter(h => xKaynagiMi(h.source)).slice(0, 10);
+const sonDepremKayitlari = (sonDepremlerVeri.afad?.length ? sonDepremlerVeri.afad : sonDepremlerVeri.kandilli ?? []).slice(0, 5);
+const enBuyukDeprem = (sonDepremlerVeri.afad?.length ? sonDepremlerVeri.afad : sonDepremlerVeri.kandilli ?? []).reduce(
+  (en: (typeof sonDepremKayitlari)[number] | null, x: (typeof sonDepremKayitlari)[number]) => (!en || x.buyukluk > en.buyukluk ? x : en),
+  null
+);
+const saatTsi = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const depremSinif = (m: number) => m >= 4 ? 'm4' : m >= 3 ? 'm3' : m >= 2 ? 'm2' : 'm1';
 const kurumKisa = (ad?: string): string => {
   if (!ad) return '';
   const s = ad.trim();
@@ -229,8 +237,69 @@ const jsonLd = [
         </section>
       </div>
     </div>
+
+    {sonDepremKayitlari.length > 0 && (
+      <section class="home-deprem-strip" aria-labelledby="home-deprem-baslik" data-home-deprem>
+        <div class="home-deprem-head">
+          <div class="home-deprem-title">
+            <h2 id="home-deprem-baslik">Son Depremler</h2>
+            {enBuyukDeprem && (
+              <a class={`home-deprem-max home-deprem-mag--${depremSinif(enBuyukDeprem.buyukluk)}`} href={`/deprem/?id=${encodeURIComponent(enBuyukDeprem.id)}`}>
+                Son 24 saat en büyük: <strong class="num">{enBuyukDeprem.buyukluk.toFixed(1).replace('.', ',')} {enBuyukDeprem.tip}</strong> · {enBuyukDeprem.yer}
+              </a>
+            )}
+          </div>
+          <a class="sade-more" href="/deprem/">Canlı liste ve harita →</a>
+        </div>
+        <div class="home-deprem-list" data-home-deprem-list>
+          {sonDepremKayitlari.map((d) => (
+            <a class="home-deprem-item" href={`/deprem/?id=${encodeURIComponent(d.id)}`}>
+              <span class={`home-deprem-mag num home-deprem-mag--${depremSinif(d.buyukluk)}`}>{d.buyukluk.toFixed(1).replace('.', ',')}</span>
+              <span class="home-deprem-meta">
+                <strong>{d.yer}</strong>
+                <span>{saatTsi(d.tarih)} TSİ · {d.derinlik.toFixed(1).replace('.', ',')} km</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 </Layout>
+
+<script>
+  // Anasayfa son depremler şeridini canlı servis varsa sessizce günceller.
+  const listEl = document.querySelector<HTMLElement>('[data-home-deprem-list]');
+  if (listEl) {
+    const saat = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    const cls = (m: number) => m >= 4 ? 'm4' : m >= 3 ? 'm3' : m >= 2 ? 'm2' : 'm1';
+    fetch('/_657-servis/api/deprem?kaynak=afad&saat=24', { signal: AbortSignal.timeout(6000) })
+      .then(r => (r.ok ? r.json() : null))
+      .then((data: { kayitlar?: { id: string; tarih: string; buyukluk: number; yer: string; derinlik: number; tip: string }[] } | null) => {
+        const top = data?.kayitlar?.slice(0, 5) ?? [];
+        if (!top.length) return;
+        listEl.replaceChildren();
+        for (const d of top) {
+          const a = document.createElement('a');
+          a.className = 'home-deprem-item';
+          a.href = `/deprem/?id=${encodeURIComponent(d.id)}`;
+          const mag = document.createElement('span');
+          mag.className = `home-deprem-mag num home-deprem-mag--${cls(d.buyukluk)}`;
+          mag.textContent = d.buyukluk.toFixed(1).replace('.', ',');
+          const meta = document.createElement('span');
+          meta.className = 'home-deprem-meta';
+          const st = document.createElement('strong');
+          st.textContent = d.yer;
+          const sp = document.createElement('span');
+          sp.textContent = `${saat(d.tarih)} TSİ · ${d.derinlik.toFixed(1).replace('.', ',')} km`;
+          meta.append(st, sp);
+          a.append(mag, meta);
+          listEl.append(a);
+        }
+      })
+      .catch(() => {});
+  }
+</script>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-gundem]');
@@ -356,6 +425,92 @@ const jsonLd = [
   :global(html[data-theme="dark"]) .sade-hero {background:#0c0c0c}
   :global(html[data-theme="dark"]) .portal-araclar :global(:is(.vitrin__kart,.web-vitrin__kart)) {
     background:var(--color-paper-2); border-color:var(--color-rule);
+  }
+  .home-deprem-strip {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-paper-2);
+  }
+  .home-deprem-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .home-deprem-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+  }
+  .home-deprem-title h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .home-deprem-max {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  .home-deprem-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 900px) {
+    .home-deprem-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .home-deprem-list { grid-template-columns: 1fr; }
+  }
+  .home-deprem-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid var(--color-rule);
+    border-radius: 9px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .home-deprem-item:hover { border-color: var(--color-accent); }
+  .home-deprem-mag {
+    flex: none;
+    min-width: 38px;
+    text-align: center;
+    padding: 4px 6px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  .home-deprem-mag--m1 { background: color-mix(in srgb, #64748b 16%, transparent); color: light-dark(#334155, #cbd5e1); }
+  .home-deprem-mag--m2 { background: color-mix(in srgb, #0284c7 16%, transparent); color: light-dark(#075985, #7dd3fc); }
+  .home-deprem-mag--m3 { background: color-mix(in srgb, #d97706 18%, transparent); color: light-dark(#92400e, #fcd34d); }
+  .home-deprem-mag--m4 { background: color-mix(in srgb, #dc2626 18%, transparent); color: light-dark(#991b1b, #fca5a5); }
+  .home-deprem-meta {
+    display: grid;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--color-ink-2);
+  }
+  .home-deprem-meta strong {
+    color: var(--color-ink);
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .sade-hero {
     position: relative;

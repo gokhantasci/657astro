@@ -3367,6 +3367,622 @@
         "öğretmen eğitim yardımı",
         "657 ek madde 32"
       ]
+    },
+    {
+      "id": "askerlik-dogum-borclanmasi",
+      "title": "Askerlik/doğum borçlanması",
+      "category": "maas",
+      "path": "/askerlik-dogum-borclanmasi-hesaplama/",
+      "tasindi": true,
+      "description": "5510 sayılı Kanun m.41 uyarınca 2026 prime esas günlük kazanç alt/üst sınırlarıyla askerlik (%45) ve doğum (%32) borçlanmasını hesaplar.",
+      "keywords": "askerlik borçlanması 2026, doğum borçlanması hesaplama, günlük 495,45 tl, sgk borçlanma",
+      "hedefAnahtarlar": [
+        "askerlik borçlanması 2026",
+        "doğum borçlanması hesaplama",
+        "5510 madde 41"
+      ]
+    },
+    {
+      "id": "dul-yetim-ayligi",
+      "title": "Dul ve yetim aylığı",
+      "category": "maas",
+      "path": "/dul-yetim-ayligi-hesaplama/",
+      "tasindi": true,
+      "description": "5510 sayılı Kanun m.34 uyarınca vefat eden sigortalının aylığının eş, çocuk ve ana-babaya yasal pay oranlarını (%75 / %50 / %25) ve Hazine tabanını hesaplar.",
+      "keywords": "dul aylığı hesaplama, yetim aylığı hesaplama, %75 %50 %25 pay, en düşük emekli aylığı",
+      "hedefAnahtarlar": [
+        "dul ve yetim aylığı",
+        "ölüm aylığı payı",
+        "5510 madde 34"
+      ]
+    },
+    {
+      "id": "emekli-maasi",
+      "title": "SSK / Bağ-Kur emekli maaşı",
+      "category": "maas",
+      "path": "/emekli-maasi-hesaplama/",
+      "tasindi": true,
+      "description": "5510 sayılı Kanun m.29 uyarınca 2000–2008 ve 2008 sonrası prim günleri ile güncellenmiş ortalama kazançtan tahmini aylık bağlama oranını ve emekli aylığını hesaplar.",
+      "keywords": "emekli maaşı hesaplama 2026, ssk emekli aylığı, abo hesaplama, en düşük emekli maaşı",
+      "hedefAnahtarlar": [
+        "ssk emekli maaşı hesaplama",
+        "bağkur emekli maaşı",
+        "aylık bağlama oranı"
+      ]
+    },
+    {
+      "id": "emeklilik-yasi",
+      "title": "SSK emeklilik yaşı",
+      "category": "maas",
+      "path": "/emeklilik-yasi-hesaplama/",
+      "tasindi": true,
+      "description": "5510 m.28, geçici m.95 (EYT) ve 506 geçici m.81 uyarınca ilk sigorta girişine göre emeklilik yaşını, prim gününü ve en erken emeklilik tarihini hesaplar.",
+      "keywords": "emeklilik yaşı hesaplama 2026, ssk emeklilik tarihi, eyt prim günü, 7200 gün yaş",
+      "hedefAnahtarlar": [
+        "emeklilik yaşı hesaplama",
+        "ne zaman emekli olurum",
+        "eyt şartları"
+      ]
+    },
+    {
+      "id": "memur-emeklilik-yasi",
+      "title": "Memur emeklilik yaşı",
+      "category": "maas",
+      "path": "/memur-emeklilik-yasi-hesaplama/",
+      "tasindi": true,
+      "description": "5434 sayılı Kanun geçici m.205 (2008 öncesi memurlar) ve 5510 sayılı Kanun m.28 (2008 sonrası) uyarınca kadın ve erkek memurların emeklilik yaşını ve tarihini hesaplar.",
+      "keywords": "memur emeklilik yaşı hesaplama, 4/c ne zaman emekli olurum, 9000 gün emeklilik",
+      "hedefAnahtarlar": [
+        "memur emeklilik yaşı",
+        "4c emeklilik tarihi",
+        "5434 5510 emeklilik"
+      ]
+    },
+    {
+      "id": "engel-orani",
+      "title": "Engel oranı (Balthazard)",
+      "category": "kaynak",
+      "path": "/engel-orani-hesaplama/",
+      "tasindi": true,
+      "description": "Erişkinler İçin Engellilik Değerlendirmesi Yönetmeliği uyarınca birden fazla hastalığın oranını Balthazard formülüyle birleştirir, 65 yaş +%10 ekini ve hak eşiklerini gösterir.",
+      "keywords": "balthazard hesaplama, engel oranı birleştirme, 65 yaş %10 balthazard, çözger",
+      "hedefAnahtarlar": [
+        "balthazard formülü hesaplama",
+        "engel oranı hesaplama",
+        "engelli rapor oranı"
+      ]
+    },
+    {
+      "id": "engelli-ve-yasli-ayligi",
+      "title": "Engelli / 65 yaş aylığı",
+      "category": "maas",
+      "path": "/engelli-ve-yasli-ayligi-hesaplama/",
+      "tasindi": true,
+      "description": "2022 sayılı Kanun ve 2026 Bütçe Kanunu K cetveli kapsamında 65 yaş, %40–69 engelli, %70+ engelli ve engelli yakını aylıklarını ve gelir sınırını (1/3 net asgari ücret) hesaplar.",
+      "keywords": "engelli aylığı 2026, 65 yaş aylığı hesaplama, 9358,50 tl gelir sınırı, 2022 kanunu",
+      "hedefAnahtarlar": [
+        "engelli aylığı 2026",
+        "65 yaş aylığı ne kadar",
+        "2022 gelir sınırı"
+      ]
+    },
+    {
+      "id": "evde-bakim-maasi",
+      "title": "Evde bakım maaşı",
+      "category": "maas",
+      "path": "/evde-bakim-maasi-hesaplama/",
+      "tasindi": true,
+      "description": "2828 sayılı Kanun ek m.7 uyarınca Tem–Ara 2026 evde bakım yardımını (10.000 gösterge) ve 2/3 net asgari ücret gelir şartını hesaplar.",
+      "keywords": "evde bakım maaşı 2026, evde bakım gelir sınırı 18717, 2828 ek madde 7",
+      "hedefAnahtarlar": [
+        "evde bakım maaşı 2026",
+        "evde bakım gelir sınırı",
+        "15755 tl bakım"
+      ]
+    },
+    {
+      "id": "gss-gelir-testi-prim",
+      "title": "GSS gelir testi / prim",
+      "category": "maas",
+      "path": "/gss-gelir-testi-prim-hesaplama/",
+      "tasindi": true,
+      "description": "5510 sayılı Kanun m.60, m.80 ve m.81 uyarınca G0 / G1 gelir testi grubunu ve 2026 aylık GSS primini (brüt asgari ücretin %6’sı) hesaplar.",
+      "keywords": "gss primi hesaplama 2026, gss gelir testi sınırı 11010, 1981,80 tl",
+      "hedefAnahtarlar": [
+        "gss primi 2026",
+        "gss gelir testi",
+        "g0 g1 hesaplama"
+      ]
+    },
+    {
+      "id": "kisa-calisma-odenegi",
+      "title": "Kısa çalışma ödeneği",
+      "category": "maas",
+      "path": "/kisa-calisma-odenegi-hesaplama/",
+      "tasindi": true,
+      "description": "4447 sayılı Kanun ek m.2 kapsamında son 12 aylık ortalama brüt kazanç üzerinden günlük %60 kısa çalışma ödeneğini, %150 tavanını ve damga vergisi sonrası net tutarı hesaplar.",
+      "keywords": "kısa çalışma ödeneği 2026, kçö hesaplama, işkur tavan 49545",
+      "hedefAnahtarlar": [
+        "kısa çalışma ödeneği",
+        "kçö hesaplama 2026",
+        "4447 ek madde 2"
+      ]
+    },
+    {
+      "id": "malulluk-ayligi",
+      "title": "Malullük aylığı",
+      "category": "maas",
+      "path": "/malulluk-ayligi-hesaplama/",
+      "tasindi": true,
+      "description": "5510 sayılı Kanun m.25–27 ve m.29 kapsamında en az %60 çalışma gücü kaybı halinde 4/a, 4/b ve 4/c için malullük aylık bağlama oranını ve tahmini aylığı hesaplar.",
+      "keywords": "malullük aylığı 2026, malulen emeklilik şartları, 1800 gün 10 yıl",
+      "hedefAnahtarlar": [
+        "malullük aylığı hesaplama",
+        "malulen emeklilik maaşı",
+        "5510 madde 27"
+      ]
+    },
+    {
+      "id": "rapor-parasi",
+      "title": "Rapor parası (SGK)",
+      "category": "maas",
+      "path": "/rapor-parasi-hesaplama/",
+      "tasindi": true,
+      "description": "7537 sayılı Kanun ile değişik 5510 m.17–18 uyarınca son 12 aylık kazanca göre hastalık ve iş kazası rapor parasını (ayakta 2/3, yatarak 1/2) hesaplar.",
+      "keywords": "rapor parası hesaplama, sgk rapor ücreti 2026, ayakta yatarak 2/3 1/2, 7537 kanunu",
+      "hedefAnahtarlar": [
+        "rapor parası hesaplama 2026",
+        "geçici iş göremezlik ödeneği",
+        "sgk rapor ücreti"
+      ]
+    },
+    {
+      "id": "sehit-yakini-gazi-ayligi",
+      "title": "Şehit yakını ve gazi aylığı",
+      "category": "maas",
+      "path": "/sehit-yakini-gazi-ayligi-hesaplama/",
+      "tasindi": true,
+      "description": "3713, 1005, 5434 (7594 SK.) ve 2330 sayılı Kanunlara göre Tem–Ara 2026 terör gazisi, şehit yakını, malul sayılmayan yaralı ve şeref aylıklarını hesaplar.",
+      "keywords": "gazi aylığı 2026, şehit yakını aylığı, 3713 ek madde 3, şeref aylığı 28075",
+      "hedefAnahtarlar": [
+        "gazi aylığı 2026",
+        "şehit yakını aylığı",
+        "şeref aylığı ne kadar"
+      ]
+    },
+    {
+      "id": "yarim-calisma-odenegi",
+      "title": "Yarım çalışma ödeneği",
+      "category": "maas",
+      "path": "/yarim-calisma-odenegi-hesaplama/",
+      "tasindi": true,
+      "description": "4447 sayılı Kanun ek m.5 uyarınca 1./2./3. doğum, çoğul doğum veya engelli çocukta İŞKUR yarım çalışma ödeneğini (günlük 1.101,00 TL brüt) hesaplar.",
+      "keywords": "yarım çalışma ödeneği 2026, işkur yarım çalışma, 60 120 180 gün",
+      "hedefAnahtarlar": [
+        "yarım çalışma ödeneği",
+        "doğum yarım çalışma 2026",
+        "4447 ek madde 5"
+      ]
+    },
+    {
+      "id": "yipranma-payi",
+      "title": "Yıpranma payı (FHZ)",
+      "category": "maas",
+      "path": "/yipranma-payi-hesaplama/",
+      "tasindi": true,
+      "description": "5510 sayılı Kanun m.40 tablosundaki tüm iş kolları (TSK, Emniyet, İKM, sağlık, basın, maden vb.) için ek prim gününü, üst sınırı ve emeklilik yaş indirimini hesaplar.",
+      "keywords": "yıpranma payı hesaplama, fhz hesaplama, 5510 madde 40, infaz koruma memuru yıpranma",
+      "hedefAnahtarlar": [
+        "yıpranma payı hesaplama",
+        "fiili hizmet süresi zammı",
+        "fhz hesaplama"
+      ]
+    },
+    {
+      "id": "arac-muayene-ucreti",
+      "title": "Araç muayene ücreti",
+      "category": "kaynak",
+      "path": "/arac-muayene-ucreti-hesaplama/",
+      "tasindi": true,
+      "description": "2918 sayılı KTK m.35 uyarınca 2026 TÜVTÜRK KDV dahil araç muayene ücretini ve aylık %5 gecikme bedelini (ay kesri tam ay) hesaplar.",
+      "keywords": "araç muayene ücreti 2026, gecikme bedeli hesaplama, 3288 tl muayene, tüvtürk",
+      "hedefAnahtarlar": [
+        "araç muayene ücreti 2026",
+        "muayene gecikme cezası",
+        "tüvtürk 2026 ücret"
+      ]
+    },
+    {
+      "id": "arac-otv",
+      "title": "Araç ÖTV hesaplama",
+      "category": "kaynak",
+      "path": "/arac-otv-hesaplama/",
+      "tasindi": true,
+      "description": "4760 sayılı ÖTV Kanunu (II) sayılı liste (31.07.2026) ve 7590 SK. 100.000 TL asgari maktu ÖTV kuralıyla vergisiz veya anahtar teslim fiyatı çift yönlü hesaplar.",
+      "keywords": "araç ötv hesaplama 2026, 100000 tl asgari ötv, elektrikli ötv %25 %55, binek ötv",
+      "hedefAnahtarlar": [
+        "araç ötv hesaplama 2026",
+        "ötv dilimleri 2026",
+        "anahtar teslim fiyat"
+      ]
+    },
+    {
+      "id": "engelli-tasit-otv",
+      "title": "Engelli taşıt ÖTV",
+      "category": "kaynak",
+      "path": "/engelli-tasit-otv-hesaplama/",
+      "tasindi": true,
+      "description": "4760 sayılı Kanun m.7/1-(2) ve GİB II/C/1 Tebliği (2026 üst sınır: 2.873.900 TL, %40 yerli katkı şartı) kapsamında ÖTV’siz araç bedelini ve tasarrufu hesaplar.",
+      "keywords": "engelli taşıt ötv 2026, 2873900 tl üst sınır, yerli katkı %40, engelli araç hesaplama",
+      "hedefAnahtarlar": [
+        "engelli araç ötv muafiyeti",
+        "2026 ötv muafiyet sınırı",
+        "2873900 tl ötv"
+      ]
+    },
+    {
+      "id": "motorlu-tasit-vergisi",
+      "title": "MTV hesaplama",
+      "category": "kaynak",
+      "path": "/motorlu-tasit-vergisi-hesaplama/",
+      "tasindi": true,
+      "description": "197 sayılı MTV Kanunu (2026 tarifesi) kapsamında otomobilin silindir hacmi, yaş ve tescil dönemine göre yıllık MTV tutarını, taksitlerini ve gecikme zammını hesaplar.",
+      "keywords": "mtv hesaplama 2026, motorlu taşıtlar vergisi taksit, 5750 tl mtv, gecikme zammı",
+      "hedefAnahtarlar": [
+        "mtv hesaplama 2026",
+        "motorlu taşıtlar vergisi",
+        "mtv gecikme zammı"
+      ]
+    },
+    {
+      "id": "trafik-cezasi",
+      "title": "Trafik cezası",
+      "category": "kaynak",
+      "path": "/trafik-cezasi-hesaplama/",
+      "tasindi": true,
+      "description": "2918 sayılı KTK 2026 trafik idari para cezalarını, %25 erken ödeme indirimini ve ceza puanı etkisini (100 puan sınırı) hesaplar.",
+      "keywords": "trafik cezası 2026, hız sınırı cezası, kırmızı ışık cezası, %25 indirimli ceza",
+      "hedefAnahtarlar": [
+        "trafik cezası hesaplama 2026",
+        "erken ödeme %25 indirimi",
+        "ceza puanı"
+      ]
+    },
+    {
+      "id": "pasaport-ehliyet-harci",
+      "title": "Pasaport / ehliyet harcı",
+      "category": "kaynak",
+      "path": "/pasaport-ehliyet-harci-hesaplama/",
+      "tasindi": true,
+      "description": "492 sayılı Harçlar Kanunu ve 2026 değerli kağıt bedelleriyle pasaport, sürücü belgesi, kimlik kartı, aile cüzdanı ve IMEI kayıt ücretlerini hesaplar.",
+      "keywords": "pasaport ücreti 2026, ehliyet ücreti 2026, kimlik kartı bedeli, imei 54258",
+      "hedefAnahtarlar": [
+        "pasaport harcı 2026",
+        "ehliyet harcı 2026",
+        "imei kayıt ücreti 2026"
+      ]
+    },
+    {
+      "id": "deger-artis-kazanci-vergisi",
+      "title": "Değer artış kazancı",
+      "category": "kaynak",
+      "path": "/deger-artis-kazanci-vergisi-hesaplama/",
+      "tasindi": true,
+      "description": "GVK mükerrer m.80 ve m.81 uyarınca 5 yıl içinde satılan gayrimenkullerde TÜİK Yİ-ÜFE endekslemesi, 2026 istisnası (150.000 TL) ve gelir vergisini hesaplar.",
+      "keywords": "değer artış kazancı 2026, 5 yıl ev satış vergisi, 150000 tl istisna, yi-üfe hesaplama",
+      "hedefAnahtarlar": [
+        "değer artış kazancı vergisi",
+        "ev satış vergisi 2026",
+        "yi-üfe endeksleme"
+      ]
+    },
+    {
+      "id": "kira-geliri-vergisi",
+      "title": "Kira geliri vergisi",
+      "category": "kaynak",
+      "path": "/kira-geliri-vergisi-hesaplama/",
+      "tasindi": true,
+      "description": "193 sayılı GVK m.21, m.70–74 ve m.103 uyarınca 2026 konut kira istisnası (58.000 TL), işyeri beyan sınırı (400.000 TL), %15 götürü veya gerçek gider ile kira vergisini hesaplar.",
+      "keywords": "kira geliri vergisi 2026, konut istisnası 58000, götürü gider %15, kira beyanname",
+      "hedefAnahtarlar": [
+        "kira geliri vergisi 2026",
+        "58000 tl konut istisnası",
+        "gmsi hesaplama"
+      ]
+    },
+    {
+      "id": "kredi-karti-asgari-odeme",
+      "title": "Kredi kartı asgari ödeme",
+      "category": "kaynak",
+      "path": "/kredi-karti-asgari-odeme-hesaplama/",
+      "tasindi": true,
+      "description": "BDDK 19.11.2026/11605 kararı ve TCMB 1 Aralık 2026 azami faiz oranlarıyla asgari ödeme tutarını, kalan borca işleyen akdi faizi, KKDF ve BSMV’yi hesaplar.",
+      "keywords": "kredi kartı asgari ödeme 2026, %20 %30 %40 bddk, kkdf bsmv, 3.08 faiz",
+      "hedefAnahtarlar": [
+        "kredi kartı asgari ödeme",
+        "bddk asgari ödeme 2026",
+        "kredi kartı akdi faiz"
+      ]
+    },
+    {
+      "id": "kredi-karti-taksit-siniri",
+      "title": "Kredi kartı taksit sınırı",
+      "category": "kaynak",
+      "path": "/kredi-karti-taksit-siniri-hesaplama/",
+      "tasindi": true,
+      "description": "BDDK 8198 ve 10654 sayılı Kurul Kararları uyarınca 30 ürün grubunda bireysel kredi kartı azami taksit sayısını ve vade farksız aylık taksit tutarını gösterir.",
+      "keywords": "kredi kartı taksit sınırı 2026, telefon taksit, beyaz eşya 9 taksit, tv 4 taksit",
+      "hedefAnahtarlar": [
+        "kredi kartı taksit sınırı",
+        "bddk taksit sayıları",
+        "hangi ürüne kaç taksit"
+      ]
+    },
+    {
+      "id": "kyk-borcu",
+      "title": "KYK borcu hesaplama",
+      "category": "kaynak",
+      "path": "/kyk-borcu-hesaplama/",
+      "tasindi": true,
+      "description": "351 sayılı Kanun m.16 (7420 SK. faizsiz/endekssiz düzenleme) uyarınca KYK öğrenim kredisi aylık taksitini, ilk ödeme ayını ve son taksit tarihini hesaplar.",
+      "keywords": "kyk borcu hesaplama, kyk taksit ne zaman başlar, faizsiz kyk geri ödeme",
+      "hedefAnahtarlar": [
+        "kyk borcu hesaplama",
+        "kyk taksit planı",
+        "kyk ödeme başlangıcı"
+      ]
+    },
+    {
+      "id": "yasam-maliyeti",
+      "title": "Yaşam maliyeti",
+      "category": "kaynak",
+      "path": "/yasam-maliyeti-hesaplama/",
+      "tasindi": true,
+      "description": "Kasım 2026 kira (m²), mutfak (TÜRK-İŞ eşdeğer kişi), ulaşım ve fatura/diğer gider tahminleriyle seçilen ilde hane aylık yaşam maliyetini hesaplar.",
+      "keywords": "yaşam maliyeti hesaplama 2026, ankara istanbul izmir geçim maliyeti, hane bütçesi",
+      "hedefAnahtarlar": [
+        "yaşam maliyeti hesaplama",
+        "şehir bazlı geçim maliyeti",
+        "kira mutfak bütçesi"
+      ]
+    },
+    {
+      "id": "ags-puan",
+      "title": "AGS puan hesaplama",
+      "category": "kaynak",
+      "path": "/ags-puan-hesaplama/",
+      "tasindi": true,
+      "description": "ÖSYM 2026-MEB-AGS ağırlıkları (Sözel %20, Sayısal %20, Tarih %15, Coğrafya %10, Eğitim %25, Mevzuat %10) ile tahmini P1 ve ÖABT P2 puanını hesaplar.",
+      "keywords": "ags puan hesaplama 2026, meb akademi giriş sınavı, p1 p2 öabt net",
+      "hedefAnahtarlar": [
+        "ags puan hesaplama 2026",
+        "meb ags p1 p2",
+        "öabt puan hesaplama"
+      ]
+    },
+    {
+      "id": "lgs-net",
+      "title": "LGS net hesaplama",
+      "category": "kaynak",
+      "path": "/lgs-net-hesaplama/",
+      "tasindi": true,
+      "description": "MEB LGS kurallarına göre (3 yanlış 1 doğruyu götürür; Türkçe, Matematik, Fen katsayı 4, diğerleri 1) netleri ve tahmini 200–500 puanı hesaplar.",
+      "keywords": "lgs puan hesaplama 2026, lgs net hesaplama, katsayılı net, meb lgs",
+      "hedefAnahtarlar": [
+        "lgs net hesaplama",
+        "lgs puan hesaplama 2026",
+        "3 yanlış 1 doğru"
+      ]
+    },
+    {
+      "id": "yks-puan",
+      "title": "YKS puan hesaplama",
+      "category": "kaynak",
+      "path": "/yks-puan-hesaplama/",
+      "tasindi": true,
+      "description": "TYT, AYT ve YDT netleri ile diploma notundan (OBP × 0,6 veya kırık 0,3) ham ve yerleştirme puanlarını (SAY, EA, SÖZ, DİL) hesaplar.",
+      "keywords": "yks puan hesaplama 2026, tyt say ea söz dil hesaplama, obp katkısı",
+      "hedefAnahtarlar": [
+        "yks puan hesaplama 2026",
+        "tyt ayt yerleştirme puanı",
+        "obp kırılma hesabı"
+      ]
+    },
+    {
+      "id": "ydus-puan",
+      "title": "YDUS puan hesaplama",
+      "category": "kaynak",
+      "path": "/ydus-puan-hesaplama/",
+      "tasindi": true,
+      "description": "ÖSYM 2026-YDUS kılavuzuna göre 60 sorulu sınavda net, iptal soru düzeltmesi, %5 puan kesintisi ve 45 baraj kontrolünü kesin olarak hesaplar.",
+      "keywords": "ydus puan hesaplama 2026, yan dal uzmanlık puanı, 27 net 45 baraj",
+      "hedefAnahtarlar": [
+        "ydus puan hesaplama",
+        "ydus 45 barajı",
+        "ydus %5 kesinti"
+      ]
+    },
+    {
+      "id": "akademik-tesvik",
+      "title": "Akademik teşvik",
+      "category": "maas",
+      "path": "/akademik-tesvik-hesaplama/",
+      "tasindi": true,
+      "description": "Akademik Teşvik Ödeneği Yönetmeliği uyarınca unvan oranı (Prof %100 – Öğr. Gör. %70) ve toplam puana (30–100) göre 2026 aylık brüt/net teşvik ödemesini hesaplar.",
+      "keywords": "akademik teşvik 2026, profesör doçent teşvik ödeneği, 30 puan eşiği",
+      "hedefAnahtarlar": [
+        "akademik teşvik hesaplama",
+        "akademik teşvik 2026",
+        "puan kaç tl"
+      ]
+    },
+    {
+      "id": "asker-maasi",
+      "title": "Asker maaşı hesaplama",
+      "category": "maas",
+      "path": "/asker-maasi-hesaplama/",
+      "tasindi": true,
+      "description": "926 sayılı TSK Personel Kanunu ve 3269 sayılı Kanun kapsamında Tem–Ara 2026 katsayılarıyla rütbe bazlı tahmini brüt ve net asker maaşını hesaplar.",
+      "keywords": "asker maaşı 2026, teğmen yüzbaşı astsubay uzman çavuş maaş hesaplama",
+      "hedefAnahtarlar": [
+        "asker maaşı hesaplama 2026",
+        "subay astsubay maaşı",
+        "uzman çavuş maaşı"
+      ]
+    },
+    {
+      "id": "er-harcligi",
+      "title": "Er harçlığı",
+      "category": "maas",
+      "path": "/er-harcligi-hesaplama/",
+      "tasindi": true,
+      "description": "257 sayılı Kanun m.2 ve 7179 sayılı Kanun m.5/3 uyarınca Tem–Ara 2026 er, onbaşı, çavuş, yedek subay/astsubay okulu harçlıklarını (vergisiz, haczedilemez) hesaplar.",
+      "keywords": "er harçlığı 2026, 1434 tl er harçlığı, yedek subay okulu harçlığı, 7179 m.5",
+      "hedefAnahtarlar": [
+        "er harçlığı 2026",
+        "onbaşı çavuş harçlığı",
+        "yedek subay okulu harçlık"
+      ]
+    },
+    {
+      "id": "sozlesmeli-er-maasi",
+      "title": "Sözleşmeli er maaşı",
+      "category": "maas",
+      "path": "/sozlesmeli-er-maasi-hesaplama/",
+      "tasindi": true,
+      "description": "6191 sayılı Kanun m.7 uyarınca hizmet yılına, komando/amfibi/sınır artırımına göre Tem–Ara 2026 sözleşmeli er brüt, tahmini net ücretini ve ayrılış ikramiyesini hesaplar.",
+      "keywords": "sözleşmeli er maaşı 2026, 6191 kanun ücret ikramiye, komando +%8",
+      "hedefAnahtarlar": [
+        "sözleşmeli er maaşı 2026",
+        "sözleşmeli er ikramiyesi",
+        "komando er maaşı"
+      ]
+    },
+    {
+      "id": "ayliksiz-izin-terfi",
+      "title": "Aylıksız izin / terfi",
+      "category": "maas",
+      "path": "/ayliksiz-izin-terfi-hesaplama/",
+      "tasindi": true,
+      "description": "657 sayılı Kanun m.64, m.83 ve m.108 uyarınca aylıksız iznin bir sonraki kademe terfi tarihine ve 8 yıllık disiplinsizlik kademesine etkisini hesaplar.",
+      "keywords": "aylıksız izin terfi, 657 madde 64 108, kademe ilerlemesi öteleme",
+      "hedefAnahtarlar": [
+        "aylıksız izin terfi hesaplama",
+        "kademe terfi öteleme",
+        "657 madde 108"
+      ]
+    },
+    {
+      "id": "nobet-ucreti",
+      "title": "Nöbet ücreti",
+      "category": "maas",
+      "path": "/nobet-ucreti-hesaplama/",
+      "tasindi": true,
+      "description": "657 sayılı Kanun ek m.33 uyarınca Tem–Ara 2026 normal, acil/yoğun bakım/112 (+%50) ve icap nöbeti (%40) saat ve toplam ücretlerini hesaplar.",
+      "keywords": "nöbet ücreti 2026, hemşire 24 saat nöbet 3377, acil +%50 icap %40",
+      "hedefAnahtarlar": [
+        "nöbet ücreti hesaplama 2026",
+        "doktor hemşire nöbet saati",
+        "icap nöbeti ücreti"
+      ]
+    },
+    {
+      "id": "ogretmen-hizmet-puani",
+      "title": "Öğretmen hizmet puanı",
+      "category": "kaynak",
+      "path": "/ogretmen-hizmet-puani-hesaplama/",
+      "tasindi": true,
+      "description": "MEB Öğretmen Atama ve Yer Değiştirme Yönetmeliği (RG 9/1/2026) hizmet bölgesi ve hizmet alanı (1–6) katsayılarıyla toplam görev hizmet puanını hesaplar.",
+      "keywords": "öğretmen hizmet puanı 2026, hizmet bölgesi alanı puanı, mebbis",
+      "hedefAnahtarlar": [
+        "öğretmen hizmet puanı",
+        "hizmet alanı puan tablosu",
+        "meb hizmet puanı 2026"
+      ]
+    },
+    {
+      "id": "ozel-hizmet-tazminati",
+      "title": "Özel hizmet tazminatı",
+      "category": "maas",
+      "path": "/ozel-hizmet-tazminati-hesaplama/",
+      "tasindi": true,
+      "description": "657 sayılı Kanun m.152 ve II/III sayılı cetveller kapsamında kadro/derece oranına göre Tem–Ara 2026 net özel hizmet tazminatını hesaplar.",
+      "keywords": "özel hizmet tazminatı 2026, vhki %55 8169 tl, mühendis %160, 657 m.152",
+      "hedefAnahtarlar": [
+        "özel hizmet tazminatı",
+        "memur tazminat oranları",
+        "2026 özel hizmet"
+      ]
+    },
+    {
+      "id": "sinav-gorev-ucreti",
+      "title": "Sınav görev ücreti",
+      "category": "maas",
+      "path": "/sinav-gorev-ucreti-hesaplama/",
+      "tasindi": true,
+      "description": "2017/10383 sayılı Karar göstergeleriyle Tem–Ara 2026 MEB/e-Sınav/MTSK görev ücretlerini gelir vergisi (%15–%40) ve damga vergisi sonrası net olarak hesaplar.",
+      "keywords": "sınav görev ücreti 2026, gözetmen salon başkanı ücreti, meb e-sınav mtsk",
+      "hedefAnahtarlar": [
+        "sınav görev ücreti 2026",
+        "meb salon başkanı gözetmen ücreti",
+        "ösym sınav ücreti"
+      ]
+    },
+    {
+      "id": "yurtdisi-gundelik",
+      "title": "Yurt dışı gündeliği",
+      "category": "maas",
+      "path": "/yurtdisi-gundelik-hesaplama/",
+      "tasindi": true,
+      "description": "6245 sayılı Harcırah Kanunu m.33 ve 10928 sayılı CBK (RG 31/01/2026) uyarınca 27 ülke/satır için ilk 10 gün %50 artırımlı yurt dışı gündeliği ve gider indirimini hesaplar.",
+      "keywords": "yurt dışı gündelik 2026, kktc gündelik 1045 1527, almanya abd harcırah",
+      "hedefAnahtarlar": [
+        "yurt dışı gündelik 2026",
+        "yurt dışı harcırah hesaplama",
+        "10928 cbk gündelik"
+      ]
+    },
+    {
+      "id": "kurban-bayrami-tatili",
+      "title": "Kurban Bayramı tatili",
+      "category": "kaynak",
+      "path": "/kurban-bayrami-tatili-hesaplama/",
+      "tasindi": true,
+      "description": "2429 sayılı Kanun ve Diyanet takvimiyle (src/data/tatiller.json) Kurban Bayramı arefe, bayram günleri, hafta sonu birleşimi ve köprü izin planını hesaplar.",
+      "keywords": "kurban bayramı tatili 2027, kurban bayramı kaç gün, idari izin köprü",
+      "hedefAnahtarlar": [
+        "kurban bayramı tatili 2027",
+        "kurban bayramı kaç gün",
+        "köprü izni"
+      ]
+    },
+    {
+      "id": "ramazan-bayrami-tatili",
+      "title": "Ramazan Bayramı tatili",
+      "category": "kaynak",
+      "path": "/ramazan-bayrami-tatili-hesaplama/",
+      "tasindi": true,
+      "description": "2429 sayılı Kanun ve Diyanet takvimiyle Ramazan Bayramı arefe, bayram günleri, hafta sonu birleşimi ve köprü izin planını hesaplar.",
+      "keywords": "ramazan bayramı tatili 2027, şeker bayramı kaç gün, idari izin köprü",
+      "hedefAnahtarlar": [
+        "ramazan bayramı tatili 2027",
+        "ramazan bayramı kaç gün",
+        "köprü izni"
+      ]
+    },
+    {
+      "id": "yilbasi-tatili",
+      "title": "Yılbaşı tatili",
+      "category": "kaynak",
+      "path": "/yilbasi-tatili-hesaplama/",
+      "tasindi": true,
+      "description": "2429 sayılı Kanun kapsamında 1 Ocak yılbaşı tatilinin hangi güne denk geldiğini, hafta sonuyla kesintisiz süresini ve köprü izin seçeneklerini hesaplar.",
+      "keywords": "yılbaşı tatili 2027, 1 ocak cuma tatil kaç gün, yılbaşı köprü izni",
+      "hedefAnahtarlar": [
+        "yılbaşı tatili 2027",
+        "1 ocak kaç gün tatil",
+        "yılbaşı köprü izin"
+      ]
     }
   ]
 }
