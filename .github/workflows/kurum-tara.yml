@@ -1,0 +1,52 @@
+name: Kurum kaynaklarını tara ve kaydet
+on:
+  workflow_call:
+    inputs:
+      son:
+        type: boolean
+        default: false
+    outputs:
+      sonuc:
+        value: ${{ jobs.tur.outputs.sonuc }}
+permissions:
+  contents: write
+jobs:
+  tur:
+    outputs:
+      sonuc: ${{ steps.tara.outcome }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/personel-haberleri.node.mjs tests/haber-tarama.node.mjs tests/x-haberler.node.mjs
+      # Bağlantı sorunu yaşayan çalıştırıcıda 40 dakika boyunca aynı adresleri bekleme.
+      - id: tara
+        continue-on-error: ${{ !inputs.son }}
+        run: |
+          timeout --kill-after=15s 12m node scripts/haberler.mjs
+        env:
+          X_HABER_FEED_URL: https://kickhex.net/657-x-feed.json
+      - name: Başarısız turu bildir
+        if: ${{ !cancelled() && steps.tara.outcome == 'failure' }}
+        run: |
+          echo "::warning::Kurum taraması başarısız. Son sağlıklı veri korundu."
+          echo "Başarısız tarama · son deneme = ${{ inputs.son }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Sağlıklı akışı tek işlemde kaydet
+        if: steps.tara.outcome == 'success'
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+          dosyalar=(src/data/{haberler,haber-akisi,duyuru-ozeti,personel-kaynaklari}.json)
+          git fetch origin main
+          # Aynı akış başka bir koşuda ilerlediyse eski kopyayla üzerine yazma.
+          git diff --quiet HEAD origin/main -- "${dosyalar[@]}" || exit 1
+          git add -- "${dosyalar[@]}"
+          git commit -m "Kurum haberlerini yenile [skip ci]"
+          git rebase origin/main
+          git push origin HEAD:main
