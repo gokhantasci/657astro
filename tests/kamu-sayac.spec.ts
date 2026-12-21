@@ -1,7 +1,9 @@
 import {test, expect} from '@playwright/test';
 import {KAMU_HESAPLARI} from '../src/lib/kamu-hesaplar';
 
-for (const {id, yol} of KAMU_HESAPLARI) {
+import {EK_HESAPLAR} from '../src/lib/ek-hesaplar/index';
+
+for (const {id, yol} of [...KAMU_HESAPLARI, ...EK_HESAPLAR]) {
   test('kamu hesap sayacı ' + id, async ({page}) => {
     const seen: string[] = [];
     await page.addInitScript(() => localStorage.setItem('657:cerez', 'ret'));
@@ -13,10 +15,15 @@ for (const {id, yol} of KAMU_HESAPLARI) {
     await page.goto(yol);
     await expect(page.locator('[data-hesap-sayaci]')).toHaveAttribute('data-hesap-sayaci', id);
     await expect(page.locator('[data-sayfa-okunma] [data-okunma-path]')).toHaveAttribute('data-okunma-path', yol);
-    await expect(page.locator('[data-kh-hata]')).toBeHidden();
+    await expect(page.locator('[data-kh-hata], [data-eh-hata]')).toBeHidden();
     await expect.poll(() => seen.length).toBe(1);
-    await page.locator('#kamu-hesap-form [type=submit]').click();
+    await page.locator(':is(#kamu-hesap-form, #ek-hesap-form) [type=submit]').click();
     await page.waitForTimeout(650); // 500 ms'lik sayaç gecikmesi geçsin.
     expect(seen).toEqual([id]);
+    if (id === 'egitim-ogretim-odenegi') {
+      await page.locator('#brutTutar').fill('7800');
+      await page.keyboard.press('Tab');
+      await expect.poll(() => seen.length).toBe(2);
+    }
   });
 }
