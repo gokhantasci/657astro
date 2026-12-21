@@ -44,8 +44,22 @@ function tabloyuGuncelle() {
   } catch { /* Tarayıcı depolamayı engellemiş olabilir. */ }
 }
 
+let oncekiOdak: HTMLElement | null = null;
+
+function dunKapat(odagiGeriVer = false) {
+  if (!panel || panel.hidden) return;
+  const icerde = panel.contains(document.activeElement);
+  panel.hidePopover?.();
+  panel.hidden = true;
+  if (odagiGeriVer && icerde) {
+    const hedef = oncekiOdak?.isConnected ? oncekiOdak : document.getElementById('icerik');
+    hedef?.focus({ preventScroll: true });
+  }
+}
+
 function dunGoster() {
-  if (!panel || document.visibilityState !== 'visible') return;
+  if (!panel || !panel.hidden || document.visibilityState !== 'visible') return;
+  if (document.querySelector('dialog[open]') || document.fullscreenElement) return;
   try {
     const dun = dunOzeti(localStorage);
     if (dun) {
@@ -53,12 +67,27 @@ function dunGoster() {
       if (dun.tus !== undefined) parcalar.push(`${yaz(dun.tus)} tuşa bastın`);
       if (dun.dogruKelime !== undefined) parcalar.push(`${yaz(dun.dogruKelime)} doğru ve ${yaz(dun.yanlisKelime)} yanlış kelime yazdın`);
       if (dun.gorunurMs !== undefined) parcalar.push(`OnParmak'ta ${sure(dun.gorunurMs)} geçirdin`);
-      panel.querySelector('[data-op-dun-veri]')!.textContent = `Dün ${parcalar.join(', ')}.`;
       panel.hidden = false;
+      panel.showPopover?.();
+      panel.querySelector('[data-op-dun-veri]')!.textContent = `Dün ${parcalar.join(', ')}.`;
     }
   } catch { /* Herhangi bir ölçüm veya mesaj kaydedilemez. */ }
 }
-panel?.querySelector('[data-op-dun-kapat]')?.addEventListener('click', () => { if (panel) panel.hidden = true; });
+panel?.addEventListener('focusin', event => {
+  if (event.relatedTarget instanceof HTMLElement && !panel.contains(event.relatedTarget)) {
+    oncekiOdak = event.relatedTarget;
+  }
+});
+panel?.querySelector('[data-op-dun-kapat]')?.addEventListener('click', () => dunKapat(true));
+panel?.querySelector('a')?.addEventListener('click', () => dunKapat());
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]')) dunKapat(true);
+});
+document.addEventListener('input', event => {
+  if (event.target instanceof HTMLElement && event.target.matches('textarea, [data-op-giris], [contenteditable=true]')) dunKapat();
+});
+document.addEventListener('close', dunGoster, true);
+document.addEventListener('fullscreenchange', () => document.fullscreenElement ? dunKapat() : dunGoster());
 
 let onceki = document.visibilityState === 'visible' && document.hasFocus() ? Date.now() : null;
 function araligiKaydet(devam: boolean) {
@@ -74,11 +103,11 @@ window.setInterval(() => araligiKaydet(odakta()), 5_000);
 window.addEventListener('focus', () => { araligiKaydet(odakta()); dunGoster(); });
 window.addEventListener('blur', () => araligiKaydet(false));
 window.addEventListener('pageshow', () => { araligiKaydet(odakta()); dunGoster(); });
-window.addEventListener('pagehide', () => araligiKaydet(false));
+window.addEventListener('pagehide', () => { dunKapat(); araligiKaydet(false); });
 document.addEventListener('visibilitychange', () => { araligiKaydet(odakta()); dunGoster(); });
 window.addEventListener('storage', tabloyuGuncelle);
 window.addEventListener('op-gunluk-temizlendi', () => {
-  if (panel) panel.hidden = true;
+  dunKapat();
   onceki = odakta() ? Date.now() : null;
   tabloyuGuncelle();
 });
