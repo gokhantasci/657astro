@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-21T02:16:46.148Z",
+ "kontrolTarihi": "2026-12-21T14:03:04.363Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -138,7 +138,7 @@
    "kurum": "Malatya Bilirkişilik Bölge Kurulu",
    "url": "https://malatyabbk.adalet.gov.tr/Arsiv/duyuru",
    "basarili": true,
-   "adet": 1
+   "adet": 2
   },
   {
    "kaynak": "BBK",
@@ -735,7 +735,7 @@
    "url": "https://bolu.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 21,
-   "taranan": 83,
+   "taranan": 81,
    "sayfa": 2
   },
   {
@@ -865,7 +865,7 @@
    "url": "https://cerkezkoy.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 12,
-   "taranan": 55,
+   "taranan": 56,
    "sayfa": 2
   },
   {
@@ -1325,7 +1325,7 @@
    "url": "https://islahiye.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 10,
-   "taranan": 83,
+   "taranan": 82,
    "sayfa": 2
   },
   {
@@ -1414,7 +1414,7 @@
    "tur": "acm",
    "url": "https://kahramanmaras.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 18,
+   "adet": 19,
    "taranan": 96,
    "sayfa": 3
   },
@@ -1675,7 +1675,7 @@
    "url": "https://malatyabam.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 0,
-   "taranan": 14,
+   "taranan": 15,
    "sayfa": 1
   },
   {
@@ -1694,7 +1694,7 @@
    "tur": "acm",
    "url": "https://manisa.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
-   "adet": 14,
+   "adet": 15,
    "taranan": 96,
    "sayfa": 2
   },
@@ -2005,7 +2005,7 @@
    "url": "https://siirt.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 24,
-   "taranan": 122,
+   "taranan": 123,
    "sayfa": 3
   },
   {
@@ -2135,7 +2135,7 @@
    "url": "https://tarsus.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 4,
-   "taranan": 32,
+   "taranan": 33,
    "sayfa": 1
   },
   {
@@ -2315,7 +2315,7 @@
    "url": "https://yalvac.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 8,
-   "taranan": 66,
+   "taranan": 67,
    "sayfa": 2
   },
   {
@@ -2371,15 +2371,15 @@
    "url": "https://x.com/adalet_bakanlik",
    "basarili": true,
    "adet": 6,
-   "hata": "HTTP 404"
+   "hata": "The operation was aborted due to timeout"
   },
   {
    "kaynak": "X · HSK",
    "kurum": "T.C. Hâkimler ve Savcılar Kurulu (@HSKKurumsal)",
    "url": "https://x.com/HSKKurumsal",
    "basarili": true,
-   "adet": 4,
-   "hata": "tweet metni boş"
+   "adet": 3,
+   "hata": "The operation was aborted due to timeout"
   },
   {
    "kaynak": "X · PGM",
@@ -2460,7 +2460,7 @@
    "kurum": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
    "url": "https://x.com/magdurhaklari",
    "basarili": true,
-   "adet": 4,
+   "adet": 5,
    "hata": "tweet metni boş"
   },
   {
@@ -2605,14 +2605,14 @@
    "kurum": "T.C. İletişim Başkanlığı (@iletisim)",
    "url": "https://x.com/iletisim",
    "basarili": true,
-   "adet": 40
+   "adet": 43
   },
   {
    "kaynak": "X · Yetkililer",
    "kurum": "Recep Tayyip Erdoğan (@RTErdogan)",
    "url": "https://x.com/RTErdogan",
    "basarili": true,
-   "adet": 40
+   "adet": 41
   },
   {
    "kaynak": "X · Yetkililer",
@@ -2674,6 +2674,109 @@
   }
  ],
  "haberler": [
+  {
+   "source": "BBK",
+   "institution": "Adana Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-21",
+   "title": "2025 Yılı Bilirkişilik Başvuruları Tamamen veya Kısmen Reddedilenler ile Usulüne Uygun Şekilde Yenileme Talebinde Bulunmayanların İtirazlarına ilişkin Duyuru",
+   "url": "https://adanabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-tamamen-veya-kismen-reddedilenler-ile-usulune-uygun-sekilde-yenil",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "X · Mağdur",
+   "institution": "Adli Destek ve Mağdur Hizmetleri Dairesi Başkanlığı (@magdurhaklari)",
+   "date": "2026-12-21",
+   "title": "Bakanlığımız ve UNICEF iş birliği ile yürütülen ‘’Çocuklar İçin Yön’’ projesi kapsamında Eskişehir Çocuk Adalet Merkezi ziyaret edilerek ilgili kamu…",
+   "summary": "Bakanlığımız ve UNICEF iş birliği ile yürütülen ‘’Çocuklar İçin Yön’’ projesi kapsamında Eskişehir Çocuk Adalet Merkezi ziyaret edilerek ilgili kamu kurumları ve yerel yönetimlerin temsilcilerinin katılımlarıyla çocuk adalet sistemi konusunda istişare toplantısı gerçekleştirilmiştir.",
+   "media": "https://pbs.twimg.com/media/HaDwf3xWcAA-2GN.jpg?name=orig",
+   "url": "https://x.com/magdurhaklari/status/2134970678147252373"
+  },
+  {
+   "source": "DHDB",
+   "date": "2026-12-21",
+   "title": "Merkez Teşkilatımızda Hayat Kurtaran Adım",
+   "url": "https://dhdb.adalet.gov.tr/Home/SayfaDetay/merkez-teskilatimizda-hayat-kurtaran-adim21122026035730"
+  },
+  {
+   "source": "BBK",
+   "institution": "Gaziantep Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-21",
+   "title": "2025 Yılı Bilirkişilik Başvuruları İle Özel Hukuk Tüzel Kişilik Başvuruları Tamamen Veya Kısmen Reddedilenlerin İtiraz Sonuçlarına Ve Yemine İlişkin Duyuru",
+   "url": "https://gaziantepbbk.adalet.gov.tr/2025-gercek-tuzel-bilirkisilik-basvuru-itiraz-sonucu",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "KAHRAMANMARAŞ ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-21",
+   "title": "2025 YILI BİLİRKİŞİLİK BAŞVURULARI İLE ÖZEL HUKUK TÜZEL KİŞİLİK BAŞVURULARI TAMAMEN VEYA KISMEN REDDEDİLENLERİN İTİRAZ SONUÇLARINA VE YEMİNE İLİŞKİN DUYURU",
+   "url": "https://kahramanmaras.adalet.gov.tr/bilirkisi-yeminlerine-iliskin-duyuru-20251",
+   "personel": true,
+   "tags": [
+    "Sonuç & İlan",
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "BBK",
+   "institution": "Malatya Bilirkişilik Bölge Kurulu",
+   "date": "2026-12-21",
+   "title": "Gaziantep Bilirkişilik Bölge Kurulu Tarafından 21.12.2026 Tarihinde Yayınlanan 2025 Yılı Bilirkişilik Başvuruları İle Özel Hukuk Tüzel Kişilik Başvuruları Kabul Veya Kısmen Kabul Edilen Bilirkişilerin Yeminine İlişkin Duyuru",
+   "url": "https://malatyabbk.adalet.gov.tr/2025-yili-bilirkisilik-basvurulari-ile-ozel-hukuk-tuzel-kisilik-basvurulari-tamamen-veya-kismen-redd",
+   "tags": [
+    "Bilirkişi & Uzlaştırmacı"
+   ]
+  },
+  {
+   "source": "Personel",
+   "institution": "MANİSA ADLİYESİ",
+   "institutionType": "acm",
+   "date": "2026-12-21",
+   "title": "2027 YILI STAJYER ADAYLARINA İLİŞKİN İLAN",
+   "url": "https://manisa.adalet.gov.tr/2027-yili-stajyer-adaylarina-iliskin-ilan",
+   "personel": true
+  },
+  {
+   "source": "X · Yetkililer",
+   "institution": "Recep Tayyip Erdoğan (@RTErdogan)",
+   "date": "2026-12-21",
+   "title": "Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı https://x.com/i/broadcasts/2RebMEQmBpBknq",
+   "url": "https://x.com/RTErdogan/status/2134978222588637429"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-21",
+   "title": "Beştepe Gündemi:",
+   "summary": "Beştepe Gündemi:\n\nCumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın son bir haftada gerçekleştirdiği önemli program ve temaslardan öne çıkan başlıklar.",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2134960584143654912/img/Tov8_1hXnn44HjQh.jpg",
+   "url": "https://x.com/iletisim/status/2134960692801507624"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-21",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı’nda konuştu:",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı’nda konuştu:\n\n\"Yapılan onca değişikliğe rağmen mevcut anayasamız, darbecilerin satır aralarına ince ince işledikleri vesayetçi ruhu halen taşımaktadır.\n\nSistemde iç kanamaya sebep olarak vesayet heveslerini kamçılayan bu arızaların dönemsel müdahalelerle yok edilmesi, artık mümkün değildir.\n\nYeni ve sivil bir anayasa; bu tortulardan ebeden kurtulmak, üstümüzdeki ölü toprağını süpürüp atmak demektir. Dahası, 12 Eylül darbesinin kötü mirasını reddetme ihtiyacı, başlı başına bir neden olarak önümüzde durmaktadır. Onun için biz yıllardır şunu söylüyoruz:\n\nDarbe…",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2134985600520409088/img/4z-msxEYy_D_AzC4.jpg",
+   "url": "https://x.com/iletisim/status/2134985715331043388"
+  },
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-21",
+   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:",
+   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:\n\n\"Yeni Anayasa milletin yazdığı, parametrelerini bizzat milletin belirlediği bir metin olmalıdır.\n\nDemokrasimizi aşağıdan yukarıya doğru inşa edebilmek için cesur, özgür ve katılımcı bir anlayışla toplumsal tartışmaların sürdürülmesi gerekiyor.\n\nTürkiye Büyük Millet Meclisimizin himaye ettiği yurt genelindeki çalıştayların katkılarını bu bakımdan çok değerli buluyorum.\n\nTürkiye Yüzyılı ufuktadır. Bu yüzyılın inşası için önümüzde bizden daha fazla çaba isteyen bir yol vardır.\n\nAnayasa; sosyal, siyasal ve ekonomik hedeflerin gerçekleştirilmesinde tek başına mucizevi sonuçlar doğuran bir araç değildir, ama önemli bir hareket noktasıdır. \"",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2134986889375490048/img/L38sz-8RfLKLEG1d.jpg",
+   "url": "https://x.com/iletisim/status/2134986994535047500"
+  },
   {
    "source": "X · BİGM",
    "institution": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü (@abbilgiislem)",
@@ -4475,32 +4578,6 @@
    "media": "https://pbs.twimg.com/amplify_video_thumb/2132457596317523968/img/K36np_lziLm6t45a.jpg"
   },
   {
-   "source": "X · Kurumlar",
-   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
-   "date": "2026-12-14",
-   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Amerika Birleşik Devletleri’nin (ABD) Miami kentinde bu yıl 21’incisi düzenlenen G20 Liderler Zirvesi’ne katıldı.",
-   "url": "https://x.com/iletisim/status/2132532488920596568",
-   "media": "https://pbs.twimg.com/media/HZhG_GVW8AAf2f8.jpg?name=orig"
-  },
-  {
-   "source": "X · Kurumlar",
-   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
-   "date": "2026-12-14",
-   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 21’inci G20 Liderler Zirvesi’nde konuştu:",
-   "url": "https://x.com/iletisim/status/2132562007589015692",
-   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 21’inci G20 Liderler Zirvesi’nde konuştu:\n\n\"Amerika dönem başkanlığının büyüme ve düzenleyici engellerin azaltılması konularını G20 gündemine taşımasını çok isabetli bulduğumu ifade etmek istiyorum.\n\nBugün küresel ekonomide bütünleşmeden ziyade içine kapanmanın daha fazla konuşulduğu bir dönemdeyiz. Biz ise büyümenin ancak açık, adil, öngörülebilir ve kurallara dayalı bir ticaret düzeniyle sürdürülebileceğine inanıyoruz.\n\nKorumacı tutumlar kısa vadede bazı iç politika hedeflerine ulaşmada başarı getirebilir. Ancak orta ve uzun vadede küresel dengesizlikleri çok daha fazla derinleştirecek bu tutumu değiştirmemiz gerektiğini…",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2132561853100257280/img/qB-yiKoLfNpFe4iv.jpg"
-  },
-  {
-   "source": "X · Kurumlar",
-   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
-   "date": "2026-12-14",
-   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:",
-   "url": "https://x.com/iletisim/status/2132564296571769298",
-   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:\n\n\"Büyümenin lokomotifi olarak gördüğümüz üretim ve ihracat noktasında özellikle yatırımların önündeki engellerin kaldırılmasını destekliyor, bu yönde geliştirdiğimiz politikaları kararlılıkla uyguluyoruz.\n\nNitekim küresel ölçekteki tüm belirsizliklere rağmen Türkiye ekonomisi son 25 çeyrektir büyümesini sürdürüyor. 2026 yılının üçüncü çeyreğinde yıllık bazda yüzde 3 oranında büyüdük.\n\nKamu ile özel sektör arasındaki iş birliğini ilerletmek maksadıyla Yatırım Ortamını İyileştirme Koordinasyon Kurulumuzu tesis ettik. Kurulun ortak hedeflerini belirlemesi açısından olumlu neticeler verdiğini müşahede ediyoruz.\n\nBüyük ölçekli altyapı projelerini…",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2132564147933941760/img/ot3BSppzv18q7h-B.jpg"
-  },
-  {
    "source": "X · TAA",
    "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
    "date": "2026-12-14",
@@ -4874,13 +4951,6 @@
    "tags": [
     "Hâkim & Savcı"
    ]
-  },
-  {
-   "source": "X · Yetkililer",
-   "institution": "Abdullah AYDOĞDU (@AbdullhAydgdu)",
-   "date": "2026-12-10",
-   "title": "Mübarek üç ayların müjdecisi, rahmet ve bereket ikliminin habercisi Regaib Kandili’ne kavuşmanın huzur ve mutluluğunu yaşıyoruz.",
-   "url": "https://x.com/AbdullhAydgdu/status/2130941984433148404"
   },
   {
    "source": "X · BİGM",
