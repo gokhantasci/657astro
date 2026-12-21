@@ -1,6 +1,7 @@
 ---
 import GysHiyerarsiDizini from '../../../components/GysHiyerarsiDizini.astro';
 import GysSinavProfili from '../../../components/GysSinavProfili.astro';
+import { gysProfilKapsami } from '../../../lib/gys-profil-yolu.mjs';
 import { gysSinavSayfalari, sinavYolu, type SinavSayfasi } from '../../../lib/gys-yayin';
 
 type DizinProps = {
@@ -23,7 +24,9 @@ export function getStaticPaths() {
     { params: { profil: 'uds/merkez-tasra' }, props: { sayfaTuru: 'dizin', tur: 'uds', kapsam: 'merkez-tasra' } },
   ];
 
-  const profiller = gysSinavSayfalari.map(({ kayit, kategoriler }) => {
+  const profiller = gysSinavSayfalari
+    .filter(({ kayit }) => !!gysProfilKapsami(kayit.dugum.id))
+    .map(({ kayit, kategoriler }) => {
     const yol = sinavYolu([kayit.dugum, ...kategoriler].map(({ id }) => id).join('/'));
     if (!yol.startsWith('/adalet-bakanligi/')) throw new Error('Kadro teşkilatı kaydı eksik: ' + kayit.dugum.id);
     return {

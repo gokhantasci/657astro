@@ -42,7 +42,7 @@ const jsonLd = [
               <span class="gys-dizin__no" aria-hidden="true">›</span>
               <span class="gys-dizin__ad">
                 <a href={sinavHedef}>{sadeAd(s.dugum.ad)}</a>
-                <small>{[...ara, `${s.dugum.sinavSoruSayisi} soru, ${s.dugum.sinavSureDk} dk, baraj ${s.dugum.gecmePuani}`].join(', ')}</small>
+                <small>{[...ara, s.dugum.sinavSoruSayisi ? `${s.dugum.sinavSoruSayisi} soru` : '', s.dugum.sinavSureDk ? `${s.dugum.sinavSureDk} dk` : '', s.dugum.gecmePuani !== undefined ? `baraj ${s.dugum.gecmePuani}` : ''].filter(Boolean).join(', ')}</small>
               </span>
               <span class="gys-dizin__sag">
                 <span class="gys-sayac num">{s.sorular.length.toLocaleString('tr-TR')} benzersiz soru</span>

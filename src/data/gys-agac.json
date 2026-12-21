@@ -1,9 +1,9 @@
 {
-  "guncelleme": "2026-12-01",
+  "guncelleme": "2026-12-21",
   "ilanSurumu": "2025-08-20",
   "kok": {
     "id": "tumu",
-    "ad": "Adalet Bakanlığı 2025 PGM (GYS & ÜDS)",
+    "ad": "Tüm Kurumlar ve Sınavlar",
     "tur": "kok",
     "cocuklar": [
       {
@@ -1448,40 +1448,107 @@
                             "id": "yim-ortak-komisyon-anayasa",
                             "ad": "a) Türkiye Cumhuriyeti Anayasası · Üçüncü Kısım, Üçüncü Bölüm: Yargı",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "2709", "maddeAraliklari": [[138, 160]] },
+                            "mevzuatKapsami": {
+                              "kod": "2709",
+                              "maddeAraliklari": [
+                                [
+                                  138,
+                                  160
+                                ]
+                              ]
+                            },
                             "soruKimlikleri": [
-                              "co-077", "co-078", "co-079", "md-0177", "md-0178", "md-0179", "md-0180",
-                              "md-0181", "md-0182", "md-0183", "md-0184", "md-0185", "md-0186", "md-0187",
-                              "ana-org-03", "anayasa-01", "anayasa-02", "anayasa-03"
+                              "co-077",
+                              "co-078",
+                              "co-079",
+                              "md-0177",
+                              "md-0178",
+                              "md-0179",
+                              "md-0180",
+                              "md-0181",
+                              "md-0182",
+                              "md-0183",
+                              "md-0184",
+                              "md-0185",
+                              "md-0186",
+                              "md-0187",
+                              "ana-org-03",
+                              "anayasa-01",
+                              "anayasa-02",
+                              "anayasa-03"
                             ]
                           },
                           {
                             "id": "yim-ortak-komisyon-5235",
                             "ad": "b) 5235 sayılı Adli Yargı İlk Derece Mahkemeleri ile Bölge Adliye Mahkemelerinin Kuruluş, Görev ve Yetkileri Hakkında Kanun",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "5235" },
-                            "bolumler": ["5235:adli-yargi"]
+                            "mevzuatKapsami": {
+                              "kod": "5235"
+                            },
+                            "bolumler": [
+                              "5235:adli-yargi"
+                            ]
                           },
                           {
                             "id": "yim-ortak-komisyon-2576",
                             "ad": "c) 2576 sayılı Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin Kuruluşu ve Görevleri Hakkında Kanun",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "2576" },
-                            "bolumler": ["2576:bim-idare-vergi"]
+                            "mevzuatKapsami": {
+                              "kod": "2576"
+                            },
+                            "bolumler": [
+                              "2576:bim-idare-vergi"
+                            ]
                           },
                           {
                             "id": "yim-ortak-komisyon-adli-yazi",
                             "ad": "ç) Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik · İkinci Kısım Altıncı Bölüm ve Beşinci Kısım Birinci Bölüm",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "adli-yazi", "maddeAraliklari": [[70, 88], [221, 228]] },
-                            "soruKimlikleri": ["yrg-kom-01", "md-1114", "md-1115", "md-1116", "md-1117", "md-1149", "md-1150", "md-1151", "md-1152", "md-1153"]
+                            "mevzuatKapsami": {
+                              "kod": "adli-yazi",
+                              "maddeAraliklari": [
+                                [
+                                  70,
+                                  88
+                                ],
+                                [
+                                  221,
+                                  228
+                                ]
+                              ]
+                            },
+                            "soruKimlikleri": [
+                              "yrg-kom-01",
+                              "md-1114",
+                              "md-1115",
+                              "md-1116",
+                              "md-1117",
+                              "md-1149",
+                              "md-1150",
+                              "md-1151",
+                              "md-1152",
+                              "md-1153"
+                            ]
                           },
                           {
                             "id": "yim-ortak-komisyon-idari-yazi",
                             "ad": "d) Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik · Üçüncü Kısım Birinci Bölüm",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "idari-yazi", "maddeAraliklari": [[15, 20]] },
-                            "soruKimlikleri": ["md-1162", "md-1163", "oz-b08-yargi-komisyon-orgut-017", "oz-b08-yargi-komisyon-orgut-020"]
+                            "mevzuatKapsami": {
+                              "kod": "idari-yazi",
+                              "maddeAraliklari": [
+                                [
+                                  15,
+                                  20
+                                ]
+                              ]
+                            },
+                            "soruKimlikleri": [
+                              "md-1162",
+                              "md-1163",
+                              "oz-b08-yargi-komisyon-orgut-017",
+                              "oz-b08-yargi-komisyon-orgut-020"
+                            ]
                           }
                         ]
                       },
@@ -1531,15 +1598,51 @@
                             "id": "yim-alan-komisyon-adli-yazi",
                             "ad": "a) Bölge Adliye ve Adli Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdari ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik · İkinci Kısım Altıncı Bölüm ve Beşinci Kısım Birinci Bölüm",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "adli-yazi", "maddeAraliklari": [[70, 88], [221, 228]] },
-                            "soruKimlikleri": ["yrg-kom-01", "md-1114", "md-1115", "md-1116", "md-1117", "md-1149", "md-1150", "md-1151", "md-1152", "md-1153"]
+                            "mevzuatKapsami": {
+                              "kod": "adli-yazi",
+                              "maddeAraliklari": [
+                                [
+                                  70,
+                                  88
+                                ],
+                                [
+                                  221,
+                                  228
+                                ]
+                              ]
+                            },
+                            "soruKimlikleri": [
+                              "yrg-kom-01",
+                              "md-1114",
+                              "md-1115",
+                              "md-1116",
+                              "md-1117",
+                              "md-1149",
+                              "md-1150",
+                              "md-1151",
+                              "md-1152",
+                              "md-1153"
+                            ]
                           },
                           {
                             "id": "yim-alan-komisyon-idari-yazi",
                             "ad": "b) Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik · Üçüncü Kısım Birinci Bölüm",
                             "tur": "unite",
-                            "mevzuatKapsami": { "kod": "idari-yazi", "maddeAraliklari": [[15, 20]] },
-                            "soruKimlikleri": ["md-1162", "md-1163", "oz-b08-yargi-komisyon-orgut-017", "oz-b08-yargi-komisyon-orgut-020"]
+                            "mevzuatKapsami": {
+                              "kod": "idari-yazi",
+                              "maddeAraliklari": [
+                                [
+                                  15,
+                                  20
+                                ]
+                              ]
+                            },
+                            "soruKimlikleri": [
+                              "md-1162",
+                              "md-1163",
+                              "oz-b08-yargi-komisyon-orgut-017",
+                              "oz-b08-yargi-komisyon-orgut-020"
+                            ]
                           }
                         ]
                       },
@@ -8533,7 +8636,4167 @@
             ]
           }
         ]
+      },
+      {
+        "id": "adalet-iidb-icra",
+        "ad": "Adalet Bakanlığı · İcra İşleri (İİDB / ÖSYM)",
+        "tur": "kurum",
+        "aciklama": "İcra müdürü ve icra müdür yardımcısı seçme sınavı ile kurum içi görevde yükselme sınavı.",
+        "cocuklar": [
+          {
+            "id": "icra-muduru-secme",
+            "ad": "İcra Müdürü ve Müdür Yardımcısı (ÖSYM Seçme / Kurum İçi)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "icra-ortak",
+                "ad": "Ortak Konular ve Genel Kültür",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "icra-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "icra-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "icra-alan",
+                "ad": "İcra Alan Mevzuatı",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "icra-a-iik",
+                    "ad": "2004 sayılı İcra ve İflâs Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "icra:iik"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-ttktbk",
+                    "ad": "6102 TTK ve 6098 TBK (Genel ve Özel)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "icra:ttk-tbk"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-vergi",
+                    "ad": "Harçlar, Damga ve Vergi Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "icra:vergi-harc",
+                      "492:harclar"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-teb",
+                    "ad": "7201 Tebligat ve Elektronik Tebligat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "7201:genel",
+                      "7201:usul",
+                      "7201:elektronik",
+                      "7201:ozel",
+                      "7201:cezai"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-hmk",
+                    "ad": "6100 Hukuk Muhakemeleri Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "6100:usul"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-tmk",
+                    "ad": "4721 Türk Medenî Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4721:baslangic-kisiler",
+                      "4721:mulkiyet-683-687"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-orgut",
+                    "ad": "5235 Adli Yargı Örgütü ve UYAP",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5235:adli-yargi",
+                      "yargi:komisyon-orgut",
+                      "uyap:ortak"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-ceza",
+                    "ad": "5237 TCK Genel ve 5271 CMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5237:birinci-kitap",
+                      "5271:yazi-isleri-kapsam"
+                    ]
+                  },
+                  {
+                    "id": "icra-a-yazi",
+                    "ad": "Adli Yazı İşleri ve 3717 Yol Giderleri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "adli:yazi-isleri-yonetmeligi",
+                      "3717:yol-gideri-tazminat"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 105,
+            "gecmePuani": 70,
+            "sinavTarihi": "2026-12-05",
+            "aciklama": "ÖSYM 150 İcra Müdürü ve Yardımcısı seçme sınavı ile İİDB kurum içi görevde yükselme kapsamı."
+          }
+        ]
+      },
+      {
+        "id": "cte-genel-mudurlugu",
+        "ad": "Ceza ve Tevkifevleri Genel Müdürlüğü (CTE)",
+        "tur": "kurum",
+        "aciklama": "ANKÜSEM 2025/2026 ayrı süreç (Adalet Bakanlığı PGM 22'li sınav kataloğundan ayrıdır).",
+        "cocuklar": [
+          {
+            "id": "cte-ikinci-mudur",
+            "ad": "Kurum İkinci Müdürü (CTE GYS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "cte-im2-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-im2-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "cte-im2-alan",
+                "ad": "İnfaz ve Alan Mevzuatı",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-im2-a-5275",
+                    "ad": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5275:infaz"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-5271",
+                    "ad": "5271 sayılı CMK (İnfaz ve Soruşturma Bağlantılı)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5271:yazi-isleri-kapsam",
+                      "5271:koruma-arama"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-5237",
+                    "ad": "5237 sayılı TCK Genel Hükümler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5237:birinci-kitap"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-5395",
+                    "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-6284",
+                    "ad": "6284 sayılı Ailenin Korunması Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "6284:kadina-siddet"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-7201",
+                    "ad": "7201 Tebligat ve Elektronik Tebligat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "7201:genel",
+                      "7201:usul",
+                      "7201:elektronik",
+                      "7201:cezai"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-uyap",
+                    "ad": "UYAP, 5070 e-İmza ve SEGBİS",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uyap:ortak",
+                      "5070:e-imza",
+                      "segbis:ceza"
+                    ]
+                  },
+                  {
+                    "id": "cte-im2-a-ickontrol",
+                    "ad": "Kamu İç Kontrol, Ön Malî Kontrol ve Harcama Belgeleri",
+                    "tur": "unite",
+                    "aciklama": "Kurum İkinci Müdürü Ek-1 kapsamında İdare Memuru'ndan ayrılan malî iç kontrol başlıkları.",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "aciklama": "36 başlık: İdare Memuru kapsamı + kamu iç kontrol, ön malî kontrol, kamu zararı ve harcama belgeleri."
+          },
+          {
+            "id": "cte-idare-memuru",
+            "ad": "İdare Memuru (CTE GYS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "cte-im-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-im-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "cte-im-alan",
+                "ad": "İnfaz ve Alan Mevzuatı",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-im-a-5275",
+                    "ad": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5275:infaz"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-a-5271",
+                    "ad": "5271 sayılı CMK (İnfaz ve Soruşturma Bağlantılı)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5271:yazi-isleri-kapsam",
+                      "5271:koruma-arama"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-a-5237",
+                    "ad": "5237 sayılı TCK Genel Hükümler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5237:birinci-kitap"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-a-5395",
+                    "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-a-6284",
+                    "ad": "6284 sayılı Ailenin Korunması Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "6284:kadina-siddet"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-a-7201",
+                    "ad": "7201 Tebligat ve Elektronik Tebligat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "7201:genel",
+                      "7201:usul",
+                      "7201:elektronik",
+                      "7201:cezai"
+                    ]
+                  },
+                  {
+                    "id": "cte-im-a-uyap",
+                    "ad": "UYAP, 5070 e-İmza ve SEGBİS",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uyap:ortak",
+                      "5070:e-imza",
+                      "segbis:ceza"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "aciklama": "33 başlık: Kurum İkinci Müdürü ile 32 ortak başlık paylaşır."
+          },
+          {
+            "id": "cte-ikm-basmemur",
+            "ad": "İnfaz ve Koruma Başmemuru / İKM (CTE GYS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "cte-ikm-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-ikm-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "cte-ikm-alan",
+                "ad": "İnfaz ve Güvenlik Alanı",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-ikm-a-5275",
+                    "ad": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5275:infaz"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-a-5271",
+                    "ad": "5271 sayılı CMK (İnfaz ve Soruşturma Bağlantılı)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5271:yazi-isleri-kapsam",
+                      "5271:koruma-arama"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-a-5237",
+                    "ad": "5237 sayılı TCK Genel Hükümler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5237:birinci-kitap"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-a-5395",
+                    "ad": "5395 sayılı Çocuk Koruma Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-a-6284",
+                    "ad": "6284 sayılı Ailenin Korunması Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "6284:kadina-siddet"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-a-7201",
+                    "ad": "7201 Tebligat ve Elektronik Tebligat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "7201:genel",
+                      "7201:usul",
+                      "7201:elektronik",
+                      "7201:cezai"
+                    ]
+                  },
+                  {
+                    "id": "cte-ikm-a-uyap",
+                    "ad": "UYAP, 5070 e-İmza ve SEGBİS",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uyap:ortak",
+                      "5070:e-imza",
+                      "segbis:ceza"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "aciklama": "İnfaz mevzuatı, güvenlik ve ortak kamu mevzuatı."
+          },
+          {
+            "id": "cte-uds-uzman",
+            "ad": "CTE ÜDS (Psikolog, Sosyal Çalışmacı, Öğretmen, Tekniker)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "cte-uds-ortak",
+                "ad": "Ortak Mevzuat ve İnfaz",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-uds-o-657",
+                    "ad": "657 sayılı DMK ve Anayasa",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "anayasa:temel"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-o-5275",
+                    "ad": "5275 İnfaz Kanunu Temel Esaslar",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5275:infaz"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "cte-uds-alan",
+                "ad": "Alan Bilgisi",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "cte-uds-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-psikolog",
+                    "ad": "Psikoloji",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:psikolog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-sosyal",
+                    "ad": "Sosyal Hizmet",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:sosyal-calismaci"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-pedagog",
+                    "ad": "Pedagoji ve Gelişim",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:pedagog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "cte-uds-a-cocuk",
+                    "ad": "5395 Çocuk Koruma ve 2828 Sosyal Hizmetler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma",
+                      "2828:dorduncu-bolum"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 80,
+            "gecmePuani": 60,
+            "aciklama": "CTE kurum içi unvan değişikliği teknik ve sosyal bilim alanları."
+          }
+        ]
+      },
+      {
+        "id": "osym-hukuk-meslek",
+        "ad": "Hukuk Meslekleri, Uzlaştırma ve Arabuluculuk",
+        "tur": "kurum",
+        "aciklama": "ÖSYM ve Adalet Bakanlığı Alternatif Çözümler / PGM kapsamındaki HMGS, İYÖS, Hâkim-Savcı Yardımcılığı, Uzlaştırmacı ve Arabuluculuk sınavları.",
+        "cocuklar": [
+          {
+            "id": "hmgs",
+            "ad": "HMGS · Hukuk Mesleklerine Giriş Sınavı",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "hmgs-kamu",
+                "ad": "Kamu Hukuku Dersleri",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hmgs-anayasa",
+                    "ad": "Anayasa Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-anayasa-yargi",
+                    "ad": "Anayasa Yargısı (m.146–153)",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "soruKimlikleri": [
+                      "ana-org-03",
+                      "anayasa-01",
+                      "anayasa-02",
+                      "c23-gys1-51",
+                      "c25-uds1-1",
+                      "eh-adl-04969",
+                      "eh-adl-04970",
+                      "eh-adl-04971",
+                      "eh-adl-04972",
+                      "eh-adl-04973",
+                      "eh-adl-04974",
+                      "eh-adl-04975",
+                      "eh-adl-04976",
+                      "eh-adl-04977",
+                      "eh-adl-04978",
+                      "eh-adl-04979",
+                      "eh-adl-04980",
+                      "eh-adl-04981",
+                      "eh-adl-04982",
+                      "eh-adl-04983",
+                      "eh-adl-04984",
+                      "eh-adl-04985",
+                      "eh-adl-04986",
+                      "eh-adl-04987",
+                      "eh-adl-04988",
+                      "eh-adl-04989",
+                      "eh-adl-04990",
+                      "eh-adl-04991",
+                      "eh-adl-04992",
+                      "eh-adl-04993",
+                      "eh-adl-04994",
+                      "eh-adl-04995",
+                      "eh-adl-04996",
+                      "eh-adl-04997",
+                      "eh-adl-04998",
+                      "eh-adl-04999",
+                      "eh-adl-05000",
+                      "eh-adl-05001",
+                      "eh-adl-05002",
+                      "eh-adl-05003",
+                      "eh-adl-05004",
+                      "eh-adl-05005",
+                      "eh-adl-05006",
+                      "eh-adl-05007",
+                      "eh-adl-05008",
+                      "eh-adl-05009",
+                      "eh-adl-05010",
+                      "eh-adl-05011",
+                      "eh-adl-05012",
+                      "eh-adl-05013",
+                      "eh-adl-05014",
+                      "eh-adl-05015",
+                      "eh-adl-05016",
+                      "eh-adl-05017",
+                      "eh-adl-05018",
+                      "eh-adl-05028",
+                      "eh-adl-05048",
+                      "eh-adl-06871",
+                      "eh-adl-06879",
+                      "eh-adl-06880",
+                      "eh-adl-06881",
+                      "eh-adl-06882",
+                      "eh-adl-06883",
+                      "eh-adl-06884",
+                      "eh-adl-06885",
+                      "eh-adl-06886",
+                      "eh-adl-06887",
+                      "eh-adl-06888",
+                      "eh-adl-06889",
+                      "eh-adl-06890",
+                      "eh-adl-06891",
+                      "eh-adl-06892",
+                      "eh-adl-06893",
+                      "eh-adl-06914",
+                      "eh-adl-06915",
+                      "eh-adl-06919",
+                      "eh-adl-06921",
+                      "ks-anayasa-005",
+                      "oz-b07-anayasa-organlar-015",
+                      "oz-b07-anayasa-organlar-016",
+                      "oz-b08-yargi-komisyon-orgut-025",
+                      "sorutxt-resmi-2709-146",
+                      "sorutxt-resmi-2709-147",
+                      "sorutxt-resmi-2709-148",
+                      "sorutxt-resmi-2709-149",
+                      "sorutxt-resmi-2709-152",
+                      "sorutxt-resmi-2709-153"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-idare",
+                    "ad": "İdare Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "ortak:1-cbk-devlet",
+                      "ortak:5442-il-idaresi",
+                      "ortak:5302-il-ozel",
+                      "ortak:5393-belediye",
+                      "657:temel"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-iyuk",
+                    "ad": "İdari Yargılama Usulü (2577 & 2576)",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "bolumler": [
+                      "2577:birinci-bolum",
+                      "2577:ikinci-ucuncu-bolum",
+                      "2576:bim-idare-vergi"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-ceza",
+                    "ad": "Ceza Hukuku (5237 TCK)",
+                    "tur": "unite",
+                    "soruKotasi": 9,
+                    "bolumler": [
+                      "5237:birinci-kitap"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-cmk",
+                    "ad": "Ceza Yargılama Usulü (5271 CMK)",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "5271:yazi-isleri-kapsam",
+                      "5271:koruma-arama"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-vergi",
+                    "ad": "Vergi ve Harçlar Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "bolumler": [
+                      "icra:vergi-harc",
+                      "492:harclar"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-vuk",
+                    "ad": "Vergi Usul Hukuku (213 VUK)",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Özel 213 VUK soru havuzu hazırlanıyor."
+                  },
+                  {
+                    "id": "hmgs-avukat",
+                    "ad": "Avukatlık Hukuku (1136)",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "bolumler": [
+                      "1136:adli-yardim"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-genel-kamu",
+                    "ad": "Genel Kamu Hukuku",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Özel Genel Kamu Hukuku soru havuzu hazırlanıyor."
+                  }
+                ],
+                "soruKotasi": 45
+              },
+              {
+                "id": "hmgs-ozel",
+                "ad": "Özel Hukuk ve Temel Dersler",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hmgs-medeni",
+                    "ad": "Medeni Hukuk (4721 TMK)",
+                    "tur": "unite",
+                    "soruKotasi": 15,
+                    "bolumler": [
+                      "4721:baslangic-kisiler",
+                      "4721:mulkiyet-683-687"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-borclar",
+                    "ad": "Borçlar Hukuku (6098 TBK)",
+                    "tur": "unite",
+                    "soruKotasi": 12,
+                    "aciklama": "TBK/TTK ortak soru havuzu bağlıdır; salt TBK ayrımı faz-2'dedir.",
+                    "bolumler": [
+                      "icra:ttk-tbk"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-ticaret",
+                    "ad": "Ticaret Hukuku (6102 TTK)",
+                    "tur": "unite",
+                    "soruKotasi": 12,
+                    "aciklama": "TBK/TTK ortak soru havuzu bağlıdır; salt TTK ayrımı faz-2'dedir.",
+                    "bolumler": [
+                      "icra:ttk-tbk"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-hmk",
+                    "ad": "Hukuk Yargılama Usulü (6100 HMK)",
+                    "tur": "unite",
+                    "soruKotasi": 12,
+                    "bolumler": [
+                      "6100:usul"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-iik",
+                    "ad": "İcra ve İflâs Hukuku (2004 İİK)",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "icra:iik"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-is-sg",
+                    "ad": "İş ve Sosyal Güvenlik Hukuku (4857 / 5510)",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "bolumler": [
+                      "5510:idari-para-cezalari"
+                    ],
+                    "soruKimlikleri": [
+                      "kapsam-c-004",
+                      "kapsam-c-005",
+                      "kapsam-c-006",
+                      "kapsam-c-010",
+                      "kapsam-c-011"
+                    ]
+                  },
+                  {
+                    "id": "hmgs-felsefe",
+                    "ad": "Hukuk Felsefesi ve Sosyolojisi",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Özel alan soru havuzu hazırlanıyor."
+                  },
+                  {
+                    "id": "hmgs-tarih",
+                    "ad": "Türk Hukuk Tarihi",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Özel alan soru havuzu hazırlanıyor."
+                  },
+                  {
+                    "id": "hmgs-mil-kamu",
+                    "ad": "Milletlerarası Hukuk",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Özel alan soru havuzu hazırlanıyor."
+                  },
+                  {
+                    "id": "hmgs-mohuk",
+                    "ad": "Milletlerarası Özel Hukuk (MÖHUK)",
+                    "tur": "unite",
+                    "soruKotasi": 3,
+                    "aciklama": "Özel alan soru havuzu hazırlanıyor."
+                  }
+                ],
+                "soruKotasi": 75
+              }
+            ],
+            "sinavSoruSayisi": 120,
+            "sinavSureDk": 155,
+            "gecmePuani": 70,
+            "sinavTarihi": "2026-09-27",
+            "aciklama": "120 soru, 155 dk, 70 puan barajı; yanlış cevaplar doğruyu götürmez. 20 hukuk dersi resmî ağırlıklarıyla listelenmiştir."
+          },
+          {
+            "id": "iyos",
+            "ad": "İYÖS · İdari Yargı Ön Sınavı",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "iyos-alan",
+                "ad": "İdari Yargı ve Kamu Hukuku",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "iyos-anayasa",
+                    "ad": "Anayasa Hukuku ve Anayasa Yargısı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "iyos-iyuk",
+                    "ad": "2577 İYUK ve 2576 Yargı Örgütü",
+                    "tur": "unite",
+                    "bolumler": [
+                      "2577:birinci-bolum",
+                      "2577:ikinci-ucuncu-bolum",
+                      "2576:bim-idare-vergi"
+                    ]
+                  },
+                  {
+                    "id": "iyos-idare",
+                    "ad": "İdare Hukuku ve 657 DMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:1-cbk-devlet",
+                      "ortak:5442-il-idaresi",
+                      "ortak:5302-il-ozel",
+                      "ortak:5393-belediye",
+                      "657:temel"
+                    ]
+                  },
+                  {
+                    "id": "iyos-mali",
+                    "ad": "Mali Hukuk, Vergi ve 5018 KMYKK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "icra:vergi-harc",
+                      "492:harclar"
+                    ]
+                  },
+                  {
+                    "id": "iyos-ozel-ek",
+                    "ad": "Türkçe, İnkılap ve Ortak Mevzuat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma",
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 120,
+            "sinavSureDk": 155,
+            "gecmePuani": 70,
+            "sinavTarihi": "2026-09-27",
+            "aciklama": "Hâkim/savcı yardımcılığı öncesi ayrı ön koşul sınavıdır (120 soru, 155 dk, 70 baraj, yanlış doğruyu götürmez)."
+          },
+          {
+            "id": "hakim-savci-adli",
+            "ad": "Adli Yargı Hâkim ve Savcı Yardımcılığı",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "hs-adli-ortak",
+                "ad": "Genel Kültür / Ortak Alan",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hs-a-turkce",
+                    "ad": "Türkçe",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "hs-a-inkilap",
+                    "ad": "Atatürk İlkeleri ve İnkılap Tarihi",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "hs-a-anayasa",
+                    "ad": "Anayasa Hukuku",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hs-adli-alan",
+                "ad": "Adli Yargı Alan Bilgisi",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hs-a-cmk",
+                    "ad": "5271 CMK ve 5237 TCK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5271:yazi-isleri-kapsam",
+                      "5271:koruma-arama",
+                      "5237:birinci-kitap"
+                    ]
+                  },
+                  {
+                    "id": "hs-a-hmk",
+                    "ad": "6100 HMK ve 2004 İİK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "6100:usul",
+                      "icra:iik"
+                    ]
+                  },
+                  {
+                    "id": "hs-a-ozel",
+                    "ad": "Medeni, Borçlar ve Ticaret Hukuku",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4721:baslangic-kisiler",
+                      "4721:mulkiyet-683-687",
+                      "icra:ttk-tbk"
+                    ]
+                  },
+                  {
+                    "id": "hs-a-idari",
+                    "ad": "2577 İYUK, 5275 İnfaz ve 7201 Tebligat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "2577:birinci-bolum",
+                      "5275:infaz",
+                      "7201:genel",
+                      "7201:usul"
+                    ]
+                  },
+                  {
+                    "id": "hs-a-orgut",
+                    "ad": "Adli Yargı Örgütü (5235)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5235:adli-yargi",
+                      "yargi:komisyon-orgut"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 150,
+            "gecmePuani": 70,
+            "aciklama": "Son doğrulanmış ana yazılı dönem: 20–21 Aralık 2025 (ÖSYM/PGM)."
+          },
+          {
+            "id": "hakim-savci-idari",
+            "ad": "İdari Yargı Hâkim Yardımcılığı",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "hs-idari-ortak",
+                "ad": "Genel Kültür / Ortak Alan",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hs-i-anayasa",
+                    "ad": "Anayasa Hukuku",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "hs-i-turkce",
+                    "ad": "Türkçe ve İnkılap",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma",
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hs-idari-alan",
+                "ad": "İdari Yargı ve Mali Alan",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hs-i-iyuk",
+                    "ad": "2577 İYUK ve 2576 Yargı Örgütü",
+                    "tur": "unite",
+                    "bolumler": [
+                      "2577:birinci-bolum",
+                      "2577:ikinci-ucuncu-bolum",
+                      "2576:bim-idare-vergi"
+                    ]
+                  },
+                  {
+                    "id": "hs-i-idare",
+                    "ad": "İdare Hukuku ve Mahalli İdareler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:1-cbk-devlet",
+                      "ortak:5442-il-idaresi",
+                      "ortak:5302-il-ozel",
+                      "ortak:5393-belediye",
+                      "657:temel"
+                    ]
+                  },
+                  {
+                    "id": "hs-i-mali",
+                    "ad": "Mali Hukuk, Vergi ve 5018",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "icra:vergi-harc",
+                      "492:harclar"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 150,
+            "gecmePuani": 70,
+            "aciklama": "İdari yargı hâkim yardımcılığı yarışma sınavı ortak ve alan konuları."
+          },
+          {
+            "id": "uzlastirmaci-sinavi",
+            "ad": "Uzlaştırmacı Sınavı (CMK 253–255)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "uz-alan",
+                "ad": "Ceza Uzlaştırma, İletişim ve Müzakere",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "uz-cmk",
+                    "ad": "CMK m.253–255 Uzlaştırma ve Onarıcı Adalet",
+                    "tur": "unite",
+                    "aciklama": "25 doğrulanmış aktif CMK m.253–255 sorusu. Arabuluculukla karışmaz.",
+                    "soruKimlikleri": [
+                      "eh-adl-03118",
+                      "eh-adl-03119",
+                      "eh-adl-03120",
+                      "eh-adl-03121",
+                      "eh-adl-03122",
+                      "eh-adl-03123",
+                      "eh-adl-03124",
+                      "eh-adl-03125",
+                      "eh-adl-03126",
+                      "eh-adl-03127",
+                      "eh-adl-03128",
+                      "eh-adl-03130",
+                      "eh-adl-03131",
+                      "eh-adl-03132",
+                      "eh-adl-03133",
+                      "eh-adl-03134",
+                      "eh-adl-03135",
+                      "eh-adl-03136",
+                      "eh-adl-03137",
+                      "eh-adl-03138",
+                      "md-0483",
+                      "md-0484",
+                      "md-0485",
+                      "sorutxt-resmi-5271-253",
+                      "sorutxt-resmi-5271-255"
+                    ]
+                  },
+                  {
+                    "id": "uz-etik-iletisim",
+                    "ad": "İletişim, Etik İlkeler ve Halkla İlişkiler (Ortak)",
+                    "tur": "unite",
+                    "aciklama": "Resmî uzlaştırma müfredatındaki iletişim ve etik ortak konuları.",
+                    "bolumler": [
+                      "ortak:etik",
+                      "ortak:halkla-iliskiler"
+                    ]
+                  },
+                  {
+                    "id": "uz-muzakere",
+                    "ad": "Müzakere Teknikleri ve Raporlama",
+                    "tur": "unite",
+                    "aciklama": "Özel müzakere teknikleri ve uzlaştırma raporu havuzu hazırlanıyor."
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 150,
+            "gecmePuani": 70,
+            "aciklama": "Arşiv referansı: 30.05.2021 Anadolu Üni. (100 soru, 150 dk, 70 baraj, yanlış doğruyu götürmez). 7531 s.K. m.16 hukuk fakültesi şartı güncel kılavuzdan izlenir."
+          },
+          {
+            "id": "arabuluculuk-sinavi",
+            "ad": "Arabuluculuk Sınavı (6325 s.K.)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "arab-alan",
+                "ad": "Arabuluculuk Mevzuatı, Süreç ve İlkeler",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "arab-6325",
+                    "ad": "6325 sayılı Arabuluculuk Kanunu ve Özel Hükümler",
+                    "tur": "unite",
+                    "aciklama": "16 aktif arabuluculuk eşleşmeli soru. Uzlaştırma sorularından kesin olarak ayrılmıştır.",
+                    "soruKimlikleri": [
+                      "eh-adl-00318",
+                      "eh-adl-03677",
+                      "eh-adl-03685",
+                      "eh-adl-03687",
+                      "eh-adl-03708",
+                      "eh-adl-03710",
+                      "eh-adl-03931",
+                      "eh-adl-04596",
+                      "eh-adl-04610",
+                      "eh-adl-6284-uygulama-ckkstd40-0032",
+                      "eh-adl-6284-uygulama-ckkstd40-0116",
+                      "eh-adl-6284-uygulama-ckkstd40-0125",
+                      "eh-adl-6284-uygulama-ckkstd40-0158",
+                      "eh-adl-sonim-ckkstd40-0082",
+                      "eh-adl-sonim-ckkstd40-0091",
+                      "gece-e-c1-008"
+                    ]
+                  },
+                  {
+                    "id": "arab-temel",
+                    "ad": "Temel Kavramlar, İlkeler ve Süreç Aşamaları",
+                    "tur": "unite",
+                    "soruKotasi": 22,
+                    "aciklama": "2022 ÖSYM arşivi: 8 temel kavram + 14 süreç/uygulama. Özel 6325 havuzu hazırlanıyor."
+                  },
+                  {
+                    "id": "arab-mevzuat-ek",
+                    "ad": "İlgili Usul ve Mevzuat (Ortak: HMK / TTK / TBK)",
+                    "tur": "unite",
+                    "soruKotasi": 36,
+                    "aciklama": "Dava şartı arabuluculukla bağlantılı HMK, TTK ve TBK ortak mevzuat soruları.",
+                    "bolumler": [
+                      "6100:usul",
+                      "icra:ttk-tbk"
+                    ]
+                  },
+                  {
+                    "id": "arab-etik",
+                    "ad": "İletişim, Çatışma Çözümü ve Etik (Ortak)",
+                    "tur": "unite",
+                    "soruKotasi": 2,
+                    "bolumler": [
+                      "ortak:etik",
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 90,
+            "gecmePuani": 70,
+            "aciklama": "Son resmî genel ÖSYM sınavı: 04.12.2022 (60 soru, 90 dk, 70 puan barajı; 7531 m.27 ile 20 yıl kıdem muafiyeti ayrıdır)."
+          }
+        ]
+      },
+      {
+        "id": "mtsk-ehliyet",
+        "ad": "MTS / MTSK · Motorlu Taşıt Sürücüleri (Ehliyet e-Sınavı)",
+        "tur": "kurum",
+        "aciklama": "MEB Temmuz 2026 güncel MTSK e-Sınav kılavuzu (Tablo-1). GYS/ÜDS dışı bağımsız ücretsiz ehliyet sınavı ailesidir.",
+        "cocuklar": [
+          {
+            "id": "mtsk-esina",
+            "ad": "MTSK Ehliyet e-Sınavı (50 Soru · 45 dk)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "mtsk-dersler",
+                "ad": "Resmî 4 Sınav Dersi (Tablo-1)",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "mtsk-ilk-yardim",
+                    "ad": "1. İlk Yardım Bilgisi",
+                    "tur": "unite",
+                    "soruKotasi": 12,
+                    "aciklama": "MEB Temmuz 2026 Tablo-1: 12 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                  },
+                  {
+                    "id": "mtsk-trafik",
+                    "ad": "2. Trafik ve Çevre Bilgisi",
+                    "tur": "unite",
+                    "soruKotasi": 23,
+                    "aciklama": "MEB Temmuz 2026 Tablo-1: 23 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                  },
+                  {
+                    "id": "mtsk-arac-teknigi",
+                    "ad": "3. Araç Tekniği (Motor)",
+                    "tur": "unite",
+                    "soruKotasi": 9,
+                    "aciklama": "MEB Temmuz 2026 Tablo-1: 9 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                  },
+                  {
+                    "id": "mtsk-trafik-adabi",
+                    "ad": "4. Trafik Adabı",
+                    "tur": "unite",
+                    "soruKotasi": 6,
+                    "aciklama": "MEB Temmuz 2026 Tablo-1: 6 soru. Doğrulanmış MTSK soru paketi bağımsız denetimde (HOLD)."
+                  }
+                ],
+                "soruKotasi": 50
+              }
+            ],
+            "sinavSoruSayisi": 50,
+            "sinavSureDk": 45,
+            "gecmePuani": 70,
+            "aciklama": "50 soru, 45 dk (+15 dk işitme engelli adaylar için işaret dili betimleme), 70 puan (35 doğru) barajı, yanlış cevaplar doğruyu götürmez."
+          }
+        ]
+      },
+      {
+        "id": "sgk",
+        "ad": "Sosyal Güvenlik Kurumu (SGK · 2027 GYS)",
+        "tur": "kurum",
+        "aciklama": "Gazi Üniversitesi AİS üzerinden yürütülen 2027 kurum içi GYS (1.280 Şef + 250 Memur).",
+        "cocuklar": [
+          {
+            "id": "sgk-sef-2027",
+            "ad": "Şef (SGK 2027 · 1.280 Kadro)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "sgk-sef-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sgk-sef-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "sgk-sef-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sgk-sef-alan",
+                "ad": "Sosyal Güvenlik (Mevcut Ortak Bölüm)",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sgk-sef-5510",
+                    "ad": "5510 İdari Para Cezaları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5510:idari-para-cezalari"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 135,
+            "gecmePuani": 60,
+            "sinavTarihi": "2027-01-23"
+          },
+          {
+            "id": "sgk-memur-2027",
+            "ad": "Memur (SGK 2027 · 250 Kadro)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "sgk-mem-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sgk-mem-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "sgk-mem-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sgk-mem-alan",
+                "ad": "Sosyal Güvenlik (Mevcut Ortak Bölüm)",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sgk-mem-5510",
+                    "ad": "5510 İdari Para Cezaları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5510:idari-para-cezalari"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 135,
+            "gecmePuani": 60,
+            "sinavTarihi": "2027-01-23"
+          }
+        ]
+      },
+      {
+        "id": "tkgm",
+        "ad": "Tapu ve Kadastro Genel Müdürlüğü (TKGM · 2027)",
+        "tur": "kurum",
+        "aciklama": "16.12.2026 ilanı kapsamında 6 Şubat 2027 tarihinde Gazi Üniversitesi AİS ile yapılacak GYS ve ÜDS.",
+        "cocuklar": [
+          {
+            "id": "tkgm-gys-2027",
+            "ad": "TKGM GYS (Şube Müdürü, Müdür, Şef, Memur/VHKİ)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "tkgm-gys-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "tkgm-gys-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tkgm-gys-alan",
+                "ad": "Tapu/Mülkiyet ve Harç Bağlantılı Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "tkgm-gys-4721",
+                    "ad": "4721 TMK Mülkiyet (m.683–687)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4721:mulkiyet-683-687"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-gys-492",
+                    "ad": "492 sayılı Harçlar Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "492:harclar"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "sinavTarihi": "2027-02-06"
+          },
+          {
+            "id": "tkgm-uds-2027",
+            "ad": "TKGM ÜDS (Mühendis, Mimar, Tekniker)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "tkgm-uds-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "tkgm-uds-o-657",
+                    "ad": "Anayasa ve 657 DMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "657:temel"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tkgm-uds-alan",
+                "ad": "Teknik Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "tkgm-uds-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "tkgm-uds-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 75,
+            "gecmePuani": 60,
+            "sinavTarihi": "2027-02-06"
+          }
+        ]
+      },
+      {
+        "id": "meb",
+        "ad": "Millî Eğitim Bakanlığı (MEB · EKYS ve GYS)",
+        "tur": "kurum",
+        "aciklama": "MEB-EKYS 2027 Yönetici Seçme Sınavı, Taşra Şube Müdürlüğü/Şef GYS ve Kariyer Basamakları rehberi.",
+        "cocuklar": [
+          {
+            "id": "meb-ekys-2027",
+            "ad": "MEB-EKYS 2027 (Okul Müdürü / Müdür Yardımcısı)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "meb-ekys-ortak",
+                "ad": "Ortak Mevzuat ve Genel Kültür",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "meb-ekys-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-5442",
+                    "ad": "5442 sayılı İl İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5442-il-idaresi"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-5302",
+                    "ad": "5302 sayılı İl Özel İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5302-il-ozel"
+                    ]
+                  },
+                  {
+                    "id": "meb-ekys-o-5393",
+                    "ad": "5393 sayılı Belediye Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5393-belediye"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 150,
+            "gecmePuani": 60,
+            "sinavTarihi": "2027-02-21",
+            "aciklama": "ÖSYM 2027 takvimi: 21 Şubat 2027. Eğitim bilimleri dışındaki ortak mevzuat başlıkları dahildir."
+          },
+          {
+            "id": "meb-tasra-sube-sef-gys",
+            "ad": "MEB Taşra Şube Müdürü ve Şef (GYS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "meb-gys-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "meb-gys-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "meb-gys-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 90,
+            "gecmePuani": 60,
+            "aciklama": "2026 geçmiş dönem 450 kadro, 60 yazılı soru referansı."
+          },
+          {
+            "id": "meb-uzman-basogretmen",
+            "ad": "Uzman Öğretmenlik ve Başöğretmenlik (Kariyer Rehberi)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "meb-uzm-ortak",
+                "ad": "Ortak Kamu Mevzuatı (Arşiv Çalışması)",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "meb-uzm-anayasa",
+                    "ad": "2709 Anayasa",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "meb-uzm-657",
+                    "ad": "657 sayılı DMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "meb-uzm-etik",
+                    "ad": "Etik ve İletişim",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik",
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 150,
+            "gecmePuani": 70,
+            "aciklama": "7528 s.K. m.20 ile güncel sistem yazılı sınav değil ÖBA eğitim ve hizmet şartlarına dayanır; bu profil eski yazılı arşiv/ortak çalışma içindir."
+          }
+        ]
+      },
+      {
+        "id": "icisleri-bakanligi",
+        "ad": "İçişleri Bakanlığı ve Mülki İdare",
+        "tur": "kurum",
+        "aciklama": "2027 Kaymakam Adaylığı ve İçişleri Bakanlığı kurum içi GYS/ÜDS (9 GYS + 11 ÜDS unvan).",
+        "cocuklar": [
+          {
+            "id": "kaymakamlik-2027",
+            "ad": "Kaymakam Adaylığı Sınavı (2027)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "kaym-ortak",
+                "ad": "Genel Yetenek ve Genel Kültür",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "kaym-turkce",
+                    "ad": "Türkçe",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "kaym-inkilap",
+                    "ad": "Atatürk İlkeleri ve İnkılap Tarihi",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "kaym-alan",
+                "ad": "Anayasa, İdare, Mahalli İdareler ve Maliye",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "kaym-anayasa",
+                    "ad": "2709 Anayasa",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "kaym-idare",
+                    "ad": "5442 İl İdaresi, 5302 İl Özel ve 5393 Belediye",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5442-il-idaresi",
+                      "ortak:5302-il-ozel",
+                      "ortak:5393-belediye",
+                      "ortak:1-cbk-devlet"
+                    ]
+                  },
+                  {
+                    "id": "kaym-iyuk",
+                    "ad": "2577 İYUK ve 657 DMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "2577:birinci-bolum",
+                      "657:temel"
+                    ]
+                  },
+                  {
+                    "id": "kaym-mali",
+                    "ad": "5018 KMYKK ve Mali Mevzuat",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 120,
+            "sinavSureDk": 165,
+            "gecmePuani": 70,
+            "sinavTarihi": "2027-01-31",
+            "aciklama": "2027 Kaymakamlık ayrı mesleğe giriş sınavı: 31 Ocak 2027, 120 soru, 165 dakika, 60 kadro."
+          },
+          {
+            "id": "icisleri-gys-2026",
+            "ad": "İçişleri GYS (İlçe Yazı İşleri, Şube Müdürü, Şef, VHKİ, Memur)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "icis-gys-ortak",
+                "ad": "Ortak ve Mahalli İdare Mevzuatı",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "icis-gys-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-5442",
+                    "ad": "5442 sayılı İl İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5442-il-idaresi"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-5302",
+                    "ad": "5302 sayılı İl Özel İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5302-il-ozel"
+                    ]
+                  },
+                  {
+                    "id": "icis-gys-o-5393",
+                    "ad": "5393 sayılı Belediye Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5393-belediye"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-11-28"
+          },
+          {
+            "id": "icisleri-uds-2026",
+            "ad": "İçişleri ÜDS (Mühendis, Mimar, Tekniker, Sosyal Çalışmacı)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "icis-uds-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "icis-uds-o-genel",
+                    "ad": "Anayasa, 657 ve 5442",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "657:temel",
+                      "ortak:5442-il-idaresi"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "icis-uds-alan",
+                "ad": "Teknik ve Sosyal Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "icis-uds-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-psikolog",
+                    "ad": "Psikoloji",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:psikolog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-sosyal",
+                    "ad": "Sosyal Hizmet",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:sosyal-calismaci"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-pedagog",
+                    "ad": "Pedagoji ve Gelişim",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:pedagog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "icis-uds-a-cocuk",
+                    "ad": "5395 Çocuk Koruma ve 2828 Sosyal Hizmetler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma",
+                      "2828:dorduncu-bolum"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 75,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-11-28"
+          }
+        ]
+      },
+      {
+        "id": "saglik-bakanligi",
+        "ad": "Sağlık Bakanlığı (YHGM)",
+        "tur": "kurum",
+        "aciklama": "Sağlık Bakanlığı YHGM görevde yükselme ve unvan değişikliği ortak mevzuat ve teknik alan hazırlığı.",
+        "cocuklar": [
+          {
+            "id": "saglik-gys",
+            "ad": "Sağlık Bakanlığı GYS (Şube Müdürü, Şef, VHKİ, Memur)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "sag-gys-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sag-gys-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "sag-gys-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60
+          },
+          {
+            "id": "saglik-uds",
+            "ad": "Sağlık Bakanlığı ÜDS (Mühendis, Tekniker, Psikolog, Sosyal Çalışmacı)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "sag-uds-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sag-uds-o-657",
+                    "ad": "Anayasa ve 657 DMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "657:temel"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sag-uds-alan",
+                "ad": "Teknik ve Sosyal Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "sag-uds-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-psikolog",
+                    "ad": "Psikoloji",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:psikolog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-sosyal",
+                    "ad": "Sosyal Hizmet",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:sosyal-calismaci"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-pedagog",
+                    "ad": "Pedagoji ve Gelişim",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:pedagog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "sag-uds-a-cocuk",
+                    "ad": "5395 Çocuk Koruma ve 2828 Sosyal Hizmetler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma",
+                      "2828:dorduncu-bolum"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 75,
+            "gecmePuani": 60
+          }
+        ]
+      },
+      {
+        "id": "dsi",
+        "ad": "Devlet Su İşleri Genel Müdürlüğü (DSİ · 2027 ÜDS)",
+        "tur": "kurum",
+        "aciklama": "ANKUZEF iş birliğiyle 27 Mart 2027 tarihinde yapılacak 6 unvan ailesi kurum içi ÜDS.",
+        "cocuklar": [
+          {
+            "id": "dsi-uds-2027",
+            "ad": "DSİ ÜDS (Mühendis, Mimar, Tekniker — 6 Unvan Ailesi)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "dsi-uds-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "dsi-uds-o",
+                    "ad": "Anayasa, 657 ve Türkçe",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "657:temel",
+                      "ortak:turkce-yazisma"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "dsi-uds-alan",
+                "ad": "Teknik Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "dsi-uds-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "dsi-uds-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 75,
+            "gecmePuani": 60,
+            "sinavTarihi": "2027-03-27"
+          }
+        ]
+      },
+      {
+        "id": "gsb",
+        "ad": "Gençlik ve Spor Bakanlığı (GSB · 2026)",
+        "tur": "kurum",
+        "aciklama": "1.074 GYS + 576 ÜDS (60 soru, 120 dk, yanlış doğruyu götürmez, baraj 60).",
+        "cocuklar": [
+          {
+            "id": "gsb-gys-2026",
+            "ad": "GSB GYS (Şube Müdürü, Şef, Yurt Yönetim Memuru, Memur)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "gsb-gys-ortak",
+                "ad": "Ortak Mevzuat (5442 ve 4483 hariç)",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "gsb-gys-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "gsb-gys-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 120,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-04-26"
+          },
+          {
+            "id": "gsb-uds-2026",
+            "ad": "GSB ÜDS (Mühendis, Tekniker, Psikolog, Sosyal Çalışmacı)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "gsb-uds-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "gsb-uds-o",
+                    "ad": "Anayasa ve 657 DMK",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "657:temel"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gsb-uds-alan",
+                "ad": "Teknik ve Sosyal Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "gsb-uds-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-psikolog",
+                    "ad": "Psikoloji",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:psikolog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-sosyal",
+                    "ad": "Sosyal Hizmet",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:sosyal-calismaci"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-pedagog",
+                    "ad": "Pedagoji ve Gelişim",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:pedagog",
+                      "uds:gelisim-sosyal-psikoloji"
+                    ]
+                  },
+                  {
+                    "id": "gsb-uds-a-cocuk",
+                    "ad": "5395 Çocuk Koruma ve 2828 Sosyal Hizmetler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5395:cocuk-koruma",
+                      "2828:dorduncu-bolum"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 60,
+            "sinavSureDk": 120,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-04-26"
+          }
+        ]
+      },
+      {
+        "id": "diger-kamu-kurumlari",
+        "ad": "Diğer Bakanlık, Başkanlık ve Üniversiteler",
+        "tur": "kurum",
+        "aciklama": "Gazi Üni., Bursa Uludağ Üni., GİB, MPİ, HMB, Ticaret, AFAD ve diğer kamu kurumları GYS/ÜDS ortak hazırlık profilleri.",
+        "cocuklar": [
+          {
+            "id": "gazi-uni-gys-uds",
+            "ad": "Gazi Üniversitesi (GYS 80/120 & ÜDS 50/75)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "gazi-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "gazi-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "gazi-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gazi-alan",
+                "ad": "ÜDS Teknik Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "gazi-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "gazi-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 120,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-09-20"
+          },
+          {
+            "id": "uludag-uni-gys-uds",
+            "ad": "Bursa Uludağ Üniversitesi (GYS & ÜDS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "uludag-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "uludag-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "uludag-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "uludag-alan",
+                "ad": "ÜDS Teknik Alanlar",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "uludag-a-muh-ee",
+                    "ad": "Elektrik-Elektronik Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-ee",
+                      "uds:tek-ee"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-muh-ins",
+                    "ad": "İnşaat Mühendisliği ve Yapı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-insaat",
+                      "uds:insaat-ortak"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-muh-mak",
+                    "ad": "Makine Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-makine",
+                      "uds:makine-ortak"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-muh-gida",
+                    "ad": "Gıda Mühendisliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:muh-gida"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-mimar",
+                    "ad": "Mimarlık",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:mimar"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-bilgisayar",
+                    "ad": "Bilgisayar ve Bilişim Teknolojileri",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:tek-bilgisayar"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-mat",
+                    "ad": "Uygulamalı Matematik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:matematik"
+                    ]
+                  },
+                  {
+                    "id": "uludag-a-isg",
+                    "ad": "6331 sayılı İSG Mevzuatı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "uds:isg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-10-10"
+          },
+          {
+            "id": "gib-vhki-gys",
+            "ad": "Gelir İdaresi Başkanlığı (GİB · VHKİ GYS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "gib-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "gib-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "gib-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-09-26"
+          },
+          {
+            "id": "mpi-gys-uds",
+            "ad": "Millî Piyango İdaresi (MPİ · GYS & ÜDS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "mpi-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "mpi-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "mpi-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-12-12"
+          },
+          {
+            "id": "hmb-vhki-gys",
+            "ad": "Hazine ve Maliye Bakanlığı (HMB · Merkez VHKİ GYS)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "hmb-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "hmb-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "hmb-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60,
+            "sinavTarihi": "2026-02-17"
+          },
+          {
+            "id": "ticaret-gys",
+            "ad": "Ticaret Bakanlığı (GYS · 80 Soru)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "tic-ortak",
+                "ad": "Ortak Mevzuat (32 ortak + alan)",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "tic-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "tic-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 120,
+            "gecmePuani": 60
+          },
+          {
+            "id": "afad-gys",
+            "ad": "AFAD (GYS · 100 Soru, 120 dk)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "afad-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "afad-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-5442",
+                    "ad": "5442 sayılı İl İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5442-il-idaresi"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-5302",
+                    "ad": "5302 sayılı İl Özel İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5302-il-ozel"
+                    ]
+                  },
+                  {
+                    "id": "afad-o-5393",
+                    "ad": "5393 sayılı Belediye Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5393-belediye"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "afad-alan",
+                "ad": "Sivil Savunma ve Güvenlik",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "afad-7126",
+                    "ad": "7126 Sivil Savunma ve 5188 Özel Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "7126:sivil-savunma",
+                      "5188:ozel-guvenlik"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 100,
+            "sinavSureDk": 120,
+            "gecmePuani": 60,
+            "sinavTarihi": "2025-12-20"
+          },
+          {
+            "id": "diger-bakanliklar-ortak-gys",
+            "ad": "Diğer Bakanlıklar Ortak GYS (Tarım, ÇŞİDB, Aile vb.)",
+            "tur": "unvan",
+            "cocuklar": [
+              {
+                "id": "dig-ortak",
+                "ad": "Ortak Mevzuat",
+                "tur": "alan",
+                "cocuklar": [
+                  {
+                    "id": "dig-o-anayasa",
+                    "ad": "Türkiye Cumhuriyeti Anayasası (2709)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "anayasa:genel-esaslar",
+                      "anayasa:temel",
+                      "anayasa:organlar"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-657",
+                    "ad": "657 sayılı Devlet Memurları Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "657:temel",
+                      "657:disiplin"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-inkilap",
+                    "ad": "Atatürk İlkeleri, İnkılap Tarihi ve Ulusal Güvenlik",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:inkilap-guvenlik"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-turkce",
+                    "ad": "Türkçe Dil Bilgisi ve Yazışma Kuralları",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:turkce-yazisma"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-yazisma",
+                    "ad": "Resmî Yazışma Yönetmeliği",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:yazisma"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-etik",
+                    "ad": "Kamu Görevlileri Etik Davranış İlkeleri (5176)",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:etik"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-bilgi",
+                    "ad": "4982 Bilgi Edinme ve 3071 Dilekçe Hakkı",
+                    "tur": "unite",
+                    "bolumler": [
+                      "4982:bilgi-edinme",
+                      "3071:dilekce"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-mali",
+                    "ad": "5018 Malî Yönetim, 4734/4735 İhale ve 6245 Harcırah",
+                    "tur": "unite",
+                    "bolumler": [
+                      "5018:mali",
+                      "4734:kamu-ihale",
+                      "4735:ihale-sozlesme",
+                      "6245:harcirah"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-5442",
+                    "ad": "5442 sayılı İl İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5442-il-idaresi"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-5302",
+                    "ad": "5302 sayılı İl Özel İdaresi Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5302-il-ozel"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-5393",
+                    "ad": "5393 sayılı Belediye Kanunu",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:5393-belediye"
+                    ]
+                  },
+                  {
+                    "id": "dig-o-halk",
+                    "ad": "Kamu Yönetiminde Halkla İlişkiler",
+                    "tur": "unite",
+                    "bolumler": [
+                      "ortak:halkla-iliskiler"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sinavSoruSayisi": 80,
+            "sinavSureDk": 100,
+            "gecmePuani": 60
+          }
+        ]
       }
-    ]
+    ],
+    "aciklama": "Adalet Bakanlığı PGM, İİDB İcra, CTE, HMGS, İYÖS, Uzlaştırmacılık, Arabuluculuk, MTS/MTSK, SGK, TKGM, MEB, İçişleri/Kaymakamlık, Sağlık, DSİ, GSB ve diğer kamu kurumları."
   }
 }

@@ -88,44 +88,63 @@ const gruplar = gruplu
   : [{ baslik: undefined, konular: secimler.map((x) => konuSatiri(x, path)) }];
 const cikmisKitapcikVar = (resmiKitapciklar as { gruplar: { kategori?: string; kategoriler?: string[] }[] }[])
   .some((x) => x.gruplar.some((g) => g.kategori === sinav.id || g.kategoriler?.includes(sinav.id)));
-const iz = [
-  { ad: 'Sınavlar', yol: '/sinavlar/' },
-  { ad: 'Adalet Bakanlığı', yol: '/adalet-bakanligi/' },
-  { ad: tur === 'gys' ? 'GYS' : 'ÜDS', yol: `/adalet-bakanligi/${tur}/` },
-  ...(kapsam ? [{ ad: kapsamAdi, yol: `/adalet-bakanligi/${tur}/${kapsam}/` }] : []),
-  { ad, yol: sinavYoluKoku },
-  ...kategoriler.map((kategori, i) => ({
-    ad: kategori.ad,
-    yol: sinavYolu([sinav, ...kategoriler.slice(0, i + 1)].map((x) => x.id).join('/')),
-  })),
-];
+const iz = kapsam
+  ? [
+      { ad: 'Sınavlar', yol: '/sinavlar/' },
+      { ad: 'Adalet Bakanlığı', yol: '/adalet-bakanligi/' },
+      { ad: tur === 'gys' ? 'GYS' : 'ÜDS', yol: `/adalet-bakanligi/${tur}/` },
+      { ad: kapsamAdi, yol: `/adalet-bakanligi/${tur}/${kapsam}/` },
+      { ad, yol: sinavYoluKoku },
+      ...kategoriler.map((kategori, i) => ({
+        ad: kategori.ad,
+        yol: sinavYolu([sinav, ...kategoriler.slice(0, i + 1)].map((x) => x.id).join('/')),
+      })),
+    ]
+  : [
+      { ad: 'Sınavlar', yol: '/sinavlar/' },
+      ...(kurumlar[0] ? [{ ad: kurumlar[0], yol: '/sinavlar/' }] : []),
+      { ad, yol: sinavYoluKoku },
+      ...kategoriler.map((kategori, i) => ({
+        ad: kategori.ad,
+        yol: sinavYolu([sinav, ...kategoriler.slice(0, i + 1)].map((x) => x.id).join('/')),
+      })),
+    ];
 
+const sinavMetaParcalari = [
+  sinav.sinavSoruSayisi ? `${sinav.sinavSoruSayisi} soru` : '',
+  sinav.sinavSureDk ? `${sinav.sinavSureDk} dakika` : '',
+  sinav.gecmePuani !== undefined ? `geçme puanı ${sinav.gecmePuani}` : '',
+].filter(Boolean);
 const title = anaSayfa
-  ? `${ad} ${tur.toUpperCase()} Konuları ve Soruları | Adalet PGM ${donem}`
+  ? (kapsam
+      ? `${ad} ${tur.toUpperCase()} Konuları ve Soruları | Adalet PGM ${donem}`
+      : `${ad} Konuları ve Soruları | ${kurumlar[0] ?? '657.com.tr | GYS'}`)
   : d.ad.replaceAll(' · ', ', ') + ', ' + ad + ' | 657.com.tr | GYS';
 const description = anaSayfa
-  ? `Adalet PGM ${donem} ${ad} ${turAdi} sınavı. ${sinav.sinavSoruSayisi} soru, ${sinav.sinavSureDk} dakika. Resmî ${sinav.ekKodu} dağılımı, son sınav tarihleri ve ${sorular.length} benzersiz çalışma sorusu.`
+  ? (kapsam
+      ? `Adalet PGM ${donem} ${ad} ${turAdi} sınavı. ${sinav.sinavSoruSayisi} soru, ${sinav.sinavSureDk} dakika. Resmî ${sinav.ekKodu} dağılımı, son sınav tarihleri ve ${sorular.length} benzersiz çalışma sorusu.`
+      : `${tamAd} sınavı. ${sinavMetaParcalari.join(', ')}. Konu başlıkları ve ${sorular.length} benzersiz çalışma sorusu.`)
   : ad + ' sınavında ' + d.ad + ' kategorisi. ' + sorular.length + ' örnek soru.';
 const jsonLd = anaSayfa ? [
   {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: `${tamAd} ${turAdi.toLocaleLowerCase('tr-TR')} sınavı hazırlığı`,
+    name: kapsam ? `${tamAd} ${turAdi.toLocaleLowerCase('tr-TR')} sınavı hazırlığı` : `${tamAd} sınavı hazırlığı`,
     description,
     inLanguage: 'tr-TR',
     isAccessibleForFree: true,
     provider: { '@type': 'Organization', name: '657.com.tr', url: 'https://657.com.tr/' },
-    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${sinav.sinavSureDk}M` },
+    ...(sinav.sinavSureDk ? { hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${sinav.sinavSureDk}M` } } : {}),
   },
 ] : [];
 ---
-<GysIcerik title={title} description={description} path={path} h1={h1} giris={anaSayfa ? `Adalet Bakanlığı Personel Genel Müdürlüğü, ${turAdi}, ${kapsamAdi}` : undefined} iz={iz} jsonLd={jsonLd}>
+<GysIcerik title={title} description={description} path={path} h1={h1} giris={anaSayfa ? (kapsam ? `Adalet Bakanlığı Personel Genel Müdürlüğü, ${turAdi}, ${kapsamAdi}` : kurumlar.join(' › ')) : undefined} iz={iz} jsonLd={jsonLd}>
   <section class="gys-basla" aria-labelledby="gys-kategori-ozet-baslik">
     <div>
       <h2 id="gys-kategori-ozet-baslik">{anaSayfa ? 'Sınava hazırlanın' : 'Bu kategoriyi çalışın'}</h2>
       <p class="num">
         {anaSayfa
-          ? `Gerçek sınav ${sinav.sinavSoruSayisi} soru, ${sinav.sinavSureDk} dakika. Geçme puanı ${sinav.gecmePuani}.`
+          ? `Gerçek sınav ${sinavMetaParcalari.join(', ')}.`
           : d.soruKotasi !== undefined && `Sınavda bu kategoriden ${d.soruKotasi.toLocaleString('tr-TR')} soru sorulur.`}
         {' '}{sorular.length > 0 ? `Havuzda ${sorular.length.toLocaleString('tr-TR')} soru var.` : 'Bu sınava henüz soru eklenmedi.'}
       </p>
@@ -216,7 +235,7 @@ const jsonLd = anaSayfa ? [
   />
 
   <div class="gys-kapali-liste">
-    {anaSayfa && (
+    {anaSayfa && kapsam && sinav.resmiEk2Url && sinav.ilanSurumu && (
       <details class="gys-kapali">
         <summary>Resmî ilan ve sınav takvimi</summary>
         <GysProfilBilgisi sinav={sinav} tur={tur} kimlik={profilKimligi} calismaYolu={calismaYolu} />

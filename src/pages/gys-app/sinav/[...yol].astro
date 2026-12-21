@@ -1,26 +1,33 @@
 ---
-import { gysSinavSayfalari, sinavYolu } from '../../../lib/gys-yayin';
+import GysSinavProfili from '../../../components/GysSinavProfili.astro';
+import { gysProfilKapsami } from '../../../lib/gys-profil-yolu.mjs';
+import { gysSinavSayfalari, sinavYolu, type SinavSayfasi } from '../../../lib/gys-yayin';
 
 export function getStaticPaths() {
-  return gysSinavSayfalari.map(({ kayit, kategoriler }) => {
-    const yol = [kayit.dugum, ...kategoriler].map(({ id }) => id).join('/');
-    return { params: { yol }, props: { hedef: sinavYolu(yol) } };
+  return gysSinavSayfalari.map((sayfa) => {
+    const yol = [sayfa.kayit.dugum, ...sayfa.kategoriler].map(({ id }) => id).join('/');
+    const pgm = !!gysProfilKapsami(sayfa.kayit.dugum.id);
+    return { params: { yol }, props: { sayfa, pgm, hedef: sinavYolu(yol) } };
   });
 }
 
-const hedef = new URL(Astro.props.hedef, 'https://gys.657.com.tr').href;
-if (import.meta.env.DEV) return Astro.redirect('/gys-app' + Astro.props.hedef + Astro.url.search, 301);
+const { sayfa, pgm, hedef: hamHedef } = Astro.props as { sayfa: SinavSayfasi; pgm: boolean; hedef: string };
+const hedef = new URL(hamHedef, 'https://gys.657.com.tr').href;
+if (pgm && import.meta.env.DEV) return Astro.redirect('/gys-app' + hamHedef + Astro.url.search, 301);
 ---
-<!doctype html>
-<html lang="tr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href={hedef} />
-    <meta http-equiv="refresh" content={`0;url=${hedef}`} />
-    <title>Sınav profiline yönlendiriliyor</title>
-  </head>
-  <body>
-    <p><a href={hedef}>Sınav profiline git</a></p>
-  </body>
-</html>
+{pgm ? (
+  <html lang="tr">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="robots" content="noindex, follow" />
+      <link rel="canonical" href={hedef} />
+      <meta http-equiv="refresh" content={`0;url=${hedef}`} />
+      <title>Sınav profiline yönlendiriliyor</title>
+    </head>
+    <body>
+      <p><a href={hedef}>Sınav profiline git</a></p>
+    </body>
+  </html>
+) : (
+  <GysSinavProfili kayit={sayfa.kayit} kategoriler={sayfa.kategoriler} />
+)}
