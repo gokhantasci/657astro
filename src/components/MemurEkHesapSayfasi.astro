@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Alan from './MaasAlan.astro';
+import MaasMenu from './MaasMenu.astro';
+import ayarlar from '../data/ayarlar.json';
+import tatilVeri from '../data/tatiller.json';
+import { KAMU_HESAPLARI, MAZERET_IZIN_SURELERI, type KamuHesapTanim } from '../lib/kamu-hesaplar';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const tanim = KAMU_HESAPLARI.find(x => x.id === id) as KamuHesapTanim;
+if (!tanim) throw new Error('Kamu hesabı bulunamadı: ' + id);
+
+const sonDonem = [...ayarlar.donemler].sort((a, b) => a.baslangic.localeCompare(b.baslangic)).at(-1)!;
+const aylikKatsayi = sonDonem.memur_maas_aylik_katsayi;
+const bedelliGosterge = ayarlar.sabitler.bedelli_askerlik_gosterge;
+const sendikaGosterge = ayarlar.maas_parametreleri.sendika_uye_gosterge;
+const damgaBinde = ayarlar.maas_parametreleri.damga_vergisi_oran_binde;
+const bugun = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+type FieldDef = {
+  id: string;
+  label: string;
+  value: string | number;
+  type?: 'text' | 'date';
+  options?: { value: string | number; label: string }[];
+};
+
+const yilSecenekleri = [...new Set(tatilVeri.tatiller.map(t => t.tarih.slice(0, 4)))].map(y => ({ value: y, label: y }));
+
+const alanHaritasi: Record<string, FieldDef[]> = {
+  'memur-olum-yardimi': [
+    { id: 'durum', label: 'Vefat eden kişi', value: 'es-cocuk', options: [
+      { value: 'es-cocuk', label: 'Memur olmayan eş veya çocuk (1 kat)' },
+      { value: 'memur', label: 'Memurun kendisi (2 kat)' },
+    ] },
+  ],
+  'bedelli-askerlik-ucreti': [
+    { id: 'gosterge', label: 'Gösterge rakamı (7577 SK.)', value: bedelliGosterge },
+    { id: 'yoklamaAy', label: 'Yoklama kaçağı / bakaya ayı (isteğe bağlı)', value: 0 },
+  ],
+  'yabanci-dil-tazminati': [
+    { id: 'duzey', label: 'YDS / e-YDS düzeyi', value: 'B', options: [
+      { value: 'A1', label: 'A düzeyi (96–100 puan)' },
+      { value: 'A2', label: 'A düzeyi (90–95 puan)' },
+      { value: 'B', label: 'B düzeyi (80–89 puan)' },
+      { value: 'C', label: 'C düzeyi (70–79 puan)' },
+    ] },
+    { id: 'yararlanma', label: 'Kurum dilinden yararlanıyor mu?', value: '1', options: [
+      { value: '1', label: 'Evet (375 KHK m.2/b yüksek gösterge)' },
+      { value: '0', label: 'Hayır (diğer personel)' },
+    ] },
+  ],
+  'disiplin-cezasi-kesintisi': [
+    { id: 'brutAylik', label: 'Aylık brüt tutar (TL)', value: '27520,10' },
+    { id: 'oran', label: 'Kesinti oranı (657 m.125/C)', value: 30, options: [
+      { value: 30, label: '1/30 (en alt sınır)' },
+      { value: 20, label: '1/20' },
+      { value: 15, label: '1/15' },
+      { value: 10, label: '1/10' },
+      { value: 8, label: '1/8 (en üst sınır)' },
+    ] },
+  ],
+  'sendika-aidati-ikramiye': [
+    { id: 'brutGelir', label: 'Damga vergisine tabi brüt gelir (TL)', value: '60000' },
+    { id: 'binde', label: 'Sendika aidat oranı (binde)', value: 5 },
+  ],
+  'maas-haczi': [
+    { id: 'netMaas', label: 'Net maaş (TL)', value: '65000' },
+    { id: 'aileYardimi', label: 'Aile/çocuk yardımı (haczedilemez, TL)', value: '3581,14' },
+    { id: 'nafaka', label: 'Aylık öncelikli nafaka kesintisi (TL)', value: '0' },
+  ],
+  'dogum-yardimi': [
+    { id: 'sira', label: 'Çocuk sırası (01.01.2025 sonrası doğum)', value: 2, options: [
+      { value: 1, label: '1. çocuk (tek seferlik 5.000 TL)' },
+      { value: 2, label: '2. çocuk (aylık 1.500 TL)' },
+      { value: 3, label: '3. ve sonraki çocuk (aylık 5.000 TL)' },
+    ] },
+    { id: 'ay', label: 'Hesaplanacak ay sayısı (en çok 60 ay / 5 yaş)', value: 60 },
+  ],
+  'dogum-izni': [
+    { id: 'tahmini', label: 'Tahmini / gerçekleşen doğum tarihi', value: bugun, type: 'date' },
+    { id: 'cogul', label: 'Gebelik türü', value: '0', options: [
+      { value: '0', label: 'Tekil gebelik (8 önce + 16 sonra)' },
+      { value: '1', label: 'Çoğul gebelik (10 önce + 16 sonra)' },
+    ] },
+    { id: 'erken', label: 'Erken doğumla aktarılan hafta (varsa)', value: 0 },
+  ],
+  'mazeret-izni': [
+    { id: 'izinTuru', label: 'Mazeret izni türü', value: 'babalik', options: Object.entries(MAZERET_IZIN_SURELERI).map(([k, v]) => ({ value: k, label: v.ad })) },
+    { id: 'statu', label: 'Çalışan statüsü', value: 'memur', options: [
+      { value: 'memur', label: '657 Devlet Memuru' },
+      { value: 'isci', label: '4857 İşçi' },
+    ] },
+    { id: 'baslangic', label: 'İzin başlangıç tarihi', value: bugun, type: 'date' },
+  ],
+  'hastalik-izni': [
+    { id: 'raporTuru', label: 'Rapor türü', value: 'tek-hekim', options: [
+      { value: 'tek-hekim', label: 'Tek hekim raporu (yıllık 40 gün sınırı)' },
+      { value: 'diger-kurul', label: 'Sağlık kurulu (12 + 12 ay)' },
+      { value: 'agir-hastalik', label: 'Kanser, verem, akıl hastalığı vb. (18 + 18 ay)' },
+    ] },
+    { id: 'baslangic', label: 'Rapor başlangıç tarihi', value: bugun, type: 'date' },
+    { id: 'gun', label: 'Bu raporun gün sayısı', value: 5 },
+    { id: 'onceki', label: 'Yıl içinde önceki tek hekim günü', value: 0 },
+  ],
+  'memur-rapor-kesintisi': [
+    { id: 'zamTaz', label: 'Aylık brüt zam ve tazminat toplamı (TL)', value: '20000' },
+    { id: 'onceki', label: 'Yıl içinde önceki tek hekim günü', value: 6 },
+    { id: 'yeni', label: 'Yeni rapor gün sayısı', value: 3 },
+  ],
+  'memur-fazla-calisma': [
+    { id: 'saatUcreti', label: 'K Cetveli saatlik fazla çalışma ücreti (TL)', value: '16,55' },
+    { id: 'saat', label: 'Aylık fazla çalışma saati', value: 40 },
+  ],
+  'vekalet-ayligi': [
+    { id: 'gosterge', label: 'Vekâlet edilen kadro göstergesi', value: 1320 },
+    { id: 'ekGosterge', label: 'Ek gösterge', value: 3600 },
+    { id: 'gun', label: 'Vekâlet gün sayısı (aylık)', value: 30 },
+  ],
+  'adaylik-asalet-tarihi': [
+    { id: 'baslangic', label: 'Aday memurluğa başlama tarihi', value: bugun, type: 'date' },
+  ],
+  'yillik-izin-ucreti': [
+    { id: 'brut', label: 'Aylık brüt ücret (TL)', value: '45000' },
+    { id: 'gun', label: 'Kullanılmayan izin günü', value: 14 },
+    { id: 'gv', label: 'Gelir vergisi dilimi (%)', value: 15, options: [
+      { value: 15, label: '%15' },
+      { value: 20, label: '%20' },
+      { value: 27, label: '%27' },
+      { value: 35, label: '%35' },
+      { value: 40, label: '%40' },
+    ] },
+  ],
+  'resmi-tatil-takvimi': [
+    { id: 'yil', label: 'Takvim yılı', value: '2026', options: yilSecenekleri },
+  ],
+  'yas-hesaplama': [
+    { id: 'dogum', label: 'Doğum tarihi', value: '1992-05-15', type: 'date' },
+    { id: 'referans', label: 'Hesap tarihi', value: bugun, type: 'date' },
+  ],
+  'egitim-ogretim-odenegi': [
+    { id: 'brutTutar', label: 'Yıllık brüt eğitim öğretim ödeneği (TL)', value: '6436,00' },
+  ],
+};
+
+const alanlar = alanHaritasi[id] ?? [];
+const istemciVeri = {
+  id,
+  aylikKatsayi,
+  bedelliGosterge,
+  sendikaGosterge,
+  damgaBinde,
+  tatiller: id === 'resmi-tatil-takvimi' ? tatilVeri.tatiller : [],
+};
+---
+<Layout title={`${tanim.baslik} | 657.com.tr`} description={tanim.aciklama} path={tanim.yol}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a><span>/</span><a href="/araclar/">Araçlar</a><span>/</span><span aria-current="page">{tanim.kisa}</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>{tanim.baslik}</h1>
+          <p>{tanim.aciklama}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <div class="arac">
+      <MaasMenu path={tanim.yol} />
+      <section class="panel" data-solid>
+        <div class="panel__head">
+          <h2>Hesap bilgileri</h2>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-kh-sifirla>Sıfırla</button>
+        </div>
+        <form class="maas-form" id="kamu-hesap-form">
+          {alanlar.map(a => a.type === 'date' ? (
+            <div class="maas-alan">
+              <label for={a.id}>{a.label}</label>
+              <input id={a.id} name={a.id} type="date" value={String(a.value)} required />
+            </div>
+          ) : (
+            <Alan id={a.id} label={a.label} value={a.value} options={a.options} type="text" />
+          ))}
+          <p class="arac__hata" data-kh-hata role="alert" hidden></p>
+          <button class="btn" type="submit">Hesapla</button>
+        </form>
+      </section>
+
+      <section class="panel sonuc" data-solid>
+        <div class="panel__head"><h2>Sonuç</h2></div>
+        <div class="sonuc__ana" role="status" aria-live="polite">
+          <p class="sonuc__etiket">{tanim.kisa}</p>
+          <p class="sonuc__deger num" data-kh-ana>—</p>
+          <p class="sonuc__aciklama" data-kh-not></p>
+        </div>
+        <div class="table-wrap" style="margin-top:1rem">
+          <table class="data-table">
+            <tbody data-kh-dokum></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" data-solid style="margin-top:1.5rem">
+      <div class="panel__head"><h2>Yasal dayanak ve notlar</h2></div>
+      <div class="prose prose--kisa">
+        <p><strong>Dayanak:</strong> <a href={tanim.kaynakUrl} target="_blank" rel="noopener">{tanim.dayanak}</a>.</p>
+        <p>Hesaplamalarda <code>ayarlar.json</code> içindeki yürürlükteki 2026 dönem katsayısı (<code>{aylikKatsayi.toFixed(6).replace('.', ',')}</code>) ve <code>tatiller.json</code> (2429 SK.) kullanılır. Sonuçlar bilgilendirme amaçlıdır; bağlayıcı olan resmî bordro, SGK kaydı ve yürürlükteki mevzuattır. Girilen hiçbir değer sunucuya gönderilmez.</p>
+        <p><a href="/araclar/">← Tüm araçlara dön</a> · <a href="/hesaplamalar/">Hesaplama kataloğu</a></p>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="kamu-hesap-veri" set:html={JSON.stringify(istemciVeri).replace(/</g, '\\u003c')} />
+</Layout>
+<script>import '../scripts/kamu-hesap';</script>

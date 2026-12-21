@@ -3115,6 +3115,258 @@
         "dosya etiketi oluşturucu",
         "sıralı etiket word"
       ]
+    },
+    {
+      "id": "memur-olum-yardimi",
+      "title": "Memur ölüm yardımı",
+      "category": "maas",
+      "path": "/memur-olum-yardimi-hesaplama/",
+      "tasindi": true,
+      "description": "657 sayılı Kanun m.208 uyarınca eş, çocuk ve memur vefatında ölüm yardımını hesaplar.",
+      "keywords": "memur ölüm yardımı, ölüm yardımı hesaplama, 657 m.208",
+      "hedefAnahtarlar": [
+        "memur ölüm yardımı",
+        "ölüm yardımı hesaplama",
+        "657 madde 208"
+      ]
+    },
+    {
+      "id": "bedelli-askerlik-ucreti",
+      "title": "Bedelli askerlik ücreti",
+      "category": "maas",
+      "path": "/bedelli-askerlik-ucreti-hesaplama/",
+      "tasindi": true,
+      "description": "7179 sayılı Kanun m.9 (7577 SK. 300.000 gösterge) güncel bedelli askerlik ve bakaya ek bedelini hesaplar.",
+      "keywords": "bedelli askerlik ücreti 2026, bedelli hesaplama, 300000 gösterge",
+      "hedefAnahtarlar": [
+        "bedelli askerlik ücreti",
+        "bedelli hesaplama 2026",
+        "bakaya ek bedel"
+      ]
+    },
+    {
+      "id": "yabanci-dil-tazminati",
+      "title": "Yabancı dil tazminatı",
+      "category": "maas",
+      "path": "/yabanci-dil-tazminati-hesaplama/",
+      "tasindi": true,
+      "description": "375 sayılı KHK m.2 uyarınca YDS/e-YDS düzeyine göre aylık net yabancı dil tazminatını hesaplar.",
+      "keywords": "yabancı dil tazminatı 2026, yds tazminat, 375 khk",
+      "hedefAnahtarlar": [
+        "yabancı dil tazminatı",
+        "yds tazminat hesaplama",
+        "375 khk dil tazminatı"
+      ]
+    },
+    {
+      "id": "disiplin-cezasi-kesintisi",
+      "title": "Disiplin cezası kesintisi",
+      "category": "maas",
+      "path": "/disiplin-cezasi-kesintisi-hesaplama/",
+      "tasindi": true,
+      "description": "657 m.125/C aylıktan kesme cezasını (1/30–1/8 brüt aylık) ve sicilden silinme süresini hesaplar.",
+      "keywords": "aylıktan kesme cezası, disiplin cezası kesintisi, 657 m.125",
+      "hedefAnahtarlar": [
+        "aylıktan kesme cezası",
+        "disiplin cezası kesintisi",
+        "657 madde 125"
+      ]
+    },
+    {
+      "id": "sendika-aidati-ikramiye",
+      "title": "Sendika aidatı ve ikramiye",
+      "category": "maas",
+      "path": "/sendika-aidati-ve-toplu-sozlesme-ikramiyesi-hesaplama/",
+      "tasindi": true,
+      "description": "4688 m.25 aidat alt/üst sınırı ve 375 KHK ek m.4 toplu sözleşme ikramiyesini (707 gösterge) hesaplar.",
+      "keywords": "sendika aidatı, toplu sözleşme ikramiyesi, 4688 m.25",
+      "hedefAnahtarlar": [
+        "sendika aidatı hesaplama",
+        "toplu sözleşme ikramiyesi",
+        "707 gösterge"
+      ]
+    },
+    {
+      "id": "maas-haczi",
+      "title": "Maaş haczi",
+      "category": "yargi",
+      "path": "/maas-haczi-hesaplama/",
+      "tasindi": true,
+      "description": "İİK m.83 nafaka önceliği ve kalan net maaşın 1/4 icra haciz üst sınırını hesaplar.",
+      "keywords": "maaş haczi hesaplama, iik 83, nafaka kesintisi",
+      "hedefAnahtarlar": [
+        "maaş haczi hesaplama",
+        "maaşın dörtte biri",
+        "icra maaş kesintisi"
+      ]
+    },
+    {
+      "id": "dogum-yardimi",
+      "title": "Doğum yardımı",
+      "category": "maas",
+      "path": "/dogum-yardimi-hesaplama/",
+      "tasindi": true,
+      "description": "633 KHK ek m.4 uyarınca 1., 2. ve 3+ çocuk için tek seferlik ve aylık doğum yardımını hesaplar.",
+      "keywords": "doğum yardımı 2026, ikinci çocuk 1500, üçüncü çocuk 5000",
+      "hedefAnahtarlar": [
+        "doğum yardımı hesaplama",
+        "çocuk yardımı 2026",
+        "5000 tl doğum yardımı"
+      ]
+    },
+    {
+      "id": "dogum-izni",
+      "title": "Doğum ve süt izni",
+      "category": "maas",
+      "path": "/dogum-izni-hesaplama/",
+      "tasindi": true,
+      "description": "7578 SK. ile güncellenen 24 haftalık analık izni ve süt izni takvimini hesaplar.",
+      "keywords": "doğum izni hesaplama, 24 hafta analık izni, 7578",
+      "hedefAnahtarlar": [
+        "doğum izni hesaplama",
+        "24 hafta analık izni",
+        "süt izni hesabı"
+      ]
+    },
+    {
+      "id": "mazeret-izni",
+      "title": "Mazeret izni",
+      "category": "maas",
+      "path": "/mazeret-izni-hesaplama/",
+      "tasindi": true,
+      "description": "657 m.104 ve 4857 ek m.2 kapsamında babalık, evlilik, ölüm ve koruyucu aile izin dönüş tarihini hesaplar.",
+      "keywords": "mazeret izni hesaplama, babalık izni 10 gün, evlilik izni",
+      "hedefAnahtarlar": [
+        "mazeret izni hesaplama",
+        "babalık izni kaç gün",
+        "evlilik ölüm izni"
+      ]
+    },
+    {
+      "id": "hastalik-izni",
+      "title": "Hastalık izni (rapor)",
+      "category": "maas",
+      "path": "/hastalik-izni-hesaplama/",
+      "tasindi": true,
+      "description": "657 m.105 uyarınca tek hekim (40 gün) ve sağlık kurulu azami hastalık izin süresini hesaplar.",
+      "keywords": "hastalık izni, 40 gün rapor sınırı, 657 m.105",
+      "hedefAnahtarlar": [
+        "hastalık izni hesaplama",
+        "40 gün rapor sınırı",
+        "657 madde 105"
+      ]
+    },
+    {
+      "id": "memur-rapor-kesintisi",
+      "title": "Memur rapor kesintisi",
+      "category": "maas",
+      "path": "/memur-rapor-kesintisi-hesaplama/",
+      "tasindi": true,
+      "description": "Yılda 7 günü aşan tek hekim raporlarında %25 brüt zam ve tazminat kesintisini hesaplar.",
+      "keywords": "memur rapor kesintisi, 7 gün rapor, %25 zam kesintisi",
+      "hedefAnahtarlar": [
+        "memur rapor kesintisi",
+        "7 gün rapor kesintisi",
+        "zam tazminat kesintisi"
+      ]
+    },
+    {
+      "id": "memur-fazla-calisma",
+      "title": "Memur fazla çalışma ücreti",
+      "category": "maas",
+      "path": "/memur-fazla-calisma-ucreti-hesaplama/",
+      "tasindi": true,
+      "description": "Bütçe Kanunu K cetveli saatlik ücretine göre memur fazla çalışma brüt ve net tutarını hesaplar.",
+      "keywords": "memur fazla çalışma ücreti, k cetveli, saatlik mesai",
+      "hedefAnahtarlar": [
+        "memur fazla çalışma ücreti",
+        "k cetveli fazla mesai",
+        "saatlik fazla çalışma"
+      ]
+    },
+    {
+      "id": "vekalet-ayligi",
+      "title": "Vekâlet aylığı",
+      "category": "maas",
+      "path": "/vekalet-ayligi-hesaplama/",
+      "tasindi": true,
+      "description": "657 m.86 ve m.175 uyarınca vekâlet edilen kadro göstergesinin 1/3’ü üzerinden aylığı hesaplar.",
+      "keywords": "vekâlet aylığı hesaplama, 657 m.175, vekalet 1/3",
+      "hedefAnahtarlar": [
+        "vekâlet aylığı hesaplama",
+        "vekalet 1/3 aylık",
+        "657 madde 175"
+      ]
+    },
+    {
+      "id": "adaylik-asalet-tarihi",
+      "title": "Adaylık ve asalet tarihi",
+      "category": "maas",
+      "path": "/adaylik-asalet-tarihi-hesaplama/",
+      "tasindi": true,
+      "description": "657 m.54 uyarınca en erken 1 yıl ve en geç 2 yıl adaylık/asalet tarihlerini hesaplar.",
+      "keywords": "adaylık süresi, asalet tasdik tarihi, 657 m.54",
+      "hedefAnahtarlar": [
+        "adaylık süresi hesaplama",
+        "asalet tasdik tarihi",
+        "657 madde 54"
+      ]
+    },
+    {
+      "id": "yillik-izin-ucreti",
+      "title": "İşçi yıllık izin ücreti",
+      "category": "maas",
+      "path": "/yillik-izin-ucreti-hesaplama/",
+      "tasindi": true,
+      "description": "4857 m.59 kullanılmayan yıllık izin günlerinin SGK ve vergi kesintili net ücretini hesaplar.",
+      "keywords": "yıllık izin ücreti, izin parası hesaplama, 4857 m.59",
+      "hedefAnahtarlar": [
+        "yıllık izin ücreti",
+        "izin parası hesaplama",
+        "4857 madde 59"
+      ]
+    },
+    {
+      "id": "resmi-tatil-takvimi",
+      "title": "Resmî tatiller takvimi",
+      "category": "kaynak",
+      "path": "/resmi-tatil-hesaplama/",
+      "tasindi": true,
+      "description": "2429 SK. kapsamında 2024–2035 tam ve yarım gün resmî tatilleri ve iş günü etkisini listeler.",
+      "keywords": "resmî tatiller 2026, bayram tatili, 2429",
+      "hedefAnahtarlar": [
+        "resmî tatiller 2026",
+        "bayram tatili kaç gün",
+        "köprü izin planlayıcı"
+      ]
+    },
+    {
+      "id": "yas-hesaplama",
+      "title": "Yaş hesaplama",
+      "category": "kaynak",
+      "path": "/yas-hesaplama/",
+      "tasindi": true,
+      "description": "Yıl, ay, gün olarak tam yaşı, sonraki doğum gününü ve 35 yaş memuriyet sınırını hesaplar.",
+      "keywords": "yaş hesaplama, yıl ay gün yaş, 35 yaş sınırı",
+      "hedefAnahtarlar": [
+        "yaş hesaplama",
+        "tam yaş yıl ay gün",
+        "doğum günü kalan gün"
+      ]
+    },
+    {
+      "id": "egitim-ogretim-odenegi",
+      "title": "Eğitim öğretim ödeneği",
+      "category": "maas",
+      "path": "/egitim-ogretim-odenegi-hesaplama/",
+      "tasindi": true,
+      "description": "657 ek m.32 uyarınca öğretmen eğitim öğretim ödeneğinin brüt ve net tutarını hesaplar.",
+      "keywords": "eğitim öğretim ödeneği, öğretmen eğitim yardımı, ek m.32",
+      "hedefAnahtarlar": [
+        "eğitim öğretim ödeneği",
+        "öğretmen eğitim yardımı",
+        "657 ek madde 32"
+      ]
     }
   ]
 }
