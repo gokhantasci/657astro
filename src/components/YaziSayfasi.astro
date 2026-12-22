@@ -128,7 +128,6 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
      <p class="article__yayin">Yayıncı: <a href="/gokhan-tasci-profil/">657.com.tr · Gökhan Taşçı</a>{d.updated&&<> · Son içerik güncellemesi: <time datetime={gun(d.updated)}>{tarih(d.updated)}</time></>} · <a href="/icerik-kaynaklari/">Kaynak ve düzeltme ilkeleri</a></p>
      <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı"><span>Tahmini okuma süresi: {okumaDakika} dk</span><span aria-hidden="true">·</span><Okunma path={path}/></div>
     </header>
-    {icindekiler.length>=3&&<nav class="article__icindekiler" aria-label="Yazının bölümleri"><strong>Bu yazıda</strong><ul>{icindekiler.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
     {unvanMaasOzeti && <YaziUnvanMaasOzeti ozet={unvanMaasOzeti}/>}
     {etiketBaglantilari.length > 0 && (
@@ -142,19 +141,31 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
     {kaynaklar.length > 0 && <aside class="yazi-kaynak" aria-labelledby="yazi-kaynak-baslik"><div class="panel__head"><h2 id="yazi-kaynak-baslik">Resmî kaynaklar</h2></div><ul class="yazi-kaynak__liste">{kaynaklar.map(k => <li><a href={k.url} rel="noopener"><span class="yazi-kaynak__metin"><span class="yazi-kaynak__ad">{k.ad}</span><span class="yazi-kaynak__alan">{new URL(k.url).hostname.replace(/^www\./,'')}</span></span><Icon name="external" size={18}/></a></li>)}</ul></aside>}
    </article>
    </div>
-   {iliskiliSirali.length > 0 && (
-    <aside class="panel yazi-sag-panel" data-solid aria-labelledby="yazi-ilgili-baslik">
-     <div class="panel__head"><h2 id="yazi-ilgili-baslik">İlgili yazılar</h2></div>
-     <nav class="yazi-sag-panel__liste" aria-label="Ortak kategori ve etiketli yazılar">
-      {iliskiliSirali.slice(0, 6).map(item => (
-       <a href={`/${item.id}/`}>
-        <strong>{item.data.title}</strong>
-        <span>{tarih(item.data.date)}{item.data.kategori[0] ? ` · ${item.data.kategori[0]}` : ''}</span>
-       </a>
-      ))}
-      <a class="yazi-sag-panel__tumu" href="/yazilar/">Tüm yazılar →</a>
-     </nav>
-    </aside>
+   {(icindekiler.length >= 3 || iliskiliSirali.length > 0) && (
+    <div class="yazi-sag-sutun">
+     {icindekiler.length >= 3 && (
+      <nav class="panel yazi-icindekiler" data-solid aria-labelledby="yazi-icindekiler-baslik">
+       <div class="panel__head"><h2 id="yazi-icindekiler-baslik">Bu yazıda</h2></div>
+       <ul class="yazi-icindekiler__liste">
+        {icindekiler.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+       </ul>
+      </nav>
+     )}
+     {iliskiliSirali.length > 0 && (
+      <aside class="panel yazi-sag-panel" data-solid aria-labelledby="yazi-ilgili-baslik">
+       <div class="panel__head"><h2 id="yazi-ilgili-baslik">İlgili yazılar</h2></div>
+       <nav class="yazi-sag-panel__liste" aria-label="Ortak kategori ve etiketli yazılar">
+        {iliskiliSirali.slice(0, 6).map(item => (
+         <a href={`/${item.id}/`}>
+          <strong>{item.data.title}</strong>
+          <span>{tarih(item.data.date)}{item.data.kategori[0] ? ` · ${item.data.kategori[0]}` : ''}</span>
+         </a>
+        ))}
+        <a class="yazi-sag-panel__tumu" href="/yazilar/">Tüm yazılar →</a>
+       </nav>
+      </aside>
+     )}
+    </div>
    )}
   </div>
   {sonrakiKuyruk.length > 0 && (
@@ -185,6 +196,11 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
 
 <style>
  .yazi-duzen { display: grid; gap: var(--space-lg); align-items: start; }
+ .yazi-sag-sutun { display: contents; }
+ .yazi-icindekiler { margin: 0; order: -1; }
+ .yazi-icindekiler__liste { list-style: none; margin: 0; padding: 8px 12px 12px; display: grid; gap: 2px; }
+ .yazi-icindekiler__liste a { display: block; padding: 6px 10px; border-radius: 7px; font-size: var(--text-xs); line-height: 1.4; color: var(--color-ink-2); text-decoration: none; border-left: 2px solid transparent; }
+ .yazi-icindekiler__liste a:hover { background: var(--color-paper-3); color: var(--color-accent-text); border-left-color: var(--color-accent); }
  .yazi-sag-panel { margin: 0; }
  .yazi-sag-panel__liste { display: grid; gap: 4px; padding: 10px 14px 14px; }
  .yazi-sag-panel__liste a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--color-ink); border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent); }
@@ -195,7 +211,8 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
  .yazi-sag-panel__tumu { font-size: var(--text-xs); font-weight: 700; color: var(--color-accent-text) !important; text-align: center; padding-top: 10px !important; }
  @media (min-width: 1080px) {
   .yazi-duzen { grid-template-columns: minmax(0, 1fr) 290px; }
-  .yazi-sag-panel { position: sticky; top: 82px; }
+  .yazi-sag-sutun { display: grid; gap: var(--space-md); position: sticky; top: 82px; max-height: calc(100dvh - 100px); overflow-y: auto; scrollbar-width: thin; }
+  .yazi-icindekiler { order: 0; }
  }
  .yazi-akis { display: grid; gap: var(--space-lg); }
  .article__gorsel--yedek { container-type: inline-size; }
