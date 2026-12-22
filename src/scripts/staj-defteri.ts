@@ -753,10 +753,78 @@ if (app) {
 
   araInput.addEventListener('input', renderAll);
 
+  const DRAFT_KEY = 'staj-defteri-657-taslak-v1';
+  function saveDraft(): void {
+    try {
+      localStorage.setItem(
+        DRAFT_KEY,
+        JSON.stringify({
+          ad: adInput.value,
+          baslangic: baslangicInput.value,
+          sure: sureInput.value,
+          filtre: activeFilter,
+          ara: araInput.value,
+          sablonAcik: !sablonPanel.hidden,
+          tatilAcik: !tatilPanel.hidden,
+        }),
+      );
+    } catch { /* ignore */ }
+  }
+
+  function restoreDraft(): void {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw) as Record<string, unknown>;
+      if (typeof d.ad === 'string') adInput.value = d.ad;
+      if (typeof d.baslangic === 'string' && parseIsoDate(d.baslangic)) baslangicInput.value = d.baslangic;
+      if (typeof d.sure === 'string' && Number(d.sure) >= 1 && Number(d.sure) <= 30) sureInput.value = d.sure;
+      if (typeof d.ara === 'string') araInput.value = d.ara;
+      if (typeof d.filtre === 'string' && ['all', 'unsent', 'active', 'upcoming', 'done'].includes(d.filtre)) {
+        activeFilter = d.filtre as typeof activeFilter;
+        for (const b of qsa<HTMLButtonElement>('[data-filtre]')) {
+          b.classList.toggle('is-active', b.dataset.filtre === activeFilter);
+        }
+      }
+      if (d.sablonAcik === true) {
+        sablonPanel.hidden = false;
+        sablonToggle?.setAttribute('aria-expanded', 'true');
+      }
+      if (d.tatilAcik === true) {
+        tatilPanel.hidden = false;
+        tatilToggle?.setAttribute('aria-expanded', 'true');
+      }
+    } catch { /* ignore */ }
+  }
+
+  // Şablon alanlarını yazarken otomatik sakla
+  for (const input of qsa<HTMLInputElement>('[data-sablon]')) {
+    input.addEventListener('input', () => {
+      const r = readSablonInputs();
+      state.komisyonAdi = r.komisyonAdi;
+      state.sablon = r.sablon;
+      const s = state.sablon;
+      const amirAlt = [s.amirUnvan, s.amirSicilNo].filter(Boolean).join(' - ');
+      sablonOzetEl.textContent = [s.birimAdi, [s.amirAdSoyad, amirAlt].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+      saveState();
+    });
+  }
+
+  adInput.addEventListener('input', saveDraft);
+  baslangicInput.addEventListener('input', saveDraft);
+  sureInput.addEventListener('input', saveDraft);
+  araInput.addEventListener('input', saveDraft);
+  sablonToggle?.addEventListener('click', saveDraft);
+  tatilToggle?.addEventListener('click', saveDraft);
+  for (const b of qsa<HTMLButtonElement>('[data-filtre]')) {
+    b.addEventListener('click', saveDraft);
+  }
+
   // İlk yükleme
   baslangicInput.value = todayIso();
   sureInput.value = String(state.varsayilanSure);
   loadSablonInputs();
+  restoreDraft();
   applyEffectiveHolidays();
   renderAll();
   void syncHolidays(false);

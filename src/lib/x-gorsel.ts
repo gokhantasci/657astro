@@ -46,6 +46,21 @@ export function xZaman(iso?: string) {
   }) + ' TSİ' : '';
 }
 
+export function xTarihSaat(date: string, createdAt?: string) {
+  if (createdAt && Number.isFinite(Date.parse(createdAt))) {
+    return new Date(createdAt).toLocaleString('tr-TR', {
+      timeZone: 'Europe/Istanbul',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((date ?? '').trim());
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : date;
+}
+
 // Uzun bağlantılar yerine metni göster. Yalnız bağlantı içeren gönderiyi boş bırakma.
 export function xMetni(h: { title: string; summary?: string }) {
   const metin = h.summary || h.title;

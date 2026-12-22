@@ -76,16 +76,20 @@ async function tweetDetayGetir(handle, id) {
   if (!title) throw new Error('başlık üretilemedi');
   const tsMs = t.created_timestamp ? Number(t.created_timestamp) * 1000 : Date.parse(t.created_at || '');
   const date = Number.isFinite(tsMs) ? TR_TARIH.format(new Date(tsMs)) : new Date().toISOString().slice(0, 10);
+  const createdAt = Number.isFinite(tsMs) ? new Date(tsMs).toISOString() : undefined;
   if (String(t.id) !== id || t.author?.screen_name?.toLowerCase() !== handle.toLowerCase())
     throw new Error('X gönderisi veya hesap eşleşmedi');
   const summary = ozetCikar(t.text);
   const media = t.media?.photos?.[0]?.url || t.media?.videos?.[0]?.thumbnail_url || '';
   return {
     date,
+    ...(createdAt ? { createdAt } : {}),
     title,
     ...(summary && summary !== title ? { summary } : {}),
     ...(media ? { media } : {}),
     ...(/^https:\/\/pbs\.twimg\.com\/profile_images\//.test(t.author.avatar_url) ? { avatar: t.author.avatar_url } : {}),
+    ...(Number.isSafeInteger(t.views) && t.views >= 0 ? { views: t.views } : {}),
+    ...(Number.isSafeInteger(t.replies) && t.replies >= 0 ? { replies: t.replies } : {}),
     ...(Number.isSafeInteger(t.likes) && t.likes >= 0 ? { likes: t.likes } : {}),
     ...(Number.isSafeInteger(t.retweets) && t.retweets >= 0 ? { retweets: t.retweets } : {}),
     metricsAt: new Date().toISOString(),

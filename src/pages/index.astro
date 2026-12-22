@@ -28,9 +28,8 @@ const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data
   .sort((a,b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id,'tr'))
   .slice(0, 10);
 
-// Resmî kurum duyuruları: tekil kaynaklardan en güncel 10 kayıt (X haberleri gibi kart akışı)
-const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 10);
-const duyuruHarf = (ad: string) => ad.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '').slice(0, 2).toLocaleUpperCase('tr-TR') || '657';
+// Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 kayıt (liste görünümü)
+const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
 const sonGonderiler = kurumHaberleri.filter(h => xKaynagiMi(h.source)).slice(0, 10);
 const xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] = Array.isArray((haberAkisi as { xHaberleri?: unknown }).xHaberleri)
   ? (haberAkisi as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri.slice(0, 10)
@@ -166,34 +165,23 @@ const jsonLd = [
           </div>
         </section>
         <section id="duyurular" aria-labelledby="duyurular-baslik">
-          <div class="manset" data-duyuru-serit data-son-tarama={haberAkisi.kontrolTarihi} tabindex="0" role="group" aria-label="Resmî kurum duyuruları" aria-roledescription="kaydırmalı duyurular">
-            {sonDuyurular.map(h => {
-              const kurumAd = h.institution ? kurumKisa(h.institution) : h.source;
-              return (
-                <x-gonderi class="x-kart duyuru-kart" role="article">
-                  <span class="x-meta">
-                    <span class="x-avatar" aria-hidden="true"><span>{duyuruHarf(kurumAd)}</span></span>
-                    <span class="x-kimlik"><strong>{kurumAd}</strong><span>{h.source}</span></span>
-                    <time datetime={h.date}>{tarih(h.date)}</time>
+          <div class="sade-notices" data-son-tarama={haberAkisi.kontrolTarihi}>
+            {sonDuyurular.map(h => (
+              <a class="sade-notice" href={h.url} target="_blank" rel="noopener noreferrer">
+                <span class="sade-notice__left">
+                  <span class="sade-badge">{h.source}</span>
+                  <span class="sade-notice__title">
+                    {h.institution && <strong class="sade-notice__kurum">{kurumKisa(h.institution)} : </strong>}
+                    {h.title}
                   </span>
-                  <span class="x-metin">{h.title}</span>
-                  <button type="button" class="x-daha" aria-haspopup="dialog" hidden>Daha</button>
-                  <span class="x-alt">
-                    {h.tags?.slice(0, 2).map(t => <small>{t}</small>)}
-                    <a class="x-ac" href={h.url} target="_blank" rel="noopener noreferrer">Duyuruyu aç ↗</a>
-                  </span>
-                </x-gonderi>
-              );
-            })}
+                </span>
+                <time class="sade-notice__date" datetime={h.date}>{tarih(h.date)}</time>
+              </a>
+            ))}
             {!sonDuyurular.length && <p>Şu anda gösterilecek duyuru yok.</p>}
           </div>
           <div class="manset-alt">
-            <div data-duyuru-gecis hidden>
-              <button type="button" aria-label="Önceki duyuru">‹</button>
-              {sonDuyurular.map((_, i) => <button type="button" aria-label={`${i + 1}. duyuru`}>{i + 1}</button>)}
-              <a href="/kurum-haberleri/duyurular/" aria-keyshortcuts="T" aria-label="Tüm duyurular" title="Tüm duyurular (T)">T</a>
-              <button type="button" aria-label="Sonraki duyuru">›</button>
-            </div>
+            <a class="sade-more" href="/kurum-haberleri/duyurular/">Tüm duyurular →</a>
           </div>
         </section>
         {[

@@ -5,5 +5,6 @@ export const DUYURULAR = 'Duyurular';
 export function kaynakEslesir(filtre: string, kaynak: string, personel?: boolean) {
   if (filtre === DUYURULAR) return !xKaynagiMi(kaynak);
   if (filtre === X_KAYNAK) return xKaynagiMi(kaynak);
-  return !filtre || filtre === kaynak || (filtre === 'Personel' && !!personel);
+  if (!filtre) return !xKaynagiMi(kaynak);
+  return filtre === kaynak || (filtre === 'Personel' && !!personel);
 }

@@ -580,11 +580,28 @@ if (mevzuatKok) {
     if (olmali) {
       ustYer.style.height = `${Math.round(ustKutuYuksek)}px`;
       ustKutu.classList.add('mev-ust-kutu--yuzen');
-      const konum = panelKonumOku();
-      if (konum) {
-        ustKutu.style.right = 'auto';
-        ustKutu.style.left = `${konum.sol}px`;
-        ustKutu.style.top = `${konum.ust}px`;
+      const durum = panelKonumOku();
+      if (durum) {
+        if (durum.kucuk) {
+          ustKutu.classList.add('mev-ust-kutu--kucuk');
+          if (yuzenKucultBtn) {
+            yuzenKucultBtn.textContent = '+';
+            yuzenKucultBtn.setAttribute('aria-expanded', 'false');
+            yuzenKucultBtn.setAttribute('aria-label', 'Paneli büyüt');
+            yuzenKucultBtn.title = 'Paneli büyüt';
+          }
+        }
+        if (typeof durum.genislik === 'number') {
+          ustKutu.style.width = `${Math.min(Math.max(260, durum.genislik), Math.max(260, window.innerWidth - 16))}px`;
+        }
+        if (typeof durum.yukseklik === 'number' && !durum.kucuk) {
+          ustKutu.style.height = `${Math.min(Math.max(84, durum.yukseklik), Math.max(84, window.innerHeight - 16))}px`;
+        }
+        if (typeof durum.sol === 'number' && typeof durum.ust === 'number') {
+          ustKutu.style.right = 'auto';
+          ustKutu.style.left = `${durum.sol}px`;
+          ustKutu.style.top = `${durum.ust}px`;
+        }
         window.setTimeout(() => {
           suruklemeSinirla();
           panelKonumYaz();
@@ -595,6 +612,8 @@ if (mevzuatKok) {
       ustKutu.style.left = '';
       ustKutu.style.top = '';
       ustKutu.style.right = '';
+      ustKutu.style.width = '';
+      ustKutu.style.height = '';
       yuzenKucultDugmesiniSifirla();
       ustYer.style.height = '';
       window.setTimeout(ustKutuOlc, 0);
@@ -614,26 +633,42 @@ if (mevzuatKok) {
     ustKutu.style.top = `${Math.round(ust)}px`;
   }
 
-  function panelKonumOku(): { sol: number; ust: number } | null {
+  function panelKonumOku(): { sol?: number; ust?: number; genislik?: number; yukseklik?: number; kucuk?: boolean } | null {
     try {
       const ham = localStorage.getItem(PANEL_KONUM_KEY);
       if (!ham) return null;
-      const veri = JSON.parse(ham) as { sol?: unknown; ust?: unknown };
-      if (typeof veri.sol !== 'number' || typeof veri.ust !== 'number') return null;
-      if (!Number.isFinite(veri.sol) || !Number.isFinite(veri.ust)) return null;
-      return { sol: veri.sol, ust: veri.ust };
+      const veri = JSON.parse(ham) as { sol?: unknown; ust?: unknown; genislik?: unknown; yukseklik?: unknown; kucuk?: unknown };
+      const out: { sol?: number; ust?: number; genislik?: number; yukseklik?: number; kucuk?: boolean } = {};
+      if (typeof veri.sol === 'number' && Number.isFinite(veri.sol)) out.sol = veri.sol;
+      if (typeof veri.ust === 'number' && Number.isFinite(veri.ust)) out.ust = veri.ust;
+      if (typeof veri.genislik === 'number' && Number.isFinite(veri.genislik)) out.genislik = veri.genislik;
+      if (typeof veri.yukseklik === 'number' && Number.isFinite(veri.yukseklik)) out.yukseklik = veri.yukseklik;
+      if (typeof veri.kucuk === 'boolean') out.kucuk = veri.kucuk;
+      return out;
     } catch {
       return null;
     }
   }
 
   function panelKonumYaz() {
-    if (!ustKutu || !ustKutu.style.left) return;
-    const sol = Number.parseFloat(ustKutu.style.left);
-    const ust = Number.parseFloat(ustKutu.style.top);
-    if (!Number.isFinite(sol) || !Number.isFinite(ust)) return;
+    if (!ustKutu || !yuzen) return;
+    const prev = panelKonumOku() ?? {};
+    const sol = ustKutu.style.left ? Number.parseFloat(ustKutu.style.left) : prev.sol;
+    const ust = ustKutu.style.top ? Number.parseFloat(ustKutu.style.top) : prev.ust;
+    const kucuk = ustKutu.classList.contains('mev-ust-kutu--kucuk');
+    const genislik = ustKutu.style.width ? Math.round(Number.parseFloat(ustKutu.style.width)) : prev.genislik;
+    const yukseklik = !kucuk && ustKutu.style.height ? Math.round(Number.parseFloat(ustKutu.style.height)) : prev.yukseklik;
     try {
-      localStorage.setItem(PANEL_KONUM_KEY, JSON.stringify({ sol: Math.round(sol), ust: Math.round(ust) }));
+      localStorage.setItem(
+        PANEL_KONUM_KEY,
+        JSON.stringify({
+          ...(typeof sol === 'number' && Number.isFinite(sol) ? { sol: Math.round(sol) } : {}),
+          ...(typeof ust === 'number' && Number.isFinite(ust) ? { ust: Math.round(ust) } : {}),
+          ...(typeof genislik === 'number' && Number.isFinite(genislik) ? { genislik } : {}),
+          ...(typeof yukseklik === 'number' && Number.isFinite(yukseklik) ? { yukseklik } : {}),
+          kucuk,
+        }),
+      );
     } catch {
       /* depolama kapalı */
     }
@@ -673,7 +708,27 @@ if (mevzuatKok) {
     yuzenKucultBtn.setAttribute('aria-expanded', String(!kucuk));
     yuzenKucultBtn.setAttribute('aria-label', kucuk ? 'Paneli büyüt' : 'Paneli küçült');
     yuzenKucultBtn.title = kucuk ? 'Paneli büyüt' : 'Paneli küçült';
+    if (kucuk) {
+      ustKutu.style.height = '';
+    } else {
+      const prev = panelKonumOku();
+      if (typeof prev?.yukseklik === 'number') {
+        ustKutu.style.height = `${Math.min(Math.max(84, prev.yukseklik), Math.max(84, window.innerHeight - 16))}px`;
+      }
+    }
+    panelKonumYaz();
   });
+
+  if (ustKutu && typeof ResizeObserver !== 'undefined') {
+    let boyutTimer: number | undefined;
+    const ro = new ResizeObserver(() => {
+      if (!yuzen || ustKutu.classList.contains('mev-ust-kutu--kucuk')) return;
+      if (!ustKutu.style.width && !ustKutu.style.height) return;
+      window.clearTimeout(boyutTimer);
+      boyutTimer = window.setTimeout(panelKonumYaz, 150);
+    });
+    ro.observe(ustKutu);
+  }
 
   let kaydirmaBekliyor = false;
   window.addEventListener(

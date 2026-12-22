@@ -673,12 +673,17 @@ async function gysKur(root: HTMLElement) {
     if (mansetYeni && (mansetYeni.dugumId !== dugum.id || mansetYeni.mod !== seciliMod())) mansetYeni = null;
     if (!mansetYeni) {
       kutu.innerHTML = mansetBlok('Çalışmaya başlayın', `${secimAdi(dugum)} için on soruluk test hazır.`, '<button type="button" class="btn gys-btn-buyuk" data-gys-manset-baslat>10 soru çöz</button>');
-      const cesit = agac.ozet[dugum.id]?.baslangicCesitleri;
-      if (!cesit) return;
-      const parca = Math.floor(guvenliRastgele() * cesit);
-      let paket: GysSoru[];
+      const cesit = agac.ozet[dugum.id]?.baslangicCesitleri ?? 0;
+      let paket: GysSoru[] = [];
+      let parca = 0;
       try {
-        paket = await havuzAg.baslangic(`${dugum.id}-${parca}`);
+        if (cesit > 0) {
+          parca = Math.floor(guvenliRastgele() * cesit);
+          paket = await havuzAg.baslangic(`${dugum.id}-${parca}`);
+        } else {
+          await kapsamiYukle(dugum);
+          paket = dugumSorulari(dugum, tumSorular());
+        }
       } catch {
         return;
       }
@@ -1272,8 +1277,8 @@ async function gysKur(root: HTMLElement) {
     let baslangicParcasi = secenek.baslangicParcasi;
     if (!secenek.ozelSorular && soruSayisi(dugum)) {
       if (bekleyenYukleme) return;
-      if (!secenek.sonsuz && hedef > 0 && hedef <= 20) {
-        const cesit = agac.ozet[dugum.id]?.baslangicCesitleri ?? 1;
+      if (!secenek.sonsuz && hedef > 0 && hedef <= 20 && (agac.ozet[dugum.id]?.baslangicCesitleri ?? 0) > 0) {
+        const cesit = agac.ozet[dugum.id]!.baslangicCesitleri!;
         const sira = Math.floor(guvenliRastgele() * cesit);
         const kisa = await veriBekle(() => havuzAg.baslangic(`${dugum.id}-${sira}`));
         if (!kisa) return;

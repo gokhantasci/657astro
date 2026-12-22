@@ -82,6 +82,15 @@ if (kok && veriEl) {
       $('[data-yg-bos]', panel).hidden = gorunen > 0;
       const adet=Math.max(1,Math.ceil(gorunen/5));$('[data-yg-sayfa]',panel).textContent=`${sayfa+1} / ${adet}`;onceki.disabled=sayfa===0;sonraki.disabled=sayfa>=adet-1;
     };
+    ara.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        const d = new Date();
+        ara.value = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+        sayfa = 0;
+        ciz();
+      }
+    });
     ara.addEventListener('input',()=>{sayfa=0;ciz();});onceki.addEventListener('click',()=>{sayfa=Math.max(0,sayfa-1);ciz();});sonraki.addEventListener('click',()=>{sayfa++;ciz();});ciz();
   });
 

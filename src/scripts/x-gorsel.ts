@@ -1,4 +1,4 @@
-import { mediaCandidates, xGorseli, xAvatar, xHesap, xSayi, xZaman, xMetni } from '../lib/x-gorsel';
+import { mediaCandidates, xGorseli, xAvatar, xHesap, xSayi, xZaman, xTarihSaat, xMetni } from '../lib/x-gorsel';
 import { gun } from '../lib/bicim';
 import type { KurumHaberi } from '../lib/kurum-haberleri';
 
@@ -8,18 +8,21 @@ export function xKarti(h: Partial<KurumHaberi> & Pick<KurumHaberi,'url'|'date'|'
   a.querySelector<HTMLAnchorElement>('.x-ac')!.href = h.url;
   a.querySelector<HTMLButtonElement>('.x-daha')!.hidden = true;
   const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
-  const set = (sel: string, text: string) => { a.querySelector(sel)!.textContent = text; };
+  const set = (sel: string, text: string) => { const node = a.querySelector(sel); if (node) node.textContent = text; };
   set('.x-avatar span', harf);
   set('.x-kimlik strong', isim);
   set('.x-kimlik span', kullanici);
-  set('time', gun(h.date));
-  a.querySelector('time')!.dateTime = h.date;
+  const timeEl = a.querySelector('time')!;
+  timeEl.textContent = h.createdAt ? xTarihSaat(h.date, h.createdAt) : gun(h.date);
+  timeEl.dateTime = h.createdAt || h.date;
+  timeEl.title = h.createdAt ? xZaman(h.createdAt) : gun(h.date);
   set('.x-metin', xMetni(h));
   set('.x-alt small', xZaman(h.metricsAt));
-  for (const [sel, n] of [['.x-rt', h.retweets], ['.x-begeni', h.likes]] as const) {
-    const el = a.querySelector<HTMLElement>(sel)!;
+  for (const [sel, n] of [['.x-yanit', h.replies], ['.x-rt', h.retweets], ['.x-begeni', h.likes], ['.x-gorunum', h.views]] as const) {
+    const el = a.querySelector<HTMLElement>(sel);
+    if (!el) continue;
     el.hidden = !xSayi(n);
-    el.lastElementChild!.textContent = xSayi(n);
+    if (el.lastElementChild) el.lastElementChild.textContent = xSayi(n);
   }
   a.querySelectorAll('img').forEach(img => img.remove());
   const avatar = xAvatar(h.avatar);

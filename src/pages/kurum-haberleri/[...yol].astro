@@ -9,7 +9,6 @@ import { kurumHaberiYazilari } from '../../lib/kurum-haberi-yazilari';
 import { kaynakSinifi } from '../../lib/personel-etiket';
 import { gun, tarihSaat } from '../../lib/bicim';
 import akis from '../../data/haber-akisi.json';
-import xKaynaklari from '../../data/x-kaynaklari.json';
 
 export async function getStaticPaths() {
   const yaziyiBul = await kurumHaberiYazilari();
@@ -25,7 +24,6 @@ const kaynakSonuclari = akis.kaynaklar.filter((kaynak) =>
 );
 const basariliKaynak = kaynakSonuclari.filter((kaynak) => kaynak.basarili).length;
 const xArsivi = a.kaynak === X_KAYNAK;
-const xHesaplar = xArsivi ? xKaynaklari.filter((k) => k.grup !== 'haber') : [];
 const baslik = xArsivi ? 'X gönderileri' : a.kaynak === DUYURULAR ? 'Resmî kurum duyuruları' : a.kaynak ? `${a.kaynak} haberleri ve duyuruları` : 'Kurum haberleri ve duyuruları';
 const jsonLd = [
   {
@@ -77,13 +75,6 @@ const jsonLd = [
           </div>
         )}
       </div>
-      {xArsivi && xHesaplar.length > 0 && (
-        <nav class="hesaplar" aria-label="Kaynak hesaplar">
-          {xHesaplar.map((k) => (
-            <a href={`https://x.com/${k.handle}`} target="_blank" rel="noopener noreferrer">@{k.handle}</a>
-          ))}
-        </nav>
-      )}
     </div>
   </header>
 

@@ -7,6 +7,7 @@ import { personelEtiketle } from './personel-etiket';
 export interface KurumHaberi {
   source: string;
   date: string;
+  createdAt?: string;
   title: string;
   url: string;
   institution?: string;
@@ -14,6 +15,8 @@ export interface KurumHaberi {
   summary?: string;
   media?: string;
   avatar?: string;
+  views?: number;
+  replies?: number;
   likes?: number;
   retweets?: number;
   metricsAt?: string;

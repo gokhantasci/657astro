@@ -92,7 +92,16 @@ Kurumun gerçek sözleşme ücreti farklı olabilir. Doğrulanamayan ücretlere 
 | [Yurt Yönetim Memuru](/sozlesmeli-yurt-yonetim-memuru-maasi-2026/) | 65.304,22 TL | 70.720,60 TL |
 | [Zabıt Katibi](/sozlesmeli-zabit-katibi-maasi-2026/) | 63.439,56 TL | 74.371,62 TL |
 
+## Dönem Özeti ve Öne Çıkan Aralıklar
+
+- **Toplam kayıt:** 60 adet 4/B sözleşmeli personel ünvanı (**57 ünvan** doğrulanmış net aralıkta, **3 ünvan** resmî sözleşme ücreti teyidi bekliyor: *Aile Sosyal Destek Personeli*, *Bilişim Uzmanı*, *Gümrük Muhafaza Memuru*).
+- **En düşük – en yüksek örnek aralık (doğrulanmış):** Şoför (**57.731,83 TL**) ile Mühendis / Mimar (**97.295,41 TL**) arası.
+- **Adalet hizmetleri öne çıkanlar:** Zabıt Katibi (63.439,56 – 74.371,62 TL), İcra Katibi (68.528,72 – 72.242,16 TL), Mübaşir (66.080,67 – 69.460,59 TL), İnfaz ve Koruma Memuru (65.879,72 – 72.373,85 TL).
+- **Sağlık & teknik hizmetler:** Hemşire / Diyetisyen / Fizyoterapist / Ebe / Laborant (70.992,32 – 81.484,73 TL), Diş Tabibi (88.946,49 – 94.849,53 TL), Veteriner Hekim (91.153,31 – 94.124,06 TL).
+
 ## Diğer Statü Maaşları (Temmuz–Aralık 2026)
 
 - [Temmuz–Aralık 2026 Kadrolu Memur Maaşları](/2026-temmuz-kadrolu-memur-maaslari/)
 - [Temmuz–Aralık 2026 Emekli Memur Maaşları ve İkramiyeleri](/2026-temmuz-emekli-memur-maaslari/)
+- [Tüm Ünvan Maaşları Dizini](/unvan-maaslari/)
+- [Sözleşmeli Memur Maaş Hesaplama Robotu](/sozlesmeli-memur-maas-hesaplama/)

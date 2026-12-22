@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Alan from './MaasAlan.astro';
+import HukukMenu from './HukukMenu.astro';
 import {kararAraclari} from '../lib/hukuk-katalog';
 import {hukukTarifeSec,hukukTarifeleri} from '../lib/hukuk-veri';
 import {kararHesap,type KararTuru,type KararGirdi} from '../lib/hukuk-hesap';
@@ -20,7 +21,7 @@ const giderler=[['pesin','Ödenen peşin karar harcı'],['tamamlama','Tamamlama 
 <Layout title={`${arac.ad} | 657.com.tr`} description={arac.aciklama} path={arac.path} jsonLd={[{'@context':'https://schema.org','@type':'WebApplication',name:arac.ad,url:new URL(arac.path,Astro.site).href,applicationCategory:'FinanceApplication',isAccessibleForFree:true}]}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/hukuk-mahkemeleri/">Hukuk mahkemeleri</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{arac.ad}</h1><p>{arac.aciklama}</p></div></div></div></header>
  <div class="container page">
- <div class="arac"><section class="panel" data-solid><div class="panel__head"><h2>Hesap bilgileri</h2><button type="button" class="btn btn--quiet btn--kucuk" data-h-sifirla>Sıfırla</button></div>
+ <div class="arac"><HukukMenu path={arac.path}/><section class="panel" data-solid><div class="panel__head"><h2>Hesap bilgileri</h2><button type="button" class="btn btn--quiet btn--kucuk" data-h-sifirla>Sıfırla</button></div>
  <form id="hukuk-form" class="maas-form" data-h-birlesik={birlesik||undefined}><div class="maas-form__grid">
   {birlesik&&<Alan id="tur" label="Karar türü" value={tur} options={kararAraclari.map(a=>({value:a.tur,label:a.ad}))}/>}
   <div class="maas-alan"><label for="tarih">Karar / işlem tarihi</label><input id="tarih" name="tarih" type="date" value={tarih} min={hukukTarifeleri.harclar[0].baslangic} max={sonHarc.bitis!} required/></div>

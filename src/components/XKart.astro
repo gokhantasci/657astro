@@ -1,23 +1,28 @@
 ---
 import type { KurumHaberi } from '../lib/kurum-haberleri';
 import { gun } from '../lib/bicim';
-import { xAvatar, xGorseli, xHesap, xSayi, xZaman, xMetni } from '../lib/x-gorsel';
+import { xAvatar, xGorseli, xHesap, xSayi, xZaman, xTarihSaat, xMetni } from '../lib/x-gorsel';
 interface Props { h: Omit<KurumHaberi,'personel' | 'tags'>; }
 const { h } = Astro.props;
 const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
 const avatar = xAvatar(h.avatar);
 const src = xGorseli(h.media);
+const gosterilenTarih = h.createdAt ? xTarihSaat(h.date, h.createdAt) : gun(h.date);
 ---
 <x-gonderi class="x-kart" role="article">
   <span class="x-meta">
     <span class="x-avatar" aria-hidden="true"><span>{harf}</span>{avatar && <img alt="" src={avatar} loading="lazy" referrerpolicy="no-referrer" />}</span>
     <span class="x-kimlik"><strong>{isim}</strong><span>{kullanici}</span></span>
-    <time datetime={h.date}>{gun(h.date)}</time>
+    <time datetime={h.createdAt || h.date} title={h.createdAt ? xZaman(h.createdAt) : gun(h.date)}>{gosterilenTarih}</time>
   </span>
   <span class="x-metin">{xMetni(h)}</span>
   <button type="button" class="x-daha" aria-haspopup="dialog" hidden>Daha</button>
   {src && <img data-x-gorsel={h.media} src={src} alt="" loading="lazy" referrerpolicy="no-referrer" />}
   <span class="x-alt">
+    <span class="x-yanit" hidden={!xSayi(h.replies)} title="Yanıt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg>
+      <span class="visually-hidden">Yanıt</span><span>{xSayi(h.replies)}</span>
+    </span>
     <span class="x-rt" hidden={!xSayi(h.retweets)} title="Yeniden paylaşım">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 4-4 4 4M6 5v11q0 3 3 3h4m9-3-4 4-4-4m4 3V8q0-3-3-3h-4"/></svg>
       <span class="visually-hidden">Yeniden paylaşım</span><span>{xSayi(h.retweets)}</span>
@@ -25,6 +30,10 @@ const src = xGorseli(h.media);
     <span class="x-begeni" hidden={!xSayi(h.likes)} title="Beğeni">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 14 19 12 21Z"/></svg>
       <span class="visually-hidden">Beğeni</span><span>{xSayi(h.likes)}</span>
+    </span>
+    <span class="x-gorunum" hidden={!xSayi(h.views)} title="Görüntülenme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="visually-hidden">Görüntülenme</span><span>{xSayi(h.views)}</span>
     </span>
     <small title="Etkileşimlerin son ölçümü">{xZaman(h.metricsAt)}</small>
     <a class="x-ac" href={h.url} target="_blank" rel="noopener noreferrer">X’te aç ↗</a>
@@ -55,6 +64,8 @@ const src = xGorseli(h.media);
   .x-alt svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .x-rt svg { color:light-dark(#087954,#4bd6a0); }
   .x-begeni svg { color:var(--color-accent-text); }
+  .x-yanit svg { color:var(--color-info); }
+  .x-gorunum svg { color:var(--color-muted); }
   x-gonderi.x-kart {position:relative;box-sizing:border-box}
   :is(.x-arsiv,[data-x-arsiv]) x-gonderi.x-kart {height:29rem}
   x-gonderi .x-meta, x-gonderi .x-alt {flex:none}
@@ -80,18 +91,32 @@ const src = xGorseli(h.media);
   .x-daha:not([hidden]) {margin-top:-4px;color:var(--color-accent-text)}
   .x-daha:hover,.x-detay button:hover {border-color:var(--color-accent-text)}
   .x-detay {
-    width:min(620px,calc(100vw - 28px));max-height:90dvh;margin:auto;padding:0;
-    border:1px solid var(--color-rule);border-radius:16px;overscroll-behavior:contain;
-    background:var(--color-paper-2);color:var(--color-ink)
+    width:min(640px,calc(100vw - 24px));max-height:92dvh;margin:auto;padding:0;
+    border:1px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-rule));border-radius:16px;overscroll-behavior:contain;
+    background:var(--color-paper-2);color:var(--color-ink);box-shadow:0 24px 64px rgb(0 0 0 / .35);
   }
-  .x-detay::backdrop {background:rgb(0 0 0 / .64)}
+  .x-detay::backdrop {background:rgb(10 16 27 / .68);backdrop-filter:blur(3px)}
   html:has(.x-detay[open]) {overflow:hidden}
   .x-detay header {
-    position:sticky;top:0;z-index:2;background:var(--color-paper-2);border-bottom:1px solid var(--color-rule);
-    display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-weight:600
+    position:sticky;top:0;z-index:2;background:var(--color-accent);color:var(--color-accent-ink);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;font-weight:700
   }
-  .x-detay .x-kart img[data-x-gorsel] {max-height:56dvh;height:auto}
-  .x-detay .x-kart .x-metin {white-space:pre-line;line-height:1.6;font-size:16px}
+  .x-detay__marka { display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:15px }
+  .x-detay__rozet { display:inline-grid;place-items:center;padding:2px 7px;border-radius:5px;background:#fff;color:var(--color-accent);font-weight:800;font-size:12px }
+  .x-detay header button {
+    background:rgb(255 255 255 / .14);border:1px solid rgb(255 255 255 / .32);color:#fff;
+    padding:4px 12px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer
+  }
+  .x-detay header button:hover {background:rgb(255 255 255 / .24);border-color:#fff}
+  .x-detay .x-kart { padding:20px; gap:14px }
+  .x-detay .x-kart .x-avatar { width:48px; height:48px; outline:2px solid color-mix(in srgb, var(--color-accent) 30%, transparent) }
+  .x-detay .x-kart img[data-x-gorsel] {max-height:54dvh;height:auto;border:1px solid var(--color-rule);border-radius:12px}
+  .x-detay .x-kart .x-metin {white-space:pre-line;line-height:1.65;font-size:16px;max-height:none;overflow:visible}
+  .x-detay .x-kart .x-alt { padding-top:12px; gap:10px 18px }
+  .x-detay .x-kart .x-alt .x-ac {
+    padding:7px 14px;border-radius:8px;background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none
+  }
+  .x-detay .x-kart .x-alt .x-ac:hover { background:var(--color-accent-strong);text-decoration:none }
 
   @media(max-width:540px) {
     .x-kart { padding:12px; gap:10px; }

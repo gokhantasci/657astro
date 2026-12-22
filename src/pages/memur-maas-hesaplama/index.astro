@@ -77,10 +77,13 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
       <div class="maas-tam"><Alan id="unvan" label="Unvan" value={ilkUnvan} options={unvanlar}/></div>
       <div class="maas-tahmin-uyari" role="note" data-m-unvan-uyari hidden style="grid-column: 1 / -1;"><p class="maas-not" data-m-unvan-uyari-metin></p><a class="maas-not" href="/iletisim/">Bordronuzdaki farkı bildirin</a></div>
       <div class="maas-tahmin-uyari" data-m-tahmin-uyari hidden style="grid-column: 1 / -1;">
-       <div class="maas-tahmin-uyari__baslik"><span class="chip chip--tahmin">Tahmini Veri</span><strong>{tahminiBaslangicEtiket} katsayıları henüz resmîleşmemiştir</strong></div>
-       <p>Bu hesaplama resmî genelgeye değil, <strong>TCMB Piyasa Katılımcıları Anketi</strong> ve enflasyon senaryosuna (%{tahmin.kumulatifZam.toLocaleString('tr-TR')} kümülatif zam) dayanır. Resmî veriler açıklandığında HMB genelge katsayılarıyla güncellenecektir.</p>
+       <div class="maas-tahmin-uyari__baslik" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="chip chip--tahmin">Tahmini Veri</span><strong>{tahminiBaslangicEtiket} katsayıları henüz resmîleşmemiştir</strong></span>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-m-tahmin-gizle aria-label="Tahmini veri uyarısını gizle">Gizle</button>
+       </div>
+       <p style="text-align:justify;">Bu hesaplama resmî genelgeye değil, <strong>TCMB Piyasa Katılımcıları Anketi</strong> ve enflasyon senaryosuna (%{tahmin.kumulatifZam.toLocaleString('tr-TR')} kümülatif zam) dayanır. Resmî veriler açıklandığında HMB genelge katsayılarıyla güncellenecektir.</p>
        <div class="maas-tahmin-uyari__ayar">
-         {tahmin.vergiYili!==tahmin.hedefYil && <div><p>{tahmin.hedefYil} vergi verileri henüz doğrulanmadı. Hesapta {tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.</p>
+         {tahmin.vergiYili!==tahmin.hedefYil && <div><p style="text-align:justify;">{tahmin.hedefYil} vergi verileri henüz doğrulanmadı. Hesapta {tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.</p>
         <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret tahmini (TL, isteğe bağlı)'} type="text" value=""/></div>}
         <label for="senaryo-zam-orani">Öngörülen kümülatif memur zammı (%):</label>
         <div class="maas-tahmin-uyari__girdi-grup">
@@ -90,6 +93,27 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
         </div>
        </div>
       </div>
+      <div data-m-tahmin-ac-satir hidden style="grid-column:1/-1;"><button type="button" class="btn btn--quiet btn--kucuk" data-m-tahmin-ac>Tahmini veri notunu göster</button></div>
+      <script is:inline>
+      (() => {
+        const KEY = '657:maas:tahmin-uyari-gizli';
+        const kutu = document.querySelector('[data-m-tahmin-uyari]');
+        const acSatir = document.querySelector('[data-m-tahmin-ac-satir]');
+        const gizleBtn = document.querySelector('[data-m-tahmin-gizle]');
+        const acBtn = document.querySelector('[data-m-tahmin-ac]');
+        if (!kutu || !acSatir) return;
+        const uygula = () => {
+          let gizli = false;
+          try { gizli = localStorage.getItem(KEY) === '1'; } catch {}
+          const gosterilebilir = kutu.dataset.mTahminAktif === '1' || !kutu.hidden;
+          if (gizli && !kutu.hidden) { kutu.dataset.mTahminAktif = '1'; kutu.hidden = true; }
+          acSatir.hidden = !(gizli && gosterilebilir);
+        };
+        gizleBtn?.addEventListener('click', () => { try { localStorage.setItem(KEY, '1'); } catch {} kutu.dataset.mTahminAktif = '1'; kutu.hidden = true; acSatir.hidden = false; });
+        acBtn?.addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} kutu.hidden = false; acSatir.hidden = true; });
+        new MutationObserver(uygula).observe(kutu, { attributes: true, attributeFilter: ['hidden'] });
+      })();
+      </script>
       <Alan id="derece" label="Derece / kademe" value={g.derece} options={dereceler.map(d=>({value:d.derece,label:d.derece}))}/>
       <Alan id="hizmetYili" label="Hizmet yılı" value={g.hizmetYili} min={0} max={60}/>
       <div data-m-teknik hidden><Alan id="teknikBesYil" label="Teknik hizmetler sınıfındaki süre" value="" options={[{value:'',label:'Hizmet yılına göre'},{value:'0',label:'5 yıldan az'},{value:'1',label:'5 yıl ve daha fazla'}]}/></div>

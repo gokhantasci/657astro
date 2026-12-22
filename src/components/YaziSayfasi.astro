@@ -108,7 +108,8 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
 <Layout title={sayfaBasligi} description={aciklama} path={path} jsonLd={jsonLd} type="article" image={gorselUrl} keywords={yaziHedefleri} sayacIcerikte>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/yazilar/">Yazılar</a></nav>
-  <div class="yazi-akis" data-yazi-akis>
+  <div class="yazi-duzen">
+   <div class="yazi-akis" data-yazi-akis>
    <article class="article panel" data-solid data-yazi-yol={path} data-yazi-baslik={sayfaBasligi}>
     {d.gorsel ? (
      <figure class:list={['article__gorsel', { 'article__gorsel--kucuk': d.gorsel.width < 1000 }]}>
@@ -140,6 +141,21 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
     )}
     {kaynaklar.length > 0 && <aside class="yazi-kaynak" aria-labelledby="yazi-kaynak-baslik"><div class="panel__head"><h2 id="yazi-kaynak-baslik">Resmî kaynaklar</h2></div><ul class="yazi-kaynak__liste">{kaynaklar.map(k => <li><a href={k.url} rel="noopener"><span class="yazi-kaynak__metin"><span class="yazi-kaynak__ad">{k.ad}</span><span class="yazi-kaynak__alan">{new URL(k.url).hostname.replace(/^www\./,'')}</span></span><Icon name="external" size={18}/></a></li>)}</ul></aside>}
    </article>
+   </div>
+   {iliskiliSirali.length > 0 && (
+    <aside class="panel yazi-sag-panel" data-solid aria-labelledby="yazi-ilgili-baslik">
+     <div class="panel__head"><h2 id="yazi-ilgili-baslik">İlgili yazılar</h2></div>
+     <nav class="yazi-sag-panel__liste" aria-label="Ortak kategori ve etiketli yazılar">
+      {iliskiliSirali.slice(0, 6).map(item => (
+       <a href={`/${item.id}/`}>
+        <strong>{item.data.title}</strong>
+        <span>{tarih(item.data.date)}{item.data.kategori[0] ? ` · ${item.data.kategori[0]}` : ''}</span>
+       </a>
+      ))}
+      <a class="yazi-sag-panel__tumu" href="/yazilar/">Tüm yazılar →</a>
+     </nav>
+    </aside>
+   )}
   </div>
   {sonrakiKuyruk.length > 0 && (
    <>
@@ -168,6 +184,19 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
 </script>
 
 <style>
+ .yazi-duzen { display: grid; gap: var(--space-lg); align-items: start; }
+ .yazi-sag-panel { margin: 0; }
+ .yazi-sag-panel__liste { display: grid; gap: 4px; padding: 10px 14px 14px; }
+ .yazi-sag-panel__liste a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--color-ink); border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent); }
+ .yazi-sag-panel__liste a:last-child { border-bottom: 0; }
+ .yazi-sag-panel__liste a:hover { background: var(--color-paper-3); color: var(--color-accent-text); }
+ .yazi-sag-panel__liste strong { font-size: var(--text-xs); line-height: 1.4; font-weight: 600; }
+ .yazi-sag-panel__liste span { font-size: 0.72rem; color: var(--color-muted); }
+ .yazi-sag-panel__tumu { font-size: var(--text-xs); font-weight: 700; color: var(--color-accent-text) !important; text-align: center; padding-top: 10px !important; }
+ @media (min-width: 1080px) {
+  .yazi-duzen { grid-template-columns: minmax(0, 1fr) 290px; }
+  .yazi-sag-panel { position: sticky; top: 82px; }
+ }
  .yazi-akis { display: grid; gap: var(--space-lg); }
  .article__gorsel--yedek { container-type: inline-size; }
  .article__gorsel--yedek :global(.manset-yedek) { max-height: 440px; }

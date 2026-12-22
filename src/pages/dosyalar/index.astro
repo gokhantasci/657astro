@@ -134,6 +134,7 @@ const items = dosyalar.map(parseItem);
 
           <div class="dos-card__foot">
             <span class="dos-count" data-indirme-sayi={d.id}>{d.studio && import.meta.env.DEV ? 'Windows · 64 bit' : 'Windows tek EXE'}</span>
+            <span class="dos-live" data-canli-sayi={d.id} hidden></span>
             <details class="dos-hash-details">
               <summary>SHA-256</summary>
               <code class="dos-hash">{d.sha256}</code>
@@ -385,6 +386,26 @@ const items = dosyalar.map(parseItem);
     overflow-wrap: anywhere;
     color: var(--color-ink-2);
   }
+  .dos-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-green);
+    background: var(--color-green-soft);
+    border: 1px solid color-mix(in srgb, var(--color-green) 40%, transparent);
+    white-space: nowrap;
+  }
+  .dos-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-green);
+  }
   .dos-guide {
     color: var(--color-accent-text);
     font-weight: 600;
@@ -431,6 +452,7 @@ const items = dosyalar.map(parseItem);
   const input = document.getElementById('dosSearchInput') as HTMLInputElement | null;
   const countEl = document.getElementById('dosSearchCount');
   const emptyEl = document.getElementById('dosEmptyState');
+  const grid = document.querySelector<HTMLElement>('.dos-grid');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-dos-card]'));
 
   if (input && cards.length) {
@@ -448,4 +470,71 @@ const items = dosyalar.map(parseItem);
     };
     input.addEventListener('input', filter);
   }
+
+  // 657 Başlat başta sabit; diğerleri canlı indirme sayısına göre azalan sıralı.
+  const HUB_ID = '657-baslat-hub';
+  const parseIndirme = (txt: string) => {
+    const m = txt.match(/([\d.]+)\s*indirme/i);
+    return m ? Number(m[1].replace(/\./g, '')) || 0 : 0;
+  };
+  const siralaKartlar = (sayilar: Map<string, number>) => {
+    if (!grid) return;
+    const sirali = [...cards].sort((a, b) => {
+      const idA = a.querySelector<HTMLElement>('[data-indirme-sayi]')?.dataset.indirmeSayi ?? '';
+      const idB = b.querySelector<HTMLElement>('[data-indirme-sayi]')?.dataset.indirmeSayi ?? '';
+      if (idA === HUB_ID && idB !== HUB_ID) return -1;
+      if (idB === HUB_ID && idA !== HUB_ID) return 1;
+      return (sayilar.get(idB) ?? 0) - (sayilar.get(idA) ?? 0);
+    });
+    grid.append(...sirali);
+  };
+
+  const indirmeYukle = async () => {
+    const sayilar = new Map<string, number>();
+    await Promise.all(
+      cards.map(async (card) => {
+        const el = card.querySelector<HTMLElement>('[data-indirme-sayi]');
+        const id = el?.dataset.indirmeSayi;
+        if (!el || !id) return;
+        try {
+          const r = await fetch(`/_657-servis/api/indirme?id=${encodeURIComponent(id)}`, { credentials: 'omit' });
+          if (r.ok) {
+            const d = (await r.json()) as { toplam?: number; sayi?: number };
+            const n = Number(d.toplam ?? d.sayi ?? 0);
+            if (Number.isFinite(n) && n >= 0) {
+              sayilar.set(id, n);
+              return;
+            }
+          }
+        } catch { /* fallback text parse */ }
+        sayilar.set(id, parseIndirme(el.textContent ?? ''));
+      }),
+    );
+    siralaKartlar(sayilar);
+  };
+
+  const canliYukle = async () => {
+    if (document.hidden) return;
+    try {
+      const r = await fetch('/_657-servis/api/uygulama/nabiz', { credentials: 'omit' });
+      if (!r.ok) return;
+      const d = (await r.json()) as { sayilar?: Record<string, number> };
+      const map = d.sayilar ?? {};
+      for (const el of document.querySelectorAll<HTMLElement>('[data-canli-sayi]')) {
+        const id = el.dataset.canliSayi ?? '';
+        const n = Number(map[id] ?? 0);
+        if (n > 0) {
+          el.textContent = `Canlı ${n.toLocaleString('tr-TR')} kişi kullanıyor`;
+          el.hidden = false;
+        } else {
+          el.hidden = true;
+        }
+      }
+    } catch { /* sessiz geç */ }
+  };
+
+  void indirmeYukle();
+  void canliYukle();
+  window.setInterval(canliYukle, 60_000);
+  document.addEventListener('visibilitychange', canliYukle);
 </script>

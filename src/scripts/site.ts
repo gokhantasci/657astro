@@ -84,17 +84,21 @@ if (cerez) {
   $('[data-cerez-ac]')?.addEventListener('click', () => { cerez.hidden = false; $('button', cerez)?.focus(); });
 }
 
-// ── Geri sayım şeridi: sayaçlar 10 saniyede bir sırayla gösterilir; kapatılırsa bu oturumda gizli kalır ──
+// ── Geri sayım şeridi: sayaçlar 10 saniyede bir sırayla gösterilir; kapatılırsa gün değişene kadar gizli kalır ──
 const sayac = $('[data-sayac]');
 if (sayac) {
   const liste: { baslik: string; an: number; kaynak?: string; kaynakEtiket?: string }[] = JSON.parse($('[data-sayac-veri]', sayac)!.textContent!);
   const baslik = $('[data-sayac-baslik]', sayac)!;
   const kalan = $('[data-sayac-kalan]', sayac)!;
+  const iki = (n: number) => String(n).padStart(2, '0');
+  const bugunAnahtar = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}`;
+  };
   let kapali = false;
-  try { kapali = sessionStorage.getItem('657:sayac') === '1'; } catch { /* depolama kapalı */ }
+  try { kapali = localStorage.getItem('657:sayac:kapali-gun') === bugunAnahtar(); } catch { /* depolama kapalı */ }
   let sira = 0;
   let zamanlayici = 0;
-  const iki = (n: number) => String(n).padStart(2, '0');
   const yaz = () => {
     const simdi = Date.now();
     const etkin = gosterilecekSayaclar(liste, simdi);
@@ -124,7 +128,7 @@ if (sayac) {
   yaz();
   $('[data-sayac-kapat]', sayac)!.addEventListener('click', () => {
     kapali = true;
-    try { sessionStorage.setItem('657:sayac', '1'); } catch { /* oturum içinde gizli kalır */ }
+    try { localStorage.setItem('657:sayac:kapali-gun', bugunAnahtar()); } catch { /* depolama kapalı */ }
     yaz();
   });
 }
