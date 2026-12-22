@@ -65,7 +65,7 @@ async function tweetDetayGetir(handle, id) {
   const veri = await tekrarDene(async () => {
     const r = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(handle)}/status/${encodeURIComponent(id)}`, {
       headers: { Accept: 'application/json', 'User-Agent': '657.com.tr haber okuyucu' },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(6000),
     });
     await yanitDogrula(r);
     return r.json();
@@ -103,15 +103,27 @@ function eksikDetay(h) {
     !Number.isSafeInteger(h.likes) || !Number.isSafeInteger(h.retweets);
 }
 
+async function esZamanli(liste, sinir, islem) {
+  const sonuc = new Array(liste.length);
+  let sira = 0;
+  const isciler = Array.from({ length: Math.min(sinir, liste.length) }, async () => {
+    while (true) {
+      const i = sira++;
+      if (i >= liste.length) return;
+      sonuc[i] = await islem(liste[i]);
+    }
+  });
+  await Promise.all(isciler);
+  return sonuc;
+}
+
 export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih = '2000-01-01', feedUrl = process.env.X_HABER_FEED_URL } = {}) {
   const beslemeHarita = await beslemeIdleriniAl(feedUrl);
   if (feedUrl && !beslemeHarita.size) throw new Error('X duyuru akışı alınamadı');
-  const haberler = [];
-  const durumlar = [];
 
-  for (const k of kaynaklar) {
+  const sonuclar = await esZamanli(kaynaklar, 6, async (k) => {
     const handle = String(k.handle || '').replace(/^@/, '').trim();
-    if (!handle) continue;
+    if (!handle) return null;
     const ad = k.ad || `X · @${handle}`;
     const kurum = k.kurum || `@${handle}`;
     const mevcutlar = onceki.filter((h) => h.source === ad);
@@ -131,7 +143,7 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
       const varOlan = mevcutlar.find((h) => h.url === url);
       const eksik = varOlan ? eksikDetay(varOlan) : false;
       const tazeMi = varOlan && Date.now() - Date.parse(varOlan.metricsAt) < 6 * 3600_000;
-      if (varOlan && (eksik ? eksikYenilenen >= 3 : (yenilendi || tazeMi))) {
+      if (varOlan && (eksik ? eksikYenilenen >= 1 : (yenilendi || tazeMi))) {
         tazeListe.push(varOlan);
         continue;
       }
@@ -158,18 +170,26 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
     for (const h of tazeListe) birlesik.set(h.url, h);
     for (const h of mevcutlar) if (!birlesik.has(h.url)) birlesik.set(h.url, h);
     const liste = [...birlesik.values()];
-    haberler.push(...liste);
+    return {
+      liste,
+      durum: {
+        kaynak: ad,
+        kurum,
+        url: `https://x.com/${handle}`,
+        basarili: !hata || liste.length > 0,
+        adet: liste.length,
+        ...(hata ? { hata } : {}),
+      },
+    };
+  });
 
-    durumlar.push({
-      kaynak: ad,
-      kurum,
-      url: `https://x.com/${handle}`,
-      basarili: !hata || liste.length > 0,
-      adet: liste.length,
-      ...(hata ? { hata } : {}),
-    });
+  const haberler = [];
+  const durumlar = [];
+  for (const s of sonuclar) {
+    if (!s) continue;
+    haberler.push(...s.liste);
+    durumlar.push(s.durum);
   }
-
   return { haberler, durumlar };
 }
 

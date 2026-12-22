@@ -61,6 +61,28 @@ const JOBS = {
       return n;
     },
   },
+  x: {
+    script: 'scripts/x-sadece.mjs',
+    args: [],
+    inputs: ['haberler.json', 'haber-akisi.json', 'x-kaynaklari.json'],
+    outputs: ['haberler.json', 'haber-akisi.json'],
+    timeoutMs: 180_000,
+    env: { X_HABER_FEED_URL: X_FEED_URL },
+    validate(d, name, prev) {
+      if (name === 'haber-akisi.json') {
+        const prevX = Array.isArray(prev?.xHaberleri) ? prev.xHaberleri : [];
+        if (prevX.length > 0 && (!Array.isArray(d.xHaberleri) || d.xHaberleri.length === 0)) {
+          throw new Error('xHaberleri alanı boşaldı; önceki dosya korunuyor');
+        }
+        return Array.isArray(d.xHaberleri) ? d.xHaberleri.length : 0;
+      }
+      if (name === 'haberler.json') {
+        if (!Array.isArray(d) || !d.length) throw new Error('haberler.json boş');
+        return d.length;
+      }
+      return undefined;
+    },
+  },
   haberler: {
     script: 'scripts/haberler.mjs',
     args: [],
