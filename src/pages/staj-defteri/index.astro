@@ -1,0 +1,838 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ayarlar } from '../../lib/settings';
+import { tatilGunleri } from '../../lib/tatil-veri';
+import { DEFAULT_KOMISYON_ADI, DEFAULT_SABLON } from '../../lib/staj-defteri';
+
+const site = ayarlar.site.url;
+const title = 'Staj Defteri Oluşturma: 3 alanda planla, Excel indir | 657.com.tr';
+const description =
+  'Avukat stajyer adı, başlama tarihi ve staj süresi ile hızlı staj planlaması yapın. Resmî tatil ve hafta sonu kontrollü şablon Excel (.xlsx) staj defterini tarayıcıda oluşturun.';
+
+const baslangicTatilleri = tatilGunleri.map(t => ({
+  iso: t.tarih,
+  aciklama: t.ad,
+  tur: t.yarim ? 2 : 1,
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Anasayfa', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Araçlar', item: `${site}/araclar/` },
+      { '@type': 'ListItem', position: 3, name: 'Staj Defteri Oluşturma', item: `${site}/staj-defteri/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Staj Defteri Oluşturma',
+    url: `${site}/staj-defteri/`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Tarayıcı',
+    inLanguage: 'tr-TR',
+    isAccessibleForFree: true,
+    description,
+  },
+];
+---
+
+<Layout title={title} description={description} path="/staj-defteri/" jsonLd={jsonLd}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <nav class="crumbs" aria-label="Konum">
+        <a href="/">Anasayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/araclar/#hukuk">Hukuk mahkemeleri</a>
+        <span aria-hidden="true">/</span>
+        <span>Staj Defteri Oluşturma</span>
+      </nav>
+      <div class="portal-sayfa-basligi__satir">
+        <div class="dir__head">
+          <h1>Staj Defteri Oluşturma</h1>
+          <p>
+            Yalnız stajyer adı, başlama tarihi ve staj süresini girin; hafta sonu ve resmî tatiller otomatik işaretlenip
+            birebir şablon Excel (.xlsx) dosyası oluşturulur.
+          </p>
+        </div>
+        <div class="staj-ust-aksiyon">
+          <button type="button" class="btn btn--quiet btn--kucuk" data-staj-sablon-toggle aria-expanded="false">
+            Şablon metinleri
+          </button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-staj-tatil-toggle aria-expanded="false">
+            Tatiller (<span class="num" data-staj-tatil-sayi>{baslangicTatilleri.length}</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page staj-sayfa" data-staj-app>
+    <!-- Aktif şablon özeti ve tatil durumu -->
+    <div class="staj-ozet-serit" role="region" aria-label="Aktif şablon ve tatil durumu">
+      <div class="staj-ozet-serit__sol">
+        <span class="staj-ozet-etiket">Aktif şablon:</span>
+        <span data-staj-sablon-ozet>{DEFAULT_SABLON.birimAdi} · {DEFAULT_SABLON.amirAdSoyad} ({DEFAULT_SABLON.amirUnvan} - {DEFAULT_SABLON.amirSicilNo})</span>
+      </div>
+      <div class="staj-ozet-serit__sag">
+        <span class="chip" data-staj-tatil-durum>Hazır ({baslangicTatilleri.length} tatil)</span>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-staj-tatil-sync>Tatilleri güncelle</button>
+      </div>
+    </div>
+
+    <!-- Bildirim alanı -->
+    <div class="staj-bildirim" role="status" aria-live="polite" data-staj-toast hidden></div>
+
+    <!-- Açılır Şablon Metinleri Paneli -->
+    <section class="panel staj-panel" aria-labelledby="sablon-baslik" data-staj-sablon-panel hidden data-solid>
+      <div class="panel__head">
+        <h2 id="sablon-baslik">Şablon metinleri (isteğe bağlı düzenlenebilir)</h2>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-staj-sablon-kapat>Kapat</button>
+      </div>
+      <p class="staj-yardim">
+        Planlama sırasında sadece 3 alan sorulur. Aşağıdaki şablon metinleri yeni kayıtlara otomatik eklenir ve Excel
+        çıktısında yer alır.
+      </p>
+      <div class="staj-sablon-izgara">
+        <div class="staj-alan staj-alan--genis">
+          <label for="staj-komisyon">Komisyon adı (Excel A1)</label>
+          <input id="staj-komisyon" type="text" data-sablon="komisyonAdi" value={DEFAULT_KOMISYON_ADI} />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-tpl-dogum">Doğum tarihi ve yeri</label>
+          <input id="staj-tpl-dogum" type="text" data-sablon="dogumTarihiYeri" value={DEFAULT_SABLON.dogumTarihiYeri} />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-tpl-tel">Telefon</label>
+          <input id="staj-tpl-tel" type="text" data-sablon="telefon" value={DEFAULT_SABLON.telefon} />
+        </div>
+        <div class="staj-alan staj-alan--birim">
+          <label for="staj-tpl-birim">Staj yaptığı birim</label>
+          <input id="staj-tpl-birim" type="text" data-sablon="birimAdi" value={DEFAULT_SABLON.birimAdi} />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-tpl-unvan">Amir ünvanı</label>
+          <input id="staj-tpl-unvan" type="text" data-sablon="amirUnvan" value={DEFAULT_SABLON.amirUnvan} />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-tpl-amir">Amir adı soyadı</label>
+          <input id="staj-tpl-amir" type="text" data-sablon="amirAdSoyad" value={DEFAULT_SABLON.amirAdSoyad} />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-tpl-sicil">Amir sicil no</label>
+          <input id="staj-tpl-sicil" type="text" data-sablon="amirSicilNo" value={DEFAULT_SABLON.amirSicilNo} />
+        </div>
+      </div>
+      <div class="staj-aksiyonlar">
+        <button type="button" class="btn" data-staj-sablon-kaydet>Şablonu kaydet</button>
+        <button type="button" class="btn btn--quiet" data-staj-sablon-tumune>Tüm kayıtlara uygula</button>
+        <button type="button" class="btn btn--quiet" data-staj-sablon-sifirla>Varsayılana dön</button>
+      </div>
+    </section>
+
+    <!-- Açılır Resmî Tatiller Paneli -->
+    <section class="panel staj-panel" aria-labelledby="tatil-baslik" data-staj-tatil-panel hidden data-solid>
+      <div class="panel__head">
+        <h2 id="tatil-baslik">Resmî tatiller ve özel tatil ekleme</h2>
+        <div class="staj-baslik-btnler">
+          <button type="button" class="btn btn--quiet btn--kucuk" data-staj-tatil-geri-al hidden>
+            Gizlenenleri geri al (<span class="num" data-staj-gizli-sayi>0</span>)
+          </button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-staj-tatil-kapat>Kapat</button>
+        </div>
+      </div>
+      <p class="staj-yardim" data-staj-tatil-detay>
+        Kaynak: gömülü 657.com.tr listesi ({baslangicTatilleri.length} kayıt). Hafta sonları ve tam gün tatiller iki
+        imza sütununa, yarım gün tatiller ilk imza sütununa <strong>TATİL</strong> yazar.
+      </p>
+      <form class="staj-tatil-form" data-staj-tatil-form>
+        <div class="staj-alan">
+          <label for="tatil-tarih">Tarih</label>
+          <input id="tatil-tarih" type="date" required data-tatil-tarih />
+        </div>
+        <div class="staj-alan staj-alan--genis">
+          <label for="tatil-aciklama">Açıklama</label>
+          <input id="tatil-aciklama" type="text" placeholder="Örn. İdari izin" data-tatil-aciklama />
+        </div>
+        <div class="staj-alan">
+          <label for="tatil-tur">Tür</label>
+          <select id="tatil-tur" data-tatil-tur>
+            <option value="1">Tam gün</option>
+            <option value="2">Yarım gün</option>
+          </select>
+        </div>
+        <div class="staj-form-btnler">
+          <button type="submit" class="btn btn--kucuk" data-tatil-kaydet>+ Tatil ekle</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-tatil-vazgec hidden>Vazgeç</button>
+        </div>
+      </form>
+      <div class="staj-tatil-liste" data-staj-tatil-liste></div>
+    </section>
+
+    <!-- 3 Alanlı Hızlı Stajyer Planlama Formu -->
+    <section class="panel staj-panel staj-plan-panel" aria-labelledby="plan-baslik" data-solid>
+      <div class="panel__head">
+        <h2 id="plan-baslik" data-staj-form-baslik>Stajyer planla (3 alan)</h2>
+        <span class="panel__not">Diğer bilgiler şablon metin olarak otomatik eklenir</span>
+      </div>
+      <form class="staj-plan-form" data-staj-form>
+        <div class="staj-alan staj-alan--ad">
+          <label for="staj-ad">Stajyer adı soyadı</label>
+          <input
+            id="staj-ad"
+            type="text"
+            required
+            autocomplete="off"
+            placeholder="Örn. Ahmet Yılmaz"
+            data-staj-ad
+          />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-baslangic">Başlama tarihi</label>
+          <div class="staj-tarih-satir">
+            <input id="staj-baslangic" type="date" required data-staj-baslangic />
+            <button type="button" class="btn btn--quiet btn--kucuk" data-staj-bugun title="Bugünün tarihini seç">
+              Bugün
+            </button>
+          </div>
+        </div>
+        <div class="staj-alan staj-alan--sure">
+          <label for="staj-sure">Staj süresi (gün)</label>
+          <input
+            id="staj-sure"
+            type="number"
+            min="1"
+            max="30"
+            step="1"
+            value="15"
+            inputmode="numeric"
+            required
+            data-staj-sure
+          />
+        </div>
+        <div class="staj-form-btnler">
+          <button type="submit" class="btn" data-staj-kaydet>Planla</button>
+          <button type="button" class="btn btn--quiet" data-staj-vazgec hidden>Vazgeç</button>
+        </div>
+      </form>
+
+      <!-- Yalnız düzenleme sırasında açılan isteğe bağlı kayıt şablon alanları -->
+      <div class="staj-kayit-sablon" data-staj-edit-sablon hidden>
+        <p class="staj-kayit-sablon__baslik">Bu kaydın şablon metinleri (isteğe bağlı düzenlenebilir)</p>
+        <div class="staj-sablon-izgara">
+          <div class="staj-alan">
+            <label for="edit-dogum">Doğum tarihi ve yeri</label>
+            <input id="edit-dogum" type="text" data-edit="dogumTarihiYeri" />
+          </div>
+          <div class="staj-alan">
+            <label for="edit-tel">Telefon</label>
+            <input id="edit-tel" type="text" data-edit="telefon" />
+          </div>
+          <div class="staj-alan">
+            <label for="edit-birim">Birim adı</label>
+            <input id="edit-birim" type="text" data-edit="birimAdi" />
+          </div>
+          <div class="staj-alan">
+            <label for="edit-unvan">Amir ünvanı</label>
+            <input id="edit-unvan" type="text" data-edit="amirUnvan" />
+          </div>
+          <div class="staj-alan">
+            <label for="edit-amir">Amir adı soyadı</label>
+            <input id="edit-amir" type="text" data-edit="amirAdSoyad" />
+          </div>
+          <div class="staj-alan">
+            <label for="edit-sicil">Amir sicil no</label>
+            <input id="edit-sicil" type="text" data-edit="amirSicilNo" />
+          </div>
+        </div>
+      </div>
+
+      <p class="staj-onizleme" data-staj-onizleme aria-live="polite">
+        Stajyer adı, başlama tarihi ve süre girildiğinde bitiş tarihi ile tatil günleri burada hesaplanır.
+      </p>
+    </section>
+
+    <!-- 4 KPI Özeti -->
+    <section class="staj-kpiler" aria-label="Özet durum">
+      <div class="staj-kpi">
+        <span class="staj-kpi__etiket staj-kpi__etiket--warn">En yakın bitecek</span>
+        <strong class="staj-kpi__deger" data-kpi-biten>Kayıt yok</strong>
+        <span class="staj-kpi__alt" data-kpi-biten-alt>Aktif staj bulunmuyor</span>
+      </div>
+      <div class="staj-kpi">
+        <span class="staj-kpi__etiket staj-kpi__etiket--info">En yakın başlayacak</span>
+        <strong class="staj-kpi__deger" data-kpi-baslayan>Kayıt yok</strong>
+        <span class="staj-kpi__alt" data-kpi-baslayan-alt>Planlanmış staj bulunmuyor</span>
+      </div>
+      <div class="staj-kpi" data-kpi-gonderilmeyen-kart>
+        <span class="staj-kpi__etiket staj-kpi__etiket--warn">Gönderilmemiş</span>
+        <strong class="staj-kpi__deger num" data-kpi-gonderilmeyen>0 staj</strong>
+        <span class="staj-kpi__alt" data-kpi-gonderilmeyen-alt>Tüm stajlar gönderildi</span>
+      </div>
+      <div class="staj-kpi">
+        <span class="staj-kpi__etiket staj-kpi__etiket--ok">Genel durum</span>
+        <strong class="staj-kpi__deger num" data-kpi-toplam>0 toplam</strong>
+        <span class="staj-kpi__alt" data-kpi-toplam-alt>0 devam · 0 tamamlanan</span>
+      </div>
+    </section>
+
+    <!-- Planlanan Stajyerler Listesi -->
+    <section class="panel staj-panel" aria-labelledby="liste-baslik" data-solid>
+      <div class="staj-liste-ust">
+        <h2 id="liste-baslik" class="sr-only">Planlanan stajyerler</h2>
+        <div class="staj-filtreler" role="tablist" aria-label="Kayıt filtreleri">
+          <button type="button" class="staj-filtre is-active" data-filtre="all">Tümü</button>
+          <button type="button" class="staj-filtre" data-filtre="unsent">Gönderilmemiş</button>
+          <button type="button" class="staj-filtre" data-filtre="active">Devam eden</button>
+          <button type="button" class="staj-filtre" data-filtre="upcoming">Başlayacak</button>
+          <button type="button" class="staj-filtre" data-filtre="done">Tamamlanan</button>
+        </div>
+        <label class="staj-ara" aria-label="Stajyer veya birim ara">
+          <input type="search" placeholder="Ad, birim veya amir ara…" data-staj-ara />
+        </label>
+      </div>
+
+      <div class="staj-tablo-kap" data-staj-liste-kap>
+        <p class="staj-bos" data-staj-bos>
+          Henüz planlanmış stajyer yok. Yukarıdan ad, başlama tarihi ve süre girip <strong>Planla</strong>’ya tıklayın.
+        </p>
+        <div class="staj-satirlar" data-staj-satirlar></div>
+      </div>
+    </section>
+
+    <!-- Gizlilik ve Masaüstü Uygulama Notu -->
+    <section class="panel staj-panel staj-bilgi" aria-labelledby="bilgi-baslik" data-solid>
+      <div class="panel__head">
+        <h2 id="bilgi-baslik">Nasıl çalışır ve gizlilik</h2>
+      </div>
+      <div class="prose prose--kisa">
+        <p>
+          Tüm kayıtlarınız ve şablon metinleriniz yalnız bu cihazdaki tarayıcı belleğinde (<code>localStorage</code>)
+          saklanır; sunucuya gönderilmez. Excel dosyası doğrudan tarayıcınızda <code>sablon.xlsx</code> üzerine
+          işlenerek indirilir.
+        </p>
+        <p>
+          Aynı aracın Windows masaüstü sürümünü (çevrimdışı çalışma ve otomatik güncelleme) <a href="/dosyalar/">Dosyalar ve uygulamalar</a> sayfasından indirebilirsiniz.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="staj-tatil-veri" set:html={JSON.stringify(baslangicTatilleri)} />
+  <script>
+    import '../../scripts/staj-defteri';
+  </script>
+</Layout>
+
+<style>
+  .staj-ust-aksiyon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .staj-sayfa {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 40px;
+  }
+
+  .staj-ozet-serit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 14px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    font-size: var(--text-xs);
+  }
+
+  .staj-ozet-serit__sol,
+  .staj-ozet-serit__sag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .staj-ozet-etiket {
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .staj-bildirim {
+    padding: 10px 14px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-green);
+    background: var(--color-green-soft);
+    color: var(--color-green);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .staj-bildirim.is-error {
+    border-color: var(--color-error);
+    background: var(--color-accent-soft);
+    color: var(--color-error);
+  }
+
+  .staj-panel {
+    margin: 0;
+  }
+
+  .staj-plan-panel {
+    border-color: color-mix(in srgb, var(--color-green) 45%, var(--color-rule));
+  }
+
+  .staj-yardim {
+    margin: 0 0 12px;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .staj-plan-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(195px, 1.25fr) minmax(120px, 0.75fr) auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  .staj-sablon-izgara {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .staj-alan {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .staj-alan--genis {
+    grid-column: span 2;
+  }
+
+  .staj-alan label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .staj-alan input,
+  .staj-alan select,
+  .staj-ara input {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-sm);
+  }
+
+  .staj-alan input:focus,
+  .staj-alan select:focus,
+  .staj-ara input:focus {
+    outline: none;
+    border-color: var(--color-focus);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .staj-tarih-satir {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .staj-tarih-satir input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .staj-form-btnler,
+  .staj-aksiyonlar,
+  .staj-baslik-btnler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .staj-aksiyonlar {
+    margin-top: 12px;
+  }
+
+  .staj-onizleme {
+    margin: 10px 0 0;
+    font-size: var(--text-xs);
+    color: var(--color-ink-2);
+  }
+
+  .staj-kayit-sablon {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-3);
+  }
+
+  .staj-kayit-sablon__baslik {
+    margin: 0 0 8px;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .staj-kpiler {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .staj-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    min-width: 0;
+  }
+
+  .staj-kpi.is-warn {
+    border-color: var(--color-warning);
+    background: var(--color-warning-soft);
+  }
+
+  .staj-kpi.is-danger {
+    border-color: var(--color-error);
+    background: var(--color-accent-soft);
+  }
+
+  .staj-kpi.is-ok {
+    border-color: var(--color-green);
+    background: var(--color-green-soft);
+  }
+
+  .staj-kpi__etiket {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  .staj-kpi__etiket--warn {
+    color: var(--color-warning);
+  }
+
+  .staj-kpi__etiket--info {
+    color: var(--color-info);
+  }
+
+  .staj-kpi__etiket--ok {
+    color: var(--color-green);
+  }
+
+  .staj-kpi__deger {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--color-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .staj-kpi__alt {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .staj-liste-ust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .staj-filtreler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .staj-filtre {
+    padding: 6px 12px;
+    border-radius: var(--radius-filter);
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .staj-filtre.is-active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .staj-ara {
+    min-width: 220px;
+    flex: 0 1 260px;
+  }
+
+  .staj-bos {
+    margin: 0;
+    padding: 26px 12px;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .staj-satirlar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  :global(.staj-satir) {
+    border: 1px solid var(--color-rule);
+    border-radius: 9px;
+    background: var(--color-paper);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  :global(.staj-satir.is-urgent) {
+    border-color: var(--color-error);
+    background: color-mix(in srgb, var(--color-accent-soft) 55%, var(--color-paper));
+  }
+
+  :global(.staj-satir__ana) {
+    display: grid;
+    grid-template-columns: auto minmax(150px, 1.4fr) minmax(140px, 1.2fr) minmax(150px, 1fr) minmax(95px, 0.8fr) auto;
+    gap: 10px 12px;
+    align-items: center;
+  }
+
+  :global(.staj-rozet) {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid var(--color-rule);
+  }
+
+  :global(.staj-rozet--ok) {
+    color: var(--color-green);
+    background: var(--color-green-soft);
+    border-color: color-mix(in srgb, var(--color-green) 45%, transparent);
+  }
+
+  :global(.staj-rozet--warn) {
+    color: var(--color-warning);
+    background: var(--color-warning-soft);
+    border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  }
+
+  :global(.staj-rozet--danger) {
+    color: var(--color-error);
+    background: var(--color-accent-soft);
+    border-color: color-mix(in srgb, var(--color-error) 45%, transparent);
+  }
+
+  :global(.staj-rozet--info) {
+    color: var(--color-info);
+    background: var(--color-info-soft);
+    border-color: color-mix(in srgb, var(--color-info) 45%, transparent);
+  }
+
+  :global(.staj-hucre) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  :global(.staj-hucre strong) {
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.staj-hucre span) {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.staj-satir__btnler) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+
+  :global(.staj-gun-tablo) {
+    border-top: 1px dashed var(--color-rule);
+    padding-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 6px;
+  }
+
+  :global(.staj-gun-kart) {
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    font-size: 0.76rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  :global(.staj-gun-kart.is-tam) {
+    border-color: color-mix(in srgb, var(--color-error) 45%, transparent);
+    background: var(--color-accent-soft);
+  }
+
+  :global(.staj-gun-kart.is-yarim) {
+    border-color: color-mix(in srgb, var(--color-warning) 50%, transparent);
+    background: var(--color-warning-soft);
+  }
+
+  :global(.staj-gun-kart__ust) {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  :global(.staj-gun-kart__alt) {
+    color: var(--color-muted);
+  }
+
+  .staj-tatil-form {
+    display: grid;
+    grid-template-columns: 155px minmax(160px, 1fr) 130px auto;
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 12px;
+  }
+
+  .staj-tatil-liste {
+    max-height: 240px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  :global(.staj-tatil-satir) {
+    display: grid;
+    grid-template-columns: 92px minmax(120px, 1fr) 82px auto;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    font-size: var(--text-xs);
+  }
+
+  :global(.staj-tatil-satir__tur--tam) {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  :global(.staj-tatil-satir__tur--yarim) {
+    color: var(--color-warning);
+    font-weight: 600;
+  }
+
+  .staj-bilgi code {
+    font-family: var(--font-outlier);
+    font-size: 0.85em;
+  }
+
+  @media (max-width: 980px) {
+    .staj-plan-form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .staj-kpiler {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    :global(.staj-satir__ana) {
+      grid-template-columns: auto 1fr;
+    }
+
+    :global(.staj-satir__btnler) {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .staj-plan-form,
+    .staj-sablon-izgara,
+    .staj-tatil-form {
+      grid-template-columns: 1fr;
+    }
+
+    .staj-alan--genis {
+      grid-column: span 1;
+    }
+
+    .staj-kpiler {
+      grid-template-columns: 1fr;
+    }
+
+    .staj-ara {
+      width: 100%;
+      flex: 1 1 100%;
+    }
+
+    :global(.staj-satir__ana) {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    :global(.staj-rozet) {
+      justify-self: start;
+    }
+
+    :global(.staj-tatil-satir) {
+      grid-template-columns: 82px 1fr;
+    }
+  }
+</style>
