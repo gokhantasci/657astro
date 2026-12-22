@@ -1335,6 +1335,11 @@ const veri = {
     gap: var(--space-lg);
     min-width: 0;
   }
+  /* Aynı sütunda birden fazla panel bulunduğundan üstteki .sonuc yapışkan olunca
+     alttaki Kadroya Geçiş ve Emsale Takılma Analizi kartlarıyla üst üste biner. */
+  .dk-sonuc-kolon > .sonuc {
+    position: static;
+  }
   .dk-ozet-metin {
     margin: var(--space-xs) 0 0;
     font-size: var(--text-sm);
