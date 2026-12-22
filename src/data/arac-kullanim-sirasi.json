@@ -1,38 +1,38 @@
 {
   "kaynaklar": {
     "dikte": {
-      "tarih": "2026-12-22T17:40:54.857Z",
+      "tarih": "2026-12-22T19:28:49.309Z",
       "sayilar": {
-        "dikte": 3038
+        "dikte": 3041
       }
     },
     "barkod": {
-      "tarih": "2026-12-22T17:40:54.964Z",
+      "tarih": "2026-12-22T19:28:49.459Z",
       "sayilar": {
         "barkod": 1228
       }
     },
     "ana": {
-      "tarih": "2026-12-22T17:40:54.952Z",
+      "tarih": "2026-12-22T19:28:49.276Z",
       "sayilar": {
-        "enflasyon-farki": 2943,
-        "memur-maas": 2578,
+        "enflasyon-farki": 2947,
+        "memur-maas": 2590,
         "sozlesmeli-maas": 1310,
-        "emekli-maas": 1699,
+        "emekli-maas": 1735,
         "gecici-gorev": 142,
         "surekli-gorev": 162,
-        "asgari-ucret": 18,
-        "yargilama-gideri": 8307,
+        "asgari-ucret": 20,
+        "yargilama-gideri": 8322,
         "hmk-yargilama": 274,
         "gider-paylasim": 53,
-        "dava-acma": 191,
+        "dava-acma": 192,
         "nispi-vekalet": 198,
         "istinaf-temyiz-harci": 89,
         "islah-harci": 168,
         "tapu-harci": 6,
         "kesinlesme": 6448,
         "hukuki-sure": 25,
-        "thh-bilirkisi": 492,
+        "thh-bilirkisi": 494,
         "terfi-cetveli": 14,
         "karar-defteri": 440,
         "istinaf-defteri": 104,
@@ -50,7 +50,7 @@
         "harc-tahsil": 10,
         "kesinlesme-zamani": 13,
         "json-robot": 0,
-        "hukuk-mahkemeleri": 14,
+        "hukuk-mahkemeleri": 15,
         "bosanma-karari": 0,
         "konsolosluk": 20,
         "udf": 14,
@@ -67,10 +67,10 @@
         "belediye-baskani": 20,
         "akademik-ek-ders": 25,
         "isci-4d": 47,
-        "ucretli-ogretmen": 37,
+        "ucretli-ogretmen": 41,
         "derdest": 0,
-        "hukuk-tam-kabul": 84,
-        "hukuk-kismen-kabul": 64,
+        "hukuk-tam-kabul": 86,
+        "hukuk-kismen-kabul": 65,
         "hukuk-red": 56,
         "hukuk-husumet": 10,
         "hukuk-acilmamis": 28,
@@ -92,10 +92,10 @@
         "asker-emekli": 125,
         "almanya-posta": 11,
         "kidem-ihbar": 14,
-        "kira-artis": 14,
+        "kira-artis": 15,
         "miras-payi": 10,
         "udf-goruntuleyici": 5,
-        "udf-editor": 121,
+        "udf-editor": 122,
         "udf-birlestirme": 1,
         "aaut-tarife": 1,
         "cmk-tarife": 0,
@@ -108,10 +108,10 @@
         "infaz-yatar": 46,
         "garameten-paylastirma": 9,
         "aidat-gecikme": 6,
-        "on-parmak": 138,
+        "on-parmak": 176,
         "on-parmak-dersler": 48,
         "on-parmak-hiz-testi": 3,
-        "on-parmak-oyunlar": 0,
+        "on-parmak-oyunlar": 1,
         "okuma-testi": 6,
         "okuma-13-nokta": 1,
         "okuma-dairesel-goz-egzersizi": 0,
@@ -294,7 +294,9 @@
         "kurban-bayrami-tatili": 0,
         "ramazan-bayrami-tatili": 0,
         "yilbasi-tatili": 0,
-        "staj-defteri": 0
+        "staj-defteri": 1,
+        "sendikal-ise-baslatmama-tazminati": 0,
+        "sakli-pay-tenkis": 0
       }
     }
   }
