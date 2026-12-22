@@ -2914,14 +2914,19 @@ async function gysKur(root: HTMLElement) {
   const dersP = p.get('ders');
   const derinBag = Boolean(secimP || konuP || soruP || dersP);
   const kategoriOkumaBaglantisi = Boolean(secimP && /^oku-(kart|not|sifre)$/.test(yontemP ?? ''));
-  if (derinBag && !kategoriOkumaBaglantisi) {
+  const dogrudanTest = Boolean(
+    (secimP && (yontemP || p.get('baslat') === '1')) || konuP || soruP || (dersP && kanunMap.has(dersP)),
+  );
+  if (derinBag && !kategoriOkumaBaglantisi && !dogrudanTest) {
     history.replaceState(null, '', location.pathname + (ODAK_HASH.test(location.hash) ? '' : location.hash));
   }
 
   const hashGorunum = HASH_GORUNUM[location.hash];
-  gorunumAc(hashGorunum ?? gorunum);
-  if (hashGorunum && (location.hash === '#kaynaklar' || location.hash === '#soru-coz' || hashGorunum !== root.dataset.gysInitialTab)) {
-    history.replaceState({ gysGorunum: hashGorunum }, '', gorunumAdresi(hashGorunum));
+  if (!dogrudanTest) {
+    gorunumAc(hashGorunum ?? gorunum);
+    if (hashGorunum && (location.hash === '#kaynaklar' || location.hash === '#soru-coz' || hashGorunum !== root.dataset.gysInitialTab)) {
+      history.replaceState({ gysGorunum: hashGorunum }, '', gorunumAdresi(hashGorunum));
+    }
   }
 
   let basladi = false;
@@ -2947,6 +2952,10 @@ async function gysKur(root: HTMLElement) {
     // Ünite bağlantısı: seçim üst unvana yazılır, test yalnız o ünitenin havuzundan başlar.
     await testiBaslat({ dugum: secimDugumu, ad: `${secimAdi(secimDugumu)} testi` });
     basladi = true;
+  }
+  if (dogrudanTest && !basladi) {
+    history.replaceState(null, '', location.pathname + (ODAK_HASH.test(location.hash) ? '' : location.hash));
+    gorunumAc(hashGorunum ?? gorunum);
   }
   // Yenilemeden sonra odak adresindeysek kaldığı çalışmaya döner.
   if (!basladi && !derinBag) {
