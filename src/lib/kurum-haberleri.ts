@@ -1,4 +1,4 @@
-import { DUYURULAR, X_KAYNAK, xKaynagiMi, kaynakEslesir } from './haber-kaynagi';
+import { DUYURULAR, X_KAYNAK, xKaynagiMi, kaynakEslesir, haberTekillestir } from './haber-kaynagi';
 import guncel from '../data/haberler.json' with {type:'json'};
 import hskArsiv from '../data/hsk-arsiv.json' with {type:'json'};
 import {yayinDisi} from './yayin-filtresi';
@@ -27,24 +27,23 @@ export interface KurumHaberi {
 // HSK geçmişi (2010'dan) hsk-arsiv.json'da durur (scripts/hsk-arsiv-doldur.mjs); güncel kayıt aynı başlıkta arşivin üstüne yazar.
 const raw = [...hskArsiv, ...guncel] as typeof guncel;
 
-export const kurumHaberleri: KurumHaberi[] = [
-  ...new Map(
-    raw
-      .filter((h) => h.source === 'Personel' || !yayinDisi(h.title))
-      .map((h) => {
-        const meta = personelEtiketle(h.title, h.source);
-        const kayit: KurumHaberi = {
-          ...h,
-          personel: meta.personel,
-          tags: meta.tags,
-        };
-        const tekillikAnahtari = h.source === 'Personel'
-          ? h.url
-          : `${h.source}\u0000${h.institution ?? ''}\u0000${h.url}`;
-        return [tekillikAnahtari, kayit] as const;
-      }),
-  ).values(),
-].sort((a, b) => b.date.localeCompare(a.date));
+export const kurumHaberleri: KurumHaberi[] = haberTekillestir(
+  [
+    ...new Map(
+      raw
+        .filter((h) => h.source === 'Personel' || !yayinDisi(h.title))
+        .map((h) => {
+          const meta = personelEtiketle(h.title, h.source);
+          const kayit: KurumHaberi = {
+            ...h,
+            personel: meta.personel,
+            tags: meta.tags,
+          };
+          return [h.url, kayit] as const;
+        }),
+    ).values(),
+  ],
+);
 
 export { X_KAYNAK, xKaynagiMi } from './haber-kaynagi';
 export const haberKaynakGrubu = (s: string) => (xKaynagiMi(s) ? X_KAYNAK : s);

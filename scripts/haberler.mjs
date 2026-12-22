@@ -10,6 +10,7 @@ import { querySelectorAll, querySelector } from 'ultrahtml/selector';
 import {personelHaberleriniTara} from './personel-haberleri.mjs';
 import { xHaberleriniTara, haberSec } from './x-haberler.mjs';
 import { personelEtiketle } from '../src/lib/personel-etiket.ts';
+import { haberTekillestir } from '../src/lib/haber-kaynagi.ts';
 
 const HEDEF = new URL('../src/data/haberler.json', import.meta.url);
 const AKIS = new URL('../src/data/haber-akisi.json', import.meta.url);
@@ -303,7 +304,9 @@ async function main() {
     onceki.filter((h) => h.source.startsWith('X · ')).forEach((h) => sonuc.set(h.url, h));
     console.warn(`X kaynakları okunamadı: ${e.message}`);
   }
-  const sirali = [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih).sort((a, b) => b.date.localeCompare(a.date) || (a.institution??a.source).localeCompare(b.institution??b.source, 'tr')||a.url.localeCompare(b.url));
+  const sirali = haberTekillestir(
+    [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih),
+  );
   const sayac = new Map();
   const liste = sirali
     .filter(h => {

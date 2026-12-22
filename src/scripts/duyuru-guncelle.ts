@@ -1,4 +1,4 @@
-import { kaynakEslesir, X_KAYNAK, xKaynagiMi } from '../lib/haber-kaynagi';
+import { kaynakEslesir, X_KAYNAK, xKaynagiMi, haberTekillestir } from '../lib/haber-kaynagi';
 import { xKarti } from './x-gorsel';
 import { gun, tarihSaat } from '../lib/bicim';
 import { kaynakSinifi } from '../lib/personel-etiket';
@@ -209,7 +209,8 @@ async function yenile() {
     const akis = await oku(aktifTaban + 'haber-akisi.json?v=' + tur);
     if (akis.kontrolTarihi !== ozet.kontrolTarihi || !Array.isArray(akis.haberler) ||
         !akis.haberler.length || !akis.haberler.every(uygun)) return;
-    if (ana) anasayfaGuncelle(akis.haberler);
+    const tekilAkis = haberTekillestir(akis.haberler as Haber[]);
+    if (ana) anasayfaGuncelle(tekilAkis);
     const bolum = document.querySelector<HTMLElement>('#x-haberleri [data-x-serit], [data-x-arsiv]');
     if (bolum && Array.isArray(akis.xHaberleri)) {
       const liste: Haber[] = akis.xHaberleri.slice(0,bolum.hasAttribute('data-x-serit') ? 10 : 80);
@@ -218,7 +219,7 @@ async function yenile() {
         bolum.dispatchEvent(new Event('657:x-yenilendi'));
       }
     }
-    if (saat) await arsiviGuncelle(ozet, akis);
+    if (saat) await arsiviGuncelle(ozet, { haberler: tekilAkis });
     son = zaman;
   } catch { /* Erişim kesilirse görünen son liste korunur. */ }
   finally { calisiyor = false; }
