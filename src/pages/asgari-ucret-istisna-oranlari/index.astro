@@ -4,6 +4,7 @@ import Alan from '../../components/MaasAlan.astro';
 import { asgariIstisnaCetveli } from '../../lib/asgari-istisna';
 import { tl } from '../../lib/bicim';
 import vergi from '../../data/vergi.json';
+import asgari2027 from '../../data/asgari-ucret-2027.json';
 const path = '/asgari-ucret-istisna-oranlari/';
 const title = `Asgari ücret gelir ve damga vergisi istisnası ${vergi.yil}`;
 const description = 'Ortak asgari ücret ve vergi tarifesiyle on iki aylık istisna cetveli. Ara zam senaryosunda kümülatif matrahı ve vergi dilimi geçişini hesaplayın.';
@@ -14,6 +15,12 @@ const rows = asgariIstisnaCetveli(vergi);
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#maas">Maaş ve yolluk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{description}</p></div></div></div></header>
  <div class="container page">
   
+  <section class="panel" data-solid>
+   <div class="panel__head"><h2>2027 asgari ücret duyurusu (1 Ocak 2027 yürürlük)</h2></div>
+   <div class="prose prose--kisa">
+    <p><strong>1 Ocak 2027</strong> tarihinden itibaren geçerli net asgari ücret <strong>{tl(asgari2027.net)}</strong> olarak açıklandı (2026 net {tl(asgari2027.oncekiNet)} tutarına göre +%{asgari2027.artisOraniYuzde.toLocaleString('tr-TR')}). %15 işçi primi üzerinden hesaplanan brüt karşılığı <strong>{tl(asgari2027.brut)}</strong> olup Resmî Gazete kararı ve 2027 gelir vergisi dilimleri yayımlandığında cetvel 2027 yılına geçirilecektir. Aşağıdaki aktif cetvel 2026 yılı resmî verileriyle çalışmaktadır.</p>
+   </div>
+  </section>
   <section class="panel" data-solid>
    <div class="panel__head"><h2>Yıl ve ara zam</h2></div>
    <form class="maas-form" id="ai-form">

@@ -6,6 +6,7 @@ import { enflasyon, enflasyonDonemleri, ayAdi, donemBaslangici } from '../../lib
 import {enflasyonAnlatimi} from '../../lib/enflasyon-anlatimi';
 import {aylikBeklenti,beklentiler} from '../../lib/enflasyon-beklentileri';
 import enflasyonAnketleri from '../../data/enflasyon-anketleri.json';
+import asgari2027 from '../../data/asgari-ucret-2027.json';
 import { enflasyonFarki } from '../../lib/enflasyon';
 import tuikTakvim from '../../data/tuik-takvim.json';
 import tuikEndeks from '../../data/tuik-endeks.json';
@@ -131,7 +132,7 @@ const jsonLd = [
      <tr><th scope="row" colspan="3"><a href="https://www.msb.gov.tr/Askeralma/Duyuru/67032f65cc024348b8cf3fea86c95128" target="_blank" rel="noopener">MSB Askeralma — {donemAraligi(k)} yürürlükteki bedelli tutarı: {tl(r.mevcut.bedelli)} ↗</a></th></tr>
      <tr><th scope="row">Muhtar aylığı <span class="grid__not" data-e-muhtar-not hidden={!r.yeni.muhtarAsgaride}>asgari ücrete tamamlanır</span></th><td class="num">{tl(r.mevcut.muhtar)}</td><td class="num" data-e="muhtar">{tl(r.yeni.muhtar)}</td></tr>
      <tr><th scope="row">Seyyanen zam</th><td class="num">{tl(r.mevcut.seyyanen)}</td><td class="num" data-e="seyyanen">{tl(r.yeni.seyyanen)}</td></tr>
-     <tr><th scope="row">Asgari ücret</th><td class="num">{tl(k.asgari_ucret)}</td><td class="num">{tl(k.asgari_ucret)}</td></tr>
+     <tr><th scope="row">Asgari ücret <span class="grid__not">1 Ocak 2027 itibarıyla açıklandı</span></th><td class="num">{tl(k.asgari_ucret)}</td><td class="num">{tl(asgari2027.net)}</td></tr>
     </tbody>
    </table>
   </section>

@@ -3,6 +3,7 @@
 // Yargıtay 4. HD 27.01.2025 (2023/2514 E., 2025/1018 K.) ve 10. HD 06.04.2026 (2025/13802 E., 2026/3872 K.).
 
 import vergi from '../data/vergi.json' with { type: 'json' };
+import asgari2027 from '../data/asgari-ucret-2027.json' with { type: 'json' };
 
 export interface AsgariUcretDonemi {
   bas: string;
@@ -60,6 +61,9 @@ const guncelAsgariBas = `${vergi.yil}-01-01`;
 const guncelAsgariIdx = GECMIS_ASGARI_UCRET.findIndex((d) => d.bas === guncelAsgariBas);
 if (guncelAsgariIdx >= 0) GECMIS_ASGARI_UCRET[guncelAsgariIdx] = { bas: guncelAsgariBas, brut: vergi.asgariBrut };
 else GECMIS_ASGARI_UCRET.push({ bas: guncelAsgariBas, brut: vergi.asgariBrut });
+if (!GECMIS_ASGARI_UCRET.some((d) => d.bas === asgari2027.yururluk)) {
+  GECMIS_ASGARI_UCRET.push({ bas: asgari2027.yururluk, brut: asgari2027.brut });
+}
 export const ASGARI_UCRET_TARIHCE: readonly AsgariUcretDonemi[] = GECMIS_ASGARI_UCRET.sort((a, b) => a.bas.localeCompare(b.bas));
 
 export const NET_ORANI_VERGILI = 0.71491;

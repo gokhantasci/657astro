@@ -4,6 +4,7 @@ import KurumsalMenu from '../../components/KurumsalMenu.astro';
 import VeriKontrolListesi from '../../components/VeriKontrolListesi.astro';
 import { ayarlar } from '../../lib/settings';
 import vergi from '../../data/vergi.json';
+import asgari2027 from '../../data/asgari-ucret-2027.json';
 import enflasyon from '../../data/enflasyon.json';
 import kidem from '../../data/kidem-tavanlari.json';
 import mali from '../../data/mali-kurallar.json';
@@ -22,6 +23,7 @@ const parametreler = [
   ['Yan ödeme katsayısı', sonDonem.yan_odeme_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
   ['Kıdem tazminatı tavanı', fmtTl(sonKidem.tutar), `${sonKidem.baslangic} – ${sonKidem.bitis}`, 'src/data/kidem-tavanlari.json', 'HMB 03.07.2026 Genelgesi', 'Güncel'],
   ['Asgari ücret (brüt / net)', `${fmtTl(vergi.asgariBrut)} / ${fmtTl(sonDonem.asgari_ucret)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'Asgari Ücret Tespit Komisyonu', 'Güncel'],
+  ['Asgari ücret 2027 (brüt* / net)', `${fmtTl(asgari2027.brut)}* / ${fmtTl(asgari2027.net)}`, `${asgari2027.yururluk} itibarıyla`, 'src/data/asgari-ucret-2027.json', 'ÇSGB açıklaması (22.12.2026) · *brüt %15 primle hesaplandı', 'Güncellendi'],
   ['Damga vergisi / istisnası', `binde ${String(vergi.damgaOrani).replace('.', ',')} · ${fmtTl(sonDonem.damga_vergisi_istisna)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'GİB / 488 s. DVK', 'Güncel'],
   ['Ücret GV ilk dilim & tavan', `%${vergi.dilimler[0].oran} (${vergi.dilimler[0].sinir?.toLocaleString('tr-TR')} TL) → %${vergi.dilimler.at(-1)?.oran}`, `${vergi.yil}`, 'src/data/vergi.json', 'GİB / 193 s. GVK m.103', 'Güncel'],
   ['Son resmî TÜFE (aylık)', sonTufe ? `%${String(sonTufe.degisim).replace('.', ',')} (endeks ${String(sonTufe.endeks).replace('.', ',')})` : '—', sonTufe ? `${sonTufe.ay}.${sonTufe.yil}` : '—', 'src/data/enflasyon.json', 'TÜİK (2025=100)', 'Güncel'],
@@ -121,7 +123,7 @@ const sayacOrnek = JSON.stringify(
               </tbody>
             </table>
           </div>
-          <p class="vg-not"><strong>Not:</strong> 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları bu denetimde <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir. 2026 Temmuz–Aralık memur katsayıları, kıdem tavanı, asgari ücret, vergi dilimleri, damga oranı, H cetveli gündelikleri ve Kasım 2026 TÜFE verisi resmî kaynaklarla birebir uyumludur.</p>
+          <p class="vg-not"><strong>Not:</strong> 22 Aralık 2026 tarihli ÇSGB açıklamasıyla <strong>1 Ocak 2027 net asgari ücret {fmtTl(asgari2027.net)}</strong> olarak duyuruldu ve <code>src/data/asgari-ucret-2027.json</code> dosyasına işlendi (brüt <strong>{fmtTl(asgari2027.brut)}*</strong>, %15 işçi primiyle hesaplanmıştır; Resmî Gazete kararı yayımlandığında kesinleştirilecektir). 2026 yılı memur maaş ve vergi istisnaları bozulmaması için <code>ayarlar.json</code> ve <code>vergi.json</code> içindeki 2026 değerleri korunmuştur. Ayrıca 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir.</p>
         </section>
 
         <!-- Dönem Güncelleme Kontrol Listesi -->
