@@ -15,7 +15,7 @@ Environment=VERI_STATUS_FILE=/var/lib/657-veri-merkezi/_durum.json
 Environment=VERI_WORK_ROOT=/tmp/657-veri-work
 Environment=X_HABER_FEED_URL=http://127.0.0.1:4351/x-feed.json
 ExecStart=/usr/local/bin/node /opt/657-veri-merkezi/services/veri-merkezi/collector.mjs --job=%i
-TimeoutStartSec=280
+TimeoutStartSec=660
 CPUQuota=40%
 MemoryMax=256M
 Nice=15

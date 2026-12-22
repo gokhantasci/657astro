@@ -65,7 +65,7 @@ const JOBS = {
     args: [],
     inputs: ['haberler.json', 'haber-akisi.json', 'duyuru-ozeti.json', 'personel-kaynaklari.json', 'x-kaynaklari.json'],
     outputs: ['haberler.json', 'haber-akisi.json', 'duyuru-ozeti.json', 'personel-kaynaklari.json'],
-    timeoutMs: 240_000,
+    timeoutMs: 600_000,
     env: { X_HABER_FEED_URL: X_FEED_URL },
     validate(d, name, prev) {
       if (name === 'haber-akisi.json') {
