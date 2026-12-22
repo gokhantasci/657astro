@@ -97,6 +97,12 @@ async function tweetDetayGetir(handle, id) {
   };
 }
 
+function eksikDetay(h) {
+  return !h.avatar || !h.createdAt || !h.metricsAt ||
+    !Number.isSafeInteger(h.views) || !Number.isSafeInteger(h.replies) ||
+    !Number.isSafeInteger(h.likes) || !Number.isSafeInteger(h.retweets);
+}
+
 export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih = '2000-01-01', feedUrl = process.env.X_HABER_FEED_URL } = {}) {
   const beslemeHarita = await beslemeIdleriniAl(feedUrl);
   if (feedUrl && !beslemeHarita.size) throw new Error('X duyuru akışı alınamadı');
@@ -116,17 +122,24 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
 
     const tazeListe = [];
     let hata = null;
-    // Her taramada hesap başına en fazla bir eski kaydın etkileşimlerini yenile.
+    // Her taramada hesap başına en fazla bir eski kaydın etkileşimlerini yenile;
+    // avatar, yayın tarih-saati veya etkileşim sayısı eksik kayıtları kademeli tamamla.
     let yenilendi = false;
+    let eksikYenilenen = 0;
     for (const id of idKumesi) {
       const url = `https://x.com/${handle}/status/${id}`;
       const varOlan = mevcutlar.find((h) => h.url === url);
-      if (varOlan && (yenilendi || Date.now() - Date.parse(varOlan.metricsAt) < 6 * 3600_000)) {
+      const eksik = varOlan ? eksikDetay(varOlan) : false;
+      const tazeMi = varOlan && Date.now() - Date.parse(varOlan.metricsAt) < 6 * 3600_000;
+      if (varOlan && (eksik ? eksikYenilenen >= 3 : (yenilendi || tazeMi))) {
         tazeListe.push(varOlan);
         continue;
       }
       try {
-        if (varOlan) yenilendi = true;
+        if (varOlan) {
+          if (eksik) eksikYenilenen++;
+          else yenilendi = true;
+        }
         const detay = await tweetDetayGetir(handle, id);
         if (detay.date >= sinirTarih) {
           tazeListe.push({
@@ -136,7 +149,8 @@ export async function xHaberleriniTara({ onceki = [], kaynaklar = [], sinirTarih
           });
         }
       } catch (e) {
-        if (!varOlan) hata = e.message;
+        if (varOlan) tazeListe.push(varOlan);
+        else hata = e.message;
       }
     }
 

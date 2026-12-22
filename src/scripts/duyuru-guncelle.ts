@@ -138,10 +138,10 @@ function anasayfaGuncelle(haberler: Haber[]) {
   }
   const track = document.querySelector<HTMLElement>('#x-gonderileri [data-x-serit]');
   const son = haberler.filter(h => xKaynagiMi(h.source)).slice(0, 10);
-  if (!track || son.length !== track.children.length) return;
-  const items = son.map(xKarti);
-  track.replaceChildren(...items);
-  track.dispatchEvent(new Event('657:x-yenilendi'));
+  if (track && son.length >= 1 && son.every(h => uygun(h) && /^https:\/\/x\.com\/\w+\/status\/\d+$/.test(h.url))) {
+    track.replaceChildren(...son.map(xKarti));
+    track.dispatchEvent(new Event('657:x-yenilendi'));
+  }
 }
 
 async function arsiviGuncelle(ozet: Ozet, akis: {haberler: Haber[]}) {
