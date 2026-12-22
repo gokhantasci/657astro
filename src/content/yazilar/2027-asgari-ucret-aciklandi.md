@@ -31,5 +31,5 @@ gorselAlt: "2027 yılı asgari ücret tutarı ve artış tablosu kapak görseli"
 
 - [Asgari Ücret Gelir ve Damga Vergisi İstisnası](/asgari-ucret-istisna-oranlari/)
 - [Brütten Nete ve Netten Brüte Hesaplama](/brutten-nete-hesaplama/)
-- [Kıdem Tazminatı Hesaplama](/kidem-tazminati-hesaplama/)
+- [Kıdem ve İhbar Tazminatı Hesaplama](/kidem-ihbar-tazminati-hesaplama/)
 - [Enflasyon Farkı Hesaplama Robotu](/enflasyon-farki-hesaplama-robotu/)
