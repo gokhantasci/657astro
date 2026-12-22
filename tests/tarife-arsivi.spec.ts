@@ -9,7 +9,7 @@ test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılı
  for(const t of tarifeler){for(const year of [2024,2025,2026])expect(yilinKayitlari(t,year).length,t.slug+' '+year).toBeGreaterThan(0);for(const r of t.kayitlar)expect(r.kalemler.length,t.slug+' '+r.baslangic).toBeGreaterThan(0);}
  const bil=tarifeler.find(t=>t.slug==='bilirkisilik-asgari')!;
  expect(bil.kayitlar.map(r=>r.kalemler.find(k=>k.ad==='Ağır ceza')!.tutar)).toEqual([2200,3200,4100]);
- expect(tarifeler.find(t=>t.slug==='satis-giderleri')!.kayitlar.map(r=>r.kalemler[0].tutar)).toEqual([25000,36000,40000]);
+ expect(tarifeler.find(t=>t.slug==='satis-giderleri')!.kayitlar.map(r=>r.kalemler[0].tutar)).toEqual([25000,36000,40000,52000]);
  expect(tarifeler.find(t=>t.slug==='taniklik')!.kayitlar).toEqual(tarifeler.find(t=>t.slug==='cmk-taniklik')!.kayitlar);
  const iflas=tarifeler.find(t=>t.slug==='iflas-idaresi')!;expect(yilinKayitlari(iflas,2025)[0].baslangic).toBe('2024-01-01');
  expect(kontrolListesi(2027,1).filter(k=>k.id.startsWith('maas-')).every(k=>!k.girildi)).toBe(true);
@@ -54,11 +54,11 @@ test('dönem onayları ayrı saklanır, eski rehber ve sayaç açıklaması koru
  await page.locator('[data-kontrol-yari]').selectOption('2');await expect(check).not.toBeChecked();
  await page.locator('[data-kontrol-yil]').selectOption('2026');await page.locator('[data-kontrol-yari]').selectOption('1');
  const row=page.locator('tr').filter({has:page.locator('[data-kontrol-id="maas-memur_maas_aylik_katsayi"]')});await expect(row.locator('input:disabled')).toBeChecked();
- await expect(page.getByRole('heading',{name:'Enflasyon girişi neyi değiştirir?'})).toBeVisible();await expect(page.getByRole('heading',{name:'Geri sayım sayacına tarih ve kaynak girme'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Enflasyon girişi ve TÜİK Excel'})).toBeVisible();await expect(page.getByRole('heading',{name:'Geri sayım sayacına tarih ve kaynak girme'})).toBeVisible();
 });
 test('portal sayfaları mobil genişliklerde taşmaz ve iki temada okunur',async({page})=>{
  for(const path of ['/bolum/tarifeler/','/tarifeler/lisansli-yediemin/','/veri-guncelleme/','/yargi-haritasi/']){
-  for(const w of [320,375,414,768]){await page.setViewportSize({width:w,height:900});await page.goto(path);await expect(page.locator('h1')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+w).toBe(true);}
+  for(const w of [320,375,414,768]){await page.setViewportSize({width:w,height:900});await page.goto(path);await expect(page.locator('main h1')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+w).toBe(true);}
   await page.setViewportSize({width:1440,height:1000});await page.goto(path);await page.screenshot({path:'artifacts/tarife-qa/'+path.split('/').filter(Boolean).join('-')+'-light.png',fullPage:false});await page.evaluate(()=>document.documentElement.dataset.theme='dark');await page.screenshot({path:'artifacts/tarife-qa/'+path.split('/').filter(Boolean).join('-')+'-dark.png',fullPage:false});
  }
 });
@@ -75,8 +75,23 @@ test('tarife sayfaları başlık içinde, diğer portal sayfaları üst rozette 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
  }
  await page.goto('/bolum/tarifeler/');
- await expect(page.locator('.portal-sayfa-basligi [data-sayfa-okunma]')).toBeVisible();
+ await expect(page.locator('.tarife-alt [data-sayfa-okunma]')).toBeVisible();
  await expect(page.locator('[data-belge-sayac-yol="/tarifeler/avukatlik-asgari-ucret/"]')).toHaveText('68');
  await page.goto('/kesinlesme/');
  await expect(page.locator('.sayfa-okunma-bandi [data-sayfa-okunma] .sayfa-okunma__rozet')).toBeVisible();
+});
+
+test('33469 sayılı Resmî Gazete tarifeleri 2027 döneminde başlar',()=>{
+ const veriler = (slug:string,yil:number) => {
+  const kayitlar = yilinKayitlari(tarifeler.find(t=>t.slug===slug)!,yil);
+  expect(kayitlar).toHaveLength(1);
+  return kayitlar[0].kalemler.map(k=>k.tutar);
+ };
+ expect(veriler('cmk-taniklik',2026)).toEqual([130,200]);
+ expect(veriler('cmk-taniklik',2027)).toEqual([170,260]);
+ expect(veriler('satis-giderleri',2027)).toEqual([52000,36400,39000,45500,50700,5200]);
+ const depo=veriler('lisansli-yediemin',2027);
+ expect(depo).toHaveLength(51);
+ expect(depo.slice(3,6)).toEqual([160,145,95]);
+ expect(depo.slice(-9)).toEqual([1,2,15,800,1600,1270,4770,1440,4770]);
 });

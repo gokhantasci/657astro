@@ -35,5 +35,8 @@ test('yazı detayında kapak görseli yoksa sabit YaziKapagi gösterilir, varsa 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/2024-yili-rakamlari-ile-enflasyon-farki-nasil-hesaplanir/', { waitUntil: 'networkidle' });
   await expect(page.locator('article .article__gorsel--yedek')).toHaveCount(0);
-  await expect(page.locator('article .article__gorsel img')).toBeVisible();
+  const kapak = page.locator('article .article__gorsel img').first();
+  await expect(kapak).toBeVisible();
+  await expect.poll(() => kapak.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('vite-error-overlay')).toHaveCount(0);
 });

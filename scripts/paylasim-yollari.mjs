@@ -61,6 +61,11 @@ export function devMiddlewareKur(server) {
       server.middlewares.stack[origIdx].handle = function devTrailingSlashWrapper(req, res, next) {
         const rawUrl = req.url || '/';
         const [yol, sorgu] = rawUrl.split('?');
+        // Allow the original file and previously cached slash redirects in local previews.
+        if (/^\/(?:gys-|onparmak-)?manifest\.webmanifest\/?$/.test(yol)) {
+          req.url = rawUrl.replace(/\.webmanifest\/(?=\?|$)/, '.webmanifest');
+          return next();
+        }
         if (yol === '/_657-servis/api/okunma' && req.method === 'POST') return okunma(req, res);
 
         // Windows'ta başka sürücüye bağlı node_modules için Vite bazen sürücü harfini atlar.

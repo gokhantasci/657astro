@@ -76,14 +76,36 @@ for r in by['arabuluculuk']['kayitlar']:
 vehicles=['Motosiklet / motorlu bisiklet','Otomobil / diğer yük vasıtası','Kamyonet / minibüs / midibüs / arazi taşıtı','Kamyon / otobüs / çekici','İş makinesi / römork / çekici+römork']
 vh={2024:[[32,25.6,19.2],[64,57.6,38.4],[70.4,64,44.8],[96,76.8,57.6],[115.2,96,83.2]],2025:[[47,37.6,28.2],[94,84.7,56.5],[103.5,94,65.9],[141.1,112.9,84.7],[169.3,141.1,122.3]],2026:[[61.1,49,36.7],[122.2,110.1,73.5],[134.6,122.2,85.7],[183.5,146.8,110.1],[220.1,183.5,159]]}
 service={2024:[[325,285,275],[38.4,32,25.6],[425,385,365],[64,51.2,38.4],[425,385,365],[51.2,38.4,32],[525,485,425],[64,51.2,38.4],[768,640,640]],2025:[[475,430,405],[56.5,47,37.5],[625,565,540],[94,75.3,56.4],[625,565,540],[75.3,56.5,47],[770,715,625],[94,75.3,56.4],[1130,940,940]],2026:[[620,550,530],[73.5,61.1,49],[815,735,705],[122.2,98,73.4],[815,735,705],[98,73.4,61.1],[1000,930,815],[122.2,98,73.4],[1470,1230,1230]]}
+# RG 23.12.2026 / 33469. İki CMK başlığı aynı kaydı kullanır.
+tan27=rec('2027-01-01',rg('2026/12/20261223-2.htm'),
+          [row('Günlük alt sınır',170),row('Günlük üst sınır',260)],
+          'Ceza yargılamasında günlük tutar kaybedilen zamana göre belirlenir. Zorunlu seyahatte yol, ikamet ve beslenme giderleri ayrıca karşılanır.', '2027-12-31')
+for slug in ('taniklik','cmk-taniklik'):
+ by[slug]['kayitlar']=[*by[slug]['kayitlar'],tan27]
+by['satis-giderleri']['kayitlar'].append(rec('2027-01-01',rg('2026/12/20261223-4.htm'),
+ [row(ad,v) for ad,v in zip(sales,[52000,36400,39000,45500,50700,5200],strict=True)],
+ 'Satış talebi tarihindeki tarife esas alınır. Avans yetersiz kalırsa tamamlama için 15 gün verilir.'))
+# EK-1 sütunları sırasıyla 1. bölge, 2. bölge ve 3–5. bölgeler.
+vh[2027]=[[80,65,50],[160,145,95],[175,160,115],[240,190,145],[290,240,210]]
+service[2027]=[[805,715,690],[95,80,65],[1060,955,915],[160,130,95],
+               [1060,955,915],[130,95,80],[1300,1210,1060],[160,130,95],[1910,1600,1600]]
+by['lisansli-yediemin']['kayitlar'].append(dict(
+ rec('2027-01-01',rg('2026/12/20261223-3.htm'),[]),
+ ekKaynak={'ad':'EK-1 · Muhafaza ve diğer hizmet ücretleri (PDF)','url':rg('2026/12/20261223-3-1.pdf')}))
 for r in by['lisansli-yediemin']['kayitlar']:
  y=int(r['baslangic'][:4]);rows=[]
  for ad,vs in zip(vehicles,vh[y]):
   rows += [row(ad+' · '+b+' · günlük',v) for b,v in zip(['1. bölge','2. bölge','3–5. bölge'],vs)]
  for ad,vs in zip(['Çekici küçük araç · kalkış (0–1 km)','Çekici küçük araç · ek km','Çekici büyük araç · kalkış (0–1 km)','Çekici büyük araç · ek km','Nakliye pikap / kamyonet / panelvan · kalkış','Nakliye pikap / kamyonet / panelvan · ek km','Nakliye kamyon / tır · kalkış','Nakliye kamyon / tır · ek km','Hamaliye · günlük'],service[y]):
   rows += [row(ad+' · '+b,v) for b,v in zip(['1. bölge','2. bölge','3–5. bölge'],vs)]
- rows += [row('Diğer mahcuz taşınır · 2 m²ye kadar muhammen bedel oranı',1,'‰'),row('Diğer mahcuz taşınır · 2 m² üstü muhammen bedel oranı',2,'‰'),row('Hacizli olmayan taşınır · m² fiyatı',{2024:5,2025:8.8,2026:11.45}[y])]
- locks={2024:[320,640,512,1920,576,1920],2025:[470,940,750,2820,850,2820],2026:[610,1230,975,3670,1105,3670]}[y]
+ if y==2027:
+  rows += [row('Diğer mahcuz taşınır · 2 m³’e kadar muhammen bedel oranı',1,'‰'),
+           row('Diğer mahcuz taşınır · 2 m³ ve üstü muhammen bedel oranı',2,'‰'),
+           row('Hacizli olmayan taşınır · m³ fiyatı',15)]
+  locks=[800,1600,1270,4770,1440,4770]
+ else:
+  rows += [row('Diğer mahcuz taşınır · 2 m²ye kadar muhammen bedel oranı',1,'‰'),row('Diğer mahcuz taşınır · 2 m² üstü muhammen bedel oranı',2,'‰'),row('Hacizli olmayan taşınır · m² fiyatı',{2024:5,2025:8.8,2026:11.45}[y])]
+  locks={2024:[320,640,512,1920,576,1920],2025:[470,940,750,2820,850,2820],2026:[610,1230,975,3670,1105,3670]}[y]
  for a,(lo,hi) in zip(['Ev / işyeri / eşya kilidi','Otomobil kapısı','Çelik kasa'],zip(locks[::2],locks[1::2])):rows.extend([row('Çilingir · '+a+' · alt sınır',lo),row('Çilingir · '+a+' · üst sınır',hi)])
  r['kalemler']=rows
  r['notu']='Ek-1 cetveli. Lisanslı depo faaliyete geçinceye kadar muhafaza ücretinin %80’i uygulanır; diğer hizmet ücretleri bu kapsama uygulanmaz. Altı aydan sonraki süre yarım ücretlidir. Muhafazanın sona erdiği gün sayılmaz. Çekici/nakliye en çok 50 km. Muhammen bedel üst sınırı, asgari avans ve özel durumlar için tebliğ m.3–5 esas alınır.'

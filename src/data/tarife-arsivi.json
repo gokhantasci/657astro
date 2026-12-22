@@ -9558,6 +9558,24 @@
           }
         ],
         "notu": "Yol, ikamet ve beslenme giderleri ayrıca karşılanır. Vergi, resim ve harçtan muaftır."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": "2027-12-31",
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-2.htm",
+        "kalemler": [
+          {
+            "ad": "Günlük alt sınır",
+            "tutar": 170,
+            "birim": "TL"
+          },
+          {
+            "ad": "Günlük üst sınır",
+            "tutar": 260,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Ceza yargılamasında günlük tutar kaybedilen zamana göre belirlenir. Zorunlu seyahatte yol, ikamet ve beslenme giderleri ayrıca karşılanır."
       }
     ],
     "arac": null
@@ -9621,6 +9639,24 @@
           }
         ],
         "notu": "Yol, ikamet ve beslenme giderleri ayrıca karşılanır. Vergi, resim ve harçtan muaftır."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": "2027-12-31",
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-2.htm",
+        "kalemler": [
+          {
+            "ad": "Günlük alt sınır",
+            "tutar": 170,
+            "birim": "TL"
+          },
+          {
+            "ad": "Günlük üst sınır",
+            "tutar": 260,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Ceza yargılamasında günlük tutar kaybedilen zamana göre belirlenir. Zorunlu seyahatte yol, ikamet ve beslenme giderleri ayrıca karşılanır."
       }
     ],
     "arac": null
@@ -10274,7 +10310,7 @@
       },
       {
         "baslangic": "2026-01-01",
-        "bitis": null,
+        "bitis": "2026-12-31",
         "kaynak": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251220-6.htm",
         "kalemler": [
           {
@@ -10534,6 +10570,273 @@
           }
         ],
         "notu": "Ek-1 cetveli. Lisanslı depo faaliyete geçinceye kadar muhafaza ücretinin %80’i uygulanır; diğer hizmet ücretleri bu kapsama uygulanmaz. Altı aydan sonraki süre yarım ücretlidir. Muhafazanın sona erdiği gün sayılmaz. Çekici/nakliye en çok 50 km. Muhammen bedel üst sınırı, asgari avans ve özel durumlar için tebliğ m.3–5 esas alınır."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": null,
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-3.htm",
+        "kalemler": [
+          {
+            "ad": "Motosiklet / motorlu bisiklet · 1. bölge · günlük",
+            "tutar": 80,
+            "birim": "TL"
+          },
+          {
+            "ad": "Motosiklet / motorlu bisiklet · 2. bölge · günlük",
+            "tutar": 65,
+            "birim": "TL"
+          },
+          {
+            "ad": "Motosiklet / motorlu bisiklet · 3–5. bölge · günlük",
+            "tutar": 50,
+            "birim": "TL"
+          },
+          {
+            "ad": "Otomobil / diğer yük vasıtası · 1. bölge · günlük",
+            "tutar": 160,
+            "birim": "TL"
+          },
+          {
+            "ad": "Otomobil / diğer yük vasıtası · 2. bölge · günlük",
+            "tutar": 145,
+            "birim": "TL"
+          },
+          {
+            "ad": "Otomobil / diğer yük vasıtası · 3–5. bölge · günlük",
+            "tutar": 95,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyonet / minibüs / midibüs / arazi taşıtı · 1. bölge · günlük",
+            "tutar": 175,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyonet / minibüs / midibüs / arazi taşıtı · 2. bölge · günlük",
+            "tutar": 160,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyonet / minibüs / midibüs / arazi taşıtı · 3–5. bölge · günlük",
+            "tutar": 115,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyon / otobüs / çekici · 1. bölge · günlük",
+            "tutar": 240,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyon / otobüs / çekici · 2. bölge · günlük",
+            "tutar": 190,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyon / otobüs / çekici · 3–5. bölge · günlük",
+            "tutar": 145,
+            "birim": "TL"
+          },
+          {
+            "ad": "İş makinesi / römork / çekici+römork · 1. bölge · günlük",
+            "tutar": 290,
+            "birim": "TL"
+          },
+          {
+            "ad": "İş makinesi / römork / çekici+römork · 2. bölge · günlük",
+            "tutar": 240,
+            "birim": "TL"
+          },
+          {
+            "ad": "İş makinesi / römork / çekici+römork · 3–5. bölge · günlük",
+            "tutar": 210,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici küçük araç · kalkış (0–1 km) · 1. bölge",
+            "tutar": 805,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici küçük araç · kalkış (0–1 km) · 2. bölge",
+            "tutar": 715,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici küçük araç · kalkış (0–1 km) · 3–5. bölge",
+            "tutar": 690,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici küçük araç · ek km · 1. bölge",
+            "tutar": 95,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici küçük araç · ek km · 2. bölge",
+            "tutar": 80,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici küçük araç · ek km · 3–5. bölge",
+            "tutar": 65,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici büyük araç · kalkış (0–1 km) · 1. bölge",
+            "tutar": 1060,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici büyük araç · kalkış (0–1 km) · 2. bölge",
+            "tutar": 955,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici büyük araç · kalkış (0–1 km) · 3–5. bölge",
+            "tutar": 915,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici büyük araç · ek km · 1. bölge",
+            "tutar": 160,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici büyük araç · ek km · 2. bölge",
+            "tutar": 130,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çekici büyük araç · ek km · 3–5. bölge",
+            "tutar": 95,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye pikap / kamyonet / panelvan · kalkış · 1. bölge",
+            "tutar": 1060,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye pikap / kamyonet / panelvan · kalkış · 2. bölge",
+            "tutar": 955,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye pikap / kamyonet / panelvan · kalkış · 3–5. bölge",
+            "tutar": 915,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye pikap / kamyonet / panelvan · ek km · 1. bölge",
+            "tutar": 130,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye pikap / kamyonet / panelvan · ek km · 2. bölge",
+            "tutar": 95,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye pikap / kamyonet / panelvan · ek km · 3–5. bölge",
+            "tutar": 80,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye kamyon / tır · kalkış · 1. bölge",
+            "tutar": 1300,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye kamyon / tır · kalkış · 2. bölge",
+            "tutar": 1210,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye kamyon / tır · kalkış · 3–5. bölge",
+            "tutar": 1060,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye kamyon / tır · ek km · 1. bölge",
+            "tutar": 160,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye kamyon / tır · ek km · 2. bölge",
+            "tutar": 130,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nakliye kamyon / tır · ek km · 3–5. bölge",
+            "tutar": 95,
+            "birim": "TL"
+          },
+          {
+            "ad": "Hamaliye · günlük · 1. bölge",
+            "tutar": 1910,
+            "birim": "TL"
+          },
+          {
+            "ad": "Hamaliye · günlük · 2. bölge",
+            "tutar": 1600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Hamaliye · günlük · 3–5. bölge",
+            "tutar": 1600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Diğer mahcuz taşınır · 2 m³’e kadar muhammen bedel oranı",
+            "tutar": 1,
+            "birim": "‰"
+          },
+          {
+            "ad": "Diğer mahcuz taşınır · 2 m³ ve üstü muhammen bedel oranı",
+            "tutar": 2,
+            "birim": "‰"
+          },
+          {
+            "ad": "Hacizli olmayan taşınır · m³ fiyatı",
+            "tutar": 15,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çilingir · Ev / işyeri / eşya kilidi · alt sınır",
+            "tutar": 800,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çilingir · Ev / işyeri / eşya kilidi · üst sınır",
+            "tutar": 1600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çilingir · Otomobil kapısı · alt sınır",
+            "tutar": 1270,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çilingir · Otomobil kapısı · üst sınır",
+            "tutar": 4770,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çilingir · Çelik kasa · alt sınır",
+            "tutar": 1440,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çilingir · Çelik kasa · üst sınır",
+            "tutar": 4770,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Ek-1 cetveli. Lisanslı depo faaliyete geçinceye kadar muhafaza ücretinin %80’i uygulanır; diğer hizmet ücretleri bu kapsama uygulanmaz. Altı aydan sonraki süre yarım ücretlidir. Muhafazanın sona erdiği gün sayılmaz. Çekici/nakliye en çok 50 km. Muhammen bedel üst sınırı, asgari avans ve özel durumlar için tebliğ m.3–5 esas alınır.",
+        "ekKaynak": {
+          "ad": "EK-1 · Muhafaza ve diğer hizmet ücretleri (PDF)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-3-1.pdf"
+        }
       }
     ],
     "arac": null
@@ -10622,7 +10925,7 @@
       },
       {
         "baslangic": "2026-01-01",
-        "bitis": null,
+        "bitis": "2026-12-31",
         "kaynak": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251220-7.htm",
         "kalemler": [
           {
@@ -10657,6 +10960,44 @@
           }
         ],
         "notu": ""
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": null,
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-4.htm",
+        "kalemler": [
+          {
+            "ad": "Taşınmaz mallar",
+            "tutar": 52000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Otomobil ve diğer yük vasıtaları",
+            "tutar": 36400,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyonet / minibüs / midibüs / arazi taşıtı",
+            "tutar": 39000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Kamyon / otobüs / çekici",
+            "tutar": 45500,
+            "birim": "TL"
+          },
+          {
+            "ad": "İş makinesi / römork / çekici+römork",
+            "tutar": 50700,
+            "birim": "TL"
+          },
+          {
+            "ad": "Taşınır mallar",
+            "tutar": 5200,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Satış talebi tarihindeki tarife esas alınır. Avans yetersiz kalırsa tamamlama için 15 gün verilir."
       }
     ],
     "arac": null

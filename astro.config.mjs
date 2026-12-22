@@ -16,6 +16,12 @@ export default defineConfig({
  // Böylece açık geliştirme sekmesinde XLSX/UDF/Word yüklemesi eski hash ile 504 almaz.
  vite: { cacheDir: fileURLToPath(new URL('./.astro/vite-cache', import.meta.url)), server: { watch: { ignored: ['**/.claude/**', '**/.git/**', '**/dist/**', '**/test-results/**', '**/playwright-report/**'] } }, optimizeDeps: { include: ['xlsx','fflate','docx','@mlc-ai/web-llm','@bwip-js/browser','pdfmake/build/pdfmake','html2canvas-pro'] }, plugins: [paylasimPlugin()] },
  integrations: [{name:'657-maas-arsivi',hooks:{
+  'astro:config:setup': ({command, updateConfig}) => {
+   // Windows'ta farklı bir diske bağlı node_modules yolu rota URL'sine dönüşemez.
+   if (command === 'dev' && process.platform === 'win32') {
+    updateConfig({ image: { endpoint: { entrypoint: './scripts/astro-dev-image.mjs' } } });
+   }
+  },
   'astro:server:setup': ({server}) => devMiddlewareKur(server),
   'astro:build:done':async({dir})=>{await archiveSalaryBuild(dir);await hataSayfalariniHazirla(dir);
   // Sayfaya özel paylaşım görselleri (yol haritası P2-3); yalnız dist/og/ altında üretilir.
