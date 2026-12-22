@@ -217,7 +217,12 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     align-items: center;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
   }
+  .cs-borsa-pencere[data-surukle], .cs-borsa-pencere[data-surukle] * { cursor: grabbing; }
   .cs-borsa-ray {
     display: inline-flex;
     align-items: center;
@@ -225,13 +230,10 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     width: max-content;
     white-space: nowrap;
     padding-inline: 2px 12px;
-    transition: transform 2.2s cubic-bezier(0.37, 0, 0.63, 1);
-    will-change: transform;
   }
   @media (prefers-reduced-motion: reduce) {
     .cs-borsa-pencere { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
     .cs-borsa-pencere::-webkit-scrollbar { display: none; }
-    .cs-borsa-ray { transition: none; }
   }
   .canli-serit__sabit {
     display: inline-flex;
@@ -509,49 +511,73 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     // Borsa / Kripto / NASDAQ / Petrol Ofisi şeridi: adım adım sağa kayıp durur, sona gelince sola kayıp durur
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (pencereEl && rayEl) {
-      let kayOffset = 0;
-      let yon: 1 | -1 = 1;
-      let borsaDurdu = false;
-
-      const borsaKaydir = () => {
-        if (borsaDurdu || document.hidden || motion.matches) return;
-        const maxKay = Math.max(0, Math.ceil(rayEl.scrollWidth - pencereEl.clientWidth));
-        if (maxKay <= 4) {
-          kayOffset = 0;
-          rayEl.style.transform = 'translateX(0px)';
-          return;
-        }
-        const adim = Math.max(180, Math.round(pencereEl.clientWidth * 0.6));
-        if (yon === 1) {
-          if (kayOffset >= maxKay - 2) {
-            yon = -1;
-            kayOffset = Math.max(0, kayOffset - adim);
-          } else {
-            kayOffset = Math.min(maxKay, kayOffset + adim);
-          }
-        } else {
-          if (kayOffset <= 2) {
-            yon = 1;
-            kayOffset = Math.min(maxKay, kayOffset + adim);
-          } else {
-            kayOffset = Math.max(0, kayOffset - adim);
-          }
-        }
-        rayEl.style.transform = `translateX(${-kayOffset}px)`;
+      // Otomatik ve elle kaydırma aynı konumu kullanır, geçiş ortasında sıçramaz.
+      let yon = 1;
+      let zamanlayici = 0;
+      let kare = 0;
+      let tutus: { id: number; x: number; baslangic: number } | null = null;
+      let suruklendi = false;
+      const durdur = () => {
+        clearTimeout(zamanlayici);
+        cancelAnimationFrame(kare);
+      };
+      const planla = (bekle = 6500) => {
+        durdur();
+        if (tutus || motion.matches || document.hidden || pencereEl.querySelector(':focus-visible')) return;
+        zamanlayici = window.setTimeout(() => {
+          const son = pencereEl.scrollWidth - pencereEl.clientWidth;
+          if (son <= 4) return;
+          const bas = pencereEl.scrollLeft;
+          if (bas >= son - 2) yon = -1;
+          else if (bas <= 2) yon = 1;
+          const adim = Math.max(180, Math.round(pencereEl.clientWidth * 0.6));
+          const hedef = Math.max(0, Math.min(son, bas + yon * adim));
+          const ilk = performance.now();
+          const ilerle = (an: number) => {
+            const oran = Math.min(1, Math.max(0, (an - ilk) / 2200));
+            pencereEl.scrollLeft = bas + (hedef - bas) * (1 - Math.cos(Math.PI * oran)) / 2;
+            if (oran < 1) kare = requestAnimationFrame(ilerle);
+            else planla(4300);
+          };
+          kare = requestAnimationFrame(ilerle);
+        }, bekle);
       };
 
-      pencereEl.addEventListener('pointerenter', () => { borsaDurdu = true; });
-      pencereEl.addEventListener('pointerleave', () => { borsaDurdu = false; });
-      pencereEl.addEventListener('focusin', () => { borsaDurdu = true; });
-      pencereEl.addEventListener('focusout', () => { borsaDurdu = false; });
-      window.addEventListener('resize', () => {
-        const maxKay = Math.max(0, Math.ceil(rayEl.scrollWidth - pencereEl.clientWidth));
-        if (kayOffset > maxKay) {
-          kayOffset = maxKay;
-          rayEl.style.transform = `translateX(${-kayOffset}px)`;
-        }
+      pencereEl.addEventListener('dragstart', e => e.preventDefault());
+      pencereEl.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0 || tutus) return;
+        durdur();
+        suruklendi = false;
+        tutus = { id: e.pointerId, x: e.clientX, baslangic: pencereEl.scrollLeft };
+        // Bağlantıya normal tıklamayı korumak için ilk hedefi yakala.
+        (e.target as Element).setPointerCapture(e.pointerId);
       });
-      window.setInterval(borsaKaydir, 6500);
+      pencereEl.addEventListener('pointermove', e => {
+        if (tutus?.id !== e.pointerId) return;
+        const fark = tutus.x - e.clientX;
+        if (!suruklendi && Math.abs(fark) < 4) return;
+        suruklendi = true;
+        pencereEl.dataset.surukle = '';
+        pencereEl.scrollLeft = tutus.baslangic + fark;
+      });
+      const birak = (e: PointerEvent) => {
+        if (tutus?.id !== e.pointerId) return;
+        tutus = null;
+        delete pencereEl.dataset.surukle;
+        planla(250);
+      };
+      pencereEl.addEventListener('pointerup', birak);
+      pencereEl.addEventListener('pointercancel', birak);
+      pencereEl.addEventListener('lostpointercapture', birak);
+      pencereEl.addEventListener('click', e => {
+        if (suruklendi && e.detail) e.preventDefault();
+      }, true);
+      pencereEl.addEventListener('focusin', durdur);
+      pencereEl.addEventListener('focusout', () => planla());
+      document.addEventListener('visibilitychange', () => planla());
+      motion.addEventListener('change', () => planla());
+      window.addEventListener('resize', () => planla());
+      planla();
     }
 
     // Son 10 deprem kendi arasında 4 sn arayla döner
