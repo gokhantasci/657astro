@@ -1,0 +1,48 @@
+{
+  "aciklama": "Asgari ücret dönemleri tekil kaynağı. Yeni bir yıl veya ara zam satırı eklendiğinde scripts/asgari-ucret-haberi.mjs ve .github/workflows/yayin.yml otomatik olarak değişen 21 ücret/ödeme kalemini hesaplayıp haberini oluşturur veya günceller.",
+  "oranlar": {
+    "isciPrimOrani": 15,
+    "damgaVergisiOrani": 0.00759,
+    "issizlikAltOran": 0.4,
+    "issizlikUstOran": 0.8,
+    "gssOran": 0.06,
+    "istegeBagliOran": 0.33,
+    "bagkurOran": 0.3575,
+    "besOran": 0.03,
+    "evHizmetiOnFazlaOran": 0.3875,
+    "evHizmetiOnAzOran": 0.02,
+    "dogumBorclanmaOran": 0.32,
+    "digerBorclanmaOran": 0.45,
+    "primeEsasTavanKati": 9,
+    "stajyerNetOran": 0.3
+  },
+  "donemler": [
+    {
+      "id": "2026-01-01",
+      "yil": 2026,
+      "etiket": "2026",
+      "tur": "yillik",
+      "yururluk": "2026-01-01",
+      "brut": 33030,
+      "net": 28075.5,
+      "isciPrimOrani": 15,
+      "durum": "kesin",
+      "duyuruTarihi": "2025-12-23",
+      "kaynakNotu": "2026 yılı resmî asgari ücreti (brüt 33.030,00 TL, net 28.075,50 TL)."
+    },
+    {
+      "id": "2027-01-01",
+      "yil": 2027,
+      "etiket": "2027",
+      "tur": "yillik",
+      "yururluk": "2027-01-01",
+      "brut": 42965.88,
+      "net": 36521,
+      "isciPrimOrani": 15,
+      "durum": "hesaplanan",
+      "duyuruTarihi": "2026-12-22",
+      "haberSlug": "2027-asgari-ucret-aciklandi",
+      "kaynakNotu": "Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan açıklaması (22.12.2026): 1 Ocak 2027 itibarıyla net asgari ücret 36.521,00 TL olarak belirlendi. Brüt tutar %15 işçi primi (%14 SGK + %1 işsizlik) üzerinden hesaplanmış olup Resmî Gazete kararı yayımlandığında kesinleştirilecektir."
+    }
+  ]
+}
