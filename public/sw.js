@@ -115,13 +115,36 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { title: '657.com.tr Duyuru', body: event.data ? event.data.text() : '' };
+  }
+  const title = String(payload.title || '657.com.tr Duyuru').slice(0, 100);
+  const url = String(payload.url || 'https://657.com.tr/#kurum-duyurulari');
+  const options = {
+    body: String(payload.body || 'Yeni bir kamu duyurusu yayımlandı.').slice(0, 220),
+    icon: payload.icon || '/favicon.svg',
+    badge: payload.badge || '/favicon.svg',
+    tag: payload.tag || '657-duyuru',
+    renotify: false,
+    data: { url },
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/kesinlesme/#hatirlatmalar';
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/#kurum-duyurulari';
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsArr) => {
       for (const client of clientsArr) {
         if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          if ('navigate' in client) {
+            return client.navigate(targetUrl).then((c) => (c || client).focus()).catch(() => client.focus());
+          }
           return client.focus();
         }
       }

@@ -15,6 +15,7 @@ Environment=VERI_STATUS_FILE=/var/lib/657-veri-merkezi/_durum.json
 Environment=VERI_X_FEED_FILE=/var/www/657-x-feed/657-x-feed.json
 Environment=VERI_ONERI_BASE=http://127.0.0.1:4326
 Environment=VERI_UDF_BASE=http://127.0.0.1:4349
+Environment=VERI_PUSH_DIR=/var/lib/657-veri-merkezi-push
 ExecStart=/usr/local/bin/node /opt/657-veri-merkezi/services/veri-merkezi/server.mjs
 Restart=on-failure
 RestartSec=5
@@ -34,6 +35,7 @@ ProtectKernelModules=true
 ProtectControlGroups=true
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 ReadOnlyPaths=/opt/657-veri-merkezi /var/www/657-x-feed /var/lib/657-veri-merkezi
+ReadWritePaths=/var/lib/657-veri-merkezi-push
 
 [Install]
 WantedBy=multi-user.target

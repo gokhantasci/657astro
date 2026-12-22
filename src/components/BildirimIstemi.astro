@@ -1,0 +1,324 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="bildirim-dialog" class="bildirim-dlg" closedby="any" aria-labelledby="bildirim-baslik">
+  <form method="dialog" class="bildirim-dlg__form">
+    <div class="bildirim-dlg__ust">
+      <div class="bildirim-dlg__rozet" aria-hidden="true">
+        <Icon name="bell" size={20} />
+      </div>
+      <div class="bildirim-dlg__baslik-kutu">
+        <h1 id="bildirim-baslik">Son Dakika Gelişmelerinden Anında Haberdar Olun!</h1>
+        <p class="bildirim-dlg__alt">Bildirimleri dilediğiniz an ayarlardan kapatabilirsiniz.</p>
+      </div>
+      <button class="bildirim-dlg__kapat" type="submit" value="kapat" aria-label="Bildirim penceresini kapat">
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+
+    <div class="bildirim-dlg__govde">
+      <p class="bildirim-dlg__giris">
+        Önemli yargı duyuruları, KPSS, maaş katsayıları ve personel alımlarını kaçırmamak için anlık bildirimleri aktif edin.
+      </p>
+
+      <ul class="bildirim-dlg__liste">
+        <li>
+          <span class="bildirim-dlg__ikon" aria-hidden="true"><Icon name="zap" size={18} /></span>
+          <div>
+            <strong>Son Dakika &amp; Flaş Gelişmeler</strong>
+            <span>Önemli adalet duyuruları ve sıcak gelişmeler anında ekranınızda</span>
+          </div>
+        </li>
+        <li>
+          <span class="bildirim-dlg__ikon" aria-hidden="true"><Icon name="scale" size={18} /></span>
+          <div>
+            <strong>İlgi Alanlarınıza Özel Haberler</strong>
+            <span>KPSS, Maaş, Personel Alımları ve UYAP başlıkları</span>
+          </div>
+        </li>
+        <li>
+          <span class="bildirim-dlg__ikon" aria-hidden="true"><Icon name="shield" size={18} /></span>
+          <div>
+            <strong>Gürültüsüz &amp; Özet Akış</strong>
+            <span>Tıklama tuzağı ve spam olmadan sadece kritik bültenler.</span>
+          </div>
+        </li>
+      </ul>
+
+      <fieldset class="bildirim-dlg__konular">
+        <legend>Almak istediğiniz bildirim konuları</legend>
+        <div class="bildirim-dlg__konu-izgara">
+          <label><input type="checkbox" name="konu" value="sondakika" checked /> Son Dakika</label>
+          <label><input type="checkbox" name="konu" value="kpss" checked /> KPSS &amp; Sınav</label>
+          <label><input type="checkbox" name="konu" value="maas" checked /> Maaş &amp; Zam</label>
+          <label><input type="checkbox" name="konu" value="personel" checked /> Personel Alımı</label>
+          <label><input type="checkbox" name="konu" value="uyap" checked /> UYAP &amp; Mevzuat</label>
+        </div>
+      </fieldset>
+
+      <p class="bildirim-dlg__ipucu" data-bildirim-durum aria-live="polite">
+        Tarayıcınızın onay penceresinde 'İzin Ver'e tıklamanız istenebilir.
+      </p>
+    </div>
+
+    <div class="bildirim-dlg__alt-cubuk">
+      <button class="btn btn--quiet bildirim-dlg__ikincil" type="submit" value="ertele">
+        <Icon name="close" size={16} />
+        <span data-bildirim-ikincil-metin>Şimdilik Değil</span>
+      </button>
+      <button class="btn bildirim-dlg__birincil" type="button" data-bildirim-onayla autofocus>
+        <Icon name="bell" size={16} />
+        <span data-bildirim-ana-metin>Son Dakika Bildirimlerini Aç</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .bildirim-dlg {
+    width: min(460px, calc(100vw - 24px));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-rule);
+    border-radius: 14px;
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    box-shadow: 0 24px 64px color-mix(in srgb, #000 42%, transparent);
+    overflow: hidden;
+  }
+
+  .bildirim-dlg:modal {
+    overscroll-behavior: contain;
+  }
+
+  .bildirim-dlg::backdrop {
+    background: color-mix(in srgb, #05080f 62%, transparent);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .bildirim-dlg__form {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .bildirim-dlg__ust {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 14px;
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .bildirim-dlg__rozet {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+    flex-shrink: 0;
+  }
+
+  .bildirim-dlg__baslik-kutu h1 {
+    margin: 0;
+    font: 700 1.2rem/1.25 var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+  }
+
+  .bildirim-dlg__alt {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  .bildirim-dlg__kapat {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+
+  .bildirim-dlg__kapat:hover {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+
+  .bildirim-dlg__kapat:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .bildirim-dlg__govde {
+    padding: 18px 20px 14px;
+  }
+
+  .bildirim-dlg__giris {
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+
+  .bildirim-dlg__liste {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .bildirim-dlg__liste li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .bildirim-dlg__ikon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  .bildirim-dlg__liste strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .bildirim-dlg__liste li > div > span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.83rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  .bildirim-dlg__konular {
+    margin: 0 0 12px;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--color-paper-3) 65%, transparent);
+  }
+
+  .bildirim-dlg__konular legend {
+    padding: 0 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .bildirim-dlg__konu-izgara {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 4px;
+  }
+
+  .bildirim-dlg__konu-izgara label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.83rem;
+    color: var(--color-ink-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .bildirim-dlg__konu-izgara input[type='checkbox'] {
+    accent-color: var(--color-accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  .bildirim-dlg__ipucu {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  .bildirim-dlg__ipucu[data-durum='hata'] {
+    color: var(--color-error);
+  }
+
+  .bildirim-dlg__ipucu[data-durum='ok'] {
+    color: var(--color-success);
+    font-weight: 500;
+  }
+
+  .bildirim-dlg__alt-cubuk {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-paper-3) 50%, var(--color-paper-2));
+  }
+
+  .bildirim-dlg__ikincil,
+  .bildirim-dlg__birincil {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+    border-radius: 9px;
+  }
+
+  @media (max-width: 480px) {
+    .bildirim-dlg__alt-cubuk {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .bildirim-dlg__ikincil,
+    .bildirim-dlg__birincil {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+</style>
+
+<style is:global>
+  .bildirim-btn {
+    position: relative;
+  }
+  .bildirim-btn__nokta {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-success);
+    box-shadow: 0 0 0 2px var(--color-banner);
+    opacity: 0;
+    transition: opacity var(--dur-micro) var(--ease-out);
+  }
+  .bildirim-btn[data-bildirim-durum='acik'] .bildirim-btn__nokta {
+    opacity: 1;
+  }
+</style>

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { dispatchNewNewsPushes } from './push.mjs';
 
 const APP_DIR = path.resolve(process.env.VERI_APP_DIR || '/opt/657-veri-merkezi');
 const DATA_DIR = path.resolve(process.env.VERI_DATA_DIR || '/var/lib/657-veri-merkezi/data');
@@ -192,6 +193,17 @@ try {
     await writeAtomic(path.join(DATA_DIR, name), buf);
   }
 
+  let pushInfo = '';
+  if (job === 'haberler') {
+    try {
+      const nextAkis = JSON.parse(staged.find((x) => x.name === 'haber-akisi.json').buf.toString('utf8'));
+      const pRes = await dispatchNewNewsPushes(prevMap.get('haber-akisi.json'), nextAkis);
+      pushInfo = ` push=${pRes.gonderilen}/${pRes.yeniDuyuru}${pRes.seeded ? '(seed)' : ''}`;
+    } catch (pe) {
+      pushInfo = ` pushErr=${String(pe?.message || pe).slice(0, 80)}`;
+    }
+  }
+
   const durationMs = Date.now() - started;
   await updateStatus({
     status: 'ok',
@@ -200,7 +212,7 @@ try {
     items,
     error: null,
   });
-  console.log(`[veri-merkezi:${job}] OK (${durationMs} ms, items=${items}) ${out.trim().split('\n').pop() || ''}`);
+  console.log(`[veri-merkezi:${job}] OK (${durationMs} ms, items=${items}${pushInfo}) ${out.trim().split('\n').pop() || ''}`);
 } catch (err) {
   const durationMs = Date.now() - started;
   await updateStatus({

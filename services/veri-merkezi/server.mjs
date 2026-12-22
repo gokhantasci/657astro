@@ -4,6 +4,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { getPushPublicStatus, upsertSubscription, removeSubscription } from './push.mjs';
 
 const gzip = promisify(zlib.gzip);
 
@@ -105,7 +106,7 @@ function sendJson(req, res, status, raw, gz, maxAge = 60, extraHeaders = {}) {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': maxAge > 0 ? `public, max-age=${maxAge}, stale-while-revalidate=${maxAge * 2}` : 'no-store',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, HEAD, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'X-Content-Type-Options': 'nosniff',
     'X-Robots-Tag': 'noindex, nofollow',
@@ -367,26 +368,73 @@ const FILE_ROUTES = {
   '/namaz.json': { file: 'namaz-vakitleri.json', maxAge: 1800 },
 };
 
+async function readJsonBody(req, maxBytes = 4096) {
+  let total = 0;
+  const chunks = [];
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) throw Object.assign(new Error('İstek gövdesi çok büyük.'), { status: 413 });
+    chunks.push(chunk);
+  }
+  const text = Buffer.concat(chunks).toString('utf8').trim();
+  if (!text) return {};
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw Object.assign(new Error('Geçersiz JSON gövdesi.'), { status: 400 });
+  }
+}
+
 async function handleRequest(req, res) {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, HEAD, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
       'Cache-Control': 'public, max-age=86400',
     });
     res.end();
     return;
   }
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    sendJsonObj(req, res, 405, { error: 'Yalnız GET/HEAD desteklenir.' });
-    return;
-  }
 
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
 
+  if (req.method === 'POST') {
+    try {
+      if (p === '/push/abone') {
+        const body = await readJsonBody(req);
+        const result = await upsertSubscription(body);
+        sendJsonObj(req, res, result.yeni ? 201 : 200, { ok: true, ...result }, 0);
+        return;
+      }
+      if (p === '/push/cik') {
+        const body = await readJsonBody(req);
+        const result = await removeSubscription(body?.endpoint);
+        sendJsonObj(req, res, 200, { ok: true, ...result }, 0);
+        return;
+      }
+      sendJsonObj(req, res, 404, { error: 'Bulunamadı.' }, 0);
+      return;
+    } catch (err) {
+      const code = Number(err?.status) || 400;
+      sendJsonObj(req, res, code, { ok: false, error: err?.message || 'İşlem başarısız.' }, 0);
+      return;
+    }
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    sendJsonObj(req, res, 405, { error: 'Yalnız GET/POST/HEAD desteklenir.' });
+    return;
+  }
+
   try {
+    if (p === '/push/public-key' || p === '/push/durum') {
+      const st = await getPushPublicStatus();
+      sendJsonObj(req, res, 200, st, p === '/push/public-key' ? 300 : 0);
+      return;
+    }
+
     if (p === '/health' || p === '/saglik') {
       const h = await buildHealth();
       sendJsonObj(req, res, 200, h, 0);

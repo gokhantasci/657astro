@@ -13,6 +13,7 @@ Environment=VERI_APP_DIR=/opt/657-veri-merkezi
 Environment=VERI_DATA_DIR=/var/lib/657-veri-merkezi/data
 Environment=VERI_STATUS_FILE=/var/lib/657-veri-merkezi/_durum.json
 Environment=VERI_WORK_ROOT=/tmp/657-veri-work
+Environment=VERI_PUSH_DIR=/var/lib/657-veri-merkezi-push
 Environment=X_HABER_FEED_URL=http://127.0.0.1:4351/x-feed.json
 ExecStart=/usr/local/bin/node /opt/657-veri-merkezi/services/veri-merkezi/collector.mjs --job=%i
 TimeoutStartSec=660
@@ -28,4 +29,4 @@ ProtectHome=true
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectControlGroups=true
-ReadWritePaths=/var/lib/657-veri-merkezi
+ReadWritePaths=/var/lib/657-veri-merkezi /var/lib/657-veri-merkezi-push
