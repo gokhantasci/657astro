@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Paylas from './Paylas.astro';
 import { ekHesapBul } from '../lib/ek-hesaplar/index';
 
 interface Props {
@@ -29,6 +30,9 @@ try {
         <div class="dir__head">
           <h1>{tanim.baslik}</h1>
           <p>{tanim.aciklama}</p>
+        </div>
+        <div class="portal-sayfa-basligi__eylem">
+          <Paylas baslik={tanim.baslik} yol={tanim.yol} ozet={tanim.aciklama} />
         </div>
       </div>
     </div>

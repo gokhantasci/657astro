@@ -1,5 +1,6 @@
 ---
 import MaasMenu from '../../components/MaasMenu.astro';
+import Paylas from '../../components/Paylas.astro';
 import {donemAylari} from '../../lib/maas-donemi';
 import Layout from '../../layouts/Layout.astro';
 import Alan from '../../components/MaasAlan.astro';
@@ -61,7 +62,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
 <Layout title="Memur maaş hesaplama ve 14 günlük fark | 657.com.tr" description={description} path={path} jsonLd={jsonLd}>
  <header class="portal-sayfa-basligi"><div class="container">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/?alan=maas">Maaş ve yolluk</a></nav>
-  <div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Memur maaş hesaplama</h1><p>Kadro ve aile bilgilerinizi seçin; aylığınız ve kesinti dökümünüz birlikte hesaplansın.</p></div><div class="portal-sayfa-basligi__eylem"><span class="chip">Katsayı dönemi {donemAraligi(donem)}</span><button class="btn btn--quiet" type="button" data-m-sifirla>Sıfırla</button></div></div>
+  <div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Memur maaş hesaplama</h1><p>Kadro ve aile bilgilerinizi seçin; aylığınız ve kesinti dökümünüz birlikte hesaplansın.</p></div><div class="portal-sayfa-basligi__eylem"><span class="chip">Katsayı dönemi {donemAraligi(donem)}</span><Paylas baslik="Memur maaş hesaplama" yol={path} ozet={description}/><button class="btn btn--quiet" type="button" data-m-sifirla>Sıfırla</button></div></div>
  </div></header>
  <div class="container page" data-maas>
   <div class="arac">

@@ -3,6 +3,7 @@ import {okunmaLd} from '../lib/okunma';
 import {tahminiOkumaSuresi} from '../lib/okuma-suresi';
 import Okunma from './Okunma.astro';
 import Icon from './Icon.astro';
+import Paylas from './Paylas.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
@@ -131,7 +132,7 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
      <p class="article__ozet">{d.description}</p>
      {dilekce && <DilekceBelgesi sablon={dilekce} gorunum="eylemler"/>}
      <p class="article__yayin">Yayıncı: <a href="/gokhan-tasci-profil/">657.com.tr · Gökhan Taşçı</a>{d.updated&&<> · Son içerik güncellemesi: <time datetime={gun(d.updated)}>{tarih(d.updated)}</time></>} · <a href="/icerik-kaynaklari/">Kaynak ve düzeltme ilkeleri</a></p>
-     <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı"><span>Tahmini okuma süresi: {okumaDakika} dk</span><span aria-hidden="true">·</span><Okunma path={path}/></div>
+     <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı" style="align-items:center;flex-wrap:wrap;gap:var(--space-xs) var(--space-sm);"><span>Tahmini okuma süresi: {okumaDakika} dk</span><span aria-hidden="true">·</span><Okunma path={path}/><span style="margin-inline-start:auto;"><Paylas baslik={d.title} yol={path} ozet={d.description}/></span></div>
     </header>
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
     {unvanMaasOzeti && <YaziUnvanMaasOzeti ozet={unvanMaasOzeti}/>}

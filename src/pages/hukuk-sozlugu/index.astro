@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import SozlukArama from '../../components/SozlukArama.astro';
 import CokOkunanlar from '../../components/CokOkunanlar.astro';
+import Paylas from '../../components/Paylas.astro';
 import { ayarlar } from '../../lib/settings';
 import { gun } from '../../lib/bicim';
 import { terimler, sonEklenen, terimHref } from '../../lib/sozluk';
@@ -24,7 +25,7 @@ const jsonLd = [
 ];
 ---
 <Layout title={title} description={description} path="/hukuk-sozlugu/" jsonLd={jsonLd} keywords={sozlukAnahtarlari}>
- <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">Hukuk sözlüğü</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Hukuk sözlüğü</h1><p><span class="num">{adet}</span> hukuk terimi. Terimi yazın ya da harfe göre gezin.</p></div></div></div></header>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">Hukuk sözlüğü</span></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Hukuk sözlüğü</h1><p><span class="num">{adet}</span> hukuk terimi. Terimi yazın ya da harfe göre gezin.</p></div><div class="portal-sayfa-basligi__eylem"><Paylas baslik="Hukuk sözlüğü" yol="/hukuk-sozlugu/" ozet={description}/></div></div></div></header>
  <div class="container page">
   
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Paylas from '../../components/Paylas.astro';
 import { adliKayitlar,adliHref } from '../../lib/adlicevre';
 import { normalize } from '../../lib/normalize';
 import { okunma } from '../../lib/okunma';
@@ -14,7 +15,7 @@ const dizin = adliKayitlar.map(k => {
 const description='Adliyelerin yargı çevresi, ağır ceza merkezi ve bölge adliye mahkemesi bağlantılarını yer adına göre bulun.';
 ---
 <Layout title="Adli çevre ve adliye yargı çevreleri | 657.com.tr" description={description} path="/adlicevre/" keywords={adliAnahtarlari}>
- <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/">Bütün araçlar</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Adli çevre</h1><p>{adliKayitlar.length.toLocaleString('tr-TR')} adliye kaydı. Yer adını yazarak bağlı yargı çevresini bulun.</p></div></div></div></header>
+ <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/">Bütün araçlar</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>Adli çevre</h1><p>{adliKayitlar.length.toLocaleString('tr-TR')} adliye kaydı. Yer adını yazarak bağlı yargı çevresini bulun.</p></div><div class="portal-sayfa-basligi__eylem"><Paylas baslik="Adli çevre ve adliye yargı çevreleri" yol="/adlicevre/" ozet={description}/></div></div></div></header>
  <div class="container page">
   
   <section class="panel" data-solid aria-labelledby="adli-title"><div class="panel__head"><h2 id="adli-title">Adliye dizini</h2><span class="panel__not" data-a-sayac>{dizin.length.toLocaleString('tr-TR')} kayıt</span></div>

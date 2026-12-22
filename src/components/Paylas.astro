@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+import { ayarlar } from '../lib/settings';
+
+interface Props {
+  baslik: string;
+  yol?: string;
+  ozet?: string;
+  etiket?: string;
+  hiza?: 'sag' | 'sol';
+}
+
+const { baslik, yol = '', ozet = '', etiket = 'Paylaş', hiza = 'sag' } = Astro.props;
+const site = ayarlar.site.url;
+const tamUrl = yol ? new URL(yol, site).href : site;
+const paylasMetin = ozet ? `${baslik} — ${ozet}` : baslik;
+const eUrl = encodeURIComponent(tamUrl);
+const eBaslik = encodeURIComponent(baslik);
+const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${baslik} ${tamUrl}`)}`;
+const xUrl = `https://x.com/intent/tweet?text=${eBaslik}&url=${eUrl}`;
+const tgUrl = `https://t.me/share/url?url=${eUrl}&text=${eBaslik}`;
+const liUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${eUrl}`;
+const mailUrl = `mailto:?subject=${eBaslik}&body=${encodeURIComponent(`${paylasMetin}\n\n${tamUrl}`)}`;
+---
+<details class:list={['paylas', { 'paylas--sol': hiza === 'sol' }]} data-paylas data-paylas-baslik={baslik} data-paylas-url={tamUrl} data-paylas-ozet={ozet}>
+  <summary class="btn btn--quiet btn--kucuk paylas__dugme" aria-label={`${baslik} sayfasını paylaş`}>
+    <Icon name="share" size={15} />
+    <span>{etiket}</span>
+  </summary>
+  <div class="paylas__menu" role="menu">
+    <button type="button" class="paylas__oge paylas__cihaz" role="menuitem" data-paylas-cihaz hidden>
+      <Icon name="share" size={15} />
+      <span>Cihazda paylaş…</span>
+    </button>
+    <a class="paylas__oge" role="menuitem" data-paylas-kanal="whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="paylas__oge" role="menuitem" data-paylas-kanal="x" href={xUrl} target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <span>X</span>
+    </a>
+    <a class="paylas__oge" role="menuitem" data-paylas-kanal="telegram" href={tgUrl} target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      <span>Telegram</span>
+    </a>
+    <a class="paylas__oge" role="menuitem" data-paylas-kanal="linkedin" href={liUrl} target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 4a2 2 0 1 0 0 .01"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a class="paylas__oge" role="menuitem" data-paylas-kanal="mail" href={mailUrl}>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      <span>E-posta</span>
+    </a>
+    <button type="button" class="paylas__oge paylas__kopya" role="menuitem" data-paylas-kopyala>
+      <Icon name="link" size={15} />
+      <span data-paylas-kopya-etiket>Bağlantıyı kopyala</span>
+    </button>
+    <span class="sr-only" role="status" aria-live="polite" data-paylas-durum></span>
+  </div>
+</details>
+<style is:global>
+  .paylas { position: relative; display: inline-block; flex: 0 0 auto; }
+  .paylas__dugme { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; list-style: none; font-size: var(--text-sm); cursor: pointer; user-select: none; }
+  .paylas__dugme::-webkit-details-marker { display: none; }
+  .paylas[open] .paylas__dugme { background: var(--color-paper-3); border-color: var(--color-muted); }
+  .paylas__menu {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 6px);
+    z-index: 40;
+    display: grid;
+    gap: 2px;
+    min-width: 12.5rem;
+    max-width: calc(100vw - 24px);
+    padding: 6px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lift);
+  }
+  .paylas--sol .paylas__menu { inset-inline-end: auto; inset-inline-start: 0; }
+  .paylas__oge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-ink);
+    font: 500 var(--text-sm)/1.25 var(--font-body);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .paylas__oge:hover, .paylas__oge:focus-visible { background: var(--color-paper-3); color: var(--color-ink); outline: none; }
+  .paylas__oge svg { flex: 0 0 auto; color: var(--color-ink-2); }
+  .paylas__kopya { border-top: 1px solid var(--color-rule); margin-top: 2px; padding-top: 9px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+  @media (max-width: 540px) {
+    .paylas__menu { inset-inline-end: 0; min-width: 11.5rem; }
+  }
+</style>
+<script>import '../scripts/paylas';</script>

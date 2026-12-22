@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Alan from './MaasAlan.astro';
 import MaasMenu from './MaasMenu.astro';
+import Paylas from './Paylas.astro';
 import ayarlar from '../data/ayarlar.json';
 import tatilVeri from '../data/tatiller.json';
 import { KAMU_HESAPLARI, MAZERET_IZIN_SURELERI, type KamuHesapTanim } from '../lib/kamu-hesaplar';
@@ -167,6 +168,9 @@ const istemciVeri = {
         <div class="dir__head">
           <h1>{tanim.baslik}</h1>
           <p>{tanim.aciklama}</p>
+        </div>
+        <div class="portal-sayfa-basligi__eylem">
+          <Paylas baslik={tanim.baslik} yol={tanim.yol} ozet={tanim.aciklama} />
         </div>
       </div>
     </div>

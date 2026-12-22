@@ -11,6 +11,7 @@ const yilGenelgeleri=(y:number)=>katsayiGecmisi.filter(k=>k.baslangic.startsWith
 import {tl} from '../lib/bicim';
 import MaasTahmini from './MaasTahmini.astro';
 import MaasGecmisi from './MaasGecmisi.astro';
+import Paylas from './Paylas.astro';
 import {varsayilanMaasTahmini as tahmin} from '../lib/maas-tahmini-veri';
 import {tahminKatsayilari,tahminVergiGirdisi} from '../lib/maas-tahmini';
 import {memurMaas} from '../lib/memur-maas';
@@ -59,7 +60,7 @@ const articleLd={'@context':'https://schema.org','@type':'Article',headline:yazi
   <div class="unvan-yerlesim">
    <div class="unvan-ana">
     <article class="panel article" data-solid>
-     <header class="article__head"><h1>{yazi.baslik}</h1><p>{ilk.yayin.etiket}</p></header>
+     <header class="article__head"><h1>{yazi.baslik}</h1><div class="news__meta" style="align-items:center;justify-content:space-between;gap:var(--space-sm);"><p style="margin:0;">{ilk.yayin.etiket}</p><Paylas baslik={yazi.baslik} yol={`/${yazi.slug}/`} ozet={description}/></div></header>
      <div class="prose">
       <nav class="maas-statu-nav" aria-label="İstihdam ve emeklilik seçenekleri">{statuBaglantilari(unvanlar.find(u=>u.id===yazi.unvanId)!.ad).map(b=><a href={b.href} aria-current={b.href===`/${yazi.slug}/`?'page':undefined}>{b.ad}{yazi.yil!==Number(donem.baslangic.slice(0,4))?` · ${donem.baslangic.slice(0,4)}`:''}</a>)}</nav>
       <nav aria-label="Maaş yılı" class="maas-yillar">{digerYillar.map(y=><a href={maasHref(yazi.unvanId,y)} aria-current={y===yazi.yil?'page':undefined}>{y}</a>)}</nav>

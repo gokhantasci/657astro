@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Paylas from './Paylas.astro';
 import {maasYillari,yilKayitlari,maasHref} from '../lib/maas-yazilari';
 import {tl} from '../lib/bicim';
 import {sozlesmeliYazilari,emekliYazilari,statuYili} from '../lib/maas-statu-yayin';
@@ -13,7 +14,7 @@ const path=ana?'/unvan-maaslari/':`/unvan-maaslari/${yil}/`;
  <header class="portal-sayfa-basligi"><div class="container">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/memur-maas-hesaplama/">Maaş hesabı</a></nav>
   <div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>Unvanın sayfasında dönemleri ve hesapta kullanılan profili inceleyebilirsiniz.</p></div>
-   <nav class="unvan-yillar" aria-label="Maaş yılı">{maasYillari.map(y=><a class="btn btn--quiet btn--kucuk" href={`/unvan-maaslari/${y}/`} aria-current={y===yil?'page':undefined}>{y}</a>)}</nav></div>
+   <nav class="unvan-yillar" aria-label="Maaş yılı"><Paylas baslik={title} yol={path}/>{maasYillari.map(y=><a class="btn btn--quiet btn--kucuk" href={`/unvan-maaslari/${y}/`} aria-current={y===yil?'page':undefined}>{y}</a>)}</nav></div>
  </div></header>
  <div class="container page">
   <section class="panel" data-solid><div class="panel__head"><h2>{yil} maaş örnekleri</h2><span class="panel__not">{kayitlar.length} unvan</span></div>

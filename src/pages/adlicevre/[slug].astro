@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Yonlendirme from '../../components/Yonlendirme.astro';
+import Paylas from '../../components/Paylas.astro';
 import { adliKayitlar, adliHref, adliYonlendirmeler, adliyeFaaliyetiBekleniyor, type AdliKayit } from '../../lib/adlicevre';
 import { okunmaLd } from '../../lib/okunma';
 import { idareBilgisi } from '../../lib/idare-yargi';
@@ -62,7 +63,7 @@ const jsonLd = kayit ? [
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/adlicevre/">Adli çevre</a></nav>
   <article class="panel article" data-solid>
-   <header class="article__head"><h1>{kayit.baslik}</h1><div class="news__meta">{s ? <span class="chip">{s.il}</span> : <span class="chip">Arşiv kaydı</span>}</div></header>
+   <header class="article__head"><h1>{kayit.baslik}</h1><div class="news__meta" style="align-items:center;justify-content:space-between;gap:var(--space-sm);">{s ? <span class="chip">{s.il}</span> : <span class="chip">Arşiv kaydı</span>}<Paylas baslik={kayit.baslik} yol={path} ozet={aciklama}/></div></header>
    {olgular.length > 0 && <dl class="olgular adli-olgular">{olgular.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>}
    {idare?.cevreKarari && <div class="prose prose--kisa"><p>{idare.cevreKarari.aciklama} Uygulama tarihi: {gun(idare.cevreKarari.uygulamaTarihi)}. <a href={idare.cevreKarari.kaynak}>{gun(idare.cevreKarari.kararTarihi)} tarihli ve {idare.cevreKarari.karar} sayılı HSK kararı</a>.</p></div>}
    <div class="prose" set:html={kayit.icerik}/>

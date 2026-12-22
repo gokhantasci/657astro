@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Paylas from './Paylas.astro';
 import {sozlesmeliOrnekleri,emekliOrnekleri,statuHesapYolu,statuBaglantilari,statuDonemi,type StatuYazisi} from '../lib/maas-statu-yayin';
 import {parametreler} from '../lib/maas-veri';
 import {tl,donemAraligi,gun} from '../lib/bicim';
@@ -14,7 +15,7 @@ const path=`/${yazi.slug}/`,description=soz?`${yazi.baslik}: öğrenim ve kurum 
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/unvan-maaslari/">Unvan maaşları</a></nav>
   <article class="panel article statu-maas" data-solid>
-   <header class="article__head"><h1>{yazi.baslik}</h1><p class="article__ozet">{description}</p><p>Katsayı dönemi: {donemAraligi(donem)}</p></header>
+   <header class="article__head"><h1>{yazi.baslik}</h1><p class="article__ozet">{description}</p><div class="news__meta" style="align-items:center;justify-content:space-between;gap:var(--space-sm);"><p style="margin:0;">Katsayı dönemi: {donemAraligi(donem)}</p><Paylas baslik={yazi.baslik} yol={path} ozet={description}/></div></header>
    <div class="prose">
     <nav class="maas-statu-nav" aria-label="İstihdam ve emeklilik seçenekleri">{statuBaglantilari(yazi.ad,yazi.yil).map(b=><a href={b.href} aria-current={b.href===path?'page':undefined}>{b.ad}</a>)}</nav>
     {soz?<>
