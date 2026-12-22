@@ -12,6 +12,30 @@ from app import create_app, github_publish
 
 
 class OneriTest(unittest.TestCase):
+    def test_tum_arac_sayaclari_tekil_ve_tekrar(self):
+        registry = json.loads(Path(__file__).with_name('arac-sayaclari.json').read_text(encoding='utf8'))
+        keys = [item['anahtar'] for item in registry]
+        endpoint = '/api/hesaplama'
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertIn('kurban-bayrami-tatili', keys)
+        initial = self.client.get(endpoint).get_json()
+        self.assertEqual(set(initial['sayaclar']), set(keys))
+        for index, key in enumerate(keys):
+            with self.subTest(tur=key):
+                body = {'tur':key, 'istekId':str(uuid.uuid4())}
+                for _ in range(2):
+                    r = self.client.post(endpoint, json=body,
+                        headers={'Origin':'http://127.0.0.1:4322'},
+                        environ_overrides={'REMOTE_ADDR':f'192.0.2.{1+index//50}'})
+                    self.assertEqual(r.status_code, 200)
+                    result = r.get_json()
+                    for field in ('bugun','buHafta','buYil','toplam'):
+                        self.assertEqual(result['sayaclar'][key][field], initial['sayaclar'][key][field]+1)
+                    self.assertEqual(result['toplam'], initial['toplam']+index+1)
+        final = self.client.get(endpoint).get_json()
+        for key in keys:
+            self.assertEqual(final['sayaclar'][key]['toplam'], initial['sayaclar'][key]['toplam']+1)
+
     def test_son_24_saat_sinir_ve_kimlik(self):
         import sqlite3
         import time

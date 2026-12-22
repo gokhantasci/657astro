@@ -1,3 +1,5 @@
+import { aracKullanildi } from './hesaplama-sayaci';
+import { yerindeListe } from './arama-konumu';
 import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { SIRALAMA_SURESI, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
@@ -203,6 +205,7 @@ if (root) {
   const elMetin = root.querySelector<HTMLSelectElement>('[data-op-metin]')!;
   const elMetinAra = root.querySelector<HTMLInputElement>('[data-op-metin-ara]');
   const elMetinListe = root.querySelector<HTMLUListElement>('[data-op-metin-liste]');
+  const listeyiAyarla = elMetinAra && elMetinListe ? yerindeListe(elMetinAra, elMetinListe) : null;
   const elOncekiMetin = root.querySelector<HTMLButtonElement>('[data-op-onceki-metin]');
   const elSonrakiMetin = root.querySelector<HTMLButtonElement>('[data-op-sonraki-metin]');
   const elRastgele = root.querySelector<HTMLButtonElement>('[data-op-rastgele]')!;
@@ -1598,6 +1601,7 @@ if (root) {
       });
     }
     elMetinListe.hidden = false;
+    listeyiAyarla?.();
     elMetinAra?.setAttribute('aria-expanded', 'true');
   }
 
@@ -2254,6 +2258,7 @@ if (root) {
 
     canliMetrikleriGuncelle();
     gecmisKaydet(sonuc, ritim.tutarlilik, ritim.patlamaDks);
+    if (sonuc.toplamYazilan > 0) void aracKullanildi('on-parmak');
     zayifTuslariKaydet(sonuc.zayifTuslar);
     const oncekiKelimeDepo = hataliKelimeDepoOku(localStorage);
     const guncelKelimeSonuc = hataliKelimeGuncelle(oncekiKelimeDepo, sonuc.detay);

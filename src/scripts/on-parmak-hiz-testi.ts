@@ -1,3 +1,4 @@
+import { aracKullanildi } from './hesaplama-sayaci';
 import { EN_SIK_TURKCE_KELIMELER, TURKCE_ALINTILAR } from '../lib/klavye-calisma-modlari';
 import { KELIME_GRUPLARI, grupAkisi, kelimeGrubu, yanlisKelimeSayisi } from '../lib/klavye-kelime-gruplari';
 import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
@@ -826,6 +827,7 @@ if (root) {
     run.active = false;
     const m = metrics();
     const yazilanKelime = m.typedText.split(/\s+/).filter(Boolean).length;
+    if (yazilanKelime > 0) void aracKullanildi('on-parmak-hiz-testi');
     // Kelime akışı stilinde her kelime boşlukla onaylanır; onaylananlar kendi sonucuyla sayılır.
     const yanlisKelime = m.acc === null ? null : run.wordsState
       ? run.wordsState.statuses.filter((dogru) => !dogru).length + (run.typed && !(run.wordsState.words[run.wordsState.idx] || '').startsWith(run.typed) ? 1 : 0)

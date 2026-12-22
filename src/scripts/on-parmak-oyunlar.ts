@@ -1,3 +1,4 @@
+import { aracKullanildi } from './hesaplama-sayaci';
 import { SEVIYE_SAYISI, SEVIYE_SURE_SN, seviyeHedefi } from '../lib/klavye-kelime-gruplari';
 import { EN_SIK_TURKCE_KELIMELER } from '../lib/klavye-calisma-modlari';
 import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, PARMAK_ADLARI, type KlavyeDuzeni } from '../lib/klavye-analiz';
@@ -207,6 +208,7 @@ if (root) {
   }
 
   function oyunuBitir(baslik = 'Oyun Tamamlandı!') {
+    if (calisiyor && dogruAdet + yanlisAdet > 0) void aracKullanildi('on-parmak-oyunlar');
     calisiyor = false;
     donguyuDurdur();
     elGiris.disabled = true;

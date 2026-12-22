@@ -1,3 +1,4 @@
+import { aracKullanildi } from './hesaplama-sayaci';
 import { platformSayacYenile } from './platform-sayac';
 import { gunlukTusSay } from '../lib/onparmak-gunluk';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
@@ -976,6 +977,7 @@ if (root) {
   async function dersBaslangicSayaciKaydet() {
     if (seviyeSayildi) return;
     seviyeSayildi = true;
+    void aracKullanildi('on-parmak-dersler');
     const mid = dersMetinKimligi();
     const istekId = yeniIstekId();
     const kayitlar = yerelSayacOku();

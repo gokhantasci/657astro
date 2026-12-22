@@ -1,3 +1,4 @@
+import { listeyiKonumla } from './arama-konumu';
 import { normalize } from '../lib/normalize';
 
 // Aranabilir seçim kutusu (select2 benzeri). Yerel <select> formda kalır ve değeri taşır; görünmez olur.
@@ -114,18 +115,7 @@ function kur(select: HTMLSelectElement) {
   // Liste panellerin overflow sınırına takılmasın diye ekrana göre (fixed) konumlanır; altta yer yoksa yukarı açılır.
   const konumla = () => {
     if (liste.hidden) return;
-    const r = giris.getBoundingClientRect();
-    const en = Math.min(innerWidth - 16, Math.max(r.width, Number(select.dataset.secimEn) || 224));
-    // Sabit çerez şeridi alttaki seçeneklerin tıklanmasını engellemesin.
-    const cerez = document.querySelector<HTMLElement>('[data-cerez]')?.getBoundingClientRect();
-    const gorunenAlt=visualViewport?visualViewport.height+visualViewport.offsetTop:innerHeight;
-    const altSinir = cerez && cerez.height > 0 && cerez.top > 0 ? Math.min(gorunenAlt, cerez.top) : gorunenAlt;
-    const alt = altSinir - r.bottom, yukari = alt < 220 && r.top > alt;
-    liste.style.left = `${Math.max(8, Math.min(r.left, innerWidth - en - 8))}px`;
-    liste.style.width = `${en}px`;
-    liste.style.maxHeight = `${Math.max(44, Math.min(320, (yukari ? r.top : alt) - 16))}px`;
-    liste.style.top = yukari ? '' : `${r.bottom + 4}px`;
-    liste.style.bottom = yukari ? `${innerHeight - r.top + 4}px` : '';
+    listeyiKonumla(giris, liste, Number(select.dataset.secimEn) || 224);
   };
   addEventListener('scroll', konumla, { passive: true, capture: true, signal: iptal.signal });
   addEventListener('resize', konumla, { passive: true, signal: iptal.signal });
