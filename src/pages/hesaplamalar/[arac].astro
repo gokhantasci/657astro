@@ -1,5 +1,6 @@
 ---
 import KatalogHesabi from '../../components/KatalogHesabi.astro';
+import IssizlikOdenegiAraci from '../../components/IssizlikOdenegiAraci.astro';
 import { katalogHesaplari } from '../../lib/katalog-hesaplar';
 import BilgisayarAraci from '../../components/BilgisayarAraci.astro';
 import DigerArac from '../../components/DigerArac.astro';
@@ -17,7 +18,9 @@ const path = gunlukAracYolu(arac.id);
     <nav class="crumbs" aria-label="Konum"><a href="/hesaplamalar/">Günlük hesaplamalar</a><span aria-hidden="true">/</span><span aria-current="page">{arac.baslik}</span></nav>
     <div class="dir__head"><h1>{arac.baslik}</h1><p>{arac.aciklama}</p></div>
   </div></header>
-  {'hesapla' in arac ? (
+  {arac.id === 'issizlik-odenegi' ? (
+    <IssizlikOdenegiAraci />
+  ) : 'hesapla' in arac ? (
     <KatalogHesabi arac={arac} />
   ) : arac.id === 'kelime-sayaci' || arac.id === 'kus-dili' || arac.id === 'osmanlica' ? (
     <DilAraci id={arac.id} />

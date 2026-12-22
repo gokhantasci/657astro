@@ -1,0 +1,249 @@
+---
+import vergi from '../data/vergi-arsivleri/2026.json';
+import asgari2027 from '../data/asgari-ucret-2027.json';
+
+const yuvarla = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+const hesaplaOrnek = (asgariBrut: number, aylikKazanc: number) => {
+  const brut = yuvarla(Math.min(aylikKazanc * 0.4, asgariBrut * 0.8));
+  const damga = yuvarla((brut * vergi.damgaOrani) / 1000);
+  return { brut, damga, net: yuvarla(brut - damga) };
+};
+
+const ornekler = [
+  ['2026 en düşük (asgari ücret)', vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut)],
+  ['2026 en yüksek (%80 tavan)', vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut * 5)],
+  ['2027* en düşük (hesaplanan asgari)', asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut)],
+  ['2027* en yüksek (%80 tavan)', asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut * 5)],
+] as const;
+
+const hizliKodlar = [
+  ['04', 'İşveren feshi', true],
+  ['05', 'Belirli süre sonu', true],
+  ['03', 'İstifa', false],
+  ['12', 'Askerlik', true],
+  ['15', 'Toplu çıkarma', true],
+  ['17', 'İşyeri kapanışı', true],
+  ['24', 'Sağlık (işçi)', true],
+  ['25', 'Haklı fesih (işçi)', true],
+  ['34', 'Devir / nitelik', true],
+  ['46', '25/II-e', false],
+] as const;
+
+const ilkAyFmt = vergi.asgariBrut.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+<div class="container page is-page" data-issizlik-arac>
+  <div class="is-tabs" role="tablist" aria-label="İşsizlik ödeneği araçları">
+    <button type="button" role="tab" id="tab-tutar" aria-controls="panel-tutar" aria-selected="true">Ne kadar alırım?</button>
+    <button type="button" role="tab" id="tab-kod" aria-controls="panel-kod" aria-selected="false" tabindex="-1">Hak kazanıyor muyum?</button>
+    <button type="button" role="tab" id="tab-sure" aria-controls="panel-sure" aria-selected="false" tabindex="-1">Ne kadar süre alırım?</button>
+  </div>
+
+  <!-- Tab 1: Tutar Hesaplama -->
+  <section id="panel-tutar" role="tabpanel" aria-labelledby="tab-tutar" class="is-grid">
+    <div class="panel" data-solid>
+      <div class="panel__head">
+        <h2>Son 4 aylık brüt kazanç bilgileri</h2>
+      </div>
+      <div class="is-form">
+        <div class="is-row-2">
+          <label>
+            Dönem / asgari ücret tavanı
+            <select id="is-donem">
+              <option value="2026">2026 (brüt {tl(vergi.asgariBrut)})</option>
+              <option value="2027">2027* (hesaplanan brüt {tl(asgari2027.brut)})</option>
+              <option value="ozel">Özel brüt asgari ücret</option>
+            </select>
+          </label>
+          <label data-ozel-asgari hidden>
+            Özel brüt asgari ücret (TL)
+            <input id="is-asgari-ozel" type="text" inputmode="decimal" value={ilkAyFmt} />
+          </label>
+        </div>
+
+        <div class="is-hizli" role="group" aria-label="Hızlı örnekler">
+          <button type="button" class="btn btn--quiet" data-doldur-asgari>Asgari ücretle doldur</button>
+          <button type="button" class="btn btn--quiet" data-doldur-tavan>Tavan örneği</button>
+          <button type="button" class="btn btn--quiet" data-temizle>Temizle</button>
+        </div>
+
+        <div class="is-grid-4">
+          <label>1. Ay brüt (TL)<input id="is-m1" type="text" inputmode="decimal" value={ilkAyFmt} /></label>
+          <label>2. Ay brüt (TL)<input id="is-m2" type="text" inputmode="decimal" value={ilkAyFmt} /></label>
+          <label>3. Ay brüt (TL)<input id="is-m3" type="text" inputmode="decimal" value={ilkAyFmt} /></label>
+          <label>4. Ay brüt (TL)<input id="is-m4" type="text" inputmode="decimal" value={ilkAyFmt} /></label>
+        </div>
+
+        <div class="is-row-2">
+          <label>Son 4 ay prim günü (1–120)<input id="is-gun" type="number" min="1" max="120" step="1" value="120" /></label>
+          <label>Son 3 yıl işsizlik prim günü<input id="is-prim-tutar" type="number" min="0" max="1080" step="1" value="900" /></label>
+        </div>
+
+        <p class="arac__hata" role="alert" data-tutar-hata hidden></p>
+        <p class="is-not">* 2027 net asgari ücret {tl(asgari2027.net)} olarak açıklanmıştır; brüt {tl(asgari2027.brut)} tutarı %15 işçi primi üzerinden hesaplanmış olup Resmî Gazete kararı yayımlandığında güncellenecektir.</p>
+      </div>
+    </div>
+
+    <aside class="panel sonuc" data-solid aria-labelledby="is-sonuc-baslik">
+      <div class="panel__head"><h2 id="is-sonuc-baslik">Hesaplama sonucu</h2></div>
+      <div aria-live="polite">
+        <div class="sonuc__ana">
+          <p class="sonuc__deger num" data-tutar-net>—</p>
+          <p class="is-sonuc-alt" data-tutar-alt>30 günlük net işsizlik ödeneği</p>
+        </div>
+        <dl class="sonuc__satirlar" data-tutar-dokum></dl>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Tab 2: SGK Çıkış Kodu -->
+  <section id="panel-kod" role="tabpanel" aria-labelledby="tab-kod" hidden class="panel" data-solid>
+    <div class="panel__head"><h2>SGK işten çıkış kodu kontrolü</h2></div>
+    <div class="is-form">
+      <label class="is-kod-alan">
+        İşten çıkış kodu (2 haneli)
+        <input id="is-kod" type="text" inputmode="numeric" maxlength="2" placeholder="Örn: 04" value="04" />
+      </label>
+      <div class="is-chips" role="group" aria-label="Sık kullanılan çıkış kodları">
+        {hizliKodlar.map(([kod, ad, evet]) => (
+          <button type="button" class:list={['is-chip', evet ? 'is-chip--evet' : 'is-chip--hayir']} data-kod-sec={kod}>
+            <strong>{kod}</strong> {ad}
+          </button>
+        ))}
+      </div>
+      <div class="is-durum" role="status" aria-live="polite" data-kod-sonuc></div>
+    </div>
+  </section>
+
+  <!-- Tab 3: Süre -->
+  <section id="panel-sure" role="tabpanel" aria-labelledby="tab-sure" hidden class="panel" data-solid>
+    <div class="panel__head"><h2>Prim gününe göre ödenek süresi</h2></div>
+    <div class="is-form">
+      <label class="is-kod-alan">
+        Son 3 yıldaki toplam işsizlik sigortası prim günü
+        <input id="is-sure-prim" type="number" min="0" max="1080" step="1" value="900" />
+      </label>
+      <div class="is-chips" role="group" aria-label="Örnek prim günleri">
+        {['500', '600', '900', '1080'].map((g) => (
+          <button type="button" class="is-chip" data-sure-sec={g}>{Number(g).toLocaleString('tr-TR')} gün</button>
+        ))}
+      </div>
+      <div class="sonuc__ana is-sure-kutu" aria-live="polite">
+        <p class="sonuc__deger" data-sure-sonuc>240 gün (8 ay)</p>
+        <p class="is-sonuc-alt" data-sure-alt></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ödeme Süresini Etkileyen Faktörler (4447 s. Kanun m. 50) -->
+  <section class="panel" data-solid>
+    <div class="panel__head"><h2>Ödeme süresini etkileyen faktörler (4447 s. Kanun m. 50)</h2></div>
+    <div class="is-pad">
+      <p>Ödenek <strong>tutarı</strong> son 4 aylık prime esas kazanca göre belirlenirken, kaç gün ödeme alacağınız iş sözleşmesinin sona ermesinden önceki <strong>son 120 gün</strong> kesintisiz hizmet akdine tabi olma koşuluyla <strong>son 3 yıldaki prim gün sayınıza</strong> göre değişir:</p>
+      <div class="is-tablo-sar">
+        <table class="grid grid--sayi">
+          <thead><tr><th scope="col">Son 3 yıldaki prim günü</th><th scope="col">Ödenek süresi</th><th scope="col">Ay karşılığı</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">600 – 899 gün</th><td class="num"><strong>180 gün</strong></td><td>6 ay</td></tr>
+            <tr><th scope="row">900 – 1.079 gün</th><td class="num"><strong>240 gün</strong></td><td>8 ay</td></tr>
+            <tr><th scope="row">1.080 gün ve üzeri</th><td class="num"><strong>300 gün</strong></td><td>10 ay</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="is-not"><strong>30 günlük başvuru süresi (m. 48/2):</strong> İşten ayrılmayı izleyen 30 gün içinde İŞKUR şubelerinden veya e-Devlet üzerinden başvuru yapılmalıdır. Mücbir sebep olmadan gecikilen süre, toplam hak sahipliği süresinden düşülür.</p>
+    </div>
+  </section>
+
+  <!-- 2026 ve 2027* Asgari Ücret Örnekleri -->
+  <section class="panel" data-solid>
+    <div class="panel__head"><h2>2026 ve 2027* asgari ücret örnek tablosu</h2></div>
+    <div class="is-pad">
+      <div class="is-tablo-sar">
+        <table class="grid grid--sayi">
+          <thead><tr><th scope="col">Senaryo</th><th scope="col">Esas brüt asgari</th><th scope="col">Brüt ödenek</th><th scope="col">Damga vergisi</th><th scope="col">Net ödenek</th></tr></thead>
+          <tbody>
+            {ornekler.map(([ad, asg, r]) => (
+              <tr><th scope="row">{ad}</th><td class="num">{tl(asg)}</td><td class="num">{tl(r.brut)}</td><td class="num">{tl(r.damga)}</td><td class="num"><strong>{tl(r.net)}</strong></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section class="panel" data-solid>
+    <div class="panel__head"><h2>Sıkça sorulan sorular</h2></div>
+    <div class="is-pad is-sss">
+      <details><summary>İşsizlik ödeneğinden hangi vergiler kesilir?</summary><p>Yalnız binde 7,59 oranında damga vergisi kesilir; gelir vergisi ve SGK primi kesilmez. Nafaka borçları dışında haczedilemez veya başkasına devredilemez.</p></details>
+      <details><summary>İstifa eden işsizlik maaşı alabilir mi?</summary><p>Kendi isteğiyle (kod 03) işten ayrılanlar kural olarak alamaz. Ancak 4857 sayılı Kanun m. 24 kapsamında haklı nedenle fesih (ör. kod 24, 25) veya askerlik (kod 12) gibi durumlarda diğer şartlarla birlikte hak kazanılabilir.</p></details>
+      <details><summary>Sağlık sigortasından (GSS) yararlanılır mı?</summary><p>İşsizlik ödeneği alınan süre boyunca Genel Sağlık Sigortası (GSS) primleri İşsizlik Sigortası Fonu tarafından ödenir; sigortalı ve bakmakla yükümlü olduğu kişiler sağlık hizmetinden yararlanır.</p></details>
+      <details><summary>Resmî kaynaklar</summary><p><a href="https://www.iskur.gov.tr/sikca-sorulan-sorular/issizlik-sigortasi/issizlik-odenegi-miktari-nasil-hesaplanmaktadir/" target="_blank" rel="noopener noreferrer">İŞKUR – İşsizlik ödeneği miktarı nasıl hesaplanmaktadır? (SSS) ↗</a> · <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf" target="_blank" rel="noopener noreferrer">4447 sayılı İşsizlik Sigortası Kanunu (m. 48, 50) ↗</a></p></details>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="issizlik-veri" set:html={JSON.stringify({
+  asgariBrut2026: vergi.asgariBrut,
+  asgariBrut2027: asgari2027.brut,
+  damgaOrani: vergi.damgaOrani,
+})} />
+<script>import '../scripts/issizlik-odenegi';</script>
+
+<style>
+  .is-page { display: grid; gap: 18px; }
+  .is-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .is-tabs button {
+    cursor: pointer; font: inherit; font-weight: 600; font-size: 14px;
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--color-rule);
+    background: var(--color-paper-2); color: var(--color-ink);
+  }
+  .is-tabs button[aria-selected="true"] {
+    background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink);
+  }
+  .is-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .is-grid[hidden], [role="tabpanel"][hidden] { display: none; }
+  @media (max-width: 920px) { .is-grid { grid-template-columns: 1fr; } }
+  .is-form, .is-pad { padding: 18px; display: grid; gap: 14px; }
+  .is-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .is-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 720px) {
+    .is-row-2 { grid-template-columns: 1fr; }
+    .is-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 440px) { .is-grid-4 { grid-template-columns: 1fr; } }
+  .is-form label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--color-ink-2); }
+  .is-form input, .is-form select {
+    inline-size: 100%; min-inline-size: 0; min-block-size: 42px; padding: 8px 10px;
+    border: 1px solid var(--color-rule); border-radius: 8px;
+    background: var(--color-paper); color: var(--color-ink); font: inherit; font-weight: 500;
+  }
+  .is-kod-alan { max-width: 340px; }
+  .is-hizli, .is-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .is-hizli .btn { font-size: 13px; padding: 6px 12px; }
+  .is-chip {
+    cursor: pointer; font: inherit; font-size: 13px; padding: 6px 11px;
+    border-radius: 8px; border: 1px solid var(--color-rule);
+    background: var(--color-paper); color: var(--color-ink);
+  }
+  .is-chip:hover { border-color: var(--color-accent-text); }
+  .is-chip--evet { border-color: color-mix(in srgb, #16a34a 40%, var(--color-rule)); }
+  .is-chip--hayir { border-color: color-mix(in srgb, #dc2626 35%, var(--color-rule)); }
+  .is-durum {
+    padding: 14px 16px; border-radius: 10px; border: 1px solid var(--color-rule);
+    background: var(--color-paper); display: grid; gap: 6px; font-size: 14px; line-height: 1.5;
+  }
+  .is-durum[data-durum="evet"] { border-color: #16a34a; background: color-mix(in srgb, #16a34a 10%, var(--color-paper)); }
+  .is-durum[data-durum="hayir"] { border-color: #dc2626; background: color-mix(in srgb, #dc2626 9%, var(--color-paper)); }
+  .is-durum[data-durum="incele"] { border-color: #d97706; background: color-mix(in srgb, #d97706 10%, var(--color-paper)); }
+  .is-durum p { margin: 0; color: var(--color-ink-2); }
+  .is-sonuc-alt { margin: 4px 0 0; font-size: 13px; color: var(--color-ink-2); }
+  .is-sure-kutu { max-width: 520px; }
+  .is-not { margin: 0; font-size: 13px; color: var(--color-ink-2); line-height: 1.55; }
+  .is-tablo-sar { overflow-x: auto; }
+  .is-tablo-sar table { min-width: 520px; }
+  .is-sss { gap: 8px; }
+  .is-sss details { border: 1px solid var(--color-rule); border-radius: 8px; padding: 10px 14px; background: var(--color-paper); }
+  .is-sss summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .is-sss details p { margin: 8px 0 0; font-size: 13.5px; color: var(--color-ink-2); line-height: 1.55; }
+</style>
