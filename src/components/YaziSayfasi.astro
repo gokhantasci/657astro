@@ -7,6 +7,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import YaziKarti from './YaziKarti.astro';
+import YaziKapagi from './YaziKapagi.astro';
 import { ayarlar } from '../lib/settings';
 import {gun as gorunenGun} from '../lib/bicim';
 import {kategoriYolu} from '../lib/yazi-kategorileri';
@@ -109,9 +110,13 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/yazilar/">Yazılar</a></nav>
   <div class="yazi-akis" data-yazi-akis>
    <article class="article panel" data-solid data-yazi-yol={path} data-yazi-baslik={sayfaBasligi}>
-    {d.gorsel && (
+    {d.gorsel ? (
      <figure class:list={['article__gorsel', { 'article__gorsel--kucuk': d.gorsel.width < 1000 }]}>
       <Picture src={d.gorsel} alt={d.gorselAlt!} formats={['avif', 'webp']} widths={[480, 960, 1440].filter(w => w <= d.gorsel!.width).concat(d.gorsel.width < 1440 ? [d.gorsel.width] : [])} sizes="(min-width: 1440px) 1310px, 100vw" loading="eager" fetchpriority="high"/>
+     </figure>
+    ) : (
+     <figure class="article__gorsel article__gorsel--yedek" aria-hidden="true">
+      <YaziKapagi baslik={d.title} dekoratif />
      </figure>
     )}
     <header class="article__head">
@@ -164,6 +169,8 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
 
 <style>
  .yazi-akis { display: grid; gap: var(--space-lg); }
+ .article__gorsel--yedek { container-type: inline-size; }
+ .article__gorsel--yedek :global(.manset-yedek) { max-height: 440px; }
  .yazi-akis :global(.article--akista) {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 900px;
