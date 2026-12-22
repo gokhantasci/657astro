@@ -1,0 +1,12 @@
+[Unit]
+Description=657 Veri Merkezi - Kurum Duyurulari ve X (15 dk)
+
+[Timer]
+Unit=657-veri-topla@haberler.service
+OnBootSec=45s
+OnUnitActiveSec=15min
+RandomizedDelaySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

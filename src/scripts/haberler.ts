@@ -98,7 +98,7 @@ if(panel){
   if(mesgul)return;mesgul=true;
   if(elle&&yenileBtn){yenileBtn.disabled=true;yenileBtn.textContent='Yenileniyor…';yenileBtn.setAttribute('aria-busy','true');kontrol.textContent='Kaynaklar kontrol ediliyor…';}
   try{
-   const tur=elle?Date.now():Math.floor(Date.now()/300000),urls=[`https://raw.githubusercontent.com/gokhantasci/657astro/main/src/data/haber-akisi.json?v=${tur}`,yerelYol(`/haber-akisi.json?v=${tur}`)];let ok=false,yeniGeldi=false;
+   const tur=elle?Date.now():Math.floor(Date.now()/120000),urls=[yerelYol(`/_657-servis/veri/haber-akisi.json?v=${tur}`),`https://raw.githubusercontent.com/gokhantasci/657astro/main/src/data/haber-akisi.json?v=${tur}`,yerelYol(`/haber-akisi.json?v=${tur}`)];let ok=false,yeniGeldi=false;
    for(const url of urls)try{
     const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;
     const data=await r.json(),tarih=Date.parse(data.kontrolTarihi);if(!Number.isFinite(tarih)||!Array.isArray(data.haberler)||tarih<sonKontrol)continue;

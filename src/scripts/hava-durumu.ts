@@ -540,6 +540,20 @@ if (el) {
   });
 
   ilSec(seciliPlaka);
+
+  // 657 Veri Merkezi'nden güncel 81 il harita ve anlık sıcaklık verisini al
+  fetch('/_657-servis/veri/hava.json', { signal: AbortSignal.timeout(7000) })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d: { guncelleme?: string; iller?: HavaIl[] } | null) => {
+      if (!Array.isArray(d?.iller) || d.iller.length < 75) return;
+      if (d.guncelleme && Date.parse(d.guncelleme) <= Date.parse(init.guncelleme || '')) return;
+      init.guncelleme = d.guncelleme || init.guncelleme;
+      init.iller = d.iller;
+      haritaCiz();
+      const guncel = init.iller.find((x) => x.plaka === seciliPlaka);
+      if (guncel) ozetCiz(seciliAd, guncel.anlik, guncel.gunluk);
+    })
+    .catch(() => {});
 }
 
 export {};

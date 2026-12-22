@@ -1,0 +1,12 @@
+[Unit]
+Description=657 Veri Merkezi - Deprem (2 dk)
+
+[Timer]
+Unit=657-veri-topla@deprem.service
+OnBootSec=20s
+OnUnitActiveSec=2min
+RandomizedDelaySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

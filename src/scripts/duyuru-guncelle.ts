@@ -7,8 +7,9 @@ import type { KurumHaberi } from '../lib/kurum-haberleri';
 
 type Haber = Partial<KurumHaberi> & Pick<KurumHaberi, 'source' | 'url' | 'date' | 'title'>;
 type Ozet = { kontrolTarihi: string; toplam: number; adet: number; haberler: Haber[] };
-const taban = 'https://raw.githubusercontent.com/gokhantasci/657astro/main/src/data/';
-const aralik = 300_000;
+const veriTaban = yerelYol('/_657-servis/veri/');
+const yedekTaban = 'https://raw.githubusercontent.com/gokhantasci/657astro/main/src/data/';
+const aralik = 120_000;
 const saat = document.querySelector<HTMLElement>('[data-haber-tarama]');
 const ana = document.querySelector<HTMLElement>('#duyurular .sade-notices');
 const arsiv = document.querySelector<HTMLUListElement>('[data-yeni-duyurular]');
@@ -126,14 +127,27 @@ async function yenile() {
   calisiyor = true;
   try {
     const tur = Math.floor(Date.now() / aralik);
-    const ozet: Ozet = await oku(taban + 'duyuru-ozeti.json?v=' + tur);
+    let ozet: Ozet | null = null;
+    let aktifTaban = veriTaban;
+    for (const t of [veriTaban, yedekTaban]) {
+      try {
+        const aday: Ozet = await oku(t + 'duyuru-ozeti.json?v=' + tur);
+        const z = Date.parse(aday.kontrolTarihi);
+        if (Number.isFinite(z) && z <= Date.now() + aralik &&
+            Number.isInteger(aday.toplam) && Number.isInteger(aday.adet) && aday.toplam >= 1 &&
+            aday.adet <= aday.toplam && aday.adet * 100 >= aday.toplam * 95 &&
+            Array.isArray(aday.haberler) && aday.haberler.length === 5 && aday.haberler.every(uygun)) {
+          ozet = aday;
+          aktifTaban = t;
+          break;
+        }
+      } catch { /* Yedek kaynağı dene. */ }
+    }
+    if (!ozet) return;
     const zaman = Date.parse(ozet.kontrolTarihi);
-    if (!Number.isFinite(zaman) || zaman <= son || zaman > Date.now() + aralik ||
-      !Number.isInteger(ozet.toplam) || !Number.isInteger(ozet.adet) || ozet.toplam < 1 ||
-      ozet.adet > ozet.toplam || ozet.adet * 100 < ozet.toplam * 95 ||
-      !Array.isArray(ozet.haberler) || ozet.haberler.length !== 5 || !ozet.haberler.every(uygun)) return;
+    if (zaman <= son) return;
     // Beş satırlık özet iki sekmeyi doldurmaz. Sadece yeni sağlıklı taramada tam listeyi al.
-    const akis = await oku(taban + 'haber-akisi.json?v=' + tur);
+    const akis = await oku(aktifTaban + 'haber-akisi.json?v=' + tur);
     if (akis.kontrolTarihi !== ozet.kontrolTarihi || !Array.isArray(akis.haberler) ||
         !akis.haberler.length || !akis.haberler.every(uygun)) return;
     if (ana) anasayfaGuncelle(akis.haberler);

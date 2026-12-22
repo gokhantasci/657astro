@@ -729,13 +729,20 @@ if (el) {
   }
 
   async function tekKaynakCek(k: 'afad' | 'kandilli'): Promise<boolean> {
-    const r = await fetch(`/_657-servis/api/deprem?kaynak=${k}&saat=${aktifSaat}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const data = (await r.json()) as { kaynak: string; guncelleme: string; kayitlar: DepremKayit[] };
-    if (!data.kayitlar?.length) throw new Error('Boş liste');
+    const urls = [
+      `/_657-servis/veri/api/deprem?kaynak=${k}&saat=${aktifSaat}`,
+      `/_657-servis/api/deprem?kaynak=${k}&saat=${aktifSaat}`,
+    ];
+    let data: { kaynak: string; guncelleme: string; kayitlar: DepremKayit[] } | null = null;
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+        if (!r.ok) continue;
+        const j = (await r.json()) as { kaynak: string; guncelleme: string; kayitlar: DepremKayit[] };
+        if (j.kayitlar?.length) { data = j; break; }
+      } catch { /* sonraki kaynağı dene */ }
+    }
+    if (!data?.kayitlar?.length) throw new Error('Boş liste');
     const hedef = data.kaynak === 'Kandilli' ? 'kandilli' : 'afad';
     veriHavuzu[hedef] = data.kayitlar;
     sonGuncelleme = data.guncelleme || new Date().toISOString();

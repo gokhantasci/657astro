@@ -73,6 +73,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
           return (
             <span
               class={`cs-oge cs-ekonomi cs-ekonomi--${yon}`}
+              data-cs-kalem={k.id}
               title={`${k.ad}: ${fmtTam(k)}${k.birim ? ` ${k.birim}` : ''} (${fmtYuzde(k.degisim)})`}
             >
               <strong class="cs-ad">{k.ad}</strong>
@@ -91,6 +92,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
           return (
             <span
               class={`cs-oge cs-ekonomi cs-ekonomi--${yon}`}
+              data-cs-kalem={k.id}
               title={`${k.ad}: ${fmtTam(k)}${k.birim ? ` ${k.birim}` : ''} (${fmtYuzde(k.degisim)})`}
             >
               <strong class="cs-ad">{k.ad}</strong>
@@ -403,7 +405,8 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     const hvDeg = root.querySelector<HTMLElement>('[data-cs-hava-deg]');
     const hvDur = root.querySelector<HTMLElement>('[data-cs-hava-dur]');
 
-    const namazMap = namazVeri.vakitler as Record<string, NamazPaketi>;
+    let namazMap = namazVeri.vakitler as Record<string, NamazPaketi>;
+    let havaList = havaVeri81.iller;
     let poMap: Record<string, PoFiyat> = {};
     try { poMap = JSON.parse(root.querySelector('#cs-po-veri')?.textContent || '{}') as Record<string, PoFiyat>; } catch {}
     let aktifPlaka = seciliIlOku()?.plaka || '06';
@@ -487,7 +490,7 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
     const ilUygula = (secim: SeciliIl | null) => {
       aktifPlaka = secim?.plaka || '06';
       if (ilSel && ilSel.value !== aktifPlaka) ilSel.value = aktifPlaka;
-      const il = havaVeri81.iller.find((x) => x.plaka === aktifPlaka) ?? havaVeri81.iller.find((x) => x.plaka === '06') ?? havaVeri81.iller[0];
+      const il = havaList.find((x) => x.plaka === aktifPlaka) ?? havaList.find((x) => x.plaka === '06') ?? havaList[0];
       if (il && hvLink && hvIkon && hvDeg && hvDur) {
         const metin = wmo(il.anlik.weather_code);
         hvIkon.innerHTML = ikonSvg(il.anlik.weather_code);
@@ -639,15 +642,88 @@ const kriptoKalemler = kalemler.filter((k) => ['nasdaq', 'btc', 'sol', 'xrp'].in
         }
       }, 4000);
 
-      fetch('/_657-servis/api/deprem?kaynak=afad&saat=24', { signal: AbortSignal.timeout(6000) })
+      const depremYenile = () => {
+        if (document.hidden) return;
+        fetch('/_657-servis/veri/api/deprem?kaynak=afad&saat=24', { signal: AbortSignal.timeout(6000) })
+          .then((r) => (r.ok ? r.json() : fetch('/_657-servis/api/deprem?kaynak=afad&saat=24', { signal: AbortSignal.timeout(6000) }).then((y) => (y.ok ? y.json() : null))))
+          .then((d: { kayitlar?: DepremKisa[] } | null) => {
+            const top = d?.kayitlar?.slice(0, 10) ?? [];
+            if (!top.length) return;
+            depremler = top;
+            depremGoster(0, false);
+          })
+          .catch(() => {});
+      };
+      depremYenile();
+      window.setInterval(depremYenile, 180_000);
+    }
+
+    // 657 Veri Merkezi canlı yenileme: piyasa (döviz/altın/borsa/kripto/akaryakıt), hava durumu ve namaz vakitleri
+    type PiyasaKalem = { id: string; ad: string; deger: number; birim: string; degisim: number };
+    const fmtKisa = (k: PiyasaKalem) => {
+      if (k.id === 'bist' || k.id === 'nasdaq' || k.id === 'btc') return Math.round(k.deger).toLocaleString('tr-TR');
+      if (k.id === 'xrp') return k.deger.toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      return k.deger.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const fmtTam = (k: PiyasaKalem) => {
+      if (k.id === 'bist' || k.id === 'nasdaq' || k.id === 'btc') return Math.round(k.deger).toLocaleString('tr-TR');
+      if (k.id === 'dolar' || k.id === 'euro' || k.id === 'xrp') return k.deger.toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      return k.deger.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const fmtYuzde = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(2).replace(/0$/, '').replace(/\.0$/, '').replace('.', ',')}%`;
+
+    const piyasaYenile = () => {
+      if (document.hidden) return;
+      fetch('/_657-servis/veri/piyasa.json', { signal: AbortSignal.timeout(6000) })
         .then((r) => (r.ok ? r.json() : null))
-        .then((d: { kayitlar?: DepremKisa[] } | null) => {
-          const top = d?.kayitlar?.slice(0, 10) ?? [];
-          if (!top.length) return;
-          depremler = top;
-          depremGoster(0, false);
+        .then((d: { piyasa?: { kalemler?: PiyasaKalem[] }; akaryakitPo?: { iller?: Record<string, PoFiyat> } } | null) => {
+          if (Array.isArray(d?.piyasa?.kalemler)) {
+            for (const k of d.piyasa.kalemler) {
+              const el = root.querySelector<HTMLElement>(`[data-cs-kalem="${CSS.escape(k.id)}"]`);
+              if (!el) continue;
+              const yon = k.degisim > 0 ? 'artis' : k.degisim < 0 ? 'azalis' : 'sabit';
+              el.className = `cs-oge cs-ekonomi cs-ekonomi--${yon}`;
+              el.title = `${k.ad}: ${fmtTam(k)}${k.birim ? ` ${k.birim}` : ''} (${fmtYuzde(k.degisim)})`;
+              const okEl = el.querySelector('.cs-ok');
+              const degEl = el.querySelector('.cs-deger');
+              const chgEl = el.querySelector('.cs-degisim');
+              if (okEl) okEl.textContent = k.degisim > 0 ? '▲' : k.degisim < 0 ? '▼' : '•';
+              if (degEl) degEl.textContent = `${fmtKisa(k)}${k.birim ? ` ${k.birim}` : ''}`;
+              if (chgEl) chgEl.textContent = fmtYuzde(k.degisim);
+            }
+          }
+          if (d?.akaryakitPo?.iller) {
+            poMap = d.akaryakitPo.iller;
+            const il = havaList.find((x) => x.plaka === aktifPlaka);
+            yakitGuncelle(il?.ad || 'Ankara');
+          }
         })
         .catch(() => {});
-    }
+    };
+    const havaNamazYenile = () => {
+      if (document.hidden) return;
+      fetch('/_657-servis/veri/hava.json', { signal: AbortSignal.timeout(7000) })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { iller?: typeof havaVeri81.iller } | null) => {
+          if (Array.isArray(d?.iller) && d.iller.length >= 75) {
+            havaList = d.iller;
+            ilUygula(seciliIlOku());
+          }
+        })
+        .catch(() => {});
+      fetch('/_657-servis/veri/namaz.json', { signal: AbortSignal.timeout(8000) })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { vakitler?: Record<string, NamazPaketi> } | null) => {
+          if (d?.vakitler && Object.keys(d.vakitler).length >= 75) {
+            namazMap = d.vakitler;
+            namazGuncelle();
+          }
+        })
+        .catch(() => {});
+    };
+    piyasaYenile();
+    havaNamazYenile();
+    window.setInterval(piyasaYenile, 300_000);
+    window.setInterval(havaNamazYenile, 1_800_000);
   }
 </script>

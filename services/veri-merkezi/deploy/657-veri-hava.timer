@@ -1,0 +1,12 @@
+[Unit]
+Description=657 Veri Merkezi - Hava Durumu 81 il (30 dk)
+
+[Timer]
+Unit=657-veri-topla@hava.service
+OnBootSec=60s
+OnUnitActiveSec=30min
+RandomizedDelaySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

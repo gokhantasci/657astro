@@ -1,0 +1,12 @@
+[Unit]
+Description=657 Veri Merkezi - Namaz Vakitleri 81 il (12 sa)
+
+[Timer]
+Unit=657-veri-topla@namaz.service
+OnBootSec=90s
+OnUnitActiveSec=12h
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

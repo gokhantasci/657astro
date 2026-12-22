@@ -484,6 +484,21 @@ if (el) {
 
   ilSec(aktifIl.plaka);
   window.setInterval(geriSayimGuncelle, 1000);
+
+  // 657 Veri Merkezi'nden güncel 81 il Diyanet namaz vakitlerini yenile
+  fetch('/_657-servis/veri/namaz.json', { signal: AbortSignal.timeout(8000) })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d: { guncelleme?: string; vakitler?: Record<string, IlVakitPaketi> } | null) => {
+      if (!d?.vakitler || Object.keys(d.vakitler).length < 75) return;
+      if (d.guncelleme && Date.parse(d.guncelleme) <= Date.parse(init.guncelleme || '')) return;
+      init.guncelleme = d.guncelleme || init.guncelleme;
+      init.vakitler = d.vakitler;
+      if (ilceSel.value === aktifIl.ilceId && init.vakitler[aktifIl.plaka]?.gunler?.length) {
+        aktifPaket = init.vakitler[aktifIl.plaka];
+        cizPaket();
+      }
+    })
+    .catch(() => {});
 }
 
 export {};

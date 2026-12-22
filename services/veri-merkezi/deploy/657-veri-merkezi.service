@@ -1,0 +1,39 @@
+[Unit]
+Description=657 Veri Merkezi HTTP API (kurum duyurulari, X, deprem, piyasa, hava, namaz, sayaclar, saglik)
+After=network-online.target 657-oneri.service
+Wants=network-online.target
+
+[Service]
+User=akis657
+Group=akis657
+WorkingDirectory=/opt/657-veri-merkezi
+Environment=NODE_ENV=production
+Environment=VERI_HOST=127.0.0.1
+Environment=VERI_PORT=4351
+Environment=VERI_DATA_DIR=/var/lib/657-veri-merkezi/data
+Environment=VERI_STATUS_FILE=/var/lib/657-veri-merkezi/_durum.json
+Environment=VERI_X_FEED_FILE=/var/www/657-x-feed/657-x-feed.json
+Environment=VERI_ONERI_BASE=http://127.0.0.1:4326
+Environment=VERI_UDF_BASE=http://127.0.0.1:4349
+ExecStart=/usr/local/bin/node /opt/657-veri-merkezi/services/veri-merkezi/server.mjs
+Restart=on-failure
+RestartSec=5
+CPUQuota=25%
+MemoryMax=192M
+TasksMax=64
+Nice=15
+IOWeight=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadOnlyPaths=/opt/657-veri-merkezi /var/www/657-x-feed /var/lib/657-veri-merkezi
+
+[Install]
+WantedBy=multi-user.target

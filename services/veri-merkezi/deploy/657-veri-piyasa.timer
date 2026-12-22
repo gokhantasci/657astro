@@ -1,0 +1,12 @@
+[Unit]
+Description=657 Veri Merkezi - Doviz/Altin/Piyasa (5 dk)
+
+[Timer]
+Unit=657-veri-topla@piyasa.service
+OnBootSec=30s
+OnUnitActiveSec=5min
+RandomizedDelaySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

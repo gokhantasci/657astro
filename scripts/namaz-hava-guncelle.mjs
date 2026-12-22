@@ -8,6 +8,10 @@ const namazHedef = new URL('../src/data/namaz-vakitleri.json', import.meta.url);
 
 const iller = JSON.parse(await readFile(illerUrl, 'utf8'));
 const now = new Date().toISOString();
+const sadeceHava = process.argv.includes('--sadece-hava');
+const sadeceNamaz = process.argv.includes('--sadece-namaz');
+const havaCalis = !sadeceNamaz;
+const namazCalis = !sadeceHava;
 
 const AY_NO = {
   ocak: '01', şubat: '02', subat: '02', mart: '03', nisan: '04', mayıs: '05', mayis: '05',
@@ -59,7 +63,7 @@ async function getJson(url, timeout = 25000) {
 
 // 1) Open-Meteo toplu 81 il anlık + 7 günlük özet (tek HTTP çağrısı)
 let havaOk = false;
-try {
+if (havaCalis) try {
   const lats = iller.map((x) => x.lat).join(',');
   const lons = iller.map((x) => x.lon).join(',');
   const url =
@@ -92,11 +96,12 @@ try {
 
 // 2) Resmî Diyanet İşleri Başkanlığı 81 il aylık tablo (6 eşzamanlı istek)
 let onceki = { guncelleme: now, kaynak: 'Diyanet İşleri Başkanlığı', vakitler: {} };
+let namazAdet = 0;
+if (namazCalis) {
 try {
   onceki = JSON.parse(await readFile(namazHedef, 'utf8'));
 } catch {}
 const yeniVakitler = { ...(onceki.vakitler || {}) };
-let namazAdet = 0;
 
 for (let i = 0; i < iller.length; i += 6) {
   const grup = iller.slice(i, i + 6);
@@ -137,5 +142,8 @@ if (namazAdet > 0) {
   );
   console.log(`Namaz vakitleri yenilendi: ${namazAdet}/${iller.length} il.`);
 }
+}
 
-if (!havaOk && namazAdet === 0) process.exitCode = 1;
+if ((havaCalis && !havaOk) && (namazCalis && namazAdet === 0)) process.exitCode = 1;
+else if (sadeceHava && !havaOk) process.exitCode = 1;
+else if (sadeceNamaz && namazAdet === 0) process.exitCode = 1;
