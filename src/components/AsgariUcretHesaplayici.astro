@@ -1,0 +1,167 @@
+---
+import donemlerVeri from '../data/asgari-ucret-donemleri.json';
+import { asgariUcretEtkileriHesapla, tl, tlSade, yuzde } from '../lib/asgari-ucret-etkileri.mjs';
+
+interface Props {
+  gomulu?: boolean;
+}
+
+const { gomulu = false } = Astro.props;
+const sirali = [...donemlerVeri.donemler].sort((a, b) => a.yururluk.localeCompare(b.yururluk));
+const eski = sirali[sirali.length - 2];
+const yeni = sirali[sirali.length - 1];
+const varsayilan = asgariUcretEtkileriHesapla(eski, yeni, donemlerVeri.oranlar);
+const jsonData = JSON.stringify({ eski, yeni, oranlar: donemlerVeri.oranlar });
+---
+
+<section class:list={['asg-bilesen', { 'asg-bilesen--gomulu': gomulu }]} aria-label="Asgari ücrete göre değişen ödemeler hesaplayıcısı">
+  {gomulu && (
+    <div class="asg-gomulu-baslik">
+      <h2>Canlı Hesaplayıcı: Kendi Asgari Ücret Tutarınıza Göre Hesaplayın</h2>
+      <p>
+        Net, brüt ya da zam oranı girin; aşağıdaki <strong>21 yasal kalem</strong> anında güncellensin. Tam ekran sürüm için <a href="/asgari-ucret-degisen-odemeler/">hesaplama aracını açın →</a>
+      </p>
+    </div>
+  )}
+
+  <div class="panel asg-form-kutu" data-solid>
+    <div class="asg-hizli" role="group" aria-label="Hızlı senaryolar">
+      <button type="button" class="asg-chip is-aktif" data-senaryo="guncel">
+        {yeni.etiket} Açıklanan (Net {tlSade(yeni.net)} TL)
+      </button>
+      <button type="button" class="asg-chip" data-senaryo="oran-30">
+        %30 Zam (Brüt 42.939,00 TL)
+      </button>
+      <button type="button" class="asg-chip" data-senaryo="oran-25">+%25</button>
+      <button type="button" class="asg-chip" data-senaryo="oran-35">+%35</button>
+      <button type="button" class="asg-chip" data-senaryo="oran-40">+%40</button>
+    </div>
+
+    <div class="asg-girdiler">
+      <label class="asg-alan">
+        <span>Giriş türü</span>
+        <select id="asg-mod">
+          <option value="net" selected>Net Asgari Ücret (TL)</option>
+          <option value="brut">Brüt Asgari Ücret (TL)</option>
+          <option value="oran">Zam Oranı (%)</option>
+        </select>
+      </label>
+      <label class="asg-alan">
+        <span id="asg-deger-etiket">Yeni Net Asgari Ücret (TL)</span>
+        <input id="asg-deger" type="text" inputmode="decimal" value={tlSade(yeni.net)} autocomplete="off" />
+      </label>
+      <label class="asg-alan">
+        <span>İşçi primi oranı (%)</span>
+        <input id="asg-prim" type="text" inputmode="decimal" value={String(yeni.isciPrimOrani ?? 15)} autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="asg-ozet" aria-live="polite">
+      <div>
+        <span class="asg-ozet__etiket">Karşılaştırılan Baz ({eski.etiket})</span>
+        <strong class="num" id="asg-ozet-eski">Net {tl(varsayilan.eski.net)} · Brüt {tl(varsayilan.eski.brut)}</strong>
+      </div>
+      <div>
+        <span class="asg-ozet__etiket">Hesaplanan Yeni Tutar</span>
+        <strong class="num asg-vurgu" id="asg-ozet-yeni">Net {tl(varsayilan.yeni.net)} · Brüt {tl(varsayilan.yeni.brut)}</strong>
+      </div>
+      <div>
+        <span class="asg-ozet__etiket">Artış Oranı</span>
+        <strong class="num asg-artis" id="asg-ozet-artis">+{tl(varsayilan.netFark)} ({yuzde(varsayilan.netArtisOrani)})</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel asg-tablo-kutu" data-solid>
+    <div class="asg-tablo-sar">
+      <table class="asg-tablo">
+        <thead>
+          <tr>
+            <th>Ücret ve Ödeme Kalemi</th>
+            <th class="num">{eski.etiket} Mevcut (TL)</th>
+            <th class="num">Gelen Zam (TL)</th>
+            <th class="num asg-hedef-baslik" id="asg-hedef-baslik">{yeni.etiket} Tutarı (TL)</th>
+          </tr>
+        </thead>
+        <tbody id="asg-tbody">
+          {varsayilan.satirlar.map((s) => (
+            <tr data-kalem-id={s.id}>
+              <td>
+                <strong>{s.grup}</strong>
+                {s.ad !== s.grup && <span class="asg-alt-ad"> · {s.ad}</span>}
+              </td>
+              <td class="num" data-col="eski">{tlSade(s.eskiTutar)}</td>
+              <td class="num asg-zam" data-col="fark">{s.fark >= 0 ? '+' : ''}{tlSade(s.fark)} <small>({yuzde(s.oran)})</small></td>
+              <td class="num asg-hedef" data-col="yeni"><strong>{tlSade(s.tutar)}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="asg-not">
+      <strong>Otomatik haber mekanizması:</strong> Yeni bir yıllık asgari ücret ya da ara zam açıklandığında tekil kaynak dosyasına (<code>src/data/asgari-ucret-donemleri.json</code>) eklenmesiyle birlikte aynı 21 kalemi hesaplayan detaylı haber otomatik olarak üretilip yayımlanır. İşsizlik maaşı tutarları 4447 s. Kanun m. 50 kapsamında binde 7,59 damga vergisi düşülmüş net tutar olarak gösterilir.
+    </p>
+  </div>
+
+  <script type="application/json" id="asg-veri" set:html={jsonData} />
+</section>
+
+<script>
+  import '../scripts/asgari-ucret-degisen-odemeler';
+</script>
+
+<style>
+  .asg-bilesen { display: grid; gap: 18px; }
+  .asg-bilesen--gomulu { margin-block: 24px 28px; }
+  .asg-gomulu-baslik h2 { margin: 0 0 6px; font-size: 1.25rem; color: var(--color-ink); }
+  .asg-gomulu-baslik p { margin: 0; font-size: 0.94rem; line-height: 1.5; color: var(--color-ink-2); }
+  .asg-gomulu-baslik a { color: var(--color-accent-text); font-weight: 600; }
+
+  .asg-form-kutu { padding: 18px 20px; display: grid; gap: 16px; }
+  .asg-hizli { display: flex; flex-wrap: wrap; gap: 8px; }
+  .asg-chip {
+    min-height: 34px; padding: 0 12px; border: 1px solid var(--color-rule); border-radius: 999px;
+    background: var(--color-paper-2); color: var(--color-ink-2); font: 600 0.82rem/1 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .asg-chip:hover { background: var(--color-paper-3); color: var(--color-ink); }
+  .asg-chip.is-aktif { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+  .asg-girdiler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .asg-alan { display: grid; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--color-ink-2); }
+  .asg-alan input, .asg-alan select {
+    width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--color-rule); border-radius: 9px;
+    background: var(--color-paper-2); color: var(--color-ink); font: 600 1rem/1.2 var(--font-outlier);
+  }
+  .asg-alan input:focus-visible, .asg-alan select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+  .asg-ozet {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    padding: 12px 14px; border-radius: 10px; border: 1px solid var(--color-rule);
+    background: color-mix(in srgb, var(--color-paper-3) 60%, var(--color-paper-2));
+  }
+  .asg-ozet__etiket { display: block; font-size: 0.76rem; color: var(--color-muted); margin-bottom: 3px; }
+  .asg-ozet strong { font-size: 0.95rem; color: var(--color-ink); }
+  .asg-vurgu { color: var(--color-accent-text) !important; }
+  .asg-artis { color: var(--color-success) !important; }
+
+  .asg-tablo-kutu { padding: 0; overflow: hidden; }
+  .asg-tablo-sar { overflow-x: auto; }
+  .asg-tablo { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.92rem; }
+  .asg-tablo th, .asg-tablo td { padding: 10px 12px; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: middle; }
+  .asg-tablo th.num, .asg-tablo td.num { text-align: right; white-space: nowrap; }
+  .asg-tablo thead th { background: var(--color-paper-3); font-size: 0.81rem; font-weight: 700; color: var(--color-ink); }
+  .asg-tablo tbody tr:nth-child(even) td:not(.asg-hedef) { background: color-mix(in srgb, var(--color-paper-3) 35%, transparent); }
+  .asg-alt-ad { color: var(--color-muted); font-size: 0.86rem; }
+  .asg-zam { color: var(--color-success); font-weight: 600; }
+  .asg-zam small { color: var(--color-muted); font-weight: 500; }
+  .asg-hedef-baslik, .asg-hedef {
+    background: var(--color-accent) !important; color: var(--color-accent-ink) !important;
+    border-bottom-color: color-mix(in srgb, var(--color-accent-ink) 18%, transparent);
+  }
+  .asg-not { margin: 0; padding: 12px 16px; font-size: 0.82rem; line-height: 1.5; color: var(--color-muted); }
+
+  @media (max-width: 720px) {
+    .asg-girdiler, .asg-ozet { grid-template-columns: 1fr; }
+  }
+</style>

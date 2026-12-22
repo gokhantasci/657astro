@@ -19,6 +19,7 @@ import {aracOlgusu} from '../lib/arac-olgulari';
 import DilekceBelgesi from './DilekceBelgesi.astro';
 import { dilekceSablonlari } from '../lib/dilekce-sablonlari';
 import YaziUnvanMaasOzeti from './YaziUnvanMaasOzeti.astro';
+import AsgariUcretHesaplayici from './AsgariUcretHesaplayici.astro';
 import { yaziUnvanMaasOzeti } from '../lib/yazi-unvan-maas';
 import wpYonlendirme from '../data/wp-yonlendirmeler.json';
 const eskiYeni = new Map(wpYonlendirme.kurallar.map(k => [k.eski, k.yeni]));
@@ -27,6 +28,7 @@ interface Props { yazi: CollectionEntry<'yazilar'> }
 const { yazi } = Astro.props;
 const dilekce = dilekceSablonlari.find(s => s.yaziSlug === yazi.id);
 const unvanMaasOzeti = yaziUnvanMaasOzeti(yazi.id);
+const asgariUcretHaberi = /^\d{4}(?:-[a-z-]+)?-asgari-ucret-aciklandi$/.test(yazi.id);
 const { Content,headings } = await render(yazi);
 const icindekiler = [
   ...headings.filter(h => h.depth === 2),
@@ -135,6 +137,7 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
      <div class="news__meta" data-sayfa-okunma aria-label="Yazı okunma sayacı" style="align-items:center;flex-wrap:wrap;gap:var(--space-xs) var(--space-sm);"><span>Tahmini okuma süresi: {okumaDakika} dk</span><span aria-hidden="true">·</span><Okunma path={path}/><span style="margin-inline-start:auto;"><Paylas baslik={d.title} yol={path} ozet={d.description}/></span></div>
     </header>
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
+    {asgariUcretHaberi && <AsgariUcretHesaplayici gomulu={true}/>}
     {unvanMaasOzeti && <YaziUnvanMaasOzeti ozet={unvanMaasOzeti}/>}
     {etiketBaglantilari.length > 0 && (
      <nav class="article__etiketler" aria-label="Yazı etiketleri">
