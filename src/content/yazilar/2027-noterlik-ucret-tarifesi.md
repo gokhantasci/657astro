@@ -49,7 +49,7 @@ Genel yol ödeneği, gerekli yol giderlerine ek olarak her iş ve her gün için
 
 Adli makamların istediği evrak aslının fiziken tesliminin zorunlu olduğu durumlarda ulaşım masrafı için ayrı kural var. Her teslim görevi için en fazla 1.000 TL ödenebilecek. Aynı yolculukta aynı güzergâhta yapılan birden çok teslim için tek yol masrafı karşılanacak.
 
-[Diğer adli tarifeleri inceleyin](/bolum/tarifeler/).
+2023’ten 2027’ye bütün kalemleri [Noterlik Ücret Tarifesi arşivinde](/tarifeler/noterlik/) yıl yıl karşılaştırabilirsiniz. [Diğer adli tarifeleri inceleyin](/bolum/tarifeler/).
 
 **Resmî kaynak** · [2027 Yılı Noterlik Ücret Tarifesi (PDF, 3 sayfa)](https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-1.pdf) · 23 Aralık 2026, sayı 33469.
 

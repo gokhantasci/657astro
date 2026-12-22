@@ -5,7 +5,7 @@ import {yargiHaritasiVerisi} from '../src/lib/yargi-haritasi-veri';
 import {adliKayitlar} from '../src/lib/adlicevre';
 
 test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılır',()=>{
- expect(tarifeler).toHaveLength(16);
+ expect(tarifeler).toHaveLength(17);
  for(const t of tarifeler){for(const year of [2024,2025,2026])expect(yilinKayitlari(t,year).length,t.slug+' '+year).toBeGreaterThan(0);for(const r of t.kayitlar)expect(r.kalemler.length,t.slug+' '+r.baslangic).toBeGreaterThan(0);}
  const bil=tarifeler.find(t=>t.slug==='bilirkisilik-asgari')!;
  expect(bil.kayitlar.map(r=>r.kalemler.find(k=>k.ad==='Ağır ceza')!.tutar)).toEqual([2200,3200,4100]);
@@ -94,4 +94,31 @@ test('33469 sayılı Resmî Gazete tarifeleri 2027 döneminde başlar',()=>{
  expect(depo).toHaveLength(51);
  expect(depo.slice(3,6)).toEqual([160,145,95]);
  expect(depo.slice(-9)).toEqual([1,2,15,800,1600,1270,4770,1440,4770]);
+});
+
+test('noterlik arşivi 2023–2027 resmî ilanlarını ve 2027 kontrol işaretini taşır',()=>{
+ const n=tarifeler.find(t=>t.slug==='noterlik')!;
+ expect(n.kayitlar.map(r=>r.baslangic)).toEqual(['2023-03-08','2024-04-06','2025-01-01','2026-01-01','2026-08-26','2027-01-01']);
+ for(const [i,k] of n.kayitlar.slice(1).entries())expect(Date.parse(k.baslangic)-Date.parse(n.kayitlar[i].bitis!)).toBe(86_400_000);
+ const tutar=(r:(typeof n.kayitlar)[number],ad:string)=>r.kalemler.find(k=>k.ad===ad)?.tutar;
+ expect(n.kayitlar.map(r=>tutar(r,'Asgari noter ücreti · işlem başına'))).toEqual([17.32,30.31,44.56,58.82,58.82,77.64]);
+ expect(n.kayitlar.map(r=>tutar(r,'Yazı · sayfa'))).toEqual([23.76,41.58,61.12,80.68,80.68,106.5]);
+ expect(n.kayitlar.map(r=>tutar(r,'Çevirme · sayfa'))).toEqual([196.62,344.09,505.81,667.67,667.67,881.32]);
+ expect(tutar(n.kayitlar[0],'Elektronik tespit · ilk 1 MB')).toBeUndefined();
+ expect(tutar(n.kayitlar[3],'Evrak aslı teslimi · yol masrafı üst sınırı')).toBeUndefined();
+ expect(tutar(n.kayitlar[4],'Evrak aslı teslimi · yol masrafı üst sınırı')).toBe(750);
+ expect(yilinKayitlari(n,2024).map(r=>r.baslangic)).toEqual(['2023-03-08','2024-04-06']);
+ expect(tutar(yilinKayitlari(n,2027)[0],'Evrak aslı teslimi · yol masrafı üst sınırı')).toBe(1000);
+ const k27=Object.fromEntries(kontrolListesi(2027,1).map(k=>[k.id,k.girildi]));
+ for(const slug of ['noterlik','taniklik','cmk-taniklik','satis-giderleri','lisansli-yediemin'])expect(k27['tarife-'+slug],slug).toBe(true);
+ for(const slug of ['cmk-mudafi','uzlastirmaci','bilirkisilik-asgari'])expect(k27['tarife-'+slug],slug).toBe(false);
+ expect(kontrolListesi(2028,1).filter(k=>k.id.startsWith('tarife-')).some(k=>k.girildi)).toBe(false);
+});
+test('noterlik sayfası dönemleri gösterir ve 2027 haberinden bağlanır',async({page})=>{
+ await page.goto('/tarifeler/noterlik/');await expect(page.locator('main h1')).toHaveText('Noterlik Ücret Tarifesi');
+ await expect(page.locator('[data-tarife-ozet]')).toContainText('106,5');
+ await page.locator('[data-tarife-yil]').selectOption('2024');await expect(page.locator('[data-tarife-kayit]:visible')).toHaveCount(2);
+ for(const w of [320,375]){await page.setViewportSize({width:w,height:900});await page.goto('/tarifeler/noterlik/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'noterlik '+w).toBe(true);}
+ await page.goto('/2027-noterlik-ucret-tarifesi/');await expect(page.locator('main a[href="/tarifeler/noterlik/"]')).toBeVisible();
+ await page.goto('/bolum/tarifeler/');await expect(page.locator('a[href="/tarifeler/noterlik/"]').first()).toBeVisible();
 });

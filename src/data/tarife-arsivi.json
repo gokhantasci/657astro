@@ -11493,5 +11493,456 @@
       }
     ],
     "arac": null
+  },
+  {
+    "slug": "noterlik",
+    "ad": "Noterlik Ücret Tarifesi",
+    "periyot": "Yıllık (Aralık sonu yayımlanır)",
+    "aciklama": "Noterlik Kanunu m.61/A ve m.112 uyarınca Adalet Bakanlığınca belirlenen noter ücreti, düzenleme, yazı, çevirme, karşılaştırma, tescil, emanet, bildirim, aracılık, elektronik tespit ve yol ödeneği tutarları.",
+    "kayitlar": [
+      {
+        "baslangic": "2023-03-08",
+        "bitis": "2024-04-05",
+        "kaynak": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2023/03/20230308-4-8.pdf",
+        "kalemler": [
+          {
+            "ad": "Asgari noter ücreti · işlem başına",
+            "tutar": 17.32,
+            "birim": "TL"
+          },
+          {
+            "ad": "Vasiyetname / vakıf senedi düzenleme",
+            "tutar": 783.82,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yazı · sayfa",
+            "tutar": 23.76,
+            "birim": "TL"
+          },
+          {
+            "ad": "Karşılaştırma · sayfa",
+            "tutar": 23.76,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çevirme · sayfa",
+            "tutar": 196.62,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tescil · işlem",
+            "tutar": 7.42,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bildirim yazısı · yazı",
+            "tutar": 7.42,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aracılık · işlem",
+            "tutar": 5.3,
+            "birim": "TL"
+          },
+          {
+            "ad": "Emanet saklama · yıllık",
+            "tutar": 54.88,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · her iş, her gün",
+            "tutar": 94.12,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · piyango, kura, seçim, toplantı tutanağı",
+            "tutar": 862.28,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır. 2023 tarifesi yayım tarihinde yürürlüğe girdi ve 2024 tarifesinin yayımlandığı 6 Nisan 2024’e kadar uygulandı. Elektronik tespit için ayrı MB ücreti yoktur.",
+        "ekKaynak": {
+          "ad": "Adalet Bakanlığı HİGM metin sürümü (PDF)",
+          "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/90320231337552023%20Noterlik%20%C3%9Ccret%20Tarifesi.pdf"
+        }
+      },
+      {
+        "baslangic": "2024-04-06",
+        "bitis": "2024-12-31",
+        "kaynak": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2024/04/20240406-4-7.pdf",
+        "kalemler": [
+          {
+            "ad": "Asgari noter ücreti · işlem başına",
+            "tutar": 30.31,
+            "birim": "TL"
+          },
+          {
+            "ad": "Vasiyetname / vakıf senedi düzenleme",
+            "tutar": 1371.69,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yazı · sayfa",
+            "tutar": 41.58,
+            "birim": "TL"
+          },
+          {
+            "ad": "Karşılaştırma · sayfa",
+            "tutar": 41.58,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çevirme · sayfa",
+            "tutar": 344.09,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tescil · işlem",
+            "tutar": 12.99,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bildirim yazısı · yazı",
+            "tutar": 12.99,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aracılık · işlem",
+            "tutar": 9.28,
+            "birim": "TL"
+          },
+          {
+            "ad": "Emanet saklama · yıllık",
+            "tutar": 96.04,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · ilk 1 MB",
+            "tutar": 18.55,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · sonraki her 1 MB",
+            "tutar": 9.28,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · her iş, her gün",
+            "tutar": 164.71,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · piyango, kura, seçim, toplantı tutanağı",
+            "tutar": 1508.99,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır. 2024 tarifesi 6 Nisan 2024’te yayımlanarak yürürlüğe girdi; 1 Ocak – 5 Nisan 2024 arasında 2023 tarifesi uygulanır."
+      },
+      {
+        "baslangic": "2025-01-01",
+        "bitis": "2025-12-31",
+        "kaynak": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2024/12/20241227-4-13.pdf",
+        "kalemler": [
+          {
+            "ad": "Asgari noter ücreti · işlem başına",
+            "tutar": 44.56,
+            "birim": "TL"
+          },
+          {
+            "ad": "Vasiyetname / vakıf senedi düzenleme",
+            "tutar": 2016.38,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yazı · sayfa",
+            "tutar": 61.12,
+            "birim": "TL"
+          },
+          {
+            "ad": "Karşılaştırma · sayfa",
+            "tutar": 61.12,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çevirme · sayfa",
+            "tutar": 505.81,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tescil · işlem",
+            "tutar": 19.1,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bildirim yazısı · yazı",
+            "tutar": 19.1,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aracılık · işlem",
+            "tutar": 13.64,
+            "birim": "TL"
+          },
+          {
+            "ad": "Emanet saklama · yıllık",
+            "tutar": 141.18,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · ilk 1 MB",
+            "tutar": 27.27,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · sonraki her 1 MB",
+            "tutar": 13.64,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · her iş, her gün",
+            "tutar": 242.12,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · piyango, kura, seçim, toplantı tutanağı",
+            "tutar": 2218.22,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır."
+      },
+      {
+        "baslangic": "2026-01-01",
+        "bitis": "2026-08-25",
+        "kaynak": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2025/12/20251230-4-2.pdf",
+        "kalemler": [
+          {
+            "ad": "Asgari noter ücreti · işlem başına",
+            "tutar": 58.82,
+            "birim": "TL"
+          },
+          {
+            "ad": "Vasiyetname / vakıf senedi düzenleme",
+            "tutar": 2661.62,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yazı · sayfa",
+            "tutar": 80.68,
+            "birim": "TL"
+          },
+          {
+            "ad": "Karşılaştırma · sayfa",
+            "tutar": 80.68,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çevirme · sayfa",
+            "tutar": 667.67,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tescil · işlem",
+            "tutar": 25.21,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bildirim yazısı · yazı",
+            "tutar": 25.21,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aracılık · işlem",
+            "tutar": 18.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Emanet saklama · yıllık",
+            "tutar": 186.36,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · ilk 1 MB",
+            "tutar": 36.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · sonraki her 1 MB",
+            "tutar": 18.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · her iş, her gün",
+            "tutar": 319.6,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · piyango, kura, seçim, toplantı tutanağı",
+            "tutar": 2928.05,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır."
+      },
+      {
+        "baslangic": "2026-08-26",
+        "bitis": "2026-12-31",
+        "kaynak": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/08/20260826-4-7.pdf",
+        "kalemler": [
+          {
+            "ad": "Asgari noter ücreti · işlem başına",
+            "tutar": 58.82,
+            "birim": "TL"
+          },
+          {
+            "ad": "Vasiyetname / vakıf senedi düzenleme",
+            "tutar": 2661.62,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yazı · sayfa",
+            "tutar": 80.68,
+            "birim": "TL"
+          },
+          {
+            "ad": "Karşılaştırma · sayfa",
+            "tutar": 80.68,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çevirme · sayfa",
+            "tutar": 667.67,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tescil · işlem",
+            "tutar": 25.21,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bildirim yazısı · yazı",
+            "tutar": 25.21,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aracılık · işlem",
+            "tutar": 18.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Emanet saklama · yıllık",
+            "tutar": 186.36,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · ilk 1 MB",
+            "tutar": 36.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · sonraki her 1 MB",
+            "tutar": 18.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · her iş, her gün",
+            "tutar": 319.6,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · piyango, kura, seçim, toplantı tutanağı",
+            "tutar": 2928.05,
+            "birim": "TL"
+          },
+          {
+            "ad": "Evrak aslı teslimi · yol masrafı üst sınırı",
+            "tutar": 750,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır. 26 Ağustos 2026 tarihli değişiklik (RG 33352) 11. maddeyi yeniden düzenledi: yol ödenekleri aynı kaldı; adli mercilerin istediği evrak aslının fiziken tesliminde belgeli ulaşım gideri, teslim başına en çok 750 TL olarak eklendi."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": "2027-12-31",
+        "kaynak": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-1.pdf",
+        "kalemler": [
+          {
+            "ad": "Asgari noter ücreti · işlem başına",
+            "tutar": 77.64,
+            "birim": "TL"
+          },
+          {
+            "ad": "Vasiyetname / vakıf senedi düzenleme",
+            "tutar": 3513.34,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yazı · sayfa",
+            "tutar": 106.5,
+            "birim": "TL"
+          },
+          {
+            "ad": "Karşılaştırma · sayfa",
+            "tutar": 106.5,
+            "birim": "TL"
+          },
+          {
+            "ad": "Çevirme · sayfa",
+            "tutar": 881.32,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tescil · işlem",
+            "tutar": 33.28,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bildirim yazısı · yazı",
+            "tutar": 33.28,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aracılık · işlem",
+            "tutar": 23.76,
+            "birim": "TL"
+          },
+          {
+            "ad": "Emanet saklama · yıllık",
+            "tutar": 246.0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · ilk 1 MB",
+            "tutar": 47.52,
+            "birim": "TL"
+          },
+          {
+            "ad": "Elektronik tespit · sonraki her 1 MB",
+            "tutar": 23.76,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · her iş, her gün",
+            "tutar": 421.87,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yol ödeneği · piyango, kura, seçim, toplantı tutanağı",
+            "tutar": 3865.03,
+            "birim": "TL"
+          },
+          {
+            "ad": "Evrak aslı teslimi · yol masrafı üst sınırı",
+            "tutar": 1000,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır. RG 23.12.2026 / 33469. Evrak aslı teslimindeki yol masrafı üst sınırı 1.000 TL’dir."
+      }
+    ],
+    "arac": null
   }
 ]

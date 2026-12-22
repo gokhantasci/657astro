@@ -55,6 +55,32 @@ for slug,title,kind in [('hmk-gider-avansi','HMK Gider Avansı Tarifesi','avans'
  T.append(tariff(slug,title,'Yeni tarifenin yayım tarihinde','Yıl seçimi, o takvim yılında yürürlükte kalan önceki tarife ile yıl içinde yayımlanan yeni tarifeyi birlikte gösterir.',records))
 sigad=['Adli trafik','Değer kaybı tazminatı','Değer kaybı hariç motorlu araç sigortaları','Sakatlık / destekten yoksun kalma','Yangın / doğal afet / mühendislik','Sağlık / hastalık / hayat','Tarım sigortaları','Diğer']
 T.append(tariff('sigorta-tahkim-bilirkisi','Sigorta Tahkim Komisyonu Bilirkişi Ücret Tarifesi','Yıllık / Komisyon duyurusu','Sigorta tahkimi bilirkişilik ücretleri, Adalet Bakanlığı bilirkişilik asgari ücretlerinden ayrı tutulur.',[rec(f'{y}-01-01',s,[row(a,v) for a,v in zip(sigad,vs)]) for y,s,vs in [(2024,'https://www.sigortatahkim.org/content/CmsFiles/bilirkisiucrettarifesi2024.pdf',[1200,1000]+[1900]*6),(2025,'https://www.sigortatahkim.org/content/CmsFiles/bilirkisiucrettarifesi2025.pdf',[1732.56,1443.80]+[2743.22]*6),(2026,'https://www.sigortatahkim.org/content/CmsFiles/bilirkisitarife2026.pdf',[2260,1880]+[3590]*6)]]))
+# NOTERLIK-BASLA · Noterlik Ücret Tarifesi. Tutarlar resmî ilan PDF metninden madde madde alındı.
+# 2023 RG ilanı görüntü olduğundan tutarlar Bakanlığın (HİGM) metin PDF'iyle karşılaştırıldı.
+def noterlik():
+ ilan=lambda s:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/'+s
+ ad=['Asgari noter ücreti · işlem başına','Vasiyetname / vakıf senedi düzenleme','Yazı · sayfa','Karşılaştırma · sayfa','Çevirme · sayfa','Tescil · işlem','Bildirim yazısı · yazı','Aracılık · işlem','Emanet saklama · yıllık','Elektronik tespit · ilk 1 MB','Elektronik tespit · sonraki her 1 MB','Yol ödeneği · her iş, her gün','Yol ödeneği · piyango, kura, seçim, toplantı tutanağı','Evrak aslı teslimi · yol masrafı üst sınırı']
+ # Sıra: ad listesiyle aynı; None = o tarifede bu kalem yok.
+ v={'2023':[17.32,783.82,23.76,23.76,196.62,7.42,7.42,5.30,54.88,None,None,94.12,862.28,None],
+    '2024':[30.31,1371.69,41.58,41.58,344.09,12.99,12.99,9.28,96.04,18.55,9.28,164.71,1508.99,None],
+    '2025':[44.56,2016.38,61.12,61.12,505.81,19.10,19.10,13.64,141.18,27.27,13.64,242.12,2218.22,None],
+    '2026':[58.82,2661.62,80.68,80.68,667.67,25.21,25.21,18.00,186.36,36.00,18.00,319.60,2928.05,None],
+    '2026d':[58.82,2661.62,80.68,80.68,667.67,25.21,25.21,18.00,186.36,36.00,18.00,319.60,2928.05,750],
+    '2027':[77.64,3513.34,106.50,106.50,881.32,33.28,33.28,23.76,246.00,47.52,23.76,421.87,3865.03,1000]}
+ ortak='Noter ücreti, Harçlar Kanununa göre alınan harcın %30’udur; tabloda yalnız işlem başına alt sınır yer alır. Taşınmaz satış sözleşmesinde ücret satış değerinin binde 1’idir ve Noterlik Kanunu m.61/A uyarınca yıllık belirlenen alt–üst sınırlar içinde kalır. 10 veya daha az satırlı sayfaların çevirisinde çevirme ücretinin yarısı alınır.'
+ def r(k,start,end,src,note='',ek=None):
+  x=rec(start,src,[row(a,t) for a,t in zip(ad,v[k],strict=True) if t is not None],(ortak+' '+note).strip(),end)
+  if ek:x['ekKaynak']=ek
+  return x
+ return tariff('noterlik','Noterlik Ücret Tarifesi','Yıllık (Aralık sonu yayımlanır)','Noterlik Kanunu m.61/A ve m.112 uyarınca Adalet Bakanlığınca belirlenen noter ücreti, düzenleme, yazı, çevirme, karşılaştırma, tescil, emanet, bildirim, aracılık, elektronik tespit ve yol ödeneği tutarları.',[
+  r('2023','2023-03-08','2024-04-05',ilan('2023/03/20230308-4-8.pdf'),'2023 tarifesi yayım tarihinde yürürlüğe girdi ve 2024 tarifesinin yayımlandığı 6 Nisan 2024’e kadar uygulandı. Elektronik tespit için ayrı MB ücreti yoktur.',{'ad':'Adalet Bakanlığı HİGM metin sürümü (PDF)','url':'https://higm.adalet.gov.tr/Resimler/SayfaDokuman/90320231337552023%20Noterlik%20%C3%9Ccret%20Tarifesi.pdf'}),
+  r('2024','2024-04-06','2024-12-31',ilan('2024/04/20240406-4-7.pdf'),'2024 tarifesi 6 Nisan 2024’te yayımlanarak yürürlüğe girdi; 1 Ocak – 5 Nisan 2024 arasında 2023 tarifesi uygulanır.'),
+  r('2025','2025-01-01','2025-12-31',ilan('2024/12/20241227-4-13.pdf')),
+  r('2026','2026-01-01','2026-08-25',ilan('2025/12/20251230-4-2.pdf')),
+  r('2026d','2026-08-26','2026-12-31',ilan('2026/08/20260826-4-7.pdf'),'26 Ağustos 2026 tarihli değişiklik (RG 33352) 11. maddeyi yeniden düzenledi: yol ödenekleri aynı kaldı; adli mercilerin istediği evrak aslının fiziken tesliminde belgeli ulaşım gideri, teslim başına en çok 750 TL olarak eklendi.'),
+  r('2027','2027-01-01','2027-12-31',ilan('2026/12/20261223-4-1.pdf'),'RG 23.12.2026 / 33469. Evrak aslı teslimindeki yol masrafı üst sınırı 1.000 TL’dir.')])
+T.append(noterlik())
+# NOTERLIK-BITIR
 by={t['slug']:t for t in T}
 by['sigorta-tahkim-bilirkisi']['kayitlar'][0]['baslangic']='2024-02-01'
 by['sigorta-tahkim-bilirkisi']['kayitlar'][1]['kaynak']='https://www.sigortatahkim.org/content/CmsFiles/bilirkisitarifesi2025.pdf'
