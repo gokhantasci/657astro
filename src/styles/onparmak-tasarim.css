@@ -1518,6 +1518,20 @@ html[data-sub-tema="onparmak"] .sub-bar__eylem .tema {
   background: #FFFFFF !important;
   border: 1px solid #B6C2D1 !important;
 }
+html[data-sub-tema="onparmak"] .sub-bar__eylem .tema:not(.op-kisayol-btn) {
+  width: auto !important;
+  min-width: max-content !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+}
 html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema {
   background: #2C2C2F !important;
   border: 1px solid #414145 !important;
