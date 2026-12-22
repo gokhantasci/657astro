@@ -23,14 +23,15 @@ test('32-madde 657astro kontrolleri: şerit, duyuru listesi, X modal, tarifeler,
   await expect(page.locator('header .hesaplar')).toHaveCount(0);
   await expect(page.locator('x-gonderi.x-kart').first()).toBeVisible();
 
-  // 3) /tarifeler/avukatlik-asgari-ucret/?yil=hepsi: güncel tarife ilk sırada, altta grafik, "daha eski yılları göster"
+  // 3) /tarifeler/avukatlik-asgari-ucret/?yil=hepsi: son 3 dönem tek tabloda, güncel sütun vurgulu, altta grafik
   await page.goto('/tarifeler/avukatlik-asgari-ucret/?yil=hepsi', { waitUntil: 'domcontentloaded' });
-  const ilkKart = page.locator('[data-tarife-kayit]').first();
-  await expect(ilkKart).toHaveClass(/tarife-kart--guncel/);
-  await expect(ilkKart).toContainText('Güncel tarife');
+  const ozetTablo = page.locator('[data-tarife-ozet]');
+  await expect(ozetTablo).toBeVisible();
+  await expect(ozetTablo).toContainText('Güncel tarife');
+  await expect(ozetTablo.locator('thead th')).toHaveCount(4);
   const grafikTop = await page.locator('[data-tarife-grafik]').boundingBox();
-  const ilkKartBox = await ilkKart.boundingBox();
-  expect(grafikTop!.y).toBeGreaterThan(ilkKartBox!.y);
+  const ozetBox = await ozetTablo.boundingBox();
+  expect(grafikTop!.y).toBeGreaterThan(ozetBox!.y);
 
   // 4) /mevzuat/5237/: sağa yaslı aksiyon butonları + yüzen panel küçültme/kalıcılık
   await page.goto('/mevzuat/5237/', { waitUntil: 'domcontentloaded' });

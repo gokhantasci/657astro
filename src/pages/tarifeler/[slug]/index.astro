@@ -6,6 +6,12 @@ import {gun} from '../../../lib/bicim';
 export function getStaticPaths(){return tarifeler.map(t=>({params:{slug:t.slug},props:{t}}));}
 const {t}=Astro.props;
 const path=tarifeYol(t.slug),son=t.kayitlar.at(-1)!;
+const tersKayitlar=[...t.kayitlar].reverse();
+const sonUc=tersKayitlar.slice(0,3);
+const sonUcKalemler=[...new Set(sonUc.flatMap(r=>r.kalemler.map(k=>k.ad)))];
+if(t.slug==='cmk-mudafi') sonUcKalemler.sort((a,b)=>Number(b==='Soruşturma evresi')-Number(a==='Soruşturma evresi'));
+const kalemBul=(r:(typeof sonUc)[number],ad:string)=>r.kalemler.find(k=>k.ad===ad);
+const tutarFmt=(k:ReturnType<typeof kalemBul>)=>k?`${k.tutar.toLocaleString('tr-TR',{maximumFractionDigits:2})} ${k.birim}`:'—';
 const ilkBaslangic=t.kayitlar.map(r=>r.baslangic).sort()[0];
 const kalemAdlari=[...new Set(t.kayitlar.flatMap(r=>r.kalemler.map(k=>k.ad)))];
 if(t.slug==='cmk-mudafi') kalemAdlari.sort((a,b)=>Number(b==='Soruşturma evresi')-Number(a==='Soruşturma evresi'));
@@ -14,10 +20,42 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Dataset',name:t.ad,descr
 <Layout title={`${t.ad}: güncel ve geçmiş dönemler | 657.com.tr`} description={t.aciklama} path={path} jsonLd={jsonLd} sayacIcerikte>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/bolum/tarifeler/">Tarifeler</a></nav><div class="dir__head"><h1>{t.ad}</h1><p>{t.aciklama}</p><SayfaOkunmaRozeti path={path} icerde/></div></div></header>
  <div class="container page tarife-sayfasi" data-tarife>
-  <section class="panel" data-solid><div class="panel__head"><h2>Dönem seçimi</h2>{t.arac&&<a class="btn btn--quiet" href={t.arac}>Hesaplama aracı</a>}</div><div class="prose tarife-filtre"><label for="tarife-yil">Takvim yılı<select id="tarife-yil" data-tarife-yil><option value="hepsi">Bütün dönemler</option>{tarifeYillari(t).map(y=><option value={y}>{y}</option>)}</select></label><p>{t.periyot}. Güncel tarife ilk sırada ve vurgulu gösterilir; diğer yıllara sütunlardan veya “Daha eski yıllar” düğmesiyle ulaşabilirsiniz.</p></div></section>
+  <section class="panel" data-solid><div class="panel__head"><h2>Dönem seçimi</h2>{t.arac&&<a class="btn btn--quiet" href={t.arac}>Hesaplama aracı</a>}</div><div class="prose tarife-filtre"><label for="tarife-yil">Takvim yılı<select id="tarife-yil" data-tarife-yil><option value="hepsi">Bütün dönemler</option>{tarifeYillari(t).map(y=><option value={y}>{y}</option>)}</select></label><p>{t.periyot}. Son {sonUc.length} dönem tek tabloda karşılaştırmalı olarak gösterilir; daha eski yıllara alttaki düğmeden veya yıl seçicisinden ulaşabilirsiniz.</p></div></section>
   <p data-tarife-yok hidden role="status">Bu yıl için kayıt bulunamadı. Resmî belge kontrol edilerek yeni dönem eklenmelidir.</p>
-  <section class="tarife-donemler" aria-label="Tarife dönemleri" data-tarife-kartlar>
-   {[...t.kayitlar].reverse().map((r,idx)=><article class:list={['panel','tarife-kart',{'tarife-kart--guncel':idx===0}]} data-solid data-tarife-kayit data-sira={idx} data-baslangic={r.baslangic} data-bitis={r.bitis??''} id={`donem-${r.baslangic}`}><div class="panel__head"><div class="tarife-kart__baslik">{idx===0&&<span class="chip chip--guncel">Güncel tarife</span>}<h2>{gun(r.baslangic)} – {r.bitis?gun(r.bitis):'Sonraki değişikliğe kadar'}</h2></div><a href={r.kaynak} target="_blank" rel="noopener noreferrer">Resmî belge ↗</a></div><div class="prose"><p>{r.notu}</p>{r.ekKaynak&&<p><a href={r.ekKaynak.url}>{r.ekKaynak.ad}</a></p>}<div class="tarife-tablo"><table data-tablo><thead><tr><th scope="col">Ücret / gider kalemi</th><th scope="col">Tutar / oran</th></tr></thead><tbody>{r.kalemler.map(k=><tr><th scope="row">{k.ad}</th><td class="num">{k.tutar.toLocaleString('tr-TR',{maximumFractionDigits:2})} {k.birim}</td></tr>)}</tbody></table></div></div></article>)}
+  <section class="panel tarife-ozet" data-solid data-tarife-ozet aria-label={`Son ${sonUc.length} dönem karşılaştırma tablosu`}>
+   <div class="panel__head">
+    <div class="tarife-kart__baslik"><span class="chip chip--guncel">Güncel tarife</span><h2>Son {sonUc.length} dönemin karşılaştırması</h2></div>
+    {son.ekKaynak&&<a href={son.ekKaynak.url}>{son.ekKaynak.ad}</a>}
+   </div>
+   <div class="prose">
+    <p>{son.notu}</p>
+    <div class="tarife-tablo">
+     <table data-tablo class="tarife-tablo--uc">
+      <thead>
+       <tr>
+        <th scope="col">Ücret / gider kalemi</th>
+        {sonUc.map((r,idx)=>(
+         <th scope="col" class:list={[{'tarife-sutun--guncel':idx===0}]}>
+          <span class="tarife-sutun__tarih">{gun(r.baslangic)} – {r.bitis?gun(r.bitis):'Sonraki değişikliğe kadar'}</span>
+          <a class="tarife-sutun__belge" href={r.kaynak} target="_blank" rel="noopener noreferrer">Resmî belge ↗</a>
+         </th>
+        ))}
+       </tr>
+      </thead>
+      <tbody>
+       {sonUcKalemler.map(ad=>(
+        <tr>
+         <th scope="row">{ad}</th>
+         {sonUc.map((r,idx)=><td class:list={['num',{'tarife-sutun--guncel':idx===0}]}>{tutarFmt(kalemBul(r,ad))}</td>)}
+        </tr>
+       ))}
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </section>
+  <section class="tarife-donemler" aria-label="Tarife dönemleri" data-tarife-kartlar hidden>
+   {tersKayitlar.map((r,idx)=><article class:list={['panel','tarife-kart',{'tarife-kart--guncel':idx===0}]} data-solid data-tarife-kayit data-sira={idx} data-baslangic={r.baslangic} data-bitis={r.bitis??''} id={`donem-${r.baslangic}`}><div class="panel__head"><div class="tarife-kart__baslik">{idx===0&&<span class="chip chip--guncel">Güncel tarife</span>}<h2>{gun(r.baslangic)} – {r.bitis?gun(r.bitis):'Sonraki değişikliğe kadar'}</h2></div><a href={r.kaynak} target="_blank" rel="noopener noreferrer">Resmî belge ↗</a></div><div class="prose"><p>{r.notu}</p>{r.ekKaynak&&<p><a href={r.ekKaynak.url}>{r.ekKaynak.ad}</a></p>}<div class="tarife-tablo"><table data-tablo><thead><tr><th scope="col">Ücret / gider kalemi</th><th scope="col">Tutar / oran</th></tr></thead><tbody>{r.kalemler.map(k=><tr><th scope="row">{k.ad}</th><td class="num">{k.tutar.toLocaleString('tr-TR',{maximumFractionDigits:2})} {k.birim}</td></tr>)}</tbody></table></div></div></article>)}
   </section>
   <div class="tarife-daha-sarici" data-tarife-daha-sarici hidden><button type="button" class="btn btn--quiet" data-tarife-daha>Daha eski yılları göster</button></div>
   <section class="panel" data-solid><div class="panel__head"><h2>Dönemler arasındaki değişim ve grafik</h2></div><div class="prose"><label for="tarife-kalem">Karşılaştırılan kalem<select id="tarife-kalem" data-tarife-kalem>{kalemAdlari.map(ad=><option value={ad}>{ad}</option>)}</select></label><p data-tarife-secili role="status"></p><p>Grafik seçilen kalemin nominal tutarını gösterir. Yüzde değişim bir önceki kayıtla karşılaştırılır; enflasyondan arındırılmamıştır. Çubuklar seçilen kalemin en yüksek tutarına göre ölçeklenir; farklı kalemlerde benzer görünebilir. Eksik kayıtlar sıfır sayılmaz.</p><div data-tarife-grafik role="img" aria-label="Seçilen kalemin dönemlere göre değişimi"></div><div class="tarife-tablo"><table><thead><tr><th scope="col">Yürürlük</th><th scope="col">Tutar / oran</th><th scope="col">Önceki döneme göre</th></tr></thead><tbody data-tarife-karsilastirma></tbody></table></div><noscript>Karşılaştırmalı grafik için JavaScript'i etkinleştirin. Bütün tarife tutarları yukarıdaki dönem tablolarında bulunur.</noscript></div></section>
@@ -30,6 +68,15 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Dataset',name:t.ad,descr
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · mevcut hizmet portalı */
 .tarife-sayfasi{display:grid;gap:var(--space-lg);min-width:0}
 .tarife-donemler{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--space-md);align-items:start}
+.tarife-donemler[hidden]{display:none}
+.tarife-ozet{margin:0;min-width:0;border:2px solid var(--color-accent)}
+.tarife-ozet[hidden]{display:none}
+.tarife-tablo--uc{min-width:680px;width:100%}
+.tarife-tablo--uc thead th{vertical-align:top}
+.tarife-tablo--uc tbody th{position:sticky;left:0;background:var(--color-paper-2);z-index:1;min-width:220px}
+.tarife-sutun--guncel{background:color-mix(in srgb,var(--color-accent-soft) 32%,transparent);font-weight:700}
+.tarife-sutun__tarih{display:block;font-weight:700;line-height:1.35}
+.tarife-sutun__belge{display:inline-block;margin-top:4px;font-size:var(--text-xs);font-weight:500}
 .tarife-kart{margin:0;min-width:0}
 .tarife-kart--guncel{border:2px solid var(--color-accent);box-shadow:var(--shadow-lift);background:color-mix(in srgb,var(--color-accent-soft) 28%,var(--color-paper-2))}
 .tarife-kart__baslik{display:flex;flex-wrap:wrap;align-items:center;gap:8px}

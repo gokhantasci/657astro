@@ -6,30 +6,40 @@ if(raw){
  const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
  const dahaSarici=document.querySelector<HTMLElement>('[data-tarife-daha-sarici]');
  const dahaBtn=document.querySelector<HTMLButtonElement>('[data-tarife-daha]');
- const ilkLimit=()=>{const w=window.innerWidth;return w>=1280?3:w>=760?2:2;};
- let gosterilenLimit=ilkLimit();
+ const ozetPanel=document.querySelector<HTMLElement>('[data-tarife-ozet]');
+ const kartlarSarici=document.querySelector<HTMLElement>('[data-tarife-kartlar]');
+ let gosterilenEski=0;
  let sonGorunum='';
  function render(){
-  const y=year.value,key=JSON.stringify([y,item.value,gosterilenLimit]);
+  const y=year.value,key=JSON.stringify([y,item.value,gosterilenEski]);
   if(key===sonGorunum)return;
   const ad=item.selectedOptions[0]?.textContent??item.value;
   const ozet=document.querySelector('[data-tarife-secili]');if(ozet)ozet.textContent='Gösterilen kalem: '+ad;
   const kartlar=[...document.querySelectorAll<HTMLElement>('[data-tarife-kayit]')];
-  let eslesen=0,gorunen=0;
-  kartlar.forEach(el=>{
-   const uyar=y==='hepsi'||(el.dataset.baslangic!<=`${y}-12-31`&&(!el.dataset.bitis||el.dataset.bitis>=`${y}-01-01`));
-   if(!uyar){el.hidden=true;return;}
-   eslesen++;
-   const gizle=y==='hepsi'&&eslesen>gosterilenLimit;
-   el.hidden=gizle;
-   if(!gizle)gorunen++;
+  const hepsiModu=y==='hepsi';
+  if(ozetPanel)ozetPanel.hidden=!hepsiModu;
+  let eslesen=0,eskiToplam=0,gorunenEski=0;
+  kartlar.forEach((el,i)=>{
+   if(hepsiModu){
+    if(i<3){el.hidden=true;return;}
+    eskiToplam++;
+    const gizle=eskiToplam>gosterilenEski;
+    el.hidden=gizle;
+    if(!gizle)gorunenEski++;
+    eslesen++;
+    return;
+   }
+   const uyar=el.dataset.baslangic!<=`${y}-12-31`&&(!el.dataset.bitis||el.dataset.bitis>=`${y}-01-01`);
+   el.hidden=!uyar;
+   if(uyar)eslesen++;
   });
+  if(kartlarSarici)kartlarSarici.hidden=hepsiModu?gorunenEski===0:eslesen===0;
   if(dahaSarici&&dahaBtn){
-   const kalan=eslesen-gorunen;
-   dahaSarici.hidden=y!=='hepsi'||kalan<=0;
+   const kalan=eskiToplam-gorunenEski;
+   dahaSarici.hidden=!hepsiModu||kalan<=0;
    if(kalan>0)dahaBtn.textContent=`Daha eski yılları göster (${kalan} dönem daha)`;
   }
-  document.querySelector<HTMLElement>('[data-tarife-yok]')!.hidden=eslesen>0;
+  document.querySelector<HTMLElement>('[data-tarife-yok]')!.hidden=hepsiModu||eslesen>0;
   const all=t.kayitlar.map(r=>({...r,k:r.kalemler.find(k=>k.ad===item.value)}));
   const records=all.filter(r=>y==='hepsi'||r.baslangic<=`${y}-12-31`&&(!r.bitis||r.bitis>=`${y}-01-01`));
   const tersRecords=[...records].reverse();
@@ -41,9 +51,9 @@ if(raw){
   if(item.selectedIndex>0)url.searchParams.set('kalem',item.value);else url.searchParams.delete('kalem');
   history.replaceState(null,'',url);sonGorunum=key;
  }
- dahaBtn?.addEventListener('click',()=>{gosterilenLimit+=6;render();});
+ dahaBtn?.addEventListener('click',()=>{gosterilenEski+=6;render();});
  const params=new URL(location.href).searchParams;
  const y=params.get('yil');if(y&&[...year.options].some(o=>o.value===y))year.value=y;
  const k=params.get('kalem');if(k&&[...item.options].some(o=>o.value===k))item.value=k;
- for(const select of [year,item]){select.addEventListener('input',()=>{gosterilenLimit=ilkLimit();render();});select.addEventListener('change',()=>{gosterilenLimit=ilkLimit();render();});}render();
+ for(const select of [year,item]){select.addEventListener('input',()=>{gosterilenEski=0;render();});select.addEventListener('change',()=>{gosterilenEski=0;render();});}render();
 }
