@@ -5,7 +5,7 @@ const api=import.meta.env.PUBLIC_INDIRME_API??'https://657.com.tr/_657-servis/ap
 const requests=new Map<string,Promise<number>>();
 const izle=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;izle.unobserve(e.target);const el=e.target as HTMLElement,id=el.dataset.dosyaSayaci!;if(!requests.has(id))requests.set(id,fetch(`${api}?id=${id}`,{signal:AbortSignal.timeout(5000)}).then(async r=>{if(!r.ok)throw Error();return (await r.json()).sayi;}));requests.get(id)!.then(n=>{if(Number.isSafeInteger(n)&&n>=0)el.textContent=` · ${n.toLocaleString('tr-TR')} indirme başlatıldı`;}).catch(()=>{el.textContent='';});}},{rootMargin:'100px'});
 for(const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')){
- if(a.dataset.indirmeId||!crypto.subtle)continue;
+ if(a.dataset.indirmeId||a.hasAttribute('data-yerel-paket')||!crypto.subtle)continue;
  const u=new URL(a.href);if(![location.hostname,'657.com.tr','www.657.com.tr'].includes(u.hostname)||!/^https?:$/.test(u.protocol)||! /\.(pdf|docx?|xlsx?|zip|rar|exe|udf)$/i.test(u.pathname))continue;
  const base=yerelYol('/');const path=base!=='/'&&u.pathname.startsWith(base)?'/'+u.pathname.slice(base.length):u.pathname;
  void crypto.subtle.digest('SHA-256',new TextEncoder().encode(path)).then(bytes=>{

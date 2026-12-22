@@ -27,7 +27,7 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 - **Otomatik keşif:** [`manifest.json`](https://657.com.tr/dosyalar/uygulamalar/manifest.json) üzerinden yayımlanan yeni araçlar **657 Başlat** penceresine otomatik olarak eklenir.
 - **Tek tıkla güncelleme:** Kurulu uygulamaların sürüm farkı otomatik tespit edilir; **Tümünü Güncelle** ile SHA-256 doğrulaması yapılarak güncellenir.
-- **Tam genişlikte CAS arayüz:** Pencere genişliğine göre 2–5 sütun arasında otomatik yerleşir; koyu/açık tema ve ortak yazı tipi tercihleri (`Aa`) tüm 657 uygulamalarıyla ortak (`%LOCALAPPDATA%\657\ui-prefs.json`) saklanır.
+- **Tam genişlikte arayüz:** Pencere genişliğine göre 2–5 sütun arasında otomatik yerleşir; koyu/açık tema ve ortak yazı tipi tercihleri (`Aa`) tüm 657 uygulamalarıyla ortak (`%LOCALAPPDATA%\657\ui-prefs.json`) saklanır.
 - **Canlı 657 haber şeridi ve ortak bildirim:** Üst şeritte `657.com.tr` son başlıkları akar; geri sayım ve özel gün bildirimleri tüm paket genelinde günde bir kez gösterilir.
 
 - **Sosyal medya:** 657 Başlat ve bağlı araçlarda beş dakikalık aktif kullanımdan sonra Instagram ve YouTube için ayrı QR davetleri gösterilir. Her hesap yedi günde en fazla bir kez hatırlatılır.

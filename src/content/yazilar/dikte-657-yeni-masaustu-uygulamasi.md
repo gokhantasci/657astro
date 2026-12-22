@@ -1,6 +1,6 @@
 ---
 title: "Dikte 657 v1.2.0 Yayımlandı: 1,99 MiB Hafif Masaüstü Uygulaması ve Kullanım Kılavuzu"
-description: "Telefondan bilgisayara hızlı metin aktarımı sunan Dikte 657, CAS tarzı yeni native Windows arayüzüyle 155 MiB'tan 1,99 MiB'a indi. İndirme, SHA-256 ve adım adım kullanım kılavuzu."
+description: "Telefondan bilgisayara hızlı metin aktarımı sunan Dikte 657, yeni Windows arayüzüyle 155 MiB'tan 1,99 MiB'a indi. İndirme, SHA-256 ve adım adım kullanım kılavuzu."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
 odakAnahtar: "dikte 657 masaüstü uygulaması"
@@ -29,7 +29,7 @@ Telefondan bilgisayara güvenli ve hızlı metin aktarımı sağlayan **[Dikte 6
 ## v1.2.0 ile Neler Değişti?
 
 - **%98,7 daha küçük paket:** 155 MiB yerine yalnızca **1,99 MiB** tek-EXE.
-- **CAS koyu ve açık tema:** Üst çubuktaki tema düğmesiyle gözü yormayan koyu ve açık arayüz arasında anında geçiş.
+- **Koyu ve açık tema:** Üst çubuktaki tema düğmesiyle gözü yormayan koyu ve açık arayüz arasında anında geçiş.
 - **Sürüm kontrol dosyaları:** Otomatik ve manuel doğrulama için [`version.json`](https://dikte.657.com.tr/downloads/version.json) ve [`dikte.exe.sha256`](https://dikte.657.com.tr/downloads/dikte.exe.sha256) canlı olarak yayımlanıyor.
 - **Onaylı eşleştirme:** Her yeni telefon bağlantısı bilgisayar penceresinden açık kullanıcı onayı gerektirir.
 

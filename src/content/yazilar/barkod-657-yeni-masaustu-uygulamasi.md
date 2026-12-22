@@ -1,6 +1,6 @@
 ---
-title: "Barkod 657 v2.1.0 Yayımlandı: 1,97 MiB CAS Tasarımlı Barkod Okuyucu ve Kullanım Kılavuzu"
-description: "Telefon kamerasını anlık barkod okuyucuya çeviren Barkod 657, CAS koyu/açık tema, canlı günlük ve toplam tarama sayaçları ve 1,97 MiB tek-EXE mimarisiyle yenilendi."
+title: "Barkod 657 v2.1.0 Yayımlandı: 1,97 MiB Barkod Okuyucu ve Kullanım Kılavuzu"
+description: "Telefon kamerasını anlık barkod okuyucuya çeviren Barkod 657, koyu ve açık tema, canlı günlük ve toplam tarama sayaçları ve 1,97 MiB tek-EXE mimarisiyle yenilendi."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
 odakAnahtar: "barkod 657"
@@ -8,10 +8,10 @@ hedefAnahtarlar: ["barkod 657", "telefon barkod okuyucu", "uyap barkod okutma"]
 etiketler: ["barkod", "windows uygulaması", "kullanım kılavuzu"]
 kaynak: "https://barkod.657.com.tr/"
 gorsel: "./gorseller/kapak-barkod-657-v210.png"
-gorselAlt: "Barkod 657 v2.1.0 CAS koyu tema web arayüzü, canlı bugün ve toplam tarama sayaçları"
+gorselAlt: "Barkod 657 v2.1.0 koyu tema web arayüzü, canlı bugün ve toplam tarama sayaçları"
 ---
 
-Telefon kamerasını bilgisayara kablosuz barkod okuyucu olarak bağlayan **[Barkod 657](https://barkod.657.com.tr/)**, **v2.1.0** sürümüyle tamamen yenilendi. Önceki **155 MiB** boyutundaki paket yerine native Windows (WPF / .NET Framework 4.6.2) mimarisiyle **1,97 MiB** tek dosya (`.exe`) hâline getirildi. Tüm web ve masaüstü arayüzleri **CAS koyu ve açık tema** standardına geçirildi.
+Telefon kamerasını bilgisayara kablosuz barkod okuyucu olarak bağlayan **[Barkod 657](https://barkod.657.com.tr/)**, **v2.1.0** sürümüyle tamamen yenilendi. Önceki **155 MiB** boyutundaki paket yerine native Windows (WPF / .NET Framework 4.6.2) mimarisiyle **1,97 MiB** tek dosya (`.exe`) hâline getirildi. Tüm web ve masaüstü arayüzleri **koyu ve açık tema** standardına geçirildi.
 
 ## Sürüm ve Doğrulama Bilgileri
 
@@ -29,7 +29,7 @@ Telefon kamerasını bilgisayara kablosuz barkod okuyucu olarak bağlayan **[Bar
 ## v2.1.0 ile Neler Değişti?
 
 - **%98,7 daha küçük paket:** 155 MiB yerine yalnızca **1,97 MiB** tek-EXE.
-- **CAS koyu ve açık tema:** Hem masaüstü uygulamasında hem [barkod.657.com.tr](https://barkod.657.com.tr/) ve mobil tarayıcıda tutarlı CAS arayüzü.
+- **Koyu ve açık tema:** Hem masaüstü uygulamasında hem [barkod.657.com.tr](https://barkod.657.com.tr/) ve mobil tarayıcıda tutarlı bir arayüz.
 - **Canlı günlük ve toplam sayaçlar:** Uygulama ve web arayüzünde Türkiye saatine göre **Bugün taranan** ve **Toplam taranan** barkod sayıları anlık olarak gösterilir.
 - **Sürüm kontrolü:** [`version.json`](https://barkod.657.com.tr/downloads/version.json) ve [`barkod.exe.sha256`](https://barkod.657.com.tr/downloads/barkod.exe.sha256) canlı olarak yayımlanıyor.
 - **Sadeleştirme:** PTT tarafındaki Turnstile engeli nedeniyle çalışmayan takip ve test sayfaları tamamen kaldırıldı.

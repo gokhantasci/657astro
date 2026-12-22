@@ -1,6 +1,6 @@
 ---
 title: "Derdest v1.4.1: Derdest Dosya ve Gecikmeli Yargı Takip Uygulaması"
-description: "Mahkeme kalemleri için SQLite tabanlı, Office gerektirmeyen, Excel/Word rapor üreten ve CAS koyu/açık tema ile çalışan 0,97 MiB tek-EXE derdest dosya takip uygulaması."
+description: "Mahkeme kalemleri için SQLite tabanlı, Office gerektirmeyen, Excel/Word rapor üreten ve koyu/açık tema ile çalışan 0,97 MiB tek-EXE derdest dosya takip uygulaması."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
 odakAnahtar: "derdest dosya takip"
@@ -24,7 +24,7 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## v1.4.1 ile Öne Çıkan Özellikler
 
-- **CAS koyu ve açık tema:** Tüm yüzeyler, sol menü, uyarılar ve tablolar `657.com.tr` CAS renk standardına geçirildi.
+- **Koyu ve açık tema:** Tüm yüzeyler, sol menü, uyarılar ve tablolar `657.com.tr` renk standardına geçirildi.
 - **Tek `X` ve `Diğer / Açıklama` kuralı:** Excel gecikmeli yargı raporunda bir satırda **en fazla bir** gecikme nedeni sütununa **`X`** atılır. Standart nedenlerden (`Bekletici Mesele`, `Yakalama Kararları`, `ATK Raporu` vb.) biri seçiliyse `Diğer` ve `Açıklama` boş kalır; yalnızca `Diğer` durumunda açıklama sütunu doldurulur.
 - **Mevcut gecikme sebebi korunur:** Yeni Excel/JSON içe aktarmalarında daha önce girilmiş gecikme sebepleri silinmez; yalnız boş alanlar tamamlanır.
 - **Çevrimdışı çalışma:** Veritabanı tamamen kendi bilgisayarınızda tutulur. İsteğe bağlı yerel ağ (LAN) duyuru özelliği yalnızca aynı ağdaki Komisyon ↔ Mahkeme iletişimi için kullanılır.

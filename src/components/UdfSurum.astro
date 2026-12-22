@@ -1,0 +1,76 @@
+---
+import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import mac from '../data/udf-macos.json';
+interface Props { version: string }
+const { version } = Astro.props;
+const paketler = mac.packages.map(p => {
+  const path = '/.astro/udf-macos/' + p.file;
+  const yerel = import.meta.env.DEV && existsSync('.' + path);
+  // Mac sürümleri imza ve gerçek cihaz kabulünden sonra sürüm varlığı olarak sunulur.
+  const adres = 'https://github.com/gokhantasci/657astro/releases/download/udf-v' + mac.version + '/' + p.file;
+  return { ...p, yerel, url: yerel ? path : mac.approved ? adres : '',
+    isim: p.arch === 'arm64' ? 'Apple Silicon' : 'Intel',
+    id: 'dosya-' + createHash('sha256').update(new URL(adres).pathname).digest('hex').slice(0, 32),
+    boyut: (p.bytes / 1048576).toLocaleString('tr-TR',{maximumFractionDigits:1}) };
+});
+const hazir = version === 'v' + mac.version && paketler.length === 2 && paketler.every(p => p.url);
+---
+{hazir && <button type="button" data-udf-ac aria-haspopup="dialog" class="mac-ac">macOS</button>}
+<dialog id="udf-surum" aria-labelledby="udf-baslik">
+  <form method="dialog">
+    <div><strong>UDF Belge Stüdyosu</strong><span>{version}</span></div>
+    <button aria-label="Kapat" autofocus>×</button>
+  </form>
+  <section>
+    <h3 id="udf-baslik">Mac’te kullanma</h3>
+    {hazir ? <>
+      <p>Apple menüsünden “Bu Mac Hakkında”yı açın. Çip alanında Apple M serisi yazıyorsa Apple Silicon, işlemci alanında Intel yazıyorsa Intel paketini seçin.</p>
+      {paketler.some(p => p.yerel) && <p class="uyari">Yerel test sürümü · Paketler imzasızdır. macOS üzerinde açılış henüz doğrulanmadı.</p>}
+      <div class="paketler">
+        {paketler.map(p => <div>
+          <a href={p.url} download data-yerel-paket={p.yerel || undefined} data-indirme-id={p.yerel ? undefined : p.id} data-mac-paket={p.arch}>
+            <strong>{p.isim}</strong><span>ZIP · {p.boyut} MiB</span>
+          </a>
+          <details><summary>SHA-256</summary><code>{p.sha256}</code></details>
+        </div>)}
+      </div>
+      <p>macOS 12 ve üzeri için hazırlandı. UDF ve DOCX dosyalarını açın. UDF, Word veya metin olarak kaydedin. PDF için yazdırma penceresini kullanın.</p>
+    </> : <p>Mac sürümü test aşamasında. Şimdilik <a href="https://udf.657.com.tr/">web editörünü açın</a>.</p>}
+    <h3>Belgeyle çalışma</h3>
+    <ol>
+      <li>Bir dosya için <b>Dönüştür</b>, birden fazlası için <b>Birleştir</b> seçeneğini açın. Geri düğmesiyle başlangıca dönebilirsiniz.</li>
+      <li>Gerekirse <b>KVKK</b> incelemesini çalıştırın. Görselleri ve bulunamayan kişisel bilgileri ayrıca kontrol edin.</li>
+      <li>Sayfa düzenini kontrol edin ve kopyayı farklı bir adla kaydedin. Yeni kopya kaynak belgenin elektronik imzasını taşımaz.</li>
+    </ol>
+  </section>
+</dialog>
+<style>
+  button{cursor:pointer;font:inherit;color:var(--color-ink);border:1px solid var(--color-rule);background:var(--color-paper);border-radius:8px}
+  .mac-ac{min-height:36px;font-size:13px;font-weight:600;padding:0 14px}
+  button:hover{border-color:var(--color-muted)}
+  dialog{width:min(540px,94vw);max-height:88dvh;padding:0;color:var(--color-ink);background:var(--color-paper);border:1px solid var(--color-rule);border-radius:16px}
+  dialog::backdrop{background:rgb(0 0 0 / .52)}
+  form,form div{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  form{padding:14px 20px;border-bottom:1px solid var(--color-rule);position:sticky;top:0;background:var(--color-paper)}
+  form div{flex:1;justify-content:flex-start}
+  form button{width:36px;height:36px;font-size:22px;line-height:1}
+  section{padding:18px 20px;font-size:14px;line-height:1.6}
+  h3{font-size:16px;margin:0}
+  p,ol{margin:8px 0 16px}
+  ol{padding-left:20px;margin-bottom:0}
+  li+li{margin-top:6px}
+  span,details{font-size:12px;color:var(--color-muted)}
+  .uyari{padding:10px 12px;border-left:3px solid var(--dos-vurgu);background:var(--color-paper-2)}
+  .paketler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .paketler a{display:grid;border:1px solid var(--color-rule);background:var(--color-paper-2);padding:12px;border-radius:10px;text-decoration:none}
+  .paketler a:hover{border-color:currentColor}
+  .paketler strong:after{content:" ↓"}
+  summary{cursor:pointer;padding:6px 0}
+  code{overflow-wrap:anywhere;white-space:normal}
+  @media(max-width:420px){.paketler{grid-template-columns:1fr}}
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#udf-surum');
+  document.querySelectorAll('[data-udf-ac]').forEach(el=>el.addEventListener('click',()=>dialog?.showModal()));
+</script>

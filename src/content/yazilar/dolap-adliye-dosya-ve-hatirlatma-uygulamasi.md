@@ -1,6 +1,6 @@
 ---
 title: "Dolap v1.1.3: Adliye Dosya, Hatırlatma ve Takvim Takip Uygulaması"
-description: "Birim bazlı esas/karar takibi, resmî ve adli tatil işaretli takvim, canlı 657 tatil/tebligat senkronu, otomatik günlük yedek ve CAS koyu/açık temasıyla yenilenen Dolap."
+description: "Birim bazlı esas/karar takibi, resmî ve adli tatil işaretli takvim, canlı 657 tatil/tebligat senkronu, otomatik günlük yedek ve koyu/açık temasıyla yenilenen Dolap."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
 odakAnahtar: "dolap dosya takip"
@@ -9,7 +9,7 @@ etiketler: ["dolap", "windows uygulaması", "dosya takibi"]
 kaynak: "https://657.com.tr/dosyalar/"
 ---
 
-**Dolap** (Müdürün Dolabı), adliye birimlerinde dosya, hatırlatma, duruşma ve günlük iş takibini tek yerde toplamak için geliştirilmiş **4,24 MiB** tek dosya (`.exe`) Windows uygulamasıdır. **v1.1.3** sürümüyle tamamen **CAS koyu ve açık tema** standardına geçirildi ve `657.com.tr` ortak veri kaynaklarına bağlandı.
+**Dolap** (Müdürün Dolabı), adliye birimlerinde dosya, hatırlatma, duruşma ve günlük iş takibini tek yerde toplamak için geliştirilmiş **4,24 MiB** tek dosya (`.exe`) Windows uygulamasıdır. **v1.1.3** sürümüyle tamamen **koyu ve açık tema** standardına geçirildi ve `657.com.tr` ortak veri kaynaklarına bağlandı.
 
 ## Sürüm ve Doğrulama Bilgileri
 
@@ -24,7 +24,7 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## v1.1.3 ile Neler Yenilendi?
 
-- **CAS koyu ve açık tema:** Tüm paneller, menüler, uyarılar ve formlar `657.com.tr` CAS standardıyla uyumlu.
+- **Koyu ve açık tema:** Tüm paneller, menüler, uyarılar ve formlar `657.com.tr` tasarımıyla uyumlu.
 - **Sadeleşmiş yapı:** Harici gömülü uygulama modülleri kaldırıldı; diğer 657 araçları **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden bağımsız olarak çalışır.
 - **Renkli tatil işaretli takvim:** Açılır takvimde **resmî tatiller kırmızı**, **hafta sonları kehribar** ve **adli tatil günleri mavi** olarak belirgin biçimde işaretlenir.
 - **Ortak canlı kaynaklar:** Resmî tatiller (`tatiller.json`) ve tebligat ücretleri (`tebligat-ucretleri.json`) diğer 657 uygulamalarıyla aynı canlı kaynaktan (GitHub yedekli) güncellenir.
