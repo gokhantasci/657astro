@@ -58,7 +58,7 @@ const jsonLd = [
           </p>
         </div>
         <div class="staj-ust-aksiyon">
-          <button type="button" class="btn btn--quiet btn--kucuk" data-staj-sablon-toggle aria-expanded="false">
+          <button type="button" class="btn btn--quiet btn--kucuk" data-staj-sablon-toggle aria-expanded="true">
             Şablon metinleri
           </button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-staj-tatil-toggle aria-expanded="false">
@@ -85,44 +85,44 @@ const jsonLd = [
     <!-- Bildirim alanı -->
     <div class="staj-bildirim" role="status" aria-live="polite" data-staj-toast hidden></div>
 
-    <!-- Açılır Şablon Metinleri Paneli -->
-    <section class="panel staj-panel" aria-labelledby="sablon-baslik" data-staj-sablon-panel hidden data-solid>
+    <!-- Açık Şablon Metinleri Paneli -->
+    <section class="panel staj-panel" aria-labelledby="sablon-baslik" data-staj-sablon-panel data-solid>
       <div class="panel__head">
         <h2 id="sablon-baslik">Şablon metinleri (isteğe bağlı düzenlenebilir)</h2>
-        <button type="button" class="btn btn--quiet btn--kucuk" data-staj-sablon-kapat>Kapat</button>
+        <button type="button" class="btn btn--quiet btn--kucuk" data-staj-sablon-kapat>Gizle</button>
       </div>
       <p class="staj-yardim">
-        Planlama sırasında sadece 3 alan sorulur. Aşağıdaki şablon metinleri yeni kayıtlara otomatik eklenir ve Excel
+        Aşağıdaki komisyon, birim, varsayılan staj süresi ve amir bilgileri yeni kayıtlara otomatik eklenir ve Excel
         çıktısında yer alır.
       </p>
-      <div class="staj-sablon-izgara">
-        <div class="staj-alan staj-alan--genis">
-          <label for="staj-komisyon">Komisyon adı (Excel A1)</label>
+      <div class="staj-sablon-satirlar">
+        <div class="staj-alan">
+          <label for="staj-komisyon">Komisyon Adı</label>
           <input id="staj-komisyon" type="text" data-sablon="komisyonAdi" value={DEFAULT_KOMISYON_ADI} />
         </div>
-        <div class="staj-alan">
-          <label for="staj-tpl-dogum">Doğum tarihi ve yeri</label>
-          <input id="staj-tpl-dogum" type="text" data-sablon="dogumTarihiYeri" value={DEFAULT_SABLON.dogumTarihiYeri} />
+        <div class="staj-sablon-2li">
+          <div class="staj-alan">
+            <label for="staj-tpl-birim">Staj Yaptığı Birim</label>
+            <input id="staj-tpl-birim" type="text" data-sablon="birimAdi" value={DEFAULT_SABLON.birimAdi} />
+          </div>
+          <div class="staj-alan">
+            <label for="staj-tpl-sure">Birimdeki Staj Süresi (gün)</label>
+            <input id="staj-tpl-sure" type="number" min="1" max="30" step="1" value="15" inputmode="numeric" data-staj-sure />
+          </div>
         </div>
-        <div class="staj-alan">
-          <label for="staj-tpl-tel">Telefon</label>
-          <input id="staj-tpl-tel" type="text" data-sablon="telefon" value={DEFAULT_SABLON.telefon} />
-        </div>
-        <div class="staj-alan staj-alan--birim">
-          <label for="staj-tpl-birim">Staj yaptığı birim</label>
-          <input id="staj-tpl-birim" type="text" data-sablon="birimAdi" value={DEFAULT_SABLON.birimAdi} />
-        </div>
-        <div class="staj-alan">
-          <label for="staj-tpl-unvan">Amir ünvanı</label>
-          <input id="staj-tpl-unvan" type="text" data-sablon="amirUnvan" value={DEFAULT_SABLON.amirUnvan} />
-        </div>
-        <div class="staj-alan">
-          <label for="staj-tpl-amir">Amir adı soyadı</label>
-          <input id="staj-tpl-amir" type="text" data-sablon="amirAdSoyad" value={DEFAULT_SABLON.amirAdSoyad} />
-        </div>
-        <div class="staj-alan">
-          <label for="staj-tpl-sicil">Amir sicil no</label>
-          <input id="staj-tpl-sicil" type="text" data-sablon="amirSicilNo" value={DEFAULT_SABLON.amirSicilNo} />
+        <div class="staj-sablon-3lu">
+          <div class="staj-alan">
+            <label for="staj-tpl-unvan">Amir Ünvanı</label>
+            <input id="staj-tpl-unvan" type="text" data-sablon="amirUnvan" value={DEFAULT_SABLON.amirUnvan} />
+          </div>
+          <div class="staj-alan">
+            <label for="staj-tpl-amir">Adı Soyadı</label>
+            <input id="staj-tpl-amir" type="text" data-sablon="amirAdSoyad" value={DEFAULT_SABLON.amirAdSoyad} />
+          </div>
+          <div class="staj-alan">
+            <label for="staj-tpl-sicil">Sicil No</label>
+            <input id="staj-tpl-sicil" type="text" data-sablon="amirSicilNo" value={DEFAULT_SABLON.amirSicilNo} />
+          </div>
         </div>
       </div>
       <div class="staj-aksiyonlar">
@@ -171,14 +171,14 @@ const jsonLd = [
       <div class="staj-tatil-liste" data-staj-tatil-liste></div>
     </section>
 
-    <!-- 3 Alanlı Hızlı Stajyer Planlama Formu -->
+    <!-- Stajyer Planlama Formu -->
     <section class="panel staj-panel staj-plan-panel" aria-labelledby="plan-baslik" data-solid>
       <div class="panel__head">
-        <h2 id="plan-baslik" data-staj-form-baslik>Stajyer planla (3 alan)</h2>
-        <span class="panel__not">Diğer bilgiler şablon metin olarak otomatik eklenir</span>
+        <h2 id="plan-baslik" data-staj-form-baslik>Stajyer bilgileri ve planla</h2>
+        <span class="panel__not">Birim, süre ve amir bilgileri yukarıdaki şablondan alınır</span>
       </div>
-      <form class="staj-plan-form" data-staj-form>
-        <div class="staj-alan staj-alan--ad">
+      <form class="staj-plan-form staj-plan-form--genis" data-staj-form>
+        <div class="staj-alan">
           <label for="staj-ad">Stajyer adı soyadı</label>
           <input
             id="staj-ad"
@@ -190,6 +190,26 @@ const jsonLd = [
           />
         </div>
         <div class="staj-alan">
+          <label for="staj-dogum">Doğum tarihi ve yeri</label>
+          <input
+            id="staj-dogum"
+            type="text"
+            autocomplete="off"
+            placeholder={DEFAULT_SABLON.dogumTarihiYeri}
+            data-staj-dogum
+          />
+        </div>
+        <div class="staj-alan">
+          <label for="staj-tel">Telefon</label>
+          <input
+            id="staj-tel"
+            type="text"
+            autocomplete="off"
+            placeholder={DEFAULT_SABLON.telefon}
+            data-staj-tel
+          />
+        </div>
+        <div class="staj-alan">
           <label for="staj-baslangic">Başlama tarihi</label>
           <div class="staj-tarih-satir">
             <input id="staj-baslangic" type="date" required data-staj-baslangic />
@@ -197,20 +217,6 @@ const jsonLd = [
               Bugün
             </button>
           </div>
-        </div>
-        <div class="staj-alan staj-alan--sure">
-          <label for="staj-sure">Staj süresi (gün)</label>
-          <input
-            id="staj-sure"
-            type="number"
-            min="1"
-            max="30"
-            step="1"
-            value="15"
-            inputmode="numeric"
-            required
-            data-staj-sure
-          />
         </div>
         <div class="staj-form-btnler">
           <button type="submit" class="btn" data-staj-kaydet>Planla</button>
@@ -220,31 +226,31 @@ const jsonLd = [
 
       <!-- Yalnız düzenleme sırasında açılan isteğe bağlı kayıt şablon alanları -->
       <div class="staj-kayit-sablon" data-staj-edit-sablon hidden>
-        <p class="staj-kayit-sablon__baslik">Bu kaydın şablon metinleri (isteğe bağlı düzenlenebilir)</p>
-        <div class="staj-sablon-izgara">
-          <div class="staj-alan">
-            <label for="edit-dogum">Doğum tarihi ve yeri</label>
-            <input id="edit-dogum" type="text" data-edit="dogumTarihiYeri" />
+        <p class="staj-kayit-sablon__baslik">Bu kaydın birim, süre ve amir bilgileri (isteğe bağlı düzenlenebilir)</p>
+        <div class="staj-sablon-satirlar">
+          <div class="staj-sablon-2li">
+            <div class="staj-alan">
+              <label for="edit-birim">Staj Yaptığı Birim</label>
+              <input id="edit-birim" type="text" data-edit="birimAdi" />
+            </div>
+            <div class="staj-alan">
+              <label for="edit-sure">Birimdeki Staj Süresi (gün)</label>
+              <input id="edit-sure" type="number" min="1" max="30" step="1" data-edit="stajSuresi" />
+            </div>
           </div>
-          <div class="staj-alan">
-            <label for="edit-tel">Telefon</label>
-            <input id="edit-tel" type="text" data-edit="telefon" />
-          </div>
-          <div class="staj-alan">
-            <label for="edit-birim">Birim adı</label>
-            <input id="edit-birim" type="text" data-edit="birimAdi" />
-          </div>
-          <div class="staj-alan">
-            <label for="edit-unvan">Amir ünvanı</label>
-            <input id="edit-unvan" type="text" data-edit="amirUnvan" />
-          </div>
-          <div class="staj-alan">
-            <label for="edit-amir">Amir adı soyadı</label>
-            <input id="edit-amir" type="text" data-edit="amirAdSoyad" />
-          </div>
-          <div class="staj-alan">
-            <label for="edit-sicil">Amir sicil no</label>
-            <input id="edit-sicil" type="text" data-edit="amirSicilNo" />
+          <div class="staj-sablon-3lu">
+            <div class="staj-alan">
+              <label for="edit-unvan">Amir Ünvanı</label>
+              <input id="edit-unvan" type="text" data-edit="amirUnvan" />
+            </div>
+            <div class="staj-alan">
+              <label for="edit-amir">Adı Soyadı</label>
+              <input id="edit-amir" type="text" data-edit="amirAdSoyad" />
+            </div>
+            <div class="staj-alan">
+              <label for="edit-sicil">Sicil No</label>
+              <input id="edit-sicil" type="text" data-edit="amirSicilNo" />
+            </div>
           </div>
         </div>
       </div>
@@ -412,11 +418,23 @@ const jsonLd = [
 
   .staj-plan-form {
     display: grid;
-    grid-template-columns: minmax(180px, 2fr) minmax(195px, 1.25fr) minmax(120px, 0.75fr) auto;
+    grid-template-columns: minmax(170px, 1.4fr) minmax(170px, 1.2fr) minmax(140px, 0.9fr) minmax(195px, 1.2fr) auto;
     gap: 10px;
     align-items: end;
   }
 
+  .staj-sablon-satirlar {
+    display: grid;
+    gap: 10px;
+  }
+
+  .staj-sablon-2li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+    gap: 10px;
+  }
+
+  .staj-sablon-3lu,
   .staj-sablon-izgara {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -817,6 +835,8 @@ const jsonLd = [
 
   @media (max-width: 680px) {
     .staj-plan-form,
+    .staj-sablon-2li,
+    .staj-sablon-3lu,
     .staj-sablon-izgara,
     .staj-tatil-form {
       grid-template-columns: 1fr;

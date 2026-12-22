@@ -25,9 +25,10 @@ test('staj defteri: 3-alanlı planlama, şablon senkronu, tatil hesabı ve Excel
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/staj-defteri/', { waitUntil: 'networkidle' });
 
-  // Ana planlama formunda yalnız 3 erişilebilir girdi olmalı (yerel tarih bileşeni asıl date input'u aria-hidden saklar)
+  // Şablon metinleri açık gelmeli; stajyer formunda ad, doğum, telefon ve başlama tarihi yer almalı
+  await expect(page.locator('[data-staj-sablon-panel]')).toBeVisible();
   const formInputs = page.locator('[data-staj-form] input:not([aria-hidden="true"])');
-  await expect(formInputs).toHaveCount(3);
+  await expect(formInputs).toHaveCount(4);
   await expect(page.locator('[data-staj-edit-sablon]')).toBeHidden();
 
   // 26.10.2026 - 5 gün (28 Ekim yarım gün, 29 Ekim tam gün)
@@ -44,8 +45,7 @@ test('staj defteri: 3-alanlı planlama, şablon senkronu, tatil hesabı ve Excel
   await page.locator('[data-staj-kaydet]').click();
   await expect(page.locator('.staj-satir')).toHaveCount(1);
 
-  // Şablon metinlerini düzenleyip tüm kayıtlara uygula
-  await page.locator('[data-staj-sablon-toggle]').click();
+  // Şablon metinlerini düzenleyip tüm kayıtlara uygula (panel zaten açık)
   await expect(page.locator('[data-staj-sablon-panel]')).toBeVisible();
   await page.locator('[data-sablon="birimAdi"]').fill('Sakarya 2. Asliye Ceza Mahkemesi');
   await page.locator('[data-sablon="amirUnvan"]').fill('Hâkim');

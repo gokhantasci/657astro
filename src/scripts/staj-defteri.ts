@@ -61,6 +61,8 @@ if (app) {
   const formEl = qs<HTMLFormElement>('[data-staj-form]');
   const formBaslikEl = qs<HTMLElement>('[data-staj-form-baslik]');
   const adInput = qs<HTMLInputElement>('[data-staj-ad]');
+  const dogumInput = qs<HTMLInputElement>('[data-staj-dogum]');
+  const telInput = qs<HTMLInputElement>('[data-staj-tel]');
   const baslangicInput = qs<HTMLInputElement>('[data-staj-baslangic]');
   const sureInput = qs<HTMLInputElement>('[data-staj-sure]');
   const kaydetBtn = qs<HTMLButtonElement>('[data-staj-kaydet]');
@@ -133,13 +135,13 @@ if (app) {
     const prevDogum = state.sablon.dogumTarihiYeri;
     const prevTel = state.sablon.telefon;
     const val = (name: string) =>
-      qs<HTMLInputElement>(`[data-sablon="${name}"]`).value.trim();
+      app!.querySelector<HTMLInputElement>(`[data-sablon="${name}"]`)?.value.trim() ?? '';
 
     return {
       komisyonAdi: val('komisyonAdi') || DEFAULT_KOMISYON_ADI,
       sablon: {
-        dogumTarihiYeri: val('dogumTarihiYeri') || DEFAULT_SABLON.dogumTarihiYeri,
-        telefon: val('telefon') || DEFAULT_SABLON.telefon,
+        dogumTarihiYeri: state.sablon.dogumTarihiYeri || DEFAULT_SABLON.dogumTarihiYeri,
+        telefon: state.sablon.telefon || DEFAULT_SABLON.telefon,
         birimAdi: val('birimAdi') || DEFAULT_SABLON.birimAdi,
         amirUnvan: val('amirUnvan') || DEFAULT_SABLON.amirUnvan,
         amirAdSoyad: val('amirAdSoyad') || DEFAULT_SABLON.amirAdSoyad,
@@ -291,9 +293,11 @@ if (app) {
   function clearForm(): void {
     editingId = null;
     adInput.value = '';
+    dogumInput.value = '';
+    telInput.value = '';
     baslangicInput.value = todayIso();
     sureInput.value = String(state.varsayilanSure);
-    formBaslikEl.textContent = 'Stajyer planla (3 alan)';
+    formBaslikEl.textContent = 'Stajyer bilgileri ve planla';
     kaydetBtn.textContent = 'Planla';
     vazgecBtn.hidden = true;
     editSablonPanel.hidden = true;
@@ -518,10 +522,10 @@ if (app) {
       editBtn.addEventListener('click', () => {
         editingId = s.id;
         adInput.value = s.adayAdiSoyadi;
+        dogumInput.value = s.dogumTarihiYeri;
+        telInput.value = s.telefon;
         baslangicInput.value = s.baslangic;
-        sureInput.value = String(clampSure(s.stajSuresi));
-        qs<HTMLInputElement>('[data-edit="dogumTarihiYeri"]').value = s.dogumTarihiYeri;
-        qs<HTMLInputElement>('[data-edit="telefon"]').value = s.telefon;
+        qs<HTMLInputElement>('[data-edit="stajSuresi"]').value = String(clampSure(s.stajSuresi));
         qs<HTMLInputElement>('[data-edit="birimAdi"]').value = s.birimAdi;
         qs<HTMLInputElement>('[data-edit="amirUnvan"]').value = s.amirUnvan;
         qs<HTMLInputElement>('[data-edit="amirAdSoyad"]').value = s.amirAdSoyad;
@@ -694,22 +698,25 @@ if (app) {
       baslangicInput.focus();
       return;
     }
-    const sure = Number(sureInput.value);
-    if (!Number.isFinite(sure) || sure < 1 || sure > 30) {
+    const sureRaw = editingId ? Number(qs<HTMLInputElement>('[data-edit="stajSuresi"]').value) : Number(sureInput.value);
+    if (!Number.isFinite(sureRaw) || sureRaw < 1 || sureRaw > 30) {
       showToast('Staj süresi 1 ile 30 gün arasında olmalıdır.', true);
-      sureInput.focus();
+      (editingId ? qs<HTMLInputElement>('[data-edit="stajSuresi"]') : sureInput).focus();
       return;
     }
 
-    state.varsayilanSure = clampSure(sure);
+    const dogumVal = dogumInput.value.trim();
+    const telVal = telInput.value.trim();
+    const sureVal = clampSure(sureRaw);
+    if (!editingId) state.varsayilanSure = sureVal;
     if (editingId) {
       const existing = state.stajlar.find(s => s.id === editingId);
       if (existing) {
         existing.adayAdiSoyadi = ad;
         existing.baslangic = baslangic;
-        existing.stajSuresi = state.varsayilanSure;
-        existing.dogumTarihiYeri = qs<HTMLInputElement>('[data-edit="dogumTarihiYeri"]').value.trim();
-        existing.telefon = qs<HTMLInputElement>('[data-edit="telefon"]').value.trim();
+        existing.stajSuresi = sureVal;
+        existing.dogumTarihiYeri = dogumVal || existing.dogumTarihiYeri;
+        existing.telefon = telVal || existing.telefon;
         existing.birimAdi = qs<HTMLInputElement>('[data-edit="birimAdi"]').value.trim();
         existing.amirUnvan = qs<HTMLInputElement>('[data-edit="amirUnvan"]').value.trim();
         existing.amirAdSoyad = qs<HTMLInputElement>('[data-edit="amirAdSoyad"]').value.trim();
@@ -721,10 +728,10 @@ if (app) {
       state.stajlar.push({
         id: newId(),
         adayAdiSoyadi: ad,
-        dogumTarihiYeri: tpl.dogumTarihiYeri,
-        telefon: tpl.telefon,
+        dogumTarihiYeri: dogumVal || tpl.dogumTarihiYeri,
+        telefon: telVal || tpl.telefon,
         birimAdi: tpl.birimAdi,
-        stajSuresi: state.varsayilanSure,
+        stajSuresi: sureVal,
         amirUnvan: tpl.amirUnvan,
         amirAdSoyad: tpl.amirAdSoyad,
         amirSicilNo: tpl.amirSicilNo,
@@ -733,7 +740,7 @@ if (app) {
         gonderimTarihi: null,
         createdAt: new Date().toISOString(),
       });
-      showToast(`Staj planlandı: ${ad} (${state.varsayilanSure} gün)`);
+      showToast(`Staj planlandı: ${ad} (${sureVal} gün)`);
     }
 
     saveState();
@@ -786,7 +793,10 @@ if (app) {
           b.classList.toggle('is-active', b.dataset.filtre === activeFilter);
         }
       }
-      if (d.sablonAcik === true) {
+      if (d.sablonAcik === false) {
+        sablonPanel.hidden = true;
+        sablonToggle?.setAttribute('aria-expanded', 'false');
+      } else {
         sablonPanel.hidden = false;
         sablonToggle?.setAttribute('aria-expanded', 'true');
       }
