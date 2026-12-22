@@ -4,8 +4,8 @@ description: "Gösterilen tam sayının tek mi çift mi olduğunu belirleyin."
 date: "2026-12-22"
 kategori: ["Araçlar"]
 odakAnahtar: "tek mi, çift mi? hızlı okuma egzersizi"
-hedefAnahtarlar: ["tek mi, çift mi? hızlı okuma egzersizi", "göz kasları ve görme alanı", "anlayarak hızlı okuma"]
-etiketler: ["tek mi, çift mi? hızlı okuma egzersizi", "göz kasları ve görme alanı", "uygulama rehberi"]
+hedefAnahtarlar: ["tek mi, çift mi? hızlı okuma egzersizi", "tek mi", "çift mi? hızlı okuma egzersizi"]
+etiketler: ["tek mi", "çift mi? hızlı okuma egzersizi", "göz kasları ve görme alanı", "uygulama rehberi"]
 ---
 
 **Tek mi, çift mi?**, gösterilen tam sayının tek mi çift mi olduğunu belirleyin.

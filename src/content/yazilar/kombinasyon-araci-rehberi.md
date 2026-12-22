@@ -4,8 +4,8 @@ description: "n öğeden sıra önemsizken r öğe seçmenin yollarını sayın.
 date: "2026-12-22"
 kategori: ["Araçlar"]
 odakAnahtar: "kombinasyon hesaplama"
-hedefAnahtarlar: ["kombinasyon hesaplama", "c(n,r) alt küme sayısı", "olasılık kombinasyon hesabı"]
-etiketler: ["kombinasyon hesaplama", "c(n,r) alt küme sayısı", "uygulama rehberi"]
+hedefAnahtarlar: ["kombinasyon hesaplama", "c(n", "r) alt küme sayısı"]
+etiketler: ["kombinasyon hesaplama", "c(n", "r) alt küme sayısı", "uygulama rehberi"]
 ---
 
 **Kombinasyon hesaplama**, n öğeden sıra önemsizken r öğe seçmenin yollarını sayın.

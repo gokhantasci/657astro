@@ -4,8 +4,8 @@ description: "n öğeden sıra önemliyken r öğe dizmenin yollarını sayın."
 date: "2026-12-22"
 kategori: ["Araçlar"]
 odakAnahtar: "permütasyon hesaplama"
-hedefAnahtarlar: ["permütasyon hesaplama", "p(n,r) sıralama sayısı", "faktöriyel permütasyon aracı"]
-etiketler: ["permütasyon hesaplama", "p(n,r) sıralama sayısı", "uygulama rehberi"]
+hedefAnahtarlar: ["permütasyon hesaplama", "p(n", "r) sıralama sayısı"]
+etiketler: ["permütasyon hesaplama", "p(n", "r) sıralama sayısı", "uygulama rehberi"]
 ---
 
 **Permütasyon hesaplama**, n öğeden sıra önemliyken r öğe dizmenin yollarını sayın.
