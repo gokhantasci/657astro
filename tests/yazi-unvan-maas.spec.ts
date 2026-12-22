@@ -43,7 +43,7 @@ test('kaloriferci atanma şartları yazısında kadrolu, sözleşmeli, emekli ma
   expect(tlHucreler.filter(t => /TL$/.test(t.trim())).length).toBeGreaterThanOrEqual(6);
 
   // İçindekiler menüsünde maaş bölümü bağlantısı olmalı
-  await expect(page.locator('.yazi-icindekiler a[href="#guncel-maas-ve-hesaplama"]')).toBeVisible();
+  await expect(page.locator('.yazi-icindekiler a[href="#guncel-maas-ve-hesaplama"]:visible')).toBeVisible();
 
   // Masaüstü taşma kontrolü
   const masaustuTasma = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

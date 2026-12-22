@@ -227,7 +227,7 @@ const ld = [
       <summary aria-label="Menü"><Icon name="menu" size={22}/></summary>
       <nav class="menu__panel" aria-label="Mobil menü">
        {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href)?'page':undefined}>{l.label}</a>)}
-       {kurumsal.slice(0, 3).map(l => <a href={l.href}>{l.label}</a>)}
+       {kurumsal.slice(0, 3).filter(l => !ana.some(a => a.href === l.href)).map(l => <a href={l.href}>{l.label}</a>)}
       </nav>
      </details>
     </div>

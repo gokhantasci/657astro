@@ -1,4 +1,5 @@
 import './haberler';
+import './sonuca-odak';
 import {aracSorgulandi} from './arac-kullanim';
 import { normalize, aramaMetni } from '../lib/normalize';
 import { gosterilecekSayaclar } from '../lib/sayac-gorunumu';
@@ -25,6 +26,9 @@ function duyurularaGit(){
  document.querySelectorAll<HTMLDetailsElement>('.menu[open]').forEach(m=>m.open=false);
  requestAnimationFrame(()=>{hedef.scrollIntoView({block:'start',behavior:azHareket.matches?'auto':'smooth'});hedef.focus({preventScroll:true});});
 }
+// Açık mobil menü, dışına dokununca veya Esc ile kapanır.
+document.addEventListener('pointerdown',e=>{for(const m of document.querySelectorAll<HTMLDetailsElement>('details.menu[open]'))if(!m.contains(e.target as Node))m.open=false;});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=document.querySelector<HTMLDetailsElement>('details.menu[open]');if(m){m.open=false;m.querySelector('summary')?.focus();}});
 window.addEventListener('hashchange',duyurularaGit);
 document.addEventListener('click',e=>{const a=(e.target as Element).closest<HTMLAnchorElement>('a[href="/#duyurular"]');if(a&&location.pathname==='/')setTimeout(duyurularaGit,0);});
 if(location.hash==='#duyurular')window.addEventListener('load',duyurularaGit,{once:true});

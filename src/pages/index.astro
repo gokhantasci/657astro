@@ -274,8 +274,18 @@ const jsonLd = [
       track.addEventListener('touchstart', () => clearTimeout(auto), {passive:true});
       track.addEventListener('touchend', schedule, {passive:true});
       track.addEventListener('touchcancel', schedule);
+      // Mobilde manşet yüksekliği görünen haberi izler; kısa özetin altında boşluk kalmaz.
+      const mobil = matchMedia('(max-width: 900px)');
+      const haberSeridi = track.querySelector('.sade-art') !== null;
+      function boyla() {
+        if (!haberSeridi) return;
+        track.style.height = mobil.matches && cards[current] ? `${cards[current].offsetHeight}px` : '';
+      }
+      mobil.addEventListener('change', boyla);
+      if (haberSeridi) new ResizeObserver(boyla).observe(track);
       function select(i: number) {
         current = i;
+        boyla();
         cards.forEach((card, n) => {
           card.tabIndex = n === i ? 0 : -1;
           const daha = card.closest('x-gonderi')?.querySelector<HTMLButtonElement>('.x-daha');
@@ -893,6 +903,11 @@ const jsonLd = [
   .portal-araclar :global(.vitrin__eylemler) { gap:7px; }
   @media(max-width:900px) {
     .portal-split { grid-template-columns:minmax(0,1fr); }
+    /* Mobilde gizli sekmeler kutuyu uzatmaz; manşet görünen haberin boyunu alır (bkz. boyla). */
+    .gundem > [role=tabpanel][hidden] { display:none !important; }
+    .gundem .manset-alt { margin-top:0; }
+    .sade-recent { display:none !important; }
+    #yazilar .manset { align-items:flex-start; }
     .portal-araclar :global(.vitrin__sag) { position:absolute; top:16px; right:16px; }
     .portal-araclar :global(.vitrin__degis) { top:0; right:0; }
     .portal-araclar :global(.vitrin__sol .vitrin__meta) { flex-wrap:wrap; padding-right:28px; }
@@ -928,7 +943,9 @@ const jsonLd = [
 
   :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart .x-metin) {white-space:normal}
   [data-x-serit] :global(.x-kart:has([data-x-gorsel]) .x-metin) {max-height:5lh}
-  @media(max-width:470px), (min-width:901px) and (max-width:1050px) {
+  /* Sekme adı kelime ortasından bölünmez; dar ekranda iki sütuna geçer. */
+  .gundem-tabs a { overflow-wrap:normal; word-break:normal; min-width:min-content; }
+  @media(max-width:560px), (min-width:901px) and (max-width:1050px) {
     .gundem .gundem-tabs {display:grid;grid-template-columns:1fr 1.45fr;gap:0 6px;padding:4px 8px}
     .gundem .gundem-tabs a {padding:9px 0;font-size:13px}
   }

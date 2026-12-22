@@ -112,7 +112,10 @@ const jsonData = JSON.stringify({ eski, yeni, oranlar: donemlerVeri.oranlar });
 
 <style>
   .asg-bilesen { display: grid; gap: 18px; }
-  .asg-bilesen--gomulu { margin-block: 24px 28px; }
+  /* Yazı içinde metinle aynı hizada durur (.article>.prose iç boşluğu). */
+  .asg-bilesen--gomulu { margin-block: 24px 28px; padding-inline: var(--space-xl); }
+  @media (max-width: 768px) { .asg-bilesen--gomulu { padding-inline: var(--space-lg); } }
+  @media (max-width: 40rem) { .asg-bilesen--gomulu { padding-inline: var(--space-md); } }
   .asg-gomulu-baslik h2 { margin: 0 0 6px; font-size: 1.25rem; color: var(--color-ink); }
   .asg-gomulu-baslik p { margin: 0; font-size: 0.94rem; line-height: 1.5; color: var(--color-ink-2); }
   .asg-gomulu-baslik a { color: var(--color-accent-text); font-weight: 600; }

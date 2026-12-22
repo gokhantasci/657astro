@@ -6,6 +6,8 @@ import { TABLOLAR, GIDER_KALEMLERI, tarifeTutarMetni, type Tablo, type UcretSati
 import { tl, gun } from '../../lib/bicim';
 
 const site = ayarlar.site.url;
+// Mobilde az kullanılan türler kapalı gelir; başlığa dokununca açılır.
+const KATLANIR: Tablo[] = ['eyazisma', 'kep', 'kesifharci'];
 const SEKME: Record<Tablo, { ad: string; birim: string }> = {
   posta: { ad: 'Tebligat', birim: 'tebligat' },
   etebligat: { ad: 'E-Tebligat', birim: 'e-tebligat' },
@@ -48,8 +50,10 @@ const jsonLd = [
       </div>
      </div>
      <div class="yg-gruplar">{TABLOLAR.map(t => (
-      <div class="ucretler" role="region" id={`tablo-${t}`} aria-labelledby={`baslik-${t}`} data-yg-panel={t}>
+      <div class="ucretler" role="region" id={`tablo-${t}`} aria-labelledby={`baslik-${t}`} data-yg-panel={t} data-yg-katlanir={KATLANIR.includes(t) ? '' : undefined}>
        <h3 id={`baslik-${t}`}>{SEKME[t].ad}</h3>
+       {KATLANIR.includes(t) && <button type="button" class="ucretler__katla" aria-expanded="false" aria-controls={`govde-${t}`} data-yg-katla><span class="visually-hidden">{SEKME[t].ad} dönemlerini göster</span></button>}
+       <div class="ucretler__govde" id={`govde-${t}`}>
        <div class="ucretler__ara">
         <label for={`ara-${t}`} class="visually-hidden">{SEKME[t].ad} ücretinde tarihle bul</label>
         <input id={`ara-${t}`} type="search" placeholder="Tarih: 15.03.2024" autocomplete="off" data-yg-ara={t}/>
@@ -70,6 +74,7 @@ const jsonLd = [
        </ol>
        <p class="ucretler__bos" data-yg-bos hidden>Bu tarihe uyan ücret dönemi yok.</p>
        <nav class="yg-pager" aria-label={`${SEKME[t].ad} dönem sayfaları`}><button type="button" class="pin" data-yg-onceki aria-label="Önceki dönemler">‹</button><span data-yg-sayfa>1</span><button type="button" class="pin" data-yg-sonraki aria-label="Sonraki dönemler">›</button></nav>
+       </div>
       </div>
      ))}</div>
     </section>
@@ -138,7 +143,7 @@ TOPLAM : ₺0.00</pre>
  .yg-yan .birak span{font-size:var(--text-xs);line-height:1.45;}
  .yg-gruplar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px;}
  .ucretler{min-width:0;border:1px solid color-mix(in srgb,var(--color-rule) 85%,transparent);border-radius:10px;background:color-mix(in srgb,var(--color-paper-2) 60%,transparent);overflow:hidden;scroll-margin-top:100px;}
- .ucretler h3{font-size:12px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;text-align:center;background:color-mix(in srgb,var(--color-paper-3) 82%,transparent);color:var(--color-ink);border-bottom:1px solid color-mix(in srgb,var(--color-rule) 85%,transparent);margin:0;padding:10px 8px;}
+ .ucretler h3{max-width:none;font-size:12px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;text-align:center;background:color-mix(in srgb,var(--color-paper-3) 82%,transparent);color:var(--color-ink);border-bottom:1px solid color-mix(in srgb,var(--color-rule) 85%,transparent);margin:0;padding:10px 8px;}
  .ucretler__ara{display:block;padding:8px;border-bottom:1px solid color-mix(in srgb,var(--color-rule) 65%,transparent);}
  .ucretler__ara input{width:100%;min-height:36px;font-size:12.5px;padding:0 10px;border-radius:8px;border:1px solid var(--color-rule);background:var(--color-paper-2);color:var(--color-ink);}
  .ucretler__ara .panel__not{display:none;}
@@ -163,7 +168,17 @@ TOPLAM : ₺0.00</pre>
  .yg-hesapla{display:grid;gap:6px;padding:14px 16px 10px;}
  .yg-hesapla small{color:var(--color-muted);font-size:12px;}
  .sekmeler{display:none;}
+ .ucretler{position:relative;}
+ .ucretler__katla{display:none;}
  @media(max-width:1100px){[data-yg] .arac{grid-template-columns:1fr;}.yg-gruplar{grid-template-columns:repeat(5,minmax(0,1fr));}.sonuc,.yg-yan{position:static;}}
  @media(max-width:760px){.yg-gruplar{grid-template-columns:repeat(2,minmax(0,1fr));}.kalemler{grid-template-columns:repeat(2,minmax(0,1fr));}.sekmeler{display:flex;flex-wrap:wrap;}.ucretler__donem{font-size:var(--text-xs);}}
  @media(max-width:400px){.yg-gruplar,.kalemler{grid-template-columns:1fr;}}
+ /* Mobil: başlık dokunmatik aç/kapa; kapalı kutuda gövde gizlenir. */
+ @media(max-width:760px){
+  .ucretler__katla{display:block;position:absolute;inset:0 0 auto 0;height:38px;width:100%;border:0;background:transparent;cursor:pointer;}
+  .ucretler__katla::after{content:"";position:absolute;right:14px;top:14px;width:7px;height:7px;border-right:2px solid var(--color-muted);border-bottom:2px solid var(--color-muted);transform:rotate(45deg);transition:transform .15s;}
+  .ucretler__katla[aria-expanded="true"]::after{transform:rotate(-135deg);top:17px;}
+  .ucretler__katla[aria-expanded="false"] + .ucretler__govde{display:none;}
+  .ucretler:has(> .ucretler__katla[aria-expanded="false"]) h3{border-bottom:0;}
+ }
 </style>

@@ -117,6 +117,10 @@ const jsonLd = [
    </div>
   </section>
  </div>
- <script type="application/json" id="kesin-veri" set:html={JSON.stringify(istemci)}/>
+ <script>
+ // Mobilde resmî tatil yılları kapalı gelir; kullanıcı istediği yılı açar.
+ if (matchMedia('(max-width: 640px)').matches) document.querySelectorAll<HTMLDetailsElement>('.tatiller__yil[open]').forEach(d => d.open = false);
+</script>
+<script type="application/json" id="kesin-veri" set:html={JSON.stringify(istemci)}/>
 </Layout>
 <script>import '../../scripts/kesinlesme';</script>

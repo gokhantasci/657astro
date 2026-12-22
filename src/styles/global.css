@@ -657,7 +657,10 @@ button.kesin-chip.kesin-chip--aktif { border-color: var(--color-accent); backgro
   .ucretler__ara, .dokum, .dokum__eylem { padding-inline: var(--space-md); }
   .birak { margin: var(--space-md); }
   .tatiller__yil ul { grid-template-columns: minmax(0, 1fr); padding-inline: var(--space-md); }
-  .tatiller__yil li { grid-template-columns: 10ch minmax(0, 1fr); }
+  .tatiller__yil li { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-sm); }
+  .tatiller__yil time { white-space: nowrap; }
+  .tatiller__yil summary { flex-wrap: wrap; row-gap: 0; padding-block: 8px; }
+  .tatiller__not { flex-basis: 100%; padding-left: calc(1ch + var(--space-sm)); }
   .tatiller__yil li span:nth-child(2) { display: none; }
   .kesin-gecmis { padding-inline: var(--space-md); }
   .kesin-form { padding: var(--space-md); }

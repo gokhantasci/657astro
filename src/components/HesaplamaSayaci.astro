@@ -60,9 +60,13 @@ const etiket = tur === 'hukuk-sozlugu' ? 'Sözlük kullanım sayacı' : tur === 
   @media (max-width: 640px) {
     .hesap-sayac-serit {
       display: flex;
+      align-items: flex-start;
       font-size: 0.75rem;
       padding: 6px 10px;
     }
+    /* İkon metnin yanında kalır; durum satırı metnin altına iner. */
+    .hesap-sayac-serit__metin { flex: 1 1 0; min-width: 0; }
+    .hesap-sayac-serit [data-sayac-durum] { flex-basis: 100%; padding-left: calc(1rem + 8px); }
   }
 </style>
 

@@ -799,6 +799,32 @@ const baslangicVeri = {
     color: var(--color-ink-2);
     line-height: 1.5;
   }
+  /* Dikey telefonda tablo kart olur: yer + büyüklük üstte, saat · derinlik · harita altta; yana kaydırma gerekmez. */
+  @media (max-width: 640px) {
+    .dep-tablo-sar { overflow-x: visible; }
+    .dep-tablo, .dep-tablo tbody { display: block; }
+    .dep-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :global(.dep-tablo tbody tr.dep-gun-satir), :global(.dep-tablo tbody tr.dep-gun-satir td) { display: block; }
+    :global(.dep-tablo tbody tr[data-id]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "yer mag" "saat harita" "der harita";
+      align-items: center;
+      gap: 4px 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    :global(.dep-tablo tbody tr[data-id] td) { padding: 0; border: 0; min-width: 0; }
+    :global(.dep-tablo tbody tr[data-id] td:nth-child(3)) { grid-area: yer; }
+    :global(.dep-tablo tbody tr[data-id] .dep-yer-ana) { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+    :global(.dep-tablo .dep-mag-hucre) { grid-area: mag; justify-self: end; text-align: right; white-space: normal; max-width: 150px; }
+    :global(.dep-tablo .dep-mag-satir) { justify-content: flex-end; }
+    :global(.dep-tablo .dep-saat-hucre) { grid-area: saat; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; white-space: normal; }
+    :global(.dep-tablo .dep-saat-hucre .dep-goreli) { margin: 0; }
+    :global(.dep-tablo .dep-der-hucre) { grid-area: der; text-align: left; font-size: 12px; color: var(--color-ink-2); white-space: nowrap; }
+    :global(.dep-tablo .dep-der-hucre)::before { content: "Derinlik "; }
+    :global(.dep-tablo .dep-harita-hucre) { grid-area: harita; justify-self: end; align-self: center; }
+  }
 </style>
 
 <script>

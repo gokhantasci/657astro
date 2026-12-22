@@ -674,6 +674,11 @@ textarea.htr-giris {
   .sonuc__hatirlat {
     padding-inline: var(--space-md);
   }
+  /* Kopyala ve hatırlatma düğmeleri aynı genişlikte. */
+  .sonuc__hatirlat ~ .sonuc__paylas,
+  .sonuc:has(.sonuc__hatirlat) .sonuc__paylas {
+    padding-inline: var(--space-md);
+  }
   .htr-fab {
     right: 12px;
     bottom: 12px;

@@ -16,6 +16,8 @@ if (kok && veriEl) {
   const guncelle = (olc = true,acilis = false) => {
     const adetler = Object.fromEntries(TABLOLAR.map(t => [t, ucretler[t].map((_, i) => adetOku(adetInput(t, i)))])) as Record<Tablo, number[]>;
     const r = hesapla(ucretler, { adetler, giderler });
+    // Adet girilmiş kapalı tür gizli kalmasın.
+    for (const t of TABLOLAR) if (r.ozet[t].adet) kok.querySelector(`[data-yg-panel="${t}"] [data-yg-katla]`)?.setAttribute('aria-expanded', 'true');
     $('[data-yg-k="posta"]').textContent = tl(r.ozet.posta.tutar);
     $('[data-yg-k="etebligat"]').textContent = tl(r.ozet.etebligat.tutar);
     $('[data-yg-k="toplam"]').textContent = tl(r.toplam);
@@ -60,6 +62,16 @@ if (kok && veriEl) {
     });
   });
 
+  // Mobilde her türde sayfa başına 2 dönem; geniş ekranda 5.
+  const mobil = matchMedia('(max-width: 760px)');
+  const sayfaBoyu = () => mobil.matches ? 2 : 5;
+
+  // Kapalı türler (E-Yazışma, KEP, Keşif harcı) başlığa dokununca açılır; sekmeden gidilirse açılır.
+  $$<HTMLButtonElement>('[data-yg-katla]').forEach(b => b.addEventListener('click', () =>
+    b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
+  sekmeler.forEach(s => s.addEventListener('click', () =>
+    $<HTMLButtonElement>(`[data-yg-panel="${s.dataset.ygSekme}"] [data-yg-katla]`)?.setAttribute('aria-expanded', 'true')));
+
   // Tarihle bul: gg.aa.yyyy o güne düşen dönemi, yyyy o yıla dokunan dönemleri gösterir.
   $$<HTMLInputElement>('[data-yg-ara]').forEach(ara => {
     const panel = ara.closest<HTMLElement>('[data-yg-panel]')!;
@@ -77,10 +89,10 @@ if (kok && veriEl) {
         const uyar = !q || (bas ? sb <= bit && sbit >= bas : li.textContent!.includes(q));
         const index=gorunen;
         if(uyar)gorunen++;
-        li.hidden = !uyar||Math.floor(index/5)!==sayfa;
+        li.hidden = !uyar||Math.floor(index/sayfaBoyu())!==sayfa;
       });
       $('[data-yg-bos]', panel).hidden = gorunen > 0;
-      const adet=Math.max(1,Math.ceil(gorunen/5));$('[data-yg-sayfa]',panel).textContent=`${sayfa+1} / ${adet}`;onceki.disabled=sayfa===0;sonraki.disabled=sayfa>=adet-1;
+      const adet=Math.max(1,Math.ceil(gorunen/sayfaBoyu()));$('[data-yg-sayfa]',panel).textContent=`${sayfa+1} / ${adet}`;onceki.disabled=sayfa===0;sonraki.disabled=sayfa>=adet-1;
     };
     ara.addEventListener('keydown', e => {
       if (e.key === ' ' || e.code === 'Space') {
@@ -91,7 +103,7 @@ if (kok && veriEl) {
         ciz();
       }
     });
-    ara.addEventListener('input',()=>{sayfa=0;ciz();});onceki.addEventListener('click',()=>{sayfa=Math.max(0,sayfa-1);ciz();});sonraki.addEventListener('click',()=>{sayfa++;ciz();});ciz();
+    ara.addEventListener('input',()=>{sayfa=0;ciz();});onceki.addEventListener('click',()=>{sayfa=Math.max(0,sayfa-1);ciz();});sonraki.addEventListener('click',()=>{sayfa++;ciz();});mobil.addEventListener('change',()=>{sayfa=0;ciz();});ciz();
   });
 
   // Diğer giderler: her kaleme birden çok tutar.
