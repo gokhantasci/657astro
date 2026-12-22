@@ -1,4 +1,5 @@
 import vergi from '../../data/vergi-arsivleri/2026.json' with { type: 'json' };
+import asgari2027 from '../../data/asgari-ucret-2027.json' with { type: 'json' };
 import { birikimliVergi, yuvarla } from '../vergi.ts';
 import { bicim, goster, sayi, secim, tl, type KatalogHesabi } from './turler.ts';
 
@@ -34,17 +35,22 @@ export const muhasebeAraclari: KatalogHesabi[]=[
      }
      return goster(tl.format(yuvarla(vergiToplam-vergiOnceki)),' tarife vergisi',[['Toplam kümülatif matrah',tl.format(toplam)],['Toplam tarife vergisi',tl.format(vergiToplam)],...satirlar]);
    }},
-  {id:'issizlik-odenegi',baslik:'İşsizlik ödeneği hesaplama',aciklama:'Prime esas kazanç ve prim günleriyle ödenek tutarını, tavanı ve süreyi hesaplayın.',
-   yontem:'Son dört ayın prime esas kazancı o dönemin prim günlerine bölünür. Günlük ortalamanın %40’ı 30 güne çevrilir ve brüt asgari ücretin %80’i tavan olarak uygulanır. Brüt ödenekten damga vergisi düşülür. Son üç yılda en az 600, 900 veya 1.080 prim günü için süre sırasıyla 180, 240 veya 300 gündür.',
-   ornek:'120 prim günü ve toplam 120.000 TL prime esas kazançla 30 günlük brüt ödenek 12.000 TL’dir. Özellikle yüksek kazançlarda brüt asgari ücret tavanı sonucu sınırlar.',
+  {id:'issizlik-odenegi',baslik:'İşsizlik ödeneği hesaplama',aciklama:'İŞKUR kuralına göre son 4 aylık prime esas kazanç, asgari ücret tavanı (%80) ve prim günleriyle günlük/aylık ödenek ve süreyi hesaplayın.',
+   yontem:'Son dört ayın prime esas kazancı o dönemin prim günlerine bölünür. Günlük ortalamanın %40’ı günlük işsizlik ödeneğidir; 30 günlük tutara brüt asgari ücretin %80’i üst sınır (tavan) olarak uygulanır. Brüt ödenekten yalnız binde 7,59 damga vergisi kesilir. Son üç yılda en az 600, 900 veya 1.080 prim günü için ödenek süresi sırasıyla 180, 240 veya 300 gündür.',
+   ornek:`Asgari ücret örneği (2026 brüt ${tl.format(vergi.asgariBrut)}): 4 ay toplam ${tl.format(vergi.asgariBrut*4)} / 120 gün → günlük ort. ${tl.format(vergi.asgariBrut/30)}, günlük %40 ${tl.format(vergi.asgariBrut/30*.4)}, aylık brüt 13.212,00 TL, damga vergisi 100,28 TL, net 13.111,72 TL (tavan brüt 26.424,00 TL / net 26.223,44 TL). 2027 hesaplanan brüt ${tl.format(asgari2027.brut)}* için: alt sınır brüt 17.186,35 TL / net 17.055,91 TL; tavan brüt 34.372,70 TL / net 34.111,81 TL (*%15 işçi primiyle hesaplanmıştır).`,
    sinir:'Kendi istek ve kusuru dışında işsiz kalma, işten ayrılmadan önceki son 120 gün hizmet akdine tabi olma ve 30 gün içinde başvuru gibi koşullar ayrıca değerlendirilir. Kesin karar İŞKUR’a aittir.',
-   kaynaklar:[['4447 sayılı İşsizlik Sigortası Kanunu, m. 50','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf'],['Çalışma ve Sosyal Güvenlik Bakanlığı asgari ücret verisi','https://www.csgb.gov.tr/poco-pages/asgari-ucret/']],
-   alanlar:[sayi('kazanc','Son dört ay toplam prime esas kazanç (TL)',0,1e9,120000,.01),sayi('gun','Son dört ay prim günü',1,120,120,1),sayi('prim','Son üç yıl işsizlik sigortası prim günü',0,1080,900,1),sayi('asgari',`Ödeme dönemi brüt asgari ücreti (TL, ${vergi.yil} örneği)`,1,1e7,vergi.asgariBrut,.01)],
+   kaynaklar:[['İŞKUR, işsizlik ödeneği miktarı nasıl hesaplanmaktadır? (SSS)','https://www.iskur.gov.tr/sikca-sorulan-sorular/issizlik-sigortasi/issizlik-odenegi-miktari-nasil-hesaplanmaktadir/'],['4447 sayılı İşsizlik Sigortası Kanunu, m. 50','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf'],['Çalışma ve Sosyal Güvenlik Bakanlığı asgari ücret verisi','https://www.csgb.gov.tr/poco-pages/asgari-ucret/']],
+   alanlar:[sayi('kazanc','Son dört ay toplam prime esas kazanç (TL)',0,1e9,vergi.asgariBrut*4,.01),sayi('gun','Son dört ay prim günü',1,120,120,1),sayi('prim','Son üç yıl işsizlik sigortası prim günü',0,1080,900,1),sayi('asgari',`Ödeme dönemi brüt asgari ücreti (TL, ${vergi.yil} örneği; 2027* için ${asgari2027.brut.toLocaleString('tr-TR')})`,1,1e7,vergi.asgariBrut,.01)],
    hesapla:v=>{
      if(+v.prim<+v.gun)throw new RangeError('Üç yıllık prim günü son dört ayın prim gününden az olamaz.');
      if(+v.prim<600)return goster('600 günlük prim şartı karşılanmıyor');
+     const gunlukOrt=yuvarla(+v.kazanc/+v.gun);
+     const gunlukHam=yuvarla(gunlukOrt*.40);
+     const tavanBrut=yuvarla(+v.asgari*.80);
+     const tavanDamga=yuvarla(tavanBrut*vergi.damgaOrani/1000);
+     const tavanAsildi=+v.kazanc/+v.gun*30*.40>tavanBrut;
      const r=issizlikOdenegi(+v.kazanc,+v.gun,+v.asgari);
      const sure=+v.prim>=1080?300:+v.prim>=900?240:180;
-     return goster(tl.format(r.net),' / 30 gün',[['Brüt ödenek',tl.format(r.brut)],['Damga vergisi',tl.format(r.damga)],['Prim gününe göre süre',bicim.format(sure)+' gün'],['Brüt aylık üst sınır',tl.format(+v.asgari*.8)]]);
+     return goster(tl.format(r.net),' / 30 gün',[['Günlük ortalama brüt kazanç',tl.format(gunlukOrt)],['Günlük brüt ödenek (%40)',tl.format(tavanAsildi?yuvarla(tavanBrut/30):gunlukHam)],['Brüt ödenek (30 gün)',tl.format(r.brut)],['Damga vergisi (binde 7,59)',tl.format(r.damga)],['Tavan uygulandı mı?',tavanAsildi?'Evet (%80 üst sınırı uygulandı)':'Hayır'],['Brüt aylık üst sınır (%80)',tl.format(tavanBrut)],['Net aylık üst sınır',tl.format(yuvarla(tavanBrut-tavanDamga))],['Prim gününe göre süre',bicim.format(sure)+' gün']]);
    }},
 ];

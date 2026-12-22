@@ -75,4 +75,6 @@ test('Gecikme faizi, tarife geçişi ve işsizlik tavanı doğru kalemi kullanı
   assert.notEqual(hesapla('gelir-vergisi',{...ortak,tur:'ucret'}).ana,hesapla('gelir-vergisi',{...ortak,tur:'diger'}).ana);
   assert.match(hesapla('gelir-vergisi',{tur:'ucret',onceki:'180000',matrah:'20000'}).ana,/3\.500,00/);
   assert.equal(issizlikOdenegi(500000,120,33030).brut,26424);
+  assert.deepEqual(issizlikOdenegi(33030*4,120,33030),{brut:13212,damga:100.28,net:13111.72});
+  assert.deepEqual(issizlikOdenegi(42965.88*4,120,42965.88),{brut:17186.35,damga:130.44,net:17055.91});
 });
