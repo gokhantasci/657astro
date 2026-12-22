@@ -37,7 +37,7 @@ const giderler=[['pesin','Ödenen peşin karar harcı'],['tamamlama','Tamamlama 
   {(birlesik||['feragat','sulh','davayi-kabul'].includes(tur))&&<Alan id="ilkCelse" label="Feragat / sulh / kabul ilk celsede mi?" value={0} options={yn}/>}
   {(birlesik||tur==='sulh')&&<Alan id="sulhDavaliPay" label="Anlaşmaya göre davalıya yüklenen gider / ücret payı (%)" value={50} min={0} max={100}/>}
  </div>
- <details class="maas-gelismis"><summary>Ödenen harçlar, giderler ve muafiyet</summary><div class="maas-form__grid">{giderler.map(([id,label])=><Alan id={id} label={`${label} (TL)`} type="text" value={g[id]??0}/>)}
+ <details class="maas-gelismis" open><summary>Ödenen harçlar, giderler ve muafiyet</summary><div class="maas-form__grid">{giderler.map(([id,label])=><Alan id={id} label={`${label} (TL)`} type="text" value={g[id]??0}/>)}
   <Alan id="harcMuaf" label="Karar harcı alınmayacak mı?" value={0} options={yn}/><Alan id="giderDavacida" label="Davacı giderleri kendi üzerinde mi kalacak?" value={0} options={yn}/>
  </div></details>
  <p class="arac__hata" role="alert" data-h-hata hidden></p><button type="submit" class="btn">Hesapla</button></form></section>
