@@ -132,6 +132,8 @@ const ARAC_IKON: Record<string, string> = {
   'aidat-gecikme': 'home',
   'is-kazasi-tazminat': 'shield',
   'nafaka-artis': 'scale',
+  'sendikal-ise-baslatmama-tazminati': 'briefcase',
+  'sakli-pay-tenkis': 'scale',
 
   // Sınav ve kaynak
   'mulakat': 'message',

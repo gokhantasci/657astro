@@ -1,4 +1,4 @@
-import vergi from '../../data/vergi-arsivleri/2026.json' with { type: 'json' };
+import vergi from '../../data/vergi.json' with { type: 'json' };
 import asgari2027 from '../../data/asgari-ucret-2027.json' with { type: 'json' };
 import { birikimliVergi, yuvarla } from '../vergi.ts';
 import { bicim, goster, sayi, secim, tl, type KatalogHesabi } from './turler.ts';

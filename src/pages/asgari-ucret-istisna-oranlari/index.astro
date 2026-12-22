@@ -15,12 +15,14 @@ const rows = asgariIstisnaCetveli(vergi);
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/araclar/#maas">Maaş ve yolluk</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{title}</h1><p>{description}</p></div></div></div></header>
  <div class="container page">
   
+  {vergi.yil < asgari2027.yil && (
   <section class="panel" data-solid>
-   <div class="panel__head"><h2>2027 asgari ücret duyurusu (1 Ocak 2027 yürürlük)</h2></div>
+   <div class="panel__head"><h2>{asgari2027.yil} asgari ücret duyurusu ({asgari2027.yururluk} yürürlük)</h2></div>
    <div class="prose prose--kisa">
-    <p><strong>1 Ocak 2027</strong> tarihinden itibaren geçerli net asgari ücret <strong>{tl(asgari2027.net)}</strong> olarak açıklandı (2026 net {tl(asgari2027.oncekiNet)} tutarına göre +%{asgari2027.artisOraniYuzde.toLocaleString('tr-TR')}). %15 işçi primi üzerinden hesaplanan brüt karşılığı <strong>{tl(asgari2027.brut)}</strong> olup Resmî Gazete kararı ve 2027 gelir vergisi dilimleri yayımlandığında cetvel 2027 yılına geçirilecektir. Aşağıdaki aktif cetvel 2026 yılı resmî verileriyle çalışmaktadır.</p>
+    <p><strong>1 Ocak {asgari2027.yil}</strong> tarihinden itibaren geçerli net asgari ücret <strong>{tl(asgari2027.net)}</strong> olarak açıklandı ({vergi.yil} net {tl(asgari2027.oncekiNet)} tutarına göre +%{asgari2027.artisOraniYuzde.toLocaleString('tr-TR')}). %15 işçi primi üzerinden hesaplanan brüt karşılığı <strong>{tl(asgari2027.brut)}</strong> olup Resmî Gazete kararı ve {asgari2027.yil} gelir vergisi dilimleri yayımlandığında cetvel {asgari2027.yil} yılına geçirilecektir. Aşağıdaki aktif cetvel {vergi.yil} yılı resmî verileriyle çalışmaktadır.</p>
    </div>
   </section>
+  )}
   <section class="panel" data-solid>
    <div class="panel__head"><h2>Yıl ve ara zam</h2></div>
    <form class="maas-form" id="ai-form">

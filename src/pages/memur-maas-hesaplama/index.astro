@@ -13,6 +13,8 @@ import {tahminKatsayilari,tahminVergiGirdisi,oranIleFarkKatsayilari} from '../..
 import {maasOzeti} from '../../lib/maas-ozeti';
 import {bordroOlustur} from '../../lib/maas-bordro';
 import {guncelYayin,unvanlar as yayinUnvanlari} from '../../lib/maas-yazilari';
+import asgari2027 from '../../data/asgari-ucret-2027.json';
+const varsayilan2027Brut=asgari2027.brut.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const path='/memur-maas-hesaplama/';
 const description='Unvan, derece, kademe, hizmet yılı ve aile bilgilerine göre kadrolu memur maaşı ve 14 günlük maaş farkı. Gelir ve kesintilerin ayrıntılı dökümü.';
 const r=memurMaas(g,maasKatsayilari(donem,'maas'),parametreler,dereceler);
@@ -81,10 +83,10 @@ const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name:'Me
         <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="chip chip--tahmin">Tahmini Veri</span><strong>{tahminiBaslangicEtiket} katsayıları henüz resmîleşmemiştir</strong></span>
         <button type="button" class="btn btn--quiet btn--kucuk" data-m-tahmin-gizle aria-label="Tahmini veri uyarısını gizle">Gizle</button>
        </div>
-       <p style="text-align:justify;">Bu hesaplama resmî genelgeye değil, <strong>TCMB Piyasa Katılımcıları Anketi</strong> ve enflasyon senaryosuna (%{tahmin.kumulatifZam.toLocaleString('tr-TR')} kümülatif zam) dayanır. Resmî veriler açıklandığında HMB genelge katsayılarıyla güncellenecektir.</p>
+       <p style="text-align:justify; max-width:none; width:100%;">Bu hesaplama resmî genelgeye değil, <strong>TCMB Piyasa Katılımcıları Anketi</strong> ve enflasyon senaryosuna (%{tahmin.kumulatifZam.toLocaleString('tr-TR')} kümülatif zam) dayanır. Resmî veriler açıklandığında HMB genelge katsayılarıyla güncellenecektir.</p>
        <div class="maas-tahmin-uyari__ayar">
-         {tahmin.vergiYili!==tahmin.hedefYil && <div><p style="text-align:justify;">{tahmin.hedefYil} vergi verileri henüz doğrulanmadı. Hesapta {tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.</p>
-        <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret tahmini (TL, isteğe bağlı)'} type="text" value=""/></div>}
+         {tahmin.vergiYili!==tahmin.hedefYil && <div style="flex:1 1 100%; width:100%;"><p style="text-align:justify; max-width:none; width:100%;">{tahmin.hedefYil===asgari2027.yil ? `${asgari2027.yil} net asgari ücret ${tl(asgari2027.net)} olarak açıklandı (%15 primle hesaplanan brüt ${tl(asgari2027.brut)} varsayılan girilmiştir; Resmî Gazete kararıyla kesinleşir). ${tahmin.hedefYil} gelir vergisi dilimleri henüz açıklanmadığından vergi dilimi için ${tahmin.vergiYili} tarifesi kullanılır.` : `${tahmin.hedefYil} vergi verileri henüz doğrulanmadı. Hesapta ${tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.`}</p>
+        <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret (TL, isteğe bağlı değiştirilebilir)'} type="text" value={tahmin.hedefYil===asgari2027.yil ? varsayilan2027Brut : ''}/></div>}
         <label for="senaryo-zam-orani">Öngörülen kümülatif memur zammı (%):</label>
         <div class="maas-tahmin-uyari__girdi-grup">
          <input type="text" id="senaryo-zam-orani" data-m-senaryo-zam value={ondalik(tahmin.kumulatifZam)} inputmode="decimal" />

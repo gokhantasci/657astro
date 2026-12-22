@@ -1,7 +1,7 @@
 {
-  "version": "2.4.1",
-  "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/udf-belge-studyosu.exe?v=2.4.1",
-  "sha256": "747df57183766ded1e6b8c39a985df63934a712bb7f86ad3449dd3e11ef3ba35",
+  "version": "2.4.2",
+  "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/udf-belge-studyosu.exe?v=2.4.2",
+  "sha256": "7eccabbe775e9eea896dfe774e06c972c2d01ead67a966ac9c9a02aaa01cf631",
   "bytes": 1249280,
-  "releaseNotes": "Belge düzeni ve girintiler iyileştirildi. Başlangıç ekranına Geri düğmesiyle dönülebilir. Dönüştürülen kopyalara sicil filigranı eklenmez."
+  "releaseNotes": "Alt öğelerin kendi stili (resolver) olmadığında üst paragraf stilinden miras alması sağlandı; Java Swing 'default' (Dialog / #333333) sızıntısı giderildi. Belge düzeni ve girintiler korundu."
 }

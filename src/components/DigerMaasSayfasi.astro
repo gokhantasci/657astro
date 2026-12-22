@@ -16,6 +16,8 @@ import MaasTahmini from './MaasTahmini.astro';
 import SozlesmeliUcretArsivi from './SozlesmeliUcretArsivi.astro';
 import Emekli5510 from './Emekli5510.astro';
 import {varsayilanMaasTahmini as tahmin} from '../lib/maas-tahmini-veri';
+import asgari2027 from '../data/asgari-ucret-2027.json';
+const varsayilan2027Brut=asgari2027.brut.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 import {tahminKatsayilari,tahminVergiGirdisi} from '../lib/maas-tahmini';
 interface Props { tur:'sozlesmeli'|'emekli' }
 const {tur}=Astro.props;
@@ -62,8 +64,8 @@ const veri={tur,k,tahminId,parametreler,dereceler,unvanlar,kaynakAylik:raw.aylik
         <Alan id="butceDonemi" label="Bütçe / katsayı dönemi" value={donem.baslangic} options={donemler.map(d=>({value:d.id,label:d.ad}))}/>
         <div class="maas-tam" data-d-tahmin hidden>
           <p class="maas-not">Tahmini dönem. Sözleşme ücreti için katsayı oranında artış varsayılır.</p>
-          {tahmin.vergiYili!==tahmin.hedefYil && <><p>Yeni yıl verileri doğrulanana kadar {tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.</p>
-          <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret tahmini (TL, isteğe bağlı)'} type="text" value=""/></>}
+          {tahmin.vergiYili!==tahmin.hedefYil && <><p style="text-align:justify; max-width:none; width:100%;">{tahmin.hedefYil===asgari2027.yil ? `${asgari2027.yil} net asgari ücret ${tl(asgari2027.net)} olarak açıklandı (%15 primle hesaplanan brüt ${tl(asgari2027.brut)} varsayılan girilmiştir). ${tahmin.hedefYil} gelir vergisi dilimleri açıklanana kadar ${tahmin.vergiYili} tarifesi kullanılır.` : `Yeni yıl verileri doğrulanana kadar ${tahmin.vergiYili} tarifesi ve aksi girilmezse o yılın asgari ücreti kullanılır.`}</p>
+          <Alan id="asgariSenaryo" required={false} label={tahmin.hedefYil+' brüt asgari ücret (TL, isteğe bağlı değiştirilebilir)'} type="text" value={tahmin.hedefYil===asgari2027.yil ? varsayilan2027Brut : ''}/></>}
         </div>
         <Alan id="ucretYontemi" label="Ücret ve ek ödeme" value="otomatik" options={[{value:'otomatik',label:'Kaynak cetvelden örnek ücret getir'},{value:'elle',label:'Sözleşmedeki ücret ve oranı elle gir'}]}/>
        </div>

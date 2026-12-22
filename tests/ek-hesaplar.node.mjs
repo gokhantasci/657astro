@@ -11,10 +11,10 @@ const cal = (id, override = {}) => {
   return t.hesapla({ ...vars, ...override });
 };
 
-test('44 yeni araç benzersiz, katalogda ve sayaç kaydında tanımlı ve varsayılanlarla çalışıyor', () => {
-  assert.equal(EK_HESAPLAR.length, 44);
-  assert.equal(new Set(EK_HESAPLAR.map(x => x.id)).size, 44);
-  assert.equal(new Set(EK_HESAPLAR.map(x => x.yol)).size, 44);
+test('46 yeni araç benzersiz, katalogda ve sayaç kaydında tanımlı ve varsayılanlarla çalışıyor', () => {
+  assert.equal(EK_HESAPLAR.length, 46);
+  assert.equal(new Set(EK_HESAPLAR.map(x => x.id)).size, 46);
+  assert.equal(new Set(EK_HESAPLAR.map(x => x.yol)).size, 46);
   const katIds = new Set(araclar.kategoriler.map(k => k.id));
   assert.ok(araclar.araclar.length >= 281);
   assert.equal(new Set(araclar.araclar.map(a => a.id)).size, araclar.araclar.length);
@@ -87,4 +87,8 @@ test('Sınav, kamu, yurt dışı ve 2027 tatil hesapları doğru', () => {
   assert.equal(cal('kurban-bayrami-tatili', { yil: '2027' }).ana, '5 gün');
   assert.equal(cal('ramazan-bayrami-tatili', { yil: '2027' }).ana, '3 gün');
   assert.equal(cal('yilbasi-tatili', { yil: '2027' }).ana, '3 gün');
+  // 2026 brüt 33.030 TL ile: 12 aylık sendikal tazminat brüt 396.360 TL, %0,759 DV = 3.008,37 TL, net 393.351,63 TL
+  assert.match(cal('sendikal-ise-baslatmama-tazminati', { tur: 'sendikal', brut: '33030', tazminatAy: '12', bostaAy: '0' }).ana, /393\.351,63/);
+  // TMK m.506: 4M tereke, eş (1/4 saklı) + 2 çocuk (3/8 × 1/2 = 3/16 × 2 = 3/8) -> toplam saklı 2,5M, tasarruf nisabı 1,5M
+  assert.match(cal('sakli-pay-tenkis', { tereke: '4000000', es: 'evet', cocuk: '2', anneBaba: '0', karsilik: '0' }).ana, /1\.500\.000,00/);
 });

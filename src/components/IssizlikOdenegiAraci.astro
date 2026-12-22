@@ -1,5 +1,5 @@
 ---
-import vergi from '../data/vergi-arsivleri/2026.json';
+import vergi from '../data/vergi.json';
 import asgari2027 from '../data/asgari-ucret-2027.json';
 
 const yuvarla = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -10,12 +10,15 @@ const hesaplaOrnek = (asgariBrut: number, aylikKazanc: number) => {
   return { brut, damga, net: yuvarla(brut - damga) };
 };
 
-const ornekler = [
-  ['2026 en düşük (asgari ücret)', vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut)],
-  ['2026 en yüksek (%80 tavan)', vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut * 5)],
-  ['2027* en düşük (hesaplanan asgari)', asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut)],
-  ['2027* en yüksek (%80 tavan)', asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut * 5)],
-] as const;
+const sonrakiAsgariVar = vergi.yil < asgari2027.yil;
+const ornekler: [string, number, ReturnType<typeof hesaplaOrnek>][] = [
+  [`${vergi.yil} en düşük (asgari ücret)`, vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut)],
+  [`${vergi.yil} en yüksek (%80 tavan)`, vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut * 5)],
+  ...(sonrakiAsgariVar ? [
+    [`${asgari2027.yil}* en düşük (hesaplanan asgari)`, asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut)] as [string, number, ReturnType<typeof hesaplaOrnek>],
+    [`${asgari2027.yil}* en yüksek (%80 tavan)`, asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut * 5)] as [string, number, ReturnType<typeof hesaplaOrnek>],
+  ] : []),
+];
 
 const hizliKodlar = [
   ['04', 'İşveren feshi', true],
@@ -50,8 +53,8 @@ const ilkAyFmt = vergi.asgariBrut.toLocaleString('tr-TR', { minimumFractionDigit
           <label>
             Dönem / asgari ücret tavanı
             <select id="is-donem">
-              <option value="2026">2026 (brüt {tl(vergi.asgariBrut)})</option>
-              <option value="2027">2027* (hesaplanan brüt {tl(asgari2027.brut)})</option>
+              <option value="2026">{vergi.yil} (brüt {tl(vergi.asgariBrut)})</option>
+              {sonrakiAsgariVar && <option value="2027">{asgari2027.yil}* (hesaplanan brüt {tl(asgari2027.brut)})</option>}
               <option value="ozel">Özel brüt asgari ücret</option>
             </select>
           </label>
