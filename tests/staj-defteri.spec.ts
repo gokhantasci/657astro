@@ -88,8 +88,8 @@ test('staj defteri: 3-alanlı planlama, şablon senkronu, tatil hesabı ve Excel
   expect(cellText(sheetXml, 'C7')).toBe('');
   expect(cellText(sheetXml, 'D7')).toBe('');
   expect(cellText(sheetXml, 'B9')).toBe('46323');
-  expect(cellText(sheetXml, 'C9')).toBe('TATİL');
-  expect(cellText(sheetXml, 'D9')).toBe('');
+  expect(cellText(sheetXml, 'C9')).toBe('');
+  expect(cellText(sheetXml, 'D9')).toBe('TATİL');
   expect(cellText(sheetXml, 'B10')).toBe('46324');
   expect(cellText(sheetXml, 'C10')).toBe('TATİL');
   expect(cellText(sheetXml, 'D10')).toBe('TATİL');

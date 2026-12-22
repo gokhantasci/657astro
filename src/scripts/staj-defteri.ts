@@ -165,7 +165,7 @@ if (app) {
     if (tatilSayiBadge) tatilSayiBadge.textContent = String(activeHolidays.length);
     gizliSayiEl.textContent = String(removedCount);
     tatilGeriAlBtn.hidden = removedCount === 0;
-    tatilDetayEl.textContent = `Kaynak: ${holidaySource} · Etkin: ${activeHolidays.length} tatil${extra}. Hafta sonları ve tam gün tatiller iki sütuna, yarım gün tatiller ilk sütuna TATİL yazar.`;
+    tatilDetayEl.textContent = `Kaynak: ${holidaySource} · Etkin: ${activeHolidays.length} tatil${extra}. Hafta sonları ve tam gün tatiller iki sütuna, yarım gün tatiller ikinci sütuna TATİL yazar.`;
     updatePreview();
     if (!tatilPanel.hidden) renderHolidays();
   }
@@ -287,7 +287,7 @@ if (app) {
     const bitis = plan[plan.length - 1].iso;
     const tam = plan.filter(p => p.durum === 'tam').length;
     const yarim = plan.filter(p => p.durum === 'yarim').length;
-    onizlemeEl.textContent = `Önizleme: ${fmtDateTr(iso)} – ${fmtDateTr(bitis)} (${plan.length} gün) · ${tam} tam gün tatil (iki sütun TATİL), ${yarim} yarım gün tatil (ilk sütun TATİL).`;
+    onizlemeEl.textContent = `Önizleme: ${fmtDateTr(iso)} – ${fmtDateTr(bitis)} (${plan.length} gün) · ${tam} tam gün tatil (iki sütun TATİL), ${yarim} yarım gün tatil (ikinci sütun TATİL).`;
   }
 
   function clearForm(): void {

@@ -235,8 +235,9 @@ export function buildDayPlan(
         tatilAciklama = hits.map(h => h.aciklama).filter(Boolean).join(' / ');
         durum = 'tam';
       } else {
-        imza1 = 'TATİL';
-        imza2 = '';
+        // Yarım gün tatil: öğleden sonra tatil olduğu için yalnız ikinci imza sütununa TATİL yazılır.
+        imza1 = '';
+        imza2 = 'TATİL';
         tatilAciklama = hits
           .map(h =>
             h.aciklama.toLocaleLowerCase('tr-TR').includes('yarım gün')
