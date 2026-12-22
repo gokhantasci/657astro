@@ -1,3 +1,4 @@
+import { listeyiKonumla } from './arama-konumu';
 import { seciliIlOku, seciliIlKaydet, ilBul, SECILI_IL_OLAY, type SeciliIl } from '../lib/secili-il';
 
 interface HavaIl {
@@ -388,30 +389,64 @@ if (el) {
   }
 
   // Canlı ilçe/yer arama (Open-Meteo Geocoding)
-  let araTimer = 0;
-  araInput.addEventListener('input', () => {
+  document.body.append(araSonucEl);
+  const konumla = () => {
+    if (!araSonucEl.hidden) listeyiKonumla(araInput, araSonucEl);
+  };
+  addEventListener('resize', konumla, {passive:true});
+  addEventListener('scroll', konumla, {capture:true, passive:true});
+  visualViewport?.addEventListener('resize', konumla, {passive:true});
+  visualViewport?.addEventListener('scroll', konumla, {passive:true});
+  let araTimer = 0, araSira = 0, vurgu = -1;
+  function kapatArama() {
     window.clearTimeout(araTimer);
+    araSira++;
+    vurgu = -1;
+    araSonucEl.hidden = true;
+    araInput.setAttribute('aria-expanded','false');
+    araInput.removeAttribute('aria-activedescendant');
+  }
+  araInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape' || e.key === 'Tab') { kapatArama(); return; }
+    if (araSonucEl.hidden || e.isComposing) return;
+    const liste = araSonucEl.querySelectorAll('button');
+    if (e.key === 'Enter' && vurgu >= 0) { e.preventDefault(); liste[vurgu]?.click(); return; }
+    if (!liste.length || !['ArrowDown','ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    vurgu = e.key === 'ArrowDown' ? (vurgu + 1) % liste.length : (vurgu <= 0 ? liste.length - 1 : vurgu - 1);
+    liste.forEach((b,i)=>b.setAttribute('aria-selected',String(i===vurgu)));
+    araInput.setAttribute('aria-activedescendant',liste[vurgu].id);
+    liste[vurgu].scrollIntoView({block:'nearest'});
+  });
+  araInput.addEventListener('input', () => {
+    kapatArama();
+    const istek = araSira;
     const q = araInput.value.trim();
-    if (q.length < 2) { araSonucEl.hidden = true; return; }
+    if (q.length < 2) return;
     araTimer = window.setTimeout(async () => {
       try {
         const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=tr&countryCode=TR`, { signal: AbortSignal.timeout(7000) });
         if (!r.ok) return;
         const j = await r.json();
         const res = (j.results ?? []) as Array<{ name: string; admin1?: string; latitude: number; longitude: number }>;
+        if (istek !== araSira) return;
         araSonucEl.replaceChildren();
-        if (!res.length) { araSonucEl.hidden = true; return; }
+        if (!res.length) { kapatArama(); return; }
         for (const item of res) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'hv-ara-oge';
+          btn.id = 'hv-yer-' + araSonucEl.childElementCount;
+          btn.setAttribute('role','option');
+          btn.tabIndex = -1;
+          btn.addEventListener('mousedown', e=>e.preventDefault());
           const nm = document.createElement('strong');
           nm.textContent = item.name;
           const ad = document.createElement('span');
           ad.textContent = item.admin1 ?? 'Türkiye';
           btn.append(nm, ad);
           btn.addEventListener('click', () => {
-            araSonucEl.hidden = true;
+            kapatArama();
             araInput.value = item.name;
             seciliAd = item.admin1 ? `${item.name} (${item.admin1})` : item.name;
             const eslesenIl = ilBul(item.admin1 || item.name);
@@ -421,11 +456,13 @@ if (el) {
           araSonucEl.append(btn);
         }
         araSonucEl.hidden = false;
+        konumla();
+        araInput.setAttribute('aria-expanded','true');
       } catch {}
     }, 260);
   });
   document.addEventListener('click', (e) => {
-    if (!araInput.contains(e.target as Node) && !araSonucEl.contains(e.target as Node)) araSonucEl.hidden = true;
+    if (!araInput.contains(e.target as Node) && !araSonucEl.contains(e.target as Node)) kapatArama();
   });
 
   // Zoom / Pan

@@ -51,8 +51,8 @@ const hizliIller = hizliPlakalar
         </label>
         <div class="hv-alan hv-ara-wrap">
           <label for="hv-ara-input">İlçe veya yer ara</label>
-          <input id="hv-ara-input" type="search" placeholder="Örn: Adapazarı, Çankaya, Bodrum…" autocomplete="off" data-hv-ara />
-          <div class="hv-ara-sonuc" role="listbox" data-hv-ara-sonuc hidden></div>
+          <input id="hv-ara-input" type="search" placeholder="Örn: Adapazarı, Çankaya, Bodrum…" autocomplete="off" data-hv-ara role="combobox" aria-autocomplete="list" aria-controls="hv-sonuclar" aria-expanded="false" />
+          <div class="hv-ara-sonuc" id="hv-sonuclar" aria-label="Yer önerileri" role="listbox" data-hv-ara-sonuc hidden></div>
         </div>
         <div class="hv-hizli-wrap">
           <span class="hv-hizli-lbl">Hızlı seçim</span>
@@ -256,16 +256,15 @@ const hizliIller = hizliPlakalar
   }
   .hv-ara-wrap { position: relative; }
   .hv-ara-sonuc {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    z-index: 20;
+    position: fixed;
+    z-index: 100;
     border: 1px solid var(--color-rule);
     border-radius: 10px;
     background: var(--color-paper);
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-    overflow: hidden;
+    max-height:min(45dvh, 20rem);
+    overflow:auto;
+    overscroll-behavior:contain;
   }
   :global(.hv-ara-oge) {
     width: 100%;
@@ -283,7 +282,7 @@ const hizliIller = hizliPlakalar
     gap: 8px;
   }
   :global(.hv-ara-oge:last-child) { border-bottom: 0; }
-  :global(.hv-ara-oge:hover) { background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper)); }
+  :global(.hv-ara-oge:is(:hover,[aria-selected=true])) { background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper)); }
   :global(.hv-ara-oge span) { color: var(--color-ink-2); font-size: 12px; }
 
   .hv-hizli-wrap { display: grid; gap: 5px; }

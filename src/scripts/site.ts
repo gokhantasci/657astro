@@ -61,6 +61,16 @@ document.addEventListener('click', e => {
 // ── Çerez tercihi: seçim yapılana kadar şerit görünür; analitik çerezler yalnızca "Kabul et" ile açılır ──
 const cerez = $('[data-cerez]');
 if (cerez) {
+  document.addEventListener('focusin', e => {
+    const alan = e.target;
+    if (cerez.hidden || !(alan instanceof HTMLInputElement) ||
+        !alan.matches('input[type="search"],[role="combobox"]')) return;
+    const alt = cerez.getBoundingClientRect().top;
+    const r = alan.getBoundingClientRect();
+    if (r.bottom > alt - 8 && alt > r.height) {
+      alan.scrollIntoView({block:'center', behavior:'instant'});
+    }
+  });
   let secim: string | null = null;
   try { secim = localStorage.getItem('657:cerez'); } catch { /* depolama kapalı: şerit her sayfada sorar */ }
   cerez.hidden = secim === 'kabul' || secim === 'ret';

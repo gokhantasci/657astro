@@ -8,7 +8,14 @@ import {sonSira} from '../../lib/sayfa-sirasi';
     <h1>Tüm sayfalar</h1>
     <label for="sayfa-bul">Başlık veya adres ara</label>
     <input id="sayfa-bul" type="search" placeholder="Örneğin maaş, yolluk, teftiş" autocomplete="off"/>
-    <p role="status" id="sayfa-durum">En çok ziyaret edilen sayfalar</p>
+    <div class="sirala">
+      <div class="donem" role="group" aria-label="Görüntüleme dönemi">
+        {Object.entries({bugun:'Bugün',hafta:'Bu hafta',ay:'Bu ay',toplam:'Tüm zamanlar'}).map(([id,ad])=>
+          <button type="button" data-donem={id} aria-pressed={id==='toplam'}>{ad}</button>)}
+      </div>
+      <button type="button" id="yon" title="Sıralamayı tersine çevir">↓ Çoktan aza</button>
+    </div>
+    <p role="status"  id="sayfa-durum">En çok ziyaret edilen sayfalar</p>
     <ol id="sayfa-listesi">{sonSira.map(([url,isim]) => <li><a href={url}>{isim}</a></li>)}</ol>
     <button class="btn" type="button" id="daha" hidden>Sonraki 100 sayfayı göster</button>
   </div>
@@ -23,13 +30,46 @@ import {sonSira} from '../../lib/sayfa-sirasi';
   const fmt = new Intl.NumberFormat('tr-TR');
   const collator = new Intl.Collator('tr',{numeric:true});
   durum.textContent = 'Sayfalar yükleniyor…';
+  const yon = document.querySelector<HTMLButtonElement>('#yon')!;
+  const donemler = [...document.querySelectorAll<HTMLButtonElement>('.donem [data-donem]')];
+  let artan = false, istek = 0;
+  yon.disabled = true;
+  donemler.forEach(b=>b.disabled=true);
   Promise.all([
     fetch('/tum-sayfalar/dizin.json').then(res=>res.json() as Promise<[string,string][]>),
-    sayfaSirasi().catch(()=>new Map<string,number>())
+    sayfaSirasi().catch(()=>null)
   ]).then(([kayitlar,sayilar])=>{
-    const tumu = kayitlar.map(([url,name])=>({url,name,n:sayilar.get(url)??0,key:normalize(name+' '+url.replaceAll('-',' '))}))
+    const tumu = kayitlar.map(([url,name])=>({url,name,n:sayilar?.get(url)??0,key:normalize(name+' '+url.replaceAll('-',' '))}))
       .sort((a,b)=>b.n-a.n || collator.compare(a.name,b.name));
     let rows = tumu;
+    let donemAdi = 'Tüm zamanlar';
+    function sirala(){
+      tumu.sort((a,b)=>Number(!a.n)-Number(!b.n) || (artan ? a.n-b.n : b.n-a.n) || collator.compare(a.name,b.name));
+      yon.textContent = artan ? '↑ Azdan çoğa' : '↓ Çoktan aza';
+      filtrele();
+    }
+    yon.disabled = !sayilar?.size;
+    yon.addEventListener('click',()=>{artan=!artan; sirala();});
+    donemler.forEach(btn=>{
+      btn.disabled=false;
+      btn.addEventListener('click',async()=>{
+        const no=++istek;
+        donemler.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+        donemAdi=btn.textContent!.trim();
+        yon.disabled=true;
+        liste.replaceChildren();
+        daha.hidden=true;
+        liste.setAttribute('aria-busy','true');
+        durum.textContent=donemAdi+' yükleniyor…';
+        const yeni=await sayfaSirasi(btn.dataset.donem).catch(()=>null);
+        if(no!==istek)return;
+        sayilar=yeni;
+        for(const row of tumu)row.n=yeni?.get(row.url)??0;
+        liste.removeAttribute('aria-busy');
+        yon.disabled=!yeni?.size;
+        sirala();
+      });
+    });
     let next = 0;
     function ekle(){
       const fragment = document.createDocumentFragment();
@@ -44,9 +84,10 @@ import {sonSira} from '../../lib/sayfa-sirasi';
       liste.append(fragment);
       next=liste.childElementCount;
       daha.hidden=next>=rows.length;
-      durum.textContent = rows.length ? fmt.format(rows.length)+' sayfa · '+(sayilar.size?'Toplam görüntülenmeye göre · Ölçüm bulunmayanlar en sonda':'Sayaç alınamadı, alfabetik sıra gösteriliyor') : 'Aramanızla eşleşen sayfa bulunamadı.';
+      durum.textContent = rows.length ? fmt.format(rows.length)+' sayfa · '+(donemAdi+' · '+(sayilar?.size?'Ölçüm bulunmayanlar en sonda':sayilar?'Henüz ölçüm yok, alfabetik sıra':'Sayaç alınamadı, alfabetik sıra')) : 'Aramanızla eşleşen sayfa bulunamadı.';
     }
     function filtrele(){
+      if(liste.hasAttribute("aria-busy"))return;
       const terms = normalize(arama.value.trim()).split(/\s+/);
       rows = tumu.filter(row=>terms.every(t=>row.key.includes(t)));
       liste.replaceChildren(); next=0; ekle();
@@ -54,9 +95,16 @@ import {sonSira} from '../../lib/sayfa-sirasi';
     arama.addEventListener('input',filtrele);
     daha.addEventListener('click',ekle);
     filtrele();
-  }).catch(()=>{durum.textContent='Dizin alınamadı. İlk sekiz sayfayı görüntülüyorsunuz.'; arama.disabled=true;});
+  }).catch(()=>{durum.textContent='Dizin alınamadı. Öne çıkan sayfaları görüntülüyorsunuz.'; arama.disabled=true;});
 </script>
 <style>
+  .sirala,.donem{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .sirala{justify-content:space-between;margin:16px 0;gap:12px}
+  .sirala button{padding:9px 14px;min-height:42px;border:1px solid var(--color-rule);border-radius:9px;font:inherit;font-size:var(--text-sm);color:var(--color-ink);background:var(--color-paper-2);cursor:pointer}
+  .sirala button[aria-pressed=true],.sirala button:hover{color:var(--color-accent-text);border-color:currentColor;background:color-mix(in srgb,var(--color-accent) 6%,var(--color-paper))}
+  .sirala button:disabled{opacity:.6;cursor:default}
+  @media(max-width:540px){.donem{display:grid;grid-template-columns:1fr 1fr;width:100%}#yon{width:100%}}
+
   h1 { margin:18px 0 24px; }
   label { display:block; font-weight:600; margin-bottom:7px; }
   input { width:100%; border-radius:10px; border:1px solid var(--color-rule); color:var(--color-ink); background:var(--color-paper-2); font:inherit; padding:13px; }

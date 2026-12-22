@@ -15,6 +15,7 @@ let kullaniciBaslatti=false;
 for(const name of ['input','change','click','submit'])document.addEventListener(name,event=>{if(event.isTrusted&&event.target instanceof Element&&event.target.closest('main'))kullaniciBaslatti=true;},true);
 let dogrulandi=false;
 const durum=(text:string)=>document.querySelectorAll('[data-sayac-durum]').forEach(el=>el.textContent=text);
+const bagliDegil='Bu aracın sayacı henüz hizmete bağlı değil.';
 function goster(data:Ozet){
  if(!data||!data.sayaclar||!Number.isSafeInteger(data.toplam)||data.toplam<0||!Number.isFinite(Date.parse(data.baslangic)))throw Error('Geçersiz sayaç yanıtı');
  for(const s of Object.values(data.sayaclar))if(!gecerliSayilar(s))throw Error('Geçersiz sayaç değeri');
@@ -46,9 +47,9 @@ function goster(data:Ozet){
   }else birlesikDurum.textContent='Alt sayfaların görüntülenmeleri alınamadı.';
  }
  for(const root of eksikKokler){
-  for(const attr of ['bugun','hafta','yil','toplam'] as const){const el=root.querySelector(`[data-sayac-${attr}]`);if(el)el.textContent='0';}
+  for(const attr of ['bugun','hafta','yil','toplam'] as const){const el=root.querySelector(`[data-sayac-${attr}]`);if(el)el.textContent='—';}
   const status=root.querySelector('[data-sayac-durum]');
-  if(status)status.textContent='Bu yeni aracın sunucu sayacı senkronizasyon bekliyor.';
+  if(status)status.textContent=bagliDegil;
  }
 }
 function baglantiHatasi(){durum(dogrulandi?'Sayaç bağlantısı yok; son doğrulanan sayılar gösteriliyor.':'Sayaç bağlantısı kurulamadı; kullanım toplamı doğrulanamıyor.');}
@@ -74,7 +75,7 @@ export function hesaplamaArtir(tur:SayacTuru){
   const body=JSON.stringify({tur,istekId:crypto.randomUUID()});
   for(let deneme=0;deneme<2;deneme++)try{
    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(8000),keepalive:true});
-   if(!r.ok){if(r.status!==400)baglantiHatasi();return;}goster(await r.json());return;
+   if(!r.ok){if(r.status===400)durum(bagliDegil);else baglantiHatasi();return;}goster(await r.json());return;
   }catch{if(deneme===1)baglantiHatasi();}
  },500);
 }
@@ -82,7 +83,7 @@ export function hesaplamaArtir(tur:SayacTuru){
 export async function aracKullanildi(tur=document.querySelector<HTMLElement>('[data-hesap-sayaci]')?.dataset.hesapSayaci){
  if(!tur||!turler.includes(tur)||!HESAPLAMA_SAYACLARI_AKTIF)return false;
  const body=JSON.stringify({tur,istekId:crypto.randomUUID()});
- for(let deneme=0;deneme<2;deneme++)try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true,signal:AbortSignal.timeout(8000)});if(!r.ok){if(r.status===400)return false;throw Error();}goster(await r.json());return true;}catch{if(deneme===1)baglantiHatasi();}
+ for(let deneme=0;deneme<2;deneme++)try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true,signal:AbortSignal.timeout(8000)});if(!r.ok){if(r.status===400){durum(bagliDegil);return false;}throw Error();}goster(await r.json());return true;}catch{if(deneme===1)baglantiHatasi();}
  return false;
 }
 if(typeof window!=='undefined'&&document.querySelector('[data-hesap-sayaci],[data-home-toplam-hesaplama]')){

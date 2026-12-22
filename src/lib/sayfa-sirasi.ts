@@ -22,8 +22,8 @@ export function ad(url:string) {
   return adlar.get(url) ?? decodeURIComponent(url.split('/').filter(Boolean).pop() ?? '').replaceAll('-', ' ')
     .replace(/(^| )\p{L}/gu, c=>c.toLocaleUpperCase('tr-TR'));
 }
-export async function sayfaSirasi():Promise<Map<string,number>> {
-  const url = '/_657-servis/api/okunma/siralama?donem=toplam';
+export async function sayfaSirasi(donem = 'toplam'):Promise<Map<string,number>> {
+  const url = '/_657-servis/api/okunma/siralama?donem=' + encodeURIComponent(donem);
   const resp = await fetch(url,{signal:AbortSignal.timeout(7000)});
   if (!resp.ok) throw Error('Sayaç alınamadı');
   const {okunmalar} = await resp.json();

@@ -1,3 +1,4 @@
+import { aracKullanildi } from './hesaplama-sayaci';
 // gys.657.com.tr çalışma uygulaması (V6). Eski sürümün bütün işlevleri korunur; envanter: docs/gys-v6-faz0-analiz.md.
 // Kişisel veri sınav yoluna göre ayrılır (lib/gys-calisma.ts); deneme ayrı motordur (gys-deneme.ts).
 import { canliSinavBagla } from './canli-sinav';
@@ -1754,6 +1755,7 @@ async function gysKur(root: HTMLElement) {
     if (!o) return;
     zamanlayicilariTemizle();
     const biten = o;
+    if (o.cozulen > 0) void aracKullanildi('gys-sinav');
     const biteHazir = hazir;
     o = null;
     depo.oturum = null;

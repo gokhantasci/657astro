@@ -1,3 +1,4 @@
+import { yerindeListe } from './arama-konumu';
 import type { KlavyeDuzeni } from '../lib/klavye-analiz';
 import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
 import { istanbulBugun, yerelKayitlariOku } from '../lib/onparmak-istatistik';
@@ -24,6 +25,7 @@ if (root) {
   const elGrup = root.querySelector<HTMLSelectElement>('[data-ana-grup]')!;
   const elAra = root.querySelector<HTMLInputElement>('[data-ana-metin-ara]')!;
   const elListe = root.querySelector<HTMLUListElement>('[data-ana-metin-liste]')!;
+  const listeyiAyarla = elAra && elListe ? yerindeListe(elAra, elListe) : null;
   const elOnceki = root.querySelector<HTMLButtonElement>('[data-ana-onceki]')!;
   const elSonraki = root.querySelector<HTMLButtonElement>('[data-ana-sonraki]')!;
   const elRastgele = root.querySelector<HTMLButtonElement>('[data-ana-rastgele]')!;
@@ -121,6 +123,7 @@ if (root) {
       });
     }
     elListe.hidden = false;
+    listeyiAyarla?.();
     elAra.setAttribute('aria-expanded', 'true');
   }
 
