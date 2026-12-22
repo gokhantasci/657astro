@@ -153,9 +153,20 @@ async function arsiviGuncelle(ozet: Ozet, akis: {haberler: Haber[]}) {
   for (const h of akis.haberler as Haber[]) if (!dizin.has(h.url)) yeni.set(h.url,h);
   const haberler = [...yeni.values()];
   const kaynak = document.querySelector<HTMLElement>('[data-haber-arama]')?.dataset.kaynak;
-  if (arsiv) {
+  if (kaynak === X_KAYNAK && arsiv) {
+    const anaListe = arsiv.nextElementSibling as HTMLUListElement | null;
+    const guncelX = (akis.haberler as Haber[])
+      .filter(h => kaynakEslesir(X_KAYNAK, h.source, h.personel) && /^https:\/\/x\.com\/\w+\/status\/\d+$/.test(h.url))
+      .slice(0, 30);
+    if (anaListe && guncelX.length) {
+      anaListe.replaceChildren(...guncelX.map(h => arsivSatiri(h, true)));
+      arsiv.replaceChildren();
+      arsiv.hidden = true;
+      arsiv.previousElementSibling?.setAttribute('hidden', '');
+    }
+  } else if (arsiv) {
     const uygunlar = haberler.filter(h => kaynakEslesir(kaynak ?? '',h.source,h.personel));
-    arsiv.replaceChildren(...uygunlar.map(h => arsivSatiri(h, kaynak === X_KAYNAK)));
+    arsiv.replaceChildren(...uygunlar.map(h => arsivSatiri(h, false)));
     arsiv.hidden = !uygunlar.length;
     arsiv.previousElementSibling?.toggleAttribute('hidden', !uygunlar.length);
   }
