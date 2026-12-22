@@ -203,19 +203,20 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
  import '../scripts/yazi-sonsuz-akis';
 </script>
 
-<style>
- .yazi-duzen { display: grid; gap: var(--space-lg); align-items: start; }
+ <style>
+ .yazi-duzen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+ .yazi-duzen > * { min-width: 0; }
  .yazi-sag-sutun { display: contents; }
- .yazi-icindekiler { margin: 0; order: -1; }
+ .yazi-icindekiler { margin: 0; order: -1; min-width: 0; }
  .yazi-icindekiler__liste { list-style: none; margin: 0; padding: 8px 12px 12px; display: grid; gap: 2px; }
- .yazi-icindekiler__liste a { display: block; padding: 6px 10px; border-radius: 7px; font-size: var(--text-xs); line-height: 1.4; color: var(--color-ink-2); text-decoration: none; border-left: 2px solid transparent; }
+ .yazi-icindekiler__liste a { display: block; padding: 6px 10px; border-radius: 7px; font-size: var(--text-xs); line-height: 1.4; color: var(--color-ink-2); text-decoration: none; border-left: 2px solid transparent; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
  .yazi-icindekiler__liste a:hover { background: var(--color-paper-3); color: var(--color-accent-text); border-left-color: var(--color-accent); }
- .yazi-sag-panel { margin: 0; }
+ .yazi-sag-panel { margin: 0; min-width: 0; }
  .yazi-sag-panel__liste { display: grid; gap: 4px; padding: 10px 14px 14px; }
- .yazi-sag-panel__liste a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--color-ink); border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent); }
+ .yazi-sag-panel__liste a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--color-ink); border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent); min-width: 0; }
  .yazi-sag-panel__liste a:last-child { border-bottom: 0; }
  .yazi-sag-panel__liste a:hover { background: var(--color-paper-3); color: var(--color-accent-text); }
- .yazi-sag-panel__liste strong { font-size: var(--text-xs); line-height: 1.4; font-weight: 600; }
+ .yazi-sag-panel__liste strong { font-size: var(--text-xs); line-height: 1.4; font-weight: 600; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
  .yazi-sag-panel__liste span { font-size: 0.72rem; color: var(--color-muted); }
  .yazi-sag-panel__tumu { font-size: var(--text-xs); font-weight: 700; color: var(--color-accent-text) !important; text-align: center; padding-top: 10px !important; }
  @media (min-width: 1080px) {
@@ -223,7 +224,29 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
   .yazi-sag-sutun { display: grid; gap: var(--space-md); position: sticky; top: 82px; max-height: calc(100dvh - 100px); overflow-y: auto; scrollbar-width: thin; }
   .yazi-icindekiler { order: 0; }
  }
- .yazi-akis { display: grid; gap: var(--space-lg); }
+ .yazi-akis { display: grid; gap: var(--space-lg); min-width: 0; }
+ .yazi-akis :global(.article) { min-width: 0; max-width: 100%; }
+ .yazi-akis :global(.article__head h1),
+ .yazi-akis :global(.article__head .article__baslik),
+ .yazi-akis :global(.article__ozet),
+ .yazi-akis :global(.prose p),
+ .yazi-akis :global(.prose li) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+ }
+ .yazi-akis :global(.prose :is(h1, h2, h3, h4, table)) {
+  text-align: left;
+  hyphens: none;
+ }
+ .yazi-akis :global(.article__head h1),
+ .yazi-akis :global(.article__head .article__baslik),
+ .yazi-akis :global(.article__ozet),
+ .yazi-akis :global(.prose) {
+  max-width: none;
+ }
  .article__gorsel--yedek { container-type: inline-size; }
  .article__gorsel--yedek :global(.manset-yedek) { max-height: 440px; }
  .yazi-akis :global(.article--akista) {
@@ -232,7 +255,7 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
  }
  .yazi-akis :global(.article__head .article__baslik) {
   margin: 0;
-  max-width: 42ch;
+  max-width: none;
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   font-weight: 700;
