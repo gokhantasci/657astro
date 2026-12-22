@@ -9,7 +9,7 @@ import Icon from '../components/Icon.astro';
 import UygulamaVitrin from '../components/UygulamaVitrin.astro';
 import YaziKapagi from '../components/YaziKapagi.astro';
 import XKart from '../components/XKart.astro';
-import { kurumHaberleri, xKaynagiMi } from '../lib/kurum-haberleri';
+import { kurumHaberleri, xKaynagiMi, type KurumHaberi } from '../lib/kurum-haberleri';
 import haberAkisi from '../data/haber-akisi.json';
 import { ayarlar, guncelKatsayilar } from '../lib/settings';
 import { araclar, kategoriler, kategoriAraclari } from '../lib/tools';
@@ -28,10 +28,13 @@ const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data
   .sort((a,b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id,'tr'))
   .slice(0, 10);
 
-// Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 satır
-const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
-const xHaberleri = Array.isArray(haberAkisi.xHaberleri) ? haberAkisi.xHaberleri.slice(0,10) : [];
+// Resmî kurum duyuruları: tekil kaynaklardan en güncel 10 kayıt (X haberleri gibi kart akışı)
+const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 10);
+const duyuruHarf = (ad: string) => ad.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '').slice(0, 2).toLocaleUpperCase('tr-TR') || '657';
 const sonGonderiler = kurumHaberleri.filter(h => xKaynagiMi(h.source)).slice(0, 10);
+const xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] = Array.isArray((haberAkisi as { xHaberleri?: unknown }).xHaberleri)
+  ? (haberAkisi as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri.slice(0, 10)
+  : [];
 const kurumKisa = (ad?: string): string => {
   if (!ad) return '';
   const s = ad.trim();
@@ -163,21 +166,35 @@ const jsonLd = [
           </div>
         </section>
         <section id="duyurular" aria-labelledby="duyurular-baslik">
-          <div class="sade-notices" data-son-tarama={haberAkisi.kontrolTarihi}>
-             {sonDuyurular.map(h => (
-              <a class="sade-notice" href={h.url} target="_blank" rel="noopener noreferrer">
-                <span class="sade-notice__left">
-                    <span class="sade-badge">{h.source}</span>
-                    <span class="sade-notice__title">
-                      {h.institution && <strong class="sade-notice__kurum">{kurumKisa(h.institution)} : </strong>}
-                      {h.title}
-                    </span>
+          <div class="manset" data-duyuru-serit data-son-tarama={haberAkisi.kontrolTarihi} tabindex="0" role="group" aria-label="Resmî kurum duyuruları" aria-roledescription="kaydırmalı duyurular">
+            {sonDuyurular.map(h => {
+              const kurumAd = h.institution ? kurumKisa(h.institution) : h.source;
+              return (
+                <x-gonderi class="x-kart duyuru-kart" role="article">
+                  <span class="x-meta">
+                    <span class="x-avatar" aria-hidden="true"><span>{duyuruHarf(kurumAd)}</span></span>
+                    <span class="x-kimlik"><strong>{kurumAd}</strong><span>{h.source}</span></span>
+                    <time datetime={h.date}>{tarih(h.date)}</time>
                   </span>
-                  <time class="sade-notice__date" datetime={h.date}>{tarih(h.date)}</time>
-                </a>
-            ))}
+                  <span class="x-metin">{h.title}</span>
+                  <button type="button" class="x-daha" aria-haspopup="dialog" hidden>Daha</button>
+                  <span class="x-alt">
+                    {h.tags?.slice(0, 2).map(t => <small>{t}</small>)}
+                    <a class="x-ac" href={h.url} target="_blank" rel="noopener noreferrer">Duyuruyu aç ↗</a>
+                  </span>
+                </x-gonderi>
+              );
+            })}
+            {!sonDuyurular.length && <p>Şu anda gösterilecek duyuru yok.</p>}
           </div>
-          <div class="manset-alt"><a class="sade-more" href="/kurum-haberleri/duyurular/">Tüm duyurular →</a></div>
+          <div class="manset-alt">
+            <div data-duyuru-gecis hidden>
+              <button type="button" aria-label="Önceki duyuru">‹</button>
+              {sonDuyurular.map((_, i) => <button type="button" aria-label={`${i + 1}. duyuru`}>{i + 1}</button>)}
+              <a href="/kurum-haberleri/duyurular/" aria-keyshortcuts="T" aria-label="Tüm duyurular" title="Tüm duyurular (T)">T</a>
+              <button type="button" aria-label="Sonraki duyuru">›</button>
+            </div>
+          </div>
         </section>
         {[
           {id:'x-gonderileri', label:'X gönderileri', baslik:'x-baslik', yol:'/kurum-haberleri/x/', liste:sonGonderiler},
@@ -249,7 +266,7 @@ const jsonLd = [
     const sliders = [...root.querySelectorAll<HTMLElement>('.manset')].map(track => {
       const panel = track.closest('section')!;
       let cards = [...track.querySelectorAll('a')];
-      const controls = panel.querySelector<HTMLElement>('[data-gecis], [data-x-gecis]');
+      const controls = panel.querySelector<HTMLElement>('[data-gecis], [data-x-gecis], [data-duyuru-gecis]');
       const buttons = [...(controls?.querySelectorAll('button') ?? [])];
       let current = 0;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -306,6 +323,12 @@ const jsonLd = [
       }
       const sync = () => panel.hidden ? schedule() : show(current);
       track.addEventListener('657:x-yenilendi', () => {
+        const href = cards[current]?.href;
+        cards = [...track.querySelectorAll('a')];
+        current = Math.max(0, cards.findIndex(a => a.href === href));
+        sync();
+      });
+      track.addEventListener('657:duyurular-yenilendi', () => {
         const href = cards[current]?.href;
         cards = [...track.querySelectorAll('a')];
         current = Math.max(0, cards.findIndex(a => a.href === href));
@@ -832,9 +855,9 @@ const jsonLd = [
   .manset-kapak { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; display:block; }
   .manset { container-type:inline-size; }
 
-  [data-x-serit] { flex:1; }
-  [data-x-serit] :global(.x-kart) { flex:0 0 100%; scroll-snap-align:start; }
-  [data-x-serit] :global(.x-kart:not(:has([data-x-gorsel])) .x-metin) {
+  :is([data-x-serit],[data-duyuru-serit]) { flex:1; }
+  :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart) { flex:0 0 100%; scroll-snap-align:start; }
+  :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart:not(:has([data-x-gorsel])) .x-metin) {
     margin-block:auto; font-size:clamp(15px,2.7cqi,17px); line-height:1.45;
   }
   [data-x-serit] :global(img[data-x-gorsel]) { height:clamp(150px,37cqi,240px); margin-block:auto; }
@@ -844,18 +867,18 @@ const jsonLd = [
   .manset-metin :is(h3,p) { max-width:none; overflow-wrap:anywhere; text-align:justify; text-align-last:start; }
   .sade-art p { font-size:var(--text-sm); margin:9px 0 0; color:var(--color-ink-2); }
   .manset-alt { box-sizing:border-box; width:100%; min-width:0; display:flex; align-items:center; gap:8px; padding:12px 16px; flex-wrap:wrap; }
-  :is([data-gecis],[data-x-gecis]):not([hidden]) { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:3px; width:100%; min-width:0; }
-  .gundem :is([data-gecis],[data-x-gecis]) > :is(button,a) { box-sizing:border-box; min-width:0; width:100%; margin:0; padding:0; }
-  :is([data-gecis],[data-x-gecis]) a { display:grid; place-items:center; flex:1; min-width:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); font-size:var(--text-sm); font-weight:700; color:var(--color-ink); text-decoration:none; }
-  :is([data-gecis],[data-x-gecis]) a:hover { border-color:var(--color-accent); color:var(--color-accent-text); }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]):not([hidden]) { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:3px; width:100%; min-width:0; }
+  .gundem :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) > :is(button,a) { box-sizing:border-box; min-width:0; width:100%; margin:0; padding:0; }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) a { display:grid; place-items:center; flex:1; min-width:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); font-size:var(--text-sm); font-weight:700; color:var(--color-ink); text-decoration:none; }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) a:hover { border-color:var(--color-accent); color:var(--color-accent-text); }
   @media(max-width:520px) {
-    :is([data-gecis],[data-x-gecis]):not([hidden]) { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1fr); }
-    :is([data-gecis],[data-x-gecis]) a { grid-column:span 2; width:100%; }
+    :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]):not([hidden]) { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1fr); }
+    :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) a { grid-column:span 2; width:100%; }
   }
-  :is([data-gecis],[data-x-gecis]) button { cursor:pointer; font:inherit; font-size:var(--text-sm); font-weight:600; color:var(--color-ink); width:100%; height:39px; padding:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); }
-  :is([data-gecis],[data-x-gecis]) button:is(:first-child,:last-child) { font-size:21px; }
-  :is([data-gecis],[data-x-gecis]) button[aria-current] { border-color:var(--color-accent); color:var(--color-accent-text); background:var(--color-accent-soft); }
-  :is([data-gecis],[data-x-gecis]) button:hover { border-color:var(--color-accent); }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) button { cursor:pointer; font:inherit; font-size:var(--text-sm); font-weight:600; color:var(--color-ink); width:100%; height:39px; padding:0; border-radius:8px; border:1px solid var(--color-rule); background:var(--color-paper); }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) button:is(:first-child,:last-child) { font-size:21px; }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) button[aria-current] { border-color:var(--color-accent); color:var(--color-accent-text); background:var(--color-accent-soft); }
+  :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) button:hover { border-color:var(--color-accent); }
   .manset-alt .sade-more { margin-left:auto; }
   @media (prefers-reduced-motion:no-preference) { .manset { scroll-behavior:smooth; } }
   .portal-araclar { min-width:0; }
@@ -893,8 +916,8 @@ const jsonLd = [
 
   .manset-metin { padding:13px 13px 8px; }
     .manset-alt { padding:10px; }
-    :is([data-gecis],[data-x-gecis]) { gap:3px; }
-    :is([data-gecis],[data-x-gecis]) button { width:100%; }
+    :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) { gap:3px; }
+    :is([data-gecis],[data-x-gecis],[data-duyuru-gecis]) button { width:100%; }
     .portal-araclar .sade-cat { padding:10px; grid-template-columns:1fr; }
     .portal-araclar .sade-cat__ico { display:none; }
     .portal-araclar .sade-cat h3,.portal-araclar .sade-cat__count { grid-column:1; }
@@ -915,7 +938,7 @@ const jsonLd = [
   .gundem .sade-notices :global(.sade-notice__title) { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.45; overflow-wrap:anywhere; }
   .gundem .sade-notices :global(.sade-notice__date) { position:absolute; top:14px; right:16px; padding:0; }
 
-  [data-x-serit] :global(.x-kart .x-metin) {white-space:normal}
+  :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart .x-metin) {white-space:normal}
   [data-x-serit] :global(.x-kart:has([data-x-gorsel]) .x-metin) {max-height:5lh}
   @media(max-width:470px), (min-width:901px) and (max-width:1050px) {
     .gundem .gundem-tabs {display:grid;grid-template-columns:1fr 1.45fr;gap:0 6px;padding:4px 8px}

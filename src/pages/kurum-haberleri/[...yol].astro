@@ -9,6 +9,7 @@ import { kurumHaberiYazilari } from '../../lib/kurum-haberi-yazilari';
 import { kaynakSinifi } from '../../lib/personel-etiket';
 import { gun, tarihSaat } from '../../lib/bicim';
 import akis from '../../data/haber-akisi.json';
+import xKaynaklari from '../../data/x-kaynaklari.json';
 
 export async function getStaticPaths() {
   const yaziyiBul = await kurumHaberiYazilari();
@@ -24,6 +25,7 @@ const kaynakSonuclari = akis.kaynaklar.filter((kaynak) =>
 );
 const basariliKaynak = kaynakSonuclari.filter((kaynak) => kaynak.basarili).length;
 const xArsivi = a.kaynak === X_KAYNAK;
+const xHesaplar = xArsivi ? xKaynaklari.filter((k) => k.grup !== 'haber') : [];
 const baslik = xArsivi ? 'X gönderileri' : a.kaynak === DUYURULAR ? 'Resmî kurum duyuruları' : a.kaynak ? `${a.kaynak} haberleri ve duyuruları` : 'Kurum haberleri ve duyuruları';
 const jsonLd = [
   {
@@ -67,12 +69,21 @@ const jsonLd = [
       <div class="portal-sayfa-basligi__satir">
         <div class="dir__head">
           <h1>{baslik}</h1>
-          <p>{xArsivi ? 'Kurum ve yetkililerin paylaşımlarını inceleyin. Gönderiye tıklayarak X’te açabilirsiniz.' : 'Başlığa tıklayarak 657’deki haberi veya kurumun resmî duyurusunu açın.'}</p>
+          {!xArsivi && <p>Başlığa tıklayarak 657’deki haberi veya kurumun resmî duyurusunu açın.</p>}
         </div>
-        <div class="portal-sayfa-basligi__eylem">
-          <span class="chip num">{a.adet.toLocaleString('tr-TR')} {xArsivi ? 'gönderi' : 'haber'}</span>
-        </div>
+        {!xArsivi && (
+          <div class="portal-sayfa-basligi__eylem">
+            <span class="chip num">{a.adet.toLocaleString('tr-TR')} haber</span>
+          </div>
+        )}
       </div>
+      {xArsivi && xHesaplar.length > 0 && (
+        <nav class="hesaplar" aria-label="Kaynak hesaplar">
+          {xHesaplar.map((k) => (
+            <a href={`https://x.com/${k.handle}`} target="_blank" rel="noopener noreferrer">@{k.handle}</a>
+          ))}
+        </nav>
+      )}
     </div>
   </header>
 
@@ -106,13 +117,15 @@ const jsonLd = [
       </nav>
     </div>
 
-    <section class="panel haber-panel" data-solid data-haber-liste>
-      <div class="panel__head">
-        <h2>{xArsivi ? 'Gönderiler' : a.kaynak || 'Tüm kaynaklar'}</h2>
-        <span class="haber-sayfa-bilgi num">
-          {a.adet.toLocaleString('tr-TR')} kayıt · {a.sayfa} / {a.toplam}
-        </span>
-      </div>
+    <section class={xArsivi ? 'x-akis-sarici' : 'panel haber-panel'} {...(!xArsivi ? { 'data-solid': '' } : {})} data-haber-liste>
+      {!xArsivi && (
+        <div class="panel__head">
+          <h2>{a.kaynak || 'Tüm kaynaklar'}</h2>
+          <span class="haber-sayfa-bilgi num">
+            {a.adet.toLocaleString('tr-TR')} kayıt · {a.sayfa} / {a.toplam}
+          </span>
+        </div>
+      )}
       {a.sayfa === 1 && <>
         <h3 class="panel__head" hidden>Yeni duyurular</h3>
         <ul class="haber-liste" data-yeni-duyurular hidden></ul>
@@ -184,15 +197,27 @@ const jsonLd = [
 </Layout>
 
 <style>
+  .hesaplar {
+    display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; font-size:var(--text-sm);
+  }
+  .hesaplar a { color:var(--color-accent-text); text-decoration:none; }
+  .hesaplar a:hover { text-decoration:underline; }
+  .x-akis-sarici { display:grid; gap:16px; }
   .x-arsiv :is(.haber-liste,.haber-sonuc):not([hidden]) {
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
-    gap:16px; padding:16px; list-style:none;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));
+    gap:16px; padding:0; list-style:none;
+  }
+  .x-arsiv .haber-sonuc:not([hidden]) {
+    border:0; border-radius:0; background:none; backdrop-filter:none; -webkit-backdrop-filter:none; overflow:visible;
   }
   .x-arsiv :is(.haber-liste,.haber-sonuc) :global(li) {
-    min-width:0; border:1px solid var(--color-rule); border-radius:12px; background:var(--color-paper-2);
+    min-width:0; border:0; background:none;
   }
   .x-arsiv :is(.haber-liste,.haber-sonuc) :global(x-gonderi.x-kart) {
-    border-radius:inherit;
+    background:var(--color-paper-2); border:1px solid var(--color-rule); border-radius:14px;
+  }
+  .x-arsiv :is(.haber-liste,.haber-sonuc) :global(x-gonderi.x-kart:hover) {
+    border-color:var(--color-accent);
   }
   .haber-sayfa {
     display: grid;

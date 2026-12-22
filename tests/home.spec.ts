@@ -47,7 +47,7 @@ test('ana sayfa düzeni düello şeridiyle birlikte gündem ve araçları korur'
  await page.locator('[data-gecis] button').last().click();
  await expect.poll(() => news.nth(1).evaluate(el => Math.abs(el.getBoundingClientRect().left - el.parentElement!.getBoundingClientRect().left))).toBeLessThan(2);
  await page.locator('#duyurular-baslik').click();
- await expect(page.locator('#duyurular .sade-notice:visible')).toHaveCount(5);
+ await expect(page.locator('#duyurular [data-duyuru-serit] .duyuru-kart')).toHaveCount(10);
  await page.locator('#yazilar-baslik').click();
  await expect(page.locator('[data-gecis] button[aria-current]')).toHaveText('2');
  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

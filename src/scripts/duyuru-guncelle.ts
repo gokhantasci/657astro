@@ -11,7 +11,7 @@ const veriTaban = yerelYol('/_657-servis/veri/');
 const yedekTaban = 'https://raw.githubusercontent.com/gokhantasci/657astro/main/src/data/';
 const aralik = 120_000;
 const saat = document.querySelector<HTMLElement>('[data-haber-tarama]');
-const ana = document.querySelector<HTMLElement>('#duyurular .sade-notices');
+const ana = document.querySelector<HTMLElement>('#duyurular [data-duyuru-serit], #duyurular .sade-notices');
 const arsiv = document.querySelector<HTMLUListElement>('[data-yeni-duyurular]');
 let son = Date.parse(saat?.dataset.haberTarama ?? ana?.dataset.sonTarama ?? document.querySelector<HTMLElement>('[data-x-arsiv]')?.dataset.xArsiv ?? '');
 let calisiyor = false;
@@ -85,9 +85,57 @@ function arsivSatiri(h: Haber, xArsivi: boolean) {
   return li;
 }
 
+function duyuruKarti(h: Haber) {
+  const card = document.createElement('x-gonderi');
+  card.className = 'x-kart duyuru-kart';
+  card.setAttribute('role', 'article');
+  const kurumAd = h.institution ? h.institution.replace(/Bilirkişilik Bölge Kurulu$/i, 'BBK') : h.source;
+  const harf = kurumAd.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '').slice(0, 2).toLocaleUpperCase('tr-TR') || '657';
+  const meta = metin('span', 'x-meta', '');
+  const avatar = metin('span', 'x-avatar', '');
+  avatar.setAttribute('aria-hidden', 'true');
+  avatar.append(metin('span', '', harf));
+  const kimlik = metin('span', 'x-kimlik', '');
+  const strong = document.createElement('strong');
+  strong.textContent = kurumAd;
+  const sub = document.createElement('span');
+  sub.textContent = h.source;
+  kimlik.append(strong, sub);
+  const tarih = metin('time', '', gun(h.date));
+  tarih.setAttribute('datetime', h.date);
+  meta.append(avatar, kimlik, tarih);
+  const govde = metin('span', 'x-metin', h.title);
+  const daha = document.createElement('button');
+  daha.type = 'button';
+  daha.className = 'x-daha';
+  daha.setAttribute('aria-haspopup', 'dialog');
+  daha.hidden = true;
+  daha.textContent = 'Daha';
+  const alt = metin('span', 'x-alt', '');
+  for (const t of (h.tags ?? []).slice(0, 2)) {
+    const s = document.createElement('small');
+    s.textContent = t;
+    alt.append(s);
+  }
+  const ac = baglanti(h);
+  ac.className = 'x-ac';
+  ac.textContent = 'Duyuruyu aç ↗';
+  alt.append(ac);
+  card.append(meta, govde, daha, alt);
+  return card;
+}
+
 function anasayfaGuncelle(haberler: Haber[]) {
-  const duyurular = haberler.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
-  if (duyurular.length === 5) ana?.replaceChildren(...duyurular.map(anasayfaSatiri));
+  if (ana?.hasAttribute('data-duyuru-serit')) {
+    const duyurular = haberler.filter(h => !xKaynagiMi(h.source)).slice(0, 10);
+    if (duyurular.length === 10) {
+      ana.replaceChildren(...duyurular.map(duyuruKarti));
+      ana.dispatchEvent(new Event('657:duyurular-yenilendi'));
+    }
+  } else {
+    const duyurular = haberler.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
+    if (duyurular.length === 5) ana?.replaceChildren(...duyurular.map(anasayfaSatiri));
+  }
   const track = document.querySelector<HTMLElement>('#x-gonderileri [data-x-serit]');
   const son = haberler.filter(h => xKaynagiMi(h.source)).slice(0, 10);
   if (!track || son.length !== track.children.length) return;
