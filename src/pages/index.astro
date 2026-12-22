@@ -30,7 +30,7 @@ const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data
 
 // Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 satır
 const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
-const xHaberleri = haberAkisi.xHaberleri.slice(0,10);
+const xHaberleri = Array.isArray(haberAkisi.xHaberleri) ? haberAkisi.xHaberleri.slice(0,10) : [];
 const sonGonderiler = kurumHaberleri.filter(h => xKaynagiMi(h.source)).slice(0, 10);
 const kurumKisa = (ad?: string): string => {
   if (!ad) return '';

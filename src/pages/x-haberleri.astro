@@ -17,7 +17,7 @@ const hesaplar = kaynaklar.filter(k => k.grup === 'haber');
  </header>
  <div class="container">
   <div class="akis" data-x-arsiv={akis.kontrolTarihi}>
-   {akis.xHaberleri.map(h => <XKart h={h}/>)}
+   {Array.isArray(akis.xHaberleri) && akis.xHaberleri.length ? akis.xHaberleri.map(h => <XKart h={h}/>) : <p>Şu anda gösterilecek gönderi yok.</p>}
   </div>
  </div>
 </Layout>
