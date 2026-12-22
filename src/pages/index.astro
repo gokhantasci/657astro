@@ -32,7 +32,7 @@ const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data
 const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
 const sonGonderiler = kurumHaberleri.filter(h => xKaynagiMi(h.source)).slice(0, 10);
 const xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] = Array.isArray((haberAkisi as { xHaberleri?: unknown }).xHaberleri)
-  ? (haberAkisi as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri.slice(0, 10)
+  ? (haberAkisi as unknown as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri.slice(0, 10)
   : [];
 const kurumKisa = (ad?: string): string => {
   if (!ad) return '';

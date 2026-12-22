@@ -6,7 +6,7 @@ import kaynaklar from '../data/x-kaynaklari.json';
 import type { KurumHaberi } from '../lib/kurum-haberleri';
 const hesaplar = kaynaklar.filter(k => k.grup === 'haber');
 const xHaberListesi: Omit<KurumHaberi, 'personel' | 'tags'>[] = Array.isArray((akis as { xHaberleri?: unknown }).xHaberleri)
-  ? (akis as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri
+  ? (akis as unknown as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri
   : [];
 ---
 <Layout title="X haberleri" description="Haber ajansları ve afet kurumlarından son X gönderileri." path="/x-haberleri/">
