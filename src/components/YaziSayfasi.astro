@@ -56,8 +56,13 @@ const yakinlikPuani = (aday: CollectionEntry<'yazilar'>) => {
 const iliskiliSirali = tumYazilar
   .filter(y => y.id !== yazi.id)
   .sort((a, b) => yakinlikPuani(b) - yakinlikPuani(a) || +b.data.date - +a.data.date || a.id.localeCompare(b.id));
-const digerleri = iliskiliSirali.slice(0, 4);
-const sonrakiKuyruk = iliskiliSirali.slice(0, 20).map(aday => ({ path: `/${aday.id}/`, title: aday.data.title }));
+const sagIlgili = iliskiliSirali.slice(0, 6);
+const digerleri = iliskiliSirali.slice(6, 10);
+const gorunenIds = new Set([...sagIlgili, ...digerleri].map(y => y.id));
+const kalanKuyruk = iliskiliSirali.filter(y => !gorunenIds.has(y.id));
+const sonrakiKuyruk = (kalanKuyruk.length ? kalanKuyruk : iliskiliSirali)
+  .slice(0, 20)
+  .map(aday => ({ path: `/${aday.id}/`, title: aday.data.title }));
 const etiketBaglantilari = await Promise.all(
   [...new Set([...(d.etiketler ?? []), ...(d.odakAnahtar ? [d.odakAnahtar] : [])])].map(async e => ({
     ad: e,
@@ -151,11 +156,11 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
        </ul>
       </nav>
      )}
-     {iliskiliSirali.length > 0 && (
+     {sagIlgili.length > 0 && (
       <aside class="panel yazi-sag-panel" data-solid aria-labelledby="yazi-ilgili-baslik">
        <div class="panel__head"><h2 id="yazi-ilgili-baslik">İlgili yazılar</h2></div>
        <nav class="yazi-sag-panel__liste" aria-label="Ortak kategori ve etiketli yazılar">
-        {iliskiliSirali.slice(0, 6).map(item => (
+        {sagIlgili.map(item => (
          <a href={`/${item.id}/`}>
           <strong>{item.data.title}</strong>
           <span>{tarih(item.data.date)}{item.data.kategori[0] ? ` · ${item.data.kategori[0]}` : ''}</span>
