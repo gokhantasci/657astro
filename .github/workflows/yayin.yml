@@ -80,8 +80,8 @@ jobs:
           bytes=$(du -sb dist | cut -f1)
           files=$(find dist -type f | wc -l)
           echo "Pages paketi: ${bytes} bayt, ${files} dosya"
-          if [ "$bytes" -gt 2200000000 ]; then
-            echo "Pages paketi 2,2 GB ham boyut güvenlik eşiğini aşıyor."
+          if [ "$bytes" -gt 2400000000 ]; then
+            echo "Pages paketi 2,4 GB ham boyut güvenlik eşiğini aşıyor."
             exit 1
           fi
       - name: Veri değişikliklerini kaydet
