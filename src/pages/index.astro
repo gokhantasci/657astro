@@ -570,6 +570,8 @@ const jsonLd = [
     font-size: 13px;
     color: var(--color-muted);
   }
+  /* Sayaçlar sonradan yazıldığında satır eklenip sayfa kaymasın */
+  @media (max-width: 640px) { .sade-quiet { min-height: 3.1em; } }
   .sade-quiet strong { color: var(--color-ink-2); font-weight: 600; }
   .sade-quiet__sayac strong { color: var(--color-accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
   .sade-counters-wrap {

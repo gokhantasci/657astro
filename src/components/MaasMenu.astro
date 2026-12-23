@@ -13,6 +13,8 @@ const links = [
 ---
 <details class="maas-menu" open>
   <summary>İlgili araçlar <span>({links.length})</span></summary>
+  {/* Dar ekranda menü, altındaki form çizilmeden kapanır; form sonradan yukarı kaymaz. */}
+  <script is:inline>document.currentScript.parentElement.open=matchMedia('(min-width:960px)').matches</script>
   <nav aria-label="Maaş ve yolluk araçları">
     {links.map(([name, slug, icon]) => <a href={`/${slug}/`} aria-current={path === `/${slug}/` ? 'page' : undefined}>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d={icon}/></svg>{name}
@@ -54,7 +56,6 @@ const links = [
  const mq = matchMedia('(min-width:960px)');
  const menu = document.querySelector<HTMLDetailsElement>('.maas-menu');
  if (menu) {
-   menu.open = mq.matches;
    mq.addEventListener('change', () => { menu.open = mq.matches; });
  }
 </script>
