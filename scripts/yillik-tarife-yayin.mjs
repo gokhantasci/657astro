@@ -12,7 +12,7 @@ const sayi = (n) => n.toLocaleString('tr-TR');
 
 let yazilan = 0;
 
-async function yaz(slug, { title, description, date, kategori, kaynak, gorsel, gorselAlt }, body) {
+async function yaz(slug, { title, description, date, kategori, kaynak, gorsel, gorselAlt, sorular = [] }, body) {
   const url = new URL(`${slug}.md`, yazilarDir);
   let eski = '';
   try {
@@ -31,6 +31,7 @@ async function yaz(slug, { title, description, date, kategori, kaynak, gorsel, g
     kaynak,
     gorsel,
     gorselAlt,
+    ...(sorular.length ? { sorular: sorular.map(([soru, cevap]) => ({ soru, cevap })) } : {}),
   };
   const text =
     '---\n' +
@@ -94,6 +95,11 @@ const vergi = await okuJson('src/data/vergi.json');
       kaynak: vergi.kaynak?.[0] ?? 'https://gib.gov.tr/',
       gorsel: './gorseller/kapak-tarifeler.jpg',
       gorselAlt: `${yil} yılı gelir vergisi dilimleri ve vergi tarifesi kapak görseli`,
+      sorular: [
+        [`${yil} gelir vergisi dilimleri kaç TL?`, `Ücret gelirlerinde ${vergi.dilimler.map((d, i, l) => (d.sinir === null ? `${sayi(l[i - 1].sinir)} TL’den fazlası için %${d.oran}` : `${sayi(d.sinir)} TL’ye kadar %${d.oran}`)).join(', ')} oranı uygulanır.`],
+        [`${yil} brüt asgari ücret ne kadar?`, `${yil} yılında brüt asgari ücret aylık ${tl(vergi.asgariBrut)}.`],
+        [`${yil} engellilik indirimi ne kadar?`, `Aylık engellilik indirimi birinci derecede ${tl(vergi.engellilikIndirimleri[1] ?? 0)}, ikinci derecede ${tl(vergi.engellilikIndirimleri[2] ?? 0)}, üçüncü derecede ${tl(vergi.engellilikIndirimleri[3] ?? 0)}.`],
+      ],
     },
     body
   );
@@ -143,6 +149,12 @@ const hukukTarifeleri = await okuJson('src/data/hukuk-tarifeleri.json');
       kaynak: guncel.kaynak,
       gorsel: './gorseller/kapak-tarifeler.jpg',
       gorselAlt: `${yil} yılı yargı harçları ve mahkeme tarifelerini temsil eden 657.com.tr kapak görseli`,
+      sorular: [
+        [`${yil} dava açma başvuru harcı ne kadar?`, `Başvuru harcı asliye ve idare mahkemelerinde ${tl(guncel.basvuruAsliye)}, sulh mahkemelerinde ${tl(guncel.basvuruSulh)}. Karar ve ilam harcı ile gider avansı ayrıca yatırılır.`],
+        [`${yil} maktu karar ve ilam harcı ne kadar?`, `Maktu karar ve ilam harcı ${tl(guncel.maktu)}. Konusu parayla ölçülen davalarda binde ${guncel.nisbiBinde.toLocaleString('tr-TR')} oranında nispi harç uygulanır.`],
+        [`${yil} istinaf başvuru harcı ne kadar?`, `İstinaf kanun yoluna başvurma harcı ${tl(guncel.istinafBasvuru)}. Karar harcı ayrıca hesaplanır.`],
+        [`${yil} temyiz başvuru harcı ne kadar?`, `Temyiz kanun yoluna başvurma harcı ${tl(guncel.temyizBasvuru)}. Karar harcı ayrıca hesaplanır.`],
+      ],
     },
     body
   );
@@ -183,6 +195,10 @@ const yolluk = await okuJson('src/data/yolluk.json');
       kaynak: yolluk.kaynak,
       gorsel: './gorseller/kapak-tarifeler.jpg',
       gorselAlt: `${yil} yılı harcırah ve yolluk gündelikleri H-Cetveli kapak görseli`,
+      sorular: [
+        [`${yil} memur harcırahı günlük ne kadar?`, `Yurt içi gündelik, kadro ve ek göstergeye göre ${tl(Math.min(...yolluk.gundelikler.map((g) => g.tutar)))} ile ${tl(Math.max(...yolluk.gundelikler.map((g) => g.tutar)))} arasındadır.`],
+        [`Geçici görevde konaklama için ne kadar ödenir?`, `İlk 10 gün için, belgelendirilen konaklama giderinin gündeliğin ${(yolluk.konaklama[0]?.carpan ?? 1.6).toLocaleString('tr-TR')} katına kadar olan kısmı ödenir.`],
+      ],
     },
     body
   );
@@ -237,6 +253,9 @@ const cmkList = await okuJson('src/data/cmk-tarifeleri.json');
       kaynak: guncel.kaynak,
       gorsel: './gorseller/kapak-adalet-mevzuat.jpg',
       gorselAlt: `${guncel.yil} yılı CMK müdafi ve vekil ücret tarifesini temsil eden 657.com.tr kapak görseli`,
+      sorular: [
+        ...[[0, 'soruşturma'], [2, 'asliye ceza'], [4, 'ağır ceza']].map(([i, ad]) => [`${guncel.yil} CMK ${ad} ücreti ne kadar?`, `${guncel.yil} tarifesinde ${ad} aşaması için müdafi ve vekile ${tl(guncel.tutarlar[i])} ödenir.`]),
+      ],
     },
     body
   );
@@ -288,6 +307,10 @@ const cmkList = await okuJson('src/data/cmk-tarifeleri.json');
       kaynak: guncel.kaynak,
       gorsel: './gorseller/kapak-adalet-mevzuat.jpg',
       gorselAlt: `${yil} yılı Avukatlık Asgari Ücret Tarifesi AAÜT kapak görseli`,
+      sorular: [
+        ...[['asliye', 'asliye hukuk mahkemesi'], ['aile', 'aile mahkemesi'], ['sulh', 'sulh hukuk mahkemesi'], ['agir-ceza', 'ağır ceza mahkemesi']].flatMap(([id, ad]) => guncel.mahkemeler.filter((m) => m.id === id).map((m) => [`${yil} ${ad} vekâlet ücreti ne kadar?`, `Avukatlık Asgari Ücret Tarifesi’ne göre ${ad} için maktu vekâlet ücreti ${tl(m.maktu)}.`])),
+        [`${yil} nispi vekâlet ücreti nasıl hesaplanır?`, `Dava değeri dilimlere bölünür ve her dilime kendi oranı uygulanır. İlk ${sayi(guncel.basamaklar[0].miktar)} TL için oran %${guncel.basamaklar[0].oran}.`],
+      ],
     },
     body
   );
@@ -325,6 +348,10 @@ const tapu = await okuJson('src/data/tapu-tarifesi.json');
       kaynak: guncel.kaynak,
       gorsel: './gorseller/kapak-tarifeler.jpg',
       gorselAlt: `${guncel.yil} yılı tapu harcı ve TKGM döner sermaye ücretlerini temsil eden 657.com.tr kapak görseli`,
+      sorular: [
+        [`${guncel.yil} tapu harcı yüzde kaç?`, `Tapu harcı alıcı ve satıcı için ayrı ayrı %${(guncel.harc_binde / 10).toLocaleString('tr-TR')}, toplam %${((guncel.harc_binde * 2) / 10).toLocaleString('tr-TR')}.`],
+        [`${guncel.yil} en az tapu harcı ne kadar?`, `Hesaplanan harç daha düşük çıksa bile en az ${tl(guncel.en_az_harc)} ödenir.`],
+      ],
     },
     body
   );
