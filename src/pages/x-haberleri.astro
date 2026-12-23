@@ -9,7 +9,7 @@ const xHaberListesi: Omit<KurumHaberi, 'personel' | 'tags'>[] = Array.isArray((a
   ? (akis as unknown as { xHaberleri: Omit<KurumHaberi, 'personel' | 'tags'>[] }).xHaberleri
   : [];
 ---
-<Layout title="X haberleri" description="Haber ajansları ve afet kurumlarından son X gönderileri." path="/x-haberleri/">
+<Layout title="X Haberleri: Son Dakika Haber ve Kurum Gönderileri" description="Haber ajansları, AFAD ve kamu kurumlarının X hesaplarından son gönderiler. Gün boyunca yenilenir; her başlık özgün gönderiye bağlanır." path="/x-haberleri/">
  <header class="portal-sayfa-basligi">
   <div class="container">
    <nav class="crumbs" aria-label="Konum"><a href="/#x-haberleri">Anasayfa</a><span aria-hidden="true">/</span><span aria-current="page">X haberleri</span></nav>
