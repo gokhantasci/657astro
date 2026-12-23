@@ -198,7 +198,9 @@ def register_istekler(app, db, limited, admin):
             elif islem == 'durum':
                 if request.form.get('durum') not in DURUMLAR:
                     abort(400)
-                conn.execute('UPDATE istek SET durum=?, onay=1, updated=? WHERE id=?', (request.form['durum'], simdi, ident))
+                # Yayın yalnız "onayla" ile olur; durum değişikliği onaysız metni görünür yapmaz.
+                if not conn.execute('UPDATE istek SET durum=?, updated=? WHERE id=? AND onay=1', (request.form['durum'], simdi, ident)).rowcount:
+                    abort(409)
             elif islem == 'not':
                 try:
                     metin = temiz(request.form.get('metin'), 2, 800, True)

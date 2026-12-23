@@ -47,6 +47,8 @@ class IstekTesti(Ortak):
         self.assertTrue(self.liste()[0]['bekliyor'])
         self.assertEqual(self.liste(B), [])  # onaysız metni başkası görmez
         self.assertEqual(self.yaz(f'/{i}/katil', B, katil=True).status_code, 404)
+        self.assertEqual(self.panel(f'{i}/durum', durum='planda').status_code, 409)  # durum, onaysız metni yayımlamaz
+        self.assertEqual(self.liste(B), [])
         self.assertEqual(self.panel(f'{i}/onayla').status_code, 302)
         self.assertEqual(self.yaz(f'/{i}/katil', B, katil=True).json['katilan'], 2)
         self.assertEqual(self.yaz(f'/{i}/katil', B, katil=True).json['katilan'], 2)
@@ -89,7 +91,7 @@ class KapaliDuello(Ortak):
 
 
 class DuelloTesti(Ortak):
-    ek = dict(ADLIYE_DUELLO=True)
+    ek = dict(ADLIYE_DUELLO=True, ADLIYE_AGLARI='127.0.0.1/32')
 
     def setUp(self):
         super().setUp()
@@ -112,6 +114,8 @@ class DuelloTesti(Ortak):
         for alan in ('ornek.com', 'adalet.gov.tr.ornek.com', 'sahteadalet.gov.tr', ''):
             self.assertEqual(self.g('durum', alan=alan).status_code, 403, alan)
         self.assertEqual(self.c.post('/api/adliye/durum', json=dict(kimlik=A, alan='adalet.gov.tr'), headers={'Origin': 'https://657.com.tr'}).status_code, 403)
+        self.app.config['ADLIYE_AGLARI'] = ''
+        self.assertEqual(self.g('durum').status_code, 403)  # ağ listesi yoksa kapalı
         self.app.config['ADLIYE_AGLARI'] = '10.0.0.0/8'
         self.assertEqual(self.g('durum').status_code, 403)
         self.app.config['ADLIYE_AGLARI'] = '10.0.0.0/8, 127.0.0.1/32'
@@ -159,6 +163,16 @@ class DuelloTesti(Ortak):
         self.assertNotIn('sicil', self.c.get('/api/adliye/liderler').json['gun'][0])
         self.g('sil')
         self.assertEqual([s['sehir'] for s in self.g('durum', B).json['liderler']['gun']], ['Ankara'])
+
+    def test_kayitsiza_kisi_verisi_yok(self):
+        self.kaydol()
+        self.g('ac', metin=0, sure=60)
+        self.assertEqual(set(self.g('durum', C).json), {'kayit', 'iller'})
+        self.assertIn('acik', self.g('durum', A).json)
+
+    def test_kayit_denemesi_agda_sinirli(self):
+        kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil=str(700000 + i), sehir='Sakarya', riza=True).status_code for i in range(61)]
+        self.assertEqual(kodlar[59:], [200, 429])
 
     def test_erken_birakan_yuksek_hiz_alamaz(self):
         self.kaydol()

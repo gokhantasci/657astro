@@ -26,6 +26,7 @@ SURELER = (60, 120, 180)
 HAZIRLIK = 8          # rakip gelince geri sayım
 BEKLEME = 45          # açık düelloda başlatanın sessiz kalabileceği süre
 SAKLAMA = 400 * 86400
+KAYIT_OLMADI = 'Kayıt yapılamadı. Daha önce kaydolduysanız ilk kayıttaki bilgisayarda “Kaydımı sil” düğmesini kullanıp yeniden deneyin.'
 ILLER = frozenset('''Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman
 Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan Erzurum
 Eskişehir Gaziantep Giresun Gümüşhane Hakkâri Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman Kars Kastamonu
@@ -68,14 +69,14 @@ def register_adliye_duello(app, db, limited):
             abort(400)
         if not ALAN_RE.match(str(veri.get('alan', '')).lower()):
             abort(403)
+        # Alan adını istemci bildirir, erişim denetimi değildir. Asıl kapı kurumun ağ listesidir; liste boşsa bölüm kapalı kalır.
+        try:
+            adres = ipaddress.ip_address(request.remote_addr or '')
+        except ValueError:
+            abort(403)
         aglar = [a.strip() for a in app.config['ADLIYE_AGLARI'].split(',') if a.strip()]
-        if aglar:
-            try:
-                adres = ipaddress.ip_address(request.remote_addr or '')
-            except ValueError:
-                abort(403)
-            if not any(adres in ipaddress.ip_network(a, strict=False) for a in aglar):
-                abort(403)
+        if not any(adres in ipaddress.ip_network(a, strict=False) for a in aglar):
+            abort(403)
         return veri, ozet('kimlik', veri['kimlik'])
 
     def kisi(conn, ben):
@@ -107,6 +108,7 @@ def register_adliye_duello(app, db, limited):
     def adliye_kayit():
         veri, ben = kapi()
         limited(f'adliye-kayit:{ben}', 10, 3600)
+        limited('adliye-kayit', 60, 3600)  # kimliği istemci seçer; ağ sınırı sicil denemesini de durdurur
         sicil = str(veri.get('sicil', '')).strip()
         if veri.get('riza') is not True:
             return jsonify(hata='Kayıt için açık rıza gerekir.'), 400
@@ -118,10 +120,10 @@ def register_adliye_duello(app, db, limited):
             temizle(conn, simdi)
             var = conn.execute('SELECT kimlik FROM adliye_kisi WHERE sicil=?', (so,)).fetchone()
             if var and var['kimlik'] != ben:
-                return jsonify(hata='Bu sicil başka bir bilgisayarda kayıtlı. Önce orada “Kaydımı sil” düğmesini kullanın.'), 409
+                return jsonify(hata=KAYIT_OLMADI), 409
             eski = conn.execute('SELECT sicil FROM adliye_kisi WHERE kimlik=?', (ben,)).fetchone()
             if eski and eski['sicil'] != so:
-                return jsonify(hata='Bu bilgisayarda başka bir sicil kayıtlı. Önce “Kaydımı sil” düğmesini kullanın.'), 409
+                return jsonify(hata=KAYIT_OLMADI), 409
             conn.execute('''INSERT INTO adliye_kisi VALUES (?,?,?,?,?,?)
                 ON CONFLICT(kimlik) DO UPDATE SET sehir=excluded.sehir, t=excluded.t''', (ben, so, sicil[-2:], veri['sehir'], simdi, simdi))
         return jsonify(tamam=True)
@@ -138,19 +140,22 @@ def register_adliye_duello(app, db, limited):
     @app.post('/api/adliye/durum')
     def adliye_durum():
         _, ben = kapi()
+        limited(f'adliye-durum:{ben}', 40, 60)
+        limited('adliye-durum', 1500, 60)
         simdi = time.time()
         with db() as conn:
             temizle(conn, simdi)
             satir = conn.execute('SELECT * FROM adliye_kisi WHERE kimlik=?', (ben,)).fetchone()
-            if satir:
-                conn.execute('UPDATE adliye_kisi SET t=? WHERE kimlik=?', (simdi, ben))
+            if not satir:  # kaydolmayana başka kişilerin kaydı verilmez
+                return jsonify(kayit=None, iller=sorted(ILLER))
+            conn.execute('UPDATE adliye_kisi SET t=? WHERE kimlik=?', (simdi, ben))
             acik = [{'id': r['id'], 'metin': r['metin'], 'sure': r['sure'], 'benim': r['acan'] == ben, **goster(r)} for r in conn.execute(
                 'SELECT d.*, k.sicil, k.son, k.sehir FROM adliye_duello d JOIN adliye_kisi k ON k.kimlik=d.acan WHERE d.rakip IS NULL ORDER BY d.created LIMIT 50')]
             biten = [{'id': r['duello'], 'hiz': round(r['hiz'] or 0, 1), 'dogru': r['dogru'], 'yanlis': r['yanlis'], 't': int(r['t']), **goster(r)}
                      for r in conn.execute('''SELECT s.*, k.sicil, k.son, k.sehir FROM adliye_sonuc s JOIN adliye_kisi k ON k.kimlik=s.kimlik
                      WHERE s.dogru IS NOT NULL ORDER BY s.t DESC LIMIT 20''')]
             lider = liderler(conn, simdi)
-        return jsonify(kayit=goster(satir) if satir else None, acik=acik, biten=biten, liderler=lider, sureler=SURELER, iller=sorted(ILLER),
+        return jsonify(kayit=goster(satir), acik=acik, biten=biten, liderler=lider, sureler=SURELER, iller=sorted(ILLER),
                        metinler=[{'no': i, 'bas': m[:90], 'kelime': len(m.split())} for i, m in enumerate(metinler)])
 
     @app.get('/api/adliye/liderler')
