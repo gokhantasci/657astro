@@ -6357,41 +6357,41 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-23T04:11:36.394Z",
+  "guncelleme": "2026-12-23T07:27:27.592Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-23T07:00",
+    "time": "2026-12-23T10:15",
     "interval": 900,
-    "temperature_2m": 10.3,
+    "temperature_2m": 11.7,
     "weather_code": 3
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-23T07:00",
+    "time": "2026-12-23T10:15",
     "interval": 900,
-    "temperature_2m": 12.3,
+    "temperature_2m": 12.1,
     "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-23T07:00",
+    "time": "2026-12-23T10:15",
     "interval": 900,
-    "temperature_2m": -1.1,
-    "weather_code": 45
+    "temperature_2m": 0.3,
+    "weather_code": 3
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-23T07:00",
+    "time": "2026-12-23T10:15",
     "interval": 900,
-    "temperature_2m": 10.5,
+    "temperature_2m": 12.9,
     "weather_code": 3
    }
   ]
  },
  "piyasa": {
-  "guncelleme": "2026-12-23T04:11:36.394Z",
+  "guncelleme": "2026-12-23T07:27:27.592Z",
   "kaynaklar": [
    "https://www.tcmb.gov.tr/kurlar/today.xml",
    "https://finance.yahoo.com/",
@@ -6401,65 +6401,65 @@
    {
     "id": "bist",
     "ad": "BIST",
-    "deger": 10930,
+    "deger": 10956,
     "birim": "",
-    "degisim": -0.73
+    "degisim": -1.28
    },
    {
     "id": "dolar",
     "ad": "Dolar",
-    "deger": 51.4856,
+    "deger": 51.4911,
     "birim": "₺",
-    "degisim": 0.05
+    "degisim": 0.06
    },
    {
     "id": "euro",
     "ad": "Euro",
-    "deger": 55.1298,
+    "deger": 55.1555,
     "birim": "₺",
-    "degisim": 0.02
+    "degisim": 0.07
    },
    {
     "id": "altin",
     "ad": "Altın",
-    "deger": 5973.32,
+    "deger": 5980.25,
     "birim": "₺",
-    "degisim": 0.04
+    "degisim": 0.14
    },
    {
     "id": "petrol",
     "ad": "Petrol",
-    "deger": 90.73,
+    "deger": 89.82,
     "birim": "$",
-    "degisim": -3.38
+    "degisim": -4.35
    },
    {
     "id": "nasdaq",
     "ad": "NASDAQ",
     "deger": 24746,
     "birim": "",
-    "degisim": -1.08
+    "degisim": -0.57
    },
    {
     "id": "btc",
     "ad": "BTC",
-    "deger": 47025,
+    "deger": 47346,
     "birim": "$",
-    "degisim": 4.54
+    "degisim": -1.33
    },
    {
     "id": "sol",
     "ad": "SOL/USDT",
-    "deger": 58.5,
+    "deger": 58.93,
     "birim": "$",
-    "degisim": 0.85
+    "degisim": -2.45
    },
    {
     "id": "xrp",
     "ad": "XRP/USDT",
-    "deger": 0.7639,
+    "deger": 0.7699,
     "birim": "$",
-    "degisim": 1.34
+    "degisim": -1.22
    }
   ]
  },
