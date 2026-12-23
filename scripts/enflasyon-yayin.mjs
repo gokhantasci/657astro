@@ -19,11 +19,11 @@ const sluglar=['ocak','subat','mart','nisan','mayis','haziran','temmuz','agustos
 const fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2,minimumFractionDigits:2});
 const yol=new URL('src/content/yazilar/',root);await mkdir(yol,{recursive:true});
 let count=0;
-async function yaz(slug,title,description,date,body,kaynak){
+async function yaz(slug,title,description,date,body,kaynak,sorular=[]){
  const url=new URL(slug+'.md',yol);let eski='';try{eski=await readFile(url,'utf8');}catch{}
  if(eski&&!eski.includes('<!-- 657:enflasyon-otomatik -->'))throw Error('Elle yazılmış içerik üzerine yazılmaz: '+slug);
  const originalDate=eski.match(/^date: "([^"]+)"$/m)?.[1]??date;
- const front={title,description,date:originalDate,...(originalDate!==date?{updated:date}:{}),kategori:['Ekonomi','Enflasyon'],kaynak,gorsel:'./gorseller/kapak-enflasyon.jpg',gorselAlt:'Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli'};
+ const front={title,description,date:originalDate,...(originalDate!==date?{updated:date}:{}),kategori:['Ekonomi','Enflasyon'],kaynak,gorsel:'./gorseller/kapak-enflasyon.jpg',gorselAlt:'Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli',...(sorular.length?{sorular}:{})};
  const text='---\n'+Object.entries(front).map(([k,v])=>k+': '+JSON.stringify(v)).join('\n')+'\n---\n<!-- 657:enflasyon-otomatik -->\n\n'+body.trimEnd()+'\n';
  if(eski!==text)await writeFile(url,text);count++;
 }
@@ -64,6 +64,14 @@ for(const d of enflasyonDonemleri){
    : `${adlar[a.ay-1]} ${a.yil} Enflasyon Rakamları Açıklandı: ${aySayisi} Aylık Memur Enflasyon Farkı Belli Oldu`;
   const description=`TÜİK’in açıkladığı ${adlar[a.ay-1]} ${a.yil} verilerine göre aylık enflasyon %${fmt(a.degisim)}, ${aySayisi} aylık bileşik enflasyon %${fmt(r.endeksArtisi)} oldu. İşte memur ve emekli zammı, yeni katsayılar ve bağlı ödemeler.`;
   const aylikAnlatim=aciklananAylar.map(x=>`${adlar[x.ay-1]} ayında **%${fmt(x.degisim)}** (endeks: ${fmt(x.endeks)})`).join(', ');
+  const ayYil=`${adlar[a.ay-1]} ${a.yil}`,yillik=ayVerisi(tufeSeri,a.yil,a.ay)?.yillik;
+  const sorular=[
+   {soru:`${ayYil} enflasyonu yüzde kaç oldu?`,cevap:`TÜİK verilerine göre ${ayYil} aylık enflasyonu %${fmt(a.degisim)}${Number.isFinite(yillik)?`, yıllık enflasyon %${fmt(yillik)}`:''} oldu.`},
+   {soru:`${sonrakiAd} memur zammı yüzde kaç${tamam?'':' olur'}?`,cevap:`${tamam?'Altı aylık verilere göre':`${ayYil} itibarıyla açıklanan ${aySayisi} aylık verilere göre`} %${fmt(d.sonraki_zam.zam)} toplu sözleşme zammı ile ${r.fark>0?`%${fmt(r.fark)} enflasyon farkı birlikte %${fmt(r.kumulatifZam)} artış oluşturur`:'birlikte ödenecek enflasyon farkı henüz oluşmadı'}.${tamam?'':' Kesin oran altı aylık veriler tamamlanınca belli olur.'}`},
+   {soru:`${sonrakiAd} SSK ve Bağ-Kur emekli zammı yüzde kaç${tamam?'':' olur'}?`,cevap:`${aySayisi} aylık toplam enflasyon %${fmt(r.endeksArtisi)} oldu. ${tamam?'SSK ve Bağ-Kur emekli aylıkları bu oranda artar.':'Kalan ayların enflasyonu da eklendikten sonra SSK ve Bağ-Kur emekli aylıkları altı aylık oranda artar.'}`},
+   {soru:`${sonrakiAd} memur maaş katsayısı kaç ${tamam?'oldu':'olur'}?`,cevap:`${tamam?'Hesaplanan':'Bu oranla hesaplanan'} memur aylık katsayısı ${r.yeni.aylik.toFixed(6)}. ${tamam?'Önceki':'Yürürlükteki'} katsayı ${k.memur_maas_aylik_katsayi.toFixed(6)}. Kesin katsayılar Hazine ve Maliye Bakanlığı genelgesiyle açıklanır.`},
+   ...(ilk.ay===7&&Number.isFinite(ayVerisi(tufeSeri,a.yil,a.ay)?.onIkiAyOrtalama)?[{soru:`${a.ay===12?`Ocak ${a.yil+1}`:`${adlar[a.ay]} ${a.yil}`} kira artış oranı yüzde kaç?`,cevap:`${ayYil} on iki aylık TÜFE ortalamasına göre kira artışında üst sınır %${fmt(ayVerisi(tufeSeri,a.yil,a.ay).onIkiAyOrtalama)} olur.`}]:[]),
+  ];
   const body=[
    `Türkiye İstatistik Kurumu (TÜİK) tarafından açıklanan **${adlar[a.ay-1]} ${a.yil}** verileriyle birlikte, memur ve emeklilerin **${sonrakiAd}** maaş artışı için ${tamam?'6 aylık tablo tamamen netleşti':`${aySayisi} aylık görünüm ortaya çıktı`}.`,
    `Kendi beklenti senaryonuzu denemek için [Enflasyon Farkı Hesaplama Robotu](/enflasyon-farki-hesaplama-robotu/) sayfasını, yeni katsayılarla net bordronuzu görmek için [Memur Maaş Hesaplama](/memur-maas-hesaplama/) aracını kullanabilirsiniz.`,
@@ -83,7 +91,7 @@ for(const d of enflasyonDonemleri){
    `${d.kaynak}`,
    `[TÜİK / Resmî Kaynak](${d.kaynakUrl}) · [Hesaplama Yöntemi](/enflasyon-nasil-hesaplaniyor/) · [Enflasyon Farkı Robotu](/enflasyon-farki-hesaplama-robotu/) · [${ilk.yil} Yarıyıl Özeti](/${ilk.yil}-${ilk.ay===1?'ocak-haziran':'temmuz-aralik'}-enflasyon-ozeti/)`,
   ].join('\n\n');
-  await yaz(`${a.yil}-${sluglar[a.ay-1]}-ayi-enflasyon-verileri`,title,description,d.kayitTarihi,body,d.kaynakUrl);
+  await yaz(`${a.yil}-${sluglar[a.ay-1]}-ayi-enflasyon-verileri`,title,description,d.kayitTarihi,body,d.kaynakUrl,sorular);
  }
  if(!bilinen.length)continue;
  const slug=`${ilk.yil}-${ilk.ay===1?'ocak-haziran':'temmuz-aralik'}-enflasyon-ozeti`;

@@ -45,7 +45,7 @@ const tarih = donem.baslangic;
 const k = maasKatsayilari(donem, 'maas');
 
 let yazilan = 0;
-async function yaz(slug, title, description, body) {
+async function yaz(slug, title, description, body, sorular = []) {
   const url = new URL(`${slug}.md`, yazilarDir);
   let eski = '';
   try {
@@ -64,6 +64,7 @@ async function yaz(slug, title, description, body) {
     kaynak: donem.kaynak,
     gorsel: './gorseller/kapak-maas.jpg',
     gorselAlt: 'Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli',
+    ...(sorular.length ? { sorular } : {}),
   };
   const text =
     '---\n' +
@@ -87,6 +88,13 @@ const katsayiTablosu = [
   `| Yan Ödeme Katsayısı | ${k.yanOdeme.toFixed(6)} |`,
   `| Yürürlük Dönemi | ${donem.baslangic} – ${donem.bitis} |`,
 ].join('\n');
+
+const uc = (liste, alan, yon) =>
+  liste.filter((x) => typeof x[alan] === 'number').reduce((a, b) => (!a || (yon > 0 ? b[alan] > a[alan] : b[alan] < a[alan]) ? b : a), null);
+const katsayiSorusu = {
+  soru: `${etiket} memur maaş katsayısı kaç?`,
+  cevap: `Memur aylık katsayısı ${k.aylik.toFixed(6)}, taban aylık katsayısı ${k.taban.toFixed(6)}, yan ödeme katsayısı ${k.yanOdeme.toFixed(6)} olarak uygulanır.`,
+};
 
 // 1. Kadrolu Memur Maaşları (308 ünvan — alfabetik)
 const kadroluSatirlar = [...unvanlar]
@@ -119,11 +127,25 @@ const kadroluBody = [
   `- [${etiket} Emekli Memur Maaşları ve İkramiyeleri](/${yil}-${donemSlug}-emekli-memur-maaslari/)`,
 ].join('\n');
 
+const enDusuk = uc(kadroluSatirlar, 'dusuk', -1);
+const enYuksek = uc(kadroluSatirlar, 'yuksek', 1);
+const kadroluSorular = [
+  katsayiSorusu,
+  ...(enDusuk && enYuksek
+    ? [
+        { soru: `${etiket} en düşük memur maaşı ne kadar?`, cevap: `Bekâr, çocuksuz ve göreve yeni başlayan örnekte listedeki en düşük net maaş ${tl(enDusuk.dusuk)} ile ${enDusuk.u.ad} ünvanındadır.` },
+        { soru: `${etiket} en yüksek memur maaşı ne kadar?`, cevap: `30 yıl kıdemli, eşi çalışmayan, iki çocuklu ve sendikalı örnekte listedeki en yüksek net maaş ${tl(enYuksek.yuksek)} ile ${enYuksek.u.ad} ünvanındadır.` },
+      ]
+    : []),
+  { soru: 'Kendi memur maaşımı nasıl hesaplarım?', cevap: 'Memur maaş hesaplama aracında ünvan, derece, kademe, hizmet yılı ve aile bilgileri seçildiğinde net maaş hesaplanır.' },
+];
+
 await yaz(
   `${yil}-${donemSlug}-kadrolu-memur-maaslari`,
   `${etiket} Kadrolu Memur Maaşları: ${unvanlar.length} Ünvan En Düşük ve En Yüksek Tablosu`,
   `${etiket} dönemi HMB katsayılarına göre ${unvanlar.length} kadrolu memur ünvanının en düşük ve en yüksek net maaş tablosu ve ünvan sayfaları.`,
-  kadroluBody
+  kadroluBody,
+  kadroluSorular
 );
 
 // 2. 4/B Sözleşmeli Personel Maaşları (60 ünvan — alfabetik)
@@ -160,7 +182,13 @@ await yaz(
   `${yil}-${donemSlug}-sozlesmeli-personel-maaslari`,
   `${etiket} 4/B Sözleşmeli Personel Maaşları: ${sozlesmeliYazilari.length} Ünvan Net Maaş Örnekleri`,
   `${etiket} dönemi katsayılarına göre ${sozlesmeliYazilari.length} adet 4/B sözleşmeli personel ünvanının 0 ve 25 yıl net maaş örnekleri.`,
-  sozBody
+  sozBody,
+  [
+    katsayiSorusu,
+    ...[uc(sozSatirlar, 'minNet', -1)].filter(Boolean).map((x) => ({ soru: `${etiket} sözleşmeli personel maaşı en az ne kadar?`, cevap: `Hesaplanan örneklerde en düşük net tutar ${tl(x.minNet)} ile ${x.s.ad} ünvanındadır. Kurumun sözleşme ücreti farklı olabilir.` })),
+    ...[uc(sozSatirlar, 'maxNet', 1)].filter(Boolean).map((x) => ({ soru: `${etiket} en yüksek sözleşmeli maaşı hangi ünvanda?`, cevap: `Hesaplanan örneklerde en yüksek net tutar ${tl(x.maxNet)} ile ${x.s.ad} ünvanındadır.` })),
+    { soru: '4/B sözleşmeli maaşı nasıl hesaplanır?', cevap: 'Sözleşme ücretinden sigorta primi, gelir vergisi ve damga vergisi düşülür; aile durumuna göre ödenen yardımlar eklenir.' },
+  ]
 );
 
 // 3. Emekli Memur Maaşları ve İkramiyeleri (308 ünvan — alfabetik)
@@ -199,7 +227,16 @@ await yaz(
   `${yil}-${donemSlug}-emekli-memur-maaslari`,
   `${etiket} Emekli Memur Maaşları ve İkramiyeleri: ${emekliSatirlar.length} Ünvan 25 ve 30 Yıl Tablosu`,
   `${etiket} dönemi katsayılarına göre ${emekliSatirlar.length} memur ünvanının 25 yıl ve 30 yıl emekli aylığı ile emekli ikramiyesi tablosu.`,
-  emekliBody
+  emekliBody,
+  [
+    ...['y25', 'y30'].flatMap((y) => {
+      const x = uc(emekliSatirlar.map((s) => ({ ad: s.e.ad, net: s[y].net, ikramiye: s[y].ikramiye })), 'net', -1);
+      const hizmet = y === 'y25' ? 25 : 30;
+      return x ? [{ soru: `${etiket} ${hizmet} yıl hizmeti olan memurun emekli maaşı en az ne kadar?`, cevap: `Hesaplanan örneklerde ${hizmet} yıl hizmet için en düşük emekli aylığı ${tl(x.net)}, aynı ünvanın emekli ikramiyesi ${tl(x.ikramiye)} olur (${x.ad}).` }] : [];
+    }),
+    katsayiSorusu,
+    { soru: 'Emekli memur maaşı nasıl hesaplanır?', cevap: 'Emekliliğe esas derece, kademe, ek gösterge ve hizmet süresi dönem katsayılarıyla çarpılır. Sonuç hizmet yılına göre belirlenen aylık bağlama oranına bağlıdır.' },
+  ]
 );
 
 console.log(`${yazilan} otomatik dönem maaş haberi hazır (${etiket}: ${unvanlar.length} kadrolu, ${sozlesmeliYazilari.length} sözleşmeli, ${emekliSatirlar.length} emekli).`);
