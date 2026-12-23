@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23",
+ "guncelleme": "2026-12-24",
  "duyurular": [
   {
    "id": "2026-12-23-dolap-1.2.0",
@@ -297,6 +297,13 @@
    }
   ],
   "udf-belge-studyosu": [
+   {
+    "surum": "2.5.2",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Eski düzenleyicilerle kaydedilmiş, başında ek veri bulunan UDF dosyaları açılır; Türkçe harfler doğru okunur."
+    ]
+   },
    {
     "surum": "2.5.1",
     "tarih": "2026-12-23",
