@@ -29,9 +29,14 @@ const jsonLd = [
 ---
 <GysIcerik title={title} description={description} path="/sinavlar/" h1="Bakanlık ve ünvana göre sınavlar" giris="Hazırlandığınız sınavı bulun; soru sayısını, süresini, barajını, takvimini ve doğrulanmış ortak derslerini görün, hemen çalışmaya başlayın." iz={[{ ad: 'Sınavlar', yol: '/sinavlar/' }]} jsonLd={jsonLd}>
   <div class="gys-sinavlar-ust"><a class="btn btn--quiet btn--kucuk" href={`${prefix}/sorular/#resmi-kitapciklar`}>Resmî çıkmış sınav kitapçıkları ve cevap anahtarları</a></div>
-  {bakanliklar.map(({ b, sinavlar }) => (
-    <section class="gys-kart" aria-labelledby={`b-${b.id}`}>
-      <h2 class="gys-grup-baslik" id={`b-${b.id}`}>{b.ad} <small>· {sinavlar.length} sınav</small></h2>
+  <div class="gys-dizin-ara" data-gys-sinav-suz-kutu hidden>
+    <label for="gys-sinav-suz">Sınav, kurum veya unvan ara</label>
+    <input id="gys-sinav-suz" type="search" autocomplete="off" placeholder="Örn. yazı işleri müdürü, şef, Gelir İdaresi" />
+    <small role="status" data-gys-sinav-suz-sonuc></small>
+  </div>
+  {bakanliklar.map(({ b, sinavlar }, i) => (
+    <details class="gys-kart gys-acilir" id={`b-${b.id}`} open={i === 0} data-gys-sinav-grup={sadeAd(b.ad)}>
+      <summary class="gys-grup-baslik"><h2>{b.ad}</h2> <small>{sinavlar.length} sınav</small></summary>
       <ul class="gys-dizin">
         {sinavlar.map((s) => {
           const ara = s.yol.filter((d) => d.id !== gysKok.id && d.id !== b.id && d.id !== s.dugum.id).map((d) => sadeAd(d.ad));
@@ -52,7 +57,7 @@ const jsonLd = [
           );
         })}
       </ul>
-    </section>
+    </details>
   ))}
 
   <section class="gys-kart" aria-labelledby="b-yaklasan">
@@ -149,3 +154,37 @@ const jsonLd = [
     </ul>
   </section>
 </GysIcerik>
+<script>
+  import { normalize } from '../../../lib/normalize';
+  import { adresGrubunuAc } from '../../../scripts/gys-acilir';
+  adresGrubunuAc();
+
+  const kutu = document.querySelector<HTMLElement>('[data-gys-sinav-suz-kutu]');
+  if (kutu) {
+    const alan = kutu.querySelector('input')!;
+    const sonuc = kutu.querySelector<HTMLElement>('[data-gys-sinav-suz-sonuc]')!;
+    const gruplar = [...document.querySelectorAll<HTMLDetailsElement>('[data-gys-sinav-grup]')].map((el) => ({
+      el, acik: el.open,
+      satirlar: [...el.querySelectorAll('li')].map((li) => ({ li, metin: normalize(`${el.dataset.gysSinavGrup} ${li.querySelector('.gys-dizin__ad')?.textContent ?? ''}`) })),
+    }));
+    kutu.hidden = false;
+    const suz = () => {
+      const kelimeler = normalize(alan.value).split(/\s+/).filter(Boolean);
+      let toplam = 0;
+      for (const g of gruplar) {
+        let gorunen = 0;
+        for (const { li, metin } of g.satirlar) {
+          const uygun = kelimeler.every((k) => metin.includes(k));
+          li.hidden = !uygun;
+          if (uygun) gorunen++;
+        }
+        g.el.hidden = !gorunen;
+        g.el.open = kelimeler.length ? gorunen > 0 : g.acik;
+        toplam += gorunen;
+      }
+      sonuc.textContent = !kelimeler.length ? '' : toplam ? `${toplam} sınav bulundu.` : 'Bu aramaya uyan sınav yok. Kurum adını veya unvanın bir bölümünü yazın.';
+    };
+    alan.addEventListener('input', suz);
+    if (alan.value) suz();
+  }
+</script>

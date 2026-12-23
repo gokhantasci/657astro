@@ -13,7 +13,8 @@ import GysTakvim from './GysTakvim.astro';
 import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import resmiKitapciklar from '../data/gys-resmi-kitapciklar.json';
 import GysBaslik from './GysBaslik.astro';
-import { GYS_MARKA, gysBolumBul, gysNav, gysSorular, gysUrl } from '../lib/gys-yayin';
+import { GYS_MARKA, gysBolumBul, gysKok, gysNav, gysSorular, gysUrl } from '../lib/gys-yayin';
+import { dugumSorulari } from '../lib/gys-motor';
 import { gysAgacYolu, gysBelgeYolu } from '../lib/gys-gomulu-veri';
 import { agaciDogrula } from '../lib/gys-kategori';
 import type { GysAgacDugum } from '../lib/gys-motor';
@@ -51,10 +52,13 @@ const mulakatKoku = import.meta.env.DEV ? '/gys-app/mulakat' : '/mulakat';
 const ESKI_PANEL: Record<string, string> = { sinav: 'ana', hatalar: 'tekrar', kitapcik: 'konular' };
 const baslangic = ESKI_PANEL[initialTab] ?? initialTab;
 
+// Bu sayfa Adalet Bakanlığı ağacını açar; öteki kurumların soruları sayıya girmez.
+const adaletSoru = dugumSorulari(gysKok, gysSorular).length.toLocaleString('tr-TR');
+
 const sayfa: Record<string, { title: string; description: string; h1: string; alt: string }> = {
   sinav: {
-    title: 'GYS Soru Çöz: Adalet Bakanlığı 2025 PGM Görevde Yükselme & Ünvan Değişikliği | 657.com.tr | GYS',
-    description: `Adalet Bakanlığı 2025 PGM Görevde Yükselme (10 grup, 80 soru) ve Ünvan Değişikliği (12 grup, 60 soru) sınavlarına ücretsiz çalışın. ${gysSorular.length} soruluk havuz, ${konular.length} konu, süreli deneme ve yazdırılabilir PDF kitapçıklar.`,
+    title: 'GYS Soru Çöz: Adalet Görevde Yükselme | 657.com.tr | GYS',
+    description: `Adalet Bakanlığı 2025 PGM Görevde Yükselme (10 grup, 80 soru) ve Ünvan Değişikliği (12 grup, 60 soru) sınavlarına ücretsiz çalışın. ${adaletSoru} soruluk havuz, ${konular.length} konu, süreli deneme ve yazdırılabilir PDF kitapçıklar.`,
     h1: 'Adalet Bakanlığı 2025 PGM GYS & ÜDS Platformu',
     alt: '20.08.2025 PGM ilanı kapsamındaki sınavınızı seçin; soru çözün, deneme yapın, hatalarınızı tekrar edin; süreler, cezalar, hatırlatma kartları ve PDF araçlarıyla çalışın.',
   },
@@ -174,7 +178,7 @@ const jsonLd = [
         <div class="gys-manset__yan">
           <div>
             {baslangic === 'ana' ? <h1 tabindex="-1" data-gys-sinav-ad>Adalet Bakanlığı görevde yükselme sınavı</h1> : <h2 class="gys-gorunum-baslik" data-gys-sinav-ad>Adalet Bakanlığı görevde yükselme sınavı</h2>}
-            <p><span data-gys-sinav-ozet>{gysSorular.length.toLocaleString('tr-TR')} soru, {konular.length} konu.</span> <button type="button" class="gys-yazi-dug" data-gys-secim-ac data-gys-secim-degistir aria-haspopup="dialog">Unvanınızı seçin</button></p>
+            <p><span data-gys-sinav-ozet>Havuzda {adaletSoru} soru var.</span> <button type="button" class="gys-yazi-dug" data-gys-secim-ac data-gys-secim-degistir aria-haspopup="dialog">Unvanınızı seçin</button></p>
           </div>
           <div class="gys-manset__gun" data-gys-gun-sayac hidden></div>
         </div>

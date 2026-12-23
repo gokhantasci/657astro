@@ -449,6 +449,14 @@ html[data-sub-tema="gys"] {
   .gys-dizin-ara, .gys-konu-ara { max-width: 46rem; }
   .gys-grup-baslik { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; padding: .45rem 1.25rem; border: 0; background: var(--f); color: var(--fy); font: 700 1rem/1.35 var(--font-body); letter-spacing: 0; }
   .gys-grup-baslik small { color: inherit; font-size: .94rem; font-weight: 600; }
+  .gys-acilir > summary { cursor: pointer; min-height: 3.25rem; list-style: none; justify-content: flex-start; }
+  .gys-acilir > summary::-webkit-details-marker { display: none; }
+  .gys-acilir > summary h2 { flex: 1 1 12rem; margin: 0; font: inherit; letter-spacing: 0; color: inherit; }
+  .gys-acilir > summary::after { content: ""; flex: none; width: .6rem; height: .6rem; margin: -.3rem .2rem 0 .4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .gys-acilir[open] > summary::after { transform: rotate(-135deg); margin-top: .3rem; }
+  .gys-acilir > summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .gys-acilir[hidden] { display: none; }
+  .gys-acilir__eylem { margin: 0; padding: .9rem 1.25rem .2rem; }
   .gys-kart:has(> .gys-grup-baslik:first-child) { padding: 0; border: 2px solid var(--r); }
   .gys-kart:has(> .gys-grup-baslik:first-child) .gys-dizin > li { padding-inline: 1.25rem; }
   .gys-tablo th, .cs-tablo th { background: none; color: var(--ink2); font-size: .92rem; font-weight: 600; }

@@ -7,11 +7,10 @@ import { gysHavuzSurumu } from '../../../lib/gys-havuz-yayini';
 const temiz = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1');
 const gruplar = dersGruplari();
 const ILK_GOSTERIM = 15;
-const title = `GYS Soru Bankası: ${gysSorular.length} Açıklamalı Görevde Yükselme Sorusu | 657.com.tr | GYS`;
+const title = `GYS Soru Bankası: ${gysSorular.length.toLocaleString('tr-TR')} Açıklamalı Görevde Yükselme Sorusu | 657.com.tr | GYS`;
 const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DMK, Anayasa, HMK/CMK, infaz, mali mevzuat, icra ve Bakanlık genelgelerinden ${gysSorular.length} açıklamalı soru. Her sorunun cevabı, dayanağı ve resmî mevzuat bağlantısı.`;
 ---
-<GysIcerik title={title} description={description} path="/sorular/" h1={`Soru bankası (${gysSorular.length} soru)`} giris="Derslere göre bütün sorular. Her soru sayfasında şıklar, cevap, açıklama ve mevzuat bağlantısı bulunur." iz={[{ ad: 'Soru bankası', yol: '/sorular/' }]}>
-  <GysResmiKitapciklar />
+<GysIcerik title={title} description={description} path="/sorular/" h1={`Soru bankası (${gysSorular.length.toLocaleString('tr-TR')} soru)`} giris="Derslere göre bütün sorular. Her soru sayfasında şıklar, cevap, açıklama ve mevzuat bağlantısı bulunur." iz={[{ ad: 'Soru bankası', yol: '/sorular/' }]}>
   <section class="gys-kart gys-kart__ic" data-gys-soru-dizin data-surum={gysHavuzSurumu} data-toplam={gysSorular.length}>
     <div class="gys-dizin-ara">
       <label for="gys-soru-ara">Sorularda ara</label>
@@ -20,7 +19,7 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
       <select id="gys-soru-ders"><option value="">Bütün dersler</option>{gruplar.map((g) => <option value={g.kanun}>{g.ad}</option>)}</select>
       <label for="gys-soru-kaynak">Soru türü</label>
       <select id="gys-soru-kaynak"><option value="">Bütün türler</option><option value="varyant">Çıkmış soru varyantı</option><option value="calisma">Hazırlık sorusu</option></select>
-      <small role="status" data-gys-soru-sonuc>{gysSorular.length} soru. Her dersten ilk {ILK_GOSTERIM} soru gösteriliyor.</small>
+      <small role="status" data-gys-soru-sonuc>{gysSorular.length.toLocaleString('tr-TR')} soru. Her dersten ilk {ILK_GOSTERIM} soru gösteriliyor.</small>
     </div>
     <ul class="gys-cipler" style="list-style:none;margin:var(--space-md) 0 0;padding:0;">
       {gruplar.map((g) => <li><a class="gys-cip" href={`#ders-${g.kanun}`}>{g.ad} <span class="num">{g.sorular.length}</span></a></li>)}
@@ -35,12 +34,14 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
       <button type="button" class="btn btn--quiet" data-gys-arama-sonraki>Sonraki sayfa</button>
     </div>
   </section>
+  <GysResmiKitapciklar />
   {gruplar.map((g) => {
     const ilk = g.sorular.slice(0, ILK_GOSTERIM);
     const kalan = g.sorular.length - ilk.length;
     return (
-      <section class="gys-kart" id={`ders-${g.kanun}`} aria-labelledby={`dh-${g.kanun}`} data-gys-soru-grup={g.kanun}>
-        <h2 class="gys-grup-baslik" id={`dh-${g.kanun}`}>{g.ad} <small>{g.sorular.length} soru, <a href={`/?ders=${g.kanun}`}>bu dersten test çöz</a></small></h2>
+      <details class="gys-kart gys-acilir" id={`ders-${g.kanun}`} data-gys-soru-grup={g.kanun}>
+        <summary class="gys-grup-baslik"><h2>{g.ad}</h2> <small>{g.sorular.length.toLocaleString('tr-TR')} soru</small></summary>
+        <p class="gys-acilir__eylem"><a class="btn btn--quiet btn--kucuk" href={`/?ders=${g.kanun}`}>Bu dersten test çöz</a></p>
         <ol class="gys-dizin" data-gys-grup-liste={g.kanun}>
           {ilk.map((s, i) => (
             <li>
@@ -60,12 +61,14 @@ const description = `Görevde yükselme sınavı soru bankası: Tebligat, 657 DM
             </button>
           </div>
         )}
-      </section>
+      </details>
     );
   })}
 </GysIcerik>
 <script>
   import { normalize } from '../../../lib/normalize';
+  import { adresGrubunuAc } from '../../../scripts/gys-acilir';
+  adresGrubunuAc();
 
   type IndeksSoru = [id: string, metin: string, dayanak: string, kaynak: string, tur: string];
   type IndeksGrup = { kanun: string; ad: string; sorular: IndeksSoru[] };
