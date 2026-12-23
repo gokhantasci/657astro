@@ -232,7 +232,7 @@ export async function depremHikayesi(v) {
   temaUygula('deprem:' + v.gun);
   const e = v.enBuyuk, buyuk = Math.max(1, ...v.iller.map((i) => i.adet));
   const yerBoy = sigacakPunto(e.yer, 560, 52), yer = kirp(sar(e.yer, 560, yerBoy), 2, 560, yerBoy);
-  let g = rozetOto(256, 'DEPREM', C.altin) + baslikSatirlari(['Son 24 saatin depremleri'], 410, 78)
+  let g = rozetOto(256, 'DEPREM', C.altin) + baslikSatirlari(['Son 24 saat'], 410, 78)
     + t(56, 476, `${v.tarihYazi} · saat ${v.saat} itibarıyla`, 34, C.soluk, 400);
   g += [['Toplam deprem', v.toplam], ['3,0 ve üzeri', v.ucUstu]].map(([ad, n], i) => `<rect x="${56 + i * 495}" y="524" width="473" height="216" fill="${C.kart}"/><rect x="${56 + i * 495}" y="524" width="473" height="8" fill="${C.kirmizi}"/>`
     + t(92 + i * 495, 592, ad, 34, C.soluk, 400) + t(92 + i * 495, 704, n.toLocaleString('tr-TR'), 104)).join('');
