@@ -3,6 +3,7 @@ import GysIcerik from './GysIcerik.astro';
 import GysSinavListesi from './GysSinavListesi.astro';
 import type { GysSoru } from '../lib/gys-motor';
 import { soruDuzMetin } from '../lib/gys-soru-bicim';
+import { mevzuatGirisiniAt } from '../lib/seo-baslik';
 import { aciklamaHtml, aciklamaMetni, gorunenYanlisGerekceleri } from '../lib/gys-aciklama';
 import {
   SEVIYE_AD,
@@ -39,10 +40,11 @@ const kaynakBaglantiAdi = soru.kanun === 'uds' && soru.kaynakTuru === 'ozgun' &&
   : 'resmî metin';
 const ders = kanunKisa(soru.kanun);
 const duzSoru = soruDuzMetin(soru.soru);
-const kisaBaslik = kisalt(duzSoru, 64);
+const ayirtEdiciSoru = mevzuatGirisiniAt(duzSoru);
+const kisaBaslik = kisalt(ayirtEdiciSoru, 64);
 
 const title = `${kisaBaslik} | ${ders} GYS Sorusu`;
-const description = kisalt(`${duzSoru} Cevap: ${dogruSik.metin}. ${aciklamaMetni(soru.aciklama, dogruSik.harf).replace(/\s+/g, ' ')}`, 158);
+const description = kisalt(`${ayirtEdiciSoru} Cevap: ${dogruSik.metin}. ${aciklamaMetni(soru.aciklama, dogruSik.harf).replace(/\s+/g, ' ')}`, 158);
 const jsonLd = [
   {
     '@context': 'https://schema.org',

@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
         <Icon name="bell" size={20} />
       </div>
       <div class="bildirim-dlg__baslik-kutu">
-        <h1 id="bildirim-baslik">Son Dakika Gelişmelerinden Anında Haberdar Olun!</h1>
+        <h2 id="bildirim-baslik">Son Dakika Gelişmelerinden Anında Haberdar Olun!</h2>
         <p class="bildirim-dlg__alt">Bildirimleri dilediğiniz an ayarlardan kapatabilirsiniz.</p>
       </div>
       <button class="bildirim-dlg__kapat" type="submit" value="kapat" aria-label="Bildirim penceresini kapat">
@@ -76,6 +76,7 @@ import Icon from './Icon.astro';
 
 <style>
   .bildirim-dlg {
+    max-height: none;
     width: min(460px, calc(100vw - 24px));
     max-width: none;
     margin: auto;
@@ -103,6 +104,9 @@ import Icon from './Icon.astro';
     display: flex;
     flex-direction: column;
     margin: 0;
+    /* Düğmeler her ekranda görünür kalır, uzun içerik gövdede kayar. */
+    max-height: calc(100vh - 26px);
+    max-height: calc(100dvh - 26px);
   }
 
   .bildirim-dlg__ust {
@@ -126,7 +130,7 @@ import Icon from './Icon.astro';
     flex-shrink: 0;
   }
 
-  .bildirim-dlg__baslik-kutu h1 {
+  .bildirim-dlg__baslik-kutu h2 {
     margin: 0;
     font: 700 1.2rem/1.25 var(--font-display);
     color: var(--color-ink);
@@ -164,6 +168,10 @@ import Icon from './Icon.astro';
   }
 
   .bildirim-dlg__govde {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 18px 20px 14px;
   }
 
@@ -289,7 +297,26 @@ import Icon from './Icon.astro';
     border-radius: 9px;
   }
 
+  .bildirim-dlg__ust,
+  .bildirim-dlg__alt-cubuk {
+    flex-shrink: 0;
+  }
+
   @media (max-width: 480px) {
+    .bildirim-dlg__ust {
+      gap: 12px;
+      padding: 14px 16px 12px;
+    }
+    .bildirim-dlg__baslik-kutu h2 {
+      font-size: 1.08rem;
+    }
+    .bildirim-dlg__govde {
+      padding: 14px 16px 12px;
+    }
+    .bildirim-dlg__alt-cubuk {
+      padding: 12px 16px 14px;
+      gap: 8px;
+    }
     .bildirim-dlg__alt-cubuk {
       flex-direction: column-reverse;
       align-items: stretch;

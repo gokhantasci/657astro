@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {metaBaslik} from '../src/lib/seo-baslik';
+import {markaKisalt,metaBaslik,mevzuatGirisiniAt} from '../src/lib/seo-baslik';
 import {haberArsivYolu,haberArsivleri} from '../src/lib/kurum-haberleri';
 const yazi='/turkiye-yargi-haritasi-yayinda-bam-bim-adliye-ve-idare-mahkemeleri/';
 test('meta başlık ayırt edici soru sonunu ve belge tarihini korur',()=>{
@@ -39,4 +39,17 @@ for(const theme of ['light','dark'])for(const width of [320,375,414,768,1440])te
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),path).toBeLessThanOrEqual(1);
   if(path==='/'){await expect(page.locator('#duyurular')).toHaveCount(1);await expect(page.locator('.home-duyuru')).toHaveCount(5);expect(await page.locator('.news li').count()).toBeLessThanOrEqual(5);await expect(page.locator('.yazi-slider__kapak-yok')).toHaveCount(0);}
  }
+});
+test('uzun başlıkta marka eki düşer, soru başlığı mevzuat girişinden sonra başlar',()=>{
+ expect(markaKisalt('Kısa | 657.com.tr | GYS')).toBe('Kısa | 657.com.tr | GYS');
+ expect(markaKisalt('a'.repeat(60)+' | 657.com.tr | GYS')).toBe('a'.repeat(60)+' | GYS');
+ expect(markaKisalt('a'.repeat(60)+' | 657.com.tr')).toBe('a'.repeat(60));
+ expect(mevzuatGirisiniAt('5271 sayılı Ceza Muhakemesi Kanununa göre, itiraz süresi kaç gündür?')).toBe('İtiraz süresi kaç gündür?');
+ expect(mevzuatGirisiniAt('Buna göre, hangisi?')).toBe('Buna göre, hangisi?');
+});
+for(const [width,height] of [[320,480],[390,660],[844,390]])test(`bildirim penceresinin düğmeleri ${width}x${height} ekranda görünür`,async({page})=>{
+ await page.setViewportSize({width,height});await page.goto('/');
+ await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>(d as HTMLDialogElement).close());(document.querySelector('#bildirim-dialog') as HTMLDialogElement).showModal();});
+ for(const s of ['.bildirim-dlg__birincil','.bildirim-dlg__ikincil','.bildirim-dlg__kapat'])await expect(page.locator(s)).toBeInViewport({ratio:1});
+ await expect(page.locator('h1')).toHaveCount(1);
 });

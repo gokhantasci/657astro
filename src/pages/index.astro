@@ -271,9 +271,21 @@ const jsonLd = [
       document.addEventListener('visibilitychange', schedule);
       track.addEventListener('focusin', schedule);
       track.addEventListener('focusout', () => requestAnimationFrame(schedule));
-      track.addEventListener('touchstart', () => clearTimeout(auto), {passive:true});
-      track.addEventListener('touchend', schedule, {passive:true});
-      track.addEventListener('touchcancel', schedule);
+      let dokunuyor = false;
+      let timer: number;
+      // Parmak kalkıp kaydırma durunca kart tam yerine oturur. Parmak ekrandayken yerleşim değişmez.
+      function yerlestir() {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (dokunuyor || !track.clientWidth || !cards.length) return;
+          const i = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+          select(i);
+          const hedef = i * track.clientWidth;
+          if (Math.abs(track.scrollLeft - hedef) > 1) track.scrollTo({left: hedef, behavior: motion.matches ? 'instant' : 'smooth'});
+        }, 135);
+      }
+      track.addEventListener('touchstart', () => { dokunuyor = true; clearTimeout(auto); }, {passive:true});
+      for (const olay of ['touchend', 'touchcancel']) track.addEventListener(olay, () => { dokunuyor = false; yerlestir(); schedule(); }, {passive:true});
       // Mobilde manşet yüksekliği görünen haberi izler; kısa özetin altında boşluk kalmaz.
       const mobil = matchMedia('(max-width: 900px)');
       const haberSeridi = track.querySelector('.sade-art') !== null;
@@ -282,7 +294,11 @@ const jsonLd = [
         track.style.height = mobil.matches && cards[current] ? `${cards[current].offsetHeight}px` : '';
       }
       mobil.addEventListener('change', boyla);
-      if (haberSeridi) new ResizeObserver(boyla).observe(track);
+      if (haberSeridi) {
+        // Yazı tipi sonradan yüklenince kart uzar; şerit değil kartlar ölçülür.
+        const olcer = new ResizeObserver(() => { if (!dokunuyor) boyla(); });
+        [track, ...cards].forEach(e => olcer.observe(e));
+      }
       function select(i: number) {
         current = i;
         boyla();
@@ -311,13 +327,7 @@ const jsonLd = [
           show(current + (e.key === 'ArrowRight' ? 1 : -1));
           track.focus({preventScroll:true});
         });
-        let timer: number;
-        track.addEventListener('scroll', () => {
-          clearTimeout(timer);
-          timer = window.setTimeout(() => {
-            if (track.clientWidth) select(Math.min(cards.length - 1, Math.max(0,Math.round(track.scrollLeft / track.clientWidth))));
-          }, 135);
-        });
+        track.addEventListener('scroll', yerlestir, {passive:true});
       }
       const sync = () => panel.hidden ? schedule() : show(current);
       track.addEventListener('657:x-yenilendi', () => {
@@ -849,12 +859,12 @@ const jsonLd = [
   .portal-araclar .sade-cat-grid { flex:1; }
   .manset { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
   .manset:focus-visible,.sade-art:focus-visible { outline:3px solid var(--color-accent); outline-offset:-4px }
-  .sade-art { flex:0 0 100%; min-width:0; scroll-snap-align:start; text-decoration:none; color:var(--color-ink); }
+  .sade-art { flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; text-decoration:none; color:var(--color-ink); }
   .manset-kapak { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; display:block; }
   .manset { container-type:inline-size; }
 
   :is([data-x-serit],[data-duyuru-serit]) { flex:1; }
-  :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart) { flex:0 0 100%; scroll-snap-align:start; }
+  :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart) { flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always; }
   :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart:not(:has([data-x-gorsel])) .x-metin) {
     margin-block:auto; font-size:clamp(15px,2.7cqi,17px); line-height:1.45;
   }
