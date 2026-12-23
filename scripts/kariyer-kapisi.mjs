@@ -154,12 +154,12 @@ export function mdMetin(s) {
 }
 const mdHucre = mdMetin;
 
-const mdUrl = u => u.replace(/[()[\]<>\\*_`|'"]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+const mdUrl = u => u.replace(/[()[\]<>\\*_`|'";]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 const ilanUrl = guid => mdUrl(`${KK_SITE_BASE}/IlanDetay?i=${encodeURIComponent(guid)}`);
 const alanda = (url, ...alanlar) => {
   if (!url) return '';
   const u = new URL(url);
-  return u.protocol === 'https:' && alanlar.some(a => u.hostname === a || u.hostname.endsWith('.' + a)) ? mdUrl(u.href) : '';
+  return u.protocol === 'https:' && !u.username && !u.port && /^[a-z0-9.-]+$/.test(u.hostname) && alanlar.some(a => u.hostname === a || u.hostname.endsWith('.' + a)) ? mdUrl(u.href) : '';
 };
 
 function kpssOzetiCikar(metin) {

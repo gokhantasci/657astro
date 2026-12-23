@@ -64,7 +64,9 @@ else GECMIS_ASGARI_UCRET.push({ bas: guncelAsgariBas, brut: vergi.asgariBrut });
 if (!GECMIS_ASGARI_UCRET.some((d) => d.bas === asgari2027.yururluk)) {
   GECMIS_ASGARI_UCRET.push({ bas: asgari2027.yururluk, brut: asgari2027.brut });
 }
-export const ASGARI_UCRET_TARIHCE: readonly AsgariUcretDonemi[] = GECMIS_ASGARI_UCRET.sort((a, b) => a.bas.localeCompare(b.bas));
+// Açıklanmış ama yürürlüğe girmemiş ücret, tarihi gelene kadar hesaba girmez.
+const bugun = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+export const ASGARI_UCRET_TARIHCE: readonly AsgariUcretDonemi[] = GECMIS_ASGARI_UCRET.filter((d) => d.bas <= bugun).sort((a, b) => a.bas.localeCompare(b.bas));
 
 export const NET_ORANI_VERGILI = 0.71491;
 export const VERGI_ISTISNASI_ORANI = 0.13509;
