@@ -45,6 +45,7 @@ export function validate([s,a,h,k],prior,now=Date.now()){
  if(prior){
   assert(time(s)>time(prior[0]),'Daha eski veya eşit tarama');
   assert(h.length>=prior[2].length*.95,'Olağandışı kayıt kaybı');
+  assert(!prior[1].xHaberleri?.length||a.xHaberleri?.length,'X haberleri kayboldu');
  }
  return {kontrolTarihi:s.kontrolTarihi,adet:s.adet,toplam:s.toplam,haber:h.length,sonGun:h[0].date,sonGunAdet:h.filter(x=>x.date===h[0].date).length};
 }
@@ -98,6 +99,12 @@ async function run(){
   const raw=await get('haber-akisi');
   validate([live,raw,raw.haberler,base[3]],base);
   for(const [i,x] of [live,raw,raw.haberler].entries())put(file(stage,names[i]),x);
+ }
+ // X haberleri olmayan eski yerel taban, ana daldaki son listeyle tamamlanır.
+ const akis=read(file(stage,'haber-akisi'));
+ if(!akis.xHaberleri?.length){
+  const uzak=await get('haber-akisi').catch(()=>null);
+  if(uzak?.xHaberleri?.length)put(file(stage,'haber-akisi'),{...akis,xHaberleri:uzak.xHaberleri});
  }
  const prior=load(stage);
  await promisify(execFile)(process.execPath,['scripts/haberler.mjs'],{

@@ -207,7 +207,8 @@ async function yenile() {
     if (zaman <= son) return;
     // Beş satırlık özet iki sekmeyi doldurmaz. Sadece yeni sağlıklı taramada tam listeyi al.
     const akis = await oku(aktifTaban + 'haber-akisi.json?v=' + tur);
-    if (akis.kontrolTarihi !== ozet.kontrolTarihi || !Array.isArray(akis.haberler) ||
+    // X listesi kurum taramasından daha sık yenilenir; saatlerin birebir aynı olması beklenmez, yalnız bayat akış reddedilir.
+    if (!(Date.parse(akis.kontrolTarihi) >= zaman - 3_600_000) || !Array.isArray(akis.haberler) ||
         !akis.haberler.length || !akis.haberler.every(uygun)) return;
     const tekilAkis = haberTekillestir(akis.haberler as Haber[]);
     if (ana) anasayfaGuncelle(tekilAkis);

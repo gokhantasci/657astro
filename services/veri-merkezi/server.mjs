@@ -181,7 +181,7 @@ async function buildHealth() {
     );
     bilesenler.xHaberleri = evaluateComponent(
       'X haberleri',
-      d.kontrolTarihi,
+      d.xKontrolTarihi || d.kontrolTarihi,
       STALE_THRESHOLDS.haberler,
       Array.isArray(d.xHaberleri) ? d.xHaberleri.length : 0,
       jobs.haberler,

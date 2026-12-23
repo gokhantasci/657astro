@@ -64,10 +64,11 @@ async function main() {
   const kaynaklar = Array.isArray(akis.kaynaklar)
     ? akis.kaynaklar.map((k) => kurumHarita.get(k.kaynak) || k)
     : kurumDurum;
-  const kontrolTarihi = new Date().toISOString();
+  // kontrolTarihi tam kurum taramasının saatidir ve özet dosyasıyla eşleşir; yalnız X yenilenince değişmez.
+  const xKontrolTarihi = new Date().toISOString();
 
   await writeFile(HEDEF, JSON.stringify(liste, null, 1) + '\n');
-  await writeFile(AKIS, JSON.stringify({ ...akis, kontrolTarihi, kaynaklar, haberler: liste, xHaberleri }, null, 1) + '\n');
+  await writeFile(AKIS, JSON.stringify({ ...akis, xKontrolTarihi, kaynaklar, haberler: liste, xHaberleri }, null, 1) + '\n');
   console.log(`X hızlı güncelleme: xHaberleri=${xHaberleri.length} (ilk=${xHaberleri[0]?.createdAt || '—'}), xKurum=${yeniKurum.length}`);
 }
 

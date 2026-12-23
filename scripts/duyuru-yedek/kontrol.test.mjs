@@ -64,3 +64,15 @@ test('Daha yeni canlı veri ve kesik paket son sağlam adayı değiştirmez',()=
  for(const [i,n] of names.entries())writeFileSync(join(dir,n+'.json'),JSON.stringify(newer[i]));
  assert.equal(save(dir,dir,prior,null,null).slot,0);
 });
+test('X haberleri varken onları düşüren aday reddedilir',()=>{
+ const prior=structuredClone(initial);
+ prior[0].kontrolTarihi=prior[1].kontrolTarihi=new Date(t-min).toISOString();
+ prior[1].xHaberleri=[{url:'https://x.com/a/status/1'}];
+ const aday=structuredClone(initial);
+ delete aday[1].xHaberleri;
+ assert.throws(()=>validate(aday,prior),/X haberleri kayboldu/);
+ aday[1].xHaberleri=[];
+ assert.throws(()=>validate(aday,prior),/X haberleri kayboldu/);
+ aday[1].xHaberleri=prior[1].xHaberleri;
+ assert(validate(aday,prior));
+});
