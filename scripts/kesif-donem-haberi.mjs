@@ -78,6 +78,10 @@ export function haberMetni(v, { bugun, genelge }) {
     kaynak: genelge,
     gorsel: `./gorseller/${v.kapak}`,
     gorselAlt: `${v.donemAdi} adliye keşif harcırahı: ${v.gruplar.map(g => `${g.gosterge} gösterge ${tl(g.yeni)}`).join(', ')}`,
+    sorular: [
+      ...v.gruplar.map(g => ({ soru: `${v.donemAdi} keşif harcırahı ${GRUP_ADI[g.gosterge]?.split(',')[0].toLocaleLowerCase('tr-TR') ?? g.gorevler[0]} için ne kadar?`, cevap: `Keşif başına brüt ${tl(g.yeni)}, damga vergisi sonrası ${tl(g.net)} ödenir.` })),
+      { soru: 'Keşif harcırahı nasıl hesaplanır?', cevap: `Göreve ait gösterge rakamı memur aylık katsayısıyla (${katsayi(v.katsayi)}) çarpılır, sonuçtan damga vergisi düşülür (3717 sayılı Kanun m. 2).` },
+    ],
   };
   const govde = [
     `Memur aylık katsayısı ${v.baslangic} tarihinden itibaren **${katsayi(v.katsayi)}** olarak uygulanıyor. Adliye dışındaki keşif ve icra işlemlerinde ödenen yol tazminatı bu katsayıyla hesaplandığı için tutarlar da değişti.`,
