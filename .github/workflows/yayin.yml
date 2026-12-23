@@ -36,6 +36,10 @@ jobs:
           python -m pip install -r services/oneriler/requirements.txt reportlab==5.1.0
           cd services/oneriler
           python -m unittest -v test_app
+      # Günü gelen tarife PDF'e de kendiliğinden girer; üretilemezse depodaki PDF kalır.
+      - name: Yargılama gideri tarife PDF'i
+        run: python scripts/tarife-pdf.py
+        continue-on-error: true
       - name: Okunma sayıları (GA4)
         run: node scripts/okunma.mjs
         continue-on-error: true

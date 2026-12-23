@@ -63,7 +63,7 @@ PTT, UYAP’taki ücretlerin de aynı gün güncellenmesini istedi:
 
 ## Yargılama giderinde hangi tutar kullanılacak?
 
-Gönderinin tarihi esas alınır. 3 Ocak 2027’ye kadar gönderilen iletiler eski, 4 Ocak’tan itibaren gönderilenler yeni ücretle hesaplanır. [Yargılama gideri hesaplama aracı](/yargilamagideri/) iki dönemi de içerir ve tarihe göre doğru ücreti seçer.
+Gönderinin tarihi esas alınır. 3 Ocak 2027’ye kadar gönderilen iletiler eski, 4 Ocak’tan itibaren gönderilenler yeni ücretle hesaplanır. [Yargılama gideri hesaplama aracı](/yargilamagideri/) ücreti gönderi tarihine göre seçer. Erken güncelleme hesapları bozmasın diye yeni ücretler araçta ve tarife arşivinde 4 Ocak’ta kendiliğinden açılacak.
 
 2024’ten bugüne bütün dönemleri [PTTKEP ücret tarifesi arşivinde](/tarifeler/pttkep/) karşılaştırabilirsiniz. [Diğer tarifeler](/bolum/tarifeler/).
 

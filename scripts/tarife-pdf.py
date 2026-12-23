@@ -1,6 +1,6 @@
 """Bütün tarife dönemleri: tek dikey A4, solda tebligat, sağda dört tablo."""
 import json
-from datetime import datetime,timedelta,timezone
+from datetime import datetime,timedelta,timezone,date as gun
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -9,6 +9,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).resolve().parent.parent
 data=json.loads((ROOT/'src/data/tebligat-ucretleri.json').read_text(encoding='utf-8'))['tablolar']
+# Başlayan planlı ücretler eklenir (bkz. src/data/tebligat-planli.json ve src/lib/tebligat-veri.ts); yayin.yml her derlemede çalıştırır.
+TODAY=(datetime.now(timezone.utc)+timedelta(hours=3)).date().isoformat() # Türkiye UTC+3
+for key,planned in json.loads((ROOT/'src/data/tebligat-planli.json').read_text(encoding='utf-8'))['tablolar'].items():
+ for new in sorted(planned,key=lambda r:r['baslangic']):
+  if new['baslangic']>TODAY or any(r['baslangic']==new['baslangic'] for r in data[key]):continue
+  for r in data[key]:
+   if r['bitis'] is None:r['bitis']=(gun.fromisoformat(new['baslangic'])-timedelta(days=1)).isoformat()
+  data[key].insert(0,{**new,'bitis':None})
 pdfmetrics.registerFont(TTFont('Noto',str(ROOT/'public/fonts/noto/NotoSans-Regular.ttf')))
 output=ROOT/'public/dosyalar/yargilama-gideri-tum-tarifeler.pdf'
 output.parent.mkdir(parents=True,exist_ok=True)
@@ -39,8 +47,7 @@ c.drawRightString(W-margin,H-51,'Tek sayfa / Dikey A4')
 c.setStrokeColorRGB(*RULE); c.line(margin,H-64,W-margin,H-64)
 c.drawString(margin,H-77,'Tarih aralığına uygun birim ücret seçilir; ilgili adet ile çarpılır.')
 
-TODAY=(datetime.now(timezone.utc)+timedelta(hours=3)).date().isoformat() # Türkiye UTC+3
-def date(value,start=''):return '.'.join(value.split('-')[::-1]) if value else 'Sonrası' if start>TODAY else 'Halen'
+def date(value):return '.'.join(value.split('-')[::-1]) if value else 'Halen'
 def price(row):
  number=f"{row['tutar']:,.2f}".replace(',','X').replace('.',',').replace('X','.')
  unit=row.get('para','TRY')
@@ -61,12 +68,12 @@ def table(key,title,x,table_top):
  c.drawString(x+offsets[1],label_bottom+6,'Bitiş')
  c.drawRightString(x+col-9,label_bottom+6,'Birim ücret')
  for index,row in enumerate(rows):
-  y=label_bottom-(index+1)*row_h; current=row['baslangic']<=TODAY<=(row['bitis'] or TODAY)
+  y=label_bottom-(index+1)*row_h; current=row['bitis'] is None
   c.setFillColorRGB(*(CURRENT if current else PALE if index%2==0 else WHITE))
   c.rect(x,y,col,row_h,fill=1,stroke=0)
   c.setFillColorRGB(*(ACCENT if current else INK)); c.setFont('Noto',font_size)
   baseline=y+(row_h-font_size)/2+1.6
-  start,end,amount=date(row['baslangic']),date(row['bitis'],row['baslangic']),price(row)
+  start,end,amount=date(row['baslangic']),date(row['bitis']),price(row)
   if (pdfmetrics.stringWidth(start,'Noto',font_size)>offsets[1]-offsets[0]-8
       or pdfmetrics.stringWidth(end,'Noto',font_size)+pdfmetrics.stringWidth(amount,'Noto',font_size)>col-offsets[1]-17):
    raise ValueError(f'{title}: tarih veya tutar sütununa sığmıyor.')

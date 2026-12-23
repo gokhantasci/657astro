@@ -1,0 +1,7 @@
+{
+  "aciklama": "Yayımlanmış ama henüz başlamamış ücretler. Başlangıç gününe kadar sitede ve uygulamalarda görünmez, o gün kendiliğinden geçerli olur ve önceki dönemi bir gün öncesinde kapatır. İleri tarihli ücreti tebligat-ucretleri.json dosyasına yazmayın: eski masaüstü sürümleri o dosyayı doğrudan okur.",
+  "tablolar": {
+    "eyazisma": [{ "tutar": 3.6, "baslangic": "2027-01-04", "para": "TRY" }],
+    "kep": [{ "tutar": 11, "baslangic": "2027-01-04", "para": "TRY" }]
+  }
+}

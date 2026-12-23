@@ -1,13 +1,17 @@
 import {test,expect} from '@playwright/test';
 import {tarifeler,yilinKayitlari} from '../src/lib/tarife-arsivi';
-import {ucretler} from '../src/lib/tebligat-veri';
+import {tamTablolar as ucretler} from '../src/lib/tebligat-veri';
+import {baslayanlar} from '../src/lib/yargilama-gideri';
+import arsiv from '../src/data/tarife-arsivi.json' with {type:'json'};
 import {kontrolListesi} from '../src/lib/veri-kontrol';
 import {yargiHaritasiVerisi} from '../src/lib/yargi-haritasi-veri';
 import {adliKayitlar} from '../src/lib/adlicevre';
 
 test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılır',()=>{
  expect(tarifeler).toHaveLength(18);
- const kep=tarifeler.find(t=>t.slug==='pttkep')!.kayitlar;
+ const kep=arsiv.find(t=>t.slug==='pttkep')!.kayitlar;
+ expect(baslayanlar(kep,'2027-01-03').map(r=>[r.baslangic,r.bitis])).toEqual([['2024-02-01','2024-10-31'],['2024-11-01','2025-12-14'],['2025-12-15',null]]);
+ expect(baslayanlar(kep,'2027-01-04')).toEqual(kep);
  expect(kep.map(r=>[r.baslangic,r.bitis])).toEqual([['2024-02-01','2024-10-31'],['2024-11-01','2025-12-14'],['2025-12-15','2027-01-03'],['2027-01-04',null]]);
  expect(kep.at(-1)!.kalemler.map(k=>k.tutar)).toEqual([11,11,3.6,3.6,265,0,240,370,630,630,.7,.4]);
  // Arşivdeki iletim ücretleri yargılama gideri hesabındakilerle aynı kalır.

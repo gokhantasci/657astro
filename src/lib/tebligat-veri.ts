@@ -1,9 +1,10 @@
 import { z } from 'zod';
 import raw from '../data/tebligat-ucretleri.json' with { type: 'json' };
-import { bugunIstanbul, donemDurumu, type Ucretler } from './yargilama-gideri';
+import planliRaw from '../data/tebligat-planli.json' with { type: 'json' };
+import { baslayanlar, bugunIstanbul, type Ucretler, type UcretSatiri } from './yargilama-gideri';
 
 // Tebligat, e-tebligat, e-yazışma, KEP ve keşif harcı birim ücretleri. Her satır bir tarih aralığıdır;
-// bitis null olan satır en son yayımlanan tarifedir; ileri tarihte başlayabilir. Aralıklar çakışmamalı; eski tarifelerde bitiş günü sonrakinin
+// bitis null olan satır yürürlüktekidir. Aralıklar çakışmamalı; eski tarifelerde bitiş günü sonrakinin
 // başlangıcıyla aynı olabilir, o gün yeni tarife uygulanır (satirBul en yeni başlangıçtan geriye arar).
 const satir = z.object({ tutar: z.number().nonnegative(), baslangic: z.iso.date(), bitis: z.iso.date().nullable(), para: z.enum(['TRL','YTL','TRY']).optional() }).superRefine((s,ctx)=>{
   const beklenen = s.baslangic < '2005-01-01' ? 'TRL' : s.baslangic < '2009-01-01' ? 'YTL' : 'TRY';
@@ -22,6 +23,20 @@ const schema = z.object({
   kaynak: z.string().min(1),
   tablolar: z.object({ posta: tablo, etebligat: tablo, eyazisma: tablo, kep: tablo, kesifharci: tablo }),
 });
-export const tebligat = schema.parse(raw);
+const planli = z.record(z.string(), z.array(z.object({ tutar: z.number().nonnegative(), baslangic: z.iso.date(), para: z.literal('TRY') }))).parse(planliRaw.tablolar);
+const gunOnce = (iso: string) => new Date(Date.parse(iso + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+const ekle = (satirlar: UcretSatiri[], yeniler: UcretSatiri[]) => [...yeniler].sort((a, b) => a.baslangic.localeCompare(b.baslangic))
+  .reduce((l, y) => l.some(s => s.baslangic === y.baslangic) ? l : [y, ...l.map(s => s.bitis === null ? { ...s, bitis: gunOnce(y.baslangic) } : s)], satirlar);
+const ana = schema.parse(raw);
+/** Başlamamış dönemler dahil; yalnız tarihe göre kendisi gizleyen uygulamalara verilir. */
+export const tamTablolar: Ucretler = schema.shape.tablolar.parse(Object.fromEntries(
+  Object.entries(ana.tablolar).map(([t, l]) => [t, ekle(l, (planli[t] ?? []).map(p => ({ ...p, bitis: null })))])));
+/** Verilen gün sitede görünen tarife. Site saat başı derlendiği için yeni ücret başladığı gün kendiliğinden açılır. */
+export const tarifeGunu = (bugun: string) => {
+  const tablolar = Object.fromEntries(Object.entries(tamTablolar).map(([t, l]) => [t, baslayanlar(l, bugun)])) as Ucretler;
+  const surum = Object.values(planli).flat().map(p => p.baslangic).filter(b => b <= bugun).concat(ana.surum).sort().at(-1)!;
+  return { ...ana, surum, tablolar };
+};
+export const tebligat = tarifeGunu(bugunIstanbul());
 export const ucretler: Ucretler = tebligat.tablolar;
-export const yururlukte = (t: keyof Ucretler) => ucretler[t].find(s => donemDurumu(s, bugunIstanbul()) === 'yururlukte')!;
+export const yururlukte = (t: keyof Ucretler) => ucretler[t].find(s => s.bitis === null)!;

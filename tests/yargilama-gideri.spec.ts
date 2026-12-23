@@ -1,20 +1,27 @@
 import { test, expect } from '@playwright/test';
 import * as XLSX from 'xlsx';
-import { hesapla, excelSay, satirBul, donemDurumu, dokumTL, birimUcretTL, tarifeTutarMetni, type Ucretler } from '../src/lib/yargilama-gideri';
-import {ucretler as dogrulanan} from '../src/lib/tebligat-veri';
+import { hesapla, excelSay, satirBul, dokumTL, birimUcretTL, tarifeTutarMetni, type Ucretler } from '../src/lib/yargilama-gideri';
+import {ucretler as dogrulanan,tamTablolar,tarifeGunu} from '../src/lib/tebligat-veri';
 import {tebligatlarYaniti} from '../src/lib/eski-uclar';
 import {eskiJson} from '../src/lib/eski-json';
 import { hukumMetni } from '../src/lib/paylasim';
 import veri from '../src/data/tebligat-ucretleri.json' with { type: 'json' };
 
 const u = veri.tablolar as Ucretler;
-test('PTTKEP tarifesi 4 Ocak 2027 günü değişir, önceki gün eski ücret geçerlidir', () => {
- const tutar = (t: 'kep' | 'eyazisma', a: number, g: number) => u[t][satirBul(u[t], new Date(a, 0, g))].tutar;
- expect([tutar('kep', 2027, 3), tutar('kep', 2027, 4)]).toEqual([8.7, 11]);
- expect([tutar('eyazisma', 2027, 3), tutar('eyazisma', 2027, 4)]).toEqual([2.9, 3.6]);
- const [yeni, eski] = u.kep;
- expect([donemDurumu(yeni, '2027-01-03'), donemDurumu(eski, '2027-01-03')]).toEqual(['gelecek', 'yururlukte']);
- expect([donemDurumu(yeni, '2027-01-04'), donemDurumu(eski, '2027-01-04')]).toEqual(['yururlukte', 'gecmis']);
+test('başlamamış PTTKEP tarifesi 4 Ocak 2027 gününe kadar hiçbir yerde görünmez, o gün geçerli olur', async () => {
+ const once = tarifeGunu('2027-01-03'), sonra = tarifeGunu('2027-01-04');
+ expect(once.tablolar).toEqual(u);
+ expect(once.surum).toBe(veri.surum);
+ expect(sonra.surum).toBe('2027-01-04');
+ expect(sonra.tablolar.kep.slice(0, 2)).toEqual([{ tutar: 11, baslangic: '2027-01-04', bitis: null, para: 'TRY' }, { ...u.kep[0], bitis: '2027-01-03' }]);
+ expect(sonra.tablolar.eyazisma.slice(0, 2).map(s => [s.tutar, s.bitis])).toEqual([[3.6, null], [2.9, '2027-01-03']]);
+ expect(sonra.tablolar.posta).toEqual(u.posta);
+ expect(sonra.tablolar).toEqual(tamTablolar);
+ // Eski masaüstü sürümleri ana dosyayı ve tebligatlar.json'u olduğu gibi okur: bugünden sonrası orada bulunmamalı.
+ const bugun = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+ const eski = await tebligatlarYaniti().json();
+ for (const l of Object.values(u)) for (const s of l) expect(s.baslangic <= bugun).toBe(true);
+ for (const l of Object.values(eski.tables) as { from: string }[][]) for (const s of l) expect(s.from <= bugun).toBe(true);
 });
 const bos = () => ({ posta: u.posta.map(() => 0), etebligat: u.etebligat.map(() => 0), eyazisma: u.eyazisma.map(() => 0), kep: u.kep.map(() => 0), kesifharci: u.kesifharci.map(() => 0) });
 
@@ -24,7 +31,7 @@ test('eski masaüstü JSON tüketicileri de bütün dönemleri aynı TL birimind
   expect(cevap.currency).toBe('TRY');
   expect(cevap.tables.posta.find((r:{from:string})=>r.from==='2003-09-20').amount).toBe(3.5);
   expect(cevap.tables.posta.find((r:{from:string})=>r.from==='2005-01-01').amount).toBe(3.5);
-  for(const t of Object.keys(u) as (keyof Ucretler)[])expect(cevap.tables[t].map((r:{amount:number})=>r.amount)).toEqual(u[t].map(birimUcretTL));
+  for(const t of Object.keys(u) as (keyof Ucretler)[])expect(cevap.tables[t].map((r:{amount:number})=>r.amount)).toEqual(dogrulanan[t].map(birimUcretTL));
  }
 });
 
@@ -99,6 +106,14 @@ test('UYAP Excel satırları türüne ve tarihine göre sayılır, APS iki adet'
  expect(t.ozet.etebligat.tutar).toBe(20);
 });
 
+test('UYAP Excel: tarih sütunu öndeyken de gönderi tipi bulunur, eğik çizgili tarih okunur', () => {
+ const r = excelSay([
+  { 'Tebligat Oluşturma Tarihi': '05/10/2026', 'Dosya No': '2026/123', 'Gönderi Tipi': 'APS' },
+  { 'Tebligat Oluşturma Tarihi': '05.10.2026', 'Dosya No': '2026/123', 'Gönderi Tipi': 'KEP' },
+ ], u);
+ expect(r.sayac).toMatchObject({ aps: 1, kep: 1, normal: 0, tarihsiz: 0 });
+});
+
 test('paylaşım metni canlıdaki biçimde ve oransal', () => {
  const m = hukumMetni({ yargilama: 1000, vekalet: 0, harc: 300 }, [{ ad: 'A Şirketi', miktar: 3 }, { ad: 'B', miktar: 1 }, { ad: 'Şirket 3', miktar: 0 }]);
  expect(m).toBe([
@@ -140,4 +155,10 @@ test('sayfa: paylaşım hüküm metni', async ({ page }) => {
  await page.getByRole('button', { name: 'Taraf ekle' }).click();
  await expect(page.locator('[data-p-taraf]')).toHaveCount(4);
  await expect(page.locator('#taraf-ad-4')).toBeFocused();
+});
+
+test('döküm: toplam, görünen satırların toplamıdır (yarım kuruş yukarı yuvarlanır)', () => {
+ const giderler = { postaGideri: [1.005], ilanGideri: [2.675], bilirkisi: [0.1, 0.2] };
+ const r = hesapla(u, { adetler: {}, giderler });
+ expect(r.dokum).toBe('Posta Gideri : ₺1.01\nİlan Gideri : ₺2.68\nBilirkişi Gideri : ₺0.30\n--------------------------\nTOPLAM : ₺3.99');
 });

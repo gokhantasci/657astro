@@ -1,5 +1,6 @@
 // Yargılama gideri hesabı. Mantık ve döküm metni canlıdaki assets/js/yargilamagideri.js ile aynıdır
 // (kullanıcılar dökümü UYAP'a yapıştırdığı için metin biçimi bilerek değiştirilmedi).
+// Masaüstündeki eşi: YargilamaGideriCAS/YargilamaKurallari.cs. İkisi aynı kalmalıdır.
 // Canlıda "ayrı ayrı göster" anahtarı gizli ve hep açıktı; yalnızca o kip taşındı.
 
 export type Tablo = 'posta' | 'etebligat' | 'eyazisma' | 'kep' | 'kesifharci';
@@ -43,6 +44,8 @@ export interface Girdi {
   giderler: Partial<Record<GiderId, number[]>>; // her kalemde eklenen tutarlar
 }
 
+// Kayan nokta kalıntısını atıp kuruşa yuvarlar; toplam, görünen satırların toplamıdır (…,665 → ,67).
+const kurus = (n: number) => Math.round(Number((n * 100).toFixed(6))) / 100;
 export function hesapla(u: Ucretler, g: Girdi) {
   const ozet = {} as Record<Tablo, { adet: number; tutar: number }>;
   for (const t of TABLOLAR) {
@@ -53,7 +56,7 @@ export function hesapla(u: Ucretler, g: Girdi) {
       adet += n;
       tutar += n * birimUcretTL(satir);
     });
-    ozet[t] = { adet, tutar };
+    ozet[t] = { adet, tutar: kurus(tutar) };
   }
   const satirlar: string[] = [];
   let toplam = 0;
@@ -67,13 +70,14 @@ export function hesapla(u: Ucretler, g: Girdi) {
   ekle(ozet.kesifharci.adet, ozet.kesifharci.tutar, 'Keşif Harcı');
   const kalemToplam = {} as Record<GiderId, number>;
   for (const id of DOKUM_SIRASI) {
-    const v = (g.giderler[id] ?? []).reduce((a, b) => a + b, 0);
+    const v = kurus((g.giderler[id] ?? []).reduce((a, b) => a + b, 0));
     kalemToplam[id] = v;
     if (v > 0) {
       satirlar.push(`${GIDER_KALEMLERI.find(k => k.id === id)!.dokum} : ${dokumTL(v)}`);
       toplam += v;
     }
   }
+  toplam = kurus(toplam);
   satirlar.push('--------------------------');
   satirlar.push(`TOPLAM : ${dokumTL(toplam)}`);
   return { ozet, kalemToplam, toplam, dokum: satirlar.join('\n') };
@@ -82,9 +86,9 @@ export function hesapla(u: Ucretler, g: Girdi) {
 // ── Ücret satırı seçimi ──
 const gece = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const isoGun = (s: string) => { const [y, m, g] = s.split('-').map(Number); return new Date(y, m - 1, g).getTime(); };
-/** Dönem bugün uygulanıyor mu, ileri bir tarihte mi başlıyor? Tarihler yyyy-aa-gg. */
-export const donemDurumu = (s: Pick<UcretSatiri, 'baslangic' | 'bitis'>, bugun: string) =>
-  s.baslangic > bugun ? 'gelecek' as const : s.bitis && s.bitis < bugun ? 'gecmis' as const : 'yururlukte' as const;
+/** Başlamamış dönemleri ayıklar; yürürlükteki dönemin bitişi, yerine gelecek olan başlayana kadar yazılmaz. Tarihler yyyy-aa-gg. */
+export const baslayanlar = <T extends Pick<UcretSatiri, 'baslangic' | 'bitis'>>(satirlar: T[], bugun: string): T[] =>
+  satirlar.filter(s => s.baslangic <= bugun).map(s => s.bitis && s.bitis >= bugun && satirlar.some(x => x.baslangic > bugun) ? { ...s, bitis: null } : s);
 export const bugunIstanbul = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
 export function satirBul(satirlar: UcretSatiri[], tarih: Date) {
   const t = gece(tarih);
@@ -121,7 +125,7 @@ export function tarihOku(d: unknown): Date | null {
   if (d instanceof Date && !Number.isNaN(d.getTime())) return d;
   const s = String(d).trim();
   if (/^\d+(\.\d+)?$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Math.round(parseFloat(s) * 86400000));
-  let m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+  let m = s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
   if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
   m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
   if (m) return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
@@ -134,8 +138,13 @@ const BASLIK = {
   tarih: ['tebligat oluşturma tarihi', 'tebligat olusturma tarihi', 'oluşturma tarihi', 'olusturulma', 'tebligat tarihi', 'tarih'],
 };
 const sec = (satir: Record<string, unknown>, anahtarlar: string[]) => {
-  const k = Object.keys(satir).find(kk => anahtarlar.some(h => normTR(kk).includes(normTR(h))));
-  return k === undefined ? undefined : satir[k];
+  // Önce en belirgin başlık aranır: "Oluşturma Tarihi" içindeki "tur", "Gönderi Tipi" sütununun yerine geçmesin.
+  const basliklar = Object.keys(satir);
+  for (const h of anahtarlar) {
+    const k = basliklar.find(kk => normTR(kk).includes(normTR(h)));
+    if (k !== undefined) return satir[k];
+  }
+  return undefined;
 };
 
 // Excel satırlarını (başlık → değer) ücret tablolarındaki adetlere çevirir. APS gönderisi canlıdaki gibi 2 adet sayılır.

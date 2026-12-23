@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { ayarlar } from '../../lib/settings';
 import { ucretler, yururlukte, tebligat } from '../../lib/tebligat-veri';
-import { TABLOLAR, GIDER_KALEMLERI, bugunIstanbul, donemDurumu, tarifeTutarMetni, type Tablo, type UcretSatiri } from '../../lib/yargilama-gideri';
+import { TABLOLAR, GIDER_KALEMLERI, tarifeTutarMetni, type Tablo, type UcretSatiri } from '../../lib/yargilama-gideri';
 import { tl, gun } from '../../lib/bicim';
 
 const site = ayarlar.site.url;
@@ -15,10 +15,7 @@ const SEKME: Record<Tablo, { ad: string; birim: string }> = {
   kep: { ad: 'KEP', birim: 'KEP iletisi' },
   kesifharci: { ad: 'Keşif harcı', birim: 'keşif' },
 };
-const bugun = bugunIstanbul();
 const aralik = (s: UcretSatiri) => s.bitis ? `${gun(s.baslangic)} - ${gun(s.bitis)}` : `${gun(s.baslangic)} ve sonrası`;
-// Etiket derleme gününe göre yazılır, sayfa açılınca bugüne göre yenilenir (scripts/yargilama-gideri.ts).
-const CIP = { yururlukte: 'Yürürlükte', gelecek: 'Henüz başlamadı', gecmis: '' };
 const fiyat = tarifeTutarMetni;
 const posta = yururlukte('posta');
 const eteb = yururlukte('etebligat');
@@ -65,7 +62,7 @@ const jsonLd = [
        <ol class="ucretler__liste">
         {ucretler[t].map((s, j) => (
          <li data-yg-satir data-bas={s.baslangic} data-bit={s.bitis ?? ''}>
-          <span class="ucretler__donem"><span>{aralik(s)}</span><span class:list={['chip', { 'chip--cte': donemDurumu(s, bugun) === 'yururlukte' }]} data-yg-cip hidden={donemDurumu(s, bugun) === 'gecmis'}>{CIP[donemDurumu(s, bugun)]}</span></span>
+          <span class="ucretler__donem"><span>{aralik(s)}</span>{!s.bitis && <span class="chip chip--cte">Yürürlükte</span>}</span>
           <span class="ucretler__fiyat num">{fiyat(s)}</span>
           <span class="adim">
            <button type="button" class="pin" aria-label={`${aralik(s)} ${SEKME[t].birim} adedini azalt`} data-yg-azalt>−</button>
@@ -155,8 +152,8 @@ TOPLAM : ₺0.00</pre>
  .ucretler__liste li:last-child{border-bottom:0;}
  .ucretler__liste li[hidden]{display:none;}
  .ucretler__donem{display:block;font-size:11px;font-weight:600;color:var(--color-muted);line-height:1.3;}
- .ucretler__liste li:has(.chip--cte) .ucretler__donem{color:var(--color-accent-text);}
- .ucretler__donem .chip--cte{display:none;} .ucretler__donem .chip:not(.chip--cte,[hidden]){display:table;margin:3px auto 0;padding:1px 6px;}
+ .ucretler__liste li[data-bit=""] .ucretler__donem{color:var(--color-accent-text);}
+ .ucretler__donem .chip{display:none;}
  .ucretler__fiyat{text-align:center;font-size:13.5px;font-weight:600;color:var(--color-ink);}
  .ucretler__liste .adim{justify-self:center;grid-column:auto;gap:4px;}
  .adim input{width:46px;min-width:0;height:30px;border-radius:7px;font-size:13px;}
