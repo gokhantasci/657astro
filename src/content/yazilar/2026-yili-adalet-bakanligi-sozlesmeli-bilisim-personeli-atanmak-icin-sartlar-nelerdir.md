@@ -6,30 +6,31 @@ kategori: ["Sınav", "Mevzuat", "Personel Alımı"]
 odakAnahtar: "sözleşmeli personel"
 hedefAnahtarlar: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
 etiketler: ["sözleşmeli personel", "personel alımı", "adalet bakanlığı"]
-kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14102025042412"
+kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"
 ---
 
-2026 yılı itibarıyla Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü bünyesinde **Sözleşmeli Bilişim Personeli** olarak atanabilmek için 375 sayılı KHK Ek m. 6 uyarınca ilgili dört yıllık mühendislik veya fen-edebiyat/eğitim/teknoloji lisans bölümlerinden mezun olmak, pozisyonun ücret katına göre **en az 3 veya 5 yıl** mesleki tecrübeye sahip olmak, en az **iki güncel programlama dilini** bildiğini belgelemek ve KPSSP3 (%70) + YDS (%30) sıralaması ile yapılacak sınavda başarılı olmak gerekmektedir.
+2026 yılı itibarıyla Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü bünyesinde **Sözleşmeli Bilişim Personeli** olarak atanabilmek için 375 sayılı KHK Ek m. 6 uyarınca ilgili dört yıllık mühendislik veya fen-edebiyat/eğitim/teknoloji lisans bölümlerinden mezun olmak, pozisyonun ücret katına göre **en az 3 veya 5 yıl** mesleki tecrübeye sahip olmak, en az **iki güncel programlama dilini** bildiğini belgelemek ve KPSSP3 (%70) + YDS (%30) sıralamasıyla çağrılacağınız sözlü sınavda en az 70 puan almak gerekmektedir.
 
-Resmî ilan dayanağı: [Adalet Bakanlığı resmî alım ilanı](https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14102025042412).
+Resmî ilan dayanağı: [Adalet Bakanlığının Aralık 2026 tarihli alım ilanı](https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-bilisim-personeli-alimi-ilani14122026022516). Açık olan 22 kişilik alımın kontenjanları ve başvuru süresi için [alım haberine](/2026-adalet-bakanligi-22-sozlesmeli-bilisim-personeli-alimi-ilani/) bakabilirsiniz. Son başvuru: **29 Aralık 2026, 23.59.59**.
 
 ## Özet Atanma Kriterleri (2026)
 
 | Kriter | 2026 Resmî Şartı |
 |---|---|
 | **Hukuki Dayanak** | 375 sayılı KHK Ek Madde 6 ve Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik |
-| **Sıralama Puanı** | KPSSP3 puanının **%70’i** + YDS (veya eş değeri) puanının **%30’u** *(KPSS’si olmayanlar 70, YDS’si olmayanlar 0 kabul edilir)* |
+| **Sıralama Puanı** | KPSSP3 puanının **%70’i** + YDS (veya eş değeri) puanının **%30’u** *(KPSS puanı olmayan veya 70’in altında kalanlar 70, yabancı dil puanı olmayanlar 0 kabul edilir)* |
 | **Öğrenim Şartı** | Bilgisayar, yazılım, elektrik, elektronik, elektrik-elektronik, endüstri mühendisliği (ve 2 katına kadar pozisyonlarda ilgili fen-edebiyat/eğitim/teknoloji bölümleri) |
 | **Mesleki Tecrübe** | Aylık brüt tavanın **2 katını geçmeyenlerde en az 3 yıl**, **diğerlerinde en az 5 yıl** yazılım/sistem/ağ tecrübesi |
 | **Programlama Dili** | En az **2 güncel programlama dilini** bildiğini transkript, sertifika veya çalışma belgesiyle belgelemek |
 
 ## Sözleşmeli Bilişim Personeli Özel Şartları
 
-1. **KPSS + YDS Sıralaması:** Adayların değerlendirilmesinde KPSSP3 puanının %70’i ile İngilizce YDS (veya YÖK eş değerliği) puanının %30’unun toplamı esas alınır. KPSS puanı olmayan veya belge ibraz etmeyen adayın KPSS puanı **70**, yabancı dil belgesi olmayan adayın YDS puanı **0** olarak hesaplanır.
-2. **Mesleki Tecrübe Hesabı:** Tecrübe süresinin hesabında lisans mezuniyeti sonrası bilişim personeli olarak 657 s.K. 4/A, 4/B, 399 s.KHK veya özel sektörde SGK primleri ödenmek suretiyle çalışılan hizmet süreleri dikkate alınır.
-3. **Yazılı / Sözlü Teknik Sınav:** Sıralamaya giren adaylar (genellikle pozisyon sayısının 10 katı) Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü teknik sınavına alınır; 100 üzerinden en az 70 puan alanlar başarı sırasına göre atanır.
+1. **KPSS + YDS Sıralaması:** Sözlü sınava çağrıda KPSSP3 puanının %70’i ile YDS (veya YÖK’ün denk saydığı sınav) puanının %30’unun toplamı esas alınır. KPSS puanı olmayan, belge sunmayan veya puanı 70’ten az olan adayın KPSS puanı **70**; yabancı dil puanı olmayan adayın dil puanı **0** sayılır. Dil belgesi son başvuru tarihinde geçerli olmalıdır; belgede süre yazmıyorsa sınav tarihinden itibaren beş yıl geçerli kabul edilir.
+2. **Mesleki Tecrübe Hesabı:** Lisans mezuniyetinden **önce ve sonra** geçen bilişim hizmetleri birlikte sayılır. 657 s.K. 4/A ve 4/B, 399 s.KHK, 375 s.KHK Ek m. 6 kapsamındaki hizmetler ile özel sektörde SGK primi ödenen işçi statüsündeki bilişim hizmetleri dikkate alınır. Kendi adına çalışılan (4/b, eski Bağ-Kur) süreler sayılmaz.
+3. **Gün Hesabı:** SGK dökümündeki prim günü esastır: 30 gün bir ay, 360 gün bir yıldır. Çakışan süreler bir kez sayılır.
+4. **Sözlü Sınav:** Her pozisyon için alınacak kişi sayısının 10 katı aday çağrılır. Yazılı sınav yapılmaz.
 
 ## Genel Başvuru Şartları (657 s.K. m. 48 ve Yönetmelik)
 
@@ -43,21 +44,24 @@ Resmî ilan dayanağı: [Adalet Bakanlığı resmî alım ilanı](https://pgm.ad
 
 ## Sözlü Sınav Konuları ve Nihai Başarı Sıralaması
 
-Sözlü sınav **100 tam puan** üzerinden yapılır ve başarılı sayılabilmek için **en az 70 puan** almak zorunludur:
+Sınav yalnızca sözlüdür. Konular, başvurduğunuz pozisyon kodunun genel ve özel şartlarında yazan konulardır. **“Tercihen” diye belirtilen nitelikler başvuru için zorunlu değildir, ancak sınavda sorulabilir.** Başarılı sayılmak için 100 üzerinden en az **70** puan gerekir.
 
-| Değerlendirme Alanı | Puan Ağırlığı |
-|---|---:|
-| Atanılacak pozisyonun gerektirdiği mesleki bilgi | 40 puan |
-| Atatürk İlkeleri ve İnkılâp Tarihi | 20 puan |
-| Genel kültür | 20 puan |
-| Bir konuyu kavrama ve ifade yeteneği | 20 puan |
-| **Toplam (Baraj: 70 puan)** | **100 puan** |
-
-**Nihai Başarı Puanı:** Merkezi KPSS puanı ile sözlü sınav puanının **aritmetik ortalaması** alınarak en yüksek puandan başlamak üzere asıl ve yedek adaylar belirlenir. Puanların eşitliği halinde sırasıyla **KPSS puanı**, **sözlü sınav puanı** ve **diploma notu** yüksek olan aday üst sırada yer alır.
+**Nihai sıralama:** Her pozisyon kodunda yalnızca **sözlü sınav puanına** göre yapılır. Eşitlikte önce başvuru puanı (KPSS + YDS), sonra belgelenen mesleki tecrübe süresi yüksek olan aday öne geçer. KPSS ile sözlü sınavın ortalaması bu alımda kullanılmaz.
 
 ## Başvuruda Yüklenecek Belgeler
 
-Kariyer Kapısı üzerinden SGK hizmet dökümü (meslek kodu içeren), çalışma belgesi, en az iki güncel programlama dilini gösterir transkript/sertifika, varsa YDS/YÖKDİL/TOEFL belgesi ve özgeçmiş yüklenir.
+Belgeler Kariyer Kapısı üzerinden tek tek yüklenir. Tecrübeniz için SGK dökümü tek başına yetmez:
+
+| Belge | Kimler için |
+|---|---|
+| e-Devlet’ten alınan barkodlu SGK tescil ve hizmet dökümü | Bütün adaylar |
+| Görev unvanını, dönemleri ve yapılan işleri gösteren kurum onaylı hizmet belgesi | Tecrübesi kamuda geçenler |
+| Görev unvanını, dönemleri, yapılan işleri ve kullanılan teknolojileri gösteren, kaşeli ve imzalı ya da e-imzalı iş belgesi | Tecrübesi özel sektörde geçenler |
+| En az iki güncel programlama dilini gösteren transkript, onaylı yazı, sertifika veya katılım belgesi | Bütün adaylar |
+| Özel şartlarda istenen sertifika ve belgeler | İlgili pozisyona başvuranlar |
+| Fotoğraflı özgeçmiş | Bütün adaylar |
+
+Mezuniyet, yabancı dil ve askerlik bilgileri sistemden alınır; bilginiz çıkmıyorsa veya hatalıysa belgeyi kendiniz yüklersiniz. Başvurunun tamamlandığını “Başvurularım” ekranındaki **“Başvuru Alındı”** yazısından kontrol edin.
 
 ---
 

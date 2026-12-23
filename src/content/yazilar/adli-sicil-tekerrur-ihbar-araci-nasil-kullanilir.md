@@ -10,7 +10,7 @@ etiketler: ["adli sicil", "tekerrür", "ihbar", "uygulama rehberi"]
 
 [Adli sicil tekerrür ve ihbar aracı](/adli-sicil-tekerrur/), kayıttaki satırları ilam bazında toplayıp hangilerine bakmanız gerektiğini öne çıkarır. **Deneme sürümüdür ve kesin hüküm vermez.**
 
-> **Gerçek adli sicil belgesi yüklemeyin.** Aracın gizlilik ve güvenlik denetimi henüz tamamlanmadı. Sayfa sitenin ortak altyapısıyla sunulur; okunamayan satırların, hukuk terimleri dışındaki kelimeleri ve rakamları gizlenmiş kalıbı da tarayıcınızda saklanabilir. Aracı yalnız kurgusal örneklerle deneyin. Hazır örnek için **Örnekle dene** düğmesini kullanabilirsiniz.
+> **Gerçek adli sicil belgesi yüklemeyin.** Aracın gizlilik ve güvenlik denetimi henüz tamamlanmadı. Seçilen dosya tarayıcınızda okunur ve saklanmaz; ancak sayfa sitenin ortak altyapısıyla sunulur. Aracı yalnız kurgusal örneklerle deneyin. Hazır örnek için **Örnekle dene** düğmesini kullanabilirsiniz.
 
 Aşağıdaki görüntüler kurgusal örnek kayıtla alınmıştır.
 

@@ -97,6 +97,10 @@ export default {
         && ['GET', 'HEAD'].includes(req.method)) {
       return Response.redirect(new URL('/', url.origin), 301);
     }
+    // Araç dizini yalnız ana sitede yaşar; alt alandaki kopyası ana adrese gider.
+    if (UYGULAMALAR[url.hostname] && /^\/araclar\/?$/.test(url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
+      return Response.redirect('https://657.com.tr/araclar/', 301);
+    }
     const gys = url.hostname === 'gys.657.com.tr';
     if (!UYGULAMALAR[url.hostname] || (req.method !== 'GET' && !(gys && req.method === 'HEAD'))) return fetch(req);
 

@@ -2,6 +2,14 @@
  "aciklama": "WordPress Redirection eklentisindeki etkin 301 kuralları (2026-10-29 aktarımı). Kaynağı sitede sayfası olan ya da hedefi sitede bulunmayan kurallar derlemede atlanır (bkz. src/lib/wp-yonlendirme.ts). WordPress aramasına (?s=) giden kurallar statik sitede arama olmadığından alınmadı.",
  "kurallar": [
   {
+   "eski": "/kesinleşme/",
+   "yeni": "/kesinlesme/"
+  },
+  {
+   "eski": "/posts/enflasyon-farki-hesaplama-robotu/",
+   "yeni": "/enflasyon-farki-hesaplama-robotu/"
+  },
+  {
    "eski": "/tag/enflasyon-farki/page/2/",
    "yeni": "/enflasyon-farki-hesaplama-robotu/"
   },

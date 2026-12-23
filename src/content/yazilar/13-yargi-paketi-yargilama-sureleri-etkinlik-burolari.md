@@ -31,6 +31,8 @@ Büro faaliyetleri teftiş, denetim, inceleme ya da soruşturma niteliği taşı
 
 Başvurular **Alo Adalet 135** hattından veya adli birimlerdeki büroya yazılı olarak yapılabilir. Bakanlık, başvuruların UYAP Vatandaş Portalı üzerinden de yapılabileceğini duyurdu.
 
+135 hattını arayacaklar için [Bakanlığın rehberindeki](https://aloadalet.adalet.gov.tr/) iki koşul şöyle: devam eden davanın 5 yılı, devam eden soruşturmanın 3 yılı aşmış olması ve aradığınız telefon numarasının BTK kayıtlarında adınıza kayıtlı ya da Vatandaş Portal’da doğrulanmış olması. Bu koşullar yalnız telefon hattı için belirtilmiştir.
+
 Başvurunun incelenebilmesi için dosyanın tarafı, bundan doğrudan etkilenecek kişi ya da vekili tarafından yapılması gerekir. Bu yol, Anayasa Mahkemesine bireysel başvuru ve 6384 sayılı Kanun kapsamındaki başvurular bakımından tüketilmesi zorunlu bir yol değildir ve o başvuruların sürelerini durdurmaz.
 
 ## Ne kesinleşti, ne bekleniyor?
@@ -43,4 +45,4 @@ Başvurunun incelenebilmesi için dosyanın tarafı, bundan doğrudan etkilenece
 
 ## Resmî kaynaklar
 
-[TBMM haberi](https://www.tbmm.gov.tr/Haber/adalet-bakani-gurlek-tbmm-genel-kur-20261215224143) · [Adalet Bakanlığı açıklaması](https://basin.adalet.gov.tr/adalet-bakani-akin-gurlek-2027-butcesi-gorusmelerinde-tbmm-genel-kuruluna-hitap-etti) · [Büroların kuruluş duyurusu](https://ordu.adalet.gov.tr/yargi-hizmetlerinin-etkinligi-burolarinin-kurulus-ve-faaliyetlerine-iliskin-rehber-ve-ornek-basvuru) · [HSK rehberi](https://rayp.adalet.gov.tr/resimler/243/dosya/yargininetkinligiburosurehber14-09-20262-21-pm.pdf) · [UYAP başvuru duyurusu](https://adalet.gov.tr/bakan-gurlek-yargi-hizmetlerinin-etkinligini-verimliligini-ve-erisilebilirligini-artiran-calismal) · [Alo Adalet 135, 81 il](https://bigm.adalet.gov.tr/Home/SayfaDetay/alo-adalet-135-hatti-81-ilimizde-vatandaslarimizin-hizmetinde17102026010616)
+[TBMM haberi](https://www.tbmm.gov.tr/Haber/adalet-bakani-gurlek-tbmm-genel-kur-20261215224143) · [Adalet Bakanlığı açıklaması](https://basin.adalet.gov.tr/adalet-bakani-akin-gurlek-2027-butcesi-gorusmelerinde-tbmm-genel-kuruluna-hitap-etti) · [Büroların kuruluş duyurusu](https://ordu.adalet.gov.tr/yargi-hizmetlerinin-etkinligi-burolarinin-kurulus-ve-faaliyetlerine-iliskin-rehber-ve-ornek-basvuru) · [HSK rehberi](https://rayp.adalet.gov.tr/resimler/243/dosya/yargininetkinligiburosurehber14-09-20262-21-pm.pdf) · [UYAP başvuru duyurusu](https://www.uyap.gov.tr/alo-adalet-135-basvurulari-artik-uyap-vatandas-portali-nda) · [Alo Adalet 135 rehberi](https://aloadalet.adalet.gov.tr/) · [Alo Adalet 135, 81 il](https://bigm.adalet.gov.tr/Home/SayfaDetay/alo-adalet-135-hatti-81-ilimizde-vatandaslarimizin-hizmetinde17102026010616)

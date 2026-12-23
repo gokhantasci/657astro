@@ -49,3 +49,14 @@ test('Worker: 410, besleme, Yoast, etiket, paylaşım adresi ve meta-refresh →
   expect(n.status).toBe(200);
   expect((await n.text()).length).toBeGreaterThan(50000);
 });
+
+test('Worker: eski Barkod dosyası ve alt alandaki araç dizini tek adımda doğru adrese gider', async () => {
+  const ana = (await import(pathToFileURL('cloudflare/worker.js').href)).default;
+  const alt = (await import(pathToFileURL('cloudflare/alt-alan-hizlandir.js').href)).default;
+  const barkod = await ana.fetch(new Request('https://657.com.tr/barkod.exe'));
+  expect([barkod.status, barkod.headers.get('location')]).toEqual([301, 'https://barkod.657.com.tr/downloads/barkod.exe']);
+  for (const adres of ['https://onparmak.657.com.tr/araclar/', 'https://gys.657.com.tr/araclar']) {
+    const y = await alt.fetch(new Request(adres), {}, {});
+    expect([y.status, y.headers.get('location')]).toEqual([301, 'https://657.com.tr/araclar/']);
+  }
+});

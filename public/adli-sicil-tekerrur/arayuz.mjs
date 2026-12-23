@@ -1,6 +1,6 @@
 import {parseText,recordRef} from './engine.mjs';
 import {makeBands} from './camera.mjs';
-import {incele,dogumTarihi,sucAdi,ceza,kunye,mahkemeAdi,tekerrurMetni,ihbarMetni,SEVIYE,tarih,eksikIskeletler} from './ozet.mjs';
+import {incele,dogumTarihi,sucAdi,ceza,kunye,mahkemeAdi,tekerrurMetni,ihbarMetni,SEVIYE,tarih} from './ozet.mjs';
 
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
@@ -153,19 +153,12 @@ function ciz(){
   sesliIsaretle();
 }
 
-// Okunamayan satır iskeletleri bu aşamada yalnız bu tarayıcıda tutulur; sunucuya gönderim yoktur.
-function iskeletKaydet(){
-  try{
-    const eski=JSON.parse(localStorage.getItem('adli-iskelet')||'[]');
-    const hepsi=new Map([...eski,...eksikIskeletler(sayfalar,rows)].map(x=>[x.neden+x.iskelet,x]));
-    localStorage.setItem('adli-iskelet',JSON.stringify([...hepsi.values()].slice(-100)));
-  }catch{}
-}
+// Belge içeriği hiçbir biçimde saklanmaz; önceki sürümün bıraktığı kayıt da silinir.
+try{localStorage.removeItem('adli-iskelet')}catch{}
 function ekle(metinler){
   sayfalar.push(...metinler);
   const gorulen=new Set();
   rows=parseText(sayfalar).filter(r=>{const k=anahtar(r);if(gorulen.has(k))return false;gorulen.add(k);return true});
-  iskeletKaydet();
   durum(rows.length?'':'Fiş satırı bulunamadı. Belgeyi düz, iyi ışıkta ve bütün olarak okutun.');
   ciz();
 }

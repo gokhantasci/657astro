@@ -57,6 +57,7 @@ export default {
     }
     if (KAYNAK.test(yol)) return fetch(req, { cf: { resolveOverride: 'kaynak.657.com.tr' } });
     if (GONE.has(yol)) return new Response('Bu içerik kişisel veri içerdiği için yayından kaldırıldı.', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
+    if (yol === '/barkod.exe') return Response.redirect('https://barkod.657.com.tr/downloads/barkod.exe', 301);
     if (FEED.test(yol)) return yonlendir(url, '/feed.xml');
     if (YOAST.has(yol)) return yonlendir(url, '/sitemap.xml');
     const etiket = yol.match(ETIKET);
