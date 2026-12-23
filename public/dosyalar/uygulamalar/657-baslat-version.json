@@ -1,20 +1,14 @@
 {
   "product": "657 Başlat",
-  "version": "1.1.6",
+  "version": "1.1.11",
   "fileName": "657-baslat.exe",
-  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.1.6",
+  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.1.11",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe.sha256",
-  "bytes": 876544,
-  "mib": 0.84,
-  "sha256": "a865bcb9e0fc38d435c48e65fddfc406e14994ae17cad785b5dad662b470244b",
-  "releasedAt": "2026-12-22",
+  "bytes": 990208,
+  "mib": 0.94,
+  "sha256": "b486b1001f509020bba4df55245b1b46dae870de32f237e41139b83dbaf0574c",
+  "releasedAt": "2026-12-23",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
-  "notes": [
-    "Tüm 657.com.tr masaüstü uygulamalarını tek merkezden başlatma ve otomatik güncelleme",
-    "Koyu ve açık tema, canlı RSS haber şeridi ve manifest tabanlı otomatik keşif",
-    "Instagram ve YouTube için ayrı haftalık QR daveti.",
-    "Instagram ve YouTube için ayrı haftalık QR daveti.",
-    "Instagram ve YouTube için ayrı haftalık QR daveti."
-  ]
+  "notes": "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
 }

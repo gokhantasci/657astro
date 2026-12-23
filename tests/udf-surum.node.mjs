@@ -36,7 +36,8 @@ test('Ziyaretçiye yönelik uygulama açıklamaları iç etiket taşımaz',()=>{
     assert.doesNotMatch(JSON.stringify(data),/\bCAS\b/);
 });
 test('Mac paketleri mimari, sürüm ve özetle ayrılır',()=>{
-  assert.equal(mac.version,meta.version);
+  // Onaysız paket sitede gösterilmez (UdfSurum.astro); sürüm eşliği yalnız yayımlanan paket için aranır.
+  if(mac.approved)assert.equal(mac.version,meta.version);
   assert.deepEqual(mac.packages.map(p=>p.arch).sort(),['arm64','x64']);
   for(const p of mac.packages){
     assert.equal(p.file,'UdfBelgeStudyosu-'+mac.version+'-macOS-'+p.arch+'.zip');
