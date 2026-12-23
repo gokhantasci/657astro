@@ -5,6 +5,11 @@ name: Instagram akşam hikâyesi
 
 on:
   workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Görseli üret, Instagram’a gönderme'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,8 +41,15 @@ jobs:
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_DENEME: ${{ inputs.deneme && '1' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.deneme }}
+        with:
+          name: aksam-hikayesi
+          path: local-inceleme/ig-otomasyon/
+          retention-days: 3
       - name: Paylaşım kaydını depoya yaz
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !inputs.deneme }}
         run: |
           git add -A src/data/instagram-otomasyon.json
           git add -A public/ig-ozel/otomasyon 2>/dev/null || true
