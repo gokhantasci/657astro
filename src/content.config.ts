@@ -18,6 +18,8 @@ const yazilar = defineCollection({
     hedefAnahtarlar: z.array(z.string().min(2)).max(3).default([]),
     etiketler: z.array(z.string()).default([]),
     kaynak: z.url().optional(),
+    // Okurun arama motoruna yazacağı sorular ve kısa, kendi başına anlaşılan cevapları; yazının sonunda görünür, FAQPage olarak yayımlanır.
+    sorular: z.array(z.object({ soru: z.string().min(12).endsWith('?'), cevap: z.string().min(20) })).max(8).default([]),
     kurumDuyuruAdresleri: z.array(z.url()).default([]),
     anasayfaOneCikanSon: z.iso.date().optional(),
     gorsel: image().optional(),

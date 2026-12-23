@@ -8,6 +8,13 @@ hedefAnahtarlar: ["2027 asgari ücret", "asgari ücretle değişen ödemeler 202
 etiketler: ["2027 asgari ücret", "maaş", "duyuru", "işsizlik maaşı"]
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 yılı asgari ücret tutarı ve zamla değişen 21 ödeme kalemi tablosu"
+sorular:
+  - soru: "2027 asgari ücret net ne kadar?"
+    cevap: "2027 yılında net asgari ücret 36.521,00 TL. Tutar 1 Ocak 2027’den itibaren geçerli."
+  - soru: "2027 asgari ücret zammı yüzde kaç?"
+    cevap: "Net asgari ücret 28.075,50 TL’den 36.521,00 TL’ye çıktı. Artış 8.445,50 TL, yani yüzde 30,08."
+  - soru: "Yeni asgari ücret ne zaman yatacak?"
+    cevap: "Yeni tutar 1 Ocak 2027’den itibaren yapılan çalışma için geçerli. Ocak 2027 ücreti yeni tutar üzerinden hesaplanır."
 ---
 
 Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan tarafından yapılan açıklamayla **1 Ocak 2027** tarihinden itibaren geçerli olacak yeni asgari ücret **net 36.521,00 TL** olarak belirlendi. Aşağıdaki tablo yeni asgari ücretle değişen **21 yasal kalemi** otomatik olarak hesaplar.

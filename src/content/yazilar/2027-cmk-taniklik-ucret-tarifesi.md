@@ -9,6 +9,13 @@ etiketler: ["2027 tanıklık ücreti", "Resmî Gazete", "Adalet"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-2.htm"
 gorsel: "./gorseller/2027-cmk-taniklik-ucret-tarifesi.webp"
 gorselAlt: "Ceza davalarında günlük tanıklık ücreti 2027’de 170 ile 260 TL arasında olacak"
+sorular:
+  - soru: "2027 tanıklık ücreti ne kadar?"
+    cevap: "Ceza davalarında tanığa 2027’de günlük 170 ile 260 TL arasında tazminat ödenecek. 2026’da bu aralık 130 ile 200 TL."
+  - soru: "Tanığın yol masrafını kim öder?"
+    cevap: "Ceza davasına çağrılan tanığın zorunlu ulaşım, konaklama ve beslenme giderleri tanıklık ücretinden ayrı olarak karşılanır."
+  - soru: "Yeni tanıklık ücreti ne zaman başlıyor?"
+    cevap: "2027 tanıklık ücret tarifesi 1 Ocak 2027’de yürürlüğe giriyor."
 ---
 
 Ceza soruşturması veya davası için çağrılan bir tanık, 2027’de kaybettiği zamana göre **günlük 170 ile 260 TL arasında** tazminat alacak. Yeni tarife 23 Aralık’ta yayımlandı ve **1 Ocak 2027’de** yürürlüğe girecek.

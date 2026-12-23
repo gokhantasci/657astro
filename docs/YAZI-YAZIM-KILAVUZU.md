@@ -21,6 +21,12 @@ Bu kılavuz, 657.com.tr üzerinde yayımlanan tüm haber, duyuru ve rehberlerin 
    - **`##` Rakamlar / Şartlar / Tablo:** Taranabilir Markdown tablo veya madde listesi.
    - **`##` Uygulamada Ne Değişiyor? / Nasıl Hesaplanır?:** Memur ve emeklinin günlük hayatına etkisi + ilgili 657.com.tr araç bağlantıları.
    - **`##` Resmî Kaynak:** Dayanak genelge / kanun bağlantısı.
+3. **Sorular ve cevaplar (`sorular`, 24.12.2026’dan itibaren her haberde zorunlu, 4–6 adet):**
+   - Frontmatter’a `sorular:` altında `soru` ve `cevap` çiftleri yazılır; sayfa bunları yazının sonunda gösterir ve FAQPage olarak yayımlar. Gövdeye ayrıca soru başlığı eklenmez.
+   - Soru, okurun Google’a yazacağı biçimdedir ve yıl ile konuyu içerir: *“2027 yılında ikinci çocuk için doğum yardımı ne kadar?”*. *“Bu ne anlama geliyor?”* gibi bağlamsız sorular yazılmaz.
+   - Cevabın ilk cümlesi rakamı, tarihi veya “evet/hayır”ı verir; yazı okunmadan da anlaşılır, 1–3 cümledir.
+   - Cevap yalnız haberin resmî kaynağına dayanır. Kaynağın söylemediği şey tahmin edilmez; “kararda belirtilmiyor” denir.
+   - Ne kadar, ne zaman, kimler, şartlar ve başvuru nereden soruları önceliklidir.
 
 ## 3. Otomatik Kalite ve Strateji Denetimi
 Site geneli strateji belgesi [rakip-analizi-ve-seo-anahtar-kelimeler.md](./rakip-analizi-ve-seo-anahtar-kelimeler.md) ve [`src/data/seo-strateji.json`](../src/data/seo-strateji.json) içinde tutulur. Yeni yazı ekledikten sonra eksik etiket/hedef kelimeleri tamamlamak ve tüm arşivi + araçları doğrulamak için:

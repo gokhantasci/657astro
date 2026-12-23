@@ -9,6 +9,17 @@ etiketler: ["tebligat ücretleri", "PTT", "KEP"]
 kaynak: "https://www.ptt.gov.tr/tarifeler"
 gorsel: "./gorseller/pttkep-ucretleri-4-ocak-2027.webp"
 gorselAlt: "PTTKEP ücretleri 4 Ocak 2027’de değişiyor. KEP iletisi 11 TL, e-Yazışma 3,60 TL"
+sorular:
+  - soru: "2027 KEP ücreti ne kadar?"
+    cevap: "5 MB’a kadar bir KEP iletisinin ücreti 4 Ocak 2027’den itibaren 11,00 TL. 3 Ocak 2027’ye kadar 8,70 TL uygulanıyor."
+  - soru: "2027 KEP adresi yıllık ücreti kaç TL?"
+    cevap: "PTTKEP yıllık abonelik ücreti 4 Ocak 2027’de 215,00 TL’den 265,00 TL’ye çıkıyor. 100 MB’lık arşiv alanı ücretsiz kalıyor."
+  - soru: "e-Yazışma ücreti 2027’de ne kadar oldu?"
+    cevap: "Kamu kurumları için 5 MB’a kadar e-Yazışma iletisi 4 Ocak 2027’den itibaren 3,60 TL. Önceki ücret 2,90 TL."
+  - soru: "2027’de e-Tebligat ücreti arttı mı?"
+    cevap: "Bu değişiklikte artmadı. PTT’nin 4 Ocak 2027 tarifesi KEP ve e-Yazışma ücretlerini değiştiriyor, e-Tebligat ileti ücreti aynı kalıyor."
+  - soru: "Yeni PTTKEP tarifesi ne zaman başlıyor?"
+    cevap: "Yeni tarife 4 Ocak 2027 Pazartesi günü saat 00.00’da başlıyor. Gönderinin tarihi esas alınıyor."
 ---
 
 PTT, kayıtlı elektronik posta (KEP) ücretlerini yeniden belirledi. Yeni tarife **4 Ocak 2027 Pazartesi günü saat 00.00’da** başlıyor. 5 MB’a kadar bir KEP iletisinin ücreti 8,70 TL’den **11,00 TL’ye**, kamu kurumlarının gönderdiği e-Yazışma iletisinin ücreti 2,90 TL’den **3,60 TL’ye** çıkıyor.
