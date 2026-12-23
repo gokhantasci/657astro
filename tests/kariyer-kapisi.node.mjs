@@ -97,3 +97,17 @@ test('dış kanallı, binlik ayraçlı ilan doğru sayı, kurum ve başvuru adre
   const yil = ilanHaberiOlustur({ guid: 'a', ilanTipi: 1 }, { ...detay, ilanBaslik: 'ÖRNEK KURUM 2026 SÖZLEŞMELİ PERSONEL ALIMI', ilanTuru: 'Sözleşmeli Personel İlanları' }, [], '2026-12-24');
   assert.equal(yil.title, 'Sağlık Bakanlığı sözleşmeli personel alım ilanı yayımlandı');
 });
+
+test('kaynaktaki HTML, Markdown bağlantısı ve yabancı başvuru adresi yayımlanmaz', () => {
+  const detay = {
+    kurumAdi: 'Kurum <img src=x onerror=alert(1)>', birimAdi: '', ilanTuru: '<script>a</script>[t](https://kotu.example)', kontenjan: 3, ilanBaslik: '3 sözleşmeli personel',
+    ilanMetni: 'Bu ilan metni yeterince uzun bir giriş cümlesidir &lt;script&gt;alert(1)&lt;/script&gt; [tıkla](https://kotu.example)',
+    eDevletServisURL: 'https://turkiye.gov.tr.kotu.example/', basvuruLinki: 'https://kotu.example/', basTarih: '2026-12-22', bitTarih: '2026-12-28',
+  };
+  for (const ilanTipi of [1, 2]) {
+    const govde = ilanHaberiOlustur({ guid: 'abc', ilanTipi }, detay, [], '2026-12-24').markdown.split('\n---\n')[1];
+    assert.doesNotMatch(govde, /<(script|img)/i);
+    assert.doesNotMatch(govde, /(?<!\\)\]\(https?:\/\/(?!([a-z]+\.)?kariyerkapisi\.gov\.tr)/);
+    assert.match(govde, /https:\/\/kariyerkapisi\.gov\.tr\//);
+  }
+});
