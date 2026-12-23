@@ -2133,6 +2133,9 @@ if (root) {
     return s.replace(/^(\d{2})\.(\d{2})\.(\d{4})/, '$1/$2/$3');
   }
 
+  /** Hece, zayıf tuş gibi egzersizler sınav değildir; resmî barajla damgalanmaz. */
+  const egzersizMi = (tur: string = oturumModu, yontem: string = calismaYontemi) => tur !== 'sinav' && !['standart', 'tamamla'].includes(yontem);
+
   function gecmisKaydet(sonuc: DegerlendirmeSonucu, tutarlilik?: number, patlamaDks?: number) {
     const mevcut = gecmisOku();
     const grupAd =
@@ -2220,7 +2223,7 @@ if (root) {
               <td class="num">${k.hatali}</td>
               <td class="num">${k.dks}</td>
               <td class="num">%${k.dogruluk}</td>
-              <td><span class="op-rozet ${k.basarili ? 'op-rozet--ok' : 'op-rozet--err'}">${k.basarili ? 'Başarılı' : 'Baraj altı'}</span></td>
+              <td>${egzersizMi(k.tur, k.yontem) ? 'Egzersiz' : `<span class="op-rozet ${k.basarili ? 'op-rozet--ok' : 'op-rozet--err'}">${k.basarili ? 'Başarılı' : 'Baraj altı'}</span>`}</td>
             </tr>`
               )
               .join('')}
@@ -2737,9 +2740,9 @@ if (root) {
       </div>
       <div class="op-sonuc__govde">
         ${siralanabilirMetin() ? '<p>Bu sonuç çalışma geçmişinize kaydedildi.</p><p data-op-siralama-durum role="status"></p>' : ''}
-        <div class="op-durum-bant ${s.basarili ? 'op-durum-bant--ok' : 'op-durum-bant--err'}">
-          <strong>${s.basarili ? 'BAŞARILI · Resmî baraj ve anlam bütünlüğü sağlandı' : 'BAŞARISIZ · Resmî kriterler sağlanamadı'}</strong>
-          ${s.basarisizlikNedeni.length ? `<ul>${s.basarisizlikNedeni.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
+        <div class="op-durum-bant ${egzersizMi() ? '' : s.basarili ? 'op-durum-bant--ok' : 'op-durum-bant--err'}">
+          <strong>${egzersizMi() ? `Çalışma tamamlandı · ${s.dogruKelime} doğru, ${s.hataliKelime} hatalı kelime` : s.basarili ? 'BAŞARILI · Resmî baraj ve anlam bütünlüğü sağlandı' : 'BAŞARISIZ · Resmî kriterler sağlanamadı'}</strong>
+          ${!egzersizMi() && s.basarisizlikNedeni.length ? `<ul>${s.basarisizlikNedeni.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
           ${
             yeniUstalasilanKelimeler.length
               ? `<p style="margin:6px 0 0;"><strong>✓ Hatalı Kelime Hafızasından Çıkarıldı (%95+ Başarı):</strong> ${yeniUstalasilanKelimeler.join(', ')}</p>`
@@ -2765,7 +2768,7 @@ if (root) {
                 <tr><th>Yanlış Yazılan Kelime</th><td class="num op-metin-err">${s.hataliKelime}</td></tr>
                 <tr><th>Hata Oranı</th><td class="num">% ${s.hataOrani.toFixed(2)}</td></tr>
                 <tr><th>Atlanan Kelime</th><td class="num">${s.atlananKelime}</td></tr>
-                <tr><th>Sonuç</th><td class="num"><strong class="${s.basarili ? 'op-metin-ok' : 'op-metin-err'}">${s.basarili ? 'Geçerli' : 'Baraj altı'}</strong></td></tr>
+                <tr><th>Sonuç</th><td class="num"><strong class="${egzersizMi() || s.basarili ? 'op-metin-ok' : 'op-metin-err'}">${egzersizMi() ? 'Egzersiz' : s.basarili ? 'Geçerli' : 'Baraj altı'}</strong></td></tr>
                 <tr><th>Tuş Vuruşları</th><td class="num">${s.toplamVurus}</td></tr>
                 <tr><th>Dakika Başına Vuruş (DBV)</th><td class="num">${dbv}</td></tr>
               </tbody>

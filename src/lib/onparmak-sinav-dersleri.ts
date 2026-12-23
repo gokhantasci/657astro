@@ -9,7 +9,7 @@ const DERSLER = [
     aciklama: 'Sınav metinlerinde sık geçen ama önceki derslerde az karşılaştığınız harf çiftlerini yan yana çalışın.',
     metinler: [
       'iğ uğ ıy ng ii hl zi üy pt çu öl yn öy yr eh pi om üv ud uc zd şy ep nr dö',
-      'değil diğer çoğu doğru kıyas hangi ihlal gizli büyük kaptan iptal çukur bölüm aynı böyle ayrı tehdit tipik toplum güven kudret suçu yazdı eşya sepet sonra dönem',
+      'değil diğer çoğu doğru kıyas hangi ihlal gizli büyük kaptan iptal çukur bölüm aynı böyle ayrı tehdit tipik toplum güven kudret suçu yazdı eşya sepet sonra dönem tehlike şehir cephe kapı ipucu izdivaç omuz komşu ödül köydü hudut mevcut sonucu vücudu',
       'Böyle bir ihlal, aynı bölümde ayrı ayrı yazdığı diğer eşyayı da kapsar. Güven duygusu, toplumun büyük çoğunluğu için dönemden döneme değişir.' ] },
   { id: 'kavram', baslik: 'Kâtiplik metinlerinin ortak kelimeleri', tuslar: 'olduğu · bakımından · hakkında · herhangi · tüzel kişi',
     aciklama: 'Konu değişse de her sınav metninde karşınıza çıkan bağlayıcı kelimeleri tek hamlede yazın.',

@@ -297,6 +297,10 @@ const jsonLd = [
               <a class="op-link-accent" href="/metin-yazdir/">Metin yazdır (A4) →</a>
               <a class="op-link-accent" href="/gecmis/">Çalışma geçmişi →</a>
             </div>
+            <div class="op-paket" data-op-paket hidden>
+              <button type="button" class="btn btn--quiet" data-paket-indir>İnternetsiz çalışmak için indir</button>
+              <small role="status" data-paket-durum>Sınav metinleri, dersler ve hız testi bu cihaza kaydedilir.</small>
+            </div>
           </div>
         </section>
       </div>
@@ -340,6 +344,7 @@ const jsonLd = [
   </div>
 
   <script>import '../scripts/on-parmak-ana';</script>
+  <script>import '../scripts/on-parmak-cevrimdisi';</script>
   <OnParmakMetinLiderlik />
   <script>import '../scripts/platform-sayac';</script>
 </SubdomainLayout>

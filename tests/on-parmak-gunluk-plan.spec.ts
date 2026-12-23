@@ -43,6 +43,8 @@ test('ölçümden sonra hedefli adım açılır, bitince sonuç ekranı sıradak
   const metin = (await hedef.innerText()).split(/\s+/).slice(0, 25).join(' ');
   await page.locator('[data-op-giris]').fill(metin);
   await page.locator('[data-op-bitir]').click();
+  await expect(page.locator('.op-durum-bant')).toContainText('Çalışma tamamlandı · 25 doğru');
+  await expect(page.locator('[data-op-sonuc]')).not.toContainText('BAŞARISIZ');
   const devam = page.locator('.op-plan-devam');
   await expect(devam).toContainText('2 / 3 adım tamam');
   await expect(devam.getByRole('link')).toHaveAttribute('href', /\?id=.*sure=180.*plan=1/);

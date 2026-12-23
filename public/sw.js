@@ -114,7 +114,9 @@ self.addEventListener('fetch', (event) => {
     }, () => caches.match(req).then((cached) => cached
       // Ana sayfa yalnız sayfa açılışının yedeğidir. Engellenen bir betiğe HTML
       // verilince tarayıcı onu çalıştırmaya kalkıp "Unexpected token '<'" veriyordu.
-      || (req.mode === 'navigate' ? caches.match('/') : Response.error())))
+      || (req.mode === 'navigate'
+        ? caches.match(req, { ignoreSearch: true }).then((sayfa) => sayfa || caches.match('/'))
+        : Response.error())))
   );
 });
 
