@@ -202,6 +202,30 @@ export async function kesifDonemHikayesi(v, tarih) {
   return hikaye(tarihTR(tarih), g, 'Haber ve hesaplama: 657.com.tr');
 }
 
+// ---------- Akşam hikâyesi: İstanbul akaryakıt fiyatları ve piyasa şeridi ----------
+// v: aksamVerisi() çıktısı (instagram-aksam-veri.mjs)
+export async function aksamHikayesi(v) {
+  temaUygula('aksam:' + v.gun);
+  const yakit = v.yakit.map(([ad, tutar], i) => {
+    const x = 56 + i * 330;
+    return `<rect x="${x}" y="560" width="308" height="212" fill="${C.kart}"/><rect x="${x}" y="560" width="308" height="8" fill="${C.kirmizi}"/>`
+      + t(x + 28, 628, ad, 34, C.soluk, 400) + t(x + 28, 706, virgul(tutar), 66) + t(x + 28, 750, 'TL / litre', 26, C.soluk, 400);
+  }).join('');
+  const satirlar = v.piyasa.map((k, i) => {
+    const y = 868 + i * 84, renk = k.degisim > 0 ? '#1f7a4a' : k.degisim < 0 ? '#c8102e' : '#5b6675';
+    const ok = k.degisim > 0 ? `M800 ${y - 8} L812 ${y - 26} L824 ${y - 8} Z` : k.degisim < 0 ? `M800 ${y - 26} L812 ${y - 8} L824 ${y - 26} Z` : `M800 ${y - 20} H824 V${y - 14} H800 Z`;
+    return (i ? `<rect x="92" y="${y - 58}" width="896" height="1" fill="${C.soluk}" opacity=".3"/>` : '')
+      + t(92, y, k.ad, 36, C.beyaz, 400) + t(758, y, k.deger, 42, C.beyaz, 700, 'end')
+      + `<rect x="784" y="${y - 41}" width="204" height="50" fill="${renk}"/><path d="${ok}" fill="#ffffff"/>` + t(972, y - 4, k.yuzde, 30, '#ffffff', 700, 'end');
+  }).join('');
+  const g = rozetOto(256, 'İSTANBUL', C.altin) + baslikSatirlari(['Akaryakıt ve piyasa'], 410, 78)
+    + t(56, 476, `${v.tarihYazi} · saat ${v.saat} verileri`, 34, C.soluk, 400)
+    + t(56, 536, 'Akaryakıt pompa fiyatı', 28, C.soluk, 700) + yakit
+    + `<rect x="56" y="800" width="968" height="${v.piyasa.length * 84 + 20}" fill="${C.kart}"/>` + satirlar
+    + t(56, 1624, v.not, 26, C.soluk, 400) + t(56, 1662, 'Akaryakıt: Petrol Ofisi. Yatırım tavsiyesi değildir.', 26, C.soluk, 400);
+  return hikaye(tarihTR(v.gun), g, 'Kendi ilinizin fiyatı: 657.com.tr');
+}
+
 // ---------- 9) Haber hikâyesi (personel, HSK vb. yeni haber için genel şablon) ----------
 // o: { id, baslik, kategori ('Personel'), aciklama, tarih (YYYY-MM-DD), kapak (isteğe bağlı dosya yolu) }
 export async function haberHikayesi(o) {

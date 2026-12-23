@@ -1,6 +1,7 @@
 // @657comtr otomatik Instagram yayınları.
 //   node scripts/instagram-otomasyon.mjs hikaye            → her sabah 09:00 (İstanbul): en yakın geri sayım hikâyesi
 //                                                             (+ enflasyon verisi yarın/bugünse ayrı hikâye; hesap hikâyeleri yalnız veri değişince)
+//   node scripts/instagram-otomasyon.mjs aksam             → her akşam 18:00: İstanbul akaryakıt ve piyasa hikâyesi (yalnız Instagram)
 //   node scripts/instagram-otomasyon.mjs enflasyon         → beklenti güncellendiyse beklenti + haber özeti gönderisi, resmî veri girildiyse veri gönderisi
 //   node scripts/instagram-otomasyon.mjs tohumla           → mevcut veriyi "paylaşıldı" say (ilk kurulumda geçmişi paylaşmamak için)
 //   node scripts/instagram-otomasyon.mjs onizleme <klasör> → bütün görselleri bugünkü veriyle üretir, hiçbir şey göndermez
@@ -17,6 +18,7 @@ import { hikayeVerisi } from './instagram-hikaye-veri.mjs';
 import * as G from './instagram-gorsel.mjs';
 import { facebookaGonder, facebookaHikaye } from './facebook-sayfa.mjs';
 import { yeniDonem, donemVerisi, haberBasligi, haberOzeti } from './kesif-donem-haberi.mjs';
+import { aksamVerisi, AKSAM_KAYNAK } from './instagram-aksam-veri.mjs';
 import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
 import { pgmBekleyenCarouselVerisi, pgmBugunCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
@@ -438,6 +440,14 @@ const simdi = new Date(), bugun = bugunIso(simdi);
 try {
   if (komut === 'hikaye') await calistir(sayacIsleri(sayaclariOku(), simdi));
   else if (komut === 'kesif-donem') await calistir(await kesifDonemIsleri(arg || bugun, { yayindaMi: process.env.IG_DENEME ? null : async u => (await fetch(u, { method: 'HEAD' }).catch(() => null))?.ok }));
+  else if (komut === 'aksam') {
+    // Yanlışlıkla erken başlatılan çalışma günün hakkını tüketmesin.
+    if (!process.env.IG_DENEME && Number(istanbulParcalar(simdi).hour) % 24 < 17) throw new Error('Akşam hikâyesi 17.00’den önce paylaşılmaz.');
+    const r = await fetch(AKSAM_KAYNAK, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error('Piyasa verisi alınamadı: ' + r.status);
+    const v = aksamVerisi(await r.json(), simdi);
+    await calistir([{ anahtar: `hikaye:${bugun}:aksam`, tur: 'hikaye', ad: `${bugun}-aksam`, olustur: () => G.aksamHikayesi(v) }]);
+  }
   else if (komut === 'ozel-gun') await calistir(ozelGunIsleri(arg || bugun));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));
   else if (komut === 'hikaye-degisiklik') await calistir(hikayeDegisiklikIsleri(await hikayeVerisi(), bugun, simdi, sayaclariOku()));
