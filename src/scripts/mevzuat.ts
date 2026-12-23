@@ -562,51 +562,56 @@ if (mevzuatKok) {
     ustKutuYuksek = r.height;
   }
 
-  function yuzenKucultDugmesiniSifirla() {
+  function yuzenKucultDugmesi(kucuk: boolean) {
     if (!yuzenKucultBtn) return;
-    yuzenKucultBtn.textContent = '−';
-    yuzenKucultBtn.setAttribute('aria-expanded', 'true');
-    yuzenKucultBtn.setAttribute('aria-label', 'Paneli küçült');
-    yuzenKucultBtn.title = 'Paneli küçült';
+    const ad = kucuk ? 'Paneli büyüt' : 'Paneli küçült';
+    yuzenKucultBtn.textContent = kucuk ? '+' : '−';
+    yuzenKucultBtn.setAttribute('aria-expanded', String(!kucuk));
+    yuzenKucultBtn.setAttribute('aria-label', ad);
+    yuzenKucultBtn.title = ad;
+  }
+
+  // Kayıtlı yer ve boyut pencereye sığdırılarak uygulanır; kayıt değişmez. Böylece pencere
+  // daraltılıp yeniden büyütülünce panel kullanıcının bıraktığı yere döner.
+  let uygulananEn = 0;
+  let uygulananBoy = 0;
+  function panelYerlestir() {
+    if (!ustKutu || !yuzen) return;
+    const durum = panelKonumOku();
+    if (!durum) return;
+    ustKutu.classList.toggle('mev-ust-kutu--kucuk', durum.kucuk === true);
+    yuzenKucultDugmesi(durum.kucuk === true);
+    ustKutu.style.width = typeof durum.genislik === 'number'
+      ? `${Math.min(Math.max(260, durum.genislik), Math.max(260, window.innerWidth - 16))}px`
+      : '';
+    ustKutu.style.height = typeof durum.yukseklik === 'number' && !durum.kucuk
+      ? `${Math.min(Math.max(84, durum.yukseklik), Math.max(84, window.innerHeight - 16))}px`
+      : '';
+    if (typeof durum.sol === 'number' && typeof durum.ust === 'number') {
+      ustKutu.style.right = 'auto';
+      // Sağ kenara yakın bırakılan panel, pencere genişleyince de sağ kenarda kalır.
+      ustKutu.style.left = `${typeof durum.sag === 'number' ? window.innerWidth - ustKutu.offsetWidth - durum.sag : durum.sol}px`;
+      ustKutu.style.top = `${durum.ust}px`;
+      suruklemeSinirla();
+    }
+    uygulananEn = ustKutu.offsetWidth;
+    uygulananBoy = ustKutu.offsetHeight;
   }
 
   function yuzmeyiGuncelle() {
     if (!ustKutu || !ustYer) return;
     const masaustu = window.matchMedia('(min-width: 961px)').matches;
-    const esik = ustKutuUst + ustKutuYuksek + 8;
-    const olmali = masaustu && window.scrollY > esik;
+    const basta = window.scrollY <= ustKutuUst + ustKutuYuksek + 8;
+    // Küçültülen panel, kullanıcı büyütene kadar sayfa başında da küçük kalır.
+    const kucuk = panelKonumOku()?.kucuk === true;
+    const olmali = masaustu && (!basta || kucuk);
+    if (olmali && kucuk && basta) ustYer.style.height = '0px';
     if (olmali === yuzen) return;
     yuzen = olmali;
     if (olmali) {
-      ustYer.style.height = `${Math.round(ustKutuYuksek)}px`;
+      if (!(kucuk && basta)) ustYer.style.height = `${Math.round(ustKutuYuksek)}px`;
       ustKutu.classList.add('mev-ust-kutu--yuzen');
-      const durum = panelKonumOku();
-      if (durum) {
-        if (durum.kucuk) {
-          ustKutu.classList.add('mev-ust-kutu--kucuk');
-          if (yuzenKucultBtn) {
-            yuzenKucultBtn.textContent = '+';
-            yuzenKucultBtn.setAttribute('aria-expanded', 'false');
-            yuzenKucultBtn.setAttribute('aria-label', 'Paneli büyüt');
-            yuzenKucultBtn.title = 'Paneli büyüt';
-          }
-        }
-        if (typeof durum.genislik === 'number') {
-          ustKutu.style.width = `${Math.min(Math.max(260, durum.genislik), Math.max(260, window.innerWidth - 16))}px`;
-        }
-        if (typeof durum.yukseklik === 'number' && !durum.kucuk) {
-          ustKutu.style.height = `${Math.min(Math.max(84, durum.yukseklik), Math.max(84, window.innerHeight - 16))}px`;
-        }
-        if (typeof durum.sol === 'number' && typeof durum.ust === 'number') {
-          ustKutu.style.right = 'auto';
-          ustKutu.style.left = `${durum.sol}px`;
-          ustKutu.style.top = `${durum.ust}px`;
-        }
-        window.setTimeout(() => {
-          suruklemeSinirla();
-          panelKonumYaz();
-        }, 0);
-      }
+      panelYerlestir();
     } else {
       ustKutu.classList.remove('mev-ust-kutu--yuzen', 'mev-ust-kutu--kucuk');
       ustKutu.style.left = '';
@@ -614,7 +619,7 @@ if (mevzuatKok) {
       ustKutu.style.right = '';
       ustKutu.style.width = '';
       ustKutu.style.height = '';
-      yuzenKucultDugmesiniSifirla();
+      yuzenKucultDugmesi(false);
       ustYer.style.height = '';
       window.setTimeout(ustKutuOlc, 0);
     }
@@ -633,13 +638,16 @@ if (mevzuatKok) {
     ustKutu.style.top = `${Math.round(ust)}px`;
   }
 
-  function panelKonumOku(): { sol?: number; ust?: number; genislik?: number; yukseklik?: number; kucuk?: boolean } | null {
+  type PanelKonum = { sol?: number; sag?: number; ust?: number; genislik?: number; yukseklik?: number; kucuk?: boolean };
+
+  function panelKonumOku(): PanelKonum | null {
     try {
       const ham = localStorage.getItem(PANEL_KONUM_KEY);
       if (!ham) return null;
-      const veri = JSON.parse(ham) as { sol?: unknown; ust?: unknown; genislik?: unknown; yukseklik?: unknown; kucuk?: unknown };
-      const out: { sol?: number; ust?: number; genislik?: number; yukseklik?: number; kucuk?: boolean } = {};
+      const veri = JSON.parse(ham) as { sol?: unknown; sag?: unknown; ust?: unknown; genislik?: unknown; yukseklik?: unknown; kucuk?: unknown };
+      const out: PanelKonum = {};
       if (typeof veri.sol === 'number' && Number.isFinite(veri.sol)) out.sol = veri.sol;
+      if (typeof veri.sag === 'number' && Number.isFinite(veri.sag)) out.sag = veri.sag;
       if (typeof veri.ust === 'number' && Number.isFinite(veri.ust)) out.ust = veri.ust;
       if (typeof veri.genislik === 'number' && Number.isFinite(veri.genislik)) out.genislik = veri.genislik;
       if (typeof veri.yukseklik === 'number' && Number.isFinite(veri.yukseklik)) out.yukseklik = veri.yukseklik;
@@ -650,28 +658,21 @@ if (mevzuatKok) {
     }
   }
 
-  function panelKonumYaz() {
-    if (!ustKutu || !yuzen) return;
-    const prev = panelKonumOku() ?? {};
-    const sol = ustKutu.style.left ? Number.parseFloat(ustKutu.style.left) : prev.sol;
-    const ust = ustKutu.style.top ? Number.parseFloat(ustKutu.style.top) : prev.ust;
-    const kucuk = ustKutu.classList.contains('mev-ust-kutu--kucuk');
-    const genislik = ustKutu.style.width ? Math.round(Number.parseFloat(ustKutu.style.width)) : prev.genislik;
-    const yukseklik = !kucuk && ustKutu.style.height ? Math.round(Number.parseFloat(ustKutu.style.height)) : prev.yukseklik;
+  // Yalnız kullanıcının yaptığı değişiklik yazılır: taşıma, boyutlandırma, küçültme.
+  function panelKonumYaz(degisen: PanelKonum) {
     try {
-      localStorage.setItem(
-        PANEL_KONUM_KEY,
-        JSON.stringify({
-          ...(typeof sol === 'number' && Number.isFinite(sol) ? { sol: Math.round(sol) } : {}),
-          ...(typeof ust === 'number' && Number.isFinite(ust) ? { ust: Math.round(ust) } : {}),
-          ...(typeof genislik === 'number' && Number.isFinite(genislik) ? { genislik } : {}),
-          ...(typeof yukseklik === 'number' && Number.isFinite(yukseklik) ? { yukseklik } : {}),
-          kucuk,
-        }),
-      );
+      localStorage.setItem(PANEL_KONUM_KEY, JSON.stringify({ ...panelKonumOku(), ...degisen }));
     } catch {
       /* depolama kapalı */
     }
+  }
+
+  function panelTasindi() {
+    if (!surukleme || !ustKutu) return;
+    surukleme = null;
+    const r = ustKutu.getBoundingClientRect();
+    const sag = Math.round(window.innerWidth - r.right);
+    panelKonumYaz({ sol: Math.round(r.left), sag: sag < r.left ? sag : undefined, ust: Math.round(r.top) });
   }
 
   yuzenTutamac?.addEventListener('pointerdown', (e) => {
@@ -692,31 +693,14 @@ if (mevzuatKok) {
     ustKutu.style.left = `${Math.round(sol)}px`;
     ustKutu.style.top = `${Math.round(ust)}px`;
   });
-  window.addEventListener('pointerup', () => {
-    if (surukleme) panelKonumYaz();
-    surukleme = null;
-  });
-  window.addEventListener('pointercancel', () => {
-    if (surukleme) panelKonumYaz();
-    surukleme = null;
-  });
+  window.addEventListener('pointerup', panelTasindi);
+  window.addEventListener('pointercancel', panelTasindi);
 
   yuzenKucultBtn?.addEventListener('click', () => {
     if (!ustKutu || !yuzen) return;
-    const kucuk = ustKutu.classList.toggle('mev-ust-kutu--kucuk');
-    yuzenKucultBtn.textContent = kucuk ? '+' : '−';
-    yuzenKucultBtn.setAttribute('aria-expanded', String(!kucuk));
-    yuzenKucultBtn.setAttribute('aria-label', kucuk ? 'Paneli büyüt' : 'Paneli küçült');
-    yuzenKucultBtn.title = kucuk ? 'Paneli büyüt' : 'Paneli küçült';
-    if (kucuk) {
-      ustKutu.style.height = '';
-    } else {
-      const prev = panelKonumOku();
-      if (typeof prev?.yukseklik === 'number') {
-        ustKutu.style.height = `${Math.min(Math.max(84, prev.yukseklik), Math.max(84, window.innerHeight - 16))}px`;
-      }
-    }
-    panelKonumYaz();
+    panelKonumYaz({ kucuk: !ustKutu.classList.contains('mev-ust-kutu--kucuk') });
+    panelYerlestir();
+    yuzmeyiGuncelle();
   });
 
   if (ustKutu && typeof ResizeObserver !== 'undefined') {
@@ -725,7 +709,16 @@ if (mevzuatKok) {
       if (!yuzen || ustKutu.classList.contains('mev-ust-kutu--kucuk')) return;
       if (!ustKutu.style.width && !ustKutu.style.height) return;
       window.clearTimeout(boyutTimer);
-      boyutTimer = window.setTimeout(panelKonumYaz, 150);
+      boyutTimer = window.setTimeout(() => {
+        if (!yuzen || ustKutu.classList.contains('mev-ust-kutu--kucuk')) return;
+        const en = ustKutu.offsetWidth;
+        const boy = ustKutu.offsetHeight;
+        // Pencereye sığdırma kullanıcı değişikliği değildir.
+        if (Math.abs(en - uygulananEn) < 2 && Math.abs(boy - uygulananBoy) < 2) return;
+        uygulananEn = en;
+        uygulananBoy = boy;
+        panelKonumYaz({ genislik: en, yukseklik: boy });
+      }, 150);
     });
     ro.observe(ustKutu);
   }
@@ -747,10 +740,7 @@ if (mevzuatKok) {
   window.addEventListener('resize', () => {
     if (!yuzen) ustKutuOlc();
     yuzmeyiGuncelle();
-    if (yuzen) {
-      suruklemeSinirla();
-      panelKonumYaz();
-    }
+    panelYerlestir();
   });
   if (ustKutu && 'ResizeObserver' in window) {
     new ResizeObserver(() => {
