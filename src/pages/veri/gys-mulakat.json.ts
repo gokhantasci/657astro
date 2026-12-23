@@ -1,4 +1,4 @@
-import { testSorular } from '../../lib/mulakat';
+import { tekilTestSorulari } from '../../lib/mulakat';
 import celdiriciler from '../../data/mulakat-celdiriciler.json';
 import { soruUnvanlari } from '../../lib/mulakat-unvanlari';
 
@@ -7,7 +7,7 @@ export const prerender = true;
 const celdiriciHaritasi = celdiriciler as Record<string, string[]>;
 
 export function GET() {
-  const veri = testSorular.map((s) => {
+  const veri = tekilTestSorulari.map((s) => {
     const y = celdiriciHaritasi[s.slug];
     return {
       id: s.slug,

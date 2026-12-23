@@ -28,6 +28,11 @@ const testDisiSluglar = new Set((sorunluRaw as { slug: string }[]).map((x) => x.
 /** İçerik doğrulaması tamamlanmamış kayıtlar GYS testine girmez; ana sitede düzeltme izlenebilirliği korunur. */
 export const testSorular = sorular.filter((s) => !testDisiSluglar.has(s.slug));
 
+const soruMetni = (s: Soru) => s.soru.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+/** Aynı soru birden çok adreste yayımlanmış olabilir. Test ve kitapçıkta bir kez sorulur: önce mülakat kaydı, sonra cevabı daha açıklayıcı olan seçilir. */
+export const tekilTestSorulari = [...Map.groupBy(testSorular, soruMetni).values()].map((grup) =>
+  grup.reduce((a, b) => (Number(b.mulakat) - Number(a.mulakat) || b.cevap.length - a.cevap.length) > 0 ? b : a));
+
 export const SAYFA_BOYU = 100;
 export const sayfaSayisi = Math.ceil(sorular.length / SAYFA_BOYU);
 export const sayfa = (n: number) => sorular.slice((n - 1) * SAYFA_BOYU, n * SAYFA_BOYU);

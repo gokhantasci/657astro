@@ -78,6 +78,10 @@ export interface GysAgacDugum {
   genelKonu?: boolean;
   ekKodu?: string;
   ilanSurumu?: string;
+  /** Kurum kılavuzundaki mevzuat kesim tarihi; yalnız etikettir, soru seçimini değiştirmez. */
+  mevzuatKesimi?: string;
+  /** Yalnız belirli kısımları sınav kapsamında olan mevzuatın madde aralıkları (mevzuat kodu → aralıklar). */
+  maddeAraliklari?: Record<string, [ilk: number, son: number][]>;
   resmiEk2Url?: string;
   kapsamKaynakUrl?: string;
   profilSayfasi?: boolean;

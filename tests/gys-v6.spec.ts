@@ -1037,7 +1037,7 @@ test.describe('GYS V6 · çalışma ekranı', () => {
   test('portal GYS’ye bağlanır, tekil mülakat sorusu ve arşiv güncel veriyi gösterir', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/');
-    const platform = page.getByRole('contentinfo').getByRole('link', { name: 'GYS Sınav Platformu', exact: true });
+    const platform = page.getByRole('contentinfo').getByRole('link', { name: 'GYS', exact: true });
     await expect(platform).toBeVisible();
     await expect(platform).toHaveAttribute('href', 'https://gys.657.com.tr/');
 

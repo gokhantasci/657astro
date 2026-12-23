@@ -1,4 +1,5 @@
 ---
+import ilanlarMevzuat from '../data/gys-ilanlar-mevzuat.json';
 import GysIcerik from './GysIcerik.astro';
 import GysKategoriAraclari from './GysKategoriAraclari.astro';
 import GysKategoriIstatistik from './GysKategoriIstatistik.astro';
@@ -62,6 +63,16 @@ const mevzuatKapsami = d.mevzuatKapsami
   : secimler.length && secimler.every((konu) => konu.mevzuatKapsami)
     ? secimler.flatMap((konu) => konu.mevzuatKapsami ?? [])
     : undefined;
+// Bir mevzuatın kısmî kapsamı, onu içeren bütün alt konular aynı biçimde sınırlıysa üst kategoride de uygulanır.
+const yapraklar: typeof d[] = [];
+(function topla(x: typeof d) { x.cocuklar?.length ? x.cocuklar.forEach(topla) : yapraklar.push(x); })(d);
+const maddeAraliklari = Object.fromEntries(ilanlarMevzuat.mevzuatlar.flatMap((m) => {
+  const ilgili = yapraklar.filter((y) => y.bolumler?.some((b) => m.bolumler.includes(b)));
+  if (!ilgili.length || !ilgili.every((y) => y.maddeAraliklari?.[m.kod])) return [];
+  return [[m.kod, ilgili.flatMap((y) => y.maddeAraliklari![m.kod])]];
+}));
+const kesim = sinav.ilanSurumu ?? sinav.mevzuatKesimi;
+const surumEtiketi = kesim && `${kesim.split('-').reverse().join('.')} ${sinav.ilanSurumu ? 'PGM sürümü' : 'mevzuat kesimi'}`;
 const konular = secimler.length === 0 ? gysKonular.filter((k) => k.bolumler.some((b) => bolumler.has(b))) : [];
 const sinavYoluKoku = sinavYolu(sinav.id);
 const path = sinavYolu([sinav, ...kategoriler].map((x) => x.id).join('/'));
@@ -146,7 +157,7 @@ const jsonLd = anaSayfa ? [
         {anaSayfa
           ? `Gerçek sınav ${sinavMetaParcalari.join(', ')}.`
           : d.soruKotasi !== undefined && `Sınavda bu kategoriden ${d.soruKotasi.toLocaleString('tr-TR')} soru sorulur.`}
-        {' '}{sorular.length > 0 ? `Havuzda ${sorular.length.toLocaleString('tr-TR')} soru var.` : 'Bu sınava henüz soru eklenmedi.'}
+        {' '}{sorular.length > 0 ? `Havuzda ${sorular.length.toLocaleString('tr-TR')} soru var.` : anaSayfa ? 'Bu sınava henüz soru eklenmedi.' : 'Bu konuya henüz soru eklenmedi.'}
       </p>
     </div>
     {sorular.length > 0 && (
@@ -223,6 +234,8 @@ const jsonLd = anaSayfa ? [
     genelKonu={Boolean((d as { genelKonu?: boolean }).genelKonu)}
     sorular={sorular}
     mevzuatKapsami={mevzuatKapsami}
+    maddeAraliklari={maddeAraliklari}
+    surumEtiketi={surumEtiketi}
     sinavSoruSayisi={anaSayfa ? sinav.sinavSoruSayisi : d.soruKotasi}
     sinavSureDk={anaSayfa ? sinav.sinavSureDk : undefined}
     denemeDugumu={anaSayfa ? sinav : undefined}

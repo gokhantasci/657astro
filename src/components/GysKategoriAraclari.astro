@@ -18,6 +18,10 @@ interface Props {
   genelKonu?: boolean;
   sorular: GysSoru[];
   mevzuatKapsami?: GysMevzuatKapsami[];
+  /** Yalnız bazı kısımları kapsamda olan mevzuatın madde aralıkları. */
+  maddeAraliklari?: Record<string, [number, number][]>;
+  /** Sınavın mevzuat tarihi (ör. 20.08.2025 PGM sürümü); bilinmiyorsa yazılmaz. */
+  surumEtiketi?: string;
   /** Resmî sınav süresi ve soru sayısı (sınav düğümünde); kitapçık kapağında kullanılır. */
   sinavSoruSayisi?: number;
   sinavSureDk?: number;
@@ -26,7 +30,7 @@ interface Props {
   kapak?: { soruKotasi?: number; toplamSoru?: number; tamPuan?: number; testUrl?: string };
 }
 
-const { dugumId, ad, yol = ad, bolumler, genelKonu = false, sorular, mevzuatKapsami, sinavSoruSayisi, sinavSureDk, denemeDugumu, kapak } = Astro.props;
+const { dugumId, ad, yol = ad, bolumler, genelKonu = false, sorular, mevzuatKapsami, maddeAraliklari = {}, surumEtiketi, sinavSoruSayisi, sinavSureDk, denemeDugumu, kapak } = Astro.props;
 const bolSet = new Set(bolumler);
 // Kitapçıkta sorular müfredattaki ders sırasıyla gruplanır.
 const mevcutKanunlar = new Set(sorular.map((s) => s.kanun));
@@ -89,12 +93,13 @@ const baslikId = `araclar-${dugumId}`;
     data-gys-bolumler={JSON.stringify(bolumler)}
     data-gys-soru-kimlikleri={JSON.stringify(sorular.map((s) => s.id))}
     data-gys-mevzuat-kapsami={mevzuatKapsami ? JSON.stringify(mevzuatKapsami) : undefined}
+    data-gys-madde-araliklari={Object.keys(maddeAraliklari).length ? JSON.stringify(maddeAraliklari) : undefined}
     aria-labelledby={baslikId}
   >
     <header class="gys-kaynak-modal__ust">
       <div>
         <h2 id={baslikId}>Kategoriye Özel İndirilebilir Kaynaklar ve PDF Araçları</h2>
-        <p>{yol}, <span class="num">{sorular.length.toLocaleString('tr-TR')}</span> soru, 20.08.2025 PGM sürümü</p>
+        <p>{yol}, <span class="num">{sorular.length.toLocaleString('tr-TR')}</span> soru{surumEtiketi && `, ${surumEtiketi}`}</p>
       </div>
       <button type="button" class="gys-kaynak-modal__kapat" data-gys-kaynak-kapat aria-label="Kapat">×</button>
     </header>
@@ -114,6 +119,7 @@ const baslikId = `araclar-${dugumId}`;
                 ))}
                 <label><input type="radio" name={`deneme-adet-${dugumId}`} value={kitapcikAdedi} checked={varsayilanAdet === kitapcikAdedi} /><span>Tümü (<span class="num">{kitapcikAdedi}</span>)</span></label>
               </div>
+              {kitapcikAdedi < sorular.length && <p class="gys-kaynak-blok__not">Konudaki {sorular.length.toLocaleString('tr-TR')} sorunun {kitapcikAdedi.toLocaleString('tr-TR')} tanesi kitapçığa girer. Çıkmış sınav soruları ve bunların benzerleri kitapçıkta yer almaz.</p>}
               <label>Veya kendi soru sayınızı girin <input type="number" name="kitapcik-adet" min="1" step="1" inputmode="numeric" /></label>
             </fieldset>
             <div class="gys-adet-sor__eylem">

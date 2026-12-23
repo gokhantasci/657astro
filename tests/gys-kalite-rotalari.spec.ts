@@ -37,6 +37,7 @@ const veriler = [
   ['havuz-dizini', 'veri/gys-havuz/[parca].json.ts', '/veri/gys-havuz/kimlik.json'],
   ['mulakat-verisi', 'veri/gys-mulakat.json.ts', '/veri/gys-mulakat.json'],
   ['servis-kayitlari', 'veri/gys-servis-kayitlari.json.ts', '/veri/gys-servis-kayitlari.json'],
+  ['secim-adlari', 'veri/gys-secim-adlari.json.ts', '/veri/gys-secim-adlari.json'],
   ['tam-havuz', 'veri/gys-soru-havuzu.json.ts', '/veri/gys-soru-havuzu.json'],
 ];
 

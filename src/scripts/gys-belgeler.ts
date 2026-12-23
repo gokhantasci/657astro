@@ -93,6 +93,7 @@ export function kategoriAraclariniBagla() {
     const aktifYol = kutu.dataset.gysYol || aktifAd;
     const aktifId = kutu.dataset.gysDugumId || 'tumu';
     const soruKimlikleri = new Set<string>(JSON.parse(kutu.dataset.gysSoruKimlikleri || '[]'));
+    const kismiAraliklar: NonNullable<GysAgacDugum['maddeAraliklari']> = JSON.parse(kutu.dataset.gysMaddeAraliklari || '{}');
     const mevzuatKapsami: GysMevzuatKapsami[] | undefined = kutu.dataset.gysMevzuatKapsami
       ? JSON.parse(kutu.dataset.gysMevzuatKapsami)
       : undefined;
@@ -312,7 +313,7 @@ export function kategoriAraclariniBagla() {
       for (const kod of kodlar) {
         const taban = liste.find((x) => x.kod === kod);
         const tam = tamHarita.get(kod);
-        const araliklar = mevzuatKapsami?.find((k) => k.kod === kod)?.maddeAraliklari;
+        const araliklar = mevzuatKapsami?.find((k) => k.kod === kod)?.maddeAraliklari ?? kismiAraliklar[kod];
         // Başlık satırları kapsam süzmesinden önce doğru maddeye taşınır.
         const duzenliMaddeler = tam?.maddeler ? maddeBasliklariniDuzelt(tam.maddeler) : undefined;
         const maddeler = araliklar

@@ -87,16 +87,19 @@ test.describe('Çıkmış sınav soruları (ÖDSGM)', () => {
   });
 
   test('boş kota yaprakları eksik kapsam olarak raporlanır ve baraja girmez', () => {
-    const bos: string[] = [];
-    function gez(d: GysAgacDugum) {
-      if (!d.cocuklar?.length && d.soruKotasi && dugumSorulari(d, tumSorular).length === 0) bos.push(d.id);
-      d.cocuklar?.forEach(gez);
-    }
-    gez(agac.kok as GysAgacDugum);
-    const unvanlar = (agac.kok as GysAgacDugum).cocuklar!.flatMap((k) => k.cocuklar!.flatMap((d) => d.cocuklar!));
+    // Sınav, ağacın farklı derinliklerinde olabilir (Adalet dışındaki kurumlar); resmî soru sayısı olan düğüm sınavdır.
+    const unvanlar: GysAgacDugum[] = [];
+    (function sinavTopla(d: GysAgacDugum) { if (d.sinavSoruSayisi) unvanlar.push(d); else d.cocuklar?.forEach(sinavTopla); })(agac.kok as GysAgacDugum);
     const planlar = unvanlar.map((d) => resmiDenemePlani(d, tumSorular));
-    const acik = planlar.flatMap((p) => p.tabakalar.filter((d) => !d.uygun).map((d) => d.id));
-    expect(acik).toEqual(expect.arrayContaining(bos));
+    const acik = new Set(planlar.flatMap((p) => p.tabakalar.filter((d) => !d.uygun).map((d) => d.id)));
+    // Boş yaprak ya kendisi ya da kotayı taşıyan üst başlığı üzerinden raporlanır.
+    const raporsuz: string[] = [];
+    function gez(d: GysAgacDugum, ustler: string[]) {
+      if (!d.cocuklar?.length && d.soruKotasi && !dugumSorulari(d, tumSorular).length && ![...ustler, d.id].some((id) => acik.has(id))) raporsuz.push(d.id);
+      d.cocuklar?.forEach((c) => gez(c, [...ustler, d.id]));
+    }
+    unvanlar.forEach((d, i) => { if (planlar[i].tabakalar.length) gez(d, []); });
+    expect(raporsuz).toEqual([]);
     expect(planlar.every((p) => !p.tam || (p.sorular.length === p.resmiAdet && p.tabakalar.every((t) => t.secilen === t.kota)))).toBe(true);
     expect(planlar.every((p) => new Set(p.sorular.map((q) => q.id)).size === p.sorular.length && p.sorular.every(resmiDenemeyeUygun))).toBe(true);
     expect(planlar.some((p) => p.resmiAdet === 60 && !p.tam)).toBe(true);

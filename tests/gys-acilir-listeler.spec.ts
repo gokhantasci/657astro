@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import celdirici from '../src/data/mulakat-celdiriciler.json' with { type: 'json' };
+import { tekilTestSorulari, testSorular } from '../src/lib/mulakat';
 
 test('sınav listesi arama ile süzülür, silinince eski hâline döner', async ({ page }) => {
   await page.goto('/gys-app/sinavlar/');
@@ -31,4 +33,11 @@ test('soru bankasında arama en üstte, ders bağlantısı kendi grubunu açar',
   await expect(page.locator('[data-gys-sinav-ozet]')).toHaveText(/^Havuzda [\d.]+ soru var\.$/);
   const html = await (await page.request.get('/gys-app/')).text();
   expect(html).toContain(await page.locator('[data-gys-sinav-ozet]').innerText());
+});
+
+test('mülakat testinde aynı soru metni bir kez sorulur ve her sorunun çeldiricisi vardır', () => {
+  const metin = (s: { soru: string }) => s.soru.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  expect(new Set(tekilTestSorulari.map(metin)).size).toBe(tekilTestSorulari.length);
+  expect(new Set(testSorular.map(metin)).size).toBe(tekilTestSorulari.length);
+  expect(tekilTestSorulari.filter((s) => ((celdirici as Record<string, string[]>)[s.slug]?.length ?? 0) < 4).map((s) => s.slug)).toEqual([]);
 });

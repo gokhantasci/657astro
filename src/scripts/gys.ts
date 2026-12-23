@@ -9,6 +9,7 @@ import { mulakatKayitlariniAl, mulakatPaneliniBagla } from './gys-mulakat';
 import { haftaSinavAdi, kalanSure, sinavHaftasi, sonHaftalar, tohumluRastgele, type SinavHaftasi } from '../lib/gys-haftalik';
 import { konuHavuzu, tamamlananKonularOku, type GysKonu } from './gys-ux';
 import { aciklamaHtml, gorunenYanlisGerekceleri } from '../lib/gys-aciklama';
+import { dayanakMetni } from '../lib/gys-dayanak';
 import type { KitapcikOnSecimi } from './gys-kitapcik';
 import { normalize } from '../lib/normalize';
 import { gysKanonikProfilMi, gysProfilYolu } from '../lib/gys-profil-yolu.mjs';
@@ -1609,7 +1610,7 @@ async function gysKur(root: HTMLElement) {
   /** Açıklama ve dayanak bloğu (normal çalışmada ve sonuç ekranlarında ortak). */
   function aciklamaIcerik(item: HazirSoru, secilen = '') {
     const s = item.soru;
-    const dayanak = s.madde || s.kaynak.replace(/https?:\/\/\S+/gi, '').trim();
+    const dayanak = dayanakMetni(s);
     const alinti = s.mevzuatAlinti ? `<blockquote class="gys-alinti">${esc(s.mevzuatAlinti)}</blockquote>` : '';
     const gerekceler = gorunenYanlisGerekceleri(item);
     const secilenler = secilen.split(',');

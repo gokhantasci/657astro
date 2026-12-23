@@ -4,6 +4,7 @@ import agacVeri from '../data/gys-agac.json';
 import konularVeri from '../data/gys-konular.json';
 import mufredat from '../data/gys-mufredat.json';
 import { resmiArsivSorulari } from './gys-resmi-arsiv';
+import { dayanakMetni } from './gys-dayanak';
 import { gysProfilYolu } from './gys-profil-yolu.mjs';
 import { eskiUyarlamaHakkiBekliyor, kaynakTaslagiMi } from './gys-kaynak-kabul.mjs';
 
@@ -134,9 +135,7 @@ export const SEVIYE_AD: Record<string, string> = {
 
 /** Sorudaki bağlantıyı değil, okunur kaynak (madde) bilgisini verir. */
 export function soruDayanak(s: GysSoru): string {
-  if (s.madde) return s.madde;
-  const temiz = (s.kaynak || '').replace(/https?:\/\/\S+/gi, '').trim();
-  return temiz || kanunKisa(s.kanun);
+  return dayanakMetni(s) || bolumAd(s.bolum) || kanunKisa(s.kanun);
 }
 
 export function soruMevzuatUrl(s: GysSoru): string {
