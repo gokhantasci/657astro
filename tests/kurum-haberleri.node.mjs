@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { haberTekillikAnahtari } from '../src/lib/haber-kaynagi.ts';
 
 const src = readFileSync(new URL('../src/lib/kurum-haberleri.ts', import.meta.url), 'utf8');
 const haberler = JSON.parse(readFileSync(new URL('../src/data/haberler.json', import.meta.url), 'utf8'));
 
-test('kurum-haberleri tekilleştirmesi yalnız başlık kullanmaz (source+institution+url)', () => {
-  assert.doesNotMatch(src, /:\s*h\.title\s*;/, 'Yalnız h.title ile tekilleştirme Bakanlık ve X·TAA kayıtlarını ezer');
-  assert.match(src, /\$\{h\.source\}\\u0000\$\{h\.institution \?\? ''\}\\u0000\$\{h\.url\}/);
+test('kurum-haberleri tekilleştirmesi ayrı kurumların ve X gönderilerinin aynı başlıklarını ezmez', () => {
+  assert.match(src, /haberTekil/);
+  const k = (source, institution, url) => haberTekillikAnahtari({ source, institution, url, title: 'Personel alımı ilanı' });
+  assert.notEqual(k('Personel', 'Danıştay', '/a'), k('Personel', 'Yargıtay', '/b'));
+  assert.notEqual(k('X · TAA', 'TAA', 'https://x.com/a/status/1'), k('X · TAA', 'TAA', 'https://x.com/a/status/2'));
+  assert.equal(k('Bakanlık', undefined, '/a'), k('Basın', undefined, '/b'));
 });
 
 test('Bakanlık haberleri ve 2026-12-20 tarihli X·TAA kaydı tekilleştirmede korunur', () => {

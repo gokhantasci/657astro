@@ -111,7 +111,10 @@ self.addEventListener('fetch', (event) => {
         }
       }
       return res;
-    }, () => caches.match(req).then((cached) => cached || caches.match('/')))
+    }, () => caches.match(req).then((cached) => cached
+      // Ana sayfa yalnız sayfa açılışının yedeğidir. Engellenen bir betiğe HTML
+      // verilince tarayıcı onu çalıştırmaya kalkıp "Unexpected token '<'" veriyordu.
+      || (req.mode === 'navigate' ? caches.match('/') : Response.error())))
   );
 });
 

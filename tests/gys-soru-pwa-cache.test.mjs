@@ -38,10 +38,10 @@ function baslat(origin) {
   return {
     ag: (response) => { ag = response; },
     depolamayiBoz: () => { depolamaHatali = true; },
-    gezin(yol) {
+    gezin(yol, mode = 'navigate') {
       let sonuc;
       olaylar.get('fetch')({
-        request: { url: origin + yol, method: 'GET', mode: 'navigate' },
+        request: { url: origin + yol, method: 'GET', mode },
         respondWith: (promise) => { sonuc = promise; },
       });
       assert.ok(sonuc);
@@ -80,4 +80,11 @@ test('Önbellek açılamasa da ağdan gelen 404 kullanıcıya iletilir', async (
   sw.depolamayiBoz();
   sw.ag(new Response('Bulunamadı', { status: 404 }));
   assert.equal((await sw.gezin(soru)).status, 404);
+});
+
+test('Engellenen betiğe ana sayfa HTML\'i verilmez, sayfa açılışına verilir', async () => {
+  const sw = baslat('https://657.com.tr');
+  sw.ag(Error('engellendi'));
+  assert.equal((await sw.gezin('/cdn-cgi/zaraz/s.js', 'no-cors')).type, 'error');
+  assert.equal(await (await sw.gezin('/hic-acilmamis/')).text(), 'Ana sayfa');
 });
