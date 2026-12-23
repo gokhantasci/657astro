@@ -82,7 +82,8 @@ const jsonLd = [
   <div class="arac">
     <MaasMenu path="/enflasyon-farki-hesaplama-robotu/" />
    <section class="panel" aria-labelledby="aylar-title" data-solid>
-    <div class="panel__head"><h2 id="aylar-title">Aylık enflasyon (TÜFE)</h2><button class="btn btn--quiet btn--kucuk" type="button" data-e-sifirla>Tahminleri sıfırla</button></div>
+    <div class="panel__head"><h2 id="aylar-title">Aylık enflasyon (TÜFE)</h2><div class="ay-eylem"><div class="ay-kip" role="group" aria-label="Tahmin girişi"><button type="button" aria-pressed="true" data-e-kip="oran">Oran gir</button><button type="button" aria-pressed="false" data-e-kip="endeks">Endeks gir</button></div><button class="btn btn--quiet btn--kucuk" type="button" data-e-sifirla>Tahminleri sıfırla</button></div></div>
+    <p class="ay-ipucu" data-e-kip-not hidden>TÜİK’in açıkladığı TÜFE endeksini girin; aylık oran buradan hesaplanır. Oranlar iki haneye yuvarlandığı için endeksle hesap daha kesindir. Bu dönem enflasyon farkı <strong class="num">{ondalik(e.baz_endeks.deger*(1+e.toplu_sozlesme.zam/100))}</strong> endeksinin üstünde oluşur.</p>
     <dl class="olgular">
      <div><dt>Baz endeks, {ayAdi(e.baz_endeks)}</dt><dd class="num">{ondalik(e.baz_endeks.deger)}</dd></div>
      <div><dt>{e.toplu_sozlesme.ad}, {ayAdi(e.toplu_sozlesme)} zammı</dt><dd class="num">{yuzde(e.toplu_sozlesme.zam)}</dd></div>
@@ -93,11 +94,12 @@ const jsonLd = [
       <div class:list={['ay-alan', { 'ay-alan--resmi': a.endeks }]}>
        <label for={`ay-${i}`}>{ayAdi(a)}</label>
        <div class="ay-alan__kutu">
-        <span aria-hidden="true">%</span>
+        <span aria-hidden="true" data-e-birim>%</span>
         <input id={`ay-${i}`} type="text" inputmode="decimal" autocomplete="off" value={a.endeks ? ondalik(a.degisim!) : aylikBeklenti(a.yil,a.ay)===undefined?'':ondalik(aylikBeklenti(a.yil,a.ay)!)} placeholder="0,00"
          readonly={Boolean(a.endeks)} aria-describedby={`ay-${i}-not`} data-e-ay={i}/>
        </div>
-       <small id={`ay-${i}-not`}>{a.endeks ? <>{a.endeksHesaplandi?'Resmî oran; oranla hesaplanan yaklaşık endeks':'Resmî, endeks'} <span class="num">{ondalik(a.endeks)}</span></> : <>Tahmin, endeks <span class="num" data-e-endeks={i}>{ondalik(r.aylikEndeksler[i])}</span></>}</small>
+       <small id={`ay-${i}-not`} data-e-oran-not>{a.endeks ? <>{a.endeksHesaplandi?'Resmî oran; oranla hesaplanan yaklaşık endeks':'Resmî, endeks'} <span class="num">{ondalik(a.endeks)}</span></> : <>Tahmin, endeks <span class="num" data-e-endeks={i}>{ondalik(r.aylikEndeksler[i])}</span></>}</small>
+       <small id={`ay-${i}-oran`} data-e-endeks-not hidden>{a.endeks ? 'Resmî' : 'Tahmin'}, aylık <span class="num" data-e-oran={i}></span></small>
       </div>
      ))}
     </div>
@@ -232,6 +234,14 @@ const jsonLd = [
 <script>import '../../scripts/enflasyon';</script>
 
 <style>
+  .ay-eylem { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .ay-kip { display:inline-flex; border:1px solid var(--color-rule); border-radius:8px; overflow:hidden; }
+  .ay-kip button { min-height:36px; padding:0 12px; border:0; background:transparent; color:var(--color-ink-2); font:600 13px/1 var(--font-body,inherit); cursor:pointer; }
+  .ay-kip button + button { border-left:1px solid var(--color-rule); }
+  .ay-kip button[aria-pressed=true] { background:var(--color-accent-text); color:var(--color-paper); }
+  .ay-kip button:focus-visible { outline:2px solid var(--color-accent-text); outline-offset:-3px; }
+  .ay-ipucu { margin:0; padding:12px var(--space-lg) 0; font-size:13.5px; line-height:1.55; color:var(--color-ink-2); }
+  @media(max-width:600px){ .ay-kip button { min-height:44px; } }
   .arac .olgular > div { grid-template-rows:1fr auto; }
   .arac .sonuc__satirlar > div { align-items:center; }
   @media(min-width:1100px){
