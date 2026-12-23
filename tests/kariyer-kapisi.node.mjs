@@ -98,16 +98,24 @@ test('dış kanallı, binlik ayraçlı ilan doğru sayı, kurum ve başvuru adre
   assert.equal(yil.title, 'Sağlık Bakanlığı sözleşmeli personel alım ilanı yayımlandı');
 });
 
-test('kaynaktaki HTML, Markdown bağlantısı ve yabancı başvuru adresi yayımlanmaz', () => {
+test('kaynaktaki HTML, bağlantı ve yabancı başvuru adresi sitenin Markdown işleyicisinden bağlantı olarak çıkmaz', async () => {
+  const { createMarkdownProcessor: remark } = await import('@astrojs/markdown-remark');
+  const isleyiciler = [await remark({})];
+  const { satteri } = await import('@astrojs/markdown-satteri');
+  isleyiciler.push(await satteri().createRenderer({}));
+  const kotu = '[tıkla](https://kotu.example) https://kotu.example www.kotu.example a@kotu.example <img src=x onerror=alert(1)>';
   const detay = {
-    kurumAdi: 'Kurum <img src=x onerror=alert(1)>', birimAdi: '', ilanTuru: '<script>a</script>[t](https://kotu.example)', kontenjan: 3, ilanBaslik: '3 sözleşmeli personel',
-    ilanMetni: 'Bu ilan metni yeterince uzun bir giriş cümlesidir &lt;script&gt;alert(1)&lt;/script&gt; [tıkla](https://kotu.example)',
-    eDevletServisURL: 'https://turkiye.gov.tr.kotu.example/', basvuruLinki: 'https://kotu.example/', basTarih: '2026-12-22', bitTarih: '2026-12-28',
+    kurumAdi: 'Kurum ' + kotu, birimAdi: 'Birim ' + kotu, ilanTuru: '<script>a</script>' + kotu, kontenjan: 3, ilanBaslik: '3 sözleşmeli personel',
+    ilanMetni: 'Bu ilan metni yeterince uzun bir giriş cümlesidir &lt;script&gt;alert(1)&lt;/script&gt; ' + kotu, basTarih: '2026-12-22', bitTarih: '2026-12-28',
   };
-  for (const ilanTipi of [1, 2]) {
-    const govde = ilanHaberiOlustur({ guid: 'abc', ilanTipi }, detay, [], '2026-12-24').markdown.split('\n---\n')[1];
-    assert.doesNotMatch(govde, /<(script|img)/i);
-    assert.doesNotMatch(govde, /(?<!\\)\]\(https?:\/\/(?!([a-z]+\.)?kariyerkapisi\.gov\.tr)/);
-    assert.match(govde, /https:\/\/kariyerkapisi\.gov\.tr\//);
+  const adresler = ['https://turkiye.gov.tr.kotu.example/', 'https://x.gov.tr/)[t](https://kotu.example', 'javascript:alert(1)', 'https://gov.tr@kotu.example/'];
+  for (const ilanTipi of [1, 2]) for (const adres of adresler) {
+    const { markdown } = ilanHaberiOlustur({ guid: 'a)[t](https://kotu.example', ilanTipi }, { ...detay, eDevletServisURL: adres, basvuruLinki: adres }, [], '2026-12-24');
+    for (const isleyici of isleyiciler) {
+      const { code } = await isleyici.render(markdown.split('\n---\n').slice(1).join('\n---\n'));
+      const dis = [...code.matchAll(/(?:href|src)="([^"]*)"/g)].map(m => m[1]).filter(u => !/^(\/|#)/.test(u) && !/(^|\.)gov\.tr$/.test(new URL(u).hostname));
+      assert.deepEqual(dis, []);
+      assert.doesNotMatch(code, /<(script|img)/i);
+    }
   }
 });

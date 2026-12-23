@@ -150,14 +150,16 @@ function escapeYaml(s) {
 export function mdMetin(s) {
   return String(s || '').replace(/\s+/g, ' ').trim()
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/[\\`*_[\]|~]/g, '\\$&').replace(/:\/\//g, '&#58;//').replace(/www\./gi, m => m.slice(0, 3) + '&#46;');
+    .replace(/[\\`*_[\]|~]/g, '\\$&').replace(/:(?=\/\/)|www(?=\.)|@/gi, '$&\u2060'); // görünmez birleştirici: adres kendiliğinden bağlantıya dönmez
 }
 const mdHucre = mdMetin;
 
+const mdUrl = u => u.replace(/[()[\]<>\\*_`|'"]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+const ilanUrl = guid => mdUrl(`${KK_SITE_BASE}/IlanDetay?i=${encodeURIComponent(guid)}`);
 const alanda = (url, ...alanlar) => {
   if (!url) return '';
   const u = new URL(url);
-  return u.protocol === 'https:' && alanlar.some(a => u.hostname === a || u.hostname.endsWith('.' + a)) ? u.href : '';
+  return u.protocol === 'https:' && alanlar.some(a => u.hostname === a || u.hostname.endsWith('.' + a)) ? mdUrl(u.href) : '';
 };
 
 function kpssOzetiCikar(metin) {
@@ -297,9 +299,9 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
   const dis = u => alanda(guvenliUrl(u), 'gov.tr', 'edu.tr', 'tsk.tr', 'bel.tr', 'pol.tr');
   const eDevlet = alanda(guvenliUrl(detay?.eDevletServisURL), 'turkiye.gov.tr', 'kariyerkapisi.gov.tr');
   const basvuruUrl = icBasvuru
-    ? ilk(eDevlet, guid ? `${KK_SITE_BASE}/IlanDetay?i=${encodeURIComponent(guid)}` : '', `${KK_SITE_BASE}/isealim`)
+    ? ilk(eDevlet, guid ? ilanUrl(guid) : '', `${KK_SITE_BASE}/isealim`)
     : ilk(dis(detay?.basvuruLinki), dis(ozet?.basvuruLinki), eDevlet, `${KK_SITE_BASE}/isealim`);
-  const kaynakUrl = (icBasvuru && guid) ? `${KK_SITE_BASE}/IlanDetay?i=${encodeURIComponent(guid)}` : basvuruUrl;
+  const kaynakUrl = (icBasvuru && guid) ? ilanUrl(guid) : basvuruUrl;
   const kanal = icBasvuru ? 'Kariyer Kapısı' : kanalAdi(basvuruUrl);
 
   // ÖSYM merkezî yerleştirmesine katılan her kurum ayrı duyuru açar; kadro bilgisi taşımayan bu kayıtlar ayrı haber olmaz.
