@@ -120,6 +120,8 @@ if(panel){
    if(yenileBtn){yenileBtn.disabled=false;yenileBtn.textContent='Yenile';yenileBtn.removeAttribute('aria-busy');}
   }
  }
- yenileBtn?.addEventListener('click',()=>void yenile(true));void yenile(false);
- setInterval(()=>{if(!document.hidden)void yenile();},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void yenile();});
+ yenileBtn?.addEventListener('click',()=>void yenile(true));
+ // Akış dosyası büyük; sayfadaki liste zaten derlemeyle gelir, tam akış panele yaklaşılınca indirilir.
+ let yakin=false;const goz=new IntersectionObserver(k=>{if(k.some(x=>x.isIntersecting)){goz.disconnect();yakin=true;void yenile(false);}},{rootMargin:'600px'});goz.observe(panel);
+ setInterval(()=>{if(yakin&&!document.hidden)void yenile();},300000);document.addEventListener('visibilitychange',()=>{if(yakin&&!document.hidden)void yenile();});
 }

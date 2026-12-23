@@ -43,7 +43,7 @@ h1,h2,h3{font-style:normal;line-height:1.2;overflow-wrap:anywhere;}
 .sayac__kapat{color:var(--color-muted);}
 .sayac__kapat:hover{color:var(--color-ink);background:color-mix(in srgb,var(--color-accent) 10%,transparent);}
 @media(max-width:900px){.bar__nav{display:none;}.bar__inner{gap:12px;}.bar__bayrak{height:24px;max-height:24px;}}
-@media(max-width:600px){.sayac__nokta{display:none;}.sayac__metin{font-size:12.5px;text-align:center;}.bar__bayrak{display:none;}}
+@media(max-width:600px){.sayac__ic{min-height:78px;}.sayac__nokta{display:none;}.sayac__metin{font-size:12.5px;text-align:center;}.bar__bayrak{display:none;}}
 .btn{min-height:44px;font-size:.9375rem;box-shadow:none;border-color:transparent;}
 .btn--quiet{border-color:var(--color-rule);background:var(--color-paper-2);color:var(--color-ink);box-shadow:none;}
 .btn:focus-visible{outline-color:var(--color-focus);}

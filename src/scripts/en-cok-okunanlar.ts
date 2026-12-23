@@ -41,5 +41,7 @@ if(root){
  }
  buttons.forEach(b=>b.addEventListener('click',()=>{void yukle(b.dataset.donem!);}));
  tekrar.addEventListener('click',()=>{void yukle(secim);});
- void yukle(secim);
+ // Katalog büyük; yalnızca bölüme yaklaşılınca indirilir.
+ const goz=new IntersectionObserver(k=>{if(k.some(x=>x.isIntersecting)){goz.disconnect();if(!sira)void yukle(secim);}},{rootMargin:'600px'});
+ goz.observe(root);
 }
