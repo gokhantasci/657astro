@@ -10,6 +10,15 @@ etiketler: ["HSK", "müstemir yetki", "kapanan mahkemeler", "açılan mahkemeler
 kaynak: "https://www.hsk.gov.tr/Eklentiler/231220261735adli-yargi-1-2-ve-3bolge-kararipdf.pdf"
 gorsel: "./gorseller/hsk-23-aralik-2026-mustemir-yetki-acilan-kapanan-mahkemeler.webp"
 gorselAlt: "HSK’nın 23 Aralık 2026 kararı. 9 mahkeme açılıyor, 35 mahkeme kapanıyor, listede 1.185 hâkim var"
+sorular:
+  - soru: "2027’de hangi mahkemeler kapanıyor?"
+    cevap: "HSK’nın 23 Aralık 2026 tarihli kararıyla 35 mahkeme ve hâkimliğin faaliyeti 1 Ocak 2027’de duruyor. İllere göre liste bu haberdeki tabloda yer alıyor."
+  - soru: "2027’de hangi yeni mahkemeler açılıyor?"
+    cevap: "1 Ocak 2027’de Ankara Batı, Çanakkale, Çorum, İstanbul Anadolu, Kemalpaşa ve Trabzon adliyelerinde toplam 9 mahkeme ve hâkimlik faaliyete geçiyor."
+  - soru: "Kapanan mahkemedeki dosyam hangi mahkemeye gidecek?"
+    cevap: "Dosyalar, kararda gösterilen mahkemelere devrediliyor veya aralarında dağıtılıyor. Kapanan her mahkemenin karşısındaki mahkeme bu haberdeki tabloda yazıyor."
+  - soru: "HSK 23 Aralık 2026 müstemir yetki kararında kaç hâkim var?"
+    cevap: "Adli yargı 1, 2 ve 3. bölge kararında 1.185 hâkim yer alıyor. Karar 23 Aralık 2026 tarihli ve 2504 sayılı."
 ---
 
 Hâkimler ve Savcılar Kurulu (HSK) Birinci Dairesi, adli yargı **1, 2 ve 3. bölge** hâkimlerinin müstemir yetkilerine ilişkin **23 Aralık 2026 tarihli ve 2504 sayılı** kararını yayımladı. **1 Ocak 2027’de 9 mahkeme ve hâkimlik faaliyete geçiyor, 35’inin faaliyeti duruyor.** Karar listesinde 1.185 hâkim yer alıyor.

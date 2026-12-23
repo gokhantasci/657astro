@@ -9,6 +9,15 @@ etiketler: ["aile ve gençlik fonu", "evlilik kredisi", "iletişim başkanlığ�
 kaynak: "https://x.com/iletisim/status/2135392723721224212"
 gorsel: "./gorseller/aile-ve-genclik-fonu-aralik-2026.jpg"
 gorselAlt: "T.C. İletişim Başkanlığı ve Aile ve Sosyal Hizmetler Bakanlığı: Aile ve Gençlik Fonu ilk iki yıl ödemesiz faizsiz evlilik kredisi 2026 verileri ve yeni kredi tutarları infografiği"
+sorular:
+  - soru: "2027 evlilik kredisi ne kadar?"
+    cevap: "Ocak 2027’den itibaren 18–25 yaş arası için 300.000 TL, 26–29 yaş arası için 250.000 TL. Önceki tutarlar 250.000 TL ve 200.000 TL idi."
+  - soru: "Faizsiz evlilik kredisi başvurusu nereden yapılır?"
+    cevap: "Başvuru ailegenclikfonu.aile.gov.tr adresinden veya e-Devlet Kapısı üzerinden yapılır."
+  - soru: "Evlilik kredisi kaç yıl ödemesiz?"
+    cevap: "Aile ve Gençlik Fonu kredisi ilk iki yıl ödemesiz ve faizsizdir."
+  - soru: "Evlilik kredisinde yaş sınırı kaç?"
+    cevap: "Açıklanan tutarlar 18–25 ve 26–29 yaş grupları için geçerli. 26–29 yaş grubunda kredi tutarı 50.000 TL daha düşük."
 ---
 
 T.C. Cumhurbaşkanlığı **İletişim Başkanlığı**, 22 Aralık 2026 tarihinde **Aile ve Gençlik Fonu** kapsamında sağlanan **ilk iki yıl ödemesiz, faizsiz evlilik kredisi**ne ilişkin güncel verileri ve Ocak ayından itibaren geçerli olacak yeni tutarları paylaştı.

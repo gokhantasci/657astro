@@ -112,7 +112,7 @@ export const KAMU_HESAPLARI: KamuHesapTanim[] = [
     dayanak: '633 sayılı KHK ek m.4 (2025 Doğum Yardımı Yönetmeliği)',
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=633&MevzuatTur=4&MevzuatTertip=5',
     hedefAnahtarlar: ['doğum yardımı hesaplama', 'çocuk yardımı 2026', '5000 tl doğum yardımı'],
-    keywords: 'doğum yardımı hesaplama 2026, ikinci çocuk 1500 tl, üçüncü çocuk 5000 tl',
+    keywords: 'doğum yardımı hesaplama 2027, ikinci çocuk doğum yardımı, üçüncü çocuk 5000 tl',
     grup: 'hak',
   },
   {
@@ -371,11 +371,17 @@ export function hesaplaMaasHaczi(netMaas: number, aileYardimi: number, nafaka: n
 }
 
 /** 7) Doğum Yardımı — 633 KHK ek m.4 (01.01.2025 sonrası) */
-export function hesaplaDogumYardimi(cocukSirasi: number, besYasAltindaAy = 60) {
+/** İkinci çocuğun aylık tutarı, hak edişin ait olduğu aya göre. 12143 sayılı CB Kararı (RG 24.12.2026/33470); sonraki dönem tarihi gelmeden gösterilmez. */
+export const IKINCI_COCUK_AYLIK = [['2025-01', 1500], ['2026-12', 1880], ['2027-01', 2000]] as const;
+const buAy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit' }).format(new Date()).slice(0, 7);
+export function hesaplaDogumYardimi(cocukSirasi: number, besYasAltindaAy = 60, donem = buAy()) {
   if (!Number.isInteger(cocukSirasi) || cocukSirasi < 1 || cocukSirasi > 20) throw new Error('Çocuk sırası 1–20 arasında tam sayı olmalıdır.');
   const ay = Math.max(0, Math.min(60, Math.floor(besYasAltindaAy)));
   if (cocukSirasi === 1) return { tekSeferlik: 5000, aylik: 0, toplamBesYil: 5000, aciklama: '1. çocuk için tek seferlik 5.000 TL' };
-  if (cocukSirasi === 2) return { tekSeferlik: 0, aylik: 1500, toplamBesYil: r2(1500 * ay), aciklama: `2. çocuk için 5 yaşını doldurana kadar aylık 1.500 TL (${ay} ay)` };
+  if (cocukSirasi === 2) {
+    const aylik = IKINCI_COCUK_AYLIK.findLast(([a]) => a <= donem)?.[1] ?? 1500;
+    return { tekSeferlik: 0, aylik, toplamBesYil: r2(aylik * ay), aciklama: `2. çocuk için 5 yaşını doldurana kadar aylık ${aylik.toLocaleString('tr-TR')} TL (${ay} ay, bu ayın tutarıyla)` };
+  }
   return { tekSeferlik: 0, aylik: 5000, toplamBesYil: r2(5000 * ay), aciklama: `3. ve sonraki çocuklar için 5 yaşını doldurana kadar aylık 5.000 TL (${ay} ay)` };
 }
 

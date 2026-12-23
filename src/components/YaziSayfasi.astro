@@ -33,6 +33,7 @@ const asgariUcretHaberi = /^\d{4}(?:-[a-z-]+)?-asgari-ucret-aciklandi$/.test(yaz
 const { Content,headings } = await render(yazi);
 const icindekiler = [
   ...headings.filter(h => h.depth === 2),
+  ...(yazi.data.sorular.length ? [{ depth: 2, slug: 'sorular', text: 'Sorular ve cevaplar' }] : []),
   ...(unvanMaasOzeti
     ? [{ depth: 2, slug: 'guncel-maas-ve-hesaplama', text: `${unvanMaasOzeti.donemEtiketi} Kadrolu, Sözleşmeli ve Emekli Maaşları` }]
     : []),
@@ -105,6 +106,7 @@ const jsonLd = [
     ...(d.odakAnahtar ? { about: { '@type': 'Thing', name: d.odakAnahtar } } : {}),
     ...(yaziHedefleri.length ? { keywords: yaziHedefleri.join(', ') } : {}),
     ...(kaynaklar.length ? { citation: kaynaklar.map(k => ({ '@type': 'CreativeWork', name: k.ad, url: k.url })) } : {}), ...okunmaLd(path) },
+  ...(d.sorular.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'tr-TR', mainEntity: d.sorular.map(x => ({ '@type': 'Question', name: x.soru, acceptedAnswer: { '@type': 'Answer', text: x.cevap } })) }] : []),
 ];
 // Aynı başlıklı başka yazı varsa (ör. farklı yılların aylık enflasyon haberi) sayfa başlığı yayın tarihiyle ayrışır.
 // Aynı açıklamayı paylaşan yazılar (ör. aylık enflasyon haberleri) başlıkla ayrışır.
@@ -146,6 +148,7 @@ const sayfaBasligi = `${d.title}${ayniBaslik ? ` (${gorunenGun(d.date.toISOStrin
      </nav>
     )}
     <div class="prose">{dilekce && <DilekceBelgesi sablon={dilekce} gorunum="metin"/>}<Content/></div>
+    {d.sorular.length > 0 && <section class="prose yazi-sorular" aria-labelledby="sorular"><h2 id="sorular">Sorular ve cevaplar</h2>{d.sorular.map(x => <><h3>{x.soru}</h3><p>{x.cevap}</p></>)}</section>}
     {asgariUcretHaberi && <AsgariUcretHesaplayici gomulu={true}/>}
     {unvanMaasOzeti && <YaziUnvanMaasOzeti ozet={unvanMaasOzeti}/>}
     {etiketBaglantilari.length > 0 && (

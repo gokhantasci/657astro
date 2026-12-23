@@ -90,7 +90,10 @@ test('7578 SK. doğum izni (24 hafta), mazeret izni, hastalık izni ve adaylık'
 
 test('Doğum yardımı, fazla çalışma, vekâlet, izin ücreti, yaş ve eğitim öğretim ödeneği', () => {
   assert.equal(hesaplaDogumYardimi(1).tekSeferlik, 5000);
-  assert.equal(hesaplaDogumYardimi(2, 60).toplamBesYil, 90000);
+  assert.equal(hesaplaDogumYardimi(2, 60, '2026-11').toplamBesYil, 90000);
+  assert.equal(hesaplaDogumYardimi(2, 60, '2026-12').aylik, 1880);
+  assert.equal(hesaplaDogumYardimi(2, 60, '2027-01').aylik, 2000);
+  assert.equal(hesaplaDogumYardimi(2, 60, '2028-03').toplamBesYil, 120000);
   assert.equal(hesaplaDogumYardimi(3, 60).toplamBesYil, 300000);
 
   const fc = hesaplaMemurFazlaCalisma(16.55, 40, 7.59);

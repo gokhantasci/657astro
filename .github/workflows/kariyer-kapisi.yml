@@ -1,9 +1,9 @@
 name: Kariyer Kapısı ilanlarını tara ve haberleştir
 
 on:
-  schedule:
-    # Her 2 saatte bir (Europe/Istanbul 07–23 arası ve gece kontrolü)
-    - cron: '11 */2 * * *'
+  # Zamanlama kaldırıldı: api.kariyerkapisi.gov.tr yurt dışındaki GitHub makinelerinden gelen bağlantıyı açmıyor
+  # (22–23.12.2026’daki yedi turun yedisi “Connect Timeout”). Tarama Türkiye’deki bilgisayardan yapılır:
+  # scripts/kariyer-kapisi-yerel.ps1
   workflow_dispatch:
 
 permissions:

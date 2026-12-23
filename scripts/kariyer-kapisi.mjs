@@ -25,11 +25,11 @@ export const KK_SITE_BASE = 'https://kariyerkapisi.gov.tr';
 
 const AYLAR_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const KORU_KISALTMA = new Set([
-  'AB', 'ABD', 'AFAD', 'AYM', 'BDDK', 'BİM', 'CİMER', 'CSGB', 'ÇSGB', 'DMK', 'DSİ', 'EKPSS',
+  'A.Ş', 'AB', 'ABD', 'AFAD', 'AYM', 'BDDK', 'BİM', 'CİMER', 'CSGB', 'ÇSGB', 'DMK', 'DSİ', 'EKPSS',
   'EPDK', 'ETÜT', 'GİB', 'GSB', 'HMB', 'HSK', 'İŞKUR', 'KHK', 'KİB', 'KİK', 'KİT', 'KPSS',
   'KTÜ', 'KVKK', 'MEB', 'MİA', 'MSB', 'MYO', 'ODTÜ', 'OGM', 'ÖSYM', 'PGM', 'RTÜK', 'SGK',
   'SPK', 'SSB', 'TBMM', 'TC', 'T.C.', 'TCDD', 'TEDAŞ', 'TEİAŞ', 'THY', 'TİKA', 'TKGM', 'TSE',
-  'TTK', 'TÜBİTAK', 'TÜİK', 'TÜRKİYE', 'UYAP', 'VHKİ', 'YDS', 'YÖK', 'YÖKDİL', '4/B', '4/D', '657',
+  'TTK', 'TÜBİTAK', 'TÜİK', 'UYAP', 'VHKİ', 'YDS', 'YÖK', 'YÖKDİL', '4/B', '4/D', '657',
 ]);
 
 const DEFAULT_HEADERS = {
@@ -68,7 +68,7 @@ export function baslikBicimle(metin) {
   const s = String(metin || '').replace(/\s+/g, ' ').trim();
   if (!s) return '';
   if (/[a-zçğıöşü]/u.test(s) && !/^[A-ZÇĞİÖŞÜ\s\-.,()/0-9:]+$/u.test(s)) return s;
-  const sonuc = s.split(' ').map(kelimeBaslik).join(' ');
+  const sonuc = s.split(' ').map(kelimeBaslik).join(' ').replace(/\/(?!veya)(\p{Ll})/gu, (_, h) => '/' + h.toLocaleUpperCase('tr-TR'));
   return sonuc.charAt(0).toLocaleUpperCase('tr-TR') + sonuc.slice(1);
 }
 
@@ -181,9 +181,12 @@ function toplamKontenjanHesapla(detay, altIlanlar) {
   if (altToplam > 0) return altToplam;
   const ust = Number(detay?.kontenjan);
   if (Number.isFinite(ust) && ust > 0) return ust;
-  const m = `${detay?.ilanBaslik || ''} ${bbcodeTemizle(detay?.ilanMetni || '').slice(0, 600)}`
-    .match(/(\d{1,4})\s*(?:adet\s*|boş\s*)?(?:sürekli\s*işçi|sözleşmeli\s*personel|personel|memur|uzman\s*yardımcısı|müfettiş\s*yardımcısı|bilişim\s*personeli|mühendis|kadrolu\s*personel)/i);
-  return m ? Number(m[1]) : 0;
+  // Küçük harfe çevrilir: düzenli ifadenin /i bayrağı “İ” ile “i”yi eşlemez.
+  const m = kucukTr(`${detay?.ilanBaslik || ''} ${bbcodeTemizle(detay?.ilanMetni || '').slice(0, 600)}`)
+    .matchAll(/(?<![\d/.])(\d{1,3}(?:\.\d{3})+|\d{1,4})\s*(?:adet\s*|boş\s*|\([^)]{3,40}\)\s*)?(?:sürekli\s*işçi|sözleşmeli\s*personel|personel|memur|uzman\s*yardımcısı|müfettiş\s*yardımcısı|bilişim\s*personeli|mühendis|kadrolu\s*personel|kişilik)/gi);
+  // "2026 sözleşmeli personel alımı" içindeki yıl kontenjan değildir.
+  for (const [, n] of m) if (!/^20\d\d$/.test(n)) return Number(n.replace(/\./g, ''));
+  return 0;
 }
 
 function kisaIlanTuru(tur) {
@@ -199,6 +202,35 @@ function odakAnahtarSec(kurumKisa, turKisa) {
   return `${kurumKisa} ${turKisa} alımı`.replace(/\s+/g, ' ').trim();
 }
 
+/** Dış başvuru adresinin okura söylenecek adı. */
+export function kanalAdi(url) {
+  const h = new URL(url).hostname.replace(/^www\./, '');
+  if (h.endsWith('osym.gov.tr')) return 'ÖSYM';
+  if (h.endsWith('iskur.gov.tr')) return 'İŞKUR e-Şube';
+  if (h.endsWith('turkiye.gov.tr')) return 'e-Devlet Kapısı';
+  if (h.endsWith('kariyerkapisi.gov.tr')) return 'Kariyer Kapısı';
+  return h;
+}
+
+/** Yalnız ilan kaydındaki bilgiyle cevaplanabilen, okurun arayacağı sorular. */
+export function ilanSorulari({ kurum, tur, kontenjan, bas, bit, kanal, kpss = [], sehirler = [], yas = '' }) {
+  const s = [];
+  const yil = (bas || bit).match(/\d{4}/)?.[0] ?? '';
+  const konu = `${kurum} ${yil} ${tur} alımı`.replace(/\s+/g, ' ');
+  if (bit) s.push([`${konu} başvurusu ne zaman bitiyor?`, `Son başvuru ${bit}.${bas ? ` Başvuru başlangıcı ${bas}.` : ''}`]);
+  s.push([`${konu} başvurusu nereden yapılır?`, `Başvuru ${kanal} üzerinden yapılır. Bağlantı bu sayfadaki “Başvuru nasıl yapılır?” bölümündedir.`]);
+  if (kontenjan) s.push([`${kurum} kaç ${tur} alacak?`, `İlana göre toplam ${kontenjan} ${tur} alınacak.`]);
+  if (kpss.length) {
+    const yok = kpss.filter(x => x === 'KPSS şartı yok').length;
+    if (yok === kpss.length) s.push([`${konu} için KPSS şartı var mı?`, 'Hayır. İlandaki pozisyonlarda KPSS şartı aranmıyor.']);
+    else if (yok) s.push([`${konu} için KPSS şartı var mı?`, `Pozisyona göre değişiyor. İlandaki ${kpss.length} pozisyonun ${yok} tanesinde KPSS şartı aranmıyor.`]);
+    else if (kpss.every(x => /≥/.test(x))) s.push([`${konu} için kaç KPSS puanı gerekiyor?`, `İlanda istenen en az puanlar: ${[...new Set(kpss)].map(x => x.replace(' ≥ ', ' en az ')).join(', ')}.`]);
+  }
+  if (sehirler.length) s.push([`${konu} hangi illerde yapılacak?`, `İlandaki görev yerleri: ${sehirler.join(', ')}.`]);
+  if (yas) s.push([`${konu} için yaş sınırı kaç?`, `İlanda “${yas}” şartı yer alıyor. Yaş hesabında esas alınan tarih için ilan metnine bakın.`]);
+  return s.slice(0, 6).map(([soru, cevap]) => ({ soru, cevap }));
+}
+
 /** Tek bir ilan kaydı ve alt ilanlarından özgün 657.com.tr Markdown yazısını üretir. */
 export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bugunIstanbul()) {
   const guid = String(ozet?.guid || detay?.guid || '').trim();
@@ -207,16 +239,19 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
   const hamBaslik = String(detay?.ilanBaslik || ozet?.ilanBaslik || '').trim();
   const temizMetin = bbcodeTemizle(detay?.ilanMetni || '');
   const ilanTuruHam = String(detay?.ilanTuru || ozet?.ilanTuru || '').replace(/,\s*$/, '').trim();
-  const turKisa = kisaIlanTuru(ilanTuruHam || hamBaslik);
+  // İlan başlığı, kaydın tür alanından daha belirleyicidir (sözleşmeli alım “memur” türüyle girilebiliyor).
+  const turBaslik = kisaIlanTuru(hamBaslik);
+  const turKisa = turBaslik === 'personel' ? kisaIlanTuru(ilanTuruHam) : turBaslik;
   const toplamKontenjan = toplamKontenjanHesapla(detay, altIlanlar);
   const ilanNo = String(detay?.ilN_NO || '').trim();
 
-  // Birim adı ayırt ediciyse (genel daire başkanlığı adı değilse) başlıkta öne çıkar.
-  const genelBirim = /personel (?:ve eğitim )?daire|insan kaynakları daire/i.test(birimAdi);
+  // Birim adı ayırt ediciyse (her kurumda bulunan personel, teftiş, idari işler birimi değilse) başlıkta öne çıkar.
+  const genelBirim = /personel|insan kaynakları|yönetim hizmetleri|idari (?:ve mali )?işler|destek hizmetleri|teftiş|rehberlik|strateji geliştirme|koordinatörlü|genel sekreter|kurumsal yönetim|daire(?:si)? başkanlı/.test(kucukTr(birimAdi));
   const kurumKisa = (!genelBirim && birimAdi) ? birimAdi : kurumAdi;
 
+  const kontenjanMetni = toplamKontenjan.toLocaleString('tr-TR');
   const title = toplamKontenjan > 0
-    ? `${kurumKisa} ${toplamKontenjan} ${turKisa} alacak`
+    ? `${kurumKisa} ${kontenjanMetni} ${turKisa} alacak`
     : `${kurumKisa} ${turKisa} alım ilanı yayımlandı`;
 
   const basTr = tarihMetniTr(detay?.basTarih || ozet?.basTarih);
@@ -245,18 +280,24 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
     });
   }
 
-  const kaynakUrl = (ozet?.ilanTipi === 1 && guid)
-    ? `${KK_SITE_BASE}/IlanDetay?i=${guid}`
-    : (guvenliUrl(detay?.eDevletServisURL) || guvenliUrl(detay?.basvuruLinki) || guvenliUrl(ozet?.basvuruLinki) || `${KK_SITE_BASE}/isealim`);
-  const basvuruUrl = guvenliUrl(detay?.eDevletServisURL) || guvenliUrl(detay?.basvuruLinki) || kaynakUrl;
+  // İlan tipi 1: başvuru Kariyer Kapısı/e-Devlet’te. Diğerlerinde kurumun verdiği dış adres (ÖSYM, İŞKUR, kurum sitesi) geçerlidir.
+  const icBasvuru = ozet?.ilanTipi === 1;
+  const disUrl = guvenliUrl(detay?.basvuruLinki) || guvenliUrl(ozet?.basvuruLinki);
+  const basvuruUrl = (icBasvuru ? guvenliUrl(detay?.eDevletServisURL) || disUrl : disUrl || guvenliUrl(detay?.eDevletServisURL))
+    || (icBasvuru && guid ? `${KK_SITE_BASE}/IlanDetay?i=${guid}` : `${KK_SITE_BASE}/isealim`);
+  const kaynakUrl = (icBasvuru && guid) ? `${KK_SITE_BASE}/IlanDetay?i=${guid}` : basvuruUrl;
+  const kanal = icBasvuru ? 'Kariyer Kapısı' : kanalAdi(basvuruUrl);
+
+  // ÖSYM merkezî yerleştirmesine katılan her kurum ayrı duyuru açar; kadro bilgisi taşımayan bu kayıtlar ayrı haber olmaz.
+  if (kanal === 'ÖSYM' && !toplamKontenjan && !pozisyonSatirlari.length) return null;
 
   const descParcalar = [
     toplamKontenjan > 0
-      ? `${kurumKisa} ${toplamKontenjan} ${turKisa} alacak.`
+      ? `${kurumKisa} ${kontenjanMetni} ${turKisa} alacak.`
       : `${kurumKisa} ${turKisa} alım ilanı yayımlandı.`,
   ];
   if (kpssSartsizSayi > 0) descParcalar.push(`${kpssSartsizSayi} pozisyonda KPSS şartı yok.`);
-  if (basTr && bitTr) descParcalar.push(`Başvurular ${basTr} – ${bitTr} arası Kariyer Kapısı’nda.`);
+  if (basTr && bitTr) descParcalar.push(`Başvurular ${basTr} – ${bitTr} arası${icBasvuru ? ' Kariyer Kapısı’nda' : ` ${kanal} üzerinden`}.`);
   const descriptionRaw = descParcalar.join(' ');
   const description = descriptionRaw.length <= 165
     ? descriptionRaw
@@ -277,7 +318,7 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
 
   govde.push(
     `**${kurumAdi}**${birimAdi && birimAdi !== kurumAdi && !genelBirim ? ` (${birimAdi})` : ''}, Kariyer Kapısı üzerinden yeni **${turKisa}** alım ilanı yayımladı.` +
-    (toplamKontenjan > 0 ? ` İlan kapsamında toplam **${toplamKontenjan}** kişi istihdam edilecek.` : '') +
+    (toplamKontenjan > 0 ? ` İlan kapsamında toplam **${kontenjanMetni}** kişi istihdam edilecek.` : '') +
     (basSaat && bitSaat ? ` Başvurular **${basSaat}** ile **${bitSaat}** arasında alınacak.` : ''),
   );
   govde.push('');
@@ -290,7 +331,7 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
   if (birimAdi && !genelBirim && birimAdi !== kurumAdi) govde.push(`| Birim | ${mdHucre(birimAdi)} |`);
   if (ilanNo) govde.push(`| İlan No | \`${mdHucre(ilanNo)}\` |`);
   if (ilanTuruHam) govde.push(`| İlan Türü | ${mdHucre(ilanTuruHam)} |`);
-  if (toplamKontenjan > 0) govde.push(`| Toplam Kontenjan | **${toplamKontenjan}** |`);
+  if (toplamKontenjan > 0) govde.push(`| Toplam Kontenjan | **${kontenjanMetni}** |`);
   if (sehirSet.size) govde.push(`| Görev Yeri | ${mdHucre([...sehirSet].slice(0, 8).join(', '))}${sehirSet.size > 8 ? ` (+${sehirSet.size - 8} il)` : ''} |`);
   if (basSaat) govde.push(`| Başvuru Başlangıcı | ${mdHucre(basSaat)} |`);
   if (bitSaat) govde.push(`| Son Başvuru | **${mdHucre(bitSaat)}** |`);
@@ -312,7 +353,7 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
   govde.push('');
   govde.push(
     `1. İlan koşullarını ve pozisyonlara özel şartları [resmî ilan sayfasından](${kaynakUrl}) dikkatlice inceleyin.\n` +
-    `2. Başvurularınızı e-Devlet şifrenizle [Kariyer Kapısı başvuru ekranı](${basvuruUrl}) üzerinden elektronik ortamda tamamlayın.\n` +
+    `2. Başvurunuzu ${icBasvuru ? 'e-Devlet şifrenizle ' : ''}[${kanal} başvuru sayfası](${basvuruUrl}) üzerinden tamamlayın.\n` +
     `3. Sistem dışından, posta veya elden yapılan başvuruların kabul edilip edilmeyeceği ilgili resmî metinde belirtilir; işlemlerinizi son saate bırakmayın.`,
   );
   govde.push('');
@@ -328,7 +369,7 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
   }
 
   govde.push(
-    `*Bu haber, [Kariyer Kapısı](${kaynakUrl}) üzerindeki resmî ilan kayıtlarından otomatik derlenmiştir. Bağlayıcı olan her zaman ilgili kurumun yayımladığı resmî ilan metnidir.*`,
+    `*Bu haber, [Kariyer Kapısı](${icBasvuru ? kaynakUrl : `${KK_SITE_BASE}/isealim`}) üzerindeki resmî ilan kayıtlarından otomatik derlenmiştir. Bağlayıcı olan her zaman ilgili kurumun yayımladığı resmî ilan metnidir.*`,
   );
 
   // Kişisel liste güvenlik süzgeci
@@ -351,6 +392,11 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
     `hedefAnahtarlar: [${hedefAnahtarlar.map(h => `"${escapeYaml(h)}"`).join(', ')}]`,
     `etiketler: [${etiketler.map(e => `"${escapeYaml(e)}"`).join(', ')}]`,
     `kaynak: "${escapeYaml(kaynakUrl)}"`,
+    'sorular:',
+    ...ilanSorulari({
+      kurum: kurumKisa, tur: turKisa, kontenjan: toplamKontenjan > 0 ? kontenjanMetni : '', bas: basSaat, bit: bitSaat, kanal,
+      kpss: pozisyonSatirlari.map(p => p.kpss), sehirler: [...sehirSet], yas: yasNotu,
+    }).flatMap(x => [`  - soru: "${escapeYaml(x.soru)}"`, `    cevap: "${escapeYaml(x.cevap)}"`]),
     '---',
   ].join('\n');
 
@@ -469,6 +515,7 @@ async function ana() {
   const gorulen = durum.ilanlar || {};
   const yeniler = ilanlar.filter(i => !gorulen[i.guid]);
   console.log(`[kariyer-kapisi] Yeni ilan sayısı: ${yeniler.length}`);
+  if (!yeniler.length) return; // değişiklik yoksa dosyaya dokunulmaz, boş işleme oluşmaz
 
   let yazilan = 0;
   for (const ozet of yeniler) {

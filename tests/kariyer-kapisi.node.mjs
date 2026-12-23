@@ -80,3 +80,20 @@ test('ilanHaberiOlustur Astro şemasına uygun özgün Markdown ve pozisyon tabl
   assert.match(haber.markdown, /1 pozisyonda KPSS şartı yok\./);
   assert.match(haber.markdown, /35 yaşını doldurmamış olmak/);
 });
+
+test('dış kanallı, binlik ayraçlı ilan doğru sayı, kurum ve başvuru adresiyle yazılır', () => {
+  const ozet = { guid: 'e4593a8e-7d37-47f6-b284-f40018c9b3b9', ilanTipi: 2 };
+  const detay = {
+    kurumAdi: 'SAĞLIK BAKANLIĞI', birimAdi: 'YÖNETİM HİZMETLERİ GENEL MÜDÜRLÜĞÜ', ilanTuru: 'Sürekli İşçi,', kontenjan: 0,
+    ilanBaslik: 'SAĞLIK BAKANLIĞI - TAŞRA TEŞKİLATINDA İSTİHDAM EDİLMEK ÜZERE 8.939 SÜREKLİ İŞÇİ ALIM İLANI',
+    basTarih: '2026-12-22T08:00:00', bitTarih: '2026-12-28T18:00:00',
+    eDevletServisURL: 'https://www.turkiye.gov.tr/saglik-kariyer-kapisi-kamu-ise-alim', basvuruLinki: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx',
+  };
+  const h = ilanHaberiOlustur(ozet, detay, [], '2026-12-24');
+  assert.equal(h.title, 'Sağlık Bakanlığı 8.939 sürekli işçi alacak');
+  assert.match(h.markdown, /\[İŞKUR e-Şube başvuru sayfası\]\(https:\/\/esube\.iskur\.gov\.tr/);
+  assert.doesNotMatch(h.markdown, /e-Devlet şifrenizle/);
+  assert.match(h.markdown, /soru: "Sağlık Bakanlığı 2026 sürekli işçi alımı başvurusu ne zaman bitiyor\?"\n    cevap: "Son başvuru 28 Aralık 2026 saat 18\.00\./);
+  const yil = ilanHaberiOlustur({ guid: 'a', ilanTipi: 1 }, { ...detay, ilanBaslik: 'ÖRNEK KURUM 2026 SÖZLEŞMELİ PERSONEL ALIMI', ilanTuru: 'Sözleşmeli Personel İlanları' }, [], '2026-12-24');
+  assert.equal(yil.title, 'Sağlık Bakanlığı sözleşmeli personel alım ilanı yayımlandı');
+});
