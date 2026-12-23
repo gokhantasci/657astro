@@ -30,6 +30,7 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
   .op-liderlik-tek { display: grid; gap: .5rem; padding: 10px 14px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 8px; background: var(--op-panel, var(--color-paper-2)); }
   .op-liderlik-sekmeler { display: flex; flex-wrap: wrap; gap: 4px; }
   .op-liderlik-sekme { padding: 4px 10px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 6px; background: transparent; color: var(--op-muted, var(--color-ink)); font-size: .78rem; font-weight: 600; cursor: pointer; }
+  @media (pointer: coarse) { .op-liderlik-sekme { min-height: 2.75rem; } }
   .op-liderlik-sekme[aria-pressed="true"] { border-color: var(--op-accent, var(--color-accent, var(--color-ink))); background: var(--op-tint, var(--color-paper-3)); color: var(--color-ink); }
   .op-liderlik-panel { overflow-wrap: anywhere; }
   p, ol { margin: 0; }
