@@ -93,8 +93,9 @@ if (root) {
   if (local.length > 0) {
     ciz(root, 'Son ziyaret:', local);
   } else {
-    void bugunEnCokOkunanlar().then((popular) => {
-      ciz(root, 'Bugün en çok okunan:', popular);
-    });
+    // Katalog büyük (~125 KB); ilk açılışla yarışmasın diye sayfa yüklendikten sonra istenir.
+    const iste = () => void bugunEnCokOkunanlar().then((popular) => ciz(root, 'Bugün en çok okunan:', popular));
+    const sonra = () => setTimeout(iste, 1200);
+    if (document.readyState === 'complete') sonra(); else addEventListener('load', sonra, { once: true });
   }
 }
