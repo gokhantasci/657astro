@@ -1,3 +1,6 @@
+import { gunlukPlan } from '../lib/onparmak-gunluk-plan';
+import { planAdimlariHtml } from '../lib/onparmak-plan-gorunum';
+import type { MetinGrupOzet } from '../lib/klavye-calisma-modlari';
 import { gunlukTemizle } from '../lib/onparmak-gunluk';
 import {
   KLAVYE_E,
@@ -54,6 +57,7 @@ if (root) {
   const elZayifKart = root.querySelector<HTMLElement>('[data-g-zayif-kart]');
   const elZayif = root.querySelector<HTMLElement>('[data-g-zayif]');
   const elKoc = root.querySelector<HTMLElement>('[data-g-koc]');
+  let planGruplari: MetinGrupOzet[] = [];
   const elKocSeviye = root.querySelector<HTMLElement>('[data-g-koc-seviye]');
   const elTelemetri = root.querySelector<HTMLElement>('[data-g-telemetri]');
   const elTelNot = root.querySelector<HTMLElement>('[data-g-tel-not]');
@@ -335,7 +339,7 @@ if (root) {
       : 0;
 
     if (elKoc) {
-      const rapor = sinavHazirlikAnalizi(tum, tel, hedefKb, hataliSayisi, prefix);
+      const rapor = sinavHazirlikAnalizi(tum, tel, hedefKb);
       if (elKocSeviye) elKocSeviye.textContent = `${hedefKb.toUpperCase()} Klavye · ${rapor.seviye}`;
       elKoc.innerHTML = `
         <div class="op-koc-ust">
@@ -356,21 +360,7 @@ if (root) {
             </div>
           </div>
         </div>
-        <div class="op-koc-plan">
-          ${rapor.plan
-            .map(
-              (a) => `<article class="op-koc-kart">
-                <div>
-                  <strong>${esc(a.baslik)}</strong>
-                  <p>${esc(a.neden)}</p>
-                </div>
-                <div class="op-koc-kart__alt">
-                  <span class="op-koc-sure">~${a.sureDk} dk</span>
-                  <a class="op-kb-btn" style="text-decoration:none;font-size:12px" href="${esc(a.href)}">${esc(a.etiket)}</a>
-                </div>
-              </article>`
-            )
-            .join('')}
+        <div class="op-plan">${planAdimlariHtml(gunlukPlan({ gecmis: tum, telemetri: tel, duzen: hedefKb, gruplar: planGruplari, hataliKelime: hataliSayisi, kok: prefix }))}
         </div>`;
     }
 
@@ -619,4 +609,11 @@ if (root) {
   });
 
   ciz();
+  // Metin listesi plan bağlantısına çalışılmamış metni ekler; gelmezse plan listesiz çalışır.
+  fetch('/veri/klavye-metin-onizlemeleri.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((paket: { gruplar: MetinGrupOzet[] } | null) => {
+      if (paket) { planGruplari = paket.gruplar; ciz(); }
+    })
+    .catch(() => {});
 }

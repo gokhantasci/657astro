@@ -2,6 +2,10 @@ import { yerindeListe } from './arama-konumu';
 import type { KlavyeDuzeni } from '../lib/klavye-analiz';
 import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
 import { istanbulBugun, yerelKayitlariOku } from '../lib/onparmak-istatistik';
+import { gunlukPlan, HEDEF_KEY, hedefMetni, hedefOku } from '../lib/onparmak-gunluk-plan';
+import { planAdimlariHtml } from '../lib/onparmak-plan-gorunum';
+import { telemetriOku } from '../lib/onparmak-telemetri';
+import { hataliKelimeDepoOku } from '../lib/klavye-hatali-kelimeler';
 
 interface MetinOge {
   ad: string;
@@ -220,13 +224,58 @@ if (root) {
     araSenkronla();
   });
 
-  elKbBtns.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      aktifKb = (btn.dataset.anaKb as KlavyeDuzeni) || 'f';
-      elKbBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      tercihKaydet({ klavye: aktifKb });
-    })
-  );
+  const elPlan = root.querySelector<HTMLElement>('[data-op-plan]')!;
+  const elPlanKb = [...elPlan.querySelectorAll<HTMLButtonElement>('[data-plan-kb]')];
+  const elPlanTarih = elPlan.querySelector<HTMLInputElement>('[data-plan-tarih]')!;
+  const elPlanNet = elPlan.querySelector<HTMLInputElement>('[data-plan-net]')!;
+
+  function planCiz() {
+    let gecmis = [];
+    try {
+      const ham = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
+      if (Array.isArray(ham)) gecmis = ham;
+    } catch { /* Yerel depolama kapalı ya da bozuk: ilk ölçüm önerilir. */ }
+    const hedef = hedefOku(localStorage);
+    const plan = gunlukPlan({
+      gecmis,
+      telemetri: telemetriOku(localStorage, aktifKb),
+      duzen: aktifKb,
+      gruplar: veri?.gruplar ?? [],
+      hataliKelime: Object.keys(hataliKelimeDepoOku(localStorage).aktif).length,
+      kok: window.location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '',
+    });
+    elPlan.querySelector('[data-plan-adimlar]')!.innerHTML = planAdimlariHtml(plan);
+    elPlan.querySelector('[data-plan-ozet]')!.textContent = plan.adimlar[0].durum === 'bitti'
+      ? (plan.sirada ? plan.ozet : 'Tamamlandı')
+      : '11 dakika · 3 adım';
+    elPlan.querySelector('[data-plan-durum]')!.textContent = [
+      plan.sirada ? '' : plan.ozet,
+      plan.hafta.gun > 1 ? `Son 7 günde ${plan.hafta.gun} gün ölçüm, ortanca ${plan.hafta.ortancaNet} net.` : '',
+      hedefMetni(hedef, plan.hafta.ortancaNet),
+      aktifKb === 'e' ? 'E klavye genel çalışma içindir; resmî sınav F ya da Q klavyeyle yapılır.' : '',
+    ].filter(Boolean).join(' ') || 'Ölçümler yalnız bu tarayıcıda saklanır.';
+    elPlanKb.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.planKb === aktifKb)));
+  }
+
+  function klavyeSec(kb?: string) {
+    aktifKb = (kb as KlavyeDuzeni) || 'f';
+    elKbBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.anaKb === aktifKb)));
+    tercihKaydet({ klavye: aktifKb });
+    planCiz();
+  }
+  elKbBtns.forEach((btn) => btn.addEventListener('click', () => klavyeSec(btn.dataset.anaKb)));
+  elPlanKb.forEach((btn) => btn.addEventListener('click', () => klavyeSec(btn.dataset.planKb)));
+
+  const kayitliHedef = hedefOku(localStorage);
+  elPlanTarih.value = kayitliHedef.tarih ?? '';
+  elPlanNet.value = kayitliHedef.net ? String(kayitliHedef.net) : '';
+  for (const el of [elPlanTarih, elPlanNet]) el.addEventListener('change', () => {
+    try {
+      localStorage.setItem(HEDEF_KEY, JSON.stringify({ tarih: elPlanTarih.value || undefined, net: Number(elPlanNet.value) || undefined }));
+    } catch { /* Yerel depolama kapalı. */ }
+    planCiz();
+  });
+  planCiz();
 
   elSure.addEventListener('change', () => {
     tercihKaydet({ sure: Number(elSure.value) || 180 });
@@ -307,6 +356,7 @@ if (root) {
     .then((paket: VeriPaketi | null) => {
       if (!paket) return;
       veri = paket;
+      planCiz();
       if (!grupKullaniciSecti) {
         const secilebilir = new Set([...elGrup.options].map(o => o.value));
         const gruplar = paket.gruplar.filter(g => g.ogeler.length > 0 && secilebilir.has(g.id));

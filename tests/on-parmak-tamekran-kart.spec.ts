@@ -18,7 +18,7 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     await expect(preview).toHaveCount(4);
     await expect(preview.first()).toContainText(wrongWords[4]);
     await expect(preview.first()).toContainText('9 hata');
-    await verifyCards(preview, '.op-hk-kart__ust strong', '.op-hk-oran');
+    await verifyCards(preview, '.op-hk-kelime', '.op-hk-oran');
     await page.goto('/on-parmak-app/hatali-kelimeler/');
     const detail = page.locator('.hk-kart');
     await expect(detail).toHaveCount(5);

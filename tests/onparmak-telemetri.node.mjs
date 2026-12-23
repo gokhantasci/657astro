@@ -89,7 +89,7 @@ test('CV tabanlı tutarlılık ve tepe patlama hızı hesaplaması doğru çalı
   assert.deepEqual(tutarlilikVePatlamaHesapla([]), { tutarlilik: 0, patlamaDks: 0 });
 });
 
-test('sinavHazirlikAnalizi 90 net barajına göre puan ve 3 adımlı 15 dk günlük plan üretir', () => {
+test('sinavHazirlikAnalizi 90 net barajına göre puan üretir', () => {
   const st = sahteStorage();
   telemetriVuruslariKaydet(st, 'f', [
     { key: 'g', dtMs: 200, sn: 1 },
@@ -107,14 +107,10 @@ test('sinavHazirlikAnalizi 90 net barajına göre puan ve 3 adımlı 15 dk günl
     { tur: 'sinav', sure: 180, net: 122, dks: 41, dogruluk: 97, atlanan: 1, klavye: 'f' },
     { tur: 'sinav', sure: 180, net: 116, dks: 39, dogruluk: 95, atlanan: 0, klavye: 'f' },
   ];
-  const rapor = sinavHazirlikAnalizi(gecmis, tel, 'f', 4);
+  const rapor = sinavHazirlikAnalizi(gecmis, tel, 'f');
   assert.ok(rapor.puan >= 75 && rapor.puan <= 100);
   assert.equal(rapor.barajGecisOrani, 100);
   assert.equal(rapor.hedefSonrakiNet, 140);
-  assert.equal(rapor.plan.length, 3);
-  assert.ok(rapor.plan[0].href.includes('yontem=zayif-ikili'));
-  assert.ok(rapor.plan[1].href.includes('yontem=hatali-kelimeler'));
-  assert.ok(rapor.plan[2].href.includes('oturum=sinav'));
 });
 
 test('Bigram ve Adaptif Koç metin üreticileri ile 20 Türkçe alıntı geçerlidir', () => {

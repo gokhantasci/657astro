@@ -3,6 +3,7 @@ import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
 import OnParmakLiderlikKartlari from './OnParmakLiderlikKartlari.astro';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
+import { CALISMA_METNI, SINAV_METNI } from '../lib/onparmak-metin-sayilari';
 import OnParmakAktif from './OnParmakAktif.astro';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
@@ -11,7 +12,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
 const site = ayarlar.site.url;
 const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
 const title = 'On Parmak Klavye Sınavı ve Çalışma (F, Q ve E Klavye) | onparmak.657.com.tr';
-const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q/E on parmak çalışma dersleri ve hız testi.`;
+const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${SINAV_METNI} sınav, ${CALISMA_METNI} çalışma metni), F/Q/E on parmak çalışma dersleri ve hız testi.`;
 
 const jsonLd = [
   {
@@ -73,41 +74,33 @@ const jsonLd = [
 
   <div class="container page" data-op-ana>
     <OnParmakAktif />
-    <div class="op-sayac-wrap" id="opSayacWrap">
-      <section class="op-ana-sayac" data-platform-sayac="onparmak" aria-label="Yazılan metin istatistikleri">
-        <div class="op-ana-sayac__kart" data-heatmap-scope="bugun" tabindex="0">
-          <span class="op-ana-sayac__etiket">Bugün</span>
-          <strong class="op-ana-sayac__deger num" data-ps-bugun>0</strong>
-          <small>yazılan metin</small>
+    <section class="panel op-plan" data-op-plan aria-labelledby="op-plan-baslik">
+      <div class="op-ph">
+        <h2 id="op-plan-baslik">Bugünkü çalışma <small data-plan-ozet>11 dakika · 3 adım</small></h2>
+        <div class="op-plan__kb" role="group" aria-label="Plan klavye düzeni">
+          <button type="button" data-plan-kb="f" aria-pressed="true">F</button>
+          <button type="button" data-plan-kb="q" aria-pressed="false">Q</button>
+          <button type="button" data-plan-kb="e" aria-pressed="false">E</button>
         </div>
-        <div class="op-ana-sayac__kart" data-heatmap-scope="hafta" tabindex="0">
-          <span class="op-ana-sayac__etiket">Bu Hafta</span>
-          <strong class="op-ana-sayac__deger num" data-ps-hafta>0</strong>
-          <small>yazılan metin</small>
-        </div>
-        <div class="op-ana-sayac__kart" data-heatmap-scope="ay" tabindex="0">
-          <span class="op-ana-sayac__etiket">Bu Ay</span>
-          <strong class="op-ana-sayac__deger num" data-ps-ay>0</strong>
-          <small>yazılan metin</small>
-        </div>
-        <div class="op-ana-sayac__kart" data-heatmap-scope="yil" tabindex="0">
-          <span class="op-ana-sayac__etiket">Bu Yıl</span>
-          <strong class="op-ana-sayac__deger num" data-ps-yil>0</strong>
-          <small>yazılan metin</small>
-        </div>
-        <div class="op-ana-sayac__kart op-ana-sayac__kart--toplam" data-heatmap-scope="toplam" tabindex="0">
-          <span class="op-ana-sayac__etiket">Tüm Zamanlar</span>
-          <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
-          <small>toplam metin</small>
-        </div>
-        <div class="op-ana-sayac__kart op-ana-sayac__kart--duello" data-heatmap-scope="duello" tabindex="0">
-          <span class="op-ana-sayac__etiket">Bugün Düello</span>
-          <strong class="op-ana-sayac__deger num" id="opDuelloBugun">0</strong>
-          <small>gerçekleşen düello</small>
-        </div>
-      </section>
-      <div class="op-heatmap-pop" id="opSayacHeatmap" hidden role="region" aria-label="Aktivite ısı haritası"></div>
-    </div>
+      </div>
+      <div data-plan-adimlar>
+        <ol class="op-plan__liste">
+          <li class="op-plan__adim" data-durum="sirada"><span class="op-plan__no" aria-hidden="true">1</span><div><strong>Ölçüm <small>3 dk</small></strong><p>Bir sınav metniyle 3 dakikalık deneme.</p></div><a class="op-btn-primary" href="/sinav/">Başlat →</a></li>
+          <li class="op-plan__adim" data-durum="bekliyor"><span class="op-plan__no" aria-hidden="true">2</span><div><strong>Eksiğe göre çalışma <small>5 dk</small></strong><p>Ölçümde çıkan hatalı kelimeler ya da yavaş geçişler.</p></div></li>
+          <li class="op-plan__adim" data-durum="bekliyor"><span class="op-plan__no" aria-hidden="true">3</span><div><strong>Yeni metinde ölçüm <small>3 dk</small></strong><p>Kazanç ezber mi, beceri mi? Başka bir metinle ölçülür.</p></div></li>
+        </ol>
+      </div>
+      <div class="op-plan__alt">
+        <p data-plan-durum>Ölçümler yalnız bu tarayıcıda saklanır.</p>
+        <details>
+          <summary>Sınav tarihi ve hedef net</summary>
+          <div class="op-plan__hedef">
+            <label>Sınav tarihi <input type="date" data-plan-tarih /></label>
+            <label>Hedef net (3 dk) <input type="number" inputmode="numeric" min="1" max="400" placeholder="115" data-plan-net /></label>
+          </div>
+        </details>
+      </div>
+    </section>
 
     <section class="op-duello-davet panel" id="opDuelloDavet" hidden aria-label="Açık düello davetleri">
       <div class="op-ph">
@@ -122,7 +115,7 @@ const jsonLd = [
       <section class="panel op-ayarlar" aria-label="Kişisel çalışma ayarları" data-solid>
         <div class="op-ph">
           <span>⌨ Kişisel çalışma</span>
-          <small>{klavyeOzet.toplamMetin} resmî metin</small>
+          <small>{SINAV_METNI} sınav · {CALISMA_METNI} çalışma metni</small>
         </div>
         <div class="op-card-body">
           <div class="op-alan">
@@ -266,17 +259,17 @@ const jsonLd = [
           <div class="op-ogrenme-liste">
             <a class="op-ogrenme-item" href="/dersler/f-klavye/">
               <span class="op-ogrenme-ico op-ogrenme-ico--f">F</span>
-              <span class="op-ogrenme-item__metin"><strong>F Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 33 ders (99 seviye)</small></span>
+              <span class="op-ogrenme-item__metin"><strong>F Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 38 ders (114 seviye)</small></span>
               <span aria-hidden="true">›</span>
             </a>
             <a class="op-ogrenme-item" href="/dersler/q-klavye/">
               <span class="op-ogrenme-ico op-ogrenme-ico--q">Q</span>
-              <span class="op-ogrenme-item__metin"><strong>Q Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 38 ders (114 seviye)</small></span>
+              <span class="op-ogrenme-item__metin"><strong>Q Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 43 ders (129 seviye)</small></span>
               <span aria-hidden="true">›</span>
             </a>
             <a class="op-ogrenme-item" href="/dersler/e-klavye/">
               <span class="op-ogrenme-ico op-ogrenme-ico--e">E</span>
-              <span class="op-ogrenme-item__metin"><strong>E Klavye dersleri</strong><small>TS 13771 bilimsel düzen · 38 ders (114 seviye)</small></span>
+              <span class="op-ogrenme-item__metin"><strong>E Klavye dersleri</strong><small>TS 13771 bilimsel düzen · 43 ders (129 seviye)</small></span>
               <span aria-hidden="true">›</span>
             </a>
             <a class="op-ogrenme-item" href="/hiz-testi/">
@@ -298,7 +291,7 @@ const jsonLd = [
             <small>2019–2026</small>
           </div>
           <div class="op-arsiv-card__body">
-            <p>Adalet Bakanlığı PGM, CTE ve HSK’nın yayımladığı {klavyeOzet.toplamMetin} resmî sınav metni.</p>
+            <p>Adalet Bakanlığı PGM, CTE ve HSK’nın yayımladığı {SINAV_METNI} sınav metni ve {CALISMA_METNI} çalışma metni.</p>
             <div class="op-arsiv-card__links">
               <a class="op-link-accent" href="/arsiv/">Arşivi incele →</a>
               <a class="op-link-accent" href="/metin-yazdir/">Metin yazdır (A4) →</a>
@@ -308,6 +301,42 @@ const jsonLd = [
         </section>
       </div>
     </div>
+    <div class="op-sayac-wrap" id="opSayacWrap">
+      <section class="op-ana-sayac" data-platform-sayac="onparmak" aria-label="Yazılan metin istatistikleri">
+        <div class="op-ana-sayac__kart" data-heatmap-scope="bugun" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bugün</span>
+          <strong class="op-ana-sayac__deger num" data-ps-bugun>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart" data-heatmap-scope="hafta" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bu Hafta</span>
+          <strong class="op-ana-sayac__deger num" data-ps-hafta>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart" data-heatmap-scope="ay" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bu Ay</span>
+          <strong class="op-ana-sayac__deger num" data-ps-ay>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart" data-heatmap-scope="yil" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bu Yıl</span>
+          <strong class="op-ana-sayac__deger num" data-ps-yil>0</strong>
+          <small>yazılan metin</small>
+        </div>
+        <div class="op-ana-sayac__kart op-ana-sayac__kart--toplam" data-heatmap-scope="toplam" tabindex="0">
+          <span class="op-ana-sayac__etiket">Tüm Zamanlar</span>
+          <strong class="op-ana-sayac__deger num" data-ps-toplam>0</strong>
+          <small>toplam metin</small>
+        </div>
+        <div class="op-ana-sayac__kart op-ana-sayac__kart--duello" data-heatmap-scope="duello" tabindex="0">
+          <span class="op-ana-sayac__etiket">Bugün Düello</span>
+          <strong class="op-ana-sayac__deger num" id="opDuelloBugun">0</strong>
+          <small>gerçekleşen düello</small>
+        </div>
+      </section>
+      <div class="op-heatmap-pop" id="opSayacHeatmap" hidden role="region" aria-label="Aktivite ısı haritası"></div>
+    </div>
+
   </div>
 
   <script>import '../scripts/on-parmak-ana';</script>

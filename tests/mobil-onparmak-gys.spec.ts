@@ -14,7 +14,7 @@ const ONPARMAK_ROTALARI = [
   '/on-parmak-app/zorluk-siralamasi/',
   '/on-parmak-app/gecmis/',
   '/on-parmak-app/hatali-kelimeler/',
-  '/on-parmak-app/canli-sinav/',
+  '/on-parmak-app/duello/',
   '/on-parmak-app/kriterler/',
 ];
 

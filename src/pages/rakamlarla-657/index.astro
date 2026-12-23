@@ -17,6 +17,7 @@ import {sozlesmeliYazilari,emekliYazilari} from '../../lib/maas-statu-yayin';
 import {kurumHaberleri} from '../../lib/kurum-haberleri';
 import kamuMisafirhaneleri from '../../data/kamu-misafirhaneleri.json';
 import klavyeOzet from '../../data/klavye-ozet.json';
+import { SINAV_METNI } from '../../lib/onparmak-metin-sayilari';
 import gysAna from '../../data/gys-sorular.json';
 import gysIcra from '../../data/gys-sorular-icra.json';
 import gysGenelge from '../../data/gys-sorular-genelgeler.json';
@@ -59,7 +60,7 @@ const adetler=[
    <div><dt><a href="https://barkod.657.com.tr/">Barkod · toplam aktarım</a></dt><dd class="num">{kullanimSayilari.barkod.toLocaleString('tr-TR')}</dd></div>
    <div><dt><a href="https://udf.657.com.tr/">UYAP Web Editör · UDF işlemi</a></dt><dd class="num">{udfIslem.toLocaleString('tr-TR')}</dd></div>
    <div><dt><a href="https://gys.657.com.tr/">GYS &amp; İcra Platformu · soru havuzu</a></dt><dd class="num">{gysSoruSayisi.toLocaleString('tr-TR')}</dd></div>
-   <div><dt><a href="https://onparmak.657.com.tr/">On Parmak Klavye · sınav metni</a></dt><dd class="num">{klavyeOzet.toplamMetin.toLocaleString('tr-TR')}</dd></div>
+   <div><dt><a href="https://onparmak.657.com.tr/">On Parmak Klavye · sınav metni</a></dt><dd class="num">{SINAV_METNI.toLocaleString('tr-TR')}</dd></div>
   </dl><p class="prose">Uygulamaların kendi sayaçlarından alınan son yayın kaydı: {tarihSaat(siralamaTarihi)}. Dikte ve Barkod sayıları site araçlarının işlem toplamına dahil edilmez.</p></section>
    </div>
   </div>

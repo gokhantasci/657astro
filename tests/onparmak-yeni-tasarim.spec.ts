@@ -72,7 +72,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
 
     // Ana Sayfa searchable metin seçici + Çalışmayı başlat -> /on-parmak-app/sinav/
     const anaAra = page.locator('[data-ana-metin-ara]');
-    await expect(anaAra).toHaveValue(/^1 - /, { timeout: 15000 });
+    await expect(anaAra).toHaveValue(/^\d+ - /, { timeout: 15000 });
     await anaAra.click();
     await anaAra.fill('15 -');
     const anaEslesen = page.locator('[data-ana-metin-liste] .op-metin-liste__item').first();

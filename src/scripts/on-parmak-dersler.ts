@@ -1,3 +1,4 @@
+import { sinavDersleri } from '../lib/onparmak-sinav-dersleri';
 import { aracKullanildi } from './hesaplama-sayaci';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { platformSayacYenile } from './platform-sayac';
@@ -292,7 +293,7 @@ const F_DERSLER: Ders[] = [
     ],
   },
   {
-    id: 'f-29', duzen: 'f', baslik: 'Ders 29: 10FastFingers Tarzı En Sık 200 Türkçe Kelime',
+    id: 'f-29', duzen: 'f', baslik: 'Ders 29: En Sık 200 Türkçe Kelime',
     aciklama: 'Türkçede en yüksek frekanslı 200 kelimede maksimum WPM/DBK hızı.',
     tuslar: 'Top-200 Türkçe Kelime',
     seviyeler: [
@@ -720,6 +721,7 @@ if (root) {
     }
   }
   for (const d of ['q', 'e'] as const) dersler[d].push(...ileriDersler(d, dersler[d].length + 1));
+  for (const d of ['f', 'q', 'e'] as const) dersler[d].push(...sinavDersleri(d, dersler[d].length + 1));
   const dersListesiAl = (d: KlavyeDuzeni): Ders[] => dersler[d];
   let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = dersListesiAl(duzen)[0];
@@ -1418,6 +1420,8 @@ if (root) {
   elDuzenBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
       duzen = (btn.dataset.dDuzen as 'f' | 'q' | 'e') || 'f';
+      const elBaslik = document.querySelector('[data-d-baslik]');
+      if (elBaslik) elBaslik.textContent = `${duzen.toUpperCase()} klavye dersleri`;
       tercihKaydet({ klavye: duzen });
       elDuzenBtns.forEach((b) => {
         const aktif = b === btn;

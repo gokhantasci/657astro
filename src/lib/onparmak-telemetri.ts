@@ -76,14 +76,6 @@ export interface GecmisOzetGirdi {
   tutarlilik?: number | null;
 }
 
-export interface GunlukKocAdimi {
-  baslik: string;
-  neden: string;
-  sureDk: number;
-  href: string;
-  etiket: string;
-}
-
 export interface SinavHazirlikRaporu {
   puan: number; // 0..100
   seviye: string;
@@ -96,7 +88,6 @@ export interface SinavHazirlikRaporu {
   hedefSonrakiNet: number;
   enZayifTuslar: TusUstalikOzet[];
   enYavasIkililer: YavasIkiliOzet[];
-  plan: GunlukKocAdimi[];
 }
 
 function bosDuzen(): DuzenTelemetri {
@@ -369,14 +360,12 @@ export function tutarlilikVePatlamaHesapla(hizSerisi: readonly number[]): {
 
 /**
  * Resmî PGM / CTE / HSK kâtiplik barajı (3 dk'da >=90 net, <=%25 hata, <22 atlanan) ve
- * çapraz oturum telemetrisine göre Sınava Hazırlık Skoru (0..100) + Kişisel 15 Dakikalık Çalışma Planı.
+ * çapraz oturum telemetrisine göre Sınava Hazırlık Skoru (0..100).
  */
 export function sinavHazirlikAnalizi(
   gecmis: readonly GecmisOzetGirdi[],
   telemetri: DuzenTelemetri,
   duzen: KlavyeDuzeni,
-  aktifHataliKelimeSayisi: number,
-  kokPrefix = '',
 ): SinavHazirlikRaporu {
   const ilgili = gecmis
     .filter((r) => (!r.klavye || r.klavye === duzen) && r.tur !== 'ders')
@@ -450,61 +439,6 @@ export function sinavHazirlikAnalizi(
   const enZayifTuslar = ustalik.slice(0, 6);
   const yavasIkililer = enYavasIkililer(telemetri, 8);
 
-  const plan: GunlukKocAdimi[] = [];
-  if (yavasIkililer.length >= 2) {
-    const ilk3 = yavasIkililer.slice(0, 3).map((x) => `${x.ikili} (${x.emaMs} ms)`).join(', ');
-    plan.push({
-      baslik: '1. Darboğaz İkili (Bigram) Isınması',
-      neden: `En yavaş harf geçişleriniz: ${ilk3}. Bu ikilileri blok hâlinde hızlandırın.`,
-      sureDk: 4,
-      href: `${kokPrefix}/sinav/?yontem=zayif-ikili&klavye=${duzen}&sure=180`,
-      etiket: 'İkili Çalışmasını Başlat →',
-    });
-  } else if (enZayifTuslar.length >= 2) {
-    const harfler = enZayifTuslar.slice(0, 4).map((x) => x.tus.toLocaleUpperCase('tr-TR')).join(', ');
-    plan.push({
-      baslik: '1. Zayıf Tuş & Adaptif Harf Isınması',
-      neden: `Güven puanı en düşük tuşlarınız: ${harfler}.`,
-      sureDk: 4,
-      href: `${kokPrefix}/sinav/?yontem=adaptif-koc&klavye=${duzen}&sure=180`,
-      etiket: 'Adaptif Koç Başlat →',
-    });
-  } else {
-    plan.push({
-      baslik: '1. Türkçe Hece & Ritim Isınması',
-      neden: 'İki el arası dengeyi kurmak için yüksek frekanslı Türkçe hecelerle 3 dk ısının.',
-      sureDk: 3,
-      href: `${kokPrefix}/sinav/?yontem=hece&klavye=${duzen}&sure=180`,
-      etiket: 'Hece Ritmi Başlat →',
-    });
-  }
-
-  if (aktifHataliKelimeSayisi > 0) {
-    plan.push({
-      baslik: '2. Hatalı Kelime & Benzerleri Tekrarı',
-      neden: `Tüm modlardan biriken ${aktifHataliKelimeSayisi} aktif hatalı kelimeniz var (%95 üstünde otomatik silinir).`,
-      sureDk: 5,
-      href: `${kokPrefix}/sinav/?yontem=hatali-kelimeler&klavye=${duzen}&sure=180`,
-      etiket: 'Hatalı Kelimeleri Erit →',
-    });
-  } else {
-    plan.push({
-      baslik: '2. En Sık 200 Resmî Kâtiplik Kelimesi',
-      neden: 'Resmî metinlerin bel kemiğini oluşturan en sık 200 kelimede refleks hızı kazanın.',
-      sureDk: 5,
-      href: `${kokPrefix}/sinav/?yontem=en-sik-200&klavye=${duzen}&sure=180`,
-      etiket: 'Sık 200 Başlat →',
-    });
-  }
-
-  plan.push({
-    baslik: '3. Resmî 3 Dakika Sınav Provası',
-    neden: `Güncel hedef: ${hedefSonrakiNet} net kelime, <%25 hata oranı ve <22 atlanan kelime.`,
-    sureDk: 6,
-    href: `${kokPrefix}/sinav/?sure=180&klavye=${duzen}&oturum=sinav`,
-    etiket: '3 Dk Resmî Prova →',
-  });
-
   return {
     puan,
     seviye,
@@ -517,6 +451,5 @@ export function sinavHazirlikAnalizi(
     hedefSonrakiNet,
     enZayifTuslar,
     enYavasIkililer: yavasIkililer,
-    plan,
   };
 }

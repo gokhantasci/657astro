@@ -10,7 +10,7 @@ async function ac(page: Page, duzen: string) {
 
 test('her düzenin tüm dersleri en az 30 grup ve 150 vuruştan oluşuyor', async ({ page }) => {
   test.setTimeout(90_000);
-  for (const [duzen, toplam] of [['f', 33], ['q', 38], ['e', 38]] as const) {
+  for (const [duzen, toplam] of [['f', 38], ['q', 43], ['e', 43]] as const) {
     await ac(page, duzen);
     await expect(page.locator('.dr-asama')).toHaveText(['Temel', 'Uygulama', 'İleri']);
     await expect(page.locator('[data-d-tamam-ders]')).toHaveText(`0 / ${toplam}`);

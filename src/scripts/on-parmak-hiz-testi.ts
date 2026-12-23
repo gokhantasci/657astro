@@ -56,7 +56,7 @@ type WritingStyle =
 const STIL_LISTESI: [WritingStyle, string][] = [
   ['klasik', '657 Klasik'],
   ['satirici', 'Satır Üzerinde (Monkeytype)'],
-  ['akis', 'Kelime Akışı (10FastFingers)'],
+  ['akis', 'Kelime Akışı'],
   ['kayan-satir', 'Kayan Satır (CheetahType)'],
   ['tek-kelime', 'Tek Kelime (Odak)'],
   ['rehberli', 'Rehberli (Keybr)'],

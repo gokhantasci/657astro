@@ -6,6 +6,7 @@ import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
 import OnParmakAktif from './OnParmakAktif.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
+import { CALISMA_METNI, SINAV_METNI } from '../lib/onparmak-metin-sayilari';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
@@ -19,16 +20,16 @@ const path = '/on-parmak/';
 const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
 const seoByOdak: Record<'sinav' | 'canli' | 'arsiv' | 'kriterler', { title: string; description: string }> = {
   sinav: {
-    title: `Kâtiplik Klavye Sınavı Simülatörü (3 Dakika · 90 Net · ${klavyeOzet.toplamMetin} Metin) | onparmak.657.com.tr`,
-    description: `Adalet Bakanlığı zabıt kâtibi, icra kâtibi ve CTE uygulamalı klavye sınavı simülatörü. ${klavyeOzet.toplamMetin} resmî sınav metni, 3 dakika geri sayım, F/Q/E klavye ve değerlendirme tutanağı.`,
+    title: `Kâtiplik Klavye Sınavı Simülatörü (3 Dakika · 90 Net · ${SINAV_METNI} Metin) | onparmak.657.com.tr`,
+    description: `Adalet Bakanlığı zabıt kâtibi, icra kâtibi ve CTE uygulamalı klavye sınavı simülatörü. ${SINAV_METNI} sınav metni, 3 dakika geri sayım, F/Q/E klavye ve değerlendirme tutanağı.`,
   },
   kriterler: {
     title: 'Kâtiplik Klavye Sınavı Değerlendirme Kriterleri (90 Net, %25 Hata, 22 Atlama) | onparmak.657.com.tr',
     description: 'Adalet Bakanlığı PGM 2026 sözleşmeli zabıt kâtipliği klavye sınavının değerlendirme ölçütleri: 3 dakikada 90 net kelime barajı, %25 anlam bütünlüğü sınırı ve 22 kelime atlama kuralı.',
   },
   arsiv: {
-    title: `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · ${klavyeOzet.toplamMetin} Metin) | onparmak.657.com.tr`,
-    description: `2019–2026 yılları arasında PGM, CTE ve HSK tarafından yayımlanan ${klavyeOzet.toplamMetin} resmî kâtiplik sınav metni arşivi.`,
+    title: `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · ${SINAV_METNI} Metin) | onparmak.657.com.tr`,
+    description: `2019–2026 yılları arasında PGM, CTE ve HSK tarafından yayımlanan ${SINAV_METNI} kâtiplik sınav metni arşivi.`,
   },
   canli: {
     title: 'Canlı Klavye Sınavı ve Düello | onparmak.657.com.tr',
@@ -40,7 +41,7 @@ const { title, description } = standalone
   ? seoByOdak[odak]
   : {
       title: 'On Parmak Klavye Sınavı ve Çalışma (F, Q ve E Klavye) | onparmak.657.com.tr',
-      description: `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${klavyeOzet.toplamMetin} resmî metin), F/Q/E on parmak çalışma dersleri ve değerlendirme tutanağı.`,
+      description: `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${SINAV_METNI} sınav, ${CALISMA_METNI} çalışma metni), F/Q/E on parmak çalışma dersleri ve değerlendirme tutanağı.`,
     };
 
 const Kabuk: any = standalone ? SubdomainLayout : Layout;
@@ -131,7 +132,7 @@ const jsonLd = [
     <section class="panel op-ayarlar" aria-label="Sınav ve çalışma ayarları" data-solid>
       <div class="op-ph">
         <span>⌨ Kişisel çalışma</span>
-        <small>{klavyeOzet.toplamMetin} resmî metin</small>
+        <small>{SINAV_METNI} sınav · {CALISMA_METNI} çalışma metni</small>
       </div>
       <div class="op-card-body">
       <div class="op-ayarlar__satir">

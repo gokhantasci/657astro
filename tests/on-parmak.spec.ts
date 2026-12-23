@@ -251,7 +251,7 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
     // 2026 yıllık arşiv haberi kontrolü
     await page.goto('/2026-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/');
     await expect(page.locator('h1')).toContainText('2026 Yılı Zabıt Kâtibi ve CTE');
-    await expect(page.locator('article details')).toHaveCount(60);
+    await expect(page.locator('article details').filter({ hasText: /Metin \d+/ })).toHaveCount(60);
   });
 
   for (const theme of ['light', 'dark']) {

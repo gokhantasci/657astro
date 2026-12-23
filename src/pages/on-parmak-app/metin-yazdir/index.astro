@@ -1,11 +1,12 @@
 ---
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../../../data/klavye-ozet.json';
+import { CALISMA_METNI, SINAV_METNI } from '../../../lib/onparmak-metin-sayilari';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
 
 const title = 'Metin Seç ve Yazdır (A4 Punto Ayarlı Kâtiplik Metinleri) | onparmak.657.com.tr';
-const description = `Adalet Bakanlığı PGM, CTE ve HSK’ya ait ${klavyeOzet.toplamMetin} resmî kâtiplik metnini veya kendi metnini seç, rastgele metin getir, yazı puntosunu büyüt/küçült ve A4 kağıda temiz şekilde yazdır.`;
+const description = `Adalet Bakanlığı PGM, CTE ve HSK’ya ait ${SINAV_METNI} kâtiplik sınav metnini veya kendi metnini seç, rastgele metin getir, yazı puntosunu büyüt/küçült ve A4 kağıda temiz şekilde yazdır.`;
 const keywords = hizmetAnahtarKelimeleri('onparmak');
 ---
 <SubdomainLayout
@@ -27,7 +28,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         <div>
           <div class="op-eyebrow">A4 KAĞIT ÇALIŞMA SAYFASI</div>
           <h1>Metin seç ve yazdır</h1>
-          <p>{klavyeOzet.gruplar.length} grup ve {klavyeOzet.toplamMetin} resmî sınav metninden seç veya rastgele getir; puntoyu kendine göre ayarla ve A4 kağıda yazdır.</p>
+          <p>{klavyeOzet.gruplar.length} grup içindeki {SINAV_METNI} sınav ve {CALISMA_METNI} çalışma metninden seç veya rastgele getir; puntoyu kendine göre ayarla ve A4 kağıda yazdır.</p>
         </div>
       </div>
     </div>

@@ -4,11 +4,11 @@ export const DERS_MIN_GRUP = 30;
 export const DERS_MIN_VURUS = 150;
 export const DERS_MIN_SURE_MS = 60_000;
 
-function turuUzunlastir(gruplar: string[]) {
+function turuUzunlastir(gruplar: string[], enAz = DERS_MIN_GRUP) {
   if (!gruplar.length) return '';
   const sonuc: string[] = [];
   let vurus = 0;
-  while (sonuc.length < DERS_MIN_GRUP || vurus < DERS_MIN_VURUS) {
+  while (sonuc.length < enAz || vurus < DERS_MIN_VURUS) {
     const grup = gruplar[sonuc.length % gruplar.length];
     vurus += grup.length + (sonuc.length ? 1 : 0);
     sonuc.push(grup);
@@ -25,6 +25,8 @@ export interface Ders {
   aciklama: string;
   tuslar: string;
   seviyeler: Seviye[];
+  /** Bir turda yazılacak en az kelime; verilmezse DERS_MIN_GRUP. */
+  grup?: number;
 }
 
 // Every group adds physical key positions in a stable order. A later drill may reuse earlier positions.
@@ -37,7 +39,7 @@ const temelTuslar = {
 export function dersAsamasi(ders: Ders) {
   const no = Number(ders.id.split('-')[1]);
   if (no >= 1 && no <= 8) return 'Temel';
-  if (no >= 17 || ders.id.includes('-ileri-') || ders.id.startsWith('f-hedef-')) return 'İleri';
+  if (no >= 17 || ders.id.includes('-ileri-') || ders.id.includes('-sinav-') || ders.id.startsWith('f-hedef-')) return 'İleri';
   return 'Uygulama';
 }
 
@@ -65,8 +67,8 @@ export function dersTuru(ders: Ders, seviye: number, deneme: number) {
   }
 
   // Dönüşler metnin kelime sırasını korur ve yeterli uzunluk sağlanır.
-  const baslangic = ham.length ? (deneme * DERS_MIN_GRUP) % ham.length : 0;
-  const metin = turuUzunlastir([...ham.slice(baslangic), ...ham.slice(0, baslangic)]);
+  const baslangic = ham.length ? (deneme * (ders.grup ?? DERS_MIN_GRUP)) % ham.length : 0;
+  const metin = turuUzunlastir([...ham.slice(baslangic), ...ham.slice(0, baslangic)], ders.grup);
   return { metin, odak: [], yonerge: 'Ritmini koru ve zorlandığın tuşlara parmak rehberinden bak.' };
 }
 

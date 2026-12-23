@@ -1,3 +1,5 @@
+import { gunlukPlan } from '../lib/onparmak-gunluk-plan';
+import { planDevamHtml } from '../lib/onparmak-plan-gorunum';
 import { aracKullanildi } from './hesaplama-sayaci';
 import { yerindeListe } from './arama-konumu';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
@@ -888,7 +890,7 @@ if (root) {
       tamamla: 'Metni Bitirme (Kronometre ↑)',
       blok: `Parça Odak · Blok ${aktifBlokIdx + 1} / ${Math.max(1, bloklar.length)}`,
       zor: 'Zor Kelimeler Kampı (Seçili metinden)',
-      'sik-kelime': 'Sık Kelime Akışı (10FastFingers Tarzı)',
+      'sik-kelime': 'Sık Kelime Akışı',
       'zayif-tus': 'Zayıf Tuşlarım (Adaptif Pratik)',
       'zayif-ikili': 'Zayıf İkililer (N-gram / Bigram Gecikme Odak)',
       'yavas-harf': 'Yavaş harflerin yoğun olduğu Türkçe kelimeler',
@@ -2280,6 +2282,17 @@ if (root) {
     hataliPaneliGuncelle(guncelKelimeSonuc.depo);
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
+    if (params.get('plan') === '1') {
+      const kok = location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
+      elSonuc.insertAdjacentHTML('afterbegin', planDevamHtml(gunlukPlan({
+        gecmis: gecmisOku(),
+        telemetri: telemetriOku(localStorage, klavyeDuzeni),
+        duzen: klavyeDuzeni,
+        gruplar: veri?.gruplar ?? [],
+        hataliKelime: Object.keys(guncelKelimeSonuc.depo.aktif).length,
+        kok,
+      }), kok));
+    }
     siralamayaGonder(tamYazilanMetniAl(), gecenSn);
     void cikisSozu.finally(() => {
       requestAnimationFrame(() => {
@@ -3923,7 +3936,7 @@ if (root) {
       }
 
       if (qId || qGrup || paylasilan.sure || paylasilan.mod || paylasilan.yontem) {
-        aktifPaylasimNotu = `Paylaşılan bağlantı · ${guncelPaylasimBilgisi().ozet}`;
+        aktifPaylasimNotu = `${params.get('plan') === '1' ? 'Bugünkü çalışma' : 'Paylaşılan bağlantı'} · ${guncelPaylasimBilgisi().ozet}`;
       }
 
       metniYukle();
@@ -3933,8 +3946,12 @@ if (root) {
       elYukleniyor.hidden = true;
       if (params.get('baslat') === '1') {
         requestAnimationFrame(() => {
+          // Plandan gelen kullanıcı zaten "Başlat"a bastı: ayar penceresi yerine geri sayım ya da hazır kutu açılır.
+          const plandan = params.get('plan') === '1';
+          if (plandan) tamEkranTeklifEdildi = true;
           elSahne.scrollIntoView({ behavior: 'smooth', block: 'start' });
           elGiris.focus();
+          if (plandan && oturumModu === 'sinav') geriSayimlaBaslat(true);
         });
       }
     })
