@@ -3,6 +3,7 @@ import { enCokOkunan } from '../lib/sozluk';
 import { sonSira } from '../lib/sayfa-sirasi';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import { yeniOnce } from '../lib/yazi-sirasi';
 import Layout from '../layouts/Layout.astro';
 import { donemAraligi, gun } from '../lib/bicim';
 import Icon from '../components/Icon.astro';
@@ -25,7 +26,7 @@ const kat = guncelKatsayilar();
 const tarih = (v: string | Date) => gun(new Date(v).toISOString());
 
 const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data.kategori?.includes('Haberler')))
-  .sort((a,b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id,'tr'))
+  .sort(yeniOnce)
   .slice(0, 10);
 
 // Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 kayıt (liste görünümü)

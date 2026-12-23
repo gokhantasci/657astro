@@ -56,6 +56,7 @@ function govdeyiAl(metin) {
 export function adaylar() {
   const paylasilan = new Set(durumOku().map(x => x.url));
   const bugun = istanbul();
+  const saatler = existsSync('src/data/yazi-saatleri.json') ? JSON.parse(readFileSync('src/data/yazi-saatleri.json', 'utf8')) : {};
   const out = [];
   for (const ad of readdirSync(YAZILAR)) {
     if (!ad.endsWith('.md')) continue;
@@ -73,9 +74,9 @@ export function adaylar() {
     const slug = ad.replace(/\.md$/, '');
     const url = `${SITE}/${encodeURI(slug)}/`;
     if (paylasilan.has(url)) continue;
-    out.push({ title: f.title, description: f.description || '', kategori: f.kategori, date: tarih, etiketler: Array.isArray(f.etiketler) ? f.etiketler : [], gorsel: f.gorsel, url, id: createHash('sha1').update(url).digest('hex').slice(0, 12) });
+    out.push({ title: f.title, description: f.description || '', kategori: f.kategori, date: tarih, saat: saatler[slug] ?? '9', etiketler: Array.isArray(f.etiketler) ? f.etiketler : [], gorsel: f.gorsel, url, id: createHash('sha1').update(url).digest('hex').slice(0, 12) });
   }
-  return out.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'tr'));
+  return out.sort((a, b) => b.date.localeCompare(a.date) || b.saat.localeCompare(a.saat) || a.title.localeCompare(b.title, 'tr'));
 }
 
 async function kartUret(dist) {

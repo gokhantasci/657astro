@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { yeniOnce } from '../lib/yazi-sirasi';
 import { okunma } from '../lib/okunma';
 
 interface TickerItem {
@@ -11,7 +12,7 @@ interface TickerItem {
 
 const yazilar = await getCollection('yazilar', (y) => !y.data.taslak);
 const sonYazilar = [...yazilar]
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .sort(yeniOnce)
   .slice(0, 8)
   .map((y): TickerItem => ({
     tur: 'son',

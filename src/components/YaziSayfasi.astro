@@ -5,6 +5,7 @@ import Okunma from './Okunma.astro';
 import Icon from './Icon.astro';
 import Paylas from './Paylas.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { yeniOnce } from '../lib/yazi-sirasi';
 import { Picture, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import YaziKarti from './YaziKarti.astro';
@@ -42,7 +43,7 @@ const path = `/${yazi.id}/`;
 const okumaDakika = tahminiOkumaSuresi(yazi.body ?? '');
 const gun = (t: Date) => t.toISOString().slice(0, 10);
 const tarih = (t: Date) => gorunenGun(t.toISOString());
-const tumYazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+const tumYazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort(yeniOnce);
 const buEtiketSluglari = new Set([
   ...(d.etiketler ?? []).map(etiketSlug),
   ...(d.odakAnahtar ? [etiketSlug(d.odakAnahtar)] : []),
@@ -58,7 +59,7 @@ const yakinlikPuani = (aday: CollectionEntry<'yazilar'>) => {
 };
 const iliskiliSirali = tumYazilar
   .filter(y => y.id !== yazi.id)
-  .sort((a, b) => yakinlikPuani(b) - yakinlikPuani(a) || +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+  .sort((a, b) => yakinlikPuani(b) - yakinlikPuani(a) || yeniOnce(a, b));
 const sagIlgili = iliskiliSirali.slice(0, 6);
 const digerleri = iliskiliSirali.slice(6, 10);
 const gorunenIds = new Set([...sagIlgili, ...digerleri].map(y => y.id));

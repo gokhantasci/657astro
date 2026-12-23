@@ -6,6 +6,7 @@ import { dpbGorusleri, dpbYol } from '../../lib/dpb';
 import { buyukHarfDuzelt } from '../../lib/bicim';
 import {genelgeler,genelgeYol} from '../../lib/genelgeler';
 import {getCollection} from 'astro:content';
+import { yeniOnce } from '../../lib/yazi-sirasi';
 import {markdownSayfalari} from '../../lib/belge-markdown';
 import {bultenGorusYolu,bultenMetni} from '../../lib/dpb-bulten';
 
@@ -15,7 +16,7 @@ const duz = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(
 export const GET: APIRoute = async () => {
   const belgeMetinleri=new Map((await getCollection('belgeler')).map(b=>[b.data.sha256,markdownSayfalari(b.body??'').map(p=>p.metin).join(' ')]));
   const yazilar = (await getCollection('yazilar', (y) => !y.data.taslak))
-    .sort((a, b) => +b.data.date - +a.data.date);
+    .sort(yeniOnce);
   const satirlar: [string, string, string, string, string][] = [
     ...yazilar.map(({ id, data }): [string, string, string, string, string] => [
       'Yazılar', data.title, `/${id}/`, data.description,

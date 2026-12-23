@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test tests/personel-haberleri.node.mjs tests/haber-url.node.mjs tests/instagram-kart.node.mjs tests/kesif-donem.node.mjs tests/asgari-ucret-etkileri.node.mjs
+      - run: node --test tests/haber-sirasi.node.mjs tests/personel-haberleri.node.mjs tests/haber-url.node.mjs tests/instagram-kart.node.mjs tests/kesif-donem.node.mjs tests/asgari-ucret-etkileri.node.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -56,6 +56,12 @@ jobs:
         continue-on-error: true
       - name: Asgari ücret haberlerini eşitle
         run: node scripts/asgari-ucret-haberi.mjs
+      # Aynı günün haberleri yayın saatine göre sıralanır; saat, yazının depoya ilk girdiği andır.
+      - name: Yazıların yayın saatleri
+        run: |
+          git fetch --quiet --shallow-since="7 days ago" origin "$GITHUB_SHA" || true
+          node scripts/yazi-saatleri.mjs
+        continue-on-error: true
       - name: Derleme
         run: npm run build
         env:

@@ -20,10 +20,10 @@ export function haberTekillikAnahtari(h: { source: string; title: string; url: s
   return `t\0${baslikNorm(h.title)}`;
 }
 
-export function haberTekillestir<T extends { source: string; title: string; url: string; date: string; createdAt?: string; institution?: string }>(liste: T[]): T[] {
+export function haberTekillestir<T extends { source: string; title: string; url: string; date: string; createdAt?: string; ilkGorulme?: string; institution?: string }>(liste: T[]): T[] {
   const sirali = [...liste].sort((a, b) =>
     b.date.localeCompare(a.date) ||
-    (b.createdAt ?? '').localeCompare(a.createdAt ?? '') ||
+    (b.createdAt ?? b.ilkGorulme ?? '').localeCompare(a.createdAt ?? a.ilkGorulme ?? '') ||
     kaynakOnceligi(a.source) - kaynakOnceligi(b.source) ||
     (a.institution ?? a.source).localeCompare(b.institution ?? b.source, 'tr') ||
     a.url.localeCompare(b.url),

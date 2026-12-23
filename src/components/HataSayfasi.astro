@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { yeniOnce } from '../lib/yazi-sirasi';
 import sayaclar from '../../services/oneriler/arac-sayaclari.json';
 import AnaAltbilgi from './AnaAltbilgi.astro';
 import tokens from '../styles/tokens.css?raw';
@@ -11,7 +12,7 @@ interface Props {kod:HataKodu;onizleme?:boolean}
 const {kod,onizleme=false}=Astro.props;
 const hata=hataBilgisi(kod),{baslik,aciklama,arama,tekrar}=hata;
 const haberler = kod === 404 ? (await getCollection('yazilar', y => !y.data.taslak && y.data.kategori?.includes('Haberler')))
- .sort((a,b) => +b.data.date - +a.data.date).map(y=>['/'+y.id+'/',y.data.title]) : [];
+ .sort(yeniOnce).map(y=>['/'+y.id+'/',y.data.title]) : [];
 const istemci=kod==='4xx'||typeof kod==='number'&&kod<500;
 // GitHub Pages yeniden yazma yapamaz: paylaşılan hesap adresi 404'e düşerse araç sayfası aynı adreste açılır.
 // GitHub Pages proje yolunda da çalışsın diye kökler taban yoluyla verilir.
