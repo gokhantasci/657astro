@@ -329,10 +329,10 @@ test('E2E: İş kazası tazminat, Nafaka artışı, İnfaz ve Mevduat Faizi etki
   await expect(page.locator('[data-nf-tedbir]')).toBeVisible();
 
   await page.goto('/infaz-yatar-hesaplama/');
-  await expect(page.locator('[data-inf="kalanKurum"]')).toContainText('365 gün');
+  await expect(page.locator('[data-inf="ozetNot"]')).toContainText('365 gün');
   await page.locator('#sucTuru').selectOption('kasten-oldurme');
   await page.locator('#yil').fill('15');
-  await expect(page.locator('[data-inf="kalanKurum"]')).toContainText('3285 gün');
+  await expect(page.locator('[data-inf="ozetNot"]')).toContainText('3.285 gün');
 
   await page.goto('/faiz-hesaplama/');
   await page.locator('#tur').selectOption('mevduat');

@@ -2,40 +2,54 @@
 import Layout from '../../layouts/Layout.astro';
 import { ayarlar } from '../../lib/settings';
 import { gun } from '../../lib/bicim';
-import {
-  gunMetni,
-  INFAZ_ESIK_TARIHLERI,
-  INFAZ_SUC_TURLERI,
-  infazYatarHesapla,
-  type InfazGirdi,
-} from '../../lib/infaz-yatar';
+import { gunMetni, INFAZ_ESIK_TARIHLERI, INFAZ_SUC_TURLERI, infazYatarHesapla } from '../../lib/infaz-yatar';
+import { infazGorunum } from '../../lib/infaz-gorunum';
 
 const site = ayarlar.site.url;
 const path = '/infaz-yatar-hesaplama/';
-const title = 'İnfaz ve Yatar Hesaplama (5275 CGTİK Tam Müddetname Robotu)';
+const title = 'İnfaz Hesaplama: Koşullu Salıverilme, Açık Kurum ve Denetimli Serbestlik';
 const description =
-  '5275 sayılı Kanun m. 107, 108, 105/A, Geçici m. 6, Geçici m. 10/6 ve 04.06.2025 1/10 kurum şartına göre koşullu salıverilme, açık cezaevi ve denetimli serbestlik hesabı.';
+  'Hapis cezasının ne kadarının ceza infaz kurumunda geçirileceğini, açık kuruma ayrılma, denetimli serbestlik ve koşullu salıverilme tarihlerini 5275 sayılı Kanuna göre hesaplayın.';
 
-const varsayilan: InfazGirdi = {
-  ceza: { yil: 4, ay: 0, gun: 0 },
-  sucTuru: 'genel',
-  sucTarihi: '2024-06-15',
-  tekerrur: 'yok',
-  ozelDurum: 'yok',
-  mahsupGun: 0,
-  infazBaslangic: '2026-11-11',
-  gecici10Uygula: true,
-  taksirli: false,
-  eseKarsi: false,
-};
+const bugun = new Date().toISOString().slice(0, 10);
+const ilk = infazYatarHesapla({ ceza: { yil: 4 }, sucTarihi: '2024-06-15', infazBaslangic: bugun });
+const g = infazGorunum(ilk, { bugun, giris: bugun });
+const KANUN = 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5275.pdf';
+const YONETMELIK = 'https://www.mevzuat.gov.tr/mevzuatmetin/yonetmelik/7.5.16564.pdf';
 
-const ilk = infazYatarHesapla(varsayilan);
-const acikModMetni = (r: typeof ilk) =>
-  r.acik.durum === 'dogrudan'
-    ? 'Doğrudan açık ceza infaz kurumu (5275 m. 14/2)'
-    : r.acik.durum === 'istisna'
-      ? 'Özel istisna / Kurul tespiti gerekli'
-      : `Kapalıdan açığa geçiş (${gunMetni(r.acik.gun)})`;
+// Sık aranan ceza süreleri: genel oran, tutukluluk ve tekerrür yok, suç tarihi 04.06.2025 sonrası.
+const ornekHesap = (yil: number) => infazYatarHesapla({ ceza: { yil }, sucTarihi: '2026-01-01' });
+const ornekler = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20].map((yil) => ({ yil, r: ornekHesap(yil) }));
+const kurum = (yil: number) => gunMetni(ornekHesap(yil).kurumGun);
+
+const oranlar = [
+  ['1/2', 'Kanunda ayrıca sayılmayan suçlar: hırsızlık, dolandırıcılık, yağma, tehdit, hakaret, kasten yaralama, taksirli suçlar', 'm. 107/2'],
+  ['2/3', 'Kasten öldürme, işkence ve eziyet, TCK 102/1, 104/1 ve 105, özel hayata karşı suçlar, örgüt faaliyeti kapsamındaki suçlar, tekerrür hâli', 'm. 107/2, 107/4, 108/1'],
+  ['3/4', 'Uyuşturucu ticareti (TCK 188), TCK 102/2, 103 ve 104/2-3, terör suçları, ikinci defa tekerrür hâli', 'm. 108/3, 108/9; 3713 s.K. m. 17'],
+  ['24 yıl', 'Müebbet hapis. Örgüt faaliyetinde 30, tekerrürde ve çocuğa karşı işlenen suçta 33 yıl', 'm. 107/2, 107/4, 108/1, 108/8'],
+  ['30 yıl', 'Ağırlaştırılmış müebbet hapis. Örgüt faaliyetinde 36, tekerrürde ve çocuğa karşı işlenen suçta 39 yıl', 'm. 107/2, 107/4, 108/1, 108/8'],
+];
+const donemler = [
+  ['30.03.2020 ve öncesi', 'Koşullu salıverilmeye 3 yıl kala. İstisna suçlarda 1 yıl kala. Geçici m. 10/6 şartları varsa 3 yıl daha erken.', 'Geçici m. 6, 10/6'],
+  ['31.03.2020 – 31.07.2023', 'Koşullu salıverilmeye 1 yıl kala. Açık kurumda en az 3 ay kalmış olanlar için 3 yıl daha erken; istisna suçlar hariç.', 'm. 105/A, Geçici m. 10/6'],
+  ['01.08.2023 – 03.06.2025', 'Koşullu salıverilmeye 1 yıl kala.', 'm. 105/A/1'],
+  ['04.06.2025 ve sonrası', 'Koşullu salıverilmeye 1 yıl kala. Koşullu salıverilmeye kadar gereken sürenin en az onda biri, 5 günden az olmamak üzere, kurumda geçirilir.', 'm. 105/A/1'],
+];
+const DONEM_DUGMELERI = [
+  { son: INFAZ_ESIK_TARIHLERI.GECICI_6, bas: '', ad: '30.03.2020 ve öncesi' },
+  { bas: '2020-03-31', son: INFAZ_ESIK_TARIHLERI.GECICI_10, ad: '31.03.2020 – 31.07.2023' },
+  { bas: '2023-08-01', son: '2025-06-03', ad: '01.08.2023 – 03.06.2025' },
+  { bas: INFAZ_ESIK_TARIHLERI.ONDA_BIR, son: '', ad: '04.06.2025 ve sonrası' },
+];
+
+const sorular = [
+  { soru: '4 yıl hapis cezası alan ne kadar kurumda kalır?', cevap: `Genel orana tabi, 4 Haziran 2025 ve sonrasında işlenen bir suçta koşullu salıverilme için 2 yıl gerekir. Bunun son 1 yılı denetimli serbestlikle geçirilebildiğinden kurumda ${kurum(4)} kalınır. Gözaltı ve tutukluluk süresi bundan ayrıca düşülür.` },
+  { soru: '2 yıl hapis cezası alan kurumda kalır mı?', cevap: `Suç 4 Haziran 2025 ve sonrasında işlenmişse koşullu salıverilmeye kadar gereken sürenin en az onda biri kurumda geçirilir; genel oranda bu süre ${kurum(2)}dür. Daha önce işlenen suçlarda onda bir şartı aranmaz.` },
+  { soru: 'Müebbet hapis cezası kaç yıldır?', cevap: 'Müebbet hapis ömür boyu sürer; koşullu salıverilme için müebbette 24, ağırlaştırılmış müebbette 30 yıl kurumda geçirilir. Örgüt faaliyetinde 30 ve 36, tekerrürde ve çocuğa karşı işlenen suçlarda 33 ve 39 yıl aranır.' },
+  { soru: 'Kaç yıla kadar olan cezalar doğrudan açık kurumda çektirilir?', cevap: 'Kasıtlı suçlarda toplam 3 yıl, taksirli suçlarda toplam 5 yıl veya daha az hapis cezaları doğrudan açık kurumda infaz edilir. Terör, örgüt ve cinsel dokunulmazlığa karşı suçlar ile ikinci defa mükerrirler bunun dışındadır (5275 s.K. m. 14/2).' },
+  { soru: 'Denetimli serbestlik kaç yıldır?', cevap: 'Kural olarak koşullu salıverilmeye 1 yıl veya daha az kalmasıdır. 0–6 yaş çocuğu olan kadın hükümlüde 2, ağır hastalık, engellilik veya kocama hâlinde 3 yıldır. 30 Mart 2020’ye kadar işlenen suçlarda geçici madde 6’daki daha uzun süreler uygulanır.' },
+  { soru: 'Gözaltında ve tutuklulukta geçen süre cezadan düşülür mü?', cevap: 'Evet. Hüküm kesinleşmeden önce özgürlüğü kısıtlayan bütün süreler hapis cezasından indirilir (5237 sayılı Türk Ceza Kanunu m. 63).' },
+];
 
 const jsonLd = [
   {
@@ -57,7 +71,12 @@ const jsonLd = [
     inLanguage: 'tr-TR',
     isAccessibleForFree: true,
     description,
-    citation: 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5275.pdf',
+    citation: KANUN,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: sorular.map((s) => ({ '@type': 'Question', name: s.soru, acceptedAnswer: { '@type': 'Answer', text: s.cevap } })),
   },
 ];
 ---
@@ -75,333 +94,346 @@ const jsonLd = [
       <div class="portal-sayfa-basligi__satir">
         <div class="dir__head">
           <h1>İnfaz ve yatar hesaplama</h1>
-          <p>{description}</p>
-        </div>
-        <div class="portal-sayfa-basligi__eylem">
-          <span class="chip">5275 s.K. · Geçici m. 6 / m. 10 · 1/10 Kuralı</span>
+          <p>Cezanın ne kadarının kurumda geçirileceğini ve açık kurum, denetimli serbestlik, koşullu salıverilme tarihlerini gösterir.</p>
         </div>
       </div>
     </div>
   </header>
 
   <div class="container page">
-    <p class="maas-not">
-      Suç türü kataloğu, tekerrür, açık kuruma geçiş, Geçici m. 6 / Geçici m. 10/6 ve 04.06.2025 sonrası 1/10 kurum şartını uygular. Resmî müddetname yerine geçmez; birden çok cezanın toplanması ayrıca değerlendirilir.
-    </p>
-
     <div class="arac">
       <section class="panel" data-solid aria-labelledby="inf-girdi">
         <div class="panel__head">
-          <h2 id="inf-girdi">Ceza ve suç bilgileri</h2>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-inf-sifirla>Sıfırla</button>
+          <h2 id="inf-girdi">Ceza bilgileri</h2>
+          <div class="inf-eylem">
+            <button type="button" class="btn btn--quiet btn--kucuk" data-inf-ornek>Örnekle dene</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-inf-sifirla>Temizle</button>
+          </div>
         </div>
 
-        <form id="inf-form" class="maas-form">
+        <form id="inf-form" class="maas-form" data-paylas-disi autocomplete="off">
           <fieldset class="inf-grup">
-            <legend>1. Hapis cezasının süresi</legend>
-            <div class="inf-uclu">
-              <div class="maas-alan">
-                <label for="yil">Yıl</label>
-                <input id="yil" name="yil" type="number" min="0" max="1000" value="4" required />
+            <legend>1. Ceza</legend>
+            <div class="inf-secenek" role="radiogroup" aria-label="Ceza türü">
+              <label><input type="radio" name="cezaTuru" value="sureli" checked /><span>Süreli hapis</span></label>
+              <label><input type="radio" name="cezaTuru" value="muebbet" /><span>Müebbet</span></label>
+              <label><input type="radio" name="cezaTuru" value="agirlastirilmis" /><span>Ağırlaştırılmış müebbet</span></label>
+            </div>
+            <div class="inf-grup__ic" data-inf-sureli>
+              <div class="inf-uclu">
+                <div class="maas-alan"><label for="yil">Yıl</label><input id="yil" name="yil" type="number" inputmode="numeric" min="0" max="1000" value="4" /></div>
+                <div class="maas-alan"><label for="ay">Ay</label><input id="ay" name="ay" type="number" inputmode="numeric" min="0" max="11" value="0" /></div>
+                <div class="maas-alan"><label for="gun">Gün</label><input id="gun" name="gun" type="number" inputmode="numeric" min="0" max="29" value="0" /></div>
               </div>
-              <div class="maas-alan">
-                <label for="ay">Ay</label>
-                <input id="ay" name="ay" type="number" min="0" max="11" value="0" required />
-              </div>
-              <div class="maas-alan">
-                <label for="gun">Gün</label>
-                <input id="gun" name="gun" type="number" min="0" max="29" value="0" required />
+              <div class="inf-hizli" role="group" aria-label="Sık kullanılan süreler">
+                {[1, 2, 3, 5, 8, 10, 15].map((y) => <button type="button" data-inf-yil={y}>{y} yıl</button>)}
               </div>
             </div>
           </fieldset>
 
           <fieldset class="inf-grup">
-            <legend>2. Suç türü ve suç tarihi</legend>
+            <legend>2. Suç</legend>
             <div class="maas-alan">
-              <label for="sucTuru">Suç kategorisi (5275 s.K. infaz oranı)</label>
+              <label for="sucTuru">Suç türü</label>
               <select id="sucTuru" name="sucTuru">
-                {INFAZ_SUC_TURLERI.map((s) => (
-                  <option value={s.id} selected={s.id === 'genel'}>{s.ad}</option>
-                ))}
+                {INFAZ_SUC_TURLERI.map((s) => <option value={s.id} selected={s.id === 'genel'}>{s.ad}</option>)}
               </select>
             </div>
-            <div class="maas-form__grid">
-              <div class="maas-alan">
-                <label for="sucTarihi">Suçun işlendiği tarih</label>
-                <input id="sucTarihi" name="sucTarihi" type="date" value={varsayilan.sucTarihi} required />
-              </div>
-              <div class="maas-alan">
-                <label for="infazBaslangic">Cezaevine giriş tarihi (isteğe bağlı)</label>
-                <input id="infazBaslangic" name="infazBaslangic" type="date" value={varsayilan.infazBaslangic} />
-              </div>
+            <div class="maas-alan">
+              <label for="sucTarihi">Suç tarihi</label>
+              <input id="sucTarihi" name="sucTarihi" type="date" value="2024-06-15" max={bugun} required />
             </div>
-
-            <label class="inf-check" data-inf-taksirli-alani>
-              <input id="taksirli" name="taksirli" type="checkbox" />
-              <span>Taksirli suç (5 yıl ve altı doğrudan açık kuruma ayrılma — m. 14/2-b)</span>
-            </label>
-            <label class="inf-check" data-inf-ese-alani hidden>
-              <input id="eseKarsi" name="eseKarsi" type="checkbox" />
-              <span>Suç eşe karşı işlendi (açığa ayrılmada 3 yıldan az kalma sınırı)</span>
-            </label>
-            <label class="inf-check" data-inf-g10-alani>
-              <input id="gecici10Uygula" name="gecici10Uygula" type="checkbox" checked />
-              <span>31.07.2023 ve öncesi Geçici m. 10/6 (+3 yıl erken denetimli serbestlik) uygulansın</span>
-            </label>
+            <div class="inf-hizli" role="group" aria-label="Suç tarihinin dönemi">
+              {DONEM_DUGMELERI.map((d) => <button type="button" data-inf-donem={d.son} data-inf-donem-bas={d.bas} aria-pressed="false">{d.ad}</button>)}
+            </div>
+            <p class="maas-not">Tam tarihi bilmiyorsanız dönemi seçin; infaz kuralı döneme göre değişir.</p>
+            <label class="inf-check" data-inf-taksirli-alani><input name="taksirli" type="checkbox" /><span>Taksirli suç</span></label>
+            <label class="inf-check" data-inf-ese-alani hidden><input name="eseKarsi" type="checkbox" /><span>Suç eşe karşı işlendi</span></label>
+            <label class="inf-check" data-inf-cocuga-alani hidden><input name="cocugaKarsi" type="checkbox" /><span>Suç çocuğa karşı işlendi</span></label>
           </fieldset>
 
           <fieldset class="inf-grup">
-            <legend>3. Tekerrür, özel durum ve mahsup</legend>
+            <legend>3. Gözaltı ve tutukluluk</legend>
+            <div class="inf-secenek inf-secenek--dik" role="radiogroup" aria-label="Tutukluluk durumu">
+              <label><input type="radio" name="durum" value="yok" checked /><span>Hiç gözaltına alınmadı veya tutuklanmadı</span></label>
+              <label><input type="radio" name="durum" value="sure" /><span>Bir süre kaldı, sonra bırakıldı</span></label>
+              <label><input type="radio" name="durum" value="iceride" /><span>Hâlen kurumda</span></label>
+            </div>
+            <div class="inf-grup__ic" data-inf-mahsup hidden>
+              <div class="maas-alan">
+                <label for="mahsupGun">Toplam gün (tarihleri bilmiyorsanız)</label>
+                <input id="mahsupGun" name="mahsupGun" type="number" inputmode="numeric" min="0" max="36500" value="0" />
+              </div>
+              <div class="inf-satirlar" data-inf-donemler></div>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-inf-donem-ekle>Tarih aralığı ekle</button>
+              <p class="maas-not">Bırakıldığı gün sayılmaz. Aynı gün bırakılan için 1 gün sayılır.</p>
+            </div>
             <div class="maas-alan">
-              <span class="inf-etiket" id="inf-tek-etiket">Tekerrür durumu (m. 108)</span>
-              <div class="inf-radio-grid" role="radiogroup" aria-labelledby="inf-tek-etiket">
-                <label class="inf-radio-kart">
-                  <input type="radio" name="tekerrur" value="yok" checked />
-                  <span>Tekerrür yok</span>
-                </label>
-                <label class="inf-radio-kart">
-                  <input type="radio" name="tekerrur" value="birinci" />
-                  <span>1. tekerrür (en az 2/3)</span>
-                </label>
-                <label class="inf-radio-kart">
-                  <input type="radio" name="tekerrur" value="ikinci" />
-                  <span>2. tekerrür (en az 3/4)</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="inf-uclu" data-inf-onceki-alani hidden>
-              <div class="maas-alan">
-                <label for="oncekiYil">Önceki ceza: Yıl</label>
-                <input id="oncekiYil" name="oncekiYil" type="number" min="0" max="100" value="0" />
-              </div>
-              <div class="maas-alan">
-                <label for="oncekiAy">Ay</label>
-                <input id="oncekiAy" name="oncekiAy" type="number" min="0" max="11" value="0" />
-              </div>
-              <div class="maas-alan">
-                <label for="oncekiGun">Gün</label>
-                <input id="oncekiGun" name="oncekiGun" type="number" min="0" max="29" value="0" />
-              </div>
-            </div>
-
-            <div class="maas-form__grid">
-              <div class="maas-alan">
-                <label for="ozelDurum">Özel durum (m. 105/A-3 / Geçici m. 6)</label>
-                <select id="ozelDurum" name="ozelDurum">
-                  <option value="yok" selected>Yok</option>
-                  <option value="kadin-cocuk">0–6 yaş çocuğu olan kadın hükümlü</option>
-                  <option value="yasli">70 yaşını bitirmiş hükümlü</option>
-                  <option value="agir-hasta">Ağır hastalık / engellilik / kocama</option>
-                </select>
-              </div>
-              <div class="maas-alan">
-                <label for="mahsupGun">Gözaltı / tutukluluk mahsup (gün)</label>
-                <input id="mahsupGun" name="mahsupGun" type="number" min="0" max="365000" value="0" />
-              </div>
+              <label for="infazBaslangic" data-inf-giris-etiket>Kuruma giriş tarihi</label>
+              <input id="infazBaslangic" name="infazBaslangic" type="date" value={bugun} />
             </div>
           </fieldset>
 
+          <details class="inf-grup inf-ozel" data-inf-ozel>
+            <summary>4. Özel durumlar <span data-inf-ozel-sayi>Tekerrür, yaş, sağlık, birden fazla ceza</span></summary>
+            <div class="inf-grup__ic">
+              <div class="maas-form__grid">
+                <div class="maas-alan">
+                  <label for="tekerrur">Tekerrür</label>
+                  <select id="tekerrur" name="tekerrur" data-yerel>
+                    <option value="yok" selected>Yok</option>
+                    <option value="birinci">Hükümde tekerrür uygulandı</option>
+                    <option value="ikinci">İkinci defa tekerrür uygulandı</option>
+                  </select>
+                </div>
+                <div class="maas-alan">
+                  <label for="ozelDurum">Kişisel durum</label>
+                  <select id="ozelDurum" name="ozelDurum" data-yerel>
+                    <option value="yok" selected>Yok</option>
+                    <option value="kadin-cocuk">0–6 yaş çocuğu olan kadın</option>
+                    <option value="yasli">70 yaşını bitirmiş</option>
+                    <option value="agir-hasta">Ağır hastalık, engellilik veya kocama raporu var</option>
+                    <option value="agir-hasta-65">Aynı rapor var ve 65 yaşını bitirmiş</option>
+                  </select>
+                </div>
+              </div>
+              <div class="inf-uclu" data-inf-onceki-alani hidden>
+                <div class="maas-alan"><label for="oncekiYil">Önceki ceza: yıl</label><input id="oncekiYil" name="oncekiYil" type="number" inputmode="numeric" min="0" max="100" value="0" /></div>
+                <div class="maas-alan"><label for="oncekiAy">Ay</label><input id="oncekiAy" name="oncekiAy" type="number" inputmode="numeric" min="0" max="11" value="0" /></div>
+                <div class="maas-alan"><label for="oncekiGun">Gün</label><input id="oncekiGun" name="oncekiGun" type="number" inputmode="numeric" min="0" max="29" value="0" /></div>
+              </div>
+              <label class="inf-check" data-inf-orgut-alani><input name="orgutFaaliyeti" type="checkbox" /><span>Suç, örgütün faaliyeti çerçevesinde işlendi</span></label>
+              <label class="inf-check"><input name="cocukHukumlu" type="checkbox" /><span>Suç tarihinde 18 yaşından küçüktü</span></label>
+              <div class="maas-alan" data-inf-dogum-alani hidden>
+                <label for="dogumTarihi">Doğum tarihi</label>
+                <input id="dogumTarihi" name="dogumTarihi" type="date" max={bugun} />
+              </div>
+              <label class="inf-check" data-inf-g10-alani><input name="gecici10Uygula" type="checkbox" checked /><span>3 yıl erken denetimli serbestlik uygulansın (Geçici m. 10/6)</span></label>
+              <div class="inf-satirlar" data-inf-ekler></div>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-inf-ek-ekle>Başka ceza ekle</button>
+            </div>
+          </details>
+
           <p class="arac__hata" role="alert" data-inf-hata hidden></p>
-          <button type="submit" class="btn">İnfazı hesapla</button>
+          <button type="submit" class="btn">Hesapla</button>
+          <p class="maas-not">Hesap tarayıcınızda yapılır; girdiğiniz bilgiler sunucuya gönderilmez ve kaydedilmez.</p>
         </form>
       </section>
 
-      <section class="panel sonuc" data-solid aria-labelledby="inf-sonuc">
+      <section class="panel sonuc inf-sonuc" data-solid aria-labelledby="inf-sonuc" data-inf-sonuc>
         <div class="panel__head">
-          <h2 id="inf-sonuc">Müddetname özeti</h2>
+          <h2 id="inf-sonuc">Sonuç</h2>
         </div>
         <div class="sonuc__ana" role="status" aria-live="polite">
-          <p class="sonuc__etiket">Cezaevinde kalacak kalan süre</p>
-          <p class="sonuc__deger num" data-inf="kalanKurum">{gunMetni(ilk.kalanKurumGun)} ({ilk.kalanKurumGun} gün)</p>
-          <p class="sonuc__aciklama" data-inf="ozetNot">
-            Oran: {ilk.oran[0]}/{ilk.oran[1]} ({ilk.oranDayanak}) · Toplam ceza {gunMetni(ilk.toplamGun)}
-          </p>
+          <p class="sonuc__etiket" data-inf="etiket">{g.etiket}</p>
+          <p class="sonuc__deger num" data-inf="kalanKurum">{g.ana}</p>
+          <p class="sonuc__aciklama" data-inf="ozetNot">{g.ozet}</p>
         </div>
-
+        <ol class="inf-takvim" data-inf="takvim" aria-label="İnfaz takvimi">
+          {g.takvim.map((t) => <li><time datetime={t.tarih}>{gun(t.tarih)}</time><div><strong>{t.ad}</strong><span>{t.aciklama}</span></div></li>)}
+        </ol>
         <dl class="sonuc__satirlar" data-inf="satirlar">
-          <div><dt>Toplam hükmedilen ceza</dt><dd class="num">{gunMetni(ilk.toplamGun)} ({ilk.toplamGun} gün)</dd></div>
-          <div><dt>Koşullu salıverilme süresi</dt><dd class="num">{gunMetni(ilk.kosulluGun)} ({ilk.kosulluGun} gün)</dd></div>
-          <div><dt>Açık cezaevi statüsü</dt><dd class="num">{acikModMetni(ilk)}</dd></div>
-          <div><dt>Kapalı kurum süresi (mahsup dâhil)</dt><dd class="num">{gunMetni(ilk.kapaliGun)} ({ilk.kapaliGun} gün)</dd></div>
-          <div><dt>Açık kurum süresi</dt><dd class="num">{gunMetni(ilk.acikGun)} ({ilk.acikGun} gün)</dd></div>
-          <div><dt>Denetimli serbestlik süresi</dt><dd class="num">{gunMetni(ilk.denetimliGun)} ({ilk.denetimliGun} gün)</dd></div>
-          <div><dt>Şartla tahliye sonrası denetim</dt><dd class="num">{gunMetni(ilk.denetimSuresiGun)} ({ilk.denetimSuresiGun} gün)</dd></div>
-          {ilk.tarihler && (
-            <>
-              <div><dt>Denetimli serbestliğe ayrılma tarihi</dt><dd class="num">{gun(ilk.tarihler.denetimliSerbestlik)}</dd></div>
-              <div><dt>Koşullu salıverilme tarihi</dt><dd class="num">{gun(ilk.tarihler.kosulluSaliverilme)}</dd></div>
-              <div><dt>Hak ederek tahliye tarihi</dt><dd class="num">{gun(ilk.tarihler.hakederekTahliye)}</dd></div>
-            </>
-          )}
+          {g.satirlar.map(([k, v]) => <div><dt>{k}</dt><dd class="num">{v}</dd></div>)}
         </dl>
-
-        <div class="inf-uyarilar" data-inf="aciklamalar">
-          {ilk.acik.aciklamalar.map((a) => <p class="maas-not">{a}</p>)}
-          {ilk.ds.aciklamalar.map((a) => <p class="maas-not">{a}</p>)}
-          {ilk.notlar.map((n) => <p class="maas-not">{n}</p>)}
+        <div class="inf-paylas">
+          <button type="button" class="btn btn--quiet btn--kucuk" data-inf-kopyala>Özeti kopyala</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-inf-baglanti>Bağlantıyı kopyala</button>
+          <button type="button" class="btn btn--quiet btn--kucuk" data-inf-yazdir>Yazdır veya PDF</button>
         </div>
+        <p class="maas-not inf-durum" role="status" data-inf-kopya-durum></p>
       </section>
     </div>
 
     <section class="panel" data-solid aria-labelledby="inf-dokum-baslik">
-      <div class="panel__head">
-        <h2 id="inf-dokum-baslik">İnfaz aşamaları dökümü</h2>
-        <button type="button" class="btn btn--quiet btn--kucuk" data-inf-kopyala>Özeti kopyala</button>
-      </div>
+      <div class="panel__head"><h2 id="inf-dokum-baslik">İnfaz aşamaları</h2></div>
       <div class="maas-tablo" role="region" tabindex="0" aria-label="İnfaz aşamaları tablosu">
-        <table class="grid grid--sayi veri-tablo">
-          <thead>
-            <tr>
-              <th scope="col">Aşama</th>
-              <th scope="col">Süre</th>
-              <th scope="col">Gün</th>
-              <th scope="col">Açıklama</th>
-            </tr>
-          </thead>
+        <table class="grid veri-tablo">
+          <thead><tr><th scope="col">Aşama</th><th scope="col" class="num">Süre</th><th scope="col" class="num">Gün</th><th scope="col">Açıklama</th></tr></thead>
           <tbody data-inf="tablo">
-            <tr>
-              <td data-etiket="Aşama">Kapalı ceza infaz kurumu</td>
-              <td class="num" data-etiket="Süre">{gunMetni(ilk.kapaliGun)}</td>
-              <td class="num" data-etiket="Gün">{ilk.kapaliGun}</td>
-              <td data-etiket="Açıklama">Açığa ayrılma veya mahsup süresi sınırı</td>
-            </tr>
-            <tr>
-              <td data-etiket="Aşama">Açık ceza infaz kurumu</td>
-              <td class="num" data-etiket="Süre">{gunMetni(ilk.acikGun)}</td>
-              <td class="num" data-etiket="Gün">{ilk.acikGun}</td>
-              <td data-etiket="Açıklama">Denetimli serbestliğe kadar açık kurum</td>
-            </tr>
-            <tr>
-              <td data-etiket="Aşama">Denetimli serbestlik</td>
-              <td class="num" data-etiket="Süre">{gunMetni(ilk.denetimliGun)}</td>
-              <td class="num" data-etiket="Gün">{ilk.denetimliGun}</td>
-              <td data-etiket="Açıklama">Koşullu salıverilmeye kadar kurum dışı infaz</td>
-            </tr>
-            <tr>
-              <td data-etiket="Aşama">Koşullu salıverilme sonrası denetim</td>
-              <td class="num" data-etiket="Süre">{gunMetni(ilk.denetimSuresiGun)}</td>
-              <td class="num" data-etiket="Gün">{ilk.denetimSuresiGun}</td>
-              <td data-etiket="Açıklama">Hak ederek tahliyeye kadar kalan süre</td>
-            </tr>
+            {g.tablo.map((t) => (
+              <tr>
+                <td data-etiket="Aşama">{t.ad}</td>
+                <td class="num" data-etiket="Süre">{gunMetni(t.gun)}</td>
+                <td class="num" data-etiket="Gün">{t.gun.toLocaleString('tr-TR')}</td>
+                <td data-etiket="Açıklama">{t.aciklama}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <p class="maas-not" role="status" data-inf-kopya-durum></p>
     </section>
 
-    <section class="panel" data-solid>
-      <div class="panel__head"><h2>Dayanak mevzuat ve kritik tarih eşikleri</h2></div>
-      <div class="prose prose--kisa">
-        <ul>
-          <li><a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5275.pdf">5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun</a> (m. 14, m. 105/A, m. 107, m. 108, Geçici m. 6, Geçici m. 9/4, Geçici m. 10/6)</li>
-          <li><strong>{gun(INFAZ_ESIK_TARIHLERI.CINSEL_UYUSTURUCU_34)} öncesi:</strong> Nitelikli cinsel suçlar ile uyuşturucu ticaretinde Geçici m. 9/4 uyarınca 2/3 oranı korunur.</li>
-          <li><strong>{gun(INFAZ_ESIK_TARIHLERI.GECICI_6)} ve öncesi:</strong> İstisna dışı suçlarda Geçici m. 6 uyarınca 3 yıl (özel hallerde 4 yıl) denetimli serbestlik uygulanır.</li>
-          <li><strong>{gun(INFAZ_ESIK_TARIHLERI.GECICI_10)} ve öncesi:</strong> Geçici m. 10/6 kapsamında 3 yıl erken açık kurum ve 3 yıl erken denetimli serbestlik imkânı bulunur.</li>
-          <li><strong>{gun(INFAZ_ESIK_TARIHLERI.ONDA_BIR)} ve sonrası:</strong> 105/A-1 gereği koşullu salıverilmeye kadar kurumda kalma süresinin en az 1/10'u (ve en az 5 gün) ceza infaz kurumunda geçirilir.</li>
+    <div class="inf-iki">
+      <section class="panel" data-solid aria-labelledby="inf-nasil">
+        <div class="panel__head"><h2 id="inf-nasil">Hesap nasıl yapıldı</h2></div>
+        <ol class="inf-adimlar" data-inf="adimlar">
+          {g.adimlar.map((a) => <li><strong>{a.baslik}</strong><span class="num">{a.islem}</span><small>{a.dayanak}</small></li>)}
+        </ol>
+      </section>
+      <section class="panel" data-solid aria-labelledby="inf-dikkat">
+        <div class="panel__head"><h2 id="inf-dikkat">Uygulanan kurallar ve dikkat edilecekler</h2></div>
+        <ul class="inf-uyarilar" data-inf="aciklamalar">
+          {g.uyarilar.map((u) => <li>{u}</li>)}
         </ul>
+        <p class="inf-sabit">Hesap iyi hâl varsayımıyla yapılır; idare ve gözlem kurulu olumsuz karar verirse tarihler ertelenir (m. 89). Disiplin cezaları ve koşullu salıverilmenin geri alınması hesaba katılmaz. Bağlayıcı olan, infaz savcılığının düzenlediği müddetnamedir; hataya karşı infaz hâkimliğine başvurulabilir.</p>
+      </section>
+    </div>
+
+    <section class="panel" data-solid data-inf-yazdirma-disi aria-labelledby="inf-ornekler">
+      <div class="panel__head"><h2 id="inf-ornekler">Ceza süresine göre kurumda kalınacak süre</h2></div>
+      <div class="maas-tablo" role="region" tabindex="0" aria-label="Ceza süresine göre kurumda kalınacak süre tablosu">
+        <table class="inf-mini">
+          <thead><tr><th scope="col">Ceza</th><th scope="col" class="num">Koşullu salıverilme</th><th scope="col" class="num">Kurumda kalınacak süre</th></tr></thead>
+          <tbody>
+            {ornekler.map(({ yil, r }) => <tr><th scope="row">{yil} yıl</th><td class="num">{gunMetni(r.kosulluGun)}</td><td class="num">{gunMetni(r.kurumGun)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="inf-sabit">Genel orana (1/2) tabi, 04.06.2025 ve sonrasında işlenen suç; tutukluluk ve tekerrür yok.</p>
+    </section>
+
+    <section class="panel" data-solid data-inf-yazdirma-disi aria-labelledby="inf-oranlar">
+      <div class="panel__head"><h2 id="inf-oranlar">Koşullu salıverilme oranları</h2></div>
+      <div class="maas-tablo" role="region" tabindex="0" aria-label="Koşullu salıverilme oranları tablosu">
+        <table class="grid inf-dar">
+          <thead><tr><th scope="col">Oran veya süre</th><th scope="col">Kapsam</th><th scope="col">Dayanak</th></tr></thead>
+          <tbody>{oranlar.map(([o, k, d]) => <tr><th scope="row">{o}</th><td>{k}</td><td>{d}</td></tr>)}</tbody>
+        </table>
       </div>
     </section>
+
+    <section class="panel" data-solid data-inf-yazdirma-disi aria-labelledby="inf-donemler">
+      <div class="panel__head"><h2 id="inf-donemler">Suç tarihine göre denetimli serbestlik</h2></div>
+      <div class="maas-tablo" role="region" tabindex="0" aria-label="Suç tarihine göre denetimli serbestlik tablosu">
+        <table class="grid inf-dar">
+          <thead><tr><th scope="col">Suç tarihi</th><th scope="col">Ayrılma zamanı</th><th scope="col">Dayanak</th></tr></thead>
+          <tbody>{donemler.map(([o, k, d]) => <tr><th scope="row">{o}</th><td>{k}</td><td>{d}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" data-solid data-inf-yazdirma-disi aria-labelledby="inf-sorular">
+      <div class="panel__head"><h2 id="inf-sorular">Sorular ve cevaplar</h2></div>
+      <div class="inf-sorular">
+        {sorular.map((s) => <div><h3>{s.soru}</h3><p>{s.cevap}</p></div>)}
+      </div>
+      <p class="inf-sabit">Dayanak: <a href={KANUN}>5275 sayılı Kanun</a> · <a href={YONETMELIK}>Açık Ceza İnfaz Kurumlarına Ayrılma Yönetmeliği</a></p>
+    </section>
   </div>
+
+  <template id="inf-donem-sablon">
+    <div class="inf-satir">
+      <div class="maas-alan"><label>Gözaltı veya tutuklama<input name="tutBas" type="date" max={bugun} /></label></div>
+      <div class="maas-alan"><label>Bırakılma<input name="tutBit" type="date" max={bugun} /></label></div>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-inf-kaldir>Kaldır</button>
+    </div>
+  </template>
+  <template id="inf-ek-sablon">
+    <div class="inf-satir inf-satir--ceza">
+      <p class="inf-satir__baslik" data-inf-ek-ad></p>
+      <div class="maas-alan inf-tam"><label>Ceza türü<select name="ekTur" data-yerel><option value="sureli">Süreli hapis</option><option value="muebbet">Müebbet</option><option value="agirlastirilmis">Ağırlaştırılmış müebbet</option></select></label></div>
+      <div class="inf-uclu inf-tam" data-inf-ek-sure>
+        <div class="maas-alan"><label>Yıl<input name="ekYil" type="number" inputmode="numeric" min="0" max="1000" value="1" /></label></div>
+        <div class="maas-alan"><label>Ay<input name="ekAy" type="number" inputmode="numeric" min="0" max="11" value="0" /></label></div>
+        <div class="maas-alan"><label>Gün<input name="ekGun" type="number" inputmode="numeric" min="0" max="29" value="0" /></label></div>
+      </div>
+      <div class="maas-alan inf-tam"><label>Suç türü<select name="ekSuc" data-yerel>{INFAZ_SUC_TURLERI.map((s) => <option value={s.id}>{s.ad}</option>)}</select></label></div>
+      <div class="maas-alan"><label>Suç tarihi<input name="ekTarih" type="date" max={bugun} /></label></div>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-inf-kaldir>Cezayı kaldır</button>
+    </div>
+  </template>
 </Layout>
 
 <script>import '../../scripts/infaz-yatar';</script>
 
 <style>
-  .inf-grup {
-    border: 1px solid var(--color-grid);
-    border-radius: var(--radius-card);
-    padding: var(--space-md);
-    margin: 0;
-    display: grid;
-    gap: var(--space-sm);
-    min-width: 0;
-  }
-  .inf-grup legend {
-    padding-inline: var(--space-xs);
-    font-weight: 600;
-    font-size: var(--text-sm);
-  }
-  .inf-uclu,
-  .inf-radio-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-xs);
-  }
-  .inf-etiket {
-    font-size: var(--text-sm);
-    font-weight: 500;
-    display: block;
-  }
-  .inf-radio-kart {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 44px;
-    padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-grid);
-    border-radius: var(--radius-pill);
-    background: var(--color-paper-2);
-    cursor: pointer;
-    font-size: max(1rem, 0.9em);
-  }
-  .inf-radio-kart:has(input:checked) {
-    border-color: var(--color-ink);
-    background: var(--color-accent-soft);
-    font-weight: 600;
-  }
-  .inf-radio-kart input {
-    width: auto;
-    min-height: 0;
-    margin: 0;
-  }
-  .inf-check {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 38px;
-    font-size: var(--text-sm);
-    cursor: pointer;
-  }
-  .inf-check input {
-    width: auto;
-    min-height: 0;
-    margin: 0;
-  }
-  .maas-alan input,
-  .maas-alan select {
-    font-size: max(1rem, 1em);
-  }
-  .inf-uyarilar {
-    padding: 0 var(--space-lg) var(--space-lg);
-    display: grid;
-    gap: var(--space-xs);
-  }
+  .inf-grup { border: 1px solid var(--color-grid); border-radius: var(--radius-card); padding: var(--space-md); margin: 0; display: grid; gap: var(--space-sm); min-width: 0; }
+  .inf-grup legend, .inf-ozel summary { font-weight: 600; font-size: var(--text-sm); }
+  .inf-grup legend { padding-inline: var(--space-xs); }
+  .inf-ozel summary { cursor: pointer; min-height: 32px; align-content: center; }
+  .inf-ozel summary span { font-weight: 400; color: var(--color-muted); margin-left: var(--space-xs); }
+  .inf-ozel[open] summary { margin-bottom: var(--space-sm); }
+  .inf-grup__ic { display: grid; gap: var(--space-sm); min-width: 0; }
+  .inf-eylem, .inf-hizli, .inf-paylas { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .inf-uclu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .inf-secenek { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .inf-secenek label { flex: 1 1 auto; display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-grid); border-radius: var(--radius-card); background: var(--color-paper-2); cursor: pointer; font-size: var(--text-sm); }
+  .inf-secenek--dik { display: grid; }
+  .inf-secenek label:has(input:checked) { border-color: var(--color-ink); background: var(--color-accent-soft); font-weight: 600; }
+  .inf-secenek label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .inf-secenek input, .inf-check input { width: 18px; height: 18px; flex: none; min-height: 0; margin: 0; }
+  .inf-hizli button { min-height: 36px; padding: 0 var(--space-sm); border: 1px solid var(--color-grid); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+  .inf-hizli button:hover { border-color: var(--color-muted); }
+  .inf-hizli button[aria-pressed='true'] { border-color: var(--color-ink); background: var(--color-accent-soft); font-weight: 600; }
+  .inf-hizli button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .inf-check { display: flex; align-items: center; gap: var(--space-xs); min-height: 38px; font-size: var(--text-sm); cursor: pointer; }
+  .maas-alan input, .maas-alan select { font-size: max(1rem, 1em); }
+  .inf-grup [hidden] { display: none; }
+  .inf-takvim, .inf-adimlar, .inf-uyarilar { list-style: none; margin: 0; padding: var(--space-md) var(--space-lg); display: grid; }
+  .inf-takvim { gap: 0; }
+  .inf-takvim :global(li) { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: var(--space-md); padding-bottom: var(--space-md); position: relative; }
+  .inf-takvim :global(li:last-child) { padding-bottom: 0; }
+  .inf-takvim :global(time) { font-variant-numeric: tabular-nums; font-size: var(--text-sm); font-weight: 600; }
+  .inf-takvim :global(li > div) { border-left: 2px solid var(--color-grid); padding-left: var(--space-md); position: relative; }
+  .inf-takvim :global(li > div::before) { content: ''; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+  .inf-takvim :global(strong) { display: block; font-size: var(--text-sm); }
+  .inf-takvim :global(span) { color: var(--color-ink-2); font-size: var(--text-sm); }
+  .inf-paylas { padding: var(--space-md) var(--space-lg) 0; border-top: 1px solid var(--color-grid); }
+  .inf-durum { padding: var(--space-xs) var(--space-lg) var(--space-md); margin: 0; min-height: 1.5em; }
+  .inf-iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); align-items: start; }
+  .inf-adimlar { counter-reset: adim; gap: var(--space-md); }
+  .inf-adimlar :global(li) { counter-increment: adim; display: grid; gap: 2px; padding-left: 2.2rem; position: relative; }
+  .inf-adimlar :global(li::before) { content: counter(adim); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-paper-2); border: 1px solid var(--color-grid); font-size: var(--text-xs, 0.8rem); font-weight: 600; }
+  .inf-adimlar :global(small) { color: var(--color-muted); font-size: var(--text-xs, 0.8rem); }
+  .inf-uyarilar { gap: var(--space-sm); font-size: var(--text-sm); }
+  .inf-uyarilar :global(li) { padding-left: var(--space-md); border-left: 2px solid var(--color-grid); }
+  .inf-sabit { margin: 0; padding: var(--space-sm) var(--space-lg) var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); }
+  .inf-satirlar { display: grid; gap: var(--space-sm); }
+  .inf-satirlar:empty { display: none; }
+  .inf-satirlar :global(.inf-satir) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-sm); align-items: end; }
+  .inf-satirlar :global(.inf-satir--ceza) { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-md); background: var(--color-paper-2); border-radius: var(--radius-card); }
+  .inf-satirlar :global(.inf-tam), .inf-satirlar :global(.inf-satir__baslik) { grid-column: 1 / -1; margin: 0; }
+  .inf-satirlar :global(.inf-satir__baslik) { font-weight: 600; font-size: var(--text-sm); }
+  .inf-satirlar :global(label) { display: grid; gap: var(--space-2xs); }
+  .inf-satirlar :global(input), .inf-satirlar :global(select) { font-weight: 400; }
+  .veri-tablo thead th:nth-child(1) { width: 32%; }
+  .veri-tablo thead th:nth-child(2) { width: 20%; }
+  .veri-tablo thead th:nth-child(3) { width: 12%; }
+  .veri-tablo thead th:nth-child(4) { width: 36%; }
+  .inf-dar thead th:nth-child(1) { width: 22%; }
+  .inf-dar thead th:nth-child(3) { width: 26%; }
+  .inf-dar th[scope='row'] { white-space: nowrap; font-weight: 600; text-align: left; }
+  .inf-mini { width: 100%; border-collapse: collapse; }
+  .inf-mini th, .inf-mini td { padding: var(--space-xs) var(--space-lg); text-align: right; font-size: var(--text-sm); border-top: 1px solid var(--color-grid); }
+  .inf-mini thead th { border: 0; color: var(--color-muted); font-weight: 500; }
+  .inf-mini tr > :first-child { text-align: left; white-space: nowrap; }
+  .inf-mini tbody th { font-weight: 600; }
+  .inf-sorular { display: grid; gap: var(--space-md); padding: var(--space-md) var(--space-lg); max-width: 78ch; }
+  .inf-sorular h3 { font-size: var(--text-md, 1rem); margin: 0 0 var(--space-2xs); }
+  .inf-sorular p { margin: 0; color: var(--color-ink-2); }
+  @media (max-width: 60rem) { .inf-iki { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 40rem) {
-    .inf-uclu,
-    .inf-radio-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .veri-tablo thead {
-      display: none;
-    }
-    .veri-tablo tr {
-      display: grid;
-      gap: 2px;
-      padding: var(--space-xs) 0;
-      border-bottom: 1px solid var(--color-grid);
-    }
-    .veri-tablo td {
-      display: flex;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      border: 0;
-      padding: 2px 0;
-    }
-    .veri-tablo td::before {
-      content: attr(data-etiket);
-      color: var(--color-muted);
-      font-weight: 500;
-    }
+    .inf-takvim, .inf-adimlar, .inf-uyarilar, .inf-paylas, .inf-durum, .inf-sabit, .inf-sorular { padding-inline: var(--space-md); }
+    .inf-secenek { display: grid; }
+    .inf-mini th, .inf-mini td { padding-inline: var(--space-sm); }
+    .inf-satirlar :global(.inf-satir) { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    .inf-dar th[scope='row'] { white-space: normal; }
+    .veri-tablo thead { display: none; }
+    .veri-tablo.veri-tablo :global(tbody > tr:nth-child(n)) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: var(--space-xs) 0; margin: 0; border-bottom: 1px solid var(--color-grid); }
+    .veri-tablo.veri-tablo :global(tr > td:nth-child(n)) { width: auto; min-width: 0; grid-column: 1; grid-row: auto; display: flex; justify-content: space-between; gap: var(--space-sm); border: 0; padding: 2px var(--space-md); text-align: right; }
+    .veri-tablo :global(td::before) { content: attr(data-etiket); color: var(--color-muted); font-weight: 500; text-align: left; }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    html:has(body[data-inf-yazdir]), body[data-inf-yazdir], body[data-inf-yazdir] main, body[data-inf-yazdir] .page { min-height: 0; height: auto; padding-bottom: 0; margin-bottom: 0; }
+    body[data-inf-yazdir] > :not(main), body[data-inf-yazdir] main > :not(.portal-sayfa-basligi):not(.page),
+    body[data-inf-yazdir] .arac > section:first-child, body[data-inf-yazdir] .inf-paylas, body[data-inf-yazdir] .inf-durum,
+    body[data-inf-yazdir] .crumbs, body[data-inf-yazdir] [data-inf-yazdirma-disi] { display: none !important; }
+    body[data-inf-yazdir] .arac, body[data-inf-yazdir] .inf-iki { display: block; }
+    body[data-inf-yazdir] .panel { break-inside: avoid; box-shadow: none; margin-bottom: 12px; }
+    body[data-inf-yazdir] .sonuc__ana, body[data-inf-yazdir] .sonuc .panel__head { background: none; color: #000; }
+    body[data-inf-yazdir] .sonuc__ana *, body[data-inf-yazdir] .sonuc .panel__head * { color: #000; }
   }
 </style>
