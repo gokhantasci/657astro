@@ -28,8 +28,15 @@ const title =
     ? 'On Parmak F, Q ve E Klavye Dersleri (Temel Sıra, Üst ve Alt Sıra) | onparmak.657.com.tr'
     : `${baslikHarita[baslangicDuzen]} | onparmak.657.com.tr`;
 
-const description =
-  'TS 2117 Türk F Klavye, Türkçe Q Klavye ve TS 13771 E Klavye için sıfırdan interaktif on parmak klavye dersleri. Temel sıra, üst sıra, alt sıra, büyük harf ve parmak rehberi.';
+const genelDers = canonical === 'https://onparmak.657.com.tr/dersler/';
+const aciklamaHarita = {
+  f: 'F klavyede on parmak yazmayı sıfırdan öğrenin: TS 2117 dizilimi, temel sıradan başlayan aşamalı dersler, canlı parmak rehberi ve hız ölçümü. Ücretsiz.',
+  q: 'Türkçe Q klavyede on parmak yazmayı sıfırdan öğrenin: ASDF ve JKLŞ temel sırası, aşamalı dersler, canlı parmak rehberi ve hız ölçümü. Ücretsiz.',
+  e: 'TS 13771 E klavyede on parmak yazmayı sıfırdan öğrenin: yeni dizilime geçiş, aşamalı dersler, canlı parmak rehberi ve hız ölçümü. Ücretsiz.',
+};
+const description = genelDers
+  ? 'F, Q ve E klavye için ücretsiz on parmak dersleri: temel sıradan noktalamaya aşamalı çalışma, canlı parmak rehberi, hız ve doğruluk ölçümü.'
+  : aciklamaHarita[baslangicDuzen];
 
 const jsonLd = [
   {
