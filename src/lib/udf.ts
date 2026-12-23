@@ -40,8 +40,10 @@ export function udfMetniniOku(data:Uint8Array):UdfMetni{
  }
  return {metin,uyarilar,belge};
 }
-const xmlAttr=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-/** Java/UYAP metin aralıkları UTF-16 kod birimleridir; JS length aynı ölçüyü kullanır. */
+/**
+ * Java/UYAP metin aralıkları UTF-16 kod birimleridir; JS length aynı ölçüyü kullanır.
+ * UYAP Doküman Editörü mediaSizeName ve hvl-default stili olmayan belgeyi açamaz.
+ */
 export function metindenUdf(text:string){
  if(!text.trim())throw Error('Önce metin girin.');
  const metin=text.replace(/\r\n?/g,'\n');
@@ -49,7 +51,7 @@ export function metindenUdf(text:string){
  if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/.test(metin)||strFromU8(strToU8(metin))!==metin)throw Error('Metinde XML’e yazılamayan karakter var.');
  const satirlar=metin.split('\n');let offset=0;
  const p=satirlar.map((s,i)=>{const length=s.length+(i<satirlar.length-1?1:0),start=offset;offset+=length;return `<paragraph Alignment="0"><content startOffset="${start}" length="${length}" family="Arial" size="12"/></paragraph>`;}).join('');
- const xml=`<?xml version="1.0" encoding="UTF-8"?><template format_id="1.8"><content><![CDATA[${metin.replace(/\]\]>/g,']]]]><![CDATA[>')}]]></content><properties><pageFormat pageWidth="595.2756" pageHeight="841.8898" leftMargin="56.7" rightMargin="56.7" topMargin="56.7" bottomMargin="56.7" paperOrientation="1"/></properties><elements resolver="hvl-default">${p}</elements><styles><style name="default" family="${xmlAttr('Arial')}" size="12"/></styles></template>`;
+ const xml=`<?xml version="1.0" encoding="UTF-8"?><template format_id="1.8"><content><![CDATA[${metin.replace(/\]\]>/g,']]]]><![CDATA[>')}]]></content><properties><pageFormat mediaSizeName="1" pageWidth="595.2756" pageHeight="841.8898" leftMargin="56.7" rightMargin="56.7" topMargin="56.7" bottomMargin="56.7" paperOrientation="1"/></properties><elements resolver="hvl-default">${p}</elements><styles><style name="default" family="Dialog" size="12"/><style name="hvl-default" family="Arial" size="12"/></styles></template>`;
  return zipSync({'content.xml':strToU8(xml)},{level:6});
 }
 export function udfMetinleriniBirlestir(docs:{ad:string;metin:string}[]){

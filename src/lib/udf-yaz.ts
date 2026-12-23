@@ -3,7 +3,7 @@ import type {UdfBelgesi,UdfDugum} from './udf-belge';
 /**
  * Okunmuş UDF belgelerini biçimleri (yazı tipi, tablo, görsel, sekme, üst/alt bilgi) korunarak yeniden yazar.
  * Birden çok belge verilirse gövdeler sırayla eklenir; sayfa düzeni, üst ve alt bilgi ilk belgeden alınır.
- * Her düğümün çözümlenmiş stili öznitelik olarak yazıldığından ayrıca stil tablosu gerekmez.
+ * Her düğümün çözümlenmiş stili öznitelik olarak yazılır; UYAP Doküman Editörü yine de hvl-default stilini arar.
  * Elektronik imza, doğrulama kodu ve karekod taşınmaz; bunlar yeni belge için geçerli olmaz.
  */
 const kacis=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -48,7 +48,7 @@ export function udfBelgeleriniYaz(belgeler:UdfBelgesi[]):Uint8Array{
  const s=ilk.sayfa,yatay=s.genislik>s.yukseklik;
  const varsayilan=Object.entries(ilk.stil).map(([k,v])=>` ${k}="${kacis(String(v))}"`).join('');
  // Üst ve alt bilgi metin aralıkları gövdeden sonra yazılır; ofsetler tek metinde birleşir.
- const xml=`<?xml version="1.0" encoding="UTF-8"?><template format_id="1.8"><content><![CDATA[${'\u0000'}]]></content><properties><pageFormat mediaSizeName="1" leftMargin="${s.sol}" rightMargin="${s.sag}" topMargin="${s.ust}" bottomMargin="${s.alt}" paperOrientation="${yatay?2:1}" headerFOffset="${s.ustYazi}" pageWidth="${s.genislik}" pageHeight="${s.yukseklik}"/></properties><elements resolver="hvl-default">${ust}${govde}${alt}</elements><styles><style name="default"${varsayilan}/></styles></template>`;
+ const xml=`<?xml version="1.0" encoding="UTF-8"?><template format_id="1.8"><content><![CDATA[${'\u0000'}]]></content><properties><pageFormat mediaSizeName="1" leftMargin="${s.sol}" rightMargin="${s.sag}" topMargin="${s.ust}" bottomMargin="${s.alt}" paperOrientation="${yatay?2:1}" headerFOffset="${s.ustYazi}" pageWidth="${s.genislik}" pageHeight="${s.yukseklik}"/></properties><elements resolver="hvl-default">${ust}${govde}${alt}</elements><styles><style name="default"${varsayilan}/><style name="hvl-default"${varsayilan}/></styles></template>`;
  if(/[\u0001-\u0008\u000b\u000c\u000e-\u001f￾￿]/.test(metin))throw Error('Belge metninde XML’e yazılamayan karakter var.');
  const cdata=metin.replace(/\]\]>/g,']]]]><![CDATA[>');
  return zipSync({'content.xml':strToU8(xml.replace('<![CDATA['+'\u0000'+']]>',()=>'<![CDATA['+cdata+']]>'))},{level:6});
