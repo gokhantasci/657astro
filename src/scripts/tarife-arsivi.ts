@@ -4,6 +4,8 @@ const raw=document.querySelector('#tarife-veri')?.textContent;
 if(raw){
  const t:Tarife=JSON.parse(raw),year=document.querySelector<HTMLSelectElement>('[data-tarife-yil]')!,item=document.querySelector<HTMLSelectElement>('[data-tarife-kalem]')!;
  const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+ // lib/tarife-arsivi.ts içindeki tarifeTutar ile aynı biçim; o dosya bütün arşivi taşıdığı için buraya alınmaz.
+ const tutar=(k:Tarife['kayitlar'][number]['kalemler'][number])=>k.tutar.toLocaleString('tr-TR',{minimumFractionDigits:k.birim==='TL'&&!Number.isInteger(k.tutar)?2:0,maximumFractionDigits:3})+' '+esc(k.birim);
  const dahaSarici=document.querySelector<HTMLElement>('[data-tarife-daha-sarici]');
  const dahaBtn=document.querySelector<HTMLButtonElement>('[data-tarife-daha]');
  const ozetPanel=document.querySelector<HTMLElement>('[data-tarife-ozet]');
@@ -44,9 +46,9 @@ if(raw){
   const records=all.filter(r=>y==='hepsi'||r.baslangic<=`${y}-12-31`&&(!r.bitis||r.bitis>=`${y}-01-01`));
   const tersRecords=[...records].reverse();
   const max=Math.max(1,...records.map(r=>r.k?.tutar??0));
-  document.querySelector('[data-tarife-grafik]')!.innerHTML=tersRecords.map(r=>`<div class="tarife-cubuk"><span>${gun(r.baslangic)}</span><span class="tarife-cubuk__iz"><span class="tarife-cubuk__dolgu" style="width:${(r.k?.tutar??0)/max*100}%"></span></span><span class="num">${r.k?r.k.tutar.toLocaleString('tr-TR')+' '+esc(r.k.birim):'Kayıt yok'}</span></div>`).join('');
+  document.querySelector('[data-tarife-grafik]')!.innerHTML=tersRecords.map(r=>`<div class="tarife-cubuk"><span>${gun(r.baslangic)}</span><span class="tarife-cubuk__iz"><span class="tarife-cubuk__dolgu" style="width:${(r.k?.tutar??0)/max*100}%"></span></span><span class="num">${r.k?tutar(r.k):'Kayıt yok'}</span></div>`).join('');
   document.querySelector('[data-tarife-grafik]')!.setAttribute('aria-label',ad+'; '+tersRecords.map(r=>gun(r.baslangic)+': '+(r.k?.tutar??'kayıt yok')).join('; '));
-  document.querySelector('[data-tarife-karsilastirma]')!.innerHTML=tersRecords.map(r=>{const idx=all.indexOf(r),prev=all[idx-1]?.k;const change=r.k&&prev&&prev.tutar>0&&prev.birim===r.k.birim?(r.k.tutar/prev.tutar-1)*100:null;return `<tr><th scope="row">${gun(r.baslangic)}</th><td>${r.k?r.k.tutar.toLocaleString('tr-TR')+' '+esc(r.k.birim):'Kayıt yok'}</td><td>${change===null?'—':(change>0?'+':'')+change.toLocaleString('tr-TR',{maximumFractionDigits:2})+'%'}</td></tr>`;}).join('');
+  document.querySelector('[data-tarife-karsilastirma]')!.innerHTML=tersRecords.map(r=>{const idx=all.indexOf(r),prev=all[idx-1]?.k;const change=r.k&&prev&&prev.tutar>0&&prev.birim===r.k.birim?(r.k.tutar/prev.tutar-1)*100:null;return `<tr><th scope="row">${gun(r.baslangic)}</th><td>${r.k?tutar(r.k):'Kayıt yok'}</td><td>${change===null?'—':(change>0?'+':'')+change.toLocaleString('tr-TR',{maximumFractionDigits:2})+'%'}</td></tr>`;}).join('');
   const url=new URL(location.href);url.searchParams.set('yil',y);
   if(item.selectedIndex>0)url.searchParams.set('kalem',item.value);else url.searchParams.delete('kalem');
   history.replaceState(null,'',url);sonGorunum=key;

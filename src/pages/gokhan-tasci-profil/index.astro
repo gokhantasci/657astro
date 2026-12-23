@@ -2,6 +2,7 @@
 // Canlı WordPress'teki /gokhan-tasci-profil/ adresi aynen korunur. Bilgiler canlı profil sayfasından alındı
 // (unvan, eğitim); yazı listesi sitedeki yayımlanmış yazılardan üretilir. /author/gokhan/ buraya yönlenir.
 import { getCollection } from 'astro:content';
+import { yeniOnce } from '../../lib/yazi-sirasi';
 import Layout from '../../layouts/Layout.astro';
 import { ayarlar } from '../../lib/settings';
 import { gun } from '../../lib/bicim';
@@ -12,7 +13,7 @@ const path = ayarlar.site.kurucu.yol;
 const ad = ayarlar.site.kurucu.ad;
 const unvan = 'Yazı İşleri Müdürü';
 const egitim = 'Sakarya Üniversitesi';
-const yazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort((a, b) => +b.data.date - +a.data.date);
+const yazilar = (await getCollection('yazilar', y => !y.data.taslak)).sort(yeniOnce);
 const aracSayisi = araclar.filter(a => a.tasindi).length;
 const description = `${ad}, ${unvan}. 657.com.tr'deki hesap ve kontrol araçlarını ve yazıları hazırlar.`;
 const jsonLd = [{

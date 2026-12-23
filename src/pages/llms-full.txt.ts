@@ -5,7 +5,7 @@ import { adliKayitlar, adliHref } from '../lib/adlicevre';
 import { ayarlar } from '../lib/settings';
 import { donemAraligi, katsayi, tl, gun, buyukHarfDuzelt } from '../lib/bicim';
 import hukukTarifeleri from '../data/hukuk-tarifeleri.json';
-import tebligat from '../data/tebligat-ucretleri.json';
+import { tebligat } from '../lib/tebligat-veri';
 
 // llms.txt'nin genişletilmiş hâli (llmstxt.org): yanıt motorları için sitenin olgu dökümü.
 // Bütün sayılar ortak veri kaynaklarından (ayarlar.json, hukuk-tarifeleri.json, tebligat-ucretleri.json) üretilir; elle yazılmaz.

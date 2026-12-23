@@ -8,9 +8,12 @@ import thh from '../data/thh-bilirkisi.json' with {type:'json'};
 import gecmis from '../data/katsayi-gecmisi.json' with {type:'json'};
 import {ayarlar} from './settings';
 import {kesif,kesifDonemleri} from './kesif-veri';
+import {baslayanlar,bugunIstanbul} from './yargilama-gideri';
 const kalem=z.object({ad:z.string().min(1),tutar:z.number().nonnegative(),birim:z.string()});
-const kayit=z.object({baslangic:z.iso.date(),bitis:z.iso.date().nullable(),kaynak:z.url(),kalemler:z.array(kalem),notu:z.string(),ekKaynak:z.object({ad:z.string(),url:z.url()}).nullable().optional()});
+const kayit=z.object({baslangic:z.iso.date(),bitis:z.iso.date().nullable(),kaynak:z.url(),kaynakAd:z.string().min(1).optional(),kalemler:z.array(kalem),notu:z.string(),ekKaynak:z.object({ad:z.string(),url:z.url()}).nullable().optional()});
 export const tarifeler=z.array(z.object({slug:z.string(),ad:z.string(),periyot:z.string(),aciklama:z.string(),kayitlar:z.array(kayit).min(1),arac:z.string().nullable()})).parse(raw);
+// Yargılama gideri hesabındaki gibi: başlamamış KEP tarifesi gününden önce görünmez (bkz. tebligat-planli.json).
+const pttkep=tarifeler.find(t=>t.slug==='pttkep')!;pttkep.kayitlar=baslayanlar(pttkep.kayitlar,bugunIstanbul());
 // Hesap motorlarının ortak verileri arşive de doğrudan yansır.
 tarifeler.find(t=>t.slug==='avukatlik-asgari-ucret')!.kayitlar=hukukTarifeleri.vekalet.map(v=>({baslangic:v.baslangic,bitis:v.bitis,kaynak:v.kaynak,notu:'Nispi dilimler kademeli uygulanır. Son dilim kalan tutarın tamamıdır. Hesaplama için vekâlet ücreti aracını açın.',kalemler:[...v.mahkemeler.map(m=>({ad:m.ad,tutar:m.maktu,birim:'TL'})),...v.basamaklar.flatMap((b,i)=>[...(b.miktar===null?[]:[{ad:`Nispi dilim ${i+1} · genişlik`,tutar:b.miktar,birim:'TL'}]),{ad:`Nispi dilim ${i+1} · oran`,tutar:b.oran,birim:'%'}])]}));
 const cmkTarife=tarifeler.find(t=>t.slug==='cmk-mudafi')!;
@@ -27,6 +30,8 @@ tarifeler.find(t=>t.slug==='iflas-idaresi')!.kayitlar=iflas.tarifeler.map((r,i)=
 // Keşif yol tazminatı kanundaki gösterge ve katsayı dönemlerinden üretilir; elle tutar girilmez.
 tarifeler.push({slug:'kesif-yol-tazminati',ad:'Keşif Harcırahı (Yol Tazminatı)',periyot:'Ocak / Temmuz katsayısı',aciklama:'3717 sayılı Kanunun 2. maddesindeki gösterge rakamı × ilgili dönemin memur aylık katsayısı. Tutarlar her keşif ve icra işlemi için brüttür.',arac:'/kesif-harcirahi-hesaplama/',
   kayitlar:kesifDonemleri.map(d=>({baslangic:d.baslangic,bitis:d.bitis,kaynak:kesif.kaynak,notu:`Aylık katsayı: ${d.aylik}. Katsayı kaynağı: ${d.kaynak}`,kalemler:[['Hâkim, savcı, icra müdürü (275)',275],['Zabıt kâtibi, yazı işleri müdürü (200)',200],['Mübaşir, hizmetli (150)',150]].map(([ad,g])=>({ad:String(ad),tutar:Math.round(Number(g)*d.aylik*100)/100,birim:'TL'}))}))});
+// Kuruşlu tutar iki haneyle yazılır (8,70); tam sayı ve oranlar olduğu gibi kalır.
+export const tarifeTutar=(k:{tutar:number;birim:string})=>`${k.tutar.toLocaleString('tr-TR',{minimumFractionDigits:k.birim==='TL'&&!Number.isInteger(k.tutar)?2:0,maximumFractionDigits:2})} ${k.birim}`;
 export type Tarife=typeof tarifeler[number];
 export const tarifeYol=(slug:string)=>`/tarifeler/${slug}/`;
 export function tarifeYillari(t:Tarife) {

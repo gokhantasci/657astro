@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import yollar from '../data/eski-json-manifest.json' with {type:'json'};
 import {ayarlar} from './settings';
 import tatiller from '../data/tatiller.json' with {type:'json'};
-import tebligat from '../data/tebligat-ucretleri.json' with {type:'json'};
+import {tebligat} from './tebligat-veri';
 import yolluk from '../data/yolluk.json' with {type:'json'};
 import {hukukTarifeSec,hukukVarsayilanTarih} from './hukuk-veri';
 import {birimUcretTL} from './yargilama-gideri';

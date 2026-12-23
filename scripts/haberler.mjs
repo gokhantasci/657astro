@@ -304,6 +304,13 @@ async function main() {
     onceki.filter((h) => h.source.startsWith('X · ')).forEach((h) => sonuc.set(h.url, h));
     console.warn(`X kaynakları okunamadı: ${e.message}`);
   }
+  // Kurumlar yalnız gün yazar; aynı günün duyuruları siteye düştüğü ana göre sıralanır.
+  const eskiler = new Map(onceki.map(h => [h.url, h.ilkGorulme]));
+  const simdi = new Date().toISOString();
+  for (const [url, h] of sonuc) {
+    const an = eskiler.has(h.url) ? eskiler.get(h.url) : simdi;
+    if (an && !h.createdAt) sonuc.set(url, { ...h, ilkGorulme: an });
+  }
   const sirali = haberTekillestir(
     [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih),
   );

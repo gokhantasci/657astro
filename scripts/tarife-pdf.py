@@ -1,5 +1,6 @@
 """Bütün tarife dönemleri: tek dikey A4, solda tebligat, sağda dört tablo."""
 import json
+from datetime import datetime,timedelta,timezone,date as gun
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -8,6 +9,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).resolve().parent.parent
 data=json.loads((ROOT/'src/data/tebligat-ucretleri.json').read_text(encoding='utf-8'))['tablolar']
+# Başlayan planlı ücretler eklenir (bkz. src/data/tebligat-planli.json ve src/lib/tebligat-veri.ts); yayin.yml her derlemede çalıştırır.
+TODAY=(datetime.now(timezone.utc)+timedelta(hours=3)).date().isoformat() # Türkiye UTC+3
+for key,planned in json.loads((ROOT/'src/data/tebligat-planli.json').read_text(encoding='utf-8'))['tablolar'].items():
+ for new in sorted(planned,key=lambda r:r['baslangic']):
+  if new['baslangic']>TODAY or any(r['baslangic']==new['baslangic'] for r in data[key]):continue
+  for r in data[key]:
+   if r['bitis'] is None:r['bitis']=(gun.fromisoformat(new['baslangic'])-timedelta(days=1)).isoformat()
+  data[key].insert(0,{**new,'bitis':None})
 pdfmetrics.registerFont(TTFont('Noto',str(ROOT/'public/fonts/noto/NotoSans-Regular.ttf')))
 output=ROOT/'public/dosyalar/yargilama-gideri-tum-tarifeler.pdf'
 output.parent.mkdir(parents=True,exist_ok=True)

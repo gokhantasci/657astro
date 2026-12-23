@@ -15,7 +15,7 @@ const SEKME: Record<Tablo, { ad: string; birim: string }> = {
   kep: { ad: 'KEP', birim: 'KEP iletisi' },
   kesifharci: { ad: 'Keşif harcı', birim: 'keşif' },
 };
-const aralik = (s: UcretSatiri) => `${gun(s.baslangic)} - ${s.bitis ? gun(s.bitis) : 'bugün'}`;
+const aralik = (s: UcretSatiri) => s.bitis ? `${gun(s.baslangic)} - ${gun(s.bitis)}` : `${gun(s.baslangic)} ve sonrası`;
 const fiyat = tarifeTutarMetni;
 const posta = yururlukte('posta');
 const eteb = yururlukte('etebligat');

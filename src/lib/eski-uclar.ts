@@ -19,10 +19,10 @@ export const tatillerYaniti = () => json({
 
 // Eski tüketiciler currency alanını işlemeyebilir: amount her dönemde bugünkü TL birimindedir.
 // Tarihî özgün tutar/birim web cetvelinde ve PDF'de korunur.
-export const tebligatlarYaniti = () => json({
+export const tebligatlarYaniti = (tablolar = tebligat.tablolar) => json({
   version: tebligat.surum,
   currency: 'TRY',
-  tables: Object.fromEntries(Object.entries(tebligat.tablolar).map(([ad, satirlar]) => [ad,
+  tables: Object.fromEntries(Object.entries(tablolar).map(([ad, satirlar]) => [ad,
     satirlar.map(s => ({ amount: birimUcretTL(s), from: s.baslangic, to: s.bitis }))])),
 });
 

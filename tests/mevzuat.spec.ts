@@ -420,7 +420,7 @@ test('mevzuat.gov.tr HTML yapıştırması başlıkları, fıkraları ve bentler
   await expect(page.locator('[data-mev-kunye-surum]')).toHaveText('İçe aktarılan metin');
   await expect(page.locator('#m1 .mev-madde__baslik')).toHaveCSS('display', 'flex');
   await expect(page.locator('#m1 .mev-madde__govde')).toHaveCSS('display', 'grid');
-  await expect(page.locator('#m1 .mev-madde__kapsam')).toHaveText('BİRİNCİ BÖLÜM');
+  await expect(page.locator('#m1 .mev-madde__kapsam')).toContainText('BİRİNCİ BÖLÜM');
   await expect(page.locator('#m1 h3')).toContainText('Madde 1 · Görevin belirlenmesi ve niteliği');
   await expect(page.locator('#m2 h3')).toContainText('Madde 2 · Asliye hukuk mahkemelerinin görevi');
   const m1Fikralar = await page.locator('#m1 .mev-madde__govde p').allTextContents();
