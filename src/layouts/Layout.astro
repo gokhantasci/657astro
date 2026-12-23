@@ -244,6 +244,8 @@ const ld = [
      <button class="sayac__kapat" type="button" data-sayac-kapat aria-label="Geri sayımı kapat"><Icon name="close" size={16}/></button>
     </div>
     <script type="application/json" data-sayac-veri set:html={JSON.stringify(sayaclar)}/>
+    {/* Şerit ilk çizimden önce yerini alır; sonradan belirip sayfayı aşağı itmez. Süreyi ve sırayı site.ts yazar. */}
+    <script is:inline>(function(a){var d=new Date(),p=function(n){return String(n).padStart(2,'0')},k='';try{k=localStorage.getItem('657:sayac:kapali-gun')||''}catch(e){}if(k===d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()))return;var s=JSON.parse(a.querySelector('[data-sayac-veri]').textContent).filter(function(x){return x.an>Date.now()})[0];if(!s)return;a.querySelector('[data-sayac-baslik]').textContent=s.baslik;a.hidden=false})(document.currentScript.parentElement)</script>
    </aside>
   )}
   <HaberSeridi/>
