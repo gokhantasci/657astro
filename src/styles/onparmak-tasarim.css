@@ -11,25 +11,25 @@
 
 html[data-sub-tema="onparmak"] {
   scrollbar-gutter: stable;
-  --op-bg: #F4F6F9;
+  --op-bg: #F3F5F8;
   --op-panel: #FFFFFF;
-  --op-fg: #1A202C;
-  --op-heading: #1A202C;
-  --op-muted: #5E6B7D;
-  --op-line: #D5DCE5;
-  --op-accent: #1389B8;
-  --op-tint: #E0F2FE;
+  --op-fg: #132036;
+  --op-heading: #132036;
+  --op-muted: #59657A;
+  --op-line: #DFE3EA;
+  --op-accent: #8E1B30;
+  --op-tint: #F9EBEE;
   --op-good: #166534;
   --op-bad: #B91C1C;
   --op-f-fg: #166534;
   --op-f-bg: #E8F8F0;
-  --op-q-fg: #0F7BA6;
+  --op-q-fg: #03658D;
   --op-q-bg: #E0F2FE;
   --op-e-fg: #92400E;
   --op-e-bg: #FEF6E6;
   --op-ex-fg: #92400E;
   --op-ex-bg: #FEF6E6;
-  --op-exm-fg: #0F7BA6;
+  --op-exm-fg: #03658D;
   --op-exm-bg: #E0F2FE;
 
   /* Global portal/base değişkenlerini 657 CAS Açık paletiyle eşle */
@@ -42,10 +42,10 @@ html[data-sub-tema="onparmak"] {
   --color-rule: var(--op-line);
   --color-rule-strong: #B6C2D1;
   --color-accent: var(--op-accent);
-  --color-accent-strong: #0F7BA6;
+  --color-accent-strong: #701425;
   --color-accent-ink: #FFFFFF;
   --color-accent-soft: var(--op-tint);
-  --color-accent-text: #0F7BA6;
+  --color-accent-text: #8E1B30;
   --color-focus: var(--op-accent);
   --shadow-focus: 0 0 0 2px color-mix(in srgb, var(--op-accent) 28%, transparent);
   --color-green: var(--op-good);
@@ -69,8 +69,8 @@ html[data-sub-tema="onparmak"][data-theme="dark"] {
   --op-heading: #F5F5F6;
   --op-muted: #A8A8AE;
   --op-line: #414145;
-  --op-accent: #58C7F3;
-  --op-tint: #173240;
+  --op-accent: #FF99AA;
+  --op-tint: #3A1C24;
   --op-good: #48C78E;
   --op-bad: #F87171;
   --op-f-fg: #48C78E;
@@ -92,11 +92,11 @@ html[data-sub-tema="onparmak"][data-theme="dark"] {
   --color-muted: var(--op-muted);
   --color-rule: var(--op-line);
   --color-rule-strong: #525258;
-  --color-accent: #1389B8;
-  --color-accent-strong: #58C7F3;
+  --color-accent: #B32A44;
+  --color-accent-strong: #FF99AA;
   --color-accent-ink: #FFFFFF;
   --color-accent-soft: var(--op-tint);
-  --color-accent-text: #58C7F3;
+  --color-accent-text: #FF99AA;
   --color-green: var(--op-good);
   --color-green-soft: var(--op-f-bg);
   --color-error: var(--op-bad);
@@ -119,13 +119,13 @@ html[data-sub-tema="onparmak"][data-theme="nord"] {
   --op-heading: #ECEFF4;
   --op-muted: #D8DEE9;
   --op-line: #4C566A;
-  --op-accent: #88C0D0;
+  --op-accent: #97CEDD;
   --op-tint: #434C5E;
   --op-good: #A3BE8C;
   --op-bad: #BF616A;
   --op-f-fg: #A3BE8C;
   --op-f-bg: #35443C;
-  --op-q-fg: #B48EAD;
+  --op-q-fg: #CDACC7;
   --op-q-bg: #423648;
   --op-e-fg: #88C0D0;
   --op-e-bg: #334652;
@@ -523,9 +523,9 @@ html[data-sub-tema="onparmak"] .panel__head > a.btn--quiet {
   flex-wrap: wrap;
 }
 .op-btn-primary {
-  background: #3564C5 !important;
+  background: var(--op-dolgu) !important;
   color: #FFFFFF !important;
-  border: 1px solid #3564C5 !important;
+  border: 1px solid var(--op-dolgu) !important;
   border-radius: 6px !important;
   padding: 9px 16px !important;
   font-weight: 650 !important;
@@ -533,8 +533,8 @@ html[data-sub-tema="onparmak"] .panel__head > a.btn--quiet {
   cursor: pointer;
 }
 .op-btn-primary:hover {
-  background: #2952A8 !important;
-  border-color: #2952A8 !important;
+  background: var(--op-dolgu-2) !important;
+  border-color: var(--op-dolgu-2) !important;
 }
 .op-arsiv-card__body {
   padding: 16px 18px;
@@ -1021,7 +1021,7 @@ html[data-sub-tema="onparmak"] .op-kb__p4,
 html[data-sub-tema="onparmak"] .op-kb__p6 { border-bottom: 3px solid #0284c7; }
 html[data-sub-tema="onparmak"] .op-kb__p5 { border-bottom: 3px solid #6366f1; }
 html[data-sub-tema="onparmak"] .op-kb__key.is-next {
-  background: var(--op-accent);
+  background: var(--op-dolgu);
   color: #FFFFFF;
   border-color: var(--op-accent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--op-accent) 28%, transparent);
@@ -1487,15 +1487,15 @@ html[data-sub-tema="onparmak"] .op-home-grid .panel:first-child > :last-child {
 html[data-sub-tema="onparmak"] .btn--primary,
 html[data-sub-tema="onparmak"] .op-btn-start,
 html[data-sub-tema="onparmak"] button[type="submit"].btn {
-  background: #1389B8 !important;
-  border-color: #1389B8 !important;
+  background: var(--op-dolgu) !important;
+  border-color: var(--op-dolgu) !important;
   color: #FFFFFF !important;
   border-radius: 6px !important;
   box-shadow: none !important;
 }
 html[data-sub-tema="onparmak"] .btn--primary:hover,
 html[data-sub-tema="onparmak"] .op-btn-start:hover {
-  background: #0F7BA6 !important;
+  background: var(--op-dolgu-2) !important;
 }
 
 /* ── Açık tema buton kontrastı & iki sütun eşit yükseklik (.op-iki-sutun) ── */
@@ -1503,20 +1503,14 @@ html[data-sub-tema="onparmak"] .sub-bar__eylem .tema,
 html[data-sub-tema="onparmak"] .sub-bar__eylem .tema *,
 html[data-sub-tema="onparmak"] .sub-bar__eylem .op-kisayol-btn,
 html[data-sub-tema="onparmak"] .sub-bar__eylem .op-kisayol-btn * {
-  color: #1A202C !important;
+  color: var(--op-ink) !important;
   fill: currentColor !important;
   stroke: currentColor !important;
   opacity: 1 !important;
 }
-html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema,
-html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema *,
-html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .op-kisayol-btn,
-html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .op-kisayol-btn * {
-  color: #F5F5F6 !important;
-}
 html[data-sub-tema="onparmak"] .sub-bar__eylem .tema {
-  background: #FFFFFF !important;
-  border: 1px solid #B6C2D1 !important;
+  background: transparent !important;
+  border: 1px solid var(--op-line) !important;
 }
 html[data-sub-tema="onparmak"] .sub-bar__eylem .tema:not(.op-kisayol-btn) {
   width: auto !important;
@@ -1531,10 +1525,6 @@ html[data-sub-tema="onparmak"] .sub-bar__eylem .tema:not(.op-kisayol-btn) {
   font-size: 13px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
-}
-html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar__eylem .tema {
-  background: #2C2C2F !important;
-  border: 1px solid #414145 !important;
 }
 html[data-sub-tema="onparmak"] .op-iki-sutun {
   align-items: stretch !important;
@@ -1637,18 +1627,18 @@ html[data-sub-tema="onparmak"] .op-metin-err { color: var(--op-bad) !important; 
 
 /* ── Global buton hover kontrastı (koyu arka planda koyu yazı sorununu önler) ── */
 html[data-sub-tema="onparmak"] .btn:not(.btn--quiet):hover {
-  background: #0F7BA6 !important;
-  border-color: #0F7BA6 !important;
+  background: var(--op-dolgu-2) !important;
+  border-color: var(--op-dolgu-2) !important;
   color: #FFFFFF !important;
 }
 html[data-sub-tema="onparmak"] .btn--quiet:hover {
-  background: #E8F4FA !important;
-  border-color: #1389B8 !important;
-  color: #0F6E94 !important;
+  background: var(--op-tint) !important;
+  border-color: var(--op-dolgu) !important;
+  color: var(--op-accent) !important;
 }
 html[data-sub-tema="onparmak"][data-theme="dark"] .btn--quiet:hover {
-  background: rgba(19, 137, 184, 0.16) !important;
-  border-color: #2fb1c0 !important;
+  background: color-mix(in srgb, var(--op-accent) 16%, transparent) !important;
+  border-color: var(--op-accent) !important;
   color: #F5F5F6 !important;
 }
 
@@ -1663,7 +1653,7 @@ html[data-sub-tema="onparmak"][data-theme="dark"] .btn--quiet:hover {
 .op-plan__adim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-content: start; padding: 16px 18px; border-left: 1px solid var(--op-line); }
 .op-plan__adim:first-child { border-left: 0; }
 .op-plan__no { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--op-line); border-radius: 50%; color: var(--op-muted); font-weight: 700; font-size: 13px; }
-.op-plan__adim[data-durum="sirada"] .op-plan__no { border-color: var(--op-accent); background: var(--op-accent); color: #fff; }
+.op-plan__adim[data-durum="sirada"] .op-plan__no { border-color: var(--op-dolgu); background: var(--op-dolgu); color: #fff; }
 .op-plan__adim[data-durum="bitti"] .op-plan__no { border-color: var(--op-good); color: var(--op-good); }
 .op-plan__adim strong { color: var(--op-heading); font-size: 15px; }
 .op-plan__adim strong small { color: var(--op-muted); font-weight: 500; }
@@ -1687,3 +1677,13 @@ html[data-sub-tema="onparmak"] .op-plan:not(.op-ayarlar) .op-plan__alt details >
   .op-plan__adim > a, .op-plan-devam a { grid-column: 1 / -1; justify-self: stretch; text-align: center; }
 }
 .op-paket:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; color: var(--op-muted); }
+
+/* 657 ailesinin ortak başlığı ve ana düğmesi (K-1266): bordo, ana portalla aynı. */
+html[data-sub-tema="onparmak"] { --op-dolgu: #8E1B30; --op-dolgu-2: #701425; }
+html[data-sub-tema="onparmak"][data-theme="dark"] { --op-dolgu: #B32A44; --op-dolgu-2: #C1334D; }
+html[data-sub-tema="onparmak"][data-theme="nord"] { --op-dolgu: #944652; --op-dolgu-2: #A3525F; }
+html[data-sub-tema="onparmak"] .sub-bar,
+html[data-sub-tema="onparmak"][data-theme="dark"] .sub-bar { background: #8E1B30; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; color: #FFF; }
+html[data-sub-tema="onparmak"][data-theme="nord"] .sub-bar { background: #3B4252; }
+html[data-sub-tema="onparmak"] .sub-bar { --op-heading: #FFF; --op-muted: #F6DFE3; --op-ink: #FFF; --op-line: rgb(255 255 255 / .45); --op-accent: #FFF; --color-paper-3: transparent; }
+html[data-sub-tema="onparmak"] .sub-bar .op-brand-dot { color: #FFF; }

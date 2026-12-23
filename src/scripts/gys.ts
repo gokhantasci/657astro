@@ -586,6 +586,8 @@ async function gysKur(root: HTMLElement) {
       ? sinavOzeti(k)
       : `Havuzda ${sayiTr(soruSayisi(k))} soru var.`);
     yaz('[data-gys-secim-degistir]', secildi ? 'Değiştir' : 'Unvanınızı seçin');
+    // Sınav seçilmeden aynı çağrı bir kez görünür: sağdaki büyük düğme.
+    $$('[data-gys-secim-degistir]').forEach((dugme) => { dugme.hidden = !secildi; });
     gunSayaciCiz(bugun);
     yaz('[data-gys-secim-yol]', secimMetni());
     ['[data-gys-coz-yol]', '[data-gys-deneme-yol]', '[data-gys-tekrar-yol]', '[data-gys-perf-yol]'].forEach((s) => yaz(s, secimMetni()));
@@ -663,7 +665,7 @@ async function gysKur(root: HTMLElement) {
       return;
     }
     if (!depo.secimOnayli) {
-      kutu.innerHTML = mansetBlok('Önce sınavınızı seçin', 'Sorular, konular ve deneme süresi seçtiğiniz unvana göre hazırlanır.', '<button type="button" class="btn gys-btn-buyuk" data-gys-sihirbaz-ac>Unvanınızı seçin</button><button type="button" class="gys-yazi-dug" data-gys-karisik>Seçmeden karışık soru çöz</button>');
+      kutu.innerHTML = mansetBlok('Önce sınavınızı seçin', 'Sorular, konular ve deneme süresi seçtiğiniz unvana göre hazırlanır.', '<button type="button" class="btn gys-btn-buyuk" data-gys-sihirbaz-ac>Unvanınızı seçin</button>');
       return;
     }
     const dugum = aktifDugum();
@@ -987,7 +989,7 @@ async function gysKur(root: HTMLElement) {
         </div>
       </section>`;
     if (!unvanId) {
-      kutu.innerHTML = `<div class="gys-ana-mufredat__form"><div class="gys-ana-mufredat__ust"><div><h2>Sınav konuları</h2><p>Unvanınızı seçtiğinizde sınavdaki soruların hangi konulardan geldiği burada görünür.</p></div><button type="button" class="btn" data-gys-sihirbaz-ac>Unvanınızı seçin</button></div>${mulakatHtml}</div>`;
+      kutu.innerHTML = `<div class="gys-ana-mufredat__form"><div class="gys-ana-mufredat__ust"><div><h2>Sınav konuları</h2><p>Unvanınızı seçtiğinizde sınavdaki soruların hangi konulardan geldiği burada görünür.</p></div></div>${mulakatHtml}</div>`;
       return;
     }
     const gruplar = unvanKonulari();
@@ -2468,7 +2470,6 @@ async function gysKur(root: HTMLElement) {
       if (mansetYeni) mansetYeni = mansetSec(mansetYeni.paket, mansetYeni.dugumId, mansetYeni.parca, mansetYeni.item.soru.id);
       void mansetCiz().then(() => $('[data-gys-manset-baska]')?.focus());
     } else if (b.hasAttribute('data-gys-manset-baslat')) void testiBaslat({ hedefAdet: 10 });
-    else if (b.hasAttribute('data-gys-karisik')) void testiBaslat({ hedefAdet: 10 });
     else if (b.hasAttribute('data-gys-sihirbaz-ac')) sihirbaz.ac(depo.seciliDugumId, depo.secimOnayli);
     else if (b.hasAttribute('data-gys-yanlislari-coz')) void kategoriYontemiAc(aktifDugum(), 'hata');
     else if (b.dataset.gysKonuBaslat) {

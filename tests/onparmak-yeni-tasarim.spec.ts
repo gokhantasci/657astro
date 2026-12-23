@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 async function mockApi(page: any) {
+  // Yerelde düello sunucusu açık değildir.
+  await page.route('**/api/rooms', (route: any) => route.fulfill({ contentType: 'application/json', body: '{"rooms":[]}' }));
   await page.route('**/_657-servis/api/**', (route: any) =>
     route.fulfill({
       contentType: 'application/json',

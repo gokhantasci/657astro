@@ -45,21 +45,22 @@
  --display-weight:700;--tracking-display:-.015em;
  --text-xs:.84rem;--text-sm:.94rem;--text-md:1rem;--text-lg:1.12rem;--text-xl:1.35rem;
  --radius-card:0px;--radius-entry:4px;--radius-pill:999px;
- --sayfa:#ffffff;--kagit:#ffffff;--kagit2:#eef2f6;--ink:#1a202c;--ink2:#5e6b7d;--cizgi:#d5dce5;--kenar:#8391a3;--kursun:#2d3748;--kursun-yazi:#ffffff;
- --r-c:#0f7ba6;--r-s:#c8102e;--r-t:#8a5a00;--r-m:#0b6b4f;--r-k:#27374f;
- --f-c:#0f7ba6;--f-s:#c8102e;--f-t:#f7b500;--f-m:#0b6b4f;--f-k:#27374f;--y-t:#1f1600;
+ /* 657 ailesinin ortak paleti (K-1266): zemin, mürekkep ve bordo ana portalla aynıdır. */
+ --sayfa:#f3f5f8;--kagit:#ffffff;--kagit2:#eef1f5;--ink:#132036;--ink2:#59657a;--cizgi:#dfe3ea;--kenar:#8391a3;--kursun:#2d3748;--kursun-yazi:#ffffff;
+ --r-c:#8e1b30;--r-s:#03658d;--r-t:#855500;--r-m:#1f6b46;--r-k:#34425a;
+ --f-c:#8e1b30;--f-s:#03658d;--f-t:#f7b500;--f-m:#1f6b46;--f-k:#34425a;--y-t:#1f1600;
  --gys-dogru:#166534;--gys-dogru-soft:#e8f8f0;--gys-hata:#b91c1c;--gys-hata-soft:#fdecec;--gys-kritik:#92400e;--gys-kritik-soft:#fef6e6;
 }
 :root[data-sub-tema="gys"][data-theme="dark"] {
  --sayfa:#1d1d1f;--kagit:#252527;--kagit2:#2c2c2f;--ink:#f5f5f6;--ink2:#a8a8ae;--cizgi:#414145;--kenar:#7c7c84;--kursun:#d1d1d6;--kursun-yazi:#1d1d1f;
- --r-c:#58c7f3;--r-s:#ff8f98;--r-t:#f2c14e;--r-m:#5fd6a8;--r-k:#aabbd8;
- --f-c:#0c5a7a;--f-s:#9c1529;--f-t:#c48f00;--f-m:#0b5a43;--f-k:#33455f;
+ --r-c:#ff99aa;--r-s:#8ed4f3;--r-t:#f3cc79;--r-m:#7fd0a5;--r-k:#c7cfdc;
+ --f-c:#8e1b30;--f-s:#0c5a7a;--f-t:#c48f00;--f-m:#1f6b46;--f-k:#33455f;
  --gys-dogru:#48c78e;--gys-dogru-soft:#173026;--gys-hata:#f87171;--gys-hata-soft:#3a2022;--gys-kritik:#e8b04a;--gys-kritik-soft:#362815;
 }
 :root[data-sub-tema="gys"][data-theme="nord"] {
  --sayfa:#2e3440;--kagit:#3b4252;--kagit2:#434c5e;--ink:#eceff4;--ink2:#d8dee9;--cizgi:#4c566a;--kenar:#8e9ab0;--kursun:#e5e9f0;--kursun-yazi:#2e3440;
- --r-c:#88c0d0;--r-s:#e9a3aa;--r-t:#ebcb8b;--r-m:#a3be8c;--r-k:#c3cfe0;
- --f-c:#4c6f99;--f-s:#944652;--f-t:#d8b76a;--f-m:#446351;--f-k:#4c566a;
+ --r-c:#e9a3aa;--r-s:#88c0d0;--r-t:#ebcb8b;--r-m:#a3be8c;--r-k:#c3cfe0;
+ --f-c:#944652;--f-s:#4c6f99;--f-t:#d8b76a;--f-m:#446351;--f-k:#4c566a;
  --gys-dogru:#a3be8c;--gys-dogru-soft:#35443c;--gys-hata:#f0a3a8;--gys-hata-soft:#4b3a44;--gys-kritik:#ebcb8b;--gys-kritik-soft:#484031;
 }
 /* Ortak bileşenlerin kullandığı adlar aynı mürekkeplere bağlanır. */
@@ -74,6 +75,6 @@
 @media (max-width:620px){:root[data-sub-tema="gys"]{--gutter:1.1rem;--yan:1.1rem}}
 /* Cihaz yüksek karşıtlık isterse mürekkep koyulaşır. */
 @media (prefers-contrast:more){
- :root[data-sub-tema="gys"]:not([data-theme="dark"],[data-theme="nord"]){--ink:#000;--ink2:#2d3748;--cizgi:#5e6b7d;--kenar:#1a202c;--gys-dogru:#0d4a25;--gys-hata:#8f1111;--gys-kritik:#6b2d06;--r-c:#075673;--r-s:#8f1111;--r-t:#5c3b00;--r-m:#0a4a36;--r-k:#16233a;--f-c:#075673;--f-s:#8f1111;--f-t:#ffc933;--f-m:#0a4a36;--f-k:#16233a;--y-t:#000}
+ :root[data-sub-tema="gys"]:not([data-theme="dark"],[data-theme="nord"]){--ink:#000;--ink2:#2d3748;--cizgi:#5e6b7d;--kenar:#1a202c;--gys-dogru:#0d4a25;--gys-hata:#8f1111;--gys-kritik:#6b2d06;--r-c:#701425;--r-s:#075673;--r-t:#5c3b00;--r-m:#0a4a36;--r-k:#16233a;--f-c:#701425;--f-s:#075673;--f-t:#ffc933;--f-m:#0a4a36;--f-k:#16233a;--y-t:#000}
  :root[data-sub-tema="gys"]:is([data-theme="dark"],[data-theme="nord"]){--ink:#fff;--ink2:#e4e4e8;--cizgi:#a8a8ae;--kenar:#fff}
 }

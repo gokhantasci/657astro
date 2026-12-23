@@ -39,10 +39,12 @@ html[data-sub-tema="gys"] {
   .gys-bal--yanlis { background: var(--gys-hata); border-color: var(--gys-hata); color: var(--sayfa); }
 
   /* ---- üst şerit: bölümler birer şık gibi işaretlenir */
-  .gys-ust { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--sayfa); }
+  .gys-ust { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: #8e1b30; color: #fff; --sayfa: #8e1b30; --kagit: #8e1b30; --kagit2: #a32a41; --ink: #fff; --ink2: #f6dfe3; --cizgi: rgb(255 255 255 / .28); --kenar: rgb(255 255 255 / .7); --color-focus: #fff; }
+  .gys-ust [data-b] { --r: #fff; --f: #fff; }
+  .gys-ustnav a[aria-current] { box-shadow: inset 0 -3px #fff; }
   .gys-ust__ic { display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding: .5rem var(--yan); }
   .gys-ust__marka { display: flex; align-items: center; gap: .45rem; flex: none; min-height: 2.75rem; color: var(--ink); font: 700 1.25rem/1 var(--font-display); text-decoration: none; }
-  .gys-ust__marka b { background: #8e1b30; color: #fff; padding: .28em .4em; font-weight: inherit; }
+  .gys-ust__marka b { background: #fff; color: #8e1b30; padding: .28em .4em; font-weight: inherit; }
   .gys-ustnav { display: flex; gap: .25rem; margin: 0 0 0 1rem; padding: 0; background: none; border: 0; }
   .gys-ustnav a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .8rem; color: var(--ink); font-weight: 600; text-decoration: none; }
   .gys-ustnav i { width: 1.05rem; height: 1.05rem; border: 2px solid var(--r); border-radius: 50%; background: linear-gradient(var(--r), var(--r)) bottom / 100% 0 no-repeat; transition: background-size .2s; }
@@ -50,6 +52,8 @@ html[data-sub-tema="gys"] {
   .gys-ustnav a[aria-current] { font-weight: 700; }
   .gys-ustnav a[aria-current] i { background-size: 100% 100%; }
   .gys-ust__sag { display: flex; align-items: center; gap: .35rem; margin-left: auto; min-width: 0; }
+  .gys-ust__ara { flex: none; }
+  .gys-ust__ara svg { width: 1.6rem; height: 1.6rem; }
   .gys-ust__dug { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 2.75rem; min-height: 2.75rem; padding: .3rem .75rem; border: 1.5px solid transparent; border-radius: 999px; background: none; color: var(--ink); font: 600 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer; }
   .gys-ust__dug:hover { border-color: var(--kenar); }
   .gys-ust__dug svg { flex: none; }
