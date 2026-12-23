@@ -2,6 +2,7 @@
 //   node scripts/instagram-otomasyon.mjs hikaye            → her sabah 09:00 (İstanbul): en yakın geri sayım hikâyesi
 //                                                             (+ enflasyon verisi yarın/bugünse ayrı hikâye; hesap hikâyeleri yalnız veri değişince)
 //   node scripts/instagram-otomasyon.mjs aksam             → her akşam 18:00: İstanbul akaryakıt ve piyasa hikâyesi (yalnız Instagram)
+//   node scripts/instagram-otomasyon.mjs deprem            → her sabah 08:00: son 24 saatin deprem özeti (yalnız Instagram)
 //   node scripts/instagram-otomasyon.mjs enflasyon         → beklenti güncellendiyse beklenti + haber özeti gönderisi, resmî veri girildiyse veri gönderisi
 //   node scripts/instagram-otomasyon.mjs tohumla           → mevcut veriyi "paylaşıldı" say (ilk kurulumda geçmişi paylaşmamak için)
 //   node scripts/instagram-otomasyon.mjs onizleme <klasör> → bütün görselleri bugünkü veriyle üretir, hiçbir şey göndermez
@@ -19,6 +20,7 @@ import * as G from './instagram-gorsel.mjs';
 import { facebookaGonder, facebookaHikaye } from './facebook-sayfa.mjs';
 import { yeniDonem, donemVerisi, haberBasligi, haberOzeti } from './kesif-donem-haberi.mjs';
 import { aksamVerisi, AKSAM_KAYNAK } from './instagram-aksam-veri.mjs';
+import { depremVerisi, DEPREM_KAYNAK } from './instagram-deprem-veri.mjs';
 import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
 import { pgmBekleyenCarouselVerisi, pgmBugunCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
@@ -167,13 +169,13 @@ function enflasyonIsleri(v, bugun) {
   const bk = kisa(v.imza.beklenti), vk = kisa(v.imza.veri);
   if (b && b.oran != null) {
     isler.push({ anahtar: `beklenti:${bk}:beklenti`, tur: 'gonderi', ad: `${bugun}-beklenti-${bk}`, olustur: () => G.beklentiGonderisi(v, bugun),
-      aciklama: `${G.ayEtiket(b)} aylık enflasyon beklentisi ${yuzde(b.oran)} (TCMB Piyasa Katılımcıları Anketi, ${v.anket}).\n\n${hedef} için memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHesaplama robotu ve haberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+      aciklama: `${G.ayEtiket(b)} aylık enflasyon beklentisi ${yuzde(b.oran)} (TCMB Piyasa Katılımcıları Anketi, ${v.anket}).\n\n${hedef} için memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHesaplama robotu ve haberin tamamı: https://657.com.tr/enflasyon-farki-hesaplama-robotu/\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
     isler.push({ anahtar: `beklenti:${bk}:ozet`, tur: 'gonderi', ad: `${bugun}-haber-ozeti-${bk}`, olustur: () => G.haberOzetiGonderisi(v, bugun),
-      aciklama: `${v.baslik}: resmî TÜİK verileri ve güncel beklentiyle aylık TÜFE tablosu.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+      aciklama: `${v.baslik}: resmî TÜİK verileri ve güncel beklentiyle aylık TÜFE tablosu.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHaberin tamamı: https://657.com.tr/enflasyon-farki-hesaplama-robotu/\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
   }
   const son = v.aylar.filter(a => a.resmi).at(-1);
   if (son) isler.push({ anahtar: `veri:${vk}`, tur: 'gonderi', ad: `${bugun}-enflasyon-verisi-${vk}`, olustur: () => G.veriGonderisi(v, bugun),
-    aciklama: `TÜİK ${G.ayEtiket(son)} enflasyon verisini açıkladı: aylık TÜFE ${yuzde(son.oran)}. ${G.AYLAR[v.aylar[0].ay - 1]}–${G.AYLAR[son.ay - 1]} döneminde toplam artış ${yuzde(v.toplamResmi)}.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}.\n\nHesaplama robotu için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #tüik #memurzammı ${etiketler}` });
+    aciklama: `TÜİK ${G.ayEtiket(son)} enflasyon verisini açıkladı: aylık TÜFE ${yuzde(son.oran)}. ${G.AYLAR[v.aylar[0].ay - 1]}–${G.AYLAR[son.ay - 1]} döneminde toplam artış ${yuzde(v.toplamResmi)}.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}.\n\nHesaplama robotu: https://657.com.tr/enflasyon-farki-hesaplama-robotu/\n\n#enflasyon #tüik #memurzammı ${etiketler}` });
   return isler;
 }
 
@@ -210,11 +212,11 @@ function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
     if (!durum.yayinlanan.includes(`beklenti:${bkBeklenti}:beklenti`)) {
       const hedef = G.ayEtiket(v.hedef);
       isler.push({ anahtar: `beklenti:${bkBeklenti}:beklenti`, tur: 'gonderi', ad: `${bugun}-beklenti-${bkBeklenti}`, olustur: () => G.beklentiGonderisi(v, bugun),
-        aciklama: `${G.ayEtiket(v.ilkBeklenen)} aylık enflasyon beklentisi ${yuzde(v.ilkBeklenen.oran)} (TCMB Piyasa Katılımcıları Anketi, ${v.anket}).\n\n${hedef} için memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHesaplama robotu ve haberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+        aciklama: `${G.ayEtiket(v.ilkBeklenen)} aylık enflasyon beklentisi ${yuzde(v.ilkBeklenen.oran)} (TCMB Piyasa Katılımcıları Anketi, ${v.anket}).\n\n${hedef} için memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHesaplama robotu ve haberin tamamı: https://657.com.tr/enflasyon-farki-hesaplama-robotu/\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
     }
     if (!durum.yayinlanan.includes(`beklenti:${bkBeklenti}:ozet`)) {
       isler.push({ anahtar: `beklenti:${bkBeklenti}:ozet`, tur: 'gonderi', ad: `${bugun}-haber-ozeti-${bkBeklenti}`, olustur: () => G.haberOzetiGonderisi(v, bugun),
-        aciklama: `${v.baslik}: resmî TÜİK verileri ve güncel beklentiyle aylık TÜFE tablosu.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
+        aciklama: `${v.baslik}: resmî TÜİK verileri ve güncel beklentiyle aylık TÜFE tablosu.\n\n${hedef} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}, SSK ve Bağ-Kur zammı ${yuzde(v.zam.ssk)}.\n\nHaberin tamamı: https://657.com.tr/enflasyon-farki-hesaplama-robotu/\n\n#enflasyon #memurzammı #emekli ${etiketler}` });
     }
   }
 
@@ -222,7 +224,7 @@ function hikayeDegisiklikIsleri(v, bugun, simdi, sayaclar) {
   const son = v.aylar.filter(a => a.resmi).at(-1);
   if (son && !durum.yayinlanan.includes(`veri:${bkVeri}`)) {
     isler.push({ anahtar: `veri:${bkVeri}`, tur: 'gonderi', ad: `${bugun}-enflasyon-verisi-${bkVeri}`, olustur: () => G.veriGonderisi(v, bugun),
-      aciklama: `TÜİK ${G.ayEtiket(son)} enflasyon verisini açıkladı: aylık TÜFE ${yuzde(son.oran)}. ${G.AYLAR[v.aylar[0].ay - 1]}–${G.AYLAR[son.ay - 1]} döneminde toplam artış ${yuzde(v.toplamResmi)}.\n\n${G.ayEtiket(v.hedef)} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}.\n\nHesaplama robotu için profildeki 657.com.tr bağlantısına bakın.\n\n#enflasyon #tüik #memurzammı ${etiketler}` });
+      aciklama: `TÜİK ${G.ayEtiket(son)} enflasyon verisini açıkladı: aylık TÜFE ${yuzde(son.oran)}. ${G.AYLAR[v.aylar[0].ay - 1]}–${G.AYLAR[son.ay - 1]} döneminde toplam artış ${yuzde(v.toplamResmi)}.\n\n${G.ayEtiket(v.hedef)} memur ve memur emeklisi zammı görünümü ${yuzde(v.zam.memur)}.\n\nHesaplama robotu: https://657.com.tr/enflasyon-farki-hesaplama-robotu/\n\n#enflasyon #tüik #memurzammı ${etiketler}` });
   }
 
   return isler;
@@ -264,7 +266,7 @@ export function personelIsleri(haberler, bugun) {
       tur: 'gonderi',
       ad: `${h.date}-personel-${id}`,
       olustur: () => G.personelHaberiGonderisi(h),
-      aciklama: `${kurumAd} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru ve tüm kurum haberleri için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketSatiri}`,
+      aciklama: `${kurumAd} — ${h.title}\n\nTarih: ${G.tarihTR(h.date)}\n\nResmî duyuru: ${h.url}\nTüm kurum haberleri: https://657.com.tr/kurum-haberleri/\n\n${etiketSatiri}`,
     };
   });
 }
@@ -294,7 +296,7 @@ export function pgmSonucIsleri(haberler, durum) {
         tur: 'gonderi',
         ad: `${k.sonucTarihi}-pgm-sonuc-${kisa(k.sonucUrl)}`,
         olustur: () => G.personelHaberiGonderisi(h),
-        aciklama: `${k.komisyon} Adalet Komisyonu — PGM sözleşmeli personel alımı sözlü sınav sonuçları yayımlandı.\n\nTarih: ${G.tarihTR(k.sonucTarihi)}\n\nTüm 192 komisyonun güncel sonuç tablosu ve resmî bağlantılar için profildeki 657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/ bağlantısına bakın.\n\n#AdaletBakanlığı #PGM #SözleşmeliPersonel #ZabıtKâtibi #Mübaşir #657`,
+        aciklama: `${k.komisyon} Adalet Komisyonu — PGM sözleşmeli personel alımı sözlü sınav sonuçları yayımlandı.\n\nTarih: ${G.tarihTR(k.sonucTarihi)}\n\nTüm 192 komisyonun güncel sonuç tablosu ve resmî bağlantılar: https://657.com.tr/2026-sozlesmeli-personel-alimi-sonuclari/\n\n#AdaletBakanlığı #PGM #SözleşmeliPersonel #ZabıtKâtibi #Mübaşir #657`,
       };
     });
 }
@@ -334,7 +336,7 @@ function bbkIsleri(haberler, bugun) {
         tur: 'gonderi',
         ad: `${h.date}-bbk-${id}`,
         olustur: () => G.personelHaberiGonderisi(gorselHaberi),
-        aciklama: `${kurum} — ${h.title}\n\nYayın tarihi: ${G.tarihTR(h.date)}\n${kurumlarMetni ? `Yayımlayan kurullar: ${kurumlarMetni}\n\n` : ''}Resmî bağlantılar ve 18 bölge kurulunun tüm duyuruları için profildeki 657.com.tr/kurum-haberleri/bbk/ bağlantısına bakın.\n\n#bilirkişilik #bilirkişi #BBK #adaletbakanlığı #657`,
+        aciklama: `${kurum} — ${h.title}\n\nYayın tarihi: ${G.tarihTR(h.date)}\n${kurumlarMetni ? `Yayımlayan kurullar: ${kurumlarMetni}\n\n` : ''}Resmî bağlantılar ve 18 bölge kurulunun tüm duyuruları: https://657.com.tr/kurum-haberleri/bbk/\n\n#bilirkişilik #bilirkişi #BBK #adaletbakanlığı #657`,
       };
     });
 }
@@ -420,7 +422,7 @@ export async function kesifDonemIsleri(bugun, { ayarlar, klasor, yayindaMi } = {
   if (!tarih || gunFarki(tarih, bugun) > KESIF_PAYLASIM_GUNU) return [];
   const url = `https://657.com.tr/${v.slug}/`;
   if (yayindaMi && !(await yayindaMi(url))) { console.log('Keşif harcırahı haberi henüz yayında değil; sonraki turda denenecek.'); return []; }
-  const aciklama = `${haberBasligi(v)}\n\n${haberOzeti(v)}\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n#keşifharcırahı #adliye #zabıtkatibi ${etiketler}`;
+  const aciklama = `${haberBasligi(v)}\n\n${haberOzeti(v)}\n\nHaberin tamamı: ${url}\n\n#keşifharcırahı #adliye #zabıtkatibi ${etiketler}`;
   const gonderiOlustur = () => G.kesifDonemGonderisi(v, tarih), hikayeOlustur = () => G.kesifDonemHikayesi(v, tarih);
   // hedef verilen iş yalnız oraya gider (Instagram gönderisi ayrıca Facebook'a iletilmez).
   const is = (ek, tur, olustur, metin, hedef = 'instagram') => ({ anahtar: `kesif-donem:${v.donem}:${ek}`, tur, hedef, ad: `${v.donem}-kesif-${ek}`, olustur, aciklama: metin });
@@ -447,6 +449,13 @@ try {
     if (!r.ok) throw new Error('Piyasa verisi alınamadı: ' + r.status);
     const v = aksamVerisi(await r.json(), simdi);
     await calistir([{ anahtar: `hikaye:${bugun}:aksam`, tur: 'hikaye', ad: `${bugun}-aksam`, olustur: () => G.aksamHikayesi(v) }]);
+  }
+  else if (komut === 'deprem') {
+    if (!process.env.IG_DENEME && Number(istanbulParcalar(simdi).hour) % 24 < 7) throw new Error('Deprem hikâyesi 07.00’den önce paylaşılmaz.');
+    const r = await fetch(DEPREM_KAYNAK, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error('Deprem verisi alınamadı: ' + r.status);
+    const v = depremVerisi(await r.json(), simdi);
+    await calistir([{ anahtar: `hikaye:${bugun}:deprem`, tur: 'hikaye', ad: `${bugun}-deprem`, olustur: () => G.depremHikayesi(v) }]);
   }
   else if (komut === 'ozel-gun') await calistir(ozelGunIsleri(arg || bugun));
   else if (komut === 'enflasyon') await calistir(enflasyonIsleri(await hikayeVerisi(), bugun));

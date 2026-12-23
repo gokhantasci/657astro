@@ -226,6 +226,28 @@ export async function aksamHikayesi(v) {
   return hikaye(tarihTR(v.gun), g, 'Kendi ilinizin fiyatı: 657.com.tr');
 }
 
+// ---------- Sabah deprem hikâyesi: son 24 saat (AFAD) ----------
+// v: depremVerisi() çıktısı (instagram-deprem-veri.mjs)
+export async function depremHikayesi(v) {
+  temaUygula('deprem:' + v.gun);
+  const e = v.enBuyuk, buyuk = Math.max(1, ...v.iller.map((i) => i.adet));
+  const yerBoy = sigacakPunto(e.yer, 560, 52), yer = kirp(sar(e.yer, 560, yerBoy), 2, 560, yerBoy);
+  let g = rozetOto(256, 'DEPREM', C.altin) + baslikSatirlari(['Son 24 saatin depremleri'], 410, 78)
+    + t(56, 476, `${v.tarihYazi} · saat ${v.saat} itibarıyla`, 34, C.soluk, 400);
+  g += [['Toplam deprem', v.toplam], ['3,0 ve üzeri', v.ucUstu]].map(([ad, n], i) => `<rect x="${56 + i * 495}" y="524" width="473" height="216" fill="${C.kart}"/><rect x="${56 + i * 495}" y="524" width="473" height="8" fill="${C.kirmizi}"/>`
+    + t(92 + i * 495, 592, ad, 34, C.soluk, 400) + t(92 + i * 495, 704, n.toLocaleString('tr-TR'), 104)).join('');
+  g += `<rect x="56" y="764" width="968" height="290" fill="${C.kart}"/>` + t(92, 824, 'En büyük deprem', 34, C.soluk, 400)
+    + t(92, 988, virgul(e.buyukluk, 1), 150, C.altin) + yer.map((s, i) => t(410, (yer.length > 1 ? 896 : 920) + i * Math.round(yerBoy * 1.15), s, yerBoy)).join('')
+    + t(410, 1016, `${e.zaman}${e.derinlik == null ? '' : ` · ${virgul(e.derinlik, 1)} km derinde`}`, 28, C.soluk, 400);
+  g += t(56, 1124, 'En hareketli iller', 34, C.soluk, 700) + v.iller.map((il, i) => {
+    const y = 1156 + i * 92;
+    return `<rect x="56" y="${y}" width="968" height="78" fill="${C.kart}"/><rect x="56" y="${y}" width="${Math.max(14, Math.round(968 * il.adet / buyuk))}" height="78" fill="${C.kirmizi}" opacity=".32"/>`
+      + t(92, y + 53, il.ad, 40) + t(988, y + 53, String(il.adet), 44, C.beyaz, 700, 'end');
+  }).join('');
+  g += t(56, 1664, 'Kaynak: AFAD. Sayılar yeni kayıtlarla değişebilir.', 26, C.soluk, 400);
+  return hikaye(tarihTR(v.gun), g, 'Canlı liste ve harita: 657.com.tr/deprem');
+}
+
 // ---------- 9) Haber hikâyesi (personel, HSK vb. yeni haber için genel şablon) ----------
 // o: { id, baslik, kategori ('Personel'), aciklama, tarih (YYYY-MM-DD), kapak (isteğe bağlı dosya yolu) }
 export async function haberHikayesi(o) {

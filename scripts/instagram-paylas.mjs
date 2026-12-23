@@ -102,7 +102,7 @@ const etiketler = h => {
   const t = h.etiketler.slice(0, 4).map(e => '#' + e.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, ''));
   return [...t, '#657', '#kamupersoneli'].filter((x, i, a) => x.length > 1 && a.indexOf(x) === i).join(' ');
 };
-const yazi = h => `${h.title}\n\n${h.description}\n\nHaberin tamamı için profildeki 657.com.tr bağlantısına bakın.\n\n${etiketler(h)}`.slice(0, 2200);
+const yazi = h => `${h.title}\n\n${h.description}\n\nHaberin tamamı: ${h.url}\n\n${etiketler(h)}`.slice(0, 2200);
 
 async function graph(yol, govde, yontem = 'POST') {
   const r = await fetch(`${GRAPH}${yol}`, yontem === 'POST'
