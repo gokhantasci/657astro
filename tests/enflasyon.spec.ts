@@ -56,3 +56,28 @@ test('sayfa: resmî aylar kilitli, tahmin girilince sonuç yenilenir', async ({ 
  await expect(page.locator('#ay-5')).toHaveValue('0');
  await expect(page.locator('[data-e-deger]')).toHaveText(sifirDeger!);
 });
+
+test('sayfa: endeks girilince oran ve fark doğrudan endeksten hesaplanır', async ({ page }) => {
+ await page.goto('/enflasyon-farki-hesaplama-robotu/', { waitUntil: 'networkidle' });
+ const veri = JSON.parse(await page.locator('#enflasyon-veri').textContent() ?? '{}').girdi;
+ const onceki = veri.aylar[4].endeks, yeni = Number((onceki * 1.0234).toFixed(2));
+ const tr = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+ await page.getByRole('button', { name: 'Endeks gir' }).click();
+ await expect(page.locator('#ay-0')).toHaveValue(tr(veri.aylar[0].endeks));
+ await page.locator('#ay-5').fill(tr(yeni));
+ await expect(page.locator('#ay-5-oran')).toContainText('%2,34');
+ const fark = ((yeni / veri.bazEndeks * 100) / (100 + veri.topluSozlesmeZam) * 100 - 100);
+ await expect(page.locator('[data-e-deger]')).toHaveText('%' + tr(Number(fark.toFixed(2))));
+ // Seçilen biçim ve değer hatırlanır; virgülü unutulmuş endeks hesaba girmez.
+ await page.reload({ waitUntil: 'networkidle' });
+ await expect(page.locator('#ay-5')).toHaveValue(tr(yeni));
+ await expect(page.getByRole('button', { name: 'Endeks gir' })).toHaveAttribute('aria-pressed', 'true');
+ await page.locator('#ay-5').fill(String(Math.round(yeni * 100)));
+ await expect(page.locator('[data-e-hata]')).toContainText('bir önceki aya yakın');
+ await page.getByRole('button', { name: 'Tahminleri sıfırla' }).click();
+ await expect(page.locator('#ay-5')).toHaveValue(tr(onceki));
+ await expect(page.locator('#ay-5-oran')).toContainText('%0,00');
+ await page.locator('#ay-5').fill(tr(yeni));
+ await page.getByRole('button', { name: 'Oran gir' }).click();
+ await expect(page.locator('#ay-5')).toHaveValue('2,34');
+});
