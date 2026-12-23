@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import SayfaOkunmaRozeti from '../../../components/SayfaOkunmaRozeti.astro';
-import {tarifeler,tarifeYol,tarifeYillari} from '../../../lib/tarife-arsivi';
+import {tarifeler,tarifeTutar,tarifeYol,tarifeYillari} from '../../../lib/tarife-arsivi';
 import {gun} from '../../../lib/bicim';
 export function getStaticPaths(){return tarifeler.map(t=>({params:{slug:t.slug},props:{t}}));}
 const {t}=Astro.props;
@@ -11,7 +11,7 @@ const sonUc=tersKayitlar.slice(0,3);
 const sonUcKalemler=[...new Set(sonUc.flatMap(r=>r.kalemler.map(k=>k.ad)))];
 if(t.slug==='cmk-mudafi') sonUcKalemler.sort((a,b)=>Number(b==='Soruşturma evresi')-Number(a==='Soruşturma evresi'));
 const kalemBul=(r:(typeof sonUc)[number],ad:string)=>r.kalemler.find(k=>k.ad===ad);
-const tutarFmt=(k:ReturnType<typeof kalemBul>)=>k?`${k.tutar.toLocaleString('tr-TR',{maximumFractionDigits:2})} ${k.birim}`:'—';
+const tutarFmt=(k:ReturnType<typeof kalemBul>)=>k?tarifeTutar(k):'—';
 const ilkBaslangic=t.kayitlar.map(r=>r.baslangic).sort()[0];
 const kalemAdlari=[...new Set(t.kayitlar.flatMap(r=>r.kalemler.map(k=>k.ad)))];
 if(t.slug==='cmk-mudafi') kalemAdlari.sort((a,b)=>Number(b==='Soruşturma evresi')-Number(a==='Soruşturma evresi'));
@@ -37,7 +37,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Dataset',name:t.ad,descr
         {sonUc.map((r,idx)=>(
          <th scope="col" class:list={[{'tarife-sutun--guncel':idx===0}]}>
           <span class="tarife-sutun__tarih">{gun(r.baslangic)} – {r.bitis?gun(r.bitis):'Sonraki değişikliğe kadar'}</span>
-          <a class="tarife-sutun__belge" href={r.kaynak} target="_blank" rel="noopener noreferrer">Resmî belge ↗</a>
+          <a class="tarife-sutun__belge" href={r.kaynak} target="_blank" rel="noopener noreferrer">{r.kaynakAd??'Resmî belge'} ↗</a>
          </th>
         ))}
        </tr>
@@ -55,7 +55,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Dataset',name:t.ad,descr
    </div>
   </section>
   <section class="tarife-donemler" aria-label="Tarife dönemleri" data-tarife-kartlar hidden>
-   {tersKayitlar.map((r,idx)=><article class:list={['panel','tarife-kart',{'tarife-kart--guncel':idx===0}]} data-solid data-tarife-kayit data-sira={idx} data-baslangic={r.baslangic} data-bitis={r.bitis??''} id={`donem-${r.baslangic}`}><div class="panel__head"><div class="tarife-kart__baslik">{idx===0&&<span class="chip chip--guncel">Son yayımlanan dönem</span>}<h2>{gun(r.baslangic)} – {r.bitis?gun(r.bitis):'Sonraki değişikliğe kadar'}</h2></div><a href={r.kaynak} target="_blank" rel="noopener noreferrer">Resmî belge ↗</a></div><div class="prose"><p>{r.notu}</p>{r.ekKaynak&&<p><a href={r.ekKaynak.url}>{r.ekKaynak.ad}</a></p>}<div class="tarife-tablo"><table data-tablo><thead><tr><th scope="col">Ücret / gider kalemi</th><th scope="col">Tutar / oran</th></tr></thead><tbody>{r.kalemler.map(k=><tr><th scope="row">{k.ad}</th><td class="num">{k.tutar.toLocaleString('tr-TR',{maximumFractionDigits:2})} {k.birim}</td></tr>)}</tbody></table></div></div></article>)}
+   {tersKayitlar.map((r,idx)=><article class:list={['panel','tarife-kart',{'tarife-kart--guncel':idx===0}]} data-solid data-tarife-kayit data-sira={idx} data-baslangic={r.baslangic} data-bitis={r.bitis??''} id={`donem-${r.baslangic}`}><div class="panel__head"><div class="tarife-kart__baslik">{idx===0&&<span class="chip chip--guncel">Son yayımlanan dönem</span>}<h2>{gun(r.baslangic)} – {r.bitis?gun(r.bitis):'Sonraki değişikliğe kadar'}</h2></div><a href={r.kaynak} target="_blank" rel="noopener noreferrer">{r.kaynakAd??'Resmî belge'} ↗</a></div><div class="prose"><p>{r.notu}</p>{r.ekKaynak&&<p><a href={r.ekKaynak.url}>{r.ekKaynak.ad}</a></p>}<div class="tarife-tablo"><table data-tablo><thead><tr><th scope="col">Ücret / gider kalemi</th><th scope="col">Tutar / oran</th></tr></thead><tbody>{r.kalemler.map(k=><tr><th scope="row">{k.ad}</th><td class="num">{tarifeTutar(k)}</td></tr>)}</tbody></table></div></div></article>)}
   </section>
   <div class="tarife-daha-sarici" data-tarife-daha-sarici hidden><button type="button" class="btn btn--quiet" data-tarife-daha>Daha eski yılları göster</button></div>
   <section class="panel" data-solid><div class="panel__head"><h2>Dönemler arasındaki değişim ve grafik</h2></div><div class="prose"><label for="tarife-kalem">Karşılaştırılan kalem<select id="tarife-kalem" data-tarife-kalem>{kalemAdlari.map(ad=><option value={ad}>{ad}</option>)}</select></label><p data-tarife-secili role="status"></p><p>Grafik seçilen kalemin nominal tutarını gösterir. Yüzde değişim bir önceki kayıtla karşılaştırılır; enflasyondan arındırılmamıştır. Çubuklar seçilen kalemin en yüksek tutarına göre ölçeklenir; farklı kalemlerde benzer görünebilir. Eksik kayıtlar sıfır sayılmaz.</p><div data-tarife-grafik role="img" aria-label="Seçilen kalemin dönemlere göre değişimi"></div><div class="tarife-tablo"><table><thead><tr><th scope="col">Yürürlük</th><th scope="col">Tutar / oran</th><th scope="col">Önceki döneme göre</th></tr></thead><tbody data-tarife-karsilastirma></tbody></table></div><noscript>Karşılaştırmalı grafik için JavaScript'i etkinleştirin. Bütün tarife tutarları yukarıdaki dönem tablolarında bulunur.</noscript></div></section>

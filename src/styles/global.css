@@ -144,6 +144,7 @@ html:not(.js) .tema { display: none; }
 .panel__head > a:hover { color: var(--color-accent-text); }
 .panel__head .num { color: var(--color-muted); }
 .chip { display: inline-flex; align-items: center; padding: 0 var(--space-xs); border: 1px solid var(--color-rule); border-radius: 4px; background: var(--color-paper); font-size: var(--text-xs); font-weight: 500; color: var(--color-ink-2); white-space: nowrap; }
+.chip[hidden] { display: none; }
 .chip--bakanlik { border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); background: var(--color-accent-soft); color: var(--color-accent-text); }
 .chip--hsk { border-color: color-mix(in oklab, var(--color-ink) 30%, transparent); }
 .chip--cte { border-color: color-mix(in oklab, var(--color-green) 45%, transparent); background: var(--color-green-soft); color: var(--color-green); }

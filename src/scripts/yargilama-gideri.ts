@@ -1,4 +1,4 @@
-import { hesapla, excelSay, TABLOLAR, GIDER_KALEMLERI, type Tablo, type GiderId, type Ucretler } from '../lib/yargilama-gideri';
+import { hesapla, excelSay, bugunIstanbul, donemDurumu, TABLOLAR, GIDER_KALEMLERI, type Tablo, type GiderId, type Ucretler } from '../lib/yargilama-gideri';
 import {aracSonucu,aracSonucuIptal,aracKullanildi,otomatikHesapla} from './arac-kullanim';
 import { tl, sayiOku } from '../lib/bicim';
 
@@ -8,6 +8,14 @@ if (kok && veriEl) {
   const { ucretler }: { ucretler: Ucretler } = JSON.parse(veriEl.textContent!);
   const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = kok) => r.querySelector<T>(s)!;
   const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = kok) => [...r.querySelectorAll<T>(s)];
+  // İleri tarihli tarife, yürürlük günü yeni derleme beklemeden geçerli görünür.
+  $$('[data-yg-satir]').forEach(li => {
+    const cip = $('[data-yg-cip]', li);
+    const durum = donemDurumu({ baslangic: li.dataset.bas!, bitis: li.dataset.bit || null }, bugunIstanbul());
+    cip.hidden = durum === 'gecmis';
+    cip.classList.toggle('chip--cte', durum === 'yururlukte');
+    cip.textContent = durum === 'yururlukte' ? 'Yürürlükte' : durum === 'gelecek' ? 'Henüz başlamadı' : '';
+  });
   const adetInput = (t: Tablo, i: number) => $<HTMLInputElement>(`[data-yg-adet="${t}:${i}"]`);
   const giderler: Record<GiderId, number[]> = Object.fromEntries(GIDER_KALEMLERI.map(k => [k.id, []])) as unknown as Record<GiderId, number[]>;
 

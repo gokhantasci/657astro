@@ -1,11 +1,17 @@
 import {test,expect} from '@playwright/test';
 import {tarifeler,yilinKayitlari} from '../src/lib/tarife-arsivi';
+import {ucretler} from '../src/lib/tebligat-veri';
 import {kontrolListesi} from '../src/lib/veri-kontrol';
 import {yargiHaritasiVerisi} from '../src/lib/yargi-haritasi-veri';
 import {adliKayitlar} from '../src/lib/adlicevre';
 
 test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılır',()=>{
- expect(tarifeler).toHaveLength(17);
+ expect(tarifeler).toHaveLength(18);
+ const kep=tarifeler.find(t=>t.slug==='pttkep')!.kayitlar;
+ expect(kep.map(r=>[r.baslangic,r.bitis])).toEqual([['2024-02-01','2024-10-31'],['2024-11-01','2025-12-14'],['2025-12-15','2027-01-03'],['2027-01-04',null]]);
+ expect(kep.at(-1)!.kalemler.map(k=>k.tutar)).toEqual([11,11,3.6,3.6,265,0,240,370,630,630,.7,.4]);
+ // Arşivdeki iletim ücretleri yargılama gideri hesabındakilerle aynı kalır.
+ for(const [ad,satirlar] of [['KEP iletimi · 0–5 MB',ucretler.kep],['e-Yazışma iletimi · 0–5 MB',ucretler.eyazisma]] as const)for(const r of kep)expect(r.kalemler.find(k=>k.ad===ad)!.tutar,ad+r.baslangic).toBe(satirlar.find(s=>s.baslangic===r.baslangic)!.tutar);
  for(const t of tarifeler){for(const year of [2024,2025,2026])expect(yilinKayitlari(t,year).length,t.slug+' '+year).toBeGreaterThan(0);for(const r of t.kayitlar)expect(r.kalemler.length,t.slug+' '+r.baslangic).toBeGreaterThan(0);}
  const bil=tarifeler.find(t=>t.slug==='bilirkisilik-asgari')!;
  expect(bil.kayitlar.map(r=>r.kalemler.find(k=>k.ad==='Ağır ceza')!.tutar)).toEqual([2200,3200,4100]);

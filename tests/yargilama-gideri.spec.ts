@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import * as XLSX from 'xlsx';
-import { hesapla, excelSay, satirBul, dokumTL, birimUcretTL, tarifeTutarMetni, type Ucretler } from '../src/lib/yargilama-gideri';
+import { hesapla, excelSay, satirBul, donemDurumu, dokumTL, birimUcretTL, tarifeTutarMetni, type Ucretler } from '../src/lib/yargilama-gideri';
 import {ucretler as dogrulanan} from '../src/lib/tebligat-veri';
 import {tebligatlarYaniti} from '../src/lib/eski-uclar';
 import {eskiJson} from '../src/lib/eski-json';
@@ -8,6 +8,14 @@ import { hukumMetni } from '../src/lib/paylasim';
 import veri from '../src/data/tebligat-ucretleri.json' with { type: 'json' };
 
 const u = veri.tablolar as Ucretler;
+test('PTTKEP tarifesi 4 Ocak 2027 günü değişir, önceki gün eski ücret geçerlidir', () => {
+ const tutar = (t: 'kep' | 'eyazisma', a: number, g: number) => u[t][satirBul(u[t], new Date(a, 0, g))].tutar;
+ expect([tutar('kep', 2027, 3), tutar('kep', 2027, 4)]).toEqual([8.7, 11]);
+ expect([tutar('eyazisma', 2027, 3), tutar('eyazisma', 2027, 4)]).toEqual([2.9, 3.6]);
+ const [yeni, eski] = u.kep;
+ expect([donemDurumu(yeni, '2027-01-03'), donemDurumu(eski, '2027-01-03')]).toEqual(['gelecek', 'yururlukte']);
+ expect([donemDurumu(yeni, '2027-01-04'), donemDurumu(eski, '2027-01-04')]).toEqual(['yururlukte', 'gecmis']);
+});
 const bos = () => ({ posta: u.posta.map(() => 0), etebligat: u.etebligat.map(() => 0), eyazisma: u.eyazisma.map(() => 0), kep: u.kep.map(() => 0), kesifharci: u.kesifharci.map(() => 0) });
 
 test('eski masaüstü JSON tüketicileri de bütün dönemleri aynı TL biriminde alır',async()=>{

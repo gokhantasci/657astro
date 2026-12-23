@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import raw from '../data/tebligat-ucretleri.json' with { type: 'json' };
-import type { Ucretler } from './yargilama-gideri';
+import { bugunIstanbul, donemDurumu, type Ucretler } from './yargilama-gideri';
 
 // Tebligat, e-tebligat, e-yazışma, KEP ve keşif harcı birim ücretleri. Her satır bir tarih aralığıdır;
-// bitis null olan satır yürürlüktekidir. Aralıklar çakışmamalı; eski tarifelerde bitiş günü sonrakinin
+// bitis null olan satır en son yayımlanan tarifedir; ileri tarihte başlayabilir. Aralıklar çakışmamalı; eski tarifelerde bitiş günü sonrakinin
 // başlangıcıyla aynı olabilir, o gün yeni tarife uygulanır (satirBul en yeni başlangıçtan geriye arar).
 const satir = z.object({ tutar: z.number().nonnegative(), baslangic: z.iso.date(), bitis: z.iso.date().nullable(), para: z.enum(['TRL','YTL','TRY']).optional() }).superRefine((s,ctx)=>{
   const beklenen = s.baslangic < '2005-01-01' ? 'TRL' : s.baslangic < '2009-01-01' ? 'YTL' : 'TRY';
@@ -24,4 +24,4 @@ const schema = z.object({
 });
 export const tebligat = schema.parse(raw);
 export const ucretler: Ucretler = tebligat.tablolar;
-export const yururlukte = (t: keyof Ucretler) => ucretler[t].find(s => s.bitis === null)!;
+export const yururlukte = (t: keyof Ucretler) => ucretler[t].find(s => donemDurumu(s, bugunIstanbul()) === 'yururlukte')!;

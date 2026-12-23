@@ -82,6 +82,10 @@ export function hesapla(u: Ucretler, g: Girdi) {
 // ── Ücret satırı seçimi ──
 const gece = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const isoGun = (s: string) => { const [y, m, g] = s.split('-').map(Number); return new Date(y, m - 1, g).getTime(); };
+/** Dönem bugün uygulanıyor mu, ileri bir tarihte mi başlıyor? Tarihler yyyy-aa-gg. */
+export const donemDurumu = (s: Pick<UcretSatiri, 'baslangic' | 'bitis'>, bugun: string) =>
+  s.baslangic > bugun ? 'gelecek' as const : s.bitis && s.bitis < bugun ? 'gecmis' as const : 'yururlukte' as const;
+export const bugunIstanbul = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
 export function satirBul(satirlar: UcretSatiri[], tarih: Date) {
   const t = gece(tarih);
   // Canlıdaki gibi başlangıcı en yeni olandan geriye doğru aranır.

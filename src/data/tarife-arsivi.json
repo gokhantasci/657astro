@@ -11944,5 +11944,208 @@
       }
     ],
     "arac": null
+  },
+  {
+    "slug": "pttkep",
+    "ad": "PTTKEP Ücret Tarifesi",
+    "periyot": "PTT duyurusuyla",
+    "aciklama": "Kayıtlı elektronik posta (KEP) ve e-Yazışma iletimi, yıllık abonelik, arşiv alanı, SMS ve rehber sorgusu ücretleri.",
+    "kayitlar": [
+      {
+        "baslangic": "2024-02-01",
+        "bitis": "2024-10-31",
+        "kaynak": "https://657.com.tr/ptt-kep-ucretlerinde-degisiklik/",
+        "kaynakAd": "PTT yazısını aktaran haber",
+        "kalemler": [
+          {
+            "ad": "KEP iletimi · 0–5 MB",
+            "tutar": 6,
+            "birim": "TL"
+          },
+          {
+            "ad": "e-Yazışma iletimi · 0–5 MB",
+            "tutar": 2,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık abonelik",
+            "tutar": 150,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bilgilendirme SMS’i · her biri",
+            "tutar": 0.25,
+            "birim": "TL"
+          }
+        ],
+        "notu": "PTT’nin duyurduğu dört kalem. Arşiv ve rehber sorgusu tutarlarının belgesine ulaşılamadı."
+      },
+      {
+        "baslangic": "2024-11-01",
+        "bitis": "2025-12-14",
+        "kaynak": "https://www.hukukihaber.net/pttden-kep-ucretlerine-zam",
+        "kaynakAd": "Hukuki Haber",
+        "kalemler": [
+          {
+            "ad": "KEP iletimi · 0–5 MB",
+            "tutar": 7.5,
+            "birim": "TL"
+          },
+          {
+            "ad": "e-Yazışma iletimi · 0–5 MB",
+            "tutar": 2.5,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık abonelik",
+            "tutar": 185,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Abonelik tutarı, 15 Aralık 2025 artışından önce uygulanan tutardır. SMS, arşiv ve rehber sorgusu tutarlarının belgesine ulaşılamadı."
+      },
+      {
+        "baslangic": "2025-12-15",
+        "bitis": "2027-01-03",
+        "kaynak": "https://pttwebdosya.ptt.gov.tr/api/file/getFile?FileName=7f8e8042-9a89-454f-9da0-9154cdcb97db_KEP_Ucret_Tarifesi_15122025.pdf",
+        "kalemler": [
+          {
+            "ad": "KEP iletimi · 0–5 MB",
+            "tutar": 8.7,
+            "birim": "TL"
+          },
+          {
+            "ad": "KEP iletimi · sonraki her 5 MB ve kesri",
+            "tutar": 8.7,
+            "birim": "TL"
+          },
+          {
+            "ad": "e-Yazışma iletimi · 0–5 MB",
+            "tutar": 2.9,
+            "birim": "TL"
+          },
+          {
+            "ad": "e-Yazışma iletimi · sonraki her 5 MB ve kesri",
+            "tutar": 2.9,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık abonelik",
+            "tutar": 215,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 100 MB",
+            "tutar": 0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 250 MB",
+            "tutar": 190,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 500 MB",
+            "tutar": 295,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 1 GB",
+            "tutar": 500,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · ilave her 1 GB",
+            "tutar": 500,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bilgilendirme SMS’i · her biri",
+            "tutar": 0.35,
+            "birim": "TL"
+          },
+          {
+            "ad": "KEP rehber sorgusu · her adres",
+            "tutar": 0.35,
+            "birim": "TL"
+          }
+        ],
+        "notu": "İletim ücreti her alıcı adresi için ayrı alınır. e-Yazışma tarifesi kamu kurumu kullanıcılarına uygulanır; gerçek ve tüzel kişilerin e-Yazışma iletileri KEP tarifesinden ücretlendirilir."
+      },
+      {
+        "baslangic": "2027-01-04",
+        "bitis": null,
+        "kaynak": "https://www.ptt.gov.tr/tarifeler",
+        "kaynakAd": "PTT tarifeler sayfası",
+        "kalemler": [
+          {
+            "ad": "KEP iletimi · 0–5 MB",
+            "tutar": 11,
+            "birim": "TL"
+          },
+          {
+            "ad": "KEP iletimi · sonraki her 5 MB ve kesri",
+            "tutar": 11,
+            "birim": "TL"
+          },
+          {
+            "ad": "e-Yazışma iletimi · 0–5 MB",
+            "tutar": 3.6,
+            "birim": "TL"
+          },
+          {
+            "ad": "e-Yazışma iletimi · sonraki her 5 MB ve kesri",
+            "tutar": 3.6,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık abonelik",
+            "tutar": 265,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 100 MB",
+            "tutar": 0,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 250 MB",
+            "tutar": 240,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 500 MB",
+            "tutar": 370,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · 1 GB",
+            "tutar": 630,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yıllık arşiv · ilave her 1 GB",
+            "tutar": 630,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bilgilendirme SMS’i · her biri",
+            "tutar": 0.7,
+            "birim": "TL"
+          },
+          {
+            "ad": "KEP rehber sorgusu · her adres",
+            "tutar": 0.4,
+            "birim": "TL"
+          }
+        ],
+        "notu": "4 Ocak 2027 saat 00.00’da başlar. Dayanak, PTT’nin E-44733330-123.99-6163418 sayılı yazısının ekindeki tarifedir. İletim ücreti her alıcı adresi için ayrı alınır. e-Yazışma tarifesi kamu kurumu kullanıcılarına uygulanır; gerçek ve tüzel kişilerin e-Yazışma iletileri KEP tarifesinden ücretlendirilir.",
+        "ekKaynak": {
+          "ad": "Yeni ücretlerin açıklaması",
+          "url": "https://657.com.tr/pttkep-ucretleri-4-ocak-2027/"
+        }
+      }
+    ],
+    "arac": "/yargilamagideri/"
   }
 ]
