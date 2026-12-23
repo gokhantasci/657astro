@@ -2,6 +2,14 @@
  "guncelleme": "2026-12-23",
  "duyurular": [
   {
+   "id": "2026-12-23-dolap-1.2.0",
+   "tarih": "2026-12-23",
+   "baslik": "657 uygulamaları yenilendi",
+   "metin": "Bütün uygulamalar aynı görünüme geçti. Başlıktaki i düğmesinden duyuruları, sürüm geçmişini, kısa rehberi ve kullanım sayılarını açabilirsiniz.",
+   "baglanti": "",
+   "uygulama": ""
+  },
+  {
    "id": "2026-12-23-ortak",
    "tarih": "2026-12-23",
    "baslik": "Uygulamalarımız ortak bir görünüme kavuşuyor",
@@ -488,7 +496,17 @@
     ]
    }
   ],
-  "dolap": [],
+  "dolap": [
+   {
+    "surum": "1.2.0",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Yeni ortak görünüm; eski renk seçenekleri Ayarlar'da durur",
+     "Windows başlangıcına ekleme seçeneği kaldırıldı",
+     "Kısa kullanım rehberi, duyurular, sürüm geçmişi ve kullanım sayacı eklendi"
+    ]
+   }
+  ],
   "jrobot-657": [
    {
     "surum": "2.3.0",
