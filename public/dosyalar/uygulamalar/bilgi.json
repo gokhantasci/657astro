@@ -1,0 +1,384 @@
+{
+ "guncelleme": "2026-12-23",
+ "duyurular": [
+  {
+   "id": "2026-12-23-ortak",
+   "tarih": "2026-12-23",
+   "baslik": "Uygulamalarımız ortak bir görünüme kavuşuyor",
+   "metin": "Başlıktaki “i” düğmesinden duyurulara, kullanım rehberine, sürüm geçmişine ve hangi özelliği kaç kez kullandığınıza ulaşabilirsiniz. Kullanım sayıları yalnız bilgisayarınızda tutulur.",
+   "baglanti": "https://657.com.tr/dosyalar/",
+   "uygulama": ""
+  },
+  {
+   "id": "2026-12-23-udf-ad",
+   "tarih": "2026-12-23",
+   "baslik": "UDF Belge Stüdyosu’nun yeni adı: UDF Dönüştürücü",
+   "metin": "Belgeleriniz ve ayarlarınız aynen duruyor. Birleştirme ekranında artık sayfa ön izlemesi var; sırayı sürükleyerek değiştirebilirsiniz.",
+   "baglanti": "",
+   "uygulama": "udf-belge-studyosu"
+  }
+ ],
+ "gecmis": {
+  "657-baslat": [
+   {
+    "surum": "1.1.11",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   }
+  ],
+  "ceza-hesap": [
+   {
+    "surum": "3.1.11",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "3.0.6",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
+    ]
+   },
+   {
+    "surum": "3.0.5",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Ardışık -1/6 indirimlerinde çelişkili TCK m. 61/5 sıra uyarısı giderildi."
+    ]
+   },
+   {
+    "surum": "3.0.4",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
+    ]
+   },
+   {
+    "surum": "3.0.3",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Açık tema kontrast düzeltmeleri (beyaz birincil buton metni, koyu yeşil/amber uyarılar, canlı geçmiş ve şerit renkleri)."
+    ]
+   },
+   {
+    "surum": "3.0.2",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Tümünü Kopyala düğmesi ve ayrıntılı TCK m. 61/4 & 61/5 sıra ihlali uyarısı."
+    ]
+   }
+  ],
+  "kesinlesme": [
+   {
+    "surum": "3.4.9",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "3.2.3",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
+    ]
+   },
+   {
+    "surum": "3.2.2",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
+    ]
+   },
+   {
+    "surum": "3.2.1",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Tüm tarih gösterimleri ve açıklamalar gg/aa/yyyy biçimine alındı."
+    ]
+   },
+   {
+    "surum": "3.2.0",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Web sitesindeki (/kesinlesme/) 2024–2035 arası 205 resmî tatil günü gömülü ve canlı senkronize."
+    ]
+   },
+   {
+    "surum": "3.1.2",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Takvimde resmî tatil (kırmızı), yarım gün/hafta sonu (amber) ve adli tatil (mavi) renklendirmesi + açıklama şeridi."
+    ]
+   }
+  ],
+  "staj-defteri": [
+   {
+    "surum": "1.1.6",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "1.1.0",
+    "tarih": "2026-12-22",
+    "notlar": [
+     "İlk sürüm: Komisyon/Birim/Stajyer takibi, 657.com.tr/kesinlesme tatil senkronu, TATİL işaretli Excel staj defteri çıktısı, ortak tema, yazı tipi, haber şeridi ve sürüm denetimi."
+    ]
+   },
+   {
+    "surum": "1.0.1",
+    "tarih": "2026-12-21",
+    "notlar": [
+     "İlk sürüm: Komisyon/Birim/Stajyer takibi, 657.com.tr/kesinlesme tatil senkronu, TATİL işaretli Excel staj defteri çıktısı, ortak tema, yazı tipi, haber şeridi ve sürüm denetimi."
+    ]
+   },
+   {
+    "surum": "1.0.0",
+    "tarih": "2026-12-21",
+    "notlar": [
+     "İlk sürüm: Komisyon/Birim/Stajyer takibi, 657.com.tr/kesinlesme tatil senkronu, TATİL işaretli Excel staj defteri çıktısı, ortak CAS tema/font/haber şeridi ve sürüm denetimi."
+    ]
+   }
+  ],
+  "terfi-cetveli-sihirbazi": [
+   {
+    "surum": "1.3.7",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Windows ile başlatma isteğe bağlı oldu."
+    ]
+   },
+   {
+    "surum": "1.3.6",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "1.2.4",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Tüm tarih gösterimleri ve Excel çıktıları gg/aa/yyyy biçimine alındı."
+    ]
+   },
+   {
+    "surum": "1.2.3",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Koyu temada DatePicker takvim okunurluğu ve CAS ToolTip stili düzeltildi."
+    ]
+   },
+   {
+    "surum": "1.2.2",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Tarih alanlarında Space = bugünün tarihi ve otomatik tarih biçim normalizasyonu."
+    ]
+   },
+   {
+    "surum": "1.2.1",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Windows DWM üst beyaz şerit WindowChrome ile kaldırıldı."
+    ]
+   },
+   {
+    "surum": "1.2.0",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Ortak CAS çerçevesiz başlık çubuğu ve tek tasarım paleti."
+    ]
+   },
+   {
+    "surum": "1.1.5",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Koyu temada tüm TextBlock ve Label yazıları yüksek kontrastlı hale getirildi",
+     "Koyu temada DatePicker tarih kutusu okunabilirlik sorunu düzeltildi",
+     "CAS koyu/açık tema, canlı 657.com.tr RSS haber şeridi ve otomatik güncelleme"
+    ]
+   },
+   {
+    "surum": "1.1.4",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Koyu temada DatePicker tarih kutusu okunabilirlik sorunu düzeltildi",
+     "CAS koyu/açık tema, canlı 657.com.tr RSS haber şeridi ve otomatik güncelleme"
+    ]
+   }
+  ],
+  "udf-belge-studyosu": [
+   {
+    "surum": "2.5.0",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Yeni ad: UDF Dönüştürücü.",
+     "Birleştirme ekranında sayfa ön izlemesi, sürükleyerek sıralama ve sağ tık menüsü.",
+     "Birleşen belgelerin üstüne dosya adı ve mavi çizgi yazılmaz; dikey, yatay ve farklı boydaki sayfalar olduğu gibi kalır.",
+     "UDF'den Word, ODT, RTF ve HTML'ye dönüşümde boşluklar ve kenarlıksız imza blokları korunur.",
+     "Eski UDF dosyaları açılır, e-imza çalışır.",
+     "Tam ekranda alt bilgi görev çubuğunun altında kalmaz."
+    ]
+   },
+   {
+    "surum": "2.4.9",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Belgeler özgün UYAP programıyla aynı satır, sayfa ve tablo yerleşimiyle gösteriliyor; dışarıdan gelen belgelere karşı koruma artırıldı."
+    ]
+   },
+   {
+    "surum": "2.4.8",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Belgeler özgün UYAP programıyla aynı satır, sayfa ve tablo yerleşimiyle gösteriliyor; barkod ve sayfa numarası düzeltildi."
+    ]
+   },
+   {
+    "surum": "2.4.7",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "2.4.4",
+    "tarih": "2026-12-22",
+    "notlar": [
+     "Önizlemede Edge/Chrome PDF motoru geçişi ve dosya yazma beklemesi eklendi; 'Standart ön izleme'ye düşme sorunu giderildi. Yedek önizlemede çoklu sekmeler temizlendi."
+    ]
+   },
+   {
+    "surum": "2.4.3",
+    "tarih": "2026-12-22",
+    "notlar": [
+     "657 vitrin ikonları uygulama simgesi, beyaz başlık logosu ve görev çubuğu simgesi olarak eşitlendi."
+    ]
+   },
+   {
+    "surum": "2.4.2",
+    "tarih": "2026-12-22",
+    "notlar": [
+     "Alt öğelerin kendi stili (resolver) olmadığında üst paragraf stilinden miras alması sağlandı; Java Swing 'default' (Dialog / #333333) sızıntısı giderildi. Belge düzeni ve girintiler korundu."
+    ]
+   },
+   {
+    "surum": "2.4.1",
+    "tarih": "2026-12-22",
+    "notlar": [
+     "Belge düzeni ve girintiler iyileştirildi. Başlangıç ekranına Geri düğmesiyle dönülebilir. Dönüştürülen kopyalara sicil filigranı eklenmez."
+    ]
+   },
+   {
+    "surum": "2.4.0",
+    "tarih": "2026-12-22",
+    "notlar": [
+     "Belge düzeni ve girintiler iyileştirildi. Başlangıç ekranına Geri düğmesiyle dönülebilir. Dönüştürülen kopyalara sicil filigranı eklenmez."
+    ]
+   },
+   {
+    "surum": "1.0.0",
+    "tarih": "2026-12-21",
+    "notlar": [
+     "İlk sürüm: Çevrimdışı udf.657.com.tr v2.7.0 editörü, UDF/DOC/DOCX/PDF/ODT/RTF/HTML/MD/TXT dönüştürücü, karışık belge birleştirici ve gelişmiş KVKK v2.2 stüdyosu."
+    ]
+   }
+  ],
+  "yargilama-gideri": [
+   {
+    "surum": "3.5.0",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Döküm 657.com.tr ile birebir aynı. UYAP tebligat listesi (.xls, .xlsx) sayılıp tarihine göre eklenir. Başlamamış tarife gününe kadar gizlenir. Pencere boyutu değişince alttaki dönemler artık kesilmez."
+    ]
+   },
+   {
+    "surum": "3.4.13",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "3.3.4",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
+    ]
+   },
+   {
+    "surum": "3.3.3",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
+    ]
+   },
+   {
+    "surum": "3.3.2",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Sağ DÖKÜM panelinde yalnızca 0’dan büyük kalemler gösterilir."
+    ]
+   },
+   {
+    "surum": "3.3.1",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Tarih arama kutusunda günün tarihi önerisi ve her sütunda kaydırma çubuksuz 5 dönemlik sayfalama (‹ 1 / N ›)."
+    ]
+   }
+  ],
+  "mevzuat-657": [
+   {
+    "surum": "2.0.8",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
+    ]
+   },
+   {
+    "surum": "1.1.0",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "Tüm Kanunlar çapraz arama modu: 19 kanunun tamamında tek kutudan anlık madde/kelime araması."
+    ]
+   },
+   {
+    "surum": "1.0.1",
+    "tarih": "2026-12-13",
+    "notlar": [
+     "isaretler nesne şeması düzeltildi (açılış çökmesi giderildi) + rozet hukuki not/tooltip gösterimi."
+    ]
+   }
+  ],
+  "dikte": [
+   {
+    "surum": "1.3.5",
+    "tarih": "2026-12-23",
+    "notlar": [
+     ""
+    ]
+   }
+  ],
+  "barkod": [
+   {
+    "surum": "2.1.14",
+    "tarih": "2026-12-23",
+    "notlar": [
+     "Windows ile başlatma isteğe bağlı oldu."
+    ]
+   }
+  ],
+  "derdest": [],
+  "dolap": [],
+  "jrobot-657": [],
+  "dosya-aktarimi": []
+ }
+}
