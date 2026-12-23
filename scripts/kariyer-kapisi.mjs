@@ -146,9 +146,19 @@ function escapeYaml(s) {
   return String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\s+/g, ' ').trim();
 }
 
-function mdHucre(s) {
-  return String(s || '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+/** Kaynaktan gelen düz metin: HTML, Markdown ve kendiliğinden bağlantı yorumlanmaz (metin insan onayı olmadan yayımlanır). */
+export function mdMetin(s) {
+  return String(s || '').replace(/\s+/g, ' ').trim()
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/[\\`*_[\]|~]/g, '\\$&').replace(/:\/\//g, '&#58;//').replace(/www\./gi, m => m.slice(0, 3) + '&#46;');
 }
+const mdHucre = mdMetin;
+
+const alanda = (url, ...alanlar) => {
+  if (!url) return '';
+  const u = new URL(url);
+  return u.protocol === 'https:' && alanlar.some(a => u.hostname === a || u.hostname.endsWith('.' + a)) ? u.href : '';
+};
 
 function kpssOzetiCikar(metin) {
   const t = bbcodeTemizle(metin);
@@ -282,10 +292,14 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
 
   // İlan tipi 1: başvuru Kariyer Kapısı/e-Devlet’te. Diğerlerinde kurumun verdiği dış adres (ÖSYM, İŞKUR, kurum sitesi) geçerlidir.
   const icBasvuru = ozet?.ilanTipi === 1;
-  const disUrl = guvenliUrl(detay?.basvuruLinki) || guvenliUrl(ozet?.basvuruLinki);
-  const basvuruUrl = (icBasvuru ? guvenliUrl(detay?.eDevletServisURL) || disUrl : disUrl || guvenliUrl(detay?.eDevletServisURL))
-    || (icBasvuru && guid ? `${KK_SITE_BASE}/IlanDetay?i=${guid}` : `${KK_SITE_BASE}/isealim`);
-  const kaynakUrl = (icBasvuru && guid) ? `${KK_SITE_BASE}/IlanDetay?i=${guid}` : basvuruUrl;
+  // Yalnız resmî alan adları bağlantı olur; başka bir adres gelirse okur Kariyer Kapısı’na yönlendirilir.
+  const ilk = (...l) => l.find(Boolean) || '';
+  const dis = u => alanda(guvenliUrl(u), 'gov.tr', 'edu.tr', 'tsk.tr', 'bel.tr', 'pol.tr');
+  const eDevlet = alanda(guvenliUrl(detay?.eDevletServisURL), 'turkiye.gov.tr', 'kariyerkapisi.gov.tr');
+  const basvuruUrl = icBasvuru
+    ? ilk(eDevlet, guid ? `${KK_SITE_BASE}/IlanDetay?i=${encodeURIComponent(guid)}` : '', `${KK_SITE_BASE}/isealim`)
+    : ilk(dis(detay?.basvuruLinki), dis(ozet?.basvuruLinki), eDevlet, `${KK_SITE_BASE}/isealim`);
+  const kaynakUrl = (icBasvuru && guid) ? `${KK_SITE_BASE}/IlanDetay?i=${encodeURIComponent(guid)}` : basvuruUrl;
   const kanal = icBasvuru ? 'Kariyer Kapısı' : kanalAdi(basvuruUrl);
 
   // ÖSYM merkezî yerleştirmesine katılan her kurum ayrı duyuru açar; kadro bilgisi taşımayan bu kayıtlar ayrı haber olmaz.
@@ -317,7 +331,7 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
   const govde = [];
 
   govde.push(
-    `**${kurumAdi}**${birimAdi && birimAdi !== kurumAdi && !genelBirim ? ` (${birimAdi})` : ''}, Kariyer Kapısı üzerinden yeni **${turKisa}** alım ilanı yayımladı.` +
+    `**${mdMetin(kurumAdi)}**${birimAdi && birimAdi !== kurumAdi && !genelBirim ? ` (${mdMetin(birimAdi)})` : ''}, Kariyer Kapısı üzerinden yeni **${turKisa}** alım ilanı yayımladı.` +
     (toplamKontenjan > 0 ? ` İlan kapsamında toplam **${kontenjanMetni}** kişi istihdam edilecek.` : '') +
     (basSaat && bitSaat ? ` Başvurular **${basSaat}** ile **${bitSaat}** arasında alınacak.` : ''),
   );
@@ -363,7 +377,7 @@ export function ilanHaberiOlustur(ozet, detay, altIlanlar = [], yayinTarihi = bu
     if (ozetParagraf) {
       govde.push('## Resmî duyuru girişi');
       govde.push('');
-      govde.push(`> ${ozetParagraf.slice(0, 650)}${ozetParagraf.length > 650 ? '…' : ''}`);
+      govde.push(`> ${mdMetin(ozetParagraf.slice(0, 650))}${ozetParagraf.length > 650 ? '…' : ''}`);
       govde.push('');
     }
   }
