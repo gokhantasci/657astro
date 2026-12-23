@@ -9,6 +9,7 @@ etiketler: ["icra katibi", "avukatlık ücret tarifesi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261103-3-1.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "2026 yılı Avukatlık Asgari Ücret Tarifesi AAÜT kapak görseli"
+sorular: [{"soru":"2026 asliye hukuk mahkemesi vekâlet ücreti ne kadar?","cevap":"Avukatlık Asgari Ücret Tarifesi’ne göre asliye hukuk mahkemesi için maktu vekâlet ücreti 62.000,00 TL."},{"soru":"2026 aile mahkemesi vekâlet ücreti ne kadar?","cevap":"Avukatlık Asgari Ücret Tarifesi’ne göre aile mahkemesi için maktu vekâlet ücreti 62.000,00 TL."},{"soru":"2026 sulh hukuk mahkemesi vekâlet ücreti ne kadar?","cevap":"Avukatlık Asgari Ücret Tarifesi’ne göre sulh hukuk mahkemesi için maktu vekâlet ücreti 40.000,00 TL."},{"soru":"2026 ağır ceza mahkemesi vekâlet ücreti ne kadar?","cevap":"Avukatlık Asgari Ücret Tarifesi’ne göre ağır ceza mahkemesi için maktu vekâlet ücreti 86.000,00 TL."},{"soru":"2026 nispi vekâlet ücreti nasıl hesaplanır?","cevap":"Dava değeri dilimlere bölünür ve her dilime kendi oranı uygulanır. İlk 800.000 TL için oran %16."}]
 ---
 <!-- 657:yillik-otomatik -->
 

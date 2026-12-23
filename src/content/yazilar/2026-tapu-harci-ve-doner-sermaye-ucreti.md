@@ -9,6 +9,7 @@ etiketler: ["memur maaşı", "yargı harçları", "uygulama rehberi"]
 kaynak: "https://www.tkgm.gov.tr/sites/default/files/2025-12/2026%20tarife%20ctv.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı tapu harcı ve TKGM döner sermaye ücretlerini temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"2026 tapu harcı yüzde kaç?","cevap":"Tapu harcı alıcı ve satıcı için ayrı ayrı %2, toplam %4."},{"soru":"2026 en az tapu harcı ne kadar?","cevap":"Hesaplanan harç daha düşük çıksa bile en az 411,60 TL ödenir."}]
 ---
 <!-- 657:yillik-otomatik -->
 

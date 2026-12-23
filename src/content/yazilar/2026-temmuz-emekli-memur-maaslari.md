@@ -9,6 +9,7 @@ etiketler: ["memur maaşı", "emekli maaşı", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"Temmuz–Aralık 2026 25 yıl hizmeti olan memurun emekli maaşı en az ne kadar?","cevap":"Hesaplanan örneklerde 25 yıl hizmet için en düşük emekli aylığı 30.164,35 TL, aynı ünvanın emekli ikramiyesi 909.165,02 TL olur (Asker Öğretmen)."},{"soru":"Temmuz–Aralık 2026 30 yıl hizmeti olan memurun emekli maaşı en az ne kadar?","cevap":"Hesaplanan örneklerde 30 yıl hizmet için en düşük emekli aylığı 32.175,30 TL, aynı ünvanın emekli ikramiyesi 1.090.998,02 TL olur (Asker Öğretmen)."},{"soru":"Temmuz–Aralık 2026 memur maaş katsayısı kaç?","cevap":"Memur aylık katsayısı 1.575512, taban aylık katsayısı 25.794915, yan ödeme katsayısı 0.499649 olarak uygulanır."},{"soru":"Emekli memur maaşı nasıl hesaplanır?","cevap":"Emekliliğe esas derece, kademe, ek gösterge ve hizmet süresi dönem katsayılarıyla çarpılır. Sonuç hizmet yılına göre belirlenen aylık bağlama oranına bağlıdır."}]
 ---
 <!-- 657:maas-otomatik -->
 

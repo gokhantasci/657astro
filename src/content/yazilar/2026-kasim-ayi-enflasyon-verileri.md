@@ -9,6 +9,7 @@ etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama reh
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58299"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"
+sorular: [{"soru":"Kasım 2026 enflasyonu yüzde kaç oldu?","cevap":"TÜİK verilerine göre Kasım 2026 aylık enflasyonu %1,11, yıllık enflasyon %30,08 oldu."},{"soru":"Ocak 2027 memur zammı yüzde kaç olur?","cevap":"Kasım 2026 itibarıyla açıklanan 5 aylık verilere göre %5,00 toplu sözleşme zammı ile %2,33 enflasyon farkı birlikte %7,45 artış oluşturur. Kesin oran altı aylık veriler tamamlanınca belli olur."},{"soru":"Ocak 2027 SSK ve Bağ-Kur emekli zammı yüzde kaç olur?","cevap":"5 aylık toplam enflasyon %9,49 oldu. Kalan ayların enflasyonu da eklendikten sonra SSK ve Bağ-Kur emekli aylıkları altı aylık oranda artar."},{"soru":"Ocak 2027 memur maaş katsayısı kaç olur?","cevap":"Bu oranla hesaplanan memur aylık katsayısı 1.692888. Yürürlükteki katsayı 1.575512. Kesin katsayılar Hazine ve Maliye Bakanlığı genelgesiyle açıklanır."},{"soru":"Aralık 2026 kira artış oranı yüzde kaç?","cevap":"Kasım 2026 on iki aylık TÜFE ortalamasına göre kira artışında üst sınır %31,13 olur."}]
 ---
 <!-- 657:enflasyon-otomatik -->
 

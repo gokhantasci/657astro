@@ -10,6 +10,7 @@ etiketler: ["enflasyon farkı", "memur maaşı", "emekli maaşı", "uygulama reh
 kaynak: "https://veriportali.tuik.gov.tr/tr/press/58291"
 gorsel: "./gorseller/kapak-enflasyon.jpg"
 gorselAlt: "Enflasyon oranları ve ekonomik göstergeleri temsil eden 657.com.tr editöryal kapak görseli"
+sorular: [{"soru":"Nisan 2026 enflasyonu yüzde kaç oldu?","cevap":"TÜİK verilerine göre Nisan 2026 aylık enflasyonu %4,18, yıllık enflasyon %32,37 oldu."},{"soru":"Temmuz 2026 memur zammı yüzde kaç olur?","cevap":"Nisan 2026 itibarıyla açıklanan 4 aylık verilere göre %7,00 toplu sözleşme zammı ile %3,28 enflasyon farkı birlikte %10,51 artış oluşturur. Kesin oran altı aylık veriler tamamlanınca belli olur."},{"soru":"Temmuz 2026 SSK ve Bağ-Kur emekli zammı yüzde kaç olur?","cevap":"4 aylık toplam enflasyon %14,64 oldu. Kalan ayların enflasyonu da eklendikten sonra SSK ve Bağ-Kur emekli aylıkları altı aylık oranda artar."},{"soru":"Temmuz 2026 memur maaş katsayısı kaç olur?","cevap":"Bu oranla hesaplanan memur aylık katsayısı 1.533736. Yürürlükteki katsayı 1.387871. Kesin katsayılar Hazine ve Maliye Bakanlığı genelgesiyle açıklanır."}]
 ---
 <!-- 657:enflasyon-otomatik -->
 
