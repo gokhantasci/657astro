@@ -1,0 +1,59 @@
+# Her sabah 08.00'de (İstanbul) @657comtr hikâyesi: son 24 saatin deprem sayısı, en büyük deprem, en hareketli beş il (AFAD).
+# Saatinde başlaması için sunucudaki /etc/cron.d/657-instagram-deprem tetikler.
+# Aynı gün ikinci çalışma yeni hikâye üretmez; veri eski veya boşsa paylaşım yapılmaz.
+name: Instagram deprem hikâyesi
+
+on:
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Görseli üret, Instagram’a gönderme'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  hikaye:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Git kimliği
+        run: |
+          git config user.name "657 yayın"
+          git config user.email "gokhan@657.com.tr"
+      - run: npm ci
+      - name: Deprem hikâyesini paylaş
+        run: node scripts/instagram-otomasyon.mjs deprem
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_DENEME: ${{ inputs.deneme && '1' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.deneme }}
+        with:
+          name: deprem-hikayesi
+          path: local-inceleme/ig-otomasyon/
+          retention-days: 3
+      - name: Paylaşım kaydını depoya yaz
+        if: ${{ !cancelled() && !inputs.deneme }}
+        run: |
+          git add -A src/data/instagram-otomasyon.json
+          git add -A public/ig-ozel/otomasyon 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Instagram deprem hikâyesi kaydı [skip ci]"
+          git pull --rebase origin main
+          git push
