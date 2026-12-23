@@ -1,8 +1,8 @@
 ---
 title: "Adalet Bakanlığı Yazı İşleri Müdürü Görevde Yükselme Sınav Şartları Nelerdir? (2026)"
-description: "Adalet Bakanlığı Yazı İşleri Müdürü görevde yükselme sınavı başvuru şartları: öğrenim, 10 yıl hizmet / 7 yıl zabıt kâtipliği şartı, yazılı ve sözlü sınav barajları ile 2026 sınav konuları."
+description: "Adalet Bakanlığı Yazı İşleri Müdürü görevde yükselme sınavı başvuru şartları: öğrenim, 10 yıl hizmet / 7 yıl zabıt kâtipliği şartı, yazılı ve sözlü sınav barajları ile 80 soruluk sınavın konuları."
 date: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-23"
 kategori: ["Faydalı"]
 odakAnahtar: "zabıt katibi"
 hedefAnahtarlar: ["zabıt katibi", "görevde yükselme", "mülakat soruları"]
@@ -12,7 +12,7 @@ gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"
 ---
 
-Adli ve idari yargı mahkemeleri ile Cumhuriyet başsavcılıklarında **Yazı İşleri Müdürü** kadrosuna atanabilmek için *Adalet Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği* kapsamında aranan şartlar ve 2026 sınav çerçevesi aşağıda özetlenmiştir.
+Adli ve idari yargı mahkemeleri ile Cumhuriyet başsavcılıklarında **Yazı İşleri Müdürü** kadrosuna atanabilmek için *Adalet Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği* kapsamında aranan şartlar ve sınav çerçevesi aşağıda özetlenmiştir.
 
 ## Genel ve özel başvuru şartları
 
@@ -29,4 +29,4 @@ Yazı İşleri Müdürü yazılı sınavı **32 Ortak Konu + 48 Alan Bilgisi** o
 - **Ortak konular (32 soru):** T.C. Anayasası, Atatürk İlkeleri ve İnkılap Tarihi, İnsan Hakları ve Demokrasi, Türk Dil Bilgisi ve Yazışma Kuralları, Etik Davranış İlkeleri, Genel Kültür ve Genel Yetenek.
 - **Alan bilgisi (48 soru):** 7201 sayılı Tebligat Kanunu ve Yönetmeliği, 6100 sayılı HMK, 5271 sayılı CMK, 5237 sayılı TCK, 492 sayılı Harçlar Kanunu, 657 sayılı DMK, 5018 sayılı KMYKK, 6245 sayılı Harcırah Kanunu, Adli ve İdari Yargı Yazı İşleri Yönetmelikleri, Yargı Örgütü ve UYAP mevzuatı.
 
-Yazı İşleri Müdürü müfredatına özel soru çözmek ve 80 soruluk deneme kitapçığı hazırlamak için **[657.com.tr GYS Sınav Uygulaması](/gys/?unvan=yazi-isleri-muduru)** sayfasına geçebilirsiniz.
+Yazı İşleri Müdürü müfredatına özel soru çözmek ve 80 soruluk deneme kitapçığı hazırlamak için **[657.com.tr GYS Sınav Uygulaması](/gys/?secim=yazi-isleri-muduru)** sayfasına geçebilirsiniz.

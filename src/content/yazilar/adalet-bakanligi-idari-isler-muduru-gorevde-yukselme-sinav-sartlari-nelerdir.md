@@ -1,13 +1,13 @@
 ---
-title: "Adalet Bakanlığı İdari İşler Müdürü Görevde Yükselme Sınav Şartları Nelerdir? (2026)"
-description: "Adalet Bakanlığı İdari İşler Müdürü görevde yükselme sınavı şartları: öğrenim düzeyi, 10 yıl hizmet süresi, şef/sayman ve zabıt kâtibi geçiş şartları ile 2026 sınav konuları."
+title: "Adalet Bakanlığı İdari İşler Müdürü Görevde Yükselme Sınav Şartları ve Konuları"
+description: "Adalet Bakanlığı İdari İşler Müdürü görevde yükselme şartları: öğrenim, hizmet süresi, sınav barajları ve bu unvan için yayımlanan 2023 yılı resmî sınav konuları."
 date: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-23"
 kategori: ["Faydalı"]
 odakAnahtar: "zabıt katibi"
 hedefAnahtarlar: ["zabıt katibi", "görevde yükselme", "mülakat soruları"]
 etiketler: ["zabıt katibi", "görevde yükselme", "mülakat soruları", "tebligat ücretleri"]
-kaynak: "https://pgm.adalet.gov.tr/"
+kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-sinav-duyurusu18052023034825"
 gorsel: "./gorseller/kapak-sinav-kariyer.jpg"
 gorselAlt: "Görevde yükselme, klavye sınavları ve kamu personel ilanlarını temsil eden 657.com.tr kapak görseli"
 ---
@@ -23,8 +23,20 @@ Adliye ve bölge mahkemelerinde idari ve mali hizmetlerin sevk ve idaresinden so
 - **Denetim ve disiplin:** Son 3 yıl içinde denetim elemanlarınca hakkında "zayıf" rapor düzenlenmemiş olmak.
 - **Sınav barajı:** Yazılı sınavdan en az **60 puan**, sözlü sınavdan en az **70 puan** almak.
 
-## 2026 İdari İşler Müdürü sınav konuları
+## İdari İşler Müdürü sınav konuları (2023 ilanı)
 
-Ortak konulara ek olarak; **5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu**, **4734 ve 4735 sayılı Kamu İhale Mevzuatı**, **657 sayılı DMK**, **7201 sayılı Tebligat Kanunu**, **6245 sayılı Harcırah Kanunu**, **Taşınır Mal Yönetmeliği**, **Merkezi Yönetim Harcama Belgeleri Yönetmeliği** ile Adli/İdari Yargı İdari İşler Yönetmelikleri esas alınır.
+Bu unvan için resmî konu listesi **2023 yılı** görevde yükselme sınavında yayımlandı. [20.08.2025 tarihli ilanda](https://pgm.adalet.gov.tr/Home/SayfaDetay/2025-yili-gorevde-yukselme-yazili-sinav-ilani20082025015328) İdari İşler Müdürü kadrosu yer almadı. Aşağıdaki tablo [2023 duyurusunun](https://pgm.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-sinav-duyurusu18052023034825) Ek-2 listesinin VIII. bölümünden alınmıştır ve arşiv bilgisidir. Yeni bir ilan yayımlanırsa o ilanın konu listesi geçerli olur.
 
-İdari İşler Müdürü müfredatına özel soru çözmek için **[657.com.tr GYS Sınav Uygulaması](/gys/?unvan=idari-isleri-muduru)** sayfasını kullanabilirsiniz.
+| Görev alanı konusu (2023) | Soru sayısı |
+| --- | --- |
+| 1 sayılı Cumhurbaşkanlığı Kararnamesi: Adalet Bakanlığı | 5 |
+| Bakanlık genelgeleri | 5 |
+| Adalet komisyonları ve yargı örgütü | 12 |
+| Bilgisayar ve UYAP | 5 |
+| Resmî yazışma kuralları | 3 |
+| Tebligat hukuku | 7 |
+| Genel hukuk bilgisi | 8 |
+| Bütçe ödenekleri ve harcama usulleri (5018, 4734, 4735, 6245) | 15 |
+| **Görev alanı toplamı** | **60** |
+
+Bu konuların çoğu güncel sınavlarda da ortaktır. Tebligat, yargı örgütü, UYAP ve mali mevzuat sorularını **[657.com.tr GYS Sınav Uygulaması](/gys/)** üzerinden çözebilirsiniz.
