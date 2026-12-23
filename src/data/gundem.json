@@ -1,6 +1,6 @@
 {
  "yakit": {
-  "guncelleme": "2026-12-23T19:08:30.890Z",
+  "guncelleme": "2026-12-23T22:24:48.335Z",
   "kaynak": "https://www.shell.com.tr/suruculer/shell-yakitlari/akaryakit-pompa-satis-fiyatlari.html",
   "gecerliTarih": "2026-12-23",
   "urunler": [
@@ -6357,41 +6357,41 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-23T19:08:30.890Z",
+  "guncelleme": "2026-12-23T22:24:48.335Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-23T22:00",
+    "time": "2026-12-24T01:15",
     "interval": 900,
-    "temperature_2m": 11.2,
+    "temperature_2m": 11.7,
     "weather_code": 3
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-23T22:00",
+    "time": "2026-12-24T01:15",
     "interval": 900,
-    "temperature_2m": 10.8,
+    "temperature_2m": 9.8,
     "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-23T22:00",
+    "time": "2026-12-24T01:15",
     "interval": 900,
-    "temperature_2m": 2.9,
-    "weather_code": 2
+    "temperature_2m": 3.1,
+    "weather_code": 3
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-23T22:00",
+    "time": "2026-12-24T01:15",
     "interval": 900,
-    "temperature_2m": 11.5,
+    "temperature_2m": 9.8,
     "weather_code": 3
    }
   ]
  },
  "piyasa": {
-  "guncelleme": "2026-12-23T19:08:30.890Z",
+  "guncelleme": "2026-12-23T22:24:48.335Z",
   "kaynaklar": [
    "https://www.tcmb.gov.tr/kurlar/today.xml",
    "https://finance.yahoo.com/",
@@ -6403,472 +6403,472 @@
     "ad": "BIST",
     "deger": 10949,
     "birim": "",
-    "degisim": -1.34
+    "degisim": -0.55
    },
    {
     "id": "dolar",
     "ad": "Dolar",
-    "deger": 51.4753,
+    "deger": 51.5059,
     "birim": "₺",
-    "degisim": 0.03
+    "degisim": 0.09
    },
    {
     "id": "euro",
     "ad": "Euro",
-    "deger": 55.0815,
+    "deger": 55.102,
     "birim": "₺",
-    "degisim": -0.07
+    "degisim": -0.03
    },
    {
     "id": "altin",
     "ad": "Altın",
-    "deger": 5994.63,
+    "deger": 6029.99,
     "birim": "₺",
-    "degisim": 0.41
+    "degisim": 0.95
    },
    {
     "id": "petrol",
     "ad": "Petrol",
-    "deger": 88.09,
+    "deger": 88.3,
     "birim": "$",
-    "degisim": -6.19
+    "degisim": -5.96
    },
    {
     "id": "nasdaq",
     "ad": "NASDAQ",
-    "deger": 24948,
+    "deger": 25029,
     "birim": "",
-    "degisim": -0.28
+    "degisim": 0.05
    },
    {
     "id": "btc",
     "ad": "BTC",
-    "deger": 46959,
+    "deger": 47100,
     "birim": "$",
-    "degisim": -2.14
+    "degisim": -1.84
    },
    {
     "id": "sol",
     "ad": "SOL/USDT",
-    "deger": 59.58,
+    "deger": 59.16,
     "birim": "$",
-    "degisim": -1.37
+    "degisim": -2.06
    },
    {
     "id": "xrp",
     "ad": "XRP/USDT",
-    "deger": 0.7726,
+    "deger": 0.7739,
     "birim": "$",
-    "degisim": -0.87
+    "degisim": -0.71
    }
   ]
  },
  "akaryakitPo": {
-  "guncelleme": "2026-12-23T19:08:30.890Z",
+  "guncelleme": "2026-12-23T22:24:48.335Z",
   "kaynak": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
   "iller": {
    "10": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 46
    },
    "11": {
-    "benzin": 76,
+    "benzin": 78.4,
     "dizel": 90.1,
     "lpg": 45.9
    },
    "12": {
-    "benzin": 77.6,
+    "benzin": 80,
     "dizel": 92,
     "lpg": 47.59
    },
    "13": {
-    "benzin": 77.7,
+    "benzin": 80.1,
     "dizel": 92,
     "lpg": 47.21
    },
    "14": {
-    "benzin": 76,
-    "dizel": 90.1,
+    "benzin": 78.5,
+    "dizel": 90.2,
     "lpg": 46.29
    },
    "15": {
-    "benzin": 77.1,
+    "benzin": 79.5,
     "dizel": 91.5,
     "lpg": 46.7
    },
    "16": {
-    "benzin": 76.1,
+    "benzin": 78.5,
     "dizel": 90.2,
     "lpg": 45.9
    },
    "17": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 46.1
    },
    "18": {
-    "benzin": 76.4,
+    "benzin": 78.8,
     "dizel": 90.7,
     "lpg": 46.79
    },
    "19": {
-    "benzin": 76.7,
-    "dizel": 90.9,
+    "benzin": 79.1,
+    "dizel": 91,
     "lpg": 46.69
    },
    "20": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 46.4
    },
    "21": {
-    "benzin": 77.5,
+    "benzin": 79.9,
     "dizel": 91.9,
     "lpg": 47.56
    },
    "22": {
-    "benzin": 76.1,
+    "benzin": 78.5,
     "dizel": 90.4,
     "lpg": 46.6
    },
    "23": {
-    "benzin": 77.7,
-    "dizel": 91.9,
+    "benzin": 80.1,
+    "dizel": 92,
     "lpg": 47.11
    },
    "24": {
-    "benzin": 77,
+    "benzin": 79.4,
     "dizel": 91.3,
     "lpg": 47.99
    },
    "25": {
-    "benzin": 77,
-    "dizel": 91.3,
+    "benzin": 79.4,
+    "dizel": 91.4,
     "lpg": 47.69
    },
    "26": {
-    "benzin": 76.2,
+    "benzin": 78.6,
     "dizel": 90.3,
     "lpg": 46
    },
    "27": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91.2,
     "lpg": 46.71
    },
    "28": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 47.29
    },
    "29": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 47.29
    },
    "30": {
-    "benzin": 77.7,
+    "benzin": 80.1,
     "dizel": 92,
     "lpg": 48.27
    },
    "31": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 46.81
    },
    "32": {
-    "benzin": 77.1,
+    "benzin": 79.5,
     "dizel": 91.5,
     "lpg": 46.6
    },
    "33": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 47.21
    },
    "34": {
-    "benzin": 75,
+    "benzin": 77.4,
     "dizel": 89.2,
     "lpg": 46.5
    },
    "35": {
-    "benzin": 76.3,
-    "dizel": 90.5,
+    "benzin": 78.7,
+    "dizel": 90.6,
     "lpg": 46.5
    },
    "36": {
-    "benzin": 77.1,
+    "benzin": 79.5,
     "dizel": 91.4,
     "lpg": 47.59
    },
    "37": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 47.29
    },
    "38": {
-    "benzin": 77,
+    "benzin": 79.4,
     "dizel": 91.3,
     "lpg": 46.59
    },
    "39": {
-    "benzin": 76.1,
+    "benzin": 78.5,
     "dizel": 90.4,
     "lpg": 46.5
    },
    "40": {
-    "benzin": 76.3,
+    "benzin": 78.7,
     "dizel": 90.6,
     "lpg": 46.49
    },
    "41": {
-    "benzin": 75.4,
+    "benzin": 77.8,
     "dizel": 89.5,
     "lpg": 45.7
    },
    "42": {
-    "benzin": 77,
+    "benzin": 79.4,
     "dizel": 91.4,
     "lpg": 46.59
    },
    "43": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91,
     "lpg": 46.6
    },
    "44": {
-    "benzin": 77.2,
-    "dizel": 91.4,
+    "benzin": 79.6,
+    "dizel": 91.5,
     "lpg": 47.07
    },
    "45": {
-    "benzin": 76.4,
-    "dizel": 90.6,
+    "benzin": 78.8,
+    "dizel": 90.7,
     "lpg": 46.5
    },
    "46": {
-    "benzin": 77,
+    "benzin": 79.4,
     "dizel": 91.3,
     "lpg": 46.84
    },
    "47": {
-    "benzin": 77.5,
+    "benzin": 79.9,
     "dizel": 91.9,
     "lpg": 47.24
    },
    "48": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 46.5
    },
    "49": {
-    "benzin": 77.6,
-    "dizel": 91.9,
+    "benzin": 80,
+    "dizel": 92,
     "lpg": 47.58
    },
    "50": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91.2,
     "lpg": 46.59
    },
    "51": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 46.29
    },
    "52": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 46.89
    },
    "53": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 47.29
    },
    "54": {
-    "benzin": 75.7,
+    "benzin": 78.1,
     "dizel": 89.8,
     "lpg": 45.8
    },
    "55": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 46.89
    },
    "56": {
-    "benzin": 77.5,
+    "benzin": 79.9,
     "dizel": 91.9,
     "lpg": 47.34
    },
    "57": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 47.19
    },
    "58": {
-    "benzin": 77,
+    "benzin": 79.4,
     "dizel": 91.3,
     "lpg": 46.99
    },
    "59": {
-    "benzin": 75.7,
+    "benzin": 78.1,
     "dizel": 90,
     "lpg": 46.4
    },
    "60": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 47.29
    },
    "61": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 47.29
    },
    "62": {
-    "benzin": 77.6,
+    "benzin": 80,
     "dizel": 91.9,
     "lpg": 48.01
    },
    "63": {
-    "benzin": 77.1,
+    "benzin": 79.5,
     "dizel": 91.4,
     "lpg": 47.09
    },
    "64": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 46.6
    },
    "65": {
-    "benzin": 77.6,
+    "benzin": 80,
     "dizel": 91.9,
     "lpg": 47.61
    },
    "66": {
-    "benzin": 76.7,
-    "dizel": 90.9,
+    "benzin": 79.1,
+    "dizel": 91,
     "lpg": 46.69
    },
    "67": {
-    "benzin": 76.2,
+    "benzin": 78.6,
     "dizel": 90.3,
     "lpg": 46.59
    },
    "68": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91.2,
     "lpg": 46.59
    },
    "69": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91.2,
     "lpg": 47.79
    },
    "70": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91.2,
     "lpg": 47.11
    },
    "71": {
-    "benzin": 76.3,
+    "benzin": 78.7,
     "dizel": 90.6,
     "lpg": 46.49
    },
    "72": {
-    "benzin": 77.5,
+    "benzin": 79.9,
     "dizel": 91.9,
     "lpg": 47.44
    },
    "73": {
-    "benzin": 77.6,
+    "benzin": 80,
     "dizel": 92,
     "lpg": 47.65
    },
    "74": {
-    "benzin": 76.4,
+    "benzin": 78.8,
     "dizel": 90.5,
     "lpg": 46.49
    },
    "75": {
-    "benzin": 77.1,
+    "benzin": 79.5,
     "dizel": 91.4,
     "lpg": 47.49
    },
    "76": {
-    "benzin": 77.6,
+    "benzin": 80,
     "dizel": 91.9,
     "lpg": 48.49
    },
    "77": {
-    "benzin": 75.7,
+    "benzin": 78.1,
     "dizel": 89.8,
     "lpg": 45.8
    },
    "78": {
-    "benzin": 76.4,
+    "benzin": 78.8,
     "dizel": 90.5,
     "lpg": 46.29
    },
    "79": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 47.11
    },
    "80": {
-    "benzin": 76.7,
+    "benzin": 79.1,
     "dizel": 91,
     "lpg": 47.34
    },
    "81": {
-    "benzin": 75.9,
+    "benzin": 78.3,
     "dizel": 90,
     "lpg": 46.29
    },
    "06": {
-    "benzin": 76,
+    "benzin": 78.4,
     "dizel": 90.3,
     "lpg": 46.59
    },
    "01": {
-    "benzin": 76.8,
+    "benzin": 79.2,
     "dizel": 91.1,
     "lpg": 46.91
    },
    "02": {
-    "benzin": 77.2,
+    "benzin": 79.6,
     "dizel": 91.5,
     "lpg": 47.14
    },
    "03": {
-    "benzin": 77.1,
+    "benzin": 79.5,
     "dizel": 91.5,
     "lpg": 46.5
    },
    "04": {
-    "benzin": 77.6,
+    "benzin": 80,
     "dizel": 91.9,
     "lpg": 48.49
    },
    "05": {
-    "benzin": 76.6,
+    "benzin": 79,
     "dizel": 90.9,
     "lpg": 47.09
    },
    "07": {
-    "benzin": 77.2,
+    "benzin": 79.6,
     "dizel": 91.6,
     "lpg": 46.7
    },
    "08": {
-    "benzin": 76.9,
+    "benzin": 79.3,
     "dizel": 91.2,
     "lpg": 47.99
    },
    "09": {
-    "benzin": 76.5,
+    "benzin": 78.9,
     "dizel": 90.8,
     "lpg": 46.6
    }
