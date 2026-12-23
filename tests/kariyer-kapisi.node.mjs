@@ -108,7 +108,7 @@ test('kaynaktaki HTML, bağlantı ve yabancı başvuru adresi sitenin Markdown i
     kurumAdi: 'Kurum ' + kotu, birimAdi: 'Birim ' + kotu, ilanTuru: '<script>a</script>' + kotu, kontenjan: 3, ilanBaslik: '3 sözleşmeli personel',
     ilanMetni: 'Bu ilan metni yeterince uzun bir giriş cümlesidir &lt;script&gt;alert(1)&lt;/script&gt; ' + kotu, basTarih: '2026-12-22', bitTarih: '2026-12-28',
   };
-  const adresler = ['https://turkiye.gov.tr.kotu.example/', 'https://x.gov.tr/)[t](https://kotu.example', 'javascript:alert(1)', 'https://gov.tr@kotu.example/'];
+  const adresler = ['https://turkiye.gov.tr.kotu.example/', 'https://x.gov.tr/)[t](https://kotu.example', 'javascript:alert(1)', 'https://gov.tr@kotu.example/', 'https://kotu.example&sol;.gov.tr/', 'https://kotu.example&sol;.turkiye.gov.tr/', 'https://x.gov.tr/&rpar;[t](https://kotu.example'];
   for (const ilanTipi of [1, 2]) for (const adres of adresler) {
     const { markdown } = ilanHaberiOlustur({ guid: 'a)[t](https://kotu.example', ilanTipi }, { ...detay, eDevletServisURL: adres, basvuruLinki: adres }, [], '2026-12-24');
     for (const isleyici of isleyiciler) {
