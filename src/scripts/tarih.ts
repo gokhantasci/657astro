@@ -34,6 +34,11 @@ function kur(yerel: HTMLInputElement) {
   giris.id = `${yerel.id || 'tarih'}-gun`;
   const etiket = yerel.id ? document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(yerel.id)}"]`) : null;
   if (etiket) { etiket.id ||= `${yerel.id}-etiket`; giris.setAttribute('aria-labelledby', etiket.id); }
+  else {
+    // Alanı saran <label>: metni kopyalanır, çünkü etiket alanın kendisini de içerir.
+    const saran = yerel.closest('label')?.textContent?.trim() || yerel.getAttribute('aria-label');
+    if (saran) giris.setAttribute('aria-label', saran);
+  }
   giris.setAttribute('aria-describedby', `${giris.id}-bicim`);
   const bicim = document.createElement('span');
   bicim.id = `${giris.id}-bicim`;

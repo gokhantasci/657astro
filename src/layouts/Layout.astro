@@ -52,7 +52,9 @@ interface Props {
   // Kişisel veri işleyen sayfalarda ölçüm betikleri hiç yüklenmez.
   analitiksiz?: boolean;
 }
-const { title, description, path, jsonLd = [], type = 'website', image, noindex = false, published, citations = [], sayacIcerikte = false, keywords, analitiksiz = false } = Astro.props;
+const { title, description: verilenAciklama, path, jsonLd = [], type = 'website', image, noindex = false, published, citations = [], sayacIcerikte = false, keywords, analitiksiz = false } = Astro.props;
+// Kısa açıklama arama sonucunda tek başına anlaşılmaz; sayfanın adı başa eklenir.
+const description = verilenAciklama.length < 80 && !verilenAciklama.startsWith(title) ? `${title.replace(/\s*\|\s*657(\.com\.tr)?$/, '')}. ${verilenAciklama}` : verilenAciklama;
 // Hesap araçlarında seçimler paylaşılabilir alt yola yazılır (scripts/paylasim-adresi.ts).
 // Kişisel veri sayfalarında girilen değerler (suç tarihi vb.) adrese yazılmaz.
 const paylasimKoku=!Astro.props.analitiksiz&&paylasimYollari(araclar).includes(path)?path:undefined;
